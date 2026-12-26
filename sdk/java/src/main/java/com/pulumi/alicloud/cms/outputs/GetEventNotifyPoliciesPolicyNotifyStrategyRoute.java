@@ -21,7 +21,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategyRoute {
      */
     private List<GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel> channels;
     /**
-     * @return The name of the digital employee.
+     * @return (String) The name of the digital employee.
      * 
      */
     private String digitalEmployeeName;
@@ -31,7 +31,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategyRoute {
      */
     private List<GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange> effectTimeRanges;
     /**
-     * @return Specifies whether to enable Root Cause Analysis (RCA).
+     * @return (Bool) Specifies whether to enable Root Cause Analysis (RCA).
      * 
      */
     private Boolean enableRca;
@@ -50,7 +50,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategyRoute {
         return this.channels;
     }
     /**
-     * @return The name of the digital employee.
+     * @return (String) The name of the digital employee.
      * 
      */
     public String digitalEmployeeName() {
@@ -64,7 +64,7 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategyRoute {
         return this.effectTimeRanges;
     }
     /**
-     * @return Specifies whether to enable Root Cause Analysis (RCA).
+     * @return (Bool) Specifies whether to enable Root Cause Analysis (RCA).
      * 
      */
     public Boolean enableRca() {

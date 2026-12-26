@@ -61,14 +61,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+     * (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+     * @return (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -166,7 +166,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+         * @param status (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+         * @param status (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
          * 
          * @return builder
          * 

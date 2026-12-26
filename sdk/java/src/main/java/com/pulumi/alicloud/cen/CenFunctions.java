@@ -117,39 +117,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Limits available to the user.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetBandwidthLimitsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var bwl = CenFunctions.getBandwidthLimits(GetBandwidthLimitsArgs.builder()
-     *             .instanceIds("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits()[0].localRegionId());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      */
     public static Output<GetBandwidthLimitsResult> getBandwidthLimits() {
@@ -158,39 +126,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Limits available to the user.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetBandwidthLimitsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var bwl = CenFunctions.getBandwidthLimits(GetBandwidthLimitsArgs.builder()
-     *             .instanceIds("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits()[0].localRegionId());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      */
     public static CompletableFuture<GetBandwidthLimitsResult> getBandwidthLimitsPlain() {
@@ -199,39 +135,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Limits available to the user.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetBandwidthLimitsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var bwl = CenFunctions.getBandwidthLimits(GetBandwidthLimitsArgs.builder()
-     *             .instanceIds("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits()[0].localRegionId());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      */
     public static Output<GetBandwidthLimitsResult> getBandwidthLimits(GetBandwidthLimitsArgs args) {
@@ -240,39 +144,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Limits available to the user.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetBandwidthLimitsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var bwl = CenFunctions.getBandwidthLimits(GetBandwidthLimitsArgs.builder()
-     *             .instanceIds("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits()[0].localRegionId());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      */
     public static CompletableFuture<GetBandwidthLimitsResult> getBandwidthLimitsPlain(GetBandwidthLimitsPlainArgs args) {
@@ -281,39 +153,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Limits available to the user.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetBandwidthLimitsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var bwl = CenFunctions.getBandwidthLimits(GetBandwidthLimitsArgs.builder()
-     *             .instanceIds("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits()[0].localRegionId());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      */
     public static Output<GetBandwidthLimitsResult> getBandwidthLimits(GetBandwidthLimitsArgs args, InvokeOptions options) {
@@ -322,39 +162,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Limits available to the user.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetBandwidthLimitsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var bwl = CenFunctions.getBandwidthLimits(GetBandwidthLimitsArgs.builder()
-     *             .instanceIds("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits()[0].localRegionId());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      */
     public static Output<GetBandwidthLimitsResult> getBandwidthLimits(GetBandwidthLimitsArgs args, InvokeOutputOptions options) {
@@ -363,39 +171,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Limits available to the user.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetBandwidthLimitsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var bwl = CenFunctions.getBandwidthLimits(GetBandwidthLimitsArgs.builder()
-     *             .instanceIds("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits()[0].localRegionId());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.19.0+.
      * 
      */
     public static CompletableFuture<GetBandwidthLimitsResult> getBandwidthLimitsPlain(GetBandwidthLimitsPlainArgs args, InvokeOptions options) {
@@ -403,6 +179,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Bandwidth Packages available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0+
      * 
      * ## Example Usage
      * 
@@ -446,6 +224,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Packages available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.18.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -487,6 +267,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Bandwidth Packages available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0+
      * 
      * ## Example Usage
      * 
@@ -530,6 +312,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Packages available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.18.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -571,6 +355,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Bandwidth Packages available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0+
      * 
      * ## Example Usage
      * 
@@ -614,6 +400,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Bandwidth Packages available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.18.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -655,6 +443,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Bandwidth Packages available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0+
      * 
      * ## Example Usage
      * 
@@ -698,7 +488,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -742,7 +532,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -786,7 +576,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -830,7 +620,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -874,7 +664,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -1604,7 +1394,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
      * 
-     * &gt; **NOTE:** Available in v1.97.0+.
+     * &gt; **NOTE:** Available since v1.97.0+.
      * 
      * ## Example Usage
      * 
@@ -1647,7 +1437,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
      * 
-     * &gt; **NOTE:** Available in v1.97.0+.
+     * &gt; **NOTE:** Available since v1.97.0+.
      * 
      * ## Example Usage
      * 
@@ -1690,7 +1480,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
      * 
-     * &gt; **NOTE:** Available in v1.97.0+.
+     * &gt; **NOTE:** Available since v1.97.0+.
      * 
      * ## Example Usage
      * 
@@ -1733,7 +1523,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
      * 
-     * &gt; **NOTE:** Available in v1.97.0+.
+     * &gt; **NOTE:** Available since v1.97.0+.
      * 
      * ## Example Usage
      * 
@@ -1776,7 +1566,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
      * 
-     * &gt; **NOTE:** Available in v1.97.0+.
+     * &gt; **NOTE:** Available since v1.97.0+.
      * 
      * ## Example Usage
      * 
@@ -1818,6 +1608,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN instances available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0.
      * 
      * ## Example Usage
      * 
@@ -1861,6 +1653,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN instances available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.18.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1902,6 +1696,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN instances available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0.
      * 
      * ## Example Usage
      * 
@@ -1945,6 +1741,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN instances available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.18.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1986,6 +1784,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN instances available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0.
      * 
      * ## Example Usage
      * 
@@ -2029,6 +1829,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN instances available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.18.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2070,6 +1872,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN instances available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.18.0.
      * 
      * ## Example Usage
      * 
@@ -2113,7 +1917,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -2167,7 +1971,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -2221,7 +2025,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -2275,7 +2079,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -2329,7 +2133,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -2383,7 +2187,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Inter Region Traffic Qos Queue available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+
      * 
      * ## Example Usage
      * 
@@ -2428,7 +2232,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Inter Region Traffic Qos Queue available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+
      * 
      * ## Example Usage
      * 
@@ -2473,7 +2277,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Inter Region Traffic Qos Queue available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+
      * 
      * ## Example Usage
      * 
@@ -2518,7 +2322,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Inter Region Traffic Qos Queue available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+
      * 
      * ## Example Usage
      * 
@@ -2563,7 +2367,7 @@ public final class CenFunctions {
     /**
      * This data source provides Cen Inter Region Traffic Qos Queue available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.195.0+
+     * &gt; **NOTE:** Available since v1.195.0+
      * 
      * ## Example Usage
      * 
@@ -2608,7 +2412,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Private Zones available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2653,7 +2457,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Private Zones available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2698,7 +2502,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Private Zones available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2743,7 +2547,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Private Zones available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2788,7 +2592,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Private Zones available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2833,6 +2637,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Regional Route Entries available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.22.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2874,6 +2680,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Regional Route Entries available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.22.0+
      * 
      * ## Example Usage
      * 
@@ -2917,6 +2725,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Regional Route Entries available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.22.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2958,6 +2768,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Regional Route Entries available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.22.0+
      * 
      * ## Example Usage
      * 
@@ -3001,6 +2813,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Regional Route Entries available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.22.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -3042,6 +2856,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Route Entries available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.20.0+
      * 
      * ## Example Usage
      * 
@@ -3085,6 +2901,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Entries available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.20.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -3126,6 +2944,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Route Entries available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.20.0+
      * 
      * ## Example Usage
      * 
@@ -3169,6 +2989,8 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Entries available to the user.
      * 
+     * &gt; **NOTE:** Available since v1.20.0+
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -3210,6 +3032,8 @@ public final class CenFunctions {
     }
     /**
      * This data source provides CEN Route Entries available to the user.
+     * 
+     * &gt; **NOTE:** Available since v1.20.0+
      * 
      * ## Example Usage
      * 
@@ -3253,7 +3077,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Maps available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.87.0+.
+     * &gt; **NOTE:** Available since v1.87.0+.
      * 
      * ## Example Usage
      * 
@@ -3264,6 +3088,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cen.Instance;
+     * import com.pulumi.alicloud.cen.InstanceArgs;
+     * import com.pulumi.alicloud.cen.TransitRouter;
+     * import com.pulumi.alicloud.cen.TransitRouterArgs;
+     * import com.pulumi.alicloud.cen.RouteMap;
+     * import com.pulumi.alicloud.cen.RouteMapArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetRouteMapsArgs;
      * import java.util.ArrayList;
@@ -3279,16 +3109,36 @@ public final class CenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var childRegion = config.get("childRegion").orElse("cn-hangzhou");
+     *         var example = new Instance("example", InstanceArgs.builder()
+     *             .cenInstanceName("tf_example")
+     *             .build());
+     * 
+     *         var exampleTransitRouter = new TransitRouter("exampleTransitRouter", TransitRouterArgs.builder()
+     *             .cenId(example.id())
+     *             .build());
+     * 
+     *         var exampleRouteMap = new RouteMap("exampleRouteMap", RouteMapArgs.builder()
+     *             .cenId(example.id())
+     *             .cenRegionId(exampleTransitRouter.regionId())
+     *             .mapResult("Permit")
+     *             .priority(3)
+     *             .transmitDirection("RegionIn")
+     *             .description("datasource_test")
+     *             .destinationRegionIds(childRegion)
+     *             .build());
+     * 
      *         final var this = CenFunctions.getRouteMaps(GetRouteMapsArgs.builder()
-     *             .cenId("cen-ihdlgo87ai********")
-     *             .ids("cen-ihdlgo87ai:cenrmap-bnh97kb3mn********")
+     *             .cenId(example.id())
+     *             .ids(exampleRouteMap.id())
      *             .descriptionRegex("datasource_test")
-     *             .cenRegionId("cn-hangzhou")
+     *             .cenRegionId(childRegion)
      *             .transmitDirection("RegionIn")
      *             .status("Active")
      *             .build());
      * 
-     *         ctx.export("firstCenRouteMapId", this_.maps()[0].routeMapId());
+     *         ctx.export("firstCenRouteMapId", this_.applyValue(_this_ -> _this_.maps().get(0).routeMapId()));
      *     }
      * }
      * }
@@ -3301,7 +3151,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Maps available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.87.0+.
+     * &gt; **NOTE:** Available since v1.87.0+.
      * 
      * ## Example Usage
      * 
@@ -3312,6 +3162,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cen.Instance;
+     * import com.pulumi.alicloud.cen.InstanceArgs;
+     * import com.pulumi.alicloud.cen.TransitRouter;
+     * import com.pulumi.alicloud.cen.TransitRouterArgs;
+     * import com.pulumi.alicloud.cen.RouteMap;
+     * import com.pulumi.alicloud.cen.RouteMapArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetRouteMapsArgs;
      * import java.util.ArrayList;
@@ -3327,16 +3183,36 @@ public final class CenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var childRegion = config.get("childRegion").orElse("cn-hangzhou");
+     *         var example = new Instance("example", InstanceArgs.builder()
+     *             .cenInstanceName("tf_example")
+     *             .build());
+     * 
+     *         var exampleTransitRouter = new TransitRouter("exampleTransitRouter", TransitRouterArgs.builder()
+     *             .cenId(example.id())
+     *             .build());
+     * 
+     *         var exampleRouteMap = new RouteMap("exampleRouteMap", RouteMapArgs.builder()
+     *             .cenId(example.id())
+     *             .cenRegionId(exampleTransitRouter.regionId())
+     *             .mapResult("Permit")
+     *             .priority(3)
+     *             .transmitDirection("RegionIn")
+     *             .description("datasource_test")
+     *             .destinationRegionIds(childRegion)
+     *             .build());
+     * 
      *         final var this = CenFunctions.getRouteMaps(GetRouteMapsArgs.builder()
-     *             .cenId("cen-ihdlgo87ai********")
-     *             .ids("cen-ihdlgo87ai:cenrmap-bnh97kb3mn********")
+     *             .cenId(example.id())
+     *             .ids(exampleRouteMap.id())
      *             .descriptionRegex("datasource_test")
-     *             .cenRegionId("cn-hangzhou")
+     *             .cenRegionId(childRegion)
      *             .transmitDirection("RegionIn")
      *             .status("Active")
      *             .build());
      * 
-     *         ctx.export("firstCenRouteMapId", this_.maps()[0].routeMapId());
+     *         ctx.export("firstCenRouteMapId", this_.applyValue(_this_ -> _this_.maps().get(0).routeMapId()));
      *     }
      * }
      * }
@@ -3349,7 +3225,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Maps available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.87.0+.
+     * &gt; **NOTE:** Available since v1.87.0+.
      * 
      * ## Example Usage
      * 
@@ -3360,6 +3236,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cen.Instance;
+     * import com.pulumi.alicloud.cen.InstanceArgs;
+     * import com.pulumi.alicloud.cen.TransitRouter;
+     * import com.pulumi.alicloud.cen.TransitRouterArgs;
+     * import com.pulumi.alicloud.cen.RouteMap;
+     * import com.pulumi.alicloud.cen.RouteMapArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetRouteMapsArgs;
      * import java.util.ArrayList;
@@ -3375,16 +3257,36 @@ public final class CenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var childRegion = config.get("childRegion").orElse("cn-hangzhou");
+     *         var example = new Instance("example", InstanceArgs.builder()
+     *             .cenInstanceName("tf_example")
+     *             .build());
+     * 
+     *         var exampleTransitRouter = new TransitRouter("exampleTransitRouter", TransitRouterArgs.builder()
+     *             .cenId(example.id())
+     *             .build());
+     * 
+     *         var exampleRouteMap = new RouteMap("exampleRouteMap", RouteMapArgs.builder()
+     *             .cenId(example.id())
+     *             .cenRegionId(exampleTransitRouter.regionId())
+     *             .mapResult("Permit")
+     *             .priority(3)
+     *             .transmitDirection("RegionIn")
+     *             .description("datasource_test")
+     *             .destinationRegionIds(childRegion)
+     *             .build());
+     * 
      *         final var this = CenFunctions.getRouteMaps(GetRouteMapsArgs.builder()
-     *             .cenId("cen-ihdlgo87ai********")
-     *             .ids("cen-ihdlgo87ai:cenrmap-bnh97kb3mn********")
+     *             .cenId(example.id())
+     *             .ids(exampleRouteMap.id())
      *             .descriptionRegex("datasource_test")
-     *             .cenRegionId("cn-hangzhou")
+     *             .cenRegionId(childRegion)
      *             .transmitDirection("RegionIn")
      *             .status("Active")
      *             .build());
      * 
-     *         ctx.export("firstCenRouteMapId", this_.maps()[0].routeMapId());
+     *         ctx.export("firstCenRouteMapId", this_.applyValue(_this_ -> _this_.maps().get(0).routeMapId()));
      *     }
      * }
      * }
@@ -3397,7 +3299,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Maps available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.87.0+.
+     * &gt; **NOTE:** Available since v1.87.0+.
      * 
      * ## Example Usage
      * 
@@ -3408,6 +3310,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cen.Instance;
+     * import com.pulumi.alicloud.cen.InstanceArgs;
+     * import com.pulumi.alicloud.cen.TransitRouter;
+     * import com.pulumi.alicloud.cen.TransitRouterArgs;
+     * import com.pulumi.alicloud.cen.RouteMap;
+     * import com.pulumi.alicloud.cen.RouteMapArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetRouteMapsArgs;
      * import java.util.ArrayList;
@@ -3423,16 +3331,36 @@ public final class CenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var childRegion = config.get("childRegion").orElse("cn-hangzhou");
+     *         var example = new Instance("example", InstanceArgs.builder()
+     *             .cenInstanceName("tf_example")
+     *             .build());
+     * 
+     *         var exampleTransitRouter = new TransitRouter("exampleTransitRouter", TransitRouterArgs.builder()
+     *             .cenId(example.id())
+     *             .build());
+     * 
+     *         var exampleRouteMap = new RouteMap("exampleRouteMap", RouteMapArgs.builder()
+     *             .cenId(example.id())
+     *             .cenRegionId(exampleTransitRouter.regionId())
+     *             .mapResult("Permit")
+     *             .priority(3)
+     *             .transmitDirection("RegionIn")
+     *             .description("datasource_test")
+     *             .destinationRegionIds(childRegion)
+     *             .build());
+     * 
      *         final var this = CenFunctions.getRouteMaps(GetRouteMapsArgs.builder()
-     *             .cenId("cen-ihdlgo87ai********")
-     *             .ids("cen-ihdlgo87ai:cenrmap-bnh97kb3mn********")
+     *             .cenId(example.id())
+     *             .ids(exampleRouteMap.id())
      *             .descriptionRegex("datasource_test")
-     *             .cenRegionId("cn-hangzhou")
+     *             .cenRegionId(childRegion)
      *             .transmitDirection("RegionIn")
      *             .status("Active")
      *             .build());
      * 
-     *         ctx.export("firstCenRouteMapId", this_.maps()[0].routeMapId());
+     *         ctx.export("firstCenRouteMapId", this_.applyValue(_this_ -> _this_.maps().get(0).routeMapId()));
      *     }
      * }
      * }
@@ -3445,7 +3373,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Maps available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.87.0+.
+     * &gt; **NOTE:** Available since v1.87.0+.
      * 
      * ## Example Usage
      * 
@@ -3456,6 +3384,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cen.Instance;
+     * import com.pulumi.alicloud.cen.InstanceArgs;
+     * import com.pulumi.alicloud.cen.TransitRouter;
+     * import com.pulumi.alicloud.cen.TransitRouterArgs;
+     * import com.pulumi.alicloud.cen.RouteMap;
+     * import com.pulumi.alicloud.cen.RouteMapArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetRouteMapsArgs;
      * import java.util.ArrayList;
@@ -3471,16 +3405,36 @@ public final class CenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var childRegion = config.get("childRegion").orElse("cn-hangzhou");
+     *         var example = new Instance("example", InstanceArgs.builder()
+     *             .cenInstanceName("tf_example")
+     *             .build());
+     * 
+     *         var exampleTransitRouter = new TransitRouter("exampleTransitRouter", TransitRouterArgs.builder()
+     *             .cenId(example.id())
+     *             .build());
+     * 
+     *         var exampleRouteMap = new RouteMap("exampleRouteMap", RouteMapArgs.builder()
+     *             .cenId(example.id())
+     *             .cenRegionId(exampleTransitRouter.regionId())
+     *             .mapResult("Permit")
+     *             .priority(3)
+     *             .transmitDirection("RegionIn")
+     *             .description("datasource_test")
+     *             .destinationRegionIds(childRegion)
+     *             .build());
+     * 
      *         final var this = CenFunctions.getRouteMaps(GetRouteMapsArgs.builder()
-     *             .cenId("cen-ihdlgo87ai********")
-     *             .ids("cen-ihdlgo87ai:cenrmap-bnh97kb3mn********")
+     *             .cenId(example.id())
+     *             .ids(exampleRouteMap.id())
      *             .descriptionRegex("datasource_test")
-     *             .cenRegionId("cn-hangzhou")
+     *             .cenRegionId(childRegion)
      *             .transmitDirection("RegionIn")
      *             .status("Active")
      *             .build());
      * 
-     *         ctx.export("firstCenRouteMapId", this_.maps()[0].routeMapId());
+     *         ctx.export("firstCenRouteMapId", this_.applyValue(_this_ -> _this_.maps().get(0).routeMapId()));
      *     }
      * }
      * }
@@ -3493,7 +3447,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Service available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.102.0+
+     * &gt; **NOTE:** Available since v1.102.0+
      * 
      * ## Example Usage
      * 
@@ -3538,7 +3492,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Service available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.102.0+
+     * &gt; **NOTE:** Available since v1.102.0+
      * 
      * ## Example Usage
      * 
@@ -3583,7 +3537,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Service available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.102.0+
+     * &gt; **NOTE:** Available since v1.102.0+
      * 
      * ## Example Usage
      * 
@@ -3628,7 +3582,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Service available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.102.0+
+     * &gt; **NOTE:** Available since v1.102.0+
      * 
      * ## Example Usage
      * 
@@ -3673,7 +3627,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Route Service available to the user.
      * 
-     * &gt; **NOTE:** Available in v1.102.0+
+     * &gt; **NOTE:** Available since v1.102.0+
      * 
      * ## Example Usage
      * 
@@ -3718,7 +3672,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Traffic Marking Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.173.0+.
+     * &gt; **NOTE:** Available since v1.173.0+.
      * 
      * ## Example Usage
      * 
@@ -3772,7 +3726,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Traffic Marking Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.173.0+.
+     * &gt; **NOTE:** Available since v1.173.0+.
      * 
      * ## Example Usage
      * 
@@ -3826,7 +3780,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Traffic Marking Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.173.0+.
+     * &gt; **NOTE:** Available since v1.173.0+.
      * 
      * ## Example Usage
      * 
@@ -3880,7 +3834,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Traffic Marking Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.173.0+.
+     * &gt; **NOTE:** Available since v1.173.0+.
      * 
      * ## Example Usage
      * 
@@ -3934,7 +3888,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Traffic Marking Policies of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.173.0+.
+     * &gt; **NOTE:** Available since v1.173.0+.
      * 
      * ## Example Usage
      * 
@@ -3988,7 +3942,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.202.0+.
+     * &gt; **NOTE:** Available since v1.202.0+.
      * 
      * ## Example Usage
      * 
@@ -4040,7 +3994,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.202.0+.
+     * &gt; **NOTE:** Available since v1.202.0+.
      * 
      * ## Example Usage
      * 
@@ -4092,7 +4046,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.202.0+.
+     * &gt; **NOTE:** Available since v1.202.0+.
      * 
      * ## Example Usage
      * 
@@ -4144,7 +4098,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.202.0+.
+     * &gt; **NOTE:** Available since v1.202.0+.
      * 
      * ## Example Usage
      * 
@@ -4196,7 +4150,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.202.0+.
+     * &gt; **NOTE:** Available since v1.202.0+.
      * 
      * ## Example Usage
      * 
@@ -4563,7 +4517,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -4615,7 +4569,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -4667,7 +4621,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -4719,7 +4673,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -4771,7 +4725,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Cidrs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.193.0+.
+     * &gt; **NOTE:** Available since v1.193.0+.
      * 
      * ## Example Usage
      * 
@@ -4823,7 +4777,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4869,7 +4823,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4915,7 +4869,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -4961,7 +4915,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5007,7 +4961,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5718,7 +5672,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5770,7 +5724,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5822,7 +5776,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5874,7 +5828,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5926,7 +5880,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.195.0+.
+     * &gt; **NOTE:** Available since v1.195.0+.
      * 
      * ## Example Usage
      * 
@@ -5978,7 +5932,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Transit Router peer attachments available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.128.0+
+     * &gt; **NOTE:** Available since v1.128.0+
      * 
      * ## Example Usage
      * 
@@ -6021,7 +5975,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Transit Router peer attachments available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.128.0+
+     * &gt; **NOTE:** Available since v1.128.0+
      * 
      * ## Example Usage
      * 
@@ -6064,7 +6018,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Transit Router peer attachments available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.128.0+
+     * &gt; **NOTE:** Available since v1.128.0+
      * 
      * ## Example Usage
      * 
@@ -6107,7 +6061,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Transit Router peer attachments available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.128.0+
+     * &gt; **NOTE:** Available since v1.128.0+
      * 
      * ## Example Usage
      * 
@@ -6150,7 +6104,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN Transit Router peer attachments available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.128.0+
+     * &gt; **NOTE:** Available since v1.128.0+
      * 
      * ## Example Usage
      * 
@@ -6193,7 +6147,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Prefix List Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -6239,7 +6193,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Prefix List Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -6285,7 +6239,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Prefix List Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -6331,7 +6285,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Prefix List Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -6377,7 +6331,7 @@ public final class CenFunctions {
     /**
      * This data source provides the Cen Transit Router Prefix List Associations of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -6421,346 +6375,108 @@ public final class CenFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cen/getTransitRouterPrefixListAssociations:getTransitRouterPrefixListAssociations", TypeShape.of(GetTransitRouterPrefixListAssociationsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRouterRouteEntriesResult> getTransitRouterRouteEntries(GetTransitRouterRouteEntriesArgs args) {
         return getTransitRouterRouteEntries(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static CompletableFuture<GetTransitRouterRouteEntriesResult> getTransitRouterRouteEntriesPlain(GetTransitRouterRouteEntriesPlainArgs args) {
         return getTransitRouterRouteEntriesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRouterRouteEntriesResult> getTransitRouterRouteEntries(GetTransitRouterRouteEntriesArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries", TypeShape.of(GetTransitRouterRouteEntriesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRouterRouteEntriesResult> getTransitRouterRouteEntries(GetTransitRouterRouteEntriesArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries", TypeShape.of(GetTransitRouterRouteEntriesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+     * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static CompletableFuture<GetTransitRouterRouteEntriesResult> getTransitRouterRouteEntriesPlain(GetTransitRouterRouteEntriesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:cen/getTransitRouterRouteEntries:getTransitRouterRouteEntries", TypeShape.of(GetTransitRouterRouteEntriesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTableAssociationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.builder()
-     *             .transitRouterRouteTableId("rtb-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default_.associations()[0].resourceType());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRouterRouteTableAssociationsResult> getTransitRouterRouteTableAssociations() {
         return getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTableAssociationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.builder()
-     *             .transitRouterRouteTableId("rtb-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default_.associations()[0].resourceType());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static CompletableFuture<GetTransitRouterRouteTableAssociationsResult> getTransitRouterRouteTableAssociationsPlain() {
         return getTransitRouterRouteTableAssociationsPlain(GetTransitRouterRouteTableAssociationsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTableAssociationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.builder()
-     *             .transitRouterRouteTableId("rtb-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default_.associations()[0].resourceType());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRouterRouteTableAssociationsResult> getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs args) {
         return getTransitRouterRouteTableAssociations(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTableAssociationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.builder()
-     *             .transitRouterRouteTableId("rtb-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default_.associations()[0].resourceType());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static CompletableFuture<GetTransitRouterRouteTableAssociationsResult> getTransitRouterRouteTableAssociationsPlain(GetTransitRouterRouteTableAssociationsPlainArgs args) {
         return getTransitRouterRouteTableAssociationsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTableAssociationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.builder()
-     *             .transitRouterRouteTableId("rtb-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default_.associations()[0].resourceType());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRouterRouteTableAssociationsResult> getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouterRouteTableAssociations:getTransitRouterRouteTableAssociations", TypeShape.of(GetTransitRouterRouteTableAssociationsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTableAssociationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.builder()
-     *             .transitRouterRouteTableId("rtb-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default_.associations()[0].resourceType());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRouterRouteTableAssociationsResult> getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouterRouteTableAssociations:getTransitRouterRouteTableAssociations", TypeShape.of(GetTransitRouterRouteTableAssociationsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+     * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTableAssociationsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouterRouteTableAssociations(GetTransitRouterRouteTableAssociationsArgs.builder()
-     *             .transitRouterRouteTableId("rtb-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType", default_.associations()[0].resourceType());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static CompletableFuture<GetTransitRouterRouteTableAssociationsResult> getTransitRouterRouteTableAssociationsPlain(GetTransitRouterRouteTableAssociationsPlainArgs args, InvokeOptions options) {
@@ -6782,23 +6498,23 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
-     * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
      * import com.pulumi.alicloud.cen.TransitRouterArgs;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouter;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouterArgs;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachment;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachmentArgs;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
+     * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTable;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTableArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagation;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagationArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTablePropagationsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -6815,13 +6531,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = ExpressconnectFunctions.getPhysicalConnections(GetPhysicalConnectionsArgs.builder()
-     *             .nameRegex("^preserved-NODELETING")
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
-     *             .min(1)
-     *             .max(2999)
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
+     *             .build());
+     * 
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -6833,25 +6566,21 @@ public final class CenFunctions {
      *             .cenId(defaultInstance.id())
      *             .build());
      * 
-     *         var defaultVirtualBorderRouter = new VirtualBorderRouter("defaultVirtualBorderRouter", VirtualBorderRouterArgs.builder()
-     *             .localGatewayIp("10.0.0.1")
-     *             .peerGatewayIp("10.0.0.2")
-     *             .peeringSubnetMask("255.255.255.252")
-     *             .physicalConnectionId(default_.connections()[0].id())
-     *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.get("id"))
-     *             .minRxInterval(1000)
-     *             .minTxInterval(1000)
-     *             .detectMultiplier(10)
-     *             .build());
-     * 
-     *         var defaultTransitRouterVbrAttachment = new TransitRouterVbrAttachment("defaultTransitRouterVbrAttachment", TransitRouterVbrAttachmentArgs.builder()
+     *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
-     *             .vbrId(defaultVirtualBorderRouter.id())
-     *             .autoPublishRouteEnabled(true)
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
+     *             .zoneMappings(            
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
+     *                     .build(),
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
+     *                     .build())
      *             .build());
      * 
      *         var defaultTransitRouterRouteTable = new TransitRouterRouteTable("defaultTransitRouterRouteTable", TransitRouterRouteTableArgs.builder()
@@ -6860,12 +6589,14 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultTransitRouterRouteTablePropagation = new TransitRouterRouteTablePropagation("defaultTransitRouterRouteTablePropagation", TransitRouterRouteTablePropagationArgs.builder()
-     *             .transitRouterAttachmentId(defaultTransitRouterVbrAttachment.transitRouterAttachmentId())
+     *             .transitRouterAttachmentId(defaultTransitRouterVpcAttachment.transitRouterAttachmentId())
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTable.transitRouterRouteTableId())
      *             .build());
      * 
      *         final var ids = CenFunctions.getTransitRouterRouteTablePropagations(GetTransitRouterRouteTablePropagationsArgs.builder()
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTablePropagation.transitRouterRouteTableId())
+     *             .transitRouterAttachmentResourceId(defaultNetwork.id())
+     *             .transitRouterAttachmentResourceType("VPC")
      *             .ids(defaultTransitRouterRouteTablePropagation.transitRouterAttachmentId())
      *             .build());
      * 
@@ -6895,23 +6626,23 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
-     * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
      * import com.pulumi.alicloud.cen.TransitRouterArgs;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouter;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouterArgs;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachment;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachmentArgs;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
+     * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTable;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTableArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagation;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagationArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTablePropagationsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -6928,13 +6659,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = ExpressconnectFunctions.getPhysicalConnections(GetPhysicalConnectionsArgs.builder()
-     *             .nameRegex("^preserved-NODELETING")
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
-     *             .min(1)
-     *             .max(2999)
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
+     *             .build());
+     * 
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -6946,25 +6694,21 @@ public final class CenFunctions {
      *             .cenId(defaultInstance.id())
      *             .build());
      * 
-     *         var defaultVirtualBorderRouter = new VirtualBorderRouter("defaultVirtualBorderRouter", VirtualBorderRouterArgs.builder()
-     *             .localGatewayIp("10.0.0.1")
-     *             .peerGatewayIp("10.0.0.2")
-     *             .peeringSubnetMask("255.255.255.252")
-     *             .physicalConnectionId(default_.connections()[0].id())
-     *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.get("id"))
-     *             .minRxInterval(1000)
-     *             .minTxInterval(1000)
-     *             .detectMultiplier(10)
-     *             .build());
-     * 
-     *         var defaultTransitRouterVbrAttachment = new TransitRouterVbrAttachment("defaultTransitRouterVbrAttachment", TransitRouterVbrAttachmentArgs.builder()
+     *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
-     *             .vbrId(defaultVirtualBorderRouter.id())
-     *             .autoPublishRouteEnabled(true)
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
+     *             .zoneMappings(            
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
+     *                     .build(),
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
+     *                     .build())
      *             .build());
      * 
      *         var defaultTransitRouterRouteTable = new TransitRouterRouteTable("defaultTransitRouterRouteTable", TransitRouterRouteTableArgs.builder()
@@ -6973,12 +6717,14 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultTransitRouterRouteTablePropagation = new TransitRouterRouteTablePropagation("defaultTransitRouterRouteTablePropagation", TransitRouterRouteTablePropagationArgs.builder()
-     *             .transitRouterAttachmentId(defaultTransitRouterVbrAttachment.transitRouterAttachmentId())
+     *             .transitRouterAttachmentId(defaultTransitRouterVpcAttachment.transitRouterAttachmentId())
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTable.transitRouterRouteTableId())
      *             .build());
      * 
      *         final var ids = CenFunctions.getTransitRouterRouteTablePropagations(GetTransitRouterRouteTablePropagationsArgs.builder()
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTablePropagation.transitRouterRouteTableId())
+     *             .transitRouterAttachmentResourceId(defaultNetwork.id())
+     *             .transitRouterAttachmentResourceType("VPC")
      *             .ids(defaultTransitRouterRouteTablePropagation.transitRouterAttachmentId())
      *             .build());
      * 
@@ -7008,23 +6754,23 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
-     * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
      * import com.pulumi.alicloud.cen.TransitRouterArgs;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouter;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouterArgs;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachment;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachmentArgs;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
+     * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTable;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTableArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagation;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagationArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTablePropagationsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -7041,13 +6787,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = ExpressconnectFunctions.getPhysicalConnections(GetPhysicalConnectionsArgs.builder()
-     *             .nameRegex("^preserved-NODELETING")
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
-     *             .min(1)
-     *             .max(2999)
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
+     *             .build());
+     * 
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -7059,25 +6822,21 @@ public final class CenFunctions {
      *             .cenId(defaultInstance.id())
      *             .build());
      * 
-     *         var defaultVirtualBorderRouter = new VirtualBorderRouter("defaultVirtualBorderRouter", VirtualBorderRouterArgs.builder()
-     *             .localGatewayIp("10.0.0.1")
-     *             .peerGatewayIp("10.0.0.2")
-     *             .peeringSubnetMask("255.255.255.252")
-     *             .physicalConnectionId(default_.connections()[0].id())
-     *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.get("id"))
-     *             .minRxInterval(1000)
-     *             .minTxInterval(1000)
-     *             .detectMultiplier(10)
-     *             .build());
-     * 
-     *         var defaultTransitRouterVbrAttachment = new TransitRouterVbrAttachment("defaultTransitRouterVbrAttachment", TransitRouterVbrAttachmentArgs.builder()
+     *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
-     *             .vbrId(defaultVirtualBorderRouter.id())
-     *             .autoPublishRouteEnabled(true)
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
+     *             .zoneMappings(            
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
+     *                     .build(),
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
+     *                     .build())
      *             .build());
      * 
      *         var defaultTransitRouterRouteTable = new TransitRouterRouteTable("defaultTransitRouterRouteTable", TransitRouterRouteTableArgs.builder()
@@ -7086,12 +6845,14 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultTransitRouterRouteTablePropagation = new TransitRouterRouteTablePropagation("defaultTransitRouterRouteTablePropagation", TransitRouterRouteTablePropagationArgs.builder()
-     *             .transitRouterAttachmentId(defaultTransitRouterVbrAttachment.transitRouterAttachmentId())
+     *             .transitRouterAttachmentId(defaultTransitRouterVpcAttachment.transitRouterAttachmentId())
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTable.transitRouterRouteTableId())
      *             .build());
      * 
      *         final var ids = CenFunctions.getTransitRouterRouteTablePropagations(GetTransitRouterRouteTablePropagationsArgs.builder()
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTablePropagation.transitRouterRouteTableId())
+     *             .transitRouterAttachmentResourceId(defaultNetwork.id())
+     *             .transitRouterAttachmentResourceType("VPC")
      *             .ids(defaultTransitRouterRouteTablePropagation.transitRouterAttachmentId())
      *             .build());
      * 
@@ -7121,23 +6882,23 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
-     * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
      * import com.pulumi.alicloud.cen.TransitRouterArgs;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouter;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouterArgs;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachment;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachmentArgs;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
+     * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTable;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTableArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagation;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagationArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTablePropagationsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -7154,13 +6915,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = ExpressconnectFunctions.getPhysicalConnections(GetPhysicalConnectionsArgs.builder()
-     *             .nameRegex("^preserved-NODELETING")
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
-     *             .min(1)
-     *             .max(2999)
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
+     *             .build());
+     * 
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -7172,25 +6950,21 @@ public final class CenFunctions {
      *             .cenId(defaultInstance.id())
      *             .build());
      * 
-     *         var defaultVirtualBorderRouter = new VirtualBorderRouter("defaultVirtualBorderRouter", VirtualBorderRouterArgs.builder()
-     *             .localGatewayIp("10.0.0.1")
-     *             .peerGatewayIp("10.0.0.2")
-     *             .peeringSubnetMask("255.255.255.252")
-     *             .physicalConnectionId(default_.connections()[0].id())
-     *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.get("id"))
-     *             .minRxInterval(1000)
-     *             .minTxInterval(1000)
-     *             .detectMultiplier(10)
-     *             .build());
-     * 
-     *         var defaultTransitRouterVbrAttachment = new TransitRouterVbrAttachment("defaultTransitRouterVbrAttachment", TransitRouterVbrAttachmentArgs.builder()
+     *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
-     *             .vbrId(defaultVirtualBorderRouter.id())
-     *             .autoPublishRouteEnabled(true)
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
+     *             .zoneMappings(            
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
+     *                     .build(),
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
+     *                     .build())
      *             .build());
      * 
      *         var defaultTransitRouterRouteTable = new TransitRouterRouteTable("defaultTransitRouterRouteTable", TransitRouterRouteTableArgs.builder()
@@ -7199,12 +6973,14 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultTransitRouterRouteTablePropagation = new TransitRouterRouteTablePropagation("defaultTransitRouterRouteTablePropagation", TransitRouterRouteTablePropagationArgs.builder()
-     *             .transitRouterAttachmentId(defaultTransitRouterVbrAttachment.transitRouterAttachmentId())
+     *             .transitRouterAttachmentId(defaultTransitRouterVpcAttachment.transitRouterAttachmentId())
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTable.transitRouterRouteTableId())
      *             .build());
      * 
      *         final var ids = CenFunctions.getTransitRouterRouteTablePropagations(GetTransitRouterRouteTablePropagationsArgs.builder()
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTablePropagation.transitRouterRouteTableId())
+     *             .transitRouterAttachmentResourceId(defaultNetwork.id())
+     *             .transitRouterAttachmentResourceType("VPC")
      *             .ids(defaultTransitRouterRouteTablePropagation.transitRouterAttachmentId())
      *             .build());
      * 
@@ -7234,23 +7010,23 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
-     * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
      * import com.pulumi.alicloud.cen.TransitRouterArgs;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouter;
-     * import com.pulumi.alicloud.expressconnect.VirtualBorderRouterArgs;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachment;
-     * import com.pulumi.alicloud.cen.TransitRouterVbrAttachmentArgs;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
+     * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
+     * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTable;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTableArgs;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagation;
      * import com.pulumi.alicloud.cen.TransitRouterRouteTablePropagationArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteTablePropagationsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -7267,13 +7043,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = ExpressconnectFunctions.getPhysicalConnections(GetPhysicalConnectionsArgs.builder()
-     *             .nameRegex("^preserved-NODELETING")
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
-     *             .min(1)
-     *             .max(2999)
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
+     *             .build());
+     * 
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -7285,25 +7078,21 @@ public final class CenFunctions {
      *             .cenId(defaultInstance.id())
      *             .build());
      * 
-     *         var defaultVirtualBorderRouter = new VirtualBorderRouter("defaultVirtualBorderRouter", VirtualBorderRouterArgs.builder()
-     *             .localGatewayIp("10.0.0.1")
-     *             .peerGatewayIp("10.0.0.2")
-     *             .peeringSubnetMask("255.255.255.252")
-     *             .physicalConnectionId(default_.connections()[0].id())
-     *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.get("id"))
-     *             .minRxInterval(1000)
-     *             .minTxInterval(1000)
-     *             .detectMultiplier(10)
-     *             .build());
-     * 
-     *         var defaultTransitRouterVbrAttachment = new TransitRouterVbrAttachment("defaultTransitRouterVbrAttachment", TransitRouterVbrAttachmentArgs.builder()
+     *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
-     *             .vbrId(defaultVirtualBorderRouter.id())
-     *             .autoPublishRouteEnabled(true)
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
+     *             .zoneMappings(            
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
+     *                     .build(),
+     *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
+     *                     .build())
      *             .build());
      * 
      *         var defaultTransitRouterRouteTable = new TransitRouterRouteTable("defaultTransitRouterRouteTable", TransitRouterRouteTableArgs.builder()
@@ -7312,12 +7101,14 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultTransitRouterRouteTablePropagation = new TransitRouterRouteTablePropagation("defaultTransitRouterRouteTablePropagation", TransitRouterRouteTablePropagationArgs.builder()
-     *             .transitRouterAttachmentId(defaultTransitRouterVbrAttachment.transitRouterAttachmentId())
+     *             .transitRouterAttachmentId(defaultTransitRouterVpcAttachment.transitRouterAttachmentId())
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTable.transitRouterRouteTableId())
      *             .build());
      * 
      *         final var ids = CenFunctions.getTransitRouterRouteTablePropagations(GetTransitRouterRouteTablePropagationsArgs.builder()
      *             .transitRouterRouteTableId(defaultTransitRouterRouteTablePropagation.transitRouterRouteTableId())
+     *             .transitRouterAttachmentResourceId(defaultNetwork.id())
+     *             .transitRouterAttachmentResourceType("VPC")
      *             .ids(defaultTransitRouterRouteTablePropagation.transitRouterAttachmentId())
      *             .build());
      * 
@@ -7990,9 +7781,9 @@ public final class CenFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cen/getTransitRouterService:getTransitRouterService", TypeShape.of(GetTransitRouterServiceResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      * ## Example Usage
      * 
@@ -8033,9 +7824,9 @@ public final class CenFunctions {
         return getTransitRouterVbrAttachments(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      * ## Example Usage
      * 
@@ -8076,9 +7867,9 @@ public final class CenFunctions {
         return getTransitRouterVbrAttachmentsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      * ## Example Usage
      * 
@@ -8119,9 +7910,9 @@ public final class CenFunctions {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouterVbrAttachments:getTransitRouterVbrAttachments", TypeShape.of(GetTransitRouterVbrAttachmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      * ## Example Usage
      * 
@@ -8162,9 +7953,9 @@ public final class CenFunctions {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouterVbrAttachments:getTransitRouterVbrAttachments", TypeShape.of(GetTransitRouterVbrAttachmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+     * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      * ## Example Usage
      * 
@@ -8220,11 +8011,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.AlicloudFunctions;
-     * import com.pulumi.alicloud.inputs.GetZonesArgs;
-     * import com.pulumi.alicloud.vpc.VpcFunctions;
-     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -8232,7 +8024,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
      * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpcAttachmentsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -8249,21 +8040,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
-     *             .nameRegex("^default-NODELETING$")
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
      *             .build());
      * 
-     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[0])
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
      *             .build());
      * 
-     *         final var defaultMaster = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[1])
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -8277,18 +8077,18 @@ public final class CenFunctions {
      * 
      *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
-     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
      *             .zoneMappings(            
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultMaster.vswitches()[0].id())
-     *                     .zoneId(defaultMaster.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
      *                     .build(),
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultGetSwitches.vswitches()[0].id())
-     *                     .zoneId(defaultGetSwitches.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
      *                     .build())
      *             .build());
      * 
@@ -8323,11 +8123,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.AlicloudFunctions;
-     * import com.pulumi.alicloud.inputs.GetZonesArgs;
-     * import com.pulumi.alicloud.vpc.VpcFunctions;
-     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -8335,7 +8136,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
      * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpcAttachmentsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -8352,21 +8152,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
-     *             .nameRegex("^default-NODELETING$")
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
      *             .build());
      * 
-     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[0])
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
      *             .build());
      * 
-     *         final var defaultMaster = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[1])
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -8380,18 +8189,18 @@ public final class CenFunctions {
      * 
      *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
-     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
      *             .zoneMappings(            
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultMaster.vswitches()[0].id())
-     *                     .zoneId(defaultMaster.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
      *                     .build(),
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultGetSwitches.vswitches()[0].id())
-     *                     .zoneId(defaultGetSwitches.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
      *                     .build())
      *             .build());
      * 
@@ -8426,11 +8235,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.AlicloudFunctions;
-     * import com.pulumi.alicloud.inputs.GetZonesArgs;
-     * import com.pulumi.alicloud.vpc.VpcFunctions;
-     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -8438,7 +8248,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
      * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpcAttachmentsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -8455,21 +8264,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
-     *             .nameRegex("^default-NODELETING$")
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
      *             .build());
      * 
-     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[0])
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
      *             .build());
      * 
-     *         final var defaultMaster = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[1])
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -8483,18 +8301,18 @@ public final class CenFunctions {
      * 
      *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
-     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
      *             .zoneMappings(            
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultMaster.vswitches()[0].id())
-     *                     .zoneId(defaultMaster.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
      *                     .build(),
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultGetSwitches.vswitches()[0].id())
-     *                     .zoneId(defaultGetSwitches.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
      *                     .build())
      *             .build());
      * 
@@ -8529,11 +8347,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.AlicloudFunctions;
-     * import com.pulumi.alicloud.inputs.GetZonesArgs;
-     * import com.pulumi.alicloud.vpc.VpcFunctions;
-     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -8541,7 +8360,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
      * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpcAttachmentsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -8558,21 +8376,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
-     *             .nameRegex("^default-NODELETING$")
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
      *             .build());
      * 
-     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[0])
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
      *             .build());
      * 
-     *         final var defaultMaster = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[1])
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -8586,18 +8413,18 @@ public final class CenFunctions {
      * 
      *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
-     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
      *             .zoneMappings(            
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultMaster.vswitches()[0].id())
-     *                     .zoneId(defaultMaster.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
      *                     .build(),
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultGetSwitches.vswitches()[0].id())
-     *                     .zoneId(defaultGetSwitches.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
      *                     .build())
      *             .build());
      * 
@@ -8632,11 +8459,12 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.AlicloudFunctions;
-     * import com.pulumi.alicloud.inputs.GetZonesArgs;
-     * import com.pulumi.alicloud.vpc.VpcFunctions;
-     * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
+     * import com.pulumi.alicloud.cen.CenFunctions;
+     * import com.pulumi.alicloud.cen.inputs.GetTransitRouterAvailableResourcesArgs;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -8644,7 +8472,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachment;
      * import com.pulumi.alicloud.cen.TransitRouterVpcAttachmentArgs;
      * import com.pulumi.alicloud.cen.inputs.TransitRouterVpcAttachmentZoneMappingArgs;
-     * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpcAttachmentsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -8661,21 +8488,30 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+     *         final var default = CenFunctions.getTransitRouterAvailableResources(GetTransitRouterAvailableResourcesArgs.builder()
      *             .build());
      * 
-     *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
-     *             .nameRegex("^default-NODELETING$")
+     *         final var masterZone = default_.resources()[0].masterZones()[0];
+     * 
+     *         final var slaveZone = default_.resources()[0].slaveZones()[1];
+     * 
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .vpcName(name)
+     *             .cidrBlock("192.168.0.0/16")
      *             .build());
      * 
-     *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[0])
+     *         var defaultMaster = new Switch("defaultMaster", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.1.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(masterZone)
      *             .build());
      * 
-     *         final var defaultMaster = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
-     *             .vpcId(defaultGetNetworks.ids()[0])
-     *             .zoneId(default_.ids()[1])
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .vswitchName(name)
+     *             .cidrBlock("192.168.2.0/24")
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId(slaveZone)
      *             .build());
      * 
      *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
@@ -8689,18 +8525,18 @@ public final class CenFunctions {
      * 
      *         var defaultTransitRouterVpcAttachment = new TransitRouterVpcAttachment("defaultTransitRouterVpcAttachment", TransitRouterVpcAttachmentArgs.builder()
      *             .cenId(defaultInstance.id())
-     *             .vpcId(defaultGetNetworks.ids()[0])
+     *             .vpcId(defaultNetwork.id())
      *             .transitRouterId(defaultTransitRouter.transitRouterId())
      *             .transitRouterAttachmentName(name)
      *             .transitRouterAttachmentDescription(name)
      *             .zoneMappings(            
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultMaster.vswitches()[0].id())
-     *                     .zoneId(defaultMaster.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultMaster.id())
+     *                     .zoneId(masterZone)
      *                     .build(),
      *                 TransitRouterVpcAttachmentZoneMappingArgs.builder()
-     *                     .vswitchId(defaultGetSwitches.vswitches()[0].id())
-     *                     .zoneId(defaultGetSwitches.vswitches()[0].zoneId())
+     *                     .vswitchId(defaultSwitch.id())
+     *                     .zoneId(slaveZone)
      *                     .build())
      *             .build());
      * 
@@ -8751,7 +8587,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpnAttachmentArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpnAttachmentsArgs;
-     * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -8786,9 +8621,7 @@ public final class CenFunctions {
      *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
      *             .ipAddress("1.1.1.8")
      *             .customerGatewayName(name)
-     *             .build(), CustomResourceOptions.builder()
-     *                 .dependsOn(defaultTransitRouterCidr)
-     *                 .build());
+     *             .build());
      * 
      *         var defaultGatewayVpnAttachment = new GatewayVpnAttachment("defaultGatewayVpnAttachment", GatewayVpnAttachmentArgs.builder()
      *             .networkType("public")
@@ -8908,7 +8741,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpnAttachmentArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpnAttachmentsArgs;
-     * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -8943,9 +8775,7 @@ public final class CenFunctions {
      *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
      *             .ipAddress("1.1.1.8")
      *             .customerGatewayName(name)
-     *             .build(), CustomResourceOptions.builder()
-     *                 .dependsOn(defaultTransitRouterCidr)
-     *                 .build());
+     *             .build());
      * 
      *         var defaultGatewayVpnAttachment = new GatewayVpnAttachment("defaultGatewayVpnAttachment", GatewayVpnAttachmentArgs.builder()
      *             .networkType("public")
@@ -9065,7 +8895,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpnAttachmentArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpnAttachmentsArgs;
-     * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -9100,9 +8929,7 @@ public final class CenFunctions {
      *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
      *             .ipAddress("1.1.1.8")
      *             .customerGatewayName(name)
-     *             .build(), CustomResourceOptions.builder()
-     *                 .dependsOn(defaultTransitRouterCidr)
-     *                 .build());
+     *             .build());
      * 
      *         var defaultGatewayVpnAttachment = new GatewayVpnAttachment("defaultGatewayVpnAttachment", GatewayVpnAttachmentArgs.builder()
      *             .networkType("public")
@@ -9222,7 +9049,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpnAttachmentArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpnAttachmentsArgs;
-     * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -9257,9 +9083,7 @@ public final class CenFunctions {
      *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
      *             .ipAddress("1.1.1.8")
      *             .customerGatewayName(name)
-     *             .build(), CustomResourceOptions.builder()
-     *                 .dependsOn(defaultTransitRouterCidr)
-     *                 .build());
+     *             .build());
      * 
      *         var defaultGatewayVpnAttachment = new GatewayVpnAttachment("defaultGatewayVpnAttachment", GatewayVpnAttachmentArgs.builder()
      *             .networkType("public")
@@ -9379,7 +9203,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpnAttachmentArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpnAttachmentsArgs;
-     * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -9414,9 +9237,7 @@ public final class CenFunctions {
      *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
      *             .ipAddress("1.1.1.8")
      *             .customerGatewayName(name)
-     *             .build(), CustomResourceOptions.builder()
-     *                 .dependsOn(defaultTransitRouterCidr)
-     *                 .build());
+     *             .build());
      * 
      *         var defaultGatewayVpnAttachment = new GatewayVpnAttachment("defaultGatewayVpnAttachment", GatewayVpnAttachmentArgs.builder()
      *             .networkType("public")
@@ -9536,7 +9357,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpnAttachmentArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpnAttachmentsArgs;
-     * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -9571,9 +9391,7 @@ public final class CenFunctions {
      *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
      *             .ipAddress("1.1.1.8")
      *             .customerGatewayName(name)
-     *             .build(), CustomResourceOptions.builder()
-     *                 .dependsOn(defaultTransitRouterCidr)
-     *                 .build());
+     *             .build());
      * 
      *         var defaultGatewayVpnAttachment = new GatewayVpnAttachment("defaultGatewayVpnAttachment", GatewayVpnAttachmentArgs.builder()
      *             .networkType("public")
@@ -9693,7 +9511,6 @@ public final class CenFunctions {
      * import com.pulumi.alicloud.cen.TransitRouterVpnAttachmentArgs;
      * import com.pulumi.alicloud.cen.CenFunctions;
      * import com.pulumi.alicloud.cen.inputs.GetTransitRouterVpnAttachmentsArgs;
-     * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -9728,9 +9545,7 @@ public final class CenFunctions {
      *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
      *             .ipAddress("1.1.1.8")
      *             .customerGatewayName(name)
-     *             .build(), CustomResourceOptions.builder()
-     *                 .dependsOn(defaultTransitRouterCidr)
-     *                 .build());
+     *             .build());
      * 
      *         var defaultGatewayVpnAttachment = new GatewayVpnAttachment("defaultGatewayVpnAttachment", GatewayVpnAttachmentArgs.builder()
      *             .networkType("public")
@@ -9819,215 +9634,45 @@ public final class CenFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cen/getTransitRouterVpnAttachments:getTransitRouterVpnAttachments", TypeShape.of(GetTransitRouterVpnAttachmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRoutersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouters(GetTransitRoutersArgs.builder()
-     *             .cenId("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRoutersType", default_.transitRouters()[0].type());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRoutersResult> getTransitRouters(GetTransitRoutersArgs args) {
         return getTransitRouters(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRoutersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouters(GetTransitRoutersArgs.builder()
-     *             .cenId("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRoutersType", default_.transitRouters()[0].type());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static CompletableFuture<GetTransitRoutersResult> getTransitRoutersPlain(GetTransitRoutersPlainArgs args) {
         return getTransitRoutersPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRoutersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouters(GetTransitRoutersArgs.builder()
-     *             .cenId("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRoutersType", default_.transitRouters()[0].type());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRoutersResult> getTransitRouters(GetTransitRoutersArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouters:getTransitRouters", TypeShape.of(GetTransitRoutersResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRoutersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouters(GetTransitRoutersArgs.builder()
-     *             .cenId("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRoutersType", default_.transitRouters()[0].type());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static Output<GetTransitRoutersResult> getTransitRouters(GetTransitRoutersArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:cen/getTransitRouters:getTransitRouters", TypeShape.of(GetTransitRoutersResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+     * This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
      * 
-     * &gt; **NOTE:** Available in 1.126.0+
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cen.CenFunctions;
-     * import com.pulumi.alicloud.cen.inputs.GetTransitRoutersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var default = CenFunctions.getTransitRouters(GetTransitRoutersArgs.builder()
-     *             .cenId("cen-id1")
-     *             .build());
-     * 
-     *         ctx.export("firstTransitRoutersType", default_.transitRouters()[0].type());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.126.0+
      * 
      */
     public static CompletableFuture<GetTransitRoutersResult> getTransitRoutersPlain(GetTransitRoutersPlainArgs args, InvokeOptions options) {
@@ -10036,7 +9681,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN VBR Health Checks available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0.
      * 
      */
     public static Output<GetVbrHealthChecksResult> getVbrHealthChecks(GetVbrHealthChecksArgs args) {
@@ -10045,7 +9690,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN VBR Health Checks available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0.
      * 
      */
     public static CompletableFuture<GetVbrHealthChecksResult> getVbrHealthChecksPlain(GetVbrHealthChecksPlainArgs args) {
@@ -10054,7 +9699,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN VBR Health Checks available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0.
      * 
      */
     public static Output<GetVbrHealthChecksResult> getVbrHealthChecks(GetVbrHealthChecksArgs args, InvokeOptions options) {
@@ -10063,7 +9708,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN VBR Health Checks available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0.
      * 
      */
     public static Output<GetVbrHealthChecksResult> getVbrHealthChecks(GetVbrHealthChecksArgs args, InvokeOutputOptions options) {
@@ -10072,7 +9717,7 @@ public final class CenFunctions {
     /**
      * This data source provides CEN VBR Health Checks available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.98.0+
+     * &gt; **NOTE:** Available since v1.98.0.
      * 
      */
     public static CompletableFuture<GetVbrHealthChecksResult> getVbrHealthChecksPlain(GetVbrHealthChecksPlainArgs args, InvokeOptions options) {

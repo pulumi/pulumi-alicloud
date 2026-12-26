@@ -32,14 +32,14 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * ClientCaCertificate Id.
+     * (String) ClientCaCertificate Id.
      * 
      */
     @Import(name="clientCaCertId")
     private @Nullable Output<String> clientCaCertId;
 
     /**
-     * @return ClientCaCertificate Id.
+     * @return (String) ClientCaCertificate Id.
      * 
      */
     public Optional<Output<String>> clientCaCertId() {
@@ -77,18 +77,48 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
         return Optional.ofNullable(this.createTime);
+    }
+
+    /**
+     * (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+     * 
+     */
+    @Import(name="fingerprintSha256")
+    private @Nullable Output<String> fingerprintSha256;
+
+    /**
+     * @return (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+     * 
+     */
+    public Optional<Output<String>> fingerprintSha256() {
+        return Optional.ofNullable(this.fingerprintSha256);
+    }
+
+    /**
+     * (String, Available since v2.8.0) The serial number of the client CA certificate.
+     * 
+     */
+    @Import(name="serialNumber")
+    private @Nullable Output<String> serialNumber;
+
+    /**
+     * @return (String, Available since v2.8.0) The serial number of the client CA certificate.
+     * 
+     */
+    public Optional<Output<String>> serialNumber() {
+        return Optional.ofNullable(this.serialNumber);
     }
 
     /**
@@ -107,14 +137,14 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Certificate status.
+     * (String) Certificate status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Certificate status.
+     * @return (String) Certificate status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -129,6 +159,8 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
         this.clientCaCertName = $.clientCaCertName;
         this.clientCaCertificateHostnames = $.clientCaCertificateHostnames;
         this.createTime = $.createTime;
+        this.fingerprintSha256 = $.fingerprintSha256;
+        this.serialNumber = $.serialNumber;
         this.siteId = $.siteId;
         this.status = $.status;
     }
@@ -173,7 +205,7 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clientCaCertId ClientCaCertificate Id.
+         * @param clientCaCertId (String) ClientCaCertificate Id.
          * 
          * @return builder
          * 
@@ -184,7 +216,7 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param clientCaCertId ClientCaCertificate Id.
+         * @param clientCaCertId (String) ClientCaCertificate Id.
          * 
          * @return builder
          * 
@@ -246,7 +278,7 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -257,13 +289,55 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
          */
         public Builder createTime(String createTime) {
             return createTime(Output.of(createTime));
+        }
+
+        /**
+         * @param fingerprintSha256 (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fingerprintSha256(@Nullable Output<String> fingerprintSha256) {
+            $.fingerprintSha256 = fingerprintSha256;
+            return this;
+        }
+
+        /**
+         * @param fingerprintSha256 (String, Available since v2.8.0) The SHA256 fingerprint of the client CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fingerprintSha256(String fingerprintSha256) {
+            return fingerprintSha256(Output.of(fingerprintSha256));
+        }
+
+        /**
+         * @param serialNumber (String, Available since v2.8.0) The serial number of the client CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serialNumber(@Nullable Output<String> serialNumber) {
+            $.serialNumber = serialNumber;
+            return this;
+        }
+
+        /**
+         * @param serialNumber (String, Available since v2.8.0) The serial number of the client CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serialNumber(String serialNumber) {
+            return serialNumber(Output.of(serialNumber));
         }
 
         /**
@@ -288,7 +362,7 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Certificate status.
+         * @param status (String) Certificate status.
          * 
          * @return builder
          * 
@@ -299,7 +373,7 @@ public final class ClientCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Certificate status.
+         * @param status (String) Certificate status.
          * 
          * @return builder
          * 

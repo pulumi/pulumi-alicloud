@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DhcpOptionsSetAssociateVpc {
     /**
-     * @return The status of the VPC associated with the DHCP option set.
+     * @return (String) The status of the VPC associated with the DHCP option set.
      * 
      */
     private @Nullable String associateStatus;
@@ -25,7 +25,7 @@ public final class DhcpOptionsSetAssociateVpc {
 
     private DhcpOptionsSetAssociateVpc() {}
     /**
-     * @return The status of the VPC associated with the DHCP option set.
+     * @return (String) The status of the VPC associated with the DHCP option set.
      * 
      */
     public Optional<String> associateStatus() {

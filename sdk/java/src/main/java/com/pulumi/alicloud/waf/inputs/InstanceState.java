@@ -17,14 +17,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     public static final InstanceState Empty = new InstanceState();
 
     /**
-     * Specify whether big screen is supported. Valid values: [&#34;0&#34;, &#34;1&#34;]. &#34;0&#34; for false and &#34;1&#34; for true.
+     * Specify whether big screen is supported. Valid values: `0`, `1`. &#34;0&#34; for false and &#34;1&#34; for true.
      * 
      */
     @Import(name="bigScreen")
     private @Nullable Output<String> bigScreen;
 
     /**
-     * @return Specify whether big screen is supported. Valid values: [&#34;0&#34;, &#34;1&#34;]. &#34;0&#34; for false and &#34;1&#34; for true.
+     * @return Specify whether big screen is supported. Valid values: `0`, `1`. &#34;0&#34; for false and &#34;1&#34; for true.
      * 
      */
     public Optional<Output<String>> bigScreen() {
@@ -47,14 +47,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The extra bandwidth. Unit: Mbit/s.
+     * The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
      * 
      */
     @Import(name="extBandwidth")
     private @Nullable Output<String> extBandwidth;
 
     /**
-     * @return The extra bandwidth. Unit: Mbit/s.
+     * @return The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
      * 
      */
     public Optional<Output<String>> extBandwidth() {
@@ -77,14 +77,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+     * Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
      * 
      */
     @Import(name="logStorage")
     private @Nullable Output<String> logStorage;
 
     /**
-     * @return Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+     * @return Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
      * 
      */
     public Optional<Output<String>> logStorage() {
@@ -92,14 +92,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Log storage period. Unit: day. Valid values: [180, 360].
+     * Log storage period. Unit: day. Valid values: `180`, `360`.
      * 
      */
     @Import(name="logTime")
     private @Nullable Output<String> logTime;
 
     /**
-     * @return Log storage period. Unit: day. Valid values: [180, 360].
+     * @return Log storage period. Unit: day. Valid values: `180`, `360`.
      * 
      */
     public Optional<Output<String>> logTime() {
@@ -107,14 +107,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of configuration change. Valid value: Upgrade.
+     * Type of configuration change. Valid value: `Upgrade`.
      * 
      */
     @Import(name="modifyType")
     private @Nullable Output<String> modifyType;
 
     /**
-     * @return Type of configuration change. Valid value: Upgrade.
+     * @return Type of configuration change. Valid value: `Upgrade`.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -123,8 +123,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Subscription plan:
-     * * China site customers can purchase the following versions of China Mainland region, valid values: [&#34;version3&#34;, &#34;version4&#34;, &#34;version5&#34;].
-     * * China site customers can purchase the following versions of International region, valid values: [&#34;versionProAsia&#34;, &#34;versionBusinessAsia&#34;, &#34;versionEnterpriseAsia&#34;]
+     * * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+     * * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
      * * International site customers can purchase the following versions of China Mainland region: [&#34;versionProChina&#34;, &#34;versionBusinessChina&#34;, &#34;versionEnterpriseChina&#34;]
      * * International site customers can purchase the following versions of International region: [&#34;versionPro&#34;, &#34;versionBusiness&#34;, &#34;versionEnterprise&#34;].
      * 
@@ -134,8 +134,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Subscription plan:
-     * * China site customers can purchase the following versions of China Mainland region, valid values: [&#34;version3&#34;, &#34;version4&#34;, &#34;version5&#34;].
-     * * China site customers can purchase the following versions of International region, valid values: [&#34;versionProAsia&#34;, &#34;versionBusinessAsia&#34;, &#34;versionEnterpriseAsia&#34;]
+     * * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+     * * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
      * * International site customers can purchase the following versions of China Mainland region: [&#34;versionProChina&#34;, &#34;versionBusinessChina&#34;, &#34;versionEnterpriseChina&#34;]
      * * International site customers can purchase the following versions of International region: [&#34;versionPro&#34;, &#34;versionBusiness&#34;, &#34;versionEnterprise&#34;].
      * 
@@ -160,14 +160,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specify whether professional service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+     * Specify whether professional service is supported. Valid values: `true`, `false`
      * 
      */
     @Import(name="prefessionalService")
     private @Nullable Output<String> prefessionalService;
 
     /**
-     * @return Specify whether professional service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+     * @return Specify whether professional service is supported. Valid values: `true`, `false`
      * 
      */
     public Optional<Output<String>> prefessionalService() {
@@ -207,7 +207,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * Renewal status of WAF service. Valid values:
      * * AutoRenewal: The service time of WAF is renewed automatically.
-     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: &#34;On&#34; and &#34;Off&#34;. Default to &#34;Off&#34;.
+     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     @Import(name="renewalStatus")
@@ -216,7 +216,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return Renewal status of WAF service. Valid values:
      * * AutoRenewal: The service time of WAF is renewed automatically.
-     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: &#34;On&#34; and &#34;Off&#34;. Default to &#34;Off&#34;.
+     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     public Optional<Output<String>> renewalStatus() {
@@ -239,14 +239,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the instance.
+     * (Int) The status of the instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the instance.
+     * @return (Int) The status of the instance.
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -254,14 +254,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Subscription of WAF service. Valid values: [&#34;Subscription&#34;, &#34;PayAsYouGo&#34;].
+     * Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     @Import(name="subscriptionType")
     private @Nullable Output<String> subscriptionType;
 
     /**
-     * @return Subscription of WAF service. Valid values: [&#34;Subscription&#34;, &#34;PayAsYouGo&#34;].
+     * @return Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> subscriptionType() {
@@ -269,14 +269,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specify whether Log service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+     * Specify whether Log service is supported. Valid values: `true`, `false`
      * 
      */
     @Import(name="wafLog")
     private @Nullable Output<String> wafLog;
 
     /**
-     * @return Specify whether Log service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+     * @return Specify whether Log service is supported. Valid values: `true`, `false`
      * 
      */
     public Optional<Output<String>> wafLog() {
@@ -324,7 +324,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bigScreen Specify whether big screen is supported. Valid values: [&#34;0&#34;, &#34;1&#34;]. &#34;0&#34; for false and &#34;1&#34; for true.
+         * @param bigScreen Specify whether big screen is supported. Valid values: `0`, `1`. &#34;0&#34; for false and &#34;1&#34; for true.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bigScreen Specify whether big screen is supported. Valid values: [&#34;0&#34;, &#34;1&#34;]. &#34;0&#34; for false and &#34;1&#34; for true.
+         * @param bigScreen Specify whether big screen is supported. Valid values: `0`, `1`. &#34;0&#34; for false and &#34;1&#34; for true.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param extBandwidth The extra bandwidth. Unit: Mbit/s.
+         * @param extBandwidth The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
          * 
          * @return builder
          * 
@@ -377,7 +377,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param extBandwidth The extra bandwidth. Unit: Mbit/s.
+         * @param extBandwidth The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logStorage Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+         * @param logStorage Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
          * 
          * @return builder
          * 
@@ -419,7 +419,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logStorage Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+         * @param logStorage Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
          * 
          * @return builder
          * 
@@ -429,7 +429,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logTime Log storage period. Unit: day. Valid values: [180, 360].
+         * @param logTime Log storage period. Unit: day. Valid values: `180`, `360`.
          * 
          * @return builder
          * 
@@ -440,7 +440,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logTime Log storage period. Unit: day. Valid values: [180, 360].
+         * @param logTime Log storage period. Unit: day. Valid values: `180`, `360`.
          * 
          * @return builder
          * 
@@ -450,7 +450,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType Type of configuration change. Valid value: Upgrade.
+         * @param modifyType Type of configuration change. Valid value: `Upgrade`.
          * 
          * @return builder
          * 
@@ -461,7 +461,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType Type of configuration change. Valid value: Upgrade.
+         * @param modifyType Type of configuration change. Valid value: `Upgrade`.
          * 
          * @return builder
          * 
@@ -472,8 +472,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param packageCode Subscription plan:
-         * * China site customers can purchase the following versions of China Mainland region, valid values: [&#34;version3&#34;, &#34;version4&#34;, &#34;version5&#34;].
-         * * China site customers can purchase the following versions of International region, valid values: [&#34;versionProAsia&#34;, &#34;versionBusinessAsia&#34;, &#34;versionEnterpriseAsia&#34;]
+         * * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+         * * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
          * * International site customers can purchase the following versions of China Mainland region: [&#34;versionProChina&#34;, &#34;versionBusinessChina&#34;, &#34;versionEnterpriseChina&#34;]
          * * International site customers can purchase the following versions of International region: [&#34;versionPro&#34;, &#34;versionBusiness&#34;, &#34;versionEnterprise&#34;].
          * 
@@ -487,8 +487,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param packageCode Subscription plan:
-         * * China site customers can purchase the following versions of China Mainland region, valid values: [&#34;version3&#34;, &#34;version4&#34;, &#34;version5&#34;].
-         * * China site customers can purchase the following versions of International region, valid values: [&#34;versionProAsia&#34;, &#34;versionBusinessAsia&#34;, &#34;versionEnterpriseAsia&#34;]
+         * * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+         * * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
          * * International site customers can purchase the following versions of China Mainland region: [&#34;versionProChina&#34;, &#34;versionBusinessChina&#34;, &#34;versionEnterpriseChina&#34;]
          * * International site customers can purchase the following versions of International region: [&#34;versionPro&#34;, &#34;versionBusiness&#34;, &#34;versionEnterprise&#34;].
          * 
@@ -521,7 +521,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param prefessionalService Specify whether professional service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+         * @param prefessionalService Specify whether professional service is supported. Valid values: `true`, `false`
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param prefessionalService Specify whether professional service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+         * @param prefessionalService Specify whether professional service is supported. Valid values: `true`, `false`
          * 
          * @return builder
          * 
@@ -586,7 +586,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param renewalStatus Renewal status of WAF service. Valid values:
          * * AutoRenewal: The service time of WAF is renewed automatically.
-         * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: &#34;On&#34; and &#34;Off&#34;. Default to &#34;Off&#34;.
+         * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
          * 
          * @return builder
          * 
@@ -599,7 +599,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param renewalStatus Renewal status of WAF service. Valid values:
          * * AutoRenewal: The service time of WAF is renewed automatically.
-         * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: &#34;On&#34; and &#34;Off&#34;. Default to &#34;Off&#34;.
+         * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
          * 
          * @return builder
          * 
@@ -630,7 +630,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the instance.
+         * @param status (Int) The status of the instance.
          * 
          * @return builder
          * 
@@ -641,7 +641,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the instance.
+         * @param status (Int) The status of the instance.
          * 
          * @return builder
          * 
@@ -651,7 +651,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subscriptionType Subscription of WAF service. Valid values: [&#34;Subscription&#34;, &#34;PayAsYouGo&#34;].
+         * @param subscriptionType Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -662,7 +662,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subscriptionType Subscription of WAF service. Valid values: [&#34;Subscription&#34;, &#34;PayAsYouGo&#34;].
+         * @param subscriptionType Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -672,7 +672,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wafLog Specify whether Log service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+         * @param wafLog Specify whether Log service is supported. Valid values: `true`, `false`
          * 
          * @return builder
          * 
@@ -683,7 +683,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wafLog Specify whether Log service is supported. Valid values: [&#34;true&#34;, &#34;false&#34;]
+         * @param wafLog Specify whether Log service is supported. Valid values: `true`, `false`
          * 
          * @return builder
          * 

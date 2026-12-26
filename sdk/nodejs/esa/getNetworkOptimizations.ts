@@ -101,11 +101,11 @@ export interface GetNetworkOptimizationsArgs {
  */
 export interface GetNetworkOptimizationsResult {
     /**
-     * The ID of the Configuration.
+     * (String) The ID of the Configuration.
      */
     readonly configId?: string;
     /**
-     * The type of the Configuration.
+     * (String) The type of the Configuration.
      */
     readonly configType?: string;
     /**
@@ -115,21 +115,21 @@ export interface GetNetworkOptimizationsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Network Optimization names.
+     * (List) A list of Network Optimization names.
      */
     readonly names: string[];
     /**
-     * A list of Network Optimizations. Each element contains the following attributes:
+     * A list of Network Optimizations.
      */
     readonly optimizations: outputs.esa.GetNetworkOptimizationsOptimization[];
     readonly outputFile?: string;
     /**
-     * Rule name.
+     * (String) Rule name.
      */
     readonly ruleName?: string;
     readonly siteId: string;
     /**
-     * The version of the site.
+     * (Int) The version of the site.
      */
     readonly siteVersion?: number;
 }

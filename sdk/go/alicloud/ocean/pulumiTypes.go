@@ -14,33 +14,33 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetBaseInstancesInstance struct {
-	// The product code of the OceanBase cluster.
+	// (String) The product code of the OceanBase cluster.
 	CommodityCode string `pulumi:"commodityCode"`
-	// The number of CPU cores of the cluster.
+	// (Int) The number of CPU cores of the cluster.
 	Cpu int `pulumi:"cpu"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The size of the storage space, in GB.
+	// (String) The size of the storage space, in GB.
 	DiskSize string `pulumi:"diskSize"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
-	// Cluster specification information.
+	// (String) Cluster specification information.
 	InstanceClass string `pulumi:"instanceClass"`
 	// OceanBase cluster ID.
 	InstanceId string `pulumi:"instanceId"`
-	// OceanBase cluster name.
+	// OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
 	InstanceName string `pulumi:"instanceName"`
-	// The number of nodes in the cluster.
+	// (String) The number of nodes in the cluster.
 	NodeNum string `pulumi:"nodeNum"`
-	// The payment method of the instance.
+	// (String) The payment method of the instance.
 	PaymentType string `pulumi:"paymentType"`
 	// The ID of the enterprise resource group to which the instance resides.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Series of OceanBase clusters.
+	// (String) Series of OceanBase clusters.
 	Series string `pulumi:"series"`
-	// The status of the resource.
+	// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
 	Status string `pulumi:"status"`
-	// Information about the zone where the cluster is deployed.
+	// (List) Information about the zone where the cluster is deployed.
 	Zones []string `pulumi:"zones"`
 }
 
@@ -56,33 +56,33 @@ type GetBaseInstancesInstanceInput interface {
 }
 
 type GetBaseInstancesInstanceArgs struct {
-	// The product code of the OceanBase cluster.
+	// (String) The product code of the OceanBase cluster.
 	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
-	// The number of CPU cores of the cluster.
+	// (Int) The number of CPU cores of the cluster.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The size of the storage space, in GB.
+	// (String) The size of the storage space, in GB.
 	DiskSize pulumi.StringInput `pulumi:"diskSize"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Cluster specification information.
+	// (String) Cluster specification information.
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
 	// OceanBase cluster ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// OceanBase cluster name.
+	// OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The number of nodes in the cluster.
+	// (String) The number of nodes in the cluster.
 	NodeNum pulumi.StringInput `pulumi:"nodeNum"`
-	// The payment method of the instance.
+	// (String) The payment method of the instance.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
 	// The ID of the enterprise resource group to which the instance resides.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Series of OceanBase clusters.
+	// (String) Series of OceanBase clusters.
 	Series pulumi.StringInput `pulumi:"series"`
-	// The status of the resource.
+	// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Information about the zone where the cluster is deployed.
+	// (List) Information about the zone where the cluster is deployed.
 	Zones pulumi.StringArrayInput `pulumi:"zones"`
 }
 
@@ -137,32 +137,32 @@ func (o GetBaseInstancesInstanceOutput) ToGetBaseInstancesInstanceOutputWithCont
 	return o
 }
 
-// The product code of the OceanBase cluster.
+// (String) The product code of the OceanBase cluster.
 func (o GetBaseInstancesInstanceOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
-// The number of CPU cores of the cluster.
+// (Int) The number of CPU cores of the cluster.
 func (o GetBaseInstancesInstanceOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetBaseInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The size of the storage space, in GB.
+// (String) The size of the storage space, in GB.
 func (o GetBaseInstancesInstanceOutput) DiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.DiskSize }).(pulumi.StringOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetBaseInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Cluster specification information.
+// (String) Cluster specification information.
 func (o GetBaseInstancesInstanceOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.InstanceClass }).(pulumi.StringOutput)
 }
@@ -172,17 +172,17 @@ func (o GetBaseInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// OceanBase cluster name.
+// OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
 func (o GetBaseInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The number of nodes in the cluster.
+// (String) The number of nodes in the cluster.
 func (o GetBaseInstancesInstanceOutput) NodeNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.NodeNum }).(pulumi.StringOutput)
 }
 
-// The payment method of the instance.
+// (String) The payment method of the instance.
 func (o GetBaseInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -192,17 +192,17 @@ func (o GetBaseInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Series of OceanBase clusters.
+// (String) Series of OceanBase clusters.
 func (o GetBaseInstancesInstanceOutput) Series() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.Series }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
 func (o GetBaseInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Information about the zone where the cluster is deployed.
+// (List) Information about the zone where the cluster is deployed.
 func (o GetBaseInstancesInstanceOutput) Zones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBaseInstancesInstance) []string { return v.Zones }).(pulumi.StringArrayOutput)
 }

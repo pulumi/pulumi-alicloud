@@ -211,11 +211,11 @@ type PrometheusMonitoring struct {
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
 	// Yaml configuration for monitoring.
 	ConfigYaml pulumi.StringOutput `pulumi:"configYaml"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	MonitoringName pulumi.StringOutput `pulumi:"monitoringName"`
 	// Valid values: `stop`, `run`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -262,11 +262,11 @@ type prometheusMonitoringState struct {
 	ClusterId *string `pulumi:"clusterId"`
 	// Yaml configuration for monitoring.
 	ConfigYaml *string `pulumi:"configYaml"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	MonitoringName *string `pulumi:"monitoringName"`
 	// Valid values: `stop`, `run`.
 	Status *string `pulumi:"status"`
-	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
 	Type *string `pulumi:"type"`
 }
 
@@ -275,11 +275,11 @@ type PrometheusMonitoringState struct {
 	ClusterId pulumi.StringPtrInput
 	// Yaml configuration for monitoring.
 	ConfigYaml pulumi.StringPtrInput
-	// The name of the resource.
+	// (String) The name of the resource.
 	MonitoringName pulumi.StringPtrInput
 	// Valid values: `stop`, `run`.
 	Status pulumi.StringPtrInput
-	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
 	Type pulumi.StringPtrInput
 }
 
@@ -300,7 +300,7 @@ type prometheusMonitoringArgs struct {
 	ConfigYaml string `pulumi:"configYaml"`
 	// Valid values: `stop`, `run`.
 	Status *string `pulumi:"status"`
-	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
 	Type string `pulumi:"type"`
 }
 
@@ -312,7 +312,7 @@ type PrometheusMonitoringArgs struct {
 	ConfigYaml pulumi.StringInput
 	// Valid values: `stop`, `run`.
 	Status pulumi.StringPtrInput
-	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+	// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
 	Type pulumi.StringInput
 }
 
@@ -413,7 +413,7 @@ func (o PrometheusMonitoringOutput) ConfigYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusMonitoring) pulumi.StringOutput { return v.ConfigYaml }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o PrometheusMonitoringOutput) MonitoringName() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusMonitoring) pulumi.StringOutput { return v.MonitoringName }).(pulumi.StringOutput)
 }
@@ -423,7 +423,7 @@ func (o PrometheusMonitoringOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusMonitoring) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
 func (o PrometheusMonitoringOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusMonitoring) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

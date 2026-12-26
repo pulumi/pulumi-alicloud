@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ros
     /// 
     /// For information about ROS Template and how to use it, see [What is Template](https://www.alibabacloud.com/help/en/doc-detail/141851.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.108.0+.
+    /// &gt; **NOTE:** Available since v1.108.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -31,10 +31,33 @@ namespace Pulumi.AliCloud.Ros
     ///     var example = new AliCloud.Ros.Template("example", new()
     ///     {
     ///         TemplateName = "example_value",
-    ///         TemplateBody = @"    {
-    ///     \t\""ROSTemplateFormatVersion\"": \""2015-09-01\""
-    ///     }
+    ///         TemplateBody = @"{
+    ///  \""ROSTemplateFormatVersion\"": \""2015-09-01\""
+    /// }
     /// ",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Rotate old template versions when the version limit is reached
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var rotate = new AliCloud.Ros.Template("rotate", new()
+    ///     {
+    ///         TemplateName = "tf-example-rotate",
+    ///         TemplateBody = @"{
+    ///  \""ROSTemplateFormatVersion\"": \""2015-09-01\""
+    /// }
+    /// ",
+    ///         RotateStrategy = "DeleteOldestNonSharedVersionWhenLimitExceeded",
     ///     });
     /// 
     /// });
@@ -60,7 +83,19 @@ namespace Pulumi.AliCloud.Ros
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+        /// - `None`: reports an error when the number of template versions reaches the upper limit.
+        /// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+        /// 
+        /// &gt; **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        /// </summary>
+        [Output("rotateStrategy")]
+        public Output<string?> RotateStrategy { get; private set; } = null!;
+
+        /// <summary>
+        /// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `Aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
@@ -72,13 +107,13 @@ namespace Pulumi.AliCloud.Ros
         public Output<string?> TemplateBody { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         /// </summary>
         [Output("templateName")]
         public Output<string> TemplateName { get; private set; } = null!;
 
         /// <summary>
-        /// The template url.
+        /// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `TemplateBody` and `TemplateUrl` parameters, but you cannot specify both of them.
         /// </summary>
         [Output("templateUrl")]
         public Output<string?> TemplateUrl { get; private set; } = null!;
@@ -135,11 +170,23 @@ namespace Pulumi.AliCloud.Ros
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        /// <summary>
+        /// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+        /// - `None`: reports an error when the number of template versions reaches the upper limit.
+        /// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+        /// 
+        /// &gt; **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        /// </summary>
+        [Input("rotateStrategy")]
+        public Input<string>? RotateStrategy { get; set; }
+
         [Input("tags")]
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `Aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -154,13 +201,13 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? TemplateBody { get; set; }
 
         /// <summary>
-        /// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         /// </summary>
         [Input("templateName", required: true)]
         public Input<string> TemplateName { get; set; } = null!;
 
         /// <summary>
-        /// The template url.
+        /// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `TemplateBody` and `TemplateUrl` parameters, but you cannot specify both of them.
         /// </summary>
         [Input("templateUrl")]
         public Input<string>? TemplateUrl { get; set; }
@@ -179,11 +226,23 @@ namespace Pulumi.AliCloud.Ros
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        /// <summary>
+        /// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+        /// - `None`: reports an error when the number of template versions reaches the upper limit.
+        /// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+        /// 
+        /// &gt; **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        /// </summary>
+        [Input("rotateStrategy")]
+        public Input<string>? RotateStrategy { get; set; }
+
         [Input("tags")]
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `Aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -198,13 +257,13 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? TemplateBody { get; set; }
 
         /// <summary>
-        /// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         /// </summary>
         [Input("templateName")]
         public Input<string>? TemplateName { get; set; }
 
         /// <summary>
-        /// The template url.
+        /// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `TemplateBody` and `TemplateUrl` parameters, but you cannot specify both of them.
         /// </summary>
         [Input("templateUrl")]
         public Input<string>? TemplateUrl { get; set; }

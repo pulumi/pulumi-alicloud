@@ -718,7 +718,7 @@ public final class CrFunctions {
      * 
      * For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -774,7 +774,7 @@ public final class CrFunctions {
      * 
      * For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -830,7 +830,7 @@ public final class CrFunctions {
      * 
      * For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -886,7 +886,7 @@ public final class CrFunctions {
      * 
      * For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -942,7 +942,7 @@ public final class CrFunctions {
      * 
      * For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
      * 
-     * &gt; **NOTE:** Available in v1.161.0+.
+     * &gt; **NOTE:** Available since v1.161.0.
      * 
      * ## Example Usage
      * 
@@ -996,7 +996,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      */
     public static Output<GetChartNamespacesResult> getChartNamespaces(GetChartNamespacesArgs args) {
@@ -1005,7 +1005,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      */
     public static CompletableFuture<GetChartNamespacesResult> getChartNamespacesPlain(GetChartNamespacesPlainArgs args) {
@@ -1014,7 +1014,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      */
     public static Output<GetChartNamespacesResult> getChartNamespaces(GetChartNamespacesArgs args, InvokeOptions options) {
@@ -1023,7 +1023,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      */
     public static Output<GetChartNamespacesResult> getChartNamespaces(GetChartNamespacesArgs args, InvokeOutputOptions options) {
@@ -1032,7 +1032,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      */
     public static CompletableFuture<GetChartNamespacesResult> getChartNamespacesPlain(GetChartNamespacesPlainArgs args, InvokeOptions options) {
@@ -1041,7 +1041,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -1089,7 +1089,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -1137,7 +1137,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -1185,7 +1185,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -1233,7 +1233,7 @@ public final class CrFunctions {
     /**
      * This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.149.0+.
+     * &gt; **NOTE:** Available since v1.149.0+.
      * 
      * ## Example Usage
      * 
@@ -2009,11 +2009,11 @@ public final class CrFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cr/getInternetEndpoint:getInternetEndpoint", TypeShape.of(GetInternetEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry namespaces on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -2056,11 +2056,11 @@ public final class CrFunctions {
         return getNamespaces(GetNamespacesArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry namespaces on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -2103,11 +2103,11 @@ public final class CrFunctions {
         return getNamespacesPlain(GetNamespacesPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry namespaces on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -2150,11 +2150,11 @@ public final class CrFunctions {
         return getNamespaces(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry namespaces on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -2197,11 +2197,11 @@ public final class CrFunctions {
         return getNamespacesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry namespaces on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -2244,11 +2244,11 @@ public final class CrFunctions {
         return Deployment.getInstance().invoke("alicloud:cr/getNamespaces:getNamespaces", TypeShape.of(GetNamespacesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry namespaces on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -2291,11 +2291,11 @@ public final class CrFunctions {
         return Deployment.getInstance().invoke("alicloud:cr/getNamespaces:getNamespaces", TypeShape.of(GetNamespacesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry namespaces on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0+
      * 
      * ## Example Usage
      * 
@@ -2338,11 +2338,11 @@ public final class CrFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cr/getNamespaces:getNamespaces", TypeShape.of(GetNamespacesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry repositories on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0.
      * 
      * ## Example Usage
      * 
@@ -2385,11 +2385,11 @@ public final class CrFunctions {
         return getRepos(GetReposArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry repositories on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0.
      * 
      * ## Example Usage
      * 
@@ -2432,11 +2432,11 @@ public final class CrFunctions {
         return getReposPlain(GetReposPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry repositories on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0.
      * 
      * ## Example Usage
      * 
@@ -2479,11 +2479,11 @@ public final class CrFunctions {
         return getRepos(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry repositories on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0.
      * 
      * ## Example Usage
      * 
@@ -2526,11 +2526,11 @@ public final class CrFunctions {
         return getReposPlain(args, InvokeOptions.Empty);
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry repositories on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0.
      * 
      * ## Example Usage
      * 
@@ -2573,11 +2573,11 @@ public final class CrFunctions {
         return Deployment.getInstance().invoke("alicloud:cr/getRepos:getRepos", TypeShape.of(GetReposResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry repositories on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0.
      * 
      * ## Example Usage
      * 
@@ -2620,11 +2620,11 @@ public final class CrFunctions {
         return Deployment.getInstance().invoke("alicloud:cr/getRepos:getRepos", TypeShape.of(GetReposResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * &gt; **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+     * &gt; **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
      * 
      * This data source provides a list Container Registry repositories on Alibaba Cloud.
      * 
-     * &gt; **NOTE:** Available in v1.35.0+
+     * &gt; **NOTE:** Available since v1.35.0.
      * 
      * ## Example Usage
      * 
@@ -2671,7 +2671,7 @@ public final class CrFunctions {
      * 
      * For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0+
      * 
      * ## Example Usage
      * 
@@ -2716,7 +2716,7 @@ public final class CrFunctions {
      * 
      * For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0+
      * 
      * ## Example Usage
      * 
@@ -2761,7 +2761,7 @@ public final class CrFunctions {
      * 
      * For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0+
      * 
      * ## Example Usage
      * 
@@ -2806,7 +2806,7 @@ public final class CrFunctions {
      * 
      * For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0+
      * 
      * ## Example Usage
      * 
@@ -2851,7 +2851,7 @@ public final class CrFunctions {
      * 
      * For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
      * 
-     * &gt; **NOTE:** Available in v1.116.0+
+     * &gt; **NOTE:** Available since v1.116.0+
      * 
      * ## Example Usage
      * 
@@ -2894,7 +2894,7 @@ public final class CrFunctions {
     /**
      * This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.199.0+.
+     * &gt; **NOTE:** Available since v1.199.0+.
      * 
      * ## Example Usage
      * 
@@ -2941,7 +2941,7 @@ public final class CrFunctions {
     /**
      * This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.199.0+.
+     * &gt; **NOTE:** Available since v1.199.0+.
      * 
      * ## Example Usage
      * 
@@ -2988,7 +2988,7 @@ public final class CrFunctions {
     /**
      * This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.199.0+.
+     * &gt; **NOTE:** Available since v1.199.0+.
      * 
      * ## Example Usage
      * 
@@ -3035,7 +3035,7 @@ public final class CrFunctions {
     /**
      * This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.199.0+.
+     * &gt; **NOTE:** Available since v1.199.0+.
      * 
      * ## Example Usage
      * 
@@ -3082,7 +3082,7 @@ public final class CrFunctions {
     /**
      * This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.199.0+.
+     * &gt; **NOTE:** Available since v1.199.0+.
      * 
      * ## Example Usage
      * 

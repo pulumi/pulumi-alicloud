@@ -22,23 +22,26 @@ class ApplicationGroupArgs:
                  application_group_name: pulumi.Input[_builtins.str],
                  application_name: pulumi.Input[_builtins.str],
                  deploy_region_id: pulumi.Input[_builtins.str],
+                 cms_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  import_tag_key: pulumi.Input[Optional[_builtins.str]] = None,
                  import_tag_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ApplicationGroup resource.
 
-        :param pulumi.Input[_builtins.str] application_group_name: The name of the Application group.
-        :param pulumi.Input[_builtins.str] application_name: The name of the Application.
-        :param pulumi.Input[_builtins.str] deploy_region_id: The region ID of the deployment.
-        :param pulumi.Input[_builtins.str] description: Application group description information.
-        :param pulumi.Input[_builtins.str] import_tag_key: The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is app-{ApplicationName} (application name).
-        :param pulumi.Input[_builtins.str] import_tag_value: The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is application group name.
-               .
+        :param pulumi.Input[_builtins.str] application_group_name: The name of the application group.
+        :param pulumi.Input[_builtins.str] application_name: The name of the application.
+        :param pulumi.Input[_builtins.str] deploy_region_id: The ID of the region in which the related resources reside.
+        :param pulumi.Input[_builtins.str] cms_group_id: The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        :param pulumi.Input[_builtins.str] description: The description of the application group.
+        :param pulumi.Input[_builtins.str] import_tag_key: The key of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the default key is `app-{ApplicationName}`.
+        :param pulumi.Input[_builtins.str] import_tag_value: The value of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the application group name is used for this parameter by default.
         """
         pulumi.set(__self__, "application_group_name", application_group_name)
         pulumi.set(__self__, "application_name", application_name)
         pulumi.set(__self__, "deploy_region_id", deploy_region_id)
+        if cms_group_id is not None:
+            pulumi.set(__self__, "cms_group_id", cms_group_id)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if import_tag_key is not None:
@@ -50,7 +53,7 @@ class ApplicationGroupArgs:
     @pulumi.getter(name="applicationGroupName")
     def application_group_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Application group.
+        The name of the application group.
         """
         return pulumi.get(self, "application_group_name")
 
@@ -62,7 +65,7 @@ class ApplicationGroupArgs:
     @pulumi.getter(name="applicationName")
     def application_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Application.
+        The name of the application.
         """
         return pulumi.get(self, "application_name")
 
@@ -74,7 +77,7 @@ class ApplicationGroupArgs:
     @pulumi.getter(name="deployRegionId")
     def deploy_region_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The region ID of the deployment.
+        The ID of the region in which the related resources reside.
         """
         return pulumi.get(self, "deploy_region_id")
 
@@ -83,10 +86,22 @@ class ApplicationGroupArgs:
         pulumi.set(self, "deploy_region_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="cmsGroupId")
+    def cms_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        """
+        return pulumi.get(self, "cms_group_id")
+
+    @cms_group_id.setter
+    def cms_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cms_group_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application group description information.
+        The description of the application group.
         """
         return pulumi.get(self, "description")
 
@@ -98,7 +113,7 @@ class ApplicationGroupArgs:
     @pulumi.getter(name="importTagKey")
     def import_tag_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is app-{ApplicationName} (application name).
+        The key of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the default key is `app-{ApplicationName}`.
         """
         return pulumi.get(self, "import_tag_key")
 
@@ -110,8 +125,7 @@ class ApplicationGroupArgs:
     @pulumi.getter(name="importTagValue")
     def import_tag_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is application group name.
-        .
+        The value of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the application group name is used for this parameter by default.
         """
         return pulumi.get(self, "import_tag_value")
 
@@ -125,6 +139,7 @@ class _ApplicationGroupState:
     def __init__(__self__, *,
                  application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  application_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cms_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  deploy_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  import_tag_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -132,18 +147,20 @@ class _ApplicationGroupState:
         """
         Input properties used for looking up and filtering ApplicationGroup resources.
 
-        :param pulumi.Input[_builtins.str] application_group_name: The name of the Application group.
-        :param pulumi.Input[_builtins.str] application_name: The name of the Application.
-        :param pulumi.Input[_builtins.str] deploy_region_id: The region ID of the deployment.
-        :param pulumi.Input[_builtins.str] description: Application group description information.
-        :param pulumi.Input[_builtins.str] import_tag_key: The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is app-{ApplicationName} (application name).
-        :param pulumi.Input[_builtins.str] import_tag_value: The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is application group name.
-               .
+        :param pulumi.Input[_builtins.str] application_group_name: The name of the application group.
+        :param pulumi.Input[_builtins.str] application_name: The name of the application.
+        :param pulumi.Input[_builtins.str] cms_group_id: The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        :param pulumi.Input[_builtins.str] deploy_region_id: The ID of the region in which the related resources reside.
+        :param pulumi.Input[_builtins.str] description: The description of the application group.
+        :param pulumi.Input[_builtins.str] import_tag_key: The key of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the default key is `app-{ApplicationName}`.
+        :param pulumi.Input[_builtins.str] import_tag_value: The value of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the application group name is used for this parameter by default.
         """
         if application_group_name is not None:
             pulumi.set(__self__, "application_group_name", application_group_name)
         if application_name is not None:
             pulumi.set(__self__, "application_name", application_name)
+        if cms_group_id is not None:
+            pulumi.set(__self__, "cms_group_id", cms_group_id)
         if deploy_region_id is not None:
             pulumi.set(__self__, "deploy_region_id", deploy_region_id)
         if description is not None:
@@ -157,7 +174,7 @@ class _ApplicationGroupState:
     @pulumi.getter(name="applicationGroupName")
     def application_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Application group.
+        The name of the application group.
         """
         return pulumi.get(self, "application_group_name")
 
@@ -169,7 +186,7 @@ class _ApplicationGroupState:
     @pulumi.getter(name="applicationName")
     def application_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Application.
+        The name of the application.
         """
         return pulumi.get(self, "application_name")
 
@@ -178,10 +195,22 @@ class _ApplicationGroupState:
         pulumi.set(self, "application_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="cmsGroupId")
+    def cms_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        """
+        return pulumi.get(self, "cms_group_id")
+
+    @cms_group_id.setter
+    def cms_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cms_group_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="deployRegionId")
     def deploy_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the deployment.
+        The ID of the region in which the related resources reside.
         """
         return pulumi.get(self, "deploy_region_id")
 
@@ -193,7 +222,7 @@ class _ApplicationGroupState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application group description information.
+        The description of the application group.
         """
         return pulumi.get(self, "description")
 
@@ -205,7 +234,7 @@ class _ApplicationGroupState:
     @pulumi.getter(name="importTagKey")
     def import_tag_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is app-{ApplicationName} (application name).
+        The key of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the default key is `app-{ApplicationName}`.
         """
         return pulumi.get(self, "import_tag_key")
 
@@ -217,8 +246,7 @@ class _ApplicationGroupState:
     @pulumi.getter(name="importTagValue")
     def import_tag_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is application group name.
-        .
+        The value of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the application group name is used for this parameter by default.
         """
         return pulumi.get(self, "import_tag_value")
 
@@ -235,6 +263,7 @@ class ApplicationGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  application_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cms_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  deploy_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  import_tag_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -294,13 +323,13 @@ class ApplicationGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] application_group_name: The name of the Application group.
-        :param pulumi.Input[_builtins.str] application_name: The name of the Application.
-        :param pulumi.Input[_builtins.str] deploy_region_id: The region ID of the deployment.
-        :param pulumi.Input[_builtins.str] description: Application group description information.
-        :param pulumi.Input[_builtins.str] import_tag_key: The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is app-{ApplicationName} (application name).
-        :param pulumi.Input[_builtins.str] import_tag_value: The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is application group name.
-               .
+        :param pulumi.Input[_builtins.str] application_group_name: The name of the application group.
+        :param pulumi.Input[_builtins.str] application_name: The name of the application.
+        :param pulumi.Input[_builtins.str] cms_group_id: The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        :param pulumi.Input[_builtins.str] deploy_region_id: The ID of the region in which the related resources reside.
+        :param pulumi.Input[_builtins.str] description: The description of the application group.
+        :param pulumi.Input[_builtins.str] import_tag_key: The key of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the default key is `app-{ApplicationName}`.
+        :param pulumi.Input[_builtins.str] import_tag_value: The value of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the application group name is used for this parameter by default.
         """
         ...
     @overload
@@ -377,6 +406,7 @@ class ApplicationGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  application_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cms_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  deploy_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  import_tag_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -396,6 +426,7 @@ class ApplicationGroup(pulumi.CustomResource):
             if application_name is None and not opts.urn:
                 raise TypeError("Missing required property 'application_name'")
             __props__.__dict__["application_name"] = application_name
+            __props__.__dict__["cms_group_id"] = cms_group_id
             if deploy_region_id is None and not opts.urn:
                 raise TypeError("Missing required property 'deploy_region_id'")
             __props__.__dict__["deploy_region_id"] = deploy_region_id
@@ -414,6 +445,7 @@ class ApplicationGroup(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             application_name: pulumi.Input[Optional[_builtins.str]] = None,
+            cms_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             deploy_region_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             import_tag_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -425,13 +457,13 @@ class ApplicationGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] application_group_name: The name of the Application group.
-        :param pulumi.Input[_builtins.str] application_name: The name of the Application.
-        :param pulumi.Input[_builtins.str] deploy_region_id: The region ID of the deployment.
-        :param pulumi.Input[_builtins.str] description: Application group description information.
-        :param pulumi.Input[_builtins.str] import_tag_key: The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is app-{ApplicationName} (application name).
-        :param pulumi.Input[_builtins.str] import_tag_value: The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is application group name.
-               .
+        :param pulumi.Input[_builtins.str] application_group_name: The name of the application group.
+        :param pulumi.Input[_builtins.str] application_name: The name of the application.
+        :param pulumi.Input[_builtins.str] cms_group_id: The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        :param pulumi.Input[_builtins.str] deploy_region_id: The ID of the region in which the related resources reside.
+        :param pulumi.Input[_builtins.str] description: The description of the application group.
+        :param pulumi.Input[_builtins.str] import_tag_key: The key of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the default key is `app-{ApplicationName}`.
+        :param pulumi.Input[_builtins.str] import_tag_value: The value of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the application group name is used for this parameter by default.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -439,6 +471,7 @@ class ApplicationGroup(pulumi.CustomResource):
 
         __props__.__dict__["application_group_name"] = application_group_name
         __props__.__dict__["application_name"] = application_name
+        __props__.__dict__["cms_group_id"] = cms_group_id
         __props__.__dict__["deploy_region_id"] = deploy_region_id
         __props__.__dict__["description"] = description
         __props__.__dict__["import_tag_key"] = import_tag_key
@@ -450,6 +483,7 @@ class ApplicationGroup(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             application_name: pulumi.Input[Optional[_builtins.str]] = None,
+            cms_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             deploy_region_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             import_tag_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -457,6 +491,7 @@ class ApplicationGroup(pulumi.CustomResource):
         __props__: dict = {}
         __props__["applicationGroupName"] = application_group_name
         __props__["applicationName"] = application_name
+        __props__["cmsGroupId"] = cms_group_id
         __props__["deployRegionId"] = deploy_region_id
         __props__["description"] = description
         __props__["importTagKey"] = import_tag_key
@@ -467,7 +502,7 @@ class ApplicationGroup(pulumi.CustomResource):
     @pulumi.getter(name="applicationGroupName")
     def application_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Application group.
+        The name of the application group.
         """
         return pulumi.get(self, "application_group_name")
 
@@ -475,15 +510,23 @@ class ApplicationGroup(pulumi.CustomResource):
     @pulumi.getter(name="applicationName")
     def application_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Application.
+        The name of the application.
         """
         return pulumi.get(self, "application_name")
+
+    @_builtins.property
+    @pulumi.getter(name="cmsGroupId")
+    def cms_group_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the CloudMonitor application group. Use the `id` of an `cms.MonitorGroup` resource or an existing CloudMonitor group ID. Changing this argument to a different non-empty value forces resource replacement. After a non-empty value is set, removing this argument or setting it to `""` retains the current CloudMonitor binding and does not replace the resource.
+        """
+        return pulumi.get(self, "cms_group_id")
 
     @_builtins.property
     @pulumi.getter(name="deployRegionId")
     def deploy_region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the deployment.
+        The ID of the region in which the related resources reside.
         """
         return pulumi.get(self, "deploy_region_id")
 
@@ -491,7 +534,7 @@ class ApplicationGroup(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Application group description information.
+        The description of the application group.
         """
         return pulumi.get(self, "description")
 
@@ -499,7 +542,7 @@ class ApplicationGroup(pulumi.CustomResource):
     @pulumi.getter(name="importTagKey")
     def import_tag_key(self) -> pulumi.Output[_builtins.str]:
         """
-        The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is app-{ApplicationName} (application name).
+        The key of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the default key is `app-{ApplicationName}`.
         """
         return pulumi.get(self, "import_tag_key")
 
@@ -507,8 +550,7 @@ class ApplicationGroup(pulumi.CustomResource):
     @pulumi.getter(name="importTagValue")
     def import_tag_value(self) -> pulumi.Output[_builtins.str]:
         """
-        The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `import_tag_key` and `import_tag_value` are left empty, the default is application group name.
-        .
+        The value of the tag. You must set both `import_tag_key` and `import_tag_value`, or leave both of them empty. If you do not set `import_tag_key` and `import_tag_value`, the application group name is used for this parameter by default.
         """
         return pulumi.get(self, "import_tag_value")
 

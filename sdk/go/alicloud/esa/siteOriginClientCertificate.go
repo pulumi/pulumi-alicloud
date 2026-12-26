@@ -118,17 +118,17 @@ type SiteOriginClientCertificate struct {
 
 	// The certificate content.
 	Certificate pulumi.StringOutput `pulumi:"certificate"`
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The private key of the certificate.
 	PrivateKey pulumi.StringOutput `pulumi:"privateKey"`
 	// Site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The certificate ID on ESA.
+	// (String) The certificate ID on ESA.
 	SiteOriginClientCertificateId pulumi.StringOutput `pulumi:"siteOriginClientCertificateId"`
 	// The certificate name.
 	SiteOriginClientCertificateName pulumi.StringPtrOutput `pulumi:"siteOriginClientCertificateName"`
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -180,34 +180,34 @@ func GetSiteOriginClientCertificate(ctx *pulumi.Context,
 type siteOriginClientCertificateState struct {
 	// The certificate content.
 	Certificate *string `pulumi:"certificate"`
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The private key of the certificate.
 	PrivateKey *string `pulumi:"privateKey"`
 	// Site ID.
 	SiteId *string `pulumi:"siteId"`
-	// The certificate ID on ESA.
+	// (String) The certificate ID on ESA.
 	SiteOriginClientCertificateId *string `pulumi:"siteOriginClientCertificateId"`
 	// The certificate name.
 	SiteOriginClientCertificateName *string `pulumi:"siteOriginClientCertificateName"`
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status *string `pulumi:"status"`
 }
 
 type SiteOriginClientCertificateState struct {
 	// The certificate content.
 	Certificate pulumi.StringPtrInput
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime pulumi.StringPtrInput
 	// The private key of the certificate.
 	PrivateKey pulumi.StringPtrInput
 	// Site ID.
 	SiteId pulumi.StringPtrInput
-	// The certificate ID on ESA.
+	// (String) The certificate ID on ESA.
 	SiteOriginClientCertificateId pulumi.StringPtrInput
 	// The certificate name.
 	SiteOriginClientCertificateName pulumi.StringPtrInput
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status pulumi.StringPtrInput
 }
 
@@ -336,7 +336,7 @@ func (o SiteOriginClientCertificateOutput) Certificate() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteOriginClientCertificate) pulumi.StringOutput { return v.Certificate }).(pulumi.StringOutput)
 }
 
-// The time when the certificate was created.
+// (String) The time when the certificate was created.
 func (o SiteOriginClientCertificateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteOriginClientCertificate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -351,7 +351,7 @@ func (o SiteOriginClientCertificateOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteOriginClientCertificate) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The certificate ID on ESA.
+// (String) The certificate ID on ESA.
 func (o SiteOriginClientCertificateOutput) SiteOriginClientCertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteOriginClientCertificate) pulumi.StringOutput { return v.SiteOriginClientCertificateId }).(pulumi.StringOutput)
 }
@@ -361,7 +361,7 @@ func (o SiteOriginClientCertificateOutput) SiteOriginClientCertificateName() pul
 	return o.ApplyT(func(v *SiteOriginClientCertificate) pulumi.StringPtrOutput { return v.SiteOriginClientCertificateName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the certificate.
+// (String) The status of the certificate.
 func (o SiteOriginClientCertificateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteOriginClientCertificate) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

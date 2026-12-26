@@ -144,14 +144,14 @@ public class Caster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.casterName);
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -186,32 +186,28 @@ public class Caster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.domainName);
     }
     /**
-     * Guide station specification type. Value:
-     * - 0: Broadcast single type.
-     * - 1: General purpose.
+     * Guide station specification type. Supported values:
      * 
      */
     @Export(name="normType", refs={Integer.class}, tree="[0]")
     private Output<Integer> normType;
 
     /**
-     * @return Guide station specification type. Value:
-     * - 0: Broadcast single type.
-     * - 1: General purpose.
+     * @return Guide station specification type. Supported values:
      * 
      */
     public Output<Integer> normType() {
         return this.normType;
     }
     /**
-     * The paymen type of the resource
+     * The paymen type of the resource. Valid values: `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The paymen type of the resource
+     * @return The paymen type of the resource. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
@@ -360,18 +356,14 @@ public class Caster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * Transcoding configuration.
-     * 
-     * JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+     * The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{&#34;casterTemplate&#34;:&#34;lpLd&#34;}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
      * 
      */
     @Export(name="transcodeConfig", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> transcodeConfig;
 
     /**
-     * @return Transcoding configuration.
-     * 
-     * JSON format string, Please capitalize the first letter of the internal field of the structure, hump format input. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
+     * @return The transcoding configuration, in JSON format. The object contains the `casterTemplate` key, which specifies the transcoding template, for example `{&#34;casterTemplate&#34;:&#34;lpLd&#34;}`. If this parameter is set to null, the transcoding configuration is cleared by default. If the transcoding template is null, an error is reported when the director starts.
      * 
      */
     public Output<Optional<String>> transcodeConfig() {

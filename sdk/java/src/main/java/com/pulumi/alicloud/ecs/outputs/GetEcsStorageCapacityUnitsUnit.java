@@ -12,122 +12,122 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsStorageCapacityUnitsUnit {
     /**
-     * @return When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
+     * @return (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
      * 
      */
     private String allocationStatus;
     /**
-     * @return The capacity of the Storage Capacity Unit.
+     * @return (Int) The capacity of the Storage Capacity Unit.
      * 
      */
     private Integer capacity;
     /**
-     * @return The time when the Storage Capacity Unit was created.
+     * @return (String) The time when the Storage Capacity Unit was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the Storage Capacity Unit.
+     * @return (String) The description of the Storage Capacity Unit.
      * 
      */
     private String description;
     /**
-     * @return The time when the Storage Capacity Unit expires.
+     * @return (String) The time when the Storage Capacity Unit expires.
      * 
      */
     private String expiredTime;
     /**
-     * @return The ID of the Storage Capacity Unit.
+     * @return (String) The ID of the Storage Capacity Unit.
      * 
      */
     private String id;
     /**
-     * @return The effective time of the Storage Capacity Unit.
+     * @return (String) The effective time of the Storage Capacity Unit.
      * 
      */
     private String startTime;
     /**
-     * @return The status of Storage Capacity Unit.
+     * @return The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
      * 
      */
     private String status;
     /**
-     * @return The ID of Storage Capacity Unit.
+     * @return (String) The ID of Storage Capacity Unit.
      * 
      */
     private String storageCapacityUnitId;
     /**
-     * @return The name of the Storage Capacity Unit.
+     * @return (String) The name of the Storage Capacity Unit.
      * 
      */
     private String storageCapacityUnitName;
 
     private GetEcsStorageCapacityUnitsUnit() {}
     /**
-     * @return When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
+     * @return (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
      * 
      */
     public String allocationStatus() {
         return this.allocationStatus;
     }
     /**
-     * @return The capacity of the Storage Capacity Unit.
+     * @return (Int) The capacity of the Storage Capacity Unit.
      * 
      */
     public Integer capacity() {
         return this.capacity;
     }
     /**
-     * @return The time when the Storage Capacity Unit was created.
+     * @return (String) The time when the Storage Capacity Unit was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the Storage Capacity Unit.
+     * @return (String) The description of the Storage Capacity Unit.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The time when the Storage Capacity Unit expires.
+     * @return (String) The time when the Storage Capacity Unit expires.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the Storage Capacity Unit.
+     * @return (String) The ID of the Storage Capacity Unit.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The effective time of the Storage Capacity Unit.
+     * @return (String) The effective time of the Storage Capacity Unit.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return The status of Storage Capacity Unit.
+     * @return The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of Storage Capacity Unit.
+     * @return (String) The ID of Storage Capacity Unit.
      * 
      */
     public String storageCapacityUnitId() {
         return this.storageCapacityUnitId;
     }
     /**
-     * @return The name of the Storage Capacity Unit.
+     * @return (String) The name of the Storage Capacity Unit.
      * 
      */
     public String storageCapacityUnitName() {

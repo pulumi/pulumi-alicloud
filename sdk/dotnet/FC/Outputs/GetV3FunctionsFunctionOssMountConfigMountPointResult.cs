@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionOssMountConfigMountPointResult
     {
         /// <summary>
-        /// OSS Bucket name.
+        /// (String) OSS Bucket name.
         /// </summary>
         public readonly string BucketName;
         /// <summary>
-        /// Path of the mounted OSS Bucket.
+        /// (String) Path of the mounted OSS Bucket.
         /// </summary>
         public readonly string BucketPath;
         /// <summary>
-        /// OSS access endpoint.
+        /// (String) OSS access endpoint.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// Mount Directory.
+        /// (String) Mount Directory.
         /// </summary>
         public readonly string MountDir;
         /// <summary>
-        /// Read-only.
+        /// (Bool) Read-only.
         /// </summary>
         public readonly bool ReadOnly;
 

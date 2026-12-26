@@ -105,14 +105,14 @@ public class Vsc extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the Vsc.
+     * (String) The status of the Vsc.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Vsc.
+     * @return (String) The status of the Vsc.
      * 
      */
     public Output<String> status() {

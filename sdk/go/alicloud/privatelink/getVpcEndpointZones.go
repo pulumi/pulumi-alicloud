@@ -68,12 +68,12 @@ type GetVpcEndpointZonesResult struct {
 	EndpointId string `pulumi:"endpointId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpc Endpoint Zone IDs.
+	// (List) A list of Vpc Endpoint Zone IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The Status of Vpc Endpoint Zone..
+	// (String) The Status of Vpc Endpoint Zone..
 	Status *string `pulumi:"status"`
-	// A list of Privatelink Vpc Endpoint Zones. Each element contains the following attributes:
+	// A list of Privatelink Vpc Endpoint Zones.
 	Zones []GetVpcEndpointZonesZone `pulumi:"zones"`
 }
 
@@ -120,7 +120,7 @@ func (o GetVpcEndpointZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpc Endpoint Zone IDs.
+// (List) A list of Vpc Endpoint Zone IDs.
 func (o GetVpcEndpointZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -129,12 +129,12 @@ func (o GetVpcEndpointZonesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The Status of Vpc Endpoint Zone..
+// (String) The Status of Vpc Endpoint Zone..
 func (o GetVpcEndpointZonesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of Privatelink Vpc Endpoint Zones. Each element contains the following attributes:
+// A list of Privatelink Vpc Endpoint Zones.
 func (o GetVpcEndpointZonesResultOutput) Zones() GetVpcEndpointZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointZonesResult) []GetVpcEndpointZonesZone { return v.Zones }).(GetVpcEndpointZonesZoneArrayOutput)
 }

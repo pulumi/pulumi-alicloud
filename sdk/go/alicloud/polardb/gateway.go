@@ -59,44 +59,46 @@ import (
 // ```sh
 // $ pulumi import alicloud:polardb/gateway:Gateway example gw-abc12345678
 // ```
+//
+// > **NOTE:** `payType`, `vpcId`, `vswitchId`, `dbType` and `dbClusterClass` are read back from the gateway attribute API after import. `dbType` and `dbClusterClass` are also `Computed`: when they are omitted in the configuration, the read-back values are kept without forcing replacement. The API does not return `zoneId`, `securityGroupId`, `autoRenew`, `period` or `usedTime`, so these arguments stay empty in the imported state; setting any of them in the configuration after import will show a difference and force replacement, since they are all `ForceNew`. When `zoneId` is omitted in the configuration, it is inferred from `vswitchId` at creation time, which keeps the imported state consistent with the configuration.
 type Gateway struct {
 	pulumi.CustomResourceState
 
 	// Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// (Available since v1.290.0) The time when the PolarDB gateway was created.
+	// (String, Available since v1.290.0) The time when the PolarDB gateway was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// (Available since v1.290.0) The current gateway version.
+	// (String, Available since v1.290.0) The current gateway version.
 	CurrentVersion pulumi.StringOutput `pulumi:"currentVersion"`
-	// The specifications of the PolarDB gateway.
-	DbClusterClass pulumi.StringPtrOutput `pulumi:"dbClusterClass"`
-	// The database engine. Valid values: `MySQL`, `PostgreSQL`.
-	DbType pulumi.StringPtrOutput `pulumi:"dbType"`
-	// (Available since v1.290.0) The description of the PolarDB gateway.
+	// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+	DbClusterClass pulumi.StringOutput `pulumi:"dbClusterClass"`
+	// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+	DbType pulumi.StringOutput `pulumi:"dbType"`
+	// (String, Available since v1.290.0) The description of the PolarDB gateway.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+	// (Available since v1.290.0) The endpoints of the PolarDB gateway.
 	Endpoints GatewayEndpointArrayOutput `pulumi:"endpoints"`
-	// (Available since v1.290.0) The expiration time of the PolarDB gateway.
+	// (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
 	ExpireTime pulumi.StringOutput `pulumi:"expireTime"`
-	// (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+	// (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
 	Expired pulumi.BoolOutput `pulumi:"expired"`
-	// (Available since v1.290.0) The latest available gateway version.
+	// (String, Available since v1.290.0) The latest available gateway version.
 	LatestVersion pulumi.StringOutput `pulumi:"latestVersion"`
-	// (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+	// (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
 	ModifyTime pulumi.StringOutput `pulumi:"modifyTime"`
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType pulumi.StringOutput `pulumi:"payType"`
 	// The unit of the subscription duration. Valid values: `Month`, `Year`. This argument is required when `payType` is `Prepaid`.
 	Period pulumi.StringPtrOutput `pulumi:"period"`
-	// (Available since v1.290.0) The region ID of the PolarDB gateway.
+	// (String, Available since v1.290.0) The region ID of the PolarDB gateway.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// (Available since v1.290.0) The running gateway version.
+	// (String, Available since v1.290.0) The running gateway version.
 	RunningVersion pulumi.StringOutput `pulumi:"runningVersion"`
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrOutput `pulumi:"securityGroupId"`
-	// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+	// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
 	SecurityIpArrays GatewaySecurityIpArrayArrayOutput `pulumi:"securityIpArrays"`
-	// (Available since v1.290.0) The status of the PolarDB gateway.
+	// (String, Available since v1.290.0) The status of the PolarDB gateway.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The subscription duration. Valid values are `1` to `9` when `period` is `Month`, and `1` to `3` when `period` is `Year`. This argument is required when `payType` is `Prepaid`.
 	UsedTime pulumi.IntPtrOutput `pulumi:"usedTime"`
@@ -104,7 +106,7 @@ type Gateway struct {
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The ID of the vSwitch.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
-	// The zone ID of the PolarDB gateway.
+	// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
 	ZoneId pulumi.StringPtrOutput `pulumi:"zoneId"`
 }
 
@@ -149,39 +151,39 @@ func GetGateway(ctx *pulumi.Context,
 type gatewayState struct {
 	// Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// (Available since v1.290.0) The time when the PolarDB gateway was created.
+	// (String, Available since v1.290.0) The time when the PolarDB gateway was created.
 	CreateTime *string `pulumi:"createTime"`
-	// (Available since v1.290.0) The current gateway version.
+	// (String, Available since v1.290.0) The current gateway version.
 	CurrentVersion *string `pulumi:"currentVersion"`
-	// The specifications of the PolarDB gateway.
+	// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbClusterClass *string `pulumi:"dbClusterClass"`
-	// The database engine. Valid values: `MySQL`, `PostgreSQL`.
+	// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbType *string `pulumi:"dbType"`
-	// (Available since v1.290.0) The description of the PolarDB gateway.
+	// (String, Available since v1.290.0) The description of the PolarDB gateway.
 	Description *string `pulumi:"description"`
-	// (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+	// (Available since v1.290.0) The endpoints of the PolarDB gateway.
 	Endpoints []GatewayEndpoint `pulumi:"endpoints"`
-	// (Available since v1.290.0) The expiration time of the PolarDB gateway.
+	// (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
 	ExpireTime *string `pulumi:"expireTime"`
-	// (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+	// (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
 	Expired *bool `pulumi:"expired"`
-	// (Available since v1.290.0) The latest available gateway version.
+	// (String, Available since v1.290.0) The latest available gateway version.
 	LatestVersion *string `pulumi:"latestVersion"`
-	// (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+	// (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
 	ModifyTime *string `pulumi:"modifyTime"`
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType *string `pulumi:"payType"`
 	// The unit of the subscription duration. Valid values: `Month`, `Year`. This argument is required when `payType` is `Prepaid`.
 	Period *string `pulumi:"period"`
-	// (Available since v1.290.0) The region ID of the PolarDB gateway.
+	// (String, Available since v1.290.0) The region ID of the PolarDB gateway.
 	RegionId *string `pulumi:"regionId"`
-	// (Available since v1.290.0) The running gateway version.
+	// (String, Available since v1.290.0) The running gateway version.
 	RunningVersion *string `pulumi:"runningVersion"`
 	// The ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+	// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
 	SecurityIpArrays []GatewaySecurityIpArray `pulumi:"securityIpArrays"`
-	// (Available since v1.290.0) The status of the PolarDB gateway.
+	// (String, Available since v1.290.0) The status of the PolarDB gateway.
 	Status *string `pulumi:"status"`
 	// The subscription duration. Valid values are `1` to `9` when `period` is `Month`, and `1` to `3` when `period` is `Year`. This argument is required when `payType` is `Prepaid`.
 	UsedTime *int `pulumi:"usedTime"`
@@ -189,46 +191,46 @@ type gatewayState struct {
 	VpcId *string `pulumi:"vpcId"`
 	// The ID of the vSwitch.
 	VswitchId *string `pulumi:"vswitchId"`
-	// The zone ID of the PolarDB gateway.
+	// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 type GatewayState struct {
 	// Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// (Available since v1.290.0) The time when the PolarDB gateway was created.
+	// (String, Available since v1.290.0) The time when the PolarDB gateway was created.
 	CreateTime pulumi.StringPtrInput
-	// (Available since v1.290.0) The current gateway version.
+	// (String, Available since v1.290.0) The current gateway version.
 	CurrentVersion pulumi.StringPtrInput
-	// The specifications of the PolarDB gateway.
+	// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbClusterClass pulumi.StringPtrInput
-	// The database engine. Valid values: `MySQL`, `PostgreSQL`.
+	// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbType pulumi.StringPtrInput
-	// (Available since v1.290.0) The description of the PolarDB gateway.
+	// (String, Available since v1.290.0) The description of the PolarDB gateway.
 	Description pulumi.StringPtrInput
-	// (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+	// (Available since v1.290.0) The endpoints of the PolarDB gateway.
 	Endpoints GatewayEndpointArrayInput
-	// (Available since v1.290.0) The expiration time of the PolarDB gateway.
+	// (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
 	ExpireTime pulumi.StringPtrInput
-	// (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+	// (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
 	Expired pulumi.BoolPtrInput
-	// (Available since v1.290.0) The latest available gateway version.
+	// (String, Available since v1.290.0) The latest available gateway version.
 	LatestVersion pulumi.StringPtrInput
-	// (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+	// (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
 	ModifyTime pulumi.StringPtrInput
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType pulumi.StringPtrInput
 	// The unit of the subscription duration. Valid values: `Month`, `Year`. This argument is required when `payType` is `Prepaid`.
 	Period pulumi.StringPtrInput
-	// (Available since v1.290.0) The region ID of the PolarDB gateway.
+	// (String, Available since v1.290.0) The region ID of the PolarDB gateway.
 	RegionId pulumi.StringPtrInput
-	// (Available since v1.290.0) The running gateway version.
+	// (String, Available since v1.290.0) The running gateway version.
 	RunningVersion pulumi.StringPtrInput
 	// The ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput
-	// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+	// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
 	SecurityIpArrays GatewaySecurityIpArrayArrayInput
-	// (Available since v1.290.0) The status of the PolarDB gateway.
+	// (String, Available since v1.290.0) The status of the PolarDB gateway.
 	Status pulumi.StringPtrInput
 	// The subscription duration. Valid values are `1` to `9` when `period` is `Month`, and `1` to `3` when `period` is `Year`. This argument is required when `payType` is `Prepaid`.
 	UsedTime pulumi.IntPtrInput
@@ -236,7 +238,7 @@ type GatewayState struct {
 	VpcId pulumi.StringPtrInput
 	// The ID of the vSwitch.
 	VswitchId pulumi.StringPtrInput
-	// The zone ID of the PolarDB gateway.
+	// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -253,9 +255,9 @@ func GatewayExists(ctx *pulumi.Context,
 type gatewayArgs struct {
 	// Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The specifications of the PolarDB gateway.
+	// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbClusterClass *string `pulumi:"dbClusterClass"`
-	// The database engine. Valid values: `MySQL`, `PostgreSQL`.
+	// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbType *string `pulumi:"dbType"`
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType string `pulumi:"payType"`
@@ -269,7 +271,7 @@ type gatewayArgs struct {
 	VpcId string `pulumi:"vpcId"`
 	// The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID of the PolarDB gateway.
+	// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -277,9 +279,9 @@ type gatewayArgs struct {
 type GatewayArgs struct {
 	// Whether to enable automatic renewal for a subscription gateway. Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// The specifications of the PolarDB gateway.
+	// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbClusterClass pulumi.StringPtrInput
-	// The database engine. Valid values: `MySQL`, `PostgreSQL`.
+	// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
 	DbType pulumi.StringPtrInput
 	// The billing method. Valid values: `Postpaid`, `Prepaid`.
 	PayType pulumi.StringInput
@@ -293,7 +295,7 @@ type GatewayArgs struct {
 	VpcId pulumi.StringInput
 	// The ID of the vSwitch.
 	VswitchId pulumi.StringInput
-	// The zone ID of the PolarDB gateway.
+	// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -389,52 +391,52 @@ func (o GatewayOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since v1.290.0) The time when the PolarDB gateway was created.
+// (String, Available since v1.290.0) The time when the PolarDB gateway was created.
 func (o GatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// (Available since v1.290.0) The current gateway version.
+// (String, Available since v1.290.0) The current gateway version.
 func (o GatewayOutput) CurrentVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.CurrentVersion }).(pulumi.StringOutput)
 }
 
-// The specifications of the PolarDB gateway.
-func (o GatewayOutput) DbClusterClass() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.DbClusterClass }).(pulumi.StringPtrOutput)
+// The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+func (o GatewayOutput) DbClusterClass() pulumi.StringOutput {
+	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.DbClusterClass }).(pulumi.StringOutput)
 }
 
-// The database engine. Valid values: `MySQL`, `PostgreSQL`.
-func (o GatewayOutput) DbType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.DbType }).(pulumi.StringPtrOutput)
+// The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
+func (o GatewayOutput) DbType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.DbType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.290.0) The description of the PolarDB gateway.
+// (String, Available since v1.290.0) The description of the PolarDB gateway.
 func (o GatewayOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+// (Available since v1.290.0) The endpoints of the PolarDB gateway.
 func (o GatewayOutput) Endpoints() GatewayEndpointArrayOutput {
 	return o.ApplyT(func(v *Gateway) GatewayEndpointArrayOutput { return v.Endpoints }).(GatewayEndpointArrayOutput)
 }
 
-// (Available since v1.290.0) The expiration time of the PolarDB gateway.
+// (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
 func (o GatewayOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+// (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
 func (o GatewayOutput) Expired() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.BoolOutput { return v.Expired }).(pulumi.BoolOutput)
 }
 
-// (Available since v1.290.0) The latest available gateway version.
+// (String, Available since v1.290.0) The latest available gateway version.
 func (o GatewayOutput) LatestVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.LatestVersion }).(pulumi.StringOutput)
 }
 
-// (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+// (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
 func (o GatewayOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.ModifyTime }).(pulumi.StringOutput)
 }
@@ -449,12 +451,12 @@ func (o GatewayOutput) Period() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.Period }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.290.0) The region ID of the PolarDB gateway.
+// (String, Available since v1.290.0) The region ID of the PolarDB gateway.
 func (o GatewayOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.290.0) The running gateway version.
+// (String, Available since v1.290.0) The running gateway version.
 func (o GatewayOutput) RunningVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.RunningVersion }).(pulumi.StringOutput)
 }
@@ -464,12 +466,12 @@ func (o GatewayOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+// (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
 func (o GatewayOutput) SecurityIpArrays() GatewaySecurityIpArrayArrayOutput {
 	return o.ApplyT(func(v *Gateway) GatewaySecurityIpArrayArrayOutput { return v.SecurityIpArrays }).(GatewaySecurityIpArrayArrayOutput)
 }
 
-// (Available since v1.290.0) The status of the PolarDB gateway.
+// (String, Available since v1.290.0) The status of the PolarDB gateway.
 func (o GatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -489,7 +491,7 @@ func (o GatewayOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID of the PolarDB gateway.
+// The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
 func (o GatewayOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class GetUsersUserResult
     {
         /// <summary>
-        /// The create time of the user.
+        /// (String) The create time of the user.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of user.
+        /// (String) The description of user.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,23 +26,23 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// The display name of user.
+        /// (String) The display name of user.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// The User's Contact Email Address.
+        /// (String) The User's Contact Email Address.
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// The first name of user.
+        /// (String) The first name of user.
         /// </summary>
         public readonly string FirstName;
         /// <summary>
-        /// The ID of the User.
+        /// (String) The ID of the User.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The last name of user.
+        /// (String) The last name of user.
         /// </summary>
         public readonly string LastName;
         /// <summary>
@@ -50,19 +50,19 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetUsersUserMfaDeviceResult> MfaDevices;
         /// <summary>
-        /// ProvisionType.
+        /// ProvisionType. Valid values: `Manual`, `Synchronized`.
         /// </summary>
         public readonly string ProvisionType;
         /// <summary>
-        /// User status. Valid values: `Enabled` and `Disabled`.
+        /// The status of user. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The User ID of the group.
+        /// (String) The User ID of the group.
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// The name of user.
+        /// (String) The name of user.
         /// </summary>
         public readonly string UserName;
 

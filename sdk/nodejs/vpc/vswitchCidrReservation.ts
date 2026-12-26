@@ -94,7 +94,7 @@ export class VswitchCidrReservation extends pulumi.CustomResource {
     }
 
     /**
-     * Reserved network segment CIdrBlock.
+     * Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      */
     declare public readonly cidrReservationCidr: pulumi.Output<string>;
     /**
@@ -106,11 +106,11 @@ export class VswitchCidrReservation extends pulumi.CustomResource {
      */
     declare public readonly cidrReservationMask: pulumi.Output<string | undefined>;
     /**
-     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      */
     declare public readonly cidrReservationType: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -118,15 +118,15 @@ export class VswitchCidrReservation extends pulumi.CustomResource {
      */
     declare public readonly ipVersion: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The id of the vpc instance to which the reserved CIDR block belongs.
+     * (String) The id of the vpc instance to which the reserved CIDR block belongs.
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
     /**
-     * The resource attribute field of the resource ID.
+     * (String) The resource attribute field of the resource ID.
      */
     declare public /*out*/ readonly vswitchCidrReservationId: pulumi.Output<string>;
     /**
@@ -189,7 +189,7 @@ export class VswitchCidrReservation extends pulumi.CustomResource {
  */
 export interface VswitchCidrReservationState {
     /**
-     * Reserved network segment CIdrBlock.
+     * Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      */
     cidrReservationCidr?: pulumi.Input<string | undefined>;
     /**
@@ -201,11 +201,11 @@ export interface VswitchCidrReservationState {
      */
     cidrReservationMask?: pulumi.Input<string | undefined>;
     /**
-     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      */
     cidrReservationType?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -213,15 +213,15 @@ export interface VswitchCidrReservationState {
      */
     ipVersion?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The id of the vpc instance to which the reserved CIDR block belongs.
+     * (String) The id of the vpc instance to which the reserved CIDR block belongs.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The resource attribute field of the resource ID.
+     * (String) The resource attribute field of the resource ID.
      */
     vswitchCidrReservationId?: pulumi.Input<string | undefined>;
     /**
@@ -239,7 +239,7 @@ export interface VswitchCidrReservationState {
  */
 export interface VswitchCidrReservationArgs {
     /**
-     * Reserved network segment CIdrBlock.
+     * Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      */
     cidrReservationCidr?: pulumi.Input<string | undefined>;
     /**
@@ -251,7 +251,7 @@ export interface VswitchCidrReservationArgs {
      */
     cidrReservationMask?: pulumi.Input<string | undefined>;
     /**
-     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      */
     cidrReservationType?: pulumi.Input<string | undefined>;
     /**

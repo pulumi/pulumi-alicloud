@@ -13,6 +13,8 @@ import (
 
 // This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 //
+// > **NOTE:** Available since v0.1.0
+//
 // > **NOTE:** If one zone is sold out, it will not be exported.
 //
 // ## Example Usage
@@ -54,9 +56,9 @@ func GetZones(ctx *pulumi.Context, args *GetZonesArgs, opts ...pulumi.InvokeOpti
 
 // A collection of arguments for invoking getZones.
 type GetZonesArgs struct {
-	// Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`.
+	// Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`.
 	AvailableDiskCategory *string `pulumi:"availableDiskCategory"`
-	// Filter the results by a specific instance type.
+	// Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
 	AvailableInstanceType *string `pulumi:"availableInstanceType"`
 	// Filter the results by a specific resource type.
 	// Valid values: `Instance`, `Disk`, `VSwitch`, `Rds`, `KVStore`, `FunctionCompute`, `Elasticsearch`, `Slb`.
@@ -70,7 +72,7 @@ type GetZonesArgs struct {
 	AvailableSlbAddressIpVersion *string `pulumi:"availableSlbAddressIpVersion"`
 	// Filter the results by a slb instance address type. Can be either `Vpc`, `classicInternet` or `classicIntranet`
 	AvailableSlbAddressType *string `pulumi:"availableSlbAddressType"`
-	// Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+	// Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// Filter the results by a specific ECS instance charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
@@ -80,7 +82,7 @@ type GetZonesArgs struct {
 	NetworkType *string `pulumi:"networkType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+	// Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
 	SpotStrategy *string `pulumi:"spotStrategy"`
 }
 
@@ -88,21 +90,21 @@ type GetZonesArgs struct {
 type GetZonesResult struct {
 	AvailableDiskCategory *string `pulumi:"availableDiskCategory"`
 	AvailableInstanceType *string `pulumi:"availableInstanceType"`
-	// Type of resources that can be created.
+	// (List) Type of resources that can be created.
 	AvailableResourceCreation    *string `pulumi:"availableResourceCreation"`
 	AvailableSlbAddressIpVersion *string `pulumi:"availableSlbAddressIpVersion"`
 	AvailableSlbAddressType      *string `pulumi:"availableSlbAddressType"`
 	EnableDetails                *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of zone IDs.
+	// (List) A list of zone IDs.
 	Ids                []string `pulumi:"ids"`
 	InstanceChargeType *string  `pulumi:"instanceChargeType"`
 	Multi              *bool    `pulumi:"multi"`
 	NetworkType        *string  `pulumi:"networkType"`
 	OutputFile         *string  `pulumi:"outputFile"`
 	SpotStrategy       *string  `pulumi:"spotStrategy"`
-	// A list of availability zones. Each element contains the following attributes:
+	// A list of availability zones.
 	Zones []GetZonesZone `pulumi:"zones"`
 }
 
@@ -113,9 +115,9 @@ func GetZonesOutput(ctx *pulumi.Context, args GetZonesOutputArgs, opts ...pulumi
 
 // A collection of arguments for invoking getZones.
 type GetZonesOutputArgs struct {
-	// Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`.
+	// Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`.
 	AvailableDiskCategory pulumi.StringPtrInput `pulumi:"availableDiskCategory"`
-	// Filter the results by a specific instance type.
+	// Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
 	AvailableInstanceType pulumi.StringPtrInput `pulumi:"availableInstanceType"`
 	// Filter the results by a specific resource type.
 	// Valid values: `Instance`, `Disk`, `VSwitch`, `Rds`, `KVStore`, `FunctionCompute`, `Elasticsearch`, `Slb`.
@@ -129,7 +131,7 @@ type GetZonesOutputArgs struct {
 	AvailableSlbAddressIpVersion pulumi.StringPtrInput `pulumi:"availableSlbAddressIpVersion"`
 	// Filter the results by a slb instance address type. Can be either `Vpc`, `classicInternet` or `classicIntranet`
 	AvailableSlbAddressType pulumi.StringPtrInput `pulumi:"availableSlbAddressType"`
-	// Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+	// Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// Filter the results by a specific ECS instance charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
 	InstanceChargeType pulumi.StringPtrInput `pulumi:"instanceChargeType"`
@@ -139,7 +141,7 @@ type GetZonesOutputArgs struct {
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+	// Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
 	SpotStrategy pulumi.StringPtrInput `pulumi:"spotStrategy"`
 }
 
@@ -170,7 +172,7 @@ func (o GetZonesResultOutput) AvailableInstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.AvailableInstanceType }).(pulumi.StringPtrOutput)
 }
 
-// Type of resources that can be created.
+// (List) Type of resources that can be created.
 func (o GetZonesResultOutput) AvailableResourceCreation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.AvailableResourceCreation }).(pulumi.StringPtrOutput)
 }
@@ -192,7 +194,7 @@ func (o GetZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone IDs.
+// (List) A list of zone IDs.
 func (o GetZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -217,7 +219,7 @@ func (o GetZonesResultOutput) SpotStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.SpotStrategy }).(pulumi.StringPtrOutput)
 }
 
-// A list of availability zones. Each element contains the following attributes:
+// A list of availability zones.
 func (o GetZonesResultOutput) Zones() GetZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []GetZonesZone { return v.Zones }).(GetZonesZoneArrayOutput)
 }

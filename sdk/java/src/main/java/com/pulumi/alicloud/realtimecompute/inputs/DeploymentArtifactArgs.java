@@ -35,14 +35,14 @@ public final class DeploymentArtifactArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Artifact type
+     * Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
      * 
      */
     @Import(name="kind", required=true)
     private Output<String> kind;
 
     /**
-     * @return Artifact type
+     * @return Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
      * 
      */
     public Output<String> kind() {
@@ -128,7 +128,7 @@ public final class DeploymentArtifactArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kind Artifact type
+         * @param kind Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class DeploymentArtifactArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kind Artifact type
+         * @param kind Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
          * 
          * @return builder
          * 

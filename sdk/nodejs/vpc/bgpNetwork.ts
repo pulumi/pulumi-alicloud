@@ -104,7 +104,7 @@ export class BgpNetwork extends pulumi.CustomResource {
      */
     declare public readonly routerId: pulumi.Output<string>;
     /**
-     * The state of the advertised BGP network.
+     * (String) The state of the advertised BGP network.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -160,7 +160,7 @@ export interface BgpNetworkState {
      */
     routerId?: pulumi.Input<string | undefined>;
     /**
-     * The state of the advertised BGP network.
+     * (String) The state of the advertised BGP network.
      */
     status?: pulumi.Input<string | undefined>;
     /**

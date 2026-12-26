@@ -74,15 +74,15 @@ type AiModelProvider struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	GatewayId pulumi.StringOutput `pulumi:"gatewayId"`
-	// The number of model cards currently associated with the model supplier.
+	// (Int) The number of model cards currently associated with the model supplier.
 	ModelCount pulumi.IntOutput `pulumi:"modelCount"`
 	// Stable model vendor ID, no more than 128 characters in length.
 	ModelProvider pulumi.StringOutput `pulumi:"modelProvider"`
 	// The full collection of AI service IDs to bind to the model vendor. If not passed, existing bindings are retained; if empty array, all bindings are cleared.
 	ServiceIds pulumi.StringArrayOutput `pulumi:"serviceIds"`
-	// Model supplier source.
+	// (String) Model supplier source.
 	Source pulumi.StringOutput `pulumi:"source"`
-	// The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+	// (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
 }
 
@@ -129,15 +129,15 @@ type aiModelProviderState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	GatewayId *string `pulumi:"gatewayId"`
-	// The number of model cards currently associated with the model supplier.
+	// (Int) The number of model cards currently associated with the model supplier.
 	ModelCount *int `pulumi:"modelCount"`
 	// Stable model vendor ID, no more than 128 characters in length.
 	ModelProvider *string `pulumi:"modelProvider"`
 	// The full collection of AI service IDs to bind to the model vendor. If not passed, existing bindings are retained; if empty array, all bindings are cleared.
 	ServiceIds []string `pulumi:"serviceIds"`
-	// Model supplier source.
+	// (String) Model supplier source.
 	Source *string `pulumi:"source"`
-	// The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+	// (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
 	UpdateTime *string `pulumi:"updateTime"`
 }
 
@@ -146,15 +146,15 @@ type AiModelProviderState struct {
 	DisplayName pulumi.StringPtrInput
 	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	GatewayId pulumi.StringPtrInput
-	// The number of model cards currently associated with the model supplier.
+	// (Int) The number of model cards currently associated with the model supplier.
 	ModelCount pulumi.IntPtrInput
 	// Stable model vendor ID, no more than 128 characters in length.
 	ModelProvider pulumi.StringPtrInput
 	// The full collection of AI service IDs to bind to the model vendor. If not passed, existing bindings are retained; if empty array, all bindings are cleared.
 	ServiceIds pulumi.StringArrayInput
-	// Model supplier source.
+	// (String) Model supplier source.
 	Source pulumi.StringPtrInput
-	// The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+	// (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
 	UpdateTime pulumi.StringPtrInput
 }
 
@@ -288,7 +288,7 @@ func (o AiModelProviderOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiModelProvider) pulumi.StringOutput { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The number of model cards currently associated with the model supplier.
+// (Int) The number of model cards currently associated with the model supplier.
 func (o AiModelProviderOutput) ModelCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *AiModelProvider) pulumi.IntOutput { return v.ModelCount }).(pulumi.IntOutput)
 }
@@ -303,12 +303,12 @@ func (o AiModelProviderOutput) ServiceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AiModelProvider) pulumi.StringArrayOutput { return v.ServiceIds }).(pulumi.StringArrayOutput)
 }
 
-// Model supplier source.
+// (String) Model supplier source.
 func (o AiModelProviderOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiModelProvider) pulumi.StringOutput { return v.Source }).(pulumi.StringOutput)
 }
 
-// The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+// (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
 func (o AiModelProviderOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiModelProvider) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
 }

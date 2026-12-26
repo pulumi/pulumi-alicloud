@@ -126,6 +126,7 @@ namespace Pulumi.AliCloud.Log
     /// 
     /// });
     /// ```
+    /// 
     /// Multiple accounts Usage
     /// 
     /// ```csharp
@@ -158,6 +159,7 @@ namespace Pulumi.AliCloud.Log
     /// 
     /// });
     /// ```
+    /// 
     /// Resource Directory Usage
     /// 
     /// ```csharp
@@ -249,7 +251,7 @@ namespace Pulumi.AliCloud.Log
         public Output<ImmutableArray<string>> MultiAccounts { get; private set; } = null!;
 
         /// <summary>
-        /// Resource Directory type. Optional values are all or custom. If the value is custom, argument MultiAccount should be provided.
+        /// Resource Directory type. Optional values are all or custom. If the value is custom, argument `MultiAccount` should be provided. Valid values: `Custom`, `All`.
         /// </summary>
         [Output("resourceDirectoryType")]
         public Output<string?> ResourceDirectoryType { get; private set; } = null!;
@@ -331,7 +333,7 @@ namespace Pulumi.AliCloud.Log
         }
 
         /// <summary>
-        /// Resource Directory type. Optional values are all or custom. If the value is custom, argument MultiAccount should be provided.
+        /// Resource Directory type. Optional values are all or custom. If the value is custom, argument `MultiAccount` should be provided. Valid values: `Custom`, `All`.
         /// </summary>
         [Input("resourceDirectoryType")]
         public Input<string>? ResourceDirectoryType { get; set; }
@@ -381,7 +383,7 @@ namespace Pulumi.AliCloud.Log
         }
 
         /// <summary>
-        /// Resource Directory type. Optional values are all or custom. If the value is custom, argument MultiAccount should be provided.
+        /// Resource Directory type. Optional values are all or custom. If the value is custom, argument `MultiAccount` should be provided. Valid values: `Custom`, `All`.
         /// </summary>
         [Input("resourceDirectoryType")]
         public Input<string>? ResourceDirectoryType { get; set; }

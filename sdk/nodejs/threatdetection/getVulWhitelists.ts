@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -65,14 +65,14 @@ export interface GetVulWhitelistsResult {
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * A list of Vul Whitelist Entries. Each element contains the following attributes:
+     * A list of Vul Whitelist Entries.
      */
     readonly whitelists: outputs.threatdetection.GetVulWhitelistsWhitelist[];
 }
 /**
  * This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *

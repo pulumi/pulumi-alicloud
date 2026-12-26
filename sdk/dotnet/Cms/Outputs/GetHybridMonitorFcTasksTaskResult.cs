@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetHybridMonitorFcTasksTaskResult
     {
         /// <summary>
-        /// Create the timestamp of the monitoring task. Unit: milliseconds.
+        /// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the monitoring task.
+        /// (String) The ID of the monitoring task.
         /// </summary>
         public readonly string HybridMonitorFcTaskId;
         /// <summary>
-        /// The ID of the Hybrid Monitor Fc Task. The value formats as `&lt;hybrid_monitor_fc_task_id&gt;:&lt;namespace&gt;`.
+        /// (String) The ID of the Hybrid Monitor Fc Task. The value formats as `&lt;hybrid_monitor_fc_task_id&gt;:&lt;namespace&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The index warehouse where the host belongs.
+        /// The name of the namespace.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The ID of the member account.
+        /// (String) The ID of the member account.
         /// </summary>
         public readonly string TargetUserId;
         /// <summary>
-        /// The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+        /// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
         /// </summary>
         public readonly string YarmConfig;
 

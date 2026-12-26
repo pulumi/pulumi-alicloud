@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Dcdn
     public partial class DomainConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the configuration.
+        /// (String) The ID of the configuration.
         /// </summary>
         [Output("configId")]
         public Output<string> ConfigId { get; private set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.Dcdn
         public Output<string> ParentId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Config.
+        /// (String) The status of the Config.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Dcdn
     public sealed class DomainConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the configuration.
+        /// (String) The ID of the configuration.
         /// </summary>
         [Input("configId")]
         public Input<string>? ConfigId { get; set; }
@@ -273,7 +273,7 @@ namespace Pulumi.AliCloud.Dcdn
         public Input<string>? ParentId { get; set; }
 
         /// <summary>
-        /// The status of the Config.
+        /// (String) The status of the Config.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

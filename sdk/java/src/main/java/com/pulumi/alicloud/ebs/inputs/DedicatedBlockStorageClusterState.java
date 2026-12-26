@@ -16,14 +16,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     public static final DedicatedBlockStorageClusterState Empty = new DedicatedBlockStorageClusterState();
 
     /**
-     * The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     @Import(name="availableCapacity")
     private @Nullable Output<String> availableCapacity;
 
     /**
-     * @return The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * @return (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     public Optional<Output<String>> availableCapacity() {
@@ -31,14 +31,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * The type of cloud disk that can be created by a dedicated block storage cluster.
+     * (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return The type of cloud disk that can be created by a dedicated block storage cluster.
+     * @return (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      * 
      */
     public Optional<Output<String>> category() {
@@ -46,14 +46,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Import(name="dedicatedBlockStorageClusterId")
     private @Nullable Output<String> dedicatedBlockStorageClusterId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Optional<Output<String>> dedicatedBlockStorageClusterId() {
@@ -91,14 +91,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * Capacity to be delivered in GB.
+     * (String) Capacity to be delivered in GB.
      * 
      */
     @Import(name="deliveryCapacity")
     private @Nullable Output<String> deliveryCapacity;
 
     /**
-     * @return Capacity to be delivered in GB.
+     * @return (String) Capacity to be delivered in GB.
      * 
      */
     public Optional<Output<String>> deliveryCapacity() {
@@ -121,14 +121,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      * 
      */
     @Import(name="expiredTime")
     private @Nullable Output<String> expiredTime;
 
     /**
-     * @return The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * @return (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      * 
      */
     public Optional<Output<String>> expiredTime() {
@@ -136,14 +136,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+     * (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      * 
      */
     @Import(name="performanceLevel")
     private @Nullable Output<String> performanceLevel;
 
     /**
-     * @return Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+     * @return (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      * 
      */
     public Optional<Output<String>> performanceLevel() {
@@ -151,14 +151,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * The ID of the resource group
+     * (String) The ID of the resource group
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -166,14 +166,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -181,14 +181,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * This parameter is not supported.
+     * (String) This parameter is not supported.
      * 
      */
     @Import(name="supportedCategory")
     private @Nullable Output<String> supportedCategory;
 
     /**
-     * @return This parameter is not supported.
+     * @return (String) This parameter is not supported.
      * 
      */
     public Optional<Output<String>> supportedCategory() {
@@ -226,14 +226,14 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
     }
 
     /**
-     * The used (created disk) capacity of the current cluster, in GB
+     * (String) The used (created disk) capacity of the current cluster, in GB
      * 
      */
     @Import(name="usedCapacity")
     private @Nullable Output<String> usedCapacity;
 
     /**
-     * @return The used (created disk) capacity of the current cluster, in GB
+     * @return (String) The used (created disk) capacity of the current cluster, in GB
      * 
      */
     public Optional<Output<String>> usedCapacity() {
@@ -295,7 +295,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param availableCapacity The available capacity of the dedicated block storage cluster. Unit: GiB.
+         * @param availableCapacity (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param availableCapacity The available capacity of the dedicated block storage cluster. Unit: GiB.
+         * @param availableCapacity (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param category The type of cloud disk that can be created by a dedicated block storage cluster.
+         * @param category (String) The type of cloud disk that can be created by a dedicated block storage cluster.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param category The type of cloud disk that can be created by a dedicated block storage cluster.
+         * @param category (String) The type of cloud disk that can be created by a dedicated block storage cluster.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -358,7 +358,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param dedicatedBlockStorageClusterId The first ID of the resource
+         * @param dedicatedBlockStorageClusterId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param dedicatedBlockStorageClusterId The first ID of the resource
+         * @param dedicatedBlockStorageClusterId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -400,7 +400,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param deliveryCapacity Capacity to be delivered in GB.
+         * @param deliveryCapacity (String) Capacity to be delivered in GB.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param deliveryCapacity Capacity to be delivered in GB.
+         * @param deliveryCapacity (String) Capacity to be delivered in GB.
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param expiredTime The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+         * @param expiredTime (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param expiredTime The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+         * @param expiredTime (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
          * 
          * @return builder
          * 
@@ -463,7 +463,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param performanceLevel Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+         * @param performanceLevel (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param performanceLevel Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+         * @param performanceLevel (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
          * 
          * @return builder
          * 
@@ -484,7 +484,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group
+         * @param resourceGroupId (String) The ID of the resource group
          * 
          * @return builder
          * 
@@ -495,7 +495,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group
+         * @param resourceGroupId (String) The ID of the resource group
          * 
          * @return builder
          * 
@@ -505,7 +505,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -516,7 +516,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -526,7 +526,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param supportedCategory This parameter is not supported.
+         * @param supportedCategory (String) This parameter is not supported.
          * 
          * @return builder
          * 
@@ -537,7 +537,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param supportedCategory This parameter is not supported.
+         * @param supportedCategory (String) This parameter is not supported.
          * 
          * @return builder
          * 
@@ -589,7 +589,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param usedCapacity The used (created disk) capacity of the current cluster, in GB
+         * @param usedCapacity (String) The used (created disk) capacity of the current cluster, in GB
          * 
          * @return builder
          * 
@@ -600,7 +600,7 @@ public final class DedicatedBlockStorageClusterState extends com.pulumi.resource
         }
 
         /**
-         * @param usedCapacity The used (created disk) capacity of the current cluster, in GB
+         * @param usedCapacity (String) The used (created disk) capacity of the current cluster, in GB
          * 
          * @return builder
          * 

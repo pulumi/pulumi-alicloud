@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.203.0.
 //
+// > **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -36,7 +38,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "terraform-example"
+//			name := "terraform_example"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -44,7 +46,7 @@ import (
 //				PolicyName:    pulumi.String(name),
 //				PolicyDesc:    pulumi.String(name),
 //				UserType:      pulumi.String("USER"),
-//				PolicyContent: pulumi.String("\\t\\t{\\\"tags\\\":{\\\"CostCenter\\\":{\\\"tag_value\\\":{\\\"@@assign\\\":[\\\"Beijing\\\",\\\"Shanghai\\\"]},\\\"tag_key\\\":{\\\"@@assign\\\":\\\"CostCenter\\\"}}}}\n"),
+//				PolicyContent: pulumi.String("{\\\"tags\\\":{\\\"costcenter\\\":{\\\"tag_value\\\":{\\\"@@assign\\\":[\\\"Beijing\\\",\\\"Shanghai\\\"]},\\\"tag_key\\\":{\\\"@@assign\\\":\\\"CostCenter\\\"}}}}\n"),
 //			})
 //			if err != nil {
 //				return err
@@ -67,13 +69,17 @@ import (
 type Policy struct {
 	pulumi.CustomResourceState
 
-	// The document of the tag policy.
+	// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
 	PolicyContent pulumi.StringOutput `pulumi:"policyContent"`
-	// The description of the policy. The description must be 1 to 512 characters in length.
+	// The description of the tag policy. The description must be 0 to 512 characters in length.
 	PolicyDesc pulumi.StringPtrOutput `pulumi:"policyDesc"`
-	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
-	// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+	// The mode of the Tag Policy feature. Valid values:
+	// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+	// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+	//
+	// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
 	UserType pulumi.StringOutput `pulumi:"userType"`
 }
 
@@ -113,24 +119,32 @@ func GetPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Policy resources.
 type policyState struct {
-	// The document of the tag policy.
+	// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
 	PolicyContent *string `pulumi:"policyContent"`
-	// The description of the policy. The description must be 1 to 512 characters in length.
+	// The description of the tag policy. The description must be 0 to 512 characters in length.
 	PolicyDesc *string `pulumi:"policyDesc"`
-	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
 	PolicyName *string `pulumi:"policyName"`
-	// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+	// The mode of the Tag Policy feature. Valid values:
+	// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+	// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+	//
+	// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
 	UserType *string `pulumi:"userType"`
 }
 
 type PolicyState struct {
-	// The document of the tag policy.
+	// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
 	PolicyContent pulumi.StringPtrInput
-	// The description of the policy. The description must be 1 to 512 characters in length.
+	// The description of the tag policy. The description must be 0 to 512 characters in length.
 	PolicyDesc pulumi.StringPtrInput
-	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
 	PolicyName pulumi.StringPtrInput
-	// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+	// The mode of the Tag Policy feature. Valid values:
+	// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+	// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+	//
+	// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
 	UserType pulumi.StringPtrInput
 }
 
@@ -145,25 +159,33 @@ func PolicyExists(ctx *pulumi.Context,
 }
 
 type policyArgs struct {
-	// The document of the tag policy.
+	// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
 	PolicyContent string `pulumi:"policyContent"`
-	// The description of the policy. The description must be 1 to 512 characters in length.
+	// The description of the tag policy. The description must be 0 to 512 characters in length.
 	PolicyDesc *string `pulumi:"policyDesc"`
-	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
 	PolicyName string `pulumi:"policyName"`
-	// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+	// The mode of the Tag Policy feature. Valid values:
+	// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+	// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+	//
+	// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
 	UserType *string `pulumi:"userType"`
 }
 
 // The set of arguments for constructing a Policy resource.
 type PolicyArgs struct {
-	// The document of the tag policy.
+	// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
 	PolicyContent pulumi.StringInput
-	// The description of the policy. The description must be 1 to 512 characters in length.
+	// The description of the tag policy. The description must be 0 to 512 characters in length.
 	PolicyDesc pulumi.StringPtrInput
-	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+	// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
 	PolicyName pulumi.StringInput
-	// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+	// The mode of the Tag Policy feature. Valid values:
+	// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+	// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+	//
+	// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
 	UserType pulumi.StringPtrInput
 }
 
@@ -254,22 +276,26 @@ func (o PolicyOutput) ToPolicyOutputWithContext(ctx context.Context) PolicyOutpu
 	return o
 }
 
-// The document of the tag policy.
+// The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
 func (o PolicyOutput) PolicyContent() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.PolicyContent }).(pulumi.StringOutput)
 }
 
-// The description of the policy. The description must be 1 to 512 characters in length.
+// The description of the tag policy. The description must be 0 to 512 characters in length.
 func (o PolicyOutput) PolicyDesc() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringPtrOutput { return v.PolicyDesc }).(pulumi.StringPtrOutput)
 }
 
-// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+// The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\_).
 func (o PolicyOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+// The mode of the Tag Policy feature. Valid values:
+// - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+// - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+//
+// Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
 func (o PolicyOutput) UserType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.UserType }).(pulumi.StringOutput)
 }

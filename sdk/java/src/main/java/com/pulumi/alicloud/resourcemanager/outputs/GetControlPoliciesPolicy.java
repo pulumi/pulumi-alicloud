@@ -12,98 +12,98 @@ import java.util.Objects;
 @CustomType
 public final class GetControlPoliciesPolicy {
     /**
-     * @return The count of policy attachment.
+     * @return (Int) The count of policy attachment.
      * 
      */
     private Integer attachmentCount;
     /**
-     * @return The name of policy.
+     * @return (String) The name of policy.
      * 
      */
     private String controlPolicyName;
     /**
-     * @return The description of policy.
+     * @return (String) The description of policy.
      * 
      */
     private String description;
     /**
-     * @return The effect scope.
+     * @return (String) The effect scope.
      * 
      */
     private String effectScope;
     /**
-     * @return The ID of the Control Policy.
+     * @return (String) The ID of the Control Policy.
      * 
      */
     private String id;
     /**
-     * @return The policy document.
+     * @return (String) The policy document.
      * 
      */
     private String policyDocument;
     /**
-     * @return The ID of policy.
+     * @return (String) The ID of policy.
      * 
      */
     private String policyId;
     /**
-     * @return The type of policy.
+     * @return The policy type of control policy. Valid values `System` and `Custom`.
      * 
      */
     private String policyType;
 
     private GetControlPoliciesPolicy() {}
     /**
-     * @return The count of policy attachment.
+     * @return (Int) The count of policy attachment.
      * 
      */
     public Integer attachmentCount() {
         return this.attachmentCount;
     }
     /**
-     * @return The name of policy.
+     * @return (String) The name of policy.
      * 
      */
     public String controlPolicyName() {
         return this.controlPolicyName;
     }
     /**
-     * @return The description of policy.
+     * @return (String) The description of policy.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The effect scope.
+     * @return (String) The effect scope.
      * 
      */
     public String effectScope() {
         return this.effectScope;
     }
     /**
-     * @return The ID of the Control Policy.
+     * @return (String) The ID of the Control Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The policy document.
+     * @return (String) The policy document.
      * 
      */
     public String policyDocument() {
         return this.policyDocument;
     }
     /**
-     * @return The ID of policy.
+     * @return (String) The ID of policy.
      * 
      */
     public String policyId() {
         return this.policyId;
     }
     /**
-     * @return The type of policy.
+     * @return The policy type of control policy. Valid values `System` and `Custom`.
      * 
      */
     public String policyType() {

@@ -13,50 +13,50 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting {
     /**
-     * @return The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+     * @return (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
      * 
      */
     private List<String> groupingKeys;
     /**
-     * @return The check period in minutes. This parameter does not take effect on this API.
+     * @return (Int) The check period in minutes. This parameter does not take effect on this API.
      * 
      */
     private Integer periodMin;
     /**
-     * @return The silence duration in seconds. This parameter does not take effect on this API.
+     * @return (Int) The silence duration in seconds. This parameter does not take effect on this API.
      * 
      */
     private Integer silenceSec;
     /**
-     * @return The number of triggers. This parameter does not take effect on this API.
+     * @return (Int) The number of triggers. This parameter does not take effect on this API.
      * 
      */
     private Integer times;
 
     private GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSetting() {}
     /**
-     * @return The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+     * @return (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
      * 
      */
     public List<String> groupingKeys() {
         return this.groupingKeys;
     }
     /**
-     * @return The check period in minutes. This parameter does not take effect on this API.
+     * @return (Int) The check period in minutes. This parameter does not take effect on this API.
      * 
      */
     public Integer periodMin() {
         return this.periodMin;
     }
     /**
-     * @return The silence duration in seconds. This parameter does not take effect on this API.
+     * @return (Int) The silence duration in seconds. This parameter does not take effect on this API.
      * 
      */
     public Integer silenceSec() {
         return this.silenceSec;
     }
     /**
-     * @return The number of triggers. This parameter does not take effect on this API.
+     * @return (Int) The number of triggers. This parameter does not take effect on this API.
      * 
      */
     public Integer times() {

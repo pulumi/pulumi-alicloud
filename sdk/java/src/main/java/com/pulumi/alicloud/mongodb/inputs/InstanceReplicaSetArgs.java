@@ -16,14 +16,14 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     public static final InstanceReplicaSetArgs Empty = new InstanceReplicaSetArgs();
 
     /**
-     * The connection address of the node.
+     * (String) The connection address of the node.
      * 
      */
     @Import(name="connectionDomain")
     private @Nullable Output<String> connectionDomain;
 
     /**
-     * @return The connection address of the node.
+     * @return (String) The connection address of the node.
      * 
      */
     public Optional<Output<String>> connectionDomain() {
@@ -31,14 +31,14 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The connection port of the node.
+     * (String) The connection port of the node.
      * 
      */
     @Import(name="connectionPort")
     private @Nullable Output<String> connectionPort;
 
     /**
-     * @return The connection port of the node.
+     * @return (String) The connection port of the node.
      * 
      */
     public Optional<Output<String>> connectionPort() {
@@ -46,7 +46,8 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The network type of the instance. Valid values: `VPC`.
+     * The network type of the instance. Valid values: `Classic`, `VPC`.
+     * 
      * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      * 
      */
@@ -54,7 +55,8 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The network type of the instance. Valid values: `VPC`.
+     * @return The network type of the instance. Valid values: `Classic`, `VPC`.
+     * 
      * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      * 
      */
@@ -63,14 +65,14 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The role of the node.
+     * (String) The role of the node.
      * 
      */
     @Import(name="replicaSetRole")
     private @Nullable Output<String> replicaSetRole;
 
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<Output<String>> replicaSetRole() {
@@ -78,14 +80,14 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The id of the role.
+     * (String) The id of the role.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The id of the role.
+     * @return (String) The id of the role.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -93,14 +95,14 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * VPC instance ID.
+     * (String) VPC instance ID.
      * 
      */
     @Import(name="vpcCloudInstanceId")
     private @Nullable Output<String> vpcCloudInstanceId;
 
     /**
-     * @return VPC instance ID.
+     * @return (String) VPC instance ID.
      * 
      */
     public Optional<Output<String>> vpcCloudInstanceId() {
@@ -108,14 +110,18 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * @return The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -169,7 +175,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param connectionDomain The connection address of the node.
+         * @param connectionDomain (String) The connection address of the node.
          * 
          * @return builder
          * 
@@ -180,7 +186,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param connectionDomain The connection address of the node.
+         * @param connectionDomain (String) The connection address of the node.
          * 
          * @return builder
          * 
@@ -190,7 +196,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param connectionPort The connection port of the node.
+         * @param connectionPort (String) The connection port of the node.
          * 
          * @return builder
          * 
@@ -201,7 +207,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param connectionPort The connection port of the node.
+         * @param connectionPort (String) The connection port of the node.
          * 
          * @return builder
          * 
@@ -211,7 +217,8 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param networkType The network type of the instance. Valid values: `VPC`.
+         * @param networkType The network type of the instance. Valid values: `Classic`, `VPC`.
+         * 
          * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
          * 
          * @return builder
@@ -223,7 +230,8 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param networkType The network type of the instance. Valid values: `VPC`.
+         * @param networkType The network type of the instance. Valid values: `Classic`, `VPC`.
+         * 
          * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
          * 
          * @return builder
@@ -234,7 +242,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param replicaSetRole The role of the node.
+         * @param replicaSetRole (String) The role of the node.
          * 
          * @return builder
          * 
@@ -245,7 +253,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param replicaSetRole The role of the node.
+         * @param replicaSetRole (String) The role of the node.
          * 
          * @return builder
          * 
@@ -255,7 +263,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleId The id of the role.
+         * @param roleId (String) The id of the role.
          * 
          * @return builder
          * 
@@ -266,7 +274,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleId The id of the role.
+         * @param roleId (String) The id of the role.
          * 
          * @return builder
          * 
@@ -276,7 +284,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param vpcCloudInstanceId VPC instance ID.
+         * @param vpcCloudInstanceId (String) VPC instance ID.
          * 
          * @return builder
          * 
@@ -287,7 +295,7 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param vpcCloudInstanceId VPC instance ID.
+         * @param vpcCloudInstanceId (String) VPC instance ID.
          * 
          * @return builder
          * 
@@ -297,7 +305,9 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param vpcId The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+         * @param vpcId The ID of the VPC. -&gt;
+         * 
+         * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
          * 
          * @return builder
          * 
@@ -308,7 +318,9 @@ public final class InstanceReplicaSetArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param vpcId The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+         * @param vpcId The ID of the VPC. -&gt;
+         * 
+         * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
          * 
          * @return builder
          * 

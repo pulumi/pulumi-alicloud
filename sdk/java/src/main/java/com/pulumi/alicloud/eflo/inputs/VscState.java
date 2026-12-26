@@ -47,14 +47,14 @@ public final class VscState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the Vsc.
+     * (String) The status of the Vsc.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Vsc.
+     * @return (String) The status of the Vsc.
      * 
      */
     public Optional<Output<String>> status() {
@@ -178,7 +178,7 @@ public final class VscState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Vsc.
+         * @param status (String) The status of the Vsc.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class VscState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Vsc.
+         * @param status (String) The status of the Vsc.
          * 
          * @return builder
          * 

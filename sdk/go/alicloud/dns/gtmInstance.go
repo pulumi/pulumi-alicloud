@@ -102,11 +102,11 @@ type GtmInstance struct {
 	AlertConfigs GtmInstanceAlertConfigArrayOutput `pulumi:"alertConfigs"`
 	// The alert group.
 	AlertGroups pulumi.StringArrayOutput `pulumi:"alertGroups"`
-	// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+	// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
 	CnameType pulumi.StringOutput `pulumi:"cnameType"`
 	// The force update.
 	ForceUpdate pulumi.BoolPtrOutput `pulumi:"forceUpdate"`
-	// The quota of detection tasks.
+	// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
 	HealthCheckTaskCount pulumi.IntOutput `pulumi:"healthCheckTaskCount"`
 	// The name of the instance.
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
@@ -114,9 +114,9 @@ type GtmInstance struct {
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
 	// Paid package version. Valid values: `ultimate`, `standard`.
 	PackageEdition pulumi.StringOutput `pulumi:"packageEdition"`
-	// The Payment Type of the resource. Valid value: `Subscription`.
+	// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
 	Period pulumi.IntOutput `pulumi:"period"`
 	// The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
 	PublicCnameMode pulumi.StringOutput `pulumi:"publicCnameMode"`
@@ -132,8 +132,8 @@ type GtmInstance struct {
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
-	// The quota of SMS notifications.
-	SmsNotificationCount pulumi.IntOutput `pulumi:"smsNotificationCount"`
+	// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
+	SmsNotificationCount pulumi.IntPtrOutput `pulumi:"smsNotificationCount"`
 	// The type of the access policy. Valid values: `GEO`, `LATENCY`.
 	StrategyMode pulumi.StringOutput `pulumi:"strategyMode"`
 	// The global time to live. Valid values: `60`, `120`, `300`, `600`. Unit: second.
@@ -162,9 +162,6 @@ func NewGtmInstance(ctx *pulumi.Context,
 	if args.Period == nil {
 		return nil, errors.New("invalid value for required argument 'Period'")
 	}
-	if args.SmsNotificationCount == nil {
-		return nil, errors.New("invalid value for required argument 'SmsNotificationCount'")
-	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource GtmInstance
 	err := ctx.RegisterResource("alicloud:dns/gtmInstance:GtmInstance", name, args, &resource, opts...)
@@ -192,11 +189,11 @@ type gtmInstanceState struct {
 	AlertConfigs []GtmInstanceAlertConfig `pulumi:"alertConfigs"`
 	// The alert group.
 	AlertGroups []string `pulumi:"alertGroups"`
-	// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+	// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
 	CnameType *string `pulumi:"cnameType"`
 	// The force update.
 	ForceUpdate *bool `pulumi:"forceUpdate"`
-	// The quota of detection tasks.
+	// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
 	HealthCheckTaskCount *int `pulumi:"healthCheckTaskCount"`
 	// The name of the instance.
 	InstanceName *string `pulumi:"instanceName"`
@@ -204,9 +201,9 @@ type gtmInstanceState struct {
 	Lang *string `pulumi:"lang"`
 	// Paid package version. Valid values: `ultimate`, `standard`.
 	PackageEdition *string `pulumi:"packageEdition"`
-	// The Payment Type of the resource. Valid value: `Subscription`.
+	// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
-	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
 	Period *int `pulumi:"period"`
 	// The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
 	PublicCnameMode *string `pulumi:"publicCnameMode"`
@@ -222,7 +219,7 @@ type gtmInstanceState struct {
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The quota of SMS notifications.
+	// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
 	SmsNotificationCount *int `pulumi:"smsNotificationCount"`
 	// The type of the access policy. Valid values: `GEO`, `LATENCY`.
 	StrategyMode *string `pulumi:"strategyMode"`
@@ -235,11 +232,11 @@ type GtmInstanceState struct {
 	AlertConfigs GtmInstanceAlertConfigArrayInput
 	// The alert group.
 	AlertGroups pulumi.StringArrayInput
-	// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+	// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
 	CnameType pulumi.StringPtrInput
 	// The force update.
 	ForceUpdate pulumi.BoolPtrInput
-	// The quota of detection tasks.
+	// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
 	HealthCheckTaskCount pulumi.IntPtrInput
 	// The name of the instance.
 	InstanceName pulumi.StringPtrInput
@@ -247,9 +244,9 @@ type GtmInstanceState struct {
 	Lang pulumi.StringPtrInput
 	// Paid package version. Valid values: `ultimate`, `standard`.
 	PackageEdition pulumi.StringPtrInput
-	// The Payment Type of the resource. Valid value: `Subscription`.
+	// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
 	PaymentType pulumi.StringPtrInput
-	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
 	Period pulumi.IntPtrInput
 	// The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
 	PublicCnameMode pulumi.StringPtrInput
@@ -265,7 +262,7 @@ type GtmInstanceState struct {
 	RenewalStatus pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The quota of SMS notifications.
+	// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
 	SmsNotificationCount pulumi.IntPtrInput
 	// The type of the access policy. Valid values: `GEO`, `LATENCY`.
 	StrategyMode pulumi.StringPtrInput
@@ -288,11 +285,11 @@ type gtmInstanceArgs struct {
 	AlertConfigs []GtmInstanceAlertConfig `pulumi:"alertConfigs"`
 	// The alert group.
 	AlertGroups []string `pulumi:"alertGroups"`
-	// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+	// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
 	CnameType *string `pulumi:"cnameType"`
 	// The force update.
 	ForceUpdate *bool `pulumi:"forceUpdate"`
-	// The quota of detection tasks.
+	// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
 	HealthCheckTaskCount int `pulumi:"healthCheckTaskCount"`
 	// The name of the instance.
 	InstanceName string `pulumi:"instanceName"`
@@ -300,9 +297,9 @@ type gtmInstanceArgs struct {
 	Lang *string `pulumi:"lang"`
 	// Paid package version. Valid values: `ultimate`, `standard`.
 	PackageEdition string `pulumi:"packageEdition"`
-	// The Payment Type of the resource. Valid value: `Subscription`.
+	// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
 	Period int `pulumi:"period"`
 	// The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
 	PublicCnameMode *string `pulumi:"publicCnameMode"`
@@ -318,8 +315,8 @@ type gtmInstanceArgs struct {
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The quota of SMS notifications.
-	SmsNotificationCount int `pulumi:"smsNotificationCount"`
+	// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
+	SmsNotificationCount *int `pulumi:"smsNotificationCount"`
 	// The type of the access policy. Valid values: `GEO`, `LATENCY`.
 	StrategyMode *string `pulumi:"strategyMode"`
 	// The global time to live. Valid values: `60`, `120`, `300`, `600`. Unit: second.
@@ -332,11 +329,11 @@ type GtmInstanceArgs struct {
 	AlertConfigs GtmInstanceAlertConfigArrayInput
 	// The alert group.
 	AlertGroups pulumi.StringArrayInput
-	// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+	// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
 	CnameType pulumi.StringPtrInput
 	// The force update.
 	ForceUpdate pulumi.BoolPtrInput
-	// The quota of detection tasks.
+	// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
 	HealthCheckTaskCount pulumi.IntInput
 	// The name of the instance.
 	InstanceName pulumi.StringInput
@@ -344,9 +341,9 @@ type GtmInstanceArgs struct {
 	Lang pulumi.StringPtrInput
 	// Paid package version. Valid values: `ultimate`, `standard`.
 	PackageEdition pulumi.StringInput
-	// The Payment Type of the resource. Valid value: `Subscription`.
+	// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
 	PaymentType pulumi.StringInput
-	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+	// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
 	Period pulumi.IntInput
 	// The Public Network domain name access method. Valid values: `CUSTOM`, `SYSTEM_ASSIGN`.
 	PublicCnameMode pulumi.StringPtrInput
@@ -362,8 +359,8 @@ type GtmInstanceArgs struct {
 	RenewalStatus pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The quota of SMS notifications.
-	SmsNotificationCount pulumi.IntInput
+	// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
+	SmsNotificationCount pulumi.IntPtrInput
 	// The type of the access policy. Valid values: `GEO`, `LATENCY`.
 	StrategyMode pulumi.StringPtrInput
 	// The global time to live. Valid values: `60`, `120`, `300`, `600`. Unit: second.
@@ -467,7 +464,7 @@ func (o GtmInstanceOutput) AlertGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.StringArrayOutput { return v.AlertGroups }).(pulumi.StringArrayOutput)
 }
 
-// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
 func (o GtmInstanceOutput) CnameType() pulumi.StringOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.StringOutput { return v.CnameType }).(pulumi.StringOutput)
 }
@@ -477,7 +474,7 @@ func (o GtmInstanceOutput) ForceUpdate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.BoolPtrOutput { return v.ForceUpdate }).(pulumi.BoolPtrOutput)
 }
 
-// The quota of detection tasks.
+// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
 func (o GtmInstanceOutput) HealthCheckTaskCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.IntOutput { return v.HealthCheckTaskCount }).(pulumi.IntOutput)
 }
@@ -497,12 +494,12 @@ func (o GtmInstanceOutput) PackageEdition() pulumi.StringOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.StringOutput { return v.PackageEdition }).(pulumi.StringOutput)
 }
 
-// The Payment Type of the resource. Valid value: `Subscription`.
+// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
 func (o GtmInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
 func (o GtmInstanceOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.IntOutput { return v.Period }).(pulumi.IntOutput)
 }
@@ -542,9 +539,9 @@ func (o GtmInstanceOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GtmInstance) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The quota of SMS notifications.
-func (o GtmInstanceOutput) SmsNotificationCount() pulumi.IntOutput {
-	return o.ApplyT(func(v *GtmInstance) pulumi.IntOutput { return v.SmsNotificationCount }).(pulumi.IntOutput)
+// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
+func (o GtmInstanceOutput) SmsNotificationCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GtmInstance) pulumi.IntPtrOutput { return v.SmsNotificationCount }).(pulumi.IntPtrOutput)
 }
 
 // The type of the access policy. Valid values: `GEO`, `LATENCY`.

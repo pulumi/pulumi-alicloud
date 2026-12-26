@@ -21,18 +21,18 @@ public final class GetTopicSubscriptionsResult {
     private String id;
     private @Nullable String namePrefix;
     /**
-     * @return A list of subscription names.
+     * @return (List) A list of subscription names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of subscriptions. Each element contains the following attributes:
+     * @return A list of subscriptions.
      * 
      */
     private List<GetTopicSubscriptionsSubscription> subscriptions;
     /**
-     * @return The topic which The subscription belongs to was named with the name.
+     * @return (String) The topic which The subscription belongs to was named with the name.
      * 
      */
     private String topicName;
@@ -49,7 +49,7 @@ public final class GetTopicSubscriptionsResult {
         return Optional.ofNullable(this.namePrefix);
     }
     /**
-     * @return A list of subscription names.
+     * @return (List) A list of subscription names.
      * 
      */
     public List<String> names() {
@@ -59,14 +59,14 @@ public final class GetTopicSubscriptionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of subscriptions. Each element contains the following attributes:
+     * @return A list of subscriptions.
      * 
      */
     public List<GetTopicSubscriptionsSubscription> subscriptions() {
         return this.subscriptions;
     }
     /**
-     * @return The topic which The subscription belongs to was named with the name.
+     * @return (String) The topic which The subscription belongs to was named with the name.
      * 
      */
     public String topicName() {

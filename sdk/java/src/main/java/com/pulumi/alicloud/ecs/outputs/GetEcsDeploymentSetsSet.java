@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsDeploymentSetsSet {
     /**
-     * @return The time when the deployment set was created.
+     * @return (String) The time when the deployment set was created.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Deployment Set.
+     * @return (String) The ID of the Deployment Set.
      * 
      */
     private String deploymentSetId;
@@ -28,51 +28,51 @@ public final class GetEcsDeploymentSetsSet {
      */
     private String deploymentSetName;
     /**
-     * @return The description of the deployment set.
+     * @return (String) The description of the deployment set.
      * 
      */
     private String description;
     /**
-     * @return The deployment domain.
+     * @return (String) The deployment domain.
      * 
      */
     private String domain;
     /**
-     * @return The deployment granularity.
+     * @return (String) The deployment granularity.
      * 
      */
     private String granularity;
     /**
-     * @return The ID of the Deployment Set.
+     * @return (String) The ID of the Deployment Set.
      * 
      */
     private String id;
     /**
-     * @return The number of instances in the deployment set.
+     * @return (Int) The number of instances in the deployment set.
      * 
      */
     private Integer instanceAmount;
     /**
-     * @return The IDs of the instances in the deployment set.
+     * @return (List) The IDs of the instances in the deployment set.
      * 
      */
     private List<String> instanceIds;
     /**
-     * @return The deployment strategy.
+     * @return The deployment strategy. Valid values: `Availability`.
      * 
      */
     private String strategy;
 
     private GetEcsDeploymentSetsSet() {}
     /**
-     * @return The time when the deployment set was created.
+     * @return (String) The time when the deployment set was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Deployment Set.
+     * @return (String) The ID of the Deployment Set.
      * 
      */
     public String deploymentSetId() {
@@ -86,49 +86,49 @@ public final class GetEcsDeploymentSetsSet {
         return this.deploymentSetName;
     }
     /**
-     * @return The description of the deployment set.
+     * @return (String) The description of the deployment set.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The deployment domain.
+     * @return (String) The deployment domain.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return The deployment granularity.
+     * @return (String) The deployment granularity.
      * 
      */
     public String granularity() {
         return this.granularity;
     }
     /**
-     * @return The ID of the Deployment Set.
+     * @return (String) The ID of the Deployment Set.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The number of instances in the deployment set.
+     * @return (Int) The number of instances in the deployment set.
      * 
      */
     public Integer instanceAmount() {
         return this.instanceAmount;
     }
     /**
-     * @return The IDs of the instances in the deployment set.
+     * @return (List) The IDs of the instances in the deployment set.
      * 
      */
     public List<String> instanceIds() {
         return this.instanceIds;
     }
     /**
-     * @return The deployment strategy.
+     * @return The deployment strategy. Valid values: `Availability`.
      * 
      */
     public String strategy() {

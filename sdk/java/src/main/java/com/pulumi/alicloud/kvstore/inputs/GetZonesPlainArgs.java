@@ -16,16 +16,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetZonesPlainArgs Empty = new GetZonesPlainArgs();
 
     /**
-     * Database type. Options are `Redis`, `Memcache`. Default to `Redis`.
-     * * productType - (Optional, Available since v1.130.0+) The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     * Database type. Options are `Redis`, `Memcache`. Default to `Redis`. Valid values: `redis`, `memcache`.
      * 
      */
     @Import(name="engine")
     private @Nullable String engine;
 
     /**
-     * @return Database type. Options are `Redis`, `Memcache`. Default to `Redis`.
-     * * productType - (Optional, Available since v1.130.0+) The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     * @return Database type. Options are `Redis`, `Memcache`. Default to `Redis`. Valid values: `redis`, `memcache`.
      * 
      */
     public Optional<String> engine() {
@@ -77,9 +75,17 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     * 
+     */
     @Import(name="productType")
     private @Nullable String productType;
 
+    /**
+     * @return The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     * 
+     */
     public Optional<String> productType() {
         return Optional.ofNullable(this.productType);
     }
@@ -113,8 +119,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param engine Database type. Options are `Redis`, `Memcache`. Default to `Redis`.
-         * * productType - (Optional, Available since v1.130.0+) The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+         * @param engine Database type. Options are `Redis`, `Memcache`. Default to `Redis`. Valid values: `redis`, `memcache`.
          * 
          * @return builder
          * 
@@ -157,6 +162,12 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
             return this;
         }
 
+        /**
+         * @param productType The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder productType(@Nullable String productType) {
             $.productType = productType;
             return this;

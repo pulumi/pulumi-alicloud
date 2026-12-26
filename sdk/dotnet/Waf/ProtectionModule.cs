@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Waf
     /// 
     /// For information about Web Application Firewall(WAF) Protection Module and how to use it, see [What is Protection Module](https://www.alibabacloud.com/help/en/doc-detail/160775.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.141.0+.
+    /// &gt; **NOTE:** Available since v1.141.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -109,12 +109,7 @@ namespace Pulumi.AliCloud.Waf
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `DefenseType` parameter.
-        /// * The `DefenseType` is `Waf`. `0`: block mode. `1`: warn mode.
-        /// * The `DefenseType` is `Dld`. `0`: warn mode. `1`: block mode.
-        /// * The `DefenseType` is `AcCc`. `0`: prevention mode. `1`: protection-emergency mode.
-        /// * The `DefenseType` is `Antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-        /// * The `DefenseType` is `Normalized`. `0`: warn mode. `1`: block mode.
+        /// The protection mode of the specified protection module. Supported values:
         /// </summary>
         [Output("mode")]
         public Output<int> Mode { get; private set; } = null!;
@@ -190,12 +185,7 @@ namespace Pulumi.AliCloud.Waf
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `DefenseType` parameter.
-        /// * The `DefenseType` is `Waf`. `0`: block mode. `1`: warn mode.
-        /// * The `DefenseType` is `Dld`. `0`: warn mode. `1`: block mode.
-        /// * The `DefenseType` is `AcCc`. `0`: prevention mode. `1`: protection-emergency mode.
-        /// * The `DefenseType` is `Antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-        /// * The `DefenseType` is `Normalized`. `0`: warn mode. `1`: block mode.
+        /// The protection mode of the specified protection module. Supported values:
         /// </summary>
         [Input("mode", required: true)]
         public Input<int> Mode { get; set; } = null!;
@@ -233,12 +223,7 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `DefenseType` parameter.
-        /// * The `DefenseType` is `Waf`. `0`: block mode. `1`: warn mode.
-        /// * The `DefenseType` is `Dld`. `0`: warn mode. `1`: block mode.
-        /// * The `DefenseType` is `AcCc`. `0`: prevention mode. `1`: protection-emergency mode.
-        /// * The `DefenseType` is `Antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-        /// * The `DefenseType` is `Normalized`. `0`: warn mode. `1`: block mode.
+        /// The protection mode of the specified protection module. Supported values:
         /// </summary>
         [Input("mode")]
         public Input<int>? Mode { get; set; }

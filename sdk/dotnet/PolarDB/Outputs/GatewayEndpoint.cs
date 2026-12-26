@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GatewayEndpoint
     {
         /// <summary>
-        /// The endpoint address.
+        /// (String) The endpoint address.
         /// </summary>
         public readonly string? Address;
         /// <summary>
-        /// The endpoint ID.
+        /// (String) The endpoint ID.
         /// </summary>
         public readonly string? EndpointId;
         /// <summary>
-        /// The gateway ID.
+        /// (String) The gateway ID.
         /// </summary>
         public readonly string? GatewayId;
         /// <summary>
-        /// The network type. Valid values: `Private`, `Public`.
+        /// (String) The network type. Valid values: `Private`, `Public`.
         /// </summary>
         public readonly string? NetworkType;
         /// <summary>
-        /// The endpoint port.
+        /// (Int) The endpoint port.
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// The tunnel ID.
+        /// (String) The tunnel ID.
         /// </summary>
         public readonly string? TunnelId;
         /// <summary>

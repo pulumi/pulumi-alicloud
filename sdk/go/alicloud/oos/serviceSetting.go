@@ -15,7 +15,7 @@ import (
 //
 // For information about OOS Service Setting and how to use it, see [What is Service Setting](https://www.alibabacloud.com/help/en/doc-detail/268700.html).
 //
-// > **NOTE:** Available in v1.147.0+.
+// > **NOTE:** Available since v1.147.0.
 //
 // ## Example Usage
 //
@@ -37,7 +37,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "tf-testaccoossetting"
+//			name := "tf-example-oos-setting"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -88,15 +88,21 @@ import (
 type ServiceSetting struct {
 	pulumi.CustomResourceState
 
-	// The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The name of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssBucketName pulumi.StringPtrOutput `pulumi:"deliveryOssBucketName"`
 	// Is the recording function for the OSS delivery template enabled.
 	DeliveryOssEnabled pulumi.BoolPtrOutput `pulumi:"deliveryOssEnabled"`
-	// The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The Directory of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssKeyPrefix pulumi.StringPtrOutput `pulumi:"deliveryOssKeyPrefix"`
 	// Is the execution record function to SLS delivery Template turned on.
 	DeliverySlsEnabled pulumi.BoolPtrOutput `pulumi:"deliverySlsEnabled"`
-	// The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+	// The name of SLS  Project.
+	//
+	// > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
 	DeliverySlsProjectName pulumi.StringPtrOutput `pulumi:"deliverySlsProjectName"`
 }
 
@@ -130,28 +136,40 @@ func GetServiceSetting(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceSetting resources.
 type serviceSettingState struct {
-	// The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The name of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssBucketName *string `pulumi:"deliveryOssBucketName"`
 	// Is the recording function for the OSS delivery template enabled.
 	DeliveryOssEnabled *bool `pulumi:"deliveryOssEnabled"`
-	// The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The Directory of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssKeyPrefix *string `pulumi:"deliveryOssKeyPrefix"`
 	// Is the execution record function to SLS delivery Template turned on.
 	DeliverySlsEnabled *bool `pulumi:"deliverySlsEnabled"`
-	// The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+	// The name of SLS  Project.
+	//
+	// > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
 	DeliverySlsProjectName *string `pulumi:"deliverySlsProjectName"`
 }
 
 type ServiceSettingState struct {
-	// The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The name of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssBucketName pulumi.StringPtrInput
 	// Is the recording function for the OSS delivery template enabled.
 	DeliveryOssEnabled pulumi.BoolPtrInput
-	// The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The Directory of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssKeyPrefix pulumi.StringPtrInput
 	// Is the execution record function to SLS delivery Template turned on.
 	DeliverySlsEnabled pulumi.BoolPtrInput
-	// The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+	// The name of SLS  Project.
+	//
+	// > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
 	DeliverySlsProjectName pulumi.StringPtrInput
 }
 
@@ -166,29 +184,41 @@ func ServiceSettingExists(ctx *pulumi.Context,
 }
 
 type serviceSettingArgs struct {
-	// The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The name of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssBucketName *string `pulumi:"deliveryOssBucketName"`
 	// Is the recording function for the OSS delivery template enabled.
 	DeliveryOssEnabled *bool `pulumi:"deliveryOssEnabled"`
-	// The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The Directory of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssKeyPrefix *string `pulumi:"deliveryOssKeyPrefix"`
 	// Is the execution record function to SLS delivery Template turned on.
 	DeliverySlsEnabled *bool `pulumi:"deliverySlsEnabled"`
-	// The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+	// The name of SLS  Project.
+	//
+	// > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
 	DeliverySlsProjectName *string `pulumi:"deliverySlsProjectName"`
 }
 
 // The set of arguments for constructing a ServiceSetting resource.
 type ServiceSettingArgs struct {
-	// The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The name of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssBucketName pulumi.StringPtrInput
 	// Is the recording function for the OSS delivery template enabled.
 	DeliveryOssEnabled pulumi.BoolPtrInput
-	// The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+	// The Directory of the OSS bucket.
+	//
+	// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 	DeliveryOssKeyPrefix pulumi.StringPtrInput
 	// Is the execution record function to SLS delivery Template turned on.
 	DeliverySlsEnabled pulumi.BoolPtrInput
-	// The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+	// The name of SLS  Project.
+	//
+	// > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
 	DeliverySlsProjectName pulumi.StringPtrInput
 }
 
@@ -279,7 +309,9 @@ func (o ServiceSettingOutput) ToServiceSettingOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The name of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+// The name of the OSS bucket.
+//
+// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 func (o ServiceSettingOutput) DeliveryOssBucketName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceSetting) pulumi.StringPtrOutput { return v.DeliveryOssBucketName }).(pulumi.StringPtrOutput)
 }
@@ -289,7 +321,9 @@ func (o ServiceSettingOutput) DeliveryOssEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServiceSetting) pulumi.BoolPtrOutput { return v.DeliveryOssEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// The Directory of the OSS bucket. **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
+// The Directory of the OSS bucket.
+//
+// > **NOTE:** When the `deliveryOssEnabled` is `true`, The `deliveryOssBucketName` is valid.
 func (o ServiceSettingOutput) DeliveryOssKeyPrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceSetting) pulumi.StringPtrOutput { return v.DeliveryOssKeyPrefix }).(pulumi.StringPtrOutput)
 }
@@ -299,7 +333,9 @@ func (o ServiceSettingOutput) DeliverySlsEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServiceSetting) pulumi.BoolPtrOutput { return v.DeliverySlsEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// The name of SLS  Project. **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
+// The name of SLS  Project.
+//
+// > **NOTE:** When the `deliverySlsEnabled` is `true`, The `deliverySlsProjectName` is valid.
 func (o ServiceSettingOutput) DeliverySlsProjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceSetting) pulumi.StringPtrOutput { return v.DeliverySlsProjectName }).(pulumi.StringPtrOutput)
 }

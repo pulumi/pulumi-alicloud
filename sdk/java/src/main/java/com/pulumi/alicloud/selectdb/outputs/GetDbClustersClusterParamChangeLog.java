@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetDbClustersClusterParamChangeLog {
     /**
-     * @return The id of parameter change.
+     * @return (Int) The id of parameter change.
      * 
      */
     private Integer configId;
     /**
-     * @return When the parameter change is created.
+     * @return (String) When the parameter change is created.
      * 
      */
     private String gmtCreated;
     /**
-     * @return When the parameter change is modified.
+     * @return (String) When the parameter change is modified.
      * 
      */
     private String gmtModified;
     /**
-     * @return Whether the parameter changing is applied.
+     * @return (Int) Whether the parameter changing is applied.
      * 
      */
     private Integer isApplied;
     /**
-     * @return Changed parameter name.
+     * @return (String) Changed parameter name.
      * 
      */
     private String name;
     /**
-     * @return The new value of parameter.
+     * @return (String) The new value of parameter.
      * 
      */
     private String newValue;
     /**
-     * @return The old value of parameter.
+     * @return (String) The old value of parameter.
      * 
      */
     private String oldValue;
 
     private GetDbClustersClusterParamChangeLog() {}
     /**
-     * @return The id of parameter change.
+     * @return (Int) The id of parameter change.
      * 
      */
     public Integer configId() {
         return this.configId;
     }
     /**
-     * @return When the parameter change is created.
+     * @return (String) When the parameter change is created.
      * 
      */
     public String gmtCreated() {
         return this.gmtCreated;
     }
     /**
-     * @return When the parameter change is modified.
+     * @return (String) When the parameter change is modified.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return Whether the parameter changing is applied.
+     * @return (Int) Whether the parameter changing is applied.
      * 
      */
     public Integer isApplied() {
         return this.isApplied;
     }
     /**
-     * @return Changed parameter name.
+     * @return (String) Changed parameter name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The new value of parameter.
+     * @return (String) The new value of parameter.
      * 
      */
     public String newValue() {
         return this.newValue;
     }
     /**
-     * @return The old value of parameter.
+     * @return (String) The old value of parameter.
      * 
      */
     public String oldValue() {

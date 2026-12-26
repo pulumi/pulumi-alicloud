@@ -19,14 +19,14 @@ public final class CooDomainPreciseAccessRuleState extends com.pulumi.resources.
     public static final CooDomainPreciseAccessRuleState Empty = new CooDomainPreciseAccessRuleState();
 
     /**
-     * Action to take on match. Valid values:
+     * Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return Action to take on match. Valid values:
+     * @return Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
      * 
      */
     public Optional<Output<String>> action() {
@@ -50,6 +50,7 @@ public final class CooDomainPreciseAccessRuleState extends com.pulumi.resources.
 
     /**
      * Domain name of the website service.
+     * 
      * &gt; **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
      * 
      */
@@ -58,6 +59,7 @@ public final class CooDomainPreciseAccessRuleState extends com.pulumi.resources.
 
     /**
      * @return Domain name of the website service.
+     * 
      * &gt; **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
      * 
      */
@@ -124,7 +126,7 @@ public final class CooDomainPreciseAccessRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param action Action to take on match. Valid values:
+         * @param action Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
          * 
          * @return builder
          * 
@@ -135,7 +137,7 @@ public final class CooDomainPreciseAccessRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param action Action to take on match. Valid values:
+         * @param action Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
          * 
          * @return builder
          * 
@@ -177,6 +179,7 @@ public final class CooDomainPreciseAccessRuleState extends com.pulumi.resources.
 
         /**
          * @param domain Domain name of the website service.
+         * 
          * &gt; **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
          * 
          * @return builder
@@ -189,6 +192,7 @@ public final class CooDomainPreciseAccessRuleState extends com.pulumi.resources.
 
         /**
          * @param domain Domain name of the website service.
+         * 
          * &gt; **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
          * 
          * @return builder

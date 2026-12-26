@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
 

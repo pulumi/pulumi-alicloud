@@ -23,23 +23,23 @@ public final class GetAutoSnapshotPoliciesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Auto Snapshot Policy names.
+     * @return (List) A list of Auto Snapshot Policy names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Ecs Auto Snapshot Policies. Each element contains the following attributes:
+     * @return A list of Ecs Auto Snapshot Policies.
      * 
      */
     private List<GetAutoSnapshotPoliciesPolicy> policies;
     /**
-     * @return The status of Auto Snapshot Policy.
+     * @return (String) The status of Auto Snapshot Policy.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -59,7 +59,7 @@ public final class GetAutoSnapshotPoliciesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Auto Snapshot Policy names.
+     * @return (List) A list of Auto Snapshot Policy names.
      * 
      */
     public List<String> names() {
@@ -69,21 +69,21 @@ public final class GetAutoSnapshotPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Ecs Auto Snapshot Policies. Each element contains the following attributes:
+     * @return A list of Ecs Auto Snapshot Policies.
      * 
      */
     public List<GetAutoSnapshotPoliciesPolicy> policies() {
         return this.policies;
     }
     /**
-     * @return The status of Auto Snapshot Policy.
+     * @return (String) The status of Auto Snapshot Policy.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

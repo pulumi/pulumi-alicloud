@@ -40,12 +40,14 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.ecs.EcsFunctions;
+ * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
  * import com.pulumi.alicloud.vpc.Network;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
  * import com.pulumi.alicloud.ecs.SecurityGroup;
  * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
- * import com.pulumi.alicloud.kms.Key;
- * import com.pulumi.alicloud.kms.KeyArgs;
+ * import com.pulumi.alicloud.kms.KmsFunctions;
+ * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetZonesArgs;
  * import com.pulumi.alicloud.vpc.Switch;
@@ -60,16 +62,22 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
+ *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         final var instanceType = config.get("instanceType").orElse("ecs.n4.large");
- *         final var imageId = config.get("imageId").orElse("ubuntu_18_04_64_20G_alibase_20190624.vhd");
+ *         final var instanceType = config.get("instanceType").orElse("ecs.g7.large");
+ *         final var default = EcsFunctions.getImages(GetImagesArgs.builder()
+ *             .nameRegex("^ubuntu_[0-9]+_[0-9]+_x64*")
+ *             .mostRecent(true)
+ *             .owners("system")
+ *             .instanceType(instanceType)
+ *             .build());
+ * 
  *         // Create a new ECS instance for VPC
  *         var vpc = new Network("vpc", NetworkArgs.builder()
  *             .vpcName(name)
@@ -83,14 +91,13 @@ import javax.annotation.Nullable;
  *             .vpcId(vpc.id())
  *             .build());
  * 
- *         var key = new Key("key", KeyArgs.builder()
- *             .description("Hello KMS")
- *             .pendingWindowInDays(7)
- *             .status("Enabled")
+ *         final var key = KmsFunctions.getKeys(GetKeysArgs.builder()
+ *             .filters("[}{&#92;{@code "Key}&#92;{@code ":}&#92;{@code "KeyState}&#92;{@code ",}&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "Enabled}&#92;{@code "]}}{@code ,}{&#92;{@code "Key}&#92;{@code ":}&#92;{@code "KeySpec}&#92;{@code ",}&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "Aliyun_AES_256}&#92;{@code "]}}{@code ,}{&#92;{@code "Key}&#92;{@code ":}&#92;{@code "KeyUsage}&#92;{@code ",}&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "ENCRYPT/DECRYPT}&#92;{@code "]}}{@code ,}{&#92;{@code "Key}&#92;{@code ":}&#92;{@code "CreatorType}&#92;{@code ",}&#92;{@code "Values}&#92;{@code ":[}&#92;{@code "User}&#92;{@code "]}}{@code ]")
+ *             .enableDetails(false)
  *             .build());
  * 
- *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
- *             .availableDiskCategory("cloud_efficiency")
+ *         final var defaultGetZones = AlicloudFunctions.getZones(GetZonesArgs.builder()
+ *             .availableDiskCategory("cloud_essd")
  *             .availableResourceCreation("VSwitch")
  *             .availableInstanceType(instanceType)
  *             .build());
@@ -98,33 +105,33 @@ import javax.annotation.Nullable;
  *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
  *             .vpcId(vpc.id())
  *             .cidrBlock("172.16.0.0/24")
- *             .zoneId(default_.zones()[0].id())
+ *             .zoneId(defaultGetZones.zones()[0].id())
  *             .vswitchName(name)
  *             .build());
  * 
  *         var instance = new Instance("instance", InstanceArgs.builder()
- *             .availabilityZone(default_.zones()[0].id())
+ *             .availabilityZone(defaultGetZones.zones()[0].id())
  *             .securityGroups(group.stream().map(element -> element.id()).collect(toList()))
  *             .instanceType(instanceType)
- *             .systemDiskCategory("cloud_efficiency")
+ *             .systemDiskCategory("cloud_essd")
  *             .systemDiskName(name)
  *             .systemDiskDescription("test_foo_system_disk_description")
- *             .imageId(imageId)
+ *             .imageId(default_.images()[0].id())
  *             .instanceName(name)
  *             .vswitchId(vswitch.id())
  *             .internetMaxBandwidthOut(10)
  *             .dataDisks(InstanceDataDiskArgs.builder()
  *                 .name("disk2")
  *                 .size(20)
- *                 .category("cloud_efficiency")
+ *                 .category("cloud_essd")
  *                 .description("disk2")
  *                 .encrypted(true)
- *                 .kmsKeyId(key.id())
+ *                 .kmsKeyId(key.ids()[0])
  *                 .build())
  *             .build());
  * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 
@@ -146,6 +153,24 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="alicloud:ecs/instance:Instance")
 public class Instance extends com.pulumi.resources.CustomResource {
+    /**
+     * A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+     * 
+     * &gt; **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+     * 
+     */
+    @Export(name="additionalAttributes", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> additionalAttributes;
+
+    /**
+     * @return A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+     * 
+     * &gt; **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+     * 
+     */
+    public Output<Optional<List<String>>> additionalAttributes() {
+        return Codegen.optional(this.additionalAttributes);
+    }
     /**
      * Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
      * 
@@ -182,7 +207,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoReleaseTime);
     }
     /**
-     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
      * - [1, 2, 3, 6, 12] when `periodUnit` in &#34;Month&#34;
      * - [1, 2, 3] when `periodUnit` in &#34;Week&#34;
      * 
@@ -191,7 +216,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> autoRenewPeriod;
 
     /**
-     * @return Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+     * @return Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
      * - [1, 2, 3, 6, 12] when `periodUnit` in &#34;Month&#34;
      * - [1, 2, 3] when `periodUnit` in &#34;Week&#34;
      * 
@@ -214,14 +239,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.availabilityZone;
     }
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      * 
      */
     @Export(name="cpu", refs={Integer.class}, tree="[0]")
     private Output<Integer> cpu;
 
     /**
-     * @return The number of vCPUs.
+     * @return (Int) The number of vCPUs.
      * 
      */
     public Output<Integer> cpu() {
@@ -242,21 +267,22 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.cpuOptions;
     }
     /**
-     * (Available since v1.232.0) The time when the instance was created.
+     * (String, Available since v1.232.0) The time when the instance was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.232.0) The time when the instance was created.
+     * @return (String, Available since v1.232.0) The time when the instance was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+     * 
      * &gt; **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
      * 
      */
@@ -264,7 +290,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> creditSpecification;
 
     /**
-     * @return Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * @return Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+     * 
      * &gt; **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
      * 
      */
@@ -286,14 +313,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataDisks);
     }
     /**
-     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
      * 
      */
     @Export(name="dedicatedHostId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dedicatedHostId;
 
     /**
-     * @return The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+     * @return The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
      * 
      */
     public Output<Optional<String>> dedicatedHostId() {
@@ -314,28 +341,32 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deletionProtection);
     }
     /**
-     * The group number of the instance in a deployment set when the deployment set is use.
+     * (String) The group number of the instance in a deployment set when the deployment set is use.
      * 
      */
     @Export(name="deploymentSetGroupNo", refs={String.class}, tree="[0]")
     private Output<String> deploymentSetGroupNo;
 
     /**
-     * @return The group number of the instance in a deployment set when the deployment set is use.
+     * @return (String) The group number of the instance in a deployment set when the deployment set is use.
      * 
      */
     public Output<String> deploymentSetGroupNo() {
         return this.deploymentSetGroupNo;
     }
     /**
-     * The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when &#39;deployment_set_id&#39; = &#34;&#34;.
+     * The ID of the deployment set to which to deploy the instance.
+     * 
+     * &gt; **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when `deploymentSetId` = &#34;&#34;.
      * 
      */
     @Export(name="deploymentSetId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> deploymentSetId;
 
     /**
-     * @return The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when &#39;deployment_set_id&#39; = &#34;&#34;.
+     * @return The ID of the deployment set to which to deploy the instance.
+     * 
+     * &gt; **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when `deploymentSetId` = &#34;&#34;.
      * 
      */
     public Output<Optional<String>> deploymentSetId() {
@@ -356,7 +387,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * Specifies whether to send a dry-run request. Default to false.
+     * Specifies whether to send a dry-run request. Default to `false`.
      * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
      * - false: A request is sent. If the validation succeeds, the instance is created.
      * 
@@ -365,7 +396,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Boolean> dryRun;
 
     /**
-     * @return Specifies whether to send a dry-run request. Default to false.
+     * @return Specifies whether to send a dry-run request. Default to `false`.
      * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
      * - false: A request is sent. If the validation succeeds, the instance is created.
      * 
@@ -424,14 +455,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.enableNetworkEncryption;
     }
     /**
-     * (Available since v1.232.0) The expiration time of the instance.
+     * (String, Available since v1.232.0) The expiration time of the instance.
      * 
      */
     @Export(name="expiredTime", refs={String.class}, tree="[0]")
     private Output<String> expiredTime;
 
     /**
-     * @return (Available since v1.232.0) The expiration time of the instance.
+     * @return (String, Available since v1.232.0) The expiration time of the instance.
      * 
      */
     public Output<String> expiredTime() {
@@ -439,7 +470,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;.
+     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;. Default Value: `false`.
      * 
      */
     @Export(name="forceDelete", refs={Boolean.class}, tree="[0]")
@@ -447,7 +478,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;.
+     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;. Default Value: `false`.
      * 
      */
     public Output<Optional<Boolean>> forceDelete() {
@@ -498,46 +529,44 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.httpEndpoint;
     }
     /**
-     * **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+     * &gt; **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
      * 
      */
     @Export(name="httpPutResponseHopLimit", refs={Integer.class}, tree="[0]")
     private Output<Integer> httpPutResponseHopLimit;
 
     /**
-     * @return **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+     * @return &gt; **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
      * 
      */
     public Output<Integer> httpPutResponseHopLimit() {
         return this.httpPutResponseHopLimit;
     }
     /**
-     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
      * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-     * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
      * 
      */
     @Export(name="httpTokens", refs={String.class}, tree="[0]")
     private Output<String> httpTokens;
 
     /**
-     * @return Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+     * @return Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
      * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-     * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
      * 
      */
     public Output<String> httpTokens() {
         return this.httpTokens;
     }
     /**
-     * The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+     * The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     @Export(name="imageId", refs={String.class}, tree="[0]")
     private Output<String> imageId;
 
     /**
-     * @return The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+     * @return The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     public Output<String> imageId() {
@@ -558,34 +587,44 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.imageOptions;
     }
     /**
-     * Whether to change instance disks charge type when changing instance charge type.
+     * Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
      * 
      */
     @Export(name="includeDataDisks", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> includeDataDisks;
 
     /**
-     * @return Whether to change instance disks charge type when changing instance charge type.
+     * @return Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
      * 
      */
     public Output<Optional<Boolean>> includeDataDisks() {
         return Codegen.optional(this.includeDataDisks);
     }
     /**
-     * Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-     * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+     * The billing method of the instance. Supported values:
+     * - `PrePaid`: Subscription.
+     * - `PostPaid`: Pay-as-you-go.
+     * 
+     * &gt; **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
      * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
      * there strongly recommends that `Don&#39;t change instanceChargeType frequentlly in one month`.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
      * 
      */
     @Export(name="instanceChargeType", refs={String.class}, tree="[0]")
     private Output<String> instanceChargeType;
 
     /**
-     * @return Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-     * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+     * @return The billing method of the instance. Supported values:
+     * - `PrePaid`: Subscription.
+     * - `PostPaid`: Pay-as-you-go.
+     * 
+     * &gt; **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
      * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
      * there strongly recommends that `Don&#39;t change instanceChargeType frequentlly in one month`.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
      * 
      */
     public Output<String> instanceChargeType() {
@@ -606,42 +645,50 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.instanceMetadataTags;
     }
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
      * 
      */
     @Export(name="instanceName", refs={String.class}, tree="[0]")
     private Output<String> instanceName;
 
     /**
-     * @return The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+     * @return The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
      * 
      */
     public Output<String> instanceName() {
         return this.instanceName;
     }
     /**
-     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+     * @return The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     public Output<String> instanceType() {
         return this.instanceType;
     }
     /**
-     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, &#39;PrePaid&#39; instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;. **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
      * 
      */
     @Export(name="internetChargeType", refs={String.class}, tree="[0]")
     private Output<String> internetChargeType;
 
     /**
-     * @return Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, &#39;PrePaid&#39; instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;. **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+     * @return Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
      * 
      */
     public Output<String> internetChargeType() {
@@ -665,42 +712,54 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.internetMaxBandwidthIn;
     }
     /**
-     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `0` will be removed.
      * 
      */
     @Export(name="internetMaxBandwidthOut", refs={Integer.class}, tree="[0]")
     private Output<Integer> internetMaxBandwidthOut;
 
     /**
-     * @return Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+     * @return Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `0` will be removed.
      * 
      */
     public Output<Integer> internetMaxBandwidthOut() {
         return this.internetMaxBandwidthOut;
     }
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      * 
      */
     @Export(name="ipv6AddressCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> ipv6AddressCount;
 
     /**
-     * @return The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * @return The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      * 
      */
     public Output<Integer> ipv6AddressCount() {
         return this.ipv6AddressCount;
     }
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
      * 
      */
     @Export(name="ipv6Addresses", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> ipv6Addresses;
 
     /**
-     * @return A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+     * @return A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
      * 
      */
     public Output<List<String>> ipv6Addresses() {
@@ -721,16 +780,22 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.isOutdated);
     }
     /**
-     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+     * 
      * &gt; **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+     * 
+     * &gt; **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
      * 
      */
     @Export(name="keyName", refs={String.class}, tree="[0]")
     private Output<String> keyName;
 
     /**
-     * @return The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+     * @return The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+     * 
      * &gt; **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+     * 
+     * &gt; **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
      * 
      */
     public Output<String> keyName() {
@@ -855,14 +920,36 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maintenanceTime);
     }
     /**
-     * The memory size of the instance. Unit: MiB.
+     * The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+     * 
+     * &gt; **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+     * 
+     */
+    @Export(name="managedHostId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> managedHostId;
+
+    /**
+     * @return The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+     * 
+     * &gt; **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+     * 
+     */
+    public Output<Optional<String>> managedHostId() {
+        return Codegen.optional(this.managedHostId);
+    }
+    /**
+     * (Int) The memory size of the instance. Unit: MiB.
      * 
      */
     @Export(name="memory", refs={Integer.class}, tree="[0]")
     private Output<Integer> memory;
 
     /**
-     * @return The memory size of the instance. Unit: MiB.
+     * @return (Int) The memory size of the instance. Unit: MiB.
      * 
      */
     public Output<Integer> memory() {
@@ -933,42 +1020,46 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.networkInterfaces;
     }
     /**
-     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+     * 
+     * &gt; **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
      * 
      */
     @Export(name="operatorType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> operatorType;
 
     /**
-     * @return The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+     * @return The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+     * 
+     * &gt; **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
      * 
      */
     public Output<Optional<String>> operatorType() {
         return Codegen.optional(this.operatorType);
     }
     /**
-     * The name of the operating system of the instance.
+     * (String) The name of the operating system of the instance.
      * 
      */
     @Export(name="osName", refs={String.class}, tree="[0]")
     private Output<String> osName;
 
     /**
-     * @return The name of the operating system of the instance.
+     * @return (String) The name of the operating system of the instance.
      * 
      */
     public Output<String> osName() {
         return this.osName;
     }
     /**
-     * The type of the operating system of the instance.
+     * (String) The type of the operating system of the instance.
      * 
      */
     @Export(name="osType", refs={String.class}, tree="[0]")
     private Output<String> osType;
 
     /**
-     * @return The type of the operating system of the instance.
+     * @return (String) The type of the operating system of the instance.
      * 
      */
     public Output<String> osType() {
@@ -1025,28 +1116,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.period;
     }
     /**
-     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is &#39;PrePaid&#39;. Valid value: [&#34;Week&#34;, &#34;Month&#34;]. Default to &#34;Month&#34;.
+     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodUnit;
 
     /**
-     * @return The duration unit that you will buy the resource. It is valid when `instanceChargeType` is &#39;PrePaid&#39;. Valid value: [&#34;Week&#34;, &#34;Month&#34;]. Default to &#34;Month&#34;.
+     * @return The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
      * 
      */
     public Output<Optional<String>> periodUnit() {
         return Codegen.optional(this.periodUnit);
     }
     /**
-     * The primary private IP address of the ENI.
+     * (String) The primary private IP address of the ENI.
      * 
      */
     @Export(name="primaryIpAddress", refs={String.class}, tree="[0]")
     private Output<String> primaryIpAddress;
 
     /**
-     * @return The primary private IP address of the ENI.
+     * @return (String) The primary private IP address of the ENI.
      * 
      */
     public Output<String> primaryIpAddress() {
@@ -1083,8 +1174,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * The type of the private pool. Default value: `None`. Valid values:
      * - `Open`: Open private pool.
-     * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+     * - `Target`: Specified private pool.
      * - `None`: No private pool. The capacity in private pools is not used.
+     * 
+     * &gt; **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
      * 
      */
     @Export(name="privatePoolOptionsMatchCriteria", refs={String.class}, tree="[0]")
@@ -1093,22 +1186,24 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * @return The type of the private pool. Default value: `None`. Valid values:
      * - `Open`: Open private pool.
-     * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+     * - `Target`: Specified private pool.
      * - `None`: No private pool. The capacity in private pools is not used.
+     * 
+     * &gt; **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
      * 
      */
     public Output<String> privatePoolOptionsMatchCriteria() {
         return this.privatePoolOptionsMatchCriteria;
     }
     /**
-     * The instance public ip.
+     * (String) The instance public ip.
      * 
      */
     @Export(name="publicIp", refs={String.class}, tree="[0]")
     private Output<String> publicIp;
 
     /**
-     * @return The instance public ip.
+     * @return (String) The instance public ip.
      * 
      */
     public Output<String> publicIp() {
@@ -1129,7 +1224,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.queuePairNumber;
     }
     /**
-     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to &#34;Normal&#34;. Valid values:
+     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -1139,7 +1234,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> renewalStatus;
 
     /**
-     * @return Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to &#34;Normal&#34;. Valid values:
+     * @return Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -1163,7 +1258,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+     * The name of the Resource Access Management (RAM) role.
      * 
      * &gt; **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
      * 
@@ -1175,9 +1270,11 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:** From version 1.7.0, setting &#34;internetMaxBandwidthOut&#34; larger than 0 can allocate a public IP for an instance.
      * Setting &#34;internetMaxBandwidthOut&#34; to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-     * However, at present, &#39;PrePaid&#39; instance cannot narrow its max bandwidth out when its &#39;internet_charge_type&#39; is &#34;PayByBandwidth&#34;.
+     * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is &#34;PayByBandwidth&#34;.
      * 
      * &gt; **NOTE:** From version 1.7.0, instance&#39;s type can be changed. When it is changed, the instance will reboot to make the change take effect.
+     * 
+     * &gt; **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
      * 
      * @deprecated Field `roleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.
      * 
@@ -1187,7 +1284,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> roleName;
 
     /**
-     * @return The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+     * @return The name of the Resource Access Management (RAM) role.
      * 
      * &gt; **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
      * 
@@ -1199,46 +1296,52 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:** From version 1.7.0, setting &#34;internetMaxBandwidthOut&#34; larger than 0 can allocate a public IP for an instance.
      * Setting &#34;internetMaxBandwidthOut&#34; to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-     * However, at present, &#39;PrePaid&#39; instance cannot narrow its max bandwidth out when its &#39;internet_charge_type&#39; is &#34;PayByBandwidth&#34;.
+     * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is &#34;PayByBandwidth&#34;.
      * 
      * &gt; **NOTE:** From version 1.7.0, instance&#39;s type can be changed. When it is changed, the instance will reboot to make the change take effect.
+     * 
+     * &gt; **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
      * 
      */
     public Output<String> roleName() {
         return this.roleName;
     }
     /**
-     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+     * 
+     * &gt; **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
      * 
      */
     @Export(name="secondaryPrivateIpAddressCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> secondaryPrivateIpAddressCount;
 
     /**
-     * @return The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+     * @return The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+     * 
+     * &gt; **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
      * 
      */
     public Output<Integer> secondaryPrivateIpAddressCount() {
         return this.secondaryPrivateIpAddressCount;
     }
     /**
-     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
      * 
      */
     @Export(name="secondaryPrivateIps", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> secondaryPrivateIps;
 
     /**
-     * @return A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+     * @return A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
      * 
      */
     public Output<List<String>> secondaryPrivateIps() {
         return this.secondaryPrivateIps;
     }
     /**
-     * The security enhancement strategy.
-     * - Active: Enable security enhancement strategy, it only works on system images.
-     * - Deactive: Disable security enhancement strategy, it works on all images.
+     * The security enhancement strategy. Supported values:
+     * - `Active`: Enables the security enhancement strategy; it only works on system images.
+     * - `Deactive`: Disables the security enhancement strategy; it works on all images.
      * 
      * &gt; **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
      * 
@@ -1247,9 +1350,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> securityEnhancementStrategy;
 
     /**
-     * @return The security enhancement strategy.
-     * - Active: Enable security enhancement strategy, it only works on system images.
-     * - Deactive: Disable security enhancement strategy, it works on all images.
+     * @return The security enhancement strategy. Supported values:
+     * - `Active`: Enables the security enhancement strategy; it only works on system images.
+     * - `Deactive`: Disables the security enhancement strategy; it works on all images.
      * 
      * &gt; **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
      * 
@@ -1322,73 +1425,76 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.spotInterruptionBehavior;
     }
     /**
-     * The hourly price threshold of a instance, and it takes effect only when parameter &#39;spot_strategy&#39; is &#39;SpotWithPriceLimit&#39;. Three decimals is allowed at most.
+     * The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
      * 
      */
     @Export(name="spotPriceLimit", refs={Double.class}, tree="[0]")
     private Output<Double> spotPriceLimit;
 
     /**
-     * @return The hourly price threshold of a instance, and it takes effect only when parameter &#39;spot_strategy&#39; is &#39;SpotWithPriceLimit&#39;. Three decimals is allowed at most.
+     * @return The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
      * 
      */
     public Output<Double> spotPriceLimit() {
         return this.spotPriceLimit;
     }
     /**
-     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is &#39;PostPaid&#39;. Value range:
+     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
      * - NoSpot: A regular Pay-As-You-Go instance.
-     * - SpotWithPriceLimit: A price threshold for a spot instance
-     * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+     * - `SpotWithPriceLimit`: A price threshold for a spot instance
+     * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
      * 
-     * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+     * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
      * 
      */
     @Export(name="spotStrategy", refs={String.class}, tree="[0]")
     private Output<String> spotStrategy;
 
     /**
-     * @return The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is &#39;PostPaid&#39;. Value range:
+     * @return The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
      * - NoSpot: A regular Pay-As-You-Go instance.
-     * - SpotWithPriceLimit: A price threshold for a spot instance
-     * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+     * - `SpotWithPriceLimit`: A price threshold for a spot instance
+     * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
      * 
-     * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+     * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
      * 
      */
     public Output<String> spotStrategy() {
         return this.spotStrategy;
     }
     /**
-     * (Available since v1.232.0) The time when the instance was last started.
+     * (String, Available since v1.232.0) The time when the instance was last started.
      * 
      */
     @Export(name="startTime", refs={String.class}, tree="[0]")
     private Output<String> startTime;
 
     /**
-     * @return (Available since v1.232.0) The time when the instance was last started.
+     * @return (String, Available since v1.232.0) The time when the instance was last started.
      * 
      */
     public Output<String> startTime() {
         return this.startTime;
     }
     /**
-     * The instance status. Valid values: [&#34;Running&#34;, &#34;Stopped&#34;]. You can control the instance start and stop through this parameter. Default to `Running`.
+     * The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance status. Valid values: [&#34;Running&#34;, &#34;Stopped&#34;]. You can control the instance start and stop through this parameter. Default to `Running`.
+     * @return The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+     * 
+     * &gt; **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * 
      * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
      * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
      * 
@@ -1397,7 +1503,10 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> stoppedMode;
 
     /**
-     * @return The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * @return The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+     * 
+     * &gt; **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * 
      * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
      * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
      * 
@@ -1406,14 +1515,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.stoppedMode;
     }
     /**
-     * The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+     * The ID of the automatic snapshot policy applied to the system disk.
+     * 
+     * &gt; **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
      * 
      */
     @Export(name="systemDiskAutoSnapshotPolicyId", refs={String.class}, tree="[0]")
     private Output<String> systemDiskAutoSnapshotPolicyId;
 
     /**
-     * @return The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+     * @return The ID of the automatic snapshot policy applied to the system disk.
+     * 
+     * &gt; **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
      * 
      */
     public Output<String> systemDiskAutoSnapshotPolicyId() {
@@ -1434,14 +1547,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.systemDiskBurstingEnabled);
     }
     /**
-     * Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+     * Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
      * 
      */
     @Export(name="systemDiskCategory", refs={String.class}, tree="[0]")
     private Output<String> systemDiskCategory;
 
     /**
-     * @return Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+     * @return Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
      * 
      */
     public Output<String> systemDiskCategory() {
@@ -1490,14 +1603,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.systemDiskEncrypted;
     }
     /**
-     * (Available since v1.210.0) The ID of system disk.
+     * (String, Available since v1.210.0) The ID of system disk.
      * 
      */
     @Export(name="systemDiskId", refs={String.class}, tree="[0]")
     private Output<String> systemDiskId;
 
     /**
-     * @return (Available since v1.210.0) The ID of system disk.
+     * @return (String, Available since v1.210.0) The ID of system disk.
      * 
      */
     public Output<String> systemDiskId() {
@@ -1560,14 +1673,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.systemDiskProvisionedIops);
     }
     /**
-     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
      * 
      */
     @Export(name="systemDiskSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> systemDiskSize;
 
     /**
-     * @return Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+     * @return Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
      * 
      */
     public Output<Integer> systemDiskSize() {

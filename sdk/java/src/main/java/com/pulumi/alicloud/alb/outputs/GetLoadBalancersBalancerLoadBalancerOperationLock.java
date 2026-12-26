@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetLoadBalancersBalancerLoadBalancerOperationLock {
     /**
-     * @return The Locking of the Reasons.
+     * @return (String) The Locking of the Reasons.
      * 
      */
     private String lockReason;
     /**
-     * @return The Locking of the Type.
+     * @return (String) The Locking of the Type.
      * 
      */
     private String lockType;
 
     private GetLoadBalancersBalancerLoadBalancerOperationLock() {}
     /**
-     * @return The Locking of the Reasons.
+     * @return (String) The Locking of the Reasons.
      * 
      */
     public String lockReason() {
         return this.lockReason;
     }
     /**
-     * @return The Locking of the Type.
+     * @return (String) The Locking of the Type.
      * 
      */
     public String lockType() {

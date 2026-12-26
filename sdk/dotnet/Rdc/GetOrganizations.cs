@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Rdc
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "tf-testAccOrganizations-Organizations";
+        ///     var name = config.Get("name") ?? "rdc-organizations-example";
         ///     var @default = new AliCloud.Rdc.Organization("default", new()
         ///     {
         ///         OrganizationName = name,
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Rdc
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "tf-testAccOrganizations-Organizations";
+        ///     var name = config.Get("name") ?? "rdc-organizations-example";
         ///     var @default = new AliCloud.Rdc.Organization("default", new()
         ///     {
         ///         OrganizationName = name,
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.Rdc
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "tf-testAccOrganizations-Organizations";
+        ///     var name = config.Get("name") ?? "rdc-organizations-example";
         ///     var @default = new AliCloud.Rdc.Organization("default", new()
         ///     {
         ///         OrganizationName = name,
@@ -253,11 +253,11 @@ namespace Pulumi.AliCloud.Rdc
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Organization names.
+        /// (List) A list of Organization names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// A list of Rdc Organizations. Each element contains the following attributes:
+        /// A list of Rdc Organizations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationsOrganizationResult> Organizations;
         public readonly string? OutputFile;

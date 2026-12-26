@@ -117,8 +117,8 @@ class _FlowState:
 
         :param pulumi.Input[_builtins.str] definition: The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
         :param pulumi.Input[_builtins.str] description: The description of the flow.
-        :param pulumi.Input[_builtins.str] flow_id: The unique ID of the flow.
-        :param pulumi.Input[_builtins.str] last_modified_time: The time when the flow was last modified.
+        :param pulumi.Input[_builtins.str] flow_id: (String) The unique ID of the flow.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The time when the flow was last modified.
         :param pulumi.Input[_builtins.str] name: The name of the flow. The name must be unique in an Alibaba Cloud account.
         :param pulumi.Input[_builtins.str] role_arn: The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
         :param pulumi.Input[_builtins.str] type: The type of the flow. Valid values are `FDL` or `DEFAULT`.
@@ -166,7 +166,7 @@ class _FlowState:
     @pulumi.getter(name="flowId")
     def flow_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique ID of the flow.
+        (String) The unique ID of the flow.
         """
         return pulumi.get(self, "flow_id")
 
@@ -178,7 +178,7 @@ class _FlowState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the flow was last modified.
+        (String) The time when the flow was last modified.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -429,8 +429,8 @@ class Flow(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] definition: The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
         :param pulumi.Input[_builtins.str] description: The description of the flow.
-        :param pulumi.Input[_builtins.str] flow_id: The unique ID of the flow.
-        :param pulumi.Input[_builtins.str] last_modified_time: The time when the flow was last modified.
+        :param pulumi.Input[_builtins.str] flow_id: (String) The unique ID of the flow.
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) The time when the flow was last modified.
         :param pulumi.Input[_builtins.str] name: The name of the flow. The name must be unique in an Alibaba Cloud account.
         :param pulumi.Input[_builtins.str] role_arn: The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
         :param pulumi.Input[_builtins.str] type: The type of the flow. Valid values are `FDL` or `DEFAULT`.
@@ -488,7 +488,7 @@ class Flow(pulumi.CustomResource):
     @pulumi.getter(name="flowId")
     def flow_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique ID of the flow.
+        (String) The unique ID of the flow.
         """
         return pulumi.get(self, "flow_id")
 
@@ -496,7 +496,7 @@ class Flow(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the flow was last modified.
+        (String) The time when the flow was last modified.
         """
         return pulumi.get(self, "last_modified_time")
 

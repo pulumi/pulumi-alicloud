@@ -3,10 +3,12 @@
 
 package com.pulumi.alicloud.cms.inputs;
 
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2DatasourceConfigStoreArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,14 +19,14 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
     public static final AlertRuleV2DatasourceConfigArgs Empty = new AlertRuleV2DatasourceConfigArgs();
 
     /**
-     * The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+     * The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+     * @return The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -62,14 +64,14 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
     }
 
     /**
-     * The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+     * The cloud service category. Used by Cloud Monitoring data sources.
      * 
      */
     @Import(name="productCategory")
     private @Nullable Output<String> productCategory;
 
     /**
-     * @return The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+     * @return The cloud service category. Used by Cloud Monitoring data sources.
      * 
      */
     public Optional<Output<String>> productCategory() {
@@ -77,14 +79,29 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
     }
 
     /**
-     * The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+     * SLS project name. Required when `type = &#34;SLS&#34;`; all stores share this project.
+     * 
+     */
+    @Import(name="project")
+    private @Nullable Output<String> project;
+
+    /**
+     * @return SLS project name. Required when `type = &#34;SLS&#34;`; all stores share this project.
+     * 
+     */
+    public Optional<Output<String>> project() {
+        return Optional.ofNullable(this.project);
+    }
+
+    /**
+     * The region ID. By default, the value is the same as the region where the rule resides.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+     * @return The region ID. By default, the value is the same as the region where the rule resides.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -92,14 +109,29 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
     }
 
     /**
-     * The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+     * Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+     * 
+     */
+    @Import(name="stores")
+    private @Nullable Output<List<AlertRuleV2DatasourceConfigStoreArgs>> stores;
+
+    /**
+     * @return Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+     * 
+     */
+    public Optional<Output<List<AlertRuleV2DatasourceConfigStoreArgs>>> stores() {
+        return Optional.ofNullable(this.stores);
+    }
+
+    /**
+     * The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+     * @return The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
      * 
      */
     public Output<String> type() {
@@ -113,7 +145,9 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         this.legacyRaw = $.legacyRaw;
         this.legacyType = $.legacyType;
         this.productCategory = $.productCategory;
+        this.project = $.project;
         this.regionId = $.regionId;
+        this.stores = $.stores;
         this.type = $.type;
     }
 
@@ -136,7 +170,7 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceId The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+         * @param instanceId The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
          * 
          * @return builder
          * 
@@ -147,7 +181,7 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceId The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+         * @param instanceId The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
          * 
          * @return builder
          * 
@@ -199,7 +233,7 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param productCategory The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+         * @param productCategory The cloud service category. Used by Cloud Monitoring data sources.
          * 
          * @return builder
          * 
@@ -210,7 +244,7 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param productCategory The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+         * @param productCategory The cloud service category. Used by Cloud Monitoring data sources.
          * 
          * @return builder
          * 
@@ -220,7 +254,28 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+         * @param project SLS project name. Required when `type = &#34;SLS&#34;`; all stores share this project.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(@Nullable Output<String> project) {
+            $.project = project;
+            return this;
+        }
+
+        /**
+         * @param project SLS project name. Required when `type = &#34;SLS&#34;`; all stores share this project.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(String project) {
+            return project(Output.of(project));
+        }
+
+        /**
+         * @param regionId The region ID. By default, the value is the same as the region where the rule resides.
          * 
          * @return builder
          * 
@@ -231,7 +286,7 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+         * @param regionId The region ID. By default, the value is the same as the region where the rule resides.
          * 
          * @return builder
          * 
@@ -241,7 +296,38 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param type The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+         * @param stores Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder stores(@Nullable Output<List<AlertRuleV2DatasourceConfigStoreArgs>> stores) {
+            $.stores = stores;
+            return this;
+        }
+
+        /**
+         * @param stores Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder stores(List<AlertRuleV2DatasourceConfigStoreArgs> stores) {
+            return stores(Output.of(stores));
+        }
+
+        /**
+         * @param stores Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder stores(AlertRuleV2DatasourceConfigStoreArgs... stores) {
+            return stores(List.of(stores));
+        }
+
+        /**
+         * @param type The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
          * 
          * @return builder
          * 
@@ -252,7 +338,7 @@ public final class AlertRuleV2DatasourceConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param type The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+         * @param type The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
          * 
          * @return builder
          * 

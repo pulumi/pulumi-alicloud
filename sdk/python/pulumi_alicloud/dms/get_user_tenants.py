@@ -59,7 +59,7 @@ class GetUserTenantsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of DMS User Tenant IDs (UID).
+        (List) A list of DMS User Tenant IDs (UID).
         """
         return pulumi.get(self, "ids")
 
@@ -67,7 +67,7 @@ class GetUserTenantsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of DMS User Tenant names.
+        (List) A list of DMS User Tenant names.
         """
         return pulumi.get(self, "names")
 
@@ -80,7 +80,7 @@ class GetUserTenantsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the user tenant.
+        (String) The status of the user tenant.
         """
         return pulumi.get(self, "status")
 
@@ -88,7 +88,7 @@ class GetUserTenantsResult:
     @pulumi.getter
     def tenants(self) -> Sequence['outputs.GetUserTenantsTenantResult']:
         """
-        A list of DMS User Tenants. Each element contains the following attributes:
+        A list of DMS User Tenants.
         """
         return pulumi.get(self, "tenants")
 
@@ -114,7 +114,7 @@ def get_user_tenants(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.161.0+
+    > **NOTE:** Available since v1.161.0.
 
     ## Example Usage
 
@@ -130,7 +130,7 @@ def get_user_tenants(ids: Optional[Sequence[_builtins.str]] = None,
 
     :param Sequence[_builtins.str] ids: A list of DMS User Tenant IDs (TID).
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the user tenant.
+    :param _builtins.str status: The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -153,7 +153,7 @@ def get_user_tenants_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.161.0+
+    > **NOTE:** Available since v1.161.0.
 
     ## Example Usage
 
@@ -169,7 +169,7 @@ def get_user_tenants_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
 
     :param Sequence[_builtins.str] ids: A list of DMS User Tenant IDs (TID).
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the user tenant.
+    :param _builtins.str status: The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
     """
     __args__ = dict()
     __args__['ids'] = ids

@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Edas
         /// 
         /// For information about EDAS and how to use it, see [What is EDAS](https://www.alibabacloud.com/help/product/29500.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0+
         /// 
         /// &gt; **NOTE:** The EDAS service is not support to be open automatically in the international site.
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Edas
         /// 
         /// For information about EDAS and how to use it, see [What is EDAS](https://www.alibabacloud.com/help/product/29500.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0+
         /// 
         /// &gt; **NOTE:** The EDAS service is not support to be open automatically in the international site.
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Edas
         /// 
         /// For information about EDAS and how to use it, see [What is EDAS](https://www.alibabacloud.com/help/product/29500.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.98.0+
+        /// &gt; **NOTE:** Available since v1.98.0+
         /// 
         /// &gt; **NOTE:** The EDAS service is not support to be open automatically in the international site.
         /// 
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Edas
     public sealed class GetServiceArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the EDAS service that means you have read and agreed the [EDAS Terms of Service](https://help.aliyun.com/document_detail/44633.html). The service can not closed once it is opened.
         /// </summary>
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Edas
     public sealed class GetServiceInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the EDAS service that means you have read and agreed the [EDAS Terms of Service](https://help.aliyun.com/document_detail/44633.html). The service can not closed once it is opened.
         /// </summary>
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Edas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

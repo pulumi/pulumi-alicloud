@@ -12,134 +12,134 @@ import java.util.Objects;
 @CustomType
 public final class GetHavipsHavip {
     /**
-     * @return EIP bound to HaVip.
+     * @return (List) EIP bound to HaVip.
      * 
      */
     private List<String> associatedEipAddresses;
     /**
-     * @return An ECS instance that is bound to HaVip.
+     * @return (List) An ECS instance that is bound to HaVip.
      * 
      */
     private List<String> associatedInstances;
     /**
-     * @return Dependence of a HaVip instance.
+     * @return (String) Dependence of a HaVip instance.
      * 
      */
     private String description;
     /**
-     * @return The  ID of the resource.
+     * @return (String) The  ID of the resource.
      * 
      */
     private String havipId;
     /**
-     * @return The name of the HaVip instance.
+     * @return (String) The name of the HaVip instance.
      * 
      */
     private String havipName;
     /**
-     * @return The ID of the Ha Vip.
+     * @return (String) The ID of the Ha Vip.
      * 
      */
     private String id;
     /**
-     * @return IP address of private network.
+     * @return (String) IP address of private network.
      * 
      */
     private String ipAddress;
     /**
-     * @return The primary instance ID bound to HaVip.
+     * @return (String) The primary instance ID bound to HaVip.
      * 
      */
     private String masterInstanceId;
     /**
-     * @return The status.
+     * @return The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
      * 
      */
     private String status;
     /**
-     * @return The VPC ID to which the HaVip instance belongs.
+     * @return (String) The VPC ID to which the HaVip instance belongs.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
 
     private GetHavipsHavip() {}
     /**
-     * @return EIP bound to HaVip.
+     * @return (List) EIP bound to HaVip.
      * 
      */
     public List<String> associatedEipAddresses() {
         return this.associatedEipAddresses;
     }
     /**
-     * @return An ECS instance that is bound to HaVip.
+     * @return (List) An ECS instance that is bound to HaVip.
      * 
      */
     public List<String> associatedInstances() {
         return this.associatedInstances;
     }
     /**
-     * @return Dependence of a HaVip instance.
+     * @return (String) Dependence of a HaVip instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The  ID of the resource.
+     * @return (String) The  ID of the resource.
      * 
      */
     public String havipId() {
         return this.havipId;
     }
     /**
-     * @return The name of the HaVip instance.
+     * @return (String) The name of the HaVip instance.
      * 
      */
     public String havipName() {
         return this.havipName;
     }
     /**
-     * @return The ID of the Ha Vip.
+     * @return (String) The ID of the Ha Vip.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return IP address of private network.
+     * @return (String) IP address of private network.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The primary instance ID bound to HaVip.
+     * @return (String) The primary instance ID bound to HaVip.
      * 
      */
     public String masterInstanceId() {
         return this.masterInstanceId;
     }
     /**
-     * @return The status.
+     * @return The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The VPC ID to which the HaVip instance belongs.
+     * @return (String) The VPC ID to which the HaVip instance belongs.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {

@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 public final class GetEndpointsResult {
     private String dbClusterId;
     /**
-     * @return The endpoint ID.
+     * @return (String) The endpoint ID.
      * 
      */
     private @Nullable String dbEndpointId;
     /**
-     * @return A list of PolarDB cluster endpoints. Each element contains the following attributes:
+     * @return A list of PolarDB cluster endpoints.
      * 
      */
     private List<GetEndpointsEndpoint> endpoints;
@@ -36,14 +36,14 @@ public final class GetEndpointsResult {
         return this.dbClusterId;
     }
     /**
-     * @return The endpoint ID.
+     * @return (String) The endpoint ID.
      * 
      */
     public Optional<String> dbEndpointId() {
         return Optional.ofNullable(this.dbEndpointId);
     }
     /**
-     * @return A list of PolarDB cluster endpoints. Each element contains the following attributes:
+     * @return A list of PolarDB cluster endpoints.
      * 
      */
     public List<GetEndpointsEndpoint> endpoints() {

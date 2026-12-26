@@ -13,134 +13,134 @@ import java.util.Objects;
 @CustomType
 public final class GetAutoSnapShotPoliciesAutoSnapShotPolicy {
     /**
-     * @return The number of database file systems set by the automatic snapshot policy.
+     * @return (Int) The number of database file systems set by the automatic snapshot policy.
      * 
      */
     private Integer appliedDbfsNumber;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the policy.
+     * @return (String) The ID of the policy.
      * 
      */
     private String id;
     /**
-     * @return Last modification time of automatic snapshot policy
+     * @return (String) Last modification time of automatic snapshot policy
      * 
      */
     private String lastModified;
     /**
-     * @return Automatic snapshot policy ID
+     * @return (String) Automatic snapshot policy ID
      * 
      */
     private String policyId;
     /**
-     * @return Automatic snapshot policy name
+     * @return (String) Automatic snapshot policy name
      * 
      */
     private String policyName;
     /**
-     * @return A collection of automatic snapshots performed on several days of the week.
+     * @return (List) A collection of automatic snapshots performed on several days of the week.
      * 
      */
     private List<String> repeatWeekdays;
     /**
-     * @return Automatic snapshot retention days
+     * @return (Int) Automatic snapshot retention days
      * 
      */
     private Integer retentionDays;
     /**
-     * @return Automatic snapshot policy status
+     * @return (String) Automatic snapshot policy status
      * 
      */
     private String status;
     /**
-     * @return Automatic snapshot policy status details
+     * @return (String) Automatic snapshot policy status details
      * 
      */
     private String statusDetail;
     /**
-     * @return The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+     * @return (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
      * 
      */
     private List<String> timePoints;
 
     private GetAutoSnapShotPoliciesAutoSnapShotPolicy() {}
     /**
-     * @return The number of database file systems set by the automatic snapshot policy.
+     * @return (Int) The number of database file systems set by the automatic snapshot policy.
      * 
      */
     public Integer appliedDbfsNumber() {
         return this.appliedDbfsNumber;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the policy.
+     * @return (String) The ID of the policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Last modification time of automatic snapshot policy
+     * @return (String) Last modification time of automatic snapshot policy
      * 
      */
     public String lastModified() {
         return this.lastModified;
     }
     /**
-     * @return Automatic snapshot policy ID
+     * @return (String) Automatic snapshot policy ID
      * 
      */
     public String policyId() {
         return this.policyId;
     }
     /**
-     * @return Automatic snapshot policy name
+     * @return (String) Automatic snapshot policy name
      * 
      */
     public String policyName() {
         return this.policyName;
     }
     /**
-     * @return A collection of automatic snapshots performed on several days of the week.
+     * @return (List) A collection of automatic snapshots performed on several days of the week.
      * 
      */
     public List<String> repeatWeekdays() {
         return this.repeatWeekdays;
     }
     /**
-     * @return Automatic snapshot retention days
+     * @return (Int) Automatic snapshot retention days
      * 
      */
     public Integer retentionDays() {
         return this.retentionDays;
     }
     /**
-     * @return Automatic snapshot policy status
+     * @return (String) Automatic snapshot policy status
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Automatic snapshot policy status details
+     * @return (String) Automatic snapshot policy status details
      * 
      */
     public String statusDetail() {
         return this.statusDetail;
     }
     /**
-     * @return The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
+     * @return (List) The set of times at which the snapshot is taken on the day the automatic snapshot is executed.
      * 
      */
     public List<String> timePoints() {

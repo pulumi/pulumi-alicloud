@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RouteEnvironmentInfo {
     /**
-     * @return The alias of the environment name.
+     * @return (String) The alias of the environment name.
      * 
      */
     private @Nullable String alias;
@@ -30,7 +30,7 @@ public final class RouteEnvironmentInfo {
      */
     private @Nullable List<RouteEnvironmentInfoGatewayInfo> gatewayInfos;
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     private @Nullable String name;
@@ -42,7 +42,7 @@ public final class RouteEnvironmentInfo {
 
     private RouteEnvironmentInfo() {}
     /**
-     * @return The alias of the environment name.
+     * @return (String) The alias of the environment name.
      * 
      */
     public Optional<String> alias() {
@@ -63,7 +63,7 @@ public final class RouteEnvironmentInfo {
         return this.gatewayInfos == null ? List.of() : this.gatewayInfos;
     }
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<String> name() {

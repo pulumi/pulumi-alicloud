@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
     public sealed class GetRulesRuleTargetResult
     {
         /// <summary>
-        /// The endpoint.
+        /// (String) The endpoint.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// The id of target.
+        /// (String) The id of target.
         /// </summary>
         public readonly string TargetId;
         /// <summary>
-        /// The type of target.
+        /// (String) The type of target.
         /// </summary>
         public readonly string Type;
 

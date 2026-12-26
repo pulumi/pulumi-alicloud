@@ -49,7 +49,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			msServerGroup, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-//				AvailableDiskCategory:     pulumi.StringRef("cloud_efficiency"),
+//				AvailableDiskCategory:     pulumi.StringRef("cloud_essd"),
 //				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
 //			}, nil)
 //			if err != nil {
@@ -59,15 +59,16 @@ import (
 //				AvailabilityZone:   pulumi.StringRef(msServerGroup.Zones[0].Id),
 //				CpuCoreCount:       pulumi.IntRef(2),
 //				MemorySize:         pulumi.Float64Ref(8),
-//				InstanceTypeFamily: pulumi.StringRef("ecs.g6"),
+//				SystemDiskCategory: pulumi.StringRef("cloud_essd"),
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			image, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
-//				NameRegex:  pulumi.StringRef("^ubuntu_18.*64"),
-//				MostRecent: pulumi.BoolRef(true),
-//				Owners:     pulumi.StringRef("system"),
+//				InstanceType: pulumi.StringRef(msServerGroupGetInstanceTypes.InstanceTypes[0].Id),
+//				NameRegex:    pulumi.StringRef("^ubuntu_18.*64"),
+//				MostRecent:   pulumi.BoolRef(true),
+//				Owners:       pulumi.StringRef("system"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -114,7 +115,7 @@ import (
 //					InternetMaxBandwidthOut: pulumi.Int(10),
 //					AvailabilityZone:        pulumi.String(msServerGroup.Zones[0].Id),
 //					InstanceChargeType:      pulumi.String("PostPaid"),
-//					SystemDiskCategory:      pulumi.String("cloud_efficiency"),
+//					SystemDiskCategory:      pulumi.String("cloud_essd"),
 //					VswitchId:               mainSwitch.ID(),
 //				})
 //				if err != nil {
@@ -152,16 +153,18 @@ import (
 //				Name:           pulumi.String(slbMasterSlaveServerGroup),
 //				Servers: slb.MasterSlaveServerGroupServerArray{
 //					&slb.MasterSlaveServerGroupServerArgs{
-//						ServerId:   msServerGroupInstance[0].ID(),
-//						Port:       pulumi.Int(100),
-//						Weight:     pulumi.Int(100),
-//						ServerType: pulumi.String("Master"),
+//						ServerId:    msServerGroupInstance[0].ID(),
+//						Port:        pulumi.Int(100),
+//						Weight:      pulumi.Int(100),
+//						ServerType:  pulumi.String("Master"),
+//						Description: pulumi.String("master-server"),
 //					},
 //					&slb.MasterSlaveServerGroupServerArgs{
-//						ServerId:   msServerGroupInstance[1].ID(),
-//						Port:       pulumi.Int(100),
-//						Weight:     pulumi.Int(100),
-//						ServerType: pulumi.String("Slave"),
+//						ServerId:    msServerGroupInstance[1].ID(),
+//						Port:        pulumi.Int(100),
+//						Weight:      pulumi.Int(100),
+//						ServerType:  pulumi.String("Slave"),
+//						Description: pulumi.String("slave-server"),
 //					},
 //				},
 //			})
@@ -206,13 +209,15 @@ import (
 type MasterSlaveServerGroup struct {
 	pulumi.CustomResourceState
 
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrOutput `pulumi:"deleteProtectionValidation"`
 	// The Load Balancer ID which is used to launch a new master slave server group.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
 	// Name of the master slave server group.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+	// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
 	Servers MasterSlaveServerGroupServerArrayOutput `pulumi:"servers"`
 }
 
@@ -249,24 +254,28 @@ func GetMasterSlaveServerGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MasterSlaveServerGroup resources.
 type masterSlaveServerGroupState struct {
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation *bool `pulumi:"deleteProtectionValidation"`
 	// The Load Balancer ID which is used to launch a new master slave server group.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
 	// Name of the master slave server group.
 	Name *string `pulumi:"name"`
-	// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+	// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
 	Servers []MasterSlaveServerGroupServer `pulumi:"servers"`
 }
 
 type MasterSlaveServerGroupState struct {
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrInput
 	// The Load Balancer ID which is used to launch a new master slave server group.
 	LoadBalancerId pulumi.StringPtrInput
 	// Name of the master slave server group.
 	Name pulumi.StringPtrInput
-	// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+	// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
 	Servers MasterSlaveServerGroupServerArrayInput
 }
 
@@ -281,25 +290,29 @@ func MasterSlaveServerGroupExists(ctx *pulumi.Context,
 }
 
 type masterSlaveServerGroupArgs struct {
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation *bool `pulumi:"deleteProtectionValidation"`
 	// The Load Balancer ID which is used to launch a new master slave server group.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// Name of the master slave server group.
 	Name *string `pulumi:"name"`
-	// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+	// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
 	Servers []MasterSlaveServerGroupServer `pulumi:"servers"`
 }
 
 // The set of arguments for constructing a MasterSlaveServerGroup resource.
 type MasterSlaveServerGroupArgs struct {
-	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+	// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 	DeleteProtectionValidation pulumi.BoolPtrInput
 	// The Load Balancer ID which is used to launch a new master slave server group.
 	LoadBalancerId pulumi.StringInput
 	// Name of the master slave server group.
 	Name pulumi.StringPtrInput
-	// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+	// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+	//
+	// > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
 	Servers MasterSlaveServerGroupServerArrayInput
 }
 
@@ -390,7 +403,7 @@ func (o MasterSlaveServerGroupOutput) ToMasterSlaveServerGroupOutputWithContext(
 	return o
 }
 
-// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+// Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
 func (o MasterSlaveServerGroupOutput) DeleteProtectionValidation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *MasterSlaveServerGroup) pulumi.BoolPtrOutput { return v.DeleteProtectionValidation }).(pulumi.BoolPtrOutput)
 }
@@ -405,7 +418,9 @@ func (o MasterSlaveServerGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *MasterSlaveServerGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+// A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+//
+// > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
 func (o MasterSlaveServerGroupOutput) Servers() MasterSlaveServerGroupServerArrayOutput {
 	return o.ApplyT(func(v *MasterSlaveServerGroup) MasterSlaveServerGroupServerArrayOutput { return v.Servers }).(MasterSlaveServerGroupServerArrayOutput)
 }

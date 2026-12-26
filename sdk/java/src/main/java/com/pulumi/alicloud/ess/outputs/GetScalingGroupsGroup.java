@@ -16,102 +16,102 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingGroupsGroup {
     /**
-     * @return Number of active instances in scaling group.
+     * @return (Int) Number of active instances in scaling group.
      * 
      */
     private Integer activeCapacity;
     /**
-     * @return Active scaling configuration for scaling group.
+     * @return (String) Active scaling configuration for scaling group.
      * 
      */
     private String activeScalingConfiguration;
     /**
-     * @return (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+     * @return (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
      * 
      */
     private String allocationStrategy;
     /**
-     * @return (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+     * @return (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
      * 
      */
     private Boolean azBalance;
     /**
-     * @return (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+     * @return (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     private Boolean capacityOptionsCompensateWithOnDemand;
     /**
-     * @return (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+     * @return (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
      * 
      */
     private Integer capacityOptionsOnDemandBaseCapacity;
     /**
-     * @return (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
+     * @return (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
      * 
      */
     private Integer capacityOptionsOnDemandPercentageAboveBaseCapacity;
     /**
-     * @return (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+     * @return (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
      * 
      */
     private Boolean capacityOptionsSpotAutoReplaceOnDemand;
     /**
-     * @return (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+     * @return (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     private Boolean compensateWithOnDemand;
     /**
-     * @return Default cooldown time of scaling group.
+     * @return (Int) Default cooldown time of scaling group.
      * 
      */
     private Integer cooldownTime;
     /**
-     * @return Creation time of scaling group.
+     * @return (String) Creation time of scaling group.
      * 
      */
     private String creationTime;
     /**
-     * @return Db instances id which the ECS instance attached to.
+     * @return (List) Db instances id which the ECS instance attached to.
      * 
      */
     private List<String> dbInstanceIds;
     /**
-     * @return (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+     * @return (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
      * 
      */
     private Integer desiredCapacity;
     /**
-     * @return (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+     * @return (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
      * 
      */
     private Boolean enableDesiredCapacity;
     /**
-     * @return Whether the scaling group deletion protection is enabled.
+     * @return (Bool) Whether the scaling group deletion protection is enabled.
      * 
      */
     private Boolean groupDeletionProtection;
     /**
-     * @return (Available since v1.242.0) The type of the instances in the scaling group.
+     * @return (String, Available since v1.242.0) The type of the instances in the scaling group.
      * 
      */
     private String groupType;
     /**
-     * @return The health check method of the scaling group.
+     * @return (String) The health check method of the scaling group.
      * 
      */
     private String healthCheckType;
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
      * 
      */
     private Integer initCapacity;
     /**
-     * @return Active launch template ID for scaling group.
+     * @return (String) Active launch template ID for scaling group.
      * 
      */
     private String launchTemplateId;
@@ -121,322 +121,322 @@ public final class GetScalingGroupsGroup {
      */
     private List<GetScalingGroupsGroupLaunchTemplateOverride> launchTemplateOverrides;
     /**
-     * @return Version of active launch template.
+     * @return (String) Version of active launch template.
      * 
      */
     private String launchTemplateVersion;
     /**
-     * @return Lifecycle state of scaling group.
+     * @return (String) Lifecycle state of scaling group.
      * 
      */
     private String lifecycleState;
     /**
-     * @return Slb instances id which the ECS instance attached to.
+     * @return (List) Slb instances id which the ECS instance attached to.
      * 
      */
     private List<String> loadBalancerIds;
     /**
-     * @return (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+     * @return (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
      * 
      */
     private Integer maxInstanceLifetime;
     /**
-     * @return The maximum number of ECS instances.
+     * @return (Int) The maximum number of ECS instances.
      * 
      */
     private Integer maxSize;
     /**
-     * @return The minimum number of ECS instances.
+     * @return (Int) The minimum number of ECS instances.
      * 
      */
     private Integer minSize;
     /**
-     * @return The modification time.
+     * @return (String) The modification time.
      * 
      */
     private String modificationTime;
     /**
-     * @return (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+     * @return (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
      * 
      */
     private String monitorGroupId;
     /**
-     * @return (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+     * @return (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
      * 
      */
     private String multiAzPolicy;
     /**
-     * @return Name of the scaling group.
+     * @return (String) Name of the scaling group.
      * 
      */
     private String name;
     /**
-     * @return (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+     * @return (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
      * 
      */
     private Integer onDemandBaseCapacity;
     /**
-     * @return (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+     * @return (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
      * 
      */
     private Integer onDemandPercentageAboveBaseCapacity;
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
      * 
      */
     private Integer pendingCapacity;
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
      * 
      */
     private Integer pendingWaitCapacity;
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
      * 
      */
     private Integer protectedCapacity;
     /**
-     * @return Region ID the scaling group belongs to.
+     * @return (String) Region ID the scaling group belongs to.
      * 
      */
     private String regionId;
     /**
-     * @return Removal policy used to select the ECS instance to remove from the scaling group.
+     * @return (List) Removal policy used to select the ECS instance to remove from the scaling group.
      * 
      */
     private List<String> removalPolicies;
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
      * 
      */
     private Integer removingCapacity;
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
      * 
      */
     private Integer removingWaitCapacity;
     /**
-     * @return (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+     * @return (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return (Available since v1.242.0) The reclaim mode of the scaling group.
+     * @return (String, Available since v1.242.0) The reclaim mode of the scaling group.
      * 
      */
     private String scalingPolicy;
     /**
-     * @return (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set multiAzPolicy to COMPOSABLE.
+     * @return (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `multiAzPolicy` to COMPOSABLE.
      * 
      */
     private String spotAllocationStrategy;
     /**
-     * @return (Available since v1.242.0) The number of preemptible instances in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
      * 
      */
     private Integer spotCapacity;
     /**
-     * @return (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+     * @return (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
      * 
      */
     private Integer spotInstancePools;
     /**
-     * @return (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+     * @return (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
      * 
      */
     private Boolean spotInstanceRemedy;
     /**
-     * @return (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
      * 
      */
     private Integer standbyCapacity;
     /**
-     * @return (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+     * @return (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
      * 
      */
     private Integer stopInstanceTimeout;
     /**
-     * @return (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
      * 
      */
     private Integer stoppedCapacity;
     /**
-     * @return The Process in suspension.
+     * @return (List) The Process in suspension.
      * 
      */
     private List<String> suspendedProcesses;
     /**
-     * @return (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+     * @return (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
      * 
      */
     private Boolean systemSuspended;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return Number of instances in scaling group.
+     * @return (Int) Number of instances in scaling group.
      * 
      */
     private Integer totalCapacity;
     /**
-     * @return The number of all ECS instances in the scaling group.
+     * @return (Int) The number of all ECS instances in the scaling group.
      * 
      */
     private Integer totalInstanceCount;
     /**
-     * @return The ID of the VPC to which the scaling group belongs.
+     * @return (String) The ID of the VPC to which the scaling group belongs.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the vSwitch to which the scaling group belongs.
+     * @return (String) The ID of the vSwitch to which the scaling group belongs.
      * 
      */
     private String vswitchId;
     /**
-     * @return Vswitches id in which the ECS instance launched.
+     * @return (List) Vswitches id in which the ECS instance launched.
      * 
      */
     private List<String> vswitchIds;
 
     private GetScalingGroupsGroup() {}
     /**
-     * @return Number of active instances in scaling group.
+     * @return (Int) Number of active instances in scaling group.
      * 
      */
     public Integer activeCapacity() {
         return this.activeCapacity;
     }
     /**
-     * @return Active scaling configuration for scaling group.
+     * @return (String) Active scaling configuration for scaling group.
      * 
      */
     public String activeScalingConfiguration() {
         return this.activeScalingConfiguration;
     }
     /**
-     * @return (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+     * @return (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
      * 
      */
     public String allocationStrategy() {
         return this.allocationStrategy;
     }
     /**
-     * @return (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+     * @return (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
      * 
      */
     public Boolean azBalance() {
         return this.azBalance;
     }
     /**
-     * @return (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+     * @return (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     public Boolean capacityOptionsCompensateWithOnDemand() {
         return this.capacityOptionsCompensateWithOnDemand;
     }
     /**
-     * @return (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+     * @return (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
      * 
      */
     public Integer capacityOptionsOnDemandBaseCapacity() {
         return this.capacityOptionsOnDemandBaseCapacity;
     }
     /**
-     * @return (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
+     * @return (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
      * 
      */
     public Integer capacityOptionsOnDemandPercentageAboveBaseCapacity() {
         return this.capacityOptionsOnDemandPercentageAboveBaseCapacity;
     }
     /**
-     * @return (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+     * @return (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
      * 
      */
     public Boolean capacityOptionsSpotAutoReplaceOnDemand() {
         return this.capacityOptionsSpotAutoReplaceOnDemand;
     }
     /**
-     * @return (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+     * @return (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     public Boolean compensateWithOnDemand() {
         return this.compensateWithOnDemand;
     }
     /**
-     * @return Default cooldown time of scaling group.
+     * @return (Int) Default cooldown time of scaling group.
      * 
      */
     public Integer cooldownTime() {
         return this.cooldownTime;
     }
     /**
-     * @return Creation time of scaling group.
+     * @return (String) Creation time of scaling group.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Db instances id which the ECS instance attached to.
+     * @return (List) Db instances id which the ECS instance attached to.
      * 
      */
     public List<String> dbInstanceIds() {
         return this.dbInstanceIds;
     }
     /**
-     * @return (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+     * @return (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
      * 
      */
     public Integer desiredCapacity() {
         return this.desiredCapacity;
     }
     /**
-     * @return (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+     * @return (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
      * 
      */
     public Boolean enableDesiredCapacity() {
         return this.enableDesiredCapacity;
     }
     /**
-     * @return Whether the scaling group deletion protection is enabled.
+     * @return (Bool) Whether the scaling group deletion protection is enabled.
      * 
      */
     public Boolean groupDeletionProtection() {
         return this.groupDeletionProtection;
     }
     /**
-     * @return (Available since v1.242.0) The type of the instances in the scaling group.
+     * @return (String, Available since v1.242.0) The type of the instances in the scaling group.
      * 
      */
     public String groupType() {
         return this.groupType;
     }
     /**
-     * @return The health check method of the scaling group.
+     * @return (String) The health check method of the scaling group.
      * 
      */
     public String healthCheckType() {
         return this.healthCheckType;
     }
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
      * 
      */
     public Integer initCapacity() {
         return this.initCapacity;
     }
     /**
-     * @return Active launch template ID for scaling group.
+     * @return (String) Active launch template ID for scaling group.
      * 
      */
     public String launchTemplateId() {
@@ -450,252 +450,252 @@ public final class GetScalingGroupsGroup {
         return this.launchTemplateOverrides;
     }
     /**
-     * @return Version of active launch template.
+     * @return (String) Version of active launch template.
      * 
      */
     public String launchTemplateVersion() {
         return this.launchTemplateVersion;
     }
     /**
-     * @return Lifecycle state of scaling group.
+     * @return (String) Lifecycle state of scaling group.
      * 
      */
     public String lifecycleState() {
         return this.lifecycleState;
     }
     /**
-     * @return Slb instances id which the ECS instance attached to.
+     * @return (List) Slb instances id which the ECS instance attached to.
      * 
      */
     public List<String> loadBalancerIds() {
         return this.loadBalancerIds;
     }
     /**
-     * @return (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+     * @return (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
      * 
      */
     public Integer maxInstanceLifetime() {
         return this.maxInstanceLifetime;
     }
     /**
-     * @return The maximum number of ECS instances.
+     * @return (Int) The maximum number of ECS instances.
      * 
      */
     public Integer maxSize() {
         return this.maxSize;
     }
     /**
-     * @return The minimum number of ECS instances.
+     * @return (Int) The minimum number of ECS instances.
      * 
      */
     public Integer minSize() {
         return this.minSize;
     }
     /**
-     * @return The modification time.
+     * @return (String) The modification time.
      * 
      */
     public String modificationTime() {
         return this.modificationTime;
     }
     /**
-     * @return (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+     * @return (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
      * 
      */
     public String monitorGroupId() {
         return this.monitorGroupId;
     }
     /**
-     * @return (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+     * @return (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
      * 
      */
     public String multiAzPolicy() {
         return this.multiAzPolicy;
     }
     /**
-     * @return Name of the scaling group.
+     * @return (String) Name of the scaling group.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+     * @return (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
      * 
      */
     public Integer onDemandBaseCapacity() {
         return this.onDemandBaseCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+     * @return (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
      * 
      */
     public Integer onDemandPercentageAboveBaseCapacity() {
         return this.onDemandPercentageAboveBaseCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
      * 
      */
     public Integer pendingCapacity() {
         return this.pendingCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
      * 
      */
     public Integer pendingWaitCapacity() {
         return this.pendingWaitCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
      * 
      */
     public Integer protectedCapacity() {
         return this.protectedCapacity;
     }
     /**
-     * @return Region ID the scaling group belongs to.
+     * @return (String) Region ID the scaling group belongs to.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return Removal policy used to select the ECS instance to remove from the scaling group.
+     * @return (List) Removal policy used to select the ECS instance to remove from the scaling group.
      * 
      */
     public List<String> removalPolicies() {
         return this.removalPolicies;
     }
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
      * 
      */
     public Integer removingCapacity() {
         return this.removingCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
      * 
      */
     public Integer removingWaitCapacity() {
         return this.removingWaitCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+     * @return (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return (Available since v1.242.0) The reclaim mode of the scaling group.
+     * @return (String, Available since v1.242.0) The reclaim mode of the scaling group.
      * 
      */
     public String scalingPolicy() {
         return this.scalingPolicy;
     }
     /**
-     * @return (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set multiAzPolicy to COMPOSABLE.
+     * @return (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `multiAzPolicy` to COMPOSABLE.
      * 
      */
     public String spotAllocationStrategy() {
         return this.spotAllocationStrategy;
     }
     /**
-     * @return (Available since v1.242.0) The number of preemptible instances in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
      * 
      */
     public Integer spotCapacity() {
         return this.spotCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+     * @return (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
      * 
      */
     public Integer spotInstancePools() {
         return this.spotInstancePools;
     }
     /**
-     * @return (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+     * @return (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
      * 
      */
     public Boolean spotInstanceRemedy() {
         return this.spotInstanceRemedy;
     }
     /**
-     * @return (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
      * 
      */
     public Integer standbyCapacity() {
         return this.standbyCapacity;
     }
     /**
-     * @return (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+     * @return (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
      * 
      */
     public Integer stopInstanceTimeout() {
         return this.stopInstanceTimeout;
     }
     /**
-     * @return (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+     * @return (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
      * 
      */
     public Integer stoppedCapacity() {
         return this.stoppedCapacity;
     }
     /**
-     * @return The Process in suspension.
+     * @return (List) The Process in suspension.
      * 
      */
     public List<String> suspendedProcesses() {
         return this.suspendedProcesses;
     }
     /**
-     * @return (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+     * @return (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
      * 
      */
     public Boolean systemSuspended() {
         return this.systemSuspended;
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return Number of instances in scaling group.
+     * @return (Int) Number of instances in scaling group.
      * 
      */
     public Integer totalCapacity() {
         return this.totalCapacity;
     }
     /**
-     * @return The number of all ECS instances in the scaling group.
+     * @return (Int) The number of all ECS instances in the scaling group.
      * 
      */
     public Integer totalInstanceCount() {
         return this.totalInstanceCount;
     }
     /**
-     * @return The ID of the VPC to which the scaling group belongs.
+     * @return (String) The ID of the VPC to which the scaling group belongs.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the vSwitch to which the scaling group belongs.
+     * @return (String) The ID of the vSwitch to which the scaling group belongs.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return Vswitches id in which the ECS instance launched.
+     * @return (List) Vswitches id in which the ECS instance launched.
      * 
      */
     public List<String> vswitchIds() {

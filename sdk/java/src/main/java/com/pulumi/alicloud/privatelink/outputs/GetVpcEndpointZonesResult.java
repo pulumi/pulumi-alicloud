@@ -21,18 +21,18 @@ public final class GetVpcEndpointZonesResult {
      */
     private String id;
     /**
-     * @return A list of Vpc Endpoint Zone IDs.
+     * @return (List) A list of Vpc Endpoint Zone IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The Status of Vpc Endpoint Zone..
+     * @return (String) The Status of Vpc Endpoint Zone..
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of Privatelink Vpc Endpoint Zones. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Zones.
      * 
      */
     private List<GetVpcEndpointZonesZone> zones;
@@ -49,7 +49,7 @@ public final class GetVpcEndpointZonesResult {
         return this.id;
     }
     /**
-     * @return A list of Vpc Endpoint Zone IDs.
+     * @return (List) A list of Vpc Endpoint Zone IDs.
      * 
      */
     public List<String> ids() {
@@ -59,14 +59,14 @@ public final class GetVpcEndpointZonesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The Status of Vpc Endpoint Zone..
+     * @return (String) The Status of Vpc Endpoint Zone..
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of Privatelink Vpc Endpoint Zones. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Zones.
      * 
      */
     public List<GetVpcEndpointZonesZone> zones() {

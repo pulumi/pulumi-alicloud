@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.132.0.
  *
- * > **NOTE:** Deprecated since v1.249.0.
+ * > **DEPRECATED:** Deprecated since v1.249.0.
  *
  * > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource alicloud.hbr.Policy and alicloud_hbr_policy_binding.
  *
@@ -100,15 +100,15 @@ export class NasBackupPlan extends pulumi.CustomResource {
      */
     declare public readonly backupType: pulumi.Output<string>;
     /**
-     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+     *
+     * > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      *
      * @deprecated Field 'create_time' has been deprecated from provider version 1.153.0.
      */
     declare public readonly createTime: pulumi.Output<string>;
     /**
      * The role name created in the original account RAM backup by the cross account managed by the current account.
-     *
-     * > **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
      */
     declare public readonly crossAccountRoleName: pulumi.Output<string | undefined>;
     /**
@@ -136,7 +136,9 @@ export class NasBackupPlan extends pulumi.CustomResource {
      */
     declare public readonly options: pulumi.Output<string | undefined>;
     /**
-     * List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+     * List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+     *
+     * > **NOTE:** You should at least specify a backup path, empty array not allowed here.
      */
     declare public readonly paths: pulumi.Output<string[]>;
     /**
@@ -230,15 +232,15 @@ export interface NasBackupPlanState {
      */
     backupType?: pulumi.Input<string | undefined>;
     /**
-     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+     *
+     * > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      *
      * @deprecated Field 'create_time' has been deprecated from provider version 1.153.0.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * The role name created in the original account RAM backup by the cross account managed by the current account.
-     *
-     * > **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
      */
     crossAccountRoleName?: pulumi.Input<string | undefined>;
     /**
@@ -266,7 +268,9 @@ export interface NasBackupPlanState {
      */
     options?: pulumi.Input<string | undefined>;
     /**
-     * List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+     * List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+     *
+     * > **NOTE:** You should at least specify a backup path, empty array not allowed here.
      */
     paths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -293,15 +297,15 @@ export interface NasBackupPlanArgs {
      */
     backupType: pulumi.Input<string>;
     /**
-     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+     * This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+     *
+     * > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
      *
      * @deprecated Field 'create_time' has been deprecated from provider version 1.153.0.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * The role name created in the original account RAM backup by the cross account managed by the current account.
-     *
-     * > **Note** `alicloud.hbr.NasBackupPlan` depends on the `alicloud.nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
      */
     crossAccountRoleName?: pulumi.Input<string | undefined>;
     /**
@@ -329,7 +333,9 @@ export interface NasBackupPlanArgs {
      */
     options?: pulumi.Input<string | undefined>;
     /**
-     * List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+     * List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+     *
+     * > **NOTE:** You should at least specify a backup path, empty array not allowed here.
      */
     paths: pulumi.Input<pulumi.Input<string>[]>;
     /**

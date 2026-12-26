@@ -62,7 +62,7 @@ export interface GetClustersArgs {
      */
     outputFile?: string;
     /**
-     * The status of the resource. Valid values:
+     * The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
      */
     status?: string;
 }
@@ -72,7 +72,7 @@ export interface GetClustersArgs {
  */
 export interface GetClustersResult {
     /**
-     * A list of Ehpc Clusters. Each element contains the following attributes:
+     * A list of Ehpc Clusters.
      */
     readonly clusters: outputs.ehpc.GetClustersCluster[];
     readonly enableDetails?: boolean;
@@ -83,12 +83,12 @@ export interface GetClustersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Cluster names.
+     * (List) A list of Cluster names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
 }
@@ -148,7 +148,7 @@ export interface GetClustersOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values:
+     * The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
      */
     status?: pulumi.Input<string | undefined>;
 }

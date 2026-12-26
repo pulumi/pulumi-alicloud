@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketInventoriesInventoryFilterResult
     {
         /// <summary>
-        /// The start timestamp of the last modification time of the filter file, in seconds.
+        /// (Int) The start timestamp of the last modification time of the filter file, in seconds.
         /// </summary>
         public readonly int LastModifyBeginTimeStamp;
         /// <summary>
-        /// The end timestamp of the last modification time of the filter file, in seconds.
+        /// (Int) The end timestamp of the last modification time of the filter file, in seconds.
         /// </summary>
         public readonly int LastModifyEndTimeStamp;
         /// <summary>
-        /// The minimum size of the filter file, in B.
+        /// (Int) The minimum size of the filter file, in B.
         /// </summary>
         public readonly int LowerSizeBound;
         /// <summary>
-        /// The match prefix of the filter rule.
+        /// (String) The match prefix of the filter rule.
         /// </summary>
         public readonly string Prefix;
         /// <summary>
-        /// The storage type of the filter file.
+        /// (String) The storage type of the filter file.
         /// </summary>
         public readonly string StorageClass;
         /// <summary>
-        /// The maximum size of the filter file, in B.
+        /// (Int) The maximum size of the filter file, in B.
         /// </summary>
         public readonly int UpperSizeBound;
 

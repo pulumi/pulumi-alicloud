@@ -77,14 +77,36 @@ public final class ClientInstanceAttachmentArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
      * 
      */
     public Optional<Output<String>> status() {
@@ -204,7 +226,18 @@ public final class ClientInstanceAttachmentArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the EAIS instance. Supported values:
+         * - `Attaching`: The instance is being attached.
+         * - `Available`: The instance is available.
+         * - `Bindable`: The instance is ready to be bound.
+         * - `Bound`: The instance is bound.
+         * - `Detaching`: The instance is being detached.
+         * - `InUse`: The instance is in use.
+         * - `Starting`: The instance is starting.
+         * - `Stopped`: The instance is stopped.
+         * - `Unavailable`: The instance is unavailable.
+         * 
+         * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
          * 
          * @return builder
          * 
@@ -215,7 +248,18 @@ public final class ClientInstanceAttachmentArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the EAIS instance. Supported values:
+         * - `Attaching`: The instance is being attached.
+         * - `Available`: The instance is available.
+         * - `Bindable`: The instance is ready to be bound.
+         * - `Bound`: The instance is bound.
+         * - `Detaching`: The instance is being detached.
+         * - `InUse`: The instance is in use.
+         * - `Starting`: The instance is starting.
+         * - `Stopped`: The instance is stopped.
+         * - `Unavailable`: The instance is unavailable.
+         * 
+         * &gt; **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
          * 
          * @return builder
          * 

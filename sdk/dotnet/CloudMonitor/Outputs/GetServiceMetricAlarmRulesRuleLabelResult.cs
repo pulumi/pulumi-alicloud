@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
     public sealed class GetServiceMetricAlarmRulesRuleLabelResult
     {
         /// <summary>
-        /// The key of the annotation.
+        /// (String) The key of the annotation.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The value of the annotation.
+        /// (String) The value of the annotation.
         /// </summary>
         public readonly string Value;
 

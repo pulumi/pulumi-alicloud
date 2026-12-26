@@ -13,9 +13,9 @@ import (
 
 // Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
 //
-// For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+// For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
 //
-// > **NOTE:** Available in v1.108.0+
+// > **NOTE:** Available since v1.108.0+
 //
 // ## Example Usage
 //
@@ -54,7 +54,7 @@ func GetService(ctx *pulumi.Context, args *GetServiceArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getService.
 type GetServiceArgs struct {
-	// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+	// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
 	//
 	// > **NOTE:** Setting `enable = "On"` to open the KMS service that means you have read and agreed the [KMS Terms of Service](https://help.aliyun.com/document_detail/125937.html). The service can not closed once it is opened.
 	Enable *string `pulumi:"enable"`
@@ -65,7 +65,7 @@ type GetServiceResult struct {
 	Enable *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -76,7 +76,7 @@ func GetServiceOutput(ctx *pulumi.Context, args GetServiceOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getService.
 type GetServiceOutputArgs struct {
-	// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+	// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
 	//
 	// > **NOTE:** Setting `enable = "On"` to open the KMS service that means you have read and agreed the [KMS Terms of Service](https://help.aliyun.com/document_detail/125937.html). The service can not closed once it is opened.
 	Enable pulumi.StringPtrInput `pulumi:"enable"`
@@ -110,7 +110,7 @@ func (o GetServiceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetServiceResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }

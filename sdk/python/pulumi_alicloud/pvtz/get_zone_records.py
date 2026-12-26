@@ -94,7 +94,7 @@ class GetZoneRecordsResult:
     @pulumi.getter
     def records(self) -> Sequence['outputs.GetZoneRecordsRecordResult']:
         """
-        A list of Zone Record. Each element contains the following attributes:
+        A list of Zone Record.
         """
         return pulumi.get(self, "records")
 
@@ -107,7 +107,7 @@ class GetZoneRecordsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The state of the Private Zone Record.
+        (String) The state of the Private Zone Record.
         """
         return pulumi.get(self, "status")
 

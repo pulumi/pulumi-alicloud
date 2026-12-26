@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.122.0+.
+        /// &gt; **NOTE:** Available since v1.122.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.122.0+.
+        /// &gt; **NOTE:** Available since v1.122.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.122.0+.
+        /// &gt; **NOTE:** Available since v1.122.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -285,22 +285,52 @@ namespace Pulumi.AliCloud.Vpc
     [OutputType]
     public sealed class GetVpcFlowLogsResult
     {
+        /// <summary>
+        /// (String) The Description of flow log.
+        /// </summary>
         public readonly string? Description;
+        /// <summary>
+        /// (String) The flow log name.
+        /// </summary>
         public readonly string? FlowLogName;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The log store name.
+        /// </summary>
         public readonly string? LogStoreName;
+        /// <summary>
+        /// A list of Vpc Flow Logs.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcFlowLogsLogResult> Logs;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Flow Log names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The project name.
+        /// </summary>
         public readonly string? ProjectName;
+        /// <summary>
+        /// (String) The resource id.
+        /// </summary>
         public readonly string? ResourceId;
+        /// <summary>
+        /// (String) The resource type.
+        /// </summary>
         public readonly string? ResourceType;
+        /// <summary>
+        /// (String) The status of flow log.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (String) The traffic type.
+        /// </summary>
         public readonly string? TrafficType;
 
         [OutputConstructor]

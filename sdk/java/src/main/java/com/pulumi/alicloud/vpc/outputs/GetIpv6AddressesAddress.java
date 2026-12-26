@@ -16,47 +16,49 @@ public final class GetIpv6AddressesAddress {
      */
     private String associatedInstanceId;
     /**
-     * @return The type of the instance that is assigned the IPv6 address.
+     * @return (String) The type of the instance that is assigned the IPv6 address.
      * 
      */
     private String associatedInstanceType;
     /**
-     * @return The time when the IPv6 address was created.
+     * @return (String) The time when the IPv6 address was created.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Ipv6 Address.
+     * @return (String) The ID of the Ipv6 Address.
      * 
      */
     private String id;
     /**
-     * @return The address of the Ipv6 Address.
+     * @return (String) The address of the Ipv6 Address.
      * 
      */
     private String ipv6Address;
     /**
-     * @return The ID of the IPv6 address.
+     * @return (String) The ID of the IPv6 address.
      * 
      */
     private String ipv6AddressId;
     /**
-     * @return The name of the IPv6 address.
+     * @return (String) The name of the IPv6 address.
      * 
      */
     private String ipv6AddressName;
     /**
-     * @return The ID of the IPv6 gateway to which the IPv6 address belongs.
+     * @return (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
      * 
      */
     private String ipv6GatewayId;
     /**
-     * @return The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+     * @return (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
      * 
      */
     private String networkType;
     /**
      * @return The status of the IPv6 address. Valid values:`Pending` or `Available`.
+     * - `Pending`: The IPv6 address is being configured.
+     * - `Available`: The IPv6 address is available.
      * 
      */
     private String status;
@@ -80,56 +82,56 @@ public final class GetIpv6AddressesAddress {
         return this.associatedInstanceId;
     }
     /**
-     * @return The type of the instance that is assigned the IPv6 address.
+     * @return (String) The type of the instance that is assigned the IPv6 address.
      * 
      */
     public String associatedInstanceType() {
         return this.associatedInstanceType;
     }
     /**
-     * @return The time when the IPv6 address was created.
+     * @return (String) The time when the IPv6 address was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Ipv6 Address.
+     * @return (String) The ID of the Ipv6 Address.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The address of the Ipv6 Address.
+     * @return (String) The address of the Ipv6 Address.
      * 
      */
     public String ipv6Address() {
         return this.ipv6Address;
     }
     /**
-     * @return The ID of the IPv6 address.
+     * @return (String) The ID of the IPv6 address.
      * 
      */
     public String ipv6AddressId() {
         return this.ipv6AddressId;
     }
     /**
-     * @return The name of the IPv6 address.
+     * @return (String) The name of the IPv6 address.
      * 
      */
     public String ipv6AddressName() {
         return this.ipv6AddressName;
     }
     /**
-     * @return The ID of the IPv6 gateway to which the IPv6 address belongs.
+     * @return (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
      * 
      */
     public String ipv6GatewayId() {
         return this.ipv6GatewayId;
     }
     /**
-     * @return The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+     * @return (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
      * 
      */
     public String networkType() {
@@ -137,6 +139,8 @@ public final class GetIpv6AddressesAddress {
     }
     /**
      * @return The status of the IPv6 address. Valid values:`Pending` or `Available`.
+     * - `Pending`: The IPv6 address is being configured.
+     * - `Available`: The IPv6 address is available.
      * 
      */
     public String status() {

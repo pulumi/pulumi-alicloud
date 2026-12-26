@@ -112,14 +112,14 @@ public class WafRuleset extends com.pulumi.resources.CustomResource {
         return this.phase;
     }
     /**
-     * waf rule set id
+     * (Int) waf rule set id
      * 
      */
     @Export(name="rulesetId", refs={Integer.class}, tree="[0]")
     private Output<Integer> rulesetId;
 
     /**
-     * @return waf rule set id
+     * @return (Int) waf rule set id
      * 
      */
     public Output<Integer> rulesetId() {
@@ -158,14 +158,14 @@ public class WafRuleset extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.siteVersion);
     }
     /**
-     * Rule Set Status
+     * Rule Set Status. Valid values: `On`, `Off`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Rule Set Status
+     * @return Rule Set Status. Valid values: `On`, `Off`.
      * 
      */
     public Output<String> status() {

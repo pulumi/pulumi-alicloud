@@ -82,11 +82,11 @@ type DnatEntry struct {
 	InternalIp pulumi.StringOutput `pulumi:"internalIp"`
 	// The destination private port.Value range: 1 to 65535 or "any".
 	InternalPort pulumi.StringOutput `pulumi:"internalPort"`
-	// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+	// The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
 	IpProtocol pulumi.StringOutput `pulumi:"ipProtocol"`
 	// The ID of the SAG instance.
 	SagId pulumi.StringOutput `pulumi:"sagId"`
-	// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+	// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -146,11 +146,11 @@ type dnatEntryState struct {
 	InternalIp *string `pulumi:"internalIp"`
 	// The destination private port.Value range: 1 to 65535 or "any".
 	InternalPort *string `pulumi:"internalPort"`
-	// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+	// The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
 	IpProtocol *string `pulumi:"ipProtocol"`
 	// The ID of the SAG instance.
 	SagId *string `pulumi:"sagId"`
-	// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+	// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
 	Type *string `pulumi:"type"`
 }
 
@@ -163,11 +163,11 @@ type DnatEntryState struct {
 	InternalIp pulumi.StringPtrInput
 	// The destination private port.Value range: 1 to 65535 or "any".
 	InternalPort pulumi.StringPtrInput
-	// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+	// The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
 	IpProtocol pulumi.StringPtrInput
 	// The ID of the SAG instance.
 	SagId pulumi.StringPtrInput
-	// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+	// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
 	Type pulumi.StringPtrInput
 }
 
@@ -190,11 +190,11 @@ type dnatEntryArgs struct {
 	InternalIp string `pulumi:"internalIp"`
 	// The destination private port.Value range: 1 to 65535 or "any".
 	InternalPort string `pulumi:"internalPort"`
-	// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+	// The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
 	IpProtocol string `pulumi:"ipProtocol"`
 	// The ID of the SAG instance.
 	SagId string `pulumi:"sagId"`
-	// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+	// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
 	Type string `pulumi:"type"`
 }
 
@@ -208,11 +208,11 @@ type DnatEntryArgs struct {
 	InternalIp pulumi.StringInput
 	// The destination private port.Value range: 1 to 65535 or "any".
 	InternalPort pulumi.StringInput
-	// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+	// The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
 	IpProtocol pulumi.StringInput
 	// The ID of the SAG instance.
 	SagId pulumi.StringInput
-	// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+	// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
 	Type pulumi.StringInput
 }
 
@@ -323,7 +323,7 @@ func (o DnatEntryOutput) InternalPort() pulumi.StringOutput {
 	return o.ApplyT(func(v *DnatEntry) pulumi.StringOutput { return v.InternalPort }).(pulumi.StringOutput)
 }
 
-// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+// The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
 func (o DnatEntryOutput) IpProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *DnatEntry) pulumi.StringOutput { return v.IpProtocol }).(pulumi.StringOutput)
 }
@@ -333,7 +333,7 @@ func (o DnatEntryOutput) SagId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DnatEntry) pulumi.StringOutput { return v.SagId }).(pulumi.StringOutput)
 }
 
-// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
 func (o DnatEntryOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *DnatEntry) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

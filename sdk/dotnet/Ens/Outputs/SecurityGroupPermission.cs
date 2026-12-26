@@ -27,12 +27,12 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly string? DestCidrIp;
         /// <summary>
-        /// Authorized direction
+        /// Authorized direction. Valid values: `Ingress`, `Egress`.
         /// Example value: ingress
         /// </summary>
         public readonly string? Direction;
         /// <summary>
-        /// IP protocol
+        /// IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
         /// Example value: TCP
         /// </summary>
         public readonly string? IpProtocol;
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly string? Ipv6SourceCidrIp;
         /// <summary>
-        /// Authorization Policy
+        /// Authorization Policy. Valid values: `Accept`, `Drop`.
         /// Example value: Accept
         /// </summary>
         public readonly string? Policy;

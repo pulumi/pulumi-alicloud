@@ -16,7 +16,7 @@ public final class GetTlsInspectCaCertificatesCertificate {
      */
     private String caCertId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -30,7 +30,7 @@ public final class GetTlsInspectCaCertificatesCertificate {
         return this.caCertId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {

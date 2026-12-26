@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.Cfg
     /// {
     ///     var example = new AliCloud.Mns.Topic("example", new()
     ///     {
-    ///         Name = "test-topic",
+    ///         Name = "example-topic",
     ///     });
     /// 
     ///     // Example for create a MNS delivery channel

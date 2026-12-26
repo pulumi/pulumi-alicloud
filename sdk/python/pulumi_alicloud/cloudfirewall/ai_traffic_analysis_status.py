@@ -23,7 +23,7 @@ class AiTrafficAnalysisStatusArgs:
         """
         The set of arguments for constructing a AiTrafficAnalysisStatus resource.
 
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: Status. Valid values: `Open`, `Close`.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -32,7 +32,7 @@ class AiTrafficAnalysisStatusArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status
+        Status. Valid values: `Open`, `Close`.
         """
         return pulumi.get(self, "status")
 
@@ -48,7 +48,7 @@ class _AiTrafficAnalysisStatusState:
         """
         Input properties used for looking up and filtering AiTrafficAnalysisStatus resources.
 
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: Status. Valid values: `Open`, `Close`.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -57,7 +57,7 @@ class _AiTrafficAnalysisStatusState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status
+        Status. Valid values: `Open`, `Close`.
         """
         return pulumi.get(self, "status")
 
@@ -109,13 +109,13 @@ class AiTrafficAnalysisStatus(pulumi.CustomResource):
         Cloud Firewall Ai Traffic Analysis Status can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example 
+        $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: Status. Valid values: `Open`, `Close`.
         """
         ...
     @overload
@@ -158,7 +158,7 @@ class AiTrafficAnalysisStatus(pulumi.CustomResource):
         Cloud Firewall Ai Traffic Analysis Status can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example 
+        $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example
         ```
 
 
@@ -206,7 +206,7 @@ class AiTrafficAnalysisStatus(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] status: Status
+        :param pulumi.Input[_builtins.str] status: Status. Valid values: `Open`, `Close`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -227,7 +227,7 @@ class AiTrafficAnalysisStatus(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status
+        Status. Valid values: `Open`, `Close`.
         """
         return pulumi.get(self, "status")
 

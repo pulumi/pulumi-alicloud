@@ -129,18 +129,26 @@ import (
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// Edas Instance Cluster Attachment can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:edas/instanceClusterAttachment:InstanceClusterAttachment example <id>
+// ```
 type InstanceClusterAttachment struct {
 	pulumi.CustomResourceState
 
 	// The ID of the cluster that you want to create the application.
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+	// (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
 	ClusterMemberIds pulumi.StringMapOutput `pulumi:"clusterMemberIds"`
-	// The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+	// (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
 	EcuMap pulumi.StringMapOutput `pulumi:"ecuMap"`
 	// The ID of instance. Type: list.
 	InstanceIds pulumi.StringArrayOutput `pulumi:"instanceIds"`
-	// The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+	// (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
 	StatusMap pulumi.IntMapOutput `pulumi:"statusMap"`
 }
 
@@ -182,26 +190,26 @@ func GetInstanceClusterAttachment(ctx *pulumi.Context,
 type instanceClusterAttachmentState struct {
 	// The ID of the cluster that you want to create the application.
 	ClusterId *string `pulumi:"clusterId"`
-	// The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+	// (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
 	ClusterMemberIds map[string]string `pulumi:"clusterMemberIds"`
-	// The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+	// (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
 	EcuMap map[string]string `pulumi:"ecuMap"`
 	// The ID of instance. Type: list.
 	InstanceIds []string `pulumi:"instanceIds"`
-	// The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+	// (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
 	StatusMap map[string]int `pulumi:"statusMap"`
 }
 
 type InstanceClusterAttachmentState struct {
 	// The ID of the cluster that you want to create the application.
 	ClusterId pulumi.StringPtrInput
-	// The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+	// (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
 	ClusterMemberIds pulumi.StringMapInput
-	// The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+	// (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
 	EcuMap pulumi.StringMapInput
 	// The ID of instance. Type: list.
 	InstanceIds pulumi.StringArrayInput
-	// The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+	// (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
 	StatusMap pulumi.IntMapInput
 }
 
@@ -322,12 +330,12 @@ func (o InstanceClusterAttachmentOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceClusterAttachment) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+// (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
 func (o InstanceClusterAttachmentOutput) ClusterMemberIds() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *InstanceClusterAttachment) pulumi.StringMapOutput { return v.ClusterMemberIds }).(pulumi.StringMapOutput)
 }
 
-// The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+// (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
 func (o InstanceClusterAttachmentOutput) EcuMap() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *InstanceClusterAttachment) pulumi.StringMapOutput { return v.EcuMap }).(pulumi.StringMapOutput)
 }
@@ -337,7 +345,7 @@ func (o InstanceClusterAttachmentOutput) InstanceIds() pulumi.StringArrayOutput 
 	return o.ApplyT(func(v *InstanceClusterAttachment) pulumi.StringArrayOutput { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+// (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
 func (o InstanceClusterAttachmentOutput) StatusMap() pulumi.IntMapOutput {
 	return o.ApplyT(func(v *InstanceClusterAttachment) pulumi.IntMapOutput { return v.StatusMap }).(pulumi.IntMapOutput)
 }

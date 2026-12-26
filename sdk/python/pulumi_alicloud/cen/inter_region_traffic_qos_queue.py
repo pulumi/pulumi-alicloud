@@ -137,7 +137,7 @@ class _InterRegionTrafficQosQueueState:
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_queue_description: The description information of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_queue_name: The name of the traffic scheduling policy.
         :param pulumi.Input[_builtins.int] remain_bandwidth_percent: The percentage of cross-region bandwidth that the current queue can use.
-        :param pulumi.Input[_builtins.str] status: The status of the traffic scheduling policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] traffic_qos_policy_id: The ID of the traffic scheduling policy.
         """
         if bandwidth is not None:
@@ -219,7 +219,7 @@ class _InterRegionTrafficQosQueueState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the traffic scheduling policy.
+        (String) The status of the traffic scheduling policy.
         """
         return pulumi.get(self, "status")
 
@@ -492,7 +492,7 @@ class InterRegionTrafficQosQueue(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_queue_description: The description information of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_queue_name: The name of the traffic scheduling policy.
         :param pulumi.Input[_builtins.int] remain_bandwidth_percent: The percentage of cross-region bandwidth that the current queue can use.
-        :param pulumi.Input[_builtins.str] status: The status of the traffic scheduling policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] traffic_qos_policy_id: The ID of the traffic scheduling policy.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -572,7 +572,7 @@ class InterRegionTrafficQosQueue(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the traffic scheduling policy.
+        (String) The status of the traffic scheduling policy.
         """
         return pulumi.get(self, "status")
 

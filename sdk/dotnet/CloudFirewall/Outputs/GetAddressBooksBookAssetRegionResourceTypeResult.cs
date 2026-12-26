@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetAddressBooksBookAssetRegionResourceTypeResult
     {
         /// <summary>
-        /// The region ID of the assets.
+        /// (String) The region ID of the assets.
         /// </summary>
         public readonly string AssetRegionId;
         /// <summary>

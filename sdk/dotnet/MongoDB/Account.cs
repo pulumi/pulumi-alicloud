@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Account Status
+        /// (String) Account Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -281,7 +281,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Account Status
+        /// (String) Account Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

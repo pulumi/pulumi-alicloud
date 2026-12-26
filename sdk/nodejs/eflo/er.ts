@@ -79,7 +79,7 @@ export class Er extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -95,7 +95,7 @@ export class Er extends pulumi.CustomResource {
      */
     declare public readonly masterZoneId: pulumi.Output<string>;
     /**
-     * region information
+     * (String) region information
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -103,7 +103,7 @@ export class Er extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Status
+     * (String) Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -159,7 +159,7 @@ export class Er extends pulumi.CustomResource {
  */
 export interface ErState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -175,7 +175,7 @@ export interface ErState {
      */
     masterZoneId?: pulumi.Input<string | undefined>;
     /**
-     * region information
+     * (String) region information
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -183,7 +183,7 @@ export interface ErState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Status
+     * (String) Status
      */
     status?: pulumi.Input<string | undefined>;
     /**

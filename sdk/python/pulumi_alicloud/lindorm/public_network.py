@@ -84,7 +84,7 @@ class _PublicNetworkState:
         :param pulumi.Input[_builtins.int] enable_public_network: Open or close the public connection. Value:
         :param pulumi.Input[_builtins.str] engine_type: Engine type, value:
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
-        :param pulumi.Input[_builtins.str] status: Instance status, returns:_EXPANDING`: Capacity-based cloud storage is being expanded._version_transing`: The minor version is being upgraded._CHANGING`: The specification is being upgraded or downgraded._SWITCHING`:SSL is being changed._OPENING`: The data subscription function is being activated._TRANSFER`: migrates data to the database._CREATING`: in the production disaster recovery instance._RECOVERING`: The backup is being restored._IMPORTING`: Data is being imported._MODIFYING`: The network is being changed._SWITCHING`: The internal network and the external network are being switched._CREATING`: creates a network link._DELETING`: deletes a network link.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status, returns: `_EXPANDING`: Capacity-based cloud storage is being expanded. `_version_transing`: The minor version is being upgraded. `_CHANGING`: The specification is being upgraded or downgraded. `_SWITCHING`: SSL is being changed. `_OPENING`: The data subscription function is being activated. `_TRANSFER`: migrates data to the database. `_CREATING`: in the production disaster recovery instance. `_RECOVERING`: The backup is being restored. `_IMPORTING`: Data is being imported. `_MODIFYING`: The network is being changed. `_SWITCHING`: The internal network and the external network are being switched. `_CREATING`: creates a network link. `_DELETING`: deletes a network link.
         """
         if enable_public_network is not None:
             pulumi.set(__self__, "enable_public_network", enable_public_network)
@@ -135,7 +135,7 @@ class _PublicNetworkState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance status, returns:_EXPANDING`: Capacity-based cloud storage is being expanded._version_transing`: The minor version is being upgraded._CHANGING`: The specification is being upgraded or downgraded._SWITCHING`:SSL is being changed._OPENING`: The data subscription function is being activated._TRANSFER`: migrates data to the database._CREATING`: in the production disaster recovery instance._RECOVERING`: The backup is being restored._IMPORTING`: Data is being imported._MODIFYING`: The network is being changed._SWITCHING`: The internal network and the external network are being switched._CREATING`: creates a network link._DELETING`: deletes a network link.
+        (String) Instance status, returns: `_EXPANDING`: Capacity-based cloud storage is being expanded. `_version_transing`: The minor version is being upgraded. `_CHANGING`: The specification is being upgraded or downgraded. `_SWITCHING`: SSL is being changed. `_OPENING`: The data subscription function is being activated. `_TRANSFER`: migrates data to the database. `_CREATING`: in the production disaster recovery instance. `_RECOVERING`: The backup is being restored. `_IMPORTING`: Data is being imported. `_MODIFYING`: The network is being changed. `_SWITCHING`: The internal network and the external network are being switched. `_CREATING`: creates a network link. `_DELETING`: deletes a network link.
         """
         return pulumi.get(self, "status")
 
@@ -359,7 +359,7 @@ class PublicNetwork(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] enable_public_network: Open or close the public connection. Value:
         :param pulumi.Input[_builtins.str] engine_type: Engine type, value:
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
-        :param pulumi.Input[_builtins.str] status: Instance status, returns:_EXPANDING`: Capacity-based cloud storage is being expanded._version_transing`: The minor version is being upgraded._CHANGING`: The specification is being upgraded or downgraded._SWITCHING`:SSL is being changed._OPENING`: The data subscription function is being activated._TRANSFER`: migrates data to the database._CREATING`: in the production disaster recovery instance._RECOVERING`: The backup is being restored._IMPORTING`: Data is being imported._MODIFYING`: The network is being changed._SWITCHING`: The internal network and the external network are being switched._CREATING`: creates a network link._DELETING`: deletes a network link.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status, returns: `_EXPANDING`: Capacity-based cloud storage is being expanded. `_version_transing`: The minor version is being upgraded. `_CHANGING`: The specification is being upgraded or downgraded. `_SWITCHING`: SSL is being changed. `_OPENING`: The data subscription function is being activated. `_TRANSFER`: migrates data to the database. `_CREATING`: in the production disaster recovery instance. `_RECOVERING`: The backup is being restored. `_IMPORTING`: Data is being imported. `_MODIFYING`: The network is being changed. `_SWITCHING`: The internal network and the external network are being switched. `_CREATING`: creates a network link. `_DELETING`: deletes a network link.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -413,7 +413,7 @@ class PublicNetwork(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance status, returns:_EXPANDING`: Capacity-based cloud storage is being expanded._version_transing`: The minor version is being upgraded._CHANGING`: The specification is being upgraded or downgraded._SWITCHING`:SSL is being changed._OPENING`: The data subscription function is being activated._TRANSFER`: migrates data to the database._CREATING`: in the production disaster recovery instance._RECOVERING`: The backup is being restored._IMPORTING`: Data is being imported._MODIFYING`: The network is being changed._SWITCHING`: The internal network and the external network are being switched._CREATING`: creates a network link._DELETING`: deletes a network link.
+        (String) Instance status, returns: `_EXPANDING`: Capacity-based cloud storage is being expanded. `_version_transing`: The minor version is being upgraded. `_CHANGING`: The specification is being upgraded or downgraded. `_SWITCHING`: SSL is being changed. `_OPENING`: The data subscription function is being activated. `_TRANSFER`: migrates data to the database. `_CREATING`: in the production disaster recovery instance. `_RECOVERING`: The backup is being restored. `_IMPORTING`: Data is being imported. `_MODIFYING`: The network is being changed. `_SWITCHING`: The internal network and the external network are being switched. `_CREATING`: creates a network link. `_DELETING`: deletes a network link.
         """
         return pulumi.get(self, "status")
 

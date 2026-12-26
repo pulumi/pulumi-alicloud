@@ -21,7 +21,7 @@ public final class DeploymentArtifact {
      */
     private @Nullable DeploymentArtifactJarArtifact jarArtifact;
     /**
-     * @return Artifact type
+     * @return Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
      * 
      */
     private String kind;
@@ -45,7 +45,7 @@ public final class DeploymentArtifact {
         return Optional.ofNullable(this.jarArtifact);
     }
     /**
-     * @return Artifact type
+     * @return Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
      * 
      */
     public String kind() {

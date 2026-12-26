@@ -35,6 +35,11 @@ export const getDomainConfigs: typeof import("./getDomainConfigs").getDomainConf
 export const getDomainConfigsOutput: typeof import("./getDomainConfigs").getDomainConfigsOutput = null as any;
 utilities.lazyLoad(exports, ["getDomainConfigs","getDomainConfigsOutput"], () => require("./getDomainConfigs"));
 
+export { GetDomainVerifyDataArgs, GetDomainVerifyDataResult, GetDomainVerifyDataOutputArgs } from "./getDomainVerifyData";
+export const getDomainVerifyData: typeof import("./getDomainVerifyData").getDomainVerifyData = null as any;
+export const getDomainVerifyDataOutput: typeof import("./getDomainVerifyData").getDomainVerifyDataOutput = null as any;
+utilities.lazyLoad(exports, ["getDomainVerifyData","getDomainVerifyDataOutput"], () => require("./getDomainVerifyData"));
+
 export { GetIpInfoArgs, GetIpInfoResult, GetIpInfoOutputArgs } from "./getIpInfo";
 export const getIpInfo: typeof import("./getIpInfo").getIpInfo = null as any;
 export const getIpInfoOutput: typeof import("./getIpInfo").getIpInfoOutput = null as any;

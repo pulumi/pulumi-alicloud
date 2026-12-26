@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
         /// 
-        /// &gt; **NOTE:** Available in v1.97.0+.
+        /// &gt; **NOTE:** Available since v1.97.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
         /// 
-        /// &gt; **NOTE:** Available in v1.97.0+.
+        /// &gt; **NOTE:** Available since v1.97.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
         /// 
-        /// &gt; **NOTE:** Available in v1.97.0+.
+        /// &gt; **NOTE:** Available since v1.97.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+        /// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+        /// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -184,15 +184,15 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetInstanceAttachmentsResult
     {
         /// <summary>
-        /// A list of CEN Instance Attachments. Each element contains the following attributes:
+        /// A list of CEN Instance Attachments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceAttachmentsAttachmentResult> Attachments;
         /// <summary>
-        /// The ID of the region to which the network belongs.
+        /// (String) The ID of the region to which the network belongs.
         /// </summary>
         public readonly string? ChildInstanceRegionId;
         /// <summary>
-        /// The type of the associated network.
+        /// (String) The type of the associated network.
         /// </summary>
         public readonly string? ChildInstanceType;
         /// <summary>
@@ -200,16 +200,16 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN Instance Attachment IDs.
+        /// (List) A list of CEN Instance Attachment IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the network.
+        /// (String) The status of the network.
         /// </summary>
         public readonly string? Status;
 

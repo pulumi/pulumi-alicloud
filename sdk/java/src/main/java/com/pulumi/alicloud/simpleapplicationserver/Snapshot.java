@@ -134,14 +134,14 @@ public class Snapshot extends com.pulumi.resources.CustomResource {
         return this.snapshotName;
     }
     /**
-     * The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+     * (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+     * @return (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
      * 
      */
     public Output<String> status() {

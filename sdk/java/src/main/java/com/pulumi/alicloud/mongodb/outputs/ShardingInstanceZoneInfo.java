@@ -12,22 +12,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ShardingInstanceZoneInfo {
     /**
-     * @return The ID of the node.
+     * @return (String) The ID of the node.
      * 
      */
     private @Nullable String insName;
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     private @Nullable String nodeType;
     /**
-     * @return The role ID.
+     * @return (String) The role ID.
      * 
      */
     private @Nullable String roleId;
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     private @Nullable String roleType;
@@ -40,28 +40,28 @@ public final class ShardingInstanceZoneInfo {
 
     private ShardingInstanceZoneInfo() {}
     /**
-     * @return The ID of the node.
+     * @return (String) The ID of the node.
      * 
      */
     public Optional<String> insName() {
         return Optional.ofNullable(this.insName);
     }
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     public Optional<String> nodeType() {
         return Optional.ofNullable(this.nodeType);
     }
     /**
-     * @return The role ID.
+     * @return (String) The role ID.
      * 
      */
     public Optional<String> roleId() {
         return Optional.ofNullable(this.roleId);
     }
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<String> roleType() {

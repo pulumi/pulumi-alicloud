@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:**  Available in 1.95.0+.
+ * > **NOTE:** Available since v1.95.0.
  *
  * ## Example Usage
  *
@@ -40,7 +40,9 @@ export function getAlidnsInstances(args?: GetAlidnsInstancesArgs, opts?: pulumi.
  */
 export interface GetAlidnsInstancesArgs {
     /**
-     * The type of domain.
+     * The type of the domain. Supported values:
+     * - `PUBLIC`: Authoritative hosted domain (default).
+     * - `CACHE`: Authoritative proxy domain.
      */
     domainType?: string;
     /**
@@ -71,11 +73,11 @@ export interface GetAlidnsInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of instance IDs.
+     * (List) A list of instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of instances. Each element contains the following attributes:
+     * A list of instances.
      */
     readonly instances: outputs.dns.GetAlidnsInstancesInstance[];
     readonly lang?: string;
@@ -85,7 +87,7 @@ export interface GetAlidnsInstancesResult {
 /**
  * This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:**  Available in 1.95.0+.
+ * > **NOTE:** Available since v1.95.0.
  *
  * ## Example Usage
  *
@@ -116,7 +118,9 @@ export function getAlidnsInstancesOutput(args?: GetAlidnsInstancesOutputArgs, op
  */
 export interface GetAlidnsInstancesOutputArgs {
     /**
-     * The type of domain.
+     * The type of the domain. Supported values:
+     * - `PUBLIC`: Authoritative hosted domain (default).
+     * - `CACHE`: Authoritative proxy domain.
      */
     domainType?: pulumi.Input<string | undefined>;
     /**

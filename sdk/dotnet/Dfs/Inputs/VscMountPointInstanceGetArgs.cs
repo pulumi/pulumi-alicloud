@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Dfs.Inputs
     public sealed class VscMountPointInstanceGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the ECS instance to which the HDFS file system is mounted.
+        /// (String) The ID of the ECS instance to which the HDFS file system is mounted.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The status of the ECS instance on which the HDFS file system is mounted.
+        /// (String) The status of the ECS instance on which the HDFS file system is mounted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

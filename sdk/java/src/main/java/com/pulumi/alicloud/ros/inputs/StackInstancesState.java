@@ -147,14 +147,14 @@ public final class StackInstancesState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     @Import(name="stackGroupName")
     private @Nullable Output<String> stackGroupName;
 
     /**
-     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     public Optional<Output<String>> stackGroupName() {
@@ -177,14 +177,14 @@ public final class StackInstancesState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
      * 
      */
     @Import(name="timeoutInMinutes")
     private @Nullable Output<Integer> timeoutInMinutes;
 
     /**
-     * @return The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+     * @return The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
      * 
      */
     public Optional<Output<Integer>> timeoutInMinutes() {
@@ -428,7 +428,7 @@ public final class StackInstancesState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
          * 
          * @return builder
          * 
@@ -439,7 +439,7 @@ public final class StackInstancesState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+         * @param stackGroupName The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class StackInstancesState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param timeoutInMinutes The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+         * @param timeoutInMinutes The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class StackInstancesState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param timeoutInMinutes The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+         * @param timeoutInMinutes The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
          * 
          * @return builder
          * 

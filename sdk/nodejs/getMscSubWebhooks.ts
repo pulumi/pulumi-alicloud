@@ -68,12 +68,12 @@ export interface GetMscSubWebhooksResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Webhook names.
+     * (List) A list of Webhook names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Msc Sub Webhooks. Each element contains the following attributes:
+     * A list of Msc Sub Webhooks.
      */
     readonly webhooks: outputs.GetMscSubWebhooksWebhook[];
 }

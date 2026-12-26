@@ -14,41 +14,41 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetInstancesInstance struct {
-	// Auto renew.
+	// (String) Auto renew.
 	AutoRenew string `pulumi:"autoRenew"`
-	// The cpu core number of instance.
+	// (String) The cpu core number of instance.
 	CpuNumber string `pulumi:"cpuNumber"`
-	// The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
+	// (String) The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,`cloudEssd` refers to ESSD PL1 disk.
 	DiskCategory string `pulumi:"diskCategory"`
-	// The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+	// The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 	EngineType string `pulumi:"engineType"`
-	// Instance expiration time.
+	// (Int) Instance expiration time.
 	ExpiredTime int `pulumi:"expiredTime"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
-	// The alias of the instance.
+	// (String) The alias of the instance.
 	InstanceAlias string `pulumi:"instanceAlias"`
-	// The specification of the instance.
+	// (String) The specification of the instance.
 	InstanceClass string `pulumi:"instanceClass"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+	// (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
 	InstanceStorage string `pulumi:"instanceStorage"`
-	// The memory size of instance.
+	// (String) The memory size of instance.
 	MemorySize string `pulumi:"memorySize"`
-	// Instance network type.
+	// (String) Instance network type.
 	NetworkType string `pulumi:"networkType"`
-	// The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+	// (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
 	PaymentType string `pulumi:"paymentType"`
-	// Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+	// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
 	Status string `pulumi:"status"`
-	// The vpc connection address of instance.
+	// (String) The vpc connection address of instance.
 	VpcConnectionAddress string `pulumi:"vpcConnectionAddress"`
-	// The ID of the virtual private cloud (VPC) that is connected to the instance.
+	// (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -64,41 +64,41 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// Auto renew.
+	// (String) Auto renew.
 	AutoRenew pulumi.StringInput `pulumi:"autoRenew"`
-	// The cpu core number of instance.
+	// (String) The cpu core number of instance.
 	CpuNumber pulumi.StringInput `pulumi:"cpuNumber"`
-	// The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
+	// (String) The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,`cloudEssd` refers to ESSD PL1 disk.
 	DiskCategory pulumi.StringInput `pulumi:"diskCategory"`
-	// The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+	// The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 	EngineType pulumi.StringInput `pulumi:"engineType"`
-	// Instance expiration time.
+	// (Int) Instance expiration time.
 	ExpiredTime pulumi.IntInput `pulumi:"expiredTime"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The alias of the instance.
+	// (String) The alias of the instance.
 	InstanceAlias pulumi.StringInput `pulumi:"instanceAlias"`
-	// The specification of the instance.
+	// (String) The specification of the instance.
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+	// (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
 	InstanceStorage pulumi.StringInput `pulumi:"instanceStorage"`
-	// The memory size of instance.
+	// (String) The memory size of instance.
 	MemorySize pulumi.StringInput `pulumi:"memorySize"`
-	// Instance network type.
+	// (String) Instance network type.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+	// (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+	// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The vpc connection address of instance.
+	// (String) The vpc connection address of instance.
 	VpcConnectionAddress pulumi.StringInput `pulumi:"vpcConnectionAddress"`
-	// The ID of the virtual private cloud (VPC) that is connected to the instance.
+	// (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -153,92 +153,92 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// Auto renew.
+// (String) Auto renew.
 func (o GetInstancesInstanceOutput) AutoRenew() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AutoRenew }).(pulumi.StringOutput)
 }
 
-// The cpu core number of instance.
+// (String) The cpu core number of instance.
 func (o GetInstancesInstanceOutput) CpuNumber() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CpuNumber }).(pulumi.StringOutput)
 }
 
-// The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
+// (String) The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,`cloudEssd` refers to ESSD PL1 disk.
 func (o GetInstancesInstanceOutput) DiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DiskCategory }).(pulumi.StringOutput)
 }
 
-// The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+// The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 func (o GetInstancesInstanceOutput) EngineType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EngineType }).(pulumi.StringOutput)
 }
 
-// Instance expiration time.
+// (Int) Instance expiration time.
 func (o GetInstancesInstanceOutput) ExpiredTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.ExpiredTime }).(pulumi.IntOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The alias of the instance.
+// (String) The alias of the instance.
 func (o GetInstancesInstanceOutput) InstanceAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceAlias }).(pulumi.StringOutput)
 }
 
-// The specification of the instance.
+// (String) The specification of the instance.
 func (o GetInstancesInstanceOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceClass }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+// (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
 func (o GetInstancesInstanceOutput) InstanceStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceStorage }).(pulumi.StringOutput)
 }
 
-// The memory size of instance.
+// (String) The memory size of instance.
 func (o GetInstancesInstanceOutput) MemorySize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MemorySize }).(pulumi.StringOutput)
 }
 
-// Instance network type.
+// (String) Instance network type.
 func (o GetInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+// (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The vpc connection address of instance.
+// (String) The vpc connection address of instance.
 func (o GetInstancesInstanceOutput) VpcConnectionAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcConnectionAddress }).(pulumi.StringOutput)
 }
 
-// The ID of the virtual private cloud (VPC) that is connected to the instance.
+// (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
 func (o GetInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID of the instance.
+// (String) The zone ID of the instance.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -264,11 +264,11 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetZonesZone struct {
-	// The ID of zone.
+	// (String) The ID of zone.
 	Id string `pulumi:"id"`
-	// The local name.
+	// (String) The local name.
 	LocalName string `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -284,11 +284,11 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// The ID of zone.
+	// (String) The ID of zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The local name.
+	// (String) The local name.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -343,17 +343,17 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of zone.
+// (String) The ID of zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The local name.
+// (String) The local name.
 func (o GetZonesZoneOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }

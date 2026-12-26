@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRouterVpnAttachmentsResult {
     /**
-     * @return A list of Transit Router Vpn Attachment Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Vpn Attachment Entries.
      * 
      */
     private List<GetTransitRouterVpnAttachmentsAttachment> attachments;
     /**
-     * @return (Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
+     * @return (String, Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
      * 
      */
     private @Nullable String cenId;
@@ -33,42 +33,42 @@ public final class GetTransitRouterVpnAttachmentsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Transit Router Vpn Attachments.
+     * @return (List) A list of name of Transit Router Vpn Attachments.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the VPN connection.
+     * @return (String) The status of the VPN connection.
      * 
      */
     private @Nullable String status;
     /**
-     * @return (Available since v1.245.0) The tag of the resource.
+     * @return (Map, Available since v1.245.0) The tag of the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return (Available since v1.245.0) The ID of the VPN attachment.
+     * @return (String, Available since v1.245.0) The ID of the VPN attachment.
      * 
      */
     private @Nullable String transitRouterAttachmentId;
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     private @Nullable String transitRouterId;
 
     private GetTransitRouterVpnAttachmentsResult() {}
     /**
-     * @return A list of Transit Router Vpn Attachment Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Vpn Attachment Entries.
      * 
      */
     public List<GetTransitRouterVpnAttachmentsAttachment> attachments() {
         return this.attachments;
     }
     /**
-     * @return (Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
+     * @return (String, Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
      * 
      */
     public Optional<String> cenId() {
@@ -88,7 +88,7 @@ public final class GetTransitRouterVpnAttachmentsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Transit Router Vpn Attachments.
+     * @return (List) A list of name of Transit Router Vpn Attachments.
      * 
      */
     public List<String> names() {
@@ -98,28 +98,28 @@ public final class GetTransitRouterVpnAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the VPN connection.
+     * @return (String) The status of the VPN connection.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return (Available since v1.245.0) The tag of the resource.
+     * @return (Map, Available since v1.245.0) The tag of the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return (Available since v1.245.0) The ID of the VPN attachment.
+     * @return (String, Available since v1.245.0) The ID of the VPN attachment.
      * 
      */
     public Optional<String> transitRouterAttachmentId() {
         return Optional.ofNullable(this.transitRouterAttachmentId);
     }
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     public Optional<String> transitRouterId() {

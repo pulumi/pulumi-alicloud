@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetAlidnsRecordsResult {
     private @Nullable String direction;
     /**
-     * @return Name of the domain record belongs to.
+     * @return (String) Name of the domain record belongs to.
      * 
      */
     private String domainName;
@@ -28,21 +28,21 @@ public final class GetAlidnsRecordsResult {
      */
     private String id;
     /**
-     * @return A list of record IDs.
+     * @return (List) A list of record IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String keyWord;
     private @Nullable String lang;
     /**
-     * @return ISP line of the record.
+     * @return (String) ISP line of the record.
      * 
      */
     private @Nullable String line;
     private @Nullable String orderBy;
     private @Nullable String outputFile;
     /**
-     * @return A list of records. Each element contains the following attributes:
+     * @return A list of records.
      * 
      */
     private List<GetAlidnsRecordsRecord> records;
@@ -50,12 +50,12 @@ public final class GetAlidnsRecordsResult {
     private @Nullable String rrRegex;
     private @Nullable String searchMode;
     /**
-     * @return Status of the record.
+     * @return (String) Status of the record.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Type of the record.
+     * @return (String) Type of the record.
      * 
      */
     private @Nullable String type;
@@ -68,7 +68,7 @@ public final class GetAlidnsRecordsResult {
         return Optional.ofNullable(this.direction);
     }
     /**
-     * @return Name of the domain record belongs to.
+     * @return (String) Name of the domain record belongs to.
      * 
      */
     public String domainName() {
@@ -85,7 +85,7 @@ public final class GetAlidnsRecordsResult {
         return this.id;
     }
     /**
-     * @return A list of record IDs.
+     * @return (List) A list of record IDs.
      * 
      */
     public List<String> ids() {
@@ -98,7 +98,7 @@ public final class GetAlidnsRecordsResult {
         return Optional.ofNullable(this.lang);
     }
     /**
-     * @return ISP line of the record.
+     * @return (String) ISP line of the record.
      * 
      */
     public Optional<String> line() {
@@ -111,7 +111,7 @@ public final class GetAlidnsRecordsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of records. Each element contains the following attributes:
+     * @return A list of records.
      * 
      */
     public List<GetAlidnsRecordsRecord> records() {
@@ -127,14 +127,14 @@ public final class GetAlidnsRecordsResult {
         return Optional.ofNullable(this.searchMode);
     }
     /**
-     * @return Status of the record.
+     * @return (String) Status of the record.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Type of the record.
+     * @return (String) Type of the record.
      * 
      */
     public Optional<String> type() {

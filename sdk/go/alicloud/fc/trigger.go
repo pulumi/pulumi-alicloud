@@ -16,7 +16,7 @@ import (
 //
 //	For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createtrigger).
 //
-// > **NOTE:** The resource requires a provider field 'account_id'. See account_id.
+// > **NOTE:** The resource requires a provider field `accountId`. See account_id.
 //
 // > **NOTE:** Available since v1.93.0.
 //
@@ -852,15 +852,15 @@ import (
 type Trigger struct {
 	pulumi.CustomResourceState
 
-	// The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+	// The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 	Config pulumi.StringPtrOutput `pulumi:"config"`
-	// The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+	// The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
 	ConfigMns pulumi.StringPtrOutput `pulumi:"configMns"`
 	// The Function Compute function name.
 	Function pulumi.StringOutput `pulumi:"function"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModified pulumi.StringOutput `pulumi:"lastModified"`
-	// The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+	// The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Setting a prefix to get a only trigger name. It is conflict with "name".
 	NamePrefix pulumi.StringPtrOutput `pulumi:"namePrefix"`
@@ -870,13 +870,15 @@ type Trigger struct {
 	Service pulumi.StringOutput `pulumi:"service"`
 	// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	SourceArn pulumi.StringPtrOutput `pulumi:"sourceArn"`
-	// The Function Compute trigger ID.
+	// (String) The Function Compute trigger ID.
 	TriggerId pulumi.StringOutput `pulumi:"triggerId"`
-	// The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+	// The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
 	//
 	// > **NOTE:** Config does not support modification when type is mns_topic.
-	// **NOTE:** type = cdn_events, available in 1.47.0+.
-	// **NOTE:** type = eventbridge, available in 1.173.0+.
+	//
+	// > **NOTE:** type = cdn_events, available in 1.47.0+.
+	//
+	// > **NOTE:** type = eventbridge, available in 1.173.0+.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -919,15 +921,15 @@ func GetTrigger(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Trigger resources.
 type triggerState struct {
-	// The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+	// The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 	Config *string `pulumi:"config"`
-	// The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+	// The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
 	ConfigMns *string `pulumi:"configMns"`
 	// The Function Compute function name.
 	Function *string `pulumi:"function"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModified *string `pulumi:"lastModified"`
-	// The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+	// The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
 	Name *string `pulumi:"name"`
 	// Setting a prefix to get a only trigger name. It is conflict with "name".
 	NamePrefix *string `pulumi:"namePrefix"`
@@ -937,26 +939,28 @@ type triggerState struct {
 	Service *string `pulumi:"service"`
 	// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	SourceArn *string `pulumi:"sourceArn"`
-	// The Function Compute trigger ID.
+	// (String) The Function Compute trigger ID.
 	TriggerId *string `pulumi:"triggerId"`
-	// The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+	// The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
 	//
 	// > **NOTE:** Config does not support modification when type is mns_topic.
-	// **NOTE:** type = cdn_events, available in 1.47.0+.
-	// **NOTE:** type = eventbridge, available in 1.173.0+.
+	//
+	// > **NOTE:** type = cdn_events, available in 1.47.0+.
+	//
+	// > **NOTE:** type = eventbridge, available in 1.173.0+.
 	Type *string `pulumi:"type"`
 }
 
 type TriggerState struct {
-	// The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+	// The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 	Config pulumi.StringPtrInput
-	// The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+	// The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
 	ConfigMns pulumi.StringPtrInput
 	// The Function Compute function name.
 	Function pulumi.StringPtrInput
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModified pulumi.StringPtrInput
-	// The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+	// The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
 	Name pulumi.StringPtrInput
 	// Setting a prefix to get a only trigger name. It is conflict with "name".
 	NamePrefix pulumi.StringPtrInput
@@ -966,13 +970,15 @@ type TriggerState struct {
 	Service pulumi.StringPtrInput
 	// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	SourceArn pulumi.StringPtrInput
-	// The Function Compute trigger ID.
+	// (String) The Function Compute trigger ID.
 	TriggerId pulumi.StringPtrInput
-	// The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+	// The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
 	//
 	// > **NOTE:** Config does not support modification when type is mns_topic.
-	// **NOTE:** type = cdn_events, available in 1.47.0+.
-	// **NOTE:** type = eventbridge, available in 1.173.0+.
+	//
+	// > **NOTE:** type = cdn_events, available in 1.47.0+.
+	//
+	// > **NOTE:** type = eventbridge, available in 1.173.0+.
 	Type pulumi.StringPtrInput
 }
 
@@ -987,13 +993,13 @@ func TriggerExists(ctx *pulumi.Context,
 }
 
 type triggerArgs struct {
-	// The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+	// The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 	Config *string `pulumi:"config"`
-	// The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+	// The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
 	ConfigMns *string `pulumi:"configMns"`
 	// The Function Compute function name.
 	Function string `pulumi:"function"`
-	// The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+	// The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
 	Name *string `pulumi:"name"`
 	// Setting a prefix to get a only trigger name. It is conflict with "name".
 	NamePrefix *string `pulumi:"namePrefix"`
@@ -1003,23 +1009,25 @@ type triggerArgs struct {
 	Service string `pulumi:"service"`
 	// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	SourceArn *string `pulumi:"sourceArn"`
-	// The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+	// The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
 	//
 	// > **NOTE:** Config does not support modification when type is mns_topic.
-	// **NOTE:** type = cdn_events, available in 1.47.0+.
-	// **NOTE:** type = eventbridge, available in 1.173.0+.
+	//
+	// > **NOTE:** type = cdn_events, available in 1.47.0+.
+	//
+	// > **NOTE:** type = eventbridge, available in 1.173.0+.
 	Type string `pulumi:"type"`
 }
 
 // The set of arguments for constructing a Trigger resource.
 type TriggerArgs struct {
-	// The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+	// The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 	Config pulumi.StringPtrInput
-	// The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+	// The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
 	ConfigMns pulumi.StringPtrInput
 	// The Function Compute function name.
 	Function pulumi.StringInput
-	// The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+	// The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
 	Name pulumi.StringPtrInput
 	// Setting a prefix to get a only trigger name. It is conflict with "name".
 	NamePrefix pulumi.StringPtrInput
@@ -1029,11 +1037,13 @@ type TriggerArgs struct {
 	Service pulumi.StringInput
 	// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	SourceArn pulumi.StringPtrInput
-	// The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+	// The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
 	//
 	// > **NOTE:** Config does not support modification when type is mns_topic.
-	// **NOTE:** type = cdn_events, available in 1.47.0+.
-	// **NOTE:** type = eventbridge, available in 1.173.0+.
+	//
+	// > **NOTE:** type = cdn_events, available in 1.47.0+.
+	//
+	// > **NOTE:** type = eventbridge, available in 1.173.0+.
 	Type pulumi.StringInput
 }
 
@@ -1124,12 +1134,12 @@ func (o TriggerOutput) ToTriggerOutputWithContext(ctx context.Context) TriggerOu
 	return o
 }
 
-// The config of Function Compute trigger.It is valid when `type` is not "mnsTopic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+// The config of Function Compute trigger.It is valid when `type` is not "`mnsTopic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 func (o TriggerOutput) Config() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringPtrOutput { return v.Config }).(pulumi.StringPtrOutput)
 }
 
-// The config of Function Compute trigger when the type is "mnsTopic".It is conflict with `config`.
+// The config of Function Compute trigger when the type is "`mnsTopic`".It is conflict with `config`.
 func (o TriggerOutput) ConfigMns() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringPtrOutput { return v.ConfigMns }).(pulumi.StringPtrOutput)
 }
@@ -1139,12 +1149,12 @@ func (o TriggerOutput) Function() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringOutput { return v.Function }).(pulumi.StringOutput)
 }
 
-// The date this resource was last modified.
+// (String) The date this resource was last modified.
 func (o TriggerOutput) LastModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringOutput { return v.LastModified }).(pulumi.StringOutput)
 }
 
-// The Function Compute trigger name. It is the only in one service and is conflict with "namePrefix".
+// The Function Compute trigger name. It is the only in one service and is conflict with "`namePrefix`".
 func (o TriggerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -1169,16 +1179,18 @@ func (o TriggerOutput) SourceArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringPtrOutput { return v.SourceArn }).(pulumi.StringPtrOutput)
 }
 
-// The Function Compute trigger ID.
+// (String) The Function Compute trigger ID.
 func (o TriggerOutput) TriggerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringOutput { return v.TriggerId }).(pulumi.StringOutput)
 }
 
-// The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mnsTopic", "cdnEvents", "eventbridge"].
+// The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
 //
 // > **NOTE:** Config does not support modification when type is mns_topic.
-// **NOTE:** type = cdn_events, available in 1.47.0+.
-// **NOTE:** type = eventbridge, available in 1.173.0+.
+//
+// > **NOTE:** type = cdn_events, available in 1.47.0+.
+//
+// > **NOTE:** type = eventbridge, available in 1.173.0+.
 func (o TriggerOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Trigger) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

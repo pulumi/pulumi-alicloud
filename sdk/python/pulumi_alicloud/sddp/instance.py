@@ -44,11 +44,15 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] ud_cbool: Whether to use OSS. Valid values: `yes`,`no`.
         :param pulumi.Input[_builtins.str] udc: OSS Size.
         :param pulumi.Input[_builtins.str] dataphin: The dataphin. Valid values: `yes`,`no`.
-        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: 1 to 20.
+        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: `1` to `20`.
         :param pulumi.Input[_builtins.str] logistics: The logistics.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modify_type` is required when you execute a update operation.
+        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute a update operation.
         :param pulumi.Input[_builtins.str] oss_size: The OSS storage capacity.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `12`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
         """
         pulumi.set(__self__, "payment_type", payment_type)
@@ -173,7 +177,7 @@ class InstanceArgs:
     @pulumi.getter(name="dataphinCount")
     def dataphin_count(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The dataphin count. Valid values: 1 to 20.
+        The dataphin count. Valid values: `1` to `20`.
         """
         return pulumi.get(self, "dataphin_count")
 
@@ -197,7 +201,9 @@ class InstanceArgs:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modify_type` is required when you execute a update operation.
+        The modify type. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute a update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -221,7 +227,9 @@ class InstanceArgs:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period. **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
+        Automatic renewal period. Valid values: `1` to `12`.
+
+        > **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
         """
         return pulumi.get(self, "renew_period")
 
@@ -269,25 +277,29 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.bool] authed: Whether the required RAM authorization is configured.
+        :param pulumi.Input[_builtins.bool] authed: (Bool) Whether the required RAM authorization is configured.
         :param pulumi.Input[_builtins.str] dataphin: The dataphin. Valid values: `yes`,`no`.
-        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: 1 to 20.
-        :param pulumi.Input[_builtins.str] instance_num: The number of instances.
+        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: `1` to `20`.
+        :param pulumi.Input[_builtins.str] instance_num: (String) The number of instances.
         :param pulumi.Input[_builtins.str] logistics: The logistics.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modify_type` is required when you execute a update operation.
-        :param pulumi.Input[_builtins.bool] odps_set: Whether the authorized MaxCompute (ODPS) assets.
-        :param pulumi.Input[_builtins.bool] oss_bucket_set: Whether the authorized oss assets.
+        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute a update operation.
+        :param pulumi.Input[_builtins.bool] odps_set: (Bool) Whether the authorized MaxCompute (ODPS) assets.
+        :param pulumi.Input[_builtins.bool] oss_bucket_set: (Bool) Whether the authorized oss assets.
         :param pulumi.Input[_builtins.str] oss_size: The OSS storage capacity.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.int] period: The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
-        :param pulumi.Input[_builtins.bool] rds_set: Whether the authorized rds assets.
-        :param pulumi.Input[_builtins.str] remain_days: The remaining days of the protection period of the assets in the current login account.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
+        :param pulumi.Input[_builtins.bool] rds_set: (Bool) Whether the authorized rds assets.
+        :param pulumi.Input[_builtins.str] remain_days: (String) The remaining days of the protection period of the assets in the current login account.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `12`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
         :param pulumi.Input[_builtins.str] sd_cbool: Whether to use the database. Valid values:`yes`,`no`.
         :param pulumi.Input[_builtins.str] sdc: The number of instances.
         :param pulumi.Input[_builtins.str] sddp_version: The sddp version. Valid values: `version_audit`,`version_company`,`version_dlp`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] ud_cbool: Whether to use OSS. Valid values: `yes`,`no`.
         :param pulumi.Input[_builtins.str] udc: OSS Size.
         """
@@ -338,7 +350,7 @@ class _InstanceState:
     @pulumi.getter
     def authed(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the required RAM authorization is configured.
+        (Bool) Whether the required RAM authorization is configured.
         """
         return pulumi.get(self, "authed")
 
@@ -362,7 +374,7 @@ class _InstanceState:
     @pulumi.getter(name="dataphinCount")
     def dataphin_count(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The dataphin count. Valid values: 1 to 20.
+        The dataphin count. Valid values: `1` to `20`.
         """
         return pulumi.get(self, "dataphin_count")
 
@@ -374,7 +386,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceNum")
     def instance_num(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The number of instances.
+        (String) The number of instances.
         """
         return pulumi.get(self, "instance_num")
 
@@ -398,7 +410,9 @@ class _InstanceState:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modify_type` is required when you execute a update operation.
+        The modify type. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute a update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -410,7 +424,7 @@ class _InstanceState:
     @pulumi.getter(name="odpsSet")
     def odps_set(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the authorized MaxCompute (ODPS) assets.
+        (Bool) Whether the authorized MaxCompute (ODPS) assets.
         """
         return pulumi.get(self, "odps_set")
 
@@ -422,7 +436,7 @@ class _InstanceState:
     @pulumi.getter(name="ossBucketSet")
     def oss_bucket_set(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the authorized oss assets.
+        (Bool) Whether the authorized oss assets.
         """
         return pulumi.get(self, "oss_bucket_set")
 
@@ -470,7 +484,7 @@ class _InstanceState:
     @pulumi.getter(name="rdsSet")
     def rds_set(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the authorized rds assets.
+        (Bool) Whether the authorized rds assets.
         """
         return pulumi.get(self, "rds_set")
 
@@ -482,7 +496,7 @@ class _InstanceState:
     @pulumi.getter(name="remainDays")
     def remain_days(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The remaining days of the protection period of the assets in the current login account.
+        (String) The remaining days of the protection period of the assets in the current login account.
         """
         return pulumi.get(self, "remain_days")
 
@@ -494,7 +508,9 @@ class _InstanceState:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period. **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
+        Automatic renewal period. Valid values: `1` to `12`.
+
+        > **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
         """
         return pulumi.get(self, "renew_period")
 
@@ -554,7 +570,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -611,9 +627,9 @@ class Instance(pulumi.CustomResource):
         """
         Provides a Data Security Center Instance resource.
 
-        For information about Data Security Center Instance and how to use it, see [What is Instance](https://help.aliyun.com/product/88674.html).
+        For information about Data Security Center Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/product/88674.html).
 
-        > **NOTE:** Available in v1.136.0+.
+        > **NOTE:** Available since v1.136.0.
 
         > **NOTE:** The Data Security Center Instance is not support in the international site.
 
@@ -650,13 +666,17 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dataphin: The dataphin. Valid values: `yes`,`no`.
-        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: 1 to 20.
+        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: `1` to `20`.
         :param pulumi.Input[_builtins.str] logistics: The logistics.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modify_type` is required when you execute a update operation.
+        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute a update operation.
         :param pulumi.Input[_builtins.str] oss_size: The OSS storage capacity.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.int] period: The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `12`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
         :param pulumi.Input[_builtins.str] sd_cbool: Whether to use the database. Valid values:`yes`,`no`.
         :param pulumi.Input[_builtins.str] sdc: The number of instances.
@@ -673,9 +693,9 @@ class Instance(pulumi.CustomResource):
         """
         Provides a Data Security Center Instance resource.
 
-        For information about Data Security Center Instance and how to use it, see [What is Instance](https://help.aliyun.com/product/88674.html).
+        For information about Data Security Center Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/product/88674.html).
 
-        > **NOTE:** Available in v1.136.0+.
+        > **NOTE:** Available since v1.136.0.
 
         > **NOTE:** The Data Security Center Instance is not support in the international site.
 
@@ -820,25 +840,29 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] authed: Whether the required RAM authorization is configured.
+        :param pulumi.Input[_builtins.bool] authed: (Bool) Whether the required RAM authorization is configured.
         :param pulumi.Input[_builtins.str] dataphin: The dataphin. Valid values: `yes`,`no`.
-        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: 1 to 20.
-        :param pulumi.Input[_builtins.str] instance_num: The number of instances.
+        :param pulumi.Input[_builtins.str] dataphin_count: The dataphin count. Valid values: `1` to `20`.
+        :param pulumi.Input[_builtins.str] instance_num: (String) The number of instances.
         :param pulumi.Input[_builtins.str] logistics: The logistics.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modify_type` is required when you execute a update operation.
-        :param pulumi.Input[_builtins.bool] odps_set: Whether the authorized MaxCompute (ODPS) assets.
-        :param pulumi.Input[_builtins.bool] oss_bucket_set: Whether the authorized oss assets.
+        :param pulumi.Input[_builtins.str] modify_type: The modify type. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute a update operation.
+        :param pulumi.Input[_builtins.bool] odps_set: (Bool) Whether the authorized MaxCompute (ODPS) assets.
+        :param pulumi.Input[_builtins.bool] oss_bucket_set: (Bool) Whether the authorized oss assets.
         :param pulumi.Input[_builtins.str] oss_size: The OSS storage capacity.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.int] period: The Prepaid period. Valid values: `1`, `2`, `3`, `6`,`12`,`24`.
-        :param pulumi.Input[_builtins.bool] rds_set: Whether the authorized rds assets.
-        :param pulumi.Input[_builtins.str] remain_days: The remaining days of the protection period of the assets in the current login account.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
+        :param pulumi.Input[_builtins.bool] rds_set: (Bool) Whether the authorized rds assets.
+        :param pulumi.Input[_builtins.str] remain_days: (String) The remaining days of the protection period of the assets in the current login account.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Valid values: `1` to `12`.
+               
+               > **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
         :param pulumi.Input[_builtins.str] sd_cbool: Whether to use the database. Valid values:`yes`,`no`.
         :param pulumi.Input[_builtins.str] sdc: The number of instances.
         :param pulumi.Input[_builtins.str] sddp_version: The sddp version. Valid values: `version_audit`,`version_company`,`version_dlp`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] ud_cbool: Whether to use OSS. Valid values: `yes`,`no`.
         :param pulumi.Input[_builtins.str] udc: OSS Size.
         """
@@ -921,7 +945,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def authed(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the required RAM authorization is configured.
+        (Bool) Whether the required RAM authorization is configured.
         """
         return pulumi.get(self, "authed")
 
@@ -937,7 +961,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="dataphinCount")
     def dataphin_count(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The dataphin count. Valid values: 1 to 20.
+        The dataphin count. Valid values: `1` to `20`.
         """
         return pulumi.get(self, "dataphin_count")
 
@@ -945,7 +969,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceNum")
     def instance_num(self) -> pulumi.Output[_builtins.str]:
         """
-        The number of instances.
+        (String) The number of instances.
         """
         return pulumi.get(self, "instance_num")
 
@@ -961,7 +985,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The modify type. Valid values: `Upgrade`, `Downgrade`.  **NOTE:** The `modify_type` is required when you execute a update operation.
+        The modify type. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute a update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -969,7 +995,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="odpsSet")
     def odps_set(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the authorized MaxCompute (ODPS) assets.
+        (Bool) Whether the authorized MaxCompute (ODPS) assets.
         """
         return pulumi.get(self, "odps_set")
 
@@ -977,7 +1003,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="ossBucketSet")
     def oss_bucket_set(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the authorized oss assets.
+        (Bool) Whether the authorized oss assets.
         """
         return pulumi.get(self, "oss_bucket_set")
 
@@ -1009,7 +1035,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="rdsSet")
     def rds_set(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the authorized rds assets.
+        (Bool) Whether the authorized rds assets.
         """
         return pulumi.get(self, "rds_set")
 
@@ -1017,7 +1043,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="remainDays")
     def remain_days(self) -> pulumi.Output[_builtins.str]:
         """
-        The remaining days of the protection period of the assets in the current login account.
+        (String) The remaining days of the protection period of the assets in the current login account.
         """
         return pulumi.get(self, "remain_days")
 
@@ -1025,7 +1051,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Automatic renewal period. **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
+        Automatic renewal period. Valid values: `1` to `12`.
+
+        > **NOTE:** The `renew_period` is required under the condition that renewal_status is `AutoRenewal`,
         """
         return pulumi.get(self, "renew_period")
 
@@ -1065,7 +1093,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 /**
  * Provides a MHUB App resource.
  * 
- * For information about MHUB App and how to use it, see [What is App](https://help.aliyun.com/product/65109.html).
+ * For information about MHUB App and how to use it, see [What is App](https://www.alibabacloud.com/help).
  * 
  * &gt; **NOTE:** Available since v1.138.0+.
  * 
@@ -97,14 +97,18 @@ public class App extends com.pulumi.resources.CustomResource {
         return this.appName;
     }
     /**
-     * The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * The app id of iOS. It conflicts with `packageName`.
+     * 
+     * &gt; **NOTE:** Either `bundleId` or `packageName` must be set.
      * 
      */
     @Export(name="bundleId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> bundleId;
 
     /**
-     * @return The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * @return The app id of iOS. It conflicts with `packageName`.
+     * 
+     * &gt; **NOTE:** Either `bundleId` or `packageName` must be set.
      * 
      */
     public Output<Optional<String>> bundleId() {
@@ -139,14 +143,18 @@ public class App extends com.pulumi.resources.CustomResource {
         return this.industryId;
     }
     /**
-     * Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * Android App package name. It conflicts with `bundleId`.
+     * 
+     * &gt; **NOTE:** Either `bundleId` or `packageName` must be set.
      * 
      */
     @Export(name="packageName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> packageName;
 
     /**
-     * @return Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * @return Android App package name. It conflicts with `bundleId`.
+     * 
+     * &gt; **NOTE:** Either `bundleId` or `packageName` must be set.
      * 
      */
     public Output<Optional<String>> packageName() {

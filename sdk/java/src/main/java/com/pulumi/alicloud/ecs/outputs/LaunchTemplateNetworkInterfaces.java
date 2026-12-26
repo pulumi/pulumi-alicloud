@@ -12,6 +12,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class LaunchTemplateNetworkInterfaces {
+    /**
+     * @return Whether to release the ENI when the instance is released.
+     * 
+     */
     private @Nullable Boolean deleteOnRelease;
     /**
      * @return The ENI description.
@@ -19,12 +23,22 @@ public final class LaunchTemplateNetworkInterfaces {
      */
     private @Nullable String description;
     /**
+     * @return The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+     * 
+     */
+    private @Nullable String instanceType;
+    /**
      * @return ENI name.
      * 
      */
     private @Nullable String name;
     /**
-     * @return The primary private IP address of the ENI.
+     * @return The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+     * 
+     */
+    private @Nullable String networkInterfaceTrafficMode;
+    /**
+     * @return The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
      * 
      */
     private @Nullable String primaryIp;
@@ -40,6 +54,10 @@ public final class LaunchTemplateNetworkInterfaces {
     private @Nullable String vswitchId;
 
     private LaunchTemplateNetworkInterfaces() {}
+    /**
+     * @return Whether to release the ENI when the instance is released.
+     * 
+     */
     public Optional<Boolean> deleteOnRelease() {
         return Optional.ofNullable(this.deleteOnRelease);
     }
@@ -51,6 +69,13 @@ public final class LaunchTemplateNetworkInterfaces {
         return Optional.ofNullable(this.description);
     }
     /**
+     * @return The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+     * 
+     */
+    public Optional<String> instanceType() {
+        return Optional.ofNullable(this.instanceType);
+    }
+    /**
      * @return ENI name.
      * 
      */
@@ -58,7 +83,14 @@ public final class LaunchTemplateNetworkInterfaces {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The primary private IP address of the ENI.
+     * @return The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+     * 
+     */
+    public Optional<String> networkInterfaceTrafficMode() {
+        return Optional.ofNullable(this.networkInterfaceTrafficMode);
+    }
+    /**
+     * @return The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
      * 
      */
     public Optional<String> primaryIp() {
@@ -90,7 +122,9 @@ public final class LaunchTemplateNetworkInterfaces {
     public static final class Builder {
         private @Nullable Boolean deleteOnRelease;
         private @Nullable String description;
+        private @Nullable String instanceType;
         private @Nullable String name;
+        private @Nullable String networkInterfaceTrafficMode;
         private @Nullable String primaryIp;
         private @Nullable String securityGroupId;
         private @Nullable String vswitchId;
@@ -99,7 +133,9 @@ public final class LaunchTemplateNetworkInterfaces {
     	      Objects.requireNonNull(defaults);
     	      this.deleteOnRelease = defaults.deleteOnRelease;
     	      this.description = defaults.description;
+    	      this.instanceType = defaults.instanceType;
     	      this.name = defaults.name;
+    	      this.networkInterfaceTrafficMode = defaults.networkInterfaceTrafficMode;
     	      this.primaryIp = defaults.primaryIp;
     	      this.securityGroupId = defaults.securityGroupId;
     	      this.vswitchId = defaults.vswitchId;
@@ -118,9 +154,21 @@ public final class LaunchTemplateNetworkInterfaces {
             return this;
         }
         @CustomType.Setter
+        public Builder instanceType(@Nullable String instanceType) {
+
+            this.instanceType = instanceType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder name(@Nullable String name) {
 
             this.name = name;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder networkInterfaceTrafficMode(@Nullable String networkInterfaceTrafficMode) {
+
+            this.networkInterfaceTrafficMode = networkInterfaceTrafficMode;
             return this;
         }
         @CustomType.Setter
@@ -145,7 +193,9 @@ public final class LaunchTemplateNetworkInterfaces {
             final var _resultValue = new LaunchTemplateNetworkInterfaces();
             _resultValue.deleteOnRelease = deleteOnRelease;
             _resultValue.description = description;
+            _resultValue.instanceType = instanceType;
             _resultValue.name = name;
+            _resultValue.networkInterfaceTrafficMode = networkInterfaceTrafficMode;
             _resultValue.primaryIp = primaryIp;
             _resultValue.securityGroupId = securityGroupId;
             _resultValue.vswitchId = vswitchId;

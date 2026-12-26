@@ -12,146 +12,146 @@ import java.util.Objects;
 @CustomType
 public final class GetPatchBaselinesBaseline {
     /**
-     * @return Accept the rules.
+     * @return (String) Accept the rules.
      * 
      */
     private String approvalRules;
     /**
-     * @return The create time of patch baselines.
+     * @return (String) The create time of patch baselines.
      * 
      */
     private String createTime;
     /**
-     * @return The user who created the patch baselines.
+     * @return (String) The user who created the patch baselines.
      * 
      */
     private String createdBy;
     /**
-     * @return Patches baseline description information.
+     * @return (String) Patches baseline description information.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
+     * @return (String) The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
      * 
      */
     private String id;
     /**
-     * @return Whether it is the default patch baseline.
+     * @return (Bool) Whether it is the default patch baseline.
      * 
      */
     private Boolean isDefault;
     /**
-     * @return Operating system type.
+     * @return Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
      * 
      */
     private String operationSystem;
     /**
-     * @return Patch baseline ID.
+     * @return (String) Patch baseline ID.
      * 
      */
     private String patchBaselineId;
     /**
-     * @return The name of the patch baseline.
+     * @return (String) The name of the patch baseline.
      * 
      */
     private String patchBaselineName;
     /**
-     * @return Patch baseline sharing type.
+     * @return Patch baseline sharing type. Valid values: `Private`, `Public`.
      * 
      */
     private String shareType;
     /**
-     * @return The user who updated the patch baselines.
+     * @return (String) The user who updated the patch baselines.
      * 
      */
     private String updatedBy;
     /**
-     * @return The update time of patch baselines.
+     * @return (String) The update time of patch baselines.
      * 
      */
     private String updatedDate;
 
     private GetPatchBaselinesBaseline() {}
     /**
-     * @return Accept the rules.
+     * @return (String) Accept the rules.
      * 
      */
     public String approvalRules() {
         return this.approvalRules;
     }
     /**
-     * @return The create time of patch baselines.
+     * @return (String) The create time of patch baselines.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The user who created the patch baselines.
+     * @return (String) The user who created the patch baselines.
      * 
      */
     public String createdBy() {
         return this.createdBy;
     }
     /**
-     * @return Patches baseline description information.
+     * @return (String) Patches baseline description information.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
+     * @return (String) The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether it is the default patch baseline.
+     * @return (Bool) Whether it is the default patch baseline.
      * 
      */
     public Boolean isDefault() {
         return this.isDefault;
     }
     /**
-     * @return Operating system type.
+     * @return Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
      * 
      */
     public String operationSystem() {
         return this.operationSystem;
     }
     /**
-     * @return Patch baseline ID.
+     * @return (String) Patch baseline ID.
      * 
      */
     public String patchBaselineId() {
         return this.patchBaselineId;
     }
     /**
-     * @return The name of the patch baseline.
+     * @return (String) The name of the patch baseline.
      * 
      */
     public String patchBaselineName() {
         return this.patchBaselineName;
     }
     /**
-     * @return Patch baseline sharing type.
+     * @return Patch baseline sharing type. Valid values: `Private`, `Public`.
      * 
      */
     public String shareType() {
         return this.shareType;
     }
     /**
-     * @return The user who updated the patch baselines.
+     * @return (String) The user who updated the patch baselines.
      * 
      */
     public String updatedBy() {
         return this.updatedBy;
     }
     /**
-     * @return The update time of patch baselines.
+     * @return (String) The update time of patch baselines.
      * 
      */
     public String updatedDate() {

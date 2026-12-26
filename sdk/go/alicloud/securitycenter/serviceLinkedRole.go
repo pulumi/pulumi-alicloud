@@ -55,7 +55,7 @@ import (
 type ServiceLinkedRole struct {
 	pulumi.CustomResourceState
 
-	// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+	// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 	Status pulumi.BoolOutput `pulumi:"status"`
 }
 
@@ -89,12 +89,12 @@ func GetServiceLinkedRole(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceLinkedRole resources.
 type serviceLinkedRoleState struct {
-	// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+	// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 	Status *bool `pulumi:"status"`
 }
 
 type ServiceLinkedRoleState struct {
-	// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+	// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 	Status pulumi.BoolPtrInput
 }
 
@@ -202,7 +202,7 @@ func (o ServiceLinkedRoleOutput) ToServiceLinkedRoleOutputWithContext(ctx contex
 	return o
 }
 
-// The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+// (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
 func (o ServiceLinkedRoleOutput) Status() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.BoolOutput { return v.Status }).(pulumi.BoolOutput)
 }

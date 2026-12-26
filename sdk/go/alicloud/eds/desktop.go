@@ -127,19 +127,25 @@ type Desktop struct {
 	BundleId pulumi.StringOutput `pulumi:"bundleId"`
 	// The desktop name of the Desktop.
 	DesktopName pulumi.StringPtrOutput `pulumi:"desktopName"`
+	// The list of scheduled timer tasks for the Desktop. Up to 20 timers can be configured. See `desktopTimers` below.
+	DesktopTimers DesktopDesktopTimerArrayOutput `pulumi:"desktopTimers"`
 	// The desktop type of the Desktop.
 	DesktopType pulumi.StringOutput `pulumi:"desktopType"`
 	// The desktop end user id of the Desktop.
 	EndUserIds pulumi.StringArrayOutput `pulumi:"endUserIds"`
-	// The hostname of the Desktop.
-	HostName pulumi.StringPtrOutput `pulumi:"hostName"`
+	// The hostname of the Desktop. It takes effect only for Windows desktops in an AD office site. The value must be 2 to 15 characters and can contain letters, digits and hyphens (-); it cannot start or end with a hyphen, cannot contain consecutive hyphens, and cannot consist of digits only. For multiple desktops, the `name_prefix[begin_number,bits]name_suffix` format can be used to assign sequential hostnames. If it is not specified, the hostname assigned by the system is used.
+	//
+	// > **NOTE:** The host name is set when the desktop is created and is not managed afterwards. Changing `hostName` neither recreates nor modifies the desktop, so the difference between the configuration and the actual host name is not reported.
+	HostName pulumi.StringOutput `pulumi:"hostName"`
 	// The ID of the Simple Office Site.
 	OfficeSiteId pulumi.StringOutput `pulumi:"officeSiteId"`
 	// The payment type of the Desktop. Valid values: `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The period of the Desktop.
+	// The duration of the desktop. Valid values: `1`, `2`, `3`, `6` when `periodUnit` is `Month`, or `1`, `2`, `3`, `4`, `5` when `periodUnit` is `Year`.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The period unit of the Desktop.
+	// The period unit of the desktop. Supported values:
+	// - `Month`: Month (default).
+	// - `Year`: Year.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
 	// The policy group id of the Desktop.
 	PolicyGroupId pulumi.StringOutput `pulumi:"policyGroupId"`
@@ -147,8 +153,12 @@ type Desktop struct {
 	RootDiskSizeGib pulumi.IntPtrOutput `pulumi:"rootDiskSizeGib"`
 	// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The stopped mode of the Desktop.
+	// The stopped mode of the Desktop. Valid values: `StopCharging`, `KeepCharging`.
 	StoppedMode pulumi.StringOutput `pulumi:"stoppedMode"`
+	// The ID of the vSwitch in the office site VPC where the Desktop is created. It is required when the office site is bound to a VPC that you created yourself. Changing this argument recreates the Desktop.
+	//
+	// > **NOTE:** For office sites whose VPC is created by the service, the API accepts this value but does not return it. Terraform keeps the configured value in the state and therefore cannot detect changes made outside Terraform.
+	SubnetId pulumi.StringOutput `pulumi:"subnetId"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The user assign mode of the Desktop. Valid values: `ALL`, `PER_USER`. Default to `ALL`.
@@ -206,19 +216,25 @@ type desktopState struct {
 	BundleId *string `pulumi:"bundleId"`
 	// The desktop name of the Desktop.
 	DesktopName *string `pulumi:"desktopName"`
+	// The list of scheduled timer tasks for the Desktop. Up to 20 timers can be configured. See `desktopTimers` below.
+	DesktopTimers []DesktopDesktopTimer `pulumi:"desktopTimers"`
 	// The desktop type of the Desktop.
 	DesktopType *string `pulumi:"desktopType"`
 	// The desktop end user id of the Desktop.
 	EndUserIds []string `pulumi:"endUserIds"`
-	// The hostname of the Desktop.
+	// The hostname of the Desktop. It takes effect only for Windows desktops in an AD office site. The value must be 2 to 15 characters and can contain letters, digits and hyphens (-); it cannot start or end with a hyphen, cannot contain consecutive hyphens, and cannot consist of digits only. For multiple desktops, the `name_prefix[begin_number,bits]name_suffix` format can be used to assign sequential hostnames. If it is not specified, the hostname assigned by the system is used.
+	//
+	// > **NOTE:** The host name is set when the desktop is created and is not managed afterwards. Changing `hostName` neither recreates nor modifies the desktop, so the difference between the configuration and the actual host name is not reported.
 	HostName *string `pulumi:"hostName"`
 	// The ID of the Simple Office Site.
 	OfficeSiteId *string `pulumi:"officeSiteId"`
 	// The payment type of the Desktop. Valid values: `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The period of the Desktop.
+	// The duration of the desktop. Valid values: `1`, `2`, `3`, `6` when `periodUnit` is `Month`, or `1`, `2`, `3`, `4`, `5` when `periodUnit` is `Year`.
 	Period *int `pulumi:"period"`
-	// The period unit of the Desktop.
+	// The period unit of the desktop. Supported values:
+	// - `Month`: Month (default).
+	// - `Year`: Year.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The policy group id of the Desktop.
 	PolicyGroupId *string `pulumi:"policyGroupId"`
@@ -226,8 +242,12 @@ type desktopState struct {
 	RootDiskSizeGib *int `pulumi:"rootDiskSizeGib"`
 	// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
 	Status *string `pulumi:"status"`
-	// The stopped mode of the Desktop.
+	// The stopped mode of the Desktop. Valid values: `StopCharging`, `KeepCharging`.
 	StoppedMode *string `pulumi:"stoppedMode"`
+	// The ID of the vSwitch in the office site VPC where the Desktop is created. It is required when the office site is bound to a VPC that you created yourself. Changing this argument recreates the Desktop.
+	//
+	// > **NOTE:** For office sites whose VPC is created by the service, the API accepts this value but does not return it. Terraform keeps the configured value in the state and therefore cannot detect changes made outside Terraform.
+	SubnetId *string `pulumi:"subnetId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The user assign mode of the Desktop. Valid values: `ALL`, `PER_USER`. Default to `ALL`.
@@ -247,19 +267,25 @@ type DesktopState struct {
 	BundleId pulumi.StringPtrInput
 	// The desktop name of the Desktop.
 	DesktopName pulumi.StringPtrInput
+	// The list of scheduled timer tasks for the Desktop. Up to 20 timers can be configured. See `desktopTimers` below.
+	DesktopTimers DesktopDesktopTimerArrayInput
 	// The desktop type of the Desktop.
 	DesktopType pulumi.StringPtrInput
 	// The desktop end user id of the Desktop.
 	EndUserIds pulumi.StringArrayInput
-	// The hostname of the Desktop.
+	// The hostname of the Desktop. It takes effect only for Windows desktops in an AD office site. The value must be 2 to 15 characters and can contain letters, digits and hyphens (-); it cannot start or end with a hyphen, cannot contain consecutive hyphens, and cannot consist of digits only. For multiple desktops, the `name_prefix[begin_number,bits]name_suffix` format can be used to assign sequential hostnames. If it is not specified, the hostname assigned by the system is used.
+	//
+	// > **NOTE:** The host name is set when the desktop is created and is not managed afterwards. Changing `hostName` neither recreates nor modifies the desktop, so the difference between the configuration and the actual host name is not reported.
 	HostName pulumi.StringPtrInput
 	// The ID of the Simple Office Site.
 	OfficeSiteId pulumi.StringPtrInput
 	// The payment type of the Desktop. Valid values: `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The period of the Desktop.
+	// The duration of the desktop. Valid values: `1`, `2`, `3`, `6` when `periodUnit` is `Month`, or `1`, `2`, `3`, `4`, `5` when `periodUnit` is `Year`.
 	Period pulumi.IntPtrInput
-	// The period unit of the Desktop.
+	// The period unit of the desktop. Supported values:
+	// - `Month`: Month (default).
+	// - `Year`: Year.
 	PeriodUnit pulumi.StringPtrInput
 	// The policy group id of the Desktop.
 	PolicyGroupId pulumi.StringPtrInput
@@ -267,8 +293,12 @@ type DesktopState struct {
 	RootDiskSizeGib pulumi.IntPtrInput
 	// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
 	Status pulumi.StringPtrInput
-	// The stopped mode of the Desktop.
+	// The stopped mode of the Desktop. Valid values: `StopCharging`, `KeepCharging`.
 	StoppedMode pulumi.StringPtrInput
+	// The ID of the vSwitch in the office site VPC where the Desktop is created. It is required when the office site is bound to a VPC that you created yourself. Changing this argument recreates the Desktop.
+	//
+	// > **NOTE:** For office sites whose VPC is created by the service, the API accepts this value but does not return it. Terraform keeps the configured value in the state and therefore cannot detect changes made outside Terraform.
+	SubnetId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The user assign mode of the Desktop. Valid values: `ALL`, `PER_USER`. Default to `ALL`.
@@ -298,19 +328,25 @@ type desktopArgs struct {
 	BundleId string `pulumi:"bundleId"`
 	// The desktop name of the Desktop.
 	DesktopName *string `pulumi:"desktopName"`
+	// The list of scheduled timer tasks for the Desktop. Up to 20 timers can be configured. See `desktopTimers` below.
+	DesktopTimers []DesktopDesktopTimer `pulumi:"desktopTimers"`
 	// The desktop type of the Desktop.
 	DesktopType *string `pulumi:"desktopType"`
 	// The desktop end user id of the Desktop.
 	EndUserIds []string `pulumi:"endUserIds"`
-	// The hostname of the Desktop.
+	// The hostname of the Desktop. It takes effect only for Windows desktops in an AD office site. The value must be 2 to 15 characters and can contain letters, digits and hyphens (-); it cannot start or end with a hyphen, cannot contain consecutive hyphens, and cannot consist of digits only. For multiple desktops, the `name_prefix[begin_number,bits]name_suffix` format can be used to assign sequential hostnames. If it is not specified, the hostname assigned by the system is used.
+	//
+	// > **NOTE:** The host name is set when the desktop is created and is not managed afterwards. Changing `hostName` neither recreates nor modifies the desktop, so the difference between the configuration and the actual host name is not reported.
 	HostName *string `pulumi:"hostName"`
 	// The ID of the Simple Office Site.
 	OfficeSiteId string `pulumi:"officeSiteId"`
 	// The payment type of the Desktop. Valid values: `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The period of the Desktop.
+	// The duration of the desktop. Valid values: `1`, `2`, `3`, `6` when `periodUnit` is `Month`, or `1`, `2`, `3`, `4`, `5` when `periodUnit` is `Year`.
 	Period *int `pulumi:"period"`
-	// The period unit of the Desktop.
+	// The period unit of the desktop. Supported values:
+	// - `Month`: Month (default).
+	// - `Year`: Year.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The policy group id of the Desktop.
 	PolicyGroupId string `pulumi:"policyGroupId"`
@@ -318,8 +354,12 @@ type desktopArgs struct {
 	RootDiskSizeGib *int `pulumi:"rootDiskSizeGib"`
 	// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
 	Status *string `pulumi:"status"`
-	// The stopped mode of the Desktop.
+	// The stopped mode of the Desktop. Valid values: `StopCharging`, `KeepCharging`.
 	StoppedMode *string `pulumi:"stoppedMode"`
+	// The ID of the vSwitch in the office site VPC where the Desktop is created. It is required when the office site is bound to a VPC that you created yourself. Changing this argument recreates the Desktop.
+	//
+	// > **NOTE:** For office sites whose VPC is created by the service, the API accepts this value but does not return it. Terraform keeps the configured value in the state and therefore cannot detect changes made outside Terraform.
+	SubnetId *string `pulumi:"subnetId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The user assign mode of the Desktop. Valid values: `ALL`, `PER_USER`. Default to `ALL`.
@@ -340,19 +380,25 @@ type DesktopArgs struct {
 	BundleId pulumi.StringInput
 	// The desktop name of the Desktop.
 	DesktopName pulumi.StringPtrInput
+	// The list of scheduled timer tasks for the Desktop. Up to 20 timers can be configured. See `desktopTimers` below.
+	DesktopTimers DesktopDesktopTimerArrayInput
 	// The desktop type of the Desktop.
 	DesktopType pulumi.StringPtrInput
 	// The desktop end user id of the Desktop.
 	EndUserIds pulumi.StringArrayInput
-	// The hostname of the Desktop.
+	// The hostname of the Desktop. It takes effect only for Windows desktops in an AD office site. The value must be 2 to 15 characters and can contain letters, digits and hyphens (-); it cannot start or end with a hyphen, cannot contain consecutive hyphens, and cannot consist of digits only. For multiple desktops, the `name_prefix[begin_number,bits]name_suffix` format can be used to assign sequential hostnames. If it is not specified, the hostname assigned by the system is used.
+	//
+	// > **NOTE:** The host name is set when the desktop is created and is not managed afterwards. Changing `hostName` neither recreates nor modifies the desktop, so the difference between the configuration and the actual host name is not reported.
 	HostName pulumi.StringPtrInput
 	// The ID of the Simple Office Site.
 	OfficeSiteId pulumi.StringInput
 	// The payment type of the Desktop. Valid values: `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The period of the Desktop.
+	// The duration of the desktop. Valid values: `1`, `2`, `3`, `6` when `periodUnit` is `Month`, or `1`, `2`, `3`, `4`, `5` when `periodUnit` is `Year`.
 	Period pulumi.IntPtrInput
-	// The period unit of the Desktop.
+	// The period unit of the desktop. Supported values:
+	// - `Month`: Month (default).
+	// - `Year`: Year.
 	PeriodUnit pulumi.StringPtrInput
 	// The policy group id of the Desktop.
 	PolicyGroupId pulumi.StringInput
@@ -360,8 +406,12 @@ type DesktopArgs struct {
 	RootDiskSizeGib pulumi.IntPtrInput
 	// The status of the Desktop. Valid values: `Deleted`, `Expired`, `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`.
 	Status pulumi.StringPtrInput
-	// The stopped mode of the Desktop.
+	// The stopped mode of the Desktop. Valid values: `StopCharging`, `KeepCharging`.
 	StoppedMode pulumi.StringPtrInput
+	// The ID of the vSwitch in the office site VPC where the Desktop is created. It is required when the office site is bound to a VPC that you created yourself. Changing this argument recreates the Desktop.
+	//
+	// > **NOTE:** For office sites whose VPC is created by the service, the API accepts this value but does not return it. Terraform keeps the configured value in the state and therefore cannot detect changes made outside Terraform.
+	SubnetId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The user assign mode of the Desktop. Valid values: `ALL`, `PER_USER`. Default to `ALL`.
@@ -482,6 +532,11 @@ func (o DesktopOutput) DesktopName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.StringPtrOutput { return v.DesktopName }).(pulumi.StringPtrOutput)
 }
 
+// The list of scheduled timer tasks for the Desktop. Up to 20 timers can be configured. See `desktopTimers` below.
+func (o DesktopOutput) DesktopTimers() DesktopDesktopTimerArrayOutput {
+	return o.ApplyT(func(v *Desktop) DesktopDesktopTimerArrayOutput { return v.DesktopTimers }).(DesktopDesktopTimerArrayOutput)
+}
+
 // The desktop type of the Desktop.
 func (o DesktopOutput) DesktopType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.StringOutput { return v.DesktopType }).(pulumi.StringOutput)
@@ -492,9 +547,11 @@ func (o DesktopOutput) EndUserIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.StringArrayOutput { return v.EndUserIds }).(pulumi.StringArrayOutput)
 }
 
-// The hostname of the Desktop.
-func (o DesktopOutput) HostName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Desktop) pulumi.StringPtrOutput { return v.HostName }).(pulumi.StringPtrOutput)
+// The hostname of the Desktop. It takes effect only for Windows desktops in an AD office site. The value must be 2 to 15 characters and can contain letters, digits and hyphens (-); it cannot start or end with a hyphen, cannot contain consecutive hyphens, and cannot consist of digits only. For multiple desktops, the `name_prefix[begin_number,bits]name_suffix` format can be used to assign sequential hostnames. If it is not specified, the hostname assigned by the system is used.
+//
+// > **NOTE:** The host name is set when the desktop is created and is not managed afterwards. Changing `hostName` neither recreates nor modifies the desktop, so the difference between the configuration and the actual host name is not reported.
+func (o DesktopOutput) HostName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Desktop) pulumi.StringOutput { return v.HostName }).(pulumi.StringOutput)
 }
 
 // The ID of the Simple Office Site.
@@ -507,12 +564,14 @@ func (o DesktopOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The period of the Desktop.
+// The duration of the desktop. Valid values: `1`, `2`, `3`, `6` when `periodUnit` is `Month`, or `1`, `2`, `3`, `4`, `5` when `periodUnit` is `Year`.
 func (o DesktopOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The period unit of the Desktop.
+// The period unit of the desktop. Supported values:
+// - `Month`: Month (default).
+// - `Year`: Year.
 func (o DesktopOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
@@ -532,9 +591,16 @@ func (o DesktopOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The stopped mode of the Desktop.
+// The stopped mode of the Desktop. Valid values: `StopCharging`, `KeepCharging`.
 func (o DesktopOutput) StoppedMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Desktop) pulumi.StringOutput { return v.StoppedMode }).(pulumi.StringOutput)
+}
+
+// The ID of the vSwitch in the office site VPC where the Desktop is created. It is required when the office site is bound to a VPC that you created yourself. Changing this argument recreates the Desktop.
+//
+// > **NOTE:** For office sites whose VPC is created by the service, the API accepts this value but does not return it. Terraform keeps the configured value in the state and therefore cannot detect changes made outside Terraform.
+func (o DesktopOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Desktop) pulumi.StringOutput { return v.SubnetId }).(pulumi.StringOutput)
 }
 
 // A mapping of tags to assign to the resource.

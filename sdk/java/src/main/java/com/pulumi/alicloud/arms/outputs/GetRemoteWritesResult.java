@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRemoteWritesResult {
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     private String clusterId;
@@ -27,20 +27,20 @@ public final class GetRemoteWritesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Remote Write names.
+     * @return (List) A list of Remote Write names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Remote Writes. Each element contains the following attributes:
+     * @return A list of Remote Writes.
      * 
      */
     private List<GetRemoteWritesRemoteWrite> remoteWrites;
 
     private GetRemoteWritesResult() {}
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     public String clusterId() {
@@ -60,7 +60,7 @@ public final class GetRemoteWritesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Remote Write names.
+     * @return (List) A list of Remote Write names.
      * 
      */
     public List<String> names() {
@@ -70,7 +70,7 @@ public final class GetRemoteWritesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Remote Writes. Each element contains the following attributes:
+     * @return A list of Remote Writes.
      * 
      */
     public List<GetRemoteWritesRemoteWrite> remoteWrites() {

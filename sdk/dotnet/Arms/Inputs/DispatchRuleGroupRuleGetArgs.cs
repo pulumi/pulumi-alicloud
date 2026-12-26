@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.Arms.Inputs
         }
 
         /// <summary>
-        /// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        /// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         /// </summary>
         [Input("repeatInterval")]
         public Input<int>? RepeatInterval { get; set; }

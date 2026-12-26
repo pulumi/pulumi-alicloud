@@ -102,112 +102,112 @@ public class EnterpriseLogicDatabase extends com.pulumi.resources.CustomResource
         return this.databaseIds;
     }
     /**
-     * Database type.
+     * (String) Database type.
      * 
      */
     @Export(name="dbType", refs={String.class}, tree="[0]")
     private Output<String> dbType;
 
     /**
-     * @return Database type.
+     * @return (String) Database type.
      * 
      */
     public Output<String> dbType() {
         return this.dbType;
     }
     /**
-     * Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      * 
      */
     @Export(name="envType", refs={String.class}, tree="[0]")
     private Output<String> envType;
 
     /**
-     * @return Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * @return (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      * 
      */
     public Output<String> envType() {
         return this.envType;
     }
     /**
-     * Whether it is a logical Library, the return value is true.
+     * (Bool) Whether it is a logical Library, the return value is true.
      * 
      */
     @Export(name="logic", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> logic;
 
     /**
-     * @return Whether it is a logical Library, the return value is true.
+     * @return (Bool) Whether it is a logical Library, the return value is true.
      * 
      */
     public Output<Boolean> logic() {
         return this.logic;
     }
     /**
-     * The ID of the logical Library.
+     * (Optional, String) The ID of the logical Library.
      * 
      */
     @Export(name="logicDatabaseId", refs={String.class}, tree="[0]")
     private Output<String> logicDatabaseId;
 
     /**
-     * @return The ID of the logical Library.
+     * @return (Optional, String) The ID of the logical Library.
      * 
      */
     public Output<String> logicDatabaseId() {
         return this.logicDatabaseId;
     }
     /**
-     * The user ID list of the logical library Owner.
+     * (List) The user ID list of the logical library Owner.
      * 
      */
     @Export(name="ownerIdLists", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> ownerIdLists;
 
     /**
-     * @return The user ID list of the logical library Owner.
+     * @return (List) The user ID list of the logical library Owner.
      * 
      */
     public Output<List<String>> ownerIdLists() {
         return this.ownerIdLists;
     }
     /**
-     * The nickname list of the logical library Owner.
+     * (List) The nickname list of the logical library Owner.
      * 
      */
     @Export(name="ownerNameLists", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> ownerNameLists;
 
     /**
-     * @return The nickname list of the logical library Owner.
+     * @return (List) The nickname list of the logical library Owner.
      * 
      */
     public Output<List<String>> ownerNameLists() {
         return this.ownerNameLists;
     }
     /**
-     * Logical Library name.
+     * (String) Logical Library name.
      * 
      */
     @Export(name="schemaName", refs={String.class}, tree="[0]")
     private Output<String> schemaName;
 
     /**
-     * @return Logical Library name.
+     * @return (String) Logical Library name.
      * 
      */
     public Output<String> schemaName() {
         return this.schemaName;
     }
     /**
-     * Logical library search name.
+     * (String) Logical library search name.
      * 
      */
     @Export(name="searchName", refs={String.class}, tree="[0]")
     private Output<String> searchName;
 
     /**
-     * @return Logical library search name.
+     * @return (String) Logical library search name.
      * 
      */
     public Output<String> searchName() {

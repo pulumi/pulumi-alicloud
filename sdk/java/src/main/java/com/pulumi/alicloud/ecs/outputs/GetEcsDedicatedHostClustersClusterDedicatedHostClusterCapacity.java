@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity {
     /**
-     * @return The available memory size. Unit: `GiB`.
+     * @return (Int) The available memory size. Unit: `GiB`.
      * 
      */
     private Integer availableMemory;
     /**
-     * @return The number of available vCPUs.
+     * @return (Int) The number of available vCPUs.
      * 
      */
     private Integer availableVcpus;
@@ -28,26 +28,26 @@ public final class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacit
      */
     private List<GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacity> localStorageCapacities;
     /**
-     * @return The total memory size. Unit: `GiB`.
+     * @return (Int) The total memory size. Unit: `GiB`.
      * 
      */
     private Integer totalMemory;
     /**
-     * @return The total number of vCPUs.
+     * @return (Int) The total number of vCPUs.
      * 
      */
     private Integer totalVcpus;
 
     private GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacity() {}
     /**
-     * @return The available memory size. Unit: `GiB`.
+     * @return (Int) The available memory size. Unit: `GiB`.
      * 
      */
     public Integer availableMemory() {
         return this.availableMemory;
     }
     /**
-     * @return The number of available vCPUs.
+     * @return (Int) The number of available vCPUs.
      * 
      */
     public Integer availableVcpus() {
@@ -61,14 +61,14 @@ public final class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacit
         return this.localStorageCapacities;
     }
     /**
-     * @return The total memory size. Unit: `GiB`.
+     * @return (Int) The total memory size. Unit: `GiB`.
      * 
      */
     public Integer totalMemory() {
         return this.totalMemory;
     }
     /**
-     * @return The total number of vCPUs.
+     * @return (Int) The total number of vCPUs.
      * 
      */
     public Integer totalVcpus() {

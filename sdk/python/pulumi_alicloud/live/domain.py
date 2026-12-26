@@ -184,7 +184,7 @@ class _DomainState:
         :param pulumi.Input[_builtins.str] check_url: Health check URL.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] domain_name: Fuzzy match filter for domain names.
                
                > **NOTE:** - If `domain_type` (live streaming domain business type) is set to `liveVideo`, and this parameter is not specified, the system queries information about the user's playback domains by default.
@@ -236,7 +236,7 @@ class _DomainState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -529,7 +529,7 @@ class Domain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] check_url: Health check URL.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] domain_name: Fuzzy match filter for domain names.
                
                > **NOTE:** - If `domain_type` (live streaming domain business type) is set to `liveVideo`, and this parameter is not specified, the system queries information about the user's playback domains by default.
@@ -597,7 +597,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 

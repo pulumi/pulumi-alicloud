@@ -22,7 +22,7 @@ public final class GetJobTemplatesResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Ehpc Job Templates. Each element contains the following attributes:
+     * @return A list of Ehpc Job Templates.
      * 
      */
     private List<GetJobTemplatesTemplate> templates;
@@ -42,7 +42,7 @@ public final class GetJobTemplatesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Ehpc Job Templates. Each element contains the following attributes:
+     * @return A list of Ehpc Job Templates.
      * 
      */
     public List<GetJobTemplatesTemplate> templates() {

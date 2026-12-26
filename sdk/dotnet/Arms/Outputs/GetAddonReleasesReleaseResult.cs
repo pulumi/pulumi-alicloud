@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetAddonReleasesReleaseResult
     {
         /// <summary>
-        /// The name of the add-on.
+        /// (String) The name of the add-on.
         /// </summary>
         public readonly string AddonName;
         /// <summary>
-        /// The name of the Addon Release.
+        /// (String) The name of the Addon Release.
         /// </summary>
         public readonly string AddonReleaseName;
         /// <summary>
-        /// The version of the add-on.
+        /// (String) The version of the add-on.
         /// </summary>
         public readonly string AddonVersion;
         /// <summary>
-        /// The number of alert rules.
+        /// (Int) The number of alert rules.
         /// </summary>
         public readonly int AlertRuleCount;
         /// <summary>
-        /// The language.
+        /// (String) The language.
         /// </summary>
         public readonly string AliyunLang;
         /// <summary>
-        /// The time when the add-on was created.
+        /// (String) The time when the add-on was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The number of dashboards.
+        /// (Int) The number of dashboards.
         /// </summary>
         public readonly int DashboardCount;
         /// <summary>
@@ -46,15 +46,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
-        /// The number of exporters.
+        /// (Int) The number of exporters.
         /// </summary>
         public readonly int ExporterCount;
         /// <summary>
-        /// The ID of the Addon Release. It formats as `&lt;environment_id&gt;:&lt;addon_release_name&gt;`.
+        /// (String) The ID of the Addon Release. It formats as `&lt;environment_id&gt;:&lt;addon_release_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         public readonly string RegionId;
 

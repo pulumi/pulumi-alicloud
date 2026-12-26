@@ -80,19 +80,19 @@ namespace Pulumi.AliCloud.Sag
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+        /// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
         /// </summary>
         [Output("destCidr")]
         public Output<string> DestCidr { get; private set; } = null!;
 
         /// <summary>
-        /// The range of the destination port. Valid value: 80/80.
+        /// The range of the destination port. Valid value: `80/80`.
         /// </summary>
         [Output("destPortRange")]
         public Output<string> DestPortRange { get; private set; } = null!;
 
         /// <summary>
-        /// The direction of the ACL rule. Valid values: in|out.
+        /// The direction of the ACL rule. Valid values: `In` or `Out`
         /// </summary>
         [Output("direction")]
         public Output<string> Direction { get; private set; } = null!;
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Sag
         public Output<string> IpProtocol { get; private set; } = null!;
 
         /// <summary>
-        /// The policy used by the ACL rule. Valid values: accept|drop.
+        /// The policy used by the ACL rule. Valid values: `Accept` or `Drop`
         /// </summary>
         [Output("policy")]
         public Output<string> Policy { get; private set; } = null!;
@@ -116,13 +116,13 @@ namespace Pulumi.AliCloud.Sag
         public Output<int?> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+        /// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
         /// </summary>
         [Output("sourceCidr")]
         public Output<string> SourceCidr { get; private set; } = null!;
 
         /// <summary>
-        /// The range of the source port. Valid value: 80/80.
+        /// The range of the source port. Valid value: `80/80`.
         /// </summary>
         [Output("sourcePortRange")]
         public Output<string> SourcePortRange { get; private set; } = null!;
@@ -186,19 +186,19 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+        /// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
         /// </summary>
         [Input("destCidr", required: true)]
         public Input<string> DestCidr { get; set; } = null!;
 
         /// <summary>
-        /// The range of the destination port. Valid value: 80/80.
+        /// The range of the destination port. Valid value: `80/80`.
         /// </summary>
         [Input("destPortRange", required: true)]
         public Input<string> DestPortRange { get; set; } = null!;
 
         /// <summary>
-        /// The direction of the ACL rule. Valid values: in|out.
+        /// The direction of the ACL rule. Valid values: `In` or `Out`
         /// </summary>
         [Input("direction", required: true)]
         public Input<string> Direction { get; set; } = null!;
@@ -210,7 +210,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string> IpProtocol { get; set; } = null!;
 
         /// <summary>
-        /// The policy used by the ACL rule. Valid values: accept|drop.
+        /// The policy used by the ACL rule. Valid values: `Accept` or `Drop`
         /// </summary>
         [Input("policy", required: true)]
         public Input<string> Policy { get; set; } = null!;
@@ -222,13 +222,13 @@ namespace Pulumi.AliCloud.Sag
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+        /// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
         /// </summary>
         [Input("sourceCidr", required: true)]
         public Input<string> SourceCidr { get; set; } = null!;
 
         /// <summary>
-        /// The range of the source port. Valid value: 80/80.
+        /// The range of the source port. Valid value: `80/80`.
         /// </summary>
         [Input("sourcePortRange", required: true)]
         public Input<string> SourcePortRange { get; set; } = null!;
@@ -254,19 +254,19 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+        /// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
         /// </summary>
         [Input("destCidr")]
         public Input<string>? DestCidr { get; set; }
 
         /// <summary>
-        /// The range of the destination port. Valid value: 80/80.
+        /// The range of the destination port. Valid value: `80/80`.
         /// </summary>
         [Input("destPortRange")]
         public Input<string>? DestPortRange { get; set; }
 
         /// <summary>
-        /// The direction of the ACL rule. Valid values: in|out.
+        /// The direction of the ACL rule. Valid values: `In` or `Out`
         /// </summary>
         [Input("direction")]
         public Input<string>? Direction { get; set; }
@@ -278,7 +278,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? IpProtocol { get; set; }
 
         /// <summary>
-        /// The policy used by the ACL rule. Valid values: accept|drop.
+        /// The policy used by the ACL rule. Valid values: `Accept` or `Drop`
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
@@ -290,13 +290,13 @@ namespace Pulumi.AliCloud.Sag
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+        /// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
         /// </summary>
         [Input("sourceCidr")]
         public Input<string>? SourceCidr { get; set; }
 
         /// <summary>
-        /// The range of the source port. Valid value: 80/80.
+        /// The range of the source port. Valid value: `80/80`.
         /// </summary>
         [Input("sourcePortRange")]
         public Input<string>? SourcePortRange { get; set; }

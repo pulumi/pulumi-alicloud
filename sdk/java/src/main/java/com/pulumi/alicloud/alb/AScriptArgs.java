@@ -110,14 +110,14 @@ public final class AScriptArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Script execution location.
+     * Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      * 
      */
     @Import(name="position", required=true)
     private Output<String> position;
 
     /**
-     * @return Script execution location.
+     * @return Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      * 
      */
     public Output<String> position() {
@@ -125,14 +125,14 @@ public final class AScriptArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * AScript script content.
+     * The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
      * 
      */
     @Import(name="scriptContent", required=true)
     private Output<String> scriptContent;
 
     /**
-     * @return AScript script content.
+     * @return The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
      * 
      */
     public Output<String> scriptContent() {
@@ -307,7 +307,7 @@ public final class AScriptArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param position Script execution location.
+         * @param position Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class AScriptArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param position Script execution location.
+         * @param position Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class AScriptArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scriptContent AScript script content.
+         * @param scriptContent The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class AScriptArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scriptContent AScript script content.
+         * @param scriptContent The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
          * 
          * @return builder
          * 

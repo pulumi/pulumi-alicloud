@@ -83,7 +83,9 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ga/acl:Acl")
 public class Acl extends com.pulumi.resources.CustomResource {
     /**
-     * The entries of the Acl. See `aclEntries` below. **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.&#34;
+     * The entries of the Acl. See `aclEntries` below.
+     * 
+     * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.&#34;
      * 
      * @deprecated Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.
      * 
@@ -93,21 +95,23 @@ public class Acl extends com.pulumi.resources.CustomResource {
     private Output<List<AclAclEntry>> aclEntries;
 
     /**
-     * @return The entries of the Acl. See `aclEntries` below. **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.&#34;
+     * @return The entries of the Acl. See `aclEntries` below.
+     * 
+     * &gt; **NOTE:** &#34;Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.&#34;
      * 
      */
     public Output<List<AclAclEntry>> aclEntries() {
         return this.aclEntries;
     }
     /**
-     * The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+     * The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
      * 
      */
     @Export(name="aclName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> aclName;
 
     /**
-     * @return The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+     * @return The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
      * 
      */
     public Output<Optional<String>> aclName() {
@@ -142,28 +146,32 @@ public class Acl extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dryRun);
     }
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Output<String> resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

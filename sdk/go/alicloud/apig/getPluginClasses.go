@@ -81,17 +81,17 @@ type GetPluginClassesArgs struct {
 
 // A collection of values returned by getPluginClasses.
 type GetPluginClassesResult struct {
-	// A list of Plugin Class. Each element contains the following attributes:
+	// A list of Plugin Class.
 	Classes       []GetPluginClassesClass `pulumi:"classes"`
 	EnableDetails *bool                   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Plugin Classes.
+	// (List) A list of name of Plugin Classes.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
+	// (String) The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
 	Type *string `pulumi:"type"`
 }
 
@@ -133,7 +133,7 @@ func (o GetPluginClassesResultOutput) ToGetPluginClassesResultOutputWithContext(
 	return o
 }
 
-// A list of Plugin Class. Each element contains the following attributes:
+// A list of Plugin Class.
 func (o GetPluginClassesResultOutput) Classes() GetPluginClassesClassArrayOutput {
 	return o.ApplyT(func(v GetPluginClassesResult) []GetPluginClassesClass { return v.Classes }).(GetPluginClassesClassArrayOutput)
 }
@@ -155,7 +155,7 @@ func (o GetPluginClassesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPluginClassesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Plugin Classes.
+// (List) A list of name of Plugin Classes.
 func (o GetPluginClassesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPluginClassesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -164,7 +164,7 @@ func (o GetPluginClassesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPluginClassesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
+// (String) The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
 func (o GetPluginClassesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPluginClassesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

@@ -84,7 +84,7 @@ type RoutineCodeDeployment struct {
 
 	// The list of code versions and their traffic percentages. At most two versions are supported, and the percentages must sum to 100. See `codeVersions` below.
 	CodeVersions RoutineCodeDeploymentCodeVersionArrayOutput `pulumi:"codeVersions"`
-	// The ID of the deployment record.
+	// (String) The ID of the deployment record.
 	DeploymentId pulumi.StringOutput `pulumi:"deploymentId"`
 	// The target environment. Valid values: `staging`, `production`.
 	Env pulumi.StringOutput `pulumi:"env"`
@@ -135,7 +135,7 @@ func GetRoutineCodeDeployment(ctx *pulumi.Context,
 type routineCodeDeploymentState struct {
 	// The list of code versions and their traffic percentages. At most two versions are supported, and the percentages must sum to 100. See `codeVersions` below.
 	CodeVersions []RoutineCodeDeploymentCodeVersion `pulumi:"codeVersions"`
-	// The ID of the deployment record.
+	// (String) The ID of the deployment record.
 	DeploymentId *string `pulumi:"deploymentId"`
 	// The target environment. Valid values: `staging`, `production`.
 	Env *string `pulumi:"env"`
@@ -148,7 +148,7 @@ type routineCodeDeploymentState struct {
 type RoutineCodeDeploymentState struct {
 	// The list of code versions and their traffic percentages. At most two versions are supported, and the percentages must sum to 100. See `codeVersions` below.
 	CodeVersions RoutineCodeDeploymentCodeVersionArrayInput
-	// The ID of the deployment record.
+	// (String) The ID of the deployment record.
 	DeploymentId pulumi.StringPtrInput
 	// The target environment. Valid values: `staging`, `production`.
 	Env pulumi.StringPtrInput
@@ -283,7 +283,7 @@ func (o RoutineCodeDeploymentOutput) CodeVersions() RoutineCodeDeploymentCodeVer
 	return o.ApplyT(func(v *RoutineCodeDeployment) RoutineCodeDeploymentCodeVersionArrayOutput { return v.CodeVersions }).(RoutineCodeDeploymentCodeVersionArrayOutput)
 }
 
-// The ID of the deployment record.
+// (String) The ID of the deployment record.
 func (o RoutineCodeDeploymentOutput) DeploymentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RoutineCodeDeployment) pulumi.StringOutput { return v.DeploymentId }).(pulumi.StringOutput)
 }

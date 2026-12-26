@@ -151,14 +151,14 @@ public class VscMountPoint extends com.pulumi.resources.CustomResource {
         return this.instances;
     }
     /**
-     * VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+     * (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
      * 
      */
     @Export(name="mountPointId", refs={String.class}, tree="[0]")
     private Output<String> mountPointId;
 
     /**
-     * @return VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+     * @return (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
      * 
      */
     public Output<String> mountPointId() {

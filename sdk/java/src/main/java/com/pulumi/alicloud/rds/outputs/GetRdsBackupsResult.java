@@ -14,9 +14,25 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetRdsBackupsResult {
+    /**
+     * @return (String) BackupMode.
+     * 
+     */
     private @Nullable String backupMode;
+    /**
+     * @return (String) Backup task status.
+     * 
+     */
     private @Nullable String backupStatus;
+    /**
+     * @return A list of Rds Backups.
+     * 
+     */
     private List<GetRdsBackupsBackup> backups;
+    /**
+     * @return (String) The db instance id.
+     * 
+     */
     private String dbInstanceId;
     private @Nullable String endTime;
     /**
@@ -29,15 +45,31 @@ public final class GetRdsBackupsResult {
     private @Nullable String startTime;
 
     private GetRdsBackupsResult() {}
+    /**
+     * @return (String) BackupMode.
+     * 
+     */
     public Optional<String> backupMode() {
         return Optional.ofNullable(this.backupMode);
     }
+    /**
+     * @return (String) Backup task status.
+     * 
+     */
     public Optional<String> backupStatus() {
         return Optional.ofNullable(this.backupStatus);
     }
+    /**
+     * @return A list of Rds Backups.
+     * 
+     */
     public List<GetRdsBackupsBackup> backups() {
         return this.backups;
     }
+    /**
+     * @return (String) The db instance id.
+     * 
+     */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }

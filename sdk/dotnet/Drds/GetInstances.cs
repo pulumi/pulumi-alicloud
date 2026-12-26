@@ -12,10 +12,10 @@ namespace Pulumi.AliCloud.Drds
     public static class GetInstances
     {
         /// <summary>
-        /// The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+        /// The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
         /// Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
         /// 
-        /// &gt; **NOTE:** Available in 1.35.0+.
+        /// &gt; **NOTE:** Available since v1.35.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -27,19 +27,19 @@ namespace Pulumi.AliCloud.Drds
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///    var drdsInstancesDs = AliCloud.Drds.GetInstances.Invoke(new()
-        ///    {
-        ///        NameRegex = "drds-\\d+",
-        ///        Ids = new[]
-        ///        {
-        ///            "drdsabc123456",
-        ///        },
-        ///    });
+        ///     var drdsInstancesDs = AliCloud.Drds.GetInstances.Invoke(new()
+        ///     {
+        ///         NameRegex = "drds-\\d+",
+        ///         Ids = new[]
+        ///         {
+        ///             "drdsabc123456",
+        ///         },
+        ///     });
         /// 
-        ///    return new Dictionary&lt;string, object?&gt;
-        ///    {
-        ///        ["firstDbInstanceId"] = drdsInstancesDs.Apply(getInstancesResult =&gt; getInstancesResult.Instances[0]?.Id),
-        ///    };
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["firstDbInstanceId"] = drdsInstancesDs.Apply(getInstancesResult =&gt; getInstancesResult.Instances[0]?.Id),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -47,10 +47,10 @@ namespace Pulumi.AliCloud.Drds
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInstancesResult>("alicloud:drds/getInstances:getInstances", args ?? new GetInstancesArgs(), options.WithDefaults());
 
         /// <summary>
-        /// The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+        /// The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
         /// Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
         /// 
-        /// &gt; **NOTE:** Available in 1.35.0+.
+        /// &gt; **NOTE:** Available since v1.35.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -62,19 +62,19 @@ namespace Pulumi.AliCloud.Drds
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///    var drdsInstancesDs = AliCloud.Drds.GetInstances.Invoke(new()
-        ///    {
-        ///        NameRegex = "drds-\\d+",
-        ///        Ids = new[]
-        ///        {
-        ///            "drdsabc123456",
-        ///        },
-        ///    });
+        ///     var drdsInstancesDs = AliCloud.Drds.GetInstances.Invoke(new()
+        ///     {
+        ///         NameRegex = "drds-\\d+",
+        ///         Ids = new[]
+        ///         {
+        ///             "drdsabc123456",
+        ///         },
+        ///     });
         /// 
-        ///    return new Dictionary&lt;string, object?&gt;
-        ///    {
-        ///        ["firstDbInstanceId"] = drdsInstancesDs.Apply(getInstancesResult =&gt; getInstancesResult.Instances[0]?.Id),
-        ///    };
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["firstDbInstanceId"] = drdsInstancesDs.Apply(getInstancesResult =&gt; getInstancesResult.Instances[0]?.Id),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -82,10 +82,10 @@ namespace Pulumi.AliCloud.Drds
             => global::Pulumi.Deployment.Instance.Invoke<GetInstancesResult>("alicloud:drds/getInstances:getInstances", args ?? new GetInstancesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+        /// The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
         /// Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
         /// 
-        /// &gt; **NOTE:** Available in 1.35.0+.
+        /// &gt; **NOTE:** Available since v1.35.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -97,19 +97,19 @@ namespace Pulumi.AliCloud.Drds
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///    var drdsInstancesDs = AliCloud.Drds.GetInstances.Invoke(new()
-        ///    {
-        ///        NameRegex = "drds-\\d+",
-        ///        Ids = new[]
-        ///        {
-        ///            "drdsabc123456",
-        ///        },
-        ///    });
+        ///     var drdsInstancesDs = AliCloud.Drds.GetInstances.Invoke(new()
+        ///     {
+        ///         NameRegex = "drds-\\d+",
+        ///         Ids = new[]
+        ///         {
+        ///             "drdsabc123456",
+        ///         },
+        ///     });
         /// 
-        ///    return new Dictionary&lt;string, object?&gt;
-        ///    {
-        ///        ["firstDbInstanceId"] = drdsInstancesDs.Apply(getInstancesResult =&gt; getInstancesResult.Instances[0]?.Id),
-        ///    };
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["firstDbInstanceId"] = drdsInstancesDs.Apply(getInstancesResult =&gt; getInstancesResult.Instances[0]?.Id),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -139,12 +139,15 @@ namespace Pulumi.AliCloud.Drds
         }
 
         /// <summary>
-        /// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+        /// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `DescriptionRegex` instead.
         /// </summary>
         [Input("nameRegex")]
         [Obsolete(@"Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.")]
         public string? NameRegex { get; set; }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
@@ -175,12 +178,15 @@ namespace Pulumi.AliCloud.Drds
         }
 
         /// <summary>
-        /// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+        /// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `DescriptionRegex` instead.
         /// </summary>
         [Input("nameRegex")]
         [Obsolete(@"Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.")]
         public Input<string>? NameRegex { get; set; }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
@@ -196,7 +202,7 @@ namespace Pulumi.AliCloud.Drds
     {
         public readonly string? DescriptionRegex;
         /// <summary>
-        /// A list of DRDS descriptions.
+        /// (List) A list of DRDS descriptions.
         /// </summary>
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
@@ -204,7 +210,7 @@ namespace Pulumi.AliCloud.Drds
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of DRDS instance IDs.
+        /// (List) A list of DRDS instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>

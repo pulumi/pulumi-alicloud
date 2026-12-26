@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigResult
     {
         /// <summary>
-        /// Specifies whether to skip certificate verification.
+        /// (Bool) Specifies whether to skip certificate verification.
         /// </summary>
         public readonly bool Insecure;
         /// <summary>
-        /// The Base64-encoded root CA certificate of the image registry.
+        /// (String) The Base64-encoded root CA certificate of the image registry.
         /// </summary>
         public readonly string RootCaCertBase64;
 

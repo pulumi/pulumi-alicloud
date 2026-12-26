@@ -34,9 +34,24 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
     }
 
     /**
+     * The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     * 
+     */
+    @Import(name="appendMode")
+    private @Nullable Output<String> appendMode;
+
+    /**
+     * @return The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     * 
+     */
+    public Optional<Output<String>> appendMode() {
+        return Optional.ofNullable(this.appendMode);
+    }
+
+    /**
      * The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      * 
      */
     @Import(name="applyMode")
@@ -45,7 +60,7 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
     /**
      * @return The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      * 
      */
     public Optional<Output<String>> applyMode() {
@@ -143,14 +158,14 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The version of the alert template.
+     * (String) The version of the alert template.
      * 
      */
     @Import(name="restVersion")
     private @Nullable Output<String> restVersion;
 
     /**
-     * @return The version of the alert template.
+     * @return (String) The version of the alert template.
      * 
      */
     public Optional<Output<String>> restVersion() {
@@ -191,6 +206,7 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
 
     private MetricRuleTemplateState(MetricRuleTemplateState $) {
         this.alertTemplates = $.alertTemplates;
+        this.appendMode = $.appendMode;
         this.applyMode = $.applyMode;
         this.description = $.description;
         this.enableEndTime = $.enableEndTime;
@@ -253,9 +269,30 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
         }
 
         /**
+         * @param appendMode The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appendMode(@Nullable Output<String> appendMode) {
+            $.appendMode = appendMode;
+            return this;
+        }
+
+        /**
+         * @param appendMode The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appendMode(String appendMode) {
+            return appendMode(Output.of(appendMode));
+        }
+
+        /**
          * @param applyMode The mode in which the alert template is applied. Valid values:
          * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-         * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+         * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
          * 
          * @return builder
          * 
@@ -268,7 +305,7 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
         /**
          * @param applyMode The mode in which the alert template is applied. Valid values:
          * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-         * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+         * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
          * 
          * @return builder
          * 
@@ -404,7 +441,7 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param restVersion The version of the alert template.
+         * @param restVersion (String) The version of the alert template.
          * 
          * @return builder
          * 
@@ -415,7 +452,7 @@ public final class MetricRuleTemplateState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param restVersion The version of the alert template.
+         * @param restVersion (String) The version of the alert template.
          * 
          * @return builder
          * 

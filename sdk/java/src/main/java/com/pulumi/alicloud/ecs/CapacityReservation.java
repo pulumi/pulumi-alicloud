@@ -144,28 +144,28 @@ public class CapacityReservation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dryRun);
     }
     /**
-     * end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
      * 
      */
     @Export(name="endTime", refs={String.class}, tree="[0]")
     private Output<String> endTime;
 
     /**
-     * @return end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * @return The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `endTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
      * 
      */
     public Output<String> endTime() {
         return this.endTime;
     }
     /**
-     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
      * 
      */
     @Export(name="endTimeType", refs={String.class}, tree="[0]")
     private Output<String> endTimeType;
 
     /**
-     * @return Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * @return Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
      * 
      */
     public Output<String> endTimeType() {
@@ -200,42 +200,42 @@ public class CapacityReservation extends com.pulumi.resources.CustomResource {
         return this.instanceType;
     }
     /**
-     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
      * 
      */
     @Export(name="matchCriteria", refs={String.class}, tree="[0]")
     private Output<String> matchCriteria;
 
     /**
-     * @return The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * @return The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
      * 
      */
     public Output<String> matchCriteria() {
         return this.matchCriteria;
     }
     /**
-     * The payment type of the resource
+     * (String) The payment type of the resource
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return (String) The payment type of the resource
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * platform of the capacity reservation, value range `windows`, `linux`.
+     * platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
     private Output<String> platform;
 
     /**
-     * @return platform of the capacity reservation, value range `windows`, `linux`.
+     * @return platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
      * 
      */
     public Output<String> platform() {
@@ -256,42 +256,42 @@ public class CapacityReservation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resourceGroupId);
     }
     /**
-     * time of the capacity reservation which become active.
+     * (String) time of the capacity reservation which become active.
      * 
      */
     @Export(name="startTime", refs={String.class}, tree="[0]")
     private Output<String> startTime;
 
     /**
-     * @return time of the capacity reservation which become active.
+     * @return (String) time of the capacity reservation which become active.
      * 
      */
     public Output<String> startTime() {
         return this.startTime;
     }
     /**
-     * The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     @Export(name="startTimeType", refs={String.class}, tree="[0]")
     private Output<String> startTimeType;
 
     /**
-     * @return The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * @return (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     public Output<String> startTimeType() {
         return this.startTimeType;
     }
     /**
-     * The status of the capacity reservation.
+     * (String) The status of the capacity reservation.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the capacity reservation.
+     * @return (String) The status of the capacity reservation.
      * 
      */
     public Output<String> status() {
@@ -312,14 +312,14 @@ public class CapacityReservation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * This parameter is under test and is not yet open for use.
+     * (String) This parameter is under test and is not yet open for use.
      * 
      */
     @Export(name="timeSlot", refs={String.class}, tree="[0]")
     private Output<String> timeSlot;
 
     /**
-     * @return This parameter is under test and is not yet open for use.
+     * @return (String) This parameter is under test and is not yet open for use.
      * 
      */
     public Output<String> timeSlot() {

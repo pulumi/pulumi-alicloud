@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigProxyResult
     {
         /// <summary>
-        /// The domain name of the Cluster.
+        /// (String) The domain name of the Cluster.
         /// </summary>
         public readonly string ClusterDomain;
         /// <summary>
-        /// Sidecar injector Pods on the throttle.
+        /// (String) Sidecar injector Pods on the throttle.
         /// </summary>
         public readonly string LimitCpu;
         /// <summary>
-        /// The memory limit  of the Sidecar injector Pods.
+        /// (String) The memory limit  of the Sidecar injector Pods.
         /// </summary>
         public readonly string LimitMemory;
         /// <summary>
-        /// The requested cpu the Sidecar injector Pods.
+        /// (String) The requested cpu the Sidecar injector Pods.
         /// </summary>
         public readonly string RequestCpu;
         /// <summary>
-        /// The requested memory the Sidecar injector Pods.
+        /// (String) The requested memory the Sidecar injector Pods.
         /// </summary>
         public readonly string RequestMemory;
 

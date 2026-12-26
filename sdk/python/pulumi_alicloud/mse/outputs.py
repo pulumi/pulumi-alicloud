@@ -67,14 +67,14 @@ class GatewaySlbList(dict):
                  slb_port: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str associate_id: The associate id.
-        :param _builtins.str gateway_slb_mode: The Mode of the gateway slb.
-        :param _builtins.str gateway_slb_status: The Status of the gateway slb.
-        :param _builtins.str gmt_create: The creation time of the gateway slb.
-        :param _builtins.str slb_id: The ID of the gateway slb.
-        :param _builtins.str slb_ip: The ip of the gateway slb.
-        :param _builtins.str slb_port: The port of the gateway slb.
-        :param _builtins.str type: The type of the gateway slb.
+        :param _builtins.str associate_id: (String) The associate id.
+        :param _builtins.str gateway_slb_mode: (String) The Mode of the gateway slb.
+        :param _builtins.str gateway_slb_status: (String) The Status of the gateway slb.
+        :param _builtins.str gmt_create: (String) The creation time of the gateway slb.
+        :param _builtins.str slb_id: (String) The ID of the gateway slb.
+        :param _builtins.str slb_ip: (String) The ip of the gateway slb.
+        :param _builtins.str slb_port: (String) The port of the gateway slb.
+        :param _builtins.str type: (String) The type of the gateway slb.
         """
         if associate_id is not None:
             pulumi.set(__self__, "associate_id", associate_id)
@@ -97,7 +97,7 @@ class GatewaySlbList(dict):
     @pulumi.getter(name="associateId")
     def associate_id(self) -> Optional[_builtins.str]:
         """
-        The associate id.
+        (String) The associate id.
         """
         return pulumi.get(self, "associate_id")
 
@@ -105,7 +105,7 @@ class GatewaySlbList(dict):
     @pulumi.getter(name="gatewaySlbMode")
     def gateway_slb_mode(self) -> Optional[_builtins.str]:
         """
-        The Mode of the gateway slb.
+        (String) The Mode of the gateway slb.
         """
         return pulumi.get(self, "gateway_slb_mode")
 
@@ -113,7 +113,7 @@ class GatewaySlbList(dict):
     @pulumi.getter(name="gatewaySlbStatus")
     def gateway_slb_status(self) -> Optional[_builtins.str]:
         """
-        The Status of the gateway slb.
+        (String) The Status of the gateway slb.
         """
         return pulumi.get(self, "gateway_slb_status")
 
@@ -121,7 +121,7 @@ class GatewaySlbList(dict):
     @pulumi.getter(name="gmtCreate")
     def gmt_create(self) -> Optional[_builtins.str]:
         """
-        The creation time of the gateway slb.
+        (String) The creation time of the gateway slb.
         """
         return pulumi.get(self, "gmt_create")
 
@@ -129,7 +129,7 @@ class GatewaySlbList(dict):
     @pulumi.getter(name="slbId")
     def slb_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the gateway slb.
+        (String) The ID of the gateway slb.
         """
         return pulumi.get(self, "slb_id")
 
@@ -137,7 +137,7 @@ class GatewaySlbList(dict):
     @pulumi.getter(name="slbIp")
     def slb_ip(self) -> Optional[_builtins.str]:
         """
-        The ip of the gateway slb.
+        (String) The ip of the gateway slb.
         """
         return pulumi.get(self, "slb_ip")
 
@@ -145,7 +145,7 @@ class GatewaySlbList(dict):
     @pulumi.getter(name="slbPort")
     def slb_port(self) -> Optional[_builtins.str]:
         """
-        The port of the gateway slb.
+        (String) The port of the gateway slb.
         """
         return pulumi.get(self, "slb_port")
 
@@ -153,7 +153,7 @@ class GatewaySlbList(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the gateway slb.
+        (String) The type of the gateway slb.
         """
         return pulumi.get(self, "type")
 
@@ -184,28 +184,28 @@ class GetClustersClusterResult(dict):
                  pub_network_flow: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str acl_id: The id of acl.
-        :param _builtins.str app_version: The version of app.
-        :param _builtins.str cluster_id: ID of the MSE Cluster.
-        :param _builtins.str cluster_name: ID of the OOS Executions.
-        :param _builtins.str cluster_type: The type of MSE Cluster.
-        :param _builtins.int cpu: The num of cpu.
-        :param _builtins.str health_status: The health status of the instance.
-        :param _builtins.str id: ID of the MSE Cluster.
-        :param _builtins.int init_cost_time: Time-consuming to create.
-        :param _builtins.int instance_count: The count of instance.
-        :param _builtins.str instance_id: ID of the MSE Cluster.
+        :param _builtins.str acl_id: (String) The id of acl.
+        :param _builtins.str app_version: (String) The version of app.
+        :param _builtins.str cluster_id: (String) ID of the MSE Cluster.
+        :param _builtins.str cluster_name: (String) ID of the OOS Executions.
+        :param _builtins.str cluster_type: (String) The type of MSE Cluster.
+        :param _builtins.int cpu: (Int) The num of cpu.
+        :param _builtins.str health_status: (String) The health status of the instance.
+        :param _builtins.str id: (String) ID of the MSE Cluster.
+        :param _builtins.int init_cost_time: (Int) Time-consuming to create.
+        :param _builtins.int instance_count: (Int) The count of instance.
+        :param _builtins.str instance_id: (String) ID of the MSE Cluster.
         :param Sequence['GetClustersClusterInstanceModelArgs'] instance_models: The list of instance nodes.
-        :param _builtins.str internet_address: The address of public network.
-        :param _builtins.str internet_domain: The domain of public network.
-        :param _builtins.str internet_port: The port of public network.
-        :param _builtins.str intranet_address: The address of private network.
-        :param _builtins.str intranet_domain: The domain of private network.
-        :param _builtins.str intranet_port: The port of private network.
-        :param _builtins.int memory_capacity: The memory size.
-        :param _builtins.str pay_info: The type of payment.
-        :param _builtins.str pub_network_flow: The public network bandwidth.
-        :param _builtins.str status: The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+        :param _builtins.str internet_address: (String) The address of public network.
+        :param _builtins.str internet_domain: (String) The domain of public network.
+        :param _builtins.str internet_port: (String) The port of public network.
+        :param _builtins.str intranet_address: (String) The address of private network.
+        :param _builtins.str intranet_domain: (String) The domain of private network.
+        :param _builtins.str intranet_port: (String) The port of private network.
+        :param _builtins.int memory_capacity: (Int) The memory size.
+        :param _builtins.str pay_info: (String) The type of payment.
+        :param _builtins.str pub_network_flow: (String) The public network bandwidth.
+        :param _builtins.str status: The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
         """
         pulumi.set(__self__, "acl_id", acl_id)
         pulumi.set(__self__, "app_version", app_version)
@@ -234,7 +234,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="aclId")
     def acl_id(self) -> _builtins.str:
         """
-        The id of acl.
+        (String) The id of acl.
         """
         return pulumi.get(self, "acl_id")
 
@@ -242,7 +242,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="appVersion")
     def app_version(self) -> _builtins.str:
         """
-        The version of app.
+        (String) The version of app.
         """
         return pulumi.get(self, "app_version")
 
@@ -250,7 +250,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        ID of the MSE Cluster.
+        (String) ID of the MSE Cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -258,7 +258,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        ID of the OOS Executions.
+        (String) ID of the OOS Executions.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -266,7 +266,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The type of MSE Cluster.
+        (String) The type of MSE Cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -274,7 +274,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def cpu(self) -> _builtins.int:
         """
-        The num of cpu.
+        (Int) The num of cpu.
         """
         return pulumi.get(self, "cpu")
 
@@ -282,7 +282,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="healthStatus")
     def health_status(self) -> _builtins.str:
         """
-        The health status of the instance.
+        (String) The health status of the instance.
         """
         return pulumi.get(self, "health_status")
 
@@ -290,7 +290,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the MSE Cluster.
+        (String) ID of the MSE Cluster.
         """
         return pulumi.get(self, "id")
 
@@ -298,7 +298,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="initCostTime")
     def init_cost_time(self) -> _builtins.int:
         """
-        Time-consuming to create.
+        (Int) Time-consuming to create.
         """
         return pulumi.get(self, "init_cost_time")
 
@@ -306,7 +306,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> _builtins.int:
         """
-        The count of instance.
+        (Int) The count of instance.
         """
         return pulumi.get(self, "instance_count")
 
@@ -314,7 +314,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of the MSE Cluster.
+        (String) ID of the MSE Cluster.
         """
         return pulumi.get(self, "instance_id")
 
@@ -330,7 +330,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="internetAddress")
     def internet_address(self) -> _builtins.str:
         """
-        The address of public network.
+        (String) The address of public network.
         """
         return pulumi.get(self, "internet_address")
 
@@ -338,7 +338,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="internetDomain")
     def internet_domain(self) -> _builtins.str:
         """
-        The domain of public network.
+        (String) The domain of public network.
         """
         return pulumi.get(self, "internet_domain")
 
@@ -346,7 +346,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="internetPort")
     def internet_port(self) -> _builtins.str:
         """
-        The port of public network.
+        (String) The port of public network.
         """
         return pulumi.get(self, "internet_port")
 
@@ -354,7 +354,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="intranetAddress")
     def intranet_address(self) -> _builtins.str:
         """
-        The address of private network.
+        (String) The address of private network.
         """
         return pulumi.get(self, "intranet_address")
 
@@ -362,7 +362,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="intranetDomain")
     def intranet_domain(self) -> _builtins.str:
         """
-        The domain of private network.
+        (String) The domain of private network.
         """
         return pulumi.get(self, "intranet_domain")
 
@@ -370,7 +370,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="intranetPort")
     def intranet_port(self) -> _builtins.str:
         """
-        The port of private network.
+        (String) The port of private network.
         """
         return pulumi.get(self, "intranet_port")
 
@@ -378,7 +378,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="memoryCapacity")
     def memory_capacity(self) -> _builtins.int:
         """
-        The memory size.
+        (Int) The memory size.
         """
         return pulumi.get(self, "memory_capacity")
 
@@ -386,7 +386,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="payInfo")
     def pay_info(self) -> _builtins.str:
         """
-        The type of payment.
+        (String) The type of payment.
         """
         return pulumi.get(self, "pay_info")
 
@@ -394,7 +394,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="pubNetworkFlow")
     def pub_network_flow(self) -> _builtins.str:
         """
-        The public network bandwidth.
+        (String) The public network bandwidth.
         """
         return pulumi.get(self, "pub_network_flow")
 
@@ -402,7 +402,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+        The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
         """
         return pulumi.get(self, "status")
 
@@ -419,14 +419,14 @@ class GetClustersClusterInstanceModelResult(dict):
                  single_tunnel_vip: _builtins.str,
                  vip: _builtins.str):
         """
-        :param _builtins.str health_status: The health status of the instance.
-        :param _builtins.str instance_type: (Deprecated from version 1.232.0)
-        :param _builtins.str internet_ip: The public IP address.
-        :param _builtins.str ip: The IP address of the instance.
-        :param _builtins.str pod_name: The name of the pod.
-        :param _builtins.str role: The role.
-        :param _builtins.str single_tunnel_vip: The single-thread IP address.
-        :param _builtins.str vip: (Deprecated from version 1.232.0)
+        :param _builtins.str health_status: (String) The health status of the instance.
+        :param _builtins.str instance_type: (String) The type of the instance node.
+        :param _builtins.str internet_ip: (String) The public IP address.
+        :param _builtins.str ip: (String) The IP address of the instance.
+        :param _builtins.str pod_name: (String) The name of the pod.
+        :param _builtins.str role: (String) The role.
+        :param _builtins.str single_tunnel_vip: (String) The single-thread IP address.
+        :param _builtins.str vip: (String) The virtual IP address of the instance node.
         """
         pulumi.set(__self__, "health_status", health_status)
         pulumi.set(__self__, "instance_type", instance_type)
@@ -441,7 +441,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter(name="healthStatus")
     def health_status(self) -> _builtins.str:
         """
-        The health status of the instance.
+        (String) The health status of the instance.
         """
         return pulumi.get(self, "health_status")
 
@@ -449,7 +449,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        (Deprecated from version 1.232.0)
+        (String) The type of the instance node.
         """
         return pulumi.get(self, "instance_type")
 
@@ -457,7 +457,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The public IP address.
+        (String) The public IP address.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -465,7 +465,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter
     def ip(self) -> _builtins.str:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip")
 
@@ -473,7 +473,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter(name="podName")
     def pod_name(self) -> _builtins.str:
         """
-        The name of the pod.
+        (String) The name of the pod.
         """
         return pulumi.get(self, "pod_name")
 
@@ -481,7 +481,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The role.
+        (String) The role.
         """
         return pulumi.get(self, "role")
 
@@ -489,7 +489,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter(name="singleTunnelVip")
     def single_tunnel_vip(self) -> _builtins.str:
         """
-        The single-thread IP address.
+        (String) The single-thread IP address.
         """
         return pulumi.get(self, "single_tunnel_vip")
 
@@ -497,7 +497,7 @@ class GetClustersClusterInstanceModelResult(dict):
     @pulumi.getter
     def vip(self) -> _builtins.str:
         """
-        (Deprecated from version 1.232.0)
+        (String) The virtual IP address of the instance node.
         """
         return pulumi.get(self, "vip")
 
@@ -514,14 +514,14 @@ class GetEngineNamespacesNamespaceResult(dict):
                  service_count: _builtins.str,
                  type: _builtins.int):
         """
-        :param _builtins.int config_count: The Number of Configuration of the Namespace.
-        :param _builtins.str id: The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
-        :param _builtins.str namespace_desc: The description of the Namespace.
-        :param _builtins.str namespace_id: The id of Namespace.
-        :param _builtins.str namespace_show_name: The name of the Namespace.
-        :param _builtins.int quota: The Quota of the Namespace.
-        :param _builtins.str service_count: The number of active services.
-        :param _builtins.int type: The type of the Namespace, the value is as follows:
+        :param _builtins.int config_count: (Int) The Number of Configuration of the Namespace.
+        :param _builtins.str id: (String) The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
+        :param _builtins.str namespace_desc: (String) The description of the Namespace.
+        :param _builtins.str namespace_id: (String) The id of Namespace.
+        :param _builtins.str namespace_show_name: (String) The name of the Namespace.
+        :param _builtins.int quota: (Int) The Quota of the Namespace.
+        :param _builtins.str service_count: (String) The number of active services.
+        :param _builtins.int type: (Int) The type of the Namespace, the value is as follows:
                - '0': Global Configuration.
                - '1': default namespace.
                - '2': Custom Namespace.
@@ -539,7 +539,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter(name="configCount")
     def config_count(self) -> _builtins.int:
         """
-        The Number of Configuration of the Namespace.
+        (Int) The Number of Configuration of the Namespace.
         """
         return pulumi.get(self, "config_count")
 
@@ -547,7 +547,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
+        (String) The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -555,7 +555,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceDesc")
     def namespace_desc(self) -> _builtins.str:
         """
-        The description of the Namespace.
+        (String) The description of the Namespace.
         """
         return pulumi.get(self, "namespace_desc")
 
@@ -563,7 +563,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> _builtins.str:
         """
-        The id of Namespace.
+        (String) The id of Namespace.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -571,7 +571,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceShowName")
     def namespace_show_name(self) -> _builtins.str:
         """
-        The name of the Namespace.
+        (String) The name of the Namespace.
         """
         return pulumi.get(self, "namespace_show_name")
 
@@ -579,7 +579,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter
     def quota(self) -> _builtins.int:
         """
-        The Quota of the Namespace.
+        (Int) The Quota of the Namespace.
         """
         return pulumi.get(self, "quota")
 
@@ -587,7 +587,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter(name="serviceCount")
     def service_count(self) -> _builtins.str:
         """
-        The number of active services.
+        (String) The number of active services.
         """
         return pulumi.get(self, "service_count")
 
@@ -595,7 +595,7 @@ class GetEngineNamespacesNamespaceResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.int:
         """
-        The type of the Namespace, the value is as follows:
+        (Int) The type of the Namespace, the value is as follows:
         - '0': Global Configuration.
         - '1': default namespace.
         - '2': Custom Namespace.
@@ -618,17 +618,17 @@ class GetGatewaysGatewayResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str backup_vswitch_id: The backup vswitch id.
+        :param _builtins.str backup_vswitch_id: (String) The backup vswitch id.
         :param _builtins.str gateway_name: The name of the Gateway.
-        :param _builtins.str gateway_unique_id: Gateway unique identification.
-        :param _builtins.str id: The ID of the Gateway.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.str replica: Number of Gateway Nodes.
+        :param _builtins.str gateway_unique_id: (String) Gateway unique identification.
+        :param _builtins.str id: (String) The ID of the Gateway.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.str replica: (String) Number of Gateway Nodes.
         :param Sequence['GetGatewaysGatewaySlbListArgs'] slb_lists: A list of gateway Slb.
-        :param _builtins.str spec: Gateway Node Specifications.
-        :param _builtins.str status: The status of the gateway.
-        :param _builtins.str vpc_id: The ID of the vpc.
-        :param _builtins.str vswitch_id: The ID of the vswitch.
+        :param _builtins.str spec: (String) Gateway Node Specifications.
+        :param _builtins.str status: The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
+        :param _builtins.str vpc_id: The ID of the VPC.
+        :param _builtins.str vswitch_id: (String) The ID of the vswitch.
         """
         pulumi.set(__self__, "backup_vswitch_id", backup_vswitch_id)
         pulumi.set(__self__, "gateway_name", gateway_name)
@@ -646,7 +646,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="backupVswitchId")
     def backup_vswitch_id(self) -> _builtins.str:
         """
-        The backup vswitch id.
+        (String) The backup vswitch id.
         """
         return pulumi.get(self, "backup_vswitch_id")
 
@@ -662,7 +662,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayUniqueId")
     def gateway_unique_id(self) -> _builtins.str:
         """
-        Gateway unique identification.
+        (String) Gateway unique identification.
         """
         return pulumi.get(self, "gateway_unique_id")
 
@@ -670,7 +670,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Gateway.
+        (String) The ID of the Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -678,7 +678,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -686,7 +686,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def replica(self) -> _builtins.str:
         """
-        Number of Gateway Nodes.
+        (String) Number of Gateway Nodes.
         """
         return pulumi.get(self, "replica")
 
@@ -702,7 +702,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        Gateway Node Specifications.
+        (String) Gateway Node Specifications.
         """
         return pulumi.get(self, "spec")
 
@@ -710,7 +710,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the gateway.
+        The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
         """
         return pulumi.get(self, "status")
 
@@ -718,7 +718,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the vpc.
+        The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -726,7 +726,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vswitch.
+        (String) The ID of the vswitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -743,14 +743,14 @@ class GetGatewaysGatewaySlbListResult(dict):
                  slb_port: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str associate_id: The associate id.
-        :param _builtins.str gateway_slb_mode: The Mode of the gateway slb.
-        :param _builtins.str gateway_slb_status: The Status of the gateway slb.
-        :param _builtins.str gmt_create: The creation time of the gateway slb.
-        :param _builtins.str slb_id: The ID of the gateway slb.
-        :param _builtins.str slb_ip: The ip of the gateway slb.
-        :param _builtins.str slb_port: The port of the gateway slb.
-        :param _builtins.str type: The type of the gateway slb.
+        :param _builtins.str associate_id: (String) The associate id.
+        :param _builtins.str gateway_slb_mode: (String) The Mode of the gateway slb.
+        :param _builtins.str gateway_slb_status: (String) The Status of the gateway slb.
+        :param _builtins.str gmt_create: (String) The creation time of the gateway slb.
+        :param _builtins.str slb_id: (String) The ID of the gateway slb.
+        :param _builtins.str slb_ip: (String) The ip of the gateway slb.
+        :param _builtins.str slb_port: (String) The port of the gateway slb.
+        :param _builtins.str type: (String) The type of the gateway slb.
         """
         pulumi.set(__self__, "associate_id", associate_id)
         pulumi.set(__self__, "gateway_slb_mode", gateway_slb_mode)
@@ -765,7 +765,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter(name="associateId")
     def associate_id(self) -> _builtins.str:
         """
-        The associate id.
+        (String) The associate id.
         """
         return pulumi.get(self, "associate_id")
 
@@ -773,7 +773,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter(name="gatewaySlbMode")
     def gateway_slb_mode(self) -> _builtins.str:
         """
-        The Mode of the gateway slb.
+        (String) The Mode of the gateway slb.
         """
         return pulumi.get(self, "gateway_slb_mode")
 
@@ -781,7 +781,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter(name="gatewaySlbStatus")
     def gateway_slb_status(self) -> _builtins.str:
         """
-        The Status of the gateway slb.
+        (String) The Status of the gateway slb.
         """
         return pulumi.get(self, "gateway_slb_status")
 
@@ -789,7 +789,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter(name="gmtCreate")
     def gmt_create(self) -> _builtins.str:
         """
-        The creation time of the gateway slb.
+        (String) The creation time of the gateway slb.
         """
         return pulumi.get(self, "gmt_create")
 
@@ -797,7 +797,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter(name="slbId")
     def slb_id(self) -> _builtins.str:
         """
-        The ID of the gateway slb.
+        (String) The ID of the gateway slb.
         """
         return pulumi.get(self, "slb_id")
 
@@ -805,7 +805,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter(name="slbIp")
     def slb_ip(self) -> _builtins.str:
         """
-        The ip of the gateway slb.
+        (String) The ip of the gateway slb.
         """
         return pulumi.get(self, "slb_ip")
 
@@ -813,7 +813,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter(name="slbPort")
     def slb_port(self) -> _builtins.str:
         """
-        The port of the gateway slb.
+        (String) The port of the gateway slb.
         """
         return pulumi.get(self, "slb_port")
 
@@ -821,7 +821,7 @@ class GetGatewaysGatewaySlbListResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the gateway slb.
+        (String) The type of the gateway slb.
         """
         return pulumi.get(self, "type")
 
@@ -842,16 +842,16 @@ class GetNacosConfigsConfigResult(dict):
                  type: _builtins.str):
         """
         :param _builtins.str app_name: The name of the application.
-        :param _builtins.str beta_ips: The list of IP addresses where the beta release of the configuration is performed.
-        :param _builtins.str content: The content of the configuration.
+        :param _builtins.str beta_ips: (String) The list of IP addresses where the beta release of the configuration is performed.
+        :param _builtins.str content: (String) The content of the configuration.
         :param _builtins.str data_id: The ID of the data.
-        :param _builtins.str desc: The description of the configuration.
-        :param _builtins.str encrypted_data_key: The encryption key.
+        :param _builtins.str desc: (String) The description of the configuration.
+        :param _builtins.str encrypted_data_key: (String) The encryption key.
         :param _builtins.str group: The ID of the group.
-        :param _builtins.str id: The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
-        :param _builtins.str md5: The message digest of the configuration.
+        :param _builtins.str id: (String) The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
+        :param _builtins.str md5: (String) The message digest of the configuration.
         :param _builtins.str tags: The tags of the configuration.
-        :param _builtins.str type: The format of the configuration. Supported formats include TEXT, JSON, and XML.
+        :param _builtins.str type: (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
         """
         pulumi.set(__self__, "app_name", app_name)
         pulumi.set(__self__, "beta_ips", beta_ips)
@@ -877,7 +877,7 @@ class GetNacosConfigsConfigResult(dict):
     @pulumi.getter(name="betaIps")
     def beta_ips(self) -> _builtins.str:
         """
-        The list of IP addresses where the beta release of the configuration is performed.
+        (String) The list of IP addresses where the beta release of the configuration is performed.
         """
         return pulumi.get(self, "beta_ips")
 
@@ -885,7 +885,7 @@ class GetNacosConfigsConfigResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The content of the configuration.
+        (String) The content of the configuration.
         """
         return pulumi.get(self, "content")
 
@@ -901,7 +901,7 @@ class GetNacosConfigsConfigResult(dict):
     @pulumi.getter
     def desc(self) -> _builtins.str:
         """
-        The description of the configuration.
+        (String) The description of the configuration.
         """
         return pulumi.get(self, "desc")
 
@@ -909,7 +909,7 @@ class GetNacosConfigsConfigResult(dict):
     @pulumi.getter(name="encryptedDataKey")
     def encrypted_data_key(self) -> _builtins.str:
         """
-        The encryption key.
+        (String) The encryption key.
         """
         return pulumi.get(self, "encrypted_data_key")
 
@@ -925,7 +925,7 @@ class GetNacosConfigsConfigResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
+        (String) The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
         """
         return pulumi.get(self, "id")
 
@@ -933,7 +933,7 @@ class GetNacosConfigsConfigResult(dict):
     @pulumi.getter
     def md5(self) -> _builtins.str:
         """
-        The message digest of the configuration.
+        (String) The message digest of the configuration.
         """
         return pulumi.get(self, "md5")
 
@@ -949,7 +949,7 @@ class GetNacosConfigsConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The format of the configuration. Supported formats include TEXT, JSON, and XML.
+        (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
         """
         return pulumi.get(self, "type")
 
@@ -965,11 +965,11 @@ class GetZnodesZnodeResult(dict):
                  znode_name: _builtins.str):
         """
         :param _builtins.str cluster_id: The ID of the Cluster.
-        :param _builtins.str data: The Node data.
-        :param _builtins.bool dir: Node list information, the value is as follows:
-        :param _builtins.str id: The ID of the Znode. The value formats as `<cluster_id>:<path>`.
+        :param _builtins.str data: (String) The Node data.
+        :param _builtins.bool dir: (Bool) Node list information, the value is as follows:
+        :param _builtins.str id: (String) The ID of the Znode. The value formats as `<cluster_id>:<path>`.
         :param _builtins.str path: The Node path.
-        :param _builtins.str znode_name: The Node name.
+        :param _builtins.str znode_name: (String) The Node name.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "data", data)
@@ -990,7 +990,7 @@ class GetZnodesZnodeResult(dict):
     @pulumi.getter
     def data(self) -> _builtins.str:
         """
-        The Node data.
+        (String) The Node data.
         """
         return pulumi.get(self, "data")
 
@@ -998,7 +998,7 @@ class GetZnodesZnodeResult(dict):
     @pulumi.getter
     def dir(self) -> _builtins.bool:
         """
-        Node list information, the value is as follows:
+        (Bool) Node list information, the value is as follows:
         """
         return pulumi.get(self, "dir")
 
@@ -1006,7 +1006,7 @@ class GetZnodesZnodeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Znode. The value formats as `<cluster_id>:<path>`.
+        (String) The ID of the Znode. The value formats as `<cluster_id>:<path>`.
         """
         return pulumi.get(self, "id")
 
@@ -1022,7 +1022,7 @@ class GetZnodesZnodeResult(dict):
     @pulumi.getter(name="znodeName")
     def znode_name(self) -> _builtins.str:
         """
-        The Node name.
+        (String) The Node name.
         """
         return pulumi.get(self, "znode_name")
 

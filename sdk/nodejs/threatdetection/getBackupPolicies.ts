@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0.
  *
  * ## Example Usage
  *
@@ -48,6 +48,9 @@ export function getBackupPolicies(args?: GetBackupPoliciesArgs, opts?: pulumi.In
  * A collection of arguments for invoking getBackupPolicies.
  */
 export interface GetBackupPoliciesArgs {
+    /**
+     * The page number. Must be greater than 0.
+     */
     currentPage?: number;
     /**
      * A list of Threat Detection Backup Policies IDs.
@@ -71,7 +74,7 @@ export interface GetBackupPoliciesArgs {
     outputFile?: string;
     pageSize?: number;
     /**
-     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      */
     status?: string;
 }
@@ -90,24 +93,24 @@ export interface GetBackupPoliciesResult {
     readonly name?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Threat Detection Backup Policy names.
+     * (List) A list of Threat Detection Backup Policy names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageSize?: number;
     /**
-     * A list of Threat Detection Backup policies. Each element contains the following attributes:
+     * A list of Threat Detection Backup policies.
      */
     readonly policies: outputs.threatdetection.GetBackupPoliciesPolicy[];
     /**
-     * The status of the anti-ransomware policy.
+     * (String) The status of the anti-ransomware policy.
      */
     readonly status?: string;
 }
 /**
  * This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0.
  *
  * ## Example Usage
  *
@@ -146,6 +149,9 @@ export function getBackupPoliciesOutput(args?: GetBackupPoliciesOutputArgs, opts
  * A collection of arguments for invoking getBackupPolicies.
  */
 export interface GetBackupPoliciesOutputArgs {
+    /**
+     * The page number. Must be greater than 0.
+     */
     currentPage?: pulumi.Input<number | undefined>;
     /**
      * A list of Threat Detection Backup Policies IDs.
@@ -169,7 +175,7 @@ export interface GetBackupPoliciesOutputArgs {
     outputFile?: pulumi.Input<string | undefined>;
     pageSize?: pulumi.Input<number | undefined>;
     /**
-     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      */
     status?: pulumi.Input<string | undefined>;
 }

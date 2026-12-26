@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetRulesSlbRuleResult
     {
         /// <summary>
-        /// Domain name in the HTTP request where the rule applies (e.g. "*.aliyun.com").
+        /// (String) Domain name in the HTTP request where the rule applies (e.g. "*.aliyun.com").
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// Rule ID.
+        /// (String) Rule ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Rule name.
+        /// (String) Rule name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// ID of the linked VServer group.
+        /// (String) ID of the linked VServer group.
         /// </summary>
         public readonly string ServerGroupId;
         /// <summary>
-        /// Path in the HTTP request where the rule applies (e.g. "/image").
+        /// (String) Path in the HTTP request where the rule applies (e.g. "/image").
         /// </summary>
         public readonly string Url;
 

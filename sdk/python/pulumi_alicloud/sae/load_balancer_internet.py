@@ -84,7 +84,7 @@ class _LoadBalancerInternetState:
         Input properties used for looking up and filtering LoadBalancerInternet resources.
 
         :param pulumi.Input[_builtins.str] app_id: The target application ID that needs to be bound to the SLB.
-        :param pulumi.Input[_builtins.str] internet_ip: Use designated public network SLBs that have been purchased to support non-shared instances.
+        :param pulumi.Input[_builtins.str] internet_ip: (String) Use designated public network SLBs that have been purchased to support non-shared instances.
         :param pulumi.Input[_builtins.str] internet_slb_id: The internet SLB ID.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerInternetInternetArgs']]] internets: The bound private network SLB. See `internet` below.
         """
@@ -113,7 +113,7 @@ class _LoadBalancerInternetState:
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Use designated public network SLBs that have been purchased to support non-shared instances.
+        (String) Use designated public network SLBs that have been purchased to support non-shared instances.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -385,7 +385,7 @@ class LoadBalancerInternet(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_id: The target application ID that needs to be bound to the SLB.
-        :param pulumi.Input[_builtins.str] internet_ip: Use designated public network SLBs that have been purchased to support non-shared instances.
+        :param pulumi.Input[_builtins.str] internet_ip: (String) Use designated public network SLBs that have been purchased to support non-shared instances.
         :param pulumi.Input[_builtins.str] internet_slb_id: The internet SLB ID.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerInternetInternetArgs', 'LoadBalancerInternetInternetArgsDict', 'outputs.LoadBalancerInternetInternet']]]] internets: The bound private network SLB. See `internet` below.
         """
@@ -425,7 +425,7 @@ class LoadBalancerInternet(pulumi.CustomResource):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        Use designated public network SLBs that have been purchased to support non-shared instances.
+        (String) Use designated public network SLBs that have been purchased to support non-shared instances.
         """
         return pulumi.get(self, "internet_ip")
 

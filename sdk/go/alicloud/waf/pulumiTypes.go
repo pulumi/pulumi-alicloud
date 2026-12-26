@@ -14,7 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type DomainLogHeader struct {
-	Key   *string `pulumi:"key"`
+	// The key of label.
+	Key *string `pulumi:"key"`
+	// The value of label.
 	Value *string `pulumi:"value"`
 }
 
@@ -30,7 +32,9 @@ type DomainLogHeaderInput interface {
 }
 
 type DomainLogHeaderArgs struct {
-	Key   pulumi.StringPtrInput `pulumi:"key"`
+	// The key of label.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The value of label.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -85,10 +89,12 @@ func (o DomainLogHeaderOutput) ToDomainLogHeaderOutputWithContext(ctx context.Co
 	return o
 }
 
+// The key of label.
 func (o DomainLogHeaderOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainLogHeader) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
+// The value of label.
 func (o DomainLogHeaderOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainLogHeader) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -114,20 +120,22 @@ func (o DomainLogHeaderArrayOutput) Index(i pulumi.IntInput) DomainLogHeaderOutp
 }
 
 type GetCertificatesCertificate struct {
-	// Certificate recording ID.
+	// (String) Certificate recording ID.
 	CertificateId string `pulumi:"certificateId"`
-	// Your certificate name.
+	// (String) Your certificate name.
 	CertificateName string `pulumi:"certificateName"`
-	// Certificate bound to the domain name.
+	// (String) Certificate bound to the domain name.
 	CommonName string `pulumi:"commonName"`
 	// WAF domain name.
 	Domain string `pulumi:"domain"`
-	// The ID of the Certificate.
+	// (String) The ID of the Certificate.
 	Id string `pulumi:"id"`
 	// WAF instance ID.
-	InstanceId string   `pulumi:"instanceId"`
-	IsUsing    bool     `pulumi:"isUsing"`
-	Sans       []string `pulumi:"sans"`
+	InstanceId string `pulumi:"instanceId"`
+	// (Bool) Indicates whether the certificate is in use.
+	IsUsing bool `pulumi:"isUsing"`
+	// (List) The Subject Alternative Names (SAN) of the certificate.
+	Sans []string `pulumi:"sans"`
 }
 
 // GetCertificatesCertificateInput is an input type that accepts GetCertificatesCertificateArgs and GetCertificatesCertificateOutput values.
@@ -142,20 +150,22 @@ type GetCertificatesCertificateInput interface {
 }
 
 type GetCertificatesCertificateArgs struct {
-	// Certificate recording ID.
+	// (String) Certificate recording ID.
 	CertificateId pulumi.StringInput `pulumi:"certificateId"`
-	// Your certificate name.
+	// (String) Your certificate name.
 	CertificateName pulumi.StringInput `pulumi:"certificateName"`
-	// Certificate bound to the domain name.
+	// (String) Certificate bound to the domain name.
 	CommonName pulumi.StringInput `pulumi:"commonName"`
 	// WAF domain name.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The ID of the Certificate.
+	// (String) The ID of the Certificate.
 	Id pulumi.StringInput `pulumi:"id"`
 	// WAF instance ID.
-	InstanceId pulumi.StringInput      `pulumi:"instanceId"`
-	IsUsing    pulumi.BoolInput        `pulumi:"isUsing"`
-	Sans       pulumi.StringArrayInput `pulumi:"sans"`
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (Bool) Indicates whether the certificate is in use.
+	IsUsing pulumi.BoolInput `pulumi:"isUsing"`
+	// (List) The Subject Alternative Names (SAN) of the certificate.
+	Sans pulumi.StringArrayInput `pulumi:"sans"`
 }
 
 func (GetCertificatesCertificateArgs) ElementType() reflect.Type {
@@ -209,17 +219,17 @@ func (o GetCertificatesCertificateOutput) ToGetCertificatesCertificateOutputWith
 	return o
 }
 
-// Certificate recording ID.
+// (String) Certificate recording ID.
 func (o GetCertificatesCertificateOutput) CertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.CertificateId }).(pulumi.StringOutput)
 }
 
-// Your certificate name.
+// (String) Your certificate name.
 func (o GetCertificatesCertificateOutput) CertificateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.CertificateName }).(pulumi.StringOutput)
 }
 
-// Certificate bound to the domain name.
+// (String) Certificate bound to the domain name.
 func (o GetCertificatesCertificateOutput) CommonName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.CommonName }).(pulumi.StringOutput)
 }
@@ -229,7 +239,7 @@ func (o GetCertificatesCertificateOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The ID of the Certificate.
+// (String) The ID of the Certificate.
 func (o GetCertificatesCertificateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -239,10 +249,12 @@ func (o GetCertificatesCertificateOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (Bool) Indicates whether the certificate is in use.
 func (o GetCertificatesCertificateOutput) IsUsing() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) bool { return v.IsUsing }).(pulumi.BoolOutput)
 }
 
+// (List) The Subject Alternative Names (SAN) of the certificate.
 func (o GetCertificatesCertificateOutput) Sans() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) []string { return v.Sans }).(pulumi.StringArrayOutput)
 }
@@ -268,43 +280,43 @@ func (o GetCertificatesCertificateArrayOutput) Index(i pulumi.IntInput) GetCerti
 }
 
 type GetDomainsDomain struct {
-	// The type of the WAF cluster.
+	// (String) The type of the WAF cluster.
 	ClusterType string `pulumi:"clusterType"`
-	// The CNAME record assigned by the WAF instance to the specified domain.
+	// (String) The CNAME record assigned by the WAF instance to the specified domain.
 	Cname string `pulumi:"cname"`
-	// The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
+	// (Int) The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 	ConnectionTime int `pulumi:"connectionTime"`
-	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+	// (String) Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
 	Domain string `pulumi:"domain"`
-	// Name of the domain.
+	// (String) Name of the domain.
 	DomainName string `pulumi:"domainName"`
-	// List of the HTTP 2.0 ports.
+	// (List) List of the HTTP 2.0 ports.
 	Http2Ports []string `pulumi:"http2Ports"`
-	// List of the HTTP ports.
+	// (List) List of the HTTP ports.
 	HttpPorts []string `pulumi:"httpPorts"`
-	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+	// (String) Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
 	HttpToUserIp string `pulumi:"httpToUserIp"`
-	// List of the HTTPS ports.
+	// (List) List of the HTTPS ports.
 	HttpsPorts []string `pulumi:"httpsPorts"`
-	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
+	// (String) Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 	HttpsRedirect string `pulumi:"httpsRedirect"`
-	// The ID of domain self ID, value as `domainName`.
+	// (String) The ID of domain self ID, value as `domainName`.
 	Id string `pulumi:"id"`
-	// Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
+	// (String) Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
 	IsAccessProduct string `pulumi:"isAccessProduct"`
-	// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
+	// (String) The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 	LoadBalancing string `pulumi:"loadBalancing"`
-	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
+	// The key-value pair that is used to mark the traffic that flows through WAF to the domain.
 	LogHeaders []GetDomainsDomainLogHeader `pulumi:"logHeaders"`
-	// The read timeout of a WAF exclusive cluster. Unit: seconds.
+	// (Int) The read timeout of a WAF exclusive cluster. Unit: seconds.
 	ReadTime int `pulumi:"readTime"`
 	// The ID of the resource group to which the queried domain belongs in Resource Management.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// List of the IP address or domain of the origin server to which the specified domain points.
+	// (List) List of the IP address or domain of the origin server to which the specified domain points.
 	SourceIps []string `pulumi:"sourceIps"`
-	// The system data identifier that is used to control optimistic locking.
+	// (Int) The system data identifier that is used to control optimistic locking.
 	Version int `pulumi:"version"`
-	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+	// (Int) The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
 	WriteTime int `pulumi:"writeTime"`
 }
 
@@ -320,43 +332,43 @@ type GetDomainsDomainInput interface {
 }
 
 type GetDomainsDomainArgs struct {
-	// The type of the WAF cluster.
+	// (String) The type of the WAF cluster.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The CNAME record assigned by the WAF instance to the specified domain.
+	// (String) The CNAME record assigned by the WAF instance to the specified domain.
 	Cname pulumi.StringInput `pulumi:"cname"`
-	// The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
+	// (Int) The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 	ConnectionTime pulumi.IntInput `pulumi:"connectionTime"`
-	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+	// (String) Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// Name of the domain.
+	// (String) Name of the domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// List of the HTTP 2.0 ports.
+	// (List) List of the HTTP 2.0 ports.
 	Http2Ports pulumi.StringArrayInput `pulumi:"http2Ports"`
-	// List of the HTTP ports.
+	// (List) List of the HTTP ports.
 	HttpPorts pulumi.StringArrayInput `pulumi:"httpPorts"`
-	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+	// (String) Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
 	HttpToUserIp pulumi.StringInput `pulumi:"httpToUserIp"`
-	// List of the HTTPS ports.
+	// (List) List of the HTTPS ports.
 	HttpsPorts pulumi.StringArrayInput `pulumi:"httpsPorts"`
-	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
+	// (String) Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 	HttpsRedirect pulumi.StringInput `pulumi:"httpsRedirect"`
-	// The ID of domain self ID, value as `domainName`.
+	// (String) The ID of domain self ID, value as `domainName`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
+	// (String) Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
 	IsAccessProduct pulumi.StringInput `pulumi:"isAccessProduct"`
-	// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
+	// (String) The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 	LoadBalancing pulumi.StringInput `pulumi:"loadBalancing"`
-	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
+	// The key-value pair that is used to mark the traffic that flows through WAF to the domain.
 	LogHeaders GetDomainsDomainLogHeaderArrayInput `pulumi:"logHeaders"`
-	// The read timeout of a WAF exclusive cluster. Unit: seconds.
+	// (Int) The read timeout of a WAF exclusive cluster. Unit: seconds.
 	ReadTime pulumi.IntInput `pulumi:"readTime"`
 	// The ID of the resource group to which the queried domain belongs in Resource Management.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// List of the IP address or domain of the origin server to which the specified domain points.
+	// (List) List of the IP address or domain of the origin server to which the specified domain points.
 	SourceIps pulumi.StringArrayInput `pulumi:"sourceIps"`
-	// The system data identifier that is used to control optimistic locking.
+	// (Int) The system data identifier that is used to control optimistic locking.
 	Version pulumi.IntInput `pulumi:"version"`
-	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+	// (Int) The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
 	WriteTime pulumi.IntInput `pulumi:"writeTime"`
 }
 
@@ -411,77 +423,77 @@ func (o GetDomainsDomainOutput) ToGetDomainsDomainOutputWithContext(ctx context.
 	return o
 }
 
-// The type of the WAF cluster.
+// (String) The type of the WAF cluster.
 func (o GetDomainsDomainOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The CNAME record assigned by the WAF instance to the specified domain.
+// (String) The CNAME record assigned by the WAF instance to the specified domain.
 func (o GetDomainsDomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Cname }).(pulumi.StringOutput)
 }
 
-// The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
+// (Int) The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 func (o GetDomainsDomainOutput) ConnectionTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomain) int { return v.ConnectionTime }).(pulumi.IntOutput)
 }
 
-// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+// (String) Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
 func (o GetDomainsDomainOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Name of the domain.
+// (String) Name of the domain.
 func (o GetDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// List of the HTTP 2.0 ports.
+// (List) List of the HTTP 2.0 ports.
 func (o GetDomainsDomainOutput) Http2Ports() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []string { return v.Http2Ports }).(pulumi.StringArrayOutput)
 }
 
-// List of the HTTP ports.
+// (List) List of the HTTP ports.
 func (o GetDomainsDomainOutput) HttpPorts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []string { return v.HttpPorts }).(pulumi.StringArrayOutput)
 }
 
-// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+// (String) Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
 func (o GetDomainsDomainOutput) HttpToUserIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.HttpToUserIp }).(pulumi.StringOutput)
 }
 
-// List of the HTTPS ports.
+// (List) List of the HTTPS ports.
 func (o GetDomainsDomainOutput) HttpsPorts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []string { return v.HttpsPorts }).(pulumi.StringArrayOutput)
 }
 
-// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
+// (String) Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 func (o GetDomainsDomainOutput) HttpsRedirect() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.HttpsRedirect }).(pulumi.StringOutput)
 }
 
-// The ID of domain self ID, value as `domainName`.
+// (String) The ID of domain self ID, value as `domainName`.
 func (o GetDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
+// (String) Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
 func (o GetDomainsDomainOutput) IsAccessProduct() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.IsAccessProduct }).(pulumi.StringOutput)
 }
 
-// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
+// (String) The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 func (o GetDomainsDomainOutput) LoadBalancing() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.LoadBalancing }).(pulumi.StringOutput)
 }
 
-// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
+// The key-value pair that is used to mark the traffic that flows through WAF to the domain.
 func (o GetDomainsDomainOutput) LogHeaders() GetDomainsDomainLogHeaderArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []GetDomainsDomainLogHeader { return v.LogHeaders }).(GetDomainsDomainLogHeaderArrayOutput)
 }
 
-// The read timeout of a WAF exclusive cluster. Unit: seconds.
+// (Int) The read timeout of a WAF exclusive cluster. Unit: seconds.
 func (o GetDomainsDomainOutput) ReadTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomain) int { return v.ReadTime }).(pulumi.IntOutput)
 }
@@ -491,17 +503,17 @@ func (o GetDomainsDomainOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// List of the IP address or domain of the origin server to which the specified domain points.
+// (List) List of the IP address or domain of the origin server to which the specified domain points.
 func (o GetDomainsDomainOutput) SourceIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []string { return v.SourceIps }).(pulumi.StringArrayOutput)
 }
 
-// The system data identifier that is used to control optimistic locking.
+// (Int) The system data identifier that is used to control optimistic locking.
 func (o GetDomainsDomainOutput) Version() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomain) int { return v.Version }).(pulumi.IntOutput)
 }
 
-// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+// (Int) The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
 func (o GetDomainsDomainOutput) WriteTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomain) int { return v.WriteTime }).(pulumi.IntOutput)
 }
@@ -527,9 +539,9 @@ func (o GetDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetDomainsDomainOu
 }
 
 type GetDomainsDomainLogHeader struct {
-	// The key of label.
+	// (String) The key of label.
 	Key string `pulumi:"key"`
-	// The value of label.
+	// (String) The value of label.
 	Value string `pulumi:"value"`
 }
 
@@ -545,9 +557,9 @@ type GetDomainsDomainLogHeaderInput interface {
 }
 
 type GetDomainsDomainLogHeaderArgs struct {
-	// The key of label.
+	// (String) The key of label.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The value of label.
+	// (String) The value of label.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -602,12 +614,12 @@ func (o GetDomainsDomainLogHeaderOutput) ToGetDomainsDomainLogHeaderOutputWithCo
 	return o
 }
 
-// The key of label.
+// (String) The key of label.
 func (o GetDomainsDomainLogHeaderOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainLogHeader) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The value of label.
+// (String) The value of label.
 func (o GetDomainsDomainLogHeaderOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainLogHeader) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -633,20 +645,21 @@ func (o GetDomainsDomainLogHeaderArrayOutput) Index(i pulumi.IntInput) GetDomain
 }
 
 type GetInstancesInstance struct {
-	// The timestamp (in seconds) indicating when the WAF instance expires.
+	// (Int) The timestamp (in seconds) indicating when the WAF instance expires.
 	EndDate int `pulumi:"endDate"`
-	// The ID of the WAF instance.
+	// (String) The ID of the WAF instance.
 	Id string `pulumi:"id"`
-	// Indicates whether the WAF instance has overdue payments.
+	// (Int) Indicates whether the WAF instance has overdue payments.
 	InDebt int `pulumi:"inDebt"`
-	// The ID of WAF the instance.
+	// (String) The ID of WAF the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The number of days before the trial period of the WAF instance expires.
+	// (Int) The number of days before the trial period of the WAF instance expires.
 	RemainDay int `pulumi:"remainDay"`
 	// The status of WAF instance to filter results. Optional value: `0`: The instance has expired, `1` : The instance has not expired and is working properly.
-	Status           int    `pulumi:"status"`
+	Status int `pulumi:"status"`
+	// (String) The billing method of the WAF instance.
 	SubscriptionType string `pulumi:"subscriptionType"`
-	// Indicates whether this is a trial instance.
+	// (Int) Indicates whether this is a trial instance.
 	Trial int `pulumi:"trial"`
 }
 
@@ -662,20 +675,21 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The timestamp (in seconds) indicating when the WAF instance expires.
+	// (Int) The timestamp (in seconds) indicating when the WAF instance expires.
 	EndDate pulumi.IntInput `pulumi:"endDate"`
-	// The ID of the WAF instance.
+	// (String) The ID of the WAF instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether the WAF instance has overdue payments.
+	// (Int) Indicates whether the WAF instance has overdue payments.
 	InDebt pulumi.IntInput `pulumi:"inDebt"`
-	// The ID of WAF the instance.
+	// (String) The ID of WAF the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The number of days before the trial period of the WAF instance expires.
+	// (Int) The number of days before the trial period of the WAF instance expires.
 	RemainDay pulumi.IntInput `pulumi:"remainDay"`
 	// The status of WAF instance to filter results. Optional value: `0`: The instance has expired, `1` : The instance has not expired and is working properly.
-	Status           pulumi.IntInput    `pulumi:"status"`
+	Status pulumi.IntInput `pulumi:"status"`
+	// (String) The billing method of the WAF instance.
 	SubscriptionType pulumi.StringInput `pulumi:"subscriptionType"`
-	// Indicates whether this is a trial instance.
+	// (Int) Indicates whether this is a trial instance.
 	Trial pulumi.IntInput `pulumi:"trial"`
 }
 
@@ -730,27 +744,27 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The timestamp (in seconds) indicating when the WAF instance expires.
+// (Int) The timestamp (in seconds) indicating when the WAF instance expires.
 func (o GetInstancesInstanceOutput) EndDate() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.EndDate }).(pulumi.IntOutput)
 }
 
-// The ID of the WAF instance.
+// (String) The ID of the WAF instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether the WAF instance has overdue payments.
+// (Int) Indicates whether the WAF instance has overdue payments.
 func (o GetInstancesInstanceOutput) InDebt() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.InDebt }).(pulumi.IntOutput)
 }
 
-// The ID of WAF the instance.
+// (String) The ID of WAF the instance.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The number of days before the trial period of the WAF instance expires.
+// (Int) The number of days before the trial period of the WAF instance expires.
 func (o GetInstancesInstanceOutput) RemainDay() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.RemainDay }).(pulumi.IntOutput)
 }
@@ -760,11 +774,12 @@ func (o GetInstancesInstanceOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Status }).(pulumi.IntOutput)
 }
 
+// (String) The billing method of the WAF instance.
 func (o GetInstancesInstanceOutput) SubscriptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SubscriptionType }).(pulumi.StringOutput)
 }
 
-// Indicates whether this is a trial instance.
+// (Int) Indicates whether this is a trial instance.
 func (o GetInstancesInstanceOutput) Trial() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Trial }).(pulumi.IntOutput)
 }

@@ -168,10 +168,6 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
     /**
      * Database type, value:
-     * - **alisql**
-     * - **tair**
-     * - **mssql**
-     *   Must be consistent with the parent resource cluster engine attributes.
      * 
      */
     @Import(name="engine", required=true)
@@ -179,10 +175,6 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
     /**
      * @return Database type, value:
-     * - **alisql**
-     * - **tair**
-     * - **mssql**
-     *   Must be consistent with the parent resource cluster engine attributes.
      * 
      */
     public Output<String> engine() {
@@ -191,6 +183,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
     /**
      * The ID of the custom image.
+     * 
      * &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
      * 
      */
@@ -199,6 +192,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
     /**
      * @return The ID of the custom image.
+     * 
      * &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
      * 
      */
@@ -207,14 +201,14 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+     * Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+     * @return Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     public Optional<Output<String>> internetChargeType() {
@@ -222,14 +216,14 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+     * The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
      * 
      */
     @Import(name="internetMaxBandwidthOut")
     private @Nullable Output<Integer> internetMaxBandwidthOut;
 
     /**
-     * @return The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+     * @return The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
      * 
      */
     public Optional<Output<Integer>> internetMaxBandwidthOut() {
@@ -256,6 +250,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
      * - Length is 8~30 characters.
      * - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
      * - Special symbol &#39;()&#92;&#39; ~! {@literal @}#$%^&amp; *-_+ =|{}[]:;&#39;,.? /&#39;
+     * 
      * &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
      * 
      */
@@ -267,6 +262,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
      * - Length is 8~30 characters.
      * - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
      * - Special symbol &#39;()&#92;&#39; ~! {@literal @}#$%^&amp; *-_+ =|{}[]:;&#39;,.? /&#39;
+     * 
      * &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
      * 
      */
@@ -278,6 +274,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
      * Whether to use the default password of the image.
      * - **false**: (default)Do not use
      * - **true**: Use
+     * 
      * &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
      * 
      */
@@ -288,6 +285,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
      * @return Whether to use the default password of the image.
      * - **false**: (default)Do not use
      * - **true**: Use
+     * 
      * &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
      * 
      */
@@ -296,14 +294,14 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The Payment type. Currently, only **Subscription** is supported.
+     * The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The Payment type. Currently, only **Subscription** is supported.
+     * @return The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -311,14 +309,14 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Duration of purchase.
+     * Duration of purchase. Default value: `1`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<String> period;
 
     /**
-     * @return Duration of purchase.
+     * @return Duration of purchase. Default value: `1`.
      * 
      */
     public Optional<Output<String>> period() {
@@ -326,14 +324,14 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The subscription type. Currently, only **Monthly** (subscription) is supported.
+     * The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
      * 
      */
     @Import(name="periodType")
     private @Nullable Output<String> periodType;
 
     /**
-     * @return The subscription type. Currently, only **Monthly** (subscription) is supported.
+     * @return The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
      * 
      */
     public Optional<Output<String>> periodType() {
@@ -705,10 +703,6 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
         /**
          * @param engine Database type, value:
-         * - **alisql**
-         * - **tair**
-         * - **mssql**
-         *   Must be consistent with the parent resource cluster engine attributes.
          * 
          * @return builder
          * 
@@ -720,10 +714,6 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
         /**
          * @param engine Database type, value:
-         * - **alisql**
-         * - **tair**
-         * - **mssql**
-         *   Must be consistent with the parent resource cluster engine attributes.
          * 
          * @return builder
          * 
@@ -734,6 +724,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
         /**
          * @param imageId The ID of the custom image.
+         * 
          * &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
          * 
          * @return builder
@@ -746,6 +737,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
 
         /**
          * @param imageId The ID of the custom image.
+         * 
          * &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
          * 
          * @return builder
@@ -756,7 +748,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param internetChargeType Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+         * @param internetChargeType Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -767,7 +759,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param internetChargeType Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+         * @param internetChargeType Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -777,7 +769,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param internetMaxBandwidthOut The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+         * @param internetMaxBandwidthOut The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
          * 
          * @return builder
          * 
@@ -788,7 +780,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param internetMaxBandwidthOut The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+         * @param internetMaxBandwidthOut The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
          * 
          * @return builder
          * 
@@ -823,6 +815,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
          * - Length is 8~30 characters.
          * - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
          * - Special symbol &#39;()&#92;&#39; ~! {@literal @}#$%^&amp; *-_+ =|{}[]:;&#39;,.? /&#39;
+         * 
          * &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
          * 
          * @return builder
@@ -838,6 +831,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
          * - Length is 8~30 characters.
          * - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
          * - Special symbol &#39;()&#92;&#39; ~! {@literal @}#$%^&amp; *-_+ =|{}[]:;&#39;,.? /&#39;
+         * 
          * &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
          * 
          * @return builder
@@ -851,6 +845,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
          * @param passwordInherit Whether to use the default password of the image.
          * - **false**: (default)Do not use
          * - **true**: Use
+         * 
          * &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
          * 
          * @return builder
@@ -865,6 +860,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
          * @param passwordInherit Whether to use the default password of the image.
          * - **false**: (default)Do not use
          * - **true**: Use
+         * 
          * &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
          * 
          * @return builder
@@ -875,7 +871,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param paymentType The Payment type. Currently, only **Subscription** is supported.
+         * @param paymentType The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -886,7 +882,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param paymentType The Payment type. Currently, only **Subscription** is supported.
+         * @param paymentType The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -896,7 +892,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param period Duration of purchase.
+         * @param period Duration of purchase. Default value: `1`.
          * 
          * @return builder
          * 
@@ -907,7 +903,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param period Duration of purchase.
+         * @param period Duration of purchase. Default value: `1`.
          * 
          * @return builder
          * 
@@ -917,7 +913,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param periodType The subscription type. Currently, only **Monthly** (subscription) is supported.
+         * @param periodType The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
          * 
          * @return builder
          * 
@@ -928,7 +924,7 @@ public final class DedicatedPropreHostArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param periodType The subscription type. Currently, only **Monthly** (subscription) is supported.
+         * @param periodType The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
          * 
          * @return builder
          * 

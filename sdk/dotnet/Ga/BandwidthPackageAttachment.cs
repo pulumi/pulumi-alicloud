@@ -74,19 +74,21 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> AcceleratorId { get; private set; } = null!;
 
         /// <summary>
-        /// Accelerators bound with current Bandwidth Package.
+        /// (List) Accelerators bound with current Bandwidth Package.
         /// </summary>
         [Output("accelerators")]
         public Output<ImmutableArray<string>> Accelerators { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `BandwidthPackageId` can be modified.
+        /// The ID of the Bandwidth Package.
+        /// 
+        /// &gt; **NOTE:** From version 1.192.0, `BandwidthPackageId` can be modified.
         /// </summary>
         [Output("bandwidthPackageId")]
         public Output<string> BandwidthPackageId { get; private set; } = null!;
 
         /// <summary>
-        /// State of Bandwidth Package.
+        /// (String) State of Bandwidth Package.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -144,7 +146,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string> AcceleratorId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `BandwidthPackageId` can be modified.
+        /// The ID of the Bandwidth Package.
+        /// 
+        /// &gt; **NOTE:** From version 1.192.0, `BandwidthPackageId` can be modified.
         /// </summary>
         [Input("bandwidthPackageId", required: true)]
         public Input<string> BandwidthPackageId { get; set; } = null!;
@@ -167,7 +171,7 @@ namespace Pulumi.AliCloud.Ga
         private InputList<string>? _accelerators;
 
         /// <summary>
-        /// Accelerators bound with current Bandwidth Package.
+        /// (List) Accelerators bound with current Bandwidth Package.
         /// </summary>
         public InputList<string> Accelerators
         {
@@ -176,13 +180,15 @@ namespace Pulumi.AliCloud.Ga
         }
 
         /// <summary>
-        /// The ID of the Bandwidth Package. **NOTE:** From version 1.192.0, `BandwidthPackageId` can be modified.
+        /// The ID of the Bandwidth Package.
+        /// 
+        /// &gt; **NOTE:** From version 1.192.0, `BandwidthPackageId` can be modified.
         /// </summary>
         [Input("bandwidthPackageId")]
         public Input<string>? BandwidthPackageId { get; set; }
 
         /// <summary>
-        /// State of Bandwidth Package.
+        /// (String) State of Bandwidth Package.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

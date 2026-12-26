@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RouteBackendService {
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     private @Nullable String name;
@@ -23,7 +23,7 @@ public final class RouteBackendService {
      */
     private @Nullable Integer port;
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     private @Nullable String protocol;
@@ -45,7 +45,7 @@ public final class RouteBackendService {
 
     private RouteBackendService() {}
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<String> name() {
@@ -59,7 +59,7 @@ public final class RouteBackendService {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     public Optional<String> protocol() {

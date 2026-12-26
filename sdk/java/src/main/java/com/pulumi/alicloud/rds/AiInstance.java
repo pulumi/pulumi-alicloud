@@ -111,14 +111,14 @@ public class AiInstance extends com.pulumi.resources.CustomResource {
         return this.appName;
     }
     /**
-     * Application type. Currently, only `supabase` is supported.
+     * Application type. Supported values:
      * 
      */
     @Export(name="appType", refs={String.class}, tree="[0]")
     private Output<String> appType;
 
     /**
-     * @return Application type. Currently, only `supabase` is supported.
+     * @return Application type. Supported values:
      * 
      */
     public Output<String> appType() {

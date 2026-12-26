@@ -15,6 +15,12 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'CustomRoleDeniedPolicyArgs',
+    'CustomRoleDeniedPolicyArgsDict',
+    'CustomRolePolicyArgs',
+    'CustomRolePolicyArgsDict',
+    'CustomRoleTimeoutsArgs',
+    'CustomRoleTimeoutsArgsDict',
     'DeploymentArtifactArgs',
     'DeploymentArtifactArgsDict',
     'DeploymentArtifactJarArtifactArgs',
@@ -63,18 +69,212 @@ __all__ = [
     'JobStatusFailureArgsDict',
     'JobStatusRunningArgs',
     'JobStatusRunningArgsDict',
+    'VvpInstanceDefaultNamespaceResourceSpecArgs',
+    'VvpInstanceDefaultNamespaceResourceSpecArgsDict',
     'VvpInstanceResourceSpecArgs',
     'VvpInstanceResourceSpecArgsDict',
     'VvpInstanceStorageArgs',
     'VvpInstanceStorageArgsDict',
     'VvpInstanceStorageOssArgs',
     'VvpInstanceStorageOssArgsDict',
+    'VvpNamespaceElasticResourceSpecArgs',
+    'VvpNamespaceElasticResourceSpecArgsDict',
+    'VvpNamespaceGuaranteedResourceSpecArgs',
+    'VvpNamespaceGuaranteedResourceSpecArgsDict',
+    'VvpNamespaceResourceSpecArgs',
+    'VvpNamespaceResourceSpecArgsDict',
+    'VvpNamespaceResourceUsedArgs',
+    'VvpNamespaceResourceUsedArgsDict',
+    'VvpNamespaceTimeoutsArgs',
+    'VvpNamespaceTimeoutsArgsDict',
 ]
+
+class CustomRoleDeniedPolicyArgsDict(TypedDict):
+    policy_id: pulumi.Input[_builtins.str]
+    """
+    (String) The ID of the denied policy.
+    """
+    policy_name: pulumi.Input[_builtins.str]
+    """
+    (String) The name of the denied policy.
+    """
+
+@pulumi.input_type
+class CustomRoleDeniedPolicyArgs:
+    def __init__(__self__, *,
+                 policy_id: pulumi.Input[_builtins.str],
+                 policy_name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] policy_id: (String) The ID of the denied policy.
+        :param pulumi.Input[_builtins.str] policy_name: (String) The name of the denied policy.
+        """
+        pulumi.set(__self__, "policy_id", policy_id)
+        pulumi.set(__self__, "policy_name", policy_name)
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ID of the denied policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @policy_id.setter
+    def policy_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The name of the denied policy.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_name", value)
+
+
+class CustomRolePolicyArgsDict(TypedDict):
+    policy_id: pulumi.Input[_builtins.str]
+    """
+    (String) The ID of the denied policy.
+    """
+    policy_name: pulumi.Input[_builtins.str]
+    """
+    (String) The name of the denied policy.
+    """
+    source: pulumi.Input[_builtins.str]
+    """
+    (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+    """
+
+@pulumi.input_type
+class CustomRolePolicyArgs:
+    def __init__(__self__, *,
+                 policy_id: pulumi.Input[_builtins.str],
+                 policy_name: pulumi.Input[_builtins.str],
+                 source: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] policy_id: (String) The ID of the denied policy.
+        :param pulumi.Input[_builtins.str] policy_name: (String) The name of the denied policy.
+        :param pulumi.Input[_builtins.str] source: (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+        """
+        pulumi.set(__self__, "policy_id", policy_id)
+        pulumi.set(__self__, "policy_name", policy_name)
+        pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ID of the denied policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @policy_id.setter
+    def policy_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The name of the denied policy.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source", value)
+
+
+class CustomRoleTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class CustomRoleTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
 
 class DeploymentArtifactArgsDict(TypedDict):
     kind: pulumi.Input[_builtins.str]
     """
-    Artifact type
+    Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
     """
     jar_artifact: NotRequired[pulumi.Input[Optional['DeploymentArtifactJarArtifactArgsDict']]]
     """
@@ -97,7 +297,7 @@ class DeploymentArtifactArgs:
                  python_artifact: pulumi.Input[Optional['DeploymentArtifactPythonArtifactArgs']] = None,
                  sql_artifact: pulumi.Input[Optional['DeploymentArtifactSqlArtifactArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] kind: Artifact type
+        :param pulumi.Input[_builtins.str] kind: Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
         :param pulumi.Input['DeploymentArtifactJarArtifactArgs'] jar_artifact: JarArtifact See `jar_artifact` below.
         :param pulumi.Input['DeploymentArtifactPythonArtifactArgs'] python_artifact: PythonArtifact See `python_artifact` below.
         :param pulumi.Input['DeploymentArtifactSqlArtifactArgs'] sql_artifact: SqlArtifact See `sql_artifact` below.
@@ -114,7 +314,7 @@ class DeploymentArtifactArgs:
     @pulumi.getter
     def kind(self) -> pulumi.Input[_builtins.str]:
         """
-        Artifact type
+        Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
         """
         return pulumi.get(self, "kind")
 
@@ -590,7 +790,7 @@ class DeploymentBatchResourceSettingBasicResourceSettingTaskmanagerResourceSetti
 class DeploymentDeploymentTargetArgsDict(TypedDict):
     mode: pulumi.Input[_builtins.str]
     """
-    Deployment mode, valid values: PER_JOB or SESSION
+    Deployment mode, valid values: `PER_JOB` or `SESSION`
     """
     name: pulumi.Input[_builtins.str]
     """
@@ -603,7 +803,7 @@ class DeploymentDeploymentTargetArgs:
                  mode: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] mode: Deployment mode, valid values: PER_JOB or SESSION
+        :param pulumi.Input[_builtins.str] mode: Deployment mode, valid values: `PER_JOB` or `SESSION`
         :param pulumi.Input[_builtins.str] name: Deployment target name
         """
         pulumi.set(__self__, "mode", mode)
@@ -613,7 +813,7 @@ class DeploymentDeploymentTargetArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[_builtins.str]:
         """
-        Deployment mode, valid values: PER_JOB or SESSION
+        Deployment mode, valid values: `PER_JOB` or `SESSION`
         """
         return pulumi.get(self, "mode")
 
@@ -881,7 +1081,7 @@ class DeploymentStreamingResourceSettingArgsDict(TypedDict):
     """
     resource_setting_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Resource mode used in streaming mode, valid values: BASIC or EXPERT
+    Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
     """
 
 @pulumi.input_type
@@ -893,7 +1093,7 @@ class DeploymentStreamingResourceSettingArgs:
         """
         :param pulumi.Input['DeploymentStreamingResourceSettingBasicResourceSettingArgs'] basic_resource_setting: Resource settings for basic mode See `basic_resource_setting` below.
         :param pulumi.Input['DeploymentStreamingResourceSettingExpertResourceSettingArgs'] expert_resource_setting: Expert mode resource settings See `expert_resource_setting` below.
-        :param pulumi.Input[_builtins.str] resource_setting_mode: Resource mode used in streaming mode, valid values: BASIC or EXPERT
+        :param pulumi.Input[_builtins.str] resource_setting_mode: Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
         """
         if basic_resource_setting is not None:
             pulumi.set(__self__, "basic_resource_setting", basic_resource_setting)
@@ -930,7 +1130,7 @@ class DeploymentStreamingResourceSettingArgs:
     @pulumi.getter(name="resourceSettingMode")
     def resource_setting_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource mode used in streaming mode, valid values: BASIC or EXPERT
+        Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
         """
         return pulumi.get(self, "resource_setting_mode")
 
@@ -1186,7 +1386,7 @@ class JobRestoreStrategyArgsDict(TypedDict):
     """
     kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Restore type
+    Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
     """
     savepoint_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1203,7 +1403,7 @@ class JobRestoreStrategyArgs:
         """
         :param pulumi.Input[_builtins.bool] allow_non_restored_state: Stateless startup
         :param pulumi.Input[_builtins.int] job_start_time_in_ms: Stateless start time. When stateless start is selected, you can set this parameter to enable all source tables that support startTime to read data from this time.
-        :param pulumi.Input[_builtins.str] kind: Restore type
+        :param pulumi.Input[_builtins.str] kind: Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
         :param pulumi.Input[_builtins.str] savepoint_id: SavepointId
         """
         if allow_non_restored_state is not None:
@@ -1243,7 +1443,7 @@ class JobRestoreStrategyArgs:
     @pulumi.getter
     def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Restore type
+        Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
         """
         return pulumi.get(self, "kind")
 
@@ -1275,11 +1475,11 @@ class JobStatusArgsDict(TypedDict):
     """
     health_score: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Job Run Health Score
+    (Int) Job Run Health Score
     """
     risk_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Risk level, which indicates the risk level of the operation status of the job.
+    (String) Risk level, which indicates the risk level of the operation status of the job.
     """
     running: NotRequired[pulumi.Input[Optional['JobStatusRunningArgsDict']]]
     """
@@ -1297,8 +1497,8 @@ class JobStatusArgs:
         """
         :param pulumi.Input[_builtins.str] current_job_status: Job current status
         :param pulumi.Input['JobStatusFailureArgs'] failure: Job failure information
-        :param pulumi.Input[_builtins.int] health_score: Job Run Health Score
-        :param pulumi.Input[_builtins.str] risk_level: Risk level, which indicates the risk level of the operation status of the job.
+        :param pulumi.Input[_builtins.int] health_score: (Int) Job Run Health Score
+        :param pulumi.Input[_builtins.str] risk_level: (String) Risk level, which indicates the risk level of the operation status of the job.
         :param pulumi.Input['JobStatusRunningArgs'] running: job running status, which has value when the job is Running.
         """
         if current_job_status is not None:
@@ -1340,7 +1540,7 @@ class JobStatusArgs:
     @pulumi.getter(name="healthScore")
     def health_score(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Job Run Health Score
+        (Int) Job Run Health Score
         """
         return pulumi.get(self, "health_score")
 
@@ -1352,7 +1552,7 @@ class JobStatusArgs:
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Risk level, which indicates the risk level of the operation status of the job.
+        (String) Risk level, which indicates the risk level of the operation status of the job.
         """
         return pulumi.get(self, "risk_level")
 
@@ -1376,15 +1576,15 @@ class JobStatusArgs:
 class JobStatusFailureArgsDict(TypedDict):
     failed_at: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Job failure time
+    (Int) Job failure time
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Failure Information Details
+    (String) Failure Information Details
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Failure Reason
+    (String) Failure Reason
     """
 
 @pulumi.input_type
@@ -1394,9 +1594,9 @@ class JobStatusFailureArgs:
                  message: pulumi.Input[Optional[_builtins.str]] = None,
                  reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] failed_at: Job failure time
-        :param pulumi.Input[_builtins.str] message: Failure Information Details
-        :param pulumi.Input[_builtins.str] reason: Failure Reason
+        :param pulumi.Input[_builtins.int] failed_at: (Int) Job failure time
+        :param pulumi.Input[_builtins.str] message: (String) Failure Information Details
+        :param pulumi.Input[_builtins.str] reason: (String) Failure Reason
         """
         if failed_at is not None:
             pulumi.set(__self__, "failed_at", failed_at)
@@ -1409,7 +1609,7 @@ class JobStatusFailureArgs:
     @pulumi.getter(name="failedAt")
     def failed_at(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Job failure time
+        (Int) Job failure time
         """
         return pulumi.get(self, "failed_at")
 
@@ -1421,7 +1621,7 @@ class JobStatusFailureArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Failure Information Details
+        (String) Failure Information Details
         """
         return pulumi.get(self, "message")
 
@@ -1433,7 +1633,7 @@ class JobStatusFailureArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Failure Reason
+        (String) Failure Reason
         """
         return pulumi.get(self, "reason")
 
@@ -1445,11 +1645,11 @@ class JobStatusFailureArgs:
 class JobStatusRunningArgsDict(TypedDict):
     observed_flink_job_restarts: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of job restarts
+    (Int) Number of job restarts
     """
     observed_flink_job_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Flink job status
+    (String) Flink job status
     """
 
 @pulumi.input_type
@@ -1458,8 +1658,8 @@ class JobStatusRunningArgs:
                  observed_flink_job_restarts: pulumi.Input[Optional[_builtins.int]] = None,
                  observed_flink_job_status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] observed_flink_job_restarts: Number of job restarts
-        :param pulumi.Input[_builtins.str] observed_flink_job_status: Flink job status
+        :param pulumi.Input[_builtins.int] observed_flink_job_restarts: (Int) Number of job restarts
+        :param pulumi.Input[_builtins.str] observed_flink_job_status: (String) Flink job status
         """
         if observed_flink_job_restarts is not None:
             pulumi.set(__self__, "observed_flink_job_restarts", observed_flink_job_restarts)
@@ -1470,7 +1670,7 @@ class JobStatusRunningArgs:
     @pulumi.getter(name="observedFlinkJobRestarts")
     def observed_flink_job_restarts(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of job restarts
+        (Int) Number of job restarts
         """
         return pulumi.get(self, "observed_flink_job_restarts")
 
@@ -1482,13 +1682,62 @@ class JobStatusRunningArgs:
     @pulumi.getter(name="observedFlinkJobStatus")
     def observed_flink_job_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Flink job status
+        (String) Flink job status
         """
         return pulumi.get(self, "observed_flink_job_status")
 
     @observed_flink_job_status.setter
     def observed_flink_job_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "observed_flink_job_status", value)
+
+
+class VvpInstanceDefaultNamespaceResourceSpecArgsDict(TypedDict):
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of CPUs.
+    """
+    memory_gb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The memory size.
+    """
+
+@pulumi.input_type
+class VvpInstanceDefaultNamespaceResourceSpecArgs:
+    def __init__(__self__, *,
+                 cpu: pulumi.Input[Optional[_builtins.int]] = None,
+                 memory_gb: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] cpu: The number of CPUs.
+        :param pulumi.Input[_builtins.int] memory_gb: The memory size.
+        """
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if memory_gb is not None:
+            pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of CPUs.
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The memory size.
+        """
+        return pulumi.get(self, "memory_gb")
+
+    @memory_gb.setter
+    def memory_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "memory_gb", value)
 
 
 class VvpInstanceResourceSpecArgsDict(TypedDict):
@@ -1594,5 +1843,281 @@ class VvpInstanceStorageOssArgs:
     @bucket.setter
     def bucket(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "bucket", value)
+
+
+class VvpNamespaceElasticResourceSpecArgsDict(TypedDict):
+    cpu: pulumi.Input[_builtins.int]
+    """
+    (Computed, Float) The used CPU cores.
+    """
+    memory_gb: pulumi.Input[_builtins.int]
+    """
+    (Computed, Float) The used memory size in GB.
+    """
+
+@pulumi.input_type
+class VvpNamespaceElasticResourceSpecArgs:
+    def __init__(__self__, *,
+                 cpu: pulumi.Input[_builtins.int],
+                 memory_gb: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] cpu: (Computed, Float) The used CPU cores.
+        :param pulumi.Input[_builtins.int] memory_gb: (Computed, Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[_builtins.int]:
+        """
+        (Computed, Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> pulumi.Input[_builtins.int]:
+        """
+        (Computed, Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+    @memory_gb.setter
+    def memory_gb(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "memory_gb", value)
+
+
+class VvpNamespaceGuaranteedResourceSpecArgsDict(TypedDict):
+    cpu: pulumi.Input[_builtins.int]
+    """
+    (Computed, Float) The used CPU cores.
+    """
+    memory_gb: pulumi.Input[_builtins.int]
+    """
+    (Computed, Float) The used memory size in GB.
+    """
+
+@pulumi.input_type
+class VvpNamespaceGuaranteedResourceSpecArgs:
+    def __init__(__self__, *,
+                 cpu: pulumi.Input[_builtins.int],
+                 memory_gb: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] cpu: (Computed, Float) The used CPU cores.
+        :param pulumi.Input[_builtins.int] memory_gb: (Computed, Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[_builtins.int]:
+        """
+        (Computed, Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> pulumi.Input[_builtins.int]:
+        """
+        (Computed, Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+    @memory_gb.setter
+    def memory_gb(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "memory_gb", value)
+
+
+class VvpNamespaceResourceSpecArgsDict(TypedDict):
+    cpu: pulumi.Input[_builtins.int]
+    """
+    The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+    """
+    memory_gb: pulumi.Input[_builtins.int]
+    """
+    The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+    """
+
+@pulumi.input_type
+class VvpNamespaceResourceSpecArgs:
+    def __init__(__self__, *,
+                 cpu: pulumi.Input[_builtins.int],
+                 memory_gb: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] cpu: The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+        :param pulumi.Input[_builtins.int] memory_gb: The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> pulumi.Input[_builtins.int]:
+        """
+        The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+        """
+        return pulumi.get(self, "memory_gb")
+
+    @memory_gb.setter
+    def memory_gb(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "memory_gb", value)
+
+
+class VvpNamespaceResourceUsedArgsDict(TypedDict):
+    cpu: pulumi.Input[_builtins.float]
+    """
+    (Computed, Float) The used CPU cores.
+    """
+    cu: pulumi.Input[_builtins.float]
+    """
+    (Computed, Float) The used compute units.
+    """
+    memory_gb: pulumi.Input[_builtins.float]
+    """
+    (Computed, Float) The used memory size in GB.
+    """
+
+@pulumi.input_type
+class VvpNamespaceResourceUsedArgs:
+    def __init__(__self__, *,
+                 cpu: pulumi.Input[_builtins.float],
+                 cu: pulumi.Input[_builtins.float],
+                 memory_gb: pulumi.Input[_builtins.float]):
+        """
+        :param pulumi.Input[_builtins.float] cpu: (Computed, Float) The used CPU cores.
+        :param pulumi.Input[_builtins.float] cu: (Computed, Float) The used compute units.
+        :param pulumi.Input[_builtins.float] memory_gb: (Computed, Float) The used memory size in GB.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "cu", cu)
+        pulumi.set(__self__, "memory_gb", memory_gb)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[_builtins.float]:
+        """
+        (Computed, Float) The used CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[_builtins.float]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def cu(self) -> pulumi.Input[_builtins.float]:
+        """
+        (Computed, Float) The used compute units.
+        """
+        return pulumi.get(self, "cu")
+
+    @cu.setter
+    def cu(self, value: pulumi.Input[_builtins.float]):
+        pulumi.set(self, "cu", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryGb")
+    def memory_gb(self) -> pulumi.Input[_builtins.float]:
+        """
+        (Computed, Float) The used memory size in GB.
+        """
+        return pulumi.get(self, "memory_gb")
+
+    @memory_gb.setter
+    def memory_gb(self, value: pulumi.Input[_builtins.float]):
+        pulumi.set(self, "memory_gb", value)
+
+
+class VvpNamespaceTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class VvpNamespaceTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 

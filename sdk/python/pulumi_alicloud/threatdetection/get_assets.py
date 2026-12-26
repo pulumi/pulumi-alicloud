@@ -66,7 +66,7 @@ class GetAssetsResult:
     @pulumi.getter
     def assets(self) -> Sequence['outputs.GetAssetsAssetResult']:
         """
-        A list of Asset Entries. Each element contains the following attributes:
+        A list of Asset Entries.
         """
         return pulumi.get(self, "assets")
 
@@ -87,7 +87,7 @@ class GetAssetsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Asset IDs.
+        (List) A list of Asset IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -172,19 +172,19 @@ def get_assets(criteria: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str criteria: Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+    :param _builtins.str criteria: Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+           
+           > **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
     :param Sequence[_builtins.str] ids: A list of Asset IDs.
     :param _builtins.int importance: Set asset importance. Value:
            - **2**: Significant assets
            - **1**: General assets
            - **0**: Test asset
     :param _builtins.str logical_exp: Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-           - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-           - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+           - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+           - `AND`: indicates that the relationship between multiple search conditions is **AND**.
     :param _builtins.str machine_types: The type of asset to query. Value:
-           - **ecs**: server.
-           - **cloud_product**: Cloud product.
-    :param _builtins.bool no_group_trace: Specifies whether to internationalize the name of the default group. Default value: false
+    :param _builtins.bool no_group_trace: Specifies whether to internationalize the name of the default group. Default value: `false`
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
@@ -238,19 +238,19 @@ def get_assets_output(criteria: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str criteria: Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+    :param _builtins.str criteria: Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+           
+           > **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
     :param Sequence[_builtins.str] ids: A list of Asset IDs.
     :param _builtins.int importance: Set asset importance. Value:
            - **2**: Significant assets
            - **1**: General assets
            - **0**: Test asset
     :param _builtins.str logical_exp: Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-           - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-           - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+           - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+           - `AND`: indicates that the relationship between multiple search conditions is **AND**.
     :param _builtins.str machine_types: The type of asset to query. Value:
-           - **ecs**: server.
-           - **cloud_product**: Cloud product.
-    :param _builtins.bool no_group_trace: Specifies whether to internationalize the name of the default group. Default value: false
+    :param _builtins.bool no_group_trace: Specifies whether to internationalize the name of the default group. Default value: `false`
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()

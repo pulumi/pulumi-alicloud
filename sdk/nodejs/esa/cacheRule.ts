@@ -125,7 +125,7 @@ export class CacheRule extends pulumi.CustomResource {
      */
     declare public readonly cacheReserveEligibility: pulumi.Output<string | undefined>;
     /**
-     * Cache Rule Id.
+     * (Int) Cache Rule Id.
      */
     declare public /*out*/ readonly cacheRuleId: pulumi.Output<number>;
     /**
@@ -164,7 +164,7 @@ export class CacheRule extends pulumi.CustomResource {
      */
     declare public readonly postBodyCacheKey: pulumi.Output<string | undefined>;
     /**
-     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
      */
     declare public readonly postBodySizeLimit: pulumi.Output<string | undefined>;
     /**
@@ -206,7 +206,7 @@ export class CacheRule extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
     /**
@@ -339,7 +339,7 @@ export interface CacheRuleState {
      */
     cacheReserveEligibility?: pulumi.Input<string | undefined>;
     /**
-     * Cache Rule Id.
+     * (Int) Cache Rule Id.
      */
     cacheRuleId?: pulumi.Input<number | undefined>;
     /**
@@ -378,7 +378,7 @@ export interface CacheRuleState {
      */
     postBodyCacheKey?: pulumi.Input<string | undefined>;
     /**
-     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
      */
     postBodySizeLimit?: pulumi.Input<string | undefined>;
     /**
@@ -420,7 +420,7 @@ export interface CacheRuleState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
@@ -505,7 +505,7 @@ export interface CacheRuleArgs {
      */
     postBodyCacheKey?: pulumi.Input<string | undefined>;
     /**
-     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
      */
     postBodySizeLimit?: pulumi.Input<string | undefined>;
     /**
@@ -547,7 +547,7 @@ export interface CacheRuleArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**

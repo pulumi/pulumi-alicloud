@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationInitContainerVolumeMountResult
     {
         /// <summary>
-        /// Path where the volume is mounted.
+        /// (String) Path where the volume is mounted.
         /// </summary>
         public readonly string MountPath;
         /// <summary>
-        /// Mount propagation mode.
+        /// (String) Mount propagation mode.
         /// </summary>
         public readonly string MountPropagation;
         /// <summary>
-        /// Name of the volume.
+        /// (String) Name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Whether the mount is read-only.
+        /// (Bool) Whether the mount is read-only.
         /// </summary>
         public readonly bool ReadOnly;
         /// <summary>
-        /// Subpath within the volume.
+        /// (String) Subpath within the volume.
         /// </summary>
         public readonly string SubPath;
 

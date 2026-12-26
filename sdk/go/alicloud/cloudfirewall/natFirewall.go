@@ -154,7 +154,7 @@ type NatFirewall struct {
 	ProxyName pulumi.StringOutput `pulumi:"proxyName"`
 	// Region.
 	RegionNo pulumi.StringOutput `pulumi:"regionNo"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
 	StrictMode pulumi.IntPtrOutput `pulumi:"strictMode"`
@@ -225,7 +225,7 @@ type natFirewallState struct {
 	ProxyName *string `pulumi:"proxyName"`
 	// Region.
 	RegionNo *string `pulumi:"regionNo"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
 	Status *string `pulumi:"status"`
 	// Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
 	StrictMode *int `pulumi:"strictMode"`
@@ -252,7 +252,7 @@ type NatFirewallState struct {
 	ProxyName pulumi.StringPtrInput
 	// Region.
 	RegionNo pulumi.StringPtrInput
-	// The status of the resource.
+	// The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
 	Status pulumi.StringPtrInput
 	// Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
 	StrictMode pulumi.IntPtrInput
@@ -289,7 +289,7 @@ type natFirewallArgs struct {
 	ProxyName string `pulumi:"proxyName"`
 	// Region.
 	RegionNo string `pulumi:"regionNo"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
 	Status *string `pulumi:"status"`
 	// Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
 	StrictMode *int `pulumi:"strictMode"`
@@ -317,7 +317,7 @@ type NatFirewallArgs struct {
 	ProxyName pulumi.StringInput
 	// Region.
 	RegionNo pulumi.StringInput
-	// The status of the resource.
+	// The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
 	Status pulumi.StringPtrInput
 	// Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
 	StrictMode pulumi.IntPtrInput
@@ -448,7 +448,7 @@ func (o NatFirewallOutput) RegionNo() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatFirewall) pulumi.StringOutput { return v.RegionNo }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
 func (o NatFirewallOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatFirewall) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

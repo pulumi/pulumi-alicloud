@@ -13,7 +13,7 @@ import (
 
 // This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0.
 //
 // ## Example Usage
 //
@@ -73,16 +73,16 @@ type GetHoneypotNodesArgs struct {
 type GetHoneypotNodesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Honeypot Node IDs.
+	// (List) A list of Honeypot Node IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Honeypot Node names.
+	// (List) A list of Honeypot Node names.
 	Names []string `pulumi:"names"`
-	// Honeypot management node id.
+	// (String) Honeypot management node id.
 	NodeId *string `pulumi:"nodeId"`
-	// Management node name.
+	// (String) Management node name.
 	NodeName *string `pulumi:"nodeName"`
-	// A list of Honeypot Node Entries. Each element contains the following attributes:
+	// A list of Honeypot Node Entries.
 	Nodes      []GetHoneypotNodesNode `pulumi:"nodes"`
 	OutputFile *string                `pulumi:"outputFile"`
 	PageNumber *int                   `pulumi:"pageNumber"`
@@ -134,7 +134,7 @@ func (o GetHoneypotNodesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotNodesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Honeypot Node IDs.
+// (List) A list of Honeypot Node IDs.
 func (o GetHoneypotNodesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotNodesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -143,22 +143,22 @@ func (o GetHoneypotNodesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotNodesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Honeypot Node names.
+// (List) A list of Honeypot Node names.
 func (o GetHoneypotNodesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotNodesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// Honeypot management node id.
+// (String) Honeypot management node id.
 func (o GetHoneypotNodesResultOutput) NodeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotNodesResult) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
 
-// Management node name.
+// (String) Management node name.
 func (o GetHoneypotNodesResultOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotNodesResult) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Honeypot Node Entries. Each element contains the following attributes:
+// A list of Honeypot Node Entries.
 func (o GetHoneypotNodesResultOutput) Nodes() GetHoneypotNodesNodeArrayOutput {
 	return o.ApplyT(func(v GetHoneypotNodesResult) []GetHoneypotNodesNode { return v.Nodes }).(GetHoneypotNodesNodeArrayOutput)
 }

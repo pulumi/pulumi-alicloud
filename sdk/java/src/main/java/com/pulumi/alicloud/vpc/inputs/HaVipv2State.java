@@ -18,14 +18,14 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     public static final HaVipv2State Empty = new HaVipv2State();
 
     /**
-     * EIP bound to HaVip
+     * (List) EIP bound to HaVip
      * 
      */
     @Import(name="associatedEipAddresses")
     private @Nullable Output<List<String>> associatedEipAddresses;
 
     /**
-     * @return EIP bound to HaVip
+     * @return (List) EIP bound to HaVip
      * 
      */
     public Optional<Output<List<String>>> associatedEipAddresses() {
@@ -33,7 +33,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the instance that is bound to the HaVip. Value:
+     * (Computed, String) The type of the instance that is bound to the HaVip. Value:
      * - `EcsInstance`: ECS instance.
      * - `NetworkInterface`: ENI instance.
      * 
@@ -42,7 +42,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> associatedInstanceType;
 
     /**
-     * @return The type of the instance that is bound to the HaVip. Value:
+     * @return (Computed, String) The type of the instance that is bound to the HaVip. Value:
      * - `EcsInstance`: ECS instance.
      * - `NetworkInterface`: ENI instance.
      * 
@@ -52,14 +52,14 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the ECS instance to be associated with the HAVIP.
+     * (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
      * 
      */
     @Import(name="associatedInstances")
     private @Nullable Output<List<String>> associatedInstances;
 
     /**
-     * @return The ID of the ECS instance to be associated with the HAVIP.
+     * @return (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
      * 
      */
     public Optional<Output<List<String>>> associatedInstances() {
@@ -67,14 +67,14 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -97,14 +97,14 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the HaVip instance.
+     * (String) The ID of the HaVip instance.
      * 
      */
     @Import(name="haVipId")
     private @Nullable Output<String> haVipId;
 
     /**
-     * @return The ID of the HaVip instance.
+     * @return (String) The ID of the HaVip instance.
      * 
      */
     public Optional<Output<String>> haVipId() {
@@ -127,7 +127,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;havip_name&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_name&#39; instead.
+     * . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
      * 
      * @deprecated Field &#39;havip_name&#39; has been deprecated from provider version 1.205.0. New field &#39;ha_vip_name&#39; instead.
      * 
@@ -137,7 +137,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> havipName;
 
     /**
-     * @return . Field &#39;havip_name&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_name&#39; instead.
+     * @return . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
      * 
      * @deprecated Field &#39;havip_name&#39; has been deprecated from provider version 1.205.0. New field &#39;ha_vip_name&#39; instead.
      * 
@@ -163,14 +163,14 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The primary instance ID bound to HaVip
+     * (Computed, String) The primary instance ID bound to HaVip
      * 
      */
     @Import(name="masterInstanceId")
     private @Nullable Output<String> masterInstanceId;
 
     /**
-     * @return The primary instance ID bound to HaVip
+     * @return (Computed, String) The primary instance ID bound to HaVip
      * 
      */
     public Optional<Output<String>> masterInstanceId() {
@@ -193,14 +193,14 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of this resource instance.
+     * (String) The status of this resource instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of this resource instance.
+     * @return (String) The status of this resource instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -223,14 +223,14 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The VPC ID to which the HaVip instance belongs
+     * (String) The VPC ID to which the HaVip instance belongs
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The VPC ID to which the HaVip instance belongs
+     * @return (String) The VPC ID to which the HaVip instance belongs
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -295,7 +295,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedEipAddresses EIP bound to HaVip
+         * @param associatedEipAddresses (List) EIP bound to HaVip
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedEipAddresses EIP bound to HaVip
+         * @param associatedEipAddresses (List) EIP bound to HaVip
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedEipAddresses EIP bound to HaVip
+         * @param associatedEipAddresses (List) EIP bound to HaVip
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedInstanceType The type of the instance that is bound to the HaVip. Value:
+         * @param associatedInstanceType (Computed, String) The type of the instance that is bound to the HaVip. Value:
          * - `EcsInstance`: ECS instance.
          * - `NetworkInterface`: ENI instance.
          * 
@@ -339,7 +339,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedInstanceType The type of the instance that is bound to the HaVip. Value:
+         * @param associatedInstanceType (Computed, String) The type of the instance that is bound to the HaVip. Value:
          * - `EcsInstance`: ECS instance.
          * - `NetworkInterface`: ENI instance.
          * 
@@ -351,7 +351,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedInstances The ID of the ECS instance to be associated with the HAVIP.
+         * @param associatedInstances (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedInstances The ID of the ECS instance to be associated with the HAVIP.
+         * @param associatedInstances (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
          * 
          * @return builder
          * 
@@ -372,7 +372,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associatedInstances The ID of the ECS instance to be associated with the HAVIP.
+         * @param associatedInstances (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -393,7 +393,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param haVipId The ID of the HaVip instance.
+         * @param haVipId (String) The ID of the HaVip instance.
          * 
          * @return builder
          * 
@@ -435,7 +435,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param haVipId The ID of the HaVip instance.
+         * @param haVipId (String) The ID of the HaVip instance.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param havipName . Field &#39;havip_name&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_name&#39; instead.
+         * @param havipName . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param havipName . Field &#39;havip_name&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_name&#39; instead.
+         * @param havipName . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
          * 
          * @return builder
          * 
@@ -514,7 +514,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterInstanceId The primary instance ID bound to HaVip
+         * @param masterInstanceId (Computed, String) The primary instance ID bound to HaVip
          * 
          * @return builder
          * 
@@ -525,7 +525,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterInstanceId The primary instance ID bound to HaVip
+         * @param masterInstanceId (Computed, String) The primary instance ID bound to HaVip
          * 
          * @return builder
          * 
@@ -556,7 +556,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of this resource instance.
+         * @param status (String) The status of this resource instance.
          * 
          * @return builder
          * 
@@ -567,7 +567,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of this resource instance.
+         * @param status (String) The status of this resource instance.
          * 
          * @return builder
          * 
@@ -598,7 +598,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The VPC ID to which the HaVip instance belongs
+         * @param vpcId (String) The VPC ID to which the HaVip instance belongs
          * 
          * @return builder
          * 
@@ -609,7 +609,7 @@ public final class HaVipv2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The VPC ID to which the HaVip instance belongs
+         * @param vpcId (String) The VPC ID to which the HaVip instance belongs
          * 
          * @return builder
          * 

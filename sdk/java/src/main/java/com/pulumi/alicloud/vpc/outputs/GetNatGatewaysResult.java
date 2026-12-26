@@ -20,7 +20,7 @@ public final class GetNatGatewaysResult {
     private @Nullable Boolean dryRun;
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Nat gateways. Each element contains the following attributes:
+     * @return A list of Nat gateways.
      * 
      */
     private List<GetNatGatewaysGateway> gateways;
@@ -30,23 +30,23 @@ public final class GetNatGatewaysResult {
      */
     private String id;
     /**
-     * @return (Optional) A list of Nat gateways IDs.
+     * @return (Optional, List) A list of Nat gateways IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Nat gateways names.
+     * @return (List) A list of Nat gateways names.
      * 
      */
     private List<String> names;
     /**
-     * @return The name of the NAT gateway.
+     * @return (String) The name of the NAT gateway.
      * 
      */
     private @Nullable String natGatewayName;
     /**
-     * @return The type of the NAT gateway.
+     * @return (String) The type of the NAT gateway.
      * 
      */
     private @Nullable String natType;
@@ -54,33 +54,33 @@ public final class GetNatGatewaysResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The billing method of the NAT gateway.
+     * @return (String) The billing method of the NAT gateway.
      * 
      */
     private @Nullable String paymentType;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The specification of the NAT gateway.
+     * @return (String) The specification of the NAT gateway.
      * 
      */
     private @Nullable String specification;
     /**
-     * @return The status of the NAT gateway.
+     * @return (String) The status of the NAT gateway.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The tags of NAT gateway.
+     * @return (Map) The tags of NAT gateway.
      * 
      */
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private @Nullable String vpcId;
@@ -93,7 +93,7 @@ public final class GetNatGatewaysResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Nat gateways. Each element contains the following attributes:
+     * @return A list of Nat gateways.
      * 
      */
     public List<GetNatGatewaysGateway> gateways() {
@@ -107,7 +107,7 @@ public final class GetNatGatewaysResult {
         return this.id;
     }
     /**
-     * @return (Optional) A list of Nat gateways IDs.
+     * @return (Optional, List) A list of Nat gateways IDs.
      * 
      */
     public List<String> ids() {
@@ -117,21 +117,21 @@ public final class GetNatGatewaysResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Nat gateways names.
+     * @return (List) A list of Nat gateways names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return The name of the NAT gateway.
+     * @return (String) The name of the NAT gateway.
      * 
      */
     public Optional<String> natGatewayName() {
         return Optional.ofNullable(this.natGatewayName);
     }
     /**
-     * @return The type of the NAT gateway.
+     * @return (String) The type of the NAT gateway.
      * 
      */
     public Optional<String> natType() {
@@ -147,35 +147,35 @@ public final class GetNatGatewaysResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The billing method of the NAT gateway.
+     * @return (String) The billing method of the NAT gateway.
      * 
      */
     public Optional<String> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The specification of the NAT gateway.
+     * @return (String) The specification of the NAT gateway.
      * 
      */
     public Optional<String> specification() {
         return Optional.ofNullable(this.specification);
     }
     /**
-     * @return The status of the NAT gateway.
+     * @return (String) The status of the NAT gateway.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The tags of NAT gateway.
+     * @return (Map) The tags of NAT gateway.
      * 
      */
     public Map<String,String> tags() {
@@ -185,7 +185,7 @@ public final class GetNatGatewaysResult {
         return this.totalCount;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public Optional<String> vpcId() {

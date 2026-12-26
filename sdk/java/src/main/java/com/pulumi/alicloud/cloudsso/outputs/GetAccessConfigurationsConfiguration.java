@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessConfigurationsConfiguration {
     /**
-     * @return The AccessConfigurationId of the Access Configuration.
+     * @return (String) The AccessConfigurationId of the Access Configuration.
      * 
      */
     private String accessConfigurationId;
     /**
-     * @return The AccessConfigurationName of the Access Configuration.
+     * @return (String) The AccessConfigurationName of the Access Configuration.
      * 
      */
     private String accessConfigurationName;
     /**
-     * @return The Created Time of the Directory.
+     * @return (String) The Created Time of the Directory.
      * 
      */
     private String createTime;
     /**
-     * @return The Description of the Directory.
+     * @return (String) The Description of the Directory.
      * 
      */
     private String description;
@@ -39,7 +39,7 @@ public final class GetAccessConfigurationsConfiguration {
      */
     private String directoryId;
     /**
-     * @return The ID of the Access Configuration.
+     * @return (String) The ID of the Access Configuration.
      * 
      */
     private String id;
@@ -49,45 +49,45 @@ public final class GetAccessConfigurationsConfiguration {
      */
     private List<GetAccessConfigurationsConfigurationPermissionPolicy> permissionPolicies;
     /**
-     * @return The RelayState of the Access Configuration.
+     * @return (String) The RelayState of the Access Configuration.
      * 
      */
     private String relayState;
     /**
-     * @return The SessionDuration of the Access Configuration.
+     * @return (Int) The SessionDuration of the Access Configuration.
      * 
      */
     private Integer sessionDuration;
     /**
-     * @return The StatusNotifications of the Access Configuration.
+     * @return (List) The StatusNotifications of the Access Configuration.
      * 
      */
     private List<String> statusNotifications;
 
     private GetAccessConfigurationsConfiguration() {}
     /**
-     * @return The AccessConfigurationId of the Access Configuration.
+     * @return (String) The AccessConfigurationId of the Access Configuration.
      * 
      */
     public String accessConfigurationId() {
         return this.accessConfigurationId;
     }
     /**
-     * @return The AccessConfigurationName of the Access Configuration.
+     * @return (String) The AccessConfigurationName of the Access Configuration.
      * 
      */
     public String accessConfigurationName() {
         return this.accessConfigurationName;
     }
     /**
-     * @return The Created Time of the Directory.
+     * @return (String) The Created Time of the Directory.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The Description of the Directory.
+     * @return (String) The Description of the Directory.
      * 
      */
     public String description() {
@@ -101,7 +101,7 @@ public final class GetAccessConfigurationsConfiguration {
         return this.directoryId;
     }
     /**
-     * @return The ID of the Access Configuration.
+     * @return (String) The ID of the Access Configuration.
      * 
      */
     public String id() {
@@ -115,21 +115,21 @@ public final class GetAccessConfigurationsConfiguration {
         return this.permissionPolicies;
     }
     /**
-     * @return The RelayState of the Access Configuration.
+     * @return (String) The RelayState of the Access Configuration.
      * 
      */
     public String relayState() {
         return this.relayState;
     }
     /**
-     * @return The SessionDuration of the Access Configuration.
+     * @return (Int) The SessionDuration of the Access Configuration.
      * 
      */
     public Integer sessionDuration() {
         return this.sessionDuration;
     }
     /**
-     * @return The StatusNotifications of the Access Configuration.
+     * @return (List) The StatusNotifications of the Access Configuration.
      * 
      */
     public List<String> statusNotifications() {

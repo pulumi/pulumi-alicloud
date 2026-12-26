@@ -75,7 +75,7 @@ export interface GetPeerConnectionsArgs {
  */
 export interface GetPeerConnectionsResult {
     /**
-     * A list of Vpc Peer Connections. Each element contains the following attributes:
+     * A list of Vpc Peer Connections.
      */
     readonly connections: outputs.vpc.GetPeerConnectionsConnection[];
     /**
@@ -85,20 +85,20 @@ export interface GetPeerConnectionsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of PeerConnection names.
+     * (List) A list of PeerConnection names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     readonly peerConnectionName?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
     /**
-     * The ID of the requester VPC.
+     * (String) The ID of the requester VPC.
      */
     readonly vpcId?: string;
 }

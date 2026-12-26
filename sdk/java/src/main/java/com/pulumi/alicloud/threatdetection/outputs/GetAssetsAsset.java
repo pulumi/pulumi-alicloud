@@ -11,122 +11,122 @@ import java.util.Objects;
 @CustomType
 public final class GetAssetsAsset {
     /**
-     * @return The ID of the cluster.
+     * @return (String) The ID of the cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     private String clusterName;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return The UUID of the asset.
+     * @return (String) The UUID of the asset.
      * 
      */
     private String id;
     /**
-     * @return The ID of the asset.
+     * @return (String) The ID of the asset.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the asset.
+     * @return (String) The name of the asset.
      * 
      */
     private String instanceName;
     /**
-     * @return The public IP address of the asset.
+     * @return (String) The public IP address of the asset.
      * 
      */
     private String internetIp;
     /**
-     * @return The private IP address of the asset.
+     * @return (String) The private IP address of the asset.
      * 
      */
     private String intranetIp;
     /**
-     * @return The status of the asset. Valid values:
+     * @return (String) The status of the asset. Valid values:
      * - **Running**: running
      * - **notRunning**: stopped
      * 
      */
     private String status;
     /**
-     * @return The UUID of the asset. Same as `id`.
+     * @return (String) The UUID of the asset. Same as `id`.
      * 
      */
     private String uuid;
     /**
-     * @return The ID of the VPC to which the asset belongs.
+     * @return (String) The ID of the VPC to which the asset belongs.
      * 
      */
     private String vpcInstanceId;
 
     private GetAssetsAsset() {}
     /**
-     * @return The ID of the cluster.
+     * @return (String) The ID of the cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The UUID of the asset.
+     * @return (String) The UUID of the asset.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the asset.
+     * @return (String) The ID of the asset.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the asset.
+     * @return (String) The name of the asset.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The public IP address of the asset.
+     * @return (String) The public IP address of the asset.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The private IP address of the asset.
+     * @return (String) The private IP address of the asset.
      * 
      */
     public String intranetIp() {
         return this.intranetIp;
     }
     /**
-     * @return The status of the asset. Valid values:
+     * @return (String) The status of the asset. Valid values:
      * - **Running**: running
      * - **notRunning**: stopped
      * 
@@ -135,14 +135,14 @@ public final class GetAssetsAsset {
         return this.status;
     }
     /**
-     * @return The UUID of the asset. Same as `id`.
+     * @return (String) The UUID of the asset. Same as `id`.
      * 
      */
     public String uuid() {
         return this.uuid;
     }
     /**
-     * @return The ID of the VPC to which the asset belongs.
+     * @return (String) The ID of the VPC to which the asset belongs.
      * 
      */
     public String vpcInstanceId() {

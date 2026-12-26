@@ -14,41 +14,37 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetDhcpOptionsSetsSetResult
     {
         /// <summary>
-        /// The Number of VPCs bound by the DHCP option set.
+        /// (Int) The Number of VPCs bound by the DHCP option set.
         /// </summary>
         public readonly int AssociateVpcCount;
         /// <summary>
-        /// The description of the DHCP options set. The description must be 2 to 256
+        /// (String) The description of the DHCP options set. The description must be 2 to 256
         /// characters in length and cannot start with `http://` or `https://`.
         /// </summary>
         public readonly string DhcpOptionsSetDescription;
         /// <summary>
-        /// The resource ID in terraform of Dhcp Options Set.
+        /// (String) The resource ID in terraform of Dhcp Options Set.
         /// </summary>
         public readonly string DhcpOptionsSetId;
         /// <summary>
-        /// The root domain, for example, example.com. After a DHCP options set is associated with a
-        /// Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-        /// ECS instances in the VPC network.
+        /// The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
         /// </summary>
         public readonly string DhcpOptionsSetName;
         /// <summary>
-        /// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-        /// Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-        /// instances in the VPC network.
+        /// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+        /// (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
         /// addresses must be separated with commas (,).
         /// </summary>
         public readonly string DomainNameServers;
         /// <summary>
-        /// The resource ID in terraform of Dhcp Options Set.
+        /// (String) The resource ID in terraform of Dhcp Options Set.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the account to which the DHCP options set belongs.
+        /// (String) The ID of the account to which the DHCP options set belongs.
         /// </summary>
         public readonly string OwnerId;
         /// <summary>

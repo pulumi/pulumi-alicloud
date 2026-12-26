@@ -76,7 +76,9 @@ type GetAlidnsDomainsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The Id of resource group which the dns belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+	// Search mode. Supported values:
+	// - `LIKE`: Fuzzy search.
+	// - `EXACT`: Exact search.
 	SearchMode *string `pulumi:"searchMode"`
 	// Whether to query the domain name star.
 	Starmark *bool `pulumi:"starmark"`
@@ -88,33 +90,33 @@ type GetAlidnsDomainsArgs struct {
 
 // A collection of values returned by getAlidnsDomains.
 type GetAlidnsDomainsResult struct {
-	// Indicates whether the domain is an Alibaba Cloud domain.
+	// (Bool) Indicates whether the domain is an Alibaba Cloud domain.
 	AliDomain       *bool   `pulumi:"aliDomain"`
 	DomainNameRegex *string `pulumi:"domainNameRegex"`
-	// A list of domains. Each element contains the following attributes:
+	// A list of domains.
 	Domains       []GetAlidnsDomainsDomain `pulumi:"domains"`
 	EnableDetails *bool                    `pulumi:"enableDetails"`
-	// Id of group that contains the domain.
+	// (String) Id of group that contains the domain.
 	GroupId        *string `pulumi:"groupId"`
 	GroupNameRegex *string `pulumi:"groupNameRegex"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of domain IDs.
+	// (List) A list of domain IDs.
 	Ids []string `pulumi:"ids"`
-	// Cloud analysis product ID of the domain.
+	// (String) Cloud analysis product ID of the domain.
 	InstanceId *string `pulumi:"instanceId"`
 	KeyWord    *string `pulumi:"keyWord"`
 	Lang       *string `pulumi:"lang"`
-	// A list of domain names.
+	// (List) A list of domain names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The Id of resource group which the dns belongs.
+	// (String) The Id of resource group which the dns belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	SearchMode      *string `pulumi:"searchMode"`
 	Starmark        *bool   `pulumi:"starmark"`
-	// Tags of the domain.
+	// (Map) Tags of the domain.
 	Tags map[string]string `pulumi:"tags"`
-	// Cloud resolution version ID.
+	// (String) Cloud resolution version ID.
 	VersionCode *string `pulumi:"versionCode"`
 }
 
@@ -147,7 +149,9 @@ type GetAlidnsDomainsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The Id of resource group which the dns belongs.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	// Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+	// Search mode. Supported values:
+	// - `LIKE`: Fuzzy search.
+	// - `EXACT`: Exact search.
 	SearchMode pulumi.StringPtrInput `pulumi:"searchMode"`
 	// Whether to query the domain name star.
 	Starmark pulumi.BoolPtrInput `pulumi:"starmark"`
@@ -176,7 +180,7 @@ func (o GetAlidnsDomainsResultOutput) ToGetAlidnsDomainsResultOutputWithContext(
 	return o
 }
 
-// Indicates whether the domain is an Alibaba Cloud domain.
+// (Bool) Indicates whether the domain is an Alibaba Cloud domain.
 func (o GetAlidnsDomainsResultOutput) AliDomain() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *bool { return v.AliDomain }).(pulumi.BoolPtrOutput)
 }
@@ -185,7 +189,7 @@ func (o GetAlidnsDomainsResultOutput) DomainNameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *string { return v.DomainNameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of domains. Each element contains the following attributes:
+// A list of domains.
 func (o GetAlidnsDomainsResultOutput) Domains() GetAlidnsDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) []GetAlidnsDomainsDomain { return v.Domains }).(GetAlidnsDomainsDomainArrayOutput)
 }
@@ -194,7 +198,7 @@ func (o GetAlidnsDomainsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// Id of group that contains the domain.
+// (String) Id of group that contains the domain.
 func (o GetAlidnsDomainsResultOutput) GroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *string { return v.GroupId }).(pulumi.StringPtrOutput)
 }
@@ -208,12 +212,12 @@ func (o GetAlidnsDomainsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of domain IDs.
+// (List) A list of domain IDs.
 func (o GetAlidnsDomainsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Cloud analysis product ID of the domain.
+// (String) Cloud analysis product ID of the domain.
 func (o GetAlidnsDomainsResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
@@ -226,7 +230,7 @@ func (o GetAlidnsDomainsResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// A list of domain names.
+// (List) A list of domain names.
 func (o GetAlidnsDomainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -235,7 +239,7 @@ func (o GetAlidnsDomainsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The Id of resource group which the dns belongs.
+// (String) The Id of resource group which the dns belongs.
 func (o GetAlidnsDomainsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -248,12 +252,12 @@ func (o GetAlidnsDomainsResultOutput) Starmark() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *bool { return v.Starmark }).(pulumi.BoolPtrOutput)
 }
 
-// Tags of the domain.
+// (Map) Tags of the domain.
 func (o GetAlidnsDomainsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Cloud resolution version ID.
+// (String) Cloud resolution version ID.
 func (o GetAlidnsDomainsResultOutput) VersionCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsResult) *string { return v.VersionCode }).(pulumi.StringPtrOutput)
 }

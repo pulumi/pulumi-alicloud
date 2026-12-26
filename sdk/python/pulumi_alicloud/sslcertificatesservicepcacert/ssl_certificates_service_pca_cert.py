@@ -68,16 +68,18 @@ class SslCertificatesServicePcaCertArgs:
                
                > **NOTE:**  The `before_time` and `after_time` parameters must either both be empty or both be specified.
         :param pulumi.Input[_builtins.str] common_name: Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
-        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.\\
+        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.
                For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         :param pulumi.Input[_builtins.str] custom_identifier: A user-defined unique identifier.
         :param pulumi.Input[_builtins.int] days: Validity period of the client certificate, in days.
                
                The `days`, `before_time`, and `after_time` parameters cannot all be empty. Additionally, `before_time` and `after_time` must either both be set or both remain unset. The specific rules are as follows:
+               
                - If you set the `days` parameter, you may optionally also set `before_time` and `after_time`.
                - If you do not set the `days` parameter, you must set both `before_time` and `after_time`.
                
                > **NOTE:** - If you set `days`, `before_time`, and `after_time` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+               
                - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         :param pulumi.Input[_builtins.int] enable_crl: Whether to include the CRL URL. Valid values:
         :param pulumi.Input[_builtins.int] immediately: Specifies whether to return the digital certificate immediately. Valid values:
@@ -87,7 +89,7 @@ class SslCertificatesServicePcaCertArgs:
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] organization: Name of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: Aliyun CDN.
+        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: `Aliyun` CDN.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
         :param pulumi.Input[_builtins.str] san_type: The Subject Alternative Name (SAN) type supported by the client certificate. Valid values:
         :param pulumi.Input[_builtins.str] san_value: Specific extension information for the client certificate. You can enter multiple extensions. If you need to specify multiple extensions, separate them with commas (,).
@@ -95,8 +97,9 @@ class SslCertificatesServicePcaCertArgs:
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] state: The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
                The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values:
+        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
                - `REVOKE`: indicates that the certificate has been revoked.
+               
                > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Information about the queried instances and their associated tags.
         :param pulumi.Input[_builtins.int] upload_flag: Indicates whether the certificate has been uploaded to the SSL certificate management platform.
@@ -243,7 +246,7 @@ class SslCertificatesServicePcaCertArgs:
     @pulumi.getter(name="countryCode")
     def country_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Country code of the organization associated with the subordinate CA certificate that issued this certificate.\\
+        Country code of the organization associated with the subordinate CA certificate that issued this certificate.
         For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         """
         return pulumi.get(self, "country_code")
@@ -271,10 +274,12 @@ class SslCertificatesServicePcaCertArgs:
         Validity period of the client certificate, in days.
 
         The `days`, `before_time`, and `after_time` parameters cannot all be empty. Additionally, `before_time` and `after_time` must either both be set or both remain unset. The specific rules are as follows:
+
         - If you set the `days` parameter, you may optionally also set `before_time` and `after_time`.
         - If you do not set the `days` parameter, you must set both `before_time` and `after_time`.
 
         > **NOTE:** - If you set `days`, `before_time`, and `after_time` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+
         - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         """
         return pulumi.get(self, "days")
@@ -350,7 +355,7 @@ class SslCertificatesServicePcaCertArgs:
     @pulumi.getter(name="organizationUnit")
     def organization_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Department name. Default: Aliyun CDN.
+        Department name. Default: `Aliyun` CDN.
         """
         return pulumi.get(self, "organization_unit")
 
@@ -413,8 +418,9 @@ class SslCertificatesServicePcaCertArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the certificate. Valid values:
+        The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
         - `REVOKE`: indicates that the certificate has been revoked.
+
         > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
         """
         return pulumi.get(self, "status")
@@ -513,16 +519,18 @@ class _SslCertificatesServicePcaCertState:
                
                > **NOTE:**  The `before_time` and `after_time` parameters must either both be empty or both be specified.
         :param pulumi.Input[_builtins.str] common_name: Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
-        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.\\
+        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.
                For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         :param pulumi.Input[_builtins.str] custom_identifier: A user-defined unique identifier.
         :param pulumi.Input[_builtins.int] days: Validity period of the client certificate, in days.
                
                The `days`, `before_time`, and `after_time` parameters cannot all be empty. Additionally, `before_time` and `after_time` must either both be set or both remain unset. The specific rules are as follows:
+               
                - If you set the `days` parameter, you may optionally also set `before_time` and `after_time`.
                - If you do not set the `days` parameter, you must set both `before_time` and `after_time`.
                
                > **NOTE:** - If you set `days`, `before_time`, and `after_time` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+               
                - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         :param pulumi.Input[_builtins.int] enable_crl: Whether to include the CRL URL. Valid values:
         :param pulumi.Input[_builtins.int] immediately: Specifies whether to return the digital certificate immediately. Valid values:
@@ -532,7 +540,7 @@ class _SslCertificatesServicePcaCertState:
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] organization: Name of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: Aliyun CDN.
+        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: `Aliyun` CDN.
         :param pulumi.Input[_builtins.str] parent_identifier: The unique identifier of the subordinate CA certificate that issued this certificate.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
         :param pulumi.Input[_builtins.str] san_type: The Subject Alternative Name (SAN) type supported by the client certificate. Valid values:
@@ -541,8 +549,9 @@ class _SslCertificatesServicePcaCertState:
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] state: The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
                The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values:
+        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
                - `REVOKE`: indicates that the certificate has been revoked.
+               
                > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Information about the queried instances and their associated tags.
         :param pulumi.Input[_builtins.int] upload_flag: Indicates whether the certificate has been uploaded to the SSL certificate management platform.
@@ -678,7 +687,7 @@ class _SslCertificatesServicePcaCertState:
     @pulumi.getter(name="countryCode")
     def country_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Country code of the organization associated with the subordinate CA certificate that issued this certificate.\\
+        Country code of the organization associated with the subordinate CA certificate that issued this certificate.
         For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         """
         return pulumi.get(self, "country_code")
@@ -706,10 +715,12 @@ class _SslCertificatesServicePcaCertState:
         Validity period of the client certificate, in days.
 
         The `days`, `before_time`, and `after_time` parameters cannot all be empty. Additionally, `before_time` and `after_time` must either both be set or both remain unset. The specific rules are as follows:
+
         - If you set the `days` parameter, you may optionally also set `before_time` and `after_time`.
         - If you do not set the `days` parameter, you must set both `before_time` and `after_time`.
 
         > **NOTE:** - If you set `days`, `before_time`, and `after_time` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+
         - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         """
         return pulumi.get(self, "days")
@@ -785,7 +796,7 @@ class _SslCertificatesServicePcaCertState:
     @pulumi.getter(name="organizationUnit")
     def organization_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Department name. Default: Aliyun CDN.
+        Department name. Default: `Aliyun` CDN.
         """
         return pulumi.get(self, "organization_unit")
 
@@ -860,8 +871,9 @@ class _SslCertificatesServicePcaCertState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the certificate. Valid values:
+        The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
         - `REVOKE`: indicates that the certificate has been revoked.
+
         > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
         """
         return pulumi.get(self, "status")
@@ -1031,16 +1043,18 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
                
                > **NOTE:**  The `before_time` and `after_time` parameters must either both be empty or both be specified.
         :param pulumi.Input[_builtins.str] common_name: Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
-        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.\\
+        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.
                For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         :param pulumi.Input[_builtins.str] custom_identifier: A user-defined unique identifier.
         :param pulumi.Input[_builtins.int] days: Validity period of the client certificate, in days.
                
                The `days`, `before_time`, and `after_time` parameters cannot all be empty. Additionally, `before_time` and `after_time` must either both be set or both remain unset. The specific rules are as follows:
+               
                - If you set the `days` parameter, you may optionally also set `before_time` and `after_time`.
                - If you do not set the `days` parameter, you must set both `before_time` and `after_time`.
                
                > **NOTE:** - If you set `days`, `before_time`, and `after_time` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+               
                - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         :param pulumi.Input[_builtins.int] enable_crl: Whether to include the CRL URL. Valid values:
         :param pulumi.Input[_builtins.int] immediately: Specifies whether to return the digital certificate immediately. Valid values:
@@ -1050,7 +1064,7 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] organization: Name of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: Aliyun CDN.
+        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: `Aliyun` CDN.
         :param pulumi.Input[_builtins.str] parent_identifier: The unique identifier of the subordinate CA certificate that issued this certificate.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
         :param pulumi.Input[_builtins.str] san_type: The Subject Alternative Name (SAN) type supported by the client certificate. Valid values:
@@ -1059,8 +1073,9 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] state: The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
                The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values:
+        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
                - `REVOKE`: indicates that the certificate has been revoked.
+               
                > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Information about the queried instances and their associated tags.
         :param pulumi.Input[_builtins.int] upload_flag: Indicates whether the certificate has been uploaded to the SSL certificate management platform.
@@ -1278,16 +1293,18 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
                
                > **NOTE:**  The `before_time` and `after_time` parameters must either both be empty or both be specified.
         :param pulumi.Input[_builtins.str] common_name: Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
-        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.\\
+        :param pulumi.Input[_builtins.str] country_code: Country code of the organization associated with the subordinate CA certificate that issued this certificate.
                For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         :param pulumi.Input[_builtins.str] custom_identifier: A user-defined unique identifier.
         :param pulumi.Input[_builtins.int] days: Validity period of the client certificate, in days.
                
                The `days`, `before_time`, and `after_time` parameters cannot all be empty. Additionally, `before_time` and `after_time` must either both be set or both remain unset. The specific rules are as follows:
+               
                - If you set the `days` parameter, you may optionally also set `before_time` and `after_time`.
                - If you do not set the `days` parameter, you must set both `before_time` and `after_time`.
                
                > **NOTE:** - If you set `days`, `before_time`, and `after_time` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+               
                - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         :param pulumi.Input[_builtins.int] enable_crl: Whether to include the CRL URL. Valid values:
         :param pulumi.Input[_builtins.int] immediately: Specifies whether to return the digital certificate immediately. Valid values:
@@ -1297,7 +1314,7 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] organization: Name of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: Aliyun CDN.
+        :param pulumi.Input[_builtins.str] organization_unit: Department name. Default: `Aliyun` CDN.
         :param pulumi.Input[_builtins.str] parent_identifier: The unique identifier of the subordinate CA certificate that issued this certificate.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
         :param pulumi.Input[_builtins.str] san_type: The Subject Alternative Name (SAN) type supported by the client certificate. Valid values:
@@ -1306,8 +1323,9 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] state: The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
                The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values:
+        :param pulumi.Input[_builtins.str] status: The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
                - `REVOKE`: indicates that the certificate has been revoked.
+               
                > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Information about the queried instances and their associated tags.
         :param pulumi.Input[_builtins.int] upload_flag: Indicates whether the certificate has been uploaded to the SSL certificate management platform.
@@ -1457,7 +1475,7 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
     @pulumi.getter(name="countryCode")
     def country_code(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Country code of the organization associated with the subordinate CA certificate that issued this certificate.\\
+        Country code of the organization associated with the subordinate CA certificate that issued this certificate.
         For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
         """
         return pulumi.get(self, "country_code")
@@ -1477,10 +1495,12 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
         Validity period of the client certificate, in days.
 
         The `days`, `before_time`, and `after_time` parameters cannot all be empty. Additionally, `before_time` and `after_time` must either both be set or both remain unset. The specific rules are as follows:
+
         - If you set the `days` parameter, you may optionally also set `before_time` and `after_time`.
         - If you do not set the `days` parameter, you must set both `before_time` and `after_time`.
 
         > **NOTE:** - If you set `days`, `before_time`, and `after_time` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+
         - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
         """
         return pulumi.get(self, "days")
@@ -1532,7 +1552,7 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
     @pulumi.getter(name="organizationUnit")
     def organization_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Department name. Default: Aliyun CDN.
+        Department name. Default: `Aliyun` CDN.
         """
         return pulumi.get(self, "organization_unit")
 
@@ -1583,8 +1603,9 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the certificate. Valid values:
+        The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
         - `REVOKE`: indicates that the certificate has been revoked.
+
         > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
         """
         return pulumi.get(self, "status")

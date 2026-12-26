@@ -119,7 +119,7 @@ class _CustomRoutingEndpointGroupState:
         :param pulumi.Input[_builtins.str] description: The description of the endpoint group.
         :param pulumi.Input[_builtins.str] endpoint_group_region: The ID of the region in which to create the endpoint group.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the custom routing listener.
-        :param pulumi.Input[_builtins.str] status: The status of the Custom Routing Endpoint Group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Custom Routing Endpoint Group.
         """
         if accelerator_id is not None:
             pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -198,7 +198,7 @@ class _CustomRoutingEndpointGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Custom Routing Endpoint Group.
+        (String) The status of the Custom Routing Endpoint Group.
         """
         return pulumi.get(self, "status")
 
@@ -420,7 +420,7 @@ class CustomRoutingEndpointGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of the endpoint group.
         :param pulumi.Input[_builtins.str] endpoint_group_region: The ID of the region in which to create the endpoint group.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the custom routing listener.
-        :param pulumi.Input[_builtins.str] status: The status of the Custom Routing Endpoint Group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Custom Routing Endpoint Group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -496,7 +496,7 @@ class CustomRoutingEndpointGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Custom Routing Endpoint Group.
+        (String) The status of the Custom Routing Endpoint Group.
         """
         return pulumi.get(self, "status")
 

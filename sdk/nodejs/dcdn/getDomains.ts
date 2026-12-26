@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a collection of DCDN Domains to the specified filters.
  *
- * > **NOTE:** Available since 1.94.0.
+ * > **NOTE:** Available since v1.94.0.
  *
  * ## Example Usage
  *
@@ -54,7 +54,7 @@ export interface GetDomainsArgs {
      */
     changeStartTime?: string;
     /**
-     * Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+     * Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
      */
     checkDomainShow?: boolean;
     /**
@@ -81,9 +81,12 @@ export interface GetDomainsArgs {
      * The ID of the resource group.
      */
     resourceGroupId?: string;
+    /**
+     * The security token.
+     */
     securityToken?: string;
     /**
-     * The status of DCDN Domain.
+     * The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      */
     status?: string;
 }
@@ -97,7 +100,7 @@ export interface GetDomainsResult {
     readonly checkDomainShow?: boolean;
     readonly domainSearchType?: string;
     /**
-     * A list of domains. Each element contains the following attributes:
+     * A list of domains.
      */
     readonly domains: outputs.dcdn.GetDomainsDomain[];
     readonly enableDetails?: boolean;
@@ -106,29 +109,29 @@ export interface GetDomainsResult {
      */
     readonly id: string;
     /**
-     * A list ids of DCDN Domain.
+     * (List) A list ids of DCDN Domain.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of DCDN Domain names.
+     * (List) A list of DCDN Domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     readonly securityToken?: string;
     /**
-     * The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
+     * (String) The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
      */
     readonly status?: string;
 }
 /**
  * Provides a collection of DCDN Domains to the specified filters.
  *
- * > **NOTE:** Available since 1.94.0.
+ * > **NOTE:** Available since v1.94.0.
  *
  * ## Example Usage
  *
@@ -173,7 +176,7 @@ export interface GetDomainsOutputArgs {
      */
     changeStartTime?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+     * Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
      */
     checkDomainShow?: pulumi.Input<boolean | undefined>;
     /**
@@ -200,9 +203,12 @@ export interface GetDomainsOutputArgs {
      * The ID of the resource group.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * The security token.
+     */
     securityToken?: pulumi.Input<string | undefined>;
     /**
-     * The status of DCDN Domain.
+     * The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      */
     status?: pulumi.Input<string | undefined>;
 }

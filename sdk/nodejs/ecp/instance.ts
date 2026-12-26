@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.158.0.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -122,7 +124,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * The bandwidth of the elastic IP address (EIP).
+     *
+     * > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      */
     declare public readonly eipBandwidth: pulumi.Output<number | undefined>;
     /**
@@ -146,7 +150,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly keyPairName: pulumi.Output<string | undefined>;
     /**
-     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     *
+     * > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -160,7 +166,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
-     * The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * (String, Available since v2.5.0) The private IP address of the instance.
+     */
+    declare public /*out*/ readonly privateIp: pulumi.Output<string>;
+    /**
+     * (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     */
+    declare public /*out*/ readonly publicIp: pulumi.Output<string>;
+    /**
+     * The resolution that you want to select for the ECP instance.
+     *
+     * > **NOTE:** From version 1.232.0, `resolution` can be modified.
      */
     declare public readonly resolution: pulumi.Output<string>;
     /**
@@ -205,6 +221,8 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["paymentType"] = state?.paymentType;
             resourceInputs["period"] = state?.period;
             resourceInputs["periodUnit"] = state?.periodUnit;
+            resourceInputs["privateIp"] = state?.privateIp;
+            resourceInputs["publicIp"] = state?.publicIp;
             resourceInputs["resolution"] = state?.resolution;
             resourceInputs["securityGroupId"] = state?.securityGroupId;
             resourceInputs["status"] = state?.status;
@@ -241,6 +259,8 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["status"] = args?.status;
             resourceInputs["vncPassword"] = args?.vncPassword ? pulumi.secret(args.vncPassword) : undefined;
             resourceInputs["vswitchId"] = args?.vswitchId;
+            resourceInputs["privateIp"] = undefined /*out*/;
+            resourceInputs["publicIp"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["vncPassword"] };
@@ -266,7 +286,9 @@ export interface InstanceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * The bandwidth of the elastic IP address (EIP).
+     *
+     * > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      */
     eipBandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -290,7 +312,9 @@ export interface InstanceState {
      */
     keyPairName?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     *
+     * > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -304,7 +328,17 @@ export interface InstanceState {
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
-     * The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * (String, Available since v2.5.0) The private IP address of the instance.
+     */
+    privateIp?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     */
+    publicIp?: pulumi.Input<string | undefined>;
+    /**
+     * The resolution that you want to select for the ECP instance.
+     *
+     * > **NOTE:** From version 1.232.0, `resolution` can be modified.
      */
     resolution?: pulumi.Input<string | undefined>;
     /**
@@ -342,7 +376,9 @@ export interface InstanceArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * The bandwidth of the elastic IP address (EIP).
+     *
+     * > **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      */
     eipBandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -366,7 +402,9 @@ export interface InstanceArgs {
      */
     keyPairName?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     *
+     * > **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -380,7 +418,9 @@ export interface InstanceArgs {
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
-     * The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * The resolution that you want to select for the ECP instance.
+     *
+     * > **NOTE:** From version 1.232.0, `resolution` can be modified.
      */
     resolution?: pulumi.Input<string | undefined>;
     /**

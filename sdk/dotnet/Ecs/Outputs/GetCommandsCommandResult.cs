@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetCommandsCommandResult
     {
         /// <summary>
-        /// The Base64-encoded content of the command.
+        /// (String) The Base64-encoded content of the command.
         /// </summary>
         public readonly string CommandContent;
         /// <summary>
-        /// The ID of the Command.
+        /// (String) The ID of the Command.
         /// </summary>
         public readonly string CommandId;
         /// <summary>
@@ -26,31 +26,31 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Specifies whether to use custom parameters in the command to be created.
+        /// (Bool) Specifies whether to use custom parameters in the command to be created.
         /// </summary>
         public readonly bool EnableParameter;
         /// <summary>
-        /// The ID of the Command.
+        /// (String) The ID of the Command.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the command
+        /// The name of the command.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// A list of custom parameter names which are parsed from the command content specified when the command was being created.
+        /// (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
         /// </summary>
         public readonly ImmutableArray<string> ParameterNames;
         /// <summary>
-        /// The timeout period that is specified for the command to be run on ECS instances.
+        /// (Int) The timeout period that is specified for the command to be run on ECS instances.
         /// </summary>
         public readonly int Timeout;
         /// <summary>
-        /// The command type.
+        /// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The execution path of the command in the ECS instance.
+        /// (String) The execution path of the command in the ECS instance.
         /// </summary>
         public readonly string WorkingDir;
 

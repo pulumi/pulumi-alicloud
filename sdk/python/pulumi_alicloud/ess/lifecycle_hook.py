@@ -23,19 +23,23 @@ class LifecycleHookArgs:
                  scaling_group_id: pulumi.Input[_builtins.str],
                  default_result: pulumi.Input[Optional[_builtins.str]] = None,
                  heartbeat_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 lifecycle_hook_name: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                 notification_metadata: pulumi.Input[Optional[_builtins.str]] = None):
+                 notification_metadata: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a LifecycleHook resource.
 
-        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         :param pulumi.Input[_builtins.str] scaling_group_id: The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
-        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
-        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter. Default value: 600.
+        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
+        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter. Default value: `600`.
+        :param pulumi.Input[_builtins.str] lifecycle_hook_name: The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycle_hook_name` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
         :param pulumi.Input[_builtins.str] name: The name of the lifecycle hook, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id.
         :param pulumi.Input[_builtins.str] notification_arn: The Arn of notification target.
         :param pulumi.Input[_builtins.str] notification_metadata: Additional information that you want to include when Auto Scaling sends a message to the notification target.
+        :param pulumi.Input[_builtins.str] status: The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
         """
         pulumi.set(__self__, "lifecycle_transition", lifecycle_transition)
         pulumi.set(__self__, "scaling_group_id", scaling_group_id)
@@ -43,18 +47,22 @@ class LifecycleHookArgs:
             pulumi.set(__self__, "default_result", default_result)
         if heartbeat_timeout is not None:
             pulumi.set(__self__, "heartbeat_timeout", heartbeat_timeout)
+        if lifecycle_hook_name is not None:
+            pulumi.set(__self__, "lifecycle_hook_name", lifecycle_hook_name)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if notification_arn is not None:
             pulumi.set(__self__, "notification_arn", notification_arn)
         if notification_metadata is not None:
             pulumi.set(__self__, "notification_metadata", notification_metadata)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
 
     @_builtins.property
     @pulumi.getter(name="lifecycleTransition")
     def lifecycle_transition(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         """
         return pulumi.get(self, "lifecycle_transition")
 
@@ -78,7 +86,7 @@ class LifecycleHookArgs:
     @pulumi.getter(name="defaultResult")
     def default_result(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+        Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
         """
         return pulumi.get(self, "default_result")
 
@@ -90,13 +98,25 @@ class LifecycleHookArgs:
     @pulumi.getter(name="heartbeatTimeout")
     def heartbeat_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter. Default value: 600.
+        Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter. Default value: `600`.
         """
         return pulumi.get(self, "heartbeat_timeout")
 
     @heartbeat_timeout.setter
     def heartbeat_timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "heartbeat_timeout", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lifecycleHookName")
+    def lifecycle_hook_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycle_hook_name` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        """
+        return pulumi.get(self, "lifecycle_hook_name")
+
+    @lifecycle_hook_name.setter
+    def lifecycle_hook_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "lifecycle_hook_name", value)
 
     @_builtins.property
     @pulumi.getter
@@ -134,32 +154,50 @@ class LifecycleHookArgs:
     def notification_metadata(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notification_metadata", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
 
 @pulumi.input_type
 class _LifecycleHookState:
     def __init__(__self__, *,
                  default_result: pulumi.Input[Optional[_builtins.str]] = None,
                  heartbeat_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 lifecycle_hook_name: pulumi.Input[Optional[_builtins.str]] = None,
                  lifecycle_transition: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_metadata: pulumi.Input[Optional[_builtins.str]] = None,
-                 scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering LifecycleHook resources.
 
-        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
-        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter. Default value: 600.
-        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
+        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter. Default value: `600`.
+        :param pulumi.Input[_builtins.str] lifecycle_hook_name: The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycle_hook_name` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         :param pulumi.Input[_builtins.str] name: The name of the lifecycle hook, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id.
         :param pulumi.Input[_builtins.str] notification_arn: The Arn of notification target.
         :param pulumi.Input[_builtins.str] notification_metadata: Additional information that you want to include when Auto Scaling sends a message to the notification target.
         :param pulumi.Input[_builtins.str] scaling_group_id: The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
+        :param pulumi.Input[_builtins.str] status: The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
         """
         if default_result is not None:
             pulumi.set(__self__, "default_result", default_result)
         if heartbeat_timeout is not None:
             pulumi.set(__self__, "heartbeat_timeout", heartbeat_timeout)
+        if lifecycle_hook_name is not None:
+            pulumi.set(__self__, "lifecycle_hook_name", lifecycle_hook_name)
         if lifecycle_transition is not None:
             pulumi.set(__self__, "lifecycle_transition", lifecycle_transition)
         if name is not None:
@@ -170,12 +208,14 @@ class _LifecycleHookState:
             pulumi.set(__self__, "notification_metadata", notification_metadata)
         if scaling_group_id is not None:
             pulumi.set(__self__, "scaling_group_id", scaling_group_id)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
 
     @_builtins.property
     @pulumi.getter(name="defaultResult")
     def default_result(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+        Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
         """
         return pulumi.get(self, "default_result")
 
@@ -187,7 +227,7 @@ class _LifecycleHookState:
     @pulumi.getter(name="heartbeatTimeout")
     def heartbeat_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter. Default value: 600.
+        Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter. Default value: `600`.
         """
         return pulumi.get(self, "heartbeat_timeout")
 
@@ -196,10 +236,22 @@ class _LifecycleHookState:
         pulumi.set(self, "heartbeat_timeout", value)
 
     @_builtins.property
+    @pulumi.getter(name="lifecycleHookName")
+    def lifecycle_hook_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycle_hook_name` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        """
+        return pulumi.get(self, "lifecycle_hook_name")
+
+    @lifecycle_hook_name.setter
+    def lifecycle_hook_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "lifecycle_hook_name", value)
+
+    @_builtins.property
     @pulumi.getter(name="lifecycleTransition")
     def lifecycle_transition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         """
         return pulumi.get(self, "lifecycle_transition")
 
@@ -255,6 +307,18 @@ class _LifecycleHookState:
     def scaling_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scaling_group_id", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
 
 @pulumi.type_token("alicloud:ess/lifecycleHook:LifecycleHook")
 class LifecycleHook(pulumi.CustomResource):
@@ -264,11 +328,13 @@ class LifecycleHook(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  default_result: pulumi.Input[Optional[_builtins.str]] = None,
                  heartbeat_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 lifecycle_hook_name: pulumi.Input[Optional[_builtins.str]] = None,
                  lifecycle_transition: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_metadata: pulumi.Input[Optional[_builtins.str]] = None,
                  scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a ESS lifecycle hook resource. More about Ess lifecycle hook, see [LifecycleHook](https://www.alibabacloud.com/help/doc-detail/73839.htm).
@@ -306,7 +372,7 @@ class LifecycleHook(pulumi.CustomResource):
             zone_id=default.zones[0].id,
             vswitch_name=f"{name}-bar")
         default_security_group = alicloud.ecs.SecurityGroup("default",
-            name=my_name,
+            security_group_name=my_name,
             vpc_id=default_network.id)
         default_scaling_group = alicloud.ess.ScalingGroup("default",
             min_size=1,
@@ -326,7 +392,8 @@ class LifecycleHook(pulumi.CustomResource):
             name=my_name,
             lifecycle_transition="SCALE_OUT",
             heartbeat_timeout=400,
-            notification_metadata="example")
+            notification_metadata="example",
+            status="Active")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -347,13 +414,15 @@ class LifecycleHook(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
-        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter. Default value: 600.
-        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
+        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter. Default value: `600`.
+        :param pulumi.Input[_builtins.str] lifecycle_hook_name: The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycle_hook_name` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         :param pulumi.Input[_builtins.str] name: The name of the lifecycle hook, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id.
         :param pulumi.Input[_builtins.str] notification_arn: The Arn of notification target.
         :param pulumi.Input[_builtins.str] notification_metadata: Additional information that you want to include when Auto Scaling sends a message to the notification target.
         :param pulumi.Input[_builtins.str] scaling_group_id: The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
+        :param pulumi.Input[_builtins.str] status: The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
         """
         ...
     @overload
@@ -397,7 +466,7 @@ class LifecycleHook(pulumi.CustomResource):
             zone_id=default.zones[0].id,
             vswitch_name=f"{name}-bar")
         default_security_group = alicloud.ecs.SecurityGroup("default",
-            name=my_name,
+            security_group_name=my_name,
             vpc_id=default_network.id)
         default_scaling_group = alicloud.ess.ScalingGroup("default",
             min_size=1,
@@ -417,7 +486,8 @@ class LifecycleHook(pulumi.CustomResource):
             name=my_name,
             lifecycle_transition="SCALE_OUT",
             heartbeat_timeout=400,
-            notification_metadata="example")
+            notification_metadata="example",
+            status="Active")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -453,11 +523,13 @@ class LifecycleHook(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  default_result: pulumi.Input[Optional[_builtins.str]] = None,
                  heartbeat_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 lifecycle_hook_name: pulumi.Input[Optional[_builtins.str]] = None,
                  lifecycle_transition: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_metadata: pulumi.Input[Optional[_builtins.str]] = None,
                  scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -469,6 +541,7 @@ class LifecycleHook(pulumi.CustomResource):
 
             __props__.__dict__["default_result"] = default_result
             __props__.__dict__["heartbeat_timeout"] = heartbeat_timeout
+            __props__.__dict__["lifecycle_hook_name"] = lifecycle_hook_name
             if lifecycle_transition is None and not opts.urn:
                 raise TypeError("Missing required property 'lifecycle_transition'")
             __props__.__dict__["lifecycle_transition"] = lifecycle_transition
@@ -478,6 +551,7 @@ class LifecycleHook(pulumi.CustomResource):
             if scaling_group_id is None and not opts.urn:
                 raise TypeError("Missing required property 'scaling_group_id'")
             __props__.__dict__["scaling_group_id"] = scaling_group_id
+            __props__.__dict__["status"] = status
         super(LifecycleHook, __self__).__init__(
             'alicloud:ess/lifecycleHook:LifecycleHook',
             resource_name,
@@ -490,11 +564,13 @@ class LifecycleHook(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             default_result: pulumi.Input[Optional[_builtins.str]] = None,
             heartbeat_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+            lifecycle_hook_name: pulumi.Input[Optional[_builtins.str]] = None,
             lifecycle_transition: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             notification_arn: pulumi.Input[Optional[_builtins.str]] = None,
             notification_metadata: pulumi.Input[Optional[_builtins.str]] = None,
-            scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'LifecycleHook':
+            scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None) -> 'LifecycleHook':
         """
         Get an existing LifecycleHook resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -502,13 +578,15 @@ class LifecycleHook(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
-        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter. Default value: 600.
-        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        :param pulumi.Input[_builtins.str] default_result: Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
+        :param pulumi.Input[_builtins.int] heartbeat_timeout: Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter. Default value: `600`.
+        :param pulumi.Input[_builtins.str] lifecycle_hook_name: The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycle_hook_name` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        :param pulumi.Input[_builtins.str] lifecycle_transition: Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         :param pulumi.Input[_builtins.str] name: The name of the lifecycle hook, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id.
         :param pulumi.Input[_builtins.str] notification_arn: The Arn of notification target.
         :param pulumi.Input[_builtins.str] notification_metadata: Additional information that you want to include when Auto Scaling sends a message to the notification target.
         :param pulumi.Input[_builtins.str] scaling_group_id: The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
+        :param pulumi.Input[_builtins.str] status: The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -516,11 +594,13 @@ class LifecycleHook(pulumi.CustomResource):
 
         __props__.__dict__["default_result"] = default_result
         __props__.__dict__["heartbeat_timeout"] = heartbeat_timeout
+        __props__.__dict__["lifecycle_hook_name"] = lifecycle_hook_name
         __props__.__dict__["lifecycle_transition"] = lifecycle_transition
         __props__.__dict__["name"] = name
         __props__.__dict__["notification_arn"] = notification_arn
         __props__.__dict__["notification_metadata"] = notification_metadata
         __props__.__dict__["scaling_group_id"] = scaling_group_id
+        __props__.__dict__["status"] = status
         return LifecycleHook(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -528,26 +608,30 @@ class LifecycleHook(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             default_result: pulumi.Input[Optional[_builtins.str]] = None,
             heartbeat_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+            lifecycle_hook_name: pulumi.Input[Optional[_builtins.str]] = None,
             lifecycle_transition: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             notification_arn: pulumi.Input[Optional[_builtins.str]] = None,
             notification_metadata: pulumi.Input[Optional[_builtins.str]] = None,
-            scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            scaling_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["defaultResult"] = default_result
         __props__["heartbeatTimeout"] = heartbeat_timeout
+        __props__["lifecycleHookName"] = lifecycle_hook_name
         __props__["lifecycleTransition"] = lifecycle_transition
         __props__["name"] = name
         __props__["notificationArn"] = notification_arn
         __props__["notificationMetadata"] = notification_metadata
         __props__["scalingGroupId"] = scaling_group_id
+        __props__["status"] = status
         return pulumi.runtime.exists_resource(None, 'alicloud:ess/lifecycleHook:LifecycleHook', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="defaultResult")
     def default_result(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+        Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
         """
         return pulumi.get(self, "default_result")
 
@@ -555,15 +639,23 @@ class LifecycleHook(pulumi.CustomResource):
     @pulumi.getter(name="heartbeatTimeout")
     def heartbeat_timeout(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the default_result parameter. Default value: 600.
+        Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `default_result` parameter. Default value: `600`.
         """
         return pulumi.get(self, "heartbeat_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="lifecycleHookName")
+    def lifecycle_hook_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycle_hook_name` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+        """
+        return pulumi.get(self, "lifecycle_hook_name")
 
     @_builtins.property
     @pulumi.getter(name="lifecycleTransition")
     def lifecycle_transition(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+        Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
         """
         return pulumi.get(self, "lifecycle_transition")
 
@@ -598,4 +690,12 @@ class LifecycleHook(pulumi.CustomResource):
         The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
         """
         return pulumi.get(self, "scaling_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Output[_builtins.str]:
+        """
+        The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+        """
+        return pulumi.get(self, "status")
 

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetTlsCipherPoliciesPolicyResult
     {
         /// <summary>
-        /// The encryption algorithms supported. It depends on the value of `TlsVersions`.
+        /// (List) The encryption algorithms supported. It depends on the value of `TlsVersions`.
         /// </summary>
         public readonly ImmutableArray<string> Ciphers;
         /// <summary>
-        /// The creation time timestamp.
+        /// (String) The creation time timestamp.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Tls Cipher Policy.
+        /// (String) The ID of the Tls Cipher Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTlsCipherPoliciesPolicyRelateListenerResult> RelateListeners;
         /// <summary>
-        /// TLS policy instance state.
+        /// TLS policy instance state. Valid values: `Configuring`, `Normal`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of TLS cipher policy.
+        /// (String) The ID of TLS cipher policy.
         /// </summary>
         public readonly string TlsCipherPolicyId;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string TlsCipherPolicyName;
         /// <summary>
-        /// The version of TLS protocol.
+        /// (List) The version of TLS protocol.
         /// </summary>
         public readonly ImmutableArray<string> TlsVersions;
 

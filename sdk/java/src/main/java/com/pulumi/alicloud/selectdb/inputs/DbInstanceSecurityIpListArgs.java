@@ -16,14 +16,14 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
     public static final DbInstanceSecurityIpListArgs Empty = new DbInstanceSecurityIpListArgs();
 
     /**
-     * Security group name.
+     * (String) Security group name.
      * 
      */
     @Import(name="groupName")
     private @Nullable Output<String> groupName;
 
     /**
-     * @return Security group name.
+     * @return (String) Security group name.
      * 
      */
     public Optional<Output<String>> groupName() {
@@ -31,14 +31,14 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The tag of Security group.
+     * (String) The tag of Security group.
      * 
      */
     @Import(name="groupTag")
     private @Nullable Output<String> groupTag;
 
     /**
-     * @return The tag of Security group.
+     * @return (String) The tag of Security group.
      * 
      */
     public Optional<Output<String>> groupTag() {
@@ -46,14 +46,14 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The network type of Security group.
+     * (String) The network type of Security group.
      * 
      */
     @Import(name="listNetType")
     private @Nullable Output<String> listNetType;
 
     /**
-     * @return The network type of Security group.
+     * @return (String) The network type of Security group.
      * 
      */
     public Optional<Output<String>> listNetType() {
@@ -61,14 +61,14 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The IP list of Security group. Each single IP value should be Separated by comma.
+     * (String) The IP list of Security group. Each single IP value should be Separated by comma.
      * 
      */
     @Import(name="securityIpList")
     private @Nullable Output<String> securityIpList;
 
     /**
-     * @return The IP list of Security group. Each single IP value should be Separated by comma.
+     * @return (String) The IP list of Security group. Each single IP value should be Separated by comma.
      * 
      */
     public Optional<Output<String>> securityIpList() {
@@ -76,14 +76,14 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+     * (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
      * 
      */
     @Import(name="securityIpType")
     private @Nullable Output<String> securityIpType;
 
     /**
-     * @return The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+     * @return (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
      * 
      */
     public Optional<Output<String>> securityIpType() {
@@ -119,7 +119,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param groupName Security group name.
+         * @param groupName (String) Security group name.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param groupName Security group name.
+         * @param groupName (String) Security group name.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param groupTag The tag of Security group.
+         * @param groupTag (String) The tag of Security group.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param groupTag The tag of Security group.
+         * @param groupTag (String) The tag of Security group.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param listNetType The network type of Security group.
+         * @param listNetType (String) The network type of Security group.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param listNetType The network type of Security group.
+         * @param listNetType (String) The network type of Security group.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param securityIpList The IP list of Security group. Each single IP value should be Separated by comma.
+         * @param securityIpList (String) The IP list of Security group. Each single IP value should be Separated by comma.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param securityIpList The IP list of Security group. Each single IP value should be Separated by comma.
+         * @param securityIpList (String) The IP list of Security group. Each single IP value should be Separated by comma.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param securityIpType The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+         * @param securityIpType (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class DbInstanceSecurityIpListArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param securityIpType The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+         * @param securityIpType (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
          * 
          * @return builder
          * 

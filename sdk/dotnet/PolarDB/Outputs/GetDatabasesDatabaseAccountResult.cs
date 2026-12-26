@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetDatabasesDatabaseAccountResult
     {
         /// <summary>
-        /// Account name.
+        /// (String) Account name.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// Account status.
+        /// (String) Account status.
         /// </summary>
         public readonly string AccountStatus;
         /// <summary>
-        /// The privilege status of account.
+        /// (String) The privilege status of account.
         /// </summary>
         public readonly string PrivilegeStatus;
 

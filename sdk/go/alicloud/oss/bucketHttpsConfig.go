@@ -93,7 +93,7 @@ type BucketHttpsConfig struct {
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
 	// TLS encryption algorithm suite configuration See `cipherSuit` below.
 	CipherSuit BucketHttpsConfigCipherSuitOutput `pulumi:"cipherSuit"`
-	// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+	// Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
 	Enable pulumi.BoolOutput `pulumi:"enable"`
 	// Specifies the TLS versions allowed to access this buckets.
 	TlsVersions pulumi.StringArrayOutput `pulumi:"tlsVersions"`
@@ -139,7 +139,7 @@ type bucketHttpsConfigState struct {
 	Bucket *string `pulumi:"bucket"`
 	// TLS encryption algorithm suite configuration See `cipherSuit` below.
 	CipherSuit *BucketHttpsConfigCipherSuit `pulumi:"cipherSuit"`
-	// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+	// Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
 	Enable *bool `pulumi:"enable"`
 	// Specifies the TLS versions allowed to access this buckets.
 	TlsVersions []string `pulumi:"tlsVersions"`
@@ -150,7 +150,7 @@ type BucketHttpsConfigState struct {
 	Bucket pulumi.StringPtrInput
 	// TLS encryption algorithm suite configuration See `cipherSuit` below.
 	CipherSuit BucketHttpsConfigCipherSuitPtrInput
-	// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+	// Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
 	Enable pulumi.BoolPtrInput
 	// Specifies the TLS versions allowed to access this buckets.
 	TlsVersions pulumi.StringArrayInput
@@ -171,7 +171,7 @@ type bucketHttpsConfigArgs struct {
 	Bucket string `pulumi:"bucket"`
 	// TLS encryption algorithm suite configuration See `cipherSuit` below.
 	CipherSuit *BucketHttpsConfigCipherSuit `pulumi:"cipherSuit"`
-	// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+	// Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
 	Enable bool `pulumi:"enable"`
 	// Specifies the TLS versions allowed to access this buckets.
 	TlsVersions []string `pulumi:"tlsVersions"`
@@ -183,7 +183,7 @@ type BucketHttpsConfigArgs struct {
 	Bucket pulumi.StringInput
 	// TLS encryption algorithm suite configuration See `cipherSuit` below.
 	CipherSuit BucketHttpsConfigCipherSuitPtrInput
-	// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+	// Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
 	Enable pulumi.BoolInput
 	// Specifies the TLS versions allowed to access this buckets.
 	TlsVersions pulumi.StringArrayInput
@@ -286,7 +286,7 @@ func (o BucketHttpsConfigOutput) CipherSuit() BucketHttpsConfigCipherSuitOutput 
 	return o.ApplyT(func(v *BucketHttpsConfig) BucketHttpsConfigCipherSuitOutput { return v.CipherSuit }).(BucketHttpsConfigCipherSuitOutput)
 }
 
-// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+// Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
 func (o BucketHttpsConfigOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v *BucketHttpsConfig) pulumi.BoolOutput { return v.Enable }).(pulumi.BoolOutput)
 }

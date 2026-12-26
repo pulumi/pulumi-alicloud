@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  * 
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
  *             .cidrBlock("192.168.0.0/16")
- *             .name("tf-testaccTsdbInstance")
+ *             .name("tf-exampleaccTsdbInstance")
  *             .build());
  * 
  *         var exampleSwitch = new Switch("exampleSwitch", SwitchArgs.builder()
@@ -75,7 +75,7 @@ import javax.annotation.Nullable;
  *             .instanceStorage("50")
  *             .instanceClass("tsdb.1x.basic")
  *             .engineType("tsdb_tsdb")
- *             .instanceAlias("tf-testaccTsdbInstance")
+ *             .instanceAlias("tf-exampleaccTsdbInstance")
  *             .build());
  * 
  *     }
@@ -139,14 +139,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.duration);
     }
     /**
-     * The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      * 
      */
     @Export(name="engineType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> engineType;
 
     /**
-     * @return The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * @return The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      * 
      */
     public Output<Optional<String>> engineType() {
@@ -167,7 +167,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceAlias);
     }
     /**
-     * The specification of the instance.
+     * The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
      * - Following enumerative value for TSDB for InfluxDB️ standart edition:
      * - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
      * - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -196,7 +196,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> instanceClass;
 
     /**
-     * @return The specification of the instance.
+     * @return The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
      * - Following enumerative value for TSDB for InfluxDB️ standart edition:
      * - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
      * - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -253,14 +253,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+     * (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+     * @return (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
      * 
      */
     public Output<String> status() {

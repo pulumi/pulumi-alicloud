@@ -16,12 +16,12 @@ public final class GetNacosConfigsConfig {
      */
     private String appName;
     /**
-     * @return The list of IP addresses where the beta release of the configuration is performed.
+     * @return (String) The list of IP addresses where the beta release of the configuration is performed.
      * 
      */
     private String betaIps;
     /**
-     * @return The content of the configuration.
+     * @return (String) The content of the configuration.
      * 
      */
     private String content;
@@ -31,12 +31,12 @@ public final class GetNacosConfigsConfig {
      */
     private String dataId;
     /**
-     * @return The description of the configuration.
+     * @return (String) The description of the configuration.
      * 
      */
     private String desc;
     /**
-     * @return The encryption key.
+     * @return (String) The encryption key.
      * 
      */
     private String encryptedDataKey;
@@ -46,12 +46,12 @@ public final class GetNacosConfigsConfig {
      */
     private String group;
     /**
-     * @return The ID of the Nacos Config. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;`.
+     * @return (String) The ID of the Nacos Config. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The message digest of the configuration.
+     * @return (String) The message digest of the configuration.
      * 
      */
     private String md5;
@@ -61,7 +61,7 @@ public final class GetNacosConfigsConfig {
      */
     private String tags;
     /**
-     * @return The format of the configuration. Supported formats include TEXT, JSON, and XML.
+     * @return (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
      * 
      */
     private String type;
@@ -75,14 +75,14 @@ public final class GetNacosConfigsConfig {
         return this.appName;
     }
     /**
-     * @return The list of IP addresses where the beta release of the configuration is performed.
+     * @return (String) The list of IP addresses where the beta release of the configuration is performed.
      * 
      */
     public String betaIps() {
         return this.betaIps;
     }
     /**
-     * @return The content of the configuration.
+     * @return (String) The content of the configuration.
      * 
      */
     public String content() {
@@ -96,14 +96,14 @@ public final class GetNacosConfigsConfig {
         return this.dataId;
     }
     /**
-     * @return The description of the configuration.
+     * @return (String) The description of the configuration.
      * 
      */
     public String desc() {
         return this.desc;
     }
     /**
-     * @return The encryption key.
+     * @return (String) The encryption key.
      * 
      */
     public String encryptedDataKey() {
@@ -117,14 +117,14 @@ public final class GetNacosConfigsConfig {
         return this.group;
     }
     /**
-     * @return The ID of the Nacos Config. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;`.
+     * @return (String) The ID of the Nacos Config. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The message digest of the configuration.
+     * @return (String) The message digest of the configuration.
      * 
      */
     public String md5() {
@@ -138,7 +138,7 @@ public final class GetNacosConfigsConfig {
         return this.tags;
     }
     /**
-     * @return The format of the configuration. Supported formats include TEXT, JSON, and XML.
+     * @return (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
      * 
      */
     public String type() {

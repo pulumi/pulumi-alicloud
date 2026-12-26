@@ -13,26 +13,220 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ExternalApplicationTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// ExternalApplicationTimeoutsInput is an input type that accepts ExternalApplicationTimeoutsArgs and ExternalApplicationTimeoutsOutput values.
+// You can construct a concrete instance of `ExternalApplicationTimeoutsInput` via:
+//
+//	ExternalApplicationTimeoutsArgs{...}
+type ExternalApplicationTimeoutsInput interface {
+	pulumi.Input
+
+	ToExternalApplicationTimeoutsOutput() ExternalApplicationTimeoutsOutput
+	ToExternalApplicationTimeoutsOutputWithContext(context.Context) ExternalApplicationTimeoutsOutput
+}
+
+type ExternalApplicationTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ExternalApplicationTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalApplicationTimeouts)(nil)).Elem()
+}
+
+func (i ExternalApplicationTimeoutsArgs) ToExternalApplicationTimeoutsOutput() ExternalApplicationTimeoutsOutput {
+	return i.ToExternalApplicationTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ExternalApplicationTimeoutsArgs) ToExternalApplicationTimeoutsOutputWithContext(ctx context.Context) ExternalApplicationTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalApplicationTimeoutsOutput)
+}
+
+func (i ExternalApplicationTimeoutsArgs) ToExternalApplicationTimeoutsPtrOutput() ExternalApplicationTimeoutsPtrOutput {
+	return i.ToExternalApplicationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ExternalApplicationTimeoutsArgs) ToExternalApplicationTimeoutsPtrOutputWithContext(ctx context.Context) ExternalApplicationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalApplicationTimeoutsOutput).ToExternalApplicationTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ExternalApplicationTimeoutsPtrInput is an input type that accepts ExternalApplicationTimeoutsArgs, ExternalApplicationTimeoutsPtr and ExternalApplicationTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ExternalApplicationTimeoutsPtrInput` via:
+//
+//	        ExternalApplicationTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExternalApplicationTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToExternalApplicationTimeoutsPtrOutput() ExternalApplicationTimeoutsPtrOutput
+	ToExternalApplicationTimeoutsPtrOutputWithContext(context.Context) ExternalApplicationTimeoutsPtrOutput
+}
+
+type externalApplicationTimeoutsPtrType ExternalApplicationTimeoutsArgs
+
+func ExternalApplicationTimeoutsPtr(v *ExternalApplicationTimeoutsArgs) ExternalApplicationTimeoutsPtrInput {
+	return (*externalApplicationTimeoutsPtrType)(v)
+}
+
+func (*externalApplicationTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalApplicationTimeouts)(nil)).Elem()
+}
+
+func (i *externalApplicationTimeoutsPtrType) ToExternalApplicationTimeoutsPtrOutput() ExternalApplicationTimeoutsPtrOutput {
+	return i.ToExternalApplicationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *externalApplicationTimeoutsPtrType) ToExternalApplicationTimeoutsPtrOutputWithContext(ctx context.Context) ExternalApplicationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalApplicationTimeoutsPtrOutput)
+}
+
+type ExternalApplicationTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ExternalApplicationTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalApplicationTimeouts)(nil)).Elem()
+}
+
+func (o ExternalApplicationTimeoutsOutput) ToExternalApplicationTimeoutsOutput() ExternalApplicationTimeoutsOutput {
+	return o
+}
+
+func (o ExternalApplicationTimeoutsOutput) ToExternalApplicationTimeoutsOutputWithContext(ctx context.Context) ExternalApplicationTimeoutsOutput {
+	return o
+}
+
+func (o ExternalApplicationTimeoutsOutput) ToExternalApplicationTimeoutsPtrOutput() ExternalApplicationTimeoutsPtrOutput {
+	return o.ToExternalApplicationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ExternalApplicationTimeoutsOutput) ToExternalApplicationTimeoutsPtrOutputWithContext(ctx context.Context) ExternalApplicationTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExternalApplicationTimeouts) *ExternalApplicationTimeouts {
+		return &v
+	}).(ExternalApplicationTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ExternalApplicationTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExternalApplicationTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ExternalApplicationTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExternalApplicationTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o ExternalApplicationTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExternalApplicationTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ExternalApplicationTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExternalApplicationTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ExternalApplicationTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ExternalApplicationTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalApplicationTimeouts)(nil)).Elem()
+}
+
+func (o ExternalApplicationTimeoutsPtrOutput) ToExternalApplicationTimeoutsPtrOutput() ExternalApplicationTimeoutsPtrOutput {
+	return o
+}
+
+func (o ExternalApplicationTimeoutsPtrOutput) ToExternalApplicationTimeoutsPtrOutputWithContext(ctx context.Context) ExternalApplicationTimeoutsPtrOutput {
+	return o
+}
+
+func (o ExternalApplicationTimeoutsPtrOutput) Elem() ExternalApplicationTimeoutsOutput {
+	return o.ApplyT(func(v *ExternalApplicationTimeouts) ExternalApplicationTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ExternalApplicationTimeouts
+		return ret
+	}).(ExternalApplicationTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ExternalApplicationTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExternalApplicationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ExternalApplicationTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExternalApplicationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o ExternalApplicationTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExternalApplicationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ExternalApplicationTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExternalApplicationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetOidcProvidersProvider struct {
-	// ARN of OIDC identity provider.
+	// (String) ARN of OIDC identity provider.
 	Arn string `pulumi:"arn"`
-	// Client ID.
+	// (Set) Client ID.
 	ClientIds []string `pulumi:"clientIds"`
-	// Creation Time (UTC time).
+	// (String) Creation Time (UTC time).
 	CreateTime string `pulumi:"createTime"`
-	// Description of OIDC identity provider.
+	// (String) Description of OIDC identity provider.
 	Description string `pulumi:"description"`
-	// The authentication fingerprint of the HTTPS CA certificate.
+	// (Set) The authentication fingerprint of the HTTPS CA certificate.
 	Fingerprints []string `pulumi:"fingerprints"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+	// (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
 	IssuanceLimitTime int `pulumi:"issuanceLimitTime"`
-	// The issuer URL of the OIDC identity provider.
+	// (String) The issuer URL of the OIDC identity provider.
 	IssuerUrl string `pulumi:"issuerUrl"`
-	// The name of the OIDC identity provider.
+	// (String) The name of the OIDC identity provider.
 	OidcProviderName string `pulumi:"oidcProviderName"`
-	// Modification Time (UTC time).
+	// (String) Modification Time (UTC time).
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -48,25 +242,25 @@ type GetOidcProvidersProviderInput interface {
 }
 
 type GetOidcProvidersProviderArgs struct {
-	// ARN of OIDC identity provider.
+	// (String) ARN of OIDC identity provider.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// Client ID.
+	// (Set) Client ID.
 	ClientIds pulumi.StringArrayInput `pulumi:"clientIds"`
-	// Creation Time (UTC time).
+	// (String) Creation Time (UTC time).
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Description of OIDC identity provider.
+	// (String) Description of OIDC identity provider.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The authentication fingerprint of the HTTPS CA certificate.
+	// (Set) The authentication fingerprint of the HTTPS CA certificate.
 	Fingerprints pulumi.StringArrayInput `pulumi:"fingerprints"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+	// (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
 	IssuanceLimitTime pulumi.IntInput `pulumi:"issuanceLimitTime"`
-	// The issuer URL of the OIDC identity provider.
+	// (String) The issuer URL of the OIDC identity provider.
 	IssuerUrl pulumi.StringInput `pulumi:"issuerUrl"`
-	// The name of the OIDC identity provider.
+	// (String) The name of the OIDC identity provider.
 	OidcProviderName pulumi.StringInput `pulumi:"oidcProviderName"`
-	// Modification Time (UTC time).
+	// (String) Modification Time (UTC time).
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -121,52 +315,52 @@ func (o GetOidcProvidersProviderOutput) ToGetOidcProvidersProviderOutputWithCont
 	return o
 }
 
-// ARN of OIDC identity provider.
+// (String) ARN of OIDC identity provider.
 func (o GetOidcProvidersProviderOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Client ID.
+// (Set) Client ID.
 func (o GetOidcProvidersProviderOutput) ClientIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) []string { return v.ClientIds }).(pulumi.StringArrayOutput)
 }
 
-// Creation Time (UTC time).
+// (String) Creation Time (UTC time).
 func (o GetOidcProvidersProviderOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Description of OIDC identity provider.
+// (String) Description of OIDC identity provider.
 func (o GetOidcProvidersProviderOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The authentication fingerprint of the HTTPS CA certificate.
+// (Set) The authentication fingerprint of the HTTPS CA certificate.
 func (o GetOidcProvidersProviderOutput) Fingerprints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) []string { return v.Fingerprints }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetOidcProvidersProviderOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+// (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
 func (o GetOidcProvidersProviderOutput) IssuanceLimitTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) int { return v.IssuanceLimitTime }).(pulumi.IntOutput)
 }
 
-// The issuer URL of the OIDC identity provider.
+// (String) The issuer URL of the OIDC identity provider.
 func (o GetOidcProvidersProviderOutput) IssuerUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) string { return v.IssuerUrl }).(pulumi.StringOutput)
 }
 
-// The name of the OIDC identity provider.
+// (String) The name of the OIDC identity provider.
 func (o GetOidcProvidersProviderOutput) OidcProviderName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) string { return v.OidcProviderName }).(pulumi.StringOutput)
 }
 
-// Modification Time (UTC time).
+// (String) Modification Time (UTC time).
 func (o GetOidcProvidersProviderOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOidcProvidersProvider) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -192,8 +386,12 @@ func (o GetOidcProvidersProviderArrayOutput) Index(i pulumi.IntInput) GetOidcPro
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalApplicationTimeoutsInput)(nil)).Elem(), ExternalApplicationTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalApplicationTimeoutsPtrInput)(nil)).Elem(), ExternalApplicationTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProvidersProviderInput)(nil)).Elem(), GetOidcProvidersProviderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOidcProvidersProviderArrayInput)(nil)).Elem(), GetOidcProvidersProviderArray{})
+	pulumi.RegisterOutputType(ExternalApplicationTimeoutsOutput{})
+	pulumi.RegisterOutputType(ExternalApplicationTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetOidcProvidersProviderOutput{})
 	pulumi.RegisterOutputType(GetOidcProvidersProviderArrayOutput{})
 }

@@ -95,11 +95,11 @@ type DBCluster struct {
 	AutoRenewPeriod pulumi.IntOutput `pulumi:"autoRenewPeriod"`
 	// The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources. For more information, see [ComputeResource](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-describecomputeresource)
 	ComputeResource pulumi.StringPtrOutput `pulumi:"computeResource"`
-	// The connection string of the cluster.
+	// (String) The connection string of the cluster.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
 	DbClusterCategory pulumi.StringOutput `pulumi:"dbClusterCategory"`
-	// It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+	// It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
 	//
 	// Deprecated: It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
 	DbClusterClass pulumi.StringPtrOutput `pulumi:"dbClusterClass"`
@@ -134,18 +134,23 @@ type DBCluster struct {
 	MaintainTime pulumi.StringOutput `pulumi:"maintainTime"`
 	// The mode of the cluster. Valid values: `reserver`, `flexible`.
 	Mode pulumi.StringOutput `pulumi:"mode"`
-	// The modify type.
+	// The modification type. Supported values:
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType pulumi.StringPtrOutput `pulumi:"modifyType"`
-	// Field `payType` has been deprecated. New field `paymentType` instead.
+	// Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
 	PayType pulumi.StringOutput `pulumi:"payType"`
-	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+	//
+	// > **NOTE:** The `paymentType` supports updating from v1.166.0+.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// (Available since v1.196.0) The connection port of the ADB cluster.
+	// (String, Available since v1.196.0) The connection port of the ADB cluster.
 	Port pulumi.StringOutput `pulumi:"port"`
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
@@ -153,7 +158,7 @@ type DBCluster struct {
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// List of IP addresses allowed to access all databases of an cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps pulumi.StringArrayOutput `pulumi:"securityIps"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The time when to perform the update. Valid values:
 	SwitchMode pulumi.IntPtrOutput `pulumi:"switchMode"`
@@ -211,11 +216,11 @@ type dbclusterState struct {
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources. For more information, see [ComputeResource](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-describecomputeresource)
 	ComputeResource *string `pulumi:"computeResource"`
-	// The connection string of the cluster.
+	// (String) The connection string of the cluster.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
 	DbClusterCategory *string `pulumi:"dbClusterCategory"`
-	// It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+	// It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
 	//
 	// Deprecated: It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
 	DbClusterClass *string `pulumi:"dbClusterClass"`
@@ -250,18 +255,23 @@ type dbclusterState struct {
 	MaintainTime *string `pulumi:"maintainTime"`
 	// The mode of the cluster. Valid values: `reserver`, `flexible`.
 	Mode *string `pulumi:"mode"`
-	// The modify type.
+	// The modification type. Supported values:
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType *string `pulumi:"modifyType"`
-	// Field `payType` has been deprecated. New field `paymentType` instead.
+	// Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
 	PayType *string `pulumi:"payType"`
-	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+	//
+	// > **NOTE:** The `paymentType` supports updating from v1.166.0+.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	Period *int `pulumi:"period"`
-	// (Available since v1.196.0) The connection port of the ADB cluster.
+	// (String, Available since v1.196.0) The connection port of the ADB cluster.
 	Port *string `pulumi:"port"`
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -269,7 +279,7 @@ type dbclusterState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// List of IP addresses allowed to access all databases of an cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps []string `pulumi:"securityIps"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The time when to perform the update. Valid values:
 	SwitchMode *int `pulumi:"switchMode"`
@@ -292,11 +302,11 @@ type DBClusterState struct {
 	AutoRenewPeriod pulumi.IntPtrInput
 	// The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources. For more information, see [ComputeResource](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-describecomputeresource)
 	ComputeResource pulumi.StringPtrInput
-	// The connection string of the cluster.
+	// (String) The connection string of the cluster.
 	ConnectionString pulumi.StringPtrInput
 	// The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
 	DbClusterCategory pulumi.StringPtrInput
-	// It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+	// It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
 	//
 	// Deprecated: It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
 	DbClusterClass pulumi.StringPtrInput
@@ -331,18 +341,23 @@ type DBClusterState struct {
 	MaintainTime pulumi.StringPtrInput
 	// The mode of the cluster. Valid values: `reserver`, `flexible`.
 	Mode pulumi.StringPtrInput
-	// The modify type.
+	// The modification type. Supported values:
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType pulumi.StringPtrInput
-	// Field `payType` has been deprecated. New field `paymentType` instead.
+	// Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
 	PayType pulumi.StringPtrInput
-	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+	//
+	// > **NOTE:** The `paymentType` supports updating from v1.166.0+.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	Period pulumi.IntPtrInput
-	// (Available since v1.196.0) The connection port of the ADB cluster.
+	// (String, Available since v1.196.0) The connection port of the ADB cluster.
 	Port pulumi.StringPtrInput
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
 	RenewalStatus pulumi.StringPtrInput
@@ -350,7 +365,7 @@ type DBClusterState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// List of IP addresses allowed to access all databases of an cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps pulumi.StringArrayInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The time when to perform the update. Valid values:
 	SwitchMode pulumi.IntPtrInput
@@ -385,7 +400,7 @@ type dbclusterArgs struct {
 	ComputeResource *string `pulumi:"computeResource"`
 	// The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
 	DbClusterCategory string `pulumi:"dbClusterCategory"`
-	// It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+	// It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
 	//
 	// Deprecated: It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
 	DbClusterClass *string `pulumi:"dbClusterClass"`
@@ -420,15 +435,20 @@ type dbclusterArgs struct {
 	MaintainTime *string `pulumi:"maintainTime"`
 	// The mode of the cluster. Valid values: `reserver`, `flexible`.
 	Mode string `pulumi:"mode"`
-	// The modify type.
+	// The modification type. Supported values:
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType *string `pulumi:"modifyType"`
-	// Field `payType` has been deprecated. New field `paymentType` instead.
+	// Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
 	PayType *string `pulumi:"payType"`
-	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+	//
+	// > **NOTE:** The `paymentType` supports updating from v1.166.0+.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	Period *int `pulumi:"period"`
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
@@ -461,7 +481,7 @@ type DBClusterArgs struct {
 	ComputeResource pulumi.StringPtrInput
 	// The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
 	DbClusterCategory pulumi.StringInput
-	// It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+	// It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
 	//
 	// Deprecated: It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
 	DbClusterClass pulumi.StringPtrInput
@@ -496,15 +516,20 @@ type DBClusterArgs struct {
 	MaintainTime pulumi.StringPtrInput
 	// The mode of the cluster. Valid values: `reserver`, `flexible`.
 	Mode pulumi.StringInput
-	// The modify type.
+	// The modification type. Supported values:
+	// - `Upgrade`: Upgrade.
+	// - `Downgrade`: Downgrade.
 	ModifyType pulumi.StringPtrInput
-	// Field `payType` has been deprecated. New field `paymentType` instead.
+	// Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
 	PayType pulumi.StringPtrInput
-	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+	// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+	//
+	// > **NOTE:** The `paymentType` supports updating from v1.166.0+.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 	Period pulumi.IntPtrInput
 	// Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
@@ -626,7 +651,7 @@ func (o DBClusterOutput) ComputeResource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringPtrOutput { return v.ComputeResource }).(pulumi.StringPtrOutput)
 }
 
-// The connection string of the cluster.
+// (String) The connection string of the cluster.
 func (o DBClusterOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -636,7 +661,7 @@ func (o DBClusterOutput) DbClusterCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringOutput { return v.DbClusterCategory }).(pulumi.StringOutput)
 }
 
-// It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+// It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
 //
 // Deprecated: It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
 func (o DBClusterOutput) DbClusterClass() pulumi.StringPtrOutput {
@@ -716,30 +741,35 @@ func (o DBClusterOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringOutput { return v.Mode }).(pulumi.StringOutput)
 }
 
-// The modify type.
+// The modification type. Supported values:
+// - `Upgrade`: Upgrade.
+// - `Downgrade`: Downgrade.
 func (o DBClusterOutput) ModifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringPtrOutput { return v.ModifyType }).(pulumi.StringPtrOutput)
 }
 
-// Field `payType` has been deprecated. New field `paymentType` instead.
+// Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 //
 // Deprecated: Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.
 func (o DBClusterOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringOutput { return v.PayType }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+//
+// > **NOTE:** The `paymentType` supports updating from v1.166.0+.
 func (o DBClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+// The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+//
 // > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
 func (o DBClusterOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// (Available since v1.196.0) The connection port of the ADB cluster.
+// (String, Available since v1.196.0) The connection port of the ADB cluster.
 func (o DBClusterOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }
@@ -759,7 +789,7 @@ func (o DBClusterOutput) SecurityIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringArrayOutput { return v.SecurityIps }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o DBClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBCluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

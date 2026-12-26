@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult
     {
         /// <summary>
-        /// Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `True`, `False`.
+        /// (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool RestartNode;
         /// <summary>
-        /// The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
+        /// (String) The severity levels of vulnerabilities that is allowed to automatically patch. Multiple severity levels are separated by commas (,).
         /// </summary>
         public readonly string VulLevel;
 

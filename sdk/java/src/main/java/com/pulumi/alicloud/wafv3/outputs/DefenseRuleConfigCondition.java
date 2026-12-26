@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DefenseRuleConfigCondition {
     /**
-     * @return Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+     * @return Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
      * 
      * &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
      * 
@@ -66,7 +66,7 @@ public final class DefenseRuleConfigCondition {
 
     private DefenseRuleConfigCondition() {}
     /**
-     * @return Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+     * @return Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
      * 
      * &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
      * 

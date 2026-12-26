@@ -11,314 +11,314 @@ import java.util.Objects;
 @CustomType
 public final class GetPhysicalConnectionsConnection {
     /**
-     * @return The Physical Leased Line Access Point ID.
+     * @return (String) The Physical Leased Line Access Point ID.
      * 
      */
     private String accessPointId;
     /**
-     * @return To Connect a Device Physical Location.
+     * @return (String) To Connect a Device Physical Location.
      * 
      */
     private String adLocation;
     /**
-     * @return On the Bandwidth of the ECC Service and Physical Connection.
+     * @return (String) On the Bandwidth of the ECC Service and Physical Connection.
      * 
      */
     private String bandwidth;
     /**
-     * @return The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+     * @return (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
      * 
      */
     private String businessStatus;
     /**
-     * @return Operators for Physical Connection Circuit Provided Coding.
+     * @return (String) Operators for Physical Connection Circuit Provided Coding.
      * 
      */
     private String circuitCode;
     /**
-     * @return The Representative of the Creation Time Resources Attribute Field.
+     * @return (String) The Representative of the Creation Time Resources Attribute Field.
      * 
      */
     private String createTime;
     /**
-     * @return The Physical Connection to Which the Description.
+     * @return (String) The Physical Connection to Which the Description.
      * 
      */
     private String description;
     /**
-     * @return The Physical Connection to Which the Activation Time.
+     * @return (String) The Physical Connection to Which the Activation Time.
      * 
      */
     private String enabledTime;
     /**
-     * @return The Expiration Time.
+     * @return (String) The Expiration Time.
      * 
      */
     private String endTime;
     /**
-     * @return HasReservationData.
+     * @return (String) HasReservationData.
      * 
      */
     private String hasReservationData;
     /**
-     * @return The ID of the Physical Connection.
+     * @return (String) The ID of the Physical Connection.
      * 
      */
     private String id;
     /**
-     * @return Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+     * @return (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
      * 
      */
     private String lineOperator;
     /**
-     * @return Loa State.
+     * @return (String) Loa State.
      * 
      */
     private String loaStatus;
     /**
-     * @return on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+     * @return (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
      * 
      */
     private String paymentType;
     /**
-     * @return and an on-Premises Data Center Location.
+     * @return (String) and an on-Premises Data Center Location.
      * 
      */
     private String peerLocation;
     /**
-     * @return on Behalf of the Resource Level Id of the Resources Property Fields.
+     * @return (String) on Behalf of the Resource Level Id of the Resources Property Fields.
      * 
      */
     private String physicalConnectionId;
     /**
-     * @return on Behalf of the Resource Name of the Resources-Attribute Field.
+     * @return (String) on Behalf of the Resource Name of the Resources-Attribute Field.
      * 
      */
     private String physicalConnectionName;
     /**
-     * @return To Connect a Device Port: The Port Number of.
+     * @return (String) To Connect a Device Port: The Port Number of.
      * 
      */
     private String portNumber;
     /**
-     * @return The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+     * @return (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
      * 
      */
     private String portType;
     /**
-     * @return Redundant Physical Connection to Which the ID.
+     * @return (String) Redundant Physical Connection to Which the ID.
      * 
      */
     private String redundantPhysicalConnectionId;
     /**
-     * @return The Renewal of the Entry into Force of the Time.
+     * @return (String) The Renewal of the Entry into Force of the Time.
      * 
      */
     private String reservationActiveTime;
     /**
-     * @return Renewal Type.
+     * @return (String) Renewal Type.
      * 
      */
     private String reservationInternetChargeType;
     /**
-     * @return Renewal Order Type.
+     * @return (String) Renewal Order Type.
      * 
      */
     private String reservationOrderType;
     /**
-     * @return The Physical Connection to Which the Specifications.
+     * @return (String) The Physical Connection to Which the Specifications.
      * 
      */
     private String spec;
     /**
-     * @return Resources on Behalf of a State of the Resource Attribute Field.
+     * @return Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
      * 
      */
     private String status;
     /**
-     * @return Physical Private Line of Type. Default Value: VPC.
+     * @return (String) Physical Private Line of Type. Default Value: `VPC`.
      * 
      */
     private String type;
 
     private GetPhysicalConnectionsConnection() {}
     /**
-     * @return The Physical Leased Line Access Point ID.
+     * @return (String) The Physical Leased Line Access Point ID.
      * 
      */
     public String accessPointId() {
         return this.accessPointId;
     }
     /**
-     * @return To Connect a Device Physical Location.
+     * @return (String) To Connect a Device Physical Location.
      * 
      */
     public String adLocation() {
         return this.adLocation;
     }
     /**
-     * @return On the Bandwidth of the ECC Service and Physical Connection.
+     * @return (String) On the Bandwidth of the ECC Service and Physical Connection.
      * 
      */
     public String bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+     * @return (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return Operators for Physical Connection Circuit Provided Coding.
+     * @return (String) Operators for Physical Connection Circuit Provided Coding.
      * 
      */
     public String circuitCode() {
         return this.circuitCode;
     }
     /**
-     * @return The Representative of the Creation Time Resources Attribute Field.
+     * @return (String) The Representative of the Creation Time Resources Attribute Field.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The Physical Connection to Which the Description.
+     * @return (String) The Physical Connection to Which the Description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The Physical Connection to Which the Activation Time.
+     * @return (String) The Physical Connection to Which the Activation Time.
      * 
      */
     public String enabledTime() {
         return this.enabledTime;
     }
     /**
-     * @return The Expiration Time.
+     * @return (String) The Expiration Time.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return HasReservationData.
+     * @return (String) HasReservationData.
      * 
      */
     public String hasReservationData() {
         return this.hasReservationData;
     }
     /**
-     * @return The ID of the Physical Connection.
+     * @return (String) The ID of the Physical Connection.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+     * @return (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
      * 
      */
     public String lineOperator() {
         return this.lineOperator;
     }
     /**
-     * @return Loa State.
+     * @return (String) Loa State.
      * 
      */
     public String loaStatus() {
         return this.loaStatus;
     }
     /**
-     * @return on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+     * @return (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return and an on-Premises Data Center Location.
+     * @return (String) and an on-Premises Data Center Location.
      * 
      */
     public String peerLocation() {
         return this.peerLocation;
     }
     /**
-     * @return on Behalf of the Resource Level Id of the Resources Property Fields.
+     * @return (String) on Behalf of the Resource Level Id of the Resources Property Fields.
      * 
      */
     public String physicalConnectionId() {
         return this.physicalConnectionId;
     }
     /**
-     * @return on Behalf of the Resource Name of the Resources-Attribute Field.
+     * @return (String) on Behalf of the Resource Name of the Resources-Attribute Field.
      * 
      */
     public String physicalConnectionName() {
         return this.physicalConnectionName;
     }
     /**
-     * @return To Connect a Device Port: The Port Number of.
+     * @return (String) To Connect a Device Port: The Port Number of.
      * 
      */
     public String portNumber() {
         return this.portNumber;
     }
     /**
-     * @return The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+     * @return (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
      * 
      */
     public String portType() {
         return this.portType;
     }
     /**
-     * @return Redundant Physical Connection to Which the ID.
+     * @return (String) Redundant Physical Connection to Which the ID.
      * 
      */
     public String redundantPhysicalConnectionId() {
         return this.redundantPhysicalConnectionId;
     }
     /**
-     * @return The Renewal of the Entry into Force of the Time.
+     * @return (String) The Renewal of the Entry into Force of the Time.
      * 
      */
     public String reservationActiveTime() {
         return this.reservationActiveTime;
     }
     /**
-     * @return Renewal Type.
+     * @return (String) Renewal Type.
      * 
      */
     public String reservationInternetChargeType() {
         return this.reservationInternetChargeType;
     }
     /**
-     * @return Renewal Order Type.
+     * @return (String) Renewal Order Type.
      * 
      */
     public String reservationOrderType() {
         return this.reservationOrderType;
     }
     /**
-     * @return The Physical Connection to Which the Specifications.
+     * @return (String) The Physical Connection to Which the Specifications.
      * 
      */
     public String spec() {
         return this.spec;
     }
     /**
-     * @return Resources on Behalf of a State of the Resource Attribute Field.
+     * @return Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Physical Private Line of Type. Default Value: VPC.
+     * @return (String) Physical Private Line of Type. Default Value: `VPC`.
      * 
      */
     public String type() {

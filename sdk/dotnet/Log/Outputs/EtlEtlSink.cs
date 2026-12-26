@@ -23,8 +23,6 @@ namespace Pulumi.AliCloud.Log.Outputs
         public readonly string? AccessKeySecret;
         /// <summary>
         /// LogETL datasets.
-        /// 
-        /// &gt; **Note:** `FromTime` and `ToTime` no modification allowed after successful creation.
         /// </summary>
         public readonly ImmutableArray<string> Datasets;
         /// <summary>

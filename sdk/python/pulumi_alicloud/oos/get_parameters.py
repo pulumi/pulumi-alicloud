@@ -95,7 +95,7 @@ class GetParametersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Parameter names.
+        (List) A list of Parameter names.
         """
         return pulumi.get(self, "names")
 
@@ -108,7 +108,7 @@ class GetParametersResult:
     @pulumi.getter(name="parameterName")
     def parameter_name(self) -> Optional[_builtins.str]:
         """
-        The name of the common parameter.
+        (String) The name of the common parameter.
         """
         return pulumi.get(self, "parameter_name")
 
@@ -116,7 +116,7 @@ class GetParametersResult:
     @pulumi.getter
     def parameters(self) -> Sequence['outputs.GetParametersParameterResult']:
         """
-        A list of Oos Parameters. Each element contains the following attributes:
+        A list of Oos Parameters.
         """
         return pulumi.get(self, "parameters")
 
@@ -124,7 +124,7 @@ class GetParametersResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Resource Group.
+        (String) The ID of the Resource Group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -142,7 +142,7 @@ class GetParametersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags added to the common parameter.
+        (Map) The tags added to the common parameter.
         """
         return pulumi.get(self, "tags")
 
@@ -150,7 +150,7 @@ class GetParametersResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The data type of the common parameter.
+        (String) The data type of the common parameter.
         """
         return pulumi.get(self, "type")
 

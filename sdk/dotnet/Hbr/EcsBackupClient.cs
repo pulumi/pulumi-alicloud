@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbr
     /// 
     /// For information about Hybrid Backup Recovery (HBR) Ecs Backup Client and how to use it, see [What is Ecs Backup Client](https://www.alibabacloud.com/help/doc-detail/186570.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.132.0+.
+    /// &gt; **NOTE:** Available since v1.132.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -101,7 +101,8 @@ namespace Pulumi.AliCloud.Hbr
     /// 
     /// ## Notice
     /// 
-    /// &gt; **Note:** Please read the following precautions carefully before deleting a client:
+    /// &gt; **NOTE:** Please read the following precautions carefully before deleting a client:
+    /// 
     /// 1. You cannot delete active clients that have received heartbeat packets within one hour.
     /// 2. You can make the client inactive by change the status of client to `STOPPED`.
     /// 3. The resources bound to the client will be deleted in cascade, including:
@@ -121,7 +122,9 @@ namespace Pulumi.AliCloud.Hbr
     public partial class EcsBackupClient : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        /// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+        /// 
+        /// &gt; **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         /// </summary>
         [Output("dataNetworkType")]
         public Output<string> DataNetworkType { get; private set; } = null!;
@@ -175,7 +178,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> ProxyUser { get; private set; } = null!;
 
         /// <summary>
-        /// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        /// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -233,7 +236,9 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class EcsBackupClientArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        /// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+        /// 
+        /// &gt; **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         /// </summary>
         [Input("dataNetworkType")]
         public Input<string>? DataNetworkType { get; set; }
@@ -287,7 +292,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? ProxyUser { get; set; }
 
         /// <summary>
-        /// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        /// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -307,7 +312,9 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class EcsBackupClientState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+        /// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+        /// 
+        /// &gt; **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
         /// </summary>
         [Input("dataNetworkType")]
         public Input<string>? DataNetworkType { get; set; }
@@ -361,7 +368,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? ProxyUser { get; set; }
 
         /// <summary>
-        /// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+        /// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

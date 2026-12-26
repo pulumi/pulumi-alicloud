@@ -349,11 +349,11 @@ namespace Pulumi.AliCloud.MongoDB
     public sealed class GetBackupsResult
     {
         /// <summary>
-        /// Backup Id.
+        /// (String) Backup Id.
         /// </summary>
         public readonly string? BackupId;
         /// <summary>
-        /// A list of Backup Entries. Each element contains the following attributes:
+        /// A list of Backup Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBackupsBackupResult> Backups;
         public readonly string DbInstanceId;
@@ -364,7 +364,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Backup IDs.
+        /// (List) A list of Backup IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

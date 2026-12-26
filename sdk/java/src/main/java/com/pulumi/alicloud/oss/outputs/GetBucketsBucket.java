@@ -20,82 +20,82 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucket {
     /**
-     * @return Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+     * @return (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
      * 
      */
     private String acl;
     /**
-     * @return A list of CORS rule configurations. Each element contains the following attributes:
+     * @return A list of CORS rule configurations.
      * 
      */
     private List<GetBucketsBucketCorsRule> corsRules;
     /**
-     * @return Bucket creation date.
+     * @return (String) Bucket creation date.
      * 
      */
     private String creationDate;
     /**
-     * @return Internet domain name for accessing the bucket from outside.
+     * @return (String) Internet domain name for accessing the bucket from outside.
      * 
      */
     private String extranetEndpoint;
     /**
-     * @return Intranet domain name for accessing the bucket from an ECS instance in the same region.
+     * @return (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
      * 
      */
     private String intranetEndpoint;
     /**
-     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
      * 
      */
     private List<GetBucketsBucketLifecycleRule> lifecycleRules;
     /**
-     * @return Region of the data center where the bucket is located.
+     * @return (String) Region of the data center where the bucket is located.
      * 
      */
     private String location;
     /**
-     * @return A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used for storing access log information.
      * 
      */
     private GetBucketsBucketLogging logging;
     /**
-     * @return Bucket name.
+     * @return (String) Bucket name.
      * 
      */
     private String name;
     /**
-     * @return Bucket owner.
+     * @return (String) Bucket owner.
      * 
      */
     private String owner;
     /**
-     * @return The policies configured for a specified bucket.
+     * @return (String) The policies configured for a specified bucket.
      * 
      */
     private String policy;
     /**
-     * @return Redundancy type. Possible values: `LRS`, and `ZRS`.
+     * @return (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
      * 
      */
     private String redundancyType;
     /**
-     * @return A list of one element containing referer configuration. It contains the following attributes:
+     * @return A list of one element containing referer configuration.
      * 
      */
     private GetBucketsBucketRefererConfig refererConfig;
     /**
-     * @return A configuration of default encryption for a bucket. It contains the following attributes:
+     * @return A configuration of default encryption for a bucket.
      * 
      */
     private GetBucketsBucketServerSideEncryptionRule serverSideEncryptionRule;
     /**
-     * @return Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+     * @return (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
      * 
      */
     private String storageClass;
     /**
-     * @return A mapping of tags.
+     * @return (Map) A mapping of tags.
      * 
      */
     private Map<String,String> tags;
@@ -105,119 +105,119 @@ public final class GetBucketsBucket {
      */
     private GetBucketsBucketVersioning versioning;
     /**
-     * @return A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used when the bucket is used as a website.
      * 
      */
     private GetBucketsBucketWebsite website;
 
     private GetBucketsBucket() {}
     /**
-     * @return Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+     * @return (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
      * 
      */
     public String acl() {
         return this.acl;
     }
     /**
-     * @return A list of CORS rule configurations. Each element contains the following attributes:
+     * @return A list of CORS rule configurations.
      * 
      */
     public List<GetBucketsBucketCorsRule> corsRules() {
         return this.corsRules;
     }
     /**
-     * @return Bucket creation date.
+     * @return (String) Bucket creation date.
      * 
      */
     public String creationDate() {
         return this.creationDate;
     }
     /**
-     * @return Internet domain name for accessing the bucket from outside.
+     * @return (String) Internet domain name for accessing the bucket from outside.
      * 
      */
     public String extranetEndpoint() {
         return this.extranetEndpoint;
     }
     /**
-     * @return Intranet domain name for accessing the bucket from an ECS instance in the same region.
+     * @return (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
      * 
      */
     public String intranetEndpoint() {
         return this.intranetEndpoint;
     }
     /**
-     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
      * 
      */
     public List<GetBucketsBucketLifecycleRule> lifecycleRules() {
         return this.lifecycleRules;
     }
     /**
-     * @return Region of the data center where the bucket is located.
+     * @return (String) Region of the data center where the bucket is located.
      * 
      */
     public String location() {
         return this.location;
     }
     /**
-     * @return A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used for storing access log information.
      * 
      */
     public GetBucketsBucketLogging logging() {
         return this.logging;
     }
     /**
-     * @return Bucket name.
+     * @return (String) Bucket name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Bucket owner.
+     * @return (String) Bucket owner.
      * 
      */
     public String owner() {
         return this.owner;
     }
     /**
-     * @return The policies configured for a specified bucket.
+     * @return (String) The policies configured for a specified bucket.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return Redundancy type. Possible values: `LRS`, and `ZRS`.
+     * @return (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
      * 
      */
     public String redundancyType() {
         return this.redundancyType;
     }
     /**
-     * @return A list of one element containing referer configuration. It contains the following attributes:
+     * @return A list of one element containing referer configuration.
      * 
      */
     public GetBucketsBucketRefererConfig refererConfig() {
         return this.refererConfig;
     }
     /**
-     * @return A configuration of default encryption for a bucket. It contains the following attributes:
+     * @return A configuration of default encryption for a bucket.
      * 
      */
     public GetBucketsBucketServerSideEncryptionRule serverSideEncryptionRule() {
         return this.serverSideEncryptionRule;
     }
     /**
-     * @return Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+     * @return (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
      * 
      */
     public String storageClass() {
         return this.storageClass;
     }
     /**
-     * @return A mapping of tags.
+     * @return (Map) A mapping of tags.
      * 
      */
     public Map<String,String> tags() {
@@ -231,7 +231,7 @@ public final class GetBucketsBucket {
         return this.versioning;
     }
     /**
-     * @return A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used when the bucket is used as a website.
      * 
      */
     public GetBucketsBucketWebsite website() {

@@ -172,14 +172,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ga/customRoutingEndpointTrafficPolicy:CustomRoutingEndpointTrafficPolicy")
 public class CustomRoutingEndpointTrafficPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      * 
      */
     @Export(name="acceleratorId", refs={String.class}, tree="[0]")
     private Output<String> acceleratorId;
 
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     public Output<String> acceleratorId() {
@@ -200,28 +200,28 @@ public class CustomRoutingEndpointTrafficPolicy extends com.pulumi.resources.Cus
         return this.address;
     }
     /**
-     * The ID of the Custom Routing Endpoint Traffic Policy.
+     * (String) The ID of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     @Export(name="customRoutingEndpointTrafficPolicyId", refs={String.class}, tree="[0]")
     private Output<String> customRoutingEndpointTrafficPolicyId;
 
     /**
-     * @return The ID of the Custom Routing Endpoint Traffic Policy.
+     * @return (String) The ID of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     public Output<String> customRoutingEndpointTrafficPolicyId() {
         return this.customRoutingEndpointTrafficPolicyId;
     }
     /**
-     * The ID of the endpoint group.
+     * (String) The ID of the endpoint group.
      * 
      */
     @Export(name="endpointGroupId", refs={String.class}, tree="[0]")
     private Output<String> endpointGroupId;
 
     /**
-     * @return The ID of the endpoint group.
+     * @return (String) The ID of the endpoint group.
      * 
      */
     public Output<String> endpointGroupId() {
@@ -242,14 +242,14 @@ public class CustomRoutingEndpointTrafficPolicy extends com.pulumi.resources.Cus
         return this.endpointId;
     }
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      * 
      */
     @Export(name="listenerId", refs={String.class}, tree="[0]")
     private Output<String> listenerId;
 
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public Output<String> listenerId() {
@@ -270,14 +270,14 @@ public class CustomRoutingEndpointTrafficPolicy extends com.pulumi.resources.Cus
         return Codegen.optional(this.portRanges);
     }
     /**
-     * The status of the Custom Routing Endpoint Traffic Policy.
+     * (String) The status of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint Traffic Policy.
+     * @return (String) The status of the Custom Routing Endpoint Traffic Policy.
      * 
      */
     public Output<String> status() {

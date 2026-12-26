@@ -19,14 +19,14 @@ public final class MasterSlaveServerGroupState extends com.pulumi.resources.Reso
     public static final MasterSlaveServerGroupState Empty = new MasterSlaveServerGroupState();
 
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     @Import(name="deleteProtectionValidation")
     private @Nullable Output<Boolean> deleteProtectionValidation;
 
     /**
-     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> deleteProtectionValidation() {
@@ -64,14 +64,18 @@ public final class MasterSlaveServerGroupState extends com.pulumi.resources.Reso
     }
 
     /**
-     * A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+     * A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
      * 
      */
     @Import(name="servers")
     private @Nullable Output<List<MasterSlaveServerGroupServerArgs>> servers;
 
     /**
-     * @return A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+     * @return A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
      * 
      */
     public Optional<Output<List<MasterSlaveServerGroupServerArgs>>> servers() {
@@ -106,7 +110,7 @@ public final class MasterSlaveServerGroupState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
          * 
          * @return builder
          * 
@@ -117,7 +121,7 @@ public final class MasterSlaveServerGroupState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
          * 
          * @return builder
          * 
@@ -169,7 +173,9 @@ public final class MasterSlaveServerGroupState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param servers A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+         * @param servers A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+         * 
+         * &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
          * 
          * @return builder
          * 
@@ -180,7 +186,9 @@ public final class MasterSlaveServerGroupState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param servers A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+         * @param servers A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+         * 
+         * &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
          * 
          * @return builder
          * 
@@ -190,7 +198,9 @@ public final class MasterSlaveServerGroupState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param servers A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+         * @param servers A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+         * 
+         * &gt; **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
          * 
          * @return builder
          * 

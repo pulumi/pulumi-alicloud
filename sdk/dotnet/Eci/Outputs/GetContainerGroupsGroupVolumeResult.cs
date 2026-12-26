@@ -18,43 +18,43 @@ namespace Pulumi.AliCloud.Eci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPathResult> ConfigFileVolumeConfigFileToPaths;
         /// <summary>
-        /// The ID of DiskVolume.
+        /// (String) The ID of DiskVolume.
         /// </summary>
         public readonly string DiskVolumeDiskId;
         /// <summary>
-        /// The type of DiskVolume.
+        /// (String) The type of DiskVolume.
         /// </summary>
         public readonly string DiskVolumeFsType;
         /// <summary>
-        /// The name of the FlexVolume driver.
+        /// (String) The name of the FlexVolume driver.
         /// </summary>
         public readonly string FlexVolumeDriver;
         /// <summary>
-        /// The type of the mounted file system. The default value is determined by the script of FlexVolume.
+        /// (String) The type of the mounted file system. The default value is determined by the script of FlexVolume.
         /// </summary>
         public readonly string FlexVolumeFsType;
         /// <summary>
-        /// The list of FlexVolume objects.
+        /// (String) The list of FlexVolume objects.
         /// </summary>
         public readonly string FlexVolumeOptions;
         /// <summary>
-        /// The name of the volume.
+        /// (String) The name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The path to the NFS volume.
+        /// (String) The path to the NFS volume.
         /// </summary>
         public readonly string NfsVolumePath;
         /// <summary>
-        /// Default value: `False`.
+        /// (Bool) Default value: `False`.
         /// </summary>
         public readonly bool NfsVolumeReadOnly;
         /// <summary>
-        /// The address of the NFS server.
+        /// (String) The address of the NFS server.
         /// </summary>
         public readonly string NfsVolumeServer;
         /// <summary>
-        /// The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
+        /// (String) The type of the volume. Currently, the following types of volumes are supported: EmptyDirVolume, NFSVolume, ConfigFileVolume, and FlexVolume.
         /// </summary>
         public readonly string Type;
 

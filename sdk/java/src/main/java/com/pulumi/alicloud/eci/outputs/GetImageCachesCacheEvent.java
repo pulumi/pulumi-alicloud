@@ -12,66 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetImageCachesCacheEvent {
     /**
-     * @return Number of events.
+     * @return (Int) Number of events.
      * 
      */
     private Integer count;
     /**
-     * @return Start time.
+     * @return (String) Start time.
      * 
      */
     private String firstTimestamp;
     /**
-     * @return End time.
+     * @return (String) End time.
      * 
      */
     private String lastTimestamp;
+    /**
+     * @return (String) The content of the event.
+     * 
+     */
     private String message;
     /**
-     * @return The name of event.
+     * @return (String) The name of event.
      * 
      */
     private String name;
     /**
-     * @return The type of event.
+     * @return (String) The type of event.
      * 
      */
     private String type;
 
     private GetImageCachesCacheEvent() {}
     /**
-     * @return Number of events.
+     * @return (Int) Number of events.
      * 
      */
     public Integer count() {
         return this.count;
     }
     /**
-     * @return Start time.
+     * @return (String) Start time.
      * 
      */
     public String firstTimestamp() {
         return this.firstTimestamp;
     }
     /**
-     * @return End time.
+     * @return (String) End time.
      * 
      */
     public String lastTimestamp() {
         return this.lastTimestamp;
     }
+    /**
+     * @return (String) The content of the event.
+     * 
+     */
     public String message() {
         return this.message;
     }
     /**
-     * @return The name of event.
+     * @return (String) The name of event.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The type of event.
+     * @return (String) The type of event.
      * 
      */
     public String type() {

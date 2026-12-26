@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetIpv6GatewaysResult {
+    /**
+     * @return A list of Vpc Ipv6 Gateways.
+     * 
+     */
     private List<GetIpv6GatewaysGateway> gateways;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -21,14 +25,34 @@ public final class GetIpv6GatewaysResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The name of the IPv6 gateway.
+     * 
+     */
     private @Nullable String ipv6GatewayName;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Ipv6 Gateway names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
+     * 
+     */
     private @Nullable String vpcId;
 
     private GetIpv6GatewaysResult() {}
+    /**
+     * @return A list of Vpc Ipv6 Gateways.
+     * 
+     */
     public List<GetIpv6GatewaysGateway> gateways() {
         return this.gateways;
     }
@@ -42,21 +66,37 @@ public final class GetIpv6GatewaysResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The name of the IPv6 gateway.
+     * 
+     */
     public Optional<String> ipv6GatewayName() {
         return Optional.ofNullable(this.ipv6GatewayName);
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Ipv6 Gateway names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
+     * 
+     */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }

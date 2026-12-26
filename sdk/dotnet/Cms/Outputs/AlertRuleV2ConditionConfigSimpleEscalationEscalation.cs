@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2ConditionConfigSimpleEscalationEscalation
     {
         /// <summary>
-        /// Comparison operator
+        /// Comparison operator.
         /// </summary>
         public readonly string? ComparisonOperator;
         /// <summary>
-        /// Precondition
+        /// Precondition.
         /// </summary>
         public readonly string? PreCondition;
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         public readonly string? Severity;
         /// <summary>
-        /// Statistical Method
+        /// Statistical method.
         /// </summary>
         public readonly string? Statistics;
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         public readonly string? Threshold;
         /// <summary>
-        /// Consecutive Trigger Count
+        /// Consecutive trigger count.
         /// </summary>
         public readonly int? Times;
 

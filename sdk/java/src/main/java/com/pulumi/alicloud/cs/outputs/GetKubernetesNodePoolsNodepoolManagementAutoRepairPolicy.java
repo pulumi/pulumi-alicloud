@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy {
     /**
-     * @return Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     private Boolean restartNode;
 
     private GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy() {}
     /**
-     * @return Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     public Boolean restartNode() {

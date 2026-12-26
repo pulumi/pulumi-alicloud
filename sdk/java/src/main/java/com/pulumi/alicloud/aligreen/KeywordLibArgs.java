@@ -34,14 +34,14 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+     * The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+     * @return The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
      * 
      */
     public Optional<Output<String>> category() {
@@ -109,14 +109,14 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+     * The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      * 
      */
     @Import(name="libType")
     private @Nullable Output<String> libType;
 
     /**
-     * @return The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+     * @return The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      * 
      */
     public Optional<Output<String>> libType() {
@@ -124,14 +124,14 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+     * The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
      * 
      */
     @Import(name="matchMode")
     private @Nullable Output<String> matchMode;
 
     /**
-     * @return The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+     * @return The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
      * 
      */
     public Optional<Output<String>> matchMode() {
@@ -139,14 +139,14 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+     * The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
      * 
      */
     @Import(name="resourceType", required=true)
     private Output<String> resourceType;
 
     /**
-     * @return The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+     * @return The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
      * 
      */
     public Output<String> resourceType() {
@@ -217,7 +217,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+         * @param category The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param category The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+         * @param category The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param libType The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+         * @param libType The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param libType The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+         * @param libType The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param matchMode The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+         * @param matchMode The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param matchMode The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+         * @param matchMode The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceType The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+         * @param resourceType The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class KeywordLibArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceType The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+         * @param resourceType The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
          * 
          * @return builder
          * 

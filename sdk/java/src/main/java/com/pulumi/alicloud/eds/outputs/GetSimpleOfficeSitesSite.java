@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetSimpleOfficeSitesSite {
     /**
-     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
+     * @return (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `alicloud.eds.getNetworkPackages`.
      * 
      * @deprecated Field &#39;bandwidth&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -22,72 +22,72 @@ public final class GetSimpleOfficeSitesSite {
     @Deprecated
     private Integer bandwidth;
     /**
-     * @return Cloud Enterprise Network Instance Id.
+     * @return (String) Cloud Enterprise Network Instance Id.
      * 
      */
     private String cenId;
     /**
-     * @return Workspace Corresponds to the Security Office Network of IPv4 Segment.
+     * @return (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
      * 
      */
     private String cidrBlock;
     /**
-     * @return Workspace Creation Time.
+     * @return (String) Workspace Creation Time.
      * 
      */
     private String createTime;
     /**
-     * @return Security Group ID.
+     * @return (String) Security Group ID.
      * 
      */
     private String customSecurityGroupId;
     /**
-     * @return Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+     * @return (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
      * 
      */
     private String desktopAccessType;
     /**
-     * @return The Desktop Vpc Endpoint.
+     * @return (String) The Desktop Vpc Endpoint.
      * 
      */
     private String desktopVpcEndpoint;
     /**
-     * @return Enterprise Ad Corresponding DNS Address.
+     * @return (List) Enterprise Ad Corresponding DNS Address.
      * 
      */
     private List<String> dnsAddresses;
     /**
-     * @return Easy-to-Use DNS Name.
+     * @return (String) Easy-to-Use DNS Name.
      * 
      */
     private String dnsUserName;
     /**
-     * @return Enterprise of Ad Domain Name.
+     * @return (String) Enterprise of Ad Domain Name.
      * 
      */
     private String domainName;
     /**
-     * @return Domain of the User Who Will Administer This Target Application Password.
+     * @return (String) Domain of the User Who Will Administer This Target Application Password.
      * 
      */
     private String domainPassword;
     /**
-     * @return The Domain Administrator&#39;s Username.
+     * @return (String) The Domain Administrator&#39;s Username.
      * 
      */
     private String domainUserName;
     /**
-     * @return Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+     * @return (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
      * 
      */
     private Boolean enableAdminAccess;
     /**
-     * @return Enable Cross-Desktop Access.
+     * @return (Bool) Enable Cross-Desktop Access.
      * 
      */
     private Boolean enableCrossDesktopAccess;
     /**
-     * @return Whether the Open Internet Access Function.
+     * @return (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
      * 
      * @deprecated Field &#39;enable_internet_access&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -95,84 +95,84 @@ public final class GetSimpleOfficeSitesSite {
     @Deprecated
     private Boolean enableInternetAccess;
     /**
-     * @return NAS File System ID.
+     * @return (List) NAS File System ID.
      * 
      */
     private List<String> fileSystemIds;
     /**
-     * @return The ID of the Simple Office Site.
+     * @return (String) The ID of the Simple Office Site.
      * 
      */
     private String id;
     /**
-     * @return Whether to Enable Multi-Factor Authentication MFA.
+     * @return (Bool) Whether to Enable Multi-Factor Authentication MFA.
      * 
      */
     private Boolean mfaEnabled;
     /**
-     * @return Internet Access ID.
+     * @return (String) Internet Access ID.
      * 
      */
     private String networkPackageId;
     /**
-     * @return The Workspace ID.
+     * @return (String) The Workspace ID.
      * 
      */
     private String officeSiteId;
     /**
-     * @return Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+     * @return (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
      * 
      */
     private String officeSiteType;
     /**
-     * @return The simple office site name.
+     * @return (String) The simple office site name.
      * 
      */
     private String simpleOfficeSiteName;
     /**
-     * @return Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+     * @return (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
      * 
      */
     private Boolean ssoEnabled;
     /**
-     * @return Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+     * @return (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
      * 
      */
     private Boolean ssoStatus;
     /**
-     * @return Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+     * @return Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
      * 
      */
     private String status;
     /**
-     * @return AD Subdomain of the DNS Address.
+     * @return (List) AD Subdomain of the DNS Address.
      * 
      */
     private List<String> subDnsAddresses;
     /**
-     * @return AD Domain DNS Name.
+     * @return (String) AD Domain DNS Name.
      * 
      */
     private String subDomainName;
     /**
-     * @return AD Trust Password.
+     * @return (String) AD Trust Password.
      * 
      */
     private String trustPassword;
     /**
-     * @return Security Office VPC ID.
+     * @return (String) Security Office VPC ID.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch ids.
+     * @return (List) The vswitch ids.
      * 
      */
     private List<String> vswitchIds;
 
     private GetSimpleOfficeSitesSite() {}
     /**
-     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
+     * @return (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `alicloud.eds.getNetworkPackages`.
      * 
      * @deprecated Field &#39;bandwidth&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -182,98 +182,98 @@ public final class GetSimpleOfficeSitesSite {
         return this.bandwidth;
     }
     /**
-     * @return Cloud Enterprise Network Instance Id.
+     * @return (String) Cloud Enterprise Network Instance Id.
      * 
      */
     public String cenId() {
         return this.cenId;
     }
     /**
-     * @return Workspace Corresponds to the Security Office Network of IPv4 Segment.
+     * @return (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
      * 
      */
     public String cidrBlock() {
         return this.cidrBlock;
     }
     /**
-     * @return Workspace Creation Time.
+     * @return (String) Workspace Creation Time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Security Group ID.
+     * @return (String) Security Group ID.
      * 
      */
     public String customSecurityGroupId() {
         return this.customSecurityGroupId;
     }
     /**
-     * @return Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+     * @return (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
      * 
      */
     public String desktopAccessType() {
         return this.desktopAccessType;
     }
     /**
-     * @return The Desktop Vpc Endpoint.
+     * @return (String) The Desktop Vpc Endpoint.
      * 
      */
     public String desktopVpcEndpoint() {
         return this.desktopVpcEndpoint;
     }
     /**
-     * @return Enterprise Ad Corresponding DNS Address.
+     * @return (List) Enterprise Ad Corresponding DNS Address.
      * 
      */
     public List<String> dnsAddresses() {
         return this.dnsAddresses;
     }
     /**
-     * @return Easy-to-Use DNS Name.
+     * @return (String) Easy-to-Use DNS Name.
      * 
      */
     public String dnsUserName() {
         return this.dnsUserName;
     }
     /**
-     * @return Enterprise of Ad Domain Name.
+     * @return (String) Enterprise of Ad Domain Name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return Domain of the User Who Will Administer This Target Application Password.
+     * @return (String) Domain of the User Who Will Administer This Target Application Password.
      * 
      */
     public String domainPassword() {
         return this.domainPassword;
     }
     /**
-     * @return The Domain Administrator&#39;s Username.
+     * @return (String) The Domain Administrator&#39;s Username.
      * 
      */
     public String domainUserName() {
         return this.domainUserName;
     }
     /**
-     * @return Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+     * @return (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
      * 
      */
     public Boolean enableAdminAccess() {
         return this.enableAdminAccess;
     }
     /**
-     * @return Enable Cross-Desktop Access.
+     * @return (Bool) Enable Cross-Desktop Access.
      * 
      */
     public Boolean enableCrossDesktopAccess() {
         return this.enableCrossDesktopAccess;
     }
     /**
-     * @return Whether the Open Internet Access Function.
+     * @return (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
      * 
      * @deprecated Field &#39;enable_internet_access&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -283,105 +283,105 @@ public final class GetSimpleOfficeSitesSite {
         return this.enableInternetAccess;
     }
     /**
-     * @return NAS File System ID.
+     * @return (List) NAS File System ID.
      * 
      */
     public List<String> fileSystemIds() {
         return this.fileSystemIds;
     }
     /**
-     * @return The ID of the Simple Office Site.
+     * @return (String) The ID of the Simple Office Site.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to Enable Multi-Factor Authentication MFA.
+     * @return (Bool) Whether to Enable Multi-Factor Authentication MFA.
      * 
      */
     public Boolean mfaEnabled() {
         return this.mfaEnabled;
     }
     /**
-     * @return Internet Access ID.
+     * @return (String) Internet Access ID.
      * 
      */
     public String networkPackageId() {
         return this.networkPackageId;
     }
     /**
-     * @return The Workspace ID.
+     * @return (String) The Workspace ID.
      * 
      */
     public String officeSiteId() {
         return this.officeSiteId;
     }
     /**
-     * @return Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+     * @return (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
      * 
      */
     public String officeSiteType() {
         return this.officeSiteType;
     }
     /**
-     * @return The simple office site name.
+     * @return (String) The simple office site name.
      * 
      */
     public String simpleOfficeSiteName() {
         return this.simpleOfficeSiteName;
     }
     /**
-     * @return Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+     * @return (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
      * 
      */
     public Boolean ssoEnabled() {
         return this.ssoEnabled;
     }
     /**
-     * @return Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+     * @return (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
      * 
      */
     public Boolean ssoStatus() {
         return this.ssoStatus;
     }
     /**
-     * @return Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+     * @return Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return AD Subdomain of the DNS Address.
+     * @return (List) AD Subdomain of the DNS Address.
      * 
      */
     public List<String> subDnsAddresses() {
         return this.subDnsAddresses;
     }
     /**
-     * @return AD Domain DNS Name.
+     * @return (String) AD Domain DNS Name.
      * 
      */
     public String subDomainName() {
         return this.subDomainName;
     }
     /**
-     * @return AD Trust Password.
+     * @return (String) AD Trust Password.
      * 
      */
     public String trustPassword() {
         return this.trustPassword;
     }
     /**
-     * @return Security Office VPC ID.
+     * @return (String) Security Office VPC ID.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch ids.
+     * @return (List) The vswitch ids.
      * 
      */
     public List<String> vswitchIds() {

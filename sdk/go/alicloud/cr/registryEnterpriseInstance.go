@@ -85,9 +85,9 @@ import (
 type RegistryEnterpriseInstance struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+	// . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
 	//
 	// Deprecated: Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.
 	CreatedTime pulumi.StringOutput `pulumi:"createdTime"`
@@ -97,7 +97,7 @@ type RegistryEnterpriseInstance struct {
 	CustomOssBucket pulumi.StringPtrOutput `pulumi:"customOssBucket"`
 	// Whether to use the default OSS Bucket. Value:
 	DefaultOssBucket pulumi.StringPtrOutput `pulumi:"defaultOssBucket"`
-	// Expiration Time
+	// (String) Expiration Time
 	EndTime pulumi.StringOutput `pulumi:"endTime"`
 	// The security scan engine used by the Enterprise Edition of Container Image Service. Value:
 	// - `ACR`: Uses the Trivy scan engine provided by default.
@@ -129,7 +129,8 @@ type RegistryEnterpriseInstance struct {
 	// Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// Payment type, value:
-	// - Subscription: Prepaid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -137,15 +138,17 @@ type RegistryEnterpriseInstance struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// RegionId
+	// (String) RegionId
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// Automatic renewal cycle, in months.
+	// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 	//
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
-	RenewPeriod pulumi.IntPtrOutput `pulumi:"renewPeriod"`
-	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	//
+	// > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
+	RenewPeriod pulumi.IntOutput `pulumi:"renewPeriod"`
+	// Automatic renewal status, updated in place via SetRenewal. Valid values:
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
@@ -155,7 +158,7 @@ type RegistryEnterpriseInstance struct {
 	RepoQuota pulumi.IntPtrOutput `pulumi:"repoQuota"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Instance Status
+	// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -213,9 +216,9 @@ func GetRegistryEnterpriseInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RegistryEnterpriseInstance resources.
 type registryEnterpriseInstanceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+	// . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
 	//
 	// Deprecated: Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.
 	CreatedTime *string `pulumi:"createdTime"`
@@ -225,7 +228,7 @@ type registryEnterpriseInstanceState struct {
 	CustomOssBucket *string `pulumi:"customOssBucket"`
 	// Whether to use the default OSS Bucket. Value:
 	DefaultOssBucket *string `pulumi:"defaultOssBucket"`
-	// Expiration Time
+	// (String) Expiration Time
 	EndTime *string `pulumi:"endTime"`
 	// The security scan engine used by the Enterprise Edition of Container Image Service. Value:
 	// - `ACR`: Uses the Trivy scan engine provided by default.
@@ -257,7 +260,8 @@ type registryEnterpriseInstanceState struct {
 	// Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
 	Password *string `pulumi:"password"`
 	// Payment type, value:
-	// - Subscription: Prepaid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`
 	PaymentType *string `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -265,15 +269,17 @@ type registryEnterpriseInstanceState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Period *int `pulumi:"period"`
-	// RegionId
+	// (String) RegionId
 	RegionId *string `pulumi:"regionId"`
-	// Automatic renewal cycle, in months.
+	// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 	//
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+	//
+	// > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
 	RenewPeriod *int `pulumi:"renewPeriod"`
-	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// Automatic renewal status, updated in place via SetRenewal. Valid values:
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -283,7 +289,7 @@ type registryEnterpriseInstanceState struct {
 	RepoQuota *int `pulumi:"repoQuota"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Instance Status
+	// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -296,9 +302,9 @@ type registryEnterpriseInstanceState struct {
 }
 
 type RegistryEnterpriseInstanceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+	// . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
 	//
 	// Deprecated: Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.
 	CreatedTime pulumi.StringPtrInput
@@ -308,7 +314,7 @@ type RegistryEnterpriseInstanceState struct {
 	CustomOssBucket pulumi.StringPtrInput
 	// Whether to use the default OSS Bucket. Value:
 	DefaultOssBucket pulumi.StringPtrInput
-	// Expiration Time
+	// (String) Expiration Time
 	EndTime pulumi.StringPtrInput
 	// The security scan engine used by the Enterprise Edition of Container Image Service. Value:
 	// - `ACR`: Uses the Trivy scan engine provided by default.
@@ -340,7 +346,8 @@ type RegistryEnterpriseInstanceState struct {
 	// Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
 	Password pulumi.StringPtrInput
 	// Payment type, value:
-	// - Subscription: Prepaid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`
 	PaymentType pulumi.StringPtrInput
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -348,15 +355,17 @@ type RegistryEnterpriseInstanceState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Period pulumi.IntPtrInput
-	// RegionId
+	// (String) RegionId
 	RegionId pulumi.StringPtrInput
-	// Automatic renewal cycle, in months.
+	// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 	//
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+	//
+	// > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
 	RenewPeriod pulumi.IntPtrInput
-	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// Automatic renewal status, updated in place via SetRenewal. Valid values:
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus pulumi.StringPtrInput
@@ -366,7 +375,7 @@ type RegistryEnterpriseInstanceState struct {
 	RepoQuota pulumi.IntPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// Instance Status
+	// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -423,7 +432,8 @@ type registryEnterpriseInstanceArgs struct {
 	// Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
 	Password *string `pulumi:"password"`
 	// Payment type, value:
-	// - Subscription: Prepaid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`
 	PaymentType string `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -431,13 +441,15 @@ type registryEnterpriseInstanceArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Period *int `pulumi:"period"`
-	// Automatic renewal cycle, in months.
+	// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 	//
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+	//
+	// > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
 	RenewPeriod *int `pulumi:"renewPeriod"`
-	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// Automatic renewal status, updated in place via SetRenewal. Valid values:
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -493,7 +505,8 @@ type RegistryEnterpriseInstanceArgs struct {
 	// Login password, 8-32 digits, must contain at least two letters, symbols, or numbers
 	Password pulumi.StringPtrInput
 	// Payment type, value:
-	// - Subscription: Prepaid.
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`
 	PaymentType pulumi.StringInput
 	// Prepaid cycle. The unit is Monthly, please enter an integer multiple of 12 for annual paid products.
 	//
@@ -501,13 +514,15 @@ type RegistryEnterpriseInstanceArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Period pulumi.IntPtrInput
-	// Automatic renewal cycle, in months.
+	// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 	//
 	// > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+	//
+	// > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
 	RenewPeriod pulumi.IntPtrInput
-	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// Automatic renewal status, updated in place via SetRenewal. Valid values:
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// Default ManualRenewal.
 	RenewalStatus pulumi.StringPtrInput
@@ -614,12 +629,12 @@ func (o RegistryEnterpriseInstanceOutput) ToRegistryEnterpriseInstanceOutputWith
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o RegistryEnterpriseInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+// . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
 //
 // Deprecated: Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.
 func (o RegistryEnterpriseInstanceOutput) CreatedTime() pulumi.StringOutput {
@@ -638,7 +653,7 @@ func (o RegistryEnterpriseInstanceOutput) DefaultOssBucket() pulumi.StringPtrOut
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.StringPtrOutput { return v.DefaultOssBucket }).(pulumi.StringPtrOutput)
 }
 
-// Expiration Time
+// (String) Expiration Time
 func (o RegistryEnterpriseInstanceOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.StringOutput { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -699,7 +714,8 @@ func (o RegistryEnterpriseInstanceOutput) Password() pulumi.StringPtrOutput {
 }
 
 // Payment type, value:
-// - Subscription: Prepaid.
+// - `Subscription`: Prepaid.
+// - `PayAsYouGo`
 func (o RegistryEnterpriseInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -713,21 +729,23 @@ func (o RegistryEnterpriseInstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// RegionId
+// (String) RegionId
 func (o RegistryEnterpriseInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Automatic renewal cycle, in months.
+// Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
 //
 // > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
-func (o RegistryEnterpriseInstanceOutput) RenewPeriod() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.IntPtrOutput { return v.RenewPeriod }).(pulumi.IntPtrOutput)
+//
+// > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
+func (o RegistryEnterpriseInstanceOutput) RenewPeriod() pulumi.IntOutput {
+	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.IntOutput { return v.RenewPeriod }).(pulumi.IntOutput)
 }
 
-// Automatic renewal status, value:
-// - AutoRenewal: automatic renewal.
-// - ManualRenewal: manual renewal.
+// Automatic renewal status, updated in place via SetRenewal. Valid values:
+// - `AutoRenewal`: automatic renewal.
+// - `ManualRenewal`: manual renewal.
 //
 // Default ManualRenewal.
 func (o RegistryEnterpriseInstanceOutput) RenewalStatus() pulumi.StringOutput {
@@ -746,7 +764,7 @@ func (o RegistryEnterpriseInstanceOutput) ResourceGroupId() pulumi.StringOutput 
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Instance Status
+// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
 func (o RegistryEnterpriseInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

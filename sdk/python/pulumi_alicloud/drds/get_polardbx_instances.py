@@ -71,7 +71,7 @@ class GetPolardbxInstancesResult:
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
         """
-        A list of PolarDB-X instance descriptions.
+        (List) A list of PolarDB-X instance descriptions.
         """
         return pulumi.get(self, "descriptions")
 
@@ -92,7 +92,7 @@ class GetPolardbxInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetPolardbxInstancesInstanceResult']:
         """
-        A list of PolarDB-X instances. Each element contains the following attributes:
+        A list of PolarDB-X instances.
         """
         return pulumi.get(self, "instances")
 
@@ -115,7 +115,7 @@ class GetPolardbxInstancesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group the instance belongs to.
+        (String) The ID of the resource group the instance belongs to.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -123,7 +123,7 @@ class GetPolardbxInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the instance.
+        (String) Status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -184,8 +184,8 @@ def get_polardbx_instances(description_regex: Optional[_builtins.str] = None,
     :param _builtins.str description_regex: A regex string to filter results by instance description.
     :param Sequence[_builtins.str] ids: A list of PolarDB-X Instance IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.int page_number: Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
-    :param _builtins.int page_size: Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+    :param _builtins.int page_number: Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
+    :param _builtins.int page_size: Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
     :param _builtins.str resource_group_id: The ID of the resource group used to filter instances.
     :param _builtins.str status: Filter results by instance status. Valid values: `Creating`, `Running`, `MinorVersionUpgrading`, `ClassChanging`, `NodeCreating`, `NodeDeleting`, `Deleting`.
     """
@@ -241,8 +241,8 @@ def get_polardbx_instances_output(description_regex: pulumi.Input[Optional[_buil
     :param _builtins.str description_regex: A regex string to filter results by instance description.
     :param Sequence[_builtins.str] ids: A list of PolarDB-X Instance IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.int page_number: Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
-    :param _builtins.int page_size: Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+    :param _builtins.int page_number: Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
+    :param _builtins.int page_size: Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
     :param _builtins.str resource_group_id: The ID of the resource group used to filter instances.
     :param _builtins.str status: Filter results by instance status. Valid values: `Creating`, `Running`, `MinorVersionUpgrading`, `ClassChanging`, `NodeCreating`, `NodeDeleting`, `Deleting`.
     """

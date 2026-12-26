@@ -32,10 +32,16 @@ namespace Pulumi.AliCloud.Vpn
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = new AliCloud.Vpn.CustomerGateway("default", new()
+    ///     var @default = new AliCloud.Ecs.EipAddress("default", new()
+    ///     {
+    ///         AddressName = name,
+    ///         PaymentType = "PayAsYouGo",
+    ///     });
+    /// 
+    ///     var defaultCustomerGateway = new AliCloud.Vpn.CustomerGateway("default", new()
     ///     {
     ///         CustomerGatewayName = name,
-    ///         IpAddress = "42.104.22.210",
+    ///         IpAddress = @default.IpAddress,
     ///         Asn = "45014",
     ///         Description = name,
     ///     });
@@ -52,7 +58,7 @@ namespace Pulumi.AliCloud.Vpn
     ///             new AliCloud.Vpn.Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationArgs
     ///             {
     ///                 TunnelIndex = 1,
-    ///                 CustomerGatewayId = @default.Id,
+    ///                 CustomerGatewayId = defaultCustomerGateway.Id,
     ///                 EnableDpd = true,
     ///                 EnableNatTraversal = true,
     ///                 TunnelIkeConfig = new AliCloud.Vpn.Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs
@@ -64,8 +70,8 @@ namespace Pulumi.AliCloud.Vpn
     ///                     IkePfs = "group2",
     ///                     IkeLifetime = 86400,
     ///                     Psk = "tf-example-psk1",
-    ///                     LocalId = "42.104.22.210",
-    ///                     RemoteId = "42.104.22.210",
+    ///                     LocalId = @default.IpAddress,
+    ///                     RemoteId = @default.IpAddress,
     ///                 },
     ///                 TunnelIpsecConfig = new AliCloud.Vpn.Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs
     ///                 {
@@ -78,7 +84,7 @@ namespace Pulumi.AliCloud.Vpn
     ///             new AliCloud.Vpn.Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationArgs
     ///             {
     ///                 TunnelIndex = 2,
-    ///                 CustomerGatewayId = @default.Id,
+    ///                 CustomerGatewayId = defaultCustomerGateway.Id,
     ///                 EnableDpd = true,
     ///                 EnableNatTraversal = true,
     ///                 TunnelIkeConfig = new AliCloud.Vpn.Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs
@@ -90,8 +96,8 @@ namespace Pulumi.AliCloud.Vpn
     ///                     IkePfs = "group2",
     ///                     IkeLifetime = 86400,
     ///                     Psk = "tf-example-psk2",
-    ///                     LocalId = "42.104.22.210",
-    ///                     RemoteId = "42.104.22.210",
+    ///                     LocalId = @default.IpAddress,
+    ///                     RemoteId = @default.IpAddress,
     ///                 },
     ///                 TunnelIpsecConfig = new AliCloud.Vpn.Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs
     ///                 {
@@ -235,7 +241,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<Outputs.GatewayVpnAttachmentBgpConfig> BgpConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -329,7 +335,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -559,7 +565,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<Inputs.GatewayVpnAttachmentBgpConfigGetArgs>? BgpConfig { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -653,7 +659,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

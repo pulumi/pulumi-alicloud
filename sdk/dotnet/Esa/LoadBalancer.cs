@@ -138,7 +138,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> FallbackPool { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier ID of the load balancer.
+        /// (String) The unique identifier ID of the load balancer.
         /// </summary>
         [Output("loadBalancerId")]
         public Output<string> LoadBalancerId { get; private set; } = null!;
@@ -186,13 +186,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the load balancer.
+        /// (String) The status of the load balancer.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Load balancing policy.
+        /// The load balancing policy. Supported values:
         /// </summary>
         [Output("steeringPolicy")]
         public Output<string> SteeringPolicy { get; private set; } = null!;
@@ -340,7 +340,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> SiteId { get; set; } = null!;
 
         /// <summary>
-        /// Load balancing policy.
+        /// The load balancing policy. Supported values:
         /// </summary>
         [Input("steeringPolicy", required: true)]
         public Input<string> SteeringPolicy { get; set; } = null!;
@@ -402,7 +402,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? FallbackPool { get; set; }
 
         /// <summary>
-        /// The unique identifier ID of the load balancer.
+        /// (String) The unique identifier ID of the load balancer.
         /// </summary>
         [Input("loadBalancerId")]
         public Input<string>? LoadBalancerId { get; set; }
@@ -456,13 +456,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// The status of the load balancer.
+        /// (String) The status of the load balancer.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Load balancing policy.
+        /// The load balancing policy. Supported values:
         /// </summary>
         [Input("steeringPolicy")]
         public Input<string>? SteeringPolicy { get; set; }

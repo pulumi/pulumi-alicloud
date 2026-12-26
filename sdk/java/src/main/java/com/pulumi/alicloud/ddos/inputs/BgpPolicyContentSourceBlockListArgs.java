@@ -60,14 +60,14 @@ public final class BgpPolicyContentSourceBlockListArgs extends com.pulumi.resour
     }
 
     /**
-     * Type
+     * The type of the policy, for example `l4`.
      * 
      */
     @Import(name="type", required=true)
     private Output<Integer> type;
 
     /**
-     * @return Type
+     * @return The type of the policy, for example `l4`.
      * 
      */
     public Output<Integer> type() {
@@ -165,7 +165,7 @@ public final class BgpPolicyContentSourceBlockListArgs extends com.pulumi.resour
         }
 
         /**
-         * @param type Type
+         * @param type The type of the policy, for example `l4`.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class BgpPolicyContentSourceBlockListArgs extends com.pulumi.resour
         }
 
         /**
-         * @param type Type
+         * @param type The type of the policy, for example `l4`.
          * 
          * @return builder
          * 

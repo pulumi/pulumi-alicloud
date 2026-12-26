@@ -24,7 +24,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** The `plaintextWo` and `plaintextWoVersion` arguments require Terraform v1.11.0 or later. When `plaintextWo` is in use, `plaintext` is empty in the state and plan.
  * 
- * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+ * &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
  * 
  * ## Example Usage
  * 
@@ -70,18 +70,26 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Kms Ciphertext can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:kms/ciphertext:Ciphertext example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:kms/ciphertext:Ciphertext")
 public class Ciphertext extends com.pulumi.resources.CustomResource {
     /**
-     * The ciphertext of the data key encrypted with the primary CMK version.
+     * (String) The ciphertext of the data key encrypted with the primary CMK version.
      * 
      */
     @Export(name="ciphertextBlob", refs={String.class}, tree="[0]")
     private Output<String> ciphertextBlob;
 
     /**
-     * @return The ciphertext of the data key encrypted with the primary CMK version.
+     * @return (String) The ciphertext of the data key encrypted with the primary CMK version.
      * 
      */
     public Output<String> ciphertextBlob() {
@@ -146,14 +154,14 @@ public class Ciphertext extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.plaintextWo);
     }
     /**
-     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      * 
      */
     @Export(name="plaintextWoVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> plaintextWoVersion;
 
     /**
-     * @return The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * @return The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      * 
      */
     public Output<Optional<Integer>> plaintextWoVersion() {

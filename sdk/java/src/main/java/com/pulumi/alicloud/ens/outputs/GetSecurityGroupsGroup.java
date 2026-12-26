@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetSecurityGroupsGroup {
     /**
-     * @return Creation time of the security group, UTC time.
+     * @return (String) Creation time of the security group, UTC time.
      * 
      */
     private String createTime;
     /**
-     * @return Rule description information.
+     * @return (String) Rule description information.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Security Group.
+     * @return (String) The ID of the Security Group.
      * 
      */
     private String id;
     /**
-     * @return Number of instances associated with a security group.
+     * @return (Int) Number of instances associated with a security group.
      * 
      */
     private Integer instanceCount;
@@ -51,28 +51,28 @@ public final class GetSecurityGroupsGroup {
 
     private GetSecurityGroupsGroup() {}
     /**
-     * @return Creation time of the security group, UTC time.
+     * @return (String) Creation time of the security group, UTC time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Rule description information.
+     * @return (String) Rule description information.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Security Group.
+     * @return (String) The ID of the Security Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Number of instances associated with a security group.
+     * @return (Int) Number of instances associated with a security group.
      * 
      */
     public Integer instanceCount() {

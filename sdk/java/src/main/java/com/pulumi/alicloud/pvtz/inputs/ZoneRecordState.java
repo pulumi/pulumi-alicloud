@@ -32,14 +32,14 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: [1-99]. Default to 1.
+     * The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: `1-99`. Default to `1`.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: [1-99]. Default to 1.
+     * @return The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: `1-99`. Default to `1`.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -47,14 +47,14 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Private Zone Record ID.
+     * (String) The Private Zone Record ID.
      * 
      */
     @Import(name="recordId")
     private @Nullable Output<String> recordId;
 
     /**
-     * @return The Private Zone Record ID.
+     * @return (String) The Private Zone Record ID.
      * 
      */
     public Optional<Output<String>> recordId() {
@@ -77,7 +77,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The resource record of the Private Zone Record.
+     * The resource record of the Private Zone Record. This parameter conflicts with `rr`.
      * 
      * @deprecated Field &#39;resource_record&#39; has been deprecated from version 1.109.0. Use &#39;rr&#39; instead.
      * 
@@ -87,7 +87,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> resourceRecord;
 
     /**
-     * @return The resource record of the Private Zone Record.
+     * @return The resource record of the Private Zone Record. This parameter conflicts with `rr`.
      * 
      * @deprecated Field &#39;resource_record&#39; has been deprecated from version 1.109.0. Use &#39;rr&#39; instead.
      * 
@@ -98,14 +98,14 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The rr of the Private Zone Record.
+     * The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
      * 
      */
     @Import(name="rr")
     private @Nullable Output<String> rr;
 
     /**
-     * @return The rr of the Private Zone Record.
+     * @return The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
      * 
      */
     public Optional<Output<String>> rr() {
@@ -113,18 +113,18 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resolve record status. Value:
-     * - ENABLE: enable resolution.
-     * - DISABLE: pause parsing.
+     * Resolve record status. Default value: `ENABLE`. Supported values:
+     * - `ENABLE`: enable resolution.
+     * - `DISABLE`: pause parsing.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Resolve record status. Value:
-     * - ENABLE: enable resolution.
-     * - DISABLE: pause parsing.
+     * @return Resolve record status. Default value: `ENABLE`. Supported values:
+     * - `ENABLE`: enable resolution.
+     * - `DISABLE`: pause parsing.
      * 
      */
     public Optional<Output<String>> status() {
@@ -147,23 +147,31 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+     * The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+     * @return The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
      * 
      */
     public Optional<Output<String>> type() {
         return Optional.ofNullable(this.type);
     }
 
+    /**
+     * The user client ip of the Private Zone Record.
+     * 
+     */
     @Import(name="userClientIp")
     private @Nullable Output<String> userClientIp;
 
+    /**
+     * @return The user client ip of the Private Zone Record.
+     * 
+     */
     public Optional<Output<String>> userClientIp() {
         return Optional.ofNullable(this.userClientIp);
     }
@@ -255,7 +263,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: [1-99]. Default to 1.
+         * @param priority The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: `1-99`. Default to `1`.
          * 
          * @return builder
          * 
@@ -266,7 +274,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: [1-99]. Default to 1.
+         * @param priority The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: `1-99`. Default to `1`.
          * 
          * @return builder
          * 
@@ -276,7 +284,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recordId The Private Zone Record ID.
+         * @param recordId (String) The Private Zone Record ID.
          * 
          * @return builder
          * 
@@ -287,7 +295,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recordId The Private Zone Record ID.
+         * @param recordId (String) The Private Zone Record ID.
          * 
          * @return builder
          * 
@@ -318,7 +326,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceRecord The resource record of the Private Zone Record.
+         * @param resourceRecord The resource record of the Private Zone Record. This parameter conflicts with `rr`.
          * 
          * @return builder
          * 
@@ -332,7 +340,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceRecord The resource record of the Private Zone Record.
+         * @param resourceRecord The resource record of the Private Zone Record. This parameter conflicts with `rr`.
          * 
          * @return builder
          * 
@@ -345,7 +353,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rr The rr of the Private Zone Record.
+         * @param rr The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
          * 
          * @return builder
          * 
@@ -356,7 +364,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rr The rr of the Private Zone Record.
+         * @param rr The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
          * 
          * @return builder
          * 
@@ -366,9 +374,9 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resolve record status. Value:
-         * - ENABLE: enable resolution.
-         * - DISABLE: pause parsing.
+         * @param status Resolve record status. Default value: `ENABLE`. Supported values:
+         * - `ENABLE`: enable resolution.
+         * - `DISABLE`: pause parsing.
          * 
          * @return builder
          * 
@@ -379,9 +387,9 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resolve record status. Value:
-         * - ENABLE: enable resolution.
-         * - DISABLE: pause parsing.
+         * @param status Resolve record status. Default value: `ENABLE`. Supported values:
+         * - `ENABLE`: enable resolution.
+         * - `DISABLE`: pause parsing.
          * 
          * @return builder
          * 
@@ -412,7 +420,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+         * @param type The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
          * 
          * @return builder
          * 
@@ -423,7 +431,7 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+         * @param type The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
          * 
          * @return builder
          * 
@@ -432,11 +440,23 @@ public final class ZoneRecordState extends com.pulumi.resources.ResourceArgs {
             return type(Output.of(type));
         }
 
+        /**
+         * @param userClientIp The user client ip of the Private Zone Record.
+         * 
+         * @return builder
+         * 
+         */
         public Builder userClientIp(@Nullable Output<String> userClientIp) {
             $.userClientIp = userClientIp;
             return this;
         }
 
+        /**
+         * @param userClientIp The user client ip of the Private Zone Record.
+         * 
+         * @return builder
+         * 
+         */
         public Builder userClientIp(String userClientIp) {
             return userClientIp(Output.of(userClientIp));
         }

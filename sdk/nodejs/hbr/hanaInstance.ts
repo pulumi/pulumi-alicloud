@@ -95,7 +95,7 @@ export class HanaInstance extends pulumi.CustomResource {
     }
 
     /**
-     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      */
     declare public readonly alertSetting: pulumi.Output<string>;
     /**
@@ -103,7 +103,7 @@ export class HanaInstance extends pulumi.CustomResource {
      */
     declare public readonly ecsInstanceIds: pulumi.Output<string[] | undefined>;
     /**
-     * The id of the Hana Instance.
+     * (String) The id of the Hana Instance.
      */
     declare public /*out*/ readonly hanaInstanceId: pulumi.Output<string>;
     /**
@@ -131,7 +131,7 @@ export class HanaInstance extends pulumi.CustomResource {
      */
     declare public readonly sid: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -210,7 +210,7 @@ export class HanaInstance extends pulumi.CustomResource {
  */
 export interface HanaInstanceState {
     /**
-     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      */
     alertSetting?: pulumi.Input<string | undefined>;
     /**
@@ -218,7 +218,7 @@ export interface HanaInstanceState {
      */
     ecsInstanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The id of the Hana Instance.
+     * (String) The id of the Hana Instance.
      */
     hanaInstanceId?: pulumi.Input<string | undefined>;
     /**
@@ -246,7 +246,7 @@ export interface HanaInstanceState {
      */
     sid?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -272,7 +272,7 @@ export interface HanaInstanceState {
  */
 export interface HanaInstanceArgs {
     /**
-     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      */
     alertSetting?: pulumi.Input<string | undefined>;
     /**

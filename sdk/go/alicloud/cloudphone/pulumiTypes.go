@@ -14,17 +14,17 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type PolicyNetRedirectPolicy struct {
-	// Whether to manually configure the transparent proxy.
+	// Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
 	CustomProxy *string `pulumi:"customProxy"`
 	// The transparent proxy IP address. The format is IPv4 address.
 	HostAddr *string `pulumi:"hostAddr"`
-	// Whether to enable network redirection.
+	// Whether to enable network redirection. Valid values: `on`, `off`.
 	NetRedirect *string `pulumi:"netRedirect"`
 	// Transparent proxy port. The Port value range is 1\~ 65535.
 	Port *string `pulumi:"port"`
 	// The proxy password. The length range is 1\~ 256. Chinese characters and white space characters are not allowed.
 	ProxyPassword *string `pulumi:"proxyPassword"`
-	// Agent protocol type.
+	// Agent protocol type. Valid values: `socks5`.
 	ProxyType *string `pulumi:"proxyType"`
 	// The proxy user name. The length range is 1\~ 256. Chinese characters and white space characters are not allowed.
 	ProxyUserName *string `pulumi:"proxyUserName"`
@@ -42,17 +42,17 @@ type PolicyNetRedirectPolicyInput interface {
 }
 
 type PolicyNetRedirectPolicyArgs struct {
-	// Whether to manually configure the transparent proxy.
+	// Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
 	CustomProxy pulumi.StringPtrInput `pulumi:"customProxy"`
 	// The transparent proxy IP address. The format is IPv4 address.
 	HostAddr pulumi.StringPtrInput `pulumi:"hostAddr"`
-	// Whether to enable network redirection.
+	// Whether to enable network redirection. Valid values: `on`, `off`.
 	NetRedirect pulumi.StringPtrInput `pulumi:"netRedirect"`
 	// Transparent proxy port. The Port value range is 1\~ 65535.
 	Port pulumi.StringPtrInput `pulumi:"port"`
 	// The proxy password. The length range is 1\~ 256. Chinese characters and white space characters are not allowed.
 	ProxyPassword pulumi.StringPtrInput `pulumi:"proxyPassword"`
-	// Agent protocol type.
+	// Agent protocol type. Valid values: `socks5`.
 	ProxyType pulumi.StringPtrInput `pulumi:"proxyType"`
 	// The proxy user name. The length range is 1\~ 256. Chinese characters and white space characters are not allowed.
 	ProxyUserName pulumi.StringPtrInput `pulumi:"proxyUserName"`
@@ -135,7 +135,7 @@ func (o PolicyNetRedirectPolicyOutput) ToPolicyNetRedirectPolicyPtrOutputWithCon
 	}).(PolicyNetRedirectPolicyPtrOutput)
 }
 
-// Whether to manually configure the transparent proxy.
+// Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
 func (o PolicyNetRedirectPolicyOutput) CustomProxy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyNetRedirectPolicy) *string { return v.CustomProxy }).(pulumi.StringPtrOutput)
 }
@@ -145,7 +145,7 @@ func (o PolicyNetRedirectPolicyOutput) HostAddr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyNetRedirectPolicy) *string { return v.HostAddr }).(pulumi.StringPtrOutput)
 }
 
-// Whether to enable network redirection.
+// Whether to enable network redirection. Valid values: `on`, `off`.
 func (o PolicyNetRedirectPolicyOutput) NetRedirect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyNetRedirectPolicy) *string { return v.NetRedirect }).(pulumi.StringPtrOutput)
 }
@@ -160,7 +160,7 @@ func (o PolicyNetRedirectPolicyOutput) ProxyPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyNetRedirectPolicy) *string { return v.ProxyPassword }).(pulumi.StringPtrOutput)
 }
 
-// Agent protocol type.
+// Agent protocol type. Valid values: `socks5`.
 func (o PolicyNetRedirectPolicyOutput) ProxyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyNetRedirectPolicy) *string { return v.ProxyType }).(pulumi.StringPtrOutput)
 }
@@ -194,7 +194,7 @@ func (o PolicyNetRedirectPolicyPtrOutput) Elem() PolicyNetRedirectPolicyOutput {
 	}).(PolicyNetRedirectPolicyOutput)
 }
 
-// Whether to manually configure the transparent proxy.
+// Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
 func (o PolicyNetRedirectPolicyPtrOutput) CustomProxy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyNetRedirectPolicy) *string {
 		if v == nil {
@@ -214,7 +214,7 @@ func (o PolicyNetRedirectPolicyPtrOutput) HostAddr() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether to enable network redirection.
+// Whether to enable network redirection. Valid values: `on`, `off`.
 func (o PolicyNetRedirectPolicyPtrOutput) NetRedirect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyNetRedirectPolicy) *string {
 		if v == nil {
@@ -244,7 +244,7 @@ func (o PolicyNetRedirectPolicyPtrOutput) ProxyPassword() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// Agent protocol type.
+// Agent protocol type. Valid values: `socks5`.
 func (o PolicyNetRedirectPolicyPtrOutput) ProxyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyNetRedirectPolicy) *string {
 		if v == nil {

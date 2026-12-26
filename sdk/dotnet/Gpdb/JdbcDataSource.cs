@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Gpdb
     public partial class JdbcDataSource : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> DataSourceDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The data source ID.
+        /// (String) The data source ID.
         /// </summary>
         [Output("dataSourceId")]
         public Output<string> DataSourceId { get; private set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> DataSourceName { get; private set; } = null!;
 
         /// <summary>
-        /// Data Source Type
+        /// The data source type. Supported values:
         /// </summary>
         [Output("dataSourceType")]
         public Output<string?> DataSourceType { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> JdbcUserName { get; private set; } = null!;
 
         /// <summary>
-        /// Data Source Status
+        /// (String) Data Source Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DataSourceName { get; set; }
 
         /// <summary>
-        /// Data Source Type
+        /// The data source type. Supported values:
         /// </summary>
         [Input("dataSourceType")]
         public Input<string>? DataSourceType { get; set; }
@@ -267,7 +267,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class JdbcDataSourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -279,7 +279,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DataSourceDescription { get; set; }
 
         /// <summary>
-        /// The data source ID.
+        /// (String) The data source ID.
         /// </summary>
         [Input("dataSourceId")]
         public Input<string>? DataSourceId { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DataSourceName { get; set; }
 
         /// <summary>
-        /// Data Source Type
+        /// The data source type. Supported values:
         /// </summary>
         [Input("dataSourceType")]
         public Input<string>? DataSourceType { get; set; }
@@ -321,7 +321,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? JdbcUserName { get; set; }
 
         /// <summary>
-        /// Data Source Status
+        /// (String) Data Source Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

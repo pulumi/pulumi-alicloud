@@ -178,14 +178,14 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return this.connectionDrainConfig;
     }
     /**
-     * The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+     * (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+     * @return (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
@@ -368,14 +368,14 @@ public class ServerGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.servers);
     }
     /**
-     * Indicates the status of the backend server.
+     * (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Indicates the status of the backend server.
+     * @return (String) The status of the backend server. Valid values: `Draining`, `Removing`.
      * 
      */
     public Output<String> status() {

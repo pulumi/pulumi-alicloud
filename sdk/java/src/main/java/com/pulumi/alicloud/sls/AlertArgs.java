@@ -109,14 +109,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource attribute field representing alarm status.
+     * Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Resource attribute field representing alarm status.
+     * @return Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -280,7 +280,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resource attribute field representing alarm status.
+         * @param status Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resource attribute field representing alarm status.
+         * @param status Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
          * 
          * @return builder
          * 

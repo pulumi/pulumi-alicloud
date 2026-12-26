@@ -95,7 +95,7 @@ import javax.annotation.Nullable;
  *             .cenBandwidthPackageId(exampleBandwidthPackageAttachment.bandwidthPackageId())
  *             .bandwidth(5)
  *             .transitRouterAttachmentDescription(name)
- *             .transitRouterAttachmentName(name)
+ *             .transitRouterPeerAttachmentName(name)
  *             .build());
  * 
  *     }
@@ -203,22 +203,22 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.cenId);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The default line type.
-     * Valid values: Platinum and Gold.
+     * The default line type. Valid values: `Platinum`, `Gold`.
+     * Valid values: `Platinum` and `Gold`.
      * Platinum is supported only when BandwidthType is set to DataTransfer.
      * 
      */
@@ -226,8 +226,8 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
     private Output<String> defaultLinkType;
 
     /**
-     * @return The default line type.
-     * Valid values: Platinum and Gold.
+     * @return The default line type. Valid values: `Platinum`, `Gold`.
+     * Valid values: `Platinum` and `Gold`.
      * Platinum is supported only when BandwidthType is set to DataTransfer.
      * 
      */
@@ -247,6 +247,20 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
      */
     public Output<Optional<Boolean>> dryRun() {
         return Codegen.optional(this.dryRun);
+    }
+    /**
+     * Whether to forcibly delete the inter-region connection. The value is:
+     * 
+     */
+    @Export(name="force", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> force;
+
+    /**
+     * @return Whether to forcibly delete the inter-region connection. The value is:
+     * 
+     */
+    public Output<Optional<Boolean>> force() {
+        return Codegen.optional(this.force);
     }
     /**
      * The ID of the peer transit router.
@@ -277,21 +291,21 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.peerTransitRouterRegionId);
     }
     /**
-     * The ID of the region where the local Enterprise Edition transit router is deployed.
+     * (String) The ID of the region where the local Enterprise Edition transit router is deployed.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where the local Enterprise Edition transit router is deployed.
+     * @return (String) The ID of the region where the local Enterprise Edition transit router is deployed.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The resource type to attachment. Only support `VR` and default value is `VR`.
+     * The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -300,7 +314,7 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
     private Output</* @Nullable */ String> resourceType;
 
     /**
-     * @return The resource type to attachment. Only support `VR` and default value is `VR`.
+     * @return The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -343,14 +357,14 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.routeTablePropagationEnabled);
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
@@ -387,21 +401,21 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.transitRouterAttachmentDescription);
     }
     /**
-     * The ID of the inter-region connection.
+     * (String) The ID of the inter-region connection.
      * 
      */
     @Export(name="transitRouterAttachmentId", refs={String.class}, tree="[0]")
     private Output<String> transitRouterAttachmentId;
 
     /**
-     * @return The ID of the inter-region connection.
+     * @return (String) The ID of the inter-region connection.
      * 
      */
     public Output<String> transitRouterAttachmentId() {
         return this.transitRouterAttachmentId;
     }
     /**
-     * . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
      * 
@@ -411,7 +425,7 @@ public class TransitRouterPeerAttachment extends com.pulumi.resources.CustomReso
     private Output<String> transitRouterAttachmentName;
 
     /**
-     * @return . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
+     * @return . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
      * 
      */
     public Output<String> transitRouterAttachmentName() {

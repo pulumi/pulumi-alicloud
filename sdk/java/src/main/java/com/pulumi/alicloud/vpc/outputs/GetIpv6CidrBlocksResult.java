@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetIpv6CidrBlocksResult {
     /**
-     * @return A list of Ipv6 Cidr Block Entries. Each element contains the following attributes:
+     * @return A list of Ipv6 Cidr Block Entries.
      * 
      */
     private List<GetIpv6CidrBlocksBlock> blocks;
@@ -25,7 +25,7 @@ public final class GetIpv6CidrBlocksResult {
      */
     private String id;
     /**
-     * @return A list of Ipv6 Cidr Block IDs.
+     * @return (List) A list of Ipv6 Cidr Block IDs.
      * 
      */
     private List<String> ids;
@@ -34,7 +34,7 @@ public final class GetIpv6CidrBlocksResult {
 
     private GetIpv6CidrBlocksResult() {}
     /**
-     * @return A list of Ipv6 Cidr Block Entries. Each element contains the following attributes:
+     * @return A list of Ipv6 Cidr Block Entries.
      * 
      */
     public List<GetIpv6CidrBlocksBlock> blocks() {
@@ -48,7 +48,7 @@ public final class GetIpv6CidrBlocksResult {
         return this.id;
     }
     /**
-     * @return A list of Ipv6 Cidr Block IDs.
+     * @return (List) A list of Ipv6 Cidr Block IDs.
      * 
      */
     public List<String> ids() {

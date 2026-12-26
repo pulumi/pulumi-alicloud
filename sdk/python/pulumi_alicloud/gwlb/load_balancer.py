@@ -163,13 +163,13 @@ class _LoadBalancerState:
         :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values:
                
                - `Ipv4`: IPv4 (default)
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] load_balancer_name: The GWLB instance name.
                
                The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The GWLB instance status.
+        :param pulumi.Input[_builtins.str] status: (String) The GWLB instance status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag keys. You can specify at most 20 tags in each call.
         :param pulumi.Input[_builtins.str] vpc_id: The virtual private cloud (VPC) ID.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]] zone_mappings: The mappings between zones and vSwitches. You must specify at least one zone. You can specify at most 20 zones. If the region supports two or more zones, we recommend that you select two or more zones. See `zone_mappings` below.
@@ -211,7 +211,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -261,7 +261,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The GWLB instance status.
+        (String) The GWLB instance status.
         """
         return pulumi.get(self, "status")
 
@@ -545,13 +545,13 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values:
                
                - `Ipv4`: IPv4 (default)
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] load_balancer_name: The GWLB instance name.
                
                The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The name must start with a letter.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The GWLB instance status.
+        :param pulumi.Input[_builtins.str] status: (String) The GWLB instance status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag keys. You can specify at most 20 tags in each call.
         :param pulumi.Input[_builtins.str] vpc_id: The virtual private cloud (VPC) ID.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]] zone_mappings: The mappings between zones and vSwitches. You must specify at least one zone. You can specify at most 20 zones. If the region supports two or more zones, we recommend that you select two or more zones. See `zone_mappings` below.
@@ -609,7 +609,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
+        (String) The time when the resource was created. The time follows the ISO 8601 standard in the **yyyy-MM-ddTHH:mm:ssZ** format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -643,7 +643,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The GWLB instance status.
+        (String) The GWLB instance status.
         """
         return pulumi.get(self, "status")
 

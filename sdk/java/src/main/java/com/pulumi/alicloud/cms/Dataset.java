@@ -97,14 +97,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/dataset:Dataset")
 public class Dataset extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -139,42 +139,42 @@ public class Dataset extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The schema definition of the dataset, in JSON format.
+     * The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
      * 
      */
     @Export(name="schema", refs={String.class}, tree="[0]")
     private Output<String> schema;
 
     /**
-     * @return The schema definition of the dataset, in JSON format.
+     * @return The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
      * 
      */
     public Output<String> schema() {
         return this.schema;
     }
     /**
-     * The last modified time of the resource.
+     * (String) The last modified time of the resource.
      * 
      */
     @Export(name="updateTime", refs={String.class}, tree="[0]")
     private Output<String> updateTime;
 
     /**
-     * @return The last modified time of the resource.
+     * @return (String) The last modified time of the resource.
      * 
      */
     public Output<String> updateTime() {

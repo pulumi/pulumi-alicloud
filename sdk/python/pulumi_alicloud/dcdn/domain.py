@@ -45,8 +45,8 @@ class DomainArgs:
         :param pulumi.Input[_builtins.str] domain_name: The accelerated domain name. You can specify multiple domain names and separate them with commas (,). You can specify up to 500 domain names in each request. The query results of multiple domain names are aggregated. If you do not specify this parameter, data of all accelerated domain names under your account is queried.
         :param pulumi.Input[_builtins.str] cert_id: The certificate ID. This parameter is required and valid only when `CertType` is set to `cas`. If you specify this parameter, an existing certificate is used.
         :param pulumi.Input[_builtins.str] cert_name: The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
-        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
-        :param pulumi.Input[_builtins.str] cert_type: The certificate type.
+        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
+        :param pulumi.Input[_builtins.str] cert_type: The certificate type. Valid values: `upload`, `cas`, `free`.
         :param pulumi.Input[_builtins.str] check_url: The URL that is used for health checks.
         :param pulumi.Input[_builtins.str] env: Specifies whether the certificate is issued in canary releases. If you set this parameter to `staging`, the certificate is issued in canary releases. If you do not specify this parameter or set this parameter to other values, the certificate is officially issued.
         :param pulumi.Input[_builtins.str] function_type: Computing service type. Valid values:
@@ -55,7 +55,7 @@ class DomainArgs:
         :param pulumi.Input[_builtins.str] scope: The region where the acceleration service is deployed. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input['DomainSourceArgs']]] sources: Source  See `sources` below.
         :param pulumi.Input[_builtins.str] ssl_pri: The private key. Specify the private key only if you want to enable the SSL certificate.
-        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Valid values:
+        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
         :param pulumi.Input[_builtins.str] ssl_pub: The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
         :param pulumi.Input[_builtins.str] status: The status of the domain name. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -137,7 +137,7 @@ class DomainArgs:
     @pulumi.getter(name="certRegion")
     def cert_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+        The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
         """
         return pulumi.get(self, "cert_region")
 
@@ -149,7 +149,7 @@ class DomainArgs:
     @pulumi.getter(name="certType")
     def cert_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate type.
+        The certificate type. Valid values: `upload`, `cas`, `free`.
         """
         return pulumi.get(self, "cert_type")
 
@@ -257,7 +257,7 @@ class DomainArgs:
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the SSL certificate. Valid values:
+        Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
         """
         return pulumi.get(self, "ssl_protocol")
 
@@ -342,11 +342,11 @@ class _DomainState:
 
         :param pulumi.Input[_builtins.str] cert_id: The certificate ID. This parameter is required and valid only when `CertType` is set to `cas`. If you specify this parameter, an existing certificate is used.
         :param pulumi.Input[_builtins.str] cert_name: The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
-        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
-        :param pulumi.Input[_builtins.str] cert_type: The certificate type.
+        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
+        :param pulumi.Input[_builtins.str] cert_type: The certificate type. Valid values: `upload`, `cas`, `free`.
         :param pulumi.Input[_builtins.str] check_url: The URL that is used for health checks.
-        :param pulumi.Input[_builtins.str] cname: The CNAME domain name corresponding to the accelerated domain name.
-        :param pulumi.Input[_builtins.str] create_time: The time when the accelerated domain name was created.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME domain name corresponding to the accelerated domain name.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the accelerated domain name was created.
         :param pulumi.Input[_builtins.str] domain_name: The accelerated domain name. You can specify multiple domain names and separate them with commas (,). You can specify up to 500 domain names in each request. The query results of multiple domain names are aggregated. If you do not specify this parameter, data of all accelerated domain names under your account is queried.
         :param pulumi.Input[_builtins.str] env: Specifies whether the certificate is issued in canary releases. If you set this parameter to `staging`, the certificate is issued in canary releases. If you do not specify this parameter or set this parameter to other values, the certificate is officially issued.
         :param pulumi.Input[_builtins.str] function_type: Computing service type. Valid values:
@@ -355,7 +355,7 @@ class _DomainState:
         :param pulumi.Input[_builtins.str] scope: The region where the acceleration service is deployed. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input['DomainSourceArgs']]] sources: Source  See `sources` below.
         :param pulumi.Input[_builtins.str] ssl_pri: The private key. Specify the private key only if you want to enable the SSL certificate.
-        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Valid values:
+        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
         :param pulumi.Input[_builtins.str] ssl_pub: The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
         :param pulumi.Input[_builtins.str] status: The status of the domain name. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -430,7 +430,7 @@ class _DomainState:
     @pulumi.getter(name="certRegion")
     def cert_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+        The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
         """
         return pulumi.get(self, "cert_region")
 
@@ -442,7 +442,7 @@ class _DomainState:
     @pulumi.getter(name="certType")
     def cert_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate type.
+        The certificate type. Valid values: `upload`, `cas`, `free`.
         """
         return pulumi.get(self, "cert_type")
 
@@ -466,7 +466,7 @@ class _DomainState:
     @pulumi.getter
     def cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The CNAME domain name corresponding to the accelerated domain name.
+        (String) The CNAME domain name corresponding to the accelerated domain name.
         """
         return pulumi.get(self, "cname")
 
@@ -478,7 +478,7 @@ class _DomainState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the accelerated domain name was created.
+        (String) The time when the accelerated domain name was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -586,7 +586,7 @@ class _DomainState:
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the SSL certificate. Valid values:
+        Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
         """
         return pulumi.get(self, "ssl_protocol")
 
@@ -722,8 +722,8 @@ class Domain(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cert_id: The certificate ID. This parameter is required and valid only when `CertType` is set to `cas`. If you specify this parameter, an existing certificate is used.
         :param pulumi.Input[_builtins.str] cert_name: The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
-        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
-        :param pulumi.Input[_builtins.str] cert_type: The certificate type.
+        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
+        :param pulumi.Input[_builtins.str] cert_type: The certificate type. Valid values: `upload`, `cas`, `free`.
         :param pulumi.Input[_builtins.str] check_url: The URL that is used for health checks.
         :param pulumi.Input[_builtins.str] domain_name: The accelerated domain name. You can specify multiple domain names and separate them with commas (,). You can specify up to 500 domain names in each request. The query results of multiple domain names are aggregated. If you do not specify this parameter, data of all accelerated domain names under your account is queried.
         :param pulumi.Input[_builtins.str] env: Specifies whether the certificate is issued in canary releases. If you set this parameter to `staging`, the certificate is issued in canary releases. If you do not specify this parameter or set this parameter to other values, the certificate is officially issued.
@@ -733,7 +733,7 @@ class Domain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] scope: The region where the acceleration service is deployed. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[Union['DomainSourceArgs', 'DomainSourceArgsDict', 'outputs.DomainSource']]]] sources: Source  See `sources` below.
         :param pulumi.Input[_builtins.str] ssl_pri: The private key. Specify the private key only if you want to enable the SSL certificate.
-        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Valid values:
+        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
         :param pulumi.Input[_builtins.str] ssl_pub: The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
         :param pulumi.Input[_builtins.str] status: The status of the domain name. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -900,11 +900,11 @@ class Domain(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cert_id: The certificate ID. This parameter is required and valid only when `CertType` is set to `cas`. If you specify this parameter, an existing certificate is used.
         :param pulumi.Input[_builtins.str] cert_name: The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
-        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
-        :param pulumi.Input[_builtins.str] cert_type: The certificate type.
+        :param pulumi.Input[_builtins.str] cert_region: The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
+        :param pulumi.Input[_builtins.str] cert_type: The certificate type. Valid values: `upload`, `cas`, `free`.
         :param pulumi.Input[_builtins.str] check_url: The URL that is used for health checks.
-        :param pulumi.Input[_builtins.str] cname: The CNAME domain name corresponding to the accelerated domain name.
-        :param pulumi.Input[_builtins.str] create_time: The time when the accelerated domain name was created.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME domain name corresponding to the accelerated domain name.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the accelerated domain name was created.
         :param pulumi.Input[_builtins.str] domain_name: The accelerated domain name. You can specify multiple domain names and separate them with commas (,). You can specify up to 500 domain names in each request. The query results of multiple domain names are aggregated. If you do not specify this parameter, data of all accelerated domain names under your account is queried.
         :param pulumi.Input[_builtins.str] env: Specifies whether the certificate is issued in canary releases. If you set this parameter to `staging`, the certificate is issued in canary releases. If you do not specify this parameter or set this parameter to other values, the certificate is officially issued.
         :param pulumi.Input[_builtins.str] function_type: Computing service type. Valid values:
@@ -913,7 +913,7 @@ class Domain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] scope: The region where the acceleration service is deployed. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[Union['DomainSourceArgs', 'DomainSourceArgsDict', 'outputs.DomainSource']]]] sources: Source  See `sources` below.
         :param pulumi.Input[_builtins.str] ssl_pri: The private key. Specify the private key only if you want to enable the SSL certificate.
-        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Valid values:
+        :param pulumi.Input[_builtins.str] ssl_protocol: Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
         :param pulumi.Input[_builtins.str] ssl_pub: The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
         :param pulumi.Input[_builtins.str] status: The status of the domain name. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
@@ -1011,7 +1011,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="certRegion")
     def cert_region(self) -> pulumi.Output[_builtins.str]:
         """
-        The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+        The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
         """
         return pulumi.get(self, "cert_region")
 
@@ -1019,7 +1019,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="certType")
     def cert_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The certificate type.
+        The certificate type. Valid values: `upload`, `cas`, `free`.
         """
         return pulumi.get(self, "cert_type")
 
@@ -1035,7 +1035,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter
     def cname(self) -> pulumi.Output[_builtins.str]:
         """
-        The CNAME domain name corresponding to the accelerated domain name.
+        (String) The CNAME domain name corresponding to the accelerated domain name.
         """
         return pulumi.get(self, "cname")
 
@@ -1043,7 +1043,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the accelerated domain name was created.
+        (String) The time when the accelerated domain name was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1115,7 +1115,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the SSL certificate. Valid values:
+        Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
         """
         return pulumi.get(self, "ssl_protocol")
 

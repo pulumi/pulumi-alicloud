@@ -17,14 +17,14 @@ public final class VswitchCidrReservationArgs extends com.pulumi.resources.Resou
     public static final VswitchCidrReservationArgs Empty = new VswitchCidrReservationArgs();
 
     /**
-     * Reserved network segment CIdrBlock.
+     * Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      * 
      */
     @Import(name="cidrReservationCidr")
     private @Nullable Output<String> cidrReservationCidr;
 
     /**
-     * @return Reserved network segment CIdrBlock.
+     * @return Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      * 
      */
     public Optional<Output<String>> cidrReservationCidr() {
@@ -62,14 +62,14 @@ public final class VswitchCidrReservationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      * 
      */
     @Import(name="cidrReservationType")
     private @Nullable Output<String> cidrReservationType;
 
     /**
-     * @return Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * @return Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      * 
      */
     public Optional<Output<String>> cidrReservationType() {
@@ -152,7 +152,7 @@ public final class VswitchCidrReservationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param cidrReservationCidr Reserved network segment CIdrBlock.
+         * @param cidrReservationCidr Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class VswitchCidrReservationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param cidrReservationCidr Reserved network segment CIdrBlock.
+         * @param cidrReservationCidr Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class VswitchCidrReservationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class VswitchCidrReservationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
          * 
          * @return builder
          * 

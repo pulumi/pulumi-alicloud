@@ -95,7 +95,7 @@ export class NatGateway extends pulumi.CustomResource {
     }
 
     /**
-     * Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+     * (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -103,11 +103,18 @@ export class NatGateway extends pulumi.CustomResource {
      */
     declare public readonly ensRegionId: pulumi.Output<string>;
     /**
-     * NAT specifications. Value: `enat.default`.
+     * NAT specifications. Supported values:
+     * - `enat.default`: Default NAT specification.
+     * - `enat.s1.small`: NAT s1.small specification.
+     * - `enat.s1.medium`: NAT s1.medium specification.
+     * - `enat.s2.small`: NAT s2.small specification.
+     * - `enat.s2.medium`: NAT s2.medium specification.
+     *
+     * Default value: `enat.default`.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
      */
     declare public readonly natName: pulumi.Output<string | undefined>;
     /**
@@ -166,7 +173,7 @@ export class NatGateway extends pulumi.CustomResource {
  */
 export interface NatGatewayState {
     /**
-     * Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+     * (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -174,11 +181,18 @@ export interface NatGatewayState {
      */
     ensRegionId?: pulumi.Input<string | undefined>;
     /**
-     * NAT specifications. Value: `enat.default`.
+     * NAT specifications. Supported values:
+     * - `enat.default`: Default NAT specification.
+     * - `enat.s1.small`: NAT s1.small specification.
+     * - `enat.s1.medium`: NAT s1.medium specification.
+     * - `enat.s2.small`: NAT s2.small specification.
+     * - `enat.s2.medium`: NAT s2.medium specification.
+     *
+     * Default value: `enat.default`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
      */
     natName?: pulumi.Input<string | undefined>;
     /**
@@ -200,11 +214,18 @@ export interface NatGatewayArgs {
      */
     ensRegionId: pulumi.Input<string>;
     /**
-     * NAT specifications. Value: `enat.default`.
+     * NAT specifications. Supported values:
+     * - `enat.default`: Default NAT specification.
+     * - `enat.s1.small`: NAT s1.small specification.
+     * - `enat.s1.medium`: NAT s1.medium specification.
+     * - `enat.s2.small`: NAT s2.small specification.
+     * - `enat.s2.medium`: NAT s2.medium specification.
+     *
+     * Default value: `enat.default`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
      */
     natName?: pulumi.Input<string | undefined>;
     /**

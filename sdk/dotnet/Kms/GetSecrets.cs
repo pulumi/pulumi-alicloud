@@ -15,35 +15,6 @@ namespace Pulumi.AliCloud.Kms
         /// This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
         /// 
         /// &gt; **NOTE:** Available since v1.86.0.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     // Declare the function
-        ///     var kmsSecretsDs = AliCloud.Kms.GetSecrets.Invoke(new()
-        ///     {
-        ///         FetchTags = true,
-        ///         NameRegex = "name_regex",
-        ///         Tags = 
-        ///         {
-        ///             { "k-aa", "v-aa" },
-        ///             { "k-bb", "v-bb" },
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstSecretId"] = kmsSecretsDs.Apply(getSecretsResult =&gt; getSecretsResult.Secrets[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Task<GetSecretsResult> InvokeAsync(GetSecretsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSecretsResult>("alicloud:kms/getSecrets:getSecrets", args ?? new GetSecretsArgs(), options.WithDefaults());
@@ -52,35 +23,6 @@ namespace Pulumi.AliCloud.Kms
         /// This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
         /// 
         /// &gt; **NOTE:** Available since v1.86.0.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     // Declare the function
-        ///     var kmsSecretsDs = AliCloud.Kms.GetSecrets.Invoke(new()
-        ///     {
-        ///         FetchTags = true,
-        ///         NameRegex = "name_regex",
-        ///         Tags = 
-        ///         {
-        ///             { "k-aa", "v-aa" },
-        ///             { "k-bb", "v-bb" },
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstSecretId"] = kmsSecretsDs.Apply(getSecretsResult =&gt; getSecretsResult.Secrets[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetSecretsResult> Invoke(GetSecretsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSecretsResult>("alicloud:kms/getSecrets:getSecrets", args ?? new GetSecretsInvokeArgs(), options.WithDefaults());
@@ -89,35 +31,6 @@ namespace Pulumi.AliCloud.Kms
         /// This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
         /// 
         /// &gt; **NOTE:** Available since v1.86.0.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     // Declare the function
-        ///     var kmsSecretsDs = AliCloud.Kms.GetSecrets.Invoke(new()
-        ///     {
-        ///         FetchTags = true,
-        ///         NameRegex = "name_regex",
-        ///         Tags = 
-        ///         {
-        ///             { "k-aa", "v-aa" },
-        ///             { "k-bb", "v-bb" },
-        ///         },
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstSecretId"] = kmsSecretsDs.Apply(getSecretsResult =&gt; getSecretsResult.Secrets[0]?.Id),
-        ///     };
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetSecretsResult> Invoke(GetSecretsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSecretsResult>("alicloud:kms/getSecrets:getSecrets", args ?? new GetSecretsInvokeArgs(), options.WithDefaults());
@@ -126,6 +39,12 @@ namespace Pulumi.AliCloud.Kms
 
     public sealed class GetSecretsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+        /// </summary>
+        [Input("dkmsInstanceId")]
+        public string? DkmsInstanceId { get; set; }
+
         /// <summary>
         /// Default to `False`. Set it to true can output more details.
         /// </summary>
@@ -141,6 +60,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The secret filter. The filter consists of one or more key-value pairs.
         /// More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+        /// A `Filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `DkmsInstanceId` or `SecretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
         /// </summary>
         [Input("filters")]
         public string? Filters { get; set; }
@@ -149,7 +69,7 @@ namespace Pulumi.AliCloud.Kms
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of KMS Secret ids. The value is same as KMS secret_name.
+        /// A list of KMS Secret ids. The value is same as KMS `SecretName`.
         /// </summary>
         public List<string> Ids
         {
@@ -158,7 +78,7 @@ namespace Pulumi.AliCloud.Kms
         }
 
         /// <summary>
-        /// A regex string to filter the results by the KMS secret_name.
+        /// A regex string to filter the results by the KMS `SecretName`.
         /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
@@ -168,6 +88,12 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
+
+        /// <summary>
+        /// Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+        /// </summary>
+        [Input("secretType")]
+        public string? SecretType { get; set; }
 
         [Input("tags")]
         private Dictionary<string, string>? _tags;
@@ -190,6 +116,12 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetSecretsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
+        /// Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+        /// </summary>
+        [Input("dkmsInstanceId")]
+        public Input<string>? DkmsInstanceId { get; set; }
+
+        /// <summary>
         /// Default to `False`. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
@@ -204,6 +136,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The secret filter. The filter consists of one or more key-value pairs.
         /// More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
+        /// A `Filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `DkmsInstanceId` or `SecretType` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
         /// </summary>
         [Input("filters")]
         public Input<string>? Filters { get; set; }
@@ -212,7 +145,7 @@ namespace Pulumi.AliCloud.Kms
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of KMS Secret ids. The value is same as KMS secret_name.
+        /// A list of KMS Secret ids. The value is same as KMS `SecretName`.
         /// </summary>
         public InputList<string> Ids
         {
@@ -221,7 +154,7 @@ namespace Pulumi.AliCloud.Kms
         }
 
         /// <summary>
-        /// A regex string to filter the results by the KMS secret_name.
+        /// A regex string to filter the results by the KMS `SecretName`.
         /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
@@ -231,6 +164,12 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
+
+        /// <summary>
+        /// Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
+        /// </summary>
+        [Input("secretType")]
+        public Input<string>? SecretType { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
@@ -254,6 +193,7 @@ namespace Pulumi.AliCloud.Kms
     [OutputType]
     public sealed class GetSecretsResult
     {
+        public readonly string? DkmsInstanceId;
         public readonly bool? EnableDetails;
         public readonly bool? FetchTags;
         public readonly string? Filters;
@@ -262,26 +202,32 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Kms Secret ids. The value is same as KMS secret_name.
+        /// (List) A list of Kms Secret ids. The value is same as KMS `SecretName`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of KMS Secret names.
+        /// (List) A list of KMS Secret names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of KMS Secrets. Each element contains the following attributes:
+        /// (String, Available since v1.124.0)  The type of the secret.
+        /// </summary>
+        public readonly string? SecretType;
+        /// <summary>
+        /// A list of KMS Secrets.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSecretsSecretResult> Secrets;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 
         [OutputConstructor]
         private GetSecretsResult(
+            string? dkmsInstanceId,
+
             bool? enableDetails,
 
             bool? fetchTags,
@@ -298,10 +244,13 @@ namespace Pulumi.AliCloud.Kms
 
             string? outputFile,
 
+            string? secretType,
+
             ImmutableArray<Outputs.GetSecretsSecretResult> secrets,
 
             ImmutableDictionary<string, string>? tags)
         {
+            DkmsInstanceId = dkmsInstanceId;
             EnableDetails = enableDetails;
             FetchTags = fetchTags;
             Filters = filters;
@@ -310,6 +259,7 @@ namespace Pulumi.AliCloud.Kms
             NameRegex = nameRegex;
             Names = names;
             OutputFile = outputFile;
+            SecretType = secretType;
             Secrets = secrets;
             Tags = tags;
         }

@@ -40,8 +40,8 @@ class ElasticInstanceArgs:
         """
         The set of arguments for constructing a ElasticInstance resource.
 
-        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`.
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`.
+        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`. Valid values: `gpdb`.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`. Valid values: `6.0`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes.
                * When `db_instance_category` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
                * When `db_instance_category` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
@@ -51,13 +51,19 @@ class ElasticInstanceArgs:
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch ADB PG instances in one VPC.
         :param pulumi.Input[_builtins.str] db_instance_category: The edition of the instance. Valid values: `Basic`, `HighAvailability`. Default value: `HighAvailability`.
         :param pulumi.Input[_builtins.str] db_instance_description: The description of ADB PG instance. It is a string of 2 to 256 characters.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key. **Note:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
-        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
-        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now.
-        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: [1~12]. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
-        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
+               
+               > **NOTE:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`.
+               
+               > **NOTE:** Disk encryption cannot be disabled after it is enabled.
+        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
+        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: `1~12`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         :param pulumi.Input[_builtins.str] payment_type: Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -97,7 +103,7 @@ class ElasticInstanceArgs:
     @pulumi.getter
     def engine(self) -> pulumi.Input[_builtins.str]:
         """
-        Database engine: `gpdb`.
+        Database engine: `gpdb`. Valid values: `gpdb`.
         """
         return pulumi.get(self, "engine")
 
@@ -109,7 +115,7 @@ class ElasticInstanceArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[_builtins.str]:
         """
-        Database version. Valid value is `6.0`.
+        Database version. Valid value is `6.0`. Valid values: `6.0`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -207,7 +213,9 @@ class ElasticInstanceArgs:
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the encryption key. **Note:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        The ID of the encryption key.
+
+        > **NOTE:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -219,7 +227,9 @@ class ElasticInstanceArgs:
     @pulumi.getter(name="encryptionType")
     def encryption_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+        The type of the encryption. Valid values: `CloudDisk`.
+
+        > **NOTE:** Disk encryption cannot be disabled after it is enabled.
         """
         return pulumi.get(self, "encryption_type")
 
@@ -231,7 +241,7 @@ class ElasticInstanceArgs:
     @pulumi.getter(name="instanceNetworkType")
     def instance_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of ADB PG instance. Only `VPC` supported now.
+        The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -243,8 +253,9 @@ class ElasticInstanceArgs:
     @pulumi.getter(name="paymentDuration")
     def payment_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The subscription period. Valid values: [1~12]. It is valid when payment_type is `Subscription`.\\
-        **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        The subscription period. Valid values: `1~12`. It is valid when `payment_type` is `Subscription`.
+
+        > **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         """
         return pulumi.get(self, "payment_duration")
 
@@ -256,8 +267,9 @@ class ElasticInstanceArgs:
     @pulumi.getter(name="paymentDurationUnit")
     def payment_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when payment_type is `Subscription`.\\
-        **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `payment_type` is `Subscription`.
+
+        > **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -341,27 +353,33 @@ class _ElasticInstanceState:
         """
         Input properties used for looking up and filtering ElasticInstance resources.
 
-        :param pulumi.Input[_builtins.str] connection_string: ADB PG instance connection string.
+        :param pulumi.Input[_builtins.str] connection_string: (String) ADB PG instance connection string.
         :param pulumi.Input[_builtins.str] db_instance_category: The edition of the instance. Valid values: `Basic`, `HighAvailability`. Default value: `HighAvailability`.
         :param pulumi.Input[_builtins.str] db_instance_description: The description of ADB PG instance. It is a string of 2 to 256 characters.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key. **Note:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
-        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
-        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`.
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`.
-        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
+               
+               > **NOTE:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`.
+               
+               > **NOTE:** Disk encryption cannot be disabled after it is enabled.
+        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`. Valid values: `gpdb`.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`. Valid values: `6.0`.
+        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes.
                * When `db_instance_category` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
                * When `db_instance_category` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
-        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: [1~12]. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
-        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: `1~12`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         :param pulumi.Input[_builtins.str] payment_type: Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the instance.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
         :param pulumi.Input[_builtins.int] seg_node_num: The number of segment nodes. Minimum is `4`, max is `256`, step is `4`.
         :param pulumi.Input[_builtins.str] seg_storage_type: The disk type of segment nodes. Valid values: `cloud_essd`, `cloud_efficiency`.
-        :param pulumi.Input[_builtins.str] status: Instance status.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status.
         :param pulumi.Input[_builtins.int] storage_size: The storage capacity of per segment node. Unit: GB. Minimum is `50`, max is `4000`, step is `50`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch ADB PG instances in one VPC.
@@ -414,7 +432,7 @@ class _ElasticInstanceState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ADB PG instance connection string.
+        (String) ADB PG instance connection string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -450,7 +468,9 @@ class _ElasticInstanceState:
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the encryption key. **Note:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        The ID of the encryption key.
+
+        > **NOTE:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -462,7 +482,9 @@ class _ElasticInstanceState:
     @pulumi.getter(name="encryptionType")
     def encryption_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+        The type of the encryption. Valid values: `CloudDisk`.
+
+        > **NOTE:** Disk encryption cannot be disabled after it is enabled.
         """
         return pulumi.get(self, "encryption_type")
 
@@ -474,7 +496,7 @@ class _ElasticInstanceState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database engine: `gpdb`.
+        Database engine: `gpdb`. Valid values: `gpdb`.
         """
         return pulumi.get(self, "engine")
 
@@ -486,7 +508,7 @@ class _ElasticInstanceState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database version. Valid value is `6.0`.
+        Database version. Valid value is `6.0`. Valid values: `6.0`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -498,7 +520,7 @@ class _ElasticInstanceState:
     @pulumi.getter(name="instanceNetworkType")
     def instance_network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of ADB PG instance. Only `VPC` supported now.
+        The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -524,8 +546,9 @@ class _ElasticInstanceState:
     @pulumi.getter(name="paymentDuration")
     def payment_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The subscription period. Valid values: [1~12]. It is valid when payment_type is `Subscription`.\\
-        **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        The subscription period. Valid values: `1~12`. It is valid when `payment_type` is `Subscription`.
+
+        > **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         """
         return pulumi.get(self, "payment_duration")
 
@@ -537,8 +560,9 @@ class _ElasticInstanceState:
     @pulumi.getter(name="paymentDurationUnit")
     def payment_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when payment_type is `Subscription`.\\
-        **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `payment_type` is `Subscription`.
+
+        > **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -562,7 +586,7 @@ class _ElasticInstanceState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The connection port of the instance.
+        (String, Available since v1.196.0) The connection port of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -610,7 +634,7 @@ class _ElasticInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance status.
+        (String) Instance status.
         """
         return pulumi.get(self, "status")
 
@@ -693,10 +717,8 @@ class ElasticInstance(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.\\
-        For more detail product introduction, see [here](https://www.alibabacloud.com/help/doc-detail/141368.htm).
-
-        > **NOTE:** Deprecated since v1.147.0.
+        Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.
+        For more detail product introduction, see [AnalyticDB for PostgreSQL documentation](https://www.alibabacloud.com/help/doc-detail/141368.htm).
 
         > **DEPRECATED:**  This resource  has been deprecated from version `1.147.0`. Please use new resource alicloud_gpdb_instance.
 
@@ -745,18 +767,24 @@ class ElasticInstance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_instance_category: The edition of the instance. Valid values: `Basic`, `HighAvailability`. Default value: `HighAvailability`.
         :param pulumi.Input[_builtins.str] db_instance_description: The description of ADB PG instance. It is a string of 2 to 256 characters.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key. **Note:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
-        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
-        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`.
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`.
-        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
+               
+               > **NOTE:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`.
+               
+               > **NOTE:** Disk encryption cannot be disabled after it is enabled.
+        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`. Valid values: `gpdb`.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`. Valid values: `6.0`.
+        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes.
                * When `db_instance_category` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
                * When `db_instance_category` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
-        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: [1~12]. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
-        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: `1~12`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         :param pulumi.Input[_builtins.str] payment_type: Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
         :param pulumi.Input[_builtins.int] seg_node_num: The number of segment nodes. Minimum is `4`, max is `256`, step is `4`.
@@ -773,10 +801,8 @@ class ElasticInstance(pulumi.CustomResource):
                  args: ElasticInstanceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.\\
-        For more detail product introduction, see [here](https://www.alibabacloud.com/help/doc-detail/141368.htm).
-
-        > **NOTE:** Deprecated since v1.147.0.
+        Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.
+        For more detail product introduction, see [AnalyticDB for PostgreSQL documentation](https://www.alibabacloud.com/help/doc-detail/141368.htm).
 
         > **DEPRECATED:**  This resource  has been deprecated from version `1.147.0`. Please use new resource alicloud_gpdb_instance.
 
@@ -936,27 +962,33 @@ class ElasticInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_string: ADB PG instance connection string.
+        :param pulumi.Input[_builtins.str] connection_string: (String) ADB PG instance connection string.
         :param pulumi.Input[_builtins.str] db_instance_category: The edition of the instance. Valid values: `Basic`, `HighAvailability`. Default value: `HighAvailability`.
         :param pulumi.Input[_builtins.str] db_instance_description: The description of ADB PG instance. It is a string of 2 to 256 characters.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key. **Note:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
-        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
-        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`.
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`.
-        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
+               
+               > **NOTE:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        :param pulumi.Input[_builtins.str] encryption_type: The type of the encryption. Valid values: `CloudDisk`.
+               
+               > **NOTE:** Disk encryption cannot be disabled after it is enabled.
+        :param pulumi.Input[_builtins.str] engine: Database engine: `gpdb`. Valid values: `gpdb`.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Valid value is `6.0`. Valid values: `6.0`.
+        :param pulumi.Input[_builtins.str] instance_network_type: The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes.
                * When `db_instance_category` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
                * When `db_instance_category` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
-        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: [1~12]. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
-        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when payment_type is `Subscription`.\\
-               **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.int] payment_duration: The subscription period. Valid values: `1~12`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        :param pulumi.Input[_builtins.str] payment_duration_unit: The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `payment_type` is `Subscription`.
+               
+               > **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         :param pulumi.Input[_builtins.str] payment_type: Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the instance.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
         :param pulumi.Input[_builtins.int] seg_node_num: The number of segment nodes. Minimum is `4`, max is `256`, step is `4`.
         :param pulumi.Input[_builtins.str] seg_storage_type: The disk type of segment nodes. Valid values: `cloud_essd`, `cloud_efficiency`.
-        :param pulumi.Input[_builtins.str] status: Instance status.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status.
         :param pulumi.Input[_builtins.int] storage_size: The storage capacity of per segment node. Unit: GB. Minimum is `50`, max is `4000`, step is `50`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch ADB PG instances in one VPC.
@@ -1041,7 +1073,7 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        ADB PG instance connection string.
+        (String) ADB PG instance connection string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1065,7 +1097,9 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the encryption key. **Note:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        The ID of the encryption key.
+
+        > **NOTE:** If the `encryption_type` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -1073,7 +1107,9 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter(name="encryptionType")
     def encryption_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+        The type of the encryption. Valid values: `CloudDisk`.
+
+        > **NOTE:** Disk encryption cannot be disabled after it is enabled.
         """
         return pulumi.get(self, "encryption_type")
 
@@ -1081,7 +1117,7 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        Database engine: `gpdb`.
+        Database engine: `gpdb`. Valid values: `gpdb`.
         """
         return pulumi.get(self, "engine")
 
@@ -1089,7 +1125,7 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Database version. Valid value is `6.0`.
+        Database version. Valid value is `6.0`. Valid values: `6.0`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1097,7 +1133,7 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceNetworkType")
     def instance_network_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The network type of ADB PG instance. Only `VPC` supported now.
+        The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -1115,8 +1151,9 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter(name="paymentDuration")
     def payment_duration(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The subscription period. Valid values: [1~12]. It is valid when payment_type is `Subscription`.\\
-        **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        The subscription period. Valid values: `1~12`. It is valid when `payment_type` is `Subscription`.
+
+        > **NOTE:** Will not take effect after modifying `payment_duration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         """
         return pulumi.get(self, "payment_duration")
 
@@ -1124,8 +1161,9 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter(name="paymentDurationUnit")
     def payment_duration_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when payment_type is `Subscription`.\\
-        **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `payment_type` is `Subscription`.
+
+        > **NOTE:** Will not take effect after modifying `payment_duration_unit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         """
         return pulumi.get(self, "payment_duration_unit")
 
@@ -1141,7 +1179,7 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The connection port of the instance.
+        (String, Available since v1.196.0) The connection port of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -1173,7 +1211,7 @@ class ElasticInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance status.
+        (String) Instance status.
         """
         return pulumi.get(self, "status")
 

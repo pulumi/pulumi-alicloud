@@ -25,107 +25,107 @@ public final class GetPolicyGroupsGroup {
      */
     private List<GetPolicyGroupsGroupAuthorizeSecurityPolicyRule> authorizeSecurityPolicyRules;
     /**
-     * @return Whether to enable local camera redirection. Valid values: `on`, `off`.
+     * @return (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `on`, `off`.
      * 
      */
     private String cameraRedirect;
     /**
-     * @return The clipboard policy.
+     * @return (String) The clipboard policy.
      * 
      */
     private String clipboard;
     /**
-     * @return The list of domain.
+     * @return (String) The list of domain.
      * 
      */
     private String domainList;
     /**
-     * @return The count of eds.
+     * @return (Int) The count of eds.
      * 
      */
     private Integer edsCount;
     /**
-     * @return The access of html5.
+     * @return (String) The access of html5.
      * 
      */
     private String htmlAccess;
     /**
-     * @return The html5 file transfer.
+     * @return (String) The html5 file transfer.
      * 
      */
     private String htmlFileTransfer;
     /**
-     * @return The ID of the Policy Group.
+     * @return (String) The ID of the Policy Group.
      * 
      */
     private String id;
     /**
-     * @return Local drive redirect policy.
+     * @return (String) Local drive redirect policy.
      * 
      */
     private String localDrive;
     /**
-     * @return The policy group id.
+     * @return (String) The policy group id.
      * 
      */
     private String policyGroupId;
     /**
-     * @return The name of policy group.
+     * @return (String) The name of policy group.
      * 
      */
     private String policyGroupName;
     /**
-     * @return The type of policy group.
+     * @return (String) The type of policy group.
      * 
      */
     private String policyGroupType;
     /**
-     * @return Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+     * @return (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
      * 
      */
     private String recording;
     /**
-     * @return The end time of recording.
+     * @return (String, Available in 1.171.0+) The end time of recording.
      * 
      */
     private String recordingEndTime;
     /**
-     * @return The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+     * @return (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
      * 
      */
     private Integer recordingFps;
     /**
-     * @return The start time of recording.
+     * @return (String, Available in 1.171.0+) The start time of recording.
      * 
      */
     private String recordingStartTime;
     /**
-     * @return The status of policy.
+     * @return The status of policy. Valid values: `AVAILABLE`, `CREATING`.
      * 
      */
     private String status;
     /**
-     * @return The usb redirect policy.
+     * @return (String) The usb redirect policy.
      * 
      */
     private String usbRedirect;
     /**
-     * @return The quality of visual.sae_ecdsae_nameecd_po
+     * @return (String) The quality of the visual display.
      * 
      */
     private String visualQuality;
     /**
-     * @return The watermark policy.
+     * @return (String) The watermark policy.
      * 
      */
     private String watermark;
     /**
-     * @return The watermark transparency.
+     * @return (String) The watermark transparency.
      * 
      */
     private String watermarkTransparency;
     /**
-     * @return The type of watemark.
+     * @return (String) The type of watemark.
      * 
      */
     private String watermarkType;
@@ -146,147 +146,147 @@ public final class GetPolicyGroupsGroup {
         return this.authorizeSecurityPolicyRules;
     }
     /**
-     * @return Whether to enable local camera redirection. Valid values: `on`, `off`.
+     * @return (String, Available in 1.171.0+) Whether to enable local camera redirection. Valid values: `on`, `off`.
      * 
      */
     public String cameraRedirect() {
         return this.cameraRedirect;
     }
     /**
-     * @return The clipboard policy.
+     * @return (String) The clipboard policy.
      * 
      */
     public String clipboard() {
         return this.clipboard;
     }
     /**
-     * @return The list of domain.
+     * @return (String) The list of domain.
      * 
      */
     public String domainList() {
         return this.domainList;
     }
     /**
-     * @return The count of eds.
+     * @return (Int) The count of eds.
      * 
      */
     public Integer edsCount() {
         return this.edsCount;
     }
     /**
-     * @return The access of html5.
+     * @return (String) The access of html5.
      * 
      */
     public String htmlAccess() {
         return this.htmlAccess;
     }
     /**
-     * @return The html5 file transfer.
+     * @return (String) The html5 file transfer.
      * 
      */
     public String htmlFileTransfer() {
         return this.htmlFileTransfer;
     }
     /**
-     * @return The ID of the Policy Group.
+     * @return (String) The ID of the Policy Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Local drive redirect policy.
+     * @return (String) Local drive redirect policy.
      * 
      */
     public String localDrive() {
         return this.localDrive;
     }
     /**
-     * @return The policy group id.
+     * @return (String) The policy group id.
      * 
      */
     public String policyGroupId() {
         return this.policyGroupId;
     }
     /**
-     * @return The name of policy group.
+     * @return (String) The name of policy group.
      * 
      */
     public String policyGroupName() {
         return this.policyGroupName;
     }
     /**
-     * @return The type of policy group.
+     * @return (String) The type of policy group.
      * 
      */
     public String policyGroupType() {
         return this.policyGroupType;
     }
     /**
-     * @return Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+     * @return (String, Available in 1.171.0+) Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
      * 
      */
     public String recording() {
         return this.recording;
     }
     /**
-     * @return The end time of recording.
+     * @return (String, Available in 1.171.0+) The end time of recording.
      * 
      */
     public String recordingEndTime() {
         return this.recordingEndTime;
     }
     /**
-     * @return The fps of recording. Valid values: `2`, `5`, `10`, `15`.
+     * @return (Int, Available in 1.171.0+) The fps of recording. Valid values: `2`, `5`, `10`, `15`.
      * 
      */
     public Integer recordingFps() {
         return this.recordingFps;
     }
     /**
-     * @return The start time of recording.
+     * @return (String, Available in 1.171.0+) The start time of recording.
      * 
      */
     public String recordingStartTime() {
         return this.recordingStartTime;
     }
     /**
-     * @return The status of policy.
+     * @return The status of policy. Valid values: `AVAILABLE`, `CREATING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The usb redirect policy.
+     * @return (String) The usb redirect policy.
      * 
      */
     public String usbRedirect() {
         return this.usbRedirect;
     }
     /**
-     * @return The quality of visual.sae_ecdsae_nameecd_po
+     * @return (String) The quality of the visual display.
      * 
      */
     public String visualQuality() {
         return this.visualQuality;
     }
     /**
-     * @return The watermark policy.
+     * @return (String) The watermark policy.
      * 
      */
     public String watermark() {
         return this.watermark;
     }
     /**
-     * @return The watermark transparency.
+     * @return (String) The watermark transparency.
      * 
      */
     public String watermarkTransparency() {
         return this.watermarkTransparency;
     }
     /**
-     * @return The type of watemark.
+     * @return (String) The type of watemark.
      * 
      */
     public String watermarkType() {

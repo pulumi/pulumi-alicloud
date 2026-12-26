@@ -85,7 +85,7 @@ export class VpcFirewallControlPolicyOrder extends pulumi.CustomResource {
     }
 
     /**
-     * The unique identifier ID of the access control policy.\
+     * The unique identifier ID of the access control policy.
      * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
      */
     declare public readonly aclUuid: pulumi.Output<string>;
@@ -154,7 +154,7 @@ export class VpcFirewallControlPolicyOrder extends pulumi.CustomResource {
  */
 export interface VpcFirewallControlPolicyOrderState {
     /**
-     * The unique identifier ID of the access control policy.\
+     * The unique identifier ID of the access control policy.
      * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
      */
     aclUuid?: pulumi.Input<string | undefined>;
@@ -189,7 +189,7 @@ export interface VpcFirewallControlPolicyOrderState {
  */
 export interface VpcFirewallControlPolicyOrderArgs {
     /**
-     * The unique identifier ID of the access control policy.\
+     * The unique identifier ID of the access control policy.
      * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
      */
     aclUuid?: pulumi.Input<string | undefined>;

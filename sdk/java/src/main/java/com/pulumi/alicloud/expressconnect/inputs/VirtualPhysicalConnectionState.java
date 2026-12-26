@@ -18,14 +18,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     public static final VirtualPhysicalConnectionState Empty = new VirtualPhysicalConnectionState();
 
     /**
-     * The ID of the access point of the physical connection.
+     * (String) The ID of the access point of the physical connection.
      * 
      */
     @Import(name="accessPointId")
     private @Nullable Output<String> accessPointId;
 
     /**
-     * @return The ID of the access point of the physical connection.
+     * @return (String) The ID of the access point of the physical connection.
      * 
      */
     public Optional<Output<String>> accessPointId() {
@@ -33,14 +33,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The physical location where the physical connection access device is located.
+     * (String) The physical location where the physical connection access device is located.
      * 
      */
     @Import(name="adLocation")
     private @Nullable Output<String> adLocation;
 
     /**
-     * @return The physical location where the physical connection access device is located.
+     * @return (String) The physical location where the physical connection access device is located.
      * 
      */
     public Optional<Output<String>> adLocation() {
@@ -48,14 +48,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The bandwidth of the physical connection. Unit: Mbps.
+     * (String) The bandwidth of the physical connection. Unit: Mbps.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<String> bandwidth;
 
     /**
-     * @return The bandwidth of the physical connection. Unit: Mbps.
+     * @return (String) The bandwidth of the physical connection. Unit: Mbps.
      * 
      */
     public Optional<Output<String>> bandwidth() {
@@ -63,14 +63,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      * 
      */
     @Import(name="businessStatus")
     private @Nullable Output<String> businessStatus;
 
     /**
-     * @return The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * @return (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      * 
      */
     public Optional<Output<String>> businessStatus() {
@@ -78,14 +78,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The circuit code provided by the operator for the physical connection.
+     * (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     @Import(name="circuitCode")
     private @Nullable Output<String> circuitCode;
 
     /**
-     * @return The circuit code provided by the operator for the physical connection.
+     * @return (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     public Optional<Output<String>> circuitCode() {
@@ -93,14 +93,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -138,14 +138,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The opening time of the physical connection.
+     * (String) The opening time of the physical connection.
      * 
      */
     @Import(name="enabledTime")
     private @Nullable Output<String> enabledTime;
 
     /**
-     * @return The opening time of the physical connection.
+     * @return (String) The opening time of the physical connection.
      * 
      */
     public Optional<Output<String>> enabledTime() {
@@ -153,14 +153,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     @Import(name="endTime")
     private @Nullable Output<String> endTime;
 
     /**
-     * @return The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     public Optional<Output<String>> endTime() {
@@ -168,14 +168,18 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     @Import(name="expectSpec")
     private @Nullable Output<String> expectSpec;
 
     /**
-     * @return The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * @return The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     public Optional<Output<String>> expectSpec() {
@@ -183,14 +187,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      * 
      */
     @Import(name="lineOperator")
     private @Nullable Output<String> lineOperator;
 
     /**
-     * @return Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * @return (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      * 
      */
     public Optional<Output<String>> lineOperator() {
@@ -198,14 +202,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      * 
      */
     @Import(name="loaStatus")
     private @Nullable Output<String> loaStatus;
 
     /**
-     * @return The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * @return (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      * 
      */
     public Optional<Output<String>> loaStatus() {
@@ -213,18 +217,18 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      * 
      */
     @Import(name="orderMode")
     private @Nullable Output<String> orderMode;
 
     /**
-     * @return The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * @return The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      * 
      */
     public Optional<Output<String>> orderMode() {
@@ -232,14 +236,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      * 
      */
     @Import(name="parentPhysicalConnectionAliUid")
     private @Nullable Output<String> parentPhysicalConnectionAliUid;
 
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      * 
      */
     public Optional<Output<String>> parentPhysicalConnectionAliUid() {
@@ -262,14 +266,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The geographic location of the local data center.
+     * (String) The geographic location of the local data center.
      * 
      */
     @Import(name="peerLocation")
     private @Nullable Output<String> peerLocation;
 
     /**
-     * @return The geographic location of the local data center.
+     * @return (String) The geographic location of the local data center.
      * 
      */
     public Optional<Output<String>> peerLocation() {
@@ -277,14 +281,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The port number of the physical connection device.
+     * (String) The port number of the physical connection device.
      * 
      */
     @Import(name="portNumber")
     private @Nullable Output<String> portNumber;
 
     /**
-     * @return The port number of the physical connection device.
+     * @return (String) The port number of the physical connection device.
      * 
      */
     public Optional<Output<String>> portNumber() {
@@ -292,14 +296,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      * 
      */
     @Import(name="portType")
     private @Nullable Output<String> portType;
 
     /**
-     * @return Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * @return (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      * 
      */
     public Optional<Output<String>> portType() {
@@ -307,14 +311,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the redundant physical connection.
+     * (String) The ID of the redundant physical connection.
      * 
      */
     @Import(name="redundantPhysicalConnectionId")
     private @Nullable Output<String> redundantPhysicalConnectionId;
 
     /**
-     * @return The ID of the redundant physical connection.
+     * @return (String) The ID of the redundant physical connection.
      * 
      */
     public Optional<Output<String>> redundantPhysicalConnectionId() {
@@ -337,14 +341,18 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<String> spec;
 
     /**
-     * @return The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * @return The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     public Optional<Output<String>> spec() {
@@ -352,14 +360,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -382,14 +390,14 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      * 
      */
     @Import(name="virtualPhysicalConnectionStatus")
     private @Nullable Output<String> virtualPhysicalConnectionStatus;
 
     /**
-     * @return The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * @return (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      * 
      */
     public Optional<Output<String>> virtualPhysicalConnectionStatus() {
@@ -477,7 +485,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param accessPointId The ID of the access point of the physical connection.
+         * @param accessPointId (String) The ID of the access point of the physical connection.
          * 
          * @return builder
          * 
@@ -488,7 +496,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param accessPointId The ID of the access point of the physical connection.
+         * @param accessPointId (String) The ID of the access point of the physical connection.
          * 
          * @return builder
          * 
@@ -498,7 +506,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param adLocation The physical location where the physical connection access device is located.
+         * @param adLocation (String) The physical location where the physical connection access device is located.
          * 
          * @return builder
          * 
@@ -509,7 +517,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param adLocation The physical location where the physical connection access device is located.
+         * @param adLocation (String) The physical location where the physical connection access device is located.
          * 
          * @return builder
          * 
@@ -519,7 +527,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param bandwidth The bandwidth of the physical connection. Unit: Mbps.
+         * @param bandwidth (String) The bandwidth of the physical connection. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -530,7 +538,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param bandwidth The bandwidth of the physical connection. Unit: Mbps.
+         * @param bandwidth (String) The bandwidth of the physical connection. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -540,7 +548,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param businessStatus The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+         * @param businessStatus (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
          * 
          * @return builder
          * 
@@ -551,7 +559,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param businessStatus The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+         * @param businessStatus (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
          * 
          * @return builder
          * 
@@ -561,7 +569,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param circuitCode The circuit code provided by the operator for the physical connection.
+         * @param circuitCode (String) The circuit code provided by the operator for the physical connection.
          * 
          * @return builder
          * 
@@ -572,7 +580,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param circuitCode The circuit code provided by the operator for the physical connection.
+         * @param circuitCode (String) The circuit code provided by the operator for the physical connection.
          * 
          * @return builder
          * 
@@ -582,7 +590,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -593,7 +601,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -645,7 +653,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param enabledTime The opening time of the physical connection.
+         * @param enabledTime (String) The opening time of the physical connection.
          * 
          * @return builder
          * 
@@ -656,7 +664,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param enabledTime The opening time of the physical connection.
+         * @param enabledTime (String) The opening time of the physical connection.
          * 
          * @return builder
          * 
@@ -666,7 +674,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param endTime The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+         * @param endTime (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
          * 
          * @return builder
          * 
@@ -677,7 +685,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param endTime The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+         * @param endTime (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
          * 
          * @return builder
          * 
@@ -687,7 +695,9 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 
@@ -698,7 +708,9 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param expectSpec The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 
@@ -708,7 +720,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param lineOperator Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+         * @param lineOperator (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
          * 
          * @return builder
          * 
@@ -719,7 +731,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param lineOperator Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+         * @param lineOperator (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
          * 
          * @return builder
          * 
@@ -729,7 +741,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param loaStatus The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+         * @param loaStatus (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
          * 
          * @return builder
          * 
@@ -740,7 +752,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param loaStatus The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+         * @param loaStatus (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
          * 
          * @return builder
          * 
@@ -750,9 +762,9 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param orderMode The payment method of shared dedicated line. Value:
-         * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-         * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+         * @param orderMode The payment method of the shared dedicated line. Supported values:
+         * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+         * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
          * 
          * @return builder
          * 
@@ -763,9 +775,9 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param orderMode The payment method of shared dedicated line. Value:
-         * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-         * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+         * @param orderMode The payment method of the shared dedicated line. Supported values:
+         * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+         * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
          * 
          * @return builder
          * 
@@ -775,7 +787,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param parentPhysicalConnectionAliUid The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+         * @param parentPhysicalConnectionAliUid (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
          * 
          * @return builder
          * 
@@ -786,7 +798,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param parentPhysicalConnectionAliUid The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+         * @param parentPhysicalConnectionAliUid (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
          * 
          * @return builder
          * 
@@ -817,7 +829,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerLocation The geographic location of the local data center.
+         * @param peerLocation (String) The geographic location of the local data center.
          * 
          * @return builder
          * 
@@ -828,7 +840,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerLocation The geographic location of the local data center.
+         * @param peerLocation (String) The geographic location of the local data center.
          * 
          * @return builder
          * 
@@ -838,7 +850,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param portNumber The port number of the physical connection device.
+         * @param portNumber (String) The port number of the physical connection device.
          * 
          * @return builder
          * 
@@ -849,7 +861,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param portNumber The port number of the physical connection device.
+         * @param portNumber (String) The port number of the physical connection device.
          * 
          * @return builder
          * 
@@ -859,7 +871,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param portType Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+         * @param portType (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
          * 
          * @return builder
          * 
@@ -870,7 +882,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param portType Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+         * @param portType (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
          * 
          * @return builder
          * 
@@ -880,7 +892,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param redundantPhysicalConnectionId The ID of the redundant physical connection.
+         * @param redundantPhysicalConnectionId (String) The ID of the redundant physical connection.
          * 
          * @return builder
          * 
@@ -891,7 +903,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param redundantPhysicalConnectionId The ID of the redundant physical connection.
+         * @param redundantPhysicalConnectionId (String) The ID of the redundant physical connection.
          * 
          * @return builder
          * 
@@ -922,7 +934,9 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 
@@ -933,7 +947,9 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+         * @param spec The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+         * 
+         * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
          * 
          * @return builder
          * 
@@ -943,7 +959,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -954,7 +970,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -985,7 +1001,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param virtualPhysicalConnectionStatus The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+         * @param virtualPhysicalConnectionStatus (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
          * 
          * @return builder
          * 
@@ -996,7 +1012,7 @@ public final class VirtualPhysicalConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param virtualPhysicalConnectionStatus The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+         * @param virtualPhysicalConnectionStatus (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
          * 
          * @return builder
          * 

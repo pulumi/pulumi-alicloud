@@ -21,14 +21,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     public static final InstanceState Empty = new InstanceState();
 
     /**
-     * (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+     * (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
      * 
      */
     @Import(name="connectCidrBlocks")
     private @Nullable Output<String> connectCidrBlocks;
 
     /**
-     * @return (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+     * @return (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
      * 
      */
     public Optional<Output<String>> connectCidrBlocks() {
@@ -36,14 +36,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -243,14 +243,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -288,14 +288,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -303,14 +303,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Does ipv6 support.
+     * (Bool) Does ipv6 support.
      * 
      */
     @Import(name="supportIpv6")
     private @Nullable Output<Boolean> supportIpv6;
 
     /**
-     * @return Does ipv6 support.
+     * @return (Bool) Does ipv6 support.
      * 
      */
     public Optional<Output<Boolean>> supportIpv6() {
@@ -440,7 +440,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectCidrBlocks (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+         * @param connectCidrBlocks (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
          * 
          * @return builder
          * 
@@ -451,7 +451,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectCidrBlocks (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+         * @param connectCidrBlocks (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
          * 
          * @return builder
          * 
@@ -461,7 +461,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -472,7 +472,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -746,7 +746,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -757,7 +757,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -809,7 +809,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -820,7 +820,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -830,7 +830,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param supportIpv6 Does ipv6 support.
+         * @param supportIpv6 (Bool) Does ipv6 support.
          * 
          * @return builder
          * 
@@ -841,7 +841,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param supportIpv6 Does ipv6 support.
+         * @param supportIpv6 (Bool) Does ipv6 support.
          * 
          * @return builder
          * 

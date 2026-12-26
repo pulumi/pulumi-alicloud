@@ -98,17 +98,17 @@ export class Topic extends pulumi.CustomResource {
     }
 
     /**
-     * Comment of the datahub topic. It cannot be longer than 255 characters.
+     * Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      *
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      */
     declare public /*out*/ readonly lastModifyTime: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export class Topic extends pulumi.CustomResource {
      */
     declare public readonly recordSchema: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      */
     declare public readonly recordType: pulumi.Output<string | undefined>;
     /**
@@ -188,17 +188,17 @@ export class Topic extends pulumi.CustomResource {
  */
 export interface TopicState {
     /**
-     * Comment of the datahub topic. It cannot be longer than 255 characters.
+     * Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      *
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      */
     lastModifyTime?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface TopicState {
      */
     recordSchema?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      */
     recordType?: pulumi.Input<string | undefined>;
     /**
@@ -237,7 +237,7 @@ export interface TopicState {
  */
 export interface TopicArgs {
     /**
-     * Comment of the datahub topic. It cannot be longer than 255 characters.
+     * Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      *
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      */
@@ -264,7 +264,7 @@ export interface TopicArgs {
      */
     recordSchema?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      */
     recordType?: pulumi.Input<string | undefined>;
     /**

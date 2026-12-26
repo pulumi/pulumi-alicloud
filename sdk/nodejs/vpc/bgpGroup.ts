@@ -136,11 +136,11 @@ export class BgpGroup extends pulumi.CustomResource {
      */
     declare public readonly peerAsn: pulumi.Output<number>;
     /**
-     * The Region ID of the BGP group.
+     * (String) The Region ID of the BGP group.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The maximum number of routes supported by a BGP peer. Default value: 110.
+     * The maximum number of routes supported by a BGP peer. Default value: `110`.
      */
     declare public readonly routeLimit: pulumi.Output<number>;
     /**
@@ -148,7 +148,7 @@ export class BgpGroup extends pulumi.CustomResource {
      */
     declare public readonly routerId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -244,11 +244,11 @@ export interface BgpGroupState {
      */
     peerAsn?: pulumi.Input<number | undefined>;
     /**
-     * The Region ID of the BGP group.
+     * (String) The Region ID of the BGP group.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The maximum number of routes supported by a BGP peer. Default value: 110.
+     * The maximum number of routes supported by a BGP peer. Default value: `110`.
      */
     routeLimit?: pulumi.Input<number | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface BgpGroupState {
      */
     routerId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -302,7 +302,7 @@ export interface BgpGroupArgs {
      */
     peerAsn: pulumi.Input<number>;
     /**
-     * The maximum number of routes supported by a BGP peer. Default value: 110.
+     * The maximum number of routes supported by a BGP peer. Default value: `110`.
      */
     routeLimit?: pulumi.Input<number | undefined>;
     /**

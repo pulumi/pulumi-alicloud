@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.BgpPolicyContentFingerPrintRuleList> FingerPrintRuleLists;
         /// <summary>
-        /// Smart mode. Valid values: weak, hard, and default.
+        /// Smart mode. Valid values: `Weak`, `Hard`, and `Default`.
         /// </summary>
         public readonly string? IntelligenceLevel;
         /// <summary>

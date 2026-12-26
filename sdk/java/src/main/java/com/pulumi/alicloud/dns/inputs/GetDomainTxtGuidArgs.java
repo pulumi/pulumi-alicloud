@@ -32,14 +32,14 @@ public final class GetDomainTxtGuidArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * User language.
+     * User language. Valid values: `en`, `zh`, `jp`.
      * 
      */
     @Import(name="lang")
     private @Nullable Output<String> lang;
 
     /**
-     * @return User language.
+     * @return User language. Valid values: `en`, `zh`, `jp`.
      * 
      */
     public Optional<Output<String>> lang() {
@@ -62,14 +62,14 @@ public final class GetDomainTxtGuidArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+     * Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+     * @return Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
      * 
      */
     public Output<String> type() {
@@ -125,7 +125,7 @@ public final class GetDomainTxtGuidArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param lang User language.
+         * @param lang User language. Valid values: `en`, `zh`, `jp`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class GetDomainTxtGuidArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param lang User language.
+         * @param lang User language. Valid values: `en`, `zh`, `jp`.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class GetDomainTxtGuidArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param type Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+         * @param type Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class GetDomainTxtGuidArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param type Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+         * @param type Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
          * 
          * @return builder
          * 

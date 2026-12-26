@@ -43,7 +43,7 @@ class NatFirewallArgs:
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC instance.
         :param pulumi.Input[_builtins.str] firewall_switch: Safety protection switch. Value:-**open**: open-**close**: close.
         :param pulumi.Input[_builtins.str] lang: Lang.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
         :param pulumi.Input[_builtins.int] strict_mode: Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
         :param pulumi.Input[_builtins.str] vswitch_auto: Whether to use switch automatic mode. Value: **true**: Use automatic mode: **false**: Use manual mode.
         :param pulumi.Input[_builtins.str] vswitch_cidr: The network segment of the virtual switch. Required for Switch automatic mode.
@@ -157,7 +157,7 @@ class NatFirewallArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
         """
         return pulumi.get(self, "status")
 
@@ -238,7 +238,7 @@ class _NatFirewallState:
         :param pulumi.Input[Sequence[pulumi.Input['NatFirewallNatRouteEntryListArgs']]] nat_route_entry_lists: The list of routes to be switched by the NAT gateway. See `nat_route_entry_list` below.
         :param pulumi.Input[_builtins.str] proxy_name: NAT firewall name.
         :param pulumi.Input[_builtins.str] region_no: Region.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
         :param pulumi.Input[_builtins.int] strict_mode: Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC instance.
         :param pulumi.Input[_builtins.str] vswitch_auto: Whether to use switch automatic mode. Value: **true**: Use automatic mode: **false**: Use manual mode.
@@ -346,7 +346,7 @@ class _NatFirewallState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
         """
         return pulumi.get(self, "status")
 
@@ -519,7 +519,7 @@ class NatFirewall(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['NatFirewallNatRouteEntryListArgs', 'NatFirewallNatRouteEntryListArgsDict', 'outputs.NatFirewallNatRouteEntryList']]]] nat_route_entry_lists: The list of routes to be switched by the NAT gateway. See `nat_route_entry_list` below.
         :param pulumi.Input[_builtins.str] proxy_name: NAT firewall name.
         :param pulumi.Input[_builtins.str] region_no: Region.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
         :param pulumi.Input[_builtins.int] strict_mode: Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC instance.
         :param pulumi.Input[_builtins.str] vswitch_auto: Whether to use switch automatic mode. Value: **true**: Use automatic mode: **false**: Use manual mode.
@@ -702,7 +702,7 @@ class NatFirewall(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['NatFirewallNatRouteEntryListArgs', 'NatFirewallNatRouteEntryListArgsDict', 'outputs.NatFirewallNatRouteEntryList']]]] nat_route_entry_lists: The list of routes to be switched by the NAT gateway. See `nat_route_entry_list` below.
         :param pulumi.Input[_builtins.str] proxy_name: NAT firewall name.
         :param pulumi.Input[_builtins.str] region_no: Region.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
         :param pulumi.Input[_builtins.int] strict_mode: Whether strict mode is enabled 1-Enable strict mode 0-Disable strict mode.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC instance.
         :param pulumi.Input[_builtins.str] vswitch_auto: Whether to use switch automatic mode. Value: **true**: Use automatic mode: **false**: Use manual mode.
@@ -809,7 +809,7 @@ class NatFirewall(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
         """
         return pulumi.get(self, "status")
 

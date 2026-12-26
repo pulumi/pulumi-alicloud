@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceClassesInstanceClassStorageRange {
     /**
-     * @return DB Instance available storage max value.
+     * @return (String) DB Instance available storage max value.
      * 
      */
     private String max;
     /**
-     * @return DB Instance available storage min value.
+     * @return (String) DB Instance available storage min value.
      * 
      */
     private String min;
     /**
-     * @return DB Instance available storage increase step.
+     * @return (String) DB Instance available storage increase step.
      * 
      */
     private String step;
 
     private GetInstanceClassesInstanceClassStorageRange() {}
     /**
-     * @return DB Instance available storage max value.
+     * @return (String) DB Instance available storage max value.
      * 
      */
     public String max() {
         return this.max;
     }
     /**
-     * @return DB Instance available storage min value.
+     * @return (String) DB Instance available storage min value.
      * 
      */
     public String min() {
         return this.min;
     }
     /**
-     * @return DB Instance available storage increase step.
+     * @return (String) DB Instance available storage increase step.
      * 
      */
     public String step() {

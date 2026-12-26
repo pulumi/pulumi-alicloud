@@ -76,14 +76,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -174,14 +174,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+     * (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+     * @return (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
      * 
      */
     public Optional<Output<String>> status() {
@@ -323,7 +323,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -457,7 +457,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+         * @param status (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
          * 
          * @return builder
          * 
@@ -468,7 +468,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+         * @param status (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
          * 
          * @return builder
          * 

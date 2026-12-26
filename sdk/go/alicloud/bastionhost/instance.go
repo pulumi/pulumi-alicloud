@@ -233,7 +233,8 @@ type Instance struct {
 	LdapAuthServers InstanceLdapAuthServerArrayOutput `pulumi:"ldapAuthServers"`
 	// The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
 	LicenseCode pulumi.StringOutput `pulumi:"licenseCode"`
-	// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+	// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The plan code of Cloud Bastionhost instance. Valid values:
@@ -242,9 +243,14 @@ type Instance struct {
 	//
 	// > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
 	PublicWhiteLists pulumi.StringArrayOutput `pulumi:"publicWhiteLists"`
-	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
 	RenewPeriod pulumi.IntPtrOutput `pulumi:"renewPeriod"`
-	// The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	// The unit of the auto-renewal period. Valid values:
+	//
+	// > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	//
 	// - `M`: months.
 	// - `Y`: years.
 	RenewalPeriodUnit pulumi.StringOutput `pulumi:"renewalPeriodUnit"`
@@ -253,7 +259,8 @@ type Instance struct {
 	// The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// security group IDs configured to Bastionhost.
-	// **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
 	// So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
@@ -261,7 +268,7 @@ type Instance struct {
 	SlaveVswitchId pulumi.StringPtrOutput `pulumi:"slaveVswitchId"`
 	// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 	//
-	// ->**NOTE:** From version 1.251.0, `storage` can be modified.
+	// > **NOTE:** From version 1.251.0, `storage` can be modified.
 	Storage pulumi.StringOutput `pulumi:"storage"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -337,7 +344,8 @@ type instanceState struct {
 	LdapAuthServers []InstanceLdapAuthServer `pulumi:"ldapAuthServers"`
 	// The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
 	LicenseCode *string `pulumi:"licenseCode"`
-	// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+	// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The plan code of Cloud Bastionhost instance. Valid values:
@@ -346,9 +354,14 @@ type instanceState struct {
 	//
 	// > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
 	PublicWhiteLists []string `pulumi:"publicWhiteLists"`
-	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
 	RenewPeriod *int `pulumi:"renewPeriod"`
-	// The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	// The unit of the auto-renewal period. Valid values:
+	//
+	// > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	//
 	// - `M`: months.
 	// - `Y`: years.
 	RenewalPeriodUnit *string `pulumi:"renewalPeriodUnit"`
@@ -357,7 +370,8 @@ type instanceState struct {
 	// The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// security group IDs configured to Bastionhost.
-	// **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
 	// So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
@@ -365,7 +379,7 @@ type instanceState struct {
 	SlaveVswitchId *string `pulumi:"slaveVswitchId"`
 	// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 	//
-	// ->**NOTE:** From version 1.251.0, `storage` can be modified.
+	// > **NOTE:** From version 1.251.0, `storage` can be modified.
 	Storage *string `pulumi:"storage"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -391,7 +405,8 @@ type InstanceState struct {
 	LdapAuthServers InstanceLdapAuthServerArrayInput
 	// The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
 	LicenseCode pulumi.StringPtrInput
-	// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+	// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The plan code of Cloud Bastionhost instance. Valid values:
@@ -400,9 +415,14 @@ type InstanceState struct {
 	//
 	// > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
 	PublicWhiteLists pulumi.StringArrayInput
-	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
 	RenewPeriod pulumi.IntPtrInput
-	// The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	// The unit of the auto-renewal period. Valid values:
+	//
+	// > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	//
 	// - `M`: months.
 	// - `Y`: years.
 	RenewalPeriodUnit pulumi.StringPtrInput
@@ -411,7 +431,8 @@ type InstanceState struct {
 	// The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// security group IDs configured to Bastionhost.
-	// **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
 	// So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	SecurityGroupIds pulumi.StringArrayInput
@@ -419,7 +440,7 @@ type InstanceState struct {
 	SlaveVswitchId pulumi.StringPtrInput
 	// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 	//
-	// ->**NOTE:** From version 1.251.0, `storage` can be modified.
+	// > **NOTE:** From version 1.251.0, `storage` can be modified.
 	Storage pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -455,7 +476,8 @@ type instanceArgs struct {
 	LdapAuthServers []InstanceLdapAuthServer `pulumi:"ldapAuthServers"`
 	// The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
 	LicenseCode string `pulumi:"licenseCode"`
-	// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+	// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The plan code of Cloud Bastionhost instance. Valid values:
@@ -464,9 +486,14 @@ type instanceArgs struct {
 	//
 	// > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
 	PublicWhiteLists []string `pulumi:"publicWhiteLists"`
-	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
 	RenewPeriod *int `pulumi:"renewPeriod"`
-	// The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	// The unit of the auto-renewal period. Valid values:
+	//
+	// > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	//
 	// - `M`: months.
 	// - `Y`: years.
 	RenewalPeriodUnit *string `pulumi:"renewalPeriodUnit"`
@@ -475,7 +502,8 @@ type instanceArgs struct {
 	// The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// security group IDs configured to Bastionhost.
-	// **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
 	// So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
@@ -483,7 +511,7 @@ type instanceArgs struct {
 	SlaveVswitchId *string `pulumi:"slaveVswitchId"`
 	// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 	//
-	// ->**NOTE:** From version 1.251.0, `storage` can be modified.
+	// > **NOTE:** From version 1.251.0, `storage` can be modified.
 	Storage string `pulumi:"storage"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -510,7 +538,8 @@ type InstanceArgs struct {
 	LdapAuthServers InstanceLdapAuthServerArrayInput
 	// The package type of Cloud Bastionhost instance. You can query more supported types through the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html).
 	LicenseCode pulumi.StringInput
-	// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+	// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The plan code of Cloud Bastionhost instance. Valid values:
@@ -519,9 +548,14 @@ type InstanceArgs struct {
 	//
 	// > **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `adAuthServer` or `ldapAuthServer` to configure auth server, then ignore any changes to that `password` caused externally (e.g. Application Autoscaling).
 	PublicWhiteLists pulumi.StringArrayInput
-	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+	// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+	//
+	// > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
 	RenewPeriod pulumi.IntPtrInput
-	// The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	// The unit of the auto-renewal period. Valid values:
+	//
+	// > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+	//
 	// - `M`: months.
 	// - `Y`: years.
 	RenewalPeriodUnit pulumi.StringPtrInput
@@ -530,7 +564,8 @@ type InstanceArgs struct {
 	// The Id of resource group which the Bastionhost Instance belongs. If not set, the resource is created in the default resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// security group IDs configured to Bastionhost.
-	// **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+	//
+	// > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
 	// So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
 	// and you can use tolist to convert it to a list.
 	SecurityGroupIds pulumi.StringArrayInput
@@ -538,7 +573,7 @@ type InstanceArgs struct {
 	SlaveVswitchId pulumi.StringPtrInput
 	// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 	//
-	// ->**NOTE:** From version 1.251.0, `storage` can be modified.
+	// > **NOTE:** From version 1.251.0, `storage` can be modified.
 	Storage pulumi.StringInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -668,7 +703,8 @@ func (o InstanceOutput) LicenseCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.LicenseCode }).(pulumi.StringOutput)
 }
 
-// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+//
 // > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 func (o InstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
@@ -686,12 +722,17 @@ func (o InstanceOutput) PublicWhiteLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.PublicWhiteLists }).(pulumi.StringArrayOutput)
 }
 
-// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+//
+// > **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
 func (o InstanceOutput) RenewPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.RenewPeriod }).(pulumi.IntPtrOutput)
 }
 
-// The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+// The unit of the auto-renewal period. Valid values:
+//
+// > **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+//
 // - `M`: months.
 // - `Y`: years.
 func (o InstanceOutput) RenewalPeriodUnit() pulumi.StringOutput {
@@ -709,7 +750,8 @@ func (o InstanceOutput) ResourceGroupId() pulumi.StringOutput {
 }
 
 // security group IDs configured to Bastionhost.
-// **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+//
+// > **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
 // So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
 // and you can use tolist to convert it to a list.
 func (o InstanceOutput) SecurityGroupIds() pulumi.StringArrayOutput {
@@ -723,7 +765,7 @@ func (o InstanceOutput) SlaveVswitchId() pulumi.StringPtrOutput {
 
 // The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
 //
-// ->**NOTE:** From version 1.251.0, `storage` can be modified.
+// > **NOTE:** From version 1.251.0, `storage` can be modified.
 func (o InstanceOutput) Storage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Storage }).(pulumi.StringOutput)
 }

@@ -21,22 +21,23 @@ public final class GetChildInstanceRouteEntryToAttachmentsAttachment {
      */
     private String childInstanceRouteTableId;
     /**
-     * @return DestinationCidrBlock
+     * @return (String) DestinationCidrBlock
      * 
      */
     private String destinationCidrBlock;
     /**
-     * @return The ID of the resource. The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
+     * @return (String) The ID of the resource. The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
      * 
      */
     private String id;
     /**
-     * @return ServiceType
+     * @return The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      * 
      */
     private String serviceType;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
@@ -62,28 +63,29 @@ public final class GetChildInstanceRouteEntryToAttachmentsAttachment {
         return this.childInstanceRouteTableId;
     }
     /**
-     * @return DestinationCidrBlock
+     * @return (String) DestinationCidrBlock
      * 
      */
     public String destinationCidrBlock() {
         return this.destinationCidrBlock;
     }
     /**
-     * @return The ID of the resource. The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
+     * @return (String) The ID of the resource. The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return ServiceType
+     * @return The route hosting type. Supported values:
+     * - `TR`: The route is hosted by a transit router.
      * 
      */
     public String serviceType() {
         return this.serviceType;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {

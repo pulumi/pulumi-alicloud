@@ -92,6 +92,7 @@ from .network_interface_attachment import *
 from .peer_connection import *
 from .peer_connection_accepter import *
 from .prefix_list import *
+from .prefix_list_entry import *
 from .public_ip_address_pool import *
 from .public_ip_address_pool_cidr_block import *
 from .route_entry import *

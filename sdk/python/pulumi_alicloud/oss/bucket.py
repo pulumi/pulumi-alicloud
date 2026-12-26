@@ -44,20 +44,20 @@ class BucketArgs:
         The set of arguments for constructing a Bucket resource.
 
         :param pulumi.Input['BucketAccessMonitorArgs'] access_monitor: A access monitor status of a bucket. See `access_monitor` below.
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket. If omitted, Terraform will assign a random and unique name.
         :param pulumi.Input[Sequence[pulumi.Input['BucketCorsRuleArgs']]] cors_rules: A rule of  [Cross-Origin Resource Sharing](https://www.alibabacloud.com/help/doc-detail/31903.htm). The items of core rule are no more than 10 for every OSS bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
-        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap.
+        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input['BucketLifecycleRuleArgs']]] lifecycle_rules: A configuration of [object lifecycle management](https://www.alibabacloud.com/help/doc-detail/31904.htm). See `lifecycle_rule` below.
         :param pulumi.Input['BucketLoggingArgs'] logging: A Settings of [bucket logging](https://www.alibabacloud.com/help/doc-detail/31900.htm). See `logging` below.
         :param pulumi.Input[_builtins.bool] logging_isenable: The flag of using logging enable container. Defaults true.
-        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketPolicy` instead.
-        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
-        :param pulumi.Input['BucketRefererConfigArgs'] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketReferer` instead. See `referer_config` below.
+        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
+        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
+        :param pulumi.Input['BucketRefererConfigArgs'] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `referer_config` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the bucket belongs.
         :param pulumi.Input['BucketServerSideEncryptionRuleArgs'] server_side_encryption_rule: A configuration of server-side encryption. See `server_side_encryption_rule` below.
-        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the bucket. The items are no more than 10 for a bucket.
         :param pulumi.Input['BucketTransferAccelerationArgs'] transfer_acceleration: A transfer acceleration status of a bucket. See `transfer_acceleration` below.
         :param pulumi.Input['BucketVersioningArgs'] versioning: A state of versioning. See `versioning` below.
@@ -125,7 +125,7 @@ class BucketArgs:
     @_utilities.deprecated("""Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.""")
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead.
+        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -161,7 +161,7 @@ class BucketArgs:
     @pulumi.getter(name="forceDestroy")
     def force_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+        A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
         """
         return pulumi.get(self, "force_destroy")
 
@@ -173,7 +173,7 @@ class BucketArgs:
     @pulumi.getter(name="lifecycleRuleAllowSameActionOverlap")
     def lifecycle_rule_allow_same_action_overlap(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        A boolean that indicates lifecycle rules allow prefix overlap.
+        A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
         """
         return pulumi.get(self, "lifecycle_rule_allow_same_action_overlap")
 
@@ -222,7 +222,7 @@ class BucketArgs:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketPolicy` instead.
+        Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
         """
         return pulumi.get(self, "policy")
 
@@ -234,7 +234,7 @@ class BucketArgs:
     @pulumi.getter(name="redundancyType")
     def redundancy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+        The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
         """
         return pulumi.get(self, "redundancy_type")
 
@@ -246,7 +246,7 @@ class BucketArgs:
     @pulumi.getter(name="refererConfig")
     def referer_config(self) -> pulumi.Input[Optional['BucketRefererConfigArgs']]:
         """
-        The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketReferer` instead. See `referer_config` below.
+        The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `referer_config` below.
         """
         return pulumi.get(self, "referer_config")
 
@@ -282,7 +282,7 @@ class BucketArgs:
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         """
         return pulumi.get(self, "storage_class")
 
@@ -370,25 +370,25 @@ class _BucketState:
         Input properties used for looking up and filtering Bucket resources.
 
         :param pulumi.Input['BucketAccessMonitorArgs'] access_monitor: A access monitor status of a bucket. See `access_monitor` below.
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket. If omitted, Terraform will assign a random and unique name.
         :param pulumi.Input[Sequence[pulumi.Input['BucketCorsRuleArgs']]] cors_rules: A rule of  [Cross-Origin Resource Sharing](https://www.alibabacloud.com/help/doc-detail/31903.htm). The items of core rule are no more than 10 for every OSS bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.str] creation_date: The creation date of the bucket.
-        :param pulumi.Input[_builtins.str] extranet_endpoint: The extranet access endpoint of the bucket.
-        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
-        :param pulumi.Input[_builtins.str] intranet_endpoint: The intranet access endpoint of the bucket.
-        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap.
+        :param pulumi.Input[_builtins.str] creation_date: (String) The creation date of the bucket.
+        :param pulumi.Input[_builtins.str] extranet_endpoint: (String) The extranet access endpoint of the bucket.
+        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] intranet_endpoint: (String) The intranet access endpoint of the bucket.
+        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input['BucketLifecycleRuleArgs']]] lifecycle_rules: A configuration of [object lifecycle management](https://www.alibabacloud.com/help/doc-detail/31904.htm). See `lifecycle_rule` below.
-        :param pulumi.Input[_builtins.str] location: The location of the bucket.
+        :param pulumi.Input[_builtins.str] location: (String) The location of the bucket.
         :param pulumi.Input['BucketLoggingArgs'] logging: A Settings of [bucket logging](https://www.alibabacloud.com/help/doc-detail/31900.htm). See `logging` below.
         :param pulumi.Input[_builtins.bool] logging_isenable: The flag of using logging enable container. Defaults true.
-        :param pulumi.Input[_builtins.str] owner: The bucket owner.
-        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketPolicy` instead.
-        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
-        :param pulumi.Input['BucketRefererConfigArgs'] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketReferer` instead. See `referer_config` below.
+        :param pulumi.Input[_builtins.str] owner: (String) The bucket owner.
+        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
+        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
+        :param pulumi.Input['BucketRefererConfigArgs'] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `referer_config` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the bucket belongs.
         :param pulumi.Input['BucketServerSideEncryptionRuleArgs'] server_side_encryption_rule: A configuration of server-side encryption. See `server_side_encryption_rule` below.
-        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the bucket. The items are no more than 10 for a bucket.
         :param pulumi.Input['BucketTransferAccelerationArgs'] transfer_acceleration: A transfer acceleration status of a bucket. See `transfer_acceleration` below.
         :param pulumi.Input['BucketVersioningArgs'] versioning: A state of versioning. See `versioning` below.
@@ -466,7 +466,7 @@ class _BucketState:
     @_utilities.deprecated("""Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.""")
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead.
+        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -502,7 +502,7 @@ class _BucketState:
     @pulumi.getter(name="creationDate")
     def creation_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation date of the bucket.
+        (String) The creation date of the bucket.
         """
         return pulumi.get(self, "creation_date")
 
@@ -514,7 +514,7 @@ class _BucketState:
     @pulumi.getter(name="extranetEndpoint")
     def extranet_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The extranet access endpoint of the bucket.
+        (String) The extranet access endpoint of the bucket.
         """
         return pulumi.get(self, "extranet_endpoint")
 
@@ -526,7 +526,7 @@ class _BucketState:
     @pulumi.getter(name="forceDestroy")
     def force_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+        A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
         """
         return pulumi.get(self, "force_destroy")
 
@@ -538,7 +538,7 @@ class _BucketState:
     @pulumi.getter(name="intranetEndpoint")
     def intranet_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The intranet access endpoint of the bucket.
+        (String) The intranet access endpoint of the bucket.
         """
         return pulumi.get(self, "intranet_endpoint")
 
@@ -550,7 +550,7 @@ class _BucketState:
     @pulumi.getter(name="lifecycleRuleAllowSameActionOverlap")
     def lifecycle_rule_allow_same_action_overlap(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        A boolean that indicates lifecycle rules allow prefix overlap.
+        A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
         """
         return pulumi.get(self, "lifecycle_rule_allow_same_action_overlap")
 
@@ -574,7 +574,7 @@ class _BucketState:
     @pulumi.getter
     def location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The location of the bucket.
+        (String) The location of the bucket.
         """
         return pulumi.get(self, "location")
 
@@ -611,7 +611,7 @@ class _BucketState:
     @pulumi.getter
     def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The bucket owner.
+        (String) The bucket owner.
         """
         return pulumi.get(self, "owner")
 
@@ -623,7 +623,7 @@ class _BucketState:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketPolicy` instead.
+        Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
         """
         return pulumi.get(self, "policy")
 
@@ -635,7 +635,7 @@ class _BucketState:
     @pulumi.getter(name="redundancyType")
     def redundancy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+        The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
         """
         return pulumi.get(self, "redundancy_type")
 
@@ -647,7 +647,7 @@ class _BucketState:
     @pulumi.getter(name="refererConfig")
     def referer_config(self) -> pulumi.Input[Optional['BucketRefererConfigArgs']]:
         """
-        The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketReferer` instead. See `referer_config` below.
+        The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `referer_config` below.
         """
         return pulumi.get(self, "referer_config")
 
@@ -683,7 +683,7 @@ class _BucketState:
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         """
         return pulumi.get(self, "storage_class")
 
@@ -1014,26 +1014,30 @@ class Bucket(pulumi.CustomResource):
             acl="private")
         ```
 
-        Set bucket policy
+        Set a bucket policy that grants the current Alibaba Cloud account read access to objects under `reports/`.
 
         ```python
         import pulumi
+        import json
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
         default = random.Integer("default",
             max=99999,
             min=10000)
+        current = alicloud.get_account()
+        bucket_name = f"example-policy-{default['result']}"
         bucket_policy = alicloud.oss.Bucket("bucket-policy",
-            bucket=f"example-policy-{default['result']}",
-            policy=\"\"\"  {\\"Statement\\":
-              [{\\"Action\\":
-                  [\\"oss:PutObject\\", \\"oss:GetObject\\", \\"oss:DeleteBucket\\"],
-                \\"Effect\\":\\"Allow\\",
-                \\"Resource\\":
-                    [\\"acs:oss:*:*:*\\"]}],
-           \\"Version\\":\\"1\\"}
-        \"\"\")
+            bucket=bucket_name,
+            policy=json.dumps({
+                "Version": "1",
+                "Statement": [{
+                    "Effect": "Allow",
+                    "Principal": [current.id],
+                    "Action": ["oss:GetObject"],
+                    "Resource": [f"acs:oss:*:{current.id}:{bucket_name}/reports/*"],
+                }],
+            }))
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=bucket_policy.bucket,
             acl="private")
@@ -1229,20 +1233,20 @@ class Bucket(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['BucketAccessMonitorArgs', 'BucketAccessMonitorArgsDict', 'outputs.BucketAccessMonitor']] access_monitor: A access monitor status of a bucket. See `access_monitor` below.
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket. If omitted, Terraform will assign a random and unique name.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketCorsRuleArgs', 'BucketCorsRuleArgsDict', 'outputs.BucketCorsRule']]]] cors_rules: A rule of  [Cross-Origin Resource Sharing](https://www.alibabacloud.com/help/doc-detail/31903.htm). The items of core rule are no more than 10 for every OSS bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
-        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap.
+        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketLifecycleRuleArgs', 'BucketLifecycleRuleArgsDict', 'outputs.BucketLifecycleRule']]]] lifecycle_rules: A configuration of [object lifecycle management](https://www.alibabacloud.com/help/doc-detail/31904.htm). See `lifecycle_rule` below.
         :param pulumi.Input[Union['BucketLoggingArgs', 'BucketLoggingArgsDict', 'outputs.BucketLogging']] logging: A Settings of [bucket logging](https://www.alibabacloud.com/help/doc-detail/31900.htm). See `logging` below.
         :param pulumi.Input[_builtins.bool] logging_isenable: The flag of using logging enable container. Defaults true.
-        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketPolicy` instead.
-        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
-        :param pulumi.Input[Union['BucketRefererConfigArgs', 'BucketRefererConfigArgsDict', 'outputs.BucketRefererConfig']] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketReferer` instead. See `referer_config` below.
+        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
+        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
+        :param pulumi.Input[Union['BucketRefererConfigArgs', 'BucketRefererConfigArgsDict', 'outputs.BucketRefererConfig']] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `referer_config` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the bucket belongs.
         :param pulumi.Input[Union['BucketServerSideEncryptionRuleArgs', 'BucketServerSideEncryptionRuleArgsDict', 'outputs.BucketServerSideEncryptionRule']] server_side_encryption_rule: A configuration of server-side encryption. See `server_side_encryption_rule` below.
-        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the bucket. The items are no more than 10 for a bucket.
         :param pulumi.Input[Union['BucketTransferAccelerationArgs', 'BucketTransferAccelerationArgsDict', 'outputs.BucketTransferAcceleration']] transfer_acceleration: A transfer acceleration status of a bucket. See `transfer_acceleration` below.
         :param pulumi.Input[Union['BucketVersioningArgs', 'BucketVersioningArgsDict', 'outputs.BucketVersioning']] versioning: A state of versioning. See `versioning` below.
@@ -1502,26 +1506,30 @@ class Bucket(pulumi.CustomResource):
             acl="private")
         ```
 
-        Set bucket policy
+        Set a bucket policy that grants the current Alibaba Cloud account read access to objects under `reports/`.
 
         ```python
         import pulumi
+        import json
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
         default = random.Integer("default",
             max=99999,
             min=10000)
+        current = alicloud.get_account()
+        bucket_name = f"example-policy-{default['result']}"
         bucket_policy = alicloud.oss.Bucket("bucket-policy",
-            bucket=f"example-policy-{default['result']}",
-            policy=\"\"\"  {\\"Statement\\":
-              [{\\"Action\\":
-                  [\\"oss:PutObject\\", \\"oss:GetObject\\", \\"oss:DeleteBucket\\"],
-                \\"Effect\\":\\"Allow\\",
-                \\"Resource\\":
-                    [\\"acs:oss:*:*:*\\"]}],
-           \\"Version\\":\\"1\\"}
-        \"\"\")
+            bucket=bucket_name,
+            policy=json.dumps({
+                "Version": "1",
+                "Statement": [{
+                    "Effect": "Allow",
+                    "Principal": [current.id],
+                    "Action": ["oss:GetObject"],
+                    "Resource": [f"acs:oss:*:{current.id}:{bucket_name}/reports/*"],
+                }],
+            }))
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=bucket_policy.bucket,
             acl="private")
@@ -1823,25 +1831,25 @@ class Bucket(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['BucketAccessMonitorArgs', 'BucketAccessMonitorArgsDict', 'outputs.BucketAccessMonitor']] access_monitor: A access monitor status of a bucket. See `access_monitor` below.
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket. If omitted, Terraform will assign a random and unique name.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketCorsRuleArgs', 'BucketCorsRuleArgsDict', 'outputs.BucketCorsRule']]]] cors_rules: A rule of  [Cross-Origin Resource Sharing](https://www.alibabacloud.com/help/doc-detail/31903.htm). The items of core rule are no more than 10 for every OSS bucket. See `cors_rule` below.
-        :param pulumi.Input[_builtins.str] creation_date: The creation date of the bucket.
-        :param pulumi.Input[_builtins.str] extranet_endpoint: The extranet access endpoint of the bucket.
-        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
-        :param pulumi.Input[_builtins.str] intranet_endpoint: The intranet access endpoint of the bucket.
-        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap.
+        :param pulumi.Input[_builtins.str] creation_date: (String) The creation date of the bucket.
+        :param pulumi.Input[_builtins.str] extranet_endpoint: (String) The extranet access endpoint of the bucket.
+        :param pulumi.Input[_builtins.bool] force_destroy: A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] intranet_endpoint: (String) The intranet access endpoint of the bucket.
+        :param pulumi.Input[_builtins.bool] lifecycle_rule_allow_same_action_overlap: A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketLifecycleRuleArgs', 'BucketLifecycleRuleArgsDict', 'outputs.BucketLifecycleRule']]]] lifecycle_rules: A configuration of [object lifecycle management](https://www.alibabacloud.com/help/doc-detail/31904.htm). See `lifecycle_rule` below.
-        :param pulumi.Input[_builtins.str] location: The location of the bucket.
+        :param pulumi.Input[_builtins.str] location: (String) The location of the bucket.
         :param pulumi.Input[Union['BucketLoggingArgs', 'BucketLoggingArgsDict', 'outputs.BucketLogging']] logging: A Settings of [bucket logging](https://www.alibabacloud.com/help/doc-detail/31900.htm). See `logging` below.
         :param pulumi.Input[_builtins.bool] logging_isenable: The flag of using logging enable container. Defaults true.
-        :param pulumi.Input[_builtins.str] owner: The bucket owner.
-        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketPolicy` instead.
-        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
-        :param pulumi.Input[Union['BucketRefererConfigArgs', 'BucketRefererConfigArgsDict', 'outputs.BucketRefererConfig']] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketReferer` instead. See `referer_config` below.
+        :param pulumi.Input[_builtins.str] owner: (String) The bucket owner.
+        :param pulumi.Input[_builtins.str] policy: Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
+        :param pulumi.Input[_builtins.str] redundancy_type: The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
+        :param pulumi.Input[Union['BucketRefererConfigArgs', 'BucketRefererConfigArgsDict', 'outputs.BucketRefererConfig']] referer_config: The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `referer_config` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the bucket belongs.
         :param pulumi.Input[Union['BucketServerSideEncryptionRuleArgs', 'BucketServerSideEncryptionRuleArgsDict', 'outputs.BucketServerSideEncryptionRule']] server_side_encryption_rule: A configuration of server-side encryption. See `server_side_encryption_rule` below.
-        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param pulumi.Input[_builtins.str] storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the bucket. The items are no more than 10 for a bucket.
         :param pulumi.Input[Union['BucketTransferAccelerationArgs', 'BucketTransferAccelerationArgsDict', 'outputs.BucketTransferAcceleration']] transfer_acceleration: A transfer acceleration status of a bucket. See `transfer_acceleration` below.
         :param pulumi.Input[Union['BucketVersioningArgs', 'BucketVersioningArgsDict', 'outputs.BucketVersioning']] versioning: A state of versioning. See `versioning` below.
@@ -1944,7 +1952,7 @@ class Bucket(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.""")
     def acl(self) -> pulumi.Output[_builtins.str]:
         """
-        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead.
+        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -1968,7 +1976,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="creationDate")
     def creation_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation date of the bucket.
+        (String) The creation date of the bucket.
         """
         return pulumi.get(self, "creation_date")
 
@@ -1976,7 +1984,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="extranetEndpoint")
     def extranet_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        The extranet access endpoint of the bucket.
+        (String) The extranet access endpoint of the bucket.
         """
         return pulumi.get(self, "extranet_endpoint")
 
@@ -1984,7 +1992,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="forceDestroy")
     def force_destroy(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to "false".
+        A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
         """
         return pulumi.get(self, "force_destroy")
 
@@ -1992,7 +2000,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="intranetEndpoint")
     def intranet_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        The intranet access endpoint of the bucket.
+        (String) The intranet access endpoint of the bucket.
         """
         return pulumi.get(self, "intranet_endpoint")
 
@@ -2000,7 +2008,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="lifecycleRuleAllowSameActionOverlap")
     def lifecycle_rule_allow_same_action_overlap(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        A boolean that indicates lifecycle rules allow prefix overlap.
+        A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
         """
         return pulumi.get(self, "lifecycle_rule_allow_same_action_overlap")
 
@@ -2016,7 +2024,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter
     def location(self) -> pulumi.Output[_builtins.str]:
         """
-        The location of the bucket.
+        (String) The location of the bucket.
         """
         return pulumi.get(self, "location")
 
@@ -2041,7 +2049,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter
     def owner(self) -> pulumi.Output[_builtins.str]:
         """
-        The bucket owner.
+        (String) The bucket owner.
         """
         return pulumi.get(self, "owner")
 
@@ -2049,7 +2057,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter
     def policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketPolicy` instead.
+        Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
         """
         return pulumi.get(self, "policy")
 
@@ -2057,7 +2065,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="redundancyType")
     def redundancy_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to "LRS".
+        The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be "LRS", and "ZRS". Defaults to `LRS`.
         """
         return pulumi.get(self, "redundancy_type")
 
@@ -2065,7 +2073,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="refererConfig")
     def referer_config(self) -> pulumi.Output[Optional['outputs.BucketRefererConfig']]:
         """
-        The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `oss.BucketReferer` instead. See `referer_config` below.
+        The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `referer_config` below.
         """
         return pulumi.get(self, "referer_config")
 
@@ -2089,7 +2097,7 @@ class Bucket(pulumi.CustomResource):
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         """
         return pulumi.get(self, "storage_class")
 

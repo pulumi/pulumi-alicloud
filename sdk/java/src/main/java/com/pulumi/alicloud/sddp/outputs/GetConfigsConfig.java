@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetConfigsConfig {
     /**
-     * @return Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
+     * @return (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
      * 
      */
     private String code;
     /**
-     * @return Configure the Number.
+     * @return (String) Configure the Number.
      * 
      */
     private String configId;
     /**
-     * @return Default Value.
+     * @return (String) Default Value.
      * 
      */
     private String defaultValue;
     /**
-     * @return Abnormal Alarm General Description of the Configuration Item.
+     * @return (String) Abnormal Alarm General Description of the Configuration Item.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Config.
+     * @return (String) The ID of the Config.
      * 
      */
     private String id;
     /**
-     * @return The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+     * @return (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
      * 
      */
     private String value;
 
     private GetConfigsConfig() {}
     /**
-     * @return Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
+     * @return (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
      * 
      */
     public String code() {
         return this.code;
     }
     /**
-     * @return Configure the Number.
+     * @return (String) Configure the Number.
      * 
      */
     public String configId() {
         return this.configId;
     }
     /**
-     * @return Default Value.
+     * @return (String) Default Value.
      * 
      */
     public String defaultValue() {
         return this.defaultValue;
     }
     /**
-     * @return Abnormal Alarm General Description of the Configuration Item.
+     * @return (String) Abnormal Alarm General Description of the Configuration Item.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Config.
+     * @return (String) The ID of the Config.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+     * @return (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
      * 
      */
     public String value() {

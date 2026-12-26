@@ -46,14 +46,14 @@ public final class ResourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The collection of properties for the resource.
+     * (String) The collection of properties for the resource.
      * 
      */
     @Import(name="resourceAttributes")
     private @Nullable Output<String> resourceAttributes;
 
     /**
-     * @return The collection of properties for the resource.
+     * @return (String) The collection of properties for the resource.
      * 
      */
     public Optional<Output<String>> resourceAttributes() {
@@ -161,7 +161,7 @@ public final class ResourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceAttributes The collection of properties for the resource.
+         * @param resourceAttributes (String) The collection of properties for the resource.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class ResourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceAttributes The collection of properties for the resource.
+         * @param resourceAttributes (String) The collection of properties for the resource.
          * 
          * @return builder
          * 

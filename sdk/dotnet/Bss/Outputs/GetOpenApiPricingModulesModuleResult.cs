@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Bss.Outputs
     public sealed class GetOpenApiPricingModulesModuleResult
     {
         /// <summary>
-        /// Property Code.
+        /// (String) Property Code.
         /// </summary>
         public readonly string Code;
         /// <summary>
-        /// A list of Price Module IDs.
+        /// (String) The ID of the pricing module. The value is formulated as `&lt;product_code&gt;:&lt;product_type&gt;:&lt;subscription_type&gt;:&lt;code&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Attribute name.
+        /// (String) Attribute name.
         /// </summary>
         public readonly string PricingModuleName;
         /// <summary>
@@ -34,13 +34,13 @@ namespace Pulumi.AliCloud.Bss.Outputs
         /// </summary>
         public readonly string ProductType;
         /// <summary>
-        /// Subscription type. Value:
-        /// * Subscription: Prepaid.
-        /// * PayAsYouGo: postpaid.
+        /// Subscription type. Supported values:
+        /// - `Subscription`: Prepaid.
+        /// - `PayAsYouGo`: Postpaid.
         /// </summary>
         public readonly string SubscriptionType;
         /// <summary>
-        /// Attribute unit.
+        /// (String) Attribute unit.
         /// </summary>
         public readonly string Unit;
         /// <summary>

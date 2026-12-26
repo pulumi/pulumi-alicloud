@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.82.0.
 //
+// > **NOTE:** The default resource group cannot be deleted. Before deleting another resource group, move or delete its cloud resources; this resource does not clean them up automatically. Deletion is asynchronous, so a successful Terraform destroy does not mean the service has permanently removed the group. See [Delete a resource group](https://www.alibabacloud.com/help/en/resource-management/resource-group/user-guide/delete-a-resource-group).
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -65,19 +67,19 @@ import (
 type ResourceGroup struct {
 	pulumi.CustomResourceState
 
-	// The ID of the Alibaba Cloud account to which the resource group belongs.
+	// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
 	// The display name of the resource group. The name must be 1 to 50 characters in length.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
-	// Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+	// Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The status of the resource group in all regions.
+	// The status of the resource group in all regions. See `regionStatuses` below.
 	RegionStatuses ResourceGroupRegionStatusArrayOutput `pulumi:"regionStatuses"`
-	// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+	// The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
-	// The status of the resource group.
+	// (String) The status of the resource group.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -116,38 +118,38 @@ func GetResourceGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ResourceGroup resources.
 type resourceGroupState struct {
-	// The ID of the Alibaba Cloud account to which the resource group belongs.
+	// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
 	AccountId *string `pulumi:"accountId"`
 	// The display name of the resource group. The name must be 1 to 50 characters in length.
 	DisplayName *string `pulumi:"displayName"`
-	// Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+	// Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
 	Name *string `pulumi:"name"`
-	// The status of the resource group in all regions.
+	// The status of the resource group in all regions. See `regionStatuses` below.
 	RegionStatuses []ResourceGroupRegionStatus `pulumi:"regionStatuses"`
-	// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+	// The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
-	// The status of the resource group.
+	// (String) The status of the resource group.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type ResourceGroupState struct {
-	// The ID of the Alibaba Cloud account to which the resource group belongs.
+	// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
 	AccountId pulumi.StringPtrInput
 	// The display name of the resource group. The name must be 1 to 50 characters in length.
 	DisplayName pulumi.StringPtrInput
-	// Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+	// Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
 	Name pulumi.StringPtrInput
-	// The status of the resource group in all regions.
+	// The status of the resource group in all regions. See `regionStatuses` below.
 	RegionStatuses ResourceGroupRegionStatusArrayInput
-	// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+	// The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
 	ResourceGroupName pulumi.StringPtrInput
-	// The status of the resource group.
+	// (String) The status of the resource group.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -166,11 +168,11 @@ func ResourceGroupExists(ctx *pulumi.Context,
 type resourceGroupArgs struct {
 	// The display name of the resource group. The name must be 1 to 50 characters in length.
 	DisplayName string `pulumi:"displayName"`
-	// Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+	// Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
 	Name *string `pulumi:"name"`
-	// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+	// The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -180,11 +182,11 @@ type resourceGroupArgs struct {
 type ResourceGroupArgs struct {
 	// The display name of the resource group. The name must be 1 to 50 characters in length.
 	DisplayName pulumi.StringInput
-	// Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+	// Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
 	Name pulumi.StringPtrInput
-	// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+	// The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
 	ResourceGroupName pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -277,7 +279,7 @@ func (o ResourceGroupOutput) ToResourceGroupOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The ID of the Alibaba Cloud account to which the resource group belongs.
+// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
 func (o ResourceGroupOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
@@ -287,24 +289,24 @@ func (o ResourceGroupOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
+// Field `name` has been deprecated from provider version 1.114.0. Use `resourceGroupName` instead. This argument conflicts with `resourceGroupName`; one of them is required when creating a resource group.
 //
 // Deprecated: Field `name` has been deprecated from provider version 1.114.0. New field `resourceGroupName` instead.
 func (o ResourceGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The status of the resource group in all regions.
+// The status of the resource group in all regions. See `regionStatuses` below.
 func (o ResourceGroupOutput) RegionStatuses() ResourceGroupRegionStatusArrayOutput {
 	return o.ApplyT(func(v *ResourceGroup) ResourceGroupRegionStatusArrayOutput { return v.RegionStatuses }).(ResourceGroupRegionStatusArrayOutput)
 }
 
-// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+// The unique identifier of the resource group. Specify exactly one of `resourceGroupName` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
 func (o ResourceGroupOutput) ResourceGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.ResourceGroupName }).(pulumi.StringOutput)
 }
 
-// The status of the resource group.
+// (String) The status of the resource group.
 func (o ResourceGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

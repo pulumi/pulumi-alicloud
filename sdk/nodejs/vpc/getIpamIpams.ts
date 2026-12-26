@@ -90,33 +90,33 @@ export interface GetIpamIpamsResult {
      */
     readonly id: string;
     /**
-     * A list of Ipam IDs.
+     * (List) A list of Ipam IDs.
      */
     readonly ids: string[];
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     readonly ipamId?: string;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     readonly ipamName?: string;
     /**
-     * A list of Ipam Entries. Each element contains the following attributes:
+     * A list of Ipam Entries.
      */
     readonly ipams: outputs.vpc.GetIpamIpamsIpam[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Ipams.
+     * (List) A list of name of Ipams.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The tag of the resource.
+     * (Map) The tag of the resource.
      */
     readonly tags?: {[key: string]: string};
 }

@@ -136,14 +136,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:gpdb/jdbcDataSource:JdbcDataSource")
 public class JdbcDataSource extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -164,14 +164,14 @@ public class JdbcDataSource extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataSourceDescription);
     }
     /**
-     * The data source ID.
+     * (String) The data source ID.
      * 
      */
     @Export(name="dataSourceId", refs={String.class}, tree="[0]")
     private Output<String> dataSourceId;
 
     /**
-     * @return The data source ID.
+     * @return (String) The data source ID.
      * 
      */
     public Output<String> dataSourceId() {
@@ -192,14 +192,14 @@ public class JdbcDataSource extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataSourceName);
     }
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      * 
      */
     @Export(name="dataSourceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dataSourceType;
 
     /**
-     * @return Data Source Type
+     * @return The data source type. Supported values:
      * 
      */
     public Output<Optional<String>> dataSourceType() {
@@ -262,14 +262,14 @@ public class JdbcDataSource extends com.pulumi.resources.CustomResource {
         return this.jdbcUserName;
     }
     /**
-     * Data Source Status
+     * (String) Data Source Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Data Source Status
+     * @return (String) Data Source Status
      * 
      */
     public Output<String> status() {

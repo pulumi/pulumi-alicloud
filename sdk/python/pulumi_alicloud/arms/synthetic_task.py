@@ -37,16 +37,26 @@ class SyntheticTaskArgs:
         The set of arguments for constructing a SyntheticTask resource.
 
         :param pulumi.Input[_builtins.str] frequency: Frequency.
-        :param pulumi.Input[_builtins.int] monitor_category: Classification of selected monitors.
+        :param pulumi.Input[_builtins.int] monitor_category: The classification of selected monitors. Supported values:
         :param pulumi.Input['SyntheticTaskMonitorConfArgs'] monitor_conf: Monitoring configuration. See `monitor_conf` below.
         :param pulumi.Input[Sequence[pulumi.Input['SyntheticTaskMonitorArgs']]] monitors: List of selected monitors. See `monitors` below.
         :param pulumi.Input[_builtins.str] synthetic_task_name: The name of synthetic task.
-        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task.
+        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task. Supported values:
         :param pulumi.Input[Sequence[pulumi.Input['SyntheticTaskAvailableAssertionArgs']]] available_assertions: Assertion List. See `available_assertions` below.
         :param pulumi.Input['SyntheticTaskCommonSettingArgs'] common_setting: Common settings. See `common_setting` below.
         :param pulumi.Input['SyntheticTaskCustomPeriodArgs'] custom_period: Custom Cycle. See `custom_period` below.
         :param pulumi.Input[_builtins.str] resource_group_id: Describes which resource group the resource belongs.
-        :param pulumi.Input[_builtins.str] status: task status.
+        :param pulumi.Input[_builtins.str] status: The task status. Supported values:
+               - `CREATING`: The task is being created.
+               - `RUNNING`: The task is running.
+               - `PARTIAL_RUNNING`: The task is partially running.
+               - `STOP`: The task is stopped.
+               - `LIMIT_STOP`: The task is stopped due to a quota limit.
+               - `EXCEPTION`: The task is abnormal.
+               - `DELETE`: The task is deleted.
+               - `DELETE_EXCEPTION`: Deletion failed.
+               
+               > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
         """
         pulumi.set(__self__, "frequency", frequency)
@@ -84,7 +94,7 @@ class SyntheticTaskArgs:
     @pulumi.getter(name="monitorCategory")
     def monitor_category(self) -> pulumi.Input[_builtins.int]:
         """
-        Classification of selected monitors.
+        The classification of selected monitors. Supported values:
         """
         return pulumi.get(self, "monitor_category")
 
@@ -132,7 +142,7 @@ class SyntheticTaskArgs:
     @pulumi.getter(name="taskType")
     def task_type(self) -> pulumi.Input[_builtins.int]:
         """
-        The type of synthetic task.
+        The type of synthetic task. Supported values:
         """
         return pulumi.get(self, "task_type")
 
@@ -192,7 +202,17 @@ class SyntheticTaskArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        task status.
+        The task status. Supported values:
+        - `CREATING`: The task is being created.
+        - `RUNNING`: The task is running.
+        - `PARTIAL_RUNNING`: The task is partially running.
+        - `STOP`: The task is stopped.
+        - `LIMIT_STOP`: The task is stopped due to a quota limit.
+        - `EXCEPTION`: The task is abnormal.
+        - `DELETE`: The task is deleted.
+        - `DELETE_EXCEPTION`: Deletion failed.
+
+        > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         """
         return pulumi.get(self, "status")
 
@@ -235,14 +255,24 @@ class _SyntheticTaskState:
         :param pulumi.Input['SyntheticTaskCommonSettingArgs'] common_setting: Common settings. See `common_setting` below.
         :param pulumi.Input['SyntheticTaskCustomPeriodArgs'] custom_period: Custom Cycle. See `custom_period` below.
         :param pulumi.Input[_builtins.str] frequency: Frequency.
-        :param pulumi.Input[_builtins.int] monitor_category: Classification of selected monitors.
+        :param pulumi.Input[_builtins.int] monitor_category: The classification of selected monitors. Supported values:
         :param pulumi.Input['SyntheticTaskMonitorConfArgs'] monitor_conf: Monitoring configuration. See `monitor_conf` below.
         :param pulumi.Input[Sequence[pulumi.Input['SyntheticTaskMonitorArgs']]] monitors: List of selected monitors. See `monitors` below.
         :param pulumi.Input[_builtins.str] resource_group_id: Describes which resource group the resource belongs.
-        :param pulumi.Input[_builtins.str] status: task status.
+        :param pulumi.Input[_builtins.str] status: The task status. Supported values:
+               - `CREATING`: The task is being created.
+               - `RUNNING`: The task is running.
+               - `PARTIAL_RUNNING`: The task is partially running.
+               - `STOP`: The task is stopped.
+               - `LIMIT_STOP`: The task is stopped due to a quota limit.
+               - `EXCEPTION`: The task is abnormal.
+               - `DELETE`: The task is deleted.
+               - `DELETE_EXCEPTION`: Deletion failed.
+               
+               > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         :param pulumi.Input[_builtins.str] synthetic_task_name: The name of synthetic task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task.
+        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task. Supported values:
         """
         if available_assertions is not None:
             pulumi.set(__self__, "available_assertions", available_assertions)
@@ -321,7 +351,7 @@ class _SyntheticTaskState:
     @pulumi.getter(name="monitorCategory")
     def monitor_category(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Classification of selected monitors.
+        The classification of selected monitors. Supported values:
         """
         return pulumi.get(self, "monitor_category")
 
@@ -369,7 +399,17 @@ class _SyntheticTaskState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        task status.
+        The task status. Supported values:
+        - `CREATING`: The task is being created.
+        - `RUNNING`: The task is running.
+        - `PARTIAL_RUNNING`: The task is partially running.
+        - `STOP`: The task is stopped.
+        - `LIMIT_STOP`: The task is stopped due to a quota limit.
+        - `EXCEPTION`: The task is abnormal.
+        - `DELETE`: The task is deleted.
+        - `DELETE_EXCEPTION`: Deletion failed.
+
+        > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         """
         return pulumi.get(self, "status")
 
@@ -405,7 +445,7 @@ class _SyntheticTaskState:
     @pulumi.getter(name="taskType")
     def task_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The type of synthetic task.
+        The type of synthetic task. Supported values:
         """
         return pulumi.get(self, "task_type")
 
@@ -641,14 +681,24 @@ class SyntheticTask(pulumi.CustomResource):
         :param pulumi.Input[Union['SyntheticTaskCommonSettingArgs', 'SyntheticTaskCommonSettingArgsDict', 'outputs.SyntheticTaskCommonSetting']] common_setting: Common settings. See `common_setting` below.
         :param pulumi.Input[Union['SyntheticTaskCustomPeriodArgs', 'SyntheticTaskCustomPeriodArgsDict', 'outputs.SyntheticTaskCustomPeriod']] custom_period: Custom Cycle. See `custom_period` below.
         :param pulumi.Input[_builtins.str] frequency: Frequency.
-        :param pulumi.Input[_builtins.int] monitor_category: Classification of selected monitors.
+        :param pulumi.Input[_builtins.int] monitor_category: The classification of selected monitors. Supported values:
         :param pulumi.Input[Union['SyntheticTaskMonitorConfArgs', 'SyntheticTaskMonitorConfArgsDict', 'outputs.SyntheticTaskMonitorConf']] monitor_conf: Monitoring configuration. See `monitor_conf` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SyntheticTaskMonitorArgs', 'SyntheticTaskMonitorArgsDict', 'outputs.SyntheticTaskMonitor']]]] monitors: List of selected monitors. See `monitors` below.
         :param pulumi.Input[_builtins.str] resource_group_id: Describes which resource group the resource belongs.
-        :param pulumi.Input[_builtins.str] status: task status.
+        :param pulumi.Input[_builtins.str] status: The task status. Supported values:
+               - `CREATING`: The task is being created.
+               - `RUNNING`: The task is running.
+               - `PARTIAL_RUNNING`: The task is partially running.
+               - `STOP`: The task is stopped.
+               - `LIMIT_STOP`: The task is stopped due to a quota limit.
+               - `EXCEPTION`: The task is abnormal.
+               - `DELETE`: The task is deleted.
+               - `DELETE_EXCEPTION`: Deletion failed.
+               
+               > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         :param pulumi.Input[_builtins.str] synthetic_task_name: The name of synthetic task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task.
+        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task. Supported values:
         """
         ...
     @overload
@@ -951,14 +1001,24 @@ class SyntheticTask(pulumi.CustomResource):
         :param pulumi.Input[Union['SyntheticTaskCommonSettingArgs', 'SyntheticTaskCommonSettingArgsDict', 'outputs.SyntheticTaskCommonSetting']] common_setting: Common settings. See `common_setting` below.
         :param pulumi.Input[Union['SyntheticTaskCustomPeriodArgs', 'SyntheticTaskCustomPeriodArgsDict', 'outputs.SyntheticTaskCustomPeriod']] custom_period: Custom Cycle. See `custom_period` below.
         :param pulumi.Input[_builtins.str] frequency: Frequency.
-        :param pulumi.Input[_builtins.int] monitor_category: Classification of selected monitors.
+        :param pulumi.Input[_builtins.int] monitor_category: The classification of selected monitors. Supported values:
         :param pulumi.Input[Union['SyntheticTaskMonitorConfArgs', 'SyntheticTaskMonitorConfArgsDict', 'outputs.SyntheticTaskMonitorConf']] monitor_conf: Monitoring configuration. See `monitor_conf` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SyntheticTaskMonitorArgs', 'SyntheticTaskMonitorArgsDict', 'outputs.SyntheticTaskMonitor']]]] monitors: List of selected monitors. See `monitors` below.
         :param pulumi.Input[_builtins.str] resource_group_id: Describes which resource group the resource belongs.
-        :param pulumi.Input[_builtins.str] status: task status.
+        :param pulumi.Input[_builtins.str] status: The task status. Supported values:
+               - `CREATING`: The task is being created.
+               - `RUNNING`: The task is running.
+               - `PARTIAL_RUNNING`: The task is partially running.
+               - `STOP`: The task is stopped.
+               - `LIMIT_STOP`: The task is stopped due to a quota limit.
+               - `EXCEPTION`: The task is abnormal.
+               - `DELETE`: The task is deleted.
+               - `DELETE_EXCEPTION`: Deletion failed.
+               
+               > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         :param pulumi.Input[_builtins.str] synthetic_task_name: The name of synthetic task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task.
+        :param pulumi.Input[_builtins.int] task_type: The type of synthetic task. Supported values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1044,7 +1104,7 @@ class SyntheticTask(pulumi.CustomResource):
     @pulumi.getter(name="monitorCategory")
     def monitor_category(self) -> pulumi.Output[_builtins.int]:
         """
-        Classification of selected monitors.
+        The classification of selected monitors. Supported values:
         """
         return pulumi.get(self, "monitor_category")
 
@@ -1076,7 +1136,17 @@ class SyntheticTask(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        task status.
+        The task status. Supported values:
+        - `CREATING`: The task is being created.
+        - `RUNNING`: The task is running.
+        - `PARTIAL_RUNNING`: The task is partially running.
+        - `STOP`: The task is stopped.
+        - `LIMIT_STOP`: The task is stopped due to a quota limit.
+        - `EXCEPTION`: The task is abnormal.
+        - `DELETE`: The task is deleted.
+        - `DELETE_EXCEPTION`: Deletion failed.
+
+        > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         """
         return pulumi.get(self, "status")
 
@@ -1100,7 +1170,7 @@ class SyntheticTask(pulumi.CustomResource):
     @pulumi.getter(name="taskType")
     def task_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The type of synthetic task.
+        The type of synthetic task. Supported values:
         """
         return pulumi.get(self, "task_type")
 

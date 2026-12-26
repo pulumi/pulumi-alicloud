@@ -21,7 +21,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      * 
      */
     @Import(name="clusterId")
@@ -29,7 +29,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The cluster ID.
-     * You can call the ListClusters operation to query the cluster ID.
+     * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
      * 
      */
     public Optional<Output<String>> clusterId() {
@@ -52,14 +52,14 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -266,7 +266,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param clusterId The cluster ID.
-         * You can call the ListClusters operation to query the cluster ID.
+         * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param clusterId The cluster ID.
-         * You can call the ListClusters operation to query the cluster ID.
+         * You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 

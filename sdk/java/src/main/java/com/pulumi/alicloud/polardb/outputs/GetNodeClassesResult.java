@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 public final class GetNodeClassesResult {
     private @Nullable String category;
     /**
-     * @return A list of PolarDB node classes. Each element contains the following attributes:
+     * @return A list of PolarDB node classes.
      * 
      */
     private List<GetNodeClassesClass> classes;
     /**
-     * @return PolarDB node available class.
+     * @return (String) PolarDB node available class.
      * 
      */
     private @Nullable String dbNodeClass;
@@ -36,7 +36,7 @@ public final class GetNodeClassesResult {
     private String payType;
     private @Nullable String regionId;
     /**
-     * @return The Zone to launch the PolarDB cluster.
+     * @return (String) The Zone to launch the PolarDB cluster.
      * 
      */
     private @Nullable String zoneId;
@@ -46,14 +46,14 @@ public final class GetNodeClassesResult {
         return Optional.ofNullable(this.category);
     }
     /**
-     * @return A list of PolarDB node classes. Each element contains the following attributes:
+     * @return A list of PolarDB node classes.
      * 
      */
     public List<GetNodeClassesClass> classes() {
         return this.classes;
     }
     /**
-     * @return PolarDB node available class.
+     * @return (String) PolarDB node available class.
      * 
      */
     public Optional<String> dbNodeClass() {
@@ -82,7 +82,7 @@ public final class GetNodeClassesResult {
         return Optional.ofNullable(this.regionId);
     }
     /**
-     * @return The Zone to launch the PolarDB cluster.
+     * @return (String) The Zone to launch the PolarDB cluster.
      * 
      */
     public Optional<String> zoneId() {

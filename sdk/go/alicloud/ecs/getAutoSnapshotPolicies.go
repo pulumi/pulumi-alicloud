@@ -76,14 +76,14 @@ type GetAutoSnapshotPoliciesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Auto Snapshot Policy names.
+	// (List) A list of Auto Snapshot Policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Ecs Auto Snapshot Policies. Each element contains the following attributes:
+	// A list of Ecs Auto Snapshot Policies.
 	Policies []GetAutoSnapshotPoliciesPolicy `pulumi:"policies"`
-	// The status of Auto Snapshot Policy.
+	// (String) The status of Auto Snapshot Policy.
 	Status *string `pulumi:"status"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -138,7 +138,7 @@ func (o GetAutoSnapshotPoliciesResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Auto Snapshot Policy names.
+// (List) A list of Auto Snapshot Policy names.
 func (o GetAutoSnapshotPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -147,17 +147,17 @@ func (o GetAutoSnapshotPoliciesResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ecs Auto Snapshot Policies. Each element contains the following attributes:
+// A list of Ecs Auto Snapshot Policies.
 func (o GetAutoSnapshotPoliciesResultOutput) Policies() GetAutoSnapshotPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) []GetAutoSnapshotPoliciesPolicy { return v.Policies }).(GetAutoSnapshotPoliciesPolicyArrayOutput)
 }
 
-// The status of Auto Snapshot Policy.
+// (String) The status of Auto Snapshot Policy.
 func (o GetAutoSnapshotPoliciesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetAutoSnapshotPoliciesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAutoSnapshotPoliciesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

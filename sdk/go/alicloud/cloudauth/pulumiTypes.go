@@ -14,11 +14,11 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetFaceConfigsConfig struct {
-	// Scene name.
+	// (String) Scene name.
 	BizName string `pulumi:"bizName"`
-	// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+	// (String) Scene type.
 	BizType string `pulumi:"bizType"`
-	// The Update Time.
+	// (String) The Update Time.
 	GmtUpdated string `pulumi:"gmtUpdated"`
 }
 
@@ -34,11 +34,11 @@ type GetFaceConfigsConfigInput interface {
 }
 
 type GetFaceConfigsConfigArgs struct {
-	// Scene name.
+	// (String) Scene name.
 	BizName pulumi.StringInput `pulumi:"bizName"`
-	// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+	// (String) Scene type.
 	BizType pulumi.StringInput `pulumi:"bizType"`
-	// The Update Time.
+	// (String) The Update Time.
 	GmtUpdated pulumi.StringInput `pulumi:"gmtUpdated"`
 }
 
@@ -93,17 +93,17 @@ func (o GetFaceConfigsConfigOutput) ToGetFaceConfigsConfigOutputWithContext(ctx 
 	return o
 }
 
-// Scene name.
+// (String) Scene name.
 func (o GetFaceConfigsConfigOutput) BizName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFaceConfigsConfig) string { return v.BizName }).(pulumi.StringOutput)
 }
 
-// Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+// (String) Scene type.
 func (o GetFaceConfigsConfigOutput) BizType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFaceConfigsConfig) string { return v.BizType }).(pulumi.StringOutput)
 }
 
-// The Update Time.
+// (String) The Update Time.
 func (o GetFaceConfigsConfigOutput) GmtUpdated() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFaceConfigsConfig) string { return v.GmtUpdated }).(pulumi.StringOutput)
 }

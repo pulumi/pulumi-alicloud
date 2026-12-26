@@ -38,11 +38,11 @@ class FlowLogArgs:
         :param pulumi.Input[_builtins.str] project_name: The Project that stores the flowlog.
         :param pulumi.Input[_builtins.str] description: The description of the flowlog.
         :param pulumi.Input[_builtins.str] flow_log_name: The name of the flowlog.
-        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         :param pulumi.Input[_builtins.str] log_format_string: Log Format
         :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:
                - `Active`: started.
-               - `InActive`: not started.
+               - `Inactive`: not started.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: Cross-region Connection ID or VBR connection ID.
                
@@ -133,7 +133,7 @@ class FlowLogArgs:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         """
         return pulumi.get(self, "interval")
 
@@ -159,7 +159,7 @@ class FlowLogArgs:
         """
         The status of the flow log. Valid values:
         - `Active`: started.
-        - `InActive`: not started.
+        - `Inactive`: not started.
         """
         return pulumi.get(self, "status")
 
@@ -226,17 +226,17 @@ class _FlowLogState:
         Input properties used for looking up and filtering FlowLog resources.
 
         :param pulumi.Input[_builtins.str] cen_id: cen id
-        :param pulumi.Input[_builtins.str] create_time: CreateTime
+        :param pulumi.Input[_builtins.str] create_time: (String) CreateTime
         :param pulumi.Input[_builtins.str] description: The description of the flowlog.
         :param pulumi.Input[_builtins.str] flow_log_name: The name of the flowlog.
-        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         :param pulumi.Input[_builtins.str] log_format_string: Log Format
         :param pulumi.Input[_builtins.str] log_store_name: The LogStore that stores the flowlog.
         :param pulumi.Input[_builtins.str] project_name: The Project that stores the flowlog.
-        :param pulumi.Input[_builtins.str] region_id: region id
+        :param pulumi.Input[_builtins.str] region_id: (String) region id
         :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:
                - `Active`: started.
-               - `InActive`: not started.
+               - `Inactive`: not started.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: Cross-region Connection ID or VBR connection ID.
                
@@ -286,7 +286,7 @@ class _FlowLogState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CreateTime
+        (String) CreateTime
         """
         return pulumi.get(self, "create_time")
 
@@ -322,7 +322,7 @@ class _FlowLogState:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         """
         return pulumi.get(self, "interval")
 
@@ -370,7 +370,7 @@ class _FlowLogState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        region id
+        (String) region id
         """
         return pulumi.get(self, "region_id")
 
@@ -384,7 +384,7 @@ class _FlowLogState:
         """
         The status of the flow log. Valid values:
         - `Active`: started.
-        - `InActive`: not started.
+        - `Inactive`: not started.
         """
         return pulumi.get(self, "status")
 
@@ -464,14 +464,15 @@ class FlowLog(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        # Create a cen flowlog resource and use it to publish a route entry pointing to an ECS.
-        default = alicloud.cen.Instance("default", name="my-cen")
+        # Create a flow log for a CEN Enterprise Edition transit router and store its logs in an SLS project and Logstore.
+        default = alicloud.cen.Instance("default", cen_instance_name="my-cen")
+        default_transit_router = alicloud.cen.TransitRouter("default", cen_id=default.id)
         default_project = alicloud.log.Project("default",
-            name="sls-for-flowlog",
+            project_name="sls-for-flowlog",
             description="create by terraform")
         default_store = alicloud.log.Store("default",
-            project=default_project.name,
-            name="sls-for-flowlog",
+            project_name=default_project.project_name,
+            logstore_name="sls-for-flowlog",
             retention_period=3650,
             shard_count=3,
             auto_split=True,
@@ -480,9 +481,14 @@ class FlowLog(pulumi.CustomResource):
         default_flow_log = alicloud.cen.FlowLog("default",
             flow_log_name="my-flowlog",
             cen_id=default.id,
-            project_name=default_project.name,
-            log_store_name=default_store.name)
+            transit_router_id=default_transit_router.transit_router_id,
+            project_name=default_project.project_name,
+            log_store_name=default_store.logstore_name,
+            interval=600,
+            log_format_string="${srcaddr}${dstaddr}${bytes}")
         ```
+
+        The example sets `log_format_string` to record only the `srcaddr`, `dstaddr` and `bytes` fields. If you set this argument, the value must start with `${srcaddr}${dstaddr}${bytes}`, and you can append more fields after this prefix. If you omit the argument, the flow log records all default fields, but the provider reads the server-side value back into state; because the argument is ForceNew, the resulting difference on a later plan would replace the flow log. Set the argument explicitly, as the example does, to avoid that. Each placeholder in this value must be written as `$${...}`.
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
@@ -500,13 +506,13 @@ class FlowLog(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cen_id: cen id
         :param pulumi.Input[_builtins.str] description: The description of the flowlog.
         :param pulumi.Input[_builtins.str] flow_log_name: The name of the flowlog.
-        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         :param pulumi.Input[_builtins.str] log_format_string: Log Format
         :param pulumi.Input[_builtins.str] log_store_name: The LogStore that stores the flowlog.
         :param pulumi.Input[_builtins.str] project_name: The Project that stores the flowlog.
         :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:
                - `Active`: started.
-               - `InActive`: not started.
+               - `Inactive`: not started.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: Cross-region Connection ID or VBR connection ID.
                
@@ -534,14 +540,15 @@ class FlowLog(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        # Create a cen flowlog resource and use it to publish a route entry pointing to an ECS.
-        default = alicloud.cen.Instance("default", name="my-cen")
+        # Create a flow log for a CEN Enterprise Edition transit router and store its logs in an SLS project and Logstore.
+        default = alicloud.cen.Instance("default", cen_instance_name="my-cen")
+        default_transit_router = alicloud.cen.TransitRouter("default", cen_id=default.id)
         default_project = alicloud.log.Project("default",
-            name="sls-for-flowlog",
+            project_name="sls-for-flowlog",
             description="create by terraform")
         default_store = alicloud.log.Store("default",
-            project=default_project.name,
-            name="sls-for-flowlog",
+            project_name=default_project.project_name,
+            logstore_name="sls-for-flowlog",
             retention_period=3650,
             shard_count=3,
             auto_split=True,
@@ -550,9 +557,14 @@ class FlowLog(pulumi.CustomResource):
         default_flow_log = alicloud.cen.FlowLog("default",
             flow_log_name="my-flowlog",
             cen_id=default.id,
-            project_name=default_project.name,
-            log_store_name=default_store.name)
+            transit_router_id=default_transit_router.transit_router_id,
+            project_name=default_project.project_name,
+            log_store_name=default_store.logstore_name,
+            interval=600,
+            log_format_string="${srcaddr}${dstaddr}${bytes}")
         ```
+
+        The example sets `log_format_string` to record only the `srcaddr`, `dstaddr` and `bytes` fields. If you set this argument, the value must start with `${srcaddr}${dstaddr}${bytes}`, and you can append more fields after this prefix. If you omit the argument, the flow log records all default fields, but the provider reads the server-side value back into state; because the argument is ForceNew, the resulting difference on a later plan would replace the flow log. Set the argument explicitly, as the example does, to avoid that. Each placeholder in this value must be written as `$${...}`.
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
@@ -650,17 +662,17 @@ class FlowLog(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_id: cen id
-        :param pulumi.Input[_builtins.str] create_time: CreateTime
+        :param pulumi.Input[_builtins.str] create_time: (String) CreateTime
         :param pulumi.Input[_builtins.str] description: The description of the flowlog.
         :param pulumi.Input[_builtins.str] flow_log_name: The name of the flowlog.
-        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        :param pulumi.Input[_builtins.int] interval: The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         :param pulumi.Input[_builtins.str] log_format_string: Log Format
         :param pulumi.Input[_builtins.str] log_store_name: The LogStore that stores the flowlog.
         :param pulumi.Input[_builtins.str] project_name: The Project that stores the flowlog.
-        :param pulumi.Input[_builtins.str] region_id: region id
+        :param pulumi.Input[_builtins.str] region_id: (String) region id
         :param pulumi.Input[_builtins.str] status: The status of the flow log. Valid values:
                - `Active`: started.
-               - `InActive`: not started.
+               - `Inactive`: not started.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: Cross-region Connection ID or VBR connection ID.
                
@@ -730,7 +742,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        CreateTime
+        (String) CreateTime
         """
         return pulumi.get(self, "create_time")
 
@@ -754,7 +766,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter
     def interval(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+        The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         """
         return pulumi.get(self, "interval")
 
@@ -786,7 +798,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        region id
+        (String) region id
         """
         return pulumi.get(self, "region_id")
 
@@ -796,7 +808,7 @@ class FlowLog(pulumi.CustomResource):
         """
         The status of the flow log. Valid values:
         - `Active`: started.
-        - `InActive`: not started.
+        - `Inactive`: not started.
         """
         return pulumi.get(self, "status")
 

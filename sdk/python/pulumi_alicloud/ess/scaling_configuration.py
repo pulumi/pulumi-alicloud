@@ -84,40 +84,40 @@ class ScalingConfigurationArgs:
 
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling configuration.
         :param pulumi.Input[_builtins.bool] active: Whether active current scaling configuration in the specified scaling group. Default to `false`.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationCustomPriorityArgs']]] custom_priorities: You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `custom_priorities` below for details.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationDataDiskArgs']]] data_disks: DataDisk mappings to attach to ecs instance. See `data_disk` below for details.
         :param pulumi.Input[_builtins.str] dedicated_host_cluster_id: The ID of the dedicated host cluster.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.bool] enable: Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
-        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECS instance.
-        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
         :param pulumi.Input[_builtins.str] image_id: ID of an image file, indicating the image resource selected when an instance is enabled.
         :param pulumi.Input[_builtins.str] image_name: Name of an image file, indicating the image resource selected when an instance is enabled.
-        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] instance_description: The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: It has been deprecated from version 1.6.0. New resource `ess.Attachment` replaces it.
-        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationInstancePatternInfoArgs']]] instance_pattern_infos: intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instance_pattern_info` below for details.
-        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance.
-        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationInstanceTypeOverrideArgs']]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic.
+        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance. It conflicts with `instance_types` and `instance_type_override`.
+        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationInstanceTypeOverrideArgs']]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details. It conflicts with `instance_type` and `instance_types`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance. It conflicts with `instance_type` and `instance_type_override`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth from the public network, measured in Mbps (Mega bit per second). The value range for PayByBandwidth is [0,1024].
         :param pulumi.Input[_builtins.str] io_optimized: It has been deprecated on instance resource. All the launched alicloud instances will be I/O optimized.
-        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to false.
+        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to `false`.
         :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. If the `password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationNetworkInterfaceArgs']]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details.
-        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to false.
+        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationNetworkInterfaceArgs']]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details. This parameter conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to `false`.
         :param pulumi.Input[_builtins.str] password: The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
-        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured.
+        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
-        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs']]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resource_pool_options_private_pool_tags`.
+        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs']]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details. It conflicts with `resource_pool_options_private_pool_ids`.
         :param pulumi.Input[_builtins.str] resource_pool_options_strategy: The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
                - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
                - `PrivatePoolOnly`: Launches instances only from a specific private pool. You must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the launch fails.
@@ -139,27 +139,31 @@ class ScalingConfigurationArgs:
                > **NOTE:** The last scaling configuration can't be set to inactive and deleted alone.
         :param pulumi.Input[_builtins.str] role_name: Instance RAM role name. The name is provided and maintained by RAM. You can use `ram.Role` to create a new one.
         :param pulumi.Input[_builtins.str] scaling_configuration_name: Name shown for the scheduled task. which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is ScalingConfigurationId.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: ID of the security group used to create new instance. It is conflict with `security_group_ids`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: List IDs of the security group used to create new instances. It is conflict with `security_group_id`.
-        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationSpotPriceLimitArgs']]] spot_price_limits: Sets the maximum price hourly for instance types. See `spot_price_limit` below for details.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
-        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The id of auto snapshot policy for system disk.
-        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`.
+        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`. Valid values: `cloud`, `ephemeral_ssd`, `cloud_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_essd_xc1`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Whether to encrypt the system disk.
         :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The ID of the KMS key that you want to use to encrypt the system disk.
-        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk.
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: IOPS measures the number of read and write operations that an EBS device can process per second.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+               
+               > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
         :param pulumi.Input[_builtins.str] user_data: User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+               
+               > **NOTE:** When `user_data` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `user_data` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         """
         pulumi.set(__self__, "scaling_group_id", scaling_group_id)
         if active is not None:
@@ -311,7 +315,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="creditSpecification")
     def credit_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         """
         return pulumi.get(self, "credit_specification")
 
@@ -359,7 +363,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -383,7 +387,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="forceDelete")
     def force_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -407,7 +411,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="httpEndpoint")
     def http_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
         """
         return pulumi.get(self, "http_endpoint")
 
@@ -443,7 +447,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="imageOptionsLoginAsNonRoot")
     def image_options_login_as_non_root(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
         """
         return pulumi.get(self, "image_options_login_as_non_root")
 
@@ -480,7 +484,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         """
         return pulumi.get(self, "instance_name")
 
@@ -504,7 +508,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource type of an ECS instance.
+        Resource type of an ECS instance. It conflicts with `instance_types` and `instance_type_override`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -516,7 +520,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="instanceTypeOverrides")
     def instance_type_overrides(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScalingConfigurationInstanceTypeOverrideArgs']]]]:
         """
-        specify the weight of instance type.  See `instance_type_override` below for details.
+        specify the weight of instance type.  See `instance_type_override` below for details. It conflicts with `instance_type` and `instance_types`.
         """
         return pulumi.get(self, "instance_type_overrides")
 
@@ -528,7 +532,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Resource types of an ECS instance.
+        Resource types of an ECS instance. It conflicts with `instance_type` and `instance_type_override`.
         """
         return pulumi.get(self, "instance_types")
 
@@ -540,7 +544,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network billing type, Values: PayByBandwidth or PayByTraffic.
+        Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -589,7 +593,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="isOutdated")
     def is_outdated(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use outdated instance type. Default to false.
+        Whether to use outdated instance type. Default to `false`.
         """
         return pulumi.get(self, "is_outdated")
 
@@ -637,7 +641,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="networkInterfaces")
     def network_interfaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScalingConfigurationNetworkInterfaceArgs']]]]:
         """
-        Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details.
+        Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details. This parameter conflicts with `security_group_id`.
         """
         return pulumi.get(self, "network_interfaces")
 
@@ -649,7 +653,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter
     def override(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to overwrite the existing data. Default to false.
+        Indicates whether to overwrite the existing data. Default to `false`.
         """
         return pulumi.get(self, "override")
 
@@ -673,7 +677,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="passwordInherit")
     def password_inherit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured.
+        Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
         """
         return pulumi.get(self, "password_inherit")
 
@@ -697,7 +701,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="resourcePoolOptionsPrivatePoolIds")
     def resource_pool_options_private_pool_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resource_pool_options_private_pool_tags`.
         """
         return pulumi.get(self, "resource_pool_options_private_pool_ids")
 
@@ -709,7 +713,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="resourcePoolOptionsPrivatePoolTags")
     def resource_pool_options_private_pool_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs']]]]:
         """
-        Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details.
+        Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details. It conflicts with `resource_pool_options_private_pool_ids`.
         """
         return pulumi.get(self, "resource_pool_options_private_pool_tags")
 
@@ -775,7 +779,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="securityEnhancementStrategy")
     def security_enhancement_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         """
         return pulumi.get(self, "security_enhancement_strategy")
 
@@ -811,7 +815,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="spotDuration")
     def spot_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         """
         return pulumi.get(self, "spot_duration")
 
@@ -847,7 +851,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter
     def substitute(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+        The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
         """
         return pulumi.get(self, "substitute")
 
@@ -871,7 +875,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`.
+        Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`. Valid values: `cloud`, `ephemeral_ssd`, `cloud_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_essd_xc1`.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -895,7 +899,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="systemDiskEncryptAlgorithm")
     def system_disk_encrypt_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         """
         return pulumi.get(self, "system_disk_encrypt_algorithm")
 
@@ -931,7 +935,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="systemDiskName")
     def system_disk_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         """
         return pulumi.get(self, "system_disk_name")
 
@@ -967,7 +971,7 @@ class ScalingConfigurationArgs:
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -982,6 +986,8 @@ class ScalingConfigurationArgs:
         A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
         - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
         - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+
+        > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
         """
         return pulumi.get(self, "tags")
 
@@ -994,6 +1000,8 @@ class ScalingConfigurationArgs:
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+
+        > **NOTE:** When `user_data` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `user_data` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         """
         return pulumi.get(self, "user_data")
 
@@ -1067,40 +1075,40 @@ class _ScalingConfigurationState:
         Input properties used for looking up and filtering ScalingConfiguration resources.
 
         :param pulumi.Input[_builtins.bool] active: Whether active current scaling configuration in the specified scaling group. Default to `false`.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationCustomPriorityArgs']]] custom_priorities: You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `custom_priorities` below for details.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationDataDiskArgs']]] data_disks: DataDisk mappings to attach to ecs instance. See `data_disk` below for details.
         :param pulumi.Input[_builtins.str] dedicated_host_cluster_id: The ID of the dedicated host cluster.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.bool] enable: Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
-        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECS instance.
-        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
         :param pulumi.Input[_builtins.str] image_id: ID of an image file, indicating the image resource selected when an instance is enabled.
         :param pulumi.Input[_builtins.str] image_name: Name of an image file, indicating the image resource selected when an instance is enabled.
-        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] instance_description: The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: It has been deprecated from version 1.6.0. New resource `ess.Attachment` replaces it.
-        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationInstancePatternInfoArgs']]] instance_pattern_infos: intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instance_pattern_info` below for details.
-        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance.
-        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationInstanceTypeOverrideArgs']]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic.
+        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance. It conflicts with `instance_types` and `instance_type_override`.
+        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationInstanceTypeOverrideArgs']]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details. It conflicts with `instance_type` and `instance_types`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance. It conflicts with `instance_type` and `instance_type_override`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth from the public network, measured in Mbps (Mega bit per second). The value range for PayByBandwidth is [0,1024].
         :param pulumi.Input[_builtins.str] io_optimized: It has been deprecated on instance resource. All the launched alicloud instances will be I/O optimized.
-        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to false.
+        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to `false`.
         :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. If the `password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationNetworkInterfaceArgs']]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details.
-        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to false.
+        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationNetworkInterfaceArgs']]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details. This parameter conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to `false`.
         :param pulumi.Input[_builtins.str] password: The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
-        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured.
+        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
-        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs']]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resource_pool_options_private_pool_tags`.
+        :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs']]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details. It conflicts with `resource_pool_options_private_pool_ids`.
         :param pulumi.Input[_builtins.str] resource_pool_options_strategy: The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
                - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
                - `PrivatePoolOnly`: Launches instances only from a specific private pool. You must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the launch fails.
@@ -1123,27 +1131,31 @@ class _ScalingConfigurationState:
         :param pulumi.Input[_builtins.str] role_name: Instance RAM role name. The name is provided and maintained by RAM. You can use `ram.Role` to create a new one.
         :param pulumi.Input[_builtins.str] scaling_configuration_name: Name shown for the scheduled task. which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is ScalingConfigurationId.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling configuration.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: ID of the security group used to create new instance. It is conflict with `security_group_ids`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: List IDs of the security group used to create new instances. It is conflict with `security_group_id`.
-        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingConfigurationSpotPriceLimitArgs']]] spot_price_limits: Sets the maximum price hourly for instance types. See `spot_price_limit` below for details.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
-        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The id of auto snapshot policy for system disk.
-        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`.
+        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`. Valid values: `cloud`, `ephemeral_ssd`, `cloud_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_essd_xc1`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Whether to encrypt the system disk.
         :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The ID of the KMS key that you want to use to encrypt the system disk.
-        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk.
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: IOPS measures the number of read and write operations that an EBS device can process per second.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+               
+               > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
         :param pulumi.Input[_builtins.str] user_data: User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+               
+               > **NOTE:** When `user_data` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `user_data` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         """
         if active is not None:
             pulumi.set(__self__, "active", active)
@@ -1284,7 +1296,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="creditSpecification")
     def credit_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         """
         return pulumi.get(self, "credit_specification")
 
@@ -1332,7 +1344,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -1356,7 +1368,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="forceDelete")
     def force_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -1380,7 +1392,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="httpEndpoint")
     def http_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
         """
         return pulumi.get(self, "http_endpoint")
 
@@ -1416,7 +1428,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="imageOptionsLoginAsNonRoot")
     def image_options_login_as_non_root(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
         """
         return pulumi.get(self, "image_options_login_as_non_root")
 
@@ -1453,7 +1465,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         """
         return pulumi.get(self, "instance_name")
 
@@ -1477,7 +1489,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource type of an ECS instance.
+        Resource type of an ECS instance. It conflicts with `instance_types` and `instance_type_override`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1489,7 +1501,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="instanceTypeOverrides")
     def instance_type_overrides(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScalingConfigurationInstanceTypeOverrideArgs']]]]:
         """
-        specify the weight of instance type.  See `instance_type_override` below for details.
+        specify the weight of instance type.  See `instance_type_override` below for details. It conflicts with `instance_type` and `instance_types`.
         """
         return pulumi.get(self, "instance_type_overrides")
 
@@ -1501,7 +1513,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Resource types of an ECS instance.
+        Resource types of an ECS instance. It conflicts with `instance_type` and `instance_type_override`.
         """
         return pulumi.get(self, "instance_types")
 
@@ -1513,7 +1525,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network billing type, Values: PayByBandwidth or PayByTraffic.
+        Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -1562,7 +1574,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="isOutdated")
     def is_outdated(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use outdated instance type. Default to false.
+        Whether to use outdated instance type. Default to `false`.
         """
         return pulumi.get(self, "is_outdated")
 
@@ -1610,7 +1622,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="networkInterfaces")
     def network_interfaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScalingConfigurationNetworkInterfaceArgs']]]]:
         """
-        Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details.
+        Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details. This parameter conflicts with `security_group_id`.
         """
         return pulumi.get(self, "network_interfaces")
 
@@ -1622,7 +1634,7 @@ class _ScalingConfigurationState:
     @pulumi.getter
     def override(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to overwrite the existing data. Default to false.
+        Indicates whether to overwrite the existing data. Default to `false`.
         """
         return pulumi.get(self, "override")
 
@@ -1646,7 +1658,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="passwordInherit")
     def password_inherit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured.
+        Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
         """
         return pulumi.get(self, "password_inherit")
 
@@ -1670,7 +1682,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="resourcePoolOptionsPrivatePoolIds")
     def resource_pool_options_private_pool_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resource_pool_options_private_pool_tags`.
         """
         return pulumi.get(self, "resource_pool_options_private_pool_ids")
 
@@ -1682,7 +1694,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="resourcePoolOptionsPrivatePoolTags")
     def resource_pool_options_private_pool_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs']]]]:
         """
-        Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details.
+        Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details. It conflicts with `resource_pool_options_private_pool_ids`.
         """
         return pulumi.get(self, "resource_pool_options_private_pool_tags")
 
@@ -1760,7 +1772,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="securityEnhancementStrategy")
     def security_enhancement_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         """
         return pulumi.get(self, "security_enhancement_strategy")
 
@@ -1796,7 +1808,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="spotDuration")
     def spot_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         """
         return pulumi.get(self, "spot_duration")
 
@@ -1832,7 +1844,7 @@ class _ScalingConfigurationState:
     @pulumi.getter
     def substitute(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+        The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
         """
         return pulumi.get(self, "substitute")
 
@@ -1856,7 +1868,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`.
+        Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`. Valid values: `cloud`, `ephemeral_ssd`, `cloud_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_essd_xc1`.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -1880,7 +1892,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="systemDiskEncryptAlgorithm")
     def system_disk_encrypt_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         """
         return pulumi.get(self, "system_disk_encrypt_algorithm")
 
@@ -1916,7 +1928,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="systemDiskName")
     def system_disk_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         """
         return pulumi.get(self, "system_disk_name")
 
@@ -1952,7 +1964,7 @@ class _ScalingConfigurationState:
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -1967,6 +1979,8 @@ class _ScalingConfigurationState:
         A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
         - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
         - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+
+        > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
         """
         return pulumi.get(self, "tags")
 
@@ -1979,6 +1993,8 @@ class _ScalingConfigurationState:
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+
+        > **NOTE:** When `user_data` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `user_data` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         """
         return pulumi.get(self, "user_data")
 
@@ -2139,40 +2155,40 @@ class ScalingConfiguration(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Whether active current scaling configuration in the specified scaling group. Default to `false`.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationCustomPriorityArgs', 'ScalingConfigurationCustomPriorityArgsDict', 'outputs.ScalingConfigurationCustomPriority']]]] custom_priorities: You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `custom_priorities` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationDataDiskArgs', 'ScalingConfigurationDataDiskArgsDict', 'outputs.ScalingConfigurationDataDisk']]]] data_disks: DataDisk mappings to attach to ecs instance. See `data_disk` below for details.
         :param pulumi.Input[_builtins.str] dedicated_host_cluster_id: The ID of the dedicated host cluster.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.bool] enable: Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
-        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECS instance.
-        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
         :param pulumi.Input[_builtins.str] image_id: ID of an image file, indicating the image resource selected when an instance is enabled.
         :param pulumi.Input[_builtins.str] image_name: Name of an image file, indicating the image resource selected when an instance is enabled.
-        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] instance_description: The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: It has been deprecated from version 1.6.0. New resource `ess.Attachment` replaces it.
-        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationInstancePatternInfoArgs', 'ScalingConfigurationInstancePatternInfoArgsDict', 'outputs.ScalingConfigurationInstancePatternInfo']]]] instance_pattern_infos: intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instance_pattern_info` below for details.
-        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationInstanceTypeOverrideArgs', 'ScalingConfigurationInstanceTypeOverrideArgsDict', 'outputs.ScalingConfigurationInstanceTypeOverride']]]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic.
+        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance. It conflicts with `instance_types` and `instance_type_override`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationInstanceTypeOverrideArgs', 'ScalingConfigurationInstanceTypeOverrideArgsDict', 'outputs.ScalingConfigurationInstanceTypeOverride']]]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details. It conflicts with `instance_type` and `instance_types`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance. It conflicts with `instance_type` and `instance_type_override`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth from the public network, measured in Mbps (Mega bit per second). The value range for PayByBandwidth is [0,1024].
         :param pulumi.Input[_builtins.str] io_optimized: It has been deprecated on instance resource. All the launched alicloud instances will be I/O optimized.
-        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to false.
+        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to `false`.
         :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. If the `password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationNetworkInterfaceArgs', 'ScalingConfigurationNetworkInterfaceArgsDict', 'outputs.ScalingConfigurationNetworkInterface']]]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details.
-        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to false.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationNetworkInterfaceArgs', 'ScalingConfigurationNetworkInterfaceArgsDict', 'outputs.ScalingConfigurationNetworkInterface']]]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details. This parameter conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to `false`.
         :param pulumi.Input[_builtins.str] password: The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
-        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured.
+        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs', 'ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgsDict', 'outputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTag']]]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resource_pool_options_private_pool_tags`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs', 'ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgsDict', 'outputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTag']]]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details. It conflicts with `resource_pool_options_private_pool_ids`.
         :param pulumi.Input[_builtins.str] resource_pool_options_strategy: The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
                - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
                - `PrivatePoolOnly`: Launches instances only from a specific private pool. You must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the launch fails.
@@ -2195,27 +2211,31 @@ class ScalingConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] role_name: Instance RAM role name. The name is provided and maintained by RAM. You can use `ram.Role` to create a new one.
         :param pulumi.Input[_builtins.str] scaling_configuration_name: Name shown for the scheduled task. which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is ScalingConfigurationId.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling configuration.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: ID of the security group used to create new instance. It is conflict with `security_group_ids`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: List IDs of the security group used to create new instances. It is conflict with `security_group_id`.
-        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationSpotPriceLimitArgs', 'ScalingConfigurationSpotPriceLimitArgsDict', 'outputs.ScalingConfigurationSpotPriceLimit']]]] spot_price_limits: Sets the maximum price hourly for instance types. See `spot_price_limit` below for details.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
-        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The id of auto snapshot policy for system disk.
-        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`.
+        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`. Valid values: `cloud`, `ephemeral_ssd`, `cloud_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_essd_xc1`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Whether to encrypt the system disk.
         :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The ID of the KMS key that you want to use to encrypt the system disk.
-        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk.
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: IOPS measures the number of read and write operations that an EBS device can process per second.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+               
+               > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
         :param pulumi.Input[_builtins.str] user_data: User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+               
+               > **NOTE:** When `user_data` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `user_data` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         """
         ...
     @overload
@@ -2525,40 +2545,40 @@ class ScalingConfiguration(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Whether active current scaling configuration in the specified scaling group. Default to `false`.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationCustomPriorityArgs', 'ScalingConfigurationCustomPriorityArgsDict', 'outputs.ScalingConfigurationCustomPriority']]]] custom_priorities: You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `custom_priorities` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationDataDiskArgs', 'ScalingConfigurationDataDiskArgsDict', 'outputs.ScalingConfigurationDataDisk']]]] data_disks: DataDisk mappings to attach to ecs instance. See `data_disk` below for details.
         :param pulumi.Input[_builtins.str] dedicated_host_cluster_id: The ID of the dedicated host cluster.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.bool] enable: Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
-        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        :param pulumi.Input[_builtins.bool] force_delete: The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECS instance.
-        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
         :param pulumi.Input[_builtins.str] image_id: ID of an image file, indicating the image resource selected when an instance is enabled.
         :param pulumi.Input[_builtins.str] image_name: Name of an image file, indicating the image resource selected when an instance is enabled.
-        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        :param pulumi.Input[_builtins.bool] image_options_login_as_non_root: Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[_builtins.str] instance_description: The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: It has been deprecated from version 1.6.0. New resource `ess.Attachment` replaces it.
-        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        :param pulumi.Input[_builtins.str] instance_name: Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationInstancePatternInfoArgs', 'ScalingConfigurationInstancePatternInfoArgsDict', 'outputs.ScalingConfigurationInstancePatternInfo']]]] instance_pattern_infos: intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instance_pattern_info` below for details.
-        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationInstanceTypeOverrideArgs', 'ScalingConfigurationInstanceTypeOverrideArgsDict', 'outputs.ScalingConfigurationInstanceTypeOverride']]]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic.
+        :param pulumi.Input[_builtins.str] instance_type: Resource type of an ECS instance. It conflicts with `instance_types` and `instance_type_override`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationInstanceTypeOverrideArgs', 'ScalingConfigurationInstanceTypeOverrideArgsDict', 'outputs.ScalingConfigurationInstanceTypeOverride']]]] instance_type_overrides: specify the weight of instance type.  See `instance_type_override` below for details. It conflicts with `instance_type` and `instance_types`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Resource types of an ECS instance. It conflicts with `instance_type` and `instance_type_override`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth from the public network, measured in Mbps (Mega bit per second). The value range for PayByBandwidth is [0,1024].
         :param pulumi.Input[_builtins.str] io_optimized: It has been deprecated on instance resource. All the launched alicloud instances will be I/O optimized.
-        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to false.
+        :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. Default to `false`.
         :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a db account. If the `password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a db account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationNetworkInterfaceArgs', 'ScalingConfigurationNetworkInterfaceArgsDict', 'outputs.ScalingConfigurationNetworkInterface']]]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details.
-        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to false.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationNetworkInterfaceArgs', 'ScalingConfigurationNetworkInterfaceArgsDict', 'outputs.ScalingConfigurationNetworkInterface']]]] network_interfaces: Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details. This parameter conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.bool] override: Indicates whether to overwrite the existing data. Default to `false`.
         :param pulumi.Input[_builtins.str] password: The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
-        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured.
+        :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs', 'ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgsDict', 'outputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTag']]]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_pool_options_private_pool_ids: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resource_pool_options_private_pool_tags`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgs', 'ScalingConfigurationResourcePoolOptionsPrivatePoolTagArgsDict', 'outputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTag']]]] resource_pool_options_private_pool_tags: Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details. It conflicts with `resource_pool_options_private_pool_ids`.
         :param pulumi.Input[_builtins.str] resource_pool_options_strategy: The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
                - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
                - `PrivatePoolOnly`: Launches instances only from a specific private pool. You must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the launch fails.
@@ -2581,27 +2601,31 @@ class ScalingConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] role_name: Instance RAM role name. The name is provided and maintained by RAM. You can use `ram.Role` to create a new one.
         :param pulumi.Input[_builtins.str] scaling_configuration_name: Name shown for the scheduled task. which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is ScalingConfigurationId.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling configuration.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: ID of the security group used to create new instance. It is conflict with `security_group_ids`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: List IDs of the security group used to create new instances. It is conflict with `security_group_id`.
-        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        :param pulumi.Input[_builtins.int] spot_duration: The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingConfigurationSpotPriceLimitArgs', 'ScalingConfigurationSpotPriceLimitArgsDict', 'outputs.ScalingConfigurationSpotPriceLimit']]]] spot_price_limits: Sets the maximum price hourly for instance types. See `spot_price_limit` below for details.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
-        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+        :param pulumi.Input[_builtins.str] substitute: The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The id of auto snapshot policy for system disk.
-        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`.
+        :param pulumi.Input[_builtins.str] system_disk_category: Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`. Valid values: `cloud`, `ephemeral_ssd`, `cloud_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_essd_xc1`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Whether to encrypt the system disk.
         :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The ID of the KMS key that you want to use to encrypt the system disk.
-        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk.
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: IOPS measures the number of read and write operations that an EBS device can process per second.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+               
+               > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
         :param pulumi.Input[_builtins.str] user_data: User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+               
+               > **NOTE:** When `user_data` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `user_data` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2801,7 +2825,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="creditSpecification")
     def credit_specification(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
         """
         return pulumi.get(self, "credit_specification")
 
@@ -2833,7 +2857,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+        Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -2849,7 +2873,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="forceDelete")
     def force_delete(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+        The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -2865,7 +2889,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="httpEndpoint")
     def http_endpoint(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
         """
         return pulumi.get(self, "http_endpoint")
 
@@ -2889,7 +2913,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="imageOptionsLoginAsNonRoot")
     def image_options_login_as_non_root(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+        Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
         """
         return pulumi.get(self, "image_options_login_as_non_root")
 
@@ -2914,7 +2938,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+        Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
         """
         return pulumi.get(self, "instance_name")
 
@@ -2930,7 +2954,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Resource type of an ECS instance.
+        Resource type of an ECS instance. It conflicts with `instance_types` and `instance_type_override`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2938,7 +2962,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="instanceTypeOverrides")
     def instance_type_overrides(self) -> pulumi.Output[Optional[Sequence['outputs.ScalingConfigurationInstanceTypeOverride']]]:
         """
-        specify the weight of instance type.  See `instance_type_override` below for details.
+        specify the weight of instance type.  See `instance_type_override` below for details. It conflicts with `instance_type` and `instance_types`.
         """
         return pulumi.get(self, "instance_type_overrides")
 
@@ -2946,7 +2970,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="instanceTypes")
     def instance_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Resource types of an ECS instance.
+        Resource types of an ECS instance. It conflicts with `instance_type` and `instance_type_override`.
         """
         return pulumi.get(self, "instance_types")
 
@@ -2954,7 +2978,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Network billing type, Values: PayByBandwidth or PayByTraffic.
+        Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -2987,7 +3011,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="isOutdated")
     def is_outdated(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to use outdated instance type. Default to false.
+        Whether to use outdated instance type. Default to `false`.
         """
         return pulumi.get(self, "is_outdated")
 
@@ -3019,7 +3043,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="networkInterfaces")
     def network_interfaces(self) -> pulumi.Output[Optional[Sequence['outputs.ScalingConfigurationNetworkInterface']]]:
         """
-        Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details.
+        Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `network_interfaces` below for details. This parameter conflicts with `security_group_id`.
         """
         return pulumi.get(self, "network_interfaces")
 
@@ -3027,7 +3051,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def override(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether to overwrite the existing data. Default to false.
+        Indicates whether to overwrite the existing data. Default to `false`.
         """
         return pulumi.get(self, "override")
 
@@ -3043,7 +3067,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="passwordInherit")
     def password_inherit(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured.
+        Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kms_encrypted_password` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
         """
         return pulumi.get(self, "password_inherit")
 
@@ -3059,7 +3083,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="resourcePoolOptionsPrivatePoolIds")
     def resource_pool_options_private_pool_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+        Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resource_pool_options_private_pool_tags`.
         """
         return pulumi.get(self, "resource_pool_options_private_pool_ids")
 
@@ -3067,7 +3091,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="resourcePoolOptionsPrivatePoolTags")
     def resource_pool_options_private_pool_tags(self) -> pulumi.Output[Optional[Sequence['outputs.ScalingConfigurationResourcePoolOptionsPrivatePoolTag']]]:
         """
-        Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details.
+        Sets private pool tags. See `resource_pool_options_private_pool_tags` below for details. It conflicts with `resource_pool_options_private_pool_ids`.
         """
         return pulumi.get(self, "resource_pool_options_private_pool_tags")
 
@@ -3125,7 +3149,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="securityEnhancementStrategy")
     def security_enhancement_strategy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+        Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
         """
         return pulumi.get(self, "security_enhancement_strategy")
 
@@ -3149,7 +3173,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="spotDuration")
     def spot_duration(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+        The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
         """
         return pulumi.get(self, "spot_duration")
 
@@ -3173,7 +3197,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def substitute(self) -> pulumi.Output[_builtins.str]:
         """
-        The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+        The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
         """
         return pulumi.get(self, "substitute")
 
@@ -3189,7 +3213,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`.
+        Category of the system disk. The parameter value options are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloud_efficiency`. Valid values: `cloud`, `ephemeral_ssd`, `cloud_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_essd_xc1`.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -3205,7 +3229,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskEncryptAlgorithm")
     def system_disk_encrypt_algorithm(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+        The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
         """
         return pulumi.get(self, "system_disk_encrypt_algorithm")
 
@@ -3229,7 +3253,7 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskName")
     def system_disk_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
         """
         return pulumi.get(self, "system_disk_name")
 
@@ -3253,25 +3277,29 @@ class ScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         """
         return pulumi.get(self, "system_disk_size")
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+    def tags(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
         - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
         - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+
+        > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
         """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="userData")
-    def user_data(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def user_data(self) -> pulumi.Output[_builtins.str]:
         """
         User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+
+        > **NOTE:** When `user_data` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `user_data` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
         """
         return pulumi.get(self, "user_data")
 

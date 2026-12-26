@@ -41,13 +41,14 @@ class RouterInterfaceArgs:
         :param pulumi.Input[_builtins.str] description: Description of the router interface. It can be 2-256 characters long or left blank. It cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] health_check_source_ip: Used as the Packet Source IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_target_ip` must be specified at the same time.
         :param pulumi.Input[_builtins.str] health_check_target_ip: Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_source_ip` must be specified at the same time.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and opposite_region are the same.
-        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `opposite_region` are the same.
+        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
                If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] opposite_access_point_id: It has been deprecated from version 1.11.0.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
-        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         """
         pulumi.set(__self__, "opposite_region", opposite_region)
         pulumi.set(__self__, "role", role)
@@ -161,7 +162,7 @@ class RouterInterfaceArgs:
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and opposite_region are the same.
+        The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `opposite_region` are the same.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -173,7 +174,7 @@ class RouterInterfaceArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         """
         return pulumi.get(self, "name")
@@ -199,7 +200,8 @@ class RouterInterfaceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -212,7 +214,7 @@ class RouterInterfaceArgs:
     @pulumi.getter
     def specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         """
         return pulumi.get(self, "specification")
 
@@ -248,21 +250,22 @@ class _RouterInterfaceState:
         :param pulumi.Input[_builtins.str] description: Description of the router interface. It can be 2-256 characters long or left blank. It cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] health_check_source_ip: Used as the Packet Source IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_target_ip` must be specified at the same time.
         :param pulumi.Input[_builtins.str] health_check_target_ip: Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_source_ip` must be specified at the same time.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and opposite_region are the same.
-        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `opposite_region` are the same.
+        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
                If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] opposite_access_point_id: It has been deprecated from version 1.11.0.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
-        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
+        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: It has been deprecated from version 1.11.0. Use the `opposite_interface_id` of the `vpc.RouterInterfaceConnection` resource instead.
         :param pulumi.Input[_builtins.str] opposite_region: The Region of peer side.
-        :param pulumi.Input[_builtins.str] opposite_router_id: It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
-        :param pulumi.Input[_builtins.str] opposite_router_type: It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        :param pulumi.Input[_builtins.str] opposite_router_id: It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
+        :param pulumi.Input[_builtins.str] opposite_router_type: It has been deprecated from version 1.11.0. Use the `opposite_router_type` of the `vpc.RouterInterfaceConnection` resource instead.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] role: The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
         :param pulumi.Input[_builtins.str] router_id: The Router ID.
         :param pulumi.Input[_builtins.str] router_type: Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
-        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         """
         if access_point_id is not None:
             warnings.warn("""Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.""", DeprecationWarning)
@@ -370,7 +373,7 @@ class _RouterInterfaceState:
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and opposite_region are the same.
+        The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `opposite_region` are the same.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -382,7 +385,7 @@ class _RouterInterfaceState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         """
         return pulumi.get(self, "name")
@@ -409,7 +412,7 @@ class _RouterInterfaceState:
     @_utilities.deprecated("""Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.""")
     def opposite_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -422,7 +425,7 @@ class _RouterInterfaceState:
     @_utilities.deprecated("""Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.""")
     def opposite_interface_owner_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_interface_id` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_interface_owner_id")
 
@@ -447,7 +450,7 @@ class _RouterInterfaceState:
     @_utilities.deprecated("""Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.""")
     def opposite_router_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_router_id")
 
@@ -460,7 +463,7 @@ class _RouterInterfaceState:
     @_utilities.deprecated("""Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.""")
     def opposite_router_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_router_type` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_router_type")
 
@@ -472,7 +475,8 @@ class _RouterInterfaceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -521,7 +525,7 @@ class _RouterInterfaceState:
     @pulumi.getter
     def specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         """
         return pulumi.get(self, "specification")
 
@@ -565,7 +569,7 @@ class RouterInterface(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         foo = alicloud.vpc.Network("foo",
-            vpc_name="tf_test_foo12345",
+            vpc_name="tf_foo12345",
             cidr_block="172.16.0.0/12")
         interface = alicloud.vpc.RouterInterface("interface",
             opposite_region="cn-beijing",
@@ -573,8 +577,8 @@ class RouterInterface(pulumi.CustomResource):
             router_id=foo.router_id,
             role="InitiatingSide",
             specification="Large.2",
-            name="test1",
-            description="test1")
+            name="example1",
+            description="example1")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -593,17 +597,18 @@ class RouterInterface(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the router interface. It can be 2-256 characters long or left blank. It cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] health_check_source_ip: Used as the Packet Source IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_target_ip` must be specified at the same time.
         :param pulumi.Input[_builtins.str] health_check_target_ip: Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_source_ip` must be specified at the same time.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and opposite_region are the same.
-        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `opposite_region` are the same.
+        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
                If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] opposite_access_point_id: It has been deprecated from version 1.11.0.
         :param pulumi.Input[_builtins.str] opposite_region: The Region of peer side.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] role: The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
         :param pulumi.Input[_builtins.str] router_id: The Router ID.
         :param pulumi.Input[_builtins.str] router_type: Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
-        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         """
         ...
     @overload
@@ -627,7 +632,7 @@ class RouterInterface(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         foo = alicloud.vpc.Network("foo",
-            vpc_name="tf_test_foo12345",
+            vpc_name="tf_foo12345",
             cidr_block="172.16.0.0/12")
         interface = alicloud.vpc.RouterInterface("interface",
             opposite_region="cn-beijing",
@@ -635,8 +640,8 @@ class RouterInterface(pulumi.CustomResource):
             router_id=foo.router_id,
             role="InitiatingSide",
             specification="Large.2",
-            name="test1",
-            description="test1")
+            name="example1",
+            description="example1")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -749,21 +754,22 @@ class RouterInterface(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the router interface. It can be 2-256 characters long or left blank. It cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] health_check_source_ip: Used as the Packet Source IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_target_ip` must be specified at the same time.
         :param pulumi.Input[_builtins.str] health_check_target_ip: Used as the Packet Target IP of health check for disaster recovery or ECMP. It is only valid when `router_type` is `VBR`. The IP must be an unused IP in the local VPC. It and `health_check_source_ip` must be specified at the same time.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and opposite_region are the same.
-        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `opposite_region` are the same.
+        :param pulumi.Input[_builtins.str] name: Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
                If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         :param pulumi.Input[_builtins.str] opposite_access_point_id: It has been deprecated from version 1.11.0.
-        :param pulumi.Input[_builtins.str] opposite_interface_id: It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
-        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+        :param pulumi.Input[_builtins.str] opposite_interface_id: It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
+        :param pulumi.Input[_builtins.str] opposite_interface_owner_id: It has been deprecated from version 1.11.0. Use the `opposite_interface_id` of the `vpc.RouterInterfaceConnection` resource instead.
         :param pulumi.Input[_builtins.str] opposite_region: The Region of peer side.
-        :param pulumi.Input[_builtins.str] opposite_router_id: It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
-        :param pulumi.Input[_builtins.str] opposite_router_type: It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        :param pulumi.Input[_builtins.str] opposite_router_id: It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
+        :param pulumi.Input[_builtins.str] opposite_router_type: It has been deprecated from version 1.11.0. Use the `opposite_router_type` of the `vpc.RouterInterfaceConnection` resource instead.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] role: The role the router interface plays. Optional value: `InitiatingSide`, `AcceptingSide`.
         :param pulumi.Input[_builtins.str] router_id: The Router ID.
         :param pulumi.Input[_builtins.str] router_type: Router Type. Optional value: VRouter, VBR. Accepting side router interface type only be VRouter.
-        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        :param pulumi.Input[_builtins.str] specification: Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -865,7 +871,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid". Router Interface doesn't support "PrePaid" when region and opposite_region are the same.
+        The billing method of the router interface. Valid values are "PrePaid" and "PostPaid". Default to `PostPaid`. Router Interface doesn't support "PrePaid" when region and `opposite_region` are the same.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -873,7 +879,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the router interface. Length must be 2-80 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
+        Name of the router interface. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         If it is not specified, the default value is interface ID. The name cannot start with http:// and https://.
         """
         return pulumi.get(self, "name")
@@ -892,7 +898,7 @@ class RouterInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.""")
     def opposite_interface_id(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -901,7 +907,7 @@ class RouterInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.""")
     def opposite_interface_owner_id(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_interface_id` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_interface_owner_id")
 
@@ -918,7 +924,7 @@ class RouterInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.""")
     def opposite_router_id(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_router_id` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_router_id")
 
@@ -927,7 +933,7 @@ class RouterInterface(pulumi.CustomResource):
     @_utilities.deprecated("""Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.""")
     def opposite_router_type(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
+        It has been deprecated from version 1.11.0. Use the `opposite_router_type` of the `vpc.RouterInterfaceConnection` resource instead.
         """
         return pulumi.get(self, "opposite_router_type")
 
@@ -935,7 +941,8 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console.
+        The duration that you will buy the resource, in month. It is valid when `instance_charge_type` is `PrePaid`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -968,7 +975,7 @@ class RouterInterface(pulumi.CustomResource):
     @pulumi.getter
     def specification(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specification of router interfaces. It is valid when `role` is `InitiatingSide`. Accepting side's role is default to set as 'Negative'. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
+        Specification of router interfaces. It is valid when `role` is `InitiatingSide`. The accepting side's role defaults to `Negative`. For more about the specification, refer to [Router interface specification](https://www.alibabacloud.com/help/doc-detail/36037.htm).
         """
         return pulumi.get(self, "specification")
 

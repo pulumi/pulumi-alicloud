@@ -50,18 +50,18 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * The data source type. Supported values:
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba Cloud File Storage (NAS).
      * 
      */
     @Import(name="dataSourceType", required=true)
     private Output<String> dataSourceType;
 
     /**
-     * @return The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * @return The data source type. Supported values:
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba Cloud File Storage (NAS).
      * 
      */
     public Output<String> dataSourceType() {
@@ -114,18 +114,14 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/version/&#34;}`.
      * 
      */
     @Import(name="options")
     private @Nullable Output<String> options;
 
     /**
-     * @return The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * @return The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/version/&#34;}`.
      * 
      */
     public Optional<Output<String>> options() {
@@ -134,8 +130,8 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
 
     /**
      * The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     @Import(name="property", required=true)
@@ -143,8 +139,8 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
 
     /**
      * @return The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     public Output<String> property() {
@@ -167,14 +163,24 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The data source type. The default value is USER.
+     * The data source type. Supported values:
+     * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+     * - `ITAG`: A dataset generated from iTAG annotation results.
+     * - `USER`: A user-registered dataset.
+     * 
+     * Default value: `USER`.
      * 
      */
     @Import(name="sourceType")
     private @Nullable Output<String> sourceType;
 
     /**
-     * @return The data source type. The default value is USER.
+     * @return The data source type. Supported values:
+     * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+     * - `ITAG`: A dataset generated from iTAG annotation results.
+     * - `USER`: A user-registered dataset.
+     * 
+     * Default value: `USER`.
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -293,9 +299,9 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param dataSourceType The data source type. The following values are supported:
-         * - OSS: Alibaba Cloud Object Storage (OSS).
-         * - NAS: Alibaba cloud file storage (NAS).
+         * @param dataSourceType The data source type. Supported values:
+         * - `OSS`: Alibaba Cloud Object Storage (OSS).
+         * - `NAS`: Alibaba Cloud File Storage (NAS).
          * 
          * @return builder
          * 
@@ -306,9 +312,9 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param dataSourceType The data source type. The following values are supported:
-         * - OSS: Alibaba Cloud Object Storage (OSS).
-         * - NAS: Alibaba cloud file storage (NAS).
+         * @param dataSourceType The data source type. Supported values:
+         * - `OSS`: Alibaba Cloud Object Storage (OSS).
+         * - `NAS`: Alibaba Cloud File Storage (NAS).
          * 
          * @return builder
          * 
@@ -391,9 +397,7 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param options The extended field, which is of the JsonString type.
-         * 
-         * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+         * @param options The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/version/&#34;}`.
          * 
          * @return builder
          * 
@@ -404,9 +408,7 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param options The extended field, which is of the JsonString type.
-         * 
-         * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+         * @param options The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/version/&#34;}`.
          * 
          * @return builder
          * 
@@ -417,8 +419,8 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
 
         /**
          * @param property The properties of the dataset. The following values are supported:
-         * - FILE: FILE.
-         * - DIRECTORY: folder.
+         * - `FILE`: FILE.
+         * - `DIRECTORY`: folder.
          * 
          * @return builder
          * 
@@ -430,8 +432,8 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
 
         /**
          * @param property The properties of the dataset. The following values are supported:
-         * - FILE: FILE.
-         * - DIRECTORY: folder.
+         * - `FILE`: FILE.
+         * - `DIRECTORY`: folder.
          * 
          * @return builder
          * 
@@ -462,7 +464,12 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param sourceType The data source type. The default value is USER.
+         * @param sourceType The data source type. Supported values:
+         * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+         * - `ITAG`: A dataset generated from iTAG annotation results.
+         * - `USER`: A user-registered dataset.
+         * 
+         * Default value: `USER`.
          * 
          * @return builder
          * 
@@ -473,7 +480,12 @@ public final class WorkspaceDatasetversionArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param sourceType The data source type. The default value is USER.
+         * @param sourceType The data source type. Supported values:
+         * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+         * - `ITAG`: A dataset generated from iTAG annotation results.
+         * - `USER`: A user-registered dataset.
+         * 
+         * Default value: `USER`.
          * 
          * @return builder
          * 

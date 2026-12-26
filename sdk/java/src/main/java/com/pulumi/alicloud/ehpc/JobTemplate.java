@@ -185,14 +185,14 @@ public class JobTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.packagePath);
     }
     /**
-     * The Job Priority.
+     * The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> priority;
 
     /**
-     * @return The Job Priority.
+     * @return The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
      * 
      */
     public Output<Optional<Integer>> priority() {
@@ -297,14 +297,14 @@ public class JobTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.thread);
     }
     /**
-     * The Job of the Environment Variable.
+     * The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{&#34;Name&#34;:&#34;ENV_NAME&#34;,&#34;Value&#34;:&#34;ENV_VALUE&#34;}]`.
      * 
      */
     @Export(name="variables", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> variables;
 
     /**
-     * @return The Job of the Environment Variable.
+     * @return The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{&#34;Name&#34;:&#34;ENV_NAME&#34;,&#34;Value&#34;:&#34;ENV_VALUE&#34;}]`.
      * 
      */
     public Output<Optional<String>> variables() {

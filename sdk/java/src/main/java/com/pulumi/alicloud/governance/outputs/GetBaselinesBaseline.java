@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetBaselinesBaseline {
     /**
-     * @return Baseline ID
+     * @return (String) Baseline ID
      * 
      */
     private String baselineId;
     /**
-     * @return Baseline Name.
+     * @return (String) Baseline Name.
      * 
      */
     private String baselineName;
     /**
-     * @return Baseline Description.
+     * @return (String) Baseline Description.
      * 
      */
     private String description;
 
     private GetBaselinesBaseline() {}
     /**
-     * @return Baseline ID
+     * @return (String) Baseline ID
      * 
      */
     public String baselineId() {
         return this.baselineId;
     }
     /**
-     * @return Baseline Name.
+     * @return (String) Baseline Name.
      * 
      */
     public String baselineName() {
         return this.baselineName;
     }
     /**
-     * @return Baseline Description.
+     * @return (String) Baseline Description.
      * 
      */
     public String description() {

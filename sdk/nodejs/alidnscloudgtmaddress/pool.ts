@@ -85,10 +85,6 @@ export class Pool extends pulumi.CustomResource {
 
     /**
      * Load balancing strategy among addresses in the address pool:
-     * - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-     * - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-     * - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      */
     declare public readonly addressLbStrategy: pulumi.Output<string | undefined>;
     /**
@@ -97,28 +93,20 @@ export class Pool extends pulumi.CustomResource {
     declare public readonly addressPoolName: pulumi.Output<string>;
     /**
      * Address pool type:
-     * - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-     * - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-     * - domain: Indicates that the service address to be resolved is a domain name.
+     * - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+     * - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
      */
     declare public readonly addressPoolType: pulumi.Output<string>;
     /**
-     * Creation time of the address pool.
+     * (String) Creation time of the address pool.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * Enable status of the address pool:
-     * - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-     * - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
      */
     declare public readonly enableStatus: pulumi.Output<string>;
     /**
      * Conditions for determining the health status of the address pool:
-     * - any_ok: At least one address in the address pool is available.
-     * - p30_ok: At least 30% of the addresses in the address pool are available.
-     * - p50_ok: At least 50% of the addresses in the address pool are available.
-     * - p70_ok: At least 70% of the addresses in the address pool are available.
-     * - all_ok: All addresses in the address pool are available.
      */
     declare public readonly healthJudgement: pulumi.Output<string>;
     /**
@@ -127,8 +115,6 @@ export class Pool extends pulumi.CustomResource {
     declare public readonly remark: pulumi.Output<string | undefined>;
     /**
      * Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
      */
     declare public readonly sequenceLbStrategyMode: pulumi.Output<string | undefined>;
 
@@ -187,10 +173,6 @@ export class Pool extends pulumi.CustomResource {
 export interface PoolState {
     /**
      * Load balancing strategy among addresses in the address pool:
-     * - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-     * - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-     * - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      */
     addressLbStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -199,28 +181,20 @@ export interface PoolState {
     addressPoolName?: pulumi.Input<string | undefined>;
     /**
      * Address pool type:
-     * - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-     * - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-     * - domain: Indicates that the service address to be resolved is a domain name.
+     * - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+     * - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
      */
     addressPoolType?: pulumi.Input<string | undefined>;
     /**
-     * Creation time of the address pool.
+     * (String) Creation time of the address pool.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * Enable status of the address pool:
-     * - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-     * - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
      */
     enableStatus?: pulumi.Input<string | undefined>;
     /**
      * Conditions for determining the health status of the address pool:
-     * - any_ok: At least one address in the address pool is available.
-     * - p30_ok: At least 30% of the addresses in the address pool are available.
-     * - p50_ok: At least 50% of the addresses in the address pool are available.
-     * - p70_ok: At least 70% of the addresses in the address pool are available.
-     * - all_ok: All addresses in the address pool are available.
      */
     healthJudgement?: pulumi.Input<string | undefined>;
     /**
@@ -229,8 +203,6 @@ export interface PoolState {
     remark?: pulumi.Input<string | undefined>;
     /**
      * Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
      */
     sequenceLbStrategyMode?: pulumi.Input<string | undefined>;
 }
@@ -241,10 +213,6 @@ export interface PoolState {
 export interface PoolArgs {
     /**
      * Load balancing strategy among addresses in the address pool:
-     * - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-     * - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-     * - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      */
     addressLbStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -253,24 +221,16 @@ export interface PoolArgs {
     addressPoolName: pulumi.Input<string>;
     /**
      * Address pool type:
-     * - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-     * - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-     * - domain: Indicates that the service address to be resolved is a domain name.
+     * - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+     * - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
      */
     addressPoolType: pulumi.Input<string>;
     /**
      * Enable status of the address pool:
-     * - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-     * - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
      */
     enableStatus: pulumi.Input<string>;
     /**
      * Conditions for determining the health status of the address pool:
-     * - any_ok: At least one address in the address pool is available.
-     * - p30_ok: At least 30% of the addresses in the address pool are available.
-     * - p50_ok: At least 50% of the addresses in the address pool are available.
-     * - p70_ok: At least 70% of the addresses in the address pool are available.
-     * - all_ok: All addresses in the address pool are available.
      */
     healthJudgement: pulumi.Input<string>;
     /**
@@ -279,8 +239,6 @@ export interface PoolArgs {
     remark?: pulumi.Input<string | undefined>;
     /**
      * Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
      */
     sequenceLbStrategyMode?: pulumi.Input<string | undefined>;
 }

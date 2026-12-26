@@ -89,21 +89,25 @@ type PrometheusInstance struct {
 
 	// The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
 	ArchiveDuration pulumi.IntPtrOutput `pulumi:"archiveDuration"`
-	// The policy for password-free read access.
+	// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy pulumi.StringPtrOutput `pulumi:"authFreeReadPolicy"`
-	// The policy for password-free write access.
+	// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
 	AuthFreeWritePolicy pulumi.StringPtrOutput `pulumi:"authFreeWritePolicy"`
-	// Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+	// (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead pulumi.BoolPtrOutput `pulumi:"enableAuthFreeRead"`
 	// Specifies whether to enable password-free write access. Valid values: `true`, `false`.
 	EnableAuthFreeWrite pulumi.BoolPtrOutput `pulumi:"enableAuthFreeWrite"`
-	// Payment Type.
+	// (String) Payment Type.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The name of the instance.
 	PrometheusInstanceName pulumi.StringOutput `pulumi:"prometheusInstanceName"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The storage duration of the instance in days.
 	StorageDuration pulumi.IntOutput `pulumi:"storageDuration"`
@@ -149,21 +153,25 @@ func GetPrometheusInstance(ctx *pulumi.Context,
 type prometheusInstanceState struct {
 	// The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
 	ArchiveDuration *int `pulumi:"archiveDuration"`
-	// The policy for password-free read access.
+	// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy *string `pulumi:"authFreeReadPolicy"`
-	// The policy for password-free write access.
+	// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
 	AuthFreeWritePolicy *string `pulumi:"authFreeWritePolicy"`
-	// Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+	// (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead *bool `pulumi:"enableAuthFreeRead"`
 	// Specifies whether to enable password-free write access. Valid values: `true`, `false`.
 	EnableAuthFreeWrite *bool `pulumi:"enableAuthFreeWrite"`
-	// Payment Type.
+	// (String) Payment Type.
 	PaymentType *string `pulumi:"paymentType"`
 	// The name of the instance.
 	PrometheusInstanceName *string `pulumi:"prometheusInstanceName"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
 	// The storage duration of the instance in days.
 	StorageDuration *int `pulumi:"storageDuration"`
@@ -174,21 +182,25 @@ type prometheusInstanceState struct {
 type PrometheusInstanceState struct {
 	// The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
 	ArchiveDuration pulumi.IntPtrInput
-	// The policy for password-free read access.
+	// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy pulumi.StringPtrInput
-	// The policy for password-free write access.
+	// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
 	AuthFreeWritePolicy pulumi.StringPtrInput
-	// Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+	// (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead pulumi.BoolPtrInput
 	// Specifies whether to enable password-free write access. Valid values: `true`, `false`.
 	EnableAuthFreeWrite pulumi.BoolPtrInput
-	// Payment Type.
+	// (String) Payment Type.
 	PaymentType pulumi.StringPtrInput
 	// The name of the instance.
 	PrometheusInstanceName pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
 	// The storage duration of the instance in days.
 	StorageDuration pulumi.IntPtrInput
@@ -209,9 +221,13 @@ func PrometheusInstanceExists(ctx *pulumi.Context,
 type prometheusInstanceArgs struct {
 	// The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
 	ArchiveDuration *int `pulumi:"archiveDuration"`
-	// The policy for password-free read access.
+	// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy *string `pulumi:"authFreeReadPolicy"`
-	// The policy for password-free write access.
+	// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
 	AuthFreeWritePolicy *string `pulumi:"authFreeWritePolicy"`
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead *bool `pulumi:"enableAuthFreeRead"`
@@ -229,9 +245,13 @@ type prometheusInstanceArgs struct {
 type PrometheusInstanceArgs struct {
 	// The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
 	ArchiveDuration pulumi.IntPtrInput
-	// The policy for password-free read access.
+	// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 	AuthFreeReadPolicy pulumi.StringPtrInput
-	// The policy for password-free write access.
+	// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+	// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+	// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
 	AuthFreeWritePolicy pulumi.StringPtrInput
 	// Specifies whether to enable password-free read access. Valid values: `true`, `false`.
 	EnableAuthFreeRead pulumi.BoolPtrInput
@@ -337,17 +357,21 @@ func (o PrometheusInstanceOutput) ArchiveDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.IntPtrOutput { return v.ArchiveDuration }).(pulumi.IntPtrOutput)
 }
 
-// The policy for password-free read access.
+// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
 func (o PrometheusInstanceOutput) AuthFreeReadPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.StringPtrOutput { return v.AuthFreeReadPolicy }).(pulumi.StringPtrOutput)
 }
 
-// The policy for password-free write access.
+// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
 func (o PrometheusInstanceOutput) AuthFreeWritePolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.StringPtrOutput { return v.AuthFreeWritePolicy }).(pulumi.StringPtrOutput)
 }
 
-// Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+// (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
 func (o PrometheusInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -362,7 +386,7 @@ func (o PrometheusInstanceOutput) EnableAuthFreeWrite() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.BoolPtrOutput { return v.EnableAuthFreeWrite }).(pulumi.BoolPtrOutput)
 }
 
-// Payment Type.
+// (String) Payment Type.
 func (o PrometheusInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -372,7 +396,7 @@ func (o PrometheusInstanceOutput) PrometheusInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.StringOutput { return v.PrometheusInstanceName }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o PrometheusInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusInstance) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

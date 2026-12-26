@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAlidnsDomainGroupsGroup {
     /**
-     * @return Number of domain names in the group.
+     * @return (Int) Number of domain names in the group.
      * 
      */
     private Integer domainCount;
     /**
-     * @return Id of the domain group.
+     * @return (String) Id of the domain group.
      * 
      */
     private String groupId;
     /**
-     * @return The name of the domain group.
+     * @return (String) The name of the domain group.
      * 
      */
     private String groupName;
     /**
-     * @return Id of the instance.
+     * @return (String) Id of the instance.
      * 
      */
     private String id;
 
     private GetAlidnsDomainGroupsGroup() {}
     /**
-     * @return Number of domain names in the group.
+     * @return (Int) Number of domain names in the group.
      * 
      */
     public Integer domainCount() {
         return this.domainCount;
     }
     /**
-     * @return Id of the domain group.
+     * @return (String) Id of the domain group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The name of the domain group.
+     * @return (String) The name of the domain group.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return Id of the instance.
+     * @return (String) Id of the instance.
      * 
      */
     public String id() {

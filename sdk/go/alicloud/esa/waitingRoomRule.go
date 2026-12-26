@@ -117,7 +117,7 @@ type WaitingRoomRule struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Waiting room ID, used to identify a specific waiting room. It can be obtained by calling the [listwaitingroom](https://help.aliyun.com/document_detail/2850279.html) interface.
 	WaitingRoomId pulumi.StringOutput `pulumi:"waitingRoomId"`
-	// The rule ID, which can be used to query a specific rule.
+	// (Int) The rule ID, which can be used to query a specific rule.
 	WaitingRoomRuleId pulumi.IntOutput `pulumi:"waitingRoomRuleId"`
 }
 
@@ -178,7 +178,7 @@ type waitingRoomRuleState struct {
 	Status *string `pulumi:"status"`
 	// Waiting room ID, used to identify a specific waiting room. It can be obtained by calling the [listwaitingroom](https://help.aliyun.com/document_detail/2850279.html) interface.
 	WaitingRoomId *string `pulumi:"waitingRoomId"`
-	// The rule ID, which can be used to query a specific rule.
+	// (Int) The rule ID, which can be used to query a specific rule.
 	WaitingRoomRuleId *int `pulumi:"waitingRoomRuleId"`
 }
 
@@ -195,7 +195,7 @@ type WaitingRoomRuleState struct {
 	Status pulumi.StringPtrInput
 	// Waiting room ID, used to identify a specific waiting room. It can be obtained by calling the [listwaitingroom](https://help.aliyun.com/document_detail/2850279.html) interface.
 	WaitingRoomId pulumi.StringPtrInput
-	// The rule ID, which can be used to query a specific rule.
+	// (Int) The rule ID, which can be used to query a specific rule.
 	WaitingRoomRuleId pulumi.IntPtrInput
 }
 
@@ -354,7 +354,7 @@ func (o WaitingRoomRuleOutput) WaitingRoomId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WaitingRoomRule) pulumi.StringOutput { return v.WaitingRoomId }).(pulumi.StringOutput)
 }
 
-// The rule ID, which can be used to query a specific rule.
+// (Int) The rule ID, which can be used to query a specific rule.
 func (o WaitingRoomRuleOutput) WaitingRoomRuleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *WaitingRoomRule) pulumi.IntOutput { return v.WaitingRoomRuleId }).(pulumi.IntOutput)
 }

@@ -13,9 +13,9 @@ import (
 
 // Using this data source can open DCDN service automatically. If the service has been opened, it will return opened.
 //
-// For information about DCDN and how to use it, see [What is DCDN](https://help.aliyun.com/document_detail/197288.html).
+// For information about DCDN and how to use it, see [What is DCDN](https://www.alibabacloud.com/help/document_detail/197288.html).
 //
-// > **NOTE:** Available in v1.111.0+
+// > **NOTE:** Available since v1.111.0.
 //
 // ## Example Usage
 //
@@ -65,7 +65,7 @@ type GetServiceResult struct {
 	Enable *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -110,7 +110,7 @@ func (o GetServiceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetServiceResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }

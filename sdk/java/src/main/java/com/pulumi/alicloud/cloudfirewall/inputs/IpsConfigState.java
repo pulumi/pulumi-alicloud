@@ -17,18 +17,14 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
     public static final IpsConfigState Empty = new IpsConfigState();
 
     /**
-     * Basic rule switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Basic rule switch. Valid values:
      * 
      */
     @Import(name="basicRules")
     private @Nullable Output<Integer> basicRules;
 
     /**
-     * @return Basic rule switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * @return Basic rule switch. Valid values:
      * 
      */
     public Optional<Output<Integer>> basicRules() {
@@ -36,18 +32,14 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Threat intelligence. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Threat intelligence. Valid values:
      * 
      */
     @Import(name="ctiRules")
     private @Nullable Output<Integer> ctiRules;
 
     /**
-     * @return Threat intelligence. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * @return Threat intelligence. Valid values:
      * 
      */
     public Optional<Output<Integer>> ctiRules() {
@@ -70,14 +62,14 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Sensitive data detection Daily detection traffic limit. Defaults to 0.
+     * Sensitive data detection Daily detection traffic limit. Defaults to `0`.
      * 
      */
     @Import(name="maxSdl")
     private @Nullable Output<Integer> maxSdl;
 
     /**
-     * @return Sensitive data detection Daily detection traffic limit. Defaults to 0.
+     * @return Sensitive data detection Daily detection traffic limit. Defaults to `0`.
      * 
      */
     public Optional<Output<Integer>> maxSdl() {
@@ -85,18 +77,14 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Virtual patch switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * Virtual patch switch. Valid values:
      * 
      */
     @Import(name="patchRules")
     private @Nullable Output<Integer> patchRules;
 
     /**
-     * @return Virtual patch switch. Value:
-     * - 1: Open.
-     * - 0: Closed (Default).
+     * @return Virtual patch switch. Valid values:
      * 
      */
     public Optional<Output<Integer>> patchRules() {
@@ -104,20 +92,14 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IPS rule Group. Value:
-     * - 1: loose rule Group.
-     * - 2: Medium rule Group.
-     * - 3: Strict rule groups.
+     * The IPS rule group. Supported values:
      * 
      */
     @Import(name="ruleClass")
     private @Nullable Output<Integer> ruleClass;
 
     /**
-     * @return The IPS rule Group. Value:
-     * - 1: loose rule Group.
-     * - 2: Medium rule Group.
-     * - 3: Strict rule groups.
+     * @return The IPS rule group. Supported values:
      * 
      */
     public Optional<Output<Integer>> ruleClass() {
@@ -125,18 +107,14 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IPS defense mode. Value:
-     * - 1: Intercept mode.
-     * - 0: Observation mode (Default).
+     * The IPS defense mode. Supported values:
      * 
      */
     @Import(name="runMode")
     private @Nullable Output<Integer> runMode;
 
     /**
-     * @return IPS defense mode. Value:
-     * - 1: Intercept mode.
-     * - 0: Observation mode (Default).
+     * @return The IPS defense mode. Supported values:
      * 
      */
     public Optional<Output<Integer>> runMode() {
@@ -174,9 +152,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param basicRules Basic rule switch. Value:
-         * - 1: Open.
-         * - 0: Closed (Default).
+         * @param basicRules Basic rule switch. Valid values:
          * 
          * @return builder
          * 
@@ -187,9 +163,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param basicRules Basic rule switch. Value:
-         * - 1: Open.
-         * - 0: Closed (Default).
+         * @param basicRules Basic rule switch. Valid values:
          * 
          * @return builder
          * 
@@ -199,9 +173,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ctiRules Threat intelligence. Value:
-         * - 1: Open.
-         * - 0: Closed (Default).
+         * @param ctiRules Threat intelligence. Valid values:
          * 
          * @return builder
          * 
@@ -212,9 +184,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ctiRules Threat intelligence. Value:
-         * - 1: Open.
-         * - 0: Closed (Default).
+         * @param ctiRules Threat intelligence. Valid values:
          * 
          * @return builder
          * 
@@ -245,7 +215,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSdl Sensitive data detection Daily detection traffic limit. Defaults to 0.
+         * @param maxSdl Sensitive data detection Daily detection traffic limit. Defaults to `0`.
          * 
          * @return builder
          * 
@@ -256,7 +226,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSdl Sensitive data detection Daily detection traffic limit. Defaults to 0.
+         * @param maxSdl Sensitive data detection Daily detection traffic limit. Defaults to `0`.
          * 
          * @return builder
          * 
@@ -266,9 +236,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param patchRules Virtual patch switch. Value:
-         * - 1: Open.
-         * - 0: Closed (Default).
+         * @param patchRules Virtual patch switch. Valid values:
          * 
          * @return builder
          * 
@@ -279,9 +247,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param patchRules Virtual patch switch. Value:
-         * - 1: Open.
-         * - 0: Closed (Default).
+         * @param patchRules Virtual patch switch. Valid values:
          * 
          * @return builder
          * 
@@ -291,10 +257,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleClass The IPS rule Group. Value:
-         * - 1: loose rule Group.
-         * - 2: Medium rule Group.
-         * - 3: Strict rule groups.
+         * @param ruleClass The IPS rule group. Supported values:
          * 
          * @return builder
          * 
@@ -305,10 +268,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleClass The IPS rule Group. Value:
-         * - 1: loose rule Group.
-         * - 2: Medium rule Group.
-         * - 3: Strict rule groups.
+         * @param ruleClass The IPS rule group. Supported values:
          * 
          * @return builder
          * 
@@ -318,9 +278,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runMode IPS defense mode. Value:
-         * - 1: Intercept mode.
-         * - 0: Observation mode (Default).
+         * @param runMode The IPS defense mode. Supported values:
          * 
          * @return builder
          * 
@@ -331,9 +289,7 @@ public final class IpsConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runMode IPS defense mode. Value:
-         * - 1: Intercept mode.
-         * - 0: Observation mode (Default).
+         * @param runMode The IPS defense mode. Supported values:
          * 
          * @return builder
          * 

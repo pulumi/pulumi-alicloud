@@ -69,7 +69,7 @@ class _InternetEndpointState:
 
         :param pulumi.Input[Sequence[pulumi.Input['InternetEndpointEntryArgs']]] entries: The ACL entries of the Internet endpoint. See `entries` below.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry Enterprise Edition instance.
-        :param pulumi.Input[_builtins.str] status: The status of the Internet endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Internet endpoint.
         """
         if entries is not None:
             pulumi.set(__self__, "entries", entries)
@@ -106,7 +106,7 @@ class _InternetEndpointState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Internet endpoint.
+        (String) The status of the Internet endpoint.
         """
         return pulumi.get(self, "status")
 
@@ -288,7 +288,7 @@ class InternetEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InternetEndpointEntryArgs', 'InternetEndpointEntryArgsDict', 'outputs.InternetEndpointEntry']]]] entries: The ACL entries of the Internet endpoint. See `entries` below.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry Enterprise Edition instance.
-        :param pulumi.Input[_builtins.str] status: The status of the Internet endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Internet endpoint.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -331,7 +331,7 @@ class InternetEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Internet endpoint.
+        (String) The status of the Internet endpoint.
         """
         return pulumi.get(self, "status")
 

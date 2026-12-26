@@ -157,14 +157,14 @@ public class OriginPool extends com.pulumi.resources.CustomResource {
         return this.enabled;
     }
     /**
-     * OriginPool Id
+     * (String) OriginPool Id
      * 
      */
     @Export(name="originPoolId", refs={String.class}, tree="[0]")
     private Output<String> originPoolId;
 
     /**
-     * @return OriginPool Id
+     * @return (String) OriginPool Id
      * 
      */
     public Output<String> originPoolId() {

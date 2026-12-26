@@ -66,7 +66,7 @@ class _KvNamespaceState:
 
         :param pulumi.Input[_builtins.str] description: Namespace description information
         :param pulumi.Input[_builtins.str] namespace: Namespace name. The name can contain letters, digits, hyphens (-), and underscores (_).
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -103,7 +103,7 @@ class _KvNamespaceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -156,7 +156,7 @@ class KvNamespace(pulumi.CustomResource):
         Dcdn Kv Namespace can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_dcdn_kv_namespace.example 
+        $ terraform import alicloud_dcdn_kv_namespace.example
         ```
 
 
@@ -206,7 +206,7 @@ class KvNamespace(pulumi.CustomResource):
         Dcdn Kv Namespace can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_dcdn_kv_namespace.example 
+        $ terraform import alicloud_dcdn_kv_namespace.example
         ```
 
 
@@ -265,7 +265,7 @@ class KvNamespace(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Namespace description information
         :param pulumi.Input[_builtins.str] namespace: Namespace name. The name can contain letters, digits, hyphens (-), and underscores (_).
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -308,7 +308,7 @@ class KvNamespace(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

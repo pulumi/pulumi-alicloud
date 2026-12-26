@@ -78,14 +78,14 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The instance dba nickname.
+     * (String) The instance dba nickname.
      * 
      */
     @Import(name="dbaNickName")
     private @Nullable Output<String> dbaNickName;
 
     /**
-     * @return The instance dba nickname.
+     * @return (String) The instance dba nickname.
      * 
      */
     public Optional<Output<String>> dbaNickName() {
@@ -356,7 +356,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
     /**
      * Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      * 
-     * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      * 
      */
     @Import(name="sellTrust")
@@ -365,7 +365,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
     /**
      * @return Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      * 
-     * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      * 
      */
     public Optional<Output<Boolean>> sellTrust() {
@@ -403,7 +403,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * It has been deprecated from provider version 1.100.0 and &#39;status&#39; instead.
+     * It has been deprecated from provider version 1.100.0 and `status` instead.
      * 
      * @deprecated Field &#39;state&#39; has been deprecated from version 1.100.0. Use &#39;status&#39; instead.
      * 
@@ -413,7 +413,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
     private @Nullable Output<String> state;
 
     /**
-     * @return It has been deprecated from provider version 1.100.0 and &#39;status&#39; instead.
+     * @return It has been deprecated from provider version 1.100.0 and `status` instead.
      * 
      * @deprecated Field &#39;state&#39; has been deprecated from version 1.100.0. Use &#39;status&#39; instead.
      * 
@@ -424,14 +424,14 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The instance status.
+     * (String) The instance status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -621,7 +621,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbaNickName The instance dba nickname.
+         * @param dbaNickName (String) The instance dba nickname.
          * 
          * @return builder
          * 
@@ -632,7 +632,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbaNickName The instance dba nickname.
+         * @param dbaNickName (String) The instance dba nickname.
          * 
          * @return builder
          * 
@@ -1007,7 +1007,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         /**
          * @param sellTrust Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
          * 
-         * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+         * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
          * 
          * @return builder
          * 
@@ -1020,7 +1020,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         /**
          * @param sellTrust Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
          * 
-         * ~&gt;**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+         * &gt; **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
          * 
          * @return builder
          * 
@@ -1072,7 +1072,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param state It has been deprecated from provider version 1.100.0 and &#39;status&#39; instead.
+         * @param state It has been deprecated from provider version 1.100.0 and `status` instead.
          * 
          * @return builder
          * 
@@ -1086,7 +1086,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param state It has been deprecated from provider version 1.100.0 and &#39;status&#39; instead.
+         * @param state It has been deprecated from provider version 1.100.0 and `status` instead.
          * 
          * @return builder
          * 
@@ -1099,7 +1099,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) The instance status.
          * 
          * @return builder
          * 
@@ -1110,7 +1110,7 @@ public final class EnterpriseInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) The instance status.
          * 
          * @return builder
          * 

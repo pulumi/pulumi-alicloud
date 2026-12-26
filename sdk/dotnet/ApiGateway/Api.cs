@@ -149,7 +149,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public partial class Api : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the api of api gateway.
+        /// (String) The ID of the api of api gateway.
         /// </summary>
         [Output("apiId")]
         public Output<string> ApiId { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string> AppCodeAuthType { get; private set; } = null!;
 
         /// <summary>
-        /// The authorization Type including APP and ANONYMOUS. Defaults to null.
+        /// The authorization Type including APP and ANONYMOUS. Defaults to `Null`.
         /// </summary>
         [Output("authType")]
         public Output<string> AuthType { get; private set; } = null!;
@@ -179,19 +179,25 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string?> BackendId { get; private set; } = null!;
 
         /// <summary>
-        /// constant_parameters defines the constant parameters of the api. See `ConstantParameters` below.
+        /// `ConstantParameters` defines the constant parameters of the api. See `ConstantParameters` below.
         /// </summary>
         [Output("constantParameters")]
         public Output<ImmutableArray<Outputs.ApiConstantParameter>> ConstantParameters { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the api. Defaults to null.
+        /// The description of the api. Defaults to `Null`.
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// fc_service_config defines the config when ServiceType selected 'FunctionCompute'. See `FcServiceConfig` below.
+        /// Specifies whether to disable internet access to the API. If set to `True`, the API can only be called through the internal network. If set to `False`, the API can be called from both the internet and the internal network.
+        /// </summary>
+        [Output("disableInternet")]
+        public Output<bool?> DisableInternet { get; private set; } = null!;
+
+        /// <summary>
+        /// `FcServiceConfig` defines the config when `ServiceType` selected `FunctionCompute`. See `FcServiceConfig` below.
         /// </summary>
         [Output("fcServiceConfig")]
         public Output<Outputs.ApiFcServiceConfig?> FcServiceConfig { get; private set; } = null!;
@@ -203,49 +209,49 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<bool> ForceNonceCheck { get; private set; } = null!;
 
         /// <summary>
-        /// The api gateway that the api belongs to. Defaults to null.
+        /// The api gateway that the api belongs to. Defaults to `Null`.
         /// </summary>
         [Output("groupId")]
         public Output<string> GroupId { get; private set; } = null!;
 
         /// <summary>
-        /// http_service_config defines the config when ServiceType selected 'HTTP'. See `HttpServiceConfig` below.
+        /// `HttpServiceConfig` defines the config when `ServiceType` selected `HTTP`. See `HttpServiceConfig` below.
         /// </summary>
         [Output("httpServiceConfig")]
         public Output<Outputs.ApiHttpServiceConfig?> HttpServiceConfig { get; private set; } = null!;
 
         /// <summary>
-        /// http_vpc_service_config defines the config when ServiceType selected 'HTTP-VPC'. See `HttpVpcServiceConfig` below.
+        /// `HttpVpcServiceConfig` defines the config when `ServiceType` selected `HTTP-VPC`. See `HttpVpcServiceConfig` below.
         /// </summary>
         [Output("httpVpcServiceConfig")]
         public Output<Outputs.ApiHttpVpcServiceConfig?> HttpVpcServiceConfig { get; private set; } = null!;
 
         /// <summary>
-        /// http_service_config defines the config when ServiceType selected 'MOCK'. See `MockServiceConfig` below.
+        /// `HttpServiceConfig` defines the config when `ServiceType` selected `MOCK`. See `MockServiceConfig` below.
         /// </summary>
         [Output("mockServiceConfig")]
         public Output<Outputs.ApiMockServiceConfig?> MockServiceConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the api gateway api. Defaults to null.
+        /// The name of the api gateway api. Defaults to `Null`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Request_config defines how users can send requests to your API. See `RequestConfig` below.
+        /// The `RequestConfig` block defines how users can send requests to your API. See `RequestConfig` below.
         /// </summary>
         [Output("requestConfig")]
         public Output<Outputs.ApiRequestConfig> RequestConfig { get; private set; } = null!;
 
         /// <summary>
-        /// request_parameters defines the request parameters of the api. See `RequestParameters` below.
+        /// `RequestParameters` defines the request parameters of the api. See `RequestParameters` below.
         /// </summary>
         [Output("requestParameters")]
         public Output<ImmutableArray<Outputs.ApiRequestParameter>> RequestParameters { get; private set; } = null!;
 
         /// <summary>
-        /// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        /// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         /// </summary>
         [Output("serviceType")]
         public Output<string> ServiceType { get; private set; } = null!;
@@ -257,7 +263,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<ImmutableArray<string>> StageNames { get; private set; } = null!;
 
         /// <summary>
-        /// system_parameters defines the system parameters of the api. See `SystemParameters` below.
+        /// `SystemParameters` defines the system parameters of the api. See `SystemParameters` below.
         /// </summary>
         [Output("systemParameters")]
         public Output<ImmutableArray<Outputs.ApiSystemParameter>> SystemParameters { get; private set; } = null!;
@@ -315,7 +321,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? AppCodeAuthType { get; set; }
 
         /// <summary>
-        /// The authorization Type including APP and ANONYMOUS. Defaults to null.
+        /// The authorization Type including APP and ANONYMOUS. Defaults to `Null`.
         /// </summary>
         [Input("authType", required: true)]
         public Input<string> AuthType { get; set; } = null!;
@@ -336,7 +342,7 @@ namespace Pulumi.AliCloud.ApiGateway
         private InputList<Inputs.ApiConstantParameterArgs>? _constantParameters;
 
         /// <summary>
-        /// constant_parameters defines the constant parameters of the api. See `ConstantParameters` below.
+        /// `ConstantParameters` defines the constant parameters of the api. See `ConstantParameters` below.
         /// </summary>
         public InputList<Inputs.ApiConstantParameterArgs> ConstantParameters
         {
@@ -345,13 +351,19 @@ namespace Pulumi.AliCloud.ApiGateway
         }
 
         /// <summary>
-        /// The description of the api. Defaults to null.
+        /// The description of the api. Defaults to `Null`.
         /// </summary>
         [Input("description", required: true)]
         public Input<string> Description { get; set; } = null!;
 
         /// <summary>
-        /// fc_service_config defines the config when ServiceType selected 'FunctionCompute'. See `FcServiceConfig` below.
+        /// Specifies whether to disable internet access to the API. If set to `True`, the API can only be called through the internal network. If set to `False`, the API can be called from both the internet and the internal network.
+        /// </summary>
+        [Input("disableInternet")]
+        public Input<bool>? DisableInternet { get; set; }
+
+        /// <summary>
+        /// `FcServiceConfig` defines the config when `ServiceType` selected `FunctionCompute`. See `FcServiceConfig` below.
         /// </summary>
         [Input("fcServiceConfig")]
         public Input<Inputs.ApiFcServiceConfigArgs>? FcServiceConfig { get; set; }
@@ -363,37 +375,37 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<bool>? ForceNonceCheck { get; set; }
 
         /// <summary>
-        /// The api gateway that the api belongs to. Defaults to null.
+        /// The api gateway that the api belongs to. Defaults to `Null`.
         /// </summary>
         [Input("groupId", required: true)]
         public Input<string> GroupId { get; set; } = null!;
 
         /// <summary>
-        /// http_service_config defines the config when ServiceType selected 'HTTP'. See `HttpServiceConfig` below.
+        /// `HttpServiceConfig` defines the config when `ServiceType` selected `HTTP`. See `HttpServiceConfig` below.
         /// </summary>
         [Input("httpServiceConfig")]
         public Input<Inputs.ApiHttpServiceConfigArgs>? HttpServiceConfig { get; set; }
 
         /// <summary>
-        /// http_vpc_service_config defines the config when ServiceType selected 'HTTP-VPC'. See `HttpVpcServiceConfig` below.
+        /// `HttpVpcServiceConfig` defines the config when `ServiceType` selected `HTTP-VPC`. See `HttpVpcServiceConfig` below.
         /// </summary>
         [Input("httpVpcServiceConfig")]
         public Input<Inputs.ApiHttpVpcServiceConfigArgs>? HttpVpcServiceConfig { get; set; }
 
         /// <summary>
-        /// http_service_config defines the config when ServiceType selected 'MOCK'. See `MockServiceConfig` below.
+        /// `HttpServiceConfig` defines the config when `ServiceType` selected `MOCK`. See `MockServiceConfig` below.
         /// </summary>
         [Input("mockServiceConfig")]
         public Input<Inputs.ApiMockServiceConfigArgs>? MockServiceConfig { get; set; }
 
         /// <summary>
-        /// The name of the api gateway api. Defaults to null.
+        /// The name of the api gateway api. Defaults to `Null`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Request_config defines how users can send requests to your API. See `RequestConfig` below.
+        /// The `RequestConfig` block defines how users can send requests to your API. See `RequestConfig` below.
         /// </summary>
         [Input("requestConfig", required: true)]
         public Input<Inputs.ApiRequestConfigArgs> RequestConfig { get; set; } = null!;
@@ -402,7 +414,7 @@ namespace Pulumi.AliCloud.ApiGateway
         private InputList<Inputs.ApiRequestParameterArgs>? _requestParameters;
 
         /// <summary>
-        /// request_parameters defines the request parameters of the api. See `RequestParameters` below.
+        /// `RequestParameters` defines the request parameters of the api. See `RequestParameters` below.
         /// </summary>
         public InputList<Inputs.ApiRequestParameterArgs> RequestParameters
         {
@@ -411,7 +423,7 @@ namespace Pulumi.AliCloud.ApiGateway
         }
 
         /// <summary>
-        /// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        /// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         /// </summary>
         [Input("serviceType", required: true)]
         public Input<string> ServiceType { get; set; } = null!;
@@ -432,7 +444,7 @@ namespace Pulumi.AliCloud.ApiGateway
         private InputList<Inputs.ApiSystemParameterArgs>? _systemParameters;
 
         /// <summary>
-        /// system_parameters defines the system parameters of the api. See `SystemParameters` below.
+        /// `SystemParameters` defines the system parameters of the api. See `SystemParameters` below.
         /// </summary>
         public InputList<Inputs.ApiSystemParameterArgs> SystemParameters
         {
@@ -449,7 +461,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class ApiState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the api of api gateway.
+        /// (String) The ID of the api of api gateway.
         /// </summary>
         [Input("apiId")]
         public Input<string>? ApiId { get; set; }
@@ -461,7 +473,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? AppCodeAuthType { get; set; }
 
         /// <summary>
-        /// The authorization Type including APP and ANONYMOUS. Defaults to null.
+        /// The authorization Type including APP and ANONYMOUS. Defaults to `Null`.
         /// </summary>
         [Input("authType")]
         public Input<string>? AuthType { get; set; }
@@ -482,7 +494,7 @@ namespace Pulumi.AliCloud.ApiGateway
         private InputList<Inputs.ApiConstantParameterGetArgs>? _constantParameters;
 
         /// <summary>
-        /// constant_parameters defines the constant parameters of the api. See `ConstantParameters` below.
+        /// `ConstantParameters` defines the constant parameters of the api. See `ConstantParameters` below.
         /// </summary>
         public InputList<Inputs.ApiConstantParameterGetArgs> ConstantParameters
         {
@@ -491,13 +503,19 @@ namespace Pulumi.AliCloud.ApiGateway
         }
 
         /// <summary>
-        /// The description of the api. Defaults to null.
+        /// The description of the api. Defaults to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// fc_service_config defines the config when ServiceType selected 'FunctionCompute'. See `FcServiceConfig` below.
+        /// Specifies whether to disable internet access to the API. If set to `True`, the API can only be called through the internal network. If set to `False`, the API can be called from both the internet and the internal network.
+        /// </summary>
+        [Input("disableInternet")]
+        public Input<bool>? DisableInternet { get; set; }
+
+        /// <summary>
+        /// `FcServiceConfig` defines the config when `ServiceType` selected `FunctionCompute`. See `FcServiceConfig` below.
         /// </summary>
         [Input("fcServiceConfig")]
         public Input<Inputs.ApiFcServiceConfigGetArgs>? FcServiceConfig { get; set; }
@@ -509,37 +527,37 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<bool>? ForceNonceCheck { get; set; }
 
         /// <summary>
-        /// The api gateway that the api belongs to. Defaults to null.
+        /// The api gateway that the api belongs to. Defaults to `Null`.
         /// </summary>
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
-        /// http_service_config defines the config when ServiceType selected 'HTTP'. See `HttpServiceConfig` below.
+        /// `HttpServiceConfig` defines the config when `ServiceType` selected `HTTP`. See `HttpServiceConfig` below.
         /// </summary>
         [Input("httpServiceConfig")]
         public Input<Inputs.ApiHttpServiceConfigGetArgs>? HttpServiceConfig { get; set; }
 
         /// <summary>
-        /// http_vpc_service_config defines the config when ServiceType selected 'HTTP-VPC'. See `HttpVpcServiceConfig` below.
+        /// `HttpVpcServiceConfig` defines the config when `ServiceType` selected `HTTP-VPC`. See `HttpVpcServiceConfig` below.
         /// </summary>
         [Input("httpVpcServiceConfig")]
         public Input<Inputs.ApiHttpVpcServiceConfigGetArgs>? HttpVpcServiceConfig { get; set; }
 
         /// <summary>
-        /// http_service_config defines the config when ServiceType selected 'MOCK'. See `MockServiceConfig` below.
+        /// `HttpServiceConfig` defines the config when `ServiceType` selected `MOCK`. See `MockServiceConfig` below.
         /// </summary>
         [Input("mockServiceConfig")]
         public Input<Inputs.ApiMockServiceConfigGetArgs>? MockServiceConfig { get; set; }
 
         /// <summary>
-        /// The name of the api gateway api. Defaults to null.
+        /// The name of the api gateway api. Defaults to `Null`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Request_config defines how users can send requests to your API. See `RequestConfig` below.
+        /// The `RequestConfig` block defines how users can send requests to your API. See `RequestConfig` below.
         /// </summary>
         [Input("requestConfig")]
         public Input<Inputs.ApiRequestConfigGetArgs>? RequestConfig { get; set; }
@@ -548,7 +566,7 @@ namespace Pulumi.AliCloud.ApiGateway
         private InputList<Inputs.ApiRequestParameterGetArgs>? _requestParameters;
 
         /// <summary>
-        /// request_parameters defines the request parameters of the api. See `RequestParameters` below.
+        /// `RequestParameters` defines the request parameters of the api. See `RequestParameters` below.
         /// </summary>
         public InputList<Inputs.ApiRequestParameterGetArgs> RequestParameters
         {
@@ -557,7 +575,7 @@ namespace Pulumi.AliCloud.ApiGateway
         }
 
         /// <summary>
-        /// The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+        /// The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
         /// </summary>
         [Input("serviceType")]
         public Input<string>? ServiceType { get; set; }
@@ -578,7 +596,7 @@ namespace Pulumi.AliCloud.ApiGateway
         private InputList<Inputs.ApiSystemParameterGetArgs>? _systemParameters;
 
         /// <summary>
-        /// system_parameters defines the system parameters of the api. See `SystemParameters` below.
+        /// `SystemParameters` defines the system parameters of the api. See `SystemParameters` below.
         /// </summary>
         public InputList<Inputs.ApiSystemParameterGetArgs> SystemParameters
         {

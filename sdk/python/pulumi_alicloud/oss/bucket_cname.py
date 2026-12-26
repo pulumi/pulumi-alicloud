@@ -140,7 +140,7 @@ class _BucketCnameState:
         :param pulumi.Input[_builtins.str] domain: User-defined domain name
         :param pulumi.Input[_builtins.bool] force: Whether to force overwrite certificate.
         :param pulumi.Input[_builtins.str] previous_cert_id: The current certificate ID. If the Force value is not true, the OSS Server checks whether the value matches the current certificate ID. If the value does not match, an error is reported.
-        :param pulumi.Input[_builtins.str] status: Cname status
+        :param pulumi.Input[_builtins.str] status: (String) Certificate Status
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -233,7 +233,7 @@ class _BucketCnameState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cname status
+        (String) Certificate Status
         """
         return pulumi.get(self, "status")
 
@@ -281,13 +281,13 @@ class BucketCname(pulumi.CustomResource):
             storage_class="Standard")
         default_za_w_jf_g = alicloud.oss.BucketCnameToken("defaultZaWJfG",
             bucket=create_bucket.bucket,
-            domain="tftestacc.com")
+            domain="tf-example-acc.com")
         defaultn_hqm5p = alicloud.dns.AlidnsRecord("defaultnHqm5p",
             status="ENABLE",
             line="default",
             rr="_dnsauth",
             type="TXT",
-            domain_name="tftestacc.com",
+            domain_name="tf-example-acc.com",
             priority=1,
             value=default_za_w_jf_g.token,
             ttl=600)
@@ -348,13 +348,13 @@ class BucketCname(pulumi.CustomResource):
             storage_class="Standard")
         default_za_w_jf_g = alicloud.oss.BucketCnameToken("defaultZaWJfG",
             bucket=create_bucket.bucket,
-            domain="tftestacc.com")
+            domain="tf-example-acc.com")
         defaultn_hqm5p = alicloud.dns.AlidnsRecord("defaultnHqm5p",
             status="ENABLE",
             line="default",
             rr="_dnsauth",
             type="TXT",
-            domain_name="tftestacc.com",
+            domain_name="tf-example-acc.com",
             priority=1,
             value=default_za_w_jf_g.token,
             ttl=600)
@@ -445,7 +445,7 @@ class BucketCname(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] domain: User-defined domain name
         :param pulumi.Input[_builtins.bool] force: Whether to force overwrite certificate.
         :param pulumi.Input[_builtins.str] previous_cert_id: The current certificate ID. If the Force value is not true, the OSS Server checks whether the value matches the current certificate ID. If the value does not match, an error is reported.
-        :param pulumi.Input[_builtins.str] status: Cname status
+        :param pulumi.Input[_builtins.str] status: (String) Certificate Status
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -532,7 +532,7 @@ class BucketCname(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Cname status
+        (String) Certificate Status
         """
         return pulumi.get(self, "status")
 

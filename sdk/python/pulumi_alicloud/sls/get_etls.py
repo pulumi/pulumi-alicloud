@@ -57,7 +57,7 @@ class GetEtlsResult:
     @pulumi.getter
     def etls(self) -> Sequence['outputs.GetEtlsEtlResult']:
         """
-        A list of Etl Entries. Each element contains the following attributes:
+        A list of Etl Entries.
         """
         return pulumi.get(self, "etls")
 
@@ -73,7 +73,7 @@ class GetEtlsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Etl IDs.
+        (List) A list of Etl IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -81,7 +81,7 @@ class GetEtlsResult:
     @pulumi.getter
     def logstore(self) -> _builtins.str:
         """
-        Destination Logstore Name.
+        (String) Destination Logstore Name.
         """
         return pulumi.get(self, "logstore")
 
@@ -99,7 +99,7 @@ class GetEtlsResult:
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        Target Project name.
+        (String) Target Project name.
         """
         return pulumi.get(self, "project")
 

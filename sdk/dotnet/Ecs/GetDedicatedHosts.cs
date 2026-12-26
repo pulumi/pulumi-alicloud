@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+        /// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -318,7 +318,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+        /// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -352,19 +352,19 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetDedicatedHostsResult
     {
         /// <summary>
-        /// ID of the ECS Dedicated Host.
+        /// (String) ID of the ECS Dedicated Host.
         /// </summary>
         public readonly string? DedicatedHostId;
         /// <summary>
-        /// The name of the dedicated host.
+        /// (String) The name of the dedicated host.
         /// </summary>
         public readonly string? DedicatedHostName;
         /// <summary>
-        /// The type of the dedicated host.
+        /// (String) The type of the dedicated host.
         /// </summary>
         public readonly string? DedicatedHostType;
         /// <summary>
-        /// A list of ECS Dedicated Hosts. Each element contains the following attributes:
+        /// A list of ECS Dedicated Hosts.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDedicatedHostsHostResult> Hosts;
         /// <summary>
@@ -374,28 +374,28 @@ namespace Pulumi.AliCloud.Ecs
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ECS Dedicated Host names.
+        /// (List) A list of ECS Dedicated Host names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// (Available since v1.123.1) The operation_locks. contains the following attribute:
+        /// (Available since v1.123.1) The `OperationLocks`.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDedicatedHostsOperationLockResult> OperationLocks;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group to which the dedicated host belongs.
+        /// (String) The ID of the resource group to which the dedicated host belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The service status of the dedicated host.
+        /// (String) The service status of the dedicated host.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags of the dedicated host.
+        /// (Map) The tags of the dedicated host.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The zone id of the dedicated host.
+        /// (String) The zone id of the dedicated host.
         /// </summary>
         public readonly string? ZoneId;
 

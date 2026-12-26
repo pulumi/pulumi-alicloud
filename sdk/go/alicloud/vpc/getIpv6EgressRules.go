@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.142.0+.
+// > **NOTE:** Available since v1.142.0+.
 //
 // ## Example Usage
 //
@@ -102,16 +102,22 @@ type GetIpv6EgressRulesArgs struct {
 // A collection of values returned by getIpv6EgressRules.
 type GetIpv6EgressRulesResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id                 string                   `pulumi:"id"`
-	Ids                []string                 `pulumi:"ids"`
-	InstanceId         *string                  `pulumi:"instanceId"`
-	Ipv6EgressRuleName *string                  `pulumi:"ipv6EgressRuleName"`
-	Ipv6GatewayId      string                   `pulumi:"ipv6GatewayId"`
-	NameRegex          *string                  `pulumi:"nameRegex"`
-	Names              []string                 `pulumi:"names"`
-	OutputFile         *string                  `pulumi:"outputFile"`
-	Rules              []GetIpv6EgressRulesRule `pulumi:"rules"`
-	Status             *string                  `pulumi:"status"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The ID of the instance to which the egress-only rule is applied.
+	InstanceId *string `pulumi:"instanceId"`
+	// (String) The name of the resource.
+	Ipv6EgressRuleName *string `pulumi:"ipv6EgressRuleName"`
+	// (String) The ID of the IPv6 gateway.
+	Ipv6GatewayId string  `pulumi:"ipv6GatewayId"`
+	NameRegex     *string `pulumi:"nameRegex"`
+	// (List) A list of Ipv6 Egress Rule names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of Vpc Ipv6 Egress Rules.
+	Rules []GetIpv6EgressRulesRule `pulumi:"rules"`
+	// (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+	Status *string `pulumi:"status"`
 }
 
 func GetIpv6EgressRulesOutput(ctx *pulumi.Context, args GetIpv6EgressRulesOutputArgs, opts ...pulumi.InvokeOption) GetIpv6EgressRulesResultOutput {
@@ -165,14 +171,17 @@ func (o GetIpv6EgressRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of the instance to which the egress-only rule is applied.
 func (o GetIpv6EgressRulesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The name of the resource.
 func (o GetIpv6EgressRulesResultOutput) Ipv6EgressRuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) *string { return v.Ipv6EgressRuleName }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the IPv6 gateway.
 func (o GetIpv6EgressRulesResultOutput) Ipv6GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) string { return v.Ipv6GatewayId }).(pulumi.StringOutput)
 }
@@ -181,6 +190,7 @@ func (o GetIpv6EgressRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Ipv6 Egress Rule names.
 func (o GetIpv6EgressRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -189,10 +199,12 @@ func (o GetIpv6EgressRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of Vpc Ipv6 Egress Rules.
 func (o GetIpv6EgressRulesResultOutput) Rules() GetIpv6EgressRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) []GetIpv6EgressRulesRule { return v.Rules }).(GetIpv6EgressRulesRuleArrayOutput)
 }
 
+// (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
 func (o GetIpv6EgressRulesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

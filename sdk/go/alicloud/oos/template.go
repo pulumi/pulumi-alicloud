@@ -96,33 +96,33 @@ type Template struct {
 	AutoDeleteExecutions pulumi.BoolPtrOutput `pulumi:"autoDeleteExecutions"`
 	// The content of the template. The template must be in the JSON or YAML format. Maximum size: 64 KB.
 	Content pulumi.StringOutput `pulumi:"content"`
-	// The creator of the template.
+	// (String) The creator of the template.
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
-	// The time when the template is created.
+	// (String) The time when the template is created.
 	CreatedDate pulumi.StringOutput `pulumi:"createdDate"`
-	// The description of the template.
+	// (String) The description of the template.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// Is it triggered successfully.
+	// (Bool) Is it triggered successfully.
 	HasTrigger pulumi.BoolOutput `pulumi:"hasTrigger"`
 	// The ID of resource group which the template belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+	// (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
 	ShareType pulumi.StringOutput `pulumi:"shareType"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+	// (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
 	TemplateFormat pulumi.StringOutput `pulumi:"templateFormat"`
-	// The id of OOS Template.
+	// (String) The id of OOS Template.
 	TemplateId pulumi.StringOutput `pulumi:"templateId"`
 	// The name of the template. The template name can be up to 200 characters in length. The name can contain letters, digits, hyphens (-), and underscores (_). It cannot start with `ALIYUN`, `ACS`, `ALIBABA`, or `ALICLOUD`.
 	TemplateName pulumi.StringOutput `pulumi:"templateName"`
-	// The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+	// (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
 	TemplateType pulumi.StringOutput `pulumi:"templateType"`
-	// The version of OOS Template.
+	// (String) The version of OOS Template.
 	TemplateVersion pulumi.StringOutput `pulumi:"templateVersion"`
-	// The user who updated the template.
+	// (String) The user who updated the template.
 	UpdatedBy pulumi.StringOutput `pulumi:"updatedBy"`
-	// The time when the template was updated.
+	// (String) The time when the template was updated.
 	UpdatedDate pulumi.StringOutput `pulumi:"updatedDate"`
 	// The name of template version.
 	VersionName pulumi.StringPtrOutput `pulumi:"versionName"`
@@ -168,33 +168,33 @@ type templateState struct {
 	AutoDeleteExecutions *bool `pulumi:"autoDeleteExecutions"`
 	// The content of the template. The template must be in the JSON or YAML format. Maximum size: 64 KB.
 	Content *string `pulumi:"content"`
-	// The creator of the template.
+	// (String) The creator of the template.
 	CreatedBy *string `pulumi:"createdBy"`
-	// The time when the template is created.
+	// (String) The time when the template is created.
 	CreatedDate *string `pulumi:"createdDate"`
-	// The description of the template.
+	// (String) The description of the template.
 	Description *string `pulumi:"description"`
-	// Is it triggered successfully.
+	// (Bool) Is it triggered successfully.
 	HasTrigger *bool `pulumi:"hasTrigger"`
 	// The ID of resource group which the template belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+	// (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
 	ShareType *string `pulumi:"shareType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+	// (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
 	TemplateFormat *string `pulumi:"templateFormat"`
-	// The id of OOS Template.
+	// (String) The id of OOS Template.
 	TemplateId *string `pulumi:"templateId"`
 	// The name of the template. The template name can be up to 200 characters in length. The name can contain letters, digits, hyphens (-), and underscores (_). It cannot start with `ALIYUN`, `ACS`, `ALIBABA`, or `ALICLOUD`.
 	TemplateName *string `pulumi:"templateName"`
-	// The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+	// (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
 	TemplateType *string `pulumi:"templateType"`
-	// The version of OOS Template.
+	// (String) The version of OOS Template.
 	TemplateVersion *string `pulumi:"templateVersion"`
-	// The user who updated the template.
+	// (String) The user who updated the template.
 	UpdatedBy *string `pulumi:"updatedBy"`
-	// The time when the template was updated.
+	// (String) The time when the template was updated.
 	UpdatedDate *string `pulumi:"updatedDate"`
 	// The name of template version.
 	VersionName *string `pulumi:"versionName"`
@@ -205,33 +205,33 @@ type TemplateState struct {
 	AutoDeleteExecutions pulumi.BoolPtrInput
 	// The content of the template. The template must be in the JSON or YAML format. Maximum size: 64 KB.
 	Content pulumi.StringPtrInput
-	// The creator of the template.
+	// (String) The creator of the template.
 	CreatedBy pulumi.StringPtrInput
-	// The time when the template is created.
+	// (String) The time when the template is created.
 	CreatedDate pulumi.StringPtrInput
-	// The description of the template.
+	// (String) The description of the template.
 	Description pulumi.StringPtrInput
-	// Is it triggered successfully.
+	// (Bool) Is it triggered successfully.
 	HasTrigger pulumi.BoolPtrInput
 	// The ID of resource group which the template belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+	// (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
 	ShareType pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+	// (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
 	TemplateFormat pulumi.StringPtrInput
-	// The id of OOS Template.
+	// (String) The id of OOS Template.
 	TemplateId pulumi.StringPtrInput
 	// The name of the template. The template name can be up to 200 characters in length. The name can contain letters, digits, hyphens (-), and underscores (_). It cannot start with `ALIYUN`, `ACS`, `ALIBABA`, or `ALICLOUD`.
 	TemplateName pulumi.StringPtrInput
-	// The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+	// (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
 	TemplateType pulumi.StringPtrInput
-	// The version of OOS Template.
+	// (String) The version of OOS Template.
 	TemplateVersion pulumi.StringPtrInput
-	// The user who updated the template.
+	// (String) The user who updated the template.
 	UpdatedBy pulumi.StringPtrInput
-	// The time when the template was updated.
+	// (String) The time when the template was updated.
 	UpdatedDate pulumi.StringPtrInput
 	// The name of template version.
 	VersionName pulumi.StringPtrInput
@@ -375,22 +375,22 @@ func (o TemplateOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.Content }).(pulumi.StringOutput)
 }
 
-// The creator of the template.
+// (String) The creator of the template.
 func (o TemplateOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// The time when the template is created.
+// (String) The time when the template is created.
 func (o TemplateOutput) CreatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.CreatedDate }).(pulumi.StringOutput)
 }
 
-// The description of the template.
+// (String) The description of the template.
 func (o TemplateOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// Is it triggered successfully.
+// (Bool) Is it triggered successfully.
 func (o TemplateOutput) HasTrigger() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Template) pulumi.BoolOutput { return v.HasTrigger }).(pulumi.BoolOutput)
 }
@@ -400,7 +400,7 @@ func (o TemplateOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+// (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
 func (o TemplateOutput) ShareType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.ShareType }).(pulumi.StringOutput)
 }
@@ -410,12 +410,12 @@ func (o TemplateOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+// (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
 func (o TemplateOutput) TemplateFormat() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.TemplateFormat }).(pulumi.StringOutput)
 }
 
-// The id of OOS Template.
+// (String) The id of OOS Template.
 func (o TemplateOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.TemplateId }).(pulumi.StringOutput)
 }
@@ -425,22 +425,22 @@ func (o TemplateOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.TemplateName }).(pulumi.StringOutput)
 }
 
-// The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+// (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
 func (o TemplateOutput) TemplateType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.TemplateType }).(pulumi.StringOutput)
 }
 
-// The version of OOS Template.
+// (String) The version of OOS Template.
 func (o TemplateOutput) TemplateVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.TemplateVersion }).(pulumi.StringOutput)
 }
 
-// The user who updated the template.
+// (String) The user who updated the template.
 func (o TemplateOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// The time when the template was updated.
+// (String) The time when the template was updated.
 func (o TemplateOutput) UpdatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.UpdatedDate }).(pulumi.StringOutput)
 }

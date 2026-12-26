@@ -364,7 +364,7 @@ class _NodeGroupState:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether auto-renewal is enabled.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the node group.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the node group.
         :param pulumi.Input[_builtins.int] cu: Number of CUs. CU (Compute Unit) is the basic unit of service measurement, where 1 CU = 1 vCPU + 4 GiB memory. When SpecType is memory-optimized, 1 CU = 1 vCPU + 8 GiB memory.
         :param pulumi.Input[_builtins.str] description: Description of node group.
         :param pulumi.Input[_builtins.int] disk_number: Number of disks.
@@ -378,7 +378,7 @@ class _NodeGroupState:
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] local_storage_instance_type: Node group local SSD instance specification. This value is only relevant when based on ECS instances and SpecType is set to local SSD/large-scale storage.
-        :param pulumi.Input[_builtins.str] node_group_id: The ID of the node group.
+        :param pulumi.Input[_builtins.str] node_group_id: (String) The ID of the node group.
         :param pulumi.Input[_builtins.str] node_group_name: The name of the node group.
         :param pulumi.Input[_builtins.str] pay_type: Payment type:
                - PrePaid: Subscription (prepaid).
@@ -393,7 +393,7 @@ class _NodeGroupState:
         :param pulumi.Input[_builtins.str] promotion_option_no: ID of promotion option.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the node group.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the node group.
         :param pulumi.Input[_builtins.int] resident_node_number: Number of nodes.
         :param pulumi.Input[_builtins.str] spec_type: Node group spec types include the following:
                - standard: Standard edition.
@@ -401,7 +401,7 @@ class _NodeGroupState:
                - bigData: Large-scale storage.
                - ramEnhanced: Memory-enhanced type.
                - networkEnhanced: Network-enhanced type.
-        :param pulumi.Input[_builtins.str] status: Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+        :param pulumi.Input[_builtins.str] status: (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
         :param pulumi.Input[_builtins.str] storage_performance_level: Performance levels of the cloud disk. Includes the following values:
                - pl0: Maximum random read/write IOPS of a single disk is 10,000.
                - pl1: Maximum random read/write IOPS of a single disk is 50,000.
@@ -468,7 +468,7 @@ class _NodeGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the node group.
+        (String) The creation time of the node group.
         """
         return pulumi.get(self, "create_time")
 
@@ -570,7 +570,7 @@ class _NodeGroupState:
     @pulumi.getter(name="nodeGroupId")
     def node_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the node group.
+        (String) The ID of the node group.
         """
         return pulumi.get(self, "node_group_id")
 
@@ -640,7 +640,7 @@ class _NodeGroupState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the node group.
+        (String) The region ID of the node group.
         """
         return pulumi.get(self, "region_id")
 
@@ -681,7 +681,7 @@ class _NodeGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+        (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
         """
         return pulumi.get(self, "status")
 
@@ -1073,7 +1073,7 @@ class NodeGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_renew: Whether auto-renewal is enabled.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the node group.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the node group.
         :param pulumi.Input[_builtins.int] cu: Number of CUs. CU (Compute Unit) is the basic unit of service measurement, where 1 CU = 1 vCPU + 4 GiB memory. When SpecType is memory-optimized, 1 CU = 1 vCPU + 8 GiB memory.
         :param pulumi.Input[_builtins.str] description: Description of node group.
         :param pulumi.Input[_builtins.int] disk_number: Number of disks.
@@ -1087,7 +1087,7 @@ class NodeGroup(pulumi.CustomResource):
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] local_storage_instance_type: Node group local SSD instance specification. This value is only relevant when based on ECS instances and SpecType is set to local SSD/large-scale storage.
-        :param pulumi.Input[_builtins.str] node_group_id: The ID of the node group.
+        :param pulumi.Input[_builtins.str] node_group_id: (String) The ID of the node group.
         :param pulumi.Input[_builtins.str] node_group_name: The name of the node group.
         :param pulumi.Input[_builtins.str] pay_type: Payment type:
                - PrePaid: Subscription (prepaid).
@@ -1102,7 +1102,7 @@ class NodeGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] promotion_option_no: ID of promotion option.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the node group.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the node group.
         :param pulumi.Input[_builtins.int] resident_node_number: Number of nodes.
         :param pulumi.Input[_builtins.str] spec_type: Node group spec types include the following:
                - standard: Standard edition.
@@ -1110,7 +1110,7 @@ class NodeGroup(pulumi.CustomResource):
                - bigData: Large-scale storage.
                - ramEnhanced: Memory-enhanced type.
                - networkEnhanced: Network-enhanced type.
-        :param pulumi.Input[_builtins.str] status: Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+        :param pulumi.Input[_builtins.str] status: (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
         :param pulumi.Input[_builtins.str] storage_performance_level: Performance levels of the cloud disk. Includes the following values:
                - pl0: Maximum random read/write IOPS of a single disk is 10,000.
                - pl1: Maximum random read/write IOPS of a single disk is 50,000.
@@ -1204,7 +1204,7 @@ class NodeGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the node group.
+        (String) The creation time of the node group.
         """
         return pulumi.get(self, "create_time")
 
@@ -1274,7 +1274,7 @@ class NodeGroup(pulumi.CustomResource):
     @pulumi.getter(name="nodeGroupId")
     def node_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the node group.
+        (String) The ID of the node group.
         """
         return pulumi.get(self, "node_group_id")
 
@@ -1324,7 +1324,7 @@ class NodeGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the node group.
+        (String) The region ID of the node group.
         """
         return pulumi.get(self, "region_id")
 
@@ -1353,7 +1353,7 @@ class NodeGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+        (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
         """
         return pulumi.get(self, "status")
 

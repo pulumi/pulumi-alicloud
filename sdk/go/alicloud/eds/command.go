@@ -129,7 +129,7 @@ import (
 type Command struct {
 	pulumi.CustomResourceState
 
-	// The Contents of the Script to Base64 Encoded Transmission.
+	// The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
 	CommandContent pulumi.StringOutput `pulumi:"commandContent"`
 	// The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
 	CommandType pulumi.StringOutput `pulumi:"commandType"`
@@ -137,7 +137,7 @@ type Command struct {
 	ContentEncoding pulumi.StringPtrOutput `pulumi:"contentEncoding"`
 	// The desktop id of the Desktop.
 	DesktopId pulumi.StringOutput `pulumi:"desktopId"`
-	// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+	// (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The timeout period for script execution the unit is seconds. Default to: `60`.
 	Timeout pulumi.StringPtrOutput `pulumi:"timeout"`
@@ -182,7 +182,7 @@ func GetCommand(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Command resources.
 type commandState struct {
-	// The Contents of the Script to Base64 Encoded Transmission.
+	// The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
 	CommandContent *string `pulumi:"commandContent"`
 	// The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
 	CommandType *string `pulumi:"commandType"`
@@ -190,14 +190,14 @@ type commandState struct {
 	ContentEncoding *string `pulumi:"contentEncoding"`
 	// The desktop id of the Desktop.
 	DesktopId *string `pulumi:"desktopId"`
-	// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+	// (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
 	Status *string `pulumi:"status"`
 	// The timeout period for script execution the unit is seconds. Default to: `60`.
 	Timeout *string `pulumi:"timeout"`
 }
 
 type CommandState struct {
-	// The Contents of the Script to Base64 Encoded Transmission.
+	// The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
 	CommandContent pulumi.StringPtrInput
 	// The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
 	CommandType pulumi.StringPtrInput
@@ -205,7 +205,7 @@ type CommandState struct {
 	ContentEncoding pulumi.StringPtrInput
 	// The desktop id of the Desktop.
 	DesktopId pulumi.StringPtrInput
-	// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+	// (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
 	Status pulumi.StringPtrInput
 	// The timeout period for script execution the unit is seconds. Default to: `60`.
 	Timeout pulumi.StringPtrInput
@@ -222,7 +222,7 @@ func CommandExists(ctx *pulumi.Context,
 }
 
 type commandArgs struct {
-	// The Contents of the Script to Base64 Encoded Transmission.
+	// The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
 	CommandContent string `pulumi:"commandContent"`
 	// The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
 	CommandType string `pulumi:"commandType"`
@@ -236,7 +236,7 @@ type commandArgs struct {
 
 // The set of arguments for constructing a Command resource.
 type CommandArgs struct {
-	// The Contents of the Script to Base64 Encoded Transmission.
+	// The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
 	CommandContent pulumi.StringInput
 	// The Script Type. Valid values: `RunBatScript`, `RunPowerShellScript`.
 	CommandType pulumi.StringInput
@@ -335,7 +335,7 @@ func (o CommandOutput) ToCommandOutputWithContext(ctx context.Context) CommandOu
 	return o
 }
 
-// The Contents of the Script to Base64 Encoded Transmission.
+// The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
 func (o CommandOutput) CommandContent() pulumi.StringOutput {
 	return o.ApplyT(func(v *Command) pulumi.StringOutput { return v.CommandContent }).(pulumi.StringOutput)
 }
@@ -355,7 +355,7 @@ func (o CommandOutput) DesktopId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Command) pulumi.StringOutput { return v.DesktopId }).(pulumi.StringOutput)
 }
 
-// Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+// (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
 func (o CommandOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Command) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

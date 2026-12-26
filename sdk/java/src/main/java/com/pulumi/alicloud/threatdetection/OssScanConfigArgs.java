@@ -50,14 +50,14 @@ public final class OssScanConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     @Import(name="decompressMaxFileCount")
     private @Nullable Output<Integer> decompressMaxFileCount;
 
     /**
-     * @return The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * @return The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     public Optional<Output<Integer>> decompressMaxFileCount() {
@@ -65,14 +65,14 @@ public final class OssScanConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     @Import(name="decompressMaxLayer")
     private @Nullable Output<Integer> decompressMaxLayer;
 
     /**
-     * @return The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * @return The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      * 
      */
     public Optional<Output<Integer>> decompressMaxLayer() {
@@ -303,7 +303,7 @@ public final class OssScanConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param decompressMaxFileCount The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+         * @param decompressMaxFileCount The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class OssScanConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param decompressMaxFileCount The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+         * @param decompressMaxFileCount The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class OssScanConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param decompressMaxLayer The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+         * @param decompressMaxLayer The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class OssScanConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param decompressMaxLayer The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+         * @param decompressMaxLayer The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
          * 
          * @return builder
          * 

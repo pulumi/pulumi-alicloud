@@ -19,14 +19,14 @@ public final class ReportTemplateArgs extends com.pulumi.resources.ResourceArgs 
     public static final ReportTemplateArgs Empty = new ReportTemplateArgs();
 
     /**
-     * Report Format
+     * Report Format. Valid values: `excel`.
      * 
      */
     @Import(name="reportFileFormats")
     private @Nullable Output<String> reportFileFormats;
 
     /**
-     * @return Report Format
+     * @return Report Format. Valid values: `excel`.
      * 
      */
     public Optional<Output<String>> reportFileFormats() {
@@ -112,12 +112,14 @@ public final class ReportTemplateArgs extends com.pulumi.resources.ResourceArgs 
      * Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
      * 
      * The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-     * - Execute at 0 o&#39;clock every day: 0 0 0 * *?
+     * 
+     * - Execute at 0 o&#39;clock every day: 0 0 0 **?
      * - Every Monday at 15: 30: 0 30 15? * MON
      * - Execute at 2 o&#39;clock on the 1st of each month: 0 0 2 1 *?
      * 
      * Among them:
      * -&#34;*&#34; Indicates any value
+     * 
      * - What-? Used for day and week fields, indicating that no specific value is specified
      * - MON means Monday
      * 
@@ -133,12 +135,14 @@ public final class ReportTemplateArgs extends com.pulumi.resources.ResourceArgs 
      * @return Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
      * 
      * The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-     * - Execute at 0 o&#39;clock every day: 0 0 0 * *?
+     * 
+     * - Execute at 0 o&#39;clock every day: 0 0 0 **?
      * - Every Monday at 15: 30: 0 30 15? * MON
      * - Execute at 2 o&#39;clock on the 1st of each month: 0 0 2 1 *?
      * 
      * Among them:
      * -&#34;*&#34; Indicates any value
+     * 
      * - What-? Used for day and week fields, indicating that no specific value is specified
      * - MON means Monday
      * 
@@ -182,7 +186,7 @@ public final class ReportTemplateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param reportFileFormats Report Format
+         * @param reportFileFormats Report Format. Valid values: `excel`.
          * 
          * @return builder
          * 
@@ -193,7 +197,7 @@ public final class ReportTemplateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param reportFileFormats Report Format
+         * @param reportFileFormats Report Format. Valid values: `excel`.
          * 
          * @return builder
          * 
@@ -321,12 +325,14 @@ public final class ReportTemplateArgs extends com.pulumi.resources.ResourceArgs 
          * @param subscriptionFrequency Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
          * 
          * The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-         * - Execute at 0 o&#39;clock every day: 0 0 0 * *?
+         * 
+         * - Execute at 0 o&#39;clock every day: 0 0 0 **?
          * - Every Monday at 15: 30: 0 30 15? * MON
          * - Execute at 2 o&#39;clock on the 1st of each month: 0 0 2 1 *?
          * 
          * Among them:
          * -&#34;*&#34; Indicates any value
+         * 
          * - What-? Used for day and week fields, indicating that no specific value is specified
          * - MON means Monday
          * 
@@ -346,12 +352,14 @@ public final class ReportTemplateArgs extends com.pulumi.resources.ResourceArgs 
          * @param subscriptionFrequency Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
          * 
          * The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-         * - Execute at 0 o&#39;clock every day: 0 0 0 * *?
+         * 
+         * - Execute at 0 o&#39;clock every day: 0 0 0 **?
          * - Every Monday at 15: 30: 0 30 15? * MON
          * - Execute at 2 o&#39;clock on the 1st of each month: 0 0 2 1 *?
          * 
          * Among them:
          * -&#34;*&#34; Indicates any value
+         * 
          * - What-? Used for day and week fields, indicating that no specific value is specified
          * - MON means Monday
          * 

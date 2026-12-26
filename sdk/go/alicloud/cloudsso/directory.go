@@ -63,9 +63,9 @@ import (
 type Directory struct {
 	pulumi.CustomResourceState
 
-	// CreateTime
+	// (String) CreateTime
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Directory Global Acceleration activation status
+	// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
 	DirectoryGlobalAccessStatus pulumi.StringOutput `pulumi:"directoryGlobalAccessStatus"`
 	// DirectoryName
 	DirectoryName pulumi.StringPtrOutput `pulumi:"directoryName"`
@@ -73,7 +73,7 @@ type Directory struct {
 	LoginPreference DirectoryLoginPreferenceOutput `pulumi:"loginPreference"`
 	// Global MFA verification configuration. See `mfaAuthenticationSettingInfo` below.
 	MfaAuthenticationSettingInfo DirectoryMfaAuthenticationSettingInfoOutput `pulumi:"mfaAuthenticationSettingInfo"`
-	// MFA Authentication Status
+	// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationStatus pulumi.StringOutput `pulumi:"mfaAuthenticationStatus"`
 	// Password policy See `passwordPolicy` below.
 	PasswordPolicy DirectoryPasswordPolicyOutput `pulumi:"passwordPolicy"`
@@ -81,7 +81,7 @@ type Directory struct {
 	SamlIdentityProviderConfiguration DirectorySamlIdentityProviderConfigurationOutput `pulumi:"samlIdentityProviderConfiguration"`
 	// SP information. See `samlServiceProvider` below.
 	SamlServiceProvider DirectorySamlServiceProviderOutput `pulumi:"samlServiceProvider"`
-	// SCIM Synchronization Status
+	// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
 	ScimSynchronizationStatus pulumi.StringOutput `pulumi:"scimSynchronizationStatus"`
 	// User Provisioning configuration See `userProvisioningConfiguration` below.
 	UserProvisioningConfiguration DirectoryUserProvisioningConfigurationOutput `pulumi:"userProvisioningConfiguration"`
@@ -117,9 +117,9 @@ func GetDirectory(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Directory resources.
 type directoryState struct {
-	// CreateTime
+	// (String) CreateTime
 	CreateTime *string `pulumi:"createTime"`
-	// Directory Global Acceleration activation status
+	// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
 	DirectoryGlobalAccessStatus *string `pulumi:"directoryGlobalAccessStatus"`
 	// DirectoryName
 	DirectoryName *string `pulumi:"directoryName"`
@@ -127,7 +127,7 @@ type directoryState struct {
 	LoginPreference *DirectoryLoginPreference `pulumi:"loginPreference"`
 	// Global MFA verification configuration. See `mfaAuthenticationSettingInfo` below.
 	MfaAuthenticationSettingInfo *DirectoryMfaAuthenticationSettingInfo `pulumi:"mfaAuthenticationSettingInfo"`
-	// MFA Authentication Status
+	// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationStatus *string `pulumi:"mfaAuthenticationStatus"`
 	// Password policy See `passwordPolicy` below.
 	PasswordPolicy *DirectoryPasswordPolicy `pulumi:"passwordPolicy"`
@@ -135,16 +135,16 @@ type directoryState struct {
 	SamlIdentityProviderConfiguration *DirectorySamlIdentityProviderConfiguration `pulumi:"samlIdentityProviderConfiguration"`
 	// SP information. See `samlServiceProvider` below.
 	SamlServiceProvider *DirectorySamlServiceProvider `pulumi:"samlServiceProvider"`
-	// SCIM Synchronization Status
+	// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
 	ScimSynchronizationStatus *string `pulumi:"scimSynchronizationStatus"`
 	// User Provisioning configuration See `userProvisioningConfiguration` below.
 	UserProvisioningConfiguration *DirectoryUserProvisioningConfiguration `pulumi:"userProvisioningConfiguration"`
 }
 
 type DirectoryState struct {
-	// CreateTime
+	// (String) CreateTime
 	CreateTime pulumi.StringPtrInput
-	// Directory Global Acceleration activation status
+	// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
 	DirectoryGlobalAccessStatus pulumi.StringPtrInput
 	// DirectoryName
 	DirectoryName pulumi.StringPtrInput
@@ -152,7 +152,7 @@ type DirectoryState struct {
 	LoginPreference DirectoryLoginPreferencePtrInput
 	// Global MFA verification configuration. See `mfaAuthenticationSettingInfo` below.
 	MfaAuthenticationSettingInfo DirectoryMfaAuthenticationSettingInfoPtrInput
-	// MFA Authentication Status
+	// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationStatus pulumi.StringPtrInput
 	// Password policy See `passwordPolicy` below.
 	PasswordPolicy DirectoryPasswordPolicyPtrInput
@@ -160,7 +160,7 @@ type DirectoryState struct {
 	SamlIdentityProviderConfiguration DirectorySamlIdentityProviderConfigurationPtrInput
 	// SP information. See `samlServiceProvider` below.
 	SamlServiceProvider DirectorySamlServiceProviderPtrInput
-	// SCIM Synchronization Status
+	// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
 	ScimSynchronizationStatus pulumi.StringPtrInput
 	// User Provisioning configuration See `userProvisioningConfiguration` below.
 	UserProvisioningConfiguration DirectoryUserProvisioningConfigurationPtrInput
@@ -177,7 +177,7 @@ func DirectoryExists(ctx *pulumi.Context,
 }
 
 type directoryArgs struct {
-	// Directory Global Acceleration activation status
+	// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
 	DirectoryGlobalAccessStatus *string `pulumi:"directoryGlobalAccessStatus"`
 	// DirectoryName
 	DirectoryName *string `pulumi:"directoryName"`
@@ -185,7 +185,7 @@ type directoryArgs struct {
 	LoginPreference *DirectoryLoginPreference `pulumi:"loginPreference"`
 	// Global MFA verification configuration. See `mfaAuthenticationSettingInfo` below.
 	MfaAuthenticationSettingInfo *DirectoryMfaAuthenticationSettingInfo `pulumi:"mfaAuthenticationSettingInfo"`
-	// MFA Authentication Status
+	// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationStatus *string `pulumi:"mfaAuthenticationStatus"`
 	// Password policy See `passwordPolicy` below.
 	PasswordPolicy *DirectoryPasswordPolicy `pulumi:"passwordPolicy"`
@@ -193,7 +193,7 @@ type directoryArgs struct {
 	SamlIdentityProviderConfiguration *DirectorySamlIdentityProviderConfiguration `pulumi:"samlIdentityProviderConfiguration"`
 	// SP information. See `samlServiceProvider` below.
 	SamlServiceProvider *DirectorySamlServiceProvider `pulumi:"samlServiceProvider"`
-	// SCIM Synchronization Status
+	// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
 	ScimSynchronizationStatus *string `pulumi:"scimSynchronizationStatus"`
 	// User Provisioning configuration See `userProvisioningConfiguration` below.
 	UserProvisioningConfiguration *DirectoryUserProvisioningConfiguration `pulumi:"userProvisioningConfiguration"`
@@ -201,7 +201,7 @@ type directoryArgs struct {
 
 // The set of arguments for constructing a Directory resource.
 type DirectoryArgs struct {
-	// Directory Global Acceleration activation status
+	// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
 	DirectoryGlobalAccessStatus pulumi.StringPtrInput
 	// DirectoryName
 	DirectoryName pulumi.StringPtrInput
@@ -209,7 +209,7 @@ type DirectoryArgs struct {
 	LoginPreference DirectoryLoginPreferencePtrInput
 	// Global MFA verification configuration. See `mfaAuthenticationSettingInfo` below.
 	MfaAuthenticationSettingInfo DirectoryMfaAuthenticationSettingInfoPtrInput
-	// MFA Authentication Status
+	// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationStatus pulumi.StringPtrInput
 	// Password policy See `passwordPolicy` below.
 	PasswordPolicy DirectoryPasswordPolicyPtrInput
@@ -217,7 +217,7 @@ type DirectoryArgs struct {
 	SamlIdentityProviderConfiguration DirectorySamlIdentityProviderConfigurationPtrInput
 	// SP information. See `samlServiceProvider` below.
 	SamlServiceProvider DirectorySamlServiceProviderPtrInput
-	// SCIM Synchronization Status
+	// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
 	ScimSynchronizationStatus pulumi.StringPtrInput
 	// User Provisioning configuration See `userProvisioningConfiguration` below.
 	UserProvisioningConfiguration DirectoryUserProvisioningConfigurationPtrInput
@@ -310,12 +310,12 @@ func (o DirectoryOutput) ToDirectoryOutputWithContext(ctx context.Context) Direc
 	return o
 }
 
-// CreateTime
+// (String) CreateTime
 func (o DirectoryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Directory) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Directory Global Acceleration activation status
+// Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
 func (o DirectoryOutput) DirectoryGlobalAccessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Directory) pulumi.StringOutput { return v.DirectoryGlobalAccessStatus }).(pulumi.StringOutput)
 }
@@ -335,7 +335,7 @@ func (o DirectoryOutput) MfaAuthenticationSettingInfo() DirectoryMfaAuthenticati
 	return o.ApplyT(func(v *Directory) DirectoryMfaAuthenticationSettingInfoOutput { return v.MfaAuthenticationSettingInfo }).(DirectoryMfaAuthenticationSettingInfoOutput)
 }
 
-// MFA Authentication Status
+// MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
 func (o DirectoryOutput) MfaAuthenticationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Directory) pulumi.StringOutput { return v.MfaAuthenticationStatus }).(pulumi.StringOutput)
 }
@@ -357,7 +357,7 @@ func (o DirectoryOutput) SamlServiceProvider() DirectorySamlServiceProviderOutpu
 	return o.ApplyT(func(v *Directory) DirectorySamlServiceProviderOutput { return v.SamlServiceProvider }).(DirectorySamlServiceProviderOutput)
 }
 
-// SCIM Synchronization Status
+// SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
 func (o DirectoryOutput) ScimSynchronizationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Directory) pulumi.StringOutput { return v.ScimSynchronizationStatus }).(pulumi.StringOutput)
 }

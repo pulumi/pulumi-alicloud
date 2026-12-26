@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -77,7 +77,7 @@ def get_service(enable: Optional[_builtins.str] = None,
 
     For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
 
-    > **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `dataworks_get_service`.
+    > **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `dataworks_get_service`.
 
     ## Example Usage
 
@@ -109,7 +109,7 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
 
     For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
 
-    > **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `dataworks_get_service`.
+    > **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `dataworks_get_service`.
 
     ## Example Usage
 

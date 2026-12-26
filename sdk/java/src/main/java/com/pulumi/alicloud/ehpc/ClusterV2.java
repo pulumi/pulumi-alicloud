@@ -369,14 +369,14 @@ public class ClusterV2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clusterName);
     }
     /**
-     * (Available since v1.288.0) The status of the cluster.
+     * (String, Available since v1.288.0) The status of the cluster.
      * 
      */
     @Export(name="clusterStatus", refs={String.class}, tree="[0]")
     private Output<String> clusterStatus;
 
     /**
-     * @return (Available since v1.288.0) The status of the cluster.
+     * @return (String, Available since v1.288.0) The status of the cluster.
      * 
      */
     public Output<String> clusterStatus() {
@@ -413,14 +413,14 @@ public class ClusterV2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clusterVswitchId);
     }
     /**
-     * The time when the cluster was created.
+     * (String) The time when the cluster was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the cluster was created.
+     * @return (String) The time when the cluster was created.
      * 
      */
     public Output<String> createTime() {
@@ -447,14 +447,14 @@ public class ClusterV2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deletionProtection);
     }
     /**
-     * (Available since v1.288.0) The version of the E-HPC cluster.
+     * (String, Available since v1.288.0) The version of the E-HPC cluster.
      * 
      */
     @Export(name="ehpcVersion", refs={String.class}, tree="[0]")
     private Output<String> ehpcVersion;
 
     /**
-     * @return (Available since v1.288.0) The version of the E-HPC cluster.
+     * @return (String, Available since v1.288.0) The version of the E-HPC cluster.
      * 
      */
     public Output<String> ehpcVersion() {
@@ -563,42 +563,42 @@ public class ClusterV2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.manager);
     }
     /**
-     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      * 
      */
     @Export(name="maxCoreCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxCoreCount;
 
     /**
-     * @return The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * @return The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      * 
      */
     public Output<Integer> maxCoreCount() {
         return this.maxCoreCount;
     }
     /**
-     * The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      * 
      */
     @Export(name="maxCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxCount;
 
     /**
-     * @return The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * @return The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      * 
      */
     public Output<Integer> maxCount() {
         return this.maxCount;
     }
     /**
-     * (Available since v1.288.0) The time when the cluster was modified.
+     * (String, Available since v1.288.0) The time when the cluster was modified.
      * 
      */
     @Export(name="modifyTime", refs={String.class}, tree="[0]")
     private Output<String> modifyTime;
 
     /**
-     * @return (Available since v1.288.0) The time when the cluster was modified.
+     * @return (String, Available since v1.288.0) The time when the cluster was modified.
      * 
      */
     public Output<String> modifyTime() {

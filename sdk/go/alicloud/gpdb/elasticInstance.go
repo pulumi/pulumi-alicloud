@@ -12,10 +12,8 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.\
-// For more detail product introduction, see [here](https://www.alibabacloud.com/help/doc-detail/141368.htm).
-//
-// > **NOTE:** Deprecated since v1.147.0.
+// Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.
+// For more detail product introduction, see [AnalyticDB for PostgreSQL documentation](https://www.alibabacloud.com/help/doc-detail/141368.htm).
 //
 // > **DEPRECATED:**  This resource  has been deprecated from version `1.147.0`. Please use new resource alicloud_gpdb_instance.
 //
@@ -92,35 +90,41 @@ import (
 type ElasticInstance struct {
 	pulumi.CustomResourceState
 
-	// ADB PG instance connection string.
+	// (String) ADB PG instance connection string.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The edition of the instance. Valid values: `Basic`, `HighAvailability`. Default value: `HighAvailability`.
 	DbInstanceCategory pulumi.StringOutput `pulumi:"dbInstanceCategory"`
 	// The description of ADB PG instance. It is a string of 2 to 256 characters.
 	DbInstanceDescription pulumi.StringPtrOutput `pulumi:"dbInstanceDescription"`
-	// The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+	// The ID of the encryption key.
+	//
+	// > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
 	EncryptionKey pulumi.StringPtrOutput `pulumi:"encryptionKey"`
-	// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+	// The type of the encryption. Valid values: `CloudDisk`.
+	//
+	// > **NOTE:** Disk encryption cannot be disabled after it is enabled.
 	EncryptionType pulumi.StringPtrOutput `pulumi:"encryptionType"`
-	// Database engine: `gpdb`.
+	// Database engine: `gpdb`. Valid values: `gpdb`.
 	Engine pulumi.StringOutput `pulumi:"engine"`
-	// Database version. Valid value is `6.0`.
+	// Database version. Valid value is `6.0`. Valid values: `6.0`.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The network type of ADB PG instance. Only `VPC` supported now.
+	// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
 	InstanceNetworkType pulumi.StringPtrOutput `pulumi:"instanceNetworkType"`
 	// The specification of segment nodes.
 	// * When `dbInstanceCategory` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
 	// * When `dbInstanceCategory` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
 	InstanceSpec pulumi.StringOutput `pulumi:"instanceSpec"`
-	// The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDuration pulumi.IntPtrOutput `pulumi:"paymentDuration"`
-	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDurationUnit pulumi.StringPtrOutput `pulumi:"paymentDurationUnit"`
 	// Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrOutput `pulumi:"paymentType"`
-	// (Available since v1.196.0) The connection port of the instance.
+	// (String, Available since v1.196.0) The connection port of the instance.
 	Port pulumi.StringOutput `pulumi:"port"`
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIpLists pulumi.StringArrayOutput `pulumi:"securityIpLists"`
@@ -128,7 +132,7 @@ type ElasticInstance struct {
 	SegNodeNum pulumi.IntOutput `pulumi:"segNodeNum"`
 	// The disk type of segment nodes. Valid values: `cloudEssd`, `cloudEfficiency`.
 	SegStorageType pulumi.StringOutput `pulumi:"segStorageType"`
-	// Instance status.
+	// (String) Instance status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The storage capacity of per segment node. Unit: GB. Minimum is `50`, max is `4000`, step is `50`.
 	StorageSize pulumi.IntOutput `pulumi:"storageSize"`
@@ -191,35 +195,41 @@ func GetElasticInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ElasticInstance resources.
 type elasticInstanceState struct {
-	// ADB PG instance connection string.
+	// (String) ADB PG instance connection string.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The edition of the instance. Valid values: `Basic`, `HighAvailability`. Default value: `HighAvailability`.
 	DbInstanceCategory *string `pulumi:"dbInstanceCategory"`
 	// The description of ADB PG instance. It is a string of 2 to 256 characters.
 	DbInstanceDescription *string `pulumi:"dbInstanceDescription"`
-	// The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+	// The ID of the encryption key.
+	//
+	// > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
 	EncryptionKey *string `pulumi:"encryptionKey"`
-	// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+	// The type of the encryption. Valid values: `CloudDisk`.
+	//
+	// > **NOTE:** Disk encryption cannot be disabled after it is enabled.
 	EncryptionType *string `pulumi:"encryptionType"`
-	// Database engine: `gpdb`.
+	// Database engine: `gpdb`. Valid values: `gpdb`.
 	Engine *string `pulumi:"engine"`
-	// Database version. Valid value is `6.0`.
+	// Database version. Valid value is `6.0`. Valid values: `6.0`.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The network type of ADB PG instance. Only `VPC` supported now.
+	// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
 	InstanceNetworkType *string `pulumi:"instanceNetworkType"`
 	// The specification of segment nodes.
 	// * When `dbInstanceCategory` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
 	// * When `dbInstanceCategory` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
 	InstanceSpec *string `pulumi:"instanceSpec"`
-	// The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDuration *int `pulumi:"paymentDuration"`
-	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDurationUnit *string `pulumi:"paymentDurationUnit"`
 	// Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// (Available since v1.196.0) The connection port of the instance.
+	// (String, Available since v1.196.0) The connection port of the instance.
 	Port *string `pulumi:"port"`
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIpLists []string `pulumi:"securityIpLists"`
@@ -227,7 +237,7 @@ type elasticInstanceState struct {
 	SegNodeNum *int `pulumi:"segNodeNum"`
 	// The disk type of segment nodes. Valid values: `cloudEssd`, `cloudEfficiency`.
 	SegStorageType *string `pulumi:"segStorageType"`
-	// Instance status.
+	// (String) Instance status.
 	Status *string `pulumi:"status"`
 	// The storage capacity of per segment node. Unit: GB. Minimum is `50`, max is `4000`, step is `50`.
 	StorageSize *int `pulumi:"storageSize"`
@@ -240,35 +250,41 @@ type elasticInstanceState struct {
 }
 
 type ElasticInstanceState struct {
-	// ADB PG instance connection string.
+	// (String) ADB PG instance connection string.
 	ConnectionString pulumi.StringPtrInput
 	// The edition of the instance. Valid values: `Basic`, `HighAvailability`. Default value: `HighAvailability`.
 	DbInstanceCategory pulumi.StringPtrInput
 	// The description of ADB PG instance. It is a string of 2 to 256 characters.
 	DbInstanceDescription pulumi.StringPtrInput
-	// The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+	// The ID of the encryption key.
+	//
+	// > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
 	EncryptionKey pulumi.StringPtrInput
-	// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+	// The type of the encryption. Valid values: `CloudDisk`.
+	//
+	// > **NOTE:** Disk encryption cannot be disabled after it is enabled.
 	EncryptionType pulumi.StringPtrInput
-	// Database engine: `gpdb`.
+	// Database engine: `gpdb`. Valid values: `gpdb`.
 	Engine pulumi.StringPtrInput
-	// Database version. Valid value is `6.0`.
+	// Database version. Valid value is `6.0`. Valid values: `6.0`.
 	EngineVersion pulumi.StringPtrInput
-	// The network type of ADB PG instance. Only `VPC` supported now.
+	// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
 	InstanceNetworkType pulumi.StringPtrInput
 	// The specification of segment nodes.
 	// * When `dbInstanceCategory` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
 	// * When `dbInstanceCategory` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
 	InstanceSpec pulumi.StringPtrInput
-	// The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDuration pulumi.IntPtrInput
-	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDurationUnit pulumi.StringPtrInput
 	// Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// (Available since v1.196.0) The connection port of the instance.
+	// (String, Available since v1.196.0) The connection port of the instance.
 	Port pulumi.StringPtrInput
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIpLists pulumi.StringArrayInput
@@ -276,7 +292,7 @@ type ElasticInstanceState struct {
 	SegNodeNum pulumi.IntPtrInput
 	// The disk type of segment nodes. Valid values: `cloudEssd`, `cloudEfficiency`.
 	SegStorageType pulumi.StringPtrInput
-	// Instance status.
+	// (String) Instance status.
 	Status pulumi.StringPtrInput
 	// The storage capacity of per segment node. Unit: GB. Minimum is `50`, max is `4000`, step is `50`.
 	StorageSize pulumi.IntPtrInput
@@ -303,25 +319,31 @@ type elasticInstanceArgs struct {
 	DbInstanceCategory *string `pulumi:"dbInstanceCategory"`
 	// The description of ADB PG instance. It is a string of 2 to 256 characters.
 	DbInstanceDescription *string `pulumi:"dbInstanceDescription"`
-	// The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+	// The ID of the encryption key.
+	//
+	// > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
 	EncryptionKey *string `pulumi:"encryptionKey"`
-	// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+	// The type of the encryption. Valid values: `CloudDisk`.
+	//
+	// > **NOTE:** Disk encryption cannot be disabled after it is enabled.
 	EncryptionType *string `pulumi:"encryptionType"`
-	// Database engine: `gpdb`.
+	// Database engine: `gpdb`. Valid values: `gpdb`.
 	Engine string `pulumi:"engine"`
-	// Database version. Valid value is `6.0`.
+	// Database version. Valid value is `6.0`. Valid values: `6.0`.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The network type of ADB PG instance. Only `VPC` supported now.
+	// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
 	InstanceNetworkType *string `pulumi:"instanceNetworkType"`
 	// The specification of segment nodes.
 	// * When `dbInstanceCategory` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
 	// * When `dbInstanceCategory` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
 	InstanceSpec string `pulumi:"instanceSpec"`
-	// The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDuration *int `pulumi:"paymentDuration"`
-	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDurationUnit *string `pulumi:"paymentDurationUnit"`
 	// Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
@@ -347,25 +369,31 @@ type ElasticInstanceArgs struct {
 	DbInstanceCategory pulumi.StringPtrInput
 	// The description of ADB PG instance. It is a string of 2 to 256 characters.
 	DbInstanceDescription pulumi.StringPtrInput
-	// The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+	// The ID of the encryption key.
+	//
+	// > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
 	EncryptionKey pulumi.StringPtrInput
-	// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+	// The type of the encryption. Valid values: `CloudDisk`.
+	//
+	// > **NOTE:** Disk encryption cannot be disabled after it is enabled.
 	EncryptionType pulumi.StringPtrInput
-	// Database engine: `gpdb`.
+	// Database engine: `gpdb`. Valid values: `gpdb`.
 	Engine pulumi.StringInput
-	// Database version. Valid value is `6.0`.
+	// Database version. Valid value is `6.0`. Valid values: `6.0`.
 	EngineVersion pulumi.StringInput
-	// The network type of ADB PG instance. Only `VPC` supported now.
+	// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
 	InstanceNetworkType pulumi.StringPtrInput
 	// The specification of segment nodes.
 	// * When `dbInstanceCategory` is `HighAvailability`, Valid values: `2C16G`, `4C32G`, `16C128G`.
 	// * When `dbInstanceCategory` is `Basic`, Valid values: `2C8G`, `4C16G`, `8C32G`, `16C64G`.
 	InstanceSpec pulumi.StringInput
-	// The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDuration pulumi.IntPtrInput
-	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-	// **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+	// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+	//
+	// > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 	PaymentDurationUnit pulumi.StringPtrInput
 	// Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
@@ -472,7 +500,7 @@ func (o ElasticInstanceOutput) ToElasticInstanceOutputWithContext(ctx context.Co
 	return o
 }
 
-// ADB PG instance connection string.
+// (String) ADB PG instance connection string.
 func (o ElasticInstanceOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -487,27 +515,31 @@ func (o ElasticInstanceOutput) DbInstanceDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringPtrOutput { return v.DbInstanceDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+// The ID of the encryption key.
+//
+// > **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
 func (o ElasticInstanceOutput) EncryptionKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringPtrOutput { return v.EncryptionKey }).(pulumi.StringPtrOutput)
 }
 
-// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+// The type of the encryption. Valid values: `CloudDisk`.
+//
+// > **NOTE:** Disk encryption cannot be disabled after it is enabled.
 func (o ElasticInstanceOutput) EncryptionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringPtrOutput { return v.EncryptionType }).(pulumi.StringPtrOutput)
 }
 
-// Database engine: `gpdb`.
+// Database engine: `gpdb`. Valid values: `gpdb`.
 func (o ElasticInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringOutput { return v.Engine }).(pulumi.StringOutput)
 }
 
-// Database version. Valid value is `6.0`.
+// Database version. Valid value is `6.0`. Valid values: `6.0`.
 func (o ElasticInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The network type of ADB PG instance. Only `VPC` supported now.
+// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
 func (o ElasticInstanceOutput) InstanceNetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringPtrOutput { return v.InstanceNetworkType }).(pulumi.StringPtrOutput)
 }
@@ -519,14 +551,16 @@ func (o ElasticInstanceOutput) InstanceSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringOutput { return v.InstanceSpec }).(pulumi.StringOutput)
 }
 
-// The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.\
-// **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+// The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+//
+// > **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 func (o ElasticInstanceOutput) PaymentDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.IntPtrOutput { return v.PaymentDuration }).(pulumi.IntPtrOutput)
 }
 
-// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.\
-// **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+//
+// > **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
 func (o ElasticInstanceOutput) PaymentDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringPtrOutput { return v.PaymentDurationUnit }).(pulumi.StringPtrOutput)
 }
@@ -536,7 +570,7 @@ func (o ElasticInstanceOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringPtrOutput { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.196.0) The connection port of the instance.
+// (String, Available since v1.196.0) The connection port of the instance.
 func (o ElasticInstanceOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }
@@ -556,7 +590,7 @@ func (o ElasticInstanceOutput) SegStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringOutput { return v.SegStorageType }).(pulumi.StringOutput)
 }
 
-// Instance status.
+// (String) Instance status.
 func (o ElasticInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

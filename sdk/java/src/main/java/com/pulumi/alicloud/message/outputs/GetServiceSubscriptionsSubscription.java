@@ -12,37 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceSubscriptionsSubscription {
     /**
-     * @return The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     private Integer createTime;
     /**
-     * @return The endpoint to which the messages are pushed.
+     * @return (String) The endpoint to which the messages are pushed.
      * 
      */
     private String endpoint;
     /**
-     * @return The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+     * @return (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
      * 
      */
     private String filterTag;
     /**
-     * @return The id of the Subscription.
+     * @return (String) The id of the Subscription.
      * 
      */
     private String id;
     /**
-     * @return The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     private Integer lastModifyTime;
     /**
-     * @return The content format of the messages that are pushed to the endpoint.
+     * @return (String) The content format of the messages that are pushed to the endpoint.
      * 
      */
     private String notifyContentFormat;
     /**
-     * @return The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+     * @return (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
      * 
      */
     private String notifyStrategy;
@@ -52,7 +52,7 @@ public final class GetServiceSubscriptionsSubscription {
      */
     private String subscriptionName;
     /**
-     * @return The url of the subscription.
+     * @return (String) The url of the subscription.
      * 
      */
     private String subscriptionUrl;
@@ -62,56 +62,56 @@ public final class GetServiceSubscriptionsSubscription {
      */
     private String topicName;
     /**
-     * @return The account ID of the topic owner.
+     * @return (String) The account ID of the topic owner.
      * 
      */
     private String topicOwner;
 
     private GetServiceSubscriptionsSubscription() {}
     /**
-     * @return The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The endpoint to which the messages are pushed.
+     * @return (String) The endpoint to which the messages are pushed.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+     * @return (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
      * 
      */
     public String filterTag() {
         return this.filterTag;
     }
     /**
-     * @return The id of the Subscription.
+     * @return (String) The id of the Subscription.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     public Integer lastModifyTime() {
         return this.lastModifyTime;
     }
     /**
-     * @return The content format of the messages that are pushed to the endpoint.
+     * @return (String) The content format of the messages that are pushed to the endpoint.
      * 
      */
     public String notifyContentFormat() {
         return this.notifyContentFormat;
     }
     /**
-     * @return The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+     * @return (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
      * 
      */
     public String notifyStrategy() {
@@ -125,7 +125,7 @@ public final class GetServiceSubscriptionsSubscription {
         return this.subscriptionName;
     }
     /**
-     * @return The url of the subscription.
+     * @return (String) The url of the subscription.
      * 
      */
     public String subscriptionUrl() {
@@ -139,7 +139,7 @@ public final class GetServiceSubscriptionsSubscription {
         return this.topicName;
     }
     /**
-     * @return The account ID of the topic owner.
+     * @return (String) The account ID of the topic owner.
      * 
      */
     public String topicOwner() {

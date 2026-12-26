@@ -32,14 +32,14 @@ public final class LoadBalancerDeletionProtectionConfigArgs extends com.pulumi.r
     }
 
     /**
-     * Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+     * (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
      * 
      */
     @Import(name="enabledTime")
     private @Nullable Output<String> enabledTime;
 
     /**
-     * @return Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+     * @return (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
      * 
      */
     public Optional<Output<String>> enabledTime() {
@@ -93,7 +93,7 @@ public final class LoadBalancerDeletionProtectionConfigArgs extends com.pulumi.r
         }
 
         /**
-         * @param enabledTime Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+         * @param enabledTime (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class LoadBalancerDeletionProtectionConfigArgs extends com.pulumi.r
         }
 
         /**
-         * @param enabledTime Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+         * @param enabledTime (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
          * 
          * @return builder
          * 

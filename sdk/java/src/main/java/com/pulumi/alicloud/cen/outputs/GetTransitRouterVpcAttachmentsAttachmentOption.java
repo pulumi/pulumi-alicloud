@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterVpcAttachmentsAttachmentOption {
     /**
-     * @return Indicates whether appliance mode is enabled.
+     * @return (String) Indicates whether appliance mode is enabled.
      * 
      */
     private String applianceModeSupport;
     /**
-     * @return Indicates whether IPv6 is supported.
+     * @return (String) Indicates whether IPv6 is supported.
      * 
      */
     private String ipv6Support;
 
     private GetTransitRouterVpcAttachmentsAttachmentOption() {}
     /**
-     * @return Indicates whether appliance mode is enabled.
+     * @return (String) Indicates whether appliance mode is enabled.
      * 
      */
     public String applianceModeSupport() {
         return this.applianceModeSupport;
     }
     /**
-     * @return Indicates whether IPv6 is supported.
+     * @return (String) Indicates whether IPv6 is supported.
      * 
      */
     public String ipv6Support() {

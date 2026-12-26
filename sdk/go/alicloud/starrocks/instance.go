@@ -151,7 +151,7 @@ type Instance struct {
 	BackendNodeGroups InstanceBackendNodeGroupArrayOutput `pulumi:"backendNodeGroups"`
 	// ZoneId of instance.
 	ClusterZoneId pulumi.StringOutput `pulumi:"clusterZoneId"`
-	// The creation time of the instance.
+	// (String) The creation time of the instance.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Duration of purchase. It is only meaningful when payType is set to PrePaid.
 	Duration pulumi.IntPtrOutput `pulumi:"duration"`
@@ -182,7 +182,7 @@ type Instance struct {
 	PricingCycle pulumi.StringPtrOutput `pulumi:"pricingCycle"`
 	// Promotion
 	PromotionOptionNo pulumi.StringPtrOutput `pulumi:"promotionOptionNo"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// ResourceGroupId
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -191,7 +191,7 @@ type Instance struct {
 	// - sharedData
 	// - lakehouse
 	RunMode pulumi.StringOutput `pulumi:"runMode"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Tag list of the instance.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -271,7 +271,7 @@ type instanceState struct {
 	BackendNodeGroups []InstanceBackendNodeGroup `pulumi:"backendNodeGroups"`
 	// ZoneId of instance.
 	ClusterZoneId *string `pulumi:"clusterZoneId"`
-	// The creation time of the instance.
+	// (String) The creation time of the instance.
 	CreateTime *string `pulumi:"createTime"`
 	// Duration of purchase. It is only meaningful when payType is set to PrePaid.
 	Duration *int `pulumi:"duration"`
@@ -302,7 +302,7 @@ type instanceState struct {
 	PricingCycle *string `pulumi:"pricingCycle"`
 	// Promotion
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId *string `pulumi:"regionId"`
 	// ResourceGroupId
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -311,7 +311,7 @@ type instanceState struct {
 	// - sharedData
 	// - lakehouse
 	RunMode *string `pulumi:"runMode"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status *string `pulumi:"status"`
 	// Tag list of the instance.
 	Tags map[string]string `pulumi:"tags"`
@@ -332,7 +332,7 @@ type InstanceState struct {
 	BackendNodeGroups InstanceBackendNodeGroupArrayInput
 	// ZoneId of instance.
 	ClusterZoneId pulumi.StringPtrInput
-	// The creation time of the instance.
+	// (String) The creation time of the instance.
 	CreateTime pulumi.StringPtrInput
 	// Duration of purchase. It is only meaningful when payType is set to PrePaid.
 	Duration pulumi.IntPtrInput
@@ -363,7 +363,7 @@ type InstanceState struct {
 	PricingCycle pulumi.StringPtrInput
 	// Promotion
 	PromotionOptionNo pulumi.StringPtrInput
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringPtrInput
 	// ResourceGroupId
 	ResourceGroupId pulumi.StringPtrInput
@@ -372,7 +372,7 @@ type InstanceState struct {
 	// - sharedData
 	// - lakehouse
 	RunMode pulumi.StringPtrInput
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status pulumi.StringPtrInput
 	// Tag list of the instance.
 	Tags pulumi.StringMapInput
@@ -612,7 +612,7 @@ func (o InstanceOutput) ClusterZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ClusterZoneId }).(pulumi.StringOutput)
 }
 
-// The creation time of the instance.
+// (String) The creation time of the instance.
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -679,7 +679,7 @@ func (o InstanceOutput) PromotionOptionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.PromotionOptionNo }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the instance.
+// (String) The region ID of the instance.
 func (o InstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -697,7 +697,7 @@ func (o InstanceOutput) RunMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RunMode }).(pulumi.StringOutput)
 }
 
-// The status of the instance.
+// (String) The status of the instance.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

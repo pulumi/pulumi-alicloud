@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Cloud SSO and how to use it, see [What is Cloud SSO](https://www.alibabacloud.com/help/en/doc-detail/262819.html).
  *
- * > **NOTE:** Available in v1.148.0+.
+ * > **NOTE:** Available since v1.148.0+.
  *
  * > **NOTE:** Cloud SSO Only Support `cn-shanghai` And `us-west-1` Region.
  *
@@ -55,7 +55,7 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -64,7 +64,7 @@ export interface GetServiceResult {
  *
  * For information about Cloud SSO and how to use it, see [What is Cloud SSO](https://www.alibabacloud.com/help/en/doc-detail/262819.html).
  *
- * > **NOTE:** Available in v1.148.0+.
+ * > **NOTE:** Available since v1.148.0+.
  *
  * > **NOTE:** Cloud SSO Only Support `cn-shanghai` And `us-west-1` Region.
  *

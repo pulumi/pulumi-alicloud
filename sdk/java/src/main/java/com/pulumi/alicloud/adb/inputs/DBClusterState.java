@@ -50,14 +50,14 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The connection string of the cluster.
+     * (String) The connection string of the cluster.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return The connection string of the cluster.
+     * @return (String) The connection string of the cluster.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -80,7 +80,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+     * It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
      * 
      * @deprecated It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
      * 
@@ -90,7 +90,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> dbClusterClass;
 
     /**
-     * @return It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+     * @return It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
      * 
      * @deprecated It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
      * 
@@ -317,14 +317,18 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The modify type.
+     * The modification type. Supported values:
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      * 
      */
     @Import(name="modifyType")
     private @Nullable Output<String> modifyType;
 
     /**
-     * @return The modify type.
+     * @return The modification type. Supported values:
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -332,7 +336,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `payType` has been deprecated. New field `paymentType` instead.
+     * Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      * @deprecated Attribute &#39;pay_type&#39; has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute &#39;payment_type&#39; instead.
      * 
@@ -342,7 +346,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> payType;
 
     /**
-     * @return Field `payType` has been deprecated. New field `paymentType` instead.
+     * @return Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
      * 
      * @deprecated Attribute &#39;pay_type&#39; has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute &#39;payment_type&#39; instead.
      * 
@@ -353,14 +357,18 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+     * The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+     * 
+     * &gt; **NOTE:** The `paymentType` supports updating from v1.166.0+.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+     * 
+     * &gt; **NOTE:** The `paymentType` supports updating from v1.166.0+.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -368,7 +376,8 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      * 
      */
@@ -376,7 +385,8 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      * 
      */
@@ -385,14 +395,14 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.196.0) The connection port of the ADB cluster.
+     * (String, Available since v1.196.0) The connection port of the ADB cluster.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return (Available since v1.196.0) The connection port of the ADB cluster.
+     * @return (String, Available since v1.196.0) The connection port of the ADB cluster.
      * 
      */
     public Optional<Output<String>> port() {
@@ -445,14 +455,14 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -641,7 +651,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString The connection string of the cluster.
+         * @param connectionString (String) The connection string of the cluster.
          * 
          * @return builder
          * 
@@ -652,7 +662,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString The connection string of the cluster.
+         * @param connectionString (String) The connection string of the cluster.
          * 
          * @return builder
          * 
@@ -683,7 +693,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+         * @param dbClusterClass It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
          * 
          * @return builder
          * 
@@ -697,7 +707,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass It duplicates with attribute dbNodeClass and is deprecated from 1.121.2.
+         * @param dbClusterClass It duplicates with attribute `dbNodeClass` and is deprecated from 1.121.2.
          * 
          * @return builder
          * 
@@ -1010,7 +1020,9 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The modify type.
+         * @param modifyType The modification type. Supported values:
+         * - `Upgrade`: Upgrade.
+         * - `Downgrade`: Downgrade.
          * 
          * @return builder
          * 
@@ -1021,7 +1033,9 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The modify type.
+         * @param modifyType The modification type. Supported values:
+         * - `Upgrade`: Upgrade.
+         * - `Downgrade`: Downgrade.
          * 
          * @return builder
          * 
@@ -1031,7 +1045,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param payType Field `payType` has been deprecated. New field `paymentType` instead.
+         * @param payType Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
          * 
          * @return builder
          * 
@@ -1045,7 +1059,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param payType Field `payType` has been deprecated. New field `paymentType` instead.
+         * @param payType Field `payType` has been deprecated. New field `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
          * 
          * @return builder
          * 
@@ -1058,7 +1072,9 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+         * 
+         * &gt; **NOTE:** The `paymentType` supports updating from v1.166.0+.
          * 
          * @return builder
          * 
@@ -1069,7 +1085,9 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `paymentType` supports updating from v1.166.0+.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `payType`.
+         * 
+         * &gt; **NOTE:** The `paymentType` supports updating from v1.166.0+.
          * 
          * @return builder
          * 
@@ -1079,7 +1097,8 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+         * @param period The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
          * 
          * @return builder
@@ -1091,7 +1110,8 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+         * @param period The duration that you will buy DB cluster (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
          * 
          * @return builder
@@ -1102,7 +1122,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the ADB cluster.
+         * @param port (String, Available since v1.196.0) The connection port of the ADB cluster.
          * 
          * @return builder
          * 
@@ -1113,7 +1133,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the ADB cluster.
+         * @param port (String, Available since v1.196.0) The connection port of the ADB cluster.
          * 
          * @return builder
          * 
@@ -1196,7 +1216,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -1207,7 +1227,7 @@ public final class DBClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

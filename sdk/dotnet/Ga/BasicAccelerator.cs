@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Ga
     /// 
     /// &gt; **NOTE:** Available since v1.194.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -30,13 +32,10 @@ namespace Pulumi.AliCloud.Ga
     /// {
     ///     var @default = new AliCloud.Ga.BasicAccelerator("default", new()
     ///     {
-    ///         Duration = 1,
-    ///         PricingCycle = "Month",
+    ///         PaymentType = "PayAsYouGo",
     ///         BasicAcceleratorName = "tf-example-value",
     ///         Description = "tf-example-value",
-    ///         BandwidthBillingType = "BandwidthPackage",
-    ///         AutoPay = true,
-    ///         AutoUseCoupon = "true",
+    ///         BandwidthBillingType = "CDT",
     ///     });
     /// 
     /// });
@@ -68,13 +67,17 @@ namespace Pulumi.AliCloud.Ga
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `AutoRenew` is set to `True`.
+        /// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only if `AutoRenew` is set to `True`.
         /// </summary>
         [Output("autoRenewDuration")]
         public Output<int?> AutoRenewDuration { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to automatically pay bills by using coupons. Default value: `False`. **NOTE:** This parameter is required only if `AutoPay` is set to `True`.
+        /// Specifies whether to automatically pay bills by using coupons. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only if `AutoPay` is set to `True`.
         /// </summary>
         [Output("autoUseCoupon")]
         public Output<string?> AutoUseCoupon { get; private set; } = null!;
@@ -124,19 +127,23 @@ namespace Pulumi.AliCloud.Ga
         public Output<string?> PricingCycle { get; private set; } = null!;
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Output("promotionOptionNo")]
         public Output<string?> PromotionOptionNo { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Basic Accelerator instance.
+        /// (String) The status of the Basic Accelerator instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -206,13 +213,17 @@ namespace Pulumi.AliCloud.Ga
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `AutoRenew` is set to `True`.
+        /// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only if `AutoRenew` is set to `True`.
         /// </summary>
         [Input("autoRenewDuration")]
         public Input<int>? AutoRenewDuration { get; set; }
 
         /// <summary>
-        /// Specifies whether to automatically pay bills by using coupons. Default value: `False`. **NOTE:** This parameter is required only if `AutoPay` is set to `True`.
+        /// Specifies whether to automatically pay bills by using coupons. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only if `AutoPay` is set to `True`.
         /// </summary>
         [Input("autoUseCoupon")]
         public Input<string>? AutoUseCoupon { get; set; }
@@ -262,13 +273,17 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Input("promotionOptionNo")]
         public Input<string>? PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -306,13 +321,17 @@ namespace Pulumi.AliCloud.Ga
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `AutoRenew` is set to `True`.
+        /// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only if `AutoRenew` is set to `True`.
         /// </summary>
         [Input("autoRenewDuration")]
         public Input<int>? AutoRenewDuration { get; set; }
 
         /// <summary>
-        /// Specifies whether to automatically pay bills by using coupons. Default value: `False`. **NOTE:** This parameter is required only if `AutoPay` is set to `True`.
+        /// Specifies whether to automatically pay bills by using coupons. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only if `AutoPay` is set to `True`.
         /// </summary>
         [Input("autoUseCoupon")]
         public Input<string>? AutoUseCoupon { get; set; }
@@ -362,19 +381,23 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Input("promotionOptionNo")]
         public Input<string>? PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the Basic Accelerator instance.
+        /// (String) The status of the Basic Accelerator instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

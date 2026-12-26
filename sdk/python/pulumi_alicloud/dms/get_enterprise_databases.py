@@ -51,7 +51,7 @@ class GetEnterpriseDatabasesResult:
     @pulumi.getter
     def databases(self) -> Sequence['outputs.GetEnterpriseDatabasesDatabaseResult']:
         """
-        A list of Database Entries. Each element contains the following attributes:
+        A list of Database Entries.
         """
         return pulumi.get(self, "databases")
 
@@ -67,7 +67,7 @@ class GetEnterpriseDatabasesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Database IDs.
+        (List) A list of Database IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetEnterpriseDatabasesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The instance ID of the target database.
+        (String) The instance ID of the target database.
         """
         return pulumi.get(self, "instance_id")
 

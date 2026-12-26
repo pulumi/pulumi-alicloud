@@ -127,18 +127,26 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Api Gateway Plugin Attachment can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:apigateway/pluginAttachment:PluginAttachment example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:apigateway/pluginAttachment:PluginAttachment")
 public class PluginAttachment extends com.pulumi.resources.CustomResource {
     /**
-     * The apiId that plugin attaches to.
+     * The `apiId` that plugin attaches to.
      * 
      */
     @Export(name="apiId", refs={String.class}, tree="[0]")
     private Output<String> apiId;
 
     /**
-     * @return The apiId that plugin attaches to.
+     * @return The `apiId` that plugin attaches to.
      * 
      */
     public Output<String> apiId() {
@@ -173,14 +181,14 @@ public class PluginAttachment extends com.pulumi.resources.CustomResource {
         return this.pluginId;
     }
     /**
-     * Stage that the plugin attaches to.
+     * Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     @Export(name="stageName", refs={String.class}, tree="[0]")
     private Output<String> stageName;
 
     /**
-     * @return Stage that the plugin attaches to.
+     * @return Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     public Output<String> stageName() {

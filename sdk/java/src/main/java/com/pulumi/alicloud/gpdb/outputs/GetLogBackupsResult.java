@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetLogBackupsResult {
     /**
-     * @return The ID of the Master node of the instance.
+     * @return (String) The ID of the Master node of the instance.
      * 
      */
     private String dbInstanceId;
@@ -27,12 +27,12 @@ public final class GetLogBackupsResult {
      */
     private String id;
     /**
-     * @return A list of Logbackup IDs.
+     * @return (List) A list of Logbackup IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Logbackup Entries. Each element contains the following attributes:
+     * @return A list of Logbackup Entries.
      * 
      */
     private List<GetLogBackupsLogbackup> logbackups;
@@ -43,7 +43,7 @@ public final class GetLogBackupsResult {
 
     private GetLogBackupsResult() {}
     /**
-     * @return The ID of the Master node of the instance.
+     * @return (String) The ID of the Master node of the instance.
      * 
      */
     public String dbInstanceId() {
@@ -60,14 +60,14 @@ public final class GetLogBackupsResult {
         return this.id;
     }
     /**
-     * @return A list of Logbackup IDs.
+     * @return (List) A list of Logbackup IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Logbackup Entries. Each element contains the following attributes:
+     * @return A list of Logbackup Entries.
      * 
      */
     public List<GetLogBackupsLogbackup> logbackups() {

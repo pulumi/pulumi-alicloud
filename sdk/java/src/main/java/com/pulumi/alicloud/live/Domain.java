@@ -96,14 +96,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.checkUrl);
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {

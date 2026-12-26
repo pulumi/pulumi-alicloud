@@ -37,10 +37,10 @@ class CompressionRuleArgs:
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
                - Match all incoming requests: value set to true
                - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] zstd: Zstd compression. Value range:
         """
         pulumi.set(__self__, "site_id", site_id)
@@ -115,7 +115,7 @@ class CompressionRuleArgs:
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         """
         return pulumi.get(self, "rule_enable")
 
@@ -151,7 +151,7 @@ class CompressionRuleArgs:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -189,16 +189,16 @@ class _CompressionRuleState:
         Input properties used for looking up and filtering CompressionRule resources.
 
         :param pulumi.Input[_builtins.str] brotli: Brotli compression. Value range:
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] gzip: Gzip compression. Value range:
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
                - Match all incoming requests: value set to true
                - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] zstd: Zstd compression. Value range:
         """
         if brotli is not None:
@@ -238,7 +238,7 @@ class _CompressionRuleState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 
@@ -276,7 +276,7 @@ class _CompressionRuleState:
     @pulumi.getter(name="ruleEnable")
     def rule_enable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         """
         return pulumi.get(self, "rule_enable")
 
@@ -324,7 +324,7 @@ class _CompressionRuleState:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -375,20 +375,32 @@ class CompressionRule(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_random as random
 
-        default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        example = alicloud.esa.Site("example",
-            site_name="compression.example.com",
-            instance_id=default.sites[0].instance_id,
-            coverage="domestic",
-            access_type="NS")
+        example = alicloud.esa.RatePlanInstance("example",
+            type="NS",
+            auto_renew=False,
+            period=1,
+            payment_type="Subscription",
+            coverage="overseas",
+            auto_pay=True,
+            plan_name="high")
+        default = random.Integer("default",
+            min=10000,
+            max=99999)
+        example_site = alicloud.esa.Site("example",
+            site_name=f"compression-{default['result']}.com",
+            instance_id=example.id,
+            coverage="overseas",
+            access_type="NS",
+            flatten_mode="flatten_at_root")
         default_compression_rule = alicloud.esa.CompressionRule("default",
             gzip="off",
             brotli="off",
             rule="http.host eq \\"video.example.com\\"",
             site_version=0,
             rule_name="rule_example",
-            site_id=example.id,
+            site_id=example_site.id,
             zstd="off",
             rule_enable="off")
         ```
@@ -411,11 +423,11 @@ class CompressionRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
                - Match all incoming requests: value set to true
                - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] zstd: Zstd compression. Value range:
         """
         ...
@@ -438,20 +450,32 @@ class CompressionRule(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_random as random
 
-        default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        example = alicloud.esa.Site("example",
-            site_name="compression.example.com",
-            instance_id=default.sites[0].instance_id,
-            coverage="domestic",
-            access_type="NS")
+        example = alicloud.esa.RatePlanInstance("example",
+            type="NS",
+            auto_renew=False,
+            period=1,
+            payment_type="Subscription",
+            coverage="overseas",
+            auto_pay=True,
+            plan_name="high")
+        default = random.Integer("default",
+            min=10000,
+            max=99999)
+        example_site = alicloud.esa.Site("example",
+            site_name=f"compression-{default['result']}.com",
+            instance_id=example.id,
+            coverage="overseas",
+            access_type="NS",
+            flatten_mode="flatten_at_root")
         default_compression_rule = alicloud.esa.CompressionRule("default",
             gzip="off",
             brotli="off",
             rule="http.host eq \\"video.example.com\\"",
             site_version=0,
             rule_name="rule_example",
-            site_id=example.id,
+            site_id=example_site.id,
             zstd="off",
             rule_enable="off")
         ```
@@ -540,16 +564,16 @@ class CompressionRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] brotli: Brotli compression. Value range:
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] gzip: Gzip compression. Value range:
         :param pulumi.Input[_builtins.str] rule: Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
                - Match all incoming requests: value set to true
                - Match specified request: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
-        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] zstd: Zstd compression. Value range:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -606,7 +630,7 @@ class CompressionRule(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 
@@ -630,9 +654,9 @@ class CompressionRule(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="ruleEnable")
-    def rule_enable(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def rule_enable(self) -> pulumi.Output[_builtins.str]:
         """
-        Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+        Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
         """
         return pulumi.get(self, "rule_enable")
 
@@ -664,7 +688,7 @@ class CompressionRule(pulumi.CustomResource):
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 

@@ -96,14 +96,14 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
         return this.aclAction;
     }
     /**
-     * (Available since v1.148.0) The unique ID of the access control policy.
+     * (String, Available since v1.148.0) The unique ID of the access control policy.
      * 
      */
     @Export(name="aclUuid", refs={String.class}, tree="[0]")
     private Output<String> aclUuid;
 
     /**
-     * @return (Available since v1.148.0) The unique ID of the access control policy.
+     * @return (String, Available since v1.148.0) The unique ID of the access control policy.
      * 
      */
     public Output<String> aclUuid() {
@@ -111,6 +111,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+     * 
      * &gt; **NOTE:** If `proto` is set to `TCP`, you can set `applicationName` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationName` to `ANY`.
      * 
      */
@@ -119,6 +120,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+     * 
      * &gt; **NOTE:** If `proto` is set to `TCP`, you can set `applicationName` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationName` to `ANY`.
      * 
      */
@@ -127,6 +129,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The application types supported by the access control policy.
+     * 
      * &gt; **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `[&#34;ANY&#34;]`. From version 1.232.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
      * 
      */
@@ -135,6 +138,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The application types supported by the access control policy.
+     * 
      * &gt; **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `[&#34;ANY&#34;]`. From version 1.232.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
      * 
      */
@@ -142,14 +146,14 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.applicationNameLists);
     }
     /**
-     * (Available since v1.232.0) The time when the access control policy was created.
+     * (String, Available since v1.232.0) The time when the access control policy was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.232.0) The time when the access control policy was created.
+     * @return (String, Available since v1.232.0) The time when the access control policy was created.
      * 
      */
     public Output<String> createTime() {
@@ -170,28 +174,36 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * The destination port in the access control policy. **Note:** If `destPortType` is set to `port`, you must specify `destPort`.
+     * The destination port in the access control policy.
+     * 
+     * &gt; **NOTE:** If `destPortType` is set to `port`, you must specify `destPort`.
      * 
      */
     @Export(name="destPort", refs={String.class}, tree="[0]")
     private Output<String> destPort;
 
     /**
-     * @return The destination port in the access control policy. **Note:** If `destPortType` is set to `port`, you must specify `destPort`.
+     * @return The destination port in the access control policy.
+     * 
+     * &gt; **NOTE:** If `destPortType` is set to `port`, you must specify `destPort`.
      * 
      */
     public Output<String> destPort() {
         return this.destPort;
     }
     /**
-     * The name of the destination port address book in the access control policy. **Note:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
+     * The name of the destination port address book in the access control policy.
+     * 
+     * &gt; **NOTE:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
      * 
      */
     @Export(name="destPortGroup", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> destPortGroup;
 
     /**
-     * @return The name of the destination port address book in the access control policy. **Note:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
+     * @return The name of the destination port address book in the access control policy.
+     * 
+     * &gt; **NOTE:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
      * 
      */
     public Output<Optional<String>> destPortGroup() {
@@ -275,6 +287,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     * 
      * &gt; **NOTE:** If `repeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `startTime` and `endTime` must be set.
      * 
      */
@@ -283,6 +296,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     * 
      * &gt; **NOTE:** If `repeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `startTime` and `endTime` must be set.
      * 
      */
@@ -318,14 +332,14 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.lang);
     }
     /**
-     * The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+     * The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      * 
      */
     @Export(name="proto", refs={String.class}, tree="[0]")
     private Output<String> proto;
 
     /**
-     * @return The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+     * @return The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      * 
      */
     public Output<String> proto() {
@@ -349,6 +363,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
      * The days of a week or of a month on which the access control policy takes effect. Valid values:
      * - If `repeatType` is set to `Weekly`. Valid values: `0` to `6`.
      * - If `repeatType` is set to `Monthly`. Valid values: `1` to `31`.
+     * 
      * &gt; **NOTE:** If `repeatType` is set to `Weekly`, or `Monthly`, `repeatDays` must be set.
      * 
      */
@@ -359,6 +374,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
      * @return The days of a week or of a month on which the access control policy takes effect. Valid values:
      * - If `repeatType` is set to `Weekly`. Valid values: `0` to `6`.
      * - If `repeatType` is set to `Monthly`. Valid values: `1` to `31`.
+     * 
      * &gt; **NOTE:** If `repeatType` is set to `Weekly`, or `Monthly`, `repeatDays` must be set.
      * 
      */
@@ -367,6 +383,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
     }
     /**
      * The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     * 
      * &gt; **NOTE:** If `repeatType` is set to `Daily`, `Weekly`, or `Monthly`, `repeatStartTime` and `repeatEndTime` must be set.
      * 
      */
@@ -375,6 +392,7 @@ public class ControlPolicy extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     * 
      * &gt; **NOTE:** If `repeatType` is set to `Daily`, `Weekly`, or `Monthly`, `repeatStartTime` and `repeatEndTime` must be set.
      * 
      */

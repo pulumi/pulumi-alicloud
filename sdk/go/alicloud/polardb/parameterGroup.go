@@ -67,18 +67,19 @@ import (
 type ParameterGroup struct {
 	pulumi.CustomResourceState
 
-	// The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
 	DbType pulumi.StringOutput `pulumi:"dbType"`
-	// The version of the database engine. Valid values:
-	// - **5.6**
-	// - **5.7**
-	// - **8.0**
+	// The version of the database engine. Supported values:
+	// - `5.6`: Version 5.6.
+	// - `5.7`: Version 5.7.
+	// - `8.0`: Version 8.0.
 	DbVersion pulumi.StringOutput `pulumi:"dbVersion"`
 	// The description of the parameter template.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -91,9 +92,11 @@ type ParameterGroup struct {
 	// Details about the parameters. See `parameters` below.
 	//
 	// > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+	Parameters ParameterGroupParameterArrayOutput `pulumi:"parameters"`
+	// The ID of the resource group in which to create the parameter template. You can use the ID of an `resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
-	Parameters ParameterGroupParameterArrayOutput `pulumi:"parameters"`
+	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
 }
 
 // NewParameterGroup registers a new resource with the given unique name, arguments, and options.
@@ -135,18 +138,19 @@ func GetParameterGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ParameterGroup resources.
 type parameterGroupState struct {
-	// The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
 	DbType *string `pulumi:"dbType"`
-	// The version of the database engine. Valid values:
-	// - **5.6**
-	// - **5.7**
-	// - **8.0**
+	// The version of the database engine. Supported values:
+	// - `5.6`: Version 5.6.
+	// - `5.7`: Version 5.7.
+	// - `8.0`: Version 8.0.
 	DbVersion *string `pulumi:"dbVersion"`
 	// The description of the parameter template.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
 	Name *string `pulumi:"name"`
@@ -159,24 +163,27 @@ type parameterGroupState struct {
 	// Details about the parameters. See `parameters` below.
 	//
 	// > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+	Parameters []ParameterGroupParameter `pulumi:"parameters"`
+	// The ID of the resource group in which to create the parameter template. You can use the ID of an `resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
-	Parameters []ParameterGroupParameter `pulumi:"parameters"`
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
 type ParameterGroupState struct {
-	// The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
 	DbType pulumi.StringPtrInput
-	// The version of the database engine. Valid values:
-	// - **5.6**
-	// - **5.7**
-	// - **8.0**
+	// The version of the database engine. Supported values:
+	// - `5.6`: Version 5.6.
+	// - `5.7`: Version 5.7.
+	// - `8.0`: Version 8.0.
 	DbVersion pulumi.StringPtrInput
 	// The description of the parameter template.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
 	Name pulumi.StringPtrInput
@@ -189,9 +196,11 @@ type ParameterGroupState struct {
 	// Details about the parameters. See `parameters` below.
 	//
 	// > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+	Parameters ParameterGroupParameterArrayInput
+	// The ID of the resource group in which to create the parameter template. You can use the ID of an `resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
-	Parameters ParameterGroupParameterArrayInput
+	ResourceGroupId pulumi.StringPtrInput
 }
 
 func (ParameterGroupState) ElementType() reflect.Type {
@@ -205,16 +214,17 @@ func ParameterGroupExists(ctx *pulumi.Context,
 }
 
 type parameterGroupArgs struct {
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
 	DbType string `pulumi:"dbType"`
-	// The version of the database engine. Valid values:
-	// - **5.6**
-	// - **5.7**
-	// - **8.0**
+	// The version of the database engine. Supported values:
+	// - `5.6`: Version 5.6.
+	// - `5.7`: Version 5.7.
+	// - `8.0`: Version 8.0.
 	DbVersion string `pulumi:"dbVersion"`
 	// The description of the parameter template.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
 	Name *string `pulumi:"name"`
@@ -227,23 +237,26 @@ type parameterGroupArgs struct {
 	// Details about the parameters. See `parameters` below.
 	//
 	// > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+	Parameters []ParameterGroupParameter `pulumi:"parameters"`
+	// The ID of the resource group in which to create the parameter template. You can use the ID of an `resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
-	Parameters []ParameterGroupParameter `pulumi:"parameters"`
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
 // The set of arguments for constructing a ParameterGroup resource.
 type ParameterGroupArgs struct {
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
 	DbType pulumi.StringInput
-	// The version of the database engine. Valid values:
-	// - **5.6**
-	// - **5.7**
-	// - **8.0**
+	// The version of the database engine. Supported values:
+	// - `5.6`: Version 5.6.
+	// - `5.7`: Version 5.7.
+	// - `8.0`: Version 8.0.
 	DbVersion pulumi.StringInput
 	// The description of the parameter template.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+	// . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
 	Name pulumi.StringPtrInput
@@ -256,9 +269,11 @@ type ParameterGroupArgs struct {
 	// Details about the parameters. See `parameters` below.
 	//
 	// > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
+	Parameters ParameterGroupParameterArrayInput
+	// The ID of the resource group in which to create the parameter template. You can use the ID of an `resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
-	Parameters ParameterGroupParameterArrayInput
+	ResourceGroupId pulumi.StringPtrInput
 }
 
 func (ParameterGroupArgs) ElementType() reflect.Type {
@@ -348,20 +363,21 @@ func (o ParameterGroupOutput) ToParameterGroupOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o ParameterGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The type of the database engine. Only `MySQL` is supported.
+// The type of the database engine. Supported values:
+// - `MySQL`: PolarDB for MySQL.
 func (o ParameterGroupOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.DbType }).(pulumi.StringOutput)
 }
 
-// The version of the database engine. Valid values:
-// - **5.6**
-// - **5.7**
-// - **8.0**
+// The version of the database engine. Supported values:
+// - `5.6`: Version 5.6.
+// - `5.7`: Version 5.7.
+// - `8.0`: Version 8.0.
 func (o ParameterGroupOutput) DbVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.DbVersion }).(pulumi.StringOutput)
 }
@@ -371,7 +387,7 @@ func (o ParameterGroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.263.0. New field 'parameter_group_name' instead.
+// . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.263.0. New field 'parameter_group_name' instead.
 func (o ParameterGroupOutput) Name() pulumi.StringOutput {
@@ -390,10 +406,15 @@ func (o ParameterGroupOutput) ParameterGroupName() pulumi.StringOutput {
 // Details about the parameters. See `parameters` below.
 //
 // > **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
-//
-// The following arguments will be discarded. Please use new fields as soon as possible:
 func (o ParameterGroupOutput) Parameters() ParameterGroupParameterArrayOutput {
 	return o.ApplyT(func(v *ParameterGroup) ParameterGroupParameterArrayOutput { return v.Parameters }).(ParameterGroupParameterArrayOutput)
+}
+
+// The ID of the resource group in which to create the parameter template. You can use the ID of an `resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
+//
+// The following arguments will be discarded. Please use new fields as soon as possible:
+func (o ParameterGroupOutput) ResourceGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ParameterGroup) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
 type ParameterGroupArrayOutput struct{ *pulumi.OutputState }

@@ -129,7 +129,7 @@ import (
 type ExperimentPlan struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Additional operating parameters. You can include information about the specified node.
 	ExternalParams pulumi.StringMapOutput `pulumi:"externalParams"`
@@ -181,7 +181,7 @@ func GetExperimentPlan(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ExperimentPlan resources.
 type experimentPlanState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Additional operating parameters. You can include information about the specified node.
 	ExternalParams map[string]string `pulumi:"externalParams"`
@@ -198,7 +198,7 @@ type experimentPlanState struct {
 }
 
 type ExperimentPlanState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Additional operating parameters. You can include information about the specified node.
 	ExternalParams pulumi.StringMapInput
@@ -342,7 +342,7 @@ func (o ExperimentPlanOutput) ToExperimentPlanOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o ExperimentPlanOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExperimentPlan) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

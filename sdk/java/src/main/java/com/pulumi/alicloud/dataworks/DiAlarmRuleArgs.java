@@ -66,20 +66,20 @@ public final class DiAlarmRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      * 
      */
     @Import(name="metricType", required=true)
     private Output<String> metricType;
 
     /**
-     * @return Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * @return Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      * 
      */
     public Output<String> metricType() {
@@ -207,10 +207,10 @@ public final class DiAlarmRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType Alarm indicator type. Optional enumerated values:
-         * - Heartbeat (task status alarm)
-         * - FailoverCount(failover times alarm)
-         * - Delay (task Delay alarm)
+         * @param metricType Alarm indicator type. Supported values:
+         * - `Heartbeat`: Task status alarm.
+         * - `FailoverCount`: Failover times alarm.
+         * - `Delay`: Task delay alarm.
          * 
          * @return builder
          * 
@@ -221,10 +221,10 @@ public final class DiAlarmRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricType Alarm indicator type. Optional enumerated values:
-         * - Heartbeat (task status alarm)
-         * - FailoverCount(failover times alarm)
-         * - Delay (task Delay alarm)
+         * @param metricType Alarm indicator type. Supported values:
+         * - `Heartbeat`: Task status alarm.
+         * - `FailoverCount`: Failover times alarm.
+         * - `Delay`: Task delay alarm.
          * 
          * @return builder
          * 

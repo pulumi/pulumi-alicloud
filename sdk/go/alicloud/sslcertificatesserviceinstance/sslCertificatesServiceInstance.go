@@ -80,19 +80,19 @@ import (
 type SslCertificatesServiceInstance struct {
 	pulumi.CustomResourceState
 
-	// Specifies whether to enable managed renewal.
+	// Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
 	// enable: Enabled
 	// disable: Disabled
 	//
 	// > **NOTE:** When managed renewal is enabled, the certificate authority issues a **new certificate** for the instance instead of extending the existing one. The renewed certificate has a different certificate ID and certificate identifier, so any value read from this instance or referenced by downstream resources changes after a renewal. Make sure the resources that consume the certificate take their value from the certificate attributes rather than from a hardcoded ID.
 	AutoReissue pulumi.StringOutput `pulumi:"autoReissue"`
-	// Average waiting time for issuing a certificate of this specification, in seconds.
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 	AverageWaitingTime pulumi.StringOutput `pulumi:"averageWaitingTime"`
-	// The certificate brand.
+	// (String) The certificate brand.
 	Brand pulumi.StringOutput `pulumi:"brand"`
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	CertificateType pulumi.StringOutput `pulumi:"certificateType"`
-	// The city of the address recorded on the instance.
+	// (String) The city of the address recorded on the instance.
 	City pulumi.StringOutput `pulumi:"city"`
 	// The company information ID. Required for OV and EV certificates — without it the certificate application cannot be submitted for this instance.
 	//
@@ -117,30 +117,30 @@ type SslCertificatesServiceInstance struct {
 	// | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
 	// | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
 	Domain pulumi.StringOutput `pulumi:"domain"`
-	// The number of single domain names included in the instance.
+	// (Int) The number of single domain names included in the instance.
 	FullDomainCount pulumi.IntOutput `pulumi:"fullDomainCount"`
-	// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+	// The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
 	// online: The system generates the CSR. In this case, the Csr parameter is ignored.
 	// upload: You upload the CSR. In this case, the Csr parameter is required.
 	GenerateCsrMethod pulumi.StringOutput `pulumi:"generateCsrMethod"`
-	// Instance expiration time, a UNIX timestamp in seconds.
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
 	InstanceEndTime pulumi.IntOutput `pulumi:"instanceEndTime"`
 	// The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
-	// Instance start time, a UNIX timestamp in seconds.
+	// (Int) Instance start time, a UNIX timestamp in seconds.
 	InstanceStartTime pulumi.IntOutput `pulumi:"instanceStartTime"`
-	// The instance type.
+	// (String) The instance type.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// The certificate algorithm. Default value: RSA_2048.
+	// The certificate algorithm. Default value: `RSA_2048`.
 	// - `RSA_2048`
 	// - `RSA_3072`
 	// - `RSA_4096`
 	// - `ECC_256`
 	// - `SM2`
 	KeyAlgorithm pulumi.StringOutput `pulumi:"keyAlgorithm"`
-	// Order end time, a UNIX timestamp in seconds.
+	// (Int) Order end time, a UNIX timestamp in seconds.
 	OrderEndTime pulumi.IntOutput `pulumi:"orderEndTime"`
-	// Order start time, a UNIX timestamp in seconds.
+	// (Int) Order start time, a UNIX timestamp in seconds.
 	OrderStartTime pulumi.IntOutput `pulumi:"orderStartTime"`
 	// The list of modules. See `parameter` below.
 	//
@@ -155,7 +155,7 @@ type SslCertificatesServiceInstance struct {
 	// - PricingCycle=2: The unit of the subscription period is month.
 	// - PricingCycle=3: The unit of the subscription period is day.
 	//
-	// Default value: PricingCycle=2
+	// Default value: `PricingCycle=2`
 	//
 	// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 	//
@@ -165,23 +165,23 @@ type SslCertificatesServiceInstance struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ProductType pulumi.StringOutput `pulumi:"productType"`
-	// The province or region of the address recorded on the instance.
+	// (String) The province or region of the address recorded on the instance.
 	Province pulumi.StringOutput `pulumi:"province"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The specification of the purchased instance.
+	// (String) The specification of the purchased instance.
 	Spec pulumi.StringOutput `pulumi:"spec"`
-	// The instance status.
+	// (String) The instance status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The list of tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The upgrade status of the instance.
+	// (String) The upgrade status of the instance.
 	UpgradeStatus pulumi.StringOutput `pulumi:"upgradeStatus"`
-	// The verification method for the certificate application.
+	// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
 	// DNS: DNS verification, using TXT or CNAME records.
 	// HTTP: File verification.
 	ValidationMethod pulumi.StringOutput `pulumi:"validationMethod"`
-	// The number of wildcard domain names included in the instance.
+	// (Int) The number of wildcard domain names included in the instance.
 	WildcardDomainCount pulumi.IntOutput `pulumi:"wildcardDomainCount"`
 }
 
@@ -215,19 +215,19 @@ func GetSslCertificatesServiceInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SslCertificatesServiceInstance resources.
 type sslCertificatesServiceInstanceState struct {
-	// Specifies whether to enable managed renewal.
+	// Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
 	// enable: Enabled
 	// disable: Disabled
 	//
 	// > **NOTE:** When managed renewal is enabled, the certificate authority issues a **new certificate** for the instance instead of extending the existing one. The renewed certificate has a different certificate ID and certificate identifier, so any value read from this instance or referenced by downstream resources changes after a renewal. Make sure the resources that consume the certificate take their value from the certificate attributes rather than from a hardcoded ID.
 	AutoReissue *string `pulumi:"autoReissue"`
-	// Average waiting time for issuing a certificate of this specification, in seconds.
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 	AverageWaitingTime *string `pulumi:"averageWaitingTime"`
-	// The certificate brand.
+	// (String) The certificate brand.
 	Brand *string `pulumi:"brand"`
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	CertificateType *string `pulumi:"certificateType"`
-	// The city of the address recorded on the instance.
+	// (String) The city of the address recorded on the instance.
 	City *string `pulumi:"city"`
 	// The company information ID. Required for OV and EV certificates — without it the certificate application cannot be submitted for this instance.
 	//
@@ -252,30 +252,30 @@ type sslCertificatesServiceInstanceState struct {
 	// | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
 	// | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
 	Domain *string `pulumi:"domain"`
-	// The number of single domain names included in the instance.
+	// (Int) The number of single domain names included in the instance.
 	FullDomainCount *int `pulumi:"fullDomainCount"`
-	// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+	// The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
 	// online: The system generates the CSR. In this case, the Csr parameter is ignored.
 	// upload: You upload the CSR. In this case, the Csr parameter is required.
 	GenerateCsrMethod *string `pulumi:"generateCsrMethod"`
-	// Instance expiration time, a UNIX timestamp in seconds.
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
 	InstanceEndTime *int `pulumi:"instanceEndTime"`
 	// The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
 	InstanceName *string `pulumi:"instanceName"`
-	// Instance start time, a UNIX timestamp in seconds.
+	// (Int) Instance start time, a UNIX timestamp in seconds.
 	InstanceStartTime *int `pulumi:"instanceStartTime"`
-	// The instance type.
+	// (String) The instance type.
 	InstanceType *string `pulumi:"instanceType"`
-	// The certificate algorithm. Default value: RSA_2048.
+	// The certificate algorithm. Default value: `RSA_2048`.
 	// - `RSA_2048`
 	// - `RSA_3072`
 	// - `RSA_4096`
 	// - `ECC_256`
 	// - `SM2`
 	KeyAlgorithm *string `pulumi:"keyAlgorithm"`
-	// Order end time, a UNIX timestamp in seconds.
+	// (Int) Order end time, a UNIX timestamp in seconds.
 	OrderEndTime *int `pulumi:"orderEndTime"`
-	// Order start time, a UNIX timestamp in seconds.
+	// (Int) Order start time, a UNIX timestamp in seconds.
 	OrderStartTime *int `pulumi:"orderStartTime"`
 	// The list of modules. See `parameter` below.
 	//
@@ -290,7 +290,7 @@ type sslCertificatesServiceInstanceState struct {
 	// - PricingCycle=2: The unit of the subscription period is month.
 	// - PricingCycle=3: The unit of the subscription period is day.
 	//
-	// Default value: PricingCycle=2
+	// Default value: `PricingCycle=2`
 	//
 	// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 	//
@@ -300,40 +300,40 @@ type sslCertificatesServiceInstanceState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ProductType *string `pulumi:"productType"`
-	// The province or region of the address recorded on the instance.
+	// (String) The province or region of the address recorded on the instance.
 	Province *string `pulumi:"province"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The specification of the purchased instance.
+	// (String) The specification of the purchased instance.
 	Spec *string `pulumi:"spec"`
-	// The instance status.
+	// (String) The instance status.
 	Status *string `pulumi:"status"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The upgrade status of the instance.
+	// (String) The upgrade status of the instance.
 	UpgradeStatus *string `pulumi:"upgradeStatus"`
-	// The verification method for the certificate application.
+	// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
 	// DNS: DNS verification, using TXT or CNAME records.
 	// HTTP: File verification.
 	ValidationMethod *string `pulumi:"validationMethod"`
-	// The number of wildcard domain names included in the instance.
+	// (Int) The number of wildcard domain names included in the instance.
 	WildcardDomainCount *int `pulumi:"wildcardDomainCount"`
 }
 
 type SslCertificatesServiceInstanceState struct {
-	// Specifies whether to enable managed renewal.
+	// Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
 	// enable: Enabled
 	// disable: Disabled
 	//
 	// > **NOTE:** When managed renewal is enabled, the certificate authority issues a **new certificate** for the instance instead of extending the existing one. The renewed certificate has a different certificate ID and certificate identifier, so any value read from this instance or referenced by downstream resources changes after a renewal. Make sure the resources that consume the certificate take their value from the certificate attributes rather than from a hardcoded ID.
 	AutoReissue pulumi.StringPtrInput
-	// Average waiting time for issuing a certificate of this specification, in seconds.
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 	AverageWaitingTime pulumi.StringPtrInput
-	// The certificate brand.
+	// (String) The certificate brand.
 	Brand pulumi.StringPtrInput
-	// The type of the certificate.
+	// (String) The type of the certificate.
 	CertificateType pulumi.StringPtrInput
-	// The city of the address recorded on the instance.
+	// (String) The city of the address recorded on the instance.
 	City pulumi.StringPtrInput
 	// The company information ID. Required for OV and EV certificates — without it the certificate application cannot be submitted for this instance.
 	//
@@ -358,30 +358,30 @@ type SslCertificatesServiceInstanceState struct {
 	// | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
 	// | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
 	Domain pulumi.StringPtrInput
-	// The number of single domain names included in the instance.
+	// (Int) The number of single domain names included in the instance.
 	FullDomainCount pulumi.IntPtrInput
-	// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+	// The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
 	// online: The system generates the CSR. In this case, the Csr parameter is ignored.
 	// upload: You upload the CSR. In this case, the Csr parameter is required.
 	GenerateCsrMethod pulumi.StringPtrInput
-	// Instance expiration time, a UNIX timestamp in seconds.
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
 	InstanceEndTime pulumi.IntPtrInput
 	// The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
 	InstanceName pulumi.StringPtrInput
-	// Instance start time, a UNIX timestamp in seconds.
+	// (Int) Instance start time, a UNIX timestamp in seconds.
 	InstanceStartTime pulumi.IntPtrInput
-	// The instance type.
+	// (String) The instance type.
 	InstanceType pulumi.StringPtrInput
-	// The certificate algorithm. Default value: RSA_2048.
+	// The certificate algorithm. Default value: `RSA_2048`.
 	// - `RSA_2048`
 	// - `RSA_3072`
 	// - `RSA_4096`
 	// - `ECC_256`
 	// - `SM2`
 	KeyAlgorithm pulumi.StringPtrInput
-	// Order end time, a UNIX timestamp in seconds.
+	// (Int) Order end time, a UNIX timestamp in seconds.
 	OrderEndTime pulumi.IntPtrInput
-	// Order start time, a UNIX timestamp in seconds.
+	// (Int) Order start time, a UNIX timestamp in seconds.
 	OrderStartTime pulumi.IntPtrInput
 	// The list of modules. See `parameter` below.
 	//
@@ -396,7 +396,7 @@ type SslCertificatesServiceInstanceState struct {
 	// - PricingCycle=2: The unit of the subscription period is month.
 	// - PricingCycle=3: The unit of the subscription period is day.
 	//
-	// Default value: PricingCycle=2
+	// Default value: `PricingCycle=2`
 	//
 	// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 	//
@@ -406,23 +406,23 @@ type SslCertificatesServiceInstanceState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	ProductType pulumi.StringPtrInput
-	// The province or region of the address recorded on the instance.
+	// (String) The province or region of the address recorded on the instance.
 	Province pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The specification of the purchased instance.
+	// (String) The specification of the purchased instance.
 	Spec pulumi.StringPtrInput
-	// The instance status.
+	// (String) The instance status.
 	Status pulumi.StringPtrInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
-	// The upgrade status of the instance.
+	// (String) The upgrade status of the instance.
 	UpgradeStatus pulumi.StringPtrInput
-	// The verification method for the certificate application.
+	// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
 	// DNS: DNS verification, using TXT or CNAME records.
 	// HTTP: File verification.
 	ValidationMethod pulumi.StringPtrInput
-	// The number of wildcard domain names included in the instance.
+	// (Int) The number of wildcard domain names included in the instance.
 	WildcardDomainCount pulumi.IntPtrInput
 }
 
@@ -437,7 +437,7 @@ func SslCertificatesServiceInstanceExists(ctx *pulumi.Context,
 }
 
 type sslCertificatesServiceInstanceArgs struct {
-	// Specifies whether to enable managed renewal.
+	// Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
 	// enable: Enabled
 	// disable: Disabled
 	//
@@ -466,13 +466,13 @@ type sslCertificatesServiceInstanceArgs struct {
 	// | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
 	// | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
 	Domain *string `pulumi:"domain"`
-	// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+	// The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
 	// online: The system generates the CSR. In this case, the Csr parameter is ignored.
 	// upload: You upload the CSR. In this case, the Csr parameter is required.
 	GenerateCsrMethod *string `pulumi:"generateCsrMethod"`
 	// The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
 	InstanceName *string `pulumi:"instanceName"`
-	// The certificate algorithm. Default value: RSA_2048.
+	// The certificate algorithm. Default value: `RSA_2048`.
 	// - `RSA_2048`
 	// - `RSA_3072`
 	// - `RSA_4096`
@@ -492,7 +492,7 @@ type sslCertificatesServiceInstanceArgs struct {
 	// - PricingCycle=2: The unit of the subscription period is month.
 	// - PricingCycle=3: The unit of the subscription period is day.
 	//
-	// Default value: PricingCycle=2
+	// Default value: `PricingCycle=2`
 	//
 	// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 	//
@@ -506,7 +506,7 @@ type sslCertificatesServiceInstanceArgs struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The verification method for the certificate application.
+	// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
 	// DNS: DNS verification, using TXT or CNAME records.
 	// HTTP: File verification.
 	ValidationMethod *string `pulumi:"validationMethod"`
@@ -514,7 +514,7 @@ type sslCertificatesServiceInstanceArgs struct {
 
 // The set of arguments for constructing a SslCertificatesServiceInstance resource.
 type SslCertificatesServiceInstanceArgs struct {
-	// Specifies whether to enable managed renewal.
+	// Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
 	// enable: Enabled
 	// disable: Disabled
 	//
@@ -543,13 +543,13 @@ type SslCertificatesServiceInstanceArgs struct {
 	// | `online` | The system generates the CSR and `domain` is used as you set it. Leave `csr` unset; the generated value is read back into state. |
 	// | `upload` | The domain is taken from the `CN` field of the CSR you upload, so leave `domain` unset and let it be read back from the certificate. Setting it to a value that disagrees with the CSR is rejected by the API. |
 	Domain pulumi.StringPtrInput
-	// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+	// The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
 	// online: The system generates the CSR. In this case, the Csr parameter is ignored.
 	// upload: You upload the CSR. In this case, the Csr parameter is required.
 	GenerateCsrMethod pulumi.StringPtrInput
 	// The name of the instance. When a certificate is issued, this value is used as the default name of the certificate.
 	InstanceName pulumi.StringPtrInput
-	// The certificate algorithm. Default value: RSA_2048.
+	// The certificate algorithm. Default value: `RSA_2048`.
 	// - `RSA_2048`
 	// - `RSA_3072`
 	// - `RSA_4096`
@@ -569,7 +569,7 @@ type SslCertificatesServiceInstanceArgs struct {
 	// - PricingCycle=2: The unit of the subscription period is month.
 	// - PricingCycle=3: The unit of the subscription period is day.
 	//
-	// Default value: PricingCycle=2
+	// Default value: `PricingCycle=2`
 	//
 	// This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 	//
@@ -583,7 +583,7 @@ type SslCertificatesServiceInstanceArgs struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
-	// The verification method for the certificate application.
+	// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
 	// DNS: DNS verification, using TXT or CNAME records.
 	// HTTP: File verification.
 	ValidationMethod pulumi.StringPtrInput
@@ -676,7 +676,7 @@ func (o SslCertificatesServiceInstanceOutput) ToSslCertificatesServiceInstanceOu
 	return o
 }
 
-// Specifies whether to enable managed renewal.
+// Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
 // enable: Enabled
 // disable: Disabled
 //
@@ -685,22 +685,22 @@ func (o SslCertificatesServiceInstanceOutput) AutoReissue() pulumi.StringOutput 
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.AutoReissue }).(pulumi.StringOutput)
 }
 
-// Average waiting time for issuing a certificate of this specification, in seconds.
+// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 func (o SslCertificatesServiceInstanceOutput) AverageWaitingTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.AverageWaitingTime }).(pulumi.StringOutput)
 }
 
-// The certificate brand.
+// (String) The certificate brand.
 func (o SslCertificatesServiceInstanceOutput) Brand() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.Brand }).(pulumi.StringOutput)
 }
 
-// The type of the certificate.
+// (String) The type of the certificate.
 func (o SslCertificatesServiceInstanceOutput) CertificateType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.CertificateType }).(pulumi.StringOutput)
 }
 
-// The city of the address recorded on the instance.
+// (String) The city of the address recorded on the instance.
 func (o SslCertificatesServiceInstanceOutput) City() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.City }).(pulumi.StringOutput)
 }
@@ -743,19 +743,19 @@ func (o SslCertificatesServiceInstanceOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The number of single domain names included in the instance.
+// (Int) The number of single domain names included in the instance.
 func (o SslCertificatesServiceInstanceOutput) FullDomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.IntOutput { return v.FullDomainCount }).(pulumi.IntOutput)
 }
 
-// The method used to generate the Certificate Signing Request (CSR). Default value: online.
+// The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
 // online: The system generates the CSR. In this case, the Csr parameter is ignored.
 // upload: You upload the CSR. In this case, the Csr parameter is required.
 func (o SslCertificatesServiceInstanceOutput) GenerateCsrMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.GenerateCsrMethod }).(pulumi.StringOutput)
 }
 
-// Instance expiration time, a UNIX timestamp in seconds.
+// (Int) Instance expiration time, a UNIX timestamp in seconds.
 func (o SslCertificatesServiceInstanceOutput) InstanceEndTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.IntOutput { return v.InstanceEndTime }).(pulumi.IntOutput)
 }
@@ -765,17 +765,17 @@ func (o SslCertificatesServiceInstanceOutput) InstanceName() pulumi.StringOutput
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// Instance start time, a UNIX timestamp in seconds.
+// (Int) Instance start time, a UNIX timestamp in seconds.
 func (o SslCertificatesServiceInstanceOutput) InstanceStartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.IntOutput { return v.InstanceStartTime }).(pulumi.IntOutput)
 }
 
-// The instance type.
+// (String) The instance type.
 func (o SslCertificatesServiceInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The certificate algorithm. Default value: RSA_2048.
+// The certificate algorithm. Default value: `RSA_2048`.
 // - `RSA_2048`
 // - `RSA_3072`
 // - `RSA_4096`
@@ -785,12 +785,12 @@ func (o SslCertificatesServiceInstanceOutput) KeyAlgorithm() pulumi.StringOutput
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.KeyAlgorithm }).(pulumi.StringOutput)
 }
 
-// Order end time, a UNIX timestamp in seconds.
+// (Int) Order end time, a UNIX timestamp in seconds.
 func (o SslCertificatesServiceInstanceOutput) OrderEndTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.IntOutput { return v.OrderEndTime }).(pulumi.IntOutput)
 }
 
-// Order start time, a UNIX timestamp in seconds.
+// (Int) Order start time, a UNIX timestamp in seconds.
 func (o SslCertificatesServiceInstanceOutput) OrderStartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.IntOutput { return v.OrderStartTime }).(pulumi.IntOutput)
 }
@@ -816,7 +816,7 @@ func (o SslCertificatesServiceInstanceOutput) Period() pulumi.IntPtrOutput {
 // - PricingCycle=2: The unit of the subscription period is month.
 // - PricingCycle=3: The unit of the subscription period is day.
 //
-// Default value: PricingCycle=2
+// Default value: `PricingCycle=2`
 //
 // This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
 //
@@ -832,7 +832,7 @@ func (o SslCertificatesServiceInstanceOutput) ProductType() pulumi.StringOutput 
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.ProductType }).(pulumi.StringOutput)
 }
 
-// The province or region of the address recorded on the instance.
+// (String) The province or region of the address recorded on the instance.
 func (o SslCertificatesServiceInstanceOutput) Province() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.Province }).(pulumi.StringOutput)
 }
@@ -842,12 +842,12 @@ func (o SslCertificatesServiceInstanceOutput) ResourceGroupId() pulumi.StringOut
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The specification of the purchased instance.
+// (String) The specification of the purchased instance.
 func (o SslCertificatesServiceInstanceOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The instance status.
+// (String) The instance status.
 func (o SslCertificatesServiceInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -857,19 +857,19 @@ func (o SslCertificatesServiceInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The upgrade status of the instance.
+// (String) The upgrade status of the instance.
 func (o SslCertificatesServiceInstanceOutput) UpgradeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.UpgradeStatus }).(pulumi.StringOutput)
 }
 
-// The verification method for the certificate application.
+// The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
 // DNS: DNS verification, using TXT or CNAME records.
 // HTTP: File verification.
 func (o SslCertificatesServiceInstanceOutput) ValidationMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.StringOutput { return v.ValidationMethod }).(pulumi.StringOutput)
 }
 
-// The number of wildcard domain names included in the instance.
+// (Int) The number of wildcard domain names included in the instance.
 func (o SslCertificatesServiceInstanceOutput) WildcardDomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *SslCertificatesServiceInstance) pulumi.IntOutput { return v.WildcardDomainCount }).(pulumi.IntOutput)
 }

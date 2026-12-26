@@ -123,7 +123,7 @@ export class ShardingNetworkPublicAddress extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      */
     declare public /*out*/ readonly networkAddresses: pulumi.Output<outputs.mongodb.ShardingNetworkPublicAddressNetworkAddress[]>;
     /**
@@ -173,7 +173,7 @@ export interface ShardingNetworkPublicAddressState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      */
     networkAddresses?: pulumi.Input<pulumi.Input<inputs.mongodb.ShardingNetworkPublicAddressNetworkAddress>[] | undefined>;
     /**

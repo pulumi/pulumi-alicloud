@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetBundlesBundle {
     /**
-     * @return The bundle id of the bundle.
+     * @return A list of bundle IDs used to filter the results.
      * 
      */
     private String bundleId;
     /**
-     * @return The name of the bundle.
+     * @return (String) The name of the bundle.
      * 
      */
     private String bundleName;
@@ -29,12 +29,12 @@ public final class GetBundlesBundle {
      */
     private String bundleType;
     /**
-     * @return The description of the bundle.
+     * @return (String) The description of the bundle.
      * 
      */
     private String description;
     /**
-     * @return The desktop type of the bundle.
+     * @return (String) The desktop type of the bundle.
      * 
      */
     private String desktopType;
@@ -49,31 +49,31 @@ public final class GetBundlesBundle {
      */
     private List<GetBundlesBundleDisk> disks;
     /**
-     * @return The ID of the bundle.
+     * @return (String) The ID of the bundle.
      * 
      */
     private String id;
     /**
-     * @return The image id attribute of the bundle.
+     * @return (String) The image id attribute of the bundle.
      * 
      */
     private String imageId;
     /**
-     * @return The os type attribute of the bundle.
+     * @return (String) The os type attribute of the bundle.
      * 
      */
     private String osType;
 
     private GetBundlesBundle() {}
     /**
-     * @return The bundle id of the bundle.
+     * @return A list of bundle IDs used to filter the results.
      * 
      */
     public String bundleId() {
         return this.bundleId;
     }
     /**
-     * @return The name of the bundle.
+     * @return (String) The name of the bundle.
      * 
      */
     public String bundleName() {
@@ -87,14 +87,14 @@ public final class GetBundlesBundle {
         return this.bundleType;
     }
     /**
-     * @return The description of the bundle.
+     * @return (String) The description of the bundle.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The desktop type of the bundle.
+     * @return (String) The desktop type of the bundle.
      * 
      */
     public String desktopType() {
@@ -115,21 +115,21 @@ public final class GetBundlesBundle {
         return this.disks;
     }
     /**
-     * @return The ID of the bundle.
+     * @return (String) The ID of the bundle.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The image id attribute of the bundle.
+     * @return (String) The image id attribute of the bundle.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The os type attribute of the bundle.
+     * @return (String) The os type attribute of the bundle.
      * 
      */
     public String osType() {

@@ -68,11 +68,11 @@ export interface GetListenersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
+     * (String) The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
      */
     readonly listenerProtocol?: string;
     /**
-     * A list of Nlb Listeners. Each element contains the following attributes:
+     * A list of Nlb Listeners.
      */
     readonly listeners: outputs.nlb.GetListenersListener[];
     readonly loadBalancerIds?: string[];

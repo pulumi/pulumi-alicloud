@@ -21,7 +21,7 @@ public final class GetZonesResult {
     private String id;
     private @Nullable String outputFile;
     /**
-     * @return A list of eci Instance zones. Each element contains the following attributes:
+     * @return A list of eci Instance zones.
      * 
      */
     private List<GetZonesZone> zones;
@@ -38,7 +38,7 @@ public final class GetZonesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of eci Instance zones. Each element contains the following attributes:
+     * @return A list of eci Instance zones.
      * 
      */
     public List<GetZonesZone> zones() {

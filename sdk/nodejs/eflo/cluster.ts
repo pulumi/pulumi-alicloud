@@ -166,15 +166,16 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly clusterName: pulumi.Output<string | undefined>;
     /**
-     * cluster type
+     * The cluster type. Supported values:
+     * - `Lite`: Lite cluster.
      */
     declare public readonly clusterType: pulumi.Output<string | undefined>;
     /**
-     * Component (software instance) See `components` below.
+     * Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     declare public readonly components: pulumi.Output<outputs.eflo.ClusterComponent[] | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -182,11 +183,11 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly hpnZone: pulumi.Output<string | undefined>;
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to allow skipping failed nodes. Default value: `False`
      */
     declare public readonly ignoreFailedNodeTasks: pulumi.Output<boolean | undefined>;
     /**
-     * Network Information See `networks` below.
+     * Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     declare public readonly networks: pulumi.Output<outputs.eflo.ClusterNetworks | undefined>;
     /**
@@ -194,7 +195,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly nimizVswitches: pulumi.Output<string[] | undefined>;
     /**
-     * Node Group List See `nodeGroups` below.
+     * Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     declare public readonly nodeGroups: pulumi.Output<outputs.eflo.ClusterNodeGroup[] | undefined>;
     /**
@@ -206,7 +207,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -276,15 +277,16 @@ export interface ClusterState {
      */
     clusterName?: pulumi.Input<string | undefined>;
     /**
-     * cluster type
+     * The cluster type. Supported values:
+     * - `Lite`: Lite cluster.
      */
     clusterType?: pulumi.Input<string | undefined>;
     /**
-     * Component (software instance) See `components` below.
+     * Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     components?: pulumi.Input<pulumi.Input<inputs.eflo.ClusterComponent>[] | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -292,11 +294,11 @@ export interface ClusterState {
      */
     hpnZone?: pulumi.Input<string | undefined>;
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to allow skipping failed nodes. Default value: `False`
      */
     ignoreFailedNodeTasks?: pulumi.Input<boolean | undefined>;
     /**
-     * Network Information See `networks` below.
+     * Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     networks?: pulumi.Input<inputs.eflo.ClusterNetworks | undefined>;
     /**
@@ -304,7 +306,7 @@ export interface ClusterState {
      */
     nimizVswitches?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Node Group List See `nodeGroups` below.
+     * Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     nodeGroups?: pulumi.Input<pulumi.Input<inputs.eflo.ClusterNodeGroup>[] | undefined>;
     /**
@@ -316,7 +318,7 @@ export interface ClusterState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -338,11 +340,12 @@ export interface ClusterArgs {
      */
     clusterName?: pulumi.Input<string | undefined>;
     /**
-     * cluster type
+     * The cluster type. Supported values:
+     * - `Lite`: Lite cluster.
      */
     clusterType?: pulumi.Input<string | undefined>;
     /**
-     * Component (software instance) See `components` below.
+     * Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     components?: pulumi.Input<pulumi.Input<inputs.eflo.ClusterComponent>[] | undefined>;
     /**
@@ -350,11 +353,11 @@ export interface ClusterArgs {
      */
     hpnZone?: pulumi.Input<string | undefined>;
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to allow skipping failed nodes. Default value: `False`
      */
     ignoreFailedNodeTasks?: pulumi.Input<boolean | undefined>;
     /**
-     * Network Information See `networks` below.
+     * Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     networks?: pulumi.Input<inputs.eflo.ClusterNetworks | undefined>;
     /**
@@ -362,7 +365,7 @@ export interface ClusterArgs {
      */
     nimizVswitches?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Node Group List See `nodeGroups` below.
+     * Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      */
     nodeGroups?: pulumi.Input<pulumi.Input<inputs.eflo.ClusterNodeGroup>[] | undefined>;
     /**

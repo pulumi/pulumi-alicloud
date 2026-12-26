@@ -118,12 +118,12 @@ type GetArtifactLifecycleRulesArgs struct {
 type GetArtifactLifecycleRulesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Artifact Lifecycle Rule IDs.
+	// (List) A list of Artifact Lifecycle Rule IDs.
 	Ids []string `pulumi:"ids"`
-	// Instance ID.
+	// (String) Instance ID.
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Artifact Lifecycle Rule Entries. Each element contains the following attributes:
+	// A list of Artifact Lifecycle Rule Entries.
 	Rules []GetArtifactLifecycleRulesRule `pulumi:"rules"`
 }
 
@@ -166,12 +166,12 @@ func (o GetArtifactLifecycleRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Artifact Lifecycle Rule IDs.
+// (List) A list of Artifact Lifecycle Rule IDs.
 func (o GetArtifactLifecycleRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Instance ID.
+// (String) Instance ID.
 func (o GetArtifactLifecycleRulesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -180,7 +180,7 @@ func (o GetArtifactLifecycleRulesResultOutput) OutputFile() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetArtifactLifecycleRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Artifact Lifecycle Rule Entries. Each element contains the following attributes:
+// A list of Artifact Lifecycle Rule Entries.
 func (o GetArtifactLifecycleRulesResultOutput) Rules() GetArtifactLifecycleRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetArtifactLifecycleRulesResult) []GetArtifactLifecycleRulesRule { return v.Rules }).(GetArtifactLifecycleRulesRuleArrayOutput)
 }

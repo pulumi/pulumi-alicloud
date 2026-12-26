@@ -56,7 +56,7 @@ class GetGlobalSecurityIpGroupsResult:
     @pulumi.getter(name="globalSecurityGroupId")
     def global_security_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the IP whitelist template.
+        (String) The ID of the IP whitelist template.
         """
         return pulumi.get(self, "global_security_group_id")
 
@@ -64,7 +64,7 @@ class GetGlobalSecurityIpGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetGlobalSecurityIpGroupsGroupResult']:
         """
-        A list of Global Security Ip Group Entries. Each element contains the following attributes:
+        A list of Global Security Ip Group Entries.
         """
         return pulumi.get(self, "groups")
 
@@ -80,7 +80,7 @@ class GetGlobalSecurityIpGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Global Security Ip Group IDs.
+        (List) A list of Global Security Ip Group IDs.
         """
         return pulumi.get(self, "ids")
 

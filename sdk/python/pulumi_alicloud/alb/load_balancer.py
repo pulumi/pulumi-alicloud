@@ -25,7 +25,6 @@ class LoadBalancerArgs:
                  load_balancer_billing_config: pulumi.Input['LoadBalancerLoadBalancerBillingConfigArgs'],
                  load_balancer_edition: pulumi.Input[_builtins.str],
                  vpc_id: pulumi.Input[_builtins.str],
-                 zone_mappings: pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]],
                  access_log_config: pulumi.Input[Optional['LoadBalancerAccessLogConfigArgs']] = None,
                  address_allocated_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  address_ip_version: pulumi.Input[Optional[_builtins.str]] = None,
@@ -37,21 +36,26 @@ class LoadBalancerArgs:
                  load_balancer_name: pulumi.Input[Optional[_builtins.str]] = None,
                  modification_protection_config: pulumi.Input[Optional['LoadBalancerModificationProtectionConfigArgs']] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 retain_resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 zone_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]]] = None):
         """
         The set of arguments for constructing a LoadBalancer resource.
 
-        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services.
+        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
         :param pulumi.Input['LoadBalancerLoadBalancerBillingConfigArgs'] load_balancer_billing_config: The configuration of the billing method. See `load_balancer_billing_config` below.
-        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance.
+        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance. Valid values:
+               - `Basic`: the basic edition.
+               - `Standard`: the standard edition.
+               - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
-        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]] zone_mappings: The zones and vSwitches. You must specify at least two zones. See `zone_mappings` below.
         :param pulumi.Input['LoadBalancerAccessLogConfigArgs'] access_log_config: The configuration of the access log. See `access_log_config` below.
-        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Value:
                - `IPv4`:IPv4 type.
                - `DualStack`: the dual-stack type.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         :param pulumi.Input['LoadBalancerDeletionProtectionConfigArgs'] deletion_protection_config: The Protection Configuration See `deletion_protection_config` below.
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Specifies whether to enable deletion protection. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
@@ -59,13 +63,15 @@ class LoadBalancerArgs:
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the resource
         :param pulumi.Input['LoadBalancerModificationProtectionConfigArgs'] modification_protection_config: Modify the Protection Configuration See `modification_protection_config` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resource_types: The types of ALB-created resources to retain when updating `zone_mappings` or `address_type`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
+        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]] zone_mappings: The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zone_mappings` below.
         """
         pulumi.set(__self__, "address_type", address_type)
         pulumi.set(__self__, "load_balancer_billing_config", load_balancer_billing_config)
         pulumi.set(__self__, "load_balancer_edition", load_balancer_edition)
         pulumi.set(__self__, "vpc_id", vpc_id)
-        pulumi.set(__self__, "zone_mappings", zone_mappings)
         if access_log_config is not None:
             pulumi.set(__self__, "access_log_config", access_log_config)
         if address_allocated_mode is not None:
@@ -88,14 +94,20 @@ class LoadBalancerArgs:
             pulumi.set(__self__, "modification_protection_config", modification_protection_config)
         if resource_group_id is not None:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
+        if retain_resource_types is not None:
+            pulumi.set(__self__, "retain_resource_types", retain_resource_types)
+        if security_group_ids is not None:
+            pulumi.set(__self__, "security_group_ids", security_group_ids)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if zone_mappings is not None:
+            pulumi.set(__self__, "zone_mappings", zone_mappings)
 
     @_builtins.property
     @pulumi.getter(name="addressType")
     def address_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of IP address that the SLB instance uses to provide services.
+        The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
         """
         return pulumi.get(self, "address_type")
 
@@ -119,7 +131,10 @@ class LoadBalancerArgs:
     @pulumi.getter(name="loadBalancerEdition")
     def load_balancer_edition(self) -> pulumi.Input[_builtins.str]:
         """
-        The edition of the ALB instance.
+        The edition of the ALB instance. Valid values:
+        - `Basic`: the basic edition.
+        - `Standard`: the standard edition.
+        - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         """
         return pulumi.get(self, "load_balancer_edition")
 
@@ -140,18 +155,6 @@ class LoadBalancerArgs:
         pulumi.set(self, "vpc_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="zoneMappings")
-    def zone_mappings(self) -> pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]]:
-        """
-        The zones and vSwitches. You must specify at least two zones. See `zone_mappings` below.
-        """
-        return pulumi.get(self, "zone_mappings")
-
-    @zone_mappings.setter
-    def zone_mappings(self, value: pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]]):
-        pulumi.set(self, "zone_mappings", value)
-
-    @_builtins.property
     @pulumi.getter(name="accessLogConfig")
     def access_log_config(self) -> pulumi.Input[Optional['LoadBalancerAccessLogConfigArgs']]:
         """
@@ -167,7 +170,7 @@ class LoadBalancerArgs:
     @pulumi.getter(name="addressAllocatedMode")
     def address_allocated_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         """
         return pulumi.get(self, "address_allocated_mode")
 
@@ -193,7 +196,7 @@ class LoadBalancerArgs:
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -286,6 +289,30 @@ class LoadBalancerArgs:
         pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="retainResourceTypes")
+    def retain_resource_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The types of ALB-created resources to retain when updating `zone_mappings` or `address_type`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        """
+        return pulumi.get(self, "retain_resource_types")
+
+    @retain_resource_types.setter
+    def retain_resource_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "retain_resource_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupIds")
+    def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        """
+        return pulumi.get(self, "security_group_ids")
+
+    @security_group_ids.setter
+    def security_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "security_group_ids", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -296,6 +323,18 @@ class LoadBalancerArgs:
     @tags.setter
     def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="zoneMappings")
+    def zone_mappings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]]]:
+        """
+        The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zone_mappings` below.
+        """
+        return pulumi.get(self, "zone_mappings")
+
+    @zone_mappings.setter
+    def zone_mappings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]]]):
+        pulumi.set(self, "zone_mappings", value)
 
 
 @pulumi.input_type
@@ -318,6 +357,8 @@ class _LoadBalancerState:
                  modification_protection_config: pulumi.Input[Optional['LoadBalancerModificationProtectionConfigArgs']] = None,
                  region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 retain_resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -326,28 +367,33 @@ class _LoadBalancerState:
         Input properties used for looking up and filtering LoadBalancer resources.
 
         :param pulumi.Input['LoadBalancerAccessLogConfigArgs'] access_log_config: The configuration of the access log. See `access_log_config` below.
-        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Value:
                - `IPv4`:IPv4 type.
                - `DualStack`: the dual-stack type.
-        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input['LoadBalancerDeletionProtectionConfigArgs'] deletion_protection_config: The Protection Configuration See `deletion_protection_config` below.
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Specifies whether to enable deletion protection. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] dns_name: DNS Domain Name
+        :param pulumi.Input[_builtins.str] dns_name: (String) DNS Domain Name
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
         :param pulumi.Input[_builtins.str] ipv6_address_type: The address type of Ipv6
         :param pulumi.Input['LoadBalancerLoadBalancerBillingConfigArgs'] load_balancer_billing_config: The configuration of the billing method. See `load_balancer_billing_config` below.
-        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance.
+        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance. Valid values:
+               - `Basic`: the basic edition.
+               - `Standard`: the standard edition.
+               - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the resource
         :param pulumi.Input['LoadBalancerModificationProtectionConfigArgs'] modification_protection_config: Modify the Protection Configuration See `modification_protection_config` below.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resource_types: The types of ALB-created resources to retain when updating `zone_mappings` or `address_type`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        :param pulumi.Input[_builtins.str] status: (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
-        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]] zone_mappings: The zones and vSwitches. You must specify at least two zones. See `zone_mappings` below.
+        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]] zone_mappings: The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zone_mappings` below.
         """
         if access_log_config is not None:
             pulumi.set(__self__, "access_log_config", access_log_config)
@@ -383,6 +429,10 @@ class _LoadBalancerState:
             pulumi.set(__self__, "region_id", region_id)
         if resource_group_id is not None:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
+        if retain_resource_types is not None:
+            pulumi.set(__self__, "retain_resource_types", retain_resource_types)
+        if security_group_ids is not None:
+            pulumi.set(__self__, "security_group_ids", security_group_ids)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -408,7 +458,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="addressAllocatedMode")
     def address_allocated_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         """
         return pulumi.get(self, "address_allocated_mode")
 
@@ -434,7 +484,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="addressType")
     def address_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of IP address that the SLB instance uses to provide services.
+        The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
         """
         return pulumi.get(self, "address_type")
 
@@ -446,7 +496,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -458,7 +508,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -494,7 +544,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="dnsName")
     def dns_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DNS Domain Name
+        (String) DNS Domain Name
         """
         return pulumi.get(self, "dns_name")
 
@@ -542,7 +592,10 @@ class _LoadBalancerState:
     @pulumi.getter(name="loadBalancerEdition")
     def load_balancer_edition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The edition of the ALB instance.
+        The edition of the ALB instance. Valid values:
+        - `Basic`: the basic edition.
+        - `Standard`: the standard edition.
+        - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         """
         return pulumi.get(self, "load_balancer_edition")
 
@@ -578,7 +631,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -599,10 +652,34 @@ class _LoadBalancerState:
         pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="retainResourceTypes")
+    def retain_resource_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The types of ALB-created resources to retain when updating `zone_mappings` or `address_type`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        """
+        return pulumi.get(self, "retain_resource_types")
+
+    @retain_resource_types.setter
+    def retain_resource_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "retain_resource_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupIds")
+    def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        """
+        return pulumi.get(self, "security_group_ids")
+
+    @security_group_ids.setter
+    def security_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "security_group_ids", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+        (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
         """
         return pulumi.get(self, "status")
 
@@ -638,7 +715,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="zoneMappings")
     def zone_mappings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]]]:
         """
-        The zones and vSwitches. You must specify at least two zones. See `zone_mappings` below.
+        The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zone_mappings` below.
         """
         return pulumi.get(self, "zone_mappings")
 
@@ -667,6 +744,8 @@ class LoadBalancer(pulumi.CustomResource):
                  load_balancer_name: pulumi.Input[Optional[_builtins.str]] = None,
                  modification_protection_config: pulumi.Input[Optional[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 retain_resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zone_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]]] = None,
@@ -679,6 +758,8 @@ class LoadBalancer(pulumi.CustomResource):
         For information about Application Load Balancer (ALB) Load Balancer and how to use it, see [What is Load Balancer](https://www.alibabacloud.com/help/en/slb/application-load-balancer/developer-reference/api-alb-2020-06-16-createloadbalancer).
 
         > **NOTE:** Available since v1.132.0.
+
+        > **NOTE:** Since February 25, 2025, new ALB instances are created as upgraded instances regardless of the mode specified, and upgraded instances no longer differ by IP mode.
 
         ## Example Usage
 
@@ -735,6 +816,61 @@ class LoadBalancer(pulumi.CustomResource):
             })
         ```
 
+        Enable WAF Protection
+
+        Create an ALB instance with the WAF-enhanced edition, or upgrade an existing `Basic`/`Standard` instance to `StandardWithWaf`:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "terraform-example"
+        default = alicloud.resourcemanager.get_resource_groups()
+        default_get_zones = alicloud.alb.get_zones()
+        default_network = alicloud.vpc.Network("default",
+            vpc_name=name,
+            cidr_block="10.4.0.0/16")
+        default1 = alicloud.vpc.Switch("default1",
+            vpc_id=default_network.id,
+            cidr_block="10.4.1.0/24",
+            zone_id=default_get_zones.zones[0].id,
+            vswitch_name=f"{name}_1")
+        default2 = alicloud.vpc.Switch("default2",
+            vpc_id=default_network.id,
+            cidr_block="10.4.2.0/24",
+            zone_id=default_get_zones.zones[1].id,
+            vswitch_name=f"{name}_2")
+        default_load_balancer = alicloud.alb.LoadBalancer("default",
+            load_balancer_edition="StandardWithWaf",
+            address_type="Internet",
+            vpc_id=default_network.id,
+            address_allocated_mode="Fixed",
+            resource_group_id=default.groups[0].id,
+            load_balancer_name=name,
+            load_balancer_billing_config={
+                "pay_type": "PayAsYouGo",
+            },
+            modification_protection_config={
+                "status": "NonProtection",
+            },
+            zone_mappings=[
+                {
+                    "vswitch_id": default1.id,
+                    "zone_id": default_get_zones.zones[0].id,
+                },
+                {
+                    "vswitch_id": default2.id,
+                    "zone_id": default_get_zones.zones[1].id,
+                },
+            ],
+            tags={
+                "Created": "TF",
+            })
+        ```
+
         📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
@@ -749,24 +885,29 @@ class LoadBalancer(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['LoadBalancerAccessLogConfigArgs', 'LoadBalancerAccessLogConfigArgsDict', 'outputs.LoadBalancerAccessLogConfig']] access_log_config: The configuration of the access log. See `access_log_config` below.
-        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Value:
                - `IPv4`:IPv4 type.
                - `DualStack`: the dual-stack type.
-        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         :param pulumi.Input[Union['LoadBalancerDeletionProtectionConfigArgs', 'LoadBalancerDeletionProtectionConfigArgsDict', 'outputs.LoadBalancerDeletionProtectionConfig']] deletion_protection_config: The Protection Configuration See `deletion_protection_config` below.
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Specifies whether to enable deletion protection. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
         :param pulumi.Input[_builtins.str] ipv6_address_type: The address type of Ipv6
         :param pulumi.Input[Union['LoadBalancerLoadBalancerBillingConfigArgs', 'LoadBalancerLoadBalancerBillingConfigArgsDict', 'outputs.LoadBalancerLoadBalancerBillingConfig']] load_balancer_billing_config: The configuration of the billing method. See `load_balancer_billing_config` below.
-        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance.
+        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance. Valid values:
+               - `Basic`: the basic edition.
+               - `Standard`: the standard edition.
+               - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the resource
         :param pulumi.Input[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']] modification_protection_config: Modify the Protection Configuration See `modification_protection_config` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resource_types: The types of ALB-created resources to retain when updating `zone_mappings` or `address_type`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]] zone_mappings: The zones and vSwitches. You must specify at least two zones. See `zone_mappings` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]] zone_mappings: The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zone_mappings` below.
         """
         ...
     @overload
@@ -782,6 +923,8 @@ class LoadBalancer(pulumi.CustomResource):
         For information about Application Load Balancer (ALB) Load Balancer and how to use it, see [What is Load Balancer](https://www.alibabacloud.com/help/en/slb/application-load-balancer/developer-reference/api-alb-2020-06-16-createloadbalancer).
 
         > **NOTE:** Available since v1.132.0.
+
+        > **NOTE:** Since February 25, 2025, new ALB instances are created as upgraded instances regardless of the mode specified, and upgraded instances no longer differ by IP mode.
 
         ## Example Usage
 
@@ -812,6 +955,61 @@ class LoadBalancer(pulumi.CustomResource):
             vswitch_name=f"{name}_2")
         default_load_balancer = alicloud.alb.LoadBalancer("default",
             load_balancer_edition="Basic",
+            address_type="Internet",
+            vpc_id=default_network.id,
+            address_allocated_mode="Fixed",
+            resource_group_id=default.groups[0].id,
+            load_balancer_name=name,
+            load_balancer_billing_config={
+                "pay_type": "PayAsYouGo",
+            },
+            modification_protection_config={
+                "status": "NonProtection",
+            },
+            zone_mappings=[
+                {
+                    "vswitch_id": default1.id,
+                    "zone_id": default_get_zones.zones[0].id,
+                },
+                {
+                    "vswitch_id": default2.id,
+                    "zone_id": default_get_zones.zones[1].id,
+                },
+            ],
+            tags={
+                "Created": "TF",
+            })
+        ```
+
+        Enable WAF Protection
+
+        Create an ALB instance with the WAF-enhanced edition, or upgrade an existing `Basic`/`Standard` instance to `StandardWithWaf`:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "terraform-example"
+        default = alicloud.resourcemanager.get_resource_groups()
+        default_get_zones = alicloud.alb.get_zones()
+        default_network = alicloud.vpc.Network("default",
+            vpc_name=name,
+            cidr_block="10.4.0.0/16")
+        default1 = alicloud.vpc.Switch("default1",
+            vpc_id=default_network.id,
+            cidr_block="10.4.1.0/24",
+            zone_id=default_get_zones.zones[0].id,
+            vswitch_name=f"{name}_1")
+        default2 = alicloud.vpc.Switch("default2",
+            vpc_id=default_network.id,
+            cidr_block="10.4.2.0/24",
+            zone_id=default_get_zones.zones[1].id,
+            vswitch_name=f"{name}_2")
+        default_load_balancer = alicloud.alb.LoadBalancer("default",
+            load_balancer_edition="StandardWithWaf",
             address_type="Internet",
             vpc_id=default_network.id,
             address_allocated_mode="Fixed",
@@ -878,6 +1076,8 @@ class LoadBalancer(pulumi.CustomResource):
                  load_balancer_name: pulumi.Input[Optional[_builtins.str]] = None,
                  modification_protection_config: pulumi.Input[Optional[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 retain_resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zone_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]]] = None,
@@ -910,12 +1110,12 @@ class LoadBalancer(pulumi.CustomResource):
             __props__.__dict__["load_balancer_name"] = load_balancer_name
             __props__.__dict__["modification_protection_config"] = modification_protection_config
             __props__.__dict__["resource_group_id"] = resource_group_id
+            __props__.__dict__["retain_resource_types"] = retain_resource_types
+            __props__.__dict__["security_group_ids"] = security_group_ids
             __props__.__dict__["tags"] = tags
             if vpc_id is None and not opts.urn:
                 raise TypeError("Missing required property 'vpc_id'")
             __props__.__dict__["vpc_id"] = vpc_id
-            if zone_mappings is None and not opts.urn:
-                raise TypeError("Missing required property 'zone_mappings'")
             __props__.__dict__["zone_mappings"] = zone_mappings
             __props__.__dict__["create_time"] = None
             __props__.__dict__["dns_name"] = None
@@ -948,6 +1148,8 @@ class LoadBalancer(pulumi.CustomResource):
             modification_protection_config: pulumi.Input[Optional[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            retain_resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -960,28 +1162,33 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['LoadBalancerAccessLogConfigArgs', 'LoadBalancerAccessLogConfigArgsDict', 'outputs.LoadBalancerAccessLogConfig']] access_log_config: The configuration of the access log. See `access_log_config` below.
-        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        :param pulumi.Input[_builtins.str] address_allocated_mode: The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Value:
                - `IPv4`:IPv4 type.
                - `DualStack`: the dual-stack type.
-        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services.
-        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] address_type: The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
+        :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[Union['LoadBalancerDeletionProtectionConfigArgs', 'LoadBalancerDeletionProtectionConfigArgsDict', 'outputs.LoadBalancerDeletionProtectionConfig']] deletion_protection_config: The Protection Configuration See `deletion_protection_config` below.
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Specifies whether to enable deletion protection. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] dns_name: DNS Domain Name
+        :param pulumi.Input[_builtins.str] dns_name: (String) DNS Domain Name
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
         :param pulumi.Input[_builtins.str] ipv6_address_type: The address type of Ipv6
         :param pulumi.Input[Union['LoadBalancerLoadBalancerBillingConfigArgs', 'LoadBalancerLoadBalancerBillingConfigArgsDict', 'outputs.LoadBalancerLoadBalancerBillingConfig']] load_balancer_billing_config: The configuration of the billing method. See `load_balancer_billing_config` below.
-        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance.
+        :param pulumi.Input[_builtins.str] load_balancer_edition: The edition of the ALB instance. Valid values:
+               - `Basic`: the basic edition.
+               - `Standard`: the standard edition.
+               - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the resource
         :param pulumi.Input[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']] modification_protection_config: Modify the Protection Configuration See `modification_protection_config` below.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resource_types: The types of ALB-created resources to retain when updating `zone_mappings` or `address_type`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        :param pulumi.Input[_builtins.str] status: (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]] zone_mappings: The zones and vSwitches. You must specify at least two zones. See `zone_mappings` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]] zone_mappings: The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zone_mappings` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1004,6 +1211,8 @@ class LoadBalancer(pulumi.CustomResource):
         __props__.__dict__["modification_protection_config"] = modification_protection_config
         __props__.__dict__["region_id"] = region_id
         __props__.__dict__["resource_group_id"] = resource_group_id
+        __props__.__dict__["retain_resource_types"] = retain_resource_types
+        __props__.__dict__["security_group_ids"] = security_group_ids
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["vpc_id"] = vpc_id
@@ -1030,6 +1239,8 @@ class LoadBalancer(pulumi.CustomResource):
             modification_protection_config: pulumi.Input[Optional[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            retain_resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1052,6 +1263,8 @@ class LoadBalancer(pulumi.CustomResource):
         __props__["modificationProtectionConfig"] = modification_protection_config
         __props__["regionId"] = region_id
         __props__["resourceGroupId"] = resource_group_id
+        __props__["retainResourceTypes"] = retain_resource_types
+        __props__["securityGroupIds"] = security_group_ids
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["vpcId"] = vpc_id
@@ -1070,7 +1283,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="addressAllocatedMode")
     def address_allocated_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+        The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
         """
         return pulumi.get(self, "address_allocated_mode")
 
@@ -1088,15 +1301,15 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="addressType")
     def address_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of IP address that the SLB instance uses to provide services.
+        The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
         """
         return pulumi.get(self, "address_type")
 
     @_builtins.property
     @pulumi.getter(name="bandwidthPackageId")
-    def bandwidth_package_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def bandwidth_package_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+        The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -1104,7 +1317,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1128,7 +1341,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="dnsName")
     def dns_name(self) -> pulumi.Output[_builtins.str]:
         """
-        DNS Domain Name
+        (String) DNS Domain Name
         """
         return pulumi.get(self, "dns_name")
 
@@ -1160,7 +1373,10 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="loadBalancerEdition")
     def load_balancer_edition(self) -> pulumi.Output[_builtins.str]:
         """
-        The edition of the ALB instance.
+        The edition of the ALB instance. Valid values:
+        - `Basic`: the basic edition.
+        - `Standard`: the standard edition.
+        - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
         """
         return pulumi.get(self, "load_balancer_edition")
 
@@ -1184,7 +1400,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -1197,10 +1413,26 @@ class LoadBalancer(pulumi.CustomResource):
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
+    @pulumi.getter(name="retainResourceTypes")
+    def retain_resource_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        The types of ALB-created resources to retain when updating `zone_mappings` or `address_type`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+        """
+        return pulumi.get(self, "retain_resource_types")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupIds")
+    def security_group_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+        """
+        return pulumi.get(self, "security_group_ids")
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+        (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
         """
         return pulumi.get(self, "status")
 
@@ -1224,7 +1456,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="zoneMappings")
     def zone_mappings(self) -> pulumi.Output[Sequence['outputs.LoadBalancerZoneMapping']]:
         """
-        The zones and vSwitches. You must specify at least two zones. See `zone_mappings` below.
+        The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zone_mappings` below.
         """
         return pulumi.get(self, "zone_mappings")
 

@@ -99,14 +99,14 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.basePath;
     }
     /**
-     * The description of the api gateway group. Defaults to null.
+     * The description of the api gateway group. Defaults to `null`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the api gateway group. Defaults to null.
+     * @return The description of the api gateway group. Defaults to `null`.
      * 
      */
     public Output<Optional<String>> description() {
@@ -127,56 +127,56 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The name of the api gateway group. Defaults to null.
+     * The name of the api gateway group. Defaults to `null`.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name of the api gateway group. Defaults to null.
+     * @return The name of the api gateway group. Defaults to `null`.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
      * 
      */
     @Export(name="subDomain", refs={String.class}, tree="[0]")
     private Output<String> subDomain;
 
     /**
-     * @return (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+     * @return (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
      * 
      */
     public Output<String> subDomain() {
         return this.subDomain;
     }
     /**
-     * user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      * 
      */
     @Export(name="userLogConfig", refs={GroupUserLogConfig.class}, tree="[0]")
     private Output</* @Nullable */ GroupUserLogConfig> userLogConfig;
 
     /**
-     * @return user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * @return `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      * 
      */
     public Output<Optional<GroupUserLogConfig>> userLogConfig() {
         return Codegen.optional(this.userLogConfig);
     }
     /**
-     * (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
      * 
      */
     @Export(name="vpcDomain", refs={String.class}, tree="[0]")
     private Output<String> vpcDomain;
 
     /**
-     * @return (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+     * @return (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
      * 
      */
     public Output<String> vpcDomain() {

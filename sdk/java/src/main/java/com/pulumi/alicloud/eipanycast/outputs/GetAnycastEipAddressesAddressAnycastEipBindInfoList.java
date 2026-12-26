@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAnycastEipAddressesAddressAnycastEipBindInfoList {
     /**
-     * @return The bound cloud resource instance ID.
+     * @return (String) The bound cloud resource instance ID.
      * 
      */
     private String bindInstanceId;
     /**
-     * @return The region ID of the bound cloud resource instance.
+     * @return (String) The region ID of the bound cloud resource instance.
      * 
      */
     private String bindInstanceRegionId;
     /**
-     * @return Bind the cloud resource instance type.
+     * @return (String) Bind the cloud resource instance type.
      * 
      */
     private String bindInstanceType;
     /**
-     * @return Binding time.
+     * @return (String) Binding time.
      * 
      */
     private String bindTime;
 
     private GetAnycastEipAddressesAddressAnycastEipBindInfoList() {}
     /**
-     * @return The bound cloud resource instance ID.
+     * @return (String) The bound cloud resource instance ID.
      * 
      */
     public String bindInstanceId() {
         return this.bindInstanceId;
     }
     /**
-     * @return The region ID of the bound cloud resource instance.
+     * @return (String) The region ID of the bound cloud resource instance.
      * 
      */
     public String bindInstanceRegionId() {
         return this.bindInstanceRegionId;
     }
     /**
-     * @return Bind the cloud resource instance type.
+     * @return (String) Bind the cloud resource instance type.
      * 
      */
     public String bindInstanceType() {
         return this.bindInstanceType;
     }
     /**
-     * @return Binding time.
+     * @return (String) Binding time.
      * 
      */
     public String bindTime() {

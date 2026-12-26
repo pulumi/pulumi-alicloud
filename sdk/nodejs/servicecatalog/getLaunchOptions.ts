@@ -70,12 +70,12 @@ export interface GetLaunchOptionsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * (Available since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+     * (Available since v1.197.0) A list of Launch Option Entries.
      */
     readonly launchOptions: outputs.servicecatalog.GetLaunchOptionsLaunchOption[];
     readonly nameRegex?: string;
     /**
-     * (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+     * (Deprecated since v1.197.0) A list of Launch Option Entries.
      *
      * @deprecated Field 'options' has been deprecated from provider version 1.197.0.
      */

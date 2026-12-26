@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.190.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `paymentType = "PayAsYouGo"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -85,13 +87,13 @@ type DBClusterLakeVersion struct {
 
 	// The ID of the backup set that you want to use to restore data.
 	BackupSetId pulumi.StringPtrOutput `pulumi:"backupSetId"`
-	// The name of the service.
+	// (String) The name of the service.
 	CommodityCode pulumi.StringOutput `pulumi:"commodityCode"`
 	// The computing resources of the cluster.
 	ComputeResource pulumi.StringOutput `pulumi:"computeResource"`
-	// The endpoint of the cluster.
+	// (String) The endpoint of the cluster.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
-	// The createTime of the cluster.
+	// (String) The createTime of the cluster.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the cluster.
 	DbClusterDescription pulumi.StringOutput `pulumi:"dbClusterDescription"`
@@ -99,29 +101,31 @@ type DBClusterLakeVersion struct {
 	DbClusterVersion pulumi.StringOutput `pulumi:"dbClusterVersion"`
 	// Specifies whether to enable disk encryption. Valid values: `true`, `false`.
 	DiskEncryption pulumi.BoolPtrOutput `pulumi:"diskEncryption"`
-	// Whether to enable default allocation of resources to userDefault resource groups.
+	// Whether to enable default allocation of resources to `userDefault` resource groups.
 	EnableDefaultResourceGroup pulumi.BoolPtrOutput `pulumi:"enableDefaultResourceGroup"`
 	// Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
 	EnableSsl pulumi.BoolPtrOutput `pulumi:"enableSsl"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine pulumi.StringOutput `pulumi:"engine"`
-	// The engine version of the database.
+	// (String) The engine version of the database.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The time when the cluster expires.
+	// (String) The time when the cluster expires.
 	ExpireTime pulumi.StringOutput `pulumi:"expireTime"`
-	// Indicates whether the cluster has expired.
+	// (Bool) Indicates whether the cluster has expired.
 	Expired pulumi.BoolOutput `pulumi:"expired"`
 	// The ID of the key that is used to encrypt disk data. `kmsId` is valid only when `diskEncryption` is set to `true`.
 	KmsId pulumi.StringPtrOutput `pulumi:"kmsId"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode pulumi.StringOutput `pulumi:"lockMode"`
-	// The reason why the cluster is locked.
+	// (String) The reason why the cluster is locked.
 	LockReason pulumi.StringOutput `pulumi:"lockReason"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The port that is used to access the cluster.
+	// (String) The port that is used to access the cluster.
 	Port pulumi.StringOutput `pulumi:"port"`
 	// The product form of the cluster. Valid values:
 	// - `IntegrationForm`: Integrated.
@@ -130,6 +134,7 @@ type DBClusterLakeVersion struct {
 	// The edition of the cluster. Valid values:
 	// - `BasicVersion`: Basic Edition.
 	// - `EnterpriseVersion`: Enterprise Edition.
+	//
 	// > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
 	ProductVersion pulumi.StringOutput `pulumi:"productVersion"`
 	// The number of reserved resource nodes.
@@ -152,7 +157,7 @@ type DBClusterLakeVersion struct {
 	SecurityIps pulumi.StringOutput `pulumi:"securityIps"`
 	// The ID of the source AnalyticDB for MySQL Data Warehouse Edition cluster.
 	SourceDbClusterId pulumi.StringPtrOutput `pulumi:"sourceDbClusterId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The storage resources of the cluster.
 	StorageResource pulumi.StringOutput `pulumi:"storageResource"`
@@ -211,13 +216,13 @@ func GetDBClusterLakeVersion(ctx *pulumi.Context,
 type dbclusterLakeVersionState struct {
 	// The ID of the backup set that you want to use to restore data.
 	BackupSetId *string `pulumi:"backupSetId"`
-	// The name of the service.
+	// (String) The name of the service.
 	CommodityCode *string `pulumi:"commodityCode"`
 	// The computing resources of the cluster.
 	ComputeResource *string `pulumi:"computeResource"`
-	// The endpoint of the cluster.
+	// (String) The endpoint of the cluster.
 	ConnectionString *string `pulumi:"connectionString"`
-	// The createTime of the cluster.
+	// (String) The createTime of the cluster.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the cluster.
 	DbClusterDescription *string `pulumi:"dbClusterDescription"`
@@ -225,29 +230,31 @@ type dbclusterLakeVersionState struct {
 	DbClusterVersion *string `pulumi:"dbClusterVersion"`
 	// Specifies whether to enable disk encryption. Valid values: `true`, `false`.
 	DiskEncryption *bool `pulumi:"diskEncryption"`
-	// Whether to enable default allocation of resources to userDefault resource groups.
+	// Whether to enable default allocation of resources to `userDefault` resource groups.
 	EnableDefaultResourceGroup *bool `pulumi:"enableDefaultResourceGroup"`
 	// Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
 	EnableSsl *bool `pulumi:"enableSsl"`
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine *string `pulumi:"engine"`
-	// The engine version of the database.
+	// (String) The engine version of the database.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The time when the cluster expires.
+	// (String) The time when the cluster expires.
 	ExpireTime *string `pulumi:"expireTime"`
-	// Indicates whether the cluster has expired.
+	// (Bool) Indicates whether the cluster has expired.
 	Expired *bool `pulumi:"expired"`
 	// The ID of the key that is used to encrypt disk data. `kmsId` is valid only when `diskEncryption` is set to `true`.
 	KmsId *string `pulumi:"kmsId"`
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode *string `pulumi:"lockMode"`
-	// The reason why the cluster is locked.
+	// (String) The reason why the cluster is locked.
 	LockReason *string `pulumi:"lockReason"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
 	PaymentType *string `pulumi:"paymentType"`
 	// The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
 	Period *int `pulumi:"period"`
-	// The port that is used to access the cluster.
+	// (String) The port that is used to access the cluster.
 	Port *string `pulumi:"port"`
 	// The product form of the cluster. Valid values:
 	// - `IntegrationForm`: Integrated.
@@ -256,6 +263,7 @@ type dbclusterLakeVersionState struct {
 	// The edition of the cluster. Valid values:
 	// - `BasicVersion`: Basic Edition.
 	// - `EnterpriseVersion`: Enterprise Edition.
+	//
 	// > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
 	ProductVersion *string `pulumi:"productVersion"`
 	// The number of reserved resource nodes.
@@ -278,7 +286,7 @@ type dbclusterLakeVersionState struct {
 	SecurityIps *string `pulumi:"securityIps"`
 	// The ID of the source AnalyticDB for MySQL Data Warehouse Edition cluster.
 	SourceDbClusterId *string `pulumi:"sourceDbClusterId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The storage resources of the cluster.
 	StorageResource *string `pulumi:"storageResource"`
@@ -293,13 +301,13 @@ type dbclusterLakeVersionState struct {
 type DBClusterLakeVersionState struct {
 	// The ID of the backup set that you want to use to restore data.
 	BackupSetId pulumi.StringPtrInput
-	// The name of the service.
+	// (String) The name of the service.
 	CommodityCode pulumi.StringPtrInput
 	// The computing resources of the cluster.
 	ComputeResource pulumi.StringPtrInput
-	// The endpoint of the cluster.
+	// (String) The endpoint of the cluster.
 	ConnectionString pulumi.StringPtrInput
-	// The createTime of the cluster.
+	// (String) The createTime of the cluster.
 	CreateTime pulumi.StringPtrInput
 	// The description of the cluster.
 	DbClusterDescription pulumi.StringPtrInput
@@ -307,29 +315,31 @@ type DBClusterLakeVersionState struct {
 	DbClusterVersion pulumi.StringPtrInput
 	// Specifies whether to enable disk encryption. Valid values: `true`, `false`.
 	DiskEncryption pulumi.BoolPtrInput
-	// Whether to enable default allocation of resources to userDefault resource groups.
+	// Whether to enable default allocation of resources to `userDefault` resource groups.
 	EnableDefaultResourceGroup pulumi.BoolPtrInput
 	// Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
 	EnableSsl pulumi.BoolPtrInput
-	// The engine of the database.
+	// (String) The engine of the database.
 	Engine pulumi.StringPtrInput
-	// The engine version of the database.
+	// (String) The engine version of the database.
 	EngineVersion pulumi.StringPtrInput
-	// The time when the cluster expires.
+	// (String) The time when the cluster expires.
 	ExpireTime pulumi.StringPtrInput
-	// Indicates whether the cluster has expired.
+	// (Bool) Indicates whether the cluster has expired.
 	Expired pulumi.BoolPtrInput
 	// The ID of the key that is used to encrypt disk data. `kmsId` is valid only when `diskEncryption` is set to `true`.
 	KmsId pulumi.StringPtrInput
-	// The lock mode of the cluster.
+	// (String) The lock mode of the cluster.
 	LockMode pulumi.StringPtrInput
-	// The reason why the cluster is locked.
+	// (String) The reason why the cluster is locked.
 	LockReason pulumi.StringPtrInput
-	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
 	PaymentType pulumi.StringPtrInput
 	// The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
 	Period pulumi.IntPtrInput
-	// The port that is used to access the cluster.
+	// (String) The port that is used to access the cluster.
 	Port pulumi.StringPtrInput
 	// The product form of the cluster. Valid values:
 	// - `IntegrationForm`: Integrated.
@@ -338,6 +348,7 @@ type DBClusterLakeVersionState struct {
 	// The edition of the cluster. Valid values:
 	// - `BasicVersion`: Basic Edition.
 	// - `EnterpriseVersion`: Enterprise Edition.
+	//
 	// > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
 	ProductVersion pulumi.StringPtrInput
 	// The number of reserved resource nodes.
@@ -360,7 +371,7 @@ type DBClusterLakeVersionState struct {
 	SecurityIps pulumi.StringPtrInput
 	// The ID of the source AnalyticDB for MySQL Data Warehouse Edition cluster.
 	SourceDbClusterId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The storage resources of the cluster.
 	StorageResource pulumi.StringPtrInput
@@ -393,13 +404,15 @@ type dbclusterLakeVersionArgs struct {
 	DbClusterVersion string `pulumi:"dbClusterVersion"`
 	// Specifies whether to enable disk encryption. Valid values: `true`, `false`.
 	DiskEncryption *bool `pulumi:"diskEncryption"`
-	// Whether to enable default allocation of resources to userDefault resource groups.
+	// Whether to enable default allocation of resources to `userDefault` resource groups.
 	EnableDefaultResourceGroup *bool `pulumi:"enableDefaultResourceGroup"`
 	// Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
 	EnableSsl *bool `pulumi:"enableSsl"`
 	// The ID of the key that is used to encrypt disk data. `kmsId` is valid only when `diskEncryption` is set to `true`.
 	KmsId *string `pulumi:"kmsId"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
 	PaymentType string `pulumi:"paymentType"`
 	// The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
 	Period *int `pulumi:"period"`
@@ -410,6 +423,7 @@ type dbclusterLakeVersionArgs struct {
 	// The edition of the cluster. Valid values:
 	// - `BasicVersion`: Basic Edition.
 	// - `EnterpriseVersion`: Enterprise Edition.
+	//
 	// > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
 	ProductVersion *string `pulumi:"productVersion"`
 	// The number of reserved resource nodes.
@@ -454,13 +468,15 @@ type DBClusterLakeVersionArgs struct {
 	DbClusterVersion pulumi.StringInput
 	// Specifies whether to enable disk encryption. Valid values: `true`, `false`.
 	DiskEncryption pulumi.BoolPtrInput
-	// Whether to enable default allocation of resources to userDefault resource groups.
+	// Whether to enable default allocation of resources to `userDefault` resource groups.
 	EnableDefaultResourceGroup pulumi.BoolPtrInput
 	// Specifies whether to enable SSL encryption. Valid values: `true`, `false`.
 	EnableSsl pulumi.BoolPtrInput
 	// The ID of the key that is used to encrypt disk data. `kmsId` is valid only when `diskEncryption` is set to `true`.
 	KmsId pulumi.StringPtrInput
-	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
 	PaymentType pulumi.StringInput
 	// The subscription period of the subscription cluster. Valid values: `1` to `9`, `12`, `24`, `36`.
 	Period pulumi.IntPtrInput
@@ -471,6 +487,7 @@ type DBClusterLakeVersionArgs struct {
 	// The edition of the cluster. Valid values:
 	// - `BasicVersion`: Basic Edition.
 	// - `EnterpriseVersion`: Enterprise Edition.
+	//
 	// > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
 	ProductVersion pulumi.StringPtrInput
 	// The number of reserved resource nodes.
@@ -595,7 +612,7 @@ func (o DBClusterLakeVersionOutput) BackupSetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringPtrOutput { return v.BackupSetId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the service.
+// (String) The name of the service.
 func (o DBClusterLakeVersionOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.CommodityCode }).(pulumi.StringOutput)
 }
@@ -605,12 +622,12 @@ func (o DBClusterLakeVersionOutput) ComputeResource() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.ComputeResource }).(pulumi.StringOutput)
 }
 
-// The endpoint of the cluster.
+// (String) The endpoint of the cluster.
 func (o DBClusterLakeVersionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The createTime of the cluster.
+// (String) The createTime of the cluster.
 func (o DBClusterLakeVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -630,7 +647,7 @@ func (o DBClusterLakeVersionOutput) DiskEncryption() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.BoolPtrOutput { return v.DiskEncryption }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to enable default allocation of resources to userDefault resource groups.
+// Whether to enable default allocation of resources to `userDefault` resource groups.
 func (o DBClusterLakeVersionOutput) EnableDefaultResourceGroup() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.BoolPtrOutput { return v.EnableDefaultResourceGroup }).(pulumi.BoolPtrOutput)
 }
@@ -640,22 +657,22 @@ func (o DBClusterLakeVersionOutput) EnableSsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.BoolPtrOutput { return v.EnableSsl }).(pulumi.BoolPtrOutput)
 }
 
-// The engine of the database.
+// (String) The engine of the database.
 func (o DBClusterLakeVersionOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The engine version of the database.
+// (String) The engine version of the database.
 func (o DBClusterLakeVersionOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The time when the cluster expires.
+// (String) The time when the cluster expires.
 func (o DBClusterLakeVersionOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether the cluster has expired.
+// (Bool) Indicates whether the cluster has expired.
 func (o DBClusterLakeVersionOutput) Expired() pulumi.BoolOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.BoolOutput { return v.Expired }).(pulumi.BoolOutput)
 }
@@ -665,17 +682,19 @@ func (o DBClusterLakeVersionOutput) KmsId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringPtrOutput { return v.KmsId }).(pulumi.StringPtrOutput)
 }
 
-// The lock mode of the cluster.
+// (String) The lock mode of the cluster.
 func (o DBClusterLakeVersionOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The reason why the cluster is locked.
+// (String) The reason why the cluster is locked.
 func (o DBClusterLakeVersionOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+//
+// > **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
 func (o DBClusterLakeVersionOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -685,7 +704,7 @@ func (o DBClusterLakeVersionOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The port that is used to access the cluster.
+// (String) The port that is used to access the cluster.
 func (o DBClusterLakeVersionOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }
@@ -700,6 +719,7 @@ func (o DBClusterLakeVersionOutput) ProductForm() pulumi.StringOutput {
 // The edition of the cluster. Valid values:
 // - `BasicVersion`: Basic Edition.
 // - `EnterpriseVersion`: Enterprise Edition.
+//
 // > **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
 func (o DBClusterLakeVersionOutput) ProductVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.ProductVersion }).(pulumi.StringOutput)
@@ -752,7 +772,7 @@ func (o DBClusterLakeVersionOutput) SourceDbClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringPtrOutput { return v.SourceDbClusterId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o DBClusterLakeVersionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DBClusterLakeVersion) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

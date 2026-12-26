@@ -25,7 +25,7 @@ class AlertResourceArgs:
         """
         The set of arguments for constructing a AlertResource resource.
 
-        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
         :param pulumi.Input[_builtins.str] lang: The lang of alert center resource when type is user.
         :param pulumi.Input[_builtins.str] project: The project of alert resource when type is project.
         """
@@ -39,7 +39,7 @@ class AlertResourceArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
         """
         return pulumi.get(self, "type")
 
@@ -83,7 +83,7 @@ class _AlertResourceState:
 
         :param pulumi.Input[_builtins.str] lang: The lang of alert center resource when type is user.
         :param pulumi.Input[_builtins.str] project: The project of alert resource when type is project.
-        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
         """
         if lang is not None:
             pulumi.set(__self__, "lang", lang)
@@ -120,7 +120,7 @@ class _AlertResourceState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
         """
         return pulumi.get(self, "type")
 
@@ -172,7 +172,7 @@ class AlertResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] lang: The lang of alert center resource when type is user.
         :param pulumi.Input[_builtins.str] project: The project of alert resource when type is project.
-        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
         """
         ...
     @overload
@@ -263,7 +263,7 @@ class AlertResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] lang: The lang of alert center resource when type is user.
         :param pulumi.Input[_builtins.str] project: The project of alert resource when type is project.
-        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        :param pulumi.Input[_builtins.str] type: The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -306,7 +306,7 @@ class AlertResource(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
         """
         return pulumi.get(self, "type")
 

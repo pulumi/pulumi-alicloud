@@ -23,7 +23,7 @@ public final class InstanceMasterConfiguration {
      */
     private @Nullable Integer disk;
     /**
-     * @return Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+     * @return Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
      * 
      */
     private @Nullable String diskType;
@@ -49,7 +49,7 @@ public final class InstanceMasterConfiguration {
         return Optional.ofNullable(this.disk);
     }
     /**
-     * @return Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+     * @return Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
      * 
      */
     public Optional<String> diskType() {

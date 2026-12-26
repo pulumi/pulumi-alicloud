@@ -54,7 +54,7 @@ class GetUsersResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The cluster ID.
+        (String) The cluster ID.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -80,7 +80,7 @@ class GetUsersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of User names.
+        (List) A list of User names.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetUsersResult:
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetUsersUserResult']:
         """
-        A list of Users. Each element contains the following attributes:
+        A list of Users.
         """
         return pulumi.get(self, "users")
 

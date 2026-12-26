@@ -20,14 +20,14 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
     public static final AlertRuleV2NotifyConfigArgs Empty = new AlertRuleV2NotifyConfigArgs();
 
     /**
-     * The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+     * The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
      * 
      */
     @Import(name="activeDays")
     private @Nullable Output<List<Integer>> activeDays;
 
     /**
-     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
      * 
      */
     public Optional<Output<List<Integer>>> activeDays() {
@@ -35,14 +35,14 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+     * The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
      * 
      */
     @Import(name="activeEndTime")
     private @Nullable Output<String> activeEndTime;
 
     /**
-     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
      * 
      */
     public Optional<Output<String>> activeEndTime() {
@@ -50,14 +50,14 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+     * The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
      * 
      */
     @Import(name="activeStartTime")
     private @Nullable Output<String> activeStartTime;
 
     /**
-     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
      * 
      */
     public Optional<Output<String>> activeStartTime() {
@@ -95,14 +95,14 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+     * The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
      * 
      */
     @Import(name="silenceTimeSecs")
     private @Nullable Output<Integer> silenceTimeSecs;
 
     /**
-     * @return The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+     * @return The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
      * 
      */
     public Optional<Output<Integer>> silenceTimeSecs() {
@@ -125,14 +125,14 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+     * UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
      * 
      */
     @Import(name="utcOffset")
     private @Nullable Output<String> utcOffset;
 
     /**
-     * @return UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+     * @return UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
      * 
      */
     public Optional<Output<String>> utcOffset() {
@@ -171,7 +171,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param activeDays The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+         * @param activeDays The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param activeDays The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+         * @param activeDays The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param activeDays The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+         * @param activeDays The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param activeEndTime The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+         * @param activeEndTime The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param activeEndTime The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+         * @param activeEndTime The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param activeStartTime The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+         * @param activeStartTime The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param activeStartTime The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+         * @param activeStartTime The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param silenceTimeSecs The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+         * @param silenceTimeSecs The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param silenceTimeSecs The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+         * @param silenceTimeSecs The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param utcOffset UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+         * @param utcOffset UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class AlertRuleV2NotifyConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param utcOffset UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+         * @param utcOffset UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
          * 
          * @return builder
          * 

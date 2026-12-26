@@ -82,7 +82,7 @@ export class WebLockConfig extends pulumi.CustomResource {
     }
 
     /**
-     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
      */
     declare public readonly defenceMode: pulumi.Output<string>;
     /**
@@ -110,7 +110,7 @@ export class WebLockConfig extends pulumi.CustomResource {
      */
     declare public readonly localBackupDir: pulumi.Output<string>;
     /**
-     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
      */
     declare public readonly mode: pulumi.Output<string>;
     /**
@@ -177,7 +177,7 @@ export class WebLockConfig extends pulumi.CustomResource {
  */
 export interface WebLockConfigState {
     /**
-     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
      */
     defenceMode?: pulumi.Input<string | undefined>;
     /**
@@ -205,7 +205,7 @@ export interface WebLockConfigState {
      */
     localBackupDir?: pulumi.Input<string | undefined>;
     /**
-     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
      */
     mode?: pulumi.Input<string | undefined>;
     /**
@@ -219,7 +219,7 @@ export interface WebLockConfigState {
  */
 export interface WebLockConfigArgs {
     /**
-     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
      */
     defenceMode: pulumi.Input<string>;
     /**
@@ -247,7 +247,7 @@ export interface WebLockConfigArgs {
      */
     localBackupDir: pulumi.Input<string>;
     /**
-     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
      */
     mode: pulumi.Input<string>;
     /**

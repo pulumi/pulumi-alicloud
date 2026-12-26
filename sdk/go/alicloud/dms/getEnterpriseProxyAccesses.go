@@ -64,6 +64,7 @@ func GetEnterpriseProxyAccesses(ctx *pulumi.Context, args *GetEnterpriseProxyAcc
 
 // A collection of arguments for invoking getEnterpriseProxyAccesses.
 type GetEnterpriseProxyAccessesArgs struct {
+	// Whether to retrieve the access details.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of Proxy Access IDs.
 	Ids []string `pulumi:"ids"`
@@ -75,15 +76,15 @@ type GetEnterpriseProxyAccessesArgs struct {
 
 // A collection of values returned by getEnterpriseProxyAccesses.
 type GetEnterpriseProxyAccessesResult struct {
-	// A list of Proxy Access Entries. Each element contains the following attributes:
+	// A list of Proxy Access Entries.
 	Accesses      []GetEnterpriseProxyAccessesAccess `pulumi:"accesses"`
 	EnableDetails *bool                              `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Proxy Access IDs.
+	// (List) A list of Proxy Access IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the security agent.
+	// (String) The ID of the security agent.
 	ProxyId string `pulumi:"proxyId"`
 }
 
@@ -94,6 +95,7 @@ func GetEnterpriseProxyAccessesOutput(ctx *pulumi.Context, args GetEnterprisePro
 
 // A collection of arguments for invoking getEnterpriseProxyAccesses.
 type GetEnterpriseProxyAccessesOutputArgs struct {
+	// Whether to retrieve the access details.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of Proxy Access IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -122,7 +124,7 @@ func (o GetEnterpriseProxyAccessesResultOutput) ToGetEnterpriseProxyAccessesResu
 	return o
 }
 
-// A list of Proxy Access Entries. Each element contains the following attributes:
+// A list of Proxy Access Entries.
 func (o GetEnterpriseProxyAccessesResultOutput) Accesses() GetEnterpriseProxyAccessesAccessArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesResult) []GetEnterpriseProxyAccessesAccess { return v.Accesses }).(GetEnterpriseProxyAccessesAccessArrayOutput)
 }
@@ -136,7 +138,7 @@ func (o GetEnterpriseProxyAccessesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Proxy Access IDs.
+// (List) A list of Proxy Access IDs.
 func (o GetEnterpriseProxyAccessesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -145,7 +147,7 @@ func (o GetEnterpriseProxyAccessesResultOutput) OutputFile() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the security agent.
+// (String) The ID of the security agent.
 func (o GetEnterpriseProxyAccessesResultOutput) ProxyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseProxyAccessesResult) string { return v.ProxyId }).(pulumi.StringOutput)
 }

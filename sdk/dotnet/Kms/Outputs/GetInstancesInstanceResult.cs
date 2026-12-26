@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Kms.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string InstanceId;
 

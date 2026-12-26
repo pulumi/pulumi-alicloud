@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterDbRevisionVersionList {
     /**
-     * @return (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * @return (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     private @Nullable String releaseNote;
     /**
-     * @return (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+     * @return (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
      * 
      */
     private @Nullable String releaseType;
     /**
-     * @return (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * @return (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     private @Nullable String revisionVersionCode;
     /**
-     * @return (Available since v1.216.0) The revision version number of the database engine.
+     * @return (String, Available since v1.216.0) The revision version number of the database engine.
      * 
      */
     private @Nullable String revisionVersionName;
 
     private ClusterDbRevisionVersionList() {}
     /**
-     * @return (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * @return (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     public Optional<String> releaseNote() {
         return Optional.ofNullable(this.releaseNote);
     }
     /**
-     * @return (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+     * @return (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
      * 
      */
     public Optional<String> releaseType() {
         return Optional.ofNullable(this.releaseType);
     }
     /**
-     * @return (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+     * @return (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
      * 
      */
     public Optional<String> revisionVersionCode() {
         return Optional.ofNullable(this.revisionVersionCode);
     }
     /**
-     * @return (Available since v1.216.0) The revision version number of the database engine.
+     * @return (String, Available since v1.216.0) The revision version number of the database engine.
      * 
      */
     public Optional<String> revisionVersionName() {

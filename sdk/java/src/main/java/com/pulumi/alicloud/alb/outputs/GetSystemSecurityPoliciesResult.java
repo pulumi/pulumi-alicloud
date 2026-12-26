@@ -21,13 +21,13 @@ public final class GetSystemSecurityPoliciesResult {
      */
     private String id;
     /**
-     * @return A list of System Security Policy IDs.
+     * @return (List) A list of System Security Policy IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of ALB Security Policies. Each element contains the following attributes:
+     * @return A list of ALB Security Policies.
      * 
      */
     private List<GetSystemSecurityPoliciesPolicy> policies;
@@ -42,7 +42,7 @@ public final class GetSystemSecurityPoliciesResult {
         return this.id;
     }
     /**
-     * @return A list of System Security Policy IDs.
+     * @return (List) A list of System Security Policy IDs.
      * 
      */
     public List<String> ids() {
@@ -52,7 +52,7 @@ public final class GetSystemSecurityPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of ALB Security Policies. Each element contains the following attributes:
+     * @return A list of ALB Security Policies.
      * 
      */
     public List<GetSystemSecurityPoliciesPolicy> policies() {

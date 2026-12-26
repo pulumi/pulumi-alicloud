@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetNetworkAclsAclIngressAclEntry {
     /**
-     * @return Description of the entry direction rule.
+     * @return (String) Description of the entry direction rule.
      * 
      */
     private String description;
     /**
-     * @return The name of the entry direction rule entry.
+     * @return (String) The name of the entry direction rule entry.
      * 
      */
     private String networkAclEntryName;
     /**
-     * @return The authorization policy.
+     * @return (String) The authorization policy.
      * 
      */
     private String policy;
     /**
-     * @return Source port range.
+     * @return (String) Source port range.
      * 
      */
     private String port;
     /**
-     * @return Transport layer protocol.
+     * @return (String) Transport layer protocol.
      * 
      */
     private String protocol;
     /**
-     * @return The source address field.
+     * @return (String) The source address field.
      * 
      */
     private String sourceCidrIp;
 
     private GetNetworkAclsAclIngressAclEntry() {}
     /**
-     * @return Description of the entry direction rule.
+     * @return (String) Description of the entry direction rule.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The name of the entry direction rule entry.
+     * @return (String) The name of the entry direction rule entry.
      * 
      */
     public String networkAclEntryName() {
         return this.networkAclEntryName;
     }
     /**
-     * @return The authorization policy.
+     * @return (String) The authorization policy.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return Source port range.
+     * @return (String) Source port range.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return Transport layer protocol.
+     * @return (String) Transport layer protocol.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return The source address field.
+     * @return (String) The source address field.
      * 
      */
     public String sourceCidrIp() {

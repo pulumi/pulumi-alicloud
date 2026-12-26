@@ -235,28 +235,32 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cr/chain:Chain")
 public class Chain extends com.pulumi.resources.CustomResource {
     /**
-     * The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The configuration of delivery chain. See `chainConfig` below.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     @Export(name="chainConfigs", refs={List.class,ChainChainConfig.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ChainChainConfig>> chainConfigs;
 
     /**
-     * @return The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * @return The configuration of delivery chain. See `chainConfig` below.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     public Output<Optional<List<ChainChainConfig>>> chainConfigs() {
         return Codegen.optional(this.chainConfigs);
     }
     /**
-     * Delivery chain ID.
+     * (String) Delivery chain ID.
      * 
      */
     @Export(name="chainId", refs={String.class}, tree="[0]")
     private Output<String> chainId;
 
     /**
-     * @return Delivery chain ID.
+     * @return (String) Delivery chain ID.
      * 
      */
     public Output<String> chainId() {
@@ -305,28 +309,36 @@ public class Chain extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition repository.
+     * 
+     * &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
      * 
      */
     @Export(name="repoName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> repoName;
 
     /**
-     * @return The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+     * @return The name of CR Enterprise Edition repository.
+     * 
+     * &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
      * 
      */
     public Output<Optional<String>> repoName() {
         return Codegen.optional(this.repoName);
     }
     /**
-     * The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition namespace.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     @Export(name="repoNamespaceName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> repoNamespaceName;
 
     /**
-     * @return The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * @return The name of CR Enterprise Edition namespace.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     public Output<Optional<String>> repoNamespaceName() {

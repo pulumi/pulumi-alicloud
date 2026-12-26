@@ -93,14 +93,14 @@ public final class BackupPlanState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+     * The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
      * 
      */
     @Import(name="retentionPeriod")
     private @Nullable Output<Integer> retentionPeriod;
 
     /**
-     * @return The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+     * @return The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
      * 
      */
     public Optional<Output<Integer>> retentionPeriod() {
@@ -242,7 +242,7 @@ public final class BackupPlanState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retentionPeriod The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+         * @param retentionPeriod The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class BackupPlanState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retentionPeriod The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+         * @param retentionPeriod The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
          * 
          * @return builder
          * 

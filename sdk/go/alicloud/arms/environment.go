@@ -176,7 +176,7 @@ type Environment struct {
 	BindResourceId pulumi.StringPtrOutput `pulumi:"bindResourceId"`
 	// List of abandoned indicators.
 	DropMetrics pulumi.StringPtrOutput `pulumi:"dropMetrics"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	EnvironmentId pulumi.StringOutput `pulumi:"environmentId"`
 	// The name of the resource.
 	EnvironmentName pulumi.StringPtrOutput `pulumi:"environmentName"`
@@ -184,13 +184,17 @@ type Environment struct {
 	// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
 	// - Type of ECS: currently supports ECS.
 	// - Type of Cloud: currently supports Cloud.
+	// - `ECS`
+	// - `ACK`
+	// - `Cloud`
+	// - `ManagedKubernetes`
+	// - `Kubernetes`
+	// - `ExternalKubernetes`
+	// - `One`
 	EnvironmentSubType pulumi.StringOutput `pulumi:"environmentSubType"`
-	// Type of environment.
+	// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
 	EnvironmentType pulumi.StringOutput `pulumi:"environmentType"`
 	// Hosting type:
-	// - none: unmanaged. The default value of the ACK cluster.
-	// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-	// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
 	ManagedType pulumi.StringOutput `pulumi:"managedType"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -240,7 +244,7 @@ type environmentState struct {
 	BindResourceId *string `pulumi:"bindResourceId"`
 	// List of abandoned indicators.
 	DropMetrics *string `pulumi:"dropMetrics"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	EnvironmentId *string `pulumi:"environmentId"`
 	// The name of the resource.
 	EnvironmentName *string `pulumi:"environmentName"`
@@ -248,13 +252,17 @@ type environmentState struct {
 	// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
 	// - Type of ECS: currently supports ECS.
 	// - Type of Cloud: currently supports Cloud.
+	// - `ECS`
+	// - `ACK`
+	// - `Cloud`
+	// - `ManagedKubernetes`
+	// - `Kubernetes`
+	// - `ExternalKubernetes`
+	// - `One`
 	EnvironmentSubType *string `pulumi:"environmentSubType"`
-	// Type of environment.
+	// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
 	EnvironmentType *string `pulumi:"environmentType"`
 	// Hosting type:
-	// - none: unmanaged. The default value of the ACK cluster.
-	// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-	// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
 	ManagedType *string `pulumi:"managedType"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -269,7 +277,7 @@ type EnvironmentState struct {
 	BindResourceId pulumi.StringPtrInput
 	// List of abandoned indicators.
 	DropMetrics pulumi.StringPtrInput
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	EnvironmentId pulumi.StringPtrInput
 	// The name of the resource.
 	EnvironmentName pulumi.StringPtrInput
@@ -277,13 +285,17 @@ type EnvironmentState struct {
 	// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
 	// - Type of ECS: currently supports ECS.
 	// - Type of Cloud: currently supports Cloud.
+	// - `ECS`
+	// - `ACK`
+	// - `Cloud`
+	// - `ManagedKubernetes`
+	// - `Kubernetes`
+	// - `ExternalKubernetes`
+	// - `One`
 	EnvironmentSubType pulumi.StringPtrInput
-	// Type of environment.
+	// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
 	EnvironmentType pulumi.StringPtrInput
 	// Hosting type:
-	// - none: unmanaged. The default value of the ACK cluster.
-	// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-	// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
 	ManagedType pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -314,13 +326,17 @@ type environmentArgs struct {
 	// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
 	// - Type of ECS: currently supports ECS.
 	// - Type of Cloud: currently supports Cloud.
+	// - `ECS`
+	// - `ACK`
+	// - `Cloud`
+	// - `ManagedKubernetes`
+	// - `Kubernetes`
+	// - `ExternalKubernetes`
+	// - `One`
 	EnvironmentSubType string `pulumi:"environmentSubType"`
-	// Type of environment.
+	// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
 	EnvironmentType string `pulumi:"environmentType"`
 	// Hosting type:
-	// - none: unmanaged. The default value of the ACK cluster.
-	// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-	// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
 	ManagedType *string `pulumi:"managedType"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -342,13 +358,17 @@ type EnvironmentArgs struct {
 	// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
 	// - Type of ECS: currently supports ECS.
 	// - Type of Cloud: currently supports Cloud.
+	// - `ECS`
+	// - `ACK`
+	// - `Cloud`
+	// - `ManagedKubernetes`
+	// - `Kubernetes`
+	// - `ExternalKubernetes`
+	// - `One`
 	EnvironmentSubType pulumi.StringInput
-	// Type of environment.
+	// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
 	EnvironmentType pulumi.StringInput
 	// Hosting type:
-	// - none: unmanaged. The default value of the ACK cluster.
-	// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-	// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
 	ManagedType pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -458,7 +478,7 @@ func (o EnvironmentOutput) DropMetrics() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringPtrOutput { return v.DropMetrics }).(pulumi.StringPtrOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o EnvironmentOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.EnvironmentId }).(pulumi.StringOutput)
 }
@@ -472,19 +492,23 @@ func (o EnvironmentOutput) EnvironmentName() pulumi.StringPtrOutput {
 // - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
 // - Type of ECS: currently supports ECS.
 // - Type of Cloud: currently supports Cloud.
+// - `ECS`
+// - `ACK`
+// - `Cloud`
+// - `ManagedKubernetes`
+// - `Kubernetes`
+// - `ExternalKubernetes`
+// - `One`
 func (o EnvironmentOutput) EnvironmentSubType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.EnvironmentSubType }).(pulumi.StringOutput)
 }
 
-// Type of environment.
+// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
 func (o EnvironmentOutput) EnvironmentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.EnvironmentType }).(pulumi.StringOutput)
 }
 
 // Hosting type:
-// - none: unmanaged. The default value of the ACK cluster.
-// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
 func (o EnvironmentOutput) ManagedType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.ManagedType }).(pulumi.StringOutput)
 }

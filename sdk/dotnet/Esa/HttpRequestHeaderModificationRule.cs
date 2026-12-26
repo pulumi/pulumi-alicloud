@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class HttpRequestHeaderModificationRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Output("configId")]
         public Output<int> ConfigId { get; private set; } = null!;
@@ -112,8 +112,6 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        /// - on: open.
-        /// - off: close.
         /// </summary>
         [Output("ruleEnable")]
         public Output<string?> RuleEnable { get; private set; } = null!;
@@ -137,7 +135,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Output("siteVersion")]
         public Output<int?> SiteVersion { get; private set; } = null!;
@@ -210,8 +208,6 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        /// - on: open.
-        /// - off: close.
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }
@@ -235,7 +231,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> SiteId { get; set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }
@@ -249,7 +245,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class HttpRequestHeaderModificationRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Config Id
+        /// (Int) Config Id
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }
@@ -276,8 +272,6 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        /// - on: open.
-        /// - off: close.
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }
@@ -301,7 +295,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }

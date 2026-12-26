@@ -6,16 +6,24 @@ package com.pulumi.alicloud.apig;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.apig.inputs.GetAiModelProvidersArgs;
 import com.pulumi.alicloud.apig.inputs.GetAiModelProvidersPlainArgs;
+import com.pulumi.alicloud.apig.inputs.GetConsumerGroupsArgs;
+import com.pulumi.alicloud.apig.inputs.GetConsumerGroupsPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetDomainsArgs;
 import com.pulumi.alicloud.apig.inputs.GetDomainsPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetGatewaysArgs;
 import com.pulumi.alicloud.apig.inputs.GetGatewaysPlainArgs;
+import com.pulumi.alicloud.apig.inputs.GetOperationsArgs;
+import com.pulumi.alicloud.apig.inputs.GetOperationsPlainArgs;
+import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
 import com.pulumi.alicloud.apig.inputs.GetPluginClassesPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetPluginsArgs;
 import com.pulumi.alicloud.apig.inputs.GetPluginsPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetPoliciesArgs;
 import com.pulumi.alicloud.apig.inputs.GetPoliciesPlainArgs;
+import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetRoutesArgs;
 import com.pulumi.alicloud.apig.inputs.GetRoutesPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetSecretsArgs;
@@ -25,11 +33,15 @@ import com.pulumi.alicloud.apig.inputs.GetServicesPlainArgs;
 import com.pulumi.alicloud.apig.inputs.GetSourcesArgs;
 import com.pulumi.alicloud.apig.inputs.GetSourcesPlainArgs;
 import com.pulumi.alicloud.apig.outputs.GetAiModelProvidersResult;
+import com.pulumi.alicloud.apig.outputs.GetConsumerGroupsResult;
 import com.pulumi.alicloud.apig.outputs.GetDomainsResult;
 import com.pulumi.alicloud.apig.outputs.GetGatewaysResult;
+import com.pulumi.alicloud.apig.outputs.GetOperationsResult;
+import com.pulumi.alicloud.apig.outputs.GetPluginAttachmentsResult;
 import com.pulumi.alicloud.apig.outputs.GetPluginClassesResult;
 import com.pulumi.alicloud.apig.outputs.GetPluginsResult;
 import com.pulumi.alicloud.apig.outputs.GetPoliciesResult;
+import com.pulumi.alicloud.apig.outputs.GetPolicyAttachmentsResult;
 import com.pulumi.alicloud.apig.outputs.GetRoutesResult;
 import com.pulumi.alicloud.apig.outputs.GetSecretsResult;
 import com.pulumi.alicloud.apig.outputs.GetServicesResult;
@@ -266,6 +278,286 @@ public final class ApigFunctions {
      */
     public static CompletableFuture<GetAiModelProvidersResult> getAiModelProvidersPlain(GetAiModelProvidersPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:apig/getAiModelProviders:getAiModelProviders", TypeShape.of(GetAiModelProvidersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Apig Consumer Group available to the user.[What is Consumer Group](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListConsumerGroups)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ConsumerGroup;
+     * import com.pulumi.alicloud.apig.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-consumer-groups-ds");
+     *         // The example is self-contained: it creates the consumer group it queries.
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .name(name)
+     *             .description("consumer group for terraform example")
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .ids(defaultConsumerGroup.consumerGroupId())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         ctx.export("firstConsumerGroupId", default_.applyValue(_default_ -> _default_.groups().get(0).consumerGroupId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConsumerGroupsResult> getConsumerGroups(GetConsumerGroupsArgs args) {
+        return getConsumerGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Apig Consumer Group available to the user.[What is Consumer Group](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListConsumerGroups)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ConsumerGroup;
+     * import com.pulumi.alicloud.apig.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-consumer-groups-ds");
+     *         // The example is self-contained: it creates the consumer group it queries.
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .name(name)
+     *             .description("consumer group for terraform example")
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .ids(defaultConsumerGroup.consumerGroupId())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         ctx.export("firstConsumerGroupId", default_.applyValue(_default_ -> _default_.groups().get(0).consumerGroupId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetConsumerGroupsResult> getConsumerGroupsPlain(GetConsumerGroupsPlainArgs args) {
+        return getConsumerGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Apig Consumer Group available to the user.[What is Consumer Group](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListConsumerGroups)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ConsumerGroup;
+     * import com.pulumi.alicloud.apig.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-consumer-groups-ds");
+     *         // The example is self-contained: it creates the consumer group it queries.
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .name(name)
+     *             .description("consumer group for terraform example")
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .ids(defaultConsumerGroup.consumerGroupId())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         ctx.export("firstConsumerGroupId", default_.applyValue(_default_ -> _default_.groups().get(0).consumerGroupId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConsumerGroupsResult> getConsumerGroups(GetConsumerGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getConsumerGroups:getConsumerGroups", TypeShape.of(GetConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Apig Consumer Group available to the user.[What is Consumer Group](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListConsumerGroups)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ConsumerGroup;
+     * import com.pulumi.alicloud.apig.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-consumer-groups-ds");
+     *         // The example is self-contained: it creates the consumer group it queries.
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .name(name)
+     *             .description("consumer group for terraform example")
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .ids(defaultConsumerGroup.consumerGroupId())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         ctx.export("firstConsumerGroupId", default_.applyValue(_default_ -> _default_.groups().get(0).consumerGroupId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConsumerGroupsResult> getConsumerGroups(GetConsumerGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getConsumerGroups:getConsumerGroups", TypeShape.of(GetConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Apig Consumer Group available to the user.[What is Consumer Group](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListConsumerGroups)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ConsumerGroup;
+     * import com.pulumi.alicloud.apig.ConsumerGroupArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example-consumer-groups-ds");
+     *         // The example is self-contained: it creates the consumer group it queries.
+     *         var defaultConsumerGroup = new ConsumerGroup("defaultConsumerGroup", ConsumerGroupArgs.builder()
+     *             .name(name)
+     *             .description("consumer group for terraform example")
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getConsumerGroups(GetConsumerGroupsArgs.builder()
+     *             .ids(defaultConsumerGroup.consumerGroupId())
+     *             .nameRegex(String.format("^%s$", name))
+     *             .gatewayType("API")
+     *             .build());
+     * 
+     *         ctx.export("firstConsumerGroupId", default_.applyValue(_default_ -> _default_.groups().get(0).consumerGroupId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetConsumerGroupsResult> getConsumerGroupsPlain(GetConsumerGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:apig/getConsumerGroups:getConsumerGroups", TypeShape.of(GetConsumerGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides Apig Domain available to the user.[What is Domain](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateDomain)
@@ -1316,6 +1608,1232 @@ public final class ApigFunctions {
      */
     public static CompletableFuture<GetGatewaysResult> getGatewaysPlain(GetGatewaysPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:apig/getGateways:getGateways", TypeShape.of(GetGatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of operations (HttpApiOperation) that belong to an APIG HTTP API.
+     * 
+     * For information about APIG Operation and how to use it, see [What is Operation](https://next.api.aliyun.com/api/APIG/2024-03-27/ListHttpApiOperations).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.Operation;
+     * import com.pulumi.alicloud.apig.OperationArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetOperationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/example")
+     *             .build());
+     * 
+     *         var defaultOperation = new Operation("defaultOperation", OperationArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .operationName(name)
+     *             .method("GET")
+     *             .path("/example")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getOperations(GetOperationsArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .method("GET")
+     *             .nameLike(name)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOperationsResult> getOperations(GetOperationsArgs args) {
+        return getOperations(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of operations (HttpApiOperation) that belong to an APIG HTTP API.
+     * 
+     * For information about APIG Operation and how to use it, see [What is Operation](https://next.api.aliyun.com/api/APIG/2024-03-27/ListHttpApiOperations).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.Operation;
+     * import com.pulumi.alicloud.apig.OperationArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetOperationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/example")
+     *             .build());
+     * 
+     *         var defaultOperation = new Operation("defaultOperation", OperationArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .operationName(name)
+     *             .method("GET")
+     *             .path("/example")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getOperations(GetOperationsArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .method("GET")
+     *             .nameLike(name)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOperationsResult> getOperationsPlain(GetOperationsPlainArgs args) {
+        return getOperationsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of operations (HttpApiOperation) that belong to an APIG HTTP API.
+     * 
+     * For information about APIG Operation and how to use it, see [What is Operation](https://next.api.aliyun.com/api/APIG/2024-03-27/ListHttpApiOperations).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.Operation;
+     * import com.pulumi.alicloud.apig.OperationArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetOperationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/example")
+     *             .build());
+     * 
+     *         var defaultOperation = new Operation("defaultOperation", OperationArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .operationName(name)
+     *             .method("GET")
+     *             .path("/example")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getOperations(GetOperationsArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .method("GET")
+     *             .nameLike(name)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOperationsResult> getOperations(GetOperationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getOperations:getOperations", TypeShape.of(GetOperationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of operations (HttpApiOperation) that belong to an APIG HTTP API.
+     * 
+     * For information about APIG Operation and how to use it, see [What is Operation](https://next.api.aliyun.com/api/APIG/2024-03-27/ListHttpApiOperations).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.Operation;
+     * import com.pulumi.alicloud.apig.OperationArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetOperationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/example")
+     *             .build());
+     * 
+     *         var defaultOperation = new Operation("defaultOperation", OperationArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .operationName(name)
+     *             .method("GET")
+     *             .path("/example")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getOperations(GetOperationsArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .method("GET")
+     *             .nameLike(name)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOperationsResult> getOperations(GetOperationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getOperations:getOperations", TypeShape.of(GetOperationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of operations (HttpApiOperation) that belong to an APIG HTTP API.
+     * 
+     * For information about APIG Operation and how to use it, see [What is Operation](https://next.api.aliyun.com/api/APIG/2024-03-27/ListHttpApiOperations).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.Operation;
+     * import com.pulumi.alicloud.apig.OperationArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetOperationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/example")
+     *             .build());
+     * 
+     *         var defaultOperation = new Operation("defaultOperation", OperationArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .operationName(name)
+     *             .method("GET")
+     *             .path("/example")
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getOperations(GetOperationsArgs.builder()
+     *             .httpApiId(defaultHttpApi.id())
+     *             .method("GET")
+     *             .nameLike(name)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOperationsResult> getOperationsPlain(GetOperationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:apig/getOperations:getOperations", TypeShape.of(GetOperationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the APIG Plugin Attachments available to the user.
+     * 
+     * For information about APIG Plugin Attachment and how to use it, see [What is PluginAttachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePluginAttachment).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
+     * import com.pulumi.alicloud.apig.Gateway;
+     * import com.pulumi.alicloud.apig.GatewayArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+     * import com.pulumi.alicloud.apig.Plugin;
+     * import com.pulumi.alicloud.apig.PluginArgs;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.PluginAttachment;
+     * import com.pulumi.alicloud.apig.PluginAttachmentArgs;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("10.0.0.0/8")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("10.0.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getPluginClasses(GetPluginClassesArgs.builder()
+     *             .nameRegex("DeGraphQL")
+     *             .build());
+     * 
+     *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
+     *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+     *                 .type("Internet")
+     *                 .build())
+     *             .vswitch(GatewayVswitchArgs.builder()
+     *                 .vswitchId(defaultSwitch.id())
+     *                 .build())
+     *             .zoneConfig(GatewayZoneConfigArgs.builder()
+     *                 .selectOption("Auto")
+     *                 .build())
+     *             .vpc(GatewayVpcArgs.builder()
+     *                 .vpcId(defaultNetwork.id())
+     *                 .build())
+     *             .gatewayType("API")
+     *             .paymentType("PayAsYouGo")
+     *             .gatewayName(name)
+     *             .spec("apigw.small.x1")
+     *             .logConfig(GatewayLogConfigArgs.builder()
+     *                 .sls(GatewayLogConfigSlsArgs.builder()
+     *                     .enable(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultPlugin = new Plugin("defaultPlugin", PluginArgs.builder()
+     *             .gatewayId(defaultGateway.id())
+     *             .pluginClassId(default_.classes()[0].id())
+     *             .build());
+     * 
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/v1")
+     *             .build());
+     * 
+     *         var defaultPluginAttachment = new PluginAttachment("defaultPluginAttachment", PluginAttachmentArgs.builder()
+     *             .pluginId(defaultPlugin.id())
+     *             .gatewayId(defaultGateway.id())
+     *             .attachResourceIds(defaultHttpApi.id())
+     *             .attachResourceType("HttpApi")
+     *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+     *             .enable(true)
+     *             .build());
+     * 
+     *         final var defaultGetPluginAttachments = ApigFunctions.getPluginAttachments(GetPluginAttachmentsArgs.builder()
+     *             .ids(defaultPluginAttachment.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPluginAttachmentsResult> getPluginAttachments() {
+        return getPluginAttachments(GetPluginAttachmentsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the APIG Plugin Attachments available to the user.
+     * 
+     * For information about APIG Plugin Attachment and how to use it, see [What is PluginAttachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePluginAttachment).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
+     * import com.pulumi.alicloud.apig.Gateway;
+     * import com.pulumi.alicloud.apig.GatewayArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+     * import com.pulumi.alicloud.apig.Plugin;
+     * import com.pulumi.alicloud.apig.PluginArgs;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.PluginAttachment;
+     * import com.pulumi.alicloud.apig.PluginAttachmentArgs;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("10.0.0.0/8")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("10.0.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getPluginClasses(GetPluginClassesArgs.builder()
+     *             .nameRegex("DeGraphQL")
+     *             .build());
+     * 
+     *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
+     *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+     *                 .type("Internet")
+     *                 .build())
+     *             .vswitch(GatewayVswitchArgs.builder()
+     *                 .vswitchId(defaultSwitch.id())
+     *                 .build())
+     *             .zoneConfig(GatewayZoneConfigArgs.builder()
+     *                 .selectOption("Auto")
+     *                 .build())
+     *             .vpc(GatewayVpcArgs.builder()
+     *                 .vpcId(defaultNetwork.id())
+     *                 .build())
+     *             .gatewayType("API")
+     *             .paymentType("PayAsYouGo")
+     *             .gatewayName(name)
+     *             .spec("apigw.small.x1")
+     *             .logConfig(GatewayLogConfigArgs.builder()
+     *                 .sls(GatewayLogConfigSlsArgs.builder()
+     *                     .enable(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultPlugin = new Plugin("defaultPlugin", PluginArgs.builder()
+     *             .gatewayId(defaultGateway.id())
+     *             .pluginClassId(default_.classes()[0].id())
+     *             .build());
+     * 
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/v1")
+     *             .build());
+     * 
+     *         var defaultPluginAttachment = new PluginAttachment("defaultPluginAttachment", PluginAttachmentArgs.builder()
+     *             .pluginId(defaultPlugin.id())
+     *             .gatewayId(defaultGateway.id())
+     *             .attachResourceIds(defaultHttpApi.id())
+     *             .attachResourceType("HttpApi")
+     *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+     *             .enable(true)
+     *             .build());
+     * 
+     *         final var defaultGetPluginAttachments = ApigFunctions.getPluginAttachments(GetPluginAttachmentsArgs.builder()
+     *             .ids(defaultPluginAttachment.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPluginAttachmentsResult> getPluginAttachmentsPlain() {
+        return getPluginAttachmentsPlain(GetPluginAttachmentsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the APIG Plugin Attachments available to the user.
+     * 
+     * For information about APIG Plugin Attachment and how to use it, see [What is PluginAttachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePluginAttachment).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
+     * import com.pulumi.alicloud.apig.Gateway;
+     * import com.pulumi.alicloud.apig.GatewayArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+     * import com.pulumi.alicloud.apig.Plugin;
+     * import com.pulumi.alicloud.apig.PluginArgs;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.PluginAttachment;
+     * import com.pulumi.alicloud.apig.PluginAttachmentArgs;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("10.0.0.0/8")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("10.0.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getPluginClasses(GetPluginClassesArgs.builder()
+     *             .nameRegex("DeGraphQL")
+     *             .build());
+     * 
+     *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
+     *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+     *                 .type("Internet")
+     *                 .build())
+     *             .vswitch(GatewayVswitchArgs.builder()
+     *                 .vswitchId(defaultSwitch.id())
+     *                 .build())
+     *             .zoneConfig(GatewayZoneConfigArgs.builder()
+     *                 .selectOption("Auto")
+     *                 .build())
+     *             .vpc(GatewayVpcArgs.builder()
+     *                 .vpcId(defaultNetwork.id())
+     *                 .build())
+     *             .gatewayType("API")
+     *             .paymentType("PayAsYouGo")
+     *             .gatewayName(name)
+     *             .spec("apigw.small.x1")
+     *             .logConfig(GatewayLogConfigArgs.builder()
+     *                 .sls(GatewayLogConfigSlsArgs.builder()
+     *                     .enable(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultPlugin = new Plugin("defaultPlugin", PluginArgs.builder()
+     *             .gatewayId(defaultGateway.id())
+     *             .pluginClassId(default_.classes()[0].id())
+     *             .build());
+     * 
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/v1")
+     *             .build());
+     * 
+     *         var defaultPluginAttachment = new PluginAttachment("defaultPluginAttachment", PluginAttachmentArgs.builder()
+     *             .pluginId(defaultPlugin.id())
+     *             .gatewayId(defaultGateway.id())
+     *             .attachResourceIds(defaultHttpApi.id())
+     *             .attachResourceType("HttpApi")
+     *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+     *             .enable(true)
+     *             .build());
+     * 
+     *         final var defaultGetPluginAttachments = ApigFunctions.getPluginAttachments(GetPluginAttachmentsArgs.builder()
+     *             .ids(defaultPluginAttachment.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPluginAttachmentsResult> getPluginAttachments(GetPluginAttachmentsArgs args) {
+        return getPluginAttachments(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the APIG Plugin Attachments available to the user.
+     * 
+     * For information about APIG Plugin Attachment and how to use it, see [What is PluginAttachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePluginAttachment).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
+     * import com.pulumi.alicloud.apig.Gateway;
+     * import com.pulumi.alicloud.apig.GatewayArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+     * import com.pulumi.alicloud.apig.Plugin;
+     * import com.pulumi.alicloud.apig.PluginArgs;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.PluginAttachment;
+     * import com.pulumi.alicloud.apig.PluginAttachmentArgs;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("10.0.0.0/8")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("10.0.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getPluginClasses(GetPluginClassesArgs.builder()
+     *             .nameRegex("DeGraphQL")
+     *             .build());
+     * 
+     *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
+     *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+     *                 .type("Internet")
+     *                 .build())
+     *             .vswitch(GatewayVswitchArgs.builder()
+     *                 .vswitchId(defaultSwitch.id())
+     *                 .build())
+     *             .zoneConfig(GatewayZoneConfigArgs.builder()
+     *                 .selectOption("Auto")
+     *                 .build())
+     *             .vpc(GatewayVpcArgs.builder()
+     *                 .vpcId(defaultNetwork.id())
+     *                 .build())
+     *             .gatewayType("API")
+     *             .paymentType("PayAsYouGo")
+     *             .gatewayName(name)
+     *             .spec("apigw.small.x1")
+     *             .logConfig(GatewayLogConfigArgs.builder()
+     *                 .sls(GatewayLogConfigSlsArgs.builder()
+     *                     .enable(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultPlugin = new Plugin("defaultPlugin", PluginArgs.builder()
+     *             .gatewayId(defaultGateway.id())
+     *             .pluginClassId(default_.classes()[0].id())
+     *             .build());
+     * 
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/v1")
+     *             .build());
+     * 
+     *         var defaultPluginAttachment = new PluginAttachment("defaultPluginAttachment", PluginAttachmentArgs.builder()
+     *             .pluginId(defaultPlugin.id())
+     *             .gatewayId(defaultGateway.id())
+     *             .attachResourceIds(defaultHttpApi.id())
+     *             .attachResourceType("HttpApi")
+     *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+     *             .enable(true)
+     *             .build());
+     * 
+     *         final var defaultGetPluginAttachments = ApigFunctions.getPluginAttachments(GetPluginAttachmentsArgs.builder()
+     *             .ids(defaultPluginAttachment.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPluginAttachmentsResult> getPluginAttachmentsPlain(GetPluginAttachmentsPlainArgs args) {
+        return getPluginAttachmentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the APIG Plugin Attachments available to the user.
+     * 
+     * For information about APIG Plugin Attachment and how to use it, see [What is PluginAttachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePluginAttachment).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
+     * import com.pulumi.alicloud.apig.Gateway;
+     * import com.pulumi.alicloud.apig.GatewayArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+     * import com.pulumi.alicloud.apig.Plugin;
+     * import com.pulumi.alicloud.apig.PluginArgs;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.PluginAttachment;
+     * import com.pulumi.alicloud.apig.PluginAttachmentArgs;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("10.0.0.0/8")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("10.0.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getPluginClasses(GetPluginClassesArgs.builder()
+     *             .nameRegex("DeGraphQL")
+     *             .build());
+     * 
+     *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
+     *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+     *                 .type("Internet")
+     *                 .build())
+     *             .vswitch(GatewayVswitchArgs.builder()
+     *                 .vswitchId(defaultSwitch.id())
+     *                 .build())
+     *             .zoneConfig(GatewayZoneConfigArgs.builder()
+     *                 .selectOption("Auto")
+     *                 .build())
+     *             .vpc(GatewayVpcArgs.builder()
+     *                 .vpcId(defaultNetwork.id())
+     *                 .build())
+     *             .gatewayType("API")
+     *             .paymentType("PayAsYouGo")
+     *             .gatewayName(name)
+     *             .spec("apigw.small.x1")
+     *             .logConfig(GatewayLogConfigArgs.builder()
+     *                 .sls(GatewayLogConfigSlsArgs.builder()
+     *                     .enable(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultPlugin = new Plugin("defaultPlugin", PluginArgs.builder()
+     *             .gatewayId(defaultGateway.id())
+     *             .pluginClassId(default_.classes()[0].id())
+     *             .build());
+     * 
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/v1")
+     *             .build());
+     * 
+     *         var defaultPluginAttachment = new PluginAttachment("defaultPluginAttachment", PluginAttachmentArgs.builder()
+     *             .pluginId(defaultPlugin.id())
+     *             .gatewayId(defaultGateway.id())
+     *             .attachResourceIds(defaultHttpApi.id())
+     *             .attachResourceType("HttpApi")
+     *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+     *             .enable(true)
+     *             .build());
+     * 
+     *         final var defaultGetPluginAttachments = ApigFunctions.getPluginAttachments(GetPluginAttachmentsArgs.builder()
+     *             .ids(defaultPluginAttachment.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPluginAttachmentsResult> getPluginAttachments(GetPluginAttachmentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getPluginAttachments:getPluginAttachments", TypeShape.of(GetPluginAttachmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the APIG Plugin Attachments available to the user.
+     * 
+     * For information about APIG Plugin Attachment and how to use it, see [What is PluginAttachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePluginAttachment).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
+     * import com.pulumi.alicloud.apig.Gateway;
+     * import com.pulumi.alicloud.apig.GatewayArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+     * import com.pulumi.alicloud.apig.Plugin;
+     * import com.pulumi.alicloud.apig.PluginArgs;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.PluginAttachment;
+     * import com.pulumi.alicloud.apig.PluginAttachmentArgs;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("10.0.0.0/8")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("10.0.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getPluginClasses(GetPluginClassesArgs.builder()
+     *             .nameRegex("DeGraphQL")
+     *             .build());
+     * 
+     *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
+     *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+     *                 .type("Internet")
+     *                 .build())
+     *             .vswitch(GatewayVswitchArgs.builder()
+     *                 .vswitchId(defaultSwitch.id())
+     *                 .build())
+     *             .zoneConfig(GatewayZoneConfigArgs.builder()
+     *                 .selectOption("Auto")
+     *                 .build())
+     *             .vpc(GatewayVpcArgs.builder()
+     *                 .vpcId(defaultNetwork.id())
+     *                 .build())
+     *             .gatewayType("API")
+     *             .paymentType("PayAsYouGo")
+     *             .gatewayName(name)
+     *             .spec("apigw.small.x1")
+     *             .logConfig(GatewayLogConfigArgs.builder()
+     *                 .sls(GatewayLogConfigSlsArgs.builder()
+     *                     .enable(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultPlugin = new Plugin("defaultPlugin", PluginArgs.builder()
+     *             .gatewayId(defaultGateway.id())
+     *             .pluginClassId(default_.classes()[0].id())
+     *             .build());
+     * 
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/v1")
+     *             .build());
+     * 
+     *         var defaultPluginAttachment = new PluginAttachment("defaultPluginAttachment", PluginAttachmentArgs.builder()
+     *             .pluginId(defaultPlugin.id())
+     *             .gatewayId(defaultGateway.id())
+     *             .attachResourceIds(defaultHttpApi.id())
+     *             .attachResourceType("HttpApi")
+     *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+     *             .enable(true)
+     *             .build());
+     * 
+     *         final var defaultGetPluginAttachments = ApigFunctions.getPluginAttachments(GetPluginAttachmentsArgs.builder()
+     *             .ids(defaultPluginAttachment.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPluginAttachmentsResult> getPluginAttachments(GetPluginAttachmentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getPluginAttachments:getPluginAttachments", TypeShape.of(GetPluginAttachmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the APIG Plugin Attachments available to the user.
+     * 
+     * For information about APIG Plugin Attachment and how to use it, see [What is PluginAttachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreatePluginAttachment).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.vpc.Network;
+     * import com.pulumi.alicloud.vpc.NetworkArgs;
+     * import com.pulumi.alicloud.vpc.Switch;
+     * import com.pulumi.alicloud.vpc.SwitchArgs;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginClassesArgs;
+     * import com.pulumi.alicloud.apig.Gateway;
+     * import com.pulumi.alicloud.apig.GatewayArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+     * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+     * import com.pulumi.alicloud.apig.Plugin;
+     * import com.pulumi.alicloud.apig.PluginArgs;
+     * import com.pulumi.alicloud.apig.HttpApi;
+     * import com.pulumi.alicloud.apig.HttpApiArgs;
+     * import com.pulumi.alicloud.apig.PluginAttachment;
+     * import com.pulumi.alicloud.apig.PluginAttachmentArgs;
+     * import com.pulumi.alicloud.apig.inputs.GetPluginAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+     *             .isDefault(false)
+     *             .cidrBlock("10.0.0.0/8")
+     *             .vpcName(name)
+     *             .build());
+     * 
+     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+     *             .isDefault(false)
+     *             .vpcId(defaultNetwork.id())
+     *             .zoneId("cn-hangzhou-i")
+     *             .cidrBlock("10.0.0.0/24")
+     *             .vswitchName(name)
+     *             .build());
+     * 
+     *         final var default = ApigFunctions.getPluginClasses(GetPluginClassesArgs.builder()
+     *             .nameRegex("DeGraphQL")
+     *             .build());
+     * 
+     *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
+     *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+     *                 .type("Internet")
+     *                 .build())
+     *             .vswitch(GatewayVswitchArgs.builder()
+     *                 .vswitchId(defaultSwitch.id())
+     *                 .build())
+     *             .zoneConfig(GatewayZoneConfigArgs.builder()
+     *                 .selectOption("Auto")
+     *                 .build())
+     *             .vpc(GatewayVpcArgs.builder()
+     *                 .vpcId(defaultNetwork.id())
+     *                 .build())
+     *             .gatewayType("API")
+     *             .paymentType("PayAsYouGo")
+     *             .gatewayName(name)
+     *             .spec("apigw.small.x1")
+     *             .logConfig(GatewayLogConfigArgs.builder()
+     *                 .sls(GatewayLogConfigSlsArgs.builder()
+     *                     .enable(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         var defaultPlugin = new Plugin("defaultPlugin", PluginArgs.builder()
+     *             .gatewayId(defaultGateway.id())
+     *             .pluginClassId(default_.classes()[0].id())
+     *             .build());
+     * 
+     *         var defaultHttpApi = new HttpApi("defaultHttpApi", HttpApiArgs.builder()
+     *             .httpApiName(name)
+     *             .protocols("HTTP")
+     *             .type("Rest")
+     *             .basePath("/v1")
+     *             .build());
+     * 
+     *         var defaultPluginAttachment = new PluginAttachment("defaultPluginAttachment", PluginAttachmentArgs.builder()
+     *             .pluginId(defaultPlugin.id())
+     *             .gatewayId(defaultGateway.id())
+     *             .attachResourceIds(defaultHttpApi.id())
+     *             .attachResourceType("HttpApi")
+     *             .environmentId(defaultGateway.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+     *             .enable(true)
+     *             .build());
+     * 
+     *         final var defaultGetPluginAttachments = ApigFunctions.getPluginAttachments(GetPluginAttachmentsArgs.builder()
+     *             .ids(defaultPluginAttachment.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPluginAttachmentsResult> getPluginAttachmentsPlain(GetPluginAttachmentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:apig/getPluginAttachments:getPluginAttachments", TypeShape.of(GetPluginAttachmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the APIG Plugin Class of the current Alibaba Cloud user.
@@ -2753,6 +4271,307 @@ public final class ApigFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:apig/getPolicies:getPolicies", TypeShape.of(GetPoliciesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides Apig Policy Attachment available to the user.[What is Policy Attachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListPolicies)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ApigFunctions.getPolicyAttachments(GetPolicyAttachmentsArgs.builder()
+     *             .attachResourceType("HttpApi")
+     *             .build());
+     * 
+     *         ctx.export("policyAttachmentIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolicyAttachmentsResult> getPolicyAttachments() {
+        return getPolicyAttachments(GetPolicyAttachmentsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Apig Policy Attachment available to the user.[What is Policy Attachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListPolicies)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ApigFunctions.getPolicyAttachments(GetPolicyAttachmentsArgs.builder()
+     *             .attachResourceType("HttpApi")
+     *             .build());
+     * 
+     *         ctx.export("policyAttachmentIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPolicyAttachmentsResult> getPolicyAttachmentsPlain() {
+        return getPolicyAttachmentsPlain(GetPolicyAttachmentsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Apig Policy Attachment available to the user.[What is Policy Attachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListPolicies)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ApigFunctions.getPolicyAttachments(GetPolicyAttachmentsArgs.builder()
+     *             .attachResourceType("HttpApi")
+     *             .build());
+     * 
+     *         ctx.export("policyAttachmentIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolicyAttachmentsResult> getPolicyAttachments(GetPolicyAttachmentsArgs args) {
+        return getPolicyAttachments(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Apig Policy Attachment available to the user.[What is Policy Attachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListPolicies)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ApigFunctions.getPolicyAttachments(GetPolicyAttachmentsArgs.builder()
+     *             .attachResourceType("HttpApi")
+     *             .build());
+     * 
+     *         ctx.export("policyAttachmentIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPolicyAttachmentsResult> getPolicyAttachmentsPlain(GetPolicyAttachmentsPlainArgs args) {
+        return getPolicyAttachmentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides Apig Policy Attachment available to the user.[What is Policy Attachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListPolicies)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ApigFunctions.getPolicyAttachments(GetPolicyAttachmentsArgs.builder()
+     *             .attachResourceType("HttpApi")
+     *             .build());
+     * 
+     *         ctx.export("policyAttachmentIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolicyAttachmentsResult> getPolicyAttachments(GetPolicyAttachmentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getPolicyAttachments:getPolicyAttachments", TypeShape.of(GetPolicyAttachmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Apig Policy Attachment available to the user.[What is Policy Attachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListPolicies)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ApigFunctions.getPolicyAttachments(GetPolicyAttachmentsArgs.builder()
+     *             .attachResourceType("HttpApi")
+     *             .build());
+     * 
+     *         ctx.export("policyAttachmentIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolicyAttachmentsResult> getPolicyAttachments(GetPolicyAttachmentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:apig/getPolicyAttachments:getPolicyAttachments", TypeShape.of(GetPolicyAttachmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Apig Policy Attachment available to the user.[What is Policy Attachment](https://next.api.alibabacloud.com/document/APIG/2024-03-27/ListPolicies)
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.apig.ApigFunctions;
+     * import com.pulumi.alicloud.apig.inputs.GetPolicyAttachmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = ApigFunctions.getPolicyAttachments(GetPolicyAttachmentsArgs.builder()
+     *             .attachResourceType("HttpApi")
+     *             .build());
+     * 
+     *         ctx.export("policyAttachmentIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPolicyAttachmentsResult> getPolicyAttachmentsPlain(GetPolicyAttachmentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:apig/getPolicyAttachments:getPolicyAttachments", TypeShape.of(GetPolicyAttachmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides Apig Route available to the user.[What is Route](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateHttpApiRoute)
      * 
      * &gt; **NOTE:** Available since v1.287.0.
@@ -4179,7 +5998,6 @@ public final class ApigFunctions {
      *                 .build())
      *             .vswitch(GatewayVswitchArgs.builder()
      *                 .vswitchId(defaultvswitch.id())
-     *                 .name(defaultvswitch.vswitchName())
      *                 .build())
      *             .zoneConfig(GatewayZoneConfigArgs.builder()
      *                 .selectOption("Auto")
@@ -4288,7 +6106,6 @@ public final class ApigFunctions {
      *                 .build())
      *             .vswitch(GatewayVswitchArgs.builder()
      *                 .vswitchId(defaultvswitch.id())
-     *                 .name(defaultvswitch.vswitchName())
      *                 .build())
      *             .zoneConfig(GatewayZoneConfigArgs.builder()
      *                 .selectOption("Auto")
@@ -4397,7 +6214,6 @@ public final class ApigFunctions {
      *                 .build())
      *             .vswitch(GatewayVswitchArgs.builder()
      *                 .vswitchId(defaultvswitch.id())
-     *                 .name(defaultvswitch.vswitchName())
      *                 .build())
      *             .zoneConfig(GatewayZoneConfigArgs.builder()
      *                 .selectOption("Auto")
@@ -4506,7 +6322,6 @@ public final class ApigFunctions {
      *                 .build())
      *             .vswitch(GatewayVswitchArgs.builder()
      *                 .vswitchId(defaultvswitch.id())
-     *                 .name(defaultvswitch.vswitchName())
      *                 .build())
      *             .zoneConfig(GatewayZoneConfigArgs.builder()
      *                 .selectOption("Auto")
@@ -4615,7 +6430,6 @@ public final class ApigFunctions {
      *                 .build())
      *             .vswitch(GatewayVswitchArgs.builder()
      *                 .vswitchId(defaultvswitch.id())
-     *                 .name(defaultvswitch.vswitchName())
      *                 .build())
      *             .zoneConfig(GatewayZoneConfigArgs.builder()
      *                 .selectOption("Auto")
@@ -4724,7 +6538,6 @@ public final class ApigFunctions {
      *                 .build())
      *             .vswitch(GatewayVswitchArgs.builder()
      *                 .vswitchId(defaultvswitch.id())
-     *                 .name(defaultvswitch.vswitchName())
      *                 .build())
      *             .zoneConfig(GatewayZoneConfigArgs.builder()
      *                 .selectOption("Auto")
@@ -4833,7 +6646,6 @@ public final class ApigFunctions {
      *                 .build())
      *             .vswitch(GatewayVswitchArgs.builder()
      *                 .vswitchId(defaultvswitch.id())
-     *                 .name(defaultvswitch.vswitchName())
      *                 .build())
      *             .zoneConfig(GatewayZoneConfigArgs.builder()
      *                 .selectOption("Auto")

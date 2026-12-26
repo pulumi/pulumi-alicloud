@@ -22,6 +22,23 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.195.0.
  * 
+ * ## Prerequisites and Creation Order
+ * 
+ * A transit router multicast domain member adds an ENI to a multicast group in a multicast domain. Create the prerequisites in the following order so that they already exist and are ready when the member is created:
+ * 
+ * 1. `alicloud.cen.TransitRouterMulticastDomain` and `alicloud.cen.TransitRouterVpcAttachment` — create the multicast domain on the transit router, and connect the VPC that hosts the ENI to the transit router. The vSwitch that hosts the ENI must be in this VPC.
+ * 2. `alicloud.cen.TransitRouterMulticastDomainAssociation` — associate the vSwitch with the multicast domain. Set `transitRouterAttachmentId` to the VPC connection&#39;s `transitRouterAttachmentId` and `vswitchId` to the vSwitch that hosts the ENI. The association is asynchronous (`Associating` to `Associated`).
+ * 3. `alicloud.cen.TransitRouterMulticastDomainMember` — create the member only after the multicast domain association exists. The `networkInterfaceId` is the ENI in the associated vSwitch.
+ * 
+ * The example below creates these resources in this order and links them through attribute references such as `alicloud_cen_transit_router_vpc_attachment.example.transit_router_attachment_id` and `alicloud_cen_transit_router_multicast_domain_association.example.transit_router_multicast_domain_id`, so Terraform infers the dependencies automatically. If the association is declared in the same Terraform module (the same state) as the member and you reference an existing multicast domain ID directly, you can set `dependsOn = [alicloud_cen_transit_router_multicast_domain_association.example]` on the member resource; that address must exist as a resource declared in that module. If the multicast domain or the association already exists outside this module or state, `dependsOn` cannot reference it: create or provision them first and pass their IDs in from the module that manages them (for example through module outputs), so the association is complete before this member is created.
+ * 
+ * ## Supported Modes and Billing
+ * 
+ * - Only Enterprise Edition transit routers support multicast, and multicast must be enabled when the transit router is created (`supportMulticast = true`); it cannot be disabled afterwards. Confirm that the selected region supports multicast.
+ * - Both `static mode` and `IGMP mode` are supported: multicast members are joined either statically by this resource or dynamically through IGMP. `IGMP mode` is a public preview feature that requires account access approval; without it, creating an IGMP-mode multicast domain is rejected (for example with `OperationUnsupported.Igmpv2Support`). Enable it with `options.igmpv2_support = &#34;enable&#34;` on `alicloud.cen.TransitRouterMulticastDomain`; once enabled it cannot be disabled. This resource manages static members; IGMP members are learned dynamically and are not added or removed by it.
+ * - Multicast traffic incurs connection fees, data processing fees and, for cross-region members, inter-region connection fees. The inter-region connection can take bandwidth from a bandwidth plan or be billed by data transfer; a bandwidth plan is not the only option.
+ * - Error codes such as `InvalidOperation.BandwidthLimitNotExist` or `InvalidVpcId.NotFound` each describe one specific failure. Check the prerequisites above and the resource states instead of assuming that the only cause is a missing dependency or that a bandwidth plan must be purchased.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -204,14 +221,14 @@ public class TransitRouterMulticastDomainMember extends com.pulumi.resources.Cus
         return this.networkInterfaceId;
     }
     /**
-     * The status of the Transit Router Multicast Domain Member.
+     * (String) The status of the Transit Router Multicast Domain Member.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Transit Router Multicast Domain Member.
+     * @return (String) The status of the Transit Router Multicast Domain Member.
      * 
      */
     public Output<String> status() {

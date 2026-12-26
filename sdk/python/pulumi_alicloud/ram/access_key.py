@@ -29,8 +29,8 @@ class AccessKeyArgs:
         :param pulumi.Input[_builtins.str] pgp_key: Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`
         :param pulumi.Input[_builtins.str] secret_file: The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
         :param pulumi.Input[_builtins.str] status: The status of the AccessKey. Value:
-               - Active: Activated.
-               - Inactive: Disabled.
+               - `Active`: Activated.
+               - `Inactive`: Disabled.
         :param pulumi.Input[_builtins.str] user_name: The RAM user name.
         """
         if pgp_key is not None:
@@ -71,8 +71,8 @@ class AccessKeyArgs:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the AccessKey. Value:
-        - Active: Activated.
-        - Inactive: Disabled.
+        - `Active`: Activated.
+        - `Inactive`: Disabled.
         """
         return pulumi.get(self, "status")
 
@@ -107,18 +107,18 @@ class _AccessKeyState:
         """
         Input properties used for looking up and filtering AccessKey resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.246.0) The create time of the AccessKey.
-        :param pulumi.Input[_builtins.str] encrypted_secret: (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
-        :param pulumi.Input[_builtins.str] key_fingerprint: (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.246.0) The create time of the AccessKey.
+        :param pulumi.Input[_builtins.str] encrypted_secret: (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
+        :param pulumi.Input[_builtins.str] key_fingerprint: (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
         :param pulumi.Input[_builtins.str] pgp_key: Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`
-        :param pulumi.Input[_builtins.str] secret: (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+        :param pulumi.Input[_builtins.str] secret: (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
                If you use this, please protect your backend state file judiciously.
                Alternatively, you may supply a `pgp_key` instead, which will prevent the secret from being stored in plaintext,
                at the cost of preventing the use of the secret key in automation.
         :param pulumi.Input[_builtins.str] secret_file: The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
         :param pulumi.Input[_builtins.str] status: The status of the AccessKey. Value:
-               - Active: Activated.
-               - Inactive: Disabled.
+               - `Active`: Activated.
+               - `Inactive`: Disabled.
         :param pulumi.Input[_builtins.str] user_name: The RAM user name.
         """
         if create_time is not None:
@@ -142,7 +142,7 @@ class _AccessKeyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.246.0) The create time of the AccessKey.
+        (String, Available since v1.246.0) The create time of the AccessKey.
         """
         return pulumi.get(self, "create_time")
 
@@ -154,7 +154,7 @@ class _AccessKeyState:
     @pulumi.getter(name="encryptedSecret")
     def encrypted_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
+        (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
         """
         return pulumi.get(self, "encrypted_secret")
 
@@ -166,7 +166,7 @@ class _AccessKeyState:
     @pulumi.getter(name="keyFingerprint")
     def key_fingerprint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+        (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
         """
         return pulumi.get(self, "key_fingerprint")
 
@@ -190,7 +190,7 @@ class _AccessKeyState:
     @pulumi.getter
     def secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+        (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
         If you use this, please protect your backend state file judiciously.
         Alternatively, you may supply a `pgp_key` instead, which will prevent the secret from being stored in plaintext,
         at the cost of preventing the use of the secret key in automation.
@@ -218,8 +218,8 @@ class _AccessKeyState:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the AccessKey. Value:
-        - Active: Activated.
-        - Inactive: Disabled.
+        - `Active`: Activated.
+        - `Inactive`: Disabled.
         """
         return pulumi.get(self, "status")
 
@@ -345,8 +345,8 @@ class AccessKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] pgp_key: Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`
         :param pulumi.Input[_builtins.str] secret_file: The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
         :param pulumi.Input[_builtins.str] status: The status of the AccessKey. Value:
-               - Active: Activated.
-               - Inactive: Disabled.
+               - `Active`: Activated.
+               - `Inactive`: Disabled.
         :param pulumi.Input[_builtins.str] user_name: The RAM user name.
         """
         ...
@@ -507,18 +507,18 @@ class AccessKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.246.0) The create time of the AccessKey.
-        :param pulumi.Input[_builtins.str] encrypted_secret: (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
-        :param pulumi.Input[_builtins.str] key_fingerprint: (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.246.0) The create time of the AccessKey.
+        :param pulumi.Input[_builtins.str] encrypted_secret: (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
+        :param pulumi.Input[_builtins.str] key_fingerprint: (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
         :param pulumi.Input[_builtins.str] pgp_key: Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`
-        :param pulumi.Input[_builtins.str] secret: (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+        :param pulumi.Input[_builtins.str] secret: (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
                If you use this, please protect your backend state file judiciously.
                Alternatively, you may supply a `pgp_key` instead, which will prevent the secret from being stored in plaintext,
                at the cost of preventing the use of the secret key in automation.
         :param pulumi.Input[_builtins.str] secret_file: The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
         :param pulumi.Input[_builtins.str] status: The status of the AccessKey. Value:
-               - Active: Activated.
-               - Inactive: Disabled.
+               - `Active`: Activated.
+               - `Inactive`: Disabled.
         :param pulumi.Input[_builtins.str] user_name: The RAM user name.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -561,7 +561,7 @@ class AccessKey(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.246.0) The create time of the AccessKey.
+        (String, Available since v1.246.0) The create time of the AccessKey.
         """
         return pulumi.get(self, "create_time")
 
@@ -569,7 +569,7 @@ class AccessKey(pulumi.CustomResource):
     @pulumi.getter(name="encryptedSecret")
     def encrypted_secret(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
+        (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encrypted_secret | base64 --decode | keybase pgp decrypt`.
         """
         return pulumi.get(self, "encrypted_secret")
 
@@ -577,7 +577,7 @@ class AccessKey(pulumi.CustomResource):
     @pulumi.getter(name="keyFingerprint")
     def key_fingerprint(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+        (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
         """
         return pulumi.get(self, "key_fingerprint")
 
@@ -593,7 +593,7 @@ class AccessKey(pulumi.CustomResource):
     @pulumi.getter
     def secret(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+        (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
         If you use this, please protect your backend state file judiciously.
         Alternatively, you may supply a `pgp_key` instead, which will prevent the secret from being stored in plaintext,
         at the cost of preventing the use of the secret key in automation.
@@ -613,8 +613,8 @@ class AccessKey(pulumi.CustomResource):
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the AccessKey. Value:
-        - Active: Activated.
-        - Inactive: Disabled.
+        - `Active`: Activated.
+        - `Inactive`: Disabled.
         """
         return pulumi.get(self, "status")
 

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Bp.Outputs
     public sealed class GetStudioApplicationsApplicationResult
     {
         /// <summary>
-        /// The ID of the Application.
+        /// (String) The ID of the Application.
         /// </summary>
         public readonly string ApplicationId;
         /// <summary>
-        /// The name of the Application.
+        /// (String) The name of the Application.
         /// </summary>
         public readonly string ApplicationName;
         /// <summary>
-        /// The creation time of the Application.
+        /// (String) The creation time of the Application.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Application.
+        /// (String) The ID of the Application.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The image url of the Application.
+        /// (String) The image url of the Application.
         /// </summary>
         public readonly string ImageUrl;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Bp.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// (Deprecated) The topo url of the Application.
+        /// (Deprecated, String) The topo url of the Application.
         /// </summary>
         [Obsolete(@"Field 'topo_url' has been deprecated and it is no longer returned by the server.")]
         public readonly string TopoUrl;

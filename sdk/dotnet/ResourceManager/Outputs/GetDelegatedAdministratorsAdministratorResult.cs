@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetDelegatedAdministratorsAdministratorResult
     {
         /// <summary>
-        /// The ID of the member account.
+        /// (String) The ID of the member account.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The time when the member was specified as a delegated administrator account.
+        /// (String) The time when the member was specified as a delegated administrator account.
         /// </summary>
         public readonly string DelegationEnabledTime;
         /// <summary>
-        /// The ID of the Delegated Administrator.
+        /// (String) The ID of the Delegated Administrator.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The identity of the trusted service.
+        /// The identification of the trusted service.
         /// </summary>
         public readonly string ServicePrincipal;
 

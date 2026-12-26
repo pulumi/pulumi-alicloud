@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string> AliasName { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string> FunctionName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Last modification time
+        /// (String, Available since v1.234.0) Last modification time
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? AliasName { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? FunctionName { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Last modification time
+        /// (String, Available since v1.234.0) Last modification time
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }

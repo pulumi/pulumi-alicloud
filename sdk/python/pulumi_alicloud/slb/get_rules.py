@@ -27,7 +27,7 @@ class GetRulesResult:
     """
     A collection of values returned by getRules.
     """
-    def __init__(__self__, frontend_port=None, id=None, ids=None, load_balancer_id=None, name_regex=None, names=None, output_file=None, slb_rules=None):
+    def __init__(__self__, frontend_port=None, id=None, ids=None, listener_protocol=None, load_balancer_id=None, name_regex=None, names=None, output_file=None, slb_rules=None):
         if frontend_port and not isinstance(frontend_port, int):
             raise TypeError("Expected argument 'frontend_port' to be a int")
         pulumi.set(__self__, "frontend_port", frontend_port)
@@ -37,6 +37,9 @@ class GetRulesResult:
         if ids and not isinstance(ids, list):
             raise TypeError("Expected argument 'ids' to be a list")
         pulumi.set(__self__, "ids", ids)
+        if listener_protocol and not isinstance(listener_protocol, str):
+            raise TypeError("Expected argument 'listener_protocol' to be a str")
+        pulumi.set(__self__, "listener_protocol", listener_protocol)
         if load_balancer_id and not isinstance(load_balancer_id, str):
             raise TypeError("Expected argument 'load_balancer_id' to be a str")
         pulumi.set(__self__, "load_balancer_id", load_balancer_id)
@@ -70,9 +73,14 @@ class GetRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB listener rules IDs.
+        (List) A list of SLB listener rules IDs.
         """
         return pulumi.get(self, "ids")
+
+    @_builtins.property
+    @pulumi.getter(name="listenerProtocol")
+    def listener_protocol(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "listener_protocol")
 
     @_builtins.property
     @pulumi.getter(name="loadBalancerId")
@@ -88,7 +96,7 @@ class GetRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of SLB listener rules names.
+        (List) A list of SLB listener rules names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +109,7 @@ class GetRulesResult:
     @pulumi.getter(name="slbRules")
     def slb_rules(self) -> Sequence['outputs.GetRulesSlbRuleResult']:
         """
-        A list of SLB listener rules. Each element contains the following attributes:
+        A list of SLB listener rules.
         """
         return pulumi.get(self, "slb_rules")
 
@@ -115,6 +123,7 @@ class AwaitableGetRulesResult(GetRulesResult):
             frontend_port=self.frontend_port,
             id=self.id,
             ids=self.ids,
+            listener_protocol=self.listener_protocol,
             load_balancer_id=self.load_balancer_id,
             name_regex=self.name_regex,
             names=self.names,
@@ -124,12 +133,17 @@ class AwaitableGetRulesResult(GetRulesResult):
 
 def get_rules(frontend_port: Optional[_builtins.int] = None,
               ids: Optional[Sequence[_builtins.str]] = None,
+              listener_protocol: Optional[_builtins.str] = None,
               load_balancer_id: Optional[_builtins.str] = None,
               name_regex: Optional[_builtins.str] = None,
               output_file: Optional[_builtins.str] = None,
               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRulesResult:
     """
     This data source provides the rules associated with a server load balancer listener.
+
+    > **NOTE:** Available since v1.15.0.
+
+    > **NOTE:** The `listener_protocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
 
     ## Example Usage
 
@@ -144,7 +158,7 @@ def get_rules(frontend_port: Optional[_builtins.int] = None,
     default = alicloud.get_zones(available_disk_category="cloud_efficiency",
         available_resource_creation="VSwitch")
     default_network = alicloud.vpc.Network("default",
-        name=name,
+        vpc_name=name,
         cidr_block="172.16.0.0/16")
     default_switch = alicloud.vpc.Switch("default",
         vpc_id=default_network.id,
@@ -153,7 +167,8 @@ def get_rules(frontend_port: Optional[_builtins.int] = None,
         vswitch_name=name)
     default_application_load_balancer = alicloud.slb.ApplicationLoadBalancer("default",
         load_balancer_name=name,
-        vswitch_id=default_switch.id)
+        vswitch_id=default_switch.id,
+        instance_charge_type="PayByCLCU")
     default_listener = alicloud.slb.Listener("default",
         load_balancer_id=default_application_load_balancer.id,
         backend_port=22,
@@ -169,14 +184,15 @@ def get_rules(frontend_port: Optional[_builtins.int] = None,
         domain="*.aliyun.com",
         url="/image",
         server_group_id=default_server_group.id)
-    sample_ds = alicloud.slb.get_rules_output(load_balancer_id=default_application_load_balancer.id,
-        frontend_port=22)
+    sample_ds = alicloud.slb.get_rules_output(load_balancer_id=default_rule.load_balancer_id,
+        frontend_port=default_rule.frontend_port)
     pulumi.export("firstSlbRuleId", sample_ds.slb_rules[0].id)
     ```
 
 
     :param _builtins.int frontend_port: SLB listener port.
     :param Sequence[_builtins.str] ids: A list of rules IDs to filter results.
+    :param _builtins.str listener_protocol: The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `load_balancer_id` and `frontend_port`, which can happen when listeners with different protocols use the same `frontend_port`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
     :param _builtins.str load_balancer_id: ID of the SLB with listener rules.
     :param _builtins.str name_regex: A regex string to filter results by rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -184,6 +200,7 @@ def get_rules(frontend_port: Optional[_builtins.int] = None,
     __args__ = dict()
     __args__['frontendPort'] = frontend_port
     __args__['ids'] = ids
+    __args__['listenerProtocol'] = listener_protocol
     __args__['loadBalancerId'] = load_balancer_id
     __args__['nameRegex'] = name_regex
     __args__['outputFile'] = output_file
@@ -194,6 +211,7 @@ def get_rules(frontend_port: Optional[_builtins.int] = None,
         frontend_port=pulumi.get(__ret__, 'frontend_port'),
         id=pulumi.get(__ret__, 'id'),
         ids=pulumi.get(__ret__, 'ids'),
+        listener_protocol=pulumi.get(__ret__, 'listener_protocol'),
         load_balancer_id=pulumi.get(__ret__, 'load_balancer_id'),
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
@@ -201,12 +219,17 @@ def get_rules(frontend_port: Optional[_builtins.int] = None,
         slb_rules=pulumi.get(__ret__, 'slb_rules'))
 def get_rules_output(frontend_port: pulumi.Input[Optional[_builtins.int]] = None,
                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     listener_protocol: pulumi.Input[Optional[_builtins.str]] = None,
                      load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulesResult]:
     """
     This data source provides the rules associated with a server load balancer listener.
+
+    > **NOTE:** Available since v1.15.0.
+
+    > **NOTE:** The `listener_protocol` argument is only a query filter. The API does not return the listener protocol in rule results, so this data source does not export it.
 
     ## Example Usage
 
@@ -221,7 +244,7 @@ def get_rules_output(frontend_port: pulumi.Input[Optional[_builtins.int]] = None
     default = alicloud.get_zones(available_disk_category="cloud_efficiency",
         available_resource_creation="VSwitch")
     default_network = alicloud.vpc.Network("default",
-        name=name,
+        vpc_name=name,
         cidr_block="172.16.0.0/16")
     default_switch = alicloud.vpc.Switch("default",
         vpc_id=default_network.id,
@@ -230,7 +253,8 @@ def get_rules_output(frontend_port: pulumi.Input[Optional[_builtins.int]] = None
         vswitch_name=name)
     default_application_load_balancer = alicloud.slb.ApplicationLoadBalancer("default",
         load_balancer_name=name,
-        vswitch_id=default_switch.id)
+        vswitch_id=default_switch.id,
+        instance_charge_type="PayByCLCU")
     default_listener = alicloud.slb.Listener("default",
         load_balancer_id=default_application_load_balancer.id,
         backend_port=22,
@@ -246,14 +270,15 @@ def get_rules_output(frontend_port: pulumi.Input[Optional[_builtins.int]] = None
         domain="*.aliyun.com",
         url="/image",
         server_group_id=default_server_group.id)
-    sample_ds = alicloud.slb.get_rules_output(load_balancer_id=default_application_load_balancer.id,
-        frontend_port=22)
+    sample_ds = alicloud.slb.get_rules_output(load_balancer_id=default_rule.load_balancer_id,
+        frontend_port=default_rule.frontend_port)
     pulumi.export("firstSlbRuleId", sample_ds.slb_rules[0].id)
     ```
 
 
     :param _builtins.int frontend_port: SLB listener port.
     :param Sequence[_builtins.str] ids: A list of rules IDs to filter results.
+    :param _builtins.str listener_protocol: The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `load_balancer_id` and `frontend_port`, which can happen when listeners with different protocols use the same `frontend_port`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
     :param _builtins.str load_balancer_id: ID of the SLB with listener rules.
     :param _builtins.str name_regex: A regex string to filter results by rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -261,6 +286,7 @@ def get_rules_output(frontend_port: pulumi.Input[Optional[_builtins.int]] = None
     __args__ = dict()
     __args__['frontendPort'] = frontend_port
     __args__['ids'] = ids
+    __args__['listenerProtocol'] = listener_protocol
     __args__['loadBalancerId'] = load_balancer_id
     __args__['nameRegex'] = name_regex
     __args__['outputFile'] = output_file
@@ -270,6 +296,7 @@ def get_rules_output(frontend_port: pulumi.Input[Optional[_builtins.int]] = None
         frontend_port=pulumi.get(__response__, 'frontend_port'),
         id=pulumi.get(__response__, 'id'),
         ids=pulumi.get(__response__, 'ids'),
+        listener_protocol=pulumi.get(__response__, 'listener_protocol'),
         load_balancer_id=pulumi.get(__response__, 'load_balancer_id'),
         name_regex=pulumi.get(__response__, 'name_regex'),
         names=pulumi.get(__response__, 'names'),

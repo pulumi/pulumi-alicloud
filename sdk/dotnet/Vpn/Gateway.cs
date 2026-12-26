@@ -20,6 +20,8 @@ namespace Pulumi.AliCloud.Vpn
     /// 
     /// &gt; **NOTE:** Available since v1.13.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -115,13 +117,13 @@ namespace Pulumi.AliCloud.Vpn
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The business status of the VPN gateway.
+        /// (String) The business status of the VPN gateway.
         /// </summary>
         [Output("businessStatus")]
         public Output<string> BusinessStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the VPN gateway was created.
+        /// (Int) The time when the VPN gateway was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -133,7 +135,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        /// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         /// </summary>
         [Output("disasterRecoveryInternetIp")]
         public Output<string> DisasterRecoveryInternetIp { get; private set; } = null!;
@@ -145,13 +147,13 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> DisasterRecoveryVswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+        /// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `True`.
         /// </summary>
         [Output("enableIpsec")]
         public Output<bool?> EnableIpsec { get; private set; } = null!;
 
         /// <summary>
-        /// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        /// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `False`.
         /// 
         /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
@@ -159,39 +161,39 @@ namespace Pulumi.AliCloud.Vpn
         public Output<bool?> EnableSsl { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+        /// . Field `InstanceChargeType` has been deprecated from provider version 1.216.0. New field `PaymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
         /// </summary>
         [Output("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The internet ip of the VPN.
+        /// (String) The internet ip of the VPN.
         /// </summary>
         [Output("internetIp")]
         public Output<string> InternetIp { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `VpnGatewayName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+        /// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `Public`, `Private`.
         /// </summary>
         [Output("networkType")]
         public Output<string> NetworkType { get; private set; } = null!;
 
         /// <summary>
-        /// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+        /// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        /// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
@@ -209,13 +211,13 @@ namespace Pulumi.AliCloud.Vpn
         public Output<int> SslConnections { get; private set; } = null!;
 
         /// <summary>
-        /// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        /// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
         /// </summary>
         [Output("sslVpnInternetIp")]
         public Output<string> SslVpnInternetIp { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -239,7 +241,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> VpnGatewayName { get; private set; } = null!;
 
         /// <summary>
-        /// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        /// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         /// </summary>
         [Output("vpnType")]
         public Output<string> VpnType { get; private set; } = null!;
@@ -327,13 +329,13 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? DisasterRecoveryVswitchId { get; set; }
 
         /// <summary>
-        /// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+        /// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `True`.
         /// </summary>
         [Input("enableIpsec")]
         public Input<bool>? EnableIpsec { get; set; }
 
         /// <summary>
-        /// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        /// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `False`.
         /// 
         /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
@@ -341,33 +343,33 @@ namespace Pulumi.AliCloud.Vpn
         public Input<bool>? EnableSsl { get; set; }
 
         /// <summary>
-        /// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+        /// . Field `InstanceChargeType` has been deprecated from provider version 1.216.0. New field `PaymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `VpnGatewayName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+        /// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `Public`, `Private`.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+        /// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        /// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -409,7 +411,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? VpnGatewayName { get; set; }
 
         /// <summary>
-        /// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        /// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         /// </summary>
         [Input("vpnType")]
         public Input<string>? VpnType { get; set; }
@@ -447,13 +449,13 @@ namespace Pulumi.AliCloud.Vpn
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The business status of the VPN gateway.
+        /// (String) The business status of the VPN gateway.
         /// </summary>
         [Input("businessStatus")]
         public Input<string>? BusinessStatus { get; set; }
 
         /// <summary>
-        /// The time when the VPN gateway was created.
+        /// (Int) The time when the VPN gateway was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -465,7 +467,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        /// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         /// </summary>
         [Input("disasterRecoveryInternetIp")]
         public Input<string>? DisasterRecoveryInternetIp { get; set; }
@@ -477,13 +479,13 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? DisasterRecoveryVswitchId { get; set; }
 
         /// <summary>
-        /// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+        /// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `True`.
         /// </summary>
         [Input("enableIpsec")]
         public Input<bool>? EnableIpsec { get; set; }
 
         /// <summary>
-        /// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+        /// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `False`.
         /// 
         /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
@@ -491,39 +493,39 @@ namespace Pulumi.AliCloud.Vpn
         public Input<bool>? EnableSsl { get; set; }
 
         /// <summary>
-        /// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+        /// . Field `InstanceChargeType` has been deprecated from provider version 1.216.0. New field `PaymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// The internet ip of the VPN.
+        /// (String) The internet ip of the VPN.
         /// </summary>
         [Input("internetIp")]
         public Input<string>? InternetIp { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.216.0. New field `VpnGatewayName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+        /// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `Public`, `Private`.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+        /// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+        /// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -541,13 +543,13 @@ namespace Pulumi.AliCloud.Vpn
         public Input<int>? SslConnections { get; set; }
 
         /// <summary>
-        /// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        /// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
         /// </summary>
         [Input("sslVpnInternetIp")]
         public Input<string>? SslVpnInternetIp { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -577,7 +579,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? VpnGatewayName { get; set; }
 
         /// <summary>
-        /// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        /// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
         /// </summary>
         [Input("vpnType")]
         public Input<string>? VpnType { get; set; }

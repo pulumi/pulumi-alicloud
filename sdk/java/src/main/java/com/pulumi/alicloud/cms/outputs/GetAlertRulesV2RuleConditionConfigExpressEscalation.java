@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleConditionConfigExpressEscalation {
     /**
-     * @return Raw Expression.
+     * @return (String) Raw Expression.
      * 
      */
     private String rawExpression;
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     private String severity;
     /**
-     * @return Consecutive Trigger Count.
+     * @return (Int) Consecutive Trigger Count.
      * 
      */
     private Integer times;
 
     private GetAlertRulesV2RuleConditionConfigExpressEscalation() {}
     /**
-     * @return Raw Expression.
+     * @return (String) Raw Expression.
      * 
      */
     public String rawExpression() {
         return this.rawExpression;
     }
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     public String severity() {
         return this.severity;
     }
     /**
-     * @return Consecutive Trigger Count.
+     * @return (Int) Consecutive Trigger Count.
      * 
      */
     public Integer times() {

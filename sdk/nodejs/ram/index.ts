@@ -15,6 +15,11 @@ export type AccessKeyPolicy = import("./accessKeyPolicy").AccessKeyPolicy;
 export const AccessKeyPolicy: typeof import("./accessKeyPolicy").AccessKeyPolicy = null as any;
 utilities.lazyLoad(exports, ["AccessKeyPolicy"], () => require("./accessKeyPolicy"));
 
+export { AccountAccessKeyPolicyArgs, AccountAccessKeyPolicyState } from "./accountAccessKeyPolicy";
+export type AccountAccessKeyPolicy = import("./accountAccessKeyPolicy").AccountAccessKeyPolicy;
+export const AccountAccessKeyPolicy: typeof import("./accountAccessKeyPolicy").AccountAccessKeyPolicy = null as any;
+utilities.lazyLoad(exports, ["AccountAccessKeyPolicy"], () => require("./accountAccessKeyPolicy"));
+
 export { AccountAliasArgs, AccountAliasState } from "./accountAlias";
 export type AccountAlias = import("./accountAlias").AccountAlias;
 export const AccountAlias: typeof import("./accountAlias").AccountAlias = null as any;
@@ -35,6 +40,11 @@ export const getAccessKeyPolicy: typeof import("./getAccessKeyPolicy").getAccess
 export const getAccessKeyPolicyOutput: typeof import("./getAccessKeyPolicy").getAccessKeyPolicyOutput = null as any;
 utilities.lazyLoad(exports, ["getAccessKeyPolicy","getAccessKeyPolicyOutput"], () => require("./getAccessKeyPolicy"));
 
+export { GetAccountAccessKeyPolicyResult } from "./getAccountAccessKeyPolicy";
+export const getAccountAccessKeyPolicy: typeof import("./getAccountAccessKeyPolicy").getAccountAccessKeyPolicy = null as any;
+export const getAccountAccessKeyPolicyOutput: typeof import("./getAccountAccessKeyPolicy").getAccountAccessKeyPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getAccountAccessKeyPolicy","getAccountAccessKeyPolicyOutput"], () => require("./getAccountAccessKeyPolicy"));
+
 export { GetAccountAliasArgs, GetAccountAliasResult, GetAccountAliasOutputArgs } from "./getAccountAlias";
 export const getAccountAlias: typeof import("./getAccountAlias").getAccountAlias = null as any;
 export const getAccountAliasOutput: typeof import("./getAccountAlias").getAccountAliasOutput = null as any;
@@ -49,6 +59,11 @@ export { GetGroupsArgs, GetGroupsResult, GetGroupsOutputArgs } from "./getGroups
 export const getGroups: typeof import("./getGroups").getGroups = null as any;
 export const getGroupsOutput: typeof import("./getGroups").getGroupsOutput = null as any;
 utilities.lazyLoad(exports, ["getGroups","getGroupsOutput"], () => require("./getGroups"));
+
+export { GetMfaDevicesArgs, GetMfaDevicesResult, GetMfaDevicesOutputArgs } from "./getMfaDevices";
+export const getMfaDevices: typeof import("./getMfaDevices").getMfaDevices = null as any;
+export const getMfaDevicesOutput: typeof import("./getMfaDevices").getMfaDevicesOutput = null as any;
+utilities.lazyLoad(exports, ["getMfaDevices","getMfaDevicesOutput"], () => require("./getMfaDevices"));
 
 export { GetPoliciesArgs, GetPoliciesResult, GetPoliciesOutputArgs } from "./getPolicies";
 export const getPolicies: typeof import("./getPolicies").getPolicies = null as any;
@@ -104,6 +119,11 @@ export { LoginProfileArgs, LoginProfileState } from "./loginProfile";
 export type LoginProfile = import("./loginProfile").LoginProfile;
 export const LoginProfile: typeof import("./loginProfile").LoginProfile = null as any;
 utilities.lazyLoad(exports, ["LoginProfile"], () => require("./loginProfile"));
+
+export { MfaDeviceArgs, MfaDeviceState } from "./mfaDevice";
+export type MfaDevice = import("./mfaDevice").MfaDevice;
+export const MfaDevice: typeof import("./mfaDevice").MfaDevice = null as any;
+utilities.lazyLoad(exports, ["MfaDevice"], () => require("./mfaDevice"));
 
 export { PasswordPolicyArgs, PasswordPolicyState } from "./passwordPolicy";
 export type PasswordPolicy = import("./passwordPolicy").PasswordPolicy;
@@ -164,6 +184,8 @@ const _module = {
                 return new AccessKey(name, <any>undefined, { urn })
             case "alicloud:ram/accessKeyPolicy:AccessKeyPolicy":
                 return new AccessKeyPolicy(name, <any>undefined, { urn })
+            case "alicloud:ram/accountAccessKeyPolicy:AccountAccessKeyPolicy":
+                return new AccountAccessKeyPolicy(name, <any>undefined, { urn })
             case "alicloud:ram/accountAlias:AccountAlias":
                 return new AccountAlias(name, <any>undefined, { urn })
             case "alicloud:ram/accountPasswordPolicy:AccountPasswordPolicy":
@@ -178,6 +200,8 @@ const _module = {
                 return new GroupPolicyAttachment(name, <any>undefined, { urn })
             case "alicloud:ram/loginProfile:LoginProfile":
                 return new LoginProfile(name, <any>undefined, { urn })
+            case "alicloud:ram/mfaDevice:MfaDevice":
+                return new MfaDevice(name, <any>undefined, { urn })
             case "alicloud:ram/passwordPolicy:PasswordPolicy":
                 return new PasswordPolicy(name, <any>undefined, { urn })
             case "alicloud:ram/policy:Policy":
@@ -205,6 +229,7 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "ram/accessKey", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/accessKeyPolicy", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ram/accountAccessKeyPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/accountAlias", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/accountPasswordPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/alias", _module)
@@ -212,6 +237,7 @@ pulumi.runtime.registerResourceModule("alicloud", "ram/group", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/groupMembership", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/groupPolicyAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/loginProfile", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ram/mfaDevice", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/passwordPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/policy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ram/role", _module)

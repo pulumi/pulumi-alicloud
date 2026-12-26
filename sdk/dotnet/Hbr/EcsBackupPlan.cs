@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Hbr
     /// 
     /// &gt; **NOTE:** Available since v1.132.0.
     /// 
-    /// &gt; **NOTE:** Deprecated since v1.249.0.
+    /// &gt; **DEPRECATED:** Deprecated since v1.249.0.
     /// 
     /// &gt; **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource alicloud.hbr.Policy and alicloud_hbr_policy_binding.
     /// 
@@ -124,15 +124,18 @@ namespace Pulumi.AliCloud.Hbr
     /// ## Notice
     /// 
     /// **About Backup path rules:**
+    /// 
     /// 1. If there is no wildcard `*`, you can enter 8 items of path.
     /// 2. When using wildcard `*`, only one item of path can be input, and wildcards like `/*/*` are supported.
     /// 3. Each item of path only supports absolute paths, for example starting with `/`, `\`, `C:\`, `D:\`.
     /// 
     /// **About Restrictions:**
+    /// 
     /// 1. When using `VSS`: multiple paths, UNC paths, wildcards, and excluded files not supported.
     /// 2. When using `UNC`: VSS not supported, wildcards not supported, and files to be excluded are not supported.
     /// 
     /// **About include/exclude path rules:**
+    /// 
     /// 1. Supports up to 8 paths, including paths using wildcards `*`.
     /// 2. If the path does not contain `/`, then `*` matches multiple path names or file names, for example `*abc*` will match `/abc/`, `/d/eabcd/`, `/a/abc`; `*.txt` will match all files with an extension `.txt`.
     /// 3. If the path contains `/`, each `*` only matches a single-level path or file name. For example, `/a/*/*/` share will match `/a/b/c/share`, but not `/a/d/share`.
@@ -211,13 +214,16 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+        /// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+        /// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `True` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
         /// </summary>
         [Output("options")]
         public Output<string?> Options { get; private set; } = null!;
 
         /// <summary>
-        /// List of backup path. e.g. `["/home", "/var"]`. **Note** If `Path` is empty, it means that all directories will be backed up.
+        /// List of backup path. e.g. `["/home", "/var"]`.
+        /// 
+        /// &gt; **NOTE:** If `Path` is empty, it means that all directories will be backed up.
         /// </summary>
         [Output("paths")]
         public Output<ImmutableArray<string>> Paths { get; private set; } = null!;
@@ -242,7 +248,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> SpeedLimit { get; private set; } = null!;
 
         /// <summary>
-        /// Attribute UpdatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        /// Attribute `UpdatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         /// </summary>
         [Output("updatePaths")]
         [Obsolete(@"Attribute UpdatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.")]
@@ -361,7 +367,8 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+        /// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+        /// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `True` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }
@@ -370,7 +377,9 @@ namespace Pulumi.AliCloud.Hbr
         private InputList<string>? _paths;
 
         /// <summary>
-        /// List of backup path. e.g. `["/home", "/var"]`. **Note** If `Path` is empty, it means that all directories will be backed up.
+        /// List of backup path. e.g. `["/home", "/var"]`.
+        /// 
+        /// &gt; **NOTE:** If `Path` is empty, it means that all directories will be backed up.
         /// </summary>
         public InputList<string> Paths
         {
@@ -398,7 +407,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? SpeedLimit { get; set; }
 
         /// <summary>
-        /// Attribute UpdatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        /// Attribute `UpdatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         /// </summary>
         [Input("updatePaths")]
         [Obsolete(@"Attribute UpdatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.")]
@@ -479,7 +488,8 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+        /// Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+        /// - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `True` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }
@@ -488,7 +498,9 @@ namespace Pulumi.AliCloud.Hbr
         private InputList<string>? _paths;
 
         /// <summary>
-        /// List of backup path. e.g. `["/home", "/var"]`. **Note** If `Path` is empty, it means that all directories will be backed up.
+        /// List of backup path. e.g. `["/home", "/var"]`.
+        /// 
+        /// &gt; **NOTE:** If `Path` is empty, it means that all directories will be backed up.
         /// </summary>
         public InputList<string> Paths
         {
@@ -516,7 +528,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? SpeedLimit { get; set; }
 
         /// <summary>
-        /// Attribute UpdatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+        /// Attribute `UpdatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
         /// </summary>
         [Input("updatePaths")]
         [Obsolete(@"Attribute UpdatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.")]

@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Ehpc.Inputs
         public Input<bool>? EnableHt { get; set; }
 
         /// <summary>
-        /// The expiration time of the management node.
+        /// (String) The expiration time of the management node.
         /// </summary>
         [Input("expiredTime")]
         public Input<string>? ExpiredTime { get; set; }
@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.Ehpc.Inputs
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// The instance ID of the management node.
+        /// (String) The instance ID of the management node.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }

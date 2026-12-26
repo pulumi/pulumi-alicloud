@@ -63,7 +63,7 @@ import * as utilities from "../utilities";
  * $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_table_id>:<snat_entry_id>
  * ```
  *
- * **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
+ * > **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
  *
  * ```sh
  * $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_entry_id>
@@ -113,7 +113,7 @@ export class SnatEntry extends pulumi.CustomResource {
      */
     declare public readonly eipAffinity: pulumi.Output<number | undefined>;
     /**
-     * The id of the snat entry on the server.
+     * (String) The id of the snat entry on the server.
      */
     declare public /*out*/ readonly snatEntryId: pulumi.Output<string>;
     /**
@@ -121,7 +121,9 @@ export class SnatEntry extends pulumi.CustomResource {
      */
     declare public readonly snatEntryName: pulumi.Output<string | undefined>;
     /**
-     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+     *
+     * > **NOTE:** From version 1.241.0, `snatIp` can be modified.
      */
     declare public readonly snatIp: pulumi.Output<string>;
     /**
@@ -129,15 +131,15 @@ export class SnatEntry extends pulumi.CustomResource {
      */
     declare public readonly snatTableId: pulumi.Output<string>;
     /**
-     * The source CIDR block specified in the SNAT entry.
+     * The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
      */
     declare public readonly sourceCidr: pulumi.Output<string>;
     /**
-     * The ID of the vSwitch.
+     * The ID of the vSwitch. It conflicts with `sourceCidr`.
      */
     declare public readonly sourceVswitchId: pulumi.Output<string>;
     /**
-     * (Available since v1.119.1) The ID of the SNAT entry.
+     * (String, Available since v1.119.1) The ID of the SNAT entry.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -193,7 +195,7 @@ export interface SnatEntryState {
      */
     eipAffinity?: pulumi.Input<number | undefined>;
     /**
-     * The id of the snat entry on the server.
+     * (String) The id of the snat entry on the server.
      */
     snatEntryId?: pulumi.Input<string | undefined>;
     /**
@@ -201,7 +203,9 @@ export interface SnatEntryState {
      */
     snatEntryName?: pulumi.Input<string | undefined>;
     /**
-     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+     *
+     * > **NOTE:** From version 1.241.0, `snatIp` can be modified.
      */
     snatIp?: pulumi.Input<string | undefined>;
     /**
@@ -209,15 +213,15 @@ export interface SnatEntryState {
      */
     snatTableId?: pulumi.Input<string | undefined>;
     /**
-     * The source CIDR block specified in the SNAT entry.
+     * The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
      */
     sourceCidr?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the vSwitch.
+     * The ID of the vSwitch. It conflicts with `sourceCidr`.
      */
     sourceVswitchId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.119.1) The ID of the SNAT entry.
+     * (String, Available since v1.119.1) The ID of the SNAT entry.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -235,7 +239,9 @@ export interface SnatEntryArgs {
      */
     snatEntryName?: pulumi.Input<string | undefined>;
     /**
-     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+     *
+     * > **NOTE:** From version 1.241.0, `snatIp` can be modified.
      */
     snatIp: pulumi.Input<string>;
     /**
@@ -243,11 +249,11 @@ export interface SnatEntryArgs {
      */
     snatTableId: pulumi.Input<string>;
     /**
-     * The source CIDR block specified in the SNAT entry.
+     * The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
      */
     sourceCidr?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the vSwitch.
+     * The ID of the vSwitch. It conflicts with `sourceCidr`.
      */
     sourceVswitchId?: pulumi.Input<string | undefined>;
 }

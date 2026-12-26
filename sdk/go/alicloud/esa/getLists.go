@@ -89,10 +89,10 @@ type GetListsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Lists. Each element contains the following attributes:
+	// A list of Lists.
 	Lists     []GetListsList `pulumi:"lists"`
 	NameRegex *string        `pulumi:"nameRegex"`
-	// A list of List names.
+	// (List) A list of List names.
 	Names      []string           `pulumi:"names"`
 	OutputFile *string            `pulumi:"outputFile"`
 	QueryArgs  *GetListsQueryArgs `pulumi:"queryArgs"`
@@ -143,7 +143,7 @@ func (o GetListsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetListsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Lists. Each element contains the following attributes:
+// A list of Lists.
 func (o GetListsResultOutput) Lists() GetListsListArrayOutput {
 	return o.ApplyT(func(v GetListsResult) []GetListsList { return v.Lists }).(GetListsListArrayOutput)
 }
@@ -152,7 +152,7 @@ func (o GetListsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of List names.
+// (List) A list of List names.
 func (o GetListsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetListsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

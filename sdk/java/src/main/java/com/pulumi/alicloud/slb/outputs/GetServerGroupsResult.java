@@ -20,20 +20,20 @@ public final class GetServerGroupsResult {
      */
     private String id;
     /**
-     * @return A list of SLB VServer groups IDs.
+     * @return (List) A list of SLB VServer groups IDs.
      * 
      */
     private List<String> ids;
     private String loadBalancerId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SLB VServer groups names.
+     * @return (List) A list of SLB VServer groups names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of SLB VServer groups. Each element contains the following attributes:
+     * @return A list of SLB VServer groups.
      * 
      */
     private List<GetServerGroupsSlbServerGroup> slbServerGroups;
@@ -47,7 +47,7 @@ public final class GetServerGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of SLB VServer groups IDs.
+     * @return (List) A list of SLB VServer groups IDs.
      * 
      */
     public List<String> ids() {
@@ -60,7 +60,7 @@ public final class GetServerGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SLB VServer groups names.
+     * @return (List) A list of SLB VServer groups names.
      * 
      */
     public List<String> names() {
@@ -70,7 +70,7 @@ public final class GetServerGroupsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of SLB VServer groups. Each element contains the following attributes:
+     * @return A list of SLB VServer groups.
      * 
      */
     public List<GetServerGroupsSlbServerGroup> slbServerGroups() {

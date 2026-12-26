@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetChainsChainChainConfigNodeNodeConfigResult
     {
         /// <summary>
-        /// Blocking rules for scanning nodes in delivery chain nodes. **Note:** When `NodeName` is `VULNERABILITY_SCANNING`, the parameters in `DenyPolicy` need to be filled in.
+        /// Blocking rules for scanning nodes in delivery chain nodes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetChainsChainChainConfigNodeNodeConfigDenyPolicyResult> DenyPolicies;
 

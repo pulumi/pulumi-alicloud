@@ -94,11 +94,11 @@ export class WorkspaceMember extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+     * (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The member ID.
+     * (String) The member ID.
      */
     declare public /*out*/ readonly memberId: pulumi.Output<string>;
     /**
@@ -159,11 +159,11 @@ export class WorkspaceMember extends pulumi.CustomResource {
  */
 export interface WorkspaceMemberState {
     /**
-     * The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+     * (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The member ID.
+     * (String) The member ID.
      */
     memberId?: pulumi.Input<string | undefined>;
     /**

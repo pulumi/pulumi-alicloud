@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Provide  a data source to retrieve the type of protocol used to create NAS file system.
  *
- * > **NOTE:** Available in 1.42.0
+ * > **NOTE:** Available since v1.42.0.
  *
  * ## Example Usage
  *
@@ -60,7 +60,7 @@ export interface GetProtocolsResult {
     readonly id: string;
     readonly outputFile?: string;
     /**
-     * A list of supported protocol type..
+     * (List) A list of supported protocol type..
      */
     readonly protocols: string[];
     readonly type: string;
@@ -69,7 +69,7 @@ export interface GetProtocolsResult {
 /**
  * Provide  a data source to retrieve the type of protocol used to create NAS file system.
  *
- * > **NOTE:** Available in 1.42.0
+ * > **NOTE:** Available since v1.42.0.
  *
  * ## Example Usage
  *

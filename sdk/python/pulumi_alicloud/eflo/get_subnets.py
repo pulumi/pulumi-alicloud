@@ -85,6 +85,9 @@ class GetSubnetsResult:
     @_builtins.property
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Subnet IDs.
+        """
         return pulumi.get(self, "ids")
 
     @_builtins.property
@@ -96,7 +99,7 @@ class GetSubnetsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Subnets.
+        (List) A list of name of Subnets.
         """
         return pulumi.get(self, "names")
 
@@ -119,7 +122,7 @@ class GetSubnetsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        Resource Group ID.
+        (String) Resource Group ID.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -127,7 +130,7 @@ class GetSubnetsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -135,7 +138,7 @@ class GetSubnetsResult:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> Optional[_builtins.str]:
         """
-        The Eflo subnet ID.
+        (String) The Eflo subnet ID.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -143,7 +146,7 @@ class GetSubnetsResult:
     @pulumi.getter(name="subnetName")
     def subnet_name(self) -> Optional[_builtins.str]:
         """
-        The Subnet name.
+        (String) The Subnet name.
         """
         return pulumi.get(self, "subnet_name")
 
@@ -151,7 +154,7 @@ class GetSubnetsResult:
     @pulumi.getter
     def subnets(self) -> Sequence['outputs.GetSubnetsSubnetResult']:
         """
-        A list of Subnet Entries. Each element contains the following attributes:
+        A list of Subnet Entries.
         """
         return pulumi.get(self, "subnets")
 
@@ -159,7 +162,7 @@ class GetSubnetsResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Eflo subnet usage type.
+        (String) Eflo subnet usage type.
         """
         return pulumi.get(self, "type")
 
@@ -167,7 +170,7 @@ class GetSubnetsResult:
     @pulumi.getter(name="vpdId")
     def vpd_id(self) -> Optional[_builtins.str]:
         """
-        Eflo VPD ID.
+        (String) Eflo VPD ID.
         """
         return pulumi.get(self, "vpd_id")
 
@@ -175,7 +178,7 @@ class GetSubnetsResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The zone ID of the resource.
+        (String) The zone ID of the resource.
         """
         return pulumi.get(self, "zone_id")
 
@@ -217,9 +220,9 @@ def get_subnets(ids: Optional[Sequence[_builtins.str]] = None,
                 zone_id: Optional[_builtins.str] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSubnetsResult:
     """
-    This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+    This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
 
-    > **NOTE:** Available in 1.204.0+
+    > **NOTE:** Available since v1.204.0
 
     ## Example Usage
 
@@ -235,16 +238,17 @@ def get_subnets(ids: Optional[Sequence[_builtins.str]] = None,
     ```
 
 
+    :param Sequence[_builtins.str] ids: A list of Subnet IDs.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: Resource Group ID.
-    :param _builtins.str status: The status of the resource.
+    :param _builtins.str status: The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
     :param _builtins.str subnet_id: Primary key ID.
     :param _builtins.str subnet_name: The Subnet name.
     :param _builtins.str type: Eflo subnet usage type, optional value:
            - General type is not filled in
-           - OOB:OOB type
-           - LB: LB type
+           - `OOB`:OOB type
+           - `LB`: LB type
     :param _builtins.str vpd_id: The Eflo VPD ID.
     :param _builtins.str zone_id: The zone ID of the resource.
     """
@@ -294,9 +298,9 @@ def get_subnets_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtin
                        zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubnetsResult]:
     """
-    This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+    This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
 
-    > **NOTE:** Available in 1.204.0+
+    > **NOTE:** Available since v1.204.0
 
     ## Example Usage
 
@@ -312,16 +316,17 @@ def get_subnets_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtin
     ```
 
 
+    :param Sequence[_builtins.str] ids: A list of Subnet IDs.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: Resource Group ID.
-    :param _builtins.str status: The status of the resource.
+    :param _builtins.str status: The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
     :param _builtins.str subnet_id: Primary key ID.
     :param _builtins.str subnet_name: The Subnet name.
     :param _builtins.str type: Eflo subnet usage type, optional value:
            - General type is not filled in
-           - OOB:OOB type
-           - LB: LB type
+           - `OOB`:OOB type
+           - `LB`: LB type
     :param _builtins.str vpd_id: The Eflo VPD ID.
     :param _builtins.str zone_id: The zone ID of the resource.
     """

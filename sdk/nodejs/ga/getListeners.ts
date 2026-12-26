@@ -75,17 +75,17 @@ export interface GetListenersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Ga Listeners. Each element contains the following attributes:
+     * A list of Ga Listeners.
      */
     readonly listeners: outputs.ga.GetListenersListener[];
     readonly nameRegex?: string;
     /**
-     * A list of Listener names.
+     * (List) A list of Listener names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      */
     readonly status?: string;
 }

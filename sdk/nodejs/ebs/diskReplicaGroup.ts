@@ -106,11 +106,11 @@ export class DiskReplicaGroup extends pulumi.CustomResource {
      */
     declare public readonly diskReplicaGroupName: pulumi.Output<string>;
     /**
-     * Whether to enable replication time control. Default value: false.
+     * Whether to enable replication time control. Default value: `false`.
      */
     declare public readonly enableRtc: pulumi.Output<boolean>;
     /**
-     * . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+     * . Field `groupName` has been deprecated from provider version 1.245.0. New field `diskReplicaGroupName` instead.
      *
      * @deprecated Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.
      */
@@ -120,7 +120,7 @@ export class DiskReplicaGroup extends pulumi.CustomResource {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     declare public readonly oneShot: pulumi.Output<boolean | undefined>;
     /**
@@ -132,7 +132,7 @@ export class DiskReplicaGroup extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      */
     declare public readonly reverseReplicate: pulumi.Output<boolean | undefined>;
     /**
@@ -149,24 +149,6 @@ export class DiskReplicaGroup extends pulumi.CustomResource {
     declare public readonly sourceZoneId: pulumi.Output<string>;
     /**
      * The status of the consistent replication group. Possible values:
-     * - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-     * - creating: creating.
-     * - created: created.
-     * - create_failed: creation failed.
-     * - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-     * - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-     * - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-     * - stopping: stopping.
-     * - stopped: stopped.
-     * - stop_failed: Stop failed.
-     * - Failover: failover.
-     * - Failed: failover completed.
-     * - failover_failed: failover failed.
-     * - Reprotection: In reverse copy operation.
-     * - reprotect_failed: reverse replication failed.
-     * - deleting: deleting.
-     * - delete_failed: delete failed.
-     * - deleted: deleted.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -260,11 +242,11 @@ export interface DiskReplicaGroupState {
      */
     diskReplicaGroupName?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable replication time control. Default value: false.
+     * Whether to enable replication time control. Default value: `false`.
      */
     enableRtc?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+     * . Field `groupName` has been deprecated from provider version 1.245.0. New field `diskReplicaGroupName` instead.
      *
      * @deprecated Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.
      */
@@ -274,7 +256,7 @@ export interface DiskReplicaGroupState {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     oneShot?: pulumi.Input<boolean | undefined>;
     /**
@@ -286,7 +268,7 @@ export interface DiskReplicaGroupState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      */
     reverseReplicate?: pulumi.Input<boolean | undefined>;
     /**
@@ -303,24 +285,6 @@ export interface DiskReplicaGroupState {
     sourceZoneId?: pulumi.Input<string | undefined>;
     /**
      * The status of the consistent replication group. Possible values:
-     * - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-     * - creating: creating.
-     * - created: created.
-     * - create_failed: creation failed.
-     * - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-     * - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-     * - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-     * - stopping: stopping.
-     * - stopped: stopped.
-     * - stop_failed: Stop failed.
-     * - Failover: failover.
-     * - Failed: failover completed.
-     * - failover_failed: failover failed.
-     * - Reprotection: In reverse copy operation.
-     * - reprotect_failed: reverse replication failed.
-     * - deleting: deleting.
-     * - delete_failed: delete failed.
-     * - deleted: deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -352,11 +316,11 @@ export interface DiskReplicaGroupArgs {
      */
     diskReplicaGroupName?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable replication time control. Default value: false.
+     * Whether to enable replication time control. Default value: `false`.
      */
     enableRtc?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
+     * . Field `groupName` has been deprecated from provider version 1.245.0. New field `diskReplicaGroupName` instead.
      *
      * @deprecated Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.
      */
@@ -366,7 +330,7 @@ export interface DiskReplicaGroupArgs {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      *
-     * Default value: false.
+     * Default value: `false`.
      */
     oneShot?: pulumi.Input<boolean | undefined>;
     /**
@@ -378,7 +342,7 @@ export interface DiskReplicaGroupArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      */
     reverseReplicate?: pulumi.Input<boolean | undefined>;
     /**
@@ -395,24 +359,6 @@ export interface DiskReplicaGroupArgs {
     sourceZoneId: pulumi.Input<string>;
     /**
      * The status of the consistent replication group. Possible values:
-     * - invalid: invalid. This state indicates that there is an exception to the replication pair in the consistent replication group.
-     * - creating: creating.
-     * - created: created.
-     * - create_failed: creation failed.
-     * - manual_syncing: in a single synchronization. If it is the first single synchronization, this status is also displayed in the synchronization.
-     * - syncing: synchronization. This state is the first time data is copied asynchronously between the master and slave disks.
-     * - normal: normal. When data replication is completed within the current cycle of asynchronous replication, it will be in this state.
-     * - stopping: stopping.
-     * - stopped: stopped.
-     * - stop_failed: Stop failed.
-     * - Failover: failover.
-     * - Failed: failover completed.
-     * - failover_failed: failover failed.
-     * - Reprotection: In reverse copy operation.
-     * - reprotect_failed: reverse replication failed.
-     * - deleting: deleting.
-     * - delete_failed: delete failed.
-     * - deleted: deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**

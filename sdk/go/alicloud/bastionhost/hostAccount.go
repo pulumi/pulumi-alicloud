@@ -124,7 +124,7 @@ import (
 type HostAccount struct {
 	pulumi.CustomResourceState
 
-	// Hosting account ID.
+	// (String) Hosting account ID.
 	HostAccountId pulumi.StringOutput `pulumi:"hostAccountId"`
 	// The name of the host account. The name can be up to 128 characters in length.
 	HostAccountName pulumi.StringOutput `pulumi:"hostAccountName"`
@@ -132,13 +132,17 @@ type HostAccount struct {
 	HostId pulumi.StringOutput `pulumi:"hostId"`
 	// The ID of the Bastionhost instance where you want to create an account for the host.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+	// The passphrase of the private key for the host account.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
 	PassPhrase pulumi.StringPtrOutput `pulumi:"passPhrase"`
 	// The password of the host account.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
-	// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+	// The private key of the host account. The value is a Base64-encoded string.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
 	PrivateKey pulumi.StringPtrOutput `pulumi:"privateKey"`
-	// The protocol used by the host account. Valid values: SSH,RDP
+	// The protocol used by the host account. Valid values: `SSH`,`RDP`
 	ProtocolName pulumi.StringOutput `pulumi:"protocolName"`
 }
 
@@ -199,7 +203,7 @@ func GetHostAccount(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HostAccount resources.
 type hostAccountState struct {
-	// Hosting account ID.
+	// (String) Hosting account ID.
 	HostAccountId *string `pulumi:"hostAccountId"`
 	// The name of the host account. The name can be up to 128 characters in length.
 	HostAccountName *string `pulumi:"hostAccountName"`
@@ -207,18 +211,22 @@ type hostAccountState struct {
 	HostId *string `pulumi:"hostId"`
 	// The ID of the Bastionhost instance where you want to create an account for the host.
 	InstanceId *string `pulumi:"instanceId"`
-	// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+	// The passphrase of the private key for the host account.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
 	PassPhrase *string `pulumi:"passPhrase"`
 	// The password of the host account.
 	Password *string `pulumi:"password"`
-	// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+	// The private key of the host account. The value is a Base64-encoded string.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
 	PrivateKey *string `pulumi:"privateKey"`
-	// The protocol used by the host account. Valid values: SSH,RDP
+	// The protocol used by the host account. Valid values: `SSH`,`RDP`
 	ProtocolName *string `pulumi:"protocolName"`
 }
 
 type HostAccountState struct {
-	// Hosting account ID.
+	// (String) Hosting account ID.
 	HostAccountId pulumi.StringPtrInput
 	// The name of the host account. The name can be up to 128 characters in length.
 	HostAccountName pulumi.StringPtrInput
@@ -226,13 +234,17 @@ type HostAccountState struct {
 	HostId pulumi.StringPtrInput
 	// The ID of the Bastionhost instance where you want to create an account for the host.
 	InstanceId pulumi.StringPtrInput
-	// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+	// The passphrase of the private key for the host account.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
 	PassPhrase pulumi.StringPtrInput
 	// The password of the host account.
 	Password pulumi.StringPtrInput
-	// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+	// The private key of the host account. The value is a Base64-encoded string.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
 	PrivateKey pulumi.StringPtrInput
-	// The protocol used by the host account. Valid values: SSH,RDP
+	// The protocol used by the host account. Valid values: `SSH`,`RDP`
 	ProtocolName pulumi.StringPtrInput
 }
 
@@ -253,13 +265,17 @@ type hostAccountArgs struct {
 	HostId string `pulumi:"hostId"`
 	// The ID of the Bastionhost instance where you want to create an account for the host.
 	InstanceId string `pulumi:"instanceId"`
-	// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+	// The passphrase of the private key for the host account.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
 	PassPhrase *string `pulumi:"passPhrase"`
 	// The password of the host account.
 	Password *string `pulumi:"password"`
-	// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+	// The private key of the host account. The value is a Base64-encoded string.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
 	PrivateKey *string `pulumi:"privateKey"`
-	// The protocol used by the host account. Valid values: SSH,RDP
+	// The protocol used by the host account. Valid values: `SSH`,`RDP`
 	ProtocolName string `pulumi:"protocolName"`
 }
 
@@ -271,13 +287,17 @@ type HostAccountArgs struct {
 	HostId pulumi.StringInput
 	// The ID of the Bastionhost instance where you want to create an account for the host.
 	InstanceId pulumi.StringInput
-	// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+	// The passphrase of the private key for the host account.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
 	PassPhrase pulumi.StringPtrInput
 	// The password of the host account.
 	Password pulumi.StringPtrInput
-	// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+	// The private key of the host account. The value is a Base64-encoded string.
+	//
+	// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
 	PrivateKey pulumi.StringPtrInput
-	// The protocol used by the host account. Valid values: SSH,RDP
+	// The protocol used by the host account. Valid values: `SSH`,`RDP`
 	ProtocolName pulumi.StringInput
 }
 
@@ -368,7 +388,7 @@ func (o HostAccountOutput) ToHostAccountOutputWithContext(ctx context.Context) H
 	return o
 }
 
-// Hosting account ID.
+// (String) Hosting account ID.
 func (o HostAccountOutput) HostAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostAccount) pulumi.StringOutput { return v.HostAccountId }).(pulumi.StringOutput)
 }
@@ -388,7 +408,9 @@ func (o HostAccountOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostAccount) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
+// The passphrase of the private key for the host account.
+//
+// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`.
 func (o HostAccountOutput) PassPhrase() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HostAccount) pulumi.StringPtrOutput { return v.PassPhrase }).(pulumi.StringPtrOutput)
 }
@@ -398,12 +420,14 @@ func (o HostAccountOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HostAccount) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
 
-// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `protocolName` is `SSH`
+// The private key of the host account. The value is a Base64-encoded string.
+//
+// > **NOTE:** It is valid when the attribute `protocolName` is `SSH`
 func (o HostAccountOutput) PrivateKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HostAccount) pulumi.StringPtrOutput { return v.PrivateKey }).(pulumi.StringPtrOutput)
 }
 
-// The protocol used by the host account. Valid values: SSH,RDP
+// The protocol used by the host account. Valid values: `SSH`,`RDP`
 func (o HostAccountOutput) ProtocolName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostAccount) pulumi.StringOutput { return v.ProtocolName }).(pulumi.StringOutput)
 }

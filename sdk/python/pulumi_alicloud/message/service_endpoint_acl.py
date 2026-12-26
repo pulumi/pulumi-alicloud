@@ -26,11 +26,10 @@ class ServiceEndpointAclArgs:
         The set of arguments for constructing a ServiceEndpointAcl resource.
 
         :param pulumi.Input[_builtins.str] acl_strategy: The ACL policy. Valid value:
-               - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         :param pulumi.Input[_builtins.str] cidr: The CIDR block.
+               
                > **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         pulumi.set(__self__, "acl_strategy", acl_strategy)
         pulumi.set(__self__, "cidr", cidr)
@@ -41,7 +40,6 @@ class ServiceEndpointAclArgs:
     def acl_strategy(self) -> pulumi.Input[_builtins.str]:
         """
         The ACL policy. Valid value:
-        - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         """
         return pulumi.get(self, "acl_strategy")
 
@@ -54,6 +52,7 @@ class ServiceEndpointAclArgs:
     def cidr(self) -> pulumi.Input[_builtins.str]:
         """
         The CIDR block.
+
         > **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         """
         return pulumi.get(self, "cidr")
@@ -67,7 +66,6 @@ class ServiceEndpointAclArgs:
     def endpoint_type(self) -> pulumi.Input[_builtins.str]:
         """
         Access point type. Value:
-        - public: indicates a public access point. (Currently only public is supported)
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -86,11 +84,10 @@ class _ServiceEndpointAclState:
         Input properties used for looking up and filtering ServiceEndpointAcl resources.
 
         :param pulumi.Input[_builtins.str] acl_strategy: The ACL policy. Valid value:
-               - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         :param pulumi.Input[_builtins.str] cidr: The CIDR block.
+               
                > **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         if acl_strategy is not None:
             pulumi.set(__self__, "acl_strategy", acl_strategy)
@@ -104,7 +101,6 @@ class _ServiceEndpointAclState:
     def acl_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ACL policy. Valid value:
-        - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         """
         return pulumi.get(self, "acl_strategy")
 
@@ -117,6 +113,7 @@ class _ServiceEndpointAclState:
     def cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The CIDR block.
+
         > **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         """
         return pulumi.get(self, "cidr")
@@ -130,7 +127,6 @@ class _ServiceEndpointAclState:
     def endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Access point type. Value:
-        - public: indicates a public access point. (Currently only public is supported)
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -187,11 +183,10 @@ class ServiceEndpointAcl(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_strategy: The ACL policy. Valid value:
-               - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         :param pulumi.Input[_builtins.str] cidr: The CIDR block.
+               
                > **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         ...
     @overload
@@ -291,11 +286,10 @@ class ServiceEndpointAcl(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_strategy: The ACL policy. Valid value:
-               - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         :param pulumi.Input[_builtins.str] cidr: The CIDR block.
+               
                > **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -323,7 +317,6 @@ class ServiceEndpointAcl(pulumi.CustomResource):
     def acl_strategy(self) -> pulumi.Output[_builtins.str]:
         """
         The ACL policy. Valid value:
-        - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         """
         return pulumi.get(self, "acl_strategy")
 
@@ -332,6 +325,7 @@ class ServiceEndpointAcl(pulumi.CustomResource):
     def cidr(self) -> pulumi.Output[_builtins.str]:
         """
         The CIDR block.
+
         > **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         """
         return pulumi.get(self, "cidr")
@@ -341,7 +335,6 @@ class ServiceEndpointAcl(pulumi.CustomResource):
     def endpoint_type(self) -> pulumi.Output[_builtins.str]:
         """
         Access point type. Value:
-        - public: indicates a public access point. (Currently only public is supported)
         """
         return pulumi.get(self, "endpoint_type")
 

@@ -173,7 +173,7 @@ export class AddonRelease extends pulumi.CustomResource {
      */
     declare public readonly aliyunLang: pulumi.Output<string>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -250,7 +250,7 @@ export interface AddonReleaseState {
      */
     aliyunLang?: pulumi.Input<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

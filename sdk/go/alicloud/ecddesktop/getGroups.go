@@ -142,21 +142,21 @@ type GetGroupsArgs struct {
 
 // A collection of values returned by getGroups.
 type GetGroupsResult struct {
-	// The ID of the desktop group.
+	// (String) The ID of the desktop group.
 	DesktopGroupId *string `pulumi:"desktopGroupId"`
-	// The name of the desktop group.
+	// (String) The name of the desktop group.
 	DesktopGroupName *string `pulumi:"desktopGroupName"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
-	// A list of Desktop Group Entries. Each element contains the following attributes:
+	// A list of Desktop Group Entries.
 	Groups []GetGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Desktop Group IDs.
+	// (List) A list of Desktop Group IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Desktop Groups.
+	// (List) A list of name of Desktop Groups.
 	Names []string `pulumi:"names"`
-	// The ID of the office network.
+	// (String) The ID of the office network.
 	OfficeSiteId *string `pulumi:"officeSiteId"`
 	OutputFile   *string `pulumi:"outputFile"`
 	PeriodUnit   *string `pulumi:"periodUnit"`
@@ -206,12 +206,12 @@ func (o GetGroupsResultOutput) ToGetGroupsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// The ID of the desktop group.
+// (String) The ID of the desktop group.
 func (o GetGroupsResultOutput) DesktopGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGroupsResult) *string { return v.DesktopGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the desktop group.
+// (String) The name of the desktop group.
 func (o GetGroupsResultOutput) DesktopGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGroupsResult) *string { return v.DesktopGroupName }).(pulumi.StringPtrOutput)
 }
@@ -220,7 +220,7 @@ func (o GetGroupsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetGroupsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Desktop Group Entries. Each element contains the following attributes:
+// A list of Desktop Group Entries.
 func (o GetGroupsResultOutput) Groups() GetGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetGroupsResult) []GetGroupsGroup { return v.Groups }).(GetGroupsGroupArrayOutput)
 }
@@ -230,7 +230,7 @@ func (o GetGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Desktop Group IDs.
+// (List) A list of Desktop Group IDs.
 func (o GetGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -239,12 +239,12 @@ func (o GetGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Desktop Groups.
+// (List) A list of name of Desktop Groups.
 func (o GetGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the office network.
+// (String) The ID of the office network.
 func (o GetGroupsResultOutput) OfficeSiteId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGroupsResult) *string { return v.OfficeSiteId }).(pulumi.StringPtrOutput)
 }

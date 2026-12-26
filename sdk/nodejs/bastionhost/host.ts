@@ -104,7 +104,7 @@ export class Host extends pulumi.CustomResource {
     }
 
     /**
-     * Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+     * Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
      */
     declare public readonly activeAddressType: pulumi.Output<string>;
     /**
@@ -112,7 +112,7 @@ export class Host extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * The host ID.
+     * (String) The host ID.
      */
     declare public /*out*/ readonly hostId: pulumi.Output<string>;
     /**
@@ -120,7 +120,9 @@ export class Host extends pulumi.CustomResource {
      */
     declare public readonly hostName: pulumi.Output<string>;
     /**
-     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     *
+     * > **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
      */
     declare public readonly hostPrivateAddress: pulumi.Output<string | undefined>;
     /**
@@ -147,7 +149,9 @@ export class Host extends pulumi.CustomResource {
      */
     declare public readonly source: pulumi.Output<string>;
     /**
-     * Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+     * Specify the newly created ECS instance ID or dedicated cluster host ID.
+     *
+     * > **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
      */
     declare public readonly sourceInstanceId: pulumi.Output<string | undefined>;
 
@@ -214,7 +218,7 @@ export class Host extends pulumi.CustomResource {
  */
 export interface HostState {
     /**
-     * Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+     * Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
      */
     activeAddressType?: pulumi.Input<string | undefined>;
     /**
@@ -222,7 +226,7 @@ export interface HostState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * The host ID.
+     * (String) The host ID.
      */
     hostId?: pulumi.Input<string | undefined>;
     /**
@@ -230,7 +234,9 @@ export interface HostState {
      */
     hostName?: pulumi.Input<string | undefined>;
     /**
-     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     *
+     * > **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
      */
     hostPrivateAddress?: pulumi.Input<string | undefined>;
     /**
@@ -257,7 +263,9 @@ export interface HostState {
      */
     source?: pulumi.Input<string | undefined>;
     /**
-     * Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+     * Specify the newly created ECS instance ID or dedicated cluster host ID.
+     *
+     * > **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
      */
     sourceInstanceId?: pulumi.Input<string | undefined>;
 }
@@ -267,7 +275,7 @@ export interface HostState {
  */
 export interface HostArgs {
     /**
-     * Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network. `Private`: Private network address.
+     * Specify the new create a host of address types. Valid values: `Private`, `Public`. `Private`: Private network address.
      */
     activeAddressType: pulumi.Input<string>;
     /**
@@ -279,7 +287,9 @@ export interface HostArgs {
      */
     hostName: pulumi.Input<string>;
     /**
-     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS. **NOTE:**  This parameter is required if the `activeAddressType` parameter is set to `Private`.
+     * Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     *
+     * > **NOTE:** This parameter is required if the `activeAddressType` parameter is set to `Private`.
      */
     hostPrivateAddress?: pulumi.Input<string | undefined>;
     /**
@@ -306,7 +316,9 @@ export interface HostArgs {
      */
     source: pulumi.Input<string>;
     /**
-     * Specify the newly created ECS instance ID or dedicated cluster host ID. **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
+     * Specify the newly created ECS instance ID or dedicated cluster host ID.
+     *
+     * > **NOTE:** This parameter is required if the `source` parameter is set to `Ecs` or `Rds`.
      */
     sourceInstanceId?: pulumi.Input<string | undefined>;
 }

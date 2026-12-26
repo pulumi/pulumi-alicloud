@@ -63,6 +63,9 @@ class GetGtmInstancesResult:
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetGtmInstancesInstanceResult']:
+        """
+        A list of Alidns Gtm Instances.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -73,11 +76,17 @@ class GetGtmInstancesResult:
     @_builtins.property
     @pulumi.getter(name="outputFile")
     def output_file(self) -> _builtins.str:
+        """
+        (String) File name where to save data source results (after running `pulumi preview`).
+        """
         return pulumi.get(self, "output_file")
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the resource group.
+        """
         return pulumi.get(self, "resource_group_id")
 
 
@@ -102,7 +111,7 @@ def get_gtm_instances(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.151.0+.
+    > **NOTE:** Available since v1.151.0+.
 
     ## Example Usage
 
@@ -142,7 +151,7 @@ def get_gtm_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     """
     This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.151.0+.
+    > **NOTE:** Available since v1.151.0+.
 
     ## Example Usage
 

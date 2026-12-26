@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> MemberUid { get; private set; } = null!;
 
         /// <summary>
-        /// IPS rule Group
+        /// The IPS rule group. Supported values:
         /// </summary>
         [Output("ruleClass")]
         public Output<string?> RuleClass { get; private set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberUid { get; set; }
 
         /// <summary>
-        /// IPS rule Group
+        /// The IPS rule group. Supported values:
         /// </summary>
         [Input("ruleClass")]
         public Input<string>? RuleClass { get; set; }
@@ -242,7 +242,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberUid { get; set; }
 
         /// <summary>
-        /// IPS rule Group
+        /// The IPS rule group. Supported values:
         /// </summary>
         [Input("ruleClass")]
         public Input<string>? RuleClass { get; set; }

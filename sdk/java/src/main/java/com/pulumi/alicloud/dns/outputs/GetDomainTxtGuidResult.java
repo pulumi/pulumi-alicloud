@@ -21,13 +21,13 @@ public final class GetDomainTxtGuidResult {
     private @Nullable String lang;
     private @Nullable String outputFile;
     /**
-     * @return Host record.
+     * @return (String) Host record.
      * 
      */
     private String rr;
     private String type;
     /**
-     * @return Record the value.
+     * @return (String) Record the value.
      * 
      */
     private String value;
@@ -50,7 +50,7 @@ public final class GetDomainTxtGuidResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Host record.
+     * @return (String) Host record.
      * 
      */
     public String rr() {
@@ -60,7 +60,7 @@ public final class GetDomainTxtGuidResult {
         return this.type;
     }
     /**
-     * @return Record the value.
+     * @return (String) Record the value.
      * 
      */
     public String value() {

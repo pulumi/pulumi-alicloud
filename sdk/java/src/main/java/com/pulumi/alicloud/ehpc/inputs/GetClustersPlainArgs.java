@@ -77,14 +77,14 @@ public final class GetClustersPlainArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * The status of the resource. Valid values:
+     * The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the resource. Valid values:
+     * @return The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
      * 
      */
     public Optional<String> status() {
@@ -174,7 +174,7 @@ public final class GetClustersPlainArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param status The status of the resource. Valid values:
+         * @param status The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
          * 
          * @return builder
          * 

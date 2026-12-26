@@ -22,112 +22,112 @@ public final class GetInstancesInstance {
      */
     private List<GetInstancesInstanceAllowedList> allowedLists;
     /**
-     * @return The config the instance.
+     * @return (String) The config the instance.
      * 
      */
     private String config;
     /**
-     * @return The create time of the instance.
+     * @return (String) The create time of the instance.
      * 
      */
     private String createTime;
     /**
-     * @return The deployed type of the instance.
+     * @return (String) The deployed type of the instance.
      * 
      */
     private Integer deployType;
     /**
-     * @return The disk size of the instance.
+     * @return (Int) The disk size of the instance.
      * 
      */
     private Integer diskSize;
     /**
-     * @return The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+     * @return (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
      * 
      */
     private Integer diskType;
     /**
-     * @return The domain point of the instance.
+     * @return (String) The domain point of the instance.
      * 
      */
     private String domainEndpoint;
     /**
-     * @return The peak bandwidth of the instance.
+     * @return (Int) The peak bandwidth of the instance.
      * 
      */
     private Integer eipMax;
     /**
-     * @return The endPoint to access the instance.
+     * @return (String) The endPoint to access the instance.
      * 
      */
     private String endPoint;
     /**
-     * @return The expired time  of the instance.
+     * @return (Int) The expired time  of the instance.
      * 
      */
     private Integer expiredTime;
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     private String id;
     /**
-     * @return The peak value of io of the instance.
+     * @return (Int) The peak value of io of the instance.
      * 
      */
     private Integer ioMax;
     /**
-     * @return The msg retain of the instance.
+     * @return (Int) The msg retain of the instance.
      * 
      */
     private Integer msgRetain;
     /**
-     * @return Name of the instance.
+     * @return (String) Name of the instance.
      * 
      */
     private String name;
     /**
-     * @return The paid type of the instance.
+     * @return (String) The paid type of the instance.
      * 
      */
     private String paidType;
     /**
-     * @return (Available in 1.194.0+) The number of partitions.
+     * @return (Int, Available in 1.194.0+) The number of partitions.
      * 
      */
     private Integer partitionNum;
     /**
-     * @return The SASL domain point of the instance.
+     * @return (String) The SASL domain point of the instance.
      * 
      */
     private String saslDomainEndpoint;
     /**
-     * @return The security group of the instance.
+     * @return (String) The security group of the instance.
      * 
      */
     private String securityGroup;
     /**
-     * @return The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+     * @return (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
      * 
      */
     private Integer serviceStatus;
     /**
-     * @return The kafka openSource version of the instance.
+     * @return (String) The kafka openSource version of the instance.
      * 
      */
     private String serviceVersion;
     /**
-     * @return The spec type of the instance.
+     * @return (String) The spec type of the instance.
      * 
      */
     private String specType;
     /**
-     * @return The SSL domain point of the instance.
+     * @return (String) The SSL domain point of the instance.
      * 
      */
     private String sslDomainEndpoint;
     /**
-     * @return The SSL end point of the instance.
+     * @return (String) The SSL end point of the instance.
      * 
      */
     private String sslEndPoint;
@@ -137,7 +137,7 @@ public final class GetInstancesInstance {
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The max num of topic can be create of the instance.
+     * @return (Int) The max num of topic can be create of the instance.
      * 
      */
     private Integer topicQuota;
@@ -147,17 +147,17 @@ public final class GetInstancesInstance {
      */
     private List<GetInstancesInstanceUpgradeServiceDetailInfo> upgradeServiceDetailInfos;
     /**
-     * @return The ID of attaching VPC to instance.
+     * @return (String) The ID of attaching VPC to instance.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of attaching vswitch to instance.
+     * @return (String) The ID of attaching vswitch to instance.
      * 
      */
     private String vswitchId;
     /**
-     * @return The ID of attaching zone to instance.
+     * @return (String) The ID of attaching zone to instance.
      * 
      */
     private String zoneId;
@@ -171,154 +171,154 @@ public final class GetInstancesInstance {
         return this.allowedLists;
     }
     /**
-     * @return The config the instance.
+     * @return (String) The config the instance.
      * 
      */
     public String config() {
         return this.config;
     }
     /**
-     * @return The create time of the instance.
+     * @return (String) The create time of the instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The deployed type of the instance.
+     * @return (String) The deployed type of the instance.
      * 
      */
     public Integer deployType() {
         return this.deployType;
     }
     /**
-     * @return The disk size of the instance.
+     * @return (Int) The disk size of the instance.
      * 
      */
     public Integer diskSize() {
         return this.diskSize;
     }
     /**
-     * @return The disk type of the instance. 0: efficient cloud disk , 1: SSD.
+     * @return (Int) The disk type of the instance. 0: efficient cloud disk , 1: SSD.
      * 
      */
     public Integer diskType() {
         return this.diskType;
     }
     /**
-     * @return The domain point of the instance.
+     * @return (String) The domain point of the instance.
      * 
      */
     public String domainEndpoint() {
         return this.domainEndpoint;
     }
     /**
-     * @return The peak bandwidth of the instance.
+     * @return (Int) The peak bandwidth of the instance.
      * 
      */
     public Integer eipMax() {
         return this.eipMax;
     }
     /**
-     * @return The endPoint to access the instance.
+     * @return (String) The endPoint to access the instance.
      * 
      */
     public String endPoint() {
         return this.endPoint;
     }
     /**
-     * @return The expired time  of the instance.
+     * @return (Int) The expired time  of the instance.
      * 
      */
     public Integer expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The peak value of io of the instance.
+     * @return (Int) The peak value of io of the instance.
      * 
      */
     public Integer ioMax() {
         return this.ioMax;
     }
     /**
-     * @return The msg retain of the instance.
+     * @return (Int) The msg retain of the instance.
      * 
      */
     public Integer msgRetain() {
         return this.msgRetain;
     }
     /**
-     * @return Name of the instance.
+     * @return (String) Name of the instance.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The paid type of the instance.
+     * @return (String) The paid type of the instance.
      * 
      */
     public String paidType() {
         return this.paidType;
     }
     /**
-     * @return (Available in 1.194.0+) The number of partitions.
+     * @return (Int, Available in 1.194.0+) The number of partitions.
      * 
      */
     public Integer partitionNum() {
         return this.partitionNum;
     }
     /**
-     * @return The SASL domain point of the instance.
+     * @return (String) The SASL domain point of the instance.
      * 
      */
     public String saslDomainEndpoint() {
         return this.saslDomainEndpoint;
     }
     /**
-     * @return The security group of the instance.
+     * @return (String) The security group of the instance.
      * 
      */
     public String securityGroup() {
         return this.securityGroup;
     }
     /**
-     * @return The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
+     * @return (Int) The current status of the instance. -1: unknown status, 0: wait deploy, 1: initializing, 2: preparing, 3 starting, 5: in service, 7: wait upgrade, 8: upgrading, 10: released, 15: freeze, 101: deploy error, 102: upgrade error.
      * 
      */
     public Integer serviceStatus() {
         return this.serviceStatus;
     }
     /**
-     * @return The kafka openSource version of the instance.
+     * @return (String) The kafka openSource version of the instance.
      * 
      */
     public String serviceVersion() {
         return this.serviceVersion;
     }
     /**
-     * @return The spec type of the instance.
+     * @return (String) The spec type of the instance.
      * 
      */
     public String specType() {
         return this.specType;
     }
     /**
-     * @return The SSL domain point of the instance.
+     * @return (String) The SSL domain point of the instance.
      * 
      */
     public String sslDomainEndpoint() {
         return this.sslDomainEndpoint;
     }
     /**
-     * @return The SSL end point of the instance.
+     * @return (String) The SSL end point of the instance.
      * 
      */
     public String sslEndPoint() {
@@ -332,7 +332,7 @@ public final class GetInstancesInstance {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The max num of topic can be create of the instance.
+     * @return (Int) The max num of topic can be create of the instance.
      * 
      */
     public Integer topicQuota() {
@@ -346,21 +346,21 @@ public final class GetInstancesInstance {
         return this.upgradeServiceDetailInfos;
     }
     /**
-     * @return The ID of attaching VPC to instance.
+     * @return (String) The ID of attaching VPC to instance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of attaching vswitch to instance.
+     * @return (String) The ID of attaching vswitch to instance.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The ID of attaching zone to instance.
+     * @return (String) The ID of attaching zone to instance.
      * 
      */
     public String zoneId() {

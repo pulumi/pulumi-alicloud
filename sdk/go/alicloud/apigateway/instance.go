@@ -153,9 +153,9 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+	// (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
 	ConnectCidrBlocks pulumi.StringOutput `pulumi:"connectCidrBlocks"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Indicates whether to delete the IP block that the VPC can access, conflict with `toConnectVpcIpBlock`.
 	DeleteVpcIpBlock pulumi.StringPtrOutput `pulumi:"deleteVpcIpBlock"`
@@ -187,15 +187,15 @@ type Instance struct {
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// Specifies whether IPv6 ingress capability is enabled.
 	Ipv6Enabled pulumi.BoolPtrOutput `pulumi:"ipv6Enabled"`
-	// The payment type of the resource.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
 	PricingCycle pulumi.StringPtrOutput `pulumi:"pricingCycle"`
 	// Specifies whether to skip the WAIT_SWITCH status of instance when modifying instance spec. Works only when instance spec change.
 	SkipWaitSwitch pulumi.BoolPtrOutput `pulumi:"skipWaitSwitch"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Does ipv6 support.
+	// (Bool) Does ipv6 support.
 	SupportIpv6 pulumi.BoolOutput `pulumi:"supportIpv6"`
 	// A list of additional IP block that the VPC integration instance can access, conflict with `deleteVpcIpBlock`. See `toConnectVpcIpBlock` below.
 	ToConnectVpcIpBlocks InstanceToConnectVpcIpBlockArrayOutput `pulumi:"toConnectVpcIpBlocks"`
@@ -251,9 +251,9 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+	// (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
 	ConnectCidrBlocks *string `pulumi:"connectCidrBlocks"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Indicates whether to delete the IP block that the VPC can access, conflict with `toConnectVpcIpBlock`.
 	DeleteVpcIpBlock *string `pulumi:"deleteVpcIpBlock"`
@@ -285,15 +285,15 @@ type instanceState struct {
 	InstanceType *string `pulumi:"instanceType"`
 	// Specifies whether IPv6 ingress capability is enabled.
 	Ipv6Enabled *bool `pulumi:"ipv6Enabled"`
-	// The payment type of the resource.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
 	// The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
 	PricingCycle *string `pulumi:"pricingCycle"`
 	// Specifies whether to skip the WAIT_SWITCH status of instance when modifying instance spec. Works only when instance spec change.
 	SkipWaitSwitch *bool `pulumi:"skipWaitSwitch"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// Does ipv6 support.
+	// (Bool) Does ipv6 support.
 	SupportIpv6 *bool `pulumi:"supportIpv6"`
 	// A list of additional IP block that the VPC integration instance can access, conflict with `deleteVpcIpBlock`. See `toConnectVpcIpBlock` below.
 	ToConnectVpcIpBlocks []InstanceToConnectVpcIpBlock `pulumi:"toConnectVpcIpBlocks"`
@@ -308,9 +308,9 @@ type instanceState struct {
 }
 
 type InstanceState struct {
-	// (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+	// (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
 	ConnectCidrBlocks pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Indicates whether to delete the IP block that the VPC can access, conflict with `toConnectVpcIpBlock`.
 	DeleteVpcIpBlock pulumi.StringPtrInput
@@ -342,15 +342,15 @@ type InstanceState struct {
 	InstanceType pulumi.StringPtrInput
 	// Specifies whether IPv6 ingress capability is enabled.
 	Ipv6Enabled pulumi.BoolPtrInput
-	// The payment type of the resource.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringPtrInput
 	// The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
 	PricingCycle pulumi.StringPtrInput
 	// Specifies whether to skip the WAIT_SWITCH status of instance when modifying instance spec. Works only when instance spec change.
 	SkipWaitSwitch pulumi.BoolPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
-	// Does ipv6 support.
+	// (Bool) Does ipv6 support.
 	SupportIpv6 pulumi.BoolPtrInput
 	// A list of additional IP block that the VPC integration instance can access, conflict with `deleteVpcIpBlock`. See `toConnectVpcIpBlock` below.
 	ToConnectVpcIpBlocks InstanceToConnectVpcIpBlockArrayInput
@@ -405,7 +405,7 @@ type instanceArgs struct {
 	InstanceType *string `pulumi:"instanceType"`
 	// Specifies whether IPv6 ingress capability is enabled.
 	Ipv6Enabled *bool `pulumi:"ipv6Enabled"`
-	// The payment type of the resource.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
 	// The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
 	PricingCycle *string `pulumi:"pricingCycle"`
@@ -455,7 +455,7 @@ type InstanceArgs struct {
 	InstanceType pulumi.StringPtrInput
 	// Specifies whether IPv6 ingress capability is enabled.
 	Ipv6Enabled pulumi.BoolPtrInput
-	// The payment type of the resource.
+	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringInput
 	// The subscription instance is of the subscription year or month type. This parameter is required when the Payment type is PrePaid. The value range is as follows:
 	PricingCycle pulumi.StringPtrInput
@@ -560,12 +560,12 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+// (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
 func (o InstanceOutput) ConnectCidrBlocks() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ConnectCidrBlocks }).(pulumi.StringOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -636,7 +636,7 @@ func (o InstanceOutput) Ipv6Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.Ipv6Enabled }).(pulumi.BoolPtrOutput)
 }
 
-// The payment type of the resource.
+// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -651,12 +651,12 @@ func (o InstanceOutput) SkipWaitSwitch() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.SkipWaitSwitch }).(pulumi.BoolPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Does ipv6 support.
+// (Bool) Does ipv6 support.
 func (o InstanceOutput) SupportIpv6() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.SupportIpv6 }).(pulumi.BoolOutput)
 }

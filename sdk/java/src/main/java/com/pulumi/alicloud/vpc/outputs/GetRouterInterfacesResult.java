@@ -20,54 +20,54 @@ public final class GetRouterInterfacesResult {
      */
     private String id;
     /**
-     * @return A list of router interface IDs.
+     * @return (List) A list of router interface IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of router interfaces. Each element contains the following attributes:
+     * @return A list of router interfaces.
      * 
      */
     private List<GetRouterInterfacesInterface> interfaces;
     private @Nullable String nameRegex;
     /**
-     * @return A list of router interface names.
+     * @return (List) A list of router interface names.
      * 
      */
     private List<String> names;
     /**
-     * @return Peer router interface ID.
+     * @return (String) Peer router interface ID.
      * 
      */
     private @Nullable String oppositeInterfaceId;
     /**
-     * @return Account ID of the owner of the peer router interface.
+     * @return (String) Account ID of the owner of the peer router interface.
      * 
      */
     private @Nullable String oppositeInterfaceOwnerId;
     private @Nullable String outputFile;
     /**
-     * @return Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
+     * @return (String) Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
      * 
      */
     private @Nullable String role;
     /**
-     * @return ID of the VRouter located in the local region.
+     * @return (String) ID of the VRouter located in the local region.
      * 
      */
     private @Nullable String routerId;
     /**
-     * @return Router type in the local region. Possible values: `VRouter` and `VBR`.
+     * @return (String) Router type in the local region. Possible values: `VRouter` and `VBR`.
      * 
      */
     private @Nullable String routerType;
     /**
-     * @return Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
+     * @return (String) Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
      * 
      */
     private @Nullable String specification;
     /**
-     * @return Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
+     * @return (String) Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
      * 
      */
     private @Nullable String status;
@@ -81,14 +81,14 @@ public final class GetRouterInterfacesResult {
         return this.id;
     }
     /**
-     * @return A list of router interface IDs.
+     * @return (List) A list of router interface IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of router interfaces. Each element contains the following attributes:
+     * @return A list of router interfaces.
      * 
      */
     public List<GetRouterInterfacesInterface> interfaces() {
@@ -98,21 +98,21 @@ public final class GetRouterInterfacesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of router interface names.
+     * @return (List) A list of router interface names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return Peer router interface ID.
+     * @return (String) Peer router interface ID.
      * 
      */
     public Optional<String> oppositeInterfaceId() {
         return Optional.ofNullable(this.oppositeInterfaceId);
     }
     /**
-     * @return Account ID of the owner of the peer router interface.
+     * @return (String) Account ID of the owner of the peer router interface.
      * 
      */
     public Optional<String> oppositeInterfaceOwnerId() {
@@ -122,35 +122,35 @@ public final class GetRouterInterfacesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
+     * @return (String) Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
      * 
      */
     public Optional<String> role() {
         return Optional.ofNullable(this.role);
     }
     /**
-     * @return ID of the VRouter located in the local region.
+     * @return (String) ID of the VRouter located in the local region.
      * 
      */
     public Optional<String> routerId() {
         return Optional.ofNullable(this.routerId);
     }
     /**
-     * @return Router type in the local region. Possible values: `VRouter` and `VBR`.
+     * @return (String) Router type in the local region. Possible values: `VRouter` and `VBR`.
      * 
      */
     public Optional<String> routerType() {
         return Optional.ofNullable(this.routerType);
     }
     /**
-     * @return Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
+     * @return (String) Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
      * 
      */
     public Optional<String> specification() {
         return Optional.ofNullable(this.specification);
     }
     /**
-     * @return Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
+     * @return (String) Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
      * 
      */
     public Optional<String> status() {

@@ -132,7 +132,7 @@ public class PublicEndpoint extends com.pulumi.resources.CustomResource {
     }
     /**
      * Network type of the connection address. Valid values:
-     * - Public: Public network.
+     * - `Public`: Public network.
      * 
      */
     @Export(name="netType", refs={String.class}, tree="[0]")
@@ -140,7 +140,7 @@ public class PublicEndpoint extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Network type of the connection address. Valid values:
-     * - Public: Public network.
+     * - `Public`: Public network.
      * 
      */
     public Output<String> netType() {

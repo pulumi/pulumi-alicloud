@@ -47,14 +47,14 @@ public final class DhcpOptionsSetAttachmentState extends com.pulumi.resources.Re
     }
 
     /**
-     * The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+     * (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+     * @return (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -146,7 +146,7 @@ public final class DhcpOptionsSetAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+         * @param status (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class DhcpOptionsSetAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+         * @param status (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
          * 
          * @return builder
          * 

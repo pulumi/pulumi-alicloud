@@ -72,7 +72,7 @@ class GetIndustrialPidOrganizationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Pid Organization names.
+        (List) A list of Pid Organization names.
         """
         return pulumi.get(self, "names")
 
@@ -80,7 +80,7 @@ class GetIndustrialPidOrganizationsResult:
     @pulumi.getter
     def organizations(self) -> Sequence['outputs.GetIndustrialPidOrganizationsOrganizationResult']:
         """
-        A list of Brain Industrial Pid Organizations. Each element contains the following attributes:
+        A list of Brain Industrial Pid Organizations.
         """
         return pulumi.get(self, "organizations")
 

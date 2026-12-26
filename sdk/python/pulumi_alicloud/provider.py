@@ -23,8 +23,8 @@ class ProviderArgs:
                  access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 assume_role: pulumi.Input[Optional['ProviderAssumeRoleArgs']] = None,
                  assume_role_with_oidc: pulumi.Input[Optional['ProviderAssumeRoleWithOidcArgs']] = None,
+                 assume_roles: pulumi.Input[Optional[Sequence[pulumi.Input['ProviderAssumeRoleArgs']]]] = None,
                  client_connect_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  client_read_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  configuration_source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -75,10 +75,10 @@ class ProviderArgs:
             pulumi.set(__self__, "account_id", account_id)
         if account_type is not None:
             pulumi.set(__self__, "account_type", account_type)
-        if assume_role is not None:
-            pulumi.set(__self__, "assume_role", assume_role)
         if assume_role_with_oidc is not None:
             pulumi.set(__self__, "assume_role_with_oidc", assume_role_with_oidc)
+        if assume_roles is not None:
+            pulumi.set(__self__, "assume_roles", assume_roles)
         if client_connect_timeout is not None:
             pulumi.set(__self__, "client_connect_timeout", client_connect_timeout)
         if client_read_timeout is not None:
@@ -178,15 +178,6 @@ class ProviderArgs:
         pulumi.set(self, "account_type", value)
 
     @_builtins.property
-    @pulumi.getter(name="assumeRole")
-    def assume_role(self) -> pulumi.Input[Optional['ProviderAssumeRoleArgs']]:
-        return pulumi.get(self, "assume_role")
-
-    @assume_role.setter
-    def assume_role(self, value: pulumi.Input[Optional['ProviderAssumeRoleArgs']]):
-        pulumi.set(self, "assume_role", value)
-
-    @_builtins.property
     @pulumi.getter(name="assumeRoleWithOidc")
     def assume_role_with_oidc(self) -> pulumi.Input[Optional['ProviderAssumeRoleWithOidcArgs']]:
         return pulumi.get(self, "assume_role_with_oidc")
@@ -194,6 +185,15 @@ class ProviderArgs:
     @assume_role_with_oidc.setter
     def assume_role_with_oidc(self, value: pulumi.Input[Optional['ProviderAssumeRoleWithOidcArgs']]):
         pulumi.set(self, "assume_role_with_oidc", value)
+
+    @_builtins.property
+    @pulumi.getter(name="assumeRoles")
+    def assume_roles(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProviderAssumeRoleArgs']]]]:
+        return pulumi.get(self, "assume_roles")
+
+    @assume_roles.setter
+    def assume_roles(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ProviderAssumeRoleArgs']]]]):
+        pulumi.set(self, "assume_roles", value)
 
     @_builtins.property
     @pulumi.getter(name="clientConnectTimeout")
@@ -461,8 +461,8 @@ class Provider(pulumi.ProviderResource):
                  access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 assume_role: pulumi.Input[Optional[Union['ProviderAssumeRoleArgs', 'ProviderAssumeRoleArgsDict']]] = None,
                  assume_role_with_oidc: pulumi.Input[Optional[Union['ProviderAssumeRoleWithOidcArgs', 'ProviderAssumeRoleWithOidcArgsDict']]] = None,
+                 assume_roles: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProviderAssumeRoleArgs', 'ProviderAssumeRoleArgsDict']]]]] = None,
                  client_connect_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  client_read_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  configuration_source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -545,8 +545,8 @@ class Provider(pulumi.ProviderResource):
                  access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 assume_role: pulumi.Input[Optional[Union['ProviderAssumeRoleArgs', 'ProviderAssumeRoleArgsDict']]] = None,
                  assume_role_with_oidc: pulumi.Input[Optional[Union['ProviderAssumeRoleWithOidcArgs', 'ProviderAssumeRoleWithOidcArgsDict']]] = None,
+                 assume_roles: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProviderAssumeRoleArgs', 'ProviderAssumeRoleArgsDict']]]]] = None,
                  client_connect_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  client_read_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  configuration_source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -582,8 +582,8 @@ class Provider(pulumi.ProviderResource):
             __props__.__dict__["access_key"] = access_key
             __props__.__dict__["account_id"] = account_id
             __props__.__dict__["account_type"] = account_type
-            __props__.__dict__["assume_role"] = pulumi.Output.from_input(assume_role).apply(pulumi.runtime.to_json) if assume_role is not None else None
             __props__.__dict__["assume_role_with_oidc"] = pulumi.Output.from_input(assume_role_with_oidc).apply(pulumi.runtime.to_json) if assume_role_with_oidc is not None else None
+            __props__.__dict__["assume_roles"] = pulumi.Output.from_input(assume_roles).apply(pulumi.runtime.to_json) if assume_roles is not None else None
             __props__.__dict__["client_connect_timeout"] = pulumi.Output.from_input(client_connect_timeout).apply(pulumi.runtime.to_json) if client_connect_timeout is not None else None
             __props__.__dict__["client_read_timeout"] = pulumi.Output.from_input(client_read_timeout).apply(pulumi.runtime.to_json) if client_read_timeout is not None else None
             __props__.__dict__["configuration_source"] = configuration_source

@@ -147,14 +147,14 @@ public class ServiceMonitoringAgentProcess extends com.pulumi.resources.CustomRe
         return this.instanceId;
     }
     /**
-     * The ID of the process.
+     * (String) The ID of the process.
      * 
      */
     @Export(name="processId", refs={String.class}, tree="[0]")
     private Output<String> processId;
 
     /**
-     * @return The ID of the process.
+     * @return (String) The ID of the process.
      * 
      */
     public Output<String> processId() {

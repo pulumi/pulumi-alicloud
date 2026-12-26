@@ -11,8 +11,11 @@ from .acl import *
 from .client_user import *
 from .consumer_group import *
 from .dnat_entry import *
+from .get_consumer_groups import *
 from .get_groups import *
 from .get_instances import *
+from .get_rocket_mq_instances import *
+from .get_rocket_mq_topics import *
 from .get_service import *
 from .get_topics import *
 from .group import *

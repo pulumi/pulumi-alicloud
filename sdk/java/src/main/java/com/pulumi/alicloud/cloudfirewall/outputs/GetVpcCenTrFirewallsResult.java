@@ -16,28 +16,28 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVpcCenTrFirewallsResult {
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private @Nullable String cenId;
     private @Nullable Integer currentPage;
     /**
-     * @return Firewall ID
+     * @return (String) Firewall ID
      * 
      */
     private @Nullable String firewallId;
     /**
-     * @return The name of Cloud Firewall.
+     * @return (String) The name of Cloud Firewall.
      * 
      */
     private @Nullable String firewallName;
     /**
-     * @return The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.&gt; If this parameter is not set, the VPC boundary firewall in all states is queried.
+     * @return (String) The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.&gt; If this parameter is not set, the VPC boundary firewall in all states is queried.
      * 
      */
     private @Nullable String firewallSwitchStatus;
     /**
-     * @return A list of Vpc Cen Tr Firewall Entries. Each element contains the following attributes:
+     * @return A list of Vpc Cen Tr Firewall Entries.
      * 
      */
     private List<GetVpcCenTrFirewallsFirewall> firewalls;
@@ -47,7 +47,7 @@ public final class GetVpcCenTrFirewallsResult {
      */
     private String id;
     /**
-     * @return A list of Vpc Cen Tr Firewall IDs.
+     * @return (List) A list of Vpc Cen Tr Firewall IDs.
      * 
      */
     private List<String> ids;
@@ -55,24 +55,24 @@ public final class GetVpcCenTrFirewallsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The region ID of the transit router instance.
+     * @return (String) The region ID of the transit router instance.
      * 
      */
     private @Nullable String regionNo;
     /**
-     * @return The routing pattern. Value: managed: indicates automatic mode
+     * @return (String) The routing pattern. Value: managed: indicates automatic mode
      * 
      */
     private @Nullable String routeMode;
     /**
-     * @return The ID of the transit router instance.
+     * @return (String) The ID of the transit router instance.
      * 
      */
     private @Nullable String transitRouterId;
 
     private GetVpcCenTrFirewallsResult() {}
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public Optional<String> cenId() {
@@ -82,28 +82,28 @@ public final class GetVpcCenTrFirewallsResult {
         return Optional.ofNullable(this.currentPage);
     }
     /**
-     * @return Firewall ID
+     * @return (String) Firewall ID
      * 
      */
     public Optional<String> firewallId() {
         return Optional.ofNullable(this.firewallId);
     }
     /**
-     * @return The name of Cloud Firewall.
+     * @return (String) The name of Cloud Firewall.
      * 
      */
     public Optional<String> firewallName() {
         return Optional.ofNullable(this.firewallName);
     }
     /**
-     * @return The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.&gt; If this parameter is not set, the VPC boundary firewall in all states is queried.
+     * @return (String) The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.&gt; If this parameter is not set, the VPC boundary firewall in all states is queried.
      * 
      */
     public Optional<String> firewallSwitchStatus() {
         return Optional.ofNullable(this.firewallSwitchStatus);
     }
     /**
-     * @return A list of Vpc Cen Tr Firewall Entries. Each element contains the following attributes:
+     * @return A list of Vpc Cen Tr Firewall Entries.
      * 
      */
     public List<GetVpcCenTrFirewallsFirewall> firewalls() {
@@ -117,7 +117,7 @@ public final class GetVpcCenTrFirewallsResult {
         return this.id;
     }
     /**
-     * @return A list of Vpc Cen Tr Firewall IDs.
+     * @return (List) A list of Vpc Cen Tr Firewall IDs.
      * 
      */
     public List<String> ids() {
@@ -133,21 +133,21 @@ public final class GetVpcCenTrFirewallsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The region ID of the transit router instance.
+     * @return (String) The region ID of the transit router instance.
      * 
      */
     public Optional<String> regionNo() {
         return Optional.ofNullable(this.regionNo);
     }
     /**
-     * @return The routing pattern. Value: managed: indicates automatic mode
+     * @return (String) The routing pattern. Value: managed: indicates automatic mode
      * 
      */
     public Optional<String> routeMode() {
         return Optional.ofNullable(this.routeMode);
     }
     /**
-     * @return The ID of the transit router instance.
+     * @return (String) The ID of the transit router instance.
      * 
      */
     public Optional<String> transitRouterId() {

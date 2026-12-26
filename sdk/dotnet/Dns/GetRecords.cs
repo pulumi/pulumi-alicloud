@@ -160,13 +160,13 @@ namespace Pulumi.AliCloud.Dns
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Record status. Valid items are `ENABLE` and `DISABLE`.
+        /// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `Enable`, `Disable`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
 
         /// <summary>
-        /// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        /// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         /// </summary>
         [Input("type")]
         public string? Type { get; set; }
@@ -228,13 +228,13 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Record status. Valid items are `ENABLE` and `DISABLE`.
+        /// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `Enable`, `Disable`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        /// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Dns
     public sealed class GetRecordsResult
     {
         /// <summary>
-        /// Name of the domain the record belongs to.
+        /// (String) Name of the domain the record belongs to.
         /// </summary>
         public readonly string DomainName;
         public readonly string? HostRecordRegex;
@@ -265,29 +265,29 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of record IDs.
+        /// (List) A list of record IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IsLocked;
         /// <summary>
-        /// ISP line of the record.
+        /// (String) ISP line of the record.
         /// </summary>
         public readonly string? Line;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of records. Each element contains the following attributes:
+        /// A list of records.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRecordsRecordResult> Records;
         /// <summary>
-        /// Status of the record.
+        /// (String) Status of the record.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// Type of the record.
+        /// (String) Type of the record.
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// A list of entire URLs. Each item format as `&lt;host_record&gt;.&lt;domain_name&gt;`.
+        /// (List) A list of entire URLs. Each item format as `&lt;host_record&gt;.&lt;domain_name&gt;`.
         /// </summary>
         public readonly ImmutableArray<string> Urls;
         public readonly string? ValueRegex;

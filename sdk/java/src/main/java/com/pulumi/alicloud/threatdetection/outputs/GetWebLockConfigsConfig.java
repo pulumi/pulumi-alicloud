@@ -11,122 +11,122 @@ import java.util.Objects;
 @CustomType
 public final class GetWebLockConfigsConfig {
     /**
-     * @return The prevention mode.
+     * @return (String) The prevention mode.
      * 
      */
     private String defenceMode;
     /**
-     * @return The directory that has web tamper proofing enabled.
+     * @return (String) The directory that has web tamper proofing enabled.
      * 
      */
     private String dir;
     /**
-     * @return The directory that has web tamper proofing disabled.
+     * @return (String) The directory that has web tamper proofing disabled.
      * 
      */
     private String exclusiveDir;
     /**
-     * @return The file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+     * @return (String) The file that has web tamper proofing disabled.
      * 
      */
     private String exclusiveFile;
     /**
-     * @return The type of the file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+     * @return (String) The type of the file that has web tamper proofing disabled.
      * 
      */
     private String exclusiveFileType;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String id;
     /**
-     * @return The type of the file that has web tamper proofing enabled. **Note:** If the value of `mode` is `whitelist`, this parameter is returned.
+     * @return (String) The type of the file that has web tamper proofing enabled.
      * 
      */
     private String inclusiveFileType;
     /**
-     * @return The local path to the backup files of the protected directory.
+     * @return (String) The local path to the backup files of the protected directory.
      * 
      */
     private String localBackupDir;
     /**
-     * @return The protection mode of web tamper proofing.
+     * @return (String) The protection mode of web tamper proofing.
      * 
      */
     private String mode;
     /**
-     * @return The UUID of the server that has web tamper proofing enabled.
+     * @return (String) The UUID of the server that has web tamper proofing enabled.
      * 
      */
     private String uuid;
 
     private GetWebLockConfigsConfig() {}
     /**
-     * @return The prevention mode.
+     * @return (String) The prevention mode.
      * 
      */
     public String defenceMode() {
         return this.defenceMode;
     }
     /**
-     * @return The directory that has web tamper proofing enabled.
+     * @return (String) The directory that has web tamper proofing enabled.
      * 
      */
     public String dir() {
         return this.dir;
     }
     /**
-     * @return The directory that has web tamper proofing disabled.
+     * @return (String) The directory that has web tamper proofing disabled.
      * 
      */
     public String exclusiveDir() {
         return this.exclusiveDir;
     }
     /**
-     * @return The file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+     * @return (String) The file that has web tamper proofing disabled.
      * 
      */
     public String exclusiveFile() {
         return this.exclusiveFile;
     }
     /**
-     * @return The type of the file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+     * @return (String) The type of the file that has web tamper proofing disabled.
      * 
      */
     public String exclusiveFileType() {
         return this.exclusiveFileType;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type of the file that has web tamper proofing enabled. **Note:** If the value of `mode` is `whitelist`, this parameter is returned.
+     * @return (String) The type of the file that has web tamper proofing enabled.
      * 
      */
     public String inclusiveFileType() {
         return this.inclusiveFileType;
     }
     /**
-     * @return The local path to the backup files of the protected directory.
+     * @return (String) The local path to the backup files of the protected directory.
      * 
      */
     public String localBackupDir() {
         return this.localBackupDir;
     }
     /**
-     * @return The protection mode of web tamper proofing.
+     * @return (String) The protection mode of web tamper proofing.
      * 
      */
     public String mode() {
         return this.mode;
     }
     /**
-     * @return The UUID of the server that has web tamper proofing enabled.
+     * @return (String) The UUID of the server that has web tamper proofing enabled.
      * 
      */
     public String uuid() {

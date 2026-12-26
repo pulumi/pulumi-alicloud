@@ -13,7 +13,7 @@ import (
 
 // This data source provides MountTargets available to the user.
 //
-// > **NOTE**: Available in 1.35.0+
+// > **NOTE:** Available since v1.35.0+.
 //
 // ## Example Usage
 //
@@ -23,20 +23,73 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/nas"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			example, err := nas.GetMountTargets(ctx, &nas.GetMountTargetsArgs{
-//				FileSystemId:    "1a2sc4d",
-//				AccessGroupName: pulumi.StringRef("tf-testAccNasConfig"),
+//			_default, err := nas.GetZones(ctx, &nas.GetZonesArgs{
+//				FileSystemType: pulumi.StringRef("extreme"),
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			ctx.Export("theFirstMountTargetDomain", example.Targets[0].Id)
+//			countSize := len(_default.Zones)
+//			zoneId := _default.Zones[int(countSize-1)].ZoneId()
+//			exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String("terraform-example"),
+//				CidrBlock: pulumi.String("172.17.3.0/24"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+//				VswitchName: exampleNetwork.VpcName,
+//				CidrBlock:   exampleNetwork.CidrBlock,
+//				VpcId:       exampleNetwork.ID(),
+//				ZoneId:      pulumi.String(zoneId),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleFileSystem, err := nas.NewFileSystem(ctx, "example", &nas.FileSystemArgs{
+//				ProtocolType:   pulumi.String("NFS"),
+//				StorageType:    pulumi.String("advance"),
+//				FileSystemType: pulumi.String("extreme"),
+//				Capacity:       pulumi.Int(100),
+//				ZoneId:         pulumi.String(zoneId),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleAccessGroup, err := nas.NewAccessGroup(ctx, "example", &nas.AccessGroupArgs{
+//				AccessGroupName: pulumi.String("access_group_xxx"),
+//				AccessGroupType: pulumi.String("Vpc"),
+//				Description:     pulumi.String("test_access_group"),
+//				FileSystemType:  pulumi.String("extreme"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleMountTarget, err := nas.NewMountTarget(ctx, "example", &nas.MountTargetArgs{
+//				FileSystemId:    exampleFileSystem.ID(),
+//				AccessGroupName: exampleAccessGroup.AccessGroupName,
+//				VswitchId:       exampleSwitch.ID(),
+//				VpcId:           exampleNetwork.ID(),
+//				NetworkType:     exampleAccessGroup.AccessGroupType,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example := nas.GetMountTargetsOutput(ctx, nas.GetMountTargetsOutputArgs{
+//				FileSystemId:    exampleFileSystem.ID(),
+//				AccessGroupName: exampleMountTarget.AccessGroupName,
+//			}, nil)
+//			ctx.Export("theFirstMountTargetDomain", example.ApplyT(func(example nas.GetMountTargetsResult) (*string, error) {
+//				return example.Targets[0].Id, nil
+//			}).(pulumi.StringPtrOutput))
 //			return nil
 //		})
 //	}
@@ -64,7 +117,8 @@ type GetMountTargetsArgs struct {
 	//
 	// Deprecated: Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.
 	MountTargetDomain *string `pulumi:"mountTargetDomain"`
-	// Filter results by a specific NetworkType.
+	// Filter results by a specific network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType *string `pulumi:"networkType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
@@ -82,31 +136,31 @@ type GetMountTargetsArgs struct {
 
 // A collection of values returned by getMountTargets.
 type GetMountTargetsResult struct {
-	// AccessGroup of The MountTarget.
+	// (String) AccessGroup of The MountTarget.
 	AccessGroupName *string `pulumi:"accessGroupName"`
 	FileSystemId    string  `pulumi:"fileSystemId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of MountTargetDomain.
+	// (List) A list of MountTargetDomain.
 	Ids []string `pulumi:"ids"`
-	// MountTargetDomain of the MountTarget.
+	// (String) MountTargetDomain of the MountTarget.
 	//
 	// Deprecated: Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.
 	MountTargetDomain *string `pulumi:"mountTargetDomain"`
-	// (Available 1.95.0+) NetworkType of The MountTarget.
+	// (String, Available 1.95.0+) NetworkType of The MountTarget.
 	NetworkType *string `pulumi:"networkType"`
 	OutputFile  *string `pulumi:"outputFile"`
-	// (Available 1.95.0+) The status of the mount target.
+	// (String, Available 1.95.0+) The status of the mount target.
 	Status *string `pulumi:"status"`
-	// A list of MountTargetDomains. Each element contains the following attributes:
+	// A list of MountTargetDomains.
 	Targets []GetMountTargetsTarget `pulumi:"targets"`
-	// Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
+	// (String) Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.
 	Type *string `pulumi:"type"`
-	// VpcId of The MountTarget.
+	// (String) VpcId of The MountTarget.
 	VpcId *string `pulumi:"vpcId"`
-	// VSwitchId of The MountTarget.
+	// (String) VSwitchId of The MountTarget.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -127,7 +181,8 @@ type GetMountTargetsOutputArgs struct {
 	//
 	// Deprecated: Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.
 	MountTargetDomain pulumi.StringPtrInput `pulumi:"mountTargetDomain"`
-	// Filter results by a specific NetworkType.
+	// Filter results by a specific network type. Supported values:
+	// - `Vpc`: Virtual Private Cloud.
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
@@ -162,7 +217,7 @@ func (o GetMountTargetsResultOutput) ToGetMountTargetsResultOutputWithContext(ct
 	return o
 }
 
-// AccessGroup of The MountTarget.
+// (String) AccessGroup of The MountTarget.
 func (o GetMountTargetsResultOutput) AccessGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.AccessGroupName }).(pulumi.StringPtrOutput)
 }
@@ -176,19 +231,19 @@ func (o GetMountTargetsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of MountTargetDomain.
+// (List) A list of MountTargetDomain.
 func (o GetMountTargetsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// MountTargetDomain of the MountTarget.
+// (String) MountTargetDomain of the MountTarget.
 //
 // Deprecated: Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.
 func (o GetMountTargetsResultOutput) MountTargetDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.MountTargetDomain }).(pulumi.StringPtrOutput)
 }
 
-// (Available 1.95.0+) NetworkType of The MountTarget.
+// (String, Available 1.95.0+) NetworkType of The MountTarget.
 func (o GetMountTargetsResultOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
@@ -197,29 +252,29 @@ func (o GetMountTargetsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// (Available 1.95.0+) The status of the mount target.
+// (String, Available 1.95.0+) The status of the mount target.
 func (o GetMountTargetsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of MountTargetDomains. Each element contains the following attributes:
+// A list of MountTargetDomains.
 func (o GetMountTargetsResultOutput) Targets() GetMountTargetsTargetArrayOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) []GetMountTargetsTarget { return v.Targets }).(GetMountTargetsTargetArrayOutput)
 }
 
-// Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
+// (String) Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
 //
 // Deprecated: Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.
 func (o GetMountTargetsResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// VpcId of The MountTarget.
+// (String) VpcId of The MountTarget.
 func (o GetMountTargetsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// VSwitchId of The MountTarget.
+// (String) VSwitchId of The MountTarget.
 func (o GetMountTargetsResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMountTargetsResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

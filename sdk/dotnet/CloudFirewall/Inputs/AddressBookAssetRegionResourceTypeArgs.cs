@@ -13,7 +13,9 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
     public sealed class AddressBookAssetRegionResourceTypeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The region ID of the assets. Set the value to `All` to specify all the regions. **NOTE:** `AssetRegionId` cannot be modified after the Address Book is created.
+        /// The region ID of the assets. Set the value to `All` to specify all the regions.
+        /// 
+        /// &gt; **NOTE:** `AssetRegionId` cannot be modified after the Address Book is created.
         /// </summary>
         [Input("assetRegionId")]
         public Input<string>? AssetRegionId { get; set; }

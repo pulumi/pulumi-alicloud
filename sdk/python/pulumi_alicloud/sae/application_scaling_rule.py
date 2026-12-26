@@ -38,7 +38,7 @@ class ApplicationScalingRuleArgs:
         :param pulumi.Input[_builtins.int] min_ready_instance_ratio: The min ready instance ratio.
         :param pulumi.Input[_builtins.int] min_ready_instances: The min ready instances.
         :param pulumi.Input[_builtins.bool] scaling_rule_enable: True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
-        :param pulumi.Input['ApplicationScalingRuleScalingRuleMetricArgs'] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below.
+        :param pulumi.Input['ApplicationScalingRuleScalingRuleMetricArgs'] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below. At least one of `scaling_rule_metric` and `scaling_rule_timer` must be specified.
         :param pulumi.Input['ApplicationScalingRuleScalingRuleTimerArgs'] scaling_rule_timer: Configuration of Timing Resilient Policies. See `scaling_rule_timer` below.
         """
         pulumi.set(__self__, "app_id", app_id)
@@ -131,7 +131,7 @@ class ApplicationScalingRuleArgs:
     @pulumi.getter(name="scalingRuleMetric")
     def scaling_rule_metric(self) -> pulumi.Input[Optional['ApplicationScalingRuleScalingRuleMetricArgs']]:
         """
-        Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below.
+        Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below. At least one of `scaling_rule_metric` and `scaling_rule_timer` must be specified.
         """
         return pulumi.get(self, "scaling_rule_metric")
 
@@ -170,7 +170,7 @@ class _ApplicationScalingRuleState:
         :param pulumi.Input[_builtins.int] min_ready_instance_ratio: The min ready instance ratio.
         :param pulumi.Input[_builtins.int] min_ready_instances: The min ready instances.
         :param pulumi.Input[_builtins.bool] scaling_rule_enable: True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
-        :param pulumi.Input['ApplicationScalingRuleScalingRuleMetricArgs'] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below.
+        :param pulumi.Input['ApplicationScalingRuleScalingRuleMetricArgs'] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below. At least one of `scaling_rule_metric` and `scaling_rule_timer` must be specified.
         :param pulumi.Input[_builtins.str] scaling_rule_name: The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
         :param pulumi.Input['ApplicationScalingRuleScalingRuleTimerArgs'] scaling_rule_timer: Configuration of Timing Resilient Policies. See `scaling_rule_timer` below.
         :param pulumi.Input[_builtins.str] scaling_rule_type: Flexible strategy type. Valid values: `mix`, `timing` and `metric`.
@@ -244,7 +244,7 @@ class _ApplicationScalingRuleState:
     @pulumi.getter(name="scalingRuleMetric")
     def scaling_rule_metric(self) -> pulumi.Input[Optional['ApplicationScalingRuleScalingRuleMetricArgs']]:
         """
-        Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below.
+        Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below. At least one of `scaling_rule_metric` and `scaling_rule_timer` must be specified.
         """
         return pulumi.get(self, "scaling_rule_metric")
 
@@ -425,7 +425,7 @@ class ApplicationScalingRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_ready_instance_ratio: The min ready instance ratio.
         :param pulumi.Input[_builtins.int] min_ready_instances: The min ready instances.
         :param pulumi.Input[_builtins.bool] scaling_rule_enable: True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
-        :param pulumi.Input[Union['ApplicationScalingRuleScalingRuleMetricArgs', 'ApplicationScalingRuleScalingRuleMetricArgsDict', 'outputs.ApplicationScalingRuleScalingRuleMetric']] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below.
+        :param pulumi.Input[Union['ApplicationScalingRuleScalingRuleMetricArgs', 'ApplicationScalingRuleScalingRuleMetricArgsDict', 'outputs.ApplicationScalingRuleScalingRuleMetric']] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below. At least one of `scaling_rule_metric` and `scaling_rule_timer` must be specified.
         :param pulumi.Input[_builtins.str] scaling_rule_name: The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
         :param pulumi.Input[Union['ApplicationScalingRuleScalingRuleTimerArgs', 'ApplicationScalingRuleScalingRuleTimerArgsDict', 'outputs.ApplicationScalingRuleScalingRuleTimer']] scaling_rule_timer: Configuration of Timing Resilient Policies. See `scaling_rule_timer` below.
         :param pulumi.Input[_builtins.str] scaling_rule_type: Flexible strategy type. Valid values: `mix`, `timing` and `metric`.
@@ -626,7 +626,7 @@ class ApplicationScalingRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_ready_instance_ratio: The min ready instance ratio.
         :param pulumi.Input[_builtins.int] min_ready_instances: The min ready instances.
         :param pulumi.Input[_builtins.bool] scaling_rule_enable: True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
-        :param pulumi.Input[Union['ApplicationScalingRuleScalingRuleMetricArgs', 'ApplicationScalingRuleScalingRuleMetricArgsDict', 'outputs.ApplicationScalingRuleScalingRuleMetric']] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below.
+        :param pulumi.Input[Union['ApplicationScalingRuleScalingRuleMetricArgs', 'ApplicationScalingRuleScalingRuleMetricArgsDict', 'outputs.ApplicationScalingRuleScalingRuleMetric']] scaling_rule_metric: Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below. At least one of `scaling_rule_metric` and `scaling_rule_timer` must be specified.
         :param pulumi.Input[_builtins.str] scaling_rule_name: The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
         :param pulumi.Input[Union['ApplicationScalingRuleScalingRuleTimerArgs', 'ApplicationScalingRuleScalingRuleTimerArgsDict', 'outputs.ApplicationScalingRuleScalingRuleTimer']] scaling_rule_timer: Configuration of Timing Resilient Policies. See `scaling_rule_timer` below.
         :param pulumi.Input[_builtins.str] scaling_rule_type: Flexible strategy type. Valid values: `mix`, `timing` and `metric`.
@@ -703,7 +703,7 @@ class ApplicationScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="scalingRuleMetric")
     def scaling_rule_metric(self) -> pulumi.Output[Optional['outputs.ApplicationScalingRuleScalingRuleMetric']]:
         """
-        Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below.
+        Monitor the configuration of the indicator elasticity strategy. See `scaling_rule_metric` below. At least one of `scaling_rule_metric` and `scaling_rule_timer` must be specified.
         """
         return pulumi.get(self, "scaling_rule_metric")
 

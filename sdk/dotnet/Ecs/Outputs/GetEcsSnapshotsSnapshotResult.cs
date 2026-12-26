@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// The time when the snapshot was created.
+        /// (String) The time when the snapshot was created.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// The description of the snapshot.
+        /// (String) The description of the snapshot.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the source disk.
+        /// (String) The ID of the source disk.
         /// </summary>
         public readonly string DiskId;
         /// <summary>
@@ -34,31 +34,31 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly bool Encrypted;
         /// <summary>
-        /// The ID of the Snapshot.
+        /// (String) The ID of the Snapshot.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the instant access feature is enabled.
+        /// (Bool) Indicates whether the instant access feature is enabled.
         /// </summary>
         public readonly bool InstantAccess;
         /// <summary>
-        /// Indicates the validity period of the instant access feature.
+        /// (Int) Indicates the validity period of the instant access feature.
         /// </summary>
         public readonly int InstantAccessRetentionDays;
         /// <summary>
-        /// The name of the snapshot.
+        /// (String) The name of the snapshot.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The product code of the Alibaba Cloud Marketplace image.
+        /// (String) The product code of the Alibaba Cloud Marketplace image.
         /// </summary>
         public readonly string ProductCode;
         /// <summary>
-        /// The progress of the snapshot creation task.
+        /// (String) The progress of the snapshot creation task.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// The amount of remaining time required to create the snapshot.
+        /// (Int) The amount of remaining time required to create the snapshot.
         /// </summary>
         public readonly int RemainTime;
         /// <summary>
@@ -66,11 +66,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The retention period of the automatic snapshot.
+        /// (Int) The retention period of the automatic snapshot.
         /// </summary>
         public readonly int RetentionDays;
         /// <summary>
-        /// The ID of the snapshot.
+        /// (String) The ID of the snapshot.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string SnapshotName;
         /// <summary>
-        /// The serial number of the snapshot.
+        /// (String) The serial number of the snapshot.
         /// </summary>
         public readonly string SnapshotSn;
         /// <summary>
@@ -86,11 +86,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string SnapshotType;
         /// <summary>
-        /// The ID of the source disk.
+        /// (String) The ID of the source disk.
         /// </summary>
         public readonly string SourceDiskId;
         /// <summary>
-        /// The capacity of the source disk.
+        /// (String) The capacity of the source disk.
         /// </summary>
         public readonly string SourceDiskSize;
         /// <summary>
@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string SourceDiskType;
         /// <summary>
-        /// The category of the source disk.
+        /// (String) The category of the source disk.
         /// </summary>
         public readonly string SourceStorageType;
         /// <summary>

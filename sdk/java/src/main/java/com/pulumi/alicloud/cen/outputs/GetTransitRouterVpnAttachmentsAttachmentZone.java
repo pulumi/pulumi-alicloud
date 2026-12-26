@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterVpnAttachmentsAttachmentZone {
     /**
-     * @return The zone ID of the read-only instance.
+     * @return (String) The zone ID of the read-only instance.
      * 
      */
     private String zoneId;
 
     private GetTransitRouterVpnAttachmentsAttachmentZone() {}
     /**
-     * @return The zone ID of the read-only instance.
+     * @return (String) The zone ID of the read-only instance.
      * 
      */
     public String zoneId() {

@@ -18,14 +18,14 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
     public static final NasFileSystemArgs Empty = new NasFileSystemArgs();
 
     /**
-     * The description of nas file system.
+     * Description of the NAS file system.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of nas file system.
+     * @return Description of the NAS file system.
      * 
      */
     public Optional<Output<String>> description() {
@@ -63,14 +63,20 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of nas file system.
+     * Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      * 
      */
     @Import(name="nasFileSystemName")
     private @Nullable Output<String> nasFileSystemName;
 
     /**
-     * @return The name of nas file system.
+     * @return Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      * 
      */
     public Optional<Output<String>> nasFileSystemName() {
@@ -78,14 +84,14 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of office site.
+     * Workspace ID.
      * 
      */
     @Import(name="officeSiteId", required=true)
     private Output<String> officeSiteId;
 
     /**
-     * @return The ID of office site.
+     * @return Workspace ID.
      * 
      */
     public Output<String> officeSiteId() {
@@ -137,7 +143,7 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of nas file system.
+         * @param description Description of the NAS file system.
          * 
          * @return builder
          * 
@@ -148,7 +154,7 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of nas file system.
+         * @param description Description of the NAS file system.
          * 
          * @return builder
          * 
@@ -200,7 +206,10 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nasFileSystemName The name of nas file system.
+         * @param nasFileSystemName Name of the NAS file system. The file name must follow these rules:
+         * - Length: 2 to 128 English or Chinese characters.
+         * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+         * - Can include numbers, underscores (_), or hyphens (-).
          * 
          * @return builder
          * 
@@ -211,7 +220,10 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nasFileSystemName The name of nas file system.
+         * @param nasFileSystemName Name of the NAS file system. The file name must follow these rules:
+         * - Length: 2 to 128 English or Chinese characters.
+         * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+         * - Can include numbers, underscores (_), or hyphens (-).
          * 
          * @return builder
          * 
@@ -221,7 +233,7 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param officeSiteId The ID of office site.
+         * @param officeSiteId Workspace ID.
          * 
          * @return builder
          * 
@@ -232,7 +244,7 @@ public final class NasFileSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param officeSiteId The ID of office site.
+         * @param officeSiteId Workspace ID.
          * 
          * @return builder
          * 

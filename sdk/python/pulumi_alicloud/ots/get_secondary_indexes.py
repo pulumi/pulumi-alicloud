@@ -65,7 +65,7 @@ class GetSecondaryIndexesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of secondary index IDs.
+        (List) A list of secondary index IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -73,7 +73,7 @@ class GetSecondaryIndexesResult:
     @pulumi.getter
     def indexes(self) -> Sequence['outputs.GetSecondaryIndexesIndexResult']:
         """
-        A list of indexes. Each element contains the following attributes:
+        A list of indexes.
         """
         return pulumi.get(self, "indexes")
 
@@ -81,7 +81,7 @@ class GetSecondaryIndexesResult:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The OTS instance name.
+        (String) The OTS instance name.
         """
         return pulumi.get(self, "instance_name")
 
@@ -94,7 +94,7 @@ class GetSecondaryIndexesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of secondary index  names.
+        (List) A list of secondary index  names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetSecondaryIndexesResult:
     @pulumi.getter(name="tableName")
     def table_name(self) -> _builtins.str:
         """
-        The table name of the OTS which could not be changed.
+        (String) The table name of the OTS which could not be changed.
         """
         return pulumi.get(self, "table_name")
 
@@ -135,11 +135,11 @@ def get_secondary_indexes(ids: Optional[Sequence[_builtins.str]] = None,
                           table_name: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSecondaryIndexesResult:
     """
-    This data source provides the ots secondary index of the current Alibaba Cloud user.
+    This data source provides the ots secondary indexes of the current Alibaba Cloud user.
 
     For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0.
 
     ## Example Usage
 
@@ -186,11 +186,11 @@ def get_secondary_indexes_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inpu
                                  table_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecondaryIndexesResult]:
     """
-    This data source provides the ots secondary index of the current Alibaba Cloud user.
+    This data source provides the ots secondary indexes of the current Alibaba Cloud user.
 
     For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0.
 
     ## Example Usage
 

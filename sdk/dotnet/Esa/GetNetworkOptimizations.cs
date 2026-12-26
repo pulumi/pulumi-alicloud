@@ -316,11 +316,11 @@ namespace Pulumi.AliCloud.Esa
     public sealed class GetNetworkOptimizationsResult
     {
         /// <summary>
-        /// The ID of the Configuration.
+        /// (String) The ID of the Configuration.
         /// </summary>
         public readonly string? ConfigId;
         /// <summary>
-        /// The type of the Configuration.
+        /// (String) The type of the Configuration.
         /// </summary>
         public readonly string? ConfigType;
         /// <summary>
@@ -330,21 +330,21 @@ namespace Pulumi.AliCloud.Esa
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Network Optimization names.
+        /// (List) A list of Network Optimization names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// A list of Network Optimizations. Each element contains the following attributes:
+        /// A list of Network Optimizations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkOptimizationsOptimizationResult> Optimizations;
         public readonly string? OutputFile;
         /// <summary>
-        /// Rule name.
+        /// (String) Rule name.
         /// </summary>
         public readonly string? RuleName;
         public readonly string SiteId;
         /// <summary>
-        /// The version of the site.
+        /// (Int) The version of the site.
         /// </summary>
         public readonly int? SiteVersion;
 

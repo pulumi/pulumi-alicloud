@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The type of the associated resource.
+        /// The type of the associated resource. Valid values `VSwitch`. `ResourceType` and `ResourceId` need to be specified at the same time to take effect.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// The state of the associated resource.
+        /// The state of the network ACL. Valid values: `Available` and `Modifying`.
         /// </summary>
         public readonly string Status;
 

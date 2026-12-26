@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.Ga
         public string? AcceleratorId { get; set; }
 
         /// <summary>
-        /// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        /// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         /// </summary>
         [Input("domain")]
         public string? Domain { get; set; }
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? AcceleratorId { get; set; }
 
         /// <summary>
-        /// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        /// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
@@ -283,15 +283,15 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetDomainsResult
     {
         /// <summary>
-        /// The ID of the global acceleration instance.
+        /// (String) The ID of the global acceleration instance.
         /// </summary>
         public readonly string? AcceleratorId;
         /// <summary>
-        /// The accelerated domain name to be added.
+        /// (String) The accelerated domain name to be added.
         /// </summary>
         public readonly string? Domain;
         /// <summary>
-        /// A list of Domain Entries. Each element contains the following attributes:
+        /// A list of Domain Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainResult> Domains;
         /// <summary>
@@ -303,7 +303,7 @@ namespace Pulumi.AliCloud.Ga
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string? Status;
 

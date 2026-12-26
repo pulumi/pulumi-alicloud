@@ -51,14 +51,14 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -67,7 +67,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
     /**
      * The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Import(name="ipamPoolAllocationDescription")
@@ -75,7 +75,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
     /**
      * @return The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Optional<Output<String>> ipamPoolAllocationDescription() {
@@ -84,7 +84,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
     /**
      * The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="ipamPoolAllocationName")
@@ -92,7 +92,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
     /**
      * @return The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> ipamPoolAllocationName() {
@@ -115,7 +115,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+     * (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
      * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      * 
      */
@@ -123,7 +123,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
     private @Nullable Output<String> regionId;
 
     /**
-     * @return When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+     * @return (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
      * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      * 
      */
@@ -132,14 +132,14 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The status of the instance. Value:
+     * (String) The status of the instance. Value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the instance. Value:
+     * @return (String) The status of the instance. Value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -224,7 +224,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime Instance creation time.
+         * @param createTime (String) Instance creation time.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime Instance creation time.
+         * @param createTime (String) Instance creation time.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
         /**
          * @param ipamPoolAllocationDescription The description of the ipam pool alloctaion.
-         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
         /**
          * @param ipamPoolAllocationDescription The description of the ipam pool alloctaion.
-         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
         /**
          * @param ipamPoolAllocationName The name of the ipam pool allocation.
-         * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
 
         /**
          * @param ipamPoolAllocationName The name of the ipam pool allocation.
-         * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+         * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param regionId When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+         * @param regionId (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
          * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
          * 
          * @return builder
@@ -324,7 +324,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param regionId When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+         * @param regionId (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
          * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
          * 
          * @return builder
@@ -335,7 +335,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the instance. Value:
+         * @param status (String) The status of the instance. Value:
          * 
          * @return builder
          * 
@@ -346,7 +346,7 @@ public final class IpamIpamPoolAllocationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the instance. Value:
+         * @param status (String) The status of the instance. Value:
          * 
          * @return builder
          * 

@@ -84,11 +84,11 @@ type Domain struct {
 
 	// The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 	ClusterType pulumi.StringPtrOutput `pulumi:"clusterType"`
-	// The CNAME record assigned by the WAF instance to the specified domain.
+	// (String) The CNAME record assigned by the WAF instance to the specified domain.
 	Cname pulumi.StringOutput `pulumi:"cname"`
-	// The connection timeout for WAF exclusive clusters. Unit: seconds.
+	// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
 	ConnectionTime pulumi.IntPtrOutput `pulumi:"connectionTime"`
-	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
 	//
 	// Deprecated: Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
 	Domain pulumi.StringOutput `pulumi:"domain"`
@@ -98,12 +98,12 @@ type Domain struct {
 	Http2Ports pulumi.StringArrayOutput `pulumi:"http2Ports"`
 	// List of the HTTP ports.
 	HttpPorts pulumi.StringArrayOutput `pulumi:"httpPorts"`
-	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
 	// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
 	HttpToUserIp pulumi.StringPtrOutput `pulumi:"httpToUserIp"`
 	// List of the HTTPS ports.
 	HttpsPorts pulumi.StringArrayOutput `pulumi:"httpsPorts"`
-	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 	HttpsRedirect pulumi.StringPtrOutput `pulumi:"httpsRedirect"`
 	// The ID of the WAF instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -111,17 +111,15 @@ type Domain struct {
 	IsAccessProduct pulumi.StringOutput `pulumi:"isAccessProduct"`
 	// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 	LoadBalancing pulumi.StringPtrOutput `pulumi:"loadBalancing"`
-	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-	// * key: The key of label
-	// * value: The value of label
+	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
 	LogHeaders DomainLogHeaderArrayOutput `pulumi:"logHeaders"`
-	// The read timeout of a WAF exclusive cluster. Unit: seconds.
+	// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
 	ReadTime pulumi.IntPtrOutput `pulumi:"readTime"`
 	// The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// List of the IP address or domain of the origin server to which the specified domain points.
 	SourceIps pulumi.StringArrayOutput `pulumi:"sourceIps"`
-	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
 	WriteTime pulumi.IntPtrOutput `pulumi:"writeTime"`
 }
 
@@ -163,11 +161,11 @@ func GetDomain(ctx *pulumi.Context,
 type domainState struct {
 	// The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 	ClusterType *string `pulumi:"clusterType"`
-	// The CNAME record assigned by the WAF instance to the specified domain.
+	// (String) The CNAME record assigned by the WAF instance to the specified domain.
 	Cname *string `pulumi:"cname"`
-	// The connection timeout for WAF exclusive clusters. Unit: seconds.
+	// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
 	ConnectionTime *int `pulumi:"connectionTime"`
-	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
 	//
 	// Deprecated: Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
 	Domain *string `pulumi:"domain"`
@@ -177,12 +175,12 @@ type domainState struct {
 	Http2Ports []string `pulumi:"http2Ports"`
 	// List of the HTTP ports.
 	HttpPorts []string `pulumi:"httpPorts"`
-	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
 	// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
 	HttpToUserIp *string `pulumi:"httpToUserIp"`
 	// List of the HTTPS ports.
 	HttpsPorts []string `pulumi:"httpsPorts"`
-	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 	HttpsRedirect *string `pulumi:"httpsRedirect"`
 	// The ID of the WAF instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -190,28 +188,26 @@ type domainState struct {
 	IsAccessProduct *string `pulumi:"isAccessProduct"`
 	// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 	LoadBalancing *string `pulumi:"loadBalancing"`
-	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-	// * key: The key of label
-	// * value: The value of label
+	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
 	LogHeaders []DomainLogHeader `pulumi:"logHeaders"`
-	// The read timeout of a WAF exclusive cluster. Unit: seconds.
+	// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
 	ReadTime *int `pulumi:"readTime"`
 	// The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// List of the IP address or domain of the origin server to which the specified domain points.
 	SourceIps []string `pulumi:"sourceIps"`
-	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
 	WriteTime *int `pulumi:"writeTime"`
 }
 
 type DomainState struct {
 	// The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 	ClusterType pulumi.StringPtrInput
-	// The CNAME record assigned by the WAF instance to the specified domain.
+	// (String) The CNAME record assigned by the WAF instance to the specified domain.
 	Cname pulumi.StringPtrInput
-	// The connection timeout for WAF exclusive clusters. Unit: seconds.
+	// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
 	ConnectionTime pulumi.IntPtrInput
-	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
 	//
 	// Deprecated: Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
 	Domain pulumi.StringPtrInput
@@ -221,12 +217,12 @@ type DomainState struct {
 	Http2Ports pulumi.StringArrayInput
 	// List of the HTTP ports.
 	HttpPorts pulumi.StringArrayInput
-	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
 	// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
 	HttpToUserIp pulumi.StringPtrInput
 	// List of the HTTPS ports.
 	HttpsPorts pulumi.StringArrayInput
-	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 	HttpsRedirect pulumi.StringPtrInput
 	// The ID of the WAF instance.
 	InstanceId pulumi.StringPtrInput
@@ -234,17 +230,15 @@ type DomainState struct {
 	IsAccessProduct pulumi.StringPtrInput
 	// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 	LoadBalancing pulumi.StringPtrInput
-	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-	// * key: The key of label
-	// * value: The value of label
+	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
 	LogHeaders DomainLogHeaderArrayInput
-	// The read timeout of a WAF exclusive cluster. Unit: seconds.
+	// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
 	ReadTime pulumi.IntPtrInput
 	// The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// List of the IP address or domain of the origin server to which the specified domain points.
 	SourceIps pulumi.StringArrayInput
-	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
 	WriteTime pulumi.IntPtrInput
 }
 
@@ -261,9 +255,9 @@ func DomainExists(ctx *pulumi.Context,
 type domainArgs struct {
 	// The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 	ClusterType *string `pulumi:"clusterType"`
-	// The connection timeout for WAF exclusive clusters. Unit: seconds.
+	// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
 	ConnectionTime *int `pulumi:"connectionTime"`
-	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
 	//
 	// Deprecated: Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
 	Domain *string `pulumi:"domain"`
@@ -273,12 +267,12 @@ type domainArgs struct {
 	Http2Ports []string `pulumi:"http2Ports"`
 	// List of the HTTP ports.
 	HttpPorts []string `pulumi:"httpPorts"`
-	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
 	// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
 	HttpToUserIp *string `pulumi:"httpToUserIp"`
 	// List of the HTTPS ports.
 	HttpsPorts []string `pulumi:"httpsPorts"`
-	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 	HttpsRedirect *string `pulumi:"httpsRedirect"`
 	// The ID of the WAF instance.
 	InstanceId string `pulumi:"instanceId"`
@@ -286,17 +280,15 @@ type domainArgs struct {
 	IsAccessProduct string `pulumi:"isAccessProduct"`
 	// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 	LoadBalancing *string `pulumi:"loadBalancing"`
-	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-	// * key: The key of label
-	// * value: The value of label
+	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
 	LogHeaders []DomainLogHeader `pulumi:"logHeaders"`
-	// The read timeout of a WAF exclusive cluster. Unit: seconds.
+	// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
 	ReadTime *int `pulumi:"readTime"`
 	// The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// List of the IP address or domain of the origin server to which the specified domain points.
 	SourceIps []string `pulumi:"sourceIps"`
-	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
 	WriteTime *int `pulumi:"writeTime"`
 }
 
@@ -304,9 +296,9 @@ type domainArgs struct {
 type DomainArgs struct {
 	// The type of the WAF cluster. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
 	ClusterType pulumi.StringPtrInput
-	// The connection timeout for WAF exclusive clusters. Unit: seconds.
+	// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
 	ConnectionTime pulumi.IntPtrInput
-	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+	// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
 	//
 	// Deprecated: Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
 	Domain pulumi.StringPtrInput
@@ -316,12 +308,12 @@ type DomainArgs struct {
 	Http2Ports pulumi.StringArrayInput
 	// List of the HTTP ports.
 	HttpPorts pulumi.StringArrayInput
-	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+	// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
 	// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
 	HttpToUserIp pulumi.StringPtrInput
 	// List of the HTTPS ports.
 	HttpsPorts pulumi.StringArrayInput
-	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+	// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 	HttpsRedirect pulumi.StringPtrInput
 	// The ID of the WAF instance.
 	InstanceId pulumi.StringInput
@@ -329,17 +321,15 @@ type DomainArgs struct {
 	IsAccessProduct pulumi.StringInput
 	// The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
 	LoadBalancing pulumi.StringPtrInput
-	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-	// * key: The key of label
-	// * value: The value of label
+	// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
 	LogHeaders DomainLogHeaderArrayInput
-	// The read timeout of a WAF exclusive cluster. Unit: seconds.
+	// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
 	ReadTime pulumi.IntPtrInput
 	// The ID of the resource group to which the queried domain belongs in Resource Management. By default, no value is specified, indicating that the domain belongs to the default resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// List of the IP address or domain of the origin server to which the specified domain points.
 	SourceIps pulumi.StringArrayInput
-	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+	// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
 	WriteTime pulumi.IntPtrInput
 }
 
@@ -435,17 +425,17 @@ func (o DomainOutput) ClusterType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.ClusterType }).(pulumi.StringPtrOutput)
 }
 
-// The CNAME record assigned by the WAF instance to the specified domain.
+// (String) The CNAME record assigned by the WAF instance to the specified domain.
 func (o DomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.Cname }).(pulumi.StringOutput)
 }
 
-// The connection timeout for WAF exclusive clusters. Unit: seconds.
+// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
 func (o DomainOutput) ConnectionTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.IntPtrOutput { return v.ConnectionTime }).(pulumi.IntPtrOutput)
 }
 
-// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+// Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
 //
 // Deprecated: Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
 func (o DomainOutput) Domain() pulumi.StringOutput {
@@ -467,7 +457,7 @@ func (o DomainOutput) HttpPorts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringArrayOutput { return v.HttpPorts }).(pulumi.StringArrayOutput)
 }
 
-// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
 // By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
 func (o DomainOutput) HttpToUserIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.HttpToUserIp }).(pulumi.StringPtrOutput)
@@ -478,7 +468,7 @@ func (o DomainOutput) HttpsPorts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringArrayOutput { return v.HttpsPorts }).(pulumi.StringArrayOutput)
 }
 
-// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
 func (o DomainOutput) HttpsRedirect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.HttpsRedirect }).(pulumi.StringPtrOutput)
 }
@@ -498,14 +488,12 @@ func (o DomainOutput) LoadBalancing() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.LoadBalancing }).(pulumi.StringPtrOutput)
 }
 
-// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-// * key: The key of label
-// * value: The value of label
+// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
 func (o DomainOutput) LogHeaders() DomainLogHeaderArrayOutput {
 	return o.ApplyT(func(v *Domain) DomainLogHeaderArrayOutput { return v.LogHeaders }).(DomainLogHeaderArrayOutput)
 }
 
-// The read timeout of a WAF exclusive cluster. Unit: seconds.
+// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
 func (o DomainOutput) ReadTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.IntPtrOutput { return v.ReadTime }).(pulumi.IntPtrOutput)
 }
@@ -520,7 +508,7 @@ func (o DomainOutput) SourceIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringArrayOutput { return v.SourceIps }).(pulumi.StringArrayOutput)
 }
 
-// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
 func (o DomainOutput) WriteTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.IntPtrOutput { return v.WriteTime }).(pulumi.IntPtrOutput)
 }

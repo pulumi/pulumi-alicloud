@@ -183,12 +183,12 @@ namespace Pulumi.AliCloud.Ddos
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of apis. Each element contains the following attributes:
+        /// A list of apis.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDdosCooInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of instance names.
+        /// (List) A list of instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

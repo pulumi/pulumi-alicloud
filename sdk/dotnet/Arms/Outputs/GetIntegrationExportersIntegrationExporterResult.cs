@@ -18,35 +18,35 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// Integration Exporter Type.
+        /// (String) Integration Exporter Type.
         /// </summary>
         public readonly string ExporterType;
         /// <summary>
-        /// The ID of the Integration Exporter. It formats as `&lt;cluster_id&gt;:&lt;integration_type&gt;:&lt;instance_id&gt;`.
+        /// (String) The ID of the Integration Exporter. It formats as `&lt;cluster_id&gt;:&lt;integration_type&gt;:&lt;instance_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Integration Exporter instance.
+        /// (Int) The ID of the Integration Exporter instance.
         /// </summary>
         public readonly int InstanceId;
         /// <summary>
-        /// The name of the instance.
+        /// (String) The name of the instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The type of prometheus integration.
+        /// The type of prometheus integration. Supported values:
         /// </summary>
         public readonly string IntegrationType;
         /// <summary>
-        /// Exporter configuration parameter json string.
+        /// (String) Exporter configuration parameter json string.
         /// </summary>
         public readonly string Param;
         /// <summary>
-        /// Monitor the target address.
+        /// (String) Monitor the target address.
         /// </summary>
         public readonly string Target;
         /// <summary>
-        /// The version information.
+        /// (String) The version information.
         /// </summary>
         public readonly string Version;
 

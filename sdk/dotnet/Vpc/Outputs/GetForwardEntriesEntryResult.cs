@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ExternalPort;
         /// <summary>
-        /// The forward entry ID.
+        /// (String) The forward entry ID.
         /// </summary>
         public readonly string ForwardEntryId;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ForwardEntryName;
         /// <summary>
-        /// The ID of the Forward Entry.
+        /// (String) The ID of the Forward Entry.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string IpProtocol;
         /// <summary>
-        /// The forward entry name.
+        /// (String) The forward entry name.
         /// </summary>
         public readonly string Name;
         /// <summary>

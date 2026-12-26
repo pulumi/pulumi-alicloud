@@ -97,7 +97,7 @@ export class HoneypotPreset extends pulumi.CustomResource {
      */
     declare public readonly honeypotImageName: pulumi.Output<string>;
     /**
-     * Unique ID of honeypot Template
+     * (String) Unique ID of honeypot Template
      */
     declare public /*out*/ readonly honeypotPresetId: pulumi.Output<string>;
     /**
@@ -165,7 +165,7 @@ export interface HoneypotPresetState {
      */
     honeypotImageName?: pulumi.Input<string | undefined>;
     /**
-     * Unique ID of honeypot Template
+     * (String) Unique ID of honeypot Template
      */
     honeypotPresetId?: pulumi.Input<string | undefined>;
     /**

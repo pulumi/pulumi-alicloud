@@ -32,14 +32,18 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+     * The certificate id is automatically generated when you upload your certificate content.
+     * 
+     * &gt; **NOTE:** you can also use Certificate ID saved in SSL.
      * 
      */
     @Import(name="certificateId")
     private @Nullable Output<String> certificateId;
 
     /**
-     * @return The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+     * @return The certificate id is automatically generated when you upload your certificate content.
+     * 
+     * &gt; **NOTE:** you can also use Certificate ID saved in SSL.
      * 
      */
     public Optional<Output<String>> certificateId() {
@@ -157,7 +161,9 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+         * @param certificateId The certificate id is automatically generated when you upload your certificate content.
+         * 
+         * &gt; **NOTE:** you can also use Certificate ID saved in SSL.
          * 
          * @return builder
          * 
@@ -168,7 +174,9 @@ public final class CertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+         * @param certificateId The certificate id is automatically generated when you upload your certificate content.
+         * 
+         * &gt; **NOTE:** you can also use Certificate ID saved in SSL.
          * 
          * @return builder
          * 

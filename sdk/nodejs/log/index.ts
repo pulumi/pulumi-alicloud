@@ -40,6 +40,11 @@ export const getProjects: typeof import("./getProjects").getProjects = null as a
 export const getProjectsOutput: typeof import("./getProjects").getProjectsOutput = null as any;
 utilities.lazyLoad(exports, ["getProjects","getProjectsOutput"], () => require("./getProjects"));
 
+export { GetSavedSearchesArgs, GetSavedSearchesResult, GetSavedSearchesOutputArgs } from "./getSavedSearches";
+export const getSavedSearches: typeof import("./getSavedSearches").getSavedSearches = null as any;
+export const getSavedSearchesOutput: typeof import("./getSavedSearches").getSavedSearchesOutput = null as any;
+utilities.lazyLoad(exports, ["getSavedSearches","getSavedSearchesOutput"], () => require("./getSavedSearches"));
+
 export { GetServiceArgs, GetServiceResult, GetServiceOutputArgs } from "./getService";
 export const getService: typeof import("./getService").getService = null as any;
 export const getServiceOutput: typeof import("./getService").getServiceOutput = null as any;
@@ -95,6 +100,11 @@ export type ResourceRecord = import("./resourceRecord").ResourceRecord;
 export const ResourceRecord: typeof import("./resourceRecord").ResourceRecord = null as any;
 utilities.lazyLoad(exports, ["ResourceRecord"], () => require("./resourceRecord"));
 
+export { SavedSearchArgs, SavedSearchState } from "./savedSearch";
+export type SavedSearch = import("./savedSearch").SavedSearch;
+export const SavedSearch: typeof import("./savedSearch").SavedSearch = null as any;
+utilities.lazyLoad(exports, ["SavedSearch"], () => require("./savedSearch"));
+
 export { StoreArgs, StoreState } from "./store";
 export type Store = import("./store").Store;
 export const Store: typeof import("./store").Store = null as any;
@@ -138,6 +148,8 @@ const _module = {
                 return new Resource(name, <any>undefined, { urn })
             case "alicloud:log/resourceRecord:ResourceRecord":
                 return new ResourceRecord(name, <any>undefined, { urn })
+            case "alicloud:log/savedSearch:SavedSearch":
+                return new SavedSearch(name, <any>undefined, { urn })
             case "alicloud:log/store:Store":
                 return new Store(name, <any>undefined, { urn })
             case "alicloud:log/storeIndex:StoreIndex":
@@ -161,5 +173,6 @@ pulumi.runtime.registerResourceModule("alicloud", "log/ossShipper", _module)
 pulumi.runtime.registerResourceModule("alicloud", "log/project", _module)
 pulumi.runtime.registerResourceModule("alicloud", "log/resource", _module)
 pulumi.runtime.registerResourceModule("alicloud", "log/resourceRecord", _module)
+pulumi.runtime.registerResourceModule("alicloud", "log/savedSearch", _module)
 pulumi.runtime.registerResourceModule("alicloud", "log/store", _module)
 pulumi.runtime.registerResourceModule("alicloud", "log/storeIndex", _module)

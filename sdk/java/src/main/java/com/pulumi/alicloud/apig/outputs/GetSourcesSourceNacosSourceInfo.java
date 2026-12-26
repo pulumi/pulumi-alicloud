@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetSourcesSourceNacosSourceInfo {
     /**
-     * @return The access address of the Nacos instance.
+     * @return (String) The access address of the Nacos instance.
      * 
      */
     private String address;
     /**
-     * @return The ID of the Nacos cluster.
+     * @return (String) The ID of the Nacos cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return The ID of the MSE Nacos instance.
+     * @return (String) The ID of the MSE Nacos instance.
      * 
      */
     private String instanceId;
 
     private GetSourcesSourceNacosSourceInfo() {}
     /**
-     * @return The access address of the Nacos instance.
+     * @return (String) The access address of the Nacos instance.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return The ID of the Nacos cluster.
+     * @return (String) The ID of the Nacos cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The ID of the MSE Nacos instance.
+     * @return (String) The ID of the MSE Nacos instance.
      * 
      */
     public String instanceId() {

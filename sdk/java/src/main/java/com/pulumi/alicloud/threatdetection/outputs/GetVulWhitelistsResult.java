@@ -25,7 +25,7 @@ public final class GetVulWhitelistsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return A list of Vul Whitelist Entries. Each element contains the following attributes:
+     * @return A list of Vul Whitelist Entries.
      * 
      */
     private List<GetVulWhitelistsWhitelist> whitelists;
@@ -51,7 +51,7 @@ public final class GetVulWhitelistsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return A list of Vul Whitelist Entries. Each element contains the following attributes:
+     * @return A list of Vul Whitelist Entries.
      * 
      */
     public List<GetVulWhitelistsWhitelist> whitelists() {

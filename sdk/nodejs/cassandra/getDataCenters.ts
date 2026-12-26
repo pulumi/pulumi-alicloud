@@ -10,7 +10,7 @@ import * as utilities from "../utilities";
  * The `alicloud.cassandra.getDataCenters` data source provides a collection of Cassandra Data Centers available in Alicloud account.
  * Filters support regular expression for the cluster name or ids.
  *
- * > **NOTE:**  Available in 1.88.0+.
+ * > **NOTE:** Available since v1.88.0.
  *
  * > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  *
@@ -63,11 +63,11 @@ export interface GetDataCentersArgs {
  */
 export interface GetDataCentersResult {
     /**
-     * A list of Cassandra data centers. Its every element contains the following attributes:
+     * A list of Cassandra data centers.
      */
     readonly centers: outputs.cassandra.GetDataCentersCenter[];
     /**
-     * The ID of the Cassandra cluster.
+     * (String) The ID of the Cassandra cluster.
      */
     readonly clusterId: string;
     /**
@@ -75,12 +75,12 @@ export interface GetDataCentersResult {
      */
     readonly id: string;
     /**
-     * The list of Cassandra data center ids.
+     * (List) The list of Cassandra data center ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * The name list of Cassandra data centers.
+     * (List) The name list of Cassandra data centers.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -89,7 +89,7 @@ export interface GetDataCentersResult {
  * The `alicloud.cassandra.getDataCenters` data source provides a collection of Cassandra Data Centers available in Alicloud account.
  * Filters support regular expression for the cluster name or ids.
  *
- * > **NOTE:**  Available in 1.88.0+.
+ * > **NOTE:** Available since v1.88.0.
  *
  * > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  *

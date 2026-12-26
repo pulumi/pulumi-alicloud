@@ -33,14 +33,18 @@ public final class EndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+     * The Ip Configs. See `ipConfigs` below.
+     * 
+     * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      * 
      */
     @Import(name="ipConfigs")
     private @Nullable Output<List<EndpointIpConfigArgs>> ipConfigs;
 
     /**
-     * @return The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+     * @return The Ip Configs. See `ipConfigs` below.
+     * 
+     * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      * 
      */
     public Optional<Output<List<EndpointIpConfigArgs>>> ipConfigs() {
@@ -63,14 +67,14 @@ public final class EndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+     * (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+     * @return (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -158,7 +162,9 @@ public final class EndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipConfigs The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+         * @param ipConfigs The Ip Configs. See `ipConfigs` below.
+         * 
+         * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
          * 
          * @return builder
          * 
@@ -169,7 +175,9 @@ public final class EndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipConfigs The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+         * @param ipConfigs The Ip Configs. See `ipConfigs` below.
+         * 
+         * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
          * 
          * @return builder
          * 
@@ -179,7 +187,9 @@ public final class EndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipConfigs The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+         * @param ipConfigs The Ip Configs. See `ipConfigs` below.
+         * 
+         * &gt; **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
          * 
          * @return builder
          * 
@@ -210,7 +220,7 @@ public final class EndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+         * @param status (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
          * 
          * @return builder
          * 
@@ -221,7 +231,7 @@ public final class EndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+         * @param status (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
          * 
          * @return builder
          * 

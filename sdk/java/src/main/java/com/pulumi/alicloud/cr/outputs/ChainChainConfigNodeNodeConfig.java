@@ -12,14 +12,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ChainChainConfigNodeNodeConfig {
     /**
-     * @return Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+     * @return Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below.
+     * 
+     * &gt; **NOTE:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
      * 
      */
     private @Nullable List<ChainChainConfigNodeNodeConfigDenyPolicy> denyPolicies;
 
     private ChainChainConfigNodeNodeConfig() {}
     /**
-     * @return Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+     * @return Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below.
+     * 
+     * &gt; **NOTE:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
      * 
      */
     public List<ChainChainConfigNodeNodeConfigDenyPolicy> denyPolicies() {

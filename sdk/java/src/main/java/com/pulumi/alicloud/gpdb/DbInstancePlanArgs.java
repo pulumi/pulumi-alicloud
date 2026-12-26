@@ -124,14 +124,14 @@ public final class DbInstancePlanArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      * 
      */
     @Import(name="planType", required=true)
     private Output<String> planType;
 
     /**
-     * @return The type of the Plan. Valid values: `PauseResume`, `Resize`.
+     * @return The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
      * 
      */
     public Output<String> planType() {
@@ -343,7 +343,7 @@ public final class DbInstancePlanArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param planType The type of the Plan. Valid values: `PauseResume`, `Resize`.
+         * @param planType The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class DbInstancePlanArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param planType The type of the Plan. Valid values: `PauseResume`, `Resize`.
+         * @param planType The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
          * 
          * @return builder
          * 

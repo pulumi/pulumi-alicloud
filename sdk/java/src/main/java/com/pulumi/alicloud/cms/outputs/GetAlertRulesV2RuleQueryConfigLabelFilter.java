@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleQueryConfigLabelFilter {
     /**
-     * @return Label name.
+     * @return (String, Available since 待发布) Label name.
      * 
      */
     private String name;
     /**
-     * @return Label filter operator.
+     * @return (String, Available since 待发布) Label comparison operator.
      * 
      */
     private String operator;
     /**
-     * @return Label value.
+     * @return (String, Available since 待发布) Label value.
      * 
      */
     private String value;
 
     private GetAlertRulesV2RuleQueryConfigLabelFilter() {}
     /**
-     * @return Label name.
+     * @return (String, Available since 待发布) Label name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Label filter operator.
+     * @return (String, Available since 待发布) Label comparison operator.
      * 
      */
     public String operator() {
         return this.operator;
     }
     /**
-     * @return Label value.
+     * @return (String, Available since 待发布) Label value.
      * 
      */
     public String value() {

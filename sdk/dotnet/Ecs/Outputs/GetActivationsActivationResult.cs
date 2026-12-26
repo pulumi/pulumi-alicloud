@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetActivationsActivationResult
     {
         /// <summary>
-        /// The ID of the activation code.
+        /// (String) The ID of the activation code.
         /// </summary>
         public readonly string ActivationId;
         /// <summary>
-        /// The time when the activation code was created.
+        /// (String) The time when the activation code was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The number of instances that have been logged out.
+        /// (Int) The number of instances that have been logged out.
         /// </summary>
         public readonly int DeregisteredCount;
         /// <summary>
-        /// Description of the corresponding activation code.
+        /// (String) Description of the corresponding activation code.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Indicates whether the activation code is disabled.
+        /// (Bool) Indicates whether the activation code is disabled.
         /// </summary>
         public readonly bool Disabled;
         /// <summary>
-        /// The ID of the Activation.
+        /// (String) The ID of the Activation.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The maximum number of times the activation code is used to register a managed instance.
+        /// (Int) The maximum number of times the activation code is used to register a managed instance.
         /// </summary>
         public readonly int InstanceCount;
         /// <summary>
@@ -46,15 +46,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The IP address of the host that allows the activation code to be used.
+        /// (String) The IP address of the host that allows the activation code to be used.
         /// </summary>
         public readonly string IpAddressRange;
         /// <summary>
-        /// The number of instances that were registered.
+        /// (Int) The number of instances that were registered.
         /// </summary>
         public readonly int RegisteredCount;
         /// <summary>
-        /// The validity period of the activation code. Unit: hours.
+        /// (Int) The validity period of the activation code. Unit: hours.
         /// </summary>
         public readonly int TimeToLiveInHours;
 

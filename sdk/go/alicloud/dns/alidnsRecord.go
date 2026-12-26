@@ -82,15 +82,15 @@ type AlidnsRecord struct {
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
 	// User language.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
-	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns.getResolutionLines in data source to get the value.
+	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns.getResolutionLines` in data source to get the value.
 	Line pulumi.StringPtrOutput `pulumi:"line"`
 	// The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
 	Priority pulumi.IntPtrOutput `pulumi:"priority"`
 	// The remark of the domain record.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
-	// Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+	// Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
 	Rr pulumi.StringOutput `pulumi:"rr"`
-	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
 	Status pulumi.StringPtrOutput `pulumi:"status"`
 	// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
 	Ttl pulumi.IntPtrOutput `pulumi:"ttl"`
@@ -148,15 +148,15 @@ type alidnsRecordState struct {
 	DomainName *string `pulumi:"domainName"`
 	// User language.
 	Lang *string `pulumi:"lang"`
-	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns.getResolutionLines in data source to get the value.
+	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns.getResolutionLines` in data source to get the value.
 	Line *string `pulumi:"line"`
 	// The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
 	Priority *int `pulumi:"priority"`
 	// The remark of the domain record.
 	Remark *string `pulumi:"remark"`
-	// Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+	// Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
 	Rr *string `pulumi:"rr"`
-	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
 	Status *string `pulumi:"status"`
 	// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
 	Ttl *int `pulumi:"ttl"`
@@ -173,15 +173,15 @@ type AlidnsRecordState struct {
 	DomainName pulumi.StringPtrInput
 	// User language.
 	Lang pulumi.StringPtrInput
-	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns.getResolutionLines in data source to get the value.
+	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns.getResolutionLines` in data source to get the value.
 	Line pulumi.StringPtrInput
 	// The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
 	Priority pulumi.IntPtrInput
 	// The remark of the domain record.
 	Remark pulumi.StringPtrInput
-	// Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+	// Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
 	Rr pulumi.StringPtrInput
-	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
 	Status pulumi.StringPtrInput
 	// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
 	Ttl pulumi.IntPtrInput
@@ -208,15 +208,15 @@ type alidnsRecordArgs struct {
 	DomainName string `pulumi:"domainName"`
 	// User language.
 	Lang *string `pulumi:"lang"`
-	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns.getResolutionLines in data source to get the value.
+	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns.getResolutionLines` in data source to get the value.
 	Line *string `pulumi:"line"`
 	// The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
 	Priority *int `pulumi:"priority"`
 	// The remark of the domain record.
 	Remark *string `pulumi:"remark"`
-	// Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+	// Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
 	Rr string `pulumi:"rr"`
-	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
 	Status *string `pulumi:"status"`
 	// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
 	Ttl *int `pulumi:"ttl"`
@@ -234,15 +234,15 @@ type AlidnsRecordArgs struct {
 	DomainName pulumi.StringInput
 	// User language.
 	Lang pulumi.StringPtrInput
-	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns.getResolutionLines in data source to get the value.
+	// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns.getResolutionLines` in data source to get the value.
 	Line pulumi.StringPtrInput
 	// The priority of domain record. Valid values: `[1-10]`. When the `type` is `MX`, this parameter is required.
 	Priority pulumi.IntPtrInput
 	// The remark of the domain record.
 	Remark pulumi.StringPtrInput
-	// Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+	// Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
 	Rr pulumi.StringInput
-	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+	// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
 	Status pulumi.StringPtrInput
 	// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
 	Ttl pulumi.IntPtrInput
@@ -351,7 +351,7 @@ func (o AlidnsRecordOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlidnsRecord) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using dns.getResolutionLines in data source to get the value.
+// The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `dns.getResolutionLines` in data source to get the value.
 func (o AlidnsRecordOutput) Line() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlidnsRecord) pulumi.StringPtrOutput { return v.Line }).(pulumi.StringPtrOutput)
 }
@@ -366,12 +366,12 @@ func (o AlidnsRecordOutput) Remark() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlidnsRecord) pulumi.StringPtrOutput { return v.Remark }).(pulumi.StringPtrOutput)
 }
 
-// Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+// Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
 func (o AlidnsRecordOutput) Rr() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsRecord) pulumi.StringOutput { return v.Rr }).(pulumi.StringOutput)
 }
 
-// The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+// The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
 func (o AlidnsRecordOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlidnsRecord) pulumi.StringPtrOutput { return v.Status }).(pulumi.StringPtrOutput)
 }

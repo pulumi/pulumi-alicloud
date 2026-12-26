@@ -73,7 +73,7 @@ type Domain struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	CheckUrl pulumi.StringPtrOutput `pulumi:"checkUrl"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Fuzzy match filter for domain names.
 	//
@@ -140,7 +140,7 @@ type domainState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	CheckUrl *string `pulumi:"checkUrl"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Fuzzy match filter for domain names.
 	//
@@ -169,7 +169,7 @@ type DomainState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	CheckUrl pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Fuzzy match filter for domain names.
 	//
@@ -352,7 +352,7 @@ func (o DomainOutput) CheckUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.CheckUrl }).(pulumi.StringPtrOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o DomainOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

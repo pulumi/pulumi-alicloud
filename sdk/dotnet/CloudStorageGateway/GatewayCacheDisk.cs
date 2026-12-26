@@ -106,7 +106,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     public partial class GatewayCacheDisk : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The type of the cache disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`. **NOTE:** From version 1.227.0, `CacheDiskCategory` can be set to `CloudEssd`.
+        /// The type of the cache disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`.
+        /// 
+        /// &gt; **NOTE:** From version 1.227.0, `CacheDiskCategory` can be set to `CloudEssd`.
         /// </summary>
         [Output("cacheDiskCategory")]
         public Output<string> CacheDiskCategory { get; private set; } = null!;
@@ -118,7 +120,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<int> CacheDiskSizeInGb { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the cache disk.
+        /// (String) The ID of the cache disk.
         /// </summary>
         [Output("cacheId")]
         public Output<string> CacheId { get; private set; } = null!;
@@ -130,19 +132,21 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string> GatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// The path of the cache disk.
+        /// (String) The path of the cache disk.
         /// </summary>
         [Output("localFilePath")]
         public Output<string> LocalFilePath { get; private set; } = null!;
 
         /// <summary>
-        /// The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `CacheDiskCategory` is set to `CloudEssd`, `PerformanceLevel` is required.
+        /// The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+        /// 
+        /// &gt; **NOTE:** If `CacheDiskCategory` is set to `CloudEssd`, `PerformanceLevel` is required.
         /// </summary>
         [Output("performanceLevel")]
         public Output<string?> PerformanceLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Gateway Cache Disk.
+        /// (Int) The status of the Gateway Cache Disk.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -194,7 +198,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     public sealed class GatewayCacheDiskArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The type of the cache disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`. **NOTE:** From version 1.227.0, `CacheDiskCategory` can be set to `CloudEssd`.
+        /// The type of the cache disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`.
+        /// 
+        /// &gt; **NOTE:** From version 1.227.0, `CacheDiskCategory` can be set to `CloudEssd`.
         /// </summary>
         [Input("cacheDiskCategory")]
         public Input<string>? CacheDiskCategory { get; set; }
@@ -212,7 +218,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string> GatewayId { get; set; } = null!;
 
         /// <summary>
-        /// The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `CacheDiskCategory` is set to `CloudEssd`, `PerformanceLevel` is required.
+        /// The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+        /// 
+        /// &gt; **NOTE:** If `CacheDiskCategory` is set to `CloudEssd`, `PerformanceLevel` is required.
         /// </summary>
         [Input("performanceLevel")]
         public Input<string>? PerformanceLevel { get; set; }
@@ -226,7 +234,9 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     public sealed class GatewayCacheDiskState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The type of the cache disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`. **NOTE:** From version 1.227.0, `CacheDiskCategory` can be set to `CloudEssd`.
+        /// The type of the cache disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`.
+        /// 
+        /// &gt; **NOTE:** From version 1.227.0, `CacheDiskCategory` can be set to `CloudEssd`.
         /// </summary>
         [Input("cacheDiskCategory")]
         public Input<string>? CacheDiskCategory { get; set; }
@@ -238,7 +248,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<int>? CacheDiskSizeInGb { get; set; }
 
         /// <summary>
-        /// The ID of the cache disk.
+        /// (String) The ID of the cache disk.
         /// </summary>
         [Input("cacheId")]
         public Input<string>? CacheId { get; set; }
@@ -250,19 +260,21 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? GatewayId { get; set; }
 
         /// <summary>
-        /// The path of the cache disk.
+        /// (String) The path of the cache disk.
         /// </summary>
         [Input("localFilePath")]
         public Input<string>? LocalFilePath { get; set; }
 
         /// <summary>
-        /// The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `CacheDiskCategory` is set to `CloudEssd`, `PerformanceLevel` is required.
+        /// The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+        /// 
+        /// &gt; **NOTE:** If `CacheDiskCategory` is set to `CloudEssd`, `PerformanceLevel` is required.
         /// </summary>
         [Input("performanceLevel")]
         public Input<string>? PerformanceLevel { get; set; }
 
         /// <summary>
-        /// The status of the Gateway Cache Disk.
+        /// (Int) The status of the Gateway Cache Disk.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

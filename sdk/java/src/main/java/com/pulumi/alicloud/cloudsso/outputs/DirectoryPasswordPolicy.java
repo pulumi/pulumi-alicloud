@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DirectoryPasswordPolicy {
     /**
-     * @return Whether to restrict login after Password Expiration
+     * @return (Bool) Whether to restrict login after Password Expiration
      * 
      */
     private @Nullable Boolean hardExpire;
@@ -28,7 +28,7 @@ public final class DirectoryPasswordPolicy {
      */
     private @Nullable Integer maxPasswordAge;
     /**
-     * @return Maximum password length.
+     * @return (Int) Maximum password length.
      * 
      */
     private @Nullable Integer maxPasswordLength;
@@ -53,29 +53,29 @@ public final class DirectoryPasswordPolicy {
      */
     private @Nullable Integer passwordReusePrevention;
     /**
-     * @return Whether lowercase letters are required in the password.
+     * @return (Bool) Whether lowercase letters are required in the password.
      * 
      */
     private @Nullable Boolean requireLowerCaseChars;
     /**
-     * @return Whether numbers are required in the password.
+     * @return (Bool) Whether numbers are required in the password.
      * 
      */
     private @Nullable Boolean requireNumbers;
     /**
-     * @return Whether symbols are required in the password.
+     * @return (Bool) Whether symbols are required in the password.
      * 
      */
     private @Nullable Boolean requireSymbols;
     /**
-     * @return Whether uppercase letters are required in the password.
+     * @return (Bool) Whether uppercase letters are required in the password.
      * 
      */
     private @Nullable Boolean requireUpperCaseChars;
 
     private DirectoryPasswordPolicy() {}
     /**
-     * @return Whether to restrict login after Password Expiration
+     * @return (Bool) Whether to restrict login after Password Expiration
      * 
      */
     public Optional<Boolean> hardExpire() {
@@ -96,7 +96,7 @@ public final class DirectoryPasswordPolicy {
         return Optional.ofNullable(this.maxPasswordAge);
     }
     /**
-     * @return Maximum password length.
+     * @return (Int) Maximum password length.
      * 
      */
     public Optional<Integer> maxPasswordLength() {
@@ -131,28 +131,28 @@ public final class DirectoryPasswordPolicy {
         return Optional.ofNullable(this.passwordReusePrevention);
     }
     /**
-     * @return Whether lowercase letters are required in the password.
+     * @return (Bool) Whether lowercase letters are required in the password.
      * 
      */
     public Optional<Boolean> requireLowerCaseChars() {
         return Optional.ofNullable(this.requireLowerCaseChars);
     }
     /**
-     * @return Whether numbers are required in the password.
+     * @return (Bool) Whether numbers are required in the password.
      * 
      */
     public Optional<Boolean> requireNumbers() {
         return Optional.ofNullable(this.requireNumbers);
     }
     /**
-     * @return Whether symbols are required in the password.
+     * @return (Bool) Whether symbols are required in the password.
      * 
      */
     public Optional<Boolean> requireSymbols() {
         return Optional.ofNullable(this.requireSymbols);
     }
     /**
-     * @return Whether uppercase letters are required in the password.
+     * @return (Bool) Whether uppercase letters are required in the password.
      * 
      */
     public Optional<Boolean> requireUpperCaseChars() {

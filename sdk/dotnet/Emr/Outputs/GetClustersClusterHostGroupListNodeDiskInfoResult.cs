@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterHostGroupListNodeDiskInfoResult
     {
         /// <summary>
-        /// The disk name.
+        /// (String) The disk name.
         /// </summary>
         public readonly string Device;
         /// <summary>
-        /// The ID of the disk.
+        /// (String) The ID of the disk.
         /// </summary>
         public readonly string DiskId;
         /// <summary>
-        /// The disk name.
+        /// (String) The disk name.
         /// </summary>
         public readonly string DiskName;
         /// <summary>
-        /// Disk capacity.
+        /// (Int) Disk capacity.
         /// </summary>
         public readonly int Size;
         /// <summary>
-        /// Disk type.
+        /// (String) Disk type.
         /// </summary>
         public readonly string Type;
 

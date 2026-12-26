@@ -44,6 +44,7 @@ import * as utilities from "../utilities";
  *     preferredBackupTime: "10:00Z-11:00Z",
  * });
  * ```
+ *
  * ### Removing alicloud.adb.Cluster from your configuration
  *
  * The alicloud.adb.BackupPolicy resource allows you to manage your adb cluster policy, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the cluster policy. You can resume managing the cluster via the adb Console.
@@ -98,7 +99,7 @@ export class BackupPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * Cluster backup retention days, Fixed for 7 days, not modified.
+     * (String) Cluster backup retention days, Fixed for 7 days, not modified.
      */
     declare public /*out*/ readonly backupRetentionPeriod: pulumi.Output<string>;
     /**
@@ -106,7 +107,7 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly dbClusterId: pulumi.Output<string>;
     /**
-     * ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     declare public readonly preferredBackupPeriods: pulumi.Output<string[]>;
     /**
@@ -157,7 +158,7 @@ export class BackupPolicy extends pulumi.CustomResource {
  */
 export interface BackupPolicyState {
     /**
-     * Cluster backup retention days, Fixed for 7 days, not modified.
+     * (String) Cluster backup retention days, Fixed for 7 days, not modified.
      */
     backupRetentionPeriod?: pulumi.Input<string | undefined>;
     /**
@@ -165,7 +166,7 @@ export interface BackupPolicyState {
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     preferredBackupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -183,7 +184,7 @@ export interface BackupPolicyArgs {
      */
     dbClusterId: pulumi.Input<string>;
     /**
-     * ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     preferredBackupPeriods: pulumi.Input<pulumi.Input<string>[]>;
     /**

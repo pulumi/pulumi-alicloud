@@ -66,13 +66,13 @@ namespace Pulumi.AliCloud.Ens
     public partial class NetworkRouteTable : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The binding type of the created routing table. Value: `Gateway`.
+        /// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         /// </summary>
         [Output("associateType")]
         public Output<string> AssociateType { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the routing table.
+        /// (String) The creation time of the routing table.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Whether it is the default gateway route table.
+        /// (Computed, Bool) Whether it is the default gateway route table.
         /// </summary>
         [Output("isDefaultGatewayRouteTable")]
         public Output<bool> IsDefaultGatewayRouteTable { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> NetworkId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the routing table.
+        /// (String) The ID of the routing table.
         /// </summary>
         [Output("routeTableId")]
         public Output<string> RouteTableId { get; private set; } = null!;
@@ -108,13 +108,13 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> RouteTableName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the routing table. Value: `Custom`, `System`.
+        /// (String) The type of the routing table. Value: `Custom`, `System`.
         /// </summary>
         [Output("routeTableType")]
         public Output<string> RouteTableType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the routing table.
+        /// (String) The status of the routing table.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Ens
     public sealed class NetworkRouteTableArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The binding type of the created routing table. Value: `Gateway`.
+        /// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         /// </summary>
         [Input("associateType", required: true)]
         public Input<string> AssociateType { get; set; } = null!;
@@ -198,13 +198,13 @@ namespace Pulumi.AliCloud.Ens
     public sealed class NetworkRouteTableState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The binding type of the created routing table. Value: `Gateway`.
+        /// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
         /// </summary>
         [Input("associateType")]
         public Input<string>? AssociateType { get; set; }
 
         /// <summary>
-        /// The creation time of the routing table.
+        /// (String) The creation time of the routing table.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Whether it is the default gateway route table.
+        /// (Computed, Bool) Whether it is the default gateway route table.
         /// </summary>
         [Input("isDefaultGatewayRouteTable")]
         public Input<bool>? IsDefaultGatewayRouteTable { get; set; }
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? NetworkId { get; set; }
 
         /// <summary>
-        /// The ID of the routing table.
+        /// (String) The ID of the routing table.
         /// </summary>
         [Input("routeTableId")]
         public Input<string>? RouteTableId { get; set; }
@@ -240,13 +240,13 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? RouteTableName { get; set; }
 
         /// <summary>
-        /// The type of the routing table. Value: `Custom`, `System`.
+        /// (String) The type of the routing table. Value: `Custom`, `System`.
         /// </summary>
         [Input("routeTableType")]
         public Input<string>? RouteTableType { get; set; }
 
         /// <summary>
-        /// The status of the routing table.
+        /// (String) The status of the routing table.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -466,28 +466,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:kms/secret:Secret")
 public class Secret extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the secret.
+     * (String) The ARN of the secret.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the secret.
+     * @return (String) The ARN of the secret.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * (Available since v1.224.0) The time when the secret is created.
+     * (String, Available since v1.224.0) The time when the secret is created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.224.0) The time when the secret is created.
+     * @return (String, Available since v1.224.0) The time when the secret is created.
      * 
      */
     public Output<String> createTime() {
@@ -508,14 +508,18 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS instance.
+     * 
+     * &gt; **NOTE:** In KMS 3.0, this parameter is required.
      * 
      */
     @Export(name="dkmsInstanceId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dkmsInstanceId;
 
     /**
-     * @return The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+     * @return The ID of the KMS instance.
+     * 
+     * &gt; **NOTE:** In KMS 3.0, this parameter is required.
      * 
      */
     public Output<Optional<String>> dkmsInstanceId() {
@@ -536,14 +540,18 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enableAutomaticRotation);
     }
     /**
-     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+     * 
+     * &gt; **NOTE:** In KMS 3.0, this parameter is required.
      * 
      */
     @Export(name="encryptionKeyId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> encryptionKeyId;
 
     /**
-     * @return The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+     * @return The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+     * 
+     * &gt; **NOTE:** In KMS 3.0, this parameter is required.
      * 
      */
     public Output<Optional<String>> encryptionKeyId() {
@@ -578,14 +586,14 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.forceDeleteWithoutRecovery);
     }
     /**
-     * The time when the secret is scheduled to be deleted.
+     * (String) The time when the secret is scheduled to be deleted.
      * 
      */
     @Export(name="plannedDeleteTime", refs={String.class}, tree="[0]")
     private Output<String> plannedDeleteTime;
 
     /**
-     * @return The time when the secret is scheduled to be deleted.
+     * @return (String) The time when the secret is scheduled to be deleted.
      * 
      */
     public Output<String> plannedDeleteTime() {
@@ -606,14 +614,18 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return this.policy;
     }
     /**
-     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+     * 
+     * &gt; **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
      * 
      */
     @Export(name="recoveryWindowInDays", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> recoveryWindowInDays;
 
     /**
-     * @return Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+     * @return Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+     * 
+     * &gt; **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
      * 
      */
     public Output<Optional<Integer>> recoveryWindowInDays() {
@@ -634,7 +646,10 @@ public class Secret extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.rotationInterval);
     }
     /**
-     * The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     * The data of the secret.
+     * 
+     * &gt; **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     * 
      * - `Generic`: any custom string.
      * - `Rds`: a JSON string in the form `{&#34;Accounts&#34;:[{&#34;AccountName&#34;:&#34;&lt;rds-account-name&gt;&#34;,&#34;AccountPassword&#34;:&#34;&lt;rds-account-password&gt;&#34;}]}`.
      * - `RAMCredentials`: a JSON string in the form `{&#34;AccessKeys&#34;:[{&#34;AccessKeyId&#34;:&#34;&lt;access-key-id&gt;&#34;,&#34;AccessKeySecret&#34;:&#34;&lt;access-key-secret&gt;&#34;}]}`.
@@ -646,7 +661,10 @@ public class Secret extends com.pulumi.resources.CustomResource {
     private Output<String> secretData;
 
     /**
-     * @return The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     * @return The data of the secret.
+     * 
+     * &gt; **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     * 
      * - `Generic`: any custom string.
      * - `Rds`: a JSON string in the form `{&#34;Accounts&#34;:[{&#34;AccountName&#34;:&#34;&lt;rds-account-name&gt;&#34;,&#34;AccountPassword&#34;:&#34;&lt;rds-account-password&gt;&#34;}]}`.
      * - `RAMCredentials`: a JSON string in the form `{&#34;AccessKeys&#34;:[{&#34;AccessKeyId&#34;:&#34;&lt;access-key-id&gt;&#34;,&#34;AccessKeySecret&#34;:&#34;&lt;access-key-secret&gt;&#34;}]}`.

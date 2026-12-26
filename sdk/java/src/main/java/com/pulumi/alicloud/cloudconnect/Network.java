@@ -35,6 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
+ * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
  * import com.pulumi.alicloud.cloudconnect.Network;
  * import com.pulumi.alicloud.cloudconnect.NetworkArgs;
  * import java.util.ArrayList;
@@ -52,11 +54,15 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Network("default", NetworkArgs.builder()
+ *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+ *             .build());
+ * 
+ *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
  *             .name(name)
  *             .description(name)
  *             .cidrBlock("192.168.0.0/24")
  *             .isDefault(true)
+ *             .resourceGroupId(default_.ids()[0])
  *             .build());
  * 
  *     }
@@ -78,14 +84,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudconnect/network:Network")
 public class Network extends com.pulumi.resources.CustomResource {
     /**
-     * The CidrBlock of the CCN instance. Defaults to null.
+     * The CidrBlock of the CCN instance. Defaults to `null`.
      * 
      */
     @Export(name="cidrBlock", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> cidrBlock;
 
     /**
-     * @return The CidrBlock of the CCN instance. Defaults to null.
+     * @return The CidrBlock of the CCN instance. Defaults to `null`.
      * 
      */
     public Output<Optional<String>> cidrBlock() {
@@ -106,14 +112,14 @@ public class Network extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
      * 
      */
     @Export(name="isDefault", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isDefault;
 
     /**
-     * @return Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+     * @return Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
      * 
      */
     public Output<Boolean> isDefault() {
@@ -132,6 +138,20 @@ public class Network extends com.pulumi.resources.CustomResource {
      */
     public Output<String> name() {
         return this.name;
+    }
+    /**
+     * The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+     * 
+     */
+    @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
+    private Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+     * 
+     */
+    public Output<String> resourceGroupId() {
+        return this.resourceGroupId;
     }
 
     /**

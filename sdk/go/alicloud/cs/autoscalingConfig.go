@@ -23,6 +23,10 @@ import (
 //
 // > **NOTE:** From version 1.256.0, support for setting the priority of scaling groups by parameter `priorities`.
 //
+// > **NOTE:** Import reads the `cluster-autoscaler` configuration of the cluster. After importing, also declare `clusterId` in your configuration: it is `ForceNew`, and an omitted `clusterId` would plan a replacement. If you use a different `scalerType` or configure `priorities`, declare them again as well.
+//
+// > **NOTE:** Removing `skipNodesWithSystemPods`, `skipNodesWithLocalStorage`, `daemonsetEvictionForNodes`, `recycleNodeDeletionEnabled` or `scaleUpFromZero` from the configuration makes the provider stop sending that argument; the provider does not send the server default instead. Removing an argument whose cluster value is `true` is not supported: the plan uses the zero value and the configuration does not converge. Set the argument to `false` explicitly instead of removing it.
+//
 // ## Example Usage
 //
 // If you do not have an existing cluster, you need to create an ACK cluster through cs.ManagedKubernetes first, and then configure automatic scaling.
@@ -189,6 +193,14 @@ import (
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// The auto scaling configuration of an ACK cluster can be imported using the cluster ID, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:cs/autoscalingConfig:AutoscalingConfig example <cluster_id>
+// ```
 type AutoscalingConfig struct {
 	pulumi.CustomResourceState
 
@@ -198,7 +210,7 @@ type AutoscalingConfig struct {
 	CoolDownDuration pulumi.StringPtrOutput `pulumi:"coolDownDuration"`
 	// If true DaemonSet pods will be  terminated from nodes. Default is `false`.
 	DaemonsetEvictionForNodes pulumi.BoolPtrOutput `pulumi:"daemonsetEvictionForNodes"`
-	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
 	Expander pulumi.StringPtrOutput `pulumi:"expander"`
 	// The scale-in threshold for GPU instance. Default is `0.5`.
 	GpuUtilizationThreshold pulumi.StringPtrOutput `pulumi:"gpuUtilizationThreshold"`
@@ -264,7 +276,7 @@ type autoscalingConfigState struct {
 	CoolDownDuration *string `pulumi:"coolDownDuration"`
 	// If true DaemonSet pods will be  terminated from nodes. Default is `false`.
 	DaemonsetEvictionForNodes *bool `pulumi:"daemonsetEvictionForNodes"`
-	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
 	Expander *string `pulumi:"expander"`
 	// The scale-in threshold for GPU instance. Default is `0.5`.
 	GpuUtilizationThreshold *string `pulumi:"gpuUtilizationThreshold"`
@@ -301,7 +313,7 @@ type AutoscalingConfigState struct {
 	CoolDownDuration pulumi.StringPtrInput
 	// If true DaemonSet pods will be  terminated from nodes. Default is `false`.
 	DaemonsetEvictionForNodes pulumi.BoolPtrInput
-	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
 	Expander pulumi.StringPtrInput
 	// The scale-in threshold for GPU instance. Default is `0.5`.
 	GpuUtilizationThreshold pulumi.StringPtrInput
@@ -348,7 +360,7 @@ type autoscalingConfigArgs struct {
 	CoolDownDuration *string `pulumi:"coolDownDuration"`
 	// If true DaemonSet pods will be  terminated from nodes. Default is `false`.
 	DaemonsetEvictionForNodes *bool `pulumi:"daemonsetEvictionForNodes"`
-	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
 	Expander *string `pulumi:"expander"`
 	// The scale-in threshold for GPU instance. Default is `0.5`.
 	GpuUtilizationThreshold *string `pulumi:"gpuUtilizationThreshold"`
@@ -386,7 +398,7 @@ type AutoscalingConfigArgs struct {
 	CoolDownDuration pulumi.StringPtrInput
 	// If true DaemonSet pods will be  terminated from nodes. Default is `false`.
 	DaemonsetEvictionForNodes pulumi.BoolPtrInput
-	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+	// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
 	Expander pulumi.StringPtrInput
 	// The scale-in threshold for GPU instance. Default is `0.5`.
 	GpuUtilizationThreshold pulumi.StringPtrInput
@@ -518,7 +530,7 @@ func (o AutoscalingConfigOutput) DaemonsetEvictionForNodes() pulumi.BoolPtrOutpu
 	return o.ApplyT(func(v *AutoscalingConfig) pulumi.BoolPtrOutput { return v.DaemonsetEvictionForNodes }).(pulumi.BoolPtrOutput)
 }
 
-// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+// The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
 func (o AutoscalingConfigOutput) Expander() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AutoscalingConfig) pulumi.StringPtrOutput { return v.Expander }).(pulumi.StringPtrOutput)
 }

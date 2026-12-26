@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetMountTargetsResult {
     /**
-     * @return AccessGroup of The MountTarget.
+     * @return (String) AccessGroup of The MountTarget.
      * 
      */
     private @Nullable String accessGroupName;
@@ -26,12 +26,12 @@ public final class GetMountTargetsResult {
      */
     private String id;
     /**
-     * @return A list of MountTargetDomain.
+     * @return (List) A list of MountTargetDomain.
      * 
      */
     private List<String> ids;
     /**
-     * @return MountTargetDomain of the MountTarget.
+     * @return (String) MountTargetDomain of the MountTarget.
      * 
      * @deprecated Field &#39;mount_target_domain&#39; has been deprecated from provider version 1.53.0. New field &#39;ids&#39; replaces it.
      * 
@@ -39,23 +39,23 @@ public final class GetMountTargetsResult {
     @Deprecated
     private @Nullable String mountTargetDomain;
     /**
-     * @return (Available 1.95.0+) NetworkType of The MountTarget.
+     * @return (String, Available 1.95.0+) NetworkType of The MountTarget.
      * 
      */
     private @Nullable String networkType;
     private @Nullable String outputFile;
     /**
-     * @return (Available 1.95.0+) The status of the mount target.
+     * @return (String, Available 1.95.0+) The status of the mount target.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of MountTargetDomains. Each element contains the following attributes:
+     * @return A list of MountTargetDomains.
      * 
      */
     private List<GetMountTargetsTarget> targets;
     /**
-     * @return Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
+     * @return (String) Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.95.0. New field &#39;network_type&#39; replaces it.
      * 
@@ -63,19 +63,19 @@ public final class GetMountTargetsResult {
     @Deprecated
     private @Nullable String type;
     /**
-     * @return VpcId of The MountTarget.
+     * @return (String) VpcId of The MountTarget.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return VSwitchId of The MountTarget.
+     * @return (String) VSwitchId of The MountTarget.
      * 
      */
     private @Nullable String vswitchId;
 
     private GetMountTargetsResult() {}
     /**
-     * @return AccessGroup of The MountTarget.
+     * @return (String) AccessGroup of The MountTarget.
      * 
      */
     public Optional<String> accessGroupName() {
@@ -92,14 +92,14 @@ public final class GetMountTargetsResult {
         return this.id;
     }
     /**
-     * @return A list of MountTargetDomain.
+     * @return (List) A list of MountTargetDomain.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return MountTargetDomain of the MountTarget.
+     * @return (String) MountTargetDomain of the MountTarget.
      * 
      * @deprecated Field &#39;mount_target_domain&#39; has been deprecated from provider version 1.53.0. New field &#39;ids&#39; replaces it.
      * 
@@ -109,7 +109,7 @@ public final class GetMountTargetsResult {
         return Optional.ofNullable(this.mountTargetDomain);
     }
     /**
-     * @return (Available 1.95.0+) NetworkType of The MountTarget.
+     * @return (String, Available 1.95.0+) NetworkType of The MountTarget.
      * 
      */
     public Optional<String> networkType() {
@@ -119,21 +119,21 @@ public final class GetMountTargetsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return (Available 1.95.0+) The status of the mount target.
+     * @return (String, Available 1.95.0+) The status of the mount target.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of MountTargetDomains. Each element contains the following attributes:
+     * @return A list of MountTargetDomains.
      * 
      */
     public List<GetMountTargetsTarget> targets() {
         return this.targets;
     }
     /**
-     * @return Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
+     * @return (String) Field `type` has been deprecated from provider version 1.95.0. New field `networkType` replaces it.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.95.0. New field &#39;network_type&#39; replaces it.
      * 
@@ -143,14 +143,14 @@ public final class GetMountTargetsResult {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return VpcId of The MountTarget.
+     * @return (String) VpcId of The MountTarget.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return VSwitchId of The MountTarget.
+     * @return (String) VSwitchId of The MountTarget.
      * 
      */
     public Optional<String> vswitchId() {

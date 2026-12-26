@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the CA certificate list.
         /// 
+        /// &gt; **NOTE:** Available since v1.22.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -39,6 +41,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the CA certificate list.
         /// 
+        /// &gt; **NOTE:** Available since v1.22.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -63,6 +67,8 @@ namespace Pulumi.AliCloud.Slb
 
         /// <summary>
         /// This data source provides the CA certificate list.
+        /// 
+        /// &gt; **NOTE:** Available since v1.22.0.
         /// 
         /// ## Example Usage
         /// 
@@ -193,7 +199,7 @@ namespace Pulumi.AliCloud.Slb
     public sealed class GetCaCertificatesResult
     {
         /// <summary>
-        /// A list of SLB ca certificates. Each element contains the following attributes:
+        /// A list of SLB ca certificates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCaCertificatesCertificateResult> Certificates;
         /// <summary>
@@ -201,21 +207,21 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of SLB ca certificates IDs.
+        /// (List) A list of SLB ca certificates IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SLB ca certificates names.
+        /// (List) A list of SLB ca certificates names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The resource group Id of CA certificate.
+        /// (String) The resource group Id of CA certificate.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// (Available in v1.66.0+) A mapping of tags to assign to the resource.
+        /// (Map, Available in v1.66.0+) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

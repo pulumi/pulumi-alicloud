@@ -20,24 +20,24 @@ public final class GetInterRegionTrafficQosQueuesResult {
      */
     private String id;
     /**
-     * @return A list of Inter Region Traffic Qos Queue IDs.
+     * @return (List) A list of Inter Region Traffic Qos Queue IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Inter Region Traffic Qos Queues.
+     * @return (List) A list of name of Inter Region Traffic Qos Queues.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Inter Region Traffic Qos Queue Entries. Each element contains the following attributes:
+     * @return A list of Inter Region Traffic Qos Queue Entries.
      * 
      */
     private List<GetInterRegionTrafficQosQueuesQueue> queues;
     /**
-     * @return The ID of the traffic scheduling policy.
+     * @return (String) The ID of the traffic scheduling policy.
      * 
      */
     private String trafficQosPolicyId;
@@ -51,7 +51,7 @@ public final class GetInterRegionTrafficQosQueuesResult {
         return this.id;
     }
     /**
-     * @return A list of Inter Region Traffic Qos Queue IDs.
+     * @return (List) A list of Inter Region Traffic Qos Queue IDs.
      * 
      */
     public List<String> ids() {
@@ -61,7 +61,7 @@ public final class GetInterRegionTrafficQosQueuesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Inter Region Traffic Qos Queues.
+     * @return (List) A list of name of Inter Region Traffic Qos Queues.
      * 
      */
     public List<String> names() {
@@ -71,14 +71,14 @@ public final class GetInterRegionTrafficQosQueuesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Inter Region Traffic Qos Queue Entries. Each element contains the following attributes:
+     * @return A list of Inter Region Traffic Qos Queue Entries.
      * 
      */
     public List<GetInterRegionTrafficQosQueuesQueue> queues() {
         return this.queues;
     }
     /**
-     * @return The ID of the traffic scheduling policy.
+     * @return (String) The ID of the traffic scheduling policy.
      * 
      */
     public String trafficQosPolicyId() {

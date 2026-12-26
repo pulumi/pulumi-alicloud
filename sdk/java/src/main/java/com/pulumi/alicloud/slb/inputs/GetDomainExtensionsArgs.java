@@ -19,14 +19,14 @@ public final class GetDomainExtensionsArgs extends com.pulumi.resources.InvokeAr
     public static final GetDomainExtensionsArgs Empty = new GetDomainExtensionsArgs();
 
     /**
-     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+     * The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
      * 
      */
     @Import(name="frontendPort", required=true)
     private Output<Integer> frontendPort;
 
     /**
-     * @return The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+     * @return The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
      * 
      */
     public Output<Integer> frontendPort() {
@@ -63,9 +63,17 @@ public final class GetDomainExtensionsArgs extends com.pulumi.resources.InvokeAr
         return this.loadBalancerId;
     }
 
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     @Import(name="outputFile")
     private @Nullable Output<String> outputFile;
 
+    /**
+     * @return File name where to save data source results (after running `pulumi preview`).
+     * 
+     */
     public Optional<Output<String>> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
@@ -98,7 +106,7 @@ public final class GetDomainExtensionsArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param frontendPort The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+         * @param frontendPort The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
          * 
          * @return builder
          * 
@@ -109,7 +117,7 @@ public final class GetDomainExtensionsArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param frontendPort The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+         * @param frontendPort The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
          * 
          * @return builder
          * 
@@ -170,11 +178,23 @@ public final class GetDomainExtensionsArgs extends com.pulumi.resources.InvokeAr
             return loadBalancerId(Output.of(loadBalancerId));
         }
 
+        /**
+         * @param outputFile File name where to save data source results (after running `pulumi preview`).
+         * 
+         * @return builder
+         * 
+         */
         public Builder outputFile(@Nullable Output<String> outputFile) {
             $.outputFile = outputFile;
             return this;
         }
 
+        /**
+         * @param outputFile File name where to save data source results (after running `pulumi preview`).
+         * 
+         * @return builder
+         * 
+         */
         public Builder outputFile(String outputFile) {
             return outputFile(Output.of(outputFile));
         }

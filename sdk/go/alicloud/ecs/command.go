@@ -16,7 +16,7 @@ import (
 //
 // For information about ECS Command and how to use it, see [What is Command](https://www.alibabacloud.com/help/en/doc-detail/64844.htm).
 //
-// > **NOTE:** Available in v1.116.0+.
+// > **NOTE:** Available since v1.116.0.
 //
 // ## Example Usage
 //
@@ -35,7 +35,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := ecs.NewCommand(ctx, "example", &ecs.CommandArgs{
-//				Name:           pulumi.String("tf-testAcc"),
+//				Name:           pulumi.String("tf-example"),
 //				CommandContent: pulumi.String("bHMK"),
 //				Description:    pulumi.String("For Terraform Test"),
 //				Type:           pulumi.String("RunShellScript"),
@@ -62,20 +62,20 @@ import (
 type Command struct {
 	pulumi.CustomResourceState
 
-	// The Base64-encoded content of the command.
+	// The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
 	CommandContent pulumi.StringOutput `pulumi:"commandContent"`
 	// The description of command.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Specifies whether to use custom parameters in the command to be created. Default to: false.
+	// Specifies whether to use custom parameters in the command to be created. Default value: `false`.
 	EnableParameter pulumi.BoolPtrOutput `pulumi:"enableParameter"`
 	// The name of the command, which supports all character sets. It can be up to 128 characters in length.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
 	Timeout pulumi.IntPtrOutput `pulumi:"timeout"`
 	// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// The execution path of the command in the ECS instance.
-	WorkingDir pulumi.StringPtrOutput `pulumi:"workingDir"`
+	// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
+	WorkingDir pulumi.StringOutput `pulumi:"workingDir"`
 }
 
 // NewCommand registers a new resource with the given unique name, arguments, and options.
@@ -114,36 +114,36 @@ func GetCommand(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Command resources.
 type commandState struct {
-	// The Base64-encoded content of the command.
+	// The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
 	CommandContent *string `pulumi:"commandContent"`
 	// The description of command.
 	Description *string `pulumi:"description"`
-	// Specifies whether to use custom parameters in the command to be created. Default to: false.
+	// Specifies whether to use custom parameters in the command to be created. Default value: `false`.
 	EnableParameter *bool `pulumi:"enableParameter"`
 	// The name of the command, which supports all character sets. It can be up to 128 characters in length.
 	Name *string `pulumi:"name"`
-	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
 	Timeout *int `pulumi:"timeout"`
 	// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 	Type *string `pulumi:"type"`
-	// The execution path of the command in the ECS instance.
+	// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
 	WorkingDir *string `pulumi:"workingDir"`
 }
 
 type CommandState struct {
-	// The Base64-encoded content of the command.
+	// The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
 	CommandContent pulumi.StringPtrInput
 	// The description of command.
 	Description pulumi.StringPtrInput
-	// Specifies whether to use custom parameters in the command to be created. Default to: false.
+	// Specifies whether to use custom parameters in the command to be created. Default value: `false`.
 	EnableParameter pulumi.BoolPtrInput
 	// The name of the command, which supports all character sets. It can be up to 128 characters in length.
 	Name pulumi.StringPtrInput
-	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
 	Timeout pulumi.IntPtrInput
 	// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 	Type pulumi.StringPtrInput
-	// The execution path of the command in the ECS instance.
+	// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
 	WorkingDir pulumi.StringPtrInput
 }
 
@@ -158,37 +158,37 @@ func CommandExists(ctx *pulumi.Context,
 }
 
 type commandArgs struct {
-	// The Base64-encoded content of the command.
+	// The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
 	CommandContent string `pulumi:"commandContent"`
 	// The description of command.
 	Description *string `pulumi:"description"`
-	// Specifies whether to use custom parameters in the command to be created. Default to: false.
+	// Specifies whether to use custom parameters in the command to be created. Default value: `false`.
 	EnableParameter *bool `pulumi:"enableParameter"`
 	// The name of the command, which supports all character sets. It can be up to 128 characters in length.
 	Name *string `pulumi:"name"`
-	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
 	Timeout *int `pulumi:"timeout"`
 	// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 	Type string `pulumi:"type"`
-	// The execution path of the command in the ECS instance.
+	// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
 	WorkingDir *string `pulumi:"workingDir"`
 }
 
 // The set of arguments for constructing a Command resource.
 type CommandArgs struct {
-	// The Base64-encoded content of the command.
+	// The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
 	CommandContent pulumi.StringInput
 	// The description of command.
 	Description pulumi.StringPtrInput
-	// Specifies whether to use custom parameters in the command to be created. Default to: false.
+	// Specifies whether to use custom parameters in the command to be created. Default value: `false`.
 	EnableParameter pulumi.BoolPtrInput
 	// The name of the command, which supports all character sets. It can be up to 128 characters in length.
 	Name pulumi.StringPtrInput
-	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+	// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
 	Timeout pulumi.IntPtrInput
 	// The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
 	Type pulumi.StringInput
-	// The execution path of the command in the ECS instance.
+	// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
 	WorkingDir pulumi.StringPtrInput
 }
 
@@ -279,7 +279,7 @@ func (o CommandOutput) ToCommandOutputWithContext(ctx context.Context) CommandOu
 	return o
 }
 
-// The Base64-encoded content of the command.
+// The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
 func (o CommandOutput) CommandContent() pulumi.StringOutput {
 	return o.ApplyT(func(v *Command) pulumi.StringOutput { return v.CommandContent }).(pulumi.StringOutput)
 }
@@ -289,7 +289,7 @@ func (o CommandOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Command) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to use custom parameters in the command to be created. Default to: false.
+// Specifies whether to use custom parameters in the command to be created. Default value: `false`.
 func (o CommandOutput) EnableParameter() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Command) pulumi.BoolPtrOutput { return v.EnableParameter }).(pulumi.BoolPtrOutput)
 }
@@ -299,7 +299,7 @@ func (o CommandOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Command) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+// The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
 func (o CommandOutput) Timeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Command) pulumi.IntPtrOutput { return v.Timeout }).(pulumi.IntPtrOutput)
 }
@@ -309,9 +309,9 @@ func (o CommandOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Command) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// The execution path of the command in the ECS instance.
-func (o CommandOutput) WorkingDir() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Command) pulumi.StringPtrOutput { return v.WorkingDir }).(pulumi.StringPtrOutput)
+// The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:\Windows\System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
+func (o CommandOutput) WorkingDir() pulumi.StringOutput {
+	return o.ApplyT(func(v *Command) pulumi.StringOutput { return v.WorkingDir }).(pulumi.StringOutput)
 }
 
 type CommandArrayOutput struct{ *pulumi.OutputState }

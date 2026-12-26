@@ -13,10 +13,240 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type RouterExpressConnectRouterDisabledRouteEntry struct {
+	// (Computed, String, Available since v2.3.0) The destination CIDR block of the disabled route entry.
+	DestinationCidrBlock *string `pulumi:"destinationCidrBlock"`
+	// (Computed, String, Available since v2.3.0) The ID of the next hop instance of the disabled route entry.
+	NexthopInstanceId *string `pulumi:"nexthopInstanceId"`
+}
+
+// RouterExpressConnectRouterDisabledRouteEntryInput is an input type that accepts RouterExpressConnectRouterDisabledRouteEntryArgs and RouterExpressConnectRouterDisabledRouteEntryOutput values.
+// You can construct a concrete instance of `RouterExpressConnectRouterDisabledRouteEntryInput` via:
+//
+//	RouterExpressConnectRouterDisabledRouteEntryArgs{...}
+type RouterExpressConnectRouterDisabledRouteEntryInput interface {
+	pulumi.Input
+
+	ToRouterExpressConnectRouterDisabledRouteEntryOutput() RouterExpressConnectRouterDisabledRouteEntryOutput
+	ToRouterExpressConnectRouterDisabledRouteEntryOutputWithContext(context.Context) RouterExpressConnectRouterDisabledRouteEntryOutput
+}
+
+type RouterExpressConnectRouterDisabledRouteEntryArgs struct {
+	// (Computed, String, Available since v2.3.0) The destination CIDR block of the disabled route entry.
+	DestinationCidrBlock pulumi.StringPtrInput `pulumi:"destinationCidrBlock"`
+	// (Computed, String, Available since v2.3.0) The ID of the next hop instance of the disabled route entry.
+	NexthopInstanceId pulumi.StringPtrInput `pulumi:"nexthopInstanceId"`
+}
+
+func (RouterExpressConnectRouterDisabledRouteEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterExpressConnectRouterDisabledRouteEntry)(nil)).Elem()
+}
+
+func (i RouterExpressConnectRouterDisabledRouteEntryArgs) ToRouterExpressConnectRouterDisabledRouteEntryOutput() RouterExpressConnectRouterDisabledRouteEntryOutput {
+	return i.ToRouterExpressConnectRouterDisabledRouteEntryOutputWithContext(context.Background())
+}
+
+func (i RouterExpressConnectRouterDisabledRouteEntryArgs) ToRouterExpressConnectRouterDisabledRouteEntryOutputWithContext(ctx context.Context) RouterExpressConnectRouterDisabledRouteEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterExpressConnectRouterDisabledRouteEntryOutput)
+}
+
+// RouterExpressConnectRouterDisabledRouteEntryArrayInput is an input type that accepts RouterExpressConnectRouterDisabledRouteEntryArray and RouterExpressConnectRouterDisabledRouteEntryArrayOutput values.
+// You can construct a concrete instance of `RouterExpressConnectRouterDisabledRouteEntryArrayInput` via:
+//
+//	RouterExpressConnectRouterDisabledRouteEntryArray{ RouterExpressConnectRouterDisabledRouteEntryArgs{...} }
+type RouterExpressConnectRouterDisabledRouteEntryArrayInput interface {
+	pulumi.Input
+
+	ToRouterExpressConnectRouterDisabledRouteEntryArrayOutput() RouterExpressConnectRouterDisabledRouteEntryArrayOutput
+	ToRouterExpressConnectRouterDisabledRouteEntryArrayOutputWithContext(context.Context) RouterExpressConnectRouterDisabledRouteEntryArrayOutput
+}
+
+type RouterExpressConnectRouterDisabledRouteEntryArray []RouterExpressConnectRouterDisabledRouteEntryInput
+
+func (RouterExpressConnectRouterDisabledRouteEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouterExpressConnectRouterDisabledRouteEntry)(nil)).Elem()
+}
+
+func (i RouterExpressConnectRouterDisabledRouteEntryArray) ToRouterExpressConnectRouterDisabledRouteEntryArrayOutput() RouterExpressConnectRouterDisabledRouteEntryArrayOutput {
+	return i.ToRouterExpressConnectRouterDisabledRouteEntryArrayOutputWithContext(context.Background())
+}
+
+func (i RouterExpressConnectRouterDisabledRouteEntryArray) ToRouterExpressConnectRouterDisabledRouteEntryArrayOutputWithContext(ctx context.Context) RouterExpressConnectRouterDisabledRouteEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterExpressConnectRouterDisabledRouteEntryArrayOutput)
+}
+
+type RouterExpressConnectRouterDisabledRouteEntryOutput struct{ *pulumi.OutputState }
+
+func (RouterExpressConnectRouterDisabledRouteEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterExpressConnectRouterDisabledRouteEntry)(nil)).Elem()
+}
+
+func (o RouterExpressConnectRouterDisabledRouteEntryOutput) ToRouterExpressConnectRouterDisabledRouteEntryOutput() RouterExpressConnectRouterDisabledRouteEntryOutput {
+	return o
+}
+
+func (o RouterExpressConnectRouterDisabledRouteEntryOutput) ToRouterExpressConnectRouterDisabledRouteEntryOutputWithContext(ctx context.Context) RouterExpressConnectRouterDisabledRouteEntryOutput {
+	return o
+}
+
+// (Computed, String, Available since v2.3.0) The destination CIDR block of the disabled route entry.
+func (o RouterExpressConnectRouterDisabledRouteEntryOutput) DestinationCidrBlock() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouterExpressConnectRouterDisabledRouteEntry) *string { return v.DestinationCidrBlock }).(pulumi.StringPtrOutput)
+}
+
+// (Computed, String, Available since v2.3.0) The ID of the next hop instance of the disabled route entry.
+func (o RouterExpressConnectRouterDisabledRouteEntryOutput) NexthopInstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouterExpressConnectRouterDisabledRouteEntry) *string { return v.NexthopInstanceId }).(pulumi.StringPtrOutput)
+}
+
+type RouterExpressConnectRouterDisabledRouteEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (RouterExpressConnectRouterDisabledRouteEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouterExpressConnectRouterDisabledRouteEntry)(nil)).Elem()
+}
+
+func (o RouterExpressConnectRouterDisabledRouteEntryArrayOutput) ToRouterExpressConnectRouterDisabledRouteEntryArrayOutput() RouterExpressConnectRouterDisabledRouteEntryArrayOutput {
+	return o
+}
+
+func (o RouterExpressConnectRouterDisabledRouteEntryArrayOutput) ToRouterExpressConnectRouterDisabledRouteEntryArrayOutputWithContext(ctx context.Context) RouterExpressConnectRouterDisabledRouteEntryArrayOutput {
+	return o
+}
+
+func (o RouterExpressConnectRouterDisabledRouteEntryArrayOutput) Index(i pulumi.IntInput) RouterExpressConnectRouterDisabledRouteEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouterExpressConnectRouterDisabledRouteEntry {
+		return vs[0].([]RouterExpressConnectRouterDisabledRouteEntry)[vs[1].(int)]
+	}).(RouterExpressConnectRouterDisabledRouteEntryOutput)
+}
+
+type RouterExpressConnectRouterGrantedInstance struct {
+	// (Computed, String, Available since v2.3.0) The ID of the granted network instance, for example `vpc-xxx` or `vbr-xxx`.
+	NodeId *string `pulumi:"nodeId"`
+	// (Computed, String, Available since v2.3.0) The ID of the Alibaba Cloud account that owns the granted network instance.
+	NodeOwnerUid *string `pulumi:"nodeOwnerUid"`
+	// (Computed, String, Available since v2.3.0) The region ID of the granted network instance.
+	NodeRegionId *string `pulumi:"nodeRegionId"`
+	// (Computed, String, Available since v2.3.0) The type of the granted network instance. Valid values: `VPC`, `VBR`.
+	NodeType *string `pulumi:"nodeType"`
+}
+
+// RouterExpressConnectRouterGrantedInstanceInput is an input type that accepts RouterExpressConnectRouterGrantedInstanceArgs and RouterExpressConnectRouterGrantedInstanceOutput values.
+// You can construct a concrete instance of `RouterExpressConnectRouterGrantedInstanceInput` via:
+//
+//	RouterExpressConnectRouterGrantedInstanceArgs{...}
+type RouterExpressConnectRouterGrantedInstanceInput interface {
+	pulumi.Input
+
+	ToRouterExpressConnectRouterGrantedInstanceOutput() RouterExpressConnectRouterGrantedInstanceOutput
+	ToRouterExpressConnectRouterGrantedInstanceOutputWithContext(context.Context) RouterExpressConnectRouterGrantedInstanceOutput
+}
+
+type RouterExpressConnectRouterGrantedInstanceArgs struct {
+	// (Computed, String, Available since v2.3.0) The ID of the granted network instance, for example `vpc-xxx` or `vbr-xxx`.
+	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
+	// (Computed, String, Available since v2.3.0) The ID of the Alibaba Cloud account that owns the granted network instance.
+	NodeOwnerUid pulumi.StringPtrInput `pulumi:"nodeOwnerUid"`
+	// (Computed, String, Available since v2.3.0) The region ID of the granted network instance.
+	NodeRegionId pulumi.StringPtrInput `pulumi:"nodeRegionId"`
+	// (Computed, String, Available since v2.3.0) The type of the granted network instance. Valid values: `VPC`, `VBR`.
+	NodeType pulumi.StringPtrInput `pulumi:"nodeType"`
+}
+
+func (RouterExpressConnectRouterGrantedInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterExpressConnectRouterGrantedInstance)(nil)).Elem()
+}
+
+func (i RouterExpressConnectRouterGrantedInstanceArgs) ToRouterExpressConnectRouterGrantedInstanceOutput() RouterExpressConnectRouterGrantedInstanceOutput {
+	return i.ToRouterExpressConnectRouterGrantedInstanceOutputWithContext(context.Background())
+}
+
+func (i RouterExpressConnectRouterGrantedInstanceArgs) ToRouterExpressConnectRouterGrantedInstanceOutputWithContext(ctx context.Context) RouterExpressConnectRouterGrantedInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterExpressConnectRouterGrantedInstanceOutput)
+}
+
+// RouterExpressConnectRouterGrantedInstanceArrayInput is an input type that accepts RouterExpressConnectRouterGrantedInstanceArray and RouterExpressConnectRouterGrantedInstanceArrayOutput values.
+// You can construct a concrete instance of `RouterExpressConnectRouterGrantedInstanceArrayInput` via:
+//
+//	RouterExpressConnectRouterGrantedInstanceArray{ RouterExpressConnectRouterGrantedInstanceArgs{...} }
+type RouterExpressConnectRouterGrantedInstanceArrayInput interface {
+	pulumi.Input
+
+	ToRouterExpressConnectRouterGrantedInstanceArrayOutput() RouterExpressConnectRouterGrantedInstanceArrayOutput
+	ToRouterExpressConnectRouterGrantedInstanceArrayOutputWithContext(context.Context) RouterExpressConnectRouterGrantedInstanceArrayOutput
+}
+
+type RouterExpressConnectRouterGrantedInstanceArray []RouterExpressConnectRouterGrantedInstanceInput
+
+func (RouterExpressConnectRouterGrantedInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouterExpressConnectRouterGrantedInstance)(nil)).Elem()
+}
+
+func (i RouterExpressConnectRouterGrantedInstanceArray) ToRouterExpressConnectRouterGrantedInstanceArrayOutput() RouterExpressConnectRouterGrantedInstanceArrayOutput {
+	return i.ToRouterExpressConnectRouterGrantedInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i RouterExpressConnectRouterGrantedInstanceArray) ToRouterExpressConnectRouterGrantedInstanceArrayOutputWithContext(ctx context.Context) RouterExpressConnectRouterGrantedInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterExpressConnectRouterGrantedInstanceArrayOutput)
+}
+
+type RouterExpressConnectRouterGrantedInstanceOutput struct{ *pulumi.OutputState }
+
+func (RouterExpressConnectRouterGrantedInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterExpressConnectRouterGrantedInstance)(nil)).Elem()
+}
+
+func (o RouterExpressConnectRouterGrantedInstanceOutput) ToRouterExpressConnectRouterGrantedInstanceOutput() RouterExpressConnectRouterGrantedInstanceOutput {
+	return o
+}
+
+func (o RouterExpressConnectRouterGrantedInstanceOutput) ToRouterExpressConnectRouterGrantedInstanceOutputWithContext(ctx context.Context) RouterExpressConnectRouterGrantedInstanceOutput {
+	return o
+}
+
+// (Computed, String, Available since v2.3.0) The ID of the granted network instance, for example `vpc-xxx` or `vbr-xxx`.
+func (o RouterExpressConnectRouterGrantedInstanceOutput) NodeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouterExpressConnectRouterGrantedInstance) *string { return v.NodeId }).(pulumi.StringPtrOutput)
+}
+
+// (Computed, String, Available since v2.3.0) The ID of the Alibaba Cloud account that owns the granted network instance.
+func (o RouterExpressConnectRouterGrantedInstanceOutput) NodeOwnerUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouterExpressConnectRouterGrantedInstance) *string { return v.NodeOwnerUid }).(pulumi.StringPtrOutput)
+}
+
+// (Computed, String, Available since v2.3.0) The region ID of the granted network instance.
+func (o RouterExpressConnectRouterGrantedInstanceOutput) NodeRegionId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouterExpressConnectRouterGrantedInstance) *string { return v.NodeRegionId }).(pulumi.StringPtrOutput)
+}
+
+// (Computed, String, Available since v2.3.0) The type of the granted network instance. Valid values: `VPC`, `VBR`.
+func (o RouterExpressConnectRouterGrantedInstanceOutput) NodeType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouterExpressConnectRouterGrantedInstance) *string { return v.NodeType }).(pulumi.StringPtrOutput)
+}
+
+type RouterExpressConnectRouterGrantedInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (RouterExpressConnectRouterGrantedInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouterExpressConnectRouterGrantedInstance)(nil)).Elem()
+}
+
+func (o RouterExpressConnectRouterGrantedInstanceArrayOutput) ToRouterExpressConnectRouterGrantedInstanceArrayOutput() RouterExpressConnectRouterGrantedInstanceArrayOutput {
+	return o
+}
+
+func (o RouterExpressConnectRouterGrantedInstanceArrayOutput) ToRouterExpressConnectRouterGrantedInstanceArrayOutputWithContext(ctx context.Context) RouterExpressConnectRouterGrantedInstanceArrayOutput {
+	return o
+}
+
+func (o RouterExpressConnectRouterGrantedInstanceArrayOutput) Index(i pulumi.IntInput) RouterExpressConnectRouterGrantedInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouterExpressConnectRouterGrantedInstance {
+		return vs[0].([]RouterExpressConnectRouterGrantedInstance)[vs[1].(int)]
+	}).(RouterExpressConnectRouterGrantedInstanceOutput)
+}
+
 type RouterExpressConnectRouterRegion struct {
 	// Representative region ID.
 	RegionId *string `pulumi:"regionId"`
-	// Represents the forwarding mode of the current region.
+	// Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
 	TransitMode *string `pulumi:"transitMode"`
 }
 
@@ -34,7 +264,7 @@ type RouterExpressConnectRouterRegionInput interface {
 type RouterExpressConnectRouterRegionArgs struct {
 	// Representative region ID.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
-	// Represents the forwarding mode of the current region.
+	// Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
 	TransitMode pulumi.StringPtrInput `pulumi:"transitMode"`
 }
 
@@ -94,7 +324,7 @@ func (o RouterExpressConnectRouterRegionOutput) RegionId() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v RouterExpressConnectRouterRegion) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// Represents the forwarding mode of the current region.
+// Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
 func (o RouterExpressConnectRouterRegionOutput) TransitMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouterExpressConnectRouterRegion) *string { return v.TransitMode }).(pulumi.StringPtrOutput)
 }
@@ -122,23 +352,23 @@ func (o RouterExpressConnectRouterRegionArrayOutput) Index(i pulumi.IntInput) Ro
 type GetAccessPointsPoint struct {
 	// Query to the Access Point Feature Model.
 	AccessPointFeatureModels []GetAccessPointsPointAccessPointFeatureModel `pulumi:"accessPointFeatureModels"`
-	// The Access Point ID.
+	// (String) The Access Point ID.
 	AccessPointId string `pulumi:"accessPointId"`
-	// Access Point Name.
+	// (String) Access Point Name.
 	AccessPointName string `pulumi:"accessPointName"`
-	// The Access Point Is Located an ID.
+	// (String) The Access Point Is Located an ID.
 	AttachedRegionNo string `pulumi:"attachedRegionNo"`
-	// The Access Point Description.
+	// (String) The Access Point Description.
 	Description string `pulumi:"description"`
-	// The Access Point Belongs to the Operator.
+	// (String) The Access Point Belongs to the Operator.
 	HostOperator string `pulumi:"hostOperator"`
-	// The ID of the Access Point.
+	// (String) The ID of the Access Point.
 	Id string `pulumi:"id"`
-	// The Location of the Access Point.
+	// (String) The Location of the Access Point.
 	Location string `pulumi:"location"`
-	// The Physical Connection to Which the Access Point State.
+	// The Physical Connection to Which the Access Point State. Valid values: `disabled`, `full`, `hot`, `recommended`.
 	Status string `pulumi:"status"`
-	// The Physical Connection to Which the Network Type.
+	// (String) The Physical Connection to Which the Network Type.
 	Type string `pulumi:"type"`
 }
 
@@ -156,23 +386,23 @@ type GetAccessPointsPointInput interface {
 type GetAccessPointsPointArgs struct {
 	// Query to the Access Point Feature Model.
 	AccessPointFeatureModels GetAccessPointsPointAccessPointFeatureModelArrayInput `pulumi:"accessPointFeatureModels"`
-	// The Access Point ID.
+	// (String) The Access Point ID.
 	AccessPointId pulumi.StringInput `pulumi:"accessPointId"`
-	// Access Point Name.
+	// (String) Access Point Name.
 	AccessPointName pulumi.StringInput `pulumi:"accessPointName"`
-	// The Access Point Is Located an ID.
+	// (String) The Access Point Is Located an ID.
 	AttachedRegionNo pulumi.StringInput `pulumi:"attachedRegionNo"`
-	// The Access Point Description.
+	// (String) The Access Point Description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The Access Point Belongs to the Operator.
+	// (String) The Access Point Belongs to the Operator.
 	HostOperator pulumi.StringInput `pulumi:"hostOperator"`
-	// The ID of the Access Point.
+	// (String) The ID of the Access Point.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Location of the Access Point.
+	// (String) The Location of the Access Point.
 	Location pulumi.StringInput `pulumi:"location"`
-	// The Physical Connection to Which the Access Point State.
+	// The Physical Connection to Which the Access Point State. Valid values: `disabled`, `full`, `hot`, `recommended`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The Physical Connection to Which the Network Type.
+	// (String) The Physical Connection to Which the Network Type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -234,47 +464,47 @@ func (o GetAccessPointsPointOutput) AccessPointFeatureModels() GetAccessPointsPo
 	}).(GetAccessPointsPointAccessPointFeatureModelArrayOutput)
 }
 
-// The Access Point ID.
+// (String) The Access Point ID.
 func (o GetAccessPointsPointOutput) AccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.AccessPointId }).(pulumi.StringOutput)
 }
 
-// Access Point Name.
+// (String) Access Point Name.
 func (o GetAccessPointsPointOutput) AccessPointName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.AccessPointName }).(pulumi.StringOutput)
 }
 
-// The Access Point Is Located an ID.
+// (String) The Access Point Is Located an ID.
 func (o GetAccessPointsPointOutput) AttachedRegionNo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.AttachedRegionNo }).(pulumi.StringOutput)
 }
 
-// The Access Point Description.
+// (String) The Access Point Description.
 func (o GetAccessPointsPointOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The Access Point Belongs to the Operator.
+// (String) The Access Point Belongs to the Operator.
 func (o GetAccessPointsPointOutput) HostOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.HostOperator }).(pulumi.StringOutput)
 }
 
-// The ID of the Access Point.
+// (String) The ID of the Access Point.
 func (o GetAccessPointsPointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Location of the Access Point.
+// (String) The Location of the Access Point.
 func (o GetAccessPointsPointOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.Location }).(pulumi.StringOutput)
 }
 
-// The Physical Connection to Which the Access Point State.
+// The Physical Connection to Which the Access Point State. Valid values: `disabled`, `full`, `hot`, `recommended`.
 func (o GetAccessPointsPointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The Physical Connection to Which the Network Type.
+// (String) The Physical Connection to Which the Network Type.
 func (o GetAccessPointsPointOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPoint) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -300,9 +530,9 @@ func (o GetAccessPointsPointArrayOutput) Index(i pulumi.IntInput) GetAccessPoint
 }
 
 type GetAccessPointsPointAccessPointFeatureModel struct {
-	// The Access Point Properties.
+	// (String) The Access Point Properties.
 	FeatureKey string `pulumi:"featureKey"`
-	// The Access Point Characteristic Value.
+	// (String) The Access Point Characteristic Value.
 	FeatureValue string `pulumi:"featureValue"`
 }
 
@@ -318,9 +548,9 @@ type GetAccessPointsPointAccessPointFeatureModelInput interface {
 }
 
 type GetAccessPointsPointAccessPointFeatureModelArgs struct {
-	// The Access Point Properties.
+	// (String) The Access Point Properties.
 	FeatureKey pulumi.StringInput `pulumi:"featureKey"`
-	// The Access Point Characteristic Value.
+	// (String) The Access Point Characteristic Value.
 	FeatureValue pulumi.StringInput `pulumi:"featureValue"`
 }
 
@@ -375,12 +605,12 @@ func (o GetAccessPointsPointAccessPointFeatureModelOutput) ToGetAccessPointsPoin
 	return o
 }
 
-// The Access Point Properties.
+// (String) The Access Point Properties.
 func (o GetAccessPointsPointAccessPointFeatureModelOutput) FeatureKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPointAccessPointFeatureModel) string { return v.FeatureKey }).(pulumi.StringOutput)
 }
 
-// The Access Point Characteristic Value.
+// (String) The Access Point Characteristic Value.
 func (o GetAccessPointsPointAccessPointFeatureModelOutput) FeatureValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessPointsPointAccessPointFeatureModel) string { return v.FeatureValue }).(pulumi.StringOutput)
 }
@@ -406,13 +636,13 @@ func (o GetAccessPointsPointAccessPointFeatureModelArrayOutput) Index(i pulumi.I
 }
 
 type GetGrantRuleToCensCen struct {
-	// The ID of the authorized CEN instance.
+	// (String) The ID of the authorized CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
+	// (Int) The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
 	CenOwnerId int `pulumi:"cenOwnerId"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
+	// (String) The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
 	Id string `pulumi:"id"`
 }
 
@@ -428,13 +658,13 @@ type GetGrantRuleToCensCenInput interface {
 }
 
 type GetGrantRuleToCensCenArgs struct {
-	// The ID of the authorized CEN instance.
+	// (String) The ID of the authorized CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
+	// (Int) The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
 	CenOwnerId pulumi.IntInput `pulumi:"cenOwnerId"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
+	// (String) The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -489,22 +719,22 @@ func (o GetGrantRuleToCensCenOutput) ToGetGrantRuleToCensCenOutputWithContext(ct
 	return o
 }
 
-// The ID of the authorized CEN instance.
+// (String) The ID of the authorized CEN instance.
 func (o GetGrantRuleToCensCenOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGrantRuleToCensCen) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
+// (Int) The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
 func (o GetGrantRuleToCensCenOutput) CenOwnerId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGrantRuleToCensCen) int { return v.CenOwnerId }).(pulumi.IntOutput)
 }
 
-// The time when the instance was created.
+// (String) The time when the instance was created.
 func (o GetGrantRuleToCensCenOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGrantRuleToCensCen) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
+// (String) The ID of the Grant Rule To Cen. It formats as `<cen_id>:<cen_owner_id>:<instance_id>`.
 func (o GetGrantRuleToCensCenOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGrantRuleToCensCen) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -530,57 +760,57 @@ func (o GetGrantRuleToCensCenArrayOutput) Index(i pulumi.IntInput) GetGrantRuleT
 }
 
 type GetPhysicalConnectionsConnection struct {
-	// The Physical Leased Line Access Point ID.
+	// (String) The Physical Leased Line Access Point ID.
 	AccessPointId string `pulumi:"accessPointId"`
-	// To Connect a Device Physical Location.
+	// (String) To Connect a Device Physical Location.
 	AdLocation string `pulumi:"adLocation"`
-	// On the Bandwidth of the ECC Service and Physical Connection.
+	// (String) On the Bandwidth of the ECC Service and Physical Connection.
 	Bandwidth string `pulumi:"bandwidth"`
-	// The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+	// (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// Operators for Physical Connection Circuit Provided Coding.
+	// (String) Operators for Physical Connection Circuit Provided Coding.
 	CircuitCode string `pulumi:"circuitCode"`
-	// The Representative of the Creation Time Resources Attribute Field.
+	// (String) The Representative of the Creation Time Resources Attribute Field.
 	CreateTime string `pulumi:"createTime"`
-	// The Physical Connection to Which the Description.
+	// (String) The Physical Connection to Which the Description.
 	Description string `pulumi:"description"`
-	// The Physical Connection to Which the Activation Time.
+	// (String) The Physical Connection to Which the Activation Time.
 	EnabledTime string `pulumi:"enabledTime"`
-	// The Expiration Time.
+	// (String) The Expiration Time.
 	EndTime string `pulumi:"endTime"`
-	// HasReservationData.
+	// (String) HasReservationData.
 	HasReservationData string `pulumi:"hasReservationData"`
-	// The ID of the Physical Connection.
+	// (String) The ID of the Physical Connection.
 	Id string `pulumi:"id"`
-	// Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+	// (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
 	LineOperator string `pulumi:"lineOperator"`
-	// Loa State.
+	// (String) Loa State.
 	LoaStatus string `pulumi:"loaStatus"`
-	// on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+	// (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
 	PaymentType string `pulumi:"paymentType"`
-	// and an on-Premises Data Center Location.
+	// (String) and an on-Premises Data Center Location.
 	PeerLocation string `pulumi:"peerLocation"`
-	// on Behalf of the Resource Level Id of the Resources Property Fields.
+	// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
 	PhysicalConnectionId string `pulumi:"physicalConnectionId"`
-	// on Behalf of the Resource Name of the Resources-Attribute Field.
+	// (String) on Behalf of the Resource Name of the Resources-Attribute Field.
 	PhysicalConnectionName string `pulumi:"physicalConnectionName"`
-	// To Connect a Device Port: The Port Number of.
+	// (String) To Connect a Device Port: The Port Number of.
 	PortNumber string `pulumi:"portNumber"`
-	// The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+	// (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
 	PortType string `pulumi:"portType"`
-	// Redundant Physical Connection to Which the ID.
+	// (String) Redundant Physical Connection to Which the ID.
 	RedundantPhysicalConnectionId string `pulumi:"redundantPhysicalConnectionId"`
-	// The Renewal of the Entry into Force of the Time.
+	// (String) The Renewal of the Entry into Force of the Time.
 	ReservationActiveTime string `pulumi:"reservationActiveTime"`
-	// Renewal Type.
+	// (String) Renewal Type.
 	ReservationInternetChargeType string `pulumi:"reservationInternetChargeType"`
-	// Renewal Order Type.
+	// (String) Renewal Order Type.
 	ReservationOrderType string `pulumi:"reservationOrderType"`
-	// The Physical Connection to Which the Specifications.
+	// (String) The Physical Connection to Which the Specifications.
 	Spec string `pulumi:"spec"`
-	// Resources on Behalf of a State of the Resource Attribute Field.
+	// Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
 	Status string `pulumi:"status"`
-	// Physical Private Line of Type. Default Value: VPC.
+	// (String) Physical Private Line of Type. Default Value: `VPC`.
 	Type string `pulumi:"type"`
 }
 
@@ -596,57 +826,57 @@ type GetPhysicalConnectionsConnectionInput interface {
 }
 
 type GetPhysicalConnectionsConnectionArgs struct {
-	// The Physical Leased Line Access Point ID.
+	// (String) The Physical Leased Line Access Point ID.
 	AccessPointId pulumi.StringInput `pulumi:"accessPointId"`
-	// To Connect a Device Physical Location.
+	// (String) To Connect a Device Physical Location.
 	AdLocation pulumi.StringInput `pulumi:"adLocation"`
-	// On the Bandwidth of the ECC Service and Physical Connection.
+	// (String) On the Bandwidth of the ECC Service and Physical Connection.
 	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
-	// The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+	// (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// Operators for Physical Connection Circuit Provided Coding.
+	// (String) Operators for Physical Connection Circuit Provided Coding.
 	CircuitCode pulumi.StringInput `pulumi:"circuitCode"`
-	// The Representative of the Creation Time Resources Attribute Field.
+	// (String) The Representative of the Creation Time Resources Attribute Field.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The Physical Connection to Which the Description.
+	// (String) The Physical Connection to Which the Description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The Physical Connection to Which the Activation Time.
+	// (String) The Physical Connection to Which the Activation Time.
 	EnabledTime pulumi.StringInput `pulumi:"enabledTime"`
-	// The Expiration Time.
+	// (String) The Expiration Time.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// HasReservationData.
+	// (String) HasReservationData.
 	HasReservationData pulumi.StringInput `pulumi:"hasReservationData"`
-	// The ID of the Physical Connection.
+	// (String) The ID of the Physical Connection.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+	// (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
 	LineOperator pulumi.StringInput `pulumi:"lineOperator"`
-	// Loa State.
+	// (String) Loa State.
 	LoaStatus pulumi.StringInput `pulumi:"loaStatus"`
-	// on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+	// (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// and an on-Premises Data Center Location.
+	// (String) and an on-Premises Data Center Location.
 	PeerLocation pulumi.StringInput `pulumi:"peerLocation"`
-	// on Behalf of the Resource Level Id of the Resources Property Fields.
+	// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
 	PhysicalConnectionId pulumi.StringInput `pulumi:"physicalConnectionId"`
-	// on Behalf of the Resource Name of the Resources-Attribute Field.
+	// (String) on Behalf of the Resource Name of the Resources-Attribute Field.
 	PhysicalConnectionName pulumi.StringInput `pulumi:"physicalConnectionName"`
-	// To Connect a Device Port: The Port Number of.
+	// (String) To Connect a Device Port: The Port Number of.
 	PortNumber pulumi.StringInput `pulumi:"portNumber"`
-	// The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+	// (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
 	PortType pulumi.StringInput `pulumi:"portType"`
-	// Redundant Physical Connection to Which the ID.
+	// (String) Redundant Physical Connection to Which the ID.
 	RedundantPhysicalConnectionId pulumi.StringInput `pulumi:"redundantPhysicalConnectionId"`
-	// The Renewal of the Entry into Force of the Time.
+	// (String) The Renewal of the Entry into Force of the Time.
 	ReservationActiveTime pulumi.StringInput `pulumi:"reservationActiveTime"`
-	// Renewal Type.
+	// (String) Renewal Type.
 	ReservationInternetChargeType pulumi.StringInput `pulumi:"reservationInternetChargeType"`
-	// Renewal Order Type.
+	// (String) Renewal Order Type.
 	ReservationOrderType pulumi.StringInput `pulumi:"reservationOrderType"`
-	// The Physical Connection to Which the Specifications.
+	// (String) The Physical Connection to Which the Specifications.
 	Spec pulumi.StringInput `pulumi:"spec"`
-	// Resources on Behalf of a State of the Resource Attribute Field.
+	// Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Physical Private Line of Type. Default Value: VPC.
+	// (String) Physical Private Line of Type. Default Value: `VPC`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -701,132 +931,132 @@ func (o GetPhysicalConnectionsConnectionOutput) ToGetPhysicalConnectionsConnecti
 	return o
 }
 
-// The Physical Leased Line Access Point ID.
+// (String) The Physical Leased Line Access Point ID.
 func (o GetPhysicalConnectionsConnectionOutput) AccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.AccessPointId }).(pulumi.StringOutput)
 }
 
-// To Connect a Device Physical Location.
+// (String) To Connect a Device Physical Location.
 func (o GetPhysicalConnectionsConnectionOutput) AdLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.AdLocation }).(pulumi.StringOutput)
 }
 
-// On the Bandwidth of the ECC Service and Physical Connection.
+// (String) On the Bandwidth of the ECC Service and Physical Connection.
 func (o GetPhysicalConnectionsConnectionOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
-// The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+// (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
 func (o GetPhysicalConnectionsConnectionOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// Operators for Physical Connection Circuit Provided Coding.
+// (String) Operators for Physical Connection Circuit Provided Coding.
 func (o GetPhysicalConnectionsConnectionOutput) CircuitCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.CircuitCode }).(pulumi.StringOutput)
 }
 
-// The Representative of the Creation Time Resources Attribute Field.
+// (String) The Representative of the Creation Time Resources Attribute Field.
 func (o GetPhysicalConnectionsConnectionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The Physical Connection to Which the Description.
+// (String) The Physical Connection to Which the Description.
 func (o GetPhysicalConnectionsConnectionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The Physical Connection to Which the Activation Time.
+// (String) The Physical Connection to Which the Activation Time.
 func (o GetPhysicalConnectionsConnectionOutput) EnabledTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.EnabledTime }).(pulumi.StringOutput)
 }
 
-// The Expiration Time.
+// (String) The Expiration Time.
 func (o GetPhysicalConnectionsConnectionOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// HasReservationData.
+// (String) HasReservationData.
 func (o GetPhysicalConnectionsConnectionOutput) HasReservationData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.HasReservationData }).(pulumi.StringOutput)
 }
 
-// The ID of the Physical Connection.
+// (String) The ID of the Physical Connection.
 func (o GetPhysicalConnectionsConnectionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+// (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
 func (o GetPhysicalConnectionsConnectionOutput) LineOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.LineOperator }).(pulumi.StringOutput)
 }
 
-// Loa State.
+// (String) Loa State.
 func (o GetPhysicalConnectionsConnectionOutput) LoaStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.LoaStatus }).(pulumi.StringOutput)
 }
 
-// on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+// (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
 func (o GetPhysicalConnectionsConnectionOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// and an on-Premises Data Center Location.
+// (String) and an on-Premises Data Center Location.
 func (o GetPhysicalConnectionsConnectionOutput) PeerLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.PeerLocation }).(pulumi.StringOutput)
 }
 
-// on Behalf of the Resource Level Id of the Resources Property Fields.
+// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
 func (o GetPhysicalConnectionsConnectionOutput) PhysicalConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.PhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// on Behalf of the Resource Name of the Resources-Attribute Field.
+// (String) on Behalf of the Resource Name of the Resources-Attribute Field.
 func (o GetPhysicalConnectionsConnectionOutput) PhysicalConnectionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.PhysicalConnectionName }).(pulumi.StringOutput)
 }
 
-// To Connect a Device Port: The Port Number of.
+// (String) To Connect a Device Port: The Port Number of.
 func (o GetPhysicalConnectionsConnectionOutput) PortNumber() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.PortNumber }).(pulumi.StringOutput)
 }
 
-// The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+// (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
 func (o GetPhysicalConnectionsConnectionOutput) PortType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.PortType }).(pulumi.StringOutput)
 }
 
-// Redundant Physical Connection to Which the ID.
+// (String) Redundant Physical Connection to Which the ID.
 func (o GetPhysicalConnectionsConnectionOutput) RedundantPhysicalConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.RedundantPhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// The Renewal of the Entry into Force of the Time.
+// (String) The Renewal of the Entry into Force of the Time.
 func (o GetPhysicalConnectionsConnectionOutput) ReservationActiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.ReservationActiveTime }).(pulumi.StringOutput)
 }
 
-// Renewal Type.
+// (String) Renewal Type.
 func (o GetPhysicalConnectionsConnectionOutput) ReservationInternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.ReservationInternetChargeType }).(pulumi.StringOutput)
 }
 
-// Renewal Order Type.
+// (String) Renewal Order Type.
 func (o GetPhysicalConnectionsConnectionOutput) ReservationOrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.ReservationOrderType }).(pulumi.StringOutput)
 }
 
-// The Physical Connection to Which the Specifications.
+// (String) The Physical Connection to Which the Specifications.
 func (o GetPhysicalConnectionsConnectionOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.Spec }).(pulumi.StringOutput)
 }
 
-// Resources on Behalf of a State of the Resource Attribute Field.
+// Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
 func (o GetPhysicalConnectionsConnectionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Physical Private Line of Type. Default Value: VPC.
+// (String) Physical Private Line of Type. Default Value: `VPC`.
 func (o GetPhysicalConnectionsConnectionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPhysicalConnectionsConnection) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -852,23 +1082,23 @@ func (o GetPhysicalConnectionsConnectionArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetRouterExpressConnectRoutersRouter struct {
-	// The ASN of the ECR instance.
+	// (String) The ASN of the ECR instance.
 	AlibabaSideAsn string `pulumi:"alibabaSideAsn"`
-	// The business status of the service instance.
+	// (String) The business status of the service instance.
 	BizStatus string `pulumi:"bizStatus"`
-	// The time when the ECR was created.
+	// (String) The time when the ECR was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the ECR instance.
+	// (String) The description of the ECR instance.
 	Description string `pulumi:"description"`
 	// The ID of ECR.
 	EcrId string `pulumi:"ecrId"`
 	// The name of ECR.
 	EcrName string `pulumi:"ecrName"`
-	// The ID of the Express Connect Router.
+	// (String) The ID of the Express Connect Router.
 	Id string `pulumi:"id"`
-	// The time when the ECR was modified.
+	// (String) The time when the ECR was modified.
 	ModifyTime string `pulumi:"modifyTime"`
-	// The ID of the Alibaba Cloud account to which the ECR belongs.
+	// (String) The ID of the Alibaba Cloud account to which the ECR belongs.
 	OwnerId string `pulumi:"ownerId"`
 	// The ID of the resource group to which the ECR belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
@@ -890,23 +1120,23 @@ type GetRouterExpressConnectRoutersRouterInput interface {
 }
 
 type GetRouterExpressConnectRoutersRouterArgs struct {
-	// The ASN of the ECR instance.
+	// (String) The ASN of the ECR instance.
 	AlibabaSideAsn pulumi.StringInput `pulumi:"alibabaSideAsn"`
-	// The business status of the service instance.
+	// (String) The business status of the service instance.
 	BizStatus pulumi.StringInput `pulumi:"bizStatus"`
-	// The time when the ECR was created.
+	// (String) The time when the ECR was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the ECR instance.
+	// (String) The description of the ECR instance.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of ECR.
 	EcrId pulumi.StringInput `pulumi:"ecrId"`
 	// The name of ECR.
 	EcrName pulumi.StringInput `pulumi:"ecrName"`
-	// The ID of the Express Connect Router.
+	// (String) The ID of the Express Connect Router.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the ECR was modified.
+	// (String) The time when the ECR was modified.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
-	// The ID of the Alibaba Cloud account to which the ECR belongs.
+	// (String) The ID of the Alibaba Cloud account to which the ECR belongs.
 	OwnerId pulumi.StringInput `pulumi:"ownerId"`
 	// The ID of the resource group to which the ECR belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
@@ -967,22 +1197,22 @@ func (o GetRouterExpressConnectRoutersRouterOutput) ToGetRouterExpressConnectRou
 	return o
 }
 
-// The ASN of the ECR instance.
+// (String) The ASN of the ECR instance.
 func (o GetRouterExpressConnectRoutersRouterOutput) AlibabaSideAsn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.AlibabaSideAsn }).(pulumi.StringOutput)
 }
 
-// The business status of the service instance.
+// (String) The business status of the service instance.
 func (o GetRouterExpressConnectRoutersRouterOutput) BizStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.BizStatus }).(pulumi.StringOutput)
 }
 
-// The time when the ECR was created.
+// (String) The time when the ECR was created.
 func (o GetRouterExpressConnectRoutersRouterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the ECR instance.
+// (String) The description of the ECR instance.
 func (o GetRouterExpressConnectRoutersRouterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -997,17 +1227,17 @@ func (o GetRouterExpressConnectRoutersRouterOutput) EcrName() pulumi.StringOutpu
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.EcrName }).(pulumi.StringOutput)
 }
 
-// The ID of the Express Connect Router.
+// (String) The ID of the Express Connect Router.
 func (o GetRouterExpressConnectRoutersRouterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the ECR was modified.
+// (String) The time when the ECR was modified.
 func (o GetRouterExpressConnectRoutersRouterOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account to which the ECR belongs.
+// (String) The ID of the Alibaba Cloud account to which the ECR belongs.
 func (o GetRouterExpressConnectRoutersRouterOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterExpressConnectRoutersRouter) string { return v.OwnerId }).(pulumi.StringOutput)
 }
@@ -1048,19 +1278,19 @@ func (o GetRouterExpressConnectRoutersRouterArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetRouterGrantAssociationsAssociation struct {
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime string `pulumi:"createTime"`
 	// The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
-	// The authorization ID.
+	// (String) The authorization ID.
 	GrantId string `pulumi:"grantId"`
-	// The ID of the Grant Association.
+	// (String) The ID of the Grant Association.
 	Id string `pulumi:"id"`
 	// The ID of the authorized instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The ID of the enterprise account to which the instance belongs.
+	// (String) The ID of the enterprise account to which the instance belongs.
 	InstanceOwnerBid string `pulumi:"instanceOwnerBid"`
-	// The ID of the Alibaba Cloud account to which the instance belongs.
+	// (String) The ID of the Alibaba Cloud account to which the instance belongs.
 	InstanceOwnerId string `pulumi:"instanceOwnerId"`
 	// The region where the authorized network instance is located.
 	InstanceRegionId string `pulumi:"instanceRegionId"`
@@ -1068,11 +1298,11 @@ type GetRouterGrantAssociationsAssociation struct {
 	// - `VBR`: virtual border router (VBR).
 	// - `VPC`: virtual private cloud (VPC).
 	InstanceType string `pulumi:"instanceType"`
-	// The time when the instance was modified.
+	// (String) The time when the instance was modified.
 	ModifyTime string `pulumi:"modifyTime"`
-	// The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+	// (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
 	OwnerId string `pulumi:"ownerId"`
-	// The status of the authorized network instance.
+	// (String) The status of the authorized network instance.
 	Status string `pulumi:"status"`
 }
 
@@ -1088,19 +1318,19 @@ type GetRouterGrantAssociationsAssociationInput interface {
 }
 
 type GetRouterGrantAssociationsAssociationArgs struct {
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The ID of the Express Connect Router instance.
 	EcrId pulumi.StringInput `pulumi:"ecrId"`
-	// The authorization ID.
+	// (String) The authorization ID.
 	GrantId pulumi.StringInput `pulumi:"grantId"`
-	// The ID of the Grant Association.
+	// (String) The ID of the Grant Association.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the authorized instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The ID of the enterprise account to which the instance belongs.
+	// (String) The ID of the enterprise account to which the instance belongs.
 	InstanceOwnerBid pulumi.StringInput `pulumi:"instanceOwnerBid"`
-	// The ID of the Alibaba Cloud account to which the instance belongs.
+	// (String) The ID of the Alibaba Cloud account to which the instance belongs.
 	InstanceOwnerId pulumi.StringInput `pulumi:"instanceOwnerId"`
 	// The region where the authorized network instance is located.
 	InstanceRegionId pulumi.StringInput `pulumi:"instanceRegionId"`
@@ -1108,11 +1338,11 @@ type GetRouterGrantAssociationsAssociationArgs struct {
 	// - `VBR`: virtual border router (VBR).
 	// - `VPC`: virtual private cloud (VPC).
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The time when the instance was modified.
+	// (String) The time when the instance was modified.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
-	// The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+	// (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
 	OwnerId pulumi.StringInput `pulumi:"ownerId"`
-	// The status of the authorized network instance.
+	// (String) The status of the authorized network instance.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1167,7 +1397,7 @@ func (o GetRouterGrantAssociationsAssociationOutput) ToGetRouterGrantAssociation
 	return o
 }
 
-// The time when the instance was created.
+// (String) The time when the instance was created.
 func (o GetRouterGrantAssociationsAssociationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -1177,12 +1407,12 @@ func (o GetRouterGrantAssociationsAssociationOutput) EcrId() pulumi.StringOutput
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.EcrId }).(pulumi.StringOutput)
 }
 
-// The authorization ID.
+// (String) The authorization ID.
 func (o GetRouterGrantAssociationsAssociationOutput) GrantId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.GrantId }).(pulumi.StringOutput)
 }
 
-// The ID of the Grant Association.
+// (String) The ID of the Grant Association.
 func (o GetRouterGrantAssociationsAssociationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1192,12 +1422,12 @@ func (o GetRouterGrantAssociationsAssociationOutput) InstanceId() pulumi.StringO
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the enterprise account to which the instance belongs.
+// (String) The ID of the enterprise account to which the instance belongs.
 func (o GetRouterGrantAssociationsAssociationOutput) InstanceOwnerBid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.InstanceOwnerBid }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account to which the instance belongs.
+// (String) The ID of the Alibaba Cloud account to which the instance belongs.
 func (o GetRouterGrantAssociationsAssociationOutput) InstanceOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.InstanceOwnerId }).(pulumi.StringOutput)
 }
@@ -1214,17 +1444,17 @@ func (o GetRouterGrantAssociationsAssociationOutput) InstanceType() pulumi.Strin
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The time when the instance was modified.
+// (String) The time when the instance was modified.
 func (o GetRouterGrantAssociationsAssociationOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+// (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
 func (o GetRouterGrantAssociationsAssociationOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.OwnerId }).(pulumi.StringOutput)
 }
 
-// The status of the authorized network instance.
+// (String) The status of the authorized network instance.
 func (o GetRouterGrantAssociationsAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterGrantAssociationsAssociation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1250,7 +1480,9 @@ func (o GetRouterGrantAssociationsAssociationArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetRouterInterfacesFilter struct {
-	Key    *string  `pulumi:"key"`
+	// The key of the field to filter by.
+	Key *string `pulumi:"key"`
+	// Set of values that are accepted for the given field.
 	Values []string `pulumi:"values"`
 }
 
@@ -1266,7 +1498,9 @@ type GetRouterInterfacesFilterInput interface {
 }
 
 type GetRouterInterfacesFilterArgs struct {
-	Key    pulumi.StringPtrInput   `pulumi:"key"`
+	// The key of the field to filter by.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Set of values that are accepted for the given field.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -1321,10 +1555,12 @@ func (o GetRouterInterfacesFilterOutput) ToGetRouterInterfacesFilterOutputWithCo
 	return o
 }
 
+// The key of the field to filter by.
 func (o GetRouterInterfacesFilterOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesFilter) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
+// Set of values that are accepted for the given field.
 func (o GetRouterInterfacesFilterOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterInterfacesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -1350,80 +1586,81 @@ func (o GetRouterInterfacesFilterArrayOutput) Index(i pulumi.IntInput) GetRouter
 }
 
 type GetRouterInterfacesInterface struct {
-	// The access point ID to which the VBR belongs.
+	// (String) The access point ID to which the VBR belongs.
 	AccessPointId string `pulumi:"accessPointId"`
-	// The bandwidth of the resource.
+	// (Int) The bandwidth of the resource.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+	// (String) The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// The connected time of the resource.
+	// (String) The connected time of the resource.
 	ConnectedTime string `pulumi:"connectedTime"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// The cross border of the resource.
+	// (Bool) The cross border of the resource.
 	CrossBorder bool `pulumi:"crossBorder"`
-	// The description of the router interface.
+	// (String) The description of the router interface.
 	Description string `pulumi:"description"`
-	// The end time of the resource.
+	// (String) The end time of the resource.
 	EndTime string `pulumi:"endTime"`
-	// The has reservation data of the resource.
+	// (String) The has reservation data of the resource.
 	HasReservationData string `pulumi:"hasReservationData"`
-	// The hc rate of the resource.
+	// (Int) The hc rate of the resource.
 	HcRate int `pulumi:"hcRate"`
-	// The hc threshold of the resource.
+	// (String) The hc threshold of the resource.
 	HcThreshold string `pulumi:"hcThreshold"`
-	// The health check source IP address, must be an unused IP within the local VPC.
+	// (String) The health check source IP address, must be an unused IP within the local VPC.
 	HealthCheckSourceIp string `pulumi:"healthCheckSourceIp"`
-	// The IP address for health screening purposes.
+	// (String) The IP address for health screening purposes.
 	HealthCheckTargetIp string `pulumi:"healthCheckTargetIp"`
-	Id                  string `pulumi:"id"`
-	// The Access point ID to which the other end belongs.
+	// (String) The ID of the router interface.
+	Id string `pulumi:"id"`
+	// (String) The Access point ID to which the other end belongs.
 	OppositeAccessPointId string `pulumi:"oppositeAccessPointId"`
-	// The opposite bandwidth of the router on the other side.
+	// (Int) The opposite bandwidth of the router on the other side.
 	OppositeBandwidth int `pulumi:"oppositeBandwidth"`
-	// The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+	// (String) The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
 	OppositeInterfaceBusinessStatus string `pulumi:"oppositeInterfaceBusinessStatus"`
-	// The Interface ID of the router at the other end.
+	// (String) The Interface ID of the router at the other end.
 	OppositeInterfaceId string `pulumi:"oppositeInterfaceId"`
-	// The AliCloud account ID of the owner of the router interface on the other end.
+	// (String) The AliCloud account ID of the owner of the router interface on the other end.
 	OppositeInterfaceOwnerId string `pulumi:"oppositeInterfaceOwnerId"`
-	// The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+	// (String) The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
 	OppositeInterfaceSpec string `pulumi:"oppositeInterfaceSpec"`
-	// The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+	// (String) The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
 	OppositeInterfaceStatus string `pulumi:"oppositeInterfaceStatus"`
-	// The geographical ID of the location of the receiving end of the connection.
+	// (String) The geographical ID of the location of the receiving end of the connection.
 	OppositeRegionId string `pulumi:"oppositeRegionId"`
-	// The id of the router at the other end.
+	// (String) The id of the router at the other end.
 	OppositeRouterId string `pulumi:"oppositeRouterId"`
-	// The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
+	// (String) The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
 	OppositeRouterType string `pulumi:"oppositeRouterType"`
-	// The opposite vpc instance id of the router on the other side.
+	// (String) The opposite vpc instance id of the router on the other side.
 	OppositeVpcInstanceId string `pulumi:"oppositeVpcInstanceId"`
-	// The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
+	// (String) The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
 	PaymentType string `pulumi:"paymentType"`
-	// The reservation active time of the resource.
+	// (String) The reservation active time of the resource.
 	ReservationActiveTime string `pulumi:"reservationActiveTime"`
-	// The reservation bandwidth of the resource.
+	// (String) The reservation bandwidth of the resource.
 	ReservationBandwidth string `pulumi:"reservationBandwidth"`
-	// The reservation internet charge type of the resource.
+	// (String) The reservation internet charge type of the resource.
 	ReservationInternetChargeType string `pulumi:"reservationInternetChargeType"`
-	// The reservation order type of the resource.
+	// (String) The reservation order type of the resource.
 	ReservationOrderType string `pulumi:"reservationOrderType"`
-	// The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
+	// (String) The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
 	Role string `pulumi:"role"`
-	// The router id associated with the router interface.
+	// (String) The router id associated with the router interface.
 	RouterId string `pulumi:"routerId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	RouterInterfaceId string `pulumi:"routerInterfaceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	RouterInterfaceName string `pulumi:"routerInterfaceName"`
-	// The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
+	// (String) The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
 	RouterType string `pulumi:"routerType"`
-	// The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+	// (String) The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
 	Spec string `pulumi:"spec"`
-	// The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+	// (String) The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
 	Status string `pulumi:"status"`
-	// The vpc instance id of the resource.
+	// (String) The vpc instance id of the resource.
 	VpcInstanceId string `pulumi:"vpcInstanceId"`
 }
 
@@ -1439,80 +1676,81 @@ type GetRouterInterfacesInterfaceInput interface {
 }
 
 type GetRouterInterfacesInterfaceArgs struct {
-	// The access point ID to which the VBR belongs.
+	// (String) The access point ID to which the VBR belongs.
 	AccessPointId pulumi.StringInput `pulumi:"accessPointId"`
-	// The bandwidth of the resource.
+	// (Int) The bandwidth of the resource.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+	// (String) The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// The connected time of the resource.
+	// (String) The connected time of the resource.
 	ConnectedTime pulumi.StringInput `pulumi:"connectedTime"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The cross border of the resource.
+	// (Bool) The cross border of the resource.
 	CrossBorder pulumi.BoolInput `pulumi:"crossBorder"`
-	// The description of the router interface.
+	// (String) The description of the router interface.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The end time of the resource.
+	// (String) The end time of the resource.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// The has reservation data of the resource.
+	// (String) The has reservation data of the resource.
 	HasReservationData pulumi.StringInput `pulumi:"hasReservationData"`
-	// The hc rate of the resource.
+	// (Int) The hc rate of the resource.
 	HcRate pulumi.IntInput `pulumi:"hcRate"`
-	// The hc threshold of the resource.
+	// (String) The hc threshold of the resource.
 	HcThreshold pulumi.StringInput `pulumi:"hcThreshold"`
-	// The health check source IP address, must be an unused IP within the local VPC.
+	// (String) The health check source IP address, must be an unused IP within the local VPC.
 	HealthCheckSourceIp pulumi.StringInput `pulumi:"healthCheckSourceIp"`
-	// The IP address for health screening purposes.
+	// (String) The IP address for health screening purposes.
 	HealthCheckTargetIp pulumi.StringInput `pulumi:"healthCheckTargetIp"`
-	Id                  pulumi.StringInput `pulumi:"id"`
-	// The Access point ID to which the other end belongs.
+	// (String) The ID of the router interface.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The Access point ID to which the other end belongs.
 	OppositeAccessPointId pulumi.StringInput `pulumi:"oppositeAccessPointId"`
-	// The opposite bandwidth of the router on the other side.
+	// (Int) The opposite bandwidth of the router on the other side.
 	OppositeBandwidth pulumi.IntInput `pulumi:"oppositeBandwidth"`
-	// The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+	// (String) The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
 	OppositeInterfaceBusinessStatus pulumi.StringInput `pulumi:"oppositeInterfaceBusinessStatus"`
-	// The Interface ID of the router at the other end.
+	// (String) The Interface ID of the router at the other end.
 	OppositeInterfaceId pulumi.StringInput `pulumi:"oppositeInterfaceId"`
-	// The AliCloud account ID of the owner of the router interface on the other end.
+	// (String) The AliCloud account ID of the owner of the router interface on the other end.
 	OppositeInterfaceOwnerId pulumi.StringInput `pulumi:"oppositeInterfaceOwnerId"`
-	// The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+	// (String) The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
 	OppositeInterfaceSpec pulumi.StringInput `pulumi:"oppositeInterfaceSpec"`
-	// The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+	// (String) The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
 	OppositeInterfaceStatus pulumi.StringInput `pulumi:"oppositeInterfaceStatus"`
-	// The geographical ID of the location of the receiving end of the connection.
+	// (String) The geographical ID of the location of the receiving end of the connection.
 	OppositeRegionId pulumi.StringInput `pulumi:"oppositeRegionId"`
-	// The id of the router at the other end.
+	// (String) The id of the router at the other end.
 	OppositeRouterId pulumi.StringInput `pulumi:"oppositeRouterId"`
-	// The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
+	// (String) The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
 	OppositeRouterType pulumi.StringInput `pulumi:"oppositeRouterType"`
-	// The opposite vpc instance id of the router on the other side.
+	// (String) The opposite vpc instance id of the router on the other side.
 	OppositeVpcInstanceId pulumi.StringInput `pulumi:"oppositeVpcInstanceId"`
-	// The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
+	// (String) The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The reservation active time of the resource.
+	// (String) The reservation active time of the resource.
 	ReservationActiveTime pulumi.StringInput `pulumi:"reservationActiveTime"`
-	// The reservation bandwidth of the resource.
+	// (String) The reservation bandwidth of the resource.
 	ReservationBandwidth pulumi.StringInput `pulumi:"reservationBandwidth"`
-	// The reservation internet charge type of the resource.
+	// (String) The reservation internet charge type of the resource.
 	ReservationInternetChargeType pulumi.StringInput `pulumi:"reservationInternetChargeType"`
-	// The reservation order type of the resource.
+	// (String) The reservation order type of the resource.
 	ReservationOrderType pulumi.StringInput `pulumi:"reservationOrderType"`
-	// The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
+	// (String) The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The router id associated with the router interface.
+	// (String) The router id associated with the router interface.
 	RouterId pulumi.StringInput `pulumi:"routerId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	RouterInterfaceId pulumi.StringInput `pulumi:"routerInterfaceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	RouterInterfaceName pulumi.StringInput `pulumi:"routerInterfaceName"`
-	// The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
+	// (String) The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
 	RouterType pulumi.StringInput `pulumi:"routerType"`
-	// The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+	// (String) The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
 	Spec pulumi.StringInput `pulumi:"spec"`
-	// The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+	// (String) The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The vpc instance id of the resource.
+	// (String) The vpc instance id of the resource.
 	VpcInstanceId pulumi.StringInput `pulumi:"vpcInstanceId"`
 }
 
@@ -1567,191 +1805,192 @@ func (o GetRouterInterfacesInterfaceOutput) ToGetRouterInterfacesInterfaceOutput
 	return o
 }
 
-// The access point ID to which the VBR belongs.
+// (String) The access point ID to which the VBR belongs.
 func (o GetRouterInterfacesInterfaceOutput) AccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.AccessPointId }).(pulumi.StringOutput)
 }
 
-// The bandwidth of the resource.
+// (Int) The bandwidth of the resource.
 func (o GetRouterInterfacesInterfaceOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+// (String) The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
 func (o GetRouterInterfacesInterfaceOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The connected time of the resource.
+// (String) The connected time of the resource.
 func (o GetRouterInterfacesInterfaceOutput) ConnectedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.ConnectedTime }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetRouterInterfacesInterfaceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The cross border of the resource.
+// (Bool) The cross border of the resource.
 func (o GetRouterInterfacesInterfaceOutput) CrossBorder() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) bool { return v.CrossBorder }).(pulumi.BoolOutput)
 }
 
-// The description of the router interface.
+// (String) The description of the router interface.
 func (o GetRouterInterfacesInterfaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The end time of the resource.
+// (String) The end time of the resource.
 func (o GetRouterInterfacesInterfaceOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The has reservation data of the resource.
+// (String) The has reservation data of the resource.
 func (o GetRouterInterfacesInterfaceOutput) HasReservationData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.HasReservationData }).(pulumi.StringOutput)
 }
 
-// The hc rate of the resource.
+// (Int) The hc rate of the resource.
 func (o GetRouterInterfacesInterfaceOutput) HcRate() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) int { return v.HcRate }).(pulumi.IntOutput)
 }
 
-// The hc threshold of the resource.
+// (String) The hc threshold of the resource.
 func (o GetRouterInterfacesInterfaceOutput) HcThreshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.HcThreshold }).(pulumi.StringOutput)
 }
 
-// The health check source IP address, must be an unused IP within the local VPC.
+// (String) The health check source IP address, must be an unused IP within the local VPC.
 func (o GetRouterInterfacesInterfaceOutput) HealthCheckSourceIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.HealthCheckSourceIp }).(pulumi.StringOutput)
 }
 
-// The IP address for health screening purposes.
+// (String) The IP address for health screening purposes.
 func (o GetRouterInterfacesInterfaceOutput) HealthCheckTargetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.HealthCheckTargetIp }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the router interface.
 func (o GetRouterInterfacesInterfaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Access point ID to which the other end belongs.
+// (String) The Access point ID to which the other end belongs.
 func (o GetRouterInterfacesInterfaceOutput) OppositeAccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeAccessPointId }).(pulumi.StringOutput)
 }
 
-// The opposite bandwidth of the router on the other side.
+// (Int) The opposite bandwidth of the router on the other side.
 func (o GetRouterInterfacesInterfaceOutput) OppositeBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) int { return v.OppositeBandwidth }).(pulumi.IntOutput)
 }
 
-// The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+// (String) The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
 func (o GetRouterInterfacesInterfaceOutput) OppositeInterfaceBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeInterfaceBusinessStatus }).(pulumi.StringOutput)
 }
 
-// The Interface ID of the router at the other end.
+// (String) The Interface ID of the router at the other end.
 func (o GetRouterInterfacesInterfaceOutput) OppositeInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeInterfaceId }).(pulumi.StringOutput)
 }
 
-// The AliCloud account ID of the owner of the router interface on the other end.
+// (String) The AliCloud account ID of the owner of the router interface on the other end.
 func (o GetRouterInterfacesInterfaceOutput) OppositeInterfaceOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeInterfaceOwnerId }).(pulumi.StringOutput)
 }
 
-// The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+// (String) The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
 func (o GetRouterInterfacesInterfaceOutput) OppositeInterfaceSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeInterfaceSpec }).(pulumi.StringOutput)
 }
 
-// The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+// (String) The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
 func (o GetRouterInterfacesInterfaceOutput) OppositeInterfaceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeInterfaceStatus }).(pulumi.StringOutput)
 }
 
-// The geographical ID of the location of the receiving end of the connection.
+// (String) The geographical ID of the location of the receiving end of the connection.
 func (o GetRouterInterfacesInterfaceOutput) OppositeRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeRegionId }).(pulumi.StringOutput)
 }
 
-// The id of the router at the other end.
+// (String) The id of the router at the other end.
 func (o GetRouterInterfacesInterfaceOutput) OppositeRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeRouterId }).(pulumi.StringOutput)
 }
 
-// The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
+// (String) The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
 func (o GetRouterInterfacesInterfaceOutput) OppositeRouterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeRouterType }).(pulumi.StringOutput)
 }
 
-// The opposite vpc instance id of the router on the other side.
+// (String) The opposite vpc instance id of the router on the other side.
 func (o GetRouterInterfacesInterfaceOutput) OppositeVpcInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeVpcInstanceId }).(pulumi.StringOutput)
 }
 
-// The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
+// (String) The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
 func (o GetRouterInterfacesInterfaceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The reservation active time of the resource.
+// (String) The reservation active time of the resource.
 func (o GetRouterInterfacesInterfaceOutput) ReservationActiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.ReservationActiveTime }).(pulumi.StringOutput)
 }
 
-// The reservation bandwidth of the resource.
+// (String) The reservation bandwidth of the resource.
 func (o GetRouterInterfacesInterfaceOutput) ReservationBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.ReservationBandwidth }).(pulumi.StringOutput)
 }
 
-// The reservation internet charge type of the resource.
+// (String) The reservation internet charge type of the resource.
 func (o GetRouterInterfacesInterfaceOutput) ReservationInternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.ReservationInternetChargeType }).(pulumi.StringOutput)
 }
 
-// The reservation order type of the resource.
+// (String) The reservation order type of the resource.
 func (o GetRouterInterfacesInterfaceOutput) ReservationOrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.ReservationOrderType }).(pulumi.StringOutput)
 }
 
-// The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
+// (String) The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
 func (o GetRouterInterfacesInterfaceOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The router id associated with the router interface.
+// (String) The router id associated with the router interface.
 func (o GetRouterInterfacesInterfaceOutput) RouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.RouterId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetRouterInterfacesInterfaceOutput) RouterInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.RouterInterfaceId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetRouterInterfacesInterfaceOutput) RouterInterfaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.RouterInterfaceName }).(pulumi.StringOutput)
 }
 
-// The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
+// (String) The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
 func (o GetRouterInterfacesInterfaceOutput) RouterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.RouterType }).(pulumi.StringOutput)
 }
 
-// The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+// (String) The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
 func (o GetRouterInterfacesInterfaceOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+// (String) The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
 func (o GetRouterInterfacesInterfaceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The vpc instance id of the resource.
+// (String) The vpc instance id of the resource.
 func (o GetRouterInterfacesInterfaceOutput) VpcInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.VpcInstanceId }).(pulumi.StringOutput)
 }
@@ -1776,30 +2015,174 @@ func (o GetRouterInterfacesInterfaceArrayOutput) Index(i pulumi.IntInput) GetRou
 	}).(GetRouterInterfacesInterfaceOutput)
 }
 
+type GetRouterRouteMapAssociationsAssociation struct {
+	// The ID of the route map association. The value is sent to the server as the `AssociationId` filter.
+	AssociationId string `pulumi:"associationId"`
+	// The ID of the Express Connect Router. The value is sent to the server as the `EcrId` filter, which the list API requires.
+	EcrId string `pulumi:"ecrId"`
+	// (String) The ID of the route map association. It is formatted as `<ecr_id>:<association_id>`.
+	Id string `pulumi:"id"`
+	// (Set of String) The list of region IDs in which the route map takes effect.
+	RegionIdLists []string `pulumi:"regionIdLists"`
+	// The ID of the route map. The value is sent to the server as the `RouteMapId` filter.
+	RouteMapId string `pulumi:"routeMapId"`
+	// The status of the route map association to filter. The API-defined lifecycle values are `ACTIVE`, `CREATING`, `UPDATING`, `DELETING` and `DELETED`. After all pages are read, the provider applies an exact, case-sensitive match against the raw status string returned by the API.
+	Status string `pulumi:"status"`
+}
+
+// GetRouterRouteMapAssociationsAssociationInput is an input type that accepts GetRouterRouteMapAssociationsAssociationArgs and GetRouterRouteMapAssociationsAssociationOutput values.
+// You can construct a concrete instance of `GetRouterRouteMapAssociationsAssociationInput` via:
+//
+//	GetRouterRouteMapAssociationsAssociationArgs{...}
+type GetRouterRouteMapAssociationsAssociationInput interface {
+	pulumi.Input
+
+	ToGetRouterRouteMapAssociationsAssociationOutput() GetRouterRouteMapAssociationsAssociationOutput
+	ToGetRouterRouteMapAssociationsAssociationOutputWithContext(context.Context) GetRouterRouteMapAssociationsAssociationOutput
+}
+
+type GetRouterRouteMapAssociationsAssociationArgs struct {
+	// The ID of the route map association. The value is sent to the server as the `AssociationId` filter.
+	AssociationId pulumi.StringInput `pulumi:"associationId"`
+	// The ID of the Express Connect Router. The value is sent to the server as the `EcrId` filter, which the list API requires.
+	EcrId pulumi.StringInput `pulumi:"ecrId"`
+	// (String) The ID of the route map association. It is formatted as `<ecr_id>:<association_id>`.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Set of String) The list of region IDs in which the route map takes effect.
+	RegionIdLists pulumi.StringArrayInput `pulumi:"regionIdLists"`
+	// The ID of the route map. The value is sent to the server as the `RouteMapId` filter.
+	RouteMapId pulumi.StringInput `pulumi:"routeMapId"`
+	// The status of the route map association to filter. The API-defined lifecycle values are `ACTIVE`, `CREATING`, `UPDATING`, `DELETING` and `DELETED`. After all pages are read, the provider applies an exact, case-sensitive match against the raw status string returned by the API.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetRouterRouteMapAssociationsAssociationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouterRouteMapAssociationsAssociation)(nil)).Elem()
+}
+
+func (i GetRouterRouteMapAssociationsAssociationArgs) ToGetRouterRouteMapAssociationsAssociationOutput() GetRouterRouteMapAssociationsAssociationOutput {
+	return i.ToGetRouterRouteMapAssociationsAssociationOutputWithContext(context.Background())
+}
+
+func (i GetRouterRouteMapAssociationsAssociationArgs) ToGetRouterRouteMapAssociationsAssociationOutputWithContext(ctx context.Context) GetRouterRouteMapAssociationsAssociationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouterRouteMapAssociationsAssociationOutput)
+}
+
+// GetRouterRouteMapAssociationsAssociationArrayInput is an input type that accepts GetRouterRouteMapAssociationsAssociationArray and GetRouterRouteMapAssociationsAssociationArrayOutput values.
+// You can construct a concrete instance of `GetRouterRouteMapAssociationsAssociationArrayInput` via:
+//
+//	GetRouterRouteMapAssociationsAssociationArray{ GetRouterRouteMapAssociationsAssociationArgs{...} }
+type GetRouterRouteMapAssociationsAssociationArrayInput interface {
+	pulumi.Input
+
+	ToGetRouterRouteMapAssociationsAssociationArrayOutput() GetRouterRouteMapAssociationsAssociationArrayOutput
+	ToGetRouterRouteMapAssociationsAssociationArrayOutputWithContext(context.Context) GetRouterRouteMapAssociationsAssociationArrayOutput
+}
+
+type GetRouterRouteMapAssociationsAssociationArray []GetRouterRouteMapAssociationsAssociationInput
+
+func (GetRouterRouteMapAssociationsAssociationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouterRouteMapAssociationsAssociation)(nil)).Elem()
+}
+
+func (i GetRouterRouteMapAssociationsAssociationArray) ToGetRouterRouteMapAssociationsAssociationArrayOutput() GetRouterRouteMapAssociationsAssociationArrayOutput {
+	return i.ToGetRouterRouteMapAssociationsAssociationArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouterRouteMapAssociationsAssociationArray) ToGetRouterRouteMapAssociationsAssociationArrayOutputWithContext(ctx context.Context) GetRouterRouteMapAssociationsAssociationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouterRouteMapAssociationsAssociationArrayOutput)
+}
+
+type GetRouterRouteMapAssociationsAssociationOutput struct{ *pulumi.OutputState }
+
+func (GetRouterRouteMapAssociationsAssociationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouterRouteMapAssociationsAssociation)(nil)).Elem()
+}
+
+func (o GetRouterRouteMapAssociationsAssociationOutput) ToGetRouterRouteMapAssociationsAssociationOutput() GetRouterRouteMapAssociationsAssociationOutput {
+	return o
+}
+
+func (o GetRouterRouteMapAssociationsAssociationOutput) ToGetRouterRouteMapAssociationsAssociationOutputWithContext(ctx context.Context) GetRouterRouteMapAssociationsAssociationOutput {
+	return o
+}
+
+// The ID of the route map association. The value is sent to the server as the `AssociationId` filter.
+func (o GetRouterRouteMapAssociationsAssociationOutput) AssociationId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouterRouteMapAssociationsAssociation) string { return v.AssociationId }).(pulumi.StringOutput)
+}
+
+// The ID of the Express Connect Router. The value is sent to the server as the `EcrId` filter, which the list API requires.
+func (o GetRouterRouteMapAssociationsAssociationOutput) EcrId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouterRouteMapAssociationsAssociation) string { return v.EcrId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the route map association. It is formatted as `<ecr_id>:<association_id>`.
+func (o GetRouterRouteMapAssociationsAssociationOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouterRouteMapAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (Set of String) The list of region IDs in which the route map takes effect.
+func (o GetRouterRouteMapAssociationsAssociationOutput) RegionIdLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouterRouteMapAssociationsAssociation) []string { return v.RegionIdLists }).(pulumi.StringArrayOutput)
+}
+
+// The ID of the route map. The value is sent to the server as the `RouteMapId` filter.
+func (o GetRouterRouteMapAssociationsAssociationOutput) RouteMapId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouterRouteMapAssociationsAssociation) string { return v.RouteMapId }).(pulumi.StringOutput)
+}
+
+// The status of the route map association to filter. The API-defined lifecycle values are `ACTIVE`, `CREATING`, `UPDATING`, `DELETING` and `DELETED`. After all pages are read, the provider applies an exact, case-sensitive match against the raw status string returned by the API.
+func (o GetRouterRouteMapAssociationsAssociationOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouterRouteMapAssociationsAssociation) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetRouterRouteMapAssociationsAssociationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouterRouteMapAssociationsAssociationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouterRouteMapAssociationsAssociation)(nil)).Elem()
+}
+
+func (o GetRouterRouteMapAssociationsAssociationArrayOutput) ToGetRouterRouteMapAssociationsAssociationArrayOutput() GetRouterRouteMapAssociationsAssociationArrayOutput {
+	return o
+}
+
+func (o GetRouterRouteMapAssociationsAssociationArrayOutput) ToGetRouterRouteMapAssociationsAssociationArrayOutputWithContext(ctx context.Context) GetRouterRouteMapAssociationsAssociationArrayOutput {
+	return o
+}
+
+func (o GetRouterRouteMapAssociationsAssociationArrayOutput) Index(i pulumi.IntInput) GetRouterRouteMapAssociationsAssociationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouterRouteMapAssociationsAssociation {
+		return vs[0].([]GetRouterRouteMapAssociationsAssociation)[vs[1].(int)]
+	}).(GetRouterRouteMapAssociationsAssociationOutput)
+}
+
 type GetRouterTrAssociationsAssociation struct {
-	// The prefix-based routing mode.
+	// (List) The prefix-based routing mode.
 	AllowedPrefixes []string `pulumi:"allowedPrefixes"`
-	// The prefix-based routing mode.
+	// (String) The prefix-based routing mode.
 	AllowedPrefixesMode string `pulumi:"allowedPrefixesMode"`
 	// The ID of the association between the Express Connect Router and the TR.
 	AssociationId string `pulumi:"associationId"`
-	// The type of the associated resource.
+	// (String) The type of the associated resource.
 	AssociationNodeType string `pulumi:"associationNodeType"`
 	// The ID of the Cloud Enterprise Network instance.
 	CenId string `pulumi:"cenId"`
-	// The time when the association was created.
+	// (String) The time when the association was created.
 	CreateTime string `pulumi:"createTime"`
+	// (String, Available since v2.4.0) The description of the association resource.
+	Description string `pulumi:"description"`
 	// The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
-	// The ID of the Tr Association.
+	// (String) The ID of the Tr Association.
 	Id string `pulumi:"id"`
-	// The time when the association was modified.
+	// (String) The time when the association was modified.
 	ModifyTime string `pulumi:"modifyTime"`
 	// The status of the association. Valid values: `CREATING`, `ACTIVE`, `INACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
 	Status string `pulumi:"status"`
 	// The ID of the transit router instance.
 	TransitRouterId string `pulumi:"transitRouterId"`
-	// The ID of the Alibaba Cloud account that owns the TR.
+	// (String) The ID of the Alibaba Cloud account that owns the TR.
 	TransitRouterOwnerId string `pulumi:"transitRouterOwnerId"`
 }
 
@@ -1815,29 +2198,31 @@ type GetRouterTrAssociationsAssociationInput interface {
 }
 
 type GetRouterTrAssociationsAssociationArgs struct {
-	// The prefix-based routing mode.
+	// (List) The prefix-based routing mode.
 	AllowedPrefixes pulumi.StringArrayInput `pulumi:"allowedPrefixes"`
-	// The prefix-based routing mode.
+	// (String) The prefix-based routing mode.
 	AllowedPrefixesMode pulumi.StringInput `pulumi:"allowedPrefixesMode"`
 	// The ID of the association between the Express Connect Router and the TR.
 	AssociationId pulumi.StringInput `pulumi:"associationId"`
-	// The type of the associated resource.
+	// (String) The type of the associated resource.
 	AssociationNodeType pulumi.StringInput `pulumi:"associationNodeType"`
 	// The ID of the Cloud Enterprise Network instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The time when the association was created.
+	// (String) The time when the association was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String, Available since v2.4.0) The description of the association resource.
+	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the Express Connect Router instance.
 	EcrId pulumi.StringInput `pulumi:"ecrId"`
-	// The ID of the Tr Association.
+	// (String) The ID of the Tr Association.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the association was modified.
+	// (String) The time when the association was modified.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
 	// The status of the association. Valid values: `CREATING`, `ACTIVE`, `INACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the transit router instance.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
-	// The ID of the Alibaba Cloud account that owns the TR.
+	// (String) The ID of the Alibaba Cloud account that owns the TR.
 	TransitRouterOwnerId pulumi.StringInput `pulumi:"transitRouterOwnerId"`
 }
 
@@ -1892,12 +2277,12 @@ func (o GetRouterTrAssociationsAssociationOutput) ToGetRouterTrAssociationsAssoc
 	return o
 }
 
-// The prefix-based routing mode.
+// (List) The prefix-based routing mode.
 func (o GetRouterTrAssociationsAssociationOutput) AllowedPrefixes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) []string { return v.AllowedPrefixes }).(pulumi.StringArrayOutput)
 }
 
-// The prefix-based routing mode.
+// (String) The prefix-based routing mode.
 func (o GetRouterTrAssociationsAssociationOutput) AllowedPrefixesMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.AllowedPrefixesMode }).(pulumi.StringOutput)
 }
@@ -1907,7 +2292,7 @@ func (o GetRouterTrAssociationsAssociationOutput) AssociationId() pulumi.StringO
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.AssociationId }).(pulumi.StringOutput)
 }
 
-// The type of the associated resource.
+// (String) The type of the associated resource.
 func (o GetRouterTrAssociationsAssociationOutput) AssociationNodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.AssociationNodeType }).(pulumi.StringOutput)
 }
@@ -1917,9 +2302,14 @@ func (o GetRouterTrAssociationsAssociationOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The time when the association was created.
+// (String) The time when the association was created.
 func (o GetRouterTrAssociationsAssociationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.4.0) The description of the association resource.
+func (o GetRouterTrAssociationsAssociationOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.Description }).(pulumi.StringOutput)
 }
 
 // The ID of the Express Connect Router instance.
@@ -1927,12 +2317,12 @@ func (o GetRouterTrAssociationsAssociationOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.EcrId }).(pulumi.StringOutput)
 }
 
-// The ID of the Tr Association.
+// (String) The ID of the Tr Association.
 func (o GetRouterTrAssociationsAssociationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the association was modified.
+// (String) The time when the association was modified.
 func (o GetRouterTrAssociationsAssociationOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
@@ -1947,7 +2337,7 @@ func (o GetRouterTrAssociationsAssociationOutput) TransitRouterId() pulumi.Strin
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.TransitRouterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account that owns the TR.
+// (String) The ID of the Alibaba Cloud account that owns the TR.
 func (o GetRouterTrAssociationsAssociationOutput) TransitRouterOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterTrAssociationsAssociation) string { return v.TransitRouterOwnerId }).(pulumi.StringOutput)
 }
@@ -1975,21 +2365,21 @@ func (o GetRouterTrAssociationsAssociationArrayOutput) Index(i pulumi.IntInput) 
 type GetRouterVbrChildInstancesInstance struct {
 	// The ID of the network instance to detach.
 	ChildInstanceId string `pulumi:"childInstanceId"`
-	// The Alibaba Cloud account ID of the child instance owner.
+	// (String) The Alibaba Cloud account ID of the child instance owner.
 	ChildInstanceOwnerId string `pulumi:"childInstanceOwnerId"`
 	// The region where the network instance is deployed.
 	ChildInstanceRegionId string `pulumi:"childInstanceRegionId"`
 	// The type of the network instance. Valid values: `VBR`.
 	ChildInstanceType string `pulumi:"childInstanceType"`
-	// The time when the association was created.
+	// (String) The time when the association was created.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the child instance.
+	// (String) The description of the child instance.
 	Description string `pulumi:"description"`
 	// The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
-	// The ID of the Vbr Child Instance.
+	// (String) The ID of the Vbr Child Instance.
 	Id string `pulumi:"id"`
-	// The time when the association was modified.
+	// (String) The time when the association was modified.
 	ModifyTime string `pulumi:"modifyTime"`
 	// The deployment status of the associated instance. Valid values: `CREATING`, `ACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
 	Status string `pulumi:"status"`
@@ -2009,21 +2399,21 @@ type GetRouterVbrChildInstancesInstanceInput interface {
 type GetRouterVbrChildInstancesInstanceArgs struct {
 	// The ID of the network instance to detach.
 	ChildInstanceId pulumi.StringInput `pulumi:"childInstanceId"`
-	// The Alibaba Cloud account ID of the child instance owner.
+	// (String) The Alibaba Cloud account ID of the child instance owner.
 	ChildInstanceOwnerId pulumi.StringInput `pulumi:"childInstanceOwnerId"`
 	// The region where the network instance is deployed.
 	ChildInstanceRegionId pulumi.StringInput `pulumi:"childInstanceRegionId"`
 	// The type of the network instance. Valid values: `VBR`.
 	ChildInstanceType pulumi.StringInput `pulumi:"childInstanceType"`
-	// The time when the association was created.
+	// (String) The time when the association was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the child instance.
+	// (String) The description of the child instance.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the Express Connect Router instance.
 	EcrId pulumi.StringInput `pulumi:"ecrId"`
-	// The ID of the Vbr Child Instance.
+	// (String) The ID of the Vbr Child Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the association was modified.
+	// (String) The time when the association was modified.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
 	// The deployment status of the associated instance. Valid values: `CREATING`, `ACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2085,7 +2475,7 @@ func (o GetRouterVbrChildInstancesInstanceOutput) ChildInstanceId() pulumi.Strin
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.ChildInstanceId }).(pulumi.StringOutput)
 }
 
-// The Alibaba Cloud account ID of the child instance owner.
+// (String) The Alibaba Cloud account ID of the child instance owner.
 func (o GetRouterVbrChildInstancesInstanceOutput) ChildInstanceOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.ChildInstanceOwnerId }).(pulumi.StringOutput)
 }
@@ -2100,12 +2490,12 @@ func (o GetRouterVbrChildInstancesInstanceOutput) ChildInstanceType() pulumi.Str
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.ChildInstanceType }).(pulumi.StringOutput)
 }
 
-// The time when the association was created.
+// (String) The time when the association was created.
 func (o GetRouterVbrChildInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the child instance.
+// (String) The description of the child instance.
 func (o GetRouterVbrChildInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -2115,12 +2505,12 @@ func (o GetRouterVbrChildInstancesInstanceOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.EcrId }).(pulumi.StringOutput)
 }
 
-// The ID of the Vbr Child Instance.
+// (String) The ID of the Vbr Child Instance.
 func (o GetRouterVbrChildInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the association was modified.
+// (String) The time when the association was modified.
 func (o GetRouterVbrChildInstancesInstanceOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesInstance) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
@@ -2151,27 +2541,29 @@ func (o GetRouterVbrChildInstancesInstanceArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetRouterVpcAssociationsAssociation struct {
-	// The prefix-based routing mode.
+	// (List) The prefix-based routing mode.
 	AllowedPrefixes []string `pulumi:"allowedPrefixes"`
-	// The prefix-based routing mode.
+	// (String) The prefix-based routing mode.
 	AllowedPrefixesMode string `pulumi:"allowedPrefixesMode"`
 	// The ID of the association between the Express Connect Router and the VPC.
 	AssociationId string `pulumi:"associationId"`
-	// The type of the associated resource.
+	// (String) The type of the associated resource.
 	AssociationNodeType string `pulumi:"associationNodeType"`
-	// The time when the association was created.
+	// (String) The time when the association was created.
 	CreateTime string `pulumi:"createTime"`
+	// (String) The description of the association. Available since v2.3.0.
+	Description string `pulumi:"description"`
 	// The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
-	// The ID of the Vpc Association.
+	// (String) The ID of the Vpc Association.
 	Id string `pulumi:"id"`
-	// The time when the association was modified.
+	// (String) The time when the association was modified.
 	ModifyTime string `pulumi:"modifyTime"`
 	// The status of the association. Valid values: `CREATING`, `ACTIVE`, `INACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
 	Status string `pulumi:"status"`
 	// The ID of the VPC instance.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the Alibaba Cloud account that owns the VPC.
+	// (String) The ID of the Alibaba Cloud account that owns the VPC.
 	VpcOwnerId string `pulumi:"vpcOwnerId"`
 }
 
@@ -2187,27 +2579,29 @@ type GetRouterVpcAssociationsAssociationInput interface {
 }
 
 type GetRouterVpcAssociationsAssociationArgs struct {
-	// The prefix-based routing mode.
+	// (List) The prefix-based routing mode.
 	AllowedPrefixes pulumi.StringArrayInput `pulumi:"allowedPrefixes"`
-	// The prefix-based routing mode.
+	// (String) The prefix-based routing mode.
 	AllowedPrefixesMode pulumi.StringInput `pulumi:"allowedPrefixesMode"`
 	// The ID of the association between the Express Connect Router and the VPC.
 	AssociationId pulumi.StringInput `pulumi:"associationId"`
-	// The type of the associated resource.
+	// (String) The type of the associated resource.
 	AssociationNodeType pulumi.StringInput `pulumi:"associationNodeType"`
-	// The time when the association was created.
+	// (String) The time when the association was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The description of the association. Available since v2.3.0.
+	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the Express Connect Router instance.
 	EcrId pulumi.StringInput `pulumi:"ecrId"`
-	// The ID of the Vpc Association.
+	// (String) The ID of the Vpc Association.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the association was modified.
+	// (String) The time when the association was modified.
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
 	// The status of the association. Valid values: `CREATING`, `ACTIVE`, `INACTIVE`, `ASSOCIATING`, `DISSOCIATING`, `UPDATING`, `DELETING`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the VPC instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the Alibaba Cloud account that owns the VPC.
+	// (String) The ID of the Alibaba Cloud account that owns the VPC.
 	VpcOwnerId pulumi.StringInput `pulumi:"vpcOwnerId"`
 }
 
@@ -2262,12 +2656,12 @@ func (o GetRouterVpcAssociationsAssociationOutput) ToGetRouterVpcAssociationsAss
 	return o
 }
 
-// The prefix-based routing mode.
+// (List) The prefix-based routing mode.
 func (o GetRouterVpcAssociationsAssociationOutput) AllowedPrefixes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) []string { return v.AllowedPrefixes }).(pulumi.StringArrayOutput)
 }
 
-// The prefix-based routing mode.
+// (String) The prefix-based routing mode.
 func (o GetRouterVpcAssociationsAssociationOutput) AllowedPrefixesMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.AllowedPrefixesMode }).(pulumi.StringOutput)
 }
@@ -2277,14 +2671,19 @@ func (o GetRouterVpcAssociationsAssociationOutput) AssociationId() pulumi.String
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.AssociationId }).(pulumi.StringOutput)
 }
 
-// The type of the associated resource.
+// (String) The type of the associated resource.
 func (o GetRouterVpcAssociationsAssociationOutput) AssociationNodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.AssociationNodeType }).(pulumi.StringOutput)
 }
 
-// The time when the association was created.
+// (String) The time when the association was created.
 func (o GetRouterVpcAssociationsAssociationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The description of the association. Available since v2.3.0.
+func (o GetRouterVpcAssociationsAssociationOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.Description }).(pulumi.StringOutput)
 }
 
 // The ID of the Express Connect Router instance.
@@ -2292,12 +2691,12 @@ func (o GetRouterVpcAssociationsAssociationOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.EcrId }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpc Association.
+// (String) The ID of the Vpc Association.
 func (o GetRouterVpcAssociationsAssociationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the association was modified.
+// (String) The time when the association was modified.
 func (o GetRouterVpcAssociationsAssociationOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
@@ -2312,7 +2711,7 @@ func (o GetRouterVpcAssociationsAssociationOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account that owns the VPC.
+// (String) The ID of the Alibaba Cloud account that owns the VPC.
 func (o GetRouterVpcAssociationsAssociationOutput) VpcOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVpcAssociationsAssociation) string { return v.VpcOwnerId }).(pulumi.StringOutput)
 }
@@ -2338,31 +2737,31 @@ func (o GetRouterVpcAssociationsAssociationArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetVbrPconnAssociationsAssociation struct {
-	// The circuit code provided by the operator for the physical connection.
+	// (String) The circuit code provided by the operator for the physical connection.
 	CircuitCode string `pulumi:"circuitCode"`
-	// Whether IPv6 is enabled.
+	// (Bool) Whether IPv6 is enabled.
 	EnableIpv6 bool `pulumi:"enableIpv6"`
-	// The ID of the Vbr Pconn Association.
+	// (String) The ID of the Vbr Pconn Association.
 	Id string `pulumi:"id"`
-	// The Alibaba cloud IP address of the VBR instance.
+	// (String) The Alibaba cloud IP address of the VBR instance.
 	LocalGatewayIp string `pulumi:"localGatewayIp"`
-	// The IPv6 address on the Alibaba Cloud side of the VBR instance.
+	// (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
 	LocalIpv6GatewayIp string `pulumi:"localIpv6GatewayIp"`
-	// The client IP address of the VBR instance.
+	// (String) The client IP address of the VBR instance.
 	PeerGatewayIp string `pulumi:"peerGatewayIp"`
-	// The IPv6 address of the client side of the VBR instance.
+	// (String) The IPv6 address of the client side of the VBR instance.
 	PeerIpv6GatewayIp string `pulumi:"peerIpv6GatewayIp"`
-	// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+	// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
 	PeeringIpv6SubnetMask string `pulumi:"peeringIpv6SubnetMask"`
-	// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+	// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
 	PeeringSubnetMask string `pulumi:"peeringSubnetMask"`
-	// The ID of the leased line instance.
+	// (String) The ID of the leased line instance.
 	PhysicalConnectionId string `pulumi:"physicalConnectionId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
 	// The ID of the VBR instance.
 	VbrId string `pulumi:"vbrId"`
-	// VLAN ID of the VBR.
+	// (Int) VLAN ID of the VBR.
 	VlanId int `pulumi:"vlanId"`
 }
 
@@ -2378,31 +2777,31 @@ type GetVbrPconnAssociationsAssociationInput interface {
 }
 
 type GetVbrPconnAssociationsAssociationArgs struct {
-	// The circuit code provided by the operator for the physical connection.
+	// (String) The circuit code provided by the operator for the physical connection.
 	CircuitCode pulumi.StringInput `pulumi:"circuitCode"`
-	// Whether IPv6 is enabled.
+	// (Bool) Whether IPv6 is enabled.
 	EnableIpv6 pulumi.BoolInput `pulumi:"enableIpv6"`
-	// The ID of the Vbr Pconn Association.
+	// (String) The ID of the Vbr Pconn Association.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Alibaba cloud IP address of the VBR instance.
+	// (String) The Alibaba cloud IP address of the VBR instance.
 	LocalGatewayIp pulumi.StringInput `pulumi:"localGatewayIp"`
-	// The IPv6 address on the Alibaba Cloud side of the VBR instance.
+	// (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
 	LocalIpv6GatewayIp pulumi.StringInput `pulumi:"localIpv6GatewayIp"`
-	// The client IP address of the VBR instance.
+	// (String) The client IP address of the VBR instance.
 	PeerGatewayIp pulumi.StringInput `pulumi:"peerGatewayIp"`
-	// The IPv6 address of the client side of the VBR instance.
+	// (String) The IPv6 address of the client side of the VBR instance.
 	PeerIpv6GatewayIp pulumi.StringInput `pulumi:"peerIpv6GatewayIp"`
-	// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+	// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
 	PeeringIpv6SubnetMask pulumi.StringInput `pulumi:"peeringIpv6SubnetMask"`
-	// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+	// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
 	PeeringSubnetMask pulumi.StringInput `pulumi:"peeringSubnetMask"`
-	// The ID of the leased line instance.
+	// (String) The ID of the leased line instance.
 	PhysicalConnectionId pulumi.StringInput `pulumi:"physicalConnectionId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the VBR instance.
 	VbrId pulumi.StringInput `pulumi:"vbrId"`
-	// VLAN ID of the VBR.
+	// (Int) VLAN ID of the VBR.
 	VlanId pulumi.IntInput `pulumi:"vlanId"`
 }
 
@@ -2457,57 +2856,57 @@ func (o GetVbrPconnAssociationsAssociationOutput) ToGetVbrPconnAssociationsAssoc
 	return o
 }
 
-// The circuit code provided by the operator for the physical connection.
+// (String) The circuit code provided by the operator for the physical connection.
 func (o GetVbrPconnAssociationsAssociationOutput) CircuitCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.CircuitCode }).(pulumi.StringOutput)
 }
 
-// Whether IPv6 is enabled.
+// (Bool) Whether IPv6 is enabled.
 func (o GetVbrPconnAssociationsAssociationOutput) EnableIpv6() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) bool { return v.EnableIpv6 }).(pulumi.BoolOutput)
 }
 
-// The ID of the Vbr Pconn Association.
+// (String) The ID of the Vbr Pconn Association.
 func (o GetVbrPconnAssociationsAssociationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Alibaba cloud IP address of the VBR instance.
+// (String) The Alibaba cloud IP address of the VBR instance.
 func (o GetVbrPconnAssociationsAssociationOutput) LocalGatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.LocalGatewayIp }).(pulumi.StringOutput)
 }
 
-// The IPv6 address on the Alibaba Cloud side of the VBR instance.
+// (String) The IPv6 address on the Alibaba Cloud side of the VBR instance.
 func (o GetVbrPconnAssociationsAssociationOutput) LocalIpv6GatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.LocalIpv6GatewayIp }).(pulumi.StringOutput)
 }
 
-// The client IP address of the VBR instance.
+// (String) The client IP address of the VBR instance.
 func (o GetVbrPconnAssociationsAssociationOutput) PeerGatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.PeerGatewayIp }).(pulumi.StringOutput)
 }
 
-// The IPv6 address of the client side of the VBR instance.
+// (String) The IPv6 address of the client side of the VBR instance.
 func (o GetVbrPconnAssociationsAssociationOutput) PeerIpv6GatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.PeerIpv6GatewayIp }).(pulumi.StringOutput)
 }
 
-// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
+// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.Two IPv6 addresses must be in the same subnet.
 func (o GetVbrPconnAssociationsAssociationOutput) PeeringIpv6SubnetMask() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.PeeringIpv6SubnetMask }).(pulumi.StringOutput)
 }
 
-// The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
+// (String) The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.The two IP addresses must be in the same subnet.
 func (o GetVbrPconnAssociationsAssociationOutput) PeeringSubnetMask() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.PeeringSubnetMask }).(pulumi.StringOutput)
 }
 
-// The ID of the leased line instance.
+// (String) The ID of the leased line instance.
 func (o GetVbrPconnAssociationsAssociationOutput) PhysicalConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.PhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetVbrPconnAssociationsAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2517,7 +2916,7 @@ func (o GetVbrPconnAssociationsAssociationOutput) VbrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) string { return v.VbrId }).(pulumi.StringOutput)
 }
 
-// VLAN ID of the VBR.
+// (Int) VLAN ID of the VBR.
 func (o GetVbrPconnAssociationsAssociationOutput) VlanId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsAssociation) int { return v.VlanId }).(pulumi.IntOutput)
 }
@@ -2652,71 +3051,71 @@ func (o GetVirtualBorderRoutersFilterArrayOutput) Index(i pulumi.IntInput) GetVi
 }
 
 type GetVirtualBorderRoutersRouter struct {
-	// The physical leased line access point ID.
+	// (String) The physical leased line access point ID.
 	AccessPointId string `pulumi:"accessPointId"`
-	// The first activation time of VBR.
+	// (String) The first activation time of VBR.
 	ActivationTime string `pulumi:"activationTime"`
-	// Operators for physical connection circuit provided coding.
+	// (String) Operators for physical connection circuit provided coding.
 	CircuitCode string `pulumi:"circuitCode"`
-	// Box Instance Id.
+	// (String) Box Instance Id.
 	CloudBoxInstanceId string `pulumi:"cloudBoxInstanceId"`
-	// The representative of the creation time resources attribute field.
+	// (String) The representative of the creation time resources attribute field.
 	CreateTime string `pulumi:"createTime"`
-	// The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
+	// (String) The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
 	Description string `pulumi:"description"`
-	// Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
+	// (Int) Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
 	DetectMultiplier int `pulumi:"detectMultiplier"`
-	// High Speed Migration Service Instance Id.
+	// (String) High Speed Migration Service Instance Id.
 	EccId string `pulumi:"eccId"`
-	// Whether to Enable IPv6.
+	// (Bool) Whether to Enable IPv6.
 	EnableIpv6 bool `pulumi:"enableIpv6"`
-	// The ID of the Virtual Border Router.
+	// (String) The ID of the Virtual Border Router.
 	Id string `pulumi:"id"`
-	// Alibaba Cloud-Connected IPv4 address.
+	// (String) Alibaba Cloud-Connected IPv4 address.
 	LocalGatewayIp string `pulumi:"localGatewayIp"`
-	// Alibaba Cloud-Connected IPv6 Address.
+	// (String) Alibaba Cloud-Connected IPv6 Address.
 	LocalIpv6GatewayIp string `pulumi:"localIpv6GatewayIp"`
-	// Configure BFD packet reception interval of values include: 200~1000, unit: ms.
+	// (Int) Configure BFD packet reception interval of values include: 200~1000, unit: ms.
 	MinRxInterval int `pulumi:"minRxInterval"`
-	// Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
+	// (Int) Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
 	MinTxInterval int `pulumi:"minTxInterval"`
-	// The Billing of the Extended Time.
+	// (String) The Billing of the Extended Time.
 	PaymentVbrExpireTime string `pulumi:"paymentVbrExpireTime"`
-	// The Client-Side Interconnection IPv4 Address.
+	// (String) The Client-Side Interconnection IPv4 Address.
 	PeerGatewayIp string `pulumi:"peerGatewayIp"`
-	// The Client-Side Interconnection IPv6 Address.
+	// (String) The Client-Side Interconnection IPv6 Address.
 	PeerIpv6GatewayIp string `pulumi:"peerIpv6GatewayIp"`
-	// Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
+	// (String) Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
 	PeeringIpv6SubnetMask string `pulumi:"peeringIpv6SubnetMask"`
-	// Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
+	// (String) Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
 	PeeringSubnetMask string `pulumi:"peeringSubnetMask"`
-	// Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
+	// (String) Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
 	PhysicalConnectionBusinessStatus string `pulumi:"physicalConnectionBusinessStatus"`
-	// The ID of the Physical Connection to Which the ID.
+	// (String) The ID of the Physical Connection to Which the ID.
 	PhysicalConnectionId string `pulumi:"physicalConnectionId"`
-	// Physical Private Line Where the Account ID.
+	// (String) Physical Private Line Where the Account ID.
 	PhysicalConnectionOwnerUid string `pulumi:"physicalConnectionOwnerUid"`
-	// Physical Private Line State.
+	// (String) Physical Private Line State.
 	PhysicalConnectionStatus string `pulumi:"physicalConnectionStatus"`
-	// The Last from a Terminated State to the Active State of the Time.
+	// (String) The Last from a Terminated State to the Active State of the Time.
 	RecoveryTime string `pulumi:"recoveryTime"`
-	// Route Table ID.
+	// (String) Route Table ID.
 	RouteTableId string `pulumi:"routeTableId"`
 	// The instance state with. Valid values: `active`, `deleting`, `recovering`, `terminated`, `terminating`, `unconfirmed`.
 	Status string `pulumi:"status"`
 	// A map of tags to filter Virtual Border Routers that match the given tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The Most Recent Was Aborted by the Time.
+	// (String) The Most Recent Was Aborted by the Time.
 	TerminationTime string `pulumi:"terminationTime"`
-	// VBR Type.
+	// (String) VBR Type.
 	Type string `pulumi:"type"`
-	// The VBR ID.
+	// (String) The VBR ID.
 	VirtualBorderRouterId string `pulumi:"virtualBorderRouterId"`
-	// The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
+	// (String) The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
 	VirtualBorderRouterName string `pulumi:"virtualBorderRouterName"`
-	// The VLAN ID of the VBR. Value range: 0~2999.
+	// (Int) The VLAN ID of the VBR. Value range: 0~2999.
 	VlanId int `pulumi:"vlanId"`
-	// The ID of the Router Interface.
+	// (String) The ID of the Router Interface.
 	VlanInterfaceId string `pulumi:"vlanInterfaceId"`
 }
 
@@ -2732,71 +3131,71 @@ type GetVirtualBorderRoutersRouterInput interface {
 }
 
 type GetVirtualBorderRoutersRouterArgs struct {
-	// The physical leased line access point ID.
+	// (String) The physical leased line access point ID.
 	AccessPointId pulumi.StringInput `pulumi:"accessPointId"`
-	// The first activation time of VBR.
+	// (String) The first activation time of VBR.
 	ActivationTime pulumi.StringInput `pulumi:"activationTime"`
-	// Operators for physical connection circuit provided coding.
+	// (String) Operators for physical connection circuit provided coding.
 	CircuitCode pulumi.StringInput `pulumi:"circuitCode"`
-	// Box Instance Id.
+	// (String) Box Instance Id.
 	CloudBoxInstanceId pulumi.StringInput `pulumi:"cloudBoxInstanceId"`
-	// The representative of the creation time resources attribute field.
+	// (String) The representative of the creation time resources attribute field.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
+	// (String) The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
+	// (Int) Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
 	DetectMultiplier pulumi.IntInput `pulumi:"detectMultiplier"`
-	// High Speed Migration Service Instance Id.
+	// (String) High Speed Migration Service Instance Id.
 	EccId pulumi.StringInput `pulumi:"eccId"`
-	// Whether to Enable IPv6.
+	// (Bool) Whether to Enable IPv6.
 	EnableIpv6 pulumi.BoolInput `pulumi:"enableIpv6"`
-	// The ID of the Virtual Border Router.
+	// (String) The ID of the Virtual Border Router.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Alibaba Cloud-Connected IPv4 address.
+	// (String) Alibaba Cloud-Connected IPv4 address.
 	LocalGatewayIp pulumi.StringInput `pulumi:"localGatewayIp"`
-	// Alibaba Cloud-Connected IPv6 Address.
+	// (String) Alibaba Cloud-Connected IPv6 Address.
 	LocalIpv6GatewayIp pulumi.StringInput `pulumi:"localIpv6GatewayIp"`
-	// Configure BFD packet reception interval of values include: 200~1000, unit: ms.
+	// (Int) Configure BFD packet reception interval of values include: 200~1000, unit: ms.
 	MinRxInterval pulumi.IntInput `pulumi:"minRxInterval"`
-	// Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
+	// (Int) Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
 	MinTxInterval pulumi.IntInput `pulumi:"minTxInterval"`
-	// The Billing of the Extended Time.
+	// (String) The Billing of the Extended Time.
 	PaymentVbrExpireTime pulumi.StringInput `pulumi:"paymentVbrExpireTime"`
-	// The Client-Side Interconnection IPv4 Address.
+	// (String) The Client-Side Interconnection IPv4 Address.
 	PeerGatewayIp pulumi.StringInput `pulumi:"peerGatewayIp"`
-	// The Client-Side Interconnection IPv6 Address.
+	// (String) The Client-Side Interconnection IPv6 Address.
 	PeerIpv6GatewayIp pulumi.StringInput `pulumi:"peerIpv6GatewayIp"`
-	// Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
+	// (String) Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
 	PeeringIpv6SubnetMask pulumi.StringInput `pulumi:"peeringIpv6SubnetMask"`
-	// Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
+	// (String) Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
 	PeeringSubnetMask pulumi.StringInput `pulumi:"peeringSubnetMask"`
-	// Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
+	// (String) Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
 	PhysicalConnectionBusinessStatus pulumi.StringInput `pulumi:"physicalConnectionBusinessStatus"`
-	// The ID of the Physical Connection to Which the ID.
+	// (String) The ID of the Physical Connection to Which the ID.
 	PhysicalConnectionId pulumi.StringInput `pulumi:"physicalConnectionId"`
-	// Physical Private Line Where the Account ID.
+	// (String) Physical Private Line Where the Account ID.
 	PhysicalConnectionOwnerUid pulumi.StringInput `pulumi:"physicalConnectionOwnerUid"`
-	// Physical Private Line State.
+	// (String) Physical Private Line State.
 	PhysicalConnectionStatus pulumi.StringInput `pulumi:"physicalConnectionStatus"`
-	// The Last from a Terminated State to the Active State of the Time.
+	// (String) The Last from a Terminated State to the Active State of the Time.
 	RecoveryTime pulumi.StringInput `pulumi:"recoveryTime"`
-	// Route Table ID.
+	// (String) Route Table ID.
 	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
 	// The instance state with. Valid values: `active`, `deleting`, `recovering`, `terminated`, `terminating`, `unconfirmed`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A map of tags to filter Virtual Border Routers that match the given tags.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The Most Recent Was Aborted by the Time.
+	// (String) The Most Recent Was Aborted by the Time.
 	TerminationTime pulumi.StringInput `pulumi:"terminationTime"`
-	// VBR Type.
+	// (String) VBR Type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The VBR ID.
+	// (String) The VBR ID.
 	VirtualBorderRouterId pulumi.StringInput `pulumi:"virtualBorderRouterId"`
-	// The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
+	// (String) The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
 	VirtualBorderRouterName pulumi.StringInput `pulumi:"virtualBorderRouterName"`
-	// The VLAN ID of the VBR. Value range: 0~2999.
+	// (Int) The VLAN ID of the VBR. Value range: 0~2999.
 	VlanId pulumi.IntInput `pulumi:"vlanId"`
-	// The ID of the Router Interface.
+	// (String) The ID of the Router Interface.
 	VlanInterfaceId pulumi.StringInput `pulumi:"vlanInterfaceId"`
 }
 
@@ -2851,127 +3250,127 @@ func (o GetVirtualBorderRoutersRouterOutput) ToGetVirtualBorderRoutersRouterOutp
 	return o
 }
 
-// The physical leased line access point ID.
+// (String) The physical leased line access point ID.
 func (o GetVirtualBorderRoutersRouterOutput) AccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.AccessPointId }).(pulumi.StringOutput)
 }
 
-// The first activation time of VBR.
+// (String) The first activation time of VBR.
 func (o GetVirtualBorderRoutersRouterOutput) ActivationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.ActivationTime }).(pulumi.StringOutput)
 }
 
-// Operators for physical connection circuit provided coding.
+// (String) Operators for physical connection circuit provided coding.
 func (o GetVirtualBorderRoutersRouterOutput) CircuitCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.CircuitCode }).(pulumi.StringOutput)
 }
 
-// Box Instance Id.
+// (String) Box Instance Id.
 func (o GetVirtualBorderRoutersRouterOutput) CloudBoxInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.CloudBoxInstanceId }).(pulumi.StringOutput)
 }
 
-// The representative of the creation time resources attribute field.
+// (String) The representative of the creation time resources attribute field.
 func (o GetVirtualBorderRoutersRouterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
+// (String) The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
 func (o GetVirtualBorderRoutersRouterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
+// (Int) Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
 func (o GetVirtualBorderRoutersRouterOutput) DetectMultiplier() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) int { return v.DetectMultiplier }).(pulumi.IntOutput)
 }
 
-// High Speed Migration Service Instance Id.
+// (String) High Speed Migration Service Instance Id.
 func (o GetVirtualBorderRoutersRouterOutput) EccId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.EccId }).(pulumi.StringOutput)
 }
 
-// Whether to Enable IPv6.
+// (Bool) Whether to Enable IPv6.
 func (o GetVirtualBorderRoutersRouterOutput) EnableIpv6() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) bool { return v.EnableIpv6 }).(pulumi.BoolOutput)
 }
 
-// The ID of the Virtual Border Router.
+// (String) The ID of the Virtual Border Router.
 func (o GetVirtualBorderRoutersRouterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud-Connected IPv4 address.
+// (String) Alibaba Cloud-Connected IPv4 address.
 func (o GetVirtualBorderRoutersRouterOutput) LocalGatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.LocalGatewayIp }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud-Connected IPv6 Address.
+// (String) Alibaba Cloud-Connected IPv6 Address.
 func (o GetVirtualBorderRoutersRouterOutput) LocalIpv6GatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.LocalIpv6GatewayIp }).(pulumi.StringOutput)
 }
 
-// Configure BFD packet reception interval of values include: 200~1000, unit: ms.
+// (Int) Configure BFD packet reception interval of values include: 200~1000, unit: ms.
 func (o GetVirtualBorderRoutersRouterOutput) MinRxInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) int { return v.MinRxInterval }).(pulumi.IntOutput)
 }
 
-// Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
+// (Int) Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
 func (o GetVirtualBorderRoutersRouterOutput) MinTxInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) int { return v.MinTxInterval }).(pulumi.IntOutput)
 }
 
-// The Billing of the Extended Time.
+// (String) The Billing of the Extended Time.
 func (o GetVirtualBorderRoutersRouterOutput) PaymentVbrExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PaymentVbrExpireTime }).(pulumi.StringOutput)
 }
 
-// The Client-Side Interconnection IPv4 Address.
+// (String) The Client-Side Interconnection IPv4 Address.
 func (o GetVirtualBorderRoutersRouterOutput) PeerGatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PeerGatewayIp }).(pulumi.StringOutput)
 }
 
-// The Client-Side Interconnection IPv6 Address.
+// (String) The Client-Side Interconnection IPv6 Address.
 func (o GetVirtualBorderRoutersRouterOutput) PeerIpv6GatewayIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PeerIpv6GatewayIp }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
+// (String) Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
 func (o GetVirtualBorderRoutersRouterOutput) PeeringIpv6SubnetMask() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PeeringIpv6SubnetMask }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
+// (String) Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
 func (o GetVirtualBorderRoutersRouterOutput) PeeringSubnetMask() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PeeringSubnetMask }).(pulumi.StringOutput)
 }
 
-// Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
+// (String) Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
 func (o GetVirtualBorderRoutersRouterOutput) PhysicalConnectionBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PhysicalConnectionBusinessStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the Physical Connection to Which the ID.
+// (String) The ID of the Physical Connection to Which the ID.
 func (o GetVirtualBorderRoutersRouterOutput) PhysicalConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// Physical Private Line Where the Account ID.
+// (String) Physical Private Line Where the Account ID.
 func (o GetVirtualBorderRoutersRouterOutput) PhysicalConnectionOwnerUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PhysicalConnectionOwnerUid }).(pulumi.StringOutput)
 }
 
-// Physical Private Line State.
+// (String) Physical Private Line State.
 func (o GetVirtualBorderRoutersRouterOutput) PhysicalConnectionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.PhysicalConnectionStatus }).(pulumi.StringOutput)
 }
 
-// The Last from a Terminated State to the Active State of the Time.
+// (String) The Last from a Terminated State to the Active State of the Time.
 func (o GetVirtualBorderRoutersRouterOutput) RecoveryTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.RecoveryTime }).(pulumi.StringOutput)
 }
 
-// Route Table ID.
+// (String) Route Table ID.
 func (o GetVirtualBorderRoutersRouterOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.RouteTableId }).(pulumi.StringOutput)
 }
@@ -2986,32 +3385,32 @@ func (o GetVirtualBorderRoutersRouterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The Most Recent Was Aborted by the Time.
+// (String) The Most Recent Was Aborted by the Time.
 func (o GetVirtualBorderRoutersRouterOutput) TerminationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.TerminationTime }).(pulumi.StringOutput)
 }
 
-// VBR Type.
+// (String) VBR Type.
 func (o GetVirtualBorderRoutersRouterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The VBR ID.
+// (String) The VBR ID.
 func (o GetVirtualBorderRoutersRouterOutput) VirtualBorderRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.VirtualBorderRouterId }).(pulumi.StringOutput)
 }
 
-// The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
+// (String) The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
 func (o GetVirtualBorderRoutersRouterOutput) VirtualBorderRouterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.VirtualBorderRouterName }).(pulumi.StringOutput)
 }
 
-// The VLAN ID of the VBR. Value range: 0~2999.
+// (Int) The VLAN ID of the VBR. Value range: 0~2999.
 func (o GetVirtualBorderRoutersRouterOutput) VlanId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) int { return v.VlanId }).(pulumi.IntOutput)
 }
 
-// The ID of the Router Interface.
+// (String) The ID of the Router Interface.
 func (o GetVirtualBorderRoutersRouterOutput) VlanInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersRouter) string { return v.VlanInterfaceId }).(pulumi.StringOutput)
 }
@@ -3037,65 +3436,65 @@ func (o GetVirtualBorderRoutersRouterArrayOutput) Index(i pulumi.IntInput) GetVi
 }
 
 type GetVirtualPhysicalConnectionsConnection struct {
-	// The ID of the access point of the physical connection.
+	// (String) The ID of the access point of the physical connection.
 	AccessPointId string `pulumi:"accessPointId"`
-	// The physical location where the physical connection access device is located.
+	// (String) The physical location where the physical connection access device is located.
 	AdLocation string `pulumi:"adLocation"`
-	// The bandwidth of the physical connection. Unit: Mbps.
+	// (String) The bandwidth of the physical connection. Unit: Mbps.
 	Bandwidth string `pulumi:"bandwidth"`
 	// The commercial status of the physical line. Value:
-	// - **Normal**: activated.
-	// - **Financialized**: Arrears locked.
-	// - **SecurityLocked**: locked for security reasons.
+	// - `Normal`: activated.
+	// - `FinancialLocked`: Arrears locked.
+	// - `SecurityLocked`: locked for security reasons.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// The circuit code provided by the operator for the physical connection.
+	// (String) The circuit code provided by the operator for the physical connection.
 	CircuitCode string `pulumi:"circuitCode"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// The description of the physical connection.
+	// (String) The description of the physical connection.
 	Description string `pulumi:"description"`
-	// The opening time of the physical connection.
+	// (String) The opening time of the physical connection.
 	EnabledTime string `pulumi:"enabledTime"`
-	// The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+	// (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
 	EndTime string `pulumi:"endTime"`
-	// The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
+	// (String) The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
 	ExpectSpec string `pulumi:"expectSpec"`
-	// The ID of the Virtual Physical Connection.
+	// (String) The ID of the Virtual Physical Connection.
 	Id string `pulumi:"id"`
-	// Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+	// (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
 	LineOperator string `pulumi:"lineOperator"`
-	// The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+	// (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
 	LoaStatus string `pulumi:"loaStatus"`
-	// The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+	// (String) The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
 	OrderMode string `pulumi:"orderMode"`
-	// The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+	// (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
 	ParentPhysicalConnectionAliUid string `pulumi:"parentPhysicalConnectionAliUid"`
 	// The ID of the instance of the physical connection.
 	ParentPhysicalConnectionId string `pulumi:"parentPhysicalConnectionId"`
-	// The geographic location of the local data center.
+	// (String) The geographic location of the local data center.
 	PeerLocation string `pulumi:"peerLocation"`
-	// The port number of the physical connection device.
+	// (String) The port number of the physical connection device.
 	PortNumber string `pulumi:"portNumber"`
-	// Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+	// (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
 	PortType string `pulumi:"portType"`
-	// The ID of the redundant physical connection.
+	// (String) The ID of the redundant physical connection.
 	RedundantPhysicalConnectionId string `pulumi:"redundantPhysicalConnectionId"`
-	// The resource group id
+	// (String) The resource group id
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
+	// (String) The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
 	Spec string `pulumi:"spec"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
-	// The ID of the hosted connection
+	// (String) The ID of the hosted connection
 	VirtualPhysicalConnectionId string `pulumi:"virtualPhysicalConnectionId"`
-	// The name of the physical connection.
+	// (String) The name of the physical connection.
 	VirtualPhysicalConnectionName string `pulumi:"virtualPhysicalConnectionName"`
 	// The business status of the shared line. Value:
-	// - **Confirmed**: The shared line has been Confirmed to receive.
-	// - **UnConfirmed**: The shared line has not been confirmed to be received.
-	// - **Deleted**: The shared line has been Deleted.
+	// - `Confirmed`: The shared line has been Confirmed to receive.
+	// - `UnConfirmed`: The shared line has not been confirmed to be received.
+	// - `Deleted`: The shared line has been Deleted.
 	VirtualPhysicalConnectionStatus string `pulumi:"virtualPhysicalConnectionStatus"`
-	// The VLAN ID of the shared leased line.
+	// (Int) The VLAN ID of the shared leased line.
 	VlanId int `pulumi:"vlanId"`
 	// The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
 	VpconnAliUid string `pulumi:"vpconnAliUid"`
@@ -3113,65 +3512,65 @@ type GetVirtualPhysicalConnectionsConnectionInput interface {
 }
 
 type GetVirtualPhysicalConnectionsConnectionArgs struct {
-	// The ID of the access point of the physical connection.
+	// (String) The ID of the access point of the physical connection.
 	AccessPointId pulumi.StringInput `pulumi:"accessPointId"`
-	// The physical location where the physical connection access device is located.
+	// (String) The physical location where the physical connection access device is located.
 	AdLocation pulumi.StringInput `pulumi:"adLocation"`
-	// The bandwidth of the physical connection. Unit: Mbps.
+	// (String) The bandwidth of the physical connection. Unit: Mbps.
 	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
 	// The commercial status of the physical line. Value:
-	// - **Normal**: activated.
-	// - **Financialized**: Arrears locked.
-	// - **SecurityLocked**: locked for security reasons.
+	// - `Normal`: activated.
+	// - `FinancialLocked`: Arrears locked.
+	// - `SecurityLocked`: locked for security reasons.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// The circuit code provided by the operator for the physical connection.
+	// (String) The circuit code provided by the operator for the physical connection.
 	CircuitCode pulumi.StringInput `pulumi:"circuitCode"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the physical connection.
+	// (String) The description of the physical connection.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The opening time of the physical connection.
+	// (String) The opening time of the physical connection.
 	EnabledTime pulumi.StringInput `pulumi:"enabledTime"`
-	// The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+	// (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
+	// (String) The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
 	ExpectSpec pulumi.StringInput `pulumi:"expectSpec"`
-	// The ID of the Virtual Physical Connection.
+	// (String) The ID of the Virtual Physical Connection.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+	// (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
 	LineOperator pulumi.StringInput `pulumi:"lineOperator"`
-	// The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+	// (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
 	LoaStatus pulumi.StringInput `pulumi:"loaStatus"`
-	// The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+	// (String) The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
 	OrderMode pulumi.StringInput `pulumi:"orderMode"`
-	// The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+	// (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
 	ParentPhysicalConnectionAliUid pulumi.StringInput `pulumi:"parentPhysicalConnectionAliUid"`
 	// The ID of the instance of the physical connection.
 	ParentPhysicalConnectionId pulumi.StringInput `pulumi:"parentPhysicalConnectionId"`
-	// The geographic location of the local data center.
+	// (String) The geographic location of the local data center.
 	PeerLocation pulumi.StringInput `pulumi:"peerLocation"`
-	// The port number of the physical connection device.
+	// (String) The port number of the physical connection device.
 	PortNumber pulumi.StringInput `pulumi:"portNumber"`
-	// Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+	// (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
 	PortType pulumi.StringInput `pulumi:"portType"`
-	// The ID of the redundant physical connection.
+	// (String) The ID of the redundant physical connection.
 	RedundantPhysicalConnectionId pulumi.StringInput `pulumi:"redundantPhysicalConnectionId"`
-	// The resource group id
+	// (String) The resource group id
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
+	// (String) The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
 	Spec pulumi.StringInput `pulumi:"spec"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the hosted connection
+	// (String) The ID of the hosted connection
 	VirtualPhysicalConnectionId pulumi.StringInput `pulumi:"virtualPhysicalConnectionId"`
-	// The name of the physical connection.
+	// (String) The name of the physical connection.
 	VirtualPhysicalConnectionName pulumi.StringInput `pulumi:"virtualPhysicalConnectionName"`
 	// The business status of the shared line. Value:
-	// - **Confirmed**: The shared line has been Confirmed to receive.
-	// - **UnConfirmed**: The shared line has not been confirmed to be received.
-	// - **Deleted**: The shared line has been Deleted.
+	// - `Confirmed`: The shared line has been Confirmed to receive.
+	// - `UnConfirmed`: The shared line has not been confirmed to be received.
+	// - `Deleted`: The shared line has been Deleted.
 	VirtualPhysicalConnectionStatus pulumi.StringInput `pulumi:"virtualPhysicalConnectionStatus"`
-	// The VLAN ID of the shared leased line.
+	// (Int) The VLAN ID of the shared leased line.
 	VlanId pulumi.IntInput `pulumi:"vlanId"`
 	// The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
 	VpconnAliUid pulumi.StringInput `pulumi:"vpconnAliUid"`
@@ -3228,80 +3627,80 @@ func (o GetVirtualPhysicalConnectionsConnectionOutput) ToGetVirtualPhysicalConne
 	return o
 }
 
-// The ID of the access point of the physical connection.
+// (String) The ID of the access point of the physical connection.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) AccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.AccessPointId }).(pulumi.StringOutput)
 }
 
-// The physical location where the physical connection access device is located.
+// (String) The physical location where the physical connection access device is located.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) AdLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.AdLocation }).(pulumi.StringOutput)
 }
 
-// The bandwidth of the physical connection. Unit: Mbps.
+// (String) The bandwidth of the physical connection. Unit: Mbps.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
 // The commercial status of the physical line. Value:
-// - **Normal**: activated.
-// - **Financialized**: Arrears locked.
-// - **SecurityLocked**: locked for security reasons.
+// - `Normal`: activated.
+// - `FinancialLocked`: Arrears locked.
+// - `SecurityLocked`: locked for security reasons.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The circuit code provided by the operator for the physical connection.
+// (String) The circuit code provided by the operator for the physical connection.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) CircuitCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.CircuitCode }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetVirtualPhysicalConnectionsConnectionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the physical connection.
+// (String) The description of the physical connection.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The opening time of the physical connection.
+// (String) The opening time of the physical connection.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) EnabledTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.EnabledTime }).(pulumi.StringOutput)
 }
 
-// The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+// (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
+// (String) The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) ExpectSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.ExpectSpec }).(pulumi.StringOutput)
 }
 
-// The ID of the Virtual Physical Connection.
+// (String) The ID of the Virtual Physical Connection.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+// (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) LineOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.LineOperator }).(pulumi.StringOutput)
 }
 
-// The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+// (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) LoaStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.LoaStatus }).(pulumi.StringOutput)
 }
 
-// The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+// (String) The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) OrderMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.OrderMode }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+// (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) ParentPhysicalConnectionAliUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.ParentPhysicalConnectionAliUid }).(pulumi.StringOutput)
 }
@@ -3311,60 +3710,60 @@ func (o GetVirtualPhysicalConnectionsConnectionOutput) ParentPhysicalConnectionI
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.ParentPhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// The geographic location of the local data center.
+// (String) The geographic location of the local data center.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) PeerLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.PeerLocation }).(pulumi.StringOutput)
 }
 
-// The port number of the physical connection device.
+// (String) The port number of the physical connection device.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) PortNumber() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.PortNumber }).(pulumi.StringOutput)
 }
 
-// Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+// (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) PortType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.PortType }).(pulumi.StringOutput)
 }
 
-// The ID of the redundant physical connection.
+// (String) The ID of the redundant physical connection.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) RedundantPhysicalConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.RedundantPhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// The resource group id
+// (String) The resource group id
 func (o GetVirtualPhysicalConnectionsConnectionOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
+// (String) The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetVirtualPhysicalConnectionsConnectionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the hosted connection
+// (String) The ID of the hosted connection
 func (o GetVirtualPhysicalConnectionsConnectionOutput) VirtualPhysicalConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.VirtualPhysicalConnectionId }).(pulumi.StringOutput)
 }
 
-// The name of the physical connection.
+// (String) The name of the physical connection.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) VirtualPhysicalConnectionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.VirtualPhysicalConnectionName }).(pulumi.StringOutput)
 }
 
 // The business status of the shared line. Value:
-// - **Confirmed**: The shared line has been Confirmed to receive.
-// - **UnConfirmed**: The shared line has not been confirmed to be received.
-// - **Deleted**: The shared line has been Deleted.
+// - `Confirmed`: The shared line has been Confirmed to receive.
+// - `UnConfirmed`: The shared line has not been confirmed to be received.
+// - `Deleted`: The shared line has been Deleted.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) VirtualPhysicalConnectionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) string { return v.VirtualPhysicalConnectionStatus }).(pulumi.StringOutput)
 }
 
-// The VLAN ID of the shared leased line.
+// (Int) The VLAN ID of the shared leased line.
 func (o GetVirtualPhysicalConnectionsConnectionOutput) VlanId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVirtualPhysicalConnectionsConnection) int { return v.VlanId }).(pulumi.IntOutput)
 }
@@ -3395,6 +3794,10 @@ func (o GetVirtualPhysicalConnectionsConnectionArrayOutput) Index(i pulumi.IntIn
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterExpressConnectRouterDisabledRouteEntryInput)(nil)).Elem(), RouterExpressConnectRouterDisabledRouteEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterExpressConnectRouterDisabledRouteEntryArrayInput)(nil)).Elem(), RouterExpressConnectRouterDisabledRouteEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterExpressConnectRouterGrantedInstanceInput)(nil)).Elem(), RouterExpressConnectRouterGrantedInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterExpressConnectRouterGrantedInstanceArrayInput)(nil)).Elem(), RouterExpressConnectRouterGrantedInstanceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterExpressConnectRouterRegionInput)(nil)).Elem(), RouterExpressConnectRouterRegionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterExpressConnectRouterRegionArrayInput)(nil)).Elem(), RouterExpressConnectRouterRegionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccessPointsPointInput)(nil)).Elem(), GetAccessPointsPointArgs{})
@@ -3413,6 +3816,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterInterfacesFilterArrayInput)(nil)).Elem(), GetRouterInterfacesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterInterfacesInterfaceInput)(nil)).Elem(), GetRouterInterfacesInterfaceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterInterfacesInterfaceArrayInput)(nil)).Elem(), GetRouterInterfacesInterfaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterRouteMapAssociationsAssociationInput)(nil)).Elem(), GetRouterRouteMapAssociationsAssociationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterRouteMapAssociationsAssociationArrayInput)(nil)).Elem(), GetRouterRouteMapAssociationsAssociationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterTrAssociationsAssociationInput)(nil)).Elem(), GetRouterTrAssociationsAssociationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterTrAssociationsAssociationArrayInput)(nil)).Elem(), GetRouterTrAssociationsAssociationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRouterVbrChildInstancesInstanceInput)(nil)).Elem(), GetRouterVbrChildInstancesInstanceArgs{})
@@ -3427,6 +3832,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVirtualBorderRoutersRouterArrayInput)(nil)).Elem(), GetVirtualBorderRoutersRouterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVirtualPhysicalConnectionsConnectionInput)(nil)).Elem(), GetVirtualPhysicalConnectionsConnectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVirtualPhysicalConnectionsConnectionArrayInput)(nil)).Elem(), GetVirtualPhysicalConnectionsConnectionArray{})
+	pulumi.RegisterOutputType(RouterExpressConnectRouterDisabledRouteEntryOutput{})
+	pulumi.RegisterOutputType(RouterExpressConnectRouterDisabledRouteEntryArrayOutput{})
+	pulumi.RegisterOutputType(RouterExpressConnectRouterGrantedInstanceOutput{})
+	pulumi.RegisterOutputType(RouterExpressConnectRouterGrantedInstanceArrayOutput{})
 	pulumi.RegisterOutputType(RouterExpressConnectRouterRegionOutput{})
 	pulumi.RegisterOutputType(RouterExpressConnectRouterRegionArrayOutput{})
 	pulumi.RegisterOutputType(GetAccessPointsPointOutput{})
@@ -3445,6 +3854,8 @@ func init() {
 	pulumi.RegisterOutputType(GetRouterInterfacesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetRouterInterfacesInterfaceOutput{})
 	pulumi.RegisterOutputType(GetRouterInterfacesInterfaceArrayOutput{})
+	pulumi.RegisterOutputType(GetRouterRouteMapAssociationsAssociationOutput{})
+	pulumi.RegisterOutputType(GetRouterRouteMapAssociationsAssociationArrayOutput{})
 	pulumi.RegisterOutputType(GetRouterTrAssociationsAssociationOutput{})
 	pulumi.RegisterOutputType(GetRouterTrAssociationsAssociationArrayOutput{})
 	pulumi.RegisterOutputType(GetRouterVbrChildInstancesInstanceOutput{})

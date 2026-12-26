@@ -70,12 +70,12 @@ export interface GetMetricStoresResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of MetricStores. Each element contains the following attributes:
+     * A list of MetricStores.
      */
     readonly metricStores: outputs.sls.GetMetricStoresMetricStore[];
     readonly nameRegex?: string;
     /**
-     * A list of MetricStore names.
+     * (List) A list of MetricStore names.
      */
     readonly names: string[];
     readonly outputFile?: string;

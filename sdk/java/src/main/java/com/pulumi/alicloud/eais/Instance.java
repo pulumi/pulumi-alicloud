@@ -128,14 +128,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.category;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -201,28 +201,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.instanceName;
     }
     /**
-     * EAIS instance type
+     * EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return EAIS instance type
+     * @return EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
      * 
      */
     public Output<String> instanceType() {
         return this.instanceType;
     }
     /**
-     * Region ID
+     * (String) Region ID
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return Region ID
+     * @return (String) Region ID
      * 
      */
     public Output<String> regionId() {
@@ -257,14 +257,36 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.securityGroupId;
     }
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     * 
+     * &gt; **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
      * 
      */
     public Output<String> status() {

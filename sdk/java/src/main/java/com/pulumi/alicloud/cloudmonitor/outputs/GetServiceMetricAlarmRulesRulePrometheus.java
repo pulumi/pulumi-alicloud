@@ -19,17 +19,17 @@ public final class GetServiceMetricAlarmRulesRulePrometheus {
      */
     private List<GetServiceMetricAlarmRulesRulePrometheusAnnotation> annotations;
     /**
-     * @return Alert severity level.
+     * @return (String) Alert severity level.
      * 
      */
     private String level;
     /**
-     * @return The PromQL query statement.
+     * @return (String) The PromQL query statement.
      * 
      */
     private String promQl;
     /**
-     * @return The number of times the alert condition must be met before an alert notification is sent.
+     * @return (Int) The number of times the alert condition must be met before an alert notification is sent.
      * 
      */
     private Integer times;
@@ -43,21 +43,21 @@ public final class GetServiceMetricAlarmRulesRulePrometheus {
         return this.annotations;
     }
     /**
-     * @return Alert severity level.
+     * @return (String) Alert severity level.
      * 
      */
     public String level() {
         return this.level;
     }
     /**
-     * @return The PromQL query statement.
+     * @return (String) The PromQL query statement.
      * 
      */
     public String promQl() {
         return this.promQl;
     }
     /**
-     * @return The number of times the alert condition must be met before an alert notification is sent.
+     * @return (Int) The number of times the alert condition must be met before an alert notification is sent.
      * 
      */
     public Integer times() {

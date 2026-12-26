@@ -18,14 +18,14 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
     public static final UserProvisioningState Empty = new UserProvisioningState();
 
     /**
-     * The creation time of the synchronization
+     * (String) The creation time of the synchronization
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the synchronization
+     * @return (String) The creation time of the synchronization
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -78,14 +78,18 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Processing Policy for Synchronization Conflicts
+     * The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      * 
      */
     @Import(name="duplicationStrategy")
     private @Nullable Output<String> duplicationStrategy;
 
     /**
-     * @return Processing Policy for Synchronization Conflicts
+     * @return The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      * 
      */
     public Optional<Output<String>> duplicationStrategy() {
@@ -123,14 +127,14 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -153,14 +157,14 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The target type associated with the synchronization
+     * The target type associated with the synchronization. Valid values: `RD-Account`.
      * 
      */
     @Import(name="targetType")
     private @Nullable Output<String> targetType;
 
     /**
-     * @return The target type associated with the synchronization
+     * @return The target type associated with the synchronization. Valid values: `RD-Account`.
      * 
      */
     public Optional<Output<String>> targetType() {
@@ -168,14 +172,14 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Import(name="userProvisioningId")
     private @Nullable Output<String> userProvisioningId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Optional<Output<String>> userProvisioningId() {
@@ -233,7 +237,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The creation time of the synchronization
+         * @param createTime (String) The creation time of the synchronization
          * 
          * @return builder
          * 
@@ -244,7 +248,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The creation time of the synchronization
+         * @param createTime (String) The creation time of the synchronization
          * 
          * @return builder
          * 
@@ -317,7 +321,9 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param duplicationStrategy Processing Policy for Synchronization Conflicts
+         * @param duplicationStrategy The conflict handling policy when a RAM user with the same name already exists. Supported values:
+         * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+         * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
          * 
          * @return builder
          * 
@@ -328,7 +334,9 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param duplicationStrategy Processing Policy for Synchronization Conflicts
+         * @param duplicationStrategy The conflict handling policy when a RAM user with the same name already exists. Supported values:
+         * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+         * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
          * 
          * @return builder
          * 
@@ -380,7 +388,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -391,7 +399,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -422,7 +430,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetType The target type associated with the synchronization
+         * @param targetType The target type associated with the synchronization. Valid values: `RD-Account`.
          * 
          * @return builder
          * 
@@ -433,7 +441,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetType The target type associated with the synchronization
+         * @param targetType The target type associated with the synchronization. Valid values: `RD-Account`.
          * 
          * @return builder
          * 
@@ -443,7 +451,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param userProvisioningId The first ID of the resource
+         * @param userProvisioningId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -454,7 +462,7 @@ public final class UserProvisioningState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param userProvisioningId The first ID of the resource
+         * @param userProvisioningId (String) The first ID of the resource
          * 
          * @return builder
          * 

@@ -93,7 +93,7 @@ export class StorageDomainRoutingRule extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -105,7 +105,7 @@ export class StorageDomainRoutingRule extends pulumi.CustomResource {
      */
     declare public readonly routes: pulumi.Output<outputs.cr.StorageDomainRoutingRuleRoute[]>;
     /**
-     * The ID of the Rule.
+     * (String) The ID of the Rule.
      */
     declare public /*out*/ readonly ruleId: pulumi.Output<string>;
 
@@ -149,7 +149,7 @@ export class StorageDomainRoutingRule extends pulumi.CustomResource {
  */
 export interface StorageDomainRoutingRuleState {
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -161,7 +161,7 @@ export interface StorageDomainRoutingRuleState {
      */
     routes?: pulumi.Input<pulumi.Input<inputs.cr.StorageDomainRoutingRuleRoute>[] | undefined>;
     /**
-     * The ID of the Rule.
+     * (String) The ID of the Rule.
      */
     ruleId?: pulumi.Input<string | undefined>;
 }

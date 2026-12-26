@@ -112,7 +112,7 @@ export class EdgeContainerAppRecord extends pulumi.CustomResource {
      */
     declare public readonly appId: pulumi.Output<string>;
     /**
-     * The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+     * (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -168,7 +168,7 @@ export interface EdgeContainerAppRecordState {
      */
     appId?: pulumi.Input<string | undefined>;
     /**
-     * The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+     * (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

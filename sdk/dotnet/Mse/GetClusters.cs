@@ -274,7 +274,7 @@ namespace Pulumi.AliCloud.Mse
         public string? RequestPars { get; set; }
 
         /// <summary>
-        /// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+        /// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -330,7 +330,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? RequestPars { get; set; }
 
         /// <summary>
-        /// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+        /// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -347,7 +347,7 @@ namespace Pulumi.AliCloud.Mse
     {
         public readonly string? ClusterAliasName;
         /// <summary>
-        /// A list of MSE Clusters. Each element contains the following attributes:
+        /// A list of MSE Clusters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterResult> Clusters;
         public readonly bool? EnableDetails;
@@ -356,18 +356,18 @@ namespace Pulumi.AliCloud.Mse
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of MSE Cluster ids.
+        /// (List) A list of MSE Cluster ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of MSE Cluster names.
+        /// (List) A list of MSE Cluster names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? RequestPars;
         /// <summary>
-        /// The status of MSE Cluster.
+        /// (String) The status of MSE Cluster.
         /// </summary>
         public readonly string? Status;
 

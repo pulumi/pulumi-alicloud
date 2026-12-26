@@ -12,6 +12,7 @@ from .get_regions import *
 from .get_stack_groups import *
 from .get_stack_instances import *
 from .get_stacks import *
+from .get_template_estimate_cost import *
 from .get_template_scratches import *
 from .get_templates import *
 from .stack import *

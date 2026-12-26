@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.Ens
     public partial class NatGateway : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+        /// (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -87,13 +87,20 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> EnsRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// NAT specifications. Value: `enat.default`.
+        /// NAT specifications. Supported values:
+        /// - `enat.default`: Default NAT specification.
+        /// - `enat.s1.small`: NAT s1.small specification.
+        /// - `enat.s1.medium`: NAT s1.medium specification.
+        /// - `enat.s2.small`: NAT s2.small specification.
+        /// - `enat.s2.medium`: NAT s2.medium specification.
+        /// 
+        /// Default value: `enat.default`.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        /// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `Https`.
         /// </summary>
         [Output("natName")]
         public Output<string?> NatName { get; private set; } = null!;
@@ -163,13 +170,20 @@ namespace Pulumi.AliCloud.Ens
         public Input<string> EnsRegionId { get; set; } = null!;
 
         /// <summary>
-        /// NAT specifications. Value: `enat.default`.
+        /// NAT specifications. Supported values:
+        /// - `enat.default`: Default NAT specification.
+        /// - `enat.s1.small`: NAT s1.small specification.
+        /// - `enat.s1.medium`: NAT s1.medium specification.
+        /// - `enat.s2.small`: NAT s2.small specification.
+        /// - `enat.s2.medium`: NAT s2.medium specification.
+        /// 
+        /// Default value: `enat.default`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        /// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `Https`.
         /// </summary>
         [Input("natName")]
         public Input<string>? NatName { get; set; }
@@ -195,7 +209,7 @@ namespace Pulumi.AliCloud.Ens
     public sealed class NatGatewayState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+        /// (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -207,13 +221,20 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? EnsRegionId { get; set; }
 
         /// <summary>
-        /// NAT specifications. Value: `enat.default`.
+        /// NAT specifications. Supported values:
+        /// - `enat.default`: Default NAT specification.
+        /// - `enat.s1.small`: NAT s1.small specification.
+        /// - `enat.s1.medium`: NAT s1.medium specification.
+        /// - `enat.s2.small`: NAT s2.small specification.
+        /// - `enat.s2.medium`: NAT s2.medium specification.
+        /// 
+        /// Default value: `enat.default`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with 'http:// 'or 'https.
+        /// The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `Https`.
         /// </summary>
         [Input("natName")]
         public Input<string>? NatName { get; set; }

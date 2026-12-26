@@ -101,7 +101,7 @@ class _EcsNetworkInterfacePermissionState:
         :param pulumi.Input[_builtins.bool] force: Whether to force deletion of Network Interface Permission. Default value: `true`.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface.
         :param pulumi.Input[_builtins.str] permission: The permissions of the Network Interface. Valid values: `InstanceAttach`. `InstanceAttach`: Allows authorized users to mount your ENI to the other ECS instance. The ECS instance must be in the same zone as the ENI.
-        :param pulumi.Input[_builtins.str] status: The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+        :param pulumi.Input[_builtins.str] status: (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -166,7 +166,7 @@ class _EcsNetworkInterfacePermissionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+        (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
         """
         return pulumi.get(self, "status")
 
@@ -384,7 +384,7 @@ class EcsNetworkInterfacePermission(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] force: Whether to force deletion of Network Interface Permission. Default value: `true`.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface.
         :param pulumi.Input[_builtins.str] permission: The permissions of the Network Interface. Valid values: `InstanceAttach`. `InstanceAttach`: Allows authorized users to mount your ENI to the other ECS instance. The ECS instance must be in the same zone as the ENI.
-        :param pulumi.Input[_builtins.str] status: The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+        :param pulumi.Input[_builtins.str] status: (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -449,7 +449,7 @@ class EcsNetworkInterfacePermission(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+        (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
         """
         return pulumi.get(self, "status")
 

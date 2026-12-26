@@ -18,7 +18,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "terraform-example";
+ * const name = config.get("name") || "tf-cms-alert-v2-d";
+ * const defaultProject = new alicloud.log.Project("default", {projectName: `${name}-sls`});
+ * const defaultWorkspace = new alicloud.cms.Workspace("default", {
+ *     workspaceName: name,
+ *     slsProject: defaultProject.projectName,
+ * });
  * const defaultAlertRuleV2 = new alicloud.cms.AlertRuleV2("default", {
  *     contentTemplate: "umodel test alert on ${metric}",
  *     scheduleConfig: {
@@ -35,10 +40,12 @@ import * as utilities from "../utilities";
  *         enabled: false,
  *     },
  *     queryConfig: {
- *         entityType: "instance",
+ *         entityType: "apm.service",
  *         type: "UMODEL_METRICSET_QUERY",
- *         entityDomain: "ecs",
- *         metric: "CPUUtilization",
+ *         entityDomain: "apm",
+ *         metric: "request_count",
+ *         windowSecs: 60,
+ *         aggregate: "AVG",
  *         labelFilters: [
  *             {
  *                 operator: "=",
@@ -51,23 +58,25 @@ import * as utilities from "../utilities";
  *                 name: "env",
  *             },
  *         ],
- *         metricSet: "acs_ecs_dashboard",
+ *         metricSet: "apm.metric.apm.service",
  *     },
- *     displayName: "regression-umodel-10",
+ *     displayName: name,
  *     enabled: true,
- *     notifyConfig: {
- *         type: "DIRECT_NOTIFY",
- *         channels: [{
- *             type: "GROUP",
- *             identifiers: ["regression-test"],
- *         }],
- *     },
+ *     workspace: defaultWorkspace.id,
  *     conditionConfig: {
  *         operator: "GT",
  *         type: "UMODEL_METRICSET_CONDITION",
  *         severity: "CRITICAL",
  *         durationSecs: 60,
  *         threshold: 90,
+ *     },
+ *     observeResourceConfig: {
+ *         relationType: "ALL",
+ *         resources: [],
+ *     },
+ *     rcaConfig: {
+ *         enableRca: false,
+ *         digitalEmployeeName: "employee-a",
  *     },
  * });
  * const _default = alicloud.cms.getAlertRulesV2Output({
@@ -189,7 +198,7 @@ export interface GetAlertRulesV2Args {
      */
     outputFile?: string;
     /**
-     * Workspace.
+     * Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
      */
     workspace?: string;
 }
@@ -221,16 +230,16 @@ export interface GetAlertRulesV2Result {
      */
     readonly id: string;
     /**
-     * A list of Alert Rule V2 IDs.
+     * (List) A list of Alert Rule V2 IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Alert Rule V2 Entries. Each element contains the following attributes:
+     * A list of Alert Rule V2 Entries.
      */
     readonly rules: outputs.cms.GetAlertRulesV2Rule[];
     /**
-     * Workspace.
+     * (String) Workspace.
      */
     readonly workspace?: string;
 }
@@ -246,7 +255,12 @@ export interface GetAlertRulesV2Result {
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "terraform-example";
+ * const name = config.get("name") || "tf-cms-alert-v2-d";
+ * const defaultProject = new alicloud.log.Project("default", {projectName: `${name}-sls`});
+ * const defaultWorkspace = new alicloud.cms.Workspace("default", {
+ *     workspaceName: name,
+ *     slsProject: defaultProject.projectName,
+ * });
  * const defaultAlertRuleV2 = new alicloud.cms.AlertRuleV2("default", {
  *     contentTemplate: "umodel test alert on ${metric}",
  *     scheduleConfig: {
@@ -263,10 +277,12 @@ export interface GetAlertRulesV2Result {
  *         enabled: false,
  *     },
  *     queryConfig: {
- *         entityType: "instance",
+ *         entityType: "apm.service",
  *         type: "UMODEL_METRICSET_QUERY",
- *         entityDomain: "ecs",
- *         metric: "CPUUtilization",
+ *         entityDomain: "apm",
+ *         metric: "request_count",
+ *         windowSecs: 60,
+ *         aggregate: "AVG",
  *         labelFilters: [
  *             {
  *                 operator: "=",
@@ -279,23 +295,25 @@ export interface GetAlertRulesV2Result {
  *                 name: "env",
  *             },
  *         ],
- *         metricSet: "acs_ecs_dashboard",
+ *         metricSet: "apm.metric.apm.service",
  *     },
- *     displayName: "regression-umodel-10",
+ *     displayName: name,
  *     enabled: true,
- *     notifyConfig: {
- *         type: "DIRECT_NOTIFY",
- *         channels: [{
- *             type: "GROUP",
- *             identifiers: ["regression-test"],
- *         }],
- *     },
+ *     workspace: defaultWorkspace.id,
  *     conditionConfig: {
  *         operator: "GT",
  *         type: "UMODEL_METRICSET_CONDITION",
  *         severity: "CRITICAL",
  *         durationSecs: 60,
  *         threshold: 90,
+ *     },
+ *     observeResourceConfig: {
+ *         relationType: "ALL",
+ *         resources: [],
+ *     },
+ *     rcaConfig: {
+ *         enableRca: false,
+ *         digitalEmployeeName: "employee-a",
  *     },
  * });
  * const _default = alicloud.cms.getAlertRulesV2Output({
@@ -417,7 +435,7 @@ export interface GetAlertRulesV2OutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Workspace.
+     * Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
      */
     workspace?: pulumi.Input<string | undefined>;
 }

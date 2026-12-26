@@ -128,14 +128,14 @@ public class DynamicTagGroup extends com.pulumi.resources.CustomResource {
         return this.matchExpresses;
     }
     /**
-     * The status of the Dynamic Tag Group.
+     * (String) The status of the Dynamic Tag Group.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Dynamic Tag Group.
+     * @return (String) The status of the Dynamic Tag Group.
      * 
      */
     public Output<String> status() {

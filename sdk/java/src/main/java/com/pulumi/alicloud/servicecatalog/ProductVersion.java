@@ -103,14 +103,14 @@ public class ProductVersion extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.active);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -173,14 +173,18 @@ public class ProductVersion extends com.pulumi.resources.CustomResource {
         return this.productVersionName;
     }
     /**
-     * Template Type
+     * The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      * 
      */
     @Export(name="templateType", refs={String.class}, tree="[0]")
     private Output<String> templateType;
 
     /**
-     * @return Template Type
+     * @return The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      * 
      */
     public Output<String> templateType() {

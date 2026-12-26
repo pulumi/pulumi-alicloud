@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodResult
     {
         /// <summary>
-        /// The time period of each day when the rule is effective.
+        /// (String) The time period of each day when the rule is effective.
         /// </summary>
         public readonly string Day;
         /// <summary>

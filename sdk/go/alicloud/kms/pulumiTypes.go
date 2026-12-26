@@ -138,11 +138,11 @@ func (o InstanceBindVpcArrayOutput) Index(i pulumi.IntInput) InstanceBindVpcOutp
 }
 
 type GetAliasesAlias struct {
-	// The unique identifier of the alias.
+	// (String) The unique identifier of the alias.
 	AliasName string `pulumi:"aliasName"`
-	// ID of the alias. The value is same as KMS alias_name.
+	// (String) ID of the alias. The value is same as KMS `aliasName`.
 	Id string `pulumi:"id"`
-	// ID of the key.
+	// (String) ID of the key.
 	KeyId string `pulumi:"keyId"`
 }
 
@@ -158,11 +158,11 @@ type GetAliasesAliasInput interface {
 }
 
 type GetAliasesAliasArgs struct {
-	// The unique identifier of the alias.
+	// (String) The unique identifier of the alias.
 	AliasName pulumi.StringInput `pulumi:"aliasName"`
-	// ID of the alias. The value is same as KMS alias_name.
+	// (String) ID of the alias. The value is same as KMS `aliasName`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ID of the key.
+	// (String) ID of the key.
 	KeyId pulumi.StringInput `pulumi:"keyId"`
 }
 
@@ -217,17 +217,17 @@ func (o GetAliasesAliasOutput) ToGetAliasesAliasOutputWithContext(ctx context.Co
 	return o
 }
 
-// The unique identifier of the alias.
+// (String) The unique identifier of the alias.
 func (o GetAliasesAliasOutput) AliasName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAliasesAlias) string { return v.AliasName }).(pulumi.StringOutput)
 }
 
-// ID of the alias. The value is same as KMS alias_name.
+// (String) ID of the alias. The value is same as KMS `aliasName`.
 func (o GetAliasesAliasOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAliasesAlias) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ID of the key.
+// (String) ID of the key.
 func (o GetAliasesAliasOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAliasesAlias) string { return v.KeyId }).(pulumi.StringOutput)
 }
@@ -253,7 +253,7 @@ func (o GetAliasesAliasArrayOutput) Index(i pulumi.IntInput) GetAliasesAliasOutp
 }
 
 type GetInstancesInstance struct {
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	InstanceId string `pulumi:"instanceId"`
 }
 
@@ -269,7 +269,7 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 }
 
@@ -324,7 +324,7 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -350,13 +350,13 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetKeyVersionsVersion struct {
-	// Date and time when the key version was created (UTC time).
+	// (String) Date and time when the key version was created (UTC time).
 	CreateTime string `pulumi:"createTime"`
-	// ID of the KMS KeyVersion resource.
+	// (String) ID of the KMS KeyVersion resource.
 	Id string `pulumi:"id"`
 	// The id of kms key.
 	KeyId string `pulumi:"keyId"`
-	// ID of the key version.
+	// (String) ID of the key version.
 	KeyVersionId string `pulumi:"keyVersionId"`
 }
 
@@ -372,13 +372,13 @@ type GetKeyVersionsVersionInput interface {
 }
 
 type GetKeyVersionsVersionArgs struct {
-	// Date and time when the key version was created (UTC time).
+	// (String) Date and time when the key version was created (UTC time).
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// ID of the KMS KeyVersion resource.
+	// (String) ID of the KMS KeyVersion resource.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The id of kms key.
 	KeyId pulumi.StringInput `pulumi:"keyId"`
-	// ID of the key version.
+	// (String) ID of the key version.
 	KeyVersionId pulumi.StringInput `pulumi:"keyVersionId"`
 }
 
@@ -433,12 +433,12 @@ func (o GetKeyVersionsVersionOutput) ToGetKeyVersionsVersionOutputWithContext(ct
 	return o
 }
 
-// Date and time when the key version was created (UTC time).
+// (String) Date and time when the key version was created (UTC time).
 func (o GetKeyVersionsVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyVersionsVersion) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// ID of the KMS KeyVersion resource.
+// (String) ID of the KMS KeyVersion resource.
 func (o GetKeyVersionsVersionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyVersionsVersion) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -448,7 +448,7 @@ func (o GetKeyVersionsVersionOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyVersionsVersion) string { return v.KeyId }).(pulumi.StringOutput)
 }
 
-// ID of the key version.
+// (String) ID of the key version.
 func (o GetKeyVersionsVersionOutput) KeyVersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyVersionsVersion) string { return v.KeyVersionId }).(pulumi.StringOutput)
 }
@@ -474,39 +474,39 @@ func (o GetKeyVersionsVersionArrayOutput) Index(i pulumi.IntInput) GetKeyVersion
 }
 
 type GetKeysKey struct {
-	// The Alibaba Cloud Resource Name (ARN) of the key.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the key.
 	Arn string `pulumi:"arn"`
-	// (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+	// (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
 	AutomaticRotation string `pulumi:"automaticRotation"`
-	// Creation date of key.
+	// (String) Creation date of key.
 	CreationDate string `pulumi:"creationDate"`
-	// The owner of the key.
+	// (String) The owner of the key.
 	Creator string `pulumi:"creator"`
-	// Deletion date of key.
+	// (String) Deletion date of key.
 	DeleteDate string `pulumi:"deleteDate"`
-	// Description of the key.
+	// (String) Description of the key.
 	Description string `pulumi:"description"`
-	// ID of the key.
+	// (String) ID of the key.
 	Id string `pulumi:"id"`
-	// (Available in 1.123.1+)  ID of the key.
+	// (String, Available in 1.123.1+)  ID of the key.
 	KeyId string `pulumi:"keyId"`
-	// (Available in 1.123.1+)  The type of the CMK.
+	// (String, Available in 1.123.1+)  The type of the CMK.
 	KeySpec string `pulumi:"keySpec"`
-	// (Available in 1.123.1+)  The usage of CMK.
+	// (String, Available in 1.123.1+)  The usage of CMK.
 	KeyUsage string `pulumi:"keyUsage"`
-	// (Available in 1.123.1+)  The date and time the last rotation was performed.
+	// (String, Available in 1.123.1+)  The date and time the last rotation was performed.
 	LastRotationDate string `pulumi:"lastRotationDate"`
-	// (Available in 1.123.1+)  The time and date the key material for the CMK expires.
+	// (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
 	MaterialExpireTime string `pulumi:"materialExpireTime"`
-	// (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+	// (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
 	NextRotationDate string `pulumi:"nextRotationDate"`
-	// (Available in 1.123.1+)  The source of the key material for the CMK.
+	// (String, Available in 1.123.1+)  The source of the key material for the CMK.
 	Origin string `pulumi:"origin"`
-	// (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+	// (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
 	PrimaryKeyVersion string `pulumi:"primaryKeyVersion"`
-	// (Available in 1.123.1+)  The protection level of the CMK.
+	// (String, Available in 1.123.1+)  The protection level of the CMK.
 	ProtectionLevel string `pulumi:"protectionLevel"`
-	// (Available in 1.123.1+)  The period of automatic key rotation.
+	// (String, Available in 1.123.1+)  The period of automatic key rotation.
 	RotationInterval string `pulumi:"rotationInterval"`
 	// Filter the results by status of the KMS keys. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
 	Status string `pulumi:"status"`
@@ -524,39 +524,39 @@ type GetKeysKeyInput interface {
 }
 
 type GetKeysKeyArgs struct {
-	// The Alibaba Cloud Resource Name (ARN) of the key.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the key.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+	// (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
 	AutomaticRotation pulumi.StringInput `pulumi:"automaticRotation"`
-	// Creation date of key.
+	// (String) Creation date of key.
 	CreationDate pulumi.StringInput `pulumi:"creationDate"`
-	// The owner of the key.
+	// (String) The owner of the key.
 	Creator pulumi.StringInput `pulumi:"creator"`
-	// Deletion date of key.
+	// (String) Deletion date of key.
 	DeleteDate pulumi.StringInput `pulumi:"deleteDate"`
-	// Description of the key.
+	// (String) Description of the key.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the key.
+	// (String) ID of the key.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available in 1.123.1+)  ID of the key.
+	// (String, Available in 1.123.1+)  ID of the key.
 	KeyId pulumi.StringInput `pulumi:"keyId"`
-	// (Available in 1.123.1+)  The type of the CMK.
+	// (String, Available in 1.123.1+)  The type of the CMK.
 	KeySpec pulumi.StringInput `pulumi:"keySpec"`
-	// (Available in 1.123.1+)  The usage of CMK.
+	// (String, Available in 1.123.1+)  The usage of CMK.
 	KeyUsage pulumi.StringInput `pulumi:"keyUsage"`
-	// (Available in 1.123.1+)  The date and time the last rotation was performed.
+	// (String, Available in 1.123.1+)  The date and time the last rotation was performed.
 	LastRotationDate pulumi.StringInput `pulumi:"lastRotationDate"`
-	// (Available in 1.123.1+)  The time and date the key material for the CMK expires.
+	// (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
 	MaterialExpireTime pulumi.StringInput `pulumi:"materialExpireTime"`
-	// (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+	// (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
 	NextRotationDate pulumi.StringInput `pulumi:"nextRotationDate"`
-	// (Available in 1.123.1+)  The source of the key material for the CMK.
+	// (String, Available in 1.123.1+)  The source of the key material for the CMK.
 	Origin pulumi.StringInput `pulumi:"origin"`
-	// (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+	// (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
 	PrimaryKeyVersion pulumi.StringInput `pulumi:"primaryKeyVersion"`
-	// (Available in 1.123.1+)  The protection level of the CMK.
+	// (String, Available in 1.123.1+)  The protection level of the CMK.
 	ProtectionLevel pulumi.StringInput `pulumi:"protectionLevel"`
-	// (Available in 1.123.1+)  The period of automatic key rotation.
+	// (String, Available in 1.123.1+)  The period of automatic key rotation.
 	RotationInterval pulumi.StringInput `pulumi:"rotationInterval"`
 	// Filter the results by status of the KMS keys. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -613,87 +613,87 @@ func (o GetKeysKeyOutput) ToGetKeysKeyOutputWithContext(ctx context.Context) Get
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the key.
+// (String) The Alibaba Cloud Resource Name (ARN) of the key.
 func (o GetKeysKeyOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+// (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
 func (o GetKeysKeyOutput) AutomaticRotation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.AutomaticRotation }).(pulumi.StringOutput)
 }
 
-// Creation date of key.
+// (String) Creation date of key.
 func (o GetKeysKeyOutput) CreationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.CreationDate }).(pulumi.StringOutput)
 }
 
-// The owner of the key.
+// (String) The owner of the key.
 func (o GetKeysKeyOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.Creator }).(pulumi.StringOutput)
 }
 
-// Deletion date of key.
+// (String) Deletion date of key.
 func (o GetKeysKeyOutput) DeleteDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.DeleteDate }).(pulumi.StringOutput)
 }
 
-// Description of the key.
+// (String) Description of the key.
 func (o GetKeysKeyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the key.
+// (String) ID of the key.
 func (o GetKeysKeyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  ID of the key.
+// (String, Available in 1.123.1+)  ID of the key.
 func (o GetKeysKeyOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.KeyId }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The type of the CMK.
+// (String, Available in 1.123.1+)  The type of the CMK.
 func (o GetKeysKeyOutput) KeySpec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.KeySpec }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The usage of CMK.
+// (String, Available in 1.123.1+)  The usage of CMK.
 func (o GetKeysKeyOutput) KeyUsage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.KeyUsage }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The date and time the last rotation was performed.
+// (String, Available in 1.123.1+)  The date and time the last rotation was performed.
 func (o GetKeysKeyOutput) LastRotationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.LastRotationDate }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The time and date the key material for the CMK expires.
+// (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
 func (o GetKeysKeyOutput) MaterialExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.MaterialExpireTime }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+// (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
 func (o GetKeysKeyOutput) NextRotationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.NextRotationDate }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The source of the key material for the CMK.
+// (String, Available in 1.123.1+)  The source of the key material for the CMK.
 func (o GetKeysKeyOutput) Origin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.Origin }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+// (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
 func (o GetKeysKeyOutput) PrimaryKeyVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.PrimaryKeyVersion }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The protection level of the CMK.
+// (String, Available in 1.123.1+)  The protection level of the CMK.
 func (o GetKeysKeyOutput) ProtectionLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.ProtectionLevel }).(pulumi.StringOutput)
 }
 
-// (Available in 1.123.1+)  The period of automatic key rotation.
+// (String, Available in 1.123.1+)  The period of automatic key rotation.
 func (o GetKeysKeyOutput) RotationInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeysKey) string { return v.RotationInterval }).(pulumi.StringOutput)
 }
@@ -724,15 +724,15 @@ func (o GetKeysKeyArrayOutput) Index(i pulumi.IntInput) GetKeysKeyOutput {
 }
 
 type GetSecretVersionsVersion struct {
-	// The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
+	// (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
 	SecretData string `pulumi:"secretData"`
-	// The type of the secret value. (Returned when `enableDetails` is true).
+	// (String) The type of the secret value. (Returned when `enableDetails` is true).
 	SecretDataType string `pulumi:"secretDataType"`
 	// The name of the secret.
 	SecretName string `pulumi:"secretName"`
-	// The version number of the secret value.
+	// (String) The version number of the secret value.
 	VersionId string `pulumi:"versionId"`
-	// Stage labels that mark the secret version.
+	// (List) Stage labels that mark the secret version.
 	VersionStages []string `pulumi:"versionStages"`
 }
 
@@ -748,15 +748,15 @@ type GetSecretVersionsVersionInput interface {
 }
 
 type GetSecretVersionsVersionArgs struct {
-	// The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
+	// (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
 	SecretData pulumi.StringInput `pulumi:"secretData"`
-	// The type of the secret value. (Returned when `enableDetails` is true).
+	// (String) The type of the secret value. (Returned when `enableDetails` is true).
 	SecretDataType pulumi.StringInput `pulumi:"secretDataType"`
 	// The name of the secret.
 	SecretName pulumi.StringInput `pulumi:"secretName"`
-	// The version number of the secret value.
+	// (String) The version number of the secret value.
 	VersionId pulumi.StringInput `pulumi:"versionId"`
-	// Stage labels that mark the secret version.
+	// (List) Stage labels that mark the secret version.
 	VersionStages pulumi.StringArrayInput `pulumi:"versionStages"`
 }
 
@@ -811,12 +811,12 @@ func (o GetSecretVersionsVersionOutput) ToGetSecretVersionsVersionOutputWithCont
 	return o
 }
 
-// The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
+// (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enableDetails` is true).
 func (o GetSecretVersionsVersionOutput) SecretData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretVersionsVersion) string { return v.SecretData }).(pulumi.StringOutput)
 }
 
-// The type of the secret value. (Returned when `enableDetails` is true).
+// (String) The type of the secret value. (Returned when `enableDetails` is true).
 func (o GetSecretVersionsVersionOutput) SecretDataType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretVersionsVersion) string { return v.SecretDataType }).(pulumi.StringOutput)
 }
@@ -826,12 +826,12 @@ func (o GetSecretVersionsVersionOutput) SecretName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretVersionsVersion) string { return v.SecretName }).(pulumi.StringOutput)
 }
 
-// The version number of the secret value.
+// (String) The version number of the secret value.
 func (o GetSecretVersionsVersionOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretVersionsVersion) string { return v.VersionId }).(pulumi.StringOutput)
 }
 
-// Stage labels that mark the secret version.
+// (List) Stage labels that mark the secret version.
 func (o GetSecretVersionsVersionOutput) VersionStages() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecretVersionsVersion) []string { return v.VersionStages }).(pulumi.StringArrayOutput)
 }
@@ -857,29 +857,29 @@ func (o GetSecretVersionsVersionArrayOutput) Index(i pulumi.IntInput) GetSecretV
 }
 
 type GetSecretsSecret struct {
-	// (Available since v1.124.0) A mapping of tags to assign to the resource.
+	// (String, Available since v1.124.0) A mapping of tags to assign to the resource.
 	Arn string `pulumi:"arn"`
-	// (Available since v1.124.0)  The description of the secret.
+	// (String, Available since v1.124.0)  The description of the secret.
 	Description string `pulumi:"description"`
-	// (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+	// (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
 	EncryptionKeyId string `pulumi:"encryptionKeyId"`
-	// ID of the Kms Secret. The value is same as KMS secret_name.
+	// (String) ID of the Kms Secret. The value is same as KMS `secretName`.
 	Id string `pulumi:"id"`
-	// Schedule deletion time.
+	// (String) Schedule deletion time.
 	PlannedDeleteTime string `pulumi:"plannedDeleteTime"`
-	// (Available since v1.124.0)  The value of the secret that you want to create.
+	// (String, Available since v1.124.0)  The value of the secret that you want to create.
 	SecretData string `pulumi:"secretData"`
-	// (Available since v1.124.0)  The type of the secret data value.
+	// (String, Available since v1.124.0)  The type of the secret data value.
 	SecretDataType string `pulumi:"secretDataType"`
-	// Name of the KMS Secret.
+	// (String) Name of the KMS Secret.
 	SecretName string `pulumi:"secretName"`
-	// (Available since v1.124.0)  The type of the secret.
+	// Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
 	SecretType string `pulumi:"secretType"`
 	// A mapping of tags to assign to the resource, and can be used to filter secrets.
 	Tags map[string]string `pulumi:"tags"`
-	// (Available since v1.124.0)  The version number of the initial version.
+	// (String, Available since v1.124.0)  The version number of the initial version.
 	VersionId string `pulumi:"versionId"`
-	// (Available since v1.124.0)  The stage labels that mark the new secret version.
+	// (List, Available since v1.124.0)  The stage labels that mark the new secret version.
 	VersionStages []string `pulumi:"versionStages"`
 }
 
@@ -895,29 +895,29 @@ type GetSecretsSecretInput interface {
 }
 
 type GetSecretsSecretArgs struct {
-	// (Available since v1.124.0) A mapping of tags to assign to the resource.
+	// (String, Available since v1.124.0) A mapping of tags to assign to the resource.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// (Available since v1.124.0)  The description of the secret.
+	// (String, Available since v1.124.0)  The description of the secret.
 	Description pulumi.StringInput `pulumi:"description"`
-	// (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+	// (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
 	EncryptionKeyId pulumi.StringInput `pulumi:"encryptionKeyId"`
-	// ID of the Kms Secret. The value is same as KMS secret_name.
+	// (String) ID of the Kms Secret. The value is same as KMS `secretName`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Schedule deletion time.
+	// (String) Schedule deletion time.
 	PlannedDeleteTime pulumi.StringInput `pulumi:"plannedDeleteTime"`
-	// (Available since v1.124.0)  The value of the secret that you want to create.
+	// (String, Available since v1.124.0)  The value of the secret that you want to create.
 	SecretData pulumi.StringInput `pulumi:"secretData"`
-	// (Available since v1.124.0)  The type of the secret data value.
+	// (String, Available since v1.124.0)  The type of the secret data value.
 	SecretDataType pulumi.StringInput `pulumi:"secretDataType"`
-	// Name of the KMS Secret.
+	// (String) Name of the KMS Secret.
 	SecretName pulumi.StringInput `pulumi:"secretName"`
-	// (Available since v1.124.0)  The type of the secret.
+	// Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
 	SecretType pulumi.StringInput `pulumi:"secretType"`
 	// A mapping of tags to assign to the resource, and can be used to filter secrets.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// (Available since v1.124.0)  The version number of the initial version.
+	// (String, Available since v1.124.0)  The version number of the initial version.
 	VersionId pulumi.StringInput `pulumi:"versionId"`
-	// (Available since v1.124.0)  The stage labels that mark the new secret version.
+	// (List, Available since v1.124.0)  The stage labels that mark the new secret version.
 	VersionStages pulumi.StringArrayInput `pulumi:"versionStages"`
 }
 
@@ -972,47 +972,47 @@ func (o GetSecretsSecretOutput) ToGetSecretsSecretOutputWithContext(ctx context.
 	return o
 }
 
-// (Available since v1.124.0) A mapping of tags to assign to the resource.
+// (String, Available since v1.124.0) A mapping of tags to assign to the resource.
 func (o GetSecretsSecretOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.0)  The description of the secret.
+// (String, Available since v1.124.0)  The description of the secret.
 func (o GetSecretsSecretOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+// (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
 func (o GetSecretsSecretOutput) EncryptionKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.EncryptionKeyId }).(pulumi.StringOutput)
 }
 
-// ID of the Kms Secret. The value is same as KMS secret_name.
+// (String) ID of the Kms Secret. The value is same as KMS `secretName`.
 func (o GetSecretsSecretOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Schedule deletion time.
+// (String) Schedule deletion time.
 func (o GetSecretsSecretOutput) PlannedDeleteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.PlannedDeleteTime }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.0)  The value of the secret that you want to create.
+// (String, Available since v1.124.0)  The value of the secret that you want to create.
 func (o GetSecretsSecretOutput) SecretData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.SecretData }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.0)  The type of the secret data value.
+// (String, Available since v1.124.0)  The type of the secret data value.
 func (o GetSecretsSecretOutput) SecretDataType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.SecretDataType }).(pulumi.StringOutput)
 }
 
-// Name of the KMS Secret.
+// (String) Name of the KMS Secret.
 func (o GetSecretsSecretOutput) SecretName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.SecretName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.0)  The type of the secret.
+// Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
 func (o GetSecretsSecretOutput) SecretType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.SecretType }).(pulumi.StringOutput)
 }
@@ -1022,12 +1022,12 @@ func (o GetSecretsSecretOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSecretsSecret) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// (Available since v1.124.0)  The version number of the initial version.
+// (String, Available since v1.124.0)  The version number of the initial version.
 func (o GetSecretsSecretOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretsSecret) string { return v.VersionId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.0)  The stage labels that mark the new secret version.
+// (List, Available since v1.124.0)  The stage labels that mark the new secret version.
 func (o GetSecretsSecretOutput) VersionStages() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecretsSecret) []string { return v.VersionStages }).(pulumi.StringArrayOutput)
 }

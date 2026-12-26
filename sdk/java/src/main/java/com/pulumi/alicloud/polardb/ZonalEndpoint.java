@@ -52,14 +52,14 @@ public class ZonalEndpoint extends com.pulumi.resources.CustomResource {
         return this.autoAddNewNodes;
     }
     /**
-     * Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+     * (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      * 
      */
     @Export(name="connectionPrefix", refs={String.class}, tree="[0]")
     private Output<String> connectionPrefix;
 
     /**
-     * @return Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+     * @return (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      * 
      */
     public Output<String> connectionPrefix() {
@@ -80,14 +80,14 @@ public class ZonalEndpoint extends com.pulumi.resources.CustomResource {
         return this.dbClusterId;
     }
     /**
-     * referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      * 
      */
     @Export(name="dbClusterNodesIds", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> dbClusterNodesIds;
 
     /**
-     * @return referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * @return referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      * 
      */
     public Output<Map<String,String>> dbClusterNodesIds() {
@@ -108,14 +108,14 @@ public class ZonalEndpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbEndpointDescription);
     }
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      * 
      */
     @Export(name="dbEndpointId", refs={String.class}, tree="[0]")
     private Output<String> dbEndpointId;
 
     /**
-     * @return The ID of the cluster endpoint.
+     * @return (String) The ID of the cluster endpoint.
      * 
      */
     public Output<String> dbEndpointId() {
@@ -150,56 +150,56 @@ public class ZonalEndpoint extends com.pulumi.resources.CustomResource {
         return this.endpointType;
     }
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Private`.
      * 
      */
     @Export(name="netType", refs={String.class}, tree="[0]")
     private Output<String> netType;
 
     /**
-     * @return The network type of the endpoint address.
+     * @return The network type of the endpoint address. Valid values: `Private`.
      * 
      */
     public Output<String> netType() {
         return this.netType;
     }
     /**
-     * Node id list for endpoint configuration.
+     * (Computed, Set) Node id list for endpoint configuration.
      * 
      */
     @Export(name="nodes", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> nodes;
 
     /**
-     * @return Node id list for endpoint configuration.
+     * @return (Computed, Set) Node id list for endpoint configuration.
      * 
      */
     public Output<List<String>> nodes() {
         return this.nodes;
     }
     /**
-     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      * 
      */
     @Export(name="nodesKeys", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> nodesKeys;
 
     /**
-     * @return The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * @return The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      * 
      */
     public Output<Optional<List<String>>> nodesKeys() {
         return Codegen.optional(this.nodesKeys);
     }
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Output<String> port() {

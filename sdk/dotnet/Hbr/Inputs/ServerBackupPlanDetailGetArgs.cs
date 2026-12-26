@@ -19,13 +19,17 @@ namespace Pulumi.AliCloud.Hbr.Inputs
         public Input<bool> AppConsistent { get; set; } = null!;
 
         /// <summary>
-        /// Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("destinationRegionId")]
         public Input<string>? DestinationRegionId { get; set; }
 
         /// <summary>
-        /// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("destinationRetention")]
         public Input<int>? DestinationRetention { get; set; }

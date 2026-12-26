@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionInvocationRestrictionResult
     {
         /// <summary>
-        /// Whether invocation is disabled.
+        /// (Bool) Whether invocation is disabled.
         /// </summary>
         public readonly bool Disable;
         /// <summary>
-        /// Last time the function was Updated
+        /// (String) Last modified time of invocation restriction.
         /// </summary>
         public readonly string LastModifiedTime;
         /// <summary>
-        /// Disable Reason.
+        /// (String) Disable Reason.
         /// </summary>
         public readonly string Reason;
 

@@ -31,14 +31,18 @@ public final class FaceConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+     * Scene type.
+     * 
+     * &gt; **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
      * 
      */
     @Import(name="bizType")
     private @Nullable Output<String> bizType;
 
     /**
-     * @return Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+     * @return Scene type.
+     * 
+     * &gt; **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
      * 
      */
     public Optional<Output<String>> bizType() {
@@ -46,14 +50,14 @@ public final class FaceConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Last Modified Date.
+     * (String) Last Modified Date.
      * 
      */
     @Import(name="gmtModified")
     private @Nullable Output<String> gmtModified;
 
     /**
-     * @return Last Modified Date.
+     * @return (String) Last Modified Date.
      * 
      */
     public Optional<Output<String>> gmtModified() {
@@ -108,7 +112,9 @@ public final class FaceConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bizType Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+         * @param bizType Scene type.
+         * 
+         * &gt; **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
          * 
          * @return builder
          * 
@@ -119,7 +125,9 @@ public final class FaceConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bizType Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+         * @param bizType Scene type.
+         * 
+         * &gt; **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
          * 
          * @return builder
          * 
@@ -129,7 +137,7 @@ public final class FaceConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified Last Modified Date.
+         * @param gmtModified (String) Last Modified Date.
          * 
          * @return builder
          * 
@@ -140,7 +148,7 @@ public final class FaceConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified Last Modified Date.
+         * @param gmtModified (String) Last Modified Date.
          * 
          * @return builder
          * 

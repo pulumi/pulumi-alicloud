@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<bool?> AllowExternalTargets { get; private set; } = null!;
 
         /// <summary>
-        /// The create time of resource share.
+        /// (String) The create time of resource share.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string> ResourceShareName { get; private set; } = null!;
 
         /// <summary>
-        /// The owner of resource share,  `Self` and `OtherAccounts`.
+        /// (String) The owner of resource share,  `Self` and `OtherAccounts`.
         /// </summary>
         [Output("resourceShareOwner")]
         public Output<string> ResourceShareOwner { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<ImmutableArray<Outputs.ResourceShareResource>> Resources { get; private set; } = null!;
 
         /// <summary>
-        /// The status of resource share.  `Active`,`Deleted` and `Deleting`.
+        /// (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -298,7 +298,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<bool>? AllowExternalTargets { get; set; }
 
         /// <summary>
-        /// The create time of resource share.
+        /// (String) The create time of resource share.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -356,7 +356,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? ResourceShareName { get; set; }
 
         /// <summary>
-        /// The owner of resource share,  `Self` and `OtherAccounts`.
+        /// (String) The owner of resource share,  `Self` and `OtherAccounts`.
         /// </summary>
         [Input("resourceShareOwner")]
         public Input<string>? ResourceShareOwner { get; set; }
@@ -376,7 +376,7 @@ namespace Pulumi.AliCloud.ResourceManager
         }
 
         /// <summary>
-        /// The status of resource share.  `Active`,`Deleted` and `Deleting`.
+        /// (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

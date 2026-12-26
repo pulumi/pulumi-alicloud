@@ -74,12 +74,12 @@ type GetForwardingRulesArgs struct {
 // A collection of values returned by getForwardingRules.
 type GetForwardingRulesResult struct {
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// A list of Ga Forwarding Rules. Each element contains the following attributes:
+	// A list of Ga Forwarding Rules.
 	ForwardingRules []GetForwardingRulesForwardingRule `pulumi:"forwardingRules"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId string  `pulumi:"listenerId"`
 	OutputFile *string `pulumi:"outputFile"`
 	Status     *string `pulumi:"status"`
@@ -127,7 +127,7 @@ func (o GetForwardingRulesResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// A list of Ga Forwarding Rules. Each element contains the following attributes:
+// A list of Ga Forwarding Rules.
 func (o GetForwardingRulesResultOutput) ForwardingRules() GetForwardingRulesForwardingRuleArrayOutput {
 	return o.ApplyT(func(v GetForwardingRulesResult) []GetForwardingRulesForwardingRule { return v.ForwardingRules }).(GetForwardingRulesForwardingRuleArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetForwardingRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetForwardingRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the listener.
+// (String) The ID of the listener.
 func (o GetForwardingRulesResultOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardingRulesResult) string { return v.ListenerId }).(pulumi.StringOutput)
 }

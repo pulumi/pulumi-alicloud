@@ -59,6 +59,9 @@ class GetIpv4GatewaysResult:
     @_builtins.property
     @pulumi.getter
     def gateways(self) -> Sequence['outputs.GetIpv4GatewaysGatewayResult']:
+        """
+        A list of Vpc Ipv4 Gateways.
+        """
         return pulumi.get(self, "gateways")
 
     @_builtins.property
@@ -77,6 +80,9 @@ class GetIpv4GatewaysResult:
     @_builtins.property
     @pulumi.getter(name="ipv4GatewayName")
     def ipv4_gateway_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The name of the IPv4 gateway.
+        """
         return pulumi.get(self, "ipv4_gateway_name")
 
     @_builtins.property
@@ -87,6 +93,9 @@ class GetIpv4GatewaysResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Ipv4 Gateway names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -97,11 +106,17 @@ class GetIpv4GatewaysResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the VPC associated with the IPv4 Gateway.
+        """
         return pulumi.get(self, "vpc_id")
 
 
@@ -132,7 +147,7 @@ def get_ipv4_gateways(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.181.0+.
+    > **NOTE:** Available since v1.181.0+.
 
     ## Example Usage
 
@@ -186,7 +201,7 @@ def get_ipv4_gateways_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     """
     This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.181.0+.
+    > **NOTE:** Available since v1.181.0+.
 
     ## Example Usage
 

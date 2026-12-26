@@ -18,7 +18,7 @@ public final class GetZonesZone {
      */
     private List<GetZonesZoneInstanceType> instanceTypes;
     /**
-     * @return String to filter results by zone id.
+     * @return (String) String to filter results by zone id.
      * 
      */
     private String zoneId;
@@ -32,7 +32,7 @@ public final class GetZonesZone {
         return this.instanceTypes;
     }
     /**
-     * @return String to filter results by zone id.
+     * @return (String) String to filter results by zone id.
      * 
      */
     public String zoneId() {

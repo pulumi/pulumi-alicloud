@@ -128,14 +128,18 @@ public final class EnterpriseSnapshotPolicyArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The status of the resource.
+     * The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      * 
      */
     public Optional<Output<String>> status() {
@@ -173,14 +177,16 @@ public final class EnterpriseSnapshotPolicyArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Represents the target type of resource binding.
+     * The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      * 
      */
     @Import(name="targetType", required=true)
     private Output<String> targetType;
 
     /**
-     * @return Represents the target type of resource binding.
+     * @return The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      * 
      */
     public Output<String> targetType() {
@@ -369,7 +375,9 @@ public final class EnterpriseSnapshotPolicyArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Supported values:
+         * - `DISABLED`: The policy is disabled.
+         * - `ENABLED`: The policy is enabled.
          * 
          * @return builder
          * 
@@ -380,7 +388,9 @@ public final class EnterpriseSnapshotPolicyArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Supported values:
+         * - `DISABLED`: The policy is disabled.
+         * - `ENABLED`: The policy is enabled.
          * 
          * @return builder
          * 
@@ -432,7 +442,8 @@ public final class EnterpriseSnapshotPolicyArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param targetType Represents the target type of resource binding.
+         * @param targetType The target type of resource binding. Supported values:
+         * - `DISK`: Disk.
          * 
          * @return builder
          * 
@@ -443,7 +454,8 @@ public final class EnterpriseSnapshotPolicyArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param targetType Represents the target type of resource binding.
+         * @param targetType The target type of resource binding. Supported values:
+         * - `DISK`: Disk.
          * 
          * @return builder
          * 

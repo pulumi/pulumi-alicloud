@@ -13,7 +13,7 @@ import (
 
 // This data source provides Sag Acls available to the user.
 //
-// > **NOTE:** Available in 1.60.0+
+// > **NOTE:** Available since v1.60.0+
 //
 // > **NOTE:** Only the following regions support create Cloud Connect Network. [`cn-shanghai`, `cn-shanghai-finance-1`, `cn-hongkong`, `ap-southeast-1`, `ap-southeast-3`, `ap-southeast-5`, `ap-northeast-1`, `eu-central-1`]
 //
@@ -33,21 +33,18 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := sag.GetAcls(ctx, &sag.GetAclsArgs{
-//				Ids: []string{
-//					defaultAlicloudSagAcls.Id,
-//				},
-//				NameRegex: pulumi.StringRef("^tf-testAcc.*"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = sag.NewAcl(ctx, "default", &sag.AclArgs{
-//				Name: pulumi.String("tf-testAccSagAclName"),
+//			defaultAcl, err := sag.NewAcl(ctx, "default", &sag.AclArgs{
+//				Name: pulumi.String("terraform-example"),
 //			})
 //			if err != nil {
 //				return err
 //			}
+//			_ = sag.GetAclsOutput(ctx, sag.GetAclsOutputArgs{
+//				Ids: pulumi.StringArray{
+//					defaultAcl.ID(),
+//				},
+//				NameRegex: pulumi.String("^terraform-example"),
+//			}, nil)
 //			return nil
 //		})
 //	}
@@ -68,20 +65,21 @@ type GetAclsArgs struct {
 	// A list of Sag Acl IDs.
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter Sag Acl instances by name.
-	NameRegex  *string `pulumi:"nameRegex"`
+	NameRegex *string `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 }
 
 // A collection of values returned by getAcls.
 type GetAclsResult struct {
-	// A list of Sag Acls. Each element contains the following attributes:
+	// A list of Sag Acls.
 	Acls []GetAclsAcl `pulumi:"acls"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Sag Acl IDs.
+	// (List) A list of Sag Acl IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Sag Acls names.
+	// (List) A list of Sag Acls names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -96,7 +94,8 @@ type GetAclsOutputArgs struct {
 	// A list of Sag Acl IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter Sag Acl instances by name.
-	NameRegex  pulumi.StringPtrInput `pulumi:"nameRegex"`
+	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
@@ -119,7 +118,7 @@ func (o GetAclsResultOutput) ToGetAclsResultOutputWithContext(ctx context.Contex
 	return o
 }
 
-// A list of Sag Acls. Each element contains the following attributes:
+// A list of Sag Acls.
 func (o GetAclsResultOutput) Acls() GetAclsAclArrayOutput {
 	return o.ApplyT(func(v GetAclsResult) []GetAclsAcl { return v.Acls }).(GetAclsAclArrayOutput)
 }
@@ -129,7 +128,7 @@ func (o GetAclsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAclsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Sag Acl IDs.
+// (List) A list of Sag Acl IDs.
 func (o GetAclsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAclsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -138,7 +137,7 @@ func (o GetAclsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAclsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Sag Acls names.
+// (List) A list of Sag Acls names.
 func (o GetAclsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAclsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

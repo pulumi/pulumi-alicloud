@@ -15,117 +15,117 @@ import java.util.Objects;
 @CustomType
 public final class GetSubscriptionJobsJob {
     /**
-     * @return Subscription start time in Unix timestamp format.
+     * @return (String) Subscription start time in Unix timestamp format.
      * 
      */
     private String checkpoint;
     /**
-     * @return The creation time of subscription job instance.
+     * @return (String) The creation time of subscription job instance.
      * 
      */
     private String createTime;
     /**
-     * @return Subscription object, in the format of JSON strings.
+     * @return (String) Subscription object, in the format of JSON strings.
      * 
      */
     private String dbList;
     /**
-     * @return The ID of subscription job instance.
+     * @return (String) The ID of subscription job instance.
      * 
      */
     private String dtsInstanceId;
     /**
-     * @return The ID of subscription job instance.
+     * @return (String) The ID of subscription job instance.
      * 
      */
     private String dtsJobId;
     /**
-     * @return The name of subscription job instance.
+     * @return (String) The name of subscription job instance.
      * 
      */
     private String dtsJobName;
     /**
-     * @return The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+     * @return (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the Subscription Job.
+     * @return (String) The ID of the Subscription Job.
      * 
      */
     private String id;
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+     * @return (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     private String paymentType;
     /**
-     * @return To subscribe to the name of the database.
+     * @return (String) To subscribe to the name of the database.
      * 
      */
     private String sourceEndpointDatabaseName;
     /**
-     * @return The source database type value is MySQL or Oracle.
+     * @return (String) The source database type value is MySQL or Oracle.
      * 
      */
     private String sourceEndpointEngineName;
     /**
-     * @return The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+     * @return (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
      * 
      */
     private String sourceEndpointInstanceId;
     /**
-     * @return The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
+     * @return (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
      * 
      */
     private String sourceEndpointInstanceType;
     /**
-     * @return The IP of source endpoint.
+     * @return (String) The IP of source endpoint.
      * 
      */
     private String sourceEndpointIp;
     /**
-     * @return The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+     * @return (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
      * 
      */
     private String sourceEndpointOracleSid;
     /**
-     * @return The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+     * @return (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
      * 
      */
     private String sourceEndpointOwnerId;
     /**
-     * @return The  port of source database.
+     * @return (String) The  port of source database.
      * 
      */
     private String sourceEndpointPort;
     /**
-     * @return The region of source database.
+     * @return (String) The region of source database.
      * 
      */
     private String sourceEndpointRegion;
     /**
-     * @return Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+     * @return (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
      * 
      */
     private String sourceEndpointRole;
     /**
-     * @return The username of source database instance account.
+     * @return (String) The username of source database instance account.
      * 
      */
     private String sourceEndpointUserName;
     /**
-     * @return The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
+     * @return The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
      * 
      */
     private String status;
     /**
-     * @return Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
+     * @return (Bool) Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
      * 
      */
     private Boolean subscriptionDataTypeDdl;
     /**
-     * @return Whether to subscribe the DML type of data. Valid values: `true`, `false`.
+     * @return (Bool) Whether to subscribe the DML type of data. Valid values: `true`, `false`.
      * 
      */
     private Boolean subscriptionDataTypeDml;
@@ -135,183 +135,183 @@ public final class GetSubscriptionJobsJob {
      */
     private List<GetSubscriptionJobsJobSubscriptionHost> subscriptionHosts;
     /**
-     * @return The type of subscription instance network. Valid value: `classic`, `vpc`.
+     * @return (String) The type of subscription instance network. Valid value: `classic`, `vpc`.
      * 
      */
     private String subscriptionInstanceNetworkType;
     /**
-     * @return The ID of subscription instance vpc.
+     * @return (String) The ID of subscription instance vpc.
      * 
      */
     private String subscriptionInstanceVpcId;
     /**
-     * @return The ID of subscription instance vswitch.
+     * @return (String) The ID of subscription instance vswitch.
      * 
      */
     private String subscriptionInstanceVswitchId;
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to filter results.
      * 
      */
     private Map<String,String> tags;
 
     private GetSubscriptionJobsJob() {}
     /**
-     * @return Subscription start time in Unix timestamp format.
+     * @return (String) Subscription start time in Unix timestamp format.
      * 
      */
     public String checkpoint() {
         return this.checkpoint;
     }
     /**
-     * @return The creation time of subscription job instance.
+     * @return (String) The creation time of subscription job instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Subscription object, in the format of JSON strings.
+     * @return (String) Subscription object, in the format of JSON strings.
      * 
      */
     public String dbList() {
         return this.dbList;
     }
     /**
-     * @return The ID of subscription job instance.
+     * @return (String) The ID of subscription job instance.
      * 
      */
     public String dtsInstanceId() {
         return this.dtsInstanceId;
     }
     /**
-     * @return The ID of subscription job instance.
+     * @return (String) The ID of subscription job instance.
      * 
      */
     public String dtsJobId() {
         return this.dtsJobId;
     }
     /**
-     * @return The name of subscription job instance.
+     * @return (String) The name of subscription job instance.
      * 
      */
     public String dtsJobName() {
         return this.dtsJobName;
     }
     /**
-     * @return The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+     * @return (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the Subscription Job.
+     * @return (String) The ID of the Subscription Job.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+     * @return (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return To subscribe to the name of the database.
+     * @return (String) To subscribe to the name of the database.
      * 
      */
     public String sourceEndpointDatabaseName() {
         return this.sourceEndpointDatabaseName;
     }
     /**
-     * @return The source database type value is MySQL or Oracle.
+     * @return (String) The source database type value is MySQL or Oracle.
      * 
      */
     public String sourceEndpointEngineName() {
         return this.sourceEndpointEngineName;
     }
     /**
-     * @return The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+     * @return (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
      * 
      */
     public String sourceEndpointInstanceId() {
         return this.sourceEndpointInstanceId;
     }
     /**
-     * @return The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
+     * @return (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
      * 
      */
     public String sourceEndpointInstanceType() {
         return this.sourceEndpointInstanceType;
     }
     /**
-     * @return The IP of source endpoint.
+     * @return (String) The IP of source endpoint.
      * 
      */
     public String sourceEndpointIp() {
         return this.sourceEndpointIp;
     }
     /**
-     * @return The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+     * @return (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
      * 
      */
     public String sourceEndpointOracleSid() {
         return this.sourceEndpointOracleSid;
     }
     /**
-     * @return The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+     * @return (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
      * 
      */
     public String sourceEndpointOwnerId() {
         return this.sourceEndpointOwnerId;
     }
     /**
-     * @return The  port of source database.
+     * @return (String) The  port of source database.
      * 
      */
     public String sourceEndpointPort() {
         return this.sourceEndpointPort;
     }
     /**
-     * @return The region of source database.
+     * @return (String) The region of source database.
      * 
      */
     public String sourceEndpointRegion() {
         return this.sourceEndpointRegion;
     }
     /**
-     * @return Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+     * @return (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
      * 
      */
     public String sourceEndpointRole() {
         return this.sourceEndpointRole;
     }
     /**
-     * @return The username of source database instance account.
+     * @return (String) The username of source database instance account.
      * 
      */
     public String sourceEndpointUserName() {
         return this.sourceEndpointUserName;
     }
     /**
-     * @return The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
+     * @return The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
+     * @return (Bool) Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
      * 
      */
     public Boolean subscriptionDataTypeDdl() {
         return this.subscriptionDataTypeDdl;
     }
     /**
-     * @return Whether to subscribe the DML type of data. Valid values: `true`, `false`.
+     * @return (Bool) Whether to subscribe the DML type of data. Valid values: `true`, `false`.
      * 
      */
     public Boolean subscriptionDataTypeDml() {
@@ -325,28 +325,28 @@ public final class GetSubscriptionJobsJob {
         return this.subscriptionHosts;
     }
     /**
-     * @return The type of subscription instance network. Valid value: `classic`, `vpc`.
+     * @return (String) The type of subscription instance network. Valid value: `classic`, `vpc`.
      * 
      */
     public String subscriptionInstanceNetworkType() {
         return this.subscriptionInstanceNetworkType;
     }
     /**
-     * @return The ID of subscription instance vpc.
+     * @return (String) The ID of subscription instance vpc.
      * 
      */
     public String subscriptionInstanceVpcId() {
         return this.subscriptionInstanceVpcId;
     }
     /**
-     * @return The ID of subscription instance vswitch.
+     * @return (String) The ID of subscription instance vswitch.
      * 
      */
     public String subscriptionInstanceVswitchId() {
         return this.subscriptionInstanceVswitchId;
     }
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to filter results.
      * 
      */
     public Map<String,String> tags() {

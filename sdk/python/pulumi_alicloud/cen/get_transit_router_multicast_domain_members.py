@@ -64,7 +64,7 @@ class GetTransitRouterMulticastDomainMembersResult:
     @pulumi.getter
     def members(self) -> Sequence['outputs.GetTransitRouterMulticastDomainMembersMemberResult']:
         """
-        A list of Transit Router Multicast Domain Member Entries. Each element contains the following attributes:
+        A list of Transit Router Multicast Domain Member Entries.
         """
         return pulumi.get(self, "members")
 
@@ -72,7 +72,7 @@ class GetTransitRouterMulticastDomainMembersResult:
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> Optional[_builtins.str]:
         """
-        ENI ID of multicast member.
+        (String) ENI ID of multicast member.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -85,7 +85,7 @@ class GetTransitRouterMulticastDomainMembersResult:
     @pulumi.getter(name="transitRouterMulticastDomainId")
     def transit_router_multicast_domain_id(self) -> _builtins.str:
         """
-        The ID of the multicast domain to which the multicast member belongs.
+        (String) The ID of the multicast domain to which the multicast member belongs.
         """
         return pulumi.get(self, "transit_router_multicast_domain_id")
 

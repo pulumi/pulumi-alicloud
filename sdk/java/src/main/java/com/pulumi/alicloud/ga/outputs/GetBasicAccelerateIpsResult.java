@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBasicAccelerateIpsResult {
     /**
-     * @return The address of the Basic Accelerate IP.
+     * @return (String) The address of the Basic Accelerate IP.
      * 
      */
     private @Nullable String accelerateIpAddress;
     /**
-     * @return The id of the Basic Accelerate IP.
+     * @return (String) The id of the Basic Accelerate IP.
      * 
      */
     private @Nullable String accelerateIpId;
@@ -31,32 +31,32 @@ public final class GetBasicAccelerateIpsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the Basic Ip Set.
+     * @return (String) The ID of the Basic Ip Set.
      * 
      */
     private String ipSetId;
     /**
-     * @return A list of Global Accelerator Basic Accelerate IPs. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Accelerate IPs.
      * 
      */
     private List<GetBasicAccelerateIpsIp> ips;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Basic Accelerate IP instance.
+     * @return (String) The status of the Basic Accelerate IP instance.
      * 
      */
     private @Nullable String status;
 
     private GetBasicAccelerateIpsResult() {}
     /**
-     * @return The address of the Basic Accelerate IP.
+     * @return (String) The address of the Basic Accelerate IP.
      * 
      */
     public Optional<String> accelerateIpAddress() {
         return Optional.ofNullable(this.accelerateIpAddress);
     }
     /**
-     * @return The id of the Basic Accelerate IP.
+     * @return (String) The id of the Basic Accelerate IP.
      * 
      */
     public Optional<String> accelerateIpId() {
@@ -73,14 +73,14 @@ public final class GetBasicAccelerateIpsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the Basic Ip Set.
+     * @return (String) The ID of the Basic Ip Set.
      * 
      */
     public String ipSetId() {
         return this.ipSetId;
     }
     /**
-     * @return A list of Global Accelerator Basic Accelerate IPs. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Accelerate IPs.
      * 
      */
     public List<GetBasicAccelerateIpsIp> ips() {
@@ -90,7 +90,7 @@ public final class GetBasicAccelerateIpsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Basic Accelerate IP instance.
+     * @return (String) The status of the Basic Accelerate IP instance.
      * 
      */
     public Optional<String> status() {

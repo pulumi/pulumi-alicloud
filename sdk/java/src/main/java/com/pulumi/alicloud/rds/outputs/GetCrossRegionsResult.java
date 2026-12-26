@@ -20,13 +20,13 @@ public final class GetCrossRegionsResult {
      */
     private String id;
     /**
-     * @return A list of region IDs.
+     * @return (List) A list of region IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The list of destination regions that support cross-region backup. Each element contains the following attributes:
+     * @return The list of destination regions that support cross-region backup.
      * 
      */
     private List<GetCrossRegionsRegion> regions;
@@ -40,7 +40,7 @@ public final class GetCrossRegionsResult {
         return this.id;
     }
     /**
-     * @return A list of region IDs.
+     * @return (List) A list of region IDs.
      * 
      */
     public List<String> ids() {
@@ -50,7 +50,7 @@ public final class GetCrossRegionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The list of destination regions that support cross-region backup. Each element contains the following attributes:
+     * @return The list of destination regions that support cross-region backup.
      * 
      */
     public List<GetCrossRegionsRegion> regions() {

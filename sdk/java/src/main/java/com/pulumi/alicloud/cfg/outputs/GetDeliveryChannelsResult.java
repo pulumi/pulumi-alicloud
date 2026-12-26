@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDeliveryChannelsResult {
     /**
-     * @return A list of Config Delivery Channels. Each element contains the following attributes:
+     * @return A list of Config Delivery Channels.
      * 
      */
     private List<GetDeliveryChannelsChannel> channels;
@@ -26,26 +26,26 @@ public final class GetDeliveryChannelsResult {
      */
     private String id;
     /**
-     * @return A list of Config Delivery Channel IDs.
+     * @return (List) A list of Config Delivery Channel IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Config Delivery Channel names.
+     * @return (List) A list of Config Delivery Channel names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the delivery channel.
+     * @return (Int) The status of the delivery channel.
      * 
      */
     private @Nullable Integer status;
 
     private GetDeliveryChannelsResult() {}
     /**
-     * @return A list of Config Delivery Channels. Each element contains the following attributes:
+     * @return A list of Config Delivery Channels.
      * 
      */
     public List<GetDeliveryChannelsChannel> channels() {
@@ -59,7 +59,7 @@ public final class GetDeliveryChannelsResult {
         return this.id;
     }
     /**
-     * @return A list of Config Delivery Channel IDs.
+     * @return (List) A list of Config Delivery Channel IDs.
      * 
      */
     public List<String> ids() {
@@ -69,7 +69,7 @@ public final class GetDeliveryChannelsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Config Delivery Channel names.
+     * @return (List) A list of Config Delivery Channel names.
      * 
      */
     public List<String> names() {
@@ -79,7 +79,7 @@ public final class GetDeliveryChannelsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the delivery channel.
+     * @return (Int) The status of the delivery channel.
      * 
      */
     public Optional<Integer> status() {

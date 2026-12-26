@@ -20,23 +20,23 @@ public final class GetRegistryEnterpriseNamespacesResult {
      */
     private String id;
     /**
-     * @return A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, its element is a namespace uuid.
+     * @return (List) A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, its element is a namespace uuid.
      * 
      */
     private List<String> ids;
     /**
-     * @return ID of Container Registry Enterprise Edition instance.
+     * @return (String) ID of Container Registry Enterprise Edition instance.
      * 
      */
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of namespace names.
+     * @return (List) A list of namespace names.
      * 
      */
     private List<String> names;
     /**
-     * @return A list of matched Container Registry Enterprise Edition namespaces. Each element contains the following attributes:
+     * @return A list of matched Container Registry Enterprise Edition namespaces.
      * 
      */
     private List<GetRegistryEnterpriseNamespacesNamespace> namespaces;
@@ -51,14 +51,14 @@ public final class GetRegistryEnterpriseNamespacesResult {
         return this.id;
     }
     /**
-     * @return A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, its element is a namespace uuid.
+     * @return (List) A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, its element is a namespace uuid.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return ID of Container Registry Enterprise Edition instance.
+     * @return (String) ID of Container Registry Enterprise Edition instance.
      * 
      */
     public String instanceId() {
@@ -68,14 +68,14 @@ public final class GetRegistryEnterpriseNamespacesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of namespace names.
+     * @return (List) A list of namespace names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return A list of matched Container Registry Enterprise Edition namespaces. Each element contains the following attributes:
+     * @return A list of matched Container Registry Enterprise Edition namespaces.
      * 
      */
     public List<GetRegistryEnterpriseNamespacesNamespace> namespaces() {

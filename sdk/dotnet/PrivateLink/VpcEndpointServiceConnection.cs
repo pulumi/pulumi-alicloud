@@ -32,17 +32,7 @@ namespace Pulumi.AliCloud.PrivateLink
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf_example";
-    ///     var example = AliCloud.GetZones.Invoke(new()
-    ///     {
-    ///         AvailableResourceCreation = "VSwitch",
-    ///     });
-    /// 
-    ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
-    ///     {
-    ///         ServiceDescription = name,
-    ///         ConnectBandwidth = 103,
-    ///         AutoAcceptConnection = false,
-    ///     });
+    ///     var example = AliCloud.Nlb.GetZones.Invoke();
     /// 
     ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
     ///     {
@@ -60,23 +50,66 @@ namespace Pulumi.AliCloud.PrivateLink
     /// 
     ///     var exampleSecurityGroup = new AliCloud.Ecs.SecurityGroup("example", new()
     ///     {
-    ///         Name = name,
+    ///         SecurityGroupName = name,
     ///         VpcId = exampleNetwork.Id,
     ///     });
     /// 
-    ///     var exampleApplicationLoadBalancer = new AliCloud.Slb.ApplicationLoadBalancer("example", new()
+    ///     var exampleVpcEndpointService = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+    ///     {
+    ///         ServiceDescription = name,
+    ///         ConnectBandwidth = 3072,
+    ///         AutoAcceptConnection = false,
+    ///         ServiceResourceType = "nlb",
+    ///     });
+    /// 
+    ///     var service = new AliCloud.Vpc.Network("service", new()
+    ///     {
+    ///         VpcName = name,
+    ///         CidrBlock = "172.16.0.0/12",
+    ///     });
+    /// 
+    ///     var serviceA = new AliCloud.Vpc.Switch("service_a", new()
+    ///     {
+    ///         VswitchName = name,
+    ///         CidrBlock = "172.16.1.0/24",
+    ///         VpcId = service.Id,
+    ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///     });
+    /// 
+    ///     var serviceB = new AliCloud.Vpc.Switch("service_b", new()
+    ///     {
+    ///         VswitchName = name,
+    ///         CidrBlock = "172.16.2.0/24",
+    ///         VpcId = service.Id,
+    ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[1]?.Id),
+    ///     });
+    /// 
+    ///     var exampleLoadBalancer = new AliCloud.Nlb.LoadBalancer("example", new()
     ///     {
     ///         LoadBalancerName = name,
-    ///         VswitchId = exampleSwitch.Id,
-    ///         LoadBalancerSpec = "slb.s2.small",
-    ///         AddressType = "intranet",
+    ///         VpcId = service.Id,
+    ///         AddressType = "Intranet",
+    ///         ZoneMappings = new[]
+    ///         {
+    ///             new AliCloud.Nlb.Inputs.LoadBalancerZoneMappingArgs
+    ///             {
+    ///                 VswitchId = serviceA.Id,
+    ///                 ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///             },
+    ///             new AliCloud.Nlb.Inputs.LoadBalancerZoneMappingArgs
+    ///             {
+    ///                 VswitchId = serviceB.Id,
+    ///                 ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[1]?.Id),
+    ///             },
+    ///         },
     ///     });
     /// 
     ///     var exampleVpcEndpointServiceResource = new AliCloud.PrivateLink.VpcEndpointServiceResource("example", new()
     ///     {
     ///         ServiceId = exampleVpcEndpointService.Id,
-    ///         ResourceId = exampleApplicationLoadBalancer.Id,
-    ///         ResourceType = "slb",
+    ///         ResourceId = exampleLoadBalancer.Id,
+    ///         ResourceType = "nlb",
+    ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
     ///     });
     /// 
     ///     var exampleVpcEndpoint = new AliCloud.PrivateLink.VpcEndpoint("example", new()
@@ -95,6 +128,7 @@ namespace Pulumi.AliCloud.PrivateLink
     ///         EndpointId = exampleVpcEndpoint.Id,
     ///         ServiceId = exampleVpcEndpoint.ServiceId,
     ///         Bandwidth = 1024,
+    ///         TrafficControlMode = "BandwidthLimit",
     ///     });
     /// 
     /// });
@@ -114,9 +148,11 @@ namespace Pulumi.AliCloud.PrivateLink
     public partial class VpcEndpointServiceConnection : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-        /// 
-        /// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        /// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+        /// - NLB: `100` to `50000`.
+        /// - ALB: `100` to `25000`.
+        /// - CLB: `100` to `10240`; default `3072`.
+        /// - GWLB: `100` to `25000`.
         /// </summary>
         [Output("bandwidth")]
         public Output<int> Bandwidth { get; private set; } = null!;
@@ -134,16 +170,31 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string> EndpointId { get; private set; } = null!;
 
         /// <summary>
+        /// (Int) The owner ID of the endpoint.
+        /// </summary>
+        [Output("endpointOwnerId")]
+        public Output<int> EndpointOwnerId { get; private set; } = null!;
+
+        /// <summary>
         /// The endpoint service ID.
         /// </summary>
         [Output("serviceId")]
         public Output<string> ServiceId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the endpoint connection.
+        /// (String) The state of the endpoint connection.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `Bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `Bandwidth` parameter is ignored.
+        /// - When the service resource is NLB, `TrafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `Bandwidth` to provide a bandwidth limit.
+        /// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+        /// - When the service resource is GWLB, only `Scalability` is supported.
+        /// </summary>
+        [Output("trafficControlMode")]
+        public Output<string> TrafficControlMode { get; private set; } = null!;
 
 
         /// <summary>
@@ -192,9 +243,11 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointServiceConnectionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-        /// 
-        /// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        /// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+        /// - NLB: `100` to `50000`.
+        /// - ALB: `100` to `25000`.
+        /// - CLB: `100` to `10240`; default `3072`.
+        /// - GWLB: `100` to `25000`.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
@@ -217,6 +270,15 @@ namespace Pulumi.AliCloud.PrivateLink
         [Input("serviceId", required: true)]
         public Input<string> ServiceId { get; set; } = null!;
 
+        /// <summary>
+        /// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `Bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `Bandwidth` parameter is ignored.
+        /// - When the service resource is NLB, `TrafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `Bandwidth` to provide a bandwidth limit.
+        /// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+        /// - When the service resource is GWLB, only `Scalability` is supported.
+        /// </summary>
+        [Input("trafficControlMode")]
+        public Input<string>? TrafficControlMode { get; set; }
+
         public VpcEndpointServiceConnectionArgs()
         {
         }
@@ -226,9 +288,11 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointServiceConnectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-        /// 
-        /// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+        /// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+        /// - NLB: `100` to `50000`.
+        /// - ALB: `100` to `25000`.
+        /// - CLB: `100` to `10240`; default `3072`.
+        /// - GWLB: `100` to `25000`.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
@@ -246,16 +310,31 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? EndpointId { get; set; }
 
         /// <summary>
+        /// (Int) The owner ID of the endpoint.
+        /// </summary>
+        [Input("endpointOwnerId")]
+        public Input<int>? EndpointOwnerId { get; set; }
+
+        /// <summary>
         /// The endpoint service ID.
         /// </summary>
         [Input("serviceId")]
         public Input<string>? ServiceId { get; set; }
 
         /// <summary>
-        /// The state of the endpoint connection.
+        /// (String) The state of the endpoint connection.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `Bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `Bandwidth` parameter is ignored.
+        /// - When the service resource is NLB, `TrafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `Bandwidth` to provide a bandwidth limit.
+        /// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+        /// - When the service resource is GWLB, only `Scalability` is supported.
+        /// </summary>
+        [Input("trafficControlMode")]
+        public Input<string>? TrafficControlMode { get; set; }
 
         public VpcEndpointServiceConnectionState()
         {

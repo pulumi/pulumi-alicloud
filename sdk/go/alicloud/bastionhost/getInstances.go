@@ -65,15 +65,16 @@ type GetInstancesArgs struct {
 
 // A collection of values returned by getInstances.
 type GetInstancesResult struct {
-	DescriptionRegex *string  `pulumi:"descriptionRegex"`
-	Descriptions     []string `pulumi:"descriptions"`
+	DescriptionRegex *string `pulumi:"descriptionRegex"`
+	// (List) A list of descriptions of the matched instances.
+	Descriptions []string `pulumi:"descriptions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of apis. Each element contains the following attributes:
+	// A list of apis.
 	Instances  []GetInstancesInstance `pulumi:"instances"`
 	OutputFile *string                `pulumi:"outputFile"`
-	// A map of tags assigned to the bastionhost instance.
+	// (Map) A map of tags assigned to the bastionhost instance.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -117,6 +118,7 @@ func (o GetInstancesResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of descriptions of the matched instances.
 func (o GetInstancesResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
@@ -130,7 +132,7 @@ func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of apis. Each element contains the following attributes:
+// A list of apis.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -139,7 +141,7 @@ func (o GetInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A map of tags assigned to the bastionhost instance.
+// (Map) A map of tags assigned to the bastionhost instance.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

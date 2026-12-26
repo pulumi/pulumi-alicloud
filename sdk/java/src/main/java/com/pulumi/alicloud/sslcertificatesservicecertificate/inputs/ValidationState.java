@@ -18,14 +18,14 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
     public static final ValidationState Empty = new ValidationState();
 
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     @Import(name="certIdentifier")
     private @Nullable Output<String> certIdentifier;
 
     /**
-     * @return The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * @return (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     public Optional<Output<String>> certIdentifier() {
@@ -33,14 +33,14 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the issued certificate.
+     * (Int) The ID of the issued certificate.
      * 
      */
     @Import(name="certificateId")
     private @Nullable Output<Integer> certificateId;
 
     /**
-     * @return The ID of the issued certificate.
+     * @return (Int) The ID of the issued certificate.
      * 
      */
     public Optional<Output<Integer>> certificateId() {
@@ -48,14 +48,14 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the issued certificate.
+     * (String) The status of the issued certificate.
      * 
      */
     @Import(name="certificateStatus")
     private @Nullable Output<String> certificateStatus;
 
     /**
-     * @return The status of the issued certificate.
+     * @return (String) The status of the issued certificate.
      * 
      */
     public Optional<Output<String>> certificateStatus() {
@@ -121,7 +121,7 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certIdentifier The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+         * @param certIdentifier (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certIdentifier The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+         * @param certIdentifier (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId The ID of the issued certificate.
+         * @param certificateId (Int) The ID of the issued certificate.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId The ID of the issued certificate.
+         * @param certificateId (Int) The ID of the issued certificate.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateStatus The status of the issued certificate.
+         * @param certificateStatus (String) The status of the issued certificate.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ValidationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateStatus The status of the issued certificate.
+         * @param certificateStatus (String) The status of the issued certificate.
          * 
          * @return builder
          * 

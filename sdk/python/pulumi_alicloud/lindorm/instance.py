@@ -65,15 +65,17 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`. **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
+        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`.
+               
+               > **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
         :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid values: `PayAsYouGo` and `Subscription`.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
         :param pulumi.Input[_builtins.str] arbiter_vswitch_id: The multi-availability zone instance, coordinating the virtual switch ID of the availability zone, the switch must be located under the availability zone corresponding to the ArbiterZoneId. This parameter is required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arbiter_zone_id: The multiple Availability Zone Instance, the availability zone ID of the coordinating availability zone. required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arch_version: The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
-        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
-        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
-        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         :param pulumi.Input[_builtins.int] core_single_storage: The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
         :param pulumi.Input[_builtins.str] core_spec: The core spec. When `disk_category` is `local_ssd_pro` or `local_hdd_pro`, this filed is valid.
                - When `disk_category` is `local_ssd_pro`, the valid values is `lindorm.i2.xlarge`, `lindorm.i2.2xlarge`, `lindorm.i2.4xlarge`, `lindorm.i2.8xlarge`.
@@ -83,7 +85,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.int] file_engine_node_count: The count of file engine.
         :param pulumi.Input[_builtins.str] file_engine_specification: The specification of file engine. Valid values: `lindorm.c.xlarge`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
-        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_white_lists: The ip white list of instance.
         :param pulumi.Input[_builtins.str] log_disk_category: The multi-available zone instance, log node disk type. required if you need to create multiple availability zone instances. Valid values: `cloud_efficiency`, `cloud_ssd`.
         :param pulumi.Input[_builtins.int] log_num: The multiple Availability Zone Instance, number of log nodes. this parameter is required if you want to create multiple availability zone instances. Valid values: `4` to `400`.
@@ -106,8 +108,8 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] table_engine_specification: The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] time_series_engine_node_count: The count of time series engine.
-        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
-        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.
+        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `time_serires_engine_specification`.
+        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead. This parameter conflicts with `time_series_engine_specification`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
@@ -202,7 +204,9 @@ class InstanceArgs:
     @pulumi.getter(name="diskCategory")
     def disk_category(self) -> pulumi.Input[_builtins.str]:
         """
-        The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`. **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
+        The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`.
+
+        > **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
         """
         return pulumi.get(self, "disk_category")
 
@@ -274,7 +278,7 @@ class InstanceArgs:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+        Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -286,7 +290,7 @@ class InstanceArgs:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+        The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -298,7 +302,7 @@ class InstanceArgs:
     @pulumi.getter(name="coldStorage")
     def cold_storage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         """
         return pulumi.get(self, "cold_storage")
 
@@ -396,7 +400,7 @@ class InstanceArgs:
     @pulumi.getter(name="instanceStorage")
     def instance_storage(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         """
         return pulumi.get(self, "instance_storage")
 
@@ -672,7 +676,7 @@ class InstanceArgs:
     @pulumi.getter(name="timeSeriesEngineSpecification")
     def time_series_engine_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+        The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `time_serires_engine_specification`.
         """
         return pulumi.get(self, "time_series_engine_specification")
 
@@ -685,7 +689,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.""")
     def time_serires_engine_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.
+        Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead. This parameter conflicts with `time_series_engine_specification`.
         """
         return pulumi.get(self, "time_serires_engine_specification")
 
@@ -778,26 +782,28 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] arbiter_vswitch_id: The multi-availability zone instance, coordinating the virtual switch ID of the availability zone, the switch must be located under the availability zone corresponding to the ArbiterZoneId. This parameter is required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arbiter_zone_id: The multiple Availability Zone Instance, the availability zone ID of the coordinating availability zone. required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arch_version: The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
-        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
-        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
-        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         :param pulumi.Input[_builtins.int] core_single_storage: The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
         :param pulumi.Input[_builtins.str] core_spec: The core spec. When `disk_category` is `local_ssd_pro` or `local_hdd_pro`, this filed is valid.
                - When `disk_category` is `local_ssd_pro`, the valid values is `lindorm.i2.xlarge`, `lindorm.i2.2xlarge`, `lindorm.i2.4xlarge`, `lindorm.i2.8xlarge`.
                - When `disk_category` is `local_hdd_pro`, the valid values is `lindorm.d2c.6xlarge`, `lindorm.d2c.12xlarge`, `lindorm.d2c.24xlarge`, `lindorm.d2s.5xlarge`, `lindorm.d2s.10xlarge`, `lindorm.d1.2xlarge`, `lindorm.d1.4xlarge`, `lindorm.d1.6xlarge`.
         :param pulumi.Input[_builtins.bool] deletion_proection: The deletion protection of instance.
-        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`. **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
+        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`.
+               
+               > **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
         :param pulumi.Input[_builtins.str] duration: The duration of paid. Valid when the `payment_type` is `Subscription`.  When `pricing_cycle` set to `Month`, the valid value id `1` to `9`.  When `pricing_cycle` set to `Year`, the valid value id `1` to `3`.
-        :param pulumi.Input[_builtins.bool] enabled_file_engine: (Available since v1.163.0) Whether to enable file engine.
-        :param pulumi.Input[_builtins.bool] enabled_lts_engine: (Available since v1.163.0) Whether to enable lts engine.
-        :param pulumi.Input[_builtins.bool] enabled_search_engine: (Available since v1.163.0) Whether to enable search engine.
-        :param pulumi.Input[_builtins.bool] enabled_stream_engine: (Available since v1.211.0) Whether to enable streaming engine.
-        :param pulumi.Input[_builtins.bool] enabled_table_engine: (Available since v1.163.0) Whether to enable table engine.
-        :param pulumi.Input[_builtins.bool] enabled_time_serires_engine: (Available since v1.163.0) Whether to enable time serires engine.
+        :param pulumi.Input[_builtins.bool] enabled_file_engine: (Bool, Available since v1.163.0) Whether to enable file engine.
+        :param pulumi.Input[_builtins.bool] enabled_lts_engine: (Bool, Available since v1.163.0) Whether to enable lts engine.
+        :param pulumi.Input[_builtins.bool] enabled_search_engine: (Bool, Available since v1.163.0) Whether to enable search engine.
+        :param pulumi.Input[_builtins.bool] enabled_stream_engine: (Bool, Available since v1.211.0) Whether to enable streaming engine.
+        :param pulumi.Input[_builtins.bool] enabled_table_engine: (Bool, Available since v1.163.0) Whether to enable table engine.
+        :param pulumi.Input[_builtins.bool] enabled_time_serires_engine: (Bool, Available since v1.163.0) Whether to enable time serires engine.
         :param pulumi.Input[_builtins.int] file_engine_node_count: The count of file engine.
         :param pulumi.Input[_builtins.str] file_engine_specification: The specification of file engine. Valid values: `lindorm.c.xlarge`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
-        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_white_lists: The ip white list of instance.
         :param pulumi.Input[_builtins.str] log_disk_category: The multi-available zone instance, log node disk type. required if you need to create multiple availability zone instances. Valid values: `cloud_efficiency`, `cloud_ssd`.
         :param pulumi.Input[_builtins.int] log_num: The multiple Availability Zone Instance, number of log nodes. this parameter is required if you want to create multiple availability zone instances. Valid values: `4` to `400`.
@@ -813,18 +819,18 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.int] search_engine_node_count: The count of search engine.
         :param pulumi.Input[_builtins.str] search_engine_specification: The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
-        :param pulumi.Input[_builtins.str] service_type: (Available since v1.196.0) The instance type.
+        :param pulumi.Input[_builtins.str] service_type: (String, Available since v1.196.0) The instance type.
         :param pulumi.Input[_builtins.str] standby_vswitch_id: The multiple availability zone instances, the virtual switch ID of the ready availability zone must be under the availability zone corresponding to the StandbyZoneId. required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] standby_zone_id: The multiple availability zone instances with availability zone IDs for the prepared availability zones. required if you need to create multiple availability zone instances.
-        :param pulumi.Input[_builtins.str] status: The status of Instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Instance.
         :param pulumi.Input[_builtins.int] stream_engine_node_count: The number of LindormStream nodes in the instance.
         :param pulumi.Input[_builtins.str] stream_engine_specification: The specification of the LindormStream nodes in the instance. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`.
         :param pulumi.Input[_builtins.int] table_engine_node_count: The count of table engine.
         :param pulumi.Input[_builtins.str] table_engine_specification: The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] time_series_engine_node_count: The count of time series engine.
-        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
-        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.
+        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `time_serires_engine_specification`.
+        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead. This parameter conflicts with `time_series_engine_specification`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -975,7 +981,7 @@ class _InstanceState:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+        Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -987,7 +993,7 @@ class _InstanceState:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+        The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -999,7 +1005,7 @@ class _InstanceState:
     @pulumi.getter(name="coldStorage")
     def cold_storage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         """
         return pulumi.get(self, "cold_storage")
 
@@ -1049,7 +1055,9 @@ class _InstanceState:
     @pulumi.getter(name="diskCategory")
     def disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`. **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
+        The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`.
+
+        > **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
         """
         return pulumi.get(self, "disk_category")
 
@@ -1073,7 +1081,7 @@ class _InstanceState:
     @pulumi.getter(name="enabledFileEngine")
     def enabled_file_engine(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.163.0) Whether to enable file engine.
+        (Bool, Available since v1.163.0) Whether to enable file engine.
         """
         return pulumi.get(self, "enabled_file_engine")
 
@@ -1085,7 +1093,7 @@ class _InstanceState:
     @pulumi.getter(name="enabledLtsEngine")
     def enabled_lts_engine(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.163.0) Whether to enable lts engine.
+        (Bool, Available since v1.163.0) Whether to enable lts engine.
         """
         return pulumi.get(self, "enabled_lts_engine")
 
@@ -1097,7 +1105,7 @@ class _InstanceState:
     @pulumi.getter(name="enabledSearchEngine")
     def enabled_search_engine(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.163.0) Whether to enable search engine.
+        (Bool, Available since v1.163.0) Whether to enable search engine.
         """
         return pulumi.get(self, "enabled_search_engine")
 
@@ -1109,7 +1117,7 @@ class _InstanceState:
     @pulumi.getter(name="enabledStreamEngine")
     def enabled_stream_engine(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.211.0) Whether to enable streaming engine.
+        (Bool, Available since v1.211.0) Whether to enable streaming engine.
         """
         return pulumi.get(self, "enabled_stream_engine")
 
@@ -1121,7 +1129,7 @@ class _InstanceState:
     @pulumi.getter(name="enabledTableEngine")
     def enabled_table_engine(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.163.0) Whether to enable table engine.
+        (Bool, Available since v1.163.0) Whether to enable table engine.
         """
         return pulumi.get(self, "enabled_table_engine")
 
@@ -1133,7 +1141,7 @@ class _InstanceState:
     @pulumi.getter(name="enabledTimeSeriresEngine")
     def enabled_time_serires_engine(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.163.0) Whether to enable time serires engine.
+        (Bool, Available since v1.163.0) Whether to enable time serires engine.
         """
         return pulumi.get(self, "enabled_time_serires_engine")
 
@@ -1181,7 +1189,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceStorage")
     def instance_storage(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         """
         return pulumi.get(self, "instance_storage")
 
@@ -1373,7 +1381,7 @@ class _InstanceState:
     @pulumi.getter(name="serviceType")
     def service_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The instance type.
+        (String, Available since v1.196.0) The instance type.
         """
         return pulumi.get(self, "service_type")
 
@@ -1409,7 +1417,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Instance.
+        (String) The status of Instance.
         """
         return pulumi.get(self, "status")
 
@@ -1493,7 +1501,7 @@ class _InstanceState:
     @pulumi.getter(name="timeSeriesEngineSpecification")
     def time_series_engine_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+        The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `time_serires_engine_specification`.
         """
         return pulumi.get(self, "time_series_engine_specification")
 
@@ -1506,7 +1514,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.""")
     def time_serires_engine_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.
+        Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead. This parameter conflicts with `time_series_engine_specification`.
         """
         return pulumi.get(self, "time_serires_engine_specification")
 
@@ -1656,20 +1664,22 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] arbiter_vswitch_id: The multi-availability zone instance, coordinating the virtual switch ID of the availability zone, the switch must be located under the availability zone corresponding to the ArbiterZoneId. This parameter is required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arbiter_zone_id: The multiple Availability Zone Instance, the availability zone ID of the coordinating availability zone. required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arch_version: The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
-        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
-        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
-        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         :param pulumi.Input[_builtins.int] core_single_storage: The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
         :param pulumi.Input[_builtins.str] core_spec: The core spec. When `disk_category` is `local_ssd_pro` or `local_hdd_pro`, this filed is valid.
                - When `disk_category` is `local_ssd_pro`, the valid values is `lindorm.i2.xlarge`, `lindorm.i2.2xlarge`, `lindorm.i2.4xlarge`, `lindorm.i2.8xlarge`.
                - When `disk_category` is `local_hdd_pro`, the valid values is `lindorm.d2c.6xlarge`, `lindorm.d2c.12xlarge`, `lindorm.d2c.24xlarge`, `lindorm.d2s.5xlarge`, `lindorm.d2s.10xlarge`, `lindorm.d1.2xlarge`, `lindorm.d1.4xlarge`, `lindorm.d1.6xlarge`.
         :param pulumi.Input[_builtins.bool] deletion_proection: The deletion protection of instance.
-        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`. **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
+        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`.
+               
+               > **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
         :param pulumi.Input[_builtins.str] duration: The duration of paid. Valid when the `payment_type` is `Subscription`.  When `pricing_cycle` set to `Month`, the valid value id `1` to `9`.  When `pricing_cycle` set to `Year`, the valid value id `1` to `3`.
         :param pulumi.Input[_builtins.int] file_engine_node_count: The count of file engine.
         :param pulumi.Input[_builtins.str] file_engine_specification: The specification of file engine. Valid values: `lindorm.c.xlarge`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
-        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_white_lists: The ip white list of instance.
         :param pulumi.Input[_builtins.str] log_disk_category: The multi-available zone instance, log node disk type. required if you need to create multiple availability zone instances. Valid values: `cloud_efficiency`, `cloud_ssd`.
         :param pulumi.Input[_builtins.int] log_num: The multiple Availability Zone Instance, number of log nodes. this parameter is required if you want to create multiple availability zone instances. Valid values: `4` to `400`.
@@ -1693,8 +1703,8 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] table_engine_specification: The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] time_series_engine_node_count: The count of time series engine.
-        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
-        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.
+        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `time_serires_engine_specification`.
+        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead. This parameter conflicts with `time_series_engine_specification`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -1950,26 +1960,28 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] arbiter_vswitch_id: The multi-availability zone instance, coordinating the virtual switch ID of the availability zone, the switch must be located under the availability zone corresponding to the ArbiterZoneId. This parameter is required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arbiter_zone_id: The multiple Availability Zone Instance, the availability zone ID of the coordinating availability zone. required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] arch_version: The deployment architecture. If you do not fill in this parameter, the default is 1.0. to create multiple availability instances, fill in 2.0. if you need to create multiple availability instances, this parameter is required. Valid values: `1.0` to `2.0`.
-        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
-        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
-        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        :param pulumi.Input[_builtins.str] auto_renew: Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.str] auto_renew_period: The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
+        :param pulumi.Input[_builtins.int] cold_storage: The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         :param pulumi.Input[_builtins.int] core_single_storage: The multiple availability zone instances, CORE single node capacity. required if you want to create multiple availability zone instances. Valid values: `400` to `64000`.
         :param pulumi.Input[_builtins.str] core_spec: The core spec. When `disk_category` is `local_ssd_pro` or `local_hdd_pro`, this filed is valid.
                - When `disk_category` is `local_ssd_pro`, the valid values is `lindorm.i2.xlarge`, `lindorm.i2.2xlarge`, `lindorm.i2.4xlarge`, `lindorm.i2.8xlarge`.
                - When `disk_category` is `local_hdd_pro`, the valid values is `lindorm.d2c.6xlarge`, `lindorm.d2c.12xlarge`, `lindorm.d2c.24xlarge`, `lindorm.d2s.5xlarge`, `lindorm.d2s.10xlarge`, `lindorm.d1.2xlarge`, `lindorm.d1.4xlarge`, `lindorm.d1.6xlarge`.
         :param pulumi.Input[_builtins.bool] deletion_proection: The deletion protection of instance.
-        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`. **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
+        :param pulumi.Input[_builtins.str] disk_category: The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`.
+               
+               > **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
         :param pulumi.Input[_builtins.str] duration: The duration of paid. Valid when the `payment_type` is `Subscription`.  When `pricing_cycle` set to `Month`, the valid value id `1` to `9`.  When `pricing_cycle` set to `Year`, the valid value id `1` to `3`.
-        :param pulumi.Input[_builtins.bool] enabled_file_engine: (Available since v1.163.0) Whether to enable file engine.
-        :param pulumi.Input[_builtins.bool] enabled_lts_engine: (Available since v1.163.0) Whether to enable lts engine.
-        :param pulumi.Input[_builtins.bool] enabled_search_engine: (Available since v1.163.0) Whether to enable search engine.
-        :param pulumi.Input[_builtins.bool] enabled_stream_engine: (Available since v1.211.0) Whether to enable streaming engine.
-        :param pulumi.Input[_builtins.bool] enabled_table_engine: (Available since v1.163.0) Whether to enable table engine.
-        :param pulumi.Input[_builtins.bool] enabled_time_serires_engine: (Available since v1.163.0) Whether to enable time serires engine.
+        :param pulumi.Input[_builtins.bool] enabled_file_engine: (Bool, Available since v1.163.0) Whether to enable file engine.
+        :param pulumi.Input[_builtins.bool] enabled_lts_engine: (Bool, Available since v1.163.0) Whether to enable lts engine.
+        :param pulumi.Input[_builtins.bool] enabled_search_engine: (Bool, Available since v1.163.0) Whether to enable search engine.
+        :param pulumi.Input[_builtins.bool] enabled_stream_engine: (Bool, Available since v1.211.0) Whether to enable streaming engine.
+        :param pulumi.Input[_builtins.bool] enabled_table_engine: (Bool, Available since v1.163.0) Whether to enable table engine.
+        :param pulumi.Input[_builtins.bool] enabled_time_serires_engine: (Bool, Available since v1.163.0) Whether to enable time serires engine.
         :param pulumi.Input[_builtins.int] file_engine_node_count: The count of file engine.
         :param pulumi.Input[_builtins.str] file_engine_specification: The specification of file engine. Valid values: `lindorm.c.xlarge`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
-        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        :param pulumi.Input[_builtins.str] instance_storage: The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_white_lists: The ip white list of instance.
         :param pulumi.Input[_builtins.str] log_disk_category: The multi-available zone instance, log node disk type. required if you need to create multiple availability zone instances. Valid values: `cloud_efficiency`, `cloud_ssd`.
         :param pulumi.Input[_builtins.int] log_num: The multiple Availability Zone Instance, number of log nodes. this parameter is required if you want to create multiple availability zone instances. Valid values: `4` to `400`.
@@ -1985,18 +1997,18 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.int] search_engine_node_count: The count of search engine.
         :param pulumi.Input[_builtins.str] search_engine_specification: The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
-        :param pulumi.Input[_builtins.str] service_type: (Available since v1.196.0) The instance type.
+        :param pulumi.Input[_builtins.str] service_type: (String, Available since v1.196.0) The instance type.
         :param pulumi.Input[_builtins.str] standby_vswitch_id: The multiple availability zone instances, the virtual switch ID of the ready availability zone must be under the availability zone corresponding to the StandbyZoneId. required if you need to create multiple availability zone instances.
         :param pulumi.Input[_builtins.str] standby_zone_id: The multiple availability zone instances with availability zone IDs for the prepared availability zones. required if you need to create multiple availability zone instances.
-        :param pulumi.Input[_builtins.str] status: The status of Instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Instance.
         :param pulumi.Input[_builtins.int] stream_engine_node_count: The number of LindormStream nodes in the instance.
         :param pulumi.Input[_builtins.str] stream_engine_specification: The specification of the LindormStream nodes in the instance. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`.
         :param pulumi.Input[_builtins.int] table_engine_node_count: The count of table engine.
         :param pulumi.Input[_builtins.str] table_engine_specification: The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] time_series_engine_node_count: The count of time series engine.
-        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
-        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.
+        :param pulumi.Input[_builtins.str] time_series_engine_specification: The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `time_serires_engine_specification`.
+        :param pulumi.Input[_builtins.str] time_serires_engine_specification: Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead. This parameter conflicts with `time_series_engine_specification`.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -2194,7 +2206,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+        Specifies whether to enable auto-renewal for the instance. Valid when the `payment_type` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -2202,7 +2214,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+        The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -2210,7 +2222,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="coldStorage")
     def cold_storage(self) -> pulumi.Output[_builtins.int]:
         """
-        The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+        The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
         """
         return pulumi.get(self, "cold_storage")
 
@@ -2244,7 +2256,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="diskCategory")
     def disk_category(self) -> pulumi.Output[_builtins.str]:
         """
-        The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`. **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
+        The disk type of instance. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud_essd_pl0`, `capacity_cloud_storage`, `local_ssd_pro`, `local_hdd_pro`.
+
+        > **NOTE:** From version 1.207.0, `disk_category` can be set to `cloud_essd_pl0`.
         """
         return pulumi.get(self, "disk_category")
 
@@ -2260,7 +2274,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="enabledFileEngine")
     def enabled_file_engine(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.163.0) Whether to enable file engine.
+        (Bool, Available since v1.163.0) Whether to enable file engine.
         """
         return pulumi.get(self, "enabled_file_engine")
 
@@ -2268,7 +2282,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="enabledLtsEngine")
     def enabled_lts_engine(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.163.0) Whether to enable lts engine.
+        (Bool, Available since v1.163.0) Whether to enable lts engine.
         """
         return pulumi.get(self, "enabled_lts_engine")
 
@@ -2276,7 +2290,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="enabledSearchEngine")
     def enabled_search_engine(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.163.0) Whether to enable search engine.
+        (Bool, Available since v1.163.0) Whether to enable search engine.
         """
         return pulumi.get(self, "enabled_search_engine")
 
@@ -2284,7 +2298,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="enabledStreamEngine")
     def enabled_stream_engine(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.211.0) Whether to enable streaming engine.
+        (Bool, Available since v1.211.0) Whether to enable streaming engine.
         """
         return pulumi.get(self, "enabled_stream_engine")
 
@@ -2292,7 +2306,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="enabledTableEngine")
     def enabled_table_engine(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.163.0) Whether to enable table engine.
+        (Bool, Available since v1.163.0) Whether to enable table engine.
         """
         return pulumi.get(self, "enabled_table_engine")
 
@@ -2300,7 +2314,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="enabledTimeSeriresEngine")
     def enabled_time_serires_engine(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.163.0) Whether to enable time serires engine.
+        (Bool, Available since v1.163.0) Whether to enable time serires engine.
         """
         return pulumi.get(self, "enabled_time_serires_engine")
 
@@ -2332,7 +2346,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceStorage")
     def instance_storage(self) -> pulumi.Output[_builtins.str]:
         """
-        The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+        The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
         """
         return pulumi.get(self, "instance_storage")
 
@@ -2460,7 +2474,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The instance type.
+        (String, Available since v1.196.0) The instance type.
         """
         return pulumi.get(self, "service_type")
 
@@ -2484,7 +2498,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Instance.
+        (String) The status of Instance.
         """
         return pulumi.get(self, "status")
 
@@ -2540,7 +2554,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="timeSeriesEngineSpecification")
     def time_series_engine_specification(self) -> pulumi.Output[_builtins.str]:
         """
-        The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+        The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `time_serires_engine_specification`.
         """
         return pulumi.get(self, "time_series_engine_specification")
 
@@ -2549,7 +2563,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.""")
     def time_serires_engine_specification(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead.
+        Field `time_serires_engine_specification` has been deprecated from provider version 1.182.0. New field `time_series_engine_specification` instead. This parameter conflicts with `time_series_engine_specification`.
         """
         return pulumi.get(self, "time_serires_engine_specification")
 

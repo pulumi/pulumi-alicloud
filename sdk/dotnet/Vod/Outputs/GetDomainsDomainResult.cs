@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Vod.Outputs
     public sealed class GetDomainsDomainResult
     {
         /// <summary>
-        /// The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
+        /// (String) The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
         /// </summary>
         public readonly string Cname;
         /// <summary>
-        /// The description of the domain name for CDN.
+        /// (String) The description of the domain name for CDN.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The domain name for CDN.
+        /// (String) The domain name for CDN.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string GmtCreated;
         /// <summary>
-        /// The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the Domain. Its value is same as Queue Name.
+        /// (String) The ID of the Domain. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the domain name for CDN is in a sandbox environment.
+        /// (String) Indicates whether the domain name for CDN is in a sandbox environment.
         /// </summary>
         public readonly string SandBox;
         /// <summary>
-        /// The information about the address of the origin server. For more information about the Sources parameter, See the following `Block sources`.
+        /// The information about the address of the origin server.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainSourceResult> Sources;
         /// <summary>
-        /// Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `On`,`Off`.
+        /// (String) Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `On`,`Off`.
         /// </summary>
         public readonly string SslProtocol;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `CheckFailed`, `Checking`, `ConfigureFailed`, `Configuring`, `Offline`, `Online`.
         /// </summary>
         public readonly string Status;
 

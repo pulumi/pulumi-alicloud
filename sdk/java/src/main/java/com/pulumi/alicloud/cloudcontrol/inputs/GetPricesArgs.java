@@ -18,14 +18,18 @@ public final class GetPricesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetPricesArgs Empty = new GetPricesArgs();
 
     /**
-     * This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the &#39;Resource&#39; Resource when start Create operation. &#39;PaymentType&#39; is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{&#34;LoadBalancerName&#34;: &#34;cc-test&#34;,&#34;Bandwidth&#34;: 6,&#34;PaymentType&#34;: &#34;PayAsYouGo&#34;,&#34;AddressType&#34;: &#34;internet&#34;,&#34;LoadBalancerSpec&#34;: &#34;slb.s3.small&#34;,&#34;InternetChargeType&#34;: &#34;paybybandwidth&#34;} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+     * This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+     * 
+     * Only flat string values are supported. It conflicts with `desireAttributesJson`.
      * 
      */
     @Import(name="desireAttributes")
     private @Nullable Output<Map<String,String>> desireAttributes;
 
     /**
-     * @return This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the &#39;Resource&#39; Resource when start Create operation. &#39;PaymentType&#39; is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{&#34;LoadBalancerName&#34;: &#34;cc-test&#34;,&#34;Bandwidth&#34;: 6,&#34;PaymentType&#34;: &#34;PayAsYouGo&#34;,&#34;AddressType&#34;: &#34;internet&#34;,&#34;LoadBalancerSpec&#34;: &#34;slb.s3.small&#34;,&#34;InternetChargeType&#34;: &#34;paybybandwidth&#34;} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+     * @return This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+     * 
+     * Only flat string values are supported. It conflicts with `desireAttributesJson`.
      * 
      */
     public Optional<Output<Map<String,String>>> desireAttributes() {
@@ -33,14 +37,14 @@ public final class GetPricesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{&#34;InstanceType&#34;: &#34;ecs.g7.large&#34;, &#34;SystemDisk&#34;: {&#34;Category&#34;: &#34;cloudEssd&#34;}}
+     * The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
      * 
      */
     @Import(name="desireAttributesJson")
     private @Nullable Output<String> desireAttributesJson;
 
     /**
-     * @return The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{&#34;InstanceType&#34;: &#34;ecs.g7.large&#34;, &#34;SystemDisk&#34;: {&#34;Category&#34;: &#34;cloudEssd&#34;}}
+     * @return The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
      * 
      */
     public Optional<Output<String>> desireAttributesJson() {
@@ -121,7 +125,9 @@ public final class GetPricesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param desireAttributes This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the &#39;Resource&#39; Resource when start Create operation. &#39;PaymentType&#39; is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{&#34;LoadBalancerName&#34;: &#34;cc-test&#34;,&#34;Bandwidth&#34;: 6,&#34;PaymentType&#34;: &#34;PayAsYouGo&#34;,&#34;AddressType&#34;: &#34;internet&#34;,&#34;LoadBalancerSpec&#34;: &#34;slb.s3.small&#34;,&#34;InternetChargeType&#34;: &#34;paybybandwidth&#34;} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+         * @param desireAttributes This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+         * 
+         * Only flat string values are supported. It conflicts with `desireAttributesJson`.
          * 
          * @return builder
          * 
@@ -132,7 +138,9 @@ public final class GetPricesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param desireAttributes This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the &#39;Resource&#39; Resource when start Create operation. &#39;PaymentType&#39; is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:```json{&#34;LoadBalancerName&#34;: &#34;cc-test&#34;,&#34;Bandwidth&#34;: 6,&#34;PaymentType&#34;: &#34;PayAsYouGo&#34;,&#34;AddressType&#34;: &#34;internet&#34;,&#34;LoadBalancerSpec&#34;: &#34;slb.s3.small&#34;,&#34;InternetChargeType&#34;: &#34;paybybandwidth&#34;} Only flat string values are supported. It conflicts with `desireAttributesJson`.
+         * @param desireAttributes This property represent the detailed configuration of the Resource which you are going to get price.  Give same content as DesireAttributes of the `Resource` Resource when start Create operation. `PaymentType` is necessary when in DesireAttributes.  Here is a probably example when you get the price of SLB LoadBalancer:
+         * 
+         * Only flat string values are supported. It conflicts with `desireAttributesJson`.
          * 
          * @return builder
          * 
@@ -142,7 +150,7 @@ public final class GetPricesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param desireAttributesJson The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{&#34;InstanceType&#34;: &#34;ecs.g7.large&#34;, &#34;SystemDisk&#34;: {&#34;Category&#34;: &#34;cloudEssd&#34;}}
+         * @param desireAttributesJson The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
          * 
          * @return builder
          * 
@@ -153,7 +161,7 @@ public final class GetPricesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param desireAttributesJson The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:```json{&#34;InstanceType&#34;: &#34;ecs.g7.large&#34;, &#34;SystemDisk&#34;: {&#34;Category&#34;: &#34;cloudEssd&#34;}}
+         * @param desireAttributesJson The desired attributes in JSON format, which supports nested objects and arrays, such as the `SystemDisk` of an ECS instance. It has the same purpose as `desireAttributes` and conflicts with it. Here is a probably example when you get the price of an ECS instance:
          * 
          * @return builder
          * 

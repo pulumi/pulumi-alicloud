@@ -233,14 +233,14 @@ public class NatFirewall extends com.pulumi.resources.CustomResource {
         return this.regionNo;
     }
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
      * 
      */
     public Output<String> status() {

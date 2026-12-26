@@ -13,7 +13,7 @@ import (
 
 // This data source provides metadata of kubernetes cluster addons.
 //
-// > **NOTE:** Available in 1.166.0+.
+// > **NOTE:** Available since v1.166.0.
 //
 // ## Example Usage
 //
@@ -125,7 +125,7 @@ type GetKubernetesAddonMetadataArgs struct {
 // A collection of values returned by getKubernetesAddonMetadata.
 type GetKubernetesAddonMetadataResult struct {
 	ClusterId string `pulumi:"clusterId"`
-	// The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
+	// (String) The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
 	ConfigSchema string `pulumi:"configSchema"`
 	// The provider-assigned unique ID for this managed resource.
 	Id      string `pulumi:"id"`
@@ -171,7 +171,7 @@ func (o GetKubernetesAddonMetadataResultOutput) ClusterId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetKubernetesAddonMetadataResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
+// (String) The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
 func (o GetKubernetesAddonMetadataResultOutput) ConfigSchema() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesAddonMetadataResult) string { return v.ConfigSchema }).(pulumi.StringOutput)
 }

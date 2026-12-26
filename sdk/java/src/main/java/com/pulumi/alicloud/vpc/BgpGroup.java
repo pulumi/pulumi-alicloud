@@ -226,28 +226,28 @@ public class BgpGroup extends com.pulumi.resources.CustomResource {
         return this.peerAsn;
     }
     /**
-     * The Region ID of the BGP group.
+     * (String) The Region ID of the BGP group.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The Region ID of the BGP group.
+     * @return (String) The Region ID of the BGP group.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The maximum number of routes supported by a BGP peer. Default value: 110.
+     * The maximum number of routes supported by a BGP peer. Default value: `110`.
      * 
      */
     @Export(name="routeLimit", refs={Integer.class}, tree="[0]")
     private Output<Integer> routeLimit;
 
     /**
-     * @return The maximum number of routes supported by a BGP peer. Default value: 110.
+     * @return The maximum number of routes supported by a BGP peer. Default value: `110`.
      * 
      */
     public Output<Integer> routeLimit() {
@@ -268,14 +268,14 @@ public class BgpGroup extends com.pulumi.resources.CustomResource {
         return this.routerId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

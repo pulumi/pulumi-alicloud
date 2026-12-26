@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetGtmInstancesInstanceAlertConfigResult
     {
         /// <summary>
-        /// Whether to configure DingTalk notifications.
+        /// (Bool) Whether to configure DingTalk notifications.
         /// </summary>
         public readonly bool DingtalkNotice;
         /// <summary>
-        /// Whether to configure mail notification.
+        /// (Bool) Whether to configure mail notification.
         /// </summary>
         public readonly bool EmailNotice;
         /// <summary>
-        /// The Alarm Event Type.
+        /// (String) The Alarm Event Type.
         /// </summary>
         public readonly string NoticeType;
         /// <summary>
-        /// Whether to configure SMS notification.
+        /// (Bool) Whether to configure SMS notification.
         /// </summary>
         public readonly bool SmsNotice;
 

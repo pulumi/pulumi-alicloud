@@ -70,7 +70,7 @@ type Store struct {
 
 	// The storage capacity of the instance. Unit: GiB. The minimum value is `307200` (300 TiB), and the value must be a multiple of `307200`.
 	Capacity pulumi.IntOutput `pulumi:"capacity"`
-	// The creation time of the instance (ISO 8601).
+	// (String) The creation time of the instance (ISO 8601).
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the instance.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -80,7 +80,7 @@ type Store struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The payment type of the instance. Valid values: `PREPAY`, `POSTPAY`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+	// (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The zone ID of the instance.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
@@ -127,7 +127,7 @@ func GetStore(ctx *pulumi.Context,
 type storeState struct {
 	// The storage capacity of the instance. Unit: GiB. The minimum value is `307200` (300 TiB), and the value must be a multiple of `307200`.
 	Capacity *int `pulumi:"capacity"`
-	// The creation time of the instance (ISO 8601).
+	// (String) The creation time of the instance (ISO 8601).
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the instance.
 	Description *string `pulumi:"description"`
@@ -137,7 +137,7 @@ type storeState struct {
 	Name *string `pulumi:"name"`
 	// The payment type of the instance. Valid values: `PREPAY`, `POSTPAY`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+	// (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
 	Status *string `pulumi:"status"`
 	// The zone ID of the instance.
 	ZoneId *string `pulumi:"zoneId"`
@@ -146,7 +146,7 @@ type storeState struct {
 type StoreState struct {
 	// The storage capacity of the instance. Unit: GiB. The minimum value is `307200` (300 TiB), and the value must be a multiple of `307200`.
 	Capacity pulumi.IntPtrInput
-	// The creation time of the instance (ISO 8601).
+	// (String) The creation time of the instance (ISO 8601).
 	CreateTime pulumi.StringPtrInput
 	// The description of the instance.
 	Description pulumi.StringPtrInput
@@ -156,7 +156,7 @@ type StoreState struct {
 	Name pulumi.StringPtrInput
 	// The payment type of the instance. Valid values: `PREPAY`, `POSTPAY`.
 	PaymentType pulumi.StringPtrInput
-	// The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+	// (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
 	Status pulumi.StringPtrInput
 	// The zone ID of the instance.
 	ZoneId pulumi.StringPtrInput
@@ -295,7 +295,7 @@ func (o StoreOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v *Store) pulumi.IntOutput { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// The creation time of the instance (ISO 8601).
+// (String) The creation time of the instance (ISO 8601).
 func (o StoreOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Store) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -320,7 +320,7 @@ func (o StoreOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Store) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+// (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
 func (o StoreOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Store) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

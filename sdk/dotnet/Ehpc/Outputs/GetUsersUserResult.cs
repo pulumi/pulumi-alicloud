@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.Ehpc.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The name of the permission group.
+        /// (String) The name of the permission group.
         /// </summary>
         public readonly string Group;
         /// <summary>
-        /// The permission group ID.
+        /// (String) The permission group ID.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The ID of the User.
+        /// (String) The ID of the User.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// The username.
+        /// (String) The username.
         /// </summary>
         public readonly string UserName;
 

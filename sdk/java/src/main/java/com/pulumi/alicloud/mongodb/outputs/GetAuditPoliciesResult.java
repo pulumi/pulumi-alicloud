@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAuditPoliciesResult {
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String dbInstanceId;
@@ -26,14 +26,14 @@ public final class GetAuditPoliciesResult {
     private String id;
     private @Nullable String outputFile;
     /**
-     * @return A list of Mongodb Audit Policies. Each element contains the following attributes:
+     * @return A list of Mongodb Audit Policies.
      * 
      */
     private List<GetAuditPoliciesPolicy> policies;
 
     private GetAuditPoliciesResult() {}
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String dbInstanceId() {
@@ -50,7 +50,7 @@ public final class GetAuditPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Mongodb Audit Policies. Each element contains the following attributes:
+     * @return A list of Mongodb Audit Policies.
      * 
      */
     public List<GetAuditPoliciesPolicy> policies() {

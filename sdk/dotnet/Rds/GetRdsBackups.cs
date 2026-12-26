@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source provides the Rds Backups of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source provides the Rds Backups of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source provides the Rds Backups of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.Rds
         public string? BackupMode { get; set; }
 
         /// <summary>
-        /// Backup task status. Valid values: `Automated` and `Manual`.
+        /// Backup task status. Valid values: `Success` and `Failed`.
         /// </summary>
         [Input("backupStatus")]
         public string? BackupStatus { get; set; }
@@ -174,7 +174,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? BackupMode { get; set; }
 
         /// <summary>
-        /// Backup task status. Valid values: `Automated` and `Manual`.
+        /// Backup task status. Valid values: `Success` and `Failed`.
         /// </summary>
         [Input("backupStatus")]
         public Input<string>? BackupStatus { get; set; }
@@ -225,9 +225,21 @@ namespace Pulumi.AliCloud.Rds
     [OutputType]
     public sealed class GetRdsBackupsResult
     {
+        /// <summary>
+        /// (String) BackupMode.
+        /// </summary>
         public readonly string? BackupMode;
+        /// <summary>
+        /// (String) Backup task status.
+        /// </summary>
         public readonly string? BackupStatus;
+        /// <summary>
+        /// A list of Rds Backups.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetRdsBackupsBackupResult> Backups;
+        /// <summary>
+        /// (String) The db instance id.
+        /// </summary>
         public readonly string DbInstanceId;
         public readonly string? EndTime;
         /// <summary>

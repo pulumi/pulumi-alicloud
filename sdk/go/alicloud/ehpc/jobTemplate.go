@@ -75,7 +75,7 @@ type JobTemplate struct {
 	Node pulumi.IntPtrOutput `pulumi:"node"`
 	// Job Commands the Directory.
 	PackagePath pulumi.StringPtrOutput `pulumi:"packagePath"`
-	// The Job Priority.
+	// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
 	Priority pulumi.IntPtrOutput `pulumi:"priority"`
 	// The Job Queue.
 	Queue pulumi.StringPtrOutput `pulumi:"queue"`
@@ -91,7 +91,7 @@ type JobTemplate struct {
 	Task pulumi.IntPtrOutput `pulumi:"task"`
 	// A Single Task and the Number of Required Threads.
 	Thread pulumi.IntPtrOutput `pulumi:"thread"`
-	// The Job of the Environment Variable.
+	// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
 	Variables pulumi.StringPtrOutput `pulumi:"variables"`
 }
 
@@ -147,7 +147,7 @@ type jobTemplateState struct {
 	Node *int `pulumi:"node"`
 	// Job Commands the Directory.
 	PackagePath *string `pulumi:"packagePath"`
-	// The Job Priority.
+	// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
 	Priority *int `pulumi:"priority"`
 	// The Job Queue.
 	Queue *string `pulumi:"queue"`
@@ -163,7 +163,7 @@ type jobTemplateState struct {
 	Task *int `pulumi:"task"`
 	// A Single Task and the Number of Required Threads.
 	Thread *int `pulumi:"thread"`
-	// The Job of the Environment Variable.
+	// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
 	Variables *string `pulumi:"variables"`
 }
 
@@ -184,7 +184,7 @@ type JobTemplateState struct {
 	Node pulumi.IntPtrInput
 	// Job Commands the Directory.
 	PackagePath pulumi.StringPtrInput
-	// The Job Priority.
+	// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
 	Priority pulumi.IntPtrInput
 	// The Job Queue.
 	Queue pulumi.StringPtrInput
@@ -200,7 +200,7 @@ type JobTemplateState struct {
 	Task pulumi.IntPtrInput
 	// A Single Task and the Number of Required Threads.
 	Thread pulumi.IntPtrInput
-	// The Job of the Environment Variable.
+	// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
 	Variables pulumi.StringPtrInput
 }
 
@@ -231,7 +231,7 @@ type jobTemplateArgs struct {
 	Node *int `pulumi:"node"`
 	// Job Commands the Directory.
 	PackagePath *string `pulumi:"packagePath"`
-	// The Job Priority.
+	// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
 	Priority *int `pulumi:"priority"`
 	// The Job Queue.
 	Queue *string `pulumi:"queue"`
@@ -247,7 +247,7 @@ type jobTemplateArgs struct {
 	Task *int `pulumi:"task"`
 	// A Single Task and the Number of Required Threads.
 	Thread *int `pulumi:"thread"`
-	// The Job of the Environment Variable.
+	// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
 	Variables *string `pulumi:"variables"`
 }
 
@@ -269,7 +269,7 @@ type JobTemplateArgs struct {
 	Node pulumi.IntPtrInput
 	// Job Commands the Directory.
 	PackagePath pulumi.StringPtrInput
-	// The Job Priority.
+	// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
 	Priority pulumi.IntPtrInput
 	// The Job Queue.
 	Queue pulumi.StringPtrInput
@@ -285,7 +285,7 @@ type JobTemplateArgs struct {
 	Task pulumi.IntPtrInput
 	// A Single Task and the Number of Required Threads.
 	Thread pulumi.IntPtrInput
-	// The Job of the Environment Variable.
+	// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
 	Variables pulumi.StringPtrInput
 }
 
@@ -416,7 +416,7 @@ func (o JobTemplateOutput) PackagePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JobTemplate) pulumi.StringPtrOutput { return v.PackagePath }).(pulumi.StringPtrOutput)
 }
 
-// The Job Priority.
+// The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
 func (o JobTemplateOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobTemplate) pulumi.IntPtrOutput { return v.Priority }).(pulumi.IntPtrOutput)
 }
@@ -456,7 +456,7 @@ func (o JobTemplateOutput) Thread() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobTemplate) pulumi.IntPtrOutput { return v.Thread }).(pulumi.IntPtrOutput)
 }
 
-// The Job of the Environment Variable.
+// The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
 func (o JobTemplateOutput) Variables() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JobTemplate) pulumi.StringPtrOutput { return v.Variables }).(pulumi.StringPtrOutput)
 }

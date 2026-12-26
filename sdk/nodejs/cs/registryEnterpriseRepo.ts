@@ -118,7 +118,7 @@ export class RegistryEnterpriseRepo extends pulumi.CustomResource {
      */
     declare public readonly namespace: pulumi.Output<string>;
     /**
-     * The ID of the repository.
+     * (String) The ID of the repository.
      */
     declare public /*out*/ readonly repoId: pulumi.Output<string>;
     /**
@@ -206,7 +206,7 @@ export interface RegistryEnterpriseRepoState {
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the repository.
+     * (String) The ID of the repository.
      */
     repoId?: pulumi.Input<string | undefined>;
     /**

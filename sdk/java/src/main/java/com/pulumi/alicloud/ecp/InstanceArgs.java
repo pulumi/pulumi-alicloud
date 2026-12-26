@@ -64,14 +64,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * The bandwidth of the elastic IP address (EIP).
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      * 
      */
     @Import(name="eipBandwidth")
     private @Nullable Output<Integer> eipBandwidth;
 
     /**
-     * @return The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * @return The bandwidth of the elastic IP address (EIP).
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      * 
      */
     public Optional<Output<Integer>> eipBandwidth() {
@@ -154,14 +158,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * @return The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -203,14 +211,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * The resolution that you want to select for the ECP instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
      * 
      */
     @Import(name="resolution")
     private @Nullable Output<String> resolution;
 
     /**
-     * @return The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * @return The resolution that you want to select for the ECP instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
      * 
      */
     public Optional<Output<String>> resolution() {
@@ -381,7 +393,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eipBandwidth The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+         * @param eipBandwidth The bandwidth of the elastic IP address (EIP).
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
          * 
          * @return builder
          * 
@@ -392,7 +406,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eipBandwidth The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+         * @param eipBandwidth The bandwidth of the elastic IP address (EIP).
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
          * 
          * @return builder
          * 
@@ -507,7 +523,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
          * 
          * @return builder
          * 
@@ -518,7 +536,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
          * 
          * @return builder
          * 
@@ -574,7 +594,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resolution The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+         * @param resolution The resolution that you want to select for the ECP instance.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
          * 
          * @return builder
          * 
@@ -585,7 +607,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resolution The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+         * @param resolution The resolution that you want to select for the ECP instance.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
          * 
          * @return builder
          * 

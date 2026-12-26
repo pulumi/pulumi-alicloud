@@ -72,27 +72,27 @@ import (
 type V3LayerVersion struct {
 	pulumi.CustomResourceState
 
-	// The access permission of the layer, 1: public, 0: private, default is private
+	// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
 	Acl pulumi.StringPtrOutput `pulumi:"acl"`
 	// Layer code configuration See `code` below.
 	Code V3LayerVersionCodePtrOutput `pulumi:"code"`
-	// (Available since v1.234.0) The code package size of the layer, in bytes.
+	// (String, Available since v1.234.0) The code package size of the layer, in bytes.
 	CodeSize pulumi.StringOutput `pulumi:"codeSize"`
 	// List of runtime environments supported by the layer
 	CompatibleRuntimes pulumi.StringArrayOutput `pulumi:"compatibleRuntimes"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the version
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Name of the layer
 	LayerName pulumi.StringOutput `pulumi:"layerName"`
-	// (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+	// (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
 	LayerVersionArn pulumi.StringOutput `pulumi:"layerVersionArn"`
 	// Layer License Agreement
 	License pulumi.StringPtrOutput `pulumi:"license"`
-	// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+	// Whether to expose the layer. Enumeration values: true, false.
 	Public pulumi.StringPtrOutput `pulumi:"public"`
-	// The version of the layer
+	// (String) The version of the layer
 	Version pulumi.StringOutput `pulumi:"version"`
 }
 
@@ -129,52 +129,52 @@ func GetV3LayerVersion(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering V3LayerVersion resources.
 type v3layerVersionState struct {
-	// The access permission of the layer, 1: public, 0: private, default is private
+	// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
 	Acl *string `pulumi:"acl"`
 	// Layer code configuration See `code` below.
 	Code *V3LayerVersionCode `pulumi:"code"`
-	// (Available since v1.234.0) The code package size of the layer, in bytes.
+	// (String, Available since v1.234.0) The code package size of the layer, in bytes.
 	CodeSize *string `pulumi:"codeSize"`
 	// List of runtime environments supported by the layer
 	CompatibleRuntimes []string `pulumi:"compatibleRuntimes"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the version
 	Description *string `pulumi:"description"`
 	// Name of the layer
 	LayerName *string `pulumi:"layerName"`
-	// (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+	// (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
 	LayerVersionArn *string `pulumi:"layerVersionArn"`
 	// Layer License Agreement
 	License *string `pulumi:"license"`
-	// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+	// Whether to expose the layer. Enumeration values: true, false.
 	Public *string `pulumi:"public"`
-	// The version of the layer
+	// (String) The version of the layer
 	Version *string `pulumi:"version"`
 }
 
 type V3LayerVersionState struct {
-	// The access permission of the layer, 1: public, 0: private, default is private
+	// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
 	Acl pulumi.StringPtrInput
 	// Layer code configuration See `code` below.
 	Code V3LayerVersionCodePtrInput
-	// (Available since v1.234.0) The code package size of the layer, in bytes.
+	// (String, Available since v1.234.0) The code package size of the layer, in bytes.
 	CodeSize pulumi.StringPtrInput
 	// List of runtime environments supported by the layer
 	CompatibleRuntimes pulumi.StringArrayInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Description of the version
 	Description pulumi.StringPtrInput
 	// Name of the layer
 	LayerName pulumi.StringPtrInput
-	// (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+	// (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
 	LayerVersionArn pulumi.StringPtrInput
 	// Layer License Agreement
 	License pulumi.StringPtrInput
-	// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+	// Whether to expose the layer. Enumeration values: true, false.
 	Public pulumi.StringPtrInput
-	// The version of the layer
+	// (String) The version of the layer
 	Version pulumi.StringPtrInput
 }
 
@@ -189,7 +189,7 @@ func V3LayerVersionExists(ctx *pulumi.Context,
 }
 
 type v3layerVersionArgs struct {
-	// The access permission of the layer, 1: public, 0: private, default is private
+	// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
 	Acl *string `pulumi:"acl"`
 	// Layer code configuration See `code` below.
 	Code *V3LayerVersionCode `pulumi:"code"`
@@ -201,13 +201,13 @@ type v3layerVersionArgs struct {
 	LayerName string `pulumi:"layerName"`
 	// Layer License Agreement
 	License *string `pulumi:"license"`
-	// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+	// Whether to expose the layer. Enumeration values: true, false.
 	Public *string `pulumi:"public"`
 }
 
 // The set of arguments for constructing a V3LayerVersion resource.
 type V3LayerVersionArgs struct {
-	// The access permission of the layer, 1: public, 0: private, default is private
+	// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
 	Acl pulumi.StringPtrInput
 	// Layer code configuration See `code` below.
 	Code V3LayerVersionCodePtrInput
@@ -219,7 +219,7 @@ type V3LayerVersionArgs struct {
 	LayerName pulumi.StringInput
 	// Layer License Agreement
 	License pulumi.StringPtrInput
-	// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+	// Whether to expose the layer. Enumeration values: true, false.
 	Public pulumi.StringPtrInput
 }
 
@@ -310,7 +310,7 @@ func (o V3LayerVersionOutput) ToV3LayerVersionOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The access permission of the layer, 1: public, 0: private, default is private
+// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
 func (o V3LayerVersionOutput) Acl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringPtrOutput { return v.Acl }).(pulumi.StringPtrOutput)
 }
@@ -320,7 +320,7 @@ func (o V3LayerVersionOutput) Code() V3LayerVersionCodePtrOutput {
 	return o.ApplyT(func(v *V3LayerVersion) V3LayerVersionCodePtrOutput { return v.Code }).(V3LayerVersionCodePtrOutput)
 }
 
-// (Available since v1.234.0) The code package size of the layer, in bytes.
+// (String, Available since v1.234.0) The code package size of the layer, in bytes.
 func (o V3LayerVersionOutput) CodeSize() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringOutput { return v.CodeSize }).(pulumi.StringOutput)
 }
@@ -330,7 +330,7 @@ func (o V3LayerVersionOutput) CompatibleRuntimes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringArrayOutput { return v.CompatibleRuntimes }).(pulumi.StringArrayOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o V3LayerVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -345,7 +345,7 @@ func (o V3LayerVersionOutput) LayerName() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringOutput { return v.LayerName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+// (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
 func (o V3LayerVersionOutput) LayerVersionArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringOutput { return v.LayerVersionArn }).(pulumi.StringOutput)
 }
@@ -355,12 +355,12 @@ func (o V3LayerVersionOutput) License() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringPtrOutput { return v.License }).(pulumi.StringPtrOutput)
 }
 
-// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+// Whether to expose the layer. Enumeration values: true, false.
 func (o V3LayerVersionOutput) Public() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringPtrOutput { return v.Public }).(pulumi.StringPtrOutput)
 }
 
-// The version of the layer
+// (String) The version of the layer
 func (o V3LayerVersionOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3LayerVersion) pulumi.StringOutput { return v.Version }).(pulumi.StringOutput)
 }

@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetChartRepositoriesRepository {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String chartRepositoryId;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Chart Repository.
+     * @return (String) The ID of the Chart Repository.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Container Registry instance.
+     * @return InstanceId.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the repository.
+     * @return (String) The name of the repository.
      * 
      */
     private String repoName;
     /**
-     * @return The namespace to which the repository belongs.
+     * @return (String) The namespace to which the repository belongs.
      * 
      */
     private String repoNamespaceName;
     /**
-     * @return The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+     * @return (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
      * 
      */
     private String repoType;
     /**
-     * @return The summary about the repository.
+     * @return (String) The summary about the repository.
      * 
      */
     private String summary;
 
     private GetChartRepositoriesRepository() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String chartRepositoryId() {
         return this.chartRepositoryId;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Chart Repository.
+     * @return (String) The ID of the Chart Repository.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Container Registry instance.
+     * @return InstanceId.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the repository.
+     * @return (String) The name of the repository.
      * 
      */
     public String repoName() {
         return this.repoName;
     }
     /**
-     * @return The namespace to which the repository belongs.
+     * @return (String) The namespace to which the repository belongs.
      * 
      */
     public String repoNamespaceName() {
         return this.repoNamespaceName;
     }
     /**
-     * @return The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
+     * @return (String) The type of the repository. Valid values: `PUBLIC`,`PRIVATE`.
      * 
      */
     public String repoType() {
         return this.repoType;
     }
     /**
-     * @return The summary about the repository.
+     * @return (String) The summary about the repository.
      * 
      */
     public String summary() {

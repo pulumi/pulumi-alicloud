@@ -12,11 +12,13 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Tag Policy Attachment resource to attaches a policy to an object. After you attach a tag policy to an object.
+// Attaches a tag policy to an account or a resource directory object. Destroying this resource detaches the policy; it does not delete the policy or the target object.
 // For information about Tag Policy Attachment and how to use it,
 // see [What is Policy Attachment](https://www.alibabacloud.com/help/en/resource-management/latest/attach-policy).
 //
 // > **NOTE:** Available since v1.204.0.
+//
+// > **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
 //
 // ## Example Usage
 //
@@ -37,7 +39,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "tf-example"
+//			name := "tf_example"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -49,7 +51,7 @@ import (
 //				PolicyName:    pulumi.String(name),
 //				PolicyDesc:    pulumi.String(name),
 //				UserType:      pulumi.String("USER"),
-//				PolicyContent: pulumi.String("\\t\\t{\\\"tags\\\":{\\\"CostCenter\\\":{\\\"tag_value\\\":{\\\"@@assign\\\":[\\\"Beijing\\\",\\\"Shanghai\\\"]},\\\"tag_key\\\":{\\\"@@assign\\\":\\\"CostCenter\\\"}}}}\n"),
+//				PolicyContent: pulumi.String("{\\\"tags\\\":{\\\"costcenter\\\":{\\\"tag_value\\\":{\\\"@@assign\\\":[\\\"Beijing\\\",\\\"Shanghai\\\"]},\\\"tag_key\\\":{\\\"@@assign\\\":\\\"CostCenter\\\"}}}}\n"),
 //			})
 //			if err != nil {
 //				return err
@@ -80,11 +82,11 @@ import (
 type PolicyAttachment struct {
 	pulumi.CustomResourceState
 
-	// The ID of the tag policy.
+	// The tag policy ID, for example `alicloud_tag_policy.example.id`.
 	PolicyId pulumi.StringOutput `pulumi:"policyId"`
-	// The ID of the object.
+	// The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
 	TargetId pulumi.StringOutput `pulumi:"targetId"`
-	// The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+	// The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
 	TargetType pulumi.StringOutput `pulumi:"targetType"`
 }
 
@@ -127,20 +129,20 @@ func GetPolicyAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PolicyAttachment resources.
 type policyAttachmentState struct {
-	// The ID of the tag policy.
+	// The tag policy ID, for example `alicloud_tag_policy.example.id`.
 	PolicyId *string `pulumi:"policyId"`
-	// The ID of the object.
+	// The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
 	TargetId *string `pulumi:"targetId"`
-	// The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+	// The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
 	TargetType *string `pulumi:"targetType"`
 }
 
 type PolicyAttachmentState struct {
-	// The ID of the tag policy.
+	// The tag policy ID, for example `alicloud_tag_policy.example.id`.
 	PolicyId pulumi.StringPtrInput
-	// The ID of the object.
+	// The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
 	TargetId pulumi.StringPtrInput
-	// The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+	// The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
 	TargetType pulumi.StringPtrInput
 }
 
@@ -155,21 +157,21 @@ func PolicyAttachmentExists(ctx *pulumi.Context,
 }
 
 type policyAttachmentArgs struct {
-	// The ID of the tag policy.
+	// The tag policy ID, for example `alicloud_tag_policy.example.id`.
 	PolicyId string `pulumi:"policyId"`
-	// The ID of the object.
+	// The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
 	TargetId string `pulumi:"targetId"`
-	// The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+	// The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
 	TargetType string `pulumi:"targetType"`
 }
 
 // The set of arguments for constructing a PolicyAttachment resource.
 type PolicyAttachmentArgs struct {
-	// The ID of the tag policy.
+	// The tag policy ID, for example `alicloud_tag_policy.example.id`.
 	PolicyId pulumi.StringInput
-	// The ID of the object.
+	// The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
 	TargetId pulumi.StringInput
-	// The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+	// The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
 	TargetType pulumi.StringInput
 }
 
@@ -260,17 +262,17 @@ func (o PolicyAttachmentOutput) ToPolicyAttachmentOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the tag policy.
+// The tag policy ID, for example `alicloud_tag_policy.example.id`.
 func (o PolicyAttachmentOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyAttachment) pulumi.StringOutput { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// The ID of the object.
+// The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
 func (o PolicyAttachmentOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyAttachment) pulumi.StringOutput { return v.TargetId }).(pulumi.StringOutput)
 }
 
-// The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+// The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
 func (o PolicyAttachmentOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyAttachment) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
 }

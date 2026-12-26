@@ -16,27 +16,27 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessStrategiesStrategy {
     /**
-     * @return The primary/secondary switchover policy for address pool groups.
+     * @return (String) The primary/secondary switchover policy for address pool groups.
      * 
      */
     private String accessMode;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String accessStrategyId;
     /**
-     * @return The time when the access policy was created.
+     * @return (String) The time when the access policy was created.
      * 
      */
     private String createTime;
     /**
-     * @return The timestamp that indicates when the access policy was created.
+     * @return (String) The timestamp that indicates when the access policy was created.
      * 
      */
     private String createTimestamp;
     /**
-     * @return The type of the primary address pool.
+     * @return (String) The type of the primary address pool.
      * 
      */
     private String defaultAddrPoolType;
@@ -46,37 +46,37 @@ public final class GetAccessStrategiesStrategy {
      */
     private List<GetAccessStrategiesStrategyDefaultAddrPool> defaultAddrPools;
     /**
-     * @return The number of addresses currently available in the primary address pool.
+     * @return (Int) The number of addresses currently available in the primary address pool.
      * 
      */
     private Integer defaultAvailableAddrNum;
     /**
-     * @return Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+     * @return (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
      * 
      */
     private String defaultLatencyOptimization;
     /**
-     * @return The load balancing policy of the primary address pool group.
+     * @return (String) The load balancing policy of the primary address pool group.
      * 
      */
     private String defaultLbaStrategy;
     /**
-     * @return The maximum number of addresses returned by the primary address pool set.
+     * @return (Int) The maximum number of addresses returned by the primary address pool set.
      * 
      */
     private Integer defaultMaxReturnAddrNum;
     /**
-     * @return The minimum number of available addresses for the primary address pool set.
+     * @return (Int) The minimum number of available addresses for the primary address pool set.
      * 
      */
     private Integer defaultMinAvailableAddrNum;
     /**
-     * @return The type of the active address pool group.
+     * @return (String) The type of the active address pool group.
      * 
      */
     private String effectiveAddrPoolGroupType;
     /**
-     * @return The type of the secondary address pool.
+     * @return (String) The type of the secondary address pool.
      * 
      */
     private String failoverAddrPoolType;
@@ -86,32 +86,32 @@ public final class GetAccessStrategiesStrategy {
      */
     private List<GetAccessStrategiesStrategyFailoverAddrPool> failoverAddrPools;
     /**
-     * @return The number of available addresses in the standby address pool.
+     * @return (Int) The number of available addresses in the standby address pool.
      * 
      */
     private Integer failoverAvailableAddrNum;
     /**
-     * @return Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+     * @return (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
      * 
      */
     private String failoverLatencyOptimization;
     /**
-     * @return The load balancing policy of the secondary address pool group.
+     * @return (String) The load balancing policy of the secondary address pool group.
      * 
      */
     private String failoverLbaStrategy;
     /**
-     * @return The maximum number of returned addresses in the standby address pool.
+     * @return (Int) The maximum number of returned addresses in the standby address pool.
      * 
      */
     private Integer failoverMaxReturnAddrNum;
     /**
-     * @return The minimum number of available addresses in the standby address pool.
+     * @return (Int) The minimum number of available addresses in the standby address pool.
      * 
      */
     private Integer failoverMinAvailableAddrNum;
     /**
-     * @return The ID of the Access Strategy.
+     * @return (String) The ID of the Access Strategy.
      * 
      */
     private String id;
@@ -126,47 +126,49 @@ public final class GetAccessStrategiesStrategy {
      */
     private List<GetAccessStrategiesStrategyLine> lines;
     /**
-     * @return The type of the access policy.
+     * @return The type of the access policy. Valid values:
+     * - `GEO`: based on geographic location.
+     * - `LATENCY`: Based on delay.
      * 
      */
     private String strategyMode;
     /**
-     * @return The name of the access policy.
+     * @return (String) The name of the access policy.
      * 
      */
     private String strategyName;
 
     private GetAccessStrategiesStrategy() {}
     /**
-     * @return The primary/secondary switchover policy for address pool groups.
+     * @return (String) The primary/secondary switchover policy for address pool groups.
      * 
      */
     public String accessMode() {
         return this.accessMode;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String accessStrategyId() {
         return this.accessStrategyId;
     }
     /**
-     * @return The time when the access policy was created.
+     * @return (String) The time when the access policy was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The timestamp that indicates when the access policy was created.
+     * @return (String) The timestamp that indicates when the access policy was created.
      * 
      */
     public String createTimestamp() {
         return this.createTimestamp;
     }
     /**
-     * @return The type of the primary address pool.
+     * @return (String) The type of the primary address pool.
      * 
      */
     public String defaultAddrPoolType() {
@@ -180,49 +182,49 @@ public final class GetAccessStrategiesStrategy {
         return this.defaultAddrPools;
     }
     /**
-     * @return The number of addresses currently available in the primary address pool.
+     * @return (Int) The number of addresses currently available in the primary address pool.
      * 
      */
     public Integer defaultAvailableAddrNum() {
         return this.defaultAvailableAddrNum;
     }
     /**
-     * @return Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+     * @return (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
      * 
      */
     public String defaultLatencyOptimization() {
         return this.defaultLatencyOptimization;
     }
     /**
-     * @return The load balancing policy of the primary address pool group.
+     * @return (String) The load balancing policy of the primary address pool group.
      * 
      */
     public String defaultLbaStrategy() {
         return this.defaultLbaStrategy;
     }
     /**
-     * @return The maximum number of addresses returned by the primary address pool set.
+     * @return (Int) The maximum number of addresses returned by the primary address pool set.
      * 
      */
     public Integer defaultMaxReturnAddrNum() {
         return this.defaultMaxReturnAddrNum;
     }
     /**
-     * @return The minimum number of available addresses for the primary address pool set.
+     * @return (Int) The minimum number of available addresses for the primary address pool set.
      * 
      */
     public Integer defaultMinAvailableAddrNum() {
         return this.defaultMinAvailableAddrNum;
     }
     /**
-     * @return The type of the active address pool group.
+     * @return (String) The type of the active address pool group.
      * 
      */
     public String effectiveAddrPoolGroupType() {
         return this.effectiveAddrPoolGroupType;
     }
     /**
-     * @return The type of the secondary address pool.
+     * @return (String) The type of the secondary address pool.
      * 
      */
     public String failoverAddrPoolType() {
@@ -236,42 +238,42 @@ public final class GetAccessStrategiesStrategy {
         return this.failoverAddrPools;
     }
     /**
-     * @return The number of available addresses in the standby address pool.
+     * @return (Int) The number of available addresses in the standby address pool.
      * 
      */
     public Integer failoverAvailableAddrNum() {
         return this.failoverAvailableAddrNum;
     }
     /**
-     * @return Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+     * @return (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
      * 
      */
     public String failoverLatencyOptimization() {
         return this.failoverLatencyOptimization;
     }
     /**
-     * @return The load balancing policy of the secondary address pool group.
+     * @return (String) The load balancing policy of the secondary address pool group.
      * 
      */
     public String failoverLbaStrategy() {
         return this.failoverLbaStrategy;
     }
     /**
-     * @return The maximum number of returned addresses in the standby address pool.
+     * @return (Int) The maximum number of returned addresses in the standby address pool.
      * 
      */
     public Integer failoverMaxReturnAddrNum() {
         return this.failoverMaxReturnAddrNum;
     }
     /**
-     * @return The minimum number of available addresses in the standby address pool.
+     * @return (Int) The minimum number of available addresses in the standby address pool.
      * 
      */
     public Integer failoverMinAvailableAddrNum() {
         return this.failoverMinAvailableAddrNum;
     }
     /**
-     * @return The ID of the Access Strategy.
+     * @return (String) The ID of the Access Strategy.
      * 
      */
     public String id() {
@@ -292,14 +294,16 @@ public final class GetAccessStrategiesStrategy {
         return this.lines;
     }
     /**
-     * @return The type of the access policy.
+     * @return The type of the access policy. Valid values:
+     * - `GEO`: based on geographic location.
+     * - `LATENCY`: Based on delay.
      * 
      */
     public String strategyMode() {
         return this.strategyMode;
     }
     /**
-     * @return The name of the access policy.
+     * @return (String) The name of the access policy.
      * 
      */
     public String strategyName() {

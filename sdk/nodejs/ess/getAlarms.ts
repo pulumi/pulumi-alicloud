@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides available alarm resources.
  *
- * > **NOTE** Available in 1.72.0+
+ * > **NOTE:** Available since v1.72.0+.
  */
 export function getAlarms(args?: GetAlarmsArgs, opts?: pulumi.InvokeOptions): Promise<GetAlarmsResult> {
     args = args || {};
@@ -32,7 +32,7 @@ export interface GetAlarmsArgs {
      */
     ids?: string[];
     /**
-     * The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+     * The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      */
     metricType?: string;
     /**
@@ -54,7 +54,7 @@ export interface GetAlarmsArgs {
  */
 export interface GetAlarmsResult {
     /**
-     * A list of alarms. Each element contains the following attributes:
+     * A list of alarms.
      */
     readonly alarms: outputs.ess.GetAlarmsAlarm[];
     /**
@@ -62,28 +62,28 @@ export interface GetAlarmsResult {
      */
     readonly id: string;
     /**
-     * A list of alarm ids.
+     * (List) A list of alarm ids.
      */
     readonly ids: string[];
     /**
-     * The type for the alarm's associated metric.
+     * (String) The type for the alarm's associated metric.
      */
     readonly metricType?: string;
     readonly nameRegex?: string;
     /**
-     * A list of alarm names.
+     * (List) A list of alarm names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The scaling group associated with this alarm.
+     * (String) The scaling group associated with this alarm.
      */
     readonly scalingGroupId?: string;
 }
 /**
  * This data source provides available alarm resources.
  *
- * > **NOTE** Available in 1.72.0+
+ * > **NOTE:** Available since v1.72.0+.
  */
 export function getAlarmsOutput(args?: GetAlarmsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAlarmsResult> {
     args = args || {};
@@ -106,7 +106,7 @@ export interface GetAlarmsOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+     * The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      */
     metricType?: pulumi.Input<string | undefined>;
     /**

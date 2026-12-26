@@ -97,13 +97,14 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> ChildInstanceRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the network instance. Value: `VBR`: VBR instance.
+        /// The type of the network instance. Supported values:
+        /// - `VBR`: VBR instance.
         /// </summary>
         [Output("childInstanceType")]
         public Output<string> ChildInstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -121,7 +122,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> EcrId { get; private set; } = null!;
 
         /// <summary>
-        /// Binding relationship status of leased line gateway subinstances.
+        /// (String) Binding relationship status of leased line gateway subinstances.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -193,7 +194,8 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string> ChildInstanceRegionId { get; set; } = null!;
 
         /// <summary>
-        /// The type of the network instance. Value: `VBR`: VBR instance.
+        /// The type of the network instance. Supported values:
+        /// - `VBR`: VBR instance.
         /// </summary>
         [Input("childInstanceType", required: true)]
         public Input<string> ChildInstanceType { get; set; } = null!;
@@ -239,13 +241,14 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? ChildInstanceRegionId { get; set; }
 
         /// <summary>
-        /// The type of the network instance. Value: `VBR`: VBR instance.
+        /// The type of the network instance. Supported values:
+        /// - `VBR`: VBR instance.
         /// </summary>
         [Input("childInstanceType")]
         public Input<string>? ChildInstanceType { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -263,7 +266,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? EcrId { get; set; }
 
         /// <summary>
-        /// Binding relationship status of leased line gateway subinstances.
+        /// (String) Binding relationship status of leased line gateway subinstances.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

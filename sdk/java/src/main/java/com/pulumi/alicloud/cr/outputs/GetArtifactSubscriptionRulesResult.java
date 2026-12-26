@@ -22,28 +22,28 @@ public final class GetArtifactSubscriptionRulesResult {
      */
     private String id;
     /**
-     * @return A list of Artifact Subscription Rule IDs.
+     * @return (List) A list of Artifact Subscription Rule IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     private String instanceId;
     /**
-     * @return Namespace name.
+     * @return (String) Namespace name.
      * 
      */
     private @Nullable String namespaceName;
     private @Nullable String outputFile;
     /**
-     * @return Repository name.
+     * @return (String) Repository name.
      * 
      */
     private @Nullable String repoName;
     /**
-     * @return A list of Artifact Subscription Rule Entries. Each element contains the following attributes:
+     * @return A list of Artifact Subscription Rule Entries.
      * 
      */
     private List<GetArtifactSubscriptionRulesRule> rules;
@@ -60,21 +60,21 @@ public final class GetArtifactSubscriptionRulesResult {
         return this.id;
     }
     /**
-     * @return A list of Artifact Subscription Rule IDs.
+     * @return (List) A list of Artifact Subscription Rule IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Namespace name.
+     * @return (String) Namespace name.
      * 
      */
     public Optional<String> namespaceName() {
@@ -84,14 +84,14 @@ public final class GetArtifactSubscriptionRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Repository name.
+     * @return (String) Repository name.
      * 
      */
     public Optional<String> repoName() {
         return Optional.ofNullable(this.repoName);
     }
     /**
-     * @return A list of Artifact Subscription Rule Entries. Each element contains the following attributes:
+     * @return A list of Artifact Subscription Rule Entries.
      * 
      */
     public List<GetArtifactSubscriptionRulesRule> rules() {

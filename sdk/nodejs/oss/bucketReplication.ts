@@ -26,44 +26,54 @@ import * as utilities from "../utilities";
  *     max: 99999,
  *     min: 10000,
  * });
- * const bucketSrc = new alicloud.oss.Bucket("bucket_src", {bucket: `example-src-${_default.result}`});
- * const bucketDest = new alicloud.oss.Bucket("bucket_dest", {bucket: `example-dest-${_default.result}`});
+ * const bucketSrc = new alicloud.oss.Bucket("bucket_src", {
+ *     bucket: `example-src-${_default.result}`,
+ *     versioning: {
+ *         status: "Enabled",
+ *     },
+ * });
+ * const bucketDest = new alicloud.oss.Bucket("bucket_dest", {
+ *     bucket: `example-dest-${_default.result}`,
+ *     versioning: {
+ *         status: "Enabled",
+ *     },
+ * });
  * const role = new alicloud.ram.Role("role", {
  *     roleName: `example-role-${_default.result}`,
- *     assumeRolePolicyDocument: `\\t\\t{
- * \\t\\t  \\"Statement\\": [
- * \\t\\t\\t{
- * \\t\\t\\t  \\"Action\\": \\"sts:AssumeRole\\",
- * \\t\\t\\t  \\"Effect\\": \\"Allow\\",
- * \\t\\t\\t  \\"Principal\\": {
- * \\t\\t\\t\\t\\"Service\\": [
- * \\t\\t\\t\\t  \\"oss.aliyuncs.com\\"
- * \\t\\t\\t\\t]
- * \\t\\t\\t  }
- * \\t\\t\\t}
- * \\t\\t  ],
- * \\t\\t  \\"Version\\": \\"1\\"
- * \\t\\t}
+ *     assumeRolePolicyDocument: `{
+ *   \\"Statement\\": [
+ *  {
+ *    \\"Action\\": \\"sts:AssumeRole\\",
+ *    \\"Effect\\": \\"Allow\\",
+ *    \\"Principal\\": {
+ *   \\"Service\\": [
+ *     \\"oss.aliyuncs.com\\"
+ *   ]
+ *    }
+ *  }
+ *   ],
+ *   \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a test",
  *     force: true,
  * });
  * const policy = new alicloud.ram.Policy("policy", {
  *     policyName: `example-policy-${_default.result}`,
- *     policyDocument: `\\t\\t{
- * \\t\\t  \\"Statement\\": [
- * \\t\\t\\t{
- * \\t\\t\\t  \\"Action\\": [
- * \\t\\t\\t\\t\\"*\\"
- * \\t\\t\\t  ],
- * \\t\\t\\t  \\"Effect\\": \\"Allow\\",
- * \\t\\t\\t  \\"Resource\\": [
- * \\t\\t\\t\\t\\"*\\"
- * \\t\\t\\t  ]
- * \\t\\t\\t}
- * \\t\\t  ],
- * \\t\\t\\t\\"Version\\": \\"1\\"
- * \\t\\t}
+ *     policyDocument: `{
+ *   \\"Statement\\": [
+ *  {
+ *    \\"Action\\": [
+ *   \\"*\\"
+ *    ],
+ *    \\"Effect\\": \\"Allow\\",
+ *    \\"Resource\\": [
+ *   \\"*\\"
+ *    ]
+ *  }
+ *   ],
+ *  \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a policy test",
  *     force: true,
@@ -98,6 +108,9 @@ import * as utilities from "../utilities";
  *     },
  *     sourceSelectionCriteria: {
  *         sseKmsEncryptedObjects: {
+ *             status: "Enabled",
+ *         },
+ *         incrementalDeleteMarker: {
  *             status: "Enabled",
  *         },
  *     },
@@ -170,7 +183,7 @@ export class BucketReplication extends pulumi.CustomResource {
      */
     declare public readonly encryptionConfiguration: pulumi.Output<outputs.oss.BucketReplicationEncryptionConfiguration | undefined>;
     /**
-     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      */
     declare public readonly historicalObjectReplication: pulumi.Output<string | undefined>;
     /**
@@ -186,7 +199,7 @@ export class BucketReplication extends pulumi.CustomResource {
      */
     declare public readonly rtc: pulumi.Output<outputs.oss.BucketReplicationRtc>;
     /**
-     * The ID of the data replication rule.
+     * (String) The ID of the data replication rule.
      */
     declare public /*out*/ readonly ruleId: pulumi.Output<string>;
     /**
@@ -194,7 +207,7 @@ export class BucketReplication extends pulumi.CustomResource {
      */
     declare public readonly sourceSelectionCriteria: pulumi.Output<outputs.oss.BucketReplicationSourceSelectionCriteria | undefined>;
     /**
-     * The status of the data replication task. Can be starting, doing and closing.
+     * (String) The status of the data replication task. Can be starting, doing and closing.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -274,7 +287,7 @@ export interface BucketReplicationState {
      */
     encryptionConfiguration?: pulumi.Input<inputs.oss.BucketReplicationEncryptionConfiguration | undefined>;
     /**
-     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      */
     historicalObjectReplication?: pulumi.Input<string | undefined>;
     /**
@@ -290,7 +303,7 @@ export interface BucketReplicationState {
      */
     rtc?: pulumi.Input<inputs.oss.BucketReplicationRtc | undefined>;
     /**
-     * The ID of the data replication rule.
+     * (String) The ID of the data replication rule.
      */
     ruleId?: pulumi.Input<string | undefined>;
     /**
@@ -298,7 +311,7 @@ export interface BucketReplicationState {
      */
     sourceSelectionCriteria?: pulumi.Input<inputs.oss.BucketReplicationSourceSelectionCriteria | undefined>;
     /**
-     * The status of the data replication task. Can be starting, doing and closing.
+     * (String) The status of the data replication task. Can be starting, doing and closing.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -328,7 +341,7 @@ export interface BucketReplicationArgs {
      */
     encryptionConfiguration?: pulumi.Input<inputs.oss.BucketReplicationEncryptionConfiguration | undefined>;
     /**
-     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+     * Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
      */
     historicalObjectReplication?: pulumi.Input<string | undefined>;
     /**

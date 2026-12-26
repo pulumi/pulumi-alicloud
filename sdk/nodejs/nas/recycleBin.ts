@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about File Storage (NAS) Recycle Bin and how to use it, see [What is Recycle Bin](https://www.alibabacloud.com/help/en/doc-detail/264185.html).
  *
- * > **NOTE:** Available in v1.155.0+.
+ * > **NOTE:** Available since v1.155.0+.
  *
  * ## Example Usage
  *
@@ -93,7 +93,7 @@ export class RecycleBin extends pulumi.CustomResource {
      */
     declare public readonly reservedDays: pulumi.Output<number>;
     /**
-     * The status of the recycle bin.
+     * (String) The status of the recycle bin.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -140,7 +140,7 @@ export interface RecycleBinState {
      */
     reservedDays?: pulumi.Input<number | undefined>;
     /**
-     * The status of the recycle bin.
+     * (String) The status of the recycle bin.
      */
     status?: pulumi.Input<string | undefined>;
 }

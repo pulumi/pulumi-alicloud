@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GetDomainsResult
     {
         /// <summary>
-        /// A list of Domain Entries. Each element contains the following attributes:
+        /// A list of Domain Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;
@@ -247,17 +247,17 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Domain IDs.
+        /// (List) A list of Domain IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Domains.
+        /// (List) A list of name of Domains.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
 

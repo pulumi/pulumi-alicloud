@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2ConditionConfigThresholdList
     {
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         public readonly string? Severity;
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         public readonly double? Threshold;
 

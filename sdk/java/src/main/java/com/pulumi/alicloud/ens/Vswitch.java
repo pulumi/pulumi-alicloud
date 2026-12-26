@@ -99,14 +99,14 @@ public class Vswitch extends com.pulumi.resources.CustomResource {
         return this.cidrBlock;
     }
     /**
-     * The time when the VPC was created.
+     * (String) The time when the VPC was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the VPC was created.
+     * @return (String) The time when the VPC was created.
      * 
      */
     public Output<String> createTime() {
@@ -155,14 +155,14 @@ public class Vswitch extends com.pulumi.resources.CustomResource {
         return this.networkId;
     }
     /**
-     * The status of the vSwitch.
+     * (String) The status of the vSwitch.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the vSwitch.
+     * @return (String) The status of the vSwitch.
      * 
      */
     public Output<String> status() {

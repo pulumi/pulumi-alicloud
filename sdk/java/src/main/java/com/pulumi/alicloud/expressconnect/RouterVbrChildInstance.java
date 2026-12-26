@@ -147,28 +147,30 @@ public class RouterVbrChildInstance extends com.pulumi.resources.CustomResource 
         return this.childInstanceRegionId;
     }
     /**
-     * The type of the network instance. Value: `VBR`: VBR instance.
+     * The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      * 
      */
     @Export(name="childInstanceType", refs={String.class}, tree="[0]")
     private Output<String> childInstanceType;
 
     /**
-     * @return The type of the network instance. Value: `VBR`: VBR instance.
+     * @return The type of the network instance. Supported values:
+     * - `VBR`: VBR instance.
      * 
      */
     public Output<String> childInstanceType() {
         return this.childInstanceType;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -203,14 +205,14 @@ public class RouterVbrChildInstance extends com.pulumi.resources.CustomResource 
         return this.ecrId;
     }
     /**
-     * Binding relationship status of leased line gateway subinstances.
+     * (String) Binding relationship status of leased line gateway subinstances.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Binding relationship status of leased line gateway subinstances.
+     * @return (String) Binding relationship status of leased line gateway subinstances.
      * 
      */
     public Output<String> status() {

@@ -274,19 +274,19 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetCustomRoutingEndpointGroupDestinationsResult
     {
         /// <summary>
-        /// The ID of the GA instance.
+        /// (String) The ID of the GA instance.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// A list of Custom Routing Endpoint Group Destinations. Each element contains the following attributes:
+        /// A list of Custom Routing Endpoint Group Destinations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinationResult> CustomRoutingEndpointGroupDestinations;
         /// <summary>
-        /// The ID of the Custom Routing Endpoint Group.
+        /// (String) The ID of the Custom Routing Endpoint Group.
         /// </summary>
         public readonly string? EndpointGroupId;
         /// <summary>
-        /// The start port of the backend service port range of the endpoint group.
+        /// (Int) The start port of the backend service port range of the endpoint group.
         /// </summary>
         public readonly int? FromPort;
         /// <summary>
@@ -295,18 +295,18 @@ namespace Pulumi.AliCloud.Ga
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the listener.
+        /// (String) The ID of the listener.
         /// </summary>
         public readonly string? ListenerId;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The backend service protocol of the endpoint group.
+        /// (List) The backend service protocol of the endpoint group.
         /// </summary>
         public readonly ImmutableArray<string> Protocols;
         /// <summary>
-        /// The end port of the backend service port range of the endpoint group.
+        /// (Int) The end port of the backend service port range of the endpoint group.
         /// </summary>
         public readonly int? ToPort;
 

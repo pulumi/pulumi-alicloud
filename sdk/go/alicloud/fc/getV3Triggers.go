@@ -126,13 +126,13 @@ type GetV3TriggersResult struct {
 	FunctionName string `pulumi:"functionName"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Trigger IDs.
+	// (List) A list of Trigger IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Triggers.
+	// (List) A list of name of Triggers.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Trigger Entries. Each element contains the following attributes:
+	// A list of Trigger Entries.
 	Triggers []GetV3TriggersTrigger `pulumi:"triggers"`
 }
 
@@ -181,7 +181,7 @@ func (o GetV3TriggersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Trigger IDs.
+// (List) A list of Trigger IDs.
 func (o GetV3TriggersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3TriggersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -190,7 +190,7 @@ func (o GetV3TriggersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetV3TriggersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Triggers.
+// (List) A list of name of Triggers.
 func (o GetV3TriggersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3TriggersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -199,7 +199,7 @@ func (o GetV3TriggersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetV3TriggersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Trigger Entries. Each element contains the following attributes:
+// A list of Trigger Entries.
 func (o GetV3TriggersResultOutput) Triggers() GetV3TriggersTriggerArrayOutput {
 	return o.ApplyT(func(v GetV3TriggersResult) []GetV3TriggersTrigger { return v.Triggers }).(GetV3TriggersTriggerArrayOutput)
 }

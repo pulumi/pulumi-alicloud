@@ -13,98 +13,98 @@ import java.util.Objects;
 @CustomType
 public final class GetBackupPoliciesPolicy {
     /**
-     * @return The ID of the anti-ransomware policy.
+     * @return (Int) The ID of the anti-ransomware policy.
      * 
      */
     private Integer backupPolicyId;
     /**
-     * @return The name of the anti-ransomware policy.
+     * @return (String) The name of the anti-ransomware policy.
      * 
      */
     private String backupPolicyName;
     /**
-     * @return The ID of the anti-ransomware policy.
+     * @return (Int) The ID of the anti-ransomware policy.
      * 
      */
     private Integer id;
     /**
-     * @return The configurations of the anti-ransomware policy.
+     * @return (String) The configurations of the anti-ransomware policy.
      * 
      */
     private String policy;
     /**
-     * @return The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+     * @return (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
      * 
      */
     private String policyRegionId;
     /**
-     * @return The version of the anti-ransomware policy.
+     * @return (String) The version of the anti-ransomware policy.
      * 
      */
     private String policyVersion;
     /**
-     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      * 
      */
     private String status;
     /**
-     * @return The UUIDs of the servers to which the anti-ransomware policy is applied.
+     * @return (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
      * 
      */
     private List<String> uuidLists;
 
     private GetBackupPoliciesPolicy() {}
     /**
-     * @return The ID of the anti-ransomware policy.
+     * @return (Int) The ID of the anti-ransomware policy.
      * 
      */
     public Integer backupPolicyId() {
         return this.backupPolicyId;
     }
     /**
-     * @return The name of the anti-ransomware policy.
+     * @return (String) The name of the anti-ransomware policy.
      * 
      */
     public String backupPolicyName() {
         return this.backupPolicyName;
     }
     /**
-     * @return The ID of the anti-ransomware policy.
+     * @return (Int) The ID of the anti-ransomware policy.
      * 
      */
     public Integer id() {
         return this.id;
     }
     /**
-     * @return The configurations of the anti-ransomware policy.
+     * @return (String) The configurations of the anti-ransomware policy.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+     * @return (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
      * 
      */
     public String policyRegionId() {
         return this.policyRegionId;
     }
     /**
-     * @return The version of the anti-ransomware policy.
+     * @return (String) The version of the anti-ransomware policy.
      * 
      */
     public String policyVersion() {
         return this.policyVersion;
     }
     /**
-     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The UUIDs of the servers to which the anti-ransomware policy is applied.
+     * @return (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
      * 
      */
     public List<String> uuidLists() {

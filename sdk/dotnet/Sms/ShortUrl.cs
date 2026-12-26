@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Sms
         public Output<string> SourceUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Short chain status.
+        /// (String) Short chain status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Sms
         public Input<string>? SourceUrl { get; set; }
 
         /// <summary>
-        /// Short chain status.
+        /// (String) Short chain status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetZonesZoneBindVpcResult
     {
         /// <summary>
-        /// The region ID of the VPC.
+        /// (String) The region ID of the VPC.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The name of the region where the VPC resides.
+        /// (String) The name of the region where the VPC resides.
         /// </summary>
         public readonly string RegionName;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The Name of the VPC.
+        /// (String) The Name of the VPC.
         /// </summary>
         public readonly string VpcName;
 

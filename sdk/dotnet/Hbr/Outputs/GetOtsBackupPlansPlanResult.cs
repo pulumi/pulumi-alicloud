@@ -14,50 +14,52 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetOtsBackupPlansPlanResult
     {
         /// <summary>
-        /// The Backup type. Valid values: `COMPLETE`.
+        /// (String) The Backup type. Valid values: `COMPLETE`.
         /// </summary>
         public readonly string BackupType;
         /// <summary>
-        /// The creation time of the backup plan. UNIX time in seconds.
+        /// (String) The creation time of the backup plan. UNIX time in seconds.
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// Whether to be suspended. Valid values: `True`, `False`.
+        /// (Bool) Whether to be suspended. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool Disabled;
         /// <summary>
-        /// The ID of ots backup plan.
+        /// (String) The ID of ots backup plan.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of ots backup plan.
+        /// (String) The ID of ots backup plan.
         /// </summary>
         public readonly string OtsBackupPlanId;
         /// <summary>
-        /// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+        /// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         /// </summary>
         public readonly string OtsBackupPlanName;
+        /// <summary>
+        /// The details about the Tablestore instance.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetOtsBackupPlansPlanOtsDetailResult> OtsDetails;
         /// <summary>
-        /// The Backup retention days, the minimum is 1.
+        /// (String) The Backup retention days, the minimum is 1.
         /// </summary>
         public readonly string Retention;
         /// <summary>
-        /// The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-        /// * `startTime` Backup start time, UNIX time seconds.
+        /// (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+        /// - `startTime` Backup start time, UNIX time seconds.
         /// </summary>
         public readonly string Schedule;
         /// <summary>
-        /// The type of the data source.
+        /// (String) The type of the data source.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// The update time of the backup plan. UNIX time in seconds.
-        /// *ots_detail - The details about the Tablestore instance.
+        /// (String) The update time of the backup plan. UNIX time in seconds.
         /// </summary>
         public readonly string UpdatedTime;
         /// <summary>
-        /// The ID of backup vault.
+        /// The ID of backup vault the OtsBackupPlan used.
         /// </summary>
         public readonly string VaultId;
 

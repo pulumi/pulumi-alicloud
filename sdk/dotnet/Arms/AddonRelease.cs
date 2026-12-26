@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> AliyunLang { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -324,7 +324,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? AliyunLang { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

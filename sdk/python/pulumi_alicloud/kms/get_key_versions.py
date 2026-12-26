@@ -56,7 +56,7 @@ class GetKeyVersionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of KMS KeyVersion IDs.
+        (List) A list of KMS KeyVersion IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -64,7 +64,7 @@ class GetKeyVersionsResult:
     @pulumi.getter(name="keyId")
     def key_id(self) -> _builtins.str:
         """
-        ID of the key.
+        (String) ID of the key.
         """
         return pulumi.get(self, "key_id")
 
@@ -77,7 +77,7 @@ class GetKeyVersionsResult:
     @pulumi.getter
     def versions(self) -> Sequence['outputs.GetKeyVersionsVersionResult']:
         """
-        A list of KMS KeyVersions. Each element contains the following attributes:
+        A list of KMS KeyVersions.
         """
         return pulumi.get(self, "versions")
 
@@ -102,7 +102,7 @@ def get_key_versions(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
 
-    > NOTE: Available in v1.85.0+
+    > **NOTE:** Available since v1.85.0+
 
     ## Example Usage
 
@@ -141,7 +141,7 @@ def get_key_versions_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
 
-    > NOTE: Available in v1.85.0+
+    > **NOTE:** Available since v1.85.0+
 
     ## Example Usage
 

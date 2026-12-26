@@ -13,27 +13,36 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OtsBackupPlanRule {
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     private @Nullable String backupType;
     /**
-     * @return Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+     * @return Whether to disable the backup task. Valid values: `true`, `false`.
      * 
      */
     private @Nullable Boolean disabled;
     /**
      * @return Backup retention days, the minimum is 1.
      * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      */
     private @Nullable String retention;
     /**
-     * @return The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+     * @return The name of the backup rule.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
      * 
      */
     private @Nullable String ruleName;
     /**
      * @return Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
@@ -41,14 +50,16 @@ public final class OtsBackupPlanRule {
 
     private OtsBackupPlanRule() {}
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
      * 
      */
     public Optional<String> backupType() {
         return Optional.ofNullable(this.backupType);
     }
     /**
-     * @return Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+     * @return Whether to disable the backup task. Valid values: `true`, `false`.
      * 
      */
     public Optional<Boolean> disabled() {
@@ -57,12 +68,16 @@ public final class OtsBackupPlanRule {
     /**
      * @return Backup retention days, the minimum is 1.
      * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      */
     public Optional<String> retention() {
         return Optional.ofNullable(this.retention);
     }
     /**
-     * @return The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+     * @return The name of the backup rule.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
      * 
      */
     public Optional<String> ruleName() {
@@ -70,6 +85,9 @@ public final class OtsBackupPlanRule {
     }
     /**
      * @return Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * 
+     * &gt; **NOTE:** Required while sourceType equals `OTS_TABLE`.
+     * 
      * - `startTime` Backup start time, UNIX time seconds.
      * 
      */

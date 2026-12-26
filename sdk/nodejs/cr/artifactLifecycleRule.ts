@@ -107,7 +107,7 @@ export class ArtifactLifecycleRule extends pulumi.CustomResource {
     }
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly artifactLifecycleRuleId: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class ArtifactLifecycleRule extends pulumi.CustomResource {
      */
     declare public readonly auto: pulumi.Output<boolean>;
     /**
-     * Creation time.
+     * (Int) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -123,7 +123,7 @@ export class ArtifactLifecycleRule extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * Change time.
+     * (Int) Change time.
      */
     declare public /*out*/ readonly modifiedTime: pulumi.Output<number>;
     /**
@@ -205,7 +205,7 @@ export class ArtifactLifecycleRule extends pulumi.CustomResource {
  */
 export interface ArtifactLifecycleRuleState {
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     artifactLifecycleRuleId?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +213,7 @@ export interface ArtifactLifecycleRuleState {
      */
     auto?: pulumi.Input<boolean | undefined>;
     /**
-     * Creation time.
+     * (Int) Creation time.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface ArtifactLifecycleRuleState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * Change time.
+     * (Int) Change time.
      */
     modifiedTime?: pulumi.Input<number | undefined>;
     /**

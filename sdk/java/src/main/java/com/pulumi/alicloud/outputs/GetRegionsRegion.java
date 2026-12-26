@@ -11,32 +11,40 @@ import java.util.Objects;
 @CustomType
 public final class GetRegionsRegion {
     /**
-     * @return ID of the region.
+     * @return (String) ID of the region.
      * 
      */
     private String id;
     /**
-     * @return Name of the region in the local language.
+     * @return (String) Name of the region in the local language.
      * 
      */
     private String localName;
+    /**
+     * @return (String) ID of the region.
+     * 
+     */
     private String regionId;
 
     private GetRegionsRegion() {}
     /**
-     * @return ID of the region.
+     * @return (String) ID of the region.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Name of the region in the local language.
+     * @return (String) Name of the region in the local language.
      * 
      */
     public String localName() {
         return this.localName;
     }
+    /**
+     * @return (String) ID of the region.
+     * 
+     */
     public String regionId() {
         return this.regionId;
     }

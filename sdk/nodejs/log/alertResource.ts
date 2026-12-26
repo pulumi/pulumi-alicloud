@@ -81,7 +81,7 @@ export class AlertResource extends pulumi.CustomResource {
      */
     declare public readonly project: pulumi.Output<string | undefined>;
     /**
-     * The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+     * The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -128,7 +128,7 @@ export interface AlertResourceState {
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+     * The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -146,7 +146,7 @@ export interface AlertResourceArgs {
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+     * The type of alert resources, must be user or project, `user` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
      */
     type: pulumi.Input<string>;
 }

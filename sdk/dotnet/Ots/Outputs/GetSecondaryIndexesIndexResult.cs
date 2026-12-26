@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Ots.Outputs
         /// </summary>
         public readonly ImmutableArray<string> DefinedColumns;
         /// <summary>
-        /// The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
+        /// (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The index name of the OTS Table which could not be changed.
+        /// (String) The index name of the OTS Table which could not be changed.
         /// </summary>
         public readonly string IndexName;
         /// <summary>
-        /// The index type of the OTS Table which could not be changed.
+        /// (String) The index type of the OTS Table which could not be changed.
         /// </summary>
         public readonly string IndexType;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Ots.Outputs
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// A list of primary keys for index, referenced from Table's primary keys or predefined columns.
+        /// (List) A list of primary keys for index, referenced from Table's primary keys or predefined columns.
         /// </summary>
         public readonly ImmutableArray<string> PrimaryKeys;
         /// <summary>

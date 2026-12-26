@@ -17,14 +17,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     public static final EdgeContainerAppState Empty = new EdgeContainerAppState();
 
     /**
-     * The time when the application was created.
+     * (String) The time when the application was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the application was created.
+     * @return (String) The time when the application was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -47,14 +47,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+     * The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
      * 
      */
     @Import(name="healthCheckFailTimes")
     private @Nullable Output<Integer> healthCheckFailTimes;
 
     /**
-     * @return The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+     * @return The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
      * 
      */
     public Optional<Output<Integer>> healthCheckFailTimes() {
@@ -136,14 +136,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: &#34;/&#34;.
+     * The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
      * 
      */
     @Import(name="healthCheckPort")
     private @Nullable Output<Integer> healthCheckPort;
 
     /**
-     * @return The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: &#34;/&#34;.
+     * @return The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
      * 
      */
     public Optional<Output<Integer>> healthCheckPort() {
@@ -166,14 +166,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+     * The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
      * 
      */
     @Import(name="healthCheckTimeout")
     private @Nullable Output<Integer> healthCheckTimeout;
 
     /**
-     * @return The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+     * @return The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
      * 
      */
     public Optional<Output<Integer>> healthCheckTimeout() {
@@ -181,14 +181,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The remarks. This parameter is empty by default.
+     * The health check type. Supported values:
      * 
      */
     @Import(name="healthCheckType")
     private @Nullable Output<String> healthCheckType;
 
     /**
-     * @return The remarks. This parameter is empty by default.
+     * @return The health check type. Supported values:
      * 
      */
     public Optional<Output<String>> healthCheckType() {
@@ -217,14 +217,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+     * The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
      * 
      */
     @Import(name="remarks")
     private @Nullable Output<String> remarks;
 
     /**
-     * @return The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+     * @return The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
      * 
      */
     public Optional<Output<String>> remarks() {
@@ -247,14 +247,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the application.
+     * (String) The status of the application.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the application.
+     * @return (String) The status of the application.
      * 
      */
     public Optional<Output<String>> status() {
@@ -262,14 +262,14 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The server port. Valid values: 1 to 65535.
+     * The server port. Valid values: `1` to `65535`.
      * 
      */
     @Import(name="targetPort")
     private @Nullable Output<Integer> targetPort;
 
     /**
-     * @return The server port. Valid values: 1 to 65535.
+     * @return The server port. Valid values: `1` to `65535`.
      * 
      */
     public Optional<Output<Integer>> targetPort() {
@@ -316,7 +316,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the application was created.
+         * @param createTime (String) The time when the application was created.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the application was created.
+         * @param createTime (String) The time when the application was created.
          * 
          * @return builder
          * 
@@ -358,7 +358,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckFailTimes The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+         * @param healthCheckFailTimes The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckFailTimes The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+         * @param healthCheckFailTimes The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckPort The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: &#34;/&#34;.
+         * @param healthCheckPort The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckPort The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: &#34;/&#34;.
+         * @param healthCheckPort The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
          * 
          * @return builder
          * 
@@ -519,7 +519,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckTimeout The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+         * @param healthCheckTimeout The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
          * 
          * @return builder
          * 
@@ -530,7 +530,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckTimeout The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+         * @param healthCheckTimeout The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckType The remarks. This parameter is empty by default.
+         * @param healthCheckType The health check type. Supported values:
          * 
          * @return builder
          * 
@@ -551,7 +551,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param healthCheckType The remarks. This parameter is empty by default.
+         * @param healthCheckType The health check type. Supported values:
          * 
          * @return builder
          * 
@@ -588,7 +588,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param remarks The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+         * @param remarks The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
          * 
          * @return builder
          * 
@@ -599,7 +599,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param remarks The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+         * @param remarks The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
          * 
          * @return builder
          * 
@@ -630,7 +630,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the application.
+         * @param status (String) The status of the application.
          * 
          * @return builder
          * 
@@ -641,7 +641,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the application.
+         * @param status (String) The status of the application.
          * 
          * @return builder
          * 
@@ -651,7 +651,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetPort The server port. Valid values: 1 to 65535.
+         * @param targetPort The server port. Valid values: `1` to `65535`.
          * 
          * @return builder
          * 
@@ -662,7 +662,7 @@ public final class EdgeContainerAppState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param targetPort The server port. Valid values: 1 to 65535.
+         * @param targetPort The server port. Valid values: `1` to `65535`.
          * 
          * @return builder
          * 

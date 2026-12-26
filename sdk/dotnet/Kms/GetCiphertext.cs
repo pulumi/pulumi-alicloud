@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Kms
         /// 
         /// &gt; **NOTE:** Available since v1.63.0.
         /// 
-        /// &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+        /// &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
         /// 
         /// ## Example Usage
         /// 
@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.Kms
         /// 
         /// &gt; **NOTE:** Available since v1.63.0.
         /// 
-        /// &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+        /// &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
         /// 
         /// ## Example Usage
         /// 
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Kms
         /// 
         /// &gt; **NOTE:** Available since v1.63.0.
         /// 
-        /// &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+        /// &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
         /// 
         /// ## Example Usage
         /// 
@@ -209,7 +209,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetCiphertextResult
     {
         /// <summary>
-        /// The ciphertext of the data key encrypted with the primary CMK version.
+        /// (String) The ciphertext of the data key encrypted with the primary CMK version.
         /// </summary>
         public readonly string CiphertextBlob;
         public readonly ImmutableDictionary<string, string>? EncryptionContext;

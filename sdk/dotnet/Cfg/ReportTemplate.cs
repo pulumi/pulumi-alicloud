@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.Cfg
     public partial class ReportTemplate : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Report Format
+        /// Report Format. Valid values: `Excel`.
         /// </summary>
         [Output("reportFileFormats")]
         public Output<string?> ReportFileFormats { get; private set; } = null!;
@@ -107,12 +107,14 @@ namespace Pulumi.AliCloud.Cfg
         /// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
         /// 
         /// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-        /// - Execute at 0 o'clock every day: 0 0 0 * *?
+        /// 
+        /// - Execute at 0 o'clock every day: 0 0 0 **?
         /// - Every Monday at 15: 30: 0 30 15? * MON
         /// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
         /// 
         /// Among them:
         /// -"*" Indicates any value
+        /// 
         /// - What-? Used for day and week fields, indicating that no specific value is specified
         /// - MON means Monday
         /// 
@@ -174,7 +176,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class ReportTemplateArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Report Format
+        /// Report Format. Valid values: `Excel`.
         /// </summary>
         [Input("reportFileFormats")]
         public Input<string>? ReportFileFormats { get; set; }
@@ -219,12 +221,14 @@ namespace Pulumi.AliCloud.Cfg
         /// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
         /// 
         /// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-        /// - Execute at 0 o'clock every day: 0 0 0 * *?
+        /// 
+        /// - Execute at 0 o'clock every day: 0 0 0 **?
         /// - Every Monday at 15: 30: 0 30 15? * MON
         /// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
         /// 
         /// Among them:
         /// -"*" Indicates any value
+        /// 
         /// - What-? Used for day and week fields, indicating that no specific value is specified
         /// - MON means Monday
         /// 
@@ -244,7 +248,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class ReportTemplateState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Report Format
+        /// Report Format. Valid values: `Excel`.
         /// </summary>
         [Input("reportFileFormats")]
         public Input<string>? ReportFileFormats { get; set; }
@@ -289,12 +293,14 @@ namespace Pulumi.AliCloud.Cfg
         /// Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
         /// 
         /// The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-        /// - Execute at 0 o'clock every day: 0 0 0 * *?
+        /// 
+        /// - Execute at 0 o'clock every day: 0 0 0 **?
         /// - Every Monday at 15: 30: 0 30 15? * MON
         /// - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
         /// 
         /// Among them:
         /// -"*" Indicates any value
+        /// 
         /// - What-? Used for day and week fields, indicating that no specific value is specified
         /// - MON means Monday
         /// 

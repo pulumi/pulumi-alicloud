@@ -36,7 +36,7 @@ class LogtailConfigArgs:
         :param pulumi.Input[_builtins.str] project_name: Project name
         :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
         :param pulumi.Input[_builtins.str] input_detail: The detailed configuration entered by logtail.
-        :param pulumi.Input[_builtins.str] input_type: Method of log entry
+        :param pulumi.Input[_builtins.str] input_type: Method of log entry. Valid values: `plugin`, `file`.
         :param pulumi.Input[_builtins.int] last_modify_time: Last modification time, unix timestamp
         :param pulumi.Input[_builtins.str] log_sample: Sample log
         :param pulumi.Input[_builtins.str] logtail_config_name: The name of the resource
@@ -101,7 +101,7 @@ class LogtailConfigArgs:
     @pulumi.getter(name="inputType")
     def input_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Method of log entry
+        Method of log entry. Valid values: `plugin`, `file`.
         """
         return pulumi.get(self, "input_type")
 
@@ -187,7 +187,7 @@ class _LogtailConfigState:
 
         :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
         :param pulumi.Input[_builtins.str] input_detail: The detailed configuration entered by logtail.
-        :param pulumi.Input[_builtins.str] input_type: Method of log entry
+        :param pulumi.Input[_builtins.str] input_type: Method of log entry. Valid values: `plugin`, `file`.
         :param pulumi.Input[_builtins.int] last_modify_time: Last modification time, unix timestamp
         :param pulumi.Input[_builtins.str] log_sample: Sample log
         :param pulumi.Input[_builtins.str] logtail_config_name: The name of the resource
@@ -242,7 +242,7 @@ class _LogtailConfigState:
     @pulumi.getter(name="inputType")
     def input_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Method of log entry
+        Method of log entry. Valid values: `plugin`, `file`.
         """
         return pulumi.get(self, "input_type")
 
@@ -430,7 +430,7 @@ class LogtailConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
         :param pulumi.Input[_builtins.str] input_detail: The detailed configuration entered by logtail.
-        :param pulumi.Input[_builtins.str] input_type: Method of log entry
+        :param pulumi.Input[_builtins.str] input_type: Method of log entry. Valid values: `plugin`, `file`.
         :param pulumi.Input[_builtins.int] last_modify_time: Last modification time, unix timestamp
         :param pulumi.Input[_builtins.str] log_sample: Sample log
         :param pulumi.Input[_builtins.str] logtail_config_name: The name of the resource
@@ -603,7 +603,7 @@ class LogtailConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
         :param pulumi.Input[_builtins.str] input_detail: The detailed configuration entered by logtail.
-        :param pulumi.Input[_builtins.str] input_type: Method of log entry
+        :param pulumi.Input[_builtins.str] input_type: Method of log entry. Valid values: `plugin`, `file`.
         :param pulumi.Input[_builtins.int] last_modify_time: Last modification time, unix timestamp
         :param pulumi.Input[_builtins.str] log_sample: Sample log
         :param pulumi.Input[_builtins.str] logtail_config_name: The name of the resource
@@ -670,7 +670,7 @@ class LogtailConfig(pulumi.CustomResource):
     @pulumi.getter(name="inputType")
     def input_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Method of log entry
+        Method of log entry. Valid values: `plugin`, `file`.
         """
         return pulumi.get(self, "input_type")
 

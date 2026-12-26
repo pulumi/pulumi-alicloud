@@ -131,7 +131,7 @@ export class DbInstanceEndpoint extends pulumi.CustomResource {
     }
 
     /**
-     * The internal endpoint.
+     * (String) The internal endpoint.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -143,11 +143,11 @@ export class DbInstanceEndpoint extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceEndpointDescription: pulumi.Output<string>;
     /**
-     * The Endpoint ID of the instance.
+     * (String) The Endpoint ID of the instance.
      */
     declare public /*out*/ readonly dbInstanceEndpointId: pulumi.Output<string>;
     /**
-     * The type of the endpoint.
+     * (String) The type of the endpoint.
      */
     declare public /*out*/ readonly dbInstanceEndpointType: pulumi.Output<string>;
     /**
@@ -155,19 +155,19 @@ export class DbInstanceEndpoint extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      */
     declare public /*out*/ readonly ipType: pulumi.Output<string>;
     /**
-     * The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      */
     declare public readonly nodeItems: pulumi.Output<outputs.rds.DbInstanceEndpointNodeItem[]>;
     /**
-     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      */
     declare public readonly port: pulumi.Output<string>;
     /**
-     * The IP address of the internal endpoint.
+     * (String) The IP address of the internal endpoint.
      */
     declare public /*out*/ readonly privateIpAddress: pulumi.Output<string>;
     /**
@@ -247,7 +247,7 @@ export class DbInstanceEndpoint extends pulumi.CustomResource {
  */
 export interface DbInstanceEndpointState {
     /**
-     * The internal endpoint.
+     * (String) The internal endpoint.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -259,11 +259,11 @@ export interface DbInstanceEndpointState {
      */
     dbInstanceEndpointDescription?: pulumi.Input<string | undefined>;
     /**
-     * The Endpoint ID of the instance.
+     * (String) The Endpoint ID of the instance.
      */
     dbInstanceEndpointId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the endpoint.
+     * (String) The type of the endpoint.
      */
     dbInstanceEndpointType?: pulumi.Input<string | undefined>;
     /**
@@ -271,19 +271,19 @@ export interface DbInstanceEndpointState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      */
     ipType?: pulumi.Input<string | undefined>;
     /**
-     * The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      */
     nodeItems?: pulumi.Input<pulumi.Input<inputs.rds.DbInstanceEndpointNodeItem>[] | undefined>;
     /**
-     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      */
     port?: pulumi.Input<string | undefined>;
     /**
-     * The IP address of the internal endpoint.
+     * (String) The IP address of the internal endpoint.
      */
     privateIpAddress?: pulumi.Input<string | undefined>;
     /**
@@ -313,11 +313,11 @@ export interface DbInstanceEndpointArgs {
      */
     dbInstanceId: pulumi.Input<string>;
     /**
-     * The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      */
     nodeItems: pulumi.Input<pulumi.Input<inputs.rds.DbInstanceEndpointNodeItem>[]>;
     /**
-     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      */
     port: pulumi.Input<string>;
     /**

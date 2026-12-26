@@ -66,7 +66,7 @@ class _ImageState:
 
         :param pulumi.Input[_builtins.str] image_name: The image name.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] status: The status of the mirror.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the mirror.
         """
         if image_name is not None:
             pulumi.set(__self__, "image_name", image_name)
@@ -103,7 +103,7 @@ class _ImageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the mirror.
+        (String) The status of the mirror.
         """
         return pulumi.get(self, "status")
 
@@ -295,7 +295,7 @@ class Image(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] image_name: The image name.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
-        :param pulumi.Input[_builtins.str] status: The status of the mirror.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the mirror.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -338,7 +338,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the mirror.
+        (String) The status of the mirror.
         """
         return pulumi.get(self, "status")
 

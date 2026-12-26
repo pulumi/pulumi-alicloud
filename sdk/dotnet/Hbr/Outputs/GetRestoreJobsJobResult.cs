@@ -14,99 +14,111 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetRestoreJobsJobResult
     {
         /// <summary>
-        /// The actual size of Snapshot.
+        /// (String) The actual size of Snapshot.
         /// </summary>
         public readonly string ActualBytes;
         /// <summary>
-        /// The actual number of files.
+        /// (String) The actual number of files.
         /// </summary>
         public readonly string ActualItems;
         /// <summary>
-        /// The size of restore job recovered.
+        /// (String) The size of restore job recovered.
         /// </summary>
         public readonly string BytesDone;
         /// <summary>
-        /// The total size of restore job recovered.
+        /// (String) The total size of restore job recovered.
         /// </summary>
         public readonly string BytesTotal;
         /// <summary>
-        /// The completion time of restore Job.
+        /// (String) The completion time of restore Job.
         /// </summary>
         public readonly string CompleteTime;
         /// <summary>
-        /// The creation time of restore job.
+        /// (String) The creation time of restore job.
         /// </summary>
         public readonly string CreateTime;
+        /// <summary>
+        /// (String) The error file of the recovery task.
+        /// </summary>
         public readonly string ErrorFile;
         /// <summary>
-        /// The error message of recovery task execution.
+        /// (String) The error message of recovery task execution.
         /// </summary>
         public readonly string ErrorMessage;
         /// <summary>
-        /// The expiration time of restore job. Unix Time in seconds.
+        /// (String) The expiration time of restore job. Unix Time in seconds.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the restore job.
+        /// (String) The ID of the restore job.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The number of items restore job recovered.
+        /// (String) The number of items restore job recovered.
         /// </summary>
         public readonly string ItemsDone;
         /// <summary>
-        /// The total number of items restore job recovered.
+        /// (String) The total number of items restore job recovered.
         /// </summary>
         public readonly string ItemsTotal;
         /// <summary>
-        /// Recovery Options.
+        /// (String) Recovery Options.
         /// </summary>
         public readonly string Options;
+        /// <summary>
+        /// (String) The parent ID of the restore job.
+        /// </summary>
         public readonly string ParentId;
         /// <summary>
-        /// The recovery progress.
+        /// (Int) The recovery progress.
         /// </summary>
         public readonly int Progress;
         /// <summary>
-        /// The ID of restore job.
+        /// (String) The ID of restore job.
         /// </summary>
         public readonly string RestoreJobId;
         /// <summary>
-        /// The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
+        /// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
         /// </summary>
         public readonly string RestoreType;
         /// <summary>
-        /// The hashcode of Snapshot.
+        /// (String) The hashcode of Snapshot.
         /// </summary>
         public readonly string SnapshotHash;
         /// <summary>
-        /// The ID of Snapshot.
+        /// (String) The ID of Snapshot.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+        /// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// The start time of restore job. Unix Time in Seconds.
+        /// (String) The start time of restore job. Unix Time in Seconds.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// The status of restore job.
+        /// The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The name of target ofo OSS bucket.
+        /// The name of target OSS bucket.
         /// </summary>
         public readonly string TargetBucket;
+        /// <summary>
+        /// (String) The target client ID.
+        /// </summary>
         public readonly string TargetClientId;
         /// <summary>
-        /// The creation time of destination file system.
+        /// (String) The creation time of destination file system.
         /// </summary>
         public readonly string TargetCreateTime;
+        /// <summary>
+        /// (String) The target data source ID.
+        /// </summary>
         public readonly string TargetDataSourceId;
         /// <summary>
-        /// The ID of destination file system.
+        /// Valid while `SourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
         /// </summary>
         public readonly string TargetFileSystemId;
         /// <summary>
@@ -114,19 +126,19 @@ namespace Pulumi.AliCloud.Hbr.Outputs
         /// </summary>
         public readonly string TargetInstanceId;
         /// <summary>
-        /// The target file path of ECS instance.
+        /// (String) The target file path of ECS instance.
         /// </summary>
         public readonly string TargetPath;
         /// <summary>
-        /// The file prefix of target OSS object.
+        /// (String) The file prefix of target OSS object.
         /// </summary>
         public readonly string TargetPrefix;
         /// <summary>
-        /// The update Time of restore job. Unix Time in Seconds.
+        /// (String) The update Time of restore job. Unix Time in Seconds.
         /// </summary>
         public readonly string UpdatedTime;
         /// <summary>
-        /// The ID of backup vault.
+        /// The list of backup vault IDs.
         /// </summary>
         public readonly string VaultId;
 

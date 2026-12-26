@@ -13,7 +13,7 @@ import (
 
 // This data source provides available alarm resources.
 //
-// > **NOTE** Available in 1.72.0+
+// > **NOTE:** Available since v1.72.0+.
 func GetAlarms(ctx *pulumi.Context, args *GetAlarmsArgs, opts ...pulumi.InvokeOption) (*GetAlarmsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetAlarmsResult
@@ -28,7 +28,7 @@ func GetAlarms(ctx *pulumi.Context, args *GetAlarmsArgs, opts ...pulumi.InvokeOp
 type GetAlarmsArgs struct {
 	// A list of alarm IDs.
 	Ids []string `pulumi:"ids"`
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType *string `pulumi:"metricType"`
 	// A regex string to filter resulting alarms by name.
 	NameRegex *string `pulumi:"nameRegex"`
@@ -40,19 +40,19 @@ type GetAlarmsArgs struct {
 
 // A collection of values returned by getAlarms.
 type GetAlarmsResult struct {
-	// A list of alarms. Each element contains the following attributes:
+	// A list of alarms.
 	Alarms []GetAlarmsAlarm `pulumi:"alarms"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of alarm ids.
+	// (List) A list of alarm ids.
 	Ids []string `pulumi:"ids"`
-	// The type for the alarm's associated metric.
+	// (String) The type for the alarm's associated metric.
 	MetricType *string `pulumi:"metricType"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of alarm names.
+	// (List) A list of alarm names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The scaling group associated with this alarm.
+	// (String) The scaling group associated with this alarm.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
 }
 
@@ -65,7 +65,7 @@ func GetAlarmsOutput(ctx *pulumi.Context, args GetAlarmsOutputArgs, opts ...pulu
 type GetAlarmsOutputArgs struct {
 	// A list of alarm IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType pulumi.StringPtrInput `pulumi:"metricType"`
 	// A regex string to filter resulting alarms by name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
@@ -94,7 +94,7 @@ func (o GetAlarmsResultOutput) ToGetAlarmsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// A list of alarms. Each element contains the following attributes:
+// A list of alarms.
 func (o GetAlarmsResultOutput) Alarms() GetAlarmsAlarmArrayOutput {
 	return o.ApplyT(func(v GetAlarmsResult) []GetAlarmsAlarm { return v.Alarms }).(GetAlarmsAlarmArrayOutput)
 }
@@ -104,12 +104,12 @@ func (o GetAlarmsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of alarm ids.
+// (List) A list of alarm ids.
 func (o GetAlarmsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlarmsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The type for the alarm's associated metric.
+// (String) The type for the alarm's associated metric.
 func (o GetAlarmsResultOutput) MetricType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlarmsResult) *string { return v.MetricType }).(pulumi.StringPtrOutput)
 }
@@ -118,7 +118,7 @@ func (o GetAlarmsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlarmsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of alarm names.
+// (List) A list of alarm names.
 func (o GetAlarmsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlarmsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -127,7 +127,7 @@ func (o GetAlarmsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlarmsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The scaling group associated with this alarm.
+// (String) The scaling group associated with this alarm.
 func (o GetAlarmsResultOutput) ScalingGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlarmsResult) *string { return v.ScalingGroupId }).(pulumi.StringPtrOutput)
 }

@@ -9,21 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.168.0+.
- *
- * ## Example Usage
- *
- * Basic Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const ids = alicloud.ecs.getEcsInvocations({
- *     ids: ["example-id"],
- * });
- * export const ecsInvocationId1 = ids.then(ids => ids.invocations?.[0]?.id);
- * ```
+ * > **NOTE:** Available since v1.168.0.
  */
 export function getEcsInvocations(args?: GetEcsInvocationsArgs, opts?: pulumi.InvokeOptions): Promise<GetEcsInvocationsResult> {
     args = args || {};
@@ -52,7 +38,7 @@ export interface GetEcsInvocationsArgs {
      */
     contentEncoding?: string;
     /**
-     * A list of Invocation IDs.
+     * A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
      */
     ids?: string[];
     /**
@@ -71,6 +57,9 @@ export interface GetEcsInvocationsArgs {
  * A collection of values returned by getEcsInvocations.
  */
 export interface GetEcsInvocationsResult {
+    /**
+     * (String) The ID of the command.
+     */
     readonly commandId?: string;
     readonly contentEncoding?: string;
     /**
@@ -78,7 +67,13 @@ export interface GetEcsInvocationsResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * A list of Ecs Invocations.
+     */
     readonly invocations: outputs.ecs.GetEcsInvocationsInvocation[];
+    /**
+     * (String) The overall execution state of the command.
+     */
     readonly invokeStatus?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
@@ -87,21 +82,7 @@ export interface GetEcsInvocationsResult {
 /**
  * This data source provides the Ecs Invocations of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.168.0+.
- *
- * ## Example Usage
- *
- * Basic Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const ids = alicloud.ecs.getEcsInvocations({
- *     ids: ["example-id"],
- * });
- * export const ecsInvocationId1 = ids.then(ids => ids.invocations?.[0]?.id);
- * ```
+ * > **NOTE:** Available since v1.168.0.
  */
 export function getEcsInvocationsOutput(args?: GetEcsInvocationsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetEcsInvocationsResult> {
     args = args || {};
@@ -130,7 +111,7 @@ export interface GetEcsInvocationsOutputArgs {
      */
     contentEncoding?: pulumi.Input<string | undefined>;
     /**
-     * A list of Invocation IDs.
+     * A list of Invocation IDs. When `ids` is specified, each invocation is queried one by one to fetch its command output, and the returned invocations follow the order of the given `ids`; `pageNumber` has no effect in this case.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

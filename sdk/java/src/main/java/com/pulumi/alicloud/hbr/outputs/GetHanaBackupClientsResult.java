@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetHanaBackupClientsResult {
     /**
-     * @return The ID of the backup client.
+     * @return (String) The ID of the backup client.
      * 
      */
     private @Nullable String clientId;
     /**
-     * @return The ID of the SAP HANA instance.
+     * @return (String) The ID of the SAP HANA instance.
      * 
      */
     private @Nullable String clusterId;
     /**
-     * @return A list of Hana Backup Clients. Each element contains the following attributes:
+     * @return A list of Hana Backup Clients.
      * 
      */
     private List<GetHanaBackupClientsHanaBackupClient> hanaBackupClients;
@@ -40,33 +40,33 @@ public final class GetHanaBackupClientsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The status of the backup client.
+     * @return (String) The status of the backup client.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the backup vault.
+     * @return (String) The ID of the backup vault.
      * 
      */
     private String vaultId;
 
     private GetHanaBackupClientsResult() {}
     /**
-     * @return The ID of the backup client.
+     * @return (String) The ID of the backup client.
      * 
      */
     public Optional<String> clientId() {
         return Optional.ofNullable(this.clientId);
     }
     /**
-     * @return The ID of the SAP HANA instance.
+     * @return (String) The ID of the SAP HANA instance.
      * 
      */
     public Optional<String> clusterId() {
         return Optional.ofNullable(this.clusterId);
     }
     /**
-     * @return A list of Hana Backup Clients. Each element contains the following attributes:
+     * @return A list of Hana Backup Clients.
      * 
      */
     public List<GetHanaBackupClientsHanaBackupClient> hanaBackupClients() {
@@ -92,14 +92,14 @@ public final class GetHanaBackupClientsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The status of the backup client.
+     * @return (String) The status of the backup client.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the backup vault.
+     * @return (String) The ID of the backup vault.
      * 
      */
     public String vaultId() {

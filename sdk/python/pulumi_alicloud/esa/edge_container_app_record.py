@@ -82,7 +82,7 @@ class _EdgeContainerAppRecordState:
         Input properties used for looking up and filtering EdgeContainerAppRecord resources.
 
         :param pulumi.Input[_builtins.str] app_id: The application ID
-        :param pulumi.Input[_builtins.str] create_time: The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] record_name: The associated domain name.
         :param pulumi.Input[_builtins.str] site_id: The website ID.
         """
@@ -111,7 +111,7 @@ class _EdgeContainerAppRecordState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -345,7 +345,7 @@ class EdgeContainerAppRecord(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_id: The application ID
-        :param pulumi.Input[_builtins.str] create_time: The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] record_name: The associated domain name.
         :param pulumi.Input[_builtins.str] site_id: The website ID.
         """
@@ -385,7 +385,7 @@ class EdgeContainerAppRecord(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 

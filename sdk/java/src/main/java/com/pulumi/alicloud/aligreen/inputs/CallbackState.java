@@ -78,14 +78,14 @@ public final class CallbackState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the Callback.
+     * (String) The creation time of the Callback.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the Callback.
+     * @return (String) The creation time of the Callback.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -241,7 +241,7 @@ public final class CallbackState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the Callback.
+         * @param createTime (String) The creation time of the Callback.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class CallbackState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the Callback.
+         * @param createTime (String) The creation time of the Callback.
          * 
          * @return builder
          * 

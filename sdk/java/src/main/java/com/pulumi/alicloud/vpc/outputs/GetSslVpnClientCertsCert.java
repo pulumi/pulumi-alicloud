@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetSslVpnClientCertsCert {
     /**
-     * @return The time of creation.
+     * @return (String) The time of creation.
      * 
      */
     private String createTime;
     /**
-     * @return The expiration time of the client certificate.
+     * @return (Int) The expiration time of the client certificate.
      * 
      */
     private Integer endTime;
     /**
-     * @return ID of the SSL-VPN client certificate.
+     * @return (String) ID of the SSL-VPN client certificate.
      * 
      */
     private String id;
     /**
-     * @return The name of the SSL-VPN client certificate.
+     * @return (String) The name of the SSL-VPN client certificate.
      * 
      */
     private String name;
@@ -37,35 +37,35 @@ public final class GetSslVpnClientCertsCert {
      */
     private String sslVpnServerId;
     /**
-     * @return The status of the client certificate. valid value:expiring-soon, normal, expired.
+     * @return (String) The status of the client certificate. valid values: `expiring-soon`, `normal` and `expired`.
      * 
      */
     private String status;
 
     private GetSslVpnClientCertsCert() {}
     /**
-     * @return The time of creation.
+     * @return (String) The time of creation.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The expiration time of the client certificate.
+     * @return (Int) The expiration time of the client certificate.
      * 
      */
     public Integer endTime() {
         return this.endTime;
     }
     /**
-     * @return ID of the SSL-VPN client certificate.
+     * @return (String) ID of the SSL-VPN client certificate.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the SSL-VPN client certificate.
+     * @return (String) The name of the SSL-VPN client certificate.
      * 
      */
     public String name() {
@@ -79,7 +79,7 @@ public final class GetSslVpnClientCertsCert {
         return this.sslVpnServerId;
     }
     /**
-     * @return The status of the client certificate. valid value:expiring-soon, normal, expired.
+     * @return (String) The status of the client certificate. valid values: `expiring-soon`, `normal` and `expired`.
      * 
      */
     public String status() {

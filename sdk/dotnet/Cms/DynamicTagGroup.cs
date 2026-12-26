@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<ImmutableArray<Outputs.DynamicTagGroupMatchExpress>> MatchExpresses { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Dynamic Tag Group.
+        /// (String) The status of the Dynamic Tag Group.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Cms
         }
 
         /// <summary>
-        /// The status of the Dynamic Tag Group.
+        /// (String) The status of the Dynamic Tag Group.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

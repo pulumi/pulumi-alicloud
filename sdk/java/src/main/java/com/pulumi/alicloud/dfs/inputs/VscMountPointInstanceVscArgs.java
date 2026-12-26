@@ -16,14 +16,14 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
     public static final VscMountPointInstanceVscArgs Empty = new VscMountPointInstanceVscArgs();
 
     /**
-     * VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+     * (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
      * 
      */
     @Import(name="vscId")
     private @Nullable Output<String> vscId;
 
     /**
-     * @return VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+     * @return (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
      * 
      */
     public Optional<Output<String>> vscId() {
@@ -31,14 +31,14 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * VSC Mount status.
+     * (String) VSC Mount status.
      * 
      */
     @Import(name="vscStatus")
     private @Nullable Output<String> vscStatus;
 
     /**
-     * @return VSC Mount status.
+     * @return (String) VSC Mount status.
      * 
      */
     public Optional<Output<String>> vscStatus() {
@@ -46,14 +46,14 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The VSC type.
+     * (String) The VSC type.
      * 
      */
     @Import(name="vscType")
     private @Nullable Output<String> vscType;
 
     /**
-     * @return The VSC type.
+     * @return (String) The VSC type.
      * 
      */
     public Optional<Output<String>> vscType() {
@@ -87,7 +87,7 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vscId VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+         * @param vscId (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vscId VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+         * @param vscId (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vscStatus VSC Mount status.
+         * @param vscStatus (String) VSC Mount status.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vscStatus VSC Mount status.
+         * @param vscStatus (String) VSC Mount status.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vscType The VSC type.
+         * @param vscType (String) The VSC type.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class VscMountPointInstanceVscArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vscType The VSC type.
+         * @param vscType (String) The VSC type.
          * 
          * @return builder
          * 

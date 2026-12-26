@@ -32,7 +32,7 @@ class AlbServerGroupAttachmentArgs:
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Alb Server Group.
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         """
         pulumi.set(__self__, "alb_server_group_id", alb_server_group_id)
         pulumi.set(__self__, "port", port)
@@ -94,7 +94,7 @@ class AlbServerGroupAttachmentArgs:
     def force_attach(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-        server group from scaling group. Default to false.
+        server group from scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_attach")
 
@@ -116,7 +116,7 @@ class _AlbServerGroupAttachmentState:
 
         :param pulumi.Input[_builtins.str] alb_server_group_id: ID of Alb Server Group.
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         :param pulumi.Input[_builtins.int] port: The port will be used for Alb Server Group backend server.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Alb Server Group.
@@ -149,7 +149,7 @@ class _AlbServerGroupAttachmentState:
     def force_attach(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-        server group from scaling group. Default to false.
+        server group from scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_attach")
 
@@ -302,7 +302,7 @@ class AlbServerGroupAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alb_server_group_id: ID of Alb Server Group.
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         :param pulumi.Input[_builtins.int] port: The port will be used for Alb Server Group backend server.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Alb Server Group.
@@ -471,7 +471,7 @@ class AlbServerGroupAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alb_server_group_id: ID of Alb Server Group.
         :param pulumi.Input[_builtins.bool] force_attach: If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-               server group from scaling group. Default to false.
+               server group from scaling group. Default to `false`.
         :param pulumi.Input[_builtins.int] port: The port will be used for Alb Server Group backend server.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[_builtins.int] weight: The weight of an ECS instance attached to the Alb Server Group.
@@ -516,7 +516,7 @@ class AlbServerGroupAttachment(pulumi.CustomResource):
     def force_attach(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-        server group from scaling group. Default to false.
+        server group from scaling group. Default to `false`.
         """
         return pulumi.get(self, "force_attach")
 

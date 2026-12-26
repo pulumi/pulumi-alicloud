@@ -160,8 +160,8 @@ class _EcsKeyPairState:
         """
         Input properties used for looking up and filtering EcsKeyPair resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.237.0) The time when the key pair was created.
-        :param pulumi.Input[_builtins.str] finger_print: The fingerprint of the key pair.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.237.0) The time when the key pair was created.
+        :param pulumi.Input[_builtins.str] finger_print: (String) The fingerprint of the key pair.
         :param pulumi.Input[_builtins.str] key_file: The key file.
         :param pulumi.Input[_builtins.str] key_name: Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
                
@@ -198,7 +198,7 @@ class _EcsKeyPairState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.237.0) The time when the key pair was created.
+        (String, Available since v1.237.0) The time when the key pair was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -210,7 +210,7 @@ class _EcsKeyPairState:
     @pulumi.getter(name="fingerPrint")
     def finger_print(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The fingerprint of the key pair.
+        (String) The fingerprint of the key pair.
         """
         return pulumi.get(self, "finger_print")
 
@@ -348,7 +348,13 @@ class EcsKeyPair(pulumi.CustomResource):
 
         ## Import
 
-        ECS Key Pair can be imported using the id, e.g.
+        ### Identity Schema
+
+        #### Required
+
+        * `key_pair_name` (String) The name of the key pair.
+
+        ECS Key Pair can be imported using the `id`, e.g.
 
         ```sh
         $ pulumi import alicloud:ecs/ecsKeyPair:EcsKeyPair example <id>
@@ -401,7 +407,13 @@ class EcsKeyPair(pulumi.CustomResource):
 
         ## Import
 
-        ECS Key Pair can be imported using the id, e.g.
+        ### Identity Schema
+
+        #### Required
+
+        * `key_pair_name` (String) The name of the key pair.
+
+        ECS Key Pair can be imported using the `id`, e.g.
 
         ```sh
         $ pulumi import alicloud:ecs/ecsKeyPair:EcsKeyPair example <id>
@@ -474,8 +486,8 @@ class EcsKeyPair(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.237.0) The time when the key pair was created.
-        :param pulumi.Input[_builtins.str] finger_print: The fingerprint of the key pair.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.237.0) The time when the key pair was created.
+        :param pulumi.Input[_builtins.str] finger_print: (String) The fingerprint of the key pair.
         :param pulumi.Input[_builtins.str] key_file: The key file.
         :param pulumi.Input[_builtins.str] key_name: Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
                
@@ -529,7 +541,7 @@ class EcsKeyPair(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.237.0) The time when the key pair was created.
+        (String, Available since v1.237.0) The time when the key pair was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -537,7 +549,7 @@ class EcsKeyPair(pulumi.CustomResource):
     @pulumi.getter(name="fingerPrint")
     def finger_print(self) -> pulumi.Output[_builtins.str]:
         """
-        The fingerprint of the key pair.
+        (String) The fingerprint of the key pair.
         """
         return pulumi.get(self, "finger_print")
 

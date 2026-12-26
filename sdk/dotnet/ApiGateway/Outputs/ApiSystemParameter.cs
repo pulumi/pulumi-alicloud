@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
     public sealed class ApiSystemParameter
     {
         /// <summary>
-        /// System parameter location; values: 'HEAD' and 'QUERY'.
+        /// System parameter location; values: `HEAD` and `QUERY`.
         /// </summary>
         public readonly string In;
         /// <summary>

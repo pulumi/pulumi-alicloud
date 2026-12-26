@@ -20,19 +20,19 @@ public final class GetAntiBruteForceRulesResult {
      */
     private String id;
     /**
-     * @return A list of Anti Brute Force Rule IDs.
+     * @return (List) A list of Anti Brute Force Rule IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Anti Brute Force Rules.
+     * @return (List) A list of name of Anti Brute Force Rules.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Anti Brute Force Rule Entries. Each element contains the following attributes:
+     * @return A list of Anti Brute Force Rule Entries.
      * 
      */
     private List<GetAntiBruteForceRulesRule> rules;
@@ -46,7 +46,7 @@ public final class GetAntiBruteForceRulesResult {
         return this.id;
     }
     /**
-     * @return A list of Anti Brute Force Rule IDs.
+     * @return (List) A list of Anti Brute Force Rule IDs.
      * 
      */
     public List<String> ids() {
@@ -56,7 +56,7 @@ public final class GetAntiBruteForceRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Anti Brute Force Rules.
+     * @return (List) A list of name of Anti Brute Force Rules.
      * 
      */
     public List<String> names() {
@@ -66,7 +66,7 @@ public final class GetAntiBruteForceRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Anti Brute Force Rule Entries. Each element contains the following attributes:
+     * @return A list of Anti Brute Force Rule Entries.
      * 
      */
     public List<GetAntiBruteForceRulesRule> rules() {

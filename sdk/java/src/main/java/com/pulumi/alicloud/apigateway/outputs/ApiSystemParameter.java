@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class ApiSystemParameter {
     /**
-     * @return System parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * @return System parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     private String in;
@@ -28,7 +28,7 @@ public final class ApiSystemParameter {
 
     private ApiSystemParameter() {}
     /**
-     * @return System parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * @return System parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     public String in() {

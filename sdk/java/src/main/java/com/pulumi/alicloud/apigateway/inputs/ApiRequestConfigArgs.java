@@ -17,14 +17,14 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
     public static final ApiRequestConfigArgs Empty = new ApiRequestConfigArgs();
 
     /**
-     * The body format of the api, which support the values of &#39;STREAM&#39; and &#39;FORM&#39;.
+     * The body format of the api, which support the values of `STREAM` and `FORM`.
      * 
      */
     @Import(name="bodyFormat")
     private @Nullable Output<String> bodyFormat;
 
     /**
-     * @return The body format of the api, which support the values of &#39;STREAM&#39; and &#39;FORM&#39;.
+     * @return The body format of the api, which support the values of `STREAM` and `FORM`.
      * 
      */
     public Optional<Output<String>> bodyFormat() {
@@ -32,14 +32,14 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The method of the api, including &#39;GET&#39;,&#39;POST&#39;,&#39;PUT&#39; etc.
+     * The method of the api, including `GET`,`POST`,`PUT` etc.
      * 
      */
     @Import(name="method", required=true)
     private Output<String> method;
 
     /**
-     * @return The method of the api, including &#39;GET&#39;,&#39;POST&#39;,&#39;PUT&#39; etc.
+     * @return The method of the api, including `GET`,`POST`,`PUT` etc.
      * 
      */
     public Output<String> method() {
@@ -47,14 +47,14 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The mode of the parameters between request parameters and service parameters, which support the values of &#39;MAPPING&#39; and &#39;PASSTHROUGH&#39;.
+     * The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
      * 
      */
     @Import(name="mode", required=true)
     private Output<String> mode;
 
     /**
-     * @return The mode of the parameters between request parameters and service parameters, which support the values of &#39;MAPPING&#39; and &#39;PASSTHROUGH&#39;.
+     * @return The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
      * 
      */
     public Output<String> mode() {
@@ -77,14 +77,14 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The protocol of api which supports values of &#39;HTTP&#39;,&#39;HTTPS&#39; or &#39;HTTP,HTTPS&#39;.
+     * The protocol of api which supports values of `HTTP`,`HTTPS` or &#39;HTTP,HTTPS&#39;.
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return The protocol of api which supports values of &#39;HTTP&#39;,&#39;HTTPS&#39; or &#39;HTTP,HTTPS&#39;.
+     * @return The protocol of api which supports values of `HTTP`,`HTTPS` or &#39;HTTP,HTTPS&#39;.
      * 
      */
     public Output<String> protocol() {
@@ -120,7 +120,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bodyFormat The body format of the api, which support the values of &#39;STREAM&#39; and &#39;FORM&#39;.
+         * @param bodyFormat The body format of the api, which support the values of `STREAM` and `FORM`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bodyFormat The body format of the api, which support the values of &#39;STREAM&#39; and &#39;FORM&#39;.
+         * @param bodyFormat The body format of the api, which support the values of `STREAM` and `FORM`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param method The method of the api, including &#39;GET&#39;,&#39;POST&#39;,&#39;PUT&#39; etc.
+         * @param method The method of the api, including `GET`,`POST`,`PUT` etc.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param method The method of the api, including &#39;GET&#39;,&#39;POST&#39;,&#39;PUT&#39; etc.
+         * @param method The method of the api, including `GET`,`POST`,`PUT` etc.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mode The mode of the parameters between request parameters and service parameters, which support the values of &#39;MAPPING&#39; and &#39;PASSTHROUGH&#39;.
+         * @param mode The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mode The mode of the parameters between request parameters and service parameters, which support the values of &#39;MAPPING&#39; and &#39;PASSTHROUGH&#39;.
+         * @param mode The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocol The protocol of api which supports values of &#39;HTTP&#39;,&#39;HTTPS&#39; or &#39;HTTP,HTTPS&#39;.
+         * @param protocol The protocol of api which supports values of `HTTP`,`HTTPS` or &#39;HTTP,HTTPS&#39;.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class ApiRequestConfigArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param protocol The protocol of api which supports values of &#39;HTTP&#39;,&#39;HTTPS&#39; or &#39;HTTP,HTTPS&#39;.
+         * @param protocol The protocol of api which supports values of `HTTP`,`HTTPS` or &#39;HTTP,HTTPS&#39;.
          * 
          * @return builder
          * 

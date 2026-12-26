@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
  *
- * > **NOTE:** Available in v1.116.0+
+ * > **NOTE:** Available since v1.116.0+
  *
  * ## Example Usage
  *
@@ -58,7 +58,7 @@ export interface GetServiceResult {
     readonly id: string;
     readonly password: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -67,7 +67,7 @@ export interface GetServiceResult {
  *
  * For information about Container Registry (CR) and how to use it, see [What is Container Registry (CR)](https://www.alibabacloud.com/help/en/doc-detail/142759.htm).
  *
- * > **NOTE:** Available in v1.116.0+
+ * > **NOTE:** Available since v1.116.0+
  *
  * ## Example Usage
  *

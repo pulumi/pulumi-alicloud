@@ -17,14 +17,14 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
     public static final HadoopDataSourceState Empty = new HadoopDataSourceState();
 
     /**
-     * Creation time
+     * (String) Creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -47,14 +47,14 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The data source ID.
+     * (Int) The data source ID.
      * 
      */
     @Import(name="dataSourceId")
     private @Nullable Output<Integer> dataSourceId;
 
     /**
-     * @return The data source ID.
+     * @return (Int) The data source ID.
      * 
      */
     public Optional<Output<Integer>> dataSourceId() {
@@ -79,10 +79,10 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
     /**
      * The type of the data source. Valid values:
      * 
-     * *   mysql
+     * * mysql
      * - postgresql
      * 
-     * *   hdfs
+     * * hdfs
      * - hive
      * 
      */
@@ -92,10 +92,10 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
     /**
      * @return The type of the data source. Valid values:
      * 
-     * *   mysql
+     * * mysql
      * - postgresql
      * 
-     * *   hdfs
+     * * hdfs
      * - hive
      * 
      */
@@ -228,14 +228,14 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Data Source Status
+     * (String) Data Source Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Data Source Status
+     * @return (String) Data Source Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -296,7 +296,7 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId (Int) The data source ID.
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId (Int) The data source ID.
          * 
          * @return builder
          * 
@@ -382,10 +382,10 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         /**
          * @param dataSourceType The type of the data source. Valid values:
          * 
-         * *   mysql
+         * * mysql
          * - postgresql
          * 
-         * *   hdfs
+         * * hdfs
          * - hive
          * 
          * @return builder
@@ -399,10 +399,10 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         /**
          * @param dataSourceType The type of the data source. Valid values:
          * 
-         * *   mysql
+         * * mysql
          * - postgresql
          * 
-         * *   hdfs
+         * * hdfs
          * - hive
          * 
          * @return builder
@@ -585,7 +585,7 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status Data Source Status
+         * @param status (String) Data Source Status
          * 
          * @return builder
          * 
@@ -596,7 +596,7 @@ public final class HadoopDataSourceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status Data Source Status
+         * @param status (String) Data Source Status
          * 
          * @return builder
          * 

@@ -97,7 +97,7 @@ export class SecretParameter extends pulumi.CustomResource {
      */
     declare public readonly constraints: pulumi.Output<string | undefined>;
     /**
-     * Parameter creation time
+     * (String) Parameter creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -195,7 +195,7 @@ export interface SecretParameterState {
      */
     constraints?: pulumi.Input<string | undefined>;
     /**
-     * Parameter creation time
+     * (String) Parameter creation time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

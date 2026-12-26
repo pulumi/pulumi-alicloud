@@ -78,14 +78,14 @@ type GetIndustrialPidProjectsResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Pid Project names.
+	// (List) A list of Pid Project names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of Pid Organization.
+	// (String) The ID of Pid Organization.
 	PidOrganizationId *string `pulumi:"pidOrganizationId"`
-	// The name of Pid Project.
+	// (String) The name of Pid Project.
 	PidProjectName *string `pulumi:"pidProjectName"`
-	// A list of Brain Industrial Pid Projects. Each element contains the following attributes:
+	// A list of Brain Industrial Pid Projects.
 	Projects []GetIndustrialPidProjectsProject `pulumi:"projects"`
 }
 
@@ -140,7 +140,7 @@ func (o GetIndustrialPidProjectsResultOutput) NameRegex() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetIndustrialPidProjectsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Pid Project names.
+// (List) A list of Pid Project names.
 func (o GetIndustrialPidProjectsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndustrialPidProjectsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -149,17 +149,17 @@ func (o GetIndustrialPidProjectsResultOutput) OutputFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetIndustrialPidProjectsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of Pid Organization.
+// (String) The ID of Pid Organization.
 func (o GetIndustrialPidProjectsResultOutput) PidOrganizationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIndustrialPidProjectsResult) *string { return v.PidOrganizationId }).(pulumi.StringPtrOutput)
 }
 
-// The name of Pid Project.
+// (String) The name of Pid Project.
 func (o GetIndustrialPidProjectsResultOutput) PidProjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIndustrialPidProjectsResult) *string { return v.PidProjectName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Brain Industrial Pid Projects. Each element contains the following attributes:
+// A list of Brain Industrial Pid Projects.
 func (o GetIndustrialPidProjectsResultOutput) Projects() GetIndustrialPidProjectsProjectArrayOutput {
 	return o.ApplyT(func(v GetIndustrialPidProjectsResult) []GetIndustrialPidProjectsProject { return v.Projects }).(GetIndustrialPidProjectsProjectArrayOutput)
 }

@@ -32,21 +32,14 @@ namespace Pulumi.AliCloud.Slb
     /// using System.Linq;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
-    /// using Random = Pulumi.Random;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = new Random.Integer("default", new()
-    ///     {
-    ///         Min = 10000,
-    ///         Max = 99999,
-    ///     });
-    /// 
     ///     var listener = new AliCloud.Slb.ApplicationLoadBalancer("listener", new()
     ///     {
-    ///         LoadBalancerName = $"{name}-{@default.Result}",
+    ///         LoadBalancerName = name,
     ///         InternetChargeType = "PayByTraffic",
     ///         AddressType = "internet",
     ///         InstanceChargeType = "PayByCLCU",
@@ -54,7 +47,7 @@ namespace Pulumi.AliCloud.Slb
     /// 
     ///     var listenerAcl = new AliCloud.Slb.Acl("listener", new()
     ///     {
-    ///         Name = $"{name}-{@default.Result}",
+    ///         Name = name,
     ///         IpVersion = "ipv4",
     ///     });
     /// 
@@ -93,18 +86,22 @@ namespace Pulumi.AliCloud.Slb
     ///         IdleTimeout = 30,
     ///     });
     /// 
-    ///     var first = new AliCloud.Slb.AclEntryAttachment("first", new()
+    ///     var @default = new AliCloud.Slb.AclEntryAttachment("default", new()
     ///     {
     ///         AclId = listenerAcl.Id,
-    ///         Entry = "10.10.10.0/24",
-    ///         Comment = "first",
-    ///     });
-    /// 
-    ///     var second = new AliCloud.Slb.AclEntryAttachment("second", new()
-    ///     {
-    ///         AclId = listenerAcl.Id,
-    ///         Entry = "168.10.10.0/24",
-    ///         Comment = "second",
+    ///         Entries = new[]
+    ///         {
+    ///             new AliCloud.Slb.Inputs.AclEntryAttachmentEntryArgs
+    ///             {
+    ///                 Entry = "10.10.10.0/24",
+    ///                 Comment = "first",
+    ///             },
+    ///             new AliCloud.Slb.Inputs.AclEntryAttachmentEntryArgs
+    ///             {
+    ///                 Entry = "168.10.10.0/24",
+    ///                 Comment = "second",
+    ///             },
+    ///         },
     ///     });
     /// 
     /// });
@@ -120,7 +117,7 @@ namespace Pulumi.AliCloud.Slb
     /// $ pulumi import alicloud:slb/listener:Listener example &lt;load_balancer_id&gt;:&lt;protocol&gt;:&lt;frontend_port&gt;
     /// ```
     /// 
-    /// **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
+    /// &gt; **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
     /// 
     /// ```sh
     /// $ pulumi import alicloud:slb/listener:Listener example &lt;load_balancer_id&gt;:&lt;frontend_port&gt;
@@ -150,6 +147,12 @@ namespace Pulumi.AliCloud.Slb
 
         [Output("caCertificateId")]
         public Output<string?> CaCertificateId { get; private set; } = null!;
+
+        [Output("connectionDrain")]
+        public Output<string> ConnectionDrain { get; private set; } = null!;
+
+        [Output("connectionDrainTimeout")]
+        public Output<int> ConnectionDrainTimeout { get; private set; } = null!;
 
         [Output("cookie")]
         public Output<string?> Cookie { get; private set; } = null!;
@@ -187,6 +190,9 @@ namespace Pulumi.AliCloud.Slb
         [Output("healthCheckDomain")]
         public Output<string?> HealthCheckDomain { get; private set; } = null!;
 
+        [Output("healthCheckExp")]
+        public Output<string> HealthCheckExp { get; private set; } = null!;
+
         [Output("healthCheckHttpCode")]
         public Output<string> HealthCheckHttpCode { get; private set; } = null!;
 
@@ -195,6 +201,9 @@ namespace Pulumi.AliCloud.Slb
 
         [Output("healthCheckMethod")]
         public Output<string> HealthCheckMethod { get; private set; } = null!;
+
+        [Output("healthCheckReq")]
+        public Output<string> HealthCheckReq { get; private set; } = null!;
 
         [Output("healthCheckTimeout")]
         public Output<int?> HealthCheckTimeout { get; private set; } = null!;
@@ -250,6 +259,9 @@ namespace Pulumi.AliCloud.Slb
 
         [Output("stickySessionType")]
         public Output<string?> StickySessionType { get; private set; } = null!;
+
+        [Output("synProxy")]
+        public Output<string> SynProxy { get; private set; } = null!;
 
         [Output("tlsCipherPolicy")]
         public Output<string?> TlsCipherPolicy { get; private set; } = null!;
@@ -336,6 +348,12 @@ namespace Pulumi.AliCloud.Slb
         [Input("caCertificateId")]
         public Input<string>? CaCertificateId { get; set; }
 
+        [Input("connectionDrain")]
+        public Input<string>? ConnectionDrain { get; set; }
+
+        [Input("connectionDrainTimeout")]
+        public Input<int>? ConnectionDrainTimeout { get; set; }
+
         [Input("cookie")]
         public Input<string>? Cookie { get; set; }
 
@@ -372,6 +390,9 @@ namespace Pulumi.AliCloud.Slb
         [Input("healthCheckDomain")]
         public Input<string>? HealthCheckDomain { get; set; }
 
+        [Input("healthCheckExp")]
+        public Input<string>? HealthCheckExp { get; set; }
+
         [Input("healthCheckHttpCode")]
         public Input<string>? HealthCheckHttpCode { get; set; }
 
@@ -380,6 +401,9 @@ namespace Pulumi.AliCloud.Slb
 
         [Input("healthCheckMethod")]
         public Input<string>? HealthCheckMethod { get; set; }
+
+        [Input("healthCheckReq")]
+        public Input<string>? HealthCheckReq { get; set; }
 
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }
@@ -436,6 +460,9 @@ namespace Pulumi.AliCloud.Slb
         [Input("stickySessionType")]
         public Input<string>? StickySessionType { get; set; }
 
+        [Input("synProxy")]
+        public Input<string>? SynProxy { get; set; }
+
         [Input("tlsCipherPolicy")]
         public Input<string>? TlsCipherPolicy { get; set; }
 
@@ -483,6 +510,12 @@ namespace Pulumi.AliCloud.Slb
         [Input("caCertificateId")]
         public Input<string>? CaCertificateId { get; set; }
 
+        [Input("connectionDrain")]
+        public Input<string>? ConnectionDrain { get; set; }
+
+        [Input("connectionDrainTimeout")]
+        public Input<int>? ConnectionDrainTimeout { get; set; }
+
         [Input("cookie")]
         public Input<string>? Cookie { get; set; }
 
@@ -519,6 +552,9 @@ namespace Pulumi.AliCloud.Slb
         [Input("healthCheckDomain")]
         public Input<string>? HealthCheckDomain { get; set; }
 
+        [Input("healthCheckExp")]
+        public Input<string>? HealthCheckExp { get; set; }
+
         [Input("healthCheckHttpCode")]
         public Input<string>? HealthCheckHttpCode { get; set; }
 
@@ -527,6 +563,9 @@ namespace Pulumi.AliCloud.Slb
 
         [Input("healthCheckMethod")]
         public Input<string>? HealthCheckMethod { get; set; }
+
+        [Input("healthCheckReq")]
+        public Input<string>? HealthCheckReq { get; set; }
 
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }
@@ -582,6 +621,9 @@ namespace Pulumi.AliCloud.Slb
 
         [Input("stickySessionType")]
         public Input<string>? StickySessionType { get; set; }
+
+        [Input("synProxy")]
+        public Input<string>? SynProxy { get; set; }
 
         [Input("tlsCipherPolicy")]
         public Input<string>? TlsCipherPolicy { get; set; }

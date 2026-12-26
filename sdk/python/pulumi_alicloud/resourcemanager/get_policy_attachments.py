@@ -63,7 +63,7 @@ class GetPolicyAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetPolicyAttachmentsAttachmentResult']:
         """
-        A list of Resource Manager Policy Attachment. Each element contains the following attributes:
+        A list of Resource Manager Policy Attachment.
         """
         return pulumi.get(self, "attachments")
 
@@ -79,7 +79,7 @@ class GetPolicyAttachmentsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Resource Manager Policy Attachment IDs.
+        (List) A list of Resource Manager Policy Attachment IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -97,7 +97,7 @@ class GetPolicyAttachmentsResult:
     @pulumi.getter(name="policyName")
     def policy_name(self) -> Optional[_builtins.str]:
         """
-        The name of the policy.
+        (String) The name of the policy.
         """
         return pulumi.get(self, "policy_name")
 
@@ -105,7 +105,7 @@ class GetPolicyAttachmentsResult:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> Optional[_builtins.str]:
         """
-        The type of the policy.
+        (String) The type of the policy.
         """
         return pulumi.get(self, "policy_type")
 
@@ -113,7 +113,7 @@ class GetPolicyAttachmentsResult:
     @pulumi.getter(name="principalName")
     def principal_name(self) -> Optional[_builtins.str]:
         """
-        The name of the object to which the policy is attached.
+        (String) The name of the object to which the policy is attached.
         """
         return pulumi.get(self, "principal_name")
 
@@ -121,7 +121,7 @@ class GetPolicyAttachmentsResult:
     @pulumi.getter(name="principalType")
     def principal_type(self) -> Optional[_builtins.str]:
         """
-        The type of the object to which the policy is attached.
+        (String) The type of the object to which the policy is attached.
         """
         return pulumi.get(self, "principal_type")
 
@@ -129,7 +129,7 @@ class GetPolicyAttachmentsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
+        (String) The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -163,7 +163,7 @@ def get_policy_attachments(language: Optional[_builtins.str] = None,
     """
     This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.93.0+.
+    > **NOTE:** Available since v1.93.0+.
 
     ## Example Usage
 
@@ -217,7 +217,7 @@ def get_policy_attachments_output(language: pulumi.Input[Optional[_builtins.str]
     """
     This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.93.0+.
+    > **NOTE:** Available since v1.93.0+.
 
     ## Example Usage
 

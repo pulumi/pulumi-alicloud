@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetLifecycleHooksResult {
     /**
-     * @return A list of lifecycle hooks. Each element contains the following attributes:
+     * @return A list of lifecycle hooks.
      * 
      */
     private List<GetLifecycleHooksHook> hooks;
@@ -25,26 +25,26 @@ public final class GetLifecycleHooksResult {
      */
     private String id;
     /**
-     * @return A list of lifecycle hook ids.
+     * @return (List) A list of lifecycle hook ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of lifecycle hook names.
+     * @return (List) A list of lifecycle hook names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     private @Nullable String scalingGroupId;
 
     private GetLifecycleHooksResult() {}
     /**
-     * @return A list of lifecycle hooks. Each element contains the following attributes:
+     * @return A list of lifecycle hooks.
      * 
      */
     public List<GetLifecycleHooksHook> hooks() {
@@ -58,7 +58,7 @@ public final class GetLifecycleHooksResult {
         return this.id;
     }
     /**
-     * @return A list of lifecycle hook ids.
+     * @return (List) A list of lifecycle hook ids.
      * 
      */
     public List<String> ids() {
@@ -68,7 +68,7 @@ public final class GetLifecycleHooksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of lifecycle hook names.
+     * @return (List) A list of lifecycle hook names.
      * 
      */
     public List<String> names() {
@@ -78,7 +78,7 @@ public final class GetLifecycleHooksResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ID of the scaling group.
+     * @return (String) ID of the scaling group.
      * 
      */
     public Optional<String> scalingGroupId() {

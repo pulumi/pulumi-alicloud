@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetHttpsBasicConfigurationsConfiguration {
     /**
-     * @return Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+     * @return (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
      * 
      */
     private String ciphersuite;
     /**
-     * @return Cipher suite group.
+     * @return (String) Cipher suite group.
      * 
      */
     private String ciphersuiteGroup;
@@ -32,37 +32,37 @@ public final class GetHttpsBasicConfigurationsConfiguration {
      */
     private String configType;
     /**
-     * @return Whether to enable HTTP2.
+     * @return (String) Whether to enable HTTP2.
      * 
      */
     private String http2;
     /**
-     * @return Whether to enable HTTP3.
+     * @return (String) Whether to enable HTTP3.
      * 
      */
     private String http3;
     /**
-     * @return Whether to enable HTTPS.
+     * @return (String) Whether to enable HTTPS.
      * 
      */
     private String https;
     /**
-     * @return The ID of the Https Basic Configuration.
+     * @return (String) The ID of the Https Basic Configuration.
      * 
      */
     private String id;
     /**
-     * @return Whether to enable OCSP.
+     * @return (String) Whether to enable OCSP.
      * 
      */
     private String ocspStapling;
     /**
-     * @return Rule content.
+     * @return (String) Rule content.
      * 
      */
     private String rule;
     /**
-     * @return Rule switch.
+     * @return (String) Rule switch.
      * 
      */
     private String ruleEnable;
@@ -72,41 +72,41 @@ public final class GetHttpsBasicConfigurationsConfiguration {
      */
     private String ruleName;
     /**
-     * @return The rule execution order prioritizes lower numerical values.
+     * @return (Int) The rule execution order prioritizes lower numerical values.
      * 
      */
     private Integer sequence;
     /**
-     * @return Whether to enable TLS1.0.
+     * @return (String) Whether to enable TLS1.0.
      * 
      */
     private String tls10;
     /**
-     * @return Whether to enable TLS1.1.
+     * @return (String) Whether to enable TLS1.1.
      * 
      */
     private String tls11;
     /**
-     * @return Whether to enable TLS1.2.
+     * @return (String) Whether to enable TLS1.2.
      * 
      */
     private String tls12;
     /**
-     * @return Whether to enable TLS1.3.
+     * @return (String) Whether to enable TLS1.3.
      * 
      */
     private String tls13;
 
     private GetHttpsBasicConfigurationsConfiguration() {}
     /**
-     * @return Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+     * @return (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
      * 
      */
     public String ciphersuite() {
         return this.ciphersuite;
     }
     /**
-     * @return Cipher suite group.
+     * @return (String) Cipher suite group.
      * 
      */
     public String ciphersuiteGroup() {
@@ -127,49 +127,49 @@ public final class GetHttpsBasicConfigurationsConfiguration {
         return this.configType;
     }
     /**
-     * @return Whether to enable HTTP2.
+     * @return (String) Whether to enable HTTP2.
      * 
      */
     public String http2() {
         return this.http2;
     }
     /**
-     * @return Whether to enable HTTP3.
+     * @return (String) Whether to enable HTTP3.
      * 
      */
     public String http3() {
         return this.http3;
     }
     /**
-     * @return Whether to enable HTTPS.
+     * @return (String) Whether to enable HTTPS.
      * 
      */
     public String https() {
         return this.https;
     }
     /**
-     * @return The ID of the Https Basic Configuration.
+     * @return (String) The ID of the Https Basic Configuration.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to enable OCSP.
+     * @return (String) Whether to enable OCSP.
      * 
      */
     public String ocspStapling() {
         return this.ocspStapling;
     }
     /**
-     * @return Rule content.
+     * @return (String) Rule content.
      * 
      */
     public String rule() {
         return this.rule;
     }
     /**
-     * @return Rule switch.
+     * @return (String) Rule switch.
      * 
      */
     public String ruleEnable() {
@@ -183,35 +183,35 @@ public final class GetHttpsBasicConfigurationsConfiguration {
         return this.ruleName;
     }
     /**
-     * @return The rule execution order prioritizes lower numerical values.
+     * @return (Int) The rule execution order prioritizes lower numerical values.
      * 
      */
     public Integer sequence() {
         return this.sequence;
     }
     /**
-     * @return Whether to enable TLS1.0.
+     * @return (String) Whether to enable TLS1.0.
      * 
      */
     public String tls10() {
         return this.tls10;
     }
     /**
-     * @return Whether to enable TLS1.1.
+     * @return (String) Whether to enable TLS1.1.
      * 
      */
     public String tls11() {
         return this.tls11;
     }
     /**
-     * @return Whether to enable TLS1.2.
+     * @return (String) Whether to enable TLS1.2.
      * 
      */
     public String tls12() {
         return this.tls12;
     }
     /**
-     * @return Whether to enable TLS1.3.
+     * @return (String) Whether to enable TLS1.3.
      * 
      */
     public String tls13() {

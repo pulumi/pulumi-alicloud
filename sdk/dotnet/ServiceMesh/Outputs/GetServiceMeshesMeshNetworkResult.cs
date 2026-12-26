@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshNetworkResult
     {
         /// <summary>
-        /// The ID of the Security group
+        /// (String) The ID of the Security group
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The list of Virtual Switch.
+        /// (List) The list of Virtual Switch.
         /// </summary>
         public readonly ImmutableArray<string> VswitcheLists;
 

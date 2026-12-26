@@ -12,37 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetLifecycleHooksHook {
     /**
-     * @return Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+     * @return (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
      * 
      */
     private String defaultResult;
     /**
-     * @return Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter.
+     * @return (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter.
      * 
      */
     private Integer heartbeatTimeout;
     /**
-     * @return ID of the lifecycle hook.
+     * @return (String) ID of the lifecycle hook.
      * 
      */
     private String id;
     /**
-     * @return Type of Scaling activity attached to lifecycle hook.
+     * @return (String) Type of Scaling activity attached to lifecycle hook.
      * 
      */
     private String lifecycleTransition;
     /**
-     * @return Name of the lifecycle hook.
+     * @return (String) Name of the lifecycle hook.
      * 
      */
     private String name;
     /**
-     * @return The Arn of notification target.
+     * @return (String) The Arn of notification target.
      * 
      */
     private String notificationArn;
     /**
-     * @return Additional information that you want to include when Auto Scaling sends a message to the notification target.
+     * @return (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
      * 
      */
     private String notificationMetadata;
@@ -54,49 +54,49 @@ public final class GetLifecycleHooksHook {
 
     private GetLifecycleHooksHook() {}
     /**
-     * @return Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+     * @return (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
      * 
      */
     public String defaultResult() {
         return this.defaultResult;
     }
     /**
-     * @return Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter.
+     * @return (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter.
      * 
      */
     public Integer heartbeatTimeout() {
         return this.heartbeatTimeout;
     }
     /**
-     * @return ID of the lifecycle hook.
+     * @return (String) ID of the lifecycle hook.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Type of Scaling activity attached to lifecycle hook.
+     * @return (String) Type of Scaling activity attached to lifecycle hook.
      * 
      */
     public String lifecycleTransition() {
         return this.lifecycleTransition;
     }
     /**
-     * @return Name of the lifecycle hook.
+     * @return (String) Name of the lifecycle hook.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The Arn of notification target.
+     * @return (String) The Arn of notification target.
      * 
      */
     public String notificationArn() {
         return this.notificationArn;
     }
     /**
-     * @return Additional information that you want to include when Auto Scaling sends a message to the notification target.
+     * @return (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
      * 
      */
     public String notificationMetadata() {

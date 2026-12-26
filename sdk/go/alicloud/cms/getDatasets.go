@@ -115,13 +115,13 @@ type GetDatasetsArgs struct {
 // A collection of values returned by getDatasets.
 type GetDatasetsResult struct {
 	DatasetNameRegex *string `pulumi:"datasetNameRegex"`
-	// A list of Cms Datasets. Each element contains the following attributes:
+	// A list of Cms Datasets.
 	Datasets []GetDatasetsDataset `pulumi:"datasets"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of the workspace to which the dataset belongs.
+	// (String) The name of the workspace to which the dataset belongs.
 	Workspace string `pulumi:"workspace"`
 }
 
@@ -165,7 +165,7 @@ func (o GetDatasetsResultOutput) DatasetNameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDatasetsResult) *string { return v.DatasetNameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Cms Datasets. Each element contains the following attributes:
+// A list of Cms Datasets.
 func (o GetDatasetsResultOutput) Datasets() GetDatasetsDatasetArrayOutput {
 	return o.ApplyT(func(v GetDatasetsResult) []GetDatasetsDataset { return v.Datasets }).(GetDatasetsDatasetArrayOutput)
 }
@@ -183,7 +183,7 @@ func (o GetDatasetsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDatasetsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of the workspace to which the dataset belongs.
+// (String) The name of the workspace to which the dataset belongs.
 func (o GetDatasetsResultOutput) Workspace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDatasetsResult) string { return v.Workspace }).(pulumi.StringOutput)
 }

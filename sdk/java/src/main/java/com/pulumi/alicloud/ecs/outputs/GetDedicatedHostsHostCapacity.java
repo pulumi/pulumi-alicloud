@@ -13,110 +13,110 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedHostsHostCapacity {
     /**
-     * @return The remaining local disk capacity. Unit: GiB.
+     * @return (Int) The remaining local disk capacity. Unit: GiB.
      * 
      */
     private Integer availableLocalStorage;
     /**
-     * @return The remaining memory capacity, unit: GiB.
+     * @return (Float) The remaining memory capacity, unit: GiB.
      * 
      */
     private Double availableMemory;
     /**
-     * @return The number of remaining vCPU cores.
+     * @return (Int) The number of remaining vCPU cores.
      * 
      */
     private Integer availableVcpus;
     /**
-     * @return The number of available virtual GPUs.
+     * @return (Int) The number of available virtual GPUs.
      * 
      */
     private Integer availableVgpus;
     /**
-     * @return Local disk type.
+     * @return (String) Local disk type.
      * 
      */
     private String localStorageCategory;
     /**
-     * @return The total capacity of the local disk, in GiB.
+     * @return (Int) The total capacity of the local disk, in GiB.
      * 
      */
     private Integer totalLocalStorage;
     /**
-     * @return The total memory capacity, unit: GiB.
+     * @return (Float) The total memory capacity, unit: GiB.
      * 
      */
     private Double totalMemory;
     /**
-     * @return The total number of vCPU cores.
+     * @return (Int) The total number of vCPU cores.
      * 
      */
     private Integer totalVcpus;
     /**
-     * @return The total number of virtual GPUs.
+     * @return (Int) The total number of virtual GPUs.
      * 
      */
     private Integer totalVgpus;
 
     private GetDedicatedHostsHostCapacity() {}
     /**
-     * @return The remaining local disk capacity. Unit: GiB.
+     * @return (Int) The remaining local disk capacity. Unit: GiB.
      * 
      */
     public Integer availableLocalStorage() {
         return this.availableLocalStorage;
     }
     /**
-     * @return The remaining memory capacity, unit: GiB.
+     * @return (Float) The remaining memory capacity, unit: GiB.
      * 
      */
     public Double availableMemory() {
         return this.availableMemory;
     }
     /**
-     * @return The number of remaining vCPU cores.
+     * @return (Int) The number of remaining vCPU cores.
      * 
      */
     public Integer availableVcpus() {
         return this.availableVcpus;
     }
     /**
-     * @return The number of available virtual GPUs.
+     * @return (Int) The number of available virtual GPUs.
      * 
      */
     public Integer availableVgpus() {
         return this.availableVgpus;
     }
     /**
-     * @return Local disk type.
+     * @return (String) Local disk type.
      * 
      */
     public String localStorageCategory() {
         return this.localStorageCategory;
     }
     /**
-     * @return The total capacity of the local disk, in GiB.
+     * @return (Int) The total capacity of the local disk, in GiB.
      * 
      */
     public Integer totalLocalStorage() {
         return this.totalLocalStorage;
     }
     /**
-     * @return The total memory capacity, unit: GiB.
+     * @return (Float) The total memory capacity, unit: GiB.
      * 
      */
     public Double totalMemory() {
         return this.totalMemory;
     }
     /**
-     * @return The total number of vCPU cores.
+     * @return (Int) The total number of vCPU cores.
      * 
      */
     public Integer totalVcpus() {
         return this.totalVcpus;
     }
     /**
-     * @return The total number of virtual GPUs.
+     * @return (Int) The total number of virtual GPUs.
      * 
      */
     public Integer totalVgpus() {

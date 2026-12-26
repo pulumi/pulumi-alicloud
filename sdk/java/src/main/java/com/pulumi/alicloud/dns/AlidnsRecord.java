@@ -119,14 +119,14 @@ public class AlidnsRecord extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.lang);
     }
     /**
-     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      * 
      */
     @Export(name="line", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> line;
 
     /**
-     * @return The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * @return The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      * 
      */
     public Output<Optional<String>> line() {
@@ -161,28 +161,28 @@ public class AlidnsRecord extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.remark);
     }
     /**
-     * Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
+     * Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
      * 
      */
     @Export(name="rr", refs={String.class}, tree="[0]")
     private Output<String> rr;
 
     /**
-     * @return Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
+     * @return Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `{@literal @}`, and must not begin or end with `-`.
      * 
      */
     public Output<String> rr() {
         return this.rr;
     }
     /**
-     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> status;
 
     /**
-     * @return The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+     * @return The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
      * 
      */
     public Output<Optional<String>> status() {

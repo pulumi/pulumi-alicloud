@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPluginClassesResult {
     /**
-     * @return A list of Plugin Class. Each element contains the following attributes:
+     * @return A list of Plugin Class.
      * 
      */
     private List<GetPluginClassesClass> classes;
@@ -29,20 +29,20 @@ public final class GetPluginClassesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Plugin Classes.
+     * @return (List) A list of name of Plugin Classes.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
+     * @return (String) The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
      * 
      */
     private @Nullable String type;
 
     private GetPluginClassesResult() {}
     /**
-     * @return A list of Plugin Class. Each element contains the following attributes:
+     * @return A list of Plugin Class.
      * 
      */
     public List<GetPluginClassesClass> classes() {
@@ -65,7 +65,7 @@ public final class GetPluginClassesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Plugin Classes.
+     * @return (List) A list of name of Plugin Classes.
      * 
      */
     public List<String> names() {
@@ -75,7 +75,7 @@ public final class GetPluginClassesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
+     * @return (String) The type of the plugin class. Valid values: `Auth` (authentication and authorization plugin), `FlowControl` (traffic control plugin), `FlowObservation` (traffic observation plugin), `Security` (security protection plugin), `TransportProtocol` (transport protocol plugin), `Other` (custom plugin).
      * 
      */
     public Optional<String> type() {

@@ -28,17 +28,17 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunction {
     /**
-     * @return The code package size of the function returned by the system, in byte Example : 1024
+     * @return (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     private Integer codeSize;
     /**
-     * @return The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+     * @return (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
      * 
      */
     private Double cpu;
     /**
-     * @return The creation time of the function.
+     * @return (String) The creation time of the function.
      * 
      */
     private String createTime;
@@ -58,32 +58,32 @@ public final class GetV3FunctionsFunction {
      */
     private GetV3FunctionsFunctionCustomRuntimeConfig customRuntimeConfig;
     /**
-     * @return The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+     * @return (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
      * 
      */
     private String description;
     /**
-     * @return The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+     * @return (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
      * 
      */
     private Integer diskSize;
     /**
-     * @return The environment variable set for the function, you can get the value of the environment variable in the function.
+     * @return (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
      * 
      */
     private Map<String,String> environmentVariables;
     /**
-     * @return ARN of function
+     * @return (String) ARN of function
      * 
      */
     private String functionArn;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String functionId;
     /**
-     * @return The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+     * @return (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
      * 
      */
     private String functionName;
@@ -93,27 +93,27 @@ public final class GetV3FunctionsFunction {
      */
     private GetV3FunctionsFunctionGpuConfig gpuConfig;
     /**
-     * @return The execution entry of the callback method, which is similar to the request handler.
+     * @return (String) The execution entry of the callback method, which is similar to the request handler.
      * 
      */
     private String handler;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+     * @return (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
      * 
      */
     private Integer idleTimeout;
     /**
-     * @return Maximum instance concurrency.
+     * @return (Int) Maximum instance concurrency.
      * 
      */
     private Integer instanceConcurrency;
     /**
-     * @return Instance isolation mode
+     * @return (String) Instance isolation mode
      * 
      */
     private String instanceIsolationMode;
@@ -123,7 +123,7 @@ public final class GetV3FunctionsFunction {
      */
     private GetV3FunctionsFunctionInstanceLifecycleConfig instanceLifecycleConfig;
     /**
-     * @return Allow function to access public network
+     * @return (Bool) Allow function to access public network
      * 
      */
     private Boolean internetAccess;
@@ -133,22 +133,22 @@ public final class GetV3FunctionsFunction {
      */
     private GetV3FunctionsFunctionInvocationRestriction invocationRestriction;
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * @return (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     private String lastUpdateStatus;
     /**
-     * @return The reason that caused the last function to update the Operation State to the current value
+     * @return (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     private String lastUpdateStatusReason;
     /**
-     * @return Status code of the reason that caused the last function update operation status to the current value
+     * @return (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     private String lastUpdateStatusReasonCode;
@@ -163,7 +163,7 @@ public final class GetV3FunctionsFunction {
      */
     private GetV3FunctionsFunctionLogConfig logConfig;
     /**
-     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * @return (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
      * 
      */
     private Integer memorySize;
@@ -183,47 +183,47 @@ public final class GetV3FunctionsFunction {
      */
     private String resourceGroupId;
     /**
-     * @return The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+     * @return (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
      * 
      */
     private String role;
     /**
-     * @return Function runtime type
+     * @return (String) Function runtime type
      * 
      */
     private String runtime;
     /**
-     * @return The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+     * @return (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
      * 
      */
     private String sessionAffinity;
     /**
-     * @return When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+     * @return (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
      * 
      */
     private String sessionAffinityConfig;
     /**
-     * @return Function Status
+     * @return (String) Function Status
      * 
      */
     private String state;
     /**
-     * @return The reason why the function is in the current state
+     * @return (String) The reason why the function is in the current state
      * 
      */
     private String stateReason;
     /**
-     * @return The status code of the reason the function is in the current state.
+     * @return (String) The status code of the reason the function is in the current state.
      * 
      */
     private String stateReasonCode;
     /**
-     * @return The tag of the resource
+     * @return (Map) The tag of the resource
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The maximum running time of the function, in seconds.
+     * @return (Int) The timeout time of the callback method, in seconds.
      * 
      */
     private Integer timeout;
@@ -240,21 +240,21 @@ public final class GetV3FunctionsFunction {
 
     private GetV3FunctionsFunction() {}
     /**
-     * @return The code package size of the function returned by the system, in byte Example : 1024
+     * @return (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     public Integer codeSize() {
         return this.codeSize;
     }
     /**
-     * @return The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+     * @return (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
      * 
      */
     public Double cpu() {
         return this.cpu;
     }
     /**
-     * @return The creation time of the function.
+     * @return (String) The creation time of the function.
      * 
      */
     public String createTime() {
@@ -282,42 +282,42 @@ public final class GetV3FunctionsFunction {
         return this.customRuntimeConfig;
     }
     /**
-     * @return The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+     * @return (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+     * @return (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
      * 
      */
     public Integer diskSize() {
         return this.diskSize;
     }
     /**
-     * @return The environment variable set for the function, you can get the value of the environment variable in the function.
+     * @return (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
      * 
      */
     public Map<String,String> environmentVariables() {
         return this.environmentVariables;
     }
     /**
-     * @return ARN of function
+     * @return (String) ARN of function
      * 
      */
     public String functionArn() {
         return this.functionArn;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String functionId() {
         return this.functionId;
     }
     /**
-     * @return The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+     * @return (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
      * 
      */
     public String functionName() {
@@ -331,35 +331,35 @@ public final class GetV3FunctionsFunction {
         return this.gpuConfig;
     }
     /**
-     * @return The execution entry of the callback method, which is similar to the request handler.
+     * @return (String) The execution entry of the callback method, which is similar to the request handler.
      * 
      */
     public String handler() {
         return this.handler;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+     * @return (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
      * 
      */
     public Integer idleTimeout() {
         return this.idleTimeout;
     }
     /**
-     * @return Maximum instance concurrency.
+     * @return (Int) Maximum instance concurrency.
      * 
      */
     public Integer instanceConcurrency() {
         return this.instanceConcurrency;
     }
     /**
-     * @return Instance isolation mode
+     * @return (String) Instance isolation mode
      * 
      */
     public String instanceIsolationMode() {
@@ -373,7 +373,7 @@ public final class GetV3FunctionsFunction {
         return this.instanceLifecycleConfig;
     }
     /**
-     * @return Allow function to access public network
+     * @return (Bool) Allow function to access public network
      * 
      */
     public Boolean internetAccess() {
@@ -387,28 +387,28 @@ public final class GetV3FunctionsFunction {
         return this.invocationRestriction;
     }
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * @return (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     public String lastUpdateStatus() {
         return this.lastUpdateStatus;
     }
     /**
-     * @return The reason that caused the last function to update the Operation State to the current value
+     * @return (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     public String lastUpdateStatusReason() {
         return this.lastUpdateStatusReason;
     }
     /**
-     * @return Status code of the reason that caused the last function update operation status to the current value
+     * @return (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     public String lastUpdateStatusReasonCode() {
@@ -429,7 +429,7 @@ public final class GetV3FunctionsFunction {
         return this.logConfig;
     }
     /**
-     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * @return (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
      * 
      */
     public Integer memorySize() {
@@ -457,63 +457,63 @@ public final class GetV3FunctionsFunction {
         return this.resourceGroupId;
     }
     /**
-     * @return The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+     * @return (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return Function runtime type
+     * @return (String) Function runtime type
      * 
      */
     public String runtime() {
         return this.runtime;
     }
     /**
-     * @return The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+     * @return (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
      * 
      */
     public String sessionAffinity() {
         return this.sessionAffinity;
     }
     /**
-     * @return When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+     * @return (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
      * 
      */
     public String sessionAffinityConfig() {
         return this.sessionAffinityConfig;
     }
     /**
-     * @return Function Status
+     * @return (String) Function Status
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return The reason why the function is in the current state
+     * @return (String) The reason why the function is in the current state
      * 
      */
     public String stateReason() {
         return this.stateReason;
     }
     /**
-     * @return The status code of the reason the function is in the current state.
+     * @return (String) The status code of the reason the function is in the current state.
      * 
      */
     public String stateReasonCode() {
         return this.stateReasonCode;
     }
     /**
-     * @return The tag of the resource
+     * @return (Map) The tag of the resource
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The maximum running time of the function, in seconds.
+     * @return (Int) The timeout time of the callback method, in seconds.
      * 
      */
     public Integer timeout() {

@@ -53,6 +53,8 @@ __all__ = [
     'StarRocksInstanceObserverNodeGroupArgsDict',
     'StarRocksInstanceVswitchArgs',
     'StarRocksInstanceVswitchArgsDict',
+    'GetAppStreamingAppsTimeoutsArgs',
+    'GetAppStreamingAppsTimeoutsArgsDict',
 ]
 
 class MilvusInstanceComponentArgsDict(TypedDict):
@@ -84,7 +86,7 @@ class MilvusInstanceComponentArgsDict(TypedDict):
     """
     disk_size_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+    Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
     """
     pay_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -113,7 +115,7 @@ class MilvusInstanceComponentArgs:
                - general: Generic
                - ram: Capacity
         :param pulumi.Input[Sequence[pulumi.Input['MilvusInstanceComponentDataDiskArgs']]] data_disks: The QueryNode data disk configuration. Only Type=query is supported. See `data_disk` below.
-        :param pulumi.Input[_builtins.str] disk_size_type: Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+        :param pulumi.Input[_builtins.str] disk_size_type: Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
         :param pulumi.Input[_builtins.str] pay_type: The default is consistent with the cluster.
         """
         pulumi.set(__self__, "cu_num", cu_num)
@@ -198,7 +200,7 @@ class MilvusInstanceComponentArgs:
     @pulumi.getter(name="diskSizeType")
     def disk_size_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+        Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
         """
         return pulumi.get(self, "disk_size_type")
 
@@ -364,7 +366,7 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgsDict(TypedDict):
     """
     api_override_json: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+    API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
 
     > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
     """
@@ -374,7 +376,7 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgsDict(TypedDict):
     """
     const_parameters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgsDict']]]]]
     """
-    Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\\
+    Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
     Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `const_parameters` below.
     """
     enable_output_schema: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
@@ -410,11 +412,11 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs:
                  product: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] api_name: The API name, such as ListApiMcpServers.
-        :param pulumi.Input[_builtins.str] api_override_json: API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+        :param pulumi.Input[_builtins.str] api_override_json: API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
                
                > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
         :param pulumi.Input[_builtins.str] api_version: API version information, typically in date format, such as 2014-05-26.
-        :param pulumi.Input[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs']]] const_parameters: Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\\
+        :param pulumi.Input[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs']]] const_parameters: Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
                Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `const_parameters` below.
         :param pulumi.Input[_builtins.bool] enable_output_schema: By default, this feature is disabled, and the MCP Server returns only the structure definition of input parameters. When enabled, the MCP Server returns the output parameter structure definition via the MCP protocol.
                
@@ -459,7 +461,7 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs:
     @pulumi.getter(name="apiOverrideJson")
     def api_override_json(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+        API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
 
         > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
         """
@@ -485,7 +487,7 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs:
     @pulumi.getter(name="constParameters")
     def const_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs']]]]:
         """
-        Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\\
+        Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
         Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `const_parameters` below.
         """
         return pulumi.get(self, "const_parameters")
@@ -545,9 +547,11 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgsDict(
     Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
 
     For RPC-style APIs, examples include:
+
     - Name: sets the Name parameter to a fixed value.
 
     For ROA-style APIs, examples include:
+
     - Name: sets a query or path parameter named Name to a fixed value;
     - body.Name: sets the Name field within the request body to a fixed value.
 
@@ -569,9 +573,11 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs:
         :param pulumi.Input[_builtins.str] key: Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
                
                For RPC-style APIs, examples include:
+               
                - Name: sets the Name parameter to a fixed value.
                
                For ROA-style APIs, examples include:
+               
                - Name: sets a query or path parameter named Name to a fixed value;
                - body.Name: sets the Name field within the request body to a fixed value.
                
@@ -592,9 +598,11 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs:
         Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
 
         For RPC-style APIs, examples include:
+
         - Name: sets the Name parameter to a fixed value.
 
         For ROA-style APIs, examples include:
+
         - Name: sets a query or path parameter named Name to a fixed value;
         - body.Name: sets the Name field within the request body to a fixed value.
 
@@ -964,14 +972,14 @@ class OpenApiExplorerApiMcpServerTerraformToolArgs:
 
 
 class ProviderAssumeRoleArgsDict(TypedDict):
-    role_arn: pulumi.Input[_builtins.str]
-    """
-    The ARN of a RAM role to assume prior to making API calls.
-    """
     external_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+    """
+    role_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ARN of a RAM role to assume prior to making API calls.
     """
     session_expiration: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -985,38 +993,27 @@ class ProviderAssumeRoleArgsDict(TypedDict):
 @pulumi.input_type
 class ProviderAssumeRoleArgs:
     def __init__(__self__, *,
-                 role_arn: pulumi.Input[_builtins.str],
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  session_expiration: pulumi.Input[Optional[_builtins.int]] = None,
                  session_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] role_arn: The ARN of a RAM role to assume prior to making API calls.
         :param pulumi.Input[_builtins.str] policy: The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+        :param pulumi.Input[_builtins.str] role_arn: The ARN of a RAM role to assume prior to making API calls.
         :param pulumi.Input[_builtins.int] session_expiration: The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
         :param pulumi.Input[_builtins.str] session_name: The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
         """
-        pulumi.set(__self__, "role_arn", role_arn)
         if external_id is not None:
             pulumi.set(__self__, "external_id", external_id)
         if policy is not None:
             pulumi.set(__self__, "policy", policy)
+        if role_arn is not None:
+            pulumi.set(__self__, "role_arn", role_arn)
         if session_expiration is not None:
             pulumi.set(__self__, "session_expiration", session_expiration)
         if session_name is not None:
             pulumi.set(__self__, "session_name", session_name)
-
-    @_builtins.property
-    @pulumi.getter(name="roleArn")
-    def role_arn(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ARN of a RAM role to assume prior to making API calls.
-        """
-        return pulumi.get(self, "role_arn")
-
-    @role_arn.setter
-    def role_arn(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "role_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="externalId")
@@ -1038,6 +1035,18 @@ class ProviderAssumeRoleArgs:
     @policy.setter
     def policy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ARN of a RAM role to assume prior to making API calls.
+        """
+        return pulumi.get(self, "role_arn")
+
+    @role_arn.setter
+    def role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="sessionExpiration")
@@ -1088,7 +1097,7 @@ class ProviderAssumeRoleWithOidcArgsDict(TypedDict):
     """
     session_expiration: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+    The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
     """
 
 @pulumi.input_type
@@ -1107,7 +1116,7 @@ class ProviderAssumeRoleWithOidcArgs:
         :param pulumi.Input[_builtins.str] oidc_token_file: The file path of OIDC token that is issued by the external IdP.
         :param pulumi.Input[_builtins.str] policy: The policy that specifies the permissions of the returned STS token. You can use this parameter to grant the STS token fewer permissions than the permissions granted to the RAM role.
         :param pulumi.Input[_builtins.str] role_session_name: The custom name of the role session. Set this parameter based on your business requirements. In most cases, this parameter is set to the identity of the user who calls the operation, for example, the username.
-        :param pulumi.Input[_builtins.int] session_expiration: The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+        :param pulumi.Input[_builtins.int] session_expiration: The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
         """
         pulumi.set(__self__, "oidc_provider_arn", oidc_provider_arn)
         pulumi.set(__self__, "role_arn", role_arn)
@@ -1195,7 +1204,7 @@ class ProviderAssumeRoleWithOidcArgs:
     @pulumi.getter(name="sessionExpiration")
     def session_expiration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+        The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
         """
         return pulumi.get(self, "session_expiration")
 
@@ -1586,7 +1595,7 @@ class ProviderEndpointArgsDict(TypedDict):
     """
     kvstore: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+    Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` and `redisa` are not set.
     """
     location: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1662,7 +1671,11 @@ class ProviderEndpointArgsDict(TypedDict):
     """
     ots: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+    Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `ots_openapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`sign_version` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `ots_openapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
+    """
+    ots_openapi: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
     """
     polardb: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1694,7 +1707,7 @@ class ProviderEndpointArgsDict(TypedDict):
     """
     r_kvstore: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom r_kvstore endpoints.
+    Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
     """
     ram: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1706,7 +1719,7 @@ class ProviderEndpointArgsDict(TypedDict):
     """
     redisa: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+    Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` is not set.
     """
     resourcemanager: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1939,6 +1952,7 @@ class ProviderEndpointArgs:
                  opensearch: pulumi.Input[Optional[_builtins.str]] = None,
                  oss: pulumi.Input[Optional[_builtins.str]] = None,
                  ots: pulumi.Input[Optional[_builtins.str]] = None,
+                 ots_openapi: pulumi.Input[Optional[_builtins.str]] = None,
                  polardb: pulumi.Input[Optional[_builtins.str]] = None,
                  polardbx: pulumi.Input[Optional[_builtins.str]] = None,
                  privatelink: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2073,7 +2087,7 @@ class ProviderEndpointArgs:
         :param pulumi.Input[_builtins.str] ims: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ims endpoints.
         :param pulumi.Input[_builtins.str] iot: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom iot endpoints.
         :param pulumi.Input[_builtins.str] kms: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom KMS endpoints.
-        :param pulumi.Input[_builtins.str] kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+        :param pulumi.Input[_builtins.str] kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` and `redisa` are not set.
         :param pulumi.Input[_builtins.str] location: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Location Service endpoints.
         :param pulumi.Input[_builtins.str] log: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Log Service endpoints.
         :param pulumi.Input[_builtins.str] market: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Market Place endpoints.
@@ -2092,7 +2106,8 @@ class ProviderEndpointArgs:
         :param pulumi.Input[_builtins.str] oos: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom oos endpoints.
         :param pulumi.Input[_builtins.str] opensearch: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom opensearch endpoints.
         :param pulumi.Input[_builtins.str] oss: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom OSS endpoints.
-        :param pulumi.Input[_builtins.str] ots: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+        :param pulumi.Input[_builtins.str] ots: Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `ots_openapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`sign_version` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `ots_openapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
+        :param pulumi.Input[_builtins.str] ots_openapi: Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
         :param pulumi.Input[_builtins.str] polardb: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
         :param pulumi.Input[_builtins.str] polardbx: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom DRDS endpoints.
         :param pulumi.Input[_builtins.str] privatelink: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom privatelink endpoints.
@@ -2100,10 +2115,10 @@ class ProviderEndpointArgs:
         :param pulumi.Input[_builtins.str] quickbi: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quickbi endpoints.
         :param pulumi.Input[_builtins.str] quickbi_public: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quickbi endpoints.
         :param pulumi.Input[_builtins.str] quotas: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quotas endpoints.
-        :param pulumi.Input[_builtins.str] r_kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom r_kvstore endpoints.
+        :param pulumi.Input[_builtins.str] r_kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
         :param pulumi.Input[_builtins.str] ram: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RAM endpoints.
         :param pulumi.Input[_builtins.str] rds: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RDS endpoints.
-        :param pulumi.Input[_builtins.str] redisa: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+        :param pulumi.Input[_builtins.str] redisa: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` is not set.
         :param pulumi.Input[_builtins.str] resourcemanager: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcemanager endpoints.
         :param pulumi.Input[_builtins.str] ressharing: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcesharing endpoints.
         :param pulumi.Input[_builtins.str] ros: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ros endpoints.
@@ -2332,6 +2347,9 @@ class ProviderEndpointArgs:
         if kms is not None:
             pulumi.set(__self__, "kms", kms)
         if kvstore is not None:
+            warnings.warn("""Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""", DeprecationWarning)
+            pulumi.log.warn("""kvstore is deprecated: Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""")
+        if kvstore is not None:
             pulumi.set(__self__, "kvstore", kvstore)
         if location is not None:
             pulumi.set(__self__, "location", location)
@@ -2371,6 +2389,8 @@ class ProviderEndpointArgs:
             pulumi.set(__self__, "oss", oss)
         if ots is not None:
             pulumi.set(__self__, "ots", ots)
+        if ots_openapi is not None:
+            pulumi.set(__self__, "ots_openapi", ots_openapi)
         if polardb is not None:
             pulumi.set(__self__, "polardb", polardb)
         if polardbx is not None:
@@ -2391,6 +2411,9 @@ class ProviderEndpointArgs:
             pulumi.set(__self__, "ram", ram)
         if rds is not None:
             pulumi.set(__self__, "rds", rds)
+        if redisa is not None:
+            warnings.warn("""Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""", DeprecationWarning)
+            pulumi.log.warn("""redisa is deprecated: Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""")
         if redisa is not None:
             pulumi.set(__self__, "redisa", redisa)
         if resourcemanager is not None:
@@ -3633,9 +3656,10 @@ class ProviderEndpointArgs:
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""")
     def kvstore(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` and `redisa` are not set.
         """
         return pulumi.get(self, "kvstore")
 
@@ -3863,13 +3887,25 @@ class ProviderEndpointArgs:
     @pulumi.getter
     def ots(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+        Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `ots_openapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`sign_version` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `ots_openapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
         """
         return pulumi.get(self, "ots")
 
     @ots.setter
     def ots(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ots", value)
+
+    @_builtins.property
+    @pulumi.getter(name="otsOpenapi")
+    def ots_openapi(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+        """
+        return pulumi.get(self, "ots_openapi")
+
+    @ots_openapi.setter
+    def ots_openapi(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ots_openapi", value)
 
     @_builtins.property
     @pulumi.getter
@@ -3959,7 +3995,7 @@ class ProviderEndpointArgs:
     @pulumi.getter(name="rKvstore")
     def r_kvstore(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom r_kvstore endpoints.
+        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
         """
         return pulumi.get(self, "r_kvstore")
 
@@ -3993,9 +4029,10 @@ class ProviderEndpointArgs:
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""")
     def redisa(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` is not set.
         """
         return pulumi.get(self, "redisa")
 
@@ -4402,18 +4439,132 @@ class ProviderFeaturesEcsInstanceArgs:
 
 
 class ProviderSignVersionArgsDict(TypedDict):
+    cms: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Overrides the default request signature version for CMS calls.
+    """
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+    """
+    ecs: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Overrides the default request signature version for ECS calls.
+    """
+    mns: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+    """
+    nas: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Overrides the default request signature version for NAS calls.
+    """
     oss: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    ots: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     sls: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    vpc: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+    """
 
 @pulumi.input_type
 class ProviderSignVersionArgs:
     def __init__(__self__, *,
+                 cms: pulumi.Input[Optional[_builtins.str]] = None,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 ecs: pulumi.Input[Optional[_builtins.str]] = None,
+                 mns: pulumi.Input[Optional[_builtins.str]] = None,
+                 nas: pulumi.Input[Optional[_builtins.str]] = None,
                  oss: pulumi.Input[Optional[_builtins.str]] = None,
-                 sls: pulumi.Input[Optional[_builtins.str]] = None):
+                 ots: pulumi.Input[Optional[_builtins.str]] = None,
+                 sls: pulumi.Input[Optional[_builtins.str]] = None,
+                 vpc: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] cms: Overrides the default request signature version for CMS calls.
+        :param pulumi.Input[_builtins.str] default: Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+        :param pulumi.Input[_builtins.str] ecs: Overrides the default request signature version for ECS calls.
+        :param pulumi.Input[_builtins.str] mns: MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+        :param pulumi.Input[_builtins.str] nas: Overrides the default request signature version for NAS calls.
+        :param pulumi.Input[_builtins.str] vpc: Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+        """
+        if cms is not None:
+            pulumi.set(__self__, "cms", cms)
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if ecs is not None:
+            pulumi.set(__self__, "ecs", ecs)
+        if mns is not None:
+            pulumi.set(__self__, "mns", mns)
+        if nas is not None:
+            pulumi.set(__self__, "nas", nas)
         if oss is not None:
             pulumi.set(__self__, "oss", oss)
+        if ots is not None:
+            pulumi.set(__self__, "ots", ots)
         if sls is not None:
             pulumi.set(__self__, "sls", sls)
+        if vpc is not None:
+            pulumi.set(__self__, "vpc", vpc)
+
+    @_builtins.property
+    @pulumi.getter
+    def cms(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Overrides the default request signature version for CMS calls.
+        """
+        return pulumi.get(self, "cms")
+
+    @cms.setter
+    def cms(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cms", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+        """
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ecs(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Overrides the default request signature version for ECS calls.
+        """
+        return pulumi.get(self, "ecs")
+
+    @ecs.setter
+    def ecs(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ecs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mns(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+        """
+        return pulumi.get(self, "mns")
+
+    @mns.setter
+    def mns(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mns", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def nas(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Overrides the default request signature version for NAS calls.
+        """
+        return pulumi.get(self, "nas")
+
+    @nas.setter
+    def nas(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "nas", value)
 
     @_builtins.property
     @pulumi.getter
@@ -4426,12 +4577,33 @@ class ProviderSignVersionArgs:
 
     @_builtins.property
     @pulumi.getter
+    def ots(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "ots")
+
+    @ots.setter
+    def ots(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ots", value)
+
+    @_builtins.property
+    @pulumi.getter
     def sls(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "sls")
 
     @sls.setter
     def sls(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sls", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def vpc(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+        """
+        return pulumi.get(self, "vpc")
+
+    @vpc.setter
+    def vpc(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc", value)
 
 
 class StarRocksInstanceBackendNodeGroupArgsDict(TypedDict):
@@ -5047,5 +5219,34 @@ class StarRocksInstanceVswitchArgs:
     @zone_id.setter
     def zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "zone_id", value)
+
+
+class GetAppStreamingAppsTimeoutsArgsDict(TypedDict):
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class GetAppStreamingAppsTimeoutsArgs:
+    def __init__(__self__, *,
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
 
 

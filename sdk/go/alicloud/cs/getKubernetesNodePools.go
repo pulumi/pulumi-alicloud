@@ -174,11 +174,11 @@ type GetKubernetesNodePoolsResult struct {
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Nodepool IDs.
+	// (List) A list of Nodepool IDs.
 	Ids []string `pulumi:"ids"`
-	// The name of node pool.
+	// (String) The name of node pool.
 	NodePoolName *string `pulumi:"nodePoolName"`
-	// A list of Nodepool Entries. Each element contains the following attributes:
+	// A list of Nodepool Entries.
 	Nodepools  []GetKubernetesNodePoolsNodepool `pulumi:"nodepools"`
 	OutputFile *string                          `pulumi:"outputFile"`
 }
@@ -228,17 +228,17 @@ func (o GetKubernetesNodePoolsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Nodepool IDs.
+// (List) A list of Nodepool IDs.
 func (o GetKubernetesNodePoolsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The name of node pool.
+// (String) The name of node pool.
 func (o GetKubernetesNodePoolsResultOutput) NodePoolName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsResult) *string { return v.NodePoolName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Nodepool Entries. Each element contains the following attributes:
+// A list of Nodepool Entries.
 func (o GetKubernetesNodePoolsResultOutput) Nodepools() GetKubernetesNodePoolsNodepoolArrayOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsResult) []GetKubernetesNodePoolsNodepool { return v.Nodepools }).(GetKubernetesNodePoolsNodepoolArrayOutput)
 }

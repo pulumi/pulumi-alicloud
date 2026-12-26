@@ -19,9 +19,9 @@ import javax.annotation.Nullable;
 /**
  * Provides a Video Surveillance System Group resource.
  * 
- * For information about Video Surveillance System Group and how to use it, see [What is Group](https://help.aliyun.com/product/108765.html).
+ * For information about Video Surveillance System Group and how to use it, see [What is Group](https://www.alibabacloud.com/help/product/108765.html).
  * 
- * &gt; **NOTE:** Available in v1.135.0+.
+ * &gt; **NOTE:** Available since v1.135.0.
  * 
  * ## Example Usage
  * 
@@ -90,70 +90,70 @@ public class SystemGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.callback);
     }
     /**
-     * The capture image.
+     * (Int) The capture image.
      * 
      */
     @Export(name="captureImage", refs={Integer.class}, tree="[0]")
     private Output<Integer> captureImage;
 
     /**
-     * @return The capture image.
+     * @return (Int) The capture image.
      * 
      */
     public Output<Integer> captureImage() {
         return this.captureImage;
     }
     /**
-     * The capture interval.
+     * (Int) The capture interval.
      * 
      */
     @Export(name="captureInterval", refs={Integer.class}, tree="[0]")
     private Output<Integer> captureInterval;
 
     /**
-     * @return The capture interval.
+     * @return (Int) The capture interval.
      * 
      */
     public Output<Integer> captureInterval() {
         return this.captureInterval;
     }
     /**
-     * The capture oss bucket.
+     * (String) The capture oss bucket.
      * 
      */
     @Export(name="captureOssBucket", refs={String.class}, tree="[0]")
     private Output<String> captureOssBucket;
 
     /**
-     * @return The capture oss bucket.
+     * @return (String) The capture oss bucket.
      * 
      */
     public Output<String> captureOssBucket() {
         return this.captureOssBucket;
     }
     /**
-     * The capture oss path.
+     * (String) The capture oss path.
      * 
      */
     @Export(name="captureOssPath", refs={String.class}, tree="[0]")
     private Output<String> captureOssPath;
 
     /**
-     * @return The capture oss path.
+     * @return (String) The capture oss path.
      * 
      */
     public Output<String> captureOssPath() {
         return this.captureOssPath;
     }
     /**
-     * The capture video.
+     * (Int) The capture video.
      * 
      */
     @Export(name="captureVideo", refs={Integer.class}, tree="[0]")
     private Output<Integer> captureVideo;
 
     /**
-     * @return The capture video.
+     * @return (Int) The capture video.
      * 
      */
     public Output<Integer> captureVideo() {
@@ -216,14 +216,14 @@ public class SystemGroup extends com.pulumi.resources.CustomResource {
         return this.inProtocol;
     }
     /**
-     * Whether to enable on-demand streaming. Default value:`false`.
+     * (Bool) Whether to enable on-demand streaming. Default value: `false`.
      * 
      */
     @Export(name="lazyPull", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> lazyPull;
 
     /**
-     * @return Whether to enable on-demand streaming. Default value:`false`.
+     * @return (Bool) Whether to enable on-demand streaming. Default value: `false`.
      * 
      */
     public Output<Boolean> lazyPull() {
@@ -272,14 +272,14 @@ public class SystemGroup extends com.pulumi.resources.CustomResource {
         return this.pushDomain;
     }
     /**
-     * Whether to open Group. Valid values: `on`,`off`.
+     * (Bool) Whether to open Group. Valid values: `on`,`off`.
      * 
      */
     @Export(name="status", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> status;
 
     /**
-     * @return Whether to open Group. Valid values: `on`,`off`.
+     * @return (Bool) Whether to open Group. Valid values: `on`,`off`.
      * 
      */
     public Output<Boolean> status() {

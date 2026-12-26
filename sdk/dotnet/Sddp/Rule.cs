@@ -74,25 +74,31 @@ namespace Pulumi.AliCloud.Sddp
         public Output<int> Category { get; private set; } = null!;
 
         /// <summary>
-        /// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `Content` can be modified.
+        /// The content of the sensitive data detection rule, in JSON array format. Each element contains a `Rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `Operator` (the match operator, such as `Contains`), `Target` (the matched field) and `Value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Content` can be modified.
         /// </summary>
         [Output("content")]
         public Output<string> Content { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `ContentCategory` cannot be modified.
+        /// The type of the content in the sensitive data detection rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `ContentCategory` cannot be modified.
         /// </summary>
         [Output("contentCategory")]
         public Output<string> ContentCategory { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `CustomType` cannot be specified when create Rule.
+        /// (Int) The type of the sensitive data detection rule.
         /// </summary>
         [Output("customType")]
         public Output<int> CustomType { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the rule. **NOTE:** From version 1.222.0, `Description` cannot be modified.
+        /// The description of the rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Description` cannot be modified.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -122,7 +128,9 @@ namespace Pulumi.AliCloud.Sddp
         public Output<string?> RiskLevelId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `RuleName` can be modified.
+        /// The name of the sensitive data detection rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `RuleName` can be modified.
         /// </summary>
         [Output("ruleName")]
         public Output<string> RuleName { get; private set; } = null!;
@@ -134,7 +142,9 @@ namespace Pulumi.AliCloud.Sddp
         public Output<int?> RuleType { get; private set; } = null!;
 
         /// <summary>
-        /// The statistical expression. **NOTE:** From version 1.222.0, `StatExpress` cannot be modified.
+        /// The statistical expression.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `StatExpress` cannot be modified.
         /// </summary>
         [Output("statExpress")]
         public Output<string?> StatExpress { get; private set; } = null!;
@@ -146,7 +156,9 @@ namespace Pulumi.AliCloud.Sddp
         public Output<int> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `Target` cannot be modified.
+        /// The code of the service to which the sensitive data detection rule is applied.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Target` cannot be modified.
         /// </summary>
         [Output("target")]
         public Output<string?> Target { get; private set; } = null!;
@@ -210,19 +222,25 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int> Category { get; set; } = null!;
 
         /// <summary>
-        /// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `Content` can be modified.
+        /// The content of the sensitive data detection rule, in JSON array format. Each element contains a `Rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `Operator` (the match operator, such as `Contains`), `Target` (the matched field) and `Value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Content` can be modified.
         /// </summary>
         [Input("content", required: true)]
         public Input<string> Content { get; set; } = null!;
 
         /// <summary>
-        /// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `ContentCategory` cannot be modified.
+        /// The type of the content in the sensitive data detection rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `ContentCategory` cannot be modified.
         /// </summary>
         [Input("contentCategory")]
         public Input<string>? ContentCategory { get; set; }
 
         /// <summary>
-        /// The description of the rule. **NOTE:** From version 1.222.0, `Description` cannot be modified.
+        /// The description of the rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Description` cannot be modified.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -252,7 +270,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? RiskLevelId { get; set; }
 
         /// <summary>
-        /// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `RuleName` can be modified.
+        /// The name of the sensitive data detection rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `RuleName` can be modified.
         /// </summary>
         [Input("ruleName", required: true)]
         public Input<string> RuleName { get; set; } = null!;
@@ -264,7 +284,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int>? RuleType { get; set; }
 
         /// <summary>
-        /// The statistical expression. **NOTE:** From version 1.222.0, `StatExpress` cannot be modified.
+        /// The statistical expression.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `StatExpress` cannot be modified.
         /// </summary>
         [Input("statExpress")]
         public Input<string>? StatExpress { get; set; }
@@ -276,7 +298,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int>? Status { get; set; }
 
         /// <summary>
-        /// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `Target` cannot be modified.
+        /// The code of the service to which the sensitive data detection rule is applied.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Target` cannot be modified.
         /// </summary>
         [Input("target")]
         public Input<string>? Target { get; set; }
@@ -302,25 +326,31 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int>? Category { get; set; }
 
         /// <summary>
-        /// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `Content` can be modified.
+        /// The content of the sensitive data detection rule, in JSON array format. Each element contains a `Rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `Operator` (the match operator, such as `Contains`), `Target` (the matched field) and `Value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Content` can be modified.
         /// </summary>
         [Input("content")]
         public Input<string>? Content { get; set; }
 
         /// <summary>
-        /// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `ContentCategory` cannot be modified.
+        /// The type of the content in the sensitive data detection rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `ContentCategory` cannot be modified.
         /// </summary>
         [Input("contentCategory")]
         public Input<string>? ContentCategory { get; set; }
 
         /// <summary>
-        /// The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `CustomType` cannot be specified when create Rule.
+        /// (Int) The type of the sensitive data detection rule.
         /// </summary>
         [Input("customType")]
         public Input<int>? CustomType { get; set; }
 
         /// <summary>
-        /// The description of the rule. **NOTE:** From version 1.222.0, `Description` cannot be modified.
+        /// The description of the rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Description` cannot be modified.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -350,7 +380,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? RiskLevelId { get; set; }
 
         /// <summary>
-        /// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `RuleName` can be modified.
+        /// The name of the sensitive data detection rule.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `RuleName` can be modified.
         /// </summary>
         [Input("ruleName")]
         public Input<string>? RuleName { get; set; }
@@ -362,7 +394,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int>? RuleType { get; set; }
 
         /// <summary>
-        /// The statistical expression. **NOTE:** From version 1.222.0, `StatExpress` cannot be modified.
+        /// The statistical expression.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `StatExpress` cannot be modified.
         /// </summary>
         [Input("statExpress")]
         public Input<string>? StatExpress { get; set; }
@@ -374,7 +408,9 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int>? Status { get; set; }
 
         /// <summary>
-        /// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `Target` cannot be modified.
+        /// The code of the service to which the sensitive data detection rule is applied.
+        /// 
+        /// &gt; **NOTE:** From version 1.222.0, `Target` cannot be modified.
         /// </summary>
         [Input("target")]
         public Input<string>? Target { get; set; }

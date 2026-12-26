@@ -21,14 +21,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     public static final VpcEndpointServiceState Empty = new VpcEndpointServiceState();
 
     /**
-     * The IP address version.
+     * The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The IP address version.
+     * @return The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      * 
      */
     public Optional<Output<String>> addressIpVersion() {
@@ -51,14 +51,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      * 
      */
     @Import(name="connectBandwidth")
     private @Nullable Output<Integer> connectBandwidth;
 
     /**
-     * @return The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * @return The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      * 
      */
     public Optional<Output<Integer>> connectBandwidth() {
@@ -66,14 +66,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The time when the endpoint service was created.
+     * (String) The time when the endpoint service was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the endpoint service was created.
+     * @return (String) The time when the endpoint service was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -115,14 +115,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the region to which the endpoint service belongs.
+     * (String) The ID of the region to which the endpoint service belongs.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region to which the endpoint service belongs.
+     * @return (String) The ID of the region to which the endpoint service belongs.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -160,14 +160,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The service state of the endpoint service.
+     * (String) The service state of the endpoint service.
      * 
      */
     @Import(name="serviceBusinessStatus")
     private @Nullable Output<String> serviceBusinessStatus;
 
     /**
-     * @return The service state of the endpoint service.
+     * @return (String) The service state of the endpoint service.
      * 
      */
     public Optional<Output<String>> serviceBusinessStatus() {
@@ -190,14 +190,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The domain name of the endpoint service.
+     * (String) The domain name of the endpoint service.
      * 
      */
     @Import(name="serviceDomain")
     private @Nullable Output<String> serviceDomain;
 
     /**
-     * @return The domain name of the endpoint service.
+     * @return (String) The domain name of the endpoint service.
      * 
      */
     public Optional<Output<String>> serviceDomain() {
@@ -235,14 +235,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The state of the endpoint service.
+     * (String) The state of the endpoint service.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the endpoint service.
+     * @return (String) The state of the endpoint service.
      * 
      */
     public Optional<Output<String>> status() {
@@ -280,14 +280,14 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The name of the endpoint service.
+     * (String) The name of the endpoint service.
      * 
      */
     @Import(name="vpcEndpointServiceName")
     private @Nullable Output<String> vpcEndpointServiceName;
 
     /**
-     * @return The name of the endpoint service.
+     * @return (String) The name of the endpoint service.
      * 
      */
     public Optional<Output<String>> vpcEndpointServiceName() {
@@ -352,7 +352,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param addressIpVersion The IP address version.
+         * @param addressIpVersion The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param addressIpVersion The IP address version.
+         * @param addressIpVersion The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
          * 
          * @return builder
          * 
@@ -415,7 +415,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The time when the endpoint service was created.
+         * @param createTime (String) The time when the endpoint service was created.
          * 
          * @return builder
          * 
@@ -426,7 +426,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The time when the endpoint service was created.
+         * @param createTime (String) The time when the endpoint service was created.
          * 
          * @return builder
          * 
@@ -482,7 +482,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param regionId The ID of the region to which the endpoint service belongs.
+         * @param regionId (String) The ID of the region to which the endpoint service belongs.
          * 
          * @return builder
          * 
@@ -493,7 +493,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param regionId The ID of the region to which the endpoint service belongs.
+         * @param regionId (String) The ID of the region to which the endpoint service belongs.
          * 
          * @return builder
          * 
@@ -555,7 +555,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serviceBusinessStatus The service state of the endpoint service.
+         * @param serviceBusinessStatus (String) The service state of the endpoint service.
          * 
          * @return builder
          * 
@@ -566,7 +566,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serviceBusinessStatus The service state of the endpoint service.
+         * @param serviceBusinessStatus (String) The service state of the endpoint service.
          * 
          * @return builder
          * 
@@ -597,7 +597,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serviceDomain The domain name of the endpoint service.
+         * @param serviceDomain (String) The domain name of the endpoint service.
          * 
          * @return builder
          * 
@@ -608,7 +608,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serviceDomain The domain name of the endpoint service.
+         * @param serviceDomain (String) The domain name of the endpoint service.
          * 
          * @return builder
          * 
@@ -660,7 +660,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The state of the endpoint service.
+         * @param status (String) The state of the endpoint service.
          * 
          * @return builder
          * 
@@ -671,7 +671,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The state of the endpoint service.
+         * @param status (String) The state of the endpoint service.
          * 
          * @return builder
          * 
@@ -733,7 +733,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param vpcEndpointServiceName The name of the endpoint service.
+         * @param vpcEndpointServiceName (String) The name of the endpoint service.
          * 
          * @return builder
          * 
@@ -744,7 +744,7 @@ public final class VpcEndpointServiceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param vpcEndpointServiceName The name of the endpoint service.
+         * @param vpcEndpointServiceName (String) The name of the endpoint service.
          * 
          * @return builder
          * 

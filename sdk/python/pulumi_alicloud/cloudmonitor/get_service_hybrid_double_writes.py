@@ -57,7 +57,7 @@ class GetServiceHybridDoubleWritesResult:
     @pulumi.getter(name="hybridDoubleWrites")
     def hybrid_double_writes(self) -> Sequence['outputs.GetServiceHybridDoubleWritesHybridDoubleWriteResult']:
         """
-        A list of Hybrid Double Writes. Each element contains the following attributes:
+        A list of Hybrid Double Writes.
         """
         return pulumi.get(self, "hybrid_double_writes")
 
@@ -78,7 +78,7 @@ class GetServiceHybridDoubleWritesResult:
     @pulumi.getter
     def namespace(self) -> Optional[_builtins.str]:
         """
-        Target Namespace.
+        (String) Target Namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -91,7 +91,7 @@ class GetServiceHybridDoubleWritesResult:
     @pulumi.getter(name="sourceNamespace")
     def source_namespace(self) -> Optional[_builtins.str]:
         """
-        Source Namespace.
+        (String) Source Namespace.
         """
         return pulumi.get(self, "source_namespace")
 
@@ -99,7 +99,7 @@ class GetServiceHybridDoubleWritesResult:
     @pulumi.getter(name="sourceUserId")
     def source_user_id(self) -> Optional[_builtins.str]:
         """
-        Source UserId.
+        (String) Source UserId.
         """
         return pulumi.get(self, "source_user_id")
 
@@ -107,7 +107,7 @@ class GetServiceHybridDoubleWritesResult:
     @pulumi.getter(name="userId")
     def user_id(self) -> Optional[_builtins.str]:
         """
-        Target UserId.
+        (String) Target UserId.
         """
         return pulumi.get(self, "user_id")
 

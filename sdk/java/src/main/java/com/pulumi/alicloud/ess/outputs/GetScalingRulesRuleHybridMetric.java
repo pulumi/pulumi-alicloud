@@ -18,22 +18,22 @@ public final class GetScalingRulesRuleHybridMetric {
      */
     private List<GetScalingRulesRuleHybridMetricDimension> dimensions;
     /**
-     * @return (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+     * @return (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
      * 
      */
     private String expression;
     /**
-     * @return (Available since v1.250.0) The reference ID of the metric in the metric expression.
+     * @return (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+     * @return (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
      * 
      */
     private String metricName;
     /**
-     * @return (Available since v1.250.0) The statistical method of the metric data.
+     * @return (String, Available since v1.250.0) The statistical method of the metric data.
      * 
      */
     private String statistic;
@@ -47,28 +47,28 @@ public final class GetScalingRulesRuleHybridMetric {
         return this.dimensions;
     }
     /**
-     * @return (Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
+     * @return (String, Available since v1.250.0) The metric expression that consists of multiple Hybrid Cloud Monitoring metrics. It calculates a result used to trigger scaling events. The expression is written in Reverse Polish Notation (RPN) format and includes only the following operators: +, -, *, /.
      * 
      */
     public String expression() {
         return this.expression;
     }
     /**
-     * @return (Available since v1.250.0) The reference ID of the metric in the metric expression.
+     * @return (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+     * @return (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
      * 
      */
     public String metricName() {
         return this.metricName;
     }
     /**
-     * @return (Available since v1.250.0) The statistical method of the metric data.
+     * @return (String, Available since v1.250.0) The statistical method of the metric data.
      * 
      */
     public String statistic() {

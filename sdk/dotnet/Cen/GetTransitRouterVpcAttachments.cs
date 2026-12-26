@@ -30,23 +30,32 @@ namespace Pulumi.AliCloud.Cen
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var @default = AliCloud.GetZones.Invoke();
+        ///     var @default = AliCloud.Cen.GetTransitRouterAvailableResources.Invoke();
         /// 
-        ///     var defaultGetNetworks = AliCloud.Vpc.GetNetworks.Invoke(new()
+        ///     var masterZone = @default.Apply(@default =&gt; @default.Apply(getTransitRouterAvailableResourcesResult =&gt; getTransitRouterAvailableResourcesResult.Resources[0]?.MasterZones[0]));
+        /// 
+        ///     var slaveZone = @default.Apply(@default =&gt; @default.Apply(getTransitRouterAvailableResourcesResult =&gt; getTransitRouterAvailableResourcesResult.Resources[0]?.SlaveZones[1]));
+        /// 
+        ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
         ///     {
-        ///         NameRegex = "^default-NODELETING$",
+        ///         VpcName = name,
+        ///         CidrBlock = "192.168.0.0/16",
         ///     });
         /// 
-        ///     var defaultGetSwitches = AliCloud.Vpc.GetSwitches.Invoke(new()
+        ///     var defaultMaster = new AliCloud.Vpc.Switch("default_master", new()
         ///     {
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-        ///         ZoneId = @default.Apply(getZonesResult =&gt; getZonesResult.Ids[0]),
+        ///         VswitchName = name,
+        ///         CidrBlock = "192.168.1.0/24",
+        ///         VpcId = defaultNetwork.Id,
+        ///         ZoneId = masterZone,
         ///     });
         /// 
-        ///     var defaultMaster = AliCloud.Vpc.GetSwitches.Invoke(new()
+        ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
         ///     {
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-        ///         ZoneId = @default.Apply(getZonesResult =&gt; getZonesResult.Ids[1]),
+        ///         VswitchName = name,
+        ///         CidrBlock = "192.168.2.0/24",
+        ///         VpcId = defaultNetwork.Id,
+        ///         ZoneId = slaveZone,
         ///     });
         /// 
         ///     var defaultInstance = new AliCloud.Cen.Instance("default", new()
@@ -63,7 +72,7 @@ namespace Pulumi.AliCloud.Cen
         ///     var defaultTransitRouterVpcAttachment = new AliCloud.Cen.TransitRouterVpcAttachment("default", new()
         ///     {
         ///         CenId = defaultInstance.Id,
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
+        ///         VpcId = defaultNetwork.Id,
         ///         TransitRouterId = defaultTransitRouter.TransitRouterId,
         ///         TransitRouterAttachmentName = name,
         ///         TransitRouterAttachmentDescription = name,
@@ -71,13 +80,13 @@ namespace Pulumi.AliCloud.Cen
         ///         {
         ///             new AliCloud.Cen.Inputs.TransitRouterVpcAttachmentZoneMappingArgs
         ///             {
-        ///                 VswitchId = defaultMaster.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.Id),
-        ///                 ZoneId = defaultMaster.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
+        ///                 VswitchId = defaultMaster.Id,
+        ///                 ZoneId = masterZone,
         ///             },
         ///             new AliCloud.Cen.Inputs.TransitRouterVpcAttachmentZoneMappingArgs
         ///             {
-        ///                 VswitchId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.Id),
-        ///                 ZoneId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
+        ///                 VswitchId = defaultSwitch.Id,
+        ///                 ZoneId = slaveZone,
         ///             },
         ///         },
         ///     });
@@ -120,23 +129,32 @@ namespace Pulumi.AliCloud.Cen
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var @default = AliCloud.GetZones.Invoke();
+        ///     var @default = AliCloud.Cen.GetTransitRouterAvailableResources.Invoke();
         /// 
-        ///     var defaultGetNetworks = AliCloud.Vpc.GetNetworks.Invoke(new()
+        ///     var masterZone = @default.Apply(@default =&gt; @default.Apply(getTransitRouterAvailableResourcesResult =&gt; getTransitRouterAvailableResourcesResult.Resources[0]?.MasterZones[0]));
+        /// 
+        ///     var slaveZone = @default.Apply(@default =&gt; @default.Apply(getTransitRouterAvailableResourcesResult =&gt; getTransitRouterAvailableResourcesResult.Resources[0]?.SlaveZones[1]));
+        /// 
+        ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
         ///     {
-        ///         NameRegex = "^default-NODELETING$",
+        ///         VpcName = name,
+        ///         CidrBlock = "192.168.0.0/16",
         ///     });
         /// 
-        ///     var defaultGetSwitches = AliCloud.Vpc.GetSwitches.Invoke(new()
+        ///     var defaultMaster = new AliCloud.Vpc.Switch("default_master", new()
         ///     {
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-        ///         ZoneId = @default.Apply(getZonesResult =&gt; getZonesResult.Ids[0]),
+        ///         VswitchName = name,
+        ///         CidrBlock = "192.168.1.0/24",
+        ///         VpcId = defaultNetwork.Id,
+        ///         ZoneId = masterZone,
         ///     });
         /// 
-        ///     var defaultMaster = AliCloud.Vpc.GetSwitches.Invoke(new()
+        ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
         ///     {
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-        ///         ZoneId = @default.Apply(getZonesResult =&gt; getZonesResult.Ids[1]),
+        ///         VswitchName = name,
+        ///         CidrBlock = "192.168.2.0/24",
+        ///         VpcId = defaultNetwork.Id,
+        ///         ZoneId = slaveZone,
         ///     });
         /// 
         ///     var defaultInstance = new AliCloud.Cen.Instance("default", new()
@@ -153,7 +171,7 @@ namespace Pulumi.AliCloud.Cen
         ///     var defaultTransitRouterVpcAttachment = new AliCloud.Cen.TransitRouterVpcAttachment("default", new()
         ///     {
         ///         CenId = defaultInstance.Id,
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
+        ///         VpcId = defaultNetwork.Id,
         ///         TransitRouterId = defaultTransitRouter.TransitRouterId,
         ///         TransitRouterAttachmentName = name,
         ///         TransitRouterAttachmentDescription = name,
@@ -161,13 +179,13 @@ namespace Pulumi.AliCloud.Cen
         ///         {
         ///             new AliCloud.Cen.Inputs.TransitRouterVpcAttachmentZoneMappingArgs
         ///             {
-        ///                 VswitchId = defaultMaster.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.Id),
-        ///                 ZoneId = defaultMaster.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
+        ///                 VswitchId = defaultMaster.Id,
+        ///                 ZoneId = masterZone,
         ///             },
         ///             new AliCloud.Cen.Inputs.TransitRouterVpcAttachmentZoneMappingArgs
         ///             {
-        ///                 VswitchId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.Id),
-        ///                 ZoneId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
+        ///                 VswitchId = defaultSwitch.Id,
+        ///                 ZoneId = slaveZone,
         ///             },
         ///         },
         ///     });
@@ -210,23 +228,32 @@ namespace Pulumi.AliCloud.Cen
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var @default = AliCloud.GetZones.Invoke();
+        ///     var @default = AliCloud.Cen.GetTransitRouterAvailableResources.Invoke();
         /// 
-        ///     var defaultGetNetworks = AliCloud.Vpc.GetNetworks.Invoke(new()
+        ///     var masterZone = @default.Apply(@default =&gt; @default.Apply(getTransitRouterAvailableResourcesResult =&gt; getTransitRouterAvailableResourcesResult.Resources[0]?.MasterZones[0]));
+        /// 
+        ///     var slaveZone = @default.Apply(@default =&gt; @default.Apply(getTransitRouterAvailableResourcesResult =&gt; getTransitRouterAvailableResourcesResult.Resources[0]?.SlaveZones[1]));
+        /// 
+        ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
         ///     {
-        ///         NameRegex = "^default-NODELETING$",
+        ///         VpcName = name,
+        ///         CidrBlock = "192.168.0.0/16",
         ///     });
         /// 
-        ///     var defaultGetSwitches = AliCloud.Vpc.GetSwitches.Invoke(new()
+        ///     var defaultMaster = new AliCloud.Vpc.Switch("default_master", new()
         ///     {
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-        ///         ZoneId = @default.Apply(getZonesResult =&gt; getZonesResult.Ids[0]),
+        ///         VswitchName = name,
+        ///         CidrBlock = "192.168.1.0/24",
+        ///         VpcId = defaultNetwork.Id,
+        ///         ZoneId = masterZone,
         ///     });
         /// 
-        ///     var defaultMaster = AliCloud.Vpc.GetSwitches.Invoke(new()
+        ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
         ///     {
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
-        ///         ZoneId = @default.Apply(getZonesResult =&gt; getZonesResult.Ids[1]),
+        ///         VswitchName = name,
+        ///         CidrBlock = "192.168.2.0/24",
+        ///         VpcId = defaultNetwork.Id,
+        ///         ZoneId = slaveZone,
         ///     });
         /// 
         ///     var defaultInstance = new AliCloud.Cen.Instance("default", new()
@@ -243,7 +270,7 @@ namespace Pulumi.AliCloud.Cen
         ///     var defaultTransitRouterVpcAttachment = new AliCloud.Cen.TransitRouterVpcAttachment("default", new()
         ///     {
         ///         CenId = defaultInstance.Id,
-        ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
+        ///         VpcId = defaultNetwork.Id,
         ///         TransitRouterId = defaultTransitRouter.TransitRouterId,
         ///         TransitRouterAttachmentName = name,
         ///         TransitRouterAttachmentDescription = name,
@@ -251,13 +278,13 @@ namespace Pulumi.AliCloud.Cen
         ///         {
         ///             new AliCloud.Cen.Inputs.TransitRouterVpcAttachmentZoneMappingArgs
         ///             {
-        ///                 VswitchId = defaultMaster.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.Id),
-        ///                 ZoneId = defaultMaster.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
+        ///                 VswitchId = defaultMaster.Id,
+        ///                 ZoneId = masterZone,
         ///             },
         ///             new AliCloud.Cen.Inputs.TransitRouterVpcAttachmentZoneMappingArgs
         ///             {
-        ///                 VswitchId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.Id),
-        ///                 ZoneId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Vswitches[0]?.ZoneId),
+        ///                 VswitchId = defaultSwitch.Id,
+        ///                 ZoneId = slaveZone,
         ///             },
         ///         },
         ///     });
@@ -308,6 +335,12 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
+
+        /// <summary>
+        /// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+        /// </summary>
+        [Input("orderType")]
+        public string? OrderType { get; set; }
 
         /// <summary>
         /// File name where to save data source results (after running `pulumi preview`).
@@ -372,6 +405,12 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? NameRegex { get; set; }
 
         /// <summary>
+        /// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+        /// </summary>
+        [Input("orderType")]
+        public Input<string>? OrderType { get; set; }
+
+        /// <summary>
         /// File name where to save data source results (after running `pulumi preview`).
         /// </summary>
         [Input("outputFile")]
@@ -412,11 +451,11 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetTransitRouterVpcAttachmentsResult
     {
         /// <summary>
-        /// A list of Transit Router VPC Attachments. Each element contains the following attributes:
+        /// A list of Transit Router VPC Attachments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterVpcAttachmentsAttachmentResult> Attachments;
         /// <summary>
-        /// (Available since v1.224.0) The ID of the CEN instance.
+        /// (String, Available since v1.224.0) The ID of the CEN instance.
         /// </summary>
         public readonly string CenId;
         /// <summary>
@@ -426,24 +465,28 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Transit Router VPC Attachment names.
+        /// (List) A list of Transit Router VPC Attachment names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
+        /// <summary>
+        /// (String, Available since v2.7.0) The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+        /// </summary>
+        public readonly string? OrderType;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Transit Router VPC Attachment.
+        /// (String) The status of the Transit Router VPC Attachment.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the Transit Router VPC Attachment.
+        /// (String) The ID of the Transit Router VPC Attachment.
         /// </summary>
         public readonly string? TransitRouterAttachmentId;
         /// <summary>
-        /// (Available since v1.224.0) The ID of the transit router.
+        /// (String, Available since v1.224.0) The ID of the transit router.
         /// </summary>
         public readonly string? TransitRouterId;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string? VpcId;
 
@@ -461,6 +504,8 @@ namespace Pulumi.AliCloud.Cen
 
             ImmutableArray<string> names,
 
+            string? orderType,
+
             string? outputFile,
 
             string? status,
@@ -477,6 +522,7 @@ namespace Pulumi.AliCloud.Cen
             Ids = ids;
             NameRegex = nameRegex;
             Names = names;
+            OrderType = orderType;
             OutputFile = outputFile;
             Status = status;
             TransitRouterAttachmentId = transitRouterAttachmentId;

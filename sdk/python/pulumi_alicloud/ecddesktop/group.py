@@ -287,33 +287,33 @@ class _GroupState:
         :param pulumi.Input[_builtins.int] allow_buffer_count: The number of cloud desktops that are reserved in the desktop group. Reserved desktops are kept started and idle, waiting for connections. Valid values: `0` to `100`. `0` indicates that no desktop is reserved.
         :param pulumi.Input[_builtins.str] bundle_id: The ID of the desktop template.
         :param pulumi.Input[_builtins.str] comments: The remarks of the desktop group.
-        :param pulumi.Input[_builtins.int] cpu: The number of vCPUs.
-        :param pulumi.Input[_builtins.str] create_time: The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
-        :param pulumi.Input[_builtins.str] creator: The ID of the Alibaba Cloud account that created the desktop group.
-        :param pulumi.Input[_builtins.str] data_disk_category: The category of the data disk.
-        :param pulumi.Input[_builtins.str] data_disk_size: The size of the data disk. Unit: GiB.
+        :param pulumi.Input[_builtins.int] cpu: (Int) The number of vCPUs.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        :param pulumi.Input[_builtins.str] creator: (String) The ID of the Alibaba Cloud account that created the desktop group.
+        :param pulumi.Input[_builtins.str] data_disk_category: (String) The category of the data disk.
+        :param pulumi.Input[_builtins.str] data_disk_size: (String) The size of the data disk. Unit: GiB.
         :param pulumi.Input[_builtins.str] desktop_group_name: The name of the desktop group. The name must be 1 to 30 characters in length, and can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter but cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory. This parameter is not publicly available yet.
-        :param pulumi.Input[_builtins.str] directory_type: The type of the directory.
+        :param pulumi.Input[_builtins.str] directory_type: (String) The type of the directory.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] end_user_ids: The list of IDs of the end users authorized to use the desktop group. Reordering the IDs does not change the authorized users, and the configured order is kept after apply.
-        :param pulumi.Input[_builtins.str] expired_time: The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
-        :param pulumi.Input[_builtins.float] gpu_count: The number of GPUs.
-        :param pulumi.Input[_builtins.str] gpu_spec: The GPU specifications.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        :param pulumi.Input[_builtins.float] gpu_count: (Float) The number of GPUs.
+        :param pulumi.Input[_builtins.str] gpu_spec: (String) The GPU specifications.
         :param pulumi.Input[_builtins.int] keep_duration: The retention duration of a session after it is disconnected. Unit: milliseconds. Valid values: `180000` to `345600000`. `0` indicates that the session is always retained. If the user does not reconnect within the retention duration, the session is logged off and unsaved data is destroyed.
         :param pulumi.Input[_builtins.int] max_desktops_count: The maximum number of cloud desktops that the pay-as-you-go desktop group can contain. Valid values: `0` to `500`.
-        :param pulumi.Input[_builtins.int] memory: The memory size. Unit: MiB.
+        :param pulumi.Input[_builtins.int] memory: (Int) The memory size. Unit: MiB.
         :param pulumi.Input[_builtins.int] min_desktops_count: The minimum number of cloud desktops that the pay-as-you-go desktop group automatically creates. Valid values: `0` to the value of `max_desktops_count`.
         :param pulumi.Input[_builtins.str] office_site_id: The ID of the office network to which the desktop group belongs.
-        :param pulumi.Input[_builtins.str] office_site_name: The name of the office network.
-        :param pulumi.Input[_builtins.str] office_site_type: The type of the account system of the office network.
-        :param pulumi.Input[_builtins.str] own_bundle_name: The name of the desktop template.
+        :param pulumi.Input[_builtins.str] office_site_name: (String) The name of the office network.
+        :param pulumi.Input[_builtins.str] office_site_type: (String) The type of the account system of the office network.
+        :param pulumi.Input[_builtins.str] own_bundle_name: (String) The name of the desktop template.
         :param pulumi.Input[_builtins.str] pay_type: The billing method of the desktop group. Valid values: `PostPaid`. If it is not set, the desktop group is created with the `PostPaid` billing method. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] policy_group_id: The ID of the policy group associated with the desktop group.
-        :param pulumi.Input[_builtins.str] policy_group_name: The name of the policy group.
-        :param pulumi.Input[_builtins.int] res_type: The type of the resource.
+        :param pulumi.Input[_builtins.str] policy_group_name: (String) The name of the policy group.
+        :param pulumi.Input[_builtins.int] res_type: (Int) The type of the resource.
         :param pulumi.Input[_builtins.str] scale_strategy_id: The ID of the scaling policy. This parameter is not publicly available yet.
-        :param pulumi.Input[_builtins.str] system_disk_category: The category of the system disk.
-        :param pulumi.Input[_builtins.int] system_disk_size: The size of the system disk. Unit: GiB.
+        :param pulumi.Input[_builtins.str] system_disk_category: (String) The category of the system disk.
+        :param pulumi.Input[_builtins.int] system_disk_size: (Int) The size of the system disk. Unit: GiB.
         """
         if allow_auto_setup is not None:
             pulumi.set(__self__, "allow_auto_setup", allow_auto_setup)
@@ -430,7 +430,7 @@ class _GroupState:
     @pulumi.getter
     def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of vCPUs.
+        (Int) The number of vCPUs.
         """
         return pulumi.get(self, "cpu")
 
@@ -442,7 +442,7 @@ class _GroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -454,7 +454,7 @@ class _GroupState:
     @pulumi.getter
     def creator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Alibaba Cloud account that created the desktop group.
+        (String) The ID of the Alibaba Cloud account that created the desktop group.
         """
         return pulumi.get(self, "creator")
 
@@ -466,7 +466,7 @@ class _GroupState:
     @pulumi.getter(name="dataDiskCategory")
     def data_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the data disk.
+        (String) The category of the data disk.
         """
         return pulumi.get(self, "data_disk_category")
 
@@ -478,7 +478,7 @@ class _GroupState:
     @pulumi.getter(name="dataDiskSize")
     def data_disk_size(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The size of the data disk. Unit: GiB.
+        (String) The size of the data disk. Unit: GiB.
         """
         return pulumi.get(self, "data_disk_size")
 
@@ -514,7 +514,7 @@ class _GroupState:
     @pulumi.getter(name="directoryType")
     def directory_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the directory.
+        (String) The type of the directory.
         """
         return pulumi.get(self, "directory_type")
 
@@ -538,7 +538,7 @@ class _GroupState:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
         """
         return pulumi.get(self, "expired_time")
 
@@ -550,7 +550,7 @@ class _GroupState:
     @pulumi.getter(name="gpuCount")
     def gpu_count(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The number of GPUs.
+        (Float) The number of GPUs.
         """
         return pulumi.get(self, "gpu_count")
 
@@ -562,7 +562,7 @@ class _GroupState:
     @pulumi.getter(name="gpuSpec")
     def gpu_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The GPU specifications.
+        (String) The GPU specifications.
         """
         return pulumi.get(self, "gpu_spec")
 
@@ -598,7 +598,7 @@ class _GroupState:
     @pulumi.getter
     def memory(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The memory size. Unit: MiB.
+        (Int) The memory size. Unit: MiB.
         """
         return pulumi.get(self, "memory")
 
@@ -634,7 +634,7 @@ class _GroupState:
     @pulumi.getter(name="officeSiteName")
     def office_site_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the office network.
+        (String) The name of the office network.
         """
         return pulumi.get(self, "office_site_name")
 
@@ -646,7 +646,7 @@ class _GroupState:
     @pulumi.getter(name="officeSiteType")
     def office_site_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the account system of the office network.
+        (String) The type of the account system of the office network.
         """
         return pulumi.get(self, "office_site_type")
 
@@ -658,7 +658,7 @@ class _GroupState:
     @pulumi.getter(name="ownBundleName")
     def own_bundle_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the desktop template.
+        (String) The name of the desktop template.
         """
         return pulumi.get(self, "own_bundle_name")
 
@@ -694,7 +694,7 @@ class _GroupState:
     @pulumi.getter(name="policyGroupName")
     def policy_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the policy group.
+        (String) The name of the policy group.
         """
         return pulumi.get(self, "policy_group_name")
 
@@ -706,7 +706,7 @@ class _GroupState:
     @pulumi.getter(name="resType")
     def res_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The type of the resource.
+        (Int) The type of the resource.
         """
         return pulumi.get(self, "res_type")
 
@@ -730,7 +730,7 @@ class _GroupState:
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the system disk.
+        (String) The category of the system disk.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -742,7 +742,7 @@ class _GroupState:
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The size of the system disk. Unit: GiB.
+        (Int) The size of the system disk. Unit: GiB.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -1062,33 +1062,33 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] allow_buffer_count: The number of cloud desktops that are reserved in the desktop group. Reserved desktops are kept started and idle, waiting for connections. Valid values: `0` to `100`. `0` indicates that no desktop is reserved.
         :param pulumi.Input[_builtins.str] bundle_id: The ID of the desktop template.
         :param pulumi.Input[_builtins.str] comments: The remarks of the desktop group.
-        :param pulumi.Input[_builtins.int] cpu: The number of vCPUs.
-        :param pulumi.Input[_builtins.str] create_time: The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
-        :param pulumi.Input[_builtins.str] creator: The ID of the Alibaba Cloud account that created the desktop group.
-        :param pulumi.Input[_builtins.str] data_disk_category: The category of the data disk.
-        :param pulumi.Input[_builtins.str] data_disk_size: The size of the data disk. Unit: GiB.
+        :param pulumi.Input[_builtins.int] cpu: (Int) The number of vCPUs.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        :param pulumi.Input[_builtins.str] creator: (String) The ID of the Alibaba Cloud account that created the desktop group.
+        :param pulumi.Input[_builtins.str] data_disk_category: (String) The category of the data disk.
+        :param pulumi.Input[_builtins.str] data_disk_size: (String) The size of the data disk. Unit: GiB.
         :param pulumi.Input[_builtins.str] desktop_group_name: The name of the desktop group. The name must be 1 to 30 characters in length, and can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter but cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory. This parameter is not publicly available yet.
-        :param pulumi.Input[_builtins.str] directory_type: The type of the directory.
+        :param pulumi.Input[_builtins.str] directory_type: (String) The type of the directory.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] end_user_ids: The list of IDs of the end users authorized to use the desktop group. Reordering the IDs does not change the authorized users, and the configured order is kept after apply.
-        :param pulumi.Input[_builtins.str] expired_time: The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
-        :param pulumi.Input[_builtins.float] gpu_count: The number of GPUs.
-        :param pulumi.Input[_builtins.str] gpu_spec: The GPU specifications.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        :param pulumi.Input[_builtins.float] gpu_count: (Float) The number of GPUs.
+        :param pulumi.Input[_builtins.str] gpu_spec: (String) The GPU specifications.
         :param pulumi.Input[_builtins.int] keep_duration: The retention duration of a session after it is disconnected. Unit: milliseconds. Valid values: `180000` to `345600000`. `0` indicates that the session is always retained. If the user does not reconnect within the retention duration, the session is logged off and unsaved data is destroyed.
         :param pulumi.Input[_builtins.int] max_desktops_count: The maximum number of cloud desktops that the pay-as-you-go desktop group can contain. Valid values: `0` to `500`.
-        :param pulumi.Input[_builtins.int] memory: The memory size. Unit: MiB.
+        :param pulumi.Input[_builtins.int] memory: (Int) The memory size. Unit: MiB.
         :param pulumi.Input[_builtins.int] min_desktops_count: The minimum number of cloud desktops that the pay-as-you-go desktop group automatically creates. Valid values: `0` to the value of `max_desktops_count`.
         :param pulumi.Input[_builtins.str] office_site_id: The ID of the office network to which the desktop group belongs.
-        :param pulumi.Input[_builtins.str] office_site_name: The name of the office network.
-        :param pulumi.Input[_builtins.str] office_site_type: The type of the account system of the office network.
-        :param pulumi.Input[_builtins.str] own_bundle_name: The name of the desktop template.
+        :param pulumi.Input[_builtins.str] office_site_name: (String) The name of the office network.
+        :param pulumi.Input[_builtins.str] office_site_type: (String) The type of the account system of the office network.
+        :param pulumi.Input[_builtins.str] own_bundle_name: (String) The name of the desktop template.
         :param pulumi.Input[_builtins.str] pay_type: The billing method of the desktop group. Valid values: `PostPaid`. If it is not set, the desktop group is created with the `PostPaid` billing method. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] policy_group_id: The ID of the policy group associated with the desktop group.
-        :param pulumi.Input[_builtins.str] policy_group_name: The name of the policy group.
-        :param pulumi.Input[_builtins.int] res_type: The type of the resource.
+        :param pulumi.Input[_builtins.str] policy_group_name: (String) The name of the policy group.
+        :param pulumi.Input[_builtins.int] res_type: (Int) The type of the resource.
         :param pulumi.Input[_builtins.str] scale_strategy_id: The ID of the scaling policy. This parameter is not publicly available yet.
-        :param pulumi.Input[_builtins.str] system_disk_category: The category of the system disk.
-        :param pulumi.Input[_builtins.int] system_disk_size: The size of the system disk. Unit: GiB.
+        :param pulumi.Input[_builtins.str] system_disk_category: (String) The category of the system disk.
+        :param pulumi.Input[_builtins.int] system_disk_size: (Int) The size of the system disk. Unit: GiB.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1231,7 +1231,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter
     def cpu(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of vCPUs.
+        (Int) The number of vCPUs.
         """
         return pulumi.get(self, "cpu")
 
@@ -1239,7 +1239,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -1247,7 +1247,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter
     def creator(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Alibaba Cloud account that created the desktop group.
+        (String) The ID of the Alibaba Cloud account that created the desktop group.
         """
         return pulumi.get(self, "creator")
 
@@ -1255,7 +1255,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="dataDiskCategory")
     def data_disk_category(self) -> pulumi.Output[_builtins.str]:
         """
-        The category of the data disk.
+        (String) The category of the data disk.
         """
         return pulumi.get(self, "data_disk_category")
 
@@ -1263,7 +1263,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="dataDiskSize")
     def data_disk_size(self) -> pulumi.Output[_builtins.str]:
         """
-        The size of the data disk. Unit: GiB.
+        (String) The size of the data disk. Unit: GiB.
         """
         return pulumi.get(self, "data_disk_size")
 
@@ -1287,7 +1287,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="directoryType")
     def directory_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the directory.
+        (String) The type of the directory.
         """
         return pulumi.get(self, "directory_type")
 
@@ -1303,7 +1303,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1311,7 +1311,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="gpuCount")
     def gpu_count(self) -> pulumi.Output[_builtins.float]:
         """
-        The number of GPUs.
+        (Float) The number of GPUs.
         """
         return pulumi.get(self, "gpu_count")
 
@@ -1319,7 +1319,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="gpuSpec")
     def gpu_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        The GPU specifications.
+        (String) The GPU specifications.
         """
         return pulumi.get(self, "gpu_spec")
 
@@ -1343,7 +1343,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter
     def memory(self) -> pulumi.Output[_builtins.int]:
         """
-        The memory size. Unit: MiB.
+        (Int) The memory size. Unit: MiB.
         """
         return pulumi.get(self, "memory")
 
@@ -1367,7 +1367,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="officeSiteName")
     def office_site_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the office network.
+        (String) The name of the office network.
         """
         return pulumi.get(self, "office_site_name")
 
@@ -1375,7 +1375,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="officeSiteType")
     def office_site_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the account system of the office network.
+        (String) The type of the account system of the office network.
         """
         return pulumi.get(self, "office_site_type")
 
@@ -1383,7 +1383,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="ownBundleName")
     def own_bundle_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the desktop template.
+        (String) The name of the desktop template.
         """
         return pulumi.get(self, "own_bundle_name")
 
@@ -1407,7 +1407,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="policyGroupName")
     def policy_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the policy group.
+        (String) The name of the policy group.
         """
         return pulumi.get(self, "policy_group_name")
 
@@ -1415,7 +1415,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="resType")
     def res_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The type of the resource.
+        (Int) The type of the resource.
         """
         return pulumi.get(self, "res_type")
 
@@ -1431,7 +1431,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Output[_builtins.str]:
         """
-        The category of the system disk.
+        (String) The category of the system disk.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -1439,7 +1439,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The size of the system disk. Unit: GiB.
+        (Int) The size of the system disk. Unit: GiB.
         """
         return pulumi.get(self, "system_disk_size")
 

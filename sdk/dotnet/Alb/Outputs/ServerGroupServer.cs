@@ -28,15 +28,15 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly bool? RemoteIpEnabled;
         /// <summary>
-        /// The ID of the server group.
+        /// (String) The ID of the server group.
         /// </summary>
         public readonly string? ServerGroupId;
         /// <summary>
         /// The ID of the backend server. You can specify at most 200 servers in each call.
         /// 
-        /// *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+        /// * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
         /// 
-        /// *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+        /// * If the server group is of the `Ip` type, set ServerId to IP addresses.
         /// 
         /// &gt; **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
         /// </summary>
@@ -58,14 +58,15 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string ServerType;
         /// <summary>
-        /// The status of the resource
+        /// (String) The addition status of the backend server. Value:
         /// </summary>
         public readonly string? Status;
         /// <summary>
         /// The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
         /// 
         /// &gt; **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-        /// **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+        /// 
+        /// &gt; **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
         /// </summary>
         public readonly int? Weight;
 

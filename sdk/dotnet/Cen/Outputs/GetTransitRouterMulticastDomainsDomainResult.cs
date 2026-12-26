@@ -14,11 +14,19 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterMulticastDomainsDomainResult
     {
         /// <summary>
-        /// The ID of the Transit Router Multicast Domain.
+        /// (String) The ID of the CEN instance.
+        /// </summary>
+        public readonly string CenId;
+        /// <summary>
+        /// (String) The ID of the Transit Router Multicast Domain.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the multicast domain. Valid Value: `Active`.
+        /// (String) The ID of the region where the multicast domain is deployed.
+        /// </summary>
+        public readonly string RegionId;
+        /// <summary>
+        /// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -26,7 +34,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterId;
         /// <summary>
-        /// The description of the Transit Router Multicast Domain.
+        /// (String) The description of the Transit Router Multicast Domain.
         /// </summary>
         public readonly string TransitRouterMulticastDomainDescription;
         /// <summary>
@@ -34,13 +42,17 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterMulticastDomainId;
         /// <summary>
-        /// The name of the Transit Router Multicast Domain.
+        /// (String) The name of the Transit Router Multicast Domain.
         /// </summary>
         public readonly string TransitRouterMulticastDomainName;
 
         [OutputConstructor]
         private GetTransitRouterMulticastDomainsDomainResult(
+            string cenId,
+
             string id,
+
+            string regionId,
 
             string status,
 
@@ -52,7 +64,9 @@ namespace Pulumi.AliCloud.Cen.Outputs
 
             string transitRouterMulticastDomainName)
         {
+            CenId = cenId;
             Id = id;
+            RegionId = regionId;
             Status = status;
             TransitRouterId = transitRouterId;
             TransitRouterMulticastDomainDescription = transitRouterMulticastDomainDescription;

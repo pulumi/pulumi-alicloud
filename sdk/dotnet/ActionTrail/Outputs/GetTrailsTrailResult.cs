@@ -14,29 +14,35 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetTrailsTrailResult
     {
         /// <summary>
-        /// Indicates whether the event is a read or a write event.
+        /// (String) Indicates whether the event is a read or a write event.
         /// </summary>
         public readonly string EventRw;
         /// <summary>
-        /// The id of the ActionTrail Trail. It is the same as trail name.
+        /// (String) The id of the ActionTrail Trail. It is the same as trail name.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (Bool) Indicates whether the trail is a multi-account trail.
+        /// </summary>
         public readonly bool IsOrganizationTrail;
         /// <summary>
-        /// The name of the specified OSS bucket.
+        /// (String) The name of the specified OSS bucket.
         /// </summary>
         public readonly string OssBucketName;
         /// <summary>
-        /// The prefix of the specified OSS bucket name.
+        /// (String) The prefix of the specified OSS bucket name.
         /// </summary>
         public readonly string OssKeyPrefix;
+        /// <summary>
+        /// (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+        /// </summary>
         public readonly string OssWriteRoleArn;
         /// <summary>
-        /// The unique ARN of the Log Service project.
+        /// (String) The unique ARN of the Log Service project.
         /// </summary>
         public readonly string SlsProjectArn;
         /// <summary>
-        /// The unique ARN of the Log Service role.
+        /// (String) The unique ARN of the Log Service role.
         /// </summary>
         public readonly string SlsWriteRoleArn;
         /// <summary>
@@ -44,11 +50,11 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The name of the ActionTrail Trail.
+        /// (String) The name of the ActionTrail Trail.
         /// </summary>
         public readonly string TrailName;
         /// <summary>
-        /// The regions to which the trail is applied.
+        /// (String) The regions to which the trail is applied.
         /// </summary>
         public readonly string TrailRegion;
 

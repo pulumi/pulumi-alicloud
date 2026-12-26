@@ -14,33 +14,33 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetSystemGroupsGroup struct {
-	// The App Name of Group.
+	// (String) The App Name of Group.
 	App string `pulumi:"app"`
-	// The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+	// (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
 	Callback string `pulumi:"callback"`
-	// The creation time of the Group.
+	// (String) The creation time of the Group.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the Group.
+	// (String) The description of the Group.
 	Description string `pulumi:"description"`
-	// Whether to open Group.
+	// (Bool) Whether to open Group.
 	Enabled bool `pulumi:"enabled"`
-	// Space of national standard ID. **NOTE:** Available only in the national standard access space.
+	// (String) Space of national standard ID.
 	GbId string `pulumi:"gbId"`
-	// Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
+	// (String) Space of national standard signaling server address.
 	GbIp string `pulumi:"gbIp"`
-	// The ID of Group.
+	// (String) The ID of Group.
 	GroupId string `pulumi:"groupId"`
-	// The name of Group.
+	// (String) The name of Group.
 	GroupName string `pulumi:"groupName"`
-	// The ID of the Group.
+	// (String) The ID of the Group.
 	Id string `pulumi:"id"`
-	// The use of the access protocol support `gb28181`,`rtmp`(Real Time Messaging Protocol).
+	// The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
 	InProtocol string `pulumi:"inProtocol"`
-	// The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
+	// (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
 	OutProtocol string `pulumi:"outProtocol"`
-	// The domain name of plan streaming used by the group.
+	// (String) The domain name of plan streaming used by the group.
 	PlayDomain string `pulumi:"playDomain"`
-	// The domain name of push streaming used by the group.
+	// (String) The domain name of push streaming used by the group.
 	PushDomain string `pulumi:"pushDomain"`
 	// The Device statistics of Group.
 	Stats []GetSystemGroupsGroupStat `pulumi:"stats"`
@@ -58,33 +58,33 @@ type GetSystemGroupsGroupInput interface {
 }
 
 type GetSystemGroupsGroupArgs struct {
-	// The App Name of Group.
+	// (String) The App Name of Group.
 	App pulumi.StringInput `pulumi:"app"`
-	// The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+	// (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
 	Callback pulumi.StringInput `pulumi:"callback"`
-	// The creation time of the Group.
+	// (String) The creation time of the Group.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the Group.
+	// (String) The description of the Group.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Whether to open Group.
+	// (Bool) Whether to open Group.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// Space of national standard ID. **NOTE:** Available only in the national standard access space.
+	// (String) Space of national standard ID.
 	GbId pulumi.StringInput `pulumi:"gbId"`
-	// Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
+	// (String) Space of national standard signaling server address.
 	GbIp pulumi.StringInput `pulumi:"gbIp"`
-	// The ID of Group.
+	// (String) The ID of Group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The name of Group.
+	// (String) The name of Group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The ID of the Group.
+	// (String) The ID of the Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The use of the access protocol support `gb28181`,`rtmp`(Real Time Messaging Protocol).
+	// The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
 	InProtocol pulumi.StringInput `pulumi:"inProtocol"`
-	// The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
+	// (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
 	OutProtocol pulumi.StringInput `pulumi:"outProtocol"`
-	// The domain name of plan streaming used by the group.
+	// (String) The domain name of plan streaming used by the group.
 	PlayDomain pulumi.StringInput `pulumi:"playDomain"`
-	// The domain name of push streaming used by the group.
+	// (String) The domain name of push streaming used by the group.
 	PushDomain pulumi.StringInput `pulumi:"pushDomain"`
 	// The Device statistics of Group.
 	Stats GetSystemGroupsGroupStatArrayInput `pulumi:"stats"`
@@ -141,72 +141,72 @@ func (o GetSystemGroupsGroupOutput) ToGetSystemGroupsGroupOutputWithContext(ctx 
 	return o
 }
 
-// The App Name of Group.
+// (String) The App Name of Group.
 func (o GetSystemGroupsGroupOutput) App() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.App }).(pulumi.StringOutput)
 }
 
-// The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+// (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
 func (o GetSystemGroupsGroupOutput) Callback() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.Callback }).(pulumi.StringOutput)
 }
 
-// The creation time of the Group.
+// (String) The creation time of the Group.
 func (o GetSystemGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the Group.
+// (String) The description of the Group.
 func (o GetSystemGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Whether to open Group.
+// (Bool) Whether to open Group.
 func (o GetSystemGroupsGroupOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Space of national standard ID. **NOTE:** Available only in the national standard access space.
+// (String) Space of national standard ID.
 func (o GetSystemGroupsGroupOutput) GbId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.GbId }).(pulumi.StringOutput)
 }
 
-// Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
+// (String) Space of national standard signaling server address.
 func (o GetSystemGroupsGroupOutput) GbIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.GbIp }).(pulumi.StringOutput)
 }
 
-// The ID of Group.
+// (String) The ID of Group.
 func (o GetSystemGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The name of Group.
+// (String) The name of Group.
 func (o GetSystemGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the Group.
+// (String) The ID of the Group.
 func (o GetSystemGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The use of the access protocol support `gb28181`,`rtmp`(Real Time Messaging Protocol).
+// The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
 func (o GetSystemGroupsGroupOutput) InProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.InProtocol }).(pulumi.StringOutput)
 }
 
-// The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
+// (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
 func (o GetSystemGroupsGroupOutput) OutProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.OutProtocol }).(pulumi.StringOutput)
 }
 
-// The domain name of plan streaming used by the group.
+// (String) The domain name of plan streaming used by the group.
 func (o GetSystemGroupsGroupOutput) PlayDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.PlayDomain }).(pulumi.StringOutput)
 }
 
-// The domain name of push streaming used by the group.
+// (String) The domain name of push streaming used by the group.
 func (o GetSystemGroupsGroupOutput) PushDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroup) string { return v.PushDomain }).(pulumi.StringOutput)
 }
@@ -237,13 +237,13 @@ func (o GetSystemGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetSystemGroup
 }
 
 type GetSystemGroupsGroupStat struct {
-	// The total number of devices in the group.
+	// (String) The total number of devices in the group.
 	DeviceNum string `pulumi:"deviceNum"`
-	// The total number of smart devices in the group.
+	// (String) The total number of smart devices in the group.
 	IedNum string `pulumi:"iedNum"`
-	// The total number of cameras in the group.
+	// (String) The total number of cameras in the group.
 	IpcNum string `pulumi:"ipcNum"`
-	// The total number of platforms in the group.
+	// (String) The total number of platforms in the group.
 	PlatformNum string `pulumi:"platformNum"`
 }
 
@@ -259,13 +259,13 @@ type GetSystemGroupsGroupStatInput interface {
 }
 
 type GetSystemGroupsGroupStatArgs struct {
-	// The total number of devices in the group.
+	// (String) The total number of devices in the group.
 	DeviceNum pulumi.StringInput `pulumi:"deviceNum"`
-	// The total number of smart devices in the group.
+	// (String) The total number of smart devices in the group.
 	IedNum pulumi.StringInput `pulumi:"iedNum"`
-	// The total number of cameras in the group.
+	// (String) The total number of cameras in the group.
 	IpcNum pulumi.StringInput `pulumi:"ipcNum"`
-	// The total number of platforms in the group.
+	// (String) The total number of platforms in the group.
 	PlatformNum pulumi.StringInput `pulumi:"platformNum"`
 }
 
@@ -320,22 +320,22 @@ func (o GetSystemGroupsGroupStatOutput) ToGetSystemGroupsGroupStatOutputWithCont
 	return o
 }
 
-// The total number of devices in the group.
+// (String) The total number of devices in the group.
 func (o GetSystemGroupsGroupStatOutput) DeviceNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroupStat) string { return v.DeviceNum }).(pulumi.StringOutput)
 }
 
-// The total number of smart devices in the group.
+// (String) The total number of smart devices in the group.
 func (o GetSystemGroupsGroupStatOutput) IedNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroupStat) string { return v.IedNum }).(pulumi.StringOutput)
 }
 
-// The total number of cameras in the group.
+// (String) The total number of cameras in the group.
 func (o GetSystemGroupsGroupStatOutput) IpcNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroupStat) string { return v.IpcNum }).(pulumi.StringOutput)
 }
 
-// The total number of platforms in the group.
+// (String) The total number of platforms in the group.
 func (o GetSystemGroupsGroupStatOutput) PlatformNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSystemGroupsGroupStat) string { return v.PlatformNum }).(pulumi.StringOutput)
 }

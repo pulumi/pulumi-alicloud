@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Vpn.Inputs
     public sealed class ConnectionIpsecConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+        /// the authentication algorithm that is used in Phase 2 negotiations. Valid values: `Md5`, `Sha1`, `Sha256`, `Sha384`, and `Sha512`. Default value: `Md5`.
         /// </summary>
         [Input("ipsecAuthAlg")]
         public Input<string>? IpsecAuthAlg { get; set; }
 
         /// <summary>
-        /// the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        /// the encryption algorithm that is used in Phase 2 negotiations. Valid values: `Aes`, `Aes192`, `Aes256`, `Des`, and `3des`. Default value: `Aes`.
         /// </summary>
         [Input("ipsecEncAlg")]
         public Input<string>? IpsecEncAlg { get; set; }
 
         /// <summary>
-        /// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        /// the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         /// </summary>
         [Input("ipsecLifetime")]
         public Input<int>? IpsecLifetime { get; set; }
 
         /// <summary>
-        /// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+        /// the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `Disabled`, `Group1`, `Group2`, `Group5`, and `Group14`. Default value: `Group2`.
         /// </summary>
         [Input("ipsecPfs")]
         public Input<string>? IpsecPfs { get; set; }

@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.ClickHouse
         public Output<string> DbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        /// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         [Output("preferredBackupPeriods")]
         public Output<ImmutableArray<string>> PreferredBackupPeriods { get; private set; } = null!;
@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.ClickHouse
         public Output<string> PreferredBackupTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.ClickHouse
         private InputList<string>? _preferredBackupPeriods;
 
         /// <summary>
-        /// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        /// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         public InputList<string> PreferredBackupPeriods
         {
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.ClickHouse
         private InputList<string>? _preferredBackupPeriods;
 
         /// <summary>
-        /// DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        /// DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         public InputList<string> PreferredBackupPeriods
         {
@@ -239,7 +239,7 @@ namespace Pulumi.AliCloud.ClickHouse
         public Input<string>? PreferredBackupTime { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

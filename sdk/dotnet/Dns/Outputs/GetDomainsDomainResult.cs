@@ -17,17 +17,20 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// Specifies whether the domain is from Alibaba Cloud or not.
         /// </summary>
         public readonly bool AliDomain;
+        /// <summary>
+        /// (List) The list of available TTLs.
+        /// </summary>
         public readonly ImmutableArray<int> AvailableTtls;
         /// <summary>
-        /// DNS list of domain names in the resolution system.
+        /// (List) DNS list of domain names in the resolution system.
         /// </summary>
         public readonly ImmutableArray<string> DnsServers;
         /// <summary>
-        /// ID of the domain.
+        /// (String) ID of the domain.
         /// </summary>
         public readonly string DomainId;
         /// <summary>
-        /// Name of the domain.
+        /// (String) Name of the domain.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
@@ -35,45 +38,51 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// Name of group that contains the domain.
+        /// (String) Name of group that contains the domain.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The Id of resource.
+        /// (String) The Id of resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether it is in black hole.
+        /// (Bool) Whether it is in black hole.
         /// </summary>
         public readonly bool InBlackHole;
         /// <summary>
-        /// Whether it is cleaning.
+        /// (Bool) Whether it is cleaning.
         /// </summary>
         public readonly bool InClean;
         /// <summary>
         /// Cloud analysis product ID.
         /// </summary>
         public readonly string InstanceId;
+        /// <summary>
+        /// (String) The type of the DNS line.
+        /// </summary>
         public readonly string LineType;
         /// <summary>
-        /// Minimum TTL.
+        /// (Int) Minimum TTL.
         /// </summary>
         public readonly int MinTtl;
         /// <summary>
-        /// Punycode of the Chinese domain.
+        /// (String) Punycode of the Chinese domain.
         /// </summary>
         public readonly string PunyCode;
         /// <summary>
-        /// Tree-like analytical line list.
+        /// (String) Tree-like analytical line list.
         /// </summary>
         public readonly string RecordLineTreeJson;
+        /// <summary>
+        /// The list of record lines.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainRecordLineResult> RecordLines;
         /// <summary>
-        /// Whether it is a regional route.
+        /// (Bool) Whether it is a regional route.
         /// </summary>
         public readonly bool RegionLines;
         /// <summary>
-        /// The Id of resource group which the dns belongs.
+        /// (String) The Id of resource group which the dns belongs.
         /// </summary>
         public readonly string Remark;
         /// <summary>
@@ -81,7 +90,7 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Whether to allow auxiliary dns.
+        /// (Bool) Whether to allow auxiliary dns.
         /// </summary>
         public readonly bool SlaveDns;
         /// <summary>
@@ -92,6 +101,9 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// Cloud analysis version code.
         /// </summary>
         public readonly string VersionCode;
+        /// <summary>
+        /// (String) The version name of the domain.
+        /// </summary>
         public readonly string VersionName;
 
         [OutputConstructor]

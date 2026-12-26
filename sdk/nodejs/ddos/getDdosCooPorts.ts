@@ -68,11 +68,11 @@ export interface GetDdosCooPortsArgs {
  */
 export interface GetDdosCooPortsResult {
     /**
-     * The forwarding port.
+     * (String) The forwarding port.
      */
     readonly frontendPort?: string;
     /**
-     * The forwarding protocol.
+     * (String) The forwarding protocol.
      */
     readonly frontendProtocol?: string;
     /**
@@ -81,12 +81,12 @@ export interface GetDdosCooPortsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The Ddoscoo instance ID.
+     * (String) The Ddoscoo instance ID.
      */
     readonly instanceId: string;
     readonly outputFile?: string;
     /**
-     * A list of DdosCoo Ports. Each element contains the following attributes:
+     * A list of DdosCoo Ports.
      */
     readonly ports: outputs.ddos.GetDdosCooPortsPort[];
 }

@@ -119,7 +119,7 @@ export class ZonalEndpoint extends pulumi.CustomResource {
      */
     declare public readonly autoAddNewNodes: pulumi.Output<string>;
     /**
-     * Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+     * (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      */
     declare public /*out*/ readonly connectionPrefix: pulumi.Output<string>;
     /**
@@ -127,7 +127,7 @@ export class ZonalEndpoint extends pulumi.CustomResource {
      */
     declare public readonly dbClusterId: pulumi.Output<string>;
     /**
-     * referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      */
     declare public readonly dbClusterNodesIds: pulumi.Output<{[key: string]: string}>;
     /**
@@ -135,7 +135,7 @@ export class ZonalEndpoint extends pulumi.CustomResource {
      */
     declare public readonly dbEndpointDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      */
     declare public /*out*/ readonly dbEndpointId: pulumi.Output<string>;
     /**
@@ -147,19 +147,19 @@ export class ZonalEndpoint extends pulumi.CustomResource {
      */
     declare public readonly endpointType: pulumi.Output<string>;
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Private`.
      */
     declare public readonly netType: pulumi.Output<string>;
     /**
-     * Node id list for endpoint configuration.
+     * (Computed, Set) Node id list for endpoint configuration.
      */
     declare public /*out*/ readonly nodes: pulumi.Output<string[]>;
     /**
-     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      */
     declare public readonly nodesKeys: pulumi.Output<string[] | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
@@ -241,7 +241,7 @@ export interface ZonalEndpointState {
      */
     autoAddNewNodes?: pulumi.Input<string | undefined>;
     /**
-     * Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+     * (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      */
     connectionPrefix?: pulumi.Input<string | undefined>;
     /**
@@ -249,7 +249,7 @@ export interface ZonalEndpointState {
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      */
     dbClusterNodesIds?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -257,7 +257,7 @@ export interface ZonalEndpointState {
      */
     dbEndpointDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the cluster endpoint.
+     * (String) The ID of the cluster endpoint.
      */
     dbEndpointId?: pulumi.Input<string | undefined>;
     /**
@@ -269,19 +269,19 @@ export interface ZonalEndpointState {
      */
     endpointType?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Private`.
      */
     netType?: pulumi.Input<string | undefined>;
     /**
-     * Node id list for endpoint configuration.
+     * (Computed, Set) Node id list for endpoint configuration.
      */
     nodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      */
     nodesKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     port?: pulumi.Input<string | undefined>;
     /**
@@ -311,7 +311,7 @@ export interface ZonalEndpointArgs {
      */
     dbClusterId: pulumi.Input<string>;
     /**
-     * referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      */
     dbClusterNodesIds: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     /**
@@ -327,11 +327,11 @@ export interface ZonalEndpointArgs {
      */
     endpointType?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Private`.
      */
     netType?: pulumi.Input<string | undefined>;
     /**
-     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      */
     nodesKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

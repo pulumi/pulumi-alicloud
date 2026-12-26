@@ -99,7 +99,7 @@ export class ControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly controlPolicyName: pulumi.Output<string>;
     /**
-     * The time when the access control policy was created.
+     * (String) The time when the access control policy was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -179,7 +179,7 @@ export interface ControlPolicyState {
      */
     controlPolicyName?: pulumi.Input<string | undefined>;
     /**
-     * The time when the access control policy was created.
+     * (String) The time when the access control policy was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

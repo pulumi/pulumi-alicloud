@@ -16,7 +16,16 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<int>? ExpiredTime { get; set; }
 
         [Input("privateKey")]
-        public Input<string>? PrivateKey { get; set; }
+        private Input<string>? _privateKey;
+        public Input<string>? PrivateKey
+        {
+            get => _privateKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _privateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("urlPath")]
         public Input<string>? UrlPath { get; set; }

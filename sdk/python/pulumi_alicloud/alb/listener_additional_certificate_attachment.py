@@ -66,9 +66,9 @@ class _ListenerAdditionalCertificateAttachmentState:
         Input properties used for looking up and filtering ListenerAdditionalCertificateAttachment resources.
 
         :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID.
-        :param pulumi.Input[_builtins.str] certificate_type: The type of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_type: (String) The type of the certificate.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the ALB listener.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the certificate.
         """
         if certificate_id is not None:
             pulumi.set(__self__, "certificate_id", certificate_id)
@@ -95,7 +95,7 @@ class _ListenerAdditionalCertificateAttachmentState:
     @pulumi.getter(name="certificateType")
     def certificate_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the certificate.
+        (String) The type of the certificate.
         """
         return pulumi.get(self, "certificate_type")
 
@@ -119,7 +119,7 @@ class _ListenerAdditionalCertificateAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the certificate.
+        (String) The status of the certificate.
         """
         return pulumi.get(self, "status")
 
@@ -556,9 +556,9 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate_id: The Certificate ID.
-        :param pulumi.Input[_builtins.str] certificate_type: The type of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_type: (String) The type of the certificate.
         :param pulumi.Input[_builtins.str] listener_id: The ID of the ALB listener.
-        :param pulumi.Input[_builtins.str] status: The status of the certificate.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the certificate.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -596,7 +596,7 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
     @pulumi.getter(name="certificateType")
     def certificate_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the certificate.
+        (String) The type of the certificate.
         """
         return pulumi.get(self, "certificate_type")
 
@@ -612,7 +612,7 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the certificate.
+        (String) The status of the certificate.
         """
         return pulumi.get(self, "status")
 

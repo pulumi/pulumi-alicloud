@@ -403,7 +403,7 @@ public final class HbaseFunctions {
      * The `alicloud.hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
      * Filters support regular expression for the instance name, ids or availability_zone.
      * 
-     * &gt; **NOTE:**  Available in 1.67.0+
+     * &gt; **NOTE:** Available since v1.67.0.
      * 
      * ## Example Usage
      * 
@@ -447,7 +447,7 @@ public final class HbaseFunctions {
      * The `alicloud.hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
      * Filters support regular expression for the instance name, ids or availability_zone.
      * 
-     * &gt; **NOTE:**  Available in 1.67.0+
+     * &gt; **NOTE:** Available since v1.67.0.
      * 
      * ## Example Usage
      * 
@@ -491,7 +491,7 @@ public final class HbaseFunctions {
      * The `alicloud.hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
      * Filters support regular expression for the instance name, ids or availability_zone.
      * 
-     * &gt; **NOTE:**  Available in 1.67.0+
+     * &gt; **NOTE:** Available since v1.67.0.
      * 
      * ## Example Usage
      * 
@@ -535,7 +535,7 @@ public final class HbaseFunctions {
      * The `alicloud.hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
      * Filters support regular expression for the instance name, ids or availability_zone.
      * 
-     * &gt; **NOTE:**  Available in 1.67.0+
+     * &gt; **NOTE:** Available since v1.67.0.
      * 
      * ## Example Usage
      * 
@@ -579,7 +579,7 @@ public final class HbaseFunctions {
      * The `alicloud.hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
      * Filters support regular expression for the instance name, ids or availability_zone.
      * 
-     * &gt; **NOTE:**  Available in 1.67.0+
+     * &gt; **NOTE:** Available since v1.67.0.
      * 
      * ## Example Usage
      * 
@@ -623,7 +623,7 @@ public final class HbaseFunctions {
      * The `alicloud.hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
      * Filters support regular expression for the instance name, ids or availability_zone.
      * 
-     * &gt; **NOTE:**  Available in 1.67.0+
+     * &gt; **NOTE:** Available since v1.67.0.
      * 
      * ## Example Usage
      * 
@@ -667,7 +667,7 @@ public final class HbaseFunctions {
      * The `alicloud.hbase.getInstances` data source provides a collection of HBase instances available in Alicloud account.
      * Filters support regular expression for the instance name, ids or availability_zone.
      * 
-     * &gt; **NOTE:**  Available in 1.67.0+
+     * &gt; **NOTE:** Available since v1.67.0.
      * 
      * ## Example Usage
      * 
@@ -710,7 +710,7 @@ public final class HbaseFunctions {
     /**
      * This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -757,7 +757,7 @@ public final class HbaseFunctions {
     /**
      * This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -804,7 +804,7 @@ public final class HbaseFunctions {
     /**
      * This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -851,7 +851,7 @@ public final class HbaseFunctions {
     /**
      * This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -898,7 +898,7 @@ public final class HbaseFunctions {
     /**
      * This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -945,7 +945,7 @@ public final class HbaseFunctions {
     /**
      * This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 
@@ -992,7 +992,7 @@ public final class HbaseFunctions {
     /**
      * This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.73.0+.
+     * &gt; **NOTE:** Available since v1.73.0+.
      * 
      * ## Example Usage
      * 

@@ -16,6 +16,8 @@ import com.pulumi.alicloud.esa.inputs.GetOriginRulesArgs;
 import com.pulumi.alicloud.esa.inputs.GetOriginRulesPlainArgs;
 import com.pulumi.alicloud.esa.inputs.GetRoutineCodeVersionsArgs;
 import com.pulumi.alicloud.esa.inputs.GetRoutineCodeVersionsPlainArgs;
+import com.pulumi.alicloud.esa.inputs.GetSiteEnvironmentsArgs;
+import com.pulumi.alicloud.esa.inputs.GetSiteEnvironmentsPlainArgs;
 import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
 import com.pulumi.alicloud.esa.inputs.GetSitesPlainArgs;
 import com.pulumi.alicloud.esa.inputs.GetWafRulesetsArgs;
@@ -26,6 +28,7 @@ import com.pulumi.alicloud.esa.outputs.GetListsResult;
 import com.pulumi.alicloud.esa.outputs.GetNetworkOptimizationsResult;
 import com.pulumi.alicloud.esa.outputs.GetOriginRulesResult;
 import com.pulumi.alicloud.esa.outputs.GetRoutineCodeVersionsResult;
+import com.pulumi.alicloud.esa.outputs.GetSiteEnvironmentsResult;
 import com.pulumi.alicloud.esa.outputs.GetSitesResult;
 import com.pulumi.alicloud.esa.outputs.GetWafRulesetsResult;
 import com.pulumi.core.Output;
@@ -2185,6 +2188,321 @@ public final class EsaFunctions {
      */
     public static CompletableFuture<GetRoutineCodeVersionsResult> getRoutineCodeVersionsPlain(GetRoutineCodeVersionsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:esa/getRoutineCodeVersions:getRoutineCodeVersions", TypeShape.of(GetRoutineCodeVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Esa Site Environments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.esa.EsaFunctions;
+     * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
+     * import com.pulumi.alicloud.esa.SiteEnvironment;
+     * import com.pulumi.alicloud.esa.SiteEnvironmentArgs;
+     * import com.pulumi.alicloud.esa.inputs.GetSiteEnvironmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
+     *             .planSubscribeType("advancedplan")
+     *             .build());
+     * 
+     *         var defaultSiteEnvironment = new SiteEnvironment("defaultSiteEnvironment", SiteEnvironmentArgs.builder()
+     *             .siteId(default_.sites()[0].id())
+     *             .environmentName(name)
+     *             .rule("(ip.src in {1.1.1.1})")
+     *             .nextEnvironmentName("Production")
+     *             .readOnly(true)
+     *             .build());
+     * 
+     *         final var ids = EsaFunctions.getSiteEnvironments(GetSiteEnvironmentsArgs.builder()
+     *             .ids(defaultSiteEnvironment.id())
+     *             .siteId(defaultSiteEnvironment.siteId())
+     *             .build());
+     * 
+     *         ctx.export("esaSiteEnvironmentsId0", ids.applyValue(_ids -> _ids.environments().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSiteEnvironmentsResult> getSiteEnvironments(GetSiteEnvironmentsArgs args) {
+        return getSiteEnvironments(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Esa Site Environments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.esa.EsaFunctions;
+     * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
+     * import com.pulumi.alicloud.esa.SiteEnvironment;
+     * import com.pulumi.alicloud.esa.SiteEnvironmentArgs;
+     * import com.pulumi.alicloud.esa.inputs.GetSiteEnvironmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
+     *             .planSubscribeType("advancedplan")
+     *             .build());
+     * 
+     *         var defaultSiteEnvironment = new SiteEnvironment("defaultSiteEnvironment", SiteEnvironmentArgs.builder()
+     *             .siteId(default_.sites()[0].id())
+     *             .environmentName(name)
+     *             .rule("(ip.src in {1.1.1.1})")
+     *             .nextEnvironmentName("Production")
+     *             .readOnly(true)
+     *             .build());
+     * 
+     *         final var ids = EsaFunctions.getSiteEnvironments(GetSiteEnvironmentsArgs.builder()
+     *             .ids(defaultSiteEnvironment.id())
+     *             .siteId(defaultSiteEnvironment.siteId())
+     *             .build());
+     * 
+     *         ctx.export("esaSiteEnvironmentsId0", ids.applyValue(_ids -> _ids.environments().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSiteEnvironmentsResult> getSiteEnvironmentsPlain(GetSiteEnvironmentsPlainArgs args) {
+        return getSiteEnvironmentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Esa Site Environments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.esa.EsaFunctions;
+     * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
+     * import com.pulumi.alicloud.esa.SiteEnvironment;
+     * import com.pulumi.alicloud.esa.SiteEnvironmentArgs;
+     * import com.pulumi.alicloud.esa.inputs.GetSiteEnvironmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
+     *             .planSubscribeType("advancedplan")
+     *             .build());
+     * 
+     *         var defaultSiteEnvironment = new SiteEnvironment("defaultSiteEnvironment", SiteEnvironmentArgs.builder()
+     *             .siteId(default_.sites()[0].id())
+     *             .environmentName(name)
+     *             .rule("(ip.src in {1.1.1.1})")
+     *             .nextEnvironmentName("Production")
+     *             .readOnly(true)
+     *             .build());
+     * 
+     *         final var ids = EsaFunctions.getSiteEnvironments(GetSiteEnvironmentsArgs.builder()
+     *             .ids(defaultSiteEnvironment.id())
+     *             .siteId(defaultSiteEnvironment.siteId())
+     *             .build());
+     * 
+     *         ctx.export("esaSiteEnvironmentsId0", ids.applyValue(_ids -> _ids.environments().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSiteEnvironmentsResult> getSiteEnvironments(GetSiteEnvironmentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:esa/getSiteEnvironments:getSiteEnvironments", TypeShape.of(GetSiteEnvironmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Esa Site Environments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.esa.EsaFunctions;
+     * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
+     * import com.pulumi.alicloud.esa.SiteEnvironment;
+     * import com.pulumi.alicloud.esa.SiteEnvironmentArgs;
+     * import com.pulumi.alicloud.esa.inputs.GetSiteEnvironmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
+     *             .planSubscribeType("advancedplan")
+     *             .build());
+     * 
+     *         var defaultSiteEnvironment = new SiteEnvironment("defaultSiteEnvironment", SiteEnvironmentArgs.builder()
+     *             .siteId(default_.sites()[0].id())
+     *             .environmentName(name)
+     *             .rule("(ip.src in {1.1.1.1})")
+     *             .nextEnvironmentName("Production")
+     *             .readOnly(true)
+     *             .build());
+     * 
+     *         final var ids = EsaFunctions.getSiteEnvironments(GetSiteEnvironmentsArgs.builder()
+     *             .ids(defaultSiteEnvironment.id())
+     *             .siteId(defaultSiteEnvironment.siteId())
+     *             .build());
+     * 
+     *         ctx.export("esaSiteEnvironmentsId0", ids.applyValue(_ids -> _ids.environments().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSiteEnvironmentsResult> getSiteEnvironments(GetSiteEnvironmentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:esa/getSiteEnvironments:getSiteEnvironments", TypeShape.of(GetSiteEnvironmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Esa Site Environments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.3.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.esa.EsaFunctions;
+     * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
+     * import com.pulumi.alicloud.esa.SiteEnvironment;
+     * import com.pulumi.alicloud.esa.SiteEnvironmentArgs;
+     * import com.pulumi.alicloud.esa.inputs.GetSiteEnvironmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
+     *             .planSubscribeType("advancedplan")
+     *             .build());
+     * 
+     *         var defaultSiteEnvironment = new SiteEnvironment("defaultSiteEnvironment", SiteEnvironmentArgs.builder()
+     *             .siteId(default_.sites()[0].id())
+     *             .environmentName(name)
+     *             .rule("(ip.src in {1.1.1.1})")
+     *             .nextEnvironmentName("Production")
+     *             .readOnly(true)
+     *             .build());
+     * 
+     *         final var ids = EsaFunctions.getSiteEnvironments(GetSiteEnvironmentsArgs.builder()
+     *             .ids(defaultSiteEnvironment.id())
+     *             .siteId(defaultSiteEnvironment.siteId())
+     *             .build());
+     * 
+     *         ctx.export("esaSiteEnvironmentsId0", ids.applyValue(_ids -> _ids.environments().get(0).id()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSiteEnvironmentsResult> getSiteEnvironmentsPlain(GetSiteEnvironmentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:esa/getSiteEnvironments:getSiteEnvironments", TypeShape.of(GetSiteEnvironmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides Esa Site available to the user.[What is Site](https://next.api.alibabacloud.com/document/ESA/2024-09-10/CreateSite)

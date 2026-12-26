@@ -13,7 +13,7 @@ import (
 
 // This data source provides Express Connect Vbr Pconn Association available to the user.
 //
-// > **NOTE:** Available in 1.196.0+
+// > **NOTE:** Available since v1.196.0.
 //
 // ## Example Usage
 //
@@ -68,7 +68,7 @@ type GetVbrPconnAssociationsArgs struct {
 
 // A collection of values returned by getVbrPconnAssociations.
 type GetVbrPconnAssociationsResult struct {
-	// A list of Vbr Pconn Association Entries. Each element contains the following attributes:
+	// A list of Vbr Pconn Association Entries.
 	Associations []GetVbrPconnAssociationsAssociation `pulumi:"associations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
@@ -76,7 +76,7 @@ type GetVbrPconnAssociationsResult struct {
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The ID of the VBR instance.
+	// (String) The ID of the VBR instance.
 	VbrId *string `pulumi:"vbrId"`
 }
 
@@ -116,7 +116,7 @@ func (o GetVbrPconnAssociationsResultOutput) ToGetVbrPconnAssociationsResultOutp
 	return o
 }
 
-// A list of Vbr Pconn Association Entries. Each element contains the following attributes:
+// A list of Vbr Pconn Association Entries.
 func (o GetVbrPconnAssociationsResultOutput) Associations() GetVbrPconnAssociationsAssociationArrayOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsResult) []GetVbrPconnAssociationsAssociation { return v.Associations }).(GetVbrPconnAssociationsAssociationArrayOutput)
 }
@@ -142,7 +142,7 @@ func (o GetVbrPconnAssociationsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The ID of the VBR instance.
+// (String) The ID of the VBR instance.
 func (o GetVbrPconnAssociationsResultOutput) VbrId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVbrPconnAssociationsResult) *string { return v.VbrId }).(pulumi.StringPtrOutput)
 }

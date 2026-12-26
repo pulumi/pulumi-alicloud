@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScalingGroupsGroupLaunchTemplateOverrideResult
     {
         /// <summary>
-        /// (Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
+        /// (String, Available since v1.249.0) The instance type. The instance type that is specified by this parameter overwrites the instance type that is specified in the launch template.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// (Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
+        /// (Float, Available since v1.249.0) The maximum bid price of instance type N that is specified by LaunchTemplateOverride.N.InstanceType. You can specify N instance types by using the Extend Launch Template feature. Valid values of N: 1 to 10.
         /// </summary>
         public readonly double SpotPriceLimit;
         /// <summary>
-        /// (Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
+        /// (Int, Available since v1.249.0) The weight of the instance type. The value of this parameter indicates the capacity of a single instance of the specified instance type in the scaling group. A greater weight indicates that a smaller number of instances of the specified instance type are required to reach the expected capacity.
         /// </summary>
         public readonly int WeightedCapacity;
 

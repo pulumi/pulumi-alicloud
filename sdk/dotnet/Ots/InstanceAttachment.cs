@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Ots
         public Output<string> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of attaching VPC to instance.
+        /// (String) The ID of attaching VPC to instance.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.AliCloud.Ots
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// The ID of attaching VPC to instance.
+        /// (String) The ID of attaching VPC to instance.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

@@ -117,7 +117,7 @@ class _BackupPolicyState:
         :param pulumi.Input[_builtins.str] policy: The Specified Protection Policies of the Specific Configuration. see [how to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createbackuppolicy).
         :param pulumi.Input[_builtins.str] policy_region_id: The region ID of the non-Alibaba cloud server. You can call the [DescribeSupportRegion](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describesupportregion) interface to view the region supported by anti-ransomware, and then select the region supported by anti-ransomware according to the region where your non-Alibaba cloud server is located.
         :param pulumi.Input[_builtins.str] policy_version: Anti-Blackmail Policy Version. Valid values: `1.0.0`, `2.0.0`.
-        :param pulumi.Input[_builtins.str] status: The status of the Backup Policy instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Backup Policy instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] uuid_lists: Specify the Protection of Server UUID List.
         """
         if backup_policy_name is not None:
@@ -185,7 +185,7 @@ class _BackupPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Backup Policy instance.
+        (String) The status of the Backup Policy instance.
         """
         return pulumi.get(self, "status")
 
@@ -370,7 +370,7 @@ class BackupPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] policy: The Specified Protection Policies of the Specific Configuration. see [how to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createbackuppolicy).
         :param pulumi.Input[_builtins.str] policy_region_id: The region ID of the non-Alibaba cloud server. You can call the [DescribeSupportRegion](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describesupportregion) interface to view the region supported by anti-ransomware, and then select the region supported by anti-ransomware according to the region where your non-Alibaba cloud server is located.
         :param pulumi.Input[_builtins.str] policy_version: Anti-Blackmail Policy Version. Valid values: `1.0.0`, `2.0.0`.
-        :param pulumi.Input[_builtins.str] status: The status of the Backup Policy instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Backup Policy instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] uuid_lists: Specify the Protection of Server UUID List.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -439,7 +439,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Backup Policy instance.
+        (String) The status of the Backup Policy instance.
         """
         return pulumi.get(self, "status")
 

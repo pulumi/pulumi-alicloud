@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.279.0.
  *
- * > **Note:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
+ * > **NOTE:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
  *
  * ## Example Usage
  *
@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-example";
+ * const name = config.get("name") || "tf-example-si";
  * const _this = alicloud.getAccount({});
  * const _default = alicloud.ros.getRegions({});
  * const defaultStackGroup = new alicloud.ros.StackGroup("default", {
@@ -73,10 +73,6 @@ import * as utilities from "../utilities";
  * 6. **ForceNew Parameters**: Most parameters (`stackGroupName`, `regionIds`, `accountIds`, `disableRollback`, `deploymentOptions`) require resource recreation if modified. `parameterOverrides`, `operationPreferences`, `timeoutInMinutes`, `operationDescription`, and `deploymentTargets` support in-place updates.
  *
  * 7. **Empty Results**: If your deployment targets result in no stack instances being created (e.g., targeting an empty folder), the `stackInstances` attribute will be an empty list. This is expected behavior and does not indicate an error.
- *
- * ## Import
- *
- * ROS Stack Instances cannot be imported.
  */
 export class StackInstances extends pulumi.CustomResource {
     /**
@@ -152,7 +148,7 @@ export class StackInstances extends pulumi.CustomResource {
      */
     declare public readonly regionIds: pulumi.Output<string[]>;
     /**
-     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      */
     declare public readonly stackGroupName: pulumi.Output<string>;
     /**
@@ -160,7 +156,7 @@ export class StackInstances extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly stackInstances: pulumi.Output<outputs.ros.StackInstancesStackInstance[]>;
     /**
-     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
      */
     declare public readonly timeoutInMinutes: pulumi.Output<number | undefined>;
 
@@ -254,7 +250,7 @@ export interface StackInstancesState {
      */
     regionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      */
     stackGroupName?: pulumi.Input<string | undefined>;
     /**
@@ -262,7 +258,7 @@ export interface StackInstancesState {
      */
     stackInstances?: pulumi.Input<pulumi.Input<inputs.ros.StackInstancesStackInstance>[] | undefined>;
     /**
-     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
      */
     timeoutInMinutes?: pulumi.Input<number | undefined>;
 }
@@ -306,11 +302,11 @@ export interface StackInstancesArgs {
      */
     regionIds: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      */
     stackGroupName: pulumi.Input<string>;
     /**
-     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
      */
     timeoutInMinutes?: pulumi.Input<number | undefined>;
 }

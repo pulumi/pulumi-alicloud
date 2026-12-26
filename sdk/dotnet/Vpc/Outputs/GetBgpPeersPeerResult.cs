@@ -14,79 +14,79 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetBgpPeersPeerResult
     {
         /// <summary>
-        /// The authentication key of the BGP group.
+        /// (String) The authentication key of the BGP group.
         /// </summary>
         public readonly string AuthKey;
         /// <summary>
-        /// The BFD hop count.
+        /// (Int) The BFD hop count.
         /// </summary>
         public readonly int BfdMultiHop;
         /// <summary>
-        /// The ID of the BGP group.
+        /// The ID of the BGP group to which the BGP peer that you want to query belongs.
         /// </summary>
         public readonly string BgpGroupId;
         /// <summary>
-        /// The ID of the BGP neighbor.
+        /// (String) The ID of the BGP neighbor.
         /// </summary>
         public readonly string BgpPeerId;
         /// <summary>
-        /// The name of the BGP neighbor.
+        /// (String) The name of the BGP neighbor.
         /// </summary>
         public readonly string BgpPeerName;
         /// <summary>
-        /// The status of the BGP connection.
+        /// (String) The status of the BGP connection.
         /// </summary>
         public readonly string BgpStatus;
         /// <summary>
-        /// The description of the BGP group.
+        /// (String) The description of the BGP group.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+        /// (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
         /// </summary>
         public readonly bool EnableBfd;
         /// <summary>
-        /// The hold time.
+        /// (String) The hold time.
         /// </summary>
         public readonly string Hold;
         /// <summary>
-        /// The ID of the Bgp Peer.
+        /// (String) The ID of the Bgp Peer.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IP version.
+        /// (String) The IP version.
         /// </summary>
         public readonly string IpVersion;
         /// <summary>
-        /// Indicates whether a fake AS number is used.
+        /// (Bool) Indicates whether a fake AS number is used.
         /// </summary>
         public readonly bool IsFake;
         /// <summary>
-        /// The keepalive time.
+        /// (String) The keepalive time.
         /// </summary>
         public readonly string Keepalive;
         /// <summary>
-        /// The AS number of the device on the Alibaba Cloud side.
+        /// (String) The AS number of the device on the Alibaba Cloud side.
         /// </summary>
         public readonly string LocalAsn;
         /// <summary>
-        /// The autonomous system (AS) number of the BGP peer.
+        /// (String) The autonomous system (AS) number of the BGP peer.
         /// </summary>
         public readonly string PeerAsn;
         /// <summary>
-        /// The IP address of the BGP neighbor.
+        /// (String) The IP address of the BGP neighbor.
         /// </summary>
         public readonly string PeerIpAddress;
         /// <summary>
-        /// The limit on routes.
+        /// (String) The limit on routes.
         /// </summary>
         public readonly string RouteLimit;
         /// <summary>
-        /// The ID of the router.
+        /// The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
         /// </summary>
         public readonly string RouterId;
         /// <summary>
-        /// The status of the BGP peer.
+        /// The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
         /// </summary>
         public readonly string Status;
 

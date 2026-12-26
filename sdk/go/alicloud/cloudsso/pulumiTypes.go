@@ -14,7 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type AccessConfigurationPermissionPolicy struct {
-	// The configurations of the inline policy. **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
+	// The configurations of the inline policy.
+	//
+	// > **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
 	PermissionPolicyDocument *string `pulumi:"permissionPolicyDocument"`
 	// The name of the policy.
 	PermissionPolicyName string `pulumi:"permissionPolicyName"`
@@ -34,7 +36,9 @@ type AccessConfigurationPermissionPolicyInput interface {
 }
 
 type AccessConfigurationPermissionPolicyArgs struct {
-	// The configurations of the inline policy. **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
+	// The configurations of the inline policy.
+	//
+	// > **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
 	PermissionPolicyDocument pulumi.StringPtrInput `pulumi:"permissionPolicyDocument"`
 	// The name of the policy.
 	PermissionPolicyName pulumi.StringInput `pulumi:"permissionPolicyName"`
@@ -93,7 +97,9 @@ func (o AccessConfigurationPermissionPolicyOutput) ToAccessConfigurationPermissi
 	return o
 }
 
-// The configurations of the inline policy. **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
+// The configurations of the inline policy.
+//
+// > **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
 func (o AccessConfigurationPermissionPolicyOutput) PermissionPolicyDocument() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AccessConfigurationPermissionPolicy) *string { return v.PermissionPolicyDocument }).(pulumi.StringPtrOutput)
 }
@@ -441,13 +447,13 @@ func (o DirectoryMfaAuthenticationSettingInfoPtrOutput) OperationForRiskLogin() 
 }
 
 type DirectoryPasswordPolicy struct {
-	// Whether to restrict login after Password Expiration
+	// (Bool) Whether to restrict login after Password Expiration
 	HardExpire *bool `pulumi:"hardExpire"`
 	// Number of password retries.
 	MaxLoginAttempts *int `pulumi:"maxLoginAttempts"`
 	// Password validity period.
 	MaxPasswordAge *int `pulumi:"maxPasswordAge"`
-	// Maximum password length.
+	// (Int) Maximum password length.
 	MaxPasswordLength *int `pulumi:"maxPasswordLength"`
 	// The minimum number of different characters in a password.
 	MinPasswordDifferentChars *int `pulumi:"minPasswordDifferentChars"`
@@ -457,13 +463,13 @@ type DirectoryPasswordPolicy struct {
 	PasswordNotContainUsername *bool `pulumi:"passwordNotContainUsername"`
 	// Historical password check policy.
 	PasswordReusePrevention *int `pulumi:"passwordReusePrevention"`
-	// Whether lowercase letters are required in the password.
+	// (Bool) Whether lowercase letters are required in the password.
 	RequireLowerCaseChars *bool `pulumi:"requireLowerCaseChars"`
-	// Whether numbers are required in the password.
+	// (Bool) Whether numbers are required in the password.
 	RequireNumbers *bool `pulumi:"requireNumbers"`
-	// Whether symbols are required in the password.
+	// (Bool) Whether symbols are required in the password.
 	RequireSymbols *bool `pulumi:"requireSymbols"`
-	// Whether uppercase letters are required in the password.
+	// (Bool) Whether uppercase letters are required in the password.
 	RequireUpperCaseChars *bool `pulumi:"requireUpperCaseChars"`
 }
 
@@ -479,13 +485,13 @@ type DirectoryPasswordPolicyInput interface {
 }
 
 type DirectoryPasswordPolicyArgs struct {
-	// Whether to restrict login after Password Expiration
+	// (Bool) Whether to restrict login after Password Expiration
 	HardExpire pulumi.BoolPtrInput `pulumi:"hardExpire"`
 	// Number of password retries.
 	MaxLoginAttempts pulumi.IntPtrInput `pulumi:"maxLoginAttempts"`
 	// Password validity period.
 	MaxPasswordAge pulumi.IntPtrInput `pulumi:"maxPasswordAge"`
-	// Maximum password length.
+	// (Int) Maximum password length.
 	MaxPasswordLength pulumi.IntPtrInput `pulumi:"maxPasswordLength"`
 	// The minimum number of different characters in a password.
 	MinPasswordDifferentChars pulumi.IntPtrInput `pulumi:"minPasswordDifferentChars"`
@@ -495,13 +501,13 @@ type DirectoryPasswordPolicyArgs struct {
 	PasswordNotContainUsername pulumi.BoolPtrInput `pulumi:"passwordNotContainUsername"`
 	// Historical password check policy.
 	PasswordReusePrevention pulumi.IntPtrInput `pulumi:"passwordReusePrevention"`
-	// Whether lowercase letters are required in the password.
+	// (Bool) Whether lowercase letters are required in the password.
 	RequireLowerCaseChars pulumi.BoolPtrInput `pulumi:"requireLowerCaseChars"`
-	// Whether numbers are required in the password.
+	// (Bool) Whether numbers are required in the password.
 	RequireNumbers pulumi.BoolPtrInput `pulumi:"requireNumbers"`
-	// Whether symbols are required in the password.
+	// (Bool) Whether symbols are required in the password.
 	RequireSymbols pulumi.BoolPtrInput `pulumi:"requireSymbols"`
-	// Whether uppercase letters are required in the password.
+	// (Bool) Whether uppercase letters are required in the password.
 	RequireUpperCaseChars pulumi.BoolPtrInput `pulumi:"requireUpperCaseChars"`
 }
 
@@ -582,7 +588,7 @@ func (o DirectoryPasswordPolicyOutput) ToDirectoryPasswordPolicyPtrOutputWithCon
 	}).(DirectoryPasswordPolicyPtrOutput)
 }
 
-// Whether to restrict login after Password Expiration
+// (Bool) Whether to restrict login after Password Expiration
 func (o DirectoryPasswordPolicyOutput) HardExpire() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *bool { return v.HardExpire }).(pulumi.BoolPtrOutput)
 }
@@ -597,7 +603,7 @@ func (o DirectoryPasswordPolicyOutput) MaxPasswordAge() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *int { return v.MaxPasswordAge }).(pulumi.IntPtrOutput)
 }
 
-// Maximum password length.
+// (Int) Maximum password length.
 func (o DirectoryPasswordPolicyOutput) MaxPasswordLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *int { return v.MaxPasswordLength }).(pulumi.IntPtrOutput)
 }
@@ -622,22 +628,22 @@ func (o DirectoryPasswordPolicyOutput) PasswordReusePrevention() pulumi.IntPtrOu
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *int { return v.PasswordReusePrevention }).(pulumi.IntPtrOutput)
 }
 
-// Whether lowercase letters are required in the password.
+// (Bool) Whether lowercase letters are required in the password.
 func (o DirectoryPasswordPolicyOutput) RequireLowerCaseChars() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *bool { return v.RequireLowerCaseChars }).(pulumi.BoolPtrOutput)
 }
 
-// Whether numbers are required in the password.
+// (Bool) Whether numbers are required in the password.
 func (o DirectoryPasswordPolicyOutput) RequireNumbers() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *bool { return v.RequireNumbers }).(pulumi.BoolPtrOutput)
 }
 
-// Whether symbols are required in the password.
+// (Bool) Whether symbols are required in the password.
 func (o DirectoryPasswordPolicyOutput) RequireSymbols() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *bool { return v.RequireSymbols }).(pulumi.BoolPtrOutput)
 }
 
-// Whether uppercase letters are required in the password.
+// (Bool) Whether uppercase letters are required in the password.
 func (o DirectoryPasswordPolicyOutput) RequireUpperCaseChars() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryPasswordPolicy) *bool { return v.RequireUpperCaseChars }).(pulumi.BoolPtrOutput)
 }
@@ -666,7 +672,7 @@ func (o DirectoryPasswordPolicyPtrOutput) Elem() DirectoryPasswordPolicyOutput {
 	}).(DirectoryPasswordPolicyOutput)
 }
 
-// Whether to restrict login after Password Expiration
+// (Bool) Whether to restrict login after Password Expiration
 func (o DirectoryPasswordPolicyPtrOutput) HardExpire() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryPasswordPolicy) *bool {
 		if v == nil {
@@ -696,7 +702,7 @@ func (o DirectoryPasswordPolicyPtrOutput) MaxPasswordAge() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Maximum password length.
+// (Int) Maximum password length.
 func (o DirectoryPasswordPolicyPtrOutput) MaxPasswordLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DirectoryPasswordPolicy) *int {
 		if v == nil {
@@ -746,7 +752,7 @@ func (o DirectoryPasswordPolicyPtrOutput) PasswordReusePrevention() pulumi.IntPt
 	}).(pulumi.IntPtrOutput)
 }
 
-// Whether lowercase letters are required in the password.
+// (Bool) Whether lowercase letters are required in the password.
 func (o DirectoryPasswordPolicyPtrOutput) RequireLowerCaseChars() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryPasswordPolicy) *bool {
 		if v == nil {
@@ -756,7 +762,7 @@ func (o DirectoryPasswordPolicyPtrOutput) RequireLowerCaseChars() pulumi.BoolPtr
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Whether numbers are required in the password.
+// (Bool) Whether numbers are required in the password.
 func (o DirectoryPasswordPolicyPtrOutput) RequireNumbers() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryPasswordPolicy) *bool {
 		if v == nil {
@@ -766,7 +772,7 @@ func (o DirectoryPasswordPolicyPtrOutput) RequireNumbers() pulumi.BoolPtrOutput 
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Whether symbols are required in the password.
+// (Bool) Whether symbols are required in the password.
 func (o DirectoryPasswordPolicyPtrOutput) RequireSymbols() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryPasswordPolicy) *bool {
 		if v == nil {
@@ -776,7 +782,7 @@ func (o DirectoryPasswordPolicyPtrOutput) RequireSymbols() pulumi.BoolPtrOutput 
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Whether uppercase letters are required in the password.
+// (Bool) Whether uppercase letters are required in the password.
 func (o DirectoryPasswordPolicyPtrOutput) RequireUpperCaseChars() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryPasswordPolicy) *bool {
 		if v == nil {
@@ -789,9 +795,9 @@ func (o DirectoryPasswordPolicyPtrOutput) RequireUpperCaseChars() pulumi.BoolPtr
 type DirectorySamlIdentityProviderConfiguration struct {
 	// The Binding method for initiating a SAML request.
 	BindingType *string `pulumi:"bindingType"`
-	// Certificate ID list
+	// (List) Certificate ID list
 	CertificateIds []string `pulumi:"certificateIds"`
-	// CreateTime
+	// (String) CreateTime
 	CreateTime *string `pulumi:"createTime"`
 	// EncodedMetadataDocument
 	EncodedMetadataDocument *string `pulumi:"encodedMetadataDocument"`
@@ -799,9 +805,9 @@ type DirectorySamlIdentityProviderConfiguration struct {
 	EntityId *string `pulumi:"entityId"`
 	// LoginUrl
 	LoginUrl *string `pulumi:"loginUrl"`
-	// SSOStatus
+	// SSOStatus. Valid values: `Disabled`, `Enabled`.
 	SsoStatus *string `pulumi:"ssoStatus"`
-	// UpdateTime
+	// (String) UpdateTime
 	UpdateTime *string `pulumi:"updateTime"`
 	// SP Request whether the signature is required
 	WantRequestSigned *bool `pulumi:"wantRequestSigned"`
@@ -821,9 +827,9 @@ type DirectorySamlIdentityProviderConfigurationInput interface {
 type DirectorySamlIdentityProviderConfigurationArgs struct {
 	// The Binding method for initiating a SAML request.
 	BindingType pulumi.StringPtrInput `pulumi:"bindingType"`
-	// Certificate ID list
+	// (List) Certificate ID list
 	CertificateIds pulumi.StringArrayInput `pulumi:"certificateIds"`
-	// CreateTime
+	// (String) CreateTime
 	CreateTime pulumi.StringPtrInput `pulumi:"createTime"`
 	// EncodedMetadataDocument
 	EncodedMetadataDocument pulumi.StringPtrInput `pulumi:"encodedMetadataDocument"`
@@ -831,9 +837,9 @@ type DirectorySamlIdentityProviderConfigurationArgs struct {
 	EntityId pulumi.StringPtrInput `pulumi:"entityId"`
 	// LoginUrl
 	LoginUrl pulumi.StringPtrInput `pulumi:"loginUrl"`
-	// SSOStatus
+	// SSOStatus. Valid values: `Disabled`, `Enabled`.
 	SsoStatus pulumi.StringPtrInput `pulumi:"ssoStatus"`
-	// UpdateTime
+	// (String) UpdateTime
 	UpdateTime pulumi.StringPtrInput `pulumi:"updateTime"`
 	// SP Request whether the signature is required
 	WantRequestSigned pulumi.BoolPtrInput `pulumi:"wantRequestSigned"`
@@ -921,12 +927,12 @@ func (o DirectorySamlIdentityProviderConfigurationOutput) BindingType() pulumi.S
 	return o.ApplyT(func(v DirectorySamlIdentityProviderConfiguration) *string { return v.BindingType }).(pulumi.StringPtrOutput)
 }
 
-// Certificate ID list
+// (List) Certificate ID list
 func (o DirectorySamlIdentityProviderConfigurationOutput) CertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DirectorySamlIdentityProviderConfiguration) []string { return v.CertificateIds }).(pulumi.StringArrayOutput)
 }
 
-// CreateTime
+// (String) CreateTime
 func (o DirectorySamlIdentityProviderConfigurationOutput) CreateTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlIdentityProviderConfiguration) *string { return v.CreateTime }).(pulumi.StringPtrOutput)
 }
@@ -946,12 +952,12 @@ func (o DirectorySamlIdentityProviderConfigurationOutput) LoginUrl() pulumi.Stri
 	return o.ApplyT(func(v DirectorySamlIdentityProviderConfiguration) *string { return v.LoginUrl }).(pulumi.StringPtrOutput)
 }
 
-// SSOStatus
+// SSOStatus. Valid values: `Disabled`, `Enabled`.
 func (o DirectorySamlIdentityProviderConfigurationOutput) SsoStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlIdentityProviderConfiguration) *string { return v.SsoStatus }).(pulumi.StringPtrOutput)
 }
 
-// UpdateTime
+// (String) UpdateTime
 func (o DirectorySamlIdentityProviderConfigurationOutput) UpdateTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlIdentityProviderConfiguration) *string { return v.UpdateTime }).(pulumi.StringPtrOutput)
 }
@@ -995,7 +1001,7 @@ func (o DirectorySamlIdentityProviderConfigurationPtrOutput) BindingType() pulum
 	}).(pulumi.StringPtrOutput)
 }
 
-// Certificate ID list
+// (List) Certificate ID list
 func (o DirectorySamlIdentityProviderConfigurationPtrOutput) CertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DirectorySamlIdentityProviderConfiguration) []string {
 		if v == nil {
@@ -1005,7 +1011,7 @@ func (o DirectorySamlIdentityProviderConfigurationPtrOutput) CertificateIds() pu
 	}).(pulumi.StringArrayOutput)
 }
 
-// CreateTime
+// (String) CreateTime
 func (o DirectorySamlIdentityProviderConfigurationPtrOutput) CreateTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlIdentityProviderConfiguration) *string {
 		if v == nil {
@@ -1045,7 +1051,7 @@ func (o DirectorySamlIdentityProviderConfigurationPtrOutput) LoginUrl() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// SSOStatus
+// SSOStatus. Valid values: `Disabled`, `Enabled`.
 func (o DirectorySamlIdentityProviderConfigurationPtrOutput) SsoStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlIdentityProviderConfiguration) *string {
 		if v == nil {
@@ -1055,7 +1061,7 @@ func (o DirectorySamlIdentityProviderConfigurationPtrOutput) SsoStatus() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// UpdateTime
+// (String) UpdateTime
 func (o DirectorySamlIdentityProviderConfigurationPtrOutput) UpdateTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlIdentityProviderConfiguration) *string {
 		if v == nil {
@@ -1076,15 +1082,15 @@ func (o DirectorySamlIdentityProviderConfigurationPtrOutput) WantRequestSigned()
 }
 
 type DirectorySamlServiceProvider struct {
-	// ACS URL of SP.
+	// (String) ACS URL of SP.
 	AcsUrl *string `pulumi:"acsUrl"`
 	// Signature algorithms supported by AuthNRequest
 	AuthnSignAlgo *string `pulumi:"authnSignAlgo"`
 	// Type of certificate used for signing in the SSO process
 	CertificateType *string `pulumi:"certificateType"`
-	// SP metadata document (Base64 encoding).
+	// (String) SP metadata document (Base64 encoding).
 	EncodedMetadataDocument *string `pulumi:"encodedMetadataDocument"`
-	// SP identity.
+	// (String) SP identity.
 	EntityId *string `pulumi:"entityId"`
 	// Whether IdP-side encryption of Assertion is supported.
 	SupportEncryptedAssertion *bool `pulumi:"supportEncryptedAssertion"`
@@ -1102,15 +1108,15 @@ type DirectorySamlServiceProviderInput interface {
 }
 
 type DirectorySamlServiceProviderArgs struct {
-	// ACS URL of SP.
+	// (String) ACS URL of SP.
 	AcsUrl pulumi.StringPtrInput `pulumi:"acsUrl"`
 	// Signature algorithms supported by AuthNRequest
 	AuthnSignAlgo pulumi.StringPtrInput `pulumi:"authnSignAlgo"`
 	// Type of certificate used for signing in the SSO process
 	CertificateType pulumi.StringPtrInput `pulumi:"certificateType"`
-	// SP metadata document (Base64 encoding).
+	// (String) SP metadata document (Base64 encoding).
 	EncodedMetadataDocument pulumi.StringPtrInput `pulumi:"encodedMetadataDocument"`
-	// SP identity.
+	// (String) SP identity.
 	EntityId pulumi.StringPtrInput `pulumi:"entityId"`
 	// Whether IdP-side encryption of Assertion is supported.
 	SupportEncryptedAssertion pulumi.BoolPtrInput `pulumi:"supportEncryptedAssertion"`
@@ -1193,7 +1199,7 @@ func (o DirectorySamlServiceProviderOutput) ToDirectorySamlServiceProviderPtrOut
 	}).(DirectorySamlServiceProviderPtrOutput)
 }
 
-// ACS URL of SP.
+// (String) ACS URL of SP.
 func (o DirectorySamlServiceProviderOutput) AcsUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlServiceProvider) *string { return v.AcsUrl }).(pulumi.StringPtrOutput)
 }
@@ -1208,12 +1214,12 @@ func (o DirectorySamlServiceProviderOutput) CertificateType() pulumi.StringPtrOu
 	return o.ApplyT(func(v DirectorySamlServiceProvider) *string { return v.CertificateType }).(pulumi.StringPtrOutput)
 }
 
-// SP metadata document (Base64 encoding).
+// (String) SP metadata document (Base64 encoding).
 func (o DirectorySamlServiceProviderOutput) EncodedMetadataDocument() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlServiceProvider) *string { return v.EncodedMetadataDocument }).(pulumi.StringPtrOutput)
 }
 
-// SP identity.
+// (String) SP identity.
 func (o DirectorySamlServiceProviderOutput) EntityId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlServiceProvider) *string { return v.EntityId }).(pulumi.StringPtrOutput)
 }
@@ -1247,7 +1253,7 @@ func (o DirectorySamlServiceProviderPtrOutput) Elem() DirectorySamlServiceProvid
 	}).(DirectorySamlServiceProviderOutput)
 }
 
-// ACS URL of SP.
+// (String) ACS URL of SP.
 func (o DirectorySamlServiceProviderPtrOutput) AcsUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlServiceProvider) *string {
 		if v == nil {
@@ -1277,7 +1283,7 @@ func (o DirectorySamlServiceProviderPtrOutput) CertificateType() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// SP metadata document (Base64 encoding).
+// (String) SP metadata document (Base64 encoding).
 func (o DirectorySamlServiceProviderPtrOutput) EncodedMetadataDocument() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlServiceProvider) *string {
 		if v == nil {
@@ -1287,7 +1293,7 @@ func (o DirectorySamlServiceProviderPtrOutput) EncodedMetadataDocument() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// SP identity.
+// (String) SP identity.
 func (o DirectorySamlServiceProviderPtrOutput) EntityId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlServiceProvider) *string {
 		if v == nil {
@@ -1464,9 +1470,9 @@ func (o DirectoryUserProvisioningConfigurationPtrOutput) SessionDuration() pulum
 }
 
 type UserProvisioningUserProvisioningStatistic struct {
-	// Number of failed events
+	// (Int) Number of failed events
 	FailedEventCount *int `pulumi:"failedEventCount"`
-	// Last Provisioning time
+	// (String) Last Provisioning time
 	GmtLatestSync *string `pulumi:"gmtLatestSync"`
 }
 
@@ -1482,9 +1488,9 @@ type UserProvisioningUserProvisioningStatisticInput interface {
 }
 
 type UserProvisioningUserProvisioningStatisticArgs struct {
-	// Number of failed events
+	// (Int) Number of failed events
 	FailedEventCount pulumi.IntPtrInput `pulumi:"failedEventCount"`
-	// Last Provisioning time
+	// (String) Last Provisioning time
 	GmtLatestSync pulumi.StringPtrInput `pulumi:"gmtLatestSync"`
 }
 
@@ -1539,12 +1545,12 @@ func (o UserProvisioningUserProvisioningStatisticOutput) ToUserProvisioningUserP
 	return o
 }
 
-// Number of failed events
+// (Int) Number of failed events
 func (o UserProvisioningUserProvisioningStatisticOutput) FailedEventCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v UserProvisioningUserProvisioningStatistic) *int { return v.FailedEventCount }).(pulumi.IntPtrOutput)
 }
 
-// Last Provisioning time
+// (String) Last Provisioning time
 func (o UserProvisioningUserProvisioningStatisticOutput) GmtLatestSync() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v UserProvisioningUserProvisioningStatistic) *string { return v.GmtLatestSync }).(pulumi.StringPtrOutput)
 }
@@ -1572,25 +1578,25 @@ func (o UserProvisioningUserProvisioningStatisticArrayOutput) Index(i pulumi.Int
 type GetAccessAssignmentsAssignment struct {
 	// Access configuration ID.
 	AccessConfigurationId string `pulumi:"accessConfigurationId"`
-	// The name of the access configuration.
+	// (String) The name of the access configuration.
 	AccessConfigurationName string `pulumi:"accessConfigurationName"`
 	// Directory ID.
 	DirectoryId string `pulumi:"directoryId"`
-	// The ID of the Access Assignment.
+	// (String) The ID of the Access Assignment.
 	Id string `pulumi:"id"`
-	// The ID of the access assignment.
+	// (String) The ID of the access assignment.
 	PrincipalId string `pulumi:"principalId"`
-	// Cloud SSO identity name.
+	// (String) Cloud SSO identity name.
 	PrincipalName string `pulumi:"principalName"`
-	// Create the identity type of the access assignment, which can be a user or a user group.
+	// Create the identity type of the access assignment, which can be a user or a user group. Valid values: `Group`, `User`.
 	PrincipalType string `pulumi:"principalType"`
 	// The ID of the target to create the resource range.
 	TargetId string `pulumi:"targetId"`
-	// Task target name.
+	// (String) Task target name.
 	TargetName string `pulumi:"targetName"`
-	// The path name of the task target in the resource directory.
+	// (String) The path name of the task target in the resource directory.
 	TargetPathName string `pulumi:"targetPathName"`
-	// The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase.
+	// The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase. Valid values: `RD-Account`.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -1608,25 +1614,25 @@ type GetAccessAssignmentsAssignmentInput interface {
 type GetAccessAssignmentsAssignmentArgs struct {
 	// Access configuration ID.
 	AccessConfigurationId pulumi.StringInput `pulumi:"accessConfigurationId"`
-	// The name of the access configuration.
+	// (String) The name of the access configuration.
 	AccessConfigurationName pulumi.StringInput `pulumi:"accessConfigurationName"`
 	// Directory ID.
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// The ID of the Access Assignment.
+	// (String) The ID of the Access Assignment.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the access assignment.
+	// (String) The ID of the access assignment.
 	PrincipalId pulumi.StringInput `pulumi:"principalId"`
-	// Cloud SSO identity name.
+	// (String) Cloud SSO identity name.
 	PrincipalName pulumi.StringInput `pulumi:"principalName"`
-	// Create the identity type of the access assignment, which can be a user or a user group.
+	// Create the identity type of the access assignment, which can be a user or a user group. Valid values: `Group`, `User`.
 	PrincipalType pulumi.StringInput `pulumi:"principalType"`
 	// The ID of the target to create the resource range.
 	TargetId pulumi.StringInput `pulumi:"targetId"`
-	// Task target name.
+	// (String) Task target name.
 	TargetName pulumi.StringInput `pulumi:"targetName"`
-	// The path name of the task target in the resource directory.
+	// (String) The path name of the task target in the resource directory.
 	TargetPathName pulumi.StringInput `pulumi:"targetPathName"`
-	// The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase.
+	// The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase. Valid values: `RD-Account`.
 	TargetType pulumi.StringInput `pulumi:"targetType"`
 }
 
@@ -1686,7 +1692,7 @@ func (o GetAccessAssignmentsAssignmentOutput) AccessConfigurationId() pulumi.Str
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.AccessConfigurationId }).(pulumi.StringOutput)
 }
 
-// The name of the access configuration.
+// (String) The name of the access configuration.
 func (o GetAccessAssignmentsAssignmentOutput) AccessConfigurationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.AccessConfigurationName }).(pulumi.StringOutput)
 }
@@ -1696,22 +1702,22 @@ func (o GetAccessAssignmentsAssignmentOutput) DirectoryId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The ID of the Access Assignment.
+// (String) The ID of the Access Assignment.
 func (o GetAccessAssignmentsAssignmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the access assignment.
+// (String) The ID of the access assignment.
 func (o GetAccessAssignmentsAssignmentOutput) PrincipalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.PrincipalId }).(pulumi.StringOutput)
 }
 
-// Cloud SSO identity name.
+// (String) Cloud SSO identity name.
 func (o GetAccessAssignmentsAssignmentOutput) PrincipalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.PrincipalName }).(pulumi.StringOutput)
 }
 
-// Create the identity type of the access assignment, which can be a user or a user group.
+// Create the identity type of the access assignment, which can be a user or a user group. Valid values: `Group`, `User`.
 func (o GetAccessAssignmentsAssignmentOutput) PrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.PrincipalType }).(pulumi.StringOutput)
 }
@@ -1721,17 +1727,17 @@ func (o GetAccessAssignmentsAssignmentOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.TargetId }).(pulumi.StringOutput)
 }
 
-// Task target name.
+// (String) Task target name.
 func (o GetAccessAssignmentsAssignmentOutput) TargetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.TargetName }).(pulumi.StringOutput)
 }
 
-// The path name of the task target in the resource directory.
+// (String) The path name of the task target in the resource directory.
 func (o GetAccessAssignmentsAssignmentOutput) TargetPathName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.TargetPathName }).(pulumi.StringOutput)
 }
 
-// The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase.
+// The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase. Valid values: `RD-Account`.
 func (o GetAccessAssignmentsAssignmentOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessAssignmentsAssignment) string { return v.TargetType }).(pulumi.StringOutput)
 }
@@ -1757,25 +1763,25 @@ func (o GetAccessAssignmentsAssignmentArrayOutput) Index(i pulumi.IntInput) GetA
 }
 
 type GetAccessConfigurationsConfiguration struct {
-	// The AccessConfigurationId of the Access Configuration.
+	// (String) The AccessConfigurationId of the Access Configuration.
 	AccessConfigurationId string `pulumi:"accessConfigurationId"`
-	// The AccessConfigurationName of the Access Configuration.
+	// (String) The AccessConfigurationName of the Access Configuration.
 	AccessConfigurationName string `pulumi:"accessConfigurationName"`
-	// The Created Time of the Directory.
+	// (String) The Created Time of the Directory.
 	CreateTime string `pulumi:"createTime"`
-	// The Description of the Directory.
+	// (String) The Description of the Directory.
 	Description string `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId string `pulumi:"directoryId"`
-	// The ID of the Access Configuration.
+	// (String) The ID of the Access Configuration.
 	Id string `pulumi:"id"`
 	// The Policy List.
 	PermissionPolicies []GetAccessConfigurationsConfigurationPermissionPolicy `pulumi:"permissionPolicies"`
-	// The RelayState of the Access Configuration.
+	// (String) The RelayState of the Access Configuration.
 	RelayState string `pulumi:"relayState"`
-	// The SessionDuration of the Access Configuration.
+	// (Int) The SessionDuration of the Access Configuration.
 	SessionDuration int `pulumi:"sessionDuration"`
-	// The StatusNotifications of the Access Configuration.
+	// (List) The StatusNotifications of the Access Configuration.
 	StatusNotifications []string `pulumi:"statusNotifications"`
 }
 
@@ -1791,25 +1797,25 @@ type GetAccessConfigurationsConfigurationInput interface {
 }
 
 type GetAccessConfigurationsConfigurationArgs struct {
-	// The AccessConfigurationId of the Access Configuration.
+	// (String) The AccessConfigurationId of the Access Configuration.
 	AccessConfigurationId pulumi.StringInput `pulumi:"accessConfigurationId"`
-	// The AccessConfigurationName of the Access Configuration.
+	// (String) The AccessConfigurationName of the Access Configuration.
 	AccessConfigurationName pulumi.StringInput `pulumi:"accessConfigurationName"`
-	// The Created Time of the Directory.
+	// (String) The Created Time of the Directory.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The Description of the Directory.
+	// (String) The Description of the Directory.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// The ID of the Access Configuration.
+	// (String) The ID of the Access Configuration.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Policy List.
 	PermissionPolicies GetAccessConfigurationsConfigurationPermissionPolicyArrayInput `pulumi:"permissionPolicies"`
-	// The RelayState of the Access Configuration.
+	// (String) The RelayState of the Access Configuration.
 	RelayState pulumi.StringInput `pulumi:"relayState"`
-	// The SessionDuration of the Access Configuration.
+	// (Int) The SessionDuration of the Access Configuration.
 	SessionDuration pulumi.IntInput `pulumi:"sessionDuration"`
-	// The StatusNotifications of the Access Configuration.
+	// (List) The StatusNotifications of the Access Configuration.
 	StatusNotifications pulumi.StringArrayInput `pulumi:"statusNotifications"`
 }
 
@@ -1864,22 +1870,22 @@ func (o GetAccessConfigurationsConfigurationOutput) ToGetAccessConfigurationsCon
 	return o
 }
 
-// The AccessConfigurationId of the Access Configuration.
+// (String) The AccessConfigurationId of the Access Configuration.
 func (o GetAccessConfigurationsConfigurationOutput) AccessConfigurationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) string { return v.AccessConfigurationId }).(pulumi.StringOutput)
 }
 
-// The AccessConfigurationName of the Access Configuration.
+// (String) The AccessConfigurationName of the Access Configuration.
 func (o GetAccessConfigurationsConfigurationOutput) AccessConfigurationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) string { return v.AccessConfigurationName }).(pulumi.StringOutput)
 }
 
-// The Created Time of the Directory.
+// (String) The Created Time of the Directory.
 func (o GetAccessConfigurationsConfigurationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The Description of the Directory.
+// (String) The Description of the Directory.
 func (o GetAccessConfigurationsConfigurationOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -1889,7 +1895,7 @@ func (o GetAccessConfigurationsConfigurationOutput) DirectoryId() pulumi.StringO
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The ID of the Access Configuration.
+// (String) The ID of the Access Configuration.
 func (o GetAccessConfigurationsConfigurationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1901,17 +1907,17 @@ func (o GetAccessConfigurationsConfigurationOutput) PermissionPolicies() GetAcce
 	}).(GetAccessConfigurationsConfigurationPermissionPolicyArrayOutput)
 }
 
-// The RelayState of the Access Configuration.
+// (String) The RelayState of the Access Configuration.
 func (o GetAccessConfigurationsConfigurationOutput) RelayState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) string { return v.RelayState }).(pulumi.StringOutput)
 }
 
-// The SessionDuration of the Access Configuration.
+// (Int) The SessionDuration of the Access Configuration.
 func (o GetAccessConfigurationsConfigurationOutput) SessionDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) int { return v.SessionDuration }).(pulumi.IntOutput)
 }
 
-// The StatusNotifications of the Access Configuration.
+// (List) The StatusNotifications of the Access Configuration.
 func (o GetAccessConfigurationsConfigurationOutput) StatusNotifications() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfiguration) []string { return v.StatusNotifications }).(pulumi.StringArrayOutput)
 }
@@ -1937,13 +1943,13 @@ func (o GetAccessConfigurationsConfigurationArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetAccessConfigurationsConfigurationPermissionPolicy struct {
-	// The Creation time of policy.
+	// (String) The Creation time of policy.
 	AddTime string `pulumi:"addTime"`
-	// The Content of Policy.
+	// (String) The Content of Policy.
 	PermissionPolicyDocument string `pulumi:"permissionPolicyDocument"`
-	// The Policy Name of policy.
+	// (String) The Policy Name of policy.
 	PermissionPolicyName string `pulumi:"permissionPolicyName"`
-	// The Policy Type of policy. Valid values: `System`, `Inline`.
+	// (String) The Policy Type of policy. Valid values: `System`, `Inline`.
 	PermissionPolicyType string `pulumi:"permissionPolicyType"`
 }
 
@@ -1959,13 +1965,13 @@ type GetAccessConfigurationsConfigurationPermissionPolicyInput interface {
 }
 
 type GetAccessConfigurationsConfigurationPermissionPolicyArgs struct {
-	// The Creation time of policy.
+	// (String) The Creation time of policy.
 	AddTime pulumi.StringInput `pulumi:"addTime"`
-	// The Content of Policy.
+	// (String) The Content of Policy.
 	PermissionPolicyDocument pulumi.StringInput `pulumi:"permissionPolicyDocument"`
-	// The Policy Name of policy.
+	// (String) The Policy Name of policy.
 	PermissionPolicyName pulumi.StringInput `pulumi:"permissionPolicyName"`
-	// The Policy Type of policy. Valid values: `System`, `Inline`.
+	// (String) The Policy Type of policy. Valid values: `System`, `Inline`.
 	PermissionPolicyType pulumi.StringInput `pulumi:"permissionPolicyType"`
 }
 
@@ -2020,22 +2026,22 @@ func (o GetAccessConfigurationsConfigurationPermissionPolicyOutput) ToGetAccessC
 	return o
 }
 
-// The Creation time of policy.
+// (String) The Creation time of policy.
 func (o GetAccessConfigurationsConfigurationPermissionPolicyOutput) AddTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfigurationPermissionPolicy) string { return v.AddTime }).(pulumi.StringOutput)
 }
 
-// The Content of Policy.
+// (String) The Content of Policy.
 func (o GetAccessConfigurationsConfigurationPermissionPolicyOutput) PermissionPolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfigurationPermissionPolicy) string { return v.PermissionPolicyDocument }).(pulumi.StringOutput)
 }
 
-// The Policy Name of policy.
+// (String) The Policy Name of policy.
 func (o GetAccessConfigurationsConfigurationPermissionPolicyOutput) PermissionPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfigurationPermissionPolicy) string { return v.PermissionPolicyName }).(pulumi.StringOutput)
 }
 
-// The Policy Type of policy. Valid values: `System`, `Inline`.
+// (String) The Policy Type of policy. Valid values: `System`, `Inline`.
 func (o GetAccessConfigurationsConfigurationPermissionPolicyOutput) PermissionPolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessConfigurationsConfigurationPermissionPolicy) string { return v.PermissionPolicyType }).(pulumi.StringOutput)
 }
@@ -2061,21 +2067,21 @@ func (o GetAccessConfigurationsConfigurationPermissionPolicyArrayOutput) Index(i
 }
 
 type GetDirectoriesDirectory struct {
-	// The CreateTime of the CloudSSO directory.
+	// (String) Saml identifies the creation time of the provider configuration.
 	CreateTime string `pulumi:"createTime"`
-	// The DirectoryId of the CloudSSO directory.
+	// (String) The DirectoryId of the CloudSSO directory.
 	DirectoryId string `pulumi:"directoryId"`
-	// The name of the CloudSSO directory.
+	// (String) The name of the CloudSSO directory.
 	DirectoryName string `pulumi:"directoryName"`
-	// The ID of the Directory.
+	// (String) The ID of the Directory.
 	Id string `pulumi:"id"`
-	// The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+	// (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 	MfaAuthenticationStatus string `pulumi:"mfaAuthenticationStatus"`
-	// The Region of the CloudSSO directory.
+	// (String) The Region of the CloudSSO directory.
 	Region string `pulumi:"region"`
 	// The saml identity provider configuration.
 	SamlIdentityProviderConfigurations []GetDirectoriesDirectorySamlIdentityProviderConfiguration `pulumi:"samlIdentityProviderConfigurations"`
-	// The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+	// (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 	ScimSynchronizationStatus string `pulumi:"scimSynchronizationStatus"`
 	// Asynchronous Task Information Array.
 	Tasks []GetDirectoriesDirectoryTask `pulumi:"tasks"`
@@ -2093,21 +2099,21 @@ type GetDirectoriesDirectoryInput interface {
 }
 
 type GetDirectoriesDirectoryArgs struct {
-	// The CreateTime of the CloudSSO directory.
+	// (String) Saml identifies the creation time of the provider configuration.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The DirectoryId of the CloudSSO directory.
+	// (String) The DirectoryId of the CloudSSO directory.
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// The name of the CloudSSO directory.
+	// (String) The name of the CloudSSO directory.
 	DirectoryName pulumi.StringInput `pulumi:"directoryName"`
-	// The ID of the Directory.
+	// (String) The ID of the Directory.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+	// (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 	MfaAuthenticationStatus pulumi.StringInput `pulumi:"mfaAuthenticationStatus"`
-	// The Region of the CloudSSO directory.
+	// (String) The Region of the CloudSSO directory.
 	Region pulumi.StringInput `pulumi:"region"`
 	// The saml identity provider configuration.
 	SamlIdentityProviderConfigurations GetDirectoriesDirectorySamlIdentityProviderConfigurationArrayInput `pulumi:"samlIdentityProviderConfigurations"`
-	// The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+	// (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 	ScimSynchronizationStatus pulumi.StringInput `pulumi:"scimSynchronizationStatus"`
 	// Asynchronous Task Information Array.
 	Tasks GetDirectoriesDirectoryTaskArrayInput `pulumi:"tasks"`
@@ -2164,32 +2170,32 @@ func (o GetDirectoriesDirectoryOutput) ToGetDirectoriesDirectoryOutputWithContex
 	return o
 }
 
-// The CreateTime of the CloudSSO directory.
+// (String) Saml identifies the creation time of the provider configuration.
 func (o GetDirectoriesDirectoryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectory) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The DirectoryId of the CloudSSO directory.
+// (String) The DirectoryId of the CloudSSO directory.
 func (o GetDirectoriesDirectoryOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectory) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The name of the CloudSSO directory.
+// (String) The name of the CloudSSO directory.
 func (o GetDirectoriesDirectoryOutput) DirectoryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectory) string { return v.DirectoryName }).(pulumi.StringOutput)
 }
 
-// The ID of the Directory.
+// (String) The ID of the Directory.
 func (o GetDirectoriesDirectoryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectory) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+// (String) The mfa authentication status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 func (o GetDirectoriesDirectoryOutput) MfaAuthenticationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectory) string { return v.MfaAuthenticationStatus }).(pulumi.StringOutput)
 }
 
-// The Region of the CloudSSO directory.
+// (String) The Region of the CloudSSO directory.
 func (o GetDirectoriesDirectoryOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectory) string { return v.Region }).(pulumi.StringOutput)
 }
@@ -2201,7 +2207,7 @@ func (o GetDirectoriesDirectoryOutput) SamlIdentityProviderConfigurations() GetD
 	}).(GetDirectoriesDirectorySamlIdentityProviderConfigurationArrayOutput)
 }
 
-// The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+// (String) The scim synchronization status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 func (o GetDirectoriesDirectoryOutput) ScimSynchronizationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectory) string { return v.ScimSynchronizationStatus }).(pulumi.StringOutput)
 }
@@ -2232,15 +2238,15 @@ func (o GetDirectoriesDirectoryArrayOutput) Index(i pulumi.IntInput) GetDirector
 }
 
 type GetDirectoriesDirectorySamlIdentityProviderConfiguration struct {
-	// Saml identifies the creation time of the provider configuration.
+	// (String) Saml identifies the creation time of the provider configuration.
 	CreateTime string `pulumi:"createTime"`
-	// Base64 encoded IdP metadata document.
+	// (String) Base64 encoded IdP metadata document.
 	EncodedMetadataDocument string `pulumi:"encodedMetadataDocument"`
-	// SAML IdPEntityID.
+	// (String) SAML IdPEntityID.
 	EntityId string `pulumi:"entityId"`
-	// SAML IdP http-post Binding address.
+	// (String) SAML IdP http-post Binding address.
 	LoginUrl string `pulumi:"loginUrl"`
-	// SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+	// (String) SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 	SsoStatus string `pulumi:"ssoStatus"`
 }
 
@@ -2256,15 +2262,15 @@ type GetDirectoriesDirectorySamlIdentityProviderConfigurationInput interface {
 }
 
 type GetDirectoriesDirectorySamlIdentityProviderConfigurationArgs struct {
-	// Saml identifies the creation time of the provider configuration.
+	// (String) Saml identifies the creation time of the provider configuration.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Base64 encoded IdP metadata document.
+	// (String) Base64 encoded IdP metadata document.
 	EncodedMetadataDocument pulumi.StringInput `pulumi:"encodedMetadataDocument"`
-	// SAML IdPEntityID.
+	// (String) SAML IdPEntityID.
 	EntityId pulumi.StringInput `pulumi:"entityId"`
-	// SAML IdP http-post Binding address.
+	// (String) SAML IdP http-post Binding address.
 	LoginUrl pulumi.StringInput `pulumi:"loginUrl"`
-	// SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+	// (String) SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 	SsoStatus pulumi.StringInput `pulumi:"ssoStatus"`
 }
 
@@ -2319,29 +2325,29 @@ func (o GetDirectoriesDirectorySamlIdentityProviderConfigurationOutput) ToGetDir
 	return o
 }
 
-// Saml identifies the creation time of the provider configuration.
+// (String) Saml identifies the creation time of the provider configuration.
 func (o GetDirectoriesDirectorySamlIdentityProviderConfigurationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectorySamlIdentityProviderConfiguration) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Base64 encoded IdP metadata document.
+// (String) Base64 encoded IdP metadata document.
 func (o GetDirectoriesDirectorySamlIdentityProviderConfigurationOutput) EncodedMetadataDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectorySamlIdentityProviderConfiguration) string {
 		return v.EncodedMetadataDocument
 	}).(pulumi.StringOutput)
 }
 
-// SAML IdPEntityID.
+// (String) SAML IdPEntityID.
 func (o GetDirectoriesDirectorySamlIdentityProviderConfigurationOutput) EntityId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectorySamlIdentityProviderConfiguration) string { return v.EntityId }).(pulumi.StringOutput)
 }
 
-// SAML IdP http-post Binding address.
+// (String) SAML IdP http-post Binding address.
 func (o GetDirectoriesDirectorySamlIdentityProviderConfigurationOutput) LoginUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectorySamlIdentityProviderConfiguration) string { return v.LoginUrl }).(pulumi.StringOutput)
 }
 
-// SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
+// (String) SAML SSO login enabled status. Valid values: `Enabled` or `Disabled`. Default to `Disabled`.
 func (o GetDirectoriesDirectorySamlIdentityProviderConfigurationOutput) SsoStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectorySamlIdentityProviderConfiguration) string { return v.SsoStatus }).(pulumi.StringOutput)
 }
@@ -2367,35 +2373,35 @@ func (o GetDirectoriesDirectorySamlIdentityProviderConfigurationArrayOutput) Ind
 }
 
 type GetDirectoriesDirectoryTask struct {
-	// The ID of Access Configuration.
+	// (String) The ID of Access Configuration.
 	AccessConfigurationId string `pulumi:"accessConfigurationId"`
-	// The Name of Access Configuration.
+	// (String) The Name of Access Configuration.
 	AccessConfigurationName string `pulumi:"accessConfigurationName"`
-	// The End Time of Task.
+	// (String) The End Time of Task.
 	EndTime string `pulumi:"endTime"`
-	// the Reason for the Failure of  the task.
+	// (String) the Reason for the Failure of  the task.
 	FailureReason string `pulumi:"failureReason"`
-	// The ID of Cloud SSO Identity.
+	// (String) The ID of Cloud SSO Identity.
 	PrincipalId string `pulumi:"principalId"`
-	// The Name of Cloud SSO Identity.
+	// (String) The Name of Cloud SSO Identity.
 	PrincipalName string `pulumi:"principalName"`
-	// The Type of Cloud SSO Identity.
+	// (String) The Type of Cloud SSO Identity.
 	PrincipalType string `pulumi:"principalType"`
-	// The Start Time of Task.
+	// (String) The Start Time of Task.
 	StartTime string `pulumi:"startTime"`
-	// The Task Status.
+	// (String) The Task Status.
 	Status string `pulumi:"status"`
-	// The Id of deploy target.
+	// (String) The Id of deploy target.
 	TargetId string `pulumi:"targetId"`
-	// The Name of Deploy Target.
+	// (String) The Name of Deploy Target.
 	TargetName string `pulumi:"targetName"`
-	// The Path in RD of Deploy Target.
+	// (String) The Path in RD of Deploy Target.
 	TargetPath string `pulumi:"targetPath"`
-	// The Type of Deploy Target.
+	// (String) The Type of Deploy Target.
 	TargetType string `pulumi:"targetType"`
-	// The ID of the Task.
+	// (String) The ID of the Task.
 	TaskId string `pulumi:"taskId"`
-	// The Type of the Task.
+	// (String) The Type of the Task.
 	TaskType string `pulumi:"taskType"`
 }
 
@@ -2411,35 +2417,35 @@ type GetDirectoriesDirectoryTaskInput interface {
 }
 
 type GetDirectoriesDirectoryTaskArgs struct {
-	// The ID of Access Configuration.
+	// (String) The ID of Access Configuration.
 	AccessConfigurationId pulumi.StringInput `pulumi:"accessConfigurationId"`
-	// The Name of Access Configuration.
+	// (String) The Name of Access Configuration.
 	AccessConfigurationName pulumi.StringInput `pulumi:"accessConfigurationName"`
-	// The End Time of Task.
+	// (String) The End Time of Task.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// the Reason for the Failure of  the task.
+	// (String) the Reason for the Failure of  the task.
 	FailureReason pulumi.StringInput `pulumi:"failureReason"`
-	// The ID of Cloud SSO Identity.
+	// (String) The ID of Cloud SSO Identity.
 	PrincipalId pulumi.StringInput `pulumi:"principalId"`
-	// The Name of Cloud SSO Identity.
+	// (String) The Name of Cloud SSO Identity.
 	PrincipalName pulumi.StringInput `pulumi:"principalName"`
-	// The Type of Cloud SSO Identity.
+	// (String) The Type of Cloud SSO Identity.
 	PrincipalType pulumi.StringInput `pulumi:"principalType"`
-	// The Start Time of Task.
+	// (String) The Start Time of Task.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The Task Status.
+	// (String) The Task Status.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The Id of deploy target.
+	// (String) The Id of deploy target.
 	TargetId pulumi.StringInput `pulumi:"targetId"`
-	// The Name of Deploy Target.
+	// (String) The Name of Deploy Target.
 	TargetName pulumi.StringInput `pulumi:"targetName"`
-	// The Path in RD of Deploy Target.
+	// (String) The Path in RD of Deploy Target.
 	TargetPath pulumi.StringInput `pulumi:"targetPath"`
-	// The Type of Deploy Target.
+	// (String) The Type of Deploy Target.
 	TargetType pulumi.StringInput `pulumi:"targetType"`
-	// The ID of the Task.
+	// (String) The ID of the Task.
 	TaskId pulumi.StringInput `pulumi:"taskId"`
-	// The Type of the Task.
+	// (String) The Type of the Task.
 	TaskType pulumi.StringInput `pulumi:"taskType"`
 }
 
@@ -2494,77 +2500,77 @@ func (o GetDirectoriesDirectoryTaskOutput) ToGetDirectoriesDirectoryTaskOutputWi
 	return o
 }
 
-// The ID of Access Configuration.
+// (String) The ID of Access Configuration.
 func (o GetDirectoriesDirectoryTaskOutput) AccessConfigurationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.AccessConfigurationId }).(pulumi.StringOutput)
 }
 
-// The Name of Access Configuration.
+// (String) The Name of Access Configuration.
 func (o GetDirectoriesDirectoryTaskOutput) AccessConfigurationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.AccessConfigurationName }).(pulumi.StringOutput)
 }
 
-// The End Time of Task.
+// (String) The End Time of Task.
 func (o GetDirectoriesDirectoryTaskOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// the Reason for the Failure of  the task.
+// (String) the Reason for the Failure of  the task.
 func (o GetDirectoriesDirectoryTaskOutput) FailureReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.FailureReason }).(pulumi.StringOutput)
 }
 
-// The ID of Cloud SSO Identity.
+// (String) The ID of Cloud SSO Identity.
 func (o GetDirectoriesDirectoryTaskOutput) PrincipalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.PrincipalId }).(pulumi.StringOutput)
 }
 
-// The Name of Cloud SSO Identity.
+// (String) The Name of Cloud SSO Identity.
 func (o GetDirectoriesDirectoryTaskOutput) PrincipalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.PrincipalName }).(pulumi.StringOutput)
 }
 
-// The Type of Cloud SSO Identity.
+// (String) The Type of Cloud SSO Identity.
 func (o GetDirectoriesDirectoryTaskOutput) PrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.PrincipalType }).(pulumi.StringOutput)
 }
 
-// The Start Time of Task.
+// (String) The Start Time of Task.
 func (o GetDirectoriesDirectoryTaskOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The Task Status.
+// (String) The Task Status.
 func (o GetDirectoriesDirectoryTaskOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The Id of deploy target.
+// (String) The Id of deploy target.
 func (o GetDirectoriesDirectoryTaskOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.TargetId }).(pulumi.StringOutput)
 }
 
-// The Name of Deploy Target.
+// (String) The Name of Deploy Target.
 func (o GetDirectoriesDirectoryTaskOutput) TargetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.TargetName }).(pulumi.StringOutput)
 }
 
-// The Path in RD of Deploy Target.
+// (String) The Path in RD of Deploy Target.
 func (o GetDirectoriesDirectoryTaskOutput) TargetPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.TargetPath }).(pulumi.StringOutput)
 }
 
-// The Type of Deploy Target.
+// (String) The Type of Deploy Target.
 func (o GetDirectoriesDirectoryTaskOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.TargetType }).(pulumi.StringOutput)
 }
 
-// The ID of the Task.
+// (String) The ID of the Task.
 func (o GetDirectoriesDirectoryTaskOutput) TaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.TaskId }).(pulumi.StringOutput)
 }
 
-// The Type of the Task.
+// (String) The Type of the Task.
 func (o GetDirectoriesDirectoryTaskOutput) TaskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoriesDirectoryTask) string { return v.TaskType }).(pulumi.StringOutput)
 }
@@ -2590,19 +2596,19 @@ func (o GetDirectoriesDirectoryTaskArrayOutput) Index(i pulumi.IntInput) GetDire
 }
 
 type GetGroupsGroup struct {
-	// The Created Time of the Directory.
+	// (String) The Created Time of the Directory.
 	CreateTime string `pulumi:"createTime"`
-	// The Description of the Directory.
+	// (String) The Description of the Directory.
 	Description string `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId string `pulumi:"directoryId"`
-	// The Group ID of the group.
+	// (String) The Group ID of the group.
 	GroupId string `pulumi:"groupId"`
-	// The Name of the group.
+	// (String) The Name of the group.
 	GroupName string `pulumi:"groupName"`
-	// The ID of the Group.
+	// (String) The ID of the Group.
 	Id string `pulumi:"id"`
-	// The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+	// The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
 	ProvisionType string `pulumi:"provisionType"`
 }
 
@@ -2618,19 +2624,19 @@ type GetGroupsGroupInput interface {
 }
 
 type GetGroupsGroupArgs struct {
-	// The Created Time of the Directory.
+	// (String) The Created Time of the Directory.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The Description of the Directory.
+	// (String) The Description of the Directory.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// The Group ID of the group.
+	// (String) The Group ID of the group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The Name of the group.
+	// (String) The Name of the group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The ID of the Group.
+	// (String) The ID of the Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+	// The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
 	ProvisionType pulumi.StringInput `pulumi:"provisionType"`
 }
 
@@ -2685,12 +2691,12 @@ func (o GetGroupsGroupOutput) ToGetGroupsGroupOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The Created Time of the Directory.
+// (String) The Created Time of the Directory.
 func (o GetGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The Description of the Directory.
+// (String) The Description of the Directory.
 func (o GetGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -2700,22 +2706,22 @@ func (o GetGroupsGroupOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The Group ID of the group.
+// (String) The Group ID of the group.
 func (o GetGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The Name of the group.
+// (String) The Name of the group.
 func (o GetGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the Group.
+// (String) The ID of the Group.
 func (o GetGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+// The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
 func (o GetGroupsGroupOutput) ProvisionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.ProvisionType }).(pulumi.StringOutput)
 }
@@ -2741,19 +2747,19 @@ func (o GetGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetGroupsGroupOutput
 }
 
 type GetScimServerCredentialsCredential struct {
-	// The CreateTime of the resource.
+	// (String) The CreateTime of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The CredentialId of the resource.
+	// (String) The CredentialId of the resource.
 	CredentialId string `pulumi:"credentialId"`
-	// The CredentialSecret of the resource.
+	// (String) The CredentialSecret of the resource.
 	CredentialSecret string `pulumi:"credentialSecret"`
-	// The CredentialType of the resource.
+	// (String) The CredentialType of the resource.
 	CredentialType string `pulumi:"credentialType"`
 	// The ID of the Directory.
 	DirectoryId string `pulumi:"directoryId"`
-	// The ExpireTime of the resource.
+	// (String) The ExpireTime of the resource.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the SCIM Server Credential.
+	// (String) The ID of the SCIM Server Credential.
 	Id string `pulumi:"id"`
 	// The Status of the resource. Valid values: `Disabled`, `Enabled`.
 	Status string `pulumi:"status"`
@@ -2771,19 +2777,19 @@ type GetScimServerCredentialsCredentialInput interface {
 }
 
 type GetScimServerCredentialsCredentialArgs struct {
-	// The CreateTime of the resource.
+	// (String) The CreateTime of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The CredentialId of the resource.
+	// (String) The CredentialId of the resource.
 	CredentialId pulumi.StringInput `pulumi:"credentialId"`
-	// The CredentialSecret of the resource.
+	// (String) The CredentialSecret of the resource.
 	CredentialSecret pulumi.StringInput `pulumi:"credentialSecret"`
-	// The CredentialType of the resource.
+	// (String) The CredentialType of the resource.
 	CredentialType pulumi.StringInput `pulumi:"credentialType"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// The ExpireTime of the resource.
+	// (String) The ExpireTime of the resource.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the SCIM Server Credential.
+	// (String) The ID of the SCIM Server Credential.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Status of the resource. Valid values: `Disabled`, `Enabled`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2840,22 +2846,22 @@ func (o GetScimServerCredentialsCredentialOutput) ToGetScimServerCredentialsCred
 	return o
 }
 
-// The CreateTime of the resource.
+// (String) The CreateTime of the resource.
 func (o GetScimServerCredentialsCredentialOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimServerCredentialsCredential) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The CredentialId of the resource.
+// (String) The CredentialId of the resource.
 func (o GetScimServerCredentialsCredentialOutput) CredentialId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimServerCredentialsCredential) string { return v.CredentialId }).(pulumi.StringOutput)
 }
 
-// The CredentialSecret of the resource.
+// (String) The CredentialSecret of the resource.
 func (o GetScimServerCredentialsCredentialOutput) CredentialSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimServerCredentialsCredential) string { return v.CredentialSecret }).(pulumi.StringOutput)
 }
 
-// The CredentialType of the resource.
+// (String) The CredentialType of the resource.
 func (o GetScimServerCredentialsCredentialOutput) CredentialType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimServerCredentialsCredential) string { return v.CredentialType }).(pulumi.StringOutput)
 }
@@ -2865,12 +2871,12 @@ func (o GetScimServerCredentialsCredentialOutput) DirectoryId() pulumi.StringOut
 	return o.ApplyT(func(v GetScimServerCredentialsCredential) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The ExpireTime of the resource.
+// (String) The ExpireTime of the resource.
 func (o GetScimServerCredentialsCredentialOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimServerCredentialsCredential) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the SCIM Server Credential.
+// (String) The ID of the SCIM Server Credential.
 func (o GetScimServerCredentialsCredentialOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimServerCredentialsCredential) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2901,43 +2907,43 @@ func (o GetScimServerCredentialsCredentialArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetUserProvisioningEventsEvent struct {
-	// Event content
+	// (String) Event content
 	Content string `pulumi:"content"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// Processing policy when you delete a RAM user
+	// (String) Processing policy when you delete a RAM user
 	DeletionStrategy string `pulumi:"deletionStrategy"`
 	// Directory ID
 	DirectoryId string `pulumi:"directoryId"`
-	// Conflict strategy
+	// (String) Conflict strategy
 	DuplicationStrategy string `pulumi:"duplicationStrategy"`
-	// Number of manual retry failures
+	// (Float) Number of manual retry failures
 	ErrorCount float64 `pulumi:"errorCount"`
-	// Error message for last failure
+	// (String) Error message for last failure
 	ErrorInfo string `pulumi:"errorInfo"`
-	// Dead letter event ID
+	// (String) Dead letter event ID
 	EventId string `pulumi:"eventId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// Last synchronization time
+	// (String) Last synchronization time
 	LastSyncTime string `pulumi:"lastSyncTime"`
-	// User Provisioning body ID
+	// (String) User Provisioning body ID
 	PrincipalId string `pulumi:"principalId"`
-	// User Provisioning body name
+	// (String) User Provisioning body name
 	PrincipalName string `pulumi:"principalName"`
-	// User Provisioning body type
+	// (String) User Provisioning body type
 	PrincipalType string `pulumi:"principalType"`
-	// The type of the source action that triggered the event.
+	// (String) The type of the source action that triggered the event.
 	SourceType string `pulumi:"sourceType"`
-	// User Provisioning target ID
+	// (String) User Provisioning target ID
 	TargetId string `pulumi:"targetId"`
-	// User Provisioning target name
+	// (String) User Provisioning target name
 	TargetName string `pulumi:"targetName"`
-	// RD path of User Provisioning target
+	// (String) RD path of User Provisioning target
 	TargetPath string `pulumi:"targetPath"`
-	// User Provisioning target type
+	// (String) User Provisioning target type
 	TargetType string `pulumi:"targetType"`
-	// Event update time
+	// (String) Event update time
 	UpdateTime string `pulumi:"updateTime"`
 	// The ID of the User Provisioning.
 	UserProvisioningId string `pulumi:"userProvisioningId"`
@@ -2955,43 +2961,43 @@ type GetUserProvisioningEventsEventInput interface {
 }
 
 type GetUserProvisioningEventsEventArgs struct {
-	// Event content
+	// (String) Event content
 	Content pulumi.StringInput `pulumi:"content"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Processing policy when you delete a RAM user
+	// (String) Processing policy when you delete a RAM user
 	DeletionStrategy pulumi.StringInput `pulumi:"deletionStrategy"`
 	// Directory ID
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// Conflict strategy
+	// (String) Conflict strategy
 	DuplicationStrategy pulumi.StringInput `pulumi:"duplicationStrategy"`
-	// Number of manual retry failures
+	// (Float) Number of manual retry failures
 	ErrorCount pulumi.Float64Input `pulumi:"errorCount"`
-	// Error message for last failure
+	// (String) Error message for last failure
 	ErrorInfo pulumi.StringInput `pulumi:"errorInfo"`
-	// Dead letter event ID
+	// (String) Dead letter event ID
 	EventId pulumi.StringInput `pulumi:"eventId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Last synchronization time
+	// (String) Last synchronization time
 	LastSyncTime pulumi.StringInput `pulumi:"lastSyncTime"`
-	// User Provisioning body ID
+	// (String) User Provisioning body ID
 	PrincipalId pulumi.StringInput `pulumi:"principalId"`
-	// User Provisioning body name
+	// (String) User Provisioning body name
 	PrincipalName pulumi.StringInput `pulumi:"principalName"`
-	// User Provisioning body type
+	// (String) User Provisioning body type
 	PrincipalType pulumi.StringInput `pulumi:"principalType"`
-	// The type of the source action that triggered the event.
+	// (String) The type of the source action that triggered the event.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// User Provisioning target ID
+	// (String) User Provisioning target ID
 	TargetId pulumi.StringInput `pulumi:"targetId"`
-	// User Provisioning target name
+	// (String) User Provisioning target name
 	TargetName pulumi.StringInput `pulumi:"targetName"`
-	// RD path of User Provisioning target
+	// (String) RD path of User Provisioning target
 	TargetPath pulumi.StringInput `pulumi:"targetPath"`
-	// User Provisioning target type
+	// (String) User Provisioning target type
 	TargetType pulumi.StringInput `pulumi:"targetType"`
-	// Event update time
+	// (String) Event update time
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 	// The ID of the User Provisioning.
 	UserProvisioningId pulumi.StringInput `pulumi:"userProvisioningId"`
@@ -3048,17 +3054,17 @@ func (o GetUserProvisioningEventsEventOutput) ToGetUserProvisioningEventsEventOu
 	return o
 }
 
-// Event content
+// (String) Event content
 func (o GetUserProvisioningEventsEventOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetUserProvisioningEventsEventOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Processing policy when you delete a RAM user
+// (String) Processing policy when you delete a RAM user
 func (o GetUserProvisioningEventsEventOutput) DeletionStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.DeletionStrategy }).(pulumi.StringOutput)
 }
@@ -3068,77 +3074,77 @@ func (o GetUserProvisioningEventsEventOutput) DirectoryId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// Conflict strategy
+// (String) Conflict strategy
 func (o GetUserProvisioningEventsEventOutput) DuplicationStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.DuplicationStrategy }).(pulumi.StringOutput)
 }
 
-// Number of manual retry failures
+// (Float) Number of manual retry failures
 func (o GetUserProvisioningEventsEventOutput) ErrorCount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) float64 { return v.ErrorCount }).(pulumi.Float64Output)
 }
 
-// Error message for last failure
+// (String) Error message for last failure
 func (o GetUserProvisioningEventsEventOutput) ErrorInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.ErrorInfo }).(pulumi.StringOutput)
 }
 
-// Dead letter event ID
+// (String) Dead letter event ID
 func (o GetUserProvisioningEventsEventOutput) EventId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.EventId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetUserProvisioningEventsEventOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Last synchronization time
+// (String) Last synchronization time
 func (o GetUserProvisioningEventsEventOutput) LastSyncTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.LastSyncTime }).(pulumi.StringOutput)
 }
 
-// User Provisioning body ID
+// (String) User Provisioning body ID
 func (o GetUserProvisioningEventsEventOutput) PrincipalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.PrincipalId }).(pulumi.StringOutput)
 }
 
-// User Provisioning body name
+// (String) User Provisioning body name
 func (o GetUserProvisioningEventsEventOutput) PrincipalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.PrincipalName }).(pulumi.StringOutput)
 }
 
-// User Provisioning body type
+// (String) User Provisioning body type
 func (o GetUserProvisioningEventsEventOutput) PrincipalType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.PrincipalType }).(pulumi.StringOutput)
 }
 
-// The type of the source action that triggered the event.
+// (String) The type of the source action that triggered the event.
 func (o GetUserProvisioningEventsEventOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// User Provisioning target ID
+// (String) User Provisioning target ID
 func (o GetUserProvisioningEventsEventOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.TargetId }).(pulumi.StringOutput)
 }
 
-// User Provisioning target name
+// (String) User Provisioning target name
 func (o GetUserProvisioningEventsEventOutput) TargetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.TargetName }).(pulumi.StringOutput)
 }
 
-// RD path of User Provisioning target
+// (String) RD path of User Provisioning target
 func (o GetUserProvisioningEventsEventOutput) TargetPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.TargetPath }).(pulumi.StringOutput)
 }
 
-// User Provisioning target type
+// (String) User Provisioning target type
 func (o GetUserProvisioningEventsEventOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.TargetType }).(pulumi.StringOutput)
 }
 
-// Event update time
+// (String) Event update time
 func (o GetUserProvisioningEventsEventOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsEvent) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -3169,31 +3175,31 @@ func (o GetUserProvisioningEventsEventArrayOutput) Index(i pulumi.IntInput) GetU
 }
 
 type GetUsersUser struct {
-	// The create time of the user.
+	// (String) The create time of the user.
 	CreateTime string `pulumi:"createTime"`
-	// The description of user.
+	// (String) The description of user.
 	Description string `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId string `pulumi:"directoryId"`
-	// The display name of user.
+	// (String) The display name of user.
 	DisplayName string `pulumi:"displayName"`
-	// The User's Contact Email Address.
+	// (String) The User's Contact Email Address.
 	Email string `pulumi:"email"`
-	// The first name of user.
+	// (String) The first name of user.
 	FirstName string `pulumi:"firstName"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id string `pulumi:"id"`
-	// The last name of user.
+	// (String) The last name of user.
 	LastName string `pulumi:"lastName"`
 	// The List of MFA Device for User.
 	MfaDevices []GetUsersUserMfaDevice `pulumi:"mfaDevices"`
-	// ProvisionType.
+	// ProvisionType. Valid values: `Manual`, `Synchronized`.
 	ProvisionType string `pulumi:"provisionType"`
-	// User status. Valid values: `Enabled` and `Disabled`.
+	// The status of user. Valid values: `Disabled`, `Enabled`.
 	Status string `pulumi:"status"`
-	// The User ID of the group.
+	// (String) The User ID of the group.
 	UserId string `pulumi:"userId"`
-	// The name of user.
+	// (String) The name of user.
 	UserName string `pulumi:"userName"`
 }
 
@@ -3209,31 +3215,31 @@ type GetUsersUserInput interface {
 }
 
 type GetUsersUserArgs struct {
-	// The create time of the user.
+	// (String) The create time of the user.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of user.
+	// (String) The description of user.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
-	// The display name of user.
+	// (String) The display name of user.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// The User's Contact Email Address.
+	// (String) The User's Contact Email Address.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The first name of user.
+	// (String) The first name of user.
 	FirstName pulumi.StringInput `pulumi:"firstName"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The last name of user.
+	// (String) The last name of user.
 	LastName pulumi.StringInput `pulumi:"lastName"`
 	// The List of MFA Device for User.
 	MfaDevices GetUsersUserMfaDeviceArrayInput `pulumi:"mfaDevices"`
-	// ProvisionType.
+	// ProvisionType. Valid values: `Manual`, `Synchronized`.
 	ProvisionType pulumi.StringInput `pulumi:"provisionType"`
-	// User status. Valid values: `Enabled` and `Disabled`.
+	// The status of user. Valid values: `Disabled`, `Enabled`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The User ID of the group.
+	// (String) The User ID of the group.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// The name of user.
+	// (String) The name of user.
 	UserName pulumi.StringInput `pulumi:"userName"`
 }
 
@@ -3288,12 +3294,12 @@ func (o GetUsersUserOutput) ToGetUsersUserOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The create time of the user.
+// (String) The create time of the user.
 func (o GetUsersUserOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of user.
+// (String) The description of user.
 func (o GetUsersUserOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -3303,27 +3309,27 @@ func (o GetUsersUserOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The display name of user.
+// (String) The display name of user.
 func (o GetUsersUserOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// The User's Contact Email Address.
+// (String) The User's Contact Email Address.
 func (o GetUsersUserOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The first name of user.
+// (String) The first name of user.
 func (o GetUsersUserOutput) FirstName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.FirstName }).(pulumi.StringOutput)
 }
 
-// The ID of the User.
+// (String) The ID of the User.
 func (o GetUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The last name of user.
+// (String) The last name of user.
 func (o GetUsersUserOutput) LastName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.LastName }).(pulumi.StringOutput)
 }
@@ -3333,22 +3339,22 @@ func (o GetUsersUserOutput) MfaDevices() GetUsersUserMfaDeviceArrayOutput {
 	return o.ApplyT(func(v GetUsersUser) []GetUsersUserMfaDevice { return v.MfaDevices }).(GetUsersUserMfaDeviceArrayOutput)
 }
 
-// ProvisionType.
+// ProvisionType. Valid values: `Manual`, `Synchronized`.
 func (o GetUsersUserOutput) ProvisionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.ProvisionType }).(pulumi.StringOutput)
 }
 
-// User status. Valid values: `Enabled` and `Disabled`.
+// The status of user. Valid values: `Disabled`, `Enabled`.
 func (o GetUsersUserOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The User ID of the group.
+// (String) The User ID of the group.
 func (o GetUsersUserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// The name of user.
+// (String) The name of user.
 func (o GetUsersUserOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.UserName }).(pulumi.StringOutput)
 }
@@ -3374,13 +3380,13 @@ func (o GetUsersUserArrayOutput) Index(i pulumi.IntInput) GetUsersUserOutput {
 }
 
 type GetUsersUserMfaDevice struct {
-	// The MFA Device ID.
+	// (String) The MFA Device ID.
 	DeviceId string `pulumi:"deviceId"`
-	// The MFA Device Name.
+	// (String) The MFA Device Name.
 	DeviceName string `pulumi:"deviceName"`
-	// The MFA Device Type.
+	// (String) The MFA Device Type.
 	DeviceType string `pulumi:"deviceType"`
-	// The Effective Time of MFA Device.
+	// (String) The Effective Time of MFA Device.
 	EffectiveTime string `pulumi:"effectiveTime"`
 }
 
@@ -3396,13 +3402,13 @@ type GetUsersUserMfaDeviceInput interface {
 }
 
 type GetUsersUserMfaDeviceArgs struct {
-	// The MFA Device ID.
+	// (String) The MFA Device ID.
 	DeviceId pulumi.StringInput `pulumi:"deviceId"`
-	// The MFA Device Name.
+	// (String) The MFA Device Name.
 	DeviceName pulumi.StringInput `pulumi:"deviceName"`
-	// The MFA Device Type.
+	// (String) The MFA Device Type.
 	DeviceType pulumi.StringInput `pulumi:"deviceType"`
-	// The Effective Time of MFA Device.
+	// (String) The Effective Time of MFA Device.
 	EffectiveTime pulumi.StringInput `pulumi:"effectiveTime"`
 }
 
@@ -3457,22 +3463,22 @@ func (o GetUsersUserMfaDeviceOutput) ToGetUsersUserMfaDeviceOutputWithContext(ct
 	return o
 }
 
-// The MFA Device ID.
+// (String) The MFA Device ID.
 func (o GetUsersUserMfaDeviceOutput) DeviceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUserMfaDevice) string { return v.DeviceId }).(pulumi.StringOutput)
 }
 
-// The MFA Device Name.
+// (String) The MFA Device Name.
 func (o GetUsersUserMfaDeviceOutput) DeviceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUserMfaDevice) string { return v.DeviceName }).(pulumi.StringOutput)
 }
 
-// The MFA Device Type.
+// (String) The MFA Device Type.
 func (o GetUsersUserMfaDeviceOutput) DeviceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUserMfaDevice) string { return v.DeviceType }).(pulumi.StringOutput)
 }
 
-// The Effective Time of MFA Device.
+// (String) The Effective Time of MFA Device.
 func (o GetUsersUserMfaDeviceOutput) EffectiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUserMfaDevice) string { return v.EffectiveTime }).(pulumi.StringOutput)
 }

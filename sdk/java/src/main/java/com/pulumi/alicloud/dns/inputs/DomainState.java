@@ -17,14 +17,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     public static final DomainState Empty = new DomainState();
 
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      * 
      */
     @Import(name="dnsServers")
     private @Nullable Output<List<String>> dnsServers;
 
     /**
-     * @return A list of the dns server name.
+     * @return (Set) A list of the dns server name.
      * 
      */
     public Optional<Output<List<String>>> dnsServers() {
@@ -32,14 +32,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Import(name="domainId")
     private @Nullable Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Optional<Output<String>> domainId() {
@@ -120,7 +120,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsServers A list of the dns server name.
+         * @param dnsServers (Set) A list of the dns server name.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsServers A list of the dns server name.
+         * @param dnsServers (Set) A list of the dns server name.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsServers A list of the dns server name.
+         * @param dnsServers (Set) A list of the dns server name.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 

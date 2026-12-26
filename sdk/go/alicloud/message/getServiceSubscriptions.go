@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.188.0+.
+// > **NOTE:** Available since v1.188.0+.
 //
 // ## Example Usage
 //
@@ -83,16 +83,16 @@ type GetServiceSubscriptionsResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Subscription names.
+	// (List) A list of Subscription names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The name of the subscription.
+	// (String) The name of the subscription.
 	SubscriptionName *string `pulumi:"subscriptionName"`
-	// A list of Subscriptions. Each element contains the following attributes:
+	// A list of Subscriptions.
 	Subscriptions []GetServiceSubscriptionsSubscription `pulumi:"subscriptions"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	TopicName string `pulumi:"topicName"`
 }
 
@@ -149,7 +149,7 @@ func (o GetServiceSubscriptionsResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetServiceSubscriptionsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Subscription names.
+// (List) A list of Subscription names.
 func (o GetServiceSubscriptionsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -166,17 +166,17 @@ func (o GetServiceSubscriptionsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The name of the subscription.
+// (String) The name of the subscription.
 func (o GetServiceSubscriptionsResultOutput) SubscriptionName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsResult) *string { return v.SubscriptionName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Subscriptions. Each element contains the following attributes:
+// A list of Subscriptions.
 func (o GetServiceSubscriptionsResultOutput) Subscriptions() GetServiceSubscriptionsSubscriptionArrayOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsResult) []GetServiceSubscriptionsSubscription { return v.Subscriptions }).(GetServiceSubscriptionsSubscriptionArrayOutput)
 }
 
-// The name of the topic.
+// (String) The name of the topic.
 func (o GetServiceSubscriptionsResultOutput) TopicName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceSubscriptionsResult) string { return v.TopicName }).(pulumi.StringOutput)
 }

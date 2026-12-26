@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConfigsResult {
     /**
-     * @return A list of Sddp Configs. Each element contains the following attributes:
+     * @return A list of Sddp Configs.
      * 
      */
     private List<GetConfigsConfig> configs;
@@ -30,7 +30,7 @@ public final class GetConfigsResult {
 
     private GetConfigsResult() {}
     /**
-     * @return A list of Sddp Configs. Each element contains the following attributes:
+     * @return A list of Sddp Configs.
      * 
      */
     public List<GetConfigsConfig> configs() {

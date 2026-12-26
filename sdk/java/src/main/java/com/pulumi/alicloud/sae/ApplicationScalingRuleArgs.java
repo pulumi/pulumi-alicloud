@@ -81,14 +81,14 @@ public final class ApplicationScalingRuleArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+     * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
      * 
      */
     @Import(name="scalingRuleMetric")
     private @Nullable Output<ApplicationScalingRuleScalingRuleMetricArgs> scalingRuleMetric;
 
     /**
-     * @return Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+     * @return Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
      * 
      */
     public Optional<Output<ApplicationScalingRuleScalingRuleMetricArgs>> scalingRuleMetric() {
@@ -256,7 +256,7 @@ public final class ApplicationScalingRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param scalingRuleMetric Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+         * @param scalingRuleMetric Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class ApplicationScalingRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param scalingRuleMetric Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
+         * @param scalingRuleMetric Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below. At least one of `scalingRuleMetric` and `scalingRuleTimer` must be specified.
          * 
          * @return builder
          * 

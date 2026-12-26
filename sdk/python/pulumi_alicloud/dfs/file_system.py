@@ -35,18 +35,18 @@ class FileSystemArgs:
         The set of arguments for constructing a FileSystem resource.
 
         :param pulumi.Input[_builtins.str] file_system_name: The file system name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`.
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         :param pulumi.Input[_builtins.int] space_capacity: File system capacity.  When the actual amount of data stored reaches the capacity of the file system, data cannot be written.  Unit: GiB.
-        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
         :param pulumi.Input[_builtins.str] data_redundancy_type: Redundancy mode of the file system. Value:
-               - LRS (default): Local redundancy.
-               - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+               - `LRS` (default): Local redundancy.
+               - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         :param pulumi.Input[_builtins.str] dedicated_cluster_id: Dedicated cluster id, which is used to support scenarios such as group cloud migration.
         :param pulumi.Input[_builtins.str] description: The description of the file system resource. No more than 32 characters in length.
         :param pulumi.Input[_builtins.int] partition_number: Save set sequence number, the user selects the content of the specified sequence number in the Save set.
         :param pulumi.Input[_builtins.int] provisioned_throughput_in_mi_bps: Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
         :param pulumi.Input[_builtins.str] storage_set_name: Save set identity, used to select a user-specified save set.
-        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         :param pulumi.Input[_builtins.str] zone_id: Zone Id, which is used to create file system resources to the specified zone.
         """
         pulumi.set(__self__, "file_system_name", file_system_name)
@@ -86,7 +86,7 @@ class FileSystemArgs:
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol type. Value: `HDFS`, `PANGU`.
+        The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -110,7 +110,7 @@ class FileSystemArgs:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+        The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -123,8 +123,8 @@ class FileSystemArgs:
     def data_redundancy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Redundancy mode of the file system. Value:
-        - LRS (default): Local redundancy.
-        - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+        - `LRS` (default): Local redundancy.
+        - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         """
         return pulumi.get(self, "data_redundancy_type")
 
@@ -196,7 +196,7 @@ class FileSystemArgs:
     @pulumi.getter(name="throughputMode")
     def throughput_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         """
         return pulumi.get(self, "throughput_mode")
 
@@ -237,21 +237,21 @@ class _FileSystemState:
         """
         Input properties used for looking up and filtering FileSystem resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the file system instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the file system instance.
         :param pulumi.Input[_builtins.str] data_redundancy_type: Redundancy mode of the file system. Value:
-               - LRS (default): Local redundancy.
-               - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+               - `LRS` (default): Local redundancy.
+               - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         :param pulumi.Input[_builtins.str] dedicated_cluster_id: Dedicated cluster id, which is used to support scenarios such as group cloud migration.
         :param pulumi.Input[_builtins.str] description: The description of the file system resource. No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] file_system_name: The file system name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
         :param pulumi.Input[_builtins.int] partition_number: Save set sequence number, the user selects the content of the specified sequence number in the Save set.
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`.
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         :param pulumi.Input[_builtins.int] provisioned_throughput_in_mi_bps: Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.242.0) The region ID of the File System.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.242.0) The region ID of the File System.
         :param pulumi.Input[_builtins.int] space_capacity: File system capacity.  When the actual amount of data stored reaches the capacity of the file system, data cannot be written.  Unit: GiB.
         :param pulumi.Input[_builtins.str] storage_set_name: Save set identity, used to select a user-specified save set.
-        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
-        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
+        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         :param pulumi.Input[_builtins.str] zone_id: Zone Id, which is used to create file system resources to the specified zone.
         """
         if create_time is not None:
@@ -287,7 +287,7 @@ class _FileSystemState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the file system instance.
+        (String) The creation time of the file system instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -300,8 +300,8 @@ class _FileSystemState:
     def data_redundancy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Redundancy mode of the file system. Value:
-        - LRS (default): Local redundancy.
-        - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+        - `LRS` (default): Local redundancy.
+        - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         """
         return pulumi.get(self, "data_redundancy_type")
 
@@ -361,7 +361,7 @@ class _FileSystemState:
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol type. Value: `HDFS`, `PANGU`.
+        The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -385,7 +385,7 @@ class _FileSystemState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.242.0) The region ID of the File System.
+        (String, Available since v1.242.0) The region ID of the File System.
         """
         return pulumi.get(self, "region_id")
 
@@ -421,7 +421,7 @@ class _FileSystemState:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+        The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -433,7 +433,7 @@ class _FileSystemState:
     @pulumi.getter(name="throughputMode")
     def throughput_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         """
         return pulumi.get(self, "throughput_mode")
 
@@ -517,18 +517,18 @@ class FileSystem(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] data_redundancy_type: Redundancy mode of the file system. Value:
-               - LRS (default): Local redundancy.
-               - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+               - `LRS` (default): Local redundancy.
+               - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         :param pulumi.Input[_builtins.str] dedicated_cluster_id: Dedicated cluster id, which is used to support scenarios such as group cloud migration.
         :param pulumi.Input[_builtins.str] description: The description of the file system resource. No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] file_system_name: The file system name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
         :param pulumi.Input[_builtins.int] partition_number: Save set sequence number, the user selects the content of the specified sequence number in the Save set.
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`.
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         :param pulumi.Input[_builtins.int] provisioned_throughput_in_mi_bps: Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
         :param pulumi.Input[_builtins.int] space_capacity: File system capacity.  When the actual amount of data stored reaches the capacity of the file system, data cannot be written.  Unit: GiB.
         :param pulumi.Input[_builtins.str] storage_set_name: Save set identity, used to select a user-specified save set.
-        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
-        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
+        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         :param pulumi.Input[_builtins.str] zone_id: Zone Id, which is used to create file system resources to the specified zone.
         """
         ...
@@ -667,21 +667,21 @@ class FileSystem(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the file system instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the file system instance.
         :param pulumi.Input[_builtins.str] data_redundancy_type: Redundancy mode of the file system. Value:
-               - LRS (default): Local redundancy.
-               - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+               - `LRS` (default): Local redundancy.
+               - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         :param pulumi.Input[_builtins.str] dedicated_cluster_id: Dedicated cluster id, which is used to support scenarios such as group cloud migration.
         :param pulumi.Input[_builtins.str] description: The description of the file system resource. No more than 32 characters in length.
         :param pulumi.Input[_builtins.str] file_system_name: The file system name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
         :param pulumi.Input[_builtins.int] partition_number: Save set sequence number, the user selects the content of the specified sequence number in the Save set.
-        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`.
+        :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         :param pulumi.Input[_builtins.int] provisioned_throughput_in_mi_bps: Provisioned throughput. This parameter is required when ThroughputMode is set to Provisioned. Unit: MB/s Value range: 1~5120.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.242.0) The region ID of the File System.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.242.0) The region ID of the File System.
         :param pulumi.Input[_builtins.int] space_capacity: File system capacity.  When the actual amount of data stored reaches the capacity of the file system, data cannot be written.  Unit: GiB.
         :param pulumi.Input[_builtins.str] storage_set_name: Save set identity, used to select a user-specified save set.
-        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
-        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        :param pulumi.Input[_builtins.str] storage_type: The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
+        :param pulumi.Input[_builtins.str] throughput_mode: The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         :param pulumi.Input[_builtins.str] zone_id: Zone Id, which is used to create file system resources to the specified zone.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -742,7 +742,7 @@ class FileSystem(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the file system instance.
+        (String) The creation time of the file system instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -751,8 +751,8 @@ class FileSystem(pulumi.CustomResource):
     def data_redundancy_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Redundancy mode of the file system. Value:
-        - LRS (default): Local redundancy.
-        - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+        - `LRS` (default): Local redundancy.
+        - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         """
         return pulumi.get(self, "data_redundancy_type")
 
@@ -792,7 +792,7 @@ class FileSystem(pulumi.CustomResource):
     @pulumi.getter(name="protocolType")
     def protocol_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol type. Value: `HDFS`, `PANGU`.
+        The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         """
         return pulumi.get(self, "protocol_type")
 
@@ -808,7 +808,7 @@ class FileSystem(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.242.0) The region ID of the File System.
+        (String, Available since v1.242.0) The region ID of the File System.
         """
         return pulumi.get(self, "region_id")
 
@@ -832,7 +832,7 @@ class FileSystem(pulumi.CustomResource):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+        The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -840,7 +840,7 @@ class FileSystem(pulumi.CustomResource):
     @pulumi.getter(name="throughputMode")
     def throughput_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         """
         return pulumi.get(self, "throughput_mode")
 

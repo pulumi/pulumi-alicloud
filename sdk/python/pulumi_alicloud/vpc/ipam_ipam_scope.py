@@ -30,12 +30,9 @@ class IpamIpamScopeArgs:
 
         :param pulumi.Input[_builtins.str] ipam_id: The id of the Ipam instance.
         :param pulumi.Input[_builtins.str] ipam_scope_description: The description of the IPAM's scope of action.
-               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_scope_name: The name of the resource.
-        :param pulumi.Input[_builtins.str] ipam_scope_type: IPAM scope of action type:
-               `private`.
-               
-               > **NOTE:**  Currently, only the role scope of the private network is supported.
+        :param pulumi.Input[_builtins.str] ipam_scope_type: The IPAM scope type. Supported values:
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -68,7 +65,7 @@ class IpamIpamScopeArgs:
     def ipam_scope_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the IPAM's scope of action.
-        It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_scope_description")
 
@@ -92,10 +89,7 @@ class IpamIpamScopeArgs:
     @pulumi.getter(name="ipamScopeType")
     def ipam_scope_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IPAM scope of action type:
-        `private`.
-
-        > **NOTE:**  Currently, only the role scope of the private network is supported.
+        The IPAM scope type. Supported values:
         """
         return pulumi.get(self, "ipam_scope_type")
 
@@ -143,18 +137,15 @@ class _IpamIpamScopeState:
         """
         Input properties used for looking up and filtering IpamIpamScope resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ipam_id: The id of the Ipam instance.
         :param pulumi.Input[_builtins.str] ipam_scope_description: The description of the IPAM's scope of action.
-               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_scope_name: The name of the resource.
-        :param pulumi.Input[_builtins.str] ipam_scope_type: IPAM scope of action type:
-               `private`.
-               
-               > **NOTE:**  Currently, only the role scope of the private network is supported.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] ipam_scope_type: The IPAM scope type. Supported values:
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         if create_time is not None:
@@ -180,7 +171,7 @@ class _IpamIpamScopeState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -205,7 +196,7 @@ class _IpamIpamScopeState:
     def ipam_scope_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the IPAM's scope of action.
-        It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_scope_description")
 
@@ -229,10 +220,7 @@ class _IpamIpamScopeState:
     @pulumi.getter(name="ipamScopeType")
     def ipam_scope_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IPAM scope of action type:
-        `private`.
-
-        > **NOTE:**  Currently, only the role scope of the private network is supported.
+        The IPAM scope type. Supported values:
         """
         return pulumi.get(self, "ipam_scope_type")
 
@@ -244,7 +232,7 @@ class _IpamIpamScopeState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -268,7 +256,7 @@ class _IpamIpamScopeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -348,12 +336,9 @@ class IpamIpamScope(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ipam_id: The id of the Ipam instance.
         :param pulumi.Input[_builtins.str] ipam_scope_description: The description of the IPAM's scope of action.
-               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_scope_name: The name of the resource.
-        :param pulumi.Input[_builtins.str] ipam_scope_type: IPAM scope of action type:
-               `private`.
-               
-               > **NOTE:**  Currently, only the role scope of the private network is supported.
+        :param pulumi.Input[_builtins.str] ipam_scope_type: The IPAM scope type. Supported values:
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -472,18 +457,15 @@ class IpamIpamScope(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ipam_id: The id of the Ipam instance.
         :param pulumi.Input[_builtins.str] ipam_scope_description: The description of the IPAM's scope of action.
-               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_scope_name: The name of the resource.
-        :param pulumi.Input[_builtins.str] ipam_scope_type: IPAM scope of action type:
-               `private`.
-               
-               > **NOTE:**  Currently, only the role scope of the private network is supported.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] ipam_scope_type: The IPAM scope type. Supported values:
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -529,7 +511,7 @@ class IpamIpamScope(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -546,7 +528,7 @@ class IpamIpamScope(pulumi.CustomResource):
     def ipam_scope_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the IPAM's scope of action.
-        It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_scope_description")
 
@@ -562,10 +544,7 @@ class IpamIpamScope(pulumi.CustomResource):
     @pulumi.getter(name="ipamScopeType")
     def ipam_scope_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        IPAM scope of action type:
-        `private`.
-
-        > **NOTE:**  Currently, only the role scope of the private network is supported.
+        The IPAM scope type. Supported values:
         """
         return pulumi.get(self, "ipam_scope_type")
 
@@ -573,7 +552,7 @@ class IpamIpamScope(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -589,7 +568,7 @@ class IpamIpamScope(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

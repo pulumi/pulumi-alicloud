@@ -33,6 +33,7 @@ class RouteMapArgs:
                  destination_cidr_blocks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids_reverse_match: pulumi.Input[Optional[_builtins.bool]] = None,
+                 destination_region_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_route_table_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  match_asns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  match_community_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -52,18 +53,19 @@ class RouteMapArgs:
 
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] cen_region_id: The ID of the region to which the CEN instance belongs.
-        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         :param pulumi.Input[_builtins.int] priority: The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
-        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
-        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
+        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
+        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
+        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
+        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         :param pulumi.Input[_builtins.str] description: The description of the route map.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_cidr_blocks: A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_instance_ids: A match statement that indicates the list of IDs of the destination instances.
-        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_region_ids: A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_route_table_ids: A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_asns: A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_community_sets: A match statement that indicates the community set. The format of each community is nn:nn, which ranges from 1 to 65535. You can enter a maximum of 32 communities. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
@@ -71,10 +73,10 @@ class RouteMapArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] operate_community_sets: An action statement that operates the community attribute. The format of each community is nn:nn, which ranges from 1 to 65535. You can enter a maximum of 32 communities. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         :param pulumi.Input[_builtins.int] preference: An action statement that modifies the priority of the route. Value range: 1 to 100. The default priority of a route is 50. A lower value indicates a higher preference.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prepend_as_paths: An action statement that indicates an AS path is prepended when the regional gateway receives or advertises a route.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_instance_ids: A match statement that indicates the list of IDs of the source instances.
-        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_region_ids: A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_route_table_ids: A match statement that indicates the list of IDs of the source route tables. You can enter a maximum of 32 route table IDs.
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
@@ -102,6 +104,8 @@ class RouteMapArgs:
             pulumi.set(__self__, "destination_instance_ids", destination_instance_ids)
         if destination_instance_ids_reverse_match is not None:
             pulumi.set(__self__, "destination_instance_ids_reverse_match", destination_instance_ids_reverse_match)
+        if destination_region_ids is not None:
+            pulumi.set(__self__, "destination_region_ids", destination_region_ids)
         if destination_route_table_ids is not None:
             pulumi.set(__self__, "destination_route_table_ids", destination_route_table_ids)
         if match_asns is not None:
@@ -159,7 +163,7 @@ class RouteMapArgs:
     @pulumi.getter(name="mapResult")
     def map_result(self) -> pulumi.Input[_builtins.str]:
         """
-        The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         """
         return pulumi.get(self, "map_result")
 
@@ -183,7 +187,7 @@ class RouteMapArgs:
     @pulumi.getter(name="transmitDirection")
     def transmit_direction(self) -> pulumi.Input[_builtins.str]:
         """
-        The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         """
         return pulumi.get(self, "transmit_direction")
 
@@ -195,7 +199,7 @@ class RouteMapArgs:
     @pulumi.getter(name="asPathMatchMode")
     def as_path_match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         """
         return pulumi.get(self, "as_path_match_mode")
 
@@ -207,7 +211,7 @@ class RouteMapArgs:
     @pulumi.getter(name="cidrMatchMode")
     def cidr_match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
         """
         return pulumi.get(self, "cidr_match_mode")
 
@@ -219,7 +223,7 @@ class RouteMapArgs:
     @pulumi.getter(name="communityMatchMode")
     def community_match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
         """
         return pulumi.get(self, "community_match_mode")
 
@@ -231,7 +235,7 @@ class RouteMapArgs:
     @pulumi.getter(name="communityOperateMode")
     def community_operate_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         """
         return pulumi.get(self, "community_operate_mode")
 
@@ -255,7 +259,7 @@ class RouteMapArgs:
     @pulumi.getter(name="destinationChildInstanceTypes")
     def destination_child_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         """
         return pulumi.get(self, "destination_child_instance_types")
 
@@ -291,13 +295,25 @@ class RouteMapArgs:
     @pulumi.getter(name="destinationInstanceIdsReverseMatch")
     def destination_instance_ids_reverse_match(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         """
         return pulumi.get(self, "destination_instance_ids_reverse_match")
 
     @destination_instance_ids_reverse_match.setter
     def destination_instance_ids_reverse_match(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "destination_instance_ids_reverse_match", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationRegionIds")
+    def destination_region_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+        """
+        return pulumi.get(self, "destination_region_ids")
+
+    @destination_region_ids.setter
+    def destination_region_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "destination_region_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationRouteTableIds")
@@ -387,7 +403,7 @@ class RouteMapArgs:
     @pulumi.getter(name="routeTypes")
     def route_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+        A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
         """
         return pulumi.get(self, "route_types")
 
@@ -399,7 +415,7 @@ class RouteMapArgs:
     @pulumi.getter(name="sourceChildInstanceTypes")
     def source_child_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         """
         return pulumi.get(self, "source_child_instance_types")
 
@@ -423,7 +439,7 @@ class RouteMapArgs:
     @pulumi.getter(name="sourceInstanceIdsReverseMatch")
     def source_instance_ids_reverse_match(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         """
         return pulumi.get(self, "source_instance_ids_reverse_match")
 
@@ -482,6 +498,7 @@ class _RouteMapState:
                  destination_cidr_blocks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids_reverse_match: pulumi.Input[Optional[_builtins.bool]] = None,
+                 destination_region_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_route_table_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  map_result: pulumi.Input[Optional[_builtins.str]] = None,
                  match_asns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -504,19 +521,20 @@ class _RouteMapState:
         """
         Input properties used for looking up and filtering RouteMap resources.
 
-        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] cen_region_id: The ID of the region to which the CEN instance belongs.
-        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
+        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
+        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         :param pulumi.Input[_builtins.str] description: The description of the route map.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_cidr_blocks: A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_instance_ids: A match statement that indicates the list of IDs of the destination instances.
-        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_region_ids: A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_route_table_ids: A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
-        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_asns: A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_community_sets: A match statement that indicates the community set. The format of each community is nn:nn, which ranges from 1 to 65535. You can enter a maximum of 32 communities. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         :param pulumi.Input[_builtins.int] next_priority: The priority of the next route map that is associated with the current route map. Value range: 1 to 100.
@@ -524,16 +542,16 @@ class _RouteMapState:
         :param pulumi.Input[_builtins.int] preference: An action statement that modifies the priority of the route. Value range: 1 to 100. The default priority of a route is 50. A lower value indicates a higher preference.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prepend_as_paths: An action statement that indicates an AS path is prepended when the regional gateway receives or advertises a route.
         :param pulumi.Input[_builtins.int] priority: The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
-        :param pulumi.Input[_builtins.str] route_map_id: ID of the RouteMap. It is available in 1.161.0+.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        :param pulumi.Input[_builtins.str] route_map_id: (String) ID of the RouteMap. It is available in 1.161.0+.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_instance_ids: A match statement that indicates the list of IDs of the source instances.
-        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_region_ids: A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_route_table_ids: A match statement that indicates the list of IDs of the source route tables. You can enter a maximum of 32 route table IDs.
-        :param pulumi.Input[_builtins.str] status: (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+        :param pulumi.Input[_builtins.str] status: (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
-        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         """
         if as_path_match_mode is not None:
             pulumi.set(__self__, "as_path_match_mode", as_path_match_mode)
@@ -557,6 +575,8 @@ class _RouteMapState:
             pulumi.set(__self__, "destination_instance_ids", destination_instance_ids)
         if destination_instance_ids_reverse_match is not None:
             pulumi.set(__self__, "destination_instance_ids_reverse_match", destination_instance_ids_reverse_match)
+        if destination_region_ids is not None:
+            pulumi.set(__self__, "destination_region_ids", destination_region_ids)
         if destination_route_table_ids is not None:
             pulumi.set(__self__, "destination_route_table_ids", destination_route_table_ids)
         if map_result is not None:
@@ -600,7 +620,7 @@ class _RouteMapState:
     @pulumi.getter(name="asPathMatchMode")
     def as_path_match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         """
         return pulumi.get(self, "as_path_match_mode")
 
@@ -636,7 +656,7 @@ class _RouteMapState:
     @pulumi.getter(name="cidrMatchMode")
     def cidr_match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
         """
         return pulumi.get(self, "cidr_match_mode")
 
@@ -648,7 +668,7 @@ class _RouteMapState:
     @pulumi.getter(name="communityMatchMode")
     def community_match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
         """
         return pulumi.get(self, "community_match_mode")
 
@@ -660,7 +680,7 @@ class _RouteMapState:
     @pulumi.getter(name="communityOperateMode")
     def community_operate_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         """
         return pulumi.get(self, "community_operate_mode")
 
@@ -684,7 +704,7 @@ class _RouteMapState:
     @pulumi.getter(name="destinationChildInstanceTypes")
     def destination_child_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         """
         return pulumi.get(self, "destination_child_instance_types")
 
@@ -720,13 +740,25 @@ class _RouteMapState:
     @pulumi.getter(name="destinationInstanceIdsReverseMatch")
     def destination_instance_ids_reverse_match(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         """
         return pulumi.get(self, "destination_instance_ids_reverse_match")
 
     @destination_instance_ids_reverse_match.setter
     def destination_instance_ids_reverse_match(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "destination_instance_ids_reverse_match", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationRegionIds")
+    def destination_region_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+        """
+        return pulumi.get(self, "destination_region_ids")
+
+    @destination_region_ids.setter
+    def destination_region_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "destination_region_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationRouteTableIds")
@@ -744,7 +776,7 @@ class _RouteMapState:
     @pulumi.getter(name="mapResult")
     def map_result(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         """
         return pulumi.get(self, "map_result")
 
@@ -840,7 +872,7 @@ class _RouteMapState:
     @pulumi.getter(name="routeMapId")
     def route_map_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the RouteMap. It is available in 1.161.0+.
+        (String) ID of the RouteMap. It is available in 1.161.0+.
         """
         return pulumi.get(self, "route_map_id")
 
@@ -852,7 +884,7 @@ class _RouteMapState:
     @pulumi.getter(name="routeTypes")
     def route_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+        A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
         """
         return pulumi.get(self, "route_types")
 
@@ -864,7 +896,7 @@ class _RouteMapState:
     @pulumi.getter(name="sourceChildInstanceTypes")
     def source_child_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         """
         return pulumi.get(self, "source_child_instance_types")
 
@@ -888,7 +920,7 @@ class _RouteMapState:
     @pulumi.getter(name="sourceInstanceIdsReverseMatch")
     def source_instance_ids_reverse_match(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         """
         return pulumi.get(self, "source_instance_ids_reverse_match")
 
@@ -924,7 +956,7 @@ class _RouteMapState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+        (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -948,7 +980,7 @@ class _RouteMapState:
     @pulumi.getter(name="transmitDirection")
     def transmit_direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         """
         return pulumi.get(self, "transmit_direction")
 
@@ -974,6 +1006,7 @@ class RouteMap(pulumi.CustomResource):
                  destination_cidr_blocks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids_reverse_match: pulumi.Input[Optional[_builtins.bool]] = None,
+                 destination_region_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_route_table_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  map_result: pulumi.Input[Optional[_builtins.str]] = None,
                  match_asns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1048,6 +1081,7 @@ class RouteMap(pulumi.CustomResource):
             source_instance_ids_reverse_match=False,
             destination_instance_ids=[example_sh_instance_attachment.child_instance_id],
             destination_instance_ids_reverse_match=False,
+            destination_region_ids=[destination_region],
             source_route_table_ids=[example_hz.route_table_id],
             destination_route_table_ids=[example_sh.route_table_id],
             source_child_instance_types=["VPC"],
@@ -1078,19 +1112,20 @@ class RouteMap(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] cen_region_id: The ID of the region to which the CEN instance belongs.
-        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
+        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
+        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         :param pulumi.Input[_builtins.str] description: The description of the route map.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_cidr_blocks: A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_instance_ids: A match statement that indicates the list of IDs of the destination instances.
-        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_region_ids: A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_route_table_ids: A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
-        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_asns: A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_community_sets: A match statement that indicates the community set. The format of each community is nn:nn, which ranges from 1 to 65535. You can enter a maximum of 32 communities. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         :param pulumi.Input[_builtins.int] next_priority: The priority of the next route map that is associated with the current route map. Value range: 1 to 100.
@@ -1098,14 +1133,14 @@ class RouteMap(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] preference: An action statement that modifies the priority of the route. Value range: 1 to 100. The default priority of a route is 50. A lower value indicates a higher preference.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prepend_as_paths: An action statement that indicates an AS path is prepended when the regional gateway receives or advertises a route.
         :param pulumi.Input[_builtins.int] priority: The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_instance_ids: A match statement that indicates the list of IDs of the source instances.
-        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_region_ids: A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_route_table_ids: A match statement that indicates the list of IDs of the source route tables. You can enter a maximum of 32 route table IDs.
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
-        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         """
         ...
     @overload
@@ -1169,6 +1204,7 @@ class RouteMap(pulumi.CustomResource):
             source_instance_ids_reverse_match=False,
             destination_instance_ids=[example_sh_instance_attachment.child_instance_id],
             destination_instance_ids_reverse_match=False,
+            destination_region_ids=[destination_region],
             source_route_table_ids=[example_hz.route_table_id],
             destination_route_table_ids=[example_sh.route_table_id],
             source_child_instance_types=["VPC"],
@@ -1223,6 +1259,7 @@ class RouteMap(pulumi.CustomResource):
                  destination_cidr_blocks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_instance_ids_reverse_match: pulumi.Input[Optional[_builtins.bool]] = None,
+                 destination_region_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  destination_route_table_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  map_result: pulumi.Input[Optional[_builtins.str]] = None,
                  match_asns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1264,6 +1301,7 @@ class RouteMap(pulumi.CustomResource):
             __props__.__dict__["destination_cidr_blocks"] = destination_cidr_blocks
             __props__.__dict__["destination_instance_ids"] = destination_instance_ids
             __props__.__dict__["destination_instance_ids_reverse_match"] = destination_instance_ids_reverse_match
+            __props__.__dict__["destination_region_ids"] = destination_region_ids
             __props__.__dict__["destination_route_table_ids"] = destination_route_table_ids
             if map_result is None and not opts.urn:
                 raise TypeError("Missing required property 'map_result'")
@@ -1310,6 +1348,7 @@ class RouteMap(pulumi.CustomResource):
             destination_cidr_blocks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             destination_instance_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             destination_instance_ids_reverse_match: pulumi.Input[Optional[_builtins.bool]] = None,
+            destination_region_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             destination_route_table_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             map_result: pulumi.Input[Optional[_builtins.str]] = None,
             match_asns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1336,19 +1375,20 @@ class RouteMap(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        :param pulumi.Input[_builtins.str] as_path_match_mode: A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] cen_region_id: The ID of the region to which the CEN instance belongs.
-        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
-        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        :param pulumi.Input[_builtins.str] cidr_match_mode: A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
+        :param pulumi.Input[_builtins.str] community_match_mode: A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
+        :param pulumi.Input[_builtins.str] community_operate_mode: An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         :param pulumi.Input[_builtins.str] description: The description of the route map.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_child_instance_types: A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_cidr_blocks: A match statement that indicates the prefix list. The prefix is in the CIDR format. You can enter a maximum of 32 CIDR blocks.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_instance_ids: A match statement that indicates the list of IDs of the destination instances.
-        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] destination_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_region_ids: A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_route_table_ids: A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
-        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        :param pulumi.Input[_builtins.str] map_result: The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_asns: A match statement that indicates the AS path list. The AS path is a well-known mandatory attribute, which describes the numbers of the ASs that a BGP route passes through during transmission.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_community_sets: A match statement that indicates the community set. The format of each community is nn:nn, which ranges from 1 to 65535. You can enter a maximum of 32 communities. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         :param pulumi.Input[_builtins.int] next_priority: The priority of the next route map that is associated with the current route map. Value range: 1 to 100.
@@ -1356,16 +1396,16 @@ class RouteMap(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] preference: An action statement that modifies the priority of the route. Value range: 1 to 100. The default priority of a route is 50. A lower value indicates a higher preference.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prepend_as_paths: An action statement that indicates an AS path is prepended when the regional gateway receives or advertises a route.
         :param pulumi.Input[_builtins.int] priority: The priority of the route map. Value range: 1 to 100. A lower value indicates a higher priority.
-        :param pulumi.Input[_builtins.str] route_map_id: ID of the RouteMap. It is available in 1.161.0+.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        :param pulumi.Input[_builtins.str] route_map_id: (String) ID of the RouteMap. It is available in 1.161.0+.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] route_types: A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_child_instance_types: A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_instance_ids: A match statement that indicates the list of IDs of the source instances.
-        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        :param pulumi.Input[_builtins.bool] source_instance_ids_reverse_match: Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_region_ids: A match statement that indicates the list of IDs of the source regions. You can enter a maximum of 32 region IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_route_table_ids: A match statement that indicates the list of IDs of the source route tables. You can enter a maximum of 32 route table IDs.
-        :param pulumi.Input[_builtins.str] status: (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+        :param pulumi.Input[_builtins.str] status: (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: The routing table ID of the forwarding router. If you do not enter the routing table ID, the routing policy is automatically associated with the default routing table of the forwarding router.
-        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        :param pulumi.Input[_builtins.str] transmit_direction: The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1382,6 +1422,7 @@ class RouteMap(pulumi.CustomResource):
         __props__.__dict__["destination_cidr_blocks"] = destination_cidr_blocks
         __props__.__dict__["destination_instance_ids"] = destination_instance_ids
         __props__.__dict__["destination_instance_ids_reverse_match"] = destination_instance_ids_reverse_match
+        __props__.__dict__["destination_region_ids"] = destination_region_ids
         __props__.__dict__["destination_route_table_ids"] = destination_route_table_ids
         __props__.__dict__["map_result"] = map_result
         __props__.__dict__["match_asns"] = match_asns
@@ -1417,6 +1458,7 @@ class RouteMap(pulumi.CustomResource):
             destination_cidr_blocks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             destination_instance_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             destination_instance_ids_reverse_match: pulumi.Input[Optional[_builtins.bool]] = None,
+            destination_region_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             destination_route_table_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             map_result: pulumi.Input[Optional[_builtins.str]] = None,
             match_asns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1448,6 +1490,7 @@ class RouteMap(pulumi.CustomResource):
         __props__["destinationCidrBlocks"] = destination_cidr_blocks
         __props__["destinationInstanceIds"] = destination_instance_ids
         __props__["destinationInstanceIdsReverseMatch"] = destination_instance_ids_reverse_match
+        __props__["destinationRegionIds"] = destination_region_ids
         __props__["destinationRouteTableIds"] = destination_route_table_ids
         __props__["mapResult"] = map_result
         __props__["matchAsns"] = match_asns
@@ -1473,7 +1516,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="asPathMatchMode")
     def as_path_match_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
         """
         return pulumi.get(self, "as_path_match_mode")
 
@@ -1497,7 +1540,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="cidrMatchMode")
     def cidr_match_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
         """
         return pulumi.get(self, "cidr_match_mode")
 
@@ -1505,7 +1548,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="communityMatchMode")
     def community_match_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+        A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
         """
         return pulumi.get(self, "community_match_mode")
 
@@ -1513,7 +1556,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="communityOperateMode")
     def community_operate_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+        An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
         """
         return pulumi.get(self, "community_operate_mode")
 
@@ -1529,7 +1572,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="destinationChildInstanceTypes")
     def destination_child_instance_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+        A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
         """
         return pulumi.get(self, "destination_child_instance_types")
 
@@ -1553,9 +1596,17 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="destinationInstanceIdsReverseMatch")
     def destination_instance_ids_reverse_match(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         """
         return pulumi.get(self, "destination_instance_ids_reverse_match")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationRegionIds")
+    def destination_region_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+        """
+        return pulumi.get(self, "destination_region_ids")
 
     @_builtins.property
     @pulumi.getter(name="destinationRouteTableIds")
@@ -1569,7 +1620,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="mapResult")
     def map_result(self) -> pulumi.Output[_builtins.str]:
         """
-        The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+        The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
         """
         return pulumi.get(self, "map_result")
 
@@ -1633,7 +1684,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="routeMapId")
     def route_map_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ID of the RouteMap. It is available in 1.161.0+.
+        (String) ID of the RouteMap. It is available in 1.161.0+.
         """
         return pulumi.get(self, "route_map_id")
 
@@ -1641,7 +1692,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="routeTypes")
     def route_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+        A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
         """
         return pulumi.get(self, "route_types")
 
@@ -1649,7 +1700,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="sourceChildInstanceTypes")
     def source_child_instance_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+        A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
         """
         return pulumi.get(self, "source_child_instance_types")
 
@@ -1665,7 +1716,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="sourceInstanceIdsReverseMatch")
     def source_instance_ids_reverse_match(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+        Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
         """
         return pulumi.get(self, "source_instance_ids_reverse_match")
 
@@ -1689,7 +1740,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+        (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1705,7 +1756,7 @@ class RouteMap(pulumi.CustomResource):
     @pulumi.getter(name="transmitDirection")
     def transmit_direction(self) -> pulumi.Output[_builtins.str]:
         """
-        The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+        The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
         """
         return pulumi.get(self, "transmit_direction")
 

@@ -144,11 +144,11 @@ export class EciScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly autoMatchImageCache: pulumi.Output<boolean | undefined>;
     /**
-     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
      * name_prefix: the prefix of the hostname.
      * (AUTO_INCREMENT): the sort method. This is a static field.
-     * begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-     * bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+     * begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+     * bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
      * name_suffix: the suffix of the hostname. This field is optional.
      */
     declare public readonly containerGroupName: pulumi.Output<string | undefined>;
@@ -157,7 +157,7 @@ export class EciScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly containers: pulumi.Output<outputs.ess.EciScalingConfigurationContainer[] | undefined>;
     /**
-     * Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+     * Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
      */
     declare public readonly costOptimization: pulumi.Output<boolean | undefined>;
     /**
@@ -183,7 +183,9 @@ export class EciScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly dnsConfigOptions: pulumi.Output<outputs.ess.EciScalingConfigurationDnsConfigOption[] | undefined>;
     /**
-     * dns policy of contain group.
+     * The DNS policy of the container group. Valid values:
+     * - `Default`: Inherit the DNS settings of the runtime environment.
+     * - `None`: Use the DNS settings specified by the DNS configuration parameters.
      */
     declare public readonly dnsPolicy: pulumi.Output<string | undefined>;
     /**
@@ -204,7 +206,7 @@ export class EciScalingConfiguration extends pulumi.CustomResource {
     declare public readonly ephemeralStorage: pulumi.Output<number | undefined>;
     /**
      * The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-     * Default to false.
+     * Default to `false`.
      */
     declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
     /**
@@ -233,7 +235,7 @@ export class EciScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly initContainers: pulumi.Output<outputs.ess.EciScalingConfigurationInitContainer[] | undefined>;
     /**
-     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      */
     declare public readonly instanceFamilyLevel: pulumi.Output<string | undefined>;
     /**
@@ -253,7 +255,7 @@ export class EciScalingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly memory: pulumi.Output<number | undefined>;
     /**
-     * Specifies whether to overwrite the data. Valid values: true, false.
+     * Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
      */
     declare public readonly override: pulumi.Output<boolean | undefined>;
     /**
@@ -451,11 +453,11 @@ export interface EciScalingConfigurationState {
      */
     autoMatchImageCache?: pulumi.Input<boolean | undefined>;
     /**
-     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
      * name_prefix: the prefix of the hostname.
      * (AUTO_INCREMENT): the sort method. This is a static field.
-     * begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-     * bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+     * begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+     * bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
      * name_suffix: the suffix of the hostname. This field is optional.
      */
     containerGroupName?: pulumi.Input<string | undefined>;
@@ -464,7 +466,7 @@ export interface EciScalingConfigurationState {
      */
     containers?: pulumi.Input<pulumi.Input<inputs.ess.EciScalingConfigurationContainer>[] | undefined>;
     /**
-     * Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+     * Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
      */
     costOptimization?: pulumi.Input<boolean | undefined>;
     /**
@@ -490,7 +492,9 @@ export interface EciScalingConfigurationState {
      */
     dnsConfigOptions?: pulumi.Input<pulumi.Input<inputs.ess.EciScalingConfigurationDnsConfigOption>[] | undefined>;
     /**
-     * dns policy of contain group.
+     * The DNS policy of the container group. Valid values:
+     * - `Default`: Inherit the DNS settings of the runtime environment.
+     * - `None`: Use the DNS settings specified by the DNS configuration parameters.
      */
     dnsPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -511,7 +515,7 @@ export interface EciScalingConfigurationState {
     ephemeralStorage?: pulumi.Input<number | undefined>;
     /**
      * The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-     * Default to false.
+     * Default to `false`.
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -540,7 +544,7 @@ export interface EciScalingConfigurationState {
      */
     initContainers?: pulumi.Input<pulumi.Input<inputs.ess.EciScalingConfigurationInitContainer>[] | undefined>;
     /**
-     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      */
     instanceFamilyLevel?: pulumi.Input<string | undefined>;
     /**
@@ -560,7 +564,7 @@ export interface EciScalingConfigurationState {
      */
     memory?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether to overwrite the data. Valid values: true, false.
+     * Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
      */
     override?: pulumi.Input<boolean | undefined>;
     /**
@@ -649,11 +653,11 @@ export interface EciScalingConfigurationArgs {
      */
     autoMatchImageCache?: pulumi.Input<boolean | undefined>;
     /**
-     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
      * name_prefix: the prefix of the hostname.
      * (AUTO_INCREMENT): the sort method. This is a static field.
-     * begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-     * bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+     * begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+     * bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
      * name_suffix: the suffix of the hostname. This field is optional.
      */
     containerGroupName?: pulumi.Input<string | undefined>;
@@ -662,7 +666,7 @@ export interface EciScalingConfigurationArgs {
      */
     containers?: pulumi.Input<pulumi.Input<inputs.ess.EciScalingConfigurationContainer>[] | undefined>;
     /**
-     * Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+     * Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
      */
     costOptimization?: pulumi.Input<boolean | undefined>;
     /**
@@ -688,7 +692,9 @@ export interface EciScalingConfigurationArgs {
      */
     dnsConfigOptions?: pulumi.Input<pulumi.Input<inputs.ess.EciScalingConfigurationDnsConfigOption>[] | undefined>;
     /**
-     * dns policy of contain group.
+     * The DNS policy of the container group. Valid values:
+     * - `Default`: Inherit the DNS settings of the runtime environment.
+     * - `None`: Use the DNS settings specified by the DNS configuration parameters.
      */
     dnsPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -709,7 +715,7 @@ export interface EciScalingConfigurationArgs {
     ephemeralStorage?: pulumi.Input<number | undefined>;
     /**
      * The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-     * Default to false.
+     * Default to `false`.
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -738,7 +744,7 @@ export interface EciScalingConfigurationArgs {
      */
     initContainers?: pulumi.Input<pulumi.Input<inputs.ess.EciScalingConfigurationInitContainer>[] | undefined>;
     /**
-     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      */
     instanceFamilyLevel?: pulumi.Input<string | undefined>;
     /**
@@ -758,7 +764,7 @@ export interface EciScalingConfigurationArgs {
      */
     memory?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether to overwrite the data. Valid values: true, false.
+     * Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
      */
     override?: pulumi.Input<boolean | undefined>;
     /**

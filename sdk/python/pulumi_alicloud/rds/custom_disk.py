@@ -48,7 +48,7 @@ class CustomDiskArgs:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. This parameter is passed in only when you create a data disk. Valid values:
         :param pulumi.Input[_builtins.bool] bursting_enabled: Whether to enable this function for disks that support Burst (performance Burst). Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] delete_with_instance: Specifies whether to release the disk together with the instance. Valid values:
-        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
                
                > **NOTE:** From version 1.281.0, `description` can be modified.
         :param pulumi.Input[_builtins.str] disk_name: The disk name. It can be 2 to 128 characters in length. It supports letters in Unicode (including English, Chinese, and numbers). Can contain a colon (:), an underscore (_), a period (.), or a dash (-).
@@ -71,14 +71,12 @@ class CustomDiskArgs:
         :param pulumi.Input[_builtins.int] period: Field `period` has been deprecated from provider version 1.283.0.
         :param pulumi.Input[_builtins.str] period_unit: Field `period_unit` has been deprecated from provider version 1.283.0.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the disk belongs.
-        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
                - Snapshots are not supported for creating elastic temporary disks.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Value range:
-               offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-               online: online expansion, which can be completed without restarting the instance.
+        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Supported values:
         """
         pulumi.set(__self__, "disk_category", disk_category)
         pulumi.set(__self__, "size", size)
@@ -210,7 +208,7 @@ class CustomDiskArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
 
         > **NOTE:** From version 1.281.0, `description` can be modified.
         """
@@ -334,9 +332,9 @@ class CustomDiskArgs:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-        - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-        - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+        - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+        - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
         - Snapshots are not supported for creating elastic temporary disks.
         """
         return pulumi.get(self, "snapshot_id")
@@ -361,9 +359,7 @@ class CustomDiskArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method of expanding the disk. Value range:
-        offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-        online: online expansion, which can be completed without restarting the instance.
+        The method of expanding the disk. Supported values:
         """
         return pulumi.get(self, "type")
 
@@ -403,9 +399,9 @@ class _CustomDiskState:
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. Value range:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. This parameter is passed in only when you create a data disk. Valid values:
         :param pulumi.Input[_builtins.bool] bursting_enabled: Whether to enable this function for disks that support Burst (performance Burst). Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.bool] delete_with_instance: Specifies whether to release the disk together with the instance. Valid values:
-        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
                
                > **NOTE:** From version 1.281.0, `description` can be modified.
         :param pulumi.Input[_builtins.str] disk_category: The type of the data disk. Value range:
@@ -428,18 +424,16 @@ class _CustomDiskState:
                For more information about how to select an ESSD performance level, see ESSD cloud disk.
         :param pulumi.Input[_builtins.int] period: Field `period` has been deprecated from provider version 1.283.0.
         :param pulumi.Input[_builtins.str] period_unit: Field `period_unit` has been deprecated from provider version 1.283.0.
-        :param pulumi.Input[_builtins.str] region_id: The region ID. You can view the region ID through the DescribeRegions interface.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID. You can view the region ID through the DescribeRegions interface.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the disk belongs.
         :param pulumi.Input[_builtins.int] size: Capacity size. Unit: GiB. You must pass in a parameter value for this parameter. Value range:
-        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
                - Snapshots are not supported for creating elastic temporary disks.
-        :param pulumi.Input[_builtins.str] status: Disk status.
+        :param pulumi.Input[_builtins.str] status: (String) Disk status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Value range:
-               offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-               online: online expansion, which can be completed without restarting the instance.
+        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Supported values:
         :param pulumi.Input[_builtins.str] zone_id: The zone ID.
         """
         if auto_pay is not None:
@@ -533,7 +527,7 @@ class _CustomDiskState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -557,7 +551,7 @@ class _CustomDiskState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
 
         > **NOTE:** From version 1.281.0, `description` can be modified.
         """
@@ -681,7 +675,7 @@ class _CustomDiskState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID. You can view the region ID through the DescribeRegions interface.
+        (String) The region ID. You can view the region ID through the DescribeRegions interface.
         """
         return pulumi.get(self, "region_id")
 
@@ -717,9 +711,9 @@ class _CustomDiskState:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-        - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-        - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+        - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+        - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
         - Snapshots are not supported for creating elastic temporary disks.
         """
         return pulumi.get(self, "snapshot_id")
@@ -732,7 +726,7 @@ class _CustomDiskState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Disk status.
+        (String) Disk status.
         """
         return pulumi.get(self, "status")
 
@@ -756,9 +750,7 @@ class _CustomDiskState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method of expanding the disk. Value range:
-        offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-        online: online expansion, which can be completed without restarting the instance.
+        The method of expanding the disk. Supported values:
         """
         return pulumi.get(self, "type")
 
@@ -860,7 +852,7 @@ class CustomDisk(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. This parameter is passed in only when you create a data disk. Valid values:
         :param pulumi.Input[_builtins.bool] bursting_enabled: Whether to enable this function for disks that support Burst (performance Burst). Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] delete_with_instance: Specifies whether to release the disk together with the instance. Valid values:
-        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
                
                > **NOTE:** From version 1.281.0, `description` can be modified.
         :param pulumi.Input[_builtins.str] disk_category: The type of the data disk. Value range:
@@ -885,14 +877,12 @@ class CustomDisk(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] period_unit: Field `period_unit` has been deprecated from provider version 1.283.0.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the disk belongs.
         :param pulumi.Input[_builtins.int] size: Capacity size. Unit: GiB. You must pass in a parameter value for this parameter. Value range:
-        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
                - Snapshots are not supported for creating elastic temporary disks.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Value range:
-               offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-               online: online expansion, which can be completed without restarting the instance.
+        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Supported values:
         :param pulumi.Input[_builtins.str] zone_id: The zone ID.
         """
         ...
@@ -1063,9 +1053,9 @@ class CustomDisk(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. Value range:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to automatically renew. This parameter is passed in only when you create a data disk. Valid values:
         :param pulumi.Input[_builtins.bool] bursting_enabled: Whether to enable this function for disks that support Burst (performance Burst). Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.bool] delete_with_instance: Specifies whether to release the disk together with the instance. Valid values:
-        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        :param pulumi.Input[_builtins.str] description: The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
                
                > **NOTE:** From version 1.281.0, `description` can be modified.
         :param pulumi.Input[_builtins.str] disk_category: The type of the data disk. Value range:
@@ -1088,18 +1078,16 @@ class CustomDisk(pulumi.CustomResource):
                For more information about how to select an ESSD performance level, see ESSD cloud disk.
         :param pulumi.Input[_builtins.int] period: Field `period` has been deprecated from provider version 1.283.0.
         :param pulumi.Input[_builtins.str] period_unit: Field `period_unit` has been deprecated from provider version 1.283.0.
-        :param pulumi.Input[_builtins.str] region_id: The region ID. You can view the region ID through the DescribeRegions interface.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID. You can view the region ID through the DescribeRegions interface.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the disk belongs.
         :param pulumi.Input[_builtins.int] size: Capacity size. Unit: GiB. You must pass in a parameter value for this parameter. Value range:
-        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-               - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        :param pulumi.Input[_builtins.str] snapshot_id: The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+               - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
                - Snapshots are not supported for creating elastic temporary disks.
-        :param pulumi.Input[_builtins.str] status: Disk status.
+        :param pulumi.Input[_builtins.str] status: (String) Disk status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Value range:
-               offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-               online: online expansion, which can be completed without restarting the instance.
+        :param pulumi.Input[_builtins.str] type: The method of expanding the disk. Supported values:
         :param pulumi.Input[_builtins.str] zone_id: The zone ID.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1208,7 +1196,7 @@ class CustomDisk(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1224,7 +1212,7 @@ class CustomDisk(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `https`.
 
         > **NOTE:** From version 1.281.0, `description` can be modified.
         """
@@ -1312,7 +1300,7 @@ class CustomDisk(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID. You can view the region ID through the DescribeRegions interface.
+        (String) The region ID. You can view the region ID through the DescribeRegions interface.
         """
         return pulumi.get(self, "region_id")
 
@@ -1336,9 +1324,9 @@ class CustomDisk(pulumi.CustomResource):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-        - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-        - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+        - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+        - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
         - Snapshots are not supported for creating elastic temporary disks.
         """
         return pulumi.get(self, "snapshot_id")
@@ -1347,7 +1335,7 @@ class CustomDisk(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Disk status.
+        (String) Disk status.
         """
         return pulumi.get(self, "status")
 
@@ -1363,9 +1351,7 @@ class CustomDisk(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The method of expanding the disk. Value range:
-        offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-        online: online expansion, which can be completed without restarting the instance.
+        The method of expanding the disk. Supported values:
         """
         return pulumi.get(self, "type")
 

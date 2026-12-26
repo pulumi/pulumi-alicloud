@@ -99,7 +99,7 @@ export class RouteTableAttachment extends pulumi.CustomResource {
      */
     declare public readonly routeTableId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -149,7 +149,7 @@ export interface RouteTableAttachmentState {
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**

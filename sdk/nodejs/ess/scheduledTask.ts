@@ -63,11 +63,13 @@ export class ScheduledTask extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group. **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
+     * The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+     *
+     * > **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
      */
     declare public readonly desiredCapacity: pulumi.Output<number | undefined>;
     /**
-     * The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: 0 to 1800, Available since v1.240.0. Default value: 600
+     * The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: `0` to `1800`, Available since v1.240.0. Default value: `600`
      */
     declare public readonly launchExpirationTime: pulumi.Output<number | undefined>;
     /**
@@ -86,32 +88,43 @@ export class ScheduledTask extends pulumi.CustomResource {
      */
     declare public readonly minValue: pulumi.Output<number | undefined>;
     /**
-     * Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-     * The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
+     * Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
      */
     declare public readonly recurrenceEndTime: pulumi.Output<string>;
     /**
-     * Specifies the recurrence type of the scheduled task. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
-     * - Daily: The scheduled task is executed once every specified number of days.
-     * - Weekly: The scheduled task is executed on each specified day of a week.
-     * - Monthly: The scheduled task is executed on each specified day of a month.
-     * - Cron: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
+     * Specifies the recurrence type of the scheduled task.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
+     *
+     * - `Daily`: The scheduled task is executed once every specified number of days.
+     * - `Weekly`: The scheduled task is executed on each specified day of a week.
+     * - `Monthly`: The scheduled task is executed on each specified day of a month.
+     * - `Cron`: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
      */
     declare public readonly recurrenceType: pulumi.Output<string>;
     /**
-     * Specifies how often a scheduled task recurs. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `recurrenceType`
-     * - Daily: You can enter one value. Valid values: 1 to 31.
-     * - Weekly: You can enter multiple values and separate them with commas (,). For example, the values 0 to 6 correspond to the days of the week in sequence from Sunday to Saturday.
-     * - Monthly: You can enter two values in A-B format. Valid values of A and B: 1 to 31. The value of B must be greater than or equal to the value of A.
-     * - Cron: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
+     * Specifies how often a scheduled task recurs.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `recurrenceType`
+     *
+     * - `Daily`: You can enter one value. Valid values: `1-31`.
+     * - `Weekly`: You can enter multiple values and separate them with commas (,). For example, the values `0-6` correspond to the days of the week in sequence from Sunday to Saturday.
+     * - `Monthly`: You can enter two values in `A-B` format. Valid values of `A` and `B`: `1-31`. The value of `B` must be greater than or equal to the value of `A`.
+     * - `Cron`: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
      */
     declare public readonly recurrenceValue: pulumi.Output<string>;
     /**
-     * The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`. **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
+     * The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`.
+     *
+     * > **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
      */
     declare public readonly scalingGroupId: pulumi.Output<string>;
     /**
-     * The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
+     * The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. This parameter conflicts with `scalingGroupId`.
+     *
+     * > **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
      */
     declare public readonly scheduledAction: pulumi.Output<string | undefined>;
     /**
@@ -119,7 +132,7 @@ export class ScheduledTask extends pulumi.CustomResource {
      */
     declare public readonly scheduledTaskName: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to start the scheduled task. Default to true.
+     * Specifies whether to start the scheduled task. Default to `true`.
      */
     declare public readonly taskEnabled: pulumi.Output<boolean | undefined>;
 
@@ -179,11 +192,13 @@ export interface ScheduledTaskState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group. **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
+     * The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+     *
+     * > **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
      */
     desiredCapacity?: pulumi.Input<number | undefined>;
     /**
-     * The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: 0 to 1800, Available since v1.240.0. Default value: 600
+     * The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: `0` to `1800`, Available since v1.240.0. Default value: `600`
      */
     launchExpirationTime?: pulumi.Input<number | undefined>;
     /**
@@ -202,32 +217,43 @@ export interface ScheduledTaskState {
      */
     minValue?: pulumi.Input<number | undefined>;
     /**
-     * Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-     * The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
+     * Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
      */
     recurrenceEndTime?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the recurrence type of the scheduled task. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
-     * - Daily: The scheduled task is executed once every specified number of days.
-     * - Weekly: The scheduled task is executed on each specified day of a week.
-     * - Monthly: The scheduled task is executed on each specified day of a month.
-     * - Cron: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
+     * Specifies the recurrence type of the scheduled task.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
+     *
+     * - `Daily`: The scheduled task is executed once every specified number of days.
+     * - `Weekly`: The scheduled task is executed on each specified day of a week.
+     * - `Monthly`: The scheduled task is executed on each specified day of a month.
+     * - `Cron`: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
      */
     recurrenceType?: pulumi.Input<string | undefined>;
     /**
-     * Specifies how often a scheduled task recurs. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `recurrenceType`
-     * - Daily: You can enter one value. Valid values: 1 to 31.
-     * - Weekly: You can enter multiple values and separate them with commas (,). For example, the values 0 to 6 correspond to the days of the week in sequence from Sunday to Saturday.
-     * - Monthly: You can enter two values in A-B format. Valid values of A and B: 1 to 31. The value of B must be greater than or equal to the value of A.
-     * - Cron: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
+     * Specifies how often a scheduled task recurs.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `recurrenceType`
+     *
+     * - `Daily`: You can enter one value. Valid values: `1-31`.
+     * - `Weekly`: You can enter multiple values and separate them with commas (,). For example, the values `0-6` correspond to the days of the week in sequence from Sunday to Saturday.
+     * - `Monthly`: You can enter two values in `A-B` format. Valid values of `A` and `B`: `1-31`. The value of `B` must be greater than or equal to the value of `A`.
+     * - `Cron`: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
      */
     recurrenceValue?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`. **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
+     * The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`.
+     *
+     * > **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
      */
     scalingGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
+     * The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. This parameter conflicts with `scalingGroupId`.
+     *
+     * > **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
      */
     scheduledAction?: pulumi.Input<string | undefined>;
     /**
@@ -235,7 +261,7 @@ export interface ScheduledTaskState {
      */
     scheduledTaskName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to start the scheduled task. Default to true.
+     * Specifies whether to start the scheduled task. Default to `true`.
      */
     taskEnabled?: pulumi.Input<boolean | undefined>;
 }
@@ -249,11 +275,13 @@ export interface ScheduledTaskArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group. **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
+     * The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+     *
+     * > **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
      */
     desiredCapacity?: pulumi.Input<number | undefined>;
     /**
-     * The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: 0 to 1800, Available since v1.240.0. Default value: 600
+     * The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: `0` to `1800`, Available since v1.240.0. Default value: `600`
      */
     launchExpirationTime?: pulumi.Input<number | undefined>;
     /**
@@ -272,32 +300,43 @@ export interface ScheduledTaskArgs {
      */
     minValue?: pulumi.Input<number | undefined>;
     /**
-     * Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-     * The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
+     * Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
      */
     recurrenceEndTime?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the recurrence type of the scheduled task. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
-     * - Daily: The scheduled task is executed once every specified number of days.
-     * - Weekly: The scheduled task is executed on each specified day of a week.
-     * - Monthly: The scheduled task is executed on each specified day of a month.
-     * - Cron: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
+     * Specifies the recurrence type of the scheduled task.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
+     *
+     * - `Daily`: The scheduled task is executed once every specified number of days.
+     * - `Weekly`: The scheduled task is executed on each specified day of a week.
+     * - `Monthly`: The scheduled task is executed on each specified day of a month.
+     * - `Cron`: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
      */
     recurrenceType?: pulumi.Input<string | undefined>;
     /**
-     * Specifies how often a scheduled task recurs. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `recurrenceType`
-     * - Daily: You can enter one value. Valid values: 1 to 31.
-     * - Weekly: You can enter multiple values and separate them with commas (,). For example, the values 0 to 6 correspond to the days of the week in sequence from Sunday to Saturday.
-     * - Monthly: You can enter two values in A-B format. Valid values of A and B: 1 to 31. The value of B must be greater than or equal to the value of A.
-     * - Cron: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
+     * Specifies how often a scheduled task recurs.
+     *
+     * > **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `recurrenceType`
+     *
+     * - `Daily`: You can enter one value. Valid values: `1-31`.
+     * - `Weekly`: You can enter multiple values and separate them with commas (,). For example, the values `0-6` correspond to the days of the week in sequence from Sunday to Saturday.
+     * - `Monthly`: You can enter two values in `A-B` format. Valid values of `A` and `B`: `1-31`. The value of `B` must be greater than or equal to the value of `A`.
+     * - `Cron`: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
      */
     recurrenceValue?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`. **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
+     * The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`.
+     *
+     * > **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
      */
     scalingGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
+     * The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. This parameter conflicts with `scalingGroupId`.
+     *
+     * > **NOTE:** You cannot specify `scheduledAction` and `scalingGroupId` at the same time.
      */
     scheduledAction?: pulumi.Input<string | undefined>;
     /**
@@ -305,7 +344,7 @@ export interface ScheduledTaskArgs {
      */
     scheduledTaskName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to start the scheduled task. Default to true.
+     * Specifies whether to start the scheduled task. Default to `true`.
      */
     taskEnabled?: pulumi.Input<boolean | undefined>;
 }

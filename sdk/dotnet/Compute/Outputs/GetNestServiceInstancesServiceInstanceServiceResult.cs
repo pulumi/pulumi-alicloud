@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Compute.Outputs
     public sealed class GetNestServiceInstancesServiceInstanceServiceResult
     {
         /// <summary>
-        /// The type of the deployment.
+        /// (String) The type of the deployment.
         /// </summary>
         public readonly string DeployType;
         /// <summary>
-        /// The time of publish.
+        /// (String) The time of publish.
         /// </summary>
         public readonly string PublishTime;
         /// <summary>
-        /// The id of the service.
+        /// (String) The id of the service.
         /// </summary>
         public readonly string ServiceId;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Compute.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNestServiceInstancesServiceInstanceServiceServiceInfoResult> ServiceInfos;
         /// <summary>
-        /// The type of the service.
+        /// (String) The type of the service.
         /// </summary>
         public readonly string ServiceType;
         /// <summary>
@@ -38,19 +38,19 @@ namespace Pulumi.AliCloud.Compute.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The name of the supplier.
+        /// (String) The name of the supplier.
         /// </summary>
         public readonly string SupplierName;
         /// <summary>
-        /// The url of the supplier.
+        /// (String) The url of the supplier.
         /// </summary>
         public readonly string SupplierUrl;
         /// <summary>
-        /// The version of the service.
+        /// (String) The version of the service.
         /// </summary>
         public readonly string Version;
         /// <summary>
-        /// The version name of the service.
+        /// (String) The version name of the service.
         /// </summary>
         public readonly string VersionName;
 

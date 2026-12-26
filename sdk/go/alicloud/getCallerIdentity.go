@@ -13,7 +13,7 @@ import (
 
 // This data source provides the identity of the current user.
 //
-// > **NOTE:** Available in 1.65.0+.
+// > **NOTE:** Available since v1.65.0.
 //
 // ## Example Usage
 //
@@ -51,13 +51,13 @@ func GetCallerIdentity(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetCa
 
 // A collection of values returned by getCallerIdentity.
 type GetCallerIdentityResult struct {
-	// Account ID.
+	// (String) Account ID.
 	AccountId string `pulumi:"accountId"`
-	// The Alibaba Cloud Resource Name (ARN) of the user making the call.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the user making the call.
 	Arn string `pulumi:"arn"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The type of the princiapal. RAMUser for users.
+	// (String) The type of the princiapal. RAMUser for users.
 	IdentityType string `pulumi:"identityType"`
 }
 
@@ -81,12 +81,12 @@ func (o GetCallerIdentityResultOutput) ToGetCallerIdentityResultOutputWithContex
 	return o
 }
 
-// Account ID.
+// (String) Account ID.
 func (o GetCallerIdentityResultOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCallerIdentityResult) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the user making the call.
+// (String) The Alibaba Cloud Resource Name (ARN) of the user making the call.
 func (o GetCallerIdentityResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCallerIdentityResult) string { return v.Arn }).(pulumi.StringOutput)
 }
@@ -96,7 +96,7 @@ func (o GetCallerIdentityResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCallerIdentityResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of the princiapal. RAMUser for users.
+// (String) The type of the princiapal. RAMUser for users.
 func (o GetCallerIdentityResultOutput) IdentityType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCallerIdentityResult) string { return v.IdentityType }).(pulumi.StringOutput)
 }

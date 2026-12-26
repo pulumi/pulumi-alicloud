@@ -19,12 +19,12 @@ import javax.annotation.Nullable;
 public final class GetInstanceTypesResult {
     private @Nullable String availabilityZone;
     /**
-     * @return Number of CPU cores.
+     * @return (Int) Number of CPU cores.
      * 
      */
     private @Nullable Integer cpuCoreCount;
     /**
-     * @return (Deprecated since v1.239.0) The maximum number of ENIs per instance. It sames as `eniQuantity`.
+     * @return (Int) The maximum number of ENIs per instance. It sames as `eniQuantity`.
      * 
      */
     private @Nullable Integer eniAmount;
@@ -36,7 +36,7 @@ public final class GetInstanceTypesResult {
      */
     private String id;
     /**
-     * @return A list of instance type IDs.
+     * @return (List) A list of instance type IDs.
      * 
      */
     private List<String> ids;
@@ -45,14 +45,14 @@ public final class GetInstanceTypesResult {
     private @Nullable String instanceType;
     private @Nullable String instanceTypeFamily;
     /**
-     * @return A list of image types. Each element contains the following attributes:
+     * @return A list of image types.
      * 
      */
     private List<GetInstanceTypesInstanceType> instanceTypes;
     private @Nullable Boolean isOutdated;
     private @Nullable String kubernetesNodeRole;
     /**
-     * @return Size of memory, measured in GB.
+     * @return (Float) Size of memory, measured in GB.
      * 
      */
     private @Nullable Double memorySize;
@@ -69,14 +69,14 @@ public final class GetInstanceTypesResult {
         return Optional.ofNullable(this.availabilityZone);
     }
     /**
-     * @return Number of CPU cores.
+     * @return (Int) Number of CPU cores.
      * 
      */
     public Optional<Integer> cpuCoreCount() {
         return Optional.ofNullable(this.cpuCoreCount);
     }
     /**
-     * @return (Deprecated since v1.239.0) The maximum number of ENIs per instance. It sames as `eniQuantity`.
+     * @return (Int) The maximum number of ENIs per instance. It sames as `eniQuantity`.
      * 
      */
     public Optional<Integer> eniAmount() {
@@ -96,7 +96,7 @@ public final class GetInstanceTypesResult {
         return this.id;
     }
     /**
-     * @return A list of instance type IDs.
+     * @return (List) A list of instance type IDs.
      * 
      */
     public List<String> ids() {
@@ -115,7 +115,7 @@ public final class GetInstanceTypesResult {
         return Optional.ofNullable(this.instanceTypeFamily);
     }
     /**
-     * @return A list of image types. Each element contains the following attributes:
+     * @return A list of image types.
      * 
      */
     public List<GetInstanceTypesInstanceType> instanceTypes() {
@@ -128,7 +128,7 @@ public final class GetInstanceTypesResult {
         return Optional.ofNullable(this.kubernetesNodeRole);
     }
     /**
-     * @return Size of memory, measured in GB.
+     * @return (Float) Size of memory, measured in GB.
      * 
      */
     public Optional<Double> memorySize() {

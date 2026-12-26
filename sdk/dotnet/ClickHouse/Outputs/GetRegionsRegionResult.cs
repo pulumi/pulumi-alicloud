@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
     public sealed class GetRegionsRegionResult
     {
         /// <summary>
-        /// The Region ID.
+        /// You can use specified `RegionId` to find the region and available zones information that supports ClickHouse. It conflicts with `Current`.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// A list of available zone ids in the region_id.
+        /// A list of available zone ids in the `RegionId`.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRegionsRegionZoneIdResult> ZoneIds;
 

@@ -225,7 +225,8 @@ namespace Pulumi.AliCloud.BastionHost
         public Output<string> LicenseCode { get; private set; } = null!;
 
         /// <summary>
-        /// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        /// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Output("period")]
@@ -241,24 +242,23 @@ namespace Pulumi.AliCloud.BastionHost
         /// The public IP address that you want to add to the whitelist.
         /// 
         /// &gt; **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `AdAuthServer` or `LdapAuthServer` to configure auth server, then ignore any changes to that `Password` caused externally (e.g. Application Autoscaling).
-        /// ```
-        /// # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-        /// lifecycle {
-        /// ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-        /// }
-        /// ```
         /// </summary>
         [Output("publicWhiteLists")]
         public Output<ImmutableArray<string>> PublicWhiteLists { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `RenewPeriod` is required under the condition that `RenewalStatus` is `AutoRenewal`. From version 1.193.0, `RenewPeriod` can be modified.
+        /// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** The `RenewPeriod` is required under the condition that `RenewalStatus` is `AutoRenewal`. From version 1.193.0, `RenewPeriod` can be modified.
         /// </summary>
         [Output("renewPeriod")]
         public Output<int?> RenewPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The unit of the auto-renewal period. Valid values:  **NOTE:** The `RenewalPeriodUnit` is required under the condition that `RenewalStatus` is `AutoRenewal`.
+        /// The unit of the auto-renewal period. Valid values:
+        /// 
+        /// &gt; **NOTE:** The `RenewalPeriodUnit` is required under the condition that `RenewalStatus` is `AutoRenewal`.
+        /// 
         /// - `M`: months.
         /// - `Y`: years.
         /// </summary>
@@ -279,7 +279,8 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// security group IDs configured to Bastionhost.
-        /// **NOTE:** There is a potential diff error because of the order of `SecurityGroupIds` values indefinite.
+        /// 
+        /// &gt; **NOTE:** There is a potential diff error because of the order of `SecurityGroupIds` values indefinite.
         /// So, from version 1.160.0, `SecurityGroupIds` type has been updated as `Set` from `List`,
         /// and you can use tolist to convert it to a list.
         /// </summary>
@@ -295,7 +296,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// <summary>
         /// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
         /// 
-        /// -&gt;**NOTE:** From version 1.251.0, `Storage` can be modified.
+        /// &gt; **NOTE:** From version 1.251.0, `Storage` can be modified.
         /// </summary>
         [Output("storage")]
         public Output<string> Storage { get; private set; } = null!;
@@ -412,7 +413,8 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string> LicenseCode { get; set; } = null!;
 
         /// <summary>
-        /// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        /// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -431,12 +433,6 @@ namespace Pulumi.AliCloud.BastionHost
         /// The public IP address that you want to add to the whitelist.
         /// 
         /// &gt; **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `AdAuthServer` or `LdapAuthServer` to configure auth server, then ignore any changes to that `Password` caused externally (e.g. Application Autoscaling).
-        /// ```
-        /// # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-        /// lifecycle {
-        /// ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-        /// }
-        /// ```
         /// </summary>
         public InputList<string> PublicWhiteLists
         {
@@ -445,13 +441,18 @@ namespace Pulumi.AliCloud.BastionHost
         }
 
         /// <summary>
-        /// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `RenewPeriod` is required under the condition that `RenewalStatus` is `AutoRenewal`. From version 1.193.0, `RenewPeriod` can be modified.
+        /// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** The `RenewPeriod` is required under the condition that `RenewalStatus` is `AutoRenewal`. From version 1.193.0, `RenewPeriod` can be modified.
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
-        /// The unit of the auto-renewal period. Valid values:  **NOTE:** The `RenewalPeriodUnit` is required under the condition that `RenewalStatus` is `AutoRenewal`.
+        /// The unit of the auto-renewal period. Valid values:
+        /// 
+        /// &gt; **NOTE:** The `RenewalPeriodUnit` is required under the condition that `RenewalStatus` is `AutoRenewal`.
+        /// 
         /// - `M`: months.
         /// - `Y`: years.
         /// </summary>
@@ -475,7 +476,8 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// security group IDs configured to Bastionhost.
-        /// **NOTE:** There is a potential diff error because of the order of `SecurityGroupIds` values indefinite.
+        /// 
+        /// &gt; **NOTE:** There is a potential diff error because of the order of `SecurityGroupIds` values indefinite.
         /// So, from version 1.160.0, `SecurityGroupIds` type has been updated as `Set` from `List`,
         /// and you can use tolist to convert it to a list.
         /// </summary>
@@ -494,7 +496,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// <summary>
         /// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
         /// 
-        /// -&gt;**NOTE:** From version 1.251.0, `Storage` can be modified.
+        /// &gt; **NOTE:** From version 1.251.0, `Storage` can be modified.
         /// </summary>
         [Input("storage", required: true)]
         public Input<string> Storage { get; set; } = null!;
@@ -579,7 +581,8 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string>? LicenseCode { get; set; }
 
         /// <summary>
-        /// Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify "period".
+        /// Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify "period".
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -598,12 +601,6 @@ namespace Pulumi.AliCloud.BastionHost
         /// The public IP address that you want to add to the whitelist.
         /// 
         /// &gt; **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `AdAuthServer` or `LdapAuthServer` to configure auth server, then ignore any changes to that `Password` caused externally (e.g. Application Autoscaling).
-        /// ```
-        /// # ... ignore the change about ad_auth_server.0.password and ldap_auth_server.0.password in alicloud_bastionhost_instance
-        /// lifecycle {
-        /// ignore_changes = [ad_auth_server.0.password,ldap_auth_server.0.password]
-        /// }
-        /// ```
         /// </summary>
         public InputList<string> PublicWhiteLists
         {
@@ -612,13 +609,18 @@ namespace Pulumi.AliCloud.BastionHost
         }
 
         /// <summary>
-        /// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `RenewPeriod` is required under the condition that `RenewalStatus` is `AutoRenewal`. From version 1.193.0, `RenewPeriod` can be modified.
+        /// Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** The `RenewPeriod` is required under the condition that `RenewalStatus` is `AutoRenewal`. From version 1.193.0, `RenewPeriod` can be modified.
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
-        /// The unit of the auto-renewal period. Valid values:  **NOTE:** The `RenewalPeriodUnit` is required under the condition that `RenewalStatus` is `AutoRenewal`.
+        /// The unit of the auto-renewal period. Valid values:
+        /// 
+        /// &gt; **NOTE:** The `RenewalPeriodUnit` is required under the condition that `RenewalStatus` is `AutoRenewal`.
+        /// 
         /// - `M`: months.
         /// - `Y`: years.
         /// </summary>
@@ -642,7 +644,8 @@ namespace Pulumi.AliCloud.BastionHost
 
         /// <summary>
         /// security group IDs configured to Bastionhost.
-        /// **NOTE:** There is a potential diff error because of the order of `SecurityGroupIds` values indefinite.
+        /// 
+        /// &gt; **NOTE:** There is a potential diff error because of the order of `SecurityGroupIds` values indefinite.
         /// So, from version 1.160.0, `SecurityGroupIds` type has been updated as `Set` from `List`,
         /// and you can use tolist to convert it to a list.
         /// </summary>
@@ -661,7 +664,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// <summary>
         /// The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
         /// 
-        /// -&gt;**NOTE:** From version 1.251.0, `Storage` can be modified.
+        /// &gt; **NOTE:** From version 1.251.0, `Storage` can be modified.
         /// </summary>
         [Input("storage")]
         public Input<string>? Storage { get; set; }

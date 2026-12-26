@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.171.0.
 //
+// > **NOTE:** Before you create a delivery channel, the destination must already exist: the OSS bucket, the Log Service project and Logstore, or the MNS topic. Cloud Config must be enabled, and it writes to the destination through the service-linked role `AliyunServiceRoleForConfig`, which is created automatically when you enable Cloud Config or add a member account to an account group. A single account can create up to 5 delivery channels. After a delivery channel is created, it is enabled by default and starts delivering the selected events to the destination.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -90,6 +92,69 @@ import (
 //
 // ```
 //
+// ### OSS Usage
+//
+// The following example shows how to create a delivery channel that delivers resource change logs and scheduled resource snapshots to an OSS bucket.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"fmt"
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cfg"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/oss"
+//	"github.com/pulumi/pulumi-std/sdk/go/std"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "tf-example-oss"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			this, err := alicloud.GetAccount(ctx, map[string]interface{}{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_default, err := oss.NewBucket(ctx, "default", &oss.BucketArgs{
+//				Bucket:       pulumi.String(name),
+//				ForceDestroy: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			region := std.ReplaceOutput(ctx, std.ReplaceOutputArgs{
+//				Text:    _default.Location,
+//				Search:  pulumi.String("oss-"),
+//				Replace: pulumi.String(""),
+//			}, nil).Result()
+//			uid := this.Id
+//			_, err = cfg.NewDelivery(ctx, "default", &cfg.DeliveryArgs{
+//				ConfigurationItemChangeNotification: pulumi.Bool(true),
+//				ConfigurationSnapshot:               pulumi.Bool(true),
+//				DeliveryChannelName:                 pulumi.String(name),
+//				DeliveryChannelTargetArn: _default.Bucket.ApplyT(func(bucket string) (string, error) {
+//					return fmt.Sprintf("acs:oss:%v:%v:%v", region, uid, bucket), nil
+//				}).(pulumi.StringOutput),
+//				DeliveryChannelType: pulumi.String("OSS"),
+//				Description:         pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
@@ -116,20 +181,20 @@ type Delivery struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
 	// Examples:[{"filterType":"ResourceType","values":["ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage","ACS::CDN::Domain","ACS::CEN::CenBandwidthPackage","ACS::CEN::CenInstance","ACS::CEN::Flowlog","ACS::DdosCoo::Instance"],"multiple":true}].
 	DeliveryChannelCondition pulumi.StringPtrOutput `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery channel. It is the same as the resource `id`.
+	// (String) The ID of the delivery channel. It is the same as the resource `id`.
 	DeliveryChannelId pulumi.StringOutput `pulumi:"deliveryChannelId"`
 	// The name of the delivery channel.
 	DeliveryChannelName pulumi.StringPtrOutput `pulumi:"deliveryChannelName"`
 	// The ARN of the delivery destination.
-	// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-	// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-	// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+	// - If the value of the `deliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+	// - If the value of the `deliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+	// - If the value of the `deliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
 	DeliveryChannelTargetArn pulumi.StringOutput `pulumi:"deliveryChannelTargetArn"`
 	// The type of the delivery channel. Valid values:
 	// - OSS: Object Storage Service (OSS)
@@ -142,11 +207,9 @@ type Delivery struct {
 	// - true: The specified destination receives resource non-compliance events.
 	// - false: The specified destination does not receive resource non-compliance events.
 	NonCompliantNotification pulumi.BoolPtrOutput `pulumi:"nonCompliantNotification"`
-	// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+	// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `deliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
 	OversizedDataOssTargetArn pulumi.StringPtrOutput `pulumi:"oversizedDataOssTargetArn"`
 	// The status of the delivery channel. Valid values:
-	// - 0: The delivery channel is disabled.
-	// - 1: The delivery channel is enabled.
 	Status pulumi.IntOutput `pulumi:"status"`
 }
 
@@ -200,20 +263,20 @@ type deliveryState struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
 	// Examples:[{"filterType":"ResourceType","values":["ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage","ACS::CDN::Domain","ACS::CEN::CenBandwidthPackage","ACS::CEN::CenInstance","ACS::CEN::Flowlog","ACS::DdosCoo::Instance"],"multiple":true}].
 	DeliveryChannelCondition *string `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery channel. It is the same as the resource `id`.
+	// (String) The ID of the delivery channel. It is the same as the resource `id`.
 	DeliveryChannelId *string `pulumi:"deliveryChannelId"`
 	// The name of the delivery channel.
 	DeliveryChannelName *string `pulumi:"deliveryChannelName"`
 	// The ARN of the delivery destination.
-	// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-	// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-	// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+	// - If the value of the `deliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+	// - If the value of the `deliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+	// - If the value of the `deliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
 	DeliveryChannelTargetArn *string `pulumi:"deliveryChannelTargetArn"`
 	// The type of the delivery channel. Valid values:
 	// - OSS: Object Storage Service (OSS)
@@ -226,11 +289,9 @@ type deliveryState struct {
 	// - true: The specified destination receives resource non-compliance events.
 	// - false: The specified destination does not receive resource non-compliance events.
 	NonCompliantNotification *bool `pulumi:"nonCompliantNotification"`
-	// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+	// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `deliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
 	OversizedDataOssTargetArn *string `pulumi:"oversizedDataOssTargetArn"`
 	// The status of the delivery channel. Valid values:
-	// - 0: The delivery channel is disabled.
-	// - 1: The delivery channel is enabled.
 	Status *int `pulumi:"status"`
 }
 
@@ -249,20 +310,20 @@ type DeliveryState struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
 	// Examples:[{"filterType":"ResourceType","values":["ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage","ACS::CDN::Domain","ACS::CEN::CenBandwidthPackage","ACS::CEN::CenInstance","ACS::CEN::Flowlog","ACS::DdosCoo::Instance"],"multiple":true}].
 	DeliveryChannelCondition pulumi.StringPtrInput
-	// The ID of the delivery channel. It is the same as the resource `id`.
+	// (String) The ID of the delivery channel. It is the same as the resource `id`.
 	DeliveryChannelId pulumi.StringPtrInput
 	// The name of the delivery channel.
 	DeliveryChannelName pulumi.StringPtrInput
 	// The ARN of the delivery destination.
-	// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-	// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-	// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+	// - If the value of the `deliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+	// - If the value of the `deliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+	// - If the value of the `deliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
 	DeliveryChannelTargetArn pulumi.StringPtrInput
 	// The type of the delivery channel. Valid values:
 	// - OSS: Object Storage Service (OSS)
@@ -275,11 +336,9 @@ type DeliveryState struct {
 	// - true: The specified destination receives resource non-compliance events.
 	// - false: The specified destination does not receive resource non-compliance events.
 	NonCompliantNotification pulumi.BoolPtrInput
-	// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+	// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `deliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
 	OversizedDataOssTargetArn pulumi.StringPtrInput
 	// The status of the delivery channel. Valid values:
-	// - 0: The delivery channel is disabled.
-	// - 1: The delivery channel is enabled.
 	Status pulumi.IntPtrInput
 }
 
@@ -308,7 +367,7 @@ type deliveryArgs struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
@@ -317,9 +376,9 @@ type deliveryArgs struct {
 	// The name of the delivery channel.
 	DeliveryChannelName *string `pulumi:"deliveryChannelName"`
 	// The ARN of the delivery destination.
-	// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-	// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-	// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+	// - If the value of the `deliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+	// - If the value of the `deliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+	// - If the value of the `deliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
 	DeliveryChannelTargetArn string `pulumi:"deliveryChannelTargetArn"`
 	// The type of the delivery channel. Valid values:
 	// - OSS: Object Storage Service (OSS)
@@ -332,11 +391,9 @@ type deliveryArgs struct {
 	// - true: The specified destination receives resource non-compliance events.
 	// - false: The specified destination does not receive resource non-compliance events.
 	NonCompliantNotification *bool `pulumi:"nonCompliantNotification"`
-	// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+	// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `deliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
 	OversizedDataOssTargetArn *string `pulumi:"oversizedDataOssTargetArn"`
 	// The status of the delivery channel. Valid values:
-	// - 0: The delivery channel is disabled.
-	// - 1: The delivery channel is enabled.
 	Status *int `pulumi:"status"`
 }
 
@@ -356,7 +413,7 @@ type DeliveryArgs struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
@@ -365,9 +422,9 @@ type DeliveryArgs struct {
 	// The name of the delivery channel.
 	DeliveryChannelName pulumi.StringPtrInput
 	// The ARN of the delivery destination.
-	// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-	// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-	// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+	// - If the value of the `deliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+	// - If the value of the `deliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+	// - If the value of the `deliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
 	DeliveryChannelTargetArn pulumi.StringInput
 	// The type of the delivery channel. Valid values:
 	// - OSS: Object Storage Service (OSS)
@@ -380,11 +437,9 @@ type DeliveryArgs struct {
 	// - true: The specified destination receives resource non-compliance events.
 	// - false: The specified destination does not receive resource non-compliance events.
 	NonCompliantNotification pulumi.BoolPtrInput
-	// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+	// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `deliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
 	OversizedDataOssTargetArn pulumi.StringPtrInput
 	// The status of the delivery channel. Valid values:
-	// - 0: The delivery channel is disabled.
-	// - 1: The delivery channel is enabled.
 	Status pulumi.IntPtrInput
 }
 
@@ -495,7 +550,7 @@ func (o DeliveryOutput) ConfigurationSnapshot() pulumi.BoolPtrOutput {
 //
 // If you specify the risk level or resource types for subscription events, this is as follows:
 //
-// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 //
 // The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 //
@@ -504,7 +559,7 @@ func (o DeliveryOutput) DeliveryChannelCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Delivery) pulumi.StringPtrOutput { return v.DeliveryChannelCondition }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the delivery channel. It is the same as the resource `id`.
+// (String) The ID of the delivery channel. It is the same as the resource `id`.
 func (o DeliveryOutput) DeliveryChannelId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Delivery) pulumi.StringOutput { return v.DeliveryChannelId }).(pulumi.StringOutput)
 }
@@ -515,9 +570,9 @@ func (o DeliveryOutput) DeliveryChannelName() pulumi.StringPtrOutput {
 }
 
 // The ARN of the delivery destination.
-// - If the value of the DeliveryChannelType parameter is OSS, the value of this parameter is the ARN of the destination OSS bucket.
-// - If the value of the DeliveryChannelType parameter is MNS, the value of this parameter is the ARN of the destination MNS topic.
-// - If the value of the DeliveryChannelType parameter is SLS, the value of this parameter is the ARN of the destination Log Service Logstore.
+// - If the value of the `deliveryChannelType` parameter is `OSS`, the value of this parameter is the ARN of the destination OSS bucket, in the format `acs:oss:{RegionId}:{accountId}:{bucketName}`. `RegionId` is the region ID of the OSS bucket (for example, `cn-shanghai`), `accountId` is the ID of the Alibaba Cloud account, and `bucketName` is the name of the OSS bucket. For example, `acs:oss:cn-shanghai:100931896542****:new-bucket`. Do not add an `oss://` prefix, and do not omit the `RegionId` or `accountId` segment: an ARN such as `acs:oss:::bucketName` is invalid and is rejected by the server with `Invalid.DeliveryChannelTargetArn.Format`.
+// - If the value of the `deliveryChannelType` parameter is `MNS`, the value of this parameter is the ARN of the destination MNS topic, in the format `acs:mns:{RegionId}:{accountId}:/topics/{topicName}`.
+// - If the value of the `deliveryChannelType` parameter is `SLS`, the value of this parameter is the ARN of the destination Log Service Logstore, in the format `acs:log:{RegionId}:{accountId}:project/{projectName}/logstore/{logstoreName}`.
 func (o DeliveryOutput) DeliveryChannelTargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Delivery) pulumi.StringOutput { return v.DeliveryChannelTargetArn }).(pulumi.StringOutput)
 }
@@ -542,14 +597,12 @@ func (o DeliveryOutput) NonCompliantNotification() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Delivery) pulumi.BoolPtrOutput { return v.NonCompliantNotification }).(pulumi.BoolPtrOutput)
 }
 
-// The oss ARN of the delivery channel when the value data oversized limit.  The value must be in one of the following formats:  acs:oss:{RegionId}:{Aliuid}:{bucketName} if your delivery destination is an Object Storage Service (OSS) bucket.
+// The OSS ARN of the destination bucket that stores oversized data. When the delivered data exceeds the size limit of the delivery channel, Cloud Config stores the oversized data in the specified OSS bucket. The value must be in the following format: `acs:oss:{RegionId}:{accountId}:{bucketName}`. This parameter is only supported for the `SLS` and `MNS` delivery channels: the size limit is 1 MB for `SLS` and 64 KB for `MNS`. If this parameter is not specified, Cloud Config delivers only the summary information. This parameter is not the regular target of an `OSS` delivery channel; use `deliveryChannelTargetArn` to specify the OSS bucket for an `OSS` delivery channel.
 func (o DeliveryOutput) OversizedDataOssTargetArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Delivery) pulumi.StringPtrOutput { return v.OversizedDataOssTargetArn }).(pulumi.StringPtrOutput)
 }
 
 // The status of the delivery channel. Valid values:
-// - 0: The delivery channel is disabled.
-// - 1: The delivery channel is enabled.
 func (o DeliveryOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *Delivery) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }

@@ -47,14 +47,14 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.279.1) The current number of configurations in the namespace.
+     * (Int, Available since v1.279.1) The current number of configurations in the namespace.
      * 
      */
     @Import(name="configCount")
     private @Nullable Output<Integer> configCount;
 
     /**
-     * @return (Available since v1.279.1) The current number of configurations in the namespace.
+     * @return (Int, Available since v1.279.1) The current number of configurations in the namespace.
      * 
      */
     public Optional<Output<Integer>> configCount() {
@@ -79,7 +79,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
     /**
      * The description of the namespace.
      * 
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * &gt; **NOTE:** You must set `clusterId` or `instanceId` or both.
      * 
      */
     @Import(name="namespaceDesc")
@@ -88,7 +88,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
     /**
      * @return The description of the namespace.
      * 
-     * **NOTE:** You must set `clusterId` or `instanceId` or both.
+     * &gt; **NOTE:** You must set `clusterId` or `instanceId` or both.
      * 
      */
     public Optional<Output<String>> namespaceDesc() {
@@ -126,14 +126,14 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+     * (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
      * 
      */
     @Import(name="quota")
     private @Nullable Output<Integer> quota;
 
     /**
-     * @return (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+     * @return (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
      * 
      */
     public Optional<Output<Integer>> quota() {
@@ -141,14 +141,14 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.279.1) The current number of services registered to the namespace.
+     * (String, Available since v1.279.1) The current number of services registered to the namespace.
      * 
      */
     @Import(name="serviceCount")
     private @Nullable Output<String> serviceCount;
 
     /**
-     * @return (Available since v1.279.1) The current number of services registered to the namespace.
+     * @return (String, Available since v1.279.1) The current number of services registered to the namespace.
      * 
      */
     public Optional<Output<String>> serviceCount() {
@@ -156,14 +156,14 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.279.1) The source type of the namespace.
+     * (String, Available since v1.279.1) The source type of the namespace.
      * 
      */
     @Import(name="sourceType")
     private @Nullable Output<String> sourceType;
 
     /**
-     * @return (Available since v1.279.1) The source type of the namespace.
+     * @return (String, Available since v1.279.1) The source type of the namespace.
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -171,14 +171,14 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.279.1) The type of the namespace.
+     * (Int, Available since v1.279.1) The type of the namespace.
      * 
      */
     @Import(name="type")
     private @Nullable Output<Integer> type;
 
     /**
-     * @return (Available since v1.279.1) The type of the namespace.
+     * @return (Int, Available since v1.279.1) The type of the namespace.
      * 
      */
     public Optional<Output<Integer>> type() {
@@ -262,7 +262,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param configCount (Available since v1.279.1) The current number of configurations in the namespace.
+         * @param configCount (Int, Available since v1.279.1) The current number of configurations in the namespace.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param configCount (Available since v1.279.1) The current number of configurations in the namespace.
+         * @param configCount (Int, Available since v1.279.1) The current number of configurations in the namespace.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         /**
          * @param namespaceDesc The description of the namespace.
          * 
-         * **NOTE:** You must set `clusterId` or `instanceId` or both.
+         * &gt; **NOTE:** You must set `clusterId` or `instanceId` or both.
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         /**
          * @param namespaceDesc The description of the namespace.
          * 
-         * **NOTE:** You must set `clusterId` or `instanceId` or both.
+         * &gt; **NOTE:** You must set `clusterId` or `instanceId` or both.
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param quota (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+         * @param quota (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param quota (Available since v1.279.1) The maximum number of configurations allowed in the namespace.
+         * @param quota (Int, Available since v1.279.1) The maximum number of configurations allowed in the namespace.
          * 
          * @return builder
          * 
@@ -392,7 +392,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param serviceCount (Available since v1.279.1) The current number of services registered to the namespace.
+         * @param serviceCount (String, Available since v1.279.1) The current number of services registered to the namespace.
          * 
          * @return builder
          * 
@@ -403,7 +403,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param serviceCount (Available since v1.279.1) The current number of services registered to the namespace.
+         * @param serviceCount (String, Available since v1.279.1) The current number of services registered to the namespace.
          * 
          * @return builder
          * 
@@ -413,7 +413,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sourceType (Available since v1.279.1) The source type of the namespace.
+         * @param sourceType (String, Available since v1.279.1) The source type of the namespace.
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sourceType (Available since v1.279.1) The source type of the namespace.
+         * @param sourceType (String, Available since v1.279.1) The source type of the namespace.
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type (Available since v1.279.1) The type of the namespace.
+         * @param type (Int, Available since v1.279.1) The type of the namespace.
          * 
          * @return builder
          * 
@@ -445,7 +445,7 @@ public final class EngineNamespaceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type (Available since v1.279.1) The type of the namespace.
+         * @param type (Int, Available since v1.279.1) The type of the namespace.
          * 
          * @return builder
          * 

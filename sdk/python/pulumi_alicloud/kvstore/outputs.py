@@ -15,6 +15,7 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'InstanceAdditionalBandwidth',
     'InstanceParameter',
     'GetAccountsAccountResult',
     'GetConnectionsConnectionResult',
@@ -23,6 +24,54 @@ __all__ = [
     'GetInstancesInstanceResult',
     'GetZonesZoneResult',
 ]
+
+@pulumi.output_type
+class InstanceAdditionalBandwidth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeId":
+            suggest = "node_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceAdditionalBandwidth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceAdditionalBandwidth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceAdditionalBandwidth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bandwidth: Optional[_builtins.int] = None,
+                 node_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int bandwidth: The additional bandwidth to add. Unit: MB/s. Must be set in every `additional_bandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+        :param _builtins.str node_id: The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on [cluster](https://www.alibabacloud.com/help/en/redis/user-guide/cluster-instances) and [read/write splitting](https://www.alibabacloud.com/help/en/redis/user-guide/read-write-splitting-based-on-proxy-nodes) instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+        """
+        if bandwidth is not None:
+            pulumi.set(__self__, "bandwidth", bandwidth)
+        if node_id is not None:
+            pulumi.set(__self__, "node_id", node_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def bandwidth(self) -> Optional[_builtins.int]:
+        """
+        The additional bandwidth to add. Unit: MB/s. Must be set in every `additional_bandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+        """
+        return pulumi.get(self, "bandwidth")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeId")
+    def node_id(self) -> Optional[_builtins.str]:
+        """
+        The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on [cluster](https://www.alibabacloud.com/help/en/redis/user-guide/cluster-instances) and [read/write splitting](https://www.alibabacloud.com/help/en/redis/user-guide/read-write-splitting-based-on-proxy-nodes) instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+        """
+        return pulumi.get(self, "node_id")
+
 
 @pulumi.output_type
 class InstanceParameter(dict):
@@ -69,12 +118,12 @@ class GetAccountsAccountResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str account_name: The name of the account.
-        :param _builtins.str account_privilege: The privilege of account access database.
-        :param _builtins.str account_type: Privilege type of account.
-        :param _builtins.str description: The description of account.
-        :param _builtins.str id: The ID of the Account.
+        :param _builtins.str account_privilege: (String) The privilege of account access database.
+        :param _builtins.str account_type: (String) Privilege type of account.
+        :param _builtins.str description: (String) The description of account.
+        :param _builtins.str id: (String) The ID of the Account.
         :param _builtins.str instance_id: The Id of instance in which account belongs.
-        :param _builtins.str status: The status of account.
+        :param _builtins.str status: The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
         """
         pulumi.set(__self__, "account_name", account_name)
         pulumi.set(__self__, "account_privilege", account_privilege)
@@ -96,7 +145,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountPrivilege")
     def account_privilege(self) -> _builtins.str:
         """
-        The privilege of account access database.
+        (String) The privilege of account access database.
         """
         return pulumi.get(self, "account_privilege")
 
@@ -104,7 +153,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountType")
     def account_type(self) -> _builtins.str:
         """
-        Privilege type of account.
+        (String) Privilege type of account.
         """
         return pulumi.get(self, "account_type")
 
@@ -112,7 +161,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of account.
+        (String) The description of account.
         """
         return pulumi.get(self, "description")
 
@@ -120,7 +169,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Account.
+        (String) The ID of the Account.
         """
         return pulumi.get(self, "id")
 
@@ -136,7 +185,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of account.
+        The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
         """
         return pulumi.get(self, "status")
 
@@ -156,15 +205,17 @@ class GetConnectionsConnectionResult(dict):
                  vpc_instance_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str connection_string: The connection string of the instance.
-        :param _builtins.str db_instance_net_type: The network type of the instance.
-        :param _builtins.str expired_time: The expiration time of the classic network address.
-        :param _builtins.str ip_address: The IP address of the instance.
-        :param _builtins.str port: The port number of the instance.
-        :param _builtins.str upgradeable: The remaining validity period of the endpoint of the classic network.
-        :param _builtins.str vpc_id: The ID of the VPC where the instance is deployed.
-        :param _builtins.str vpc_instance_id: The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
-        :param _builtins.str vswitch_id: The ID of the vSwitch.
+        :param _builtins.str connection_string: (String) The connection string of the instance.
+        :param _builtins.str db_instance_net_type: (String) The network type of the instance.
+        :param _builtins.str expired_time: (String) The expiration time of the classic network address.
+        :param _builtins.str id: (String) The ID of the instance.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str ip_address: (String) The IP address of the instance.
+        :param _builtins.str port: (String) The port number of the instance.
+        :param _builtins.str upgradeable: (String) The remaining validity period of the endpoint of the classic network.
+        :param _builtins.str vpc_id: (String) The ID of the VPC where the instance is deployed.
+        :param _builtins.str vpc_instance_id: (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
         """
         pulumi.set(__self__, "connection_string", connection_string)
         pulumi.set(__self__, "db_instance_net_type", db_instance_net_type)
@@ -182,7 +233,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        The connection string of the instance.
+        (String) The connection string of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -190,7 +241,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="dbInstanceNetType")
     def db_instance_net_type(self) -> _builtins.str:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "db_instance_net_type")
 
@@ -198,25 +249,31 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expiration time of the classic network address.
+        (String) The expiration time of the classic network address.
         """
         return pulumi.get(self, "expired_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the instance.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the instance.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -224,7 +281,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        The port number of the instance.
+        (String) The port number of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -232,7 +289,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter
     def upgradeable(self) -> _builtins.str:
         """
-        The remaining validity period of the endpoint of the classic network.
+        (String) The remaining validity period of the endpoint of the classic network.
         """
         return pulumi.get(self, "upgradeable")
 
@@ -240,7 +297,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC where the instance is deployed.
+        (String) The ID of the VPC where the instance is deployed.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -248,7 +305,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> _builtins.str:
         """
-        The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+        (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
         """
         return pulumi.get(self, "vpc_instance_id")
 
@@ -256,7 +313,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch.
+        (String) The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -267,7 +324,8 @@ class GetInstanceClassesClassResult(dict):
                  instance_class: _builtins.str,
                  price: _builtins.str):
         """
-        :param _builtins.str instance_class: KVStore available instance class.
+        :param _builtins.str instance_class: (String) KVStore available instance class.
+        :param _builtins.str price: (String) The price of the instance class.
         """
         pulumi.set(__self__, "instance_class", instance_class)
         pulumi.set(__self__, "price", price)
@@ -276,13 +334,16 @@ class GetInstanceClassesClassResult(dict):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> _builtins.str:
         """
-        KVStore available instance class.
+        (String) KVStore available instance class.
         """
         return pulumi.get(self, "instance_class")
 
     @_builtins.property
     @pulumi.getter
     def price(self) -> _builtins.str:
+        """
+        (String) The price of the instance class.
+        """
         return pulumi.get(self, "price")
 
 
@@ -384,55 +445,55 @@ class GetInstancesInstanceResult(dict):
                  zone_id: _builtins.str):
         """
         :param _builtins.str architecture_type: The type of the architecture. Valid values: `cluster`, `standard` and `SplitRW`.
-        :param _builtins.bool auto_renew: Indicates whether auto-renewal is enabled for the instance.
-        :param _builtins.int auto_renew_period: The duration for which the instance is automatically renewed. Unit: months.
-        :param _builtins.str availability_zone: It has been deprecated from provider version 1.101.0 and `zone_id` instead.
-        :param _builtins.int bandwidth: Instance bandwidth limit. Unit: Mbit/s.
-        :param _builtins.int capacity: Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
-        :param _builtins.str charge_type: It has been deprecated from provider version 1.101.0 and `payment_type` instead.
-        :param Mapping[str, _builtins.str] config: The parameter configuration of the instance.
-        :param _builtins.str connection_domain: Instance connection domain (only Intranet access supported).
-        :param _builtins.str connection_mode: The connection mode of the instance.
-        :param _builtins.int connections: IIt has been deprecated from provider version 1.101.0 and `max_connections` instead.
-        :param _builtins.str create_time: Creation time of the instance.
-        :param _builtins.str db_instance_id: The ID of the instance.
-        :param _builtins.str db_instance_name: The name of the instance.
-        :param _builtins.str destroy_time: The time when the instance was destroyed.
-        :param _builtins.str end_time: Expiration time. Pay-As-You-Go instances are never expire.
+        :param _builtins.bool auto_renew: (Bool) Indicates whether auto-renewal is enabled for the instance.
+        :param _builtins.int auto_renew_period: (Int) The duration for which the instance is automatically renewed. Unit: months.
+        :param _builtins.str availability_zone: (String) It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        :param _builtins.int bandwidth: (Int) Instance bandwidth limit. Unit: Mbit/s.
+        :param _builtins.int capacity: (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+        :param _builtins.str charge_type: (String) It has been deprecated from provider version 1.101.0 and `payment_type` instead.
+        :param Mapping[str, _builtins.str] config: (Map) The parameter configuration of the instance.
+        :param _builtins.str connection_domain: (String) Instance connection domain (only Intranet access supported).
+        :param _builtins.str connection_mode: (String) The connection mode of the instance.
+        :param _builtins.int connections: (Int) IIt has been deprecated from provider version 1.101.0 and `max_connections` instead.
+        :param _builtins.str create_time: (String) Creation time of the instance.
+        :param _builtins.str db_instance_id: (String) The ID of the instance.
+        :param _builtins.str db_instance_name: (String) The name of the instance.
+        :param _builtins.str destroy_time: (String) The time when the instance was destroyed.
+        :param _builtins.str end_time: (String) Expiration time. Pay-As-You-Go instances are never expire.
         :param _builtins.str engine_version: The engine version. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`.
-        :param _builtins.str expire_time: It has been deprecated from provider version 1.101.0 and `end_time` instead.
-        :param _builtins.bool has_renew_change_order: Indicates whether there was an order of renewal with configuration change that had not taken effect.
-        :param _builtins.str id: The ID of the instance.
+        :param _builtins.str expire_time: (String) It has been deprecated from provider version 1.101.0 and `end_time` instead.
+        :param _builtins.bool has_renew_change_order: (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
+        :param _builtins.str id: (String) The ID of the instance.
         :param _builtins.str instance_class: Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. For more information, see [Instance type table](https://help.aliyun.com/zh/redis/developer-reference/instance-types).
-        :param _builtins.bool instance_release_protection: Indicates whether the release protection feature is enabled for the instance.
+        :param _builtins.bool instance_release_protection: (Bool) Indicates whether the release protection feature is enabled for the instance.
         :param _builtins.str instance_type: The engine type of the KVStore DBInstance. Options are `Memcache`, and `Redis`. If no value is specified, all types are returned.
-        :param _builtins.bool is_rds: Indicates whether the instance is managed by Relational Database Service (RDS).
-        :param _builtins.str maintain_end_time: The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
-        :param _builtins.str maintain_start_time: The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
-        :param _builtins.int max_connections: Instance connection quantity limit. Unit: count.
-        :param _builtins.str name: It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
+        :param _builtins.bool is_rds: (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
+        :param _builtins.str maintain_end_time: (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+        :param _builtins.str maintain_start_time: (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+        :param _builtins.int max_connections: (Int) Instance connection quantity limit. Unit: count.
+        :param _builtins.str name: (String) It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
         :param _builtins.str network_type: The type of the network. Valid values: `CLASSIC`, `VPC`.
-        :param _builtins.str node_type: The node type of the instance.
-        :param _builtins.str package_type: The type of the package.
+        :param _builtins.str node_type: (String) The node type of the instance.
+        :param _builtins.str package_type: (String) The type of the package.
         :param _builtins.str payment_type: The payment type. Valid values: `PostPaid`, `PrePaid`.
-        :param _builtins.int port: The service port of the instance.
-        :param _builtins.str private_ip: Private IP address of the instance.
-        :param _builtins.int qps: The queries per second (QPS) supported by the instance.
-        :param _builtins.str region_id: Region ID the instance belongs to.
-        :param _builtins.str replacate_id: The logical ID of the replica instance.
+        :param _builtins.int port: (Int) The service port of the instance.
+        :param _builtins.str private_ip: (String) Private IP address of the instance.
+        :param _builtins.int qps: (Int) The queries per second (QPS) supported by the instance.
+        :param _builtins.str region_id: (String) Region ID the instance belongs to.
+        :param _builtins.str replacate_id: (String) The logical ID of the replica instance.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param _builtins.str search_key: The name of the instance.
-        :param _builtins.str secondary_zone_id: The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
-        :param _builtins.str security_group_id: The ID of the security group associated with the instance.
-        :param _builtins.str security_ip_group_attribute: By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
-        :param _builtins.str security_ip_group_name: The name of the IP address whitelist.
-        :param Sequence[_builtins.str] security_ips: The IP addresses in the whitelist.
-        :param _builtins.str ssl_enable: Indicates whether SSL encryption is enabled.
+        :param _builtins.str secondary_zone_id: (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+        :param _builtins.str security_group_id: (String) The ID of the security group associated with the instance.
+        :param _builtins.str security_ip_group_attribute: (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+        :param _builtins.str security_ip_group_name: (String) The name of the IP address whitelist.
+        :param Sequence[_builtins.str] security_ips: (List) The IP addresses in the whitelist.
+        :param _builtins.str ssl_enable: (String) Indicates whether SSL encryption is enabled.
         :param _builtins.str status: The status of the KVStore DBInstance. Valid values: `Changing`, `CleaningUpExpiredData`, `Creating`, `Flushing`, `HASwitching`, `Inactive`, `MajorVersionUpgrading`, `Migrating`, `NetworkModifying`, `Normal`, `Rebooting`, `SSLModifying`, `Transforming`, `ZoneMigrating`.
         :param Mapping[str, _builtins.str] tags: Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
-        :param _builtins.str user_name: The username of the instance.
-        :param _builtins.str vpc_auth_mode: Indicates whether password authentication is enabled. Valid values: Open, Close.
-        :param _builtins.str vpc_cloud_instance_id: Connection port of the instance.
+        :param _builtins.str user_name: (String) The username of the instance.
+        :param _builtins.str vpc_auth_mode: (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
+        :param _builtins.str vpc_cloud_instance_id: (String) Connection port of the instance.
         :param _builtins.str vpc_id: Used to retrieve instances belong to specified VPC.
         :param _builtins.str vswitch_id: Used to retrieve instances belong to specified `vswitch` resources.
         :param _builtins.str zone_id: The ID of the zone.
@@ -503,7 +564,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> _builtins.bool:
         """
-        Indicates whether auto-renewal is enabled for the instance.
+        (Bool) Indicates whether auto-renewal is enabled for the instance.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -511,7 +572,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> _builtins.int:
         """
-        The duration for which the instance is automatically renewed. Unit: months.
+        (Int) The duration for which the instance is automatically renewed. Unit: months.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -519,7 +580,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        It has been deprecated from provider version 1.101.0 and `zone_id` instead.
+        (String) It has been deprecated from provider version 1.101.0 and `zone_id` instead.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -527,7 +588,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        Instance bandwidth limit. Unit: Mbit/s.
+        (Int) Instance bandwidth limit. Unit: Mbit/s.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -535,7 +596,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def capacity(self) -> _builtins.int:
         """
-        Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+        (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
         """
         return pulumi.get(self, "capacity")
 
@@ -543,7 +604,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        It has been deprecated from provider version 1.101.0 and `payment_type` instead.
+        (String) It has been deprecated from provider version 1.101.0 and `payment_type` instead.
         """
         return pulumi.get(self, "charge_type")
 
@@ -551,7 +612,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def config(self) -> Mapping[str, _builtins.str]:
         """
-        The parameter configuration of the instance.
+        (Map) The parameter configuration of the instance.
         """
         return pulumi.get(self, "config")
 
@@ -559,7 +620,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> _builtins.str:
         """
-        Instance connection domain (only Intranet access supported).
+        (String) Instance connection domain (only Intranet access supported).
         """
         return pulumi.get(self, "connection_domain")
 
@@ -567,7 +628,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="connectionMode")
     def connection_mode(self) -> _builtins.str:
         """
-        The connection mode of the instance.
+        (String) The connection mode of the instance.
         """
         return pulumi.get(self, "connection_mode")
 
@@ -575,7 +636,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def connections(self) -> _builtins.int:
         """
-        IIt has been deprecated from provider version 1.101.0 and `max_connections` instead.
+        (Int) IIt has been deprecated from provider version 1.101.0 and `max_connections` instead.
         """
         return pulumi.get(self, "connections")
 
@@ -583,7 +644,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time of the instance.
+        (String) Creation time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -591,7 +652,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -599,7 +660,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceName")
     def db_instance_name(self) -> _builtins.str:
         """
-        The name of the instance.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "db_instance_name")
 
@@ -607,7 +668,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="destroyTime")
     def destroy_time(self) -> _builtins.str:
         """
-        The time when the instance was destroyed.
+        (String) The time when the instance was destroyed.
         """
         return pulumi.get(self, "destroy_time")
 
@@ -615,7 +676,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        Expiration time. Pay-As-You-Go instances are never expire.
+        (String) Expiration time. Pay-As-You-Go instances are never expire.
         """
         return pulumi.get(self, "end_time")
 
@@ -631,7 +692,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        It has been deprecated from provider version 1.101.0 and `end_time` instead.
+        (String) It has been deprecated from provider version 1.101.0 and `end_time` instead.
         """
         return pulumi.get(self, "expire_time")
 
@@ -639,7 +700,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="hasRenewChangeOrder")
     def has_renew_change_order(self) -> _builtins.bool:
         """
-        Indicates whether there was an order of renewal with configuration change that had not taken effect.
+        (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
         """
         return pulumi.get(self, "has_renew_change_order")
 
@@ -647,7 +708,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -663,7 +724,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceReleaseProtection")
     def instance_release_protection(self) -> _builtins.bool:
         """
-        Indicates whether the release protection feature is enabled for the instance.
+        (Bool) Indicates whether the release protection feature is enabled for the instance.
         """
         return pulumi.get(self, "instance_release_protection")
 
@@ -679,7 +740,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="isRds")
     def is_rds(self) -> _builtins.bool:
         """
-        Indicates whether the instance is managed by Relational Database Service (RDS).
+        (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
         """
         return pulumi.get(self, "is_rds")
 
@@ -687,7 +748,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="maintainEndTime")
     def maintain_end_time(self) -> _builtins.str:
         """
-        The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+        (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "maintain_end_time")
 
@@ -695,7 +756,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="maintainStartTime")
     def maintain_start_time(self) -> _builtins.str:
         """
-        The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+        (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "maintain_start_time")
 
@@ -703,7 +764,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> _builtins.int:
         """
-        Instance connection quantity limit. Unit: count.
+        (Int) Instance connection quantity limit. Unit: count.
         """
         return pulumi.get(self, "max_connections")
 
@@ -711,7 +772,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
+        (String) It has been deprecated from provider version 1.101.0 and `db_instance_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -727,7 +788,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> _builtins.str:
         """
-        The node type of the instance.
+        (String) The node type of the instance.
         """
         return pulumi.get(self, "node_type")
 
@@ -735,7 +796,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="packageType")
     def package_type(self) -> _builtins.str:
         """
-        The type of the package.
+        (String) The type of the package.
         """
         return pulumi.get(self, "package_type")
 
@@ -751,7 +812,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The service port of the instance.
+        (Int) The service port of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -759,7 +820,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        Private IP address of the instance.
+        (String) Private IP address of the instance.
         """
         return pulumi.get(self, "private_ip")
 
@@ -767,7 +828,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def qps(self) -> _builtins.int:
         """
-        The queries per second (QPS) supported by the instance.
+        (Int) The queries per second (QPS) supported by the instance.
         """
         return pulumi.get(self, "qps")
 
@@ -775,7 +836,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the instance belongs to.
+        (String) Region ID the instance belongs to.
         """
         return pulumi.get(self, "region_id")
 
@@ -783,7 +844,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="replacateId")
     def replacate_id(self) -> _builtins.str:
         """
-        The logical ID of the replica instance.
+        (String) The logical ID of the replica instance.
         """
         return pulumi.get(self, "replacate_id")
 
@@ -807,7 +868,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="secondaryZoneId")
     def secondary_zone_id(self) -> _builtins.str:
         """
-        The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+        (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
         """
         return pulumi.get(self, "secondary_zone_id")
 
@@ -815,7 +876,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group associated with the instance.
+        (String) The ID of the security group associated with the instance.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -823,7 +884,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityIpGroupAttribute")
     def security_ip_group_attribute(self) -> _builtins.str:
         """
-        By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+        (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
         """
         return pulumi.get(self, "security_ip_group_attribute")
 
@@ -831,7 +892,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityIpGroupName")
     def security_ip_group_name(self) -> _builtins.str:
         """
-        The name of the IP address whitelist.
+        (String) The name of the IP address whitelist.
         """
         return pulumi.get(self, "security_ip_group_name")
 
@@ -839,7 +900,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityIps")
     def security_ips(self) -> Sequence[_builtins.str]:
         """
-        The IP addresses in the whitelist.
+        (List) The IP addresses in the whitelist.
         """
         return pulumi.get(self, "security_ips")
 
@@ -847,7 +908,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sslEnable")
     def ssl_enable(self) -> _builtins.str:
         """
-        Indicates whether SSL encryption is enabled.
+        (String) Indicates whether SSL encryption is enabled.
         """
         return pulumi.get(self, "ssl_enable")
 
@@ -871,7 +932,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        The username of the instance.
+        (String) The username of the instance.
         """
         return pulumi.get(self, "user_name")
 
@@ -879,7 +940,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcAuthMode")
     def vpc_auth_mode(self) -> _builtins.str:
         """
-        Indicates whether password authentication is enabled. Valid values: Open, Close.
+        (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
         """
         return pulumi.get(self, "vpc_auth_mode")
 
@@ -887,7 +948,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcCloudInstanceId")
     def vpc_cloud_instance_id(self) -> _builtins.str:
         """
-        Connection port of the instance.
+        (String) Connection port of the instance.
         """
         return pulumi.get(self, "vpc_cloud_instance_id")
 
@@ -922,8 +983,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -932,7 +993,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -940,7 +1001,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

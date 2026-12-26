@@ -167,11 +167,11 @@ namespace Pulumi.AliCloud.Ga
     {
         public readonly string? AcceleratorId;
         /// <summary>
-        /// A list of Endpoint Group Ip Address Cidr Blocks. Each element contains the following attributes:
+        /// A list of Endpoint Group Ip Address Cidr Blocks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockResult> EndpointGroupIpAddressCidrBlocks;
         /// <summary>
-        /// The region ID of the endpoint group.
+        /// (String) The region ID of the endpoint group.
         /// </summary>
         public readonly string EndpointGroupRegion;
         /// <summary>

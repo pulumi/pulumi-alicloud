@@ -14,17 +14,17 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetConfigsConfig struct {
-	// Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
+	// (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
 	Code string `pulumi:"code"`
-	// Configure the Number.
+	// (String) Configure the Number.
 	ConfigId string `pulumi:"configId"`
-	// Default Value.
+	// (String) Default Value.
 	DefaultValue string `pulumi:"defaultValue"`
-	// Abnormal Alarm General Description of the Configuration Item.
+	// (String) Abnormal Alarm General Description of the Configuration Item.
 	Description string `pulumi:"description"`
-	// The ID of the Config.
+	// (String) The ID of the Config.
 	Id string `pulumi:"id"`
-	// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+	// (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
 	Value string `pulumi:"value"`
 }
 
@@ -40,17 +40,17 @@ type GetConfigsConfigInput interface {
 }
 
 type GetConfigsConfigArgs struct {
-	// Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
+	// (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
 	Code pulumi.StringInput `pulumi:"code"`
-	// Configure the Number.
+	// (String) Configure the Number.
 	ConfigId pulumi.StringInput `pulumi:"configId"`
-	// Default Value.
+	// (String) Default Value.
 	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
-	// Abnormal Alarm General Description of the Configuration Item.
+	// (String) Abnormal Alarm General Description of the Configuration Item.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Config.
+	// (String) The ID of the Config.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+	// (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -105,32 +105,32 @@ func (o GetConfigsConfigOutput) ToGetConfigsConfigOutputWithContext(ctx context.
 	return o
 }
 
-// Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
+// (String) Abnormal Alarm General Configuration Module by Using the Encoding.Valid values: `accessFailedCnt`, `accessPermissionExprieMaxDays`, `logDatasizeAvgDays`.
 func (o GetConfigsConfigOutput) Code() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigsConfig) string { return v.Code }).(pulumi.StringOutput)
 }
 
-// Configure the Number.
+// (String) Configure the Number.
 func (o GetConfigsConfigOutput) ConfigId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigsConfig) string { return v.ConfigId }).(pulumi.StringOutput)
 }
 
-// Default Value.
+// (String) Default Value.
 func (o GetConfigsConfigOutput) DefaultValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigsConfig) string { return v.DefaultValue }).(pulumi.StringOutput)
 }
 
-// Abnormal Alarm General Description of the Configuration Item.
+// (String) Abnormal Alarm General Description of the Configuration Item.
 func (o GetConfigsConfigOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigsConfig) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Config.
+// (String) The ID of the Config.
 func (o GetConfigsConfigOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigsConfig) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
+// (String) The Specified Exception Alarm Generic by Using the Value. Code Different Values for This Parameter the Specific Meaning of Different.
 func (o GetConfigsConfigOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigsConfig) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -156,27 +156,27 @@ func (o GetConfigsConfigArrayOutput) Index(i pulumi.IntInput) GetConfigsConfigOu
 }
 
 type GetDataLimitsLimit struct {
-	// Whether to enable the log auditing feature.
+	// (Int) Whether to enable the log auditing feature.
 	AuditStatus int `pulumi:"auditStatus"`
-	// The status of the connectivity test between the data asset and SDDP.
+	// (Int) The status of the connectivity test between the data asset and SDDP.
 	CheckStatus int `pulumi:"checkStatus"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	DataLimitId string `pulumi:"dataLimitId"`
-	// The type of the database.
+	// (String) The type of the database.
 	EngineType string `pulumi:"engineType"`
-	// The ID of the Data Limit.
+	// (String) The ID of the Data Limit.
 	Id string `pulumi:"id"`
-	// The name of the service to which the data asset belongs.
+	// (String) The name of the service to which the data asset belongs.
 	LocalName string `pulumi:"localName"`
-	// The retention period of raw logs after you enable the log auditing feature.
+	// (Int) The retention period of raw logs after you enable the log auditing feature.
 	LogStoreDay int `pulumi:"logStoreDay"`
 	// The parent asset ID of the data asset.
 	ParentId string `pulumi:"parentId"`
-	// The port that is used to connect to the database.
+	// (Int) The port that is used to connect to the database.
 	Port int `pulumi:"port"`
 	// The type of the service to which the data asset belongs. Valid values: `MaxCompute`, `OSS`, `RDS`.
 	ResourceType string `pulumi:"resourceType"`
-	// The name of the user who owns the data asset.
+	// (String) The name of the user who owns the data asset.
 	UserName string `pulumi:"userName"`
 }
 
@@ -192,27 +192,27 @@ type GetDataLimitsLimitInput interface {
 }
 
 type GetDataLimitsLimitArgs struct {
-	// Whether to enable the log auditing feature.
+	// (Int) Whether to enable the log auditing feature.
 	AuditStatus pulumi.IntInput `pulumi:"auditStatus"`
-	// The status of the connectivity test between the data asset and SDDP.
+	// (Int) The status of the connectivity test between the data asset and SDDP.
 	CheckStatus pulumi.IntInput `pulumi:"checkStatus"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	DataLimitId pulumi.StringInput `pulumi:"dataLimitId"`
-	// The type of the database.
+	// (String) The type of the database.
 	EngineType pulumi.StringInput `pulumi:"engineType"`
-	// The ID of the Data Limit.
+	// (String) The ID of the Data Limit.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the service to which the data asset belongs.
+	// (String) The name of the service to which the data asset belongs.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// The retention period of raw logs after you enable the log auditing feature.
+	// (Int) The retention period of raw logs after you enable the log auditing feature.
 	LogStoreDay pulumi.IntInput `pulumi:"logStoreDay"`
 	// The parent asset ID of the data asset.
 	ParentId pulumi.StringInput `pulumi:"parentId"`
-	// The port that is used to connect to the database.
+	// (Int) The port that is used to connect to the database.
 	Port pulumi.IntInput `pulumi:"port"`
 	// The type of the service to which the data asset belongs. Valid values: `MaxCompute`, `OSS`, `RDS`.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// The name of the user who owns the data asset.
+	// (String) The name of the user who owns the data asset.
 	UserName pulumi.StringInput `pulumi:"userName"`
 }
 
@@ -267,37 +267,37 @@ func (o GetDataLimitsLimitOutput) ToGetDataLimitsLimitOutputWithContext(ctx cont
 	return o
 }
 
-// Whether to enable the log auditing feature.
+// (Int) Whether to enable the log auditing feature.
 func (o GetDataLimitsLimitOutput) AuditStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) int { return v.AuditStatus }).(pulumi.IntOutput)
 }
 
-// The status of the connectivity test between the data asset and SDDP.
+// (Int) The status of the connectivity test between the data asset and SDDP.
 func (o GetDataLimitsLimitOutput) CheckStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) int { return v.CheckStatus }).(pulumi.IntOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetDataLimitsLimitOutput) DataLimitId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) string { return v.DataLimitId }).(pulumi.StringOutput)
 }
 
-// The type of the database.
+// (String) The type of the database.
 func (o GetDataLimitsLimitOutput) EngineType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) string { return v.EngineType }).(pulumi.StringOutput)
 }
 
-// The ID of the Data Limit.
+// (String) The ID of the Data Limit.
 func (o GetDataLimitsLimitOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the service to which the data asset belongs.
+// (String) The name of the service to which the data asset belongs.
 func (o GetDataLimitsLimitOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// The retention period of raw logs after you enable the log auditing feature.
+// (Int) The retention period of raw logs after you enable the log auditing feature.
 func (o GetDataLimitsLimitOutput) LogStoreDay() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) int { return v.LogStoreDay }).(pulumi.IntOutput)
 }
@@ -307,7 +307,7 @@ func (o GetDataLimitsLimitOutput) ParentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) string { return v.ParentId }).(pulumi.StringOutput)
 }
 
-// The port that is used to connect to the database.
+// (Int) The port that is used to connect to the database.
 func (o GetDataLimitsLimitOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) int { return v.Port }).(pulumi.IntOutput)
 }
@@ -317,7 +317,7 @@ func (o GetDataLimitsLimitOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The name of the user who owns the data asset.
+// (String) The name of the user who owns the data asset.
 func (o GetDataLimitsLimitOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataLimitsLimit) string { return v.UserName }).(pulumi.StringOutput)
 }
@@ -343,24 +343,25 @@ func (o GetDataLimitsLimitArrayOutput) Index(i pulumi.IntInput) GetDataLimitsLim
 }
 
 type GetInstancesInstance struct {
-	// Whether the required RAM authorization is configured.
-	Authed bool   `pulumi:"authed"`
-	Id     string `pulumi:"id"`
-	// The ID of the instance.
+	// (Bool) Whether the required RAM authorization is configured.
+	Authed bool `pulumi:"authed"`
+	// (String) The ID of the instance.
+	Id string `pulumi:"id"`
+	// (String) The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The number of instances.
+	// (String) The number of instances.
 	InstanceNum string `pulumi:"instanceNum"`
-	// Whether the authorized MaxCompute (ODPS) assets.
+	// (Bool) Whether the authorized MaxCompute (ODPS) assets.
 	OdpsSet bool `pulumi:"odpsSet"`
-	// Whether the authorized oss assets.
+	// (Bool) Whether the authorized oss assets.
 	OssBucketSet bool `pulumi:"ossBucketSet"`
-	// The OSS size of the instance.
+	// (String) The OSS size of the instance.
 	OssSize string `pulumi:"ossSize"`
-	// The payment type of the resource. Valid values: `Subscription`.
+	// (String) The payment type of the resource. Valid values: `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// Whether the authorized rds assets.
+	// (Bool) Whether the authorized rds assets.
 	RdsSet bool `pulumi:"rdsSet"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -376,24 +377,25 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// Whether the required RAM authorization is configured.
-	Authed pulumi.BoolInput   `pulumi:"authed"`
-	Id     pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance.
+	// (Bool) Whether the required RAM authorization is configured.
+	Authed pulumi.BoolInput `pulumi:"authed"`
+	// (String) The ID of the instance.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The number of instances.
+	// (String) The number of instances.
 	InstanceNum pulumi.StringInput `pulumi:"instanceNum"`
-	// Whether the authorized MaxCompute (ODPS) assets.
+	// (Bool) Whether the authorized MaxCompute (ODPS) assets.
 	OdpsSet pulumi.BoolInput `pulumi:"odpsSet"`
-	// Whether the authorized oss assets.
+	// (Bool) Whether the authorized oss assets.
 	OssBucketSet pulumi.BoolInput `pulumi:"ossBucketSet"`
-	// The OSS size of the instance.
+	// (String) The OSS size of the instance.
 	OssSize pulumi.StringInput `pulumi:"ossSize"`
-	// The payment type of the resource. Valid values: `Subscription`.
+	// (String) The payment type of the resource. Valid values: `Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Whether the authorized rds assets.
+	// (Bool) Whether the authorized rds assets.
 	RdsSet pulumi.BoolInput `pulumi:"rdsSet"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -448,51 +450,52 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// Whether the required RAM authorization is configured.
+// (Bool) Whether the required RAM authorization is configured.
 func (o GetInstancesInstanceOutput) Authed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.Authed }).(pulumi.BoolOutput)
 }
 
+// (String) The ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The number of instances.
+// (String) The number of instances.
 func (o GetInstancesInstanceOutput) InstanceNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceNum }).(pulumi.StringOutput)
 }
 
-// Whether the authorized MaxCompute (ODPS) assets.
+// (Bool) Whether the authorized MaxCompute (ODPS) assets.
 func (o GetInstancesInstanceOutput) OdpsSet() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.OdpsSet }).(pulumi.BoolOutput)
 }
 
-// Whether the authorized oss assets.
+// (Bool) Whether the authorized oss assets.
 func (o GetInstancesInstanceOutput) OssBucketSet() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.OssBucketSet }).(pulumi.BoolOutput)
 }
 
-// The OSS size of the instance.
+// (String) The OSS size of the instance.
 func (o GetInstancesInstanceOutput) OssSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.OssSize }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource. Valid values: `Subscription`.
+// (String) The payment type of the resource. Valid values: `Subscription`.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Whether the authorized rds assets.
+// (Bool) Whether the authorized rds assets.
 func (o GetInstancesInstanceOutput) RdsSet() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.RdsSet }).(pulumi.BoolOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -520,47 +523,47 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 type GetRulesRule struct {
 	// Sensitive Data Identification Rules for the Type of. Valid values:
 	Category int `pulumi:"category"`
-	// Sensitive Data Identification Rules Belongs Type Name.
+	// (String) Sensitive Data Identification Rules Belongs Type Name.
 	CategoryName string `pulumi:"categoryName"`
-	// Sensitive Data Identification Rules the Content.
+	// (String) Sensitive Data Identification Rules the Content.
 	Content string `pulumi:"content"`
-	// The Content Classification.
+	// The content category. Supported values:
 	ContentCategory string `pulumi:"contentCategory"`
-	// Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+	// (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
 	CreateTime string `pulumi:"createTime"`
 	// Sensitive Data Identification Rules of Type. Valid values:
 	CustomType int `pulumi:"customType"`
-	// Sensitive Data Identification a Description of the Rule Information.
+	// (String) Sensitive Data Identification a Description of the Rule Information.
 	Description string `pulumi:"description"`
-	// Sensitive Data Identification Rules, Founder of Account Display Name.
+	// (String) Sensitive Data Identification Rules, Founder of Account Display Name.
 	DisplayName string `pulumi:"displayName"`
-	// Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+	// (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
 	GmtModified string `pulumi:"gmtModified"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	Id string `pulumi:"id"`
-	// Sensitive Data Identification Rules, Founder Of Account Login.
+	// (String) Sensitive Data Identification Rules, Founder Of Account Login.
 	LoginName string `pulumi:"loginName"`
-	// The Primary Key.
+	// (String) The Primary Key.
 	MajorKey string `pulumi:"majorKey"`
 	// The name of rule.
 	Name string `pulumi:"name"`
-	// Product Code.
+	// (String) Product Code.
 	ProductCode string `pulumi:"productCode"`
 	// Product ID. Valid values:
 	ProductId string `pulumi:"productId"`
 	// Sensitive Data Identification Rules of Risk Level ID. Valid values:
 	RiskLevelId string `pulumi:"riskLevelId"`
-	// Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+	// (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
 	RiskLevelName string `pulumi:"riskLevelName"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	RuleId string `pulumi:"ruleId"`
-	// Triggered the Alarm Conditions.
+	// (String) Triggered the Alarm Conditions.
 	StatExpress string `pulumi:"statExpress"`
-	// Sensitive Data Identification Rules Detection State of.
+	// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
 	Status int `pulumi:"status"`
-	// The Target.
+	// (String) The Target.
 	Target string `pulumi:"target"`
-	// The User ID.
+	// (String) The User ID.
 	UserId string `pulumi:"userId"`
 	// The Level of Risk. Valid values:
 	WarnLevel int `pulumi:"warnLevel"`
@@ -580,47 +583,47 @@ type GetRulesRuleInput interface {
 type GetRulesRuleArgs struct {
 	// Sensitive Data Identification Rules for the Type of. Valid values:
 	Category pulumi.IntInput `pulumi:"category"`
-	// Sensitive Data Identification Rules Belongs Type Name.
+	// (String) Sensitive Data Identification Rules Belongs Type Name.
 	CategoryName pulumi.StringInput `pulumi:"categoryName"`
-	// Sensitive Data Identification Rules the Content.
+	// (String) Sensitive Data Identification Rules the Content.
 	Content pulumi.StringInput `pulumi:"content"`
-	// The Content Classification.
+	// The content category. Supported values:
 	ContentCategory pulumi.StringInput `pulumi:"contentCategory"`
-	// Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+	// (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// Sensitive Data Identification Rules of Type. Valid values:
 	CustomType pulumi.IntInput `pulumi:"customType"`
-	// Sensitive Data Identification a Description of the Rule Information.
+	// (String) Sensitive Data Identification a Description of the Rule Information.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Sensitive Data Identification Rules, Founder of Account Display Name.
+	// (String) Sensitive Data Identification Rules, Founder of Account Display Name.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+	// (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The ID of the Rule.
+	// (String) The ID of the Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Sensitive Data Identification Rules, Founder Of Account Login.
+	// (String) Sensitive Data Identification Rules, Founder Of Account Login.
 	LoginName pulumi.StringInput `pulumi:"loginName"`
-	// The Primary Key.
+	// (String) The Primary Key.
 	MajorKey pulumi.StringInput `pulumi:"majorKey"`
 	// The name of rule.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Product Code.
+	// (String) Product Code.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
 	// Product ID. Valid values:
 	ProductId pulumi.StringInput `pulumi:"productId"`
 	// Sensitive Data Identification Rules of Risk Level ID. Valid values:
 	RiskLevelId pulumi.StringInput `pulumi:"riskLevelId"`
-	// Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+	// (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
 	RiskLevelName pulumi.StringInput `pulumi:"riskLevelName"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
-	// Triggered the Alarm Conditions.
+	// (String) Triggered the Alarm Conditions.
 	StatExpress pulumi.StringInput `pulumi:"statExpress"`
-	// Sensitive Data Identification Rules Detection State of.
+	// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
 	Status pulumi.IntInput `pulumi:"status"`
-	// The Target.
+	// (String) The Target.
 	Target pulumi.StringInput `pulumi:"target"`
-	// The User ID.
+	// (String) The User ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
 	// The Level of Risk. Valid values:
 	WarnLevel pulumi.IntInput `pulumi:"warnLevel"`
@@ -682,22 +685,22 @@ func (o GetRulesRuleOutput) Category() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRule) int { return v.Category }).(pulumi.IntOutput)
 }
 
-// Sensitive Data Identification Rules Belongs Type Name.
+// (String) Sensitive Data Identification Rules Belongs Type Name.
 func (o GetRulesRuleOutput) CategoryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.CategoryName }).(pulumi.StringOutput)
 }
 
-// Sensitive Data Identification Rules the Content.
+// (String) Sensitive Data Identification Rules the Content.
 func (o GetRulesRuleOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The Content Classification.
+// The content category. Supported values:
 func (o GetRulesRuleOutput) ContentCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ContentCategory }).(pulumi.StringOutput)
 }
 
-// Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+// (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
 func (o GetRulesRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -707,32 +710,32 @@ func (o GetRulesRuleOutput) CustomType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRule) int { return v.CustomType }).(pulumi.IntOutput)
 }
 
-// Sensitive Data Identification a Description of the Rule Information.
+// (String) Sensitive Data Identification a Description of the Rule Information.
 func (o GetRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Sensitive Data Identification Rules, Founder of Account Display Name.
+// (String) Sensitive Data Identification Rules, Founder of Account Display Name.
 func (o GetRulesRuleOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+// (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
 func (o GetRulesRuleOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The ID of the Rule.
+// (String) The ID of the Rule.
 func (o GetRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Sensitive Data Identification Rules, Founder Of Account Login.
+// (String) Sensitive Data Identification Rules, Founder Of Account Login.
 func (o GetRulesRuleOutput) LoginName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.LoginName }).(pulumi.StringOutput)
 }
 
-// The Primary Key.
+// (String) The Primary Key.
 func (o GetRulesRuleOutput) MajorKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.MajorKey }).(pulumi.StringOutput)
 }
@@ -742,7 +745,7 @@ func (o GetRulesRuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Product Code.
+// (String) Product Code.
 func (o GetRulesRuleOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ProductCode }).(pulumi.StringOutput)
 }
@@ -757,32 +760,32 @@ func (o GetRulesRuleOutput) RiskLevelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RiskLevelId }).(pulumi.StringOutput)
 }
 
-// Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+// (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
 func (o GetRulesRuleOutput) RiskLevelName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RiskLevelName }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetRulesRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// Triggered the Alarm Conditions.
+// (String) Triggered the Alarm Conditions.
 func (o GetRulesRuleOutput) StatExpress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.StatExpress }).(pulumi.StringOutput)
 }
 
-// Sensitive Data Identification Rules Detection State of.
+// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
 func (o GetRulesRuleOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRule) int { return v.Status }).(pulumi.IntOutput)
 }
 
-// The Target.
+// (String) The Target.
 func (o GetRulesRuleOutput) Target() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Target }).(pulumi.StringOutput)
 }
 
-// The User ID.
+// (String) The User ID.
 func (o GetRulesRuleOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.UserId }).(pulumi.StringOutput)
 }

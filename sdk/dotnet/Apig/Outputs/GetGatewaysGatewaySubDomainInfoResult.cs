@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetGatewaysGatewaySubDomainInfoResult
     {
         /// <summary>
-        /// The ID of the secondary domain name for the gateway.
+        /// (String) The ID of the secondary domain name for the gateway.
         /// </summary>
         public readonly string DomainId;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The name of the availability zone for the gateway.
+        /// (String) The name of the availability zone for the gateway.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Network type:.
+        /// (String) Network type:.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The protocol used by the secondary domain name.
+        /// (String) The protocol used by the secondary domain name.
         /// </summary>
         public readonly string Protocol;
 

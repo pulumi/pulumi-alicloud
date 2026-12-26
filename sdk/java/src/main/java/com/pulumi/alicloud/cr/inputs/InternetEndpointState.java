@@ -48,14 +48,14 @@ public final class InternetEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the Internet endpoint.
+     * (String) The status of the Internet endpoint.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Internet endpoint.
+     * @return (String) The status of the Internet endpoint.
      * 
      */
     public Optional<Output<String>> status() {
@@ -141,7 +141,7 @@ public final class InternetEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the Internet endpoint.
+         * @param status (String) The status of the Internet endpoint.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class InternetEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the Internet endpoint.
+         * @param status (String) The status of the Internet endpoint.
          * 
          * @return builder
          * 

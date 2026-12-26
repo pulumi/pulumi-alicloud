@@ -60,7 +60,7 @@ class GetEnvironmentsResult:
     @pulumi.getter(name="environmentType")
     def environment_type(self) -> Optional[_builtins.str]:
         """
-        The type of the environment instance.
+        (String) The type of the environment instance.
         """
         return pulumi.get(self, "environment_type")
 
@@ -68,7 +68,7 @@ class GetEnvironmentsResult:
     @pulumi.getter
     def environments(self) -> Sequence['outputs.GetEnvironmentsEnvironmentResult']:
         """
-        A list of ARMS Environments. Each element contains the following attributes:
+        A list of ARMS Environments.
         """
         return pulumi.get(self, "environments")
 
@@ -94,7 +94,7 @@ class GetEnvironmentsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ARMS Environment names.
+        (List) A list of ARMS Environment names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetEnvironmentsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -115,7 +115,7 @@ class GetEnvironmentsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the environment resource.
+        (Map) The tags of the environment resource.
         """
         return pulumi.get(self, "tags")
 

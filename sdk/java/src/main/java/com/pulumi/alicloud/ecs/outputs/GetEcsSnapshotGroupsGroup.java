@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEcsSnapshotGroupsGroup {
     /**
-     * @return The description of the snapshot-consistent group.
+     * @return (String) The description of the snapshot-consistent group.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Snapshot Group.
+     * @return (String) The ID of the Snapshot Group.
      * 
      */
     private String id;
@@ -28,12 +28,12 @@ public final class GetEcsSnapshotGroupsGroup {
      */
     private String instanceId;
     /**
-     * @return The ID of the resource group to which the snapshot consistency group belongs.
+     * @return (String) The ID of the resource group to which the snapshot consistency group belongs.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String snapshotGroupId;
@@ -43,26 +43,26 @@ public final class GetEcsSnapshotGroupsGroup {
      */
     private String snapshotGroupName;
     /**
-     * @return The status of the resource.
+     * @return The state of snapshot-consistent group. Valid Values: `accomplished`, `failed` and `progressing`.
      * 
      */
     private String status;
     /**
-     * @return List of label key-value pairs.
+     * @return A mapping of tags to assign to the snapshot group.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetEcsSnapshotGroupsGroup() {}
     /**
-     * @return The description of the snapshot-consistent group.
+     * @return (String) The description of the snapshot-consistent group.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Snapshot Group.
+     * @return (String) The ID of the Snapshot Group.
      * 
      */
     public String id() {
@@ -76,14 +76,14 @@ public final class GetEcsSnapshotGroupsGroup {
         return this.instanceId;
     }
     /**
-     * @return The ID of the resource group to which the snapshot consistency group belongs.
+     * @return (String) The ID of the resource group to which the snapshot consistency group belongs.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String snapshotGroupId() {
@@ -97,14 +97,14 @@ public final class GetEcsSnapshotGroupsGroup {
         return this.snapshotGroupName;
     }
     /**
-     * @return The status of the resource.
+     * @return The state of snapshot-consistent group. Valid Values: `accomplished`, `failed` and `progressing`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return List of label key-value pairs.
+     * @return A mapping of tags to assign to the snapshot group.
      * 
      */
     public Map<String,String> tags() {

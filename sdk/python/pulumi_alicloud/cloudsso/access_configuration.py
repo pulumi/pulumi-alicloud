@@ -36,7 +36,7 @@ class AccessConfigurationArgs:
         :param pulumi.Input[_builtins.str] description: The description of the access configuration. The description can be up to `1024` characters in length.
         :param pulumi.Input[_builtins.bool] force_remove_permission_policies: This parameter is used to force deletion `permission_policies`. Valid Value: `true`, `false`.
                
-               * **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+               > **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         :param pulumi.Input[Sequence[pulumi.Input['AccessConfigurationPermissionPolicyArgs']]] permission_policies: The Policy List. See `permission_policies` below.
         :param pulumi.Input[_builtins.str] relay_state: The RelayState of the Access Configuration, Cloud SSO users use this access configuration to access the RD account, the initial access page address. Must be the Alibaba Cloud console page, the default is the console home page.
         :param pulumi.Input[_builtins.int] session_duration: The SessionDuration of the Access Configuration. Unit: Seconds. Valid values: `900` to `43200`.
@@ -96,7 +96,7 @@ class AccessConfigurationArgs:
         """
         This parameter is used to force deletion `permission_policies`. Valid Value: `true`, `false`.
 
-        * **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+        > **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         """
         return pulumi.get(self, "force_remove_permission_policies")
 
@@ -155,13 +155,13 @@ class _AccessConfigurationState:
         """
         Input properties used for looking up and filtering AccessConfiguration resources.
 
-        :param pulumi.Input[_builtins.str] access_configuration_id: The ID of the Access Configuration.
+        :param pulumi.Input[_builtins.str] access_configuration_id: (String) The ID of the Access Configuration.
         :param pulumi.Input[_builtins.str] access_configuration_name: The name of the access configuration. The name can be up to `32` characters long and can contain letters, digits, and hyphens (-).
         :param pulumi.Input[_builtins.str] description: The description of the access configuration. The description can be up to `1024` characters in length.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
         :param pulumi.Input[_builtins.bool] force_remove_permission_policies: This parameter is used to force deletion `permission_policies`. Valid Value: `true`, `false`.
                
-               * **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+               > **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         :param pulumi.Input[Sequence[pulumi.Input['AccessConfigurationPermissionPolicyArgs']]] permission_policies: The Policy List. See `permission_policies` below.
         :param pulumi.Input[_builtins.str] relay_state: The RelayState of the Access Configuration, Cloud SSO users use this access configuration to access the RD account, the initial access page address. Must be the Alibaba Cloud console page, the default is the console home page.
         :param pulumi.Input[_builtins.int] session_duration: The SessionDuration of the Access Configuration. Unit: Seconds. Valid values: `900` to `43200`.
@@ -187,7 +187,7 @@ class _AccessConfigurationState:
     @pulumi.getter(name="accessConfigurationId")
     def access_configuration_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Access Configuration.
+        (String) The ID of the Access Configuration.
         """
         return pulumi.get(self, "access_configuration_id")
 
@@ -237,7 +237,7 @@ class _AccessConfigurationState:
         """
         This parameter is used to force deletion `permission_policies`. Valid Value: `true`, `false`.
 
-        * **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+        > **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         """
         return pulumi.get(self, "force_remove_permission_policies")
 
@@ -356,7 +356,7 @@ class AccessConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
         :param pulumi.Input[_builtins.bool] force_remove_permission_policies: This parameter is used to force deletion `permission_policies`. Valid Value: `true`, `false`.
                
-               * **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+               > **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessConfigurationPermissionPolicyArgs', 'AccessConfigurationPermissionPolicyArgsDict', 'outputs.AccessConfigurationPermissionPolicy']]]] permission_policies: The Policy List. See `permission_policies` below.
         :param pulumi.Input[_builtins.str] relay_state: The RelayState of the Access Configuration, Cloud SSO users use this access configuration to access the RD account, the initial access page address. Must be the Alibaba Cloud console page, the default is the console home page.
         :param pulumi.Input[_builtins.int] session_duration: The SessionDuration of the Access Configuration. Unit: Seconds. Valid values: `900` to `43200`.
@@ -488,13 +488,13 @@ class AccessConfiguration(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_configuration_id: The ID of the Access Configuration.
+        :param pulumi.Input[_builtins.str] access_configuration_id: (String) The ID of the Access Configuration.
         :param pulumi.Input[_builtins.str] access_configuration_name: The name of the access configuration. The name can be up to `32` characters long and can contain letters, digits, and hyphens (-).
         :param pulumi.Input[_builtins.str] description: The description of the access configuration. The description can be up to `1024` characters in length.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
         :param pulumi.Input[_builtins.bool] force_remove_permission_policies: This parameter is used to force deletion `permission_policies`. Valid Value: `true`, `false`.
                
-               * **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+               > **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessConfigurationPermissionPolicyArgs', 'AccessConfigurationPermissionPolicyArgsDict', 'outputs.AccessConfigurationPermissionPolicy']]]] permission_policies: The Policy List. See `permission_policies` below.
         :param pulumi.Input[_builtins.str] relay_state: The RelayState of the Access Configuration, Cloud SSO users use this access configuration to access the RD account, the initial access page address. Must be the Alibaba Cloud console page, the default is the console home page.
         :param pulumi.Input[_builtins.int] session_duration: The SessionDuration of the Access Configuration. Unit: Seconds. Valid values: `900` to `43200`.
@@ -539,7 +539,7 @@ class AccessConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="accessConfigurationId")
     def access_configuration_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Access Configuration.
+        (String) The ID of the Access Configuration.
         """
         return pulumi.get(self, "access_configuration_id")
 
@@ -573,7 +573,7 @@ class AccessConfiguration(pulumi.CustomResource):
         """
         This parameter is used to force deletion `permission_policies`. Valid Value: `true`, `false`.
 
-        * **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+        > **NOTE:** The `permission_policies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
         """
         return pulumi.get(self, "force_remove_permission_policies")
 

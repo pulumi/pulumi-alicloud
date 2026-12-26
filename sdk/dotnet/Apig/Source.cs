@@ -32,8 +32,6 @@ namespace Pulumi.AliCloud.Apig
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     // The ID of an existing ACK cluster used as the gateway service source
-    ///     var clusterId = config.Require("clusterId");
     ///     var @default = new AliCloud.Vpc.Network("default", new()
     ///     {
     ///         VpcName = name,
@@ -46,6 +44,27 @@ namespace Pulumi.AliCloud.Apig
     ///         VpcId = @default.Id,
     ///         ZoneId = "cn-hangzhou-i",
     ///         CidrBlock = "10.0.0.0/24",
+    ///     });
+    /// 
+    ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
+    ///     {
+    ///         SecurityGroupName = name,
+    ///         VpcId = @default.Id,
+    ///     });
+    /// 
+    ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
+    ///     {
+    ///         Name = name,
+    ///         ClusterSpec = "ack.pro.small",
+    ///         VswitchIds = new[]
+    ///         {
+    ///             defaultSwitch.Id,
+    ///         },
+    ///         PodCidr = "172.16.0.0/16",
+    ///         ServiceCidr = "172.23.0.0/16",
+    ///         SlbInternetEnabled = true,
+    ///         NewNatGateway = true,
+    ///         DeletionProtection = false,
     ///     });
     /// 
     ///     var defaultGateway = new AliCloud.Apig.Gateway("default", new()
@@ -86,7 +105,19 @@ namespace Pulumi.AliCloud.Apig
     ///         GatewayId = defaultGateway.Id,
     ///         K8sSourceInfo = new AliCloud.Apig.Inputs.SourceK8sSourceInfoArgs
     ///         {
-    ///             ClusterId = clusterId,
+    ///             ClusterId = defaultManagedKubernetes.Id,
+    ///             AuthorizeSecurityGroupRules = new[]
+    ///             {
+    ///                 new AliCloud.Apig.Inputs.SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs
+    ///                 {
+    ///                     SecurityGroupId = defaultSecurityGroup.Id,
+    ///                     PortRanges = new[]
+    ///                     {
+    ///                         "8080/8082",
+    ///                     },
+    ///                     Description = "Allow gateway access",
+    ///                 },
+    ///             },
     ///         },
     ///     });
     /// 
@@ -99,6 +130,8 @@ namespace Pulumi.AliCloud.Apig
     /// 
     /// APIG Source can be imported using the id, e.g.
     /// 
+    /// GetSource does not return `AuthorizeSecurityGroupRules`. If you add non-empty rules after import, the next plan proposes to destroy and replace the Source because the rules are `ForceNew`. Review the plan and arrange a replacement window before applying it.
+    /// 
     /// ```sh
     /// $ pulumi import alicloud:apig/source:Source example &lt;source_id&gt;
     /// ```
@@ -107,19 +140,19 @@ namespace Pulumi.AliCloud.Apig
     public partial class Source : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The reason for the association status.
+        /// (String) The reason for the association status.
         /// </summary>
         [Output("associationReason")]
         public Output<string> AssociationReason { get; private set; } = null!;
 
         /// <summary>
-        /// The association status of the source.
+        /// (String) The association status of the source.
         /// </summary>
         [Output("associationStatus")]
         public Output<string> AssociationStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The creation timestamp of the source.
+        /// (Int) The creation timestamp of the source.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -149,7 +182,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the source.
+        /// (String) The name of the source.
         /// </summary>
         [Output("sourceName")]
         public Output<string> SourceName { get; private set; } = null!;
@@ -161,7 +194,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// The update timestamp of the source.
+        /// (Int) The update timestamp of the source.
         /// </summary>
         [Output("updateTime")]
         public Output<int> UpdateTime { get; private set; } = null!;
@@ -251,19 +284,19 @@ namespace Pulumi.AliCloud.Apig
     public sealed class SourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The reason for the association status.
+        /// (String) The reason for the association status.
         /// </summary>
         [Input("associationReason")]
         public Input<string>? AssociationReason { get; set; }
 
         /// <summary>
-        /// The association status of the source.
+        /// (String) The association status of the source.
         /// </summary>
         [Input("associationStatus")]
         public Input<string>? AssociationStatus { get; set; }
 
         /// <summary>
-        /// The creation timestamp of the source.
+        /// (Int) The creation timestamp of the source.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -293,7 +326,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The name of the source.
+        /// (String) The name of the source.
         /// </summary>
         [Input("sourceName")]
         public Input<string>? SourceName { get; set; }
@@ -305,7 +338,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// The update timestamp of the source.
+        /// (Int) The update timestamp of the source.
         /// </summary>
         [Input("updateTime")]
         public Input<int>? UpdateTime { get; set; }

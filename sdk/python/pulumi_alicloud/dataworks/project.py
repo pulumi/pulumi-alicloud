@@ -38,7 +38,7 @@ class ProjectArgs:
         :param pulumi.Input[_builtins.bool] dev_environment_enabled: Is Development Environment Enabled
         :param pulumi.Input[_builtins.bool] dev_role_disabled: Is Development Role Disabled
         :param pulumi.Input[_builtins.str] resource_group_id: Aliyun Resource Group Id
-        :param pulumi.Input[_builtins.str] status: Workspace Status
+        :param pulumi.Input[_builtins.str] status: Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Aliyun Resource Tag
         """
         pulumi.set(__self__, "display_name", display_name)
@@ -145,7 +145,7 @@ class ProjectArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace Status
+        Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         """
         return pulumi.get(self, "status")
 
@@ -188,7 +188,7 @@ class _ProjectState:
         :param pulumi.Input[_builtins.bool] pai_task_enabled: Create PAI Workspace Together
         :param pulumi.Input[_builtins.str] project_name: Workspace Name
         :param pulumi.Input[_builtins.str] resource_group_id: Aliyun Resource Group Id
-        :param pulumi.Input[_builtins.str] status: Workspace Status
+        :param pulumi.Input[_builtins.str] status: Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Aliyun Resource Tag
         """
         if description is not None:
@@ -298,7 +298,7 @@ class _ProjectState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace Status
+        Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         """
         return pulumi.get(self, "status")
 
@@ -390,7 +390,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] pai_task_enabled: Create PAI Workspace Together
         :param pulumi.Input[_builtins.str] project_name: Workspace Name
         :param pulumi.Input[_builtins.str] resource_group_id: Aliyun Resource Group Id
-        :param pulumi.Input[_builtins.str] status: Workspace Status
+        :param pulumi.Input[_builtins.str] status: Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Aliyun Resource Tag
         """
         ...
@@ -526,7 +526,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] pai_task_enabled: Create PAI Workspace Together
         :param pulumi.Input[_builtins.str] project_name: Workspace Name
         :param pulumi.Input[_builtins.str] resource_group_id: Aliyun Resource Group Id
-        :param pulumi.Input[_builtins.str] status: Workspace Status
+        :param pulumi.Input[_builtins.str] status: Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Aliyun Resource Tag
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -628,7 +628,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Workspace Status
+        Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
         """
         return pulumi.get(self, "status")
 

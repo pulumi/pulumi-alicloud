@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Oss.Inputs
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `Encryption` below.
+        /// The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `Encryption` below.
         /// </summary>
         [Input("encryption")]
         public Input<Inputs.BucketInventoryDestinationOssBucketDestinationEncryptionArgs>? Encryption { get; set; }

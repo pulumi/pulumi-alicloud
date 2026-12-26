@@ -11,87 +11,87 @@ import java.util.Objects;
 @CustomType
 public final class GetKeysKey {
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the key.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the key.
      * 
      */
     private String arn;
     /**
-     * @return (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+     * @return (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
      * 
      */
     private String automaticRotation;
     /**
-     * @return Creation date of key.
+     * @return (String) Creation date of key.
      * 
      */
     private String creationDate;
     /**
-     * @return The owner of the key.
+     * @return (String) The owner of the key.
      * 
      */
     private String creator;
     /**
-     * @return Deletion date of key.
+     * @return (String) Deletion date of key.
      * 
      */
     private String deleteDate;
     /**
-     * @return Description of the key.
+     * @return (String) Description of the key.
      * 
      */
     private String description;
     /**
-     * @return ID of the key.
+     * @return (String) ID of the key.
      * 
      */
     private String id;
     /**
-     * @return (Available in 1.123.1+)  ID of the key.
+     * @return (String, Available in 1.123.1+)  ID of the key.
      * 
      */
     private String keyId;
     /**
-     * @return (Available in 1.123.1+)  The type of the CMK.
+     * @return (String, Available in 1.123.1+)  The type of the CMK.
      * 
      */
     private String keySpec;
     /**
-     * @return (Available in 1.123.1+)  The usage of CMK.
+     * @return (String, Available in 1.123.1+)  The usage of CMK.
      * 
      */
     private String keyUsage;
     /**
-     * @return (Available in 1.123.1+)  The date and time the last rotation was performed.
+     * @return (String, Available in 1.123.1+)  The date and time the last rotation was performed.
      * 
      */
     private String lastRotationDate;
     /**
-     * @return (Available in 1.123.1+)  The time and date the key material for the CMK expires.
+     * @return (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
      * 
      */
     private String materialExpireTime;
     /**
-     * @return (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+     * @return (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
      * 
      */
     private String nextRotationDate;
     /**
-     * @return (Available in 1.123.1+)  The source of the key material for the CMK.
+     * @return (String, Available in 1.123.1+)  The source of the key material for the CMK.
      * 
      */
     private String origin;
     /**
-     * @return (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+     * @return (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
      * 
      */
     private String primaryKeyVersion;
     /**
-     * @return (Available in 1.123.1+)  The protection level of the CMK.
+     * @return (String, Available in 1.123.1+)  The protection level of the CMK.
      * 
      */
     private String protectionLevel;
     /**
-     * @return (Available in 1.123.1+)  The period of automatic key rotation.
+     * @return (String, Available in 1.123.1+)  The period of automatic key rotation.
      * 
      */
     private String rotationInterval;
@@ -103,119 +103,119 @@ public final class GetKeysKey {
 
     private GetKeysKey() {}
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the key.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the key.
      * 
      */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+     * @return (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
      * 
      */
     public String automaticRotation() {
         return this.automaticRotation;
     }
     /**
-     * @return Creation date of key.
+     * @return (String) Creation date of key.
      * 
      */
     public String creationDate() {
         return this.creationDate;
     }
     /**
-     * @return The owner of the key.
+     * @return (String) The owner of the key.
      * 
      */
     public String creator() {
         return this.creator;
     }
     /**
-     * @return Deletion date of key.
+     * @return (String) Deletion date of key.
      * 
      */
     public String deleteDate() {
         return this.deleteDate;
     }
     /**
-     * @return Description of the key.
+     * @return (String) Description of the key.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return ID of the key.
+     * @return (String) ID of the key.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available in 1.123.1+)  ID of the key.
+     * @return (String, Available in 1.123.1+)  ID of the key.
      * 
      */
     public String keyId() {
         return this.keyId;
     }
     /**
-     * @return (Available in 1.123.1+)  The type of the CMK.
+     * @return (String, Available in 1.123.1+)  The type of the CMK.
      * 
      */
     public String keySpec() {
         return this.keySpec;
     }
     /**
-     * @return (Available in 1.123.1+)  The usage of CMK.
+     * @return (String, Available in 1.123.1+)  The usage of CMK.
      * 
      */
     public String keyUsage() {
         return this.keyUsage;
     }
     /**
-     * @return (Available in 1.123.1+)  The date and time the last rotation was performed.
+     * @return (String, Available in 1.123.1+)  The date and time the last rotation was performed.
      * 
      */
     public String lastRotationDate() {
         return this.lastRotationDate;
     }
     /**
-     * @return (Available in 1.123.1+)  The time and date the key material for the CMK expires.
+     * @return (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
      * 
      */
     public String materialExpireTime() {
         return this.materialExpireTime;
     }
     /**
-     * @return (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+     * @return (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
      * 
      */
     public String nextRotationDate() {
         return this.nextRotationDate;
     }
     /**
-     * @return (Available in 1.123.1+)  The source of the key material for the CMK.
+     * @return (String, Available in 1.123.1+)  The source of the key material for the CMK.
      * 
      */
     public String origin() {
         return this.origin;
     }
     /**
-     * @return (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+     * @return (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
      * 
      */
     public String primaryKeyVersion() {
         return this.primaryKeyVersion;
     }
     /**
-     * @return (Available in 1.123.1+)  The protection level of the CMK.
+     * @return (String, Available in 1.123.1+)  The protection level of the CMK.
      * 
      */
     public String protectionLevel() {
         return this.protectionLevel;
     }
     /**
-     * @return (Available in 1.123.1+)  The period of automatic key rotation.
+     * @return (String, Available in 1.123.1+)  The period of automatic key rotation.
      * 
      */
     public String rotationInterval() {

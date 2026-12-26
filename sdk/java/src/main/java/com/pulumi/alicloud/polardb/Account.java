@@ -30,6 +30,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** The DynamoDB type account does not support deletion. When destroying the Terraform resource, the DynamoDB account will be removed from state but not deleted from the cloud.
  * 
+ * &gt; **NOTE:** The password source (`accountPassword`, `accountPasswordWo` or `kmsEncryptedPassword`) and the write-only companion `accountPasswordWoVersion` are not returned by the API and must be manually configured after import.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -112,6 +114,8 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:polardb/account:Account example &lt;db_cluster_id&gt;:&lt;account_name&gt;
  * ```
  * 
+ * After importing, configure a password source (`accountPassword`, `accountPasswordWo` or `kmsEncryptedPassword`) manually; for write-only passwords also configure the matching `accountPasswordWoVersion`.
+ * 
  */
 @ResourceType(type="alicloud:polardb/account:Account")
 public class Account extends com.pulumi.resources.CustomResource {
@@ -170,7 +174,7 @@ public class Account extends com.pulumi.resources.CustomResource {
         return this.accountName;
     }
     /**
-     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
      * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
      * - Be 8 to 32 characters in length.
      * - Special characters include !{@literal @}#$%^&amp;*()_+-=.
@@ -180,7 +184,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> accountPassword;
 
     /**
-     * @return The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+     * @return The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
      * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
      * - Be 8 to 32 characters in length.
      * - Special characters include !{@literal @}#$%^&amp;*()_+-=.
@@ -205,7 +209,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     }
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Export(name="accountPasswordWo", refs={String.class}, tree="[0]")
@@ -213,35 +217,35 @@ public class Account extends com.pulumi.resources.CustomResource {
 
     /**
      * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Output<Optional<String>> accountPasswordWo() {
         return Codegen.optional(this.accountPasswordWo);
     }
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Export(name="accountPasswordWoVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> accountPasswordWoVersion;
 
     /**
-     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Output<Optional<Integer>> accountPasswordWoVersion() {
         return Codegen.optional(this.accountPasswordWoVersion);
     }
     /**
-     * The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+     * The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
      * 
      */
     @Export(name="accountType", refs={String.class}, tree="[0]")
     private Output<String> accountType;
 
     /**
-     * @return The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+     * @return The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
      * 
      */
     public Output<String> accountType() {
@@ -262,28 +266,28 @@ public class Account extends com.pulumi.resources.CustomResource {
         return this.dbClusterId;
     }
     /**
-     * (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+     * (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
      * 
      */
     @Export(name="dynamodbAuthPassword", refs={String.class}, tree="[0]")
     private Output<String> dynamodbAuthPassword;
 
     /**
-     * @return (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+     * @return (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
      * 
      */
     public Output<String> dynamodbAuthPassword() {
         return this.dynamodbAuthPassword;
     }
     /**
-     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Export(name="kmsEncryptedPassword", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> kmsEncryptedPassword;
 
     /**
-     * @return An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * @return An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Output<Optional<String>> kmsEncryptedPassword() {
@@ -304,14 +308,14 @@ public class Account extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsEncryptionContext);
     }
     /**
-     * (Available since v1.265.0) The status of the database account.
+     * (String, Available since v1.265.0) The status of the database account.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.265.0) The status of the database account.
+     * @return (String, Available since v1.265.0) The status of the database account.
      * 
      */
     public Output<String> status() {

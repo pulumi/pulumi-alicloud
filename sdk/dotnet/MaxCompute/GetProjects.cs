@@ -206,12 +206,12 @@ namespace Pulumi.AliCloud.MaxCompute
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Project IDs.
+        /// (List) A list of Project IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Projects.
+        /// (List) A list of name of Projects.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

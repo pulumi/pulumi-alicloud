@@ -320,7 +320,7 @@ func (o DiAlarmRuleNotificationSettingsNotificationChannelArrayOutput) Index(i p
 }
 
 type DiAlarmRuleNotificationSettingsNotificationReceiver struct {
-	// The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+	// The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
 	ReceiverType *string `pulumi:"receiverType"`
 	// Receiver Value List
 	ReceiverValues []string `pulumi:"receiverValues"`
@@ -338,7 +338,7 @@ type DiAlarmRuleNotificationSettingsNotificationReceiverInput interface {
 }
 
 type DiAlarmRuleNotificationSettingsNotificationReceiverArgs struct {
-	// The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+	// The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
 	ReceiverType pulumi.StringPtrInput `pulumi:"receiverType"`
 	// Receiver Value List
 	ReceiverValues pulumi.StringArrayInput `pulumi:"receiverValues"`
@@ -395,7 +395,7 @@ func (o DiAlarmRuleNotificationSettingsNotificationReceiverOutput) ToDiAlarmRule
 	return o
 }
 
-// The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+// The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
 func (o DiAlarmRuleNotificationSettingsNotificationReceiverOutput) ReceiverType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DiAlarmRuleNotificationSettingsNotificationReceiver) *string { return v.ReceiverType }).(pulumi.StringPtrOutput)
 }
@@ -2489,9 +2489,9 @@ func (o DiJobTableMappingArrayOutput) Index(i pulumi.IntInput) DiJobTableMapping
 
 type DiJobTableMappingSourceObjectSelectionRule struct {
 	Action *string `pulumi:"action"`
-	// Expression, such as mysql_table_1
+	// Expression, such as `mysqlTable1`
 	Expression *string `pulumi:"expression"`
-	// Expression type, value range: Exact/Regex
+	// Expression type. Valid values: `Exact`.
 	ExpressionType *string `pulumi:"expressionType"`
 	// Object type, optional enumeration value:
 	//
@@ -2514,9 +2514,9 @@ type DiJobTableMappingSourceObjectSelectionRuleInput interface {
 
 type DiJobTableMappingSourceObjectSelectionRuleArgs struct {
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// Expression, such as mysql_table_1
+	// Expression, such as `mysqlTable1`
 	Expression pulumi.StringPtrInput `pulumi:"expression"`
-	// Expression type, value range: Exact/Regex
+	// Expression type. Valid values: `Exact`.
 	ExpressionType pulumi.StringPtrInput `pulumi:"expressionType"`
 	// Object type, optional enumeration value:
 	//
@@ -2581,12 +2581,12 @@ func (o DiJobTableMappingSourceObjectSelectionRuleOutput) Action() pulumi.String
 	return o.ApplyT(func(v DiJobTableMappingSourceObjectSelectionRule) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// Expression, such as mysql_table_1
+// Expression, such as `mysqlTable1`
 func (o DiJobTableMappingSourceObjectSelectionRuleOutput) Expression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DiJobTableMappingSourceObjectSelectionRule) *string { return v.Expression }).(pulumi.StringPtrOutput)
 }
 
-// Expression type, value range: Exact/Regex
+// Expression type. Valid values: `Exact`.
 func (o DiJobTableMappingSourceObjectSelectionRuleOutput) ExpressionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DiJobTableMappingSourceObjectSelectionRule) *string { return v.ExpressionType }).(pulumi.StringPtrOutput)
 }
@@ -2952,9 +2952,9 @@ func (o DiJobTransformationRuleArrayOutput) Index(i pulumi.IntInput) DiJobTransf
 type ProjectMemberRole struct {
 	// Project Role Code.
 	Code *string `pulumi:"code"`
-	// project role name
+	// (String) project role name
 	Name *string `pulumi:"name"`
-	// project role type
+	// (String) project role type
 	Type *string `pulumi:"type"`
 }
 
@@ -2972,9 +2972,9 @@ type ProjectMemberRoleInput interface {
 type ProjectMemberRoleArgs struct {
 	// Project Role Code.
 	Code pulumi.StringPtrInput `pulumi:"code"`
-	// project role name
+	// (String) project role name
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// project role type
+	// (String) project role type
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -3034,12 +3034,12 @@ func (o ProjectMemberRoleOutput) Code() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectMemberRole) *string { return v.Code }).(pulumi.StringPtrOutput)
 }
 
-// project role name
+// (String) project role name
 func (o ProjectMemberRoleOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectMemberRole) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// project role type
+// (String) project role type
 func (o ProjectMemberRoleOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectMemberRole) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -3065,10 +3065,11 @@ func (o ProjectMemberRoleArrayOutput) Index(i pulumi.IntInput) ProjectMemberRole
 }
 
 type GetFoldersFolder struct {
+	// (String) The ID of the Folder.
 	FolderId string `pulumi:"folderId"`
-	// Folder Path.
+	// (String) Folder Path.
 	FolderPath string `pulumi:"folderPath"`
-	// The Folder ID.
+	// (String) The Folder ID.
 	Id string `pulumi:"id"`
 	// The ID of the project.
 	ProjectId string `pulumi:"projectId"`
@@ -3086,10 +3087,11 @@ type GetFoldersFolderInput interface {
 }
 
 type GetFoldersFolderArgs struct {
+	// (String) The ID of the Folder.
 	FolderId pulumi.StringInput `pulumi:"folderId"`
-	// Folder Path.
+	// (String) Folder Path.
 	FolderPath pulumi.StringInput `pulumi:"folderPath"`
-	// The Folder ID.
+	// (String) The Folder ID.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the project.
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
@@ -3146,16 +3148,17 @@ func (o GetFoldersFolderOutput) ToGetFoldersFolderOutputWithContext(ctx context.
 	return o
 }
 
+// (String) The ID of the Folder.
 func (o GetFoldersFolderOutput) FolderId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFoldersFolder) string { return v.FolderId }).(pulumi.StringOutput)
 }
 
-// Folder Path.
+// (String) Folder Path.
 func (o GetFoldersFolderOutput) FolderPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFoldersFolder) string { return v.FolderPath }).(pulumi.StringOutput)
 }
 
-// The Folder ID.
+// (String) The Folder ID.
 func (o GetFoldersFolderOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFoldersFolder) string { return v.Id }).(pulumi.StringOutput)
 }

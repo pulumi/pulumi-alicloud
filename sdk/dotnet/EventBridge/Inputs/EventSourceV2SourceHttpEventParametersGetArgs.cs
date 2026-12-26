@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.EventBridge.Inputs
         private InputList<string>? _publicWebHookUrls;
 
         /// <summary>
-        /// The public network request URL.
+        /// (List) The public network request URL.
         /// </summary>
         public InputList<string> PublicWebHookUrls
         {
@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.EventBridge.Inputs
         private InputList<string>? _vpcWebHookUrls;
 
         /// <summary>
-        /// The intranet request URL.
+        /// (List) The intranet request URL.
         /// </summary>
         public InputList<string> VpcWebHookUrls
         {

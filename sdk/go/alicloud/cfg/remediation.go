@@ -124,13 +124,14 @@ type Remediation struct {
 
 	// Rule ID.
 	ConfigRuleId pulumi.StringOutput `pulumi:"configRuleId"`
-	// Execution type, valid values: `Manual`, `Automatic`.
+	// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
 	InvokeType pulumi.StringOutput `pulumi:"invokeType"`
-	// Remediation parameter.
+	// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+	// - `regionId` - (String) The region ID, for example `{regionId}`.
 	Params pulumi.StringOutput `pulumi:"params"`
-	// Remediation ID.
+	// (String) Remediation ID.
 	RemediationId pulumi.StringOutput `pulumi:"remediationId"`
-	// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+	// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
 	RemediationSourceType pulumi.StringOutput `pulumi:"remediationSourceType"`
 	// Remediation template ID.
 	RemediationTemplateId pulumi.StringOutput `pulumi:"remediationTemplateId"`
@@ -187,13 +188,14 @@ func GetRemediation(ctx *pulumi.Context,
 type remediationState struct {
 	// Rule ID.
 	ConfigRuleId *string `pulumi:"configRuleId"`
-	// Execution type, valid values: `Manual`, `Automatic`.
+	// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
 	InvokeType *string `pulumi:"invokeType"`
-	// Remediation parameter.
+	// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+	// - `regionId` - (String) The region ID, for example `{regionId}`.
 	Params *string `pulumi:"params"`
-	// Remediation ID.
+	// (String) Remediation ID.
 	RemediationId *string `pulumi:"remediationId"`
-	// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+	// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
 	RemediationSourceType *string `pulumi:"remediationSourceType"`
 	// Remediation template ID.
 	RemediationTemplateId *string `pulumi:"remediationTemplateId"`
@@ -206,13 +208,14 @@ type remediationState struct {
 type RemediationState struct {
 	// Rule ID.
 	ConfigRuleId pulumi.StringPtrInput
-	// Execution type, valid values: `Manual`, `Automatic`.
+	// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
 	InvokeType pulumi.StringPtrInput
-	// Remediation parameter.
+	// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+	// - `regionId` - (String) The region ID, for example `{regionId}`.
 	Params pulumi.StringPtrInput
-	// Remediation ID.
+	// (String) Remediation ID.
 	RemediationId pulumi.StringPtrInput
-	// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+	// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
 	RemediationSourceType pulumi.StringPtrInput
 	// Remediation template ID.
 	RemediationTemplateId pulumi.StringPtrInput
@@ -235,11 +238,12 @@ func RemediationExists(ctx *pulumi.Context,
 type remediationArgs struct {
 	// Rule ID.
 	ConfigRuleId string `pulumi:"configRuleId"`
-	// Execution type, valid values: `Manual`, `Automatic`.
+	// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
 	InvokeType string `pulumi:"invokeType"`
-	// Remediation parameter.
+	// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+	// - `regionId` - (String) The region ID, for example `{regionId}`.
 	Params string `pulumi:"params"`
-	// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+	// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
 	RemediationSourceType *string `pulumi:"remediationSourceType"`
 	// Remediation template ID.
 	RemediationTemplateId string `pulumi:"remediationTemplateId"`
@@ -253,11 +257,12 @@ type remediationArgs struct {
 type RemediationArgs struct {
 	// Rule ID.
 	ConfigRuleId pulumi.StringInput
-	// Execution type, valid values: `Manual`, `Automatic`.
+	// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
 	InvokeType pulumi.StringInput
-	// Remediation parameter.
+	// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+	// - `regionId` - (String) The region ID, for example `{regionId}`.
 	Params pulumi.StringInput
-	// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+	// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
 	RemediationSourceType pulumi.StringPtrInput
 	// Remediation template ID.
 	RemediationTemplateId pulumi.StringInput
@@ -359,22 +364,23 @@ func (o RemediationOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Remediation) pulumi.StringOutput { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
 
-// Execution type, valid values: `Manual`, `Automatic`.
+// Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
 func (o RemediationOutput) InvokeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Remediation) pulumi.StringOutput { return v.InvokeType }).(pulumi.StringOutput)
 }
 
-// Remediation parameter.
+// The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+// - `regionId` - (String) The region ID, for example `{regionId}`.
 func (o RemediationOutput) Params() pulumi.StringOutput {
 	return o.ApplyT(func(v *Remediation) pulumi.StringOutput { return v.Params }).(pulumi.StringOutput)
 }
 
-// Remediation ID.
+// (String) Remediation ID.
 func (o RemediationOutput) RemediationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Remediation) pulumi.StringOutput { return v.RemediationId }).(pulumi.StringOutput)
 }
 
-// Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+// Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
 func (o RemediationOutput) RemediationSourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Remediation) pulumi.StringOutput { return v.RemediationSourceType }).(pulumi.StringOutput)
 }

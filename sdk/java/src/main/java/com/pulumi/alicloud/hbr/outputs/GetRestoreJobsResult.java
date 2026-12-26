@@ -19,16 +19,52 @@ public final class GetRestoreJobsResult {
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of restore job IDs.
+     * 
+     */
     private List<String> ids;
+    /**
+     * @return A list of Hbr restore jobs.
+     * 
+     */
     private List<GetRestoreJobsJob> jobs;
     private @Nullable String outputFile;
     private @Nullable List<String> restoreIds;
+    /**
+     * @return (String) The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
+     * 
+     */
     private String restoreType;
+    /**
+     * @return (String) The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
+     * 
+     */
     private @Nullable List<String> sourceTypes;
+    /**
+     * @return (String) The status of restore job.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The name of target ofo OSS bucket.
+     * 
+     */
     private @Nullable List<String> targetBuckets;
+    /**
+     * @return (String) The ID of destination file system.
+     * 
+     */
     private @Nullable List<String> targetFileSystemIds;
+    /**
+     * @return (String) The ID of target ECS instance.
+     * 
+     */
     private @Nullable List<String> targetInstanceIds;
+    /**
+     * @return (String) The ID of backup vault.
+     * 
+     */
     private @Nullable List<String> vaultIds;
 
     private GetRestoreJobsResult() {}
@@ -39,9 +75,17 @@ public final class GetRestoreJobsResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of restore job IDs.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return A list of Hbr restore jobs.
+     * 
+     */
     public List<GetRestoreJobsJob> jobs() {
         return this.jobs;
     }
@@ -51,24 +95,52 @@ public final class GetRestoreJobsResult {
     public List<String> restoreIds() {
         return this.restoreIds == null ? List.of() : this.restoreIds;
     }
+    /**
+     * @return (String) The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
+     * 
+     */
     public String restoreType() {
         return this.restoreType;
     }
+    /**
+     * @return (String) The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
+     * 
+     */
     public List<String> sourceTypes() {
         return this.sourceTypes == null ? List.of() : this.sourceTypes;
     }
+    /**
+     * @return (String) The status of restore job.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The name of target ofo OSS bucket.
+     * 
+     */
     public List<String> targetBuckets() {
         return this.targetBuckets == null ? List.of() : this.targetBuckets;
     }
+    /**
+     * @return (String) The ID of destination file system.
+     * 
+     */
     public List<String> targetFileSystemIds() {
         return this.targetFileSystemIds == null ? List.of() : this.targetFileSystemIds;
     }
+    /**
+     * @return (String) The ID of target ECS instance.
+     * 
+     */
     public List<String> targetInstanceIds() {
         return this.targetInstanceIds == null ? List.of() : this.targetInstanceIds;
     }
+    /**
+     * @return (String) The ID of backup vault.
+     * 
+     */
     public List<String> vaultIds() {
         return this.vaultIds == null ? List.of() : this.vaultIds;
     }

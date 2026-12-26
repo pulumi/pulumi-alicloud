@@ -41,28 +41,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:polardb/zonalDbCluster:ZonalDbCluster")
 public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
     /**
-     * Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+     * Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> autoRenewPeriod;
 
     /**
-     * @return Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+     * @return Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
      * 
      */
     public Output<Optional<Integer>> autoRenewPeriod() {
         return Codegen.optional(this.autoRenewPeriod);
     }
     /**
-     * PolarDB zonal cluster latest version.
+     * (String) PolarDB zonal cluster latest version.
      * 
      */
     @Export(name="clusterLatestVersion", refs={String.class}, tree="[0]")
     private Output<String> clusterLatestVersion;
 
     /**
-     * @return PolarDB zonal cluster latest version.
+     * @return (String) PolarDB zonal cluster latest version.
      * 
      */
     public Output<String> clusterLatestVersion() {
@@ -83,14 +83,14 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
         return this.clusterVersion;
     }
     /**
-     * PolarDB zonal cluster creation time.
+     * (String) PolarDB zonal cluster creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return PolarDB zonal cluster creation time.
+     * @return (String) PolarDB zonal cluster creation time.
      * 
      */
     public Output<String> createTime() {
@@ -111,14 +111,14 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
         return this.creationCategory;
     }
     /**
-     * Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+     * (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
      * 
      */
     @Export(name="dbClusterNodesAttributes", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> dbClusterNodesAttributes;
 
     /**
-     * @return Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+     * @return (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
      * 
      */
     public Output<Map<String,String>> dbClusterNodesAttributes() {
@@ -139,70 +139,70 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
         return this.dbClusterNodesConfigs;
     }
     /**
-     * Cache of node ID for PolarDB zonal Cluster
+     * (Map) Cache of node ID for PolarDB zonal Cluster
      * 
      */
     @Export(name="dbClusterNodesIds", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> dbClusterNodesIds;
 
     /**
-     * @return Cache of node ID for PolarDB zonal Cluster
+     * @return (Map) Cache of node ID for PolarDB zonal Cluster
      * 
      */
     public Output<Map<String,String>> dbClusterNodesIds() {
         return this.dbClusterNodesIds;
     }
     /**
-     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
      * 
      */
     @Export(name="dbMinorVersion", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dbMinorVersion;
 
     /**
-     * @return Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * @return Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
      * 
      */
     public Output<Optional<String>> dbMinorVersion() {
         return Codegen.optional(this.dbMinorVersion);
     }
     /**
-     * The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+     * The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
      * 
      */
     @Export(name="dbNodeClass", refs={String.class}, tree="[0]")
     private Output<String> dbNodeClass;
 
     /**
-     * @return The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+     * @return The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
      * 
      */
     public Output<String> dbNodeClass() {
         return this.dbNodeClass;
     }
     /**
-     * Database type. Value options: MySQL, Oracle, PostgreSQL.
+     * Database type. Default Value: `MySQL`. Valid values: `MySQL`.
      * 
      */
     @Export(name="dbType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dbType;
 
     /**
-     * @return Database type. Value options: MySQL, Oracle, PostgreSQL.
+     * @return Database type. Default Value: `MySQL`. Valid values: `MySQL`.
      * 
      */
     public Output<Optional<String>> dbType() {
         return Codegen.optional(this.dbType);
     }
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
      * 
      */
     @Export(name="dbVersion", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dbVersion;
 
     /**
-     * @return Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+     * @return Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
      * 
      */
     public Output<Optional<String>> dbVersion() {
@@ -237,28 +237,28 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
         return this.ensRegionId;
     }
     /**
-     * Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+     * Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
      * 
      */
     @Export(name="payType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> payType;
 
     /**
-     * @return Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+     * @return Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
      * 
      */
     public Output<Optional<String>> payType() {
         return Codegen.optional(this.payType);
     }
     /**
-     * PolarDB zonal cluster region
+     * (String) PolarDB zonal cluster region
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return PolarDB zonal cluster region
+     * @return (String) PolarDB zonal cluster region
      * 
      */
     public Output<String> regionId() {
@@ -279,21 +279,22 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.renewalStatus);
     }
     /**
-     * The billing method of the storage. Valid values `Prepaid`.
+     * (String) The billing method of the storage. Valid values `Prepaid`.
      * 
      */
     @Export(name="storagePayType", refs={String.class}, tree="[0]")
     private Output<String> storagePayType;
 
     /**
-     * @return The billing method of the storage. Valid values `Prepaid`.
+     * @return (String) The billing method of the storage. Valid values `Prepaid`.
      * 
      */
     public Output<String> storagePayType() {
         return this.storagePayType;
     }
     /**
-     * Storage space charged by space (monthly package). Unit: GB.
+     * Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+     * 
      * &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
      * 
      */
@@ -301,7 +302,8 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> storageSpace;
 
     /**
-     * @return Storage space charged by space (monthly package). Unit: GB.
+     * @return Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+     * 
      * &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
      * 
      */
@@ -309,14 +311,14 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.storageSpace);
     }
     /**
-     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
      * 
      */
     @Export(name="storageType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> storageType;
 
     /**
-     * @return The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+     * @return The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
      * 
      */
     public Output<Optional<String>> storageType() {
@@ -337,7 +339,8 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.targetMinorVersion);
     }
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      * 
      */
@@ -345,7 +348,8 @@ public class ZonalDbCluster extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> usedTime;
 
     /**
-     * @return The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      * 
      */

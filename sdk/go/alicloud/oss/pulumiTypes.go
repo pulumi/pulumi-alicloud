@@ -429,19 +429,19 @@ type BucketCnameCertificate struct {
 	CertId *string `pulumi:"certId"`
 	// The certificate public key.
 	Certificate *string `pulumi:"certificate"`
-	// Certificate creation time
+	// (String) Certificate creation time
 	CreationDate *string `pulumi:"creationDate"`
-	// Certificate Fingerprint
+	// (String) Certificate Fingerprint
 	Fingerprint *string `pulumi:"fingerprint"`
 	// The certificate private key.
 	PrivateKey *string `pulumi:"privateKey"`
-	// Cname status
+	// (String) Certificate Status
 	Status *string `pulumi:"status"`
-	// Certificate Type
+	// (String) Certificate Type
 	Type *string `pulumi:"type"`
-	// Certificate validity period end time
+	// (String) Certificate validity period end time
 	ValidEndDate *string `pulumi:"validEndDate"`
-	// Certificate validity period start time
+	// (String) Certificate validity period start time
 	ValidStartDate *string `pulumi:"validStartDate"`
 }
 
@@ -461,19 +461,19 @@ type BucketCnameCertificateArgs struct {
 	CertId pulumi.StringPtrInput `pulumi:"certId"`
 	// The certificate public key.
 	Certificate pulumi.StringPtrInput `pulumi:"certificate"`
-	// Certificate creation time
+	// (String) Certificate creation time
 	CreationDate pulumi.StringPtrInput `pulumi:"creationDate"`
-	// Certificate Fingerprint
+	// (String) Certificate Fingerprint
 	Fingerprint pulumi.StringPtrInput `pulumi:"fingerprint"`
 	// The certificate private key.
 	PrivateKey pulumi.StringPtrInput `pulumi:"privateKey"`
-	// Cname status
+	// (String) Certificate Status
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Certificate Type
+	// (String) Certificate Type
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// Certificate validity period end time
+	// (String) Certificate validity period end time
 	ValidEndDate pulumi.StringPtrInput `pulumi:"validEndDate"`
-	// Certificate validity period start time
+	// (String) Certificate validity period start time
 	ValidStartDate pulumi.StringPtrInput `pulumi:"validStartDate"`
 }
 
@@ -564,12 +564,12 @@ func (o BucketCnameCertificateOutput) Certificate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.Certificate }).(pulumi.StringPtrOutput)
 }
 
-// Certificate creation time
+// (String) Certificate creation time
 func (o BucketCnameCertificateOutput) CreationDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.CreationDate }).(pulumi.StringPtrOutput)
 }
 
-// Certificate Fingerprint
+// (String) Certificate Fingerprint
 func (o BucketCnameCertificateOutput) Fingerprint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.Fingerprint }).(pulumi.StringPtrOutput)
 }
@@ -579,22 +579,22 @@ func (o BucketCnameCertificateOutput) PrivateKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.PrivateKey }).(pulumi.StringPtrOutput)
 }
 
-// Cname status
+// (String) Certificate Status
 func (o BucketCnameCertificateOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Certificate Type
+// (String) Certificate Type
 func (o BucketCnameCertificateOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// Certificate validity period end time
+// (String) Certificate validity period end time
 func (o BucketCnameCertificateOutput) ValidEndDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.ValidEndDate }).(pulumi.StringPtrOutput)
 }
 
-// Certificate validity period start time
+// (String) Certificate validity period start time
 func (o BucketCnameCertificateOutput) ValidStartDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketCnameCertificate) *string { return v.ValidStartDate }).(pulumi.StringPtrOutput)
 }
@@ -643,7 +643,7 @@ func (o BucketCnameCertificatePtrOutput) Certificate() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Certificate creation time
+// (String) Certificate creation time
 func (o BucketCnameCertificatePtrOutput) CreationDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketCnameCertificate) *string {
 		if v == nil {
@@ -653,7 +653,7 @@ func (o BucketCnameCertificatePtrOutput) CreationDate() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Certificate Fingerprint
+// (String) Certificate Fingerprint
 func (o BucketCnameCertificatePtrOutput) Fingerprint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketCnameCertificate) *string {
 		if v == nil {
@@ -673,7 +673,7 @@ func (o BucketCnameCertificatePtrOutput) PrivateKey() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Cname status
+// (String) Certificate Status
 func (o BucketCnameCertificatePtrOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketCnameCertificate) *string {
 		if v == nil {
@@ -683,7 +683,7 @@ func (o BucketCnameCertificatePtrOutput) Status() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Certificate Type
+// (String) Certificate Type
 func (o BucketCnameCertificatePtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketCnameCertificate) *string {
 		if v == nil {
@@ -693,7 +693,7 @@ func (o BucketCnameCertificatePtrOutput) Type() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Certificate validity period end time
+// (String) Certificate validity period end time
 func (o BucketCnameCertificatePtrOutput) ValidEndDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketCnameCertificate) *string {
 		if v == nil {
@@ -703,7 +703,7 @@ func (o BucketCnameCertificatePtrOutput) ValidEndDate() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Certificate validity period start time
+// (String) Certificate validity period start time
 func (o BucketCnameCertificatePtrOutput) ValidStartDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketCnameCertificate) *string {
 		if v == nil {
@@ -716,7 +716,7 @@ func (o BucketCnameCertificatePtrOutput) ValidStartDate() pulumi.StringPtrOutput
 type BucketCorsCorsRule struct {
 	// Specifies whether the headers specified by Access-Control-Request-Headers in the OPTIONS preflight request are allowed. You can use only one asterisk (*) as the wildcard for allowed header. .
 	AllowedHeaders []string `pulumi:"allowedHeaders"`
-	// The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+	// The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
 	AllowedMethods []string `pulumi:"allowedMethods"`
 	// The origins from which cross-origin requests are allowed. .
 	AllowedOrigins []string `pulumi:"allowedOrigins"`
@@ -740,7 +740,7 @@ type BucketCorsCorsRuleInput interface {
 type BucketCorsCorsRuleArgs struct {
 	// Specifies whether the headers specified by Access-Control-Request-Headers in the OPTIONS preflight request are allowed. You can use only one asterisk (*) as the wildcard for allowed header. .
 	AllowedHeaders pulumi.StringArrayInput `pulumi:"allowedHeaders"`
-	// The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+	// The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
 	AllowedMethods pulumi.StringArrayInput `pulumi:"allowedMethods"`
 	// The origins from which cross-origin requests are allowed. .
 	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
@@ -806,7 +806,7 @@ func (o BucketCorsCorsRuleOutput) AllowedHeaders() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v BucketCorsCorsRule) []string { return v.AllowedHeaders }).(pulumi.StringArrayOutput)
 }
 
-// The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+// The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
 func (o BucketCorsCorsRuleOutput) AllowedMethods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v BucketCorsCorsRule) []string { return v.AllowedMethods }).(pulumi.StringArrayOutput)
 }
@@ -1333,7 +1333,7 @@ type BucketInventoryDestinationOssBucketDestination struct {
 	AccountId *string `pulumi:"accountId"`
 	// The name of the bucket.
 	Bucket *string `pulumi:"bucket"`
-	// The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+	// The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
 	Encryption *BucketInventoryDestinationOssBucketDestinationEncryption `pulumi:"encryption"`
 	// The file format of the manifest file.
 	Format *string `pulumi:"format"`
@@ -1358,7 +1358,7 @@ type BucketInventoryDestinationOssBucketDestinationArgs struct {
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
 	// The name of the bucket.
 	Bucket pulumi.StringPtrInput `pulumi:"bucket"`
-	// The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+	// The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
 	Encryption BucketInventoryDestinationOssBucketDestinationEncryptionPtrInput `pulumi:"encryption"`
 	// The file format of the manifest file.
 	Format pulumi.StringPtrInput `pulumi:"format"`
@@ -1454,7 +1454,7 @@ func (o BucketInventoryDestinationOssBucketDestinationOutput) Bucket() pulumi.St
 	return o.ApplyT(func(v BucketInventoryDestinationOssBucketDestination) *string { return v.Bucket }).(pulumi.StringPtrOutput)
 }
 
-// The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+// The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
 func (o BucketInventoryDestinationOssBucketDestinationOutput) Encryption() BucketInventoryDestinationOssBucketDestinationEncryptionPtrOutput {
 	return o.ApplyT(func(v BucketInventoryDestinationOssBucketDestination) *BucketInventoryDestinationOssBucketDestinationEncryption {
 		return v.Encryption
@@ -1519,7 +1519,7 @@ func (o BucketInventoryDestinationOssBucketDestinationPtrOutput) Bucket() pulumi
 	}).(pulumi.StringPtrOutput)
 }
 
-// The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+// The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
 func (o BucketInventoryDestinationOssBucketDestinationPtrOutput) Encryption() BucketInventoryDestinationOssBucketDestinationEncryptionPtrOutput {
 	return o.ApplyT(func(v *BucketInventoryDestinationOssBucketDestination) *BucketInventoryDestinationOssBucketDestinationEncryption {
 		if v == nil {
@@ -3825,9 +3825,10 @@ type BucketLifecycleRuleNoncurrentVersionTransition struct {
 	Days int `pulumi:"days"`
 	// Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `accessMonitor` first.
 	IsAccessTime *bool `pulumi:"isAccessTime"`
-	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+	// `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
 	ReturnToStdWhenVisit *bool `pulumi:"returnToStdWhenVisit"`
-	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
 	StorageClass string `pulumi:"storageClass"`
 }
 
@@ -3847,9 +3848,10 @@ type BucketLifecycleRuleNoncurrentVersionTransitionArgs struct {
 	Days pulumi.IntInput `pulumi:"days"`
 	// Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `accessMonitor` first.
 	IsAccessTime pulumi.BoolPtrInput `pulumi:"isAccessTime"`
-	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+	// `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
 	ReturnToStdWhenVisit pulumi.BoolPtrInput `pulumi:"returnToStdWhenVisit"`
-	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
 	StorageClass pulumi.StringInput `pulumi:"storageClass"`
 }
 
@@ -3914,12 +3916,13 @@ func (o BucketLifecycleRuleNoncurrentVersionTransitionOutput) IsAccessTime() pul
 	return o.ApplyT(func(v BucketLifecycleRuleNoncurrentVersionTransition) *bool { return v.IsAccessTime }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+// `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
 func (o BucketLifecycleRuleNoncurrentVersionTransitionOutput) ReturnToStdWhenVisit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v BucketLifecycleRuleNoncurrentVersionTransition) *bool { return v.ReturnToStdWhenVisit }).(pulumi.BoolPtrOutput)
 }
 
-// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
 func (o BucketLifecycleRuleNoncurrentVersionTransitionOutput) StorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v BucketLifecycleRuleNoncurrentVersionTransition) string { return v.StorageClass }).(pulumi.StringOutput)
 }
@@ -3951,9 +3954,10 @@ type BucketLifecycleRuleTransition struct {
 	Days *int `pulumi:"days"`
 	// Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `accessMonitor` first.
 	IsAccessTime *bool `pulumi:"isAccessTime"`
-	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+	// `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
 	ReturnToStdWhenVisit *bool `pulumi:"returnToStdWhenVisit"`
-	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
 	StorageClass string `pulumi:"storageClass"`
 }
 
@@ -3975,9 +3979,10 @@ type BucketLifecycleRuleTransitionArgs struct {
 	Days pulumi.IntPtrInput `pulumi:"days"`
 	// Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `accessMonitor` first.
 	IsAccessTime pulumi.BoolPtrInput `pulumi:"isAccessTime"`
-	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+	// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+	// `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
 	ReturnToStdWhenVisit pulumi.BoolPtrInput `pulumi:"returnToStdWhenVisit"`
-	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+	// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
 	StorageClass pulumi.StringInput `pulumi:"storageClass"`
 }
 
@@ -4047,12 +4052,13 @@ func (o BucketLifecycleRuleTransitionOutput) IsAccessTime() pulumi.BoolPtrOutput
 	return o.ApplyT(func(v BucketLifecycleRuleTransition) *bool { return v.IsAccessTime }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+// `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
 func (o BucketLifecycleRuleTransitionOutput) ReturnToStdWhenVisit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v BucketLifecycleRuleTransition) *bool { return v.ReturnToStdWhenVisit }).(pulumi.BoolPtrOutput)
 }
 
-// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
 func (o BucketLifecycleRuleTransitionOutput) StorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v BucketLifecycleRuleTransition) string { return v.StorageClass }).(pulumi.StringOutput)
 }
@@ -4375,9 +4381,9 @@ func (o BucketObjectWormConfigurationRulePtrOutput) DefaultRetention() BucketObj
 type BucketObjectWormConfigurationRuleDefaultRetention struct {
 	// The number of days for compliant retention. This parameter is mutually exclusive with the Years parameter; only one of them can be specified.
 	Days *int `pulumi:"days"`
-	// Compliance retention mode.
+	// Compliance retention mode. Valid values: `COMPLIANCE`.
 	Mode *string `pulumi:"mode"`
-	// Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+	// Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
 	Years *int `pulumi:"years"`
 }
 
@@ -4395,9 +4401,9 @@ type BucketObjectWormConfigurationRuleDefaultRetentionInput interface {
 type BucketObjectWormConfigurationRuleDefaultRetentionArgs struct {
 	// The number of days for compliant retention. This parameter is mutually exclusive with the Years parameter; only one of them can be specified.
 	Days pulumi.IntPtrInput `pulumi:"days"`
-	// Compliance retention mode.
+	// Compliance retention mode. Valid values: `COMPLIANCE`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
-	// Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+	// Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
 	Years pulumi.IntPtrInput `pulumi:"years"`
 }
 
@@ -4483,12 +4489,12 @@ func (o BucketObjectWormConfigurationRuleDefaultRetentionOutput) Days() pulumi.I
 	return o.ApplyT(func(v BucketObjectWormConfigurationRuleDefaultRetention) *int { return v.Days }).(pulumi.IntPtrOutput)
 }
 
-// Compliance retention mode.
+// Compliance retention mode. Valid values: `COMPLIANCE`.
 func (o BucketObjectWormConfigurationRuleDefaultRetentionOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketObjectWormConfigurationRuleDefaultRetention) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
 
-// Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+// Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
 func (o BucketObjectWormConfigurationRuleDefaultRetentionOutput) Years() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v BucketObjectWormConfigurationRuleDefaultRetention) *int { return v.Years }).(pulumi.IntPtrOutput)
 }
@@ -4527,7 +4533,7 @@ func (o BucketObjectWormConfigurationRuleDefaultRetentionPtrOutput) Days() pulum
 	}).(pulumi.IntPtrOutput)
 }
 
-// Compliance retention mode.
+// Compliance retention mode. Valid values: `COMPLIANCE`.
 func (o BucketObjectWormConfigurationRuleDefaultRetentionPtrOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketObjectWormConfigurationRuleDefaultRetention) *string {
 		if v == nil {
@@ -4537,7 +4543,7 @@ func (o BucketObjectWormConfigurationRuleDefaultRetentionPtrOutput) Mode() pulum
 	}).(pulumi.StringPtrOutput)
 }
 
-// Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+// Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
 func (o BucketObjectWormConfigurationRuleDefaultRetentionPtrOutput) Years() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BucketObjectWormConfigurationRuleDefaultRetention) *int {
 		if v == nil {
@@ -5447,9 +5453,9 @@ func (o BucketReplicationPrefixSetPtrOutput) Prefixes() pulumi.StringArrayOutput
 }
 
 type BucketReplicationProgress struct {
-	// The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+	// (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
 	HistoricalObject *string `pulumi:"historicalObject"`
-	// The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+	// (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
 	NewObject *string `pulumi:"newObject"`
 }
 
@@ -5465,9 +5471,9 @@ type BucketReplicationProgressInput interface {
 }
 
 type BucketReplicationProgressArgs struct {
-	// The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+	// (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
 	HistoricalObject pulumi.StringPtrInput `pulumi:"historicalObject"`
-	// The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+	// (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
 	NewObject pulumi.StringPtrInput `pulumi:"newObject"`
 }
 
@@ -5548,12 +5554,12 @@ func (o BucketReplicationProgressOutput) ToBucketReplicationProgressPtrOutputWit
 	}).(BucketReplicationProgressPtrOutput)
 }
 
-// The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+// (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
 func (o BucketReplicationProgressOutput) HistoricalObject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketReplicationProgress) *string { return v.HistoricalObject }).(pulumi.StringPtrOutput)
 }
 
-// The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+// (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
 func (o BucketReplicationProgressOutput) NewObject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketReplicationProgress) *string { return v.NewObject }).(pulumi.StringPtrOutput)
 }
@@ -5582,7 +5588,7 @@ func (o BucketReplicationProgressPtrOutput) Elem() BucketReplicationProgressOutp
 	}).(BucketReplicationProgressOutput)
 }
 
-// The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+// (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
 func (o BucketReplicationProgressPtrOutput) HistoricalObject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketReplicationProgress) *string {
 		if v == nil {
@@ -5592,7 +5598,7 @@ func (o BucketReplicationProgressPtrOutput) HistoricalObject() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+// (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
 func (o BucketReplicationProgressPtrOutput) NewObject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketReplicationProgress) *string {
 		if v == nil {
@@ -5759,6 +5765,8 @@ func (o BucketReplicationRtcPtrOutput) Status() pulumi.StringPtrOutput {
 }
 
 type BucketReplicationSourceSelectionCriteria struct {
+	// Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+	IncrementalDeleteMarker *BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker `pulumi:"incrementalDeleteMarker"`
 	// Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
 	SseKmsEncryptedObjects *BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects `pulumi:"sseKmsEncryptedObjects"`
 }
@@ -5775,6 +5783,8 @@ type BucketReplicationSourceSelectionCriteriaInput interface {
 }
 
 type BucketReplicationSourceSelectionCriteriaArgs struct {
+	// Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+	IncrementalDeleteMarker BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrInput `pulumi:"incrementalDeleteMarker"`
 	// Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
 	SseKmsEncryptedObjects BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrInput `pulumi:"sseKmsEncryptedObjects"`
 }
@@ -5856,6 +5866,13 @@ func (o BucketReplicationSourceSelectionCriteriaOutput) ToBucketReplicationSourc
 	}).(BucketReplicationSourceSelectionCriteriaPtrOutput)
 }
 
+// Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+func (o BucketReplicationSourceSelectionCriteriaOutput) IncrementalDeleteMarker() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return o.ApplyT(func(v BucketReplicationSourceSelectionCriteria) *BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker {
+		return v.IncrementalDeleteMarker
+	}).(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput)
+}
+
 // Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
 func (o BucketReplicationSourceSelectionCriteriaOutput) SseKmsEncryptedObjects() BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrOutput {
 	return o.ApplyT(func(v BucketReplicationSourceSelectionCriteria) *BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects {
@@ -5887,6 +5904,16 @@ func (o BucketReplicationSourceSelectionCriteriaPtrOutput) Elem() BucketReplicat
 	}).(BucketReplicationSourceSelectionCriteriaOutput)
 }
 
+// Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+func (o BucketReplicationSourceSelectionCriteriaPtrOutput) IncrementalDeleteMarker() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return o.ApplyT(func(v *BucketReplicationSourceSelectionCriteria) *BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker {
+		if v == nil {
+			return nil
+		}
+		return v.IncrementalDeleteMarker
+	}).(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput)
+}
+
 // Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
 func (o BucketReplicationSourceSelectionCriteriaPtrOutput) SseKmsEncryptedObjects() BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrOutput {
 	return o.ApplyT(func(v *BucketReplicationSourceSelectionCriteria) *BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects {
@@ -5897,8 +5924,145 @@ func (o BucketReplicationSourceSelectionCriteriaPtrOutput) SseKmsEncryptedObject
 	}).(BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrOutput)
 }
 
+type BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker struct {
+	// (String) The status of the data replication task. Can be starting, doing and closing.
+	Status *string `pulumi:"status"`
+}
+
+// BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerInput is an input type that accepts BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs and BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput values.
+// You can construct a concrete instance of `BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerInput` via:
+//
+//	BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs{...}
+type BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerInput interface {
+	pulumi.Input
+
+	ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput
+	ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutputWithContext(context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput
+}
+
+type BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs struct {
+	// (String) The status of the data replication task. Can be starting, doing and closing.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker)(nil)).Elem()
+}
+
+func (i BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput {
+	return i.ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutputWithContext(context.Background())
+}
+
+func (i BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutputWithContext(ctx context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput)
+}
+
+func (i BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return i.ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(context.Background())
+}
+
+func (i BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(ctx context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput).ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(ctx)
+}
+
+// BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrInput is an input type that accepts BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs, BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtr and BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput values.
+// You can construct a concrete instance of `BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrInput` via:
+//
+//	        BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrInput interface {
+	pulumi.Input
+
+	ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput
+	ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput
+}
+
+type bucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrType BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs
+
+func BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtr(v *BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrInput {
+	return (*bucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrType)(v)
+}
+
+func (*bucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker)(nil)).Elem()
+}
+
+func (i *bucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrType) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return i.ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrType) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(ctx context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput)
+}
+
+type BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput struct{ *pulumi.OutputState }
+
+func (BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker)(nil)).Elem()
+}
+
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput {
+	return o
+}
+
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutputWithContext(ctx context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput {
+	return o
+}
+
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return o.ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(context.Background())
+}
+
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(ctx context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker) *BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker {
+		return &v
+	}).(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput)
+}
+
+// (String) The status of the data replication task. Can be starting, doing and closing.
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker)(nil)).Elem()
+}
+
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return o
+}
+
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput) ToBucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutputWithContext(ctx context.Context) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput {
+	return o
+}
+
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput) Elem() BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput {
+	return o.ApplyT(func(v *BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker) BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker {
+		if v != nil {
+			return *v
+		}
+		var ret BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker
+		return ret
+	}).(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput)
+}
+
+// (String) The status of the data replication task. Can be starting, doing and closing.
+func (o BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(pulumi.StringPtrOutput)
+}
+
 type BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects struct {
-	// The status of the data replication task. Can be starting, doing and closing.
+	// (String) The status of the data replication task. Can be starting, doing and closing.
 	Status *string `pulumi:"status"`
 }
 
@@ -5914,7 +6078,7 @@ type BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsInput interfa
 }
 
 type BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs struct {
-	// The status of the data replication task. Can be starting, doing and closing.
+	// (String) The status of the data replication task. Can be starting, doing and closing.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -5995,7 +6159,7 @@ func (o BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsOutput) To
 	}).(BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrOutput)
 }
 
-// The status of the data replication task. Can be starting, doing and closing.
+// (String) The status of the data replication task. Can be starting, doing and closing.
 func (o BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -6024,7 +6188,7 @@ func (o BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrOutput)
 	}).(BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsOutput)
 }
 
-// The status of the data replication task. Can be starting, doing and closing.
+// (String) The status of the data replication task. Can be starting, doing and closing.
 func (o BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects) *string {
 		if v == nil {
@@ -8111,7 +8275,9 @@ type BucketWebsiteRoutingRulesRoutingRuleRedirect struct {
 	MirrorHeaders *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorHeaders `pulumi:"mirrorHeaders"`
 	// Whether it is a mirror back-to-source high-speed Channel
 	MirrorIsExpressTunnel *bool `pulumi:"mirrorIsExpressTunnel"`
-	// Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
+	// Mirror back-to-source multi-source station configuration container.
+	//
+	// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
 	MirrorMultiAlternates *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates `pulumi:"mirrorMultiAlternates"`
 	// Transparent transmission/to source Station
 	MirrorPassOriginalSlashes *bool `pulumi:"mirrorPassOriginalSlashes"`
@@ -8119,7 +8285,9 @@ type BucketWebsiteRoutingRulesRoutingRuleRedirect struct {
 	MirrorPassQueryString *bool `pulumi:"mirrorPassQueryString"`
 	// Whether mirroring back to source does not save data
 	MirrorProxyPass *bool `pulumi:"mirrorProxyPass"`
-	// The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
+	// The container that saves the image back to the source and returns the response header rule.
+	//
+	// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
 	MirrorReturnHeaders *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders `pulumi:"mirrorReturnHeaders"`
 	// Roles used when mirroring back-to-source
 	MirrorRole *string `pulumi:"mirrorRole"`
@@ -8129,7 +8297,9 @@ type BucketWebsiteRoutingRulesRoutingRuleRedirect struct {
 	MirrorSni *bool `pulumi:"mirrorSni"`
 	// It is used to judge the status of active-standby switching. The judgment logic of active-standby switching is that the source station returns an error. If MirrorSwitchAllErrors is true, it is considered a failure except the following status code: 200,206,301,302,303,307,404; If false, only the source Station Returns 5xx or times out is considered a failure.
 	MirrorSwitchAllErrors *bool `pulumi:"mirrorSwitchAllErrors"`
-	// Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
+	// Save the label according to the parameters when saving the file from the mirror back to the source.
+	//
+	// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
 	MirrorTaggings *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings `pulumi:"mirrorTaggings"`
 	// Mirror back-to-source leased line back-to-source tunnel ID
 	MirrorTunnelId *string `pulumi:"mirrorTunnelId"`
@@ -8199,7 +8369,9 @@ type BucketWebsiteRoutingRulesRoutingRuleRedirectArgs struct {
 	MirrorHeaders BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorHeadersPtrInput `pulumi:"mirrorHeaders"`
 	// Whether it is a mirror back-to-source high-speed Channel
 	MirrorIsExpressTunnel pulumi.BoolPtrInput `pulumi:"mirrorIsExpressTunnel"`
-	// Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
+	// Mirror back-to-source multi-source station configuration container.
+	//
+	// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
 	MirrorMultiAlternates BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesPtrInput `pulumi:"mirrorMultiAlternates"`
 	// Transparent transmission/to source Station
 	MirrorPassOriginalSlashes pulumi.BoolPtrInput `pulumi:"mirrorPassOriginalSlashes"`
@@ -8207,7 +8379,9 @@ type BucketWebsiteRoutingRulesRoutingRuleRedirectArgs struct {
 	MirrorPassQueryString pulumi.BoolPtrInput `pulumi:"mirrorPassQueryString"`
 	// Whether mirroring back to source does not save data
 	MirrorProxyPass pulumi.BoolPtrInput `pulumi:"mirrorProxyPass"`
-	// The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
+	// The container that saves the image back to the source and returns the response header rule.
+	//
+	// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
 	MirrorReturnHeaders BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersPtrInput `pulumi:"mirrorReturnHeaders"`
 	// Roles used when mirroring back-to-source
 	MirrorRole pulumi.StringPtrInput `pulumi:"mirrorRole"`
@@ -8217,7 +8391,9 @@ type BucketWebsiteRoutingRulesRoutingRuleRedirectArgs struct {
 	MirrorSni pulumi.BoolPtrInput `pulumi:"mirrorSni"`
 	// It is used to judge the status of active-standby switching. The judgment logic of active-standby switching is that the source station returns an error. If MirrorSwitchAllErrors is true, it is considered a failure except the following status code: 200,206,301,302,303,307,404; If false, only the source Station Returns 5xx or times out is considered a failure.
 	MirrorSwitchAllErrors pulumi.BoolPtrInput `pulumi:"mirrorSwitchAllErrors"`
-	// Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
+	// Save the label according to the parameters when saving the file from the mirror back to the source.
+	//
+	// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
 	MirrorTaggings BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsPtrInput `pulumi:"mirrorTaggings"`
 	// Mirror back-to-source leased line back-to-source tunnel ID
 	MirrorTunnelId pulumi.StringPtrInput `pulumi:"mirrorTunnelId"`
@@ -8401,7 +8577,9 @@ func (o BucketWebsiteRoutingRulesRoutingRuleRedirectOutput) MirrorIsExpressTunne
 	return o.ApplyT(func(v BucketWebsiteRoutingRulesRoutingRuleRedirect) *bool { return v.MirrorIsExpressTunnel }).(pulumi.BoolPtrOutput)
 }
 
-// Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
+// Mirror back-to-source multi-source station configuration container.
+//
+// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
 func (o BucketWebsiteRoutingRulesRoutingRuleRedirectOutput) MirrorMultiAlternates() BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesPtrOutput {
 	return o.ApplyT(func(v BucketWebsiteRoutingRulesRoutingRuleRedirect) *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates {
 		return v.MirrorMultiAlternates
@@ -8423,7 +8601,9 @@ func (o BucketWebsiteRoutingRulesRoutingRuleRedirectOutput) MirrorProxyPass() pu
 	return o.ApplyT(func(v BucketWebsiteRoutingRulesRoutingRuleRedirect) *bool { return v.MirrorProxyPass }).(pulumi.BoolPtrOutput)
 }
 
-// The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
+// The container that saves the image back to the source and returns the response header rule.
+//
+// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
 func (o BucketWebsiteRoutingRulesRoutingRuleRedirectOutput) MirrorReturnHeaders() BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersPtrOutput {
 	return o.ApplyT(func(v BucketWebsiteRoutingRulesRoutingRuleRedirect) *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders {
 		return v.MirrorReturnHeaders
@@ -8450,7 +8630,9 @@ func (o BucketWebsiteRoutingRulesRoutingRuleRedirectOutput) MirrorSwitchAllError
 	return o.ApplyT(func(v BucketWebsiteRoutingRulesRoutingRuleRedirect) *bool { return v.MirrorSwitchAllErrors }).(pulumi.BoolPtrOutput)
 }
 
-// Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
+// Save the label according to the parameters when saving the file from the mirror back to the source.
+//
+// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
 func (o BucketWebsiteRoutingRulesRoutingRuleRedirectOutput) MirrorTaggings() BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsPtrOutput {
 	return o.ApplyT(func(v BucketWebsiteRoutingRulesRoutingRuleRedirect) *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings {
 		return v.MirrorTaggings
@@ -8691,7 +8873,9 @@ func (o BucketWebsiteRoutingRulesRoutingRuleRedirectPtrOutput) MirrorIsExpressTu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
+// Mirror back-to-source multi-source station configuration container.
+//
+// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
 func (o BucketWebsiteRoutingRulesRoutingRuleRedirectPtrOutput) MirrorMultiAlternates() BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesPtrOutput {
 	return o.ApplyT(func(v *BucketWebsiteRoutingRulesRoutingRuleRedirect) *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates {
 		if v == nil {
@@ -8731,7 +8915,9 @@ func (o BucketWebsiteRoutingRulesRoutingRuleRedirectPtrOutput) MirrorProxyPass()
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
+// The container that saves the image back to the source and returns the response header rule.
+//
+// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
 func (o BucketWebsiteRoutingRulesRoutingRuleRedirectPtrOutput) MirrorReturnHeaders() BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersPtrOutput {
 	return o.ApplyT(func(v *BucketWebsiteRoutingRulesRoutingRuleRedirect) *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders {
 		if v == nil {
@@ -8781,7 +8967,9 @@ func (o BucketWebsiteRoutingRulesRoutingRuleRedirectPtrOutput) MirrorSwitchAllEr
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
+// Save the label according to the parameters when saving the file from the mirror back to the source.
+//
+// > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
 func (o BucketWebsiteRoutingRulesRoutingRuleRedirectPtrOutput) MirrorTaggings() BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsPtrOutput {
 	return o.ApplyT(func(v *BucketWebsiteRoutingRulesRoutingRuleRedirect) *BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings {
 		if v == nil {
@@ -10168,19 +10356,19 @@ type GetBucketInventoriesInventory struct {
 	Destinations []GetBucketInventoriesInventoryDestination `pulumi:"destinations"`
 	// Container for inventory filtering rules.
 	Filters []GetBucketInventoriesInventoryFilter `pulumi:"filters"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// Whether the Object version information is included in the list.
+	// (String) Whether the Object version information is included in the list.
 	IncludedObjectVersions string `pulumi:"includedObjectVersions"`
 	// Configuration container for incremental inventory.
 	IncrementalInventories []GetBucketInventoriesInventoryIncrementalInventory `pulumi:"incrementalInventories"`
-	// The ID of the inventory rule.
+	// (String) The ID of the inventory rule.
 	InventoryId string `pulumi:"inventoryId"`
-	// Identification of whether the manifest feature is enabled.
+	// (Bool) Incremental inventory enabled.
 	IsEnabled bool `pulumi:"isEnabled"`
-	// Sets the configuration items included in the manifest results.
+	// Configuration container for incremental manifest file properties.
 	OptionalFields []GetBucketInventoriesInventoryOptionalField `pulumi:"optionalFields"`
-	// Container for storing inventory export cycle information.
+	// Incremental inventory export cycle container.
 	Schedules []GetBucketInventoriesInventorySchedule `pulumi:"schedules"`
 }
 
@@ -10200,19 +10388,19 @@ type GetBucketInventoriesInventoryArgs struct {
 	Destinations GetBucketInventoriesInventoryDestinationArrayInput `pulumi:"destinations"`
 	// Container for inventory filtering rules.
 	Filters GetBucketInventoriesInventoryFilterArrayInput `pulumi:"filters"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether the Object version information is included in the list.
+	// (String) Whether the Object version information is included in the list.
 	IncludedObjectVersions pulumi.StringInput `pulumi:"includedObjectVersions"`
 	// Configuration container for incremental inventory.
 	IncrementalInventories GetBucketInventoriesInventoryIncrementalInventoryArrayInput `pulumi:"incrementalInventories"`
-	// The ID of the inventory rule.
+	// (String) The ID of the inventory rule.
 	InventoryId pulumi.StringInput `pulumi:"inventoryId"`
-	// Identification of whether the manifest feature is enabled.
+	// (Bool) Incremental inventory enabled.
 	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
-	// Sets the configuration items included in the manifest results.
+	// Configuration container for incremental manifest file properties.
 	OptionalFields GetBucketInventoriesInventoryOptionalFieldArrayInput `pulumi:"optionalFields"`
-	// Container for storing inventory export cycle information.
+	// Incremental inventory export cycle container.
 	Schedules GetBucketInventoriesInventoryScheduleArrayInput `pulumi:"schedules"`
 }
 
@@ -10279,12 +10467,12 @@ func (o GetBucketInventoriesInventoryOutput) Filters() GetBucketInventoriesInven
 	return o.ApplyT(func(v GetBucketInventoriesInventory) []GetBucketInventoriesInventoryFilter { return v.Filters }).(GetBucketInventoriesInventoryFilterArrayOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetBucketInventoriesInventoryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventory) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether the Object version information is included in the list.
+// (String) Whether the Object version information is included in the list.
 func (o GetBucketInventoriesInventoryOutput) IncludedObjectVersions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventory) string { return v.IncludedObjectVersions }).(pulumi.StringOutput)
 }
@@ -10296,24 +10484,24 @@ func (o GetBucketInventoriesInventoryOutput) IncrementalInventories() GetBucketI
 	}).(GetBucketInventoriesInventoryIncrementalInventoryArrayOutput)
 }
 
-// The ID of the inventory rule.
+// (String) The ID of the inventory rule.
 func (o GetBucketInventoriesInventoryOutput) InventoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventory) string { return v.InventoryId }).(pulumi.StringOutput)
 }
 
-// Identification of whether the manifest feature is enabled.
+// (Bool) Incremental inventory enabled.
 func (o GetBucketInventoriesInventoryOutput) IsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventory) bool { return v.IsEnabled }).(pulumi.BoolOutput)
 }
 
-// Sets the configuration items included in the manifest results.
+// Configuration container for incremental manifest file properties.
 func (o GetBucketInventoriesInventoryOutput) OptionalFields() GetBucketInventoriesInventoryOptionalFieldArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventory) []GetBucketInventoriesInventoryOptionalField {
 		return v.OptionalFields
 	}).(GetBucketInventoriesInventoryOptionalFieldArrayOutput)
 }
 
-// Container for storing inventory export cycle information.
+// Incremental inventory export cycle container.
 func (o GetBucketInventoriesInventoryOutput) Schedules() GetBucketInventoriesInventoryScheduleArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventory) []GetBucketInventoriesInventorySchedule { return v.Schedules }).(GetBucketInventoriesInventoryScheduleArrayOutput)
 }
@@ -10438,17 +10626,17 @@ func (o GetBucketInventoriesInventoryDestinationArrayOutput) Index(i pulumi.IntI
 }
 
 type GetBucketInventoriesInventoryDestinationOssBucketDestination struct {
-	// The account ID granted by the Bucket owner.
+	// (String) The account ID granted by the Bucket owner.
 	AccountId string `pulumi:"accountId"`
 	// The name of the bucket.
 	Bucket string `pulumi:"bucket"`
 	// The encryption method of the manifest file.
 	Encryptions []GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryption `pulumi:"encryptions"`
-	// The file format of the manifest file.
+	// (String) The file format of the manifest file.
 	Format string `pulumi:"format"`
-	// The match prefix of the filter rule.
+	// (String) The match prefix of the filter rule.
 	Prefix string `pulumi:"prefix"`
-	// The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+	// (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
 	RoleArn string `pulumi:"roleArn"`
 }
 
@@ -10464,17 +10652,17 @@ type GetBucketInventoriesInventoryDestinationOssBucketDestinationInput interface
 }
 
 type GetBucketInventoriesInventoryDestinationOssBucketDestinationArgs struct {
-	// The account ID granted by the Bucket owner.
+	// (String) The account ID granted by the Bucket owner.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
 	// The name of the bucket.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
 	// The encryption method of the manifest file.
 	Encryptions GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionArrayInput `pulumi:"encryptions"`
-	// The file format of the manifest file.
+	// (String) The file format of the manifest file.
 	Format pulumi.StringInput `pulumi:"format"`
-	// The match prefix of the filter rule.
+	// (String) The match prefix of the filter rule.
 	Prefix pulumi.StringInput `pulumi:"prefix"`
-	// The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+	// (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
 }
 
@@ -10529,7 +10717,7 @@ func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationOutput) ToGe
 	return o
 }
 
-// The account ID granted by the Bucket owner.
+// (String) The account ID granted by the Bucket owner.
 func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryDestinationOssBucketDestination) string { return v.AccountId }).(pulumi.StringOutput)
 }
@@ -10546,17 +10734,17 @@ func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationOutput) Encr
 	}).(GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionArrayOutput)
 }
 
-// The file format of the manifest file.
+// (String) The file format of the manifest file.
 func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationOutput) Format() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryDestinationOssBucketDestination) string { return v.Format }).(pulumi.StringOutput)
 }
 
-// The match prefix of the filter rule.
+// (String) The match prefix of the filter rule.
 func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationOutput) Prefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryDestinationOssBucketDestination) string { return v.Prefix }).(pulumi.StringOutput)
 }
 
-// The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+// (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
 func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryDestinationOssBucketDestination) string { return v.RoleArn }).(pulumi.StringOutput)
 }
@@ -10584,7 +10772,7 @@ func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationArrayOutput)
 type GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryption struct {
 	// The container that holds the SSE-KMS encryption key.
 	Ssekms []GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekm `pulumi:"ssekms"`
-	// The container that holds the SSE-OSS encryption method.
+	// (String) The container that holds the SSE-OSS encryption method.
 	Sseoss string `pulumi:"sseoss"`
 }
 
@@ -10602,7 +10790,7 @@ type GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionInput
 type GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionArgs struct {
 	// The container that holds the SSE-KMS encryption key.
 	Ssekms GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekmArrayInput `pulumi:"ssekms"`
-	// The container that holds the SSE-OSS encryption method.
+	// (String) The container that holds the SSE-OSS encryption method.
 	Sseoss pulumi.StringInput `pulumi:"sseoss"`
 }
 
@@ -10664,7 +10852,7 @@ func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionOu
 	}).(GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekmArrayOutput)
 }
 
-// The container that holds the SSE-OSS encryption method.
+// (String) The container that holds the SSE-OSS encryption method.
 func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionOutput) Sseoss() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryption) string { return v.Sseoss }).(pulumi.StringOutput)
 }
@@ -10690,7 +10878,7 @@ func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionAr
 }
 
 type GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekm struct {
-	// KMS key ID.
+	// (String) KMS key ID.
 	KeyId string `pulumi:"keyId"`
 }
 
@@ -10706,7 +10894,7 @@ type GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekm
 }
 
 type GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekmArgs struct {
-	// KMS key ID.
+	// (String) KMS key ID.
 	KeyId pulumi.StringInput `pulumi:"keyId"`
 }
 
@@ -10761,7 +10949,7 @@ func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSs
 	return o
 }
 
-// KMS key ID.
+// (String) KMS key ID.
 func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekmOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekm) string {
 		return v.KeyId
@@ -10789,17 +10977,17 @@ func (o GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSs
 }
 
 type GetBucketInventoriesInventoryFilter struct {
-	// The start timestamp of the last modification time of the filter file, in seconds.
+	// (Int) The start timestamp of the last modification time of the filter file, in seconds.
 	LastModifyBeginTimeStamp int `pulumi:"lastModifyBeginTimeStamp"`
-	// The end timestamp of the last modification time of the filter file, in seconds.
+	// (Int) The end timestamp of the last modification time of the filter file, in seconds.
 	LastModifyEndTimeStamp int `pulumi:"lastModifyEndTimeStamp"`
-	// The minimum size of the filter file, in B.
+	// (Int) The minimum size of the filter file, in B.
 	LowerSizeBound int `pulumi:"lowerSizeBound"`
-	// The match prefix of the filter rule.
+	// (String) The match prefix of the filter rule.
 	Prefix string `pulumi:"prefix"`
-	// The storage type of the filter file.
+	// (String) The storage type of the filter file.
 	StorageClass string `pulumi:"storageClass"`
-	// The maximum size of the filter file, in B.
+	// (Int) The maximum size of the filter file, in B.
 	UpperSizeBound int `pulumi:"upperSizeBound"`
 }
 
@@ -10815,17 +11003,17 @@ type GetBucketInventoriesInventoryFilterInput interface {
 }
 
 type GetBucketInventoriesInventoryFilterArgs struct {
-	// The start timestamp of the last modification time of the filter file, in seconds.
+	// (Int) The start timestamp of the last modification time of the filter file, in seconds.
 	LastModifyBeginTimeStamp pulumi.IntInput `pulumi:"lastModifyBeginTimeStamp"`
-	// The end timestamp of the last modification time of the filter file, in seconds.
+	// (Int) The end timestamp of the last modification time of the filter file, in seconds.
 	LastModifyEndTimeStamp pulumi.IntInput `pulumi:"lastModifyEndTimeStamp"`
-	// The minimum size of the filter file, in B.
+	// (Int) The minimum size of the filter file, in B.
 	LowerSizeBound pulumi.IntInput `pulumi:"lowerSizeBound"`
-	// The match prefix of the filter rule.
+	// (String) The match prefix of the filter rule.
 	Prefix pulumi.StringInput `pulumi:"prefix"`
-	// The storage type of the filter file.
+	// (String) The storage type of the filter file.
 	StorageClass pulumi.StringInput `pulumi:"storageClass"`
-	// The maximum size of the filter file, in B.
+	// (Int) The maximum size of the filter file, in B.
 	UpperSizeBound pulumi.IntInput `pulumi:"upperSizeBound"`
 }
 
@@ -10880,32 +11068,32 @@ func (o GetBucketInventoriesInventoryFilterOutput) ToGetBucketInventoriesInvento
 	return o
 }
 
-// The start timestamp of the last modification time of the filter file, in seconds.
+// (Int) The start timestamp of the last modification time of the filter file, in seconds.
 func (o GetBucketInventoriesInventoryFilterOutput) LastModifyBeginTimeStamp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryFilter) int { return v.LastModifyBeginTimeStamp }).(pulumi.IntOutput)
 }
 
-// The end timestamp of the last modification time of the filter file, in seconds.
+// (Int) The end timestamp of the last modification time of the filter file, in seconds.
 func (o GetBucketInventoriesInventoryFilterOutput) LastModifyEndTimeStamp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryFilter) int { return v.LastModifyEndTimeStamp }).(pulumi.IntOutput)
 }
 
-// The minimum size of the filter file, in B.
+// (Int) The minimum size of the filter file, in B.
 func (o GetBucketInventoriesInventoryFilterOutput) LowerSizeBound() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryFilter) int { return v.LowerSizeBound }).(pulumi.IntOutput)
 }
 
-// The match prefix of the filter rule.
+// (String) The match prefix of the filter rule.
 func (o GetBucketInventoriesInventoryFilterOutput) Prefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryFilter) string { return v.Prefix }).(pulumi.StringOutput)
 }
 
-// The storage type of the filter file.
+// (String) The storage type of the filter file.
 func (o GetBucketInventoriesInventoryFilterOutput) StorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryFilter) string { return v.StorageClass }).(pulumi.StringOutput)
 }
 
-// The maximum size of the filter file, in B.
+// (Int) The maximum size of the filter file, in B.
 func (o GetBucketInventoriesInventoryFilterOutput) UpperSizeBound() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryFilter) int { return v.UpperSizeBound }).(pulumi.IntOutput)
 }
@@ -10931,11 +11119,11 @@ func (o GetBucketInventoriesInventoryFilterArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetBucketInventoriesInventoryIncrementalInventory struct {
-	// Identification of whether the manifest feature is enabled.
+	// (Bool) Incremental inventory enabled.
 	IsEnabled bool `pulumi:"isEnabled"`
-	// Sets the configuration items included in the manifest results.
+	// Configuration container for incremental manifest file properties.
 	OptionalFields []GetBucketInventoriesInventoryIncrementalInventoryOptionalField `pulumi:"optionalFields"`
-	// Container for storing inventory export cycle information.
+	// Incremental inventory export cycle container.
 	Schedules []GetBucketInventoriesInventoryIncrementalInventorySchedule `pulumi:"schedules"`
 }
 
@@ -10951,11 +11139,11 @@ type GetBucketInventoriesInventoryIncrementalInventoryInput interface {
 }
 
 type GetBucketInventoriesInventoryIncrementalInventoryArgs struct {
-	// Identification of whether the manifest feature is enabled.
+	// (Bool) Incremental inventory enabled.
 	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
-	// Sets the configuration items included in the manifest results.
+	// Configuration container for incremental manifest file properties.
 	OptionalFields GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldArrayInput `pulumi:"optionalFields"`
-	// Container for storing inventory export cycle information.
+	// Incremental inventory export cycle container.
 	Schedules GetBucketInventoriesInventoryIncrementalInventoryScheduleArrayInput `pulumi:"schedules"`
 }
 
@@ -11010,19 +11198,19 @@ func (o GetBucketInventoriesInventoryIncrementalInventoryOutput) ToGetBucketInve
 	return o
 }
 
-// Identification of whether the manifest feature is enabled.
+// (Bool) Incremental inventory enabled.
 func (o GetBucketInventoriesInventoryIncrementalInventoryOutput) IsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryIncrementalInventory) bool { return v.IsEnabled }).(pulumi.BoolOutput)
 }
 
-// Sets the configuration items included in the manifest results.
+// Configuration container for incremental manifest file properties.
 func (o GetBucketInventoriesInventoryIncrementalInventoryOutput) OptionalFields() GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryIncrementalInventory) []GetBucketInventoriesInventoryIncrementalInventoryOptionalField {
 		return v.OptionalFields
 	}).(GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldArrayOutput)
 }
 
-// Container for storing inventory export cycle information.
+// Incremental inventory export cycle container.
 func (o GetBucketInventoriesInventoryIncrementalInventoryOutput) Schedules() GetBucketInventoriesInventoryIncrementalInventoryScheduleArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryIncrementalInventory) []GetBucketInventoriesInventoryIncrementalInventorySchedule {
 		return v.Schedules
@@ -11050,7 +11238,7 @@ func (o GetBucketInventoriesInventoryIncrementalInventoryArrayOutput) Index(i pu
 }
 
 type GetBucketInventoriesInventoryIncrementalInventoryOptionalField struct {
-	// The configuration items contained in the manifest results.
+	// (List) The configuration items contained in the manifest results.
 	Fields []string `pulumi:"fields"`
 }
 
@@ -11066,7 +11254,7 @@ type GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldInput interfa
 }
 
 type GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldArgs struct {
-	// The configuration items contained in the manifest results.
+	// (List) The configuration items contained in the manifest results.
 	Fields pulumi.StringArrayInput `pulumi:"fields"`
 }
 
@@ -11121,7 +11309,7 @@ func (o GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldOutput) To
 	return o
 }
 
-// The configuration items contained in the manifest results.
+// (List) The configuration items contained in the manifest results.
 func (o GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldOutput) Fields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryIncrementalInventoryOptionalField) []string { return v.Fields }).(pulumi.StringArrayOutput)
 }
@@ -11147,7 +11335,7 @@ func (o GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldArrayOutpu
 }
 
 type GetBucketInventoriesInventoryIncrementalInventorySchedule struct {
-	// Period for manifest file export.
+	// (String) Period for manifest file export.
 	Frequency int `pulumi:"frequency"`
 }
 
@@ -11163,7 +11351,7 @@ type GetBucketInventoriesInventoryIncrementalInventoryScheduleInput interface {
 }
 
 type GetBucketInventoriesInventoryIncrementalInventoryScheduleArgs struct {
-	// Period for manifest file export.
+	// (String) Period for manifest file export.
 	Frequency pulumi.IntInput `pulumi:"frequency"`
 }
 
@@ -11218,7 +11406,7 @@ func (o GetBucketInventoriesInventoryIncrementalInventoryScheduleOutput) ToGetBu
 	return o
 }
 
-// Period for manifest file export.
+// (String) Period for manifest file export.
 func (o GetBucketInventoriesInventoryIncrementalInventoryScheduleOutput) Frequency() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryIncrementalInventorySchedule) int { return v.Frequency }).(pulumi.IntOutput)
 }
@@ -11244,7 +11432,7 @@ func (o GetBucketInventoriesInventoryIncrementalInventoryScheduleArrayOutput) In
 }
 
 type GetBucketInventoriesInventoryOptionalField struct {
-	// The configuration items contained in the manifest results.
+	// (List) The configuration items contained in the manifest results.
 	Fields []string `pulumi:"fields"`
 }
 
@@ -11260,7 +11448,7 @@ type GetBucketInventoriesInventoryOptionalFieldInput interface {
 }
 
 type GetBucketInventoriesInventoryOptionalFieldArgs struct {
-	// The configuration items contained in the manifest results.
+	// (List) The configuration items contained in the manifest results.
 	Fields pulumi.StringArrayInput `pulumi:"fields"`
 }
 
@@ -11315,7 +11503,7 @@ func (o GetBucketInventoriesInventoryOptionalFieldOutput) ToGetBucketInventories
 	return o
 }
 
-// The configuration items contained in the manifest results.
+// (List) The configuration items contained in the manifest results.
 func (o GetBucketInventoriesInventoryOptionalFieldOutput) Fields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventoryOptionalField) []string { return v.Fields }).(pulumi.StringArrayOutput)
 }
@@ -11341,7 +11529,7 @@ func (o GetBucketInventoriesInventoryOptionalFieldArrayOutput) Index(i pulumi.In
 }
 
 type GetBucketInventoriesInventorySchedule struct {
-	// Period for manifest file export.
+	// (String) Period for manifest file export.
 	Frequency string `pulumi:"frequency"`
 }
 
@@ -11357,7 +11545,7 @@ type GetBucketInventoriesInventoryScheduleInput interface {
 }
 
 type GetBucketInventoriesInventoryScheduleArgs struct {
-	// Period for manifest file export.
+	// (String) Period for manifest file export.
 	Frequency pulumi.StringInput `pulumi:"frequency"`
 }
 
@@ -11412,7 +11600,7 @@ func (o GetBucketInventoriesInventoryScheduleOutput) ToGetBucketInventoriesInven
 	return o
 }
 
-// Period for manifest file export.
+// (String) Period for manifest file export.
 func (o GetBucketInventoriesInventoryScheduleOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketInventoriesInventorySchedule) string { return v.Frequency }).(pulumi.StringOutput)
 }
@@ -11438,34 +11626,36 @@ func (o GetBucketInventoriesInventoryScheduleArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetBucketObjectsObject struct {
-	// Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
+	// (String) Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
 	Acl string `pulumi:"acl"`
-	// Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	CacheControl string `pulumi:"cacheControl"`
-	// Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentDisposition string `pulumi:"contentDisposition"`
-	// Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentEncoding string `pulumi:"contentEncoding"`
-	// Size of the object in bytes.
+	// (String) Size of the object in bytes.
 	ContentLength string `pulumi:"contentLength"`
-	// MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+	// (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
 	ContentMd5 string `pulumi:"contentMd5"`
-	// Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
+	// (String) Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
 	ContentType string `pulumi:"contentType"`
-	// ETag generated for the object (MD5 sum of the object content).
+	// (String) ETag generated for the object (MD5 sum of the object content).
 	Etag string `pulumi:"etag"`
-	// Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	Expires string `pulumi:"expires"`
-	// Object key.
+	// (String) Object key.
 	Key string `pulumi:"key"`
-	// Last modification time of the object.
+	// (String) Last modification time of the object.
 	LastModificationTime string `pulumi:"lastModificationTime"`
-	// Server-side encryption of the object in OSS. It can be empty or `AES256`.
+	// (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
 	ServerSideEncryption string `pulumi:"serverSideEncryption"`
-	// If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+	// (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
 	SseKmsKeyId string `pulumi:"sseKmsKeyId"`
-	// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+	// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 	StorageClass string `pulumi:"storageClass"`
+	// (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
+	XOssHashCrc64ecma string `pulumi:"xOssHashCrc64ecma"`
 }
 
 // GetBucketObjectsObjectInput is an input type that accepts GetBucketObjectsObjectArgs and GetBucketObjectsObjectOutput values.
@@ -11480,34 +11670,36 @@ type GetBucketObjectsObjectInput interface {
 }
 
 type GetBucketObjectsObjectArgs struct {
-	// Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
+	// (String) Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
 	Acl pulumi.StringInput `pulumi:"acl"`
-	// Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	CacheControl pulumi.StringInput `pulumi:"cacheControl"`
-	// Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentDisposition pulumi.StringInput `pulumi:"contentDisposition"`
-	// Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	ContentEncoding pulumi.StringInput `pulumi:"contentEncoding"`
-	// Size of the object in bytes.
+	// (String) Size of the object in bytes.
 	ContentLength pulumi.StringInput `pulumi:"contentLength"`
-	// MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+	// (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
 	ContentMd5 pulumi.StringInput `pulumi:"contentMd5"`
-	// Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
+	// (String) Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
 	ContentType pulumi.StringInput `pulumi:"contentType"`
-	// ETag generated for the object (MD5 sum of the object content).
+	// (String) ETag generated for the object (MD5 sum of the object content).
 	Etag pulumi.StringInput `pulumi:"etag"`
-	// Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+	// (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 	Expires pulumi.StringInput `pulumi:"expires"`
-	// Object key.
+	// (String) Object key.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Last modification time of the object.
+	// (String) Last modification time of the object.
 	LastModificationTime pulumi.StringInput `pulumi:"lastModificationTime"`
-	// Server-side encryption of the object in OSS. It can be empty or `AES256`.
+	// (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
 	ServerSideEncryption pulumi.StringInput `pulumi:"serverSideEncryption"`
-	// If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+	// (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
 	SseKmsKeyId pulumi.StringInput `pulumi:"sseKmsKeyId"`
-	// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+	// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 	StorageClass pulumi.StringInput `pulumi:"storageClass"`
+	// (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
+	XOssHashCrc64ecma pulumi.StringInput `pulumi:"xOssHashCrc64ecma"`
 }
 
 func (GetBucketObjectsObjectArgs) ElementType() reflect.Type {
@@ -11561,74 +11753,79 @@ func (o GetBucketObjectsObjectOutput) ToGetBucketObjectsObjectOutputWithContext(
 	return o
 }
 
-// Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
+// (String) Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
 func (o GetBucketObjectsObjectOutput) Acl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.Acl }).(pulumi.StringOutput)
 }
 
-// Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+// (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 func (o GetBucketObjectsObjectOutput) CacheControl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.CacheControl }).(pulumi.StringOutput)
 }
 
-// Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+// (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 func (o GetBucketObjectsObjectOutput) ContentDisposition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.ContentDisposition }).(pulumi.StringOutput)
 }
 
-// Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+// (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 func (o GetBucketObjectsObjectOutput) ContentEncoding() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.ContentEncoding }).(pulumi.StringOutput)
 }
 
-// Size of the object in bytes.
+// (String) Size of the object in bytes.
 func (o GetBucketObjectsObjectOutput) ContentLength() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.ContentLength }).(pulumi.StringOutput)
 }
 
-// MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+// (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
 func (o GetBucketObjectsObjectOutput) ContentMd5() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.ContentMd5 }).(pulumi.StringOutput)
 }
 
-// Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
+// (String) Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
 func (o GetBucketObjectsObjectOutput) ContentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.ContentType }).(pulumi.StringOutput)
 }
 
-// ETag generated for the object (MD5 sum of the object content).
+// (String) ETag generated for the object (MD5 sum of the object content).
 func (o GetBucketObjectsObjectOutput) Etag() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.Etag }).(pulumi.StringOutput)
 }
 
-// Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+// (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
 func (o GetBucketObjectsObjectOutput) Expires() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.Expires }).(pulumi.StringOutput)
 }
 
-// Object key.
+// (String) Object key.
 func (o GetBucketObjectsObjectOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Last modification time of the object.
+// (String) Last modification time of the object.
 func (o GetBucketObjectsObjectOutput) LastModificationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.LastModificationTime }).(pulumi.StringOutput)
 }
 
-// Server-side encryption of the object in OSS. It can be empty or `AES256`.
+// (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
 func (o GetBucketObjectsObjectOutput) ServerSideEncryption() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.ServerSideEncryption }).(pulumi.StringOutput)
 }
 
-// If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+// (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
 func (o GetBucketObjectsObjectOutput) SseKmsKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.SseKmsKeyId }).(pulumi.StringOutput)
 }
 
-// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 func (o GetBucketObjectsObjectOutput) StorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.StorageClass }).(pulumi.StringOutput)
+}
+
+// (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
+func (o GetBucketObjectsObjectOutput) XOssHashCrc64ecma() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketObjectsObject) string { return v.XOssHashCrc64ecma }).(pulumi.StringOutput)
 }
 
 type GetBucketObjectsObjectArrayOutput struct{ *pulumi.OutputState }
@@ -11652,41 +11849,41 @@ func (o GetBucketObjectsObjectArrayOutput) Index(i pulumi.IntInput) GetBucketObj
 }
 
 type GetBucketsBucket struct {
-	// Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+	// (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
 	Acl string `pulumi:"acl"`
-	// A list of CORS rule configurations. Each element contains the following attributes:
+	// A list of CORS rule configurations.
 	CorsRules []GetBucketsBucketCorsRule `pulumi:"corsRules"`
-	// Bucket creation date.
+	// (String) Bucket creation date.
 	CreationDate string `pulumi:"creationDate"`
-	// Internet domain name for accessing the bucket from outside.
+	// (String) Internet domain name for accessing the bucket from outside.
 	ExtranetEndpoint string `pulumi:"extranetEndpoint"`
-	// Intranet domain name for accessing the bucket from an ECS instance in the same region.
+	// (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
 	IntranetEndpoint string `pulumi:"intranetEndpoint"`
-	// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+	// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
 	LifecycleRules []GetBucketsBucketLifecycleRule `pulumi:"lifecycleRules"`
-	// Region of the data center where the bucket is located.
+	// (String) Region of the data center where the bucket is located.
 	Location string `pulumi:"location"`
-	// A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+	// A list of one element containing configuration parameters used for storing access log information.
 	Logging GetBucketsBucketLogging `pulumi:"logging"`
-	// Bucket name.
+	// (String) Bucket name.
 	Name string `pulumi:"name"`
-	// Bucket owner.
+	// (String) Bucket owner.
 	Owner string `pulumi:"owner"`
-	// The policies configured for a specified bucket.
+	// (String) The policies configured for a specified bucket.
 	Policy string `pulumi:"policy"`
-	// Redundancy type. Possible values: `LRS`, and `ZRS`.
+	// (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
 	RedundancyType string `pulumi:"redundancyType"`
-	// A list of one element containing referer configuration. It contains the following attributes:
+	// A list of one element containing referer configuration.
 	RefererConfig GetBucketsBucketRefererConfig `pulumi:"refererConfig"`
-	// A configuration of default encryption for a bucket. It contains the following attributes:
+	// A configuration of default encryption for a bucket.
 	ServerSideEncryptionRule GetBucketsBucketServerSideEncryptionRule `pulumi:"serverSideEncryptionRule"`
-	// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+	// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 	StorageClass string `pulumi:"storageClass"`
-	// A mapping of tags.
+	// (Map) A mapping of tags.
 	Tags map[string]string `pulumi:"tags"`
 	// If present , the versioning state has been set on the bucket. It contains the following attribute.
 	Versioning GetBucketsBucketVersioning `pulumi:"versioning"`
-	// A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+	// A list of one element containing configuration parameters used when the bucket is used as a website.
 	Website GetBucketsBucketWebsite `pulumi:"website"`
 }
 
@@ -11702,41 +11899,41 @@ type GetBucketsBucketInput interface {
 }
 
 type GetBucketsBucketArgs struct {
-	// Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+	// (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
 	Acl pulumi.StringInput `pulumi:"acl"`
-	// A list of CORS rule configurations. Each element contains the following attributes:
+	// A list of CORS rule configurations.
 	CorsRules GetBucketsBucketCorsRuleArrayInput `pulumi:"corsRules"`
-	// Bucket creation date.
+	// (String) Bucket creation date.
 	CreationDate pulumi.StringInput `pulumi:"creationDate"`
-	// Internet domain name for accessing the bucket from outside.
+	// (String) Internet domain name for accessing the bucket from outside.
 	ExtranetEndpoint pulumi.StringInput `pulumi:"extranetEndpoint"`
-	// Intranet domain name for accessing the bucket from an ECS instance in the same region.
+	// (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
 	IntranetEndpoint pulumi.StringInput `pulumi:"intranetEndpoint"`
-	// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+	// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
 	LifecycleRules GetBucketsBucketLifecycleRuleArrayInput `pulumi:"lifecycleRules"`
-	// Region of the data center where the bucket is located.
+	// (String) Region of the data center where the bucket is located.
 	Location pulumi.StringInput `pulumi:"location"`
-	// A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+	// A list of one element containing configuration parameters used for storing access log information.
 	Logging GetBucketsBucketLoggingInput `pulumi:"logging"`
-	// Bucket name.
+	// (String) Bucket name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Bucket owner.
+	// (String) Bucket owner.
 	Owner pulumi.StringInput `pulumi:"owner"`
-	// The policies configured for a specified bucket.
+	// (String) The policies configured for a specified bucket.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// Redundancy type. Possible values: `LRS`, and `ZRS`.
+	// (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
 	RedundancyType pulumi.StringInput `pulumi:"redundancyType"`
-	// A list of one element containing referer configuration. It contains the following attributes:
+	// A list of one element containing referer configuration.
 	RefererConfig GetBucketsBucketRefererConfigInput `pulumi:"refererConfig"`
-	// A configuration of default encryption for a bucket. It contains the following attributes:
+	// A configuration of default encryption for a bucket.
 	ServerSideEncryptionRule GetBucketsBucketServerSideEncryptionRuleInput `pulumi:"serverSideEncryptionRule"`
-	// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+	// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 	StorageClass pulumi.StringInput `pulumi:"storageClass"`
-	// A mapping of tags.
+	// (Map) A mapping of tags.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// If present , the versioning state has been set on the bucket. It contains the following attribute.
 	Versioning GetBucketsBucketVersioningInput `pulumi:"versioning"`
-	// A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+	// A list of one element containing configuration parameters used when the bucket is used as a website.
 	Website GetBucketsBucketWebsiteInput `pulumi:"website"`
 }
 
@@ -11791,82 +11988,82 @@ func (o GetBucketsBucketOutput) ToGetBucketsBucketOutputWithContext(ctx context.
 	return o
 }
 
-// Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+// (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
 func (o GetBucketsBucketOutput) Acl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.Acl }).(pulumi.StringOutput)
 }
 
-// A list of CORS rule configurations. Each element contains the following attributes:
+// A list of CORS rule configurations.
 func (o GetBucketsBucketOutput) CorsRules() GetBucketsBucketCorsRuleArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucket) []GetBucketsBucketCorsRule { return v.CorsRules }).(GetBucketsBucketCorsRuleArrayOutput)
 }
 
-// Bucket creation date.
+// (String) Bucket creation date.
 func (o GetBucketsBucketOutput) CreationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.CreationDate }).(pulumi.StringOutput)
 }
 
-// Internet domain name for accessing the bucket from outside.
+// (String) Internet domain name for accessing the bucket from outside.
 func (o GetBucketsBucketOutput) ExtranetEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.ExtranetEndpoint }).(pulumi.StringOutput)
 }
 
-// Intranet domain name for accessing the bucket from an ECS instance in the same region.
+// (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
 func (o GetBucketsBucketOutput) IntranetEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.IntranetEndpoint }).(pulumi.StringOutput)
 }
 
-// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+// A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
 func (o GetBucketsBucketOutput) LifecycleRules() GetBucketsBucketLifecycleRuleArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucket) []GetBucketsBucketLifecycleRule { return v.LifecycleRules }).(GetBucketsBucketLifecycleRuleArrayOutput)
 }
 
-// Region of the data center where the bucket is located.
+// (String) Region of the data center where the bucket is located.
 func (o GetBucketsBucketOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.Location }).(pulumi.StringOutput)
 }
 
-// A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+// A list of one element containing configuration parameters used for storing access log information.
 func (o GetBucketsBucketOutput) Logging() GetBucketsBucketLoggingOutput {
 	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketLogging { return v.Logging }).(GetBucketsBucketLoggingOutput)
 }
 
-// Bucket name.
+// (String) Bucket name.
 func (o GetBucketsBucketOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Bucket owner.
+// (String) Bucket owner.
 func (o GetBucketsBucketOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.Owner }).(pulumi.StringOutput)
 }
 
-// The policies configured for a specified bucket.
+// (String) The policies configured for a specified bucket.
 func (o GetBucketsBucketOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// Redundancy type. Possible values: `LRS`, and `ZRS`.
+// (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
 func (o GetBucketsBucketOutput) RedundancyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.RedundancyType }).(pulumi.StringOutput)
 }
 
-// A list of one element containing referer configuration. It contains the following attributes:
+// A list of one element containing referer configuration.
 func (o GetBucketsBucketOutput) RefererConfig() GetBucketsBucketRefererConfigOutput {
 	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketRefererConfig { return v.RefererConfig }).(GetBucketsBucketRefererConfigOutput)
 }
 
-// A configuration of default encryption for a bucket. It contains the following attributes:
+// A configuration of default encryption for a bucket.
 func (o GetBucketsBucketOutput) ServerSideEncryptionRule() GetBucketsBucketServerSideEncryptionRuleOutput {
 	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketServerSideEncryptionRule { return v.ServerSideEncryptionRule }).(GetBucketsBucketServerSideEncryptionRuleOutput)
 }
 
-// Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 func (o GetBucketsBucketOutput) StorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucket) string { return v.StorageClass }).(pulumi.StringOutput)
 }
 
-// A mapping of tags.
+// (Map) A mapping of tags.
 func (o GetBucketsBucketOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetBucketsBucket) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -11876,7 +12073,7 @@ func (o GetBucketsBucketOutput) Versioning() GetBucketsBucketVersioningOutput {
 	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketVersioning { return v.Versioning }).(GetBucketsBucketVersioningOutput)
 }
 
-// A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+// A list of one element containing configuration parameters used when the bucket is used as a website.
 func (o GetBucketsBucketOutput) Website() GetBucketsBucketWebsiteOutput {
 	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketWebsite { return v.Website }).(GetBucketsBucketWebsiteOutput)
 }
@@ -11902,15 +12099,15 @@ func (o GetBucketsBucketArrayOutput) Index(i pulumi.IntInput) GetBucketsBucketOu
 }
 
 type GetBucketsBucketCorsRule struct {
-	// Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
+	// (List) Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
 	AllowedHeaders []string `pulumi:"allowedHeaders"`
-	// Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
+	// (List) Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
 	AllowedMethods []string `pulumi:"allowedMethods"`
-	// The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\*". If "\*" is specified, cross-domain requests of all origins are allowed.
+	// (List) The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\*". If "\*" is specified, cross-domain requests of all origins are allowed.
 	AllowedOrigins []string `pulumi:"allowedOrigins"`
-	// Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\*" is not allowed.
+	// (List) Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\*" is not allowed.
 	ExposeHeaders []string `pulumi:"exposeHeaders"`
-	// Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
+	// (Int) Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
 	MaxAgeSeconds int `pulumi:"maxAgeSeconds"`
 }
 
@@ -11926,15 +12123,15 @@ type GetBucketsBucketCorsRuleInput interface {
 }
 
 type GetBucketsBucketCorsRuleArgs struct {
-	// Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
+	// (List) Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
 	AllowedHeaders pulumi.StringArrayInput `pulumi:"allowedHeaders"`
-	// Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
+	// (List) Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
 	AllowedMethods pulumi.StringArrayInput `pulumi:"allowedMethods"`
-	// The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\*". If "\*" is specified, cross-domain requests of all origins are allowed.
+	// (List) The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\*". If "\*" is specified, cross-domain requests of all origins are allowed.
 	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
-	// Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\*" is not allowed.
+	// (List) Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\*" is not allowed.
 	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
-	// Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
+	// (Int) Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
 	MaxAgeSeconds pulumi.IntInput `pulumi:"maxAgeSeconds"`
 }
 
@@ -11989,27 +12186,27 @@ func (o GetBucketsBucketCorsRuleOutput) ToGetBucketsBucketCorsRuleOutputWithCont
 	return o
 }
 
-// Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
+// (List) Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
 func (o GetBucketsBucketCorsRuleOutput) AllowedHeaders() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucketCorsRule) []string { return v.AllowedHeaders }).(pulumi.StringArrayOutput)
 }
 
-// Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
+// (List) Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
 func (o GetBucketsBucketCorsRuleOutput) AllowedMethods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucketCorsRule) []string { return v.AllowedMethods }).(pulumi.StringArrayOutput)
 }
 
-// The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\*". If "\*" is specified, cross-domain requests of all origins are allowed.
+// (List) The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\*". If "\*" is specified, cross-domain requests of all origins are allowed.
 func (o GetBucketsBucketCorsRuleOutput) AllowedOrigins() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucketCorsRule) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
 }
 
-// Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\*" is not allowed.
+// (List) Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\*" is not allowed.
 func (o GetBucketsBucketCorsRuleOutput) ExposeHeaders() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucketCorsRule) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
 }
 
-// Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
+// (Int) Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
 func (o GetBucketsBucketCorsRuleOutput) MaxAgeSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketsBucketCorsRule) int { return v.MaxAgeSeconds }).(pulumi.IntOutput)
 }
@@ -12035,13 +12232,13 @@ func (o GetBucketsBucketCorsRuleArrayOutput) Index(i pulumi.IntInput) GetBuckets
 }
 
 type GetBucketsBucketLifecycleRule struct {
-	// Indicate whether the rule is enabled or not.
+	// (Bool) Indicate whether the rule is enabled or not.
 	Enabled bool `pulumi:"enabled"`
-	// A list of one element containing expiration attributes of an object. It contains the following attributes:
+	// A list of one element containing expiration attributes of an object.
 	Expiration GetBucketsBucketLifecycleRuleExpiration `pulumi:"expiration"`
-	// Unique ID of the rule.
+	// (String) Unique ID of the rule.
 	Id string `pulumi:"id"`
-	// Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+	// (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
 	Prefix string `pulumi:"prefix"`
 }
 
@@ -12057,13 +12254,13 @@ type GetBucketsBucketLifecycleRuleInput interface {
 }
 
 type GetBucketsBucketLifecycleRuleArgs struct {
-	// Indicate whether the rule is enabled or not.
+	// (Bool) Indicate whether the rule is enabled or not.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// A list of one element containing expiration attributes of an object. It contains the following attributes:
+	// A list of one element containing expiration attributes of an object.
 	Expiration GetBucketsBucketLifecycleRuleExpirationInput `pulumi:"expiration"`
-	// Unique ID of the rule.
+	// (String) Unique ID of the rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+	// (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
 	Prefix pulumi.StringInput `pulumi:"prefix"`
 }
 
@@ -12118,22 +12315,22 @@ func (o GetBucketsBucketLifecycleRuleOutput) ToGetBucketsBucketLifecycleRuleOutp
 	return o
 }
 
-// Indicate whether the rule is enabled or not.
+// (Bool) Indicate whether the rule is enabled or not.
 func (o GetBucketsBucketLifecycleRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBucketsBucketLifecycleRule) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// A list of one element containing expiration attributes of an object. It contains the following attributes:
+// A list of one element containing expiration attributes of an object.
 func (o GetBucketsBucketLifecycleRuleOutput) Expiration() GetBucketsBucketLifecycleRuleExpirationOutput {
 	return o.ApplyT(func(v GetBucketsBucketLifecycleRule) GetBucketsBucketLifecycleRuleExpiration { return v.Expiration }).(GetBucketsBucketLifecycleRuleExpirationOutput)
 }
 
-// Unique ID of the rule.
+// (String) Unique ID of the rule.
 func (o GetBucketsBucketLifecycleRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketLifecycleRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+// (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
 func (o GetBucketsBucketLifecycleRuleOutput) Prefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketLifecycleRule) string { return v.Prefix }).(pulumi.StringOutput)
 }
@@ -12159,9 +12356,9 @@ func (o GetBucketsBucketLifecycleRuleArrayOutput) Index(i pulumi.IntInput) GetBu
 }
 
 type GetBucketsBucketLifecycleRuleExpiration struct {
-	// Date after which the rule to take effect. The format is like 2017-03-09.
+	// (String) Date after which the rule to take effect. The format is like 2017-03-09.
 	Date string `pulumi:"date"`
-	// Indicate the number of days after the last object update until the rules take effect.
+	// (Int) Indicate the number of days after the last object update until the rules take effect.
 	Days int `pulumi:"days"`
 }
 
@@ -12177,9 +12374,9 @@ type GetBucketsBucketLifecycleRuleExpirationInput interface {
 }
 
 type GetBucketsBucketLifecycleRuleExpirationArgs struct {
-	// Date after which the rule to take effect. The format is like 2017-03-09.
+	// (String) Date after which the rule to take effect. The format is like 2017-03-09.
 	Date pulumi.StringInput `pulumi:"date"`
-	// Indicate the number of days after the last object update until the rules take effect.
+	// (Int) Indicate the number of days after the last object update until the rules take effect.
 	Days pulumi.IntInput `pulumi:"days"`
 }
 
@@ -12209,20 +12406,20 @@ func (o GetBucketsBucketLifecycleRuleExpirationOutput) ToGetBucketsBucketLifecyc
 	return o
 }
 
-// Date after which the rule to take effect. The format is like 2017-03-09.
+// (String) Date after which the rule to take effect. The format is like 2017-03-09.
 func (o GetBucketsBucketLifecycleRuleExpirationOutput) Date() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketLifecycleRuleExpiration) string { return v.Date }).(pulumi.StringOutput)
 }
 
-// Indicate the number of days after the last object update until the rules take effect.
+// (Int) Indicate the number of days after the last object update until the rules take effect.
 func (o GetBucketsBucketLifecycleRuleExpirationOutput) Days() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketsBucketLifecycleRuleExpiration) int { return v.Days }).(pulumi.IntOutput)
 }
 
 type GetBucketsBucketLogging struct {
-	// Bucket for storing access logs.
+	// (String) Bucket for storing access logs.
 	TargetBucket string `pulumi:"targetBucket"`
-	// Prefix of the saved access log file paths.
+	// (String) Prefix of the saved access log file paths.
 	TargetPrefix string `pulumi:"targetPrefix"`
 }
 
@@ -12238,9 +12435,9 @@ type GetBucketsBucketLoggingInput interface {
 }
 
 type GetBucketsBucketLoggingArgs struct {
-	// Bucket for storing access logs.
+	// (String) Bucket for storing access logs.
 	TargetBucket pulumi.StringInput `pulumi:"targetBucket"`
-	// Prefix of the saved access log file paths.
+	// (String) Prefix of the saved access log file paths.
 	TargetPrefix pulumi.StringInput `pulumi:"targetPrefix"`
 }
 
@@ -12270,20 +12467,20 @@ func (o GetBucketsBucketLoggingOutput) ToGetBucketsBucketLoggingOutputWithContex
 	return o
 }
 
-// Bucket for storing access logs.
+// (String) Bucket for storing access logs.
 func (o GetBucketsBucketLoggingOutput) TargetBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketLogging) string { return v.TargetBucket }).(pulumi.StringOutput)
 }
 
-// Prefix of the saved access log file paths.
+// (String) Prefix of the saved access log file paths.
 func (o GetBucketsBucketLoggingOutput) TargetPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketLogging) string { return v.TargetPrefix }).(pulumi.StringOutput)
 }
 
 type GetBucketsBucketRefererConfig struct {
-	// Indicate whether the access request referer field can be empty.
+	// (Bool) Indicate whether the access request referer field can be empty.
 	AllowEmpty bool `pulumi:"allowEmpty"`
-	// Referer access whitelist.
+	// (List) Referer access whitelist.
 	Referers []string `pulumi:"referers"`
 }
 
@@ -12299,9 +12496,9 @@ type GetBucketsBucketRefererConfigInput interface {
 }
 
 type GetBucketsBucketRefererConfigArgs struct {
-	// Indicate whether the access request referer field can be empty.
+	// (Bool) Indicate whether the access request referer field can be empty.
 	AllowEmpty pulumi.BoolInput `pulumi:"allowEmpty"`
-	// Referer access whitelist.
+	// (List) Referer access whitelist.
 	Referers pulumi.StringArrayInput `pulumi:"referers"`
 }
 
@@ -12331,20 +12528,20 @@ func (o GetBucketsBucketRefererConfigOutput) ToGetBucketsBucketRefererConfigOutp
 	return o
 }
 
-// Indicate whether the access request referer field can be empty.
+// (Bool) Indicate whether the access request referer field can be empty.
 func (o GetBucketsBucketRefererConfigOutput) AllowEmpty() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBucketsBucketRefererConfig) bool { return v.AllowEmpty }).(pulumi.BoolOutput)
 }
 
-// Referer access whitelist.
+// (List) Referer access whitelist.
 func (o GetBucketsBucketRefererConfigOutput) Referers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucketRefererConfig) []string { return v.Referers }).(pulumi.StringArrayOutput)
 }
 
 type GetBucketsBucketServerSideEncryptionRule struct {
-	// The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+	// (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
 	KmsMasterKeyId string `pulumi:"kmsMasterKeyId"`
-	// The server-side encryption algorithm to use.
+	// (String) The server-side encryption algorithm to use.
 	SseAlgorithm string `pulumi:"sseAlgorithm"`
 }
 
@@ -12360,9 +12557,9 @@ type GetBucketsBucketServerSideEncryptionRuleInput interface {
 }
 
 type GetBucketsBucketServerSideEncryptionRuleArgs struct {
-	// The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+	// (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
 	KmsMasterKeyId pulumi.StringInput `pulumi:"kmsMasterKeyId"`
-	// The server-side encryption algorithm to use.
+	// (String) The server-side encryption algorithm to use.
 	SseAlgorithm pulumi.StringInput `pulumi:"sseAlgorithm"`
 }
 
@@ -12392,18 +12589,18 @@ func (o GetBucketsBucketServerSideEncryptionRuleOutput) ToGetBucketsBucketServer
 	return o
 }
 
-// The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+// (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
 func (o GetBucketsBucketServerSideEncryptionRuleOutput) KmsMasterKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketServerSideEncryptionRule) string { return v.KmsMasterKeyId }).(pulumi.StringOutput)
 }
 
-// The server-side encryption algorithm to use.
+// (String) The server-side encryption algorithm to use.
 func (o GetBucketsBucketServerSideEncryptionRuleOutput) SseAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketServerSideEncryptionRule) string { return v.SseAlgorithm }).(pulumi.StringOutput)
 }
 
 type GetBucketsBucketVersioning struct {
-	// A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+	// (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
 	Status string `pulumi:"status"`
 }
 
@@ -12419,7 +12616,7 @@ type GetBucketsBucketVersioningInput interface {
 }
 
 type GetBucketsBucketVersioningArgs struct {
-	// A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+	// (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -12449,15 +12646,15 @@ func (o GetBucketsBucketVersioningOutput) ToGetBucketsBucketVersioningOutputWith
 	return o
 }
 
-// A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+// (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
 func (o GetBucketsBucketVersioningOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketVersioning) string { return v.Status }).(pulumi.StringOutput)
 }
 
 type GetBucketsBucketWebsite struct {
-	// Key of the HTML document containing the error page.
+	// (String) Key of the HTML document containing the error page.
 	ErrorDocument string `pulumi:"errorDocument"`
-	// Key of the HTML document containing the home page.
+	// (String) Key of the HTML document containing the home page.
 	IndexDocument string `pulumi:"indexDocument"`
 }
 
@@ -12473,9 +12670,9 @@ type GetBucketsBucketWebsiteInput interface {
 }
 
 type GetBucketsBucketWebsiteArgs struct {
-	// Key of the HTML document containing the error page.
+	// (String) Key of the HTML document containing the error page.
 	ErrorDocument pulumi.StringInput `pulumi:"errorDocument"`
-	// Key of the HTML document containing the home page.
+	// (String) Key of the HTML document containing the home page.
 	IndexDocument pulumi.StringInput `pulumi:"indexDocument"`
 }
 
@@ -12505,30 +12702,30 @@ func (o GetBucketsBucketWebsiteOutput) ToGetBucketsBucketWebsiteOutputWithContex
 	return o
 }
 
-// Key of the HTML document containing the error page.
+// (String) Key of the HTML document containing the error page.
 func (o GetBucketsBucketWebsiteOutput) ErrorDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketWebsite) string { return v.ErrorDocument }).(pulumi.StringOutput)
 }
 
-// Key of the HTML document containing the home page.
+// (String) Key of the HTML document containing the home page.
 func (o GetBucketsBucketWebsiteOutput) IndexDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketWebsite) string { return v.IndexDocument }).(pulumi.StringOutput)
 }
 
 type GetInstanceAttachmentsAttachment struct {
-	// The domain of the instance attachment.
+	// (String) The domain of the instance attachment.
 	Domain string `pulumi:"domain"`
-	// The access endpoint of the instance attachment.
+	// (String) The access endpoint of the instance attachment.
 	Endpoint string `pulumi:"endpoint"`
-	// The resource ID, the value is same as "instanceName".
+	// (String) The resource ID, the value is same as "`instanceName`".
 	Id string `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The region of the instance attachment.
+	// (String) The region of the instance attachment.
 	Region string `pulumi:"region"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId string `pulumi:"vpcId"`
-	// The name of attaching VPC to instance.
+	// (String) The name of attaching VPC to instance.
 	VpcName string `pulumi:"vpcName"`
 }
 
@@ -12544,19 +12741,19 @@ type GetInstanceAttachmentsAttachmentInput interface {
 }
 
 type GetInstanceAttachmentsAttachmentArgs struct {
-	// The domain of the instance attachment.
+	// (String) The domain of the instance attachment.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The access endpoint of the instance attachment.
+	// (String) The access endpoint of the instance attachment.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// The resource ID, the value is same as "instanceName".
+	// (String) The resource ID, the value is same as "`instanceName`".
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The region of the instance attachment.
+	// (String) The region of the instance attachment.
 	Region pulumi.StringInput `pulumi:"region"`
-	// The ID of attaching VPC to instance.
+	// (String) The ID of attaching VPC to instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The name of attaching VPC to instance.
+	// (String) The name of attaching VPC to instance.
 	VpcName pulumi.StringInput `pulumi:"vpcName"`
 }
 
@@ -12611,17 +12808,17 @@ func (o GetInstanceAttachmentsAttachmentOutput) ToGetInstanceAttachmentsAttachme
 	return o
 }
 
-// The domain of the instance attachment.
+// (String) The domain of the instance attachment.
 func (o GetInstanceAttachmentsAttachmentOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The access endpoint of the instance attachment.
+// (String) The access endpoint of the instance attachment.
 func (o GetInstanceAttachmentsAttachmentOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// The resource ID, the value is same as "instanceName".
+// (String) The resource ID, the value is same as "`instanceName`".
 func (o GetInstanceAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -12631,17 +12828,17 @@ func (o GetInstanceAttachmentsAttachmentOutput) InstanceName() pulumi.StringOutp
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The region of the instance attachment.
+// (String) The region of the instance attachment.
 func (o GetInstanceAttachmentsAttachmentOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID of attaching VPC to instance.
+// (String) The ID of attaching VPC to instance.
 func (o GetInstanceAttachmentsAttachmentOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The name of attaching VPC to instance.
+// (String) The name of attaching VPC to instance.
 func (o GetInstanceAttachmentsAttachmentOutput) VpcName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.VpcName }).(pulumi.StringOutput)
 }
@@ -12667,31 +12864,32 @@ func (o GetInstanceAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetInstancesInstance struct {
-	// The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+	// (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
 	ClusterType string `pulumi:"clusterType"`
-	// The create time of the instance.
+	// (String) The create time of the instance.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the instance.
+	// (String) The description of the instance.
 	Description string `pulumi:"description"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id string `pulumi:"id"`
-	// Instance name.
+	// (String) Instance name.
 	Name string `pulumi:"name"`
-	// (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+	// (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
 	NetworkSourceAcls []string `pulumi:"networkSourceAcls"`
-	// (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+	// (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
 	NetworkTypeAcls []string `pulumi:"networkTypeAcls"`
-	// (Available since v1.221.0) instance policy, json string.
+	// (String, Available since v1.221.0) instance policy, json string.
 	Policy string `pulumi:"policy"`
-	// (Available since v1.221.0) instance policy version.
+	// (Int, Available since v1.221.0) instance policy version.
 	PolicyVersion int `pulumi:"policyVersion"`
-	// (Available since v1.221.0) The resource group the instance belongs to.
+	// (String, Available since v1.221.0) The resource group the instance belongs to.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+	// (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
 	Status string `pulumi:"status"`
-	// (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+	// (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
 	TableQuota int `pulumi:"tableQuota"`
 	// A map of tags assigned to the instance. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -12716,7 +12914,7 @@ type GetInstancesInstance struct {
 	// }
 	// ```
 	Tags map[string]string `pulumi:"tags"`
-	// The user id of the instance.
+	// (String) The user id of the instance.
 	UserId string `pulumi:"userId"`
 }
 
@@ -12732,31 +12930,32 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+	// (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The create time of the instance.
+	// (String) The create time of the instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the instance.
+	// (String) The description of the instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Instance name.
+	// (String) Instance name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+	// (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
 	NetworkSourceAcls pulumi.StringArrayInput `pulumi:"networkSourceAcls"`
-	// (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+	// (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
 	NetworkTypeAcls pulumi.StringArrayInput `pulumi:"networkTypeAcls"`
-	// (Available since v1.221.0) instance policy, json string.
+	// (String, Available since v1.221.0) instance policy, json string.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// (Available since v1.221.0) instance policy version.
+	// (Int, Available since v1.221.0) instance policy version.
 	PolicyVersion pulumi.IntInput `pulumi:"policyVersion"`
-	// (Available since v1.221.0) The resource group the instance belongs to.
+	// (String, Available since v1.221.0) The resource group the instance belongs to.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+	// (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+	// (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
 	TableQuota pulumi.IntInput `pulumi:"tableQuota"`
 	// A map of tags assigned to the instance. It must be in the format:
+	//
 	// ```go
 	// package main
 	//
@@ -12781,7 +12980,7 @@ type GetInstancesInstanceArgs struct {
 	// }
 	// ```
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The user id of the instance.
+	// (String) The user id of the instance.
 	UserId pulumi.StringInput `pulumi:"userId"`
 }
 
@@ -12836,67 +13035,68 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+// (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
 func (o GetInstancesInstanceOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The create time of the instance.
+// (String) The create time of the instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the instance.
+// (String) The description of the instance.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the instance.
+// (String) ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Instance name.
+// (String) Instance name.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+// (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
 func (o GetInstancesInstanceOutput) NetworkSourceAcls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.NetworkSourceAcls }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+// (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
 func (o GetInstancesInstanceOutput) NetworkTypeAcls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.NetworkTypeAcls }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.221.0) instance policy, json string.
+// (String, Available since v1.221.0) instance policy, json string.
 func (o GetInstancesInstanceOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// (Available since v1.221.0) instance policy version.
+// (Int, Available since v1.221.0) instance policy version.
 func (o GetInstancesInstanceOutput) PolicyVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.PolicyVersion }).(pulumi.IntOutput)
 }
 
-// (Available since v1.221.0) The resource group the instance belongs to.
+// (String, Available since v1.221.0) The resource group the instance belongs to.
 func (o GetInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+// (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+// (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
 func (o GetInstancesInstanceOutput) TableQuota() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.TableQuota }).(pulumi.IntOutput)
 }
 
 // A map of tags assigned to the instance. It must be in the format:
+//
 // ```go
 // package main
 //
@@ -12927,7 +13127,7 @@ func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The user id of the instance.
+// (String) The user id of the instance.
 func (o GetInstancesInstanceOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.UserId }).(pulumi.StringOutput)
 }
@@ -12953,18 +13153,19 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetTablesTable struct {
+	// The property of `TableMeta` which indicates the structure information of a table.
 	DefinedColumns []GetTablesTableDefinedColumn `pulumi:"definedColumns"`
-	// ID of the table. The value is `<instance_name>:<table_name>`.
+	// (String) ID of the table. The value is `<instance_name>:<table_name>`.
 	Id string `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The maximum number of versions stored in this table.
+	// (Int) The maximum number of versions stored in this table.
 	MaxVersion int `pulumi:"maxVersion"`
 	// The property of `TableMeta` which indicates the structure information of a table.
 	PrimaryKeys []GetTablesTablePrimaryKey `pulumi:"primaryKeys"`
-	// The table name of the OTS which could not be changed.
+	// (String) The table name of the OTS which could not be changed.
 	TableName string `pulumi:"tableName"`
-	// The retention time of data stored in this table.
+	// (Int) The retention time of data stored in this table.
 	TimeToLive int `pulumi:"timeToLive"`
 }
 
@@ -12980,18 +13181,19 @@ type GetTablesTableInput interface {
 }
 
 type GetTablesTableArgs struct {
+	// The property of `TableMeta` which indicates the structure information of a table.
 	DefinedColumns GetTablesTableDefinedColumnArrayInput `pulumi:"definedColumns"`
-	// ID of the table. The value is `<instance_name>:<table_name>`.
+	// (String) ID of the table. The value is `<instance_name>:<table_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of OTS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The maximum number of versions stored in this table.
+	// (Int) The maximum number of versions stored in this table.
 	MaxVersion pulumi.IntInput `pulumi:"maxVersion"`
 	// The property of `TableMeta` which indicates the structure information of a table.
 	PrimaryKeys GetTablesTablePrimaryKeyArrayInput `pulumi:"primaryKeys"`
-	// The table name of the OTS which could not be changed.
+	// (String) The table name of the OTS which could not be changed.
 	TableName pulumi.StringInput `pulumi:"tableName"`
-	// The retention time of data stored in this table.
+	// (Int) The retention time of data stored in this table.
 	TimeToLive pulumi.IntInput `pulumi:"timeToLive"`
 }
 
@@ -13046,11 +13248,12 @@ func (o GetTablesTableOutput) ToGetTablesTableOutputWithContext(ctx context.Cont
 	return o
 }
 
+// The property of `TableMeta` which indicates the structure information of a table.
 func (o GetTablesTableOutput) DefinedColumns() GetTablesTableDefinedColumnArrayOutput {
 	return o.ApplyT(func(v GetTablesTable) []GetTablesTableDefinedColumn { return v.DefinedColumns }).(GetTablesTableDefinedColumnArrayOutput)
 }
 
-// ID of the table. The value is `<instance_name>:<table_name>`.
+// (String) ID of the table. The value is `<instance_name>:<table_name>`.
 func (o GetTablesTableOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTable) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -13060,7 +13263,7 @@ func (o GetTablesTableOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTable) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The maximum number of versions stored in this table.
+// (Int) The maximum number of versions stored in this table.
 func (o GetTablesTableOutput) MaxVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTablesTable) int { return v.MaxVersion }).(pulumi.IntOutput)
 }
@@ -13070,12 +13273,12 @@ func (o GetTablesTableOutput) PrimaryKeys() GetTablesTablePrimaryKeyArrayOutput 
 	return o.ApplyT(func(v GetTablesTable) []GetTablesTablePrimaryKey { return v.PrimaryKeys }).(GetTablesTablePrimaryKeyArrayOutput)
 }
 
-// The table name of the OTS which could not be changed.
+// (String) The table name of the OTS which could not be changed.
 func (o GetTablesTableOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTable) string { return v.TableName }).(pulumi.StringOutput)
 }
 
-// The retention time of data stored in this table.
+// (Int) The retention time of data stored in this table.
 func (o GetTablesTableOutput) TimeToLive() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTablesTable) int { return v.TimeToLive }).(pulumi.IntOutput)
 }
@@ -13101,7 +13304,9 @@ func (o GetTablesTableArrayOutput) Index(i pulumi.IntInput) GetTablesTableOutput
 }
 
 type GetTablesTableDefinedColumn struct {
+	// (String) Name for defined column.
 	Name string `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type string `pulumi:"type"`
 }
 
@@ -13117,7 +13322,9 @@ type GetTablesTableDefinedColumnInput interface {
 }
 
 type GetTablesTableDefinedColumnArgs struct {
+	// (String) Name for defined column.
 	Name pulumi.StringInput `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -13172,10 +13379,12 @@ func (o GetTablesTableDefinedColumnOutput) ToGetTablesTableDefinedColumnOutputWi
 	return o
 }
 
+// (String) Name for defined column.
 func (o GetTablesTableDefinedColumnOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTableDefinedColumn) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 func (o GetTablesTableDefinedColumnOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTableDefinedColumn) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -13201,7 +13410,9 @@ func (o GetTablesTableDefinedColumnArrayOutput) Index(i pulumi.IntInput) GetTabl
 }
 
 type GetTablesTablePrimaryKey struct {
+	// (String) Name for defined column.
 	Name string `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type string `pulumi:"type"`
 }
 
@@ -13217,7 +13428,9 @@ type GetTablesTablePrimaryKeyInput interface {
 }
 
 type GetTablesTablePrimaryKeyArgs struct {
+	// (String) Name for defined column.
 	Name pulumi.StringInput `pulumi:"name"`
+	// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -13272,10 +13485,12 @@ func (o GetTablesTablePrimaryKeyOutput) ToGetTablesTablePrimaryKeyOutputWithCont
 	return o
 }
 
+// (String) Name for defined column.
 func (o GetTablesTablePrimaryKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTablePrimaryKey) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
 func (o GetTablesTablePrimaryKeyOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTablesTablePrimaryKey) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -13377,6 +13592,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationRtcPtrInput)(nil)).Elem(), BucketReplicationRtcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaInput)(nil)).Elem(), BucketReplicationSourceSelectionCriteriaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaPtrInput)(nil)).Elem(), BucketReplicationSourceSelectionCriteriaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerInput)(nil)).Elem(), BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrInput)(nil)).Elem(), BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsInput)(nil)).Elem(), BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrInput)(nil)).Elem(), BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketResponseHeaderRuleInput)(nil)).Elem(), BucketResponseHeaderRuleArgs{})
@@ -13549,6 +13766,8 @@ func init() {
 	pulumi.RegisterOutputType(BucketReplicationRtcPtrOutput{})
 	pulumi.RegisterOutputType(BucketReplicationSourceSelectionCriteriaOutput{})
 	pulumi.RegisterOutputType(BucketReplicationSourceSelectionCriteriaPtrOutput{})
+	pulumi.RegisterOutputType(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerOutput{})
+	pulumi.RegisterOutputType(BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerPtrOutput{})
 	pulumi.RegisterOutputType(BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsOutput{})
 	pulumi.RegisterOutputType(BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsPtrOutput{})
 	pulumi.RegisterOutputType(BucketResponseHeaderRuleOutput{})

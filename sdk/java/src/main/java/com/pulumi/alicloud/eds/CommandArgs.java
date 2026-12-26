@@ -17,14 +17,14 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
     public static final CommandArgs Empty = new CommandArgs();
 
     /**
-     * The Contents of the Script to Base64 Encoded Transmission.
+     * The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      * 
      */
     @Import(name="commandContent", required=true)
     private Output<String> commandContent;
 
     /**
-     * @return The Contents of the Script to Base64 Encoded Transmission.
+     * @return The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      * 
      */
     public Output<String> commandContent() {
@@ -120,7 +120,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandContent The Contents of the Script to Base64 Encoded Transmission.
+         * @param commandContent The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class CommandArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandContent The Contents of the Script to Base64 Encoded Transmission.
+         * @param commandContent The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
          * 
          * @return builder
          * 

@@ -75,7 +75,7 @@ class GetNatFirewallsResult:
     @pulumi.getter
     def firewalls(self) -> Sequence['outputs.GetNatFirewallsFirewallResult']:
         """
-        A list of Nat Firewall Entries. Each element contains the following attributes:
+        A list of Nat Firewall Entries.
         """
         return pulumi.get(self, "firewalls")
 
@@ -91,7 +91,7 @@ class GetNatFirewallsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Nat Firewall IDs.
+        (List) A list of Nat Firewall IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -104,7 +104,7 @@ class GetNatFirewallsResult:
     @pulumi.getter(name="memberUid")
     def member_uid(self) -> Optional[_builtins.int]:
         """
-        Member Account ID
+        (Int) Member Account ID
         """
         return pulumi.get(self, "member_uid")
 
@@ -112,7 +112,7 @@ class GetNatFirewallsResult:
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> Optional[_builtins.str]:
         """
-        NAT gateway ID
+        (String) NAT gateway ID
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -135,7 +135,7 @@ class GetNatFirewallsResult:
     @pulumi.getter(name="proxyId")
     def proxy_id(self) -> Optional[_builtins.str]:
         """
-        NAT firewall ID
+        (String) NAT firewall ID
         """
         return pulumi.get(self, "proxy_id")
 
@@ -143,7 +143,7 @@ class GetNatFirewallsResult:
     @pulumi.getter(name="proxyName")
     def proxy_name(self) -> Optional[_builtins.str]:
         """
-        NAT firewall name
+        (String) NAT firewall name
         """
         return pulumi.get(self, "proxy_name")
 
@@ -151,7 +151,7 @@ class GetNatFirewallsResult:
     @pulumi.getter(name="regionNo")
     def region_no(self) -> Optional[_builtins.str]:
         """
-        The region ID of the NAT firewall.
+        (String) The region ID of the NAT firewall.
         """
         return pulumi.get(self, "region_no")
 
@@ -159,7 +159,7 @@ class GetNatFirewallsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the NAT firewall.
+        (String) The status of the NAT firewall.
         """
         return pulumi.get(self, "status")
 
@@ -167,7 +167,7 @@ class GetNatFirewallsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC instance.
+        (String) The ID of the VPC instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -289,7 +289,7 @@ def get_nat_firewalls(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str proxy_id: NAT firewall ID
     :param _builtins.str proxy_name: NAT firewall name
     :param _builtins.str region_no: Region
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str status: The status of the NAT firewall. Supported values:
     :param _builtins.str vpc_id: The ID of the VPC instance.
     """
     __args__ = dict()
@@ -418,7 +418,7 @@ def get_nat_firewalls_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     :param _builtins.str proxy_id: NAT firewall ID
     :param _builtins.str proxy_name: NAT firewall name
     :param _builtins.str region_no: Region
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str status: The status of the NAT firewall. Supported values:
     :param _builtins.str vpc_id: The ID of the VPC instance.
     """
     __args__ = dict()

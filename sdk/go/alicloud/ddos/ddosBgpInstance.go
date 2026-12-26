@@ -92,11 +92,11 @@ type DdosBgpInstance struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The normal clean bandwidth. Unit: Mbit/s.
 	NormalBandwidth pulumi.IntOutput `pulumi:"normalBandwidth"`
-	// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+	// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// Resource Group ID
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// (Available since v1.259.0) The status of the Instance.
+	// (String, Available since v1.259.0) The status of the Instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The key of the tag that is added to the Anti-DDoS Origin instance.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -170,11 +170,11 @@ type ddosBgpInstanceState struct {
 	Name *string `pulumi:"name"`
 	// The normal clean bandwidth. Unit: Mbit/s.
 	NormalBandwidth *int `pulumi:"normalBandwidth"`
-	// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+	// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
 	Period *int `pulumi:"period"`
 	// Resource Group ID
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Available since v1.259.0) The status of the Instance.
+	// (String, Available since v1.259.0) The status of the Instance.
 	Status *string `pulumi:"status"`
 	// The key of the tag that is added to the Anti-DDoS Origin instance.
 	Tags map[string]string `pulumi:"tags"`
@@ -201,11 +201,11 @@ type DdosBgpInstanceState struct {
 	Name pulumi.StringPtrInput
 	// The normal clean bandwidth. Unit: Mbit/s.
 	NormalBandwidth pulumi.IntPtrInput
-	// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+	// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
 	Period pulumi.IntPtrInput
 	// Resource Group ID
 	ResourceGroupId pulumi.StringPtrInput
-	// (Available since v1.259.0) The status of the Instance.
+	// (String, Available since v1.259.0) The status of the Instance.
 	Status pulumi.StringPtrInput
 	// The key of the tag that is added to the Anti-DDoS Origin instance.
 	Tags pulumi.StringMapInput
@@ -242,7 +242,7 @@ type ddosBgpInstanceArgs struct {
 	Name *string `pulumi:"name"`
 	// The normal clean bandwidth. Unit: Mbit/s.
 	NormalBandwidth int `pulumi:"normalBandwidth"`
-	// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+	// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
 	Period *int `pulumi:"period"`
 	// Resource Group ID
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -272,7 +272,7 @@ type DdosBgpInstanceArgs struct {
 	Name pulumi.StringPtrInput
 	// The normal clean bandwidth. Unit: Mbit/s.
 	NormalBandwidth pulumi.IntInput
-	// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+	// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
 	Period pulumi.IntPtrInput
 	// Resource Group ID
 	ResourceGroupId pulumi.StringPtrInput
@@ -408,7 +408,7 @@ func (o DdosBgpInstanceOutput) NormalBandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *DdosBgpInstance) pulumi.IntOutput { return v.NormalBandwidth }).(pulumi.IntOutput)
 }
 
-// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
 func (o DdosBgpInstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DdosBgpInstance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
@@ -418,7 +418,7 @@ func (o DdosBgpInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdosBgpInstance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.259.0) The status of the Instance.
+// (String, Available since v1.259.0) The status of the Instance.
 func (o DdosBgpInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdosBgpInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

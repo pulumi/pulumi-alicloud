@@ -46,6 +46,7 @@ public final class MultiAccountDeliveryChannelResourceSnapshotDelivery {
      * @return The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - `OSS` for standard delivery
      * - `OSS` or `SLS` for custom delivery
      * 
@@ -96,6 +97,7 @@ public final class MultiAccountDeliveryChannelResourceSnapshotDelivery {
      * @return The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - `OSS` for standard delivery
      * - `OSS` or `SLS` for custom delivery
      * 

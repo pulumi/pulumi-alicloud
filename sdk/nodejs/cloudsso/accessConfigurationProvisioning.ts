@@ -11,53 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.148.0.
  *
- * ## Example Usage
- *
- * Basic Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- * import * as random from "@pulumi/random";
- * import * as std from "@pulumi/std";
- *
- * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-example";
- * const _default = alicloud.cloudsso.getDirectories({});
- * const defaultGetResourceDirectories = alicloud.resourcemanager.getResourceDirectories({});
- * const defaultDirectory: alicloud.cloudsso.Directory[] = [];
- * _default.then(_default => _default.ids.length).apply(length => {
- *     for (let range = 0; range < (length > 0 ? 0 : 1); range++) {
- *         defaultDirectory.push(new alicloud.cloudsso.Directory(`default-${range}`, {directoryName: name}));
- *     }
- * });
- * const directoryId = Promise.all([_default.then(_default => _default.ids.length), _default, std.concat({
- *     input: [
- *         defaultDirectory.map(__item => __item.id),
- *         [""],
- *     ],
- * })]).then(([length, _default, invoke]) => length > 0 ? _default.ids?.[0] : invoke.result?.[0]);
- * const defaultInteger = new random.index.Integer("default", {
- *     min: 10000,
- *     max: 99999,
- * });
- * const defaultUser = new alicloud.cloudsso.User("default", {
- *     directoryId: String(directoryId),
- *     userName: `${name}-${defaultInteger.result}`,
- * });
- * const defaultAccessConfiguration = new alicloud.cloudsso.AccessConfiguration("default", {
- *     accessConfigurationName: `${name}-${defaultInteger.result}`,
- *     directoryId: String(directoryId),
- * });
- * const defaultAccessConfigurationProvisioning = new alicloud.cloudsso.AccessConfigurationProvisioning("default", {
- *     directoryId: String(directoryId),
- *     accessConfigurationId: defaultAccessConfiguration.accessConfigurationId,
- *     targetType: "RD-Account",
- *     targetId: defaultGetResourceDirectories.then(defaultGetResourceDirectories => defaultGetResourceDirectories.directories?.[0]?.masterAccountId),
- * });
- * ```
- *
- * 📚 Need more examples? VIEW MORE EXAMPLES
+ * > **NOTE:** A CloudSSO management account can have only one directory. If your account already has a directory, set the `directoryId` variable to that directory ID so the example reuses it instead of creating a new directory.
  *
  * ## Import
  *
@@ -115,7 +69,7 @@ export class AccessConfigurationProvisioning extends pulumi.CustomResource {
      */
     declare public readonly directoryId: pulumi.Output<string>;
     /**
-     * The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+     * The status of the resource. Valid values: `Provisioned`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -183,7 +137,7 @@ export interface AccessConfigurationProvisioningState {
      */
     directoryId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+     * The status of the resource. Valid values: `Provisioned`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -209,7 +163,7 @@ export interface AccessConfigurationProvisioningArgs {
      */
     directoryId: pulumi.Input<string>;
     /**
-     * The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+     * The status of the resource. Valid values: `Provisioned`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -17,14 +17,14 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
     public static final TunnelChannelArgs Empty = new TunnelChannelArgs();
 
     /**
-     * The id of the channel.
+     * (String) The id of the channel.
      * 
      */
     @Import(name="channelId")
     private @Nullable Output<String> channelId;
 
     /**
-     * @return The id of the channel.
+     * @return (String) The id of the channel.
      * 
      */
     public Optional<Output<String>> channelId() {
@@ -32,14 +32,14 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The latest consumption time of the channel, unix time in nanosecond.
+     * (Int) The latest consumption time of the channel, unix time in nanosecond.
      * 
      */
     @Import(name="channelRpo")
     private @Nullable Output<Integer> channelRpo;
 
     /**
-     * @return The latest consumption time of the channel, unix time in nanosecond.
+     * @return (Int) The latest consumption time of the channel, unix time in nanosecond.
      * 
      */
     public Optional<Output<Integer>> channelRpo() {
@@ -47,14 +47,14 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+     * (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
      * 
      */
     @Import(name="channelStatus")
     private @Nullable Output<String> channelStatus;
 
     /**
-     * @return The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+     * @return (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
      * 
      */
     public Optional<Output<String>> channelStatus() {
@@ -62,14 +62,14 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the channel, valid values: `BaseData`, `Stream`.
+     * (String) The type of the channel, valid values: `BaseData`, `Stream`.
      * 
      */
     @Import(name="channelType")
     private @Nullable Output<String> channelType;
 
     /**
-     * @return The type of the channel, valid values: `BaseData`, `Stream`.
+     * @return (String) The type of the channel, valid values: `BaseData`, `Stream`.
      * 
      */
     public Optional<Output<String>> channelType() {
@@ -77,14 +77,14 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The client id of the channel.
+     * (String) The client id of the channel.
      * 
      */
     @Import(name="clientId")
     private @Nullable Output<String> clientId;
 
     /**
-     * @return The client id of the channel.
+     * @return (String) The client id of the channel.
      * 
      */
     public Optional<Output<String>> clientId() {
@@ -120,7 +120,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelId The id of the channel.
+         * @param channelId (String) The id of the channel.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelId The id of the channel.
+         * @param channelId (String) The id of the channel.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelRpo The latest consumption time of the channel, unix time in nanosecond.
+         * @param channelRpo (Int) The latest consumption time of the channel, unix time in nanosecond.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelRpo The latest consumption time of the channel, unix time in nanosecond.
+         * @param channelRpo (Int) The latest consumption time of the channel, unix time in nanosecond.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelStatus The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+         * @param channelStatus (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelStatus The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+         * @param channelStatus (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelType The type of the channel, valid values: `BaseData`, `Stream`.
+         * @param channelType (String) The type of the channel, valid values: `BaseData`, `Stream`.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channelType The type of the channel, valid values: `BaseData`, `Stream`.
+         * @param channelType (String) The type of the channel, valid values: `BaseData`, `Stream`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientId The client id of the channel.
+         * @param clientId (String) The client id of the channel.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class TunnelChannelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientId The client id of the channel.
+         * @param clientId (String) The client id of the channel.
          * 
          * @return builder
          * 

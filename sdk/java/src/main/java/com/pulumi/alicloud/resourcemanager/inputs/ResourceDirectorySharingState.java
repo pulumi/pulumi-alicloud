@@ -16,14 +16,14 @@ public final class ResourceDirectorySharingState extends com.pulumi.resources.Re
     public static final ResourceDirectorySharingState Empty = new ResourceDirectorySharingState();
 
     /**
-     * Indicates whether sharing with the resource directory is enabled.
+     * (Bool) Indicates whether sharing with the resource directory is enabled.
      * 
      */
     @Import(name="enableSharingWithRd")
     private @Nullable Output<Boolean> enableSharingWithRd;
 
     /**
-     * @return Indicates whether sharing with the resource directory is enabled.
+     * @return (Bool) Indicates whether sharing with the resource directory is enabled.
      * 
      */
     public Optional<Output<Boolean>> enableSharingWithRd() {
@@ -55,7 +55,7 @@ public final class ResourceDirectorySharingState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enableSharingWithRd Indicates whether sharing with the resource directory is enabled.
+         * @param enableSharingWithRd (Bool) Indicates whether sharing with the resource directory is enabled.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class ResourceDirectorySharingState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enableSharingWithRd Indicates whether sharing with the resource directory is enabled.
+         * @param enableSharingWithRd (Bool) Indicates whether sharing with the resource directory is enabled.
          * 
          * @return builder
          * 

@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LoadBalancerModificationProtectionConfig {
     /**
-     * @return Opening time of the configuration read-only mode.
+     * @return (String) Opening time of the configuration read-only mode.
      * 
      */
     private @Nullable String enabledTime;
@@ -35,7 +35,7 @@ public final class LoadBalancerModificationProtectionConfig {
 
     private LoadBalancerModificationProtectionConfig() {}
     /**
-     * @return Opening time of the configuration read-only mode.
+     * @return (String) Opening time of the configuration read-only mode.
      * 
      */
     public Optional<String> enabledTime() {

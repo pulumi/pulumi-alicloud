@@ -170,7 +170,7 @@ public class HAVipAttachment extends com.pulumi.resources.CustomResource {
         return this.haVipId;
     }
     /**
-     * . Field &#39;havip_id&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_id&#39; instead.
+     * . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
      * 
      * @deprecated Field &#39;havip_id&#39; has been deprecated since provider version 1.211.0. New field &#39;ha_vip_id&#39; instead.
      * 
@@ -180,7 +180,7 @@ public class HAVipAttachment extends com.pulumi.resources.CustomResource {
     private Output<String> havipId;
 
     /**
-     * @return . Field &#39;havip_id&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_id&#39; instead.
+     * @return . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
      * 
      */
     public Output<String> havipId() {
@@ -201,28 +201,28 @@ public class HAVipAttachment extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+     * The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+     * @return The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
      * 
      */
     public Output<String> instanceType() {
         return this.instanceType;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

@@ -67,19 +67,19 @@ import (
 type AlidnsDomain struct {
 	pulumi.CustomResourceState
 
-	// A list of the dns server name.
+	// (Set) A list of the dns server name.
 	DnsServers pulumi.StringArrayOutput `pulumi:"dnsServers"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringOutput `pulumi:"domainId"`
 	// Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
 	// Id of the group in which the domain will add. If not supplied, then use default group.
 	GroupId pulumi.StringPtrOutput `pulumi:"groupId"`
-	// Domain name group name.
+	// (String) Domain name group name.
 	GroupName pulumi.StringOutput `pulumi:"groupName"`
 	// User language.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
-	// Only return punycode codes for Chinese domain names.
+	// (String) Only return punycode codes for Chinese domain names.
 	PunyCode pulumi.StringOutput `pulumi:"punyCode"`
 	// Remarks information for your domain name.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
@@ -124,19 +124,19 @@ func GetAlidnsDomain(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AlidnsDomain resources.
 type alidnsDomainState struct {
-	// A list of the dns server name.
+	// (Set) A list of the dns server name.
 	DnsServers []string `pulumi:"dnsServers"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId *string `pulumi:"domainId"`
 	// Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName *string `pulumi:"domainName"`
 	// Id of the group in which the domain will add. If not supplied, then use default group.
 	GroupId *string `pulumi:"groupId"`
-	// Domain name group name.
+	// (String) Domain name group name.
 	GroupName *string `pulumi:"groupName"`
 	// User language.
 	Lang *string `pulumi:"lang"`
-	// Only return punycode codes for Chinese domain names.
+	// (String) Only return punycode codes for Chinese domain names.
 	PunyCode *string `pulumi:"punyCode"`
 	// Remarks information for your domain name.
 	Remark *string `pulumi:"remark"`
@@ -149,19 +149,19 @@ type alidnsDomainState struct {
 }
 
 type AlidnsDomainState struct {
-	// A list of the dns server name.
+	// (Set) A list of the dns server name.
 	DnsServers pulumi.StringArrayInput
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringPtrInput
 	// Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
 	DomainName pulumi.StringPtrInput
 	// Id of the group in which the domain will add. If not supplied, then use default group.
 	GroupId pulumi.StringPtrInput
-	// Domain name group name.
+	// (String) Domain name group name.
 	GroupName pulumi.StringPtrInput
 	// User language.
 	Lang pulumi.StringPtrInput
-	// Only return punycode codes for Chinese domain names.
+	// (String) Only return punycode codes for Chinese domain names.
 	PunyCode pulumi.StringPtrInput
 	// Remarks information for your domain name.
 	Remark pulumi.StringPtrInput
@@ -305,12 +305,12 @@ func (o AlidnsDomainOutput) ToAlidnsDomainOutputWithContext(ctx context.Context)
 	return o
 }
 
-// A list of the dns server name.
+// (Set) A list of the dns server name.
 func (o AlidnsDomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlidnsDomain) pulumi.StringArrayOutput { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
 
-// The domain ID.
+// (String) The domain ID.
 func (o AlidnsDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsDomain) pulumi.StringOutput { return v.DomainId }).(pulumi.StringOutput)
 }
@@ -325,7 +325,7 @@ func (o AlidnsDomainOutput) GroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlidnsDomain) pulumi.StringPtrOutput { return v.GroupId }).(pulumi.StringPtrOutput)
 }
 
-// Domain name group name.
+// (String) Domain name group name.
 func (o AlidnsDomainOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsDomain) pulumi.StringOutput { return v.GroupName }).(pulumi.StringOutput)
 }
@@ -335,7 +335,7 @@ func (o AlidnsDomainOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlidnsDomain) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// Only return punycode codes for Chinese domain names.
+// (String) Only return punycode codes for Chinese domain names.
 func (o AlidnsDomainOutput) PunyCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsDomain) pulumi.StringOutput { return v.PunyCode }).(pulumi.StringOutput)
 }

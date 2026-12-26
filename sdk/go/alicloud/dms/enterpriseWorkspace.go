@@ -86,7 +86,7 @@ type EnterpriseWorkspace struct {
 
 	// The description of the Workspace.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the VPC.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -135,7 +135,7 @@ func GetEnterpriseWorkspace(ctx *pulumi.Context,
 type enterpriseWorkspaceState struct {
 	// The description of the Workspace.
 	Description *string `pulumi:"description"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
@@ -146,7 +146,7 @@ type enterpriseWorkspaceState struct {
 type EnterpriseWorkspaceState struct {
 	// The description of the Workspace.
 	Description pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
 	// The ID of the VPC.
 	VpcId pulumi.StringPtrInput
@@ -275,7 +275,7 @@ func (o EnterpriseWorkspaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseWorkspace) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o EnterpriseWorkspaceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseWorkspace) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

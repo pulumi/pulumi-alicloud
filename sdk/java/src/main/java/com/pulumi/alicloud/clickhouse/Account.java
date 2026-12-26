@@ -227,21 +227,21 @@ public class Account extends com.pulumi.resources.CustomResource {
         return this.dmlAuthority;
     }
     /**
-     * The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * @return (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The list of all databases. Separate databases with commas (,). Field &#39;total_databases&#39; has been deprecated from provider version 1.223.1.
+     * The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
      * 
      * @deprecated Field &#39;total_databases&#39; has been deprecated from version 1.223.1 and it will be removed in the future version.
      * 
@@ -251,14 +251,14 @@ public class Account extends com.pulumi.resources.CustomResource {
     private Output<String> totalDatabases;
 
     /**
-     * @return The list of all databases. Separate databases with commas (,). Field &#39;total_databases&#39; has been deprecated from provider version 1.223.1.
+     * @return The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
      * 
      */
     public Output<String> totalDatabases() {
         return this.totalDatabases;
     }
     /**
-     * The list of all dictionaries. Separate dictionaries with commas (,). Field &#39;total_dictionaries&#39; has been deprecated from provider version 1.223.1.
+     * The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
      * 
      * @deprecated Field &#39;total_dictionaries&#39; has been deprecated from version 1.223.1 and it will be removed in the future version.
      * 
@@ -268,7 +268,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     private Output<String> totalDictionaries;
 
     /**
-     * @return The list of all dictionaries. Separate dictionaries with commas (,). Field &#39;total_dictionaries&#39; has been deprecated from provider version 1.223.1.
+     * @return The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
      * 
      */
     public Output<String> totalDictionaries() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetEtlsEtlConfigurationSinkResult
     {
         /// <summary>
-        /// Write Result Set.
+        /// (List) Write Result Set.
         /// </summary>
         public readonly ImmutableArray<string> Datasets;
         /// <summary>
-        /// The endpoint of the region where the target Project is located.
+        /// (String) The endpoint of the region where the target Project is located.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string Logstore;
         /// <summary>
-        /// Output Destination Name.
+        /// (String) Output Destination Name.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// The ARN role that authorizes writing to the target Logstore.
+        /// (String) The ARN role that authorizes writing to the target Logstore.
         /// </summary>
         public readonly string RoleArn;
 

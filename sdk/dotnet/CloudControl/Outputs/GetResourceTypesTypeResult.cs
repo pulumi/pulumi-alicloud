@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
     public sealed class GetResourceTypesTypeResult
     {
         /// <summary>
-        /// Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+        /// (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
         /// </summary>
         public readonly ImmutableArray<string> CreateOnlyProperties;
         /// <summary>
-        /// Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+        /// (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
         /// </summary>
         public readonly ImmutableArray<string> DeleteOnlyProperties;
         /// <summary>
-        /// A collection of attributes that can be used as the filter parameter during the list operation.
+        /// (List) A collection of attributes that can be used as the filter parameter during the list operation.
         /// </summary>
         public readonly ImmutableArray<string> FilterProperties;
         /// <summary>
-        /// Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+        /// (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
         /// </summary>
         public readonly ImmutableArray<string> GetOnlyProperties;
         /// <summary>
-        /// The collection of properties returned by the query.
+        /// (List) The collection of properties returned by the query.
         /// </summary>
         public readonly ImmutableArray<string> GetResponseProperties;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
         /// </summary>
         public readonly Outputs.GetResourceTypesTypeHandlersResult Handlers;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -46,15 +46,15 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceTypesTypeInfoResult> Infos;
         /// <summary>
-        /// Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+        /// (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
         /// </summary>
         public readonly ImmutableArray<string> ListOnlyProperties;
         /// <summary>
-        /// Enumerates the returned property collection.
+        /// (List) Enumerates the returned property collection.
         /// </summary>
         public readonly ImmutableArray<string> ListResponseProperties;
         /// <summary>
-        /// Resource ID
+        /// (String) Resource ID
         /// </summary>
         public readonly string PrimaryIdentifier;
         /// <summary>
@@ -62,35 +62,35 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
         /// </summary>
         public readonly string Product;
         /// <summary>
-        /// Resource attribute definition, where key is the attribute name and value is the attribute details.
+        /// (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
         /// </summary>
         public readonly string Properties;
         /// <summary>
-        /// A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+        /// (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
         /// </summary>
         public readonly ImmutableArray<string> PublicProperties;
         /// <summary>
-        /// A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+        /// (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
         /// </summary>
         public readonly ImmutableArray<string> ReadOnlyProperties;
         /// <summary>
-        /// Resource creation required parameter collection.
+        /// (List) Resource creation required parameter collection.
         /// </summary>
         public readonly ImmutableArray<string> Requireds;
         /// <summary>
-        /// The resource type.
+        /// (String) The resource type.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// A collection of sensitive attributes, such as passwords.
+        /// (List) A collection of sensitive attributes, such as passwords.
         /// </summary>
         public readonly ImmutableArray<string> SensitiveInfoProperties;
         /// <summary>
-        /// Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+        /// (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
         /// </summary>
         public readonly ImmutableArray<string> UpdateOnlyProperties;
         /// <summary>
-        /// A collection of properties that can be modified.
+        /// (List) A collection of properties that can be modified.
         /// </summary>
         public readonly ImmutableArray<string> UpdateTypeProperties;
 

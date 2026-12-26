@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public partial class HoneyPot : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Honeypot ID.
+        /// (String) Honeypot ID.
         /// </summary>
         [Output("honeypotId")]
         public Output<string> HoneypotId { get; private set; } = null!;
@@ -100,19 +100,19 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string> NodeId { get; private set; } = null!;
 
         /// <summary>
-        /// The custom parameter ID of honeypot.
+        /// (String) The custom parameter ID of honeypot.
         /// </summary>
         [Output("presetId")]
         public Output<string> PresetId { get; private set; } = null!;
 
         /// <summary>
-        /// Honeypot status.
+        /// (List) Honeypot status.
         /// </summary>
         [Output("states")]
         public Output<ImmutableArray<string>> States { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class HoneyPotState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Honeypot ID.
+        /// (String) Honeypot ID.
         /// </summary>
         [Input("honeypotId")]
         public Input<string>? HoneypotId { get; set; }
@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? NodeId { get; set; }
 
         /// <summary>
-        /// The custom parameter ID of honeypot.
+        /// (String) The custom parameter ID of honeypot.
         /// </summary>
         [Input("presetId")]
         public Input<string>? PresetId { get; set; }
@@ -235,7 +235,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         private InputList<string>? _states;
 
         /// <summary>
-        /// Honeypot status.
+        /// (List) Honeypot status.
         /// </summary>
         public InputList<string> States
         {
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

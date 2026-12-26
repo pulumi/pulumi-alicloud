@@ -22,23 +22,23 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string ConfigType;
         /// <summary>
-        /// Whether to enable GRPC.
+        /// (String) Whether to enable GRPC.
         /// </summary>
         public readonly string Grpc;
         /// <summary>
-        /// Whether to enable HTTP2 origin.
+        /// (String) Whether to enable HTTP2 origin.
         /// </summary>
         public readonly string Http2Origin;
         /// <summary>
-        /// The ID of the Network Optimization.
+        /// (String) The ID of the Network Optimization.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Rule content.
+        /// (String) Rule content.
         /// </summary>
         public readonly string Rule;
         /// <summary>
-        /// Rule switch.
+        /// (String) Rule switch.
         /// </summary>
         public readonly string RuleEnable;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// The rule execution order prioritizes lower numerical values.
+        /// (Int) The rule execution order prioritizes lower numerical values.
         /// </summary>
         public readonly int Sequence;
         /// <summary>
@@ -54,15 +54,15 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly int SiteVersion;
         /// <summary>
-        /// Whether to enable smart routing service.
+        /// (String) Whether to enable smart routing service.
         /// </summary>
         public readonly string SmartRouting;
         /// <summary>
-        /// Maximum upload file size.
+        /// (String) Maximum upload file size.
         /// </summary>
         public readonly string UploadMaxFilesize;
         /// <summary>
-        /// Whether to enable Websocket.
+        /// (String) Whether to enable Websocket.
         /// </summary>
         public readonly string Websocket;
 

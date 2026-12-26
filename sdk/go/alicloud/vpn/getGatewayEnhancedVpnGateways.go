@@ -117,7 +117,7 @@ type GetGatewayEnhancedVpnGatewaysArgs struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the resource
+	// The status of the resource. Supported values:
 	Status *string `pulumi:"status"`
 	// The ID of the VPC to which the VPN gateway belongs.
 	VpcId *string `pulumi:"vpcId"`
@@ -128,18 +128,18 @@ type GetGatewayEnhancedVpnGatewaysArgs struct {
 // A collection of values returned by getGatewayEnhancedVpnGateways.
 type GetGatewayEnhancedVpnGatewaysResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of Enhanced Vpn Gateway Entries. Each element contains the following attributes:
+	// A list of Enhanced Vpn Gateway Entries.
 	Gateways []GetGatewayEnhancedVpnGatewaysGateway `pulumi:"gateways"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Enhanced Vpn Gateway IDs.
+	// (List) A list of Enhanced Vpn Gateway IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// The ID of the VPC to which the VPN gateway belongs.
+	// (String) The ID of the VPC to which the VPN gateway belongs.
 	VpcId *string `pulumi:"vpcId"`
-	// The ID of the VPN gateway.
+	// (String) The ID of the VPN gateway.
 	VpnInstanceId *string `pulumi:"vpnInstanceId"`
 }
 
@@ -156,7 +156,7 @@ type GetGatewayEnhancedVpnGatewaysOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the resource
+	// The status of the resource. Supported values:
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the VPC to which the VPN gateway belongs.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
@@ -187,7 +187,7 @@ func (o GetGatewayEnhancedVpnGatewaysResultOutput) EnableDetails() pulumi.BoolPt
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Enhanced Vpn Gateway Entries. Each element contains the following attributes:
+// A list of Enhanced Vpn Gateway Entries.
 func (o GetGatewayEnhancedVpnGatewaysResultOutput) Gateways() GetGatewayEnhancedVpnGatewaysGatewayArrayOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) []GetGatewayEnhancedVpnGatewaysGateway { return v.Gateways }).(GetGatewayEnhancedVpnGatewaysGatewayArrayOutput)
 }
@@ -197,7 +197,7 @@ func (o GetGatewayEnhancedVpnGatewaysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Enhanced Vpn Gateway IDs.
+// (List) A list of Enhanced Vpn Gateway IDs.
 func (o GetGatewayEnhancedVpnGatewaysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -206,17 +206,17 @@ func (o GetGatewayEnhancedVpnGatewaysResultOutput) OutputFile() pulumi.StringPtr
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetGatewayEnhancedVpnGatewaysResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC to which the VPN gateway belongs.
+// (String) The ID of the VPC to which the VPN gateway belongs.
 func (o GetGatewayEnhancedVpnGatewaysResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPN gateway.
+// (String) The ID of the VPN gateway.
 func (o GetGatewayEnhancedVpnGatewaysResultOutput) VpnInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewayEnhancedVpnGatewaysResult) *string { return v.VpnInstanceId }).(pulumi.StringPtrOutput)
 }

@@ -24,18 +24,18 @@ public final class GetCompliancePacksResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Compliance Pack names.
+     * @return (List) A list of Compliance Pack names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Config Compliance Packs. Each element contains the following attributes:
+     * @return A list of Config Compliance Packs.
      * 
      */
     private List<GetCompliancePacksPack> packs;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
@@ -58,7 +58,7 @@ public final class GetCompliancePacksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Compliance Pack names.
+     * @return (List) A list of Compliance Pack names.
      * 
      */
     public List<String> names() {
@@ -68,14 +68,14 @@ public final class GetCompliancePacksResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Config Compliance Packs. Each element contains the following attributes:
+     * @return A list of Config Compliance Packs.
      * 
      */
     public List<GetCompliancePacksPack> packs() {
         return this.packs;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {

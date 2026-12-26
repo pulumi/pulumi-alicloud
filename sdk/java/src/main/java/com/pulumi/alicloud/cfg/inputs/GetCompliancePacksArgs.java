@@ -78,14 +78,14 @@ public final class GetCompliancePacksArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The status of the resource. Valid values `ACTIVE`, `CREATING`.
+     * The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values `ACTIVE`, `CREATING`.
+     * @return The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -215,7 +215,7 @@ public final class GetCompliancePacksArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param status The status of the resource. Valid values `ACTIVE`, `CREATING`.
+         * @param status The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class GetCompliancePacksArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param status The status of the resource. Valid values `ACTIVE`, `CREATING`.
+         * @param status The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
          * 
          * @return builder
          * 

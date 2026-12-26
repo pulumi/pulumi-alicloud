@@ -30,14 +30,14 @@ public final class ResourceRecordArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+     * The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
      * 
      */
     @Import(name="resourceName", required=true)
     private Output<String> resourceName;
 
     /**
-     * @return The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+     * @return The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
      * 
      */
     public Output<String> resourceName() {
@@ -123,7 +123,7 @@ public final class ResourceRecordArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceName The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+         * @param resourceName The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class ResourceRecordArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceName The name defined in log_resource, log service have some internal resource, like sls.common.user, sls.common.user_group. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
+         * @param resourceName The name defined in `logResource`, log service have some internal resource, such as `sls.common.user` and `sls.common.user_group`. More detail see [Resource Data Structure](https://www.alibabacloud.com/help/en/sls/developer-reference/data-structure-of-alert-resource-data).
          * 
          * @return builder
          * 

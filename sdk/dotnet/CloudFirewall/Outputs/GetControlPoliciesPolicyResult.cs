@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string AclUuid;
         /// <summary>
-        /// The application ID in the access control policy.
+        /// (String) The application ID in the access control policy.
         /// </summary>
         public readonly string ApplicationId;
         /// <summary>
-        /// The type of the application that the access control policy supports.
+        /// (String) The type of the application that the access control policy supports.
         /// </summary>
         public readonly string ApplicationName;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The destination port in the access control policy.
+        /// (String) The destination port in the access control policy.
         /// </summary>
         public readonly string DestPort;
         /// <summary>
-        /// The name of the destination port address book in the access control policy.
+        /// (String) The name of the destination port address book in the access control policy.
         /// </summary>
         public readonly string DestPortGroup;
         /// <summary>
-        /// The ports in the destination port address book.
+        /// (List) The ports in the destination port address book.
         /// </summary>
         public readonly ImmutableArray<string> DestPortGroupPorts;
         /// <summary>
-        /// The type of the destination port in the access control policy.
+        /// (String) The type of the destination port in the access control policy.
         /// </summary>
         public readonly string DestPortType;
         /// <summary>
@@ -54,15 +54,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string Destination;
         /// <summary>
-        /// The CIDR blocks in the destination address book.
+        /// (List) The CIDR blocks in the destination address book.
         /// </summary>
         public readonly ImmutableArray<string> DestinationGroupCidrs;
         /// <summary>
-        /// The type of the destination address book in the access control policy.
+        /// (String) The type of the destination address book in the access control policy.
         /// </summary>
         public readonly string DestinationGroupType;
         /// <summary>
-        /// The type of the destination address in the access control policy.
+        /// (String) The type of the destination address in the access control policy.
         /// </summary>
         public readonly string DestinationType;
         /// <summary>
@@ -70,31 +70,31 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string Direction;
         /// <summary>
-        /// The DNS resolution result.
+        /// (String) The DNS resolution result.
         /// </summary>
         public readonly string DnsResult;
         /// <summary>
-        /// The timestamp of the DNS resolution result.
+        /// (String) The timestamp of the DNS resolution result.
         /// </summary>
         public readonly string DnsResultTime;
         /// <summary>
-        /// The number of hits for the access control policy.
+        /// (String) The number of hits for the access control policy.
         /// </summary>
         public readonly string HitTimes;
         /// <summary>
-        /// The ID of the Control Policy. It formats as `&lt;acl_uuid&gt;:&lt;direction&gt;`.
+        /// (String) The ID of the Control Policy. It formats as `&lt;acl_uuid&gt;:&lt;direction&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The priority of the access control policy.
+        /// (Int) The priority of the access control policy.
         /// </summary>
         public readonly int Order;
         /// <summary>
-        /// The type of the protocol in the access control policy. Valid values: If `Direction` is  `In`, the valid value is `ANY`. If `Direction` is `Out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+        /// The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
         /// </summary>
         public readonly string Proto;
         /// <summary>
-        /// Indicates whether the access control policy is enabled.
+        /// (Bool) Indicates whether the access control policy is enabled.
         /// </summary>
         public readonly bool Release;
         /// <summary>
@@ -102,15 +102,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string Source;
         /// <summary>
-        /// The CIDR blocks in the source address book.
+        /// (List) The CIDR blocks in the source address book.
         /// </summary>
         public readonly ImmutableArray<string> SourceGroupCidrs;
         /// <summary>
-        /// The type of the source address book in the access control policy.
+        /// (String) The type of the source address book in the access control policy.
         /// </summary>
         public readonly string SourceGroupType;
         /// <summary>
-        /// The type of the source address in the access control policy.
+        /// (String) The type of the source address in the access control policy.
         /// </summary>
         public readonly string SourceType;
 

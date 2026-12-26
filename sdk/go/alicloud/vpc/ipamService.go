@@ -67,7 +67,7 @@ import (
 type IpamService struct {
 	pulumi.CustomResourceState
 
-	// Whether the IPAM service has been activated.
+	// (Bool) Whether the IPAM service has been activated.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 }
 
@@ -101,12 +101,12 @@ func GetIpamService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IpamService resources.
 type ipamServiceState struct {
-	// Whether the IPAM service has been activated.
+	// (Bool) Whether the IPAM service has been activated.
 	Enabled *bool `pulumi:"enabled"`
 }
 
 type IpamServiceState struct {
-	// Whether the IPAM service has been activated.
+	// (Bool) Whether the IPAM service has been activated.
 	Enabled pulumi.BoolPtrInput
 }
 
@@ -214,7 +214,7 @@ func (o IpamServiceOutput) ToIpamServiceOutputWithContext(ctx context.Context) I
 	return o
 }
 
-// Whether the IPAM service has been activated.
+// (Bool) Whether the IPAM service has been activated.
 func (o IpamServiceOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IpamService) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }

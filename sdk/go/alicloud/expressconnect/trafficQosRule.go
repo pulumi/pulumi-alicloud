@@ -110,11 +110,11 @@ type TrafficQosRule struct {
 
 	// The traffic of the QoS rule matches the Destination IPv4 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	DstCidr pulumi.StringPtrOutput `pulumi:"dstCidr"`
 	// The QoS rule traffic matches the Destination IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	DstIpv6Cidr pulumi.StringPtrOutput `pulumi:"dstIpv6Cidr"`
 	// QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
 	// - `ALL`:-1/-1, not editable.
@@ -140,8 +140,8 @@ type TrafficQosRule struct {
 	Priority pulumi.IntOutput `pulumi:"priority"`
 	// QoS rule protocol type, value:
 	// - `ALL`
-	// - **ICMP(IPv4)**
-	// - **ICMPv6(IPv6)* *
+	// - `ICMP(IPv4)`
+	// - `ICMPv6(IPv6)`
 	// - `TCP`
 	// - `UDP`
 	// - `GRE`
@@ -149,12 +149,12 @@ type TrafficQosRule struct {
 	// - `Telnet`
 	// - `HTTP`
 	// - `HTTPS`
-	// - **MS SQL**
+	// - `MS SQL`
 	// - `Oracle`
 	// - `MySql`
 	// - `RDP`
-	// - `PostgreSQL`
 	// - `Redis`
+	// - `Postgre SQL`
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
 	// The QoS policy ID.
 	QosId pulumi.StringOutput `pulumi:"qosId"`
@@ -163,24 +163,24 @@ type TrafficQosRule struct {
 	// Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
 	RemarkingDscp pulumi.IntOutput `pulumi:"remarkingDscp"`
 	// The description of the QoS rule.
-	// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 256 characters and cannot start with `http://` or `https`.
 	RuleDescription pulumi.StringPtrOutput `pulumi:"ruleDescription"`
-	// The ID of the QoS rule.
+	// (String) The ID of the QoS rule.
 	RuleId pulumi.StringOutput `pulumi:"ruleId"`
 	// The name of the QoS rule.
-	// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 128 characters and cannot start with `http://` or `https`.
 	RuleName pulumi.StringPtrOutput `pulumi:"ruleName"`
 	// The QoS rule traffic matches the source IPv4 CIDR block.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	SrcCidr pulumi.StringPtrOutput `pulumi:"srcCidr"`
 	// The QoS rule traffic matches the source IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	SrcIpv6Cidr pulumi.StringPtrOutput `pulumi:"srcIpv6Cidr"`
 	// The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
 	SrcPortRange pulumi.StringOutput `pulumi:"srcPortRange"`
-	// The status of the QoS rule. Value:
+	// (String) The status of the QoS rule. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -228,11 +228,11 @@ func GetTrafficQosRule(ctx *pulumi.Context,
 type trafficQosRuleState struct {
 	// The traffic of the QoS rule matches the Destination IPv4 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	DstCidr *string `pulumi:"dstCidr"`
 	// The QoS rule traffic matches the Destination IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	DstIpv6Cidr *string `pulumi:"dstIpv6Cidr"`
 	// QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
 	// - `ALL`:-1/-1, not editable.
@@ -258,8 +258,8 @@ type trafficQosRuleState struct {
 	Priority *int `pulumi:"priority"`
 	// QoS rule protocol type, value:
 	// - `ALL`
-	// - **ICMP(IPv4)**
-	// - **ICMPv6(IPv6)* *
+	// - `ICMP(IPv4)`
+	// - `ICMPv6(IPv6)`
 	// - `TCP`
 	// - `UDP`
 	// - `GRE`
@@ -267,12 +267,12 @@ type trafficQosRuleState struct {
 	// - `Telnet`
 	// - `HTTP`
 	// - `HTTPS`
-	// - **MS SQL**
+	// - `MS SQL`
 	// - `Oracle`
 	// - `MySql`
 	// - `RDP`
-	// - `PostgreSQL`
 	// - `Redis`
+	// - `Postgre SQL`
 	Protocol *string `pulumi:"protocol"`
 	// The QoS policy ID.
 	QosId *string `pulumi:"qosId"`
@@ -281,35 +281,35 @@ type trafficQosRuleState struct {
 	// Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
 	RemarkingDscp *int `pulumi:"remarkingDscp"`
 	// The description of the QoS rule.
-	// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 256 characters and cannot start with `http://` or `https`.
 	RuleDescription *string `pulumi:"ruleDescription"`
-	// The ID of the QoS rule.
+	// (String) The ID of the QoS rule.
 	RuleId *string `pulumi:"ruleId"`
 	// The name of the QoS rule.
-	// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 128 characters and cannot start with `http://` or `https`.
 	RuleName *string `pulumi:"ruleName"`
 	// The QoS rule traffic matches the source IPv4 CIDR block.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	SrcCidr *string `pulumi:"srcCidr"`
 	// The QoS rule traffic matches the source IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	SrcIpv6Cidr *string `pulumi:"srcIpv6Cidr"`
 	// The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
 	SrcPortRange *string `pulumi:"srcPortRange"`
-	// The status of the QoS rule. Value:
+	// (String) The status of the QoS rule. Value:
 	Status *string `pulumi:"status"`
 }
 
 type TrafficQosRuleState struct {
 	// The traffic of the QoS rule matches the Destination IPv4 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	DstCidr pulumi.StringPtrInput
 	// The QoS rule traffic matches the Destination IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	DstIpv6Cidr pulumi.StringPtrInput
 	// QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
 	// - `ALL`:-1/-1, not editable.
@@ -335,8 +335,8 @@ type TrafficQosRuleState struct {
 	Priority pulumi.IntPtrInput
 	// QoS rule protocol type, value:
 	// - `ALL`
-	// - **ICMP(IPv4)**
-	// - **ICMPv6(IPv6)* *
+	// - `ICMP(IPv4)`
+	// - `ICMPv6(IPv6)`
 	// - `TCP`
 	// - `UDP`
 	// - `GRE`
@@ -344,12 +344,12 @@ type TrafficQosRuleState struct {
 	// - `Telnet`
 	// - `HTTP`
 	// - `HTTPS`
-	// - **MS SQL**
+	// - `MS SQL`
 	// - `Oracle`
 	// - `MySql`
 	// - `RDP`
-	// - `PostgreSQL`
 	// - `Redis`
+	// - `Postgre SQL`
 	Protocol pulumi.StringPtrInput
 	// The QoS policy ID.
 	QosId pulumi.StringPtrInput
@@ -358,24 +358,24 @@ type TrafficQosRuleState struct {
 	// Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
 	RemarkingDscp pulumi.IntPtrInput
 	// The description of the QoS rule.
-	// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 256 characters and cannot start with `http://` or `https`.
 	RuleDescription pulumi.StringPtrInput
-	// The ID of the QoS rule.
+	// (String) The ID of the QoS rule.
 	RuleId pulumi.StringPtrInput
 	// The name of the QoS rule.
-	// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 128 characters and cannot start with `http://` or `https`.
 	RuleName pulumi.StringPtrInput
 	// The QoS rule traffic matches the source IPv4 CIDR block.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	SrcCidr pulumi.StringPtrInput
 	// The QoS rule traffic matches the source IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	SrcIpv6Cidr pulumi.StringPtrInput
 	// The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
 	SrcPortRange pulumi.StringPtrInput
-	// The status of the QoS rule. Value:
+	// (String) The status of the QoS rule. Value:
 	Status pulumi.StringPtrInput
 }
 
@@ -392,11 +392,11 @@ func TrafficQosRuleExists(ctx *pulumi.Context,
 type trafficQosRuleArgs struct {
 	// The traffic of the QoS rule matches the Destination IPv4 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	DstCidr *string `pulumi:"dstCidr"`
 	// The QoS rule traffic matches the Destination IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	DstIpv6Cidr *string `pulumi:"dstIpv6Cidr"`
 	// QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
 	// - `ALL`:-1/-1, not editable.
@@ -422,8 +422,8 @@ type trafficQosRuleArgs struct {
 	Priority int `pulumi:"priority"`
 	// QoS rule protocol type, value:
 	// - `ALL`
-	// - **ICMP(IPv4)**
-	// - **ICMPv6(IPv6)* *
+	// - `ICMP(IPv4)`
+	// - `ICMPv6(IPv6)`
 	// - `TCP`
 	// - `UDP`
 	// - `GRE`
@@ -431,12 +431,12 @@ type trafficQosRuleArgs struct {
 	// - `Telnet`
 	// - `HTTP`
 	// - `HTTPS`
-	// - **MS SQL**
+	// - `MS SQL`
 	// - `Oracle`
 	// - `MySql`
 	// - `RDP`
-	// - `PostgreSQL`
 	// - `Redis`
+	// - `Postgre SQL`
 	Protocol string `pulumi:"protocol"`
 	// The QoS policy ID.
 	QosId string `pulumi:"qosId"`
@@ -445,18 +445,18 @@ type trafficQosRuleArgs struct {
 	// Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
 	RemarkingDscp *int `pulumi:"remarkingDscp"`
 	// The description of the QoS rule.
-	// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 256 characters and cannot start with `http://` or `https`.
 	RuleDescription *string `pulumi:"ruleDescription"`
 	// The name of the QoS rule.
-	// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 128 characters and cannot start with `http://` or `https`.
 	RuleName *string `pulumi:"ruleName"`
 	// The QoS rule traffic matches the source IPv4 CIDR block.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	SrcCidr *string `pulumi:"srcCidr"`
 	// The QoS rule traffic matches the source IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	SrcIpv6Cidr *string `pulumi:"srcIpv6Cidr"`
 	// The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
 	SrcPortRange *string `pulumi:"srcPortRange"`
@@ -466,11 +466,11 @@ type trafficQosRuleArgs struct {
 type TrafficQosRuleArgs struct {
 	// The traffic of the QoS rule matches the Destination IPv4 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	DstCidr pulumi.StringPtrInput
 	// The QoS rule traffic matches the Destination IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	DstIpv6Cidr pulumi.StringPtrInput
 	// QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
 	// - `ALL`:-1/-1, not editable.
@@ -496,8 +496,8 @@ type TrafficQosRuleArgs struct {
 	Priority pulumi.IntInput
 	// QoS rule protocol type, value:
 	// - `ALL`
-	// - **ICMP(IPv4)**
-	// - **ICMPv6(IPv6)* *
+	// - `ICMP(IPv4)`
+	// - `ICMPv6(IPv6)`
 	// - `TCP`
 	// - `UDP`
 	// - `GRE`
@@ -505,12 +505,12 @@ type TrafficQosRuleArgs struct {
 	// - `Telnet`
 	// - `HTTP`
 	// - `HTTPS`
-	// - **MS SQL**
+	// - `MS SQL`
 	// - `Oracle`
 	// - `MySql`
 	// - `RDP`
-	// - `PostgreSQL`
 	// - `Redis`
+	// - `Postgre SQL`
 	Protocol pulumi.StringInput
 	// The QoS policy ID.
 	QosId pulumi.StringInput
@@ -519,18 +519,18 @@ type TrafficQosRuleArgs struct {
 	// Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
 	RemarkingDscp pulumi.IntPtrInput
 	// The description of the QoS rule.
-	// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 256 characters and cannot start with `http://` or `https`.
 	RuleDescription pulumi.StringPtrInput
 	// The name of the QoS rule.
-	// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+	// The length is 0 to 128 characters and cannot start with `http://` or `https`.
 	RuleName pulumi.StringPtrInput
 	// The QoS rule traffic matches the source IPv4 CIDR block.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 	SrcCidr pulumi.StringPtrInput
 	// The QoS rule traffic matches the source IPv6 network segment.
 	//
-	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+	// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 	SrcIpv6Cidr pulumi.StringPtrInput
 	// The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
 	SrcPortRange pulumi.StringPtrInput
@@ -625,14 +625,14 @@ func (o TrafficQosRuleOutput) ToTrafficQosRuleOutputWithContext(ctx context.Cont
 
 // The traffic of the QoS rule matches the Destination IPv4 network segment.
 //
-// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 func (o TrafficQosRuleOutput) DstCidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringPtrOutput { return v.DstCidr }).(pulumi.StringPtrOutput)
 }
 
 // The QoS rule traffic matches the Destination IPv6 network segment.
 //
-// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 func (o TrafficQosRuleOutput) DstIpv6Cidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringPtrOutput { return v.DstIpv6Cidr }).(pulumi.StringPtrOutput)
 }
@@ -670,8 +670,8 @@ func (o TrafficQosRuleOutput) Priority() pulumi.IntOutput {
 
 // QoS rule protocol type, value:
 // - `ALL`
-// - **ICMP(IPv4)**
-// - **ICMPv6(IPv6)* *
+// - `ICMP(IPv4)`
+// - `ICMPv6(IPv6)`
 // - `TCP`
 // - `UDP`
 // - `GRE`
@@ -679,12 +679,12 @@ func (o TrafficQosRuleOutput) Priority() pulumi.IntOutput {
 // - `Telnet`
 // - `HTTP`
 // - `HTTPS`
-// - **MS SQL**
+// - `MS SQL`
 // - `Oracle`
 // - `MySql`
 // - `RDP`
-// - `PostgreSQL`
 // - `Redis`
+// - `Postgre SQL`
 func (o TrafficQosRuleOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -705,32 +705,32 @@ func (o TrafficQosRuleOutput) RemarkingDscp() pulumi.IntOutput {
 }
 
 // The description of the QoS rule.
-// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+// The length is 0 to 256 characters and cannot start with `http://` or `https`.
 func (o TrafficQosRuleOutput) RuleDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringPtrOutput { return v.RuleDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the QoS rule.
+// (String) The ID of the QoS rule.
 func (o TrafficQosRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringOutput { return v.RuleId }).(pulumi.StringOutput)
 }
 
 // The name of the QoS rule.
-// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+// The length is 0 to 128 characters and cannot start with `http://` or `https`.
 func (o TrafficQosRuleOutput) RuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringPtrOutput { return v.RuleName }).(pulumi.StringPtrOutput)
 }
 
 // The QoS rule traffic matches the source IPv4 CIDR block.
 //
-// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+// > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
 func (o TrafficQosRuleOutput) SrcCidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringPtrOutput { return v.SrcCidr }).(pulumi.StringPtrOutput)
 }
 
 // The QoS rule traffic matches the source IPv6 network segment.
 //
-// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+// > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
 func (o TrafficQosRuleOutput) SrcIpv6Cidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringPtrOutput { return v.SrcIpv6Cidr }).(pulumi.StringPtrOutput)
 }
@@ -740,7 +740,7 @@ func (o TrafficQosRuleOutput) SrcPortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringOutput { return v.SrcPortRange }).(pulumi.StringOutput)
 }
 
-// The status of the QoS rule. Value:
+// (String) The status of the QoS rule. Value:
 func (o TrafficQosRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrafficQosRule) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

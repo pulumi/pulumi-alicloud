@@ -367,20 +367,20 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetRouterTrAssociationsResult
     {
         /// <summary>
-        /// The ID of the association between the Express Connect Router and the TR.
+        /// (String) The ID of the association between the Express Connect Router and the TR.
         /// </summary>
         public readonly string? AssociationId;
         public readonly string? AssociationRegionId;
         /// <summary>
-        /// A list of Tr Associations. Each element contains the following attributes:
+        /// A list of Tr Associations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouterTrAssociationsAssociationResult> Associations;
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string? CenId;
         /// <summary>
-        /// The ID of the Express Connect Router instance.
+        /// (String) The ID of the Express Connect Router instance.
         /// </summary>
         public readonly string EcrId;
         /// <summary>
@@ -390,11 +390,11 @@ namespace Pulumi.AliCloud.ExpressConnect
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the association.
+        /// (String) The status of the association.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the TR instance.
+        /// (String) The ID of the TR instance.
         /// </summary>
         public readonly string? TransitRouterId;
 

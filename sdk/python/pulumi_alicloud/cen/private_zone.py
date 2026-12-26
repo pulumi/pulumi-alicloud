@@ -29,8 +29,6 @@ class PrivateZoneArgs:
         :param pulumi.Input[_builtins.str] access_region_id: The ID of the region where PrivateZone is accessed. This region refers to the region in which PrivateZone is accessed by clients.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] host_region_id: The ID of the region where PrivateZone is deployed.
-               
-               ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
         :param pulumi.Input[_builtins.str] host_vpc_id: The ID of the VPC that is associated with PrivateZone.
         """
         pulumi.set(__self__, "access_region_id", access_region_id)
@@ -67,8 +65,6 @@ class PrivateZoneArgs:
     def host_region_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the region where PrivateZone is deployed.
-
-        ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
         """
         return pulumi.get(self, "host_region_id")
 
@@ -103,10 +99,8 @@ class _PrivateZoneState:
         :param pulumi.Input[_builtins.str] access_region_id: The ID of the region where PrivateZone is accessed. This region refers to the region in which PrivateZone is accessed by clients.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] host_region_id: The ID of the region where PrivateZone is deployed.
-               
-               ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
         :param pulumi.Input[_builtins.str] host_vpc_id: The ID of the VPC that is associated with PrivateZone.
-        :param pulumi.Input[_builtins.str] status: The status of the Private Zone.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Private Zone.
         """
         if access_region_id is not None:
             pulumi.set(__self__, "access_region_id", access_region_id)
@@ -148,8 +142,6 @@ class _PrivateZoneState:
     def host_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the region where PrivateZone is deployed.
-
-        ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
         """
         return pulumi.get(self, "host_region_id")
 
@@ -173,7 +165,7 @@ class _PrivateZoneState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Private Zone.
+        (String) The status of the Private Zone.
         """
         return pulumi.get(self, "status")
 
@@ -247,8 +239,6 @@ class PrivateZone(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] access_region_id: The ID of the region where PrivateZone is accessed. This region refers to the region in which PrivateZone is accessed by clients.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] host_region_id: The ID of the region where PrivateZone is deployed.
-               
-               ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
         :param pulumi.Input[_builtins.str] host_vpc_id: The ID of the VPC that is associated with PrivateZone.
         """
         ...
@@ -372,10 +362,8 @@ class PrivateZone(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] access_region_id: The ID of the region where PrivateZone is accessed. This region refers to the region in which PrivateZone is accessed by clients.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] host_region_id: The ID of the region where PrivateZone is deployed.
-               
-               ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
         :param pulumi.Input[_builtins.str] host_vpc_id: The ID of the VPC that is associated with PrivateZone.
-        :param pulumi.Input[_builtins.str] status: The status of the Private Zone.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Private Zone.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -425,8 +413,6 @@ class PrivateZone(pulumi.CustomResource):
     def host_region_id(self) -> pulumi.Output[_builtins.str]:
         """
         The ID of the region where PrivateZone is deployed.
-
-        ->**NOTE:** The resource `cen.PrivateZone` depends on the resource `cen.InstanceAttachment`.
         """
         return pulumi.get(self, "host_region_id")
 
@@ -442,7 +428,7 @@ class PrivateZone(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Private Zone.
+        (String) The status of the Private Zone.
         """
         return pulumi.get(self, "status")
 

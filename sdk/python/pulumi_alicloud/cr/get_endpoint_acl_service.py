@@ -78,7 +78,7 @@ class GetEndpointAclServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -127,7 +127,7 @@ def get_endpoint_acl_service(enable: Optional[_builtins.bool] = None,
     :param _builtins.bool enable: Whether to enable Acl Service, Setting the value to `true` to enable the acl service. Valid values: `true` and `false`.
     :param _builtins.str endpoint_type: The type of endpoint. Valid values: `internet`, `Internet`. The value is normalized to lowercase `internet` in the attributes.
     :param _builtins.str instance_id: The ID of the CR Instance.
-    :param _builtins.str module_name: The ModuleName. Valid values: `Registry`.
+    :param _builtins.str module_name: The ModuleName. Valid values: `Chart`, `Registry`.
            
            > **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
            
@@ -178,7 +178,7 @@ def get_endpoint_acl_service_output(enable: pulumi.Input[Optional[_builtins.bool
     :param _builtins.bool enable: Whether to enable Acl Service, Setting the value to `true` to enable the acl service. Valid values: `true` and `false`.
     :param _builtins.str endpoint_type: The type of endpoint. Valid values: `internet`, `Internet`. The value is normalized to lowercase `internet` in the attributes.
     :param _builtins.str instance_id: The ID of the CR Instance.
-    :param _builtins.str module_name: The ModuleName. Valid values: `Registry`.
+    :param _builtins.str module_name: The ModuleName. Valid values: `Chart`, `Registry`.
            
            > **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
            

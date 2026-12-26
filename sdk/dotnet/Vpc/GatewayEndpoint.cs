@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class GatewayEndpoint : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the VPC gateway endpoint.
+        /// (String) The creation time of the VPC gateway endpoint.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -111,7 +111,9 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+        /// The ID list of the route table associated with the VPC gateway endpoint.
+        /// 
+        /// &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
         /// </summary>
         [Output("routeTables")]
         public Output<ImmutableArray<string>> RouteTables { get; private set; } = null!;
@@ -123,7 +125,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ServiceName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of VPC gateway endpoint.
+        /// (String) The status of VPC gateway endpoint.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -215,7 +217,9 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<string>? _routeTables;
 
         /// <summary>
-        /// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+        /// The ID list of the route table associated with the VPC gateway endpoint.
+        /// 
+        /// &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
         /// </summary>
         public InputList<string> RouteTables
         {
@@ -256,7 +260,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GatewayEndpointState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the VPC gateway endpoint.
+        /// (String) The creation time of the VPC gateway endpoint.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -290,7 +294,9 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<string>? _routeTables;
 
         /// <summary>
-        /// The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+        /// The ID list of the route table associated with the VPC gateway endpoint.
+        /// 
+        /// &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
         /// </summary>
         public InputList<string> RouteTables
         {
@@ -305,7 +311,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ServiceName { get; set; }
 
         /// <summary>
-        /// The status of VPC gateway endpoint.
+        /// (String) The status of VPC gateway endpoint.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

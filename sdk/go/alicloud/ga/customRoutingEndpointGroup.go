@@ -117,7 +117,7 @@ type CustomRoutingEndpointGroup struct {
 	EndpointGroupRegion pulumi.StringOutput `pulumi:"endpointGroupRegion"`
 	// The ID of the custom routing listener.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// The status of the Custom Routing Endpoint Group.
+	// (String) The status of the Custom Routing Endpoint Group.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -170,7 +170,7 @@ type customRoutingEndpointGroupState struct {
 	EndpointGroupRegion *string `pulumi:"endpointGroupRegion"`
 	// The ID of the custom routing listener.
 	ListenerId *string `pulumi:"listenerId"`
-	// The status of the Custom Routing Endpoint Group.
+	// (String) The status of the Custom Routing Endpoint Group.
 	Status *string `pulumi:"status"`
 }
 
@@ -185,7 +185,7 @@ type CustomRoutingEndpointGroupState struct {
 	EndpointGroupRegion pulumi.StringPtrInput
 	// The ID of the custom routing listener.
 	ListenerId pulumi.StringPtrInput
-	// The status of the Custom Routing Endpoint Group.
+	// (String) The status of the Custom Routing Endpoint Group.
 	Status pulumi.StringPtrInput
 }
 
@@ -338,7 +338,7 @@ func (o CustomRoutingEndpointGroupOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointGroup) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The status of the Custom Routing Endpoint Group.
+// (String) The status of the Custom Routing Endpoint Group.
 func (o CustomRoutingEndpointGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

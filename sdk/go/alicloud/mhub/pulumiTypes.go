@@ -14,25 +14,25 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetAppsApp struct {
-	// Application AppKey, which uniquely identifies an application when requested by the interface
+	// (String) Application AppKey, which uniquely identifies an application when requested by the interface
 	AppKey string `pulumi:"appKey"`
-	// The Name of the App.
+	// (String) The Name of the App.
 	AppName string `pulumi:"appName"`
-	// iOS application ID. Required when creating an iOS app. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// (String) iOS application ID. Required when creating an iOS app.
 	BundleId string `pulumi:"bundleId"`
-	// The CreateTime of the App.
+	// (String) The CreateTime of the App.
 	CreateTime string `pulumi:"createTime"`
-	// Base64 string of picture.
+	// (String) Base64 string of picture.
 	EncodedIcon string `pulumi:"encodedIcon"`
-	// The ID of the App.
+	// (String) The ID of the App.
 	Id string `pulumi:"id"`
-	// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+	// (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 	IndustryId string `pulumi:"industryId"`
-	// Android App package name.  **NOTE:** Either `bundleId` or `packageName` must be set.
+	// (String) Android App package name.
 	PackageName string `pulumi:"packageName"`
 	// The ID of the Product.
 	ProductId string `pulumi:"productId"`
-	// The type of the App. Valid values: `Android` and `iOS`.
+	// (String) The type of the App. Valid values: `Android` and `iOS`.
 	Type string `pulumi:"type"`
 }
 
@@ -48,25 +48,25 @@ type GetAppsAppInput interface {
 }
 
 type GetAppsAppArgs struct {
-	// Application AppKey, which uniquely identifies an application when requested by the interface
+	// (String) Application AppKey, which uniquely identifies an application when requested by the interface
 	AppKey pulumi.StringInput `pulumi:"appKey"`
-	// The Name of the App.
+	// (String) The Name of the App.
 	AppName pulumi.StringInput `pulumi:"appName"`
-	// iOS application ID. Required when creating an iOS app. **NOTE:** Either `bundleId` or `packageName` must be set.
+	// (String) iOS application ID. Required when creating an iOS app.
 	BundleId pulumi.StringInput `pulumi:"bundleId"`
-	// The CreateTime of the App.
+	// (String) The CreateTime of the App.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Base64 string of picture.
+	// (String) Base64 string of picture.
 	EncodedIcon pulumi.StringInput `pulumi:"encodedIcon"`
-	// The ID of the App.
+	// (String) The ID of the App.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+	// (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 	IndustryId pulumi.StringInput `pulumi:"industryId"`
-	// Android App package name.  **NOTE:** Either `bundleId` or `packageName` must be set.
+	// (String) Android App package name.
 	PackageName pulumi.StringInput `pulumi:"packageName"`
 	// The ID of the Product.
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// The type of the App. Valid values: `Android` and `iOS`.
+	// (String) The type of the App. Valid values: `Android` and `iOS`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -121,42 +121,42 @@ func (o GetAppsAppOutput) ToGetAppsAppOutputWithContext(ctx context.Context) Get
 	return o
 }
 
-// Application AppKey, which uniquely identifies an application when requested by the interface
+// (String) Application AppKey, which uniquely identifies an application when requested by the interface
 func (o GetAppsAppOutput) AppKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.AppKey }).(pulumi.StringOutput)
 }
 
-// The Name of the App.
+// (String) The Name of the App.
 func (o GetAppsAppOutput) AppName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.AppName }).(pulumi.StringOutput)
 }
 
-// iOS application ID. Required when creating an iOS app. **NOTE:** Either `bundleId` or `packageName` must be set.
+// (String) iOS application ID. Required when creating an iOS app.
 func (o GetAppsAppOutput) BundleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.BundleId }).(pulumi.StringOutput)
 }
 
-// The CreateTime of the App.
+// (String) The CreateTime of the App.
 func (o GetAppsAppOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Base64 string of picture.
+// (String) Base64 string of picture.
 func (o GetAppsAppOutput) EncodedIcon() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.EncodedIcon }).(pulumi.StringOutput)
 }
 
-// The ID of the App.
+// (String) The ID of the App.
 func (o GetAppsAppOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+// (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
 func (o GetAppsAppOutput) IndustryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.IndustryId }).(pulumi.StringOutput)
 }
 
-// Android App package name.  **NOTE:** Either `bundleId` or `packageName` must be set.
+// (String) Android App package name.
 func (o GetAppsAppOutput) PackageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.PackageName }).(pulumi.StringOutput)
 }
@@ -166,7 +166,7 @@ func (o GetAppsAppOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// The type of the App. Valid values: `Android` and `iOS`.
+// (String) The type of the App. Valid values: `Android` and `iOS`.
 func (o GetAppsAppOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -192,11 +192,11 @@ func (o GetAppsAppArrayOutput) Index(i pulumi.IntInput) GetAppsAppOutput {
 }
 
 type GetProductsProduct struct {
-	// The ID of the Product.
+	// (String) The ID of the Product.
 	Id string `pulumi:"id"`
-	// The ID of the Product.
+	// (String) The ID of the Product.
 	ProductId string `pulumi:"productId"`
-	// The name of the Product.
+	// (String) The name of the Product.
 	ProductName string `pulumi:"productName"`
 }
 
@@ -212,11 +212,11 @@ type GetProductsProductInput interface {
 }
 
 type GetProductsProductArgs struct {
-	// The ID of the Product.
+	// (String) The ID of the Product.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Product.
+	// (String) The ID of the Product.
 	ProductId pulumi.StringInput `pulumi:"productId"`
-	// The name of the Product.
+	// (String) The name of the Product.
 	ProductName pulumi.StringInput `pulumi:"productName"`
 }
 
@@ -271,17 +271,17 @@ func (o GetProductsProductOutput) ToGetProductsProductOutputWithContext(ctx cont
 	return o
 }
 
-// The ID of the Product.
+// (String) The ID of the Product.
 func (o GetProductsProductOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Product.
+// (String) The ID of the Product.
 func (o GetProductsProductOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// The name of the Product.
+// (String) The name of the Product.
 func (o GetProductsProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.ProductName }).(pulumi.StringOutput)
 }

@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The name of the endpoint group.
+        /// (String) The name of the endpoint group.
         /// </summary>
         public readonly string CustomRoutingEndpointGroupName;
         /// <summary>
-        /// The description of the endpoint group.
+        /// (String) The description of the endpoint group.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -30,19 +30,19 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointGroupId;
         /// <summary>
-        /// The list of endpoint group IP addresses.
+        /// (List) The list of endpoint group IP addresses.
         /// </summary>
         public readonly ImmutableArray<string> EndpointGroupIpLists;
         /// <summary>
-        /// The ID of the region where the endpoint group is created.
+        /// (String) The ID of the region where the endpoint group is created.
         /// </summary>
         public readonly string EndpointGroupRegion;
         /// <summary>
-        /// The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+        /// (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
         /// </summary>
         public readonly ImmutableArray<string> EndpointGroupUnconfirmedIpLists;
         /// <summary>
-        /// The id of the Custom Routing Endpoint Group.
+        /// (String) The id of the Custom Routing Endpoint Group.
         /// </summary>
         public readonly string Id;
         /// <summary>

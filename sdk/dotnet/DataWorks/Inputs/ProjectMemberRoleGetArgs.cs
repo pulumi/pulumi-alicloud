@@ -19,13 +19,13 @@ namespace Pulumi.AliCloud.DataWorks.Inputs
         public Input<string>? Code { get; set; }
 
         /// <summary>
-        /// project role name
+        /// (String) project role name
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// project role type
+        /// (String) project role type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

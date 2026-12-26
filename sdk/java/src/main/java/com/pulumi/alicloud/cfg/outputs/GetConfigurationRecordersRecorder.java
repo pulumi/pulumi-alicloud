@@ -13,74 +13,74 @@ import java.util.Objects;
 @CustomType
 public final class GetConfigurationRecordersRecorder {
     /**
-     * @return The ID of the Alicloud account.
+     * @return (String) The ID of the Alicloud account.
      * 
      */
     private String accountId;
     /**
-     * @return The ID of the Config Configuration Recorder. Value as the `accountId`.
+     * @return (String) The ID of the Config Configuration Recorder. Value as the `accountId`.
      * 
      */
     private String id;
     /**
-     * @return Enterprise version configuration audit enabled status.
+     * @return (String) Enterprise version configuration audit enabled status.
      * 
      */
     private String organizationEnableStatus;
     /**
-     * @return The ID of the Enterprise management account.
+     * @return (Int) The ID of the Enterprise management account.
      * 
      */
     private Integer organizationMasterId;
     /**
-     * @return A list of resource types to be monitored.
+     * @return (List) A list of resource types to be monitored.
      * 
      */
     private List<String> resourceTypes;
     /**
-     * @return Status of resource monitoring.
+     * @return (String) Status of resource monitoring.
      * 
      */
     private String status;
 
     private GetConfigurationRecordersRecorder() {}
     /**
-     * @return The ID of the Alicloud account.
+     * @return (String) The ID of the Alicloud account.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The ID of the Config Configuration Recorder. Value as the `accountId`.
+     * @return (String) The ID of the Config Configuration Recorder. Value as the `accountId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Enterprise version configuration audit enabled status.
+     * @return (String) Enterprise version configuration audit enabled status.
      * 
      */
     public String organizationEnableStatus() {
         return this.organizationEnableStatus;
     }
     /**
-     * @return The ID of the Enterprise management account.
+     * @return (Int) The ID of the Enterprise management account.
      * 
      */
     public Integer organizationMasterId() {
         return this.organizationMasterId;
     }
     /**
-     * @return A list of resource types to be monitored.
+     * @return (List) A list of resource types to be monitored.
      * 
      */
     public List<String> resourceTypes() {
         return this.resourceTypes;
     }
     /**
-     * @return Status of resource monitoring.
+     * @return (String) Status of resource monitoring.
      * 
      */
     public String status() {

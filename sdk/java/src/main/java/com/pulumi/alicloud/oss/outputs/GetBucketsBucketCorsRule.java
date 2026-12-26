@@ -13,62 +13,62 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketCorsRule {
     /**
-     * @return Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
+     * @return (List) Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
      * 
      */
     private List<String> allowedHeaders;
     /**
-     * @return Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
+     * @return (List) Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
      * 
      */
     private List<String> allowedMethods;
     /**
-     * @return The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard &#34;&#92;*&#34;. If &#34;&#92;*&#34; is specified, cross-domain requests of all origins are allowed.
+     * @return (List) The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard &#34;&#92;*&#34;. If &#34;&#92;*&#34; is specified, cross-domain requests of all origins are allowed.
      * 
      */
     private List<String> allowedOrigins;
     /**
-     * @return Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard &#34;&#92;*&#34; is not allowed.
+     * @return (List) Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard &#34;&#92;*&#34; is not allowed.
      * 
      */
     private List<String> exposeHeaders;
     /**
-     * @return Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
+     * @return (Int) Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
      * 
      */
     private Integer maxAgeSeconds;
 
     private GetBucketsBucketCorsRule() {}
     /**
-     * @return Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
+     * @return (List) Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
      * 
      */
     public List<String> allowedHeaders() {
         return this.allowedHeaders;
     }
     /**
-     * @return Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
+     * @return (List) Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
      * 
      */
     public List<String> allowedMethods() {
         return this.allowedMethods;
     }
     /**
-     * @return The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard &#34;&#92;*&#34;. If &#34;&#92;*&#34; is specified, cross-domain requests of all origins are allowed.
+     * @return (List) The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard &#34;&#92;*&#34;. If &#34;&#92;*&#34; is specified, cross-domain requests of all origins are allowed.
      * 
      */
     public List<String> allowedOrigins() {
         return this.allowedOrigins;
     }
     /**
-     * @return Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard &#34;&#92;*&#34; is not allowed.
+     * @return (List) Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard &#34;&#92;*&#34; is not allowed.
      * 
      */
     public List<String> exposeHeaders() {
         return this.exposeHeaders;
     }
     /**
-     * @return Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
+     * @return (Int) Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
      * 
      */
     public Integer maxAgeSeconds() {

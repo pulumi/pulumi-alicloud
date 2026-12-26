@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDBClustersClusterAvailableKernelVersion {
     /**
-     * @return The maintenance expiration time of the version
+     * @return (String) The maintenance expiration time of the version
      * 
      */
     private String expireDate;
     /**
-     * @return The minor version. Example: 3.1.9.
+     * @return (String) The minor version. Example: 3.1.9.
      * 
      */
     private String kernelVersion;
     /**
-     * @return The time when the minor version was released.
+     * @return (String) The time when the minor version was released.
      * 
      */
     private String releaseDate;
 
     private GetDBClustersClusterAvailableKernelVersion() {}
     /**
-     * @return The maintenance expiration time of the version
+     * @return (String) The maintenance expiration time of the version
      * 
      */
     public String expireDate() {
         return this.expireDate;
     }
     /**
-     * @return The minor version. Example: 3.1.9.
+     * @return (String) The minor version. Example: 3.1.9.
      * 
      */
     public String kernelVersion() {
         return this.kernelVersion;
     }
     /**
-     * @return The time when the minor version was released.
+     * @return (String) The time when the minor version was released.
      * 
      */
     public String releaseDate() {

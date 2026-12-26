@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsDisksDiskMountInstance {
     /**
-     * @return A mount of time.
+     * @return (String) A mount of time.
      * 
      */
     private String attachedTime;
     /**
-     * @return The mount point of the disk.
+     * @return (String) The mount point of the disk.
      * 
      */
     private String device;
@@ -28,14 +28,14 @@ public final class GetEcsDisksDiskMountInstance {
 
     private GetEcsDisksDiskMountInstance() {}
     /**
-     * @return A mount of time.
+     * @return (String) A mount of time.
      * 
      */
     public String attachedTime() {
         return this.attachedTime;
     }
     /**
-     * @return The mount point of the disk.
+     * @return (String) The mount point of the disk.
      * 
      */
     public String device() {

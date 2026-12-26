@@ -22,18 +22,18 @@ public final class GetResolutionLinesResult {
     private String id;
     private @Nullable String lang;
     /**
-     * @return Line code.
+     * @return (List) A list of lines codes.
      * 
      */
     private List<String> lineCodes;
     /**
-     * @return A list of line display names.
+     * @return (List) A list of line display names.
      * 
      */
     private List<String> lineDisplayNames;
     private @Nullable List<String> lineNames;
     /**
-     * @return A list of cloud resolution line. Each element contains the following attributes:
+     * @return A list of cloud resolution line.
      * 
      */
     private List<GetResolutionLinesLine> lines;
@@ -55,14 +55,14 @@ public final class GetResolutionLinesResult {
         return Optional.ofNullable(this.lang);
     }
     /**
-     * @return Line code.
+     * @return (List) A list of lines codes.
      * 
      */
     public List<String> lineCodes() {
         return this.lineCodes;
     }
     /**
-     * @return A list of line display names.
+     * @return (List) A list of line display names.
      * 
      */
     public List<String> lineDisplayNames() {
@@ -72,7 +72,7 @@ public final class GetResolutionLinesResult {
         return this.lineNames == null ? List.of() : this.lineNames;
     }
     /**
-     * @return A list of cloud resolution line. Each element contains the following attributes:
+     * @return A list of cloud resolution line.
      * 
      */
     public List<GetResolutionLinesLine> lines() {

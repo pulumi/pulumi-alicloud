@@ -109,14 +109,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/sharedResource:SharedResource")
 public class SharedResource extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the shared resource was associated with the resource share.
+     * (String) The time when the shared resource was associated with the resource share.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the shared resource was associated with the resource share.
+     * @return (String) The time when the shared resource was associated with the resource share.
      * 
      */
     public Output<String> createTime() {
@@ -157,7 +157,7 @@ public class SharedResource extends com.pulumi.resources.CustomResource {
     /**
      * Associated resource ARN.
      * 
-     * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+     * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      * 
      */
     @Export(name="resourceArn", refs={String.class}, tree="[0]")
@@ -166,7 +166,7 @@ public class SharedResource extends com.pulumi.resources.CustomResource {
     /**
      * @return Associated resource ARN.
      * 
-     * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+     * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      * 
      */
     public Output<String> resourceArn() {
@@ -229,14 +229,14 @@ public class SharedResource extends com.pulumi.resources.CustomResource {
         return this.resourceType;
     }
     /**
-     * The association status.
+     * (String) The association status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The association status.
+     * @return (String) The association status.
      * 
      */
     public Output<String> status() {

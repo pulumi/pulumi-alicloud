@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionGpuConfig {
     /**
-     * @return GPU memory specification, unit: MB, multiple of 1024MB.
+     * @return (Int) GPU memory specification, unit: MB, multiple of 1024MB.
      * 
      */
     private Integer gpuMemorySize;
     /**
-     * @return GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+     * @return (String) GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
      * 
      */
     private String gpuType;
 
     private GetV3FunctionsFunctionGpuConfig() {}
     /**
-     * @return GPU memory specification, unit: MB, multiple of 1024MB.
+     * @return (Int) GPU memory specification, unit: MB, multiple of 1024MB.
      * 
      */
     public Integer gpuMemorySize() {
         return this.gpuMemorySize;
     }
     /**
-     * @return GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+     * @return (String) GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
      * 
      */
     public String gpuType() {

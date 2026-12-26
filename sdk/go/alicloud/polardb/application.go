@@ -119,9 +119,9 @@ type Application struct {
 
 	// The ID of the AI DB cluster.
 	AiDbClusterId pulumi.StringPtrOutput `pulumi:"aiDbClusterId"`
-	// The type of the application. Valid value `polarclaw`.
+	// The type of the application. Supported values:
 	ApplicationType pulumi.StringOutput `pulumi:"applicationType"`
-	// The architecture of the application. Valid value `x86`.
+	// The CPU architecture of the application. Supported values:
 	Architecture pulumi.StringOutput `pulumi:"architecture"`
 	// Whether to enable auto-renewal. Valid values are `true`, `false`.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
@@ -143,13 +143,17 @@ type Application struct {
 	ModelFrom pulumi.StringPtrOutput `pulumi:"modelFrom"`
 	// The name of the model.
 	ModelName pulumi.StringPtrOutput `pulumi:"modelName"`
-	// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+	// The method for modifying the IP whitelist. Supported values:
+	// - `Cover`: Overwrites the original IP whitelist (default).
+	// - `Append`: Appends IP addresses.
+	// - `Delete`: Deletes IP addresses.
 	ModifyMode pulumi.StringPtrOutput `pulumi:"modifyMode"`
 	// The parameters of the application. See `parameters` below.
 	Parameters ApplicationParameterArrayOutput `pulumi:"parameters"`
 	// The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
 	PayType pulumi.StringPtrOutput `pulumi:"payType"`
 	// The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The region ID of the application.
@@ -160,7 +164,7 @@ type Application struct {
 	SecurityIpArrayName pulumi.StringPtrOutput `pulumi:"securityIpArrayName"`
 	// The list of IP addresses allowed to access the application.
 	SecurityIpLists pulumi.StringArrayOutput `pulumi:"securityIpLists"`
-	// The status of the application.
+	// (String) The status of the application.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Whether to upgrade the version. Valid values are `true`, `false`.
 	UpgradeVersion pulumi.BoolOutput `pulumi:"upgradeVersion"`
@@ -220,9 +224,9 @@ func GetApplication(ctx *pulumi.Context,
 type applicationState struct {
 	// The ID of the AI DB cluster.
 	AiDbClusterId *string `pulumi:"aiDbClusterId"`
-	// The type of the application. Valid value `polarclaw`.
+	// The type of the application. Supported values:
 	ApplicationType *string `pulumi:"applicationType"`
-	// The architecture of the application. Valid value `x86`.
+	// The CPU architecture of the application. Supported values:
 	Architecture *string `pulumi:"architecture"`
 	// Whether to enable auto-renewal. Valid values are `true`, `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
@@ -244,13 +248,17 @@ type applicationState struct {
 	ModelFrom *string `pulumi:"modelFrom"`
 	// The name of the model.
 	ModelName *string `pulumi:"modelName"`
-	// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+	// The method for modifying the IP whitelist. Supported values:
+	// - `Cover`: Overwrites the original IP whitelist (default).
+	// - `Append`: Appends IP addresses.
+	// - `Delete`: Deletes IP addresses.
 	ModifyMode *string `pulumi:"modifyMode"`
 	// The parameters of the application. See `parameters` below.
 	Parameters []ApplicationParameter `pulumi:"parameters"`
 	// The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
 	PayType *string `pulumi:"payType"`
 	// The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The region ID of the application.
@@ -261,7 +269,7 @@ type applicationState struct {
 	SecurityIpArrayName *string `pulumi:"securityIpArrayName"`
 	// The list of IP addresses allowed to access the application.
 	SecurityIpLists []string `pulumi:"securityIpLists"`
-	// The status of the application.
+	// (String) The status of the application.
 	Status *string `pulumi:"status"`
 	// Whether to upgrade the version. Valid values are `true`, `false`.
 	UpgradeVersion *bool `pulumi:"upgradeVersion"`
@@ -276,9 +284,9 @@ type applicationState struct {
 type ApplicationState struct {
 	// The ID of the AI DB cluster.
 	AiDbClusterId pulumi.StringPtrInput
-	// The type of the application. Valid value `polarclaw`.
+	// The type of the application. Supported values:
 	ApplicationType pulumi.StringPtrInput
-	// The architecture of the application. Valid value `x86`.
+	// The CPU architecture of the application. Supported values:
 	Architecture pulumi.StringPtrInput
 	// Whether to enable auto-renewal. Valid values are `true`, `false`.
 	AutoRenew pulumi.BoolPtrInput
@@ -300,13 +308,17 @@ type ApplicationState struct {
 	ModelFrom pulumi.StringPtrInput
 	// The name of the model.
 	ModelName pulumi.StringPtrInput
-	// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+	// The method for modifying the IP whitelist. Supported values:
+	// - `Cover`: Overwrites the original IP whitelist (default).
+	// - `Append`: Appends IP addresses.
+	// - `Delete`: Deletes IP addresses.
 	ModifyMode pulumi.StringPtrInput
 	// The parameters of the application. See `parameters` below.
 	Parameters ApplicationParameterArrayInput
 	// The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
 	PayType pulumi.StringPtrInput
 	// The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The region ID of the application.
@@ -317,7 +329,7 @@ type ApplicationState struct {
 	SecurityIpArrayName pulumi.StringPtrInput
 	// The list of IP addresses allowed to access the application.
 	SecurityIpLists pulumi.StringArrayInput
-	// The status of the application.
+	// (String) The status of the application.
 	Status pulumi.StringPtrInput
 	// Whether to upgrade the version. Valid values are `true`, `false`.
 	UpgradeVersion pulumi.BoolPtrInput
@@ -342,9 +354,9 @@ func ApplicationExists(ctx *pulumi.Context,
 type applicationArgs struct {
 	// The ID of the AI DB cluster.
 	AiDbClusterId *string `pulumi:"aiDbClusterId"`
-	// The type of the application. Valid value `polarclaw`.
+	// The type of the application. Supported values:
 	ApplicationType string `pulumi:"applicationType"`
-	// The architecture of the application. Valid value `x86`.
+	// The CPU architecture of the application. Supported values:
 	Architecture string `pulumi:"architecture"`
 	// Whether to enable auto-renewal. Valid values are `true`, `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
@@ -366,13 +378,17 @@ type applicationArgs struct {
 	ModelFrom *string `pulumi:"modelFrom"`
 	// The name of the model.
 	ModelName *string `pulumi:"modelName"`
-	// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+	// The method for modifying the IP whitelist. Supported values:
+	// - `Cover`: Overwrites the original IP whitelist (default).
+	// - `Append`: Appends IP addresses.
+	// - `Delete`: Deletes IP addresses.
 	ModifyMode *string `pulumi:"modifyMode"`
 	// The parameters of the application. See `parameters` below.
 	Parameters []ApplicationParameter `pulumi:"parameters"`
 	// The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
 	PayType *string `pulumi:"payType"`
 	// The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The region ID of the application.
@@ -397,9 +413,9 @@ type applicationArgs struct {
 type ApplicationArgs struct {
 	// The ID of the AI DB cluster.
 	AiDbClusterId pulumi.StringPtrInput
-	// The type of the application. Valid value `polarclaw`.
+	// The type of the application. Supported values:
 	ApplicationType pulumi.StringInput
-	// The architecture of the application. Valid value `x86`.
+	// The CPU architecture of the application. Supported values:
 	Architecture pulumi.StringInput
 	// Whether to enable auto-renewal. Valid values are `true`, `false`.
 	AutoRenew pulumi.BoolPtrInput
@@ -421,13 +437,17 @@ type ApplicationArgs struct {
 	ModelFrom pulumi.StringPtrInput
 	// The name of the model.
 	ModelName pulumi.StringPtrInput
-	// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+	// The method for modifying the IP whitelist. Supported values:
+	// - `Cover`: Overwrites the original IP whitelist (default).
+	// - `Append`: Appends IP addresses.
+	// - `Delete`: Deletes IP addresses.
 	ModifyMode pulumi.StringPtrInput
 	// The parameters of the application. See `parameters` below.
 	Parameters ApplicationParameterArrayInput
 	// The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
 	PayType pulumi.StringPtrInput
 	// The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The region ID of the application.
@@ -540,12 +560,12 @@ func (o ApplicationOutput) AiDbClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.AiDbClusterId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the application. Valid value `polarclaw`.
+// The type of the application. Supported values:
 func (o ApplicationOutput) ApplicationType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.ApplicationType }).(pulumi.StringOutput)
 }
 
-// The architecture of the application. Valid value `x86`.
+// The CPU architecture of the application. Supported values:
 func (o ApplicationOutput) Architecture() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Architecture }).(pulumi.StringOutput)
 }
@@ -600,7 +620,10 @@ func (o ApplicationOutput) ModelName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.ModelName }).(pulumi.StringPtrOutput)
 }
 
-// The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+// The method for modifying the IP whitelist. Supported values:
+// - `Cover`: Overwrites the original IP whitelist (default).
+// - `Append`: Appends IP addresses.
+// - `Delete`: Deletes IP addresses.
 func (o ApplicationOutput) ModifyMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.ModifyMode }).(pulumi.StringPtrOutput)
 }
@@ -616,6 +639,7 @@ func (o ApplicationOutput) PayType() pulumi.StringPtrOutput {
 }
 
 // The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+//
 // > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 func (o ApplicationOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
@@ -641,7 +665,7 @@ func (o ApplicationOutput) SecurityIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringArrayOutput { return v.SecurityIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The status of the application.
+// (String) The status of the application.
 func (o ApplicationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

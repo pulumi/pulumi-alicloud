@@ -129,19 +129,19 @@ export interface GetForwardEntriesArgs {
  */
 export interface GetForwardEntriesResult {
     /**
-     * A list of Forward Entries. Each element contains the following attributes:
+     * A list of Forward Entries.
      */
     readonly entries: outputs.vpc.GetForwardEntriesEntry[];
     /**
-     * The public IP address.
+     * (String) The public IP address.
      */
     readonly externalIp?: string;
     /**
-     * The public port.
+     * (String) The public port.
      */
     readonly externalPort?: string;
     /**
-     * The name of forward entry.
+     * (String) The name of forward entry.
      */
     readonly forwardEntryName?: string;
     readonly forwardTableId: string;
@@ -150,29 +150,29 @@ export interface GetForwardEntriesResult {
      */
     readonly id: string;
     /**
-     * A list of Forward Entries IDs.
+     * (List) A list of Forward Entries IDs.
      */
     readonly ids: string[];
     /**
-     * The private IP address.
+     * (String) The private IP address.
      */
     readonly internalIp?: string;
     /**
-     * The private port.
+     * (String) The private port.
      */
     readonly internalPort?: string;
     /**
-     * The protocol type.
+     * (String) The protocol type.
      */
     readonly ipProtocol?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Forward Entries names.
+     * (List) A list of Forward Entries names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the Forward Entry.
+     * (String) The status of the Forward Entry.
      */
     readonly status?: string;
 }

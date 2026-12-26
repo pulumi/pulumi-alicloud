@@ -474,9 +474,11 @@ func (o InstanceConfluentConfigPtrOutput) ZookeeperStorage() pulumi.IntPtrOutput
 }
 
 type InstanceServerlessConfig struct {
-	// The reserved capacity for publishing messages. The minimum value is `60`.
+	// The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
 	ReservedPublishCapacity *int `pulumi:"reservedPublishCapacity"`
-	// The reserved capacity for subscribing to message. The minimum value is `20`.
+	// The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+	//
+	// > **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
 	ReservedSubscribeCapacity *int `pulumi:"reservedSubscribeCapacity"`
 }
 
@@ -492,9 +494,11 @@ type InstanceServerlessConfigInput interface {
 }
 
 type InstanceServerlessConfigArgs struct {
-	// The reserved capacity for publishing messages. The minimum value is `60`.
+	// The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
 	ReservedPublishCapacity pulumi.IntPtrInput `pulumi:"reservedPublishCapacity"`
-	// The reserved capacity for subscribing to message. The minimum value is `20`.
+	// The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+	//
+	// > **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
 	ReservedSubscribeCapacity pulumi.IntPtrInput `pulumi:"reservedSubscribeCapacity"`
 }
 
@@ -575,12 +579,14 @@ func (o InstanceServerlessConfigOutput) ToInstanceServerlessConfigPtrOutputWithC
 	}).(InstanceServerlessConfigPtrOutput)
 }
 
-// The reserved capacity for publishing messages. The minimum value is `60`.
+// The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
 func (o InstanceServerlessConfigOutput) ReservedPublishCapacity() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceServerlessConfig) *int { return v.ReservedPublishCapacity }).(pulumi.IntPtrOutput)
 }
 
-// The reserved capacity for subscribing to message. The minimum value is `20`.
+// The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+//
+// > **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
 func (o InstanceServerlessConfigOutput) ReservedSubscribeCapacity() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceServerlessConfig) *int { return v.ReservedSubscribeCapacity }).(pulumi.IntPtrOutput)
 }
@@ -609,7 +615,7 @@ func (o InstanceServerlessConfigPtrOutput) Elem() InstanceServerlessConfigOutput
 	}).(InstanceServerlessConfigOutput)
 }
 
-// The reserved capacity for publishing messages. The minimum value is `60`.
+// The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
 func (o InstanceServerlessConfigPtrOutput) ReservedPublishCapacity() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceServerlessConfig) *int {
 		if v == nil {
@@ -619,7 +625,9 @@ func (o InstanceServerlessConfigPtrOutput) ReservedPublishCapacity() pulumi.IntP
 	}).(pulumi.IntPtrOutput)
 }
 
-// The reserved capacity for subscribing to message. The minimum value is `20`.
+// The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+//
+// > **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
 func (o InstanceServerlessConfigPtrOutput) ReservedSubscribeCapacity() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceServerlessConfig) *int {
 		if v == nil {

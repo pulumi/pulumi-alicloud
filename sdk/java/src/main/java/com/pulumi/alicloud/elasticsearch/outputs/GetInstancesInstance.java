@@ -12,57 +12,161 @@ import java.util.Objects;
 
 @CustomType
 public final class GetInstancesInstance {
+    /**
+     * @return (String) The creation time of the instance. It&#39;s a GTM format, such as: &#34;2019-01-08T15:50:50.623Z&#34;.
+     * 
+     */
     private String createdAt;
+    /**
+     * @return (Int) The Elasticsearch cluster&#39;s data node quantity, between 2 and 50.
+     * 
+     */
     private Integer dataNodeAmount;
+    /**
+     * @return (Int) The single data node storage space. Unit: GB.
+     * 
+     */
     private Integer dataNodeDiskSize;
+    /**
+     * @return (String) The data node disk type. Included values: `cloudSsd` and `cloudEfficiency`.
+     * 
+     */
     private String dataNodeDiskType;
+    /**
+     * @return (String) The data node specifications of the elasticsearch instance.
+     * 
+     */
     private String dataNodeSpec;
+    /**
+     * @return (String) The description of the Elasticsearch instance.
+     * 
+     */
     private String description;
+    /**
+     * @return (String) The ID of the Elasticsearch instance.
+     * 
+     */
     private String id;
+    /**
+     * @return (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+     * 
+     */
     private String instanceChargeType;
+    /**
+     * @return (String) Status of the instance. It includes `active`, `activating`, `inactive`
+     * 
+     */
     private String status;
+    /**
+     * @return A map of tags assigned to instances.
+     * 
+     */
     private Map<String,String> tags;
+    /**
+     * @return (String) The last modified time of the instance. It&#39;s a GMT format, such as: &#34;2019-01-08T15:50:50.623Z&#34;.
+     * 
+     */
     private String updatedAt;
+    /**
+     * @return Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+     * 
+     */
     private String version;
+    /**
+     * @return (String) VSwitch ID the instance belongs to.
+     * 
+     */
     private String vswitchId;
 
     private GetInstancesInstance() {}
+    /**
+     * @return (String) The creation time of the instance. It&#39;s a GTM format, such as: &#34;2019-01-08T15:50:50.623Z&#34;.
+     * 
+     */
     public String createdAt() {
         return this.createdAt;
     }
+    /**
+     * @return (Int) The Elasticsearch cluster&#39;s data node quantity, between 2 and 50.
+     * 
+     */
     public Integer dataNodeAmount() {
         return this.dataNodeAmount;
     }
+    /**
+     * @return (Int) The single data node storage space. Unit: GB.
+     * 
+     */
     public Integer dataNodeDiskSize() {
         return this.dataNodeDiskSize;
     }
+    /**
+     * @return (String) The data node disk type. Included values: `cloudSsd` and `cloudEfficiency`.
+     * 
+     */
     public String dataNodeDiskType() {
         return this.dataNodeDiskType;
     }
+    /**
+     * @return (String) The data node specifications of the elasticsearch instance.
+     * 
+     */
     public String dataNodeSpec() {
         return this.dataNodeSpec;
     }
+    /**
+     * @return (String) The description of the Elasticsearch instance.
+     * 
+     */
     public String description() {
         return this.description;
     }
+    /**
+     * @return (String) The ID of the Elasticsearch instance.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) Billing method. Value options: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+     * 
+     */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
+    /**
+     * @return (String) Status of the instance. It includes `active`, `activating`, `inactive`
+     * 
+     */
     public String status() {
         return this.status;
     }
+    /**
+     * @return A map of tags assigned to instances.
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags;
     }
+    /**
+     * @return (String) The last modified time of the instance. It&#39;s a GMT format, such as: &#34;2019-01-08T15:50:50.623Z&#34;.
+     * 
+     */
     public String updatedAt() {
         return this.updatedAt;
     }
+    /**
+     * @return Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+     * 
+     */
     public String version() {
         return this.version;
     }
+    /**
+     * @return (String) VSwitch ID the instance belongs to.
+     * 
+     */
     public String vswitchId() {
         return this.vswitchId;
     }

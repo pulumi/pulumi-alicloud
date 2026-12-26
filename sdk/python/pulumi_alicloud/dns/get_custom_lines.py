@@ -59,6 +59,9 @@ class GetCustomLinesResult:
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
+        """
+        (String) The Domain name.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
@@ -87,6 +90,9 @@ class GetCustomLinesResult:
     @_builtins.property
     @pulumi.getter
     def lines(self) -> Sequence['outputs.GetCustomLinesLineResult']:
+        """
+        A list of Alidns Custom Lines.
+        """
         return pulumi.get(self, "lines")
 
     @_builtins.property
@@ -97,6 +103,9 @@ class GetCustomLinesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Custom Line names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -132,7 +141,7 @@ def get_custom_lines(domain_name: Optional[_builtins.str] = None,
     """
     This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.151.0+.
+    > **NOTE:** Available since v1.151.0+.
 
     ## Example Usage
 
@@ -185,7 +194,7 @@ def get_custom_lines_output(domain_name: pulumi.Input[Optional[_builtins.str]] =
     """
     This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.151.0+.
+    > **NOTE:** Available since v1.151.0+.
 
     ## Example Usage
 

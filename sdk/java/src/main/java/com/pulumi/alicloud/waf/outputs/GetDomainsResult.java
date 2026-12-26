@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDomainsResult {
     /**
-     * @return A list of Domains. Each element contains the following attributes:
+     * @return A list of Domains.
      * 
      */
     private List<GetDomainsDomain> domains;
@@ -27,27 +27,27 @@ public final class GetDomainsResult {
      */
     private String id;
     /**
-     * @return A list of WAF domain self ID, value as `domainName`.
+     * @return (List) A list of WAF domain self ID, value as `domainName`.
      * 
      */
     private List<String> ids;
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of WAF domain names.
+     * @return (List) A list of WAF domain names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group to which the queried domain belongs in Resource Management.
+     * @return (String) The ID of the resource group to which the queried domain belongs in Resource Management.
      * 
      */
     private @Nullable String resourceGroupId;
 
     private GetDomainsResult() {}
     /**
-     * @return A list of Domains. Each element contains the following attributes:
+     * @return A list of Domains.
      * 
      */
     public List<GetDomainsDomain> domains() {
@@ -64,7 +64,7 @@ public final class GetDomainsResult {
         return this.id;
     }
     /**
-     * @return A list of WAF domain self ID, value as `domainName`.
+     * @return (List) A list of WAF domain self ID, value as `domainName`.
      * 
      */
     public List<String> ids() {
@@ -77,7 +77,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of WAF domain names.
+     * @return (List) A list of WAF domain names.
      * 
      */
     public List<String> names() {
@@ -87,7 +87,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group to which the queried domain belongs in Resource Management.
+     * @return (String) The ID of the resource group to which the queried domain belongs in Resource Management.
      * 
      */
     public Optional<String> resourceGroupId() {

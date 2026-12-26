@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Hologram.Outputs
     public sealed class InstanceEndpoint
     {
         /// <summary>
-        /// Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+        /// (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
         /// </summary>
         public readonly string? AlternativeEndpoints;
         /// <summary>
-        /// Whether to turn on the network.
+        /// (Bool) Whether to turn on the network.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
-        /// Domain name.
+        /// (String) Domain name.
         /// </summary>
         public readonly string? Endpoint;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Hologram.Outputs
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// The vpc instance ID.
+        /// (String) The vpc instance ID.
         /// </summary>
         public readonly string? VpcInstanceId;
         /// <summary>

@@ -99,7 +99,7 @@ export class IpamIpamPoolCidr extends pulumi.CustomResource {
      */
     declare public readonly netmaskLength: pulumi.Output<number | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -154,7 +154,7 @@ export interface IpamIpamPoolCidrState {
      */
     netmaskLength?: pulumi.Input<number | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }

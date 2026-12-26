@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetVulWhitelistsWhitelist {
     /**
-     * @return The ID of the Vul Whitelist.
+     * @return (String) The ID of the Vul Whitelist.
      * 
      */
     private String id;
     /**
-     * @return Reason for adding whitelist.
+     * @return (String) Reason for adding whitelist.
      * 
      */
     private String reason;
     /**
-     * @return Set the effective range of the whitelist.
+     * @return (String) Set the effective range of the whitelist.
      * 
      */
     private String targetInfo;
     /**
-     * @return The ID of the Vul Whitelist.
+     * @return (String) The ID of the Vul Whitelist.
      * 
      */
     private String vulWhitelistId;
     /**
-     * @return Information about the vulnerability to be added to the whitelist.
+     * @return (String) Information about the vulnerability to be added to the whitelist.
      * 
      */
     private String whitelist;
 
     private GetVulWhitelistsWhitelist() {}
     /**
-     * @return The ID of the Vul Whitelist.
+     * @return (String) The ID of the Vul Whitelist.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Reason for adding whitelist.
+     * @return (String) Reason for adding whitelist.
      * 
      */
     public String reason() {
         return this.reason;
     }
     /**
-     * @return Set the effective range of the whitelist.
+     * @return (String) Set the effective range of the whitelist.
      * 
      */
     public String targetInfo() {
         return this.targetInfo;
     }
     /**
-     * @return The ID of the Vul Whitelist.
+     * @return (String) The ID of the Vul Whitelist.
      * 
      */
     public String vulWhitelistId() {
         return this.vulWhitelistId;
     }
     /**
-     * @return Information about the vulnerability to be added to the whitelist.
+     * @return (String) Information about the vulnerability to be added to the whitelist.
      * 
      */
     public String whitelist() {

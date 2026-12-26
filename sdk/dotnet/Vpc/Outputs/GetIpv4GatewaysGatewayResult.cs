@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpv4GatewaysGatewayResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Indicates whether the IPv4 gateway is activated.
+        /// (Bool) Indicates whether the IPv4 gateway is activated.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The ID of the Ipv4 Gateway.
+        /// (String) The ID of the Ipv4 Gateway.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The description of the IPv4 gateway.
+        /// (String) The description of the IPv4 gateway.
         /// </summary>
         public readonly string Ipv4GatewayDescription;
         /// <summary>
-        /// The resource attribute field that represents the resource level 1 ID.
+        /// (String) The resource attribute field that represents the resource level 1 ID.
         /// </summary>
         public readonly string Ipv4GatewayId;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Ipv4GatewayName;
         /// <summary>
-        /// ID of the route table associated with IPv4 Gateway.
+        /// (String) ID of the route table associated with IPv4 Gateway.
         /// </summary>
         public readonly string Ipv4GatewayRouteTableId;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
         /// </summary>
         public readonly string Status;
         /// <summary>

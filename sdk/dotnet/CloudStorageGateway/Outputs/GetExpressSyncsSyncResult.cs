@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
     public sealed class GetExpressSyncsSyncResult
     {
         /// <summary>
-        /// The name of the OSS Bucket.
+        /// (String) The name of the OSS Bucket.
         /// </summary>
         public readonly string BucketName;
         /// <summary>
-        /// The prefix of the OSS Bucket.
+        /// (String) The prefix of the OSS Bucket.
         /// </summary>
         public readonly string BucketPrefix;
         /// <summary>
-        /// The region of the OSS Bucket.
+        /// (String) The region of the OSS Bucket.
         /// </summary>
         public readonly string BucketRegion;
         /// <summary>
-        /// The description of the Express Sync.
+        /// (String) The description of the Express Sync.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Express Sync.
+        /// (String) The ID of the Express Sync.
         /// </summary>
         public readonly string ExpressSyncId;
         /// <summary>
-        /// The name of the Express Sync.
+        /// (String) The name of the Express Sync.
         /// </summary>
         public readonly string ExpressSyncName;
         /// <summary>
-        /// The resource ID in terraform of Express Sync. The value is formate as &lt;express_sync_id&gt;.
+        /// (String) The resource ID in terraform of Express Sync. The value is formate as `&lt;express_sync_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+        /// (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
         /// </summary>
         public readonly string MnsTopic;
 

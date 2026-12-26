@@ -96,13 +96,13 @@ type Connection struct {
 
 	// Prefix of the cluster public endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter. Default to `<db_cluster_id> + tf`.
 	ConnectionPrefix pulumi.StringOutput `pulumi:"connectionPrefix"`
-	// Connection cluster string.
+	// (String) Connection cluster string.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// Connection cluster port.
+	// (String) Connection cluster port.
 	Port pulumi.StringOutput `pulumi:"port"`
 }
 
@@ -141,26 +141,26 @@ func GetConnection(ctx *pulumi.Context,
 type connectionState struct {
 	// Prefix of the cluster public endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter. Default to `<db_cluster_id> + tf`.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
-	// Connection cluster string.
+	// (String) Connection cluster string.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The Id of cluster that can run database.
 	DbClusterId *string `pulumi:"dbClusterId"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress *string `pulumi:"ipAddress"`
-	// Connection cluster port.
+	// (String) Connection cluster port.
 	Port *string `pulumi:"port"`
 }
 
 type ConnectionState struct {
 	// Prefix of the cluster public endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter. Default to `<db_cluster_id> + tf`.
 	ConnectionPrefix pulumi.StringPtrInput
-	// Connection cluster string.
+	// (String) Connection cluster string.
 	ConnectionString pulumi.StringPtrInput
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringPtrInput
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress pulumi.StringPtrInput
-	// Connection cluster port.
+	// (String) Connection cluster port.
 	Port pulumi.StringPtrInput
 }
 
@@ -281,7 +281,7 @@ func (o ConnectionOutput) ConnectionPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionPrefix }).(pulumi.StringOutput)
 }
 
-// Connection cluster string.
+// (String) Connection cluster string.
 func (o ConnectionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -291,12 +291,12 @@ func (o ConnectionOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The ip address of connection string.
+// (String) The ip address of connection string.
 func (o ConnectionOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// Connection cluster port.
+// (String) Connection cluster port.
 func (o ConnectionOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }

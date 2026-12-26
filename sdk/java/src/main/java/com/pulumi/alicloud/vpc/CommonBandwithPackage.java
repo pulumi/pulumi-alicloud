@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Terraform will auto build common bandwidth package instance while it uses `alicloud.vpc.CommonBandwithPackage` to build a common bandwidth package resource.
  * 
- * For additional details, see the documentation[https://help.aliyun.com/zh/internet-shared-bandwidth/user-guide/internet-shared-bandwidth-overview?spm=a2c4g.11186623.help-menu-55092.d_1_0.492c69ffKLbVqS].
+ * For additional details, see [the documentation](https://www.alibabacloud.com/help/product/55092.html).
  * 
  * For information about EIP Bandwidth Plan (CBWP) Common Bandwidth Package and how to use it, see [What is Common Bandwidth Package](https://www.alibabacloud.com/help/en/eip-bandwidth-plan).
  * 
@@ -129,14 +129,14 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
         return this.bandwidthPackageName;
     }
     /**
-     * The creation time.
+     * (String) The creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public Output<String> createTime() {
@@ -187,7 +187,7 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.force);
     }
     /**
-     * Billing method of Internet Shared Bandwidth. Valid values:
+     * Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
      * `PayByTraffic`: billed by primary traffic.
      * 
      * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -199,7 +199,7 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> internetChargeType;
 
     /**
-     * @return Billing method of Internet Shared Bandwidth. Valid values:
+     * @return Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
      * `PayByTraffic`: billed by primary traffic.
      * 
      * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -211,7 +211,7 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.internetChargeType);
     }
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * 
      * - `BGP` (default) All regions support BGP (Multi-ISP).
      * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -232,7 +232,7 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
     private Output<String> isp;
 
     /**
-     * @return The line type. Valid values:
+     * @return The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * 
      * - `BGP` (default) All regions support BGP (Multi-ISP).
      * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -253,7 +253,7 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
         return this.isp;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
      * 
@@ -263,21 +263,21 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;bandwidth_package_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+     * (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+     * @return (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -306,14 +306,14 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
         return this.ratio;
     }
     /**
-     * The pagination token that is used in the next request to retrieve a new page of results.
+     * (String) The pagination token that is used in the next request to retrieve a new page of results.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The pagination token that is used in the next request to retrieve a new page of results.
+     * @return (String) The pagination token that is used in the next request to retrieve a new page of results.
      * 
      */
     public Output<String> regionId() {
@@ -352,14 +352,14 @@ public class CommonBandwithPackage extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityProtectionTypes);
     }
     /**
-     * The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+     * (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+     * @return (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
      * 
      */
     public Output<String> status() {

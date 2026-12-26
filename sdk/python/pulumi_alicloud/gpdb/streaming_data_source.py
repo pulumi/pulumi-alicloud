@@ -28,9 +28,9 @@ class StreamingDataSourceArgs:
         """
         The set of arguments for constructing a StreamingDataSource resource.
 
-        :param pulumi.Input[_builtins.str] data_source_config: The configurations of the data source.
+        :param pulumi.Input[_builtins.str] data_source_config: The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/196830.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
@@ -49,7 +49,7 @@ class StreamingDataSourceArgs:
     @pulumi.getter(name="dataSourceConfig")
     def data_source_config(self) -> pulumi.Input[_builtins.str]:
         """
-        The configurations of the data source.
+        The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         """
         return pulumi.get(self, "data_source_config")
 
@@ -73,7 +73,7 @@ class StreamingDataSourceArgs:
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Data Source Type
+        The data source type. Supported values:
         """
         return pulumi.get(self, "data_source_type")
 
@@ -135,17 +135,17 @@ class _StreamingDataSourceState:
         """
         Input properties used for looking up and filtering StreamingDataSource resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Creation time
-        :param pulumi.Input[_builtins.str] data_source_config: The configurations of the data source.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
+        :param pulumi.Input[_builtins.str] data_source_config: The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         :param pulumi.Input[_builtins.str] data_source_description: The description of the data source.
-        :param pulumi.Input[_builtins.str] data_source_id: The data source ID.
+        :param pulumi.Input[_builtins.str] data_source_id: (String) The data source ID.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/196830.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
         :param pulumi.Input[_builtins.int] service_id: The real-time data service ID.
-        :param pulumi.Input[_builtins.str] status: Service Status:
+        :param pulumi.Input[_builtins.str] status: (String) Service Status:
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -170,7 +170,7 @@ class _StreamingDataSourceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -182,7 +182,7 @@ class _StreamingDataSourceState:
     @pulumi.getter(name="dataSourceConfig")
     def data_source_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The configurations of the data source.
+        The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         """
         return pulumi.get(self, "data_source_config")
 
@@ -206,7 +206,7 @@ class _StreamingDataSourceState:
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data source ID.
+        (String) The data source ID.
         """
         return pulumi.get(self, "data_source_id")
 
@@ -230,7 +230,7 @@ class _StreamingDataSourceState:
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data Source Type
+        The data source type. Supported values:
         """
         return pulumi.get(self, "data_source_type")
 
@@ -268,7 +268,7 @@ class _StreamingDataSourceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service Status:
+        (String) Service Status:
         """
         return pulumi.get(self, "status")
 
@@ -379,10 +379,10 @@ class StreamingDataSource(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] data_source_config: The configurations of the data source.
+        :param pulumi.Input[_builtins.str] data_source_config: The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         :param pulumi.Input[_builtins.str] data_source_description: The description of the data source.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/196830.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
@@ -556,17 +556,17 @@ class StreamingDataSource(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time
-        :param pulumi.Input[_builtins.str] data_source_config: The configurations of the data source.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
+        :param pulumi.Input[_builtins.str] data_source_config: The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         :param pulumi.Input[_builtins.str] data_source_description: The description of the data source.
-        :param pulumi.Input[_builtins.str] data_source_id: The data source ID.
+        :param pulumi.Input[_builtins.str] data_source_id: (String) The data source ID.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/196830.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
         :param pulumi.Input[_builtins.int] service_id: The real-time data service ID.
-        :param pulumi.Input[_builtins.str] status: Service Status:
+        :param pulumi.Input[_builtins.str] status: (String) Service Status:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -611,7 +611,7 @@ class StreamingDataSource(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -619,7 +619,7 @@ class StreamingDataSource(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceConfig")
     def data_source_config(self) -> pulumi.Output[_builtins.str]:
         """
-        The configurations of the data source.
+        The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         """
         return pulumi.get(self, "data_source_config")
 
@@ -635,7 +635,7 @@ class StreamingDataSource(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The data source ID.
+        (String) The data source ID.
         """
         return pulumi.get(self, "data_source_id")
 
@@ -651,7 +651,7 @@ class StreamingDataSource(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Data Source Type
+        The data source type. Supported values:
         """
         return pulumi.get(self, "data_source_type")
 
@@ -677,7 +677,7 @@ class StreamingDataSource(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Service Status:
+        (String) Service Status:
         """
         return pulumi.get(self, "status")
 

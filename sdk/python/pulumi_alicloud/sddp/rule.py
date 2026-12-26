@@ -37,18 +37,30 @@ class RuleArgs:
         The set of arguments for constructing a Rule resource.
 
         :param pulumi.Input[_builtins.int] category: The content type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
-        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `rule_name` can be modified.
-        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `content_category` cannot be modified.
-        :param pulumi.Input[_builtins.str] description: The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+               
+               > **NOTE:** From version 1.222.0, `content` can be modified.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `rule_name` can be modified.
+        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `content_category` cannot be modified.
+        :param pulumi.Input[_builtins.str] description: The description of the rule.
+               
+               > **NOTE:** From version 1.222.0, `description` cannot be modified.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Default value: `zh`. Valid values:
         :param pulumi.Input[_builtins.str] product_code: The name of the service to which data in the column of the table belongs. Valid values: `OSS`, `RDS`, `ODPS`(MaxCompute).
         :param pulumi.Input[_builtins.str] product_id: The ID of the service to which the data asset belongs. Valid values:
         :param pulumi.Input[_builtins.str] risk_level_id: The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
         :param pulumi.Input[_builtins.int] rule_type: The type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] stat_express: The statistical expression. **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
+        :param pulumi.Input[_builtins.str] stat_express: The statistical expression.
+               
+               > **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
         :param pulumi.Input[_builtins.int] status: Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied.
+               
+               > **NOTE:** From version 1.222.0, `target` cannot be modified.
         :param pulumi.Input[_builtins.int] warn_level: The risk level of the alert that is triggered. Valid values:
         """
         pulumi.set(__self__, "category", category)
@@ -93,7 +105,9 @@ class RuleArgs:
     @pulumi.getter
     def content(self) -> pulumi.Input[_builtins.str]:
         """
-        The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+        The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+
+        > **NOTE:** From version 1.222.0, `content` can be modified.
         """
         return pulumi.get(self, "content")
 
@@ -105,7 +119,9 @@ class RuleArgs:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `rule_name` can be modified.
+        The name of the sensitive data detection rule.
+
+        > **NOTE:** From version 1.222.0, `rule_name` can be modified.
         """
         return pulumi.get(self, "rule_name")
 
@@ -117,7 +133,9 @@ class RuleArgs:
     @pulumi.getter(name="contentCategory")
     def content_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `content_category` cannot be modified.
+        The type of the content in the sensitive data detection rule.
+
+        > **NOTE:** From version 1.222.0, `content_category` cannot be modified.
         """
         return pulumi.get(self, "content_category")
 
@@ -129,7 +147,9 @@ class RuleArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+        The description of the rule.
+
+        > **NOTE:** From version 1.222.0, `description` cannot be modified.
         """
         return pulumi.get(self, "description")
 
@@ -201,7 +221,9 @@ class RuleArgs:
     @pulumi.getter(name="statExpress")
     def stat_express(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The statistical expression. **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
+        The statistical expression.
+
+        > **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
         """
         return pulumi.get(self, "stat_express")
 
@@ -225,7 +247,9 @@ class RuleArgs:
     @pulumi.getter
     def target(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+        The code of the service to which the sensitive data detection rule is applied.
+
+        > **NOTE:** From version 1.222.0, `target` cannot be modified.
         """
         return pulumi.get(self, "target")
 
@@ -268,19 +292,31 @@ class _RuleState:
         Input properties used for looking up and filtering Rule resources.
 
         :param pulumi.Input[_builtins.int] category: The content type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
-        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `content_category` cannot be modified.
-        :param pulumi.Input[_builtins.int] custom_type: The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `custom_type` cannot be specified when create Rule.
-        :param pulumi.Input[_builtins.str] description: The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+               
+               > **NOTE:** From version 1.222.0, `content` can be modified.
+        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `content_category` cannot be modified.
+        :param pulumi.Input[_builtins.int] custom_type: (Int) The type of the sensitive data detection rule.
+        :param pulumi.Input[_builtins.str] description: The description of the rule.
+               
+               > **NOTE:** From version 1.222.0, `description` cannot be modified.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Default value: `zh`. Valid values:
         :param pulumi.Input[_builtins.str] product_code: The name of the service to which data in the column of the table belongs. Valid values: `OSS`, `RDS`, `ODPS`(MaxCompute).
         :param pulumi.Input[_builtins.str] product_id: The ID of the service to which the data asset belongs. Valid values:
         :param pulumi.Input[_builtins.str] risk_level_id: The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `rule_name` can be modified.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `rule_name` can be modified.
         :param pulumi.Input[_builtins.int] rule_type: The type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] stat_express: The statistical expression. **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
+        :param pulumi.Input[_builtins.str] stat_express: The statistical expression.
+               
+               > **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
         :param pulumi.Input[_builtins.int] status: Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied.
+               
+               > **NOTE:** From version 1.222.0, `target` cannot be modified.
         :param pulumi.Input[_builtins.int] warn_level: The risk level of the alert that is triggered. Valid values:
         """
         if category is not None:
@@ -330,7 +366,9 @@ class _RuleState:
     @pulumi.getter
     def content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+        The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+
+        > **NOTE:** From version 1.222.0, `content` can be modified.
         """
         return pulumi.get(self, "content")
 
@@ -342,7 +380,9 @@ class _RuleState:
     @pulumi.getter(name="contentCategory")
     def content_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `content_category` cannot be modified.
+        The type of the content in the sensitive data detection rule.
+
+        > **NOTE:** From version 1.222.0, `content_category` cannot be modified.
         """
         return pulumi.get(self, "content_category")
 
@@ -354,7 +394,7 @@ class _RuleState:
     @pulumi.getter(name="customType")
     def custom_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `custom_type` cannot be specified when create Rule.
+        (Int) The type of the sensitive data detection rule.
         """
         return pulumi.get(self, "custom_type")
 
@@ -366,7 +406,9 @@ class _RuleState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+        The description of the rule.
+
+        > **NOTE:** From version 1.222.0, `description` cannot be modified.
         """
         return pulumi.get(self, "description")
 
@@ -426,7 +468,9 @@ class _RuleState:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `rule_name` can be modified.
+        The name of the sensitive data detection rule.
+
+        > **NOTE:** From version 1.222.0, `rule_name` can be modified.
         """
         return pulumi.get(self, "rule_name")
 
@@ -450,7 +494,9 @@ class _RuleState:
     @pulumi.getter(name="statExpress")
     def stat_express(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The statistical expression. **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
+        The statistical expression.
+
+        > **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
         """
         return pulumi.get(self, "stat_express")
 
@@ -474,7 +520,9 @@ class _RuleState:
     @pulumi.getter
     def target(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+        The code of the service to which the sensitive data detection rule is applied.
+
+        > **NOTE:** From version 1.222.0, `target` cannot be modified.
         """
         return pulumi.get(self, "target")
 
@@ -569,18 +617,30 @@ class Rule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] category: The content type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
-        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `content_category` cannot be modified.
-        :param pulumi.Input[_builtins.str] description: The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+               
+               > **NOTE:** From version 1.222.0, `content` can be modified.
+        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `content_category` cannot be modified.
+        :param pulumi.Input[_builtins.str] description: The description of the rule.
+               
+               > **NOTE:** From version 1.222.0, `description` cannot be modified.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Default value: `zh`. Valid values:
         :param pulumi.Input[_builtins.str] product_code: The name of the service to which data in the column of the table belongs. Valid values: `OSS`, `RDS`, `ODPS`(MaxCompute).
         :param pulumi.Input[_builtins.str] product_id: The ID of the service to which the data asset belongs. Valid values:
         :param pulumi.Input[_builtins.str] risk_level_id: The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `rule_name` can be modified.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `rule_name` can be modified.
         :param pulumi.Input[_builtins.int] rule_type: The type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] stat_express: The statistical expression. **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
+        :param pulumi.Input[_builtins.str] stat_express: The statistical expression.
+               
+               > **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
         :param pulumi.Input[_builtins.int] status: Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied.
+               
+               > **NOTE:** From version 1.222.0, `target` cannot be modified.
         :param pulumi.Input[_builtins.int] warn_level: The risk level of the alert that is triggered. Valid values:
         """
         ...
@@ -731,19 +791,31 @@ class Rule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] category: The content type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
-        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `content_category` cannot be modified.
-        :param pulumi.Input[_builtins.int] custom_type: The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `custom_type` cannot be specified when create Rule.
-        :param pulumi.Input[_builtins.str] description: The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+        :param pulumi.Input[_builtins.str] content: The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+               
+               > **NOTE:** From version 1.222.0, `content` can be modified.
+        :param pulumi.Input[_builtins.str] content_category: The type of the content in the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `content_category` cannot be modified.
+        :param pulumi.Input[_builtins.int] custom_type: (Int) The type of the sensitive data detection rule.
+        :param pulumi.Input[_builtins.str] description: The description of the rule.
+               
+               > **NOTE:** From version 1.222.0, `description` cannot be modified.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Default value: `zh`. Valid values:
         :param pulumi.Input[_builtins.str] product_code: The name of the service to which data in the column of the table belongs. Valid values: `OSS`, `RDS`, `ODPS`(MaxCompute).
         :param pulumi.Input[_builtins.str] product_id: The ID of the service to which the data asset belongs. Valid values:
         :param pulumi.Input[_builtins.str] risk_level_id: The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `rule_name` can be modified.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the sensitive data detection rule.
+               
+               > **NOTE:** From version 1.222.0, `rule_name` can be modified.
         :param pulumi.Input[_builtins.int] rule_type: The type of the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] stat_express: The statistical expression. **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
+        :param pulumi.Input[_builtins.str] stat_express: The statistical expression.
+               
+               > **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
         :param pulumi.Input[_builtins.int] status: Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
-        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+        :param pulumi.Input[_builtins.str] target: The code of the service to which the sensitive data detection rule is applied.
+               
+               > **NOTE:** From version 1.222.0, `target` cannot be modified.
         :param pulumi.Input[_builtins.int] warn_level: The risk level of the alert that is triggered. Valid values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -815,7 +887,9 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter
     def content(self) -> pulumi.Output[_builtins.str]:
         """
-        The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+        The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+
+        > **NOTE:** From version 1.222.0, `content` can be modified.
         """
         return pulumi.get(self, "content")
 
@@ -823,7 +897,9 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter(name="contentCategory")
     def content_category(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `content_category` cannot be modified.
+        The type of the content in the sensitive data detection rule.
+
+        > **NOTE:** From version 1.222.0, `content_category` cannot be modified.
         """
         return pulumi.get(self, "content_category")
 
@@ -831,7 +907,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter(name="customType")
     def custom_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `custom_type` cannot be specified when create Rule.
+        (Int) The type of the sensitive data detection rule.
         """
         return pulumi.get(self, "custom_type")
 
@@ -839,7 +915,9 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+        The description of the rule.
+
+        > **NOTE:** From version 1.222.0, `description` cannot be modified.
         """
         return pulumi.get(self, "description")
 
@@ -879,7 +957,9 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `rule_name` can be modified.
+        The name of the sensitive data detection rule.
+
+        > **NOTE:** From version 1.222.0, `rule_name` can be modified.
         """
         return pulumi.get(self, "rule_name")
 
@@ -895,7 +975,9 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter(name="statExpress")
     def stat_express(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The statistical expression. **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
+        The statistical expression.
+
+        > **NOTE:** From version 1.222.0, `stat_express` cannot be modified.
         """
         return pulumi.get(self, "stat_express")
 
@@ -911,7 +993,9 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter
     def target(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+        The code of the service to which the sensitive data detection rule is applied.
+
+        > **NOTE:** From version 1.222.0, `target` cannot be modified.
         """
         return pulumi.get(self, "target")
 

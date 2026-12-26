@@ -43,13 +43,16 @@ export interface GetWafPoliciesArgs {
      * A list of Waf Policy IDs.
      */
     ids?: string[];
+    /**
+     * A regex string to filter results by the name of the Waf Policy.
+     */
     nameRegex?: string;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: string;
     /**
-     * The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the proteuleIds":"Thection policy","R range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"wafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
+     * The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the protection policy","RuleIds":"The range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"wafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
      */
     queryArgs?: string;
     /**
@@ -66,17 +69,23 @@ export interface GetWafPoliciesResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of Waf Policy IDs.
+     */
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Waf Policy names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Dcdn Waf Policies. Each element contains the following attributes:
+     * A list of Dcdn Waf Policies.
      */
     readonly policies: outputs.dcdn.GetWafPoliciesPolicy[];
     readonly queryArgs?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
 }
@@ -117,13 +126,16 @@ export interface GetWafPoliciesOutputArgs {
      * A list of Waf Policy IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * A regex string to filter results by the name of the Waf Policy.
+     */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the proteuleIds":"Thection policy","R range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"wafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
+     * The query conditions. The value is a string in the JSON format. Format: `{"PolicyIds":"The ID of the protection policy","RuleIds":"The range of protection rule IDs","PolicyNameLike":"The name of the protection policy","DomainNames":"The protected domain names","PolicyType":"default","DefenseScenes":"wafGroup","PolicyStatus":"on","OrderBy":"GmtModified","Desc":"false"}`.
      */
     queryArgs?: pulumi.Input<string | undefined>;
     /**

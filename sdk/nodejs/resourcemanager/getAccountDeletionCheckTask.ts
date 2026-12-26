@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0+.
  *
  * > **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
  *
@@ -51,12 +51,12 @@ export interface GetAccountDeletionCheckTaskArgs {
  */
 export interface GetAccountDeletionCheckTaskResult {
     /**
-     * The check items that you can choose to ignore for the member deletion. Each element contains the following attributes:
+     * The check items that you can choose to ignore for the member deletion.
      */
     readonly abandonAbleChecks: outputs.resourcemanager.GetAccountDeletionCheckTaskAbandonAbleCheck[];
     readonly accountId: string;
     /**
-     * Indicates whether the member can be deleted.
+     * (Bool) Indicates whether the member can be deleted.
      */
     readonly allowDelete: boolean;
     /**
@@ -64,11 +64,11 @@ export interface GetAccountDeletionCheckTaskResult {
      */
     readonly id: string;
     /**
-     * The reasons why the member cannot be deleted. Each element contains the following attributes:
+     * The reasons why the member cannot be deleted.
      */
     readonly notAllowReasons: outputs.resourcemanager.GetAccountDeletionCheckTaskNotAllowReason[];
     /**
-     * The status of the check.
+     * (String) The status of the check.
      */
     readonly status: string;
 }
@@ -77,7 +77,7 @@ export interface GetAccountDeletionCheckTaskResult {
  *
  * For information about Resource Manager Account Deletion Check Task and how to use it, see [What is Resource Manager Account Deletion Check Task](https://www.alibabacloud.com/help/en/resource-management/latest/check-account-delete).
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0+.
  *
  * > **NOTE:** The member deletion feature is in invitational preview. You can contact the service manager of Alibaba Cloud to apply for a trial.
  *

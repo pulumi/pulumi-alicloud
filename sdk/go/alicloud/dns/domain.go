@@ -59,9 +59,9 @@ import (
 type Domain struct {
 	pulumi.CustomResourceState
 
-	// A list of the dns server name.
+	// (Set) A list of the dns server name.
 	DnsServers pulumi.StringArrayOutput `pulumi:"dnsServers"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringOutput `pulumi:"domainId"`
 	// Id of the group in which the domain will add. If not supplied, then use default group.
 	GroupId pulumi.StringPtrOutput `pulumi:"groupId"`
@@ -101,9 +101,9 @@ func GetDomain(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Domain resources.
 type domainState struct {
-	// A list of the dns server name.
+	// (Set) A list of the dns server name.
 	DnsServers []string `pulumi:"dnsServers"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId *string `pulumi:"domainId"`
 	// Id of the group in which the domain will add. If not supplied, then use default group.
 	GroupId *string `pulumi:"groupId"`
@@ -114,9 +114,9 @@ type domainState struct {
 }
 
 type DomainState struct {
-	// A list of the dns server name.
+	// (Set) A list of the dns server name.
 	DnsServers pulumi.StringArrayInput
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringPtrInput
 	// Id of the group in which the domain will add. If not supplied, then use default group.
 	GroupId pulumi.StringPtrInput
@@ -242,12 +242,12 @@ func (o DomainOutput) ToDomainOutputWithContext(ctx context.Context) DomainOutpu
 	return o
 }
 
-// A list of the dns server name.
+// (Set) A list of the dns server name.
 func (o DomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringArrayOutput { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
 
-// The domain ID.
+// (String) The domain ID.
 func (o DomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.DomainId }).(pulumi.StringOutput)
 }

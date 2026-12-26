@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.0.0.
  *
- * > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+ * > **NOTE:** To have Terraform detach this policy from RAM users, groups, and roles and delete its non-default versions before deletion, set `force = true` and run `pulumi up` while the policy is still in the configuration. The delete operation uses the value saved in state.
  *
  * > **NOTE:** Each strategy can have a maximum of five versions. When the number of versions reaches five, the oldest version is not automatically deleted by default. You need to explicitly set `rotateStrategy = DeleteOldestNonDefaultVersionWhenLimitExceeded` to automatically delete the oldest version.
  *
@@ -35,22 +35,22 @@ import * as utilities from "../utilities";
  * });
  * const policy = new alicloud.ram.Policy("policy", {
  *     policyName: `tf-example-${_default.result}`,
- *     policyDocument: `  {
- *     \\"Statement\\": [
- *       {
- *         \\"Action\\": [
- *           \\"oss:ListObjects\\",
- *           \\"oss:GetObject\\"
- *         ],
- *         \\"Effect\\": \\"Allow\\",
- *         \\"Resource\\": [
- *           \\"acs:oss:*:*:mybucket\\",
- *           \\"acs:oss:*:*:mybucket/*\\"
- *         ]
- *       }
- *     ],
- *       \\"Version\\": \\"1\\"
- *   }
+ *     policyDocument: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": [
+ *         \\"oss:ListObjects\\",
+ *         \\"oss:GetObject\\"
+ *       ],
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Resource\\": [
+ *         \\"acs:oss:*:*:mybucket\\",
+ *         \\"acs:oss:*:*:mybucket/*\\"
+ *       ]
+ *     }
+ *   ],
+ *     \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a policy test",
  * });
@@ -106,15 +106,15 @@ export class Policy extends pulumi.CustomResource {
     }
 
     /**
-     * Number of attachments of the policy.
+     * (Int) Number of attachments of the policy.
      */
     declare public /*out*/ readonly attachmentCount: pulumi.Output<number>;
     /**
-     * (Available since v1.246.0) The create time of the policy.
+     * (String, Available since v1.246.0) The create time of the policy.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The default version ID of the policy.
+     * (String) The default version ID of the policy.
      */
     declare public /*out*/ readonly defaultVersion: pulumi.Output<string>;
     /**
@@ -122,13 +122,13 @@ export class Policy extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
      *
      * @deprecated Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
      */
     declare public readonly document: pulumi.Output<string>;
     /**
-     * Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+     * Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
@@ -138,7 +138,7 @@ export class Policy extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The content of the policy. The maximum length is 6144 bytes.
+     * The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
      */
     declare public readonly policyDocument: pulumi.Output<string>;
     /**
@@ -152,7 +152,7 @@ export class Policy extends pulumi.CustomResource {
      */
     declare public readonly rotateStrategy: pulumi.Output<string | undefined>;
     /**
-     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
      *
      * @deprecated Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. 
      */
@@ -162,17 +162,17 @@ export class Policy extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The type of the policy.
+     * (String) The type of the policy.
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
      *
      * @deprecated Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. 
      */
     declare public readonly version: pulumi.Output<string | undefined>;
     /**
-     * The ID of the default policy version.
+     * (String) The ID of the default policy version.
      */
     declare public /*out*/ readonly versionId: pulumi.Output<string>;
 
@@ -232,15 +232,15 @@ export class Policy extends pulumi.CustomResource {
  */
 export interface PolicyState {
     /**
-     * Number of attachments of the policy.
+     * (Int) Number of attachments of the policy.
      */
     attachmentCount?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.246.0) The create time of the policy.
+     * (String, Available since v1.246.0) The create time of the policy.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The default version ID of the policy.
+     * (String) The default version ID of the policy.
      */
     defaultVersion?: pulumi.Input<string | undefined>;
     /**
@@ -248,13 +248,13 @@ export interface PolicyState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
      *
      * @deprecated Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
      */
     document?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+     * Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -264,7 +264,7 @@ export interface PolicyState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The content of the policy. The maximum length is 6144 bytes.
+     * The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
      */
     policyDocument?: pulumi.Input<string | undefined>;
     /**
@@ -278,7 +278,7 @@ export interface PolicyState {
      */
     rotateStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
      *
      * @deprecated Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. 
      */
@@ -288,17 +288,17 @@ export interface PolicyState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The type of the policy.
+     * (String) The type of the policy.
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
      *
      * @deprecated Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. 
      */
     version?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the default policy version.
+     * (String) The ID of the default policy version.
      */
     versionId?: pulumi.Input<string | undefined>;
 }
@@ -312,13 +312,13 @@ export interface PolicyArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
      *
      * @deprecated Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
      */
     document?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+     * Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -328,7 +328,7 @@ export interface PolicyArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The content of the policy. The maximum length is 6144 bytes.
+     * The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
      */
     policyDocument?: pulumi.Input<string | undefined>;
     /**
@@ -342,7 +342,7 @@ export interface PolicyArgs {
      */
     rotateStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
      *
      * @deprecated Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. 
      */
@@ -352,7 +352,7 @@ export interface PolicyArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
      *
      * @deprecated Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. 
      */

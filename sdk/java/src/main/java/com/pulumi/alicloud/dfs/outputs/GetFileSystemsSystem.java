@@ -13,194 +13,194 @@ import java.util.Objects;
 @CustomType
 public final class GetFileSystemsSystem {
     /**
-     * @return The creation time of the File system.
+     * @return (String) The creation time of the File system.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the File system.
+     * @return (String) The description of the File system.
      * 
      */
     private String description;
     /**
-     * @return The ID of the File System.
+     * @return (String) The ID of the File System.
      * 
      */
     private String fileSystemId;
     /**
-     * @return The name of the File system.
+     * @return (String) The name of the File system.
      * 
      */
     private String fileSystemName;
     /**
-     * @return The ID of the File System.
+     * @return (String) The ID of the File System.
      * 
      */
     private String id;
     /**
-     * @return The number of Mount points.
+     * @return (Int) The number of Mount points.
      * 
      */
     private Integer mountPointCount;
     /**
-     * @return The number of directories.
+     * @return (Int) The number of directories.
      * 
      */
     private Integer numberOfDirectories;
     /**
-     * @return The number of files.
+     * @return (Int) The number of files.
      * 
      */
     private Integer numberOfFiles;
     /**
-     * @return The protocol type. Valid values: `HDFS`.
+     * @return (String) The protocol type. Valid values: `HDFS`.
      * 
      */
     private String protocolType;
     /**
-     * @return The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+     * @return (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
      * 
      */
     private Integer provisionedThroughputInMiBps;
     /**
-     * @return The capacity budget of the File system.
+     * @return (Int) The capacity budget of the File system.
      * 
      */
     private Integer spaceCapacity;
     /**
-     * @return Storage package Id.
+     * @return (String) Storage package Id.
      * 
      */
     private String storagePackageId;
     /**
-     * @return The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+     * @return (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
      * 
      */
     private String storageType;
     /**
-     * @return The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+     * @return (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
      * 
      */
     private String throughputMode;
     /**
-     * @return The used space of the File system.
+     * @return (Float) The used space of the File system.
      * 
      */
     private Double usedSpaceSize;
     /**
-     * @return The zone ID of the File system.
+     * @return (String) The zone ID of the File system.
      * 
      */
     private String zoneId;
 
     private GetFileSystemsSystem() {}
     /**
-     * @return The creation time of the File system.
+     * @return (String) The creation time of the File system.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the File system.
+     * @return (String) The description of the File system.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the File System.
+     * @return (String) The ID of the File System.
      * 
      */
     public String fileSystemId() {
         return this.fileSystemId;
     }
     /**
-     * @return The name of the File system.
+     * @return (String) The name of the File system.
      * 
      */
     public String fileSystemName() {
         return this.fileSystemName;
     }
     /**
-     * @return The ID of the File System.
+     * @return (String) The ID of the File System.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The number of Mount points.
+     * @return (Int) The number of Mount points.
      * 
      */
     public Integer mountPointCount() {
         return this.mountPointCount;
     }
     /**
-     * @return The number of directories.
+     * @return (Int) The number of directories.
      * 
      */
     public Integer numberOfDirectories() {
         return this.numberOfDirectories;
     }
     /**
-     * @return The number of files.
+     * @return (Int) The number of files.
      * 
      */
     public Integer numberOfFiles() {
         return this.numberOfFiles;
     }
     /**
-     * @return The protocol type. Valid values: `HDFS`.
+     * @return (String) The protocol type. Valid values: `HDFS`.
      * 
      */
     public String protocolType() {
         return this.protocolType;
     }
     /**
-     * @return The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+     * @return (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
      * 
      */
     public Integer provisionedThroughputInMiBps() {
         return this.provisionedThroughputInMiBps;
     }
     /**
-     * @return The capacity budget of the File system.
+     * @return (Int) The capacity budget of the File system.
      * 
      */
     public Integer spaceCapacity() {
         return this.spaceCapacity;
     }
     /**
-     * @return Storage package Id.
+     * @return (String) Storage package Id.
      * 
      */
     public String storagePackageId() {
         return this.storagePackageId;
     }
     /**
-     * @return The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+     * @return (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
      * 
      */
     public String storageType() {
         return this.storageType;
     }
     /**
-     * @return The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+     * @return (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
      * 
      */
     public String throughputMode() {
         return this.throughputMode;
     }
     /**
-     * @return The used space of the File system.
+     * @return (Float) The used space of the File system.
      * 
      */
     public Double usedSpaceSize() {
         return this.usedSpaceSize;
     }
     /**
-     * @return The zone ID of the File system.
+     * @return (String) The zone ID of the File system.
      * 
      */
     public String zoneId() {

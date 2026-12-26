@@ -47,9 +47,17 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         return this.domainNumbers;
     }
 
+    /**
+     * The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     * 
+     */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
+    /**
+     * @return The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     * 
+     */
     public Optional<Output<String>> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
@@ -186,11 +194,23 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
             return domainNumbers(Output.of(domainNumbers));
         }
 
+        /**
+         * @param paymentType The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder paymentType(@Nullable Output<String> paymentType) {
             $.paymentType = paymentType;
             return this;
         }
 
+        /**
+         * @param paymentType The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder paymentType(String paymentType) {
             return paymentType(Output.of(paymentType));
         }

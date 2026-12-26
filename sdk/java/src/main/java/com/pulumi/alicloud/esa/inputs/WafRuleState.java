@@ -117,14 +117,14 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identifier of the WAF rule.
+     * (Int) The unique identifier of the WAF rule.
      * 
      */
     @Import(name="wafRuleId")
     private @Nullable Output<Integer> wafRuleId;
 
     /**
-     * @return The unique identifier of the WAF rule.
+     * @return (Int) The unique identifier of the WAF rule.
      * 
      */
     public Optional<Output<Integer>> wafRuleId() {
@@ -296,7 +296,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wafRuleId The unique identifier of the WAF rule.
+         * @param wafRuleId (Int) The unique identifier of the WAF rule.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class WafRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wafRuleId The unique identifier of the WAF rule.
+         * @param wafRuleId (Int) The unique identifier of the WAF rule.
          * 
          * @return builder
          * 

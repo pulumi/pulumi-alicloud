@@ -153,6 +153,9 @@ namespace Pulumi.AliCloud.Sddp
             set => _ids = value;
         }
 
+        /// <summary>
+        /// The Request and Receive the Language of the Message Type. Valid values: `Zh`, `En`. Default Value: `Zh`.
+        /// </summary>
         [Input("lang")]
         public string? Lang { get; set; }
 
@@ -182,6 +185,9 @@ namespace Pulumi.AliCloud.Sddp
             set => _ids = value;
         }
 
+        /// <summary>
+        /// The Request and Receive the Language of the Message Type. Valid values: `Zh`, `En`. Default Value: `Zh`.
+        /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }
 
@@ -202,7 +208,7 @@ namespace Pulumi.AliCloud.Sddp
     public sealed class GetConfigsResult
     {
         /// <summary>
-        /// A list of Sddp Configs. Each element contains the following attributes:
+        /// A list of Sddp Configs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConfigsConfigResult> Configs;
         /// <summary>

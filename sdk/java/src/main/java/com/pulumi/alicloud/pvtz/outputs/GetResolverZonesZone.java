@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetResolverZonesZone {
     /**
-     * @return The status of the Zone.
+     * @return The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
      * 
      */
     private String status;
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     private String zoneId;
 
     private GetResolverZonesZone() {}
     /**
-     * @return The status of the Zone.
+     * @return The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     public String zoneId() {

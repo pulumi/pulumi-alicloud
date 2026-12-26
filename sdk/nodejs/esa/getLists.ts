@@ -79,12 +79,12 @@ export interface GetListsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Lists. Each element contains the following attributes:
+     * A list of Lists.
      */
     readonly lists: outputs.esa.GetListsList[];
     readonly nameRegex?: string;
     /**
-     * A list of List names.
+     * (List) A list of List names.
      */
     readonly names: string[];
     readonly outputFile?: string;

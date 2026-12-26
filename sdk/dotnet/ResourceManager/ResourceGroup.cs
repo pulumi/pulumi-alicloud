@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.ResourceManager
     /// 
     /// &gt; **NOTE:** Available since v1.82.0.
     /// 
+    /// &gt; **NOTE:** The default resource group cannot be deleted. Before deleting another resource group, move or delete its cloud resources; this resource does not clean them up automatically. Deletion is asynchronous, so a successful Terraform destroy does not mean the service has permanently removed the group. See [Delete a resource group](https://www.alibabacloud.com/help/en/resource-management/resource-group/user-guide/delete-a-resource-group).
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -53,7 +55,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class ResourceGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account to which the resource group belongs.
+        /// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         /// </summary>
         [Output("accountId")]
         public Output<string> AccountId { get; private set; } = null!;
@@ -65,26 +67,26 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.
+        /// Field `Name` has been deprecated from provider version 1.114.0. Use `ResourceGroupName` instead. This argument conflicts with `ResourceGroupName`; one of them is required when creating a resource group.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource group in all regions.
+        /// The status of the resource group in all regions. See `RegionStatuses` below.
         /// </summary>
         [Output("regionStatuses")]
         public Output<ImmutableArray<Outputs.ResourceGroupRegionStatus>> RegionStatuses { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        /// The unique identifier of the resource group. Specify exactly one of `ResourceGroupName` and the deprecated `Name` when creating a resource group; the arguments conflict with each other. Use `ResourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         /// </summary>
         [Output("resourceGroupName")]
         public Output<string> ResourceGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource group.
+        /// (String) The status of the resource group.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -148,14 +150,14 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string> DisplayName { get; set; } = null!;
 
         /// <summary>
-        /// Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.
+        /// Field `Name` has been deprecated from provider version 1.114.0. Use `ResourceGroupName` instead. This argument conflicts with `ResourceGroupName`; one of them is required when creating a resource group.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        /// The unique identifier of the resource group. Specify exactly one of `ResourceGroupName` and the deprecated `Name` when creating a resource group; the arguments conflict with each other. Use `ResourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         /// </summary>
         [Input("resourceGroupName")]
         public Input<string>? ResourceGroupName { get; set; }
@@ -181,7 +183,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class ResourceGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account to which the resource group belongs.
+        /// (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
@@ -193,7 +195,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.
+        /// Field `Name` has been deprecated from provider version 1.114.0. Use `ResourceGroupName` instead. This argument conflicts with `ResourceGroupName`; one of them is required when creating a resource group.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.")]
@@ -203,7 +205,7 @@ namespace Pulumi.AliCloud.ResourceManager
         private InputList<Inputs.ResourceGroupRegionStatusGetArgs>? _regionStatuses;
 
         /// <summary>
-        /// The status of the resource group in all regions.
+        /// The status of the resource group in all regions. See `RegionStatuses` below.
         /// </summary>
         public InputList<Inputs.ResourceGroupRegionStatusGetArgs> RegionStatuses
         {
@@ -212,13 +214,13 @@ namespace Pulumi.AliCloud.ResourceManager
         }
 
         /// <summary>
-        /// The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        /// The unique identifier of the resource group. Specify exactly one of `ResourceGroupName` and the deprecated `Name` when creating a resource group; the arguments conflict with each other. Use `ResourceGroupName` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         /// </summary>
         [Input("resourceGroupName")]
         public Input<string>? ResourceGroupName { get; set; }
 
         /// <summary>
-        /// The status of the resource group.
+        /// (String) The status of the resource group.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

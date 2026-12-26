@@ -49,7 +49,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eflo/invocation:Invocation")
 public class Invocation extends com.pulumi.resources.CustomResource {
     /**
-     * The command content. You need to pay attention:
+     * The command content. You can pass the script as plain text or as a Base64-encoded string, and set `contentEncoding` to match; it defaults to `PlainText`. For example, `ZWNobyAxMjM=` is the Base64 encoding of `echo 123`. You need to pay attention:
      * - Specify the parameter &#39;EnableParameter = true&#39; to enable the custom parameter feature in the command content.
      * - Define custom parameters in the form of {{}} inclusion, and spaces and line breaks before and after the parameter name in &#39;{{}}&#39; are ignored.
      * - The number of custom parameters cannot exceed 20.
@@ -61,7 +61,7 @@ public class Invocation extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> commandContent;
 
     /**
-     * @return The command content. You need to pay attention:
+     * @return The command content. You can pass the script as plain text or as a Base64-encoded string, and set `contentEncoding` to match; it defaults to `PlainText`. For example, `ZWNobyAxMjM=` is the Base64 encoding of `echo 123`. You need to pay attention:
      * - Specify the parameter &#39;EnableParameter = true&#39; to enable the custom parameter feature in the command content.
      * - Define custom parameters in the form of {{}} inclusion, and spaces and line breaks before and after the parameter name in &#39;{{}}&#39; are ignored.
      * - The number of custom parameters cannot exceed 20.
@@ -91,7 +91,7 @@ public class Invocation extends com.pulumi.resources.CustomResource {
      * - PlainText: no encoding, using PlainText transmission.
      * - Base64:Base64 encoding.
      * 
-     * Default value: PlainText. If you fill it randomly or wrongly, the value will be treated as a PlainText.
+     * Default value: `PlainText`. If you fill it randomly or wrongly, the value will be treated as a PlainText.
      * 
      */
     @Export(name="contentEncoding", refs={String.class}, tree="[0]")
@@ -102,7 +102,7 @@ public class Invocation extends com.pulumi.resources.CustomResource {
      * - PlainText: no encoding, using PlainText transmission.
      * - Base64:Base64 encoding.
      * 
-     * Default value: PlainText. If you fill it randomly or wrongly, the value will be treated as a PlainText.
+     * Default value: `PlainText`. If you fill it randomly or wrongly, the value will be treated as a PlainText.
      * 
      */
     public Output<Optional<String>> contentEncoding() {
@@ -124,7 +124,7 @@ public class Invocation extends com.pulumi.resources.CustomResource {
     }
     /**
      * Whether custom parameters are included in the command.
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     @Export(name="enableParameter", refs={Boolean.class}, tree="[0]")
@@ -132,7 +132,7 @@ public class Invocation extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Whether custom parameters are included in the command.
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> enableParameter() {
@@ -151,7 +151,7 @@ public class Invocation extends com.pulumi.resources.CustomResource {
      * - The offset of the time zone relative to Greenwich Mean Time: E.G. GMT +8:00 (East Zone 8), GMT-7 (West Zone 7), etc. When using the GMT format, the hour bit does not support adding leading zeros.
      * - Time zone abbreviation: Only UTC (Coordinated Universal Time) is supported.
      * 
-     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? * * 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
+     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? ** 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
      * 
      */
     @Export(name="frequency", refs={String.class}, tree="[0]")
@@ -170,7 +170,7 @@ public class Invocation extends com.pulumi.resources.CustomResource {
      * - The offset of the time zone relative to Greenwich Mean Time: E.G. GMT +8:00 (East Zone 8), GMT-7 (West Zone 7), etc. When using the GMT format, the hour bit does not support adding leading zeros.
      * - Time zone abbreviation: Only UTC (Coordinated Universal Time) is supported.
      * 
-     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? * * 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
+     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? ** 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
      * 
      */
     public Output<Optional<String>> frequency() {
@@ -219,12 +219,13 @@ public class Invocation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.nodeIdLists);
     }
     /**
-     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is &#39;echo {{name}}&#39;, the key-value pair&#39;{&#34;name&#34;:&#34;Jack&#34;}&#39;can be passed through the &#39;Parameter&#39; parameter&#39;. The custom parameter will automatically replace the variable value &#39;name&#39; to get a new command that actually executes &#39;echo Jack &#39;.
+     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is &#39;echo {{name}}&#39;, the key-value pair&#39;{&#34;name&#34;:&#34;Jack&#34;}&#39;can be passed through the &#39;Parameter&#39; parameter&#39;. The custom parameter will automatically replace the variable value `name` to get a new command that actually executes &#39;echo Jack &#39;.
      * 
      * The number of custom parameters ranges from 0 to 10, and you need to pay attention:
+     * 
      * - The key is not allowed to be an empty string and supports a maximum of 64 characters.
      * - The value is allowed to be an empty string.
-     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through &#39;KeepCommand.
+     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through `KeepCommand`.
      * - The set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed in, you can use an empty string instead.
      * 
      * The default value is empty, which means that the parameter is unset and the custom parameter is disabled.
@@ -234,12 +235,13 @@ public class Invocation extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Map<String,String>> parameters;
 
     /**
-     * @return When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is &#39;echo {{name}}&#39;, the key-value pair&#39;{&#34;name&#34;:&#34;Jack&#34;}&#39;can be passed through the &#39;Parameter&#39; parameter&#39;. The custom parameter will automatically replace the variable value &#39;name&#39; to get a new command that actually executes &#39;echo Jack &#39;.
+     * @return When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is &#39;echo {{name}}&#39;, the key-value pair&#39;{&#34;name&#34;:&#34;Jack&#34;}&#39;can be passed through the &#39;Parameter&#39; parameter&#39;. The custom parameter will automatically replace the variable value `name` to get a new command that actually executes &#39;echo Jack &#39;.
      * 
      * The number of custom parameters ranges from 0 to 10, and you need to pay attention:
+     * 
      * - The key is not allowed to be an empty string and supports a maximum of 64 characters.
      * - The value is allowed to be an empty string.
-     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through &#39;KeepCommand.
+     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through `KeepCommand`.
      * - The set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed in, you can use an empty string instead.
      * 
      * The default value is empty, which means that the parameter is unset and the custom parameter is disabled.
@@ -251,12 +253,13 @@ public class Invocation extends com.pulumi.resources.CustomResource {
     /**
      * Sets the way the command is executed. Value range:
      * - Once: Execute the command immediately.
-     * - Period: executes the command regularly. When the value of this parameter is &#39;Period&#39;, the &#39;Frequency&#39; parameter must also be specified.
+     * - Period: executes the command regularly. When the value of this parameter is `Period`, the `Frequency` parameter must also be specified.
      * - NextRebootOnly: Automatically execute the command when the instance is next started.
      * - EveryReboot: The command is automatically executed every time the instance is started.
      * 
      * Default:
-     * - When the&#39;frequency&#39; parameter is not specified, the default value is&#39;once &#39;.
+     * 
+     * - When the&#39;frequency&#39; parameter is not specified, the default value is `once`.
      * - When the&#39;frequency&#39; parameter is specified, regardless of whether the parameter value has been set or not, it will be processed according to&#39;period.
      * 
      */
@@ -266,12 +269,13 @@ public class Invocation extends com.pulumi.resources.CustomResource {
     /**
      * @return Sets the way the command is executed. Value range:
      * - Once: Execute the command immediately.
-     * - Period: executes the command regularly. When the value of this parameter is &#39;Period&#39;, the &#39;Frequency&#39; parameter must also be specified.
+     * - Period: executes the command regularly. When the value of this parameter is `Period`, the `Frequency` parameter must also be specified.
      * - NextRebootOnly: Automatically execute the command when the instance is next started.
      * - EveryReboot: The command is automatically executed every time the instance is started.
      * 
      * Default:
-     * - When the&#39;frequency&#39; parameter is not specified, the default value is&#39;once &#39;.
+     * 
+     * - When the&#39;frequency&#39; parameter is not specified, the default value is `once`.
      * - When the&#39;frequency&#39; parameter is specified, regardless of whether the parameter value has been set or not, it will be processed according to&#39;period.
      * 
      */
@@ -297,14 +301,14 @@ public class Invocation extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.terminationMode);
     }
     /**
-     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: 60.
+     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: `60`.
      * 
      */
     @Export(name="timeout", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> timeout;
 
     /**
-     * @return The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: 60.
+     * @return The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: `60`.
      * 
      */
     public Output<Optional<Integer>> timeout() {

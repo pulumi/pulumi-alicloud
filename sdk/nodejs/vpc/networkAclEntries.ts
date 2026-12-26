@@ -73,6 +73,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Network Acl Entries can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:vpc/networkAclEntries:NetworkAclEntries example <id>
+ * ```
  */
 export class NetworkAclEntries extends pulumi.CustomResource {
     /**

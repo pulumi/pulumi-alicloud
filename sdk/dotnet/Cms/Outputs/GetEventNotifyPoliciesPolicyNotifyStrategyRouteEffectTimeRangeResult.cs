@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeResult
     {
         /// <summary>
-        /// The effective days of the week.
+        /// (List) The effective days of the week.
         /// </summary>
         public readonly ImmutableArray<int> DayInWeeks;
         /// <summary>
-        /// The end time in minutes.
+        /// (Int) The end time in minutes.
         /// </summary>
         public readonly int EndTimeInMinute;
         /// <summary>
-        /// The start time in minutes.
+        /// (Int) The start time in minutes.
         /// </summary>
         public readonly int StartTimeInMinute;
         /// <summary>
-        /// The time zone, such as Asia/Shanghai.
+        /// (String) The time zone, such as Asia/Shanghai.
         /// </summary>
         public readonly string TimeZone;
 

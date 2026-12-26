@@ -16,14 +16,14 @@ public final class RecordAuthConfArgs extends com.pulumi.resources.ResourceArgs 
     public static final RecordAuthConfArgs Empty = new RecordAuthConfArgs();
 
     /**
-     * The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+     * The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
      * 
      */
     @Import(name="accessKey")
     private @Nullable Output<String> accessKey;
 
     /**
-     * @return The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+     * @return The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
      * 
      */
     public Optional<Output<String>> accessKey() {
@@ -61,14 +61,14 @@ public final class RecordAuthConfArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+     * The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
      * 
      */
     @Import(name="secretKey")
     private @Nullable Output<String> secretKey;
 
     /**
-     * @return The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+     * @return The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
      * 
      */
     public Optional<Output<String>> secretKey() {
@@ -119,7 +119,7 @@ public final class RecordAuthConfArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param accessKey The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+         * @param accessKey The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class RecordAuthConfArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param accessKey The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+         * @param accessKey The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class RecordAuthConfArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param secretKey The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+         * @param secretKey The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class RecordAuthConfArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param secretKey The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+         * @param secretKey The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
          * 
          * @return builder
          * 

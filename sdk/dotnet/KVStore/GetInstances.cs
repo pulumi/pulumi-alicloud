@@ -388,13 +388,13 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class GetInstancesResult
     {
         /// <summary>
-        /// The architecture type of the instance.
+        /// (String) The architecture type of the instance.
         /// </summary>
         public readonly string? ArchitectureType;
         public readonly string? EditionType;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// The engine version of the instance.
+        /// (String) The engine version of the instance.
         /// </summary>
         public readonly string? EngineVersion;
         public readonly string? Expired;
@@ -404,61 +404,61 @@ namespace Pulumi.AliCloud.KVStore
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of KVStore Instance IDs.
+        /// (List) A list of KVStore Instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
+        /// (String) Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
         /// </summary>
         public readonly string? InstanceClass;
         /// <summary>
-        /// Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
+        /// (String) Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
         /// </summary>
         public readonly string? InstanceType;
         /// <summary>
-        /// A list of KVStore Instances. Its every element contains the following attributes:
+        /// A list of KVStore Instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of KVStore Instance names.
+        /// (List) A list of KVStore Instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The network type of the instance.
+        /// (String) The network type of the instance.
         /// </summary>
         public readonly string? NetworkType;
         public readonly string? OutputFile;
         /// <summary>
-        /// Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+        /// (String) Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
         /// </summary>
         public readonly string? PaymentType;
         /// <summary>
-        /// The ID of the resource group to which the instance belongs.
+        /// (String) The ID of the resource group to which the instance belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
+        /// (String) The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
         /// </summary>
         public readonly string? SearchKey;
         /// <summary>
-        /// Status of the instance.
+        /// (String) Status of the instance.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// VPC ID the instance belongs to.
+        /// (String) VPC ID the instance belongs to.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// VSwitch ID the instance belongs to.
+        /// (String) VSwitch ID the instance belongs to.
         /// </summary>
         public readonly string? VswitchId;
         /// <summary>
-        /// The ID of zone.
+        /// (String) The ID of zone.
         /// </summary>
         public readonly string? ZoneId;
 

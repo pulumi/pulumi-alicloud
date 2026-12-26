@@ -13,7 +13,7 @@ import (
 
 // This data source provides Ebs Disk Replica Pair available to the user.
 //
-// > **NOTE:** Available in 1.196.0+
+// > **NOTE:** Available since v1.196.0.
 //
 // ## Example Usage
 //
@@ -69,10 +69,10 @@ type GetDiskReplicaPairsArgs struct {
 type GetDiskReplicaPairsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Disk Replica Pair IDs.
+	// (List) A list of Disk Replica Pair IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Disk Replica Pair Entries. Each element contains the following attributes:
+	// A list of Disk Replica Pair Entries.
 	Pairs          []GetDiskReplicaPairsPair `pulumi:"pairs"`
 	ReplicaGroupId *string                   `pulumi:"replicaGroupId"`
 	Site           *string                   `pulumi:"site"`
@@ -119,7 +119,7 @@ func (o GetDiskReplicaPairsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Disk Replica Pair IDs.
+// (List) A list of Disk Replica Pair IDs.
 func (o GetDiskReplicaPairsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -128,7 +128,7 @@ func (o GetDiskReplicaPairsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Disk Replica Pair Entries. Each element contains the following attributes:
+// A list of Disk Replica Pair Entries.
 func (o GetDiskReplicaPairsResultOutput) Pairs() GetDiskReplicaPairsPairArrayOutput {
 	return o.ApplyT(func(v GetDiskReplicaPairsResult) []GetDiskReplicaPairsPair { return v.Pairs }).(GetDiskReplicaPairsPairArrayOutput)
 }

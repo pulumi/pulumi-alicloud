@@ -13,37 +13,37 @@ namespace Pulumi.AliCloud.Vpn.Inputs
     public sealed class GatewayVpnAttachmentIkeConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+        /// The authentication algorithm negotiated in the first stage. Valid values: `Md5`, `Sha1`, `Sha256`, `Sha384`, `Sha512`. Default value: `Md5`.
         /// </summary>
         [Input("ikeAuthAlg")]
         public Input<string>? IkeAuthAlg { get; set; }
 
         /// <summary>
-        /// The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        /// The encryption algorithm that is used in Phase 1 negotiations. Valid values: `Aes`, `Aes192`, `Aes256`, `Des`, and `3des`. Default value: `Aes`.
         /// </summary>
         [Input("ikeEncAlg")]
         public Input<string>? IkeEncAlg { get; set; }
 
         /// <summary>
-        /// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        /// The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         /// </summary>
         [Input("ikeLifetime")]
         public Input<int>? IkeLifetime { get; set; }
 
         /// <summary>
-        /// IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+        /// IKE mode, the negotiation mode. Valid values: `Main` and `Aggressive`. Default value: `Main`.
         /// </summary>
         [Input("ikeMode")]
         public Input<string>? IkeMode { get; set; }
 
         /// <summary>
-        /// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+        /// The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `Group1`, `Group2`, `Group5`, or `Group14`. Default value: `Group2`.
         /// </summary>
         [Input("ikePfs")]
         public Input<string>? IkePfs { get; set; }
 
         /// <summary>
-        /// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+        /// The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `Ikev1`. Valid values: `Ikev1`, `Ikev2`.
         /// </summary>
         [Input("ikeVersion")]
         public Input<string>? IkeVersion { get; set; }

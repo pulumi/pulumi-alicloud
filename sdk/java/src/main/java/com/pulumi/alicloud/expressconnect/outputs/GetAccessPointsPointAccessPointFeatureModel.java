@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessPointsPointAccessPointFeatureModel {
     /**
-     * @return The Access Point Properties.
+     * @return (String) The Access Point Properties.
      * 
      */
     private String featureKey;
     /**
-     * @return The Access Point Characteristic Value.
+     * @return (String) The Access Point Characteristic Value.
      * 
      */
     private String featureValue;
 
     private GetAccessPointsPointAccessPointFeatureModel() {}
     /**
-     * @return The Access Point Properties.
+     * @return (String) The Access Point Properties.
      * 
      */
     public String featureKey() {
         return this.featureKey;
     }
     /**
-     * @return The Access Point Characteristic Value.
+     * @return (String) The Access Point Characteristic Value.
      * 
      */
     public String featureValue() {

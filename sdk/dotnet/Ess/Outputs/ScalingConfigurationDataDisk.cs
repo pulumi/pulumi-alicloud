@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly string? KmsKeyId;
         /// <summary>
-        /// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+        /// The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `Null`.
         /// </summary>
         public readonly string? Name;
         /// <summary>
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? ProvisionedIops;
         /// <summary>
-        /// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an EphemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, CloudEssd disk.
+        /// Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `EphemeralSsd` disk, [20,32768] for `CloudEfficiency`, `CloudSsd`, `CloudEssd` disk.
         /// </summary>
         public readonly int? Size;
         /// <summary>

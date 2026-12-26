@@ -78,17 +78,17 @@ type GetInstanceEnginesArgs struct {
 
 // A collection of values returned by getInstanceEngines.
 type GetInstanceEnginesResult struct {
-	// Database type.
+	// (String) Database type.
 	Engine *string `pulumi:"engine"`
-	// Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
+	// (String) Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// The provider-assigned unique ID for this managed resource.
 	Id                 string  `pulumi:"id"`
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines. Each element contains the following attributes:
+	// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines.
 	InstanceEngines []GetInstanceEnginesInstanceEngine `pulumi:"instanceEngines"`
 	OutputFile      *string                            `pulumi:"outputFile"`
-	// The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+	// (String) The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -130,12 +130,12 @@ func (o GetInstanceEnginesResultOutput) ToGetInstanceEnginesResultOutputWithCont
 	return o
 }
 
-// Database type.
+// (String) Database type.
 func (o GetInstanceEnginesResultOutput) Engine() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.Engine }).(pulumi.StringPtrOutput)
 }
 
-// Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
+// (String) Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance version.
 func (o GetInstanceEnginesResultOutput) EngineVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.EngineVersion }).(pulumi.StringPtrOutput)
 }
@@ -149,7 +149,7 @@ func (o GetInstanceEnginesResultOutput) InstanceChargeType() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines. Each element contains the following attributes:
+// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) available instance engines.
 func (o GetInstanceEnginesResultOutput) InstanceEngines() GetInstanceEnginesInstanceEngineArrayOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) []GetInstanceEnginesInstanceEngine { return v.InstanceEngines }).(GetInstanceEnginesInstanceEngineArrayOutput)
 }
@@ -158,7 +158,7 @@ func (o GetInstanceEnginesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+// (String) The Zone to launch the Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 func (o GetInstanceEnginesResultOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) string { return v.ZoneId }).(pulumi.StringOutput)
 }

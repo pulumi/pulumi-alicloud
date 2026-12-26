@@ -83,14 +83,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ram/loginProfile:LoginProfile")
 public class LoginProfile extends com.pulumi.resources.CustomResource {
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {

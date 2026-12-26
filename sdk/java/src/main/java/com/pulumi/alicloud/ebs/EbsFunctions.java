@@ -6,6 +6,8 @@ package com.pulumi.alicloud.ebs;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.ebs.inputs.GetDedicatedBlockStorageClustersArgs;
 import com.pulumi.alicloud.ebs.inputs.GetDedicatedBlockStorageClustersPlainArgs;
+import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsPlainArgs;
 import com.pulumi.alicloud.ebs.inputs.GetDiskReplicaGroupsArgs;
 import com.pulumi.alicloud.ebs.inputs.GetDiskReplicaGroupsPlainArgs;
 import com.pulumi.alicloud.ebs.inputs.GetDiskReplicaPairsArgs;
@@ -13,6 +15,7 @@ import com.pulumi.alicloud.ebs.inputs.GetDiskReplicaPairsPlainArgs;
 import com.pulumi.alicloud.ebs.inputs.GetRegionsArgs;
 import com.pulumi.alicloud.ebs.inputs.GetRegionsPlainArgs;
 import com.pulumi.alicloud.ebs.outputs.GetDedicatedBlockStorageClustersResult;
+import com.pulumi.alicloud.ebs.outputs.GetDiskPoolsResult;
 import com.pulumi.alicloud.ebs.outputs.GetDiskReplicaGroupsResult;
 import com.pulumi.alicloud.ebs.outputs.GetDiskReplicaPairsResult;
 import com.pulumi.alicloud.ebs.outputs.GetRegionsResult;
@@ -27,7 +30,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -71,7 +74,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -115,7 +118,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -159,7 +162,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -203,7 +206,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -247,7 +250,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -291,7 +294,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Dedicated Block Storage Cluster available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -331,6 +334,307 @@ public final class EbsFunctions {
      */
     public static CompletableFuture<GetDedicatedBlockStorageClustersResult> getDedicatedBlockStorageClustersPlain(GetDedicatedBlockStorageClustersPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:ebs/getDedicatedBlockStorageClusters:getDedicatedBlockStorageClusters", TypeShape.of(GetDedicatedBlockStorageClustersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Agentic DiskPools of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ebs.EbsFunctions;
+     * import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EbsFunctions.getDiskPools(GetDiskPoolsArgs.builder()
+     *             .zoneId("cn-hangzhou-k")
+     *             .build());
+     * 
+     *         ctx.export("diskPoolIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDiskPoolsResult> getDiskPools() {
+        return getDiskPools(GetDiskPoolsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Agentic DiskPools of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ebs.EbsFunctions;
+     * import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EbsFunctions.getDiskPools(GetDiskPoolsArgs.builder()
+     *             .zoneId("cn-hangzhou-k")
+     *             .build());
+     * 
+     *         ctx.export("diskPoolIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDiskPoolsResult> getDiskPoolsPlain() {
+        return getDiskPoolsPlain(GetDiskPoolsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Agentic DiskPools of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ebs.EbsFunctions;
+     * import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EbsFunctions.getDiskPools(GetDiskPoolsArgs.builder()
+     *             .zoneId("cn-hangzhou-k")
+     *             .build());
+     * 
+     *         ctx.export("diskPoolIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDiskPoolsResult> getDiskPools(GetDiskPoolsArgs args) {
+        return getDiskPools(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Agentic DiskPools of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ebs.EbsFunctions;
+     * import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EbsFunctions.getDiskPools(GetDiskPoolsArgs.builder()
+     *             .zoneId("cn-hangzhou-k")
+     *             .build());
+     * 
+     *         ctx.export("diskPoolIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDiskPoolsResult> getDiskPoolsPlain(GetDiskPoolsPlainArgs args) {
+        return getDiskPoolsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Agentic DiskPools of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ebs.EbsFunctions;
+     * import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EbsFunctions.getDiskPools(GetDiskPoolsArgs.builder()
+     *             .zoneId("cn-hangzhou-k")
+     *             .build());
+     * 
+     *         ctx.export("diskPoolIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDiskPoolsResult> getDiskPools(GetDiskPoolsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ebs/getDiskPools:getDiskPools", TypeShape.of(GetDiskPoolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Agentic DiskPools of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ebs.EbsFunctions;
+     * import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EbsFunctions.getDiskPools(GetDiskPoolsArgs.builder()
+     *             .zoneId("cn-hangzhou-k")
+     *             .build());
+     * 
+     *         ctx.export("diskPoolIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDiskPoolsResult> getDiskPools(GetDiskPoolsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ebs/getDiskPools:getDiskPools", TypeShape.of(GetDiskPoolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Agentic DiskPools of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ebs.EbsFunctions;
+     * import com.pulumi.alicloud.ebs.inputs.GetDiskPoolsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = EbsFunctions.getDiskPools(GetDiskPoolsArgs.builder()
+     *             .zoneId("cn-hangzhou-k")
+     *             .build());
+     * 
+     *         ctx.export("diskPoolIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDiskPoolsResult> getDiskPoolsPlain(GetDiskPoolsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ebs/getDiskPools:getDiskPools", TypeShape.of(GetDiskPoolsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the Ebs Disk Replica Groups of the current Alibaba Cloud user.
@@ -650,7 +954,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Disk Replica Pair available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -693,7 +997,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Disk Replica Pair available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -736,7 +1040,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Disk Replica Pair available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -779,7 +1083,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Disk Replica Pair available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -822,7 +1126,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Disk Replica Pair available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -865,7 +1169,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Disk Replica Pair available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -908,7 +1212,7 @@ public final class EbsFunctions {
     /**
      * This data source provides Ebs Disk Replica Pair available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -951,7 +1255,7 @@ public final class EbsFunctions {
     /**
      * This data source provides the Ebs Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -996,7 +1300,7 @@ public final class EbsFunctions {
     /**
      * This data source provides the Ebs Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1041,7 +1345,7 @@ public final class EbsFunctions {
     /**
      * This data source provides the Ebs Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1086,7 +1390,7 @@ public final class EbsFunctions {
     /**
      * This data source provides the Ebs Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1131,7 +1435,7 @@ public final class EbsFunctions {
     /**
      * This data source provides the Ebs Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1176,7 +1480,7 @@ public final class EbsFunctions {
     /**
      * This data source provides the Ebs Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 
@@ -1221,7 +1525,7 @@ public final class EbsFunctions {
     /**
      * This data source provides the Ebs Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.187.0+.
+     * &gt; **NOTE:** Available since v1.187.0.
      * 
      * ## Example Usage
      * 

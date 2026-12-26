@@ -35,7 +35,7 @@ class HanaInstanceArgs:
         The set of arguments for constructing a HanaInstance resource.
 
         :param pulumi.Input[_builtins.str] vault_id: The ID of the backup vault.
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ecs_instance_ids: The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
         :param pulumi.Input[_builtins.str] hana_name: The name of the SAP HANA instance.
         :param pulumi.Input[_builtins.str] host: The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
@@ -87,7 +87,7 @@ class HanaInstanceArgs:
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -236,16 +236,16 @@ class _HanaInstanceState:
         """
         Input properties used for looking up and filtering HanaInstance resources.
 
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ecs_instance_ids: The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
-        :param pulumi.Input[_builtins.str] hana_instance_id: The id of the Hana Instance.
+        :param pulumi.Input[_builtins.str] hana_instance_id: (String) The id of the Hana Instance.
         :param pulumi.Input[_builtins.str] hana_name: The name of the SAP HANA instance.
         :param pulumi.Input[_builtins.str] host: The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
         :param pulumi.Input[_builtins.int] instance_number: The instance number of the SAP HANA system.
         :param pulumi.Input[_builtins.str] password: The password that is used to connect with the SAP HANA database.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] sid: The security identifier (SID) of the SAP HANA database.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.bool] use_ssl: Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).
         :param pulumi.Input[_builtins.str] user_name: The username of the SYSTEMDB database.
         :param pulumi.Input[_builtins.bool] validate_certificate: Specifies whether to verify the SSL certificate of the SAP HANA database.
@@ -284,7 +284,7 @@ class _HanaInstanceState:
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -308,7 +308,7 @@ class _HanaInstanceState:
     @pulumi.getter(name="hanaInstanceId")
     def hana_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the Hana Instance.
+        (String) The id of the Hana Instance.
         """
         return pulumi.get(self, "hana_instance_id")
 
@@ -392,7 +392,7 @@ class _HanaInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -518,7 +518,7 @@ class HanaInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ecs_instance_ids: The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
         :param pulumi.Input[_builtins.str] hana_name: The name of the SAP HANA instance.
         :param pulumi.Input[_builtins.str] host: The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
@@ -670,16 +670,16 @@ class HanaInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ecs_instance_ids: The IDs of ECS instances that host the SAP HANA instance to be registered. HBR installs backup clients on the specified ECS instances.
-        :param pulumi.Input[_builtins.str] hana_instance_id: The id of the Hana Instance.
+        :param pulumi.Input[_builtins.str] hana_instance_id: (String) The id of the Hana Instance.
         :param pulumi.Input[_builtins.str] hana_name: The name of the SAP HANA instance.
         :param pulumi.Input[_builtins.str] host: The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
         :param pulumi.Input[_builtins.int] instance_number: The instance number of the SAP HANA system.
         :param pulumi.Input[_builtins.str] password: The password that is used to connect with the SAP HANA database.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] sid: The security identifier (SID) of the SAP HANA database.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.bool] use_ssl: Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).
         :param pulumi.Input[_builtins.str] user_name: The username of the SYSTEMDB database.
         :param pulumi.Input[_builtins.bool] validate_certificate: Specifies whether to verify the SSL certificate of the SAP HANA database.
@@ -743,7 +743,7 @@ class HanaInstance(pulumi.CustomResource):
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> pulumi.Output[_builtins.str]:
         """
-        The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+        The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -759,7 +759,7 @@ class HanaInstance(pulumi.CustomResource):
     @pulumi.getter(name="hanaInstanceId")
     def hana_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the Hana Instance.
+        (String) The id of the Hana Instance.
         """
         return pulumi.get(self, "hana_instance_id")
 
@@ -815,7 +815,7 @@ class HanaInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

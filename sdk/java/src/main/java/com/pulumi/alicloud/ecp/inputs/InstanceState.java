@@ -63,14 +63,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * The bandwidth of the elastic IP address (EIP).
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      * 
      */
     @Import(name="eipBandwidth")
     private @Nullable Output<Integer> eipBandwidth;
 
     /**
-     * @return The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * @return The bandwidth of the elastic IP address (EIP).
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      * 
      */
     public Optional<Output<Integer>> eipBandwidth() {
@@ -153,14 +157,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * @return The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -202,14 +210,48 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * (String, Available since v2.5.0) The private IP address of the instance.
+     * 
+     */
+    @Import(name="privateIp")
+    private @Nullable Output<String> privateIp;
+
+    /**
+     * @return (String, Available since v2.5.0) The private IP address of the instance.
+     * 
+     */
+    public Optional<Output<String>> privateIp() {
+        return Optional.ofNullable(this.privateIp);
+    }
+
+    /**
+     * (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     * 
+     */
+    @Import(name="publicIp")
+    private @Nullable Output<String> publicIp;
+
+    /**
+     * @return (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     * 
+     */
+    public Optional<Output<String>> publicIp() {
+        return Optional.ofNullable(this.publicIp);
+    }
+
+    /**
+     * The resolution that you want to select for the ECP instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
      * 
      */
     @Import(name="resolution")
     private @Nullable Output<String> resolution;
 
     /**
-     * @return The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * @return The resolution that you want to select for the ECP instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
      * 
      */
     public Optional<Output<String>> resolution() {
@@ -291,6 +333,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.paymentType = $.paymentType;
         this.period = $.period;
         this.periodUnit = $.periodUnit;
+        this.privateIp = $.privateIp;
+        this.publicIp = $.publicIp;
         this.resolution = $.resolution;
         this.securityGroupId = $.securityGroupId;
         this.status = $.status;
@@ -380,7 +424,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eipBandwidth The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+         * @param eipBandwidth The bandwidth of the elastic IP address (EIP).
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
          * 
          * @return builder
          * 
@@ -391,7 +437,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eipBandwidth The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+         * @param eipBandwidth The bandwidth of the elastic IP address (EIP).
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
          * 
          * @return builder
          * 
@@ -506,7 +554,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
          * 
          * @return builder
          * 
@@ -517,7 +567,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+         * @param paymentType The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
          * 
          * @return builder
          * 
@@ -573,7 +625,51 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resolution The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+         * @param privateIp (String, Available since v2.5.0) The private IP address of the instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privateIp(@Nullable Output<String> privateIp) {
+            $.privateIp = privateIp;
+            return this;
+        }
+
+        /**
+         * @param privateIp (String, Available since v2.5.0) The private IP address of the instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privateIp(String privateIp) {
+            return privateIp(Output.of(privateIp));
+        }
+
+        /**
+         * @param publicIp (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder publicIp(@Nullable Output<String> publicIp) {
+            $.publicIp = publicIp;
+            return this;
+        }
+
+        /**
+         * @param publicIp (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder publicIp(String publicIp) {
+            return publicIp(Output.of(publicIp));
+        }
+
+        /**
+         * @param resolution The resolution that you want to select for the ECP instance.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
          * 
          * @return builder
          * 
@@ -584,7 +680,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resolution The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+         * @param resolution The resolution that you want to select for the ECP instance.
+         * 
+         * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
          * 
          * @return builder
          * 

@@ -50,14 +50,18 @@ public final class CustomDomainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protocol, `HTTP` or `HTTP,HTTPS`.
+     * The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return The protocol, `HTTP` or `HTTP,HTTPS`.
+     * @return The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      * 
      */
     public Output<String> protocol() {
@@ -149,7 +153,9 @@ public final class CustomDomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol, `HTTP` or `HTTP,HTTPS`.
+         * @param protocol The protocol. Supported values:
+         * - `HTTP`: HTTP protocol.
+         * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
          * 
          * @return builder
          * 
@@ -160,7 +166,9 @@ public final class CustomDomainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol, `HTTP` or `HTTP,HTTPS`.
+         * @param protocol The protocol. Supported values:
+         * - `HTTP`: HTTP protocol.
+         * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
          * 
          * @return builder
          * 

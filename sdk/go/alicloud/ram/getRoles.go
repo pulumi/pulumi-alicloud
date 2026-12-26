@@ -107,7 +107,9 @@ type GetRolesArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The name of the policy.
 	PolicyName *string `pulumi:"policyName"`
-	// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+	// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+	//
+	// > **NOTE:** `policyType` takes effect only when `policyName` is set.
 	PolicyType *string `pulumi:"policyType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -119,14 +121,14 @@ type GetRolesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// (Available since v1.42.0) A list of Role names.
+	// (List, Available since v1.42.0) A list of Role names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PolicyName *string  `pulumi:"policyName"`
 	PolicyType *string  `pulumi:"policyType"`
-	// A list of Role. Each element contains the following attributes:
+	// A list of Role.
 	Roles []GetRolesRole `pulumi:"roles"`
-	// (Available since v1.262.1) The tags of the RAM role.
+	// (Map, Available since v1.262.1) The tags of the RAM role.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -145,7 +147,9 @@ type GetRolesOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The name of the policy.
 	PolicyName pulumi.StringPtrInput `pulumi:"policyName"`
-	// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+	// The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+	//
+	// > **NOTE:** `policyType` takes effect only when `policyName` is set.
 	PolicyType pulumi.StringPtrInput `pulumi:"policyType"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -183,7 +187,7 @@ func (o GetRolesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRolesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.42.0) A list of Role names.
+// (List, Available since v1.42.0) A list of Role names.
 func (o GetRolesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRolesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -200,12 +204,12 @@ func (o GetRolesResultOutput) PolicyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRolesResult) *string { return v.PolicyType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Role. Each element contains the following attributes:
+// A list of Role.
 func (o GetRolesResultOutput) Roles() GetRolesRoleArrayOutput {
 	return o.ApplyT(func(v GetRolesResult) []GetRolesRole { return v.Roles }).(GetRolesRoleArrayOutput)
 }
 
-// (Available since v1.262.1) The tags of the RAM role.
+// (Map, Available since v1.262.1) The tags of the RAM role.
 func (o GetRolesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRolesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

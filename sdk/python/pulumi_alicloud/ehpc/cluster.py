@@ -102,28 +102,30 @@ class ClusterArgs:
                - `NoSpot`: The compute nodes are pay-as-you-go instances.
                - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
                - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
-        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
                - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
                - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
                - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
         :param pulumi.Input[_builtins.str] description: The description of the cluster. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] domain: The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
-        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes.
+        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] ehpc_version: The version of E-HPC. By default, the parameter is set to the latest version number.
-        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.
+               
+               > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.
         :param pulumi.Input[_builtins.str] image_owner_alias: The type of the image. Valid values: `others`, `self`, `system`, `marketplace`. Default value: `system`.
         :param pulumi.Input[_builtins.str] input_file_url: The URL of the job files that are uploaded to an Object Storage Service (OSS) bucket.
         :param pulumi.Input[_builtins.bool] is_compute_ess: Specifies whether to enable auto scaling. Default value: `false`.
         :param pulumi.Input[_builtins.str] job_queue: The queue to which the compute nodes are added.
-        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair.
-        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: 1 and 2.
+        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair. At least one of `key_pair_name` and `password` must be specified.
+        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: `1` and `2`.
         :param pulumi.Input[_builtins.str] password: The root password of the logon node. The password must be 8 to 30 characters in length and contain at least three of the following items: uppercase letters, lowercase letters, digits, and special characters. The password can contain the following special characters: `( ) ~ ! @ # $ % ^ & * - + = { } [ ] : ; ‘ < > , . ? /`. You must specify either `password` or `key_pair_name`. If both are specified, the Password parameter prevails.
         :param pulumi.Input[_builtins.int] period: The duration of the subscription. The unit of the duration is specified by the `period_unit` parameter. Default value: `1`.
                * If you set PriceUnit to Year, the valid values of the Period parameter are 1, 2, and 3.
                * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
                * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         :param pulumi.Input[_builtins.str] plugin: The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
                - pluginMod: the mode of the plug-in. The following modes are supported:
                - oss: The plug-in is downloaded and decompressed from OSS to a local path. The local path is specified by the pluginLocalPath parameter.
@@ -153,7 +155,7 @@ class ClusterArgs:
         :param pulumi.Input[_builtins.str] volume_mountpoint: The mount target of the file system. Take note of the following information:
                - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
                - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
-        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
         :param pulumi.Input[_builtins.str] volume_type: The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) to which the cluster belongs.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch. E-HPC supports only VPC networks.
@@ -482,7 +484,7 @@ class ClusterArgs:
     @pulumi.getter(name="deployMode")
     def deploy_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
         - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
         - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
         - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -521,7 +523,7 @@ class ClusterArgs:
     @pulumi.getter(name="ecsChargeType")
     def ecs_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the nodes.
+        The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         """
         return pulumi.get(self, "ecs_charge_type")
 
@@ -545,7 +547,9 @@ class ClusterArgs:
     @pulumi.getter(name="haEnable")
     def ha_enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        Specifies whether to enable the high availability feature. Default value: `false`.
+
+        > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         """
         return pulumi.get(self, "ha_enable")
 
@@ -617,7 +621,7 @@ class ClusterArgs:
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the AccessKey pair.
+        The name of the AccessKey pair. At least one of `key_pair_name` and `password` must be specified.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -629,7 +633,7 @@ class ClusterArgs:
     @pulumi.getter(name="managerCount")
     def manager_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of the management nodes. Valid values: 1 and 2.
+        The number of the management nodes. Valid values: `1` and `2`.
         """
         return pulumi.get(self, "manager_count")
 
@@ -668,7 +672,7 @@ class ClusterArgs:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -907,7 +911,7 @@ class ClusterArgs:
     @pulumi.getter(name="volumeProtocol")
     def volume_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
         """
         return pulumi.get(self, "volume_protocol")
 
@@ -1069,24 +1073,26 @@ class _ClusterState:
                - `NoSpot`: The compute nodes are pay-as-you-go instances.
                - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
                - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
-        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
                - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
                - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
                - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
         :param pulumi.Input[_builtins.str] description: The description of the cluster. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] domain: The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
-        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes.
+        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] ehpc_version: The version of E-HPC. By default, the parameter is set to the latest version number.
-        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.
+               
+               > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.
         :param pulumi.Input[_builtins.str] image_owner_alias: The type of the image. Valid values: `others`, `self`, `system`, `marketplace`. Default value: `system`.
         :param pulumi.Input[_builtins.str] input_file_url: The URL of the job files that are uploaded to an Object Storage Service (OSS) bucket.
         :param pulumi.Input[_builtins.bool] is_compute_ess: Specifies whether to enable auto scaling. Default value: `false`.
         :param pulumi.Input[_builtins.str] job_queue: The queue to which the compute nodes are added.
-        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair.
+        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair. At least one of `key_pair_name` and `password` must be specified.
         :param pulumi.Input[_builtins.int] login_count: The number of the logon nodes. Valid values: `1`.
         :param pulumi.Input[_builtins.str] login_instance_type: The instance type of the logon nodes.
-        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: 1 and 2.
+        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: `1` and `2`.
         :param pulumi.Input[_builtins.str] manager_instance_type: The instance type of the management nodes.
         :param pulumi.Input[_builtins.str] os_tag: The image tag of the operating system.
         :param pulumi.Input[_builtins.str] password: The root password of the logon node. The password must be 8 to 30 characters in length and contain at least three of the following items: uppercase letters, lowercase letters, digits, and special characters. The password can contain the following special characters: `( ) ~ ! @ # $ % ^ & * - + = { } [ ] : ; ‘ < > , . ? /`. You must specify either `password` or `key_pair_name`. If both are specified, the Password parameter prevails.
@@ -1094,7 +1100,7 @@ class _ClusterState:
                * If you set PriceUnit to Year, the valid values of the Period parameter are 1, 2, and 3.
                * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
                * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         :param pulumi.Input[_builtins.str] plugin: The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
                - pluginMod: the mode of the plug-in. The following modes are supported:
                - oss: The plug-in is downloaded and decompressed from OSS to a local path. The local path is specified by the pluginLocalPath parameter.
@@ -1112,7 +1118,7 @@ class _ClusterState:
         :param pulumi.Input[_builtins.str] scheduler_type: The type of the scheduler. Valid values: `pbs`, `slurm`, `opengridscheduler` and `deadline`. Default value: `pbs`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the cluster belongs.
         :param pulumi.Input[_builtins.str] security_group_name: If you do not use an existing security group, set the parameter to the name of a new security group. A default policy is applied to the new security group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] system_disk_level: The performance level of the ESSD that is used as the system disk. Default value: `PL1` For more information, see [ESSDs](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/essds). Valid values:
                * `PL0`: A single ESSD can deliver up to 10,000 random read/write IOPS.
                * `PL1`: A single ESSD can deliver up to 50,000 random read/write IOPS.
@@ -1125,7 +1131,7 @@ class _ClusterState:
         :param pulumi.Input[_builtins.str] volume_mountpoint: The mount target of the file system. Take note of the following information:
                - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
                - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
-        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
         :param pulumi.Input[_builtins.str] volume_type: The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) to which the cluster belongs.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch. E-HPC supports only VPC networks.
@@ -1415,7 +1421,7 @@ class _ClusterState:
     @pulumi.getter(name="deployMode")
     def deploy_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
         - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
         - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
         - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -1454,7 +1460,7 @@ class _ClusterState:
     @pulumi.getter(name="ecsChargeType")
     def ecs_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the nodes.
+        The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         """
         return pulumi.get(self, "ecs_charge_type")
 
@@ -1478,7 +1484,9 @@ class _ClusterState:
     @pulumi.getter(name="haEnable")
     def ha_enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        Specifies whether to enable the high availability feature. Default value: `false`.
+
+        > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         """
         return pulumi.get(self, "ha_enable")
 
@@ -1550,7 +1558,7 @@ class _ClusterState:
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the AccessKey pair.
+        The name of the AccessKey pair. At least one of `key_pair_name` and `password` must be specified.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -1586,7 +1594,7 @@ class _ClusterState:
     @pulumi.getter(name="managerCount")
     def manager_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of the management nodes. Valid values: 1 and 2.
+        The number of the management nodes. Valid values: `1` and `2`.
         """
         return pulumi.get(self, "manager_count")
 
@@ -1649,7 +1657,7 @@ class _ClusterState:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -1810,7 +1818,7 @@ class _ClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1900,7 +1908,7 @@ class _ClusterState:
     @pulumi.getter(name="volumeProtocol")
     def volume_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
         """
         return pulumi.get(self, "volume_protocol")
 
@@ -2139,24 +2147,26 @@ class Cluster(pulumi.CustomResource):
                - `NoSpot`: The compute nodes are pay-as-you-go instances.
                - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
                - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
-        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
                - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
                - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
                - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
         :param pulumi.Input[_builtins.str] description: The description of the cluster. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] domain: The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
-        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes.
+        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] ehpc_version: The version of E-HPC. By default, the parameter is set to the latest version number.
-        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.
+               
+               > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.
         :param pulumi.Input[_builtins.str] image_owner_alias: The type of the image. Valid values: `others`, `self`, `system`, `marketplace`. Default value: `system`.
         :param pulumi.Input[_builtins.str] input_file_url: The URL of the job files that are uploaded to an Object Storage Service (OSS) bucket.
         :param pulumi.Input[_builtins.bool] is_compute_ess: Specifies whether to enable auto scaling. Default value: `false`.
         :param pulumi.Input[_builtins.str] job_queue: The queue to which the compute nodes are added.
-        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair.
+        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair. At least one of `key_pair_name` and `password` must be specified.
         :param pulumi.Input[_builtins.int] login_count: The number of the logon nodes. Valid values: `1`.
         :param pulumi.Input[_builtins.str] login_instance_type: The instance type of the logon nodes.
-        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: 1 and 2.
+        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: `1` and `2`.
         :param pulumi.Input[_builtins.str] manager_instance_type: The instance type of the management nodes.
         :param pulumi.Input[_builtins.str] os_tag: The image tag of the operating system.
         :param pulumi.Input[_builtins.str] password: The root password of the logon node. The password must be 8 to 30 characters in length and contain at least three of the following items: uppercase letters, lowercase letters, digits, and special characters. The password can contain the following special characters: `( ) ~ ! @ # $ % ^ & * - + = { } [ ] : ; ‘ < > , . ? /`. You must specify either `password` or `key_pair_name`. If both are specified, the Password parameter prevails.
@@ -2164,7 +2174,7 @@ class Cluster(pulumi.CustomResource):
                * If you set PriceUnit to Year, the valid values of the Period parameter are 1, 2, and 3.
                * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
                * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         :param pulumi.Input[_builtins.str] plugin: The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
                - pluginMod: the mode of the plug-in. The following modes are supported:
                - oss: The plug-in is downloaded and decompressed from OSS to a local path. The local path is specified by the pluginLocalPath parameter.
@@ -2194,7 +2204,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] volume_mountpoint: The mount target of the file system. Take note of the following information:
                - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
                - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
-        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
         :param pulumi.Input[_builtins.str] volume_type: The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) to which the cluster belongs.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch. E-HPC supports only VPC networks.
@@ -2532,24 +2542,26 @@ class Cluster(pulumi.CustomResource):
                - `NoSpot`: The compute nodes are pay-as-you-go instances.
                - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
                - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
-        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        :param pulumi.Input[_builtins.str] deploy_mode: The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
                - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
                - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
                - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
         :param pulumi.Input[_builtins.str] description: The description of the cluster. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] domain: The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
-        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes.
+        :param pulumi.Input[_builtins.str] ecs_charge_type: The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] ehpc_version: The version of E-HPC. By default, the parameter is set to the latest version number.
-        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        :param pulumi.Input[_builtins.bool] ha_enable: Specifies whether to enable the high availability feature. Default value: `false`.
+               
+               > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         :param pulumi.Input[_builtins.str] image_id: The ID of the image.
         :param pulumi.Input[_builtins.str] image_owner_alias: The type of the image. Valid values: `others`, `self`, `system`, `marketplace`. Default value: `system`.
         :param pulumi.Input[_builtins.str] input_file_url: The URL of the job files that are uploaded to an Object Storage Service (OSS) bucket.
         :param pulumi.Input[_builtins.bool] is_compute_ess: Specifies whether to enable auto scaling. Default value: `false`.
         :param pulumi.Input[_builtins.str] job_queue: The queue to which the compute nodes are added.
-        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair.
+        :param pulumi.Input[_builtins.str] key_pair_name: The name of the AccessKey pair. At least one of `key_pair_name` and `password` must be specified.
         :param pulumi.Input[_builtins.int] login_count: The number of the logon nodes. Valid values: `1`.
         :param pulumi.Input[_builtins.str] login_instance_type: The instance type of the logon nodes.
-        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: 1 and 2.
+        :param pulumi.Input[_builtins.int] manager_count: The number of the management nodes. Valid values: `1` and `2`.
         :param pulumi.Input[_builtins.str] manager_instance_type: The instance type of the management nodes.
         :param pulumi.Input[_builtins.str] os_tag: The image tag of the operating system.
         :param pulumi.Input[_builtins.str] password: The root password of the logon node. The password must be 8 to 30 characters in length and contain at least three of the following items: uppercase letters, lowercase letters, digits, and special characters. The password can contain the following special characters: `( ) ~ ! @ # $ % ^ & * - + = { } [ ] : ; ‘ < > , . ? /`. You must specify either `password` or `key_pair_name`. If both are specified, the Password parameter prevails.
@@ -2557,7 +2569,7 @@ class Cluster(pulumi.CustomResource):
                * If you set PriceUnit to Year, the valid values of the Period parameter are 1, 2, and 3.
                * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
                * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         :param pulumi.Input[_builtins.str] plugin: The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
                - pluginMod: the mode of the plug-in. The following modes are supported:
                - oss: The plug-in is downloaded and decompressed from OSS to a local path. The local path is specified by the pluginLocalPath parameter.
@@ -2575,7 +2587,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] scheduler_type: The type of the scheduler. Valid values: `pbs`, `slurm`, `opengridscheduler` and `deadline`. Default value: `pbs`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the cluster belongs.
         :param pulumi.Input[_builtins.str] security_group_name: If you do not use an existing security group, set the parameter to the name of a new security group. A default policy is applied to the new security group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] system_disk_level: The performance level of the ESSD that is used as the system disk. Default value: `PL1` For more information, see [ESSDs](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/essds). Valid values:
                * `PL0`: A single ESSD can deliver up to 10,000 random read/write IOPS.
                * `PL1`: A single ESSD can deliver up to 50,000 random read/write IOPS.
@@ -2588,7 +2600,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] volume_mountpoint: The mount target of the file system. Take note of the following information:
                - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
                - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
-        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        :param pulumi.Input[_builtins.str] volume_protocol: The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
         :param pulumi.Input[_builtins.str] volume_type: The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the virtual private cloud (VPC) to which the cluster belongs.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch. E-HPC supports only VPC networks.
@@ -2896,7 +2908,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="deployMode")
     def deploy_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
         - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
         - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
         - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -2923,7 +2935,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="ecsChargeType")
     def ecs_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the nodes.
+        The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         """
         return pulumi.get(self, "ecs_charge_type")
 
@@ -2939,7 +2951,9 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="haEnable")
     def ha_enable(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        Specifies whether to enable the high availability feature. Default value: `false`.
+
+        > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         """
         return pulumi.get(self, "ha_enable")
 
@@ -2987,7 +3001,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the AccessKey pair.
+        The name of the AccessKey pair. At least one of `key_pair_name` and `password` must be specified.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -3011,7 +3025,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="managerCount")
     def manager_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of the management nodes. Valid values: 1 and 2.
+        The number of the management nodes. Valid values: `1` and `2`.
         """
         return pulumi.get(self, "manager_count")
 
@@ -3054,7 +3068,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -3163,7 +3177,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -3225,7 +3239,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="volumeProtocol")
     def volume_protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
         """
         return pulumi.get(self, "volume_protocol")
 

@@ -31,14 +31,14 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `nameRegex`.
      * 
      */
     @Import(name="instanceAliasRegex")
     private @Nullable String instanceAliasRegex;
 
     /**
-     * @return A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * @return A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `nameRegex`.
      * 
      */
     public Optional<String> instanceAliasRegex() {
@@ -61,14 +61,14 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * The ID of the database instance.
+     * The type of the database instance.
      * 
      */
     @Import(name="instanceType")
     private @Nullable String instanceType;
 
     /**
-     * @return The ID of the database instance.
+     * @return The type of the database instance.
      * 
      */
     public Optional<String> instanceType() {
@@ -76,14 +76,14 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `instanceAliasRegex`.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable String nameRegex;
 
     /**
-     * @return A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * @return A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `instanceAliasRegex`.
      * 
      */
     public Optional<String> nameRegex() {
@@ -91,14 +91,14 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+     * The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
      * 
      */
     @Import(name="netType")
     private @Nullable String netType;
 
     /**
-     * @return The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+     * @return The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
      * 
      */
     public Optional<String> netType() {
@@ -136,14 +136,14 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+     * Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+     * @return Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
      * 
      */
     public Optional<String> status() {
@@ -210,7 +210,7 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceAliasRegex A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+         * @param instanceAliasRegex A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `nameRegex`.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceType The ID of the database instance.
+         * @param instanceType The type of the database instance.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+         * @param nameRegex A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `instanceAliasRegex`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param netType The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+         * @param netType The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class GetEnterpriseInstancesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param status Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+         * @param status Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
          * 
          * @return builder
          * 

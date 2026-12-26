@@ -10,11 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.DatabaseFilesystem
 {
     /// <summary>
-    /// &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+    /// &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
     /// 
     /// Provides a Database File System (DBFS) Snapshot resource.
     /// 
-    /// For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
+    /// For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://www.alibabacloud.com/help/en/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
     /// 
     /// &gt; **NOTE:** Available since v1.156.0.
     /// 
@@ -59,7 +59,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
     public partial class Snapshot : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The description of the snapshot. The `Description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `Description` can be modified.
+        /// The description of the snapshot. The `Description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.1, `Description` can be modified.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -83,13 +85,15 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<int?> RetentionDays { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the snapshot. The `SnapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `Auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `SnapshotName` can be modified.
+        /// The name of the snapshot. The `SnapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `Auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+        /// 
+        /// &gt; **NOTE:** From version 1.233.1, `SnapshotName` can be modified.
         /// </summary>
         [Output("snapshotName")]
         public Output<string?> SnapshotName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Snapshot.
+        /// (String) The status of the Snapshot.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -141,7 +145,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
     public sealed class SnapshotArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the snapshot. The `Description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `Description` can be modified.
+        /// The description of the snapshot. The `Description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.1, `Description` can be modified.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -165,7 +171,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<int>? RetentionDays { get; set; }
 
         /// <summary>
-        /// The name of the snapshot. The `SnapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `Auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `SnapshotName` can be modified.
+        /// The name of the snapshot. The `SnapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `Auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+        /// 
+        /// &gt; **NOTE:** From version 1.233.1, `SnapshotName` can be modified.
         /// </summary>
         [Input("snapshotName")]
         public Input<string>? SnapshotName { get; set; }
@@ -179,7 +187,9 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
     public sealed class SnapshotState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the snapshot. The `Description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `Description` can be modified.
+        /// The description of the snapshot. The `Description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.1, `Description` can be modified.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -203,13 +213,15 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<int>? RetentionDays { get; set; }
 
         /// <summary>
-        /// The name of the snapshot. The `SnapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `Auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `SnapshotName` can be modified.
+        /// The name of the snapshot. The `SnapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `Auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+        /// 
+        /// &gt; **NOTE:** From version 1.233.1, `SnapshotName` can be modified.
         /// </summary>
         [Input("snapshotName")]
         public Input<string>? SnapshotName { get; set; }
 
         /// <summary>
-        /// The status of the Snapshot.
+        /// (String) The status of the Snapshot.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

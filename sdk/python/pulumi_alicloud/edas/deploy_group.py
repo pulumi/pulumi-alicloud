@@ -66,7 +66,7 @@ class _DeployGroupState:
 
         :param pulumi.Input[_builtins.str] app_id: The ID of the application that you want to deploy.
         :param pulumi.Input[_builtins.str] group_name: The name of the instance group that you want to create.
-        :param pulumi.Input[_builtins.int] group_type: The type of the instance group that you want to create. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+        :param pulumi.Input[_builtins.int] group_type: (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
         """
         if app_id is not None:
             pulumi.set(__self__, "app_id", app_id)
@@ -103,7 +103,7 @@ class _DeployGroupState:
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The type of the instance group that you want to create. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+        (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
         """
         return pulumi.get(self, "group_type")
 
@@ -289,7 +289,7 @@ class DeployGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_id: The ID of the application that you want to deploy.
         :param pulumi.Input[_builtins.str] group_name: The name of the instance group that you want to create.
-        :param pulumi.Input[_builtins.int] group_type: The type of the instance group that you want to create. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+        :param pulumi.Input[_builtins.int] group_type: (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -332,7 +332,7 @@ class DeployGroup(pulumi.CustomResource):
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The type of the instance group that you want to create. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+        (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
         """
         return pulumi.get(self, "group_type")
 

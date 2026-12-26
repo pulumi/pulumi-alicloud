@@ -191,14 +191,14 @@ public class BasicEndpoint extends com.pulumi.resources.CustomResource {
         return this.endpointGroupId;
     }
     /**
-     * The ID of the Basic Endpoint.
+     * (String) The ID of the Basic Endpoint.
      * 
      */
     @Export(name="endpointId", refs={String.class}, tree="[0]")
     private Output<String> endpointId;
 
     /**
-     * @return The ID of the Basic Endpoint.
+     * @return (String) The ID of the Basic Endpoint.
      * 
      */
     public Output<String> endpointId() {
@@ -261,14 +261,14 @@ public class BasicEndpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.endpointZoneId);
     }
     /**
-     * The status of the Basic Endpoint.
+     * (String) The status of the Basic Endpoint.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Basic Endpoint.
+     * @return (String) The status of the Basic Endpoint.
      * 
      */
     public Output<String> status() {

@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string Bucket;
         /// <summary>
-        /// The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+        /// The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
         /// </summary>
         public readonly string BufferInterval;
         /// <summary>
-        /// The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+        /// The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
         /// </summary>
         public readonly string BufferSize;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// 
         /// The invalid field content parameter is null to specify the delivery content when the field name does not exist.
         /// 
-        /// The escape character parameter "quote". Optional values are "" "," '", or" ".
+        /// The escape character parameter `Quote`. Optional values are an empty string, a comma or a single quote.
         /// 
         /// Example:{"null": "-", "header": false, "lineFeed": "\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string ContentDetail;
         /// <summary>
-        /// The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+        /// The storage format of the OSS object. Valid values: `Json`, `Parquet`, `Csv`, and `Orc`.
         /// </summary>
         public readonly string ContentType;
         /// <summary>
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly int? DelaySeconds;
         /// <summary>
-        /// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+        /// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string? PathFormat;
         /// <summary>
-        /// The partition format type. only support time
+        /// The partition format type. only support time. Valid values: `Time`.
         /// </summary>
         public readonly string? PathFormatType;
         /// <summary>

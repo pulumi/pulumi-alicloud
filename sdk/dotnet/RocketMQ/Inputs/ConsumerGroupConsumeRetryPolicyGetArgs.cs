@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.RocketMQ.Inputs
         public Input<int>? MaxRetryTimes { get; set; }
 
         /// <summary>
-        /// Consume retry policy.
+        /// Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
         /// </summary>
         [Input("retryPolicy")]
         public Input<string>? RetryPolicy { get; set; }

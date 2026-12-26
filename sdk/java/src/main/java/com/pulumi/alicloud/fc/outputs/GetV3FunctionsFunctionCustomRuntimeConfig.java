@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionCustomRuntimeConfig {
     /**
-     * @return Instance startup parameters.
+     * @return (List) Instance startup parameters.
      * 
      */
     private List<String> args;
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     private List<String> commands;
@@ -29,21 +29,21 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
      */
     private GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig;
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     private Integer port;
 
     private GetV3FunctionsFunctionCustomRuntimeConfig() {}
     /**
-     * @return Instance startup parameters.
+     * @return (List) Instance startup parameters.
      * 
      */
     public List<String> args() {
         return this.args;
     }
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     public List<String> commands() {
@@ -57,7 +57,7 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
         return this.healthCheckConfig;
     }
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     public Integer port() {

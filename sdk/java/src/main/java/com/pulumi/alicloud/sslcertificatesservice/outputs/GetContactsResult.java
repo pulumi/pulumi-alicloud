@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetContactsResult {
     /**
-     * @return A list of Contact Entries. Each element contains the following attributes:
+     * @return A list of Contact Entries.
      * 
      */
     private List<GetContactsContact> contacts;
@@ -27,12 +27,12 @@ public final class GetContactsResult {
      */
     private String id;
     /**
-     * @return A list of Contact IDs.
+     * @return (List) A list of Contact IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The name of the contact.
+     * @return (String) The name of the contact.
      * 
      */
     private @Nullable String name;
@@ -40,7 +40,7 @@ public final class GetContactsResult {
 
     private GetContactsResult() {}
     /**
-     * @return A list of Contact Entries. Each element contains the following attributes:
+     * @return A list of Contact Entries.
      * 
      */
     public List<GetContactsContact> contacts() {
@@ -57,14 +57,14 @@ public final class GetContactsResult {
         return this.id;
     }
     /**
-     * @return A list of Contact IDs.
+     * @return (List) A list of Contact IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The name of the contact.
+     * @return (String) The name of the contact.
      * 
      */
     public Optional<String> name() {

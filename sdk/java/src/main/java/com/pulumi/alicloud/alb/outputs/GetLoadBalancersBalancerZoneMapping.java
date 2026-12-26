@@ -23,7 +23,7 @@ public final class GetLoadBalancersBalancerZoneMapping {
      */
     private String status;
     /**
-     * @return The ID of the vSwitch that corresponds to the zone.
+     * @return (String) The ID of the vSwitch that corresponds to the zone.
      * 
      */
     private String vswitchId;
@@ -49,7 +49,7 @@ public final class GetLoadBalancersBalancerZoneMapping {
         return this.status;
     }
     /**
-     * @return The ID of the vSwitch that corresponds to the zone.
+     * @return (String) The ID of the vSwitch that corresponds to the zone.
      * 
      */
     public String vswitchId() {

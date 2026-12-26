@@ -30,7 +30,6 @@ import (
 //	"fmt"
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/alb"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi-std/sdk/go/std"
@@ -51,21 +50,6 @@ import (
 //				return err
 //			}
 //			defaultGetResourceGroups, err := resourcemanager.GetResourceGroups(ctx, &resourcemanager.GetResourceGroupsArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
-//				AvailabilityZone: pulumi.StringRef(_default.Zones[0].Id),
-//				CpuCoreCount:     pulumi.IntRef(1),
-//				MemorySize:       pulumi.Float64Ref(2),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
-//				NameRegex: pulumi.StringRef("^ubuntu_18.*64"),
-//				Owners:    pulumi.StringRef("system"),
-//			}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -109,14 +93,6 @@ import (
 //				}
 //				defaultSwitch = append(defaultSwitch, __res)
 //			}
-//			defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
-//				SecurityGroupName: pulumi.String(name),
-//				Description:       pulumi.String(name),
-//				VpcId:             defaultNetwork.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
 //			defaultLoadBalancer, err := alb.NewLoadBalancer(ctx, "default", &alb.LoadBalancerArgs{
 //				VpcId:                defaultNetwork.ID(),
 //				AddressType:          pulumi.String("Internet"),
@@ -147,21 +123,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInstance, err := ecs.NewInstance(ctx, "default", &ecs.InstanceArgs{
-//				AvailabilityZone: pulumi.String(_default.Zones[0].Id),
-//				InstanceName:     pulumi.String(name),
-//				ImageId:          pulumi.String(defaultGetImages.Images[0].Id),
-//				InstanceType:     pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
-//				SecurityGroups: pulumi.StringArray{
-//					defaultSecurityGroup.ID(),
-//				},
-//				VswitchId: defaultSwitch[0].ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
 //			defaultServerGroup, err := alb.NewServerGroup(ctx, "default", &alb.ServerGroupArgs{
 //				Protocol:        pulumi.String("HTTP"),
+//				ServerGroupType: pulumi.String("Ip"),
 //				VpcId:           defaultNetwork.ID(),
 //				ServerGroupName: pulumi.String(name),
 //				ResourceGroupId: pulumi.String(defaultGetResourceGroups.Groups[0].Id),
@@ -192,10 +156,16 @@ import (
 //					&alb.ServerGroupServerArgs{
 //						Description: pulumi.String(name),
 //						Port:        pulumi.Int(80),
-//						ServerId:    defaultInstance.ID(),
-//						ServerIp:    defaultInstance.PrivateIp,
-//						ServerType:  pulumi.String("Ecs"),
-//						Weight:      pulumi.Int(10),
+//						ServerId: std.CidrhostOutput(ctx, std.CidrhostOutputArgs{
+//							Input: defaultSwitch[0].CidrBlock,
+//							Host:  pulumi.Int(2),
+//						}, nil).Result(),
+//						ServerIp: std.CidrhostOutput(ctx, std.CidrhostOutputArgs{
+//							Input: defaultSwitch[0].CidrBlock,
+//							Host:  pulumi.Int(2),
+//						}, nil).Result(),
+//						ServerType: pulumi.String("Ip"),
+//						Weight:     pulumi.Int(10),
 //					},
 //				},
 //			})
@@ -247,7 +217,9 @@ type Listener struct {
 	AccessLogRecordCustomizedHeadersEnabled pulumi.BoolPtrOutput `pulumi:"accessLogRecordCustomizedHeadersEnabled"`
 	// Xtrace Configuration Information. See `accessLogTracingConfig` below.
 	AccessLogTracingConfig ListenerAccessLogTracingConfigPtrOutput `pulumi:"accessLogTracingConfig"`
-	// The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+	// The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+	//
+	// > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
 	//
 	// Deprecated: Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
 	AclConfig ListenerAclConfigOutput `pulumi:"aclConfig"`
@@ -261,27 +233,33 @@ type Listener struct {
 	DefaultActions ListenerDefaultActionArrayOutput `pulumi:"defaultActions"`
 	// Whether to PreCheck only this request. Value:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
 	GzipEnabled pulumi.BoolOutput `pulumi:"gzipEnabled"`
-	// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
 	Http2Enabled pulumi.BoolOutput `pulumi:"http2Enabled"`
-	// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+	// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
 	IdleTimeout pulumi.IntOutput `pulumi:"idleTimeout"`
 	// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 	ListenerDescription pulumi.StringPtrOutput `pulumi:"listenerDescription"`
 	// The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
 	ListenerPort pulumi.IntOutput `pulumi:"listenerPort"`
-	// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+	// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
 	ListenerProtocol pulumi.StringOutput `pulumi:"listenerProtocol"`
 	// The SLB Instance Id.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
 	// Configuration Associated with the QuIC Listening See `quicConfig` below.
 	QuicConfig ListenerQuicConfigOutput `pulumi:"quicConfig"`
-	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 	RequestTimeout pulumi.IntOutput `pulumi:"requestTimeout"`
 	// Security Policy
 	SecurityPolicyId pulumi.StringOutput `pulumi:"securityPolicyId"`
-	// The Current IP Address of the Listened State
+	// The current status of the listener. Supported values:
+	// - `Provisioning`: Provisioning.
+	// - `Running`: Running.
+	// - `Configuring`: Configuring.
+	// - `Stopped`: Stopped.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -337,7 +315,9 @@ type listenerState struct {
 	AccessLogRecordCustomizedHeadersEnabled *bool `pulumi:"accessLogRecordCustomizedHeadersEnabled"`
 	// Xtrace Configuration Information. See `accessLogTracingConfig` below.
 	AccessLogTracingConfig *ListenerAccessLogTracingConfig `pulumi:"accessLogTracingConfig"`
-	// The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+	// The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+	//
+	// > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
 	//
 	// Deprecated: Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
 	AclConfig *ListenerAclConfig `pulumi:"aclConfig"`
@@ -351,27 +331,33 @@ type listenerState struct {
 	DefaultActions []ListenerDefaultAction `pulumi:"defaultActions"`
 	// Whether to PreCheck only this request. Value:
 	DryRun *bool `pulumi:"dryRun"`
-	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
 	GzipEnabled *bool `pulumi:"gzipEnabled"`
-	// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
 	Http2Enabled *bool `pulumi:"http2Enabled"`
-	// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+	// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
 	IdleTimeout *int `pulumi:"idleTimeout"`
 	// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 	ListenerDescription *string `pulumi:"listenerDescription"`
 	// The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
 	ListenerPort *int `pulumi:"listenerPort"`
-	// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+	// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
 	ListenerProtocol *string `pulumi:"listenerProtocol"`
 	// The SLB Instance Id.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
 	// Configuration Associated with the QuIC Listening See `quicConfig` below.
 	QuicConfig *ListenerQuicConfig `pulumi:"quicConfig"`
-	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// Security Policy
 	SecurityPolicyId *string `pulumi:"securityPolicyId"`
-	// The Current IP Address of the Listened State
+	// The current status of the listener. Supported values:
+	// - `Provisioning`: Provisioning.
+	// - `Running`: Running.
+	// - `Configuring`: Configuring.
+	// - `Stopped`: Stopped.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -386,7 +372,9 @@ type ListenerState struct {
 	AccessLogRecordCustomizedHeadersEnabled pulumi.BoolPtrInput
 	// Xtrace Configuration Information. See `accessLogTracingConfig` below.
 	AccessLogTracingConfig ListenerAccessLogTracingConfigPtrInput
-	// The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+	// The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+	//
+	// > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
 	//
 	// Deprecated: Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
 	AclConfig ListenerAclConfigPtrInput
@@ -400,27 +388,33 @@ type ListenerState struct {
 	DefaultActions ListenerDefaultActionArrayInput
 	// Whether to PreCheck only this request. Value:
 	DryRun pulumi.BoolPtrInput
-	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
 	GzipEnabled pulumi.BoolPtrInput
-	// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
 	Http2Enabled pulumi.BoolPtrInput
-	// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+	// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
 	IdleTimeout pulumi.IntPtrInput
 	// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 	ListenerDescription pulumi.StringPtrInput
 	// The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
 	ListenerPort pulumi.IntPtrInput
-	// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+	// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
 	ListenerProtocol pulumi.StringPtrInput
 	// The SLB Instance Id.
 	LoadBalancerId pulumi.StringPtrInput
 	// Configuration Associated with the QuIC Listening See `quicConfig` below.
 	QuicConfig ListenerQuicConfigPtrInput
-	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 	RequestTimeout pulumi.IntPtrInput
 	// Security Policy
 	SecurityPolicyId pulumi.StringPtrInput
-	// The Current IP Address of the Listened State
+	// The current status of the listener. Supported values:
+	// - `Provisioning`: Provisioning.
+	// - `Running`: Running.
+	// - `Configuring`: Configuring.
+	// - `Stopped`: Stopped.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -445,7 +439,9 @@ type listenerArgs struct {
 	AccessLogRecordCustomizedHeadersEnabled *bool `pulumi:"accessLogRecordCustomizedHeadersEnabled"`
 	// Xtrace Configuration Information. See `accessLogTracingConfig` below.
 	AccessLogTracingConfig *ListenerAccessLogTracingConfig `pulumi:"accessLogTracingConfig"`
-	// The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+	// The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+	//
+	// > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
 	//
 	// Deprecated: Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
 	AclConfig *ListenerAclConfig `pulumi:"aclConfig"`
@@ -459,27 +455,33 @@ type listenerArgs struct {
 	DefaultActions []ListenerDefaultAction `pulumi:"defaultActions"`
 	// Whether to PreCheck only this request. Value:
 	DryRun *bool `pulumi:"dryRun"`
-	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
 	GzipEnabled *bool `pulumi:"gzipEnabled"`
-	// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
 	Http2Enabled *bool `pulumi:"http2Enabled"`
-	// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+	// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
 	IdleTimeout *int `pulumi:"idleTimeout"`
 	// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 	ListenerDescription *string `pulumi:"listenerDescription"`
 	// The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
 	ListenerPort int `pulumi:"listenerPort"`
-	// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+	// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
 	ListenerProtocol string `pulumi:"listenerProtocol"`
 	// The SLB Instance Id.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// Configuration Associated with the QuIC Listening See `quicConfig` below.
 	QuicConfig *ListenerQuicConfig `pulumi:"quicConfig"`
-	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// Security Policy
 	SecurityPolicyId *string `pulumi:"securityPolicyId"`
-	// The Current IP Address of the Listened State
+	// The current status of the listener. Supported values:
+	// - `Provisioning`: Provisioning.
+	// - `Running`: Running.
+	// - `Configuring`: Configuring.
+	// - `Stopped`: Stopped.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -495,7 +497,9 @@ type ListenerArgs struct {
 	AccessLogRecordCustomizedHeadersEnabled pulumi.BoolPtrInput
 	// Xtrace Configuration Information. See `accessLogTracingConfig` below.
 	AccessLogTracingConfig ListenerAccessLogTracingConfigPtrInput
-	// The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+	// The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+	//
+	// > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
 	//
 	// Deprecated: Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
 	AclConfig ListenerAclConfigPtrInput
@@ -509,27 +513,33 @@ type ListenerArgs struct {
 	DefaultActions ListenerDefaultActionArrayInput
 	// Whether to PreCheck only this request. Value:
 	DryRun pulumi.BoolPtrInput
-	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
 	GzipEnabled pulumi.BoolPtrInput
-	// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+	// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
 	Http2Enabled pulumi.BoolPtrInput
-	// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+	// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
 	IdleTimeout pulumi.IntPtrInput
 	// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
 	ListenerDescription pulumi.StringPtrInput
 	// The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
 	ListenerPort pulumi.IntInput
-	// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+	// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
 	ListenerProtocol pulumi.StringInput
 	// The SLB Instance Id.
 	LoadBalancerId pulumi.StringInput
 	// Configuration Associated with the QuIC Listening See `quicConfig` below.
 	QuicConfig ListenerQuicConfigPtrInput
-	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+	// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 	RequestTimeout pulumi.IntPtrInput
 	// Security Policy
 	SecurityPolicyId pulumi.StringPtrInput
-	// The Current IP Address of the Listened State
+	// The current status of the listener. Supported values:
+	// - `Provisioning`: Provisioning.
+	// - `Running`: Running.
+	// - `Configuring`: Configuring.
+	// - `Stopped`: Stopped.
+	//
+	// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -636,7 +646,9 @@ func (o ListenerOutput) AccessLogTracingConfig() ListenerAccessLogTracingConfigP
 	return o.ApplyT(func(v *Listener) ListenerAccessLogTracingConfigPtrOutput { return v.AccessLogTracingConfig }).(ListenerAccessLogTracingConfigPtrOutput)
 }
 
-// The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+// The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+//
+// > **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
 //
 // Deprecated: Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.
 func (o ListenerOutput) AclConfig() ListenerAclConfigOutput {
@@ -668,17 +680,17 @@ func (o ListenerOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Listener) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
 func (o ListenerOutput) GzipEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Listener) pulumi.BoolOutput { return v.GzipEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+// Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
 func (o ListenerOutput) Http2Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Listener) pulumi.BoolOutput { return v.Http2Enabled }).(pulumi.BoolOutput)
 }
 
-// Specify the Connection Idle Timeout Value: 0~600 Seconds.
+// Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
 func (o ListenerOutput) IdleTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Listener) pulumi.IntOutput { return v.IdleTimeout }).(pulumi.IntOutput)
 }
@@ -693,7 +705,7 @@ func (o ListenerOutput) ListenerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *Listener) pulumi.IntOutput { return v.ListenerPort }).(pulumi.IntOutput)
 }
 
-// Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+// Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
 func (o ListenerOutput) ListenerProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.ListenerProtocol }).(pulumi.StringOutput)
 }
@@ -708,7 +720,7 @@ func (o ListenerOutput) QuicConfig() ListenerQuicConfigOutput {
 	return o.ApplyT(func(v *Listener) ListenerQuicConfigOutput { return v.QuicConfig }).(ListenerQuicConfigOutput)
 }
 
-// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+// The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
 func (o ListenerOutput) RequestTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Listener) pulumi.IntOutput { return v.RequestTimeout }).(pulumi.IntOutput)
 }
@@ -718,7 +730,13 @@ func (o ListenerOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// The Current IP Address of the Listened State
+// The current status of the listener. Supported values:
+// - `Provisioning`: Provisioning.
+// - `Running`: Running.
+// - `Configuring`: Configuring.
+// - `Stopped`: Stopped.
+//
+// > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
 func (o ListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

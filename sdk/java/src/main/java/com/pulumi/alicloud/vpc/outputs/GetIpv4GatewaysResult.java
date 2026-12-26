@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetIpv4GatewaysResult {
+    /**
+     * @return A list of Vpc Ipv4 Gateways.
+     * 
+     */
     private List<GetIpv4GatewaysGateway> gateways;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -21,14 +25,34 @@ public final class GetIpv4GatewaysResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The name of the IPv4 gateway.
+     * 
+     */
     private @Nullable String ipv4GatewayName;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Ipv4 Gateway names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The ID of the VPC associated with the IPv4 Gateway.
+     * 
+     */
     private @Nullable String vpcId;
 
     private GetIpv4GatewaysResult() {}
+    /**
+     * @return A list of Vpc Ipv4 Gateways.
+     * 
+     */
     public List<GetIpv4GatewaysGateway> gateways() {
         return this.gateways;
     }
@@ -42,21 +66,37 @@ public final class GetIpv4GatewaysResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The name of the IPv4 gateway.
+     * 
+     */
     public Optional<String> ipv4GatewayName() {
         return Optional.ofNullable(this.ipv4GatewayName);
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Ipv4 Gateway names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The ID of the VPC associated with the IPv4 Gateway.
+     * 
+     */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }

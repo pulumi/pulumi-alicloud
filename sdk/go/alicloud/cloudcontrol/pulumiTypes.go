@@ -14,17 +14,17 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetPricesPrice struct {
-	// Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+	// (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
 	Currency string `pulumi:"currency"`
-	// Discount
+	// (Float) Discount
 	DiscountPrice float64 `pulumi:"discountPrice"`
 	// Pricing Module Price Details
 	ModuleDetails []GetPricesPriceModuleDetail `pulumi:"moduleDetails"`
-	// Original Price
+	// (Float) Original Price
 	OriginalPrice float64 `pulumi:"originalPrice"`
 	// Offer Details
 	PromotionDetails []GetPricesPricePromotionDetail `pulumi:"promotionDetails"`
-	// Preferential price
+	// (Float) Preferential price
 	TradePrice float64 `pulumi:"tradePrice"`
 }
 
@@ -40,17 +40,17 @@ type GetPricesPriceInput interface {
 }
 
 type GetPricesPriceArgs struct {
-	// Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+	// (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
 	Currency pulumi.StringInput `pulumi:"currency"`
-	// Discount
+	// (Float) Discount
 	DiscountPrice pulumi.Float64Input `pulumi:"discountPrice"`
 	// Pricing Module Price Details
 	ModuleDetails GetPricesPriceModuleDetailArrayInput `pulumi:"moduleDetails"`
-	// Original Price
+	// (Float) Original Price
 	OriginalPrice pulumi.Float64Input `pulumi:"originalPrice"`
 	// Offer Details
 	PromotionDetails GetPricesPricePromotionDetailArrayInput `pulumi:"promotionDetails"`
-	// Preferential price
+	// (Float) Preferential price
 	TradePrice pulumi.Float64Input `pulumi:"tradePrice"`
 }
 
@@ -105,12 +105,12 @@ func (o GetPricesPriceOutput) ToGetPricesPriceOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+// (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
 func (o GetPricesPriceOutput) Currency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPricesPrice) string { return v.Currency }).(pulumi.StringOutput)
 }
 
-// Discount
+// (Float) Discount
 func (o GetPricesPriceOutput) DiscountPrice() pulumi.Float64Output {
 	return o.ApplyT(func(v GetPricesPrice) float64 { return v.DiscountPrice }).(pulumi.Float64Output)
 }
@@ -120,7 +120,7 @@ func (o GetPricesPriceOutput) ModuleDetails() GetPricesPriceModuleDetailArrayOut
 	return o.ApplyT(func(v GetPricesPrice) []GetPricesPriceModuleDetail { return v.ModuleDetails }).(GetPricesPriceModuleDetailArrayOutput)
 }
 
-// Original Price
+// (Float) Original Price
 func (o GetPricesPriceOutput) OriginalPrice() pulumi.Float64Output {
 	return o.ApplyT(func(v GetPricesPrice) float64 { return v.OriginalPrice }).(pulumi.Float64Output)
 }
@@ -130,7 +130,7 @@ func (o GetPricesPriceOutput) PromotionDetails() GetPricesPricePromotionDetailAr
 	return o.ApplyT(func(v GetPricesPrice) []GetPricesPricePromotionDetail { return v.PromotionDetails }).(GetPricesPricePromotionDetailArrayOutput)
 }
 
-// Preferential price
+// (Float) Preferential price
 func (o GetPricesPriceOutput) TradePrice() pulumi.Float64Output {
 	return o.ApplyT(func(v GetPricesPrice) float64 { return v.TradePrice }).(pulumi.Float64Output)
 }
@@ -156,17 +156,17 @@ func (o GetPricesPriceArrayOutput) Index(i pulumi.IntInput) GetPricesPriceOutput
 }
 
 type GetPricesPriceModuleDetail struct {
-	// Preferential price.
+	// (Float) Preferential price.
 	CostAfterDiscount float64 `pulumi:"costAfterDiscount"`
-	// Discount.
+	// (Float) Discount.
 	InvoiceDiscount float64 `pulumi:"invoiceDiscount"`
-	// Valuation Module Identification.
+	// (String) Valuation Module Identification.
 	ModuleCode string `pulumi:"moduleCode"`
-	// Pricing Module Name.
+	// (String) Pricing Module Name.
 	ModuleName string `pulumi:"moduleName"`
-	// Original Price.
+	// (Float) Original Price.
 	OriginalCost float64 `pulumi:"originalCost"`
-	// Price Type.
+	// (String) Price Type.
 	PriceType string `pulumi:"priceType"`
 }
 
@@ -182,17 +182,17 @@ type GetPricesPriceModuleDetailInput interface {
 }
 
 type GetPricesPriceModuleDetailArgs struct {
-	// Preferential price.
+	// (Float) Preferential price.
 	CostAfterDiscount pulumi.Float64Input `pulumi:"costAfterDiscount"`
-	// Discount.
+	// (Float) Discount.
 	InvoiceDiscount pulumi.Float64Input `pulumi:"invoiceDiscount"`
-	// Valuation Module Identification.
+	// (String) Valuation Module Identification.
 	ModuleCode pulumi.StringInput `pulumi:"moduleCode"`
-	// Pricing Module Name.
+	// (String) Pricing Module Name.
 	ModuleName pulumi.StringInput `pulumi:"moduleName"`
-	// Original Price.
+	// (Float) Original Price.
 	OriginalCost pulumi.Float64Input `pulumi:"originalCost"`
-	// Price Type.
+	// (String) Price Type.
 	PriceType pulumi.StringInput `pulumi:"priceType"`
 }
 
@@ -247,32 +247,32 @@ func (o GetPricesPriceModuleDetailOutput) ToGetPricesPriceModuleDetailOutputWith
 	return o
 }
 
-// Preferential price.
+// (Float) Preferential price.
 func (o GetPricesPriceModuleDetailOutput) CostAfterDiscount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetPricesPriceModuleDetail) float64 { return v.CostAfterDiscount }).(pulumi.Float64Output)
 }
 
-// Discount.
+// (Float) Discount.
 func (o GetPricesPriceModuleDetailOutput) InvoiceDiscount() pulumi.Float64Output {
 	return o.ApplyT(func(v GetPricesPriceModuleDetail) float64 { return v.InvoiceDiscount }).(pulumi.Float64Output)
 }
 
-// Valuation Module Identification.
+// (String) Valuation Module Identification.
 func (o GetPricesPriceModuleDetailOutput) ModuleCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPricesPriceModuleDetail) string { return v.ModuleCode }).(pulumi.StringOutput)
 }
 
-// Pricing Module Name.
+// (String) Pricing Module Name.
 func (o GetPricesPriceModuleDetailOutput) ModuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPricesPriceModuleDetail) string { return v.ModuleName }).(pulumi.StringOutput)
 }
 
-// Original Price.
+// (Float) Original Price.
 func (o GetPricesPriceModuleDetailOutput) OriginalCost() pulumi.Float64Output {
 	return o.ApplyT(func(v GetPricesPriceModuleDetail) float64 { return v.OriginalCost }).(pulumi.Float64Output)
 }
 
-// Price Type.
+// (String) Price Type.
 func (o GetPricesPriceModuleDetailOutput) PriceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPricesPriceModuleDetail) string { return v.PriceType }).(pulumi.StringOutput)
 }
@@ -298,11 +298,11 @@ func (o GetPricesPriceModuleDetailArrayOutput) Index(i pulumi.IntInput) GetPrice
 }
 
 type GetPricesPricePromotionDetail struct {
-	// Offer Description.
+	// (String) Offer Description.
 	PromotionDesc string `pulumi:"promotionDesc"`
-	// Offer logo.
+	// (Int) Offer logo.
 	PromotionId int `pulumi:"promotionId"`
-	// Offer Name.
+	// (String) Offer Name.
 	PromotionName string `pulumi:"promotionName"`
 }
 
@@ -318,11 +318,11 @@ type GetPricesPricePromotionDetailInput interface {
 }
 
 type GetPricesPricePromotionDetailArgs struct {
-	// Offer Description.
+	// (String) Offer Description.
 	PromotionDesc pulumi.StringInput `pulumi:"promotionDesc"`
-	// Offer logo.
+	// (Int) Offer logo.
 	PromotionId pulumi.IntInput `pulumi:"promotionId"`
-	// Offer Name.
+	// (String) Offer Name.
 	PromotionName pulumi.StringInput `pulumi:"promotionName"`
 }
 
@@ -377,17 +377,17 @@ func (o GetPricesPricePromotionDetailOutput) ToGetPricesPricePromotionDetailOutp
 	return o
 }
 
-// Offer Description.
+// (String) Offer Description.
 func (o GetPricesPricePromotionDetailOutput) PromotionDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPricesPricePromotionDetail) string { return v.PromotionDesc }).(pulumi.StringOutput)
 }
 
-// Offer logo.
+// (Int) Offer logo.
 func (o GetPricesPricePromotionDetailOutput) PromotionId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPricesPricePromotionDetail) int { return v.PromotionId }).(pulumi.IntOutput)
 }
 
-// Offer Name.
+// (String) Offer Name.
 func (o GetPricesPricePromotionDetailOutput) PromotionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPricesPricePromotionDetail) string { return v.PromotionName }).(pulumi.StringOutput)
 }
@@ -413,11 +413,11 @@ func (o GetPricesPricePromotionDetailArrayOutput) Index(i pulumi.IntInput) GetPr
 }
 
 type GetProductsProduct struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ProductCode string `pulumi:"productCode"`
-	// The name of the resource
+	// (String) The name of the resource
 	ProductName string `pulumi:"productName"`
 }
 
@@ -433,11 +433,11 @@ type GetProductsProductInput interface {
 }
 
 type GetProductsProductArgs struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
-	// The name of the resource
+	// (String) The name of the resource
 	ProductName pulumi.StringInput `pulumi:"productName"`
 }
 
@@ -492,17 +492,17 @@ func (o GetProductsProductOutput) ToGetProductsProductOutputWithContext(ctx cont
 	return o
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetProductsProductOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetProductsProductOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// The name of the resource
+// (String) The name of the resource
 func (o GetProductsProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.ProductName }).(pulumi.StringOutput)
 }
@@ -528,45 +528,45 @@ func (o GetProductsProductArrayOutput) Index(i pulumi.IntInput) GetProductsProdu
 }
 
 type GetResourceTypesType struct {
-	// Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+	// (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
 	CreateOnlyProperties []string `pulumi:"createOnlyProperties"`
-	// Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+	// (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
 	DeleteOnlyProperties []string `pulumi:"deleteOnlyProperties"`
-	// A collection of attributes that can be used as the filter parameter during the list operation.
+	// (List) A collection of attributes that can be used as the filter parameter during the list operation.
 	FilterProperties []string `pulumi:"filterProperties"`
-	// Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+	// (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
 	GetOnlyProperties []string `pulumi:"getOnlyProperties"`
-	// The collection of properties returned by the query.
+	// (List) The collection of properties returned by the query.
 	GetResponseProperties []string `pulumi:"getResponseProperties"`
 	// Supported resource operation information (including RAM permissions).
 	Handlers GetResourceTypesTypeHandlers `pulumi:"handlers"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Basic information about the resource type.
 	Infos []GetResourceTypesTypeInfo `pulumi:"infos"`
-	// Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+	// (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
 	ListOnlyProperties []string `pulumi:"listOnlyProperties"`
-	// Enumerates the returned property collection.
+	// (List) Enumerates the returned property collection.
 	ListResponseProperties []string `pulumi:"listResponseProperties"`
-	// Resource ID
+	// (String) Resource ID
 	PrimaryIdentifier string `pulumi:"primaryIdentifier"`
 	// Product Code.
 	Product string `pulumi:"product"`
-	// Resource attribute definition, where key is the attribute name and value is the attribute details.
+	// (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
 	Properties string `pulumi:"properties"`
-	// A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+	// (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
 	PublicProperties []string `pulumi:"publicProperties"`
-	// A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+	// (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
 	ReadOnlyProperties []string `pulumi:"readOnlyProperties"`
-	// Resource creation required parameter collection.
+	// (List) Resource creation required parameter collection.
 	Requireds []string `pulumi:"requireds"`
-	// The resource type.
+	// (String) The resource type.
 	ResourceType string `pulumi:"resourceType"`
-	// A collection of sensitive attributes, such as passwords.
+	// (List) A collection of sensitive attributes, such as passwords.
 	SensitiveInfoProperties []string `pulumi:"sensitiveInfoProperties"`
-	// Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+	// (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
 	UpdateOnlyProperties []string `pulumi:"updateOnlyProperties"`
-	// A collection of properties that can be modified.
+	// (List) A collection of properties that can be modified.
 	UpdateTypeProperties []string `pulumi:"updateTypeProperties"`
 }
 
@@ -582,45 +582,45 @@ type GetResourceTypesTypeInput interface {
 }
 
 type GetResourceTypesTypeArgs struct {
-	// Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+	// (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
 	CreateOnlyProperties pulumi.StringArrayInput `pulumi:"createOnlyProperties"`
-	// Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+	// (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
 	DeleteOnlyProperties pulumi.StringArrayInput `pulumi:"deleteOnlyProperties"`
-	// A collection of attributes that can be used as the filter parameter during the list operation.
+	// (List) A collection of attributes that can be used as the filter parameter during the list operation.
 	FilterProperties pulumi.StringArrayInput `pulumi:"filterProperties"`
-	// Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+	// (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
 	GetOnlyProperties pulumi.StringArrayInput `pulumi:"getOnlyProperties"`
-	// The collection of properties returned by the query.
+	// (List) The collection of properties returned by the query.
 	GetResponseProperties pulumi.StringArrayInput `pulumi:"getResponseProperties"`
 	// Supported resource operation information (including RAM permissions).
 	Handlers GetResourceTypesTypeHandlersInput `pulumi:"handlers"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Basic information about the resource type.
 	Infos GetResourceTypesTypeInfoArrayInput `pulumi:"infos"`
-	// Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+	// (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
 	ListOnlyProperties pulumi.StringArrayInput `pulumi:"listOnlyProperties"`
-	// Enumerates the returned property collection.
+	// (List) Enumerates the returned property collection.
 	ListResponseProperties pulumi.StringArrayInput `pulumi:"listResponseProperties"`
-	// Resource ID
+	// (String) Resource ID
 	PrimaryIdentifier pulumi.StringInput `pulumi:"primaryIdentifier"`
 	// Product Code.
 	Product pulumi.StringInput `pulumi:"product"`
-	// Resource attribute definition, where key is the attribute name and value is the attribute details.
+	// (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
 	Properties pulumi.StringInput `pulumi:"properties"`
-	// A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+	// (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
 	PublicProperties pulumi.StringArrayInput `pulumi:"publicProperties"`
-	// A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+	// (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
 	ReadOnlyProperties pulumi.StringArrayInput `pulumi:"readOnlyProperties"`
-	// Resource creation required parameter collection.
+	// (List) Resource creation required parameter collection.
 	Requireds pulumi.StringArrayInput `pulumi:"requireds"`
-	// The resource type.
+	// (String) The resource type.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// A collection of sensitive attributes, such as passwords.
+	// (List) A collection of sensitive attributes, such as passwords.
 	SensitiveInfoProperties pulumi.StringArrayInput `pulumi:"sensitiveInfoProperties"`
-	// Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+	// (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
 	UpdateOnlyProperties pulumi.StringArrayInput `pulumi:"updateOnlyProperties"`
-	// A collection of properties that can be modified.
+	// (List) A collection of properties that can be modified.
 	UpdateTypeProperties pulumi.StringArrayInput `pulumi:"updateTypeProperties"`
 }
 
@@ -675,27 +675,27 @@ func (o GetResourceTypesTypeOutput) ToGetResourceTypesTypeOutputWithContext(ctx 
 	return o
 }
 
-// Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+// (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
 func (o GetResourceTypesTypeOutput) CreateOnlyProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.CreateOnlyProperties }).(pulumi.StringArrayOutput)
 }
 
-// Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+// (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
 func (o GetResourceTypesTypeOutput) DeleteOnlyProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.DeleteOnlyProperties }).(pulumi.StringArrayOutput)
 }
 
-// A collection of attributes that can be used as the filter parameter during the list operation.
+// (List) A collection of attributes that can be used as the filter parameter during the list operation.
 func (o GetResourceTypesTypeOutput) FilterProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.FilterProperties }).(pulumi.StringArrayOutput)
 }
 
-// Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+// (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
 func (o GetResourceTypesTypeOutput) GetOnlyProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.GetOnlyProperties }).(pulumi.StringArrayOutput)
 }
 
-// The collection of properties returned by the query.
+// (List) The collection of properties returned by the query.
 func (o GetResourceTypesTypeOutput) GetResponseProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.GetResponseProperties }).(pulumi.StringArrayOutput)
 }
@@ -705,7 +705,7 @@ func (o GetResourceTypesTypeOutput) Handlers() GetResourceTypesTypeHandlersOutpu
 	return o.ApplyT(func(v GetResourceTypesType) GetResourceTypesTypeHandlers { return v.Handlers }).(GetResourceTypesTypeHandlersOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetResourceTypesTypeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesType) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -715,17 +715,17 @@ func (o GetResourceTypesTypeOutput) Infos() GetResourceTypesTypeInfoArrayOutput 
 	return o.ApplyT(func(v GetResourceTypesType) []GetResourceTypesTypeInfo { return v.Infos }).(GetResourceTypesTypeInfoArrayOutput)
 }
 
-// Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+// (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
 func (o GetResourceTypesTypeOutput) ListOnlyProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.ListOnlyProperties }).(pulumi.StringArrayOutput)
 }
 
-// Enumerates the returned property collection.
+// (List) Enumerates the returned property collection.
 func (o GetResourceTypesTypeOutput) ListResponseProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.ListResponseProperties }).(pulumi.StringArrayOutput)
 }
 
-// Resource ID
+// (String) Resource ID
 func (o GetResourceTypesTypeOutput) PrimaryIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesType) string { return v.PrimaryIdentifier }).(pulumi.StringOutput)
 }
@@ -735,42 +735,42 @@ func (o GetResourceTypesTypeOutput) Product() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesType) string { return v.Product }).(pulumi.StringOutput)
 }
 
-// Resource attribute definition, where key is the attribute name and value is the attribute details.
+// (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
 func (o GetResourceTypesTypeOutput) Properties() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesType) string { return v.Properties }).(pulumi.StringOutput)
 }
 
-// A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+// (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
 func (o GetResourceTypesTypeOutput) PublicProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.PublicProperties }).(pulumi.StringArrayOutput)
 }
 
-// A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+// (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
 func (o GetResourceTypesTypeOutput) ReadOnlyProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.ReadOnlyProperties }).(pulumi.StringArrayOutput)
 }
 
-// Resource creation required parameter collection.
+// (List) Resource creation required parameter collection.
 func (o GetResourceTypesTypeOutput) Requireds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.Requireds }).(pulumi.StringArrayOutput)
 }
 
-// The resource type.
+// (String) The resource type.
 func (o GetResourceTypesTypeOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesType) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// A collection of sensitive attributes, such as passwords.
+// (List) A collection of sensitive attributes, such as passwords.
 func (o GetResourceTypesTypeOutput) SensitiveInfoProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.SensitiveInfoProperties }).(pulumi.StringArrayOutput)
 }
 
-// Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+// (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
 func (o GetResourceTypesTypeOutput) UpdateOnlyProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.UpdateOnlyProperties }).(pulumi.StringArrayOutput)
 }
 
-// A collection of properties that can be modified.
+// (List) A collection of properties that can be modified.
 func (o GetResourceTypesTypeOutput) UpdateTypeProperties() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesType) []string { return v.UpdateTypeProperties }).(pulumi.StringArrayOutput)
 }
@@ -884,7 +884,7 @@ func (o GetResourceTypesTypeHandlersOutput) Updates() GetResourceTypesTypeHandle
 }
 
 type GetResourceTypesTypeHandlersCreate struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
@@ -900,7 +900,7 @@ type GetResourceTypesTypeHandlersCreateInput interface {
 }
 
 type GetResourceTypesTypeHandlersCreateArgs struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
@@ -955,7 +955,7 @@ func (o GetResourceTypesTypeHandlersCreateOutput) ToGetResourceTypesTypeHandlers
 	return o
 }
 
-// The collection of required RAM permission information.
+// (List) The collection of required RAM permission information.
 func (o GetResourceTypesTypeHandlersCreateOutput) Permissions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeHandlersCreate) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
@@ -981,7 +981,7 @@ func (o GetResourceTypesTypeHandlersCreateArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetResourceTypesTypeHandlersDelete struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
@@ -997,7 +997,7 @@ type GetResourceTypesTypeHandlersDeleteInput interface {
 }
 
 type GetResourceTypesTypeHandlersDeleteArgs struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
@@ -1052,7 +1052,7 @@ func (o GetResourceTypesTypeHandlersDeleteOutput) ToGetResourceTypesTypeHandlers
 	return o
 }
 
-// The collection of required RAM permission information.
+// (List) The collection of required RAM permission information.
 func (o GetResourceTypesTypeHandlersDeleteOutput) Permissions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeHandlersDelete) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
@@ -1078,7 +1078,7 @@ func (o GetResourceTypesTypeHandlersDeleteArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetResourceTypesTypeHandlersGet struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
@@ -1094,7 +1094,7 @@ type GetResourceTypesTypeHandlersGetInput interface {
 }
 
 type GetResourceTypesTypeHandlersGetArgs struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
@@ -1149,7 +1149,7 @@ func (o GetResourceTypesTypeHandlersGetOutput) ToGetResourceTypesTypeHandlersGet
 	return o
 }
 
-// The collection of required RAM permission information.
+// (List) The collection of required RAM permission information.
 func (o GetResourceTypesTypeHandlersGetOutput) Permissions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeHandlersGet) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
@@ -1175,7 +1175,7 @@ func (o GetResourceTypesTypeHandlersGetArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetResourceTypesTypeHandlersList struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
@@ -1191,7 +1191,7 @@ type GetResourceTypesTypeHandlersListInput interface {
 }
 
 type GetResourceTypesTypeHandlersListArgs struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
@@ -1246,7 +1246,7 @@ func (o GetResourceTypesTypeHandlersListOutput) ToGetResourceTypesTypeHandlersLi
 	return o
 }
 
-// The collection of required RAM permission information.
+// (List) The collection of required RAM permission information.
 func (o GetResourceTypesTypeHandlersListOutput) Permissions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeHandlersList) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
@@ -1272,7 +1272,7 @@ func (o GetResourceTypesTypeHandlersListArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetResourceTypesTypeHandlersUpdate struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
@@ -1288,7 +1288,7 @@ type GetResourceTypesTypeHandlersUpdateInput interface {
 }
 
 type GetResourceTypesTypeHandlersUpdateArgs struct {
-	// The collection of required RAM permission information.
+	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
@@ -1343,7 +1343,7 @@ func (o GetResourceTypesTypeHandlersUpdateOutput) ToGetResourceTypesTypeHandlers
 	return o
 }
 
-// The collection of required RAM permission information.
+// (List) The collection of required RAM permission information.
 func (o GetResourceTypesTypeHandlersUpdateOutput) Permissions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeHandlersUpdate) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
@@ -1369,13 +1369,13 @@ func (o GetResourceTypesTypeHandlersUpdateArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetResourceTypesTypeInfo struct {
-	// Payment formpaid (paid)(free).
+	// (String) Payment formpaid (paid)(free).
 	ChargeType string `pulumi:"chargeType"`
-	// Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+	// (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
 	DeliveryScope string `pulumi:"deliveryScope"`
-	// Resource type description.
+	// (String) Resource type description.
 	Description string `pulumi:"description"`
-	// The resource type name.
+	// (String) The resource type name.
 	Title string `pulumi:"title"`
 }
 
@@ -1391,13 +1391,13 @@ type GetResourceTypesTypeInfoInput interface {
 }
 
 type GetResourceTypesTypeInfoArgs struct {
-	// Payment formpaid (paid)(free).
+	// (String) Payment formpaid (paid)(free).
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+	// (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
 	DeliveryScope pulumi.StringInput `pulumi:"deliveryScope"`
-	// Resource type description.
+	// (String) Resource type description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The resource type name.
+	// (String) The resource type name.
 	Title pulumi.StringInput `pulumi:"title"`
 }
 
@@ -1452,22 +1452,22 @@ func (o GetResourceTypesTypeInfoOutput) ToGetResourceTypesTypeInfoOutputWithCont
 	return o
 }
 
-// Payment formpaid (paid)(free).
+// (String) Payment formpaid (paid)(free).
 func (o GetResourceTypesTypeInfoOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeInfo) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+// (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
 func (o GetResourceTypesTypeInfoOutput) DeliveryScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeInfo) string { return v.DeliveryScope }).(pulumi.StringOutput)
 }
 
-// Resource type description.
+// (String) Resource type description.
 func (o GetResourceTypesTypeInfoOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeInfo) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The resource type name.
+// (String) The resource type name.
 func (o GetResourceTypesTypeInfoOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResourceTypesTypeInfo) string { return v.Title }).(pulumi.StringOutput)
 }

@@ -60,7 +60,7 @@ class GetAgentsResult:
     @pulumi.getter(name="agentName")
     def agent_name(self) -> _builtins.str:
         """
-        The agent Name.
+        (String) The agent Name.
         """
         return pulumi.get(self, "agent_name")
 
@@ -68,7 +68,7 @@ class GetAgentsResult:
     @pulumi.getter
     def agents(self) -> Sequence['outputs.GetAgentsAgentResult']:
         """
-        A list of availability zones. Each element contains the following attributes:
+        A list of availability zones.
         """
         return pulumi.get(self, "agents")
 
@@ -83,6 +83,9 @@ class GetAgentsResult:
     @_builtins.property
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of chatbot agents IDs.
+        """
         return pulumi.get(self, "ids")
 
     @_builtins.property
@@ -94,7 +97,7 @@ class GetAgentsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of chatbot agents names.
+        (List) A list of chatbot agents names.
         """
         return pulumi.get(self, "names")
 
@@ -140,7 +143,7 @@ def get_agents(agent_name: Optional[_builtins.str] = None,
     """
     This data source provides the Chatbot Agents of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.203.0+.
+    > **NOTE:** Available since v1.203.0+.
 
     ## Example Usage
 
@@ -185,7 +188,7 @@ def get_agents_output(agent_name: pulumi.Input[Optional[_builtins.str]] = None,
     """
     This data source provides the Chatbot Agents of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.203.0+.
+    > **NOTE:** Available since v1.203.0+.
 
     ## Example Usage
 

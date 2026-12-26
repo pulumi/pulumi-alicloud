@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.203.0+.
+// > **NOTE:** Available since v1.203.0+.
 //
 // ## Example Usage
 //
@@ -60,6 +60,7 @@ func GetBaseInstances(ctx *pulumi.Context, args *GetBaseInstancesArgs, opts ...p
 
 // A collection of arguments for invoking getBaseInstances.
 type GetBaseInstancesArgs struct {
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of Instance IDs.
 	Ids []string `pulumi:"ids"`
@@ -77,7 +78,7 @@ type GetBaseInstancesArgs struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The filter keyword for the query list.
 	SearchKey *string `pulumi:"searchKey"`
-	// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+	// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
 	Status *string `pulumi:"status"`
 }
 
@@ -85,19 +86,25 @@ type GetBaseInstancesArgs struct {
 type GetBaseInstancesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id              string                     `pulumi:"id"`
-	Ids             []string                   `pulumi:"ids"`
-	InstanceId      *string                    `pulumi:"instanceId"`
-	InstanceName    *string                    `pulumi:"instanceName"`
-	Instances       []GetBaseInstancesInstance `pulumi:"instances"`
-	NameRegex       *string                    `pulumi:"nameRegex"`
-	Names           []string                   `pulumi:"names"`
-	OutputFile      *string                    `pulumi:"outputFile"`
-	PageNumber      *int                       `pulumi:"pageNumber"`
-	PageSize        *int                       `pulumi:"pageSize"`
-	ResourceGroupId *string                    `pulumi:"resourceGroupId"`
-	SearchKey       *string                    `pulumi:"searchKey"`
-	Status          *string                    `pulumi:"status"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) OceanBase cluster ID.
+	InstanceId *string `pulumi:"instanceId"`
+	// (String) OceanBase cluster name.
+	InstanceName *string `pulumi:"instanceName"`
+	// A list of Ocean Base Instances.
+	Instances []GetBaseInstancesInstance `pulumi:"instances"`
+	NameRegex *string                    `pulumi:"nameRegex"`
+	// (List) A list of Instance names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	PageNumber *int     `pulumi:"pageNumber"`
+	PageSize   *int     `pulumi:"pageSize"`
+	// (String) The ID of the enterprise resource group to which the instance resides.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	SearchKey       *string `pulumi:"searchKey"`
+	// (String) The status of the resource.
+	Status *string `pulumi:"status"`
 }
 
 func GetBaseInstancesOutput(ctx *pulumi.Context, args GetBaseInstancesOutputArgs, opts ...pulumi.InvokeOption) GetBaseInstancesResultOutput {
@@ -107,6 +114,7 @@ func GetBaseInstancesOutput(ctx *pulumi.Context, args GetBaseInstancesOutputArgs
 
 // A collection of arguments for invoking getBaseInstances.
 type GetBaseInstancesOutputArgs struct {
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of Instance IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -124,7 +132,7 @@ type GetBaseInstancesOutputArgs struct {
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
 	// The filter keyword for the query list.
 	SearchKey pulumi.StringPtrInput `pulumi:"searchKey"`
-	// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+	// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -160,14 +168,17 @@ func (o GetBaseInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) OceanBase cluster ID.
 func (o GetBaseInstancesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
+// (String) OceanBase cluster name.
 func (o GetBaseInstancesResultOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) *string { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
+// A list of Ocean Base Instances.
 func (o GetBaseInstancesResultOutput) Instances() GetBaseInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) []GetBaseInstancesInstance { return v.Instances }).(GetBaseInstancesInstanceArrayOutput)
 }
@@ -176,6 +187,7 @@ func (o GetBaseInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Instance names.
 func (o GetBaseInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -192,6 +204,7 @@ func (o GetBaseInstancesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
+// (String) The ID of the enterprise resource group to which the instance resides.
 func (o GetBaseInstancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -200,6 +213,7 @@ func (o GetBaseInstancesResultOutput) SearchKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) *string { return v.SearchKey }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of the resource.
 func (o GetBaseInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaseInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

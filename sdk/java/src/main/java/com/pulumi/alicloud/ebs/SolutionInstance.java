@@ -151,14 +151,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ebs/solutionInstance:SolutionInstance")
 public class SolutionInstance extends com.pulumi.resources.CustomResource {
     /**
-     * Solution Instance Creation Time.
+     * (String) Solution Instance Creation Time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Solution Instance Creation Time.
+     * @return (String) Solution Instance Creation Time.
      * 
      */
     public Output<String> createTime() {
@@ -235,14 +235,14 @@ public class SolutionInstance extends com.pulumi.resources.CustomResource {
         return this.solutionInstanceName;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

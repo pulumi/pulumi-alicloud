@@ -130,14 +130,14 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
         return Codegen.optional(this.cidrMask);
     }
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     public Output<String> createTime() {
@@ -145,7 +145,7 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
     }
     /**
      * The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Export(name="ipamPoolAllocationDescription", refs={String.class}, tree="[0]")
@@ -153,7 +153,7 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
 
     /**
      * @return The description of the ipam pool alloctaion.
-     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Output<Optional<String>> ipamPoolAllocationDescription() {
@@ -161,7 +161,7 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
     }
     /**
      * The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     @Export(name="ipamPoolAllocationName", refs={String.class}, tree="[0]")
@@ -169,7 +169,7 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
 
     /**
      * @return The name of the ipam pool allocation.
-     * It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> ipamPoolAllocationName() {
@@ -190,7 +190,7 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
         return this.ipamPoolId;
     }
     /**
-     * When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+     * (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
      * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      * 
      */
@@ -198,7 +198,7 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
     private Output<String> regionId;
 
     /**
-     * @return When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
+     * @return (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.
      * When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      * 
      */
@@ -206,14 +206,14 @@ public class IpamIpamPoolAllocation extends com.pulumi.resources.CustomResource 
         return this.regionId;
     }
     /**
-     * The status of the instance. Value:
+     * (String) The status of the instance. Value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the instance. Value:
+     * @return (String) The status of the instance. Value:
      * 
      */
     public Output<String> status() {

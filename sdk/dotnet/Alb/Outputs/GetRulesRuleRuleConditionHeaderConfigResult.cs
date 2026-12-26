@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleConditionHeaderConfigResult
     {
         /// <summary>
-        /// The key of the query string.
+        /// (String) The key of the response header field.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Add one or more IP addresses or IP address segments.
+        /// (List) Add one or more IP addresses or IP address segments.
         /// </summary>
         public readonly ImmutableArray<string> Values;
 

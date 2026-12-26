@@ -64,7 +64,7 @@ export interface GetSlotsResult {
     readonly outputFile?: string;
     readonly resourceGroupId?: string;
     /**
-     * A list of Rds Replication Slots. Each element contains the following attributes:
+     * A list of Rds Replication Slots.
      */
     readonly slots: outputs.rds.GetSlotsSlot[];
 }

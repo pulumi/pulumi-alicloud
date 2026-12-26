@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FileSystemRecycleBin {
     /**
-     * @return Recycle Bin open time
+     * @return (String) Recycle Bin open time
      * 
      */
     private @Nullable String enableTime;
@@ -23,12 +23,12 @@ public final class FileSystemRecycleBin {
      */
     private @Nullable Integer reservedDays;
     /**
-     * @return Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+     * @return (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
      * 
      */
     private @Nullable Integer secondarySize;
     /**
-     * @return The amount of files stored in the Recycle Bin. Unit: Byte.
+     * @return (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
      * 
      */
     private @Nullable Integer size;
@@ -40,7 +40,7 @@ public final class FileSystemRecycleBin {
 
     private FileSystemRecycleBin() {}
     /**
-     * @return Recycle Bin open time
+     * @return (String) Recycle Bin open time
      * 
      */
     public Optional<String> enableTime() {
@@ -54,14 +54,14 @@ public final class FileSystemRecycleBin {
         return Optional.ofNullable(this.reservedDays);
     }
     /**
-     * @return Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+     * @return (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
      * 
      */
     public Optional<Integer> secondarySize() {
         return Optional.ofNullable(this.secondarySize);
     }
     /**
-     * @return The amount of files stored in the Recycle Bin. Unit: Byte.
+     * @return (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
      * 
      */
     public Optional<Integer> size() {

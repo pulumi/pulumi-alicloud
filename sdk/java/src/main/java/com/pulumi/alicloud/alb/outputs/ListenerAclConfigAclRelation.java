@@ -17,7 +17,13 @@ public final class ListenerAclConfigAclRelation {
      */
     private @Nullable String aclId;
     /**
-     * @return The Current IP Address of the Listened State
+     * @return The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     private @Nullable String status;
@@ -31,7 +37,13 @@ public final class ListenerAclConfigAclRelation {
         return Optional.ofNullable(this.aclId);
     }
     /**
-     * @return The Current IP Address of the Listened State
+     * @return The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     public Optional<String> status() {

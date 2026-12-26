@@ -16,17 +16,17 @@ import java.util.Objects;
 @CustomType
 public final class GetAcceleratorsAccelerator {
     /**
-     * @return The ID of the GA instance to query.
+     * @return (String) The ID of the GA instance to query.
      * 
      */
     private String acceleratorId;
     /**
-     * @return The Name of the GA instance.
+     * @return (String) The Name of the GA instance.
      * 
      */
     private String acceleratorName;
     /**
-     * @return Bandwidth value of cross-domain acceleration package.
+     * @return (Int) Bandwidth value of cross-domain acceleration package.
      * 
      */
     private Integer bandwidth;
@@ -43,7 +43,7 @@ public final class GetAcceleratorsAccelerator {
      */
     private List<GetAcceleratorsAcceleratorBasicBandwidthPackage> basicBandwidthPackages;
     /**
-     * @return The cloud enterprise network instance ID bound to the global acceleration instance.
+     * @return (String) The cloud enterprise network instance ID bound to the global acceleration instance.
      * 
      */
     private String cenId;
@@ -53,43 +53,47 @@ public final class GetAcceleratorsAccelerator {
      */
     private List<GetAcceleratorsAcceleratorCrossDomainBandwidthPackage> crossDomainBandwidthPackages;
     /**
-     * @return DDoS high-defense instance ID that is unbound from the global acceleration instance.
+     * @return (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
      * 
      */
     private String ddosId;
     /**
-     * @return Descriptive information of the global acceleration instance.
+     * @return (String) Descriptive information of the global acceleration instance.
      * 
      */
     private String description;
     /**
-     * @return CNAME address assigned by Global Acceleration instance.
+     * @return (String) CNAME address assigned by Global Acceleration instance.
      * 
      */
     private String dnsName;
     /**
-     * @return Time when the global acceleration instance expires.
+     * @return (Int) Time when the global acceleration instance expires.
      * 
      */
     private Integer expiredTime;
     /**
-     * @return The ID of the Accelerator.
+     * @return (String) The ID of the Accelerator.
      * 
      */
     private String id;
+    /**
+     * @return The IP set configuration of the GA instance.
+     * 
+     */
     private List<GetAcceleratorsAcceleratorIpSetConfig> ipSetConfigs;
     /**
-     * @return The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
+     * @return (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `paymentType` values on the `alicloud.ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
      * 
      */
     private String paymentType;
     /**
-     * @return CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+     * @return (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
      * 
      */
     private String secondDnsName;
     /**
-     * @return The instance type of the GA instance.
+     * @return (String) The instance type of the GA instance.
      * 
      */
     private String spec;
@@ -101,21 +105,21 @@ public final class GetAcceleratorsAccelerator {
 
     private GetAcceleratorsAccelerator() {}
     /**
-     * @return The ID of the GA instance to query.
+     * @return (String) The ID of the GA instance to query.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return The Name of the GA instance.
+     * @return (String) The Name of the GA instance.
      * 
      */
     public String acceleratorName() {
         return this.acceleratorName;
     }
     /**
-     * @return Bandwidth value of cross-domain acceleration package.
+     * @return (Int) Bandwidth value of cross-domain acceleration package.
      * 
      */
     public Integer bandwidth() {
@@ -138,7 +142,7 @@ public final class GetAcceleratorsAccelerator {
         return this.basicBandwidthPackages;
     }
     /**
-     * @return The cloud enterprise network instance ID bound to the global acceleration instance.
+     * @return (String) The cloud enterprise network instance ID bound to the global acceleration instance.
      * 
      */
     public String cenId() {
@@ -152,59 +156,63 @@ public final class GetAcceleratorsAccelerator {
         return this.crossDomainBandwidthPackages;
     }
     /**
-     * @return DDoS high-defense instance ID that is unbound from the global acceleration instance.
+     * @return (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
      * 
      */
     public String ddosId() {
         return this.ddosId;
     }
     /**
-     * @return Descriptive information of the global acceleration instance.
+     * @return (String) Descriptive information of the global acceleration instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return CNAME address assigned by Global Acceleration instance.
+     * @return (String) CNAME address assigned by Global Acceleration instance.
      * 
      */
     public String dnsName() {
         return this.dnsName;
     }
     /**
-     * @return Time when the global acceleration instance expires.
+     * @return (Int) Time when the global acceleration instance expires.
      * 
      */
     public Integer expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the Accelerator.
+     * @return (String) The ID of the Accelerator.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return The IP set configuration of the GA instance.
+     * 
+     */
     public List<GetAcceleratorsAcceleratorIpSetConfig> ipSetConfigs() {
         return this.ipSetConfigs;
     }
     /**
-     * @return The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
+     * @return (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `paymentType` values on the `alicloud.ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+     * @return (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
      * 
      */
     public String secondDnsName() {
         return this.secondDnsName;
     }
     /**
-     * @return The instance type of the GA instance.
+     * @return (String) The instance type of the GA instance.
      * 
      */
     public String spec() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsDeploymentSetsSetResult
     {
         /// <summary>
-        /// The time when the deployment set was created.
+        /// (String) The time when the deployment set was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Deployment Set.
+        /// (String) The ID of the Deployment Set.
         /// </summary>
         public readonly string DeploymentSetId;
         /// <summary>
@@ -26,31 +26,31 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string DeploymentSetName;
         /// <summary>
-        /// The description of the deployment set.
+        /// (String) The description of the deployment set.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The deployment domain.
+        /// (String) The deployment domain.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The deployment granularity.
+        /// (String) The deployment granularity.
         /// </summary>
         public readonly string Granularity;
         /// <summary>
-        /// The ID of the Deployment Set.
+        /// (String) The ID of the Deployment Set.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The number of instances in the deployment set.
+        /// (Int) The number of instances in the deployment set.
         /// </summary>
         public readonly int InstanceAmount;
         /// <summary>
-        /// The IDs of the instances in the deployment set.
+        /// (List) The IDs of the instances in the deployment set.
         /// </summary>
         public readonly ImmutableArray<string> InstanceIds;
         /// <summary>
-        /// The deployment strategy.
+        /// The deployment strategy. Valid values: `Availability`.
         /// </summary>
         public readonly string Strategy;
 

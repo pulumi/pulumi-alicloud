@@ -18,13 +18,13 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
     public static final EcsImageComponentArgs Empty = new EcsImageComponentArgs();
 
     /**
-     * The component type. Supports mirrored build components and test components.
+     * The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
      * 
      * Value range:
      * - Build
      * - Test
      * 
-     * Default value: Build.
+     * Default value: `Build`.
      * 
      * &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
      * 
@@ -33,13 +33,13 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> componentType;
 
     /**
-     * @return The component type. Supports mirrored build components and test components.
+     * @return The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
      * 
      * Value range:
      * - Build
      * - Test
      * 
-     * Default value: Build.
+     * Default value: `Build`.
      * 
      * &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
      * 
@@ -51,7 +51,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
     /**
      * The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
      * 
-     * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+     * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
      * 
      */
     @Import(name="componentVersion")
@@ -60,7 +60,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
     /**
      * @return The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
      * 
-     * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+     * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
      * 
      */
     public Optional<Output<String>> componentVersion() {
@@ -100,7 +100,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
     /**
      * The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
      * 
-     * &gt; **NOTE:**  When &#39;Name&#39; is not set, the &#39;ImageComponentId&#39; return value is used by default.
+     * &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
      * 
      */
     @Import(name="imageComponentName")
@@ -109,7 +109,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
     /**
      * @return The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
      * 
-     * &gt; **NOTE:**  When &#39;Name&#39; is not set, the &#39;ImageComponentId&#39; return value is used by default.
+     * &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
      * 
      */
     public Optional<Output<String>> imageComponentName() {
@@ -132,26 +132,26 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The operating system supported by the component.
+     * The operating system supported by the component. Valid values: `Linux`, `Windows`.
      * 
      * Value range:
      * - Linux
      * - Windows
      * 
-     * Default value: Linux.
+     * Default value: `Linux`.
      * 
      */
     @Import(name="systemType")
     private @Nullable Output<String> systemType;
 
     /**
-     * @return The operating system supported by the component.
+     * @return The operating system supported by the component. Valid values: `Linux`, `Windows`.
      * 
      * Value range:
      * - Linux
      * - Windows
      * 
-     * Default value: Linux.
+     * Default value: `Linux`.
      * 
      */
     public Optional<Output<String>> systemType() {
@@ -205,13 +205,13 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param componentType The component type. Supports mirrored build components and test components.
+         * @param componentType The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
          * 
          * Value range:
          * - Build
          * - Test
          * 
-         * Default value: Build.
+         * Default value: `Build`.
          * 
          * &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
          * 
@@ -224,13 +224,13 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param componentType The component type. Supports mirrored build components and test components.
+         * @param componentType The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
          * 
          * Value range:
          * - Build
          * - Test
          * 
-         * Default value: Build.
+         * Default value: `Build`.
          * 
          * &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
          * 
@@ -244,7 +244,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         /**
          * @param componentVersion The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
          * 
-         * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+         * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         /**
          * @param componentVersion The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
          * 
-         * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+         * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         /**
          * @param imageComponentName The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
          * 
-         * &gt; **NOTE:**  When &#39;Name&#39; is not set, the &#39;ImageComponentId&#39; return value is used by default.
+         * &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         /**
          * @param imageComponentName The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
          * 
-         * &gt; **NOTE:**  When &#39;Name&#39; is not set, the &#39;ImageComponentId&#39; return value is used by default.
+         * &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
          * 
          * @return builder
          * 
@@ -355,13 +355,13 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param systemType The operating system supported by the component.
+         * @param systemType The operating system supported by the component. Valid values: `Linux`, `Windows`.
          * 
          * Value range:
          * - Linux
          * - Windows
          * 
-         * Default value: Linux.
+         * Default value: `Linux`.
          * 
          * @return builder
          * 
@@ -372,13 +372,13 @@ public final class EcsImageComponentArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param systemType The operating system supported by the component.
+         * @param systemType The operating system supported by the component. Valid values: `Linux`, `Windows`.
          * 
          * Value range:
          * - Linux
          * - Windows
          * 
-         * Default value: Linux.
+         * Default value: `Linux`.
          * 
          * @return builder
          * 

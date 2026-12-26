@@ -46,15 +46,15 @@ export function getZones(args?: GetZonesArgs, opts?: pulumi.InvokeOptions): Prom
  */
 export interface GetZonesArgs {
     /**
-     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
      */
     category?: string;
     /**
-     * The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+     * The DB instance storage space required by the user. Valid values: `cloudAuto`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `cloudSsd`, `generalEssd`, `localSsd`.
      */
     dbInstanceStorageType?: string;
     /**
-     * Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+     * Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      */
     engine?: string;
     /**
@@ -66,7 +66,7 @@ export interface GetZonesArgs {
      */
     instanceChargeType?: string;
     /**
-     * It has been deprecated from version 1.137.0 and using `multiZone` instead.
+     * It has been deprecated from version 1.137.0 and using `multiZone` instead. Default Value: `false`.
      *
      * @deprecated It has been deprecated from version 1.137.0 and using `multiZone` instead.
      */
@@ -94,7 +94,7 @@ export interface GetZonesResult {
      */
     readonly id: string;
     /**
-     * A list of zone IDs.
+     * (List) A list of zone IDs.
      */
     readonly ids: string[];
     readonly instanceChargeType?: string;
@@ -105,7 +105,7 @@ export interface GetZonesResult {
     readonly multiZone?: boolean;
     readonly outputFile?: string;
     /**
-     * A list of availability zones. Each element contains the following attributes:
+     * A list of availability zones.
      */
     readonly zones: outputs.rds.GetZonesZone[];
 }
@@ -149,15 +149,15 @@ export function getZonesOutput(args?: GetZonesOutputArgs, opts?: pulumi.InvokeOu
  */
 export interface GetZonesOutputArgs {
     /**
-     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+     * The DB instance storage space required by the user. Valid values: `cloudAuto`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `cloudSsd`, `generalEssd`, `localSsd`.
      */
     dbInstanceStorageType?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+     * Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -169,7 +169,7 @@ export interface GetZonesOutputArgs {
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
-     * It has been deprecated from version 1.137.0 and using `multiZone` instead.
+     * It has been deprecated from version 1.137.0 and using `multiZone` instead. Default Value: `false`.
      *
      * @deprecated It has been deprecated from version 1.137.0 and using `multiZone` instead.
      */

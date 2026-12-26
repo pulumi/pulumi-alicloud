@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetLoadBalancersBalancerLoadBalancerOperationLockResult
     {
         /// <summary>
-        /// The Locking of the Reasons.
+        /// (String) The Locking of the Reasons.
         /// </summary>
         public readonly string LockReason;
         /// <summary>
-        /// The Locking of the Type.
+        /// (String) The Locking of the Type.
         /// </summary>
         public readonly string LockType;
 

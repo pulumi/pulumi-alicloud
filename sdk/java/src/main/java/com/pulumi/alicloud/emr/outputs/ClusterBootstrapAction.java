@@ -17,22 +17,22 @@ public final class ClusterBootstrapAction {
      */
     private @Nullable String arg;
     /**
-     * @return bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: &#34;FAILED_BLOCKED
+     * @return bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
      * 
      */
     private @Nullable String executionFailStrategy;
     /**
-     * @return bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: &#34;BEFORE_INSTALL&#34;.
+     * @return bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
      * 
      */
     private @Nullable String executionMoment;
     /**
-     * @return bootstrap action execution target, you can specify the host group name, e.g. &#34;coreGroup&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
+     * @return bootstrap action execution target, you can specify the host group name, e.g. &#34;`coreGroup`&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
      * 
      */
     private @Nullable String executionTarget;
     /**
-     * @return The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, &#34;-&#34;, &#34;_&#34;.
+     * @return bootstrap action name.
      * 
      */
     private @Nullable String name;
@@ -51,28 +51,28 @@ public final class ClusterBootstrapAction {
         return Optional.ofNullable(this.arg);
     }
     /**
-     * @return bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: &#34;FAILED_BLOCKED
+     * @return bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
      * 
      */
     public Optional<String> executionFailStrategy() {
         return Optional.ofNullable(this.executionFailStrategy);
     }
     /**
-     * @return bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: &#34;BEFORE_INSTALL&#34;.
+     * @return bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
      * 
      */
     public Optional<String> executionMoment() {
         return Optional.ofNullable(this.executionMoment);
     }
     /**
-     * @return bootstrap action execution target, you can specify the host group name, e.g. &#34;coreGroup&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
+     * @return bootstrap action execution target, you can specify the host group name, e.g. &#34;`coreGroup`&#34;. If this is not specified, the bootstrap action execution target is whole cluster.
      * 
      */
     public Optional<String> executionTarget() {
         return Optional.ofNullable(this.executionTarget);
     }
     /**
-     * @return The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, &#34;-&#34;, &#34;_&#34;.
+     * @return bootstrap action name.
      * 
      */
     public Optional<String> name() {

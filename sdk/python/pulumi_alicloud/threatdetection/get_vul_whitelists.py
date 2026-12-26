@@ -79,7 +79,7 @@ class GetVulWhitelistsResult:
     @pulumi.getter
     def whitelists(self) -> Sequence['outputs.GetVulWhitelistsWhitelistResult']:
         """
-        A list of Vul Whitelist Entries. Each element contains the following attributes:
+        A list of Vul Whitelist Entries.
         """
         return pulumi.get(self, "whitelists")
 
@@ -106,7 +106,7 @@ def get_vul_whitelists(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -147,7 +147,7 @@ def get_vul_whitelists_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_
     """
     This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 

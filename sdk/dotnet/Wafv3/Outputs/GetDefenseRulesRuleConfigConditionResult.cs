@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigConditionResult
     {
         /// <summary>
-        /// Match field.
+        /// (String) Match field.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Logical character.
+        /// (String) Logical character.
         /// </summary>
         public readonly string OpValue;
         /// <summary>
-        /// The characteristics of the statistical object.
+        /// (String) The characteristics of the statistical object.
         /// </summary>
         public readonly string SubKey;
         /// <summary>
-        /// Match the content and fill in the corresponding content as needed.
+        /// (String) Match the content and fill in the corresponding content as needed.
         /// </summary>
         public readonly string Values;
 

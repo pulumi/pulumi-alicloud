@@ -63,7 +63,7 @@ class GetEcsKeyPairsResult:
     @pulumi.getter(name="fingerPrint")
     def finger_print(self) -> Optional[_builtins.str]:
         """
-        The fingerprint of the Key Pair.
+        (String) The fingerprint of the Key Pair.
         """
         return pulumi.get(self, "finger_print")
 
@@ -85,7 +85,7 @@ class GetEcsKeyPairsResult:
     @_utilities.deprecated("""Field `key_pairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.""")
     def key_pairs(self) -> Sequence['outputs.GetEcsKeyPairsKeyPairResult']:
         """
-        (Deprecated since v1.121.0) A list of Ecs Key Pairs. Each element contains the following attributes:
+        (Deprecated since v1.121.0) A list of Ecs Key Pairs.
         """
         return pulumi.get(self, "key_pairs")
 
@@ -98,7 +98,7 @@ class GetEcsKeyPairsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Key Pair names.
+        (List) A list of Key Pair names.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ class GetEcsKeyPairsResult:
     @pulumi.getter
     def pairs(self) -> Sequence['outputs.GetEcsKeyPairsPairResult']:
         """
-        A list of Ecs Key Pairs. Each element contains the following attributes:
+        A list of Ecs Key Pairs.
         """
         return pulumi.get(self, "pairs")
 
@@ -119,7 +119,7 @@ class GetEcsKeyPairsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -127,7 +127,7 @@ class GetEcsKeyPairsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the Key Pair.
+        (Map) The tags of the Key Pair.
         """
         return pulumi.get(self, "tags")
 

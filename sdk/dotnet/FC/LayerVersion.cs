@@ -84,19 +84,19 @@ namespace Pulumi.AliCloud.FC
     public partial class LayerVersion : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The access mode of Layer Version.
+        /// (String) The access mode of Layer Version.
         /// </summary>
         [Output("acl")]
         public Output<string> Acl { get; private set; } = null!;
 
         /// <summary>
-        /// The arn of Layer Version.
+        /// (String) The arn of Layer Version.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The checksum of the layer code package.
+        /// (String) The checksum of the layer code package.
         /// </summary>
         [Output("codeCheckSum")]
         public Output<string> CodeCheckSum { get; private set; } = null!;
@@ -120,13 +120,13 @@ namespace Pulumi.AliCloud.FC
         public Output<string> LayerName { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the OSS bucket that stores the ZIP package of the function code.
+        /// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `ZipFile`.
         /// </summary>
         [Output("ossBucketName")]
         public Output<string?> OssBucketName { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the OSS object (ZIP package) that contains the function code.
+        /// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `ZipFile`.
         /// </summary>
         [Output("ossObjectName")]
         public Output<string?> OssObjectName { get; private set; } = null!;
@@ -138,13 +138,13 @@ namespace Pulumi.AliCloud.FC
         public Output<bool?> SkipDestroy { get; private set; } = null!;
 
         /// <summary>
-        /// The version of Layer Version.
+        /// (String) The version of Layer Version.
         /// </summary>
         [Output("version")]
         public Output<string> Version { get; private set; } = null!;
 
         /// <summary>
-        /// The ZIP package of the function code that is encoded in the Base64 format.
+        /// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `OssObjectName` and `OssBucketName`.
         /// 
         /// &gt; **NOTE:** `ZipFile` and `OssBucketName`, `OssObjectName` cannot be used together.
         /// </summary>
@@ -222,13 +222,13 @@ namespace Pulumi.AliCloud.FC
         public Input<string> LayerName { get; set; } = null!;
 
         /// <summary>
-        /// The name of the OSS bucket that stores the ZIP package of the function code.
+        /// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `ZipFile`.
         /// </summary>
         [Input("ossBucketName")]
         public Input<string>? OssBucketName { get; set; }
 
         /// <summary>
-        /// The name of the OSS object (ZIP package) that contains the function code.
+        /// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `ZipFile`.
         /// </summary>
         [Input("ossObjectName")]
         public Input<string>? OssObjectName { get; set; }
@@ -240,7 +240,7 @@ namespace Pulumi.AliCloud.FC
         public Input<bool>? SkipDestroy { get; set; }
 
         /// <summary>
-        /// The ZIP package of the function code that is encoded in the Base64 format.
+        /// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `OssObjectName` and `OssBucketName`.
         /// 
         /// &gt; **NOTE:** `ZipFile` and `OssBucketName`, `OssObjectName` cannot be used together.
         /// </summary>
@@ -256,19 +256,19 @@ namespace Pulumi.AliCloud.FC
     public sealed class LayerVersionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The access mode of Layer Version.
+        /// (String) The access mode of Layer Version.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
 
         /// <summary>
-        /// The arn of Layer Version.
+        /// (String) The arn of Layer Version.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The checksum of the layer code package.
+        /// (String) The checksum of the layer code package.
         /// </summary>
         [Input("codeCheckSum")]
         public Input<string>? CodeCheckSum { get; set; }
@@ -298,13 +298,13 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? LayerName { get; set; }
 
         /// <summary>
-        /// The name of the OSS bucket that stores the ZIP package of the function code.
+        /// The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `ZipFile`.
         /// </summary>
         [Input("ossBucketName")]
         public Input<string>? OssBucketName { get; set; }
 
         /// <summary>
-        /// The name of the OSS object (ZIP package) that contains the function code.
+        /// The name of the OSS object (ZIP package) that contains the function code. It conflicts with `ZipFile`.
         /// </summary>
         [Input("ossObjectName")]
         public Input<string>? OssObjectName { get; set; }
@@ -316,13 +316,13 @@ namespace Pulumi.AliCloud.FC
         public Input<bool>? SkipDestroy { get; set; }
 
         /// <summary>
-        /// The version of Layer Version.
+        /// (String) The version of Layer Version.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
 
         /// <summary>
-        /// The ZIP package of the function code that is encoded in the Base64 format.
+        /// The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `OssObjectName` and `OssBucketName`.
         /// 
         /// &gt; **NOTE:** `ZipFile` and `OssBucketName`, `OssObjectName` cannot be used together.
         /// </summary>

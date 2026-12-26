@@ -123,17 +123,17 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
     }
 
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      */
     declare public readonly acl: pulumi.Output<string>;
     /**
      * How to upgrade the minor version of the instance. Valid values:
-     * * **Auto**: automatically upgrade the minor version.
-     * * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+     * * `Auto`: automatically upgrade the minor version.
+     * * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
      */
     declare public readonly autoUpgradeMinorVersion: pulumi.Output<string>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of sslAction is Open, the default value of this parameter is aliyun. Value range:
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `sslAction` is Open, the default value of this parameter is aliyun. Value range:
      * * **aliyun**: using cloud certificates.
      * * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
      */
@@ -143,7 +143,7 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
      */
     declare public readonly certificate: pulumi.Output<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of clientCaEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `clientCaEnabled` is 1, this parameter must be configured.
      */
     declare public readonly clientCaCert: pulumi.Output<string | undefined>;
     /**
@@ -151,7 +151,7 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
      */
     declare public readonly clientCaEnabled: pulumi.Output<number | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of clientCrlEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `clientCrlEnabled` is 1, this parameter must be configured.
      */
     declare public readonly clientCertRevocationList: pulumi.Output<string | undefined>;
     /**
@@ -159,15 +159,15 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
      */
     declare public readonly clientCrlEnabled: pulumi.Output<number | undefined>;
     /**
-     * The time at which ApsaraDB RDS collects the statistics of the new instance.
+     * The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
      * * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
      * * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
      *
-     * > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+     * > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
      */
     declare public readonly collectStatMode: pulumi.Output<string>;
     /**
-     * The database connection address.
+     * (String) The database connection address.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -190,11 +190,6 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
     declare public readonly dbInstanceStorage: pulumi.Output<number>;
     /**
      * The type of storage media that is used for the new instance. Valid values:
-     * * **local_ssd**: local SSDs.
-     * * **cloud_ssd**: standard SSDs.
-     * * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-     * * **cloud_essd2**: ESSDs of PL2.
-     * * **cloud_essd3**: ESSDs of PL3.
      */
     declare public readonly dbInstanceStorageType: pulumi.Output<string>;
     /**
@@ -230,7 +225,10 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
      */
     declare public readonly encryptionKey: pulumi.Output<string | undefined>;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
      */
     declare public readonly engine: pulumi.Output<string>;
     /**
@@ -242,19 +240,19 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      */
     declare public readonly forceRestart: pulumi.Output<boolean | undefined>;
     /**
      * The high availability mode. Valid values:
-     * * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-     * * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+     * * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+     * * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
      */
     declare public readonly haMode: pulumi.Output<string>;
     /**
      * The network type of the instance. Valid values:
-     * * **Classic**: Classic Network.
-     * * **VPC**: VPC.
+     * * `Classic`: Classic Network.
+     * * `VPC`: VPC.
      */
     declare public readonly instanceNetworkType: pulumi.Output<string>;
     /**
@@ -292,11 +290,16 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
      */
     declare public readonly privateKey: pulumi.Output<string | undefined>;
     /**
-     * The released keep policy.
+     * The retention policy for archived backups after the instance is released. Supported values:
+     * - `None`: Does not retain any archived backup.
+     * - `Lastest`: Retains the last archived backup.
+     * - `All`: Retains all archived backups.
+     *
+     * Only RDS MySQL instances that use high-performance local disks support this parameter.
      */
     declare public readonly releasedKeepPolicy: pulumi.Output<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      */
     declare public readonly replicationAcl: pulumi.Output<string>;
     /**
@@ -339,13 +342,6 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
     declare public readonly sslEnabled: pulumi.Output<number>;
     /**
      * Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-     * * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-     * * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-     * * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-     * * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-     * * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-     * * The data migration does not interrupt your workloads on the original instance.
-     * * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
      */
     declare public readonly switchOver: pulumi.Output<string>;
     /**
@@ -354,15 +350,15 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
     declare public readonly switchTime: pulumi.Output<string | undefined>;
     /**
      * The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-     * * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-     * * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+     * * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+     * * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
      */
     declare public readonly switchTimeMode: pulumi.Output<string | undefined>;
     /**
      * [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-     * * **Sync**: strong synchronization.
-     * * **Semi-sync**: Semi-synchronous.
-     * * **Async**: asynchronous.
+     * * `Sync`: strong synchronization.
+     * * `Semi-sync`: Semi-synchronous.
+     * * `Async`: asynchronous.
      *
      * > **NOTE:** SQL Server 2017 cluster version is currently not supported.
      */
@@ -370,13 +366,13 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
     /**
      * The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
      *
-     * > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+     * > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
      */
     declare public readonly targetMajorVersion: pulumi.Output<string>;
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      */
     declare public readonly tcpConnectionType: pulumi.Output<string>;
     /**
@@ -569,17 +565,17 @@ export class RdsUpgradeDbInstance extends pulumi.CustomResource {
  */
 export interface RdsUpgradeDbInstanceState {
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      */
     acl?: pulumi.Input<string | undefined>;
     /**
      * How to upgrade the minor version of the instance. Valid values:
-     * * **Auto**: automatically upgrade the minor version.
-     * * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+     * * `Auto`: automatically upgrade the minor version.
+     * * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
      */
     autoUpgradeMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of sslAction is Open, the default value of this parameter is aliyun. Value range:
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `sslAction` is Open, the default value of this parameter is aliyun. Value range:
      * * **aliyun**: using cloud certificates.
      * * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
      */
@@ -589,7 +585,7 @@ export interface RdsUpgradeDbInstanceState {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of clientCaEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `clientCaEnabled` is 1, this parameter must be configured.
      */
     clientCaCert?: pulumi.Input<string | undefined>;
     /**
@@ -597,7 +593,7 @@ export interface RdsUpgradeDbInstanceState {
      */
     clientCaEnabled?: pulumi.Input<number | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of clientCrlEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `clientCrlEnabled` is 1, this parameter must be configured.
      */
     clientCertRevocationList?: pulumi.Input<string | undefined>;
     /**
@@ -605,15 +601,15 @@ export interface RdsUpgradeDbInstanceState {
      */
     clientCrlEnabled?: pulumi.Input<number | undefined>;
     /**
-     * The time at which ApsaraDB RDS collects the statistics of the new instance.
+     * The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
      * * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
      * * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
      *
-     * > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+     * > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
      */
     collectStatMode?: pulumi.Input<string | undefined>;
     /**
-     * The database connection address.
+     * (String) The database connection address.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -636,11 +632,6 @@ export interface RdsUpgradeDbInstanceState {
     dbInstanceStorage?: pulumi.Input<number | undefined>;
     /**
      * The type of storage media that is used for the new instance. Valid values:
-     * * **local_ssd**: local SSDs.
-     * * **cloud_ssd**: standard SSDs.
-     * * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-     * * **cloud_essd2**: ESSDs of PL2.
-     * * **cloud_essd3**: ESSDs of PL3.
      */
     dbInstanceStorageType?: pulumi.Input<string | undefined>;
     /**
@@ -676,7 +667,10 @@ export interface RdsUpgradeDbInstanceState {
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -688,19 +682,19 @@ export interface RdsUpgradeDbInstanceState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      */
     forceRestart?: pulumi.Input<boolean | undefined>;
     /**
      * The high availability mode. Valid values:
-     * * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-     * * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+     * * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+     * * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
      */
     haMode?: pulumi.Input<string | undefined>;
     /**
      * The network type of the instance. Valid values:
-     * * **Classic**: Classic Network.
-     * * **VPC**: VPC.
+     * * `Classic`: Classic Network.
+     * * `VPC`: VPC.
      */
     instanceNetworkType?: pulumi.Input<string | undefined>;
     /**
@@ -738,11 +732,16 @@ export interface RdsUpgradeDbInstanceState {
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * The released keep policy.
+     * The retention policy for archived backups after the instance is released. Supported values:
+     * - `None`: Does not retain any archived backup.
+     * - `Lastest`: Retains the last archived backup.
+     * - `All`: Retains all archived backups.
+     *
+     * Only RDS MySQL instances that use high-performance local disks support this parameter.
      */
     releasedKeepPolicy?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      */
     replicationAcl?: pulumi.Input<string | undefined>;
     /**
@@ -785,13 +784,6 @@ export interface RdsUpgradeDbInstanceState {
     sslEnabled?: pulumi.Input<number | undefined>;
     /**
      * Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-     * * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-     * * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-     * * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-     * * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-     * * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-     * * The data migration does not interrupt your workloads on the original instance.
-     * * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
      */
     switchOver?: pulumi.Input<string | undefined>;
     /**
@@ -800,15 +792,15 @@ export interface RdsUpgradeDbInstanceState {
     switchTime?: pulumi.Input<string | undefined>;
     /**
      * The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-     * * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-     * * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+     * * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+     * * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
      */
     switchTimeMode?: pulumi.Input<string | undefined>;
     /**
      * [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-     * * **Sync**: strong synchronization.
-     * * **Semi-sync**: Semi-synchronous.
-     * * **Async**: asynchronous.
+     * * `Sync`: strong synchronization.
+     * * `Semi-sync`: Semi-synchronous.
+     * * `Async`: asynchronous.
      *
      * > **NOTE:** SQL Server 2017 cluster version is currently not supported.
      */
@@ -816,13 +808,13 @@ export interface RdsUpgradeDbInstanceState {
     /**
      * The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
      *
-     * > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+     * > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
      */
     targetMajorVersion?: pulumi.Input<string | undefined>;
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      */
     tcpConnectionType?: pulumi.Input<string | undefined>;
     /**
@@ -858,17 +850,17 @@ export interface RdsUpgradeDbInstanceState {
  */
 export interface RdsUpgradeDbInstanceArgs {
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. This parameter indicates the authentication method. It is allowed only when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      */
     acl?: pulumi.Input<string | undefined>;
     /**
      * How to upgrade the minor version of the instance. Valid values:
-     * * **Auto**: automatically upgrade the minor version.
-     * * **Manual**: It is not automatically upgraded. It is only mandatory when the current version is offline.
+     * * `Auto`: automatically upgrade the minor version.
+     * * `Manual`: It is not automatically upgraded. It is only mandatory when the current version is offline.
      */
     autoUpgradeMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of sslAction is Open, the default value of this parameter is aliyun. Value range:
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the certificate type. When the value of `sslAction` is Open, the default value of this parameter is aliyun. Value range:
      * * **aliyun**: using cloud certificates.
      * * **custom**: use a custom certificate. Valid values: `aliyun`, `custom`.
      */
@@ -878,7 +870,7 @@ export interface RdsUpgradeDbInstanceArgs {
      */
     certificate?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of clientCaEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the public key of the client certification authority. If the value of `clientCaEnabled` is 1, this parameter must be configured.
      */
     clientCaCert?: pulumi.Input<string | undefined>;
     /**
@@ -886,7 +878,7 @@ export interface RdsUpgradeDbInstanceArgs {
      */
     clientCaEnabled?: pulumi.Input<number | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of clientCrlEnabled is 1, this parameter must be configured.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, which indicates that the client revokes the certificate file. If the value of `clientCrlEnabled` is 1, this parameter must be configured.
      */
     clientCertRevocationList?: pulumi.Input<string | undefined>;
     /**
@@ -894,11 +886,11 @@ export interface RdsUpgradeDbInstanceArgs {
      */
     clientCrlEnabled?: pulumi.Input<number | undefined>;
     /**
-     * The time at which ApsaraDB RDS collects the statistics of the new instance.
+     * The time at which ApsaraDB RDS collects the statistics of the new instance. Valid values: `Before`, `After`.
      * * **Before**: ApsaraDB RDS collects the statistics of the new instance before the switchover to ensure service stability. If the original instance contains a large amount of data, the upgrade may require a long period of time.
      * * **After**: ApsaraDB RDS collects the statistics of the new instance after the switchover to accelerate the upgrade. If you access tables for which no statistics are generated, the query plans that you specify may be inaccurately executed. In addition, your database service may be unavailable during peak hours.
      *
-     * > **NOTE** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
+     * > **NOTE:** If you set the SwitchOver parameter to false, the value Before specifies that ApsaraDB RDS collects the statistics of the new instance before the new instance starts to process read and write requests, and the value After specifies that ApsaraDB RDS collects the statistics of the new instance after the new instance starts to process read and write requests.
      */
     collectStatMode: pulumi.Input<string>;
     /**
@@ -921,11 +913,6 @@ export interface RdsUpgradeDbInstanceArgs {
     dbInstanceStorage: pulumi.Input<number>;
     /**
      * The type of storage media that is used for the new instance. Valid values:
-     * * **local_ssd**: local SSDs.
-     * * **cloud_ssd**: standard SSDs.
-     * * **cloud_essd**: enhanced SSDs (ESSDs) of performance level 1 (PL1).
-     * * **cloud_essd2**: ESSDs of PL2.
-     * * **cloud_essd3**: ESSDs of PL3.
      */
     dbInstanceStorageType: pulumi.Input<string>;
     /**
@@ -961,7 +948,10 @@ export interface RdsUpgradeDbInstanceArgs {
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -973,19 +963,19 @@ export interface RdsUpgradeDbInstanceArgs {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      */
     forceRestart?: pulumi.Input<boolean | undefined>;
     /**
      * The high availability mode. Valid values:
-     * * **RPO**: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
-     * * **RTO**: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
+     * * `RPO`: Data persistence is preferred. The instance preferentially ensures data reliability to minimize data loss. Use this mode if you have higher requirements on data consistency.
+     * * `RTO`: Instance availability is preferred. The instance restores services as soon as possible to ensure availability. Use this mode if you have higher requirements on service availability.
      */
     haMode?: pulumi.Input<string | undefined>;
     /**
      * The network type of the instance. Valid values:
-     * * **Classic**: Classic Network.
-     * * **VPC**: VPC.
+     * * `Classic`: Classic Network.
+     * * `VPC`: VPC.
      */
     instanceNetworkType: pulumi.Input<string>;
     /**
@@ -1023,11 +1013,16 @@ export interface RdsUpgradeDbInstanceArgs {
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * The released keep policy.
+     * The retention policy for archived backups after the instance is released. Supported values:
+     * - `None`: Does not retain any archived backup.
+     * - `Lastest`: Retains the last archived backup.
+     * - `All`: Retains all archived backups.
+     *
+     * Only RDS MySQL instances that use high-performance local disks support this parameter.
      */
     releasedKeepPolicy?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert` and `perfer` and `verify-ca` and `verify-full (supported by RDS PostgreSQL above 12)`.
+     * This parameter is only supported by the RDS PostgreSQL cloud disk version, indicating the authentication method of the replication permission. It is only allowed when the public key of the client certificate authority is enabled. Valid values: `cert`, `perfer`, `verify-ca`, `verify-full`.
      */
     replicationAcl?: pulumi.Input<string | undefined>;
     /**
@@ -1070,13 +1065,6 @@ export interface RdsUpgradeDbInstanceArgs {
     sslEnabled?: pulumi.Input<number | undefined>;
     /**
      * Specifies whether ApsaraDB RDS automatically switches your workloads over to the new instance after data is migrated to the new instance. Valid values:
-     * * **true**: ApsaraDB RDS automatically switches workloads over to the new instance. If you set this parameter to true, you must take note of the following information:
-     * * After the switchover is complete, you cannot roll your workloads back to the original instance. Proceed with caution.
-     * * During the switchover, the original instance processes only read requests. You must perform the switchover during off-peak hours.
-     * * If read-only instances are attached to the original instance, you can set this parameter only to false. In this case, the read-only instances that are attached to the original instance cannot be cloned. After the upgrade is complete, you must create read-only instances for the new instance.
-     * * **false**: ApsaraDB RDS does not automatically switch your workloads over to the new instance. Before you perform an upgrade, we recommend that you set this parameter to false to test whether the new major engine version is compatible with your workloads. If you set this parameter to false, you must take note of the following information:
-     * * The data migration does not interrupt your workloads on the original instance.
-     * * After data is migrated to the new instance, you must update the endpoint configuration on your application. This update requires you to replace the endpoint of the original instance with the endpoint of the new instance. For more information about how to view the endpoint of an instance, see [View and change the internal and public endpoints and port numbers of an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/doc-detail/96788.htm).
      */
     switchOver: pulumi.Input<string>;
     /**
@@ -1085,15 +1073,15 @@ export interface RdsUpgradeDbInstanceArgs {
     switchTime?: pulumi.Input<string | undefined>;
     /**
      * The time at which ApsaraDB RDS switches your workloads over to the new instance. This parameter is used together with the SwitchOver parameter and takes effect only when you set the SwitchOver parameter to true. Valid values:
-     * * **Immediate**: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
-     * * **MaintainTime**: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
+     * * `Immediate`: After data is migrated to the new instance, ApsaraDB RDS immediately switches your workloads over to the new instance.
+     * * `MaintainTime`: After data is migrated to the new instance, ApsaraDB RDS switches your workloads over to the new instance during the maintenance window that you specify. You can call the [ModifyDBInstanceMaintainTime](https://www.alibabacloud.com/help/doc-detail/26249.htm) operation to change the maintenance window of an instance.
      */
     switchTimeMode?: pulumi.Input<string | undefined>;
     /**
      * [The data replication mode](https://www.alibabacloud.com/help/doc-detail/96055.htm). Valid values:
-     * * **Sync**: strong synchronization.
-     * * **Semi-sync**: Semi-synchronous.
-     * * **Async**: asynchronous.
+     * * `Sync`: strong synchronization.
+     * * `Semi-sync`: Semi-synchronous.
+     * * `Async`: asynchronous.
      *
      * > **NOTE:** SQL Server 2017 cluster version is currently not supported.
      */
@@ -1101,13 +1089,13 @@ export interface RdsUpgradeDbInstanceArgs {
     /**
      * The major engine version of the new instance. The value of this parameter must be the major engine version on which an upgrade check is performed.
      *
-     * > **NOTE** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
+     * > **NOTE:** You can call the [UpgradeDBInstanceMajorVersionPrecheck](https://www.alibabacloud.com/help/doc-detail/330050.htm) operation to perform an upgrade check on a major engine version.
      */
     targetMajorVersion: pulumi.Input<string>;
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      */
     tcpConnectionType?: pulumi.Input<string | undefined>;
     /**

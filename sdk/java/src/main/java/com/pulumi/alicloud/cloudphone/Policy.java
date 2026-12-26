@@ -90,42 +90,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudphone/policy:Policy")
 public class Policy extends com.pulumi.resources.CustomResource {
     /**
-     * Whether to turn on local camera redirection.
+     * Whether to turn on local camera redirection. Valid values: `on`, `off`.
      * 
      */
     @Export(name="cameraRedirect", refs={String.class}, tree="[0]")
     private Output<String> cameraRedirect;
 
     /**
-     * @return Whether to turn on local camera redirection.
+     * @return Whether to turn on local camera redirection. Valid values: `on`, `off`.
      * 
      */
     public Output<String> cameraRedirect() {
         return this.cameraRedirect;
     }
     /**
-     * Clipboard permissions.
+     * Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
      * 
      */
     @Export(name="clipboard", refs={String.class}, tree="[0]")
     private Output<String> clipboard;
 
     /**
-     * @return Clipboard permissions.
+     * @return Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
      * 
      */
     public Output<String> clipboard() {
         return this.clipboard;
     }
     /**
-     * Whether to lock the resolution.
+     * Whether to lock the resolution. Valid values: `on`, `off`.
      * 
      */
     @Export(name="lockResolution", refs={String.class}, tree="[0]")
     private Output<String> lockResolution;
 
     /**
-     * @return Whether to lock the resolution.
+     * @return Whether to lock the resolution. Valid values: `on`, `off`.
      * 
      */
     public Output<String> lockResolution() {

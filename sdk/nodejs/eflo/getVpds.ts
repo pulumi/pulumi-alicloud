@@ -7,9 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+ * This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
  *
- * > **NOTE:** Available in 1.201.0+
+ * > **NOTE:** Available since v1.201.0.
  *
  * ## Example Usage
  *
@@ -92,42 +92,42 @@ export interface GetVpdsResult {
      */
     readonly id: string;
     /**
-     * A list of Vpd IDs.
+     * (List) A list of Vpd IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Vpds.
+     * (List) A list of name of Vpds.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * Resource group id
+     * (String) Resource group id
      */
     readonly resourceGroupId?: string;
     /**
-     * The Vpd status.
+     * (String) The Vpd status.
      */
     readonly status?: string;
     /**
-     * The id of the vpd.
+     * (String) The id of the vpd.
      */
     readonly vpdId?: string;
     /**
-     * The Name of the VPD.
+     * (String) The Name of the VPD.
      */
     readonly vpdName?: string;
     /**
-     * A list of Vpd Entries. Each element contains the following attributes:
+     * A list of Vpd Entries.
      */
     readonly vpds: outputs.eflo.GetVpdsVpd[];
 }
 /**
- * This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+ * This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
  *
- * > **NOTE:** Available in 1.201.0+
+ * > **NOTE:** Available since v1.201.0.
  *
  * ## Example Usage
  *

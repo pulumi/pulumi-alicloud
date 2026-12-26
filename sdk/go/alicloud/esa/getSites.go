@@ -105,9 +105,9 @@ type GetSitesArgs struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Site Name
 	SiteName *string `pulumi:"siteName"`
-	// The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+	// The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
 	SiteSearchType *string `pulumi:"siteSearchType"`
-	// The status of the resource
+	// The status of the site. Supported values:
 	Status *string `pulumi:"status"`
 	// Resource tags
 	Tags map[string]string `pulumi:"tags"`
@@ -115,30 +115,30 @@ type GetSitesArgs struct {
 
 // A collection of values returned by getSites.
 type GetSitesResult struct {
-	// Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
+	// (String) Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
 	AccessType *string `pulumi:"accessType"`
-	// Acceleration area
+	// (String) Acceleration area
 	Coverage *string `pulumi:"coverage"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Site IDs.
+	// (List) A list of Site IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Sites.
+	// (List) A list of name of Sites.
 	Names             []string `pulumi:"names"`
 	OnlyEnterprise    *bool    `pulumi:"onlyEnterprise"`
 	OutputFile        *string  `pulumi:"outputFile"`
 	PageNumber        *int     `pulumi:"pageNumber"`
 	PageSize          *int     `pulumi:"pageSize"`
 	PlanSubscribeType *string  `pulumi:"planSubscribeType"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Site Name
+	// (String) Site Name
 	SiteName       *string `pulumi:"siteName"`
 	SiteSearchType *string `pulumi:"siteSearchType"`
-	// A list of Site Entries. Each element contains the following attributes:
+	// A list of Site Entries.
 	Sites []GetSitesSite `pulumi:"sites"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string           `pulumi:"status"`
 	Tags   map[string]string `pulumi:"tags"`
 }
@@ -172,9 +172,9 @@ type GetSitesOutputArgs struct {
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
 	// Site Name
 	SiteName pulumi.StringPtrInput `pulumi:"siteName"`
-	// The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+	// The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
 	SiteSearchType pulumi.StringPtrInput `pulumi:"siteSearchType"`
-	// The status of the resource
+	// The status of the site. Supported values:
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// Resource tags
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -199,12 +199,12 @@ func (o GetSitesResultOutput) ToGetSitesResultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
+// (String) Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
 func (o GetSitesResultOutput) AccessType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.AccessType }).(pulumi.StringPtrOutput)
 }
 
-// Acceleration area
+// (String) Acceleration area
 func (o GetSitesResultOutput) Coverage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.Coverage }).(pulumi.StringPtrOutput)
 }
@@ -214,7 +214,7 @@ func (o GetSitesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Site IDs.
+// (List) A list of Site IDs.
 func (o GetSitesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSitesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -223,7 +223,7 @@ func (o GetSitesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Sites.
+// (List) A list of name of Sites.
 func (o GetSitesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSitesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -248,12 +248,12 @@ func (o GetSitesResultOutput) PlanSubscribeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.PlanSubscribeType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group
+// (String) The ID of the resource group
 func (o GetSitesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Site Name
+// (String) Site Name
 func (o GetSitesResultOutput) SiteName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.SiteName }).(pulumi.StringPtrOutput)
 }
@@ -262,12 +262,12 @@ func (o GetSitesResultOutput) SiteSearchType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.SiteSearchType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Site Entries. Each element contains the following attributes:
+// A list of Site Entries.
 func (o GetSitesResultOutput) Sites() GetSitesSiteArrayOutput {
 	return o.ApplyT(func(v GetSitesResult) []GetSitesSite { return v.Sites }).(GetSitesSiteArrayOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetSitesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSitesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

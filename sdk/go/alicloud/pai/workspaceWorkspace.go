@@ -69,7 +69,7 @@ import (
 type WorkspaceWorkspace struct {
 	pulumi.CustomResourceState
 
-	// The UTC time when the workspace is created. The time format is ISO8601.
+	// (String) The UTC time when the workspace is created. The time format is ISO8601.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Workspace description, no more than 80 characters.
 	Description pulumi.StringOutput `pulumi:"description"`
@@ -81,7 +81,7 @@ type WorkspaceWorkspace struct {
 	EnvTypes pulumi.StringArrayOutput `pulumi:"envTypes"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Workspace state, possible values:
+	// (String) Workspace state, possible values:
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The workspace name. The format is as follows:
 	// - 3 to 23 characters in length and can contain letters, underscores, or numbers.
@@ -129,7 +129,7 @@ func GetWorkspaceWorkspace(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WorkspaceWorkspace resources.
 type workspaceWorkspaceState struct {
-	// The UTC time when the workspace is created. The time format is ISO8601.
+	// (String) The UTC time when the workspace is created. The time format is ISO8601.
 	CreateTime *string `pulumi:"createTime"`
 	// Workspace description, no more than 80 characters.
 	Description *string `pulumi:"description"`
@@ -141,7 +141,7 @@ type workspaceWorkspaceState struct {
 	EnvTypes []string `pulumi:"envTypes"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Workspace state, possible values:
+	// (String) Workspace state, possible values:
 	Status *string `pulumi:"status"`
 	// The workspace name. The format is as follows:
 	// - 3 to 23 characters in length and can contain letters, underscores, or numbers.
@@ -151,7 +151,7 @@ type workspaceWorkspaceState struct {
 }
 
 type WorkspaceWorkspaceState struct {
-	// The UTC time when the workspace is created. The time format is ISO8601.
+	// (String) The UTC time when the workspace is created. The time format is ISO8601.
 	CreateTime pulumi.StringPtrInput
 	// Workspace description, no more than 80 characters.
 	Description pulumi.StringPtrInput
@@ -163,7 +163,7 @@ type WorkspaceWorkspaceState struct {
 	EnvTypes pulumi.StringArrayInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// Workspace state, possible values:
+	// (String) Workspace state, possible values:
 	Status pulumi.StringPtrInput
 	// The workspace name. The format is as follows:
 	// - 3 to 23 characters in length and can contain letters, underscores, or numbers.
@@ -306,7 +306,7 @@ func (o WorkspaceWorkspaceOutput) ToWorkspaceWorkspaceOutputWithContext(ctx cont
 	return o
 }
 
-// The UTC time when the workspace is created. The time format is ISO8601.
+// (String) The UTC time when the workspace is created. The time format is ISO8601.
 func (o WorkspaceWorkspaceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspace) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -333,7 +333,7 @@ func (o WorkspaceWorkspaceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspace) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Workspace state, possible values:
+// (String) Workspace state, possible values:
 func (o WorkspaceWorkspaceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspace) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

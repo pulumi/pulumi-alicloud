@@ -98,7 +98,7 @@ export interface GetEnvCustomJobsArgs {
  */
 export interface GetEnvCustomJobsResult {
     /**
-     * The ID of the environment instance.
+     * (String) The ID of the environment instance.
      */
     readonly environmentId: string;
     /**
@@ -107,12 +107,12 @@ export interface GetEnvCustomJobsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of ARMS Env Custom Jobs. Each element contains the following attributes:
+     * A list of ARMS Env Custom Jobs.
      */
     readonly jobs: outputs.arms.GetEnvCustomJobsJob[];
     readonly nameRegex?: string;
     /**
-     * A list of ARMS Env Custom Job names.
+     * (List) A list of ARMS Env Custom Job names.
      */
     readonly names: string[];
     readonly outputFile?: string;

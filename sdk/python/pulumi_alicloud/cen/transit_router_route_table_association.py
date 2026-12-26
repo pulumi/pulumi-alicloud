@@ -82,7 +82,7 @@ class _TransitRouterRouteTableAssociationState:
         Input properties used for looking up and filtering TransitRouterRouteTableAssociation resources.
 
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: TransitRouterAttachmentId
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: TransitRouterRouteTableId
         """
@@ -111,7 +111,7 @@ class _TransitRouterRouteTableAssociationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -375,7 +375,7 @@ class TransitRouterRouteTableAssociation(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: TransitRouterAttachmentId
         :param pulumi.Input[_builtins.str] transit_router_route_table_id: TransitRouterRouteTableId
         """
@@ -415,7 +415,7 @@ class TransitRouterRouteTableAssociation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

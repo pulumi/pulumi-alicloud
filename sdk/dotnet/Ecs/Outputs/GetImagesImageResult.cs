@@ -18,19 +18,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string Architecture;
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// The description of the image.
+        /// (String) The description of the image.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// A `DiskDeviceMappings` block as defined below. Description of the system with disks and snapshots under the image.
+        /// A list of disk device mappings.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetImagesImageDiskDeviceMappingResult> DiskDeviceMappings;
         /// <summary>
-        /// The ID of the image.
+        /// (String) The ID of the image.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,49 +38,64 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The alias of the image owner.
+        /// (String) The alias of the image owner.
         /// </summary>
         public readonly string ImageOwnerAlias;
         /// <summary>
-        /// Version of the image.
+        /// (String) Version of the image.
         /// </summary>
         public readonly string ImageVersion;
+        /// <summary>
+        /// (Bool) Whether the image is copied.
+        /// </summary>
         public readonly bool IsCopied;
+        /// <summary>
+        /// (String) Whether the image is shared by the current user.
+        /// </summary>
         public readonly string IsSelfShared;
         /// <summary>
-        /// Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+        /// (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
         /// </summary>
         public readonly bool IsSubscribed;
         /// <summary>
         /// Specifies whether the image can be used on I/O optimized instances.
         /// </summary>
         public readonly bool IsSupportIoOptimized;
+        /// <summary>
+        /// (String) The name of the image.
+        /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The display Chinese name of the OS.
+        /// (String) The display Chinese name of the OS.
         /// </summary>
         public readonly string OsName;
         /// <summary>
-        /// The english name of the OS.
+        /// (String) The english name of the OS.
         /// </summary>
         public readonly string OsNameEn;
         /// <summary>
         /// The operating system type of the image. Valid values: `Windows` and `Linux`.
         /// </summary>
         public readonly string OsType;
+        /// <summary>
+        /// (String) The platform of the image.
+        /// </summary>
         public readonly string Platform;
         /// <summary>
-        /// The product code of the image on the image market.
+        /// (String) The product code of the image on the image market.
         /// </summary>
         public readonly string ProductCode;
         /// <summary>
-        /// Progress of image creation, presented in percentages.
+        /// (String) Progress of image creation, presented in percentages.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// The size of the created disk.
+        /// (String) The size of the created disk.
         /// </summary>
         public readonly int Size;
+        /// <summary>
+        /// (String) The state of the image.
+        /// </summary>
         public readonly string State;
         /// <summary>
         /// The status of the image. The following values are available, Separate multiple parameter values by using commas (,). Default value: `Available`. Valid values:

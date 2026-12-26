@@ -27,7 +27,10 @@ class GetSecretsResult:
     """
     A collection of values returned by getSecrets.
     """
-    def __init__(__self__, enable_details=None, fetch_tags=None, filters=None, id=None, ids=None, name_regex=None, names=None, output_file=None, secrets=None, tags=None):
+    def __init__(__self__, dkms_instance_id=None, enable_details=None, fetch_tags=None, filters=None, id=None, ids=None, name_regex=None, names=None, output_file=None, secret_type=None, secrets=None, tags=None):
+        if dkms_instance_id and not isinstance(dkms_instance_id, str):
+            raise TypeError("Expected argument 'dkms_instance_id' to be a str")
+        pulumi.set(__self__, "dkms_instance_id", dkms_instance_id)
         if enable_details and not isinstance(enable_details, bool):
             raise TypeError("Expected argument 'enable_details' to be a bool")
         pulumi.set(__self__, "enable_details", enable_details)
@@ -52,12 +55,20 @@ class GetSecretsResult:
         if output_file and not isinstance(output_file, str):
             raise TypeError("Expected argument 'output_file' to be a str")
         pulumi.set(__self__, "output_file", output_file)
+        if secret_type and not isinstance(secret_type, str):
+            raise TypeError("Expected argument 'secret_type' to be a str")
+        pulumi.set(__self__, "secret_type", secret_type)
         if secrets and not isinstance(secrets, list):
             raise TypeError("Expected argument 'secrets' to be a list")
         pulumi.set(__self__, "secrets", secrets)
         if tags and not isinstance(tags, dict):
             raise TypeError("Expected argument 'tags' to be a dict")
         pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter(name="dkmsInstanceId")
+    def dkms_instance_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "dkms_instance_id")
 
     @_builtins.property
     @pulumi.getter(name="enableDetails")
@@ -86,7 +97,7 @@ class GetSecretsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Kms Secret ids. The value is same as KMS secret_name.
+        (List) A list of Kms Secret ids. The value is same as KMS `secret_name`.
         """
         return pulumi.get(self, "ids")
 
@@ -99,7 +110,7 @@ class GetSecretsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of KMS Secret names.
+        (List) A list of KMS Secret names.
         """
         return pulumi.get(self, "names")
 
@@ -109,10 +120,18 @@ class GetSecretsResult:
         return pulumi.get(self, "output_file")
 
     @_builtins.property
+    @pulumi.getter(name="secretType")
+    def secret_type(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v1.124.0)  The type of the secret.
+        """
+        return pulumi.get(self, "secret_type")
+
+    @_builtins.property
     @pulumi.getter
     def secrets(self) -> Sequence['outputs.GetSecretsSecretResult']:
         """
-        A list of KMS Secrets. Each element contains the following attributes:
+        A list of KMS Secrets.
         """
         return pulumi.get(self, "secrets")
 
@@ -120,7 +139,7 @@ class GetSecretsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -131,6 +150,7 @@ class AwaitableGetSecretsResult(GetSecretsResult):
         if False:
             yield self
         return GetSecretsResult(
+            dkms_instance_id=self.dkms_instance_id,
             enable_details=self.enable_details,
             fetch_tags=self.fetch_tags,
             filters=self.filters,
@@ -139,16 +159,19 @@ class AwaitableGetSecretsResult(GetSecretsResult):
             name_regex=self.name_regex,
             names=self.names,
             output_file=self.output_file,
+            secret_type=self.secret_type,
             secrets=self.secrets,
             tags=self.tags)
 
 
-def get_secrets(enable_details: Optional[_builtins.bool] = None,
+def get_secrets(dkms_instance_id: Optional[_builtins.str] = None,
+                enable_details: Optional[_builtins.bool] = None,
                 fetch_tags: Optional[_builtins.bool] = None,
                 filters: Optional[_builtins.str] = None,
                 ids: Optional[Sequence[_builtins.str]] = None,
                 name_regex: Optional[_builtins.str] = None,
                 output_file: Optional[_builtins.str] = None,
+                secret_type: Optional[_builtins.str] = None,
                 tags: Optional[Mapping[str, _builtins.str]] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSecretsResult:
     """
@@ -156,44 +179,34 @@ def get_secrets(enable_details: Optional[_builtins.bool] = None,
 
     > **NOTE:** Available since v1.86.0.
 
-    ## Example Usage
 
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    # Declare the function
-    kms_secrets_ds = alicloud.kms.get_secrets(fetch_tags=True,
-        name_regex="name_regex",
-        tags={
-            "k-aa": "v-aa",
-            "k-bb": "v-bb",
-        })
-    pulumi.export("firstSecretId", kms_secrets_ds.secrets[0].id)
-    ```
-
-
+    :param _builtins.str dkms_instance_id: Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
     :param _builtins.bool enable_details: Default to `false`. Set it to true can output more details.
     :param _builtins.bool fetch_tags: Whether to include the predetermined resource tag in the return value. Default to `false`.
     :param _builtins.str filters: The secret filter. The filter consists of one or more key-value pairs.
            More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
-    :param Sequence[_builtins.str] ids: A list of KMS Secret ids. The value is same as KMS secret_name.
-    :param _builtins.str name_regex: A regex string to filter the results by the KMS secret_name.
+           A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkms_instance_id` or `secret_type` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
+    :param Sequence[_builtins.str] ids: A list of KMS Secret ids. The value is same as KMS `secret_name`.
+    :param _builtins.str name_regex: A regex string to filter the results by the KMS `secret_name`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str secret_type: Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource, and can be used to filter secrets.
     """
     __args__ = dict()
+    __args__['dkmsInstanceId'] = dkms_instance_id
     __args__['enableDetails'] = enable_details
     __args__['fetchTags'] = fetch_tags
     __args__['filters'] = filters
     __args__['ids'] = ids
     __args__['nameRegex'] = name_regex
     __args__['outputFile'] = output_file
+    __args__['secretType'] = secret_type
     __args__['tags'] = tags
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('alicloud:kms/getSecrets:getSecrets', __args__, opts=opts, typ=GetSecretsResult).value
 
     return AwaitableGetSecretsResult(
+        dkms_instance_id=pulumi.get(__ret__, 'dkms_instance_id'),
         enable_details=pulumi.get(__ret__, 'enable_details'),
         fetch_tags=pulumi.get(__ret__, 'fetch_tags'),
         filters=pulumi.get(__ret__, 'filters'),
@@ -202,14 +215,17 @@ def get_secrets(enable_details: Optional[_builtins.bool] = None,
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
+        secret_type=pulumi.get(__ret__, 'secret_type'),
         secrets=pulumi.get(__ret__, 'secrets'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_secrets_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+def get_secrets_output(dkms_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
                        fetch_tags: pulumi.Input[Optional[_builtins.bool]] = None,
                        filters: pulumi.Input[Optional[_builtins.str]] = None,
                        ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                        name_regex: pulumi.Input[Optional[_builtins.str]] = None,
                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                       secret_type: pulumi.Input[Optional[_builtins.str]] = None,
                        tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretsResult]:
     """
@@ -217,43 +233,33 @@ def get_secrets_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = 
 
     > **NOTE:** Available since v1.86.0.
 
-    ## Example Usage
 
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    # Declare the function
-    kms_secrets_ds = alicloud.kms.get_secrets(fetch_tags=True,
-        name_regex="name_regex",
-        tags={
-            "k-aa": "v-aa",
-            "k-bb": "v-bb",
-        })
-    pulumi.export("firstSecretId", kms_secrets_ds.secrets[0].id)
-    ```
-
-
+    :param _builtins.str dkms_instance_id: Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
     :param _builtins.bool enable_details: Default to `false`. Set it to true can output more details.
     :param _builtins.bool fetch_tags: Whether to include the predetermined resource tag in the return value. Default to `false`.
     :param _builtins.str filters: The secret filter. The filter consists of one or more key-value pairs.
            More details see API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets).
-    :param Sequence[_builtins.str] ids: A list of KMS Secret ids. The value is same as KMS secret_name.
-    :param _builtins.str name_regex: A regex string to filter the results by the KMS secret_name.
+           A `filters` entry whose `Key` is `DKMSInstanceId` or `SecretType` is replaced by the `dkms_instance_id` or `secret_type` argument, so the merged filter never carries two entries for one key; the merged filter is limited to 10 entries and an error is returned otherwise.
+    :param Sequence[_builtins.str] ids: A list of KMS Secret ids. The value is same as KMS `secret_name`.
+    :param _builtins.str name_regex: A regex string to filter the results by the KMS `secret_name`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str secret_type: Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource, and can be used to filter secrets.
     """
     __args__ = dict()
+    __args__['dkmsInstanceId'] = dkms_instance_id
     __args__['enableDetails'] = enable_details
     __args__['fetchTags'] = fetch_tags
     __args__['filters'] = filters
     __args__['ids'] = ids
     __args__['nameRegex'] = name_regex
     __args__['outputFile'] = output_file
+    __args__['secretType'] = secret_type
     __args__['tags'] = tags
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('alicloud:kms/getSecrets:getSecrets', __args__, opts=opts, typ=GetSecretsResult)
     return __ret__.apply(lambda __response__: GetSecretsResult(
+        dkms_instance_id=pulumi.get(__response__, 'dkms_instance_id'),
         enable_details=pulumi.get(__response__, 'enable_details'),
         fetch_tags=pulumi.get(__response__, 'fetch_tags'),
         filters=pulumi.get(__response__, 'filters'),
@@ -262,5 +268,6 @@ def get_secrets_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = 
         name_regex=pulumi.get(__response__, 'name_regex'),
         names=pulumi.get(__response__, 'names'),
         output_file=pulumi.get(__response__, 'output_file'),
+        secret_type=pulumi.get(__response__, 'secret_type'),
         secrets=pulumi.get(__response__, 'secrets'),
         tags=pulumi.get(__response__, 'tags')))

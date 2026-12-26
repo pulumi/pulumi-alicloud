@@ -30,8 +30,11 @@ class IpSetArgs:
         :param pulumi.Input[_builtins.str] accelerate_region_id: The ID of an acceleration region.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator (GA) instance.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth allocated to the acceleration region.
+               
                > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
-        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
+        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+               
+               > **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
         :param pulumi.Input[_builtins.str] isp_type: The line type of the elastic IP address (EIP) in the acceleration region. Valid values: `BGP`, `BGP_PRO`.
         """
         pulumi.set(__self__, "accelerate_region_id", accelerate_region_id)
@@ -72,6 +75,7 @@ class IpSetArgs:
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The bandwidth allocated to the acceleration region.
+
         > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
         """
         return pulumi.get(self, "bandwidth")
@@ -84,7 +88,9 @@ class IpSetArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
+        The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+
+        > **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
         """
         return pulumi.get(self, "ip_version")
 
@@ -121,11 +127,14 @@ class _IpSetState:
         :param pulumi.Input[_builtins.str] accelerate_region_id: The ID of an acceleration region.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator (GA) instance.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth allocated to the acceleration region.
+               
                > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_address_lists: The list of accelerated IP addresses in the acceleration region.
-        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_address_lists: (List) The list of accelerated IP addresses in the acceleration region.
+        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+               
+               > **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
         :param pulumi.Input[_builtins.str] isp_type: The line type of the elastic IP address (EIP) in the acceleration region. Valid values: `BGP`, `BGP_PRO`.
-        :param pulumi.Input[_builtins.str] status: The status of the acceleration region.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the acceleration region.
         """
         if accelerate_region_id is not None:
             pulumi.set(__self__, "accelerate_region_id", accelerate_region_id)
@@ -171,6 +180,7 @@ class _IpSetState:
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The bandwidth allocated to the acceleration region.
+
         > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
         """
         return pulumi.get(self, "bandwidth")
@@ -183,7 +193,7 @@ class _IpSetState:
     @pulumi.getter(name="ipAddressLists")
     def ip_address_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of accelerated IP addresses in the acceleration region.
+        (List) The list of accelerated IP addresses in the acceleration region.
         """
         return pulumi.get(self, "ip_address_lists")
 
@@ -195,7 +205,9 @@ class _IpSetState:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
+        The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+
+        > **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
         """
         return pulumi.get(self, "ip_version")
 
@@ -219,7 +231,7 @@ class _IpSetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the acceleration region.
+        (String) The status of the acceleration region.
         """
         return pulumi.get(self, "status")
 
@@ -295,8 +307,11 @@ class IpSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerate_region_id: The ID of an acceleration region.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator (GA) instance.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth allocated to the acceleration region.
+               
                > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
-        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
+        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+               
+               > **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
         :param pulumi.Input[_builtins.str] isp_type: The line type of the elastic IP address (EIP) in the acceleration region. Valid values: `BGP`, `BGP_PRO`.
         """
         ...
@@ -422,11 +437,14 @@ class IpSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerate_region_id: The ID of an acceleration region.
         :param pulumi.Input[_builtins.str] accelerator_id: The ID of the Global Accelerator (GA) instance.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth allocated to the acceleration region.
+               
                > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_address_lists: The list of accelerated IP addresses in the acceleration region.
-        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_address_lists: (List) The list of accelerated IP addresses in the acceleration region.
+        :param pulumi.Input[_builtins.str] ip_version: The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+               
+               > **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
         :param pulumi.Input[_builtins.str] isp_type: The line type of the elastic IP address (EIP) in the acceleration region. Valid values: `BGP`, `BGP_PRO`.
-        :param pulumi.Input[_builtins.str] status: The status of the acceleration region.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the acceleration region.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -482,6 +500,7 @@ class IpSet(pulumi.CustomResource):
     def bandwidth(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The bandwidth allocated to the acceleration region.
+
         > **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
         """
         return pulumi.get(self, "bandwidth")
@@ -490,7 +509,7 @@ class IpSet(pulumi.CustomResource):
     @pulumi.getter(name="ipAddressLists")
     def ip_address_lists(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The list of accelerated IP addresses in the acceleration region.
+        (List) The list of accelerated IP addresses in the acceleration region.
         """
         return pulumi.get(self, "ip_address_lists")
 
@@ -498,7 +517,9 @@ class IpSet(pulumi.CustomResource):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
+        The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+
+        > **NOTE:** From version 1.220.0, `ip_version` can be set to `DUAL_STACK`.
         """
         return pulumi.get(self, "ip_version")
 
@@ -514,7 +535,7 @@ class IpSet(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the acceleration region.
+        (String) The status of the acceleration region.
         """
         return pulumi.get(self, "status")
 

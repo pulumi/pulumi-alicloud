@@ -70,7 +70,7 @@ class GetRegistryEnterpriseInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
+        (List) A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
         """
         return pulumi.get(self, "ids")
 
@@ -78,7 +78,7 @@ class GetRegistryEnterpriseInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetRegistryEnterpriseInstancesInstanceResult']:
         """
-        A list of matched Container Registry Enterprise Editioninstances. Each element contains the following attributes:
+        A list of matched Container Registry Enterprise Editioninstances.
         """
         return pulumi.get(self, "instances")
 
@@ -91,7 +91,7 @@ class GetRegistryEnterpriseInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of instance names.
+        (List) A list of instance names.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetRegistryEnterpriseInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available since v1.288.0) A mapping of tags assigned to the instance.
+        (Map, Available since v1.288.0) A mapping of tags assigned to the instance.
         """
         return pulumi.get(self, "tags")
 
@@ -149,7 +149,7 @@ def get_registry_enterprise_instances(enable_details: Optional[_builtins.bool] =
     ```
 
 
-    :param _builtins.bool enable_details: Default to `true`. Set it to true can output instance authorization token.
+    :param _builtins.bool enable_details: Default to `false`. Set it to true can output instance authorization token.
     :param Sequence[_builtins.str] ids: A list of ids to filter results by instance id.
     :param _builtins.str name_regex: A regex string to filter results by instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -197,7 +197,7 @@ def get_registry_enterprise_instances_output(enable_details: pulumi.Input[Option
     ```
 
 
-    :param _builtins.bool enable_details: Default to `true`. Set it to true can output instance authorization token.
+    :param _builtins.bool enable_details: Default to `false`. Set it to true can output instance authorization token.
     :param Sequence[_builtins.str] ids: A list of ids to filter results by instance id.
     :param _builtins.str name_regex: A regex string to filter results by instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

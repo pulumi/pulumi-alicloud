@@ -17,14 +17,14 @@ public final class EnvPodMonitorArgs extends com.pulumi.resources.ResourceArgs {
     public static final EnvPodMonitorArgs Empty = new EnvPodMonitorArgs();
 
     /**
-     * Language environment, default is Chinese zh | en.
+     * Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      * 
      */
     @Import(name="aliyunLang")
     private @Nullable Output<String> aliyunLang;
 
     /**
-     * @return Language environment, default is Chinese zh | en.
+     * @return Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      * 
      */
     public Optional<Output<String>> aliyunLang() {
@@ -88,7 +88,7 @@ public final class EnvPodMonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aliyunLang Language environment, default is Chinese zh | en.
+         * @param aliyunLang Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class EnvPodMonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aliyunLang Language environment, default is Chinese zh | en.
+         * @param aliyunLang Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
          * 
          * @return builder
          * 

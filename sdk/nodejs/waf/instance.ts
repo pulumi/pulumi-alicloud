@@ -97,7 +97,7 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+     * Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
      */
     declare public readonly bigScreen: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly exclusiveIpPackage: pulumi.Output<string>;
     /**
-     * The extra bandwidth. Unit: Mbit/s.
+     * The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
      */
     declare public readonly extBandwidth: pulumi.Output<string>;
     /**
@@ -113,21 +113,21 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly extDomainPackage: pulumi.Output<string>;
     /**
-     * Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+     * Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
      */
     declare public readonly logStorage: pulumi.Output<string>;
     /**
-     * Log storage period. Unit: day. Valid values: [180, 360].
+     * Log storage period. Unit: day. Valid values: `180`, `360`.
      */
     declare public readonly logTime: pulumi.Output<string>;
     /**
-     * Type of configuration change. Valid value: Upgrade.
+     * Type of configuration change. Valid value: `Upgrade`.
      */
     declare public readonly modifyType: pulumi.Output<string | undefined>;
     /**
      * Subscription plan:
-     * * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-     * * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+     * * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+     * * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
      * * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
      * * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
      */
@@ -137,7 +137,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * Specify whether professional service is supported. Valid values: ["true", "false"]
+     * Specify whether professional service is supported. Valid values: `true`, `false`
      */
     declare public readonly prefessionalService: pulumi.Output<string>;
     /**
@@ -151,7 +151,7 @@ export class Instance extends pulumi.CustomResource {
     /**
      * Renewal status of WAF service. Valid values:
      * * AutoRenewal: The service time of WAF is renewed automatically.
-     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
      */
     declare public readonly renewalStatus: pulumi.Output<string | undefined>;
     /**
@@ -159,15 +159,15 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
     /**
-     * The status of the instance.
+     * (Int) The status of the instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
     /**
-     * Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+     * Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
      */
     declare public readonly subscriptionType: pulumi.Output<string>;
     /**
-     * Specify whether Log service is supported. Valid values: ["true", "false"]
+     * Specify whether Log service is supported. Valid values: `true`, `false`
      */
     declare public readonly wafLog: pulumi.Output<string>;
 
@@ -261,7 +261,7 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+     * Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
      */
     bigScreen?: pulumi.Input<string | undefined>;
     /**
@@ -269,7 +269,7 @@ export interface InstanceState {
      */
     exclusiveIpPackage?: pulumi.Input<string | undefined>;
     /**
-     * The extra bandwidth. Unit: Mbit/s.
+     * The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
      */
     extBandwidth?: pulumi.Input<string | undefined>;
     /**
@@ -277,21 +277,21 @@ export interface InstanceState {
      */
     extDomainPackage?: pulumi.Input<string | undefined>;
     /**
-     * Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+     * Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
      */
     logStorage?: pulumi.Input<string | undefined>;
     /**
-     * Log storage period. Unit: day. Valid values: [180, 360].
+     * Log storage period. Unit: day. Valid values: `180`, `360`.
      */
     logTime?: pulumi.Input<string | undefined>;
     /**
-     * Type of configuration change. Valid value: Upgrade.
+     * Type of configuration change. Valid value: `Upgrade`.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
      * Subscription plan:
-     * * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-     * * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+     * * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+     * * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
      * * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
      * * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
      */
@@ -301,7 +301,7 @@ export interface InstanceState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Specify whether professional service is supported. Valid values: ["true", "false"]
+     * Specify whether professional service is supported. Valid values: `true`, `false`
      */
     prefessionalService?: pulumi.Input<string | undefined>;
     /**
@@ -315,7 +315,7 @@ export interface InstanceState {
     /**
      * Renewal status of WAF service. Valid values:
      * * AutoRenewal: The service time of WAF is renewed automatically.
-     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
@@ -323,15 +323,15 @@ export interface InstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the instance.
+     * (Int) The status of the instance.
      */
     status?: pulumi.Input<number | undefined>;
     /**
-     * Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+     * Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
      */
     subscriptionType?: pulumi.Input<string | undefined>;
     /**
-     * Specify whether Log service is supported. Valid values: ["true", "false"]
+     * Specify whether Log service is supported. Valid values: `true`, `false`
      */
     wafLog?: pulumi.Input<string | undefined>;
 }
@@ -341,7 +341,7 @@ export interface InstanceState {
  */
 export interface InstanceArgs {
     /**
-     * Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+     * Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
      */
     bigScreen: pulumi.Input<string>;
     /**
@@ -349,7 +349,7 @@ export interface InstanceArgs {
      */
     exclusiveIpPackage: pulumi.Input<string>;
     /**
-     * The extra bandwidth. Unit: Mbit/s.
+     * The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
      */
     extBandwidth: pulumi.Input<string>;
     /**
@@ -357,21 +357,21 @@ export interface InstanceArgs {
      */
     extDomainPackage: pulumi.Input<string>;
     /**
-     * Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+     * Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
      */
     logStorage: pulumi.Input<string>;
     /**
-     * Log storage period. Unit: day. Valid values: [180, 360].
+     * Log storage period. Unit: day. Valid values: `180`, `360`.
      */
     logTime: pulumi.Input<string>;
     /**
-     * Type of configuration change. Valid value: Upgrade.
+     * Type of configuration change. Valid value: `Upgrade`.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
      * Subscription plan:
-     * * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-     * * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+     * * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+     * * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
      * * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
      * * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
      */
@@ -381,7 +381,7 @@ export interface InstanceArgs {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Specify whether professional service is supported. Valid values: ["true", "false"]
+     * Specify whether professional service is supported. Valid values: `true`, `false`
      */
     prefessionalService: pulumi.Input<string>;
     /**
@@ -395,7 +395,7 @@ export interface InstanceArgs {
     /**
      * Renewal status of WAF service. Valid values:
      * * AutoRenewal: The service time of WAF is renewed automatically.
-     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+     * * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
@@ -403,11 +403,11 @@ export interface InstanceArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+     * Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
      */
     subscriptionType: pulumi.Input<string>;
     /**
-     * Specify whether Log service is supported. Valid values: ["true", "false"]
+     * Specify whether Log service is supported. Valid values: `true`, `false`
      */
     wafLog: pulumi.Input<string>;
 }

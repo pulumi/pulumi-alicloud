@@ -115,7 +115,9 @@ export class GatewayCacheDisk extends pulumi.CustomResource {
     }
 
     /**
-     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     *
+     * > **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      */
     declare public readonly cacheDiskCategory: pulumi.Output<string>;
     /**
@@ -123,7 +125,7 @@ export class GatewayCacheDisk extends pulumi.CustomResource {
      */
     declare public readonly cacheDiskSizeInGb: pulumi.Output<number>;
     /**
-     * The ID of the cache disk.
+     * (String) The ID of the cache disk.
      */
     declare public /*out*/ readonly cacheId: pulumi.Output<string>;
     /**
@@ -131,15 +133,17 @@ export class GatewayCacheDisk extends pulumi.CustomResource {
      */
     declare public readonly gatewayId: pulumi.Output<string>;
     /**
-     * The path of the cache disk.
+     * (String) The path of the cache disk.
      */
     declare public /*out*/ readonly localFilePath: pulumi.Output<string>;
     /**
-     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     *
+     * > **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      */
     declare public readonly performanceLevel: pulumi.Output<string | undefined>;
     /**
-     * The status of the Gateway Cache Disk.
+     * (Int) The status of the Gateway Cache Disk.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
 
@@ -189,7 +193,9 @@ export class GatewayCacheDisk extends pulumi.CustomResource {
  */
 export interface GatewayCacheDiskState {
     /**
-     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     *
+     * > **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      */
     cacheDiskCategory?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +203,7 @@ export interface GatewayCacheDiskState {
      */
     cacheDiskSizeInGb?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the cache disk.
+     * (String) The ID of the cache disk.
      */
     cacheId?: pulumi.Input<string | undefined>;
     /**
@@ -205,15 +211,17 @@ export interface GatewayCacheDiskState {
      */
     gatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The path of the cache disk.
+     * (String) The path of the cache disk.
      */
     localFilePath?: pulumi.Input<string | undefined>;
     /**
-     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     *
+     * > **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      */
     performanceLevel?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Gateway Cache Disk.
+     * (Int) The status of the Gateway Cache Disk.
      */
     status?: pulumi.Input<number | undefined>;
 }
@@ -223,7 +231,9 @@ export interface GatewayCacheDiskState {
  */
 export interface GatewayCacheDiskArgs {
     /**
-     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     *
+     * > **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      */
     cacheDiskCategory?: pulumi.Input<string | undefined>;
     /**
@@ -235,7 +245,9 @@ export interface GatewayCacheDiskArgs {
      */
     gatewayId: pulumi.Input<string>;
     /**
-     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     *
+     * > **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      */
     performanceLevel?: pulumi.Input<string | undefined>;
 }

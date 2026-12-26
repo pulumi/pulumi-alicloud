@@ -140,7 +140,13 @@ export class Prometheus extends pulumi.CustomResource {
      */
     declare public readonly securityGroupId: pulumi.Output<string | undefined>;
     /**
-     * The child instance json string of the globalView instance.
+     * The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+     * - `clusterId`: The ID of the child Prometheus instance.
+     * - `regionId`: The region ID of the child instance.
+     * - `sourceName`: The name of the child instance.
+     * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+     * - `userId`: The ID of the account that owns the child instance.
+     * - `dataSource`: The data source of the child instance.
      */
     declare public readonly subClustersJson: pulumi.Output<string | undefined>;
     /**
@@ -250,7 +256,13 @@ export interface PrometheusState {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The child instance json string of the globalView instance.
+     * The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+     * - `clusterId`: The ID of the child Prometheus instance.
+     * - `regionId`: The region ID of the child instance.
+     * - `sourceName`: The name of the child instance.
+     * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+     * - `userId`: The ID of the account that owns the child instance.
+     * - `dataSource`: The data source of the child instance.
      */
     subClustersJson?: pulumi.Input<string | undefined>;
     /**
@@ -308,7 +320,13 @@ export interface PrometheusArgs {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The child instance json string of the globalView instance.
+     * The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+     * - `clusterId`: The ID of the child Prometheus instance.
+     * - `regionId`: The region ID of the child instance.
+     * - `sourceName`: The name of the child instance.
+     * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+     * - `userId`: The ID of the account that owns the child instance.
+     * - `dataSource`: The data source of the child instance.
      */
     subClustersJson?: pulumi.Input<string | undefined>;
     /**

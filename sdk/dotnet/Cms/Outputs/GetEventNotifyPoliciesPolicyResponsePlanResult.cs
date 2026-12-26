@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyResponsePlanResult
     {
         /// <summary>
-        /// The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+        /// (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
         /// </summary>
         public readonly int AutoRecoverSeconds;
         /// <summary>
-        /// The list of escalation plan IDs.
+        /// (List) The list of escalation plan IDs.
         /// </summary>
         public readonly ImmutableArray<string> EscalationIds;
         /// <summary>

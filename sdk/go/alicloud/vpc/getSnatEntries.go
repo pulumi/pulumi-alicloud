@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
 //
-// > **NOTE:** Available since 1.37.0+.
+// > **NOTE:** Available since v1.37.0.
 //
 // ## Example Usage
 //
@@ -130,26 +130,26 @@ type GetSnatEntriesArgs struct {
 
 // A collection of values returned by getSnatEntries.
 type GetSnatEntriesResult struct {
-	// A list of Snat Entries. Each element contains the following attributes:
+	// A list of Snat Entries.
 	Entries []GetSnatEntriesEntry `pulumi:"entries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// (Optional) A list of Snat Entries IDs.
+	// (Optional, List) A list of Snat Entries IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Snat Entries names.
+	// (List) A list of Snat Entries names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of snat entry.
+	// (String) The name of snat entry.
 	SnatEntryName *string `pulumi:"snatEntryName"`
-	// The public IP of the Snat Entry.
+	// (String) The public IP of the Snat Entry.
 	SnatIp      *string `pulumi:"snatIp"`
 	SnatTableId string  `pulumi:"snatTableId"`
-	// The source CIDR block of the Snat Entry.
+	// (String) The source CIDR block of the Snat Entry.
 	SourceCidr *string `pulumi:"sourceCidr"`
-	// The source vswitch ID.
+	// (String) The source vswitch ID.
 	SourceVswitchId *string `pulumi:"sourceVswitchId"`
-	// The status of the Snat Entry.
+	// (String) The status of the Snat Entry.
 	Status *string `pulumi:"status"`
 }
 
@@ -199,7 +199,7 @@ func (o GetSnatEntriesResultOutput) ToGetSnatEntriesResultOutputWithContext(ctx 
 	return o
 }
 
-// A list of Snat Entries. Each element contains the following attributes:
+// A list of Snat Entries.
 func (o GetSnatEntriesResultOutput) Entries() GetSnatEntriesEntryArrayOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) []GetSnatEntriesEntry { return v.Entries }).(GetSnatEntriesEntryArrayOutput)
 }
@@ -209,7 +209,7 @@ func (o GetSnatEntriesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional) A list of Snat Entries IDs.
+// (Optional, List) A list of Snat Entries IDs.
 func (o GetSnatEntriesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -218,7 +218,7 @@ func (o GetSnatEntriesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Snat Entries names.
+// (List) A list of Snat Entries names.
 func (o GetSnatEntriesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -227,12 +227,12 @@ func (o GetSnatEntriesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of snat entry.
+// (String) The name of snat entry.
 func (o GetSnatEntriesResultOutput) SnatEntryName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) *string { return v.SnatEntryName }).(pulumi.StringPtrOutput)
 }
 
-// The public IP of the Snat Entry.
+// (String) The public IP of the Snat Entry.
 func (o GetSnatEntriesResultOutput) SnatIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) *string { return v.SnatIp }).(pulumi.StringPtrOutput)
 }
@@ -241,17 +241,17 @@ func (o GetSnatEntriesResultOutput) SnatTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) string { return v.SnatTableId }).(pulumi.StringOutput)
 }
 
-// The source CIDR block of the Snat Entry.
+// (String) The source CIDR block of the Snat Entry.
 func (o GetSnatEntriesResultOutput) SourceCidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) *string { return v.SourceCidr }).(pulumi.StringPtrOutput)
 }
 
-// The source vswitch ID.
+// (String) The source vswitch ID.
 func (o GetSnatEntriesResultOutput) SourceVswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) *string { return v.SourceVswitchId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Snat Entry.
+// (String) The status of the Snat Entry.
 func (o GetSnatEntriesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnatEntriesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

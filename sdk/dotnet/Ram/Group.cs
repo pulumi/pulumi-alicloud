@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<string?> Comments { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.245.0) The create time of the group.
+        /// (String, Available since v1.245.0) The create time of the group.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<string> GroupName { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.120.0. New field `GroupName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.245.0. New field `GroupName` instead.")]
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? GroupName { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.120.0. New field `GroupName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.245.0. New field `GroupName` instead.")]
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? Comments { get; set; }
 
         /// <summary>
-        /// (Available since v1.245.0) The create time of the group.
+        /// (String, Available since v1.245.0) The create time of the group.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? GroupName { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.120.0. New field `GroupName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.245.0. New field `GroupName` instead.")]

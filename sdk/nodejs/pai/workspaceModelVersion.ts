@@ -137,6 +137,10 @@ export class WorkspaceModelVersion extends pulumi.CustomResource {
      */
     declare public readonly approvalStatus: pulumi.Output<string>;
     /**
+     * The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+     */
+    declare public readonly distillationSpec: pulumi.Output<string>;
+    /**
      * Other information.
      */
     declare public readonly extraInfo: pulumi.Output<{[key: string]: string} | undefined>;
@@ -182,7 +186,7 @@ export class WorkspaceModelVersion extends pulumi.CustomResource {
      */
     declare public readonly modelId: pulumi.Output<string>;
     /**
-     * The extended field. This is a JSON string.
+     * The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
      */
     declare public readonly options: pulumi.Output<string | undefined>;
     /**
@@ -227,6 +231,7 @@ export class WorkspaceModelVersion extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as WorkspaceModelVersionState | undefined;
             resourceInputs["approvalStatus"] = state?.approvalStatus;
+            resourceInputs["distillationSpec"] = state?.distillationSpec;
             resourceInputs["extraInfo"] = state?.extraInfo;
             resourceInputs["formatType"] = state?.formatType;
             resourceInputs["frameworkType"] = state?.frameworkType;
@@ -250,6 +255,7 @@ export class WorkspaceModelVersion extends pulumi.CustomResource {
                 throw new Error("Missing required property 'uri'");
             }
             resourceInputs["approvalStatus"] = args?.approvalStatus;
+            resourceInputs["distillationSpec"] = args?.distillationSpec;
             resourceInputs["extraInfo"] = args?.extraInfo;
             resourceInputs["formatType"] = args?.formatType;
             resourceInputs["frameworkType"] = args?.frameworkType;
@@ -281,6 +287,10 @@ export interface WorkspaceModelVersionState {
      * - Rejected: Online is not allowed.
      */
     approvalStatus?: pulumi.Input<string | undefined>;
+    /**
+     * The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+     */
+    distillationSpec?: pulumi.Input<string | undefined>;
     /**
      * Other information.
      */
@@ -327,7 +337,7 @@ export interface WorkspaceModelVersionState {
      */
     modelId?: pulumi.Input<string | undefined>;
     /**
-     * The extended field. This is a JSON string.
+     * The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
      */
     options?: pulumi.Input<string | undefined>;
     /**
@@ -370,6 +380,10 @@ export interface WorkspaceModelVersionArgs {
      * - Rejected: Online is not allowed.
      */
     approvalStatus?: pulumi.Input<string | undefined>;
+    /**
+     * The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+     */
+    distillationSpec?: pulumi.Input<string | undefined>;
     /**
      * Other information.
      */
@@ -416,7 +430,7 @@ export interface WorkspaceModelVersionArgs {
      */
     modelId: pulumi.Input<string>;
     /**
-     * The extended field. This is a JSON string.
+     * The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
      */
     options?: pulumi.Input<string | undefined>;
     /**

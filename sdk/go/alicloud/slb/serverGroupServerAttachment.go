@@ -168,7 +168,9 @@ type ServerGroupServerAttachment struct {
 	ServerGroupId pulumi.StringOutput `pulumi:"serverGroupId"`
 	// The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
-	// The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+	// The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+	//
+	// > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
 	Weight pulumi.IntOutput `pulumi:"weight"`
@@ -221,7 +223,9 @@ type serverGroupServerAttachmentState struct {
 	ServerGroupId *string `pulumi:"serverGroupId"`
 	// The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
 	ServerId *string `pulumi:"serverId"`
-	// The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+	// The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+	//
+	// > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
 	Type *string `pulumi:"type"`
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
 	Weight *int `pulumi:"weight"`
@@ -236,7 +240,9 @@ type ServerGroupServerAttachmentState struct {
 	ServerGroupId pulumi.StringPtrInput
 	// The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
 	ServerId pulumi.StringPtrInput
-	// The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+	// The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+	//
+	// > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
 	Type pulumi.StringPtrInput
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
 	Weight pulumi.IntPtrInput
@@ -261,7 +267,9 @@ type serverGroupServerAttachmentArgs struct {
 	ServerGroupId string `pulumi:"serverGroupId"`
 	// The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
 	ServerId string `pulumi:"serverId"`
-	// The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+	// The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+	//
+	// > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
 	Type *string `pulumi:"type"`
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
 	Weight *int `pulumi:"weight"`
@@ -277,7 +285,9 @@ type ServerGroupServerAttachmentArgs struct {
 	ServerGroupId pulumi.StringInput
 	// The ID of the backend server. You can specify the ID of an Elastic Compute Service (ECS) instance or an elastic network interface (ENI).
 	ServerId pulumi.StringInput
-	// The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+	// The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+	//
+	// > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
 	Type pulumi.StringPtrInput
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the value is set to `0`, no requests are forwarded to the backend server.
 	Weight pulumi.IntPtrInput
@@ -390,7 +400,9 @@ func (o ServerGroupServerAttachmentOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroupServerAttachment) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }
 
-// The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+// The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+//
+// > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
 func (o ServerGroupServerAttachmentOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroupServerAttachment) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

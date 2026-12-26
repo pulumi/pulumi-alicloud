@@ -16,7 +16,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     public static final PolicyState Empty = new PolicyState();
 
     /**
-     * The version of the policy. Default to v1.
+     * The version of the policy. Default to `v1`.
      * 
      * @deprecated Field &#39;default_version&#39; has been deprecated from provider version 1.90.0
      * 
@@ -26,7 +26,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> defaultVersion;
 
     /**
-     * @return The version of the policy. Default to v1.
+     * @return The version of the policy. Default to `v1`.
      * 
      * @deprecated Field &#39;default_version&#39; has been deprecated from provider version 1.90.0
      * 
@@ -82,14 +82,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the policy. Valid values: `Custom`, `System`.
+     * (String) The type of the policy. Valid values: `Custom`, `System`.
      * 
      */
     @Import(name="policyType")
     private @Nullable Output<String> policyType;
 
     /**
-     * @return The type of the policy. Valid values: `Custom`, `System`.
+     * @return (String) The type of the policy. Valid values: `Custom`, `System`.
      * 
      */
     public Optional<Output<String>> policyType() {
@@ -125,7 +125,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultVersion The version of the policy. Default to v1.
+         * @param defaultVersion The version of the policy. Default to `v1`.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultVersion The version of the policy. Default to v1.
+         * @param defaultVersion The version of the policy. Default to `v1`.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyType The type of the policy. Valid values: `Custom`, `System`.
+         * @param policyType (String) The type of the policy. Valid values: `Custom`, `System`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyType The type of the policy. Valid values: `Custom`, `System`.
+         * @param policyType (String) The type of the policy. Valid values: `Custom`, `System`.
          * 
          * @return builder
          * 

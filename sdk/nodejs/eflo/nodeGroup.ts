@@ -225,11 +225,15 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * Create time
+     * (String) Create time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to enable file system mounting.
+     */
+    declare public readonly fileSystemMountEnabled: pulumi.Output<boolean | undefined>;
+    /**
+     * Whether to allow skipping failed nodes. Default value: `False`
      */
     declare public readonly ignoreFailedNodeTasks: pulumi.Output<boolean | undefined>;
     /**
@@ -237,7 +241,7 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly imageId: pulumi.Output<string>;
     /**
-     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
      */
     declare public readonly ipAllocationPolicies: pulumi.Output<outputs.eflo.NodeGroupIpAllocationPolicy[] | undefined>;
     /**
@@ -257,7 +261,7 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly nodeGroupDescription: pulumi.Output<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly nodeGroupId: pulumi.Output<string>;
     /**
@@ -269,7 +273,11 @@ export class NodeGroup extends pulumi.CustomResource {
      */
     declare public readonly nodes: pulumi.Output<outputs.eflo.NodeGroupNode[] | undefined>;
     /**
-     * Custom Data
+     * System disk configuration. See `systemDisk` below.
+     */
+    declare public readonly systemDisk: pulumi.Output<outputs.eflo.NodeGroupSystemDisk | undefined>;
+    /**
+     * The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      */
     declare public readonly userData: pulumi.Output<string | undefined>;
     /**
@@ -301,6 +309,7 @@ export class NodeGroup extends pulumi.CustomResource {
             resourceInputs["az"] = state?.az;
             resourceInputs["clusterId"] = state?.clusterId;
             resourceInputs["createTime"] = state?.createTime;
+            resourceInputs["fileSystemMountEnabled"] = state?.fileSystemMountEnabled;
             resourceInputs["ignoreFailedNodeTasks"] = state?.ignoreFailedNodeTasks;
             resourceInputs["imageId"] = state?.imageId;
             resourceInputs["ipAllocationPolicies"] = state?.ipAllocationPolicies;
@@ -311,6 +320,7 @@ export class NodeGroup extends pulumi.CustomResource {
             resourceInputs["nodeGroupId"] = state?.nodeGroupId;
             resourceInputs["nodeGroupName"] = state?.nodeGroupName;
             resourceInputs["nodes"] = state?.nodes;
+            resourceInputs["systemDisk"] = state?.systemDisk;
             resourceInputs["userData"] = state?.userData;
             resourceInputs["vpdSubnets"] = state?.vpdSubnets;
             resourceInputs["vswitchZoneId"] = state?.vswitchZoneId;
@@ -334,6 +344,7 @@ export class NodeGroup extends pulumi.CustomResource {
             }
             resourceInputs["az"] = args?.az;
             resourceInputs["clusterId"] = args?.clusterId;
+            resourceInputs["fileSystemMountEnabled"] = args?.fileSystemMountEnabled;
             resourceInputs["ignoreFailedNodeTasks"] = args?.ignoreFailedNodeTasks;
             resourceInputs["imageId"] = args?.imageId;
             resourceInputs["ipAllocationPolicies"] = args?.ipAllocationPolicies;
@@ -343,6 +354,7 @@ export class NodeGroup extends pulumi.CustomResource {
             resourceInputs["nodeGroupDescription"] = args?.nodeGroupDescription;
             resourceInputs["nodeGroupName"] = args?.nodeGroupName;
             resourceInputs["nodes"] = args?.nodes;
+            resourceInputs["systemDisk"] = args?.systemDisk;
             resourceInputs["userData"] = args?.userData;
             resourceInputs["vpdSubnets"] = args?.vpdSubnets;
             resourceInputs["vswitchZoneId"] = args?.vswitchZoneId;
@@ -370,11 +382,15 @@ export interface NodeGroupState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * Create time
+     * (String) Create time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to enable file system mounting.
+     */
+    fileSystemMountEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to allow skipping failed nodes. Default value: `False`
      */
     ignoreFailedNodeTasks?: pulumi.Input<boolean | undefined>;
     /**
@@ -382,7 +398,7 @@ export interface NodeGroupState {
      */
     imageId?: pulumi.Input<string | undefined>;
     /**
-     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
      */
     ipAllocationPolicies?: pulumi.Input<pulumi.Input<inputs.eflo.NodeGroupIpAllocationPolicy>[] | undefined>;
     /**
@@ -402,7 +418,7 @@ export interface NodeGroupState {
      */
     nodeGroupDescription?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     nodeGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -414,7 +430,11 @@ export interface NodeGroupState {
      */
     nodes?: pulumi.Input<pulumi.Input<inputs.eflo.NodeGroupNode>[] | undefined>;
     /**
-     * Custom Data
+     * System disk configuration. See `systemDisk` below.
+     */
+    systemDisk?: pulumi.Input<inputs.eflo.NodeGroupSystemDisk | undefined>;
+    /**
+     * The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      */
     userData?: pulumi.Input<string | undefined>;
     /**
@@ -444,7 +464,11 @@ export interface NodeGroupArgs {
      */
     clusterId: pulumi.Input<string>;
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to enable file system mounting.
+     */
+    fileSystemMountEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to allow skipping failed nodes. Default value: `False`
      */
     ignoreFailedNodeTasks?: pulumi.Input<boolean | undefined>;
     /**
@@ -452,7 +476,7 @@ export interface NodeGroupArgs {
      */
     imageId: pulumi.Input<string>;
     /**
-     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
      */
     ipAllocationPolicies?: pulumi.Input<pulumi.Input<inputs.eflo.NodeGroupIpAllocationPolicy>[] | undefined>;
     /**
@@ -480,7 +504,11 @@ export interface NodeGroupArgs {
      */
     nodes?: pulumi.Input<pulumi.Input<inputs.eflo.NodeGroupNode>[] | undefined>;
     /**
-     * Custom Data
+     * System disk configuration. See `systemDisk` below.
+     */
+    systemDisk?: pulumi.Input<inputs.eflo.NodeGroupSystemDisk | undefined>;
+    /**
+     * The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      */
     userData?: pulumi.Input<string | undefined>;
     /**

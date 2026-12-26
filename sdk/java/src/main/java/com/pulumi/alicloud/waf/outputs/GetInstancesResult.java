@@ -21,20 +21,20 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return (Optional) A list of WAF instance IDs.
+     * @return (Optional, List) A list of WAF instance IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String instanceSource;
     /**
-     * @return A list of WAF instances. Each element contains the following attributes:
+     * @return A list of WAF instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String outputFile;
     private @Nullable String resourceGroupId;
     /**
-     * @return Indicates whether the WAF instance has expired.
+     * @return (Int) Indicates whether the WAF instance has expired.
      * 
      */
     private @Nullable Integer status;
@@ -48,7 +48,7 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return (Optional) A list of WAF instance IDs.
+     * @return (Optional, List) A list of WAF instance IDs.
      * 
      */
     public List<String> ids() {
@@ -58,7 +58,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.instanceSource);
     }
     /**
-     * @return A list of WAF instances. Each element contains the following attributes:
+     * @return A list of WAF instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -71,7 +71,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Indicates whether the WAF instance has expired.
+     * @return (Int) Indicates whether the WAF instance has expired.
      * 
      */
     public Optional<Integer> status() {

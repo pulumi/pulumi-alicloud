@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> SecurityPolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        /// The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         /// </summary>
         [Output("tlsVersions")]
         public Output<ImmutableArray<string>> TlsVersions { get; private set; } = null!;
@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.Alb
         private InputList<string>? _tlsVersions;
 
         /// <summary>
-        /// The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        /// The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         /// </summary>
         public InputList<string> TlsVersions
         {
@@ -239,7 +239,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? SecurityPolicyName { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -260,7 +260,7 @@ namespace Pulumi.AliCloud.Alb
         private InputList<string>? _tlsVersions;
 
         /// <summary>
-        /// The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        /// The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         /// </summary>
         public InputList<string> TlsVersions
         {

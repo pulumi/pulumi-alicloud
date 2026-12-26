@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<int> NormalBandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        /// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.259.0) The status of the Instance.
+        /// (String, Available since v1.259.0) The status of the Instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -232,7 +232,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<int> NormalBandwidth { get; set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        /// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -315,7 +315,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<int>? NormalBandwidth { get; set; }
 
         /// <summary>
-        /// The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        /// The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// (Available since v1.259.0) The status of the Instance.
+        /// (String, Available since v1.259.0) The status of the Instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

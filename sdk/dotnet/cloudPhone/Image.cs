@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.cloudPhone
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the mirror.
+        /// (String) The status of the mirror.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.cloudPhone
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The status of the mirror.
+        /// (String) The status of the mirror.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

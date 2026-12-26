@@ -84,18 +84,18 @@ type GetDomainsArgs struct {
 
 // A collection of values returned by getDomains.
 type GetDomainsResult struct {
-	// A list of Domain Entries. Each element contains the following attributes:
+	// A list of Domain Entries.
 	Domains       []GetDomainsDomain `pulumi:"domains"`
 	EnableDetails *bool              `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Domain IDs.
+	// (List) A list of Domain IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Domains.
+	// (List) A list of name of Domains.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
@@ -137,7 +137,7 @@ func (o GetDomainsResultOutput) ToGetDomainsResultOutputWithContext(ctx context.
 	return o
 }
 
-// A list of Domain Entries. Each element contains the following attributes:
+// A list of Domain Entries.
 func (o GetDomainsResultOutput) Domains() GetDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []GetDomainsDomain { return v.Domains }).(GetDomainsDomainArrayOutput)
 }
@@ -151,7 +151,7 @@ func (o GetDomainsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Domain IDs.
+// (List) A list of Domain IDs.
 func (o GetDomainsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -160,7 +160,7 @@ func (o GetDomainsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Domains.
+// (List) A list of name of Domains.
 func (o GetDomainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -169,7 +169,7 @@ func (o GetDomainsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetDomainsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }

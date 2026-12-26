@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class JobStatusRunning {
     /**
-     * @return Number of job restarts
+     * @return (Int) Number of job restarts
      * 
      */
     private @Nullable Integer observedFlinkJobRestarts;
     /**
-     * @return Flink job status
+     * @return (String) Flink job status
      * 
      */
     private @Nullable String observedFlinkJobStatus;
 
     private JobStatusRunning() {}
     /**
-     * @return Number of job restarts
+     * @return (Int) Number of job restarts
      * 
      */
     public Optional<Integer> observedFlinkJobRestarts() {
         return Optional.ofNullable(this.observedFlinkJobRestarts);
     }
     /**
-     * @return Flink job status
+     * @return (String) Flink job status
      * 
      */
     public Optional<String> observedFlinkJobStatus() {

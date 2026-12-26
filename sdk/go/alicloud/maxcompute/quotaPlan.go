@@ -92,8 +92,9 @@ import (
 type QuotaPlan struct {
 	pulumi.CustomResourceState
 
-	// Whether to take effect immediately. “Valid values: true”\
-	// .> **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+	// Whether to take effect immediately. Valid values: `true`.
+	//
+	// > **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
 	IsEffective pulumi.BoolPtrOutput `pulumi:"isEffective"`
 	// Quota Name
 	Nickname pulumi.StringOutput `pulumi:"nickname"`
@@ -139,8 +140,9 @@ func GetQuotaPlan(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering QuotaPlan resources.
 type quotaPlanState struct {
-	// Whether to take effect immediately. “Valid values: true”\
-	// .> **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+	// Whether to take effect immediately. Valid values: `true`.
+	//
+	// > **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
 	IsEffective *bool `pulumi:"isEffective"`
 	// Quota Name
 	Nickname *string `pulumi:"nickname"`
@@ -151,8 +153,9 @@ type quotaPlanState struct {
 }
 
 type QuotaPlanState struct {
-	// Whether to take effect immediately. “Valid values: true”\
-	// .> **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+	// Whether to take effect immediately. Valid values: `true`.
+	//
+	// > **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
 	IsEffective pulumi.BoolPtrInput
 	// Quota Name
 	Nickname pulumi.StringPtrInput
@@ -173,8 +176,9 @@ func QuotaPlanExists(ctx *pulumi.Context,
 }
 
 type quotaPlanArgs struct {
-	// Whether to take effect immediately. “Valid values: true”\
-	// .> **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+	// Whether to take effect immediately. Valid values: `true`.
+	//
+	// > **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
 	IsEffective *bool `pulumi:"isEffective"`
 	// Quota Name
 	Nickname string `pulumi:"nickname"`
@@ -186,8 +190,9 @@ type quotaPlanArgs struct {
 
 // The set of arguments for constructing a QuotaPlan resource.
 type QuotaPlanArgs struct {
-	// Whether to take effect immediately. “Valid values: true”\
-	// .> **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+	// Whether to take effect immediately. Valid values: `true`.
+	//
+	// > **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
 	IsEffective pulumi.BoolPtrInput
 	// Quota Name
 	Nickname pulumi.StringInput
@@ -284,8 +289,9 @@ func (o QuotaPlanOutput) ToQuotaPlanOutputWithContext(ctx context.Context) Quota
 	return o
 }
 
-// Whether to take effect immediately. “Valid values: true”\
-// .> **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+// Whether to take effect immediately. Valid values: `true`.
+//
+// > **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
 func (o QuotaPlanOutput) IsEffective() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *QuotaPlan) pulumi.BoolPtrOutput { return v.IsEffective }).(pulumi.BoolPtrOutput)
 }

@@ -48,14 +48,14 @@ public final class NetworkAclIngressAclEntryArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The IP protocol version of the route entry. Valid values: &#34;Ipv4&#34; and &#34;ipv6&#39;
+     * The IP protocol version of the route entry. Valid values: `Ipv4` and &#34;ipv6&#39;
      * 
      */
     @Import(name="ipVersion")
     private @Nullable Output<String> ipVersion;
 
     /**
-     * @return The IP protocol version of the route entry. Valid values: &#34;Ipv4&#34; and &#34;ipv6&#39;
+     * @return The IP protocol version of the route entry. Valid values: `Ipv4` and &#34;ipv6&#39;
      * 
      */
     public Optional<Output<String>> ipVersion() {
@@ -233,7 +233,7 @@ public final class NetworkAclIngressAclEntryArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param ipVersion The IP protocol version of the route entry. Valid values: &#34;Ipv4&#34; and &#34;ipv6&#39;
+         * @param ipVersion The IP protocol version of the route entry. Valid values: `Ipv4` and &#34;ipv6&#39;
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class NetworkAclIngressAclEntryArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param ipVersion The IP protocol version of the route entry. Valid values: &#34;Ipv4&#34; and &#34;ipv6&#39;
+         * @param ipVersion The IP protocol version of the route entry. Valid values: `Ipv4` and &#34;ipv6&#39;
          * 
          * @return builder
          * 

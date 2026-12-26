@@ -13,8 +13,6 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.133.0.
  *
- * > **NOTE:** This version only supports forwarding rules in the request direction.
- *
  * ## Example Usage
  *
  * Basic Usage
@@ -246,7 +244,7 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly ruleName: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -339,7 +337,7 @@ export interface RuleState {
      */
     ruleName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }

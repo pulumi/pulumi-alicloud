@@ -46,6 +46,9 @@ export function getIndustrialPidLoops(args: GetIndustrialPidLoopsArgs, opts?: pu
  * A collection of arguments for invoking getIndustrialPidLoops.
  */
 export interface GetIndustrialPidLoopsArgs {
+    /**
+     * Whether to detail the Pid Loops. Default to `false`. When it is set to `true`, the data source will query the Pid Loop details by `GetLoop`.
+     */
     enableDetails?: boolean;
     /**
      * A list of Pid Loop IDs.
@@ -68,7 +71,7 @@ export interface GetIndustrialPidLoopsArgs {
      */
     pidProjectId: string;
     /**
-     * The status of Pid Loop.
+     * The status of Pid Loop. Valid values: `0`, `1`.
      */
     status?: string;
 }
@@ -84,22 +87,25 @@ export interface GetIndustrialPidLoopsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Brain Industrial Pid Loops. Each element contains the following attributes:
+     * A list of Brain Industrial Pid Loops.
      */
     readonly loops: outputs.brain.GetIndustrialPidLoopsLoop[];
     readonly nameRegex?: string;
     /**
-     * A list of Pid Loop names.
+     * (List) A list of Pid Loop names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The name of Pid Loop.
+     * (String) The name of Pid Loop.
      */
     readonly pidLoopName?: string;
+    /**
+     * (String) The pid project id of Pid Loop.
+     */
     readonly pidProjectId: string;
     /**
-     * The status of Pid Loop.
+     * (String) The status of Pid Loop.
      */
     readonly status?: string;
 }
@@ -143,6 +149,9 @@ export function getIndustrialPidLoopsOutput(args: GetIndustrialPidLoopsOutputArg
  * A collection of arguments for invoking getIndustrialPidLoops.
  */
 export interface GetIndustrialPidLoopsOutputArgs {
+    /**
+     * Whether to detail the Pid Loops. Default to `false`. When it is set to `true`, the data source will query the Pid Loop details by `GetLoop`.
+     */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
      * A list of Pid Loop IDs.
@@ -165,7 +174,7 @@ export interface GetIndustrialPidLoopsOutputArgs {
      */
     pidProjectId: pulumi.Input<string>;
     /**
-     * The status of Pid Loop.
+     * The status of Pid Loop. Valid values: `0`, `1`.
      */
     status?: pulumi.Input<string | undefined>;
 }

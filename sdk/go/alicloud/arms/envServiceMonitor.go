@@ -211,13 +211,13 @@ type EnvServiceMonitor struct {
 	AliyunLang pulumi.StringPtrOutput `pulumi:"aliyunLang"`
 	// Yaml configuration string.
 	ConfigYaml pulumi.StringOutput `pulumi:"configYaml"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	EnvServiceMonitorName pulumi.StringOutput `pulumi:"envServiceMonitorName"`
 	// Environment id.
 	EnvironmentId pulumi.StringOutput `pulumi:"environmentId"`
-	// The namespace where the resource is located.
+	// (String) The namespace where the resource is located.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// Status: run, stop.
+	// (String) Status: run, stop.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -261,13 +261,13 @@ type envServiceMonitorState struct {
 	AliyunLang *string `pulumi:"aliyunLang"`
 	// Yaml configuration string.
 	ConfigYaml *string `pulumi:"configYaml"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	EnvServiceMonitorName *string `pulumi:"envServiceMonitorName"`
 	// Environment id.
 	EnvironmentId *string `pulumi:"environmentId"`
-	// The namespace where the resource is located.
+	// (String) The namespace where the resource is located.
 	Namespace *string `pulumi:"namespace"`
-	// Status: run, stop.
+	// (String) Status: run, stop.
 	Status *string `pulumi:"status"`
 }
 
@@ -276,13 +276,13 @@ type EnvServiceMonitorState struct {
 	AliyunLang pulumi.StringPtrInput
 	// Yaml configuration string.
 	ConfigYaml pulumi.StringPtrInput
-	// The name of the resource.
+	// (String) The name of the resource.
 	EnvServiceMonitorName pulumi.StringPtrInput
 	// Environment id.
 	EnvironmentId pulumi.StringPtrInput
-	// The namespace where the resource is located.
+	// (String) The namespace where the resource is located.
 	Namespace pulumi.StringPtrInput
-	// Status: run, stop.
+	// (String) Status: run, stop.
 	Status pulumi.StringPtrInput
 }
 
@@ -412,7 +412,7 @@ func (o EnvServiceMonitorOutput) ConfigYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvServiceMonitor) pulumi.StringOutput { return v.ConfigYaml }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o EnvServiceMonitorOutput) EnvServiceMonitorName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvServiceMonitor) pulumi.StringOutput { return v.EnvServiceMonitorName }).(pulumi.StringOutput)
 }
@@ -422,12 +422,12 @@ func (o EnvServiceMonitorOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvServiceMonitor) pulumi.StringOutput { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// The namespace where the resource is located.
+// (String) The namespace where the resource is located.
 func (o EnvServiceMonitorOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvServiceMonitor) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// Status: run, stop.
+// (String) Status: run, stop.
 func (o EnvServiceMonitorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvServiceMonitor) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

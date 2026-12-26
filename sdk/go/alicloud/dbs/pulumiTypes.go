@@ -14,59 +14,59 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetBackupPlansPlan struct {
-	// The ID of the backup gateway.
+	// (String) The ID of the backup gateway.
 	BackupGatewayId string `pulumi:"backupGatewayId"`
-	// The Backup method.
+	// (String) The Backup method.
 	BackupMethod string `pulumi:"backupMethod"`
-	// The backup object.
+	// (String) The backup object.
 	BackupObjects string `pulumi:"backupObjects"`
-	// Full backup cycle.
+	// (String) Full backup cycle.
 	BackupPeriod string `pulumi:"backupPeriod"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	BackupPlanId string `pulumi:"backupPlanId"`
 	// The name of the resource.
 	BackupPlanName string `pulumi:"backupPlanName"`
-	// The retention time of backup data.
+	// (Int) The retention time of backup data.
 	BackupRetentionPeriod int `pulumi:"backupRetentionPeriod"`
-	// The start time of full Backup.
+	// (String) The start time of full Backup.
 	BackupStartTime string `pulumi:"backupStartTime"`
-	// Built-in storage type.
+	// (String) Built-in storage type.
 	BackupStorageType string `pulumi:"backupStorageType"`
-	// The UID that is backed up across Alibaba cloud accounts.
+	// (String) The UID that is backed up across Alibaba cloud accounts.
 	CrossAliyunId string `pulumi:"crossAliyunId"`
-	// The name of the RAM role that is backed up across Alibaba cloud accounts.
+	// (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
 	CrossRoleName string `pulumi:"crossRoleName"`
-	// The database type.
+	// (String) The database type.
 	DatabaseType string `pulumi:"databaseType"`
-	// The storage time for conversion to archive cold standby is 365 days by default.
+	// (Int) The storage time for conversion to archive cold standby is 365 days by default.
 	DuplicationArchivePeriod int `pulumi:"duplicationArchivePeriod"`
-	// The storage time is converted to low-frequency access. The default time is 180 days.
+	// (Int) The storage time is converted to low-frequency access. The default time is 180 days.
 	DuplicationInfrequentAccessPeriod int `pulumi:"duplicationInfrequentAccessPeriod"`
-	// Whether to enable incremental log Backup.
+	// (Bool) Whether to enable incremental log Backup.
 	EnableBackupLog bool `pulumi:"enableBackupLog"`
-	// The ID of the Backup Plan.
+	// (String) The ID of the Backup Plan.
 	Id string `pulumi:"id"`
-	// The Instance class.
+	// (String) The Instance class.
 	InstanceClass string `pulumi:"instanceClass"`
-	// The OSS Bucket name.
+	// (String) The OSS Bucket name.
 	OssBucketName string `pulumi:"ossBucketName"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The name of the database.
+	// (String) The name of the database.
 	SourceEndpointDatabaseName string `pulumi:"sourceEndpointDatabaseName"`
-	// The ID of the database instance.
+	// (String) The ID of the database instance.
 	SourceEndpointInstanceId string `pulumi:"sourceEndpointInstanceId"`
-	// The location of the database.
+	// (String) The location of the database.
 	SourceEndpointInstanceType string `pulumi:"sourceEndpointInstanceType"`
-	// The region of the database.
+	// (String) The region of the database.
 	SourceEndpointRegion string `pulumi:"sourceEndpointRegion"`
-	// The Oracle SID name.
+	// (String) The Oracle SID name.
 	SourceEndpointSid string `pulumi:"sourceEndpointSid"`
-	// The source endpoint username.
+	// (String) The source endpoint username.
 	SourceEndpointUserName string `pulumi:"sourceEndpointUserName"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `checkPass`, `init`, `locked`, `pause`, `running`, `stop`, `wait`.
 	Status string `pulumi:"status"`
 }
 
@@ -82,59 +82,59 @@ type GetBackupPlansPlanInput interface {
 }
 
 type GetBackupPlansPlanArgs struct {
-	// The ID of the backup gateway.
+	// (String) The ID of the backup gateway.
 	BackupGatewayId pulumi.StringInput `pulumi:"backupGatewayId"`
-	// The Backup method.
+	// (String) The Backup method.
 	BackupMethod pulumi.StringInput `pulumi:"backupMethod"`
-	// The backup object.
+	// (String) The backup object.
 	BackupObjects pulumi.StringInput `pulumi:"backupObjects"`
-	// Full backup cycle.
+	// (String) Full backup cycle.
 	BackupPeriod pulumi.StringInput `pulumi:"backupPeriod"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	BackupPlanId pulumi.StringInput `pulumi:"backupPlanId"`
 	// The name of the resource.
 	BackupPlanName pulumi.StringInput `pulumi:"backupPlanName"`
-	// The retention time of backup data.
+	// (Int) The retention time of backup data.
 	BackupRetentionPeriod pulumi.IntInput `pulumi:"backupRetentionPeriod"`
-	// The start time of full Backup.
+	// (String) The start time of full Backup.
 	BackupStartTime pulumi.StringInput `pulumi:"backupStartTime"`
-	// Built-in storage type.
+	// (String) Built-in storage type.
 	BackupStorageType pulumi.StringInput `pulumi:"backupStorageType"`
-	// The UID that is backed up across Alibaba cloud accounts.
+	// (String) The UID that is backed up across Alibaba cloud accounts.
 	CrossAliyunId pulumi.StringInput `pulumi:"crossAliyunId"`
-	// The name of the RAM role that is backed up across Alibaba cloud accounts.
+	// (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
 	CrossRoleName pulumi.StringInput `pulumi:"crossRoleName"`
-	// The database type.
+	// (String) The database type.
 	DatabaseType pulumi.StringInput `pulumi:"databaseType"`
-	// The storage time for conversion to archive cold standby is 365 days by default.
+	// (Int) The storage time for conversion to archive cold standby is 365 days by default.
 	DuplicationArchivePeriod pulumi.IntInput `pulumi:"duplicationArchivePeriod"`
-	// The storage time is converted to low-frequency access. The default time is 180 days.
+	// (Int) The storage time is converted to low-frequency access. The default time is 180 days.
 	DuplicationInfrequentAccessPeriod pulumi.IntInput `pulumi:"duplicationInfrequentAccessPeriod"`
-	// Whether to enable incremental log Backup.
+	// (Bool) Whether to enable incremental log Backup.
 	EnableBackupLog pulumi.BoolInput `pulumi:"enableBackupLog"`
-	// The ID of the Backup Plan.
+	// (String) The ID of the Backup Plan.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Instance class.
+	// (String) The Instance class.
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
-	// The OSS Bucket name.
+	// (String) The OSS Bucket name.
 	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The name of the database.
+	// (String) The name of the database.
 	SourceEndpointDatabaseName pulumi.StringInput `pulumi:"sourceEndpointDatabaseName"`
-	// The ID of the database instance.
+	// (String) The ID of the database instance.
 	SourceEndpointInstanceId pulumi.StringInput `pulumi:"sourceEndpointInstanceId"`
-	// The location of the database.
+	// (String) The location of the database.
 	SourceEndpointInstanceType pulumi.StringInput `pulumi:"sourceEndpointInstanceType"`
-	// The region of the database.
+	// (String) The region of the database.
 	SourceEndpointRegion pulumi.StringInput `pulumi:"sourceEndpointRegion"`
-	// The Oracle SID name.
+	// (String) The Oracle SID name.
 	SourceEndpointSid pulumi.StringInput `pulumi:"sourceEndpointSid"`
-	// The source endpoint username.
+	// (String) The source endpoint username.
 	SourceEndpointUserName pulumi.StringInput `pulumi:"sourceEndpointUserName"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `checkPass`, `init`, `locked`, `pause`, `running`, `stop`, `wait`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -189,27 +189,27 @@ func (o GetBackupPlansPlanOutput) ToGetBackupPlansPlanOutputWithContext(ctx cont
 	return o
 }
 
-// The ID of the backup gateway.
+// (String) The ID of the backup gateway.
 func (o GetBackupPlansPlanOutput) BackupGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupGatewayId }).(pulumi.StringOutput)
 }
 
-// The Backup method.
+// (String) The Backup method.
 func (o GetBackupPlansPlanOutput) BackupMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupMethod }).(pulumi.StringOutput)
 }
 
-// The backup object.
+// (String) The backup object.
 func (o GetBackupPlansPlanOutput) BackupObjects() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupObjects }).(pulumi.StringOutput)
 }
 
-// Full backup cycle.
+// (String) Full backup cycle.
 func (o GetBackupPlansPlanOutput) BackupPeriod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupPeriod }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetBackupPlansPlanOutput) BackupPlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupPlanId }).(pulumi.StringOutput)
 }
@@ -219,107 +219,107 @@ func (o GetBackupPlansPlanOutput) BackupPlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupPlanName }).(pulumi.StringOutput)
 }
 
-// The retention time of backup data.
+// (Int) The retention time of backup data.
 func (o GetBackupPlansPlanOutput) BackupRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) int { return v.BackupRetentionPeriod }).(pulumi.IntOutput)
 }
 
-// The start time of full Backup.
+// (String) The start time of full Backup.
 func (o GetBackupPlansPlanOutput) BackupStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupStartTime }).(pulumi.StringOutput)
 }
 
-// Built-in storage type.
+// (String) Built-in storage type.
 func (o GetBackupPlansPlanOutput) BackupStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.BackupStorageType }).(pulumi.StringOutput)
 }
 
-// The UID that is backed up across Alibaba cloud accounts.
+// (String) The UID that is backed up across Alibaba cloud accounts.
 func (o GetBackupPlansPlanOutput) CrossAliyunId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.CrossAliyunId }).(pulumi.StringOutput)
 }
 
-// The name of the RAM role that is backed up across Alibaba cloud accounts.
+// (String) The name of the RAM role that is backed up across Alibaba cloud accounts.
 func (o GetBackupPlansPlanOutput) CrossRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.CrossRoleName }).(pulumi.StringOutput)
 }
 
-// The database type.
+// (String) The database type.
 func (o GetBackupPlansPlanOutput) DatabaseType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.DatabaseType }).(pulumi.StringOutput)
 }
 
-// The storage time for conversion to archive cold standby is 365 days by default.
+// (Int) The storage time for conversion to archive cold standby is 365 days by default.
 func (o GetBackupPlansPlanOutput) DuplicationArchivePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) int { return v.DuplicationArchivePeriod }).(pulumi.IntOutput)
 }
 
-// The storage time is converted to low-frequency access. The default time is 180 days.
+// (Int) The storage time is converted to low-frequency access. The default time is 180 days.
 func (o GetBackupPlansPlanOutput) DuplicationInfrequentAccessPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) int { return v.DuplicationInfrequentAccessPeriod }).(pulumi.IntOutput)
 }
 
-// Whether to enable incremental log Backup.
+// (Bool) Whether to enable incremental log Backup.
 func (o GetBackupPlansPlanOutput) EnableBackupLog() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) bool { return v.EnableBackupLog }).(pulumi.BoolOutput)
 }
 
-// The ID of the Backup Plan.
+// (String) The ID of the Backup Plan.
 func (o GetBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Instance class.
+// (String) The Instance class.
 func (o GetBackupPlansPlanOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.InstanceClass }).(pulumi.StringOutput)
 }
 
-// The OSS Bucket name.
+// (String) The OSS Bucket name.
 func (o GetBackupPlansPlanOutput) OssBucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.OssBucketName }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetBackupPlansPlanOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetBackupPlansPlanOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the database.
+// (String) The name of the database.
 func (o GetBackupPlansPlanOutput) SourceEndpointDatabaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.SourceEndpointDatabaseName }).(pulumi.StringOutput)
 }
 
-// The ID of the database instance.
+// (String) The ID of the database instance.
 func (o GetBackupPlansPlanOutput) SourceEndpointInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.SourceEndpointInstanceId }).(pulumi.StringOutput)
 }
 
-// The location of the database.
+// (String) The location of the database.
 func (o GetBackupPlansPlanOutput) SourceEndpointInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.SourceEndpointInstanceType }).(pulumi.StringOutput)
 }
 
-// The region of the database.
+// (String) The region of the database.
 func (o GetBackupPlansPlanOutput) SourceEndpointRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.SourceEndpointRegion }).(pulumi.StringOutput)
 }
 
-// The Oracle SID name.
+// (String) The Oracle SID name.
 func (o GetBackupPlansPlanOutput) SourceEndpointSid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.SourceEndpointSid }).(pulumi.StringOutput)
 }
 
-// The source endpoint username.
+// (String) The source endpoint username.
 func (o GetBackupPlansPlanOutput) SourceEndpointUserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.SourceEndpointUserName }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `checkPass`, `init`, `locked`, `pause`, `running`, `stop`, `wait`.
 func (o GetBackupPlansPlanOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPlansPlan) string { return v.Status }).(pulumi.StringOutput)
 }

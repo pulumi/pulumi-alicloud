@@ -10,13 +10,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetClustersClusterTag {
+    /**
+     * @return (String) The key of the tag.
+     * 
+     */
     private String key;
+    /**
+     * @return (String) The value of the tag.
+     * 
+     */
     private String value;
 
     private GetClustersClusterTag() {}
+    /**
+     * @return (String) The key of the tag.
+     * 
+     */
     public String key() {
         return this.key;
     }
+    /**
+     * @return (String) The value of the tag.
+     * 
+     */
     public String value() {
         return this.value;
     }

@@ -118,13 +118,13 @@ namespace Pulumi.AliCloud.Gpdb
     public partial class StreamingDataSource : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The configurations of the data source.
+        /// The data source configuration as a required JSON object with Kafka connection fields: `Brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `Topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `Format` (string, for example `Delimited`) and `Delimiter` (string, the field delimiter used with `Delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         /// </summary>
         [Output("dataSourceConfig")]
         public Output<string> DataSourceConfig { get; private set; } = null!;
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> DataSourceDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The data source ID.
+        /// (String) The data source ID.
         /// </summary>
         [Output("dataSourceId")]
         public Output<string> DataSourceId { get; private set; } = null!;
@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> DataSourceName { get; private set; } = null!;
 
         /// <summary>
-        /// Data Source Type
+        /// The data source type. Supported values:
         /// </summary>
         [Output("dataSourceType")]
         public Output<string> DataSourceType { get; private set; } = null!;
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<int> ServiceId { get; private set; } = null!;
 
         /// <summary>
-        /// Service Status:
+        /// (String) Service Status:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class StreamingDataSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The configurations of the data source.
+        /// The data source configuration as a required JSON object with Kafka connection fields: `Brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `Topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `Format` (string, for example `Delimited`) and `Delimiter` (string, the field delimiter used with `Delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         /// </summary>
         [Input("dataSourceConfig", required: true)]
         public Input<string> DataSourceConfig { get; set; } = null!;
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string> DataSourceName { get; set; } = null!;
 
         /// <summary>
-        /// Data Source Type
+        /// The data source type. Supported values:
         /// </summary>
         [Input("dataSourceType", required: true)]
         public Input<string> DataSourceType { get; set; } = null!;
@@ -266,13 +266,13 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class StreamingDataSourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The configurations of the data source.
+        /// The data source configuration as a required JSON object with Kafka connection fields: `Brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `Topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `Format` (string, for example `Delimited`) and `Delimiter` (string, the field delimiter used with `Delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
         /// </summary>
         [Input("dataSourceConfig")]
         public Input<string>? DataSourceConfig { get; set; }
@@ -284,7 +284,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DataSourceDescription { get; set; }
 
         /// <summary>
-        /// The data source ID.
+        /// (String) The data source ID.
         /// </summary>
         [Input("dataSourceId")]
         public Input<string>? DataSourceId { get; set; }
@@ -296,7 +296,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DataSourceName { get; set; }
 
         /// <summary>
-        /// Data Source Type
+        /// The data source type. Supported values:
         /// </summary>
         [Input("dataSourceType")]
         public Input<string>? DataSourceType { get; set; }
@@ -316,7 +316,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<int>? ServiceId { get; set; }
 
         /// <summary>
-        /// Service Status:
+        /// (String) Service Status:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -61,9 +61,11 @@ import (
 type SasTrail struct {
 	pulumi.CustomResourceState
 
-	// The service trace creation timestamp, in milliseconds.
+	// (Int) The service trace creation timestamp, in milliseconds.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Service trace configuration information.
+	// - **on:** Open
+	// - **off:** off.
 	ServiceTrail SasTrailServiceTrailOutput `pulumi:"serviceTrail"`
 }
 
@@ -97,16 +99,20 @@ func GetSasTrail(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SasTrail resources.
 type sasTrailState struct {
-	// The service trace creation timestamp, in milliseconds.
+	// (Int) The service trace creation timestamp, in milliseconds.
 	CreateTime *int `pulumi:"createTime"`
 	// Service trace configuration information.
+	// - **on:** Open
+	// - **off:** off.
 	ServiceTrail *SasTrailServiceTrail `pulumi:"serviceTrail"`
 }
 
 type SasTrailState struct {
-	// The service trace creation timestamp, in milliseconds.
+	// (Int) The service trace creation timestamp, in milliseconds.
 	CreateTime pulumi.IntPtrInput
 	// Service trace configuration information.
+	// - **on:** Open
+	// - **off:** off.
 	ServiceTrail SasTrailServiceTrailPtrInput
 }
 
@@ -214,12 +220,14 @@ func (o SasTrailOutput) ToSasTrailOutputWithContext(ctx context.Context) SasTrai
 	return o
 }
 
-// The service trace creation timestamp, in milliseconds.
+// (Int) The service trace creation timestamp, in milliseconds.
 func (o SasTrailOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *SasTrail) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
 
 // Service trace configuration information.
+// - **on:** Open
+// - **off:** off.
 func (o SasTrailOutput) ServiceTrail() SasTrailServiceTrailOutput {
 	return o.ApplyT(func(v *SasTrail) SasTrailServiceTrailOutput { return v.ServiceTrail }).(SasTrailServiceTrailOutput)
 }

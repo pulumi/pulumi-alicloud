@@ -334,7 +334,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetEnvCustomJobsResult
     {
         /// <summary>
-        /// The ID of the environment instance.
+        /// (String) The ID of the environment instance.
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
@@ -343,12 +343,12 @@ namespace Pulumi.AliCloud.Arms
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of ARMS Env Custom Jobs. Each element contains the following attributes:
+        /// A list of ARMS Env Custom Jobs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnvCustomJobsJobResult> Jobs;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ARMS Env Custom Job names.
+        /// (List) A list of ARMS Env Custom Job names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

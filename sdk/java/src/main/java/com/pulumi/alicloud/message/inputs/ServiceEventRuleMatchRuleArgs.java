@@ -15,17 +15,9 @@ public final class ServiceEventRuleMatchRuleArgs extends com.pulumi.resources.Re
 
     public static final ServiceEventRuleMatchRuleArgs Empty = new ServiceEventRuleMatchRuleArgs();
 
-    /**
-     * Match state. valid values: `true`, `false`.
-     * 
-     */
     @Import(name="matchState")
     private @Nullable Output<String> matchState;
 
-    /**
-     * @return Match state. valid values: `true`, `false`.
-     * 
-     */
     public Optional<Output<String>> matchState() {
         return Optional.ofNullable(this.matchState);
     }
@@ -37,32 +29,16 @@ public final class ServiceEventRuleMatchRuleArgs extends com.pulumi.resources.Re
         return Optional.ofNullable(this.name);
     }
 
-    /**
-     * Prefix matching rule.
-     * 
-     */
     @Import(name="prefix")
     private @Nullable Output<String> prefix;
 
-    /**
-     * @return Prefix matching rule.
-     * 
-     */
     public Optional<Output<String>> prefix() {
         return Optional.ofNullable(this.prefix);
     }
 
-    /**
-     * Suffix matching rule.
-     * 
-     */
     @Import(name="suffix")
     private @Nullable Output<String> suffix;
 
-    /**
-     * @return Suffix matching rule.
-     * 
-     */
     public Optional<Output<String>> suffix() {
         return Optional.ofNullable(this.suffix);
     }
@@ -94,23 +70,11 @@ public final class ServiceEventRuleMatchRuleArgs extends com.pulumi.resources.Re
             $ = new ServiceEventRuleMatchRuleArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param matchState Match state. valid values: `true`, `false`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder matchState(@Nullable Output<String> matchState) {
             $.matchState = matchState;
             return this;
         }
 
-        /**
-         * @param matchState Match state. valid values: `true`, `false`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder matchState(String matchState) {
             return matchState(Output.of(matchState));
         }
@@ -124,44 +88,20 @@ public final class ServiceEventRuleMatchRuleArgs extends com.pulumi.resources.Re
             return name(Output.of(name));
         }
 
-        /**
-         * @param prefix Prefix matching rule.
-         * 
-         * @return builder
-         * 
-         */
         public Builder prefix(@Nullable Output<String> prefix) {
             $.prefix = prefix;
             return this;
         }
 
-        /**
-         * @param prefix Prefix matching rule.
-         * 
-         * @return builder
-         * 
-         */
         public Builder prefix(String prefix) {
             return prefix(Output.of(prefix));
         }
 
-        /**
-         * @param suffix Suffix matching rule.
-         * 
-         * @return builder
-         * 
-         */
         public Builder suffix(@Nullable Output<String> suffix) {
             $.suffix = suffix;
             return this;
         }
 
-        /**
-         * @param suffix Suffix matching rule.
-         * 
-         * @return builder
-         * 
-         */
         public Builder suffix(String suffix) {
             return suffix(Output.of(suffix));
         }

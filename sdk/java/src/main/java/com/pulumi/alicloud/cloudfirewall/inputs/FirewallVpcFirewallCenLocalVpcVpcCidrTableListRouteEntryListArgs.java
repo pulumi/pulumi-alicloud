@@ -16,14 +16,14 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListA
     public static final FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListArgs Empty = new FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListArgs();
 
     /**
-     * The target network segment of the VPC.
+     * (String) The target network segment of the VPC.
      * 
      */
     @Import(name="destinationCidr")
     private @Nullable Output<String> destinationCidr;
 
     /**
-     * @return The target network segment of the VPC.
+     * @return (String) The target network segment of the VPC.
      * 
      */
     public Optional<Output<String>> destinationCidr() {
@@ -31,14 +31,14 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListA
     }
 
     /**
-     * The ID of the next hop instance in the VPC.
+     * (String) The ID of the next hop instance in the VPC.
      * 
      */
     @Import(name="nextHopInstanceId")
     private @Nullable Output<String> nextHopInstanceId;
 
     /**
-     * @return The ID of the next hop instance in the VPC.
+     * @return (String) The ID of the next hop instance in the VPC.
      * 
      */
     public Optional<Output<String>> nextHopInstanceId() {
@@ -71,7 +71,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListA
         }
 
         /**
-         * @param destinationCidr The target network segment of the VPC.
+         * @param destinationCidr (String) The target network segment of the VPC.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListA
         }
 
         /**
-         * @param destinationCidr The target network segment of the VPC.
+         * @param destinationCidr (String) The target network segment of the VPC.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListA
         }
 
         /**
-         * @param nextHopInstanceId The ID of the next hop instance in the VPC.
+         * @param nextHopInstanceId (String) The ID of the next hop instance in the VPC.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListA
         }
 
         /**
-         * @param nextHopInstanceId The ID of the next hop instance in the VPC.
+         * @param nextHopInstanceId (String) The ID of the next hop instance in the VPC.
          * 
          * @return builder
          * 

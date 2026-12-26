@@ -128,7 +128,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly accountPasswordWo: pulumi.Output<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      */
     declare public readonly accountPasswordWoVersion: pulumi.Output<number | undefined>;
     /**
@@ -140,7 +140,7 @@ export class Account extends pulumi.CustomResource {
     /**
      * Privilege type of account.
      * - Normal: Common privilege.
-     *   Default to Normal.
+     *   Default to `Normal`.
      */
     declare public readonly accountType: pulumi.Output<string>;
     /**
@@ -160,7 +160,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+     * (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -236,7 +236,7 @@ export interface AccountState {
      */
     accountPasswordWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      */
     accountPasswordWoVersion?: pulumi.Input<number | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface AccountState {
     /**
      * Privilege type of account.
      * - Normal: Common privilege.
-     *   Default to Normal.
+     *   Default to `Normal`.
      */
     accountType?: pulumi.Input<string | undefined>;
     /**
@@ -268,7 +268,7 @@ export interface AccountState {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+     * (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -294,7 +294,7 @@ export interface AccountArgs {
      */
     accountPasswordWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      */
     accountPasswordWoVersion?: pulumi.Input<number | undefined>;
     /**
@@ -306,7 +306,7 @@ export interface AccountArgs {
     /**
      * Privilege type of account.
      * - Normal: Common privilege.
-     *   Default to Normal.
+     *   Default to `Normal`.
      */
     accountType?: pulumi.Input<string | undefined>;
     /**

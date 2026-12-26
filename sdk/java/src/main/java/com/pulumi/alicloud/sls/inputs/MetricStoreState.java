@@ -49,14 +49,14 @@ public final class MetricStoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the MetricStore was created.
+     * (Int) The time when the MetricStore was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The time when the MetricStore was created.
+     * @return (Int) The time when the MetricStore was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -109,14 +109,14 @@ public final class MetricStoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the MetricStore was last modified.
+     * (Int) The time when the MetricStore was last modified.
      * 
      */
     @Import(name="lastModifyTime")
     private @Nullable Output<Integer> lastModifyTime;
 
     /**
-     * @return The time when the MetricStore was last modified.
+     * @return (Int) The time when the MetricStore was last modified.
      * 
      */
     public Optional<Output<Integer>> lastModifyTime() {
@@ -292,7 +292,7 @@ public final class MetricStoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the MetricStore was created.
+         * @param createTime (Int) The time when the MetricStore was created.
          * 
          * @return builder
          * 
@@ -303,7 +303,7 @@ public final class MetricStoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the MetricStore was created.
+         * @param createTime (Int) The time when the MetricStore was created.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class MetricStoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime The time when the MetricStore was last modified.
+         * @param lastModifyTime (Int) The time when the MetricStore was last modified.
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class MetricStoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime The time when the MetricStore was last modified.
+         * @param lastModifyTime (Int) The time when the MetricStore was last modified.
          * 
          * @return builder
          * 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class HoneypotPresetMeta
     {
         /// <summary>
-        /// Burp counter.
+        /// Burp counter. Valid values: `Close`, `Open`.
         /// </summary>
         public readonly string Burp;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly bool? PortraitOption;
         /// <summary>
-        /// Git countered.
+        /// Git countered. Valid values: `Close`, `Open`.
         /// </summary>
         public readonly string? TrojanGit;
 

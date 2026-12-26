@@ -31,14 +31,14 @@ import * as utilities from "../utilities";
  * });
  * const defaultZaWJfG = new alicloud.oss.BucketCnameToken("defaultZaWJfG", {
  *     bucket: createBucket.bucket,
- *     domain: "tftestacc.com",
+ *     domain: "tf-example-acc.com",
  * });
  * const defaultnHqm5p = new alicloud.dns.AlidnsRecord("defaultnHqm5p", {
  *     status: "ENABLE",
  *     line: "default",
  *     rr: "_dnsauth",
  *     type: "TXT",
- *     domainName: "tftestacc.com",
+ *     domainName: "tf-example-acc.com",
  *     priority: 1,
  *     value: defaultZaWJfG.token,
  *     ttl: 600,
@@ -123,7 +123,7 @@ export class BucketCname extends pulumi.CustomResource {
      */
     declare public readonly previousCertId: pulumi.Output<string | undefined>;
     /**
-     * Cname status
+     * (String) Certificate Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -197,7 +197,7 @@ export interface BucketCnameState {
      */
     previousCertId?: pulumi.Input<string | undefined>;
     /**
-     * Cname status
+     * (String) Certificate Status
      */
     status?: pulumi.Input<string | undefined>;
 }

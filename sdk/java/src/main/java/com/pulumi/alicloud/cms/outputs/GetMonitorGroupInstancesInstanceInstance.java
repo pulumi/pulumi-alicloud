@@ -10,21 +10,53 @@ import java.util.Objects;
 
 @CustomType
 public final class GetMonitorGroupInstancesInstanceInstance {
+    /**
+     * @return (String) The category of instance.
+     * 
+     */
     private String category;
+    /**
+     * @return (String) The id of instance.
+     * 
+     */
     private String instanceId;
+    /**
+     * @return (String) The name of instance.
+     * 
+     */
     private String instanceName;
+    /**
+     * @return (String) The region id of instance.
+     * 
+     */
     private String regionId;
 
     private GetMonitorGroupInstancesInstanceInstance() {}
+    /**
+     * @return (String) The category of instance.
+     * 
+     */
     public String category() {
         return this.category;
     }
+    /**
+     * @return (String) The id of instance.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
+    /**
+     * @return (String) The name of instance.
+     * 
+     */
     public String instanceName() {
         return this.instanceName;
     }
+    /**
+     * @return (String) The region id of instance.
+     * 
+     */
     public String regionId() {
         return this.regionId;
     }

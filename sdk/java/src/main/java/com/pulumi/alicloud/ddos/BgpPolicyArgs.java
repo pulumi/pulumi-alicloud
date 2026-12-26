@@ -48,14 +48,14 @@ public final class BgpPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type
+     * The type of the policy, for example `l4`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type
+     * @return The type of the policy, for example `l4`.
      * 
      */
     public Output<String> type() {
@@ -131,7 +131,7 @@ public final class BgpPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type
+         * @param type The type of the policy, for example `l4`.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class BgpPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type
+         * @param type The type of the policy, for example `l4`.
          * 
          * @return builder
          * 

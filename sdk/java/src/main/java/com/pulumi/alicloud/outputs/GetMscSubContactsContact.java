@@ -12,158 +12,158 @@ import java.util.Objects;
 @CustomType
 public final class GetMscSubContactsContact {
     /**
-     * @return UID.
+     * @return (String) UID.
      * 
      */
     private String accountUid;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String contactId;
     /**
-     * @return The User&#39;s Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
+     * @return (String) The User&#39;s Contact Name.
      * 
      */
     private String contactName;
     /**
-     * @return The User&#39;s Contact Email Address.
+     * @return (String) The User&#39;s Contact Email Address.
      * 
      */
     private String email;
     /**
-     * @return The ID of the Contact.
+     * @return (String) The ID of the Contact.
      * 
      */
     private String id;
     /**
-     * @return Indicates Whether the BGP Group Is the Account Itself.
+     * @return (Bool) Indicates Whether the BGP Group Is the Account Itself.
      * 
      */
     private Boolean isAccount;
     /**
-     * @return Whether They Have Expired Or Not.
+     * @return (Bool) Whether They Have Expired Or Not.
      * 
      */
     private Boolean isObsolete;
     /**
-     * @return Email Validation for.
+     * @return (Bool) Email Validation for.
      * 
      */
     private Boolean isVerifiedEmail;
     /**
-     * @return If the Phone Verification.
+     * @return (Bool) If the Phone Verification.
      * 
      */
     private Boolean isVerifiedMobile;
     /**
-     * @return Last Verification Email Transmission Time.
+     * @return (String) Last Verification Email Transmission Time.
      * 
      */
     private String lastEmailVerificationTimeStamp;
     /**
-     * @return The Pieces of Authentication SMS Sending Time.
+     * @return (String) The Pieces of Authentication SMS Sending Time.
      * 
      */
     private String lastMobileVerificationTimeStamp;
     /**
-     * @return The User&#39;s Telephone.
+     * @return (String) The User&#39;s Telephone.
      * 
      */
     private String mobile;
     /**
-     * @return The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+     * @return (String) The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
      * 
      */
     private String position;
 
     private GetMscSubContactsContact() {}
     /**
-     * @return UID.
+     * @return (String) UID.
      * 
      */
     public String accountUid() {
         return this.accountUid;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String contactId() {
         return this.contactId;
     }
     /**
-     * @return The User&#39;s Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
+     * @return (String) The User&#39;s Contact Name.
      * 
      */
     public String contactName() {
         return this.contactName;
     }
     /**
-     * @return The User&#39;s Contact Email Address.
+     * @return (String) The User&#39;s Contact Email Address.
      * 
      */
     public String email() {
         return this.email;
     }
     /**
-     * @return The ID of the Contact.
+     * @return (String) The ID of the Contact.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates Whether the BGP Group Is the Account Itself.
+     * @return (Bool) Indicates Whether the BGP Group Is the Account Itself.
      * 
      */
     public Boolean isAccount() {
         return this.isAccount;
     }
     /**
-     * @return Whether They Have Expired Or Not.
+     * @return (Bool) Whether They Have Expired Or Not.
      * 
      */
     public Boolean isObsolete() {
         return this.isObsolete;
     }
     /**
-     * @return Email Validation for.
+     * @return (Bool) Email Validation for.
      * 
      */
     public Boolean isVerifiedEmail() {
         return this.isVerifiedEmail;
     }
     /**
-     * @return If the Phone Verification.
+     * @return (Bool) If the Phone Verification.
      * 
      */
     public Boolean isVerifiedMobile() {
         return this.isVerifiedMobile;
     }
     /**
-     * @return Last Verification Email Transmission Time.
+     * @return (String) Last Verification Email Transmission Time.
      * 
      */
     public String lastEmailVerificationTimeStamp() {
         return this.lastEmailVerificationTimeStamp;
     }
     /**
-     * @return The Pieces of Authentication SMS Sending Time.
+     * @return (String) The Pieces of Authentication SMS Sending Time.
      * 
      */
     public String lastMobileVerificationTimeStamp() {
         return this.lastMobileVerificationTimeStamp;
     }
     /**
-     * @return The User&#39;s Telephone.
+     * @return (String) The User&#39;s Telephone.
      * 
      */
     public String mobile() {
         return this.mobile;
     }
     /**
-     * @return The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+     * @return (String) The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
      * 
      */
     public String position() {

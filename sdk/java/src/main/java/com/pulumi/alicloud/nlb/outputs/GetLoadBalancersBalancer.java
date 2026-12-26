@@ -17,27 +17,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetLoadBalancersBalancer {
     /**
-     * @return The IP version.
+     * @return The IP version. Valid values: `Ipv4`, `DualStack`.
      * 
      */
     private String addressIpVersion;
     /**
-     * @return The type of IPv4 address used by the NLB instance.
+     * @return The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
      * 
      */
     private String addressType;
     /**
-     * @return The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+     * @return (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
      * 
      */
     private String bandwidthPackageId;
     /**
-     * @return The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+     * @return (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
      * 
      */
     private String createTime;
     /**
-     * @return Indicates whether cross-zone load balancing is enabled for the NLB instance.
+     * @return (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
      * 
      */
     private Boolean crossZoneEnabled;
@@ -47,32 +47,32 @@ public final class GetLoadBalancersBalancer {
      */
     private String dnsName;
     /**
-     * @return The ID of the NLB instance.
+     * @return (String) The ID of the NLB instance.
      * 
      */
     private String id;
     /**
-     * @return The type of IPv6 address used by the NLB instance.
+     * @return The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
      * 
      */
     private String ipv6AddressType;
     /**
-     * @return The business status of the NLB instance.
+     * @return The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
      * 
      */
     private String loadBalancerBusinessStatus;
     /**
-     * @return The ID of the NLB instance.
+     * @return (String) The ID of the NLB instance.
      * 
      */
     private String loadBalancerId;
     /**
-     * @return The name of the NLB instance.
+     * @return (String) The name of the NLB instance.
      * 
      */
     private String loadBalancerName;
     /**
-     * @return The type of the SLB instance. Only Network is supported, which indicates NLB.
+     * @return (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
      * 
      */
     private String loadBalancerType;
@@ -87,22 +87,22 @@ public final class GetLoadBalancersBalancer {
      */
     private String resourceGroupId;
     /**
-     * @return The security group to which the NLB instance belongs.
+     * @return (List) The security group to which the NLB instance belongs.
      * 
      */
     private List<String> securityGroupIds;
     /**
-     * @return The status of the NLB instance.
+     * @return The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
      * 
      */
     private String status;
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The ID of the VPC where the NLB instance is deployed.
+     * @return (String) The ID of the VPC where the NLB instance is deployed.
      * 
      */
     private String vpcId;
@@ -114,35 +114,35 @@ public final class GetLoadBalancersBalancer {
 
     private GetLoadBalancersBalancer() {}
     /**
-     * @return The IP version.
+     * @return The IP version. Valid values: `Ipv4`, `DualStack`.
      * 
      */
     public String addressIpVersion() {
         return this.addressIpVersion;
     }
     /**
-     * @return The type of IPv4 address used by the NLB instance.
+     * @return The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
      * 
      */
     public String addressType() {
         return this.addressType;
     }
     /**
-     * @return The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+     * @return (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
      * 
      */
     public String bandwidthPackageId() {
         return this.bandwidthPackageId;
     }
     /**
-     * @return The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+     * @return (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Indicates whether cross-zone load balancing is enabled for the NLB instance.
+     * @return (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
      * 
      */
     public Boolean crossZoneEnabled() {
@@ -156,42 +156,42 @@ public final class GetLoadBalancersBalancer {
         return this.dnsName;
     }
     /**
-     * @return The ID of the NLB instance.
+     * @return (String) The ID of the NLB instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type of IPv6 address used by the NLB instance.
+     * @return The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
      * 
      */
     public String ipv6AddressType() {
         return this.ipv6AddressType;
     }
     /**
-     * @return The business status of the NLB instance.
+     * @return The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
      * 
      */
     public String loadBalancerBusinessStatus() {
         return this.loadBalancerBusinessStatus;
     }
     /**
-     * @return The ID of the NLB instance.
+     * @return (String) The ID of the NLB instance.
      * 
      */
     public String loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * @return The name of the NLB instance.
+     * @return (String) The name of the NLB instance.
      * 
      */
     public String loadBalancerName() {
         return this.loadBalancerName;
     }
     /**
-     * @return The type of the SLB instance. Only Network is supported, which indicates NLB.
+     * @return (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
      * 
      */
     public String loadBalancerType() {
@@ -212,28 +212,28 @@ public final class GetLoadBalancersBalancer {
         return this.resourceGroupId;
     }
     /**
-     * @return The security group to which the NLB instance belongs.
+     * @return (List) The security group to which the NLB instance belongs.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * @return The status of the NLB instance.
+     * @return The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The ID of the VPC where the NLB instance is deployed.
+     * @return (String) The ID of the VPC where the NLB instance is deployed.
      * 
      */
     public String vpcId() {

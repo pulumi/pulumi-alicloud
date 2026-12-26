@@ -13,22 +13,22 @@ import java.util.Objects;
 @CustomType
 public final class GetAppTemplatesTemplate {
     /**
-     * @return Apply template creator.
+     * @return (String) Apply template creator.
      * 
      */
     private String appTemplateCreator;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String appTemplateId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String appTemplateName;
     /**
-     * @return List of components.
+     * @return (List) List of components.
      * 
      */
     private List<String> componentLists;
@@ -38,65 +38,65 @@ public final class GetAppTemplatesTemplate {
      */
     private List<GetAppTemplatesTemplateConfigList> configLists;
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the App Template.
+     * @return (String) The ID of the App Template.
      * 
      */
     private String id;
     /**
-     * @return Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+     * @return (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
      * 
      */
     private String integrationMode;
     /**
-     * @return Application Template scenario, e-commerce business, classroom classroom.
+     * @return (String) Application Template scenario, e-commerce business, classroom classroom.
      * 
      */
     private String scene;
     /**
-     * @return SDK information.
+     * @return (String) SDK information.
      * 
      */
     private String sdkInfo;
     /**
-     * @return Model room information.
+     * @return (String) Model room information.
      * 
      */
     private String standardRoomInfo;
     /**
-     * @return Application template usage status.
+     * @return Application template usage status. Valid values: `attached`, `unattached`.
      * 
      */
     private String status;
 
     private GetAppTemplatesTemplate() {}
     /**
-     * @return Apply template creator.
+     * @return (String) Apply template creator.
      * 
      */
     public String appTemplateCreator() {
         return this.appTemplateCreator;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String appTemplateId() {
         return this.appTemplateId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String appTemplateName() {
         return this.appTemplateName;
     }
     /**
-     * @return List of components.
+     * @return (List) List of components.
      * 
      */
     public List<String> componentLists() {
@@ -110,49 +110,49 @@ public final class GetAppTemplatesTemplate {
         return this.configLists;
     }
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the App Template.
+     * @return (String) The ID of the App Template.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
+     * @return (String) Integration mode (Integrated SDK:paasSDK, Model Room: standardRoom).
      * 
      */
     public String integrationMode() {
         return this.integrationMode;
     }
     /**
-     * @return Application Template scenario, e-commerce business, classroom classroom.
+     * @return (String) Application Template scenario, e-commerce business, classroom classroom.
      * 
      */
     public String scene() {
         return this.scene;
     }
     /**
-     * @return SDK information.
+     * @return (String) SDK information.
      * 
      */
     public String sdkInfo() {
         return this.sdkInfo;
     }
     /**
-     * @return Model room information.
+     * @return (String) Model room information.
      * 
      */
     public String standardRoomInfo() {
         return this.standardRoomInfo;
     }
     /**
-     * @return Application template usage status.
+     * @return Application template usage status. Valid values: `attached`, `unattached`.
      * 
      */
     public String status() {

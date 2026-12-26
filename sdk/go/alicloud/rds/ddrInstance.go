@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.198.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PayAsYouGo` by setting `paymentType = "PayAsYouGo"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // Because the generation time of the disaster recovery set is uncertain, the query backup set may not have a value, so the following examples may not be executed successfully in one run.
@@ -38,13 +40,13 @@ type DdrInstance struct {
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	Acl pulumi.StringOutput `pulumi:"acl"`
-	// Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+	// Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
 	AutoRenew pulumi.BoolOutput `pulumi:"autoRenew"`
-	// Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+	// Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
 	AutoRenewPeriod pulumi.IntOutput `pulumi:"autoRenewPeriod"`
 	// The upgrade method to use. Valid values:
-	// - Auto: Instances are automatically upgraded to a higher minor version.
-	// - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+	// - `Auto`: Instances are automatically upgraded to a higher minor version.
+	// - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
 	//
 	// See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
 	AutoUpgradeMinorVersion pulumi.StringOutput `pulumi:"autoUpgradeMinorVersion"`
@@ -54,7 +56,7 @@ type DdrInstance struct {
 	// - aliyun: a cloud certificate
 	// - custom: a custom certificate
 	CaType pulumi.StringOutput `pulumi:"caType"`
-	// The RDS edition of the instance.
+	// (String) The RDS edition of the instance.
 	Category pulumi.StringOutput `pulumi:"category"`
 	// The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the ClientCAEbabled parameter to 1, you must also specify this parameter.
 	ClientCaCert pulumi.StringPtrOutput `pulumi:"clientCaCert"`
@@ -68,27 +70,21 @@ type DdrInstance struct {
 	// - 1: enables the CRL
 	// - 0: disables the CRL
 	ClientCrlEnabled pulumi.IntPtrOutput `pulumi:"clientCrlEnabled"`
-	// RDS database connection string.
+	// (String) RDS database connection string.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
-	// The private connection string prefix. If you want to update public connection string prefix, please use resource rds.Connection connection_prefix.
-	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+	// The private connection string prefix. If you want to update public connection string prefix, please use resource `rds.Connection` `connectionPrefix`.
+	//
+	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
 	ConnectionStringPrefix pulumi.StringOutput `pulumi:"connectionStringPrefix"`
 	// The attribute of the IP address whitelist. By default, this parameter is empty.
 	//
 	// > **NOTE:** The IP address whitelists that have the hidden attribute are not displayed in the ApsaraDB RDS console. These IP address whitelists are used to access Alibaba Cloud services, such as Data Transmission Service (DTS).
 	DbInstanceIpArrayAttribute pulumi.StringPtrOutput `pulumi:"dbInstanceIpArrayAttribute"`
-	// The name of the IP address whitelist. Default value: Default.
+	// The name of the IP address whitelist. Default value: `Default`.
 	//
 	// > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
 	DbInstanceIpArrayName pulumi.StringPtrOutput `pulumi:"dbInstanceIpArrayName"`
 	// The storage type of the instance. Valid values:
-	// - local_ssd: specifies to use local SSDs. This value is recommended.
-	// - cloud_ssd: specifies to use standard SSDs.
-	// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-	//
-	// > **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
 	DbInstanceStorageType pulumi.StringOutput `pulumi:"dbInstanceStorageType"`
 	// The switch of delete protection. Valid values:
 	// - true: delete protect.
@@ -96,33 +92,35 @@ type DdrInstance struct {
 	//
 	// > **NOTE:** `deletionProtection` is valid only when attribute `paymentType` is set to `PayAsYouGo`, supported engine type: **MySQL**, **PostgreSQL**, **MariaDB**, **MSSQL**.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// The method to update the engine version and change.  Default value: Immediate. Valid values:
+	// The method to update the engine version and change.  Default value: `Immediate`. Valid values:
 	// - Immediate: The change immediately takes effect.
-	// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	EffectiveTime pulumi.StringPtrOutput `pulumi:"effectiveTime"`
 	// The key id of the KMS. Used for encrypting a disk if not null. Only for PostgreSQL, MySQL and SQLServer.
 	EncryptionKey pulumi.StringPtrOutput `pulumi:"encryptionKey"`
-	// Database type. Value options: MySQL, SQLServer.
+	// Database type. Supported values:
+	// - `MySQL`: MySQL.
+	// - `SQLServer`: SQL Server.
 	//
-	// > **NOTE:** When the 'EngineVersion' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+	// > **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
 	Engine pulumi.StringOutput `pulumi:"engine"`
 	// Database version. Value options can refer to the latest docs [CreateDdrInstance](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/restore-data-to-a-new-instance-across-regions) `EngineVersion`.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// Set it to true to make some parameter efficient when modifying them. Default to false.
+	// Set it to true to make some parameter efficient when modifying them. Default to `false`.
 	ForceRestart pulumi.BoolOutput `pulumi:"forceRestart"`
 	// The read-only instances to which you want to synchronize the IP address whitelist.
 	// * If the instance is attached with a read-only instance, you can use this parameter to synchronize the IP address whitelist to the read-only instance. If the instance is attached with multiple read-only instances, the read-only instances must be separated by commas (,).
 	// * If the instance is not attached with a read-only instance, this parameter is empty.
 	FreshWhiteListReadins pulumi.StringPtrOutput `pulumi:"freshWhiteListReadins"`
-	// The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+	// The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
 	// - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-	// - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+	// - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
 	//
 	// > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
 	HaConfig pulumi.StringOutput `pulumi:"haConfig"`
 	// The name of DB instance. It a string of 2 to 256 characters.
 	InstanceName pulumi.StringPtrOutput `pulumi:"instanceName"`
-	// The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+	// The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
 	//
 	// This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
 	InstanceStorage pulumi.IntOutput `pulumi:"instanceStorage"`
@@ -136,30 +134,31 @@ type DdrInstance struct {
 	//
 	// > **NOTE:** This parameter only takes effect when the HAConfig parameter is set to Manual.
 	ManualHaTime pulumi.StringPtrOutput `pulumi:"manualHaTime"`
-	// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+	// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
 	// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-	// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-	// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+	// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+	// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
 	ModifyMode pulumi.StringPtrOutput `pulumi:"modifyMode"`
-	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
 	MonitoringPeriod pulumi.IntOutput `pulumi:"monitoringPeriod"`
 	// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) . See `parameters` below.
 	Parameters DdrInstanceParameterArrayOutput `pulumi:"parameters"`
 	// Valid values are `Subscription`, `PayAsYouGo`, Default to `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The configuration of [AD domain](https://www.alibabacloud.com/help/en/doc-detail/349288.htm) . See `pgHbaConf` below.
 	PgHbaConfs DdrInstancePgHbaConfArrayOutput `pulumi:"pgHbaConfs"`
-	// The private port of the database service. If you want to update public port, please use resource rds.Connection port.
+	// The private port of the database service. If you want to update public port, please use resource `rds.Connection` port.
 	Port pulumi.StringOutput `pulumi:"port"`
 	// The private IP address of the instance. The private IP address must be within the Classless Inter-Domain Routing (CIDR) block of the vSwitch that is specified by the VSwitchId parameter.
 	PrivateIpAddress pulumi.StringOutput `pulumi:"privateIpAddress"`
 	// The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-	// - None: No archived backup files are retained.
-	// - Lastest: Only the last archived backup file is retained.
-	// - All: All the archived backup files are retained.
+	// - `None`: No archived backup files are retained.
+	// - `Lastest`: Only the last archived backup file is retained.
+	// - `All`: All the archived backup files are retained.
 	//
 	// > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
 	ReleasedKeepPolicy pulumi.StringPtrOutput `pulumi:"releasedKeepPolicy"`
@@ -174,14 +173,15 @@ type DdrInstance struct {
 	// The point in time to which you want to restore data. The point in time that you specify must be earlier than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	RestoreTime pulumi.StringPtrOutput `pulumi:"restoreTime"`
 	// The method that is used to restore data. Valid values:
-	// - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-	// - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+	// - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+	// - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
 	RestoreType pulumi.StringOutput `pulumi:"restoreType"`
 	// ) The list IDs to join ECS Security Group. At most supports three security groups.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
 	// Valid values are `normal`, `safety`, Default to `normal`. support `safety` switch to high security access mode.
 	SecurityIpMode pulumi.StringOutput `pulumi:"securityIpMode"`
-	// The type of IP address in the IP address whitelist.
+	// The type of IP address in the IP address whitelist. Supported values:
+	// - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
 	SecurityIpType pulumi.StringPtrOutput `pulumi:"securityIpType"`
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps pulumi.StringArrayOutput `pulumi:"securityIps"`
@@ -199,11 +199,11 @@ type DdrInstance struct {
 	SqlCollectorStatus pulumi.StringOutput `pulumi:"sqlCollectorStatus"`
 	// Actions performed on SSL functions, Valid values: `Open`: turn on SSL encryption; `Close`: turn off SSL encryption; `Update`: update SSL certificate. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26254.htm).
 	SslAction pulumi.StringOutput `pulumi:"sslAction"`
-	// Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+	// (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
 	SslStatus pulumi.StringOutput `pulumi:"sslStatus"`
 	// Automatic storage space expansion switch. Valid values:
-	// - Enable
-	// - Disable
+	// - `Enable`
+	// - `Disable`
 	//
 	// > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
 	StorageAutoScale pulumi.StringPtrOutput `pulumi:"storageAutoScale"`
@@ -239,19 +239,19 @@ type DdrInstance struct {
 	// > **NOTE:** For more information about minor engine versions, see Release notes of minor AliPG versions, Release notes of minor AliSQL versions, and Release notes of minor engine versions of ApsaraDB RDS for SQL Server.
 	TargetMinorVersion pulumi.StringOutput `pulumi:"targetMinorVersion"`
 	// The availability check method of the instance. Valid values:
-	// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-	// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+	// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+	// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
 	TcpConnectionType pulumi.StringOutput `pulumi:"tcpConnectionType"`
-	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
 	TdeStatus pulumi.StringPtrOutput `pulumi:"tdeStatus"`
 	// Whether to upgrade a minor version of the kernel. Valid values:
 	// - true: upgrade
 	// - false: not to upgrade
 	UpgradeDbInstanceKernelVersion pulumi.BoolPtrOutput `pulumi:"upgradeDbInstanceKernelVersion"`
-	// The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+	// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
 	// - Immediate: The minor engine version is immediately updated.
-	// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-	// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+	// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+	// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
 	UpgradeTime pulumi.StringPtrOutput `pulumi:"upgradeTime"`
 	// The VPC ID of the instance.
 	//
@@ -259,9 +259,9 @@ type DdrInstance struct {
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC. If there are multiple vswitches, separate them with commas.
 	VswitchId pulumi.StringPtrOutput `pulumi:"vswitchId"`
-	// The network type of the IP address whitelist. Default value: MIX. Valid values:
-	// - Classic: classic network in enhanced whitelist mode
-	// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+	// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+	// - `Classic`: classic network in enhanced whitelist mode
+	// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
 	// - MIX: standard whitelist mode
 	//
 	// > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -270,9 +270,9 @@ type DdrInstance struct {
 	// If it is a multi-zone and `vswitchId` is specified, the vswitch must in the one of them.
 	// The multiple zone ID can be retrieved by setting `multi` to "true" in the data source `getZones`.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
-	// The region ID of the secondary instance if you create a secondary instance.
+	// (String) The region ID of the secondary instance if you create a secondary instance.
 	ZoneIdSlaveA pulumi.StringOutput `pulumi:"zoneIdSlaveA"`
-	// The region ID of the log instance if you create a log instance.
+	// (String) The region ID of the log instance if you create a log instance.
 	ZoneIdSlaveB pulumi.StringOutput `pulumi:"zoneIdSlaveB"`
 }
 
@@ -330,13 +330,13 @@ type ddrInstanceState struct {
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	Acl *string `pulumi:"acl"`
-	// Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+	// Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+	// Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// The upgrade method to use. Valid values:
-	// - Auto: Instances are automatically upgraded to a higher minor version.
-	// - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+	// - `Auto`: Instances are automatically upgraded to a higher minor version.
+	// - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
 	//
 	// See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
 	AutoUpgradeMinorVersion *string `pulumi:"autoUpgradeMinorVersion"`
@@ -346,7 +346,7 @@ type ddrInstanceState struct {
 	// - aliyun: a cloud certificate
 	// - custom: a custom certificate
 	CaType *string `pulumi:"caType"`
-	// The RDS edition of the instance.
+	// (String) The RDS edition of the instance.
 	Category *string `pulumi:"category"`
 	// The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the ClientCAEbabled parameter to 1, you must also specify this parameter.
 	ClientCaCert *string `pulumi:"clientCaCert"`
@@ -360,27 +360,21 @@ type ddrInstanceState struct {
 	// - 1: enables the CRL
 	// - 0: disables the CRL
 	ClientCrlEnabled *int `pulumi:"clientCrlEnabled"`
-	// RDS database connection string.
+	// (String) RDS database connection string.
 	ConnectionString *string `pulumi:"connectionString"`
-	// The private connection string prefix. If you want to update public connection string prefix, please use resource rds.Connection connection_prefix.
-	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+	// The private connection string prefix. If you want to update public connection string prefix, please use resource `rds.Connection` `connectionPrefix`.
+	//
+	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
 	// The attribute of the IP address whitelist. By default, this parameter is empty.
 	//
 	// > **NOTE:** The IP address whitelists that have the hidden attribute are not displayed in the ApsaraDB RDS console. These IP address whitelists are used to access Alibaba Cloud services, such as Data Transmission Service (DTS).
 	DbInstanceIpArrayAttribute *string `pulumi:"dbInstanceIpArrayAttribute"`
-	// The name of the IP address whitelist. Default value: Default.
+	// The name of the IP address whitelist. Default value: `Default`.
 	//
 	// > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
 	DbInstanceIpArrayName *string `pulumi:"dbInstanceIpArrayName"`
 	// The storage type of the instance. Valid values:
-	// - local_ssd: specifies to use local SSDs. This value is recommended.
-	// - cloud_ssd: specifies to use standard SSDs.
-	// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-	//
-	// > **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
 	DbInstanceStorageType *string `pulumi:"dbInstanceStorageType"`
 	// The switch of delete protection. Valid values:
 	// - true: delete protect.
@@ -388,33 +382,35 @@ type ddrInstanceState struct {
 	//
 	// > **NOTE:** `deletionProtection` is valid only when attribute `paymentType` is set to `PayAsYouGo`, supported engine type: **MySQL**, **PostgreSQL**, **MariaDB**, **MSSQL**.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The method to update the engine version and change.  Default value: Immediate. Valid values:
+	// The method to update the engine version and change.  Default value: `Immediate`. Valid values:
 	// - Immediate: The change immediately takes effect.
-	// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	EffectiveTime *string `pulumi:"effectiveTime"`
 	// The key id of the KMS. Used for encrypting a disk if not null. Only for PostgreSQL, MySQL and SQLServer.
 	EncryptionKey *string `pulumi:"encryptionKey"`
-	// Database type. Value options: MySQL, SQLServer.
+	// Database type. Supported values:
+	// - `MySQL`: MySQL.
+	// - `SQLServer`: SQL Server.
 	//
-	// > **NOTE:** When the 'EngineVersion' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+	// > **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
 	Engine *string `pulumi:"engine"`
 	// Database version. Value options can refer to the latest docs [CreateDdrInstance](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/restore-data-to-a-new-instance-across-regions) `EngineVersion`.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// Set it to true to make some parameter efficient when modifying them. Default to false.
+	// Set it to true to make some parameter efficient when modifying them. Default to `false`.
 	ForceRestart *bool `pulumi:"forceRestart"`
 	// The read-only instances to which you want to synchronize the IP address whitelist.
 	// * If the instance is attached with a read-only instance, you can use this parameter to synchronize the IP address whitelist to the read-only instance. If the instance is attached with multiple read-only instances, the read-only instances must be separated by commas (,).
 	// * If the instance is not attached with a read-only instance, this parameter is empty.
 	FreshWhiteListReadins *string `pulumi:"freshWhiteListReadins"`
-	// The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+	// The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
 	// - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-	// - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+	// - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
 	//
 	// > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
 	HaConfig *string `pulumi:"haConfig"`
 	// The name of DB instance. It a string of 2 to 256 characters.
 	InstanceName *string `pulumi:"instanceName"`
-	// The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+	// The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
 	//
 	// This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
 	InstanceStorage *int `pulumi:"instanceStorage"`
@@ -428,30 +424,31 @@ type ddrInstanceState struct {
 	//
 	// > **NOTE:** This parameter only takes effect when the HAConfig parameter is set to Manual.
 	ManualHaTime *string `pulumi:"manualHaTime"`
-	// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+	// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
 	// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-	// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-	// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+	// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+	// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
 	ModifyMode *string `pulumi:"modifyMode"`
-	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
 	MonitoringPeriod *int `pulumi:"monitoringPeriod"`
 	// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) . See `parameters` below.
 	Parameters []DdrInstanceParameter `pulumi:"parameters"`
 	// Valid values are `Subscription`, `PayAsYouGo`, Default to `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The configuration of [AD domain](https://www.alibabacloud.com/help/en/doc-detail/349288.htm) . See `pgHbaConf` below.
 	PgHbaConfs []DdrInstancePgHbaConf `pulumi:"pgHbaConfs"`
-	// The private port of the database service. If you want to update public port, please use resource rds.Connection port.
+	// The private port of the database service. If you want to update public port, please use resource `rds.Connection` port.
 	Port *string `pulumi:"port"`
 	// The private IP address of the instance. The private IP address must be within the Classless Inter-Domain Routing (CIDR) block of the vSwitch that is specified by the VSwitchId parameter.
 	PrivateIpAddress *string `pulumi:"privateIpAddress"`
 	// The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-	// - None: No archived backup files are retained.
-	// - Lastest: Only the last archived backup file is retained.
-	// - All: All the archived backup files are retained.
+	// - `None`: No archived backup files are retained.
+	// - `Lastest`: Only the last archived backup file is retained.
+	// - `All`: All the archived backup files are retained.
 	//
 	// > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
 	ReleasedKeepPolicy *string `pulumi:"releasedKeepPolicy"`
@@ -466,14 +463,15 @@ type ddrInstanceState struct {
 	// The point in time to which you want to restore data. The point in time that you specify must be earlier than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	RestoreTime *string `pulumi:"restoreTime"`
 	// The method that is used to restore data. Valid values:
-	// - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-	// - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+	// - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+	// - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
 	RestoreType *string `pulumi:"restoreType"`
 	// ) The list IDs to join ECS Security Group. At most supports three security groups.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// Valid values are `normal`, `safety`, Default to `normal`. support `safety` switch to high security access mode.
 	SecurityIpMode *string `pulumi:"securityIpMode"`
-	// The type of IP address in the IP address whitelist.
+	// The type of IP address in the IP address whitelist. Supported values:
+	// - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
 	SecurityIpType *string `pulumi:"securityIpType"`
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps []string `pulumi:"securityIps"`
@@ -491,11 +489,11 @@ type ddrInstanceState struct {
 	SqlCollectorStatus *string `pulumi:"sqlCollectorStatus"`
 	// Actions performed on SSL functions, Valid values: `Open`: turn on SSL encryption; `Close`: turn off SSL encryption; `Update`: update SSL certificate. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26254.htm).
 	SslAction *string `pulumi:"sslAction"`
-	// Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+	// (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
 	SslStatus *string `pulumi:"sslStatus"`
 	// Automatic storage space expansion switch. Valid values:
-	// - Enable
-	// - Disable
+	// - `Enable`
+	// - `Disable`
 	//
 	// > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
 	StorageAutoScale *string `pulumi:"storageAutoScale"`
@@ -531,19 +529,19 @@ type ddrInstanceState struct {
 	// > **NOTE:** For more information about minor engine versions, see Release notes of minor AliPG versions, Release notes of minor AliSQL versions, and Release notes of minor engine versions of ApsaraDB RDS for SQL Server.
 	TargetMinorVersion *string `pulumi:"targetMinorVersion"`
 	// The availability check method of the instance. Valid values:
-	// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-	// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+	// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+	// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
 	TcpConnectionType *string `pulumi:"tcpConnectionType"`
-	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
 	TdeStatus *string `pulumi:"tdeStatus"`
 	// Whether to upgrade a minor version of the kernel. Valid values:
 	// - true: upgrade
 	// - false: not to upgrade
 	UpgradeDbInstanceKernelVersion *bool `pulumi:"upgradeDbInstanceKernelVersion"`
-	// The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+	// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
 	// - Immediate: The minor engine version is immediately updated.
-	// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-	// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+	// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+	// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
 	UpgradeTime *string `pulumi:"upgradeTime"`
 	// The VPC ID of the instance.
 	//
@@ -551,9 +549,9 @@ type ddrInstanceState struct {
 	VpcId *string `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC. If there are multiple vswitches, separate them with commas.
 	VswitchId *string `pulumi:"vswitchId"`
-	// The network type of the IP address whitelist. Default value: MIX. Valid values:
-	// - Classic: classic network in enhanced whitelist mode
-	// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+	// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+	// - `Classic`: classic network in enhanced whitelist mode
+	// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
 	// - MIX: standard whitelist mode
 	//
 	// > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -562,9 +560,9 @@ type ddrInstanceState struct {
 	// If it is a multi-zone and `vswitchId` is specified, the vswitch must in the one of them.
 	// The multiple zone ID can be retrieved by setting `multi` to "true" in the data source `getZones`.
 	ZoneId *string `pulumi:"zoneId"`
-	// The region ID of the secondary instance if you create a secondary instance.
+	// (String) The region ID of the secondary instance if you create a secondary instance.
 	ZoneIdSlaveA *string `pulumi:"zoneIdSlaveA"`
-	// The region ID of the log instance if you create a log instance.
+	// (String) The region ID of the log instance if you create a log instance.
 	ZoneIdSlaveB *string `pulumi:"zoneIdSlaveB"`
 }
 
@@ -575,13 +573,13 @@ type DdrInstanceState struct {
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	Acl pulumi.StringPtrInput
-	// Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+	// Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+	// Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// The upgrade method to use. Valid values:
-	// - Auto: Instances are automatically upgraded to a higher minor version.
-	// - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+	// - `Auto`: Instances are automatically upgraded to a higher minor version.
+	// - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
 	//
 	// See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
 	AutoUpgradeMinorVersion pulumi.StringPtrInput
@@ -591,7 +589,7 @@ type DdrInstanceState struct {
 	// - aliyun: a cloud certificate
 	// - custom: a custom certificate
 	CaType pulumi.StringPtrInput
-	// The RDS edition of the instance.
+	// (String) The RDS edition of the instance.
 	Category pulumi.StringPtrInput
 	// The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the ClientCAEbabled parameter to 1, you must also specify this parameter.
 	ClientCaCert pulumi.StringPtrInput
@@ -605,27 +603,21 @@ type DdrInstanceState struct {
 	// - 1: enables the CRL
 	// - 0: disables the CRL
 	ClientCrlEnabled pulumi.IntPtrInput
-	// RDS database connection string.
+	// (String) RDS database connection string.
 	ConnectionString pulumi.StringPtrInput
-	// The private connection string prefix. If you want to update public connection string prefix, please use resource rds.Connection connection_prefix.
-	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+	// The private connection string prefix. If you want to update public connection string prefix, please use resource `rds.Connection` `connectionPrefix`.
+	//
+	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
 	ConnectionStringPrefix pulumi.StringPtrInput
 	// The attribute of the IP address whitelist. By default, this parameter is empty.
 	//
 	// > **NOTE:** The IP address whitelists that have the hidden attribute are not displayed in the ApsaraDB RDS console. These IP address whitelists are used to access Alibaba Cloud services, such as Data Transmission Service (DTS).
 	DbInstanceIpArrayAttribute pulumi.StringPtrInput
-	// The name of the IP address whitelist. Default value: Default.
+	// The name of the IP address whitelist. Default value: `Default`.
 	//
 	// > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
 	DbInstanceIpArrayName pulumi.StringPtrInput
 	// The storage type of the instance. Valid values:
-	// - local_ssd: specifies to use local SSDs. This value is recommended.
-	// - cloud_ssd: specifies to use standard SSDs.
-	// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-	//
-	// > **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
 	DbInstanceStorageType pulumi.StringPtrInput
 	// The switch of delete protection. Valid values:
 	// - true: delete protect.
@@ -633,33 +625,35 @@ type DdrInstanceState struct {
 	//
 	// > **NOTE:** `deletionProtection` is valid only when attribute `paymentType` is set to `PayAsYouGo`, supported engine type: **MySQL**, **PostgreSQL**, **MariaDB**, **MSSQL**.
 	DeletionProtection pulumi.BoolPtrInput
-	// The method to update the engine version and change.  Default value: Immediate. Valid values:
+	// The method to update the engine version and change.  Default value: `Immediate`. Valid values:
 	// - Immediate: The change immediately takes effect.
-	// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	EffectiveTime pulumi.StringPtrInput
 	// The key id of the KMS. Used for encrypting a disk if not null. Only for PostgreSQL, MySQL and SQLServer.
 	EncryptionKey pulumi.StringPtrInput
-	// Database type. Value options: MySQL, SQLServer.
+	// Database type. Supported values:
+	// - `MySQL`: MySQL.
+	// - `SQLServer`: SQL Server.
 	//
-	// > **NOTE:** When the 'EngineVersion' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+	// > **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
 	Engine pulumi.StringPtrInput
 	// Database version. Value options can refer to the latest docs [CreateDdrInstance](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/restore-data-to-a-new-instance-across-regions) `EngineVersion`.
 	EngineVersion pulumi.StringPtrInput
-	// Set it to true to make some parameter efficient when modifying them. Default to false.
+	// Set it to true to make some parameter efficient when modifying them. Default to `false`.
 	ForceRestart pulumi.BoolPtrInput
 	// The read-only instances to which you want to synchronize the IP address whitelist.
 	// * If the instance is attached with a read-only instance, you can use this parameter to synchronize the IP address whitelist to the read-only instance. If the instance is attached with multiple read-only instances, the read-only instances must be separated by commas (,).
 	// * If the instance is not attached with a read-only instance, this parameter is empty.
 	FreshWhiteListReadins pulumi.StringPtrInput
-	// The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+	// The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
 	// - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-	// - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+	// - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
 	//
 	// > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
 	HaConfig pulumi.StringPtrInput
 	// The name of DB instance. It a string of 2 to 256 characters.
 	InstanceName pulumi.StringPtrInput
-	// The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+	// The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
 	//
 	// This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
 	InstanceStorage pulumi.IntPtrInput
@@ -673,30 +667,31 @@ type DdrInstanceState struct {
 	//
 	// > **NOTE:** This parameter only takes effect when the HAConfig parameter is set to Manual.
 	ManualHaTime pulumi.StringPtrInput
-	// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+	// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
 	// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-	// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-	// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+	// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+	// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
 	ModifyMode pulumi.StringPtrInput
-	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
 	MonitoringPeriod pulumi.IntPtrInput
 	// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) . See `parameters` below.
 	Parameters DdrInstanceParameterArrayInput
 	// Valid values are `Subscription`, `PayAsYouGo`, Default to `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The configuration of [AD domain](https://www.alibabacloud.com/help/en/doc-detail/349288.htm) . See `pgHbaConf` below.
 	PgHbaConfs DdrInstancePgHbaConfArrayInput
-	// The private port of the database service. If you want to update public port, please use resource rds.Connection port.
+	// The private port of the database service. If you want to update public port, please use resource `rds.Connection` port.
 	Port pulumi.StringPtrInput
 	// The private IP address of the instance. The private IP address must be within the Classless Inter-Domain Routing (CIDR) block of the vSwitch that is specified by the VSwitchId parameter.
 	PrivateIpAddress pulumi.StringPtrInput
 	// The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-	// - None: No archived backup files are retained.
-	// - Lastest: Only the last archived backup file is retained.
-	// - All: All the archived backup files are retained.
+	// - `None`: No archived backup files are retained.
+	// - `Lastest`: Only the last archived backup file is retained.
+	// - `All`: All the archived backup files are retained.
 	//
 	// > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
 	ReleasedKeepPolicy pulumi.StringPtrInput
@@ -711,14 +706,15 @@ type DdrInstanceState struct {
 	// The point in time to which you want to restore data. The point in time that you specify must be earlier than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	RestoreTime pulumi.StringPtrInput
 	// The method that is used to restore data. Valid values:
-	// - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-	// - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+	// - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+	// - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
 	RestoreType pulumi.StringPtrInput
 	// ) The list IDs to join ECS Security Group. At most supports three security groups.
 	SecurityGroupIds pulumi.StringArrayInput
 	// Valid values are `normal`, `safety`, Default to `normal`. support `safety` switch to high security access mode.
 	SecurityIpMode pulumi.StringPtrInput
-	// The type of IP address in the IP address whitelist.
+	// The type of IP address in the IP address whitelist. Supported values:
+	// - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
 	SecurityIpType pulumi.StringPtrInput
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps pulumi.StringArrayInput
@@ -736,11 +732,11 @@ type DdrInstanceState struct {
 	SqlCollectorStatus pulumi.StringPtrInput
 	// Actions performed on SSL functions, Valid values: `Open`: turn on SSL encryption; `Close`: turn off SSL encryption; `Update`: update SSL certificate. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26254.htm).
 	SslAction pulumi.StringPtrInput
-	// Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+	// (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
 	SslStatus pulumi.StringPtrInput
 	// Automatic storage space expansion switch. Valid values:
-	// - Enable
-	// - Disable
+	// - `Enable`
+	// - `Disable`
 	//
 	// > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
 	StorageAutoScale pulumi.StringPtrInput
@@ -776,19 +772,19 @@ type DdrInstanceState struct {
 	// > **NOTE:** For more information about minor engine versions, see Release notes of minor AliPG versions, Release notes of minor AliSQL versions, and Release notes of minor engine versions of ApsaraDB RDS for SQL Server.
 	TargetMinorVersion pulumi.StringPtrInput
 	// The availability check method of the instance. Valid values:
-	// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-	// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+	// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+	// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
 	TcpConnectionType pulumi.StringPtrInput
-	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
 	TdeStatus pulumi.StringPtrInput
 	// Whether to upgrade a minor version of the kernel. Valid values:
 	// - true: upgrade
 	// - false: not to upgrade
 	UpgradeDbInstanceKernelVersion pulumi.BoolPtrInput
-	// The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+	// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
 	// - Immediate: The minor engine version is immediately updated.
-	// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-	// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+	// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+	// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
 	UpgradeTime pulumi.StringPtrInput
 	// The VPC ID of the instance.
 	//
@@ -796,9 +792,9 @@ type DdrInstanceState struct {
 	VpcId pulumi.StringPtrInput
 	// The virtual switch ID to launch DB instances in one VPC. If there are multiple vswitches, separate them with commas.
 	VswitchId pulumi.StringPtrInput
-	// The network type of the IP address whitelist. Default value: MIX. Valid values:
-	// - Classic: classic network in enhanced whitelist mode
-	// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+	// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+	// - `Classic`: classic network in enhanced whitelist mode
+	// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
 	// - MIX: standard whitelist mode
 	//
 	// > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -807,9 +803,9 @@ type DdrInstanceState struct {
 	// If it is a multi-zone and `vswitchId` is specified, the vswitch must in the one of them.
 	// The multiple zone ID can be retrieved by setting `multi` to "true" in the data source `getZones`.
 	ZoneId pulumi.StringPtrInput
-	// The region ID of the secondary instance if you create a secondary instance.
+	// (String) The region ID of the secondary instance if you create a secondary instance.
 	ZoneIdSlaveA pulumi.StringPtrInput
-	// The region ID of the log instance if you create a log instance.
+	// (String) The region ID of the log instance if you create a log instance.
 	ZoneIdSlaveB pulumi.StringPtrInput
 }
 
@@ -830,13 +826,13 @@ type ddrInstanceArgs struct {
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	Acl *string `pulumi:"acl"`
-	// Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+	// Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+	// Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// The upgrade method to use. Valid values:
-	// - Auto: Instances are automatically upgraded to a higher minor version.
-	// - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+	// - `Auto`: Instances are automatically upgraded to a higher minor version.
+	// - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
 	//
 	// See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
 	AutoUpgradeMinorVersion *string `pulumi:"autoUpgradeMinorVersion"`
@@ -858,25 +854,19 @@ type ddrInstanceArgs struct {
 	// - 1: enables the CRL
 	// - 0: disables the CRL
 	ClientCrlEnabled *int `pulumi:"clientCrlEnabled"`
-	// The private connection string prefix. If you want to update public connection string prefix, please use resource rds.Connection connection_prefix.
-	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+	// The private connection string prefix. If you want to update public connection string prefix, please use resource `rds.Connection` `connectionPrefix`.
+	//
+	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
 	// The attribute of the IP address whitelist. By default, this parameter is empty.
 	//
 	// > **NOTE:** The IP address whitelists that have the hidden attribute are not displayed in the ApsaraDB RDS console. These IP address whitelists are used to access Alibaba Cloud services, such as Data Transmission Service (DTS).
 	DbInstanceIpArrayAttribute *string `pulumi:"dbInstanceIpArrayAttribute"`
-	// The name of the IP address whitelist. Default value: Default.
+	// The name of the IP address whitelist. Default value: `Default`.
 	//
 	// > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
 	DbInstanceIpArrayName *string `pulumi:"dbInstanceIpArrayName"`
 	// The storage type of the instance. Valid values:
-	// - local_ssd: specifies to use local SSDs. This value is recommended.
-	// - cloud_ssd: specifies to use standard SSDs.
-	// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-	//
-	// > **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
 	DbInstanceStorageType *string `pulumi:"dbInstanceStorageType"`
 	// The switch of delete protection. Valid values:
 	// - true: delete protect.
@@ -884,33 +874,35 @@ type ddrInstanceArgs struct {
 	//
 	// > **NOTE:** `deletionProtection` is valid only when attribute `paymentType` is set to `PayAsYouGo`, supported engine type: **MySQL**, **PostgreSQL**, **MariaDB**, **MSSQL**.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The method to update the engine version and change.  Default value: Immediate. Valid values:
+	// The method to update the engine version and change.  Default value: `Immediate`. Valid values:
 	// - Immediate: The change immediately takes effect.
-	// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	EffectiveTime *string `pulumi:"effectiveTime"`
 	// The key id of the KMS. Used for encrypting a disk if not null. Only for PostgreSQL, MySQL and SQLServer.
 	EncryptionKey *string `pulumi:"encryptionKey"`
-	// Database type. Value options: MySQL, SQLServer.
+	// Database type. Supported values:
+	// - `MySQL`: MySQL.
+	// - `SQLServer`: SQL Server.
 	//
-	// > **NOTE:** When the 'EngineVersion' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+	// > **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
 	Engine string `pulumi:"engine"`
 	// Database version. Value options can refer to the latest docs [CreateDdrInstance](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/restore-data-to-a-new-instance-across-regions) `EngineVersion`.
 	EngineVersion string `pulumi:"engineVersion"`
-	// Set it to true to make some parameter efficient when modifying them. Default to false.
+	// Set it to true to make some parameter efficient when modifying them. Default to `false`.
 	ForceRestart *bool `pulumi:"forceRestart"`
 	// The read-only instances to which you want to synchronize the IP address whitelist.
 	// * If the instance is attached with a read-only instance, you can use this parameter to synchronize the IP address whitelist to the read-only instance. If the instance is attached with multiple read-only instances, the read-only instances must be separated by commas (,).
 	// * If the instance is not attached with a read-only instance, this parameter is empty.
 	FreshWhiteListReadins *string `pulumi:"freshWhiteListReadins"`
-	// The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+	// The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
 	// - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-	// - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+	// - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
 	//
 	// > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
 	HaConfig *string `pulumi:"haConfig"`
 	// The name of DB instance. It a string of 2 to 256 characters.
 	InstanceName *string `pulumi:"instanceName"`
-	// The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+	// The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
 	//
 	// This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
 	InstanceStorage int `pulumi:"instanceStorage"`
@@ -924,30 +916,31 @@ type ddrInstanceArgs struct {
 	//
 	// > **NOTE:** This parameter only takes effect when the HAConfig parameter is set to Manual.
 	ManualHaTime *string `pulumi:"manualHaTime"`
-	// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+	// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
 	// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-	// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-	// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+	// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+	// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
 	ModifyMode *string `pulumi:"modifyMode"`
-	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
 	MonitoringPeriod *int `pulumi:"monitoringPeriod"`
 	// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) . See `parameters` below.
 	Parameters []DdrInstanceParameter `pulumi:"parameters"`
 	// Valid values are `Subscription`, `PayAsYouGo`, Default to `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period *int `pulumi:"period"`
 	// The configuration of [AD domain](https://www.alibabacloud.com/help/en/doc-detail/349288.htm) . See `pgHbaConf` below.
 	PgHbaConfs []DdrInstancePgHbaConf `pulumi:"pgHbaConfs"`
-	// The private port of the database service. If you want to update public port, please use resource rds.Connection port.
+	// The private port of the database service. If you want to update public port, please use resource `rds.Connection` port.
 	Port *string `pulumi:"port"`
 	// The private IP address of the instance. The private IP address must be within the Classless Inter-Domain Routing (CIDR) block of the vSwitch that is specified by the VSwitchId parameter.
 	PrivateIpAddress *string `pulumi:"privateIpAddress"`
 	// The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-	// - None: No archived backup files are retained.
-	// - Lastest: Only the last archived backup file is retained.
-	// - All: All the archived backup files are retained.
+	// - `None`: No archived backup files are retained.
+	// - `Lastest`: Only the last archived backup file is retained.
+	// - `All`: All the archived backup files are retained.
 	//
 	// > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
 	ReleasedKeepPolicy *string `pulumi:"releasedKeepPolicy"`
@@ -962,14 +955,15 @@ type ddrInstanceArgs struct {
 	// The point in time to which you want to restore data. The point in time that you specify must be earlier than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	RestoreTime *string `pulumi:"restoreTime"`
 	// The method that is used to restore data. Valid values:
-	// - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-	// - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+	// - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+	// - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
 	RestoreType string `pulumi:"restoreType"`
 	// ) The list IDs to join ECS Security Group. At most supports three security groups.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// Valid values are `normal`, `safety`, Default to `normal`. support `safety` switch to high security access mode.
 	SecurityIpMode *string `pulumi:"securityIpMode"`
-	// The type of IP address in the IP address whitelist.
+	// The type of IP address in the IP address whitelist. Supported values:
+	// - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
 	SecurityIpType *string `pulumi:"securityIpType"`
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps []string `pulumi:"securityIps"`
@@ -988,8 +982,8 @@ type ddrInstanceArgs struct {
 	// Actions performed on SSL functions, Valid values: `Open`: turn on SSL encryption; `Close`: turn off SSL encryption; `Update`: update SSL certificate. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26254.htm).
 	SslAction *string `pulumi:"sslAction"`
 	// Automatic storage space expansion switch. Valid values:
-	// - Enable
-	// - Disable
+	// - `Enable`
+	// - `Disable`
 	//
 	// > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
 	StorageAutoScale *string `pulumi:"storageAutoScale"`
@@ -1025,19 +1019,19 @@ type ddrInstanceArgs struct {
 	// > **NOTE:** For more information about minor engine versions, see Release notes of minor AliPG versions, Release notes of minor AliSQL versions, and Release notes of minor engine versions of ApsaraDB RDS for SQL Server.
 	TargetMinorVersion *string `pulumi:"targetMinorVersion"`
 	// The availability check method of the instance. Valid values:
-	// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-	// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+	// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+	// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
 	TcpConnectionType *string `pulumi:"tcpConnectionType"`
-	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
 	TdeStatus *string `pulumi:"tdeStatus"`
 	// Whether to upgrade a minor version of the kernel. Valid values:
 	// - true: upgrade
 	// - false: not to upgrade
 	UpgradeDbInstanceKernelVersion *bool `pulumi:"upgradeDbInstanceKernelVersion"`
-	// The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+	// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
 	// - Immediate: The minor engine version is immediately updated.
-	// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-	// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+	// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+	// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
 	UpgradeTime *string `pulumi:"upgradeTime"`
 	// The VPC ID of the instance.
 	//
@@ -1045,9 +1039,9 @@ type ddrInstanceArgs struct {
 	VpcId *string `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC. If there are multiple vswitches, separate them with commas.
 	VswitchId *string `pulumi:"vswitchId"`
-	// The network type of the IP address whitelist. Default value: MIX. Valid values:
-	// - Classic: classic network in enhanced whitelist mode
-	// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+	// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+	// - `Classic`: classic network in enhanced whitelist mode
+	// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
 	// - MIX: standard whitelist mode
 	//
 	// > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -1066,13 +1060,13 @@ type DdrInstanceArgs struct {
 	// - verify-ca
 	// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
 	Acl pulumi.StringPtrInput
-	// Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+	// Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+	// Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// The upgrade method to use. Valid values:
-	// - Auto: Instances are automatically upgraded to a higher minor version.
-	// - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+	// - `Auto`: Instances are automatically upgraded to a higher minor version.
+	// - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
 	//
 	// See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
 	AutoUpgradeMinorVersion pulumi.StringPtrInput
@@ -1094,25 +1088,19 @@ type DdrInstanceArgs struct {
 	// - 1: enables the CRL
 	// - 0: disables the CRL
 	ClientCrlEnabled pulumi.IntPtrInput
-	// The private connection string prefix. If you want to update public connection string prefix, please use resource rds.Connection connection_prefix.
-	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+	// The private connection string prefix. If you want to update public connection string prefix, please use resource `rds.Connection` `connectionPrefix`.
+	//
+	// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
 	ConnectionStringPrefix pulumi.StringPtrInput
 	// The attribute of the IP address whitelist. By default, this parameter is empty.
 	//
 	// > **NOTE:** The IP address whitelists that have the hidden attribute are not displayed in the ApsaraDB RDS console. These IP address whitelists are used to access Alibaba Cloud services, such as Data Transmission Service (DTS).
 	DbInstanceIpArrayAttribute pulumi.StringPtrInput
-	// The name of the IP address whitelist. Default value: Default.
+	// The name of the IP address whitelist. Default value: `Default`.
 	//
 	// > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
 	DbInstanceIpArrayName pulumi.StringPtrInput
 	// The storage type of the instance. Valid values:
-	// - local_ssd: specifies to use local SSDs. This value is recommended.
-	// - cloud_ssd: specifies to use standard SSDs.
-	// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-	// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-	//
-	// > **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
 	DbInstanceStorageType pulumi.StringPtrInput
 	// The switch of delete protection. Valid values:
 	// - true: delete protect.
@@ -1120,33 +1108,35 @@ type DdrInstanceArgs struct {
 	//
 	// > **NOTE:** `deletionProtection` is valid only when attribute `paymentType` is set to `PayAsYouGo`, supported engine type: **MySQL**, **PostgreSQL**, **MariaDB**, **MSSQL**.
 	DeletionProtection pulumi.BoolPtrInput
-	// The method to update the engine version and change.  Default value: Immediate. Valid values:
+	// The method to update the engine version and change.  Default value: `Immediate`. Valid values:
 	// - Immediate: The change immediately takes effect.
-	// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	EffectiveTime pulumi.StringPtrInput
 	// The key id of the KMS. Used for encrypting a disk if not null. Only for PostgreSQL, MySQL and SQLServer.
 	EncryptionKey pulumi.StringPtrInput
-	// Database type. Value options: MySQL, SQLServer.
+	// Database type. Supported values:
+	// - `MySQL`: MySQL.
+	// - `SQLServer`: SQL Server.
 	//
-	// > **NOTE:** When the 'EngineVersion' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+	// > **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
 	Engine pulumi.StringInput
 	// Database version. Value options can refer to the latest docs [CreateDdrInstance](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/restore-data-to-a-new-instance-across-regions) `EngineVersion`.
 	EngineVersion pulumi.StringInput
-	// Set it to true to make some parameter efficient when modifying them. Default to false.
+	// Set it to true to make some parameter efficient when modifying them. Default to `false`.
 	ForceRestart pulumi.BoolPtrInput
 	// The read-only instances to which you want to synchronize the IP address whitelist.
 	// * If the instance is attached with a read-only instance, you can use this parameter to synchronize the IP address whitelist to the read-only instance. If the instance is attached with multiple read-only instances, the read-only instances must be separated by commas (,).
 	// * If the instance is not attached with a read-only instance, this parameter is empty.
 	FreshWhiteListReadins pulumi.StringPtrInput
-	// The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+	// The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
 	// - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-	// - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+	// - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
 	//
 	// > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
 	HaConfig pulumi.StringPtrInput
 	// The name of DB instance. It a string of 2 to 256 characters.
 	InstanceName pulumi.StringPtrInput
-	// The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+	// The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
 	//
 	// This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
 	InstanceStorage pulumi.IntInput
@@ -1160,30 +1150,31 @@ type DdrInstanceArgs struct {
 	//
 	// > **NOTE:** This parameter only takes effect when the HAConfig parameter is set to Manual.
 	ManualHaTime pulumi.StringPtrInput
-	// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+	// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
 	// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-	// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-	// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+	// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+	// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
 	ModifyMode pulumi.StringPtrInput
-	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+	// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
 	MonitoringPeriod pulumi.IntPtrInput
 	// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) . See `parameters` below.
 	Parameters DdrInstanceParameterArrayInput
 	// Valid values are `Subscription`, `PayAsYouGo`, Default to `PayAsYouGo`.
 	PaymentType pulumi.StringInput
-	// The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+	//
 	// > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 	Period pulumi.IntPtrInput
 	// The configuration of [AD domain](https://www.alibabacloud.com/help/en/doc-detail/349288.htm) . See `pgHbaConf` below.
 	PgHbaConfs DdrInstancePgHbaConfArrayInput
-	// The private port of the database service. If you want to update public port, please use resource rds.Connection port.
+	// The private port of the database service. If you want to update public port, please use resource `rds.Connection` port.
 	Port pulumi.StringPtrInput
 	// The private IP address of the instance. The private IP address must be within the Classless Inter-Domain Routing (CIDR) block of the vSwitch that is specified by the VSwitchId parameter.
 	PrivateIpAddress pulumi.StringPtrInput
 	// The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-	// - None: No archived backup files are retained.
-	// - Lastest: Only the last archived backup file is retained.
-	// - All: All the archived backup files are retained.
+	// - `None`: No archived backup files are retained.
+	// - `Lastest`: Only the last archived backup file is retained.
+	// - `All`: All the archived backup files are retained.
 	//
 	// > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
 	ReleasedKeepPolicy pulumi.StringPtrInput
@@ -1198,14 +1189,15 @@ type DdrInstanceArgs struct {
 	// The point in time to which you want to restore data. The point in time that you specify must be earlier than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	RestoreTime pulumi.StringPtrInput
 	// The method that is used to restore data. Valid values:
-	// - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-	// - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+	// - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+	// - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
 	RestoreType pulumi.StringInput
 	// ) The list IDs to join ECS Security Group. At most supports three security groups.
 	SecurityGroupIds pulumi.StringArrayInput
 	// Valid values are `normal`, `safety`, Default to `normal`. support `safety` switch to high security access mode.
 	SecurityIpMode pulumi.StringPtrInput
-	// The type of IP address in the IP address whitelist.
+	// The type of IP address in the IP address whitelist. Supported values:
+	// - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
 	SecurityIpType pulumi.StringPtrInput
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
 	SecurityIps pulumi.StringArrayInput
@@ -1224,8 +1216,8 @@ type DdrInstanceArgs struct {
 	// Actions performed on SSL functions, Valid values: `Open`: turn on SSL encryption; `Close`: turn off SSL encryption; `Update`: update SSL certificate. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26254.htm).
 	SslAction pulumi.StringPtrInput
 	// Automatic storage space expansion switch. Valid values:
-	// - Enable
-	// - Disable
+	// - `Enable`
+	// - `Disable`
 	//
 	// > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
 	StorageAutoScale pulumi.StringPtrInput
@@ -1261,19 +1253,19 @@ type DdrInstanceArgs struct {
 	// > **NOTE:** For more information about minor engine versions, see Release notes of minor AliPG versions, Release notes of minor AliSQL versions, and Release notes of minor engine versions of ApsaraDB RDS for SQL Server.
 	TargetMinorVersion pulumi.StringPtrInput
 	// The availability check method of the instance. Valid values:
-	// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-	// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+	// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+	// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
 	TcpConnectionType pulumi.StringPtrInput
-	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+	// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
 	TdeStatus pulumi.StringPtrInput
 	// Whether to upgrade a minor version of the kernel. Valid values:
 	// - true: upgrade
 	// - false: not to upgrade
 	UpgradeDbInstanceKernelVersion pulumi.BoolPtrInput
-	// The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+	// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
 	// - Immediate: The minor engine version is immediately updated.
-	// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-	// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+	// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+	// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
 	UpgradeTime pulumi.StringPtrInput
 	// The VPC ID of the instance.
 	//
@@ -1281,9 +1273,9 @@ type DdrInstanceArgs struct {
 	VpcId pulumi.StringPtrInput
 	// The virtual switch ID to launch DB instances in one VPC. If there are multiple vswitches, separate them with commas.
 	VswitchId pulumi.StringPtrInput
-	// The network type of the IP address whitelist. Default value: MIX. Valid values:
-	// - Classic: classic network in enhanced whitelist mode
-	// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+	// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+	// - `Classic`: classic network in enhanced whitelist mode
+	// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
 	// - MIX: standard whitelist mode
 	//
 	// > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -1390,19 +1382,19 @@ func (o DdrInstanceOutput) Acl() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.Acl }).(pulumi.StringOutput)
 }
 
-// Whether to renewal a DB instance automatically or not. It is valid when paymentType is `Subscription`. Default to `false`.
+// Whether to renewal a DB instance automatically or not. It is valid when `paymentType` is `Subscription`. Default to `false`.
 func (o DdrInstanceOutput) AutoRenew() pulumi.BoolOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.BoolOutput { return v.AutoRenew }).(pulumi.BoolOutput)
 }
 
-// Auto-renewal period of an instance, in the unit of the month. It is valid when paymentType is `Subscription`. Valid value:[1~12], Default to 1.
+// Auto-renewal period of an instance, in the unit of the month. It is valid when `paymentType` is `Subscription`. Valid values: `1` to `12`. The default value is `1`.
 func (o DdrInstanceOutput) AutoRenewPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.IntOutput { return v.AutoRenewPeriod }).(pulumi.IntOutput)
 }
 
 // The upgrade method to use. Valid values:
-// - Auto: Instances are automatically upgraded to a higher minor version.
-// - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+// - `Auto`: Instances are automatically upgraded to a higher minor version.
+// - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
 //
 // See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
 func (o DdrInstanceOutput) AutoUpgradeMinorVersion() pulumi.StringOutput {
@@ -1421,7 +1413,7 @@ func (o DdrInstanceOutput) CaType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.CaType }).(pulumi.StringOutput)
 }
 
-// The RDS edition of the instance.
+// (String) The RDS edition of the instance.
 func (o DdrInstanceOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
@@ -1450,13 +1442,14 @@ func (o DdrInstanceOutput) ClientCrlEnabled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.IntPtrOutput { return v.ClientCrlEnabled }).(pulumi.IntPtrOutput)
 }
 
-// RDS database connection string.
+// (String) RDS database connection string.
 func (o DdrInstanceOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The private connection string prefix. If you want to update public connection string prefix, please use resource rds.Connection connection_prefix.
-// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+// The private connection string prefix. If you want to update public connection string prefix, please use resource `rds.Connection` `connectionPrefix`.
+//
+// > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
 func (o DdrInstanceOutput) ConnectionStringPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.ConnectionStringPrefix }).(pulumi.StringOutput)
 }
@@ -1468,7 +1461,7 @@ func (o DdrInstanceOutput) DbInstanceIpArrayAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.DbInstanceIpArrayAttribute }).(pulumi.StringPtrOutput)
 }
 
-// The name of the IP address whitelist. Default value: Default.
+// The name of the IP address whitelist. Default value: `Default`.
 //
 // > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
 func (o DdrInstanceOutput) DbInstanceIpArrayName() pulumi.StringPtrOutput {
@@ -1476,13 +1469,6 @@ func (o DdrInstanceOutput) DbInstanceIpArrayName() pulumi.StringPtrOutput {
 }
 
 // The storage type of the instance. Valid values:
-// - local_ssd: specifies to use local SSDs. This value is recommended.
-// - cloud_ssd: specifies to use standard SSDs.
-// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-//
-// > **NOTE:** You can specify the time zone when you create a primary instance. You cannot specify the time zone when you create a read-only instance. Read-only instances inherit the time zone of their primary instance. If you do not specify this parameter, the system assigns the default time zone of the region where the instance resides.
 func (o DdrInstanceOutput) DbInstanceStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.DbInstanceStorageType }).(pulumi.StringOutput)
 }
@@ -1496,9 +1482,9 @@ func (o DdrInstanceOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The method to update the engine version and change.  Default value: Immediate. Valid values:
+// The method to update the engine version and change.  Default value: `Immediate`. Valid values:
 // - Immediate: The change immediately takes effect.
-// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 func (o DdrInstanceOutput) EffectiveTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.EffectiveTime }).(pulumi.StringPtrOutput)
 }
@@ -1508,9 +1494,11 @@ func (o DdrInstanceOutput) EncryptionKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.EncryptionKey }).(pulumi.StringPtrOutput)
 }
 
-// Database type. Value options: MySQL, SQLServer.
+// Database type. Supported values:
+// - `MySQL`: MySQL.
+// - `SQLServer`: SQL Server.
 //
-// > **NOTE:** When the 'EngineVersion' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+// > **NOTE:** When the `EngineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
 func (o DdrInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.Engine }).(pulumi.StringOutput)
 }
@@ -1520,7 +1508,7 @@ func (o DdrInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// Set it to true to make some parameter efficient when modifying them. Default to false.
+// Set it to true to make some parameter efficient when modifying them. Default to `false`.
 func (o DdrInstanceOutput) ForceRestart() pulumi.BoolOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.BoolOutput { return v.ForceRestart }).(pulumi.BoolOutput)
 }
@@ -1532,9 +1520,9 @@ func (o DdrInstanceOutput) FreshWhiteListReadins() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.FreshWhiteListReadins }).(pulumi.StringPtrOutput)
 }
 
-// The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+// The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
 // - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-// - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+// - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
 //
 // > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
 func (o DdrInstanceOutput) HaConfig() pulumi.StringOutput {
@@ -1546,7 +1534,7 @@ func (o DdrInstanceOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
-// The storage capacity of the destination instance. Valid values: 5 to 2000. Unit: GB.
+// The storage capacity of the destination instance. Valid values: `5` to `2000`. Unit: GB.
 //
 // This value must be a multiple of 5 GB. For more information, see Primary ApsaraDB RDS instance types.
 func (o DdrInstanceOutput) InstanceStorage() pulumi.IntOutput {
@@ -1572,15 +1560,15 @@ func (o DdrInstanceOutput) ManualHaTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.ManualHaTime }).(pulumi.StringPtrOutput)
 }
 
-// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
 // - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
 func (o DdrInstanceOutput) ModifyMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.ModifyMode }).(pulumi.StringPtrOutput)
 }
 
-// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to 300.
+// The monitoring frequency in seconds. Valid values are 5, 60, 300. Defaults to `300`.
 func (o DdrInstanceOutput) MonitoringPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.IntOutput { return v.MonitoringPeriod }).(pulumi.IntOutput)
 }
@@ -1595,7 +1583,8 @@ func (o DdrInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The duration that you will buy DB instance (in month). It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+// The duration that you will buy DB instance (in month). It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+//
 // > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
 func (o DdrInstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
@@ -1606,7 +1595,7 @@ func (o DdrInstanceOutput) PgHbaConfs() DdrInstancePgHbaConfArrayOutput {
 	return o.ApplyT(func(v *DdrInstance) DdrInstancePgHbaConfArrayOutput { return v.PgHbaConfs }).(DdrInstancePgHbaConfArrayOutput)
 }
 
-// The private port of the database service. If you want to update public port, please use resource rds.Connection port.
+// The private port of the database service. If you want to update public port, please use resource `rds.Connection` port.
 func (o DdrInstanceOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }
@@ -1617,9 +1606,9 @@ func (o DdrInstanceOutput) PrivateIpAddress() pulumi.StringOutput {
 }
 
 // The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-// - None: No archived backup files are retained.
-// - Lastest: Only the last archived backup file is retained.
-// - All: All the archived backup files are retained.
+// - `None`: No archived backup files are retained.
+// - `Lastest`: Only the last archived backup file is retained.
+// - `All`: All the archived backup files are retained.
 //
 // > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
 func (o DdrInstanceOutput) ReleasedKeepPolicy() pulumi.StringPtrOutput {
@@ -1646,8 +1635,8 @@ func (o DdrInstanceOutput) RestoreTime() pulumi.StringPtrOutput {
 }
 
 // The method that is used to restore data. Valid values:
-// - BackupSet: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
-// - BackupTime: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
+// - `BackupSet`: Data is restored from a backup set. If you use this value, you must also specify the BackupSetID parameter.
+// - `BackupTime`: restores data to a point in time. You must also specify the RestoreTime, SourceRegion, and SourceDBInstanceName parameters.
 func (o DdrInstanceOutput) RestoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.RestoreType }).(pulumi.StringOutput)
 }
@@ -1662,7 +1651,8 @@ func (o DdrInstanceOutput) SecurityIpMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.SecurityIpMode }).(pulumi.StringOutput)
 }
 
-// The type of IP address in the IP address whitelist.
+// The type of IP address in the IP address whitelist. Supported values:
+// - `IPv4`: IPv4 address (default). Only IPv4 is supported currently.
 func (o DdrInstanceOutput) SecurityIpType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.SecurityIpType }).(pulumi.StringPtrOutput)
 }
@@ -1707,14 +1697,14 @@ func (o DdrInstanceOutput) SslAction() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.SslAction }).(pulumi.StringOutput)
 }
 
-// Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+// (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
 func (o DdrInstanceOutput) SslStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.SslStatus }).(pulumi.StringOutput)
 }
 
 // Automatic storage space expansion switch. Valid values:
-// - Enable
-// - Disable
+// - `Enable`
+// - `Disable`
 //
 // > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
 func (o DdrInstanceOutput) StorageAutoScale() pulumi.StringPtrOutput {
@@ -1768,13 +1758,13 @@ func (o DdrInstanceOutput) TargetMinorVersion() pulumi.StringOutput {
 }
 
 // The availability check method of the instance. Valid values:
-// - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-// - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+// - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+// - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
 func (o DdrInstanceOutput) TcpConnectionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.TcpConnectionType }).(pulumi.StringOutput)
 }
 
-// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+// The TDE(Transparent Data Encryption) status. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`.
 func (o DdrInstanceOutput) TdeStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.TdeStatus }).(pulumi.StringPtrOutput)
 }
@@ -1786,10 +1776,10 @@ func (o DdrInstanceOutput) UpgradeDbInstanceKernelVersion() pulumi.BoolPtrOutput
 	return o.ApplyT(func(v *DdrInstance) pulumi.BoolPtrOutput { return v.UpgradeDbInstanceKernelVersion }).(pulumi.BoolPtrOutput)
 }
 
-// The method to update the minor engine version. Default value: Immediate. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
+// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `upgradeDbInstanceKernelVersion = true`. Valid values:
 // - Immediate: The minor engine version is immediately updated.
-// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
 func (o DdrInstanceOutput) UpgradeTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.UpgradeTime }).(pulumi.StringPtrOutput)
 }
@@ -1806,9 +1796,9 @@ func (o DdrInstanceOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringPtrOutput { return v.VswitchId }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the IP address whitelist. Default value: MIX. Valid values:
-// - Classic: classic network in enhanced whitelist mode
-// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+// - `Classic`: classic network in enhanced whitelist mode
+// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
 // - MIX: standard whitelist mode
 //
 // > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -1823,12 +1813,12 @@ func (o DdrInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }
 
-// The region ID of the secondary instance if you create a secondary instance.
+// (String) The region ID of the secondary instance if you create a secondary instance.
 func (o DdrInstanceOutput) ZoneIdSlaveA() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.ZoneIdSlaveA }).(pulumi.StringOutput)
 }
 
-// The region ID of the log instance if you create a log instance.
+// (String) The region ID of the log instance if you create a log instance.
 func (o DdrInstanceOutput) ZoneIdSlaveB() pulumi.StringOutput {
 	return o.ApplyT(func(v *DdrInstance) pulumi.StringOutput { return v.ZoneIdSlaveB }).(pulumi.StringOutput)
 }

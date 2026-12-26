@@ -76,7 +76,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> Optional[_builtins.str]:
         """
-        ID of the ECS Dedicated Host.
+        (String) ID of the ECS Dedicated Host.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -84,7 +84,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter(name="dedicatedHostName")
     def dedicated_host_name(self) -> Optional[_builtins.str]:
         """
-        The name of the dedicated host.
+        (String) The name of the dedicated host.
         """
         return pulumi.get(self, "dedicated_host_name")
 
@@ -92,7 +92,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter(name="dedicatedHostType")
     def dedicated_host_type(self) -> Optional[_builtins.str]:
         """
-        The type of the dedicated host.
+        (String) The type of the dedicated host.
         """
         return pulumi.get(self, "dedicated_host_type")
 
@@ -100,7 +100,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter
     def hosts(self) -> Sequence['outputs.GetDedicatedHostsHostResult']:
         """
-        A list of ECS Dedicated Hosts. Each element contains the following attributes:
+        A list of ECS Dedicated Hosts.
         """
         return pulumi.get(self, "hosts")
 
@@ -126,7 +126,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ECS Dedicated Host names.
+        (List) A list of ECS Dedicated Host names.
         """
         return pulumi.get(self, "names")
 
@@ -134,7 +134,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter(name="operationLocks")
     def operation_locks(self) -> Optional[Sequence['outputs.GetDedicatedHostsOperationLockResult']]:
         """
-        (Available since v1.123.1) The operation_locks. contains the following attribute:
+        (Available since v1.123.1) The `operation_locks`.
         """
         return pulumi.get(self, "operation_locks")
 
@@ -147,7 +147,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the dedicated host belongs.
+        (String) The ID of the resource group to which the dedicated host belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -155,7 +155,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The service status of the dedicated host.
+        (String) The service status of the dedicated host.
         """
         return pulumi.get(self, "status")
 
@@ -163,7 +163,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the dedicated host.
+        (Map) The tags of the dedicated host.
         """
         return pulumi.get(self, "tags")
 
@@ -171,7 +171,7 @@ class GetDedicatedHostsResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The zone id of the dedicated host.
+        (String) The zone id of the dedicated host.
         """
         return pulumi.get(self, "zone_id")
 
@@ -249,7 +249,7 @@ def get_dedicated_hosts(dedicated_host_id: Optional[_builtins.str] = None,
     :param Sequence[Union['GetDedicatedHostsOperationLockArgs', 'GetDedicatedHostsOperationLockArgsDict', 'outputs.GetDedicatedHostsOperationLockResult']] operation_locks: The reason why the dedicated host resource is locked. See `operation_locks` below.
     :param _builtins.str output_file: Save the result to the file.
     :param _builtins.str resource_group_id: The ID of the resource group to which the ECS Dedicated Host belongs.
-    :param _builtins.str status: The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+    :param _builtins.str status: The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str zone_id: The zone ID of the ECS Dedicated Host.
     """
@@ -334,7 +334,7 @@ def get_dedicated_hosts_output(dedicated_host_id: pulumi.Input[Optional[_builtin
     :param Sequence[Union['GetDedicatedHostsOperationLockArgs', 'GetDedicatedHostsOperationLockArgsDict', 'outputs.GetDedicatedHostsOperationLockResult']] operation_locks: The reason why the dedicated host resource is locked. See `operation_locks` below.
     :param _builtins.str output_file: Save the result to the file.
     :param _builtins.str resource_group_id: The ID of the resource group to which the ECS Dedicated Host belongs.
-    :param _builtins.str status: The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+    :param _builtins.str status: The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str zone_id: The zone ID of the ECS Dedicated Host.
     """

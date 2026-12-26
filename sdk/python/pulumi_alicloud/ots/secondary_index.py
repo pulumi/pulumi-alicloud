@@ -29,7 +29,7 @@ class SecondaryIndexArgs:
         """
         The set of arguments for constructing a SecondaryIndex resource.
 
-        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When include_base_data is set to true, it means that stock data is included.
+        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When `include_base_data` is set to true, it means that stock data is included.
         :param pulumi.Input[_builtins.str] index_name: The index name of the OTS Table. If changed, a new index would be created.
         :param pulumi.Input[_builtins.str] index_type: The index type of the OTS Table. If changed, a new index would be created, only `Global` or `Local` is allowed.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
@@ -50,7 +50,7 @@ class SecondaryIndexArgs:
     @pulumi.getter(name="includeBaseData")
     def include_base_data(self) -> pulumi.Input[_builtins.bool]:
         """
-        whether the index contains data that already exists in the data table. When include_base_data is set to true, it means that stock data is included.
+        whether the index contains data that already exists in the data table. When `include_base_data` is set to true, it means that stock data is included.
         """
         return pulumi.get(self, "include_base_data")
 
@@ -145,7 +145,7 @@ class _SecondaryIndexState:
         Input properties used for looking up and filtering SecondaryIndex resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] defined_columns: A list of defined column for index, referenced from Table's primary keys or predefined columns.
-        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When include_base_data is set to true, it means that stock data is included.
+        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When `include_base_data` is set to true, it means that stock data is included.
         :param pulumi.Input[_builtins.str] index_name: The index name of the OTS Table. If changed, a new index would be created.
         :param pulumi.Input[_builtins.str] index_type: The index type of the OTS Table. If changed, a new index would be created, only `Global` or `Local` is allowed.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
@@ -183,7 +183,7 @@ class _SecondaryIndexState:
     @pulumi.getter(name="includeBaseData")
     def include_base_data(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        whether the index contains data that already exists in the data table. When include_base_data is set to true, it means that stock data is included.
+        whether the index contains data that already exists in the data table. When `include_base_data` is set to true, it means that stock data is included.
         """
         return pulumi.get(self, "include_base_data")
 
@@ -362,7 +362,7 @@ class SecondaryIndex(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] defined_columns: A list of defined column for index, referenced from Table's primary keys or predefined columns.
-        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When include_base_data is set to true, it means that stock data is included.
+        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When `include_base_data` is set to true, it means that stock data is included.
         :param pulumi.Input[_builtins.str] index_name: The index name of the OTS Table. If changed, a new index would be created.
         :param pulumi.Input[_builtins.str] index_type: The index type of the OTS Table. If changed, a new index would be created, only `Global` or `Local` is allowed.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
@@ -543,7 +543,7 @@ class SecondaryIndex(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] defined_columns: A list of defined column for index, referenced from Table's primary keys or predefined columns.
-        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When include_base_data is set to true, it means that stock data is included.
+        :param pulumi.Input[_builtins.bool] include_base_data: whether the index contains data that already exists in the data table. When `include_base_data` is set to true, it means that stock data is included.
         :param pulumi.Input[_builtins.str] index_name: The index name of the OTS Table. If changed, a new index would be created.
         :param pulumi.Input[_builtins.str] index_type: The index type of the OTS Table. If changed, a new index would be created, only `Global` or `Local` is allowed.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
@@ -595,7 +595,7 @@ class SecondaryIndex(pulumi.CustomResource):
     @pulumi.getter(name="includeBaseData")
     def include_base_data(self) -> pulumi.Output[_builtins.bool]:
         """
-        whether the index contains data that already exists in the data table. When include_base_data is set to true, it means that stock data is included.
+        whether the index contains data that already exists in the data table. When `include_base_data` is set to true, it means that stock data is included.
         """
         return pulumi.get(self, "include_base_data")
 

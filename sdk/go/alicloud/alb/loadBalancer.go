@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.132.0.
 //
+// > **NOTE:** Since February 25, 2025, new ALB instances are created as upgraded instances regardless of the mode specified, and upgraded instances no longer differ by IP mode.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -113,6 +115,99 @@ import (
 //
 // ```
 //
+// # Enable WAF Protection
+//
+// Create an ALB instance with the WAF-enhanced edition, or upgrade an existing `Basic`/`Standard` instance to `StandardWithWaf`:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/alb"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "terraform-example"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			_default, err := resourcemanager.GetResourceGroups(ctx, &resourcemanager.GetResourceGroupsArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetZones, err := alb.GetZones(ctx, &alb.GetZonesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("10.4.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			default1, err := vpc.NewSwitch(ctx, "default1", &vpc.SwitchArgs{
+//				VpcId:       defaultNetwork.ID(),
+//				CidrBlock:   pulumi.String("10.4.1.0/24"),
+//				ZoneId:      pulumi.String(defaultGetZones.Zones[0].Id),
+//				VswitchName: pulumi.Sprintf("%v_1", name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			default2, err := vpc.NewSwitch(ctx, "default2", &vpc.SwitchArgs{
+//				VpcId:       defaultNetwork.ID(),
+//				CidrBlock:   pulumi.String("10.4.2.0/24"),
+//				ZoneId:      pulumi.String(defaultGetZones.Zones[1].Id),
+//				VswitchName: pulumi.Sprintf("%v_2", name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = alb.NewLoadBalancer(ctx, "default", &alb.LoadBalancerArgs{
+//				LoadBalancerEdition:  pulumi.String("StandardWithWaf"),
+//				AddressType:          pulumi.String("Internet"),
+//				VpcId:                defaultNetwork.ID(),
+//				AddressAllocatedMode: pulumi.String("Fixed"),
+//				ResourceGroupId:      pulumi.String(_default.Groups[0].Id),
+//				LoadBalancerName:     pulumi.String(name),
+//				LoadBalancerBillingConfig: &alb.LoadBalancerLoadBalancerBillingConfigArgs{
+//					PayType: pulumi.String("PayAsYouGo"),
+//				},
+//				ModificationProtectionConfig: &alb.LoadBalancerModificationProtectionConfigArgs{
+//					Status: pulumi.String("NonProtection"),
+//				},
+//				ZoneMappings: alb.LoadBalancerZoneMappingArray{
+//					&alb.LoadBalancerZoneMappingArgs{
+//						VswitchId: default1.ID(),
+//						ZoneId:    pulumi.String(defaultGetZones.Zones[0].Id),
+//					},
+//					&alb.LoadBalancerZoneMappingArgs{
+//						VswitchId: default2.ID(),
+//						ZoneId:    pulumi.String(defaultGetZones.Zones[1].Id),
+//					},
+//				},
+//				Tags: pulumi.StringMap{
+//					"Created": pulumi.String("TF"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
@@ -127,23 +222,23 @@ type LoadBalancer struct {
 
 	// The configuration of the access log. See `accessLogConfig` below.
 	AccessLogConfig LoadBalancerAccessLogConfigPtrOutput `pulumi:"accessLogConfig"`
-	// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+	// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
 	AddressAllocatedMode pulumi.StringPtrOutput `pulumi:"addressAllocatedMode"`
 	// The protocol version. Value:
 	// - `IPv4`:IPv4 type.
 	// - `DualStack`: the dual-stack type.
 	AddressIpVersion pulumi.StringOutput `pulumi:"addressIpVersion"`
-	// The type of IP address that the SLB instance uses to provide services.
+	// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
 	AddressType pulumi.StringOutput `pulumi:"addressType"`
-	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
-	BandwidthPackageId pulumi.StringPtrOutput `pulumi:"bandwidthPackageId"`
-	// The creation time of the resource
+	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
+	BandwidthPackageId pulumi.StringOutput `pulumi:"bandwidthPackageId"`
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The Protection Configuration See `deletionProtectionConfig` below.
 	DeletionProtectionConfig LoadBalancerDeletionProtectionConfigOutput `pulumi:"deletionProtectionConfig"`
 	// Specifies whether to enable deletion protection. Default value: `false`. Valid values:
 	DeletionProtectionEnabled pulumi.BoolOutput `pulumi:"deletionProtectionEnabled"`
-	// DNS Domain Name
+	// (String) DNS Domain Name
 	DnsName pulumi.StringOutput `pulumi:"dnsName"`
 	// Whether to PreCheck only this request, value:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
@@ -151,23 +246,30 @@ type LoadBalancer struct {
 	Ipv6AddressType pulumi.StringOutput `pulumi:"ipv6AddressType"`
 	// The configuration of the billing method. See `loadBalancerBillingConfig` below.
 	LoadBalancerBillingConfig LoadBalancerLoadBalancerBillingConfigOutput `pulumi:"loadBalancerBillingConfig"`
-	// The edition of the ALB instance.
+	// The edition of the ALB instance. Valid values:
+	// - `Basic`: the basic edition.
+	// - `Standard`: the standard edition.
+	// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
 	LoadBalancerEdition pulumi.StringOutput `pulumi:"loadBalancerEdition"`
 	// The name of the resource
 	LoadBalancerName pulumi.StringPtrOutput `pulumi:"loadBalancerName"`
 	// Modify the Protection Configuration See `modificationProtectionConfig` below.
 	ModificationProtectionConfig LoadBalancerModificationProtectionConfigOutput `pulumi:"modificationProtectionConfig"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+	// The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+	RetainResourceTypes pulumi.StringArrayOutput `pulumi:"retainResourceTypes"`
+	// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
+	// (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
-	// The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+	// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
 	ZoneMappings LoadBalancerZoneMappingArrayOutput `pulumi:"zoneMappings"`
 }
 
@@ -189,9 +291,6 @@ func NewLoadBalancer(ctx *pulumi.Context,
 	}
 	if args.VpcId == nil {
 		return nil, errors.New("invalid value for required argument 'VpcId'")
-	}
-	if args.ZoneMappings == nil {
-		return nil, errors.New("invalid value for required argument 'ZoneMappings'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource LoadBalancer
@@ -218,23 +317,23 @@ func GetLoadBalancer(ctx *pulumi.Context,
 type loadBalancerState struct {
 	// The configuration of the access log. See `accessLogConfig` below.
 	AccessLogConfig *LoadBalancerAccessLogConfig `pulumi:"accessLogConfig"`
-	// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+	// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
 	AddressAllocatedMode *string `pulumi:"addressAllocatedMode"`
 	// The protocol version. Value:
 	// - `IPv4`:IPv4 type.
 	// - `DualStack`: the dual-stack type.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The type of IP address that the SLB instance uses to provide services.
+	// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
 	AddressType *string `pulumi:"addressType"`
-	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
 	BandwidthPackageId *string `pulumi:"bandwidthPackageId"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The Protection Configuration See `deletionProtectionConfig` below.
 	DeletionProtectionConfig *LoadBalancerDeletionProtectionConfig `pulumi:"deletionProtectionConfig"`
 	// Specifies whether to enable deletion protection. Default value: `false`. Valid values:
 	DeletionProtectionEnabled *bool `pulumi:"deletionProtectionEnabled"`
-	// DNS Domain Name
+	// (String) DNS Domain Name
 	DnsName *string `pulumi:"dnsName"`
 	// Whether to PreCheck only this request, value:
 	DryRun *bool `pulumi:"dryRun"`
@@ -242,46 +341,53 @@ type loadBalancerState struct {
 	Ipv6AddressType *string `pulumi:"ipv6AddressType"`
 	// The configuration of the billing method. See `loadBalancerBillingConfig` below.
 	LoadBalancerBillingConfig *LoadBalancerLoadBalancerBillingConfig `pulumi:"loadBalancerBillingConfig"`
-	// The edition of the ALB instance.
+	// The edition of the ALB instance. Valid values:
+	// - `Basic`: the basic edition.
+	// - `Standard`: the standard edition.
+	// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
 	LoadBalancerEdition *string `pulumi:"loadBalancerEdition"`
 	// The name of the resource
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
 	// Modify the Protection Configuration See `modificationProtectionConfig` below.
 	ModificationProtectionConfig *LoadBalancerModificationProtectionConfig `pulumi:"modificationProtectionConfig"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+	// The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+	RetainResourceTypes []string `pulumi:"retainResourceTypes"`
+	// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+	SecurityGroupIds []string `pulumi:"securityGroupIds"`
+	// (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
 	// The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
 	VpcId *string `pulumi:"vpcId"`
-	// The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+	// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
 	ZoneMappings []LoadBalancerZoneMapping `pulumi:"zoneMappings"`
 }
 
 type LoadBalancerState struct {
 	// The configuration of the access log. See `accessLogConfig` below.
 	AccessLogConfig LoadBalancerAccessLogConfigPtrInput
-	// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+	// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
 	AddressAllocatedMode pulumi.StringPtrInput
 	// The protocol version. Value:
 	// - `IPv4`:IPv4 type.
 	// - `DualStack`: the dual-stack type.
 	AddressIpVersion pulumi.StringPtrInput
-	// The type of IP address that the SLB instance uses to provide services.
+	// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
 	AddressType pulumi.StringPtrInput
-	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
 	BandwidthPackageId pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The Protection Configuration See `deletionProtectionConfig` below.
 	DeletionProtectionConfig LoadBalancerDeletionProtectionConfigPtrInput
 	// Specifies whether to enable deletion protection. Default value: `false`. Valid values:
 	DeletionProtectionEnabled pulumi.BoolPtrInput
-	// DNS Domain Name
+	// (String) DNS Domain Name
 	DnsName pulumi.StringPtrInput
 	// Whether to PreCheck only this request, value:
 	DryRun pulumi.BoolPtrInput
@@ -289,23 +395,30 @@ type LoadBalancerState struct {
 	Ipv6AddressType pulumi.StringPtrInput
 	// The configuration of the billing method. See `loadBalancerBillingConfig` below.
 	LoadBalancerBillingConfig LoadBalancerLoadBalancerBillingConfigPtrInput
-	// The edition of the ALB instance.
+	// The edition of the ALB instance. Valid values:
+	// - `Basic`: the basic edition.
+	// - `Standard`: the standard edition.
+	// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
 	LoadBalancerEdition pulumi.StringPtrInput
 	// The name of the resource
 	LoadBalancerName pulumi.StringPtrInput
 	// Modify the Protection Configuration See `modificationProtectionConfig` below.
 	ModificationProtectionConfig LoadBalancerModificationProtectionConfigPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+	// The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+	RetainResourceTypes pulumi.StringArrayInput
+	// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+	SecurityGroupIds pulumi.StringArrayInput
+	// (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
 	// The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
 	VpcId pulumi.StringPtrInput
-	// The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+	// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
 	ZoneMappings LoadBalancerZoneMappingArrayInput
 }
 
@@ -322,15 +435,15 @@ func LoadBalancerExists(ctx *pulumi.Context,
 type loadBalancerArgs struct {
 	// The configuration of the access log. See `accessLogConfig` below.
 	AccessLogConfig *LoadBalancerAccessLogConfig `pulumi:"accessLogConfig"`
-	// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+	// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
 	AddressAllocatedMode *string `pulumi:"addressAllocatedMode"`
 	// The protocol version. Value:
 	// - `IPv4`:IPv4 type.
 	// - `DualStack`: the dual-stack type.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The type of IP address that the SLB instance uses to provide services.
+	// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
 	AddressType string `pulumi:"addressType"`
-	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
 	BandwidthPackageId *string `pulumi:"bandwidthPackageId"`
 	// The Protection Configuration See `deletionProtectionConfig` below.
 	DeletionProtectionConfig *LoadBalancerDeletionProtectionConfig `pulumi:"deletionProtectionConfig"`
@@ -342,7 +455,10 @@ type loadBalancerArgs struct {
 	Ipv6AddressType *string `pulumi:"ipv6AddressType"`
 	// The configuration of the billing method. See `loadBalancerBillingConfig` below.
 	LoadBalancerBillingConfig LoadBalancerLoadBalancerBillingConfig `pulumi:"loadBalancerBillingConfig"`
-	// The edition of the ALB instance.
+	// The edition of the ALB instance. Valid values:
+	// - `Basic`: the basic edition.
+	// - `Standard`: the standard edition.
+	// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
 	LoadBalancerEdition string `pulumi:"loadBalancerEdition"`
 	// The name of the resource
 	LoadBalancerName *string `pulumi:"loadBalancerName"`
@@ -350,11 +466,15 @@ type loadBalancerArgs struct {
 	ModificationProtectionConfig *LoadBalancerModificationProtectionConfig `pulumi:"modificationProtectionConfig"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+	RetainResourceTypes []string `pulumi:"retainResourceTypes"`
+	// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
 	// The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
 	VpcId string `pulumi:"vpcId"`
-	// The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+	// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
 	ZoneMappings []LoadBalancerZoneMapping `pulumi:"zoneMappings"`
 }
 
@@ -362,15 +482,15 @@ type loadBalancerArgs struct {
 type LoadBalancerArgs struct {
 	// The configuration of the access log. See `accessLogConfig` below.
 	AccessLogConfig LoadBalancerAccessLogConfigPtrInput
-	// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+	// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
 	AddressAllocatedMode pulumi.StringPtrInput
 	// The protocol version. Value:
 	// - `IPv4`:IPv4 type.
 	// - `DualStack`: the dual-stack type.
 	AddressIpVersion pulumi.StringPtrInput
-	// The type of IP address that the SLB instance uses to provide services.
+	// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
 	AddressType pulumi.StringInput
-	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+	// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
 	BandwidthPackageId pulumi.StringPtrInput
 	// The Protection Configuration See `deletionProtectionConfig` below.
 	DeletionProtectionConfig LoadBalancerDeletionProtectionConfigPtrInput
@@ -382,7 +502,10 @@ type LoadBalancerArgs struct {
 	Ipv6AddressType pulumi.StringPtrInput
 	// The configuration of the billing method. See `loadBalancerBillingConfig` below.
 	LoadBalancerBillingConfig LoadBalancerLoadBalancerBillingConfigInput
-	// The edition of the ALB instance.
+	// The edition of the ALB instance. Valid values:
+	// - `Basic`: the basic edition.
+	// - `Standard`: the standard edition.
+	// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
 	LoadBalancerEdition pulumi.StringInput
 	// The name of the resource
 	LoadBalancerName pulumi.StringPtrInput
@@ -390,11 +513,15 @@ type LoadBalancerArgs struct {
 	ModificationProtectionConfig LoadBalancerModificationProtectionConfigPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
+	// The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+	RetainResourceTypes pulumi.StringArrayInput
+	// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+	SecurityGroupIds pulumi.StringArrayInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
 	// The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
 	VpcId pulumi.StringInput
-	// The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+	// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
 	ZoneMappings LoadBalancerZoneMappingArrayInput
 }
 
@@ -490,7 +617,7 @@ func (o LoadBalancerOutput) AccessLogConfig() LoadBalancerAccessLogConfigPtrOutp
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerAccessLogConfigPtrOutput { return v.AccessLogConfig }).(LoadBalancerAccessLogConfigPtrOutput)
 }
 
-// The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+// The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
 func (o LoadBalancerOutput) AddressAllocatedMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.AddressAllocatedMode }).(pulumi.StringPtrOutput)
 }
@@ -502,17 +629,17 @@ func (o LoadBalancerOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// The type of IP address that the SLB instance uses to provide services.
+// The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
 func (o LoadBalancerOutput) AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.AddressType }).(pulumi.StringOutput)
 }
 
-// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
-func (o LoadBalancerOutput) BandwidthPackageId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.BandwidthPackageId }).(pulumi.StringPtrOutput)
+// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
+func (o LoadBalancerOutput) BandwidthPackageId() pulumi.StringOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o LoadBalancerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -527,7 +654,7 @@ func (o LoadBalancerOutput) DeletionProtectionEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.BoolOutput { return v.DeletionProtectionEnabled }).(pulumi.BoolOutput)
 }
 
-// DNS Domain Name
+// (String) DNS Domain Name
 func (o LoadBalancerOutput) DnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.DnsName }).(pulumi.StringOutput)
 }
@@ -547,7 +674,10 @@ func (o LoadBalancerOutput) LoadBalancerBillingConfig() LoadBalancerLoadBalancer
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerLoadBalancerBillingConfigOutput { return v.LoadBalancerBillingConfig }).(LoadBalancerLoadBalancerBillingConfigOutput)
 }
 
-// The edition of the ALB instance.
+// The edition of the ALB instance. Valid values:
+// - `Basic`: the basic edition.
+// - `Standard`: the standard edition.
+// - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
 func (o LoadBalancerOutput) LoadBalancerEdition() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.LoadBalancerEdition }).(pulumi.StringOutput)
 }
@@ -564,7 +694,7 @@ func (o LoadBalancerOutput) ModificationProtectionConfig() LoadBalancerModificat
 	}).(LoadBalancerModificationProtectionConfigOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o LoadBalancerOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -574,7 +704,17 @@ func (o LoadBalancerOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
+// The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+func (o LoadBalancerOutput) RetainResourceTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.RetainResourceTypes }).(pulumi.StringArrayOutput)
+}
+
+// The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+func (o LoadBalancerOutput) SecurityGroupIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
+}
+
+// (String) Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
 func (o LoadBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -589,7 +729,7 @@ func (o LoadBalancerOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+// The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
 func (o LoadBalancerOutput) ZoneMappings() LoadBalancerZoneMappingArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerZoneMappingArrayOutput { return v.ZoneMappings }).(LoadBalancerZoneMappingArrayOutput)
 }

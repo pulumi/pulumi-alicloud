@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshEndpoint {
     /**
-     * @return The internal address of the API Server.
+     * @return (String) The internal address of the API Server.
      * 
      */
     private String intranetApiServerEndpoint;
     /**
-     * @return The internal address of the Istio Pilot.
+     * @return (String) The internal address of the Istio Pilot.
      * 
      */
     private String intranetPilotEndpoint;
     /**
-     * @return The public address of the API Server.
+     * @return (String) The public address of the API Server.
      * 
      */
     private String publicApiServerEndpoint;
     /**
-     * @return The public address of the Istio Pilot.
+     * @return (String) The public address of the Istio Pilot.
      * 
      */
     private String publicPilotEndpoint;
 
     private GetServiceMeshesMeshEndpoint() {}
     /**
-     * @return The internal address of the API Server.
+     * @return (String) The internal address of the API Server.
      * 
      */
     public String intranetApiServerEndpoint() {
         return this.intranetApiServerEndpoint;
     }
     /**
-     * @return The internal address of the Istio Pilot.
+     * @return (String) The internal address of the Istio Pilot.
      * 
      */
     public String intranetPilotEndpoint() {
         return this.intranetPilotEndpoint;
     }
     /**
-     * @return The public address of the API Server.
+     * @return (String) The public address of the API Server.
      * 
      */
     public String publicApiServerEndpoint() {
         return this.publicApiServerEndpoint;
     }
     /**
-     * @return The public address of the Istio Pilot.
+     * @return (String) The public address of the Istio Pilot.
      * 
      */
     public String publicPilotEndpoint() {

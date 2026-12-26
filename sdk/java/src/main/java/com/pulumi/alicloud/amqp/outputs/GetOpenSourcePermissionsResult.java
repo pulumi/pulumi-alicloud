@@ -22,23 +22,23 @@ public final class GetOpenSourcePermissionsResult {
      */
     private String id;
     /**
-     * @return A list of Open Source Permission IDs.
+     * @return (List) A list of Open Source Permission IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     private String instanceId;
     private @Nullable String outputFile;
     /**
-     * @return A list of Open Source Permission Entries. Each element contains the following attributes:
+     * @return A list of Open Source Permission Entries.
      * 
      */
     private List<GetOpenSourcePermissionsPermission> permissions;
     /**
-     * @return Username.
+     * @return (String) Username.
      * 
      */
     private String userName;
@@ -55,14 +55,14 @@ public final class GetOpenSourcePermissionsResult {
         return this.id;
     }
     /**
-     * @return A list of Open Source Permission IDs.
+     * @return (List) A list of Open Source Permission IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     public String instanceId() {
@@ -72,14 +72,14 @@ public final class GetOpenSourcePermissionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Open Source Permission Entries. Each element contains the following attributes:
+     * @return A list of Open Source Permission Entries.
      * 
      */
     public List<GetOpenSourcePermissionsPermission> permissions() {
         return this.permissions;
     }
     /**
-     * @return Username.
+     * @return (String) Username.
      * 
      */
     public String userName() {

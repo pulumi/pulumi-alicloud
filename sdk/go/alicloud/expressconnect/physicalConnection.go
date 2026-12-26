@@ -94,7 +94,7 @@ type PhysicalConnection struct {
 	// - `Equinix`: Equinix.
 	// - `Other`: Other connectivity providers outside the Chinese mainland.
 	LineOperator pulumi.StringOutput `pulumi:"lineOperator"`
-	// The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+	// (String) The ID of the order that is placed.
 	OrderId pulumi.StringOutput `pulumi:"orderId"`
 	// The geographical location of the data center.
 	PeerLocation pulumi.StringOutput `pulumi:"peerLocation"`
@@ -112,14 +112,20 @@ type PhysicalConnection struct {
 	// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
 	// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
 	// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+	//
 	// > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
 	PortType pulumi.StringPtrOutput `pulumi:"portType"`
 	// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+	//
 	// > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
 	PricingCycle pulumi.StringPtrOutput `pulumi:"pricingCycle"`
-	// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+	// The ID of the redundant Express Connect circuit.
+	//
+	// > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
 	RedundantPhysicalConnectionId pulumi.StringPtrOutput `pulumi:"redundantPhysicalConnectionId"`
-	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+	//
+	// > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -177,7 +183,7 @@ type physicalConnectionState struct {
 	// - `Equinix`: Equinix.
 	// - `Other`: Other connectivity providers outside the Chinese mainland.
 	LineOperator *string `pulumi:"lineOperator"`
-	// The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+	// (String) The ID of the order that is placed.
 	OrderId *string `pulumi:"orderId"`
 	// The geographical location of the data center.
 	PeerLocation *string `pulumi:"peerLocation"`
@@ -195,14 +201,20 @@ type physicalConnectionState struct {
 	// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
 	// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
 	// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+	//
 	// > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
 	PortType *string `pulumi:"portType"`
 	// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+	//
 	// > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+	// The ID of the redundant Express Connect circuit.
+	//
+	// > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
 	RedundantPhysicalConnectionId *string `pulumi:"redundantPhysicalConnectionId"`
-	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+	//
+	// > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
 	Status *string `pulumi:"status"`
 	// The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
 	Type *string `pulumi:"type"`
@@ -225,7 +237,7 @@ type PhysicalConnectionState struct {
 	// - `Equinix`: Equinix.
 	// - `Other`: Other connectivity providers outside the Chinese mainland.
 	LineOperator pulumi.StringPtrInput
-	// The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+	// (String) The ID of the order that is placed.
 	OrderId pulumi.StringPtrInput
 	// The geographical location of the data center.
 	PeerLocation pulumi.StringPtrInput
@@ -243,14 +255,20 @@ type PhysicalConnectionState struct {
 	// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
 	// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
 	// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+	//
 	// > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
 	PortType pulumi.StringPtrInput
 	// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+	//
 	// > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
 	PricingCycle pulumi.StringPtrInput
-	// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+	// The ID of the redundant Express Connect circuit.
+	//
+	// > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
 	RedundantPhysicalConnectionId pulumi.StringPtrInput
-	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+	//
+	// > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
 	Status pulumi.StringPtrInput
 	// The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
 	Type pulumi.StringPtrInput
@@ -299,14 +317,20 @@ type physicalConnectionArgs struct {
 	// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
 	// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
 	// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+	//
 	// > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
 	PortType *string `pulumi:"portType"`
 	// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+	//
 	// > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+	// The ID of the redundant Express Connect circuit.
+	//
+	// > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
 	RedundantPhysicalConnectionId *string `pulumi:"redundantPhysicalConnectionId"`
-	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+	//
+	// > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
 	Status *string `pulumi:"status"`
 	// The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
 	Type *string `pulumi:"type"`
@@ -346,14 +370,20 @@ type PhysicalConnectionArgs struct {
 	// - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
 	// - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
 	// - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+	//
 	// > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
 	PortType pulumi.StringPtrInput
 	// The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+	//
 	// > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
 	PricingCycle pulumi.StringPtrInput
-	// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+	// The ID of the redundant Express Connect circuit.
+	//
+	// > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
 	RedundantPhysicalConnectionId pulumi.StringPtrInput
-	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+	// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+	//
+	// > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
 	Status pulumi.StringPtrInput
 	// The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
 	Type pulumi.StringPtrInput
@@ -477,7 +507,7 @@ func (o PhysicalConnectionOutput) LineOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v *PhysicalConnection) pulumi.StringOutput { return v.LineOperator }).(pulumi.StringOutput)
 }
 
-// The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+// (String) The ID of the order that is placed.
 func (o PhysicalConnectionOutput) OrderId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PhysicalConnection) pulumi.StringOutput { return v.OrderId }).(pulumi.StringOutput)
 }
@@ -507,23 +537,29 @@ func (o PhysicalConnectionOutput) PhysicalConnectionName() pulumi.StringPtrOutpu
 // - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
 // - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
 // - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+//
 // > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
 func (o PhysicalConnectionOutput) PortType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PhysicalConnection) pulumi.StringPtrOutput { return v.PortType }).(pulumi.StringPtrOutput)
 }
 
 // The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+//
 // > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
 func (o PhysicalConnectionOutput) PricingCycle() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PhysicalConnection) pulumi.StringPtrOutput { return v.PricingCycle }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+// The ID of the redundant Express Connect circuit.
+//
+// > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
 func (o PhysicalConnectionOutput) RedundantPhysicalConnectionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PhysicalConnection) pulumi.StringPtrOutput { return v.RedundantPhysicalConnectionId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+// The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+//
+// > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
 func (o PhysicalConnectionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PhysicalConnection) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

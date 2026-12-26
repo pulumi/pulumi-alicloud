@@ -90,7 +90,7 @@ type BackendModel struct {
 	BackendId pulumi.StringOutput `pulumi:"backendId"`
 	// The backend model data in JSON format. The structure varies by `backendType`. See [CreateBackendModel](https://www.alibabacloud.com/help/en/api-gateway/developer-reference/api-cloudapi-2016-07-14-createbackendmodel) for more details.
 	BackendModelData pulumi.StringOutput `pulumi:"backendModelData"`
-	// The ID of the Backend Model.
+	// (String) The ID of the Backend Model.
 	BackendModelId pulumi.StringOutput `pulumi:"backendModelId"`
 	// The type of the Backend. Valid values: `HTTP`, `VPC`, `FC_EVENT`, `FC_EVENT_V3`, `FC_HTTP`, `FC_HTTP_V3`, `OSS`, `MOCK`, `EVENTBRIDGE`.
 	BackendType pulumi.StringOutput `pulumi:"backendType"`
@@ -146,7 +146,7 @@ type backendModelState struct {
 	BackendId *string `pulumi:"backendId"`
 	// The backend model data in JSON format. The structure varies by `backendType`. See [CreateBackendModel](https://www.alibabacloud.com/help/en/api-gateway/developer-reference/api-cloudapi-2016-07-14-createbackendmodel) for more details.
 	BackendModelData *string `pulumi:"backendModelData"`
-	// The ID of the Backend Model.
+	// (String) The ID of the Backend Model.
 	BackendModelId *string `pulumi:"backendModelId"`
 	// The type of the Backend. Valid values: `HTTP`, `VPC`, `FC_EVENT`, `FC_EVENT_V3`, `FC_HTTP`, `FC_HTTP_V3`, `OSS`, `MOCK`, `EVENTBRIDGE`.
 	BackendType *string `pulumi:"backendType"`
@@ -161,7 +161,7 @@ type BackendModelState struct {
 	BackendId pulumi.StringPtrInput
 	// The backend model data in JSON format. The structure varies by `backendType`. See [CreateBackendModel](https://www.alibabacloud.com/help/en/api-gateway/developer-reference/api-cloudapi-2016-07-14-createbackendmodel) for more details.
 	BackendModelData pulumi.StringPtrInput
-	// The ID of the Backend Model.
+	// (String) The ID of the Backend Model.
 	BackendModelId pulumi.StringPtrInput
 	// The type of the Backend. Valid values: `HTTP`, `VPC`, `FC_EVENT`, `FC_EVENT_V3`, `FC_HTTP`, `FC_HTTP_V3`, `OSS`, `MOCK`, `EVENTBRIDGE`.
 	BackendType pulumi.StringPtrInput
@@ -305,7 +305,7 @@ func (o BackendModelOutput) BackendModelData() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackendModel) pulumi.StringOutput { return v.BackendModelData }).(pulumi.StringOutput)
 }
 
-// The ID of the Backend Model.
+// (String) The ID of the Backend Model.
 func (o BackendModelOutput) BackendModelId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackendModel) pulumi.StringOutput { return v.BackendModelId }).(pulumi.StringOutput)
 }

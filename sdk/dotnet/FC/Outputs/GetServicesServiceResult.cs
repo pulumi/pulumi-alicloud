@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetServicesServiceResult
     {
         /// <summary>
-        /// FC service creation time.
+        /// (String) FC service creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// FC service description.
+        /// (String) FC service description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// FC service ID.
+        /// (String) FC service ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicate whether the service can access to internet or not.
+        /// (Bool) Indicate whether the service can access to internet or not.
         /// </summary>
         public readonly bool InternetAccess;
         /// <summary>
-        /// FC service last modification time.
+        /// (String) FC service last modification time.
         /// </summary>
         public readonly string LastModificationTime;
         /// <summary>
-        /// A list of one element containing information about the associated log store. It contains the following attributes:
+        /// A list of one element containing information about the associated log store.
         /// </summary>
         public readonly Outputs.GetServicesServiceLogConfigResult LogConfig;
         /// <summary>
-        /// FC service name.
+        /// (String) FC service name.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetServicesServiceNasConfigResult NasConfig;
         /// <summary>
-        /// FC service role ARN.
+        /// (String) FC service role ARN.
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// A list of one element containing information about accessible VPC resources. It contains the following attributes:
+        /// A list of one element containing information about accessible VPC resources.
         /// </summary>
         public readonly Outputs.GetServicesServiceVpcConfigResult VpcConfig;
 

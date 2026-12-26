@@ -7,11 +7,11 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides the ots secondary index of the current Alibaba Cloud user.
+ * This data source provides the ots secondary indexes of the current Alibaba Cloud user.
  *
  * For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0.
  *
  * ## Example Usage
  *
@@ -74,34 +74,34 @@ export interface GetSecondaryIndexesResult {
      */
     readonly id: string;
     /**
-     * A list of secondary index IDs.
+     * (List) A list of secondary index IDs.
      */
     readonly ids: string[];
     /**
-     * A list of indexes. Each element contains the following attributes:
+     * A list of indexes.
      */
     readonly indexes: outputs.ots.GetSecondaryIndexesIndex[];
     /**
-     * The OTS instance name.
+     * (String) The OTS instance name.
      */
     readonly instanceName: string;
     readonly nameRegex?: string;
     /**
-     * A list of secondary index  names.
+     * (List) A list of secondary index  names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The table name of the OTS which could not be changed.
+     * (String) The table name of the OTS which could not be changed.
      */
     readonly tableName: string;
 }
 /**
- * This data source provides the ots secondary index of the current Alibaba Cloud user.
+ * This data source provides the ots secondary indexes of the current Alibaba Cloud user.
  *
  * For information about OTS secondary index and how to use it, see [Secondary index overview](https://www.alibabacloud.com/help/en/tablestore/latest/secondary-index-overview).
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0.
  *
  * ## Example Usage
  *

@@ -25,14 +25,14 @@ public final class GetClustersResult {
      */
     private String id;
     /**
-     * @return A list of cluster IDs.
+     * @return (List) A list of cluster IDs.
      * 
      */
     private List<String> ids;
     private String logicalRegionId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of cluster names.
+     * @return (List) A list of cluster names.
      * 
      */
     private List<String> names;
@@ -54,7 +54,7 @@ public final class GetClustersResult {
         return this.id;
     }
     /**
-     * @return A list of cluster IDs.
+     * @return (List) A list of cluster IDs.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of cluster names.
+     * @return (List) A list of cluster names.
      * 
      */
     public List<String> names() {

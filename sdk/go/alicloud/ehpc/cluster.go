@@ -169,7 +169,7 @@ type Cluster struct {
 	// - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
 	// - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
 	ComputeSpotStrategy pulumi.StringPtrOutput `pulumi:"computeSpotStrategy"`
-	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
 	// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
 	// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
 	// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -178,11 +178,13 @@ type Cluster struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
 	Domain pulumi.StringPtrOutput `pulumi:"domain"`
-	// The billing method of the nodes.
+	// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
 	EcsChargeType pulumi.StringOutput `pulumi:"ecsChargeType"`
 	// The version of E-HPC. By default, the parameter is set to the latest version number.
 	EhpcVersion pulumi.StringOutput `pulumi:"ehpcVersion"`
-	// Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+	// Specifies whether to enable the high availability feature. Default value: `false`.
+	//
+	// > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
 	HaEnable pulumi.BoolOutput `pulumi:"haEnable"`
 	// The ID of the image.
 	ImageId pulumi.StringOutput `pulumi:"imageId"`
@@ -194,13 +196,13 @@ type Cluster struct {
 	IsComputeEss pulumi.BoolPtrOutput `pulumi:"isComputeEss"`
 	// The queue to which the compute nodes are added.
 	JobQueue pulumi.StringPtrOutput `pulumi:"jobQueue"`
-	// The name of the AccessKey pair.
+	// The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
 	KeyPairName pulumi.StringPtrOutput `pulumi:"keyPairName"`
 	// The number of the logon nodes. Valid values: `1`.
 	LoginCount pulumi.IntOutput `pulumi:"loginCount"`
 	// The instance type of the logon nodes.
 	LoginInstanceType pulumi.StringOutput `pulumi:"loginInstanceType"`
-	// The number of the management nodes. Valid values: 1 and 2.
+	// The number of the management nodes. Valid values: `1` and `2`.
 	ManagerCount pulumi.IntOutput `pulumi:"managerCount"`
 	// The instance type of the management nodes.
 	ManagerInstanceType pulumi.StringOutput `pulumi:"managerInstanceType"`
@@ -213,7 +215,7 @@ type Cluster struct {
 	// * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+	// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
 	// The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
 	// - pluginMod: the mode of the plug-in. The following modes are supported:
@@ -244,7 +246,7 @@ type Cluster struct {
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
 	// If you do not use an existing security group, set the parameter to the name of a new security group. A default policy is applied to the new security group.
 	SecurityGroupName pulumi.StringPtrOutput `pulumi:"securityGroupName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The performance level of the ESSD that is used as the system disk. Default value: `PL1` For more information, see [ESSDs](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/essds). Valid values:
 	// * `PL0`: A single ESSD can deliver up to 10,000 random read/write IOPS.
@@ -264,7 +266,7 @@ type Cluster struct {
 	// - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
 	// - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
 	VolumeMountpoint pulumi.StringOutput `pulumi:"volumeMountpoint"`
-	// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+	// The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
 	VolumeProtocol pulumi.StringOutput `pulumi:"volumeProtocol"`
 	// The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
 	VolumeType pulumi.StringOutput `pulumi:"volumeType"`
@@ -367,7 +369,7 @@ type clusterState struct {
 	// - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
 	// - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
 	ComputeSpotStrategy *string `pulumi:"computeSpotStrategy"`
-	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
 	// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
 	// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
 	// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -376,11 +378,13 @@ type clusterState struct {
 	Description *string `pulumi:"description"`
 	// The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
 	Domain *string `pulumi:"domain"`
-	// The billing method of the nodes.
+	// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
 	EcsChargeType *string `pulumi:"ecsChargeType"`
 	// The version of E-HPC. By default, the parameter is set to the latest version number.
 	EhpcVersion *string `pulumi:"ehpcVersion"`
-	// Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+	// Specifies whether to enable the high availability feature. Default value: `false`.
+	//
+	// > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
 	HaEnable *bool `pulumi:"haEnable"`
 	// The ID of the image.
 	ImageId *string `pulumi:"imageId"`
@@ -392,13 +396,13 @@ type clusterState struct {
 	IsComputeEss *bool `pulumi:"isComputeEss"`
 	// The queue to which the compute nodes are added.
 	JobQueue *string `pulumi:"jobQueue"`
-	// The name of the AccessKey pair.
+	// The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
 	KeyPairName *string `pulumi:"keyPairName"`
 	// The number of the logon nodes. Valid values: `1`.
 	LoginCount *int `pulumi:"loginCount"`
 	// The instance type of the logon nodes.
 	LoginInstanceType *string `pulumi:"loginInstanceType"`
-	// The number of the management nodes. Valid values: 1 and 2.
+	// The number of the management nodes. Valid values: `1` and `2`.
 	ManagerCount *int `pulumi:"managerCount"`
 	// The instance type of the management nodes.
 	ManagerInstanceType *string `pulumi:"managerInstanceType"`
@@ -411,7 +415,7 @@ type clusterState struct {
 	// * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
 	Period *int `pulumi:"period"`
-	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+	// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
 	// - pluginMod: the mode of the plug-in. The following modes are supported:
@@ -442,7 +446,7 @@ type clusterState struct {
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// If you do not use an existing security group, set the parameter to the name of a new security group. A default policy is applied to the new security group.
 	SecurityGroupName *string `pulumi:"securityGroupName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The performance level of the ESSD that is used as the system disk. Default value: `PL1` For more information, see [ESSDs](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/essds). Valid values:
 	// * `PL0`: A single ESSD can deliver up to 10,000 random read/write IOPS.
@@ -462,7 +466,7 @@ type clusterState struct {
 	// - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
 	// - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
 	VolumeMountpoint *string `pulumi:"volumeMountpoint"`
-	// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+	// The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
 	VolumeProtocol *string `pulumi:"volumeProtocol"`
 	// The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
 	VolumeType *string `pulumi:"volumeType"`
@@ -508,7 +512,7 @@ type ClusterState struct {
 	// - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
 	// - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
 	ComputeSpotStrategy pulumi.StringPtrInput
-	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
 	// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
 	// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
 	// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -517,11 +521,13 @@ type ClusterState struct {
 	Description pulumi.StringPtrInput
 	// The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
 	Domain pulumi.StringPtrInput
-	// The billing method of the nodes.
+	// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
 	EcsChargeType pulumi.StringPtrInput
 	// The version of E-HPC. By default, the parameter is set to the latest version number.
 	EhpcVersion pulumi.StringPtrInput
-	// Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+	// Specifies whether to enable the high availability feature. Default value: `false`.
+	//
+	// > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
 	HaEnable pulumi.BoolPtrInput
 	// The ID of the image.
 	ImageId pulumi.StringPtrInput
@@ -533,13 +539,13 @@ type ClusterState struct {
 	IsComputeEss pulumi.BoolPtrInput
 	// The queue to which the compute nodes are added.
 	JobQueue pulumi.StringPtrInput
-	// The name of the AccessKey pair.
+	// The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
 	KeyPairName pulumi.StringPtrInput
 	// The number of the logon nodes. Valid values: `1`.
 	LoginCount pulumi.IntPtrInput
 	// The instance type of the logon nodes.
 	LoginInstanceType pulumi.StringPtrInput
-	// The number of the management nodes. Valid values: 1 and 2.
+	// The number of the management nodes. Valid values: `1` and `2`.
 	ManagerCount pulumi.IntPtrInput
 	// The instance type of the management nodes.
 	ManagerInstanceType pulumi.StringPtrInput
@@ -552,7 +558,7 @@ type ClusterState struct {
 	// * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
 	Period pulumi.IntPtrInput
-	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+	// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
 	PeriodUnit pulumi.StringPtrInput
 	// The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
 	// - pluginMod: the mode of the plug-in. The following modes are supported:
@@ -583,7 +589,7 @@ type ClusterState struct {
 	SecurityGroupId pulumi.StringPtrInput
 	// If you do not use an existing security group, set the parameter to the name of a new security group. A default policy is applied to the new security group.
 	SecurityGroupName pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The performance level of the ESSD that is used as the system disk. Default value: `PL1` For more information, see [ESSDs](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/essds). Valid values:
 	// * `PL0`: A single ESSD can deliver up to 10,000 random read/write IOPS.
@@ -603,7 +609,7 @@ type ClusterState struct {
 	// - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
 	// - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
 	VolumeMountpoint pulumi.StringPtrInput
-	// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+	// The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
 	VolumeProtocol pulumi.StringPtrInput
 	// The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
 	VolumeType pulumi.StringPtrInput
@@ -659,7 +665,7 @@ type clusterArgs struct {
 	// - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
 	// - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
 	ComputeSpotStrategy *string `pulumi:"computeSpotStrategy"`
-	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
 	// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
 	// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
 	// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -668,11 +674,13 @@ type clusterArgs struct {
 	Description *string `pulumi:"description"`
 	// The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
 	Domain *string `pulumi:"domain"`
-	// The billing method of the nodes.
+	// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
 	EcsChargeType *string `pulumi:"ecsChargeType"`
 	// The version of E-HPC. By default, the parameter is set to the latest version number.
 	EhpcVersion *string `pulumi:"ehpcVersion"`
-	// Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+	// Specifies whether to enable the high availability feature. Default value: `false`.
+	//
+	// > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
 	HaEnable *bool `pulumi:"haEnable"`
 	// The ID of the image.
 	ImageId *string `pulumi:"imageId"`
@@ -684,13 +692,13 @@ type clusterArgs struct {
 	IsComputeEss *bool `pulumi:"isComputeEss"`
 	// The queue to which the compute nodes are added.
 	JobQueue *string `pulumi:"jobQueue"`
-	// The name of the AccessKey pair.
+	// The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
 	KeyPairName *string `pulumi:"keyPairName"`
 	// The number of the logon nodes. Valid values: `1`.
 	LoginCount int `pulumi:"loginCount"`
 	// The instance type of the logon nodes.
 	LoginInstanceType string `pulumi:"loginInstanceType"`
-	// The number of the management nodes. Valid values: 1 and 2.
+	// The number of the management nodes. Valid values: `1` and `2`.
 	ManagerCount *int `pulumi:"managerCount"`
 	// The instance type of the management nodes.
 	ManagerInstanceType string `pulumi:"managerInstanceType"`
@@ -703,7 +711,7 @@ type clusterArgs struct {
 	// * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
 	Period *int `pulumi:"period"`
-	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+	// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
 	// - pluginMod: the mode of the plug-in. The following modes are supported:
@@ -752,7 +760,7 @@ type clusterArgs struct {
 	// - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
 	// - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
 	VolumeMountpoint *string `pulumi:"volumeMountpoint"`
-	// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+	// The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
 	VolumeProtocol *string `pulumi:"volumeProtocol"`
 	// The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
 	VolumeType *string `pulumi:"volumeType"`
@@ -799,7 +807,7 @@ type ClusterArgs struct {
 	// - `SpotWithPriceLimit`: The compute nodes are preemptible instances that have a user-defined maximum hourly price.
 	// - `SpotAsPriceGo`: The compute nodes are preemptible instances for which the market price at the time of purchase is used as the bid price.
 	ComputeSpotStrategy pulumi.StringPtrInput
-	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+	// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
 	// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
 	// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
 	// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -808,11 +816,13 @@ type ClusterArgs struct {
 	Description pulumi.StringPtrInput
 	// The domain name of the on-premises cluster. This parameter takes effect only when the AccoutType parameter is set to Idap.
 	Domain pulumi.StringPtrInput
-	// The billing method of the nodes.
+	// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
 	EcsChargeType pulumi.StringPtrInput
 	// The version of E-HPC. By default, the parameter is set to the latest version number.
 	EhpcVersion pulumi.StringPtrInput
-	// Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+	// Specifies whether to enable the high availability feature. Default value: `false`.
+	//
+	// > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
 	HaEnable pulumi.BoolPtrInput
 	// The ID of the image.
 	ImageId pulumi.StringPtrInput
@@ -824,13 +834,13 @@ type ClusterArgs struct {
 	IsComputeEss pulumi.BoolPtrInput
 	// The queue to which the compute nodes are added.
 	JobQueue pulumi.StringPtrInput
-	// The name of the AccessKey pair.
+	// The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
 	KeyPairName pulumi.StringPtrInput
 	// The number of the logon nodes. Valid values: `1`.
 	LoginCount pulumi.IntInput
 	// The instance type of the logon nodes.
 	LoginInstanceType pulumi.StringInput
-	// The number of the management nodes. Valid values: 1 and 2.
+	// The number of the management nodes. Valid values: `1` and `2`.
 	ManagerCount pulumi.IntPtrInput
 	// The instance type of the management nodes.
 	ManagerInstanceType pulumi.StringInput
@@ -843,7 +853,7 @@ type ClusterArgs struct {
 	// * If you set PriceUnit to Month, the valid values of the Period parameter are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// * If you set PriceUnit to Hour, the valid value of the Period parameter is 1.
 	Period pulumi.IntPtrInput
-	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+	// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
 	PeriodUnit pulumi.StringPtrInput
 	// The mode configurations of the plug-in. This parameter takes effect only when the SchedulerType parameter is set to custom. The value must be a JSON string. The parameter contains the following parameters: pluginMod, pluginLocalPath, and pluginOssPath.
 	// - pluginMod: the mode of the plug-in. The following modes are supported:
@@ -892,7 +902,7 @@ type ClusterArgs struct {
 	// - If you do not specify the VolumeId parameter, you can leave the VolumeMountpoint parameter empty. A mount target is created by default.
 	// - If you specify the VolumeId parameter, the VolumeMountpoint parameter is required.
 	VolumeMountpoint pulumi.StringPtrInput
-	// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+	// The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
 	VolumeProtocol pulumi.StringPtrInput
 	// The type of the shared storage. Only Apsara File Storage NAS file systems are supported.
 	VolumeType pulumi.StringPtrInput
@@ -1063,7 +1073,7 @@ func (o ClusterOutput) ComputeSpotStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.ComputeSpotStrategy }).(pulumi.StringPtrOutput)
 }
 
-// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
 // - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
 // - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
 // - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -1081,7 +1091,7 @@ func (o ClusterOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
-// The billing method of the nodes.
+// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
 func (o ClusterOutput) EcsChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.EcsChargeType }).(pulumi.StringOutput)
 }
@@ -1091,7 +1101,9 @@ func (o ClusterOutput) EhpcVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.EhpcVersion }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable the high availability feature. Default value: `false`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+// Specifies whether to enable the high availability feature. Default value: `false`.
+//
+// > **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
 func (o ClusterOutput) HaEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.BoolOutput { return v.HaEnable }).(pulumi.BoolOutput)
 }
@@ -1121,7 +1133,7 @@ func (o ClusterOutput) JobQueue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.JobQueue }).(pulumi.StringPtrOutput)
 }
 
-// The name of the AccessKey pair.
+// The name of the AccessKey pair. At least one of `keyPairName` and `password` must be specified.
 func (o ClusterOutput) KeyPairName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.KeyPairName }).(pulumi.StringPtrOutput)
 }
@@ -1136,7 +1148,7 @@ func (o ClusterOutput) LoginInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.LoginInstanceType }).(pulumi.StringOutput)
 }
 
-// The number of the management nodes. Valid values: 1 and 2.
+// The number of the management nodes. Valid values: `1` and `2`.
 func (o ClusterOutput) ManagerCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntOutput { return v.ManagerCount }).(pulumi.IntOutput)
 }
@@ -1164,7 +1176,7 @@ func (o ClusterOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
 func (o ClusterOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
@@ -1234,7 +1246,7 @@ func (o ClusterOutput) SecurityGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.SecurityGroupName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o ClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -1275,7 +1287,7 @@ func (o ClusterOutput) VolumeMountpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.VolumeMountpoint }).(pulumi.StringOutput)
 }
 
-// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+// The type of the protocol that is used by the file system. Valid values: `nfs`, `smb`.
 func (o ClusterOutput) VolumeProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.VolumeProtocol }).(pulumi.StringOutput)
 }

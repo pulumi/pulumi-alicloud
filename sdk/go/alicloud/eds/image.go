@@ -131,7 +131,7 @@ type Image struct {
 	DesktopId pulumi.StringOutput `pulumi:"desktopId"`
 	// The name of the image.
 	ImageName pulumi.StringPtrOutput `pulumi:"imageName"`
-	// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+	// (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -174,7 +174,7 @@ type imageState struct {
 	DesktopId *string `pulumi:"desktopId"`
 	// The name of the image.
 	ImageName *string `pulumi:"imageName"`
-	// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+	// (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
 	Status *string `pulumi:"status"`
 }
 
@@ -185,7 +185,7 @@ type ImageState struct {
 	DesktopId pulumi.StringPtrInput
 	// The name of the image.
 	ImageName pulumi.StringPtrInput
-	// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+	// (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
 	Status pulumi.StringPtrInput
 }
 
@@ -320,7 +320,7 @@ func (o ImageOutput) ImageName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringPtrOutput { return v.ImageName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+// (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
 func (o ImageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

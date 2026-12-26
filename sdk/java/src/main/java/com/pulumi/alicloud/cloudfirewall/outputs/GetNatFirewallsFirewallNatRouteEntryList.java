@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetNatFirewallsFirewallNatRouteEntryList {
     /**
-     * @return The destination network segment of the default route.
+     * @return (String) The destination network segment of the default route.
      * 
      */
     private String destinationCidr;
     /**
-     * @return The next hop address of the original NAT gateway.
+     * @return (String) The next hop address of the original NAT gateway.
      * 
      */
     private String nexthopId;
     /**
-     * @return The network type of the next hop. Value: NatGateway : NAT Gateway.
+     * @return (String) The network type of the next hop. Value: NatGateway : NAT Gateway.
      * 
      */
     private String nexthopType;
     /**
-     * @return The route table where the default route of the NAT gateway is located.
+     * @return (String) The route table where the default route of the NAT gateway is located.
      * 
      */
     private String routeTableId;
 
     private GetNatFirewallsFirewallNatRouteEntryList() {}
     /**
-     * @return The destination network segment of the default route.
+     * @return (String) The destination network segment of the default route.
      * 
      */
     public String destinationCidr() {
         return this.destinationCidr;
     }
     /**
-     * @return The next hop address of the original NAT gateway.
+     * @return (String) The next hop address of the original NAT gateway.
      * 
      */
     public String nexthopId() {
         return this.nexthopId;
     }
     /**
-     * @return The network type of the next hop. Value: NatGateway : NAT Gateway.
+     * @return (String) The network type of the next hop. Value: NatGateway : NAT Gateway.
      * 
      */
     public String nexthopType() {
         return this.nexthopType;
     }
     /**
-     * @return The route table where the default route of the NAT gateway is located.
+     * @return (String) The route table where the default route of the NAT gateway is located.
      * 
      */
     public String routeTableId() {

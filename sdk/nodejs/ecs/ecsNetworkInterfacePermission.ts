@@ -128,7 +128,7 @@ export class EcsNetworkInterfacePermission extends pulumi.CustomResource {
      */
     declare public readonly permission: pulumi.Output<string>;
     /**
-     * The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+     * (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -193,7 +193,7 @@ export interface EcsNetworkInterfacePermissionState {
      */
     permission?: pulumi.Input<string | undefined>;
     /**
-     * The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+     * (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetImageCachesCache {
     /**
-     * @return The id of container group.
+     * @return (String) The id of container group.
      * 
      */
     private String containerGroupId;
@@ -23,17 +23,17 @@ public final class GetImageCachesCache {
      */
     private List<GetImageCachesCacheEvent> events;
     /**
-     * @return The time of expired.
+     * @return (String) The time of expired.
      * 
      */
     private String expireDateTime;
     /**
-     * @return The ID of the ECI Image Cache.
+     * @return (String) The ID of the ECI Image Cache.
      * 
      */
     private String id;
     /**
-     * @return The id of the ECI Image Cache.
+     * @return (String) The id of the ECI Image Cache.
      * 
      */
     private String imageCacheId;
@@ -43,12 +43,12 @@ public final class GetImageCachesCache {
      */
     private String imageCacheName;
     /**
-     * @return The list of cached images.
+     * @return (List) The list of cached images.
      * 
      */
     private List<String> images;
     /**
-     * @return The progress of ECI Image Cache.
+     * @return (String) The progress of ECI Image Cache.
      * 
      */
     private String progress;
@@ -58,14 +58,14 @@ public final class GetImageCachesCache {
      */
     private String snapshotId;
     /**
-     * @return The status of ECI Image Cache.
+     * @return The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
      * 
      */
     private String status;
 
     private GetImageCachesCache() {}
     /**
-     * @return The id of container group.
+     * @return (String) The id of container group.
      * 
      */
     public String containerGroupId() {
@@ -79,21 +79,21 @@ public final class GetImageCachesCache {
         return this.events;
     }
     /**
-     * @return The time of expired.
+     * @return (String) The time of expired.
      * 
      */
     public String expireDateTime() {
         return this.expireDateTime;
     }
     /**
-     * @return The ID of the ECI Image Cache.
+     * @return (String) The ID of the ECI Image Cache.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The id of the ECI Image Cache.
+     * @return (String) The id of the ECI Image Cache.
      * 
      */
     public String imageCacheId() {
@@ -107,14 +107,14 @@ public final class GetImageCachesCache {
         return this.imageCacheName;
     }
     /**
-     * @return The list of cached images.
+     * @return (List) The list of cached images.
      * 
      */
     public List<String> images() {
         return this.images;
     }
     /**
-     * @return The progress of ECI Image Cache.
+     * @return (String) The progress of ECI Image Cache.
      * 
      */
     public String progress() {
@@ -128,7 +128,7 @@ public final class GetImageCachesCache {
         return this.snapshotId;
     }
     /**
-     * @return The status of ECI Image Cache.
+     * @return The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
      * 
      */
     public String status() {

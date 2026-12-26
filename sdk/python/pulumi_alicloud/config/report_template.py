@@ -32,7 +32,7 @@ class ReportTemplateArgs:
         The set of arguments for constructing a ReportTemplate resource.
 
         :param pulumi.Input[_builtins.str] report_template_name: Report Template Name
-        :param pulumi.Input[_builtins.str] report_file_formats: Report Format
+        :param pulumi.Input[_builtins.str] report_file_formats: Report Format. Valid values: `excel`.
         :param pulumi.Input[_builtins.str] report_granularity: Report Aggregation Granularity
         :param pulumi.Input[_builtins.str] report_language: This property does not have a description in the spec, please add it before generating code.
         :param pulumi.Input[Sequence[pulumi.Input['ReportTemplateReportScopeArgs']]] report_scopes: Report range, yes and logic between multiple sets of k-v pairs. See `report_scope` below.
@@ -40,12 +40,14 @@ class ReportTemplateArgs:
         :param pulumi.Input[_builtins.str] subscription_frequency: Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
                
                The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-               - Execute at 0 o'clock every day: 0 0 0 * *?
+               
+               - Execute at 0 o'clock every day: 0 0 0 **?
                - Every Monday at 15: 30: 0 30 15? * MON
                - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
                
                Among them:
                -"*" Indicates any value
+               
                - What-? Used for day and week fields, indicating that no specific value is specified
                - MON means Monday
                
@@ -83,7 +85,7 @@ class ReportTemplateArgs:
     @pulumi.getter(name="reportFileFormats")
     def report_file_formats(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Report Format
+        Report Format. Valid values: `excel`.
         """
         return pulumi.get(self, "report_file_formats")
 
@@ -146,12 +148,14 @@ class ReportTemplateArgs:
         Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 
         The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-        - Execute at 0 o'clock every day: 0 0 0 * *?
+
+        - Execute at 0 o'clock every day: 0 0 0 **?
         - Every Monday at 15: 30: 0 30 15? * MON
         - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 
         Among them:
         -"*" Indicates any value
+
         - What-? Used for day and week fields, indicating that no specific value is specified
         - MON means Monday
 
@@ -179,7 +183,7 @@ class _ReportTemplateState:
         """
         Input properties used for looking up and filtering ReportTemplate resources.
 
-        :param pulumi.Input[_builtins.str] report_file_formats: Report Format
+        :param pulumi.Input[_builtins.str] report_file_formats: Report Format. Valid values: `excel`.
         :param pulumi.Input[_builtins.str] report_granularity: Report Aggregation Granularity
         :param pulumi.Input[_builtins.str] report_language: This property does not have a description in the spec, please add it before generating code.
         :param pulumi.Input[Sequence[pulumi.Input['ReportTemplateReportScopeArgs']]] report_scopes: Report range, yes and logic between multiple sets of k-v pairs. See `report_scope` below.
@@ -188,12 +192,14 @@ class _ReportTemplateState:
         :param pulumi.Input[_builtins.str] subscription_frequency: Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
                
                The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-               - Execute at 0 o'clock every day: 0 0 0 * *?
+               
+               - Execute at 0 o'clock every day: 0 0 0 **?
                - Every Monday at 15: 30: 0 30 15? * MON
                - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
                
                Among them:
                -"*" Indicates any value
+               
                - What-? Used for day and week fields, indicating that no specific value is specified
                - MON means Monday
                
@@ -220,7 +226,7 @@ class _ReportTemplateState:
     @pulumi.getter(name="reportFileFormats")
     def report_file_formats(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Report Format
+        Report Format. Valid values: `excel`.
         """
         return pulumi.get(self, "report_file_formats")
 
@@ -295,12 +301,14 @@ class _ReportTemplateState:
         Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 
         The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-        - Execute at 0 o'clock every day: 0 0 0 * *?
+
+        - Execute at 0 o'clock every day: 0 0 0 **?
         - Every Monday at 15: 30: 0 30 15? * MON
         - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 
         Among them:
         -"*" Indicates any value
+
         - What-? Used for day and week fields, indicating that no specific value is specified
         - MON means Monday
 
@@ -382,7 +390,7 @@ class ReportTemplate(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] report_file_formats: Report Format
+        :param pulumi.Input[_builtins.str] report_file_formats: Report Format. Valid values: `excel`.
         :param pulumi.Input[_builtins.str] report_granularity: Report Aggregation Granularity
         :param pulumi.Input[_builtins.str] report_language: This property does not have a description in the spec, please add it before generating code.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReportTemplateReportScopeArgs', 'ReportTemplateReportScopeArgsDict', 'outputs.ReportTemplateReportScope']]]] report_scopes: Report range, yes and logic between multiple sets of k-v pairs. See `report_scope` below.
@@ -391,12 +399,14 @@ class ReportTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] subscription_frequency: Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
                
                The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-               - Execute at 0 o'clock every day: 0 0 0 * *?
+               
+               - Execute at 0 o'clock every day: 0 0 0 **?
                - Every Monday at 15: 30: 0 30 15? * MON
                - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
                
                Among them:
                -"*" Indicates any value
+               
                - What-? Used for day and week fields, indicating that no specific value is specified
                - MON means Monday
                
@@ -521,7 +531,7 @@ class ReportTemplate(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] report_file_formats: Report Format
+        :param pulumi.Input[_builtins.str] report_file_formats: Report Format. Valid values: `excel`.
         :param pulumi.Input[_builtins.str] report_granularity: Report Aggregation Granularity
         :param pulumi.Input[_builtins.str] report_language: This property does not have a description in the spec, please add it before generating code.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReportTemplateReportScopeArgs', 'ReportTemplateReportScopeArgsDict', 'outputs.ReportTemplateReportScope']]]] report_scopes: Report range, yes and logic between multiple sets of k-v pairs. See `report_scope` below.
@@ -530,12 +540,14 @@ class ReportTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] subscription_frequency: Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
                
                The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-               - Execute at 0 o'clock every day: 0 0 0 * *?
+               
+               - Execute at 0 o'clock every day: 0 0 0 **?
                - Every Monday at 15: 30: 0 30 15? * MON
                - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
                
                Among them:
                -"*" Indicates any value
+               
                - What-? Used for day and week fields, indicating that no specific value is specified
                - MON means Monday
                
@@ -580,7 +592,7 @@ class ReportTemplate(pulumi.CustomResource):
     @pulumi.getter(name="reportFileFormats")
     def report_file_formats(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Report Format
+        Report Format. Valid values: `excel`.
         """
         return pulumi.get(self, "report_file_formats")
 
@@ -631,12 +643,14 @@ class ReportTemplate(pulumi.CustomResource):
         Report subscription frequency. If this field is not empty, it is a Cron expression in Quartz format triggered by the subscription notification.
 
         The format is: Seconds, time, day, month, week. The following are examples of commonly used Cron expressions:
-        - Execute at 0 o'clock every day: 0 0 0 * *?
+
+        - Execute at 0 o'clock every day: 0 0 0 **?
         - Every Monday at 15: 30: 0 30 15? * MON
         - Execute at 2 o'clock on the 1st of each month: 0 0 2 1 *?
 
         Among them:
         -"*" Indicates any value
+
         - What-? Used for day and week fields, indicating that no specific value is specified
         - MON means Monday
 

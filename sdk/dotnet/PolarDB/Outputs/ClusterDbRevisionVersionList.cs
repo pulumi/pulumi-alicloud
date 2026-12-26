@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class ClusterDbRevisionVersionList
     {
         /// <summary>
-        /// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        /// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         /// </summary>
         public readonly string? ReleaseNote;
         /// <summary>
-        /// (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+        /// (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
         /// </summary>
         public readonly string? ReleaseType;
         /// <summary>
-        /// (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        /// (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         /// </summary>
         public readonly string? RevisionVersionCode;
         /// <summary>
-        /// (Available since v1.216.0) The revision version number of the database engine.
+        /// (String, Available since v1.216.0) The revision version number of the database engine.
         /// </summary>
         public readonly string? RevisionVersionName;
 

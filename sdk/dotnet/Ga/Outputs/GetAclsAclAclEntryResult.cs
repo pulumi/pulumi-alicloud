@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetAclsAclAclEntryResult
     {
         /// <summary>
-        /// The IP entry that you want to add to the ACL.
+        /// (String) The IP entry that you want to add to the ACL.
         /// </summary>
         public readonly string Entry;
         /// <summary>
-        /// The description of the IP entry.
+        /// (String) The description of the IP entry.
         /// </summary>
         public readonly string EntryDescription;
 

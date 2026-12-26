@@ -96,7 +96,7 @@ export class AiInstance extends pulumi.CustomResource {
      */
     declare public readonly appName: pulumi.Output<string>;
     /**
-     * Application type. Currently, only `supabase` is supported.
+     * Application type. Supported values:
      */
     declare public readonly appType: pulumi.Output<string>;
     /**
@@ -229,7 +229,7 @@ export interface AiInstanceState {
      */
     appName?: pulumi.Input<string | undefined>;
     /**
-     * Application type. Currently, only `supabase` is supported.
+     * Application type. Supported values:
      */
     appType?: pulumi.Input<string | undefined>;
     /**
@@ -304,7 +304,7 @@ export interface AiInstanceArgs {
      */
     appName: pulumi.Input<string>;
     /**
-     * Application type. Currently, only `supabase` is supported.
+     * Application type. Supported values:
      */
     appType: pulumi.Input<string>;
     /**

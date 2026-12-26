@@ -33,6 +33,81 @@ public final class FirewallVpcFirewallCenArgs extends com.pulumi.resources.Resou
     }
 
     /**
+     * The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Import(name="firewallVpcCidrBlock")
+    private @Nullable Output<String> firewallVpcCidrBlock;
+
+    /**
+     * @return The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Optional<Output<String>> firewallVpcCidrBlock() {
+        return Optional.ofNullable(this.firewallVpcCidrBlock);
+    }
+
+    /**
+     * The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Import(name="firewallVpcStandbyZoneId")
+    private @Nullable Output<String> firewallVpcStandbyZoneId;
+
+    /**
+     * @return The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Optional<Output<String>> firewallVpcStandbyZoneId() {
+        return Optional.ofNullable(this.firewallVpcStandbyZoneId);
+    }
+
+    /**
+     * The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Import(name="firewallVpcZoneId")
+    private @Nullable Output<String> firewallVpcZoneId;
+
+    /**
+     * @return The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Optional<Output<String>> firewallVpcZoneId() {
+        return Optional.ofNullable(this.firewallVpcZoneId);
+    }
+
+    /**
+     * The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Import(name="firewallVswitchCidrBlock")
+    private @Nullable Output<String> firewallVswitchCidrBlock;
+
+    /**
+     * @return The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Optional<Output<String>> firewallVswitchCidrBlock() {
+        return Optional.ofNullable(this.firewallVswitchCidrBlock);
+    }
+
+    /**
+     * The zone ID of the vSwitch used by the firewall.
+     * 
+     */
+    @Import(name="firewallVswitchZoneId")
+    private @Nullable Output<String> firewallVswitchZoneId;
+
+    /**
+     * @return The zone ID of the vSwitch used by the firewall.
+     * 
+     */
+    public Optional<Output<String>> firewallVswitchZoneId() {
+        return Optional.ofNullable(this.firewallVswitchZoneId);
+    }
+
+    /**
      * The language type of the requested and received messages. Valid values:
      * 
      */
@@ -78,14 +153,14 @@ public final class FirewallVpcFirewallCenArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Firewall switch status.
+     * The switch status of the VPC firewall. Supported values:
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return Firewall switch status.
+     * @return The switch status of the VPC firewall. Supported values:
      * 
      */
     public Output<String> status() {
@@ -122,16 +197,37 @@ public final class FirewallVpcFirewallCenArgs extends com.pulumi.resources.Resou
         return this.vpcRegion;
     }
 
+    /**
+     * The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+     * 
+     */
+    @Import(name="vswitchId")
+    private @Nullable Output<String> vswitchId;
+
+    /**
+     * @return The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+     * 
+     */
+    public Optional<Output<String>> vswitchId() {
+        return Optional.ofNullable(this.vswitchId);
+    }
+
     private FirewallVpcFirewallCenArgs() {}
 
     private FirewallVpcFirewallCenArgs(FirewallVpcFirewallCenArgs $) {
         this.cenId = $.cenId;
+        this.firewallVpcCidrBlock = $.firewallVpcCidrBlock;
+        this.firewallVpcStandbyZoneId = $.firewallVpcStandbyZoneId;
+        this.firewallVpcZoneId = $.firewallVpcZoneId;
+        this.firewallVswitchCidrBlock = $.firewallVswitchCidrBlock;
+        this.firewallVswitchZoneId = $.firewallVswitchZoneId;
         this.lang = $.lang;
         this.localVpc = $.localVpc;
         this.memberUid = $.memberUid;
         this.status = $.status;
         this.vpcFirewallName = $.vpcFirewallName;
         this.vpcRegion = $.vpcRegion;
+        this.vswitchId = $.vswitchId;
     }
 
     public static Builder builder() {
@@ -171,6 +267,111 @@ public final class FirewallVpcFirewallCenArgs extends com.pulumi.resources.Resou
          */
         public Builder cenId(String cenId) {
             return cenId(Output.of(cenId));
+        }
+
+        /**
+         * @param firewallVpcCidrBlock The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVpcCidrBlock(@Nullable Output<String> firewallVpcCidrBlock) {
+            $.firewallVpcCidrBlock = firewallVpcCidrBlock;
+            return this;
+        }
+
+        /**
+         * @param firewallVpcCidrBlock The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVpcCidrBlock(String firewallVpcCidrBlock) {
+            return firewallVpcCidrBlock(Output.of(firewallVpcCidrBlock));
+        }
+
+        /**
+         * @param firewallVpcStandbyZoneId The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVpcStandbyZoneId(@Nullable Output<String> firewallVpcStandbyZoneId) {
+            $.firewallVpcStandbyZoneId = firewallVpcStandbyZoneId;
+            return this;
+        }
+
+        /**
+         * @param firewallVpcStandbyZoneId The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVpcStandbyZoneId(String firewallVpcStandbyZoneId) {
+            return firewallVpcStandbyZoneId(Output.of(firewallVpcStandbyZoneId));
+        }
+
+        /**
+         * @param firewallVpcZoneId The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVpcZoneId(@Nullable Output<String> firewallVpcZoneId) {
+            $.firewallVpcZoneId = firewallVpcZoneId;
+            return this;
+        }
+
+        /**
+         * @param firewallVpcZoneId The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVpcZoneId(String firewallVpcZoneId) {
+            return firewallVpcZoneId(Output.of(firewallVpcZoneId));
+        }
+
+        /**
+         * @param firewallVswitchCidrBlock The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVswitchCidrBlock(@Nullable Output<String> firewallVswitchCidrBlock) {
+            $.firewallVswitchCidrBlock = firewallVswitchCidrBlock;
+            return this;
+        }
+
+        /**
+         * @param firewallVswitchCidrBlock The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVswitchCidrBlock(String firewallVswitchCidrBlock) {
+            return firewallVswitchCidrBlock(Output.of(firewallVswitchCidrBlock));
+        }
+
+        /**
+         * @param firewallVswitchZoneId The zone ID of the vSwitch used by the firewall.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVswitchZoneId(@Nullable Output<String> firewallVswitchZoneId) {
+            $.firewallVswitchZoneId = firewallVswitchZoneId;
+            return this;
+        }
+
+        /**
+         * @param firewallVswitchZoneId The zone ID of the vSwitch used by the firewall.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallVswitchZoneId(String firewallVswitchZoneId) {
+            return firewallVswitchZoneId(Output.of(firewallVswitchZoneId));
         }
 
         /**
@@ -237,7 +438,7 @@ public final class FirewallVpcFirewallCenArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status Firewall switch status.
+         * @param status The switch status of the VPC firewall. Supported values:
          * 
          * @return builder
          * 
@@ -248,7 +449,7 @@ public final class FirewallVpcFirewallCenArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status Firewall switch status.
+         * @param status The switch status of the VPC firewall. Supported values:
          * 
          * @return builder
          * 
@@ -297,6 +498,27 @@ public final class FirewallVpcFirewallCenArgs extends com.pulumi.resources.Resou
          */
         public Builder vpcRegion(String vpcRegion) {
             return vpcRegion(Output.of(vpcRegion));
+        }
+
+        /**
+         * @param vswitchId The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vswitchId(@Nullable Output<String> vswitchId) {
+            $.vswitchId = vswitchId;
+            return this;
+        }
+
+        /**
+         * @param vswitchId The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vswitchId(String vswitchId) {
+            return vswitchId(Output.of(vswitchId));
         }
 
         public FirewallVpcFirewallCenArgs build() {

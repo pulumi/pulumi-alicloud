@@ -72,14 +72,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apigateway/stageModel:StageModel")
 public class StageModel extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the Stage Model.
+     * (String) The creation time of the Stage Model.
      * 
      */
     @Export(name="createdTime", refs={String.class}, tree="[0]")
     private Output<String> createdTime;
 
     /**
-     * @return The creation time of the Stage Model.
+     * @return (String) The creation time of the Stage Model.
      * 
      */
     public Output<String> createdTime() {
@@ -100,14 +100,14 @@ public class StageModel extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The last modified time of the Stage Model.
+     * (String) The last modified time of the Stage Model.
      * 
      */
     @Export(name="modifiedTime", refs={String.class}, tree="[0]")
     private Output<String> modifiedTime;
 
     /**
-     * @return The last modified time of the Stage Model.
+     * @return (String) The last modified time of the Stage Model.
      * 
      */
     public Output<String> modifiedTime() {
@@ -128,42 +128,42 @@ public class StageModel extends com.pulumi.resources.CustomResource {
         return this.stageModelAlias;
     }
     /**
-     * The ID of the Stage Model.
+     * (String) The ID of the Stage Model.
      * 
      */
     @Export(name="stageModelId", refs={String.class}, tree="[0]")
     private Output<String> stageModelId;
 
     /**
-     * @return The ID of the Stage Model.
+     * @return (String) The ID of the Stage Model.
      * 
      */
     public Output<String> stageModelId() {
         return this.stageModelId;
     }
     /**
-     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      * 
      */
     @Export(name="stageModelName", refs={String.class}, tree="[0]")
     private Output<String> stageModelName;
 
     /**
-     * @return The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * @return The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      * 
      */
     public Output<String> stageModelName() {
         return this.stageModelName;
     }
     /**
-     * The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+     * (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+     * @return (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
      * 
      */
     public Output<String> type() {

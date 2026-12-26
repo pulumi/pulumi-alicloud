@@ -144,28 +144,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ga/customRoutingEndpoint:CustomRoutingEndpoint")
 public class CustomRoutingEndpoint extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the GA instance with which the endpoint is associated.
+     * (String) The ID of the GA instance with which the endpoint is associated.
      * 
      */
     @Export(name="acceleratorId", refs={String.class}, tree="[0]")
     private Output<String> acceleratorId;
 
     /**
-     * @return The ID of the GA instance with which the endpoint is associated.
+     * @return (String) The ID of the GA instance with which the endpoint is associated.
      * 
      */
     public Output<String> acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * The ID of the Custom Routing Endpoint.
+     * (String) The ID of the Custom Routing Endpoint.
      * 
      */
     @Export(name="customRoutingEndpointId", refs={String.class}, tree="[0]")
     private Output<String> customRoutingEndpointId;
 
     /**
-     * @return The ID of the Custom Routing Endpoint.
+     * @return (String) The ID of the Custom Routing Endpoint.
      * 
      */
     public Output<String> customRoutingEndpointId() {
@@ -200,28 +200,28 @@ public class CustomRoutingEndpoint extends com.pulumi.resources.CustomResource {
         return this.endpointGroupId;
     }
     /**
-     * The ID of the listener with which the endpoint is associated.
+     * (String) The ID of the listener with which the endpoint is associated.
      * 
      */
     @Export(name="listenerId", refs={String.class}, tree="[0]")
     private Output<String> listenerId;
 
     /**
-     * @return The ID of the listener with which the endpoint is associated.
+     * @return (String) The ID of the listener with which the endpoint is associated.
      * 
      */
     public Output<String> listenerId() {
         return this.listenerId;
     }
     /**
-     * The status of the Custom Routing Endpoint.
+     * (String) The status of the Custom Routing Endpoint.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint.
+     * @return (String) The status of the Custom Routing Endpoint.
      * 
      */
     public Output<String> status() {

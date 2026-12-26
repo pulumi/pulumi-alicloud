@@ -132,13 +132,13 @@ type TransitRouterRouteEntry struct {
 	// > **NOTE:** If transitRouterRouteEntryNextHopType is `Attachment`, transitRouterRouteEntryNextHopId is required.
 	// If transitRouterRouteEntryNextHopType is `BlackHole`, transitRouterRouteEntryNextHopId cannot be filled.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// The associating status of the Transit Router.
+	// (String) The associating status of the Transit Router.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The description of the transit router route entry.
 	TransitRouterRouteEntryDescription pulumi.StringPtrOutput `pulumi:"transitRouterRouteEntryDescription"`
 	// The CIDR of the transit router route entry.
 	TransitRouterRouteEntryDestinationCidrBlock pulumi.StringOutput `pulumi:"transitRouterRouteEntryDestinationCidrBlock"`
-	// The ID of the route entry.
+	// (String) The ID of the route entry.
 	TransitRouterRouteEntryId pulumi.StringOutput `pulumi:"transitRouterRouteEntryId"`
 	// The name of the transit router route entry.
 	TransitRouterRouteEntryName pulumi.StringPtrOutput `pulumi:"transitRouterRouteEntryName"`
@@ -194,13 +194,13 @@ type transitRouterRouteEntryState struct {
 	// > **NOTE:** If transitRouterRouteEntryNextHopType is `Attachment`, transitRouterRouteEntryNextHopId is required.
 	// If transitRouterRouteEntryNextHopType is `BlackHole`, transitRouterRouteEntryNextHopId cannot be filled.
 	DryRun *bool `pulumi:"dryRun"`
-	// The associating status of the Transit Router.
+	// (String) The associating status of the Transit Router.
 	Status *string `pulumi:"status"`
 	// The description of the transit router route entry.
 	TransitRouterRouteEntryDescription *string `pulumi:"transitRouterRouteEntryDescription"`
 	// The CIDR of the transit router route entry.
 	TransitRouterRouteEntryDestinationCidrBlock *string `pulumi:"transitRouterRouteEntryDestinationCidrBlock"`
-	// The ID of the route entry.
+	// (String) The ID of the route entry.
 	TransitRouterRouteEntryId *string `pulumi:"transitRouterRouteEntryId"`
 	// The name of the transit router route entry.
 	TransitRouterRouteEntryName *string `pulumi:"transitRouterRouteEntryName"`
@@ -218,13 +218,13 @@ type TransitRouterRouteEntryState struct {
 	// > **NOTE:** If transitRouterRouteEntryNextHopType is `Attachment`, transitRouterRouteEntryNextHopId is required.
 	// If transitRouterRouteEntryNextHopType is `BlackHole`, transitRouterRouteEntryNextHopId cannot be filled.
 	DryRun pulumi.BoolPtrInput
-	// The associating status of the Transit Router.
+	// (String) The associating status of the Transit Router.
 	Status pulumi.StringPtrInput
 	// The description of the transit router route entry.
 	TransitRouterRouteEntryDescription pulumi.StringPtrInput
 	// The CIDR of the transit router route entry.
 	TransitRouterRouteEntryDestinationCidrBlock pulumi.StringPtrInput
-	// The ID of the route entry.
+	// (String) The ID of the route entry.
 	TransitRouterRouteEntryId pulumi.StringPtrInput
 	// The name of the transit router route entry.
 	TransitRouterRouteEntryName pulumi.StringPtrInput
@@ -382,7 +382,7 @@ func (o TransitRouterRouteEntryOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *TransitRouterRouteEntry) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// The associating status of the Transit Router.
+// (String) The associating status of the Transit Router.
 func (o TransitRouterRouteEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterRouteEntry) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -399,7 +399,7 @@ func (o TransitRouterRouteEntryOutput) TransitRouterRouteEntryDestinationCidrBlo
 	}).(pulumi.StringOutput)
 }
 
-// The ID of the route entry.
+// (String) The ID of the route entry.
 func (o TransitRouterRouteEntryOutput) TransitRouterRouteEntryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterRouteEntry) pulumi.StringOutput { return v.TransitRouterRouteEntryId }).(pulumi.StringOutput)
 }

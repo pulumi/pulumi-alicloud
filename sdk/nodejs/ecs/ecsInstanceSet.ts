@@ -120,14 +120,17 @@ export class EcsInstanceSet extends pulumi.CustomResource {
      */
     declare public readonly autoReleaseTime: pulumi.Output<string | undefined>;
     /**
-     * Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * Whether to enable auto-renewal for the instance.
+     *
+     * > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
      * Auto renewal period of an instance, in the unit of month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+     *
+     * > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     declare public readonly autoRenewPeriod: pulumi.Output<number | undefined>;
     /**
@@ -175,15 +178,15 @@ export class EcsInstanceSet extends pulumi.CustomResource {
      */
     declare public readonly instanceChargeType: pulumi.Output<string | undefined>;
     /**
-     * A list of ECS Instance ID.
+     * (List) A list of ECS Instance ID.
      */
     declare public /*out*/ readonly instanceIds: pulumi.Output<string[]>;
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
      */
     declare public readonly instanceName: pulumi.Output<string | undefined>;
     /**
-     * The type of instance to start.
+     * The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
@@ -226,11 +229,14 @@ export class EcsInstanceSet extends pulumi.CustomResource {
      * The duration that you will buy the resource, in month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+     *
+     * > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+     *
+     * > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
@@ -252,7 +258,9 @@ export class EcsInstanceSet extends pulumi.CustomResource {
      */
     declare public readonly securityGroupIds: pulumi.Output<string[]>;
     /**
-     * The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+     * The hourly price threshold of a instance. Three decimals is allowed at most.
+     *
+     * > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
      */
     declare public readonly spotPriceLimit: pulumi.Output<number>;
     /**
@@ -260,7 +268,8 @@ export class EcsInstanceSet extends pulumi.CustomResource {
      * - `NoSpot`: A regular Pay-As-You-Go instance.
      * - `SpotWithPriceLimit`: A price threshold for a spot instance.
      * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-     *   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+     *
+     * > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
      */
     declare public readonly spotStrategy: pulumi.Output<string>;
     /**
@@ -439,14 +448,17 @@ export interface EcsInstanceSetState {
      */
     autoReleaseTime?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * Whether to enable auto-renewal for the instance.
+     *
+     * > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
      * Auto renewal period of an instance, in the unit of month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+     *
+     * > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -494,15 +506,15 @@ export interface EcsInstanceSetState {
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
-     * A list of ECS Instance ID.
+     * (List) A list of ECS Instance ID.
      */
     instanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The type of instance to start.
+     * The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -545,11 +557,14 @@ export interface EcsInstanceSetState {
      * The duration that you will buy the resource, in month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+     *
+     * > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+     *
+     * > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -571,7 +586,9 @@ export interface EcsInstanceSetState {
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+     * The hourly price threshold of a instance. Three decimals is allowed at most.
+     *
+     * > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
      */
     spotPriceLimit?: pulumi.Input<number | undefined>;
     /**
@@ -579,7 +596,8 @@ export interface EcsInstanceSetState {
      * - `NoSpot`: A regular Pay-As-You-Go instance.
      * - `SpotWithPriceLimit`: A price threshold for a spot instance.
      * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-     *   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+     *
+     * > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -637,14 +655,17 @@ export interface EcsInstanceSetArgs {
      */
     autoReleaseTime?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * Whether to enable auto-renewal for the instance.
+     *
+     * > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
      * Auto renewal period of an instance, in the unit of month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+     *
+     * > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -692,11 +713,11 @@ export interface EcsInstanceSetArgs {
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The type of instance to start.
+     * The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
      */
     instanceType: pulumi.Input<string>;
     /**
@@ -739,11 +760,14 @@ export interface EcsInstanceSetArgs {
      * The duration that you will buy the resource, in month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+     *
+     * > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+     *
+     * > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -765,7 +789,9 @@ export interface EcsInstanceSetArgs {
      */
     securityGroupIds: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+     * The hourly price threshold of a instance. Three decimals is allowed at most.
+     *
+     * > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
      */
     spotPriceLimit?: pulumi.Input<number | undefined>;
     /**
@@ -773,7 +799,8 @@ export interface EcsInstanceSetArgs {
      * - `NoSpot`: A regular Pay-As-You-Go instance.
      * - `SpotWithPriceLimit`: A price threshold for a spot instance.
      * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-     *   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+     *
+     * > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**

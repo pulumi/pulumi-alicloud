@@ -95,7 +95,7 @@ class GetSecretParametersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Secret Parameter names.
+        (List) A list of Secret Parameter names.
         """
         return pulumi.get(self, "names")
 
@@ -108,7 +108,7 @@ class GetSecretParametersResult:
     @pulumi.getter
     def parameters(self) -> Sequence['outputs.GetSecretParametersParameterResult']:
         """
-        A list of Oos Secret Parameters. Each element contains the following attributes:
+        A list of Oos Secret Parameters.
         """
         return pulumi.get(self, "parameters")
 
@@ -116,7 +116,7 @@ class GetSecretParametersResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Resource Group.
+        (String) The ID of the Resource Group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -124,7 +124,7 @@ class GetSecretParametersResult:
     @pulumi.getter(name="secretParameterName")
     def secret_parameter_name(self) -> Optional[_builtins.str]:
         """
-        The name of the encryption parameter.
+        (String) The name of the encryption parameter.
         """
         return pulumi.get(self, "secret_parameter_name")
 
@@ -142,7 +142,7 @@ class GetSecretParametersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the parameter.
+        (Map) The tags of the parameter.
         """
         return pulumi.get(self, "tags")
 
@@ -233,7 +233,9 @@ def get_secret_parameters(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.str sort_field: The field used to sort the query results. Valid values: `Name`, `CreatedDate`.
     :param _builtins.str sort_order: The order in which the entries are sorted. Default value: `Descending`. Valid values: `Ascending`, `Descending`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-    :param _builtins.bool with_decryption: Specifies whether to decrypt the parameter value. Default value: `false`. **Note:** `with_decryption` takes effect only if `enable_details` is set to `true`.
+    :param _builtins.bool with_decryption: Specifies whether to decrypt the parameter value. Default value: `false`.
+           
+           > **NOTE:** `with_decryption` takes effect only if `enable_details` is set to `true`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -323,7 +325,9 @@ def get_secret_parameters_output(enable_details: pulumi.Input[Optional[_builtins
     :param _builtins.str sort_field: The field used to sort the query results. Valid values: `Name`, `CreatedDate`.
     :param _builtins.str sort_order: The order in which the entries are sorted. Default value: `Descending`. Valid values: `Ascending`, `Descending`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-    :param _builtins.bool with_decryption: Specifies whether to decrypt the parameter value. Default value: `false`. **Note:** `with_decryption` takes effect only if `enable_details` is set to `true`.
+    :param _builtins.bool with_decryption: Specifies whether to decrypt the parameter value. Default value: `false`.
+           
+           > **NOTE:** `with_decryption` takes effect only if `enable_details` is set to `true`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

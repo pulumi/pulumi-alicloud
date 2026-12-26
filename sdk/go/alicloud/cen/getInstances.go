@@ -13,6 +13,8 @@ import (
 
 // This data source provides CEN instances available to the user.
 //
+// > **NOTE:** Available since v1.18.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -60,7 +62,7 @@ type GetInstancesArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -70,17 +72,17 @@ type GetInstancesArgs struct {
 type GetInstancesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN instances IDs.
+	// (List) A list of CEN instances IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of CEN instances. Each element contains the following attributes:
+	// A list of CEN instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// A list of CEN instances names.
+	// (List) A list of CEN instances names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// Status of the CEN instance, including "Creating", "Active" and "Deleting".
+	// (String) Status of the CEN instance, including "Creating", "Active" and "Deleting".
 	Status *string `pulumi:"status"`
-	// A map of tags assigned to the Cen Instance.
+	// (Map) A map of tags assigned to the Cen Instance.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -97,7 +99,7 @@ type GetInstancesOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -127,12 +129,12 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN instances IDs.
+// (List) A list of CEN instances IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of CEN instances. Each element contains the following attributes:
+// A list of CEN instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -141,7 +143,7 @@ func (o GetInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN instances names.
+// (List) A list of CEN instances names.
 func (o GetInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -150,12 +152,12 @@ func (o GetInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Status of the CEN instance, including "Creating", "Active" and "Deleting".
+// (String) Status of the CEN instance, including "Creating", "Active" and "Deleting".
 func (o GetInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A map of tags assigned to the Cen Instance.
+// (Map) A map of tags assigned to the Cen Instance.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

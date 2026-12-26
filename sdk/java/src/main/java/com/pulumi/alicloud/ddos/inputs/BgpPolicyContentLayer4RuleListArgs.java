@@ -18,14 +18,14 @@ public final class BgpPolicyContentLayer4RuleListArgs extends com.pulumi.resourc
     public static final BgpPolicyContentLayer4RuleListArgs Empty = new BgpPolicyContentLayer4RuleListArgs();
 
     /**
-     * 1 for observation 2 for blocking.
+     * The action of the layer 4 rule. Valid values: `observe` and `block`.
      * 
      */
     @Import(name="action", required=true)
     private Output<String> action;
 
     /**
-     * @return 1 for observation 2 for blocking.
+     * @return The action of the layer 4 rule. Valid values: `observe` and `block`.
      * 
      */
     public Output<String> action() {
@@ -153,7 +153,7 @@ public final class BgpPolicyContentLayer4RuleListArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param action 1 for observation 2 for blocking.
+         * @param action The action of the layer 4 rule. Valid values: `observe` and `block`.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class BgpPolicyContentLayer4RuleListArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param action 1 for observation 2 for blocking.
+         * @param action The action of the layer 4 rule. Valid values: `observe` and `block`.
          * 
          * @return builder
          * 

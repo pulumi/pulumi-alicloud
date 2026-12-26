@@ -74,13 +74,13 @@ namespace Pulumi.AliCloud.Vpc
     public partial class HAVip : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The elastic IP address (EIP) associated with the HAVIP.
+        /// (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
         /// </summary>
         [Output("associatedEipAddresses")]
         public Output<ImmutableArray<string>> AssociatedEipAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the instance with which the HAVIP is associated. Valid values:
+        /// (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
         /// - `EcsInstance`: an ECS instance.
         /// - `NetworkInterface`: an ENI.
         /// </summary>
@@ -88,25 +88,25 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> AssociatedInstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the instance with which the HAVIP is associated.
+        /// (Computed, List) The ID of the instance with which the HAVIP is associated.
         /// </summary>
         [Output("associatedInstances")]
         public Output<ImmutableArray<string>> AssociatedInstances { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the HAVIP was created.
+        /// (Computed, String) The time when the HAVIP was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the HaVip instance.
+        /// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the HAVIP.
+        /// (Computed, String) The ID of the HAVIP.
         /// </summary>
         [Output("haVipId")]
         public Output<string> HaVipId { get; private set; } = null!;
@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the active instance that is associated with the HAVIP.
+        /// (Computed, String) The ID of the active instance that is associated with the HAVIP.
         /// </summary>
         [Output("masterInstanceId")]
         public Output<string> MasterInstanceId { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.120.0) The status of the HaVip instance.
+        /// (String, Available since v1.120.0) The status of the HaVip instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -155,13 +155,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC to which the HAVIP belongs.
+        /// (Computed, String) The ID of the VPC to which the HAVIP belongs.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The VswitchId of the HaVip, the field can't be changed.
+        /// The `VswitchId` of the HaVip, the field can't be changed.
         /// </summary>
         [Output("vswitchId")]
         public Output<string> VswitchId { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class HAVipArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the HaVip instance.
+        /// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The VswitchId of the HaVip, the field can't be changed.
+        /// The `VswitchId` of the HaVip, the field can't be changed.
         /// </summary>
         [Input("vswitchId", required: true)]
         public Input<string> VswitchId { get; set; } = null!;
@@ -273,7 +273,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<string>? _associatedEipAddresses;
 
         /// <summary>
-        /// The elastic IP address (EIP) associated with the HAVIP.
+        /// (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
         /// </summary>
         public InputList<string> AssociatedEipAddresses
         {
@@ -282,7 +282,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The type of the instance with which the HAVIP is associated. Valid values:
+        /// (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
         /// - `EcsInstance`: an ECS instance.
         /// - `NetworkInterface`: an ENI.
         /// </summary>
@@ -293,7 +293,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<string>? _associatedInstances;
 
         /// <summary>
-        /// The ID of the instance with which the HAVIP is associated.
+        /// (Computed, List) The ID of the instance with which the HAVIP is associated.
         /// </summary>
         public InputList<string> AssociatedInstances
         {
@@ -302,19 +302,19 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The time when the HAVIP was created.
+        /// (Computed, String) The time when the HAVIP was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The description of the HaVip instance.
+        /// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ID of the HAVIP.
+        /// (Computed, String) The ID of the HAVIP.
         /// </summary>
         [Input("haVipId")]
         public Input<string>? HaVipId { get; set; }
@@ -339,7 +339,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// The ID of the active instance that is associated with the HAVIP.
+        /// (Computed, String) The ID of the active instance that is associated with the HAVIP.
         /// </summary>
         [Input("masterInstanceId")]
         public Input<string>? MasterInstanceId { get; set; }
@@ -351,7 +351,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// (Available since v1.120.0) The status of the HaVip instance.
+        /// (String, Available since v1.120.0) The status of the HaVip instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -369,13 +369,13 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The ID of the VPC to which the HAVIP belongs.
+        /// (Computed, String) The ID of the VPC to which the HAVIP belongs.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The VswitchId of the HaVip, the field can't be changed.
+        /// The `VswitchId` of the HaVip, the field can't be changed.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string AclUuid;
         /// <summary>
-        /// Policy specifies the application ID.
+        /// (String) Policy specifies the application ID.
         /// </summary>
         public readonly string ApplicationId;
         /// <summary>
-        /// Access control over VPC firewalls policies support the application types.
+        /// (String) Access control over VPC firewalls policies support the application types.
         /// </summary>
         public readonly string ApplicationName;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Access control over VPC firewalls strategy access traffic of the destination port.
+        /// (String) Access control over VPC firewalls strategy access traffic of the destination port.
         /// </summary>
         public readonly string DestPort;
         /// <summary>
-        /// Access control policy in the access traffic of the destination port address book name.
+        /// (String) Access control policy in the access traffic of the destination port address book name.
         /// </summary>
         public readonly string DestPortGroup;
         /// <summary>
-        /// Port Address Book port list.
+        /// (List) Port Address Book port list.
         /// </summary>
         public readonly ImmutableArray<string> DestPortGroupPorts;
         /// <summary>
-        /// Access control over VPC firewalls strategy access traffic of the destination port type.
+        /// (String) Access control over VPC firewalls strategy access traffic of the destination port type.
         /// </summary>
         public readonly string DestPortType;
         /// <summary>
@@ -54,23 +54,23 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string Destination;
         /// <summary>
-        /// Destination address book defined in the address list.
+        /// (List) Destination address book defined in the address list.
         /// </summary>
         public readonly ImmutableArray<string> DestinationGroupCidrs;
         /// <summary>
-        /// The destination address book type in the access control policy. Value: `Ip`, `Domain`.
+        /// (String) The destination address book type in the access control policy. Value: `Ip`, `Domain`.
         /// </summary>
         public readonly string DestinationGroupType;
         /// <summary>
-        /// Access control over VPC firewalls strategy in the destination address of the type.
+        /// (String) Access control over VPC firewalls strategy in the destination address of the type.
         /// </summary>
         public readonly string DestinationType;
         /// <summary>
-        /// Control strategy of hits per second.
+        /// (Int) Control strategy of hits per second.
         /// </summary>
         public readonly int HitTimes;
         /// <summary>
-        /// The ID of the Cloud Firewall Vpc Firewall Control Policy.
+        /// (String) The ID of the Cloud Firewall Vpc Firewall Control Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -78,11 +78,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string MemberUid;
         /// <summary>
-        /// Access control over VPC firewalls policies will go into effect of priority. The priority value starts from 1, the smaller the priority number, the higher the priority. -1 represents the lowest priority.
+        /// (Int) Access control over VPC firewalls policies will go into effect of priority. The priority value starts from 1, the smaller the priority number, the higher the priority. -1 represents the lowest priority.
         /// </summary>
         public readonly int Order;
         /// <summary>
-        /// Access control over VPC firewalls strategy access traffic of the protocol type.
+        /// Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         /// </summary>
         public readonly string Proto;
         /// <summary>
@@ -96,15 +96,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string Source;
         /// <summary>
-        /// SOURCE address of the address list.
+        /// (List) SOURCE address of the address list.
         /// </summary>
         public readonly ImmutableArray<string> SourceGroupCidrs;
         /// <summary>
-        /// The source address type in the access control policy. Unique value: **ip**. The IP address book contains one or more IP address segments.
+        /// (String) The source address type in the access control policy. Unique value: **ip**. The IP address book contains one or more IP address segments.
         /// </summary>
         public readonly string SourceGroupType;
         /// <summary>
-        /// Access control over VPC firewalls policy source address type.
+        /// (String) Access control over VPC firewalls policy source address type.
         /// </summary>
         public readonly string SourceType;
         /// <summary>

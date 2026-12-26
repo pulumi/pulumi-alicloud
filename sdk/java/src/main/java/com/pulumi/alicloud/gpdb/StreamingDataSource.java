@@ -146,28 +146,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:gpdb/streamingDataSource:StreamingDataSource")
 public class StreamingDataSource extends com.pulumi.resources.CustomResource {
     /**
-     * Creation time
+     * (String) Creation time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The configurations of the data source.
+     * The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
      * 
      */
     @Export(name="dataSourceConfig", refs={String.class}, tree="[0]")
     private Output<String> dataSourceConfig;
 
     /**
-     * @return The configurations of the data source.
+     * @return The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
      * 
      */
     public Output<String> dataSourceConfig() {
@@ -188,14 +188,14 @@ public class StreamingDataSource extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataSourceDescription);
     }
     /**
-     * The data source ID.
+     * (String) The data source ID.
      * 
      */
     @Export(name="dataSourceId", refs={String.class}, tree="[0]")
     private Output<String> dataSourceId;
 
     /**
-     * @return The data source ID.
+     * @return (String) The data source ID.
      * 
      */
     public Output<String> dataSourceId() {
@@ -216,14 +216,14 @@ public class StreamingDataSource extends com.pulumi.resources.CustomResource {
         return this.dataSourceName;
     }
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      * 
      */
     @Export(name="dataSourceType", refs={String.class}, tree="[0]")
     private Output<String> dataSourceType;
 
     /**
-     * @return Data Source Type
+     * @return The data source type. Supported values:
      * 
      */
     public Output<String> dataSourceType() {
@@ -262,14 +262,14 @@ public class StreamingDataSource extends com.pulumi.resources.CustomResource {
         return this.serviceId;
     }
     /**
-     * Service Status:
+     * (String) Service Status:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Service Status:
+     * @return (String) Service Status:
      * 
      */
     public Output<String> status() {

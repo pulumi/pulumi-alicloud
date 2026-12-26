@@ -67,14 +67,14 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Instance purchase time.
+     * (String) Instance purchase time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Instance purchase time.
+     * @return (String) Instance purchase time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -82,14 +82,14 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies whether to enable auto payment.
+     * Specifies whether to enable auto payment. Valid values: `Subscription`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return Specifies whether to enable auto payment.
+     * @return Specifies whether to enable auto payment. Valid values: `Subscription`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -127,14 +127,14 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The status of the cache reserve instance. , it is unavailable.
+     * (String) The status of the cache reserve instance. , it is unavailable.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the cache reserve instance. , it is unavailable.
+     * @return (String) The status of the cache reserve instance. , it is unavailable.
      * 
      */
     public Optional<Output<String>> status() {
@@ -240,7 +240,7 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime Instance purchase time.
+         * @param createTime (String) Instance purchase time.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime Instance purchase time.
+         * @param createTime (String) Instance purchase time.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param paymentType Specifies whether to enable auto payment.
+         * @param paymentType Specifies whether to enable auto payment. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param paymentType Specifies whether to enable auto payment.
+         * @param paymentType Specifies whether to enable auto payment. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the cache reserve instance. , it is unavailable.
+         * @param status (String) The status of the cache reserve instance. , it is unavailable.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class CacheReserveInstanceState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the cache reserve instance. , it is unavailable.
+         * @param status (String) The status of the cache reserve instance. , it is unavailable.
          * 
          * @return builder
          * 

@@ -73,18 +73,18 @@ type GetV3FunctionsArgs struct {
 
 // A collection of values returned by getV3Functions.
 type GetV3FunctionsResult struct {
-	// A list of Function Entries. Each element contains the following attributes:
+	// A list of Function Entries.
 	Functions []GetV3FunctionsFunction `pulumi:"functions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Function IDs.
+	// (List) A list of Function IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Functions.
+	// (List) A list of name of Functions.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	Prefix     *string  `pulumi:"prefix"`
-	// Resource Group ID
+	// (String) Resource Group ID
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
@@ -126,7 +126,7 @@ func (o GetV3FunctionsResultOutput) ToGetV3FunctionsResultOutputWithContext(ctx 
 	return o
 }
 
-// A list of Function Entries. Each element contains the following attributes:
+// A list of Function Entries.
 func (o GetV3FunctionsResultOutput) Functions() GetV3FunctionsFunctionArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsResult) []GetV3FunctionsFunction { return v.Functions }).(GetV3FunctionsFunctionArrayOutput)
 }
@@ -136,7 +136,7 @@ func (o GetV3FunctionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Function IDs.
+// (List) A list of Function IDs.
 func (o GetV3FunctionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -145,7 +145,7 @@ func (o GetV3FunctionsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetV3FunctionsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Functions.
+// (List) A list of name of Functions.
 func (o GetV3FunctionsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -158,7 +158,7 @@ func (o GetV3FunctionsResultOutput) Prefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetV3FunctionsResult) *string { return v.Prefix }).(pulumi.StringPtrOutput)
 }
 
-// Resource Group ID
+// (String) Resource Group ID
 func (o GetV3FunctionsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetV3FunctionsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }

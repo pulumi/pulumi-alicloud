@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.AckOne.Inputs
         private InputList<string>? _securityGroupIds;
 
         /// <summary>
-        /// Security group to which the cluster belongs.
+        /// (List) Security group to which the cluster belongs.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {

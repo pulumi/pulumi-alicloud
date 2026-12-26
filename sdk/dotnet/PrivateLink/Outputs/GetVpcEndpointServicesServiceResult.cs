@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
         /// </summary>
         public readonly bool AutoAcceptConnection;
         /// <summary>
-        /// The default maximum bandwidth of the endpoint connection.
+        /// (Int) The default maximum bandwidth of the endpoint connection.
         /// </summary>
         public readonly int ConnectBandwidth;
         /// <summary>
-        /// The ID of the Vpc Endpoint Service.
+        /// (String) The ID of the Vpc Endpoint Service.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
         /// </summary>
         public readonly string ServiceBusinessStatus;
         /// <summary>
-        /// The description of the endpoint service.
+        /// (String) The description of the endpoint service.
         /// </summary>
         public readonly string ServiceDescription;
         /// <summary>
-        /// The domain name of the endpoint service.
+        /// (String) The domain name of the endpoint service.
         /// </summary>
         public readonly string ServiceDomain;
         /// <summary>
-        /// The ID of the endpoint service.
+        /// (String) The ID of the endpoint service.
         /// </summary>
         public readonly string ServiceId;
         /// <summary>

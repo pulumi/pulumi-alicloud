@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
     public sealed class GetServerSnapshotsSnapshotResult
     {
         /// <summary>
-        /// The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        /// (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the source disk. This parameter has a value even after the source disk is released.
+        /// The ID of the disk.
         /// </summary>
         public readonly string DiskId;
         /// <summary>
-        /// The ID of the Snapshot.
+        /// (String) The ID of the Snapshot.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The progress of snapshot creation.
+        /// (String) The progress of snapshot creation.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// The remarks of the snapshot.
+        /// (String) The remarks of the snapshot.
         /// </summary>
         public readonly string Remark;
         /// <summary>
-        /// The ID of the snapshot.
+        /// (String) The ID of the snapshot.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// The name of the snapshot.
+        /// (String) The name of the snapshot.
         /// </summary>
         public readonly string SnapshotName;
         /// <summary>
-        /// A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+        /// (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
         /// </summary>
         public readonly string SourceDiskType;
         /// <summary>

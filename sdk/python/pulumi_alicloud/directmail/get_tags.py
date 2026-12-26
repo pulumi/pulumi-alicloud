@@ -68,6 +68,9 @@ class GetTagsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Tag names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -78,6 +81,9 @@ class GetTagsResult:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Sequence['outputs.GetTagsTagResult']:
+        """
+        A list of Direct Mail Tags.
+        """
         return pulumi.get(self, "tags")
 
 
@@ -102,7 +108,7 @@ def get_tags(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Direct Mail Tags of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.144.0+.
+    > **NOTE:** Available since v1.144.0.
 
     ## Example Usage
 
@@ -144,7 +150,7 @@ def get_tags_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.s
     """
     This data source provides the Direct Mail Tags of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.144.0+.
+    > **NOTE:** Available since v1.144.0.
 
     ## Example Usage
 

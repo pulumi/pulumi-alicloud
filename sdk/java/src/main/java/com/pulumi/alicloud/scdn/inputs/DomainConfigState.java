@@ -18,14 +18,14 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
     public static final DomainConfigState Empty = new DomainConfigState();
 
     /**
-     * The SCDN domain config id.
+     * (String) The SCDN domain config id.
      * 
      */
     @Import(name="configId")
     private @Nullable Output<String> configId;
 
     /**
-     * @return The SCDN domain config id.
+     * @return (String) The SCDN domain config id.
      * 
      */
     public Optional<Output<String>> configId() {
@@ -48,14 +48,14 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The args of the domain config.
+     * The args of the domain config. See `functionArgs` below for details.
      * 
      */
     @Import(name="functionArgs")
     private @Nullable Output<List<DomainConfigFunctionArgArgs>> functionArgs;
 
     /**
-     * @return The args of the domain config.
+     * @return The args of the domain config. See `functionArgs` below for details.
      * 
      */
     public Optional<Output<List<DomainConfigFunctionArgArgs>>> functionArgs() {
@@ -78,14 +78,14 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of this resource.
+     * (String) The status of this resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of this resource.
+     * @return (String) The status of this resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -121,7 +121,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId The SCDN domain config id.
+         * @param configId (String) The SCDN domain config id.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId The SCDN domain config id.
+         * @param configId (String) The SCDN domain config id.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionArgs The args of the domain config.
+         * @param functionArgs The args of the domain config. See `functionArgs` below for details.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionArgs The args of the domain config.
+         * @param functionArgs The args of the domain config. See `functionArgs` below for details.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionArgs The args of the domain config.
+         * @param functionArgs The args of the domain config. See `functionArgs` below for details.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of this resource.
+         * @param status (String) The status of this resource.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of this resource.
+         * @param status (String) The status of this resource.
          * 
          * @return builder
          * 

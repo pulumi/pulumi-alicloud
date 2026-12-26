@@ -31,14 +31,14 @@ public final class ClusterV2ClusterCredentialsArgs extends com.pulumi.resources.
     }
 
     /**
-     * The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39;,. ? /
+     * The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39; , . ? /`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39;,. ? /
+     * @return The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39; , . ? /`.
      * 
      */
     public Optional<Output<String>> password() {
@@ -92,7 +92,7 @@ public final class ClusterV2ClusterCredentialsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param password The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39;,. ? /
+         * @param password The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39; , . ? /`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ClusterV2ClusterCredentialsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param password The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39;,. ? /
+         * @param password The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! {@literal @} # $ % ^ &amp; * - = + { } [ ] : ; &#39; , . ? /`.
          * 
          * @return builder
          * 

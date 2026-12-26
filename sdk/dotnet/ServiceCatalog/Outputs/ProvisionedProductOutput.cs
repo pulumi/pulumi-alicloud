@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
     public sealed class ProvisionedProductOutput
     {
         /// <summary>
-        /// Description of the output value defined in the template.
+        /// (String) Description of the output value defined in the template.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The name of the output value defined in the template.
+        /// (String) The name of the output value defined in the template.
         /// </summary>
         public readonly string? OutputKey;
         /// <summary>
-        /// The content of the output value defined in the template.
+        /// (String) The content of the output value defined in the template.
         /// </summary>
         public readonly string? OutputValue;
 

@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedHostAccountsAccount {
     /**
-     * @return The name of the Dedicated host account.
+     * @return (String) The name of the Dedicated host account.
      * 
      */
     private String accountName;
     /**
-     * @return The ID of the Dedicated host.
+     * @return The ID of the host.
      * 
      */
     private String dedicatedHostId;
     /**
-     * @return The ID of the Dedicated Host Account. The value formats as `&lt;dedicated_host_id&gt;:&lt;account_name&gt;`.
+     * @return (String) The ID of the Dedicated Host Account. The value formats as `&lt;dedicated_host_id&gt;:&lt;account_name&gt;`.
      * 
      */
     private String id;
 
     private GetDedicatedHostAccountsAccount() {}
     /**
-     * @return The name of the Dedicated host account.
+     * @return (String) The name of the Dedicated host account.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return The ID of the Dedicated host.
+     * @return The ID of the host.
      * 
      */
     public String dedicatedHostId() {
         return this.dedicatedHostId;
     }
     /**
-     * @return The ID of the Dedicated Host Account. The value formats as `&lt;dedicated_host_id&gt;:&lt;account_name&gt;`.
+     * @return (String) The ID of the Dedicated Host Account. The value formats as `&lt;dedicated_host_id&gt;:&lt;account_name&gt;`.
      * 
      */
     public String id() {

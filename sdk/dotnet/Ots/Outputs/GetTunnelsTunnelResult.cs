@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ots.Outputs
     public sealed class GetTunnelsTunnelResult
     {
         /// <summary>
-        /// The channels of OTS tunnel. Each element contains the following attributes:
+        /// The channels of OTS tunnel.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTunnelsTunnelChannelResult> Channels;
         /// <summary>
-        /// The creation time of the Tunnel.
+        /// (Int) The creation time of the Tunnel.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// Whether the tunnel has expired.
+        /// (Bool) Whether the tunnel has expired.
         /// </summary>
         public readonly bool Expired;
         /// <summary>
-        /// The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;tunnel_name&gt;`.
+        /// (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;tunnel_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,23 +38,23 @@ namespace Pulumi.AliCloud.Ots.Outputs
         /// </summary>
         public readonly string TableName;
         /// <summary>
-        /// The tunnel id of the OTS which could not be changed.
+        /// (String) The tunnel id of the OTS which could not be changed.
         /// </summary>
         public readonly string TunnelId;
         /// <summary>
-        /// The tunnel name of the OTS which could not be changed.
+        /// (String) The tunnel name of the OTS which could not be changed.
         /// </summary>
         public readonly string TunnelName;
         /// <summary>
-        /// The latest consumption time of the tunnel, unix time in nanosecond.
+        /// (Int) The latest consumption time of the tunnel, unix time in nanosecond.
         /// </summary>
         public readonly int TunnelRpo;
         /// <summary>
-        /// The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
+        /// (String) The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
         /// </summary>
         public readonly string TunnelStage;
         /// <summary>
-        /// The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
+        /// (String) The type of the OTS tunnel, valid values: `BaseAndStream`, `BaseData`, `Stream`.
         /// </summary>
         public readonly string TunnelType;
 

@@ -119,14 +119,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cfg/compliancePack:CompliancePack")
 public class CompliancePack extends com.pulumi.resources.CustomResource {
     /**
-     * The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+     * The Compliance Package Name.
+     * 
+     * &gt; **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
      * 
      */
     @Export(name="compliancePackName", refs={String.class}, tree="[0]")
     private Output<String> compliancePackName;
 
     /**
-     * @return The Compliance Package Name. **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
+     * @return The Compliance Package Name.
+     * 
+     * &gt; **NOTE:** From version 1.146.0, `compliancePackName` can be modified.
      * 
      */
     public Output<String> compliancePackName() {
@@ -147,21 +151,21 @@ public class CompliancePack extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.compliancePackTemplateId);
     }
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      * 
      */
     @Export(name="configRuleIds", refs={List.class,CompliancePackConfigRuleId.class}, tree="[0,1]")
     private Output</* @Nullable */ List<CompliancePackConfigRuleId>> configRuleIds;
 
     /**
-     * @return A list of Config Rule IDs. See `configRuleIds` below.
+     * @return A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      * 
      */
     public Output<Optional<List<CompliancePackConfigRuleId>>> configRuleIds() {
         return Codegen.optional(this.configRuleIds);
     }
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      * 
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      * 
@@ -171,7 +175,7 @@ public class CompliancePack extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ List<CompliancePackConfigRule>> configRules;
 
     /**
-     * @return A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * @return A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      * 
      */
     public Output<Optional<List<CompliancePackConfigRule>>> configRules() {
@@ -206,14 +210,14 @@ public class CompliancePack extends com.pulumi.resources.CustomResource {
         return this.riskLevel;
     }
     /**
-     * The status of the Compliance Pack.
+     * (String) The status of the Compliance Pack.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Compliance Pack.
+     * @return (String) The status of the Compliance Pack.
      * 
      */
     public Output<String> status() {

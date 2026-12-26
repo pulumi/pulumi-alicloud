@@ -61,7 +61,7 @@ export interface GetLogAnalysesArgs {
  */
 export interface GetLogAnalysesResult {
     /**
-     * A list of Log Analysis. Each element contains the following attributes:
+     * A list of Log Analysis.
      */
     readonly analyses: outputs.nas.GetLogAnalysesAnalysis[];
     readonly fileSystemType?: string;

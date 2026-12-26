@@ -304,28 +304,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/v3CustomDomain:V3CustomDomain")
 public class V3CustomDomain extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of your Alibaba Cloud account (primary account).
+     * (String) The ID of your Alibaba Cloud account (primary account).
      * 
      */
     @Export(name="accountId", refs={String.class}, tree="[0]")
     private Output<String> accountId;
 
     /**
-     * @return The ID of your Alibaba Cloud account (primary account).
+     * @return (String) The ID of your Alibaba Cloud account (primary account).
      * 
      */
     public Output<String> accountId() {
         return this.accountId;
     }
     /**
-     * API version of Function Compute.
+     * (String) API version of Function Compute.
      * 
      */
     @Export(name="apiVersion", refs={String.class}, tree="[0]")
     private Output<String> apiVersion;
 
     /**
-     * @return API version of Function Compute.
+     * @return (String) API version of Function Compute.
      * 
      */
     public Output<String> apiVersion() {
@@ -388,14 +388,14 @@ public class V3CustomDomain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.corsConfig);
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -416,28 +416,28 @@ public class V3CustomDomain extends com.pulumi.resources.CustomResource {
         return this.customDomainName;
     }
     /**
-     * The last time the custom domain name was Updated.
+     * (String) The last time the custom domain name was Updated.
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return The last time the custom domain name was Updated.
+     * @return (String) The last time the custom domain name was Updated.
      * 
      */
     public Output<String> lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> protocol;
 
     /**
-     * @return The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+     * @return The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
      * 
      */
     public Output<Optional<String>> protocol() {
@@ -458,14 +458,14 @@ public class V3CustomDomain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.routeConfig);
     }
     /**
-     * Number of subdomains.
+     * (String) Number of subdomains.
      * 
      */
     @Export(name="subdomainCount", refs={String.class}, tree="[0]")
     private Output<String> subdomainCount;
 
     /**
-     * @return Number of subdomains.
+     * @return (String) Number of subdomains.
      * 
      */
     public Output<String> subdomainCount() {

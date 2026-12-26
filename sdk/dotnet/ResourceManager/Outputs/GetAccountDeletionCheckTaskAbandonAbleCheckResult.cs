@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetAccountDeletionCheckTaskAbandonAbleCheckResult
     {
         /// <summary>
-        /// The ID of the check item.
+        /// (String) The ID of the check item.
         /// </summary>
         public readonly string CheckId;
         /// <summary>
-        /// The name of the cloud service to which the check item belongs.
+        /// (String) The name of the cloud service to which the check item belongs.
         /// </summary>
         public readonly string CheckName;
         /// <summary>
-        /// The description of the check item.
+        /// (String) The description of the check item.
         /// </summary>
         public readonly string Description;
 

@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBasicAccelerateIpEndpointRelationsResult {
     /**
-     * @return The ID of the Basic Accelerate IP.
+     * @return (String) The ID of the Basic Accelerate IP.
      * 
      */
     private @Nullable String accelerateIpId;
     /**
-     * @return The ID of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The ID of the Global Accelerator Basic Accelerator instance.
      * 
      */
     private String acceleratorId;
     /**
-     * @return The ID of the Basic Endpoint.
+     * @return (String) The ID of the Basic Endpoint.
      * 
      */
     private @Nullable String endpointId;
@@ -37,33 +37,33 @@ public final class GetBasicAccelerateIpEndpointRelationsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Global Accelerator Basic Accelerate Ip Endpoint Relations. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Accelerate Ip Endpoint Relations.
      * 
      */
     private List<GetBasicAccelerateIpEndpointRelationsRelation> relations;
     /**
-     * @return The status of the Basic Accelerate Ip Endpoint Relation.
+     * @return (String) The status of the Basic Accelerate Ip Endpoint Relation.
      * 
      */
     private @Nullable String status;
 
     private GetBasicAccelerateIpEndpointRelationsResult() {}
     /**
-     * @return The ID of the Basic Accelerate IP.
+     * @return (String) The ID of the Basic Accelerate IP.
      * 
      */
     public Optional<String> accelerateIpId() {
         return Optional.ofNullable(this.accelerateIpId);
     }
     /**
-     * @return The ID of the Global Accelerator Basic Accelerator instance.
+     * @return (String) The ID of the Global Accelerator Basic Accelerator instance.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return The ID of the Basic Endpoint.
+     * @return (String) The ID of the Basic Endpoint.
      * 
      */
     public Optional<String> endpointId() {
@@ -83,14 +83,14 @@ public final class GetBasicAccelerateIpEndpointRelationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Global Accelerator Basic Accelerate Ip Endpoint Relations. Each element contains the following attributes:
+     * @return A list of Global Accelerator Basic Accelerate Ip Endpoint Relations.
      * 
      */
     public List<GetBasicAccelerateIpEndpointRelationsRelation> relations() {
         return this.relations;
     }
     /**
-     * @return The status of the Basic Accelerate Ip Endpoint Relation.
+     * @return (String) The status of the Basic Accelerate Ip Endpoint Relation.
      * 
      */
     public Optional<String> status() {

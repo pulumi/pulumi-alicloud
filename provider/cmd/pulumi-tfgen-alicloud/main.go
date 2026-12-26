@@ -15,12 +15,11 @@
 package main
 
 import (
-	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfgen"
+	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfgen"
 
 	alicloud "github.com/pulumi/pulumi-alicloud/provider/v4"
-	"github.com/pulumi/pulumi-alicloud/provider/v4/pkg/version"
 )
 
 func main() {
-	tfgen.Main("alicloud", version.Version, alicloud.Provider())
+	tfgen.MainWithMuxer("alicloud", alicloud.Provider())
 }

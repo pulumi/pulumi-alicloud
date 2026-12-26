@@ -112,17 +112,20 @@ type GatewayEnhancedVpnGateway struct {
 
 	// Specifies whether to automatically propagate BGP routes to the VPC
 	AutoPropagate pulumi.BoolPtrOutput `pulumi:"autoPropagate"`
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The description of the VPN gateway.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringPtrOutput `pulumi:"disasterRecoveryVswitchId"`
-	// VPN gateway type
+	// The VPN gateway type. Supported values:
+	// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
 	GatewayType pulumi.StringOutput `pulumi:"gatewayType"`
-	// Type of Gateway
+	// The network type of the VPN gateway. Supported values:
 	NetworkType pulumi.StringPtrOutput `pulumi:"networkType"`
-	// The status of the resource.
+	// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The Tag of
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -130,7 +133,8 @@ type GatewayEnhancedVpnGateway struct {
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The name of the VPN gateway.
 	VpnGatewayName pulumi.StringPtrOutput `pulumi:"vpnGatewayName"`
-	// The Type of Vpn
+	// The type of the enhanced VPN gateway. Supported values:
+	// - `Normal`: Normal type (default).
 	VpnType pulumi.StringPtrOutput `pulumi:"vpnType"`
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringPtrOutput `pulumi:"vswitchId"`
@@ -174,17 +178,20 @@ func GetGatewayEnhancedVpnGateway(ctx *pulumi.Context,
 type gatewayEnhancedVpnGatewayState struct {
 	// Specifies whether to automatically propagate BGP routes to the VPC
 	AutoPropagate *bool `pulumi:"autoPropagate"`
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The description of the VPN gateway.
 	Description *string `pulumi:"description"`
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId *string `pulumi:"disasterRecoveryVswitchId"`
-	// VPN gateway type
+	// The VPN gateway type. Supported values:
+	// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
 	GatewayType *string `pulumi:"gatewayType"`
-	// Type of Gateway
+	// The network type of the VPN gateway. Supported values:
 	NetworkType *string `pulumi:"networkType"`
-	// The status of the resource.
+	// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The Tag of
 	Tags map[string]string `pulumi:"tags"`
@@ -192,7 +199,8 @@ type gatewayEnhancedVpnGatewayState struct {
 	VpcId *string `pulumi:"vpcId"`
 	// The name of the VPN gateway.
 	VpnGatewayName *string `pulumi:"vpnGatewayName"`
-	// The Type of Vpn
+	// The type of the enhanced VPN gateway. Supported values:
+	// - `Normal`: Normal type (default).
 	VpnType *string `pulumi:"vpnType"`
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -201,17 +209,20 @@ type gatewayEnhancedVpnGatewayState struct {
 type GatewayEnhancedVpnGatewayState struct {
 	// Specifies whether to automatically propagate BGP routes to the VPC
 	AutoPropagate pulumi.BoolPtrInput
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime pulumi.IntPtrInput
 	// The description of the VPN gateway.
 	Description pulumi.StringPtrInput
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringPtrInput
-	// VPN gateway type
+	// The VPN gateway type. Supported values:
+	// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
 	GatewayType pulumi.StringPtrInput
-	// Type of Gateway
+	// The network type of the VPN gateway. Supported values:
 	NetworkType pulumi.StringPtrInput
-	// The status of the resource.
+	// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+	ResourceGroupId pulumi.StringPtrInput
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The Tag of
 	Tags pulumi.StringMapInput
@@ -219,7 +230,8 @@ type GatewayEnhancedVpnGatewayState struct {
 	VpcId pulumi.StringPtrInput
 	// The name of the VPN gateway.
 	VpnGatewayName pulumi.StringPtrInput
-	// The Type of Vpn
+	// The type of the enhanced VPN gateway. Supported values:
+	// - `Normal`: Normal type (default).
 	VpnType pulumi.StringPtrInput
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringPtrInput
@@ -242,17 +254,21 @@ type gatewayEnhancedVpnGatewayArgs struct {
 	Description *string `pulumi:"description"`
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId *string `pulumi:"disasterRecoveryVswitchId"`
-	// VPN gateway type
+	// The VPN gateway type. Supported values:
+	// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
 	GatewayType string `pulumi:"gatewayType"`
-	// Type of Gateway
+	// The network type of the VPN gateway. Supported values:
 	NetworkType *string `pulumi:"networkType"`
+	// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The Tag of
 	Tags map[string]string `pulumi:"tags"`
 	// The ID of the VPC to which the VPN gateway belongs.
 	VpcId string `pulumi:"vpcId"`
 	// The name of the VPN gateway.
 	VpnGatewayName *string `pulumi:"vpnGatewayName"`
-	// The Type of Vpn
+	// The type of the enhanced VPN gateway. Supported values:
+	// - `Normal`: Normal type (default).
 	VpnType *string `pulumi:"vpnType"`
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -266,17 +282,21 @@ type GatewayEnhancedVpnGatewayArgs struct {
 	Description pulumi.StringPtrInput
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringPtrInput
-	// VPN gateway type
+	// The VPN gateway type. Supported values:
+	// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
 	GatewayType pulumi.StringInput
-	// Type of Gateway
+	// The network type of the VPN gateway. Supported values:
 	NetworkType pulumi.StringPtrInput
+	// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+	ResourceGroupId pulumi.StringPtrInput
 	// The Tag of
 	Tags pulumi.StringMapInput
 	// The ID of the VPC to which the VPN gateway belongs.
 	VpcId pulumi.StringInput
 	// The name of the VPN gateway.
 	VpnGatewayName pulumi.StringPtrInput
-	// The Type of Vpn
+	// The type of the enhanced VPN gateway. Supported values:
+	// - `Normal`: Normal type (default).
 	VpnType pulumi.StringPtrInput
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringPtrInput
@@ -374,7 +394,7 @@ func (o GatewayEnhancedVpnGatewayOutput) AutoPropagate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.BoolPtrOutput { return v.AutoPropagate }).(pulumi.BoolPtrOutput)
 }
 
-// The time when the VPN gateway was created.
+// (Int) The time when the VPN gateway was created.
 func (o GatewayEnhancedVpnGatewayOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -389,17 +409,23 @@ func (o GatewayEnhancedVpnGatewayOutput) DisasterRecoveryVswitchId() pulumi.Stri
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.StringPtrOutput { return v.DisasterRecoveryVswitchId }).(pulumi.StringPtrOutput)
 }
 
-// VPN gateway type
+// The VPN gateway type. Supported values:
+// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
 func (o GatewayEnhancedVpnGatewayOutput) GatewayType() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.StringOutput { return v.GatewayType }).(pulumi.StringOutput)
 }
 
-// Type of Gateway
+// The network type of the VPN gateway. Supported values:
 func (o GatewayEnhancedVpnGatewayOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.StringPtrOutput { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+func (o GatewayEnhancedVpnGatewayOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The status of the resource.
 func (o GatewayEnhancedVpnGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -419,7 +445,8 @@ func (o GatewayEnhancedVpnGatewayOutput) VpnGatewayName() pulumi.StringPtrOutput
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.StringPtrOutput { return v.VpnGatewayName }).(pulumi.StringPtrOutput)
 }
 
-// The Type of Vpn
+// The type of the enhanced VPN gateway. Supported values:
+// - `Normal`: Normal type (default).
 func (o GatewayEnhancedVpnGatewayOutput) VpnType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GatewayEnhancedVpnGateway) pulumi.StringPtrOutput { return v.VpnType }).(pulumi.StringPtrOutput)
 }

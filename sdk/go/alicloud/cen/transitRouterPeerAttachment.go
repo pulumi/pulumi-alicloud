@@ -91,7 +91,7 @@ import (
 //				CenBandwidthPackageId:              exampleBandwidthPackageAttachment.BandwidthPackageId,
 //				Bandwidth:                          pulumi.Int(5),
 //				TransitRouterAttachmentDescription: pulumi.String(name),
-//				TransitRouterAttachmentName:        pulumi.String(name),
+//				TransitRouterPeerAttachmentName:    pulumi.String(name),
 //			})
 //			if err != nil {
 //				return err
@@ -132,21 +132,23 @@ type TransitRouterPeerAttachment struct {
 	CenBandwidthPackageId pulumi.StringPtrOutput `pulumi:"cenBandwidthPackageId"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringPtrOutput `pulumi:"cenId"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The default line type.
-	// Valid values: Platinum and Gold.
+	// The default line type. Valid values: `Platinum`, `Gold`.
+	// Valid values: `Platinum` and `Gold`.
 	// Platinum is supported only when BandwidthType is set to DataTransfer.
 	DefaultLinkType pulumi.StringOutput `pulumi:"defaultLinkType"`
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
+	// Whether to forcibly delete the inter-region connection. The value is:
+	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// The ID of the peer transit router.
 	PeerTransitRouterId pulumi.StringOutput `pulumi:"peerTransitRouterId"`
 	// The ID of the region where the peer transit router is deployed.
 	PeerTransitRouterRegionId pulumi.StringPtrOutput `pulumi:"peerTransitRouterRegionId"`
-	// The ID of the region where the local Enterprise Edition transit router is deployed.
+	// (String) The ID of the region where the local Enterprise Edition transit router is deployed.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The resource type to attachment. Only support `VR` and default value is `VR`.
+	// The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ResourceType pulumi.StringPtrOutput `pulumi:"resourceType"`
@@ -158,16 +160,16 @@ type TransitRouterPeerAttachment struct {
 	//
 	// Deprecated: Field `routeTablePropagationEnabled` has been deprecated from provider version 1.230.0.
 	RouteTablePropagationEnabled pulumi.BoolPtrOutput `pulumi:"routeTablePropagationEnabled"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The new description of the inter-region connection.
 	// This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
 	TransitRouterAttachmentDescription pulumi.StringPtrOutput `pulumi:"transitRouterAttachmentDescription"`
-	// The ID of the inter-region connection.
+	// (String) The ID of the inter-region connection.
 	TransitRouterAttachmentId pulumi.StringOutput `pulumi:"transitRouterAttachmentId"`
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
 	TransitRouterAttachmentName pulumi.StringOutput `pulumi:"transitRouterAttachmentName"`
@@ -229,21 +231,23 @@ type transitRouterPeerAttachmentState struct {
 	CenBandwidthPackageId *string `pulumi:"cenBandwidthPackageId"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId *string `pulumi:"cenId"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// The default line type.
-	// Valid values: Platinum and Gold.
+	// The default line type. Valid values: `Platinum`, `Gold`.
+	// Valid values: `Platinum` and `Gold`.
 	// Platinum is supported only when BandwidthType is set to DataTransfer.
 	DefaultLinkType *string `pulumi:"defaultLinkType"`
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun *bool `pulumi:"dryRun"`
+	// Whether to forcibly delete the inter-region connection. The value is:
+	Force *bool `pulumi:"force"`
 	// The ID of the peer transit router.
 	PeerTransitRouterId *string `pulumi:"peerTransitRouterId"`
 	// The ID of the region where the peer transit router is deployed.
 	PeerTransitRouterRegionId *string `pulumi:"peerTransitRouterRegionId"`
-	// The ID of the region where the local Enterprise Edition transit router is deployed.
+	// (String) The ID of the region where the local Enterprise Edition transit router is deployed.
 	RegionId *string `pulumi:"regionId"`
-	// The resource type to attachment. Only support `VR` and default value is `VR`.
+	// The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ResourceType *string `pulumi:"resourceType"`
@@ -255,16 +259,16 @@ type transitRouterPeerAttachmentState struct {
 	//
 	// Deprecated: Field `routeTablePropagationEnabled` has been deprecated from provider version 1.230.0.
 	RouteTablePropagationEnabled *bool `pulumi:"routeTablePropagationEnabled"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
 	// The new description of the inter-region connection.
 	// This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
 	TransitRouterAttachmentDescription *string `pulumi:"transitRouterAttachmentDescription"`
-	// The ID of the inter-region connection.
+	// (String) The ID of the inter-region connection.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
 	TransitRouterAttachmentName *string `pulumi:"transitRouterAttachmentName"`
@@ -294,21 +298,23 @@ type TransitRouterPeerAttachmentState struct {
 	CenBandwidthPackageId pulumi.StringPtrInput
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// The default line type.
-	// Valid values: Platinum and Gold.
+	// The default line type. Valid values: `Platinum`, `Gold`.
+	// Valid values: `Platinum` and `Gold`.
 	// Platinum is supported only when BandwidthType is set to DataTransfer.
 	DefaultLinkType pulumi.StringPtrInput
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun pulumi.BoolPtrInput
+	// Whether to forcibly delete the inter-region connection. The value is:
+	Force pulumi.BoolPtrInput
 	// The ID of the peer transit router.
 	PeerTransitRouterId pulumi.StringPtrInput
 	// The ID of the region where the peer transit router is deployed.
 	PeerTransitRouterRegionId pulumi.StringPtrInput
-	// The ID of the region where the local Enterprise Edition transit router is deployed.
+	// (String) The ID of the region where the local Enterprise Edition transit router is deployed.
 	RegionId pulumi.StringPtrInput
-	// The resource type to attachment. Only support `VR` and default value is `VR`.
+	// The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ResourceType pulumi.StringPtrInput
@@ -320,16 +326,16 @@ type TransitRouterPeerAttachmentState struct {
 	//
 	// Deprecated: Field `routeTablePropagationEnabled` has been deprecated from provider version 1.230.0.
 	RouteTablePropagationEnabled pulumi.BoolPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
 	// The new description of the inter-region connection.
 	// This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
 	TransitRouterAttachmentDescription pulumi.StringPtrInput
-	// The ID of the inter-region connection.
+	// (String) The ID of the inter-region connection.
 	TransitRouterAttachmentId pulumi.StringPtrInput
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
 	TransitRouterAttachmentName pulumi.StringPtrInput
@@ -369,17 +375,19 @@ type transitRouterPeerAttachmentArgs struct {
 	CenBandwidthPackageId *string `pulumi:"cenBandwidthPackageId"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId *string `pulumi:"cenId"`
-	// The default line type.
-	// Valid values: Platinum and Gold.
+	// The default line type. Valid values: `Platinum`, `Gold`.
+	// Valid values: `Platinum` and `Gold`.
 	// Platinum is supported only when BandwidthType is set to DataTransfer.
 	DefaultLinkType *string `pulumi:"defaultLinkType"`
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun *bool `pulumi:"dryRun"`
+	// Whether to forcibly delete the inter-region connection. The value is:
+	Force *bool `pulumi:"force"`
 	// The ID of the peer transit router.
 	PeerTransitRouterId string `pulumi:"peerTransitRouterId"`
 	// The ID of the region where the peer transit router is deployed.
 	PeerTransitRouterRegionId *string `pulumi:"peerTransitRouterRegionId"`
-	// The resource type to attachment. Only support `VR` and default value is `VR`.
+	// The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ResourceType *string `pulumi:"resourceType"`
@@ -396,7 +404,7 @@ type transitRouterPeerAttachmentArgs struct {
 	// The new description of the inter-region connection.
 	// This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
 	TransitRouterAttachmentDescription *string `pulumi:"transitRouterAttachmentDescription"`
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
 	TransitRouterAttachmentName *string `pulumi:"transitRouterAttachmentName"`
@@ -427,17 +435,19 @@ type TransitRouterPeerAttachmentArgs struct {
 	CenBandwidthPackageId pulumi.StringPtrInput
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringPtrInput
-	// The default line type.
-	// Valid values: Platinum and Gold.
+	// The default line type. Valid values: `Platinum`, `Gold`.
+	// Valid values: `Platinum` and `Gold`.
 	// Platinum is supported only when BandwidthType is set to DataTransfer.
 	DefaultLinkType pulumi.StringPtrInput
 	// Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 	DryRun pulumi.BoolPtrInput
+	// Whether to forcibly delete the inter-region connection. The value is:
+	Force pulumi.BoolPtrInput
 	// The ID of the peer transit router.
 	PeerTransitRouterId pulumi.StringInput
 	// The ID of the region where the peer transit router is deployed.
 	PeerTransitRouterRegionId pulumi.StringPtrInput
-	// The resource type to attachment. Only support `VR` and default value is `VR`.
+	// The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	ResourceType pulumi.StringPtrInput
@@ -454,7 +464,7 @@ type TransitRouterPeerAttachmentArgs struct {
 	// The new description of the inter-region connection.
 	// This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
 	TransitRouterAttachmentDescription pulumi.StringPtrInput
-	// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+	// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
 	//
 	// Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
 	TransitRouterAttachmentName pulumi.StringPtrInput
@@ -585,13 +595,13 @@ func (o TransitRouterPeerAttachmentOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.StringPtrOutput { return v.CenId }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o TransitRouterPeerAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The default line type.
-// Valid values: Platinum and Gold.
+// The default line type. Valid values: `Platinum`, `Gold`.
+// Valid values: `Platinum` and `Gold`.
 // Platinum is supported only when BandwidthType is set to DataTransfer.
 func (o TransitRouterPeerAttachmentOutput) DefaultLinkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.StringOutput { return v.DefaultLinkType }).(pulumi.StringOutput)
@@ -600,6 +610,11 @@ func (o TransitRouterPeerAttachmentOutput) DefaultLinkType() pulumi.StringOutput
 // Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
 func (o TransitRouterPeerAttachmentOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to forcibly delete the inter-region connection. The value is:
+func (o TransitRouterPeerAttachmentOutput) Force() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }
 
 // The ID of the peer transit router.
@@ -612,12 +627,12 @@ func (o TransitRouterPeerAttachmentOutput) PeerTransitRouterRegionId() pulumi.St
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.StringPtrOutput { return v.PeerTransitRouterRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the region where the local Enterprise Edition transit router is deployed.
+// (String) The ID of the region where the local Enterprise Edition transit router is deployed.
 func (o TransitRouterPeerAttachmentOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The resource type to attachment. Only support `VR` and default value is `VR`.
+// The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 //
 // The following arguments will be discarded. Please use new fields as soon as possible:
 func (o TransitRouterPeerAttachmentOutput) ResourceType() pulumi.StringPtrOutput {
@@ -638,7 +653,7 @@ func (o TransitRouterPeerAttachmentOutput) RouteTablePropagationEnabled() pulumi
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.BoolPtrOutput { return v.RouteTablePropagationEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o TransitRouterPeerAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -656,12 +671,12 @@ func (o TransitRouterPeerAttachmentOutput) TransitRouterAttachmentDescription() 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The ID of the inter-region connection.
+// (String) The ID of the inter-region connection.
 func (o TransitRouterPeerAttachmentOutput) TransitRouterAttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterPeerAttachment) pulumi.StringOutput { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
 
-// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+// . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
 //
 // Deprecated: Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
 func (o TransitRouterPeerAttachmentOutput) TransitRouterAttachmentName() pulumi.StringOutput {

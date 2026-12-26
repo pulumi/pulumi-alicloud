@@ -51,13 +51,13 @@ namespace Pulumi.AliCloud.Dns
     public partial class Domain : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A list of the dns server name.
+        /// (Set) A list of the dns server name.
         /// </summary>
         [Output("dnsServers")]
         public Output<ImmutableArray<string>> DnsServers { get; private set; } = null!;
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Output("domainId")]
         public Output<string> DomainId { get; private set; } = null!;
@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Dns
         private InputList<string>? _dnsServers;
 
         /// <summary>
-        /// A list of the dns server name.
+        /// (Set) A list of the dns server name.
         /// </summary>
         public InputList<string> DnsServers
         {
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Dns
         }
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Input("domainId")]
         public Input<string>? DomainId { get; set; }

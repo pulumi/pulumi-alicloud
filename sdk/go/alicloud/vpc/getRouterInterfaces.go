@@ -82,27 +82,27 @@ type GetRouterInterfacesArgs struct {
 type GetRouterInterfacesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of router interface IDs.
+	// (List) A list of router interface IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of router interfaces. Each element contains the following attributes:
+	// A list of router interfaces.
 	Interfaces []GetRouterInterfacesInterface `pulumi:"interfaces"`
 	NameRegex  *string                        `pulumi:"nameRegex"`
-	// A list of router interface names.
+	// (List) A list of router interface names.
 	Names []string `pulumi:"names"`
-	// Peer router interface ID.
+	// (String) Peer router interface ID.
 	OppositeInterfaceId *string `pulumi:"oppositeInterfaceId"`
-	// Account ID of the owner of the peer router interface.
+	// (String) Account ID of the owner of the peer router interface.
 	OppositeInterfaceOwnerId *string `pulumi:"oppositeInterfaceOwnerId"`
 	OutputFile               *string `pulumi:"outputFile"`
-	// Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
+	// (String) Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
 	Role *string `pulumi:"role"`
-	// ID of the VRouter located in the local region.
+	// (String) ID of the VRouter located in the local region.
 	RouterId *string `pulumi:"routerId"`
-	// Router type in the local region. Possible values: `VRouter` and `VBR`.
+	// (String) Router type in the local region. Possible values: `VRouter` and `VBR`.
 	RouterType *string `pulumi:"routerType"`
-	// Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
+	// (String) Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
 	Specification *string `pulumi:"specification"`
-	// Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
+	// (String) Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
 	Status *string `pulumi:"status"`
 }
 
@@ -160,12 +160,12 @@ func (o GetRouterInterfacesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of router interface IDs.
+// (List) A list of router interface IDs.
 func (o GetRouterInterfacesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of router interfaces. Each element contains the following attributes:
+// A list of router interfaces.
 func (o GetRouterInterfacesResultOutput) Interfaces() GetRouterInterfacesInterfaceArrayOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) []GetRouterInterfacesInterface { return v.Interfaces }).(GetRouterInterfacesInterfaceArrayOutput)
 }
@@ -174,17 +174,17 @@ func (o GetRouterInterfacesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of router interface names.
+// (List) A list of router interface names.
 func (o GetRouterInterfacesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// Peer router interface ID.
+// (String) Peer router interface ID.
 func (o GetRouterInterfacesResultOutput) OppositeInterfaceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.OppositeInterfaceId }).(pulumi.StringPtrOutput)
 }
 
-// Account ID of the owner of the peer router interface.
+// (String) Account ID of the owner of the peer router interface.
 func (o GetRouterInterfacesResultOutput) OppositeInterfaceOwnerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.OppositeInterfaceOwnerId }).(pulumi.StringPtrOutput)
 }
@@ -193,27 +193,27 @@ func (o GetRouterInterfacesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
+// (String) Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
 func (o GetRouterInterfacesResultOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// ID of the VRouter located in the local region.
+// (String) ID of the VRouter located in the local region.
 func (o GetRouterInterfacesResultOutput) RouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.RouterId }).(pulumi.StringPtrOutput)
 }
 
-// Router type in the local region. Possible values: `VRouter` and `VBR`.
+// (String) Router type in the local region. Possible values: `VRouter` and `VBR`.
 func (o GetRouterInterfacesResultOutput) RouterType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.RouterType }).(pulumi.StringPtrOutput)
 }
 
-// Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
+// (String) Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
 func (o GetRouterInterfacesResultOutput) Specification() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.Specification }).(pulumi.StringPtrOutput)
 }
 
-// Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
+// (String) Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
 func (o GetRouterInterfacesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

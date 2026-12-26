@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         private InputList<Inputs.AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs>? _escalations;
 
         /// <summary>
-        /// Trigger Condition List See `Escalations` below.
+        /// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `Escalations` below.
         /// </summary>
         public InputList<Inputs.AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs> Escalations
         {
@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// Metric name
+        /// Metric name.
         /// </summary>
         [Input("metricName")]
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// Collection period (s)
+        /// Collection period in seconds.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }

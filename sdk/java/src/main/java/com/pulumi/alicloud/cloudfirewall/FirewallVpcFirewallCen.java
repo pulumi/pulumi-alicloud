@@ -22,6 +22,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.194.0.
  * 
+ * &gt; **NOTE:** The service documents `firewallVpcZoneId`, `firewallVpcStandbyZoneId`, `firewallVpcCidrBlock` and `firewallVswitchCidrBlock` as taking effect only when the first VPC firewall is created in the local region of the CEN. `vswitchId` instead identifies the interface vSwitch in each protected VPC and is read from that firewall&#39;s own ENI; it is not the shared firewall VPC&#39;s vSwitch. For later firewalls, the service may return the existing shared values for the four documented arguments and `firewallVswitchZoneId`, so Read preserves the configured values of those five arguments during normal refresh. All six arguments are `ForceNew`: changing any of them destroys the firewall and creates a new one, which interrupts the protected traffic during the rebuild. Importing a later firewall can therefore plan a replacement when the five firewall VPC arguments are configured, while `vswitchId` is compared with the vSwitch reported for that firewall&#39;s own ENI. The provider does not infer primary or standby zones from `FirewallServiceZones`, whose list order has no published contract. The manually selected acceptance scenarios use same-region CEN attachments; cross-region behavior is outside the required acceptance scope.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -33,6 +35,17 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.AlicloudFunctions;
+ * import com.pulumi.alicloud.inputs.GetRegionsArgs;
+ * import com.pulumi.alicloud.inputs.GetZonesArgs;
+ * import com.pulumi.alicloud.vpc.Network;
+ * import com.pulumi.alicloud.vpc.NetworkArgs;
+ * import com.pulumi.alicloud.vpc.Switch;
+ * import com.pulumi.alicloud.vpc.SwitchArgs;
+ * import com.pulumi.alicloud.cen.Instance;
+ * import com.pulumi.alicloud.cen.InstanceArgs;
+ * import com.pulumi.alicloud.cen.InstanceAttachment;
+ * import com.pulumi.alicloud.cen.InstanceAttachmentArgs;
  * import com.pulumi.alicloud.cloudfirewall.FirewallVpcFirewallCen;
  * import com.pulumi.alicloud.cloudfirewall.FirewallVpcFirewallCenArgs;
  * import com.pulumi.alicloud.cloudfirewall.inputs.FirewallVpcFirewallCenLocalVpcArgs;
@@ -49,16 +62,64 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         // These resource primary keys should be replaced with your actual values.
- *         var default_ = new FirewallVpcFirewallCen("default", FirewallVpcFirewallCenArgs.builder()
- *             .cenId("cen-xxx")
+ *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+ * 
+ *         final var currentGetRegions = AlicloudFunctions.getRegions(GetRegionsArgs.builder()
+ *             .current(true)
+ *             .build());
+ * 
+ *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
+ *             .availableResourceCreation("VSwitch")
+ *             .build());
+ * 
+ *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+ *             .vpcName("tf-example-vpc-firewall-cen")
+ *             .cidrBlock("192.168.0.0/16")
+ *             .build());
+ * 
+ *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+ *             .vpcId(defaultNetwork.id())
+ *             .cidrBlock("192.168.10.0/24")
+ *             .zoneId(default_.zones()[0].id())
+ *             .vswitchName("tf-example-vpc-firewall-cen")
+ *             .build());
+ * 
+ *         var second = new Network("second", NetworkArgs.builder()
+ *             .vpcName("tf-example-vpc-firewall-cen-second")
+ *             .cidrBlock("172.16.0.0/12")
+ *             .build());
+ * 
+ *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+ *             .cenInstanceName("tf-example-vpc-firewall-cen")
+ *             .description("tf-example-vpc-firewall-cen")
+ *             .build());
+ * 
+ *         var defaultInstanceAttachment = new InstanceAttachment("defaultInstanceAttachment", InstanceAttachmentArgs.builder()
+ *             .instanceId(defaultInstance.id())
+ *             .childInstanceId(defaultNetwork.id())
+ *             .childInstanceType("VPC")
+ *             .childInstanceRegionId(currentGetRegions.ids()[0])
+ *             .childInstanceOwnerId(current.id())
+ *             .build());
+ * 
+ *         var secondInstanceAttachment = new InstanceAttachment("secondInstanceAttachment", InstanceAttachmentArgs.builder()
+ *             .instanceId(defaultInstance.id())
+ *             .childInstanceId(second.id())
+ *             .childInstanceType("VPC")
+ *             .childInstanceRegionId(currentGetRegions.ids()[0])
+ *             .childInstanceOwnerId(current.id())
+ *             .build());
+ * 
+ *         var defaultFirewallVpcFirewallCen = new FirewallVpcFirewallCen("defaultFirewallVpcFirewallCen", FirewallVpcFirewallCenArgs.builder()
+ *             .cenId(secondInstanceAttachment.instanceId())
  *             .localVpc(FirewallVpcFirewallCenLocalVpcArgs.builder()
- *                 .networkInstanceId("vpc-xxx")
+ *                 .networkInstanceId(defaultInstanceAttachment.childInstanceId())
  *                 .build())
  *             .status("open")
- *             .memberUid("14151*****827022")
- *             .vpcRegion("cn-hangzhou")
- *             .vpcFirewallName("tf-vpc-firewall-name")
+ *             .memberUid(current.id())
+ *             .vpcRegion(currentGetRegions.ids()[0])
+ *             .vpcFirewallName("tf-example-vpc-firewall-cen")
+ *             .vswitchId(defaultSwitch.id())
  *             .build());
  * 
  *     }
@@ -94,18 +155,88 @@ public class FirewallVpcFirewallCen extends com.pulumi.resources.CustomResource 
         return this.cenId;
     }
     /**
-     * Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+     * (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
      * 
      */
     @Export(name="connectType", refs={String.class}, tree="[0]")
     private Output<String> connectType;
 
     /**
-     * @return Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+     * @return (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
      * 
      */
     public Output<String> connectType() {
         return this.connectType;
+    }
+    /**
+     * The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Export(name="firewallVpcCidrBlock", refs={String.class}, tree="[0]")
+    private Output<String> firewallVpcCidrBlock;
+
+    /**
+     * @return The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Output<String> firewallVpcCidrBlock() {
+        return this.firewallVpcCidrBlock;
+    }
+    /**
+     * The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Export(name="firewallVpcStandbyZoneId", refs={String.class}, tree="[0]")
+    private Output<String> firewallVpcStandbyZoneId;
+
+    /**
+     * @return The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Output<String> firewallVpcStandbyZoneId() {
+        return this.firewallVpcStandbyZoneId;
+    }
+    /**
+     * The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Export(name="firewallVpcZoneId", refs={String.class}, tree="[0]")
+    private Output<String> firewallVpcZoneId;
+
+    /**
+     * @return The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Output<String> firewallVpcZoneId() {
+        return this.firewallVpcZoneId;
+    }
+    /**
+     * The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    @Export(name="firewallVswitchCidrBlock", refs={String.class}, tree="[0]")
+    private Output<String> firewallVswitchCidrBlock;
+
+    /**
+     * @return The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `firewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+     * 
+     */
+    public Output<String> firewallVswitchCidrBlock() {
+        return this.firewallVswitchCidrBlock;
+    }
+    /**
+     * The zone ID of the vSwitch used by the firewall.
+     * 
+     */
+    @Export(name="firewallVswitchZoneId", refs={String.class}, tree="[0]")
+    private Output<String> firewallVswitchZoneId;
+
+    /**
+     * @return The zone ID of the vSwitch used by the firewall.
+     * 
+     */
+    public Output<String> firewallVswitchZoneId() {
+        return this.firewallVswitchZoneId;
     }
     /**
      * The language type of the requested and received messages. Valid values:
@@ -150,28 +281,28 @@ public class FirewallVpcFirewallCen extends com.pulumi.resources.CustomResource 
         return Codegen.optional(this.memberUid);
     }
     /**
-     * Firewall switch status.
+     * The switch status of the VPC firewall. Supported values:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Firewall switch status.
+     * @return The switch status of the VPC firewall. Supported values:
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * VPC firewall ID
+     * (String) VPC firewall ID
      * 
      */
     @Export(name="vpcFirewallId", refs={String.class}, tree="[0]")
     private Output<String> vpcFirewallId;
 
     /**
-     * @return VPC firewall ID
+     * @return (String) VPC firewall ID
      * 
      */
     public Output<String> vpcFirewallId() {
@@ -204,6 +335,20 @@ public class FirewallVpcFirewallCen extends com.pulumi.resources.CustomResource 
      */
     public Output<String> vpcRegion() {
         return this.vpcRegion;
+    }
+    /**
+     * The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+     * 
+     */
+    @Export(name="vswitchId", refs={String.class}, tree="[0]")
+    private Output<String> vswitchId;
+
+    /**
+     * @return The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+     * 
+     */
+    public Output<String> vswitchId() {
+        return this.vswitchId;
     }
 
     /**

@@ -118,15 +118,17 @@ export class Application extends pulumi.CustomResource {
     }
 
     /**
-     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      */
     declare public readonly acrAssumeRoleArn: pulumi.Output<string>;
     /**
-     * The ID of the ACR EE instance. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ID of the ACR EE instance. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      */
     declare public readonly acrInstanceId: pulumi.Output<string | undefined>;
     /**
-     * Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `appDescription` can be modified.
+     * Application description information. No more than 1024 characters.
+     *
+     * > **NOTE:** From version 1.211.0, `appDescription` can be modified.
      */
     declare public readonly appDescription: pulumi.Output<string | undefined>;
     /**
@@ -154,23 +156,23 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly command: pulumi.Output<string | undefined>;
     /**
-     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
+     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `commandArgsV2` instead. This parameter conflicts with `commandArgsV2`.
      *
      * @deprecated Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
      */
     declare public readonly commandArgs: pulumi.Output<string>;
     /**
-     * The parameters of the image startup command.
+     * The parameters of the image startup command. This parameter conflicts with `commandArgs`.
      */
     declare public readonly commandArgsV2s: pulumi.Output<string[]>;
     /**
-     * ConfigMap mount description. **NOTE:** Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
+     * ConfigMap mount description. Use `configMapMountDescV2` instead. This parameter conflicts with `configMapMountDescV2`.
      *
      * @deprecated Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
      */
     declare public readonly configMapMountDesc: pulumi.Output<string>;
     /**
-     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
      */
     declare public readonly configMapMountDescV2s: pulumi.Output<outputs.sae.ApplicationConfigMapMountDescV2[]>;
     /**
@@ -178,13 +180,13 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly cpu: pulumi.Output<number | undefined>;
     /**
-     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
+     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `customHostAliasV2` instead. This parameter conflicts with `customHostAliasV2`.
      *
      * @deprecated Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
      */
     declare public readonly customHostAlias: pulumi.Output<string>;
     /**
-     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
      */
     declare public readonly customHostAliasV2s: pulumi.Output<outputs.sae.ApplicationCustomHostAliasV2[]>;
     /**
@@ -204,7 +206,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly enableGreyTagRoute: pulumi.Output<boolean>;
     /**
-     * Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+     * Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
      */
     declare public readonly envs: pulumi.Output<string>;
     /**
@@ -216,11 +218,11 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly imageUrl: pulumi.Output<string | undefined>;
     /**
-     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
      */
     declare public readonly jarStartArgs: pulumi.Output<string | undefined>;
     /**
-     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
      */
     declare public readonly jarStartOptions: pulumi.Output<string | undefined>;
     /**
@@ -232,14 +234,13 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly kafkaConfigs: pulumi.Output<outputs.sae.ApplicationKafkaConfigs | undefined>;
     /**
-     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-     * **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
+     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `livenessV2` instead. This parameter conflicts with `livenessV2`.
      *
      * @deprecated Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
      */
     declare public readonly liveness: pulumi.Output<string>;
     /**
-     * The liveness check settings of the container. See `livenessV2` below.
+     * The liveness check settings of the container. See `livenessV2` below. This parameter conflicts with `liveness`.
      */
     declare public readonly livenessV2: pulumi.Output<outputs.sae.ApplicationLivenessV2>;
     /**
@@ -251,7 +252,10 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly microRegistration: pulumi.Output<string>;
     /**
-     * Minimum Survival Instance Percentage. **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     * Minimum Survival Instance Percentage.
+     *
+     * > **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     *
      * * `-1`: Initialization value, indicating that percentages are not used.
      * * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
      */
@@ -269,6 +273,10 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly nasConfigs: pulumi.Output<outputs.sae.ApplicationNasConfig[] | undefined>;
     /**
+     * The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+     */
+    declare public readonly oidcRoleName: pulumi.Output<string | undefined>;
+    /**
      * OSS AccessKey ID.
      */
     declare public readonly ossAkId: pulumi.Output<string | undefined>;
@@ -277,13 +285,13 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly ossAkSecret: pulumi.Output<string | undefined>;
     /**
-     * OSS mount description information. **NOTE:** Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
+     * OSS mount description information. Use `ossMountDescsV2` instead. This parameter conflicts with `ossMountDescsV2`.
      *
      * @deprecated Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
      */
     declare public readonly ossMountDescs: pulumi.Output<string>;
     /**
-     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
      */
     declare public readonly ossMountDescsV2s: pulumi.Output<outputs.sae.ApplicationOssMountDescsV2[]>;
     /**
@@ -307,7 +315,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly phpArmsConfigLocation: pulumi.Output<string>;
     /**
-     * PHP configuration file content.
+     * The content of the PHP configuration file that is mounted at `phpConfigLocation`, in `key=value` format. For example, `k1=v1`.
      */
     declare public readonly phpConfig: pulumi.Output<string | undefined>;
     /**
@@ -315,23 +323,23 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly phpConfigLocation: pulumi.Output<string | undefined>;
     /**
-     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
+     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `postStartV2` instead. This parameter conflicts with `postStartV2`.
      *
      * @deprecated Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
      */
     declare public readonly postStart: pulumi.Output<string>;
     /**
-     * The script that is run immediately after the container is started. See `postStartV2` below.
+     * The script that is run immediately after the container is started. See `postStartV2` below. This parameter conflicts with `postStart`.
      */
     declare public readonly postStartV2: pulumi.Output<outputs.sae.ApplicationPostStartV2>;
     /**
-     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
+     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `preStopV2` instead. This parameter conflicts with `preStopV2`.
      *
      * @deprecated Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
      */
     declare public readonly preStop: pulumi.Output<string>;
     /**
-     * The script that is run before the container is stopped. See `preStopV2` below.
+     * The script that is run before the container is stopped. See `preStopV2` below. This parameter conflicts with `preStop`.
      */
     declare public readonly preStopV2: pulumi.Output<outputs.sae.ApplicationPreStopV2>;
     /**
@@ -343,14 +351,13 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly pvtzDiscoverySvc: pulumi.Output<outputs.sae.ApplicationPvtzDiscoverySvc | undefined>;
     /**
-     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-     * **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
+     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readinessV2` instead. This parameter conflicts with `readinessV2`.
      *
      * @deprecated Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
      */
     declare public readonly readiness: pulumi.Output<string>;
     /**
-     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below.
+     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below. This parameter conflicts with `readiness`.
      */
     declare public readonly readinessV2: pulumi.Output<outputs.sae.ApplicationReadinessV2>;
     /**
@@ -373,7 +380,7 @@ export class Application extends pulumi.CustomResource {
      * - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
      * - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
      *
-     * **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+     * > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
      */
     declare public readonly slsConfigs: pulumi.Output<string | undefined>;
     /**
@@ -385,7 +392,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
      */
     declare public readonly terminationGracePeriodSeconds: pulumi.Output<number>;
     /**
@@ -393,24 +400,23 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly timezone: pulumi.Output<string>;
     /**
-     * Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-     * **NOTE:** Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
+     * Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcatConfigV2` instead. This parameter conflicts with `tomcatConfigV2`.
      *
      * @deprecated Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
      */
     declare public readonly tomcatConfig: pulumi.Output<string>;
     /**
-     * The Tomcat configuration. See `tomcatConfigV2` below.
+     * The Tomcat configuration. See `tomcatConfigV2` below. This parameter conflicts with `tomcatConfig`.
      */
     declare public readonly tomcatConfigV2: pulumi.Output<outputs.sae.ApplicationTomcatConfigV2>;
     /**
-     * The update strategy. **NOTE:** Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
+     * The update strategy. Use `updateStrategyV2` instead. This parameter conflicts with `updateStrategyV2`.
      *
      * @deprecated Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
      */
     declare public readonly updateStrategy: pulumi.Output<string>;
     /**
-     * The release policy. See `updateStrategyV2` below.
+     * The release policy. See `updateStrategyV2` below. This parameter conflicts with `updateStrategy`.
      */
     declare public readonly updateStrategyV2: pulumi.Output<outputs.sae.ApplicationUpdateStrategyV2>;
     /**
@@ -418,7 +424,9 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly vpcId: pulumi.Output<string | undefined>;
     /**
-     * The vswitch id. **NOTE:** From version 1.211.0, `vswitchId` can be modified.
+     * The vswitch id.
+     *
+     * > **NOTE:** From version 1.211.0, `vswitchId` can be modified.
      */
     declare public readonly vswitchId: pulumi.Output<string | undefined>;
     /**
@@ -478,6 +486,7 @@ export class Application extends pulumi.CustomResource {
             resourceInputs["minReadyInstances"] = state?.minReadyInstances;
             resourceInputs["namespaceId"] = state?.namespaceId;
             resourceInputs["nasConfigs"] = state?.nasConfigs;
+            resourceInputs["oidcRoleName"] = state?.oidcRoleName;
             resourceInputs["ossAkId"] = state?.ossAkId;
             resourceInputs["ossAkSecret"] = state?.ossAkSecret;
             resourceInputs["ossMountDescs"] = state?.ossMountDescs;
@@ -558,6 +567,7 @@ export class Application extends pulumi.CustomResource {
             resourceInputs["minReadyInstances"] = args?.minReadyInstances;
             resourceInputs["namespaceId"] = args?.namespaceId;
             resourceInputs["nasConfigs"] = args?.nasConfigs;
+            resourceInputs["oidcRoleName"] = args?.oidcRoleName;
             resourceInputs["ossAkId"] = args?.ossAkId ? pulumi.secret(args.ossAkId) : undefined;
             resourceInputs["ossAkSecret"] = args?.ossAkSecret ? pulumi.secret(args.ossAkSecret) : undefined;
             resourceInputs["ossMountDescs"] = args?.ossMountDescs;
@@ -605,15 +615,17 @@ export class Application extends pulumi.CustomResource {
  */
 export interface ApplicationState {
     /**
-     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      */
     acrAssumeRoleArn?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the ACR EE instance. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ID of the ACR EE instance. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      */
     acrInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `appDescription` can be modified.
+     * Application description information. No more than 1024 characters.
+     *
+     * > **NOTE:** From version 1.211.0, `appDescription` can be modified.
      */
     appDescription?: pulumi.Input<string | undefined>;
     /**
@@ -641,23 +653,23 @@ export interface ApplicationState {
      */
     command?: pulumi.Input<string | undefined>;
     /**
-     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
+     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `commandArgsV2` instead. This parameter conflicts with `commandArgsV2`.
      *
      * @deprecated Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
      */
     commandArgs?: pulumi.Input<string | undefined>;
     /**
-     * The parameters of the image startup command.
+     * The parameters of the image startup command. This parameter conflicts with `commandArgs`.
      */
     commandArgsV2s?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * ConfigMap mount description. **NOTE:** Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
+     * ConfigMap mount description. Use `configMapMountDescV2` instead. This parameter conflicts with `configMapMountDescV2`.
      *
      * @deprecated Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
      */
     configMapMountDesc?: pulumi.Input<string | undefined>;
     /**
-     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
      */
     configMapMountDescV2s?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationConfigMapMountDescV2>[] | undefined>;
     /**
@@ -665,13 +677,13 @@ export interface ApplicationState {
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
+     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `customHostAliasV2` instead. This parameter conflicts with `customHostAliasV2`.
      *
      * @deprecated Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
      */
     customHostAlias?: pulumi.Input<string | undefined>;
     /**
-     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
      */
     customHostAliasV2s?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationCustomHostAliasV2>[] | undefined>;
     /**
@@ -691,7 +703,7 @@ export interface ApplicationState {
      */
     enableGreyTagRoute?: pulumi.Input<boolean | undefined>;
     /**
-     * Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+     * Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
      */
     envs?: pulumi.Input<string | undefined>;
     /**
@@ -703,11 +715,11 @@ export interface ApplicationState {
      */
     imageUrl?: pulumi.Input<string | undefined>;
     /**
-     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
      */
     jarStartArgs?: pulumi.Input<string | undefined>;
     /**
-     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
      */
     jarStartOptions?: pulumi.Input<string | undefined>;
     /**
@@ -719,14 +731,13 @@ export interface ApplicationState {
      */
     kafkaConfigs?: pulumi.Input<inputs.sae.ApplicationKafkaConfigs | undefined>;
     /**
-     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-     * **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
+     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `livenessV2` instead. This parameter conflicts with `livenessV2`.
      *
      * @deprecated Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
      */
     liveness?: pulumi.Input<string | undefined>;
     /**
-     * The liveness check settings of the container. See `livenessV2` below.
+     * The liveness check settings of the container. See `livenessV2` below. This parameter conflicts with `liveness`.
      */
     livenessV2?: pulumi.Input<inputs.sae.ApplicationLivenessV2 | undefined>;
     /**
@@ -738,7 +749,10 @@ export interface ApplicationState {
      */
     microRegistration?: pulumi.Input<string | undefined>;
     /**
-     * Minimum Survival Instance Percentage. **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     * Minimum Survival Instance Percentage.
+     *
+     * > **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     *
      * * `-1`: Initialization value, indicating that percentages are not used.
      * * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
      */
@@ -756,6 +770,10 @@ export interface ApplicationState {
      */
     nasConfigs?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationNasConfig>[] | undefined>;
     /**
+     * The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+     */
+    oidcRoleName?: pulumi.Input<string | undefined>;
+    /**
      * OSS AccessKey ID.
      */
     ossAkId?: pulumi.Input<string | undefined>;
@@ -764,13 +782,13 @@ export interface ApplicationState {
      */
     ossAkSecret?: pulumi.Input<string | undefined>;
     /**
-     * OSS mount description information. **NOTE:** Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
+     * OSS mount description information. Use `ossMountDescsV2` instead. This parameter conflicts with `ossMountDescsV2`.
      *
      * @deprecated Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
      */
     ossMountDescs?: pulumi.Input<string | undefined>;
     /**
-     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
      */
     ossMountDescsV2s?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationOssMountDescsV2>[] | undefined>;
     /**
@@ -794,7 +812,7 @@ export interface ApplicationState {
      */
     phpArmsConfigLocation?: pulumi.Input<string | undefined>;
     /**
-     * PHP configuration file content.
+     * The content of the PHP configuration file that is mounted at `phpConfigLocation`, in `key=value` format. For example, `k1=v1`.
      */
     phpConfig?: pulumi.Input<string | undefined>;
     /**
@@ -802,23 +820,23 @@ export interface ApplicationState {
      */
     phpConfigLocation?: pulumi.Input<string | undefined>;
     /**
-     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
+     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `postStartV2` instead. This parameter conflicts with `postStartV2`.
      *
      * @deprecated Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
      */
     postStart?: pulumi.Input<string | undefined>;
     /**
-     * The script that is run immediately after the container is started. See `postStartV2` below.
+     * The script that is run immediately after the container is started. See `postStartV2` below. This parameter conflicts with `postStart`.
      */
     postStartV2?: pulumi.Input<inputs.sae.ApplicationPostStartV2 | undefined>;
     /**
-     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
+     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `preStopV2` instead. This parameter conflicts with `preStopV2`.
      *
      * @deprecated Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
      */
     preStop?: pulumi.Input<string | undefined>;
     /**
-     * The script that is run before the container is stopped. See `preStopV2` below.
+     * The script that is run before the container is stopped. See `preStopV2` below. This parameter conflicts with `preStop`.
      */
     preStopV2?: pulumi.Input<inputs.sae.ApplicationPreStopV2 | undefined>;
     /**
@@ -830,14 +848,13 @@ export interface ApplicationState {
      */
     pvtzDiscoverySvc?: pulumi.Input<inputs.sae.ApplicationPvtzDiscoverySvc | undefined>;
     /**
-     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-     * **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
+     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readinessV2` instead. This parameter conflicts with `readinessV2`.
      *
      * @deprecated Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
      */
     readiness?: pulumi.Input<string | undefined>;
     /**
-     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below.
+     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below. This parameter conflicts with `readiness`.
      */
     readinessV2?: pulumi.Input<inputs.sae.ApplicationReadinessV2 | undefined>;
     /**
@@ -860,7 +877,7 @@ export interface ApplicationState {
      * - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
      * - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
      *
-     * **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+     * > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
      */
     slsConfigs?: pulumi.Input<string | undefined>;
     /**
@@ -872,7 +889,7 @@ export interface ApplicationState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
      */
     terminationGracePeriodSeconds?: pulumi.Input<number | undefined>;
     /**
@@ -880,24 +897,23 @@ export interface ApplicationState {
      */
     timezone?: pulumi.Input<string | undefined>;
     /**
-     * Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-     * **NOTE:** Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
+     * Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcatConfigV2` instead. This parameter conflicts with `tomcatConfigV2`.
      *
      * @deprecated Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
      */
     tomcatConfig?: pulumi.Input<string | undefined>;
     /**
-     * The Tomcat configuration. See `tomcatConfigV2` below.
+     * The Tomcat configuration. See `tomcatConfigV2` below. This parameter conflicts with `tomcatConfig`.
      */
     tomcatConfigV2?: pulumi.Input<inputs.sae.ApplicationTomcatConfigV2 | undefined>;
     /**
-     * The update strategy. **NOTE:** Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
+     * The update strategy. Use `updateStrategyV2` instead. This parameter conflicts with `updateStrategyV2`.
      *
      * @deprecated Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
      */
     updateStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The release policy. See `updateStrategyV2` below.
+     * The release policy. See `updateStrategyV2` below. This parameter conflicts with `updateStrategy`.
      */
     updateStrategyV2?: pulumi.Input<inputs.sae.ApplicationUpdateStrategyV2 | undefined>;
     /**
@@ -905,7 +921,9 @@ export interface ApplicationState {
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The vswitch id. **NOTE:** From version 1.211.0, `vswitchId` can be modified.
+     * The vswitch id.
+     *
+     * > **NOTE:** From version 1.211.0, `vswitchId` can be modified.
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**
@@ -923,15 +941,17 @@ export interface ApplicationState {
  */
 export interface ApplicationArgs {
     /**
-     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ARN of the RAM role required when pulling images across accounts. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      */
     acrAssumeRoleArn?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the ACR EE instance. Only necessary if the imageUrl is pointing to an ACR EE instance.
+     * The ID of the ACR EE instance. Only necessary if the `imageUrl` is pointing to an ACR EE instance.
      */
     acrInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `appDescription` can be modified.
+     * Application description information. No more than 1024 characters.
+     *
+     * > **NOTE:** From version 1.211.0, `appDescription` can be modified.
      */
     appDescription?: pulumi.Input<string | undefined>;
     /**
@@ -959,23 +979,23 @@ export interface ApplicationArgs {
      */
     command?: pulumi.Input<string | undefined>;
     /**
-     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
+     * Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `commandArgsV2` instead. This parameter conflicts with `commandArgsV2`.
      *
      * @deprecated Field `commandArgs` has been deprecated from provider version 1.211.0. New field `commandArgsV2` instead.
      */
     commandArgs?: pulumi.Input<string | undefined>;
     /**
-     * The parameters of the image startup command.
+     * The parameters of the image startup command. This parameter conflicts with `commandArgs`.
      */
     commandArgsV2s?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * ConfigMap mount description. **NOTE:** Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
+     * ConfigMap mount description. Use `configMapMountDescV2` instead. This parameter conflicts with `configMapMountDescV2`.
      *
      * @deprecated Field `configMapMountDesc` has been deprecated from provider version 1.211.0. New field `configMapMountDescV2` instead.
      */
     configMapMountDesc?: pulumi.Input<string | undefined>;
     /**
-     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below.
+     * The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `configMapMountDescV2` below. This parameter conflicts with `configMapMountDesc`.
      */
     configMapMountDescV2s?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationConfigMapMountDescV2>[] | undefined>;
     /**
@@ -983,13 +1003,13 @@ export interface ApplicationArgs {
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
+     * Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `customHostAliasV2` instead. This parameter conflicts with `customHostAliasV2`.
      *
      * @deprecated Field `customHostAlias` has been deprecated from provider version 1.211.0. New field `customHostAliasV2` instead.
      */
     customHostAlias?: pulumi.Input<string | undefined>;
     /**
-     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below.
+     * The custom mapping between the hostname and IP address in the container. See `customHostAliasV2` below. This parameter conflicts with `customHostAlias`.
      */
     customHostAliasV2s?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationCustomHostAliasV2>[] | undefined>;
     /**
@@ -1009,7 +1029,7 @@ export interface ApplicationArgs {
      */
     enableGreyTagRoute?: pulumi.Input<boolean | undefined>;
     /**
-     * Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+     * Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
      */
     envs?: pulumi.Input<string | undefined>;
     /**
@@ -1021,11 +1041,11 @@ export interface ApplicationArgs {
      */
     imageUrl?: pulumi.Input<string | undefined>;
     /**
-     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+     * The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
      */
     jarStartArgs?: pulumi.Input<string | undefined>;
     /**
-     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+     * The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`packagePath`" $JarStartArgs.
      */
     jarStartOptions?: pulumi.Input<string | undefined>;
     /**
@@ -1037,14 +1057,13 @@ export interface ApplicationArgs {
      */
     kafkaConfigs?: pulumi.Input<inputs.sae.ApplicationKafkaConfigs | undefined>;
     /**
-     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-     * **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
+     * Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `livenessV2` instead. This parameter conflicts with `livenessV2`.
      *
      * @deprecated Field `liveness` has been deprecated from provider version 1.211.0. New field `livenessV2` instead.
      */
     liveness?: pulumi.Input<string | undefined>;
     /**
-     * The liveness check settings of the container. See `livenessV2` below.
+     * The liveness check settings of the container. See `livenessV2` below. This parameter conflicts with `liveness`.
      */
     livenessV2?: pulumi.Input<inputs.sae.ApplicationLivenessV2 | undefined>;
     /**
@@ -1056,7 +1075,10 @@ export interface ApplicationArgs {
      */
     microRegistration?: pulumi.Input<string | undefined>;
     /**
-     * Minimum Survival Instance Percentage. **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     * Minimum Survival Instance Percentage.
+     *
+     * > **NOTE:** When `minReadyInstances` and `minReadyInstanceRatio` are passed at the same time, and the value of `minReadyInstanceRatio` is not -1, the `minReadyInstanceRatio` parameter shall prevail. Assuming that `minReadyInstances` is 5 and `minReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+     *
      * * `-1`: Initialization value, indicating that percentages are not used.
      * * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
      */
@@ -1074,6 +1096,10 @@ export interface ApplicationArgs {
      */
     nasConfigs?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationNasConfig>[] | undefined>;
     /**
+     * The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+     */
+    oidcRoleName?: pulumi.Input<string | undefined>;
+    /**
      * OSS AccessKey ID.
      */
     ossAkId?: pulumi.Input<string | undefined>;
@@ -1082,13 +1108,13 @@ export interface ApplicationArgs {
      */
     ossAkSecret?: pulumi.Input<string | undefined>;
     /**
-     * OSS mount description information. **NOTE:** Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
+     * OSS mount description information. Use `ossMountDescsV2` instead. This parameter conflicts with `ossMountDescsV2`.
      *
      * @deprecated Field `ossMountDescs` has been deprecated from provider version 1.211.0. New field `ossMountDescsV2` instead.
      */
     ossMountDescs?: pulumi.Input<string | undefined>;
     /**
-     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below.
+     * The description of the mounted Object Storage Service (OSS) bucket. See `ossMountDescsV2` below. This parameter conflicts with `ossMountDescs`.
      */
     ossMountDescsV2s?: pulumi.Input<pulumi.Input<inputs.sae.ApplicationOssMountDescsV2>[] | undefined>;
     /**
@@ -1112,7 +1138,7 @@ export interface ApplicationArgs {
      */
     phpArmsConfigLocation?: pulumi.Input<string | undefined>;
     /**
-     * PHP configuration file content.
+     * The content of the PHP configuration file that is mounted at `phpConfigLocation`, in `key=value` format. For example, `k1=v1`.
      */
     phpConfig?: pulumi.Input<string | undefined>;
     /**
@@ -1120,23 +1146,23 @@ export interface ApplicationArgs {
      */
     phpConfigLocation?: pulumi.Input<string | undefined>;
     /**
-     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
+     * Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `postStartV2` instead. This parameter conflicts with `postStartV2`.
      *
      * @deprecated Field `postStart` has been deprecated from provider version 1.211.0. New field `postStartV2` instead.
      */
     postStart?: pulumi.Input<string | undefined>;
     /**
-     * The script that is run immediately after the container is started. See `postStartV2` below.
+     * The script that is run immediately after the container is started. See `postStartV2` below. This parameter conflicts with `postStart`.
      */
     postStartV2?: pulumi.Input<inputs.sae.ApplicationPostStartV2 | undefined>;
     /**
-     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
+     * Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `preStopV2` instead. This parameter conflicts with `preStopV2`.
      *
      * @deprecated Field `preStop` has been deprecated from provider version 1.211.0. New field `preStopV2` instead.
      */
     preStop?: pulumi.Input<string | undefined>;
     /**
-     * The script that is run before the container is stopped. See `preStopV2` below.
+     * The script that is run before the container is stopped. See `preStopV2` below. This parameter conflicts with `preStop`.
      */
     preStopV2?: pulumi.Input<inputs.sae.ApplicationPreStopV2 | undefined>;
     /**
@@ -1148,14 +1174,13 @@ export interface ApplicationArgs {
      */
     pvtzDiscoverySvc?: pulumi.Input<inputs.sae.ApplicationPvtzDiscoverySvc | undefined>;
     /**
-     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-     * **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
+     * Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readinessV2` instead. This parameter conflicts with `readinessV2`.
      *
      * @deprecated Field `readiness` has been deprecated from provider version 1.211.0. New field `readinessV2` instead.
      */
     readiness?: pulumi.Input<string | undefined>;
     /**
-     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below.
+     * The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readinessV2` below. This parameter conflicts with `readiness`.
      */
     readinessV2?: pulumi.Input<inputs.sae.ApplicationReadinessV2 | undefined>;
     /**
@@ -1178,7 +1203,7 @@ export interface ApplicationArgs {
      * - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
      * - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
      *
-     * **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+     * > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
      */
     slsConfigs?: pulumi.Input<string | undefined>;
     /**
@@ -1190,7 +1215,7 @@ export interface ApplicationArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+     * Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
      */
     terminationGracePeriodSeconds?: pulumi.Input<number | undefined>;
     /**
@@ -1198,24 +1223,23 @@ export interface ApplicationArgs {
      */
     timezone?: pulumi.Input<string | undefined>;
     /**
-     * Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-     * **NOTE:** Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
+     * Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcatConfigV2` instead. This parameter conflicts with `tomcatConfigV2`.
      *
      * @deprecated Field `tomcatConfig` has been deprecated from provider version 1.211.0. New field `tomcatConfigV2` instead.
      */
     tomcatConfig?: pulumi.Input<string | undefined>;
     /**
-     * The Tomcat configuration. See `tomcatConfigV2` below.
+     * The Tomcat configuration. See `tomcatConfigV2` below. This parameter conflicts with `tomcatConfig`.
      */
     tomcatConfigV2?: pulumi.Input<inputs.sae.ApplicationTomcatConfigV2 | undefined>;
     /**
-     * The update strategy. **NOTE:** Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
+     * The update strategy. Use `updateStrategyV2` instead. This parameter conflicts with `updateStrategyV2`.
      *
      * @deprecated Field `updateStrategy` has been deprecated from provider version 1.211.0. New field `updateStrategyV2` instead.
      */
     updateStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The release policy. See `updateStrategyV2` below.
+     * The release policy. See `updateStrategyV2` below. This parameter conflicts with `updateStrategy`.
      */
     updateStrategyV2?: pulumi.Input<inputs.sae.ApplicationUpdateStrategyV2 | undefined>;
     /**
@@ -1223,7 +1247,9 @@ export interface ApplicationArgs {
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The vswitch id. **NOTE:** From version 1.211.0, `vswitchId` can be modified.
+     * The vswitch id.
+     *
+     * > **NOTE:** From version 1.211.0, `vswitchId` can be modified.
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**

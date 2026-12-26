@@ -96,9 +96,9 @@ import (
 type WorkspaceMember struct {
 	pulumi.CustomResourceState
 
-	// The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+	// (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The member ID.
+	// (String) The member ID.
 	MemberId pulumi.StringOutput `pulumi:"memberId"`
 	// The list of roles. see [how to use it](https://www.alibabacloud.com/help/en/pai/developer-reference/api-aiworkspace-2021-02-04-createmember).
 	Roles pulumi.StringArrayOutput `pulumi:"roles"`
@@ -147,9 +147,9 @@ func GetWorkspaceMember(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WorkspaceMember resources.
 type workspaceMemberState struct {
-	// The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+	// (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
 	CreateTime *string `pulumi:"createTime"`
-	// The member ID.
+	// (String) The member ID.
 	MemberId *string `pulumi:"memberId"`
 	// The list of roles. see [how to use it](https://www.alibabacloud.com/help/en/pai/developer-reference/api-aiworkspace-2021-02-04-createmember).
 	Roles []string `pulumi:"roles"`
@@ -160,9 +160,9 @@ type workspaceMemberState struct {
 }
 
 type WorkspaceMemberState struct {
-	// The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+	// (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
 	CreateTime pulumi.StringPtrInput
-	// The member ID.
+	// (String) The member ID.
 	MemberId pulumi.StringPtrInput
 	// The list of roles. see [how to use it](https://www.alibabacloud.com/help/en/pai/developer-reference/api-aiworkspace-2021-02-04-createmember).
 	Roles pulumi.StringArrayInput
@@ -288,12 +288,12 @@ func (o WorkspaceMemberOutput) ToWorkspaceMemberOutputWithContext(ctx context.Co
 	return o
 }
 
-// The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+// (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
 func (o WorkspaceMemberOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceMember) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The member ID.
+// (String) The member ID.
 func (o WorkspaceMemberOutput) MemberId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceMember) pulumi.StringOutput { return v.MemberId }).(pulumi.StringOutput)
 }

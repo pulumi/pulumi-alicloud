@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.Dfs.Inputs
     public sealed class VscMountPointInstanceVscArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+        /// (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
         /// </summary>
         [Input("vscId")]
         public Input<string>? VscId { get; set; }
 
         /// <summary>
-        /// VSC Mount status.
+        /// (String) VSC Mount status.
         /// </summary>
         [Input("vscStatus")]
         public Input<string>? VscStatus { get; set; }
 
         /// <summary>
-        /// The VSC type.
+        /// (String) The VSC type.
         /// </summary>
         [Input("vscType")]
         public Input<string>? VscType { get; set; }

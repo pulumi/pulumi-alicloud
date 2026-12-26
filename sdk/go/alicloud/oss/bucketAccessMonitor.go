@@ -86,7 +86,7 @@ type BucketAccessMonitor struct {
 
 	// The name of the bucket.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+	// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -128,14 +128,14 @@ func GetBucketAccessMonitor(ctx *pulumi.Context,
 type bucketAccessMonitorState struct {
 	// The name of the bucket.
 	Bucket *string `pulumi:"bucket"`
-	// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+	// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
 	Status *string `pulumi:"status"`
 }
 
 type BucketAccessMonitorState struct {
 	// The name of the bucket.
 	Bucket pulumi.StringPtrInput
-	// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+	// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
 	Status pulumi.StringPtrInput
 }
 
@@ -152,7 +152,7 @@ func BucketAccessMonitorExists(ctx *pulumi.Context,
 type bucketAccessMonitorArgs struct {
 	// The name of the bucket.
 	Bucket string `pulumi:"bucket"`
-	// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+	// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
 	Status string `pulumi:"status"`
 }
 
@@ -160,7 +160,7 @@ type bucketAccessMonitorArgs struct {
 type BucketAccessMonitorArgs struct {
 	// The name of the bucket.
 	Bucket pulumi.StringInput
-	// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+	// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
 	Status pulumi.StringInput
 }
 
@@ -256,7 +256,7 @@ func (o BucketAccessMonitorOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketAccessMonitor) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
 func (o BucketAccessMonitorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketAccessMonitor) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

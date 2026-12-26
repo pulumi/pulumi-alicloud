@@ -126,13 +126,13 @@ namespace Pulumi.AliCloud.ApiGateway
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+        /// (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
         /// </summary>
         [Output("connectCidrBlocks")]
         public Output<string> ConnectCidrBlocks { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<bool?> Ipv6Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -234,13 +234,13 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<bool?> SkipWaitSwitch { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Does ipv6 support.
+        /// (Bool) Does ipv6 support.
         /// </summary>
         [Output("supportIpv6")]
         public Output<bool> SupportIpv6 { get; private set; } = null!;
@@ -400,7 +400,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<bool>? Ipv6Enabled { get; set; }
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -468,13 +468,13 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
+        /// (String, Available since v1.228.0) The CIDR blocks that can be accessed by the Vpc integration instance.
         /// </summary>
         [Input("connectCidrBlocks")]
         public Input<string>? ConnectCidrBlocks { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -558,7 +558,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<bool>? Ipv6Enabled { get; set; }
 
         /// <summary>
-        /// The payment type of the resource.
+        /// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -576,13 +576,13 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<bool>? SkipWaitSwitch { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Does ipv6 support.
+        /// (Bool) Does ipv6 support.
         /// </summary>
         [Input("supportIpv6")]
         public Input<bool>? SupportIpv6 { get; set; }

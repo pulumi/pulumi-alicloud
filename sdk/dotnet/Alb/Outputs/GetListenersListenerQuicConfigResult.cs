@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetListenersListenerQuicConfigResult
     {
         /// <summary>
-        /// The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
+        /// (String) The ID of the QUIC listener to be associated. If QuicUpgradeEnabled is set to true, this parameter is required. Only HTTPS listeners support this parameter.
         /// </summary>
         public readonly string QuicListenerId;
         /// <summary>
-        /// Indicates whether quic upgrade is enabled. Valid values: true and false. Default value: false.
+        /// (Bool) Indicates whether quic upgrade is enabled. Valid values: `True` and `False`. Default value: `False`.
         /// </summary>
         public readonly bool QuicUpgradeEnabled;
 

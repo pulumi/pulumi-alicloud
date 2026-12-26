@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EdgeKubernetesWorkerNode {
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     private @Nullable String id;
@@ -22,14 +22,14 @@ public final class EdgeKubernetesWorkerNode {
      */
     private @Nullable String name;
     /**
-     * @return The private IP address of node.
+     * @return (String) The private IP address of node.
      * 
      */
     private @Nullable String privateIp;
 
     private EdgeKubernetesWorkerNode() {}
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     public Optional<String> id() {
@@ -43,7 +43,7 @@ public final class EdgeKubernetesWorkerNode {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The private IP address of node.
+     * @return (String) The private IP address of node.
      * 
      */
     public Optional<String> privateIp() {

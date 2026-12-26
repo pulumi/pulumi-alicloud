@@ -104,7 +104,9 @@ export interface GetSecretParametersArgs {
      */
     tags?: {[key: string]: string};
     /**
-     * Specifies whether to decrypt the parameter value. Default value: `false`. **Note:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
+     * Specifies whether to decrypt the parameter value. Default value: `false`.
+     *
+     * > **NOTE:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
      */
     withDecryption?: boolean;
 }
@@ -121,26 +123,26 @@ export interface GetSecretParametersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Secret Parameter names.
+     * (List) A list of Secret Parameter names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Oos Secret Parameters. Each element contains the following attributes:
+     * A list of Oos Secret Parameters.
      */
     readonly parameters: outputs.oos.GetSecretParametersParameter[];
     /**
-     * The ID of the Resource Group.
+     * (String) The ID of the Resource Group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The name of the encryption parameter.
+     * (String) The name of the encryption parameter.
      */
     readonly secretParameterName?: string;
     readonly sortField?: string;
     readonly sortOrder?: string;
     /**
-     * The tags of the parameter.
+     * (Map) The tags of the parameter.
      */
     readonly tags?: {[key: string]: string};
     readonly withDecryption?: boolean;
@@ -243,7 +245,9 @@ export interface GetSecretParametersOutputArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Specifies whether to decrypt the parameter value. Default value: `false`. **Note:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
+     * Specifies whether to decrypt the parameter value. Default value: `false`.
+     *
+     * > **NOTE:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
      */
     withDecryption?: pulumi.Input<boolean | undefined>;
 }

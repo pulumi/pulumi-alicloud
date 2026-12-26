@@ -137,13 +137,13 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+        /// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `ExcludeDiskId`.
         /// </summary>
         [Output("diskIds")]
         public Output<ImmutableArray<string>> DiskIds { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        /// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `DiskId`.
         /// </summary>
         [Output("excludeDiskIds")]
         public Output<ImmutableArray<string>> ExcludeDiskIds { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> SnapshotGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _diskIds;
 
         /// <summary>
-        /// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+        /// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `ExcludeDiskId`.
         /// </summary>
         public InputList<string> DiskIds
         {
@@ -258,7 +258,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _excludeDiskIds;
 
         /// <summary>
-        /// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        /// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `DiskId`.
         /// </summary>
         public InputList<string> ExcludeDiskIds
         {
@@ -326,7 +326,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _diskIds;
 
         /// <summary>
-        /// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+        /// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `ExcludeDiskId`.
         /// </summary>
         public InputList<string> DiskIds
         {
@@ -338,7 +338,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _excludeDiskIds;
 
         /// <summary>
-        /// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        /// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `DiskId`.
         /// </summary>
         public InputList<string> ExcludeDiskIds
         {
@@ -377,7 +377,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SnapshotGroupName { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

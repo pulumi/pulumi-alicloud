@@ -77,15 +77,15 @@ export class Project extends pulumi.CustomResource {
     }
 
     /**
-     * Comment of the datahub project. It cannot be longer than 255 characters.
+     * Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      */
     declare public /*out*/ readonly lastModifyTime: pulumi.Output<string>;
     /**
@@ -127,15 +127,15 @@ export class Project extends pulumi.CustomResource {
  */
 export interface ProjectState {
     /**
-     * Comment of the datahub project. It cannot be longer than 255 characters.
+     * Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      */
     lastModifyTime?: pulumi.Input<string | undefined>;
     /**
@@ -149,7 +149,7 @@ export interface ProjectState {
  */
 export interface ProjectArgs {
     /**
-     * Comment of the datahub project. It cannot be longer than 255 characters.
+     * Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      */
     comment?: pulumi.Input<string | undefined>;
     /**

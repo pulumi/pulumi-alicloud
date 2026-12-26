@@ -30,7 +30,7 @@ class VbrHaArgs:
         :param pulumi.Input[_builtins.str] peer_vbr_id: The instance ID of another VBR in The VBR switching group.
         :param pulumi.Input[_builtins.str] vbr_id: The VBR instance ID.
         :param pulumi.Input[_builtins.str] description: The description of the VBR switching group.
-               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value range:
                - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
                - *false** (default): Send a normal request and start the instance directly after passing the check.
@@ -74,7 +74,7 @@ class VbrHaArgs:
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the VBR switching group.
-        It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+        It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "description")
 
@@ -123,15 +123,15 @@ class _VbrHaState:
         """
         Input properties used for looking up and filtering VbrHa resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VBR.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VBR.
         :param pulumi.Input[_builtins.str] description: The description of the VBR switching group.
-               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value range:
                - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
                - *false** (default): Send a normal request and start the instance directly after passing the check.
         :param pulumi.Input[_builtins.str] peer_vbr_id: The instance ID of another VBR in The VBR switching group.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region to which the VBR belongs.
-        :param pulumi.Input[_builtins.str] status: Status of VBR switching Group
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region to which the VBR belongs.
+        :param pulumi.Input[_builtins.str] status: (String) Status of VBR switching Group
         :param pulumi.Input[_builtins.str] vbr_ha_name: VBR switch group name.
         :param pulumi.Input[_builtins.str] vbr_id: The VBR instance ID.
         """
@@ -156,7 +156,7 @@ class _VbrHaState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the VBR.
+        (String) The creation time of the VBR.
         """
         return pulumi.get(self, "create_time")
 
@@ -169,7 +169,7 @@ class _VbrHaState:
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the VBR switching group.
-        It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+        It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "description")
 
@@ -207,7 +207,7 @@ class _VbrHaState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region to which the VBR belongs.
+        (String) The ID of the region to which the VBR belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -219,7 +219,7 @@ class _VbrHaState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of VBR switching Group
+        (String) Status of VBR switching Group
         """
         return pulumi.get(self, "status")
 
@@ -338,7 +338,7 @@ class VbrHa(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the VBR switching group.
-               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value range:
                - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
                - *false** (default): Send a normal request and start the instance directly after passing the check.
@@ -489,15 +489,15 @@ class VbrHa(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VBR.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VBR.
         :param pulumi.Input[_builtins.str] description: The description of the VBR switching group.
-               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+               It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value range:
                - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
                - *false** (default): Send a normal request and start the instance directly after passing the check.
         :param pulumi.Input[_builtins.str] peer_vbr_id: The instance ID of another VBR in The VBR switching group.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region to which the VBR belongs.
-        :param pulumi.Input[_builtins.str] status: Status of VBR switching Group
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region to which the VBR belongs.
+        :param pulumi.Input[_builtins.str] status: (String) Status of VBR switching Group
         :param pulumi.Input[_builtins.str] vbr_ha_name: VBR switch group name.
         :param pulumi.Input[_builtins.str] vbr_id: The VBR instance ID.
         """
@@ -541,7 +541,7 @@ class VbrHa(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the VBR.
+        (String) The creation time of the VBR.
         """
         return pulumi.get(self, "create_time")
 
@@ -550,7 +550,7 @@ class VbrHa(pulumi.CustomResource):
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the VBR switching group.
-        It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
+        It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "description")
 
@@ -576,7 +576,7 @@ class VbrHa(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region to which the VBR belongs.
+        (String) The ID of the region to which the VBR belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -584,7 +584,7 @@ class VbrHa(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of VBR switching Group
+        (String) Status of VBR switching Group
         """
         return pulumi.get(self, "status")
 

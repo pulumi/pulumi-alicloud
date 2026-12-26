@@ -125,10 +125,10 @@ import (
 type Quota struct {
 	pulumi.CustomResourceState
 
-	// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+	// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
 	// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
 	CommodityCode pulumi.StringOutput `pulumi:"commodityCode"`
-	// Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+	// Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
 	// CU (minimum quota resource size is 50)
 	// ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
 	// autoRenew (whether to enable automatic renewal)
@@ -138,7 +138,7 @@ type Quota struct {
 	//
 	// > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
 	PartNickName pulumi.StringPtrOutput `pulumi:"partNickName"`
-	// Payment type. Valid values: Subscription/PayAsYouGo
+	// Payment type. Valid values: `Subscription`/`PayAsYouGo`
 	//
 	// > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
@@ -185,10 +185,10 @@ func GetQuota(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Quota resources.
 type quotaState struct {
-	// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+	// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
 	// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
 	CommodityCode *string `pulumi:"commodityCode"`
-	// Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+	// Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
 	// CU (minimum quota resource size is 50)
 	// ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
 	// autoRenew (whether to enable automatic renewal)
@@ -198,7 +198,7 @@ type quotaState struct {
 	//
 	// > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
 	PartNickName *string `pulumi:"partNickName"`
-	// Payment type. Valid values: Subscription/PayAsYouGo
+	// Payment type. Valid values: `Subscription`/`PayAsYouGo`
 	//
 	// > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
 	PaymentType *string `pulumi:"paymentType"`
@@ -210,10 +210,10 @@ type quotaState struct {
 }
 
 type QuotaState struct {
-	// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+	// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
 	// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
 	CommodityCode pulumi.StringPtrInput
-	// Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+	// Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
 	// CU (minimum quota resource size is 50)
 	// ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
 	// autoRenew (whether to enable automatic renewal)
@@ -223,7 +223,7 @@ type QuotaState struct {
 	//
 	// > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
 	PartNickName pulumi.StringPtrInput
-	// Payment type. Valid values: Subscription/PayAsYouGo
+	// Payment type. Valid values: `Subscription`/`PayAsYouGo`
 	//
 	// > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
 	PaymentType pulumi.StringPtrInput
@@ -245,10 +245,10 @@ func QuotaExists(ctx *pulumi.Context,
 }
 
 type quotaArgs struct {
-	// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+	// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
 	// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
 	CommodityCode string `pulumi:"commodityCode"`
-	// Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+	// Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
 	// CU (minimum quota resource size is 50)
 	// ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
 	// autoRenew (whether to enable automatic renewal)
@@ -258,7 +258,7 @@ type quotaArgs struct {
 	//
 	// > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
 	PartNickName *string `pulumi:"partNickName"`
-	// Payment type. Valid values: Subscription/PayAsYouGo
+	// Payment type. Valid values: `Subscription`/`PayAsYouGo`
 	//
 	// > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
 	PaymentType string `pulumi:"paymentType"`
@@ -271,10 +271,10 @@ type quotaArgs struct {
 
 // The set of arguments for constructing a Quota resource.
 type QuotaArgs struct {
-	// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+	// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
 	// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
 	CommodityCode pulumi.StringInput
-	// Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+	// Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
 	// CU (minimum quota resource size is 50)
 	// ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
 	// autoRenew (whether to enable automatic renewal)
@@ -284,7 +284,7 @@ type QuotaArgs struct {
 	//
 	// > **NOTE:** If PaymentType is PayAsYouGo, you do not need to fill it in
 	PartNickName pulumi.StringPtrInput
-	// Payment type. Valid values: Subscription/PayAsYouGo
+	// Payment type. Valid values: `Subscription`/`PayAsYouGo`
 	//
 	// > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
 	PaymentType pulumi.StringInput
@@ -382,13 +382,13 @@ func (o QuotaOutput) ToQuotaOutputWithContext(ctx context.Context) QuotaOutput {
 	return o
 }
 
-// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
 // - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
 func (o QuotaOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Quota) pulumi.StringOutput { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
-// Define quota rules when creating quotas, for example:{"CU":50,"ordTime":"1:Month","autoRenew":false}.
+// Define quota rules when creating quotas, for example:{"CU":50,"`ordTime`":"1:Month","autoRenew":false}.
 // CU (minimum quota resource size is 50)
 // ordTime 1:Month/Year (1 means quantity: Month/Year is the unit)
 // autoRenew (whether to enable automatic renewal)
@@ -404,7 +404,7 @@ func (o QuotaOutput) PartNickName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Quota) pulumi.StringPtrOutput { return v.PartNickName }).(pulumi.StringPtrOutput)
 }
 
-// Payment type. Valid values: Subscription/PayAsYouGo
+// Payment type. Valid values: `Subscription`/`PayAsYouGo`
 //
 // > **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `paymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
 func (o QuotaOutput) PaymentType() pulumi.StringOutput {

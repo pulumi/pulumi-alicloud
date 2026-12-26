@@ -32,14 +32,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the CEN instance was created.
+     * (String) The time when the CEN instance was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the CEN instance was created.
+     * @return (String) The time when the CEN instance was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -62,7 +62,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.98.0. New field &#39;cen_instance_name&#39; instead.
      * 
@@ -72,7 +72,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.98.0. New field &#39;cen_instance_name&#39; instead.
      * 
@@ -83,14 +83,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      * 
      */
     @Import(name="protectionLevel")
     private @Nullable Output<String> protectionLevel;
 
     /**
-     * @return The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * @return The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      * 
      */
     public Optional<Output<String>> protectionLevel() {
@@ -113,14 +113,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+     * (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+     * @return (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -199,7 +199,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the CEN instance was created.
+         * @param createTime (String) The time when the CEN instance was created.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the CEN instance was created.
+         * @param createTime (String) The time when the CEN instance was created.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
          * 
          * @return builder
          * 
@@ -255,7 +255,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protectionLevel The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+         * @param protectionLevel The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protectionLevel The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+         * @param protectionLevel The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+         * @param status (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+         * @param status (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
          * 
          * @return builder
          * 

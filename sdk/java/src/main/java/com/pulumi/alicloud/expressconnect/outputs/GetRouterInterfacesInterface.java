@@ -13,450 +13,458 @@ import java.util.Objects;
 @CustomType
 public final class GetRouterInterfacesInterface {
     /**
-     * @return The access point ID to which the VBR belongs.
+     * @return (String) The access point ID to which the VBR belongs.
      * 
      */
     private String accessPointId;
     /**
-     * @return The bandwidth of the resource.
+     * @return (Int) The bandwidth of the resource.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+     * @return (String) The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
      * 
      */
     private String businessStatus;
     /**
-     * @return The connected time of the resource.
+     * @return (String) The connected time of the resource.
      * 
      */
     private String connectedTime;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return The cross border of the resource.
+     * @return (Bool) The cross border of the resource.
      * 
      */
     private Boolean crossBorder;
     /**
-     * @return The description of the router interface.
+     * @return (String) The description of the router interface.
      * 
      */
     private String description;
     /**
-     * @return The end time of the resource.
+     * @return (String) The end time of the resource.
      * 
      */
     private String endTime;
     /**
-     * @return The has reservation data of the resource.
+     * @return (String) The has reservation data of the resource.
      * 
      */
     private String hasReservationData;
     /**
-     * @return The hc rate of the resource.
+     * @return (Int) The hc rate of the resource.
      * 
      */
     private Integer hcRate;
     /**
-     * @return The hc threshold of the resource.
+     * @return (String) The hc threshold of the resource.
      * 
      */
     private String hcThreshold;
     /**
-     * @return The health check source IP address, must be an unused IP within the local VPC.
+     * @return (String) The health check source IP address, must be an unused IP within the local VPC.
      * 
      */
     private String healthCheckSourceIp;
     /**
-     * @return The IP address for health screening purposes.
+     * @return (String) The IP address for health screening purposes.
      * 
      */
     private String healthCheckTargetIp;
+    /**
+     * @return (String) The ID of the router interface.
+     * 
+     */
     private String id;
     /**
-     * @return The Access point ID to which the other end belongs.
+     * @return (String) The Access point ID to which the other end belongs.
      * 
      */
     private String oppositeAccessPointId;
     /**
-     * @return The opposite bandwidth of the router on the other side.
+     * @return (Int) The opposite bandwidth of the router on the other side.
      * 
      */
     private Integer oppositeBandwidth;
     /**
-     * @return The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+     * @return (String) The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
      * 
      */
     private String oppositeInterfaceBusinessStatus;
     /**
-     * @return The Interface ID of the router at the other end.
+     * @return (String) The Interface ID of the router at the other end.
      * 
      */
     private String oppositeInterfaceId;
     /**
-     * @return The AliCloud account ID of the owner of the router interface on the other end.
+     * @return (String) The AliCloud account ID of the owner of the router interface on the other end.
      * 
      */
     private String oppositeInterfaceOwnerId;
     /**
-     * @return The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+     * @return (String) The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
      * 
      */
     private String oppositeInterfaceSpec;
     /**
-     * @return The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+     * @return (String) The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
      * 
      */
     private String oppositeInterfaceStatus;
     /**
-     * @return The geographical ID of the location of the receiving end of the connection.
+     * @return (String) The geographical ID of the location of the receiving end of the connection.
      * 
      */
     private String oppositeRegionId;
     /**
-     * @return The id of the router at the other end.
+     * @return (String) The id of the router at the other end.
      * 
      */
     private String oppositeRouterId;
     /**
-     * @return The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
+     * @return (String) The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
      * 
      */
     private String oppositeRouterType;
     /**
-     * @return The opposite vpc instance id of the router on the other side.
+     * @return (String) The opposite vpc instance id of the router on the other side.
      * 
      */
     private String oppositeVpcInstanceId;
     /**
-     * @return The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
+     * @return (String) The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
      * 
      */
     private String paymentType;
     /**
-     * @return The reservation active time of the resource.
+     * @return (String) The reservation active time of the resource.
      * 
      */
     private String reservationActiveTime;
     /**
-     * @return The reservation bandwidth of the resource.
+     * @return (String) The reservation bandwidth of the resource.
      * 
      */
     private String reservationBandwidth;
     /**
-     * @return The reservation internet charge type of the resource.
+     * @return (String) The reservation internet charge type of the resource.
      * 
      */
     private String reservationInternetChargeType;
     /**
-     * @return The reservation order type of the resource.
+     * @return (String) The reservation order type of the resource.
      * 
      */
     private String reservationOrderType;
     /**
-     * @return The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
+     * @return (String) The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
      * 
      */
     private String role;
     /**
-     * @return The router id associated with the router interface.
+     * @return (String) The router id associated with the router interface.
      * 
      */
     private String routerId;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String routerInterfaceId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String routerInterfaceName;
     /**
-     * @return The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
+     * @return (String) The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
      * 
      */
     private String routerType;
     /**
-     * @return The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+     * @return (String) The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
      * 
      */
     private String spec;
     /**
-     * @return The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+     * @return (String) The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
      * 
      */
     private String status;
     /**
-     * @return The vpc instance id of the resource.
+     * @return (String) The vpc instance id of the resource.
      * 
      */
     private String vpcInstanceId;
 
     private GetRouterInterfacesInterface() {}
     /**
-     * @return The access point ID to which the VBR belongs.
+     * @return (String) The access point ID to which the VBR belongs.
      * 
      */
     public String accessPointId() {
         return this.accessPointId;
     }
     /**
-     * @return The bandwidth of the resource.
+     * @return (Int) The bandwidth of the resource.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+     * @return (String) The businessStatus of the resource. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return The connected time of the resource.
+     * @return (String) The connected time of the resource.
      * 
      */
     public String connectedTime() {
         return this.connectedTime;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The cross border of the resource.
+     * @return (Bool) The cross border of the resource.
      * 
      */
     public Boolean crossBorder() {
         return this.crossBorder;
     }
     /**
-     * @return The description of the router interface.
+     * @return (String) The description of the router interface.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The end time of the resource.
+     * @return (String) The end time of the resource.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The has reservation data of the resource.
+     * @return (String) The has reservation data of the resource.
      * 
      */
     public String hasReservationData() {
         return this.hasReservationData;
     }
     /**
-     * @return The hc rate of the resource.
+     * @return (Int) The hc rate of the resource.
      * 
      */
     public Integer hcRate() {
         return this.hcRate;
     }
     /**
-     * @return The hc threshold of the resource.
+     * @return (String) The hc threshold of the resource.
      * 
      */
     public String hcThreshold() {
         return this.hcThreshold;
     }
     /**
-     * @return The health check source IP address, must be an unused IP within the local VPC.
+     * @return (String) The health check source IP address, must be an unused IP within the local VPC.
      * 
      */
     public String healthCheckSourceIp() {
         return this.healthCheckSourceIp;
     }
     /**
-     * @return The IP address for health screening purposes.
+     * @return (String) The IP address for health screening purposes.
      * 
      */
     public String healthCheckTargetIp() {
         return this.healthCheckTargetIp;
     }
+    /**
+     * @return (String) The ID of the router interface.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Access point ID to which the other end belongs.
+     * @return (String) The Access point ID to which the other end belongs.
      * 
      */
     public String oppositeAccessPointId() {
         return this.oppositeAccessPointId;
     }
     /**
-     * @return The opposite bandwidth of the router on the other side.
+     * @return (Int) The opposite bandwidth of the router on the other side.
      * 
      */
     public Integer oppositeBandwidth() {
         return this.oppositeBandwidth;
     }
     /**
-     * @return The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
+     * @return (String) The opposite interface business status of the router on the other side. Valid Values: `Normal`, `FinancialLocked`, `SecurityLocked`.
      * 
      */
     public String oppositeInterfaceBusinessStatus() {
         return this.oppositeInterfaceBusinessStatus;
     }
     /**
-     * @return The Interface ID of the router at the other end.
+     * @return (String) The Interface ID of the router at the other end.
      * 
      */
     public String oppositeInterfaceId() {
         return this.oppositeInterfaceId;
     }
     /**
-     * @return The AliCloud account ID of the owner of the router interface on the other end.
+     * @return (String) The AliCloud account ID of the owner of the router interface on the other end.
      * 
      */
     public String oppositeInterfaceOwnerId() {
         return this.oppositeInterfaceOwnerId;
     }
     /**
-     * @return The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+     * @return (String) The opposite interface spec of the router on the other side. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
      * 
      */
     public String oppositeInterfaceSpec() {
         return this.oppositeInterfaceSpec;
     }
     /**
-     * @return The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+     * @return (String) The opposite interface status of the router on the other side. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
      * 
      */
     public String oppositeInterfaceStatus() {
         return this.oppositeInterfaceStatus;
     }
     /**
-     * @return The geographical ID of the location of the receiving end of the connection.
+     * @return (String) The geographical ID of the location of the receiving end of the connection.
      * 
      */
     public String oppositeRegionId() {
         return this.oppositeRegionId;
     }
     /**
-     * @return The id of the router at the other end.
+     * @return (String) The id of the router at the other end.
      * 
      */
     public String oppositeRouterId() {
         return this.oppositeRouterId;
     }
     /**
-     * @return The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
+     * @return (String) The opposite router type of the router on the other side. Valid Values: `VRouter`, `VBR`.
      * 
      */
     public String oppositeRouterType() {
         return this.oppositeRouterType;
     }
     /**
-     * @return The opposite vpc instance id of the router on the other side.
+     * @return (String) The opposite vpc instance id of the router on the other side.
      * 
      */
     public String oppositeVpcInstanceId() {
         return this.oppositeVpcInstanceId;
     }
     /**
-     * @return The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
+     * @return (String) The payment methods for router interfaces. Valid Values: `PrePaid`, `PostPaid`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The reservation active time of the resource.
+     * @return (String) The reservation active time of the resource.
      * 
      */
     public String reservationActiveTime() {
         return this.reservationActiveTime;
     }
     /**
-     * @return The reservation bandwidth of the resource.
+     * @return (String) The reservation bandwidth of the resource.
      * 
      */
     public String reservationBandwidth() {
         return this.reservationBandwidth;
     }
     /**
-     * @return The reservation internet charge type of the resource.
+     * @return (String) The reservation internet charge type of the resource.
      * 
      */
     public String reservationInternetChargeType() {
         return this.reservationInternetChargeType;
     }
     /**
-     * @return The reservation order type of the resource.
+     * @return (String) The reservation order type of the resource.
      * 
      */
     public String reservationOrderType() {
         return this.reservationOrderType;
     }
     /**
-     * @return The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
+     * @return (String) The role of the router interface. Valid Values: `InitiatingSide`, `AcceptingSide`.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The router id associated with the router interface.
+     * @return (String) The router id associated with the router interface.
      * 
      */
     public String routerId() {
         return this.routerId;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String routerInterfaceId() {
         return this.routerInterfaceId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String routerInterfaceName() {
         return this.routerInterfaceName;
     }
     /**
-     * @return The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
+     * @return (String) The type of router associated with the router interface. Valid Values: `VRouter`, `VBR`.
      * 
      */
     public String routerType() {
         return this.routerType;
     }
     /**
-     * @return The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
+     * @return (String) The specification of the router interface. Valid Values: `Mini.2`, `Mini.5`, `Mini.5`, `Small.2`, `Small.5`, `Middle.1`, `Middle.2`, `Middle.5`, `Large.1`, `Large.2`, `Large.5`, `XLarge.1`, `Negative`.
      * 
      */
     public String spec() {
         return this.spec;
     }
     /**
-     * @return The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
+     * @return (String) The status of the resource. Valid Values: `Idle`, `AcceptingConnecting`, `Connecting`, `Activating`, `Active`, `Modifying`, `Deactivating`, `Inactive`, `Deleting`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The vpc instance id of the resource.
+     * @return (String) The vpc instance id of the resource.
      * 
      */
     public String vpcInstanceId() {

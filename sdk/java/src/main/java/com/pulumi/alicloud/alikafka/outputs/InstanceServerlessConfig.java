@@ -12,26 +12,30 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstanceServerlessConfig {
     /**
-     * @return The reserved capacity for publishing messages. The minimum value is `60`.
+     * @return The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
      * 
      */
     private @Nullable Integer reservedPublishCapacity;
     /**
-     * @return The reserved capacity for subscribing to message. The minimum value is `20`.
+     * @return The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+     * 
+     * &gt; **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` (&#34;Failed to create order&#34;), which does not say that the capacity is the cause.
      * 
      */
     private @Nullable Integer reservedSubscribeCapacity;
 
     private InstanceServerlessConfig() {}
     /**
-     * @return The reserved capacity for publishing messages. The minimum value is `60`.
+     * @return The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
      * 
      */
     public Optional<Integer> reservedPublishCapacity() {
         return Optional.ofNullable(this.reservedPublishCapacity);
     }
     /**
-     * @return The reserved capacity for subscribing to message. The minimum value is `20`.
+     * @return The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+     * 
+     * &gt; **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` (&#34;Failed to create order&#34;), which does not say that the capacity is the cause.
      * 
      */
     public Optional<Integer> reservedSubscribeCapacity() {

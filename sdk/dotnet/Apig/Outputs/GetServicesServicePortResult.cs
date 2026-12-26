@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetServicesServicePortResult
     {
         /// <summary>
-        /// Port name.
+        /// (String) Port name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Port number.
+        /// (Int) Port number.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Service protocol.
+        /// (String) Protocol TCP|UDP.
         /// </summary>
         public readonly string Protocol;
 

@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Hbr
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Integer("default", new()
+    ///     var defaultInteger = new Random.Integer("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -106,12 +106,12 @@ namespace Pulumi.AliCloud.Hbr
     ///     var defaultVault = new AliCloud.Hbr.Vault("default", new()
     ///     {
     ///         VaultType = "STANDARD",
-    ///         VaultName = $"example-value-{@default.Result}",
+    ///         VaultName = $"example-value-{defaultInteger.Result}",
     ///     });
     /// 
     ///     var defaultPolicy = new AliCloud.Hbr.Policy("default", new()
     ///     {
-    ///         PolicyName = $"example-value-{@default.Result}",
+    ///         PolicyName = $"example-value-{defaultInteger.Result}",
     ///         Rules = new[]
     ///         {
     ///             new AliCloud.Hbr.Inputs.PolicyRuleArgs
@@ -121,25 +121,63 @@ namespace Pulumi.AliCloud.Hbr
     ///                 Schedule = "I|1631685600|P1D",
     ///                 Retention = 7,
     ///                 ArchiveDays = 0,
-    ///                 VaultId = defaultVault.Id,
     ///             },
     ///         },
     ///         PolicyDescription = "policy example",
     ///     });
     /// 
+    ///     var @default = AliCloud.GetZones.Invoke(new()
+    ///     {
+    ///         AvailableResourceCreation = "Instance",
+    ///     });
+    /// 
+    ///     var defaultGetImages = AliCloud.Ecs.GetImages.Invoke(new()
+    ///     {
+    ///         NameRegex = "^aliyun_2_1903_x64_20G_alibase",
+    ///         MostRecent = true,
+    ///         Owners = "system",
+    ///     });
+    /// 
+    ///     var defaultGetInstanceTypes = AliCloud.Ecs.GetInstanceTypes.Invoke(new()
+    ///     {
+    ///         AvailabilityZone = @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///         InstanceTypeFamily = "ecs.g7",
+    ///         SystemDiskCategory = "cloud_essd",
+    ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
+    ///     });
+    /// 
+    ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
+    ///     {
+    ///         VpcName = $"example-value-{defaultInteger.Result}",
+    ///         CidrBlock = "172.16.0.0/12",
+    ///     });
+    /// 
+    ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
+    ///     {
+    ///         VswitchName = $"example-value-{defaultInteger.Result}",
+    ///         CidrBlock = "172.16.0.0/24",
+    ///         ZoneId = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),
+    ///         VpcId = defaultNetwork.Id,
+    ///     });
+    /// 
+    ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
+    ///     {
+    ///         SecurityGroupName = $"example-value-{defaultInteger.Result}",
+    ///         VpcId = defaultNetwork.Id,
+    ///     });
+    /// 
     ///     var defaultInstance = new AliCloud.Ecs.Instance("default", new()
     ///     {
-    ///         InstanceName = $"example-value-{@default.Result}",
-    ///         InstanceType = "ecs.g7.large",
-    ///         ImageId = "aliyun_2_1903_x64_7h_cor_4.0.40_alibase",
-    ///         SystemDisk = new[]
+    ///         InstanceName = $"example-value-{defaultInteger.Result}",
+    ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
+    ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
+    ///         VswitchId = defaultSwitch.Id,
+    ///         SecurityGroups = new[]
     ///         {
-    ///             
-    ///             {
-    ///                 { "category", "cloud_essd" },
-    ///                 { "size", "40" },
-    ///             },
+    ///             defaultSecurityGroup.Id,
     ///         },
+    ///         SystemDiskCategory = "cloud_essd",
+    ///         SystemDiskSize = 40,
     ///     });
     /// 
     ///     var defaultPolicyBinding = new AliCloud.Hbr.PolicyBinding("default", new()
@@ -167,6 +205,63 @@ namespace Pulumi.AliCloud.Hbr
     /// });
     /// ```
     /// 
+    /// CPFS Agentless Backup
+    /// 
+    /// This example binds an existing CPFS for Lingjun file system to an HBR policy. Set `CpfsFileSystemId` to the `bmcpfs-*` file system ID.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// using Random = Pulumi.Random;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     // The ID of an existing CPFS for Lingjun file system, for example bmcpfs-*.
+    ///     var cpfsFileSystemId = config.Require("cpfsFileSystemId");
+    ///     var name = config.Get("name") ?? "terraform-example-cpfs";
+    ///     var @default = new Random.Integer("default", new()
+    ///     {
+    ///         Max = 99999,
+    ///         Min = 10000,
+    ///     });
+    /// 
+    ///     var defaultVault = new AliCloud.Hbr.Vault("default", new()
+    ///     {
+    ///         VaultType = "STANDARD",
+    ///         VaultName = $"{name}-{@default.Result}",
+    ///     });
+    /// 
+    ///     var defaultPolicy = new AliCloud.Hbr.Policy("default", new()
+    ///     {
+    ///         PolicyName = $"{name}-{@default.Result}",
+    ///         Rules = new[]
+    ///         {
+    ///             new AliCloud.Hbr.Inputs.PolicyRuleArgs
+    ///             {
+    ///                 RuleType = "BACKUP",
+    ///                 BackupType = "COMPLETE",
+    ///                 Schedule = "I|1631685600|P1D",
+    ///                 Retention = 7,
+    ///                 ArchiveDays = 0,
+    ///                 VaultId = defaultVault.Id,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var defaultPolicyBinding = new AliCloud.Hbr.PolicyBinding("default", new()
+    ///     {
+    ///         SourceType = "CPFS",
+    ///         PolicyId = defaultPolicy.Id,
+    ///         DataSourceId = cpfsFileSystemId,
+    ///         Source = "[\"/\"]",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
     /// ## Import
@@ -187,7 +282,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<Outputs.PolicyBindingAdvancedOptions> AdvancedOptions { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -199,7 +294,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> CrossAccountRoleName { get; private set; } = null!;
 
         /// <summary>
-        /// Cross-account type, supported
+        /// Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         /// </summary>
         [Output("crossAccountType")]
         public Output<string> CrossAccountType { get; private set; } = null!;
@@ -211,7 +306,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<int?> CrossAccountUserId { get; private set; } = null!;
 
         /// <summary>
-        /// The data source ID.
+        /// The data source ID. When `SourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
         /// </summary>
         [Output("dataSourceId")]
         public Output<string> DataSourceId { get; private set; } = null!;
@@ -225,13 +320,13 @@ namespace Pulumi.AliCloud.Hbr
         public Output<bool?> Disabled { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+        /// This parameter is supported when `SourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.log"]`.
         /// </summary>
         [Output("exclude")]
         public Output<string?> Exclude { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+        /// This parameter is supported when `SourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.txt"]`.
         /// </summary>
         [Output("include")]
         public Output<string?> Include { get; private set; } = null!;
@@ -249,7 +344,7 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> PolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+        /// The backup source. When `SourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `SourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `["/"]`.
         /// </summary>
         [Output("source")]
         public Output<string?> Source { get; private set; } = null!;
@@ -262,6 +357,7 @@ namespace Pulumi.AliCloud.Hbr
         /// - `ECS_FILE`: indicates that the ECS file is backed up.
         /// - `File`: indicates a local File backup.
         /// - `OTS`: indicates the Tablestore backup.
+        /// - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
         /// </summary>
         [Output("sourceType")]
         public Output<string> SourceType { get; private set; } = null!;
@@ -331,7 +427,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// Cross-account type, supported
+        /// Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         /// </summary>
         [Input("crossAccountType")]
         public Input<string>? CrossAccountType { get; set; }
@@ -343,7 +439,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<int>? CrossAccountUserId { get; set; }
 
         /// <summary>
-        /// The data source ID.
+        /// The data source ID. When `SourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
         /// </summary>
         [Input("dataSourceId")]
         public Input<string>? DataSourceId { get; set; }
@@ -357,13 +453,13 @@ namespace Pulumi.AliCloud.Hbr
         public Input<bool>? Disabled { get; set; }
 
         /// <summary>
-        /// This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+        /// This parameter is supported when `SourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.log"]`.
         /// </summary>
         [Input("exclude")]
         public Input<string>? Exclude { get; set; }
 
         /// <summary>
-        /// This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+        /// This parameter is supported when `SourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.txt"]`.
         /// </summary>
         [Input("include")]
         public Input<string>? Include { get; set; }
@@ -381,7 +477,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? PolicyId { get; set; }
 
         /// <summary>
-        /// When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+        /// The backup source. When `SourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `SourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `["/"]`.
         /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
@@ -394,6 +490,7 @@ namespace Pulumi.AliCloud.Hbr
         /// - `ECS_FILE`: indicates that the ECS file is backed up.
         /// - `File`: indicates a local File backup.
         /// - `OTS`: indicates the Tablestore backup.
+        /// - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }
@@ -419,7 +516,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<Inputs.PolicyBindingAdvancedOptionsGetArgs>? AdvancedOptions { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -431,7 +528,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// Cross-account type, supported
+        /// Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         /// </summary>
         [Input("crossAccountType")]
         public Input<string>? CrossAccountType { get; set; }
@@ -443,7 +540,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<int>? CrossAccountUserId { get; set; }
 
         /// <summary>
-        /// The data source ID.
+        /// The data source ID. When `SourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
         /// </summary>
         [Input("dataSourceId")]
         public Input<string>? DataSourceId { get; set; }
@@ -457,13 +554,13 @@ namespace Pulumi.AliCloud.Hbr
         public Input<bool>? Disabled { get; set; }
 
         /// <summary>
-        /// This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+        /// This parameter is supported when `SourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.log"]`.
         /// </summary>
         [Input("exclude")]
         public Input<string>? Exclude { get; set; }
 
         /// <summary>
-        /// This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+        /// This parameter is supported when `SourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.txt"]`.
         /// </summary>
         [Input("include")]
         public Input<string>? Include { get; set; }
@@ -481,7 +578,7 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? PolicyId { get; set; }
 
         /// <summary>
-        /// When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+        /// The backup source. When `SourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `SourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `["/"]`.
         /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
@@ -494,6 +591,7 @@ namespace Pulumi.AliCloud.Hbr
         /// - `ECS_FILE`: indicates that the ECS file is backed up.
         /// - `File`: indicates a local File backup.
         /// - `OTS`: indicates the Tablestore backup.
+        /// - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }

@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetParameterGroupsResult {
     /**
-     * @return The type of the database engine.
+     * @return (String) The type of the database engine.
      * 
      */
     private @Nullable String dbType;
     /**
-     * @return The version number of the database engine.
+     * @return (String) The version number of the database engine.
      * 
      */
     private @Nullable String dbVersion;
     /**
-     * @return A list of PolarDB Parameter Groups. Each element contains the following attributes:
+     * @return A list of PolarDB Parameter Groups.
      * 
      */
     private List<GetParameterGroupsGroup> groups;
@@ -37,7 +37,7 @@ public final class GetParameterGroupsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Parameter Group names.
+     * @return (List) A list of Parameter Group names.
      * 
      */
     private List<String> names;
@@ -45,21 +45,21 @@ public final class GetParameterGroupsResult {
 
     private GetParameterGroupsResult() {}
     /**
-     * @return The type of the database engine.
+     * @return (String) The type of the database engine.
      * 
      */
     public Optional<String> dbType() {
         return Optional.ofNullable(this.dbType);
     }
     /**
-     * @return The version number of the database engine.
+     * @return (String) The version number of the database engine.
      * 
      */
     public Optional<String> dbVersion() {
         return Optional.ofNullable(this.dbVersion);
     }
     /**
-     * @return A list of PolarDB Parameter Groups. Each element contains the following attributes:
+     * @return A list of PolarDB Parameter Groups.
      * 
      */
     public List<GetParameterGroupsGroup> groups() {
@@ -79,7 +79,7 @@ public final class GetParameterGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Parameter Group names.
+     * @return (List) A list of Parameter Group names.
      * 
      */
     public List<String> names() {

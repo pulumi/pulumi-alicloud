@@ -79,7 +79,7 @@ export class WorkspaceWorkspace extends pulumi.CustomResource {
     }
 
     /**
-     * The UTC time when the workspace is created. The time format is ISO8601.
+     * (String) The UTC time when the workspace is created. The time format is ISO8601.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -101,7 +101,7 @@ export class WorkspaceWorkspace extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Workspace state, possible values:
+     * (String) Workspace state, possible values:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -161,7 +161,7 @@ export class WorkspaceWorkspace extends pulumi.CustomResource {
  */
 export interface WorkspaceWorkspaceState {
     /**
-     * The UTC time when the workspace is created. The time format is ISO8601.
+     * (String) The UTC time when the workspace is created. The time format is ISO8601.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -183,7 +183,7 @@ export interface WorkspaceWorkspaceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Workspace state, possible values:
+     * (String) Workspace state, possible values:
      */
     status?: pulumi.Input<string | undefined>;
     /**

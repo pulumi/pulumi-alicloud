@@ -42,7 +42,7 @@ class GetResourceDirectoriesResult:
     @pulumi.getter
     def directories(self) -> Sequence['outputs.GetResourceDirectoriesDirectoryResult']:
         """
-        A list of resource directories. Each element contains the following attributes:
+        A list of resource directories.
         """
         return pulumi.get(self, "directories")
 
@@ -76,7 +76,7 @@ def get_resource_directories(output_file: Optional[_builtins.str] = None,
     """
     This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0+.
 
     ## Example Usage
 
@@ -105,7 +105,7 @@ def get_resource_directories_output(output_file: pulumi.Input[Optional[_builtins
     """
     This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0+.
 
     ## Example Usage
 

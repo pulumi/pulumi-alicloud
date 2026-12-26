@@ -14,9 +14,13 @@ import java.util.Objects;
 
 @CustomType
 public final class GetTablesTable {
+    /**
+     * @return The property of `TableMeta` which indicates the structure information of a table.
+     * 
+     */
     private List<GetTablesTableDefinedColumn> definedColumns;
     /**
-     * @return ID of the table. The value is `&lt;instance_name&gt;:&lt;table_name&gt;`.
+     * @return (String) ID of the table. The value is `&lt;instance_name&gt;:&lt;table_name&gt;`.
      * 
      */
     private String id;
@@ -26,7 +30,7 @@ public final class GetTablesTable {
      */
     private String instanceName;
     /**
-     * @return The maximum number of versions stored in this table.
+     * @return (Int) The maximum number of versions stored in this table.
      * 
      */
     private Integer maxVersion;
@@ -36,22 +40,26 @@ public final class GetTablesTable {
      */
     private List<GetTablesTablePrimaryKey> primaryKeys;
     /**
-     * @return The table name of the OTS which could not be changed.
+     * @return (String) The table name of the OTS which could not be changed.
      * 
      */
     private String tableName;
     /**
-     * @return The retention time of data stored in this table.
+     * @return (Int) The retention time of data stored in this table.
      * 
      */
     private Integer timeToLive;
 
     private GetTablesTable() {}
+    /**
+     * @return The property of `TableMeta` which indicates the structure information of a table.
+     * 
+     */
     public List<GetTablesTableDefinedColumn> definedColumns() {
         return this.definedColumns;
     }
     /**
-     * @return ID of the table. The value is `&lt;instance_name&gt;:&lt;table_name&gt;`.
+     * @return (String) ID of the table. The value is `&lt;instance_name&gt;:&lt;table_name&gt;`.
      * 
      */
     public String id() {
@@ -65,7 +73,7 @@ public final class GetTablesTable {
         return this.instanceName;
     }
     /**
-     * @return The maximum number of versions stored in this table.
+     * @return (Int) The maximum number of versions stored in this table.
      * 
      */
     public Integer maxVersion() {
@@ -79,14 +87,14 @@ public final class GetTablesTable {
         return this.primaryKeys;
     }
     /**
-     * @return The table name of the OTS which could not be changed.
+     * @return (String) The table name of the OTS which could not be changed.
      * 
      */
     public String tableName() {
         return this.tableName;
     }
     /**
-     * @return The retention time of data stored in this table.
+     * @return (Int) The retention time of data stored in this table.
      * 
      */
     public Integer timeToLive() {

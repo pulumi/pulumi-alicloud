@@ -96,11 +96,15 @@ export class SupabaseProject extends pulumi.CustomResource {
      */
     declare public readonly accountPassword: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * cloud disk performance level
+     * The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      */
     declare public readonly diskPerformanceLevel: pulumi.Output<string>;
     /**
@@ -111,11 +115,11 @@ export class SupabaseProject extends pulumi.CustomResource {
      */
     declare public readonly projectName: pulumi.Output<string>;
     /**
-     * The performance level of the Supabase instance.
+     * The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      */
     declare public readonly projectSpec: pulumi.Output<string>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -123,7 +127,7 @@ export class SupabaseProject extends pulumi.CustomResource {
      */
     declare public readonly securityIpLists: pulumi.Output<string[]>;
     /**
-     * The status of the Supabase instance.
+     * (String) The status of the Supabase instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -223,11 +227,15 @@ export interface SupabaseProjectState {
      */
     accountPassword?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * cloud disk performance level
+     * The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      */
     diskPerformanceLevel?: pulumi.Input<string | undefined>;
     /**
@@ -238,11 +246,11 @@ export interface SupabaseProjectState {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
-     * The performance level of the Supabase instance.
+     * The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      */
     projectSpec?: pulumi.Input<string | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -250,7 +258,7 @@ export interface SupabaseProjectState {
      */
     securityIpLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the Supabase instance.
+     * (String) The status of the Supabase instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -283,7 +291,11 @@ export interface SupabaseProjectArgs {
      */
     accountPassword: pulumi.Input<string>;
     /**
-     * cloud disk performance level
+     * The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      */
     diskPerformanceLevel?: pulumi.Input<string | undefined>;
     /**
@@ -294,7 +306,7 @@ export interface SupabaseProjectArgs {
      */
     projectName: pulumi.Input<string>;
     /**
-     * The performance level of the Supabase instance.
+     * The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      */
     projectSpec: pulumi.Input<string>;
     /**

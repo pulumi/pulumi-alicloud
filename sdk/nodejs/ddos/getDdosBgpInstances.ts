@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in v1.183.0+ .
+ * > **NOTE:** Available since v1.183.0+ .
  *
  * ## Example Usage
  *
@@ -75,16 +75,16 @@ export interface GetDdosBgpInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of instance IDs.
+     * (List) A list of instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of apis. Each element contains the following attributes:
+     * A list of apis.
      */
     readonly instances: outputs.ddos.GetDdosBgpInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of instance names.
+     * (List) A list of instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -92,7 +92,7 @@ export interface GetDdosBgpInstancesResult {
 /**
  * This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in v1.183.0+ .
+ * > **NOTE:** Available since v1.183.0+ .
  *
  * ## Example Usage
  *

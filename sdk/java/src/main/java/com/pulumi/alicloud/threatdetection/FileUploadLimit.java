@@ -68,7 +68,7 @@ import javax.annotation.Nullable;
  * Threat Detection File Upload Limit can be imported using the id, e.g.
  * 
  * ```sh
- * $ terraform import alicloud_threat_detection_file_upload_limit.example 
+ * $ terraform import alicloud_threat_detection_file_upload_limit.example
  * ```
  * 
  */

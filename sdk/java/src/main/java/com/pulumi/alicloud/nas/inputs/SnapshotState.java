@@ -79,14 +79,14 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the snapshot.
+     * @return (String) The status of the snapshot.
      * 
      */
     public Optional<Output<String>> status() {
@@ -208,7 +208,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the snapshot.
+         * @param status (String) The status of the snapshot.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the snapshot.
+         * @param status (String) The status of the snapshot.
          * 
          * @return builder
          * 

@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> AccessGroup { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the access point.
+        /// (String) The ID of the access point.
         /// </summary>
         [Output("accessPointId")]
         public Output<string> AccessPointId { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<string?> AccessPointName { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the access point was created.
+        /// (String) The time when the access point was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<Outputs.AccessPointPosixUser> PosixUser { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.254.0) The region ID.
+        /// (String, Available since v1.254.0) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<Outputs.AccessPointRootPathPermission> RootPathPermission { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the access point.
+        /// (String) The status of the access point.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -302,7 +302,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? AccessGroup { get; set; }
 
         /// <summary>
-        /// The ID of the access point.
+        /// (String) The ID of the access point.
         /// </summary>
         [Input("accessPointId")]
         public Input<string>? AccessPointId { get; set; }
@@ -314,7 +314,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? AccessPointName { get; set; }
 
         /// <summary>
-        /// The time when the access point was created.
+        /// (String) The time when the access point was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -338,7 +338,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<Inputs.AccessPointPosixUserGetArgs>? PosixUser { get; set; }
 
         /// <summary>
-        /// (Available since v1.254.0) The region ID.
+        /// (String, Available since v1.254.0) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -356,7 +356,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<Inputs.AccessPointRootPathPermissionGetArgs>? RootPathPermission { get; set; }
 
         /// <summary>
-        /// The status of the access point.
+        /// (String) The status of the access point.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Hbr
     public partial class Policy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Policy creation time
+        /// (String) Policy creation time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class PolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Policy creation time
+        /// (String) Policy creation time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

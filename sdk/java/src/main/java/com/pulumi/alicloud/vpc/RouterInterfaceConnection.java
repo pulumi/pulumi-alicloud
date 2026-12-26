@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
  * 
- * &gt; **NOTE:** Please remember to add a `dependsOn` clause in the router interface connection from the InitiatingSide to the AcceptingSide, because the connection from the AcceptingSide to the InitiatingSide must be done first.
+ * &gt; **NOTE:** The router interface connection from the InitiatingSide to the AcceptingSide must reference the AcceptingSide connection, because the connection from the AcceptingSide to the InitiatingSide must be established first.
  * 
  * ## Example Usage
  * 
@@ -43,7 +43,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.vpc.RouterInterfaceArgs;
  * import com.pulumi.alicloud.vpc.RouterInterfaceConnection;
  * import com.pulumi.alicloud.vpc.RouterInterfaceConnectionArgs;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -98,11 +97,9 @@ import javax.annotation.Nullable;
  * 
  *         // A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
  *         var fooRouterInterfaceConnection = new RouterInterfaceConnection("fooRouterInterfaceConnection", RouterInterfaceConnectionArgs.builder()
- *             .interfaceId(initiate.id())
+ *             .interfaceId(barRouterInterfaceConnection.oppositeInterfaceId())
  *             .oppositeInterfaceId(opposite.id())
- *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(barRouterInterfaceConnection)
- *                 .build());
+ *             .build());
  * 
  *     }
  * }
@@ -137,49 +134,49 @@ public class RouterInterfaceConnection extends com.pulumi.resources.CustomResour
         return this.interfaceId;
     }
     /**
-     * Another side router interface ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account.
+     * Another side router interface ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account.
      * 
      */
     @Export(name="oppositeInterfaceId", refs={String.class}, tree="[0]")
     private Output<String> oppositeInterfaceId;
 
     /**
-     * @return Another side router interface ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account.
+     * @return Another side router interface ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account.
      * 
      */
     public Output<String> oppositeInterfaceId() {
         return this.oppositeInterfaceId;
     }
     /**
-     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. Default to Provider account_id.
+     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. When omitted, the Provider `accountId` is used.
      * 
      */
     @Export(name="oppositeInterfaceOwnerId", refs={String.class}, tree="[0]")
     private Output<String> oppositeInterfaceOwnerId;
 
     /**
-     * @return Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. Default to Provider account_id.
+     * @return Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. When omitted, the Provider `accountId` is used.
      * 
      */
     public Output<String> oppositeInterfaceOwnerId() {
         return this.oppositeInterfaceOwnerId;
     }
     /**
-     * Another side router ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * Another side router ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified.
      * 
      */
     @Export(name="oppositeRouterId", refs={String.class}, tree="[0]")
     private Output<String> oppositeRouterId;
 
     /**
-     * @return Another side router ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * @return Another side router ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified.
      * 
      */
     public Output<String> oppositeRouterId() {
         return this.oppositeRouterId;
     }
     /**
-     * Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified. Default Value: `VRouter`.
      * 
      * &gt; **NOTE:** The value of &#34;oppositeInterfaceOwnerId&#34; or &#34;accountId&#34; must be main account and not be sub account.
      * 
@@ -188,7 +185,7 @@ public class RouterInterfaceConnection extends com.pulumi.resources.CustomResour
     private Output</* @Nullable */ String> oppositeRouterType;
 
     /**
-     * @return Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * @return Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified. Default Value: `VRouter`.
      * 
      * &gt; **NOTE:** The value of &#34;oppositeInterfaceOwnerId&#34; or &#34;accountId&#34; must be main account and not be sub account.
      * 

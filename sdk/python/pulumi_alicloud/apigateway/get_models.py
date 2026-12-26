@@ -63,7 +63,7 @@ class GetModelsResult:
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The group of the model belongs to.
+        (String) The group of the model belongs to.
         """
         return pulumi.get(self, "group_id")
 
@@ -84,7 +84,7 @@ class GetModelsResult:
     @pulumi.getter(name="modelName")
     def model_name(self) -> Optional[_builtins.str]:
         """
-        The name of the Model.
+        (String) The name of the Model.
         """
         return pulumi.get(self, "model_name")
 
@@ -92,7 +92,7 @@ class GetModelsResult:
     @pulumi.getter
     def models(self) -> Sequence['outputs.GetModelsModelResult']:
         """
-        A list of Api Gateway Models. Each element contains the following attributes:
+        A list of Api Gateway Models.
         """
         return pulumi.get(self, "models")
 
@@ -105,7 +105,7 @@ class GetModelsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Model names.
+        (List) A list of Model names.
         """
         return pulumi.get(self, "names")
 
@@ -154,7 +154,7 @@ def get_models(group_id: Optional[_builtins.str] = None,
     """
     This data source provides the Api Gateway Models of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0.
 
     ## Example Usage
 
@@ -211,7 +211,7 @@ def get_models_output(group_id: pulumi.Input[Optional[_builtins.str]] = None,
     """
     This data source provides the Api Gateway Models of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.187.0+.
+    > **NOTE:** Available since v1.187.0.
 
     ## Example Usage
 

@@ -89,63 +89,50 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Cipher suite group. Default is all cipher suites. Possible values:
-        /// - all: All cipher suites.
-        /// - strict: Strong cipher suites.
-        /// - custom: Custom cipher suites.
         /// </summary>
         [Output("ciphersuiteGroup")]
         public Output<string?> CiphersuiteGroup { get; private set; } = null!;
 
         /// <summary>
-        /// ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+        /// (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
         /// </summary>
         [Output("configId")]
         public Output<int> ConfigId { get; private set; } = null!;
 
         /// <summary>
         /// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Output("http2")]
         public Output<string?> Http2 { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enable HTTP3, which is enabled by default. The value can be:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Output("http3")]
         public Output<string?> Http3 { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enable HTTPS. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Output("https")]
         public Output<string?> Https { get; private set; } = null!;
 
         /// <summary>
         /// Indicates whether OCSP is enabled. Default is off. Possible values:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Output("ocspStapling")]
         public Output<string?> OcspStapling { get; private set; } = null!;
 
         /// <summary>
         /// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-        /// -  Match all incoming requests: value set to true
-        /// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+        /// - Match all incoming requests: value set to true
+        /// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
         /// </summary>
         [Output("rule")]
         public Output<string?> Rule { get; private set; } = null!;
 
         /// <summary>
         /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        /// - on: open.
-        /// - off: close.
         /// </summary>
         [Output("ruleEnable")]
         public Output<string?> RuleEnable { get; private set; } = null!;
@@ -163,39 +150,31 @@ namespace Pulumi.AliCloud.Esa
         public Output<int> Sequence { get; private set; } = null!;
 
         /// <summary>
-        /// Site ID, which can be obtained by calling the ListSites interface.
+        /// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         /// </summary>
         [Output("siteId")]
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enable TLS1.0. Default is disabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Output("tls10")]
         public Output<string?> Tls10 { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enable TLS1.1. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Output("tls11")]
         public Output<string?> Tls11 { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enable TLS1.2. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Output("tls12")]
         public Output<string?> Tls12 { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enable TLS1.3. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Output("tls13")]
         public Output<string?> Tls13 { get; private set; } = null!;
@@ -254,57 +233,44 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Cipher suite group. Default is all cipher suites. Possible values:
-        /// - all: All cipher suites.
-        /// - strict: Strong cipher suites.
-        /// - custom: Custom cipher suites.
         /// </summary>
         [Input("ciphersuiteGroup")]
         public Input<string>? CiphersuiteGroup { get; set; }
 
         /// <summary>
         /// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Input("http2")]
         public Input<string>? Http2 { get; set; }
 
         /// <summary>
         /// Whether to enable HTTP3, which is enabled by default. The value can be:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Input("http3")]
         public Input<string>? Http3 { get; set; }
 
         /// <summary>
         /// Whether to enable HTTPS. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("https")]
         public Input<string>? Https { get; set; }
 
         /// <summary>
         /// Indicates whether OCSP is enabled. Default is off. Possible values:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Input("ocspStapling")]
         public Input<string>? OcspStapling { get; set; }
 
         /// <summary>
         /// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-        /// -  Match all incoming requests: value set to true
-        /// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+        /// - Match all incoming requests: value set to true
+        /// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
         /// </summary>
         [Input("rule")]
         public Input<string>? Rule { get; set; }
 
         /// <summary>
         /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        /// - on: open.
-        /// - off: close.
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }
@@ -322,39 +288,31 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? Sequence { get; set; }
 
         /// <summary>
-        /// Site ID, which can be obtained by calling the ListSites interface.
+        /// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         /// </summary>
         [Input("siteId", required: true)]
         public Input<string> SiteId { get; set; } = null!;
 
         /// <summary>
         /// Whether to enable TLS1.0. Default is disabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls10")]
         public Input<string>? Tls10 { get; set; }
 
         /// <summary>
         /// Whether to enable TLS1.1. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls11")]
         public Input<string>? Tls11 { get; set; }
 
         /// <summary>
         /// Whether to enable TLS1.2. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls12")]
         public Input<string>? Tls12 { get; set; }
 
         /// <summary>
         /// Whether to enable TLS1.3. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls13")]
         public Input<string>? Tls13 { get; set; }
@@ -375,63 +333,50 @@ namespace Pulumi.AliCloud.Esa
 
         /// <summary>
         /// Cipher suite group. Default is all cipher suites. Possible values:
-        /// - all: All cipher suites.
-        /// - strict: Strong cipher suites.
-        /// - custom: Custom cipher suites.
         /// </summary>
         [Input("ciphersuiteGroup")]
         public Input<string>? CiphersuiteGroup { get; set; }
 
         /// <summary>
-        /// ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+        /// (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }
 
         /// <summary>
         /// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Input("http2")]
         public Input<string>? Http2 { get; set; }
 
         /// <summary>
         /// Whether to enable HTTP3, which is enabled by default. The value can be:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Input("http3")]
         public Input<string>? Http3 { get; set; }
 
         /// <summary>
         /// Whether to enable HTTPS. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("https")]
         public Input<string>? Https { get; set; }
 
         /// <summary>
         /// Indicates whether OCSP is enabled. Default is off. Possible values:
-        /// - on: Enabled.
-        /// - off: Disabled.
         /// </summary>
         [Input("ocspStapling")]
         public Input<string>? OcspStapling { get; set; }
 
         /// <summary>
         /// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-        /// -  Match all incoming requests: value set to true
-        /// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+        /// - Match all incoming requests: value set to true
+        /// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
         /// </summary>
         [Input("rule")]
         public Input<string>? Rule { get; set; }
 
         /// <summary>
         /// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-        /// - on: open.
-        /// - off: close.
         /// </summary>
         [Input("ruleEnable")]
         public Input<string>? RuleEnable { get; set; }
@@ -449,39 +394,31 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? Sequence { get; set; }
 
         /// <summary>
-        /// Site ID, which can be obtained by calling the ListSites interface.
+        /// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
         /// </summary>
         [Input("siteId")]
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
         /// Whether to enable TLS1.0. Default is disabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls10")]
         public Input<string>? Tls10 { get; set; }
 
         /// <summary>
         /// Whether to enable TLS1.1. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls11")]
         public Input<string>? Tls11 { get; set; }
 
         /// <summary>
         /// Whether to enable TLS1.2. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls12")]
         public Input<string>? Tls12 { get; set; }
 
         /// <summary>
         /// Whether to enable TLS1.3. Default is enabled. Possible values:
-        /// - on: Enable.
-        /// - off: Disable.
         /// </summary>
         [Input("tls13")]
         public Input<string>? Tls13 { get; set; }

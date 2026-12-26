@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.oss.outputs;
 
+import com.pulumi.alicloud.oss.outputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker;
 import com.pulumi.alicloud.oss.outputs.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects;
 import com.pulumi.core.annotations.CustomType;
 import java.util.Objects;
@@ -12,12 +13,24 @@ import javax.annotation.Nullable;
 @CustomType
 public final class BucketReplicationSourceSelectionCriteria {
     /**
+     * @return Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+     * 
+     */
+    private @Nullable BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker incrementalDeleteMarker;
+    /**
      * @return Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
      * 
      */
     private @Nullable BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects sseKmsEncryptedObjects;
 
     private BucketReplicationSourceSelectionCriteria() {}
+    /**
+     * @return Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+     * 
+     */
+    public Optional<BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker> incrementalDeleteMarker() {
+        return Optional.ofNullable(this.incrementalDeleteMarker);
+    }
     /**
      * @return Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
      * 
@@ -35,13 +48,21 @@ public final class BucketReplicationSourceSelectionCriteria {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker incrementalDeleteMarker;
         private @Nullable BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects sseKmsEncryptedObjects;
         public Builder() {}
         public Builder(BucketReplicationSourceSelectionCriteria defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.incrementalDeleteMarker = defaults.incrementalDeleteMarker;
     	      this.sseKmsEncryptedObjects = defaults.sseKmsEncryptedObjects;
         }
 
+        @CustomType.Setter
+        public Builder incrementalDeleteMarker(@Nullable BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker incrementalDeleteMarker) {
+
+            this.incrementalDeleteMarker = incrementalDeleteMarker;
+            return this;
+        }
         @CustomType.Setter
         public Builder sseKmsEncryptedObjects(@Nullable BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects sseKmsEncryptedObjects) {
 
@@ -50,6 +71,7 @@ public final class BucketReplicationSourceSelectionCriteria {
         }
         public BucketReplicationSourceSelectionCriteria build() {
             final var _resultValue = new BucketReplicationSourceSelectionCriteria();
+            _resultValue.incrementalDeleteMarker = incrementalDeleteMarker;
             _resultValue.sseKmsEncryptedObjects = sseKmsEncryptedObjects;
             return _resultValue;
         }

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricResult
     {
         /// <summary>
-        /// The current value.
+        /// (Int) The current value.
         /// </summary>
         public readonly int CurrentValue;
         /// <summary>
-        /// The name of the trigger condition.
+        /// (String) The name of the trigger condition.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The metric type. Associated with monitoring indicators.
+        /// (String) The metric type. Associated with monitoring indicators.
         /// </summary>
         public readonly string Type;
 

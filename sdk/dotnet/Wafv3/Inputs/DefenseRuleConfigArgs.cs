@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         private InputList<string>? _bypassRegularRules;
 
         /// <summary>
-        /// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+        /// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `RegularRule`).
         /// </summary>
         public InputList<string> BypassRegularRules
         {
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         private InputList<string>? _bypassRegularTypes;
 
         /// <summary>
-        /// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+        /// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `RegularType`). Value:
         /// - sqli: Indicates SQL injection.
         /// - xss: Indicates cross-site scripting (XSS).
         /// - cmdi: Indicates OS command injection.
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         public Input<int>? Mode { get; set; }
 
         /// <summary>
-        /// The protocol type of the cached page address. Valid values: http, https.
+        /// The protocol type of the cached page address. Valid values: `Http`, `Https`.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

@@ -98,15 +98,15 @@ export interface GetSharedResourcesResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The resource share ID of resource manager.
+     * (String) The resource share ID of resource manager.
      */
     readonly resourceShareId?: string;
     /**
-     * A list of Resource Manager Shared Resources. Each element contains the following attributes:
+     * A list of Resource Manager Shared Resources.
      */
     readonly resources: outputs.resourcemanager.GetSharedResourcesResource[];
     /**
-     * The status of shared resource.
+     * (String) The status of shared resource.
      */
     readonly status?: string;
 }

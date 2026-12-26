@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Rds Backups of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.149.0+.
+// > **NOTE:** Available since v1.149.0+.
 //
 // ## Example Usage
 //
@@ -57,7 +57,7 @@ func GetRdsBackups(ctx *pulumi.Context, args *GetRdsBackupsArgs, opts ...pulumi.
 type GetRdsBackupsArgs struct {
 	// BackupMode. Valid values: `Automated` and `Manual`.
 	BackupMode *string `pulumi:"backupMode"`
-	// Backup task status. Valid values: `Automated` and `Manual`.
+	// Backup task status. Valid values: `Success` and `Failed`.
 	BackupStatus *string `pulumi:"backupStatus"`
 	// The db instance id.
 	DbInstanceId string `pulumi:"dbInstanceId"`
@@ -73,11 +73,15 @@ type GetRdsBackupsArgs struct {
 
 // A collection of values returned by getRdsBackups.
 type GetRdsBackupsResult struct {
-	BackupMode   *string               `pulumi:"backupMode"`
-	BackupStatus *string               `pulumi:"backupStatus"`
-	Backups      []GetRdsBackupsBackup `pulumi:"backups"`
-	DbInstanceId string                `pulumi:"dbInstanceId"`
-	EndTime      *string               `pulumi:"endTime"`
+	// (String) BackupMode.
+	BackupMode *string `pulumi:"backupMode"`
+	// (String) Backup task status.
+	BackupStatus *string `pulumi:"backupStatus"`
+	// A list of Rds Backups.
+	Backups []GetRdsBackupsBackup `pulumi:"backups"`
+	// (String) The db instance id.
+	DbInstanceId string  `pulumi:"dbInstanceId"`
+	EndTime      *string `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
@@ -94,7 +98,7 @@ func GetRdsBackupsOutput(ctx *pulumi.Context, args GetRdsBackupsOutputArgs, opts
 type GetRdsBackupsOutputArgs struct {
 	// BackupMode. Valid values: `Automated` and `Manual`.
 	BackupMode pulumi.StringPtrInput `pulumi:"backupMode"`
-	// Backup task status. Valid values: `Automated` and `Manual`.
+	// Backup task status. Valid values: `Success` and `Failed`.
 	BackupStatus pulumi.StringPtrInput `pulumi:"backupStatus"`
 	// The db instance id.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
@@ -127,18 +131,22 @@ func (o GetRdsBackupsResultOutput) ToGetRdsBackupsResultOutputWithContext(ctx co
 	return o
 }
 
+// (String) BackupMode.
 func (o GetRdsBackupsResultOutput) BackupMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRdsBackupsResult) *string { return v.BackupMode }).(pulumi.StringPtrOutput)
 }
 
+// (String) Backup task status.
 func (o GetRdsBackupsResultOutput) BackupStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRdsBackupsResult) *string { return v.BackupStatus }).(pulumi.StringPtrOutput)
 }
 
+// A list of Rds Backups.
 func (o GetRdsBackupsResultOutput) Backups() GetRdsBackupsBackupArrayOutput {
 	return o.ApplyT(func(v GetRdsBackupsResult) []GetRdsBackupsBackup { return v.Backups }).(GetRdsBackupsBackupArrayOutput)
 }
 
+// (String) The db instance id.
 func (o GetRdsBackupsResultOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRdsBackupsResult) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }

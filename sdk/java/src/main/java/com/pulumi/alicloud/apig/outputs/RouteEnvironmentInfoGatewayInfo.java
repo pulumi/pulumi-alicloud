@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RouteEnvironmentInfoGatewayInfo {
     /**
-     * @return The edition of the gateway instance.
+     * @return (String) The edition of the gateway instance.
      * 
      */
     private @Nullable String gatewayEdition;
     /**
-     * @return The ID of the Cloud-native API Gateway.
+     * @return (String) The ID of the Cloud-native API Gateway.
      * 
      */
     private @Nullable String gatewayId;
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     private @Nullable String name;
 
     private RouteEnvironmentInfoGatewayInfo() {}
     /**
-     * @return The edition of the gateway instance.
+     * @return (String) The edition of the gateway instance.
      * 
      */
     public Optional<String> gatewayEdition() {
         return Optional.ofNullable(this.gatewayEdition);
     }
     /**
-     * @return The ID of the Cloud-native API Gateway.
+     * @return (String) The ID of the Cloud-native API Gateway.
      * 
      */
     public Optional<String> gatewayId() {
         return Optional.ofNullable(this.gatewayId);
     }
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<String> name() {

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Express Connect Vbr Pconn Association available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0.
  *
  * ## Example Usage
  *
@@ -61,7 +61,7 @@ export interface GetVbrPconnAssociationsArgs {
  */
 export interface GetVbrPconnAssociationsResult {
     /**
-     * A list of Vbr Pconn Association Entries. Each element contains the following attributes:
+     * A list of Vbr Pconn Association Entries.
      */
     readonly associations: outputs.expressconnect.GetVbrPconnAssociationsAssociation[];
     /**
@@ -73,14 +73,14 @@ export interface GetVbrPconnAssociationsResult {
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The ID of the VBR instance.
+     * (String) The ID of the VBR instance.
      */
     readonly vbrId?: string;
 }
 /**
  * This data source provides Express Connect Vbr Pconn Association available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0.
  *
  * ## Example Usage
  *

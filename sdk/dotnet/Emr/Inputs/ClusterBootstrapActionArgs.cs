@@ -19,25 +19,25 @@ namespace Pulumi.AliCloud.Emr.Inputs
         public Input<string>? Arg { get; set; }
 
         /// <summary>
-        /// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+        /// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
         /// </summary>
         [Input("executionFailStrategy")]
         public Input<string>? ExecutionFailStrategy { get; set; }
 
         /// <summary>
-        /// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+        /// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
         /// </summary>
         [Input("executionMoment")]
         public Input<string>? ExecutionMoment { get; set; }
 
         /// <summary>
-        /// bootstrap action execution target, you can specify the host group name, e.g. "CoreGroup". If this is not specified, the bootstrap action execution target is whole cluster.
+        /// bootstrap action execution target, you can specify the host group name, e.g. "`CoreGroup`". If this is not specified, the bootstrap action execution target is whole cluster.
         /// </summary>
         [Input("executionTarget")]
         public Input<string>? ExecutionTarget { get; set; }
 
         /// <summary>
-        /// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+        /// bootstrap action name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

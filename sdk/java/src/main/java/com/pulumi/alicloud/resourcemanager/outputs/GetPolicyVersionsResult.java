@@ -22,7 +22,7 @@ public final class GetPolicyVersionsResult {
      */
     private String id;
     /**
-     * @return A list of policy version IDs.
+     * @return (List) A list of policy version IDs.
      * 
      */
     private List<String> ids;
@@ -30,7 +30,7 @@ public final class GetPolicyVersionsResult {
     private String policyName;
     private String policyType;
     /**
-     * @return A list of policy versions. Each element contains the following attributes:
+     * @return A list of policy versions.
      * 
      */
     private List<GetPolicyVersionsVersion> versions;
@@ -47,7 +47,7 @@ public final class GetPolicyVersionsResult {
         return this.id;
     }
     /**
-     * @return A list of policy version IDs.
+     * @return (List) A list of policy version IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetPolicyVersionsResult {
         return this.policyType;
     }
     /**
-     * @return A list of policy versions. Each element contains the following attributes:
+     * @return A list of policy versions.
      * 
      */
     public List<GetPolicyVersionsVersion> versions() {

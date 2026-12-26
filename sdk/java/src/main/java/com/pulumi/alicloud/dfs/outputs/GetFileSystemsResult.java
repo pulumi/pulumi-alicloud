@@ -21,8 +21,16 @@ public final class GetFileSystemsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of File System names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Dfs File Systems.
+     * 
+     */
     private List<GetFileSystemsSystem> systems;
 
     private GetFileSystemsResult() {}
@@ -39,12 +47,20 @@ public final class GetFileSystemsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of File System names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Dfs File Systems.
+     * 
+     */
     public List<GetFileSystemsSystem> systems() {
         return this.systems;
     }

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.151.0+.
+ * > **NOTE:** Available since v1.151.0+.
  *
  * ## Example Usage
  *
@@ -72,6 +72,9 @@ export interface GetCustomLinesArgs {
  * A collection of values returned by getCustomLines.
  */
 export interface GetCustomLinesResult {
+    /**
+     * (String) The Domain name.
+     */
     readonly domainName: string;
     readonly enableDetails?: boolean;
     /**
@@ -80,15 +83,21 @@ export interface GetCustomLinesResult {
     readonly id: string;
     readonly ids: string[];
     readonly lang?: string;
+    /**
+     * A list of Alidns Custom Lines.
+     */
     readonly lines: outputs.dns.GetCustomLinesLine[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Custom Line names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
 }
 /**
  * This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.151.0+.
+ * > **NOTE:** Available since v1.151.0+.
  *
  * ## Example Usage
  *

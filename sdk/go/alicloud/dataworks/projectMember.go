@@ -114,7 +114,7 @@ type ProjectMember struct {
 	ProjectId pulumi.IntOutput `pulumi:"projectId"`
 	// List of roles owned by members. See `roles` below.
 	Roles ProjectMemberRoleArrayOutput `pulumi:"roles"`
-	// The status of the user in project
+	// (String) The status of the user in project
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The user ID of the member.
 	UserId pulumi.StringOutput `pulumi:"userId"`
@@ -160,7 +160,7 @@ type projectMemberState struct {
 	ProjectId *int `pulumi:"projectId"`
 	// List of roles owned by members. See `roles` below.
 	Roles []ProjectMemberRole `pulumi:"roles"`
-	// The status of the user in project
+	// (String) The status of the user in project
 	Status *string `pulumi:"status"`
 	// The user ID of the member.
 	UserId *string `pulumi:"userId"`
@@ -171,7 +171,7 @@ type ProjectMemberState struct {
 	ProjectId pulumi.IntPtrInput
 	// List of roles owned by members. See `roles` below.
 	Roles ProjectMemberRoleArrayInput
-	// The status of the user in project
+	// (String) The status of the user in project
 	Status pulumi.StringPtrInput
 	// The user ID of the member.
 	UserId pulumi.StringPtrInput
@@ -303,7 +303,7 @@ func (o ProjectMemberOutput) Roles() ProjectMemberRoleArrayOutput {
 	return o.ApplyT(func(v *ProjectMember) ProjectMemberRoleArrayOutput { return v.Roles }).(ProjectMemberRoleArrayOutput)
 }
 
-// The status of the user in project
+// (String) The status of the user in project
 func (o ProjectMemberOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectMember) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

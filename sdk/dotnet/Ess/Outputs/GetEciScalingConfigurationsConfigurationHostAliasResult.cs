@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationHostAliasResult
     {
         /// <summary>
-        /// Hostnames for the alias.
+        /// (List) Hostnames for the alias.
         /// </summary>
         public readonly ImmutableArray<string> Hostnames;
         /// <summary>
-        /// IP address for the alias.
+        /// (String) IP address for the alias.
         /// </summary>
         public readonly string Ip;
 

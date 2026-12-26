@@ -56,28 +56,28 @@ import javax.annotation.Nullable;
  *         var example = new Policy("example", PolicyArgs.builder()
  *             .policyName(name)
  *             .policyDocument("""
- * }&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:*}&#92;{@code "],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [}&#92;{@code "acs:oss:*:*:*}&#92;{@code "]
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code ],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}}{@code
+ *   }{{@code
+ *    }&#92;{@code "Statement}&#92;{@code ": [}{{@code
+ *     }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:*}&#92;{@code "],
+ *     }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *     }&#92;{@code "Resource}&#92;{@code ": [}&#92;{@code "acs:oss:*:*:*}&#92;{@code "]
+ *    }}{@code ],
+ *    }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ *   }}{@code
  *             """)
  *             .build());
  * 
  *         var examplePolicyVersion = new PolicyVersion("examplePolicyVersion", PolicyVersionArgs.builder()
  *             .policyName(example.policyName())
  *             .policyDocument("""
- * }&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:*}&#92;{@code "],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [}&#92;{@code "acs:oss:*:*:myphotos}&#92;{@code "]
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code ],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}}{@code
+ *   }{{@code
+ *    }&#92;{@code "Statement}&#92;{@code ": [}{{@code
+ *     }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:*}&#92;{@code "],
+ *     }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *     }&#92;{@code "Resource}&#92;{@code ": [}&#92;{@code "acs:oss:*:*:myphotos}&#92;{@code "]
+ *    }}{@code ],
+ *    }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ *   }}{@code
  *             """)
  *             .build());
  * 

@@ -18,7 +18,9 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string? ModeValue;
         /// <summary>
-        /// The type of Tunnel. Valid values: `Geneve`. **NOTE:** `TunnelType` takes effect only if `ModeValue` is set to `Tunnel`.
+        /// The type of Tunnel. Valid values: `Geneve`.
+        /// 
+        /// &gt; **NOTE:** `TunnelType` takes effect only if `ModeValue` is set to `Tunnel`.
         /// </summary>
         public readonly string? TunnelType;
 

@@ -230,17 +230,17 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Anti Brute Force Rule IDs.
+        /// (List) A list of Anti Brute Force Rule IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Anti Brute Force Rules.
+        /// (List) A list of name of Anti Brute Force Rules.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Anti Brute Force Rule Entries. Each element contains the following attributes:
+        /// A list of Anti Brute Force Rule Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAntiBruteForceRulesRuleResult> Rules;
 

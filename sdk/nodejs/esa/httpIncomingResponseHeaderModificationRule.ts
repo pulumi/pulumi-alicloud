@@ -122,7 +122,7 @@ export class HttpIncomingResponseHeaderModificationRule extends pulumi.CustomRes
     }
 
     /**
-     * Config Id
+     * (Int) Config Id
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -152,7 +152,7 @@ export class HttpIncomingResponseHeaderModificationRule extends pulumi.CustomRes
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
 
@@ -204,7 +204,7 @@ export class HttpIncomingResponseHeaderModificationRule extends pulumi.CustomRes
  */
 export interface HttpIncomingResponseHeaderModificationRuleState {
     /**
-     * Config Id
+     * (Int) Config Id
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface HttpIncomingResponseHeaderModificationRuleState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
 }
@@ -270,7 +270,7 @@ export interface HttpIncomingResponseHeaderModificationRuleArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
 }

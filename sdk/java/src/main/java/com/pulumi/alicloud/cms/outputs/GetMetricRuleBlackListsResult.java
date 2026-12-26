@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetMetricRuleBlackListsResult {
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return (String) Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     private @Nullable String category;
@@ -26,28 +26,28 @@ public final class GetMetricRuleBlackListsResult {
      */
     private String id;
     /**
-     * @return A list of Metric Rule Black List IDs.
+     * @return (List) A list of Metric Rule Black List IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Metric Rule Black List Entries. Each element contains the following attributes:
+     * @return A list of Metric Rule Black List Entries.
      * 
      */
     private List<GetMetricRuleBlackListsList> lists;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private @Nullable String metricRuleBlackListId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Metric Rule Black Lists.
+     * @return (List) A list of name of Metric Rule Black Lists.
      * 
      */
     private List<String> names;
     /**
-     * @return The data namespace of the cloud service.
+     * @return (String) The data namespace of the cloud service.
      * 
      */
     private @Nullable String namespace;
@@ -58,7 +58,7 @@ public final class GetMetricRuleBlackListsResult {
 
     private GetMetricRuleBlackListsResult() {}
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return (String) Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     public Optional<String> category() {
@@ -72,21 +72,21 @@ public final class GetMetricRuleBlackListsResult {
         return this.id;
     }
     /**
-     * @return A list of Metric Rule Black List IDs.
+     * @return (List) A list of Metric Rule Black List IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Metric Rule Black List Entries. Each element contains the following attributes:
+     * @return A list of Metric Rule Black List Entries.
      * 
      */
     public List<GetMetricRuleBlackListsList> lists() {
         return this.lists;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Optional<String> metricRuleBlackListId() {
@@ -96,14 +96,14 @@ public final class GetMetricRuleBlackListsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Metric Rule Black Lists.
+     * @return (List) A list of name of Metric Rule Black Lists.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return The data namespace of the cloud service.
+     * @return (String) The data namespace of the cloud service.
      * 
      */
     public Optional<String> namespace() {

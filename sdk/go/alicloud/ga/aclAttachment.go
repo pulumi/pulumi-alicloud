@@ -121,7 +121,7 @@ type AclAttachment struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The ID of the listener.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// The status of the Acl Attachment.
+	// (String) The status of the Acl Attachment.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -172,7 +172,7 @@ type aclAttachmentState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The ID of the listener.
 	ListenerId *string `pulumi:"listenerId"`
-	// The status of the Acl Attachment.
+	// (String) The status of the Acl Attachment.
 	Status *string `pulumi:"status"`
 }
 
@@ -185,7 +185,7 @@ type AclAttachmentState struct {
 	DryRun pulumi.BoolPtrInput
 	// The ID of the listener.
 	ListenerId pulumi.StringPtrInput
-	// The status of the Acl Attachment.
+	// (String) The status of the Acl Attachment.
 	Status pulumi.StringPtrInput
 }
 
@@ -329,7 +329,7 @@ func (o AclAttachmentOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclAttachment) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// The status of the Acl Attachment.
+// (String) The status of the Acl Attachment.
 func (o AclAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

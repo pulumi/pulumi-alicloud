@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
     public sealed class GetGroupsGroupResult
     {
         /// <summary>
-        /// The name of the group.
+        /// (String) The name of the group.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// </summary>
         public readonly string GroupType;
         /// <summary>
-        /// The name of the group.
+        /// (String) The name of the group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+        /// (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
         /// </summary>
         public readonly bool IndependentNaming;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The ID of the group owner, which is the Alibaba Cloud UID.
+        /// (String) The ID of the group owner, which is the Alibaba Cloud UID.
         /// </summary>
         public readonly string Owner;
         /// <summary>
-        /// Remark of the group.
+        /// (String) Remark of the group.
         /// </summary>
         public readonly string Remark;
         /// <summary>

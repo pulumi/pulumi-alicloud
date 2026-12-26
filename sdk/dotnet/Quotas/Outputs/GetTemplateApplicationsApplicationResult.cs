@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class GetTemplateApplicationsApplicationResult
     {
         /// <summary>
-        /// The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.&gt; Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+        /// (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.&gt; Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
         /// </summary>
         public readonly ImmutableArray<string> AliyunUids;
         /// <summary>
-        /// The UTC time of the quota increase application.
+        /// (String) The UTC time of the quota increase application.
         /// </summary>
         public readonly string ApplyTime;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// </summary>
         public readonly string BatchQuotaApplicationId;
         /// <summary>
-        /// The value of the quota request.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+        /// (Float) The value of the quota request.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         /// </summary>
         public readonly double DesireValue;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTemplateApplicationsApplicationDimensionResult> Dimensions;
         /// <summary>
-        /// The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).&gt; If the current account does not select the effective time, the default is the submission time.
+        /// (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).&gt; If the current account does not select the effective time, the default is the submission time.
         /// </summary>
         public readonly string EffectiveTime;
         /// <summary>
-        /// The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).&gt; If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+        /// (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).&gt; If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the quota application batch.
+        /// (String) The ID of the quota application batch.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -58,11 +58,14 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// </summary>
         public readonly string QuotaActionCode;
         /// <summary>
-        /// The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+        /// The quota type. Supported values:
+        /// - `CommonQuota`: Common quota.
+        /// - `FlowControl`: Flow control.
+        /// - `WhiteListLabel`: Whitelist label.
         /// </summary>
         public readonly string QuotaCategory;
         /// <summary>
-        /// Reason for quota application.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+        /// (String) Reason for quota application.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         /// </summary>
         public readonly string Reason;
 

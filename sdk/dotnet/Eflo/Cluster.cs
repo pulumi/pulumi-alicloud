@@ -193,19 +193,20 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> ClusterName { get; private set; } = null!;
 
         /// <summary>
-        /// cluster type
+        /// The cluster type. Supported values:
+        /// - `Lite`: Lite cluster.
         /// </summary>
         [Output("clusterType")]
         public Output<string?> ClusterType { get; private set; } = null!;
 
         /// <summary>
-        /// Component (software instance) See `Components` below.
+        /// Component (software instance) See `Components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         [Output("components")]
         public Output<ImmutableArray<Outputs.ClusterComponent>> Components { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -217,13 +218,13 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> HpnZone { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to allow skipping failed nodes. Default value: False
+        /// Whether to allow skipping failed nodes. Default value: `False`
         /// </summary>
         [Output("ignoreFailedNodeTasks")]
         public Output<bool?> IgnoreFailedNodeTasks { get; private set; } = null!;
 
         /// <summary>
-        /// Network Information See `Networks` below.
+        /// Network Information See `Networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         [Output("networks")]
         public Output<Outputs.ClusterNetworks?> Networks { get; private set; } = null!;
@@ -235,7 +236,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<ImmutableArray<string>> NimizVswitches { get; private set; } = null!;
 
         /// <summary>
-        /// Node Group List See `NodeGroups` below.
+        /// Node Group List See `NodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         [Output("nodeGroups")]
         public Output<ImmutableArray<Outputs.ClusterNodeGroup>> NodeGroups { get; private set; } = null!;
@@ -253,7 +254,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -323,7 +324,8 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ClusterName { get; set; }
 
         /// <summary>
-        /// cluster type
+        /// The cluster type. Supported values:
+        /// - `Lite`: Lite cluster.
         /// </summary>
         [Input("clusterType")]
         public Input<string>? ClusterType { get; set; }
@@ -332,7 +334,7 @@ namespace Pulumi.AliCloud.Eflo
         private InputList<Inputs.ClusterComponentArgs>? _components;
 
         /// <summary>
-        /// Component (software instance) See `Components` below.
+        /// Component (software instance) See `Components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         public InputList<Inputs.ClusterComponentArgs> Components
         {
@@ -347,13 +349,13 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? HpnZone { get; set; }
 
         /// <summary>
-        /// Whether to allow skipping failed nodes. Default value: False
+        /// Whether to allow skipping failed nodes. Default value: `False`
         /// </summary>
         [Input("ignoreFailedNodeTasks")]
         public Input<bool>? IgnoreFailedNodeTasks { get; set; }
 
         /// <summary>
-        /// Network Information See `Networks` below.
+        /// Network Information See `Networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         [Input("networks")]
         public Input<Inputs.ClusterNetworksArgs>? Networks { get; set; }
@@ -374,7 +376,7 @@ namespace Pulumi.AliCloud.Eflo
         private InputList<Inputs.ClusterNodeGroupArgs>? _nodeGroups;
 
         /// <summary>
-        /// Node Group List See `NodeGroups` below.
+        /// Node Group List See `NodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         public InputList<Inputs.ClusterNodeGroupArgs> NodeGroups
         {
@@ -427,7 +429,8 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ClusterName { get; set; }
 
         /// <summary>
-        /// cluster type
+        /// The cluster type. Supported values:
+        /// - `Lite`: Lite cluster.
         /// </summary>
         [Input("clusterType")]
         public Input<string>? ClusterType { get; set; }
@@ -436,7 +439,7 @@ namespace Pulumi.AliCloud.Eflo
         private InputList<Inputs.ClusterComponentGetArgs>? _components;
 
         /// <summary>
-        /// Component (software instance) See `Components` below.
+        /// Component (software instance) See `Components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         public InputList<Inputs.ClusterComponentGetArgs> Components
         {
@@ -445,7 +448,7 @@ namespace Pulumi.AliCloud.Eflo
         }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -457,13 +460,13 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? HpnZone { get; set; }
 
         /// <summary>
-        /// Whether to allow skipping failed nodes. Default value: False
+        /// Whether to allow skipping failed nodes. Default value: `False`
         /// </summary>
         [Input("ignoreFailedNodeTasks")]
         public Input<bool>? IgnoreFailedNodeTasks { get; set; }
 
         /// <summary>
-        /// Network Information See `Networks` below.
+        /// Network Information See `Networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         [Input("networks")]
         public Input<Inputs.ClusterNetworksGetArgs>? Networks { get; set; }
@@ -484,7 +487,7 @@ namespace Pulumi.AliCloud.Eflo
         private InputList<Inputs.ClusterNodeGroupGetArgs>? _nodeGroups;
 
         /// <summary>
-        /// Node Group List See `NodeGroups` below.
+        /// Node Group List See `NodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         /// </summary>
         public InputList<Inputs.ClusterNodeGroupGetArgs> NodeGroups
         {
@@ -505,7 +508,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

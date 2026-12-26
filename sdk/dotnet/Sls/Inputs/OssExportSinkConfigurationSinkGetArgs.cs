@@ -19,13 +19,13 @@ namespace Pulumi.AliCloud.Sls.Inputs
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+        /// The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
         /// </summary>
         [Input("bufferInterval", required: true)]
         public Input<string> BufferInterval { get; set; } = null!;
 
         /// <summary>
-        /// The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+        /// The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
         /// </summary>
         [Input("bufferSize", required: true)]
         public Input<string> BufferSize { get; set; } = null!;
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
         /// 
         /// The invalid field content parameter is null to specify the delivery content when the field name does not exist.
         /// 
-        /// The escape character parameter "quote". Optional values are "" "," '", or" ".
+        /// The escape character parameter `Quote`. Optional values are an empty string, a comma or a single quote.
         /// 
         /// Example:{"null": "-", "header": false, "lineFeed": "\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
         /// 
@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
         public Input<string> ContentDetail { get; set; } = null!;
 
         /// <summary>
-        /// The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+        /// The storage format of the OSS object. Valid values: `Json`, `Parquet`, `Csv`, and `Orc`.
         /// </summary>
         [Input("contentType", required: true)]
         public Input<string> ContentType { get; set; } = null!;
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
         public Input<int>? DelaySeconds { get; set; }
 
         /// <summary>
-        /// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+        /// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
         /// </summary>
         [Input("endpoint", required: true)]
         public Input<string> Endpoint { get; set; } = null!;
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
         public Input<string>? PathFormat { get; set; }
 
         /// <summary>
-        /// The partition format type. only support time
+        /// The partition format type. only support time. Valid values: `Time`.
         /// </summary>
         [Input("pathFormatType")]
         public Input<string>? PathFormatType { get; set; }

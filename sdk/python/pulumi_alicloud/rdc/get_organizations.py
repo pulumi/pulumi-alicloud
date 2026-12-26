@@ -72,7 +72,7 @@ class GetOrganizationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Organization names.
+        (List) A list of Organization names.
         """
         return pulumi.get(self, "names")
 
@@ -80,7 +80,7 @@ class GetOrganizationsResult:
     @pulumi.getter
     def organizations(self) -> Sequence['outputs.GetOrganizationsOrganizationResult']:
         """
-        A list of Rdc Organizations. Each element contains the following attributes:
+        A list of Rdc Organizations.
         """
         return pulumi.get(self, "organizations")
 
@@ -133,7 +133,7 @@ def get_organizations(ids: Optional[Sequence[_builtins.str]] = None,
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "tf-testAccOrganizations-Organizations"
+        name = "rdc-organizations-example"
     default = alicloud.rdc.Organization("default",
         organization_name=name,
         source=name)
@@ -188,7 +188,7 @@ def get_organizations_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "tf-testAccOrganizations-Organizations"
+        name = "rdc-organizations-example"
     default = alicloud.rdc.Organization("default",
         organization_name=name,
         source=name)

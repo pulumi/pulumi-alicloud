@@ -194,7 +194,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
      * 
@@ -204,7 +204,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
      * 
@@ -215,18 +215,14 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * The network type of the IPsec connection. Supported values:
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * @return The network type of the IPsec connection. Supported values:
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -595,7 +591,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
          * 
          * @return builder
          * 
@@ -609,7 +605,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
          * 
          * @return builder
          * 
@@ -622,9 +618,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The network type of the IPsec connection. Value:
-         * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-         * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+         * @param networkType The network type of the IPsec connection. Supported values:
          * 
          * @return builder
          * 
@@ -635,9 +629,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The network type of the IPsec connection. Value:
-         * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-         * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+         * @param networkType The network type of the IPsec connection. Supported values:
          * 
          * @return builder
          * 

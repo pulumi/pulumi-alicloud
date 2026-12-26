@@ -126,14 +126,14 @@ public class Etl extends com.pulumi.resources.CustomResource {
         return this.configuration;
     }
     /**
-     * The time when the task was created.
+     * (Int) The time when the task was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The time when the task was created.
+     * @return (Int) The time when the task was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -204,14 +204,14 @@ public class Etl extends com.pulumi.resources.CustomResource {
         return this.project;
     }
     /**
-     * Task status.
+     * (String) Task status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Task status.
+     * @return (String) Task status.
      * 
      */
     public Output<String> status() {

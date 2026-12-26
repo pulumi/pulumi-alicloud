@@ -14,76 +14,76 @@ namespace Pulumi.AliCloud.Cas.Outputs
     public sealed class GetServiceCertificatesCertificateResult
     {
         /// <summary>
-        /// Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `BuyInAliyun` takes effect only if `EnableDetails` is set to `True`.
+        /// (Bool) Whether the certificate was purchased from Aliyun.
         /// </summary>
         public readonly bool BuyInAliyun;
         /// <summary>
-        /// The Cert of the certificate. **Note:** `Cert` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The Cert of the certificate.
         /// </summary>
         public readonly string Cert;
         /// <summary>
-        /// The ID of the certificate.
+        /// (String) The ID of the certificate.
         /// </summary>
         public readonly string CertId;
         /// <summary>
-        /// The name of the certificate.
+        /// (String) The name of the certificate.
         /// </summary>
         public readonly string CertificateName;
         /// <summary>
-        /// The city in which the organization is located.
+        /// (String) The city in which the organization is located.
         /// </summary>
         public readonly string City;
         /// <summary>
-        /// The parent domain name of the certificate.
+        /// (String) The parent domain name of the certificate.
         /// </summary>
         public readonly string Common;
         /// <summary>
-        /// The code of the country in which the organization is located.
+        /// (String) The code of the country in which the organization is located.
         /// </summary>
         public readonly string Country;
         /// <summary>
-        /// The time at which the certificate expires.
+        /// (String) The time at which the certificate expires.
         /// </summary>
         public readonly string EndDate;
         /// <summary>
-        /// Whether the certificate has expired.
+        /// (Bool) Whether the certificate has expired.
         /// </summary>
         public readonly bool Expired;
         /// <summary>
-        /// The fingerprint of the certificate.
+        /// (String) The fingerprint of the certificate.
         /// </summary>
         public readonly string Fingerprint;
         /// <summary>
-        /// The ID of the Ssl Certificates Service Certificate.
+        /// (String) The ID of the Ssl Certificates Service Certificate.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The issuer of the certificate.
+        /// (String) The issuer of the certificate.
         /// </summary>
         public readonly string Issuer;
         /// <summary>
-        /// The Key of the certificate. **Note:** `Key` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The Key of the certificate.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `Name` has been deprecated from provider version 1.129.0. New field `CertificateName` instead.
+        /// (Deprecated since v1.129.0, String) The name of the certificate. Use `CertificateName` instead.
         /// </summary>
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.129.0. New field `CertificateName` instead.")]
         public readonly string Name;
         /// <summary>
-        /// The name of the organization that is associated with the certificate.
+        /// (String) The name of the organization that is associated with the certificate.
         /// </summary>
         public readonly string OrgName;
         /// <summary>
-        /// The province or autonomous region in which the organization is located.
+        /// (String) The province or autonomous region in which the organization is located.
         /// </summary>
         public readonly string Province;
         /// <summary>
-        /// All domain names that are bound to the certificate.
+        /// (String) All domain names that are bound to the certificate.
         /// </summary>
         public readonly string Sans;
         /// <summary>
-        /// The time at which the certificate starts to take effect.
+        /// (String) The time at which the certificate starts to take effect.
         /// </summary>
         public readonly string StartDate;
 

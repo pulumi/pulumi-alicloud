@@ -17,14 +17,14 @@ public final class GetChartRepositoriesPlainArgs extends com.pulumi.resources.In
     public static final GetChartRepositoriesPlainArgs Empty = new GetChartRepositoriesPlainArgs();
 
     /**
-     * A list of matched Container Registry Enterprise Edition repositories.
+     * A list of Chart Repository IDs.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of matched Container Registry Enterprise Edition repositories.
+     * @return A list of Chart Repository IDs.
      * 
      */
     public Optional<List<String>> ids() {
@@ -104,7 +104,7 @@ public final class GetChartRepositoriesPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param ids A list of matched Container Registry Enterprise Edition repositories.
+         * @param ids A list of Chart Repository IDs.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class GetChartRepositoriesPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param ids A list of matched Container Registry Enterprise Edition repositories.
+         * @param ids A list of Chart Repository IDs.
          * 
          * @return builder
          * 

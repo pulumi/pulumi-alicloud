@@ -34,11 +34,13 @@ class UserProvisioningArgs:
 
         :param pulumi.Input[_builtins.str] deletion_strategy: The processing policy for users who have been synchronized when deleting synchronization
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory to which the synchronization belongs
-        :param pulumi.Input[_builtins.str] duplication_strategy: Processing Policy for Synchronization Conflicts
+        :param pulumi.Input[_builtins.str] duplication_strategy: The conflict handling policy when a RAM user with the same name already exists. Supported values:
+               - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+               - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         :param pulumi.Input[_builtins.str] principal_id: The ID of the CloudSSO user/group associated with the synchronization.
         :param pulumi.Input[_builtins.str] principal_type: The ID of the CloudSSO user/group associated with the synchronization.
         :param pulumi.Input[_builtins.str] target_id: The ID of the destination associated with the synchronization.
-        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization
+        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization. Valid values: `RD-Account`.
         :param pulumi.Input[_builtins.str] description: Description of User Synchronization
         """
         pulumi.set(__self__, "deletion_strategy", deletion_strategy)
@@ -79,7 +81,9 @@ class UserProvisioningArgs:
     @pulumi.getter(name="duplicationStrategy")
     def duplication_strategy(self) -> pulumi.Input[_builtins.str]:
         """
-        Processing Policy for Synchronization Conflicts
+        The conflict handling policy when a RAM user with the same name already exists. Supported values:
+        - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+        - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         """
         return pulumi.get(self, "duplication_strategy")
 
@@ -127,7 +131,7 @@ class UserProvisioningArgs:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The target type associated with the synchronization
+        The target type associated with the synchronization. Valid values: `RD-Account`.
         """
         return pulumi.get(self, "target_type")
 
@@ -166,17 +170,19 @@ class _UserProvisioningState:
         """
         Input properties used for looking up and filtering UserProvisioning resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the synchronization
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the synchronization
         :param pulumi.Input[_builtins.str] deletion_strategy: The processing policy for users who have been synchronized when deleting synchronization
         :param pulumi.Input[_builtins.str] description: Description of User Synchronization
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory to which the synchronization belongs
-        :param pulumi.Input[_builtins.str] duplication_strategy: Processing Policy for Synchronization Conflicts
+        :param pulumi.Input[_builtins.str] duplication_strategy: The conflict handling policy when a RAM user with the same name already exists. Supported values:
+               - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+               - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         :param pulumi.Input[_builtins.str] principal_id: The ID of the CloudSSO user/group associated with the synchronization.
         :param pulumi.Input[_builtins.str] principal_type: The ID of the CloudSSO user/group associated with the synchronization.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] target_id: The ID of the destination associated with the synchronization.
-        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization
-        :param pulumi.Input[_builtins.str] user_provisioning_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization. Valid values: `RD-Account`.
+        :param pulumi.Input[_builtins.str] user_provisioning_id: (String) The first ID of the resource
         :param pulumi.Input[Sequence[pulumi.Input['UserProvisioningUserProvisioningStatisticArgs']]] user_provisioning_statistics: User Provisioning statistics
         """
         if create_time is not None:
@@ -208,7 +214,7 @@ class _UserProvisioningState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the synchronization
+        (String) The creation time of the synchronization
         """
         return pulumi.get(self, "create_time")
 
@@ -256,7 +262,9 @@ class _UserProvisioningState:
     @pulumi.getter(name="duplicationStrategy")
     def duplication_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Processing Policy for Synchronization Conflicts
+        The conflict handling policy when a RAM user with the same name already exists. Supported values:
+        - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+        - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         """
         return pulumi.get(self, "duplication_strategy")
 
@@ -292,7 +300,7 @@ class _UserProvisioningState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -316,7 +324,7 @@ class _UserProvisioningState:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target type associated with the synchronization
+        The target type associated with the synchronization. Valid values: `RD-Account`.
         """
         return pulumi.get(self, "target_type")
 
@@ -328,7 +336,7 @@ class _UserProvisioningState:
     @pulumi.getter(name="userProvisioningId")
     def user_provisioning_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "user_provisioning_id")
 
@@ -437,11 +445,13 @@ class UserProvisioning(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] deletion_strategy: The processing policy for users who have been synchronized when deleting synchronization
         :param pulumi.Input[_builtins.str] description: Description of User Synchronization
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory to which the synchronization belongs
-        :param pulumi.Input[_builtins.str] duplication_strategy: Processing Policy for Synchronization Conflicts
+        :param pulumi.Input[_builtins.str] duplication_strategy: The conflict handling policy when a RAM user with the same name already exists. Supported values:
+               - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+               - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         :param pulumi.Input[_builtins.str] principal_id: The ID of the CloudSSO user/group associated with the synchronization.
         :param pulumi.Input[_builtins.str] principal_type: The ID of the CloudSSO user/group associated with the synchronization.
         :param pulumi.Input[_builtins.str] target_id: The ID of the destination associated with the synchronization.
-        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization
+        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization. Valid values: `RD-Account`.
         """
         ...
     @overload
@@ -604,17 +614,19 @@ class UserProvisioning(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the synchronization
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the synchronization
         :param pulumi.Input[_builtins.str] deletion_strategy: The processing policy for users who have been synchronized when deleting synchronization
         :param pulumi.Input[_builtins.str] description: Description of User Synchronization
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory to which the synchronization belongs
-        :param pulumi.Input[_builtins.str] duplication_strategy: Processing Policy for Synchronization Conflicts
+        :param pulumi.Input[_builtins.str] duplication_strategy: The conflict handling policy when a RAM user with the same name already exists. Supported values:
+               - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+               - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         :param pulumi.Input[_builtins.str] principal_id: The ID of the CloudSSO user/group associated with the synchronization.
         :param pulumi.Input[_builtins.str] principal_type: The ID of the CloudSSO user/group associated with the synchronization.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] target_id: The ID of the destination associated with the synchronization.
-        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization
-        :param pulumi.Input[_builtins.str] user_provisioning_id: The first ID of the resource
+        :param pulumi.Input[_builtins.str] target_type: The target type associated with the synchronization. Valid values: `RD-Account`.
+        :param pulumi.Input[_builtins.str] user_provisioning_id: (String) The first ID of the resource
         :param pulumi.Input[Sequence[pulumi.Input[Union['UserProvisioningUserProvisioningStatisticArgs', 'UserProvisioningUserProvisioningStatisticArgsDict', 'outputs.UserProvisioningUserProvisioningStatistic']]]] user_provisioning_statistics: User Provisioning statistics
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -669,7 +681,7 @@ class UserProvisioning(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the synchronization
+        (String) The creation time of the synchronization
         """
         return pulumi.get(self, "create_time")
 
@@ -701,7 +713,9 @@ class UserProvisioning(pulumi.CustomResource):
     @pulumi.getter(name="duplicationStrategy")
     def duplication_strategy(self) -> pulumi.Output[_builtins.str]:
         """
-        Processing Policy for Synchronization Conflicts
+        The conflict handling policy when a RAM user with the same name already exists. Supported values:
+        - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+        - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
         """
         return pulumi.get(self, "duplication_strategy")
 
@@ -725,7 +739,7 @@ class UserProvisioning(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -741,7 +755,7 @@ class UserProvisioning(pulumi.CustomResource):
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The target type associated with the synchronization
+        The target type associated with the synchronization. Valid values: `RD-Account`.
         """
         return pulumi.get(self, "target_type")
 
@@ -749,7 +763,7 @@ class UserProvisioning(pulumi.CustomResource):
     @pulumi.getter(name="userProvisioningId")
     def user_provisioning_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "user_provisioning_id")
 

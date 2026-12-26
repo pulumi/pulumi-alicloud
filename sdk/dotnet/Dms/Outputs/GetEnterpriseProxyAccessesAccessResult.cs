@@ -14,32 +14,35 @@ namespace Pulumi.AliCloud.Dms.Outputs
     public sealed class GetEnterpriseProxyAccessesAccessResult
     {
         /// <summary>
-        /// The authorized account of the security agent.
+        /// (String) The authorized account of the security agent.
         /// </summary>
         public readonly string AccessId;
+        /// <summary>
+        /// (Sensitive, String) The secret of the database access account.
+        /// </summary>
         public readonly string AccessSecret;
         /// <summary>
-        /// The authorization time of the security access agent permission.
+        /// (String) The authorization time of the security access agent permission.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Security Protection authorization ID.
+        /// (String) Security Protection authorization ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Database account.
+        /// (String) Database account.
         /// </summary>
         public readonly string IndepAccount;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+        /// (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
         /// </summary>
         public readonly string OriginInfo;
         /// <summary>
-        /// Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+        /// (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
         /// </summary>
         public readonly string ProxyAccessId;
         /// <summary>
@@ -47,15 +50,15 @@ namespace Pulumi.AliCloud.Dms.Outputs
         /// </summary>
         public readonly string ProxyId;
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// User nickname.
+        /// (String) User nickname.
         /// </summary>
         public readonly string UserName;
         /// <summary>
-        /// User UID.
+        /// (String) User UID.
         /// </summary>
         public readonly string UserUid;
 

@@ -11,6 +11,34 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+//
+// > **NOTE:** Available since v1.62.0.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/yundun"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+// func main() {
+// pulumi.Run(func(ctx *pulumi.Context) error {
+// _, err := yundun.LookupDBAuditInstance(ctx, &yundun.LookupDBAuditInstanceArgs{
+// DescriptionRegex: pulumi.StringRef("^dbaudit"),
+// }, nil);
+// if err != nil {
+// return err
+// }
+// ctx.Export("instance", pulumi.Array(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:5,14-57)))
+// return nil
+// })
+// }
+// ```
 func LookupDBAuditInstance(ctx *pulumi.Context, args *LookupDBAuditInstanceArgs, opts ...pulumi.InvokeOption) (*LookupDBAuditInstanceResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupDBAuditInstanceResult
@@ -23,22 +51,52 @@ func LookupDBAuditInstance(ctx *pulumi.Context, args *LookupDBAuditInstanceArgs,
 
 // A collection of arguments for invoking getDBAuditInstance.
 type LookupDBAuditInstanceArgs struct {
-	DescriptionRegex *string           `pulumi:"descriptionRegex"`
-	Ids              []string          `pulumi:"ids"`
-	OutputFile       *string           `pulumi:"outputFile"`
-	Tags             map[string]string `pulumi:"tags"`
+	// A regex string to filter results by the instance description.
+	DescriptionRegex *string `pulumi:"descriptionRegex"`
+	// Matched instance IDs to filter data source result.
+	Ids []string `pulumi:"ids"`
+	// File name to persist data source output.
+	OutputFile *string `pulumi:"outputFile"`
+	// A map of tags assigned to the dbaudit instance. It must be in the format:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/yundun"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		_, err := yundun.LookupDBAuditInstance(ctx, &yundun.LookupDBAuditInstanceArgs{
+	// 			Tags: map[string]string{
+	// 				"tagKey1": "tagValue1",
+	// 			},
+	// 		}, nil)
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	Tags map[string]string `pulumi:"tags"`
 }
 
 // A collection of values returned by getDBAuditInstance.
 type LookupDBAuditInstanceResult struct {
-	DescriptionRegex *string  `pulumi:"descriptionRegex"`
-	Descriptions     []string `pulumi:"descriptions"`
+	DescriptionRegex *string `pulumi:"descriptionRegex"`
+	// (List) A list of instance descriptions.
+	Descriptions []string `pulumi:"descriptions"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                       `pulumi:"id"`
-	Ids        []string                     `pulumi:"ids"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// A list of apis.
 	Instances  []GetDBAuditInstanceInstance `pulumi:"instances"`
 	OutputFile *string                      `pulumi:"outputFile"`
-	Tags       map[string]string            `pulumi:"tags"`
+	// (Optional, Map) A map of tags assigned to the dbaudit instance.
+	Tags map[string]string `pulumi:"tags"`
 }
 
 func LookupDBAuditInstanceOutput(ctx *pulumi.Context, args LookupDBAuditInstanceOutputArgs, opts ...pulumi.InvokeOption) LookupDBAuditInstanceResultOutput {
@@ -48,10 +106,37 @@ func LookupDBAuditInstanceOutput(ctx *pulumi.Context, args LookupDBAuditInstance
 
 // A collection of arguments for invoking getDBAuditInstance.
 type LookupDBAuditInstanceOutputArgs struct {
-	DescriptionRegex pulumi.StringPtrInput   `pulumi:"descriptionRegex"`
-	Ids              pulumi.StringArrayInput `pulumi:"ids"`
-	OutputFile       pulumi.StringPtrInput   `pulumi:"outputFile"`
-	Tags             pulumi.StringMapInput   `pulumi:"tags"`
+	// A regex string to filter results by the instance description.
+	DescriptionRegex pulumi.StringPtrInput `pulumi:"descriptionRegex"`
+	// Matched instance IDs to filter data source result.
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// File name to persist data source output.
+	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
+	// A map of tags assigned to the dbaudit instance. It must be in the format:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/yundun"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		_, err := yundun.LookupDBAuditInstance(ctx, &yundun.LookupDBAuditInstanceArgs{
+	// 			Tags: map[string]string{
+	// 				"tagKey1": "tagValue1",
+	// 			},
+	// 		}, nil)
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
 func (LookupDBAuditInstanceOutputArgs) ElementType() reflect.Type {
@@ -77,6 +162,7 @@ func (o LookupDBAuditInstanceResultOutput) DescriptionRegex() pulumi.StringPtrOu
 	return o.ApplyT(func(v LookupDBAuditInstanceResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of instance descriptions.
 func (o LookupDBAuditInstanceResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupDBAuditInstanceResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
@@ -90,6 +176,7 @@ func (o LookupDBAuditInstanceResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupDBAuditInstanceResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// A list of apis.
 func (o LookupDBAuditInstanceResultOutput) Instances() GetDBAuditInstanceInstanceArrayOutput {
 	return o.ApplyT(func(v LookupDBAuditInstanceResult) []GetDBAuditInstanceInstance { return v.Instances }).(GetDBAuditInstanceInstanceArrayOutput)
 }
@@ -98,6 +185,7 @@ func (o LookupDBAuditInstanceResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupDBAuditInstanceResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (Optional, Map) A map of tags assigned to the dbaudit instance.
 func (o LookupDBAuditInstanceResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupDBAuditInstanceResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

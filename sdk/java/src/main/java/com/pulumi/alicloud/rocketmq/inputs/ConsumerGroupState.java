@@ -48,14 +48,14 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -63,14 +63,14 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Delivery order.
+     * Delivery order. Valid values: `Concurrently`, `Orderly`.
      * 
      */
     @Import(name="deliveryOrderType")
     private @Nullable Output<String> deliveryOrderType;
 
     /**
-     * @return Delivery order.
+     * @return Delivery order. Valid values: `Concurrently`, `Orderly`.
      * 
      */
     public Optional<Output<String>> deliveryOrderType() {
@@ -108,14 +108,14 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Available since v1.247.0) The ID of the region in which the instance resides.
+     * (String, Available since v1.247.0) The ID of the region in which the instance resides.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.247.0) The ID of the region in which the instance resides.
+     * @return (String, Available since v1.247.0) The ID of the region in which the instance resides.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -138,14 +138,14 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -227,7 +227,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param deliveryOrderType Delivery order.
+         * @param deliveryOrderType Delivery order. Valid values: `Concurrently`, `Orderly`.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param deliveryOrderType Delivery order.
+         * @param deliveryOrderType Delivery order. Valid values: `Concurrently`, `Orderly`.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.247.0) The ID of the region in which the instance resides.
+         * @param regionId (String, Available since v1.247.0) The ID of the region in which the instance resides.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regionId (Available since v1.247.0) The ID of the region in which the instance resides.
+         * @param regionId (String, Available since v1.247.0) The ID of the region in which the instance resides.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class ConsumerGroupState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

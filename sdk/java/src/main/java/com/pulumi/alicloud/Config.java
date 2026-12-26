@@ -3,8 +3,8 @@
 
 package com.pulumi.alicloud;
 
-import com.pulumi.alicloud.config.inputs.AssumeRole;
 import com.pulumi.alicloud.config.inputs.AssumeRoleWithOidc;
+import com.pulumi.alicloud.config.inputs.AssumeRoles;
 import com.pulumi.alicloud.config.inputs.Endpoints;
 import com.pulumi.alicloud.config.inputs.Features;
 import com.pulumi.alicloud.config.inputs.SignVersion;
@@ -36,11 +36,11 @@ public final class Config {
     public Optional<String> accountType() {
         return Codegen.stringProp("accountType").config(config).get();
     }
-    public Optional<AssumeRole> assumeRole() {
-        return Codegen.objectProp("assumeRole", AssumeRole.class).config(config).get();
-    }
     public Optional<AssumeRoleWithOidc> assumeRoleWithOidc() {
         return Codegen.objectProp("assumeRoleWithOidc", AssumeRoleWithOidc.class).config(config).get();
+    }
+    public Optional<List<AssumeRoles>> assumeRoles() {
+        return Codegen.objectProp("assumeRoles", TypeShape.<List<AssumeRoles>>builder(List.class).addParameter(AssumeRoles.class).build()).config(config).get();
     }
 /**
  * The maximum timeout of the client connection server.

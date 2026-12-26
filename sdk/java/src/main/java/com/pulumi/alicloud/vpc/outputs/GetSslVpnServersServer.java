@@ -13,62 +13,62 @@ import java.util.Objects;
 @CustomType
 public final class GetSslVpnServersServer {
     /**
-     * @return The encryption algorithm used.
+     * @return (String) The encryption algorithm used.
      * 
      */
     private String cipher;
     /**
-     * @return The IP address pool of the client.
+     * @return (String) The IP address pool of the client.
      * 
      */
     private String clientIpPool;
     /**
-     * @return Whether to compress.
+     * @return (Bool) Whether to compress.
      * 
      */
     private Boolean compress;
     /**
-     * @return The number of current connections.
+     * @return (Int) The number of current connections.
      * 
      */
     private Integer connections;
     /**
-     * @return The time of creation.
+     * @return (String) The time of creation.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the SSL-VPN server.
+     * @return (String) The ID of the SSL-VPN server.
      * 
      */
     private String id;
     /**
-     * @return The public IP.
+     * @return (String) The public IP.
      * 
      */
     private String internetIp;
     /**
-     * @return The local subnet of the VPN connection.
+     * @return (String) The local subnet of the VPN connection.
      * 
      */
     private String localSubnet;
     /**
-     * @return The maximum number of connections.
+     * @return (Int) The maximum number of connections.
      * 
      */
     private Integer maxConnections;
     /**
-     * @return The name of the SSL-VPN server.
+     * @return (String) The name of the SSL-VPN server.
      * 
      */
     private String name;
     /**
-     * @return The port used by the SSL-VPN server.
+     * @return (Int) The port used by the SSL-VPN server.
      * 
      */
     private Integer port;
     /**
-     * @return The protocol used by the SSL-VPN server.
+     * @return (String) The protocol used by the SSL-VPN server.
      * 
      */
     private String proto;
@@ -80,84 +80,84 @@ public final class GetSslVpnServersServer {
 
     private GetSslVpnServersServer() {}
     /**
-     * @return The encryption algorithm used.
+     * @return (String) The encryption algorithm used.
      * 
      */
     public String cipher() {
         return this.cipher;
     }
     /**
-     * @return The IP address pool of the client.
+     * @return (String) The IP address pool of the client.
      * 
      */
     public String clientIpPool() {
         return this.clientIpPool;
     }
     /**
-     * @return Whether to compress.
+     * @return (Bool) Whether to compress.
      * 
      */
     public Boolean compress() {
         return this.compress;
     }
     /**
-     * @return The number of current connections.
+     * @return (Int) The number of current connections.
      * 
      */
     public Integer connections() {
         return this.connections;
     }
     /**
-     * @return The time of creation.
+     * @return (String) The time of creation.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the SSL-VPN server.
+     * @return (String) The ID of the SSL-VPN server.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The public IP.
+     * @return (String) The public IP.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The local subnet of the VPN connection.
+     * @return (String) The local subnet of the VPN connection.
      * 
      */
     public String localSubnet() {
         return this.localSubnet;
     }
     /**
-     * @return The maximum number of connections.
+     * @return (Int) The maximum number of connections.
      * 
      */
     public Integer maxConnections() {
         return this.maxConnections;
     }
     /**
-     * @return The name of the SSL-VPN server.
+     * @return (String) The name of the SSL-VPN server.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The port used by the SSL-VPN server.
+     * @return (Int) The port used by the SSL-VPN server.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The protocol used by the SSL-VPN server.
+     * @return (String) The protocol used by the SSL-VPN server.
      * 
      */
     public String proto() {

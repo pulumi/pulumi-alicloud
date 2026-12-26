@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string> HoneypotImageName { get; private set; } = null!;
 
         /// <summary>
-        /// Unique ID of honeypot Template
+        /// (String) Unique ID of honeypot Template
         /// </summary>
         [Output("honeypotPresetId")]
         public Output<string> HoneypotPresetId { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? HoneypotImageName { get; set; }
 
         /// <summary>
-        /// Unique ID of honeypot Template
+        /// (String) Unique ID of honeypot Template
         /// </summary>
         [Input("honeypotPresetId")]
         public Input<string>? HoneypotPresetId { get; set; }

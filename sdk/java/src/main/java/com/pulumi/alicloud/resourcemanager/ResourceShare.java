@@ -97,14 +97,14 @@ public class ResourceShare extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.allowExternalTargets);
     }
     /**
-     * The create time of resource share.
+     * (String) The create time of resource share.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The create time of resource share.
+     * @return (String) The create time of resource share.
      * 
      */
     public Output<String> createTime() {
@@ -189,14 +189,14 @@ public class ResourceShare extends com.pulumi.resources.CustomResource {
         return this.resourceShareName;
     }
     /**
-     * The owner of resource share,  `Self` and `OtherAccounts`.
+     * (String) The owner of resource share,  `Self` and `OtherAccounts`.
      * 
      */
     @Export(name="resourceShareOwner", refs={String.class}, tree="[0]")
     private Output<String> resourceShareOwner;
 
     /**
-     * @return The owner of resource share,  `Self` and `OtherAccounts`.
+     * @return (String) The owner of resource share,  `Self` and `OtherAccounts`.
      * 
      */
     public Output<String> resourceShareOwner() {
@@ -221,14 +221,14 @@ public class ResourceShare extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resources);
     }
     /**
-     * The status of resource share.  `Active`,`Deleted` and `Deleting`.
+     * (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of resource share.  `Active`,`Deleted` and `Deleting`.
+     * @return (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
      * 
      */
     public Output<String> status() {

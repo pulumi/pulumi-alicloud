@@ -13,6 +13,181 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DefenseResourceLogStatusTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// DefenseResourceLogStatusTimeoutsInput is an input type that accepts DefenseResourceLogStatusTimeoutsArgs and DefenseResourceLogStatusTimeoutsOutput values.
+// You can construct a concrete instance of `DefenseResourceLogStatusTimeoutsInput` via:
+//
+//	DefenseResourceLogStatusTimeoutsArgs{...}
+type DefenseResourceLogStatusTimeoutsInput interface {
+	pulumi.Input
+
+	ToDefenseResourceLogStatusTimeoutsOutput() DefenseResourceLogStatusTimeoutsOutput
+	ToDefenseResourceLogStatusTimeoutsOutputWithContext(context.Context) DefenseResourceLogStatusTimeoutsOutput
+}
+
+type DefenseResourceLogStatusTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DefenseResourceLogStatusTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DefenseResourceLogStatusTimeouts)(nil)).Elem()
+}
+
+func (i DefenseResourceLogStatusTimeoutsArgs) ToDefenseResourceLogStatusTimeoutsOutput() DefenseResourceLogStatusTimeoutsOutput {
+	return i.ToDefenseResourceLogStatusTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DefenseResourceLogStatusTimeoutsArgs) ToDefenseResourceLogStatusTimeoutsOutputWithContext(ctx context.Context) DefenseResourceLogStatusTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DefenseResourceLogStatusTimeoutsOutput)
+}
+
+func (i DefenseResourceLogStatusTimeoutsArgs) ToDefenseResourceLogStatusTimeoutsPtrOutput() DefenseResourceLogStatusTimeoutsPtrOutput {
+	return i.ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DefenseResourceLogStatusTimeoutsArgs) ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(ctx context.Context) DefenseResourceLogStatusTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DefenseResourceLogStatusTimeoutsOutput).ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DefenseResourceLogStatusTimeoutsPtrInput is an input type that accepts DefenseResourceLogStatusTimeoutsArgs, DefenseResourceLogStatusTimeoutsPtr and DefenseResourceLogStatusTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DefenseResourceLogStatusTimeoutsPtrInput` via:
+//
+//	        DefenseResourceLogStatusTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DefenseResourceLogStatusTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDefenseResourceLogStatusTimeoutsPtrOutput() DefenseResourceLogStatusTimeoutsPtrOutput
+	ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(context.Context) DefenseResourceLogStatusTimeoutsPtrOutput
+}
+
+type defenseResourceLogStatusTimeoutsPtrType DefenseResourceLogStatusTimeoutsArgs
+
+func DefenseResourceLogStatusTimeoutsPtr(v *DefenseResourceLogStatusTimeoutsArgs) DefenseResourceLogStatusTimeoutsPtrInput {
+	return (*defenseResourceLogStatusTimeoutsPtrType)(v)
+}
+
+func (*defenseResourceLogStatusTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DefenseResourceLogStatusTimeouts)(nil)).Elem()
+}
+
+func (i *defenseResourceLogStatusTimeoutsPtrType) ToDefenseResourceLogStatusTimeoutsPtrOutput() DefenseResourceLogStatusTimeoutsPtrOutput {
+	return i.ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *defenseResourceLogStatusTimeoutsPtrType) ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(ctx context.Context) DefenseResourceLogStatusTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DefenseResourceLogStatusTimeoutsPtrOutput)
+}
+
+type DefenseResourceLogStatusTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DefenseResourceLogStatusTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DefenseResourceLogStatusTimeouts)(nil)).Elem()
+}
+
+func (o DefenseResourceLogStatusTimeoutsOutput) ToDefenseResourceLogStatusTimeoutsOutput() DefenseResourceLogStatusTimeoutsOutput {
+	return o
+}
+
+func (o DefenseResourceLogStatusTimeoutsOutput) ToDefenseResourceLogStatusTimeoutsOutputWithContext(ctx context.Context) DefenseResourceLogStatusTimeoutsOutput {
+	return o
+}
+
+func (o DefenseResourceLogStatusTimeoutsOutput) ToDefenseResourceLogStatusTimeoutsPtrOutput() DefenseResourceLogStatusTimeoutsPtrOutput {
+	return o.ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DefenseResourceLogStatusTimeoutsOutput) ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(ctx context.Context) DefenseResourceLogStatusTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DefenseResourceLogStatusTimeouts) *DefenseResourceLogStatusTimeouts {
+		return &v
+	}).(DefenseResourceLogStatusTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DefenseResourceLogStatusTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DefenseResourceLogStatusTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DefenseResourceLogStatusTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DefenseResourceLogStatusTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DefenseResourceLogStatusTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DefenseResourceLogStatusTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DefenseResourceLogStatusTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DefenseResourceLogStatusTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DefenseResourceLogStatusTimeouts)(nil)).Elem()
+}
+
+func (o DefenseResourceLogStatusTimeoutsPtrOutput) ToDefenseResourceLogStatusTimeoutsPtrOutput() DefenseResourceLogStatusTimeoutsPtrOutput {
+	return o
+}
+
+func (o DefenseResourceLogStatusTimeoutsPtrOutput) ToDefenseResourceLogStatusTimeoutsPtrOutputWithContext(ctx context.Context) DefenseResourceLogStatusTimeoutsPtrOutput {
+	return o
+}
+
+func (o DefenseResourceLogStatusTimeoutsPtrOutput) Elem() DefenseResourceLogStatusTimeoutsOutput {
+	return o.ApplyT(func(v *DefenseResourceLogStatusTimeouts) DefenseResourceLogStatusTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DefenseResourceLogStatusTimeouts
+		return ret
+	}).(DefenseResourceLogStatusTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DefenseResourceLogStatusTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DefenseResourceLogStatusTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DefenseResourceLogStatusTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DefenseResourceLogStatusTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DefenseResourceLogStatusTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DefenseResourceLogStatusTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type DefenseRuleConfig struct {
 	// The regions outside China from which you want to block requests. Separate multiple region codes with commas (,). You can call the DescribeIpAbroadCountryInfos operation to query the countries and regions outside China that can be blocked.
 	AbroadRegions *string `pulumi:"abroadRegions"`
@@ -20,9 +195,9 @@ type DefenseRuleConfig struct {
 	AccountIdentifiers []DefenseRuleConfigAccountIdentifier `pulumi:"accountIdentifiers"`
 	// Whether the new Web core protection rules are automatically updated. Values:
 	AutoUpdate *bool `pulumi:"autoUpdate"`
-	// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+	// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
 	BypassRegularRules []string `pulumi:"bypassRegularRules"`
-	// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+	// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
 	// - sqli: Indicates SQL injection.
 	// - xss: Indicates cross-site scripting (XSS).
 	// - cmdi: Indicates OS command injection.
@@ -87,7 +262,7 @@ type DefenseRuleConfig struct {
 	// - 0 (default): indicates normal protection.
 	// - 1: indicates emergency protection.
 	Mode *int `pulumi:"mode"`
-	// The protocol type of the cached page address. Valid values: http, https.
+	// The protocol type of the cached page address. Valid values: `http`, `https`.
 	Protocol *string `pulumi:"protocol"`
 	// The detailed speed limit configuration, which is described in the JSON string format. This information is configured only when CcStatus is set to 1. For specific configuration information, see detailed configuration of Ratelimit. See `rateLimit` below.
 	RateLimit *DefenseRuleConfigRateLimit `pulumi:"rateLimit"`
@@ -131,9 +306,9 @@ type DefenseRuleConfigArgs struct {
 	AccountIdentifiers DefenseRuleConfigAccountIdentifierArrayInput `pulumi:"accountIdentifiers"`
 	// Whether the new Web core protection rules are automatically updated. Values:
 	AutoUpdate pulumi.BoolPtrInput `pulumi:"autoUpdate"`
-	// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+	// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
 	BypassRegularRules pulumi.StringArrayInput `pulumi:"bypassRegularRules"`
-	// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+	// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
 	// - sqli: Indicates SQL injection.
 	// - xss: Indicates cross-site scripting (XSS).
 	// - cmdi: Indicates OS command injection.
@@ -198,7 +373,7 @@ type DefenseRuleConfigArgs struct {
 	// - 0 (default): indicates normal protection.
 	// - 1: indicates emergency protection.
 	Mode pulumi.IntPtrInput `pulumi:"mode"`
-	// The protocol type of the cached page address. Valid values: http, https.
+	// The protocol type of the cached page address. Valid values: `http`, `https`.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 	// The detailed speed limit configuration, which is described in the JSON string format. This information is configured only when CcStatus is set to 1. For specific configuration information, see detailed configuration of Ratelimit. See `rateLimit` below.
 	RateLimit DefenseRuleConfigRateLimitPtrInput `pulumi:"rateLimit"`
@@ -316,12 +491,12 @@ func (o DefenseRuleConfigOutput) AutoUpdate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfig) *bool { return v.AutoUpdate }).(pulumi.BoolPtrOutput)
 }
 
-// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
 func (o DefenseRuleConfigOutput) BypassRegularRules() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DefenseRuleConfig) []string { return v.BypassRegularRules }).(pulumi.StringArrayOutput)
 }
 
-// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
 // - sqli: Indicates SQL injection.
 // - xss: Indicates cross-site scripting (XSS).
 // - cmdi: Indicates OS command injection.
@@ -416,7 +591,7 @@ func (o DefenseRuleConfigOutput) Mode() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfig) *int { return v.Mode }).(pulumi.IntPtrOutput)
 }
 
-// The protocol type of the cached page address. Valid values: http, https.
+// The protocol type of the cached page address. Valid values: `http`, `https`.
 func (o DefenseRuleConfigOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfig) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -524,7 +699,7 @@ func (o DefenseRuleConfigPtrOutput) AutoUpdate() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+// The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
 func (o DefenseRuleConfigPtrOutput) BypassRegularRules() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DefenseRuleConfig) []string {
 		if v == nil {
@@ -534,7 +709,7 @@ func (o DefenseRuleConfigPtrOutput) BypassRegularRules() pulumi.StringArrayOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
-// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+// The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
 // - sqli: Indicates SQL injection.
 // - xss: Indicates cross-site scripting (XSS).
 // - cmdi: Indicates OS command injection.
@@ -679,7 +854,7 @@ func (o DefenseRuleConfigPtrOutput) Mode() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The protocol type of the cached page address. Valid values: http, https.
+// The protocol type of the cached page address. Valid values: `http`, `https`.
 func (o DefenseRuleConfigPtrOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DefenseRuleConfig) *string {
 		if v == nil {
@@ -789,13 +964,13 @@ type DefenseRuleConfigAccountIdentifier struct {
 	// - basic: indicates Basic authentication.
 	// - jwt: indicates JWT authentication. For JWT authentication, you must specify the field that stores the decoded account information (position).
 	DecodeType *string `pulumi:"decodeType"`
-	// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+	// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 	//
 	// > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
 	Key *string `pulumi:"key"`
 	// The field that stores the decoded account information.
 	Position *string `pulumi:"position"`
-	// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+	// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
 	Priority *int `pulumi:"priority"`
 	// The characteristics of the statistical object. When the Target parameter is set to cookie, header, or queryarg, you must specify the corresponding information in the Subkey parameter.
 	SubKey *string `pulumi:"subKey"`
@@ -818,13 +993,13 @@ type DefenseRuleConfigAccountIdentifierArgs struct {
 	// - basic: indicates Basic authentication.
 	// - jwt: indicates JWT authentication. For JWT authentication, you must specify the field that stores the decoded account information (position).
 	DecodeType pulumi.StringPtrInput `pulumi:"decodeType"`
-	// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+	// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 	//
 	// > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
 	Key pulumi.StringPtrInput `pulumi:"key"`
 	// The field that stores the decoded account information.
 	Position pulumi.StringPtrInput `pulumi:"position"`
-	// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+	// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
 	// The characteristics of the statistical object. When the Target parameter is set to cookie, header, or queryarg, you must specify the corresponding information in the Subkey parameter.
 	SubKey pulumi.StringPtrInput `pulumi:"subKey"`
@@ -889,7 +1064,7 @@ func (o DefenseRuleConfigAccountIdentifierOutput) DecodeType() pulumi.StringPtrO
 	return o.ApplyT(func(v DefenseRuleConfigAccountIdentifier) *string { return v.DecodeType }).(pulumi.StringPtrOutput)
 }
 
-// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 //
 // > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
 func (o DefenseRuleConfigAccountIdentifierOutput) Key() pulumi.StringPtrOutput {
@@ -901,7 +1076,7 @@ func (o DefenseRuleConfigAccountIdentifierOutput) Position() pulumi.StringPtrOut
 	return o.ApplyT(func(v DefenseRuleConfigAccountIdentifier) *string { return v.Position }).(pulumi.StringPtrOutput)
 }
 
-// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
 func (o DefenseRuleConfigAccountIdentifierOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfigAccountIdentifier) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
@@ -932,7 +1107,7 @@ func (o DefenseRuleConfigAccountIdentifierArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type DefenseRuleConfigCondition struct {
-	// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+	// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 	//
 	// > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
 	Key *string `pulumi:"key"`
@@ -986,7 +1161,7 @@ type DefenseRuleConfigConditionInput interface {
 }
 
 type DefenseRuleConfigConditionArgs struct {
-	// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+	// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 	//
 	// > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
 	Key pulumi.StringPtrInput `pulumi:"key"`
@@ -1079,7 +1254,7 @@ func (o DefenseRuleConfigConditionOutput) ToDefenseRuleConfigConditionOutputWith
 	return o
 }
 
-// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
 //
 // > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
 func (o DefenseRuleConfigConditionOutput) Key() pulumi.StringPtrOutput {
@@ -1328,7 +1503,7 @@ func (o DefenseRuleConfigGrayConfigPtrOutput) GrayTarget() pulumi.StringPtrOutpu
 
 type DefenseRuleConfigRateLimit struct {
 	// The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-	// Valid values: 1 to 1800 seconds.
+	// Valid values: `1` to `1800` seconds.
 	Interval *int `pulumi:"interval"`
 	// Response code frequency setting. The description is in the JSON string format. See `status` below.
 	Status *DefenseRuleConfigRateLimitStatus `pulumi:"status"`
@@ -1344,7 +1519,7 @@ type DefenseRuleConfigRateLimit struct {
 	// The maximum number of requests that can be sent from a statistical object.
 	Threshold *int `pulumi:"threshold"`
 	// The period of time during which you want the specified action to be valid. Unit: seconds.
-	// Valid values: 60 to 86400.
+	// Valid values: `60` to `86400`.
 	Ttl *int `pulumi:"ttl"`
 }
 
@@ -1361,7 +1536,7 @@ type DefenseRuleConfigRateLimitInput interface {
 
 type DefenseRuleConfigRateLimitArgs struct {
 	// The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-	// Valid values: 1 to 1800 seconds.
+	// Valid values: `1` to `1800` seconds.
 	Interval pulumi.IntPtrInput `pulumi:"interval"`
 	// Response code frequency setting. The description is in the JSON string format. See `status` below.
 	Status DefenseRuleConfigRateLimitStatusPtrInput `pulumi:"status"`
@@ -1377,7 +1552,7 @@ type DefenseRuleConfigRateLimitArgs struct {
 	// The maximum number of requests that can be sent from a statistical object.
 	Threshold pulumi.IntPtrInput `pulumi:"threshold"`
 	// The period of time during which you want the specified action to be valid. Unit: seconds.
-	// Valid values: 60 to 86400.
+	// Valid values: `60` to `86400`.
 	Ttl pulumi.IntPtrInput `pulumi:"ttl"`
 }
 
@@ -1459,7 +1634,7 @@ func (o DefenseRuleConfigRateLimitOutput) ToDefenseRuleConfigRateLimitPtrOutputW
 }
 
 // The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-// Valid values: 1 to 1800 seconds.
+// Valid values: `1` to `1800` seconds.
 func (o DefenseRuleConfigRateLimitOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfigRateLimit) *int { return v.Interval }).(pulumi.IntPtrOutput)
 }
@@ -1490,7 +1665,7 @@ func (o DefenseRuleConfigRateLimitOutput) Threshold() pulumi.IntPtrOutput {
 }
 
 // The period of time during which you want the specified action to be valid. Unit: seconds.
-// Valid values: 60 to 86400.
+// Valid values: `60` to `86400`.
 func (o DefenseRuleConfigRateLimitOutput) Ttl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfigRateLimit) *int { return v.Ttl }).(pulumi.IntPtrOutput)
 }
@@ -1520,7 +1695,7 @@ func (o DefenseRuleConfigRateLimitPtrOutput) Elem() DefenseRuleConfigRateLimitOu
 }
 
 // The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-// Valid values: 1 to 1800 seconds.
+// Valid values: `1` to `1800` seconds.
 func (o DefenseRuleConfigRateLimitPtrOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DefenseRuleConfigRateLimit) *int {
 		if v == nil {
@@ -1576,7 +1751,7 @@ func (o DefenseRuleConfigRateLimitPtrOutput) Threshold() pulumi.IntPtrOutput {
 }
 
 // The period of time during which you want the specified action to be valid. Unit: seconds.
-// Valid values: 60 to 86400.
+// Valid values: `60` to `86400`.
 func (o DefenseRuleConfigRateLimitPtrOutput) Ttl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DefenseRuleConfigRateLimit) *int {
 		if v == nil {
@@ -1589,9 +1764,9 @@ func (o DefenseRuleConfigRateLimitPtrOutput) Ttl() pulumi.IntPtrOutput {
 type DefenseRuleConfigRateLimitStatus struct {
 	// Required. Specifies the response code.
 	Code *int `pulumi:"code"`
-	// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+	// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 	Count *int `pulumi:"count"`
-	// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+	// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 	Ratio *int `pulumi:"ratio"`
 }
 
@@ -1609,9 +1784,9 @@ type DefenseRuleConfigRateLimitStatusInput interface {
 type DefenseRuleConfigRateLimitStatusArgs struct {
 	// Required. Specifies the response code.
 	Code pulumi.IntPtrInput `pulumi:"code"`
-	// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+	// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 	Count pulumi.IntPtrInput `pulumi:"count"`
-	// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+	// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 	Ratio pulumi.IntPtrInput `pulumi:"ratio"`
 }
 
@@ -1697,12 +1872,12 @@ func (o DefenseRuleConfigRateLimitStatusOutput) Code() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfigRateLimitStatus) *int { return v.Code }).(pulumi.IntPtrOutput)
 }
 
-// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 func (o DefenseRuleConfigRateLimitStatusOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfigRateLimitStatus) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 func (o DefenseRuleConfigRateLimitStatusOutput) Ratio() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfigRateLimitStatus) *int { return v.Ratio }).(pulumi.IntPtrOutput)
 }
@@ -1741,7 +1916,7 @@ func (o DefenseRuleConfigRateLimitStatusPtrOutput) Code() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+// The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 func (o DefenseRuleConfigRateLimitStatusPtrOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DefenseRuleConfigRateLimitStatus) *int {
 		if v == nil {
@@ -1751,7 +1926,7 @@ func (o DefenseRuleConfigRateLimitStatusPtrOutput) Count() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+// The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
 func (o DefenseRuleConfigRateLimitStatusPtrOutput) Ratio() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DefenseRuleConfigRateLimitStatus) *int {
 		if v == nil {
@@ -2397,7 +2572,7 @@ func (o DefenseRuleConfigWafBaseConfigArrayOutput) Index(i pulumi.IntInput) Defe
 type DefenseRuleConfigWafBaseConfigRuleDetail struct {
 	// Web core protection rule action. Valid values:
 	RuleAction *string `pulumi:"ruleAction"`
-	// The protection rule ID.
+	// (Int) The protection rule ID.
 	RuleId *string `pulumi:"ruleId"`
 	// Protection rule status.
 	RuleStatus *int `pulumi:"ruleStatus"`
@@ -2417,7 +2592,7 @@ type DefenseRuleConfigWafBaseConfigRuleDetailInput interface {
 type DefenseRuleConfigWafBaseConfigRuleDetailArgs struct {
 	// Web core protection rule action. Valid values:
 	RuleAction pulumi.StringPtrInput `pulumi:"ruleAction"`
-	// The protection rule ID.
+	// (Int) The protection rule ID.
 	RuleId pulumi.StringPtrInput `pulumi:"ruleId"`
 	// Protection rule status.
 	RuleStatus pulumi.IntPtrInput `pulumi:"ruleStatus"`
@@ -2479,7 +2654,7 @@ func (o DefenseRuleConfigWafBaseConfigRuleDetailOutput) RuleAction() pulumi.Stri
 	return o.ApplyT(func(v DefenseRuleConfigWafBaseConfigRuleDetail) *string { return v.RuleAction }).(pulumi.StringPtrOutput)
 }
 
-// The protection rule ID.
+// (Int) The protection rule ID.
 func (o DefenseRuleConfigWafBaseConfigRuleDetailOutput) RuleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DefenseRuleConfigWafBaseConfigRuleDetail) *string { return v.RuleId }).(pulumi.StringPtrOutput)
 }
@@ -2971,6 +3146,8 @@ func (o DomainListenPtrOutput) XffHeaders() pulumi.StringArrayOutput {
 }
 
 type DomainRedirect struct {
+	// The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backendPorts` below.
+	BackendPorts []DomainRedirectBackendPort `pulumi:"backendPorts"`
 	// The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
 	//
 	// - If you specify IP addresses, specify the value in the **\["ip1","ip2",...]** format. You can enter up to 20 IP addresses.
@@ -2979,7 +3156,7 @@ type DomainRedirect struct {
 	// The secondary IP address or domain name of the origin server.
 	BackupBackends []string `pulumi:"backupBackends"`
 	// Connection timeout duration. Unit: seconds.
-	// Value range: 1~3600. Default value: 5.
+	// Value range: 1~3600. Default value: `5`.
 	ConnectTimeout *int `pulumi:"connectTimeout"`
 	// Specifies whether to enable force redirect from HTTPS to HTTP for back-to-origin requests. This parameter is available only if you specify `HttpsPorts`. Valid values:
 	FocusHttpBackend *bool `pulumi:"focusHttpBackend"`
@@ -2989,7 +3166,7 @@ type DomainRedirect struct {
 	Http2OriginMaxConcurrency *int `pulumi:"http2OriginMaxConcurrency"`
 	// Specifies whether to enable the persistent connection feature. Valid values:
 	Keepalive *bool `pulumi:"keepalive"`
-	// The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+	// The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
 	//
 	// > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
 	KeepaliveRequests *int `pulumi:"keepaliveRequests"`
@@ -3000,9 +3177,10 @@ type DomainRedirect struct {
 	// The load balancing algorithm that you want to use to forward requests to the origin server. Valid values:
 	Loadbalance string `pulumi:"loadbalance"`
 	// The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+	//
 	// > **NOTE:** This parameter is supported only by the Ultimate edition.
 	MaxBodySize *int `pulumi:"maxBodySize"`
-	// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+	// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 	ReadTimeout *int `pulumi:"readTimeout"`
 	// The traffic marking field and value of the domain name, which is used to mark the traffic processed by WAF.
 	// By specifying custom request header fields and corresponding values, when the access traffic of the domain name passes through WAF, WAF automatically adds the set custom field value to the request header as a traffic mark, which facilitates the statistics of back-end services. See `requestHeaders` below.
@@ -3015,7 +3193,7 @@ type DomainRedirect struct {
 	//
 	// > **NOTE:**   This parameter is required only if you set `SniEnabled` to true.
 	SniHost *string `pulumi:"sniHost"`
-	// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+	// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 	WriteTimeout *int `pulumi:"writeTimeout"`
 	// Specifies whether to use the X-Forward-For-Proto header field to pass the protocol used by WAF to forward requests to the origin server. Valid values:
 	XffProto *bool `pulumi:"xffProto"`
@@ -3033,6 +3211,8 @@ type DomainRedirectInput interface {
 }
 
 type DomainRedirectArgs struct {
+	// The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backendPorts` below.
+	BackendPorts DomainRedirectBackendPortArrayInput `pulumi:"backendPorts"`
 	// The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
 	//
 	// - If you specify IP addresses, specify the value in the **\["ip1","ip2",...]** format. You can enter up to 20 IP addresses.
@@ -3041,7 +3221,7 @@ type DomainRedirectArgs struct {
 	// The secondary IP address or domain name of the origin server.
 	BackupBackends pulumi.StringArrayInput `pulumi:"backupBackends"`
 	// Connection timeout duration. Unit: seconds.
-	// Value range: 1~3600. Default value: 5.
+	// Value range: 1~3600. Default value: `5`.
 	ConnectTimeout pulumi.IntPtrInput `pulumi:"connectTimeout"`
 	// Specifies whether to enable force redirect from HTTPS to HTTP for back-to-origin requests. This parameter is available only if you specify `HttpsPorts`. Valid values:
 	FocusHttpBackend pulumi.BoolPtrInput `pulumi:"focusHttpBackend"`
@@ -3051,7 +3231,7 @@ type DomainRedirectArgs struct {
 	Http2OriginMaxConcurrency pulumi.IntPtrInput `pulumi:"http2OriginMaxConcurrency"`
 	// Specifies whether to enable the persistent connection feature. Valid values:
 	Keepalive pulumi.BoolPtrInput `pulumi:"keepalive"`
-	// The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+	// The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
 	//
 	// > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
 	KeepaliveRequests pulumi.IntPtrInput `pulumi:"keepaliveRequests"`
@@ -3062,9 +3242,10 @@ type DomainRedirectArgs struct {
 	// The load balancing algorithm that you want to use to forward requests to the origin server. Valid values:
 	Loadbalance pulumi.StringInput `pulumi:"loadbalance"`
 	// The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+	//
 	// > **NOTE:** This parameter is supported only by the Ultimate edition.
 	MaxBodySize pulumi.IntPtrInput `pulumi:"maxBodySize"`
-	// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+	// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 	ReadTimeout pulumi.IntPtrInput `pulumi:"readTimeout"`
 	// The traffic marking field and value of the domain name, which is used to mark the traffic processed by WAF.
 	// By specifying custom request header fields and corresponding values, when the access traffic of the domain name passes through WAF, WAF automatically adds the set custom field value to the request header as a traffic mark, which facilitates the statistics of back-end services. See `requestHeaders` below.
@@ -3077,7 +3258,7 @@ type DomainRedirectArgs struct {
 	//
 	// > **NOTE:**   This parameter is required only if you set `SniEnabled` to true.
 	SniHost pulumi.StringPtrInput `pulumi:"sniHost"`
-	// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+	// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 	WriteTimeout pulumi.IntPtrInput `pulumi:"writeTimeout"`
 	// Specifies whether to use the X-Forward-For-Proto header field to pass the protocol used by WAF to forward requests to the origin server. Valid values:
 	XffProto pulumi.BoolPtrInput `pulumi:"xffProto"`
@@ -3160,6 +3341,11 @@ func (o DomainRedirectOutput) ToDomainRedirectPtrOutputWithContext(ctx context.C
 	}).(DomainRedirectPtrOutput)
 }
 
+// The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backendPorts` below.
+func (o DomainRedirectOutput) BackendPorts() DomainRedirectBackendPortArrayOutput {
+	return o.ApplyT(func(v DomainRedirect) []DomainRedirectBackendPort { return v.BackendPorts }).(DomainRedirectBackendPortArrayOutput)
+}
+
 // The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
 //
 // - If you specify IP addresses, specify the value in the **\["ip1","ip2",...]** format. You can enter up to 20 IP addresses.
@@ -3174,7 +3360,7 @@ func (o DomainRedirectOutput) BackupBackends() pulumi.StringArrayOutput {
 }
 
 // Connection timeout duration. Unit: seconds.
-// Value range: 1~3600. Default value: 5.
+// Value range: 1~3600. Default value: `5`.
 func (o DomainRedirectOutput) ConnectTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainRedirect) *int { return v.ConnectTimeout }).(pulumi.IntPtrOutput)
 }
@@ -3199,7 +3385,7 @@ func (o DomainRedirectOutput) Keepalive() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DomainRedirect) *bool { return v.Keepalive }).(pulumi.BoolPtrOutput)
 }
 
-// The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+// The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
 //
 // > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
 func (o DomainRedirectOutput) KeepaliveRequests() pulumi.IntPtrOutput {
@@ -3219,12 +3405,13 @@ func (o DomainRedirectOutput) Loadbalance() pulumi.StringOutput {
 }
 
 // The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+//
 // > **NOTE:** This parameter is supported only by the Ultimate edition.
 func (o DomainRedirectOutput) MaxBodySize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainRedirect) *int { return v.MaxBodySize }).(pulumi.IntPtrOutput)
 }
 
-// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 func (o DomainRedirectOutput) ReadTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainRedirect) *int { return v.ReadTimeout }).(pulumi.IntPtrOutput)
 }
@@ -3252,7 +3439,7 @@ func (o DomainRedirectOutput) SniHost() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainRedirect) *string { return v.SniHost }).(pulumi.StringPtrOutput)
 }
 
-// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 func (o DomainRedirectOutput) WriteTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainRedirect) *int { return v.WriteTimeout }).(pulumi.IntPtrOutput)
 }
@@ -3286,6 +3473,16 @@ func (o DomainRedirectPtrOutput) Elem() DomainRedirectOutput {
 	}).(DomainRedirectOutput)
 }
 
+// The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backendPorts` below.
+func (o DomainRedirectPtrOutput) BackendPorts() DomainRedirectBackendPortArrayOutput {
+	return o.ApplyT(func(v *DomainRedirect) []DomainRedirectBackendPort {
+		if v == nil {
+			return nil
+		}
+		return v.BackendPorts
+	}).(DomainRedirectBackendPortArrayOutput)
+}
+
 // The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
 //
 // - If you specify IP addresses, specify the value in the **\["ip1","ip2",...]** format. You can enter up to 20 IP addresses.
@@ -3310,7 +3507,7 @@ func (o DomainRedirectPtrOutput) BackupBackends() pulumi.StringArrayOutput {
 }
 
 // Connection timeout duration. Unit: seconds.
-// Value range: 1~3600. Default value: 5.
+// Value range: 1~3600. Default value: `5`.
 func (o DomainRedirectPtrOutput) ConnectTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainRedirect) *int {
 		if v == nil {
@@ -3360,7 +3557,7 @@ func (o DomainRedirectPtrOutput) Keepalive() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+// The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
 //
 // > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
 func (o DomainRedirectPtrOutput) KeepaliveRequests() pulumi.IntPtrOutput {
@@ -3395,6 +3592,7 @@ func (o DomainRedirectPtrOutput) Loadbalance() pulumi.StringPtrOutput {
 }
 
 // The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+//
 // > **NOTE:** This parameter is supported only by the Ultimate edition.
 func (o DomainRedirectPtrOutput) MaxBodySize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainRedirect) *int {
@@ -3405,7 +3603,7 @@ func (o DomainRedirectPtrOutput) MaxBodySize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 func (o DomainRedirectPtrOutput) ReadTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainRedirect) *int {
 		if v == nil {
@@ -3458,7 +3656,7 @@ func (o DomainRedirectPtrOutput) SniHost() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
 func (o DomainRedirectPtrOutput) WriteTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainRedirect) *int {
 		if v == nil {
@@ -3476,6 +3674,121 @@ func (o DomainRedirectPtrOutput) XffProto() pulumi.BoolPtrOutput {
 		}
 		return v.XffProto
 	}).(pulumi.BoolPtrOutput)
+}
+
+type DomainRedirectBackendPort struct {
+	// The back-to-source port. Valid values: `1` to `65535`. Required together with `listenPort` and `protocol`.
+	BackendPort *int `pulumi:"backendPort"`
+	// The listening port. Valid values: `1` to `65535`. Required together with `backendPort` and `protocol`.
+	ListenPort *int `pulumi:"listenPort"`
+	// The protocol type. Valid values: `http` and `https`. Required together with `listenPort` and `backendPort`.
+	Protocol *string `pulumi:"protocol"`
+}
+
+// DomainRedirectBackendPortInput is an input type that accepts DomainRedirectBackendPortArgs and DomainRedirectBackendPortOutput values.
+// You can construct a concrete instance of `DomainRedirectBackendPortInput` via:
+//
+//	DomainRedirectBackendPortArgs{...}
+type DomainRedirectBackendPortInput interface {
+	pulumi.Input
+
+	ToDomainRedirectBackendPortOutput() DomainRedirectBackendPortOutput
+	ToDomainRedirectBackendPortOutputWithContext(context.Context) DomainRedirectBackendPortOutput
+}
+
+type DomainRedirectBackendPortArgs struct {
+	// The back-to-source port. Valid values: `1` to `65535`. Required together with `listenPort` and `protocol`.
+	BackendPort pulumi.IntPtrInput `pulumi:"backendPort"`
+	// The listening port. Valid values: `1` to `65535`. Required together with `backendPort` and `protocol`.
+	ListenPort pulumi.IntPtrInput `pulumi:"listenPort"`
+	// The protocol type. Valid values: `http` and `https`. Required together with `listenPort` and `backendPort`.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+}
+
+func (DomainRedirectBackendPortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DomainRedirectBackendPort)(nil)).Elem()
+}
+
+func (i DomainRedirectBackendPortArgs) ToDomainRedirectBackendPortOutput() DomainRedirectBackendPortOutput {
+	return i.ToDomainRedirectBackendPortOutputWithContext(context.Background())
+}
+
+func (i DomainRedirectBackendPortArgs) ToDomainRedirectBackendPortOutputWithContext(ctx context.Context) DomainRedirectBackendPortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DomainRedirectBackendPortOutput)
+}
+
+// DomainRedirectBackendPortArrayInput is an input type that accepts DomainRedirectBackendPortArray and DomainRedirectBackendPortArrayOutput values.
+// You can construct a concrete instance of `DomainRedirectBackendPortArrayInput` via:
+//
+//	DomainRedirectBackendPortArray{ DomainRedirectBackendPortArgs{...} }
+type DomainRedirectBackendPortArrayInput interface {
+	pulumi.Input
+
+	ToDomainRedirectBackendPortArrayOutput() DomainRedirectBackendPortArrayOutput
+	ToDomainRedirectBackendPortArrayOutputWithContext(context.Context) DomainRedirectBackendPortArrayOutput
+}
+
+type DomainRedirectBackendPortArray []DomainRedirectBackendPortInput
+
+func (DomainRedirectBackendPortArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DomainRedirectBackendPort)(nil)).Elem()
+}
+
+func (i DomainRedirectBackendPortArray) ToDomainRedirectBackendPortArrayOutput() DomainRedirectBackendPortArrayOutput {
+	return i.ToDomainRedirectBackendPortArrayOutputWithContext(context.Background())
+}
+
+func (i DomainRedirectBackendPortArray) ToDomainRedirectBackendPortArrayOutputWithContext(ctx context.Context) DomainRedirectBackendPortArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DomainRedirectBackendPortArrayOutput)
+}
+
+type DomainRedirectBackendPortOutput struct{ *pulumi.OutputState }
+
+func (DomainRedirectBackendPortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DomainRedirectBackendPort)(nil)).Elem()
+}
+
+func (o DomainRedirectBackendPortOutput) ToDomainRedirectBackendPortOutput() DomainRedirectBackendPortOutput {
+	return o
+}
+
+func (o DomainRedirectBackendPortOutput) ToDomainRedirectBackendPortOutputWithContext(ctx context.Context) DomainRedirectBackendPortOutput {
+	return o
+}
+
+// The back-to-source port. Valid values: `1` to `65535`. Required together with `listenPort` and `protocol`.
+func (o DomainRedirectBackendPortOutput) BackendPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DomainRedirectBackendPort) *int { return v.BackendPort }).(pulumi.IntPtrOutput)
+}
+
+// The listening port. Valid values: `1` to `65535`. Required together with `backendPort` and `protocol`.
+func (o DomainRedirectBackendPortOutput) ListenPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DomainRedirectBackendPort) *int { return v.ListenPort }).(pulumi.IntPtrOutput)
+}
+
+// The protocol type. Valid values: `http` and `https`. Required together with `listenPort` and `backendPort`.
+func (o DomainRedirectBackendPortOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DomainRedirectBackendPort) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+type DomainRedirectBackendPortArrayOutput struct{ *pulumi.OutputState }
+
+func (DomainRedirectBackendPortArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DomainRedirectBackendPort)(nil)).Elem()
+}
+
+func (o DomainRedirectBackendPortArrayOutput) ToDomainRedirectBackendPortArrayOutput() DomainRedirectBackendPortArrayOutput {
+	return o
+}
+
+func (o DomainRedirectBackendPortArrayOutput) ToDomainRedirectBackendPortArrayOutputWithContext(ctx context.Context) DomainRedirectBackendPortArrayOutput {
+	return o
+}
+
+func (o DomainRedirectBackendPortArrayOutput) Index(i pulumi.IntInput) DomainRedirectBackendPortOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DomainRedirectBackendPort {
+		return vs[0].([]DomainRedirectBackendPort)[vs[1].(int)]
+	}).(DomainRedirectBackendPortOutput)
 }
 
 type DomainRedirectRequestHeader struct {
@@ -3585,17 +3898,17 @@ func (o DomainRedirectRequestHeaderArrayOutput) Index(i pulumi.IntInput) DomainR
 }
 
 type GetAddressBooksBook struct {
-	// The ID of the Address Book.
+	// (String) The ID of the Address Book.
 	AddressBookId string `pulumi:"addressBookId"`
-	// The name of the Address Book.
+	// (String) The name of the Address Book.
 	AddressBookName string `pulumi:"addressBookName"`
-	// The type of the Address Book. Valid values: `ip`.
+	// (String) The type of the Address Book. Valid values: `ip`.
 	AddressBookType string `pulumi:"addressBookType"`
-	// The address list of the Address Book. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (Set) The address list of the Address Book.
 	AddressLists []string `pulumi:"addressLists"`
-	// The description of the Address Book.
+	// (String) The description of the Address Book.
 	Description string `pulumi:"description"`
-	// The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
+	// (String) The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
 	Id string `pulumi:"id"`
 }
 
@@ -3611,17 +3924,17 @@ type GetAddressBooksBookInput interface {
 }
 
 type GetAddressBooksBookArgs struct {
-	// The ID of the Address Book.
+	// (String) The ID of the Address Book.
 	AddressBookId pulumi.StringInput `pulumi:"addressBookId"`
-	// The name of the Address Book.
+	// (String) The name of the Address Book.
 	AddressBookName pulumi.StringInput `pulumi:"addressBookName"`
-	// The type of the Address Book. Valid values: `ip`.
+	// (String) The type of the Address Book. Valid values: `ip`.
 	AddressBookType pulumi.StringInput `pulumi:"addressBookType"`
-	// The address list of the Address Book. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (Set) The address list of the Address Book.
 	AddressLists pulumi.StringArrayInput `pulumi:"addressLists"`
-	// The description of the Address Book.
+	// (String) The description of the Address Book.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
+	// (String) The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -3676,32 +3989,32 @@ func (o GetAddressBooksBookOutput) ToGetAddressBooksBookOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the Address Book.
+// (String) The ID of the Address Book.
 func (o GetAddressBooksBookOutput) AddressBookId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressBooksBook) string { return v.AddressBookId }).(pulumi.StringOutput)
 }
 
-// The name of the Address Book.
+// (String) The name of the Address Book.
 func (o GetAddressBooksBookOutput) AddressBookName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressBooksBook) string { return v.AddressBookName }).(pulumi.StringOutput)
 }
 
-// The type of the Address Book. Valid values: `ip`.
+// (String) The type of the Address Book. Valid values: `ip`.
 func (o GetAddressBooksBookOutput) AddressBookType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressBooksBook) string { return v.AddressBookType }).(pulumi.StringOutput)
 }
 
-// The address list of the Address Book. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (Set) The address list of the Address Book.
 func (o GetAddressBooksBookOutput) AddressLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAddressBooksBook) []string { return v.AddressLists }).(pulumi.StringArrayOutput)
 }
 
-// The description of the Address Book.
+// (String) The description of the Address Book.
 func (o GetAddressBooksBookOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressBooksBook) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
+// (String) The resource ID. It is formatted as `<instance_id>:<address_book_id>`.
 func (o GetAddressBooksBookOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressBooksBook) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3726,28 +4039,330 @@ func (o GetAddressBooksBookArrayOutput) Index(i pulumi.IntInput) GetAddressBooks
 	}).(GetAddressBooksBookOutput)
 }
 
+type GetDefenseResourceLogStatusesStatus struct {
+	// (String) The name of the protection object.
+	Resource string `pulumi:"resource"`
+	// (Bool) Whether log collection is enabled for the protection object. `true` means enabled and `false` means disabled.
+	Status bool `pulumi:"status"`
+}
+
+// GetDefenseResourceLogStatusesStatusInput is an input type that accepts GetDefenseResourceLogStatusesStatusArgs and GetDefenseResourceLogStatusesStatusOutput values.
+// You can construct a concrete instance of `GetDefenseResourceLogStatusesStatusInput` via:
+//
+//	GetDefenseResourceLogStatusesStatusArgs{...}
+type GetDefenseResourceLogStatusesStatusInput interface {
+	pulumi.Input
+
+	ToGetDefenseResourceLogStatusesStatusOutput() GetDefenseResourceLogStatusesStatusOutput
+	ToGetDefenseResourceLogStatusesStatusOutputWithContext(context.Context) GetDefenseResourceLogStatusesStatusOutput
+}
+
+type GetDefenseResourceLogStatusesStatusArgs struct {
+	// (String) The name of the protection object.
+	Resource pulumi.StringInput `pulumi:"resource"`
+	// (Bool) Whether log collection is enabled for the protection object. `true` means enabled and `false` means disabled.
+	Status pulumi.BoolInput `pulumi:"status"`
+}
+
+func (GetDefenseResourceLogStatusesStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDefenseResourceLogStatusesStatus)(nil)).Elem()
+}
+
+func (i GetDefenseResourceLogStatusesStatusArgs) ToGetDefenseResourceLogStatusesStatusOutput() GetDefenseResourceLogStatusesStatusOutput {
+	return i.ToGetDefenseResourceLogStatusesStatusOutputWithContext(context.Background())
+}
+
+func (i GetDefenseResourceLogStatusesStatusArgs) ToGetDefenseResourceLogStatusesStatusOutputWithContext(ctx context.Context) GetDefenseResourceLogStatusesStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDefenseResourceLogStatusesStatusOutput)
+}
+
+// GetDefenseResourceLogStatusesStatusArrayInput is an input type that accepts GetDefenseResourceLogStatusesStatusArray and GetDefenseResourceLogStatusesStatusArrayOutput values.
+// You can construct a concrete instance of `GetDefenseResourceLogStatusesStatusArrayInput` via:
+//
+//	GetDefenseResourceLogStatusesStatusArray{ GetDefenseResourceLogStatusesStatusArgs{...} }
+type GetDefenseResourceLogStatusesStatusArrayInput interface {
+	pulumi.Input
+
+	ToGetDefenseResourceLogStatusesStatusArrayOutput() GetDefenseResourceLogStatusesStatusArrayOutput
+	ToGetDefenseResourceLogStatusesStatusArrayOutputWithContext(context.Context) GetDefenseResourceLogStatusesStatusArrayOutput
+}
+
+type GetDefenseResourceLogStatusesStatusArray []GetDefenseResourceLogStatusesStatusInput
+
+func (GetDefenseResourceLogStatusesStatusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDefenseResourceLogStatusesStatus)(nil)).Elem()
+}
+
+func (i GetDefenseResourceLogStatusesStatusArray) ToGetDefenseResourceLogStatusesStatusArrayOutput() GetDefenseResourceLogStatusesStatusArrayOutput {
+	return i.ToGetDefenseResourceLogStatusesStatusArrayOutputWithContext(context.Background())
+}
+
+func (i GetDefenseResourceLogStatusesStatusArray) ToGetDefenseResourceLogStatusesStatusArrayOutputWithContext(ctx context.Context) GetDefenseResourceLogStatusesStatusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDefenseResourceLogStatusesStatusArrayOutput)
+}
+
+type GetDefenseResourceLogStatusesStatusOutput struct{ *pulumi.OutputState }
+
+func (GetDefenseResourceLogStatusesStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDefenseResourceLogStatusesStatus)(nil)).Elem()
+}
+
+func (o GetDefenseResourceLogStatusesStatusOutput) ToGetDefenseResourceLogStatusesStatusOutput() GetDefenseResourceLogStatusesStatusOutput {
+	return o
+}
+
+func (o GetDefenseResourceLogStatusesStatusOutput) ToGetDefenseResourceLogStatusesStatusOutputWithContext(ctx context.Context) GetDefenseResourceLogStatusesStatusOutput {
+	return o
+}
+
+// (String) The name of the protection object.
+func (o GetDefenseResourceLogStatusesStatusOutput) Resource() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourceLogStatusesStatus) string { return v.Resource }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether log collection is enabled for the protection object. `true` means enabled and `false` means disabled.
+func (o GetDefenseResourceLogStatusesStatusOutput) Status() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDefenseResourceLogStatusesStatus) bool { return v.Status }).(pulumi.BoolOutput)
+}
+
+type GetDefenseResourceLogStatusesStatusArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDefenseResourceLogStatusesStatusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDefenseResourceLogStatusesStatus)(nil)).Elem()
+}
+
+func (o GetDefenseResourceLogStatusesStatusArrayOutput) ToGetDefenseResourceLogStatusesStatusArrayOutput() GetDefenseResourceLogStatusesStatusArrayOutput {
+	return o
+}
+
+func (o GetDefenseResourceLogStatusesStatusArrayOutput) ToGetDefenseResourceLogStatusesStatusArrayOutputWithContext(ctx context.Context) GetDefenseResourceLogStatusesStatusArrayOutput {
+	return o
+}
+
+func (o GetDefenseResourceLogStatusesStatusArrayOutput) Index(i pulumi.IntInput) GetDefenseResourceLogStatusesStatusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDefenseResourceLogStatusesStatus {
+		return vs[0].([]GetDefenseResourceLogStatusesStatus)[vs[1].(int)]
+	}).(GetDefenseResourceLogStatusesStatusOutput)
+}
+
+type GetDefenseResourcesResource struct {
+	// (String) The description of the protection object.
+	Description string `pulumi:"description"`
+	// (Int) The time when the protection object was created, in milliseconds.
+	GmtCreate int `pulumi:"gmtCreate"`
+	// (Int) The time when the protection object was last modified, in milliseconds.
+	GmtModified int `pulumi:"gmtModified"`
+	// The ID of the WAF 3.0 instance that owns the protection objects, such as `waf-cn-zz11zcl****`. The instance ID can be read from the `wafv3.getInstances` data source or the WAF console.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The ID of the account that owns the protection object in a multi-account management scenario.
+	OwnerUserId string `pulumi:"ownerUserId"`
+	// (String) The protection pattern of the object, for example `domain`.
+	Pattern string `pulumi:"pattern"`
+	// The asset type of the protection objects to return. Valid values: `waf`, `alb`, `clb`, `ecs`, `mse` and `fc`. `waf` means objects connected through CNAME or another WAF-only method, while the other values mean objects connected through that cloud product. When it is not set, protection objects of every asset type are returned.
+	Product string `pulumi:"product"`
+	// (String) The name of the protection object, for example an ALB protection object such as `alb-wewbb23dfsetetcic1242-0****`. This is the name accepted by `wafv3.DefenseResourceLogStatus` and `wafv3.getDefenseResourceLogStatuses`.
+	Resource string `pulumi:"resource"`
+	// (String) The name of the protection object group the object belongs to.
+	ResourceGroup string `pulumi:"resourceGroup"`
+	// (String) The ID of the Alibaba Cloud resource group that contains the protection object.
+	ResourceManagerResourceGroupId string `pulumi:"resourceManagerResourceGroupId"`
+	// (String) How the protection object was added, for example `custom`.
+	ResourceOrigin string `pulumi:"resourceOrigin"`
+	// (String) The status of the protection object. Valid values: `initializing`, `active` and `initFailed`.
+	ResourceStatus string `pulumi:"resourceStatus"`
+}
+
+// GetDefenseResourcesResourceInput is an input type that accepts GetDefenseResourcesResourceArgs and GetDefenseResourcesResourceOutput values.
+// You can construct a concrete instance of `GetDefenseResourcesResourceInput` via:
+//
+//	GetDefenseResourcesResourceArgs{...}
+type GetDefenseResourcesResourceInput interface {
+	pulumi.Input
+
+	ToGetDefenseResourcesResourceOutput() GetDefenseResourcesResourceOutput
+	ToGetDefenseResourcesResourceOutputWithContext(context.Context) GetDefenseResourcesResourceOutput
+}
+
+type GetDefenseResourcesResourceArgs struct {
+	// (String) The description of the protection object.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (Int) The time when the protection object was created, in milliseconds.
+	GmtCreate pulumi.IntInput `pulumi:"gmtCreate"`
+	// (Int) The time when the protection object was last modified, in milliseconds.
+	GmtModified pulumi.IntInput `pulumi:"gmtModified"`
+	// The ID of the WAF 3.0 instance that owns the protection objects, such as `waf-cn-zz11zcl****`. The instance ID can be read from the `wafv3.getInstances` data source or the WAF console.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The ID of the account that owns the protection object in a multi-account management scenario.
+	OwnerUserId pulumi.StringInput `pulumi:"ownerUserId"`
+	// (String) The protection pattern of the object, for example `domain`.
+	Pattern pulumi.StringInput `pulumi:"pattern"`
+	// The asset type of the protection objects to return. Valid values: `waf`, `alb`, `clb`, `ecs`, `mse` and `fc`. `waf` means objects connected through CNAME or another WAF-only method, while the other values mean objects connected through that cloud product. When it is not set, protection objects of every asset type are returned.
+	Product pulumi.StringInput `pulumi:"product"`
+	// (String) The name of the protection object, for example an ALB protection object such as `alb-wewbb23dfsetetcic1242-0****`. This is the name accepted by `wafv3.DefenseResourceLogStatus` and `wafv3.getDefenseResourceLogStatuses`.
+	Resource pulumi.StringInput `pulumi:"resource"`
+	// (String) The name of the protection object group the object belongs to.
+	ResourceGroup pulumi.StringInput `pulumi:"resourceGroup"`
+	// (String) The ID of the Alibaba Cloud resource group that contains the protection object.
+	ResourceManagerResourceGroupId pulumi.StringInput `pulumi:"resourceManagerResourceGroupId"`
+	// (String) How the protection object was added, for example `custom`.
+	ResourceOrigin pulumi.StringInput `pulumi:"resourceOrigin"`
+	// (String) The status of the protection object. Valid values: `initializing`, `active` and `initFailed`.
+	ResourceStatus pulumi.StringInput `pulumi:"resourceStatus"`
+}
+
+func (GetDefenseResourcesResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDefenseResourcesResource)(nil)).Elem()
+}
+
+func (i GetDefenseResourcesResourceArgs) ToGetDefenseResourcesResourceOutput() GetDefenseResourcesResourceOutput {
+	return i.ToGetDefenseResourcesResourceOutputWithContext(context.Background())
+}
+
+func (i GetDefenseResourcesResourceArgs) ToGetDefenseResourcesResourceOutputWithContext(ctx context.Context) GetDefenseResourcesResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDefenseResourcesResourceOutput)
+}
+
+// GetDefenseResourcesResourceArrayInput is an input type that accepts GetDefenseResourcesResourceArray and GetDefenseResourcesResourceArrayOutput values.
+// You can construct a concrete instance of `GetDefenseResourcesResourceArrayInput` via:
+//
+//	GetDefenseResourcesResourceArray{ GetDefenseResourcesResourceArgs{...} }
+type GetDefenseResourcesResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetDefenseResourcesResourceArrayOutput() GetDefenseResourcesResourceArrayOutput
+	ToGetDefenseResourcesResourceArrayOutputWithContext(context.Context) GetDefenseResourcesResourceArrayOutput
+}
+
+type GetDefenseResourcesResourceArray []GetDefenseResourcesResourceInput
+
+func (GetDefenseResourcesResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDefenseResourcesResource)(nil)).Elem()
+}
+
+func (i GetDefenseResourcesResourceArray) ToGetDefenseResourcesResourceArrayOutput() GetDefenseResourcesResourceArrayOutput {
+	return i.ToGetDefenseResourcesResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetDefenseResourcesResourceArray) ToGetDefenseResourcesResourceArrayOutputWithContext(ctx context.Context) GetDefenseResourcesResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDefenseResourcesResourceArrayOutput)
+}
+
+type GetDefenseResourcesResourceOutput struct{ *pulumi.OutputState }
+
+func (GetDefenseResourcesResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDefenseResourcesResource)(nil)).Elem()
+}
+
+func (o GetDefenseResourcesResourceOutput) ToGetDefenseResourcesResourceOutput() GetDefenseResourcesResourceOutput {
+	return o
+}
+
+func (o GetDefenseResourcesResourceOutput) ToGetDefenseResourcesResourceOutputWithContext(ctx context.Context) GetDefenseResourcesResourceOutput {
+	return o
+}
+
+// (String) The description of the protection object.
+func (o GetDefenseResourcesResourceOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// (Int) The time when the protection object was created, in milliseconds.
+func (o GetDefenseResourcesResourceOutput) GmtCreate() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) int { return v.GmtCreate }).(pulumi.IntOutput)
+}
+
+// (Int) The time when the protection object was last modified, in milliseconds.
+func (o GetDefenseResourcesResourceOutput) GmtModified() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) int { return v.GmtModified }).(pulumi.IntOutput)
+}
+
+// The ID of the WAF 3.0 instance that owns the protection objects, such as `waf-cn-zz11zcl****`. The instance ID can be read from the `wafv3.getInstances` data source or the WAF console.
+func (o GetDefenseResourcesResourceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the account that owns the protection object in a multi-account management scenario.
+func (o GetDefenseResourcesResourceOutput) OwnerUserId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.OwnerUserId }).(pulumi.StringOutput)
+}
+
+// (String) The protection pattern of the object, for example `domain`.
+func (o GetDefenseResourcesResourceOutput) Pattern() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.Pattern }).(pulumi.StringOutput)
+}
+
+// The asset type of the protection objects to return. Valid values: `waf`, `alb`, `clb`, `ecs`, `mse` and `fc`. `waf` means objects connected through CNAME or another WAF-only method, while the other values mean objects connected through that cloud product. When it is not set, protection objects of every asset type are returned.
+func (o GetDefenseResourcesResourceOutput) Product() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.Product }).(pulumi.StringOutput)
+}
+
+// (String) The name of the protection object, for example an ALB protection object such as `alb-wewbb23dfsetetcic1242-0****`. This is the name accepted by `wafv3.DefenseResourceLogStatus` and `wafv3.getDefenseResourceLogStatuses`.
+func (o GetDefenseResourcesResourceOutput) Resource() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.Resource }).(pulumi.StringOutput)
+}
+
+// (String) The name of the protection object group the object belongs to.
+func (o GetDefenseResourcesResourceOutput) ResourceGroup() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.ResourceGroup }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Alibaba Cloud resource group that contains the protection object.
+func (o GetDefenseResourcesResourceOutput) ResourceManagerResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.ResourceManagerResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (String) How the protection object was added, for example `custom`.
+func (o GetDefenseResourcesResourceOutput) ResourceOrigin() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.ResourceOrigin }).(pulumi.StringOutput)
+}
+
+// (String) The status of the protection object. Valid values: `initializing`, `active` and `initFailed`.
+func (o GetDefenseResourcesResourceOutput) ResourceStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDefenseResourcesResource) string { return v.ResourceStatus }).(pulumi.StringOutput)
+}
+
+type GetDefenseResourcesResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDefenseResourcesResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDefenseResourcesResource)(nil)).Elem()
+}
+
+func (o GetDefenseResourcesResourceArrayOutput) ToGetDefenseResourcesResourceArrayOutput() GetDefenseResourcesResourceArrayOutput {
+	return o
+}
+
+func (o GetDefenseResourcesResourceArrayOutput) ToGetDefenseResourcesResourceArrayOutputWithContext(ctx context.Context) GetDefenseResourcesResourceArrayOutput {
+	return o
+}
+
+func (o GetDefenseResourcesResourceArrayOutput) Index(i pulumi.IntInput) GetDefenseResourcesResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDefenseResourcesResource {
+		return vs[0].([]GetDefenseResourcesResource)[vs[1].(int)]
+	}).(GetDefenseResourcesResourceOutput)
+}
+
 type GetDefenseRulesRule struct {
 	// Rule configuration content, in JSON format, constructed with a series of parameters.
 	Configs []GetDefenseRulesRuleConfig `pulumi:"configs"`
-	// Sources of protection.
+	// (String) Sources of protection.
 	DefenseOrigin string `pulumi:"defenseOrigin"`
-	// The WAF protection scenario to be created.
+	// (String) The WAF protection scenario to be created.
 	DefenseScene string `pulumi:"defenseScene"`
 	// The protection rule type. Value:
 	DefenseType string `pulumi:"defenseType"`
-	// The modification time of the protection rule.
+	// (String) The modification time of the protection rule.
 	GmtModified string `pulumi:"gmtModified"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The protection object corresponding to the rule to be queried.
+	// (String) The protection object corresponding to the rule to be queried.
 	Resource string `pulumi:"resource"`
-	// The protection rule ID.
+	// (String) The ID of the core Web protection rule.
 	RuleId int `pulumi:"ruleId"`
-	// The rule name.
+	// (String) The rule name.
 	RuleName string `pulumi:"ruleName"`
-	// Protection rule status.
+	// (Int) The status of Web core protection rules.
 	RuleStatus int `pulumi:"ruleStatus"`
-	// The protection template ID of the protection rule to be created.
+	// (Int) The protection template ID of the protection rule to be created.
 	TemplateId int `pulumi:"templateId"`
 }
 
@@ -3765,25 +4380,25 @@ type GetDefenseRulesRuleInput interface {
 type GetDefenseRulesRuleArgs struct {
 	// Rule configuration content, in JSON format, constructed with a series of parameters.
 	Configs GetDefenseRulesRuleConfigArrayInput `pulumi:"configs"`
-	// Sources of protection.
+	// (String) Sources of protection.
 	DefenseOrigin pulumi.StringInput `pulumi:"defenseOrigin"`
-	// The WAF protection scenario to be created.
+	// (String) The WAF protection scenario to be created.
 	DefenseScene pulumi.StringInput `pulumi:"defenseScene"`
 	// The protection rule type. Value:
 	DefenseType pulumi.StringInput `pulumi:"defenseType"`
-	// The modification time of the protection rule.
+	// (String) The modification time of the protection rule.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The protection object corresponding to the rule to be queried.
+	// (String) The protection object corresponding to the rule to be queried.
 	Resource pulumi.StringInput `pulumi:"resource"`
-	// The protection rule ID.
+	// (String) The ID of the core Web protection rule.
 	RuleId pulumi.IntInput `pulumi:"ruleId"`
-	// The rule name.
+	// (String) The rule name.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// Protection rule status.
+	// (Int) The status of Web core protection rules.
 	RuleStatus pulumi.IntInput `pulumi:"ruleStatus"`
-	// The protection template ID of the protection rule to be created.
+	// (Int) The protection template ID of the protection rule to be created.
 	TemplateId pulumi.IntInput `pulumi:"templateId"`
 }
 
@@ -3843,12 +4458,12 @@ func (o GetDefenseRulesRuleOutput) Configs() GetDefenseRulesRuleConfigArrayOutpu
 	return o.ApplyT(func(v GetDefenseRulesRule) []GetDefenseRulesRuleConfig { return v.Configs }).(GetDefenseRulesRuleConfigArrayOutput)
 }
 
-// Sources of protection.
+// (String) Sources of protection.
 func (o GetDefenseRulesRuleOutput) DefenseOrigin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) string { return v.DefenseOrigin }).(pulumi.StringOutput)
 }
 
-// The WAF protection scenario to be created.
+// (String) The WAF protection scenario to be created.
 func (o GetDefenseRulesRuleOutput) DefenseScene() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) string { return v.DefenseScene }).(pulumi.StringOutput)
 }
@@ -3858,37 +4473,37 @@ func (o GetDefenseRulesRuleOutput) DefenseType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) string { return v.DefenseType }).(pulumi.StringOutput)
 }
 
-// The modification time of the protection rule.
+// (String) The modification time of the protection rule.
 func (o GetDefenseRulesRuleOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetDefenseRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The protection object corresponding to the rule to be queried.
+// (String) The protection object corresponding to the rule to be queried.
 func (o GetDefenseRulesRuleOutput) Resource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) string { return v.Resource }).(pulumi.StringOutput)
 }
 
-// The protection rule ID.
+// (String) The ID of the core Web protection rule.
 func (o GetDefenseRulesRuleOutput) RuleId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) int { return v.RuleId }).(pulumi.IntOutput)
 }
 
-// The rule name.
+// (String) The rule name.
 func (o GetDefenseRulesRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// Protection rule status.
+// (Int) The status of Web core protection rules.
 func (o GetDefenseRulesRuleOutput) RuleStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) int { return v.RuleStatus }).(pulumi.IntOutput)
 }
 
-// The protection template ID of the protection rule to be created.
+// (Int) The protection template ID of the protection rule to be created.
 func (o GetDefenseRulesRuleOutput) TemplateId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRule) int { return v.TemplateId }).(pulumi.IntOutput)
 }
@@ -3914,51 +4529,51 @@ func (o GetDefenseRulesRuleArrayOutput) Index(i pulumi.IntInput) GetDefenseRules
 }
 
 type GetDefenseRulesRuleConfig struct {
-	// The regions outside China from which you want to block requests.
+	// (String) The regions outside China from which you want to block requests.
 	AbroadRegions string `pulumi:"abroadRegions"`
 	// The policies for account extraction.
 	AccountIdentifiers []GetDefenseRulesRuleConfigAccountIdentifier `pulumi:"accountIdentifiers"`
-	// Whether the new Web core protection rules are automatically updated.
+	// (Bool) Whether the new Web core protection rules are automatically updated.
 	AutoUpdate bool `pulumi:"autoUpdate"`
-	// The list of regular rule IDs that are not detected.
+	// (Set) The list of regular rule IDs that are not detected.
 	BypassRegularRules []string `pulumi:"bypassRegularRules"`
-	// The regular rule type is not detected.
+	// (Set) The regular rule type is not detected.
 	BypassRegularTypes []string `pulumi:"bypassRegularTypes"`
-	// The modules to which the whitelist applies.
+	// (Set) The modules to which the whitelist applies.
 	BypassTags []string `pulumi:"bypassTags"`
-	// Set the effective range of the speed limit.
+	// (String) Set the effective range of the speed limit.
 	CcEffect string `pulumi:"ccEffect"`
-	// Whether to open the speed limit.
+	// (Int) Whether to open the speed limit.
 	CcStatus int `pulumi:"ccStatus"`
-	// The regions in China from which you want to block requests.
+	// (String) The regions in China from which you want to block requests.
 	CnRegions string `pulumi:"cnRegions"`
-	// The type to enable decoding.
+	// (Set) The type to enable decoding.
 	CodecLists []string `pulumi:"codecLists"`
 	// The traffic characteristics of ACL, which are described in JSON format.
 	Conditions []GetDefenseRulesRuleConfigCondition `pulumi:"conditions"`
 	// The canary release configuration for the rule.
 	GrayConfigs []GetDefenseRulesRuleConfigGrayConfig `pulumi:"grayConfigs"`
-	// Specifies whether to enable canary release for the rule.
+	// (Int) Specifies whether to enable canary release for the rule.
 	GrayStatus int `pulumi:"grayStatus"`
-	// The HTTP flood protection mode.
+	// (Int) The HTTP flood protection mode.
 	Mode int `pulumi:"mode"`
-	// The protocol type of the cached page address.
+	// (String) The protocol type of the cached page address.
 	Protocol string `pulumi:"protocol"`
 	// The detailed speed limit configuration, which is described in the JSON string format.
 	RateLimits []GetDefenseRulesRuleConfigRateLimit `pulumi:"rateLimits"`
-	// The IP addresses that you want to add to the blacklist.
+	// (Set) The IP addresses that you want to add to the blacklist.
 	RemoteAddrs []string `pulumi:"remoteAddrs"`
-	// Web core protection rule action.
+	// (String) Web core protection rule action.
 	RuleAction string `pulumi:"ruleAction"`
-	// The throttling threshold.
+	// (Int) The throttling threshold.
 	ThrottleThrehold int `pulumi:"throttleThrehold"`
-	// The throttling method.
+	// (String) The throttling method.
 	ThrottleType string `pulumi:"throttleType"`
 	// The scheduled rule configuration.
 	TimeConfigs []GetDefenseRulesRuleConfigTimeConfig `pulumi:"timeConfigs"`
-	// The User-Agent string that is allowed for access to the address.
+	// (String) The User-Agent string that is allowed for access to the address.
 	Ua string `pulumi:"ua"`
-	// The address of the cached page.
+	// (String) The address of the cached page.
 	Url string `pulumi:"url"`
 	// The configuration of the Web core protection rules to be modified.
 	WafBaseConfigs []GetDefenseRulesRuleConfigWafBaseConfig `pulumi:"wafBaseConfigs"`
@@ -3976,51 +4591,51 @@ type GetDefenseRulesRuleConfigInput interface {
 }
 
 type GetDefenseRulesRuleConfigArgs struct {
-	// The regions outside China from which you want to block requests.
+	// (String) The regions outside China from which you want to block requests.
 	AbroadRegions pulumi.StringInput `pulumi:"abroadRegions"`
 	// The policies for account extraction.
 	AccountIdentifiers GetDefenseRulesRuleConfigAccountIdentifierArrayInput `pulumi:"accountIdentifiers"`
-	// Whether the new Web core protection rules are automatically updated.
+	// (Bool) Whether the new Web core protection rules are automatically updated.
 	AutoUpdate pulumi.BoolInput `pulumi:"autoUpdate"`
-	// The list of regular rule IDs that are not detected.
+	// (Set) The list of regular rule IDs that are not detected.
 	BypassRegularRules pulumi.StringArrayInput `pulumi:"bypassRegularRules"`
-	// The regular rule type is not detected.
+	// (Set) The regular rule type is not detected.
 	BypassRegularTypes pulumi.StringArrayInput `pulumi:"bypassRegularTypes"`
-	// The modules to which the whitelist applies.
+	// (Set) The modules to which the whitelist applies.
 	BypassTags pulumi.StringArrayInput `pulumi:"bypassTags"`
-	// Set the effective range of the speed limit.
+	// (String) Set the effective range of the speed limit.
 	CcEffect pulumi.StringInput `pulumi:"ccEffect"`
-	// Whether to open the speed limit.
+	// (Int) Whether to open the speed limit.
 	CcStatus pulumi.IntInput `pulumi:"ccStatus"`
-	// The regions in China from which you want to block requests.
+	// (String) The regions in China from which you want to block requests.
 	CnRegions pulumi.StringInput `pulumi:"cnRegions"`
-	// The type to enable decoding.
+	// (Set) The type to enable decoding.
 	CodecLists pulumi.StringArrayInput `pulumi:"codecLists"`
 	// The traffic characteristics of ACL, which are described in JSON format.
 	Conditions GetDefenseRulesRuleConfigConditionArrayInput `pulumi:"conditions"`
 	// The canary release configuration for the rule.
 	GrayConfigs GetDefenseRulesRuleConfigGrayConfigArrayInput `pulumi:"grayConfigs"`
-	// Specifies whether to enable canary release for the rule.
+	// (Int) Specifies whether to enable canary release for the rule.
 	GrayStatus pulumi.IntInput `pulumi:"grayStatus"`
-	// The HTTP flood protection mode.
+	// (Int) The HTTP flood protection mode.
 	Mode pulumi.IntInput `pulumi:"mode"`
-	// The protocol type of the cached page address.
+	// (String) The protocol type of the cached page address.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 	// The detailed speed limit configuration, which is described in the JSON string format.
 	RateLimits GetDefenseRulesRuleConfigRateLimitArrayInput `pulumi:"rateLimits"`
-	// The IP addresses that you want to add to the blacklist.
+	// (Set) The IP addresses that you want to add to the blacklist.
 	RemoteAddrs pulumi.StringArrayInput `pulumi:"remoteAddrs"`
-	// Web core protection rule action.
+	// (String) Web core protection rule action.
 	RuleAction pulumi.StringInput `pulumi:"ruleAction"`
-	// The throttling threshold.
+	// (Int) The throttling threshold.
 	ThrottleThrehold pulumi.IntInput `pulumi:"throttleThrehold"`
-	// The throttling method.
+	// (String) The throttling method.
 	ThrottleType pulumi.StringInput `pulumi:"throttleType"`
 	// The scheduled rule configuration.
 	TimeConfigs GetDefenseRulesRuleConfigTimeConfigArrayInput `pulumi:"timeConfigs"`
-	// The User-Agent string that is allowed for access to the address.
+	// (String) The User-Agent string that is allowed for access to the address.
 	Ua pulumi.StringInput `pulumi:"ua"`
-	// The address of the cached page.
+	// (String) The address of the cached page.
 	Url pulumi.StringInput `pulumi:"url"`
 	// The configuration of the Web core protection rules to be modified.
 	WafBaseConfigs GetDefenseRulesRuleConfigWafBaseConfigArrayInput `pulumi:"wafBaseConfigs"`
@@ -4077,7 +4692,7 @@ func (o GetDefenseRulesRuleConfigOutput) ToGetDefenseRulesRuleConfigOutputWithCo
 	return o
 }
 
-// The regions outside China from which you want to block requests.
+// (String) The regions outside China from which you want to block requests.
 func (o GetDefenseRulesRuleConfigOutput) AbroadRegions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.AbroadRegions }).(pulumi.StringOutput)
 }
@@ -4089,42 +4704,42 @@ func (o GetDefenseRulesRuleConfigOutput) AccountIdentifiers() GetDefenseRulesRul
 	}).(GetDefenseRulesRuleConfigAccountIdentifierArrayOutput)
 }
 
-// Whether the new Web core protection rules are automatically updated.
+// (Bool) Whether the new Web core protection rules are automatically updated.
 func (o GetDefenseRulesRuleConfigOutput) AutoUpdate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) bool { return v.AutoUpdate }).(pulumi.BoolOutput)
 }
 
-// The list of regular rule IDs that are not detected.
+// (Set) The list of regular rule IDs that are not detected.
 func (o GetDefenseRulesRuleConfigOutput) BypassRegularRules() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []string { return v.BypassRegularRules }).(pulumi.StringArrayOutput)
 }
 
-// The regular rule type is not detected.
+// (Set) The regular rule type is not detected.
 func (o GetDefenseRulesRuleConfigOutput) BypassRegularTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []string { return v.BypassRegularTypes }).(pulumi.StringArrayOutput)
 }
 
-// The modules to which the whitelist applies.
+// (Set) The modules to which the whitelist applies.
 func (o GetDefenseRulesRuleConfigOutput) BypassTags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []string { return v.BypassTags }).(pulumi.StringArrayOutput)
 }
 
-// Set the effective range of the speed limit.
+// (String) Set the effective range of the speed limit.
 func (o GetDefenseRulesRuleConfigOutput) CcEffect() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.CcEffect }).(pulumi.StringOutput)
 }
 
-// Whether to open the speed limit.
+// (Int) Whether to open the speed limit.
 func (o GetDefenseRulesRuleConfigOutput) CcStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) int { return v.CcStatus }).(pulumi.IntOutput)
 }
 
-// The regions in China from which you want to block requests.
+// (String) The regions in China from which you want to block requests.
 func (o GetDefenseRulesRuleConfigOutput) CnRegions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.CnRegions }).(pulumi.StringOutput)
 }
 
-// The type to enable decoding.
+// (Set) The type to enable decoding.
 func (o GetDefenseRulesRuleConfigOutput) CodecLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []string { return v.CodecLists }).(pulumi.StringArrayOutput)
 }
@@ -4139,17 +4754,17 @@ func (o GetDefenseRulesRuleConfigOutput) GrayConfigs() GetDefenseRulesRuleConfig
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []GetDefenseRulesRuleConfigGrayConfig { return v.GrayConfigs }).(GetDefenseRulesRuleConfigGrayConfigArrayOutput)
 }
 
-// Specifies whether to enable canary release for the rule.
+// (Int) Specifies whether to enable canary release for the rule.
 func (o GetDefenseRulesRuleConfigOutput) GrayStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) int { return v.GrayStatus }).(pulumi.IntOutput)
 }
 
-// The HTTP flood protection mode.
+// (Int) The HTTP flood protection mode.
 func (o GetDefenseRulesRuleConfigOutput) Mode() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) int { return v.Mode }).(pulumi.IntOutput)
 }
 
-// The protocol type of the cached page address.
+// (String) The protocol type of the cached page address.
 func (o GetDefenseRulesRuleConfigOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -4159,22 +4774,22 @@ func (o GetDefenseRulesRuleConfigOutput) RateLimits() GetDefenseRulesRuleConfigR
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []GetDefenseRulesRuleConfigRateLimit { return v.RateLimits }).(GetDefenseRulesRuleConfigRateLimitArrayOutput)
 }
 
-// The IP addresses that you want to add to the blacklist.
+// (Set) The IP addresses that you want to add to the blacklist.
 func (o GetDefenseRulesRuleConfigOutput) RemoteAddrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []string { return v.RemoteAddrs }).(pulumi.StringArrayOutput)
 }
 
-// Web core protection rule action.
+// (String) Web core protection rule action.
 func (o GetDefenseRulesRuleConfigOutput) RuleAction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.RuleAction }).(pulumi.StringOutput)
 }
 
-// The throttling threshold.
+// (Int) The throttling threshold.
 func (o GetDefenseRulesRuleConfigOutput) ThrottleThrehold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) int { return v.ThrottleThrehold }).(pulumi.IntOutput)
 }
 
-// The throttling method.
+// (String) The throttling method.
 func (o GetDefenseRulesRuleConfigOutput) ThrottleType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.ThrottleType }).(pulumi.StringOutput)
 }
@@ -4184,12 +4799,12 @@ func (o GetDefenseRulesRuleConfigOutput) TimeConfigs() GetDefenseRulesRuleConfig
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) []GetDefenseRulesRuleConfigTimeConfig { return v.TimeConfigs }).(GetDefenseRulesRuleConfigTimeConfigArrayOutput)
 }
 
-// The User-Agent string that is allowed for access to the address.
+// (String) The User-Agent string that is allowed for access to the address.
 func (o GetDefenseRulesRuleConfigOutput) Ua() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.Ua }).(pulumi.StringOutput)
 }
 
-// The address of the cached page.
+// (String) The address of the cached page.
 func (o GetDefenseRulesRuleConfigOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfig) string { return v.Url }).(pulumi.StringOutput)
 }
@@ -4220,15 +4835,15 @@ func (o GetDefenseRulesRuleConfigArrayOutput) Index(i pulumi.IntInput) GetDefens
 }
 
 type GetDefenseRulesRuleConfigAccountIdentifier struct {
-	// The authentication mode.
+	// (String) The authentication mode.
 	DecodeType string `pulumi:"decodeType"`
-	// Match field.
+	// (String) Match field.
 	Key string `pulumi:"key"`
-	// The field that stores the decoded account information.
+	// (String) The field that stores the decoded account information.
 	Position string `pulumi:"position"`
-	// The priority of the current extraction configuration.
+	// (Int) The priority of the current extraction configuration.
 	Priority int `pulumi:"priority"`
-	// The characteristics of the statistical object.
+	// (String) The characteristics of the statistical object.
 	SubKey string `pulumi:"subKey"`
 }
 
@@ -4244,15 +4859,15 @@ type GetDefenseRulesRuleConfigAccountIdentifierInput interface {
 }
 
 type GetDefenseRulesRuleConfigAccountIdentifierArgs struct {
-	// The authentication mode.
+	// (String) The authentication mode.
 	DecodeType pulumi.StringInput `pulumi:"decodeType"`
-	// Match field.
+	// (String) Match field.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The field that stores the decoded account information.
+	// (String) The field that stores the decoded account information.
 	Position pulumi.StringInput `pulumi:"position"`
-	// The priority of the current extraction configuration.
+	// (Int) The priority of the current extraction configuration.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The characteristics of the statistical object.
+	// (String) The characteristics of the statistical object.
 	SubKey pulumi.StringInput `pulumi:"subKey"`
 }
 
@@ -4307,27 +4922,27 @@ func (o GetDefenseRulesRuleConfigAccountIdentifierOutput) ToGetDefenseRulesRuleC
 	return o
 }
 
-// The authentication mode.
+// (String) The authentication mode.
 func (o GetDefenseRulesRuleConfigAccountIdentifierOutput) DecodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigAccountIdentifier) string { return v.DecodeType }).(pulumi.StringOutput)
 }
 
-// Match field.
+// (String) Match field.
 func (o GetDefenseRulesRuleConfigAccountIdentifierOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigAccountIdentifier) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The field that stores the decoded account information.
+// (String) The field that stores the decoded account information.
 func (o GetDefenseRulesRuleConfigAccountIdentifierOutput) Position() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigAccountIdentifier) string { return v.Position }).(pulumi.StringOutput)
 }
 
-// The priority of the current extraction configuration.
+// (Int) The priority of the current extraction configuration.
 func (o GetDefenseRulesRuleConfigAccountIdentifierOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigAccountIdentifier) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The characteristics of the statistical object.
+// (String) The characteristics of the statistical object.
 func (o GetDefenseRulesRuleConfigAccountIdentifierOutput) SubKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigAccountIdentifier) string { return v.SubKey }).(pulumi.StringOutput)
 }
@@ -4353,13 +4968,13 @@ func (o GetDefenseRulesRuleConfigAccountIdentifierArrayOutput) Index(i pulumi.In
 }
 
 type GetDefenseRulesRuleConfigCondition struct {
-	// Match field.
+	// (String) Match field.
 	Key string `pulumi:"key"`
-	// Logical character.
+	// (String) Logical character.
 	OpValue string `pulumi:"opValue"`
-	// The characteristics of the statistical object.
+	// (String) The characteristics of the statistical object.
 	SubKey string `pulumi:"subKey"`
-	// Match the content and fill in the corresponding content as needed.
+	// (String) Match the content and fill in the corresponding content as needed.
 	Values string `pulumi:"values"`
 }
 
@@ -4375,13 +4990,13 @@ type GetDefenseRulesRuleConfigConditionInput interface {
 }
 
 type GetDefenseRulesRuleConfigConditionArgs struct {
-	// Match field.
+	// (String) Match field.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Logical character.
+	// (String) Logical character.
 	OpValue pulumi.StringInput `pulumi:"opValue"`
-	// The characteristics of the statistical object.
+	// (String) The characteristics of the statistical object.
 	SubKey pulumi.StringInput `pulumi:"subKey"`
-	// Match the content and fill in the corresponding content as needed.
+	// (String) Match the content and fill in the corresponding content as needed.
 	Values pulumi.StringInput `pulumi:"values"`
 }
 
@@ -4436,22 +5051,22 @@ func (o GetDefenseRulesRuleConfigConditionOutput) ToGetDefenseRulesRuleConfigCon
 	return o
 }
 
-// Match field.
+// (String) Match field.
 func (o GetDefenseRulesRuleConfigConditionOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigCondition) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Logical character.
+// (String) Logical character.
 func (o GetDefenseRulesRuleConfigConditionOutput) OpValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigCondition) string { return v.OpValue }).(pulumi.StringOutput)
 }
 
-// The characteristics of the statistical object.
+// (String) The characteristics of the statistical object.
 func (o GetDefenseRulesRuleConfigConditionOutput) SubKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigCondition) string { return v.SubKey }).(pulumi.StringOutput)
 }
 
-// Match the content and fill in the corresponding content as needed.
+// (String) Match the content and fill in the corresponding content as needed.
 func (o GetDefenseRulesRuleConfigConditionOutput) Values() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigCondition) string { return v.Values }).(pulumi.StringOutput)
 }
@@ -4477,11 +5092,11 @@ func (o GetDefenseRulesRuleConfigConditionArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetDefenseRulesRuleConfigGrayConfig struct {
-	// The percentage of traffic for which the canary release takes effect.
+	// (Int) The percentage of traffic for which the canary release takes effect.
 	GrayRate int `pulumi:"grayRate"`
-	// The sub-feature of the statistical object.
+	// (String) The sub-feature of the statistical object.
 	GraySubKey string `pulumi:"graySubKey"`
-	// The type of the canary release object.
+	// (String) The type of the canary release object.
 	GrayTarget string `pulumi:"grayTarget"`
 }
 
@@ -4497,11 +5112,11 @@ type GetDefenseRulesRuleConfigGrayConfigInput interface {
 }
 
 type GetDefenseRulesRuleConfigGrayConfigArgs struct {
-	// The percentage of traffic for which the canary release takes effect.
+	// (Int) The percentage of traffic for which the canary release takes effect.
 	GrayRate pulumi.IntInput `pulumi:"grayRate"`
-	// The sub-feature of the statistical object.
+	// (String) The sub-feature of the statistical object.
 	GraySubKey pulumi.StringInput `pulumi:"graySubKey"`
-	// The type of the canary release object.
+	// (String) The type of the canary release object.
 	GrayTarget pulumi.StringInput `pulumi:"grayTarget"`
 }
 
@@ -4556,17 +5171,17 @@ func (o GetDefenseRulesRuleConfigGrayConfigOutput) ToGetDefenseRulesRuleConfigGr
 	return o
 }
 
-// The percentage of traffic for which the canary release takes effect.
+// (Int) The percentage of traffic for which the canary release takes effect.
 func (o GetDefenseRulesRuleConfigGrayConfigOutput) GrayRate() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigGrayConfig) int { return v.GrayRate }).(pulumi.IntOutput)
 }
 
-// The sub-feature of the statistical object.
+// (String) The sub-feature of the statistical object.
 func (o GetDefenseRulesRuleConfigGrayConfigOutput) GraySubKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigGrayConfig) string { return v.GraySubKey }).(pulumi.StringOutput)
 }
 
-// The type of the canary release object.
+// (String) The type of the canary release object.
 func (o GetDefenseRulesRuleConfigGrayConfigOutput) GrayTarget() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigGrayConfig) string { return v.GrayTarget }).(pulumi.StringOutput)
 }
@@ -4592,17 +5207,17 @@ func (o GetDefenseRulesRuleConfigGrayConfigArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetDefenseRulesRuleConfigRateLimit struct {
-	// The statistical period, in seconds.
+	// (Int) The statistical period, in seconds.
 	Interval int `pulumi:"interval"`
 	// Response code frequency setting.
 	Statuses []GetDefenseRulesRuleConfigRateLimitStatus `pulumi:"statuses"`
-	// The characteristics of the statistical object.
+	// (String) The characteristics of the statistical object.
 	SubKey string `pulumi:"subKey"`
-	// The type of the statistical object.
+	// (String) The type of the statistical object.
 	Target string `pulumi:"target"`
-	// The maximum number of requests that can be sent from a statistical object.
+	// (Int) The maximum number of requests that can be sent from a statistical object.
 	Threshold int `pulumi:"threshold"`
-	// The period of time during which you want the specified action to be valid.
+	// (Int) The period of time during which you want the specified action to be valid.
 	Ttl int `pulumi:"ttl"`
 }
 
@@ -4618,17 +5233,17 @@ type GetDefenseRulesRuleConfigRateLimitInput interface {
 }
 
 type GetDefenseRulesRuleConfigRateLimitArgs struct {
-	// The statistical period, in seconds.
+	// (Int) The statistical period, in seconds.
 	Interval pulumi.IntInput `pulumi:"interval"`
 	// Response code frequency setting.
 	Statuses GetDefenseRulesRuleConfigRateLimitStatusArrayInput `pulumi:"statuses"`
-	// The characteristics of the statistical object.
+	// (String) The characteristics of the statistical object.
 	SubKey pulumi.StringInput `pulumi:"subKey"`
-	// The type of the statistical object.
+	// (String) The type of the statistical object.
 	Target pulumi.StringInput `pulumi:"target"`
-	// The maximum number of requests that can be sent from a statistical object.
+	// (Int) The maximum number of requests that can be sent from a statistical object.
 	Threshold pulumi.IntInput `pulumi:"threshold"`
-	// The period of time during which you want the specified action to be valid.
+	// (Int) The period of time during which you want the specified action to be valid.
 	Ttl pulumi.IntInput `pulumi:"ttl"`
 }
 
@@ -4683,7 +5298,7 @@ func (o GetDefenseRulesRuleConfigRateLimitOutput) ToGetDefenseRulesRuleConfigRat
 	return o
 }
 
-// The statistical period, in seconds.
+// (Int) The statistical period, in seconds.
 func (o GetDefenseRulesRuleConfigRateLimitOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimit) int { return v.Interval }).(pulumi.IntOutput)
 }
@@ -4695,22 +5310,22 @@ func (o GetDefenseRulesRuleConfigRateLimitOutput) Statuses() GetDefenseRulesRule
 	}).(GetDefenseRulesRuleConfigRateLimitStatusArrayOutput)
 }
 
-// The characteristics of the statistical object.
+// (String) The characteristics of the statistical object.
 func (o GetDefenseRulesRuleConfigRateLimitOutput) SubKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimit) string { return v.SubKey }).(pulumi.StringOutput)
 }
 
-// The type of the statistical object.
+// (String) The type of the statistical object.
 func (o GetDefenseRulesRuleConfigRateLimitOutput) Target() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimit) string { return v.Target }).(pulumi.StringOutput)
 }
 
-// The maximum number of requests that can be sent from a statistical object.
+// (Int) The maximum number of requests that can be sent from a statistical object.
 func (o GetDefenseRulesRuleConfigRateLimitOutput) Threshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimit) int { return v.Threshold }).(pulumi.IntOutput)
 }
 
-// The period of time during which you want the specified action to be valid.
+// (Int) The period of time during which you want the specified action to be valid.
 func (o GetDefenseRulesRuleConfigRateLimitOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimit) int { return v.Ttl }).(pulumi.IntOutput)
 }
@@ -4736,11 +5351,11 @@ func (o GetDefenseRulesRuleConfigRateLimitArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetDefenseRulesRuleConfigRateLimitStatus struct {
-	// Required.
+	// (Int) Required.
 	Code int `pulumi:"code"`
-	// The threshold for the number of occurrences.
+	// (Int) The threshold for the number of occurrences.
 	Count int `pulumi:"count"`
-	// The threshold for the proportion of occurrences (percentage).
+	// (Int) The threshold for the proportion of occurrences (percentage).
 	Ratio int `pulumi:"ratio"`
 }
 
@@ -4756,11 +5371,11 @@ type GetDefenseRulesRuleConfigRateLimitStatusInput interface {
 }
 
 type GetDefenseRulesRuleConfigRateLimitStatusArgs struct {
-	// Required.
+	// (Int) Required.
 	Code pulumi.IntInput `pulumi:"code"`
-	// The threshold for the number of occurrences.
+	// (Int) The threshold for the number of occurrences.
 	Count pulumi.IntInput `pulumi:"count"`
-	// The threshold for the proportion of occurrences (percentage).
+	// (Int) The threshold for the proportion of occurrences (percentage).
 	Ratio pulumi.IntInput `pulumi:"ratio"`
 }
 
@@ -4815,17 +5430,17 @@ func (o GetDefenseRulesRuleConfigRateLimitStatusOutput) ToGetDefenseRulesRuleCon
 	return o
 }
 
-// Required.
+// (Int) Required.
 func (o GetDefenseRulesRuleConfigRateLimitStatusOutput) Code() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimitStatus) int { return v.Code }).(pulumi.IntOutput)
 }
 
-// The threshold for the number of occurrences.
+// (Int) The threshold for the number of occurrences.
 func (o GetDefenseRulesRuleConfigRateLimitStatusOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimitStatus) int { return v.Count }).(pulumi.IntOutput)
 }
 
-// The threshold for the proportion of occurrences (percentage).
+// (Int) The threshold for the proportion of occurrences (percentage).
 func (o GetDefenseRulesRuleConfigRateLimitStatusOutput) Ratio() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigRateLimitStatus) int { return v.Ratio }).(pulumi.IntOutput)
 }
@@ -4853,9 +5468,9 @@ func (o GetDefenseRulesRuleConfigRateLimitStatusArrayOutput) Index(i pulumi.IntI
 type GetDefenseRulesRuleConfigTimeConfig struct {
 	// The time period during which the rule is effective.
 	TimePeriods []GetDefenseRulesRuleConfigTimeConfigTimePeriod `pulumi:"timePeriods"`
-	// The effective period of the rule.
+	// (String) The effective period of the rule.
 	TimeScope string `pulumi:"timeScope"`
-	// The time zone in which the rule is effective.
+	// (Int) The time zone in which the rule is effective.
 	TimeZone int `pulumi:"timeZone"`
 	// The periodic time period during which the rule is effective.
 	WeekTimePeriods []GetDefenseRulesRuleConfigTimeConfigWeekTimePeriod `pulumi:"weekTimePeriods"`
@@ -4875,9 +5490,9 @@ type GetDefenseRulesRuleConfigTimeConfigInput interface {
 type GetDefenseRulesRuleConfigTimeConfigArgs struct {
 	// The time period during which the rule is effective.
 	TimePeriods GetDefenseRulesRuleConfigTimeConfigTimePeriodArrayInput `pulumi:"timePeriods"`
-	// The effective period of the rule.
+	// (String) The effective period of the rule.
 	TimeScope pulumi.StringInput `pulumi:"timeScope"`
-	// The time zone in which the rule is effective.
+	// (Int) The time zone in which the rule is effective.
 	TimeZone pulumi.IntInput `pulumi:"timeZone"`
 	// The periodic time period during which the rule is effective.
 	WeekTimePeriods GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodArrayInput `pulumi:"weekTimePeriods"`
@@ -4941,12 +5556,12 @@ func (o GetDefenseRulesRuleConfigTimeConfigOutput) TimePeriods() GetDefenseRules
 	}).(GetDefenseRulesRuleConfigTimeConfigTimePeriodArrayOutput)
 }
 
-// The effective period of the rule.
+// (String) The effective period of the rule.
 func (o GetDefenseRulesRuleConfigTimeConfigOutput) TimeScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigTimeConfig) string { return v.TimeScope }).(pulumi.StringOutput)
 }
 
-// The time zone in which the rule is effective.
+// (Int) The time zone in which the rule is effective.
 func (o GetDefenseRulesRuleConfigTimeConfigOutput) TimeZone() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigTimeConfig) int { return v.TimeZone }).(pulumi.IntOutput)
 }
@@ -4979,9 +5594,9 @@ func (o GetDefenseRulesRuleConfigTimeConfigArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetDefenseRulesRuleConfigTimeConfigTimePeriod struct {
-	// The end time of each day when the rule is effective.
+	// (Int) The end time of each day when the rule is effective.
 	End int `pulumi:"end"`
-	// The start time of each day when the rule is effective.
+	// (Int) The start time of each day when the rule is effective.
 	Start int `pulumi:"start"`
 }
 
@@ -4997,9 +5612,9 @@ type GetDefenseRulesRuleConfigTimeConfigTimePeriodInput interface {
 }
 
 type GetDefenseRulesRuleConfigTimeConfigTimePeriodArgs struct {
-	// The end time of each day when the rule is effective.
+	// (Int) The end time of each day when the rule is effective.
 	End pulumi.IntInput `pulumi:"end"`
-	// The start time of each day when the rule is effective.
+	// (Int) The start time of each day when the rule is effective.
 	Start pulumi.IntInput `pulumi:"start"`
 }
 
@@ -5054,12 +5669,12 @@ func (o GetDefenseRulesRuleConfigTimeConfigTimePeriodOutput) ToGetDefenseRulesRu
 	return o
 }
 
-// The end time of each day when the rule is effective.
+// (Int) The end time of each day when the rule is effective.
 func (o GetDefenseRulesRuleConfigTimeConfigTimePeriodOutput) End() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigTimeConfigTimePeriod) int { return v.End }).(pulumi.IntOutput)
 }
 
-// The start time of each day when the rule is effective.
+// (Int) The start time of each day when the rule is effective.
 func (o GetDefenseRulesRuleConfigTimeConfigTimePeriodOutput) Start() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigTimeConfigTimePeriod) int { return v.Start }).(pulumi.IntOutput)
 }
@@ -5085,7 +5700,7 @@ func (o GetDefenseRulesRuleConfigTimeConfigTimePeriodArrayOutput) Index(i pulumi
 }
 
 type GetDefenseRulesRuleConfigTimeConfigWeekTimePeriod struct {
-	// The time period of each day when the rule is effective.
+	// (String) The time period of each day when the rule is effective.
 	Day string `pulumi:"day"`
 	// The time period of each day when the rule is effective.
 	DayPeriods []GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriod `pulumi:"dayPeriods"`
@@ -5103,7 +5718,7 @@ type GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodInput interface {
 }
 
 type GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodArgs struct {
-	// The time period of each day when the rule is effective.
+	// (String) The time period of each day when the rule is effective.
 	Day pulumi.StringInput `pulumi:"day"`
 	// The time period of each day when the rule is effective.
 	DayPeriods GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodArrayInput `pulumi:"dayPeriods"`
@@ -5160,7 +5775,7 @@ func (o GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodOutput) ToGetDefenseRul
 	return o
 }
 
-// The time period of each day when the rule is effective.
+// (String) The time period of each day when the rule is effective.
 func (o GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodOutput) Day() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigTimeConfigWeekTimePeriod) string { return v.Day }).(pulumi.StringOutput)
 }
@@ -5193,9 +5808,9 @@ func (o GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodArrayOutput) Index(i pu
 }
 
 type GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriod struct {
-	// The end time of each day when the rule is effective.
+	// (Int) The end time of each day when the rule is effective.
 	End int `pulumi:"end"`
-	// The start time of each day when the rule is effective.
+	// (Int) The start time of each day when the rule is effective.
 	Start int `pulumi:"start"`
 }
 
@@ -5211,9 +5826,9 @@ type GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodInput interface {
 }
 
 type GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodArgs struct {
-	// The end time of each day when the rule is effective.
+	// (Int) The end time of each day when the rule is effective.
 	End pulumi.IntInput `pulumi:"end"`
-	// The start time of each day when the rule is effective.
+	// (Int) The start time of each day when the rule is effective.
 	Start pulumi.IntInput `pulumi:"start"`
 }
 
@@ -5268,12 +5883,12 @@ func (o GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodOutput) ToGetD
 	return o
 }
 
-// The end time of each day when the rule is effective.
+// (Int) The end time of each day when the rule is effective.
 func (o GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodOutput) End() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriod) int { return v.End }).(pulumi.IntOutput)
 }
 
-// The start time of each day when the rule is effective.
+// (Int) The start time of each day when the rule is effective.
 func (o GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodOutput) Start() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriod) int { return v.Start }).(pulumi.IntOutput)
 }
@@ -5299,7 +5914,7 @@ func (o GetDefenseRulesRuleConfigTimeConfigWeekTimePeriodDayPeriodArrayOutput) I
 }
 
 type GetDefenseRulesRuleConfigWafBaseConfig struct {
-	// The batch operation on rules.
+	// (String) The batch operation on rules.
 	RuleBatchOperationConfig string `pulumi:"ruleBatchOperationConfig"`
 	// The configuration of the Web core protection rules to be modified.
 	RuleDetails []GetDefenseRulesRuleConfigWafBaseConfigRuleDetail `pulumi:"ruleDetails"`
@@ -5319,7 +5934,7 @@ type GetDefenseRulesRuleConfigWafBaseConfigInput interface {
 }
 
 type GetDefenseRulesRuleConfigWafBaseConfigArgs struct {
-	// The batch operation on rules.
+	// (String) The batch operation on rules.
 	RuleBatchOperationConfig pulumi.StringInput `pulumi:"ruleBatchOperationConfig"`
 	// The configuration of the Web core protection rules to be modified.
 	RuleDetails GetDefenseRulesRuleConfigWafBaseConfigRuleDetailArrayInput `pulumi:"ruleDetails"`
@@ -5378,7 +5993,7 @@ func (o GetDefenseRulesRuleConfigWafBaseConfigOutput) ToGetDefenseRulesRuleConfi
 	return o
 }
 
-// The batch operation on rules.
+// (String) The batch operation on rules.
 func (o GetDefenseRulesRuleConfigWafBaseConfigOutput) RuleBatchOperationConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigWafBaseConfig) string { return v.RuleBatchOperationConfig }).(pulumi.StringOutput)
 }
@@ -5416,11 +6031,11 @@ func (o GetDefenseRulesRuleConfigWafBaseConfigArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetDefenseRulesRuleConfigWafBaseConfigRuleDetail struct {
-	// Web core protection rule action.
+	// (String) Web core protection rule action.
 	RuleAction string `pulumi:"ruleAction"`
-	// The protection rule ID.
+	// (String) The ID of the core Web protection rule.
 	RuleId string `pulumi:"ruleId"`
-	// Protection rule status.
+	// (Int) The status of Web core protection rules.
 	RuleStatus int `pulumi:"ruleStatus"`
 }
 
@@ -5436,11 +6051,11 @@ type GetDefenseRulesRuleConfigWafBaseConfigRuleDetailInput interface {
 }
 
 type GetDefenseRulesRuleConfigWafBaseConfigRuleDetailArgs struct {
-	// Web core protection rule action.
+	// (String) Web core protection rule action.
 	RuleAction pulumi.StringInput `pulumi:"ruleAction"`
-	// The protection rule ID.
+	// (String) The ID of the core Web protection rule.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
-	// Protection rule status.
+	// (Int) The status of Web core protection rules.
 	RuleStatus pulumi.IntInput `pulumi:"ruleStatus"`
 }
 
@@ -5495,17 +6110,17 @@ func (o GetDefenseRulesRuleConfigWafBaseConfigRuleDetailOutput) ToGetDefenseRule
 	return o
 }
 
-// Web core protection rule action.
+// (String) Web core protection rule action.
 func (o GetDefenseRulesRuleConfigWafBaseConfigRuleDetailOutput) RuleAction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigWafBaseConfigRuleDetail) string { return v.RuleAction }).(pulumi.StringOutput)
 }
 
-// The protection rule ID.
+// (String) The ID of the core Web protection rule.
 func (o GetDefenseRulesRuleConfigWafBaseConfigRuleDetailOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigWafBaseConfigRuleDetail) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// Protection rule status.
+// (Int) The status of Web core protection rules.
 func (o GetDefenseRulesRuleConfigWafBaseConfigRuleDetailOutput) RuleStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDefenseRulesRuleConfigWafBaseConfigRuleDetail) int { return v.RuleStatus }).(pulumi.IntOutput)
 }
@@ -5531,21 +6146,21 @@ func (o GetDefenseRulesRuleConfigWafBaseConfigRuleDetailArrayOutput) Index(i pul
 }
 
 type GetDomainsDomain struct {
-	// The CNAME assigned by WAF to the domain name.
+	// (String) The CNAME assigned by WAF to the domain name.
 	Cname string `pulumi:"cname"`
 	// The name of the domain name to query.
 	Domain string `pulumi:"domain"`
-	// The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
+	// (String) The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
 	DomainId string `pulumi:"domainId"`
-	// The ID of the domain. It formats as `<instance_id>:<domain>`.
+	// (String) The ID of the domain. It formats as `<instance_id>:<domain>`.
 	Id string `pulumi:"id"`
 	// Configure listening information
 	Listens []GetDomainsDomainListen `pulumi:"listens"`
 	// Configure forwarding information.
 	Redirects []GetDomainsDomainRedirect `pulumi:"redirects"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceManagerResourceGroupId string `pulumi:"resourceManagerResourceGroupId"`
-	// The status of the domain.
+	// (String) The status of the domain.
 	Status string `pulumi:"status"`
 }
 
@@ -5561,21 +6176,21 @@ type GetDomainsDomainInput interface {
 }
 
 type GetDomainsDomainArgs struct {
-	// The CNAME assigned by WAF to the domain name.
+	// (String) The CNAME assigned by WAF to the domain name.
 	Cname pulumi.StringInput `pulumi:"cname"`
 	// The name of the domain name to query.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
+	// (String) The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// The ID of the domain. It formats as `<instance_id>:<domain>`.
+	// (String) The ID of the domain. It formats as `<instance_id>:<domain>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Configure listening information
 	Listens GetDomainsDomainListenArrayInput `pulumi:"listens"`
 	// Configure forwarding information.
 	Redirects GetDomainsDomainRedirectArrayInput `pulumi:"redirects"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceManagerResourceGroupId pulumi.StringInput `pulumi:"resourceManagerResourceGroupId"`
-	// The status of the domain.
+	// (String) The status of the domain.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -5630,7 +6245,7 @@ func (o GetDomainsDomainOutput) ToGetDomainsDomainOutputWithContext(ctx context.
 	return o
 }
 
-// The CNAME assigned by WAF to the domain name.
+// (String) The CNAME assigned by WAF to the domain name.
 func (o GetDomainsDomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Cname }).(pulumi.StringOutput)
 }
@@ -5640,12 +6255,12 @@ func (o GetDomainsDomainOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
+// (String) The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
 func (o GetDomainsDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// The ID of the domain. It formats as `<instance_id>:<domain>`.
+// (String) The ID of the domain. It formats as `<instance_id>:<domain>`.
 func (o GetDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5660,12 +6275,12 @@ func (o GetDomainsDomainOutput) Redirects() GetDomainsDomainRedirectArrayOutput 
 	return o.ApplyT(func(v GetDomainsDomain) []GetDomainsDomainRedirect { return v.Redirects }).(GetDomainsDomainRedirectArrayOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetDomainsDomainOutput) ResourceManagerResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.ResourceManagerResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the domain.
+// (String) The status of the domain.
 func (o GetDomainsDomainOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5691,33 +6306,33 @@ func (o GetDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetDomainsDomainOu
 }
 
 type GetDomainsDomainListen struct {
-	// The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (String) The ID of the certificate to be added. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	CertId string `pulumi:"certId"`
-	// The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Int) The type of encryption suite to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	CipherSuite int `pulumi:"cipherSuite"`
-	// The specific custom encryption suite to add.
+	// (List) The specific custom encryption suite to add.
 	CustomCiphers []string `pulumi:"customCiphers"`
-	// Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	EnableTlsv3 bool `pulumi:"enableTlsv3"`
-	// Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
+	// (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `ipv6Enabled` is **false** (indicating that IPv6 is not enabled) and the value of `protectionResource` is **share** (indicating that a shared cluster is used).
 	ExclusiveIp bool `pulumi:"exclusiveIp"`
-	// Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+	// (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
 	FocusHttps bool `pulumi:"focusHttps"`
-	// Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether to turn on http2. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	Http2Enabled bool `pulumi:"http2Enabled"`
-	// The listening port of the HTTP protocol.
+	// (List) The listening port of the HTTP protocol.
 	HttpPorts []int `pulumi:"httpPorts"`
-	// The listening port of the HTTPS protocol.
+	// (List) The listening port of the HTTPS protocol.
 	HttpsPorts []int `pulumi:"httpsPorts"`
-	// Whether IPv6 is turned on.
+	// (Bool) Whether IPv6 is turned on.
 	Ipv6Enabled bool `pulumi:"ipv6Enabled"`
-	// The type of protection resource to use.
+	// (String) The type of protection resource to use.
 	ProtectionResource string `pulumi:"protectionResource"`
-	// The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (String) The version of TLS to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	TlsVersion string `pulumi:"tlsVersion"`
-	// WAF obtains the real IP address of the client.
+	// (Int) WAF obtains the real IP address of the client.
 	XffHeaderMode int `pulumi:"xffHeaderMode"`
-	// Set the list of custom fields used to obtain the client IP address.
+	// (List) Set the list of custom fields used to obtain the client IP address.
 	XffHeaders []string `pulumi:"xffHeaders"`
 }
 
@@ -5733,33 +6348,33 @@ type GetDomainsDomainListenInput interface {
 }
 
 type GetDomainsDomainListenArgs struct {
-	// The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (String) The ID of the certificate to be added. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	CertId pulumi.StringInput `pulumi:"certId"`
-	// The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Int) The type of encryption suite to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	CipherSuite pulumi.IntInput `pulumi:"cipherSuite"`
-	// The specific custom encryption suite to add.
+	// (List) The specific custom encryption suite to add.
 	CustomCiphers pulumi.StringArrayInput `pulumi:"customCiphers"`
-	// Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	EnableTlsv3 pulumi.BoolInput `pulumi:"enableTlsv3"`
-	// Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
+	// (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `ipv6Enabled` is **false** (indicating that IPv6 is not enabled) and the value of `protectionResource` is **share** (indicating that a shared cluster is used).
 	ExclusiveIp pulumi.BoolInput `pulumi:"exclusiveIp"`
-	// Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+	// (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
 	FocusHttps pulumi.BoolInput `pulumi:"focusHttps"`
-	// Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether to turn on http2. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	Http2Enabled pulumi.BoolInput `pulumi:"http2Enabled"`
-	// The listening port of the HTTP protocol.
+	// (List) The listening port of the HTTP protocol.
 	HttpPorts pulumi.IntArrayInput `pulumi:"httpPorts"`
-	// The listening port of the HTTPS protocol.
+	// (List) The listening port of the HTTPS protocol.
 	HttpsPorts pulumi.IntArrayInput `pulumi:"httpsPorts"`
-	// Whether IPv6 is turned on.
+	// (Bool) Whether IPv6 is turned on.
 	Ipv6Enabled pulumi.BoolInput `pulumi:"ipv6Enabled"`
-	// The type of protection resource to use.
+	// (String) The type of protection resource to use.
 	ProtectionResource pulumi.StringInput `pulumi:"protectionResource"`
-	// The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (String) The version of TLS to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	TlsVersion pulumi.StringInput `pulumi:"tlsVersion"`
-	// WAF obtains the real IP address of the client.
+	// (Int) WAF obtains the real IP address of the client.
 	XffHeaderMode pulumi.IntInput `pulumi:"xffHeaderMode"`
-	// Set the list of custom fields used to obtain the client IP address.
+	// (List) Set the list of custom fields used to obtain the client IP address.
 	XffHeaders pulumi.StringArrayInput `pulumi:"xffHeaders"`
 }
 
@@ -5814,72 +6429,72 @@ func (o GetDomainsDomainListenOutput) ToGetDomainsDomainListenOutputWithContext(
 	return o
 }
 
-// The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+// (String) The ID of the certificate to be added. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 func (o GetDomainsDomainListenOutput) CertId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) string { return v.CertId }).(pulumi.StringOutput)
 }
 
-// The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+// (Int) The type of encryption suite to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 func (o GetDomainsDomainListenOutput) CipherSuite() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) int { return v.CipherSuite }).(pulumi.IntOutput)
 }
 
-// The specific custom encryption suite to add.
+// (List) The specific custom encryption suite to add.
 func (o GetDomainsDomainListenOutput) CustomCiphers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) []string { return v.CustomCiphers }).(pulumi.StringArrayOutput)
 }
 
-// Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+// (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 func (o GetDomainsDomainListenOutput) EnableTlsv3() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) bool { return v.EnableTlsv3 }).(pulumi.BoolOutput)
 }
 
-// Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
+// (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `ipv6Enabled` is **false** (indicating that IPv6 is not enabled) and the value of `protectionResource` is **share** (indicating that a shared cluster is used).
 func (o GetDomainsDomainListenOutput) ExclusiveIp() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) bool { return v.ExclusiveIp }).(pulumi.BoolOutput)
 }
 
-// Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+// (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
 func (o GetDomainsDomainListenOutput) FocusHttps() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) bool { return v.FocusHttps }).(pulumi.BoolOutput)
 }
 
-// Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+// (Bool) Whether to turn on http2. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 func (o GetDomainsDomainListenOutput) Http2Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) bool { return v.Http2Enabled }).(pulumi.BoolOutput)
 }
 
-// The listening port of the HTTP protocol.
+// (List) The listening port of the HTTP protocol.
 func (o GetDomainsDomainListenOutput) HttpPorts() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) []int { return v.HttpPorts }).(pulumi.IntArrayOutput)
 }
 
-// The listening port of the HTTPS protocol.
+// (List) The listening port of the HTTPS protocol.
 func (o GetDomainsDomainListenOutput) HttpsPorts() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) []int { return v.HttpsPorts }).(pulumi.IntArrayOutput)
 }
 
-// Whether IPv6 is turned on.
+// (Bool) Whether IPv6 is turned on.
 func (o GetDomainsDomainListenOutput) Ipv6Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) bool { return v.Ipv6Enabled }).(pulumi.BoolOutput)
 }
 
-// The type of protection resource to use.
+// (String) The type of protection resource to use.
 func (o GetDomainsDomainListenOutput) ProtectionResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) string { return v.ProtectionResource }).(pulumi.StringOutput)
 }
 
-// The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+// (String) The version of TLS to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 func (o GetDomainsDomainListenOutput) TlsVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) string { return v.TlsVersion }).(pulumi.StringOutput)
 }
 
-// WAF obtains the real IP address of the client.
+// (Int) WAF obtains the real IP address of the client.
 func (o GetDomainsDomainListenOutput) XffHeaderMode() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) int { return v.XffHeaderMode }).(pulumi.IntOutput)
 }
 
-// Set the list of custom fields used to obtain the client IP address.
+// (List) Set the list of custom fields used to obtain the client IP address.
 func (o GetDomainsDomainListenOutput) XffHeaders() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomainListen) []string { return v.XffHeaders }).(pulumi.StringArrayOutput)
 }
@@ -5905,31 +6520,31 @@ func (o GetDomainsDomainListenArrayOutput) Index(i pulumi.IntInput) GetDomainsDo
 }
 
 type GetDomainsDomainRedirect struct {
-	// The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
+	// (List) The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
 	Backends []string `pulumi:"backends"`
-	// Connection timeout, Unit: seconds, value range: 5~120.
+	// (Int) Connection timeout, Unit: seconds, value range: 5~120.
 	ConnectTimeout int `pulumi:"connectTimeout"`
-	// Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	FocusHttpBackend bool `pulumi:"focusHttpBackend"`
-	// Open long connection, default true.
+	// (Bool) Open long connection, default true.
 	Keepalive bool `pulumi:"keepalive"`
-	// Number of long connections, default: `60`. range :60-1000.
+	// (Int) Number of long connections, default: `60`. range :60-1000.
 	KeepaliveRequests int `pulumi:"keepaliveRequests"`
-	// Long connection over time, default: `15`. Range: 1-60.
+	// (Int) Long connection over time, default: `15`. Range: 1-60.
 	KeepaliveTimeout int `pulumi:"keepaliveTimeout"`
-	// The load balancing algorithm used when returning to the source.
+	// (String) The load balancing algorithm used when returning to the source.
 	Loadbalance string `pulumi:"loadbalance"`
-	// Read timeout duration. Unit: seconds, Value range: 5~1800.
+	// (Int) Read timeout duration. Unit: seconds, Value range: 5~1800.
 	ReadTimeout int `pulumi:"readTimeout"`
-	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 	RequestHeaders []GetDomainsDomainRedirectRequestHeader `pulumi:"requestHeaders"`
-	// Back to Source Retry. default `true`, retry 3 times by default.
+	// (Bool) Back to Source Retry. default `true`, retry 3 times by default.
 	Retry bool `pulumi:"retry"`
-	// Whether to enable back-to-source SNI. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether to enable back-to-source SNI. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	SniEnabled bool `pulumi:"sniEnabled"`
-	// Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).> This parameter is required only when **sni_enalbed** is set to **true** (indicating that back-to-source SNI is enabled).
+	// (String) Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default. In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).
 	SniHost string `pulumi:"sniHost"`
-	// Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
+	// (Int) Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
 	WriteTimeout int `pulumi:"writeTimeout"`
 }
 
@@ -5945,31 +6560,31 @@ type GetDomainsDomainRedirectInput interface {
 }
 
 type GetDomainsDomainRedirectArgs struct {
-	// The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
+	// (List) The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
 	Backends pulumi.StringArrayInput `pulumi:"backends"`
-	// Connection timeout, Unit: seconds, value range: 5~120.
+	// (Int) Connection timeout, Unit: seconds, value range: 5~120.
 	ConnectTimeout pulumi.IntInput `pulumi:"connectTimeout"`
-	// Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	FocusHttpBackend pulumi.BoolInput `pulumi:"focusHttpBackend"`
-	// Open long connection, default true.
+	// (Bool) Open long connection, default true.
 	Keepalive pulumi.BoolInput `pulumi:"keepalive"`
-	// Number of long connections, default: `60`. range :60-1000.
+	// (Int) Number of long connections, default: `60`. range :60-1000.
 	KeepaliveRequests pulumi.IntInput `pulumi:"keepaliveRequests"`
-	// Long connection over time, default: `15`. Range: 1-60.
+	// (Int) Long connection over time, default: `15`. Range: 1-60.
 	KeepaliveTimeout pulumi.IntInput `pulumi:"keepaliveTimeout"`
-	// The load balancing algorithm used when returning to the source.
+	// (String) The load balancing algorithm used when returning to the source.
 	Loadbalance pulumi.StringInput `pulumi:"loadbalance"`
-	// Read timeout duration. Unit: seconds, Value range: 5~1800.
+	// (Int) Read timeout duration. Unit: seconds, Value range: 5~1800.
 	ReadTimeout pulumi.IntInput `pulumi:"readTimeout"`
-	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 	RequestHeaders GetDomainsDomainRedirectRequestHeaderArrayInput `pulumi:"requestHeaders"`
-	// Back to Source Retry. default `true`, retry 3 times by default.
+	// (Bool) Back to Source Retry. default `true`, retry 3 times by default.
 	Retry pulumi.BoolInput `pulumi:"retry"`
-	// Whether to enable back-to-source SNI. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+	// (Bool) Whether to enable back-to-source SNI. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 	SniEnabled pulumi.BoolInput `pulumi:"sniEnabled"`
-	// Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).> This parameter is required only when **sni_enalbed** is set to **true** (indicating that back-to-source SNI is enabled).
+	// (String) Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default. In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).
 	SniHost pulumi.StringInput `pulumi:"sniHost"`
-	// Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
+	// (Int) Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
 	WriteTimeout pulumi.IntInput `pulumi:"writeTimeout"`
 }
 
@@ -6024,67 +6639,67 @@ func (o GetDomainsDomainRedirectOutput) ToGetDomainsDomainRedirectOutputWithCont
 	return o
 }
 
-// The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
+// (List) The IP address of the origin server corresponding to the domain name or the back-to-origin domain name of the server.
 func (o GetDomainsDomainRedirectOutput) Backends() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) []string { return v.Backends }).(pulumi.StringArrayOutput)
 }
 
-// Connection timeout, Unit: seconds, value range: 5~120.
+// (Int) Connection timeout, Unit: seconds, value range: 5~120.
 func (o GetDomainsDomainRedirectOutput) ConnectTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) int { return v.ConnectTimeout }).(pulumi.IntOutput)
 }
 
-// Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+// (Bool) Whether to enable forced HTTP back-to-origin. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 func (o GetDomainsDomainRedirectOutput) FocusHttpBackend() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) bool { return v.FocusHttpBackend }).(pulumi.BoolOutput)
 }
 
-// Open long connection, default true.
+// (Bool) Open long connection, default true.
 func (o GetDomainsDomainRedirectOutput) Keepalive() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) bool { return v.Keepalive }).(pulumi.BoolOutput)
 }
 
-// Number of long connections, default: `60`. range :60-1000.
+// (Int) Number of long connections, default: `60`. range :60-1000.
 func (o GetDomainsDomainRedirectOutput) KeepaliveRequests() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) int { return v.KeepaliveRequests }).(pulumi.IntOutput)
 }
 
-// Long connection over time, default: `15`. Range: 1-60.
+// (Int) Long connection over time, default: `15`. Range: 1-60.
 func (o GetDomainsDomainRedirectOutput) KeepaliveTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) int { return v.KeepaliveTimeout }).(pulumi.IntOutput)
 }
 
-// The load balancing algorithm used when returning to the source.
+// (String) The load balancing algorithm used when returning to the source.
 func (o GetDomainsDomainRedirectOutput) Loadbalance() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) string { return v.Loadbalance }).(pulumi.StringOutput)
 }
 
-// Read timeout duration. Unit: seconds, Value range: 5~1800.
+// (Int) Read timeout duration. Unit: seconds, Value range: 5~1800.
 func (o GetDomainsDomainRedirectOutput) ReadTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) int { return v.ReadTimeout }).(pulumi.IntOutput)
 }
 
-// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 func (o GetDomainsDomainRedirectOutput) RequestHeaders() GetDomainsDomainRedirectRequestHeaderArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) []GetDomainsDomainRedirectRequestHeader { return v.RequestHeaders }).(GetDomainsDomainRedirectRequestHeaderArrayOutput)
 }
 
-// Back to Source Retry. default `true`, retry 3 times by default.
+// (Bool) Back to Source Retry. default `true`, retry 3 times by default.
 func (o GetDomainsDomainRedirectOutput) Retry() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) bool { return v.Retry }).(pulumi.BoolOutput)
 }
 
-// Whether to enable back-to-source SNI. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+// (Bool) Whether to enable back-to-source SNI. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
 func (o GetDomainsDomainRedirectOutput) SniEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) bool { return v.SniEnabled }).(pulumi.BoolOutput)
 }
 
-// Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).> This parameter is required only when **sni_enalbed** is set to **true** (indicating that back-to-source SNI is enabled).
+// (String) Sets the value of the custom SNI extension field. If this parameter is not set, the value of the **Host** field in the request header is used as the value of the SNI extension field by default. In general, you do not need to customize SNI unless your business has special configuration requirements. You want WAF to use SNI that is inconsistent with the actual request Host in the back-to-origin request (that is, the custom SNI set here).
 func (o GetDomainsDomainRedirectOutput) SniHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) string { return v.SniHost }).(pulumi.StringOutput)
 }
 
-// Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
+// (Int) Write timeout duration. **Unit**: seconds, **Value range**:5~1800.
 func (o GetDomainsDomainRedirectOutput) WriteTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirect) int { return v.WriteTimeout }).(pulumi.IntOutput)
 }
@@ -6110,9 +6725,9 @@ func (o GetDomainsDomainRedirectArrayOutput) Index(i pulumi.IntInput) GetDomains
 }
 
 type GetDomainsDomainRedirectRequestHeader struct {
-	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+	// (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 	Key string `pulumi:"key"`
-	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+	// (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 	Value string `pulumi:"value"`
 }
 
@@ -6128,9 +6743,9 @@ type GetDomainsDomainRedirectRequestHeaderInput interface {
 }
 
 type GetDomainsDomainRedirectRequestHeaderArgs struct {
-	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+	// (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 	Key pulumi.StringInput `pulumi:"key"`
-	// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+	// (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -6185,12 +6800,12 @@ func (o GetDomainsDomainRedirectRequestHeaderOutput) ToGetDomainsDomainRedirectR
 	return o
 }
 
-// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+// (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 func (o GetDomainsDomainRedirectRequestHeaderOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirectRequestHeader) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. whereKeyRepresents the specified custom request header field, andValueRepresents the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
+// (String) The traffic tag field and value of the domain name, which is used to mark the traffic processed by WAF. the format of this parameter value is **[{" k ":"_key_"," v ":"_value_"}]**. `whereKeyRepresents` the specified custom request header field, `andValueRepresents` the value set for this field.By specifying the custom request header field and the corresponding value, when the access traffic of the domain name passes through WAF, WAF automatically adds the specified custom field value to the request header as the traffic mark, which is convenient for backend service statistics.Explain that if the custom header field already exists in the request, the system will overwrite the value of the custom field in the request with the set traffic tag value.
 func (o GetDomainsDomainRedirectRequestHeaderOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRedirectRequestHeader) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -6216,13 +6831,13 @@ func (o GetDomainsDomainRedirectRequestHeaderArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetInstancesInstance struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	InstanceId string `pulumi:"instanceId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -6238,13 +6853,13 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6299,22 +6914,22 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6340,6 +6955,8 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DefenseResourceLogStatusTimeoutsInput)(nil)).Elem(), DefenseResourceLogStatusTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DefenseResourceLogStatusTimeoutsPtrInput)(nil)).Elem(), DefenseResourceLogStatusTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DefenseRuleConfigInput)(nil)).Elem(), DefenseRuleConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DefenseRuleConfigPtrInput)(nil)).Elem(), DefenseRuleConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DefenseRuleConfigAccountIdentifierInput)(nil)).Elem(), DefenseRuleConfigAccountIdentifierArgs{})
@@ -6368,10 +6985,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainListenPtrInput)(nil)).Elem(), DomainListenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainRedirectInput)(nil)).Elem(), DomainRedirectArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainRedirectPtrInput)(nil)).Elem(), DomainRedirectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DomainRedirectBackendPortInput)(nil)).Elem(), DomainRedirectBackendPortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DomainRedirectBackendPortArrayInput)(nil)).Elem(), DomainRedirectBackendPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainRedirectRequestHeaderInput)(nil)).Elem(), DomainRedirectRequestHeaderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainRedirectRequestHeaderArrayInput)(nil)).Elem(), DomainRedirectRequestHeaderArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAddressBooksBookInput)(nil)).Elem(), GetAddressBooksBookArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAddressBooksBookArrayInput)(nil)).Elem(), GetAddressBooksBookArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDefenseResourceLogStatusesStatusInput)(nil)).Elem(), GetDefenseResourceLogStatusesStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDefenseResourceLogStatusesStatusArrayInput)(nil)).Elem(), GetDefenseResourceLogStatusesStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDefenseResourcesResourceInput)(nil)).Elem(), GetDefenseResourcesResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDefenseResourcesResourceArrayInput)(nil)).Elem(), GetDefenseResourcesResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDefenseRulesRuleInput)(nil)).Elem(), GetDefenseRulesRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDefenseRulesRuleArrayInput)(nil)).Elem(), GetDefenseRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDefenseRulesRuleConfigInput)(nil)).Elem(), GetDefenseRulesRuleConfigArgs{})
@@ -6408,6 +7031,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDomainsDomainRedirectRequestHeaderArrayInput)(nil)).Elem(), GetDomainsDomainRedirectRequestHeaderArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceArrayInput)(nil)).Elem(), GetInstancesInstanceArray{})
+	pulumi.RegisterOutputType(DefenseResourceLogStatusTimeoutsOutput{})
+	pulumi.RegisterOutputType(DefenseResourceLogStatusTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DefenseRuleConfigOutput{})
 	pulumi.RegisterOutputType(DefenseRuleConfigPtrOutput{})
 	pulumi.RegisterOutputType(DefenseRuleConfigAccountIdentifierOutput{})
@@ -6436,10 +7061,16 @@ func init() {
 	pulumi.RegisterOutputType(DomainListenPtrOutput{})
 	pulumi.RegisterOutputType(DomainRedirectOutput{})
 	pulumi.RegisterOutputType(DomainRedirectPtrOutput{})
+	pulumi.RegisterOutputType(DomainRedirectBackendPortOutput{})
+	pulumi.RegisterOutputType(DomainRedirectBackendPortArrayOutput{})
 	pulumi.RegisterOutputType(DomainRedirectRequestHeaderOutput{})
 	pulumi.RegisterOutputType(DomainRedirectRequestHeaderArrayOutput{})
 	pulumi.RegisterOutputType(GetAddressBooksBookOutput{})
 	pulumi.RegisterOutputType(GetAddressBooksBookArrayOutput{})
+	pulumi.RegisterOutputType(GetDefenseResourceLogStatusesStatusOutput{})
+	pulumi.RegisterOutputType(GetDefenseResourceLogStatusesStatusArrayOutput{})
+	pulumi.RegisterOutputType(GetDefenseResourcesResourceOutput{})
+	pulumi.RegisterOutputType(GetDefenseResourcesResourceArrayOutput{})
 	pulumi.RegisterOutputType(GetDefenseRulesRuleOutput{})
 	pulumi.RegisterOutputType(GetDefenseRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetDefenseRulesRuleConfigOutput{})

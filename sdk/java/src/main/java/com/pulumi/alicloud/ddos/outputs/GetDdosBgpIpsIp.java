@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDdosBgpIpsIp {
     /**
-     * @return The ID of the Ip. The value formats as `&lt;instance_id&gt;:&lt;ip&gt;`.
+     * @return (String) The ID of the Ip. The value formats as `&lt;instance_id&gt;:&lt;ip&gt;`.
      * 
      */
     private String id;
@@ -21,24 +21,24 @@ public final class GetDdosBgpIpsIp {
      */
     private String instanceId;
     /**
-     * @return The IP address.
+     * @return (String) The IP address.
      * 
      */
     private String ip;
     /**
-     * @return The type of cloud asset to which the IP address belongs.
+     * @return (String) The type of cloud asset to which the IP address belongs.
      * 
      */
     private String product;
     /**
-     * @return The current state of the IP address.
+     * @return The current state of the IP address. Valid Value:
      * 
      */
     private String status;
 
     private GetDdosBgpIpsIp() {}
     /**
-     * @return The ID of the Ip. The value formats as `&lt;instance_id&gt;:&lt;ip&gt;`.
+     * @return (String) The ID of the Ip. The value formats as `&lt;instance_id&gt;:&lt;ip&gt;`.
      * 
      */
     public String id() {
@@ -52,21 +52,21 @@ public final class GetDdosBgpIpsIp {
         return this.instanceId;
     }
     /**
-     * @return The IP address.
+     * @return (String) The IP address.
      * 
      */
     public String ip() {
         return this.ip;
     }
     /**
-     * @return The type of cloud asset to which the IP address belongs.
+     * @return (String) The type of cloud asset to which the IP address belongs.
      * 
      */
     public String product() {
         return this.product;
     }
     /**
-     * @return The current state of the IP address.
+     * @return The current state of the IP address. Valid Value:
      * 
      */
     public String status() {

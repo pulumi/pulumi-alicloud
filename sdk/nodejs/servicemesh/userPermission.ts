@@ -117,7 +117,9 @@ export class UserPermission extends pulumi.CustomResource {
     }
 
     /**
-     * List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+     * List of permissions.
+     *
+     * > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
      */
     declare public readonly permissions: pulumi.Output<outputs.servicemesh.UserPermissionPermission[]>;
     /**
@@ -158,7 +160,9 @@ export class UserPermission extends pulumi.CustomResource {
  */
 export interface UserPermissionState {
     /**
-     * List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+     * List of permissions.
+     *
+     * > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
      */
     permissions?: pulumi.Input<pulumi.Input<inputs.servicemesh.UserPermissionPermission>[] | undefined>;
     /**
@@ -172,7 +176,9 @@ export interface UserPermissionState {
  */
 export interface UserPermissionArgs {
     /**
-     * List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+     * List of permissions.
+     *
+     * > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
      */
     permissions?: pulumi.Input<pulumi.Input<inputs.servicemesh.UserPermissionPermission>[] | undefined>;
     /**

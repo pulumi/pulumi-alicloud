@@ -75,16 +75,25 @@ class GetIpv6EgressRulesResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the instance to which the egress-only rule is applied.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="ipv6EgressRuleName")
     def ipv6_egress_rule_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The name of the resource.
+        """
         return pulumi.get(self, "ipv6_egress_rule_name")
 
     @_builtins.property
     @pulumi.getter(name="ipv6GatewayId")
     def ipv6_gateway_id(self) -> _builtins.str:
+        """
+        (String) The ID of the IPv6 gateway.
+        """
         return pulumi.get(self, "ipv6_gateway_id")
 
     @_builtins.property
@@ -95,6 +104,9 @@ class GetIpv6EgressRulesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Ipv6 Egress Rule names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -105,11 +117,17 @@ class GetIpv6EgressRulesResult:
     @_builtins.property
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetIpv6EgressRulesRuleResult']:
+        """
+        A list of Vpc Ipv6 Egress Rules.
+        """
         return pulumi.get(self, "rules")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+        """
         return pulumi.get(self, "status")
 
 
@@ -142,7 +160,7 @@ def get_ipv6_egress_rules(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.142.0+.
+    > **NOTE:** Available since v1.142.0+.
 
     ## Example Usage
 
@@ -211,7 +229,7 @@ def get_ipv6_egress_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inpu
     """
     This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.142.0+.
+    > **NOTE:** Available since v1.142.0+.
 
     ## Example Usage
 

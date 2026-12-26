@@ -17,14 +17,14 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
     public static final StreamingDataSourceState Empty = new StreamingDataSourceState();
 
     /**
-     * Creation time
+     * (String) Creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,14 +32,14 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The configurations of the data source.
+     * The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
      * 
      */
     @Import(name="dataSourceConfig")
     private @Nullable Output<String> dataSourceConfig;
 
     /**
-     * @return The configurations of the data source.
+     * @return The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
      * 
      */
     public Optional<Output<String>> dataSourceConfig() {
@@ -62,14 +62,14 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The data source ID.
+     * (String) The data source ID.
      * 
      */
     @Import(name="dataSourceId")
     private @Nullable Output<String> dataSourceId;
 
     /**
-     * @return The data source ID.
+     * @return (String) The data source ID.
      * 
      */
     public Optional<Output<String>> dataSourceId() {
@@ -92,14 +92,14 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      * 
      */
     @Import(name="dataSourceType")
     private @Nullable Output<String> dataSourceType;
 
     /**
-     * @return Data Source Type
+     * @return The data source type. Supported values:
      * 
      */
     public Optional<Output<String>> dataSourceType() {
@@ -141,14 +141,14 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Service Status:
+     * (String) Service Status:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Service Status:
+     * @return (String) Service Status:
      * 
      */
     public Optional<Output<String>> status() {
@@ -188,7 +188,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dataSourceConfig The configurations of the data source.
+         * @param dataSourceConfig The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dataSourceConfig The configurations of the data source.
+         * @param dataSourceConfig The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId (String) The data source ID.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId (String) The data source ID.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Service Status:
+         * @param status (String) Service Status:
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class StreamingDataSourceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Service Status:
+         * @param status (String) Service Status:
          * 
          * @return builder
          * 

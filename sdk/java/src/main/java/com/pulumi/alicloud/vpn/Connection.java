@@ -244,14 +244,14 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.bgpConfig;
     }
     /**
-     * The time when the IPsec-VPN connection was created.
+     * (Int) The time when the IPsec-VPN connection was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The time when the IPsec-VPN connection was created.
+     * @return (Int) The time when the IPsec-VPN connection was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -384,7 +384,7 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.localSubnets;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
      * 
@@ -394,25 +394,21 @@ public class Connection extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * The network type of the IPsec connection. Supported values:
      * 
      */
     @Export(name="networkType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> networkType;
 
     /**
-     * @return The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * @return The network type of the IPsec connection. Supported values:
      * 
      */
     public Output<Optional<String>> networkType() {
@@ -433,28 +429,28 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.remoteSubnets;
     }
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Output<String> resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Output<String> status() {

@@ -214,11 +214,11 @@ namespace Pulumi.AliCloud.Brain
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Pid Organization names.
+        /// (List) A list of Pid Organization names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// A list of Brain Industrial Pid Organizations. Each element contains the following attributes:
+        /// A list of Brain Industrial Pid Organizations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIndustrialPidOrganizationsOrganizationResult> Organizations;
         public readonly string? OutputFile;

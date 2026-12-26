@@ -65,7 +65,7 @@ class GetPlaintextResult:
     @pulumi.getter(name="keyId")
     def key_id(self) -> _builtins.str:
         """
-        The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
+        (String) The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
         """
         return pulumi.get(self, "key_id")
 
@@ -73,7 +73,7 @@ class GetPlaintextResult:
     @pulumi.getter
     def plaintext(self) -> _builtins.str:
         """
-        The decrypted plaintext.
+        (String) The decrypted plaintext.
         """
         return pulumi.get(self, "plaintext")
 
@@ -99,6 +99,8 @@ def get_plaintext(ciphertext_blob: Optional[_builtins.str] = None,
 
     > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 
+    > **NOTE:** Available since v1.63.0+.
+
     ## Example Usage
 
     ```python
@@ -119,7 +121,7 @@ def get_plaintext(ciphertext_blob: Optional[_builtins.str] = None,
 
 
     :param _builtins.str ciphertext_blob: The ciphertext to be decrypted.
-    :param Mapping[str, _builtins.str] encryption_context: (Optional) The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
+    :param Mapping[str, _builtins.str] encryption_context: The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
     """
     __args__ = dict()
     __args__['ciphertextBlob'] = ciphertext_blob
@@ -141,6 +143,8 @@ def get_plaintext_output(ciphertext_blob: pulumi.Input[Optional[_builtins.str]] 
 
     > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 
+    > **NOTE:** Available since v1.63.0+.
+
     ## Example Usage
 
     ```python
@@ -161,7 +165,7 @@ def get_plaintext_output(ciphertext_blob: pulumi.Input[Optional[_builtins.str]] 
 
 
     :param _builtins.str ciphertext_blob: The ciphertext to be decrypted.
-    :param Mapping[str, _builtins.str] encryption_context: (Optional) The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
+    :param Mapping[str, _builtins.str] encryption_context: The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
     """
     __args__ = dict()
     __args__['ciphertextBlob'] = ciphertext_blob

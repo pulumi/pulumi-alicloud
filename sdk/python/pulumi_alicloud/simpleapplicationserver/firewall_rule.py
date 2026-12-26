@@ -97,7 +97,7 @@ class _FirewallRuleState:
         """
         Input properties used for looking up and filtering FirewallRule resources.
 
-        :param pulumi.Input[_builtins.str] firewall_rule_id: The ID of the firewall rule.
+        :param pulumi.Input[_builtins.str] firewall_rule_id: (String) The ID of the firewall rule.
         :param pulumi.Input[_builtins.str] instance_id: Alibaba Cloud simple application server instance ID.
         :param pulumi.Input[_builtins.str] port: The port range. Valid values of port numbers: `1` to `65535`. Specify a port range in the format of `<start port number>/<end port number>`. Example: `1024/1055`, which indicates the port range of `1024` through `1055`.
         :param pulumi.Input[_builtins.str] remark: The remarks of the firewall rule.
@@ -118,7 +118,7 @@ class _FirewallRuleState:
     @pulumi.getter(name="firewallRuleId")
     def firewall_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the firewall rule.
+        (String) The ID of the firewall rule.
         """
         return pulumi.get(self, "firewall_rule_id")
 
@@ -352,7 +352,7 @@ class FirewallRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] firewall_rule_id: The ID of the firewall rule.
+        :param pulumi.Input[_builtins.str] firewall_rule_id: (String) The ID of the firewall rule.
         :param pulumi.Input[_builtins.str] instance_id: Alibaba Cloud simple application server instance ID.
         :param pulumi.Input[_builtins.str] port: The port range. Valid values of port numbers: `1` to `65535`. Specify a port range in the format of `<start port number>/<end port number>`. Example: `1024/1055`, which indicates the port range of `1024` through `1055`.
         :param pulumi.Input[_builtins.str] remark: The remarks of the firewall rule.
@@ -389,7 +389,7 @@ class FirewallRule(pulumi.CustomResource):
     @pulumi.getter(name="firewallRuleId")
     def firewall_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the firewall rule.
+        (String) The ID of the firewall rule.
         """
         return pulumi.get(self, "firewall_rule_id")
 

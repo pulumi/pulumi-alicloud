@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
     public sealed class GetPricesPriceModuleDetailResult
     {
         /// <summary>
-        /// Preferential price.
+        /// (Float) Preferential price.
         /// </summary>
         public readonly double CostAfterDiscount;
         /// <summary>
-        /// Discount.
+        /// (Float) Discount.
         /// </summary>
         public readonly double InvoiceDiscount;
         /// <summary>
-        /// Valuation Module Identification.
+        /// (String) Valuation Module Identification.
         /// </summary>
         public readonly string ModuleCode;
         /// <summary>
-        /// Pricing Module Name.
+        /// (String) Pricing Module Name.
         /// </summary>
         public readonly string ModuleName;
         /// <summary>
-        /// Original Price.
+        /// (Float) Original Price.
         /// </summary>
         public readonly double OriginalCost;
         /// <summary>
-        /// Price Type.
+        /// (String) Price Type.
         /// </summary>
         public readonly string PriceType;
 

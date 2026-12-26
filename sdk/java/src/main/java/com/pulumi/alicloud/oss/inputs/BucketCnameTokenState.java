@@ -46,14 +46,14 @@ public final class BucketCnameTokenState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Token used to verify domain ownership
+     * (String) Token used to verify domain ownership
      * 
      */
     @Import(name="token")
     private @Nullable Output<String> token;
 
     /**
-     * @return Token used to verify domain ownership
+     * @return (String) Token used to verify domain ownership
      * 
      */
     public Optional<Output<String>> token() {
@@ -129,7 +129,7 @@ public final class BucketCnameTokenState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param token Token used to verify domain ownership
+         * @param token (String) Token used to verify domain ownership
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class BucketCnameTokenState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param token Token used to verify domain ownership
+         * @param token (String) Token used to verify domain ownership
          * 
          * @return builder
          * 

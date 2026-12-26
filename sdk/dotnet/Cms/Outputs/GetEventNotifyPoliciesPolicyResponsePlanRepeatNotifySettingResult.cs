@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingResult
     {
         /// <summary>
-        /// The incident state at which repeated notifications stop. For example: `RECOVERED`.
+        /// (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
         /// </summary>
         public readonly string EndIncidentState;
         /// <summary>
-        /// The interval between repeated notifications, in seconds.
+        /// (Int) The interval between repeated notifications, in seconds.
         /// </summary>
         public readonly int RepeatInterval;
 

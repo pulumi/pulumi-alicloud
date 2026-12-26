@@ -17,9 +17,17 @@ public final class GetBackupPoliciesArgs extends com.pulumi.resources.InvokeArgs
 
     public static final GetBackupPoliciesArgs Empty = new GetBackupPoliciesArgs();
 
+    /**
+     * The page number. Must be greater than 0.
+     * 
+     */
     @Import(name="currentPage")
     private @Nullable Output<Integer> currentPage;
 
+    /**
+     * @return The page number. Must be greater than 0.
+     * 
+     */
     public Optional<Output<Integer>> currentPage() {
         return Optional.ofNullable(this.currentPage);
     }
@@ -107,14 +115,14 @@ public final class GetBackupPoliciesArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -152,11 +160,23 @@ public final class GetBackupPoliciesArgs extends com.pulumi.resources.InvokeArgs
             $ = new GetBackupPoliciesArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param currentPage The page number. Must be greater than 0.
+         * 
+         * @return builder
+         * 
+         */
         public Builder currentPage(@Nullable Output<Integer> currentPage) {
             $.currentPage = currentPage;
             return this;
         }
 
+        /**
+         * @param currentPage The page number. Must be greater than 0.
+         * 
+         * @return builder
+         * 
+         */
         public Builder currentPage(Integer currentPage) {
             return currentPage(Output.of(currentPage));
         }
@@ -286,7 +306,7 @@ public final class GetBackupPoliciesArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+         * @param status The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
          * 
          * @return builder
          * 
@@ -297,7 +317,7 @@ public final class GetBackupPoliciesArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+         * @param status The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
          * 
          * @return builder
          * 

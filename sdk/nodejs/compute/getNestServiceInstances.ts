@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.205.0+.
+ * > **NOTE:** Available since v1.205.0.
  *
  * ## Example Usage
  *
@@ -47,7 +47,7 @@ export function getNestServiceInstances(args?: GetNestServiceInstancesArgs, opts
  */
 export interface GetNestServiceInstancesArgs {
     /**
-     * The conditions that are used to filter. See the following `Block filter`.
+     * The conditions that are used to filter. See `filter` below.
      */
     filters?: inputs.compute.GetNestServiceInstancesFilter[];
     /**
@@ -84,27 +84,27 @@ export interface GetNestServiceInstancesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Service Instance names.
+     * (List) A list of Service Instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Service Instances. Each element contains the following attributes:
+     * A list of Service Instances.
      */
     readonly serviceInstances: outputs.compute.GetNestServiceInstancesServiceInstance[];
     /**
-     * The status of the Service Instance.
+     * (String) The status of the service.
      */
     readonly status?: string;
     /**
-     * The tag of the Service Instance.
+     * (Map) The tag of the Service Instance.
      */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides the Compute Nest Service Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.205.0+.
+ * > **NOTE:** Available since v1.205.0.
  *
  * ## Example Usage
  *
@@ -142,7 +142,7 @@ export function getNestServiceInstancesOutput(args?: GetNestServiceInstancesOutp
  */
 export interface GetNestServiceInstancesOutputArgs {
     /**
-     * The conditions that are used to filter. See the following `Block filter`.
+     * The conditions that are used to filter. See `filter` below.
      */
     filters?: pulumi.Input<pulumi.Input<inputs.compute.GetNestServiceInstancesFilterArgs>[] | undefined>;
     /**

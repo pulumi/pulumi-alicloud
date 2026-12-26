@@ -86,11 +86,11 @@ export interface GetRouterExpressConnectRoutersArgs {
  */
 export interface GetRouterExpressConnectRoutersResult {
     /**
-     * The ID of ECR.
+     * (String) The ID of ECR.
      */
     readonly ecrId?: string;
     /**
-     * The name of ECR.
+     * (String) The name of ECR.
      */
     readonly ecrName?: string;
     /**
@@ -100,24 +100,24 @@ export interface GetRouterExpressConnectRoutersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Express Connect Router names.
+     * (List) A list of Express Connect Router names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group to which the ECR instance belongs.
+     * (String) The ID of the resource group to which the ECR instance belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * A list of Express Connect Routers. Each element contains the following attributes:
+     * A list of Express Connect Routers.
      */
     readonly routers: outputs.expressconnect.GetRouterExpressConnectRoutersRouter[];
     /**
-     * The deployment status of the service instance.
+     * (String) The deployment status of the service instance.
      */
     readonly status?: string;
     /**
-     * A mapping of tags to assign to the resource.
+     * (Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
 }

@@ -90,7 +90,7 @@ class GetExecutionsResult:
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        The category of OOS Execution.
+        (String) The category of OOS Execution.
         """
         return pulumi.get(self, "category")
 
@@ -98,7 +98,7 @@ class GetExecutionsResult:
     @pulumi.getter(name="endDate")
     def end_date(self) -> Optional[_builtins.str]:
         """
-        The time when the execution was ended.
+        (String) The time when the execution was ended.
         """
         return pulumi.get(self, "end_date")
 
@@ -111,7 +111,7 @@ class GetExecutionsResult:
     @pulumi.getter(name="executedBy")
     def executed_by(self) -> Optional[_builtins.str]:
         """
-        The user who execute the template.
+        (String) The user who execute the template.
         """
         return pulumi.get(self, "executed_by")
 
@@ -119,7 +119,7 @@ class GetExecutionsResult:
     @pulumi.getter
     def executions(self) -> Sequence['outputs.GetExecutionsExecutionResult']:
         """
-        A list of OOS Executions. Each element contains the following attributes:
+        A list of OOS Executions.
         """
         return pulumi.get(self, "executions")
 
@@ -135,7 +135,7 @@ class GetExecutionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of OOS Execution ids.
+        (List) A list of OOS Execution ids.
         """
         return pulumi.get(self, "ids")
 
@@ -148,7 +148,7 @@ class GetExecutionsResult:
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        The mode of OOS Execution.
+        (String) The mode of OOS Execution.
         """
         return pulumi.get(self, "mode")
 
@@ -161,7 +161,7 @@ class GetExecutionsResult:
     @pulumi.getter(name="parentExecutionId")
     def parent_execution_id(self) -> Optional[_builtins.str]:
         """
-        The id of parent OOS Execution.
+        (String) The id of parent OOS Execution.
         """
         return pulumi.get(self, "parent_execution_id")
 
@@ -169,7 +169,7 @@ class GetExecutionsResult:
     @pulumi.getter(name="ramRole")
     def ram_role(self) -> Optional[_builtins.str]:
         """
-        The role that executes the current template.
+        (String) The role that executes the current template.
         """
         return pulumi.get(self, "ram_role")
 
@@ -197,7 +197,7 @@ class GetExecutionsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of OOS Execution.
+        (String) The status of OOS Execution.
         """
         return pulumi.get(self, "status")
 
@@ -205,7 +205,7 @@ class GetExecutionsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
+        (Map, Available since v1.284.0) A mapping of tags assigned to the OOS Execution.
         """
         return pulumi.get(self, "tags")
 
@@ -213,7 +213,7 @@ class GetExecutionsResult:
     @pulumi.getter(name="templateName")
     def template_name(self) -> Optional[_builtins.str]:
         """
-        The name of execution template.
+        (String) The name of execution template.
         """
         return pulumi.get(self, "template_name")
 
@@ -282,13 +282,13 @@ def get_executions(category: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str category: The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+    :param _builtins.str category: The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
     :param _builtins.str end_date: The time when the execution was ended.
     :param _builtins.str end_date_after: Execution whose end time is less than or equal to the specified time.
     :param _builtins.str executed_by: The user who execute the template.
     :param Sequence[_builtins.str] ids: A list of OOS Execution ids.
     :param _builtins.bool include_child_execution: Whether to include sub-execution.
-    :param _builtins.str mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+    :param _builtins.str mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str parent_execution_id: The id of parent OOS Execution.
     :param _builtins.str ram_role: The role that executes the current template.
@@ -296,7 +296,7 @@ def get_executions(category: Optional[_builtins.str] = None,
     :param _builtins.str sort_order: The sort order.
     :param _builtins.str start_date_after: The execution whose start time is greater than or equal to the specified time.
     :param _builtins.str start_date_before: The execution with start time less than or equal to the specified time.
-    :param _builtins.str status: The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+    :param _builtins.str status: The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str template_name: The name of execution template.
     """
@@ -378,13 +378,13 @@ def get_executions_output(category: pulumi.Input[Optional[_builtins.str]] = None
     ```
 
 
-    :param _builtins.str category: The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+    :param _builtins.str category: The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
     :param _builtins.str end_date: The time when the execution was ended.
     :param _builtins.str end_date_after: Execution whose end time is less than or equal to the specified time.
     :param _builtins.str executed_by: The user who execute the template.
     :param Sequence[_builtins.str] ids: A list of OOS Execution ids.
     :param _builtins.bool include_child_execution: Whether to include sub-execution.
-    :param _builtins.str mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+    :param _builtins.str mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str parent_execution_id: The id of parent OOS Execution.
     :param _builtins.str ram_role: The role that executes the current template.
@@ -392,7 +392,7 @@ def get_executions_output(category: pulumi.Input[Optional[_builtins.str]] = None
     :param _builtins.str sort_order: The sort order.
     :param _builtins.str start_date_after: The execution whose start time is greater than or equal to the specified time.
     :param _builtins.str start_date_before: The execution with start time less than or equal to the specified time.
-    :param _builtins.str status: The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+    :param _builtins.str status: The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str template_name: The name of execution template.
     """

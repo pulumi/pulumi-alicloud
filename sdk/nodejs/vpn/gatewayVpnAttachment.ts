@@ -25,9 +25,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new alicloud.vpn.CustomerGateway("default", {
+ * const _default = new alicloud.ecs.EipAddress("default", {
+ *     addressName: name,
+ *     paymentType: "PayAsYouGo",
+ * });
+ * const defaultCustomerGateway = new alicloud.vpn.CustomerGateway("default", {
  *     customerGatewayName: name,
- *     ipAddress: "42.104.22.210",
+ *     ipAddress: _default.ipAddress,
  *     asn: "45014",
  *     description: name,
  * });
@@ -40,7 +44,7 @@ import * as utilities from "../utilities";
  *     tunnelOptionsSpecifications: [
  *         {
  *             tunnelIndex: 1,
- *             customerGatewayId: _default.id,
+ *             customerGatewayId: defaultCustomerGateway.id,
  *             enableDpd: true,
  *             enableNatTraversal: true,
  *             tunnelIkeConfig: {
@@ -51,8 +55,8 @@ import * as utilities from "../utilities";
  *                 ikePfs: "group2",
  *                 ikeLifetime: 86400,
  *                 psk: "tf-example-psk1",
- *                 localId: "42.104.22.210",
- *                 remoteId: "42.104.22.210",
+ *                 localId: _default.ipAddress,
+ *                 remoteId: _default.ipAddress,
  *             },
  *             tunnelIpsecConfig: {
  *                 ipsecAuthAlg: "sha256",
@@ -63,7 +67,7 @@ import * as utilities from "../utilities";
  *         },
  *         {
  *             tunnelIndex: 2,
- *             customerGatewayId: _default.id,
+ *             customerGatewayId: defaultCustomerGateway.id,
  *             enableDpd: true,
  *             enableNatTraversal: true,
  *             tunnelIkeConfig: {
@@ -74,8 +78,8 @@ import * as utilities from "../utilities";
  *                 ikePfs: "group2",
  *                 ikeLifetime: 86400,
  *                 psk: "tf-example-psk2",
- *                 localId: "42.104.22.210",
- *                 remoteId: "42.104.22.210",
+ *                 localId: _default.ipAddress,
+ *                 remoteId: _default.ipAddress,
  *             },
  *             tunnelIpsecConfig: {
  *                 ipsecAuthAlg: "sha256",
@@ -229,7 +233,7 @@ export class GatewayVpnAttachment extends pulumi.CustomResource {
      */
     declare public readonly bgpConfig: pulumi.Output<outputs.vpn.GatewayVpnAttachmentBgpConfig>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -297,7 +301,7 @@ export class GatewayVpnAttachment extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -396,7 +400,7 @@ export interface GatewayVpnAttachmentState {
      */
     bgpConfig?: pulumi.Input<inputs.vpn.GatewayVpnAttachmentBgpConfig | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -464,7 +468,7 @@ export interface GatewayVpnAttachmentState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      */
     status?: pulumi.Input<string | undefined>;
     /**

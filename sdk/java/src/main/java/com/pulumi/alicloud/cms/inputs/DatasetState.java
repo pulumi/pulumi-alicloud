@@ -16,14 +16,14 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
     public static final DatasetState Empty = new DatasetState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,14 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -76,14 +76,14 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The schema definition of the dataset, in JSON format.
+     * The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
      * 
      */
     @Import(name="schema")
     private @Nullable Output<String> schema;
 
     /**
-     * @return The schema definition of the dataset, in JSON format.
+     * @return The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
      * 
      */
     public Optional<Output<String>> schema() {
@@ -91,14 +91,14 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The last modified time of the resource.
+     * (String) The last modified time of the resource.
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return The last modified time of the resource.
+     * @return (String) The last modified time of the resource.
      * 
      */
     public Optional<Output<String>> updateTime() {
@@ -151,7 +151,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schema The schema definition of the dataset, in JSON format.
+         * @param schema The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schema The schema definition of the dataset, in JSON format.
+         * @param schema The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The last modified time of the resource.
+         * @param updateTime (String) The last modified time of the resource.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class DatasetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The last modified time of the resource.
+         * @param updateTime (String) The last modified time of the resource.
          * 
          * @return builder
          * 

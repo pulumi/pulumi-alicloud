@@ -10,6 +10,11 @@ export type AiModelProvider = import("./aiModelProvider").AiModelProvider;
 export const AiModelProvider: typeof import("./aiModelProvider").AiModelProvider = null as any;
 utilities.lazyLoad(exports, ["AiModelProvider"], () => require("./aiModelProvider"));
 
+export { ConsumerGroupArgs, ConsumerGroupState } from "./consumerGroup";
+export type ConsumerGroup = import("./consumerGroup").ConsumerGroup;
+export const ConsumerGroup: typeof import("./consumerGroup").ConsumerGroup = null as any;
+utilities.lazyLoad(exports, ["ConsumerGroup"], () => require("./consumerGroup"));
+
 export { DomainArgs, DomainState } from "./domain";
 export type Domain = import("./domain").Domain;
 export const Domain: typeof import("./domain").Domain = null as any;
@@ -30,6 +35,11 @@ export const getAiModelProviders: typeof import("./getAiModelProviders").getAiMo
 export const getAiModelProvidersOutput: typeof import("./getAiModelProviders").getAiModelProvidersOutput = null as any;
 utilities.lazyLoad(exports, ["getAiModelProviders","getAiModelProvidersOutput"], () => require("./getAiModelProviders"));
 
+export { GetConsumerGroupsArgs, GetConsumerGroupsResult, GetConsumerGroupsOutputArgs } from "./getConsumerGroups";
+export const getConsumerGroups: typeof import("./getConsumerGroups").getConsumerGroups = null as any;
+export const getConsumerGroupsOutput: typeof import("./getConsumerGroups").getConsumerGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getConsumerGroups","getConsumerGroupsOutput"], () => require("./getConsumerGroups"));
+
 export { GetDomainsArgs, GetDomainsResult, GetDomainsOutputArgs } from "./getDomains";
 export const getDomains: typeof import("./getDomains").getDomains = null as any;
 export const getDomainsOutput: typeof import("./getDomains").getDomainsOutput = null as any;
@@ -39,6 +49,16 @@ export { GetGatewaysArgs, GetGatewaysResult, GetGatewaysOutputArgs } from "./get
 export const getGateways: typeof import("./getGateways").getGateways = null as any;
 export const getGatewaysOutput: typeof import("./getGateways").getGatewaysOutput = null as any;
 utilities.lazyLoad(exports, ["getGateways","getGatewaysOutput"], () => require("./getGateways"));
+
+export { GetOperationsArgs, GetOperationsResult, GetOperationsOutputArgs } from "./getOperations";
+export const getOperations: typeof import("./getOperations").getOperations = null as any;
+export const getOperationsOutput: typeof import("./getOperations").getOperationsOutput = null as any;
+utilities.lazyLoad(exports, ["getOperations","getOperationsOutput"], () => require("./getOperations"));
+
+export { GetPluginAttachmentsArgs, GetPluginAttachmentsResult, GetPluginAttachmentsOutputArgs } from "./getPluginAttachments";
+export const getPluginAttachments: typeof import("./getPluginAttachments").getPluginAttachments = null as any;
+export const getPluginAttachmentsOutput: typeof import("./getPluginAttachments").getPluginAttachmentsOutput = null as any;
+utilities.lazyLoad(exports, ["getPluginAttachments","getPluginAttachmentsOutput"], () => require("./getPluginAttachments"));
 
 export { GetPluginClassesArgs, GetPluginClassesResult, GetPluginClassesOutputArgs } from "./getPluginClasses";
 export const getPluginClasses: typeof import("./getPluginClasses").getPluginClasses = null as any;
@@ -54,6 +74,11 @@ export { GetPoliciesArgs, GetPoliciesResult, GetPoliciesOutputArgs } from "./get
 export const getPolicies: typeof import("./getPolicies").getPolicies = null as any;
 export const getPoliciesOutput: typeof import("./getPolicies").getPoliciesOutput = null as any;
 utilities.lazyLoad(exports, ["getPolicies","getPoliciesOutput"], () => require("./getPolicies"));
+
+export { GetPolicyAttachmentsArgs, GetPolicyAttachmentsResult, GetPolicyAttachmentsOutputArgs } from "./getPolicyAttachments";
+export const getPolicyAttachments: typeof import("./getPolicyAttachments").getPolicyAttachments = null as any;
+export const getPolicyAttachmentsOutput: typeof import("./getPolicyAttachments").getPolicyAttachmentsOutput = null as any;
+utilities.lazyLoad(exports, ["getPolicyAttachments","getPolicyAttachmentsOutput"], () => require("./getPolicyAttachments"));
 
 export { GetRoutesArgs, GetRoutesResult, GetRoutesOutputArgs } from "./getRoutes";
 export const getRoutes: typeof import("./getRoutes").getRoutes = null as any;
@@ -80,10 +105,20 @@ export type HttpApi = import("./httpApi").HttpApi;
 export const HttpApi: typeof import("./httpApi").HttpApi = null as any;
 utilities.lazyLoad(exports, ["HttpApi"], () => require("./httpApi"));
 
+export { OperationArgs, OperationState } from "./operation";
+export type Operation = import("./operation").Operation;
+export const Operation: typeof import("./operation").Operation = null as any;
+utilities.lazyLoad(exports, ["Operation"], () => require("./operation"));
+
 export { PluginArgs, PluginState } from "./plugin";
 export type Plugin = import("./plugin").Plugin;
 export const Plugin: typeof import("./plugin").Plugin = null as any;
 utilities.lazyLoad(exports, ["Plugin"], () => require("./plugin"));
+
+export { PluginAttachmentArgs, PluginAttachmentState } from "./pluginAttachment";
+export type PluginAttachment = import("./pluginAttachment").PluginAttachment;
+export const PluginAttachment: typeof import("./pluginAttachment").PluginAttachment = null as any;
+utilities.lazyLoad(exports, ["PluginAttachment"], () => require("./pluginAttachment"));
 
 export { PluginClassArgs, PluginClassState } from "./pluginClass";
 export type PluginClass = import("./pluginClass").PluginClass;
@@ -94,6 +129,11 @@ export { PolicyArgs, PolicyState } from "./policy";
 export type Policy = import("./policy").Policy;
 export const Policy: typeof import("./policy").Policy = null as any;
 utilities.lazyLoad(exports, ["Policy"], () => require("./policy"));
+
+export { PolicyAttachmentArgs, PolicyAttachmentState } from "./policyAttachment";
+export type PolicyAttachment = import("./policyAttachment").PolicyAttachment;
+export const PolicyAttachment: typeof import("./policyAttachment").PolicyAttachment = null as any;
+utilities.lazyLoad(exports, ["PolicyAttachment"], () => require("./policyAttachment"));
 
 export { RouteArgs, RouteState } from "./route";
 export type Route = import("./route").Route;
@@ -122,6 +162,8 @@ const _module = {
         switch (type) {
             case "alicloud:apig/aiModelProvider:AiModelProvider":
                 return new AiModelProvider(name, <any>undefined, { urn })
+            case "alicloud:apig/consumerGroup:ConsumerGroup":
+                return new ConsumerGroup(name, <any>undefined, { urn })
             case "alicloud:apig/domain:Domain":
                 return new Domain(name, <any>undefined, { urn })
             case "alicloud:apig/environment:Environment":
@@ -130,12 +172,18 @@ const _module = {
                 return new Gateway(name, <any>undefined, { urn })
             case "alicloud:apig/httpApi:HttpApi":
                 return new HttpApi(name, <any>undefined, { urn })
+            case "alicloud:apig/operation:Operation":
+                return new Operation(name, <any>undefined, { urn })
             case "alicloud:apig/plugin:Plugin":
                 return new Plugin(name, <any>undefined, { urn })
+            case "alicloud:apig/pluginAttachment:PluginAttachment":
+                return new PluginAttachment(name, <any>undefined, { urn })
             case "alicloud:apig/pluginClass:PluginClass":
                 return new PluginClass(name, <any>undefined, { urn })
             case "alicloud:apig/policy:Policy":
                 return new Policy(name, <any>undefined, { urn })
+            case "alicloud:apig/policyAttachment:PolicyAttachment":
+                return new PolicyAttachment(name, <any>undefined, { urn })
             case "alicloud:apig/route:Route":
                 return new Route(name, <any>undefined, { urn })
             case "alicloud:apig/secret:Secret":
@@ -150,13 +198,17 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("alicloud", "apig/aiModelProvider", _module)
+pulumi.runtime.registerResourceModule("alicloud", "apig/consumerGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/domain", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/environment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/gateway", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/httpApi", _module)
+pulumi.runtime.registerResourceModule("alicloud", "apig/operation", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/plugin", _module)
+pulumi.runtime.registerResourceModule("alicloud", "apig/pluginAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/pluginClass", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/policy", _module)
+pulumi.runtime.registerResourceModule("alicloud", "apig/policyAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/route", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/secret", _module)
 pulumi.runtime.registerResourceModule("alicloud", "apig/service", _module)

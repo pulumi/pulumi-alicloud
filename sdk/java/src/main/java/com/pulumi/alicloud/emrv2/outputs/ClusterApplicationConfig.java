@@ -38,7 +38,7 @@ public final class ClusterApplicationConfig {
      */
     private String configItemValue;
     /**
-     * @return The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+     * @return The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
      * 
      */
     private @Nullable String configScope;
@@ -90,7 +90,7 @@ public final class ClusterApplicationConfig {
         return this.configItemValue;
     }
     /**
-     * @return The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+     * @return The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
      * 
      */
     public Optional<String> configScope() {

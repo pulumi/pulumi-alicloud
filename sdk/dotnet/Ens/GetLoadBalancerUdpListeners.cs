@@ -312,15 +312,15 @@ namespace Pulumi.AliCloud.Ens
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Load Balancer Udp Listener IDs.
+        /// (List) A list of Load Balancer Udp Listener IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Load Balancer Udp Listener Entries. Each element contains the following attributes:
+        /// A list of Load Balancer Udp Listener Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLoadBalancerUdpListenersListenerResult> Listeners;
         /// <summary>
-        /// The ID of the load balancer instance.
+        /// (String) The ID of the load balancer instance.
         /// </summary>
         public readonly string LoadBalancerId;
         public readonly string? OutputFile;

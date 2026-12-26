@@ -95,14 +95,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eflo/experimentPlanTemplate:ExperimentPlanTemplate")
 public class ExperimentPlanTemplate extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -141,14 +141,14 @@ public class ExperimentPlanTemplate extends com.pulumi.resources.CustomResource 
         return Codegen.optional(this.templateDescription);
     }
     /**
-     * The ID of the template.
+     * (String) The ID of the template.
      * 
      */
     @Export(name="templateId", refs={String.class}, tree="[0]")
     private Output<String> templateId;
 
     /**
-     * @return The ID of the template.
+     * @return (String) The ID of the template.
      * 
      */
     public Output<String> templateId() {

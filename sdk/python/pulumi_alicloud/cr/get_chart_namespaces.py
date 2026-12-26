@@ -61,11 +61,17 @@ class GetChartNamespacesResult:
     @_builtins.property
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of matched Container Registry Enterprise Edition namespaces.
+        """
         return pulumi.get(self, "ids")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the namespace.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
@@ -76,11 +82,17 @@ class GetChartNamespacesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of namespace names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
     @pulumi.getter
     def namespaces(self) -> Sequence['outputs.GetChartNamespacesNamespaceResult']:
+        """
+        A list of Cr Chart Namespaces.
+        """
         return pulumi.get(self, "namespaces")
 
     @_builtins.property
@@ -112,10 +124,10 @@ def get_chart_namespaces(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.149.0+.
+    > **NOTE:** Available since v1.149.0+.
 
 
-    :param Sequence[_builtins.str] ids: A list of matched Container Registry Enterprise Edition namespaces.
+    :param Sequence[_builtins.str] ids: A list of Chart Namespace IDs.
     :param _builtins.str instance_id: The ID of the Container Registry instance.
     :param _builtins.str name_regex: A regex string to filter results by name space name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -144,10 +156,10 @@ def get_chart_namespaces_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input
     """
     This data source provides the Cr Chart Namespaces of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.149.0+.
+    > **NOTE:** Available since v1.149.0+.
 
 
-    :param Sequence[_builtins.str] ids: A list of matched Container Registry Enterprise Edition namespaces.
+    :param Sequence[_builtins.str] ids: A list of Chart Namespace IDs.
     :param _builtins.str instance_id: The ID of the Container Registry instance.
     :param _builtins.str name_regex: A regex string to filter results by name space name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

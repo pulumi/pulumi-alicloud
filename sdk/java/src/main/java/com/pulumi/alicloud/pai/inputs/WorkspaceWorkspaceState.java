@@ -17,14 +17,14 @@ public final class WorkspaceWorkspaceState extends com.pulumi.resources.Resource
     public static final WorkspaceWorkspaceState Empty = new WorkspaceWorkspaceState();
 
     /**
-     * The UTC time when the workspace is created. The time format is ISO8601.
+     * (String) The UTC time when the workspace is created. The time format is ISO8601.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The UTC time when the workspace is created. The time format is ISO8601.
+     * @return (String) The UTC time when the workspace is created. The time format is ISO8601.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -96,14 +96,14 @@ public final class WorkspaceWorkspaceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Workspace state, possible values:
+     * (String) Workspace state, possible values:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Workspace state, possible values:
+     * @return (String) Workspace state, possible values:
      * 
      */
     public Optional<Output<String>> status() {
@@ -162,7 +162,7 @@ public final class WorkspaceWorkspaceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The UTC time when the workspace is created. The time format is ISO8601.
+         * @param createTime (String) The UTC time when the workspace is created. The time format is ISO8601.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class WorkspaceWorkspaceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The UTC time when the workspace is created. The time format is ISO8601.
+         * @param createTime (String) The UTC time when the workspace is created. The time format is ISO8601.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class WorkspaceWorkspaceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Workspace state, possible values:
+         * @param status (String) Workspace state, possible values:
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class WorkspaceWorkspaceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Workspace state, possible values:
+         * @param status (String) Workspace state, possible values:
          * 
          * @return builder
          * 

@@ -76,13 +76,13 @@ namespace Pulumi.AliCloud.Cen
         public Output<Outputs.TransitRouterMulticastDomainOptions> Options { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.242.0) The region ID of the transit router.
+        /// (String, Available since v1.242.0) The region ID of the transit router.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Transit Router Multicast Domain.
+        /// (String) The status of the Transit Router Multicast Domain.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -208,13 +208,13 @@ namespace Pulumi.AliCloud.Cen
         public Input<Inputs.TransitRouterMulticastDomainOptionsGetArgs>? Options { get; set; }
 
         /// <summary>
-        /// (Available since v1.242.0) The region ID of the transit router.
+        /// (String, Available since v1.242.0) The region ID of the transit router.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The status of the Transit Router Multicast Domain.
+        /// (String) The status of the Transit Router Multicast Domain.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

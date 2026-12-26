@@ -74,16 +74,16 @@ type GetCustomRoutingEndpointsArgs struct {
 
 // A collection of values returned by getCustomRoutingEndpoints.
 type GetCustomRoutingEndpointsResult struct {
-	// The ID of the GA instance with which the endpoint is associated.
+	// (String) The ID of the GA instance with which the endpoint is associated.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// A list of Custom Routing Endpoints. Each element contains the following attributes:
+	// A list of Custom Routing Endpoints.
 	CustomRoutingEndpoints []GetCustomRoutingEndpointsCustomRoutingEndpoint `pulumi:"customRoutingEndpoints"`
-	// The ID of the Custom Routing Endpoint Group.
+	// (String) The ID of the Custom Routing Endpoint Group.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the listener with which the endpoint is associated.
+	// (String) The ID of the listener with which the endpoint is associated.
 	ListenerId *string `pulumi:"listenerId"`
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
@@ -130,19 +130,19 @@ func (o GetCustomRoutingEndpointsResultOutput) ToGetCustomRoutingEndpointsResult
 	return o
 }
 
-// The ID of the GA instance with which the endpoint is associated.
+// (String) The ID of the GA instance with which the endpoint is associated.
 func (o GetCustomRoutingEndpointsResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// A list of Custom Routing Endpoints. Each element contains the following attributes:
+// A list of Custom Routing Endpoints.
 func (o GetCustomRoutingEndpointsResultOutput) CustomRoutingEndpoints() GetCustomRoutingEndpointsCustomRoutingEndpointArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsResult) []GetCustomRoutingEndpointsCustomRoutingEndpoint {
 		return v.CustomRoutingEndpoints
 	}).(GetCustomRoutingEndpointsCustomRoutingEndpointArrayOutput)
 }
 
-// The ID of the Custom Routing Endpoint Group.
+// (String) The ID of the Custom Routing Endpoint Group.
 func (o GetCustomRoutingEndpointsResultOutput) EndpointGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsResult) *string { return v.EndpointGroupId }).(pulumi.StringPtrOutput)
 }
@@ -156,7 +156,7 @@ func (o GetCustomRoutingEndpointsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the listener with which the endpoint is associated.
+// (String) The ID of the listener with which the endpoint is associated.
 func (o GetCustomRoutingEndpointsResultOutput) ListenerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointsResult) *string { return v.ListenerId }).(pulumi.StringPtrOutput)
 }

@@ -241,11 +241,11 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetHoneyPotsResult
     {
         /// <summary>
-        /// Honeypot ID.
+        /// (String) Honeypot ID.
         /// </summary>
         public readonly string? HoneypotId;
         /// <summary>
-        /// Honeypot custom name.
+        /// (String) Honeypot custom name.
         /// </summary>
         public readonly string? HoneypotName;
         /// <summary>
@@ -253,18 +253,18 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Honey Pot IDs.
+        /// (List) A list of Honey Pot IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// The ID of the honeypot management node.
+        /// (String) The ID of the honeypot management node.
         /// </summary>
         public readonly string? NodeId;
         public readonly string? NodeName;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Honey Pot Entries. Each element contains the following attributes:
+        /// A list of Honey Pot Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHoneyPotsPotResult> Pots;
 

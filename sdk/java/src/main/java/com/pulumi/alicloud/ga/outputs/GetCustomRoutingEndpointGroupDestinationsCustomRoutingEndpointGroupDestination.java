@@ -18,7 +18,7 @@ public final class GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpoin
      */
     private String acceleratorId;
     /**
-     * @return The ID of the Custom Routing Endpoint Group Destination.
+     * @return (String) The ID of the Custom Routing Endpoint Group Destination.
      * 
      */
     private String customRoutingEndpointGroupDestinationId;
@@ -33,7 +33,7 @@ public final class GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpoin
      */
     private Integer fromPort;
     /**
-     * @return The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_group_destination_id&gt;`.
+     * @return (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_group_destination_id&gt;`.
      * 
      */
     private String id;
@@ -62,7 +62,7 @@ public final class GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpoin
         return this.acceleratorId;
     }
     /**
-     * @return The ID of the Custom Routing Endpoint Group Destination.
+     * @return (String) The ID of the Custom Routing Endpoint Group Destination.
      * 
      */
     public String customRoutingEndpointGroupDestinationId() {
@@ -83,7 +83,7 @@ public final class GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpoin
         return this.fromPort;
     }
     /**
-     * @return The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_group_destination_id&gt;`.
+     * @return (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_group_destination_id&gt;`.
      * 
      */
     public String id() {

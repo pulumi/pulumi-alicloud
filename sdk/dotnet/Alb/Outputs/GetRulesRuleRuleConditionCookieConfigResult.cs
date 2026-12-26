@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleConditionCookieConfigResult
     {
         /// <summary>
-        /// Add one or more IP addresses or IP address segments.
+        /// (List) Add one or more IP addresses or IP address segments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleConditionCookieConfigValueResult> Values;
 

@@ -75,7 +75,7 @@ class GetDBClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetDBClustersClusterResult']:
         """
-        A list of Adb Db Clusters. Each element contains the following attributes:
+        A list of Adb Db Clusters.
         """
         return pulumi.get(self, "clusters")
 
@@ -83,7 +83,7 @@ class GetDBClustersResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        The description of DBCluster.
+        (String) The description of DBCluster.
         """
         return pulumi.get(self, "description")
 
@@ -96,7 +96,7 @@ class GetDBClustersResult:
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
         """
-        A list of DBCluster descriptions.
+        (List) A list of DBCluster descriptions.
         """
         return pulumi.get(self, "descriptions")
 
@@ -137,7 +137,7 @@ class GetDBClustersResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -145,7 +145,7 @@ class GetDBClustersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -153,7 +153,7 @@ class GetDBClustersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the resource.
+        (Map) The tags of the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -220,7 +220,7 @@ def get_db_clusters(description: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] ids: A list of DBCluster IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the resource group.
-    :param _builtins.str status: The status of the resource.
+    :param _builtins.str status: The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the cluster.
     """
     __args__ = dict()
@@ -287,7 +287,7 @@ def get_db_clusters_output(description: pulumi.Input[Optional[_builtins.str]] = 
     :param Sequence[_builtins.str] ids: A list of DBCluster IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the resource group.
-    :param _builtins.str status: The status of the resource.
+    :param _builtins.str status: The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the cluster.
     """
     __args__ = dict()

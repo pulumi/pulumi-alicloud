@@ -94,7 +94,7 @@ export class AlidnsRecord extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      */
     declare public readonly line: pulumi.Output<string | undefined>;
     /**
@@ -106,11 +106,11 @@ export class AlidnsRecord extends pulumi.CustomResource {
      */
     declare public readonly remark: pulumi.Output<string | undefined>;
     /**
-     * Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+     * Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
      */
     declare public readonly rr: pulumi.Output<string>;
     /**
-     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
      */
     declare public readonly status: pulumi.Output<string | undefined>;
     /**
@@ -198,7 +198,7 @@ export interface AlidnsRecordState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      */
     line?: pulumi.Input<string | undefined>;
     /**
@@ -210,11 +210,11 @@ export interface AlidnsRecordState {
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+     * Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
      */
     rr?: pulumi.Input<string | undefined>;
     /**
-     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface AlidnsRecordArgs {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using alicloud.dns.getResolutionLines in data source to get the value.
+     * The resolution line of domain record. When the `type` is `FORWORD_URL`, this parameter must be `default`. Default value is `default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/adding-a-dns-record) or using `alicloud.dns.getResolutionLines` in data source to get the value.
      */
     line?: pulumi.Input<string | undefined>;
     /**
@@ -260,11 +260,11 @@ export interface AlidnsRecordArgs {
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * Host record for the domain record. This hostRecord can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
+     * Host record for the domain record. This `hostRecord` can have at most 253 characters, and each part split with `.` can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as `-`, `.`, `*`, `@`, and must not begin or end with `-`.
      */
     rr: pulumi.Input<string>;
     /**
-     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`.
+     * The status of the domain record. Valid values: `ENABLE`,`DISABLE`. Default Value: `ENABLE`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

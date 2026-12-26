@@ -108,33 +108,33 @@ import (
 type Backup struct {
 	pulumi.CustomResourceState
 
-	// Backup DB Names.
+	// (String) Backup DB Names.
 	BackupDbNames pulumi.StringOutput `pulumi:"backupDbNames"`
-	// Backup Download URL.
+	// (String) Backup Download URL.
 	BackupDownloadUrl pulumi.StringOutput `pulumi:"backupDownloadUrl"`
-	// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupEndTime pulumi.StringOutput `pulumi:"backupEndTime"`
-	// Backup Id.
+	// (String) Backup Id.
 	BackupId pulumi.StringOutput `pulumi:"backupId"`
-	// Backup Intranet DownloadURL.
+	// (String) Backup Intranet DownloadURL.
 	BackupIntranetDownloadUrl pulumi.StringOutput `pulumi:"backupIntranetDownloadUrl"`
-	// The backup task ID.
+	// (String) The backup task ID.
 	BackupJobId pulumi.StringOutput `pulumi:"backupJobId"`
 	// Backup Method. Valid values: `Snapshot`, `Physical`, `Logical`. Default value: `Physical`.
 	BackupMethod pulumi.StringPtrOutput `pulumi:"backupMethod"`
-	// Backup Mode. Valid values: `Automated`, `Manual`.
+	// (String) Backup Mode. Valid values: `Automated`, `Manual`.
 	BackupMode pulumi.StringOutput `pulumi:"backupMode"`
 	// Backup retention days. Valid values: `7` - `730`, `-1` (Long-term retention). Not passing means consistent with the default backup policy.
 	BackupRetentionPeriod pulumi.IntPtrOutput `pulumi:"backupRetentionPeriod"`
-	// Backup Size in Bytes.
+	// (Int) Backup Size in Bytes.
 	BackupSize pulumi.IntOutput `pulumi:"backupSize"`
-	// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupStartTime pulumi.StringOutput `pulumi:"backupStartTime"`
-	// Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+	// (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
 	BackupType pulumi.StringOutput `pulumi:"backupType"`
 	// The ID of the MongoDB instance.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The status of the resource. Valid values: `Success`, `Failed`.
+	// (String) The status of the resource. Valid values: `Success`, `Failed`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -171,64 +171,64 @@ func GetBackup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Backup resources.
 type backupState struct {
-	// Backup DB Names.
+	// (String) Backup DB Names.
 	BackupDbNames *string `pulumi:"backupDbNames"`
-	// Backup Download URL.
+	// (String) Backup Download URL.
 	BackupDownloadUrl *string `pulumi:"backupDownloadUrl"`
-	// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupEndTime *string `pulumi:"backupEndTime"`
-	// Backup Id.
+	// (String) Backup Id.
 	BackupId *string `pulumi:"backupId"`
-	// Backup Intranet DownloadURL.
+	// (String) Backup Intranet DownloadURL.
 	BackupIntranetDownloadUrl *string `pulumi:"backupIntranetDownloadUrl"`
-	// The backup task ID.
+	// (String) The backup task ID.
 	BackupJobId *string `pulumi:"backupJobId"`
 	// Backup Method. Valid values: `Snapshot`, `Physical`, `Logical`. Default value: `Physical`.
 	BackupMethod *string `pulumi:"backupMethod"`
-	// Backup Mode. Valid values: `Automated`, `Manual`.
+	// (String) Backup Mode. Valid values: `Automated`, `Manual`.
 	BackupMode *string `pulumi:"backupMode"`
 	// Backup retention days. Valid values: `7` - `730`, `-1` (Long-term retention). Not passing means consistent with the default backup policy.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
-	// Backup Size in Bytes.
+	// (Int) Backup Size in Bytes.
 	BackupSize *int `pulumi:"backupSize"`
-	// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupStartTime *string `pulumi:"backupStartTime"`
-	// Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+	// (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
 	BackupType *string `pulumi:"backupType"`
 	// The ID of the MongoDB instance.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The status of the resource. Valid values: `Success`, `Failed`.
+	// (String) The status of the resource. Valid values: `Success`, `Failed`.
 	Status *string `pulumi:"status"`
 }
 
 type BackupState struct {
-	// Backup DB Names.
+	// (String) Backup DB Names.
 	BackupDbNames pulumi.StringPtrInput
-	// Backup Download URL.
+	// (String) Backup Download URL.
 	BackupDownloadUrl pulumi.StringPtrInput
-	// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupEndTime pulumi.StringPtrInput
-	// Backup Id.
+	// (String) Backup Id.
 	BackupId pulumi.StringPtrInput
-	// Backup Intranet DownloadURL.
+	// (String) Backup Intranet DownloadURL.
 	BackupIntranetDownloadUrl pulumi.StringPtrInput
-	// The backup task ID.
+	// (String) The backup task ID.
 	BackupJobId pulumi.StringPtrInput
 	// Backup Method. Valid values: `Snapshot`, `Physical`, `Logical`. Default value: `Physical`.
 	BackupMethod pulumi.StringPtrInput
-	// Backup Mode. Valid values: `Automated`, `Manual`.
+	// (String) Backup Mode. Valid values: `Automated`, `Manual`.
 	BackupMode pulumi.StringPtrInput
 	// Backup retention days. Valid values: `7` - `730`, `-1` (Long-term retention). Not passing means consistent with the default backup policy.
 	BackupRetentionPeriod pulumi.IntPtrInput
-	// Backup Size in Bytes.
+	// (Int) Backup Size in Bytes.
 	BackupSize pulumi.IntPtrInput
-	// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupStartTime pulumi.StringPtrInput
-	// Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+	// (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
 	BackupType pulumi.StringPtrInput
 	// The ID of the MongoDB instance.
 	DbInstanceId pulumi.StringPtrInput
-	// The status of the resource. Valid values: `Success`, `Failed`.
+	// (String) The status of the resource. Valid values: `Success`, `Failed`.
 	Status pulumi.StringPtrInput
 }
 
@@ -348,32 +348,32 @@ func (o BackupOutput) ToBackupOutputWithContext(ctx context.Context) BackupOutpu
 	return o
 }
 
-// Backup DB Names.
+// (String) Backup DB Names.
 func (o BackupOutput) BackupDbNames() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupDbNames }).(pulumi.StringOutput)
 }
 
-// Backup Download URL.
+// (String) Backup Download URL.
 func (o BackupOutput) BackupDownloadUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupDownloadUrl }).(pulumi.StringOutput)
 }
 
-// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 func (o BackupOutput) BackupEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupEndTime }).(pulumi.StringOutput)
 }
 
-// Backup Id.
+// (String) Backup Id.
 func (o BackupOutput) BackupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupId }).(pulumi.StringOutput)
 }
 
-// Backup Intranet DownloadURL.
+// (String) Backup Intranet DownloadURL.
 func (o BackupOutput) BackupIntranetDownloadUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupIntranetDownloadUrl }).(pulumi.StringOutput)
 }
 
-// The backup task ID.
+// (String) The backup task ID.
 func (o BackupOutput) BackupJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupJobId }).(pulumi.StringOutput)
 }
@@ -383,7 +383,7 @@ func (o BackupOutput) BackupMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringPtrOutput { return v.BackupMethod }).(pulumi.StringPtrOutput)
 }
 
-// Backup Mode. Valid values: `Automated`, `Manual`.
+// (String) Backup Mode. Valid values: `Automated`, `Manual`.
 func (o BackupOutput) BackupMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupMode }).(pulumi.StringOutput)
 }
@@ -393,17 +393,17 @@ func (o BackupOutput) BackupRetentionPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Backup) pulumi.IntPtrOutput { return v.BackupRetentionPeriod }).(pulumi.IntPtrOutput)
 }
 
-// Backup Size in Bytes.
+// (Int) Backup Size in Bytes.
 func (o BackupOutput) BackupSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *Backup) pulumi.IntOutput { return v.BackupSize }).(pulumi.IntOutput)
 }
 
-// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 func (o BackupOutput) BackupStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupStartTime }).(pulumi.StringOutput)
 }
 
-// Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+// (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
 func (o BackupOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.BackupType }).(pulumi.StringOutput)
 }
@@ -413,7 +413,7 @@ func (o BackupOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `Success`, `Failed`.
+// (String) The status of the resource. Valid values: `Success`, `Failed`.
 func (o BackupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Backup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

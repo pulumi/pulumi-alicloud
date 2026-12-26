@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+ * > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in the future. Please use `alicloud.cs.RegistryEnterpriseNamespace` instead.
  *
  * This resource will help you to manager Container Registry namespaces, see [What is Namespace](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createnamespace).
  *
@@ -89,7 +89,7 @@ export class Namespace extends pulumi.CustomResource {
      */
     declare public readonly autoCreate: pulumi.Output<boolean>;
     /**
-     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
      */
     declare public readonly defaultVisibility: pulumi.Output<string>;
     /**
@@ -139,7 +139,7 @@ export interface NamespaceState {
      */
     autoCreate?: pulumi.Input<boolean | undefined>;
     /**
-     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
      */
     defaultVisibility?: pulumi.Input<string | undefined>;
     /**
@@ -157,7 +157,7 @@ export interface NamespaceArgs {
      */
     autoCreate: pulumi.Input<boolean>;
     /**
-     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
      */
     defaultVisibility: pulumi.Input<string>;
     /**

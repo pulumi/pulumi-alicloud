@@ -107,14 +107,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cen/transitRouterPrefixListAssociation:TransitRouterPrefixListAssociation")
 public class TransitRouterPrefixListAssociation extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+     * The ID of the next hop.
+     * 
+     * &gt; **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
      * 
      */
     @Export(name="nextHop", refs={String.class}, tree="[0]")
     private Output<String> nextHop;
 
     /**
-     * @return The ID of the next hop. **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
+     * @return The ID of the next hop.
+     * 
+     * &gt; **NOTE:** If `nextHop` is set to `BlackHole`, you must set this parameter to `BlackHole`.
      * 
      */
     public Output<String> nextHop() {
@@ -171,14 +175,14 @@ public class TransitRouterPrefixListAssociation extends com.pulumi.resources.Cus
         return this.prefixListId;
     }
     /**
-     * The status of the prefix list.
+     * (String) The status of the prefix list.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the prefix list.
+     * @return (String) The status of the prefix list.
      * 
      */
     public Output<String> status() {

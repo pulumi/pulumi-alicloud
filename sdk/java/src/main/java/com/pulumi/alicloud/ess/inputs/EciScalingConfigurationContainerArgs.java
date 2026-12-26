@@ -160,14 +160,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+     * The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     @Import(name="livenessProbeFailureThreshold")
     private @Nullable Output<Integer> livenessProbeFailureThreshold;
 
     /**
-     * @return The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+     * @return The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     public Optional<Output<Integer>> livenessProbeFailureThreshold() {
@@ -205,14 +205,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+     * The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     @Import(name="livenessProbeHttpGetScheme")
     private @Nullable Output<String> livenessProbeHttpGetScheme;
 
     /**
-     * @return The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+     * @return The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     public Optional<Output<String>> livenessProbeHttpGetScheme() {
@@ -235,14 +235,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     @Import(name="livenessProbePeriodSeconds")
     private @Nullable Output<Integer> livenessProbePeriodSeconds;
 
     /**
-     * @return The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * @return The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     public Optional<Output<Integer>> livenessProbePeriodSeconds() {
@@ -250,14 +250,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     @Import(name="livenessProbeSuccessThreshold")
     private @Nullable Output<Integer> livenessProbeSuccessThreshold;
 
     /**
-     * @return The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * @return The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     public Optional<Output<Integer>> livenessProbeSuccessThreshold() {
@@ -280,14 +280,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     @Import(name="livenessProbeTimeoutSeconds")
     private @Nullable Output<Integer> livenessProbeTimeoutSeconds;
 
     /**
-     * @return The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * @return The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     public Optional<Output<Integer>> livenessProbeTimeoutSeconds() {
@@ -355,14 +355,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+     * The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     @Import(name="readinessProbeFailureThreshold")
     private @Nullable Output<Integer> readinessProbeFailureThreshold;
 
     /**
-     * @return The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+     * @return The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     public Optional<Output<Integer>> readinessProbeFailureThreshold() {
@@ -400,14 +400,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+     * The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     @Import(name="readinessProbeHttpGetScheme")
     private @Nullable Output<String> readinessProbeHttpGetScheme;
 
     /**
-     * @return The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+     * @return The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     public Optional<Output<String>> readinessProbeHttpGetScheme() {
@@ -430,14 +430,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     @Import(name="readinessProbePeriodSeconds")
     private @Nullable Output<Integer> readinessProbePeriodSeconds;
 
     /**
-     * @return The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * @return The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     public Optional<Output<Integer>> readinessProbePeriodSeconds() {
@@ -445,14 +445,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     @Import(name="readinessProbeSuccessThreshold")
     private @Nullable Output<Integer> readinessProbeSuccessThreshold;
 
     /**
-     * @return The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * @return The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     public Optional<Output<Integer>> readinessProbeSuccessThreshold() {
@@ -475,14 +475,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     @Import(name="readinessProbeTimeoutSeconds")
     private @Nullable Output<Integer> readinessProbeTimeoutSeconds;
 
     /**
-     * @return The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * @return The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     public Optional<Output<Integer>> readinessProbeTimeoutSeconds() {
@@ -554,14 +554,14 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
     }
 
     /**
-     * Specifies whether to enable the Interaction feature. Valid values: true, false.
+     * Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
      * 
      */
     @Import(name="tty")
     private @Nullable Output<Boolean> tty;
 
     /**
-     * @return Specifies whether to enable the Interaction feature. Valid values: true, false.
+     * @return Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<Boolean>> tty() {
@@ -904,7 +904,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeFailureThreshold The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+         * @param livenessProbeFailureThreshold The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
          * 
          * @return builder
          * 
@@ -915,7 +915,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeFailureThreshold The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+         * @param livenessProbeFailureThreshold The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
          * 
          * @return builder
          * 
@@ -967,7 +967,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+         * @param livenessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
          * 
          * @return builder
          * 
@@ -978,7 +978,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+         * @param livenessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
          * 
          * @return builder
          * 
@@ -1009,7 +1009,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbePeriodSeconds The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+         * @param livenessProbePeriodSeconds The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1020,7 +1020,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbePeriodSeconds The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+         * @param livenessProbePeriodSeconds The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1030,7 +1030,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeSuccessThreshold The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+         * @param livenessProbeSuccessThreshold The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
          * 
          * @return builder
          * 
@@ -1041,7 +1041,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeSuccessThreshold The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+         * @param livenessProbeSuccessThreshold The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
          * 
          * @return builder
          * 
@@ -1072,7 +1072,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeTimeoutSeconds The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+         * @param livenessProbeTimeoutSeconds The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1083,7 +1083,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param livenessProbeTimeoutSeconds The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+         * @param livenessProbeTimeoutSeconds The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1197,7 +1197,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeFailureThreshold The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+         * @param readinessProbeFailureThreshold The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
          * 
          * @return builder
          * 
@@ -1208,7 +1208,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeFailureThreshold The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+         * @param readinessProbeFailureThreshold The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
          * 
          * @return builder
          * 
@@ -1260,7 +1260,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+         * @param readinessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
          * 
          * @return builder
          * 
@@ -1271,7 +1271,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+         * @param readinessProbeHttpGetScheme The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
          * 
          * @return builder
          * 
@@ -1302,7 +1302,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbePeriodSeconds The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+         * @param readinessProbePeriodSeconds The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1313,7 +1313,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbePeriodSeconds The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+         * @param readinessProbePeriodSeconds The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1323,7 +1323,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeSuccessThreshold The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+         * @param readinessProbeSuccessThreshold The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
          * 
          * @return builder
          * 
@@ -1334,7 +1334,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeSuccessThreshold The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+         * @param readinessProbeSuccessThreshold The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
          * 
          * @return builder
          * 
@@ -1365,7 +1365,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeTimeoutSeconds The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+         * @param readinessProbeTimeoutSeconds The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1376,7 +1376,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param readinessProbeTimeoutSeconds The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+         * @param readinessProbeTimeoutSeconds The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
          * 
          * @return builder
          * 
@@ -1486,7 +1486,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param tty Specifies whether to enable the Interaction feature. Valid values: true, false.
+         * @param tty Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -1497,7 +1497,7 @@ public final class EciScalingConfigurationContainerArgs extends com.pulumi.resou
         }
 
         /**
-         * @param tty Specifies whether to enable the Interaction feature. Valid values: true, false.
+         * @param tty Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
          * 
          * @return builder
          * 

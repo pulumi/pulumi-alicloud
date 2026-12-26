@@ -16,20 +16,29 @@ public final class OriginProtectionState extends com.pulumi.resources.ResourceAr
     public static final OriginProtectionState Empty = new OriginProtectionState();
 
     /**
-     * The IP convergence status.
+     * Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
      * 
-     * - on
-     * - off
+     */
+    @Import(name="autoConfirmIpList")
+    private @Nullable Output<String> autoConfirmIpList;
+
+    /**
+     * @return Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+     * 
+     */
+    public Optional<Output<String>> autoConfirmIpList() {
+        return Optional.ofNullable(this.autoConfirmIpList);
+    }
+
+    /**
+     * The IP convergence status. Valid values:
      * 
      */
     @Import(name="originConverge")
     private @Nullable Output<String> originConverge;
 
     /**
-     * @return The IP convergence status.
-     * 
-     * - on
-     * - off
+     * @return The IP convergence status. Valid values:
      * 
      */
     public Optional<Output<String>> originConverge() {
@@ -37,14 +46,14 @@ public final class OriginProtectionState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Site Id
+     * Site Id. Must be a positive integer (`&gt;= 1`).
      * 
      */
     @Import(name="siteId")
     private @Nullable Output<String> siteId;
 
     /**
-     * @return Site Id
+     * @return Site Id. Must be a positive integer (`&gt;= 1`).
      * 
      */
     public Optional<Output<String>> siteId() {
@@ -54,6 +63,7 @@ public final class OriginProtectionState extends com.pulumi.resources.ResourceAr
     private OriginProtectionState() {}
 
     private OriginProtectionState(OriginProtectionState $) {
+        this.autoConfirmIpList = $.autoConfirmIpList;
         this.originConverge = $.originConverge;
         this.siteId = $.siteId;
     }
@@ -77,10 +87,28 @@ public final class OriginProtectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param originConverge The IP convergence status.
+         * @param autoConfirmIpList Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
          * 
-         * - on
-         * - off
+         * @return builder
+         * 
+         */
+        public Builder autoConfirmIpList(@Nullable Output<String> autoConfirmIpList) {
+            $.autoConfirmIpList = autoConfirmIpList;
+            return this;
+        }
+
+        /**
+         * @param autoConfirmIpList Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoConfirmIpList(String autoConfirmIpList) {
+            return autoConfirmIpList(Output.of(autoConfirmIpList));
+        }
+
+        /**
+         * @param originConverge The IP convergence status. Valid values:
          * 
          * @return builder
          * 
@@ -91,10 +119,7 @@ public final class OriginProtectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param originConverge The IP convergence status.
-         * 
-         * - on
-         * - off
+         * @param originConverge The IP convergence status. Valid values:
          * 
          * @return builder
          * 
@@ -104,7 +129,7 @@ public final class OriginProtectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param siteId Site Id
+         * @param siteId Site Id. Must be a positive integer (`&gt;= 1`).
          * 
          * @return builder
          * 
@@ -115,7 +140,7 @@ public final class OriginProtectionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param siteId Site Id
+         * @param siteId Site Id. Must be a positive integer (`&gt;= 1`).
          * 
          * @return builder
          * 

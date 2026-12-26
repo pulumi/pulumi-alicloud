@@ -121,7 +121,7 @@ class IndustrialPidOrganization(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        example = alicloud.brain.IndustrialPidOrganization("example", pid_organization_name="tf-testAcc")
+        example = alicloud.brain.IndustrialPidOrganization("example", pid_organization_name="tf-example")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -161,7 +161,7 @@ class IndustrialPidOrganization(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        example = alicloud.brain.IndustrialPidOrganization("example", pid_organization_name="tf-testAcc")
+        example = alicloud.brain.IndustrialPidOrganization("example", pid_organization_name="tf-example")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES

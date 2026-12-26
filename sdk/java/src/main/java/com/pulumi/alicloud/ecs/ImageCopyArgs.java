@@ -18,22 +18,34 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final ImageCopyArgs Empty = new ImageCopyArgs();
 
+    /**
+     * Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
     @Import(name="deleteAutoSnapshot")
     private @Nullable Output<Boolean> deleteAutoSnapshot;
 
+    /**
+     * @return Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
     public Optional<Output<Boolean>> deleteAutoSnapshot() {
         return Optional.ofNullable(this.deleteAutoSnapshot);
     }
 
     /**
-     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+     * The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+     * @return The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -75,14 +87,14 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+     * The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
      * 
      */
     @Import(name="imageName")
     private @Nullable Output<String> imageName;
 
     /**
-     * @return The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+     * @return The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
      * 
      */
     public Optional<Output<String>> imageName() {
@@ -105,6 +117,8 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Attribute `name` has been deprecated, please use `imageName` instead.
+     * 
      * @deprecated Attribute &#39;name&#39; has been deprecated from version 1.69.0. Use `imageName` instead.
      * 
      */
@@ -113,6 +127,8 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
+     * @return Attribute `name` has been deprecated, please use `imageName` instead.
+     * 
      * @deprecated Attribute &#39;name&#39; has been deprecated from version 1.69.0. Use `imageName` instead.
      * 
      */
@@ -199,17 +215,33 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
             $ = new ImageCopyArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param deleteAutoSnapshot Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+         * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
+         * 
+         * @return builder
+         * 
+         */
         public Builder deleteAutoSnapshot(@Nullable Output<Boolean> deleteAutoSnapshot) {
             $.deleteAutoSnapshot = deleteAutoSnapshot;
             return this;
         }
 
+        /**
+         * @param deleteAutoSnapshot Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
+         * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
+         * 
+         * @return builder
+         * 
+         */
         public Builder deleteAutoSnapshot(Boolean deleteAutoSnapshot) {
             return deleteAutoSnapshot(Output.of(deleteAutoSnapshot));
         }
 
         /**
-         * @param description The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+         * @param description The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
          * 
          * @return builder
          * 
@@ -220,7 +252,7 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: null.
+         * @param description The description of the image. It must be 2 to 256 characters in length and must not start with http:// or https://. Default value: `null`.
          * 
          * @return builder
          * 
@@ -276,7 +308,7 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageName The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+         * @param imageName The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
          * 
          * @return builder
          * 
@@ -287,7 +319,7 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageName The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: null.
+         * @param imageName The image name. It must be 2 to 128 characters in length, and must begin with a letter or Chinese character (beginning with http:// or https:// is not allowed). It can contain digits, colons (:), underscores (_), or hyphens (-). Default value: `null`.
          * 
          * @return builder
          * 
@@ -318,6 +350,8 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param name Attribute `name` has been deprecated, please use `imageName` instead.
+         * 
          * @return builder
          * 
          * @deprecated Attribute &#39;name&#39; has been deprecated from version 1.69.0. Use `imageName` instead.
@@ -330,6 +364,8 @@ public final class ImageCopyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param name Attribute `name` has been deprecated, please use `imageName` instead.
+         * 
          * @return builder
          * 
          * @deprecated Attribute &#39;name&#39; has been deprecated from version 1.69.0. Use `imageName` instead.

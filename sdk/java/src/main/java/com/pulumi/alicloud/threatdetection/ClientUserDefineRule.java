@@ -82,18 +82,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:threatdetection/clientUserDefineRule:ClientUserDefineRule")
 public class ClientUserDefineRule extends com.pulumi.resources.CustomResource {
     /**
-     * The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * The operation type. Supported values:
      * 
      */
     @Export(name="actionType", refs={Integer.class}, tree="[0]")
     private Output<Integer> actionType;
 
     /**
-     * @return The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * @return The operation type. Supported values:
      * 
      */
     public Output<Integer> actionType() {
@@ -128,14 +124,14 @@ public class ClientUserDefineRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cmdline);
     }
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (Int) The creation time of the resource.
      * 
      */
     public Output<Integer> createTime() {
@@ -227,9 +223,6 @@ public class ClientUserDefineRule extends com.pulumi.resources.CustomResource {
     }
     /**
      * The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
@@ -237,9 +230,6 @@ public class ClientUserDefineRule extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      * 
      */
     public Output<String> platform() {
@@ -302,28 +292,14 @@ public class ClientUserDefineRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.registryKey);
     }
     /**
-     * The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * The rule type. Supported values:
      * 
      */
     @Export(name="type", refs={Integer.class}, tree="[0]")
     private Output<Integer> type;
 
     /**
-     * @return The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * @return The rule type. Supported values:
      * 
      */
     public Output<Integer> type() {

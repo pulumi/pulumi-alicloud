@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetFilesetsFileset {
     /**
-     * @return The time when Fileset was created.
+     * @return (String) The time when Fileset was created.
      * 
      */
     private String createTime;
     /**
-     * @return Description of Fileset.
+     * @return (String) Description of Fileset.
      * 
      */
     private String description;
@@ -26,41 +26,41 @@ public final class GetFilesetsFileset {
      */
     private String fileSystemId;
     /**
-     * @return The path of Fileset.
+     * @return (String) The path of Fileset.
      * 
      */
     private String fileSystemPath;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String filesetId;
     /**
-     * @return The ID of the Fileset.
+     * @return (String) The ID of the Fileset.
      * 
      */
     private String id;
     /**
-     * @return The status of the fileset.
+     * @return The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
      * 
      */
     private String status;
     /**
-     * @return The latest update time of Fileset.
+     * @return (String) The latest update time of Fileset.
      * 
      */
     private String updateTime;
 
     private GetFilesetsFileset() {}
     /**
-     * @return The time when Fileset was created.
+     * @return (String) The time when Fileset was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Description of Fileset.
+     * @return (String) Description of Fileset.
      * 
      */
     public String description() {
@@ -74,35 +74,35 @@ public final class GetFilesetsFileset {
         return this.fileSystemId;
     }
     /**
-     * @return The path of Fileset.
+     * @return (String) The path of Fileset.
      * 
      */
     public String fileSystemPath() {
         return this.fileSystemPath;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String filesetId() {
         return this.filesetId;
     }
     /**
-     * @return The ID of the Fileset.
+     * @return (String) The ID of the Fileset.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the fileset.
+     * @return The status of the fileset. Valid values: `CREATED`, `CREATING`, `RELEASED`, `RELEASING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The latest update time of Fileset.
+     * @return (String) The latest update time of Fileset.
      * 
      */
     public String updateTime() {

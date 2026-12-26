@@ -14,21 +14,21 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GatewaySlbList struct {
-	// The associate id.
+	// (String) The associate id.
 	AssociateId *string `pulumi:"associateId"`
-	// The Mode of the gateway slb.
+	// (String) The Mode of the gateway slb.
 	GatewaySlbMode *string `pulumi:"gatewaySlbMode"`
-	// The Status of the gateway slb.
+	// (String) The Status of the gateway slb.
 	GatewaySlbStatus *string `pulumi:"gatewaySlbStatus"`
-	// The creation time of the gateway slb.
+	// (String) The creation time of the gateway slb.
 	GmtCreate *string `pulumi:"gmtCreate"`
-	// The ID of the gateway slb.
+	// (String) The ID of the gateway slb.
 	SlbId *string `pulumi:"slbId"`
-	// The ip of the gateway slb.
+	// (String) The ip of the gateway slb.
 	SlbIp *string `pulumi:"slbIp"`
-	// The port of the gateway slb.
+	// (String) The port of the gateway slb.
 	SlbPort *string `pulumi:"slbPort"`
-	// The type of the gateway slb.
+	// (String) The type of the gateway slb.
 	Type *string `pulumi:"type"`
 }
 
@@ -44,21 +44,21 @@ type GatewaySlbListInput interface {
 }
 
 type GatewaySlbListArgs struct {
-	// The associate id.
+	// (String) The associate id.
 	AssociateId pulumi.StringPtrInput `pulumi:"associateId"`
-	// The Mode of the gateway slb.
+	// (String) The Mode of the gateway slb.
 	GatewaySlbMode pulumi.StringPtrInput `pulumi:"gatewaySlbMode"`
-	// The Status of the gateway slb.
+	// (String) The Status of the gateway slb.
 	GatewaySlbStatus pulumi.StringPtrInput `pulumi:"gatewaySlbStatus"`
-	// The creation time of the gateway slb.
+	// (String) The creation time of the gateway slb.
 	GmtCreate pulumi.StringPtrInput `pulumi:"gmtCreate"`
-	// The ID of the gateway slb.
+	// (String) The ID of the gateway slb.
 	SlbId pulumi.StringPtrInput `pulumi:"slbId"`
-	// The ip of the gateway slb.
+	// (String) The ip of the gateway slb.
 	SlbIp pulumi.StringPtrInput `pulumi:"slbIp"`
-	// The port of the gateway slb.
+	// (String) The port of the gateway slb.
 	SlbPort pulumi.StringPtrInput `pulumi:"slbPort"`
-	// The type of the gateway slb.
+	// (String) The type of the gateway slb.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -113,42 +113,42 @@ func (o GatewaySlbListOutput) ToGatewaySlbListOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The associate id.
+// (String) The associate id.
 func (o GatewaySlbListOutput) AssociateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.AssociateId }).(pulumi.StringPtrOutput)
 }
 
-// The Mode of the gateway slb.
+// (String) The Mode of the gateway slb.
 func (o GatewaySlbListOutput) GatewaySlbMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.GatewaySlbMode }).(pulumi.StringPtrOutput)
 }
 
-// The Status of the gateway slb.
+// (String) The Status of the gateway slb.
 func (o GatewaySlbListOutput) GatewaySlbStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.GatewaySlbStatus }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the gateway slb.
+// (String) The creation time of the gateway slb.
 func (o GatewaySlbListOutput) GmtCreate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.GmtCreate }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the gateway slb.
+// (String) The ID of the gateway slb.
 func (o GatewaySlbListOutput) SlbId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.SlbId }).(pulumi.StringPtrOutput)
 }
 
-// The ip of the gateway slb.
+// (String) The ip of the gateway slb.
 func (o GatewaySlbListOutput) SlbIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.SlbIp }).(pulumi.StringPtrOutput)
 }
 
-// The port of the gateway slb.
+// (String) The port of the gateway slb.
 func (o GatewaySlbListOutput) SlbPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.SlbPort }).(pulumi.StringPtrOutput)
 }
 
-// The type of the gateway slb.
+// (String) The type of the gateway slb.
 func (o GatewaySlbListOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewaySlbList) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -174,49 +174,49 @@ func (o GatewaySlbListArrayOutput) Index(i pulumi.IntInput) GatewaySlbListOutput
 }
 
 type GetClustersCluster struct {
-	// The id of acl.
+	// (String) The id of acl.
 	AclId string `pulumi:"aclId"`
-	// The version of app.
+	// (String) The version of app.
 	AppVersion string `pulumi:"appVersion"`
-	// ID of the MSE Cluster.
+	// (String) ID of the MSE Cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// ID of the OOS Executions.
+	// (String) ID of the OOS Executions.
 	ClusterName string `pulumi:"clusterName"`
-	// The type of MSE Cluster.
+	// (String) The type of MSE Cluster.
 	ClusterType string `pulumi:"clusterType"`
-	// The num of cpu.
+	// (Int) The num of cpu.
 	Cpu int `pulumi:"cpu"`
-	// The health status of the instance.
+	// (String) The health status of the instance.
 	HealthStatus string `pulumi:"healthStatus"`
-	// ID of the MSE Cluster.
+	// (String) ID of the MSE Cluster.
 	Id string `pulumi:"id"`
-	// Time-consuming to create.
+	// (Int) Time-consuming to create.
 	InitCostTime int `pulumi:"initCostTime"`
-	// The count of instance.
+	// (Int) The count of instance.
 	InstanceCount int `pulumi:"instanceCount"`
-	// ID of the MSE Cluster.
+	// (String) ID of the MSE Cluster.
 	InstanceId string `pulumi:"instanceId"`
 	// The list of instance nodes.
 	InstanceModels []GetClustersClusterInstanceModel `pulumi:"instanceModels"`
-	// The address of public network.
+	// (String) The address of public network.
 	InternetAddress string `pulumi:"internetAddress"`
-	// The domain of public network.
+	// (String) The domain of public network.
 	InternetDomain string `pulumi:"internetDomain"`
-	// The port of public network.
+	// (String) The port of public network.
 	InternetPort string `pulumi:"internetPort"`
-	// The address of private network.
+	// (String) The address of private network.
 	IntranetAddress string `pulumi:"intranetAddress"`
-	// The domain of private network.
+	// (String) The domain of private network.
 	IntranetDomain string `pulumi:"intranetDomain"`
-	// The port of private network.
+	// (String) The port of private network.
 	IntranetPort string `pulumi:"intranetPort"`
-	// The memory size.
+	// (Int) The memory size.
 	MemoryCapacity int `pulumi:"memoryCapacity"`
-	// The type of payment.
+	// (String) The type of payment.
 	PayInfo string `pulumi:"payInfo"`
-	// The public network bandwidth.
+	// (String) The public network bandwidth.
 	PubNetworkFlow string `pulumi:"pubNetworkFlow"`
-	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
 	Status string `pulumi:"status"`
 }
 
@@ -232,49 +232,49 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
-	// The id of acl.
+	// (String) The id of acl.
 	AclId pulumi.StringInput `pulumi:"aclId"`
-	// The version of app.
+	// (String) The version of app.
 	AppVersion pulumi.StringInput `pulumi:"appVersion"`
-	// ID of the MSE Cluster.
+	// (String) ID of the MSE Cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// ID of the OOS Executions.
+	// (String) ID of the OOS Executions.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The type of MSE Cluster.
+	// (String) The type of MSE Cluster.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The num of cpu.
+	// (Int) The num of cpu.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// The health status of the instance.
+	// (String) The health status of the instance.
 	HealthStatus pulumi.StringInput `pulumi:"healthStatus"`
-	// ID of the MSE Cluster.
+	// (String) ID of the MSE Cluster.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Time-consuming to create.
+	// (Int) Time-consuming to create.
 	InitCostTime pulumi.IntInput `pulumi:"initCostTime"`
-	// The count of instance.
+	// (Int) The count of instance.
 	InstanceCount pulumi.IntInput `pulumi:"instanceCount"`
-	// ID of the MSE Cluster.
+	// (String) ID of the MSE Cluster.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 	// The list of instance nodes.
 	InstanceModels GetClustersClusterInstanceModelArrayInput `pulumi:"instanceModels"`
-	// The address of public network.
+	// (String) The address of public network.
 	InternetAddress pulumi.StringInput `pulumi:"internetAddress"`
-	// The domain of public network.
+	// (String) The domain of public network.
 	InternetDomain pulumi.StringInput `pulumi:"internetDomain"`
-	// The port of public network.
+	// (String) The port of public network.
 	InternetPort pulumi.StringInput `pulumi:"internetPort"`
-	// The address of private network.
+	// (String) The address of private network.
 	IntranetAddress pulumi.StringInput `pulumi:"intranetAddress"`
-	// The domain of private network.
+	// (String) The domain of private network.
 	IntranetDomain pulumi.StringInput `pulumi:"intranetDomain"`
-	// The port of private network.
+	// (String) The port of private network.
 	IntranetPort pulumi.StringInput `pulumi:"intranetPort"`
-	// The memory size.
+	// (Int) The memory size.
 	MemoryCapacity pulumi.IntInput `pulumi:"memoryCapacity"`
-	// The type of payment.
+	// (String) The type of payment.
 	PayInfo pulumi.StringInput `pulumi:"payInfo"`
-	// The public network bandwidth.
+	// (String) The public network bandwidth.
 	PubNetworkFlow pulumi.StringInput `pulumi:"pubNetworkFlow"`
-	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+	// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -329,57 +329,57 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 	return o
 }
 
-// The id of acl.
+// (String) The id of acl.
 func (o GetClustersClusterOutput) AclId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.AclId }).(pulumi.StringOutput)
 }
 
-// The version of app.
+// (String) The version of app.
 func (o GetClustersClusterOutput) AppVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.AppVersion }).(pulumi.StringOutput)
 }
 
-// ID of the MSE Cluster.
+// (String) ID of the MSE Cluster.
 func (o GetClustersClusterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// ID of the OOS Executions.
+// (String) ID of the OOS Executions.
 func (o GetClustersClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The type of MSE Cluster.
+// (String) The type of MSE Cluster.
 func (o GetClustersClusterOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The num of cpu.
+// (Int) The num of cpu.
 func (o GetClustersClusterOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The health status of the instance.
+// (String) The health status of the instance.
 func (o GetClustersClusterOutput) HealthStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.HealthStatus }).(pulumi.StringOutput)
 }
 
-// ID of the MSE Cluster.
+// (String) ID of the MSE Cluster.
 func (o GetClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Time-consuming to create.
+// (Int) Time-consuming to create.
 func (o GetClustersClusterOutput) InitCostTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.InitCostTime }).(pulumi.IntOutput)
 }
 
-// The count of instance.
+// (Int) The count of instance.
 func (o GetClustersClusterOutput) InstanceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.InstanceCount }).(pulumi.IntOutput)
 }
 
-// ID of the MSE Cluster.
+// (String) ID of the MSE Cluster.
 func (o GetClustersClusterOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -389,52 +389,52 @@ func (o GetClustersClusterOutput) InstanceModels() GetClustersClusterInstanceMod
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterInstanceModel { return v.InstanceModels }).(GetClustersClusterInstanceModelArrayOutput)
 }
 
-// The address of public network.
+// (String) The address of public network.
 func (o GetClustersClusterOutput) InternetAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.InternetAddress }).(pulumi.StringOutput)
 }
 
-// The domain of public network.
+// (String) The domain of public network.
 func (o GetClustersClusterOutput) InternetDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.InternetDomain }).(pulumi.StringOutput)
 }
 
-// The port of public network.
+// (String) The port of public network.
 func (o GetClustersClusterOutput) InternetPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.InternetPort }).(pulumi.StringOutput)
 }
 
-// The address of private network.
+// (String) The address of private network.
 func (o GetClustersClusterOutput) IntranetAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.IntranetAddress }).(pulumi.StringOutput)
 }
 
-// The domain of private network.
+// (String) The domain of private network.
 func (o GetClustersClusterOutput) IntranetDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.IntranetDomain }).(pulumi.StringOutput)
 }
 
-// The port of private network.
+// (String) The port of private network.
 func (o GetClustersClusterOutput) IntranetPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.IntranetPort }).(pulumi.StringOutput)
 }
 
-// The memory size.
+// (Int) The memory size.
 func (o GetClustersClusterOutput) MemoryCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.MemoryCapacity }).(pulumi.IntOutput)
 }
 
-// The type of payment.
+// (String) The type of payment.
 func (o GetClustersClusterOutput) PayInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.PayInfo }).(pulumi.StringOutput)
 }
 
-// The public network bandwidth.
+// (String) The public network bandwidth.
 func (o GetClustersClusterOutput) PubNetworkFlow() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.PubNetworkFlow }).(pulumi.StringOutput)
 }
 
-// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+// The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
 func (o GetClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -460,21 +460,21 @@ func (o GetClustersClusterArrayOutput) Index(i pulumi.IntInput) GetClustersClust
 }
 
 type GetClustersClusterInstanceModel struct {
-	// The health status of the instance.
+	// (String) The health status of the instance.
 	HealthStatus string `pulumi:"healthStatus"`
-	// (Deprecated from version 1.232.0)
+	// (String) The type of the instance node.
 	InstanceType string `pulumi:"instanceType"`
-	// The public IP address.
+	// (String) The public IP address.
 	InternetIp string `pulumi:"internetIp"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	Ip string `pulumi:"ip"`
-	// The name of the pod.
+	// (String) The name of the pod.
 	PodName string `pulumi:"podName"`
-	// The role.
+	// (String) The role.
 	Role string `pulumi:"role"`
-	// The single-thread IP address.
+	// (String) The single-thread IP address.
 	SingleTunnelVip string `pulumi:"singleTunnelVip"`
-	// (Deprecated from version 1.232.0)
+	// (String) The virtual IP address of the instance node.
 	Vip string `pulumi:"vip"`
 }
 
@@ -490,21 +490,21 @@ type GetClustersClusterInstanceModelInput interface {
 }
 
 type GetClustersClusterInstanceModelArgs struct {
-	// The health status of the instance.
+	// (String) The health status of the instance.
 	HealthStatus pulumi.StringInput `pulumi:"healthStatus"`
-	// (Deprecated from version 1.232.0)
+	// (String) The type of the instance node.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The public IP address.
+	// (String) The public IP address.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	Ip pulumi.StringInput `pulumi:"ip"`
-	// The name of the pod.
+	// (String) The name of the pod.
 	PodName pulumi.StringInput `pulumi:"podName"`
-	// The role.
+	// (String) The role.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The single-thread IP address.
+	// (String) The single-thread IP address.
 	SingleTunnelVip pulumi.StringInput `pulumi:"singleTunnelVip"`
-	// (Deprecated from version 1.232.0)
+	// (String) The virtual IP address of the instance node.
 	Vip pulumi.StringInput `pulumi:"vip"`
 }
 
@@ -559,42 +559,42 @@ func (o GetClustersClusterInstanceModelOutput) ToGetClustersClusterInstanceModel
 	return o
 }
 
-// The health status of the instance.
+// (String) The health status of the instance.
 func (o GetClustersClusterInstanceModelOutput) HealthStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.HealthStatus }).(pulumi.StringOutput)
 }
 
-// (Deprecated from version 1.232.0)
+// (String) The type of the instance node.
 func (o GetClustersClusterInstanceModelOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The public IP address.
+// (String) The public IP address.
 func (o GetClustersClusterInstanceModelOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The IP address of the instance.
+// (String) The IP address of the instance.
 func (o GetClustersClusterInstanceModelOutput) Ip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.Ip }).(pulumi.StringOutput)
 }
 
-// The name of the pod.
+// (String) The name of the pod.
 func (o GetClustersClusterInstanceModelOutput) PodName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.PodName }).(pulumi.StringOutput)
 }
 
-// The role.
+// (String) The role.
 func (o GetClustersClusterInstanceModelOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The single-thread IP address.
+// (String) The single-thread IP address.
 func (o GetClustersClusterInstanceModelOutput) SingleTunnelVip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.SingleTunnelVip }).(pulumi.StringOutput)
 }
 
-// (Deprecated from version 1.232.0)
+// (String) The virtual IP address of the instance node.
 func (o GetClustersClusterInstanceModelOutput) Vip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterInstanceModel) string { return v.Vip }).(pulumi.StringOutput)
 }
@@ -620,21 +620,21 @@ func (o GetClustersClusterInstanceModelArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetEngineNamespacesNamespace struct {
-	// The Number of Configuration of the Namespace.
+	// (Int) The Number of Configuration of the Namespace.
 	ConfigCount int `pulumi:"configCount"`
-	// The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
+	// (String) The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
 	Id string `pulumi:"id"`
-	// The description of the Namespace.
+	// (String) The description of the Namespace.
 	NamespaceDesc string `pulumi:"namespaceDesc"`
-	// The id of Namespace.
+	// (String) The id of Namespace.
 	NamespaceId string `pulumi:"namespaceId"`
-	// The name of the Namespace.
+	// (String) The name of the Namespace.
 	NamespaceShowName string `pulumi:"namespaceShowName"`
-	// The Quota of the Namespace.
+	// (Int) The Quota of the Namespace.
 	Quota int `pulumi:"quota"`
-	// The number of active services.
+	// (String) The number of active services.
 	ServiceCount string `pulumi:"serviceCount"`
-	// The type of the Namespace, the value is as follows:
+	// (Int) The type of the Namespace, the value is as follows:
 	// - '0': Global Configuration.
 	// - '1': default namespace.
 	// - '2': Custom Namespace.
@@ -653,21 +653,21 @@ type GetEngineNamespacesNamespaceInput interface {
 }
 
 type GetEngineNamespacesNamespaceArgs struct {
-	// The Number of Configuration of the Namespace.
+	// (Int) The Number of Configuration of the Namespace.
 	ConfigCount pulumi.IntInput `pulumi:"configCount"`
-	// The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
+	// (String) The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The description of the Namespace.
+	// (String) The description of the Namespace.
 	NamespaceDesc pulumi.StringInput `pulumi:"namespaceDesc"`
-	// The id of Namespace.
+	// (String) The id of Namespace.
 	NamespaceId pulumi.StringInput `pulumi:"namespaceId"`
-	// The name of the Namespace.
+	// (String) The name of the Namespace.
 	NamespaceShowName pulumi.StringInput `pulumi:"namespaceShowName"`
-	// The Quota of the Namespace.
+	// (Int) The Quota of the Namespace.
 	Quota pulumi.IntInput `pulumi:"quota"`
-	// The number of active services.
+	// (String) The number of active services.
 	ServiceCount pulumi.StringInput `pulumi:"serviceCount"`
-	// The type of the Namespace, the value is as follows:
+	// (Int) The type of the Namespace, the value is as follows:
 	// - '0': Global Configuration.
 	// - '1': default namespace.
 	// - '2': Custom Namespace.
@@ -725,42 +725,42 @@ func (o GetEngineNamespacesNamespaceOutput) ToGetEngineNamespacesNamespaceOutput
 	return o
 }
 
-// The Number of Configuration of the Namespace.
+// (Int) The Number of Configuration of the Namespace.
 func (o GetEngineNamespacesNamespaceOutput) ConfigCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEngineNamespacesNamespace) int { return v.ConfigCount }).(pulumi.IntOutput)
 }
 
-// The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
+// (String) The ID of the Engine Namespace. It is formatted to `<instance_id>:<namespace_id>`.
 func (o GetEngineNamespacesNamespaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEngineNamespacesNamespace) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The description of the Namespace.
+// (String) The description of the Namespace.
 func (o GetEngineNamespacesNamespaceOutput) NamespaceDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEngineNamespacesNamespace) string { return v.NamespaceDesc }).(pulumi.StringOutput)
 }
 
-// The id of Namespace.
+// (String) The id of Namespace.
 func (o GetEngineNamespacesNamespaceOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEngineNamespacesNamespace) string { return v.NamespaceId }).(pulumi.StringOutput)
 }
 
-// The name of the Namespace.
+// (String) The name of the Namespace.
 func (o GetEngineNamespacesNamespaceOutput) NamespaceShowName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEngineNamespacesNamespace) string { return v.NamespaceShowName }).(pulumi.StringOutput)
 }
 
-// The Quota of the Namespace.
+// (Int) The Quota of the Namespace.
 func (o GetEngineNamespacesNamespaceOutput) Quota() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEngineNamespacesNamespace) int { return v.Quota }).(pulumi.IntOutput)
 }
 
-// The number of active services.
+// (String) The number of active services.
 func (o GetEngineNamespacesNamespaceOutput) ServiceCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEngineNamespacesNamespace) string { return v.ServiceCount }).(pulumi.StringOutput)
 }
 
-// The type of the Namespace, the value is as follows:
+// (Int) The type of the Namespace, the value is as follows:
 // - '0': Global Configuration.
 // - '1': default namespace.
 // - '2': Custom Namespace.
@@ -789,27 +789,27 @@ func (o GetEngineNamespacesNamespaceArrayOutput) Index(i pulumi.IntInput) GetEng
 }
 
 type GetGatewaysGateway struct {
-	// The backup vswitch id.
+	// (String) The backup vswitch id.
 	BackupVswitchId string `pulumi:"backupVswitchId"`
 	// The name of the Gateway.
 	GatewayName string `pulumi:"gatewayName"`
-	// Gateway unique identification.
+	// (String) Gateway unique identification.
 	GatewayUniqueId string `pulumi:"gatewayUniqueId"`
-	// The ID of the Gateway.
+	// (String) The ID of the Gateway.
 	Id string `pulumi:"id"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// Number of Gateway Nodes.
+	// (String) Number of Gateway Nodes.
 	Replica string `pulumi:"replica"`
 	// A list of gateway Slb.
 	SlbLists []GetGatewaysGatewaySlbList `pulumi:"slbLists"`
-	// Gateway Node Specifications.
+	// (String) Gateway Node Specifications.
 	Spec string `pulumi:"spec"`
-	// The status of the gateway.
+	// The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
 	Status string `pulumi:"status"`
-	// The ID of the vpc.
+	// The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the vswitch.
+	// (String) The ID of the vswitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -825,27 +825,27 @@ type GetGatewaysGatewayInput interface {
 }
 
 type GetGatewaysGatewayArgs struct {
-	// The backup vswitch id.
+	// (String) The backup vswitch id.
 	BackupVswitchId pulumi.StringInput `pulumi:"backupVswitchId"`
 	// The name of the Gateway.
 	GatewayName pulumi.StringInput `pulumi:"gatewayName"`
-	// Gateway unique identification.
+	// (String) Gateway unique identification.
 	GatewayUniqueId pulumi.StringInput `pulumi:"gatewayUniqueId"`
-	// The ID of the Gateway.
+	// (String) The ID of the Gateway.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Number of Gateway Nodes.
+	// (String) Number of Gateway Nodes.
 	Replica pulumi.StringInput `pulumi:"replica"`
 	// A list of gateway Slb.
 	SlbLists GetGatewaysGatewaySlbListArrayInput `pulumi:"slbLists"`
-	// Gateway Node Specifications.
+	// (String) Gateway Node Specifications.
 	Spec pulumi.StringInput `pulumi:"spec"`
-	// The status of the gateway.
+	// The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the vpc.
+	// The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the vswitch.
+	// (String) The ID of the vswitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -900,7 +900,7 @@ func (o GetGatewaysGatewayOutput) ToGetGatewaysGatewayOutputWithContext(ctx cont
 	return o
 }
 
-// The backup vswitch id.
+// (String) The backup vswitch id.
 func (o GetGatewaysGatewayOutput) BackupVswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.BackupVswitchId }).(pulumi.StringOutput)
 }
@@ -910,22 +910,22 @@ func (o GetGatewaysGatewayOutput) GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayName }).(pulumi.StringOutput)
 }
 
-// Gateway unique identification.
+// (String) Gateway unique identification.
 func (o GetGatewaysGatewayOutput) GatewayUniqueId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayUniqueId }).(pulumi.StringOutput)
 }
 
-// The ID of the Gateway.
+// (String) The ID of the Gateway.
 func (o GetGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetGatewaysGatewayOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Number of Gateway Nodes.
+// (String) Number of Gateway Nodes.
 func (o GetGatewaysGatewayOutput) Replica() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Replica }).(pulumi.StringOutput)
 }
@@ -935,22 +935,22 @@ func (o GetGatewaysGatewayOutput) SlbLists() GetGatewaysGatewaySlbListArrayOutpu
 	return o.ApplyT(func(v GetGatewaysGateway) []GetGatewaysGatewaySlbList { return v.SlbLists }).(GetGatewaysGatewaySlbListArrayOutput)
 }
 
-// Gateway Node Specifications.
+// (String) Gateway Node Specifications.
 func (o GetGatewaysGatewayOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The status of the gateway.
+// The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
 func (o GetGatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the vpc.
+// The ID of the VPC.
 func (o GetGatewaysGatewayOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the vswitch.
+// (String) The ID of the vswitch.
 func (o GetGatewaysGatewayOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -976,21 +976,21 @@ func (o GetGatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetGatewaysGatew
 }
 
 type GetGatewaysGatewaySlbList struct {
-	// The associate id.
+	// (String) The associate id.
 	AssociateId string `pulumi:"associateId"`
-	// The Mode of the gateway slb.
+	// (String) The Mode of the gateway slb.
 	GatewaySlbMode string `pulumi:"gatewaySlbMode"`
-	// The Status of the gateway slb.
+	// (String) The Status of the gateway slb.
 	GatewaySlbStatus string `pulumi:"gatewaySlbStatus"`
-	// The creation time of the gateway slb.
+	// (String) The creation time of the gateway slb.
 	GmtCreate string `pulumi:"gmtCreate"`
-	// The ID of the gateway slb.
+	// (String) The ID of the gateway slb.
 	SlbId string `pulumi:"slbId"`
-	// The ip of the gateway slb.
+	// (String) The ip of the gateway slb.
 	SlbIp string `pulumi:"slbIp"`
-	// The port of the gateway slb.
+	// (String) The port of the gateway slb.
 	SlbPort string `pulumi:"slbPort"`
-	// The type of the gateway slb.
+	// (String) The type of the gateway slb.
 	Type string `pulumi:"type"`
 }
 
@@ -1006,21 +1006,21 @@ type GetGatewaysGatewaySlbListInput interface {
 }
 
 type GetGatewaysGatewaySlbListArgs struct {
-	// The associate id.
+	// (String) The associate id.
 	AssociateId pulumi.StringInput `pulumi:"associateId"`
-	// The Mode of the gateway slb.
+	// (String) The Mode of the gateway slb.
 	GatewaySlbMode pulumi.StringInput `pulumi:"gatewaySlbMode"`
-	// The Status of the gateway slb.
+	// (String) The Status of the gateway slb.
 	GatewaySlbStatus pulumi.StringInput `pulumi:"gatewaySlbStatus"`
-	// The creation time of the gateway slb.
+	// (String) The creation time of the gateway slb.
 	GmtCreate pulumi.StringInput `pulumi:"gmtCreate"`
-	// The ID of the gateway slb.
+	// (String) The ID of the gateway slb.
 	SlbId pulumi.StringInput `pulumi:"slbId"`
-	// The ip of the gateway slb.
+	// (String) The ip of the gateway slb.
 	SlbIp pulumi.StringInput `pulumi:"slbIp"`
-	// The port of the gateway slb.
+	// (String) The port of the gateway slb.
 	SlbPort pulumi.StringInput `pulumi:"slbPort"`
-	// The type of the gateway slb.
+	// (String) The type of the gateway slb.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1075,42 +1075,42 @@ func (o GetGatewaysGatewaySlbListOutput) ToGetGatewaysGatewaySlbListOutputWithCo
 	return o
 }
 
-// The associate id.
+// (String) The associate id.
 func (o GetGatewaysGatewaySlbListOutput) AssociateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.AssociateId }).(pulumi.StringOutput)
 }
 
-// The Mode of the gateway slb.
+// (String) The Mode of the gateway slb.
 func (o GetGatewaysGatewaySlbListOutput) GatewaySlbMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.GatewaySlbMode }).(pulumi.StringOutput)
 }
 
-// The Status of the gateway slb.
+// (String) The Status of the gateway slb.
 func (o GetGatewaysGatewaySlbListOutput) GatewaySlbStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.GatewaySlbStatus }).(pulumi.StringOutput)
 }
 
-// The creation time of the gateway slb.
+// (String) The creation time of the gateway slb.
 func (o GetGatewaysGatewaySlbListOutput) GmtCreate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.GmtCreate }).(pulumi.StringOutput)
 }
 
-// The ID of the gateway slb.
+// (String) The ID of the gateway slb.
 func (o GetGatewaysGatewaySlbListOutput) SlbId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.SlbId }).(pulumi.StringOutput)
 }
 
-// The ip of the gateway slb.
+// (String) The ip of the gateway slb.
 func (o GetGatewaysGatewaySlbListOutput) SlbIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.SlbIp }).(pulumi.StringOutput)
 }
 
-// The port of the gateway slb.
+// (String) The port of the gateway slb.
 func (o GetGatewaysGatewaySlbListOutput) SlbPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.SlbPort }).(pulumi.StringOutput)
 }
 
-// The type of the gateway slb.
+// (String) The type of the gateway slb.
 func (o GetGatewaysGatewaySlbListOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewaySlbList) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1138,25 +1138,25 @@ func (o GetGatewaysGatewaySlbListArrayOutput) Index(i pulumi.IntInput) GetGatewa
 type GetNacosConfigsConfig struct {
 	// The name of the application.
 	AppName string `pulumi:"appName"`
-	// The list of IP addresses where the beta release of the configuration is performed.
+	// (String) The list of IP addresses where the beta release of the configuration is performed.
 	BetaIps string `pulumi:"betaIps"`
-	// The content of the configuration.
+	// (String) The content of the configuration.
 	Content string `pulumi:"content"`
 	// The ID of the data.
 	DataId string `pulumi:"dataId"`
-	// The description of the configuration.
+	// (String) The description of the configuration.
 	Desc string `pulumi:"desc"`
-	// The encryption key.
+	// (String) The encryption key.
 	EncryptedDataKey string `pulumi:"encryptedDataKey"`
 	// The ID of the group.
 	Group string `pulumi:"group"`
-	// The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
+	// (String) The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
 	Id string `pulumi:"id"`
-	// The message digest of the configuration.
+	// (String) The message digest of the configuration.
 	Md5 string `pulumi:"md5"`
 	// The tags of the configuration.
 	Tags string `pulumi:"tags"`
-	// The format of the configuration. Supported formats include TEXT, JSON, and XML.
+	// (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
 	Type string `pulumi:"type"`
 }
 
@@ -1174,25 +1174,25 @@ type GetNacosConfigsConfigInput interface {
 type GetNacosConfigsConfigArgs struct {
 	// The name of the application.
 	AppName pulumi.StringInput `pulumi:"appName"`
-	// The list of IP addresses where the beta release of the configuration is performed.
+	// (String) The list of IP addresses where the beta release of the configuration is performed.
 	BetaIps pulumi.StringInput `pulumi:"betaIps"`
-	// The content of the configuration.
+	// (String) The content of the configuration.
 	Content pulumi.StringInput `pulumi:"content"`
 	// The ID of the data.
 	DataId pulumi.StringInput `pulumi:"dataId"`
-	// The description of the configuration.
+	// (String) The description of the configuration.
 	Desc pulumi.StringInput `pulumi:"desc"`
-	// The encryption key.
+	// (String) The encryption key.
 	EncryptedDataKey pulumi.StringInput `pulumi:"encryptedDataKey"`
 	// The ID of the group.
 	Group pulumi.StringInput `pulumi:"group"`
-	// The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
+	// (String) The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The message digest of the configuration.
+	// (String) The message digest of the configuration.
 	Md5 pulumi.StringInput `pulumi:"md5"`
 	// The tags of the configuration.
 	Tags pulumi.StringInput `pulumi:"tags"`
-	// The format of the configuration. Supported formats include TEXT, JSON, and XML.
+	// (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1252,12 +1252,12 @@ func (o GetNacosConfigsConfigOutput) AppName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.AppName }).(pulumi.StringOutput)
 }
 
-// The list of IP addresses where the beta release of the configuration is performed.
+// (String) The list of IP addresses where the beta release of the configuration is performed.
 func (o GetNacosConfigsConfigOutput) BetaIps() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.BetaIps }).(pulumi.StringOutput)
 }
 
-// The content of the configuration.
+// (String) The content of the configuration.
 func (o GetNacosConfigsConfigOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.Content }).(pulumi.StringOutput)
 }
@@ -1267,12 +1267,12 @@ func (o GetNacosConfigsConfigOutput) DataId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.DataId }).(pulumi.StringOutput)
 }
 
-// The description of the configuration.
+// (String) The description of the configuration.
 func (o GetNacosConfigsConfigOutput) Desc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.Desc }).(pulumi.StringOutput)
 }
 
-// The encryption key.
+// (String) The encryption key.
 func (o GetNacosConfigsConfigOutput) EncryptedDataKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.EncryptedDataKey }).(pulumi.StringOutput)
 }
@@ -1282,12 +1282,12 @@ func (o GetNacosConfigsConfigOutput) Group() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.Group }).(pulumi.StringOutput)
 }
 
-// The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
+// (String) The ID of the Nacos Config. It is formatted to `<instance_id>:<namespace_id>:<data_id>:<group>`.
 func (o GetNacosConfigsConfigOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The message digest of the configuration.
+// (String) The message digest of the configuration.
 func (o GetNacosConfigsConfigOutput) Md5() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.Md5 }).(pulumi.StringOutput)
 }
@@ -1297,7 +1297,7 @@ func (o GetNacosConfigsConfigOutput) Tags() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.Tags }).(pulumi.StringOutput)
 }
 
-// The format of the configuration. Supported formats include TEXT, JSON, and XML.
+// (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
 func (o GetNacosConfigsConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNacosConfigsConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1325,15 +1325,15 @@ func (o GetNacosConfigsConfigArrayOutput) Index(i pulumi.IntInput) GetNacosConfi
 type GetZnodesZnode struct {
 	// The ID of the Cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The Node data.
+	// (String) The Node data.
 	Data string `pulumi:"data"`
-	// Node list information, the value is as follows:
+	// (Bool) Node list information, the value is as follows:
 	Dir bool `pulumi:"dir"`
-	// The ID of the Znode. The value formats as `<cluster_id>:<path>`.
+	// (String) The ID of the Znode. The value formats as `<cluster_id>:<path>`.
 	Id string `pulumi:"id"`
 	// The Node path.
 	Path string `pulumi:"path"`
-	// The Node name.
+	// (String) The Node name.
 	ZnodeName string `pulumi:"znodeName"`
 }
 
@@ -1351,15 +1351,15 @@ type GetZnodesZnodeInput interface {
 type GetZnodesZnodeArgs struct {
 	// The ID of the Cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The Node data.
+	// (String) The Node data.
 	Data pulumi.StringInput `pulumi:"data"`
-	// Node list information, the value is as follows:
+	// (Bool) Node list information, the value is as follows:
 	Dir pulumi.BoolInput `pulumi:"dir"`
-	// The ID of the Znode. The value formats as `<cluster_id>:<path>`.
+	// (String) The ID of the Znode. The value formats as `<cluster_id>:<path>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Node path.
 	Path pulumi.StringInput `pulumi:"path"`
-	// The Node name.
+	// (String) The Node name.
 	ZnodeName pulumi.StringInput `pulumi:"znodeName"`
 }
 
@@ -1419,17 +1419,17 @@ func (o GetZnodesZnodeOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZnodesZnode) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The Node data.
+// (String) The Node data.
 func (o GetZnodesZnodeOutput) Data() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZnodesZnode) string { return v.Data }).(pulumi.StringOutput)
 }
 
-// Node list information, the value is as follows:
+// (Bool) Node list information, the value is as follows:
 func (o GetZnodesZnodeOutput) Dir() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZnodesZnode) bool { return v.Dir }).(pulumi.BoolOutput)
 }
 
-// The ID of the Znode. The value formats as `<cluster_id>:<path>`.
+// (String) The ID of the Znode. The value formats as `<cluster_id>:<path>`.
 func (o GetZnodesZnodeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZnodesZnode) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1439,7 +1439,7 @@ func (o GetZnodesZnodeOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZnodesZnode) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// The Node name.
+// (String) The Node name.
 func (o GetZnodesZnodeOutput) ZnodeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZnodesZnode) string { return v.ZnodeName }).(pulumi.StringOutput)
 }

@@ -56,7 +56,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetInstanceAttachmentsAttachmentResult']:
         """
-        A list of instance attachments. Each element contains the following attributes:
+        A list of instance attachments.
         """
         return pulumi.get(self, "attachments")
 
@@ -72,7 +72,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The instance name.
+        (String) The instance name.
         """
         return pulumi.get(self, "instance_name")
 
@@ -85,7 +85,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of vpc names.
+        (List) A list of vpc names.
         """
         return pulumi.get(self, "names")
 
@@ -98,7 +98,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter(name="vpcIds")
     def vpc_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of vpc ids.
+        (List) A list of vpc ids.
         """
         return pulumi.get(self, "vpc_ids")
 
@@ -124,6 +124,8 @@ def get_instance_attachments(instance_name: Optional[_builtins.str] = None,
                              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInstanceAttachmentsResult:
     """
     This data source provides the ots instance attachments of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.39.0+.
 
     ## Example Usage
 
@@ -164,6 +166,8 @@ def get_instance_attachments_output(instance_name: pulumi.Input[Optional[_builti
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceAttachmentsResult]:
     """
     This data source provides the ots instance attachments of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.39.0+.
 
     ## Example Usage
 

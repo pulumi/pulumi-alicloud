@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicyResponsePlan {
     /**
-     * @return The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+     * @return (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
      * 
      */
     private Integer autoRecoverSeconds;
     /**
-     * @return The list of escalation plan IDs.
+     * @return (List) The list of escalation plan IDs.
      * 
      */
     private List<String> escalationIds;
@@ -37,14 +37,14 @@ public final class GetEventNotifyPoliciesPolicyResponsePlan {
 
     private GetEventNotifyPoliciesPolicyResponsePlan() {}
     /**
-     * @return The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+     * @return (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
      * 
      */
     public Integer autoRecoverSeconds() {
         return this.autoRecoverSeconds;
     }
     /**
-     * @return The list of escalation plan IDs.
+     * @return (List) The list of escalation plan IDs.
      * 
      */
     public List<String> escalationIds() {

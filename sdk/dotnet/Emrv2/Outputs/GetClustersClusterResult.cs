@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
     public sealed class GetClustersClusterResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -22,39 +22,39 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// The state of the emr cluster.
+        /// (String) The state of the emr cluster.
         /// </summary>
         public readonly string ClusterState;
         /// <summary>
-        /// The type of the emr cluster.
+        /// (String) The type of the emr cluster.
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ecs default role belongs to this emr cluster.
+        /// (String) The ecs default role belongs to this emr cluster.
         /// </summary>
         public readonly string EmrDefaultRole;
         /// <summary>
-        /// The end time of the resource.
+        /// (String) The end time of the resource.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// The expire time of the resource.
+        /// (String) The expire time of the resource.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The payment type of the emr cluster.
+        /// (String) The payment type of the emr cluster.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The ready time of the resource.
+        /// (String) The ready time of the resource.
         /// </summary>
         public readonly string ReadyTime;
         /// <summary>
-        /// The release version of the resource.
+        /// (String) The release version of the resource.
         /// </summary>
         public readonly string ReleaseVersion;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The cluster state change reason.
+        /// (Map) The cluster state change reason.
         /// </summary>
         public readonly ImmutableDictionary<string, string> StateChangeReason;
         /// <summary>

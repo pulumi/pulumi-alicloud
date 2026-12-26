@@ -14,29 +14,57 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class RegistryEnterpriseInstanceInstanceEndpoint
     {
         /// <summary>
+        /// (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `Internet` endpoint type.
+        /// </summary>
+        public readonly bool? AclEnable;
+        /// <summary>
+        /// (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.RegistryEnterpriseInstanceInstanceEndpointAclEntry> AclEntries;
+        /// <summary>
         /// Domain List
         /// </summary>
         public readonly ImmutableArray<Outputs.RegistryEnterpriseInstanceInstanceEndpointDomain> Domains;
         /// <summary>
-        /// enable
+        /// (Bool) enable
         /// </summary>
         public readonly bool? Enable;
         /// <summary>
-        /// Network Access Endpoint Type
+        /// (String) Network Access Endpoint Type
         /// </summary>
         public readonly string? EndpointType;
+        /// <summary>
+        /// (List, Available since v2.3.0) The VPCs linked to the endpoint.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpc> LinkedVpcs;
+        /// <summary>
+        /// (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+        /// </summary>
+        public readonly string? Status;
 
         [OutputConstructor]
         private RegistryEnterpriseInstanceInstanceEndpoint(
+            bool? aclEnable,
+
+            ImmutableArray<Outputs.RegistryEnterpriseInstanceInstanceEndpointAclEntry> aclEntries,
+
             ImmutableArray<Outputs.RegistryEnterpriseInstanceInstanceEndpointDomain> domains,
 
             bool? enable,
 
-            string? endpointType)
+            string? endpointType,
+
+            ImmutableArray<Outputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpc> linkedVpcs,
+
+            string? status)
         {
+            AclEnable = aclEnable;
+            AclEntries = aclEntries;
             Domains = domains;
             Enable = enable;
             EndpointType = endpointType;
+            LinkedVpcs = linkedVpcs;
+            Status = status;
         }
     }
 }

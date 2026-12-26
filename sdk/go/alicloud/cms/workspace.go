@@ -72,13 +72,13 @@ import (
 type Workspace struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the workspace.
+	// (String) The creation time of the workspace.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the workspace.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The dispalyName of the workspace.
 	DisplayName pulumi.StringPtrOutput `pulumi:"displayName"`
-	// The region of the workspace.
+	// (String) The region of the workspace.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The project bind to workspace.
 	SlsProject pulumi.StringOutput `pulumi:"slsProject"`
@@ -122,13 +122,13 @@ func GetWorkspace(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Workspace resources.
 type workspaceState struct {
-	// The creation time of the workspace.
+	// (String) The creation time of the workspace.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the workspace.
 	Description *string `pulumi:"description"`
 	// The dispalyName of the workspace.
 	DisplayName *string `pulumi:"displayName"`
-	// The region of the workspace.
+	// (String) The region of the workspace.
 	RegionId *string `pulumi:"regionId"`
 	// The project bind to workspace.
 	SlsProject *string `pulumi:"slsProject"`
@@ -137,13 +137,13 @@ type workspaceState struct {
 }
 
 type WorkspaceState struct {
-	// The creation time of the workspace.
+	// (String) The creation time of the workspace.
 	CreateTime pulumi.StringPtrInput
 	// The description of the workspace.
 	Description pulumi.StringPtrInput
 	// The dispalyName of the workspace.
 	DisplayName pulumi.StringPtrInput
-	// The region of the workspace.
+	// (String) The region of the workspace.
 	RegionId pulumi.StringPtrInput
 	// The project bind to workspace.
 	SlsProject pulumi.StringPtrInput
@@ -271,7 +271,7 @@ func (o WorkspaceOutput) ToWorkspaceOutputWithContext(ctx context.Context) Works
 	return o
 }
 
-// The creation time of the workspace.
+// (String) The creation time of the workspace.
 func (o WorkspaceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -286,7 +286,7 @@ func (o WorkspaceOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringPtrOutput { return v.DisplayName }).(pulumi.StringPtrOutput)
 }
 
-// The region of the workspace.
+// (String) The region of the workspace.
 func (o WorkspaceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

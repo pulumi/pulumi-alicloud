@@ -13,7 +13,7 @@ import (
 
 // This data source provides the RDS instance engines resource available info of Alibaba Cloud.
 //
-// > **NOTE:** Available in v1.46.0+
+// > **NOTE:** Available since v1.46.0+
 //
 // ## Example Usage
 //
@@ -56,11 +56,11 @@ func GetInstanceEngines(ctx *pulumi.Context, args *GetInstanceEnginesArgs, opts 
 
 // A collection of arguments for invoking getInstanceEngines.
 type GetInstanceEnginesArgs struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
 	Category *string `pulumi:"category"`
-	// The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+	// The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`.
 	DbInstanceStorageType *string `pulumi:"dbInstanceStorageType"`
-	// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine *string `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion *string `pulumi:"engineVersion"`
@@ -76,19 +76,19 @@ type GetInstanceEnginesArgs struct {
 
 // A collection of values returned by getInstanceEngines.
 type GetInstanceEnginesResult struct {
-	// DB Instance category.
+	// (String) DB Instance category.
 	Category              *string `pulumi:"category"`
 	DbInstanceStorageType *string `pulumi:"dbInstanceStorageType"`
-	// Database type.
+	// (String) Database type.
 	Engine *string `pulumi:"engine"`
-	// DB Instance version.
+	// (String) DB Instance version.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of engines.
+	// (List) A list of engines.
 	Ids                []string `pulumi:"ids"`
 	InstanceChargeType *string  `pulumi:"instanceChargeType"`
-	// A list of Rds available resource. Each element contains the following attributes:
+	// A list of Rds available resource.
 	InstanceEngines []GetInstanceEnginesInstanceEngine `pulumi:"instanceEngines"`
 	MultiZone       *bool                              `pulumi:"multiZone"`
 	OutputFile      *string                            `pulumi:"outputFile"`
@@ -102,11 +102,11 @@ func GetInstanceEnginesOutput(ctx *pulumi.Context, args GetInstanceEnginesOutput
 
 // A collection of arguments for invoking getInstanceEngines.
 type GetInstanceEnginesOutputArgs struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+	// The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`.
 	DbInstanceStorageType pulumi.StringPtrInput `pulumi:"dbInstanceStorageType"`
-	// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine pulumi.StringPtrInput `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion pulumi.StringPtrInput `pulumi:"engineVersion"`
@@ -139,7 +139,7 @@ func (o GetInstanceEnginesResultOutput) ToGetInstanceEnginesResultOutputWithCont
 	return o
 }
 
-// DB Instance category.
+// (String) DB Instance category.
 func (o GetInstanceEnginesResultOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
@@ -148,12 +148,12 @@ func (o GetInstanceEnginesResultOutput) DbInstanceStorageType() pulumi.StringPtr
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.DbInstanceStorageType }).(pulumi.StringPtrOutput)
 }
 
-// Database type.
+// (String) Database type.
 func (o GetInstanceEnginesResultOutput) Engine() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.Engine }).(pulumi.StringPtrOutput)
 }
 
-// DB Instance version.
+// (String) DB Instance version.
 func (o GetInstanceEnginesResultOutput) EngineVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.EngineVersion }).(pulumi.StringPtrOutput)
 }
@@ -163,7 +163,7 @@ func (o GetInstanceEnginesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of engines.
+// (List) A list of engines.
 func (o GetInstanceEnginesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -172,7 +172,7 @@ func (o GetInstanceEnginesResultOutput) InstanceChargeType() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetInstanceEnginesResult) *string { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Rds available resource. Each element contains the following attributes:
+// A list of Rds available resource.
 func (o GetInstanceEnginesResultOutput) InstanceEngines() GetInstanceEnginesInstanceEngineArrayOutput {
 	return o.ApplyT(func(v GetInstanceEnginesResult) []GetInstanceEnginesInstanceEngine { return v.InstanceEngines }).(GetInstanceEnginesInstanceEngineArrayOutput)
 }

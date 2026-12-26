@@ -15,14 +15,14 @@ public final class GatewayZoneConfigArgs extends com.pulumi.resources.ResourceAr
     public static final GatewayZoneConfigArgs Empty = new GatewayZoneConfigArgs();
 
     /**
-     * Zone selection option.
+     * Zone selection option. Valid values: `Auto`, `Manual`.
      * 
      */
     @Import(name="selectOption", required=true)
     private Output<String> selectOption;
 
     /**
-     * @return Zone selection option.
+     * @return Zone selection option. Valid values: `Auto`, `Manual`.
      * 
      */
     public Output<String> selectOption() {
@@ -54,7 +54,7 @@ public final class GatewayZoneConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param selectOption Zone selection option.
+         * @param selectOption Zone selection option. Valid values: `Auto`, `Manual`.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class GatewayZoneConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param selectOption Zone selection option.
+         * @param selectOption Zone selection option. Valid values: `Auto`, `Manual`.
          * 
          * @return builder
          * 

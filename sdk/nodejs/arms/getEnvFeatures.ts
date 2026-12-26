@@ -142,11 +142,11 @@ export interface GetEnvFeaturesArgs {
  */
 export interface GetEnvFeaturesResult {
     /**
-     * The ID of the environment instance.
+     * (String) The ID of the environment instance.
      */
     readonly environmentId: string;
     /**
-     * A list of ARMS Env Features. Each element contains the following attributes:
+     * A list of ARMS Env Features.
      */
     readonly features: outputs.arms.GetEnvFeaturesFeature[];
     /**
@@ -156,7 +156,7 @@ export interface GetEnvFeaturesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of ARMS Env Feature names.
+     * (List) A list of ARMS Env Feature names.
      */
     readonly names: string[];
     readonly outputFile?: string;

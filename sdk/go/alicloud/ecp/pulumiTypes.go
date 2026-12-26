@@ -14,16 +14,17 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetInstanceTypesInstanceType struct {
-	// The cpu core count of the current instance type.
+	// (Int) The cpu core count of the current instance type.
 	CpuCoreCount int `pulumi:"cpuCoreCount"`
-	// The default resolution of the current instance type.
+	// (String) The default resolution of the current instance type.
 	DefaultResolution string `pulumi:"defaultResolution"`
-	// The list of available instance type.
-	InstanceType       string `pulumi:"instanceType"`
+	// (String) The list of available instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// (String) The family of the current instance type.
 	InstanceTypeFamily string `pulumi:"instanceTypeFamily"`
-	// The name of the current instance type.
+	// (String) The name of the current instance type.
 	Name string `pulumi:"name"`
-	// The English name of the current instance type.
+	// (String) The English name of the current instance type.
 	NameEn string `pulumi:"nameEn"`
 }
 
@@ -39,16 +40,17 @@ type GetInstanceTypesInstanceTypeInput interface {
 }
 
 type GetInstanceTypesInstanceTypeArgs struct {
-	// The cpu core count of the current instance type.
+	// (Int) The cpu core count of the current instance type.
 	CpuCoreCount pulumi.IntInput `pulumi:"cpuCoreCount"`
-	// The default resolution of the current instance type.
+	// (String) The default resolution of the current instance type.
 	DefaultResolution pulumi.StringInput `pulumi:"defaultResolution"`
-	// The list of available instance type.
-	InstanceType       pulumi.StringInput `pulumi:"instanceType"`
+	// (String) The list of available instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// (String) The family of the current instance type.
 	InstanceTypeFamily pulumi.StringInput `pulumi:"instanceTypeFamily"`
-	// The name of the current instance type.
+	// (String) The name of the current instance type.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The English name of the current instance type.
+	// (String) The English name of the current instance type.
 	NameEn pulumi.StringInput `pulumi:"nameEn"`
 }
 
@@ -103,31 +105,32 @@ func (o GetInstanceTypesInstanceTypeOutput) ToGetInstanceTypesInstanceTypeOutput
 	return o
 }
 
-// The cpu core count of the current instance type.
+// (Int) The cpu core count of the current instance type.
 func (o GetInstanceTypesInstanceTypeOutput) CpuCoreCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) int { return v.CpuCoreCount }).(pulumi.IntOutput)
 }
 
-// The default resolution of the current instance type.
+// (String) The default resolution of the current instance type.
 func (o GetInstanceTypesInstanceTypeOutput) DefaultResolution() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.DefaultResolution }).(pulumi.StringOutput)
 }
 
-// The list of available instance type.
+// (String) The list of available instance type.
 func (o GetInstanceTypesInstanceTypeOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
+// (String) The family of the current instance type.
 func (o GetInstanceTypesInstanceTypeOutput) InstanceTypeFamily() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.InstanceTypeFamily }).(pulumi.StringOutput)
 }
 
-// The name of the current instance type.
+// (String) The name of the current instance type.
 func (o GetInstanceTypesInstanceTypeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The English name of the current instance type.
+// (String) The English name of the current instance type.
 func (o GetInstanceTypesInstanceTypeOutput) NameEn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesInstanceType) string { return v.NameEn }).(pulumi.StringOutput)
 }
@@ -153,33 +156,42 @@ func (o GetInstanceTypesInstanceTypeArrayOutput) Index(i pulumi.IntInput) GetIns
 }
 
 type GetInstancesInstance struct {
-	// Instance Description.
+	// (String) Instance Description.
 	Description string `pulumi:"description"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
 	// The ID Of The Image.
 	ImageId string `pulumi:"imageId"`
-	// InstanceId.
+	// (String) InstanceId.
 	InstanceId string `pulumi:"instanceId"`
-	// Instance Name.
+	// The name of the instance. It must be 2 to 128 characters in length and must start with an
+	// uppercase letter or Chinese. It cannot start with http:// or https. It can contain Chinese, English, numbers,
+	// half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of
+	// the instance.
 	InstanceName string `pulumi:"instanceName"`
 	// Instance Type.
 	InstanceType string `pulumi:"instanceType"`
-	// The Key Name.
+	// The name of the key pair of the mobile phone instance.
 	KeyPairName string `pulumi:"keyPairName"`
 	// The payment type.Valid values: `PayAsYouGo`,`Subscription`
 	PaymentType string `pulumi:"paymentType"`
-	// Resolution.
+	// (String, Available since v2.5.0) The private IP address of the instance.
+	PrivateIp string `pulumi:"privateIp"`
+	// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+	PublicIp string `pulumi:"publicIp"`
+	// The selected resolution for the cloud mobile phone instance.
 	Resolution string `pulumi:"resolution"`
-	// Security Group ID.
+	// (String) Security Group ID.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// Instance Status.
+	// Instance status. Valid values: `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`
+	// .
 	Status string `pulumi:"status"`
-	// VNC login address.
+	// (String) VNC login address.
 	VncUrl string `pulumi:"vncUrl"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	ZoneId    string `pulumi:"zoneId"`
+	// The zone ID of the ECP instance.
+	ZoneId string `pulumi:"zoneId"`
 }
 
 // GetInstancesInstanceInput is an input type that accepts GetInstancesInstanceArgs and GetInstancesInstanceOutput values.
@@ -194,33 +206,42 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// Instance Description.
+	// (String) Instance Description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID Of The Image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// InstanceId.
+	// (String) InstanceId.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Instance Name.
+	// The name of the instance. It must be 2 to 128 characters in length and must start with an
+	// uppercase letter or Chinese. It cannot start with http:// or https. It can contain Chinese, English, numbers,
+	// half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of
+	// the instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
 	// Instance Type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The Key Name.
+	// The name of the key pair of the mobile phone instance.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
 	// The payment type.Valid values: `PayAsYouGo`,`Subscription`
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Resolution.
+	// (String, Available since v2.5.0) The private IP address of the instance.
+	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
+	// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+	PublicIp pulumi.StringInput `pulumi:"publicIp"`
+	// The selected resolution for the cloud mobile phone instance.
 	Resolution pulumi.StringInput `pulumi:"resolution"`
-	// Security Group ID.
+	// (String) Security Group ID.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// Instance Status.
+	// Instance status. Valid values: `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`
+	// .
 	Status pulumi.StringInput `pulumi:"status"`
-	// VNC login address.
+	// (String) VNC login address.
 	VncUrl pulumi.StringInput `pulumi:"vncUrl"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	ZoneId    pulumi.StringInput `pulumi:"zoneId"`
+	// The zone ID of the ECP instance.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
 func (GetInstancesInstanceArgs) ElementType() reflect.Type {
@@ -274,12 +295,12 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// Instance Description.
+// (String) Instance Description.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -289,12 +310,15 @@ func (o GetInstancesInstanceOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// InstanceId.
+// (String) InstanceId.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Instance Name.
+// The name of the instance. It must be 2 to 128 characters in length and must start with an
+// uppercase letter or Chinese. It cannot start with http:// or https. It can contain Chinese, English, numbers,
+// half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of
+// the instance.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
@@ -304,7 +328,7 @@ func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The Key Name.
+// The name of the key pair of the mobile phone instance.
 func (o GetInstancesInstanceOutput) KeyPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.KeyPairName }).(pulumi.StringOutput)
 }
@@ -314,31 +338,43 @@ func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Resolution.
+// (String, Available since v2.5.0) The private IP address of the instance.
+func (o GetInstancesInstanceOutput) PrivateIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+func (o GetInstancesInstanceOutput) PublicIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.PublicIp }).(pulumi.StringOutput)
+}
+
+// The selected resolution for the cloud mobile phone instance.
 func (o GetInstancesInstanceOutput) Resolution() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Resolution }).(pulumi.StringOutput)
 }
 
-// Security Group ID.
+// (String) Security Group ID.
 func (o GetInstancesInstanceOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// Instance Status.
+// Instance status. Valid values: `Pending`, `Running`, `Starting`, `Stopped`, `Stopping`
+// .
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// VNC login address.
+// (String) VNC login address.
 func (o GetInstancesInstanceOutput) VncUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VncUrl }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
+// The zone ID of the ECP instance.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -364,11 +400,11 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetKeyPairsPair struct {
-	// The ID of the Key Pair. Its value is same as Queue Name.
+	// (String) The ID of the Key Pair. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
 	// The Private Key of the Fingerprint.
 	KeyPairFingerPrint string `pulumi:"keyPairFingerPrint"`
-	// The Key Name.
+	// (String) The Key Name.
 	KeyPairName string `pulumi:"keyPairName"`
 }
 
@@ -384,11 +420,11 @@ type GetKeyPairsPairInput interface {
 }
 
 type GetKeyPairsPairArgs struct {
-	// The ID of the Key Pair. Its value is same as Queue Name.
+	// (String) The ID of the Key Pair. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Private Key of the Fingerprint.
 	KeyPairFingerPrint pulumi.StringInput `pulumi:"keyPairFingerPrint"`
-	// The Key Name.
+	// (String) The Key Name.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
 }
 
@@ -443,7 +479,7 @@ func (o GetKeyPairsPairOutput) ToGetKeyPairsPairOutputWithContext(ctx context.Co
 	return o
 }
 
-// The ID of the Key Pair. Its value is same as Queue Name.
+// (String) The ID of the Key Pair. Its value is same as Queue Name.
 func (o GetKeyPairsPairOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -453,7 +489,7 @@ func (o GetKeyPairsPairOutput) KeyPairFingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.KeyPairFingerPrint }).(pulumi.StringOutput)
 }
 
-// The Key Name.
+// (String) The Key Name.
 func (o GetKeyPairsPairOutput) KeyPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyPairsPair) string { return v.KeyPairName }).(pulumi.StringOutput)
 }
@@ -479,7 +515,7 @@ func (o GetKeyPairsPairArrayOutput) Index(i pulumi.IntInput) GetKeyPairsPairOutp
 }
 
 type GetZonesZone struct {
-	// String to filter results by zone id.
+	// (String) String to filter results by zone id.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -495,7 +531,7 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// String to filter results by zone id.
+	// (String) String to filter results by zone id.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -550,7 +586,7 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// String to filter results by zone id.
+// (String) String to filter results by zone id.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }

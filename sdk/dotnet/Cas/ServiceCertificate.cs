@@ -117,7 +117,15 @@ namespace Pulumi.AliCloud.Cas
         public Output<string?> Cert { get; private set; } = null!;
 
         /// <summary>
-        /// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `CertificateName` can be modified.
+        /// (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+        /// </summary>
+        [Output("certIdentifier")]
+        public Output<string> CertIdentifier { get; private set; } = null!;
+
+        /// <summary>
+        /// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.1, `CertificateName` can be modified.
         /// </summary>
         [Output("certificateName")]
         public Output<string> CertificateName { get; private set; } = null!;
@@ -148,7 +156,7 @@ namespace Pulumi.AliCloud.Cas
         public Output<string?> KeyWo { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `KeyWo` value.
+        /// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `KeyWo` value. This parameter must be specified together with `KeyWo`.
         /// </summary>
         [Output("keyWoVersion")]
         public Output<int?> KeyWoVersion { get; private set; } = null!;
@@ -251,7 +259,9 @@ namespace Pulumi.AliCloud.Cas
         public Input<string>? Cert { get; set; }
 
         /// <summary>
-        /// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `CertificateName` can be modified.
+        /// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.1, `CertificateName` can be modified.
         /// </summary>
         [Input("certificateName")]
         public Input<string>? CertificateName { get; set; }
@@ -312,7 +322,7 @@ namespace Pulumi.AliCloud.Cas
         }
 
         /// <summary>
-        /// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `KeyWo` value.
+        /// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `KeyWo` value. This parameter must be specified together with `KeyWo`.
         /// </summary>
         [Input("keyWoVersion")]
         public Input<int>? KeyWoVersion { get; set; }
@@ -386,7 +396,15 @@ namespace Pulumi.AliCloud.Cas
         public Input<string>? Cert { get; set; }
 
         /// <summary>
-        /// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `CertificateName` can be modified.
+        /// (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+        /// </summary>
+        [Input("certIdentifier")]
+        public Input<string>? CertIdentifier { get; set; }
+
+        /// <summary>
+        /// A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.1, `CertificateName` can be modified.
         /// </summary>
         [Input("certificateName")]
         public Input<string>? CertificateName { get; set; }
@@ -447,7 +465,7 @@ namespace Pulumi.AliCloud.Cas
         }
 
         /// <summary>
-        /// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `KeyWo` value.
+        /// The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `KeyWo` value. This parameter must be specified together with `KeyWo`.
         /// </summary>
         [Input("keyWoVersion")]
         public Input<int>? KeyWoVersion { get; set; }

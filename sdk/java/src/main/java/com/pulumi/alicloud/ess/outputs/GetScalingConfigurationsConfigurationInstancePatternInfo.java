@@ -14,86 +14,86 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingConfigurationsConfigurationInstancePatternInfo {
     /**
-     * @return Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+     * @return (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
      * 
      */
     private List<String> architectures;
     /**
-     * @return Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+     * @return (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
      * 
      */
     private String burstablePerformance;
     /**
-     * @return The number of vCPUs that are specified for an instance type in instancePatternInfo.
+     * @return (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
      * 
      */
     private Integer cores;
     /**
-     * @return Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+     * @return (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
      * 
      */
     private List<String> excludedInstanceTypes;
     /**
-     * @return The instance family level in instancePatternInfo.
+     * @return (String) The instance family level in instancePatternInfo.
      * 
      */
     private String instanceFamilyLevel;
     /**
-     * @return The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+     * @return (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
      * 
      */
     private Double maxPrice;
     /**
-     * @return The memory size that is specified for an instance type in instancePatternInfo.
+     * @return (Float) The memory size that is specified for an instance type in instancePatternInfo.
      * 
      */
     private Double memory;
 
     private GetScalingConfigurationsConfigurationInstancePatternInfo() {}
     /**
-     * @return Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+     * @return (List) Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
      * 
      */
     public List<String> architectures() {
         return this.architectures;
     }
     /**
-     * @return Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+     * @return (String) Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
      * 
      */
     public String burstablePerformance() {
         return this.burstablePerformance;
     }
     /**
-     * @return The number of vCPUs that are specified for an instance type in instancePatternInfo.
+     * @return (Int) The number of vCPUs that are specified for an instance type in instancePatternInfo.
      * 
      */
     public Integer cores() {
         return this.cores;
     }
     /**
-     * @return Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
+     * @return (List) Instance type N that you want to exclude. You can use wildcard characters, such as an asterisk (*), to exclude an instance type or an instance family.
      * 
      */
     public List<String> excludedInstanceTypes() {
         return this.excludedInstanceTypes;
     }
     /**
-     * @return The instance family level in instancePatternInfo.
+     * @return (String) The instance family level in instancePatternInfo.
      * 
      */
     public String instanceFamilyLevel() {
         return this.instanceFamilyLevel;
     }
     /**
-     * @return The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
+     * @return (Float) The maximum hourly price for a pay-as-you-go instance or a preemptible instance in instancePatternInfo.
      * 
      */
     public Double maxPrice() {
         return this.maxPrice;
     }
     /**
-     * @return The memory size that is specified for an instance type in instancePatternInfo.
+     * @return (Float) The memory size that is specified for an instance type in instancePatternInfo.
      * 
      */
     public Double memory() {

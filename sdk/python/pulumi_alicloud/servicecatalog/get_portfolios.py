@@ -77,7 +77,7 @@ class GetPortfoliosResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Portfolio IDs.
+        (List) A list of Portfolio IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -90,7 +90,7 @@ class GetPortfoliosResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Portfolios.
+        (List) A list of name of Portfolios.
         """
         return pulumi.get(self, "names")
 
@@ -113,7 +113,7 @@ class GetPortfoliosResult:
     @pulumi.getter
     def portfolios(self) -> Sequence['outputs.GetPortfoliosPortfolioResult']:
         """
-        A list of Portfolio Entries. Each element contains the following attributes:
+        A list of Portfolio Entries.
         """
         return pulumi.get(self, "portfolios")
 
@@ -171,7 +171,7 @@ def get_portfolios(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
 
-    > **NOTE:** Available in 1.204.0+
+    > **NOTE:** Available since v1.204.0+
 
     ## Example Usage
 
@@ -190,7 +190,7 @@ def get_portfolios(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_id: The ID of the product.
     :param _builtins.str scope: The query scope. Valid values: `Local`(default), `Import`, `All`.
-    :param _builtins.str sort_by: The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+    :param _builtins.str sort_by: The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
     :param _builtins.str sort_order: The order in which you want to sort the queried data. Valid values: `Asc`, `Desc`.
     """
     __args__ = dict()
@@ -232,7 +232,7 @@ def get_portfolios_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_buil
     """
     This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
 
-    > **NOTE:** Available in 1.204.0+
+    > **NOTE:** Available since v1.204.0+
 
     ## Example Usage
 
@@ -251,7 +251,7 @@ def get_portfolios_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_buil
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_id: The ID of the product.
     :param _builtins.str scope: The query scope. Valid values: `Local`(default), `Import`, `All`.
-    :param _builtins.str sort_by: The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+    :param _builtins.str sort_by: The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
     :param _builtins.str sort_order: The order in which you want to sort the queried data. Valid values: `Asc`, `Desc`.
     """
     __args__ = dict()

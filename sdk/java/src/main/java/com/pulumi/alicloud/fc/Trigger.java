@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
  * Provides an Alicloud Function Compute Trigger resource. Based on trigger, execute your code in response to events in Alibaba Cloud.
  *  For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createtrigger).
  * 
- * &gt; **NOTE:** The resource requires a provider field &#39;account_id&#39;. See account_id.
+ * &gt; **NOTE:** The resource requires a provider field `accountId`. See account_id.
  * 
  * &gt; **NOTE:** Available since v1.93.0.
  * 
@@ -194,7 +194,7 @@ import javax.annotation.Nullable;
  *         }}{@code ,
  *         }&#92;{@code "enable}&#92;{@code ": true
  *     }}{@code
- *   
+ * 
  * ", sourceStoreLogstoreName,projectName,defaultStoreLogstoreName);
  *             }}{@code ))
  *             .build());
@@ -825,28 +825,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/trigger:Trigger")
 public class Trigger extends com.pulumi.resources.CustomResource {
     /**
-     * The config of Function Compute trigger.It is valid when `type` is not &#34;mnsTopic&#34;.See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+     * The config of Function Compute trigger.It is valid when `type` is not &#34;`mnsTopic`&#34;.See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
      * 
      */
     @Export(name="config", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> config;
 
     /**
-     * @return The config of Function Compute trigger.It is valid when `type` is not &#34;mnsTopic&#34;.See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+     * @return The config of Function Compute trigger.It is valid when `type` is not &#34;`mnsTopic`&#34;.See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
      * 
      */
     public Output<Optional<String>> config() {
         return Codegen.optional(this.config);
     }
     /**
-     * The config of Function Compute trigger when the type is &#34;mnsTopic&#34;.It is conflict with `config`.
+     * The config of Function Compute trigger when the type is &#34;`mnsTopic`&#34;.It is conflict with `config`.
      * 
      */
     @Export(name="configMns", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> configMns;
 
     /**
-     * @return The config of Function Compute trigger when the type is &#34;mnsTopic&#34;.It is conflict with `config`.
+     * @return The config of Function Compute trigger when the type is &#34;`mnsTopic`&#34;.It is conflict with `config`.
      * 
      */
     public Output<Optional<String>> configMns() {
@@ -867,28 +867,28 @@ public class Trigger extends com.pulumi.resources.CustomResource {
         return this.function;
     }
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      * 
      */
     @Export(name="lastModified", refs={String.class}, tree="[0]")
     private Output<String> lastModified;
 
     /**
-     * @return The date this resource was last modified.
+     * @return (String) The date this resource was last modified.
      * 
      */
     public Output<String> lastModified() {
         return this.lastModified;
     }
     /**
-     * The Function Compute trigger name. It is the only in one service and is conflict with &#34;namePrefix&#34;.
+     * The Function Compute trigger name. It is the only in one service and is conflict with &#34;`namePrefix`&#34;.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The Function Compute trigger name. It is the only in one service and is conflict with &#34;namePrefix&#34;.
+     * @return The Function Compute trigger name. It is the only in one service and is conflict with &#34;`namePrefix`&#34;.
      * 
      */
     public Output<String> name() {
@@ -951,36 +951,40 @@ public class Trigger extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceArn);
     }
     /**
-     * The Function Compute trigger ID.
+     * (String) The Function Compute trigger ID.
      * 
      */
     @Export(name="triggerId", refs={String.class}, tree="[0]")
     private Output<String> triggerId;
 
     /**
-     * @return The Function Compute trigger ID.
+     * @return (String) The Function Compute trigger ID.
      * 
      */
     public Output<String> triggerId() {
         return this.triggerId;
     }
     /**
-     * The Type of the trigger. Valid values: [&#34;oss&#34;, &#34;log&#34;, &#34;timer&#34;, &#34;http&#34;, &#34;mnsTopic&#34;, &#34;cdnEvents&#34;, &#34;eventbridge&#34;].
+     * The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
      * 
      * &gt; **NOTE:** Config does not support modification when type is mns_topic.
-     * **NOTE:** type = cdn_events, available in 1.47.0+.
-     * **NOTE:** type = eventbridge, available in 1.173.0+.
+     * 
+     * &gt; **NOTE:** type = cdn_events, available in 1.47.0+.
+     * 
+     * &gt; **NOTE:** type = eventbridge, available in 1.173.0+.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The Type of the trigger. Valid values: [&#34;oss&#34;, &#34;log&#34;, &#34;timer&#34;, &#34;http&#34;, &#34;mnsTopic&#34;, &#34;cdnEvents&#34;, &#34;eventbridge&#34;].
+     * @return The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents`, `eventbridge`.
      * 
      * &gt; **NOTE:** Config does not support modification when type is mns_topic.
-     * **NOTE:** type = cdn_events, available in 1.47.0+.
-     * **NOTE:** type = eventbridge, available in 1.173.0+.
+     * 
+     * &gt; **NOTE:** type = cdn_events, available in 1.47.0+.
+     * 
+     * &gt; **NOTE:** type = eventbridge, available in 1.173.0+.
      * 
      */
     public Output<String> type() {

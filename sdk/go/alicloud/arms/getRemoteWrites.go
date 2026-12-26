@@ -80,16 +80,16 @@ type GetRemoteWritesArgs struct {
 
 // A collection of values returned by getRemoteWrites.
 type GetRemoteWritesResult struct {
-	// The ID of the Prometheus instance.
+	// (String) The ID of the Prometheus instance.
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Remote Write names.
+	// (List) A list of Remote Write names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Remote Writes. Each element contains the following attributes:
+	// A list of Remote Writes.
 	RemoteWrites []GetRemoteWritesRemoteWrite `pulumi:"remoteWrites"`
 }
 
@@ -129,7 +129,7 @@ func (o GetRemoteWritesResultOutput) ToGetRemoteWritesResultOutputWithContext(ct
 	return o
 }
 
-// The ID of the Prometheus instance.
+// (String) The ID of the Prometheus instance.
 func (o GetRemoteWritesResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRemoteWritesResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -147,7 +147,7 @@ func (o GetRemoteWritesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRemoteWritesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Remote Write names.
+// (List) A list of Remote Write names.
 func (o GetRemoteWritesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRemoteWritesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -156,7 +156,7 @@ func (o GetRemoteWritesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRemoteWritesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Remote Writes. Each element contains the following attributes:
+// A list of Remote Writes.
 func (o GetRemoteWritesResultOutput) RemoteWrites() GetRemoteWritesRemoteWriteArrayOutput {
 	return o.ApplyT(func(v GetRemoteWritesResult) []GetRemoteWritesRemoteWrite { return v.RemoteWrites }).(GetRemoteWritesRemoteWriteArrayOutput)
 }

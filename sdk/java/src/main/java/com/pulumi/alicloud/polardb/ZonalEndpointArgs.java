@@ -49,14 +49,14 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      * 
      */
     @Import(name="dbClusterNodesIds", required=true)
     private Output<Map<String,String>> dbClusterNodesIds;
 
     /**
-     * @return referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+     * @return referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
      * 
      */
     public Output<Map<String,String>> dbClusterNodesIds() {
@@ -109,14 +109,14 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Private`.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The network type of the endpoint address.
+     * @return The network type of the endpoint address. Valid values: `Private`.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -124,14 +124,14 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      * 
      */
     @Import(name="nodesKeys")
     private @Nullable Output<List<String>> nodesKeys;
 
     /**
-     * @return The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+     * @return The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
      * 
      */
     public Optional<Output<List<String>>> nodesKeys() {
@@ -260,7 +260,7 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterNodesIds referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+         * @param dbClusterNodesIds referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
          * 
          * @return builder
          * 
@@ -271,7 +271,7 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterNodesIds referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+         * @param dbClusterNodesIds referenced from the `dbClusterNodesIds` attribute of `alicloud.polardb.ZonalDbCluster`..
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Private`.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Private`.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class ZonalEndpointArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+         * @param nodesKeys The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
          * 
          * @return builder
          * 

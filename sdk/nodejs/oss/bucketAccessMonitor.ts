@@ -94,7 +94,7 @@ export class BucketAccessMonitor extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+     * Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -138,7 +138,7 @@ export interface BucketAccessMonitorState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+     * Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -152,7 +152,7 @@ export interface BucketAccessMonitorArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+     * Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
      */
     status: pulumi.Input<string>;
 }

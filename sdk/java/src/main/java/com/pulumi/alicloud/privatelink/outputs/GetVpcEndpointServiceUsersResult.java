@@ -20,19 +20,25 @@ public final class GetVpcEndpointServiceUsersResult {
      */
     private String id;
     /**
-     * @return A list of Vpc Endpoint Service User IDs.
+     * @return (List) A list of Vpc Endpoint Service User IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     private String serviceId;
     /**
-     * @return The Id of Ram User.
+     * @return (String) The whitelist entry in the format of ARN. Entries added by `userId` are projected to their account-level ARN `acs:ram:*:&lt;user_id&gt;:*`.
+     * 
+     */
+    private @Nullable String userArn;
+    /**
+     * @return (String) The Id of Ram User. Empty for pure ARN entries such as `*`.
      * 
      */
     private @Nullable String userId;
+    private @Nullable String userListType;
     /**
-     * @return A list of Privatelink Vpc Endpoint Service Users. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Service Users.
      * 
      */
     private List<GetVpcEndpointServiceUsersUser> users;
@@ -46,7 +52,7 @@ public final class GetVpcEndpointServiceUsersResult {
         return this.id;
     }
     /**
-     * @return A list of Vpc Endpoint Service User IDs.
+     * @return (List) A list of Vpc Endpoint Service User IDs.
      * 
      */
     public List<String> ids() {
@@ -59,14 +65,24 @@ public final class GetVpcEndpointServiceUsersResult {
         return this.serviceId;
     }
     /**
-     * @return The Id of Ram User.
+     * @return (String) The whitelist entry in the format of ARN. Entries added by `userId` are projected to their account-level ARN `acs:ram:*:&lt;user_id&gt;:*`.
+     * 
+     */
+    public Optional<String> userArn() {
+        return Optional.ofNullable(this.userArn);
+    }
+    /**
+     * @return (String) The Id of Ram User. Empty for pure ARN entries such as `*`.
      * 
      */
     public Optional<String> userId() {
         return Optional.ofNullable(this.userId);
     }
+    public Optional<String> userListType() {
+        return Optional.ofNullable(this.userListType);
+    }
     /**
-     * @return A list of Privatelink Vpc Endpoint Service Users. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Service Users.
      * 
      */
     public List<GetVpcEndpointServiceUsersUser> users() {
@@ -86,7 +102,9 @@ public final class GetVpcEndpointServiceUsersResult {
         private List<String> ids;
         private @Nullable String outputFile;
         private String serviceId;
+        private @Nullable String userArn;
         private @Nullable String userId;
+        private @Nullable String userListType;
         private List<GetVpcEndpointServiceUsersUser> users;
         public Builder() {}
         public Builder(GetVpcEndpointServiceUsersResult defaults) {
@@ -95,7 +113,9 @@ public final class GetVpcEndpointServiceUsersResult {
     	      this.ids = defaults.ids;
     	      this.outputFile = defaults.outputFile;
     	      this.serviceId = defaults.serviceId;
+    	      this.userArn = defaults.userArn;
     	      this.userId = defaults.userId;
+    	      this.userListType = defaults.userListType;
     	      this.users = defaults.users;
         }
 
@@ -133,9 +153,21 @@ public final class GetVpcEndpointServiceUsersResult {
             return this;
         }
         @CustomType.Setter
+        public Builder userArn(@Nullable String userArn) {
+
+            this.userArn = userArn;
+            return this;
+        }
+        @CustomType.Setter
         public Builder userId(@Nullable String userId) {
 
             this.userId = userId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder userListType(@Nullable String userListType) {
+
+            this.userListType = userListType;
             return this;
         }
         @CustomType.Setter
@@ -155,7 +187,9 @@ public final class GetVpcEndpointServiceUsersResult {
             _resultValue.ids = ids;
             _resultValue.outputFile = outputFile;
             _resultValue.serviceId = serviceId;
+            _resultValue.userArn = userArn;
             _resultValue.userId = userId;
+            _resultValue.userListType = userListType;
             _resultValue.users = users;
             return _resultValue;
         }

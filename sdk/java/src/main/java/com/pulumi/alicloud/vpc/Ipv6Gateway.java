@@ -53,24 +53,24 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("tf-testacc-example");
+ *         final var name = config.get("name").orElse("terraform-example");
  *         var defaultVpc = new Network("defaultVpc", NetworkArgs.builder()
- *             .description("tf-testacc")
+ *             .description("terraform-example")
  *             .enableIpv6(true)
  *             .build());
  * 
  *         var defaultRg = new ResourceGroup("defaultRg", ResourceGroupArgs.builder()
- *             .displayName("tf-testacc-ipv6gateway503")
+ *             .displayName("terraform-example-ipv6gateway503")
  *             .resourceGroupName(String.format("%s1", name))
  *             .build());
  * 
  *         var changeRg = new ResourceGroup("changeRg", ResourceGroupArgs.builder()
- *             .displayName("tf-testacc-ipv6gateway311")
+ *             .displayName("terraform-example-ipv6gateway311")
  *             .resourceGroupName(String.format("%s2", name))
  *             .build());
  * 
  *         var default_ = new Ipv6Gateway("default", Ipv6GatewayArgs.builder()
- *             .description("test")
+ *             .description("terraform-example")
  *             .ipv6GatewayName(name)
  *             .vpcId(defaultVpc.id())
  *             .resourceGroupId(defaultRg.id())
@@ -95,98 +95,98 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/ipv6Gateway:Ipv6Gateway")
 public class Ipv6Gateway extends com.pulumi.resources.CustomResource {
     /**
-     * The status of the IPv6 gateway.
+     * (String) The status of the IPv6 gateway.
      * 
      */
     @Export(name="businessStatus", refs={String.class}, tree="[0]")
     private Output<String> businessStatus;
 
     /**
-     * @return The status of the IPv6 gateway.
+     * @return (String) The status of the IPv6 gateway.
      * 
      */
     public Output<String> businessStatus() {
         return this.businessStatus;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The description of the IPv6 gateway. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
+     * The description of the IPv6 gateway. The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the IPv6 gateway. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
+     * @return The description of the IPv6 gateway. The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The expiration time of IPv6 gateway.
+     * (String) The expiration time of IPv6 gateway.
      * 
      */
     @Export(name="expiredTime", refs={String.class}, tree="[0]")
     private Output<String> expiredTime;
 
     /**
-     * @return The expiration time of IPv6 gateway.
+     * @return (String) The expiration time of IPv6 gateway.
      * 
      */
     public Output<String> expiredTime() {
         return this.expiredTime;
     }
     /**
-     * The charge type of IPv6 gateway.
+     * (String) The charge type of IPv6 gateway.
      * 
      */
     @Export(name="instanceChargeType", refs={String.class}, tree="[0]")
     private Output<String> instanceChargeType;
 
     /**
-     * @return The charge type of IPv6 gateway.
+     * @return (String) The charge type of IPv6 gateway.
      * 
      */
     public Output<String> instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * Resource primary key attribute field.
+     * (String) Resource primary key attribute field.
      * 
      */
     @Export(name="ipv6GatewayId", refs={String.class}, tree="[0]")
     private Output<String> ipv6GatewayId;
 
     /**
-     * @return Resource primary key attribute field.
+     * @return (String) Resource primary key attribute field.
      * 
      */
     public Output<String> ipv6GatewayId() {
         return this.ipv6GatewayId;
     }
     /**
-     * The name of the IPv6 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
+     * The name of the IPv6 gateway. The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     @Export(name="ipv6GatewayName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ipv6GatewayName;
 
     /**
-     * @return The name of the IPv6 gateway. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
+     * @return The name of the IPv6 gateway. The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
      * 
      */
     public Output<Optional<String>> ipv6GatewayName() {
@@ -224,14 +224,14 @@ public class Ipv6Gateway extends com.pulumi.resources.CustomResource {
         return this.spec;
     }
     /**
-     * The status of the resource. Valid values: Available, Pending and Deleting.
+     * (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: Available, Pending and Deleting.
+     * @return (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
      * 
      */
     public Output<String> status() {

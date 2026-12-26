@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Cms
     public partial class Workspace : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the workspace.
+        /// (String) The creation time of the workspace.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string?> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// The region of the workspace.
+        /// (String) The region of the workspace.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class WorkspaceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the workspace.
+        /// (String) The creation time of the workspace.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -190,7 +190,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// The region of the workspace.
+        /// (String) The region of the workspace.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

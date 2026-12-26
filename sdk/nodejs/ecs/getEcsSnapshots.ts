@@ -192,12 +192,12 @@ export interface GetEcsSnapshotsArgs {
  */
 export interface GetEcsSnapshotsResult {
     /**
-     * The category of the snapshot.
+     * (String) The category of the snapshot.
      */
     readonly category?: string;
     readonly dryRun?: boolean;
     /**
-     * Indicates whether the snapshot was encrypted.
+     * (Bool) Indicates whether the snapshot was encrypted.
      */
     readonly encrypted?: boolean;
     /**
@@ -208,45 +208,45 @@ export interface GetEcsSnapshotsResult {
     readonly kmsKeyId?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Snapshot names.
+     * (List) A list of Snapshot names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group to which the snapshot belongs.
+     * (String) The ID of the resource group to which the snapshot belongs.
      */
     readonly resourceGroupId?: string;
     readonly snapshotLinkId?: string;
     /**
-     * The name of the snapshot.
+     * (String) The name of the snapshot.
      */
     readonly snapshotName?: string;
     /**
-     * The type of the snapshot.
+     * (String) The type of the snapshot.
      */
     readonly snapshotType?: string;
     /**
-     * A list of Ecs Snapshots. Each element contains the following attributes:
+     * A list of Ecs Snapshots.
      */
     readonly snapshots: outputs.ecs.GetEcsSnapshotsSnapshot[];
     /**
-     * The type of the source disk.
+     * (String) The type of the source disk.
      */
     readonly sourceDiskType?: string;
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      */
     readonly status?: string;
     /**
-     * The tags of the snapshot.
+     * (Map) The tags of the snapshot.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The type of the snapshot.
+     * (String) The type of the snapshot.
      */
     readonly type?: string;
     /**
-     * Indicates whether the snapshot was used to create images or cloud disks.
+     * (String) Indicates whether the snapshot was used to create images or cloud disks.
      */
     readonly usage?: string;
 }

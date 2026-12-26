@@ -23,6 +23,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.65.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. A reserved instance cannot be released and remains valid until it expires. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -71,6 +73,10 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Removing alicloud.ecs.ReservedInstance from your configuration
+ * 
+ * The alicloud.ecs.ReservedInstance resource allows you to manage your ReservedInstance, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the ReservedInstance.
+ * 
  * ## Import
  * 
  * reservedInstance can be imported using id, e.g.
@@ -83,42 +89,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/reservedInstance:ReservedInstance")
 public class ReservedInstance extends com.pulumi.resources.CustomResource {
     /**
-     * Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+     * (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
      * 
      */
     @Export(name="allocationStatus", refs={String.class}, tree="[0]")
     private Output<String> allocationStatus;
 
     /**
-     * @return Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+     * @return (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
      * 
      */
     public Output<String> allocationStatus() {
         return this.allocationStatus;
     }
     /**
-     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+     * The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> autoRenewPeriod;
 
     /**
-     * @return The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+     * @return The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
      * 
      */
     public Output<Integer> autoRenewPeriod() {
         return this.autoRenewPeriod;
     }
     /**
-     * The time when the reserved instance was created.
+     * (String) The time when the reserved instance was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the reserved instance was created.
+     * @return (String) The time when the reserved instance was created.
      * 
      */
     public Output<String> createTime() {
@@ -139,14 +145,14 @@ public class ReservedInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The time when the reserved instance expires.
+     * (String) The time when the reserved instance expires.
      * 
      */
     @Export(name="expiredTime", refs={String.class}, tree="[0]")
     private Output<String> expiredTime;
 
     /**
-     * @return The time when the reserved instance expires.
+     * @return (String) The time when the reserved instance expires.
      * 
      */
     public Output<String> expiredTime() {
@@ -232,7 +238,9 @@ public class ReservedInstance extends com.pulumi.resources.CustomResource {
         return this.operationLocks;
     }
     /**
-     * The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+     * The validity period of the reserved instance. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
      * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
      * - When `periodUnit` is `Month`, Valid values: `1`.
      * 
@@ -241,7 +249,9 @@ public class ReservedInstance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+     * @return The validity period of the reserved instance. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
      * - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
      * - When `periodUnit` is `Month`, Valid values: `1`.
      * 
@@ -250,28 +260,32 @@ public class ReservedInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+     * The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodUnit;
 
     /**
-     * @return The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+     * @return The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+     * 
+     * &gt; **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
      * 
      */
     public Output<Optional<String>> periodUnit() {
         return Codegen.optional(this.periodUnit);
     }
     /**
-     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+     * The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
     private Output<String> platform;
 
     /**
-     * @return The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+     * @return The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
      * 
      */
     public Output<String> platform() {
@@ -320,42 +334,42 @@ public class ReservedInstance extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+     * Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
      * 
      */
     @Export(name="scope", refs={String.class}, tree="[0]")
     private Output<String> scope;
 
     /**
-     * @return Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+     * @return Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
      * 
      */
     public Output<String> scope() {
         return this.scope;
     }
     /**
-     * The time when the reserved instance took effect.
+     * (String) The time when the reserved instance took effect.
      * 
      */
     @Export(name="startTime", refs={String.class}, tree="[0]")
     private Output<String> startTime;
 
     /**
-     * @return The time when the reserved instance took effect.
+     * @return (String) The time when the reserved instance took effect.
      * 
      */
     public Output<String> startTime() {
         return this.startTime;
     }
     /**
-     * The status of the reserved instance.
+     * (String) The status of the reserved instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the reserved instance.
+     * @return (String) The status of the reserved instance.
      * 
      */
     public Output<String> status() {

@@ -91,7 +91,7 @@ type GetDedicatedHostsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The ID of the resource group to which the ECS Dedicated Host belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -101,30 +101,30 @@ type GetDedicatedHostsArgs struct {
 
 // A collection of values returned by getDedicatedHosts.
 type GetDedicatedHostsResult struct {
-	// ID of the ECS Dedicated Host.
+	// (String) ID of the ECS Dedicated Host.
 	DedicatedHostId *string `pulumi:"dedicatedHostId"`
-	// The name of the dedicated host.
+	// (String) The name of the dedicated host.
 	DedicatedHostName *string `pulumi:"dedicatedHostName"`
-	// The type of the dedicated host.
+	// (String) The type of the dedicated host.
 	DedicatedHostType *string `pulumi:"dedicatedHostType"`
-	// A list of ECS Dedicated Hosts. Each element contains the following attributes:
+	// A list of ECS Dedicated Hosts.
 	Hosts []GetDedicatedHostsHost `pulumi:"hosts"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of ECS Dedicated Host names.
+	// (List) A list of ECS Dedicated Host names.
 	Names []string `pulumi:"names"`
-	// (Available since v1.123.1) The operation_locks. contains the following attribute:
+	// (Available since v1.123.1) The `operationLocks`.
 	OperationLocks []GetDedicatedHostsOperationLock `pulumi:"operationLocks"`
 	OutputFile     *string                          `pulumi:"outputFile"`
-	// The ID of the resource group to which the dedicated host belongs.
+	// (String) The ID of the resource group to which the dedicated host belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The service status of the dedicated host.
+	// (String) The service status of the dedicated host.
 	Status *string `pulumi:"status"`
-	// The tags of the dedicated host.
+	// (Map) The tags of the dedicated host.
 	Tags map[string]string `pulumi:"tags"`
-	// The zone id of the dedicated host.
+	// (String) The zone id of the dedicated host.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -151,7 +151,7 @@ type GetDedicatedHostsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The ID of the resource group to which the ECS Dedicated Host belongs.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+	// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -178,22 +178,22 @@ func (o GetDedicatedHostsResultOutput) ToGetDedicatedHostsResultOutputWithContex
 	return o
 }
 
-// ID of the ECS Dedicated Host.
+// (String) ID of the ECS Dedicated Host.
 func (o GetDedicatedHostsResultOutput) DedicatedHostId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.DedicatedHostId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the dedicated host.
+// (String) The name of the dedicated host.
 func (o GetDedicatedHostsResultOutput) DedicatedHostName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.DedicatedHostName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the dedicated host.
+// (String) The type of the dedicated host.
 func (o GetDedicatedHostsResultOutput) DedicatedHostType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.DedicatedHostType }).(pulumi.StringPtrOutput)
 }
 
-// A list of ECS Dedicated Hosts. Each element contains the following attributes:
+// A list of ECS Dedicated Hosts.
 func (o GetDedicatedHostsResultOutput) Hosts() GetDedicatedHostsHostArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) []GetDedicatedHostsHost { return v.Hosts }).(GetDedicatedHostsHostArrayOutput)
 }
@@ -211,12 +211,12 @@ func (o GetDedicatedHostsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ECS Dedicated Host names.
+// (List) A list of ECS Dedicated Host names.
 func (o GetDedicatedHostsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.123.1) The operation_locks. contains the following attribute:
+// (Available since v1.123.1) The `operationLocks`.
 func (o GetDedicatedHostsResultOutput) OperationLocks() GetDedicatedHostsOperationLockArrayOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) []GetDedicatedHostsOperationLock { return v.OperationLocks }).(GetDedicatedHostsOperationLockArrayOutput)
 }
@@ -225,22 +225,22 @@ func (o GetDedicatedHostsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the dedicated host belongs.
+// (String) The ID of the resource group to which the dedicated host belongs.
 func (o GetDedicatedHostsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The service status of the dedicated host.
+// (String) The service status of the dedicated host.
 func (o GetDedicatedHostsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the dedicated host.
+// (Map) The tags of the dedicated host.
 func (o GetDedicatedHostsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The zone id of the dedicated host.
+// (String) The zone id of the dedicated host.
 func (o GetDedicatedHostsResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDedicatedHostsResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

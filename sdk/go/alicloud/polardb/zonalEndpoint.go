@@ -140,27 +140,27 @@ type ZonalEndpoint struct {
 
 	// Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
 	AutoAddNewNodes pulumi.StringOutput `pulumi:"autoAddNewNodes"`
-	// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+	// (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
 	ConnectionPrefix pulumi.StringOutput `pulumi:"connectionPrefix"`
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
-	// referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+	// referenced from the `dbClusterNodesIds` attribute of `polardb.ZonalDbCluster`..
 	DbClusterNodesIds pulumi.StringMapOutput `pulumi:"dbClusterNodesIds"`
 	// The name of the endpoint.
 	DbEndpointDescription pulumi.StringPtrOutput `pulumi:"dbEndpointDescription"`
-	// The ID of the cluster endpoint.
+	// (String) The ID of the cluster endpoint.
 	DbEndpointId pulumi.StringOutput `pulumi:"dbEndpointId"`
 	// The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
 	EndpointConfig pulumi.StringMapOutput `pulumi:"endpointConfig"`
 	// Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
 	EndpointType pulumi.StringOutput `pulumi:"endpointType"`
-	// The network type of the endpoint address.
+	// The network type of the endpoint address. Valid values: `Private`.
 	NetType pulumi.StringOutput `pulumi:"netType"`
-	// Node id list for endpoint configuration.
+	// (Computed, Set) Node id list for endpoint configuration.
 	Nodes pulumi.StringArrayOutput `pulumi:"nodes"`
-	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
 	NodesKeys pulumi.StringArrayOutput `pulumi:"nodesKeys"`
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port pulumi.StringOutput `pulumi:"port"`
 	// Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
 	ReadWriteMode pulumi.StringPtrOutput `pulumi:"readWriteMode"`
@@ -208,27 +208,27 @@ func GetZonalEndpoint(ctx *pulumi.Context,
 type zonalEndpointState struct {
 	// Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
 	AutoAddNewNodes *string `pulumi:"autoAddNewNodes"`
-	// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+	// (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
 	// The Id of cluster that can run database.
 	DbClusterId *string `pulumi:"dbClusterId"`
-	// referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+	// referenced from the `dbClusterNodesIds` attribute of `polardb.ZonalDbCluster`..
 	DbClusterNodesIds map[string]string `pulumi:"dbClusterNodesIds"`
 	// The name of the endpoint.
 	DbEndpointDescription *string `pulumi:"dbEndpointDescription"`
-	// The ID of the cluster endpoint.
+	// (String) The ID of the cluster endpoint.
 	DbEndpointId *string `pulumi:"dbEndpointId"`
 	// The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
 	EndpointConfig map[string]string `pulumi:"endpointConfig"`
 	// Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
 	EndpointType *string `pulumi:"endpointType"`
-	// The network type of the endpoint address.
+	// The network type of the endpoint address. Valid values: `Private`.
 	NetType *string `pulumi:"netType"`
-	// Node id list for endpoint configuration.
+	// (Computed, Set) Node id list for endpoint configuration.
 	Nodes []string `pulumi:"nodes"`
-	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
 	NodesKeys []string `pulumi:"nodesKeys"`
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port *string `pulumi:"port"`
 	// Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
 	ReadWriteMode *string `pulumi:"readWriteMode"`
@@ -241,27 +241,27 @@ type zonalEndpointState struct {
 type ZonalEndpointState struct {
 	// Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
 	AutoAddNewNodes pulumi.StringPtrInput
-	// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+	// (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
 	ConnectionPrefix pulumi.StringPtrInput
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringPtrInput
-	// referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+	// referenced from the `dbClusterNodesIds` attribute of `polardb.ZonalDbCluster`..
 	DbClusterNodesIds pulumi.StringMapInput
 	// The name of the endpoint.
 	DbEndpointDescription pulumi.StringPtrInput
-	// The ID of the cluster endpoint.
+	// (String) The ID of the cluster endpoint.
 	DbEndpointId pulumi.StringPtrInput
 	// The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
 	EndpointConfig pulumi.StringMapInput
 	// Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
 	EndpointType pulumi.StringPtrInput
-	// The network type of the endpoint address.
+	// The network type of the endpoint address. Valid values: `Private`.
 	NetType pulumi.StringPtrInput
-	// Node id list for endpoint configuration.
+	// (Computed, Set) Node id list for endpoint configuration.
 	Nodes pulumi.StringArrayInput
-	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
 	NodesKeys pulumi.StringArrayInput
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port pulumi.StringPtrInput
 	// Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
 	ReadWriteMode pulumi.StringPtrInput
@@ -286,7 +286,7 @@ type zonalEndpointArgs struct {
 	AutoAddNewNodes *string `pulumi:"autoAddNewNodes"`
 	// The Id of cluster that can run database.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+	// referenced from the `dbClusterNodesIds` attribute of `polardb.ZonalDbCluster`..
 	DbClusterNodesIds map[string]string `pulumi:"dbClusterNodesIds"`
 	// The name of the endpoint.
 	DbEndpointDescription *string `pulumi:"dbEndpointDescription"`
@@ -294,9 +294,9 @@ type zonalEndpointArgs struct {
 	EndpointConfig map[string]string `pulumi:"endpointConfig"`
 	// Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
 	EndpointType *string `pulumi:"endpointType"`
-	// The network type of the endpoint address.
+	// The network type of the endpoint address. Valid values: `Private`.
 	NetType *string `pulumi:"netType"`
-	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
 	NodesKeys []string `pulumi:"nodesKeys"`
 	// Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
 	ReadWriteMode *string `pulumi:"readWriteMode"`
@@ -312,7 +312,7 @@ type ZonalEndpointArgs struct {
 	AutoAddNewNodes pulumi.StringPtrInput
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringInput
-	// referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+	// referenced from the `dbClusterNodesIds` attribute of `polardb.ZonalDbCluster`..
 	DbClusterNodesIds pulumi.StringMapInput
 	// The name of the endpoint.
 	DbEndpointDescription pulumi.StringPtrInput
@@ -320,9 +320,9 @@ type ZonalEndpointArgs struct {
 	EndpointConfig pulumi.StringMapInput
 	// Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
 	EndpointType pulumi.StringPtrInput
-	// The network type of the endpoint address.
+	// The network type of the endpoint address. Valid values: `Private`.
 	NetType pulumi.StringPtrInput
-	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+	// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
 	NodesKeys pulumi.StringArrayInput
 	// Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
 	ReadWriteMode pulumi.StringPtrInput
@@ -424,7 +424,7 @@ func (o ZonalEndpointOutput) AutoAddNewNodes() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringOutput { return v.AutoAddNewNodes }).(pulumi.StringOutput)
 }
 
-// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
+// (Computed, String) Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
 func (o ZonalEndpointOutput) ConnectionPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringOutput { return v.ConnectionPrefix }).(pulumi.StringOutput)
 }
@@ -434,7 +434,7 @@ func (o ZonalEndpointOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringOutput { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
+// referenced from the `dbClusterNodesIds` attribute of `polardb.ZonalDbCluster`..
 func (o ZonalEndpointOutput) DbClusterNodesIds() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringMapOutput { return v.DbClusterNodesIds }).(pulumi.StringMapOutput)
 }
@@ -444,7 +444,7 @@ func (o ZonalEndpointOutput) DbEndpointDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringPtrOutput { return v.DbEndpointDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the cluster endpoint.
+// (String) The ID of the cluster endpoint.
 func (o ZonalEndpointOutput) DbEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringOutput { return v.DbEndpointId }).(pulumi.StringOutput)
 }
@@ -459,22 +459,22 @@ func (o ZonalEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringOutput { return v.EndpointType }).(pulumi.StringOutput)
 }
 
-// The network type of the endpoint address.
+// The network type of the endpoint address. Valid values: `Private`.
 func (o ZonalEndpointOutput) NetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringOutput { return v.NetType }).(pulumi.StringOutput)
 }
 
-// Node id list for endpoint configuration.
+// (Computed, Set) Node id list for endpoint configuration.
 func (o ZonalEndpointOutput) Nodes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringArrayOutput { return v.Nodes }).(pulumi.StringArrayOutput)
 }
 
-// The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
+// The list of backend nodes for the endpoint, with the attribute values derived from the map key of `dbClusterNodesIds`.
 func (o ZonalEndpointOutput) NodesKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringArrayOutput { return v.NodesKeys }).(pulumi.StringArrayOutput)
 }
 
-// Port of the specified endpoint. Valid values: 3000 to 5999.
+// (Computed, String) Port of the specified endpoint. Valid values: `3000` to `5999`.
 func (o ZonalEndpointOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZonalEndpoint) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }

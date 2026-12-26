@@ -54,7 +54,7 @@ class GetServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -77,7 +77,7 @@ def get_service(enable: Optional[_builtins.str] = None,
 
     For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
 
-    > **NOTE:** Available in v1.97.0+
+    > **NOTE:** Available since v1.97.0+
 
     ## Example Usage
 
@@ -89,7 +89,7 @@ def get_service(enable: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
            
            > **NOTE:** Setting `enable = "On"` to open the Table Staore service that means you have read and agreed the [Table Staore Terms of Service](https://help.aliyun.com/document_detail/34908.html). The service can not closed once it is opened.
     """
@@ -109,7 +109,7 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
 
     For information about Table Staore and how to use it, see [What is Table Staore](https://www.alibabacloud.com/help/product/27278.htm).
 
-    > **NOTE:** Available in v1.97.0+
+    > **NOTE:** Available since v1.97.0+
 
     ## Example Usage
 
@@ -121,7 +121,7 @@ def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+    :param _builtins.str enable: Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
            
            > **NOTE:** Setting `enable = "On"` to open the Table Staore service that means you have read and agreed the [Table Staore Terms of Service](https://help.aliyun.com/document_detail/34908.html). The service can not closed once it is opened.
     """

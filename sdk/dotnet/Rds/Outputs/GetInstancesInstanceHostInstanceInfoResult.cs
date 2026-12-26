@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetInstancesInstanceHostInstanceInfoResult
     {
         /// <summary>
-        /// The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the secondary instance completed the synchronization of data from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string DataSyncTime;
         /// <summary>
-        /// The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the secondary instance received logs from the primary instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string LogSyncTime;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string NodeId;
         /// <summary>
-        /// The type of the node.
+        /// (String) The type of the node.
         /// </summary>
         public readonly string NodeType;
         /// <summary>
-        /// The region ID of the instance.
+        /// (String) The region ID of the instance.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The synchronization status.
+        /// (String) The synchronization status.
         /// </summary>
         public readonly string SyncStatus;
         /// <summary>
-        /// The ID of the zone.
+        /// (String) The ID of the zone.
         /// </summary>
         public readonly string ZoneId;
 

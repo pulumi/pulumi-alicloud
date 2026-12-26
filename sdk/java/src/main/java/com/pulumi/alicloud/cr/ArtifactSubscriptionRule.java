@@ -132,28 +132,28 @@ public class ArtifactSubscriptionRule extends com.pulumi.resources.CustomResourc
         return Codegen.optional(this.accelerate);
     }
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Export(name="artifactSubscriptionRuleId", refs={String.class}, tree="[0]")
     private Output<String> artifactSubscriptionRuleId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Output<String> artifactSubscriptionRuleId() {
         return this.artifactSubscriptionRuleId;
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -174,14 +174,14 @@ public class ArtifactSubscriptionRule extends com.pulumi.resources.CustomResourc
         return this.instanceId;
     }
     /**
-     * Modification time.
+     * (String) Modification time.
      * 
      */
     @Export(name="modifiedTime", refs={String.class}, tree="[0]")
     private Output<String> modifiedTime;
 
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     public Output<String> modifiedTime() {
@@ -244,14 +244,14 @@ public class ArtifactSubscriptionRule extends com.pulumi.resources.CustomResourc
         return this.repoName;
     }
     /**
-     * Source domain.
+     * (String) Source domain.
      * 
      */
     @Export(name="sourceDomain", refs={String.class}, tree="[0]")
     private Output<String> sourceDomain;
 
     /**
-     * @return Source domain.
+     * @return (String) Source domain.
      * 
      */
     public Output<String> sourceDomain() {

@@ -33,18 +33,19 @@ class ZoneRecordArgs:
         """
         The set of arguments for constructing a ZoneRecord resource.
 
-        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
         :param pulumi.Input[_builtins.str] value: The value of the Private Zone Record.
         :param pulumi.Input[_builtins.str] zone_id: The name of the Private Zone Record.
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] status: Resolve record status. Value:
-               - ENABLE: enable resolution.
-               - DISABLE: pause parsing.
+        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record. This parameter conflicts with `rr`.
+        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record. This parameter conflicts with `resource_record`.
+        :param pulumi.Input[_builtins.str] status: Resolve record status. Default value: `ENABLE`. Supported values:
+               - `ENABLE`: enable resolution.
+               - `DISABLE`: pause parsing.
         :param pulumi.Input[_builtins.int] ttl: The ttl of the Private Zone Record. Default to `60`.
+        :param pulumi.Input[_builtins.str] user_client_ip: The user client ip of the Private Zone Record.
         """
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -73,7 +74,7 @@ class ZoneRecordArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
         """
         return pulumi.get(self, "type")
 
@@ -121,7 +122,7 @@ class ZoneRecordArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         """
         return pulumi.get(self, "priority")
 
@@ -146,7 +147,7 @@ class ZoneRecordArgs:
     @_utilities.deprecated("""Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.""")
     def resource_record(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource record of the Private Zone Record.
+        The resource record of the Private Zone Record. This parameter conflicts with `rr`.
         """
         return pulumi.get(self, "resource_record")
 
@@ -158,7 +159,7 @@ class ZoneRecordArgs:
     @pulumi.getter
     def rr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The rr of the Private Zone Record.
+        The rr of the Private Zone Record. This parameter conflicts with `resource_record`.
         """
         return pulumi.get(self, "rr")
 
@@ -170,9 +171,9 @@ class ZoneRecordArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resolve record status. Value:
-        - ENABLE: enable resolution.
-        - DISABLE: pause parsing.
+        Resolve record status. Default value: `ENABLE`. Supported values:
+        - `ENABLE`: enable resolution.
+        - `DISABLE`: pause parsing.
         """
         return pulumi.get(self, "status")
 
@@ -195,6 +196,9 @@ class ZoneRecordArgs:
     @_builtins.property
     @pulumi.getter(name="userClientIp")
     def user_client_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The user client ip of the Private Zone Record.
+        """
         return pulumi.get(self, "user_client_ip")
 
     @user_client_ip.setter
@@ -221,16 +225,17 @@ class _ZoneRecordState:
         Input properties used for looking up and filtering ZoneRecord resources.
 
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
-        :param pulumi.Input[_builtins.str] record_id: The Private Zone Record ID.
+        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
+        :param pulumi.Input[_builtins.str] record_id: (String) The Private Zone Record ID.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] status: Resolve record status. Value:
-               - ENABLE: enable resolution.
-               - DISABLE: pause parsing.
+        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record. This parameter conflicts with `rr`.
+        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record. This parameter conflicts with `resource_record`.
+        :param pulumi.Input[_builtins.str] status: Resolve record status. Default value: `ENABLE`. Supported values:
+               - `ENABLE`: enable resolution.
+               - `DISABLE`: pause parsing.
         :param pulumi.Input[_builtins.int] ttl: The ttl of the Private Zone Record. Default to `60`.
-        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+        :param pulumi.Input[_builtins.str] user_client_ip: The user client ip of the Private Zone Record.
         :param pulumi.Input[_builtins.str] value: The value of the Private Zone Record.
         :param pulumi.Input[_builtins.str] zone_id: The name of the Private Zone Record.
         """
@@ -278,7 +283,7 @@ class _ZoneRecordState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         """
         return pulumi.get(self, "priority")
 
@@ -290,7 +295,7 @@ class _ZoneRecordState:
     @pulumi.getter(name="recordId")
     def record_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Private Zone Record ID.
+        (String) The Private Zone Record ID.
         """
         return pulumi.get(self, "record_id")
 
@@ -315,7 +320,7 @@ class _ZoneRecordState:
     @_utilities.deprecated("""Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.""")
     def resource_record(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource record of the Private Zone Record.
+        The resource record of the Private Zone Record. This parameter conflicts with `rr`.
         """
         return pulumi.get(self, "resource_record")
 
@@ -327,7 +332,7 @@ class _ZoneRecordState:
     @pulumi.getter
     def rr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The rr of the Private Zone Record.
+        The rr of the Private Zone Record. This parameter conflicts with `resource_record`.
         """
         return pulumi.get(self, "rr")
 
@@ -339,9 +344,9 @@ class _ZoneRecordState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resolve record status. Value:
-        - ENABLE: enable resolution.
-        - DISABLE: pause parsing.
+        Resolve record status. Default value: `ENABLE`. Supported values:
+        - `ENABLE`: enable resolution.
+        - `DISABLE`: pause parsing.
         """
         return pulumi.get(self, "status")
 
@@ -365,7 +370,7 @@ class _ZoneRecordState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
         """
         return pulumi.get(self, "type")
 
@@ -376,6 +381,9 @@ class _ZoneRecordState:
     @_builtins.property
     @pulumi.getter(name="userClientIp")
     def user_client_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The user client ip of the Private Zone Record.
+        """
         return pulumi.get(self, "user_client_ip")
 
     @user_client_ip.setter
@@ -430,6 +438,8 @@ class ZoneRecord(pulumi.CustomResource):
 
         > **NOTE:** Terraform will auto Create a Private Zone Record while it uses `pvtz.ZoneRecord` to build a Private Zone Record resource.
 
+        > **NOTE:** Available since v1.13.0.
+
         ## Example Usage
 
         Basic Usage
@@ -438,12 +448,27 @@ class ZoneRecord(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        zone = alicloud.pvtz.Zone("zone", zone_name="foo.test.com")
+        zone = alicloud.pvtz.Zone("zone", zone_name="terraform-example.com")
         foo = alicloud.pvtz.ZoneRecord("foo",
             zone_id=zone.id,
             rr="www",
             type="CNAME",
             value="bbb.test.com",
+            ttl=60)
+        ```
+
+        AAAA (IPv6) Record
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        zone = alicloud.pvtz.Zone("zone", zone_name="terraform-example-aaaa.com")
+        foo = alicloud.pvtz.ZoneRecord("foo",
+            zone_id=zone.id,
+            rr="www",
+            type="AAAA",
+            value="2001:db8::1",
             ttl=60)
         ```
 
@@ -461,15 +486,16 @@ class ZoneRecord(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] status: Resolve record status. Value:
-               - ENABLE: enable resolution.
-               - DISABLE: pause parsing.
+        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record. This parameter conflicts with `rr`.
+        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record. This parameter conflicts with `resource_record`.
+        :param pulumi.Input[_builtins.str] status: Resolve record status. Default value: `ENABLE`. Supported values:
+               - `ENABLE`: enable resolution.
+               - `DISABLE`: pause parsing.
         :param pulumi.Input[_builtins.int] ttl: The ttl of the Private Zone Record. Default to `60`.
-        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+        :param pulumi.Input[_builtins.str] user_client_ip: The user client ip of the Private Zone Record.
         :param pulumi.Input[_builtins.str] value: The value of the Private Zone Record.
         :param pulumi.Input[_builtins.str] zone_id: The name of the Private Zone Record.
         """
@@ -484,6 +510,8 @@ class ZoneRecord(pulumi.CustomResource):
 
         > **NOTE:** Terraform will auto Create a Private Zone Record while it uses `pvtz.ZoneRecord` to build a Private Zone Record resource.
 
+        > **NOTE:** Available since v1.13.0.
+
         ## Example Usage
 
         Basic Usage
@@ -492,12 +520,27 @@ class ZoneRecord(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        zone = alicloud.pvtz.Zone("zone", zone_name="foo.test.com")
+        zone = alicloud.pvtz.Zone("zone", zone_name="terraform-example.com")
         foo = alicloud.pvtz.ZoneRecord("foo",
             zone_id=zone.id,
             rr="www",
             type="CNAME",
             value="bbb.test.com",
+            ttl=60)
+        ```
+
+        AAAA (IPv6) Record
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        zone = alicloud.pvtz.Zone("zone", zone_name="terraform-example-aaaa.com")
+        foo = alicloud.pvtz.ZoneRecord("foo",
+            zone_id=zone.id,
+            rr="www",
+            type="AAAA",
+            value="2001:db8::1",
             ttl=60)
         ```
 
@@ -595,16 +638,17 @@ class ZoneRecord(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] lang: User language.
-        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
-        :param pulumi.Input[_builtins.str] record_id: The Private Zone Record ID.
+        :param pulumi.Input[_builtins.int] priority: The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
+        :param pulumi.Input[_builtins.str] record_id: (String) The Private Zone Record ID.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record.
-        :param pulumi.Input[_builtins.str] status: Resolve record status. Value:
-               - ENABLE: enable resolution.
-               - DISABLE: pause parsing.
+        :param pulumi.Input[_builtins.str] resource_record: The resource record of the Private Zone Record. This parameter conflicts with `rr`.
+        :param pulumi.Input[_builtins.str] rr: The rr of the Private Zone Record. This parameter conflicts with `resource_record`.
+        :param pulumi.Input[_builtins.str] status: Resolve record status. Default value: `ENABLE`. Supported values:
+               - `ENABLE`: enable resolution.
+               - `DISABLE`: pause parsing.
         :param pulumi.Input[_builtins.int] ttl: The ttl of the Private Zone Record. Default to `60`.
-        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        :param pulumi.Input[_builtins.str] type: The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+        :param pulumi.Input[_builtins.str] user_client_ip: The user client ip of the Private Zone Record.
         :param pulumi.Input[_builtins.str] value: The value of the Private Zone Record.
         :param pulumi.Input[_builtins.str] zone_id: The name of the Private Zone Record.
         """
@@ -668,7 +712,7 @@ class ZoneRecord(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+        The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
         """
         return pulumi.get(self, "priority")
 
@@ -676,7 +720,7 @@ class ZoneRecord(pulumi.CustomResource):
     @pulumi.getter(name="recordId")
     def record_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Private Zone Record ID.
+        (String) The Private Zone Record ID.
         """
         return pulumi.get(self, "record_id")
 
@@ -693,7 +737,7 @@ class ZoneRecord(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.""")
     def resource_record(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource record of the Private Zone Record.
+        The resource record of the Private Zone Record. This parameter conflicts with `rr`.
         """
         return pulumi.get(self, "resource_record")
 
@@ -701,7 +745,7 @@ class ZoneRecord(pulumi.CustomResource):
     @pulumi.getter
     def rr(self) -> pulumi.Output[_builtins.str]:
         """
-        The rr of the Private Zone Record.
+        The rr of the Private Zone Record. This parameter conflicts with `resource_record`.
         """
         return pulumi.get(self, "rr")
 
@@ -709,9 +753,9 @@ class ZoneRecord(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Resolve record status. Value:
-        - ENABLE: enable resolution.
-        - DISABLE: pause parsing.
+        Resolve record status. Default value: `ENABLE`. Supported values:
+        - `ENABLE`: enable resolution.
+        - `DISABLE`: pause parsing.
         """
         return pulumi.get(self, "status")
 
@@ -727,13 +771,16 @@ class ZoneRecord(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+        The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="userClientIp")
     def user_client_ip(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The user client ip of the Private Zone Record.
+        """
         return pulumi.get(self, "user_client_ip")
 
     @_builtins.property

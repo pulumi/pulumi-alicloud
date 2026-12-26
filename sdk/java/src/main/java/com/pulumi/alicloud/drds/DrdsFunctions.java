@@ -19,10 +19,10 @@ import java.util.concurrent.CompletableFuture;
 
 public final class DrdsFunctions {
     /**
-     * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+     * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
      * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
      * 
-     * &gt; **NOTE:** Available in 1.35.0+.
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -43,18 +43,18 @@ public final class DrdsFunctions {
      * import java.nio.file.Paths;
      * 
      * public class App }{{@code
-     *    public static void main(String[] args) }{{@code
-     *        Pulumi.run(App::stack);
-     *    }}{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
      * 
-     *    public static void stack(Context ctx) }{{@code
-     *        final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
-     *            .nameRegex("drds-}&#92;&#92;{@code d+")
-     *            .ids("drdsabc123456")
-     *            .build());
+     *     public static void stack(Context ctx) }{{@code
+     *         final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
+     *             .nameRegex("drds-}&#92;&#92;{@code d+")
+     *             .ids("drdsabc123456")
+     *             .build());
      * 
-     *        ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
-     *    }}{@code
+     *         ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
+     *     }}{@code
      * }}{@code
      * }
      * </pre>
@@ -64,10 +64,10 @@ public final class DrdsFunctions {
         return getInstances(GetInstancesArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+     * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
      * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
      * 
-     * &gt; **NOTE:** Available in 1.35.0+.
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -88,18 +88,18 @@ public final class DrdsFunctions {
      * import java.nio.file.Paths;
      * 
      * public class App }{{@code
-     *    public static void main(String[] args) }{{@code
-     *        Pulumi.run(App::stack);
-     *    }}{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
      * 
-     *    public static void stack(Context ctx) }{{@code
-     *        final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
-     *            .nameRegex("drds-}&#92;&#92;{@code d+")
-     *            .ids("drdsabc123456")
-     *            .build());
+     *     public static void stack(Context ctx) }{{@code
+     *         final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
+     *             .nameRegex("drds-}&#92;&#92;{@code d+")
+     *             .ids("drdsabc123456")
+     *             .build());
      * 
-     *        ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
-     *    }}{@code
+     *         ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
+     *     }}{@code
      * }}{@code
      * }
      * </pre>
@@ -109,10 +109,10 @@ public final class DrdsFunctions {
         return getInstancesPlain(GetInstancesPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+     * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
      * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
      * 
-     * &gt; **NOTE:** Available in 1.35.0+.
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -133,18 +133,18 @@ public final class DrdsFunctions {
      * import java.nio.file.Paths;
      * 
      * public class App }{{@code
-     *    public static void main(String[] args) }{{@code
-     *        Pulumi.run(App::stack);
-     *    }}{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
      * 
-     *    public static void stack(Context ctx) }{{@code
-     *        final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
-     *            .nameRegex("drds-}&#92;&#92;{@code d+")
-     *            .ids("drdsabc123456")
-     *            .build());
+     *     public static void stack(Context ctx) }{{@code
+     *         final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
+     *             .nameRegex("drds-}&#92;&#92;{@code d+")
+     *             .ids("drdsabc123456")
+     *             .build());
      * 
-     *        ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
-     *    }}{@code
+     *         ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
+     *     }}{@code
      * }}{@code
      * }
      * </pre>
@@ -154,10 +154,10 @@ public final class DrdsFunctions {
         return getInstances(args, InvokeOptions.Empty);
     }
     /**
-     * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+     * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
      * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
      * 
-     * &gt; **NOTE:** Available in 1.35.0+.
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -178,18 +178,18 @@ public final class DrdsFunctions {
      * import java.nio.file.Paths;
      * 
      * public class App }{{@code
-     *    public static void main(String[] args) }{{@code
-     *        Pulumi.run(App::stack);
-     *    }}{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
      * 
-     *    public static void stack(Context ctx) }{{@code
-     *        final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
-     *            .nameRegex("drds-}&#92;&#92;{@code d+")
-     *            .ids("drdsabc123456")
-     *            .build());
+     *     public static void stack(Context ctx) }{{@code
+     *         final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
+     *             .nameRegex("drds-}&#92;&#92;{@code d+")
+     *             .ids("drdsabc123456")
+     *             .build());
      * 
-     *        ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
-     *    }}{@code
+     *         ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
+     *     }}{@code
      * }}{@code
      * }
      * </pre>
@@ -199,10 +199,10 @@ public final class DrdsFunctions {
         return getInstancesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+     * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
      * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
      * 
-     * &gt; **NOTE:** Available in 1.35.0+.
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -223,18 +223,18 @@ public final class DrdsFunctions {
      * import java.nio.file.Paths;
      * 
      * public class App }{{@code
-     *    public static void main(String[] args) }{{@code
-     *        Pulumi.run(App::stack);
-     *    }}{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
      * 
-     *    public static void stack(Context ctx) }{{@code
-     *        final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
-     *            .nameRegex("drds-}&#92;&#92;{@code d+")
-     *            .ids("drdsabc123456")
-     *            .build());
+     *     public static void stack(Context ctx) }{{@code
+     *         final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
+     *             .nameRegex("drds-}&#92;&#92;{@code d+")
+     *             .ids("drdsabc123456")
+     *             .build());
      * 
-     *        ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
-     *    }}{@code
+     *         ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
+     *     }}{@code
      * }}{@code
      * }
      * </pre>
@@ -244,10 +244,10 @@ public final class DrdsFunctions {
         return Deployment.getInstance().invoke("alicloud:drds/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+     * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
      * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
      * 
-     * &gt; **NOTE:** Available in 1.35.0+.
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -268,18 +268,18 @@ public final class DrdsFunctions {
      * import java.nio.file.Paths;
      * 
      * public class App }{{@code
-     *    public static void main(String[] args) }{{@code
-     *        Pulumi.run(App::stack);
-     *    }}{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
      * 
-     *    public static void stack(Context ctx) }{{@code
-     *        final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
-     *            .nameRegex("drds-}&#92;&#92;{@code d+")
-     *            .ids("drdsabc123456")
-     *            .build());
+     *     public static void stack(Context ctx) }{{@code
+     *         final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
+     *             .nameRegex("drds-}&#92;&#92;{@code d+")
+     *             .ids("drdsabc123456")
+     *             .build());
      * 
-     *        ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
-     *    }}{@code
+     *         ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
+     *     }}{@code
      * }}{@code
      * }
      * </pre>
@@ -289,10 +289,10 @@ public final class DrdsFunctions {
         return Deployment.getInstance().invoke("alicloud:drds/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * The `alicloud.drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+     * The `alicloud.drds.getInstances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
      * Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
      * 
-     * &gt; **NOTE:** Available in 1.35.0+.
+     * &gt; **NOTE:** Available since v1.35.0+.
      * 
      * ## Example Usage
      * 
@@ -313,18 +313,18 @@ public final class DrdsFunctions {
      * import java.nio.file.Paths;
      * 
      * public class App }{{@code
-     *    public static void main(String[] args) }{{@code
-     *        Pulumi.run(App::stack);
-     *    }}{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
      * 
-     *    public static void stack(Context ctx) }{{@code
-     *        final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
-     *            .nameRegex("drds-}&#92;&#92;{@code d+")
-     *            .ids("drdsabc123456")
-     *            .build());
+     *     public static void stack(Context ctx) }{{@code
+     *         final var drdsInstancesDs = DrdsFunctions.getInstances(GetInstancesArgs.builder()
+     *             .nameRegex("drds-}&#92;&#92;{@code d+")
+     *             .ids("drdsabc123456")
+     *             .build());
      * 
-     *        ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
-     *    }}{@code
+     *         ctx.export("firstDbInstanceId", drdsInstancesDs.instances()[0].id());
+     *     }}{@code
      * }}{@code
      * }
      * </pre>

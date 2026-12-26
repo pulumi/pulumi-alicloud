@@ -30,6 +30,11 @@ export type DnatEntry = import("./dnatEntry").DnatEntry;
 export const DnatEntry: typeof import("./dnatEntry").DnatEntry = null as any;
 utilities.lazyLoad(exports, ["DnatEntry"], () => require("./dnatEntry"));
 
+export { GetConsumerGroupsArgs, GetConsumerGroupsResult, GetConsumerGroupsOutputArgs } from "./getConsumerGroups";
+export const getConsumerGroups: typeof import("./getConsumerGroups").getConsumerGroups = null as any;
+export const getConsumerGroupsOutput: typeof import("./getConsumerGroups").getConsumerGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getConsumerGroups","getConsumerGroupsOutput"], () => require("./getConsumerGroups"));
+
 export { GetGroupsArgs, GetGroupsResult, GetGroupsOutputArgs } from "./getGroups";
 export const getGroups: typeof import("./getGroups").getGroups = null as any;
 export const getGroupsOutput: typeof import("./getGroups").getGroupsOutput = null as any;
@@ -39,6 +44,16 @@ export { GetInstancesArgs, GetInstancesResult, GetInstancesOutputArgs } from "./
 export const getInstances: typeof import("./getInstances").getInstances = null as any;
 export const getInstancesOutput: typeof import("./getInstances").getInstancesOutput = null as any;
 utilities.lazyLoad(exports, ["getInstances","getInstancesOutput"], () => require("./getInstances"));
+
+export { GetRocketMQInstancesArgs, GetRocketMQInstancesResult, GetRocketMQInstancesOutputArgs } from "./getRocketMQInstances";
+export const getRocketMQInstances: typeof import("./getRocketMQInstances").getRocketMQInstances = null as any;
+export const getRocketMQInstancesOutput: typeof import("./getRocketMQInstances").getRocketMQInstancesOutput = null as any;
+utilities.lazyLoad(exports, ["getRocketMQInstances","getRocketMQInstancesOutput"], () => require("./getRocketMQInstances"));
+
+export { GetRocketMQTopicsArgs, GetRocketMQTopicsResult, GetRocketMQTopicsOutputArgs } from "./getRocketMQTopics";
+export const getRocketMQTopics: typeof import("./getRocketMQTopics").getRocketMQTopics = null as any;
+export const getRocketMQTopicsOutput: typeof import("./getRocketMQTopics").getRocketMQTopicsOutput = null as any;
+utilities.lazyLoad(exports, ["getRocketMQTopics","getRocketMQTopicsOutput"], () => require("./getRocketMQTopics"));
 
 export { GetServiceArgs, GetServiceResult, GetServiceOutputArgs } from "./getService";
 export const getService: typeof import("./getService").getService = null as any;

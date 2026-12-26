@@ -38,7 +38,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "testacc"
+//			name := "terraform-example"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -94,7 +94,7 @@ type Snapshot struct {
 	RetentionDays pulumi.IntPtrOutput `pulumi:"retentionDays"`
 	// SnapshotName. It must be `2` to `128` characters in length and must start with a letter, but cannot start with `https://` or `https://`.
 	SnapshotName pulumi.StringPtrOutput `pulumi:"snapshotName"`
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -140,7 +140,7 @@ type snapshotState struct {
 	RetentionDays *int `pulumi:"retentionDays"`
 	// SnapshotName. It must be `2` to `128` characters in length and must start with a letter, but cannot start with `https://` or `https://`.
 	SnapshotName *string `pulumi:"snapshotName"`
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status *string `pulumi:"status"`
 }
 
@@ -154,7 +154,7 @@ type SnapshotState struct {
 	RetentionDays pulumi.IntPtrInput
 	// SnapshotName. It must be `2` to `128` characters in length and must start with a letter, but cannot start with `https://` or `https://`.
 	SnapshotName pulumi.StringPtrInput
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status pulumi.StringPtrInput
 }
 
@@ -301,7 +301,7 @@ func (o SnapshotOutput) SnapshotName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringPtrOutput { return v.SnapshotName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the snapshot.
+// (String) The status of the snapshot.
 func (o SnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

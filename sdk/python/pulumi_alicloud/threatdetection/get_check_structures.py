@@ -70,7 +70,7 @@ class GetCheckStructuresResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Check Structure IDs.
+        (List) A list of Check Structure IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -93,7 +93,7 @@ class GetCheckStructuresResult:
     @pulumi.getter
     def structures(self) -> Sequence['outputs.GetCheckStructuresStructureResult']:
         """
-        A list of Check Structure Entries. Each element contains the following attributes:
+        A list of Check Structure Entries.
         """
         return pulumi.get(self, "structures")
 

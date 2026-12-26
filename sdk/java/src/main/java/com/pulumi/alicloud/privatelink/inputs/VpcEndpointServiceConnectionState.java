@@ -18,18 +18,22 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
     public static final VpcEndpointServiceConnectionState Empty = new VpcEndpointServiceConnectionState();
 
     /**
-     * The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-     * 
-     * Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+     * The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+     * - NLB: `100` to `50000`.
+     * - ALB: `100` to `25000`.
+     * - CLB: `100` to `10240`; default `3072`.
+     * - GWLB: `100` to `25000`.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-     * 
-     * Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+     * @return The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+     * - NLB: `100` to `50000`.
+     * - ALB: `100` to `25000`.
+     * - CLB: `100` to `10240`; default `3072`.
+     * - GWLB: `100` to `25000`.
      * 
      */
     public Optional<Output<Integer>> bandwidth() {
@@ -67,6 +71,21 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
     }
 
     /**
+     * (Int) The owner ID of the endpoint.
+     * 
+     */
+    @Import(name="endpointOwnerId")
+    private @Nullable Output<Integer> endpointOwnerId;
+
+    /**
+     * @return (Int) The owner ID of the endpoint.
+     * 
+     */
+    public Optional<Output<Integer>> endpointOwnerId() {
+        return Optional.ofNullable(this.endpointOwnerId);
+    }
+
+    /**
      * The endpoint service ID.
      * 
      */
@@ -82,18 +101,39 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
     }
 
     /**
-     * The state of the endpoint connection.
+     * (String) The state of the endpoint connection.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the endpoint connection.
+     * @return (String) The state of the endpoint connection.
      * 
      */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
+    }
+
+    /**
+     * The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+     * - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+     * - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+     * - When the service resource is GWLB, only `Scalability` is supported.
+     * 
+     */
+    @Import(name="trafficControlMode")
+    private @Nullable Output<String> trafficControlMode;
+
+    /**
+     * @return The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+     * - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+     * - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+     * - When the service resource is GWLB, only `Scalability` is supported.
+     * 
+     */
+    public Optional<Output<String>> trafficControlMode() {
+        return Optional.ofNullable(this.trafficControlMode);
     }
 
     private VpcEndpointServiceConnectionState() {}
@@ -102,8 +142,10 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
         this.bandwidth = $.bandwidth;
         this.dryRun = $.dryRun;
         this.endpointId = $.endpointId;
+        this.endpointOwnerId = $.endpointOwnerId;
         this.serviceId = $.serviceId;
         this.status = $.status;
+        this.trafficControlMode = $.trafficControlMode;
     }
 
     public static Builder builder() {
@@ -125,9 +167,11 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param bandwidth The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-         * 
-         * Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+         * @param bandwidth The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+         * - NLB: `100` to `50000`.
+         * - ALB: `100` to `25000`.
+         * - CLB: `100` to `10240`; default `3072`.
+         * - GWLB: `100` to `25000`.
          * 
          * @return builder
          * 
@@ -138,9 +182,11 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param bandwidth The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-         * 
-         * Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+         * @param bandwidth The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+         * - NLB: `100` to `50000`.
+         * - ALB: `100` to `25000`.
+         * - CLB: `100` to `10240`; default `3072`.
+         * - GWLB: `100` to `25000`.
          * 
          * @return builder
          * 
@@ -192,6 +238,27 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
         }
 
         /**
+         * @param endpointOwnerId (Int) The owner ID of the endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endpointOwnerId(@Nullable Output<Integer> endpointOwnerId) {
+            $.endpointOwnerId = endpointOwnerId;
+            return this;
+        }
+
+        /**
+         * @param endpointOwnerId (Int) The owner ID of the endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endpointOwnerId(Integer endpointOwnerId) {
+            return endpointOwnerId(Output.of(endpointOwnerId));
+        }
+
+        /**
          * @param serviceId The endpoint service ID.
          * 
          * @return builder
@@ -213,7 +280,7 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param status The state of the endpoint connection.
+         * @param status (String) The state of the endpoint connection.
          * 
          * @return builder
          * 
@@ -224,13 +291,40 @@ public final class VpcEndpointServiceConnectionState extends com.pulumi.resource
         }
 
         /**
-         * @param status The state of the endpoint connection.
+         * @param status (String) The state of the endpoint connection.
          * 
          * @return builder
          * 
          */
         public Builder status(String status) {
             return status(Output.of(status));
+        }
+
+        /**
+         * @param trafficControlMode The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+         * - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+         * - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+         * - When the service resource is GWLB, only `Scalability` is supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trafficControlMode(@Nullable Output<String> trafficControlMode) {
+            $.trafficControlMode = trafficControlMode;
+            return this;
+        }
+
+        /**
+         * @param trafficControlMode The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+         * - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+         * - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+         * - When the service resource is GWLB, only `Scalability` is supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trafficControlMode(String trafficControlMode) {
+            return trafficControlMode(Output.of(trafficControlMode));
         }
 
         public VpcEndpointServiceConnectionState build() {

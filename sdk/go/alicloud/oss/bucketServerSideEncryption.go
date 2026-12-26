@@ -97,11 +97,11 @@ type BucketServerSideEncryption struct {
 
 	// The name of the bucket.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
 	KmsDataEncryption pulumi.StringPtrOutput `pulumi:"kmsDataEncryption"`
 	// The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
 	KmsMasterKeyId pulumi.StringPtrOutput `pulumi:"kmsMasterKeyId"`
-	// The server-side encryption method. Valid Values: KMS, AES256.
+	// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
 	SseAlgorithm pulumi.StringOutput `pulumi:"sseAlgorithm"`
 }
 
@@ -143,22 +143,22 @@ func GetBucketServerSideEncryption(ctx *pulumi.Context,
 type bucketServerSideEncryptionState struct {
 	// The name of the bucket.
 	Bucket *string `pulumi:"bucket"`
-	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
 	KmsDataEncryption *string `pulumi:"kmsDataEncryption"`
 	// The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
 	KmsMasterKeyId *string `pulumi:"kmsMasterKeyId"`
-	// The server-side encryption method. Valid Values: KMS, AES256.
+	// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
 	SseAlgorithm *string `pulumi:"sseAlgorithm"`
 }
 
 type BucketServerSideEncryptionState struct {
 	// The name of the bucket.
 	Bucket pulumi.StringPtrInput
-	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
 	KmsDataEncryption pulumi.StringPtrInput
 	// The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
 	KmsMasterKeyId pulumi.StringPtrInput
-	// The server-side encryption method. Valid Values: KMS, AES256.
+	// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
 	SseAlgorithm pulumi.StringPtrInput
 }
 
@@ -175,11 +175,11 @@ func BucketServerSideEncryptionExists(ctx *pulumi.Context,
 type bucketServerSideEncryptionArgs struct {
 	// The name of the bucket.
 	Bucket string `pulumi:"bucket"`
-	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
 	KmsDataEncryption *string `pulumi:"kmsDataEncryption"`
 	// The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
 	KmsMasterKeyId *string `pulumi:"kmsMasterKeyId"`
-	// The server-side encryption method. Valid Values: KMS, AES256.
+	// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
 	SseAlgorithm string `pulumi:"sseAlgorithm"`
 }
 
@@ -187,11 +187,11 @@ type bucketServerSideEncryptionArgs struct {
 type BucketServerSideEncryptionArgs struct {
 	// The name of the bucket.
 	Bucket pulumi.StringInput
-	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+	// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
 	KmsDataEncryption pulumi.StringPtrInput
 	// The CMK ID that must be specified when SSEAlgorithm is set to KMS and a specified CMK is used for encryption. In other cases, this element must be set to null.
 	KmsMasterKeyId pulumi.StringPtrInput
-	// The server-side encryption method. Valid Values: KMS, AES256.
+	// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
 	SseAlgorithm pulumi.StringInput
 }
 
@@ -287,7 +287,7 @@ func (o BucketServerSideEncryptionOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketServerSideEncryption) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
 func (o BucketServerSideEncryptionOutput) KmsDataEncryption() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketServerSideEncryption) pulumi.StringPtrOutput { return v.KmsDataEncryption }).(pulumi.StringPtrOutput)
 }
@@ -297,7 +297,7 @@ func (o BucketServerSideEncryptionOutput) KmsMasterKeyId() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v *BucketServerSideEncryption) pulumi.StringPtrOutput { return v.KmsMasterKeyId }).(pulumi.StringPtrOutput)
 }
 
-// The server-side encryption method. Valid Values: KMS, AES256.
+// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
 func (o BucketServerSideEncryptionOutput) SseAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketServerSideEncryption) pulumi.StringOutput { return v.SseAlgorithm }).(pulumi.StringOutput)
 }

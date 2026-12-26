@@ -121,7 +121,7 @@ export class ServiceMonitoringAgentProcess extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The ID of the process.
+     * (String) The ID of the process.
      */
     declare public /*out*/ readonly processId: pulumi.Output<string>;
     /**
@@ -177,7 +177,7 @@ export interface ServiceMonitoringAgentProcessState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the process.
+     * (String) The ID of the process.
      */
     processId?: pulumi.Input<string | undefined>;
     /**

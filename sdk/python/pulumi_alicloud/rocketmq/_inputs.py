@@ -46,7 +46,7 @@ class ConsumerGroupConsumeRetryPolicyArgsDict(TypedDict):
     """
     retry_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Consume retry policy.
+    Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
     """
 
 @pulumi.input_type
@@ -58,7 +58,7 @@ class ConsumerGroupConsumeRetryPolicyArgs:
         """
         :param pulumi.Input[_builtins.str] dead_letter_target_topic: The dead-letter topic. If the consumer fails to consume a message in an abnormal situation and the message is still unsuccessful after retrying, the message will be delivered to the dead letter Topic for subsequent business recovery or backtracking.
         :param pulumi.Input[_builtins.int] max_retry_times: Maximum number of retries.
-        :param pulumi.Input[_builtins.str] retry_policy: Consume retry policy.
+        :param pulumi.Input[_builtins.str] retry_policy: Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
         """
         if dead_letter_target_topic is not None:
             pulumi.set(__self__, "dead_letter_target_topic", dead_letter_target_topic)
@@ -95,7 +95,7 @@ class ConsumerGroupConsumeRetryPolicyArgs:
     @pulumi.getter(name="retryPolicy")
     def retry_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Consume retry policy.
+        Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
         """
         return pulumi.get(self, "retry_policy")
 
@@ -223,15 +223,15 @@ class RocketMQInstanceNetworkInfoArgs:
 class RocketMQInstanceNetworkInfoEndpointArgsDict(TypedDict):
     endpoint_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Access point type.
+    (String) Access point type.
     """
     endpoint_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Access point address.
+    (String) Access point address.
     """
     ip_white_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    White list of access addresses.
+    (List) White list of access addresses.
     """
 
 @pulumi.input_type
@@ -241,9 +241,9 @@ class RocketMQInstanceNetworkInfoEndpointArgs:
                  endpoint_url: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_white_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] endpoint_type: Access point type.
-        :param pulumi.Input[_builtins.str] endpoint_url: Access point address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_white_lists: White list of access addresses.
+        :param pulumi.Input[_builtins.str] endpoint_type: (String) Access point type.
+        :param pulumi.Input[_builtins.str] endpoint_url: (String) Access point address.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_white_lists: (List) White list of access addresses.
         """
         if endpoint_type is not None:
             pulumi.set(__self__, "endpoint_type", endpoint_type)
@@ -256,7 +256,7 @@ class RocketMQInstanceNetworkInfoEndpointArgs:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Access point type.
+        (String) Access point type.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -268,7 +268,7 @@ class RocketMQInstanceNetworkInfoEndpointArgs:
     @pulumi.getter(name="endpointUrl")
     def endpoint_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Access point address.
+        (String) Access point address.
         """
         return pulumi.get(self, "endpoint_url")
 
@@ -280,7 +280,7 @@ class RocketMQInstanceNetworkInfoEndpointArgs:
     @pulumi.getter(name="ipWhiteLists")
     def ip_white_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        White list of access addresses.
+        (List) White list of access addresses.
         """
         return pulumi.get(self, "ip_white_lists")
 
@@ -407,7 +407,7 @@ class RocketMQInstanceNetworkInfoVpcInfoArgsDict(TypedDict):
     """
     vswitches: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RocketMQInstanceNetworkInfoVpcInfoVswitchArgsDict']]]]]
     """
-    Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+    Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
     """
 
 @pulumi.input_type
@@ -421,7 +421,7 @@ class RocketMQInstanceNetworkInfoVpcInfoArgs:
         :param pulumi.Input[_builtins.str] vpc_id: Proprietary Network.
         :param pulumi.Input[_builtins.str] security_group_ids: Security group id.
         :param pulumi.Input[_builtins.str] vswitch_id: VPC switch id.
-        :param pulumi.Input[Sequence[pulumi.Input['RocketMQInstanceNetworkInfoVpcInfoVswitchArgs']]] vswitches: Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+        :param pulumi.Input[Sequence[pulumi.Input['RocketMQInstanceNetworkInfoVpcInfoVswitchArgs']]] vswitches: Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if security_group_ids is not None:
@@ -475,7 +475,7 @@ class RocketMQInstanceNetworkInfoVpcInfoArgs:
     @pulumi.getter
     def vswitches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RocketMQInstanceNetworkInfoVpcInfoVswitchArgs']]]]:
         """
-        Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+        Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
         """
         return pulumi.get(self, "vswitches")
 
@@ -520,7 +520,7 @@ class RocketMQInstanceProductInfoArgsDict(TypedDict):
     """
     auto_scaling: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    is open auto scaling.
+    is open auto scaling. If not specified, the value on the server side is retained.
     """
     message_retention_time: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -540,7 +540,7 @@ class RocketMQInstanceProductInfoArgsDict(TypedDict):
     """
     support_auto_scaling: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    is support auto scaling.
+    (Bool) is support auto scaling.
     """
     trace_on: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -560,12 +560,12 @@ class RocketMQInstanceProductInfoArgs:
                  trace_on: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] msg_process_spec: Message sending and receiving calculation specifications. For details about the upper limit for sending and receiving messages, see [Instance Specifications](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-specifications).
-        :param pulumi.Input[_builtins.bool] auto_scaling: is open auto scaling.
+        :param pulumi.Input[_builtins.bool] auto_scaling: is open auto scaling. If not specified, the value on the server side is retained.
         :param pulumi.Input[_builtins.int] message_retention_time: Duration of message retention. Unit: hours.  For the range of values, please refer to [Usage Limits](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/usage-limits)>Resource Quotas>Limitations on Message Retention.  The message storage in AlibabaCloud RocketMQ is fully implemented in a serverless and elastic manner, with charges based on the actual storage space. You can control the storage capacity of messages by adjusting the duration of message retention. For more information, please see [Storage Fees](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/storage-fees).
         :param pulumi.Input[_builtins.float] send_receive_ratio: message send receive ratio.  Value range: [0.05, 0.5].
         :param pulumi.Input[_builtins.bool] storage_encryption: Specifies whether to enable the encryption at rest feature. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] storage_secret_key: The key for encryption at rest.
-        :param pulumi.Input[_builtins.bool] support_auto_scaling: is support auto scaling.
+        :param pulumi.Input[_builtins.bool] support_auto_scaling: (Bool) is support auto scaling.
         :param pulumi.Input[_builtins.bool] trace_on: Whether to enable the message trace function. Valid values: `true`, `false`.
         """
         pulumi.set(__self__, "msg_process_spec", msg_process_spec)
@@ -600,7 +600,7 @@ class RocketMQInstanceProductInfoArgs:
     @pulumi.getter(name="autoScaling")
     def auto_scaling(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        is open auto scaling.
+        is open auto scaling. If not specified, the value on the server side is retained.
         """
         return pulumi.get(self, "auto_scaling")
 
@@ -660,7 +660,7 @@ class RocketMQInstanceProductInfoArgs:
     @pulumi.getter(name="supportAutoScaling")
     def support_auto_scaling(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        is support auto scaling.
+        (Bool) is support auto scaling.
         """
         return pulumi.get(self, "support_auto_scaling")
 
@@ -684,15 +684,15 @@ class RocketMQInstanceProductInfoArgs:
 class RocketMQInstanceSoftwareArgsDict(TypedDict):
     maintain_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Upgrade time period.
+    The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
     """
     software_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Software version.
+    (String) Software version.
     """
     upgrade_method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Upgrade method.
+    (String) Upgrade method.
     """
 
 @pulumi.input_type
@@ -702,10 +702,13 @@ class RocketMQInstanceSoftwareArgs:
                  software_version: pulumi.Input[Optional[_builtins.str]] = None,
                  upgrade_method: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] maintain_time: Upgrade time period.
-        :param pulumi.Input[_builtins.str] software_version: Software version.
-        :param pulumi.Input[_builtins.str] upgrade_method: Upgrade method.
+        :param pulumi.Input[_builtins.str] maintain_time: The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
+        :param pulumi.Input[_builtins.str] software_version: (String) Software version.
+        :param pulumi.Input[_builtins.str] upgrade_method: (String) Upgrade method.
         """
+        if maintain_time is not None:
+            warnings.warn("""The RocketMQ API has deprecated maintainTime. Remove maintain_time from configuration; existing state remains readable.""", DeprecationWarning)
+            pulumi.log.warn("""maintain_time is deprecated: The RocketMQ API has deprecated maintainTime. Remove maintain_time from configuration; existing state remains readable.""")
         if maintain_time is not None:
             pulumi.set(__self__, "maintain_time", maintain_time)
         if software_version is not None:
@@ -715,9 +718,10 @@ class RocketMQInstanceSoftwareArgs:
 
     @_builtins.property
     @pulumi.getter(name="maintainTime")
+    @_utilities.deprecated("""The RocketMQ API has deprecated maintainTime. Remove maintain_time from configuration; existing state remains readable.""")
     def maintain_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Upgrade time period.
+        The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
         """
         return pulumi.get(self, "maintain_time")
 
@@ -729,7 +733,7 @@ class RocketMQInstanceSoftwareArgs:
     @pulumi.getter(name="softwareVersion")
     def software_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Software version.
+        (String) Software version.
         """
         return pulumi.get(self, "software_version")
 
@@ -741,7 +745,7 @@ class RocketMQInstanceSoftwareArgs:
     @pulumi.getter(name="upgradeMethod")
     def upgrade_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Upgrade method.
+        (String) Upgrade method.
         """
         return pulumi.get(self, "upgrade_method")
 

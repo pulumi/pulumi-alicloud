@@ -20,7 +20,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
      * 
      * The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
      * 
-     * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+     * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
      * 
      */
     @Import(name="resourceId")
@@ -31,7 +31,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
      * 
      * The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
      * 
-     * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+     * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
      * 
      */
     public Optional<Output<String>> resourceId() {
@@ -45,7 +45,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
      * 
      * For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
      * 
-     * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+     * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
      * 
      */
     @Import(name="resourceType")
@@ -58,7 +58,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
      * 
      * For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
      * 
-     * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+     * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
      * 
      */
     public Optional<Output<String>> resourceType() {
@@ -95,7 +95,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
          * 
          * The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
          * 
-         * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+         * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
          * 
          * The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
          * 
-         * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+         * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
          * 
          * For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
          * 
-         * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+         * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class ResourceShareResourceArgs extends com.pulumi.resources.Resour
          * 
          * For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
          * 
-         * &gt; **NOTE:**  &#39;Resources.N.ResourceId&#39; and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
+         * &gt; **NOTE:**  `Resources.N.ResourceId` and&#39;resources. N.ResourceType&#39; appear in pairs and need to be set at the same time.
          * 
          * @return builder
          * 

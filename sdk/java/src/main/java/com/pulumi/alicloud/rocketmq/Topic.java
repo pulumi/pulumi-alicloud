@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
  * 
  * For more information about how to use it, see [RocketMQ Topic Management API](https://www.alibabacloud.com/help/doc-detail/29591.html).
  * 
- * &gt; **NOTE:** Available in 1.53.0+
+ * &gt; **NOTE:** Available since v1.53.0+.
  * 
  * ## Example Usage
  * 
@@ -106,14 +106,14 @@ public class Topic extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+     * The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
      * 
      */
     @Export(name="messageType", refs={Integer.class}, tree="[0]")
     private Output<Integer> messageType;
 
     /**
-     * @return The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+     * @return The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
      * 
      */
     public Output<Integer> messageType() {
@@ -173,7 +173,7 @@ public class Topic extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * Replaced by `topicName` after version 1.97.0.
+     * Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
      * 
      * @deprecated Field &#39;topic&#39; has been deprecated from version 1.97.0. Use &#39;topic_name&#39; instead.
      * 
@@ -183,21 +183,21 @@ public class Topic extends com.pulumi.resources.CustomResource {
     private Output<String> topic;
 
     /**
-     * @return Replaced by `topicName` after version 1.97.0.
+     * @return Replaced by `topicName` after version 1.97.0. This parameter conflicts with `topicName`.
      * 
      */
     public Output<String> topic() {
         return this.topic;
     }
     /**
-     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with &#39;GID&#39; or &#39;CID&#39;. The length cannot exceed 64 characters.
+     * Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
      * 
      */
     @Export(name="topicName", refs={String.class}, tree="[0]")
     private Output<String> topicName;
 
     /**
-     * @return Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with &#39;GID&#39; or &#39;CID&#39;. The length cannot exceed 64 characters.
+     * @return Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
      * 
      */
     public Output<String> topicName() {

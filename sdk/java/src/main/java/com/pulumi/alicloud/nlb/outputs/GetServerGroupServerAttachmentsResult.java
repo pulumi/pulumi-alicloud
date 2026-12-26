@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServerGroupServerAttachmentsResult {
     /**
-     * @return A list of Nlb Server Group Server Attachments. Each element contains the following attributes:
+     * @return A list of Nlb Server Group Server Attachments.
      * 
      */
     private List<GetServerGroupServerAttachmentsAttachment> attachments;
@@ -27,7 +27,7 @@ public final class GetServerGroupServerAttachmentsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the server group.
+     * @return (String) The ID of the server group.
      * 
      */
     private @Nullable String serverGroupId;
@@ -36,7 +36,7 @@ public final class GetServerGroupServerAttachmentsResult {
 
     private GetServerGroupServerAttachmentsResult() {}
     /**
-     * @return A list of Nlb Server Group Server Attachments. Each element contains the following attributes:
+     * @return A list of Nlb Server Group Server Attachments.
      * 
      */
     public List<GetServerGroupServerAttachmentsAttachment> attachments() {
@@ -56,7 +56,7 @@ public final class GetServerGroupServerAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the server group.
+     * @return (String) The ID of the server group.
      * 
      */
     public Optional<String> serverGroupId() {

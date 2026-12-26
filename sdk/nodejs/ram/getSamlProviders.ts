@@ -71,12 +71,12 @@ export interface GetSamlProvidersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of SAML Provider names.
+     * (List) A list of SAML Provider names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Ram Saml Providers. Each element contains the following attributes:
+     * A list of Ram Saml Providers.
      */
     readonly providers: outputs.ram.GetSamlProvidersProvider[];
 }

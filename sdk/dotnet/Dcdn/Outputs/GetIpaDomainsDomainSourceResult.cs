@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetIpaDomainsDomainSourceResult
     {
         /// <summary>
-        /// The address of the origin server.
+        /// (String) The address of the origin server.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The custom port.
+        /// (Int) The custom port.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The priority of the origin server if multiple origin servers are specified.
+        /// (String) The priority of the origin server if multiple origin servers are specified.
         /// </summary>
         public readonly string Priority;
         /// <summary>
-        /// The type of the origin server.
+        /// (String) The type of the origin server.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The weight of the origin server if multiple origin servers are specified.
+        /// (Int) The weight of the origin server if multiple origin servers are specified.
         /// </summary>
         public readonly int Weight;
 

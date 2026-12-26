@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Dms.Outputs
     public sealed class GetEnterpriseDatabasesDatabaseResult
     {
         /// <summary>
-        /// The name of the Database Directory.&gt; PG Series databases will display the database name.
+        /// (String) The name of the Database Directory.&gt; PG Series databases will display the database name.
         /// </summary>
         public readonly string CatalogName;
         /// <summary>
-        /// The ID of the physical library.
+        /// (String) The ID of the physical library.
         /// </summary>
         public readonly string DatabaseId;
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         public readonly string DbType;
         /// <summary>
-        /// The DBA user ID of the target database.
+        /// (String) The DBA user ID of the target database.
         /// </summary>
         public readonly string DbaId;
         /// <summary>
-        /// The DBA nickname of the target Library.
+        /// (String) The DBA nickname of the target Library.
         /// </summary>
         public readonly string DbaName;
         /// <summary>
-        /// Database encoding.
+        /// (String) Database encoding.
         /// </summary>
         public readonly string Encoding;
         /// <summary>
-        /// The environment type of the database.
+        /// (String) The environment type of the database.
         /// </summary>
         public readonly string EnvType;
         /// <summary>
-        /// The database connection address.
+        /// (String) The database connection address.
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// The Database ID, same value as `DatabaseId`.
+        /// (String) The Database ID, same value as `DatabaseId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -54,31 +54,31 @@ namespace Pulumi.AliCloud.Dms.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Library Owner User ID list.
+        /// (List) Library Owner User ID list.
         /// </summary>
         public readonly ImmutableArray<string> OwnerIdLists;
         /// <summary>
-        /// Library Owner nickname list.
+        /// (List) Library Owner nickname list.
         /// </summary>
         public readonly ImmutableArray<string> OwnerNameLists;
         /// <summary>
-        /// The connection port of the database.
+        /// (Int) The connection port of the database.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The name of the database.&gt; PG Series databases will display schema names.
+        /// (String) The name of the database.&gt; PG Series databases will display schema names.
         /// </summary>
         public readonly string SchemaName;
         /// <summary>
-        /// Library search name.
+        /// (String) Library search name.
         /// </summary>
         public readonly string SearchName;
         /// <summary>
-        /// Database SID.&gt; only Oracle Database Display.
+        /// (String) Database SID.&gt; only Oracle Database Display.
         /// </summary>
         public readonly string Sid;
         /// <summary>
-        /// Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
+        /// (String) Library status, value description:-**NORMAL**: NORMAL-**DISABLE**: Disabled-**OFFLINE**: OFFLINE-**NOT_EXIST**: does not exist
         /// </summary>
         public readonly string State;
 

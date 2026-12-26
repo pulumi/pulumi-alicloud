@@ -18,14 +18,14 @@ public final class HoneypotPresetMetaArgs extends com.pulumi.resources.ResourceA
     public static final HoneypotPresetMetaArgs Empty = new HoneypotPresetMetaArgs();
 
     /**
-     * Burp counter.
+     * Burp counter. Valid values: `close`, `open`.
      * 
      */
     @Import(name="burp", required=true)
     private Output<String> burp;
 
     /**
-     * @return Burp counter.
+     * @return Burp counter. Valid values: `close`, `open`.
      * 
      */
     public Output<String> burp() {
@@ -48,14 +48,14 @@ public final class HoneypotPresetMetaArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Git countered.
+     * Git countered. Valid values: `close`, `open`.
      * 
      */
     @Import(name="trojanGit")
     private @Nullable Output<String> trojanGit;
 
     /**
-     * @return Git countered.
+     * @return Git countered. Valid values: `close`, `open`.
      * 
      */
     public Optional<Output<String>> trojanGit() {
@@ -89,7 +89,7 @@ public final class HoneypotPresetMetaArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param burp Burp counter.
+         * @param burp Burp counter. Valid values: `close`, `open`.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class HoneypotPresetMetaArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param burp Burp counter.
+         * @param burp Burp counter. Valid values: `close`, `open`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class HoneypotPresetMetaArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param trojanGit Git countered.
+         * @param trojanGit Git countered. Valid values: `close`, `open`.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class HoneypotPresetMetaArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param trojanGit Git countered.
+         * @param trojanGit Git countered. Valid values: `close`, `open`.
          * 
          * @return builder
          * 

@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Ens
     public sealed class GetBucketLifecyclesResult
     {
         /// <summary>
-        /// The name of the ENS bucket.
+        /// (String) The name of the ENS bucket.
         /// </summary>
         public readonly string BucketName;
         /// <summary>
@@ -174,16 +174,16 @@ namespace Pulumi.AliCloud.Ens
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Bucket Lifecycle IDs, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
+        /// (List) A list of Bucket Lifecycle IDs, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The unique ID of the rule.
+        /// (String) The unique ID of the rule.
         /// </summary>
         public readonly string? RuleId;
         /// <summary>
-        /// A list of ENS Bucket Lifecycle rules. Each element contains the following attributes:
+        /// A list of ENS Bucket Lifecycle rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketLifecyclesRuleResult> Rules;
 

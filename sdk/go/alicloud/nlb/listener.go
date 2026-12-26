@@ -221,7 +221,7 @@ type Listener struct {
 	ProxyProtocolConfig ListenerProxyProtocolConfigOutput `pulumi:"proxyProtocolConfig"`
 	// Specifies whether to use the Proxy protocol to pass client IP addresses to backend servers. Valid values:
 	ProxyProtocolEnabled pulumi.BoolOutput `pulumi:"proxyProtocolEnabled"`
-	// The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+	// (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
 	// You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Specifies whether to enable fine-grained monitoring. Valid values:
@@ -334,7 +334,7 @@ type listenerState struct {
 	ProxyProtocolConfig *ListenerProxyProtocolConfig `pulumi:"proxyProtocolConfig"`
 	// Specifies whether to use the Proxy protocol to pass client IP addresses to backend servers. Valid values:
 	ProxyProtocolEnabled *bool `pulumi:"proxyProtocolEnabled"`
-	// The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+	// (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
 	// You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
 	RegionId *string `pulumi:"regionId"`
 	// Specifies whether to enable fine-grained monitoring. Valid values:
@@ -406,7 +406,7 @@ type ListenerState struct {
 	ProxyProtocolConfig ListenerProxyProtocolConfigPtrInput
 	// Specifies whether to use the Proxy protocol to pass client IP addresses to backend servers. Valid values:
 	ProxyProtocolEnabled pulumi.BoolPtrInput
-	// The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+	// (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
 	// You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
 	RegionId pulumi.StringPtrInput
 	// Specifies whether to enable fine-grained monitoring. Valid values:
@@ -758,7 +758,7 @@ func (o ListenerOutput) ProxyProtocolEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Listener) pulumi.BoolOutput { return v.ProxyProtocolEnabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+// (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
 // You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
 func (o ListenerOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)

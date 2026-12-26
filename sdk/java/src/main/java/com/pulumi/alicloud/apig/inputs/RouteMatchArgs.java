@@ -51,14 +51,14 @@ public final class RouteMatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+     * The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
      * 
      */
     @Import(name="methods")
     private @Nullable Output<List<String>> methods;
 
     /**
-     * @return The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+     * @return The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
      * 
      */
     public Optional<Output<List<String>>> methods() {
@@ -176,7 +176,7 @@ public final class RouteMatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param methods The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+         * @param methods The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class RouteMatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param methods The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+         * @param methods The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class RouteMatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param methods The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+         * @param methods The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
          * 
          * @return builder
          * 

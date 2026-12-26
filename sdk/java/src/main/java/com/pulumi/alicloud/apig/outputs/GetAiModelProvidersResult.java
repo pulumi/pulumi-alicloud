@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAiModelProvidersResult {
     /**
-     * @return The gateway ID of the model card.
+     * @return (String) The gateway ID of the model card.
      * 
      */
     private String gatewayId;
@@ -25,20 +25,20 @@ public final class GetAiModelProvidersResult {
      */
     private String id;
     /**
-     * @return A list of Ai Model Provider IDs.
+     * @return (List) A list of Ai Model Provider IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Ai Model Provider Entries. Each element contains the following attributes:
+     * @return A list of Ai Model Provider Entries.
      * 
      */
     private List<GetAiModelProvidersProvider> providers;
 
     private GetAiModelProvidersResult() {}
     /**
-     * @return The gateway ID of the model card.
+     * @return (String) The gateway ID of the model card.
      * 
      */
     public String gatewayId() {
@@ -52,7 +52,7 @@ public final class GetAiModelProvidersResult {
         return this.id;
     }
     /**
-     * @return A list of Ai Model Provider IDs.
+     * @return (List) A list of Ai Model Provider IDs.
      * 
      */
     public List<String> ids() {
@@ -62,7 +62,7 @@ public final class GetAiModelProvidersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Ai Model Provider Entries. Each element contains the following attributes:
+     * @return A list of Ai Model Provider Entries.
      * 
      */
     public List<GetAiModelProvidersProvider> providers() {

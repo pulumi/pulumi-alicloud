@@ -21,20 +21,33 @@ class MailAddressArgs:
     def __init__(__self__, *,
                  account_name: pulumi.Input[_builtins.str],
                  sendtype: pulumi.Input[_builtins.str],
+                 config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  reply_address: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a MailAddress resource.
 
         :param pulumi.Input[_builtins.str] account_name: The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
         :param pulumi.Input[_builtins.str] sendtype: Account type. Valid values: `batch`, `trigger`.
-        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        :param pulumi.Input[_builtins.str] config_set_id: The ID of the associated configuration set.
+        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `password_wo`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `password_wo_version`. It conflicts with `password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] reply_address: Return address.
         """
         pulumi.set(__self__, "account_name", account_name)
         pulumi.set(__self__, "sendtype", sendtype)
+        if config_set_id is not None:
+            pulumi.set(__self__, "config_set_id", config_set_id)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if reply_address is not None:
             pulumi.set(__self__, "reply_address", reply_address)
 
@@ -63,16 +76,53 @@ class MailAddressArgs:
         pulumi.set(self, "sendtype", value)
 
     @_builtins.property
+    @pulumi.getter(name="configSetId")
+    def config_set_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the associated configuration set.
+        """
+        return pulumi.get(self, "config_set_id")
+
+    @config_set_id.setter
+    def config_set_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "config_set_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `password_wo`.
         """
         return pulumi.get(self, "password")
 
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `password_wo_version`. It conflicts with `password`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="replyAddress")
@@ -91,7 +141,10 @@ class MailAddressArgs:
 class _MailAddressState:
     def __init__(__self__, *,
                  account_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  reply_address: pulumi.Input[Optional[_builtins.str]] = None,
                  sendtype: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
@@ -99,15 +152,25 @@ class _MailAddressState:
         Input properties used for looking up and filtering MailAddress resources.
 
         :param pulumi.Input[_builtins.str] account_name: The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
-        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        :param pulumi.Input[_builtins.str] config_set_id: The ID of the associated configuration set.
+        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `password_wo`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `password_wo_version`. It conflicts with `password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] reply_address: Return address.
         :param pulumi.Input[_builtins.str] sendtype: Account type. Valid values: `batch`, `trigger`.
-        :param pulumi.Input[_builtins.str] status: Account Status freeze: 1, normal: 0.
+        :param pulumi.Input[_builtins.str] status: (String) Account Status freeze: 1, normal: 0.
         """
         if account_name is not None:
             pulumi.set(__self__, "account_name", account_name)
+        if config_set_id is not None:
+            pulumi.set(__self__, "config_set_id", config_set_id)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if reply_address is not None:
             pulumi.set(__self__, "reply_address", reply_address)
         if sendtype is not None:
@@ -128,16 +191,53 @@ class _MailAddressState:
         pulumi.set(self, "account_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="configSetId")
+    def config_set_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the associated configuration set.
+        """
+        return pulumi.get(self, "config_set_id")
+
+    @config_set_id.setter
+    def config_set_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "config_set_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `password_wo`.
         """
         return pulumi.get(self, "password")
 
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `password_wo_version`. It conflicts with `password`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="replyAddress")
@@ -167,7 +267,7 @@ class _MailAddressState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Account Status freeze: 1, normal: 0.
+        (String) Account Status freeze: 1, normal: 0.
         """
         return pulumi.get(self, "status")
 
@@ -183,7 +283,10 @@ class MailAddress(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  reply_address: pulumi.Input[Optional[_builtins.str]] = None,
                  sendtype: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -193,6 +296,8 @@ class MailAddress(pulumi.CustomResource):
         For information about Direct Mail Mail Address and how to use it, see [What is Mail Address](https://www.alibabacloud.com/help/en/directmail/latest/set-up-sender-addresses).
 
         > **NOTE:** Available since v1.134.0.
+
+        > **NOTE:** The `password_wo` and `password_wo_version` arguments require Terraform v1.11.0 or later.
 
         ## Example Usage
 
@@ -220,7 +325,7 @@ class MailAddress(pulumi.CustomResource):
             sendtype="batch")
         ```
 
-        > **Note:**
+        > **NOTE:**
         A maximum of 10 mailing addresses can be added.
         Individual users: Up to 10 mailing addresses can be deleted within a month.
         Enterprise users: Up to 10 mailing addresses can be deleted within a month.
@@ -239,7 +344,11 @@ class MailAddress(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_name: The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
-        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        :param pulumi.Input[_builtins.str] config_set_id: The ID of the associated configuration set.
+        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `password_wo`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `password_wo_version`. It conflicts with `password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] reply_address: Return address.
         :param pulumi.Input[_builtins.str] sendtype: Account type. Valid values: `batch`, `trigger`.
         """
@@ -255,6 +364,8 @@ class MailAddress(pulumi.CustomResource):
         For information about Direct Mail Mail Address and how to use it, see [What is Mail Address](https://www.alibabacloud.com/help/en/directmail/latest/set-up-sender-addresses).
 
         > **NOTE:** Available since v1.134.0.
+
+        > **NOTE:** The `password_wo` and `password_wo_version` arguments require Terraform v1.11.0 or later.
 
         ## Example Usage
 
@@ -282,7 +393,7 @@ class MailAddress(pulumi.CustomResource):
             sendtype="batch")
         ```
 
-        > **Note:**
+        > **NOTE:**
         A maximum of 10 mailing addresses can be added.
         Individual users: Up to 10 mailing addresses can be deleted within a month.
         Enterprise users: Up to 10 mailing addresses can be deleted within a month.
@@ -314,7 +425,10 @@ class MailAddress(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  reply_address: pulumi.Input[Optional[_builtins.str]] = None,
                  sendtype: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -329,13 +443,16 @@ class MailAddress(pulumi.CustomResource):
             if account_name is None and not opts.urn:
                 raise TypeError("Missing required property 'account_name'")
             __props__.__dict__["account_name"] = account_name
+            __props__.__dict__["config_set_id"] = config_set_id
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
+            __props__.__dict__["password_wo"] = None if password_wo is None else pulumi.Output.secret(password_wo)
+            __props__.__dict__["password_wo_version"] = password_wo_version
             __props__.__dict__["reply_address"] = reply_address
             if sendtype is None and not opts.urn:
                 raise TypeError("Missing required property 'sendtype'")
             __props__.__dict__["sendtype"] = sendtype
             __props__.__dict__["status"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "passwordWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(MailAddress, __self__).__init__(
             'alicloud:directmail/mailAddress:MailAddress',
@@ -348,7 +465,10 @@ class MailAddress(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_name: pulumi.Input[Optional[_builtins.str]] = None,
+            config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             reply_address: pulumi.Input[Optional[_builtins.str]] = None,
             sendtype: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> 'MailAddress':
@@ -360,17 +480,24 @@ class MailAddress(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_name: The sender address. The email address must be filled in the format of account@domain, and only lowercase letters or numbers can be used.
-        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        :param pulumi.Input[_builtins.str] config_set_id: The ID of the associated configuration set.
+        :param pulumi.Input[_builtins.str] password: Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `password_wo`.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `password_wo_version`. It conflicts with `password`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] reply_address: Return address.
         :param pulumi.Input[_builtins.str] sendtype: Account type. Valid values: `batch`, `trigger`.
-        :param pulumi.Input[_builtins.str] status: Account Status freeze: 1, normal: 0.
+        :param pulumi.Input[_builtins.str] status: (String) Account Status freeze: 1, normal: 0.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _MailAddressState.__new__(_MailAddressState)
 
         __props__.__dict__["account_name"] = account_name
+        __props__.__dict__["config_set_id"] = config_set_id
         __props__.__dict__["password"] = password
+        __props__.__dict__["password_wo"] = password_wo
+        __props__.__dict__["password_wo_version"] = password_wo_version
         __props__.__dict__["reply_address"] = reply_address
         __props__.__dict__["sendtype"] = sendtype
         __props__.__dict__["status"] = status
@@ -380,13 +507,19 @@ class MailAddress(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_name: pulumi.Input[Optional[_builtins.str]] = None,
+            config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             reply_address: pulumi.Input[Optional[_builtins.str]] = None,
             sendtype: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountName"] = account_name
+        __props__["configSetId"] = config_set_id
         __props__["password"] = password
+        __props__["passwordWo"] = password_wo
+        __props__["passwordWoVersion"] = password_wo_version
         __props__["replyAddress"] = reply_address
         __props__["sendtype"] = sendtype
         __props__["status"] = status
@@ -401,12 +534,37 @@ class MailAddress(pulumi.CustomResource):
         return pulumi.get(self, "account_name")
 
     @_builtins.property
+    @pulumi.getter(name="configSetId")
+    def config_set_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The ID of the associated configuration set.
+        """
+        return pulumi.get(self, "config_set_id")
+
+    @_builtins.property
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+        Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `password_wo`.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `password_wo_version`. It conflicts with `password`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="replyAddress")
@@ -428,7 +586,7 @@ class MailAddress(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Account Status freeze: 1, normal: 0.
+        (String) Account Status freeze: 1, normal: 0.
         """
         return pulumi.get(self, "status")
 

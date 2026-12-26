@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Alb.Inputs
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+        /// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
         /// </summary>
         [Input("enabledTime")]
         public Input<string>? EnabledTime { get; set; }

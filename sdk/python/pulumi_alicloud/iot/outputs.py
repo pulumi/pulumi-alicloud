@@ -32,16 +32,16 @@ class GetDeviceGroupsGroupResult(dict):
                  id: _builtins.str,
                  success: _builtins.bool):
         """
-        :param _builtins.str create_time: The Group CreateTime.
-        :param _builtins.str device_active: The Group Number of activated devices.
-        :param _builtins.str device_count: The Group Total number of devices.
-        :param _builtins.str device_online: The Group Number of online devices.
-        :param _builtins.str error_message: The Error_Message of the device group.
-        :param _builtins.str group_desc: The GroupDesc of the device group.
-        :param _builtins.str group_id: The GroupId of the device group.
+        :param _builtins.str create_time: (String) The Group CreateTime.
+        :param _builtins.str device_active: (String) The Group Number of activated devices.
+        :param _builtins.str device_count: (String) The Group Total number of devices.
+        :param _builtins.str device_online: (String) The Group Number of online devices.
+        :param _builtins.str error_message: (String) The `error_message` of the device group.
+        :param _builtins.str group_desc: (String) The GroupDesc of the device group.
+        :param _builtins.str group_id: (String) The GroupId of the device group.
         :param _builtins.str group_name: The GroupName of the device group.
-        :param _builtins.str id: The ID of the device group.
-        :param _builtins.bool success: Whether the call is successful.
+        :param _builtins.str id: (String) The ID of the device group.
+        :param _builtins.bool success: (Bool) Whether the call is successful.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "device_active", device_active)
@@ -58,7 +58,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Group CreateTime.
+        (String) The Group CreateTime.
         """
         return pulumi.get(self, "create_time")
 
@@ -66,7 +66,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter(name="deviceActive")
     def device_active(self) -> _builtins.str:
         """
-        The Group Number of activated devices.
+        (String) The Group Number of activated devices.
         """
         return pulumi.get(self, "device_active")
 
@@ -74,7 +74,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter(name="deviceCount")
     def device_count(self) -> _builtins.str:
         """
-        The Group Total number of devices.
+        (String) The Group Total number of devices.
         """
         return pulumi.get(self, "device_count")
 
@@ -82,7 +82,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter(name="deviceOnline")
     def device_online(self) -> _builtins.str:
         """
-        The Group Number of online devices.
+        (String) The Group Number of online devices.
         """
         return pulumi.get(self, "device_online")
 
@@ -90,7 +90,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter(name="errorMessage")
     def error_message(self) -> _builtins.str:
         """
-        The Error_Message of the device group.
+        (String) The `error_message` of the device group.
         """
         return pulumi.get(self, "error_message")
 
@@ -98,7 +98,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter(name="groupDesc")
     def group_desc(self) -> _builtins.str:
         """
-        The GroupDesc of the device group.
+        (String) The GroupDesc of the device group.
         """
         return pulumi.get(self, "group_desc")
 
@@ -106,7 +106,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The GroupId of the device group.
+        (String) The GroupId of the device group.
         """
         return pulumi.get(self, "group_id")
 
@@ -122,7 +122,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the device group.
+        (String) The ID of the device group.
         """
         return pulumi.get(self, "id")
 
@@ -130,7 +130,7 @@ class GetDeviceGroupsGroupResult(dict):
     @pulumi.getter
     def success(self) -> _builtins.bool:
         """
-        Whether the call is successful.
+        (Bool) Whether the call is successful.
         """
         return pulumi.get(self, "success")
 

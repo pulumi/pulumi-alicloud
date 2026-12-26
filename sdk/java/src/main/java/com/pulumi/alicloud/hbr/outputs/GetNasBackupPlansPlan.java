@@ -13,172 +13,172 @@ import java.util.Objects;
 @CustomType
 public final class GetNasBackupPlansPlan {
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return (String) Backup type. Valid values: `COMPLETE`.
      * 
      */
     private String backupType;
     /**
-     * @return File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
+     * @return (String) File System Creation Time.
      * 
      */
     private String createTime;
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     private String createdTime;
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     private Boolean disabled;
     /**
-     * @return The File System ID of Nas.
+     * @return The Nas fileSystem instance ID of the EcsBackupPlan used.
      * 
      */
     private String fileSystemId;
     /**
-     * @return The ID of Nas backup plan.
+     * @return (String) The ID of Nas backup plan.
      * 
      */
     private String id;
     /**
-     * @return The ID of Nas backup plan.
+     * @return (String) The ID of Nas backup plan.
      * 
      */
     private String nasBackupPlanId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String nasBackupPlanName;
     /**
-     * @return Options field of Nas backup plan.
+     * @return (String) Options field of Nas backup plan.
      * 
      */
     private String options;
     /**
-     * @return List of backup path. Up to 65536 Characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`
+     * @return (List) List of backup path. Up to 65536 Characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`
      * 
      */
     private List<String> paths;
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     private String retention;
     /**
-     * @return Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     private String schedule;
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of backup vault.
+     * @return The backup vault ID of the NasBackupPlan used.
      * 
      */
     private String vaultId;
 
     private GetNasBackupPlansPlan() {}
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return (String) Backup type. Valid values: `COMPLETE`.
      * 
      */
     public String backupType() {
         return this.backupType;
     }
     /**
-     * @return File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
+     * @return (String) File System Creation Time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     public Boolean disabled() {
         return this.disabled;
     }
     /**
-     * @return The File System ID of Nas.
+     * @return The Nas fileSystem instance ID of the EcsBackupPlan used.
      * 
      */
     public String fileSystemId() {
         return this.fileSystemId;
     }
     /**
-     * @return The ID of Nas backup plan.
+     * @return (String) The ID of Nas backup plan.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of Nas backup plan.
+     * @return (String) The ID of Nas backup plan.
      * 
      */
     public String nasBackupPlanId() {
         return this.nasBackupPlanId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String nasBackupPlanName() {
         return this.nasBackupPlanName;
     }
     /**
-     * @return Options field of Nas backup plan.
+     * @return (String) Options field of Nas backup plan.
      * 
      */
     public String options() {
         return this.options;
     }
     /**
-     * @return List of backup path. Up to 65536 Characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`
+     * @return (List) List of backup path. Up to 65536 Characters. e.g.`[&#34;/home&#34;, &#34;/var&#34;]`
      * 
      */
     public List<String> paths() {
         return this.paths;
     }
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     public String schedule() {
         return this.schedule;
     }
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of backup vault.
+     * @return The backup vault ID of the NasBackupPlan used.
      * 
      */
     public String vaultId() {

@@ -21,14 +21,14 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
     public static final V3ProvisionConfigState Empty = new V3ProvisionConfigState();
 
     /**
-     * Whether the CPU is always allocated. The default value is true.
+     * Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
     @Import(name="alwaysAllocateCpu")
     private @Nullable Output<Boolean> alwaysAllocateCpu;
 
     /**
-     * @return Whether the CPU is always allocated. The default value is true.
+     * @return Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
     public Optional<Output<Boolean>> alwaysAllocateCpu() {
@@ -36,14 +36,14 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Whether to always assign GPU to function instance
+     * Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `alwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
     @Import(name="alwaysAllocateGpu")
     private @Nullable Output<Boolean> alwaysAllocateGpu;
 
     /**
-     * @return Whether to always assign GPU to function instance
+     * @return Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `alwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
      * 
      */
     public Optional<Output<Boolean>> alwaysAllocateGpu() {
@@ -51,14 +51,14 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * (Available since v1.234.0) Number of actual resources
+     * (Int, Available since v1.234.0) Number of actual resources
      * 
      */
     @Import(name="current")
     private @Nullable Output<Integer> current;
 
     /**
-     * @return (Available since v1.234.0) Number of actual resources
+     * @return (Int, Available since v1.234.0) Number of actual resources
      * 
      */
     public Optional<Output<Integer>> current() {
@@ -66,14 +66,14 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * (Available since v1.234.0) Error message when a Reserved Instance creation fails
+     * (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
      * 
      */
     @Import(name="currentError")
     private @Nullable Output<String> currentError;
 
     /**
-     * @return (Available since v1.234.0) Error message when a Reserved Instance creation fails
+     * @return (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
      * 
      */
     public Optional<Output<String>> currentError() {
@@ -81,14 +81,14 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * (Available since v1.234.0) Resource Description of the function
+     * (String, Available since v1.234.0) Resource Description of the function
      * 
      */
     @Import(name="functionArn")
     private @Nullable Output<String> functionArn;
 
     /**
-     * @return (Available since v1.234.0) Resource Description of the function
+     * @return (String, Available since v1.234.0) Resource Description of the function
      * 
      */
     public Optional<Output<String>> functionArn() {
@@ -111,14 +111,14 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The function alias or LATEST.
+     * The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier&#39;s configuration and creates the new one. Replacement requires `functionName` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
      * 
      */
     @Import(name="qualifier")
     private @Nullable Output<String> qualifier;
 
     /**
-     * @return The function alias or LATEST.
+     * @return The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier&#39;s configuration and creates the new one. Replacement requires `functionName` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
      * 
      */
     public Optional<Output<String>> qualifier() {
@@ -141,14 +141,14 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Number of reserved target resources. The value range is [0,10000].
+     * Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
      * 
      */
     @Import(name="target")
     private @Nullable Output<Integer> target;
 
     /**
-     * @return Number of reserved target resources. The value range is [0,10000].
+     * @return Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
      * 
      */
     public Optional<Output<Integer>> target() {
@@ -204,7 +204,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param alwaysAllocateCpu Whether the CPU is always allocated. The default value is true.
+         * @param alwaysAllocateCpu Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param alwaysAllocateCpu Whether the CPU is always allocated. The default value is true.
+         * @param alwaysAllocateCpu Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param alwaysAllocateGpu Whether to always assign GPU to function instance
+         * @param alwaysAllocateGpu Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `alwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param alwaysAllocateGpu Whether to always assign GPU to function instance
+         * @param alwaysAllocateGpu Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `alwaysAllocateCpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param current (Available since v1.234.0) Number of actual resources
+         * @param current (Int, Available since v1.234.0) Number of actual resources
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param current (Available since v1.234.0) Number of actual resources
+         * @param current (Int, Available since v1.234.0) Number of actual resources
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param currentError (Available since v1.234.0) Error message when a Reserved Instance creation fails
+         * @param currentError (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param currentError (Available since v1.234.0) Error message when a Reserved Instance creation fails
+         * @param currentError (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param functionArn (Available since v1.234.0) Resource Description of the function
+         * @param functionArn (String, Available since v1.234.0) Resource Description of the function
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param functionArn (Available since v1.234.0) Resource Description of the function
+         * @param functionArn (String, Available since v1.234.0) Resource Description of the function
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param qualifier The function alias or LATEST.
+         * @param qualifier The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier&#39;s configuration and creates the new one. Replacement requires `functionName` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param qualifier The function alias or LATEST.
+         * @param qualifier The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier&#39;s configuration and creates the new one. Replacement requires `functionName` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param target Number of reserved target resources. The value range is [0,10000].
+         * @param target Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
          * 
          * @return builder
          * 
@@ -393,7 +393,7 @@ public final class V3ProvisionConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param target Number of reserved target resources. The value range is [0,10000].
+         * @param target Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
          * 
          * @return builder
          * 

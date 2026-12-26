@@ -180,28 +180,28 @@ public class ConsumerGroup extends com.pulumi.resources.CustomResource {
         return this.consumerGroupId;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Delivery order.
+     * Delivery order. Valid values: `Concurrently`, `Orderly`.
      * 
      */
     @Export(name="deliveryOrderType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> deliveryOrderType;
 
     /**
-     * @return Delivery order.
+     * @return Delivery order. Valid values: `Concurrently`, `Orderly`.
      * 
      */
     public Output<Optional<String>> deliveryOrderType() {
@@ -236,14 +236,14 @@ public class ConsumerGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maxReceiveTps);
     }
     /**
-     * (Available since v1.247.0) The ID of the region in which the instance resides.
+     * (String, Available since v1.247.0) The ID of the region in which the instance resides.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.247.0) The ID of the region in which the instance resides.
+     * @return (String, Available since v1.247.0) The ID of the region in which the instance resides.
      * 
      */
     public Output<String> regionId() {
@@ -264,14 +264,14 @@ public class ConsumerGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.remark);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

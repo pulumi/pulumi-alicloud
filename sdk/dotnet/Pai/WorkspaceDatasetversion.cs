@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.Pai
     public partial class WorkspaceDatasetversion : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Update time.
+        /// (String) Update time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -128,9 +128,9 @@ namespace Pulumi.AliCloud.Pai
         public Output<int?> DataSize { get; private set; } = null!;
 
         /// <summary>
-        /// The data source type. The following values are supported:
-        /// - OSS: Alibaba Cloud Object Storage (OSS).
-        /// - NAS: Alibaba cloud file storage (NAS).
+        /// The data source type. Supported values:
+        /// - `OSS`: Alibaba Cloud Object Storage (OSS).
+        /// - `NAS`: Alibaba Cloud File Storage (NAS).
         /// </summary>
         [Output("dataSourceType")]
         public Output<string> DataSourceType { get; private set; } = null!;
@@ -154,17 +154,15 @@ namespace Pulumi.AliCloud.Pai
         public Output<ImmutableArray<Outputs.WorkspaceDatasetversionLabel>> Labels { get; private set; } = null!;
 
         /// <summary>
-        /// The extended field, which is of the JsonString type.
-        /// 
-        /// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        /// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         /// </summary>
         [Output("options")]
         public Output<string?> Options { get; private set; } = null!;
 
         /// <summary>
         /// The properties of the dataset. The following values are supported:
-        /// - FILE: FILE.
-        /// - DIRECTORY: folder.
+        /// - `FILE`: FILE.
+        /// - `DIRECTORY`: folder.
         /// </summary>
         [Output("property")]
         public Output<string> Property { get; private set; } = null!;
@@ -176,7 +174,12 @@ namespace Pulumi.AliCloud.Pai
         public Output<string?> SourceId { get; private set; } = null!;
 
         /// <summary>
-        /// The data source type. The default value is USER.
+        /// The data source type. Supported values:
+        /// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+        /// - `ITAG`: A dataset generated from iTAG annotation results.
+        /// - `USER`: A user-registered dataset.
+        /// 
+        /// Default value: `USER`.
         /// </summary>
         [Output("sourceType")]
         public Output<string?> SourceType { get; private set; } = null!;
@@ -198,7 +201,7 @@ namespace Pulumi.AliCloud.Pai
         public Output<string> Uri { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the resource
+        /// (String) The name of the resource
         /// </summary>
         [Output("versionName")]
         public Output<string> VersionName { get; private set; } = null!;
@@ -262,9 +265,9 @@ namespace Pulumi.AliCloud.Pai
         public Input<int>? DataSize { get; set; }
 
         /// <summary>
-        /// The data source type. The following values are supported:
-        /// - OSS: Alibaba Cloud Object Storage (OSS).
-        /// - NAS: Alibaba cloud file storage (NAS).
+        /// The data source type. Supported values:
+        /// - `OSS`: Alibaba Cloud Object Storage (OSS).
+        /// - `NAS`: Alibaba Cloud File Storage (NAS).
         /// </summary>
         [Input("dataSourceType", required: true)]
         public Input<string> DataSourceType { get; set; } = null!;
@@ -294,17 +297,15 @@ namespace Pulumi.AliCloud.Pai
         }
 
         /// <summary>
-        /// The extended field, which is of the JsonString type.
-        /// 
-        /// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        /// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }
 
         /// <summary>
         /// The properties of the dataset. The following values are supported:
-        /// - FILE: FILE.
-        /// - DIRECTORY: folder.
+        /// - `FILE`: FILE.
+        /// - `DIRECTORY`: folder.
         /// </summary>
         [Input("property", required: true)]
         public Input<string> Property { get; set; } = null!;
@@ -316,7 +317,12 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? SourceId { get; set; }
 
         /// <summary>
-        /// The data source type. The default value is USER.
+        /// The data source type. Supported values:
+        /// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+        /// - `ITAG`: A dataset generated from iTAG annotation results.
+        /// - `USER`: A user-registered dataset.
+        /// 
+        /// Default value: `USER`.
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }
@@ -346,7 +352,7 @@ namespace Pulumi.AliCloud.Pai
     public sealed class WorkspaceDatasetversionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Update time.
+        /// (String) Update time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -364,9 +370,9 @@ namespace Pulumi.AliCloud.Pai
         public Input<int>? DataSize { get; set; }
 
         /// <summary>
-        /// The data source type. The following values are supported:
-        /// - OSS: Alibaba Cloud Object Storage (OSS).
-        /// - NAS: Alibaba cloud file storage (NAS).
+        /// The data source type. Supported values:
+        /// - `OSS`: Alibaba Cloud Object Storage (OSS).
+        /// - `NAS`: Alibaba Cloud File Storage (NAS).
         /// </summary>
         [Input("dataSourceType")]
         public Input<string>? DataSourceType { get; set; }
@@ -396,17 +402,15 @@ namespace Pulumi.AliCloud.Pai
         }
 
         /// <summary>
-        /// The extended field, which is of the JsonString type.
-        /// 
-        /// When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+        /// The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }
 
         /// <summary>
         /// The properties of the dataset. The following values are supported:
-        /// - FILE: FILE.
-        /// - DIRECTORY: folder.
+        /// - `FILE`: FILE.
+        /// - `DIRECTORY`: folder.
         /// </summary>
         [Input("property")]
         public Input<string>? Property { get; set; }
@@ -418,7 +422,12 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? SourceId { get; set; }
 
         /// <summary>
-        /// The data source type. The default value is USER.
+        /// The data source type. Supported values:
+        /// - `PAI_PUBLIC_DATASET`: PAI public dataset.
+        /// - `ITAG`: A dataset generated from iTAG annotation results.
+        /// - `USER`: A user-registered dataset.
+        /// 
+        /// Default value: `USER`.
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }
@@ -440,7 +449,7 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? Uri { get; set; }
 
         /// <summary>
-        /// The name of the resource
+        /// (String) The name of the resource
         /// </summary>
         [Input("versionName")]
         public Input<string>? VersionName { get; set; }

@@ -97,13 +97,13 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly cidrBlock: pulumi.Output<string>;
     /**
-     * The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+     * The status of ClassicLink function. Field `classicLinkEnabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
      *
      * @deprecated Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.
      */
     declare public readonly classicLinkEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The creation time of the VPC.
+     * (String) The creation time of the VPC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -166,13 +166,13 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly isDefault: pulumi.Output<boolean>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+     * . Field `name` has been deprecated from provider version 1.119.0. New field `vpcName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The ID of the region where the VPC is located.
+     * (String) The ID of the region where the VPC is located.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -182,45 +182,47 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The ID of the system route table.
+     * (String) The ID of the system route table.
      */
     declare public /*out*/ readonly routeTableId: pulumi.Output<string>;
     /**
-     * The ID of the VRouter.
+     * (String) The ID of the VRouter.
      */
     declare public /*out*/ readonly routerId: pulumi.Output<string>;
     /**
-     * . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
+     * . Field `routerTableId` has been deprecated from provider version 1.227.1. New field `routeTableId` instead.
      *
      * @deprecated Field 'router_table_id' has been deprecated since provider version 1.221.0. New field 'route_table_id' instead.
      */
     declare public /*out*/ readonly routerTableId: pulumi.Output<string>;
     /**
-     * Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+     * Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      *
      * @deprecated Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      */
     declare public readonly secondaryCidrBlocks: pulumi.Output<string[]>;
     /**
-     * Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+     * Field `secondaryCidrMask` has been deprecated from provider version 1.248.0. New resource `alicloud.vpc.Ipv4CidrBlock` instead.
      *
      * @deprecated Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      */
     declare public readonly secondaryCidrMask: pulumi.Output<number | undefined>;
     /**
-     * The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+     * (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
      * The description of the route table.
      * The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
      */
-    declare public readonly systemRouteTableDescription: pulumi.Output<string | undefined>;
+    declare public readonly systemRouteTableDescription: pulumi.Output<string>;
     /**
      * The name of the route table.
      * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
      */
-    declare public readonly systemRouteTableName: pulumi.Output<string | undefined>;
+    declare public readonly systemRouteTableName: pulumi.Output<string>;
     /**
      * Whether the system route table receives propagation routes.
      */
@@ -332,13 +334,13 @@ export interface NetworkState {
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+     * The status of ClassicLink function. Field `classicLinkEnabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
      *
      * @deprecated Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.
      */
     classicLinkEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The creation time of the VPC.
+     * (String) The creation time of the VPC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -401,13 +403,13 @@ export interface NetworkState {
      */
     isDefault?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+     * . Field `name` has been deprecated from provider version 1.119.0. New field `vpcName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region where the VPC is located.
+     * (String) The ID of the region where the VPC is located.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -417,33 +419,33 @@ export interface NetworkState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the system route table.
+     * (String) The ID of the system route table.
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VRouter.
+     * (String) The ID of the VRouter.
      */
     routerId?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
+     * . Field `routerTableId` has been deprecated from provider version 1.227.1. New field `routeTableId` instead.
      *
      * @deprecated Field 'router_table_id' has been deprecated since provider version 1.221.0. New field 'route_table_id' instead.
      */
     routerTableId?: pulumi.Input<string | undefined>;
     /**
-     * Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+     * Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      *
      * @deprecated Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      */
     secondaryCidrBlocks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+     * Field `secondaryCidrMask` has been deprecated from provider version 1.248.0. New resource `alicloud.vpc.Ipv4CidrBlock` instead.
      *
      * @deprecated Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      */
     secondaryCidrMask?: pulumi.Input<number | undefined>;
     /**
-     * The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+     * (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -454,6 +456,8 @@ export interface NetworkState {
     /**
      * The name of the route table.
      * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
      */
     systemRouteTableName?: pulumi.Input<string | undefined>;
     /**
@@ -489,7 +493,7 @@ export interface NetworkArgs {
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+     * The status of ClassicLink function. Field `classicLinkEnabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
      *
      * @deprecated Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.
      */
@@ -550,7 +554,7 @@ export interface NetworkArgs {
      */
     isDefault?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
+     * . Field `name` has been deprecated from provider version 1.119.0. New field `vpcName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.
      */
@@ -562,13 +566,13 @@ export interface NetworkArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+     * Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      *
      * @deprecated Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      */
     secondaryCidrBlocks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
+     * Field `secondaryCidrMask` has been deprecated from provider version 1.248.0. New resource `alicloud.vpc.Ipv4CidrBlock` instead.
      *
      * @deprecated Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `secondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      */
@@ -581,6 +585,8 @@ export interface NetworkArgs {
     /**
      * The name of the route table.
      * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
      */
     systemRouteTableName?: pulumi.Input<string | undefined>;
     /**

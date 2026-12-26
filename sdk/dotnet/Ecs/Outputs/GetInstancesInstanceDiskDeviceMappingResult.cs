@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetInstancesInstanceDiskDeviceMappingResult
     {
         /// <summary>
-        /// Cloud disk category.
+        /// (String) Cloud disk category.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// Device information of the created disk: such as /dev/xvdb.
+        /// (String) Device information of the created disk: such as /dev/xvdb.
         /// </summary>
         public readonly string Device;
         /// <summary>
-        /// The ID of the Disk.
+        /// (String) The ID of the Disk.
         /// </summary>
         public readonly string DiskId;
         /// <summary>
-        /// The name of the Disk.
+        /// (String) The name of the Disk.
         /// </summary>
         public readonly string DiskName;
         /// <summary>
-        /// Size of the created disk.
+        /// (Int) Size of the created disk.
         /// </summary>
         public readonly int Size;
         /// <summary>
-        /// Cloud disk type: system disk or data disk.
+        /// (String) Cloud disk type: system disk or data disk.
         /// </summary>
         public readonly string Type;
 

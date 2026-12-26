@@ -64,25 +64,25 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> FileSystemId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Logstore that receives NAS logs.
+        /// (String) The name of the Logstore that receives NAS logs.
         /// </summary>
         [Output("logstore")]
         public Output<string> Logstore { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the project that receives NAS logs.
+        /// (String) The name of the project that receives NAS logs.
         /// </summary>
         [Output("project")]
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// The Simple Log Service region of the log project.
+        /// (String) The Simple Log Service region of the log project.
         /// </summary>
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        /// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         /// </summary>
         [Output("roleArn")]
         public Output<string> RoleArn { get; private set; } = null!;
@@ -154,25 +154,25 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? FileSystemId { get; set; }
 
         /// <summary>
-        /// The name of the Logstore that receives NAS logs.
+        /// (String) The name of the Logstore that receives NAS logs.
         /// </summary>
         [Input("logstore")]
         public Input<string>? Logstore { get; set; }
 
         /// <summary>
-        /// The name of the project that receives NAS logs.
+        /// (String) The name of the project that receives NAS logs.
         /// </summary>
         [Input("project")]
         public Input<string>? Project { get; set; }
 
         /// <summary>
-        /// The Simple Log Service region of the log project.
+        /// (String) The Simple Log Service region of the log project.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        /// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         /// </summary>
         [Input("roleArn")]
         public Input<string>? RoleArn { get; set; }

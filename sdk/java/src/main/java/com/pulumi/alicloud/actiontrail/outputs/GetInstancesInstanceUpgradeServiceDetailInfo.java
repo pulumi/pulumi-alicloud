@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceUpgradeServiceDetailInfo {
     /**
-     * @return The Current2OpenSourceVersion of the instance.
+     * @return (String) The Current2OpenSourceVersion of the instance.
      * 
      */
     private String current2OpenSourceVersion;
 
     private GetInstancesInstanceUpgradeServiceDetailInfo() {}
     /**
-     * @return The Current2OpenSourceVersion of the instance.
+     * @return (String) The Current2OpenSourceVersion of the instance.
      * 
      */
     public String current2OpenSourceVersion() {

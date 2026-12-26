@@ -20,18 +20,18 @@ public final class GetDdosBgpInstancesResult {
      */
     private String id;
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of apis. Each element contains the following attributes:
+     * @return A list of apis.
      * 
      */
     private List<GetDdosBgpInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     private List<String> names;
@@ -46,14 +46,14 @@ public final class GetDdosBgpInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of apis. Each element contains the following attributes:
+     * @return A list of apis.
      * 
      */
     public List<GetDdosBgpInstancesInstance> instances() {
@@ -63,7 +63,7 @@ public final class GetDdosBgpInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     public List<String> names() {

@@ -83,14 +83,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudfirewall/addressBook:AddressBook")
 public class AddressBook extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.286.0) The number of addresses in the Address Book.
+     * (Int, Available since v1.286.0) The number of addresses in the Address Book.
      * 
      */
     @Export(name="addressListCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> addressListCount;
 
     /**
-     * @return (Available since v1.286.0) The number of addresses in the Address Book.
+     * @return (Int, Available since v1.286.0) The number of addresses in the Address Book.
      * 
      */
     public Output<Integer> addressListCount() {
@@ -196,7 +196,8 @@ public class AddressBook extends com.pulumi.resources.CustomResource {
     }
     /**
      * The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     * 
+     * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      * 
      */
     @Export(name="groupType", refs={String.class}, tree="[0]")
@@ -204,7 +205,8 @@ public class AddressBook extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     * 
+     * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      * 
      */
     public Output<String> groupType() {
@@ -225,14 +227,14 @@ public class AddressBook extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.lang);
     }
     /**
-     * (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      * 
      */
     @Export(name="referenceCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> referenceCount;
 
     /**
-     * @return (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * @return (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      * 
      */
     public Output<Integer> referenceCount() {

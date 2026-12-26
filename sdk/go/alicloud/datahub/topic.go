@@ -92,13 +92,13 @@ import (
 type Topic struct {
 	pulumi.CustomResourceState
 
-	// Comment of the datahub topic. It cannot be longer than 255 characters.
+	// Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 	//
 	// **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+	// (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+	// (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 	LastModifyTime pulumi.StringOutput `pulumi:"lastModifyTime"`
 	// How many days this topic lives. The permitted range of values is [1, 7]. The default value is 3.
 	LifeCycle pulumi.IntPtrOutput `pulumi:"lifeCycle"`
@@ -113,7 +113,7 @@ type Topic struct {
 	// - DOUBLE
 	// - TIMESTAMP
 	RecordSchema pulumi.StringMapOutput `pulumi:"recordSchema"`
-	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
 	RecordType pulumi.StringPtrOutput `pulumi:"recordType"`
 	// The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
 	ShardCount pulumi.IntPtrOutput `pulumi:"shardCount"`
@@ -152,13 +152,13 @@ func GetTopic(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Topic resources.
 type topicState struct {
-	// Comment of the datahub topic. It cannot be longer than 255 characters.
+	// Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 	//
 	// **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
 	Comment *string `pulumi:"comment"`
-	// Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+	// (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
 	CreateTime *string `pulumi:"createTime"`
-	// Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+	// (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 	LastModifyTime *string `pulumi:"lastModifyTime"`
 	// How many days this topic lives. The permitted range of values is [1, 7]. The default value is 3.
 	LifeCycle *int `pulumi:"lifeCycle"`
@@ -173,20 +173,20 @@ type topicState struct {
 	// - DOUBLE
 	// - TIMESTAMP
 	RecordSchema map[string]string `pulumi:"recordSchema"`
-	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
 	RecordType *string `pulumi:"recordType"`
 	// The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
 	ShardCount *int `pulumi:"shardCount"`
 }
 
 type TopicState struct {
-	// Comment of the datahub topic. It cannot be longer than 255 characters.
+	// Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 	//
 	// **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
 	Comment pulumi.StringPtrInput
-	// Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+	// (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
 	CreateTime pulumi.StringPtrInput
-	// Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+	// (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 	LastModifyTime pulumi.StringPtrInput
 	// How many days this topic lives. The permitted range of values is [1, 7]. The default value is 3.
 	LifeCycle pulumi.IntPtrInput
@@ -201,7 +201,7 @@ type TopicState struct {
 	// - DOUBLE
 	// - TIMESTAMP
 	RecordSchema pulumi.StringMapInput
-	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
 	RecordType pulumi.StringPtrInput
 	// The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
 	ShardCount pulumi.IntPtrInput
@@ -218,7 +218,7 @@ func TopicExists(ctx *pulumi.Context,
 }
 
 type topicArgs struct {
-	// Comment of the datahub topic. It cannot be longer than 255 characters.
+	// Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 	//
 	// **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
 	Comment *string `pulumi:"comment"`
@@ -235,7 +235,7 @@ type topicArgs struct {
 	// - DOUBLE
 	// - TIMESTAMP
 	RecordSchema map[string]string `pulumi:"recordSchema"`
-	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
 	RecordType *string `pulumi:"recordType"`
 	// The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
 	ShardCount *int `pulumi:"shardCount"`
@@ -243,7 +243,7 @@ type topicArgs struct {
 
 // The set of arguments for constructing a Topic resource.
 type TopicArgs struct {
-	// Comment of the datahub topic. It cannot be longer than 255 characters.
+	// Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 	//
 	// **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
 	Comment pulumi.StringPtrInput
@@ -260,7 +260,7 @@ type TopicArgs struct {
 	// - DOUBLE
 	// - TIMESTAMP
 	RecordSchema pulumi.StringMapInput
-	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+	// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
 	RecordType pulumi.StringPtrInput
 	// The number of shards this topic contains. The permitted range of values is [1, 10]. The default value is 1.
 	ShardCount pulumi.IntPtrInput
@@ -353,19 +353,19 @@ func (o TopicOutput) ToTopicOutputWithContext(ctx context.Context) TopicOutput {
 	return o
 }
 
-// Comment of the datahub topic. It cannot be longer than 255 characters.
+// Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
 //
 // **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
 func (o TopicOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+// (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
 func (o TopicOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+// (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 func (o TopicOutput) LastModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringOutput { return v.LastModifyTime }).(pulumi.StringOutput)
 }
@@ -395,7 +395,7 @@ func (o TopicOutput) RecordSchema() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringMapOutput { return v.RecordSchema }).(pulumi.StringMapOutput)
 }
 
-// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}.
+// The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is "TUPLE" with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
 func (o TopicOutput) RecordType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Topic) pulumi.StringPtrOutput { return v.RecordType }).(pulumi.StringPtrOutput)
 }

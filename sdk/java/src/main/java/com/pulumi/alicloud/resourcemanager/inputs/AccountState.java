@@ -19,7 +19,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     public static final AccountState Empty = new AccountState();
 
     /**
-     * . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+     * . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      * 
      * @deprecated Field &#39;abandon_able_check_id&#39; has been deprecated since provider version 1.248.0. New field &#39;abandonable_check_id&#39; instead.
      * 
@@ -29,7 +29,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> abandonAbleCheckIds;
 
     /**
-     * @return . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+     * @return . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
      * 
      * @deprecated Field &#39;abandon_able_check_id&#39; has been deprecated since provider version 1.248.0. New field &#39;abandonable_check_id&#39; instead.
      * 
@@ -123,14 +123,14 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Ways for members to join the resource directory.  invited, created
+     * (String) Ways for members to join the resource directory.  invited, created
      * 
      */
     @Import(name="joinMethod")
     private @Nullable Output<String> joinMethod;
 
     /**
-     * @return Ways for members to join the resource directory.  invited, created
+     * @return (String) Ways for members to join the resource directory.  invited, created
      * 
      */
     public Optional<Output<String>> joinMethod() {
@@ -138,14 +138,14 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the member joined the resource directory
+     * (String) The time when the member joined the resource directory
      * 
      */
     @Import(name="joinTime")
     private @Nullable Output<String> joinTime;
 
     /**
-     * @return The time when the member joined the resource directory
+     * @return (String) The time when the member joined the resource directory
      * 
      */
     public Optional<Output<String>> joinTime() {
@@ -153,14 +153,14 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The modification time of the invitation
+     * (String) The modification time of the invitation
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<String> modifyTime;
 
     /**
-     * @return The modification time of the invitation
+     * @return (String) The modification time of the invitation
      * 
      */
     public Optional<Output<String>> modifyTime() {
@@ -184,10 +184,6 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     * 
-     * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      * 
      */
     @Import(name="resellAccountType")
@@ -195,10 +191,6 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The identity type of the member. Valid values:
-     * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-     * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-     * 
-     * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
      * 
      */
     public Optional<Output<String>> resellAccountType() {
@@ -206,14 +198,14 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource directory ID
+     * (String) Resource directory ID
      * 
      */
     @Import(name="resourceDirectoryId")
     private @Nullable Output<String> resourceDirectoryId;
 
     /**
-     * @return Resource directory ID
+     * @return (String) Resource directory ID
      * 
      */
     public Optional<Output<String>> resourceDirectoryId() {
@@ -221,14 +213,14 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+     * (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+     * @return (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
      * 
      */
     public Optional<Output<String>> status() {
@@ -308,7 +300,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param abandonAbleCheckIds . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+         * @param abandonAbleCheckIds . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
          * 
          * @return builder
          * 
@@ -322,7 +314,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param abandonAbleCheckIds . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+         * @param abandonAbleCheckIds . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
          * 
          * @return builder
          * 
@@ -335,7 +327,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param abandonAbleCheckIds . Field &#39;abandon_able_check_id&#39; has been deprecated from provider version 1.249.0. New field &#39;abandonable_check_id&#39; instead.
+         * @param abandonAbleCheckIds . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
          * 
          * @return builder
          * 
@@ -472,7 +464,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param joinMethod Ways for members to join the resource directory.  invited, created
+         * @param joinMethod (String) Ways for members to join the resource directory.  invited, created
          * 
          * @return builder
          * 
@@ -483,7 +475,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param joinMethod Ways for members to join the resource directory.  invited, created
+         * @param joinMethod (String) Ways for members to join the resource directory.  invited, created
          * 
          * @return builder
          * 
@@ -493,7 +485,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param joinTime The time when the member joined the resource directory
+         * @param joinTime (String) The time when the member joined the resource directory
          * 
          * @return builder
          * 
@@ -504,7 +496,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param joinTime The time when the member joined the resource directory
+         * @param joinTime (String) The time when the member joined the resource directory
          * 
          * @return builder
          * 
@@ -514,7 +506,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime The modification time of the invitation
+         * @param modifyTime (String) The modification time of the invitation
          * 
          * @return builder
          * 
@@ -525,7 +517,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime The modification time of the invitation
+         * @param modifyTime (String) The modification time of the invitation
          * 
          * @return builder
          * 
@@ -557,10 +549,6 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param resellAccountType The identity type of the member. Valid values:
-         * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-         * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-         * 
-         * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -572,10 +560,6 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param resellAccountType The identity type of the member. Valid values:
-         * - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-         * - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-         * 
-         * &gt; **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -585,7 +569,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceDirectoryId Resource directory ID
+         * @param resourceDirectoryId (String) Resource directory ID
          * 
          * @return builder
          * 
@@ -596,7 +580,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceDirectoryId Resource directory ID
+         * @param resourceDirectoryId (String) Resource directory ID
          * 
          * @return builder
          * 
@@ -606,7 +590,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+         * @param status (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
          * 
          * @return builder
          * 
@@ -617,7 +601,7 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+         * @param status (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
          * 
          * @return builder
          * 

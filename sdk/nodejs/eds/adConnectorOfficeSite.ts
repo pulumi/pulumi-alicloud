@@ -101,7 +101,7 @@ export class AdConnectorOfficeSite extends pulumi.CustomResource {
      */
     declare public readonly adHostname: pulumi.Output<string | undefined>;
     /**
-     * The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+     * The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
      */
     declare public readonly bandwidth: pulumi.Output<number | undefined>;
     /**
@@ -117,7 +117,10 @@ export class AdConnectorOfficeSite extends pulumi.CustomResource {
      */
     declare public readonly cidrBlock: pulumi.Output<string>;
     /**
-     * The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * The method that you use to connect to cloud desktops.
+     *
+     * > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     *
      * - `INTERNET`: connects clients to cloud desktops only over the Internet.
      * - `VPC`: connects clients to cloud desktops only over a VPC.
      * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -140,7 +143,7 @@ export class AdConnectorOfficeSite extends pulumi.CustomResource {
      */
     declare public readonly domainUserName: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
      */
     declare public readonly enableAdminAccess: pulumi.Output<boolean>;
     /**
@@ -160,7 +163,7 @@ export class AdConnectorOfficeSite extends pulumi.CustomResource {
      */
     declare public readonly specification: pulumi.Output<number | undefined>;
     /**
-     * The resource State.
+     * (String) The resource State.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -267,7 +270,7 @@ export interface AdConnectorOfficeSiteState {
      */
     adHostname?: pulumi.Input<string | undefined>;
     /**
-     * The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+     * The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -283,7 +286,10 @@ export interface AdConnectorOfficeSiteState {
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * The method that you use to connect to cloud desktops.
+     *
+     * > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     *
      * - `INTERNET`: connects clients to cloud desktops only over the Internet.
      * - `VPC`: connects clients to cloud desktops only over a VPC.
      * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -306,7 +312,7 @@ export interface AdConnectorOfficeSiteState {
      */
     domainUserName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
      */
     enableAdminAccess?: pulumi.Input<boolean | undefined>;
     /**
@@ -326,7 +332,7 @@ export interface AdConnectorOfficeSiteState {
      */
     specification?: pulumi.Input<number | undefined>;
     /**
-     * The resource State.
+     * (String) The resource State.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -356,7 +362,7 @@ export interface AdConnectorOfficeSiteArgs {
      */
     adHostname?: pulumi.Input<string | undefined>;
     /**
-     * The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+     * The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -372,7 +378,10 @@ export interface AdConnectorOfficeSiteArgs {
      */
     cidrBlock: pulumi.Input<string>;
     /**
-     * The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * The method that you use to connect to cloud desktops.
+     *
+     * > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     *
      * - `INTERNET`: connects clients to cloud desktops only over the Internet.
      * - `VPC`: connects clients to cloud desktops only over a VPC.
      * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -395,7 +404,7 @@ export interface AdConnectorOfficeSiteArgs {
      */
     domainUserName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
      */
     enableAdminAccess?: pulumi.Input<boolean | undefined>;
     /**

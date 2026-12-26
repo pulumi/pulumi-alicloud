@@ -36,7 +36,7 @@ public final class AlertQueryList {
     @Deprecated
     private @Nullable String logstore;
     /**
-     * @return default disable, whether to use power sql. support auto, enable, disable.
+     * @return default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
      * 
      */
     private @Nullable String powerSqlMode;
@@ -114,7 +114,7 @@ public final class AlertQueryList {
         return Optional.ofNullable(this.logstore);
     }
     /**
-     * @return default disable, whether to use power sql. support auto, enable, disable.
+     * @return default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
      * 
      */
     public Optional<String> powerSqlMode() {

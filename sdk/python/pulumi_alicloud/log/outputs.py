@@ -29,6 +29,7 @@ __all__ = [
     'EtlEtlSink',
     'OssExportConfigColumn',
     'OssShipperParquetConfig',
+    'SavedSearchTimeouts',
     'StoreEncryptConf',
     'StoreEncryptConfUserCmkInfo',
     'StoreIndexFieldSearch',
@@ -36,6 +37,7 @@ __all__ = [
     'StoreIndexFullText',
     'StoreShard',
     'GetProjectsProjectResult',
+    'GetSavedSearchesSavedSearchResult',
     'GetStoresStoreResult',
 ]
 
@@ -74,7 +76,8 @@ class AlertGroupConfiguration(dict):
                  type: _builtins.str,
                  fields: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str type: Group configuration type, including no_group, labels_auto, custom.
+        :param _builtins.str type: Group configuration type, including `no_group`, `labels_auto`, custom.
+        :param Sequence[_builtins.str] fields: Group configuration's fields list when type is custom.
         """
         pulumi.set(__self__, "type", type)
         if fields is not None:
@@ -84,13 +87,16 @@ class AlertGroupConfiguration(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Group configuration type, including no_group, labels_auto, custom.
+        Group configuration type, including `no_group`, `labels_auto`, custom.
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
     def fields(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Group configuration's fields list when type is custom.
+        """
         return pulumi.get(self, "fields")
 
 
@@ -101,7 +107,7 @@ class AlertJoinConfiguration(dict):
                  type: _builtins.str):
         """
         :param _builtins.str condition: Join condition.
-        :param _builtins.str type: Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+        :param _builtins.str type: Join type, including `cross_join`, `inner_join`, `left_join`, `right_join`, `full_join`, `left_exclude`, `right_exclude`, concat, `no_join`.
         """
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "type", type)
@@ -118,7 +124,7 @@ class AlertJoinConfiguration(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+        Join type, including `cross_join`, `inner_join`, `left_join`, `right_join`, `full_join`, `left_exclude`, `right_exclude`, concat, `no_join`.
         """
         return pulumi.get(self, "type")
 
@@ -350,7 +356,7 @@ class AlertQueryList(dict):
         :param _builtins.str chart_title: Chart title, optional from 1.161.0+.
         :param _builtins.str dashboard_id: Query dashboard id.
         :param _builtins.str logstore: Query logstore, use store for new alert, Deprecated from 1.161.0+.
-        :param _builtins.str power_sql_mode: default disable, whether to use power sql. support auto, enable, disable.
+        :param _builtins.str power_sql_mode: default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
         :param _builtins.str project: Query project.
         :param _builtins.str region: Query project region.
         :param _builtins.str role_arn: Query project store's ARN.
@@ -435,7 +441,7 @@ class AlertQueryList(dict):
     @pulumi.getter(name="powerSqlMode")
     def power_sql_mode(self) -> Optional[_builtins.str]:
         """
-        default disable, whether to use power sql. support auto, enable, disable.
+        default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
         """
         return pulumi.get(self, "power_sql_mode")
 
@@ -526,8 +532,10 @@ class AlertSchedule(dict):
         :param _builtins.str type: including FixedRate,Hourly,Daily,Weekly,Cron.
         :param _builtins.str cron_expression: Cron expression when type is Cron.
         :param _builtins.int day_of_week: Day of week when type is Weekly, including 0,1,2,3,4,5,6, 0 for Sunday, 1 for Monday
+        :param _builtins.int delay: Delay time for schedule.
         :param _builtins.int hour: Hour of day when type is Weekly/Daily.
         :param _builtins.str interval: Execution interval. 60 seconds minimum, such as 60s, 1h. used when type is FixedRate.
+        :param _builtins.bool run_immediately: Whether to run the alert immediately.
         :param _builtins.str time_zone: Time zone for schedule.
         """
         pulumi.set(__self__, "type", type)
@@ -573,6 +581,9 @@ class AlertSchedule(dict):
     @_builtins.property
     @pulumi.getter
     def delay(self) -> Optional[_builtins.int]:
+        """
+        Delay time for schedule.
+        """
         return pulumi.get(self, "delay")
 
     @_builtins.property
@@ -594,6 +605,9 @@ class AlertSchedule(dict):
     @_builtins.property
     @pulumi.getter(name="runImmediately")
     def run_immediately(self) -> Optional[_builtins.bool]:
+        """
+        Whether to run the alert immediately.
+        """
         return pulumi.get(self, "run_immediately")
 
     @_builtins.property
@@ -628,7 +642,7 @@ class AlertSeverityConfiguration(dict):
                  eval_condition: Mapping[str, _builtins.str],
                  severity: _builtins.int):
         """
-        :param Mapping[str, _builtins.str] eval_condition: Severity when this condition is met.
+        :param Mapping[str, _builtins.str] eval_condition: Severity when this condition is met. The map supports `condition` (condition for each row) and `count_condition` (count's condition for the rows met condition above) keys.
         :param _builtins.int severity: Severity for new alert, including 2,4,6,8,10 for Report,Low,Medium,High,Critical.
         """
         pulumi.set(__self__, "eval_condition", eval_condition)
@@ -638,7 +652,7 @@ class AlertSeverityConfiguration(dict):
     @pulumi.getter(name="evalCondition")
     def eval_condition(self) -> Mapping[str, _builtins.str]:
         """
-        Severity when this condition is met.
+        Severity when this condition is met. The map supports `condition` (condition for each row) and `count_condition` (count's condition for the rows met condition above) keys.
         """
         return pulumi.get(self, "eval_condition")
 
@@ -763,8 +777,6 @@ class EtlEtlSink(dict):
         :param _builtins.str access_key_id: Delivery target logstore access key id.
         :param _builtins.str access_key_secret: Delivery target logstore access key secret.
         :param Sequence[_builtins.str] datasets: LogETL datasets.
-               
-               > **Note:** `from_time` and `to_time` no modification allowed after successful creation.
         :param _builtins.str kms_encrypted_access_key_id: An KMS encrypts access key id used to a log etl job. If the `access_key_id` is filled in, this field will be ignored.
         :param _builtins.str kms_encrypted_access_key_secret: An KMS encrypts access key secret used to a log etl job. If the `access_key_secret` is filled in, this field will be ignored.
         :param _builtins.str role_arn: Sts role info under delivery target logstore. `role_arn` and `(access_key_id, access_key_secret)` fill in at most one. If you do not fill in both, then you must fill in `(kms_encrypted_access_key_id, kms_encrypted_access_key_secret)` to use KMS to get the key pair.
@@ -842,8 +854,6 @@ class EtlEtlSink(dict):
     def datasets(self) -> Optional[Sequence[_builtins.str]]:
         """
         LogETL datasets.
-
-        > **Note:** `from_time` and `to_time` no modification allowed after successful creation.
         """
         return pulumi.get(self, "datasets")
 
@@ -914,18 +924,83 @@ class OssShipperParquetConfig(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
                  type: _builtins.str):
+        """
+        :param _builtins.str name: The name of the key.
+        :param _builtins.str type: Type of configuration name.
+        """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The name of the key.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        Type of configuration name.
+        """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class SavedSearchTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
 
 
 @pulumi.output_type
@@ -956,7 +1031,7 @@ class StoreEncryptConf(dict):
         """
         :param _builtins.bool enable: Enable encryption. Default false.
         :param _builtins.str encrypt_type: Supported encryption type, only supports `default`(AES), `m4`.
-        :param 'StoreEncryptConfUserCmkInfoArgs' user_cmk_info: User bring your own key (BYOK) encryption Refer to details, the format is as follows. See user_cmk_info below. `{ "cmk_key_id": "your_cmk_key_id", "arn": "your_role_arn", "region_id": "you_cmk_region_id" }`. See `user_cmk_info` below.
+        :param 'StoreEncryptConfUserCmkInfoArgs' user_cmk_info: User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `user_cmk_info` below. `{ "cmk_key_id": "your_cmk_key_id", "arn": "your_role_arn", "region_id": "you_cmk_region_id" }`. See `user_cmk_info` below.
         """
         if enable is not None:
             pulumi.set(__self__, "enable", enable)
@@ -985,7 +1060,7 @@ class StoreEncryptConf(dict):
     @pulumi.getter(name="userCmkInfo")
     def user_cmk_info(self) -> Optional['outputs.StoreEncryptConfUserCmkInfo']:
         """
-        User bring your own key (BYOK) encryption Refer to details, the format is as follows. See user_cmk_info below. `{ "cmk_key_id": "your_cmk_key_id", "arn": "your_role_arn", "region_id": "you_cmk_region_id" }`. See `user_cmk_info` below.
+        User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `user_cmk_info` below. `{ "cmk_key_id": "your_cmk_key_id", "arn": "your_role_arn", "region_id": "you_cmk_region_id" }`. See `user_cmk_info` below.
         """
         return pulumi.get(self, "user_cmk_info")
 
@@ -1087,14 +1162,14 @@ class StoreIndexFieldSearch(dict):
                  token: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: When using the json_keys field, this field is required.
+        :param _builtins.str name: When using the `json_keys` field, this field is required.
         :param _builtins.str alias: The alias of one field.
-        :param _builtins.bool case_sensitive: Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
-        :param _builtins.bool enable_analytics: Whether to enable field analytics. Default to true.
-        :param _builtins.bool include_chinese: Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+        :param _builtins.bool case_sensitive: Whether the case sensitive for the field. Default to `false`. It is valid when "type" is "text" or "json".
+        :param _builtins.bool enable_analytics: Whether to enable field analytics. Default to `true`.
+        :param _builtins.bool include_chinese: Whether includes the chinese for the field. Default to `false`. It is valid when "type" is "text" or "json".
         :param Sequence['StoreIndexFieldSearchJsonKeyArgs'] json_keys: Use nested index when type is json. See `json_keys` below.
         :param _builtins.str token: The string of several split words, like "\\r", "#". It is valid when "type" is "text" or "json".
-        :param _builtins.str type: The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        :param _builtins.str type: The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
         """
         pulumi.set(__self__, "name", name)
         if alias is not None:
@@ -1116,7 +1191,7 @@ class StoreIndexFieldSearch(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        When using the json_keys field, this field is required.
+        When using the `json_keys` field, this field is required.
         """
         return pulumi.get(self, "name")
 
@@ -1132,7 +1207,7 @@ class StoreIndexFieldSearch(dict):
     @pulumi.getter(name="caseSensitive")
     def case_sensitive(self) -> Optional[_builtins.bool]:
         """
-        Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
+        Whether the case sensitive for the field. Default to `false`. It is valid when "type" is "text" or "json".
         """
         return pulumi.get(self, "case_sensitive")
 
@@ -1140,7 +1215,7 @@ class StoreIndexFieldSearch(dict):
     @pulumi.getter(name="enableAnalytics")
     def enable_analytics(self) -> Optional[_builtins.bool]:
         """
-        Whether to enable field analytics. Default to true.
+        Whether to enable field analytics. Default to `true`.
         """
         return pulumi.get(self, "enable_analytics")
 
@@ -1148,7 +1223,7 @@ class StoreIndexFieldSearch(dict):
     @pulumi.getter(name="includeChinese")
     def include_chinese(self) -> Optional[_builtins.bool]:
         """
-        Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+        Whether includes the chinese for the field. Default to `false`. It is valid when "type" is "text" or "json".
         """
         return pulumi.get(self, "include_chinese")
 
@@ -1172,7 +1247,7 @@ class StoreIndexFieldSearch(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
         """
         return pulumi.get(self, "type")
 
@@ -1202,12 +1277,10 @@ class StoreIndexFieldSearchJsonKey(dict):
                  doc_value: Optional[_builtins.bool] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: When using the json_keys field, this field is required.
+        :param _builtins.str name: When using the `json_keys` field, this field is required.
         :param _builtins.str alias: The alias of one field.
-        :param _builtins.bool doc_value: Whether to enable statistics. default to true.
-               
-               > **Note:** At least one of the "full_text" and "field_search" should be specified.
-        :param _builtins.str type: The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        :param _builtins.bool doc_value: Whether to enable statistics. default to `true`.
+        :param _builtins.str type: The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
         """
         pulumi.set(__self__, "name", name)
         if alias is not None:
@@ -1221,7 +1294,7 @@ class StoreIndexFieldSearchJsonKey(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        When using the json_keys field, this field is required.
+        When using the `json_keys` field, this field is required.
         """
         return pulumi.get(self, "name")
 
@@ -1237,9 +1310,7 @@ class StoreIndexFieldSearchJsonKey(dict):
     @pulumi.getter(name="docValue")
     def doc_value(self) -> Optional[_builtins.bool]:
         """
-        Whether to enable statistics. default to true.
-
-        > **Note:** At least one of the "full_text" and "field_search" should be specified.
+        Whether to enable statistics. default to `true`.
         """
         return pulumi.get(self, "doc_value")
 
@@ -1247,7 +1318,7 @@ class StoreIndexFieldSearchJsonKey(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
         """
         return pulumi.get(self, "type")
 
@@ -1278,8 +1349,8 @@ class StoreIndexFullText(dict):
                  include_chinese: Optional[_builtins.bool] = None,
                  token: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool case_sensitive: Whether the case sensitive. Default to false.
-        :param _builtins.bool include_chinese: Whether includes the chinese. Default to false.
+        :param _builtins.bool case_sensitive: Whether the case sensitive. Default to `false`.
+        :param _builtins.bool include_chinese: Whether includes the chinese. Default to `false`.
         :param _builtins.str token: The string of several split words, like "\\r", "#"
         """
         if case_sensitive is not None:
@@ -1293,7 +1364,7 @@ class StoreIndexFullText(dict):
     @pulumi.getter(name="caseSensitive")
     def case_sensitive(self) -> Optional[_builtins.bool]:
         """
-        Whether the case sensitive. Default to false.
+        Whether the case sensitive. Default to `false`.
         """
         return pulumi.get(self, "case_sensitive")
 
@@ -1301,7 +1372,7 @@ class StoreIndexFullText(dict):
     @pulumi.getter(name="includeChinese")
     def include_chinese(self) -> Optional[_builtins.bool]:
         """
-        Whether includes the chinese. Default to false.
+        Whether includes the chinese. Default to `false`.
         """
         return pulumi.get(self, "include_chinese")
 
@@ -1341,10 +1412,10 @@ class StoreShard(dict):
                  id: Optional[_builtins.int] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str begin_key: The begin value of the shard range(MD5), included in the shard range.
-        :param _builtins.str end_key: The end value of the shard range(MD5), not included in shard range.
-        :param _builtins.int id: The ID of the shard.
-        :param _builtins.str status: Shard status, only two status of `readwrite` and `readonly`.
+        :param _builtins.str begin_key: (String) The begin value of the shard range(MD5), included in the shard range.
+        :param _builtins.str end_key: (String) The end value of the shard range(MD5), not included in shard range.
+        :param _builtins.int id: (Int) The ID of the shard.
+        :param _builtins.str status: (String) Shard status, only two status of `readwrite` and `readonly`.
         """
         if begin_key is not None:
             pulumi.set(__self__, "begin_key", begin_key)
@@ -1359,7 +1430,7 @@ class StoreShard(dict):
     @pulumi.getter(name="beginKey")
     def begin_key(self) -> Optional[_builtins.str]:
         """
-        The begin value of the shard range(MD5), included in the shard range.
+        (String) The begin value of the shard range(MD5), included in the shard range.
         """
         return pulumi.get(self, "begin_key")
 
@@ -1367,7 +1438,7 @@ class StoreShard(dict):
     @pulumi.getter(name="endKey")
     def end_key(self) -> Optional[_builtins.str]:
         """
-        The end value of the shard range(MD5), not included in shard range.
+        (String) The end value of the shard range(MD5), not included in shard range.
         """
         return pulumi.get(self, "end_key")
 
@@ -1375,7 +1446,7 @@ class StoreShard(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.int]:
         """
-        The ID of the shard.
+        (Int) The ID of the shard.
         """
         return pulumi.get(self, "id")
 
@@ -1383,7 +1454,7 @@ class StoreShard(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Shard status, only two status of `readwrite` and `readonly`.
+        (String) Shard status, only two status of `readwrite` and `readonly`.
         """
         return pulumi.get(self, "status")
 
@@ -1400,14 +1471,14 @@ class GetProjectsProjectResult(dict):
                  region: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str description: The description of the project.
-        :param _builtins.str id: The ID of the project.
-        :param _builtins.str last_modify_time: The last modify time of project.
-        :param _builtins.str owner: The owner of project.
-        :param _builtins.str policy: The policy of project.
-        :param _builtins.str project_name: The name of the project.
-        :param _builtins.str region: The region of project.
-        :param _builtins.str status: The status of project.
+        :param _builtins.str description: (String) The description of the project.
+        :param _builtins.str id: (String) The ID of the project.
+        :param _builtins.str last_modify_time: (String) The last modify time of project.
+        :param _builtins.str owner: (String) The owner of project.
+        :param _builtins.str policy: (String, Available in 1.198.0+) The policy of project.
+        :param _builtins.str project_name: (String) The name of the project.
+        :param _builtins.str region: (String) The region of project.
+        :param _builtins.str status: The status of log project. Valid values `Normal` and `Disable`.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -1422,7 +1493,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the project.
+        (String) The description of the project.
         """
         return pulumi.get(self, "description")
 
@@ -1430,7 +1501,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the project.
+        (String) The ID of the project.
         """
         return pulumi.get(self, "id")
 
@@ -1438,7 +1509,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> _builtins.str:
         """
-        The last modify time of project.
+        (String) The last modify time of project.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -1446,7 +1517,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def owner(self) -> _builtins.str:
         """
-        The owner of project.
+        (String) The owner of project.
         """
         return pulumi.get(self, "owner")
 
@@ -1454,7 +1525,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The policy of project.
+        (String, Available in 1.198.0+) The policy of project.
         """
         return pulumi.get(self, "policy")
 
@@ -1462,7 +1533,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="projectName")
     def project_name(self) -> _builtins.str:
         """
-        The name of the project.
+        (String) The name of the project.
         """
         return pulumi.get(self, "project_name")
 
@@ -1470,7 +1541,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The region of project.
+        (String) The region of project.
         """
         return pulumi.get(self, "region")
 
@@ -1478,9 +1549,93 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of project.
+        The status of log project. Valid values `Normal` and `Disable`.
         """
         return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetSavedSearchesSavedSearchResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 id: _builtins.str,
+                 logstore: _builtins.str,
+                 name: _builtins.str,
+                 project: _builtins.str,
+                 search_query: _builtins.str,
+                 topic: _builtins.str):
+        """
+        :param _builtins.str display_name: (String) The display name of the saved search.
+        :param _builtins.str id: (String) The id of the saved search, in the format `<project>:<name>`.
+        :param _builtins.str logstore: (String) The logstore that the saved search applies to.
+        :param _builtins.str name: (String) The name of the saved search.
+        :param _builtins.str project: The name of the project to list saved searches for.
+        :param _builtins.str search_query: (String) The query statement.
+        :param _builtins.str topic: (String) The topic of the logstore for the saved search; an empty string means no topic filter.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "logstore", logstore)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "project", project)
+        pulumi.set(__self__, "search_query", search_query)
+        pulumi.set(__self__, "topic", topic)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        (String) The display name of the saved search.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The id of the saved search, in the format `<project>:<name>`.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def logstore(self) -> _builtins.str:
+        """
+        (String) The logstore that the saved search applies to.
+        """
+        return pulumi.get(self, "logstore")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The name of the saved search.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> _builtins.str:
+        """
+        The name of the project to list saved searches for.
+        """
+        return pulumi.get(self, "project")
+
+    @_builtins.property
+    @pulumi.getter(name="searchQuery")
+    def search_query(self) -> _builtins.str:
+        """
+        (String) The query statement.
+        """
+        return pulumi.get(self, "search_query")
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> _builtins.str:
+        """
+        (String) The topic of the logstore for the saved search; an empty string means no topic filter.
+        """
+        return pulumi.get(self, "topic")
 
 
 @pulumi.output_type
@@ -1489,8 +1644,8 @@ class GetStoresStoreResult(dict):
                  id: _builtins.str,
                  store_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the store.
-        :param _builtins.str store_name: The name of the store.
+        :param _builtins.str id: (String) The ID of the store.
+        :param _builtins.str store_name: (String) The name of the store.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "store_name", store_name)
@@ -1499,7 +1654,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the store.
+        (String) The ID of the store.
         """
         return pulumi.get(self, "id")
 
@@ -1507,7 +1662,7 @@ class GetStoresStoreResult(dict):
     @pulumi.getter(name="storeName")
     def store_name(self) -> _builtins.str:
         """
-        The name of the store.
+        (String) The name of the store.
         """
         return pulumi.get(self, "store_name")
 

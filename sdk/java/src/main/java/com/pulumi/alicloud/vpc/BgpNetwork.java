@@ -128,14 +128,14 @@ public class BgpNetwork extends com.pulumi.resources.CustomResource {
         return this.routerId;
     }
     /**
-     * The state of the advertised BGP network.
+     * (String) The state of the advertised BGP network.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the advertised BGP network.
+     * @return (String) The state of the advertised BGP network.
      * 
      */
     public Output<String> status() {

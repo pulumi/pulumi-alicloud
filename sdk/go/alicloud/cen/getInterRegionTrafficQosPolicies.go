@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.195.0+.
+// > **NOTE:** Available since v1.195.0+.
 //
 // ## Example Usage
 //
@@ -74,7 +74,7 @@ type GetInterRegionTrafficQosPoliciesArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
 	Status *string `pulumi:"status"`
 	// The description of the QoS policy.
 	TrafficQosPolicyDescription *string `pulumi:"trafficQosPolicyDescription"`
@@ -94,19 +94,19 @@ type GetInterRegionTrafficQosPoliciesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Inter Region Traffic Qos Policy names.
+	// (List) A list of Inter Region Traffic Qos Policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Cen Inter Region Traffic Qos Policies. Each element contains the following attributes:
+	// A list of Cen Inter Region Traffic Qos Policies.
 	Policies []GetInterRegionTrafficQosPoliciesPolicy `pulumi:"policies"`
-	// The status of the Inter Region Traffic Qos Policy.
+	// (String) The status of the Inter Region Traffic Qos Policy.
 	Status                      *string `pulumi:"status"`
 	TrafficQosPolicyDescription *string `pulumi:"trafficQosPolicyDescription"`
 	TrafficQosPolicyId          *string `pulumi:"trafficQosPolicyId"`
 	TrafficQosPolicyName        *string `pulumi:"trafficQosPolicyName"`
-	// The ID of the inter-region connection.
+	// (String) The ID of the inter-region connection.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
-	// The ID of the transit router.
+	// (String) The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
 }
 
@@ -123,7 +123,7 @@ type GetInterRegionTrafficQosPoliciesOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The description of the QoS policy.
 	TrafficQosPolicyDescription pulumi.StringPtrInput `pulumi:"trafficQosPolicyDescription"`
@@ -169,7 +169,7 @@ func (o GetInterRegionTrafficQosPoliciesResultOutput) NameRegex() pulumi.StringP
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Inter Region Traffic Qos Policy names.
+// (List) A list of Inter Region Traffic Qos Policy names.
 func (o GetInterRegionTrafficQosPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -178,14 +178,14 @@ func (o GetInterRegionTrafficQosPoliciesResultOutput) OutputFile() pulumi.String
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Cen Inter Region Traffic Qos Policies. Each element contains the following attributes:
+// A list of Cen Inter Region Traffic Qos Policies.
 func (o GetInterRegionTrafficQosPoliciesResultOutput) Policies() GetInterRegionTrafficQosPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) []GetInterRegionTrafficQosPoliciesPolicy {
 		return v.Policies
 	}).(GetInterRegionTrafficQosPoliciesPolicyArrayOutput)
 }
 
-// The status of the Inter Region Traffic Qos Policy.
+// (String) The status of the Inter Region Traffic Qos Policy.
 func (o GetInterRegionTrafficQosPoliciesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -202,12 +202,12 @@ func (o GetInterRegionTrafficQosPoliciesResultOutput) TrafficQosPolicyName() pul
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) *string { return v.TrafficQosPolicyName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the inter-region connection.
+// (String) The ID of the inter-region connection.
 func (o GetInterRegionTrafficQosPoliciesResultOutput) TransitRouterAttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
 
-// The ID of the transit router.
+// (String) The ID of the transit router.
 func (o GetInterRegionTrafficQosPoliciesResultOutput) TransitRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesResult) string { return v.TransitRouterId }).(pulumi.StringOutput)
 }

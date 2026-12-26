@@ -32,14 +32,14 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+     * (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
      * 
      */
     @Import(name="accessRuleId")
     private @Nullable Output<String> accessRuleId;
 
     /**
-     * @return The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+     * @return (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
      * 
      */
     public Optional<Output<String>> accessRuleId() {
@@ -47,14 +47,14 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Permission rule resource creation time.
+     * (String) Permission rule resource creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Permission rule resource creation time.
+     * @return (String) Permission rule resource creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -107,14 +107,14 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     @Import(name="rwAccessType")
     private @Nullable Output<String> rwAccessType;
 
     /**
-     * @return The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * @return The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     public Optional<Output<String>> rwAccessType() {
@@ -173,7 +173,7 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessRuleId The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+         * @param accessRuleId (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessRuleId The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+         * @param accessRuleId (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Permission rule resource creation time.
+         * @param createTime (String) Permission rule resource creation time.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Permission rule resource creation time.
+         * @param createTime (String) Permission rule resource creation time.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class AccessRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+         * @param rwAccessType The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
          * 
          * @return builder
          * 

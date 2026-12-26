@@ -106,19 +106,19 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetZonesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
 
         /// <summary>
-        /// The DB instance storage space required by the user. Valid values: "CloudSsd", "LocalSsd", "CloudEssd", "CloudEssd2", "CloudEssd3".
+        /// The DB instance storage space required by the user. Valid values: `CloudAuto`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`, `CloudSsd`, `GeneralEssd`, `LocalSsd`.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public string? DbInstanceStorageType { get; set; }
 
         /// <summary>
-        /// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        /// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         /// </summary>
         [Input("engine")]
         public string? Engine { get; set; }
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Rds
         public string? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.137.0 and using `MultiZone` instead.
+        /// It has been deprecated from version 1.137.0 and using `MultiZone` instead. Default Value: `False`.
         /// </summary>
         [Input("multi")]
         [Obsolete(@"It has been deprecated from version 1.137.0 and using `MultiZone` instead.")]
@@ -163,19 +163,19 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetZonesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `ServerlessBasic`, `ServerlessStandard`, `ServerlessHa`, `Cluster`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The DB instance storage space required by the user. Valid values: "CloudSsd", "LocalSsd", "CloudEssd", "CloudEssd2", "CloudEssd3".
+        /// The DB instance storage space required by the user. Valid values: `CloudAuto`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`, `CloudSsd`, `GeneralEssd`, `LocalSsd`.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public Input<string>? DbInstanceStorageType { get; set; }
 
         /// <summary>
-        /// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        /// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.137.0 and using `MultiZone` instead.
+        /// It has been deprecated from version 1.137.0 and using `MultiZone` instead. Default Value: `False`.
         /// </summary>
         [Input("multi")]
         [Obsolete(@"It has been deprecated from version 1.137.0 and using `MultiZone` instead.")]
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.Rds
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of zone IDs.
+        /// (List) A list of zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceChargeType;
@@ -239,7 +239,7 @@ namespace Pulumi.AliCloud.Rds
         public readonly bool? MultiZone;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of availability zones. Each element contains the following attributes:
+        /// A list of availability zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

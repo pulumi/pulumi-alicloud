@@ -107,13 +107,13 @@ type ArtifactSubscriptionRule struct {
 
 	// Whether to enable acceleration
 	Accelerate pulumi.BoolPtrOutput `pulumi:"accelerate"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactSubscriptionRuleId pulumi.StringOutput `pulumi:"artifactSubscriptionRuleId"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Instance ID
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// Modification time.
+	// (String) Modification time.
 	ModifiedTime pulumi.StringOutput `pulumi:"modifiedTime"`
 	// Namespace name
 	NamespaceName pulumi.StringOutput `pulumi:"namespaceName"`
@@ -123,7 +123,7 @@ type ArtifactSubscriptionRule struct {
 	Platforms pulumi.StringArrayOutput `pulumi:"platforms"`
 	// Repository name
 	RepoName pulumi.StringOutput `pulumi:"repoName"`
-	// Source domain.
+	// (String) Source domain.
 	SourceDomain pulumi.StringOutput `pulumi:"sourceDomain"`
 	// Source namespace name
 	SourceNamespaceName pulumi.StringPtrOutput `pulumi:"sourceNamespaceName"`
@@ -193,13 +193,13 @@ func GetArtifactSubscriptionRule(ctx *pulumi.Context,
 type artifactSubscriptionRuleState struct {
 	// Whether to enable acceleration
 	Accelerate *bool `pulumi:"accelerate"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactSubscriptionRuleId *string `pulumi:"artifactSubscriptionRuleId"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Instance ID
 	InstanceId *string `pulumi:"instanceId"`
-	// Modification time.
+	// (String) Modification time.
 	ModifiedTime *string `pulumi:"modifiedTime"`
 	// Namespace name
 	NamespaceName *string `pulumi:"namespaceName"`
@@ -209,7 +209,7 @@ type artifactSubscriptionRuleState struct {
 	Platforms []string `pulumi:"platforms"`
 	// Repository name
 	RepoName *string `pulumi:"repoName"`
-	// Source domain.
+	// (String) Source domain.
 	SourceDomain *string `pulumi:"sourceDomain"`
 	// Source namespace name
 	SourceNamespaceName *string `pulumi:"sourceNamespaceName"`
@@ -226,13 +226,13 @@ type artifactSubscriptionRuleState struct {
 type ArtifactSubscriptionRuleState struct {
 	// Whether to enable acceleration
 	Accelerate pulumi.BoolPtrInput
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ArtifactSubscriptionRuleId pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Instance ID
 	InstanceId pulumi.StringPtrInput
-	// Modification time.
+	// (String) Modification time.
 	ModifiedTime pulumi.StringPtrInput
 	// Namespace name
 	NamespaceName pulumi.StringPtrInput
@@ -242,7 +242,7 @@ type ArtifactSubscriptionRuleState struct {
 	Platforms pulumi.StringArrayInput
 	// Repository name
 	RepoName pulumi.StringPtrInput
-	// Source domain.
+	// (String) Source domain.
 	SourceDomain pulumi.StringPtrInput
 	// Source namespace name
 	SourceNamespaceName pulumi.StringPtrInput
@@ -409,12 +409,12 @@ func (o ArtifactSubscriptionRuleOutput) Accelerate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ArtifactSubscriptionRule) pulumi.BoolPtrOutput { return v.Accelerate }).(pulumi.BoolPtrOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o ArtifactSubscriptionRuleOutput) ArtifactSubscriptionRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactSubscriptionRule) pulumi.StringOutput { return v.ArtifactSubscriptionRuleId }).(pulumi.StringOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o ArtifactSubscriptionRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactSubscriptionRule) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -424,7 +424,7 @@ func (o ArtifactSubscriptionRuleOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactSubscriptionRule) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Modification time.
+// (String) Modification time.
 func (o ArtifactSubscriptionRuleOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactSubscriptionRule) pulumi.StringOutput { return v.ModifiedTime }).(pulumi.StringOutput)
 }
@@ -449,7 +449,7 @@ func (o ArtifactSubscriptionRuleOutput) RepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactSubscriptionRule) pulumi.StringOutput { return v.RepoName }).(pulumi.StringOutput)
 }
 
-// Source domain.
+// (String) Source domain.
 func (o ArtifactSubscriptionRuleOutput) SourceDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *ArtifactSubscriptionRule) pulumi.StringOutput { return v.SourceDomain }).(pulumi.StringOutput)
 }

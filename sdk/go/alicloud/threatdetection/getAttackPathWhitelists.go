@@ -103,16 +103,16 @@ type GetAttackPathWhitelistsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Attack Path Whitelist IDs.
+	// (List) A list of Attack Path Whitelist IDs.
 	Ids          []string `pulumi:"ids"`
 	Lang         *string  `pulumi:"lang"`
 	OutputFile   *string  `pulumi:"outputFile"`
 	PathNameDesc *string  `pulumi:"pathNameDesc"`
-	// The path type of the whitelist.
+	// (String) The path type of the whitelist.
 	PathType *string `pulumi:"pathType"`
-	// The name of the whitelist.
+	// (String) The name of the whitelist.
 	WhitelistName *string `pulumi:"whitelistName"`
-	// A list of Attack Path Whitelist Entries. Each element contains the following attributes:
+	// A list of Attack Path Whitelist Entries.
 	Whitelists []GetAttackPathWhitelistsWhitelist `pulumi:"whitelists"`
 }
 
@@ -167,7 +167,7 @@ func (o GetAttackPathWhitelistsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Attack Path Whitelist IDs.
+// (List) A list of Attack Path Whitelist IDs.
 func (o GetAttackPathWhitelistsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -184,17 +184,17 @@ func (o GetAttackPathWhitelistsResultOutput) PathNameDesc() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetAttackPathWhitelistsResult) *string { return v.PathNameDesc }).(pulumi.StringPtrOutput)
 }
 
-// The path type of the whitelist.
+// (String) The path type of the whitelist.
 func (o GetAttackPathWhitelistsResultOutput) PathType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsResult) *string { return v.PathType }).(pulumi.StringPtrOutput)
 }
 
-// The name of the whitelist.
+// (String) The name of the whitelist.
 func (o GetAttackPathWhitelistsResultOutput) WhitelistName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsResult) *string { return v.WhitelistName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Attack Path Whitelist Entries. Each element contains the following attributes:
+// A list of Attack Path Whitelist Entries.
 func (o GetAttackPathWhitelistsResultOutput) Whitelists() GetAttackPathWhitelistsWhitelistArrayOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsResult) []GetAttackPathWhitelistsWhitelist { return v.Whitelists }).(GetAttackPathWhitelistsWhitelistArrayOutput)
 }

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides available ECI scaling configuration resources.
  *
- * > **NOTE:** Available since v1.294.0
+ * > **NOTE:** Available since v1.294.0.
  *
  * ## Example Usage
  *
@@ -113,7 +113,7 @@ export interface GetEciScalingConfigurationsArgs {
  */
 export interface GetEciScalingConfigurationsResult {
     /**
-     * A list of ECI scaling configurations. Each element contains the following attributes:
+     * A list of ECI scaling configurations.
      */
     readonly configurations: outputs.ess.GetEciScalingConfigurationsConfiguration[];
     /**
@@ -121,24 +121,24 @@ export interface GetEciScalingConfigurationsResult {
      */
     readonly id: string;
     /**
-     * A list of scaling configuration IDs.
+     * (List) A list of scaling configuration IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of scaling configuration names.
+     * (List) A list of scaling configuration names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * ID of the scaling group.
+     * (String) ID of the scaling group.
      */
     readonly scalingGroupId?: string;
 }
 /**
  * This data source provides available ECI scaling configuration resources.
  *
- * > **NOTE:** Available since v1.294.0
+ * > **NOTE:** Available since v1.294.0.
  *
  * ## Example Usage
  *

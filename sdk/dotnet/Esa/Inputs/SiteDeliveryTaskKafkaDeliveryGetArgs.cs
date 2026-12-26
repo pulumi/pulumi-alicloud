@@ -33,7 +33,16 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<string>? MachanismType { get; set; }
 
         [Input("password")]
-        public Input<string>? Password { get; set; }
+        private Input<string>? _password;
+        public Input<string>? Password
+        {
+            get => _password;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("topic")]
         public Input<string>? Topic { get; set; }

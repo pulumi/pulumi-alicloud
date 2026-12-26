@@ -174,7 +174,7 @@ export class LoadBalancerHttpListener extends pulumi.CustomResource {
      */
     declare public readonly scheduler: pulumi.Output<string | undefined>;
     /**
-     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -332,7 +332,7 @@ export interface LoadBalancerHttpListenerState {
      */
     scheduler?: pulumi.Input<string | undefined>;
     /**
-     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -422,7 +422,7 @@ export interface LoadBalancerHttpListenerArgs {
      */
     scheduler?: pulumi.Input<string | undefined>;
     /**
-     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+     * The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

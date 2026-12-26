@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about ECS Image Pipeline and how to use it, see [What is Image Pipeline](https://www.alibabacloud.com/help/en/doc-detail/200427.html).
  *
- * > **NOTE:** Available in v1.163.0+.
+ * > **NOTE:** Available since v1.163.0+.
  *
  * ## Example Usage
  *
@@ -141,7 +141,9 @@ export class EcsImagePipeline extends pulumi.CustomResource {
      */
     declare public readonly deleteInstanceOnFailure: pulumi.Output<boolean>;
     /**
-     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -265,7 +267,9 @@ export interface EcsImagePipelineState {
      */
     deleteInstanceOnFailure?: pulumi.Input<boolean | undefined>;
     /**
-     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -333,7 +337,9 @@ export interface EcsImagePipelineArgs {
      */
     deleteInstanceOnFailure?: pulumi.Input<boolean | undefined>;
     /**
-     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+     * The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
      */
     description?: pulumi.Input<string | undefined>;
     /**

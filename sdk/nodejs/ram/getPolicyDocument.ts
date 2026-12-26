@@ -37,8 +37,6 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
- *
  * ### Example Multiple Condition Keys and Values
  *
  * ```typescript
@@ -97,8 +95,6 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
- *
  * ### Example Assume-Role Policy with RAM Principal
  *
  * ```typescript
@@ -122,8 +118,6 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
- *
  * ### Example Assume-Role Policy with Service Principal
  *
  * ```typescript
@@ -146,8 +140,6 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * ```
- *
- * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
  *
  * ### Example Assume-Role Policy with Federated Principal
  *
@@ -177,6 +169,26 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ## Example Output
+ *
+ * ### Basic Example
+ *
+ * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+ *
+ * ### Example Multiple Condition Keys and Values
+ *
+ * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+ *
+ * ### Example Assume-Role Policy with RAM Principal
+ *
+ * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+ *
+ * ### Example Assume-Role Policy with Service Principal
+ *
+ * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+ *
+ * ### Example Assume-Role Policy with Federated Principal
+ *
  * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
  */
 export function getPolicyDocument(args?: GetPolicyDocumentArgs, opts?: pulumi.InvokeOptions): Promise<GetPolicyDocumentResult> {
@@ -202,7 +214,7 @@ export interface GetPolicyDocumentArgs {
      */
     statements?: inputs.ram.GetPolicyDocumentStatement[];
     /**
-     * Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+     * Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
      */
     version?: string;
 }
@@ -212,7 +224,7 @@ export interface GetPolicyDocumentArgs {
  */
 export interface GetPolicyDocumentResult {
     /**
-     * Standard policy document rendered based on the arguments above.
+     * (String) Standard policy document rendered based on the arguments above.
      */
     readonly document: string;
     /**
@@ -254,8 +266,6 @@ export interface GetPolicyDocumentResult {
  * });
  * ```
  *
- * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
- *
  * ### Example Multiple Condition Keys and Values
  *
  * ```typescript
@@ -314,8 +324,6 @@ export interface GetPolicyDocumentResult {
  * });
  * ```
  *
- * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
- *
  * ### Example Assume-Role Policy with RAM Principal
  *
  * ```typescript
@@ -339,8 +347,6 @@ export interface GetPolicyDocumentResult {
  * });
  * ```
  *
- * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
- *
  * ### Example Assume-Role Policy with Service Principal
  *
  * ```typescript
@@ -363,8 +369,6 @@ export interface GetPolicyDocumentResult {
  *     force: true,
  * });
  * ```
- *
- * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
  *
  * ### Example Assume-Role Policy with Federated Principal
  *
@@ -394,6 +398,26 @@ export interface GetPolicyDocumentResult {
  * });
  * ```
  *
+ * ## Example Output
+ *
+ * ### Basic Example
+ *
+ * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+ *
+ * ### Example Multiple Condition Keys and Values
+ *
+ * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+ *
+ * ### Example Assume-Role Policy with RAM Principal
+ *
+ * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+ *
+ * ### Example Assume-Role Policy with Service Principal
+ *
+ * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+ *
+ * ### Example Assume-Role Policy with Federated Principal
+ *
  * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
  */
 export function getPolicyDocumentOutput(args?: GetPolicyDocumentOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetPolicyDocumentResult> {
@@ -419,7 +443,7 @@ export interface GetPolicyDocumentOutputArgs {
      */
     statements?: pulumi.Input<pulumi.Input<inputs.ram.GetPolicyDocumentStatementArgs>[] | undefined>;
     /**
-     * Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+     * Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
      */
     version?: pulumi.Input<string | undefined>;
 }

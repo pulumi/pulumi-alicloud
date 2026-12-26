@@ -14,109 +14,109 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetEcsBackupClientsClientResult
     {
         /// <summary>
-        /// The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+        /// (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
         /// </summary>
         public readonly string ArchType;
         /// <summary>
-        /// Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+        /// (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
         /// </summary>
         public readonly string BackupStatus;
         /// <summary>
-        /// The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+        /// (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
         /// </summary>
         public readonly string ClientType;
         /// <summary>
-        /// The version of client.
+        /// (String) The version of client.
         /// </summary>
         public readonly string ClientVersion;
         /// <summary>
-        /// The creation time of client. Unix time in seconds.
+        /// (String) The creation time of client. Unix time in seconds.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+        /// (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
         /// </summary>
         public readonly string DataNetworkType;
         /// <summary>
-        /// The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-        /// * `USE_CONTROL_PROXY` (Default, the same with control plane)
-        /// * `CUSTOM` (Custom configuration items for the HTTP protocol).
+        /// (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+        /// - `USE_CONTROL_PROXY` (Default, the same with control plane)
+        /// - `CUSTOM` (Custom configuration items for the HTTP protocol).
         /// </summary>
         public readonly string DataProxySetting;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string EcsBackupClientId;
         /// <summary>
-        /// The hostname of ECS instance.
+        /// (String) The hostname of ECS instance.
         /// </summary>
         public readonly string Hostname;
         /// <summary>
-        /// The ID of the Ecs Backup Client.
+        /// (String) The ID of the Ecs Backup Client.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+        /// (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of ECS instance.
+        /// (String) The name of ECS instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The last heartbeat time of client. Unix Time Seconds.
+        /// (String) The last heartbeat time of client. Unix Time Seconds.
         /// </summary>
         public readonly string LastHeartBeatTime;
         /// <summary>
-        /// The latest version of client.
+        /// (String) The latest version of client.
         /// </summary>
         public readonly string MaxClientVersion;
         /// <summary>
-        /// The number of CPU cores used by a single backup task, 0 means no restrictions.
+        /// (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
         /// </summary>
         public readonly string MaxCpuCore;
         /// <summary>
-        /// The number of concurrent jobs for a single backup task, 0 means no restrictions.
+        /// (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
         /// </summary>
         public readonly string MaxWorker;
         /// <summary>
-        /// The operating system type of client, only the ECS File Backup Client is available. Valid values: `Windows`, `Linux`.
+        /// (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `Windows`, `Linux`.
         /// </summary>
         public readonly string OsType;
         /// <summary>
-        /// Intranet IP address of the instance, only available for ECS file backup client.
+        /// (String) Intranet IP address of the instance, only available for ECS file backup client.
         /// </summary>
         public readonly string PrivateIpv4;
         /// <summary>
-        /// Custom data plane proxy server host address.
+        /// (String) Custom data plane proxy server host address.
         /// </summary>
         public readonly string ProxyHost;
         /// <summary>
-        /// The password of custom data plane proxy server.
+        /// (String) The password of custom data plane proxy server.
         /// </summary>
         public readonly string ProxyPassword;
         /// <summary>
-        /// Custom data plane proxy server host port.
+        /// (String) Custom data plane proxy server host port.
         /// </summary>
         public readonly string ProxyPort;
         /// <summary>
-        /// The username of custom data plane proxy server.
+        /// (String) The username of custom data plane proxy server.
         /// </summary>
         public readonly string ProxyUser;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The update time of client. Unix Time Seconds.
+        /// (String) The update time of client. Unix Time Seconds.
         /// </summary>
         public readonly string UpdatedTime;
         /// <summary>
-        /// Indicates whether to use the HTTPS protocol. Valid values: `True`, `False`.
+        /// (Bool) Indicates whether to use the HTTPS protocol. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool UseHttps;
         /// <summary>
-        /// The ID of Zone.
+        /// (String) The ID of Zone.
         /// </summary>
         public readonly string ZoneId;
 

@@ -68,7 +68,7 @@ class GetListsResult:
     @pulumi.getter
     def lists(self) -> Sequence['outputs.GetListsListResult']:
         """
-        A list of Lists. Each element contains the following attributes:
+        A list of Lists.
         """
         return pulumi.get(self, "lists")
 
@@ -81,7 +81,7 @@ class GetListsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of List names.
+        (List) A list of List names.
         """
         return pulumi.get(self, "names")
 

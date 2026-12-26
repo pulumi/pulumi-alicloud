@@ -409,14 +409,14 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The port of source database.
+     * The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
      * 
      */
     @Import(name="sourceEndpointPort")
     private @Nullable Output<String> sourceEndpointPort;
 
     /**
-     * @return The port of source database.
+     * @return The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
      * 
      */
     public Optional<Output<String>> sourceEndpointPort() {
@@ -454,6 +454,21 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+     * 
+     */
+    @Import(name="sourceEndpointSsl")
+    private @Nullable Output<String> sourceEndpointSsl;
+
+    /**
+     * @return The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+     * 
+     */
+    public Optional<Output<String>> sourceEndpointSsl() {
+        return Optional.ofNullable(this.sourceEndpointSsl);
+    }
+
+    /**
      * The username of source database instance account.
      * 
      */
@@ -469,14 +484,14 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+     * The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+     * @return The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
      * 
      */
     public Optional<Output<String>> status() {
@@ -635,6 +650,7 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
         this.sourceEndpointPort = $.sourceEndpointPort;
         this.sourceEndpointRegion = $.sourceEndpointRegion;
         this.sourceEndpointRole = $.sourceEndpointRole;
+        this.sourceEndpointSsl = $.sourceEndpointSsl;
         this.sourceEndpointUserName = $.sourceEndpointUserName;
         this.status = $.status;
         this.subscriptionDataTypeDdl = $.subscriptionDataTypeDdl;
@@ -1212,7 +1228,7 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sourceEndpointPort The port of source database.
+         * @param sourceEndpointPort The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
          * 
          * @return builder
          * 
@@ -1223,7 +1239,7 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sourceEndpointPort The port of source database.
+         * @param sourceEndpointPort The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
          * 
          * @return builder
          * 
@@ -1275,6 +1291,27 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
         }
 
         /**
+         * @param sourceEndpointSsl The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceEndpointSsl(@Nullable Output<String> sourceEndpointSsl) {
+            $.sourceEndpointSsl = sourceEndpointSsl;
+            return this;
+        }
+
+        /**
+         * @param sourceEndpointSsl The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceEndpointSsl(String sourceEndpointSsl) {
+            return sourceEndpointSsl(Output.of(sourceEndpointSsl));
+        }
+
+        /**
          * @param sourceEndpointUserName The username of source database instance account.
          * 
          * @return builder
@@ -1296,7 +1333,7 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+         * @param status The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
          * 
          * @return builder
          * 
@@ -1307,7 +1344,7 @@ public final class SubscriptionJobState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+         * @param status The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
          * 
          * @return builder
          * 

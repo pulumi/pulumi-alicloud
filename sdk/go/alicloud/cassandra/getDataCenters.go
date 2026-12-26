@@ -14,7 +14,7 @@ import (
 // The `cassandra.getDataCenters` data source provides a collection of Cassandra Data Centers available in Alicloud account.
 // Filters support regular expression for the cluster name or ids.
 //
-// > **NOTE:**  Available in 1.88.0+.
+// > **NOTE:** Available since v1.88.0.
 //
 // > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 //
@@ -68,16 +68,16 @@ type GetDataCentersArgs struct {
 
 // A collection of values returned by getDataCenters.
 type GetDataCentersResult struct {
-	// A list of Cassandra data centers. Its every element contains the following attributes:
+	// A list of Cassandra data centers.
 	Centers []GetDataCentersCenter `pulumi:"centers"`
-	// The ID of the Cassandra cluster.
+	// (String) The ID of the Cassandra cluster.
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The list of Cassandra data center ids.
+	// (List) The list of Cassandra data center ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// The name list of Cassandra data centers.
+	// (List) The name list of Cassandra data centers.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -118,12 +118,12 @@ func (o GetDataCentersResultOutput) ToGetDataCentersResultOutputWithContext(ctx 
 	return o
 }
 
-// A list of Cassandra data centers. Its every element contains the following attributes:
+// A list of Cassandra data centers.
 func (o GetDataCentersResultOutput) Centers() GetDataCentersCenterArrayOutput {
 	return o.ApplyT(func(v GetDataCentersResult) []GetDataCentersCenter { return v.Centers }).(GetDataCentersCenterArrayOutput)
 }
 
-// The ID of the Cassandra cluster.
+// (String) The ID of the Cassandra cluster.
 func (o GetDataCentersResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -133,7 +133,7 @@ func (o GetDataCentersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataCentersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The list of Cassandra data center ids.
+// (List) The list of Cassandra data center ids.
 func (o GetDataCentersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDataCentersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -142,7 +142,7 @@ func (o GetDataCentersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataCentersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// The name list of Cassandra data centers.
+// (List) The name list of Cassandra data centers.
 func (o GetDataCentersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDataCentersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

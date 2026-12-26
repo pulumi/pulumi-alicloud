@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** One logtail configure can be attached to multiple machine groups and one machine group can attach several logtail configures.
  *
+ * > **NOTE:** Available since v1.30.0+.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -45,16 +47,16 @@ import * as utilities from "../utilities";
  *     inputType: "file",
  *     name: "terraform-example",
  *     outputType: "LogService",
- *     inputDetail: `  \\t{
- * \\t\\t\\"logPath\\": \\"/logPath\\",
- * \\t\\t\\"filePattern\\": \\"access.log\\",
- * \\t\\t\\"logType\\": \\"json_log\\",
- * \\t\\t\\"topicFormat\\": \\"default\\",
- * \\t\\t\\"discardUnmatch\\": false,
- * \\t\\t\\"enableRawLog\\": true,
- * \\t\\t\\"fileEncoding\\": \\"gbk\\",
- * \\t\\t\\"maxDepth\\": 10
- * \\t}
+ *     inputDetail: `   {
+ *   \\"logPath\\": \\"/logPath\\",
+ *   \\"filePattern\\": \\"access.log\\",
+ *   \\"logType\\": \\"json_log\\",
+ *   \\"topicFormat\\": \\"default\\",
+ *   \\"discardUnmatch\\": false,
+ *   \\"enableRawLog\\": true,
+ *   \\"fileEncoding\\": \\"gbk\\",
+ *   \\"maxDepth\\": 10
+ *  }
  * `,
  * });
  * const exampleMachineGroup = new alicloud.log.MachineGroup("example", {

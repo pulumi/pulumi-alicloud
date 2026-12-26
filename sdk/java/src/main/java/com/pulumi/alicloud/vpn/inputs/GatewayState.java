@@ -64,14 +64,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The business status of the VPN gateway.
+     * (String) The business status of the VPN gateway.
      * 
      */
     @Import(name="businessStatus")
     private @Nullable Output<String> businessStatus;
 
     /**
-     * @return The business status of the VPN gateway.
+     * @return (String) The business status of the VPN gateway.
      * 
      */
     public Optional<Output<String>> businessStatus() {
@@ -79,14 +79,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the VPN gateway was created.
+     * (Int) The time when the VPN gateway was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The time when the VPN gateway was created.
+     * @return (Int) The time when the VPN gateway was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -109,14 +109,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+     * (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
      * 
      */
     @Import(name="disasterRecoveryInternetIp")
     private @Nullable Output<String> disasterRecoveryInternetIp;
 
     /**
-     * @return The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+     * @return (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
      * 
      */
     public Optional<Output<String>> disasterRecoveryInternetIp() {
@@ -139,14 +139,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+     * Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
      * 
      */
     @Import(name="enableIpsec")
     private @Nullable Output<Boolean> enableIpsec;
 
     /**
-     * @return Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+     * @return Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
      * 
      */
     public Optional<Output<Boolean>> enableIpsec() {
@@ -154,7 +154,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+     * Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -163,7 +163,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Boolean> enableSsl;
 
     /**
-     * @return Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+     * @return Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -173,7 +173,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.216.0. New field &#39;payment_type&#39; instead.
+     * . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.215.0. New field &#39;payment_type&#39; instead.
      * 
@@ -183,7 +183,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.216.0. New field &#39;payment_type&#39; instead.
+     * @return . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.215.0. New field &#39;payment_type&#39; instead.
      * 
@@ -194,14 +194,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The internet ip of the VPN.
+     * (String) The internet ip of the VPN.
      * 
      */
     @Import(name="internetIp")
     private @Nullable Output<String> internetIp;
 
     /**
-     * @return The internet ip of the VPN.
+     * @return (String) The internet ip of the VPN.
      * 
      */
     public Optional<Output<String>> internetIp() {
@@ -209,7 +209,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_gateway_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.215.0. New field &#39;vpn_gateway_name&#39; instead.
      * 
@@ -219,7 +219,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_gateway_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.215.0. New field &#39;vpn_gateway_name&#39; instead.
      * 
@@ -230,14 +230,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+     * The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+     * @return The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -245,14 +245,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+     * Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+     * @return Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -260,14 +260,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+     * The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+     * @return The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -305,14 +305,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+     * (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
      * 
      */
     @Import(name="sslVpnInternetIp")
     private @Nullable Output<String> sslVpnInternetIp;
 
     /**
-     * @return The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+     * @return (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
      * 
      */
     public Optional<Output<String>> sslVpnInternetIp() {
@@ -320,14 +320,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -380,14 +380,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+     * The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
      * 
      */
     @Import(name="vpnType")
     private @Nullable Output<String> vpnType;
 
     /**
-     * @return The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+     * @return The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
      * 
      */
     public Optional<Output<String>> vpnType() {
@@ -521,7 +521,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param businessStatus The business status of the VPN gateway.
+         * @param businessStatus (String) The business status of the VPN gateway.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param businessStatus The business status of the VPN gateway.
+         * @param businessStatus (String) The business status of the VPN gateway.
          * 
          * @return builder
          * 
@@ -542,7 +542,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the VPN gateway was created.
+         * @param createTime (Int) The time when the VPN gateway was created.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the VPN gateway was created.
+         * @param createTime (Int) The time when the VPN gateway was created.
          * 
          * @return builder
          * 
@@ -584,7 +584,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param disasterRecoveryInternetIp The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+         * @param disasterRecoveryInternetIp (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
          * 
          * @return builder
          * 
@@ -595,7 +595,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param disasterRecoveryInternetIp The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+         * @param disasterRecoveryInternetIp (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
          * 
          * @return builder
          * 
@@ -626,7 +626,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableIpsec Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+         * @param enableIpsec Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -637,7 +637,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableIpsec Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+         * @param enableIpsec Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -647,7 +647,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableSsl Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+         * @param enableSsl Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
          * 
          * The following arguments will be discarded. Please use new fields as soon as possible:
          * 
@@ -660,7 +660,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableSsl Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+         * @param enableSsl Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
          * 
          * The following arguments will be discarded. Please use new fields as soon as possible:
          * 
@@ -672,7 +672,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.216.0. New field &#39;payment_type&#39; instead.
+         * @param instanceChargeType . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
          * 
          * @return builder
          * 
@@ -686,7 +686,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.216.0. New field &#39;payment_type&#39; instead.
+         * @param instanceChargeType . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
          * 
          * @return builder
          * 
@@ -699,7 +699,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetIp The internet ip of the VPN.
+         * @param internetIp (String) The internet ip of the VPN.
          * 
          * @return builder
          * 
@@ -710,7 +710,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetIp The internet ip of the VPN.
+         * @param internetIp (String) The internet ip of the VPN.
          * 
          * @return builder
          * 
@@ -720,7 +720,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_gateway_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
          * 
          * @return builder
          * 
@@ -734,7 +734,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_gateway_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
          * 
          * @return builder
          * 
@@ -747,7 +747,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+         * @param networkType The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
          * 
          * @return builder
          * 
@@ -758,7 +758,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+         * @param networkType The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
          * 
          * @return builder
          * 
@@ -768,7 +768,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+         * @param paymentType Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
          * 
          * @return builder
          * 
@@ -779,7 +779,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+         * @param paymentType Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
          * 
          * @return builder
          * 
@@ -789,7 +789,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+         * @param period The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
          * 
          * @return builder
          * 
@@ -800,7 +800,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+         * @param period The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
          * 
          * @return builder
          * 
@@ -852,7 +852,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslVpnInternetIp The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+         * @param sslVpnInternetIp (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
          * 
          * @return builder
          * 
@@ -863,7 +863,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslVpnInternetIp The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+         * @param sslVpnInternetIp (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
          * 
          * @return builder
          * 
@@ -873,7 +873,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -884,7 +884,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -957,7 +957,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpnType The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+         * @param vpnType The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
          * 
          * @return builder
          * 
@@ -968,7 +968,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpnType The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+         * @param vpnType The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
          * 
          * @return builder
          * 

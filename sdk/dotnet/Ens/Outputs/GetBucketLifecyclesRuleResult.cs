@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly string BucketName;
         /// <summary>
-        /// The number of days after the last update of the object before the lifecycle rule takes effect.
+        /// (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
         /// </summary>
         public readonly int ExpirationDays;
         /// <summary>
-        /// The ID of the lifecycle rule, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
+        /// (String) The ID of the lifecycle rule, formatted as `&lt;bucket_name&gt;:&lt;rule_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The prefix that the rule applies to.
+        /// (String) The prefix that the rule applies to.
         /// </summary>
         public readonly string Prefix;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly string RuleId;
         /// <summary>
-        /// The rule status. Valid values: `Enabled`, `Disabled`.
+        /// (String) The rule status. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         public readonly string Status;
 

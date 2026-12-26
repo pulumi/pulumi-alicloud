@@ -691,7 +691,7 @@ class ServiceMetricAlarmRuleEscalationsCriticalArgsDict(TypedDict):
     comparison_operator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     pre_condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Precondition for triggering a Warn-level alert.
+    (String) Precondition for triggering a Warn-level alert.
     """
     statistics: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     threshold: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -706,7 +706,7 @@ class ServiceMetricAlarmRuleEscalationsCriticalArgs:
                  threshold: pulumi.Input[Optional[_builtins.str]] = None,
                  times: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] pre_condition: Precondition for triggering a Warn-level alert.
+        :param pulumi.Input[_builtins.str] pre_condition: (String) Precondition for triggering a Warn-level alert.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -732,7 +732,7 @@ class ServiceMetricAlarmRuleEscalationsCriticalArgs:
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -772,7 +772,7 @@ class ServiceMetricAlarmRuleEscalationsInfoArgsDict(TypedDict):
     comparison_operator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     pre_condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Precondition for triggering a Warn-level alert.
+    (String) Precondition for triggering a Warn-level alert.
     """
     statistics: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     threshold: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -787,7 +787,7 @@ class ServiceMetricAlarmRuleEscalationsInfoArgs:
                  threshold: pulumi.Input[Optional[_builtins.str]] = None,
                  times: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] pre_condition: Precondition for triggering a Warn-level alert.
+        :param pulumi.Input[_builtins.str] pre_condition: (String) Precondition for triggering a Warn-level alert.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -813,7 +813,7 @@ class ServiceMetricAlarmRuleEscalationsInfoArgs:
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -853,7 +853,7 @@ class ServiceMetricAlarmRuleEscalationsWarnArgsDict(TypedDict):
     comparison_operator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     pre_condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Precondition for triggering a Warn-level alert.
+    (String) Precondition for triggering a Warn-level alert.
     """
     statistics: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     threshold: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -868,7 +868,7 @@ class ServiceMetricAlarmRuleEscalationsWarnArgs:
                  threshold: pulumi.Input[Optional[_builtins.str]] = None,
                  times: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] pre_condition: Precondition for triggering a Warn-level alert.
+        :param pulumi.Input[_builtins.str] pre_condition: (String) Precondition for triggering a Warn-level alert.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -894,7 +894,7 @@ class ServiceMetricAlarmRuleEscalationsWarnArgs:
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -1135,7 +1135,7 @@ class ServiceMetricAlarmRuleTargetArgsDict(TypedDict):
     arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-    - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+    - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
     - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
     - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
     - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -1162,7 +1162,7 @@ class ServiceMetricAlarmRuleTargetArgs:
                  target_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] arn: The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-               - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+               - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
                - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
                - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
                - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -1184,7 +1184,7 @@ class ServiceMetricAlarmRuleTargetArgs:
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-        - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+        - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
         - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
         - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
         - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`

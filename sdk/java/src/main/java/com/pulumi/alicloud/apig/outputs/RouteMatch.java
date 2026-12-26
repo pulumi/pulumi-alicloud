@@ -27,7 +27,7 @@ public final class RouteMatch {
      */
     private @Nullable Boolean ignoreUriCase;
     /**
-     * @return The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+     * @return The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
      * 
      */
     private @Nullable List<String> methods;
@@ -58,7 +58,7 @@ public final class RouteMatch {
         return Optional.ofNullable(this.ignoreUriCase);
     }
     /**
-     * @return The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+     * @return The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
      * 
      */
     public List<String> methods() {

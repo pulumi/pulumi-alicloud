@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class TemplateApplicationsQuotaApplicationDetail
     {
         /// <summary>
-        /// Alibaba Cloud account (primary account).
+        /// (String) Alibaba Cloud account (primary account).
         /// </summary>
         public readonly string? AliyunUid;
         /// <summary>
-        /// The ID of the quota promotion request.
+        /// (String) The ID of the quota promotion request.
         /// </summary>
         public readonly string? ApplicationId;
         /// <summary>
-        /// The approved quota value of the quota increase request.
+        /// (Float) The approved quota value of the quota increase request.
         /// </summary>
         public readonly double? ApproveValue;
         /// <summary>
-        /// Approval comments on quota increase applications.
+        /// (String) Approval comments on quota increase applications.
         /// </summary>
         public readonly string? AuditReason;
         /// <summary>
@@ -40,38 +40,37 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// </summary>
         public readonly string? EnvLanguage;
         /// <summary>
-        /// Whether to send notification of quota application result. Value:
-        /// - 0 (default): No.
-        /// - 3: Yes.
+        /// Whether to send notification of the quota application result. Supported values:
         /// </summary>
         public readonly int? NoticeType;
         /// <summary>
-        /// Quota calculation period.
+        /// Quota calculation period. See `Period` below.
         /// </summary>
         public readonly Outputs.TemplateApplicationsQuotaApplicationDetailPeriod? Period;
         /// <summary>
-        /// Quota ARN.
+        /// (String) Quota ARN.
         /// </summary>
         public readonly string? QuotaArn;
         /// <summary>
-        /// The quota description.
+        /// (String) The quota description.
         /// </summary>
         public readonly string? QuotaDescription;
         /// <summary>
-        /// The quota name.
+        /// (String) The quota name.
         /// </summary>
         public readonly string? QuotaName;
         /// <summary>
-        /// Quota unit.
+        /// (String) Quota unit.
         /// </summary>
         public readonly string? QuotaUnit;
         /// <summary>
         /// Reason for quota application.
+        /// 
         /// &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         /// </summary>
         public readonly string? Reason;
         /// <summary>
-        /// The approval status of the quota promotion application. Value:
+        /// (String) The approval status of the quota promotion application. Value:
         /// - Disagree: reject.
         /// - Approve: approved.
         /// - Process: under review.

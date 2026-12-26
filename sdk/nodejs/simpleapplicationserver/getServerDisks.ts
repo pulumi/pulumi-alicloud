@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.143.0+.
+ * > **NOTE:** Available since v1.143.0.
  *
  * ## Example Usage
  *
@@ -79,7 +79,7 @@ export interface GetServerDisksArgs {
      */
     outputFile?: string;
     /**
-     * The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+     * The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
      */
     status?: string;
 }
@@ -88,23 +88,38 @@ export interface GetServerDisksArgs {
  * A collection of values returned by getServerDisks.
  */
 export interface GetServerDisksResult {
+    /**
+     * (String) The type of the disk. Possible values: `System`, `Data`.
+     */
     readonly diskType?: string;
+    /**
+     * A list of Simple Application Server Disks.
+     */
     readonly disks: outputs.simpleapplicationserver.GetServerDisksDisk[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) Alibaba Cloud simple application server instance ID.
+     */
     readonly instanceId?: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Disk names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.143.0+.
+ * > **NOTE:** Available since v1.143.0.
  *
  * ## Example Usage
  *
@@ -174,7 +189,7 @@ export interface GetServerDisksOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+     * The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -29,7 +29,7 @@ class DbProxyPublicArgs:
 
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix for the new database proxy connection address can be customized.
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID.
-        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to Public.
+        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         :param pulumi.Input[_builtins.str] db_proxy_endpoint_id: Database proxy connection address ID.
         :param pulumi.Input[_builtins.str] db_proxy_new_connect_string_port: The port for the new database proxy connection address is 3306 by default for MySQL and 5432 by default for PostgreSQL, which can be customized.
         """
@@ -68,7 +68,7 @@ class DbProxyPublicArgs:
     @pulumi.getter(name="dbProxyConnectionStringNetType")
     def db_proxy_connection_string_net_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The network type of the new database proxy connection address,This resource defaults to Public.
+        The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "db_proxy_connection_string_net_type")
 
@@ -114,7 +114,7 @@ class _DbProxyPublicState:
 
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix for the new database proxy connection address can be customized.
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID.
-        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to Public.
+        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         :param pulumi.Input[_builtins.str] db_proxy_endpoint_id: Database proxy connection address ID.
         :param pulumi.Input[_builtins.str] db_proxy_new_connect_string_port: The port for the new database proxy connection address is 3306 by default for MySQL and 5432 by default for PostgreSQL, which can be customized.
         """
@@ -157,7 +157,7 @@ class _DbProxyPublicState:
     @pulumi.getter(name="dbProxyConnectionStringNetType")
     def db_proxy_connection_string_net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the new database proxy connection address,This resource defaults to Public.
+        The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "db_proxy_connection_string_net_type")
 
@@ -296,7 +296,7 @@ class DbProxyPublic(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix for the new database proxy connection address can be customized.
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID.
-        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to Public.
+        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         :param pulumi.Input[_builtins.str] db_proxy_endpoint_id: Database proxy connection address ID.
         :param pulumi.Input[_builtins.str] db_proxy_new_connect_string_port: The port for the new database proxy connection address is 3306 by default for MySQL and 5432 by default for PostgreSQL, which can be customized.
         """
@@ -462,7 +462,7 @@ class DbProxyPublic(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix for the new database proxy connection address can be customized.
         :param pulumi.Input[_builtins.str] db_instance_id: Instance ID.
-        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to Public.
+        :param pulumi.Input[_builtins.str] db_proxy_connection_string_net_type: The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         :param pulumi.Input[_builtins.str] db_proxy_endpoint_id: Database proxy connection address ID.
         :param pulumi.Input[_builtins.str] db_proxy_new_connect_string_port: The port for the new database proxy connection address is 3306 by default for MySQL and 5432 by default for PostgreSQL, which can be customized.
         """
@@ -513,7 +513,7 @@ class DbProxyPublic(pulumi.CustomResource):
     @pulumi.getter(name="dbProxyConnectionStringNetType")
     def db_proxy_connection_string_net_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The network type of the new database proxy connection address,This resource defaults to Public.
+        The network type of the new database proxy connection address,This resource defaults to `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "db_proxy_connection_string_net_type")
 

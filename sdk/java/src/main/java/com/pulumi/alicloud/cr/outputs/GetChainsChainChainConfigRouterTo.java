@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetChainsChainChainConfigRouterTo {
     /**
-     * @return The name of delivery chain node.
+     * @return (String) The name of delivery chain node.
      * 
      */
     private String nodeName;
 
     private GetChainsChainChainConfigRouterTo() {}
     /**
-     * @return The name of delivery chain node.
+     * @return (String) The name of delivery chain node.
      * 
      */
     public String nodeName() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class RegistryEnterpriseInstanceInstanceEndpointDomain
     {
         /// <summary>
-        /// Domain
+        /// (String) Domain
         /// </summary>
         public readonly string? Domain;
         /// <summary>
-        /// Domain Type
+        /// (String) Domain Type
         /// </summary>
         public readonly string? Type;
 

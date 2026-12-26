@@ -108,11 +108,11 @@ export class ZonalDbCluster extends pulumi.CustomResource {
     }
 
     /**
-     * Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+     * Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
      */
     declare public readonly autoRenewPeriod: pulumi.Output<number | undefined>;
     /**
-     * PolarDB zonal cluster latest version.
+     * (String) PolarDB zonal cluster latest version.
      */
     declare public /*out*/ readonly clusterLatestVersion: pulumi.Output<string>;
     /**
@@ -120,7 +120,7 @@ export class ZonalDbCluster extends pulumi.CustomResource {
      */
     declare public readonly clusterVersion: pulumi.Output<string>;
     /**
-     * PolarDB zonal cluster creation time.
+     * (String) PolarDB zonal cluster creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -128,7 +128,7 @@ export class ZonalDbCluster extends pulumi.CustomResource {
      */
     declare public readonly creationCategory: pulumi.Output<string>;
     /**
-     * Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+     * (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
      */
     declare public /*out*/ readonly dbClusterNodesAttributes: pulumi.Output<{[key: string]: string}>;
     /**
@@ -136,23 +136,23 @@ export class ZonalDbCluster extends pulumi.CustomResource {
      */
     declare public readonly dbClusterNodesConfigs: pulumi.Output<{[key: string]: string}>;
     /**
-     * Cache of node ID for PolarDB zonal Cluster
+     * (Map) Cache of node ID for PolarDB zonal Cluster
      */
     declare public /*out*/ readonly dbClusterNodesIds: pulumi.Output<{[key: string]: string}>;
     /**
-     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
      */
     declare public readonly dbMinorVersion: pulumi.Output<string | undefined>;
     /**
-     * The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+     * The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
      */
     declare public readonly dbNodeClass: pulumi.Output<string>;
     /**
-     * Database type. Value options: MySQL, Oracle, PostgreSQL.
+     * Database type. Default Value: `MySQL`. Valid values: `MySQL`.
      */
     declare public readonly dbType: pulumi.Output<string | undefined>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
      */
     declare public readonly dbVersion: pulumi.Output<string | undefined>;
     /**
@@ -164,11 +164,11 @@ export class ZonalDbCluster extends pulumi.CustomResource {
      */
     declare public readonly ensRegionId: pulumi.Output<string>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+     * Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
      */
     declare public readonly payType: pulumi.Output<string | undefined>;
     /**
-     * PolarDB zonal cluster region
+     * (String) PolarDB zonal cluster region
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -176,16 +176,17 @@ export class ZonalDbCluster extends pulumi.CustomResource {
      */
     declare public readonly renewalStatus: pulumi.Output<string | undefined>;
     /**
-     * The billing method of the storage. Valid values `Prepaid`.
+     * (String) The billing method of the storage. Valid values `Prepaid`.
      */
     declare public /*out*/ readonly storagePayType: pulumi.Output<string>;
     /**
-     * Storage space charged by space (monthly package). Unit: GB.
+     * Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+     *
      * > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
      */
     declare public readonly storageSpace: pulumi.Output<number | undefined>;
     /**
-     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
      */
     declare public readonly storageType: pulumi.Output<string | undefined>;
     /**
@@ -193,7 +194,8 @@ export class ZonalDbCluster extends pulumi.CustomResource {
      */
     declare public readonly targetMinorVersion: pulumi.Output<string | undefined>;
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      */
     declare public readonly usedTime: pulumi.Output<number | undefined>;
@@ -295,11 +297,11 @@ export class ZonalDbCluster extends pulumi.CustomResource {
  */
 export interface ZonalDbClusterState {
     /**
-     * Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+     * Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
-     * PolarDB zonal cluster latest version.
+     * (String) PolarDB zonal cluster latest version.
      */
     clusterLatestVersion?: pulumi.Input<string | undefined>;
     /**
@@ -307,7 +309,7 @@ export interface ZonalDbClusterState {
      */
     clusterVersion?: pulumi.Input<string | undefined>;
     /**
-     * PolarDB zonal cluster creation time.
+     * (String) PolarDB zonal cluster creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -315,7 +317,7 @@ export interface ZonalDbClusterState {
      */
     creationCategory?: pulumi.Input<string | undefined>;
     /**
-     * Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+     * (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
      */
     dbClusterNodesAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -323,23 +325,23 @@ export interface ZonalDbClusterState {
      */
     dbClusterNodesConfigs?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Cache of node ID for PolarDB zonal Cluster
+     * (Map) Cache of node ID for PolarDB zonal Cluster
      */
     dbClusterNodesIds?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
      */
     dbMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+     * The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
      */
     dbNodeClass?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Value options: MySQL, Oracle, PostgreSQL.
+     * Database type. Default Value: `MySQL`. Valid values: `MySQL`.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
      */
     dbVersion?: pulumi.Input<string | undefined>;
     /**
@@ -351,11 +353,11 @@ export interface ZonalDbClusterState {
      */
     ensRegionId?: pulumi.Input<string | undefined>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+     * Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
      */
     payType?: pulumi.Input<string | undefined>;
     /**
-     * PolarDB zonal cluster region
+     * (String) PolarDB zonal cluster region
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -363,16 +365,17 @@ export interface ZonalDbClusterState {
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the storage. Valid values `Prepaid`.
+     * (String) The billing method of the storage. Valid values `Prepaid`.
      */
     storagePayType?: pulumi.Input<string | undefined>;
     /**
-     * Storage space charged by space (monthly package). Unit: GB.
+     * Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+     *
      * > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
      */
     storageSpace?: pulumi.Input<number | undefined>;
     /**
-     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
@@ -380,7 +383,8 @@ export interface ZonalDbClusterState {
      */
     targetMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      */
     usedTime?: pulumi.Input<number | undefined>;
@@ -399,7 +403,7 @@ export interface ZonalDbClusterState {
  */
 export interface ZonalDbClusterArgs {
     /**
-     * Auto-renewal period of an cluster, in the unit of the month. It is valid when payType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+     * Auto-renewal period of an cluster, in the unit of the month. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -415,19 +419,19 @@ export interface ZonalDbClusterArgs {
      */
     dbClusterNodesConfigs: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
     /**
-     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0.
+     * Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `dbType` is MySQL and `dbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
      */
     dbMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * The dbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+     * The `dbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
      */
     dbNodeClass: pulumi.Input<string>;
     /**
-     * Database type. Value options: MySQL, Oracle, PostgreSQL.
+     * Database type. Default Value: `MySQL`. Valid values: `MySQL`.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+     * Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
      */
     dbVersion?: pulumi.Input<string | undefined>;
     /**
@@ -439,7 +443,7 @@ export interface ZonalDbClusterArgs {
      */
     ensRegionId: pulumi.Input<string>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+     * Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
      */
     payType?: pulumi.Input<string | undefined>;
     /**
@@ -447,12 +451,13 @@ export interface ZonalDbClusterArgs {
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
-     * Storage space charged by space (monthly package). Unit: GB.
+     * Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+     *
      * > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when payType are `PrePaid` ,`PostPaid`.
      */
     storageSpace?: pulumi.Input<number | undefined>;
     /**
-     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+     * The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
@@ -460,7 +465,8 @@ export interface ZonalDbClusterArgs {
      */
     targetMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DB cluster (in month). It is valid when payType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB cluster (in month). It is valid when `payType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
      */
     usedTime?: pulumi.Input<number | undefined>;

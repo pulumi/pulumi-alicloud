@@ -20,23 +20,26 @@ __all__ = ['VpcEndpointServiceUserArgs', 'VpcEndpointServiceUser']
 class VpcEndpointServiceUserArgs:
     def __init__(__self__, *,
                  service_id: pulumi.Input[_builtins.str],
-                 user_id: pulumi.Input[_builtins.str],
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
-                 user_arn: pulumi.Input[Optional[_builtins.str]] = None):
+                 user_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a VpcEndpointServiceUser resource.
 
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
-        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN.
+        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `user_id` and `user_arn`.
+        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `user_id` and `user_arn`.
+               
+               > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `user_id` entries: `user_id` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `user_id`, which stays empty. Changing `user_arn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `user_arn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         """
         pulumi.set(__self__, "service_id", service_id)
-        pulumi.set(__self__, "user_id", user_id)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
         if user_arn is not None:
             pulumi.set(__self__, "user_arn", user_arn)
+        if user_id is not None:
+            pulumi.set(__self__, "user_id", user_id)
 
     @_builtins.property
     @pulumi.getter(name="serviceId")
@@ -49,18 +52,6 @@ class VpcEndpointServiceUserArgs:
     @service_id.setter
     def service_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="userId")
-    def user_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
-        """
-        return pulumi.get(self, "user_id")
-
-    @user_id.setter
-    def user_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="dryRun")
@@ -78,13 +69,27 @@ class VpcEndpointServiceUserArgs:
     @pulumi.getter(name="userArn")
     def user_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The whitelist in the format of ARN.
+        The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `user_id` and `user_arn`.
         """
         return pulumi.get(self, "user_arn")
 
     @user_arn.setter
     def user_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `user_id` and `user_arn`.
+
+        > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `user_id` entries: `user_id` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `user_id`, which stays empty. Changing `user_arn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `user_arn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
+        """
+        return pulumi.get(self, "user_id")
+
+    @user_id.setter
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_id", value)
 
 
 @pulumi.input_type
@@ -99,8 +104,10 @@ class _VpcEndpointServiceUserState:
 
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
-        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN.
-        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `user_id` and `user_arn`.
+        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `user_id` and `user_arn`.
+               
+               > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `user_id` entries: `user_id` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `user_id`, which stays empty. Changing `user_arn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `user_arn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         """
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
@@ -139,7 +146,7 @@ class _VpcEndpointServiceUserState:
     @pulumi.getter(name="userArn")
     def user_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The whitelist in the format of ARN.
+        The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `user_id` and `user_arn`.
         """
         return pulumi.get(self, "user_arn")
 
@@ -151,7 +158,9 @@ class _VpcEndpointServiceUserState:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `user_id` and `user_arn`.
+
+        > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `user_id` entries: `user_id` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `user_id`, which stays empty. Changing `user_arn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `user_arn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         """
         return pulumi.get(self, "user_id")
 
@@ -207,14 +216,33 @@ class VpcEndpointServiceUser(pulumi.CustomResource):
             user_id=example_user.id)
         ```
 
+        Whitelist the whole account by ARN only, or every account with `*`:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        example = alicloud.privatelink.VpcEndpointService("example",
+            service_description="tfexampleuser",
+            connect_bandwidth=103,
+            auto_accept_connection=False)
+        example_vpc_endpoint_service_user = alicloud.privatelink.VpcEndpointServiceUser("example",
+            service_id=example.id,
+            user_arn="*")
+        ```
+
         📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
 
-        Private Link Vpc Endpoint Service User can be imported using the id, which consists of service_id and user_id, e.g.
+        Private Link Vpc Endpoint Service User can be imported using the id, which consists of service_id and user_id, or service_id, user_id and user_arn, e.g.
 
         ```sh
         $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example <service_id>:<user_id>
+        ```
+
+        ```sh
+        $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example <service_id>:<user_id>:<user_arn>
         ```
 
 
@@ -222,8 +250,10 @@ class VpcEndpointServiceUser(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
-        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN.
-        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `user_id` and `user_arn`.
+        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `user_id` and `user_arn`.
+               
+               > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `user_id` entries: `user_id` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `user_id`, which stays empty. Changing `user_arn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `user_arn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         """
         ...
     @overload
@@ -267,14 +297,33 @@ class VpcEndpointServiceUser(pulumi.CustomResource):
             user_id=example_user.id)
         ```
 
+        Whitelist the whole account by ARN only, or every account with `*`:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        example = alicloud.privatelink.VpcEndpointService("example",
+            service_description="tfexampleuser",
+            connect_bandwidth=103,
+            auto_accept_connection=False)
+        example_vpc_endpoint_service_user = alicloud.privatelink.VpcEndpointServiceUser("example",
+            service_id=example.id,
+            user_arn="*")
+        ```
+
         📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
 
-        Private Link Vpc Endpoint Service User can be imported using the id, which consists of service_id and user_id, e.g.
+        Private Link Vpc Endpoint Service User can be imported using the id, which consists of service_id and user_id, or service_id, user_id and user_arn, e.g.
 
         ```sh
         $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example <service_id>:<user_id>
+        ```
+
+        ```sh
+        $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example <service_id>:<user_id>:<user_arn>
         ```
 
 
@@ -311,8 +360,6 @@ class VpcEndpointServiceUser(pulumi.CustomResource):
                 raise TypeError("Missing required property 'service_id'")
             __props__.__dict__["service_id"] = service_id
             __props__.__dict__["user_arn"] = user_arn
-            if user_id is None and not opts.urn:
-                raise TypeError("Missing required property 'user_id'")
             __props__.__dict__["user_id"] = user_id
         super(VpcEndpointServiceUser, __self__).__init__(
             'alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser',
@@ -337,8 +384,10 @@ class VpcEndpointServiceUser(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] service_id: The endpoint service ID.
-        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN.
-        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        :param pulumi.Input[_builtins.str] user_arn: The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `user_id` and `user_arn`.
+        :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `user_id` and `user_arn`.
+               
+               > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `user_id` entries: `user_id` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `user_id`, which stays empty. Changing `user_arn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `user_arn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -382,9 +431,9 @@ class VpcEndpointServiceUser(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="userArn")
-    def user_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def user_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The whitelist in the format of ARN.
+        The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `user_id` and `user_arn`.
         """
         return pulumi.get(self, "user_arn")
 
@@ -392,7 +441,9 @@ class VpcEndpointServiceUser(pulumi.CustomResource):
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `user_id` and `user_arn`.
+
+        > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `user_id` entries: `user_id` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `user_id`, which stays empty. Changing `user_arn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `user_arn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         """
         return pulumi.get(self, "user_id")
 

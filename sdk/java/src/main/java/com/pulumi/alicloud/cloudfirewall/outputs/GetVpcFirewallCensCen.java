@@ -18,12 +18,12 @@ public final class GetVpcFirewallCensCen {
      */
     private String cenId;
     /**
-     * @return Intercommunication type, value: `expressconnect`: Express Channel `cen`: Cloud Enterprise Network
+     * @return (String) Intercommunication type, value: `expressconnect`: Express Channel `cen`: Cloud Enterprise Network
      * 
      */
     private String connectType;
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private String id;
@@ -62,14 +62,14 @@ public final class GetVpcFirewallCensCen {
         return this.cenId;
     }
     /**
-     * @return Intercommunication type, value: `expressconnect`: Express Channel `cen`: Cloud Enterprise Network
+     * @return (String) Intercommunication type, value: `expressconnect`: Express Channel `cen`: Cloud Enterprise Network
      * 
      */
     public String connectType() {
         return this.connectType;
     }
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public String id() {

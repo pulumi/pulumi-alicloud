@@ -13,206 +13,206 @@ import java.util.Objects;
 @CustomType
 public final class GetDiskReplicaGroupsGroup {
     /**
-     * @return The description of the consistent replication group.
+     * @return (String) The description of the consistent replication group.
      * 
      */
     private String description;
     /**
-     * @return The ID of the region to which the disaster recovery site belongs.
+     * @return (String) The ID of the region to which the disaster recovery site belongs.
      * 
      */
     private String destinationRegionId;
     /**
-     * @return The ID of the zone to which the disaster recovery site belongs.
+     * @return (String) The ID of the zone to which the disaster recovery site belongs.
      * 
      */
     private String destinationZoneId;
     /**
-     * @return Whether to enable replication time control.
+     * @return (Bool) Whether to enable replication time control.
      * 
      */
     private Boolean enableRtc;
     /**
-     * @return Consistent replication group name.
+     * @return (String) Consistent replication group name.
      * 
      */
     private String groupName;
     /**
-     * @return The ID of the Disk Replica Group.
+     * @return (String) The ID of the Disk Replica Group.
      * 
      */
     private String id;
     /**
-     * @return The most recent recovery point time of the replication pair-consistent group.
+     * @return (String) The most recent recovery point time of the replication pair-consistent group.
      * 
      */
     private String lastRecoverPoint;
     /**
-     * @return The initial source region of the replication group.
+     * @return (String) The initial source region of the replication group.
      * 
      */
     private String primaryRegion;
     /**
-     * @return The initial source available area of the replication group.
+     * @return (String) The initial source available area of the replication group.
      * 
      */
     private String primaryZone;
     /**
-     * @return The ID of the consistent replication group.
+     * @return (String) The ID of the consistent replication group.
      * 
      */
     private String replicaGroupId;
     /**
-     * @return The recovery point objective (RPO) of the replication pair-consistent group.
+     * @return (Int) The recovery point objective (RPO) of the replication pair-consistent group.
      * 
      */
     private Integer rpo;
     /**
-     * @return Site information sources for replication pairs and consistent replication groups.
+     * @return (String) Site information sources for replication pairs and consistent replication groups.
      * 
      */
     private String site;
     /**
-     * @return The ID of the region to which the production site belongs.
+     * @return (String) The ID of the region to which the production site belongs.
      * 
      */
     private String sourceRegionId;
     /**
-     * @return The ID of the zone to which the production site belongs.
+     * @return (String) The ID of the zone to which the production site belongs.
      * 
      */
     private String sourceZoneId;
     /**
-     * @return The initial destination region of the replication group.
+     * @return (String) The initial destination region of the replication group.
      * 
      */
     private String standbyRegion;
     /**
-     * @return The initial destination zone of the replication group.
+     * @return (String) The initial destination zone of the replication group.
      * 
      */
     private String standbyZone;
     /**
-     * @return The status of the consistent replication group. Possible values:
+     * @return (String) The status of the consistent replication group. Possible values:
      * 
      */
     private String status;
 
     private GetDiskReplicaGroupsGroup() {}
     /**
-     * @return The description of the consistent replication group.
+     * @return (String) The description of the consistent replication group.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the region to which the disaster recovery site belongs.
+     * @return (String) The ID of the region to which the disaster recovery site belongs.
      * 
      */
     public String destinationRegionId() {
         return this.destinationRegionId;
     }
     /**
-     * @return The ID of the zone to which the disaster recovery site belongs.
+     * @return (String) The ID of the zone to which the disaster recovery site belongs.
      * 
      */
     public String destinationZoneId() {
         return this.destinationZoneId;
     }
     /**
-     * @return Whether to enable replication time control.
+     * @return (Bool) Whether to enable replication time control.
      * 
      */
     public Boolean enableRtc() {
         return this.enableRtc;
     }
     /**
-     * @return Consistent replication group name.
+     * @return (String) Consistent replication group name.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The ID of the Disk Replica Group.
+     * @return (String) The ID of the Disk Replica Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The most recent recovery point time of the replication pair-consistent group.
+     * @return (String) The most recent recovery point time of the replication pair-consistent group.
      * 
      */
     public String lastRecoverPoint() {
         return this.lastRecoverPoint;
     }
     /**
-     * @return The initial source region of the replication group.
+     * @return (String) The initial source region of the replication group.
      * 
      */
     public String primaryRegion() {
         return this.primaryRegion;
     }
     /**
-     * @return The initial source available area of the replication group.
+     * @return (String) The initial source available area of the replication group.
      * 
      */
     public String primaryZone() {
         return this.primaryZone;
     }
     /**
-     * @return The ID of the consistent replication group.
+     * @return (String) The ID of the consistent replication group.
      * 
      */
     public String replicaGroupId() {
         return this.replicaGroupId;
     }
     /**
-     * @return The recovery point objective (RPO) of the replication pair-consistent group.
+     * @return (Int) The recovery point objective (RPO) of the replication pair-consistent group.
      * 
      */
     public Integer rpo() {
         return this.rpo;
     }
     /**
-     * @return Site information sources for replication pairs and consistent replication groups.
+     * @return (String) Site information sources for replication pairs and consistent replication groups.
      * 
      */
     public String site() {
         return this.site;
     }
     /**
-     * @return The ID of the region to which the production site belongs.
+     * @return (String) The ID of the region to which the production site belongs.
      * 
      */
     public String sourceRegionId() {
         return this.sourceRegionId;
     }
     /**
-     * @return The ID of the zone to which the production site belongs.
+     * @return (String) The ID of the zone to which the production site belongs.
      * 
      */
     public String sourceZoneId() {
         return this.sourceZoneId;
     }
     /**
-     * @return The initial destination region of the replication group.
+     * @return (String) The initial destination region of the replication group.
      * 
      */
     public String standbyRegion() {
         return this.standbyRegion;
     }
     /**
-     * @return The initial destination zone of the replication group.
+     * @return (String) The initial destination zone of the replication group.
      * 
      */
     public String standbyZone() {
         return this.standbyZone;
     }
     /**
-     * @return The status of the consistent replication group. Possible values:
+     * @return (String) The status of the consistent replication group. Possible values:
      * 
      */
     public String status() {

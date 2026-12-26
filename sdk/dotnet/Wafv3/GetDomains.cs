@@ -266,11 +266,11 @@ namespace Pulumi.AliCloud.Wafv3
     {
         public readonly string? Backend;
         /// <summary>
-        /// The name of the domain.
+        /// (String) The name of the domain.
         /// </summary>
         public readonly string? Domain;
         /// <summary>
-        /// A list of Domain Entries. Each element contains the following attributes:
+        /// A list of Domain Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;

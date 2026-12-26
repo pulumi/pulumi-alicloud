@@ -80,19 +80,19 @@ namespace Pulumi.AliCloud.Vpc
     public partial class PeerConnectionAccepter : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+        /// (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
         /// </summary>
         [Output("acceptingOwnerUid")]
         public Output<int> AcceptingOwnerUid { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+        /// (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
         /// </summary>
         [Output("acceptingRegionId")]
         public Output<string> AcceptingRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The VPC ID of the receiving end of the VPC peer connection.
+        /// (String) The VPC ID of the receiving end of the VPC peer connection.
         /// </summary>
         [Output("acceptingVpcId")]
         public Output<string> AcceptingVpcId { get; private set; } = null!;
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        /// (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Link Type
+        /// Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         /// </summary>
         [Output("linkType")]
         public Output<string> LinkType { get; private set; } = null!;
@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> PeerConnectionAccepterName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region where you want to query VPC peering connections.
+        /// (String) The ID of the region where you want to query VPC peering connections.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -162,13 +162,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The VPC ID of the initiator of the VPC peering connection.
+        /// (String) The VPC ID of the initiator of the VPC peering connection.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -251,7 +251,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// Link Type
+        /// Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         /// </summary>
         [Input("linkType")]
         public Input<string>? LinkType { get; set; }
@@ -280,19 +280,19 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class PeerConnectionAccepterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+        /// (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
         /// </summary>
         [Input("acceptingOwnerUid")]
         public Input<int>? AcceptingOwnerUid { get; set; }
 
         /// <summary>
-        /// The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+        /// (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
         /// </summary>
         [Input("acceptingRegionId")]
         public Input<string>? AcceptingRegionId { get; set; }
 
         /// <summary>
-        /// The VPC ID of the receiving end of the VPC peer connection.
+        /// (String) The VPC ID of the receiving end of the VPC peer connection.
         /// </summary>
         [Input("acceptingVpcId")]
         public Input<string>? AcceptingVpcId { get; set; }
@@ -304,7 +304,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        /// (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -335,7 +335,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Link Type
+        /// Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         /// </summary>
         [Input("linkType")]
         public Input<string>? LinkType { get; set; }
@@ -348,7 +348,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? PeerConnectionAccepterName { get; set; }
 
         /// <summary>
-        /// The ID of the region where you want to query VPC peering connections.
+        /// (String) The ID of the region where you want to query VPC peering connections.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -362,13 +362,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The VPC ID of the initiator of the VPC peering connection.
+        /// (String) The VPC ID of the initiator of the VPC peering connection.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

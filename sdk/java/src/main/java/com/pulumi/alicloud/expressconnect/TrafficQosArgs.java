@@ -18,7 +18,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="qosDescription")
@@ -26,7 +26,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> qosDescription() {
@@ -35,7 +35,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="qosName")
@@ -43,7 +43,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> qosName() {
@@ -109,7 +109,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosDescription The description of the QoS policy.
-         * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `256` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosDescription The description of the QoS policy.
-         * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `256` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosName The name of the QoS policy.
-         * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `128` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class TrafficQosArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosName The name of the QoS policy.
-         * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `128` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 

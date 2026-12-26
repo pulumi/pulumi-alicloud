@@ -27,7 +27,7 @@ class PluginArgs:
         """
         The set of arguments for constructing a Plugin resource.
 
-        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
         :param pulumi.Input[_builtins.str] plugin_name: The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
         :param pulumi.Input[_builtins.str] plugin_type: The type of the plug-in. Valid values:
                - "trafficControl"
@@ -59,7 +59,7 @@ class PluginArgs:
     @pulumi.getter(name="pluginData")
     def plugin_data(self) -> pulumi.Input[_builtins.str]:
         """
-        The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
         """
         return pulumi.get(self, "plugin_data")
 
@@ -142,9 +142,9 @@ class _PluginState:
         """
         Input properties used for looking up and filtering Plugin resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Create time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time.
         :param pulumi.Input[_builtins.str] description: The description of the plug-in, which cannot exceed 200 characters.
-        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
         :param pulumi.Input[_builtins.str] plugin_name: The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
         :param pulumi.Input[_builtins.str] plugin_type: The type of the plug-in. Valid values:
                - "trafficControl"
@@ -180,7 +180,7 @@ class _PluginState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Create time.
+        (String) Create time.
         """
         return pulumi.get(self, "create_time")
 
@@ -204,7 +204,7 @@ class _PluginState:
     @pulumi.getter(name="pluginData")
     def plugin_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
         """
         return pulumi.get(self, "plugin_data")
 
@@ -282,6 +282,8 @@ class Plugin(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.187.0.
 
+        > **NOTE:** If you call an API through the public second-level domain name of API Gateway, the `cors` plugin is supported only in the online environment. If the API is published to the test environment, bind a test domain name to support cross-origin requests.
+
         ## Example Usage
 
         Basic Usage
@@ -335,7 +337,43 @@ class Plugin(pulumi.CustomResource):
             plugin_type="routing")
         ```
 
+        ### CORS Plugin
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_alicloud as alicloud
+
+        cors = alicloud.apigateway.Plugin("cors",
+            description="tf_example_cors",
+            plugin_name="tf_example_cors",
+            plugin_type="cors",
+            plugin_data=json.dumps({
+                "allowOrigins": "api.foo.com,api2.foo.com",
+                "allowMethods": "GET,POST,OPTIONS",
+                "allowHeaders": "X-Ca-RequestId",
+                "exposeHeaders": "X-RC1,X-RC2",
+                "allowCredentials": True,
+                "maxAge": 172800,
+            }))
+        ```
+
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## CORS Plugin Configuration
+
+        When `plugin_type` is `cors`, `plugin_data` is a JSON or YAML object with the following fields. The configuration is passed as a string, so use `jsonencode` in HCL to encode strings, booleans, and numbers with the correct JSON types.
+
+        | Field | Type | Description |
+        | --- | --- | --- |
+        | `allowOrigins` | String | The allowed origins, separated by commas (`,`). Defaults to `*`. Example: `api.foo.com,api2.foo.com,*.foo.com`. |
+        | `allowMethods` | String | The allowed HTTP methods, separated by commas (`,`). Example: `GET,POST,PUT`. |
+        | `allowHeaders` | String | The allowed request headers, separated by commas (`,`). Example: `X-Ca-RequestId`. |
+        | `exposeHeaders` | String | The response headers exposed to the `XMLHttpRequest` object, separated by commas (`,`). Example: `X-RC1,X-RC2`. |
+        | `allowCredentials` | Boolean | Controls whether cookies are allowed. Example: `true`. |
+        | `maxAge` | Number | The cache duration of the preflight response in seconds, corresponding to `Access-Control-Max-Age`. Example: `172800`. |
+
+        The `allowOrigins`, `allowMethods`, `allowHeaders`, and `exposeHeaders` fields must be comma-separated strings, not JSON arrays. For a minimal cross-origin whitelist configuration, see the CORS plugin example in Example Usage.
 
         ## Import
 
@@ -349,7 +387,7 @@ class Plugin(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the plug-in, which cannot exceed 200 characters.
-        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
         :param pulumi.Input[_builtins.str] plugin_name: The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
         :param pulumi.Input[_builtins.str] plugin_type: The type of the plug-in. Valid values:
                - "trafficControl"
@@ -381,6 +419,8 @@ class Plugin(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.187.0.
 
+        > **NOTE:** If you call an API through the public second-level domain name of API Gateway, the `cors` plugin is supported only in the online environment. If the API is published to the test environment, bind a test domain name to support cross-origin requests.
+
         ## Example Usage
 
         Basic Usage
@@ -434,7 +474,43 @@ class Plugin(pulumi.CustomResource):
             plugin_type="routing")
         ```
 
+        ### CORS Plugin
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_alicloud as alicloud
+
+        cors = alicloud.apigateway.Plugin("cors",
+            description="tf_example_cors",
+            plugin_name="tf_example_cors",
+            plugin_type="cors",
+            plugin_data=json.dumps({
+                "allowOrigins": "api.foo.com,api2.foo.com",
+                "allowMethods": "GET,POST,OPTIONS",
+                "allowHeaders": "X-Ca-RequestId",
+                "exposeHeaders": "X-RC1,X-RC2",
+                "allowCredentials": True,
+                "maxAge": 172800,
+            }))
+        ```
+
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## CORS Plugin Configuration
+
+        When `plugin_type` is `cors`, `plugin_data` is a JSON or YAML object with the following fields. The configuration is passed as a string, so use `jsonencode` in HCL to encode strings, booleans, and numbers with the correct JSON types.
+
+        | Field | Type | Description |
+        | --- | --- | --- |
+        | `allowOrigins` | String | The allowed origins, separated by commas (`,`). Defaults to `*`. Example: `api.foo.com,api2.foo.com,*.foo.com`. |
+        | `allowMethods` | String | The allowed HTTP methods, separated by commas (`,`). Example: `GET,POST,PUT`. |
+        | `allowHeaders` | String | The allowed request headers, separated by commas (`,`). Example: `X-Ca-RequestId`. |
+        | `exposeHeaders` | String | The response headers exposed to the `XMLHttpRequest` object, separated by commas (`,`). Example: `X-RC1,X-RC2`. |
+        | `allowCredentials` | Boolean | Controls whether cookies are allowed. Example: `true`. |
+        | `maxAge` | Number | The cache duration of the preflight response in seconds, corresponding to `Access-Control-Max-Age`. Example: `172800`. |
+
+        The `allowOrigins`, `allowMethods`, `allowHeaders`, and `exposeHeaders` fields must be comma-separated strings, not JSON arrays. For a minimal cross-origin whitelist configuration, see the CORS plugin example in Example Usage.
 
         ## Import
 
@@ -509,9 +585,9 @@ class Plugin(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Create time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time.
         :param pulumi.Input[_builtins.str] description: The description of the plug-in, which cannot exceed 200 characters.
-        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        :param pulumi.Input[_builtins.str] plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
         :param pulumi.Input[_builtins.str] plugin_name: The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
         :param pulumi.Input[_builtins.str] plugin_type: The type of the plug-in. Valid values:
                - "trafficControl"
@@ -564,7 +640,7 @@ class Plugin(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Create time.
+        (String) Create time.
         """
         return pulumi.get(self, "create_time")
 
@@ -580,7 +656,7 @@ class Plugin(pulumi.CustomResource):
     @pulumi.getter(name="pluginData")
     def plugin_data(self) -> pulumi.Output[_builtins.str]:
         """
-        The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
         """
         return pulumi.get(self, "plugin_data")
 

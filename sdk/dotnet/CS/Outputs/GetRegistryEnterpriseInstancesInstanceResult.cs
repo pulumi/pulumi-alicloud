@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetRegistryEnterpriseInstancesInstanceResult
     {
         /// <summary>
-        /// The password that was used to log on to the registry.
+        /// (String) The password that was used to log on to the registry.
         /// </summary>
         public readonly string AuthorizationToken;
         /// <summary>
-        /// ID of Container Registry Enterprise Edition instance.
+        /// (String) ID of Container Registry Enterprise Edition instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition instance.
+        /// (String) Name of Container Registry Enterprise Edition instance.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The max number of namespaces that an instance can create.
+        /// (String) The max number of namespaces that an instance can create.
         /// </summary>
         public readonly string NamespaceQuota;
         /// <summary>
-        /// The number of namespaces already created.
+        /// (String) The number of namespaces already created.
         /// </summary>
         public readonly string NamespaceUsage;
         /// <summary>
-        /// A list of domains for access on internet network.
+        /// (List) A list of domains for access on internet network.
         /// </summary>
         public readonly ImmutableArray<string> PublicEndpoints;
         /// <summary>
-        /// Region of Container Registry Enterprise Edition instance.
+        /// (String) Region of Container Registry Enterprise Edition instance.
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// The max number of repos that an instance can create.
+        /// (String) The max number of repos that an instance can create.
         /// </summary>
         public readonly string RepoQuota;
         /// <summary>
-        /// The number of repos already created.
+        /// (String) The number of repos already created.
         /// </summary>
         public readonly string RepoUsage;
         /// <summary>
-        /// Specification of Container Registry Enterprise Edition instance.
+        /// (String) Specification of Container Registry Enterprise Edition instance.
         /// </summary>
         public readonly string Specification;
         /// <summary>
@@ -58,11 +58,11 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The username that was used to log on to the registry.
+        /// (String) The username that was used to log on to the registry.
         /// </summary>
         public readonly string TempUsername;
         /// <summary>
-        /// A list of domains for access on vpc network.
+        /// (List) A list of domains for access on vpc network.
         /// </summary>
         public readonly ImmutableArray<string> VpcEndpoints;
 

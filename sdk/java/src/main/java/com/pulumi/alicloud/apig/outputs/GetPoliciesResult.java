@@ -16,23 +16,23 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPoliciesResult {
     /**
-     * @return The Mount point id list.
+     * @return (List) The Mount point id list.
      * 
      */
     private @Nullable String attachResourceIds;
     /**
-     * @return The mount point type of the policy.
+     * @return (String) The mount point type of the policy.
      * 
      */
     private @Nullable String attachResourceType;
     private @Nullable Boolean enableDetails;
     /**
-     * @return Environment id.
+     * @return (String) Environment id.
      * 
      */
     private @Nullable String environmentId;
     /**
-     * @return Gateway id.
+     * @return (String) Gateway id.
      * 
      */
     private @Nullable String gatewayId;
@@ -44,27 +44,27 @@ public final class GetPoliciesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Policy names.
+     * @return (List) A list of Policy names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Policy Entries. Each element contains the following attributes:
+     * @return A list of Policy Entries.
      * 
      */
     private List<GetPoliciesPolicy> policies;
 
     private GetPoliciesResult() {}
     /**
-     * @return The Mount point id list.
+     * @return (List) The Mount point id list.
      * 
      */
     public Optional<String> attachResourceIds() {
         return Optional.ofNullable(this.attachResourceIds);
     }
     /**
-     * @return The mount point type of the policy.
+     * @return (String) The mount point type of the policy.
      * 
      */
     public Optional<String> attachResourceType() {
@@ -74,14 +74,14 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return Environment id.
+     * @return (String) Environment id.
      * 
      */
     public Optional<String> environmentId() {
         return Optional.ofNullable(this.environmentId);
     }
     /**
-     * @return Gateway id.
+     * @return (String) Gateway id.
      * 
      */
     public Optional<String> gatewayId() {
@@ -101,7 +101,7 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Policy names.
+     * @return (List) A list of Policy names.
      * 
      */
     public List<String> names() {
@@ -111,7 +111,7 @@ public final class GetPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Policy Entries. Each element contains the following attributes:
+     * @return A list of Policy Entries.
      * 
      */
     public List<GetPoliciesPolicy> policies() {

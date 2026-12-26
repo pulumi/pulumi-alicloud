@@ -174,9 +174,9 @@ import javax.annotation.Nullable;
 public class ScalingRule extends com.pulumi.resources.CustomResource {
     /**
      * Adjustment mode of a scaling rule. Optional values:
-     * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-     * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-     * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+     * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+     * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+     * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
      * 
      */
     @Export(name="adjustmentType", refs={String.class}, tree="[0]")
@@ -184,9 +184,9 @@ public class ScalingRule extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Adjustment mode of a scaling rule. Optional values:
-     * - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-     * - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-     * - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+     * - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+     * - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+     * - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
      * 
      */
     public Output<Optional<String>> adjustmentType() {
@@ -227,14 +227,14 @@ public class ScalingRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.alarmDimension);
     }
     /**
-     * The unique identifier of the scaling rule.
+     * (Computed, String) The unique identifier of the scaling rule.
      * 
      */
     @Export(name="ari", refs={String.class}, tree="[0]")
     private Output<String> ari;
 
     /**
-     * @return The unique identifier of the scaling rule.
+     * @return (Computed, String) The unique identifier of the scaling rule.
      * 
      */
     public Output<String> ari() {
@@ -255,28 +255,28 @@ public class ScalingRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cooldown);
     }
     /**
-     * Indicates whether scale in by the target tracking policy is disabled. Default to false.
+     * Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
      * 
      */
     @Export(name="disableScaleIn", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> disableScaleIn;
 
     /**
-     * @return Indicates whether scale in by the target tracking policy is disabled. Default to false.
+     * @return Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> disableScaleIn() {
         return Codegen.optional(this.disableScaleIn);
     }
     /**
-     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+     * The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
      * 
      */
     @Export(name="estimatedInstanceWarmup", refs={Integer.class}, tree="[0]")
     private Output<Integer> estimatedInstanceWarmup;
 
     /**
-     * @return The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+     * @return The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
      * 
      */
     public Output<Integer> estimatedInstanceWarmup() {
@@ -339,14 +339,14 @@ public class ScalingRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.metricName);
     }
     /**
-     * The type of the metric. Valid values: system, custom, hybrid.
+     * The type of the metric. Valid values: `system`, `custom`, `hybrid`.
      * 
      */
     @Export(name="metricType", refs={String.class}, tree="[0]")
     private Output<String> metricType;
 
     /**
-     * @return The type of the metric. Valid values: system, custom, hybrid.
+     * @return The type of the metric. Valid values: `system`, `custom`, `hybrid`.
      * 
      */
     public Output<String> metricType() {
@@ -367,56 +367,56 @@ public class ScalingRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.minAdjustmentMagnitude);
     }
     /**
-     * The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+     * The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
      * 
      */
     @Export(name="predictiveScalingMode", refs={String.class}, tree="[0]")
     private Output<String> predictiveScalingMode;
 
     /**
-     * @return The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+     * @return The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
      * 
      */
     public Output<String> predictiveScalingMode() {
         return this.predictiveScalingMode;
     }
     /**
-     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+     * The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
      * 
      */
     @Export(name="predictiveTaskBufferTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> predictiveTaskBufferTime;
 
     /**
-     * @return The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+     * @return The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
      * 
      */
     public Output<Integer> predictiveTaskBufferTime() {
         return this.predictiveTaskBufferTime;
     }
     /**
-     * The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+     * The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
      * 
      */
     @Export(name="predictiveValueBehavior", refs={String.class}, tree="[0]")
     private Output<String> predictiveValueBehavior;
 
     /**
-     * @return The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+     * @return The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
      * 
      */
     public Output<String> predictiveValueBehavior() {
         return this.predictiveValueBehavior;
     }
     /**
-     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+     * The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
      * 
      */
     @Export(name="predictiveValueBuffer", refs={Integer.class}, tree="[0]")
     private Output<Integer> predictiveValueBuffer;
 
     /**
-     * @return The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+     * @return The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
      * 
      */
     public Output<Integer> predictiveValueBuffer() {
@@ -479,14 +479,14 @@ public class ScalingRule extends com.pulumi.resources.CustomResource {
         return this.scalingRuleName;
     }
     /**
-     * The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to &#34;SimpleScalingRule&#34;.
+     * The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to `SimpleScalingRule`.
      * 
      */
     @Export(name="scalingRuleType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> scalingRuleType;
 
     /**
-     * @return The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to &#34;SimpleScalingRule&#34;.
+     * @return The scaling rule type, either &#34;SimpleScalingRule&#34;, &#34;TargetTrackingScalingRule&#34;, &#34;StepScalingRule&#34;, &#34;PredictiveScalingRule&#34;. Default to `SimpleScalingRule`.
      * 
      */
     public Output<Optional<String>> scalingRuleType() {

@@ -168,14 +168,14 @@ public final class GetNetworksPlainArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * Filter results by a specific status. Valid value are `Pending` and `Available`.
+     * Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return Filter results by a specific status. Valid value are `Pending` and `Available`.
+     * @return Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
      * 
      */
     public Optional<String> status() {
@@ -401,7 +401,7 @@ public final class GetNetworksPlainArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param status Filter results by a specific status. Valid value are `Pending` and `Available`.
+         * @param status Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
          * 
          * @return builder
          * 

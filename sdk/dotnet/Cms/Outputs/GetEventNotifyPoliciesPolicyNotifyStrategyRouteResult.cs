@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelResult> Channels;
         /// <summary>
-        /// The name of the digital employee.
+        /// (String) The name of the digital employee.
         /// </summary>
         public readonly string DigitalEmployeeName;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeResult> EffectTimeRanges;
         /// <summary>
-        /// Specifies whether to enable Root Cause Analysis (RCA).
+        /// (Bool) Specifies whether to enable Root Cause Analysis (RCA).
         /// </summary>
         public readonly bool EnableRca;
         /// <summary>

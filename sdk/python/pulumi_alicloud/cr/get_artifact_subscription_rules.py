@@ -70,7 +70,7 @@ class GetArtifactSubscriptionRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Artifact Subscription Rule IDs.
+        (List) A list of Artifact Subscription Rule IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -78,7 +78,7 @@ class GetArtifactSubscriptionRulesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Instance ID.
+        (String) Instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -86,7 +86,7 @@ class GetArtifactSubscriptionRulesResult:
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> Optional[_builtins.str]:
         """
-        Namespace name.
+        (String) Namespace name.
         """
         return pulumi.get(self, "namespace_name")
 
@@ -99,7 +99,7 @@ class GetArtifactSubscriptionRulesResult:
     @pulumi.getter(name="repoName")
     def repo_name(self) -> Optional[_builtins.str]:
         """
-        Repository name.
+        (String) Repository name.
         """
         return pulumi.get(self, "repo_name")
 
@@ -107,7 +107,7 @@ class GetArtifactSubscriptionRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetArtifactSubscriptionRulesRuleResult']:
         """
-        A list of Artifact Subscription Rule Entries. Each element contains the following attributes:
+        A list of Artifact Subscription Rule Entries.
         """
         return pulumi.get(self, "rules")
 

@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetIpaDomainsDomainSource {
     /**
-     * @return The address of the origin server.
+     * @return (String) The address of the origin server.
      * 
      */
     private String content;
     /**
-     * @return The custom port.
+     * @return (Int) The custom port.
      * 
      */
     private Integer port;
     /**
-     * @return The priority of the origin server if multiple origin servers are specified.
+     * @return (String) The priority of the origin server if multiple origin servers are specified.
      * 
      */
     private String priority;
     /**
-     * @return The type of the origin server.
+     * @return (String) The type of the origin server.
      * 
      */
     private String type;
     /**
-     * @return The weight of the origin server if multiple origin servers are specified.
+     * @return (Int) The weight of the origin server if multiple origin servers are specified.
      * 
      */
     private Integer weight;
 
     private GetIpaDomainsDomainSource() {}
     /**
-     * @return The address of the origin server.
+     * @return (String) The address of the origin server.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The custom port.
+     * @return (Int) The custom port.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The priority of the origin server if multiple origin servers are specified.
+     * @return (String) The priority of the origin server if multiple origin servers are specified.
      * 
      */
     public String priority() {
         return this.priority;
     }
     /**
-     * @return The type of the origin server.
+     * @return (String) The type of the origin server.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The weight of the origin server if multiple origin servers are specified.
+     * @return (Int) The weight of the origin server if multiple origin servers are specified.
      * 
      */
     public Integer weight() {

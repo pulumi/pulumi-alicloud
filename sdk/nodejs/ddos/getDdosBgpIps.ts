@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Ddos Bgp Ips of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.180.0+.
+ * > **NOTE:** Available since v1.180.0.
  *
  * ## Example Usage
  *
@@ -66,8 +66,6 @@ export interface GetDdosBgpIpsArgs {
     productName?: string;
     /**
      * The current state of the IP address. Valid Value:
-     * - normal: indicates normal (not attacked).
-     * - hole_begin: indicates that you are in a black hole state.
      */
     status?: string;
 }
@@ -81,18 +79,27 @@ export interface GetDdosBgpIpsResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The ID of the native protection enterprise instance to be operated.
+     */
     readonly instanceId: string;
+    /**
+     * A list of Ddos Bgp Ips.
+     */
     readonly ips: outputs.ddos.GetDdosBgpIpsIp[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     readonly productName?: string;
+    /**
+     * (String) The current state of the IP address.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Ddos Bgp Ips of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.180.0+.
+ * > **NOTE:** Available since v1.180.0.
  *
  * ## Example Usage
  *
@@ -149,8 +156,6 @@ export interface GetDdosBgpIpsOutputArgs {
     productName?: pulumi.Input<string | undefined>;
     /**
      * The current state of the IP address. Valid Value:
-     * - normal: indicates normal (not attacked).
-     * - hole_begin: indicates that you are in a black hole state.
      */
     status?: pulumi.Input<string | undefined>;
 }

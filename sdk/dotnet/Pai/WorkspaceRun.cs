@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Pai
     public partial class WorkspaceRun : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -106,7 +106,11 @@ namespace Pulumi.AliCloud.Pai
         public Output<string?> SourceId { get; private set; } = null!;
 
         /// <summary>
-        /// Resource attribute fields representing the source type
+        /// The source type of the PAI workload associated with the run. Supported values:
+        /// - `TrainingService`: PAI TrainingService.
+        /// - `DLC`: Data Lake Compute (DLC).
+        /// 
+        /// &gt; **NOTE:** The default is empty (not set).
         /// </summary>
         [Output("sourceType")]
         public Output<string?> SourceType { get; private set; } = null!;
@@ -176,7 +180,11 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? SourceId { get; set; }
 
         /// <summary>
-        /// Resource attribute fields representing the source type
+        /// The source type of the PAI workload associated with the run. Supported values:
+        /// - `TrainingService`: PAI TrainingService.
+        /// - `DLC`: Data Lake Compute (DLC).
+        /// 
+        /// &gt; **NOTE:** The default is empty (not set).
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }
@@ -190,7 +198,7 @@ namespace Pulumi.AliCloud.Pai
     public sealed class WorkspaceRunState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -214,7 +222,11 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? SourceId { get; set; }
 
         /// <summary>
-        /// Resource attribute fields representing the source type
+        /// The source type of the PAI workload associated with the run. Supported values:
+        /// - `TrainingService`: PAI TrainingService.
+        /// - `DLC`: Data Lake Compute (DLC).
+        /// 
+        /// &gt; **NOTE:** The default is empty (not set).
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }

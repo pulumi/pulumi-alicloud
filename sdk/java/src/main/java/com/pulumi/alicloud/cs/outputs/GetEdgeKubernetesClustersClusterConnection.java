@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEdgeKubernetesClustersClusterConnection {
     /**
-     * @return API Server Internet endpoint.
+     * @return (String) API Server Internet endpoint.
      * 
      */
     private String apiServerInternet;
     /**
-     * @return API Server Intranet endpoint.
+     * @return (String) API Server Intranet endpoint.
      * 
      */
     private String apiServerIntranet;
 
     private GetEdgeKubernetesClustersClusterConnection() {}
     /**
-     * @return API Server Internet endpoint.
+     * @return (String) API Server Internet endpoint.
      * 
      */
     public String apiServerInternet() {
         return this.apiServerInternet;
     }
     /**
-     * @return API Server Intranet endpoint.
+     * @return (String) API Server Intranet endpoint.
      * 
      */
     public String apiServerIntranet() {

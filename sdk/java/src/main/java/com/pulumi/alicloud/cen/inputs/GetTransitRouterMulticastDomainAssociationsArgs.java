@@ -63,14 +63,14 @@ public final class GetTransitRouterMulticastDomainAssociationsArgs extends com.p
     }
 
     /**
-     * The type of resource associated with the multicast domain. Valid Value: `VPC`.
+     * The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
      * 
      */
     @Import(name="resourceType")
     private @Nullable Output<String> resourceType;
 
     /**
-     * @return The type of resource associated with the multicast domain. Valid Value: `VPC`.
+     * @return The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
      * 
      */
     public Optional<Output<String>> resourceType() {
@@ -78,14 +78,14 @@ public final class GetTransitRouterMulticastDomainAssociationsArgs extends com.p
     }
 
     /**
-     * The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+     * The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+     * @return The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -242,7 +242,7 @@ public final class GetTransitRouterMulticastDomainAssociationsArgs extends com.p
         }
 
         /**
-         * @param resourceType The type of resource associated with the multicast domain. Valid Value: `VPC`.
+         * @param resourceType The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class GetTransitRouterMulticastDomainAssociationsArgs extends com.p
         }
 
         /**
-         * @param resourceType The type of resource associated with the multicast domain. Valid Value: `VPC`.
+         * @param resourceType The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class GetTransitRouterMulticastDomainAssociationsArgs extends com.p
         }
 
         /**
-         * @param status The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+         * @param status The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class GetTransitRouterMulticastDomainAssociationsArgs extends com.p
         }
 
         /**
-         * @param status The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+         * @param status The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
          * 
          * @return builder
          * 

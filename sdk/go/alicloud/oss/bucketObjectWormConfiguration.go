@@ -92,7 +92,7 @@ type BucketObjectWormConfiguration struct {
 
 	// Bucket name
 	BucketName pulumi.StringOutput `pulumi:"bucketName"`
-	// Specifies whether to enable the object-level compliance retention policy configuration.
+	// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
 	ObjectWormEnabled pulumi.StringOutput `pulumi:"objectWormEnabled"`
 	// Container that stores the list of retention policies.   See `rule` below.
 	Rule BucketObjectWormConfigurationRuleOutput `pulumi:"rule"`
@@ -136,7 +136,7 @@ func GetBucketObjectWormConfiguration(ctx *pulumi.Context,
 type bucketObjectWormConfigurationState struct {
 	// Bucket name
 	BucketName *string `pulumi:"bucketName"`
-	// Specifies whether to enable the object-level compliance retention policy configuration.
+	// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
 	ObjectWormEnabled *string `pulumi:"objectWormEnabled"`
 	// Container that stores the list of retention policies.   See `rule` below.
 	Rule *BucketObjectWormConfigurationRule `pulumi:"rule"`
@@ -145,7 +145,7 @@ type bucketObjectWormConfigurationState struct {
 type BucketObjectWormConfigurationState struct {
 	// Bucket name
 	BucketName pulumi.StringPtrInput
-	// Specifies whether to enable the object-level compliance retention policy configuration.
+	// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
 	ObjectWormEnabled pulumi.StringPtrInput
 	// Container that stores the list of retention policies.   See `rule` below.
 	Rule BucketObjectWormConfigurationRulePtrInput
@@ -164,7 +164,7 @@ func BucketObjectWormConfigurationExists(ctx *pulumi.Context,
 type bucketObjectWormConfigurationArgs struct {
 	// Bucket name
 	BucketName string `pulumi:"bucketName"`
-	// Specifies whether to enable the object-level compliance retention policy configuration.
+	// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
 	ObjectWormEnabled string `pulumi:"objectWormEnabled"`
 	// Container that stores the list of retention policies.   See `rule` below.
 	Rule *BucketObjectWormConfigurationRule `pulumi:"rule"`
@@ -174,7 +174,7 @@ type bucketObjectWormConfigurationArgs struct {
 type BucketObjectWormConfigurationArgs struct {
 	// Bucket name
 	BucketName pulumi.StringInput
-	// Specifies whether to enable the object-level compliance retention policy configuration.
+	// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
 	ObjectWormEnabled pulumi.StringInput
 	// Container that stores the list of retention policies.   See `rule` below.
 	Rule BucketObjectWormConfigurationRulePtrInput
@@ -272,7 +272,7 @@ func (o BucketObjectWormConfigurationOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObjectWormConfiguration) pulumi.StringOutput { return v.BucketName }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable the object-level compliance retention policy configuration.
+// Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
 func (o BucketObjectWormConfigurationOutput) ObjectWormEnabled() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketObjectWormConfiguration) pulumi.StringOutput { return v.ObjectWormEnabled }).(pulumi.StringOutput)
 }

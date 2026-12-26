@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Eflo.Outputs
     public sealed class GetVpdsVpdResult
     {
         /// <summary>
-        /// CIDR network segment
+        /// (String) CIDR network segment
         /// </summary>
         public readonly string Cidr;
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Modification time
+        /// (String) Modification time
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The id of the vpd.
+        /// (String) The id of the vpd.
         /// </summary>
         public readonly string Id;
         /// <summary>

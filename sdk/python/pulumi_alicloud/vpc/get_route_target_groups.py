@@ -67,7 +67,7 @@ class GetRouteTargetGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetRouteTargetGroupsGroupResult']:
         """
-        A list of Route Target Group Entries. Each element contains the following attributes:
+        A list of Route Target Group Entries.
         """
         return pulumi.get(self, "groups")
 
@@ -83,7 +83,7 @@ class GetRouteTargetGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Route Target Group IDs.
+        (List) A list of Route Target Group IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -96,7 +96,7 @@ class GetRouteTargetGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Route Target Groups.
+        (List) A list of name of Route Target Groups.
         """
         return pulumi.get(self, "names")
 
@@ -109,7 +109,7 @@ class GetRouteTargetGroupsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the route target group belongs.
+        (String) The ID of the resource group to which the route target group belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -117,7 +117,7 @@ class GetRouteTargetGroupsResult:
     @pulumi.getter(name="routeTargetGroupId")
     def route_target_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the route target group.
+        (String) The ID of the route target group.
         """
         return pulumi.get(self, "route_target_group_id")
 
@@ -133,7 +133,7 @@ class GetRouteTargetGroupsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the route target group.
+        (Map) The tags of the route target group.
         """
         return pulumi.get(self, "tags")
 
@@ -141,7 +141,7 @@ class GetRouteTargetGroupsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC to which the route target group belongs.
+        (String) The ID of the VPC to which the route target group belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -303,6 +303,7 @@ def get_route_target_groups(ids: Optional[Sequence[_builtins.str]] = None,
            A maximum of 50 instance IDs can be specified in a single query.
     :param Sequence[Union['GetRouteTargetGroupsRouteTargetMemberListArgs', 'GetRouteTargetGroupsRouteTargetMemberListArgsDict', 'outputs.GetRouteTargetGroupsRouteTargetMemberListResult']] route_target_member_lists: The member list of the route target group.
            In active/standby mode, the following restrictions apply to route target group members:
+           
            1. The route target group must contain exactly two members.
            2. The route target group members must belong to different zones. See `route_target_member_list` below.
     :param Mapping[str, _builtins.str] tags: The tags of the route target group.
@@ -470,6 +471,7 @@ def get_route_target_groups_output(ids: pulumi.Input[Optional[Sequence[pulumi.In
            A maximum of 50 instance IDs can be specified in a single query.
     :param Sequence[Union['GetRouteTargetGroupsRouteTargetMemberListArgs', 'GetRouteTargetGroupsRouteTargetMemberListArgsDict', 'outputs.GetRouteTargetGroupsRouteTargetMemberListResult']] route_target_member_lists: The member list of the route target group.
            In active/standby mode, the following restrictions apply to route target group members:
+           
            1. The route target group must contain exactly two members.
            2. The route target group members must belong to different zones. See `route_target_member_list` below.
     :param Mapping[str, _builtins.str] tags: The tags of the route target group.

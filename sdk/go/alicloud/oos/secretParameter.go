@@ -87,7 +87,7 @@ type SecretParameter struct {
 	// * `MinLength`: The minimum length of the encryption parameter.
 	// * `MaxLength`: The maximum length of the encryption parameter.
 	Constraints pulumi.StringPtrOutput `pulumi:"constraints"`
-	// Parameter creation time
+	// (String) Parameter creation time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the encryption parameter. The description must be `1` to `200` characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -156,7 +156,7 @@ type secretParameterState struct {
 	// * `MinLength`: The minimum length of the encryption parameter.
 	// * `MaxLength`: The maximum length of the encryption parameter.
 	Constraints *string `pulumi:"constraints"`
-	// Parameter creation time
+	// (String) Parameter creation time
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the encryption parameter. The description must be `1` to `200` characters in length.
 	Description *string `pulumi:"description"`
@@ -183,7 +183,7 @@ type SecretParameterState struct {
 	// * `MinLength`: The minimum length of the encryption parameter.
 	// * `MaxLength`: The maximum length of the encryption parameter.
 	Constraints pulumi.StringPtrInput
-	// Parameter creation time
+	// (String) Parameter creation time
 	CreateTime pulumi.StringPtrInput
 	// The description of the encryption parameter. The description must be `1` to `200` characters in length.
 	Description pulumi.StringPtrInput
@@ -360,7 +360,7 @@ func (o SecretParameterOutput) Constraints() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecretParameter) pulumi.StringPtrOutput { return v.Constraints }).(pulumi.StringPtrOutput)
 }
 
-// Parameter creation time
+// (String) Parameter creation time
 func (o SecretParameterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecretParameter) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

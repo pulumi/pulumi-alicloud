@@ -195,28 +195,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/customDomain:CustomDomain")
 public class CustomDomain extends com.pulumi.resources.CustomResource {
     /**
-     * The account id.
+     * (String) The account id.
      * 
      */
     @Export(name="accountId", refs={String.class}, tree="[0]")
     private Output<String> accountId;
 
     /**
-     * @return The account id.
+     * @return (String) The account id.
      * 
      */
     public Output<String> accountId() {
         return this.accountId;
     }
     /**
-     * The api version of Function Compute.
+     * (String) The api version of Function Compute.
      * 
      */
     @Export(name="apiVersion", refs={String.class}, tree="[0]")
     private Output<String> apiVersion;
 
     /**
-     * @return The api version of Function Compute.
+     * @return (String) The api version of Function Compute.
      * 
      */
     public Output<String> apiVersion() {
@@ -237,14 +237,14 @@ public class CustomDomain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.certConfig);
     }
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      * 
      */
     @Export(name="createdTime", refs={String.class}, tree="[0]")
     private Output<String> createdTime;
 
     /**
-     * @return The date this resource was created.
+     * @return (String) The date this resource was created.
      * 
      */
     public Output<String> createdTime() {
@@ -265,28 +265,32 @@ public class CustomDomain extends com.pulumi.resources.CustomResource {
         return this.domainName;
     }
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return The date this resource was last modified.
+     * @return (String) The date this resource was last modified.
      * 
      */
     public Output<String> lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * The protocol, `HTTP` or `HTTP,HTTPS`.
+     * The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output<String> protocol;
 
     /**
-     * @return The protocol, `HTTP` or `HTTP,HTTPS`.
+     * @return The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      * 
      */
     public Output<String> protocol() {

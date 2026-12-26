@@ -23,17 +23,17 @@ public final class GetNetworkInterfacesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return ID of the instance that the ENI is attached to.
+     * @return (String) ID of the instance that the ENI is attached to.
      * 
      */
     private @Nullable String instanceId;
     /**
-     * @return A list of ENIs. Each element contains the following attributes:
+     * @return A list of ENIs.
      * 
      */
     private List<GetNetworkInterfacesInterface> interfaces;
     /**
-     * @return Name of the ENI.
+     * @return (String) Name of the ENI.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated from provider version 1.123.1. New field &#39;network_interface_name&#39; instead
      * 
@@ -41,12 +41,24 @@ public final class GetNetworkInterfacesResult {
     @Deprecated
     private @Nullable String name;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of ENI names.
+     * 
+     */
     private List<String> names;
+    /**
+     * @return (String) The name of the ENI.
+     * 
+     */
     private @Nullable String networkInterfaceName;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The primary private IP address.
+     * 
+     */
     private @Nullable String primaryIpAddress;
     /**
-     * @return Primary private IP of the ENI.
+     * @return (String) Primary private IP of the ENI.
      * 
      * @deprecated Field &#39;private_ip&#39; has been deprecated from provider version 1.123.1. New field &#39;primary_ip_address&#39; instead
      * 
@@ -54,30 +66,38 @@ public final class GetNetworkInterfacesResult {
     @Deprecated
     private @Nullable String privateIp;
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     private @Nullable String securityGroupId;
+    /**
+     * @return (Bool) Whether the ENI is service managed.
+     * 
+     */
     private @Nullable Boolean serviceManaged;
     /**
-     * @return Current status of the ENI.
+     * @return (String) Current status of the ENI.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A map of tags assigned to the ENI.
+     * @return (Map) A map of tags assigned to the ENI.
      * 
      */
     private @Nullable Map<String,String> tags;
+    /**
+     * @return (String) The type of the ENI.
+     * 
+     */
     private @Nullable String type;
     /**
-     * @return ID of the VPC that the ENI belongs to.
+     * @return (String) ID of the VPC that the ENI belongs to.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return ID of the vSwitch that the ENI is linked to.
+     * @return (String) ID of the vSwitch that the ENI is linked to.
      * 
      */
     private @Nullable String vswitchId;
@@ -94,21 +114,21 @@ public final class GetNetworkInterfacesResult {
         return this.ids;
     }
     /**
-     * @return ID of the instance that the ENI is attached to.
+     * @return (String) ID of the instance that the ENI is attached to.
      * 
      */
     public Optional<String> instanceId() {
         return Optional.ofNullable(this.instanceId);
     }
     /**
-     * @return A list of ENIs. Each element contains the following attributes:
+     * @return A list of ENIs.
      * 
      */
     public List<GetNetworkInterfacesInterface> interfaces() {
         return this.interfaces;
     }
     /**
-     * @return Name of the ENI.
+     * @return (String) Name of the ENI.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated from provider version 1.123.1. New field &#39;network_interface_name&#39; instead
      * 
@@ -120,20 +140,32 @@ public final class GetNetworkInterfacesResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of ENI names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
+    /**
+     * @return (String) The name of the ENI.
+     * 
+     */
     public Optional<String> networkInterfaceName() {
         return Optional.ofNullable(this.networkInterfaceName);
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The primary private IP address.
+     * 
+     */
     public Optional<String> primaryIpAddress() {
         return Optional.ofNullable(this.primaryIpAddress);
     }
     /**
-     * @return Primary private IP of the ENI.
+     * @return (String) Primary private IP of the ENI.
      * 
      * @deprecated Field &#39;private_ip&#39; has been deprecated from provider version 1.123.1. New field &#39;primary_ip_address&#39; instead
      * 
@@ -143,7 +175,7 @@ public final class GetNetworkInterfacesResult {
         return Optional.ofNullable(this.privateIp);
     }
     /**
-     * @return The Id of resource group.
+     * @return (String) The Id of resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
@@ -152,35 +184,43 @@ public final class GetNetworkInterfacesResult {
     public Optional<String> securityGroupId() {
         return Optional.ofNullable(this.securityGroupId);
     }
+    /**
+     * @return (Bool) Whether the ENI is service managed.
+     * 
+     */
     public Optional<Boolean> serviceManaged() {
         return Optional.ofNullable(this.serviceManaged);
     }
     /**
-     * @return Current status of the ENI.
+     * @return (String) Current status of the ENI.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A map of tags assigned to the ENI.
+     * @return (Map) A map of tags assigned to the ENI.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
+    /**
+     * @return (String) The type of the ENI.
+     * 
+     */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return ID of the VPC that the ENI belongs to.
+     * @return (String) ID of the VPC that the ENI belongs to.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return ID of the vSwitch that the ENI is linked to.
+     * @return (String) ID of the vSwitch that the ENI is linked to.
      * 
      */
     public Optional<String> vswitchId() {

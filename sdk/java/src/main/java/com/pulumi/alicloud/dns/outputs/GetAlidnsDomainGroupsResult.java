@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAlidnsDomainGroupsResult {
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     private List<GetAlidnsDomainGroupsGroup> groups;
@@ -25,13 +25,13 @@ public final class GetAlidnsDomainGroupsResult {
      */
     private String id;
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of domain group names.
+     * @return (List) A list of domain group names.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetAlidnsDomainGroupsResult {
 
     private GetAlidnsDomainGroupsResult() {}
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     public List<GetAlidnsDomainGroupsGroup> groups() {
@@ -53,7 +53,7 @@ public final class GetAlidnsDomainGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetAlidnsDomainGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of domain group names.
+     * @return (List) A list of domain group names.
      * 
      */
     public List<String> names() {

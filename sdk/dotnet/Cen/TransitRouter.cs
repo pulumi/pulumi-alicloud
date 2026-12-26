@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.247.0) The time when the transit router was created.
+        /// (String, Available since v1.247.0) The time when the transit router was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -77,13 +77,13 @@ namespace Pulumi.AliCloud.Cen
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.247.0) The ID of the region where the transit router is deployed.
+        /// (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the transit router.
+        /// (String) The status of the transit router.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> TransitRouterDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the transit router.
+        /// (String) The ID of the transit router.
         /// </summary>
         [Output("transitRouterId")]
         public Output<string> TransitRouterId { get; private set; } = null!;
@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string?> TransitRouterName { get; private set; } = null!;
 
         /// <summary>
-        /// The edition of the transit router.
+        /// (String) The edition of the transit router.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -231,7 +231,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// (Available since v1.247.0) The time when the transit router was created.
+        /// (String, Available since v1.247.0) The time when the transit router was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -243,13 +243,13 @@ namespace Pulumi.AliCloud.Cen
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// (Available since v1.247.0) The ID of the region where the transit router is deployed.
+        /// (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The status of the transit router.
+        /// (String) The status of the transit router.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterDescription { get; set; }
 
         /// <summary>
-        /// The ID of the transit router.
+        /// (String) The ID of the transit router.
         /// </summary>
         [Input("transitRouterId")]
         public Input<string>? TransitRouterId { get; set; }
@@ -293,7 +293,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? TransitRouterName { get; set; }
 
         /// <summary>
-        /// The edition of the transit router.
+        /// (String) The edition of the transit router.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

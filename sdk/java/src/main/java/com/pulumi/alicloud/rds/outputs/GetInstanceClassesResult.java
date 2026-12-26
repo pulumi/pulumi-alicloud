@@ -28,13 +28,13 @@ public final class GetInstanceClassesResult {
      */
     private String id;
     /**
-     * @return (Available in 1.60.0+) A list of Rds instance class codes.
+     * @return (List, Available in 1.60.0+) A list of Rds instance class codes.
      * 
      */
     private List<String> ids;
     private @Nullable String instanceChargeType;
     /**
-     * @return A list of Rds available resource. Each element contains the following attributes:
+     * @return A list of Rds available resource.
      * 
      */
     private List<GetInstanceClassesInstanceClass> instanceClasses;
@@ -74,7 +74,7 @@ public final class GetInstanceClassesResult {
         return this.id;
     }
     /**
-     * @return (Available in 1.60.0+) A list of Rds instance class codes.
+     * @return (List, Available in 1.60.0+) A list of Rds instance class codes.
      * 
      */
     public List<String> ids() {
@@ -84,7 +84,7 @@ public final class GetInstanceClassesResult {
         return Optional.ofNullable(this.instanceChargeType);
     }
     /**
-     * @return A list of Rds available resource. Each element contains the following attributes:
+     * @return A list of Rds available resource.
      * 
      */
     public List<GetInstanceClassesInstanceClass> instanceClasses() {

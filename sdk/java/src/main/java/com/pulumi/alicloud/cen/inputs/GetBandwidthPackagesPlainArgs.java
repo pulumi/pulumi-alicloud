@@ -92,14 +92,14 @@ public final class GetBandwidthPackagesPlainArgs extends com.pulumi.resources.In
     }
 
     /**
-     * Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+     * Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+     * @return Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
      * 
      */
     public Optional<String> status() {
@@ -201,7 +201,7 @@ public final class GetBandwidthPackagesPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param status Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+         * @param status Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
          * 
          * @return builder
          * 

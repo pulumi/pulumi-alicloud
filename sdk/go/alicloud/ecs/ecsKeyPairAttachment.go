@@ -162,7 +162,7 @@ type EcsKeyPairAttachment struct {
 	InstanceIds pulumi.StringArrayOutput `pulumi:"instanceIds"`
 	// Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	//
-	// > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+	// > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
 	//
 	// Deprecated: Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	KeyName pulumi.StringOutput `pulumi:"keyName"`
@@ -209,7 +209,7 @@ type ecsKeyPairAttachmentState struct {
 	InstanceIds []string `pulumi:"instanceIds"`
 	// Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	//
-	// > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+	// > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
 	//
 	// Deprecated: Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	KeyName *string `pulumi:"keyName"`
@@ -224,7 +224,7 @@ type EcsKeyPairAttachmentState struct {
 	InstanceIds pulumi.StringArrayInput
 	// Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	//
-	// > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+	// > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
 	//
 	// Deprecated: Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	KeyName pulumi.StringPtrInput
@@ -249,7 +249,7 @@ type ecsKeyPairAttachmentArgs struct {
 	InstanceIds []string `pulumi:"instanceIds"`
 	// Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	//
-	// > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+	// > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
 	//
 	// Deprecated: Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	KeyName *string `pulumi:"keyName"`
@@ -265,7 +265,7 @@ type EcsKeyPairAttachmentArgs struct {
 	InstanceIds pulumi.StringArrayInput
 	// Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	//
-	// > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+	// > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
 	//
 	// Deprecated: Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 	KeyName pulumi.StringPtrInput
@@ -372,7 +372,7 @@ func (o EcsKeyPairAttachmentOutput) InstanceIds() pulumi.StringArrayOutput {
 
 // Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 //
-// > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+// > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
 //
 // Deprecated: Field `keyName` has been deprecated from provider version 1.121.0. New field `keyPairName` instead.
 func (o EcsKeyPairAttachmentOutput) KeyName() pulumi.StringOutput {

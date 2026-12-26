@@ -45,14 +45,14 @@ public final class CustomDiskAttachmentArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+     * The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      * 
      */
     @Import(name="diskId", required=true)
     private Output<String> diskId;
 
     /**
-     * @return The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+     * @return The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      * 
      */
     public Output<String> diskId() {
@@ -134,7 +134,7 @@ public final class CustomDiskAttachmentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class CustomDiskAttachmentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
          * 
          * @return builder
          * 

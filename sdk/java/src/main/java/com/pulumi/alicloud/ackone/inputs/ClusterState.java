@@ -18,14 +18,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     public static final ClusterState Empty = new ClusterState();
 
     /**
-     * (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is &#39;Default&#39;. It has to be false when cluster is deleted.
+     * (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
      * 
      */
     @Import(name="argocdEnabled")
     private @Nullable Output<Boolean> argocdEnabled;
 
     /**
-     * @return (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is &#39;Default&#39;. It has to be false when cluster is deleted.
+     * @return (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
      * 
      */
     public Optional<Output<Boolean>> argocdEnabled() {
@@ -48,14 +48,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cluster creation time.
+     * (String) Cluster creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Cluster creation time.
+     * @return (String) Cluster creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -78,18 +78,18 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cluster attributes. Valid values: &#39;Default&#39;, &#39;XFlow&#39;.
+     * Cluster attributes. Valid values: `Default`, `XFlow`.
      * 
-     * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+     * &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
      * 
      */
     @Import(name="profile")
     private @Nullable Output<String> profile;
 
     /**
-     * @return Cluster attributes. Valid values: &#39;Default&#39;, &#39;XFlow&#39;.
+     * @return Cluster attributes. Valid values: `Default`, `XFlow`.
      * 
-     * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+     * &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
      * 
      */
     public Optional<Output<String>> profile() {
@@ -97,14 +97,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -141,7 +141,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param argocdEnabled (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is &#39;Default&#39;. It has to be false when cluster is deleted.
+         * @param argocdEnabled (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param argocdEnabled (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is &#39;Default&#39;. It has to be false when cluster is deleted.
+         * @param argocdEnabled (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Cluster creation time.
+         * @param createTime (String) Cluster creation time.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Cluster creation time.
+         * @param createTime (String) Cluster creation time.
          * 
          * @return builder
          * 
@@ -225,9 +225,9 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param profile Cluster attributes. Valid values: &#39;Default&#39;, &#39;XFlow&#39;.
+         * @param profile Cluster attributes. Valid values: `Default`, `XFlow`.
          * 
-         * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+         * &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
          * 
          * @return builder
          * 
@@ -238,9 +238,9 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param profile Cluster attributes. Valid values: &#39;Default&#39;, &#39;XFlow&#39;.
+         * @param profile Cluster attributes. Valid values: `Default`, `XFlow`.
          * 
-         * **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+         * &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

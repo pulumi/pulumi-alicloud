@@ -25,14 +25,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     public static final ClusterState Empty = new ClusterState();
 
     /**
-     * Boot action parameters.
+     * Boot action parameters. See `bootstrapAction` below.
      * 
      */
     @Import(name="bootstrapActions")
     private @Nullable Output<List<ClusterBootstrapActionArgs>> bootstrapActions;
 
     /**
-     * @return Boot action parameters.
+     * @return Boot action parameters. See `bootstrapAction` below.
      * 
      */
     public Optional<Output<List<ClusterBootstrapActionArgs>>> bootstrapActions() {
@@ -40,14 +40,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
      * 
      */
     @Import(name="chargeType")
     private @Nullable Output<String> chargeType;
 
     /**
-     * @return Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * @return Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
      * 
      */
     public Optional<Output<String>> chargeType() {
@@ -55,14 +55,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
      * 
      */
     @Import(name="clusterType")
     private @Nullable Output<String> clusterType;
 
     /**
-     * @return EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * @return EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
      * 
      */
     public Optional<Output<String>> clusterType() {
@@ -70,14 +70,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The custom configurations of emr-cluster service.
+     * The custom configurations of emr-cluster service. See `configs` below.
      * 
      */
     @Import(name="configs")
     private @Nullable Output<List<ClusterConfigArgs>> configs;
 
     /**
-     * @return The custom configurations of emr-cluster service.
+     * @return The custom configurations of emr-cluster service. See `configs` below.
      * 
      */
     public Optional<Output<List<ClusterConfigArgs>>> configs() {
@@ -85,14 +85,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+     * Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
      * 
      */
     @Import(name="depositType")
     private @Nullable Output<String> depositType;
 
     /**
-     * @return Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+     * @return Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
      * 
      */
     public Optional<Output<String>> depositType() {
@@ -130,14 +130,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
      * 
      */
     @Import(name="highAvailabilityEnable")
     private @Nullable Output<Boolean> highAvailabilityEnable;
 
     /**
-     * @return High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+     * @return High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> highAvailabilityEnable() {
@@ -145,14 +145,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
      * 
      */
     @Import(name="hostGroups")
     private @Nullable Output<List<ClusterHostGroupArgs>> hostGroups;
 
     /**
-     * @return Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+     * @return Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
      * 
      */
     public Optional<Output<List<ClusterHostGroupArgs>>> hostGroups() {
@@ -205,14 +205,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+     * The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
      * 
      */
     @Import(name="metaStoreConf")
     private @Nullable Output<ClusterMetaStoreConfArgs> metaStoreConf;
 
     /**
-     * @return The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+     * @return The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
      * 
      */
     public Optional<Output<ClusterMetaStoreConfArgs>> metaStoreConf() {
@@ -220,14 +220,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
      * 
      */
     @Import(name="metaStoreType")
     private @Nullable Output<String> metaStoreType;
 
     /**
-     * @return The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+     * @return The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
      * 
      */
     public Optional<Output<String>> metaStoreType() {
@@ -235,14 +235,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The configurations of emr-cluster service modification after cluster created.
+     * The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
      * 
      */
     @Import(name="modifyClusterServiceConfig")
     private @Nullable Output<ClusterModifyClusterServiceConfigArgs> modifyClusterServiceConfig;
 
     /**
-     * @return The configurations of emr-cluster service modification after cluster created.
+     * @return The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
      * 
      */
     public Optional<Output<ClusterModifyClusterServiceConfigArgs>> modifyClusterServiceConfig() {
@@ -280,14 +280,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+     * @return If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -480,7 +480,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bootstrapActions Boot action parameters.
+         * @param bootstrapActions Boot action parameters. See `bootstrapAction` below.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bootstrapActions Boot action parameters.
+         * @param bootstrapActions Boot action parameters. See `bootstrapAction` below.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bootstrapActions Boot action parameters.
+         * @param bootstrapActions Boot action parameters. See `bootstrapAction` below.
          * 
          * @return builder
          * 
@@ -511,7 +511,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param chargeType Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+         * @param chargeType Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param chargeType Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+         * @param chargeType Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported &#39;GATEWAY&#39; available in 1.61.0+.
+         * @param clusterType EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported &#39;GATEWAY&#39; available in 1.61.0+.
+         * @param clusterType EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configs The custom configurations of emr-cluster service.
+         * @param configs The custom configurations of emr-cluster service. See `configs` below.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configs The custom configurations of emr-cluster service.
+         * @param configs The custom configurations of emr-cluster service. See `configs` below.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configs The custom configurations of emr-cluster service.
+         * @param configs The custom configurations of emr-cluster service. See `configs` below.
          * 
          * @return builder
          * 
@@ -584,7 +584,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param depositType Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+         * @param depositType Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
          * 
          * @return builder
          * 
@@ -595,7 +595,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param depositType Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+         * @param depositType Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
          * 
          * @return builder
          * 
@@ -647,7 +647,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param highAvailabilityEnable High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+         * @param highAvailabilityEnable High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -658,7 +658,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param highAvailabilityEnable High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+         * @param highAvailabilityEnable High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -668,7 +668,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostGroups Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+         * @param hostGroups Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
          * 
          * @return builder
          * 
@@ -679,7 +679,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostGroups Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+         * @param hostGroups Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
          * 
          * @return builder
          * 
@@ -689,7 +689,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostGroups Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+         * @param hostGroups Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
          * 
          * @return builder
          * 
@@ -762,7 +762,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metaStoreConf The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+         * @param metaStoreConf The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
          * 
          * @return builder
          * 
@@ -773,7 +773,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metaStoreConf The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+         * @param metaStoreConf The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
          * 
          * @return builder
          * 
@@ -783,7 +783,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metaStoreType The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+         * @param metaStoreType The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
          * 
          * @return builder
          * 
@@ -794,7 +794,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metaStoreType The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+         * @param metaStoreType The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
          * 
          * @return builder
          * 
@@ -804,7 +804,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyClusterServiceConfig The configurations of emr-cluster service modification after cluster created.
+         * @param modifyClusterServiceConfig The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
          * 
          * @return builder
          * 
@@ -815,7 +815,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyClusterServiceConfig The configurations of emr-cluster service modification after cluster created.
+         * @param modifyClusterServiceConfig The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
          * 
          * @return builder
          * 
@@ -877,7 +877,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+         * @param period If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -888,7 +888,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+         * @param period If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
          * 
          * @return builder
          * 

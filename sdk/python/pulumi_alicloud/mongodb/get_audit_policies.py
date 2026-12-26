@@ -45,7 +45,7 @@ class GetAuditPoliciesResult:
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -66,7 +66,7 @@ class GetAuditPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetAuditPoliciesPolicyResult']:
         """
-        A list of Mongodb Audit Policies. Each element contains the following attributes:
+        A list of Mongodb Audit Policies.
         """
         return pulumi.get(self, "policies")
 

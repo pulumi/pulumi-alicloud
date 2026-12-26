@@ -20,7 +20,7 @@ public final class BucketCorsCorsRule {
      */
     private @Nullable List<String> allowedHeaders;
     /**
-     * @return The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+     * @return The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
      * 
      */
     private List<String> allowedMethods;
@@ -49,7 +49,7 @@ public final class BucketCorsCorsRule {
         return this.allowedHeaders == null ? List.of() : this.allowedHeaders;
     }
     /**
-     * @return The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+     * @return The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
      * 
      */
     public List<String> allowedMethods() {

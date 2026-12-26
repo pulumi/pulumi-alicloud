@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<Inputs.ServiceMeshMeshConfigOpaGetArgs>? Opa { get; set; }
 
         /// <summary>
-        /// Out to the traffic policy
+        /// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         /// </summary>
         [Input("outboundTrafficPolicy")]
         public Input<string>? OutboundTrafficPolicy { get; set; }

@@ -13,7 +13,13 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     [OutputType]
     public sealed class GetRulesRuleForwardIpResult
     {
+        /// <summary>
+        /// (String) The ip of the forwarding destination.
+        /// </summary>
         public readonly string Ip;
+        /// <summary>
+        /// (Int) The port of the forwarding destination.
+        /// </summary>
         public readonly int Port;
 
         [OutputConstructor]

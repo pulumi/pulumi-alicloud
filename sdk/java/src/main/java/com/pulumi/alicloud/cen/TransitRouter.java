@@ -96,14 +96,14 @@ public class TransitRouter extends com.pulumi.resources.CustomResource {
         return this.cenId;
     }
     /**
-     * (Available since v1.247.0) The time when the transit router was created.
+     * (String, Available since v1.247.0) The time when the transit router was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.247.0) The time when the transit router was created.
+     * @return (String, Available since v1.247.0) The time when the transit router was created.
      * 
      */
     public Output<String> createTime() {
@@ -124,28 +124,28 @@ public class TransitRouter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dryRun);
     }
     /**
-     * (Available since v1.247.0) The ID of the region where the transit router is deployed.
+     * (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.247.0) The ID of the region where the transit router is deployed.
+     * @return (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The status of the transit router.
+     * (String) The status of the transit router.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the transit router.
+     * @return (String) The status of the transit router.
      * 
      */
     public Output<String> status() {
@@ -196,14 +196,14 @@ public class TransitRouter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.transitRouterDescription);
     }
     /**
-     * The ID of the transit router.
+     * (String) The ID of the transit router.
      * 
      */
     @Export(name="transitRouterId", refs={String.class}, tree="[0]")
     private Output<String> transitRouterId;
 
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     public Output<String> transitRouterId() {
@@ -226,14 +226,14 @@ public class TransitRouter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.transitRouterName);
     }
     /**
-     * The edition of the transit router.
+     * (String) The edition of the transit router.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The edition of the transit router.
+     * @return (String) The edition of the transit router.
      * 
      */
     public Output<String> type() {

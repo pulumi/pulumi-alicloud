@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<ImmutableArray<Outputs.VscMountPointInstance>> Instances { get; private set; } = null!;
 
         /// <summary>
-        /// VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+        /// (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
         /// </summary>
         [Output("mountPointId")]
         public Output<string> MountPointId { get; private set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.Dfs
         }
 
         /// <summary>
-        /// VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+        /// (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
         /// </summary>
         [Input("mountPointId")]
         public Input<string>? MountPointId { get; set; }

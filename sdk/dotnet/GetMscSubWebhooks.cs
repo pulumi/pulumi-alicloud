@@ -211,12 +211,12 @@ namespace Pulumi.AliCloud
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Webhook names.
+        /// (List) A list of Webhook names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Msc Sub Webhooks. Each element contains the following attributes:
+        /// A list of Msc Sub Webhooks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMscSubWebhooksWebhookResult> Webhooks;
 

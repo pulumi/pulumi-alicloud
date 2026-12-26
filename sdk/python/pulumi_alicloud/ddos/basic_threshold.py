@@ -117,8 +117,8 @@ class _BasicThresholdState:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] instance_type: The type of the Instance. Valid values: `ecs`,`slb`,`eip`.
         :param pulumi.Input[_builtins.str] internet_ip: The IP address of the public IP address asset.
-        :param pulumi.Input[_builtins.int] max_bps: Maximum flow cleaning threshold. Unit: Mbps.
-        :param pulumi.Input[_builtins.int] max_pps: The maximum number of messages cleaning threshold. Unit: pps.
+        :param pulumi.Input[_builtins.int] max_bps: (Int) Maximum flow cleaning threshold. Unit: Mbps.
+        :param pulumi.Input[_builtins.int] max_pps: (Int) The maximum number of messages cleaning threshold. Unit: pps.
         :param pulumi.Input[_builtins.int] pps: The current message number cleaning threshold. Unit: pps.
         """
         if bps is not None:
@@ -188,7 +188,7 @@ class _BasicThresholdState:
     @pulumi.getter(name="maxBps")
     def max_bps(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum flow cleaning threshold. Unit: Mbps.
+        (Int) Maximum flow cleaning threshold. Unit: Mbps.
         """
         return pulumi.get(self, "max_bps")
 
@@ -200,7 +200,7 @@ class _BasicThresholdState:
     @pulumi.getter(name="maxPps")
     def max_pps(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of messages cleaning threshold. Unit: pps.
+        (Int) The maximum number of messages cleaning threshold. Unit: pps.
         """
         return pulumi.get(self, "max_pps")
 
@@ -455,8 +455,8 @@ class BasicThreshold(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] instance_type: The type of the Instance. Valid values: `ecs`,`slb`,`eip`.
         :param pulumi.Input[_builtins.str] internet_ip: The IP address of the public IP address asset.
-        :param pulumi.Input[_builtins.int] max_bps: Maximum flow cleaning threshold. Unit: Mbps.
-        :param pulumi.Input[_builtins.int] max_pps: The maximum number of messages cleaning threshold. Unit: pps.
+        :param pulumi.Input[_builtins.int] max_bps: (Int) Maximum flow cleaning threshold. Unit: Mbps.
+        :param pulumi.Input[_builtins.int] max_pps: (Int) The maximum number of messages cleaning threshold. Unit: pps.
         :param pulumi.Input[_builtins.int] pps: The current message number cleaning threshold. Unit: pps.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -528,7 +528,7 @@ class BasicThreshold(pulumi.CustomResource):
     @pulumi.getter(name="maxBps")
     def max_bps(self) -> pulumi.Output[_builtins.int]:
         """
-        Maximum flow cleaning threshold. Unit: Mbps.
+        (Int) Maximum flow cleaning threshold. Unit: Mbps.
         """
         return pulumi.get(self, "max_bps")
 
@@ -536,7 +536,7 @@ class BasicThreshold(pulumi.CustomResource):
     @pulumi.getter(name="maxPps")
     def max_pps(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum number of messages cleaning threshold. Unit: pps.
+        (Int) The maximum number of messages cleaning threshold. Unit: pps.
         """
         return pulumi.get(self, "max_pps")
 

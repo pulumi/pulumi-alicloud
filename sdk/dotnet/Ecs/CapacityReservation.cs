@@ -99,13 +99,13 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        /// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `EndTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
         /// </summary>
         [Output("endTime")]
         public Output<string> EndTime { get; private set; } = null!;
 
         /// <summary>
-        /// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        /// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         /// </summary>
         [Output("endTimeType")]
         public Output<string> EndTimeType { get; private set; } = null!;
@@ -123,19 +123,19 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        /// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
         /// </summary>
         [Output("matchCriteria")]
         public Output<string> MatchCriteria { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource
+        /// (String) The payment type of the resource
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// platform of the capacity reservation, value range `Windows`, `Linux`.
+        /// platform of the capacity reservation, value range `Windows`, `Linux`. Valid values: `Linux`, `Windows`.
         /// </summary>
         [Output("platform")]
         public Output<string> Platform { get; private set; } = null!;
@@ -147,19 +147,19 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// time of the capacity reservation which become active.
+        /// (String) time of the capacity reservation which become active.
         /// </summary>
         [Output("startTime")]
         public Output<string> StartTime { get; private set; } = null!;
 
         /// <summary>
-        /// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        /// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         /// </summary>
         [Output("startTimeType")]
         public Output<string> StartTimeType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the capacity reservation.
+        /// (String) The status of the capacity reservation.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -171,7 +171,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is under test and is not yet open for use.
+        /// (String) This parameter is under test and is not yet open for use.
         /// </summary>
         [Output("timeSlot")]
         public Output<string> TimeSlot { get; private set; } = null!;
@@ -247,13 +247,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        /// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `EndTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
 
         /// <summary>
-        /// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        /// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         /// </summary>
         [Input("endTimeType")]
         public Input<string>? EndTimeType { get; set; }
@@ -271,13 +271,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string> InstanceType { get; set; } = null!;
 
         /// <summary>
-        /// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        /// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
         /// </summary>
         [Input("matchCriteria")]
         public Input<string>? MatchCriteria { get; set; }
 
         /// <summary>
-        /// platform of the capacity reservation, value range `Windows`, `Linux`.
+        /// platform of the capacity reservation, value range `Windows`, `Linux`. Valid values: `Linux`, `Windows`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
@@ -339,13 +339,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        /// The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `EndTimeType` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
         /// </summary>
         [Input("endTime")]
         public Input<string>? EndTime { get; set; }
 
         /// <summary>
-        /// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        /// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         /// </summary>
         [Input("endTimeType")]
         public Input<string>? EndTimeType { get; set; }
@@ -363,19 +363,19 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        /// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
         /// </summary>
         [Input("matchCriteria")]
         public Input<string>? MatchCriteria { get; set; }
 
         /// <summary>
-        /// The payment type of the resource
+        /// (String) The payment type of the resource
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// platform of the capacity reservation, value range `Windows`, `Linux`.
+        /// platform of the capacity reservation, value range `Windows`, `Linux`. Valid values: `Linux`, `Windows`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
@@ -387,19 +387,19 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// time of the capacity reservation which become active.
+        /// (String) time of the capacity reservation which become active.
         /// </summary>
         [Input("startTime")]
         public Input<string>? StartTime { get; set; }
 
         /// <summary>
-        /// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        /// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         /// </summary>
         [Input("startTimeType")]
         public Input<string>? StartTimeType { get; set; }
 
         /// <summary>
-        /// The status of the capacity reservation.
+        /// (String) The status of the capacity reservation.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -417,7 +417,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// This parameter is under test and is not yet open for use.
+        /// (String) This parameter is under test and is not yet open for use.
         /// </summary>
         [Input("timeSlot")]
         public Input<string>? TimeSlot { get; set; }

@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleActionTrafficLimitConfig {
     /**
-     * @return The Number of requests per second.
+     * @return (Int) The Number of requests per second.
      * 
      */
     private Integer qps;
 
     private GetRulesRuleRuleActionTrafficLimitConfig() {}
     /**
-     * @return The Number of requests per second.
+     * @return (Int) The Number of requests per second.
      * 
      */
     public Integer qps() {

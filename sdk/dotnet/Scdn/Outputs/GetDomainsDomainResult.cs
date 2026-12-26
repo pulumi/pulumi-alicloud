@@ -18,27 +18,27 @@ namespace Pulumi.AliCloud.Scdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainCertInfoResult> CertInfos;
         /// <summary>
-        /// In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+        /// (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
         /// </summary>
         public readonly string Cname;
         /// <summary>
-        /// Creation Time.
+        /// (String) Creation Time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Review the Reason for the Failure Is Displayed.
+        /// (String) Review the Reason for the Failure Is Displayed.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Your Domain Name.
+        /// (String) Your Domain Name.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// Last Modified Date.
+        /// (String) Last Modified Date.
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the Domain. Its value is same as Queue Name.
+        /// (String) The ID of the Domain. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Scdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainSourceResult> Sources;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `CheckFailed`, `Checking`, `ConfigureFailed`, `Configuring`, `Offline`, `Online`.
         /// </summary>
         public readonly string Status;
 

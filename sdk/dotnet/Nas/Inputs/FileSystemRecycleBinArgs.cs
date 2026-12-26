@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Nas.Inputs
     public sealed class FileSystemRecycleBinArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Recycle Bin open time
+        /// (String) Recycle Bin open time
         /// </summary>
         [Input("enableTime")]
         public Input<string>? EnableTime { get; set; }
@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Nas.Inputs
         public Input<int>? ReservedDays { get; set; }
 
         /// <summary>
-        /// Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+        /// (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
         /// </summary>
         [Input("secondarySize")]
         public Input<int>? SecondarySize { get; set; }
 
         /// <summary>
-        /// The amount of files stored in the Recycle Bin. Unit: Byte.
+        /// (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
         /// </summary>
         [Input("size")]
         public Input<int>? Size { get; set; }

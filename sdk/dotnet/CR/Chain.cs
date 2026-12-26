@@ -316,13 +316,15 @@ namespace Pulumi.AliCloud.CR
     public partial class Chain : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The configuration of delivery chain. See `ChainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        /// The configuration of delivery chain. See `ChainConfig` below.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         /// </summary>
         [Output("chainConfigs")]
         public Output<ImmutableArray<Outputs.ChainChainConfig>> ChainConfigs { get; private set; } = null!;
 
         /// <summary>
-        /// Delivery chain ID.
+        /// (String) Delivery chain ID.
         /// </summary>
         [Output("chainId")]
         public Output<string> ChainId { get; private set; } = null!;
@@ -346,13 +348,17 @@ namespace Pulumi.AliCloud.CR
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        /// The name of CR Enterprise Edition repository.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
         /// </summary>
         [Output("repoName")]
         public Output<string?> RepoName { get; private set; } = null!;
 
         /// <summary>
-        /// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        /// The name of CR Enterprise Edition namespace.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         /// </summary>
         [Output("repoNamespaceName")]
         public Output<string?> RepoNamespaceName { get; private set; } = null!;
@@ -407,7 +413,9 @@ namespace Pulumi.AliCloud.CR
         private InputList<Inputs.ChainChainConfigArgs>? _chainConfigs;
 
         /// <summary>
-        /// The configuration of delivery chain. See `ChainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        /// The configuration of delivery chain. See `ChainConfig` below.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         /// </summary>
         public InputList<Inputs.ChainChainConfigArgs> ChainConfigs
         {
@@ -434,13 +442,17 @@ namespace Pulumi.AliCloud.CR
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        /// The name of CR Enterprise Edition repository.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
         /// </summary>
         [Input("repoName")]
         public Input<string>? RepoName { get; set; }
 
         /// <summary>
-        /// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        /// The name of CR Enterprise Edition namespace.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         /// </summary>
         [Input("repoNamespaceName")]
         public Input<string>? RepoNamespaceName { get; set; }
@@ -457,7 +469,9 @@ namespace Pulumi.AliCloud.CR
         private InputList<Inputs.ChainChainConfigGetArgs>? _chainConfigs;
 
         /// <summary>
-        /// The configuration of delivery chain. See `ChainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        /// The configuration of delivery chain. See `ChainConfig` below.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         /// </summary>
         public InputList<Inputs.ChainChainConfigGetArgs> ChainConfigs
         {
@@ -466,7 +480,7 @@ namespace Pulumi.AliCloud.CR
         }
 
         /// <summary>
-        /// Delivery chain ID.
+        /// (String) Delivery chain ID.
         /// </summary>
         [Input("chainId")]
         public Input<string>? ChainId { get; set; }
@@ -490,13 +504,17 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        /// The name of CR Enterprise Edition repository.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
         /// </summary>
         [Input("repoName")]
         public Input<string>? RepoName { get; set; }
 
         /// <summary>
-        /// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        /// The name of CR Enterprise Edition namespace.
+        /// 
+        /// &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         /// </summary>
         [Input("repoNamespaceName")]
         public Input<string>? RepoNamespaceName { get; set; }

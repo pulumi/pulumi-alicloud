@@ -71,11 +71,11 @@ type GetCheckItemConfigsArgs struct {
 
 // A collection of values returned by getCheckItemConfigs.
 type GetCheckItemConfigsResult struct {
-	// A list of Check Item Config Entries. Each element contains the following attributes:
+	// A list of Check Item Config Entries.
 	Configs []GetCheckItemConfigsConfig `pulumi:"configs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Check Item Config IDs.
+	// (List) A list of Check Item Config IDs.
 	Ids         []string `pulumi:"ids"`
 	Lang        *string  `pulumi:"lang"`
 	OutputFile  *string  `pulumi:"outputFile"`
@@ -124,7 +124,7 @@ func (o GetCheckItemConfigsResultOutput) ToGetCheckItemConfigsResultOutputWithCo
 	return o
 }
 
-// A list of Check Item Config Entries. Each element contains the following attributes:
+// A list of Check Item Config Entries.
 func (o GetCheckItemConfigsResultOutput) Configs() GetCheckItemConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsResult) []GetCheckItemConfigsConfig { return v.Configs }).(GetCheckItemConfigsConfigArrayOutput)
 }
@@ -134,7 +134,7 @@ func (o GetCheckItemConfigsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Check Item Config IDs.
+// (List) A list of Check Item Config IDs.
 func (o GetCheckItemConfigsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

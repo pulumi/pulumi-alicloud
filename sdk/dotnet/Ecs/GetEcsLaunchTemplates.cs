@@ -583,23 +583,22 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The name of the Launch Template.
+        /// (String) The name of the Launch Template.
         /// </summary>
         public readonly string? LaunchTemplateName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Launch Template names.
+        /// (List) A list of Launch Template names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? TemplateResourceGroupId;
         /// <summary>
-        /// The tags of the launch template.
-        /// &gt; **NOTE:** Except for the fields `Id`, `LaunchTemplateId`, `LaunchTemplateName`, `DefaultVersionNumber`, `LatestVersionNumber`, `CreatedBy`, `ModifiedTime`, `ResourceGroupId`, `TemplateTags`, all other fields take effect only if `EnableDetails` is set to `True`.
+        /// (Map) The tags of the launch template.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? TemplateTags;
         /// <summary>
-        /// A list of Ecs Launch Templates. Each element contains the following attributes:
+        /// A list of Ecs Launch Templates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsLaunchTemplatesTemplateResult> Templates;
 

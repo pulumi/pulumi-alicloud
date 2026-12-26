@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSwitchesResult {
     /**
-     * @return CIDR block of the vSwitch.
+     * @return (String) CIDR block of the vSwitch.
      * 
      */
     private @Nullable String cidrBlock;
@@ -29,67 +29,67 @@ public final class GetSwitchesResult {
      */
     private String id;
     /**
-     * @return A list of vSwitch IDs.
+     * @return (List) A list of vSwitch IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Whether the vSwitch is the default one in the region.
+     * @return (Bool) Whether the vSwitch is the default one in the region.
      * 
      */
     private @Nullable Boolean isDefault;
     private @Nullable String nameRegex;
     /**
-     * @return A list of vSwitch names.
+     * @return (List) A list of vSwitch names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The resource group ID of the vSwitch.
+     * @return (String) The resource group ID of the vSwitch.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The route table ID of the vSwitch.
+     * @return (String) The route table ID of the vSwitch.
      * 
      */
     private @Nullable String routeTableId;
     /**
-     * @return The status of the vSwitch.
+     * @return (String) The status of the vSwitch.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The Tags of the vSwitch.
+     * @return (Map) The Tags of the vSwitch.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return ID of the VPC that owns the vSwitch.
+     * @return (String) ID of the VPC that owns the vSwitch.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return Name of the vSwitch.
+     * @return (String) Name of the vSwitch.
      * 
      */
     private @Nullable String vswitchName;
     private @Nullable Integer vswitchOwnerId;
     /**
-     * @return A list of VSwitches. Each element contains the following attributes:
+     * @return A list of VSwitches.
      * 
      */
     private List<GetSwitchesVswitch> vswitches;
     /**
-     * @return ID of the availability zone where the vSwitch is located.
+     * @return (String) ID of the availability zone where the vSwitch is located.
      * 
      */
     private @Nullable String zoneId;
 
     private GetSwitchesResult() {}
     /**
-     * @return CIDR block of the vSwitch.
+     * @return (String) CIDR block of the vSwitch.
      * 
      */
     public Optional<String> cidrBlock() {
@@ -106,14 +106,14 @@ public final class GetSwitchesResult {
         return this.id;
     }
     /**
-     * @return A list of vSwitch IDs.
+     * @return (List) A list of vSwitch IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Whether the vSwitch is the default one in the region.
+     * @return (Bool) Whether the vSwitch is the default one in the region.
      * 
      */
     public Optional<Boolean> isDefault() {
@@ -123,7 +123,7 @@ public final class GetSwitchesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of vSwitch names.
+     * @return (List) A list of vSwitch names.
      * 
      */
     public List<String> names() {
@@ -133,42 +133,42 @@ public final class GetSwitchesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The resource group ID of the vSwitch.
+     * @return (String) The resource group ID of the vSwitch.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The route table ID of the vSwitch.
+     * @return (String) The route table ID of the vSwitch.
      * 
      */
     public Optional<String> routeTableId() {
         return Optional.ofNullable(this.routeTableId);
     }
     /**
-     * @return The status of the vSwitch.
+     * @return (String) The status of the vSwitch.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The Tags of the vSwitch.
+     * @return (Map) The Tags of the vSwitch.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return ID of the VPC that owns the vSwitch.
+     * @return (String) ID of the VPC that owns the vSwitch.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return Name of the vSwitch.
+     * @return (String) Name of the vSwitch.
      * 
      */
     public Optional<String> vswitchName() {
@@ -178,14 +178,14 @@ public final class GetSwitchesResult {
         return Optional.ofNullable(this.vswitchOwnerId);
     }
     /**
-     * @return A list of VSwitches. Each element contains the following attributes:
+     * @return A list of VSwitches.
      * 
      */
     public List<GetSwitchesVswitch> vswitches() {
         return this.vswitches;
     }
     /**
-     * @return ID of the availability zone where the vSwitch is located.
+     * @return (String) ID of the availability zone where the vSwitch is located.
      * 
      */
     public Optional<String> zoneId() {

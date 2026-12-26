@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.82.0.
 //
+// > **NOTE:** Before deleting or replacing a folder, move out its member accounts and move or delete its child folders. This resource does not recursively clean up or move these objects. See [DeleteFolder](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcemanager-2020-03-31-deletefolder).
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -74,11 +76,11 @@ import (
 type Folder struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.259.0) The time when the folder was created.
+	// (String, Available since v1.259.0) The time when the folder was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The name of the folder.
+	// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
 	FolderName pulumi.StringOutput `pulumi:"folderName"`
-	// The ID of the parent folder.
+	// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
 	ParentFolderId pulumi.StringOutput `pulumi:"parentFolderId"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -117,22 +119,22 @@ func GetFolder(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Folder resources.
 type folderState struct {
-	// (Available since v1.259.0) The time when the folder was created.
+	// (String, Available since v1.259.0) The time when the folder was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The name of the folder.
+	// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
 	FolderName *string `pulumi:"folderName"`
-	// The ID of the parent folder.
+	// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
 	ParentFolderId *string `pulumi:"parentFolderId"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type FolderState struct {
-	// (Available since v1.259.0) The time when the folder was created.
+	// (String, Available since v1.259.0) The time when the folder was created.
 	CreateTime pulumi.StringPtrInput
-	// The name of the folder.
+	// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
 	FolderName pulumi.StringPtrInput
-	// The ID of the parent folder.
+	// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
 	ParentFolderId pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -149,9 +151,9 @@ func FolderExists(ctx *pulumi.Context,
 }
 
 type folderArgs struct {
-	// The name of the folder.
+	// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
 	FolderName string `pulumi:"folderName"`
-	// The ID of the parent folder.
+	// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
 	ParentFolderId *string `pulumi:"parentFolderId"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -159,9 +161,9 @@ type folderArgs struct {
 
 // The set of arguments for constructing a Folder resource.
 type FolderArgs struct {
-	// The name of the folder.
+	// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
 	FolderName pulumi.StringInput
-	// The ID of the parent folder.
+	// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
 	ParentFolderId pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -254,17 +256,17 @@ func (o FolderOutput) ToFolderOutputWithContext(ctx context.Context) FolderOutpu
 	return o
 }
 
-// (Available since v1.259.0) The time when the folder was created.
+// (String, Available since v1.259.0) The time when the folder was created.
 func (o FolderOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Folder) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The name of the folder.
+// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
 func (o FolderOutput) FolderName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Folder) pulumi.StringOutput { return v.FolderName }).(pulumi.StringOutput)
 }
 
-// The ID of the parent folder.
+// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
 func (o FolderOutput) ParentFolderId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Folder) pulumi.StringOutput { return v.ParentFolderId }).(pulumi.StringOutput)
 }

@@ -15,10 +15,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAcceleratorsResult {
     /**
-     * @return A list of Ga Accelerators. Each element contains the following attributes:
+     * @return A list of Ga Accelerators.
      * 
      */
     private List<GetAcceleratorsAccelerator> accelerators;
+    /**
+     * @return (String) The bandwidth billing type of the GA instance.
+     * 
+     */
     private @Nullable String bandwidthBillingType;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -28,25 +32,29 @@ public final class GetAcceleratorsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Accelerator names.
+     * @return (List) A list of Accelerator names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the GA instance.
+     * @return (String) The status of the GA instance.
      * 
      */
     private @Nullable String status;
 
     private GetAcceleratorsResult() {}
     /**
-     * @return A list of Ga Accelerators. Each element contains the following attributes:
+     * @return A list of Ga Accelerators.
      * 
      */
     public List<GetAcceleratorsAccelerator> accelerators() {
         return this.accelerators;
     }
+    /**
+     * @return (String) The bandwidth billing type of the GA instance.
+     * 
+     */
     public Optional<String> bandwidthBillingType() {
         return Optional.ofNullable(this.bandwidthBillingType);
     }
@@ -64,7 +72,7 @@ public final class GetAcceleratorsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Accelerator names.
+     * @return (List) A list of Accelerator names.
      * 
      */
     public List<String> names() {
@@ -74,7 +82,7 @@ public final class GetAcceleratorsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the GA instance.
+     * @return (String) The status of the GA instance.
      * 
      */
     public Optional<String> status() {

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetApplicationScalingRulesRuleScalingRuleMetricScaleUpRuleResult
     {
         /// <summary>
-        /// Whether shrinkage is prohibited. The values are described as follows:
+        /// (Bool) Whether shrinkage is prohibited. The values are described as follows:
         /// </summary>
         public readonly bool Disabled;
         /// <summary>
-        /// Expansion cooling time.
+        /// (Int) Expansion cooling time.
         /// </summary>
         public readonly int StabilizationWindowSeconds;
         /// <summary>
-        /// Flexible expansion step. The maximum number of instances per unit time.
+        /// (Int) Flexible expansion step. The maximum number of instances per unit time.
         /// </summary>
         public readonly int Step;
 

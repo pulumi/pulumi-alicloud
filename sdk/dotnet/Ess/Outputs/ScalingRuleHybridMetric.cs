@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly string? MetricName;
         /// <summary>
-        /// The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+        /// The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
         /// </summary>
         public readonly string? Statistic;
 

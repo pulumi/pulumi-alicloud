@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetAccessRulesRuleResult
     {
         /// <summary>
-        /// AccessRuleId of the AccessRule.
+        /// (String) AccessRuleId of the AccessRule.
         /// </summary>
         public readonly string AccessRuleId;
         /// <summary>
-        /// Priority of the AccessRule.
+        /// (Int) Priority of the AccessRule.
         /// </summary>
         public readonly int Priority;
         /// <summary>

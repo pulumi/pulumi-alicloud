@@ -113,14 +113,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/httpRequestHeaderModificationRule:HttpRequestHeaderModificationRule")
 public class HttpRequestHeaderModificationRule extends com.pulumi.resources.CustomResource {
     /**
-     * Config Id
+     * (Int) Config Id
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return Config Id
+     * @return (Int) Config Id
      * 
      */
     public Output<Integer> configId() {
@@ -160,8 +160,6 @@ public class HttpRequestHeaderModificationRule extends com.pulumi.resources.Cust
     }
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     @Export(name="ruleEnable", refs={String.class}, tree="[0]")
@@ -169,8 +167,6 @@ public class HttpRequestHeaderModificationRule extends com.pulumi.resources.Cust
 
     /**
      * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     public Output<Optional<String>> ruleEnable() {
@@ -219,14 +215,14 @@ public class HttpRequestHeaderModificationRule extends com.pulumi.resources.Cust
         return this.siteId;
     }
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Export(name="siteVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Output<Optional<Integer>> siteVersion() {

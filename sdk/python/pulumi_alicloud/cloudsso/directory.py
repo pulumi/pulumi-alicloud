@@ -34,15 +34,15 @@ class DirectoryArgs:
         """
         The set of arguments for constructing a Directory resource.
 
-        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status
+        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         :param pulumi.Input[_builtins.str] directory_name: DirectoryName
         :param pulumi.Input['DirectoryLoginPreferenceArgs'] login_preference: Login preferences See `login_preference` below.
         :param pulumi.Input['DirectoryMfaAuthenticationSettingInfoArgs'] mfa_authentication_setting_info: Global MFA verification configuration. See `mfa_authentication_setting_info` below.
-        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status
+        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input['DirectoryPasswordPolicyArgs'] password_policy: Password policy See `password_policy` below.
         :param pulumi.Input['DirectorySamlIdentityProviderConfigurationArgs'] saml_identity_provider_configuration: Identity Provider (IDP) See `saml_identity_provider_configuration` below.
         :param pulumi.Input['DirectorySamlServiceProviderArgs'] saml_service_provider: SP information. See `saml_service_provider` below.
-        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status
+        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input['DirectoryUserProvisioningConfigurationArgs'] user_provisioning_configuration: User Provisioning configuration See `user_provisioning_configuration` below.
         """
         if directory_global_access_status is not None:
@@ -70,7 +70,7 @@ class DirectoryArgs:
     @pulumi.getter(name="directoryGlobalAccessStatus")
     def directory_global_access_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Directory Global Acceleration activation status
+        Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         """
         return pulumi.get(self, "directory_global_access_status")
 
@@ -118,7 +118,7 @@ class DirectoryArgs:
     @pulumi.getter(name="mfaAuthenticationStatus")
     def mfa_authentication_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        MFA Authentication Status
+        MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "mfa_authentication_status")
 
@@ -166,7 +166,7 @@ class DirectoryArgs:
     @pulumi.getter(name="scimSynchronizationStatus")
     def scim_synchronization_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SCIM Synchronization Status
+        SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "scim_synchronization_status")
 
@@ -204,16 +204,16 @@ class _DirectoryState:
         """
         Input properties used for looking up and filtering Directory resources.
 
-        :param pulumi.Input[_builtins.str] create_time: CreateTime
-        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status
+        :param pulumi.Input[_builtins.str] create_time: (String) CreateTime
+        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         :param pulumi.Input[_builtins.str] directory_name: DirectoryName
         :param pulumi.Input['DirectoryLoginPreferenceArgs'] login_preference: Login preferences See `login_preference` below.
         :param pulumi.Input['DirectoryMfaAuthenticationSettingInfoArgs'] mfa_authentication_setting_info: Global MFA verification configuration. See `mfa_authentication_setting_info` below.
-        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status
+        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input['DirectoryPasswordPolicyArgs'] password_policy: Password policy See `password_policy` below.
         :param pulumi.Input['DirectorySamlIdentityProviderConfigurationArgs'] saml_identity_provider_configuration: Identity Provider (IDP) See `saml_identity_provider_configuration` below.
         :param pulumi.Input['DirectorySamlServiceProviderArgs'] saml_service_provider: SP information. See `saml_service_provider` below.
-        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status
+        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input['DirectoryUserProvisioningConfigurationArgs'] user_provisioning_configuration: User Provisioning configuration See `user_provisioning_configuration` below.
         """
         if create_time is not None:
@@ -243,7 +243,7 @@ class _DirectoryState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CreateTime
+        (String) CreateTime
         """
         return pulumi.get(self, "create_time")
 
@@ -255,7 +255,7 @@ class _DirectoryState:
     @pulumi.getter(name="directoryGlobalAccessStatus")
     def directory_global_access_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Directory Global Acceleration activation status
+        Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         """
         return pulumi.get(self, "directory_global_access_status")
 
@@ -303,7 +303,7 @@ class _DirectoryState:
     @pulumi.getter(name="mfaAuthenticationStatus")
     def mfa_authentication_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        MFA Authentication Status
+        MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "mfa_authentication_status")
 
@@ -351,7 +351,7 @@ class _DirectoryState:
     @pulumi.getter(name="scimSynchronizationStatus")
     def scim_synchronization_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SCIM Synchronization Status
+        SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "scim_synchronization_status")
 
@@ -424,15 +424,15 @@ class Directory(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status
+        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         :param pulumi.Input[_builtins.str] directory_name: DirectoryName
         :param pulumi.Input[Union['DirectoryLoginPreferenceArgs', 'DirectoryLoginPreferenceArgsDict', 'outputs.DirectoryLoginPreference']] login_preference: Login preferences See `login_preference` below.
         :param pulumi.Input[Union['DirectoryMfaAuthenticationSettingInfoArgs', 'DirectoryMfaAuthenticationSettingInfoArgsDict', 'outputs.DirectoryMfaAuthenticationSettingInfo']] mfa_authentication_setting_info: Global MFA verification configuration. See `mfa_authentication_setting_info` below.
-        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status
+        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Union['DirectoryPasswordPolicyArgs', 'DirectoryPasswordPolicyArgsDict', 'outputs.DirectoryPasswordPolicy']] password_policy: Password policy See `password_policy` below.
         :param pulumi.Input[Union['DirectorySamlIdentityProviderConfigurationArgs', 'DirectorySamlIdentityProviderConfigurationArgsDict', 'outputs.DirectorySamlIdentityProviderConfiguration']] saml_identity_provider_configuration: Identity Provider (IDP) See `saml_identity_provider_configuration` below.
         :param pulumi.Input[Union['DirectorySamlServiceProviderArgs', 'DirectorySamlServiceProviderArgsDict', 'outputs.DirectorySamlServiceProvider']] saml_service_provider: SP information. See `saml_service_provider` below.
-        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status
+        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Union['DirectoryUserProvisioningConfigurationArgs', 'DirectoryUserProvisioningConfigurationArgsDict', 'outputs.DirectoryUserProvisioningConfiguration']] user_provisioning_configuration: User Provisioning configuration See `user_provisioning_configuration` below.
         """
         ...
@@ -547,16 +547,16 @@ class Directory(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: CreateTime
-        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status
+        :param pulumi.Input[_builtins.str] create_time: (String) CreateTime
+        :param pulumi.Input[_builtins.str] directory_global_access_status: Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         :param pulumi.Input[_builtins.str] directory_name: DirectoryName
         :param pulumi.Input[Union['DirectoryLoginPreferenceArgs', 'DirectoryLoginPreferenceArgsDict', 'outputs.DirectoryLoginPreference']] login_preference: Login preferences See `login_preference` below.
         :param pulumi.Input[Union['DirectoryMfaAuthenticationSettingInfoArgs', 'DirectoryMfaAuthenticationSettingInfoArgsDict', 'outputs.DirectoryMfaAuthenticationSettingInfo']] mfa_authentication_setting_info: Global MFA verification configuration. See `mfa_authentication_setting_info` below.
-        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status
+        :param pulumi.Input[_builtins.str] mfa_authentication_status: MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Union['DirectoryPasswordPolicyArgs', 'DirectoryPasswordPolicyArgsDict', 'outputs.DirectoryPasswordPolicy']] password_policy: Password policy See `password_policy` below.
         :param pulumi.Input[Union['DirectorySamlIdentityProviderConfigurationArgs', 'DirectorySamlIdentityProviderConfigurationArgsDict', 'outputs.DirectorySamlIdentityProviderConfiguration']] saml_identity_provider_configuration: Identity Provider (IDP) See `saml_identity_provider_configuration` below.
         :param pulumi.Input[Union['DirectorySamlServiceProviderArgs', 'DirectorySamlServiceProviderArgsDict', 'outputs.DirectorySamlServiceProvider']] saml_service_provider: SP information. See `saml_service_provider` below.
-        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status
+        :param pulumi.Input[_builtins.str] scim_synchronization_status: SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Union['DirectoryUserProvisioningConfigurationArgs', 'DirectoryUserProvisioningConfigurationArgsDict', 'outputs.DirectoryUserProvisioningConfiguration']] user_provisioning_configuration: User Provisioning configuration See `user_provisioning_configuration` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -608,7 +608,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        CreateTime
+        (String) CreateTime
         """
         return pulumi.get(self, "create_time")
 
@@ -616,7 +616,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="directoryGlobalAccessStatus")
     def directory_global_access_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Directory Global Acceleration activation status
+        Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
         """
         return pulumi.get(self, "directory_global_access_status")
 
@@ -648,7 +648,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="mfaAuthenticationStatus")
     def mfa_authentication_status(self) -> pulumi.Output[_builtins.str]:
         """
-        MFA Authentication Status
+        MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "mfa_authentication_status")
 
@@ -680,7 +680,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="scimSynchronizationStatus")
     def scim_synchronization_status(self) -> pulumi.Output[_builtins.str]:
         """
-        SCIM Synchronization Status
+        SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "scim_synchronization_status")
 

@@ -14,102 +14,102 @@ import java.util.Objects;
 @CustomType
 public final class GetAppGroupsGroup {
     /**
-     * @return The ID of the App Group.
+     * @return (String) The ID of the App Group.
      * 
      */
     private String appGroupId;
     /**
-     * @return Application Group Name.
+     * @return (String) Application Group Name.
      * 
      */
     private String appGroupName;
     /**
-     * @return Billing model. Valid values:`computeResource` and `qps`.
+     * @return (Int) Billing model. Valid values:`computeResource` and `qps`.
      * 
      */
     private Integer chargeWay;
     /**
-     * @return The commodity code.
+     * @return (String) The commodity code.
      * 
      */
     private String commodityCode;
     /**
-     * @return The time of creation.
+     * @return (Int) The time of creation.
      * 
      */
     private Integer createTime;
     /**
-     * @return The version of Application Group Name.
+     * @return (String) The version of Application Group Name.
      * 
      */
     private String currentVersion;
     /**
-     * @return The description of the resource.
+     * @return (String) The description of the resource.
      * 
      */
     private String description;
     /**
-     * @return Domain name.
+     * @return (String) Domain name.
      * 
      */
     private String domain;
     /**
-     * @return Expiration Time.
+     * @return (String) Expiration Time.
      * 
      */
     private String expireOn;
     /**
-     * @return Coarse deployment ID.
+     * @return (Int) Coarse deployment ID.
      * 
      */
     private Integer firstRankAlgoDeploymentId;
     /**
-     * @return Whether the quota status is under approval. Valid status:
+     * @return (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
      * 
      */
     private Integer hasPendingQuotaReviewTask;
     /**
-     * @return The resource ID in terraform of App Group. It is the same as `appGroupName`.
+     * @return (String) The resource ID in terraform of App Group. It is the same as `appGroupName`.
      * 
      */
     private String id;
     /**
-     * @return The Instance ID.
+     * @return Instance ID.
      * 
      */
     private String instanceId;
     /**
-     * @return Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+     * @return (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
      * 
      */
     private String lockMode;
     /**
-     * @return Instance is automatically locked after expiration.
+     * @return (Int) Instance is automatically locked after expiration.
      * 
      */
     private Integer lockedByExpiration;
     /**
-     * @return The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+     * @return (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
      * 
      */
     private String paymentType;
     /**
-     * @return Refine deployment ID in deployment.
+     * @return (Int) Refine deployment ID in deployment.
      * 
      */
     private Integer pendingSecondRankAlgoDeploymentId;
     /**
-     * @return Unfinished order number.
+     * @return (String) Unfinished order number.
      * 
      */
     private String processingOrderId;
     /**
-     * @return Whether the production is completed. Valid values:
+     * @return (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
      * 
      */
     private Integer produced;
     /**
-     * @return The Project ID.
+     * @return (String) The Project ID.
      * 
      */
     private String projectId;
@@ -119,167 +119,167 @@ public final class GetAppGroupsGroup {
      */
     private List<GetAppGroupsGroupQuota> quotas;
     /**
-     * @return The Resource Group ID.
+     * @return Resource Group Id.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return Refine deployment ID.
+     * @return (Int) Refine deployment ID.
      * 
      */
     private Integer secondRankAlgoDeploymentId;
     /**
-     * @return The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
+     * @return (String) The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
      * 
      */
     private String status;
     /**
-     * @return The Switched time.
+     * @return (Int) The Switched time.
      * 
      */
     private Integer switchedTime;
     /**
-     * @return Application type. Valid Values: `standard`, `enhanced`.
+     * @return The Type of AppGroup. Valid values: `standard`,`enhanced`.
      * 
      */
     private String type;
 
     private GetAppGroupsGroup() {}
     /**
-     * @return The ID of the App Group.
+     * @return (String) The ID of the App Group.
      * 
      */
     public String appGroupId() {
         return this.appGroupId;
     }
     /**
-     * @return Application Group Name.
+     * @return (String) Application Group Name.
      * 
      */
     public String appGroupName() {
         return this.appGroupName;
     }
     /**
-     * @return Billing model. Valid values:`computeResource` and `qps`.
+     * @return (Int) Billing model. Valid values:`computeResource` and `qps`.
      * 
      */
     public Integer chargeWay() {
         return this.chargeWay;
     }
     /**
-     * @return The commodity code.
+     * @return (String) The commodity code.
      * 
      */
     public String commodityCode() {
         return this.commodityCode;
     }
     /**
-     * @return The time of creation.
+     * @return (Int) The time of creation.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The version of Application Group Name.
+     * @return (String) The version of Application Group Name.
      * 
      */
     public String currentVersion() {
         return this.currentVersion;
     }
     /**
-     * @return The description of the resource.
+     * @return (String) The description of the resource.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Domain name.
+     * @return (String) Domain name.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return Expiration Time.
+     * @return (String) Expiration Time.
      * 
      */
     public String expireOn() {
         return this.expireOn;
     }
     /**
-     * @return Coarse deployment ID.
+     * @return (Int) Coarse deployment ID.
      * 
      */
     public Integer firstRankAlgoDeploymentId() {
         return this.firstRankAlgoDeploymentId;
     }
     /**
-     * @return Whether the quota status is under approval. Valid status:
+     * @return (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
      * 
      */
     public Integer hasPendingQuotaReviewTask() {
         return this.hasPendingQuotaReviewTask;
     }
     /**
-     * @return The resource ID in terraform of App Group. It is the same as `appGroupName`.
+     * @return (String) The resource ID in terraform of App Group. It is the same as `appGroupName`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Instance ID.
+     * @return Instance ID.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+     * @return (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return Instance is automatically locked after expiration.
+     * @return (Int) Instance is automatically locked after expiration.
      * 
      */
     public Integer lockedByExpiration() {
         return this.lockedByExpiration;
     }
     /**
-     * @return The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+     * @return (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Refine deployment ID in deployment.
+     * @return (Int) Refine deployment ID in deployment.
      * 
      */
     public Integer pendingSecondRankAlgoDeploymentId() {
         return this.pendingSecondRankAlgoDeploymentId;
     }
     /**
-     * @return Unfinished order number.
+     * @return (String) Unfinished order number.
      * 
      */
     public String processingOrderId() {
         return this.processingOrderId;
     }
     /**
-     * @return Whether the production is completed. Valid values:
+     * @return (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
      * 
      */
     public Integer produced() {
         return this.produced;
     }
     /**
-     * @return The Project ID.
+     * @return (String) The Project ID.
      * 
      */
     public String projectId() {
@@ -293,35 +293,35 @@ public final class GetAppGroupsGroup {
         return this.quotas;
     }
     /**
-     * @return The Resource Group ID.
+     * @return Resource Group Id.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return Refine deployment ID.
+     * @return (Int) Refine deployment ID.
      * 
      */
     public Integer secondRankAlgoDeploymentId() {
         return this.secondRankAlgoDeploymentId;
     }
     /**
-     * @return The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
+     * @return (String) The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The Switched time.
+     * @return (Int) The Switched time.
      * 
      */
     public Integer switchedTime() {
         return this.switchedTime;
     }
     /**
-     * @return Application type. Valid Values: `standard`, `enhanced`.
+     * @return The Type of AppGroup. Valid values: `standard`,`enhanced`.
      * 
      */
     public String type() {

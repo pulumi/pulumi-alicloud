@@ -40,20 +40,28 @@ class WafRuleArgs:
         The set of arguments for constructing a WafRule resource.
 
         :param pulumi.Input[_builtins.str] policy_id: The protection policy ID.
-        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+               
+               > **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
         :param pulumi.Input[_builtins.str] action: Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
-        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `custom_acl`.
+        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl`.
         :param pulumi.Input[_builtins.str] cn_region_list: The blocked regions in the Chinese mainland, separated by commas (,).
-        :param pulumi.Input[Sequence[pulumi.Input['WafRuleConditionArgs']]] conditions: Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
+        :param pulumi.Input[Sequence[pulumi.Input['WafRuleConditionArgs']]] conditions: Conditions that trigger the rule. See `conditions` below.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
         :param pulumi.Input[_builtins.str] effect: The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
         :param pulumi.Input[_builtins.str] other_region_list: Blocked regions outside the Chinese mainland, separated by commas (,).
         :param pulumi.Input['WafRuleRateLimitArgs'] rate_limit: The rules of rate limiting. If you set `cc_status` to on, you must configure this parameter. See `rate_limit` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when waf_group appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when waf_group appears in tags, this value can be filled in, optional values:["sqli", "xss", "code_exec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when `waf_group` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when `waf_group` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`code_exec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_addrs: Filter by IP address.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scenes: The types of the protection policies.
-        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: on.
-        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `waf_group`.
+        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
+        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+               
+               > **NOTE:** This parameter is valid only when policy is of type `waf_group`.
         """
         pulumi.set(__self__, "policy_id", policy_id)
         pulumi.set(__self__, "rule_name", rule_name)
@@ -100,7 +108,9 @@ class WafRuleArgs:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
+        The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+
+        > **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
         """
         return pulumi.get(self, "rule_name")
 
@@ -124,7 +134,9 @@ class WafRuleArgs:
     @pulumi.getter(name="ccStatus")
     def cc_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `custom_acl`.
+        Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+
+        > **NOTE:** This parameter is required when policy is of type `custom_acl`.
         """
         return pulumi.get(self, "cc_status")
 
@@ -148,7 +160,9 @@ class WafRuleArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WafRuleConditionArgs']]]]:
         """
-        Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
+        Conditions that trigger the rule. See `conditions` below.
+
+        > **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
         """
         return pulumi.get(self, "conditions")
 
@@ -196,7 +210,7 @@ class WafRuleArgs:
     @pulumi.getter(name="regularRules")
     def regular_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The regular expression.e, when waf_group appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+        The regular expression.e, when `waf_group` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
         """
         return pulumi.get(self, "regular_rules")
 
@@ -208,7 +222,7 @@ class WafRuleArgs:
     @pulumi.getter(name="regularTypes")
     def regular_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Regular rule type, when waf_group appears in tags, this value can be filled in, optional values:["sqli", "xss", "code_exec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+        Regular rule type, when `waf_group` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`code_exec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
         """
         return pulumi.get(self, "regular_types")
 
@@ -244,7 +258,7 @@ class WafRuleArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+        The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
         """
         return pulumi.get(self, "status")
 
@@ -256,7 +270,9 @@ class WafRuleArgs:
     @pulumi.getter(name="wafGroupIds")
     def waf_group_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `waf_group`.
+        The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+
+        > **NOTE:** This parameter is valid only when policy is of type `waf_group`.
         """
         return pulumi.get(self, "waf_group_ids")
 
@@ -289,22 +305,30 @@ class _WafRuleState:
         Input properties used for looking up and filtering WafRule resources.
 
         :param pulumi.Input[_builtins.str] action: Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
-        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `custom_acl`.
+        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl`.
         :param pulumi.Input[_builtins.str] cn_region_list: The blocked regions in the Chinese mainland, separated by commas (,).
-        :param pulumi.Input[Sequence[pulumi.Input['WafRuleConditionArgs']]] conditions: Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
-        :param pulumi.Input[_builtins.str] defense_scene: The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+        :param pulumi.Input[Sequence[pulumi.Input['WafRuleConditionArgs']]] conditions: Conditions that trigger the rule. See `conditions` below.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
+        :param pulumi.Input[_builtins.str] defense_scene: (String) The type of protection policy. The following scenarios are supported:-`waf_group`:Web basic protection-`custom_acl`: Custom protection policy-whitelist: whitelist
         :param pulumi.Input[_builtins.str] effect: The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
-        :param pulumi.Input[_builtins.str] gmt_modified: Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
         :param pulumi.Input[_builtins.str] other_region_list: Blocked regions outside the Chinese mainland, separated by commas (,).
         :param pulumi.Input[_builtins.str] policy_id: The protection policy ID.
         :param pulumi.Input['WafRuleRateLimitArgs'] rate_limit: The rules of rate limiting. If you set `cc_status` to on, you must configure this parameter. See `rate_limit` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when waf_group appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when waf_group appears in tags, this value can be filled in, optional values:["sqli", "xss", "code_exec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when `waf_group` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when `waf_group` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`code_exec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_addrs: Filter by IP address.
-        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+               
+               > **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scenes: The types of the protection policies.
-        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: on.
-        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `waf_group`.
+        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
+        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+               
+               > **NOTE:** This parameter is valid only when policy is of type `waf_group`.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -357,7 +381,9 @@ class _WafRuleState:
     @pulumi.getter(name="ccStatus")
     def cc_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `custom_acl`.
+        Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+
+        > **NOTE:** This parameter is required when policy is of type `custom_acl`.
         """
         return pulumi.get(self, "cc_status")
 
@@ -381,7 +407,9 @@ class _WafRuleState:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WafRuleConditionArgs']]]]:
         """
-        Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
+        Conditions that trigger the rule. See `conditions` below.
+
+        > **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
         """
         return pulumi.get(self, "conditions")
 
@@ -393,7 +421,7 @@ class _WafRuleState:
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+        (String) The type of protection policy. The following scenarios are supported:-`waf_group`:Web basic protection-`custom_acl`: Custom protection policy-whitelist: whitelist
         """
         return pulumi.get(self, "defense_scene")
 
@@ -417,7 +445,7 @@ class _WafRuleState:
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+        (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -465,7 +493,7 @@ class _WafRuleState:
     @pulumi.getter(name="regularRules")
     def regular_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The regular expression.e, when waf_group appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+        The regular expression.e, when `waf_group` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
         """
         return pulumi.get(self, "regular_rules")
 
@@ -477,7 +505,7 @@ class _WafRuleState:
     @pulumi.getter(name="regularTypes")
     def regular_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Regular rule type, when waf_group appears in tags, this value can be filled in, optional values:["sqli", "xss", "code_exec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+        Regular rule type, when `waf_group` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`code_exec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
         """
         return pulumi.get(self, "regular_types")
 
@@ -501,7 +529,9 @@ class _WafRuleState:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
+        The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+
+        > **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
         """
         return pulumi.get(self, "rule_name")
 
@@ -525,7 +555,7 @@ class _WafRuleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+        The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
         """
         return pulumi.get(self, "status")
 
@@ -537,7 +567,9 @@ class _WafRuleState:
     @pulumi.getter(name="wafGroupIds")
     def waf_group_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `waf_group`.
+        The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+
+        > **NOTE:** This parameter is valid only when policy is of type `waf_group`.
         """
         return pulumi.get(self, "waf_group_ids")
 
@@ -640,20 +672,28 @@ class WafRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] action: Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
-        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `custom_acl`.
+        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl`.
         :param pulumi.Input[_builtins.str] cn_region_list: The blocked regions in the Chinese mainland, separated by commas (,).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WafRuleConditionArgs', 'WafRuleConditionArgsDict', 'outputs.WafRuleCondition']]]] conditions: Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WafRuleConditionArgs', 'WafRuleConditionArgsDict', 'outputs.WafRuleCondition']]]] conditions: Conditions that trigger the rule. See `conditions` below.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
         :param pulumi.Input[_builtins.str] effect: The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
         :param pulumi.Input[_builtins.str] other_region_list: Blocked regions outside the Chinese mainland, separated by commas (,).
         :param pulumi.Input[_builtins.str] policy_id: The protection policy ID.
         :param pulumi.Input[Union['WafRuleRateLimitArgs', 'WafRuleRateLimitArgsDict', 'outputs.WafRuleRateLimit']] rate_limit: The rules of rate limiting. If you set `cc_status` to on, you must configure this parameter. See `rate_limit` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when waf_group appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when waf_group appears in tags, this value can be filled in, optional values:["sqli", "xss", "code_exec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when `waf_group` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when `waf_group` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`code_exec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_addrs: Filter by IP address.
-        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+               
+               > **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scenes: The types of the protection policies.
-        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: on.
-        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `waf_group`.
+        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
+        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+               
+               > **NOTE:** This parameter is valid only when policy is of type `waf_group`.
         """
         ...
     @overload
@@ -825,22 +865,30 @@ class WafRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] action: Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
-        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `custom_acl`.
+        :param pulumi.Input[_builtins.str] cc_status: Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl`.
         :param pulumi.Input[_builtins.str] cn_region_list: The blocked regions in the Chinese mainland, separated by commas (,).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WafRuleConditionArgs', 'WafRuleConditionArgsDict', 'outputs.WafRuleCondition']]]] conditions: Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
-        :param pulumi.Input[_builtins.str] defense_scene: The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WafRuleConditionArgs', 'WafRuleConditionArgsDict', 'outputs.WafRuleCondition']]]] conditions: Conditions that trigger the rule. See `conditions` below.
+               
+               > **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
+        :param pulumi.Input[_builtins.str] defense_scene: (String) The type of protection policy. The following scenarios are supported:-`waf_group`:Web basic protection-`custom_acl`: Custom protection policy-whitelist: whitelist
         :param pulumi.Input[_builtins.str] effect: The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
-        :param pulumi.Input[_builtins.str] gmt_modified: Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
         :param pulumi.Input[_builtins.str] other_region_list: Blocked regions outside the Chinese mainland, separated by commas (,).
         :param pulumi.Input[_builtins.str] policy_id: The protection policy ID.
         :param pulumi.Input[Union['WafRuleRateLimitArgs', 'WafRuleRateLimitArgsDict', 'outputs.WafRuleRateLimit']] rate_limit: The rules of rate limiting. If you set `cc_status` to on, you must configure this parameter. See `rate_limit` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when waf_group appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when waf_group appears in tags, this value can be filled in, optional values:["sqli", "xss", "code_exec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_rules: The regular expression.e, when `waf_group` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regular_types: Regular rule type, when `waf_group` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`code_exec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_addrs: Filter by IP address.
-        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+               
+               > **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scenes: The types of the protection policies.
-        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: on.
-        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `waf_group`.
+        :param pulumi.Input[_builtins.str] status: The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
+        :param pulumi.Input[_builtins.str] waf_group_ids: The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+               
+               > **NOTE:** This parameter is valid only when policy is of type `waf_group`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -917,7 +965,9 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="ccStatus")
     def cc_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `custom_acl`.
+        Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+
+        > **NOTE:** This parameter is required when policy is of type `custom_acl`.
         """
         return pulumi.get(self, "cc_status")
 
@@ -933,7 +983,9 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter
     def conditions(self) -> pulumi.Output[Optional[Sequence['outputs.WafRuleCondition']]]:
         """
-        Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
+        Conditions that trigger the rule. See `conditions` below.
+
+        > **NOTE:** This parameter is required when policy is of type `custom_acl` or `whitelist`.
         """
         return pulumi.get(self, "conditions")
 
@@ -941,7 +993,7 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+        (String) The type of protection policy. The following scenarios are supported:-`waf_group`:Web basic protection-`custom_acl`: Custom protection policy-whitelist: whitelist
         """
         return pulumi.get(self, "defense_scene")
 
@@ -957,7 +1009,7 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+        (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -989,7 +1041,7 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="regularRules")
     def regular_rules(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The regular expression.e, when waf_group appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+        The regular expression.e, when `waf_group` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
         """
         return pulumi.get(self, "regular_rules")
 
@@ -997,7 +1049,7 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="regularTypes")
     def regular_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Regular rule type, when waf_group appears in tags, this value can be filled in, optional values:["sqli", "xss", "code_exec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+        Regular rule type, when `waf_group` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`code_exec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
         """
         return pulumi.get(self, "regular_types")
 
@@ -1013,7 +1065,9 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
+        The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+
+        > **NOTE:** This parameter cannot be modified when policy is of type `region_block`.
         """
         return pulumi.get(self, "rule_name")
 
@@ -1029,7 +1083,7 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+        The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
         """
         return pulumi.get(self, "status")
 
@@ -1037,7 +1091,9 @@ class WafRule(pulumi.CustomResource):
     @pulumi.getter(name="wafGroupIds")
     def waf_group_ids(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `waf_group`.
+        The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+
+        > **NOTE:** This parameter is valid only when policy is of type `waf_group`.
         """
         return pulumi.get(self, "waf_group_ids")
 

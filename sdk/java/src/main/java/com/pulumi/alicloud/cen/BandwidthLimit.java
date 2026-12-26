@@ -127,7 +127,7 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:cen/bandwidthLimit:BandwidthLimit example cen-abc123456:cn-beijing:eu-west-1
  * ```
  * 
- * -&gt;**NOTE:** The sequence of the regionId1 and regionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
+ * &gt; **NOTE:** The sequence of the regionId1 and regionId2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
  * 
  */
 @ResourceType(type="alicloud:cen/bandwidthLimit:BandwidthLimit")
@@ -135,16 +135,12 @@ public class BandwidthLimit extends com.pulumi.resources.CustomResource {
     /**
      * The bandwidth configured for the interconnected regions communication.
      * 
-     * -&gt;**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related &#34;alicloud.cen.BandwidthPackageAttachment&#34; resource and &#34;alicloud.cen.InstanceAttachment&#34; resource.
-     * 
      */
     @Export(name="bandwidthLimit", refs={Integer.class}, tree="[0]")
     private Output<Integer> bandwidthLimit;
 
     /**
      * @return The bandwidth configured for the interconnected regions communication.
-     * 
-     * -&gt;**NOTE:** The `alicloud.cen.BandwidthLimit` resource depends on the related &#34;alicloud.cen.BandwidthPackageAttachment&#34; resource and &#34;alicloud.cen.InstanceAttachment&#34; resource.
      * 
      */
     public Output<Integer> bandwidthLimit() {

@@ -87,14 +87,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudfirewall/instanceMember:InstanceMember")
 public class InstanceMember extends com.pulumi.resources.CustomResource {
     /**
-     * When the cloud firewall member account was added.&gt; use second-level timestamp format.
+     * (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return When the cloud firewall member account was added.&gt; use second-level timestamp format.
+     * @return (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
      * 
      */
     public Output<Integer> createTime() {
@@ -115,14 +115,14 @@ public class InstanceMember extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.memberDesc);
     }
     /**
-     * The name of the cloud firewall member account.
+     * (String) The name of the cloud firewall member account.
      * 
      */
     @Export(name="memberDisplayName", refs={String.class}, tree="[0]")
     private Output<String> memberDisplayName;
 
     /**
-     * @return The name of the cloud firewall member account.
+     * @return (String) The name of the cloud firewall member account.
      * 
      */
     public Output<String> memberDisplayName() {
@@ -143,28 +143,28 @@ public class InstanceMember extends com.pulumi.resources.CustomResource {
         return this.memberUid;
     }
     /**
-     * The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+     * (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
      * 
      */
     @Export(name="modifyTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> modifyTime;
 
     /**
-     * @return The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+     * @return (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
      * 
      */
     public Output<Integer> modifyTime() {
         return this.modifyTime;
     }
     /**
-     * The resource attribute field that represents the resource status.
+     * (String) The resource attribute field that represents the resource status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The resource attribute field that represents the resource status.
+     * @return (String) The resource attribute field that represents the resource status.
      * 
      */
     public Output<String> status() {

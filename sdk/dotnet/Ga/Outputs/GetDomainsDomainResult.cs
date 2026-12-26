@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        /// The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The ID of the Ga Domain.
+        /// (String) The ID of the Ga Domain.
         /// </summary>
         public readonly string Id;
         /// <summary>

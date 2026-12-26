@@ -109,7 +109,9 @@ namespace Pulumi.AliCloud.Cfg
     public partial class CompliancePack : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Compliance Package Name. **NOTE:** From version 1.146.0, `CompliancePackName` can be modified.
+        /// The Compliance Package Name.
+        /// 
+        /// &gt; **NOTE:** From version 1.146.0, `CompliancePackName` can be modified.
         /// </summary>
         [Output("compliancePackName")]
         public Output<string> CompliancePackName { get; private set; } = null!;
@@ -121,13 +123,13 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string?> CompliancePackTemplateId { get; private set; } = null!;
 
         /// <summary>
-        /// A list of Config Rule IDs. See `ConfigRuleIds` below.
+        /// A list of Config Rule IDs. See `ConfigRuleIds` below. This parameter conflicts with `ConfigRules`.
         /// </summary>
         [Output("configRuleIds")]
         public Output<ImmutableArray<Outputs.CompliancePackConfigRuleId>> ConfigRuleIds { get; private set; } = null!;
 
         /// <summary>
-        /// A list of Config Rules. See `ConfigRules` below. **NOTE:** Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.
+        /// A list of Config Rules. See `ConfigRules` below. Use `ConfigRuleIds` instead. This parameter conflicts with `ConfigRuleIds`.
         /// </summary>
         [Output("configRules")]
         [Obsolete(@"Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.")]
@@ -146,7 +148,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<int> RiskLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Compliance Pack.
+        /// (String) The status of the Compliance Pack.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -198,7 +200,9 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class CompliancePackArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Compliance Package Name. **NOTE:** From version 1.146.0, `CompliancePackName` can be modified.
+        /// The Compliance Package Name.
+        /// 
+        /// &gt; **NOTE:** From version 1.146.0, `CompliancePackName` can be modified.
         /// </summary>
         [Input("compliancePackName", required: true)]
         public Input<string> CompliancePackName { get; set; } = null!;
@@ -213,7 +217,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.CompliancePackConfigRuleIdArgs>? _configRuleIds;
 
         /// <summary>
-        /// A list of Config Rule IDs. See `ConfigRuleIds` below.
+        /// A list of Config Rule IDs. See `ConfigRuleIds` below. This parameter conflicts with `ConfigRules`.
         /// </summary>
         public InputList<Inputs.CompliancePackConfigRuleIdArgs> ConfigRuleIds
         {
@@ -225,7 +229,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.CompliancePackConfigRuleArgs>? _configRules;
 
         /// <summary>
-        /// A list of Config Rules. See `ConfigRules` below. **NOTE:** Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.
+        /// A list of Config Rules. See `ConfigRules` below. Use `ConfigRuleIds` instead. This parameter conflicts with `ConfigRuleIds`.
         /// </summary>
         [Obsolete(@"Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.")]
         public InputList<Inputs.CompliancePackConfigRuleArgs> ConfigRules
@@ -255,7 +259,9 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class CompliancePackState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Compliance Package Name. **NOTE:** From version 1.146.0, `CompliancePackName` can be modified.
+        /// The Compliance Package Name.
+        /// 
+        /// &gt; **NOTE:** From version 1.146.0, `CompliancePackName` can be modified.
         /// </summary>
         [Input("compliancePackName")]
         public Input<string>? CompliancePackName { get; set; }
@@ -270,7 +276,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.CompliancePackConfigRuleIdGetArgs>? _configRuleIds;
 
         /// <summary>
-        /// A list of Config Rule IDs. See `ConfigRuleIds` below.
+        /// A list of Config Rule IDs. See `ConfigRuleIds` below. This parameter conflicts with `ConfigRules`.
         /// </summary>
         public InputList<Inputs.CompliancePackConfigRuleIdGetArgs> ConfigRuleIds
         {
@@ -282,7 +288,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<Inputs.CompliancePackConfigRuleGetArgs>? _configRules;
 
         /// <summary>
-        /// A list of Config Rules. See `ConfigRules` below. **NOTE:** Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.
+        /// A list of Config Rules. See `ConfigRules` below. Use `ConfigRuleIds` instead. This parameter conflicts with `ConfigRuleIds`.
         /// </summary>
         [Obsolete(@"Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.")]
         public InputList<Inputs.CompliancePackConfigRuleGetArgs> ConfigRules
@@ -304,7 +310,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<int>? RiskLevel { get; set; }
 
         /// <summary>
-        /// The status of the Compliance Pack.
+        /// (String) The status of the Compliance Pack.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

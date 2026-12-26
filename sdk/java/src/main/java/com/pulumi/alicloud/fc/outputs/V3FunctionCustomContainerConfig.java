@@ -25,7 +25,7 @@ public final class V3FunctionCustomContainerConfig {
     @Deprecated
     private @Nullable V3FunctionCustomContainerConfigAccelerationInfo accelerationInfo;
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -71,7 +71,7 @@ public final class V3FunctionCustomContainerConfig {
      */
     private @Nullable V3FunctionCustomContainerConfigRegistryConfig registryConfig;
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     private @Nullable String resolvedImageUri;
@@ -88,7 +88,7 @@ public final class V3FunctionCustomContainerConfig {
         return Optional.ofNullable(this.accelerationInfo);
     }
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -150,7 +150,7 @@ public final class V3FunctionCustomContainerConfig {
         return Optional.ofNullable(this.registryConfig);
     }
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     public Optional<String> resolvedImageUri() {

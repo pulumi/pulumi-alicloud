@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string AddressType;
         /// <summary>
-        /// The auto release time.
+        /// (Int) The auto release time.
         /// </summary>
         public readonly int AutoReleaseTime;
         /// <summary>
@@ -34,31 +34,31 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationLoadBalancersBalancerBackendServerResult> BackendServers;
         /// <summary>
-        /// The bandwidth of the SLB.
+        /// (Int) The bandwidth of the SLB.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The creation time of the SLB, mapped from the API `CreateTime` field.
+        /// (String) The creation time of the SLB, mapped from the API `CreateTime` field.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The create time stamp of the SLB.
+        /// (Int) The create time stamp of the SLB.
         /// </summary>
         public readonly int CreateTimeStamp;
         /// <summary>
-        /// Whether the SLB should delete protection.
+        /// (String) Whether the SLB should delete protection.
         /// </summary>
         public readonly string DeleteProtection;
         /// <summary>
-        /// The end time of the SLB.
+        /// (String) The end time of the SLB.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// The end time stamp of the SLB.
+        /// (Int) The end time stamp of the SLB.
         /// </summary>
         public readonly int EndTimeStamp;
         /// <summary>
-        /// ID of the SLB.
+        /// (String) ID of the SLB.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
-        /// The listener ports and protocal of the SLB.
+        /// The listener ports and protocol of the SLB.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationLoadBalancersBalancerListenerPortsAndProtocalResult> ListenerPortsAndProtocals;
         /// <summary>
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationLoadBalancersBalancerListenerPortsAndProtocolResult> ListenerPortsAndProtocols;
         /// <summary>
-        /// Thd ID of the SLB.
+        /// (String) Thd ID of the SLB.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string LoadBalancerName;
         /// <summary>
-        /// The specification of the SLB.
+        /// (String) The specification of the SLB.
         /// </summary>
         public readonly string LoadBalancerSpec;
         /// <summary>
@@ -90,11 +90,11 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string MasterZoneId;
         /// <summary>
-        /// The reason of modification protection.
+        /// (String) The reason of modification protection.
         /// </summary>
         public readonly string ModificationProtectionReason;
         /// <summary>
-        /// The status of modification protection.
+        /// (String) The status of modification protection.
         /// </summary>
         public readonly string ModificationProtectionStatus;
         /// <summary>
@@ -106,19 +106,19 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Region ID the SLB belongs to.
+        /// (String) Region ID the SLB belongs to.
         /// </summary>
         public readonly string RegionIdAlias;
         /// <summary>
-        /// The renewal cyc unit of the SLB.
+        /// (String) The renewal cyc unit of the SLB.
         /// </summary>
         public readonly string RenewalCycUnit;
         /// <summary>
-        /// The renewal duration of the SLB.
+        /// (Int) The renewal duration of the SLB.
         /// </summary>
         public readonly int RenewalDuration;
         /// <summary>
-        /// The renewal status of the SLB.
+        /// (String) The renewal status of the SLB.
         /// </summary>
         public readonly string RenewalStatus;
         /// <summary>

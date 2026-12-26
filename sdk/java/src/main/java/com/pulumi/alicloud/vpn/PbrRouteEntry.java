@@ -13,6 +13,7 @@ import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -21,6 +22,8 @@ import javax.annotation.Nullable;
  * &gt; **NOTE:** Available since v1.162.0.
  * 
  * For information about VPN Pbr Route Entry and how to use it, see [What is VPN Pbr Route Entry](https://www.alibabacloud.com/help/en/doc-detail/127248.html).
+ * 
+ * &gt; **NOTE:** The example requires an existing active IPsec VPN gateway that supports dual-tunnel IPsec connections and BGP. Set `vpnGatewayId` to that gateway&#39;s ID.
  * 
  * ## Example Usage
  * 
@@ -33,8 +36,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.vpn.VpnFunctions;
- * import com.pulumi.alicloud.vpn.inputs.GetGatewaysArgs;
  * import com.pulumi.alicloud.vpn.CustomerGateway;
  * import com.pulumi.alicloud.vpn.CustomerGatewayArgs;
  * import com.pulumi.alicloud.vpn.Connection;
@@ -60,9 +61,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         final var default = VpnFunctions.getGateways(GetGatewaysArgs.builder()
- *             .build());
- * 
+ *         final var vpnGatewayId = config.requireObject("vpnGatewayId", com.pulumi.core.TypeShape.map(String.class, Object.class));
  *         var defaultCustomerGateway = new CustomerGateway("defaultCustomerGateway", CustomerGatewayArgs.builder()
  *             .description("defaultCustomerGateway")
  *             .ipAddress("2.2.2.5")
@@ -77,8 +76,8 @@ import javax.annotation.Nullable;
  *             .customerGatewayName(name)
  *             .build());
  * 
- *         var defaultConnection = new Connection("defaultConnection", ConnectionArgs.builder()
- *             .vpnGatewayId(default_.ids()[0])
+ *         var default_ = new Connection("default", ConnectionArgs.builder()
+ *             .vpnGatewayId(vpnGatewayId)
  *             .vpnConnectionName(name)
  *             .localSubnets("3.0.0.0/24")
  *             .remoteSubnets(            
@@ -145,10 +144,10 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultPbrRouteEntry = new PbrRouteEntry("defaultPbrRouteEntry", PbrRouteEntryArgs.builder()
- *             .vpnGatewayId(default_.ids()[0])
+ *             .vpnGatewayId(vpnGatewayId)
  *             .routeSource("192.168.1.0/24")
  *             .routeDest("10.0.0.0/24")
- *             .nextHop(defaultConnection.id())
+ *             .nextHop(default_.id())
  *             .weight(0)
  *             .publishVpc(false)
  *             .build());
@@ -168,9 +167,25 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:vpn/pbrRouteEntry:PbrRouteEntry example &lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;
  * ```
  * 
+ * The four-part ID must match exactly one remote route entry. If primary/backup or other route entries share the same four-part key, the ID cannot disambiguate them and the import returns an error instead of selecting one.
+ * 
  */
 @ResourceType(type="alicloud:vpn/pbrRouteEntry:PbrRouteEntry")
 public class PbrRouteEntry extends com.pulumi.resources.CustomResource {
+    /**
+     * The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+     * 
+     */
+    @Export(name="description", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> description;
+
+    /**
+     * @return The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+     * 
+     */
+    public Output<Optional<String>> description() {
+        return Codegen.optional(this.description);
+    }
     /**
      * The next hop of the policy-based route.
      * 
@@ -184,6 +199,24 @@ public class PbrRouteEntry extends com.pulumi.resources.CustomResource {
      */
     public Output<String> nextHop() {
         return this.nextHop;
+    }
+    /**
+     * The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+     * 
+     * &gt; **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+     * 
+     */
+    @Export(name="priority", refs={Integer.class}, tree="[0]")
+    private Output<Integer> priority;
+
+    /**
+     * @return The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+     * 
+     * &gt; **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+     * 
+     */
+    public Output<Integer> priority() {
+        return this.priority;
     }
     /**
      * Whether to issue the destination route to the VPC.
@@ -228,14 +261,14 @@ public class PbrRouteEntry extends com.pulumi.resources.CustomResource {
         return this.routeSource;
     }
     /**
-     * The status of the vpn pbr route entry.
+     * (String) The status of the vpn pbr route entry.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the vpn pbr route entry.
+     * @return (String) The status of the vpn pbr route entry.
      * 
      */
     public Output<String> status() {
@@ -256,14 +289,14 @@ public class PbrRouteEntry extends com.pulumi.resources.CustomResource {
         return this.vpnGatewayId;
     }
     /**
-     * The weight of the policy-based route. Valid values: 0 and 100.
+     * The weight of the policy-based route. Valid values: `0` and `100`.
      * 
      */
     @Export(name="weight", refs={Integer.class}, tree="[0]")
     private Output<Integer> weight;
 
     /**
-     * @return The weight of the policy-based route. Valid values: 0 and 100.
+     * @return The weight of the policy-based route. Valid values: `0` and `100`.
      * 
      */
     public Output<Integer> weight() {

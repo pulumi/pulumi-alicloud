@@ -25,22 +25,22 @@ public final class K8sSlbAttachmentSlbConfig {
      */
     private List<K8sSlbAttachmentSlbConfigPortMapping> portMappings;
     /**
-     * @return The scheduler policy of SLB configuration, values can be &#39;rr&#39;(round-robin) or &#39;wrr&#39;(weighted round-robin).
+     * @return The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
      * 
      */
     private String scheduler;
     /**
-     * @return The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with &#39;specification&#39; field.
+     * @return The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
      * 
      */
     private @Nullable String slbId;
     /**
-     * @return The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for &#39;slb.s1.small&#39;.
+     * @return The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
      * 
      */
     private @Nullable String specification;
     /**
-     * @return The type of SLB instance, values can be &#39;internet&#39; or &#39;intranet&#39;.
+     * @return The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
      * 
      */
     private String type;
@@ -61,28 +61,28 @@ public final class K8sSlbAttachmentSlbConfig {
         return this.portMappings;
     }
     /**
-     * @return The scheduler policy of SLB configuration, values can be &#39;rr&#39;(round-robin) or &#39;wrr&#39;(weighted round-robin).
+     * @return The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
      * 
      */
     public String scheduler() {
         return this.scheduler;
     }
     /**
-     * @return The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with &#39;specification&#39; field.
+     * @return The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
      * 
      */
     public Optional<String> slbId() {
         return Optional.ofNullable(this.slbId);
     }
     /**
-     * @return The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for &#39;slb.s1.small&#39;.
+     * @return The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
      * 
      */
     public Optional<String> specification() {
         return Optional.ofNullable(this.specification);
     }
     /**
-     * @return The type of SLB instance, values can be &#39;internet&#39; or &#39;intranet&#39;.
+     * @return The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
      * 
      */
     public String type() {

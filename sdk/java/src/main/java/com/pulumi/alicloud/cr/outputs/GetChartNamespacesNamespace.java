@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetChartNamespacesNamespace {
     /**
-     * @return Indicates whether a repository is automatically created when an image is pushed to the namespace.
+     * @return (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
      * 
      */
     private Boolean autoCreateRepo;
     /**
-     * @return The ID of the namespace.
+     * @return (String) The ID of the namespace.
      * 
      */
     private String chartNamespaceId;
     /**
-     * @return The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+     * @return (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
      * 
      */
     private String defaultRepoType;
     /**
-     * @return The ID of the Chart Namespace.
+     * @return (String) The ID of the Chart Namespace.
      * 
      */
     private String id;
     /**
-     * @return The ID of the namespace.
+     * @return The ID of the Container Registry instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     private String namespaceName;
 
     private GetChartNamespacesNamespace() {}
     /**
-     * @return Indicates whether a repository is automatically created when an image is pushed to the namespace.
+     * @return (Bool) Indicates whether a repository is automatically created when an image is pushed to the namespace.
      * 
      */
     public Boolean autoCreateRepo() {
         return this.autoCreateRepo;
     }
     /**
-     * @return The ID of the namespace.
+     * @return (String) The ID of the namespace.
      * 
      */
     public String chartNamespaceId() {
         return this.chartNamespaceId;
     }
     /**
-     * @return The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
+     * @return (String) The default repository type. Valid values: `PUBLIC`,`PRIVATE`.
      * 
      */
     public String defaultRepoType() {
         return this.defaultRepoType;
     }
     /**
-     * @return The ID of the Chart Namespace.
+     * @return (String) The ID of the Chart Namespace.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the namespace.
+     * @return The ID of the Container Registry instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     public String namespaceName() {

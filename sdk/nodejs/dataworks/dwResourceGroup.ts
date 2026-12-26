@@ -112,7 +112,7 @@ export class DwResourceGroup extends pulumi.CustomResource {
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * Resource group creation time
+     * (Int) Resource group creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -152,7 +152,7 @@ export class DwResourceGroup extends pulumi.CustomResource {
      */
     declare public readonly specification: pulumi.Output<number | undefined>;
     /**
-     * Resource group status:
+     * (String) Resource group status:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -225,7 +225,7 @@ export interface DwResourceGroupState {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * Resource group creation time
+     * (Int) Resource group creation time
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -265,7 +265,7 @@ export interface DwResourceGroupState {
      */
     specification?: pulumi.Input<number | undefined>;
     /**
-     * Resource group status:
+     * (String) Resource group status:
      */
     status?: pulumi.Input<string | undefined>;
     /**

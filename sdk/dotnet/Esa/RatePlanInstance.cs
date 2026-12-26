@@ -78,13 +78,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Coverage { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the plan was purchased.
+        /// (String) The time when the plan was purchased.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The instance status.
+        /// (String) The instance status.
         /// </summary>
         [Output("instanceStatus")]
         public Output<string> InstanceStatus { get; private set; } = null!;
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> PlanName { get; private set; } = null!;
 
         /// <summary>
-        /// The plan status.
+        /// (String) The plan status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -256,13 +256,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Coverage { get; set; }
 
         /// <summary>
-        /// The time when the plan was purchased.
+        /// (String) The time when the plan was purchased.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The instance status.
+        /// (String) The instance status.
         /// </summary>
         [Input("instanceStatus")]
         public Input<string>? InstanceStatus { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? PlanName { get; set; }
 
         /// <summary>
-        /// The plan status.
+        /// (String) The plan status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

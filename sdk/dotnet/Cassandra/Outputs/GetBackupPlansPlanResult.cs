@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cassandra.Outputs
     public sealed class GetBackupPlansPlanResult
     {
         /// <summary>
-        /// Specifies whether to activate the backup plan.
+        /// (Bool) Specifies whether to activate the backup plan.
         /// </summary>
         public readonly bool Active;
         /// <summary>
-        /// The backup cycle. Valid values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.
+        /// (String) The backup cycle. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, and `Sunday`.
         /// </summary>
         public readonly string BackupPeriod;
         /// <summary>
-        /// The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
+        /// (String) The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
         /// </summary>
         public readonly string BackupTime;
         /// <summary>
@@ -30,19 +30,19 @@ namespace Pulumi.AliCloud.Cassandra.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The time when the backup plan was created.
+        /// (String) The time when the backup plan was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the data center for the backup in the cluster.
+        /// (String) The ID of the data center for the backup in the cluster.
         /// </summary>
         public readonly string DataCenterId;
         /// <summary>
-        /// The ID of the Backup Plan.
+        /// (String) The ID of the Backup Plan.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days.
+        /// (Int) The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days.
         /// </summary>
         public readonly int RetentionPeriod;
 

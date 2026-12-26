@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.132.0.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -105,7 +107,9 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+     *
+     * > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
      */
     declare public readonly gatewayClass: pulumi.Output<string | undefined>;
     /**
@@ -117,11 +121,15 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly location: pulumi.Output<string>;
     /**
-     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+     *
+     * > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
      */
     declare public readonly paymentType: pulumi.Output<string | undefined>;
     /**
-     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+     *
+     * > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
      */
     declare public readonly publicNetworkBandwidth: pulumi.Output<number>;
     /**
@@ -137,7 +145,7 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly releaseAfterExpiration: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the Gateway.
+     * (String) The status of the Gateway.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -149,7 +157,9 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly type: pulumi.Output<string>;
     /**
-     * The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+     * The ID of the VSwitch.
+     *
+     * > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
      */
     declare public readonly vswitchId: pulumi.Output<string | undefined>;
 
@@ -221,7 +231,9 @@ export interface GatewayState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+     *
+     * > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
      */
     gatewayClass?: pulumi.Input<string | undefined>;
     /**
@@ -233,11 +245,15 @@ export interface GatewayState {
      */
     location?: pulumi.Input<string | undefined>;
     /**
-     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+     *
+     * > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+     *
+     * > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
      */
     publicNetworkBandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -253,7 +269,7 @@ export interface GatewayState {
      */
     releaseAfterExpiration?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the Gateway.
+     * (String) The status of the Gateway.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -265,7 +281,9 @@ export interface GatewayState {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+     * The ID of the VSwitch.
+     *
+     * > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
      */
     vswitchId?: pulumi.Input<string | undefined>;
 }
@@ -279,7 +297,9 @@ export interface GatewayArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
+     * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`.
+     *
+     * > **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
      */
     gatewayClass?: pulumi.Input<string | undefined>;
     /**
@@ -291,11 +311,15 @@ export interface GatewayArgs {
      */
     location: pulumi.Input<string>;
     /**
-     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
+     * The Payment type of gateway. Valid values: `PayAsYouGo`, `Subscription`. Default Value: `PayAsYouGo`.
+     *
+     * > **NOTE:** Since version 1.233.0, `paymentType` can be set to `Subscription`, but even after the gateway is created by Terraform, you still need to make purchases on the console.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
+     * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`.
+     *
+     * > **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
      */
     publicNetworkBandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -319,7 +343,9 @@ export interface GatewayArgs {
      */
     type: pulumi.Input<string>;
     /**
-     * The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
+     * The ID of the VSwitch.
+     *
+     * > **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
      */
     vswitchId?: pulumi.Input<string | undefined>;
 }

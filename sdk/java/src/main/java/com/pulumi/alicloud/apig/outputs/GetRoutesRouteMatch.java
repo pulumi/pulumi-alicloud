@@ -21,12 +21,12 @@ public final class GetRoutesRouteMatch {
      */
     private List<GetRoutesRouteMatchHeader> headers;
     /**
-     * @return Specifies whether the path is case-sensitive.
+     * @return (Bool) Specifies whether the path is case-sensitive.
      * 
      */
     private Boolean ignoreUriCase;
     /**
-     * @return The request method.
+     * @return (List) The request method.
      * 
      */
     private List<String> methods;
@@ -50,14 +50,14 @@ public final class GetRoutesRouteMatch {
         return this.headers;
     }
     /**
-     * @return Specifies whether the path is case-sensitive.
+     * @return (Bool) Specifies whether the path is case-sensitive.
      * 
      */
     public Boolean ignoreUriCase() {
         return this.ignoreUriCase;
     }
     /**
-     * @return The request method.
+     * @return (List) The request method.
      * 
      */
     public List<String> methods() {

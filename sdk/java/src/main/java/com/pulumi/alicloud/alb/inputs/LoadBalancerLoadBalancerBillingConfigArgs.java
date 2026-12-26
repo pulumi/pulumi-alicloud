@@ -15,14 +15,14 @@ public final class LoadBalancerLoadBalancerBillingConfigArgs extends com.pulumi.
     public static final LoadBalancerLoadBalancerBillingConfigArgs Empty = new LoadBalancerLoadBalancerBillingConfigArgs();
 
     /**
-     * Pay Type
+     * Pay Type. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="payType", required=true)
     private Output<String> payType;
 
     /**
-     * @return Pay Type
+     * @return Pay Type. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<String> payType() {
@@ -54,7 +54,7 @@ public final class LoadBalancerLoadBalancerBillingConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param payType Pay Type
+         * @param payType Pay Type. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class LoadBalancerLoadBalancerBillingConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param payType Pay Type
+         * @param payType Pay Type. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 

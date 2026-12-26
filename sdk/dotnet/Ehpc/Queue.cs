@@ -238,12 +238,6 @@ namespace Pulumi.AliCloud.Ehpc
     ///                 Version = "1.0",
     ///             },
     ///         },
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         DependsOn =
-    ///         {
-    ///             queueMinimalExampleAccessRule,
-    ///         },
     ///     });
     /// 
     ///     var @default = new AliCloud.Ehpc.Queue("default", new()
@@ -270,7 +264,7 @@ namespace Pulumi.AliCloud.Ehpc
     {
         /// <summary>
         /// The cluster ID.
-        /// You can call the ListClusters operation to query the cluster ID.
+        /// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         /// </summary>
         [Output("clusterId")]
         public Output<string> ClusterId { get; private set; } = null!;
@@ -282,7 +276,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<ImmutableArray<Outputs.QueueComputeNode>> ComputeNodes { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -401,7 +395,7 @@ namespace Pulumi.AliCloud.Ehpc
     {
         /// <summary>
         /// The cluster ID.
-        /// You can call the ListClusters operation to query the cluster ID.
+        /// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         /// </summary>
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }
@@ -500,7 +494,7 @@ namespace Pulumi.AliCloud.Ehpc
     {
         /// <summary>
         /// The cluster ID.
-        /// You can call the ListClusters operation to query the cluster ID.
+        /// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         /// </summary>
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }
@@ -518,7 +512,7 @@ namespace Pulumi.AliCloud.Ehpc
         }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

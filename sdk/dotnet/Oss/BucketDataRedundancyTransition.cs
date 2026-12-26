@@ -71,19 +71,19 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// Stores the creation time of the redundant transformation task.
+        /// (String) Stores the creation time of the redundant transformation task.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+        /// (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Unique identification of the storage redundancy conversion task.
+        /// (String) Unique identification of the storage redundancy conversion task.
         /// </summary>
         [Output("taskId")]
         public Output<string> TaskId { get; private set; } = null!;
@@ -155,19 +155,19 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Stores the creation time of the redundant transformation task.
+        /// (String) Stores the creation time of the redundant transformation task.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+        /// (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Unique identification of the storage redundancy conversion task.
+        /// (String) Unique identification of the storage redundancy conversion task.
         /// </summary>
         [Input("taskId")]
         public Input<string>? TaskId { get; set; }

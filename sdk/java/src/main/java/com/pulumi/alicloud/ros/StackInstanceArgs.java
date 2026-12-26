@@ -58,14 +58,14 @@ public final class StackInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ParameterOverrides. See the following `Block parameterOverrides`.
+     * ParameterOverrides. See `parameterOverrides` below.
      * 
      */
     @Import(name="parameterOverrides")
     private @Nullable Output<List<StackInstanceParameterOverrideArgs>> parameterOverrides;
 
     /**
-     * @return ParameterOverrides. See the following `Block parameterOverrides`.
+     * @return ParameterOverrides. See `parameterOverrides` below.
      * 
      */
     public Optional<Output<List<StackInstanceParameterOverrideArgs>>> parameterOverrides() {
@@ -73,14 +73,18 @@ public final class StackInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+     * Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+     * 
+     * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
      * 
      */
     @Import(name="retainStacks")
     private @Nullable Output<Boolean> retainStacks;
 
     /**
-     * @return Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+     * @return Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+     * 
+     * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
      * 
      */
     public Optional<Output<Boolean>> retainStacks() {
@@ -229,7 +233,7 @@ public final class StackInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameterOverrides ParameterOverrides. See the following `Block parameterOverrides`.
+         * @param parameterOverrides ParameterOverrides. See `parameterOverrides` below.
          * 
          * @return builder
          * 
@@ -240,7 +244,7 @@ public final class StackInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameterOverrides ParameterOverrides. See the following `Block parameterOverrides`.
+         * @param parameterOverrides ParameterOverrides. See `parameterOverrides` below.
          * 
          * @return builder
          * 
@@ -250,7 +254,7 @@ public final class StackInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameterOverrides ParameterOverrides. See the following `Block parameterOverrides`.
+         * @param parameterOverrides ParameterOverrides. See `parameterOverrides` below.
          * 
          * @return builder
          * 
@@ -260,7 +264,9 @@ public final class StackInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+         * 
+         * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
          * 
          * @return builder
          * 
@@ -271,7 +277,9 @@ public final class StackInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance.Default value `false`. **NOTE:** When `retainStacks` is `true`, the stack is retained. If the stack is retained, the corresponding stack is not deleted when the stack instance is deleted from the stack group.
+         * @param retainStacks Specifies whether to retain the stack corresponding to the stack instance when the stack instance is deleted. Default value `false`.
+         * 
+         * &gt; **NOTE:** This argument takes effect only when the stack instance is being destroyed. It corresponds to the `RetainStacks` parameter of the [DeleteStackInstances](https://www.alibabacloud.com/help/en/ros/developer-reference/api-ros-2019-09-10-deletestackinstances) API and is not sent when the stack instance is created or updated. When `retainStacks` is `true`, the corresponding stack is retained and is not deleted when the stack instance is deleted from the stack group.
          * 
          * @return builder
          * 

@@ -189,14 +189,14 @@ public class Queue extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maxLength);
     }
     /**
-     * The priority of the queue.
+     * The priority of the queue. Valid values: `1` to `10` (recommended).
      * 
      */
     @Export(name="maximumPriority", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> maximumPriority;
 
     /**
-     * @return The priority of the queue.
+     * @return The priority of the queue. Valid values: `1` to `10` (recommended).
      * 
      */
     public Output<Optional<Integer>> maximumPriority() {

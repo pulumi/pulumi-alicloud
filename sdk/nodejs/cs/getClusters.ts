@@ -54,8 +54,10 @@ import * as utilities from "../utilities";
  * const _default = alicloud.cs.getClustersOutput({
  *     ids: [defaultManagedKubernetes.id],
  *     nameRegex: defaultManagedKubernetes.name,
+ *     enableDetails: true,
  * });
  * export const alicloudCsManagedKubernetesExampleId = _default.apply(_default => _default.clusters?.[0]?.id);
+ * export const alicloudCsManagedKubernetesExampleApiServerInternet = _default.apply(_default => _default.clusters?.[0]?.connections?.[0]?.apiServerInternet);
  * ```
  */
 export function getClusters(args?: GetClustersArgs, opts?: pulumi.InvokeOptions): Promise<GetClustersResult> {
@@ -135,23 +137,23 @@ export interface GetClustersArgs {
  */
 export interface GetClustersResult {
     /**
-     * The cluster ID.
+     * (String) The cluster ID.
      */
     readonly clusterId?: string;
     /**
-     * Custom cluster name.
+     * (String) Custom cluster name.
      */
     readonly clusterName?: string;
     /**
-     * The cluster specification.
+     * (String) The cluster specification.
      */
     readonly clusterSpec?: string;
     /**
-     * The cluster type.
+     * (String) The cluster type.
      */
     readonly clusterType?: string;
     /**
-     * A list of Cluster Entries. Each element contains the following attributes:
+     * A list of Cluster Entries.
      */
     readonly clusters: outputs.cs.GetClustersCluster[];
     readonly enableDetails?: boolean;
@@ -160,17 +162,17 @@ export interface GetClustersResult {
      */
     readonly id: string;
     /**
-     * A list of Cluster IDs.
+     * (List) A list of Cluster IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Clusters.
+     * (List) A list of name of Clusters.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * ACK managed cluster profile.
+     * (String) ACK managed cluster profile.
      */
     readonly profile?: string;
 }
@@ -222,8 +224,10 @@ export interface GetClustersResult {
  * const _default = alicloud.cs.getClustersOutput({
  *     ids: [defaultManagedKubernetes.id],
  *     nameRegex: defaultManagedKubernetes.name,
+ *     enableDetails: true,
  * });
  * export const alicloudCsManagedKubernetesExampleId = _default.apply(_default => _default.clusters?.[0]?.id);
+ * export const alicloudCsManagedKubernetesExampleApiServerInternet = _default.apply(_default => _default.clusters?.[0]?.connections?.[0]?.apiServerInternet);
  * ```
  */
 export function getClustersOutput(args?: GetClustersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetClustersResult> {

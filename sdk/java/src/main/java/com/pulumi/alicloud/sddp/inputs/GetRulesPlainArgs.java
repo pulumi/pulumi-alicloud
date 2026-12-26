@@ -33,14 +33,14 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The Content Classification.
+     * The content category. Supported values:
      * 
      */
     @Import(name="contentCategory")
     private @Nullable String contentCategory;
 
     /**
-     * @return The Content Classification.
+     * @return The content category. Supported values:
      * 
      */
     public Optional<String> contentCategory() {
@@ -62,9 +62,17 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.customType);
     }
 
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     * 
+     */
     @Import(name="enableDetails")
     private @Nullable Boolean enableDetails;
 
+    /**
+     * @return Default to `false`. Set it to `true` can output more details about resource attributes.
+     * 
+     */
     public Optional<Boolean> enableDetails() {
         return Optional.ofNullable(this.enableDetails);
     }
@@ -160,14 +168,14 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Rule Type.
+     * The rule type. Valid values: `1`, `2`, `3`.
      * 
      */
     @Import(name="ruleType")
     private @Nullable Integer ruleType;
 
     /**
-     * @return Rule Type.
+     * @return The rule type. Valid values: `1`, `2`, `3`.
      * 
      */
     public Optional<Integer> ruleType() {
@@ -175,14 +183,14 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Sensitive Data Identification Rules Detection State of.
+     * Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return Sensitive Data Identification Rules Detection State of.
+     * @return Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      * 
      */
     public Optional<String> status() {
@@ -252,7 +260,7 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param contentCategory The Content Classification.
+         * @param contentCategory The content category. Supported values:
          * 
          * @return builder
          * 
@@ -273,6 +281,12 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
             return this;
         }
 
+        /**
+         * @param enableDetails Default to `false`. Set it to `true` can output more details about resource attributes.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enableDetails(@Nullable Boolean enableDetails) {
             $.enableDetails = enableDetails;
             return this;
@@ -355,7 +369,7 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ruleType Rule Type.
+         * @param ruleType The rule type. Valid values: `1`, `2`, `3`.
          * 
          * @return builder
          * 
@@ -366,7 +380,7 @@ public final class GetRulesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Sensitive Data Identification Rules Detection State of.
+         * @param status Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
          * 
          * @return builder
          * 

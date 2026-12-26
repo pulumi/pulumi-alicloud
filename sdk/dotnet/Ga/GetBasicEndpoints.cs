@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Ga
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Endpoint. Valid Value: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`.
+        /// The status of the Global Accelerator Basic Endpoint. Valid Value: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`. Valid values: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -255,7 +255,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Endpoint. Valid Value: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`.
+        /// The status of the Global Accelerator Basic Endpoint. Valid Value: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`. Valid values: `Init`, `Active`, `Updating`, `Binding`, `Unbinding`, `Deleting`, `Bound`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -271,19 +271,19 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetBasicEndpointsResult
     {
         /// <summary>
-        /// The ID of the Basic Endpoint Group.
+        /// (String) The ID of the Basic Endpoint Group.
         /// </summary>
         public readonly string EndpointGroupId;
         /// <summary>
-        /// The ID of the Basic Endpoint.
+        /// (String) The ID of the Basic Endpoint.
         /// </summary>
         public readonly string? EndpointId;
         /// <summary>
-        /// The type of the Basic Endpoint.
+        /// (String) The type of the Basic Endpoint.
         /// </summary>
         public readonly string? EndpointType;
         /// <summary>
-        /// A list of Global Accelerator Basic Endpoints. Each element contains the following attributes:
+        /// A list of Global Accelerator Basic Endpoints.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBasicEndpointsEndpointResult> Endpoints;
         /// <summary>
@@ -294,12 +294,12 @@ namespace Pulumi.AliCloud.Ga
         public readonly string? Name;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Global Accelerator Basic Endpoint names.
+        /// (List) A list of Global Accelerator Basic Endpoint names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Basic Endpoint.
+        /// (String) The status of the Basic Endpoint.
         /// </summary>
         public readonly string? Status;
 

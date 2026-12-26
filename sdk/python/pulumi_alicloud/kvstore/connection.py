@@ -80,7 +80,7 @@ class _ConnectionState:
         """
         Input properties used for looking up and filtering Connection resources.
 
-        :param pulumi.Input[_builtins.str] connection_string: The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix of the public endpoint. The prefix can be 8 to 64 characters in length, and can contain lowercase letters and digits. It must start with a lowercase letter.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] port: The service port number of the instance.
@@ -98,7 +98,7 @@ class _ConnectionState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -345,7 +345,7 @@ class Connection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_string: The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The prefix of the public endpoint. The prefix can be 8 to 64 characters in length, and can contain lowercase letters and digits. It must start with a lowercase letter.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] port: The service port number of the instance.
@@ -378,7 +378,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+        (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
         """
         return pulumi.get(self, "connection_string")
 

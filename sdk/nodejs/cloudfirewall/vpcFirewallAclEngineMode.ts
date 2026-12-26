@@ -125,7 +125,7 @@ export class VpcFirewallAclEngineMode extends pulumi.CustomResource {
      */
     declare public readonly memberUid: pulumi.Output<string | undefined>;
     /**
-     * The mode of the ACL engine. Possible values are `0`, `1`.
+     * The mode of the ACL engine. Supported values:
      */
     declare public readonly strictMode: pulumi.Output<number>;
     /**
@@ -175,7 +175,7 @@ export interface VpcFirewallAclEngineModeState {
      */
     memberUid?: pulumi.Input<string | undefined>;
     /**
-     * The mode of the ACL engine. Possible values are `0`, `1`.
+     * The mode of the ACL engine. Supported values:
      */
     strictMode?: pulumi.Input<number | undefined>;
     /**
@@ -193,7 +193,7 @@ export interface VpcFirewallAclEngineModeArgs {
      */
     memberUid?: pulumi.Input<string | undefined>;
     /**
-     * The mode of the ACL engine. Possible values are `0`, `1`.
+     * The mode of the ACL engine. Supported values:
      */
     strictMode: pulumi.Input<number>;
     /**

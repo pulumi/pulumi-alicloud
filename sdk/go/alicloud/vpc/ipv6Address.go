@@ -102,7 +102,7 @@ type Ipv6Address struct {
 	// - `IPv6Address` (default): indicates that the current instance is a single IPv6 address.
 	// - `IPv6Prefix`: indicates that the current instance is a contiguous block of IPv6 addresses.
 	AddressType pulumi.StringOutput `pulumi:"addressType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// IPv6 address
 	Ipv6Address pulumi.StringOutput `pulumi:"ipv6Address"`
@@ -112,7 +112,7 @@ type Ipv6Address struct {
 	Ipv6AddressName pulumi.StringPtrOutput `pulumi:"ipv6AddressName"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.  Available, Pending and Deleting.
+	// (String) The status of the resource.  Available, Pending and Deleting.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags for the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -157,7 +157,7 @@ type ipv6AddressState struct {
 	// - `IPv6Address` (default): indicates that the current instance is a single IPv6 address.
 	// - `IPv6Prefix`: indicates that the current instance is a contiguous block of IPv6 addresses.
 	AddressType *string `pulumi:"addressType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// IPv6 address
 	Ipv6Address *string `pulumi:"ipv6Address"`
@@ -167,7 +167,7 @@ type ipv6AddressState struct {
 	Ipv6AddressName *string `pulumi:"ipv6AddressName"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.  Available, Pending and Deleting.
+	// (String) The status of the resource.  Available, Pending and Deleting.
 	Status *string `pulumi:"status"`
 	// The tags for the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -180,7 +180,7 @@ type Ipv6AddressState struct {
 	// - `IPv6Address` (default): indicates that the current instance is a single IPv6 address.
 	// - `IPv6Prefix`: indicates that the current instance is a contiguous block of IPv6 addresses.
 	AddressType pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// IPv6 address
 	Ipv6Address pulumi.StringPtrInput
@@ -190,7 +190,7 @@ type Ipv6AddressState struct {
 	Ipv6AddressName pulumi.StringPtrInput
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.  Available, Pending and Deleting.
+	// (String) The status of the resource.  Available, Pending and Deleting.
 	Status pulumi.StringPtrInput
 	// The tags for the resource.
 	Tags pulumi.StringMapInput
@@ -341,7 +341,7 @@ func (o Ipv6AddressOutput) AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ipv6Address) pulumi.StringOutput { return v.AddressType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o Ipv6AddressOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ipv6Address) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -366,7 +366,7 @@ func (o Ipv6AddressOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ipv6Address) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.  Available, Pending and Deleting.
+// (String) The status of the resource.  Available, Pending and Deleting.
 func (o Ipv6AddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ipv6Address) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

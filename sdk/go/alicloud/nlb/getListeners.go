@@ -72,9 +72,9 @@ type GetListenersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
+	// (String) The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
 	ListenerProtocol *string `pulumi:"listenerProtocol"`
-	// A list of Nlb Listeners. Each element contains the following attributes:
+	// A list of Nlb Listeners.
 	Listeners       []GetListenersListener `pulumi:"listeners"`
 	LoadBalancerIds []string               `pulumi:"loadBalancerIds"`
 	OutputFile      *string                `pulumi:"outputFile"`
@@ -125,12 +125,12 @@ func (o GetListenersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetListenersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
+// (String) The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
 func (o GetListenersResultOutput) ListenerProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetListenersResult) *string { return v.ListenerProtocol }).(pulumi.StringPtrOutput)
 }
 
-// A list of Nlb Listeners. Each element contains the following attributes:
+// A list of Nlb Listeners.
 func (o GetListenersResultOutput) Listeners() GetListenersListenerArrayOutput {
 	return o.ApplyT(func(v GetListenersResult) []GetListenersListener { return v.Listeners }).(GetListenersListenerArrayOutput)
 }

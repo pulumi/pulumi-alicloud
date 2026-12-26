@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides Express Connect Virtual Physical Connection available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides Express Connect Virtual Physical Connection available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// This data source provides Express Connect Virtual Physical Connection available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -128,9 +128,9 @@ namespace Pulumi.AliCloud.ExpressConnect
     {
         /// <summary>
         /// The commercial status of the physical line. Value:
-        /// - **Normal**: activated.
-        /// - **Financialized**: Arrears locked.
-        /// - **SecurityLocked**: locked for security reasons.
+        /// - `Normal`: activated.
+        /// - `FinancialLocked`: Arrears locked.
+        /// - `SecurityLocked`: locked for security reasons.
         /// </summary>
         [Input("businessStatus")]
         public string? BusinessStatus { get; set; }
@@ -147,6 +147,9 @@ namespace Pulumi.AliCloud.ExpressConnect
             set => _ids = value;
         }
 
+        /// <summary>
+        /// Whether the virtual physical connection is confirmed.
+        /// </summary>
         [Input("isConfirmed")]
         public bool? IsConfirmed { get; set; }
 
@@ -182,9 +185,9 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The business status of the shared line. Value:
-        /// - **Confirmed**: The shared line has been Confirmed to receive.
-        /// - **UnConfirmed**: The shared line has not been confirmed to be received.
-        /// - **Deleted**: The shared line has been Deleted.
+        /// - `Confirmed`: The shared line has been Confirmed to receive.
+        /// - `UnConfirmed`: The shared line has not been confirmed to be received.
+        /// - `Deleted`: The shared line has been Deleted.
         /// </summary>
         [Input("virtualPhysicalConnectionStatus")]
         public string? VirtualPhysicalConnectionStatus { get; set; }
@@ -217,9 +220,9 @@ namespace Pulumi.AliCloud.ExpressConnect
     {
         /// <summary>
         /// The commercial status of the physical line. Value:
-        /// - **Normal**: activated.
-        /// - **Financialized**: Arrears locked.
-        /// - **SecurityLocked**: locked for security reasons.
+        /// - `Normal`: activated.
+        /// - `FinancialLocked`: Arrears locked.
+        /// - `SecurityLocked`: locked for security reasons.
         /// </summary>
         [Input("businessStatus")]
         public Input<string>? BusinessStatus { get; set; }
@@ -236,6 +239,9 @@ namespace Pulumi.AliCloud.ExpressConnect
             set => _ids = value;
         }
 
+        /// <summary>
+        /// Whether the virtual physical connection is confirmed.
+        /// </summary>
         [Input("isConfirmed")]
         public Input<bool>? IsConfirmed { get; set; }
 
@@ -271,9 +277,9 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The business status of the shared line. Value:
-        /// - **Confirmed**: The shared line has been Confirmed to receive.
-        /// - **UnConfirmed**: The shared line has not been confirmed to be received.
-        /// - **Deleted**: The shared line has been Deleted.
+        /// - `Confirmed`: The shared line has been Confirmed to receive.
+        /// - `UnConfirmed`: The shared line has not been confirmed to be received.
+        /// - `Deleted`: The shared line has been Deleted.
         /// </summary>
         [Input("virtualPhysicalConnectionStatus")]
         public Input<string>? VirtualPhysicalConnectionStatus { get; set; }
@@ -307,11 +313,11 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetVirtualPhysicalConnectionsResult
     {
         /// <summary>
-        /// The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+        /// (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
         /// </summary>
         public readonly string? BusinessStatus;
         /// <summary>
-        /// A list of Virtual Physical Connection Entries. Each element contains the following attributes:
+        /// A list of Virtual Physical Connection Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVirtualPhysicalConnectionsConnectionResult> Connections;
         /// <summary>
@@ -319,28 +325,28 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Virtual Physical Connection IDs.
+        /// (List) A list of Virtual Physical Connection IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IsConfirmed;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Virtual Physical Connections.
+        /// (List) A list of name of Virtual Physical Connections.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the instance of the physical connection.
+        /// (String) The ID of the instance of the physical connection.
         /// </summary>
         public readonly string? ParentPhysicalConnectionId;
         public readonly ImmutableArray<string> VirtualPhysicalConnectionIds;
         /// <summary>
-        /// The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+        /// (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
         /// </summary>
         public readonly string? VirtualPhysicalConnectionStatus;
         public readonly ImmutableArray<int> VlanIds;
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
+        /// (String) The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
         /// </summary>
         public readonly string? VpconnAliUid;
 

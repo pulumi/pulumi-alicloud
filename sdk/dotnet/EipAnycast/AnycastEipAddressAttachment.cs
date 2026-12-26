@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.EipAnycast
     /// 
     /// Multiple Usage
     /// 
-    /// &gt; **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default * *. /li&gt; li&gt; If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
+    /// &gt; **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default**. /li&gt; li&gt; If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -249,8 +249,8 @@ namespace Pulumi.AliCloud.EipAnycast
 
         /// <summary>
         /// Binding mode, value:
-        /// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-        /// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+        /// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+        /// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         /// </summary>
         [Output("associationMode")]
         public Output<string> AssociationMode { get; private set; } = null!;
@@ -269,14 +269,14 @@ namespace Pulumi.AliCloud.EipAnycast
 
         /// <summary>
         /// The type of the cloud resource instance to be bound. Value:
-        /// - **SlbInstance**: a private network SLB instance.
-        /// - **NetworkInterface**: ENI.
+        /// - `SlbInstance`: a private network SLB instance.
+        /// - `NetworkInterface`: ENI.
         /// </summary>
         [Output("bindInstanceType")]
         public Output<string> BindInstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+        /// (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
         /// </summary>
         [Output("bindTime")]
         public Output<string> BindTime { get; private set; } = null!;
@@ -294,7 +294,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Output<string?> PrivateIpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+        /// (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -353,8 +353,8 @@ namespace Pulumi.AliCloud.EipAnycast
 
         /// <summary>
         /// Binding mode, value:
-        /// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-        /// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+        /// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+        /// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         /// </summary>
         [Input("associationMode")]
         public Input<string>? AssociationMode { get; set; }
@@ -373,8 +373,8 @@ namespace Pulumi.AliCloud.EipAnycast
 
         /// <summary>
         /// The type of the cloud resource instance to be bound. Value:
-        /// - **SlbInstance**: a private network SLB instance.
-        /// - **NetworkInterface**: ENI.
+        /// - `SlbInstance`: a private network SLB instance.
+        /// - `NetworkInterface`: ENI.
         /// </summary>
         [Input("bindInstanceType", required: true)]
         public Input<string> BindInstanceType { get; set; } = null!;
@@ -413,8 +413,8 @@ namespace Pulumi.AliCloud.EipAnycast
 
         /// <summary>
         /// Binding mode, value:
-        /// - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-        /// - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+        /// - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+        /// - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
         /// </summary>
         [Input("associationMode")]
         public Input<string>? AssociationMode { get; set; }
@@ -433,14 +433,14 @@ namespace Pulumi.AliCloud.EipAnycast
 
         /// <summary>
         /// The type of the cloud resource instance to be bound. Value:
-        /// - **SlbInstance**: a private network SLB instance.
-        /// - **NetworkInterface**: ENI.
+        /// - `SlbInstance`: a private network SLB instance.
+        /// - `NetworkInterface`: ENI.
         /// </summary>
         [Input("bindInstanceType")]
         public Input<string>? BindInstanceType { get; set; }
 
         /// <summary>
-        /// Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+        /// (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
         /// </summary>
         [Input("bindTime")]
         public Input<string>? BindTime { get; set; }
@@ -464,7 +464,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Input<string>? PrivateIpAddress { get; set; }
 
         /// <summary>
-        /// The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+        /// (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

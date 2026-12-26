@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleConditionConfigCompareListResult
     {
         /// <summary>
-        /// Aggregation Function.
+        /// (String, Available since 待发布) UModel metric-set or log-set aggregation function.
         /// </summary>
         public readonly string Aggregate;
         /// <summary>
-        /// Label filter operator.
+        /// (String, Available since 待发布) Label comparison operator.
         /// </summary>
         public readonly string Operator;
         /// <summary>
-        /// Threshold.
+        /// (Float, Available since 待发布) Child numeric threshold.
         /// </summary>
         public readonly double Threshold;
         /// <summary>
-        /// Year-over-year time unit.
+        /// (String) Year-over-year time unit.
         /// </summary>
         public readonly string YoyTimeUnit;
         /// <summary>
-        /// Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+        /// (Int) Year-over-year time value.
         /// </summary>
         public readonly int YoyTimeValue;
 

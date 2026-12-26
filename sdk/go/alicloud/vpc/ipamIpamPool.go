@@ -109,12 +109,12 @@ type IpamIpamPool struct {
 	AutoImport pulumi.BoolPtrOutput `pulumi:"autoImport"`
 	// Whether to clear the default network mask of the IPAM address pool. Value:
 	ClearAllocationDefaultCidrMask pulumi.BoolPtrOutput `pulumi:"clearAllocationDefaultCidrMask"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The IP protocol version. Values: IPv4、IPv6.
 	IpVersion pulumi.StringOutput `pulumi:"ipVersion"`
 	// The description of the IPAM address pool.
-	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolDescription pulumi.StringPtrOutput `pulumi:"ipamPoolDescription"`
 	// The name of the resource.
 	IpamPoolName pulumi.StringOutput `pulumi:"ipamPoolName"`
@@ -124,7 +124,7 @@ type IpamIpamPool struct {
 	Ipv6Isp pulumi.StringOutput `pulumi:"ipv6Isp"`
 	// The effective region of the IPAM address pool.
 	PoolRegionId pulumi.StringPtrOutput `pulumi:"poolRegionId"`
-	// The ID of the IPAM hosting region.
+	// (String) The ID of the IPAM hosting region.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -132,7 +132,7 @@ type IpamIpamPool struct {
 	//
 	// > **NOTE:**  If this parameter is not entered, the created address pool is the parent address pool.
 	SourceIpamPoolId pulumi.StringOutput `pulumi:"sourceIpamPoolId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -184,12 +184,12 @@ type ipamIpamPoolState struct {
 	AutoImport *bool `pulumi:"autoImport"`
 	// Whether to clear the default network mask of the IPAM address pool. Value:
 	ClearAllocationDefaultCidrMask *bool `pulumi:"clearAllocationDefaultCidrMask"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The IP protocol version. Values: IPv4、IPv6.
 	IpVersion *string `pulumi:"ipVersion"`
 	// The description of the IPAM address pool.
-	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolDescription *string `pulumi:"ipamPoolDescription"`
 	// The name of the resource.
 	IpamPoolName *string `pulumi:"ipamPoolName"`
@@ -199,7 +199,7 @@ type ipamIpamPoolState struct {
 	Ipv6Isp *string `pulumi:"ipv6Isp"`
 	// The effective region of the IPAM address pool.
 	PoolRegionId *string `pulumi:"poolRegionId"`
-	// The ID of the IPAM hosting region.
+	// (String) The ID of the IPAM hosting region.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -207,7 +207,7 @@ type ipamIpamPoolState struct {
 	//
 	// > **NOTE:**  If this parameter is not entered, the created address pool is the parent address pool.
 	SourceIpamPoolId *string `pulumi:"sourceIpamPoolId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -227,12 +227,12 @@ type IpamIpamPoolState struct {
 	AutoImport pulumi.BoolPtrInput
 	// Whether to clear the default network mask of the IPAM address pool. Value:
 	ClearAllocationDefaultCidrMask pulumi.BoolPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The IP protocol version. Values: IPv4、IPv6.
 	IpVersion pulumi.StringPtrInput
 	// The description of the IPAM address pool.
-	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolDescription pulumi.StringPtrInput
 	// The name of the resource.
 	IpamPoolName pulumi.StringPtrInput
@@ -242,7 +242,7 @@ type IpamIpamPoolState struct {
 	Ipv6Isp pulumi.StringPtrInput
 	// The effective region of the IPAM address pool.
 	PoolRegionId pulumi.StringPtrInput
-	// The ID of the IPAM hosting region.
+	// (String) The ID of the IPAM hosting region.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -250,7 +250,7 @@ type IpamIpamPoolState struct {
 	//
 	// > **NOTE:**  If this parameter is not entered, the created address pool is the parent address pool.
 	SourceIpamPoolId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -283,7 +283,7 @@ type ipamIpamPoolArgs struct {
 	// The IP protocol version. Values: IPv4、IPv6.
 	IpVersion *string `pulumi:"ipVersion"`
 	// The description of the IPAM address pool.
-	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolDescription *string `pulumi:"ipamPoolDescription"`
 	// The name of the resource.
 	IpamPoolName *string `pulumi:"ipamPoolName"`
@@ -321,7 +321,7 @@ type IpamIpamPoolArgs struct {
 	// The IP protocol version. Values: IPv4、IPv6.
 	IpVersion pulumi.StringPtrInput
 	// The description of the IPAM address pool.
-	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolDescription pulumi.StringPtrInput
 	// The name of the resource.
 	IpamPoolName pulumi.StringPtrInput
@@ -456,7 +456,7 @@ func (o IpamIpamPoolOutput) ClearAllocationDefaultCidrMask() pulumi.BoolPtrOutpu
 	return o.ApplyT(func(v *IpamIpamPool) pulumi.BoolPtrOutput { return v.ClearAllocationDefaultCidrMask }).(pulumi.BoolPtrOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o IpamIpamPoolOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPool) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -467,7 +467,7 @@ func (o IpamIpamPoolOutput) IpVersion() pulumi.StringOutput {
 }
 
 // The description of the IPAM address pool.
-// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+// It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 func (o IpamIpamPoolOutput) IpamPoolDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpamPool) pulumi.StringPtrOutput { return v.IpamPoolDescription }).(pulumi.StringPtrOutput)
 }
@@ -492,7 +492,7 @@ func (o IpamIpamPoolOutput) PoolRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpamIpamPool) pulumi.StringPtrOutput { return v.PoolRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the IPAM hosting region.
+// (String) The ID of the IPAM hosting region.
 func (o IpamIpamPoolOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPool) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -509,7 +509,7 @@ func (o IpamIpamPoolOutput) SourceIpamPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPool) pulumi.StringOutput { return v.SourceIpamPoolId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o IpamIpamPoolOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpamIpamPool) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetTrafficMirrorFiltersFilter {
     /**
-     * @return The ID of the Traffic Mirror Filter.
+     * @return (String) The ID of the Traffic Mirror Filter.
      * 
      */
     private String id;
@@ -21,12 +21,12 @@ public final class GetTrafficMirrorFiltersFilter {
      */
     private String status;
     /**
-     * @return The description of the filter.
+     * @return (String) The description of the filter.
      * 
      */
     private String trafficMirrorFilterDescription;
     /**
-     * @return The ID of the filter.
+     * @return (String) The ID of the filter.
      * 
      */
     private String trafficMirrorFilterId;
@@ -38,7 +38,7 @@ public final class GetTrafficMirrorFiltersFilter {
 
     private GetTrafficMirrorFiltersFilter() {}
     /**
-     * @return The ID of the Traffic Mirror Filter.
+     * @return (String) The ID of the Traffic Mirror Filter.
      * 
      */
     public String id() {
@@ -52,14 +52,14 @@ public final class GetTrafficMirrorFiltersFilter {
         return this.status;
     }
     /**
-     * @return The description of the filter.
+     * @return (String) The description of the filter.
      * 
      */
     public String trafficMirrorFilterDescription() {
         return this.trafficMirrorFilterDescription;
     }
     /**
-     * @return The ID of the filter.
+     * @return (String) The ID of the filter.
      * 
      */
     public String trafficMirrorFilterId() {

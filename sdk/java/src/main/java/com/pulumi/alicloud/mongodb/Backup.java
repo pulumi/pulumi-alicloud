@@ -110,84 +110,84 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:mongodb/backup:Backup")
 public class Backup extends com.pulumi.resources.CustomResource {
     /**
-     * Backup DB Names.
+     * (String) Backup DB Names.
      * 
      */
     @Export(name="backupDbNames", refs={String.class}, tree="[0]")
     private Output<String> backupDbNames;
 
     /**
-     * @return Backup DB Names.
+     * @return (String) Backup DB Names.
      * 
      */
     public Output<String> backupDbNames() {
         return this.backupDbNames;
     }
     /**
-     * Backup Download URL.
+     * (String) Backup Download URL.
      * 
      */
     @Export(name="backupDownloadUrl", refs={String.class}, tree="[0]")
     private Output<String> backupDownloadUrl;
 
     /**
-     * @return Backup Download URL.
+     * @return (String) Backup Download URL.
      * 
      */
     public Output<String> backupDownloadUrl() {
         return this.backupDownloadUrl;
     }
     /**
-     * The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     @Export(name="backupEndTime", refs={String.class}, tree="[0]")
     private Output<String> backupEndTime;
 
     /**
-     * @return The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     public Output<String> backupEndTime() {
         return this.backupEndTime;
     }
     /**
-     * Backup Id.
+     * (String) Backup Id.
      * 
      */
     @Export(name="backupId", refs={String.class}, tree="[0]")
     private Output<String> backupId;
 
     /**
-     * @return Backup Id.
+     * @return (String) Backup Id.
      * 
      */
     public Output<String> backupId() {
         return this.backupId;
     }
     /**
-     * Backup Intranet DownloadURL.
+     * (String) Backup Intranet DownloadURL.
      * 
      */
     @Export(name="backupIntranetDownloadUrl", refs={String.class}, tree="[0]")
     private Output<String> backupIntranetDownloadUrl;
 
     /**
-     * @return Backup Intranet DownloadURL.
+     * @return (String) Backup Intranet DownloadURL.
      * 
      */
     public Output<String> backupIntranetDownloadUrl() {
         return this.backupIntranetDownloadUrl;
     }
     /**
-     * The backup task ID.
+     * (String) The backup task ID.
      * 
      */
     @Export(name="backupJobId", refs={String.class}, tree="[0]")
     private Output<String> backupJobId;
 
     /**
-     * @return The backup task ID.
+     * @return (String) The backup task ID.
      * 
      */
     public Output<String> backupJobId() {
@@ -208,14 +208,14 @@ public class Backup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.backupMethod);
     }
     /**
-     * Backup Mode. Valid values: `Automated`, `Manual`.
+     * (String) Backup Mode. Valid values: `Automated`, `Manual`.
      * 
      */
     @Export(name="backupMode", refs={String.class}, tree="[0]")
     private Output<String> backupMode;
 
     /**
-     * @return Backup Mode. Valid values: `Automated`, `Manual`.
+     * @return (String) Backup Mode. Valid values: `Automated`, `Manual`.
      * 
      */
     public Output<String> backupMode() {
@@ -236,42 +236,42 @@ public class Backup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.backupRetentionPeriod);
     }
     /**
-     * Backup Size in Bytes.
+     * (Int) Backup Size in Bytes.
      * 
      */
     @Export(name="backupSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> backupSize;
 
     /**
-     * @return Backup Size in Bytes.
+     * @return (Int) Backup Size in Bytes.
      * 
      */
     public Output<Integer> backupSize() {
         return this.backupSize;
     }
     /**
-     * The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     @Export(name="backupStartTime", refs={String.class}, tree="[0]")
     private Output<String> backupStartTime;
 
     /**
-     * @return The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     public Output<String> backupStartTime() {
         return this.backupStartTime;
     }
     /**
-     * Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+     * (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
      * 
      */
     @Export(name="backupType", refs={String.class}, tree="[0]")
     private Output<String> backupType;
 
     /**
-     * @return Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+     * @return (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
      * 
      */
     public Output<String> backupType() {
@@ -292,14 +292,14 @@ public class Backup extends com.pulumi.resources.CustomResource {
         return this.dbInstanceId;
     }
     /**
-     * The status of the resource. Valid values: `Success`, `Failed`.
+     * (String) The status of the resource. Valid values: `Success`, `Failed`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Success`, `Failed`.
+     * @return (String) The status of the resource. Valid values: `Success`, `Failed`.
      * 
      */
     public Output<String> status() {

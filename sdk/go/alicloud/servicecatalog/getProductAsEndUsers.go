@@ -62,21 +62,23 @@ type GetProductAsEndUsersArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	SortBy     *string `pulumi:"sortBy"`
-	SortOrder  *string `pulumi:"sortOrder"`
+	// The field that is used to sort the queried data.
+	SortBy *string `pulumi:"sortBy"`
+	// The sorting method. Valid values: `Asc`, `Desc`.
+	SortOrder *string `pulumi:"sortOrder"`
 }
 
 // A collection of values returned by getProductAsEndUsers.
 type GetProductAsEndUsersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Product As End User IDs.
+	// (List) A list of Product As End User IDs.
 	Ids        []string `pulumi:"ids"`
 	NameRegex  *string  `pulumi:"nameRegex"`
 	OutputFile *string  `pulumi:"outputFile"`
 	SortBy     *string  `pulumi:"sortBy"`
 	SortOrder  *string  `pulumi:"sortOrder"`
-	// A list of Product As End User Entries. Each element contains the following attributes:
+	// A list of Product As End User Entries.
 	Users []GetProductAsEndUsersUser `pulumi:"users"`
 }
 
@@ -93,8 +95,10 @@ type GetProductAsEndUsersOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	SortBy     pulumi.StringPtrInput `pulumi:"sortBy"`
-	SortOrder  pulumi.StringPtrInput `pulumi:"sortOrder"`
+	// The field that is used to sort the queried data.
+	SortBy pulumi.StringPtrInput `pulumi:"sortBy"`
+	// The sorting method. Valid values: `Asc`, `Desc`.
+	SortOrder pulumi.StringPtrInput `pulumi:"sortOrder"`
 }
 
 func (GetProductAsEndUsersOutputArgs) ElementType() reflect.Type {
@@ -121,7 +125,7 @@ func (o GetProductAsEndUsersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Product As End User IDs.
+// (List) A list of Product As End User IDs.
 func (o GetProductAsEndUsersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -142,7 +146,7 @@ func (o GetProductAsEndUsersResultOutput) SortOrder() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersResult) *string { return v.SortOrder }).(pulumi.StringPtrOutput)
 }
 
-// A list of Product As End User Entries. Each element contains the following attributes:
+// A list of Product As End User Entries.
 func (o GetProductAsEndUsersResultOutput) Users() GetProductAsEndUsersUserArrayOutput {
 	return o.ApplyT(func(v GetProductAsEndUsersResult) []GetProductAsEndUsersUser { return v.Users }).(GetProductAsEndUsersUserArrayOutput)
 }

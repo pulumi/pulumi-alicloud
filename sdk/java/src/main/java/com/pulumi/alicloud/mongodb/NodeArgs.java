@@ -248,7 +248,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The number of read-only nodes in the Shard.
      * 
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      * 
      * &gt; **NOTE:**  This parameter is currently only supported by China Station.
      * 
@@ -259,7 +259,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The number of read-only nodes in the Shard.
      * 
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      * 
      * &gt; **NOTE:**  This parameter is currently only supported by China Station.
      * 
@@ -635,7 +635,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param readonlyReplicas The number of read-only nodes in the Shard.
          * 
-         * Value range: `0` to `5` (integer). Default value: **0 * *.
+         * Value range: `0` to `5` (integer). Default value: `0`.
          * 
          * &gt; **NOTE:**  This parameter is currently only supported by China Station.
          * 
@@ -650,7 +650,7 @@ public final class NodeArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param readonlyReplicas The number of read-only nodes in the Shard.
          * 
-         * Value range: `0` to `5` (integer). Default value: **0 * *.
+         * Value range: `0` to `5` (integer). Default value: `0`.
          * 
          * &gt; **NOTE:**  This parameter is currently only supported by China Station.
          * 

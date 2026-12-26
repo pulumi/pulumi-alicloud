@@ -200,7 +200,7 @@ class GetAlertRulesV2Result:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Alert Rule V2 IDs.
+        (List) A list of Alert Rule V2 IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -213,7 +213,7 @@ class GetAlertRulesV2Result:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetAlertRulesV2RuleResult']:
         """
-        A list of Alert Rule V2 Entries. Each element contains the following attributes:
+        A list of Alert Rule V2 Entries.
         """
         return pulumi.get(self, "rules")
 
@@ -221,7 +221,7 @@ class GetAlertRulesV2Result:
     @pulumi.getter
     def workspace(self) -> Optional[_builtins.str]:
         """
-        Workspace.
+        (String) Workspace.
         """
         return pulumi.get(self, "workspace")
 
@@ -293,7 +293,11 @@ def get_alert_rules_v2(filter_datasource_type_eq: Optional[_builtins.str] = None
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "terraform-example"
+        name = "tf-cms-alert-v2-d"
+    default_project = alicloud.log.Project("default", project_name=f"{name}-sls")
+    default_workspace = alicloud.cms.Workspace("default",
+        workspace_name=name,
+        sls_project=default_project.project_name)
     default_alert_rule_v2 = alicloud.cms.AlertRuleV2("default",
         content_template="umodel test alert on ${metric}",
         schedule_config={
@@ -310,10 +314,12 @@ def get_alert_rules_v2(filter_datasource_type_eq: Optional[_builtins.str] = None
             "enabled": False,
         },
         query_config={
-            "entity_type": "instance",
+            "entity_type": "apm.service",
             "type": "UMODEL_METRICSET_QUERY",
-            "entity_domain": "ecs",
-            "metric": "CPUUtilization",
+            "entity_domain": "apm",
+            "metric": "request_count",
+            "window_secs": 60,
+            "aggregate": "AVG",
             "label_filters": [
                 {
                     "operator": "=",
@@ -326,23 +332,25 @@ def get_alert_rules_v2(filter_datasource_type_eq: Optional[_builtins.str] = None
                     "name": "env",
                 },
             ],
-            "metric_set": "acs_ecs_dashboard",
+            "metric_set": "apm.metric.apm.service",
         },
-        display_name="regression-umodel-10",
+        display_name=name,
         enabled=True,
-        notify_config={
-            "type": "DIRECT_NOTIFY",
-            "channels": [{
-                "type": "GROUP",
-                "identifiers": ["regression-test"],
-            }],
-        },
+        workspace=default_workspace.id,
         condition_config={
             "operator": "GT",
             "type": "UMODEL_METRICSET_CONDITION",
             "severity": "CRITICAL",
             "duration_secs": 60,
             "threshold": float(90),
+        },
+        observe_resource_config={
+            "relation_type": "ALL",
+            "resources": [],
+        },
+        rca_config={
+            "enable_rca": False,
+            "digital_employee_name": "employee-a",
         })
     default = alicloud.cms.get_alert_rules_v2_output(ids=[default_alert_rule_v2.id])
     pulumi.export("alicloudCmsAlertRuleV2ExampleId", default.rules[0].id)
@@ -369,7 +377,7 @@ def get_alert_rules_v2(filter_datasource_type_eq: Optional[_builtins.str] = None
     :param _builtins.str filter_uuid_in: Filter by UUID list inclusion match. Separate multiple UUIDs with commas (,).
     :param Sequence[_builtins.str] ids: A list of Alert Rule V2 IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str workspace: Workspace.
+    :param _builtins.str workspace: Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
     """
     __args__ = dict()
     __args__['filterDatasourceTypeEq'] = filter_datasource_type_eq
@@ -456,7 +464,11 @@ def get_alert_rules_v2_output(filter_datasource_type_eq: pulumi.Input[Optional[_
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "terraform-example"
+        name = "tf-cms-alert-v2-d"
+    default_project = alicloud.log.Project("default", project_name=f"{name}-sls")
+    default_workspace = alicloud.cms.Workspace("default",
+        workspace_name=name,
+        sls_project=default_project.project_name)
     default_alert_rule_v2 = alicloud.cms.AlertRuleV2("default",
         content_template="umodel test alert on ${metric}",
         schedule_config={
@@ -473,10 +485,12 @@ def get_alert_rules_v2_output(filter_datasource_type_eq: pulumi.Input[Optional[_
             "enabled": False,
         },
         query_config={
-            "entity_type": "instance",
+            "entity_type": "apm.service",
             "type": "UMODEL_METRICSET_QUERY",
-            "entity_domain": "ecs",
-            "metric": "CPUUtilization",
+            "entity_domain": "apm",
+            "metric": "request_count",
+            "window_secs": 60,
+            "aggregate": "AVG",
             "label_filters": [
                 {
                     "operator": "=",
@@ -489,23 +503,25 @@ def get_alert_rules_v2_output(filter_datasource_type_eq: pulumi.Input[Optional[_
                     "name": "env",
                 },
             ],
-            "metric_set": "acs_ecs_dashboard",
+            "metric_set": "apm.metric.apm.service",
         },
-        display_name="regression-umodel-10",
+        display_name=name,
         enabled=True,
-        notify_config={
-            "type": "DIRECT_NOTIFY",
-            "channels": [{
-                "type": "GROUP",
-                "identifiers": ["regression-test"],
-            }],
-        },
+        workspace=default_workspace.id,
         condition_config={
             "operator": "GT",
             "type": "UMODEL_METRICSET_CONDITION",
             "severity": "CRITICAL",
             "duration_secs": 60,
             "threshold": float(90),
+        },
+        observe_resource_config={
+            "relation_type": "ALL",
+            "resources": [],
+        },
+        rca_config={
+            "enable_rca": False,
+            "digital_employee_name": "employee-a",
         })
     default = alicloud.cms.get_alert_rules_v2_output(ids=[default_alert_rule_v2.id])
     pulumi.export("alicloudCmsAlertRuleV2ExampleId", default.rules[0].id)
@@ -532,7 +548,7 @@ def get_alert_rules_v2_output(filter_datasource_type_eq: pulumi.Input[Optional[_
     :param _builtins.str filter_uuid_in: Filter by UUID list inclusion match. Separate multiple UUIDs with commas (,).
     :param Sequence[_builtins.str] ids: A list of Alert Rule V2 IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str workspace: Workspace.
+    :param _builtins.str workspace: Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
     """
     __args__ = dict()
     __args__['filterDatasourceTypeEq'] = filter_datasource_type_eq

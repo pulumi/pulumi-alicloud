@@ -133,14 +133,14 @@ public final class DdosBgpInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+     * The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+     * @return The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -163,14 +163,14 @@ public final class DdosBgpInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.259.0) The status of the Instance.
+     * (String, Available since v1.259.0) The status of the Instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Available since v1.259.0) The status of the Instance.
+     * @return (String, Available since v1.259.0) The status of the Instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -400,7 +400,7 @@ public final class DdosBgpInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class DdosBgpInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class DdosBgpInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status (Available since v1.259.0) The status of the Instance.
+         * @param status (String, Available since v1.259.0) The status of the Instance.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class DdosBgpInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status (Available since v1.259.0) The status of the Instance.
+         * @param status (String, Available since v1.259.0) The status of the Instance.
          * 
          * @return builder
          * 

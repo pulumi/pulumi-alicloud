@@ -39,13 +39,14 @@ class ClusterEndpointArgs:
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: Node id list for endpoint configuration. At least 2 nodes if specified, or if the cluster has more than 3 nodes, read-only endpoint is allowed to mount only one node. Default is all nodes.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] scc_mode: Specifies whether to enable global consistency (high-performance mode). Valid values are `on` and `off`. Before setting this argument to `on`, set `ConsistLevel` in `endpoint_config` to `0` (eventual consistency).
         :param pulumi.Input[_builtins.str] ssl_auto_rotate: Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-               **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+               
+               > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
                For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         :param pulumi.Input[_builtins.str] ssl_enabled: Specifies how to modify the SSL encryption status. Valid values: `Disable`, `Enable`, `Update`.
         """
@@ -137,7 +138,7 @@ class ClusterEndpointArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the endpoint address.
+        The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         """
         return pulumi.get(self, "net_type")
 
@@ -161,7 +162,7 @@ class ClusterEndpointArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -198,7 +199,8 @@ class ClusterEndpointArgs:
     def ssl_auto_rotate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-        **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+
+        > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
         For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         """
         return pulumi.get(self, "ssl_auto_rotate")
@@ -247,21 +249,22 @@ class _ClusterEndpointState:
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
-        :param pulumi.Input[_builtins.str] db_endpoint_id: The ID of the cluster endpoint.
+        :param pulumi.Input[_builtins.str] db_endpoint_id: (String) The ID of the cluster endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
-        :param pulumi.Input[_builtins.str] endpoint_type: Type of endpoint.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
+        :param pulumi.Input[_builtins.str] endpoint_type: (String) Type of endpoint.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: Node id list for endpoint configuration. At least 2 nodes if specified, or if the cluster has more than 3 nodes, read-only endpoint is allowed to mount only one node. Default is all nodes.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] scc_mode: Specifies whether to enable global consistency (high-performance mode). Valid values are `on` and `off`. Before setting this argument to `on`, set `ConsistLevel` in `endpoint_config` to `0` (eventual consistency).
         :param pulumi.Input[_builtins.str] ssl_auto_rotate: Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-               **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+               
+               > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
                For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
-        :param pulumi.Input[_builtins.str] ssl_certificate_url: The specifies SSL certificate download link.
-        :param pulumi.Input[_builtins.str] ssl_connection_string: The SSL connection string.
+        :param pulumi.Input[_builtins.str] ssl_certificate_url: (String) The specifies SSL certificate download link.
+        :param pulumi.Input[_builtins.str] ssl_connection_string: (String) The SSL connection string.
         :param pulumi.Input[_builtins.str] ssl_enabled: Specifies how to modify the SSL encryption status. Valid values: `Disable`, `Enable`, `Update`.
-        :param pulumi.Input[_builtins.str] ssl_expire_time: The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] ssl_expire_time: (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         if auto_add_new_nodes is not None:
             pulumi.set(__self__, "auto_add_new_nodes", auto_add_new_nodes)
@@ -350,7 +353,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="dbEndpointId")
     def db_endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the cluster endpoint.
+        (String) The ID of the cluster endpoint.
         """
         return pulumi.get(self, "db_endpoint_id")
 
@@ -374,7 +377,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of endpoint.
+        (String) Type of endpoint.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -386,7 +389,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the endpoint address.
+        The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         """
         return pulumi.get(self, "net_type")
 
@@ -410,7 +413,7 @@ class _ClusterEndpointState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -447,7 +450,8 @@ class _ClusterEndpointState:
     def ssl_auto_rotate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-        **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+
+        > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
         For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         """
         return pulumi.get(self, "ssl_auto_rotate")
@@ -460,7 +464,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="sslCertificateUrl")
     def ssl_certificate_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specifies SSL certificate download link.
+        (String) The specifies SSL certificate download link.
         """
         return pulumi.get(self, "ssl_certificate_url")
 
@@ -472,7 +476,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="sslConnectionString")
     def ssl_connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SSL connection string.
+        (String) The SSL connection string.
         """
         return pulumi.get(self, "ssl_connection_string")
 
@@ -496,7 +500,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="sslExpireTime")
     def ssl_expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "ssl_expire_time")
 
@@ -579,13 +583,14 @@ class ClusterEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: Node id list for endpoint configuration. At least 2 nodes if specified, or if the cluster has more than 3 nodes, read-only endpoint is allowed to mount only one node. Default is all nodes.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] scc_mode: Specifies whether to enable global consistency (high-performance mode). Valid values are `on` and `off`. Before setting this argument to `on`, set `ConsistLevel` in `endpoint_config` to `0` (eventual consistency).
         :param pulumi.Input[_builtins.str] ssl_auto_rotate: Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-               **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+               
+               > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
                For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         :param pulumi.Input[_builtins.str] ssl_enabled: Specifies how to modify the SSL encryption status. Valid values: `Disable`, `Enable`, `Update`.
         """
@@ -736,21 +741,22 @@ class ClusterEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
         :param pulumi.Input[_builtins.str] db_endpoint_description: The name of the endpoint.
-        :param pulumi.Input[_builtins.str] db_endpoint_id: The ID of the cluster endpoint.
+        :param pulumi.Input[_builtins.str] db_endpoint_id: (String) The ID of the cluster endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
-        :param pulumi.Input[_builtins.str] endpoint_type: Type of endpoint.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address.
+        :param pulumi.Input[_builtins.str] endpoint_type: (String) Type of endpoint.
+        :param pulumi.Input[_builtins.str] net_type: The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nodes: Node id list for endpoint configuration. At least 2 nodes if specified, or if the cluster has more than 3 nodes, read-only endpoint is allowed to mount only one node. Default is all nodes.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] read_write_mode: Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
         :param pulumi.Input[_builtins.str] scc_mode: Specifies whether to enable global consistency (high-performance mode). Valid values are `on` and `off`. Before setting this argument to `on`, set `ConsistLevel` in `endpoint_config` to `0` (eventual consistency).
         :param pulumi.Input[_builtins.str] ssl_auto_rotate: Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-               **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+               
+               > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
                For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
-        :param pulumi.Input[_builtins.str] ssl_certificate_url: The specifies SSL certificate download link.
-        :param pulumi.Input[_builtins.str] ssl_connection_string: The SSL connection string.
+        :param pulumi.Input[_builtins.str] ssl_certificate_url: (String) The specifies SSL certificate download link.
+        :param pulumi.Input[_builtins.str] ssl_connection_string: (String) The SSL connection string.
         :param pulumi.Input[_builtins.str] ssl_enabled: Specifies how to modify the SSL encryption status. Valid values: `Disable`, `Enable`, `Update`.
-        :param pulumi.Input[_builtins.str] ssl_expire_time: The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] ssl_expire_time: (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -851,7 +857,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="dbEndpointId")
     def db_endpoint_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the cluster endpoint.
+        (String) The ID of the cluster endpoint.
         """
         return pulumi.get(self, "db_endpoint_id")
 
@@ -867,7 +873,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of endpoint.
+        (String) Type of endpoint.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -875,7 +881,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The network type of the endpoint address.
+        The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
         """
         return pulumi.get(self, "net_type")
 
@@ -891,7 +897,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -916,7 +922,8 @@ class ClusterEndpoint(pulumi.CustomResource):
     def ssl_auto_rotate(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-        **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+
+        > **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
         For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
         """
         return pulumi.get(self, "ssl_auto_rotate")
@@ -925,7 +932,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="sslCertificateUrl")
     def ssl_certificate_url(self) -> pulumi.Output[_builtins.str]:
         """
-        The specifies SSL certificate download link.
+        (String) The specifies SSL certificate download link.
         """
         return pulumi.get(self, "ssl_certificate_url")
 
@@ -933,7 +940,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="sslConnectionString")
     def ssl_connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The SSL connection string.
+        (String) The SSL connection string.
         """
         return pulumi.get(self, "ssl_connection_string")
 
@@ -949,7 +956,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="sslExpireTime")
     def ssl_expire_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "ssl_expire_time")
 

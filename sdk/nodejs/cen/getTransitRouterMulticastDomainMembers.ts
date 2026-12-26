@@ -67,16 +67,16 @@ export interface GetTransitRouterMulticastDomainMembersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Transit Router Multicast Domain Member Entries. Each element contains the following attributes:
+     * A list of Transit Router Multicast Domain Member Entries.
      */
     readonly members: outputs.cen.GetTransitRouterMulticastDomainMembersMember[];
     /**
-     * ENI ID of multicast member.
+     * (String) ENI ID of multicast member.
      */
     readonly networkInterfaceId?: string;
     readonly outputFile?: string;
     /**
-     * The ID of the multicast domain to which the multicast member belongs.
+     * (String) The ID of the multicast domain to which the multicast member belongs.
      */
     readonly transitRouterMulticastDomainId: string;
 }

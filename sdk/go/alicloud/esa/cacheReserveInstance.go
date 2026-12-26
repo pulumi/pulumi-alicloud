@@ -76,15 +76,15 @@ type CacheReserveInstance struct {
 	// - `HK`: Hong Kong, China
 	// - `CN`: Mainland China
 	CrRegion pulumi.StringPtrOutput `pulumi:"crRegion"`
-	// Instance purchase time.
+	// (String) Instance purchase time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Specifies whether to enable auto payment.
+	// Specifies whether to enable auto payment. Valid values: `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// Purchase period (unit: month).
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// Cache retention specification (unit: GB).
 	QuotaGb pulumi.IntPtrOutput `pulumi:"quotaGb"`
-	// The status of the cache reserve instance. , it is unavailable.
+	// (String) The status of the cache reserve instance. , it is unavailable.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -129,15 +129,15 @@ type cacheReserveInstanceState struct {
 	// - `HK`: Hong Kong, China
 	// - `CN`: Mainland China
 	CrRegion *string `pulumi:"crRegion"`
-	// Instance purchase time.
+	// (String) Instance purchase time.
 	CreateTime *string `pulumi:"createTime"`
-	// Specifies whether to enable auto payment.
+	// Specifies whether to enable auto payment. Valid values: `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
 	// Purchase period (unit: month).
 	Period *int `pulumi:"period"`
 	// Cache retention specification (unit: GB).
 	QuotaGb *int `pulumi:"quotaGb"`
-	// The status of the cache reserve instance. , it is unavailable.
+	// (String) The status of the cache reserve instance. , it is unavailable.
 	Status *string `pulumi:"status"`
 }
 
@@ -150,15 +150,15 @@ type CacheReserveInstanceState struct {
 	// - `HK`: Hong Kong, China
 	// - `CN`: Mainland China
 	CrRegion pulumi.StringPtrInput
-	// Instance purchase time.
+	// (String) Instance purchase time.
 	CreateTime pulumi.StringPtrInput
-	// Specifies whether to enable auto payment.
+	// Specifies whether to enable auto payment. Valid values: `Subscription`.
 	PaymentType pulumi.StringPtrInput
 	// Purchase period (unit: month).
 	Period pulumi.IntPtrInput
 	// Cache retention specification (unit: GB).
 	QuotaGb pulumi.IntPtrInput
-	// The status of the cache reserve instance. , it is unavailable.
+	// (String) The status of the cache reserve instance. , it is unavailable.
 	Status pulumi.StringPtrInput
 }
 
@@ -181,7 +181,7 @@ type cacheReserveInstanceArgs struct {
 	// - `HK`: Hong Kong, China
 	// - `CN`: Mainland China
 	CrRegion *string `pulumi:"crRegion"`
-	// Specifies whether to enable auto payment.
+	// Specifies whether to enable auto payment. Valid values: `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
 	// Purchase period (unit: month).
 	Period *int `pulumi:"period"`
@@ -199,7 +199,7 @@ type CacheReserveInstanceArgs struct {
 	// - `HK`: Hong Kong, China
 	// - `CN`: Mainland China
 	CrRegion pulumi.StringPtrInput
-	// Specifies whether to enable auto payment.
+	// Specifies whether to enable auto payment. Valid values: `Subscription`.
 	PaymentType pulumi.StringInput
 	// Purchase period (unit: month).
 	Period pulumi.IntPtrInput
@@ -311,12 +311,12 @@ func (o CacheReserveInstanceOutput) CrRegion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CacheReserveInstance) pulumi.StringPtrOutput { return v.CrRegion }).(pulumi.StringPtrOutput)
 }
 
-// Instance purchase time.
+// (String) Instance purchase time.
 func (o CacheReserveInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *CacheReserveInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable auto payment.
+// Specifies whether to enable auto payment. Valid values: `Subscription`.
 func (o CacheReserveInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CacheReserveInstance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -331,7 +331,7 @@ func (o CacheReserveInstanceOutput) QuotaGb() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CacheReserveInstance) pulumi.IntPtrOutput { return v.QuotaGb }).(pulumi.IntPtrOutput)
 }
 
-// The status of the cache reserve instance. , it is unavailable.
+// (String) The status of the cache reserve instance. , it is unavailable.
 func (o CacheReserveInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CacheReserveInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

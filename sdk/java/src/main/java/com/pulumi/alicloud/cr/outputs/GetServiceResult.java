@@ -20,7 +20,7 @@ public final class GetServiceResult {
     private String id;
     private String password;
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     private String status;
@@ -40,7 +40,7 @@ public final class GetServiceResult {
         return this.password;
     }
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     public String status() {

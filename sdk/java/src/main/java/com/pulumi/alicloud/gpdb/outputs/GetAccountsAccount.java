@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccount {
     /**
-     * @return The description of the account.
+     * @return (String) The description of the account.
      * 
      */
     private String accountDescription;
     /**
-     * @return The name of the account.
+     * @return (String) The name of the account.
      * 
      */
     private String accountName;
@@ -26,7 +26,7 @@ public final class GetAccountsAccount {
      */
     private String dbInstanceId;
     /**
-     * @return The ID of the Account. Its value is same as Queue Name.
+     * @return (String) The ID of the Account. Its value is same as Queue Name.
      * 
      */
     private String id;
@@ -38,14 +38,14 @@ public final class GetAccountsAccount {
 
     private GetAccountsAccount() {}
     /**
-     * @return The description of the account.
+     * @return (String) The description of the account.
      * 
      */
     public String accountDescription() {
         return this.accountDescription;
     }
     /**
-     * @return The name of the account.
+     * @return (String) The name of the account.
      * 
      */
     public String accountName() {
@@ -59,7 +59,7 @@ public final class GetAccountsAccount {
         return this.dbInstanceId;
     }
     /**
-     * @return The ID of the Account. Its value is same as Queue Name.
+     * @return (String) The ID of the Account. Its value is same as Queue Name.
      * 
      */
     public String id() {

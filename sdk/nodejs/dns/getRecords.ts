@@ -71,11 +71,11 @@ export interface GetRecordsArgs {
      */
     outputFile?: string;
     /**
-     * Record status. Valid items are `ENABLE` and `DISABLE`.
+     * Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
      */
     status?: string;
     /**
-     * Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      */
     type?: string;
     /**
@@ -89,7 +89,7 @@ export interface GetRecordsArgs {
  */
 export interface GetRecordsResult {
     /**
-     * Name of the domain the record belongs to.
+     * (String) Name of the domain the record belongs to.
      */
     readonly domainName: string;
     readonly hostRecordRegex?: string;
@@ -98,29 +98,29 @@ export interface GetRecordsResult {
      */
     readonly id: string;
     /**
-     * A list of record IDs.
+     * (List) A list of record IDs.
      */
     readonly ids: string[];
     readonly isLocked?: boolean;
     /**
-     * ISP line of the record.
+     * (String) ISP line of the record.
      */
     readonly line?: string;
     readonly outputFile?: string;
     /**
-     * A list of records. Each element contains the following attributes:
+     * A list of records.
      */
     readonly records: outputs.dns.GetRecordsRecord[];
     /**
-     * Status of the record.
+     * (String) Status of the record.
      */
     readonly status?: string;
     /**
-     * Type of the record.
+     * (String) Type of the record.
      */
     readonly type?: string;
     /**
-     * A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
+     * (List) A list of entire URLs. Each item format as `<host_record>.<domain_name>`.
      */
     readonly urls: string[];
     readonly valueRegex?: string;
@@ -190,11 +190,11 @@ export interface GetRecordsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Record status. Valid items are `ENABLE` and `DISABLE`.
+     * Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      */
     type?: pulumi.Input<string | undefined>;
     /**

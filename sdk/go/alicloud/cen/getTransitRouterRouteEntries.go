@@ -11,9 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+// This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
 //
-// > **NOTE:** Available in 1.126.0+
+// > **NOTE:** Available since v1.126.0+
 func GetTransitRouterRouteEntries(ctx *pulumi.Context, args *GetTransitRouterRouteEntriesArgs, opts ...pulumi.InvokeOption) (*GetTransitRouterRouteEntriesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTransitRouterRouteEntriesResult
@@ -27,39 +27,81 @@ func GetTransitRouterRouteEntries(ctx *pulumi.Context, args *GetTransitRouterRou
 // A collection of arguments for invoking getTransitRouterRouteEntries.
 type GetTransitRouterRouteEntriesArgs struct {
 	// A list of CEN Transit Router Route Entry IDs.
-	Ids       []string `pulumi:"ids"`
-	NameRegex *string  `pulumi:"nameRegex"`
+	Ids []string `pulumi:"ids"`
+	// A regex string to filter results by transit router route entry name.
+	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	Status     *string `pulumi:"status"`
+	// The ID of the prefix list.
+	PrefixListId *string `pulumi:"prefixListId"`
+	// A list of route filters, up to 10 items. See `routeFilter` below.
+	RouteFilters []GetTransitRouterRouteEntriesRouteFilter `pulumi:"routeFilters"`
+	// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+	Status *string `pulumi:"status"`
+	// The destination CIDR block of the route entry.
+	//
+	// > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
+	TransitRouterRouteEntryDestinationCidrBlock *string `pulumi:"transitRouterRouteEntryDestinationCidrBlock"`
 	// A list of ID of the cen transit router route entry.
 	TransitRouterRouteEntryIds []string `pulumi:"transitRouterRouteEntryIds"`
 	// A list of name of the cen transit router route entry.
 	TransitRouterRouteEntryNames []string `pulumi:"transitRouterRouteEntryNames"`
-	// The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+	// The ID of the next hop.
+	TransitRouterRouteEntryNextHopId *string `pulumi:"transitRouterRouteEntryNextHopId"`
+	// The resource ID of the next hop.
+	TransitRouterRouteEntryNextHopResourceId *string `pulumi:"transitRouterRouteEntryNextHopResourceId"`
+	// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryNextHopResourceType *string `pulumi:"transitRouterRouteEntryNextHopResourceType"`
+	// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+	TransitRouterRouteEntryNextHopType *string `pulumi:"transitRouterRouteEntryNextHopType"`
+	// The origin resource ID of the route entry.
+	TransitRouterRouteEntryOriginResourceId *string `pulumi:"transitRouterRouteEntryOriginResourceId"`
+	// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryOriginResourceType *string `pulumi:"transitRouterRouteEntryOriginResourceType"`
+	// The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
 	TransitRouterRouteEntryStatus *string `pulumi:"transitRouterRouteEntryStatus"`
+	// The type of the route entry. Valid values: `Static`, `Propagated`.
+	TransitRouterRouteEntryType *string `pulumi:"transitRouterRouteEntryType"`
 	// ID of the CEN Transit Router Route Table.
 	TransitRouterRouteTableId string `pulumi:"transitRouterRouteTableId"`
 }
 
 // A collection of values returned by getTransitRouterRouteEntries.
 type GetTransitRouterRouteEntriesResult struct {
-	// A list of CEN Route Entries. Each element contains the following attributes:
+	// A list of CEN Route Entries.
 	Entries []GetTransitRouterRouteEntriesEntry `pulumi:"entries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN Transit Router Route Entry IDs.
+	// (List) A list of CEN Transit Router Route Entry IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of CEN Transit Router Route Entry Names.
-	Names                        []string `pulumi:"names"`
-	OutputFile                   *string  `pulumi:"outputFile"`
-	Status                       *string  `pulumi:"status"`
-	TransitRouterRouteEntryIds   []string `pulumi:"transitRouterRouteEntryIds"`
-	TransitRouterRouteEntryNames []string `pulumi:"transitRouterRouteEntryNames"`
-	// The status of the route entry in CEN.
-	TransitRouterRouteEntryStatus *string `pulumi:"transitRouterRouteEntryStatus"`
-	TransitRouterRouteTableId     string  `pulumi:"transitRouterRouteTableId"`
+	// (List) A list of CEN Transit Router Route Entry Names.
+	Names        []string                                  `pulumi:"names"`
+	OutputFile   *string                                   `pulumi:"outputFile"`
+	PrefixListId *string                                   `pulumi:"prefixListId"`
+	RouteFilters []GetTransitRouterRouteEntriesRouteFilter `pulumi:"routeFilters"`
+	// (String) The status of the route entry in CEN.
+	Status *string `pulumi:"status"`
+	// (String) The destination CIDR block of the route entry.
+	TransitRouterRouteEntryDestinationCidrBlock *string  `pulumi:"transitRouterRouteEntryDestinationCidrBlock"`
+	TransitRouterRouteEntryIds                  []string `pulumi:"transitRouterRouteEntryIds"`
+	TransitRouterRouteEntryNames                []string `pulumi:"transitRouterRouteEntryNames"`
+	// (String) ID of the next hop.
+	TransitRouterRouteEntryNextHopId *string `pulumi:"transitRouterRouteEntryNextHopId"`
+	// (String) The resource ID of the next hop.
+	TransitRouterRouteEntryNextHopResourceId *string `pulumi:"transitRouterRouteEntryNextHopResourceId"`
+	// (String) The resource type of the next hop.
+	TransitRouterRouteEntryNextHopResourceType *string `pulumi:"transitRouterRouteEntryNextHopResourceType"`
+	// (String) Type of the next hop.
+	TransitRouterRouteEntryNextHopType *string `pulumi:"transitRouterRouteEntryNextHopType"`
+	// (String) The origin resource ID of the route entry.
+	TransitRouterRouteEntryOriginResourceId *string `pulumi:"transitRouterRouteEntryOriginResourceId"`
+	// (String) The origin resource type of the route entry.
+	TransitRouterRouteEntryOriginResourceType *string `pulumi:"transitRouterRouteEntryOriginResourceType"`
+	TransitRouterRouteEntryStatus             *string `pulumi:"transitRouterRouteEntryStatus"`
+	// (String) Type of the route entry.
+	TransitRouterRouteEntryType *string `pulumi:"transitRouterRouteEntryType"`
+	TransitRouterRouteTableId   string  `pulumi:"transitRouterRouteTableId"`
 }
 
 func GetTransitRouterRouteEntriesOutput(ctx *pulumi.Context, args GetTransitRouterRouteEntriesOutputArgs, opts ...pulumi.InvokeOption) GetTransitRouterRouteEntriesResultOutput {
@@ -70,17 +112,41 @@ func GetTransitRouterRouteEntriesOutput(ctx *pulumi.Context, args GetTransitRout
 // A collection of arguments for invoking getTransitRouterRouteEntries.
 type GetTransitRouterRouteEntriesOutputArgs struct {
 	// A list of CEN Transit Router Route Entry IDs.
-	Ids       pulumi.StringArrayInput `pulumi:"ids"`
-	NameRegex pulumi.StringPtrInput   `pulumi:"nameRegex"`
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// A regex string to filter results by transit router route entry name.
+	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	Status     pulumi.StringPtrInput `pulumi:"status"`
+	// The ID of the prefix list.
+	PrefixListId pulumi.StringPtrInput `pulumi:"prefixListId"`
+	// A list of route filters, up to 10 items. See `routeFilter` below.
+	RouteFilters GetTransitRouterRouteEntriesRouteFilterArrayInput `pulumi:"routeFilters"`
+	// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// The destination CIDR block of the route entry.
+	//
+	// > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
+	TransitRouterRouteEntryDestinationCidrBlock pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryDestinationCidrBlock"`
 	// A list of ID of the cen transit router route entry.
 	TransitRouterRouteEntryIds pulumi.StringArrayInput `pulumi:"transitRouterRouteEntryIds"`
 	// A list of name of the cen transit router route entry.
 	TransitRouterRouteEntryNames pulumi.StringArrayInput `pulumi:"transitRouterRouteEntryNames"`
-	// The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+	// The ID of the next hop.
+	TransitRouterRouteEntryNextHopId pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryNextHopId"`
+	// The resource ID of the next hop.
+	TransitRouterRouteEntryNextHopResourceId pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryNextHopResourceId"`
+	// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryNextHopResourceType pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryNextHopResourceType"`
+	// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+	TransitRouterRouteEntryNextHopType pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryNextHopType"`
+	// The origin resource ID of the route entry.
+	TransitRouterRouteEntryOriginResourceId pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryOriginResourceId"`
+	// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryOriginResourceType pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryOriginResourceType"`
+	// The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
 	TransitRouterRouteEntryStatus pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryStatus"`
+	// The type of the route entry. Valid values: `Static`, `Propagated`.
+	TransitRouterRouteEntryType pulumi.StringPtrInput `pulumi:"transitRouterRouteEntryType"`
 	// ID of the CEN Transit Router Route Table.
 	TransitRouterRouteTableId pulumi.StringInput `pulumi:"transitRouterRouteTableId"`
 }
@@ -104,7 +170,7 @@ func (o GetTransitRouterRouteEntriesResultOutput) ToGetTransitRouterRouteEntries
 	return o
 }
 
-// A list of CEN Route Entries. Each element contains the following attributes:
+// A list of CEN Route Entries.
 func (o GetTransitRouterRouteEntriesResultOutput) Entries() GetTransitRouterRouteEntriesEntryArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) []GetTransitRouterRouteEntriesEntry { return v.Entries }).(GetTransitRouterRouteEntriesEntryArrayOutput)
 }
@@ -114,7 +180,7 @@ func (o GetTransitRouterRouteEntriesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN Transit Router Route Entry IDs.
+// (List) A list of CEN Transit Router Route Entry IDs.
 func (o GetTransitRouterRouteEntriesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -123,7 +189,7 @@ func (o GetTransitRouterRouteEntriesResultOutput) NameRegex() pulumi.StringPtrOu
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN Transit Router Route Entry Names.
+// (List) A list of CEN Transit Router Route Entry Names.
 func (o GetTransitRouterRouteEntriesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -132,8 +198,26 @@ func (o GetTransitRouterRouteEntriesResultOutput) OutputFile() pulumi.StringPtrO
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+func (o GetTransitRouterRouteEntriesResultOutput) PrefixListId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.PrefixListId }).(pulumi.StringPtrOutput)
+}
+
+func (o GetTransitRouterRouteEntriesResultOutput) RouteFilters() GetTransitRouterRouteEntriesRouteFilterArrayOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) []GetTransitRouterRouteEntriesRouteFilter {
+		return v.RouteFilters
+	}).(GetTransitRouterRouteEntriesRouteFilterArrayOutput)
+}
+
+// (String) The status of the route entry in CEN.
 func (o GetTransitRouterRouteEntriesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// (String) The destination CIDR block of the route entry.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryDestinationCidrBlock() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string {
+		return v.TransitRouterRouteEntryDestinationCidrBlock
+	}).(pulumi.StringPtrOutput)
 }
 
 func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryIds() pulumi.StringArrayOutput {
@@ -144,9 +228,45 @@ func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryNames()
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) []string { return v.TransitRouterRouteEntryNames }).(pulumi.StringArrayOutput)
 }
 
-// The status of the route entry in CEN.
+// (String) ID of the next hop.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryNextHopId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.TransitRouterRouteEntryNextHopId }).(pulumi.StringPtrOutput)
+}
+
+// (String) The resource ID of the next hop.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryNextHopResourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.TransitRouterRouteEntryNextHopResourceId }).(pulumi.StringPtrOutput)
+}
+
+// (String) The resource type of the next hop.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryNextHopResourceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string {
+		return v.TransitRouterRouteEntryNextHopResourceType
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) Type of the next hop.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryNextHopType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.TransitRouterRouteEntryNextHopType }).(pulumi.StringPtrOutput)
+}
+
+// (String) The origin resource ID of the route entry.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryOriginResourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.TransitRouterRouteEntryOriginResourceId }).(pulumi.StringPtrOutput)
+}
+
+// (String) The origin resource type of the route entry.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryOriginResourceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.TransitRouterRouteEntryOriginResourceType }).(pulumi.StringPtrOutput)
+}
+
 func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.TransitRouterRouteEntryStatus }).(pulumi.StringPtrOutput)
+}
+
+// (String) Type of the route entry.
+func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteEntryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesResult) *string { return v.TransitRouterRouteEntryType }).(pulumi.StringPtrOutput)
 }
 
 func (o GetTransitRouterRouteEntriesResultOutput) TransitRouterRouteTableId() pulumi.StringOutput {

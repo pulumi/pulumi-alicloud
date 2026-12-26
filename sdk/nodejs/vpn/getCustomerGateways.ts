@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
  *
+ * > **NOTE:** Available since v1.18.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -58,7 +60,7 @@ export interface GetCustomerGatewaysArgs {
  */
 export interface GetCustomerGatewaysResult {
     /**
-     * A list of VPN customer gateways. Each element contains the following attributes:
+     * A list of VPN customer gateways.
      */
     readonly gateways: outputs.vpn.GetCustomerGatewaysGateway[];
     /**
@@ -66,18 +68,20 @@ export interface GetCustomerGatewaysResult {
      */
     readonly id: string;
     /**
-     * IDs of VPN customer gateway.
+     * (List) IDs of VPN customer gateway.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * names of VPN customer gateway.
+     * (List) names of VPN customer gateway.
      */
     readonly names: string[];
     readonly outputFile?: string;
 }
 /**
  * The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
+ *
+ * > **NOTE:** Available since v1.18.0+.
  *
  * ## Example Usage
  *

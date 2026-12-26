@@ -27,7 +27,7 @@ class GroupPolicyAttachmentArgs:
 
         :param pulumi.Input[_builtins.str] group_name: The name of the group.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         """
@@ -63,7 +63,7 @@ class GroupPolicyAttachmentArgs:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Policy type.
+        Policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """
@@ -85,7 +85,7 @@ class _GroupPolicyAttachmentState:
 
         :param pulumi.Input[_builtins.str] group_name: The name of the group.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         """
@@ -124,7 +124,7 @@ class _GroupPolicyAttachmentState:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy type.
+        Policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """
@@ -209,7 +209,7 @@ class GroupPolicyAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] group_name: The name of the group.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         """
@@ -337,7 +337,7 @@ class GroupPolicyAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] group_name: The name of the group.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         """
@@ -382,7 +382,7 @@ class GroupPolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy type.
+        Policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """

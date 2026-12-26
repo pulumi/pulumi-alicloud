@@ -18,12 +18,12 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesClustersCluster {
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     private String availabilityZone;
     /**
-     * @return The cluster network type.
+     * @return (String) The cluster network type.
      * 
      */
     private String clusterNetworkType;
@@ -33,52 +33,52 @@ public final class GetKubernetesClustersCluster {
      */
     private List<GetKubernetesClustersClusterConnection> connections;
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     private String id;
     /**
-     * @return The ID of node image.
+     * @return (String) The ID of node image.
      * 
      */
     private String imageId;
     /**
-     * @return The keypair of ssh login cluster node, you have to create it first.
+     * @return (String) The keypair of ssh login cluster node, you have to create it first.
      * 
      */
     private String keyName;
     /**
-     * @return A list of one element containing information about the associated log store. It contains the following attributes:
+     * @return A list of one element containing information about the associated log store.
      * 
      */
     private List<GetKubernetesClustersClusterLogConfig> logConfigs;
     /**
-     * @return Whether to enable master payment auto-renew
+     * @return (Bool) Whether to enable master payment auto-renew
      * 
      */
     private Boolean masterAutoRenew;
     /**
-     * @return Master payment auto-renew period.
+     * @return (Int) Master payment auto-renew period.
      * 
      */
     private Integer masterAutoRenewPeriod;
     /**
-     * @return The system disk category of master node.
+     * @return (String) The system disk category of master node.
      * 
      */
     private String masterDiskCategory;
     /**
-     * @return The system disk size of master node.
+     * @return (Int) The system disk size of master node.
      * 
      */
     private Integer masterDiskSize;
     /**
-     * @return Master payment type.
+     * @return (String) Master payment type.
      * 
      */
     private String masterInstanceChargeType;
     /**
-     * @return The instance type of master node.
+     * @return (List) The instance type of master node.
      * 
      */
     private List<String> masterInstanceTypes;
@@ -88,97 +88,97 @@ public final class GetKubernetesClustersCluster {
      */
     private List<GetKubernetesClustersClusterMasterNode> masterNodes;
     /**
-     * @return Master payment period.
+     * @return (Int) Master payment period.
      * 
      */
     private Integer masterPeriod;
     /**
-     * @return Master payment period unit.
+     * @return (String) Master payment period unit.
      * 
      */
     private String masterPeriodUnit;
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     private String name;
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     private String natGatewayId;
     /**
-     * @return The network mask used on pods for each node.
+     * @return (Int) The network mask used on pods for each node.
      * 
      */
     private Integer nodeCidrMask;
     /**
-     * @return The CIDR block for the pod network.
+     * @return (String) The CIDR block for the pod network.
      * 
      */
     private String podCidr;
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The CIDR block for the service network.
+     * @return (String) The CIDR block for the service network.
      * 
      */
     private String serviceCidr;
     /**
-     * @return Whether internet load balancer for API Server is created
+     * @return (Bool) Whether internet load balancer for API Server is created
      * 
      */
     private Boolean slbInternetEnabled;
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of VSwitches where the current cluster is located.
+     * @return (List) The ID of VSwitches where the current cluster is located.
      * 
      */
     private List<String> vswitchIds;
     /**
-     * @return Whether to enable worker payment auto-renew.
+     * @return (Bool) Whether to enable worker payment auto-renew.
      * 
      */
     private Boolean workerAutoRenew;
     /**
-     * @return Worker payment auto-renew period
+     * @return (Int) Worker payment auto-renew period
      * 
      */
     private Integer workerAutoRenewPeriod;
     /**
-     * @return The data disk size of worker node.
+     * @return (String) The data disk size of worker node.
      * 
      */
     private String workerDataDiskCategory;
     /**
-     * @return The data disk category of worker node.
+     * @return (Int) The data disk category of worker node.
      * 
      */
     private Integer workerDataDiskSize;
     /**
-     * @return The system disk category of worker node.
+     * @return (String) The system disk category of worker node.
      * 
      */
     private String workerDiskCategory;
     /**
-     * @return The system disk size of worker node.
+     * @return (Int) The system disk size of worker node.
      * 
      */
     private Integer workerDiskSize;
     /**
-     * @return Worker payment type
+     * @return (String) Worker payment type
      * 
      */
     private String workerInstanceChargeType;
     /**
-     * @return The instance type of worker node.
+     * @return (List) The instance type of worker node.
      * 
      */
     private List<String> workerInstanceTypes;
@@ -188,31 +188,31 @@ public final class GetKubernetesClustersCluster {
      */
     private List<GetKubernetesClustersClusterWorkerNode> workerNodes;
     /**
-     * @return The ECS instance node number in the current container cluster.
+     * @return (List) The ECS instance node number in the current container cluster.
      * 
      */
     private List<Integer> workerNumbers;
     /**
-     * @return Worker payment period.
+     * @return (Int) Worker payment period.
      * 
      */
     private Integer workerPeriod;
     /**
-     * @return Worker payment period unit.
+     * @return (String) Worker payment period unit.
      * 
      */
     private String workerPeriodUnit;
 
     private GetKubernetesClustersCluster() {}
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     public String availabilityZone() {
         return this.availabilityZone;
     }
     /**
-     * @return The cluster network type.
+     * @return (String) The cluster network type.
      * 
      */
     public String clusterNetworkType() {
@@ -226,70 +226,70 @@ public final class GetKubernetesClustersCluster {
         return this.connections;
     }
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of node image.
+     * @return (String) The ID of node image.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The keypair of ssh login cluster node, you have to create it first.
+     * @return (String) The keypair of ssh login cluster node, you have to create it first.
      * 
      */
     public String keyName() {
         return this.keyName;
     }
     /**
-     * @return A list of one element containing information about the associated log store. It contains the following attributes:
+     * @return A list of one element containing information about the associated log store.
      * 
      */
     public List<GetKubernetesClustersClusterLogConfig> logConfigs() {
         return this.logConfigs;
     }
     /**
-     * @return Whether to enable master payment auto-renew
+     * @return (Bool) Whether to enable master payment auto-renew
      * 
      */
     public Boolean masterAutoRenew() {
         return this.masterAutoRenew;
     }
     /**
-     * @return Master payment auto-renew period.
+     * @return (Int) Master payment auto-renew period.
      * 
      */
     public Integer masterAutoRenewPeriod() {
         return this.masterAutoRenewPeriod;
     }
     /**
-     * @return The system disk category of master node.
+     * @return (String) The system disk category of master node.
      * 
      */
     public String masterDiskCategory() {
         return this.masterDiskCategory;
     }
     /**
-     * @return The system disk size of master node.
+     * @return (Int) The system disk size of master node.
      * 
      */
     public Integer masterDiskSize() {
         return this.masterDiskSize;
     }
     /**
-     * @return Master payment type.
+     * @return (String) Master payment type.
      * 
      */
     public String masterInstanceChargeType() {
         return this.masterInstanceChargeType;
     }
     /**
-     * @return The instance type of master node.
+     * @return (List) The instance type of master node.
      * 
      */
     public List<String> masterInstanceTypes() {
@@ -303,133 +303,133 @@ public final class GetKubernetesClustersCluster {
         return this.masterNodes;
     }
     /**
-     * @return Master payment period.
+     * @return (Int) Master payment period.
      * 
      */
     public Integer masterPeriod() {
         return this.masterPeriod;
     }
     /**
-     * @return Master payment period unit.
+     * @return (String) Master payment period unit.
      * 
      */
     public String masterPeriodUnit() {
         return this.masterPeriodUnit;
     }
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     public String natGatewayId() {
         return this.natGatewayId;
     }
     /**
-     * @return The network mask used on pods for each node.
+     * @return (Int) The network mask used on pods for each node.
      * 
      */
     public Integer nodeCidrMask() {
         return this.nodeCidrMask;
     }
     /**
-     * @return The CIDR block for the pod network.
+     * @return (String) The CIDR block for the pod network.
      * 
      */
     public String podCidr() {
         return this.podCidr;
     }
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The CIDR block for the service network.
+     * @return (String) The CIDR block for the service network.
      * 
      */
     public String serviceCidr() {
         return this.serviceCidr;
     }
     /**
-     * @return Whether internet load balancer for API Server is created
+     * @return (Bool) Whether internet load balancer for API Server is created
      * 
      */
     public Boolean slbInternetEnabled() {
         return this.slbInternetEnabled;
     }
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of VSwitches where the current cluster is located.
+     * @return (List) The ID of VSwitches where the current cluster is located.
      * 
      */
     public List<String> vswitchIds() {
         return this.vswitchIds;
     }
     /**
-     * @return Whether to enable worker payment auto-renew.
+     * @return (Bool) Whether to enable worker payment auto-renew.
      * 
      */
     public Boolean workerAutoRenew() {
         return this.workerAutoRenew;
     }
     /**
-     * @return Worker payment auto-renew period
+     * @return (Int) Worker payment auto-renew period
      * 
      */
     public Integer workerAutoRenewPeriod() {
         return this.workerAutoRenewPeriod;
     }
     /**
-     * @return The data disk size of worker node.
+     * @return (String) The data disk size of worker node.
      * 
      */
     public String workerDataDiskCategory() {
         return this.workerDataDiskCategory;
     }
     /**
-     * @return The data disk category of worker node.
+     * @return (Int) The data disk category of worker node.
      * 
      */
     public Integer workerDataDiskSize() {
         return this.workerDataDiskSize;
     }
     /**
-     * @return The system disk category of worker node.
+     * @return (String) The system disk category of worker node.
      * 
      */
     public String workerDiskCategory() {
         return this.workerDiskCategory;
     }
     /**
-     * @return The system disk size of worker node.
+     * @return (Int) The system disk size of worker node.
      * 
      */
     public Integer workerDiskSize() {
         return this.workerDiskSize;
     }
     /**
-     * @return Worker payment type
+     * @return (String) Worker payment type
      * 
      */
     public String workerInstanceChargeType() {
         return this.workerInstanceChargeType;
     }
     /**
-     * @return The instance type of worker node.
+     * @return (List) The instance type of worker node.
      * 
      */
     public List<String> workerInstanceTypes() {
@@ -443,21 +443,21 @@ public final class GetKubernetesClustersCluster {
         return this.workerNodes;
     }
     /**
-     * @return The ECS instance node number in the current container cluster.
+     * @return (List) The ECS instance node number in the current container cluster.
      * 
      */
     public List<Integer> workerNumbers() {
         return this.workerNumbers;
     }
     /**
-     * @return Worker payment period.
+     * @return (Int) Worker payment period.
      * 
      */
     public Integer workerPeriod() {
         return this.workerPeriod;
     }
     /**
-     * @return Worker payment period unit.
+     * @return (String) Worker payment period unit.
      * 
      */
     public String workerPeriodUnit() {

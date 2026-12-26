@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetListenersResult {
     private @Nullable String descriptionRegex;
     /**
-     * @return Frontend port used to receive incoming traffic and distribute it to the backend servers.
+     * @return (Int) Frontend port used to receive incoming traffic and distribute it to the backend servers.
      * 
      */
     private @Nullable Integer frontendPort;
@@ -29,12 +29,12 @@ public final class GetListenersResult {
     private String loadBalancerId;
     private @Nullable String outputFile;
     /**
-     * @return Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
+     * @return (String) Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
      * 
      */
     private @Nullable String protocol;
     /**
-     * @return A list of SLB listeners. Each element contains the following attributes:
+     * @return A list of SLB listeners.
      * 
      */
     private List<GetListenersSlbListener> slbListeners;
@@ -44,7 +44,7 @@ public final class GetListenersResult {
         return Optional.ofNullable(this.descriptionRegex);
     }
     /**
-     * @return Frontend port used to receive incoming traffic and distribute it to the backend servers.
+     * @return (Int) Frontend port used to receive incoming traffic and distribute it to the backend servers.
      * 
      */
     public Optional<Integer> frontendPort() {
@@ -64,14 +64,14 @@ public final class GetListenersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
+     * @return (String) Listener protocol. Possible values: `http`, `https`, `tcp` and `udp`.
      * 
      */
     public Optional<String> protocol() {
         return Optional.ofNullable(this.protocol);
     }
     /**
-     * @return A list of SLB listeners. Each element contains the following attributes:
+     * @return A list of SLB listeners.
      * 
      */
     public List<GetListenersSlbListener> slbListeners() {

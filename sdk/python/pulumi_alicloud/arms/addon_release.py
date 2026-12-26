@@ -135,7 +135,7 @@ class _AddonReleaseState:
         :param pulumi.Input[_builtins.str] addon_release_name: The name of the resource.
         :param pulumi.Input[_builtins.str] addon_version: Version number of Addon. Addon information can be obtained through ListAddons.
         :param pulumi.Input[_builtins.str] aliyun_lang: The installed locale.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
         :param pulumi.Input[_builtins.str] values: Configuration information for installing Addon. Obtain the configuration template from ListAddonSchema, for example, {"host":"mysql-service.default","port":3306,"username":"root","password":"roots"}.
         """
@@ -206,7 +206,7 @@ class _AddonReleaseState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -548,7 +548,7 @@ class AddonRelease(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] addon_release_name: The name of the resource.
         :param pulumi.Input[_builtins.str] addon_version: Version number of Addon. Addon information can be obtained through ListAddons.
         :param pulumi.Input[_builtins.str] aliyun_lang: The installed locale.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
         :param pulumi.Input[_builtins.str] values: Configuration information for installing Addon. Obtain the configuration template from ListAddonSchema, for example, {"host":"mysql-service.default","port":3306,"username":"root","password":"roots"}.
         """
@@ -621,7 +621,7 @@ class AddonRelease(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 

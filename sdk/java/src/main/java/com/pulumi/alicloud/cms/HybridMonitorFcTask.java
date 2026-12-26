@@ -103,14 +103,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/hybridMonitorFcTask:HybridMonitorFcTask")
 public class HybridMonitorFcTask extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the monitoring task.
+     * (String) The ID of the monitoring task.
      * 
      */
     @Export(name="hybridMonitorFcTaskId", refs={String.class}, tree="[0]")
     private Output<String> hybridMonitorFcTaskId;
 
     /**
-     * @return The ID of the monitoring task.
+     * @return (String) The ID of the monitoring task.
      * 
      */
     public Output<String> hybridMonitorFcTaskId() {

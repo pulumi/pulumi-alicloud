@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupContainerEnvironmentVar {
     /**
-     * @return The name of the variable.
+     * @return (String) The name of the variable.
      * 
      */
     private String key;
     /**
-     * @return The value of the variable.
+     * @return (String) The value of the variable.
      * 
      */
     private String value;
 
     private GetContainerGroupsGroupContainerEnvironmentVar() {}
     /**
-     * @return The name of the variable.
+     * @return (String) The name of the variable.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The value of the variable.
+     * @return (String) The value of the variable.
      * 
      */
     public String value() {

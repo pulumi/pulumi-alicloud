@@ -152,14 +152,18 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The billing type.
+     * The billing type. Supported values:
+     * - `PostPaid`: Pay-as-you-go.
+     * - `PrePaid`: Subscription.
      * 
      */
     @Export(name="chargeType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> chargeType;
 
     /**
-     * @return The billing type.
+     * @return The billing type. Supported values:
+     * - `PostPaid`: Pay-as-you-go.
+     * - `PrePaid`: Subscription.
      * 
      */
     public Output<Optional<String>> chargeType() {
@@ -220,14 +224,14 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceGroupName);
     }
     /**
-     * Instance group specifications.
+     * The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
      * 
      */
     @Export(name="instanceGroupSpec", refs={String.class}, tree="[0]")
     private Output<String> instanceGroupSpec;
 
     /**
-     * @return Instance group specifications.
+     * @return The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
      * 
      */
     public Output<String> instanceGroupSpec() {
@@ -280,14 +284,20 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * The unit of time for purchasing resources.
+     * The unit of time for purchasing resources. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
+     * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodUnit;
 
     /**
-     * @return The unit of time for purchasing resources.
+     * @return The unit of time for purchasing resources. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
+     * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
      * 
      */
     public Output<Optional<String>> periodUnit() {
@@ -308,14 +318,14 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.policyGroupId);
     }
     /**
-     * Instance group status
+     * (String) Instance group status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Instance group status
+     * @return (String) Instance group status
      * 
      */
     public Output<String> status() {

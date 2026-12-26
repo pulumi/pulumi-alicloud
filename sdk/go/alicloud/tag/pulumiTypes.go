@@ -13,12 +13,187 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type CreatedByTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// CreatedByTimeoutsInput is an input type that accepts CreatedByTimeoutsArgs and CreatedByTimeoutsOutput values.
+// You can construct a concrete instance of `CreatedByTimeoutsInput` via:
+//
+//	CreatedByTimeoutsArgs{...}
+type CreatedByTimeoutsInput interface {
+	pulumi.Input
+
+	ToCreatedByTimeoutsOutput() CreatedByTimeoutsOutput
+	ToCreatedByTimeoutsOutputWithContext(context.Context) CreatedByTimeoutsOutput
+}
+
+type CreatedByTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (CreatedByTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CreatedByTimeouts)(nil)).Elem()
+}
+
+func (i CreatedByTimeoutsArgs) ToCreatedByTimeoutsOutput() CreatedByTimeoutsOutput {
+	return i.ToCreatedByTimeoutsOutputWithContext(context.Background())
+}
+
+func (i CreatedByTimeoutsArgs) ToCreatedByTimeoutsOutputWithContext(ctx context.Context) CreatedByTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CreatedByTimeoutsOutput)
+}
+
+func (i CreatedByTimeoutsArgs) ToCreatedByTimeoutsPtrOutput() CreatedByTimeoutsPtrOutput {
+	return i.ToCreatedByTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i CreatedByTimeoutsArgs) ToCreatedByTimeoutsPtrOutputWithContext(ctx context.Context) CreatedByTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CreatedByTimeoutsOutput).ToCreatedByTimeoutsPtrOutputWithContext(ctx)
+}
+
+// CreatedByTimeoutsPtrInput is an input type that accepts CreatedByTimeoutsArgs, CreatedByTimeoutsPtr and CreatedByTimeoutsPtrOutput values.
+// You can construct a concrete instance of `CreatedByTimeoutsPtrInput` via:
+//
+//	        CreatedByTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CreatedByTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToCreatedByTimeoutsPtrOutput() CreatedByTimeoutsPtrOutput
+	ToCreatedByTimeoutsPtrOutputWithContext(context.Context) CreatedByTimeoutsPtrOutput
+}
+
+type createdByTimeoutsPtrType CreatedByTimeoutsArgs
+
+func CreatedByTimeoutsPtr(v *CreatedByTimeoutsArgs) CreatedByTimeoutsPtrInput {
+	return (*createdByTimeoutsPtrType)(v)
+}
+
+func (*createdByTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CreatedByTimeouts)(nil)).Elem()
+}
+
+func (i *createdByTimeoutsPtrType) ToCreatedByTimeoutsPtrOutput() CreatedByTimeoutsPtrOutput {
+	return i.ToCreatedByTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *createdByTimeoutsPtrType) ToCreatedByTimeoutsPtrOutputWithContext(ctx context.Context) CreatedByTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CreatedByTimeoutsPtrOutput)
+}
+
+type CreatedByTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (CreatedByTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CreatedByTimeouts)(nil)).Elem()
+}
+
+func (o CreatedByTimeoutsOutput) ToCreatedByTimeoutsOutput() CreatedByTimeoutsOutput {
+	return o
+}
+
+func (o CreatedByTimeoutsOutput) ToCreatedByTimeoutsOutputWithContext(ctx context.Context) CreatedByTimeoutsOutput {
+	return o
+}
+
+func (o CreatedByTimeoutsOutput) ToCreatedByTimeoutsPtrOutput() CreatedByTimeoutsPtrOutput {
+	return o.ToCreatedByTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o CreatedByTimeoutsOutput) ToCreatedByTimeoutsPtrOutputWithContext(ctx context.Context) CreatedByTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CreatedByTimeouts) *CreatedByTimeouts {
+		return &v
+	}).(CreatedByTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CreatedByTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CreatedByTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CreatedByTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CreatedByTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CreatedByTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CreatedByTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type CreatedByTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (CreatedByTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CreatedByTimeouts)(nil)).Elem()
+}
+
+func (o CreatedByTimeoutsPtrOutput) ToCreatedByTimeoutsPtrOutput() CreatedByTimeoutsPtrOutput {
+	return o
+}
+
+func (o CreatedByTimeoutsPtrOutput) ToCreatedByTimeoutsPtrOutputWithContext(ctx context.Context) CreatedByTimeoutsPtrOutput {
+	return o
+}
+
+func (o CreatedByTimeoutsPtrOutput) Elem() CreatedByTimeoutsOutput {
+	return o.ApplyT(func(v *CreatedByTimeouts) CreatedByTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret CreatedByTimeouts
+		return ret
+	}).(CreatedByTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CreatedByTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CreatedByTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CreatedByTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CreatedByTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CreatedByTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CreatedByTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetMetaTagsTag struct {
-	// The type of the resource tags.
+	// (String) The type of the resource tags.
 	Category string `pulumi:"category"`
 	// The name of the key.
 	KeyName string `pulumi:"keyName"`
-	// The name of the value.
+	// (String) The name of the value.
 	ValueName string `pulumi:"valueName"`
 }
 
@@ -34,11 +209,11 @@ type GetMetaTagsTagInput interface {
 }
 
 type GetMetaTagsTagArgs struct {
-	// The type of the resource tags.
+	// (String) The type of the resource tags.
 	Category pulumi.StringInput `pulumi:"category"`
 	// The name of the key.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The name of the value.
+	// (String) The name of the value.
 	ValueName pulumi.StringInput `pulumi:"valueName"`
 }
 
@@ -93,7 +268,7 @@ func (o GetMetaTagsTagOutput) ToGetMetaTagsTagOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The type of the resource tags.
+// (String) The type of the resource tags.
 func (o GetMetaTagsTagOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetaTagsTag) string { return v.Category }).(pulumi.StringOutput)
 }
@@ -103,7 +278,7 @@ func (o GetMetaTagsTagOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetaTagsTag) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The name of the value.
+// (String) The name of the value.
 func (o GetMetaTagsTagOutput) ValueName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetaTagsTag) string { return v.ValueName }).(pulumi.StringOutput)
 }
@@ -129,8 +304,12 @@ func (o GetMetaTagsTagArrayOutput) Index(i pulumi.IntInput) GetMetaTagsTagOutput
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*CreatedByTimeoutsInput)(nil)).Elem(), CreatedByTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CreatedByTimeoutsPtrInput)(nil)).Elem(), CreatedByTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMetaTagsTagInput)(nil)).Elem(), GetMetaTagsTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMetaTagsTagArrayInput)(nil)).Elem(), GetMetaTagsTagArray{})
+	pulumi.RegisterOutputType(CreatedByTimeoutsOutput{})
+	pulumi.RegisterOutputType(CreatedByTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetMetaTagsTagOutput{})
 	pulumi.RegisterOutputType(GetMetaTagsTagArrayOutput{})
 }

@@ -210,12 +210,12 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// (Available since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+        /// (Available since v1.197.0) A list of Launch Option Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLaunchOptionsLaunchOptionResult> LaunchOptions;
         public readonly string? NameRegex;
         /// <summary>
-        /// (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+        /// (Deprecated since v1.197.0) A list of Launch Option Entries.
         /// </summary>
         [Obsolete(@"Field 'options' has been deprecated from provider version 1.197.0.")]
         public readonly ImmutableArray<Outputs.GetLaunchOptionsOptionResult> Options;

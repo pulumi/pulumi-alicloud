@@ -75,19 +75,21 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The ID of the Alibaba Cloud account to which the accepter VPC belongs.
         /// 
-        /// *   To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
-        /// *   To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
+        /// * To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
+        /// * To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
+        /// &gt; **NOTE:**   If you omit `AcceptingAliUid`, the provider automatically uses the ID of the current Alibaba Cloud account, which is queried by using STS `GetCallerIdentity`. If the accepter is a RAM user, the ID of the Alibaba Cloud account that created the RAM user is used.
         /// </summary>
         [Output("acceptingAliUid")]
-        public Output<int?> AcceptingAliUid { get; private set; } = null!;
+        public Output<int> AcceptingAliUid { get; private set; } = null!;
 
         /// <summary>
         /// The region ID of the accepter VPC of the VPC peering connection that you want to create.
         /// 
         /// - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
         /// - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
+        /// 
+        /// &gt; **NOTE:**   If you omit `AcceptingRegionId`, the provider automatically uses the region of the requester VPC, which is the region configured on the provider.
         /// </summary>
         [Output("acceptingRegionId")]
         public Output<string> AcceptingRegionId { get; private set; } = null!;
@@ -105,7 +107,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        /// (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -130,9 +132,9 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool?> ForceDelete { get; private set; } = null!;
 
         /// <summary>
-        /// The link type of the VPC peering connection that you want to create. Valid values:
+        /// The link type of the VPC peering connection that you want to create. Valid values: `Platinum`, `Gold`, `Silver`.
         /// - Platinum.
-        /// - Gold: default value.
+        /// - `Gold`: default value.
         /// 
         /// &gt; **NOTE:**
         /// 
@@ -149,7 +151,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> PeerConnectionName { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource to which you want to create and add tags.
+        /// (String) The region ID of the resource to which you want to create and add tags.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -163,7 +165,17 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the VPC peering connection. Supported values:
+        /// - `Creating`: Creating.
+        /// - `Accepting`: Accepting.
+        /// - `Updating`: Updating.
+        /// - `Rejected`: Rejected.
+        /// - `Expired`: Expired.
+        /// - `Activated`: Activated.
+        /// - `Deleting`: Deleting.
+        /// - `Deleted`: Deleted.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Activated` accepts the VPC peering connection and `Rejected` rejects it.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -229,10 +241,10 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The ID of the Alibaba Cloud account to which the accepter VPC belongs.
         /// 
-        /// *   To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
-        /// *   To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
+        /// * To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
+        /// * To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
+        /// &gt; **NOTE:**   If you omit `AcceptingAliUid`, the provider automatically uses the ID of the current Alibaba Cloud account, which is queried by using STS `GetCallerIdentity`. If the accepter is a RAM user, the ID of the Alibaba Cloud account that created the RAM user is used.
         /// </summary>
         [Input("acceptingAliUid")]
         public Input<int>? AcceptingAliUid { get; set; }
@@ -242,9 +254,11 @@ namespace Pulumi.AliCloud.Vpc
         /// 
         /// - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
         /// - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
+        /// 
+        /// &gt; **NOTE:**   If you omit `AcceptingRegionId`, the provider automatically uses the region of the requester VPC, which is the region configured on the provider.
         /// </summary>
-        [Input("acceptingRegionId", required: true)]
-        public Input<string> AcceptingRegionId { get; set; } = null!;
+        [Input("acceptingRegionId")]
+        public Input<string>? AcceptingRegionId { get; set; }
 
         /// <summary>
         /// The ID of the accepter VPC.
@@ -278,9 +292,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? ForceDelete { get; set; }
 
         /// <summary>
-        /// The link type of the VPC peering connection that you want to create. Valid values:
+        /// The link type of the VPC peering connection that you want to create. Valid values: `Platinum`, `Gold`, `Silver`.
         /// - Platinum.
-        /// - Gold: default value.
+        /// - `Gold`: default value.
         /// 
         /// &gt; **NOTE:**
         /// 
@@ -305,7 +319,17 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the VPC peering connection. Supported values:
+        /// - `Creating`: Creating.
+        /// - `Accepting`: Accepting.
+        /// - `Updating`: Updating.
+        /// - `Rejected`: Rejected.
+        /// - `Expired`: Expired.
+        /// - `Activated`: Activated.
+        /// - `Deleting`: Deleting.
+        /// - `Deleted`: Deleted.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Activated` accepts the VPC peering connection and `Rejected` rejects it.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -339,10 +363,10 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The ID of the Alibaba Cloud account to which the accepter VPC belongs.
         /// 
-        /// *   To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
-        /// *   To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
+        /// * To create a VPC peering connection within your Alibaba Cloud account, enter the ID of your Alibaba Cloud account.
+        /// * To create a VPC peering connection between your Alibaba Cloud account and another Alibaba Cloud account, enter the ID of the peer Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
+        /// &gt; **NOTE:**   If you omit `AcceptingAliUid`, the provider automatically uses the ID of the current Alibaba Cloud account, which is queried by using STS `GetCallerIdentity`. If the accepter is a RAM user, the ID of the Alibaba Cloud account that created the RAM user is used.
         /// </summary>
         [Input("acceptingAliUid")]
         public Input<int>? AcceptingAliUid { get; set; }
@@ -352,6 +376,8 @@ namespace Pulumi.AliCloud.Vpc
         /// 
         /// - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
         /// - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
+        /// 
+        /// &gt; **NOTE:**   If you omit `AcceptingRegionId`, the provider automatically uses the region of the requester VPC, which is the region configured on the provider.
         /// </summary>
         [Input("acceptingRegionId")]
         public Input<string>? AcceptingRegionId { get; set; }
@@ -369,7 +395,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        /// (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -394,9 +420,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? ForceDelete { get; set; }
 
         /// <summary>
-        /// The link type of the VPC peering connection that you want to create. Valid values:
+        /// The link type of the VPC peering connection that you want to create. Valid values: `Platinum`, `Gold`, `Silver`.
         /// - Platinum.
-        /// - Gold: default value.
+        /// - `Gold`: default value.
         /// 
         /// &gt; **NOTE:**
         /// 
@@ -413,7 +439,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? PeerConnectionName { get; set; }
 
         /// <summary>
-        /// The region ID of the resource to which you want to create and add tags.
+        /// (String) The region ID of the resource to which you want to create and add tags.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -427,7 +453,17 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the VPC peering connection. Supported values:
+        /// - `Creating`: Creating.
+        /// - `Accepting`: Accepting.
+        /// - `Updating`: Updating.
+        /// - `Rejected`: Rejected.
+        /// - `Expired`: Expired.
+        /// - `Activated`: Activated.
+        /// - `Deleting`: Deleting.
+        /// - `Deleted`: Deleted.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `Activated` accepts the VPC peering connection and `Rejected` rejects it.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

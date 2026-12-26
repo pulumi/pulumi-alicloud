@@ -14,17 +14,17 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleNotifyConfig {
     /**
-     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+     * @return (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
      * 
      */
     private List<Integer> activeDays;
     /**
-     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+     * @return (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
      * 
      */
     private String activeEndTime;
     /**
-     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+     * @return (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
      * 
      */
     private String activeStartTime;
@@ -34,43 +34,43 @@ public final class GetAlertRulesV2RuleNotifyConfig {
      */
     private List<GetAlertRulesV2RuleNotifyConfigChannel> channels;
     /**
-     * @return List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+     * @return (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
      * 
      */
     private List<String> notifyStrategies;
     /**
-     * @return The channel silence period in seconds (type=DIRECT_NOTIFY).
+     * @return (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
      * 
      */
     private Integer silenceTimeSecs;
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     private String type;
     /**
-     * @return UTC time zone offset (type=DIRECT_NOTIFY).
+     * @return (String) UTC time zone offset (type=DIRECT_NOTIFY).
      * 
      */
     private String utcOffset;
 
     private GetAlertRulesV2RuleNotifyConfig() {}
     /**
-     * @return The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+     * @return (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
      * 
      */
     public List<Integer> activeDays() {
         return this.activeDays;
     }
     /**
-     * @return The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+     * @return (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
      * 
      */
     public String activeEndTime() {
         return this.activeEndTime;
     }
     /**
-     * @return The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+     * @return (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
      * 
      */
     public String activeStartTime() {
@@ -84,28 +84,28 @@ public final class GetAlertRulesV2RuleNotifyConfig {
         return this.channels;
     }
     /**
-     * @return List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+     * @return (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
      * 
      */
     public List<String> notifyStrategies() {
         return this.notifyStrategies;
     }
     /**
-     * @return The channel silence period in seconds (type=DIRECT_NOTIFY).
+     * @return (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
      * 
      */
     public Integer silenceTimeSecs() {
         return this.silenceTimeSecs;
     }
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return UTC time zone offset (type=DIRECT_NOTIFY).
+     * @return (String) UTC time zone offset (type=DIRECT_NOTIFY).
      * 
      */
     public String utcOffset() {

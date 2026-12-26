@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetUsersUserResult
     {
         /// <summary>
-        /// The email of the user email.
+        /// (String) The email of the user email.
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
+        /// (String) The Username. The custom setting is composed of lowercase letters, numbers and underscores, and the length is 3~24 characters.
         /// </summary>
         public readonly string EndUserId;
         /// <summary>
-        /// The ID of the user id.
+        /// (String) The ID of the user id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The phone of the mobile phone number.
+        /// (String) The phone of the mobile phone number.
         /// </summary>
         public readonly string Phone;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Unlocked`, `Locked`.
         /// </summary>
         public readonly string Status;
 

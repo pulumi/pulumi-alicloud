@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetServerGroupsGroupResult
     {
         /// <summary>
-        /// The configuration of health checks. **Note:** `HealthCheckConfig` takes effect only if `EnableDetails` is set to `True`.
+        /// The configuration of health checks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsGroupHealthCheckConfigResult> HealthCheckConfigs;
         /// <summary>
-        /// The ID of the Server Group.
+        /// (String) The ID of the Server Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The backend protocol.
+        /// (String) The backend protocol.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// The scheduling algorithm.
+        /// (String) The scheduling algorithm.
         /// </summary>
         public readonly string Scheduler;
         /// <summary>
-        /// The ID of the Server Group.
+        /// (String) The ID of the Server Group.
         /// </summary>
         public readonly string ServerGroupId;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string ServerGroupName;
         /// <summary>
-        /// The backend server. **Note:** `Servers` takes effect only if `EnableDetails` is set to `True`.
+        /// The backend server.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsGroupServerResult> Servers;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The configuration of the sticky session. **Note:** `StickySessionConfig` takes effect only if `EnableDetails` is set to `True`.
+        /// The configuration of the sticky session.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsGroupStickySessionConfigResult> StickySessionConfigs;
         /// <summary>

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class AlertSchedule
     {
         /// <summary>
-        /// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+        /// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
         /// </summary>
         public readonly string? CronExpression;
         /// <summary>

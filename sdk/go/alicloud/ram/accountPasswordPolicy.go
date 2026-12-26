@@ -74,6 +74,7 @@ import (
 //	}
 //
 // ```
+//
 // For not specified values sets defaults.
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
@@ -88,23 +89,23 @@ import (
 type AccountPasswordPolicy struct {
 	pulumi.CustomResourceState
 
-	// Specifies if a password can expire in a hard way. Default to false.
+	// Specifies if a password can expire in a hard way. Default to `false`.
 	HardExpiry pulumi.BoolPtrOutput `pulumi:"hardExpiry"`
-	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
 	MaxLoginAttempts pulumi.IntPtrOutput `pulumi:"maxLoginAttempts"`
-	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
 	MaxPasswordAge pulumi.IntPtrOutput `pulumi:"maxPasswordAge"`
-	// Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+	// Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
 	MinimumPasswordLength pulumi.IntPtrOutput `pulumi:"minimumPasswordLength"`
-	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
 	PasswordReusePrevention pulumi.IntPtrOutput `pulumi:"passwordReusePrevention"`
-	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
 	RequireLowercaseCharacters pulumi.BoolPtrOutput `pulumi:"requireLowercaseCharacters"`
-	// Specifies if the occurrence of a number in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
 	RequireNumbers pulumi.BoolPtrOutput `pulumi:"requireNumbers"`
-	// Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
 	RequireSymbols pulumi.BoolPtrOutput `pulumi:"requireSymbols"`
-	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
 	RequireUppercaseCharacters pulumi.BoolPtrOutput `pulumi:"requireUppercaseCharacters"`
 }
 
@@ -138,44 +139,44 @@ func GetAccountPasswordPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AccountPasswordPolicy resources.
 type accountPasswordPolicyState struct {
-	// Specifies if a password can expire in a hard way. Default to false.
+	// Specifies if a password can expire in a hard way. Default to `false`.
 	HardExpiry *bool `pulumi:"hardExpiry"`
-	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
 	MaxLoginAttempts *int `pulumi:"maxLoginAttempts"`
-	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
 	MaxPasswordAge *int `pulumi:"maxPasswordAge"`
-	// Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+	// Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
 	MinimumPasswordLength *int `pulumi:"minimumPasswordLength"`
-	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
 	PasswordReusePrevention *int `pulumi:"passwordReusePrevention"`
-	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
 	RequireLowercaseCharacters *bool `pulumi:"requireLowercaseCharacters"`
-	// Specifies if the occurrence of a number in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
 	RequireNumbers *bool `pulumi:"requireNumbers"`
-	// Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
 	RequireSymbols *bool `pulumi:"requireSymbols"`
-	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
 	RequireUppercaseCharacters *bool `pulumi:"requireUppercaseCharacters"`
 }
 
 type AccountPasswordPolicyState struct {
-	// Specifies if a password can expire in a hard way. Default to false.
+	// Specifies if a password can expire in a hard way. Default to `false`.
 	HardExpiry pulumi.BoolPtrInput
-	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
 	MaxLoginAttempts pulumi.IntPtrInput
-	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
 	MaxPasswordAge pulumi.IntPtrInput
-	// Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+	// Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
 	MinimumPasswordLength pulumi.IntPtrInput
-	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
 	PasswordReusePrevention pulumi.IntPtrInput
-	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
 	RequireLowercaseCharacters pulumi.BoolPtrInput
-	// Specifies if the occurrence of a number in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
 	RequireNumbers pulumi.BoolPtrInput
-	// Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
 	RequireSymbols pulumi.BoolPtrInput
-	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
 	RequireUppercaseCharacters pulumi.BoolPtrInput
 }
 
@@ -190,45 +191,45 @@ func AccountPasswordPolicyExists(ctx *pulumi.Context,
 }
 
 type accountPasswordPolicyArgs struct {
-	// Specifies if a password can expire in a hard way. Default to false.
+	// Specifies if a password can expire in a hard way. Default to `false`.
 	HardExpiry *bool `pulumi:"hardExpiry"`
-	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
 	MaxLoginAttempts *int `pulumi:"maxLoginAttempts"`
-	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
 	MaxPasswordAge *int `pulumi:"maxPasswordAge"`
-	// Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+	// Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
 	MinimumPasswordLength *int `pulumi:"minimumPasswordLength"`
-	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
 	PasswordReusePrevention *int `pulumi:"passwordReusePrevention"`
-	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
 	RequireLowercaseCharacters *bool `pulumi:"requireLowercaseCharacters"`
-	// Specifies if the occurrence of a number in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
 	RequireNumbers *bool `pulumi:"requireNumbers"`
-	// Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
 	RequireSymbols *bool `pulumi:"requireSymbols"`
-	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
 	RequireUppercaseCharacters *bool `pulumi:"requireUppercaseCharacters"`
 }
 
 // The set of arguments for constructing a AccountPasswordPolicy resource.
 type AccountPasswordPolicyArgs struct {
-	// Specifies if a password can expire in a hard way. Default to false.
+	// Specifies if a password can expire in a hard way. Default to `false`.
 	HardExpiry pulumi.BoolPtrInput
-	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+	// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
 	MaxLoginAttempts pulumi.IntPtrInput
-	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+	// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
 	MaxPasswordAge pulumi.IntPtrInput
-	// Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+	// Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
 	MinimumPasswordLength pulumi.IntPtrInput
-	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+	// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
 	PasswordReusePrevention pulumi.IntPtrInput
-	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
 	RequireLowercaseCharacters pulumi.BoolPtrInput
-	// Specifies if the occurrence of a number in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
 	RequireNumbers pulumi.BoolPtrInput
-	// Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
 	RequireSymbols pulumi.BoolPtrInput
-	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+	// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
 	RequireUppercaseCharacters pulumi.BoolPtrInput
 }
 
@@ -319,47 +320,47 @@ func (o AccountPasswordPolicyOutput) ToAccountPasswordPolicyOutputWithContext(ct
 	return o
 }
 
-// Specifies if a password can expire in a hard way. Default to false.
+// Specifies if a password can expire in a hard way. Default to `false`.
 func (o AccountPasswordPolicyOutput) HardExpiry() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.BoolPtrOutput { return v.HardExpiry }).(pulumi.BoolPtrOutput)
 }
 
-// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+// Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
 func (o AccountPasswordPolicyOutput) MaxLoginAttempts() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.IntPtrOutput { return v.MaxLoginAttempts }).(pulumi.IntPtrOutput)
 }
 
-// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+// The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
 func (o AccountPasswordPolicyOutput) MaxPasswordAge() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.IntPtrOutput { return v.MaxPasswordAge }).(pulumi.IntPtrOutput)
 }
 
-// Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+// Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
 func (o AccountPasswordPolicyOutput) MinimumPasswordLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.IntPtrOutput { return v.MinimumPasswordLength }).(pulumi.IntPtrOutput)
 }
 
-// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+// User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
 func (o AccountPasswordPolicyOutput) PasswordReusePrevention() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.IntPtrOutput { return v.PasswordReusePrevention }).(pulumi.IntPtrOutput)
 }
 
-// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+// Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
 func (o AccountPasswordPolicyOutput) RequireLowercaseCharacters() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.BoolPtrOutput { return v.RequireLowercaseCharacters }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies if the occurrence of a number in the password is mandatory. Default to true.
+// Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
 func (o AccountPasswordPolicyOutput) RequireNumbers() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.BoolPtrOutput { return v.RequireNumbers }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+// Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
 func (o AccountPasswordPolicyOutput) RequireSymbols() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.BoolPtrOutput { return v.RequireSymbols }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+// Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
 func (o AccountPasswordPolicyOutput) RequireUppercaseCharacters() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AccountPasswordPolicy) pulumi.BoolPtrOutput { return v.RequireUppercaseCharacters }).(pulumi.BoolPtrOutput)
 }

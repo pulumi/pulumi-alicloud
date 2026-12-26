@@ -78,14 +78,14 @@ public final class RamDirectoryState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of directory.
+     * (String) The status of directory.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of directory.
+     * @return (String) The status of directory.
      * 
      */
     public Optional<Output<String>> status() {
@@ -221,7 +221,7 @@ public final class RamDirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of directory.
+         * @param status (String) The status of directory.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class RamDirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of directory.
+         * @param status (String) The status of directory.
          * 
          * @return builder
          * 

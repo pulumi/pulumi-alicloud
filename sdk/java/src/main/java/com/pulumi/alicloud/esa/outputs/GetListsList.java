@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetListsList {
     /**
-     * @return The description of the List.
+     * @return (String) The description of the List.
      * 
      */
     private String description;
     /**
-     * @return The ID of the List.
+     * @return (String) The ID of the List.
      * 
      */
     private String id;
     /**
-     * @return The type of the List.
+     * @return (String) The type of the List.
      * 
      */
     private String kind;
     /**
-     * @return The number of items contained in the List.
+     * @return (Int) The number of items contained in the List.
      * 
      */
     private Integer length;
     /**
-     * @return The ID of the List.
+     * @return (String) The ID of the List.
      * 
      */
     private String listId;
     /**
-     * @return The name of the List.
+     * @return (String) The name of the List.
      * 
      */
     private String name;
     /**
-     * @return The last modification time of the List.
+     * @return (String) The last modification time of the List.
      * 
      */
     private String updateTime;
 
     private GetListsList() {}
     /**
-     * @return The description of the List.
+     * @return (String) The description of the List.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the List.
+     * @return (String) The ID of the List.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type of the List.
+     * @return (String) The type of the List.
      * 
      */
     public String kind() {
         return this.kind;
     }
     /**
-     * @return The number of items contained in the List.
+     * @return (Int) The number of items contained in the List.
      * 
      */
     public Integer length() {
         return this.length;
     }
     /**
-     * @return The ID of the List.
+     * @return (String) The ID of the List.
      * 
      */
     public String listId() {
         return this.listId;
     }
     /**
-     * @return The name of the List.
+     * @return (String) The name of the List.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The last modification time of the List.
+     * @return (String) The last modification time of the List.
      * 
      */
     public String updateTime() {

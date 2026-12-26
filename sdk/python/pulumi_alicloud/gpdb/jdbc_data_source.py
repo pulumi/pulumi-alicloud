@@ -33,7 +33,7 @@ class JdbcDataSourceArgs:
         :param pulumi.Input[_builtins.str] jdbc_user_name: The name of the database account.
         :param pulumi.Input[_builtins.str] data_source_description: Data Source Description
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] jdbc_connection_string: The JDBC connection string.
         :param pulumi.Input[_builtins.str] jdbc_password: The password of the database account.
         """
@@ -102,7 +102,7 @@ class JdbcDataSourceArgs:
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data Source Type
+        The data source type. Supported values:
         """
         return pulumi.get(self, "data_source_type")
 
@@ -151,16 +151,16 @@ class _JdbcDataSourceState:
         """
         Input properties used for looking up and filtering JdbcDataSource resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] data_source_description: Data Source Description
-        :param pulumi.Input[_builtins.str] data_source_id: The data source ID.
+        :param pulumi.Input[_builtins.str] data_source_id: (String) The data source ID.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] jdbc_connection_string: The JDBC connection string.
         :param pulumi.Input[_builtins.str] jdbc_password: The password of the database account.
         :param pulumi.Input[_builtins.str] jdbc_user_name: The name of the database account.
-        :param pulumi.Input[_builtins.str] status: Data Source Status
+        :param pulumi.Input[_builtins.str] status: (String) Data Source Status
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -187,7 +187,7 @@ class _JdbcDataSourceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -211,7 +211,7 @@ class _JdbcDataSourceState:
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data source ID.
+        (String) The data source ID.
         """
         return pulumi.get(self, "data_source_id")
 
@@ -235,7 +235,7 @@ class _JdbcDataSourceState:
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data Source Type
+        The data source type. Supported values:
         """
         return pulumi.get(self, "data_source_type")
 
@@ -295,7 +295,7 @@ class _JdbcDataSourceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data Source Status
+        (String) Data Source Status
         """
         return pulumi.get(self, "status")
 
@@ -394,7 +394,7 @@ class JdbcDataSource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] data_source_description: Data Source Description
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] jdbc_connection_string: The JDBC connection string.
         :param pulumi.Input[_builtins.str] jdbc_password: The password of the database account.
@@ -550,16 +550,16 @@ class JdbcDataSource(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] data_source_description: Data Source Description
-        :param pulumi.Input[_builtins.str] data_source_id: The data source ID.
+        :param pulumi.Input[_builtins.str] data_source_id: (String) The data source ID.
         :param pulumi.Input[_builtins.str] data_source_name: Data Source Name
-        :param pulumi.Input[_builtins.str] data_source_type: Data Source Type
+        :param pulumi.Input[_builtins.str] data_source_type: The data source type. Supported values:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] jdbc_connection_string: The JDBC connection string.
         :param pulumi.Input[_builtins.str] jdbc_password: The password of the database account.
         :param pulumi.Input[_builtins.str] jdbc_user_name: The name of the database account.
-        :param pulumi.Input[_builtins.str] status: Data Source Status
+        :param pulumi.Input[_builtins.str] status: (String) Data Source Status
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -607,7 +607,7 @@ class JdbcDataSource(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -623,7 +623,7 @@ class JdbcDataSource(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceId")
     def data_source_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The data source ID.
+        (String) The data source ID.
         """
         return pulumi.get(self, "data_source_id")
 
@@ -639,7 +639,7 @@ class JdbcDataSource(pulumi.CustomResource):
     @pulumi.getter(name="dataSourceType")
     def data_source_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Data Source Type
+        The data source type. Supported values:
         """
         return pulumi.get(self, "data_source_type")
 
@@ -679,7 +679,7 @@ class JdbcDataSource(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Data Source Status
+        (String) Data Source Status
         """
         return pulumi.get(self, "status")
 

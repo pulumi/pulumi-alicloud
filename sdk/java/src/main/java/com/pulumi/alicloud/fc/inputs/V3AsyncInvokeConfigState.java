@@ -34,14 +34,14 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -64,14 +64,14 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Available since v1.234.0) Function resource identification
+     * (String, Available since v1.234.0) Function resource identification
      * 
      */
     @Import(name="functionArn")
     private @Nullable Output<String> functionArn;
 
     /**
-     * @return (Available since v1.234.0) Function resource identification
+     * @return (String, Available since v1.234.0) Function resource identification
      * 
      */
     public Optional<Output<String>> functionArn() {
@@ -94,14 +94,14 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Available since v1.234.0) Last modification time
+     * (String, Available since v1.234.0) Last modification time
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return (Available since v1.234.0) Last modification time
+     * @return (String, Available since v1.234.0) Last modification time
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -207,7 +207,7 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param functionArn (Available since v1.234.0) Function resource identification
+         * @param functionArn (String, Available since v1.234.0) Function resource identification
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param functionArn (Available since v1.234.0) Function resource identification
+         * @param functionArn (String, Available since v1.234.0) Function resource identification
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param lastModifiedTime (Available since v1.234.0) Last modification time
+         * @param lastModifiedTime (String, Available since v1.234.0) Last modification time
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class V3AsyncInvokeConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param lastModifiedTime (Available since v1.234.0) Last modification time
+         * @param lastModifiedTime (String, Available since v1.234.0) Last modification time
          * 
          * @return builder
          * 

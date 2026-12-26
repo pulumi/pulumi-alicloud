@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetAcceleratorsAcceleratorResult
     {
         /// <summary>
-        /// The ID of the GA instance to query.
+        /// (String) The ID of the GA instance to query.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The Name of the GA instance.
+        /// (String) The Name of the GA instance.
         /// </summary>
         public readonly string AcceleratorName;
         /// <summary>
-        /// Bandwidth value of cross-domain acceleration package.
+        /// (Int) Bandwidth value of cross-domain acceleration package.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAcceleratorsAcceleratorBasicBandwidthPackageResult> BasicBandwidthPackages;
         /// <summary>
-        /// The cloud enterprise network instance ID bound to the global acceleration instance.
+        /// (String) The cloud enterprise network instance ID bound to the global acceleration instance.
         /// </summary>
         public readonly string CenId;
         /// <summary>
@@ -44,36 +44,39 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAcceleratorsAcceleratorCrossDomainBandwidthPackageResult> CrossDomainBandwidthPackages;
         /// <summary>
-        /// DDoS high-defense instance ID that is unbound from the global acceleration instance.
+        /// (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
         /// </summary>
         public readonly string DdosId;
         /// <summary>
-        /// Descriptive information of the global acceleration instance.
+        /// (String) Descriptive information of the global acceleration instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// CNAME address assigned by Global Acceleration instance.
+        /// (String) CNAME address assigned by Global Acceleration instance.
         /// </summary>
         public readonly string DnsName;
         /// <summary>
-        /// Time when the global acceleration instance expires.
+        /// (Int) Time when the global acceleration instance expires.
         /// </summary>
         public readonly int ExpiredTime;
         /// <summary>
-        /// The ID of the Accelerator.
+        /// (String) The ID of the Accelerator.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The IP set configuration of the GA instance.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetAcceleratorsAcceleratorIpSetConfigResult> IpSetConfigs;
         /// <summary>
-        /// The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
+        /// (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `PaymentType` values on the `alicloud.ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+        /// (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
         /// </summary>
         public readonly string SecondDnsName;
         /// <summary>
-        /// The instance type of the GA instance.
+        /// (String) The instance type of the GA instance.
         /// </summary>
         public readonly string Spec;
         /// <summary>

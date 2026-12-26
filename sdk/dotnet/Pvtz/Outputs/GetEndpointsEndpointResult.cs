@@ -14,36 +14,39 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetEndpointsEndpointResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string EndpointName;
+        /// <summary>
+        /// (String) The ID of the Endpoint.
+        /// </summary>
         public readonly string Id;
         /// <summary>
         /// The Ip Configs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointsEndpointIpConfigResult> IpConfigs;
         /// <summary>
-        /// The ID of the Security Group.
+        /// (String) The ID of the Security Group.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        /// The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The VPC ID.
+        /// (String) The VPC ID.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The name of the VPC.
+        /// (String) The name of the VPC.
         /// </summary>
         public readonly string VpcName;
         /// <summary>
-        /// The Region of the VPC.
+        /// (String) The Region of the VPC.
         /// </summary>
         public readonly string VpcRegionId;
 

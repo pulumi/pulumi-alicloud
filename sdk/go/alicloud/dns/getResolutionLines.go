@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.60.0.
+// > **NOTE:** Available since v1.60.0+.
 //
 // ## Example Usage
 //
@@ -64,7 +64,8 @@ type GetResolutionLinesArgs struct {
 	LineCodes []string `pulumi:"lineCodes"`
 	// A list of line display names.
 	LineDisplayNames []string `pulumi:"lineDisplayNames"`
-	LineNames        []string `pulumi:"lineNames"`
+	// A list of line names.
+	LineNames []string `pulumi:"lineNames"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 	// The ip of user client.
@@ -77,12 +78,12 @@ type GetResolutionLinesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id   string  `pulumi:"id"`
 	Lang *string `pulumi:"lang"`
-	// Line code.
+	// (List) A list of lines codes.
 	LineCodes []string `pulumi:"lineCodes"`
-	// A list of line display names.
+	// (List) A list of line display names.
 	LineDisplayNames []string `pulumi:"lineDisplayNames"`
 	LineNames        []string `pulumi:"lineNames"`
-	// A list of cloud resolution line. Each element contains the following attributes:
+	// A list of cloud resolution line.
 	Lines        []GetResolutionLinesLine `pulumi:"lines"`
 	OutputFile   *string                  `pulumi:"outputFile"`
 	UserClientIp *string                  `pulumi:"userClientIp"`
@@ -103,7 +104,8 @@ type GetResolutionLinesOutputArgs struct {
 	LineCodes pulumi.StringArrayInput `pulumi:"lineCodes"`
 	// A list of line display names.
 	LineDisplayNames pulumi.StringArrayInput `pulumi:"lineDisplayNames"`
-	LineNames        pulumi.StringArrayInput `pulumi:"lineNames"`
+	// A list of line names.
+	LineNames pulumi.StringArrayInput `pulumi:"lineNames"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The ip of user client.
@@ -142,12 +144,12 @@ func (o GetResolutionLinesResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetResolutionLinesResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// Line code.
+// (List) A list of lines codes.
 func (o GetResolutionLinesResultOutput) LineCodes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResolutionLinesResult) []string { return v.LineCodes }).(pulumi.StringArrayOutput)
 }
 
-// A list of line display names.
+// (List) A list of line display names.
 func (o GetResolutionLinesResultOutput) LineDisplayNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResolutionLinesResult) []string { return v.LineDisplayNames }).(pulumi.StringArrayOutput)
 }
@@ -156,7 +158,7 @@ func (o GetResolutionLinesResultOutput) LineNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetResolutionLinesResult) []string { return v.LineNames }).(pulumi.StringArrayOutput)
 }
 
-// A list of cloud resolution line. Each element contains the following attributes:
+// A list of cloud resolution line.
 func (o GetResolutionLinesResultOutput) Lines() GetResolutionLinesLineArrayOutput {
 	return o.ApplyT(func(v GetResolutionLinesResult) []GetResolutionLinesLine { return v.Lines }).(GetResolutionLinesLineArrayOutput)
 }

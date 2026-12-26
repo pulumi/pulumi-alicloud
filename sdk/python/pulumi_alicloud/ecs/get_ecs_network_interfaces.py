@@ -103,7 +103,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The instance id.
+        (String) The instance id.
         """
         return pulumi.get(self, "instance_id")
 
@@ -111,7 +111,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter
     def interfaces(self) -> Sequence['outputs.GetEcsNetworkInterfacesInterfaceResult']:
         """
-        A list of Ecs Network Interfaces. Each element contains the following attributes:
+        A list of Ecs Network Interfaces.
         """
         return pulumi.get(self, "interfaces")
 
@@ -120,7 +120,7 @@ class GetEcsNetworkInterfacesResult:
     @_utilities.deprecated("""Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead""")
     def name(self) -> Optional[_builtins.str]:
         """
-        The network interface name.
+        (String) The network interface name.
         """
         return pulumi.get(self, "name")
 
@@ -133,7 +133,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Network Interface names.
+        (List) A list of Network Interface names.
         """
         return pulumi.get(self, "names")
 
@@ -141,7 +141,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter(name="networkInterfaceName")
     def network_interface_name(self) -> Optional[_builtins.str]:
         """
-        The network interface name.
+        (String) The network interface name.
         """
         return pulumi.get(self, "network_interface_name")
 
@@ -154,7 +154,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter(name="primaryIpAddress")
     def primary_ip_address(self) -> Optional[_builtins.str]:
         """
-        The primary private IP address of the ENI.
+        (String) The primary private IP address of the ENI.
         """
         return pulumi.get(self, "primary_ip_address")
 
@@ -163,7 +163,7 @@ class GetEcsNetworkInterfacesResult:
     @_utilities.deprecated("""Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead""")
     def private_ip(self) -> Optional[_builtins.str]:
         """
-        The primary private IP address of the ENI.
+        (String) The primary private IP address of the ENI.
         """
         return pulumi.get(self, "private_ip")
 
@@ -171,7 +171,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The resource group id.
+        (String) The resource group id.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -184,7 +184,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter(name="serviceManaged")
     def service_managed(self) -> Optional[_builtins.bool]:
         """
-        Whether the user of the elastic network card is a cloud product or a virtual vendor.
+        (Bool) Whether the user of the elastic network card is a cloud product or a virtual vendor.
         """
         return pulumi.get(self, "service_managed")
 
@@ -192,7 +192,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the ENI.
+        (String) The status of the ENI.
         """
         return pulumi.get(self, "status")
 
@@ -200,7 +200,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags.
+        (Map) The tags.
         """
         return pulumi.get(self, "tags")
 
@@ -208,7 +208,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the ENI.
+        (String) The type of the ENI.
         """
         return pulumi.get(self, "type")
 
@@ -216,7 +216,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The Vpc Id.
+        (String) The Vpc Id.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -224,7 +224,7 @@ class GetEcsNetworkInterfacesResult:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 

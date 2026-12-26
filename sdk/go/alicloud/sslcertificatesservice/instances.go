@@ -82,17 +82,17 @@ func Instances(ctx *pulumi.Context, args *InstancesArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking Instances.
 type InstancesArgs struct {
-	// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 	Brand *string `pulumi:"brand"`
 	// The status of the certificate.
 	CertificateStatus *string `pulumi:"certificateStatus"`
-	// The type of the certificate. Valid values: DV, OV, and EV.
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 	CertificateType *string `pulumi:"certificateType"`
 	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of Instance IDs.
 	Ids []string `pulumi:"ids"`
-	// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 	InstanceType *string `pulumi:"instanceType"`
 	// Fuzzy search that matches domain names, instance names, or corresponding resource IDs.
 	Keyword *string `pulumi:"keyword"`
@@ -106,25 +106,25 @@ type InstancesArgs struct {
 
 // A collection of values returned by Instances.
 type InstancesResult struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate brand.
+	// (String) The certificate brand.
 	Brand             *string `pulumi:"brand"`
 	CertificateStatus *string `pulumi:"certificateStatus"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The type of the certificate.
+	// (String) The type of the certificate.
 	CertificateType *string `pulumi:"certificateType"`
 	EnableDetails   *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Instance IDs.
+	// (List) A list of Instance IDs.
 	Ids []string `pulumi:"ids"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The instance type.
+	// (String) The instance type.
 	InstanceType *string `pulumi:"instanceType"`
-	// A list of Instance Entries. Each element contains the following attributes:
+	// A list of Instance Entries.
 	Instances  []InstancesInstance `pulumi:"instances"`
 	Keyword    *string             `pulumi:"keyword"`
 	OutputFile *string             `pulumi:"outputFile"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The instance status.
+	// (String) The instance status.
 	Status *string `pulumi:"status"`
 }
 
@@ -135,17 +135,17 @@ func InstancesOutput(ctx *pulumi.Context, args InstancesOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking Instances.
 type InstancesOutputArgs struct {
-	// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 	Brand pulumi.StringPtrInput `pulumi:"brand"`
 	// The status of the certificate.
 	CertificateStatus pulumi.StringPtrInput `pulumi:"certificateStatus"`
-	// The type of the certificate. Valid values: DV, OV, and EV.
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 	CertificateType pulumi.StringPtrInput `pulumi:"certificateType"`
 	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of Instance IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
 	// Fuzzy search that matches domain names, instance names, or corresponding resource IDs.
 	Keyword pulumi.StringPtrInput `pulumi:"keyword"`
@@ -176,7 +176,7 @@ func (o InstancesResultOutput) ToInstancesResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate brand.
+// (String) The certificate brand.
 func (o InstancesResultOutput) Brand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancesResult) *string { return v.Brand }).(pulumi.StringPtrOutput)
 }
@@ -185,7 +185,7 @@ func (o InstancesResultOutput) CertificateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancesResult) *string { return v.CertificateStatus }).(pulumi.StringPtrOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The type of the certificate.
+// (String) The type of the certificate.
 func (o InstancesResultOutput) CertificateType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancesResult) *string { return v.CertificateType }).(pulumi.StringPtrOutput)
 }
@@ -199,17 +199,17 @@ func (o InstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Instance IDs.
+// (List) A list of Instance IDs.
 func (o InstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v InstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The instance type.
+// (String) The instance type.
 func (o InstancesResultOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancesResult) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Instance Entries. Each element contains the following attributes:
+// A list of Instance Entries.
 func (o InstancesResultOutput) Instances() InstancesInstanceArrayOutput {
 	return o.ApplyT(func(v InstancesResult) []InstancesInstance { return v.Instances }).(InstancesInstanceArrayOutput)
 }
@@ -222,12 +222,12 @@ func (o InstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the resource group.
+// (String) The ID of the resource group.
 func (o InstancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The instance status.
+// (String) The instance status.
 func (o InstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

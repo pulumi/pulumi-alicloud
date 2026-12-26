@@ -22,22 +22,24 @@ public final class GetTransitRouterRouteTablePropagationsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Transit Router Route Table Propagations. Each element contains the following attributes:
+     * @return A list of Transit Router Route Table Propagations.
      * 
      */
     private List<GetTransitRouterRouteTablePropagationsPropagation> propagations;
     /**
-     * @return The status of the route learning correlation.
+     * @return (String) The status of the route learning correlation.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the network instance connection.
+     * @return (String) The ID of the network instance connection.
      * 
      */
     private @Nullable String transitRouterAttachmentId;
+    private @Nullable String transitRouterAttachmentResourceId;
+    private @Nullable String transitRouterAttachmentResourceType;
     /**
-     * @return The ID of the route table of the Enterprise Edition transit router.
+     * @return (String) The ID of the route table of the Enterprise Edition transit router.
      * 
      */
     private String transitRouterRouteTableId;
@@ -57,28 +59,34 @@ public final class GetTransitRouterRouteTablePropagationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Transit Router Route Table Propagations. Each element contains the following attributes:
+     * @return A list of Transit Router Route Table Propagations.
      * 
      */
     public List<GetTransitRouterRouteTablePropagationsPropagation> propagations() {
         return this.propagations;
     }
     /**
-     * @return The status of the route learning correlation.
+     * @return (String) The status of the route learning correlation.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the network instance connection.
+     * @return (String) The ID of the network instance connection.
      * 
      */
     public Optional<String> transitRouterAttachmentId() {
         return Optional.ofNullable(this.transitRouterAttachmentId);
     }
+    public Optional<String> transitRouterAttachmentResourceId() {
+        return Optional.ofNullable(this.transitRouterAttachmentResourceId);
+    }
+    public Optional<String> transitRouterAttachmentResourceType() {
+        return Optional.ofNullable(this.transitRouterAttachmentResourceType);
+    }
     /**
-     * @return The ID of the route table of the Enterprise Edition transit router.
+     * @return (String) The ID of the route table of the Enterprise Edition transit router.
      * 
      */
     public String transitRouterRouteTableId() {
@@ -100,6 +108,8 @@ public final class GetTransitRouterRouteTablePropagationsResult {
         private List<GetTransitRouterRouteTablePropagationsPropagation> propagations;
         private @Nullable String status;
         private @Nullable String transitRouterAttachmentId;
+        private @Nullable String transitRouterAttachmentResourceId;
+        private @Nullable String transitRouterAttachmentResourceType;
         private String transitRouterRouteTableId;
         public Builder() {}
         public Builder(GetTransitRouterRouteTablePropagationsResult defaults) {
@@ -110,6 +120,8 @@ public final class GetTransitRouterRouteTablePropagationsResult {
     	      this.propagations = defaults.propagations;
     	      this.status = defaults.status;
     	      this.transitRouterAttachmentId = defaults.transitRouterAttachmentId;
+    	      this.transitRouterAttachmentResourceId = defaults.transitRouterAttachmentResourceId;
+    	      this.transitRouterAttachmentResourceType = defaults.transitRouterAttachmentResourceType;
     	      this.transitRouterRouteTableId = defaults.transitRouterRouteTableId;
         }
 
@@ -162,6 +174,18 @@ public final class GetTransitRouterRouteTablePropagationsResult {
             return this;
         }
         @CustomType.Setter
+        public Builder transitRouterAttachmentResourceId(@Nullable String transitRouterAttachmentResourceId) {
+
+            this.transitRouterAttachmentResourceId = transitRouterAttachmentResourceId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterAttachmentResourceType(@Nullable String transitRouterAttachmentResourceType) {
+
+            this.transitRouterAttachmentResourceType = transitRouterAttachmentResourceType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder transitRouterRouteTableId(String transitRouterRouteTableId) {
             if (transitRouterRouteTableId == null) {
               throw new MissingRequiredPropertyException("GetTransitRouterRouteTablePropagationsResult", "transitRouterRouteTableId");
@@ -177,6 +201,8 @@ public final class GetTransitRouterRouteTablePropagationsResult {
             _resultValue.propagations = propagations;
             _resultValue.status = status;
             _resultValue.transitRouterAttachmentId = transitRouterAttachmentId;
+            _resultValue.transitRouterAttachmentResourceId = transitRouterAttachmentResourceId;
+            _resultValue.transitRouterAttachmentResourceType = transitRouterAttachmentResourceType;
             _resultValue.transitRouterRouteTableId = transitRouterRouteTableId;
             return _resultValue;
         }

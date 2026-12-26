@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.DirectMail
     public sealed class GetDomainsResult
     {
         /// <summary>
-        /// A list of Domains. Each element contains the following attributes:
+        /// A list of Domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;
@@ -256,12 +256,12 @@ namespace Pulumi.AliCloud.DirectMail
         public readonly string? KeyWord;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Domain names.
+        /// (List) A list of Domain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the domain name.
+        /// (String) The status of the domain name.
         /// </summary>
         public readonly string? Status;
 

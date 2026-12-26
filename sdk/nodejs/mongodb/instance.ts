@@ -116,20 +116,36 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly accountPassword: pulumi.Output<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     */
+    declare public readonly accountPasswordWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     */
+    declare public readonly accountPasswordWoVersion: pulumi.Output<number | undefined>;
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     *
      * > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      */
     declare public readonly autoRenewDuration: pulumi.Output<number>;
+    /**
+     * The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+     *
+     * > **NOTE:** `backupId` must be used together with `srcDbInstanceId` and can't be set together with `restoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `backupId` forces a new instance, and an imported instance does not carry this argument because it isn't read back from the API.
+     */
+    declare public readonly backupId: pulumi.Output<string | undefined>;
     /**
      * The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
      */
     declare public readonly backupInterval: pulumi.Output<string>;
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     declare public readonly backupPeriods: pulumi.Output<string[]>;
     /**
@@ -175,15 +191,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly encrypted: pulumi.Output<boolean | undefined>;
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     declare public readonly encryptionKey: pulumi.Output<string>;
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     *
+     * > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      */
     declare public readonly encryptorName: pulumi.Output<string>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+     *
+     * > **NOTE:** From version 1.225.0, `engineVersion` can be modified.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -195,15 +215,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly globalSecurityGroupLists: pulumi.Output<string[] | undefined>;
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
      */
     declare public readonly hiddenZoneId: pulumi.Output<string | undefined>;
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     *
+     * > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
      */
     declare public readonly instanceChargeType: pulumi.Output<string>;
     /**
-     * (Available since v1.271.0) A list of instance keys.
+     * (List, Available since v1.271.0) A list of instance keys.
      */
     declare public /*out*/ readonly keyIds: pulumi.Output<string[]>;
     /**
@@ -215,11 +239,14 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     *
+     * > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      */
     declare public readonly logBackupRetentionPeriod: pulumi.Output<number>;
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+     *
      * > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
      */
     declare public readonly maintainEndTime: pulumi.Output<string>;
@@ -232,7 +259,8 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The network type of the instance. Valid values: `VPC`.
+     * The network type of the instance. Valid values: `Classic`, `VPC`.
+     *
      * > **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      */
     declare public readonly networkType: pulumi.Output<string>;
@@ -240,6 +268,7 @@ export class Instance extends pulumi.CustomResource {
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
+     *
      * > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      */
     declare public readonly orderType: pulumi.Output<string | undefined>;
@@ -248,7 +277,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly parameters: pulumi.Output<outputs.mongodb.InstanceParameter[]>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      */
     declare public readonly period: pulumi.Output<number>;
     /**
@@ -256,11 +285,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly provisionedIops: pulumi.Output<number | undefined>;
     /**
-     * The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+     * The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
      */
     declare public readonly readonlyReplicas: pulumi.Output<number>;
     /**
-     * The name of the mongo replica set.
+     * (String) The name of the mongo replica set.
      */
     declare public /*out*/ readonly replicaSetName: pulumi.Output<string>;
     /**
@@ -277,11 +306,12 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     *
      * > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      */
     declare public readonly restoreTime: pulumi.Output<string | undefined>;
     /**
-     * Instance data backup retention days. Available since v1.42.0.
+     * (Int) Instance data backup retention days. Available since v1.42.0.
      */
     declare public /*out*/ readonly retentionPeriod: pulumi.Output<number>;
     /**
@@ -289,7 +319,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly roleArn: pulumi.Output<string>;
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
      */
     declare public readonly secondaryZoneId: pulumi.Output<string | undefined>;
     /**
@@ -319,11 +351,12 @@ export class Instance extends pulumi.CustomResource {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     *
      * > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
      */
     declare public readonly sslAction: pulumi.Output<string | undefined>;
     /**
-     * Status of the SSL feature.
+     * (String) Status of the SSL feature.
      */
     declare public /*out*/ readonly sslStatus: pulumi.Output<string>;
     /**
@@ -331,7 +364,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly storageEngine: pulumi.Output<string>;
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     *
+     * > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      */
     declare public readonly storageType: pulumi.Output<string>;
     /**
@@ -339,11 +374,13 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `encrypted` and `cloudDiskEncryptionKey`. Valid values: `enabled`, `disabled`.
      */
     declare public readonly tdeStatus: pulumi.Output<string>;
     /**
-     * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. ->
+     *
+     * > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      */
     declare public readonly vpcId: pulumi.Output<string>;
     /**
@@ -375,8 +412,11 @@ export class Instance extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as InstanceState | undefined;
             resourceInputs["accountPassword"] = state?.accountPassword;
+            resourceInputs["accountPasswordWo"] = state?.accountPasswordWo;
+            resourceInputs["accountPasswordWoVersion"] = state?.accountPasswordWoVersion;
             resourceInputs["autoRenew"] = state?.autoRenew;
             resourceInputs["autoRenewDuration"] = state?.autoRenewDuration;
+            resourceInputs["backupId"] = state?.backupId;
             resourceInputs["backupInterval"] = state?.backupInterval;
             resourceInputs["backupPeriods"] = state?.backupPeriods;
             resourceInputs["backupRetentionPeriod"] = state?.backupRetentionPeriod;
@@ -444,8 +484,11 @@ export class Instance extends pulumi.CustomResource {
                 throw new Error("Missing required property 'engineVersion'");
             }
             resourceInputs["accountPassword"] = args?.accountPassword ? pulumi.secret(args.accountPassword) : undefined;
+            resourceInputs["accountPasswordWo"] = args?.accountPasswordWo ? pulumi.secret(args.accountPasswordWo) : undefined;
+            resourceInputs["accountPasswordWoVersion"] = args?.accountPasswordWoVersion;
             resourceInputs["autoRenew"] = args?.autoRenew;
             resourceInputs["autoRenewDuration"] = args?.autoRenewDuration;
+            resourceInputs["backupId"] = args?.backupId;
             resourceInputs["backupInterval"] = args?.backupInterval;
             resourceInputs["backupPeriods"] = args?.backupPeriods;
             resourceInputs["backupRetentionPeriod"] = args?.backupRetentionPeriod;
@@ -503,7 +546,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["zoneInfos"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["accountPassword"] };
+        const secretOpts = { additionalSecretOutputs: ["accountPassword", "accountPasswordWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Instance.__pulumiType, name, resourceInputs, opts);
     }
@@ -518,20 +561,36 @@ export interface InstanceState {
      */
     accountPassword?: pulumi.Input<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     */
+    accountPasswordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     */
+    accountPasswordWoVersion?: pulumi.Input<number | undefined>;
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     *
      * > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      */
     autoRenewDuration?: pulumi.Input<number | undefined>;
+    /**
+     * The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+     *
+     * > **NOTE:** `backupId` must be used together with `srcDbInstanceId` and can't be set together with `restoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `backupId` forces a new instance, and an imported instance does not carry this argument because it isn't read back from the API.
+     */
+    backupId?: pulumi.Input<string | undefined>;
     /**
      * The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
      */
     backupInterval?: pulumi.Input<string | undefined>;
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     backupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -577,15 +636,19 @@ export interface InstanceState {
      */
     encrypted?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     *
+     * > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      */
     encryptorName?: pulumi.Input<string | undefined>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+     *
+     * > **NOTE:** From version 1.225.0, `engineVersion` can be modified.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -597,15 +660,19 @@ export interface InstanceState {
      */
     globalSecurityGroupLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
      */
     hiddenZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     *
+     * > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.271.0) A list of instance keys.
+     * (List, Available since v1.271.0) A list of instance keys.
      */
     keyIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -617,11 +684,14 @@ export interface InstanceState {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     *
+     * > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      */
     logBackupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+     *
      * > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
      */
     maintainEndTime?: pulumi.Input<string | undefined>;
@@ -634,7 +704,8 @@ export interface InstanceState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the instance. Valid values: `VPC`.
+     * The network type of the instance. Valid values: `Classic`, `VPC`.
+     *
      * > **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      */
     networkType?: pulumi.Input<string | undefined>;
@@ -642,6 +713,7 @@ export interface InstanceState {
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
+     *
      * > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      */
     orderType?: pulumi.Input<string | undefined>;
@@ -650,7 +722,7 @@ export interface InstanceState {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.mongodb.InstanceParameter>[] | undefined>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -658,11 +730,11 @@ export interface InstanceState {
      */
     provisionedIops?: pulumi.Input<number | undefined>;
     /**
-     * The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+     * The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
      */
     readonlyReplicas?: pulumi.Input<number | undefined>;
     /**
-     * The name of the mongo replica set.
+     * (String) The name of the mongo replica set.
      */
     replicaSetName?: pulumi.Input<string | undefined>;
     /**
@@ -679,11 +751,12 @@ export interface InstanceState {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     *
      * > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      */
     restoreTime?: pulumi.Input<string | undefined>;
     /**
-     * Instance data backup retention days. Available since v1.42.0.
+     * (Int) Instance data backup retention days. Available since v1.42.0.
      */
     retentionPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -691,7 +764,9 @@ export interface InstanceState {
      */
     roleArn?: pulumi.Input<string | undefined>;
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
      */
     secondaryZoneId?: pulumi.Input<string | undefined>;
     /**
@@ -721,11 +796,12 @@ export interface InstanceState {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     *
      * > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
      */
     sslAction?: pulumi.Input<string | undefined>;
     /**
-     * Status of the SSL feature.
+     * (String) Status of the SSL feature.
      */
     sslStatus?: pulumi.Input<string | undefined>;
     /**
@@ -733,7 +809,9 @@ export interface InstanceState {
      */
     storageEngine?: pulumi.Input<string | undefined>;
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     *
+     * > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
@@ -741,11 +819,13 @@ export interface InstanceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `encrypted` and `cloudDiskEncryptionKey`. Valid values: `enabled`, `disabled`.
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. ->
+     *
+     * > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
@@ -773,20 +853,36 @@ export interface InstanceArgs {
      */
     accountPassword?: pulumi.Input<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     */
+    accountPasswordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     */
+    accountPasswordWoVersion?: pulumi.Input<number | undefined>;
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     *
      * > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      */
     autoRenewDuration?: pulumi.Input<number | undefined>;
+    /**
+     * The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+     *
+     * > **NOTE:** `backupId` must be used together with `srcDbInstanceId` and can't be set together with `restoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `backupId` forces a new instance, and an imported instance does not carry this argument because it isn't read back from the API.
+     */
+    backupId?: pulumi.Input<string | undefined>;
     /**
      * The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
      */
     backupInterval?: pulumi.Input<string | undefined>;
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      */
     backupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -832,15 +928,19 @@ export interface InstanceArgs {
      */
     encrypted?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     *
+     * > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      */
     encryptorName?: pulumi.Input<string | undefined>;
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+     *
+     * > **NOTE:** From version 1.225.0, `engineVersion` can be modified.
      */
     engineVersion: pulumi.Input<string>;
     /**
@@ -852,11 +952,15 @@ export interface InstanceArgs {
      */
     globalSecurityGroupLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
      */
     hiddenZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     *
+     * > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -868,11 +972,14 @@ export interface InstanceArgs {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     *
+     * > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      */
     logBackupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+     *
      * > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
      */
     maintainEndTime?: pulumi.Input<string | undefined>;
@@ -885,7 +992,8 @@ export interface InstanceArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the instance. Valid values: `VPC`.
+     * The network type of the instance. Valid values: `Classic`, `VPC`.
+     *
      * > **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      */
     networkType?: pulumi.Input<string | undefined>;
@@ -893,6 +1001,7 @@ export interface InstanceArgs {
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
+     *
      * > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      */
     orderType?: pulumi.Input<string | undefined>;
@@ -901,7 +1010,7 @@ export interface InstanceArgs {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.mongodb.InstanceParameter>[] | undefined>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -909,7 +1018,7 @@ export interface InstanceArgs {
      */
     provisionedIops?: pulumi.Input<number | undefined>;
     /**
-     * The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+     * The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
      */
     readonlyReplicas?: pulumi.Input<number | undefined>;
     /**
@@ -922,6 +1031,7 @@ export interface InstanceArgs {
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     *
      * > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      */
     restoreTime?: pulumi.Input<string | undefined>;
@@ -930,7 +1040,9 @@ export interface InstanceArgs {
      */
     roleArn?: pulumi.Input<string | undefined>;
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     *
+     * > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
      */
     secondaryZoneId?: pulumi.Input<string | undefined>;
     /**
@@ -960,6 +1072,7 @@ export interface InstanceArgs {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     *
      * > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
      */
     sslAction?: pulumi.Input<string | undefined>;
@@ -968,7 +1081,9 @@ export interface InstanceArgs {
      */
     storageEngine?: pulumi.Input<string | undefined>;
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     *
+     * > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
@@ -976,11 +1091,13 @@ export interface InstanceArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `encrypted` and `cloudDiskEncryptionKey`. Valid values: `enabled`, `disabled`.
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. ->
+     *
+     * > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**

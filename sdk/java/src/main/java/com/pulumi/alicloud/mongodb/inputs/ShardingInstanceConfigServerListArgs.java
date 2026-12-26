@@ -17,14 +17,14 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
     public static final ShardingInstanceConfigServerListArgs Empty = new ShardingInstanceConfigServerListArgs();
 
     /**
-     * The connection address of the Config Server node.
+     * (String) The connection address of the Config Server node.
      * 
      */
     @Import(name="connectString")
     private @Nullable Output<String> connectString;
 
     /**
-     * @return The connection address of the Config Server node.
+     * @return (String) The connection address of the Config Server node.
      * 
      */
     public Optional<Output<String>> connectString() {
@@ -32,14 +32,14 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
     }
 
     /**
-     * The max connections of the Config Server node.
+     * (Int) The max connections of the Config Server node.
      * 
      */
     @Import(name="maxConnections")
     private @Nullable Output<Integer> maxConnections;
 
     /**
-     * @return The max connections of the Config Server node.
+     * @return (Int) The max connections of the Config Server node.
      * 
      */
     public Optional<Output<Integer>> maxConnections() {
@@ -47,14 +47,14 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
     }
 
     /**
-     * The maximum IOPS of the Config Server node.
+     * (Int) The maximum IOPS of the Config Server node.
      * 
      */
     @Import(name="maxIops")
     private @Nullable Output<Integer> maxIops;
 
     /**
-     * @return The maximum IOPS of the Config Server node.
+     * @return (Int) The maximum IOPS of the Config Server node.
      * 
      */
     public Optional<Output<Integer>> maxIops() {
@@ -77,14 +77,14 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
     }
 
     /**
-     * The description of the Config Server node.
+     * (String) The description of the Config Server node.
      * 
      */
     @Import(name="nodeDescription")
     private @Nullable Output<String> nodeDescription;
 
     /**
-     * @return The description of the Config Server node.
+     * @return (String) The description of the Config Server node.
      * 
      */
     public Optional<Output<String>> nodeDescription() {
@@ -92,14 +92,14 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
     }
 
     /**
-     * The ID of the Config Server node.
+     * (String) The ID of the Config Server node.
      * 
      */
     @Import(name="nodeId")
     private @Nullable Output<String> nodeId;
 
     /**
-     * @return The ID of the Config Server node.
+     * @return (String) The ID of the Config Server node.
      * 
      */
     public Optional<Output<String>> nodeId() {
@@ -122,14 +122,14 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
     }
 
     /**
-     * The connection port of the Config Server node.
+     * (Int) The connection port of the Config Server node.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return The connection port of the Config Server node.
+     * @return (Int) The connection port of the Config Server node.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -168,7 +168,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param connectString The connection address of the Config Server node.
+         * @param connectString (String) The connection address of the Config Server node.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param connectString The connection address of the Config Server node.
+         * @param connectString (String) The connection address of the Config Server node.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param maxConnections The max connections of the Config Server node.
+         * @param maxConnections (Int) The max connections of the Config Server node.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param maxConnections The max connections of the Config Server node.
+         * @param maxConnections (Int) The max connections of the Config Server node.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param maxIops The maximum IOPS of the Config Server node.
+         * @param maxIops (Int) The maximum IOPS of the Config Server node.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param maxIops The maximum IOPS of the Config Server node.
+         * @param maxIops (Int) The maximum IOPS of the Config Server node.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param nodeDescription The description of the Config Server node.
+         * @param nodeDescription (String) The description of the Config Server node.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param nodeDescription The description of the Config Server node.
+         * @param nodeDescription (String) The description of the Config Server node.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param nodeId The ID of the Config Server node.
+         * @param nodeId (String) The ID of the Config Server node.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param nodeId The ID of the Config Server node.
+         * @param nodeId (String) The ID of the Config Server node.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param port The connection port of the Config Server node.
+         * @param port (Int) The connection port of the Config Server node.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class ShardingInstanceConfigServerListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param port The connection port of the Config Server node.
+         * @param port (Int) The connection port of the Config Server node.
          * 
          * @return builder
          * 

@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlert {
     /**
-     * @return Alert rule ID, unique under Project
+     * @return (String) Alert rule ID, unique under Project
      * 
      */
     private String alertName;
@@ -23,17 +23,17 @@ public final class GetAlertsAlert {
      */
     private GetAlertsAlertConfiguration configuration;
     /**
-     * @return Compatible fields, set to empty strings.
+     * @return (String) Compatible fields, set to empty strings.
      * 
      */
     private String description;
     /**
-     * @return Display name of the alarm rule
+     * @return (String) Display name of the alarm rule
      * 
      */
     private String displayName;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -45,7 +45,7 @@ public final class GetAlertsAlert {
 
     private GetAlertsAlert() {}
     /**
-     * @return Alert rule ID, unique under Project
+     * @return (String) Alert rule ID, unique under Project
      * 
      */
     public String alertName() {
@@ -59,21 +59,21 @@ public final class GetAlertsAlert {
         return this.configuration;
     }
     /**
-     * @return Compatible fields, set to empty strings.
+     * @return (String) Compatible fields, set to empty strings.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Display name of the alarm rule
+     * @return (String) Display name of the alarm rule
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {

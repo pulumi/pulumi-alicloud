@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("tf-testAccServiceCatalogProvisionedProduct");
+ *         final var name = config.get("name").orElse("tf-accServiceCatalogProvisionedProduct");
  *         var default_ = new ProvisionedProduct("default", ProvisionedProductArgs.builder()
  *             .provisionedProductName(name)
  *             .stackRegionId("cn-hangzhou")
@@ -86,56 +86,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:servicecatalog/provisionedProduct:ProvisionedProduct")
 public class ProvisionedProduct extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the product instance
+     * (String) The creation time of the product instance
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the product instance
+     * @return (String) The creation time of the product instance
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The ID of the last instance operation task
+     * (String) The ID of the last instance operation task
      * 
      */
     @Export(name="lastProvisioningTaskId", refs={String.class}, tree="[0]")
     private Output<String> lastProvisioningTaskId;
 
     /**
-     * @return The ID of the last instance operation task
+     * @return (String) The ID of the last instance operation task
      * 
      */
     public Output<String> lastProvisioningTaskId() {
         return this.lastProvisioningTaskId;
     }
     /**
-     * The ID of the last successful instance operation task
+     * (String) The ID of the last successful instance operation task
      * 
      */
     @Export(name="lastSuccessfulProvisioningTaskId", refs={String.class}, tree="[0]")
     private Output<String> lastSuccessfulProvisioningTaskId;
 
     /**
-     * @return The ID of the last successful instance operation task
+     * @return (String) The ID of the last successful instance operation task
      * 
      */
     public Output<String> lastSuccessfulProvisioningTaskId() {
         return this.lastSuccessfulProvisioningTaskId;
     }
     /**
-     * The ID of the last task
+     * (String) The ID of the last task
      * 
      */
     @Export(name="lastTaskId", refs={String.class}, tree="[0]")
     private Output<String> lastTaskId;
 
     /**
-     * @return The ID of the last task
+     * @return (String) The ID of the last task
      * 
      */
     public Output<String> lastTaskId() {
@@ -156,42 +156,42 @@ public class ProvisionedProduct extends com.pulumi.resources.CustomResource {
         return this.outputs;
     }
     /**
-     * The RAM entity ID of the owner
+     * (String) The RAM entity ID of the owner
      * 
      */
     @Export(name="ownerPrincipalId", refs={String.class}, tree="[0]")
     private Output<String> ownerPrincipalId;
 
     /**
-     * @return The RAM entity ID of the owner
+     * @return (String) The RAM entity ID of the owner
      * 
      */
     public Output<String> ownerPrincipalId() {
         return this.ownerPrincipalId;
     }
     /**
-     * The RAM entity type of the owner
+     * (String) The RAM entity type of the owner
      * 
      */
     @Export(name="ownerPrincipalType", refs={String.class}, tree="[0]")
     private Output<String> ownerPrincipalType;
 
     /**
-     * @return The RAM entity type of the owner
+     * @return (String) The RAM entity type of the owner
      * 
      */
     public Output<String> ownerPrincipalType() {
         return this.ownerPrincipalType;
     }
     /**
-     * Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+     * Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
      * 
      */
     @Export(name="parameters", refs={List.class,ProvisionedProductParameter.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ProvisionedProductParameter>> parameters;
 
     /**
-     * @return Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+     * @return Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
      * 
      */
     public Output<Optional<List<ProvisionedProductParameter>>> parameters() {
@@ -226,14 +226,14 @@ public class ProvisionedProduct extends com.pulumi.resources.CustomResource {
         return this.productId;
     }
     /**
-     * The name of the product
+     * (String) The name of the product
      * 
      */
     @Export(name="productName", refs={String.class}, tree="[0]")
     private Output<String> productName;
 
     /**
-     * @return The name of the product
+     * @return (String) The name of the product
      * 
      */
     public Output<String> productName() {
@@ -254,28 +254,28 @@ public class ProvisionedProduct extends com.pulumi.resources.CustomResource {
         return this.productVersionId;
     }
     /**
-     * The name of the product version
+     * (String) The name of the product version
      * 
      */
     @Export(name="productVersionName", refs={String.class}, tree="[0]")
     private Output<String> productVersionName;
 
     /**
-     * @return The name of the product version
+     * @return (String) The name of the product version
      * 
      */
     public Output<String> productVersionName() {
         return this.productVersionName;
     }
     /**
-     * The ARN of the product instance
+     * (String) The ARN of the product instance
      * 
      */
     @Export(name="provisionedProductArn", refs={String.class}, tree="[0]")
     private Output<String> provisionedProductArn;
 
     /**
-     * @return The ARN of the product instance
+     * @return (String) The ARN of the product instance
      * 
      */
     public Output<String> provisionedProductArn() {
@@ -310,28 +310,28 @@ public class ProvisionedProduct extends com.pulumi.resources.CustomResource {
         return this.provisionedProductName;
     }
     /**
-     * Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
      * 
      */
     @Export(name="provisionedProductType", refs={String.class}, tree="[0]")
     private Output<String> provisionedProductType;
 
     /**
-     * @return Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * @return (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
      * 
      */
     public Output<String> provisionedProductType() {
         return this.provisionedProductType;
     }
     /**
-     * The ID of the ROS stack
+     * (String) The ID of the ROS stack
      * 
      */
     @Export(name="stackId", refs={String.class}, tree="[0]")
     private Output<String> stackId;
 
     /**
-     * @return The ID of the ROS stack
+     * @return (String) The ID of the ROS stack
      * 
      */
     public Output<String> stackId() {
@@ -352,28 +352,28 @@ public class ProvisionedProduct extends com.pulumi.resources.CustomResource {
         return this.stackRegionId;
     }
     /**
-     * Instance status
+     * (String) Instance status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Instance status
+     * @return (String) Instance status
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The status message of the product instance
+     * (String) The status message of the product instance
      * 
      */
     @Export(name="statusMessage", refs={String.class}, tree="[0]")
     private Output<String> statusMessage;
 
     /**
-     * @return The status message of the product instance
+     * @return (String) The status message of the product instance
      * 
      */
     public Output<String> statusMessage() {

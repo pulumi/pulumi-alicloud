@@ -142,15 +142,15 @@ type HAVipAttachment struct {
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// The ID of the HaVip instance.
 	HaVipId pulumi.StringOutput `pulumi:"haVipId"`
-	// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+	// . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
 	//
 	// Deprecated: Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
 	HavipId pulumi.StringOutput `pulumi:"havipId"`
 	// The ID of the ECS instance bound to the HaVip instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+	// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -191,15 +191,15 @@ type havipAttachmentState struct {
 	Force *bool `pulumi:"force"`
 	// The ID of the HaVip instance.
 	HaVipId *string `pulumi:"haVipId"`
-	// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+	// . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
 	//
 	// Deprecated: Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
 	HavipId *string `pulumi:"havipId"`
 	// The ID of the ECS instance bound to the HaVip instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+	// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
 	InstanceType *string `pulumi:"instanceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -208,15 +208,15 @@ type HAVipAttachmentState struct {
 	Force pulumi.BoolPtrInput
 	// The ID of the HaVip instance.
 	HaVipId pulumi.StringPtrInput
-	// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+	// . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
 	//
 	// Deprecated: Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
 	HavipId pulumi.StringPtrInput
 	// The ID of the ECS instance bound to the HaVip instance.
 	InstanceId pulumi.StringPtrInput
-	// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+	// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
 	InstanceType pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -235,13 +235,13 @@ type havipAttachmentArgs struct {
 	Force *bool `pulumi:"force"`
 	// The ID of the HaVip instance.
 	HaVipId *string `pulumi:"haVipId"`
-	// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+	// . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
 	//
 	// Deprecated: Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
 	HavipId *string `pulumi:"havipId"`
 	// The ID of the ECS instance bound to the HaVip instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+	// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
 	InstanceType *string `pulumi:"instanceType"`
 }
 
@@ -251,13 +251,13 @@ type HAVipAttachmentArgs struct {
 	Force pulumi.BoolPtrInput
 	// The ID of the HaVip instance.
 	HaVipId pulumi.StringPtrInput
-	// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+	// . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
 	//
 	// Deprecated: Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
 	HavipId pulumi.StringPtrInput
 	// The ID of the ECS instance bound to the HaVip instance.
 	InstanceId pulumi.StringInput
-	// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+	// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
 	InstanceType pulumi.StringPtrInput
 }
 
@@ -358,7 +358,7 @@ func (o HAVipAttachmentOutput) HaVipId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVipAttachment) pulumi.StringOutput { return v.HaVipId }).(pulumi.StringOutput)
 }
 
-// . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+// . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
 //
 // Deprecated: Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
 func (o HAVipAttachmentOutput) HavipId() pulumi.StringOutput {
@@ -370,12 +370,12 @@ func (o HAVipAttachmentOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVipAttachment) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+// The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
 func (o HAVipAttachmentOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVipAttachment) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o HAVipAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVipAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

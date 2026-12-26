@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class RouteTargetGroupRouteTargetMemberList
     {
         /// <summary>
-        /// Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+        /// (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
         /// </summary>
         public readonly string? EnableStatus;
         /// <summary>
-        /// The health check status of the current route target configuration.
+        /// (String) The health check status of the current route target configuration.
         /// </summary>
         public readonly string? HealthCheckStatus;
         /// <summary>
@@ -34,8 +34,9 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// Sets the weight attribute for the current route target configuration.
         /// 
         /// In active-standby mode, the weight can only be set to 0 or 100:
-        /// - Only one route target configuration can be set to 100, serving as the active instance.
-        /// - Only one route target configuration can be set to 0, serving as the standby instance.
+        /// 
+        /// * Only one route target configuration can be set to 100, serving as the active instance.
+        /// * Only one route target configuration can be set to 0, serving as the standby instance.
         /// </summary>
         public readonly int Weight;
 

@@ -72,6 +72,9 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter(name="engineType")
     def engine_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        """
         return pulumi.get(self, "engine_type")
 
     @_builtins.property
@@ -90,6 +93,9 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
+        """
+        A list of TSDB Instances.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -105,6 +111,9 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
@@ -143,7 +152,7 @@ def get_instances(app_key: Optional[_builtins.str] = None,
     """
     This data source provides the Time Series Database (TSDB) Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.112.0+.
+    > **NOTE:** Available since v1.112.0.
 
     ## Example Usage
 
@@ -160,11 +169,11 @@ def get_instances(app_key: Optional[_builtins.str] = None,
 
     :param _builtins.str app_key: The app key.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
-    :param _builtins.str engine_type: The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+    :param _builtins.str engine_type: The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str query_str: The query str.
-    :param _builtins.str status: Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+    :param _builtins.str status: Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
     :param _builtins.str status_list: The status list.
     """
     __args__ = dict()
@@ -202,7 +211,7 @@ def get_instances_output(app_key: pulumi.Input[Optional[_builtins.str]] = None,
     """
     This data source provides the Time Series Database (TSDB) Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.112.0+.
+    > **NOTE:** Available since v1.112.0.
 
     ## Example Usage
 
@@ -219,11 +228,11 @@ def get_instances_output(app_key: pulumi.Input[Optional[_builtins.str]] = None,
 
     :param _builtins.str app_key: The app key.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
-    :param _builtins.str engine_type: The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+    :param _builtins.str engine_type: The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str query_str: The query str.
-    :param _builtins.str status: Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+    :param _builtins.str status: Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
     :param _builtins.str status_list: The status list.
     """
     __args__ = dict()

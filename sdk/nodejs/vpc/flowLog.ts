@@ -117,15 +117,15 @@ export class FlowLog extends pulumi.CustomResource {
     }
 
     /**
-     * The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      */
     declare public readonly aggregationInterval: pulumi.Output<string>;
     /**
-     * Business status
+     * (String) Business status
      */
     declare public /*out*/ readonly businessStatus: pulumi.Output<string>;
     /**
-     * Creation time
+     * (String) Creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export class FlowLog extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The flow log ID.
+     * (String) The flow log ID.
      */
     declare public /*out*/ readonly flowLogId: pulumi.Output<string>;
     /**
@@ -153,7 +153,7 @@ export class FlowLog extends pulumi.CustomResource {
      */
     declare public readonly projectName: pulumi.Output<string>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -186,7 +186,7 @@ export class FlowLog extends pulumi.CustomResource {
      */
     declare public readonly trafficPaths: pulumi.Output<string[]>;
     /**
-     * The type of traffic collected. Valid values:
+     * The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.
@@ -268,15 +268,15 @@ export class FlowLog extends pulumi.CustomResource {
  */
 export interface FlowLogState {
     /**
-     * The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      */
     aggregationInterval?: pulumi.Input<string | undefined>;
     /**
-     * Business status
+     * (String) Business status
      */
     businessStatus?: pulumi.Input<string | undefined>;
     /**
-     * Creation time
+     * (String) Creation time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -284,7 +284,7 @@ export interface FlowLogState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The flow log ID.
+     * (String) The flow log ID.
      */
     flowLogId?: pulumi.Input<string | undefined>;
     /**
@@ -304,7 +304,7 @@ export interface FlowLogState {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -337,7 +337,7 @@ export interface FlowLogState {
      */
     trafficPaths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The type of traffic collected. Valid values:
+     * The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.
@@ -350,7 +350,7 @@ export interface FlowLogState {
  */
 export interface FlowLogArgs {
     /**
-     * The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      */
     aggregationInterval?: pulumi.Input<string | undefined>;
     /**
@@ -403,7 +403,7 @@ export interface FlowLogArgs {
      */
     trafficPaths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The type of traffic collected. Valid values:
+     * The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.

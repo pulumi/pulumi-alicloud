@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ehpc.Outputs
     public sealed class GetClustersClusterApplicationResult
     {
         /// <summary>
-        /// Application Tags.
+        /// (String) Application Tags.
         /// </summary>
         public readonly string Tag;
 

@@ -134,7 +134,7 @@ type Snapshot struct {
 	SnapshotName pulumi.StringOutput `pulumi:"snapshotName"`
 	// The type of the disk for which to create a snapshot. Valid values: `SYSTEM`, `DATA`.
 	SourceDiskType pulumi.StringOutput `pulumi:"sourceDiskType"`
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -185,7 +185,7 @@ type snapshotState struct {
 	SnapshotName *string `pulumi:"snapshotName"`
 	// The type of the disk for which to create a snapshot. Valid values: `SYSTEM`, `DATA`.
 	SourceDiskType *string `pulumi:"sourceDiskType"`
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status *string `pulumi:"status"`
 }
 
@@ -198,7 +198,7 @@ type SnapshotState struct {
 	SnapshotName pulumi.StringPtrInput
 	// The type of the disk for which to create a snapshot. Valid values: `SYSTEM`, `DATA`.
 	SourceDiskType pulumi.StringPtrInput
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status pulumi.StringPtrInput
 }
 
@@ -342,7 +342,7 @@ func (o SnapshotOutput) SourceDiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.SourceDiskType }).(pulumi.StringOutput)
 }
 
-// The status of the snapshot.
+// (String) The status of the snapshot.
 func (o SnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

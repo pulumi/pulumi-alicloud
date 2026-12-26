@@ -20,14 +20,14 @@ public final class GetGatewayZonesResult {
      */
     private String id;
     /**
-     * @return A list of Zone IDs.
+     * @return (List) A list of Zone IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     private String spec;
     /**
-     * @return A list of Zone Entries. Each element contains the following attributes:
+     * @return A list of Zone Entries.
      * 
      */
     private List<GetGatewayZonesZone> zones;
@@ -41,7 +41,7 @@ public final class GetGatewayZonesResult {
         return this.id;
     }
     /**
-     * @return A list of Zone IDs.
+     * @return (List) A list of Zone IDs.
      * 
      */
     public List<String> ids() {
@@ -54,7 +54,7 @@ public final class GetGatewayZonesResult {
         return this.spec;
     }
     /**
-     * @return A list of Zone Entries. Each element contains the following attributes:
+     * @return A list of Zone Entries.
      * 
      */
     public List<GetGatewayZonesZone> zones() {

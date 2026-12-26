@@ -22,7 +22,7 @@ public final class BaselineBaselineItem {
      */
     private @Nullable String name;
     /**
-     * @return The baseline item version.
+     * @return The baseline item version. Valid values: `1.0`.
      * 
      */
     private @Nullable String version;
@@ -43,7 +43,7 @@ public final class BaselineBaselineItem {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The baseline item version.
+     * @return The baseline item version. Valid values: `1.0`.
      * 
      */
     public Optional<String> version() {

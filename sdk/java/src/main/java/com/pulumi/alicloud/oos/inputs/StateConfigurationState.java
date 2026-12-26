@@ -137,14 +137,14 @@ public final class StateConfigurationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The name of the template.
+     * The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
      * 
      */
     @Import(name="templateName")
     private @Nullable Output<String> templateName;
 
     /**
-     * @return The name of the template.
+     * @return The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
      * 
      */
     public Optional<Output<String>> templateName() {
@@ -368,7 +368,7 @@ public final class StateConfigurationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param templateName The name of the template.
+         * @param templateName The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class StateConfigurationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param templateName The name of the template.
+         * @param templateName The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
          * 
          * @return builder
          * 

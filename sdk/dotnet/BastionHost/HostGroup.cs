@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Host Group ID.
+        /// (String) Host Group ID.
         /// </summary>
         [Output("hostGroupId")]
         public Output<string> HostGroupId { get; private set; } = null!;
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// Host Group ID.
+        /// (String) Host Group ID.
         /// </summary>
         [Input("hostGroupId")]
         public Input<string>? HostGroupId { get; set; }

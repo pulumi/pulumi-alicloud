@@ -95,7 +95,7 @@ class _AuditLogConfigState:
         """
         Input properties used for looking up and filtering AuditLogConfig resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Instance Creation Time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance Creation Time.
         :param pulumi.Input[_builtins.bool] db_audit: Indicates Whether to Enable the Audit Log.  Valid value:
                * true: Default Value, Open.
                * false: Closed.
@@ -105,7 +105,7 @@ class _AuditLogConfigState:
         :param pulumi.Input[_builtins.int] retention: Audit Log Retention Period Value: 1~365.
                
                > **NOTE:** When the Instance dbaudit Value Is Set to True, This Parameter Entry into Force. The Parameter Setting of the Current Region of All a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance for a Data Entry into Force.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -122,7 +122,7 @@ class _AuditLogConfigState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance Creation Time.
+        (String) Instance Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -176,7 +176,7 @@ class _AuditLogConfigState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -391,7 +391,7 @@ class AuditLogConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Instance Creation Time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance Creation Time.
         :param pulumi.Input[_builtins.bool] db_audit: Indicates Whether to Enable the Audit Log.  Valid value:
                * true: Default Value, Open.
                * false: Closed.
@@ -401,7 +401,7 @@ class AuditLogConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] retention: Audit Log Retention Period Value: 1~365.
                
                > **NOTE:** When the Instance dbaudit Value Is Set to True, This Parameter Entry into Force. The Parameter Setting of the Current Region of All a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance for a Data Entry into Force.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -434,7 +434,7 @@ class AuditLogConfig(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance Creation Time.
+        (String) Instance Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -472,7 +472,7 @@ class AuditLogConfig(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

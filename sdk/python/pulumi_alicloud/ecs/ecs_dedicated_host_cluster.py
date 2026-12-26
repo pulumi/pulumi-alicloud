@@ -110,6 +110,7 @@ class _EcsDedicatedHostClusterState:
                  dedicated_host_cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -118,6 +119,7 @@ class _EcsDedicatedHostClusterState:
         :param pulumi.Input[_builtins.str] dedicated_host_cluster_name: The name of the dedicated host cluster. The name must be `2` to `128` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. It cannot contain `http://` or `https://`.
         :param pulumi.Input[_builtins.str] description: The description of the dedicated host cluster. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
+        :param pulumi.Input[_builtins.str] resource_group_id: (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone in which to create the dedicated host cluster.
         """
@@ -127,6 +129,8 @@ class _EcsDedicatedHostClusterState:
             pulumi.set(__self__, "description", description)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if zone_id is not None:
@@ -167,6 +171,18 @@ class _EcsDedicatedHostClusterState:
     @dry_run.setter
     def dry_run(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "dry_run", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -329,6 +345,7 @@ class EcsDedicatedHostCluster(pulumi.CustomResource):
             if zone_id is None and not opts.urn:
                 raise TypeError("Missing required property 'zone_id'")
             __props__.__dict__["zone_id"] = zone_id
+            __props__.__dict__["resource_group_id"] = None
         super(EcsDedicatedHostCluster, __self__).__init__(
             'alicloud:ecs/ecsDedicatedHostCluster:EcsDedicatedHostCluster',
             resource_name,
@@ -342,6 +359,7 @@ class EcsDedicatedHostCluster(pulumi.CustomResource):
             dedicated_host_cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'EcsDedicatedHostCluster':
         """
@@ -354,6 +372,7 @@ class EcsDedicatedHostCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dedicated_host_cluster_name: The name of the dedicated host cluster. The name must be `2` to `128` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. It cannot contain `http://` or `https://`.
         :param pulumi.Input[_builtins.str] description: The description of the dedicated host cluster. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
+        :param pulumi.Input[_builtins.str] resource_group_id: (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone in which to create the dedicated host cluster.
         """
@@ -364,6 +383,7 @@ class EcsDedicatedHostCluster(pulumi.CustomResource):
         __props__.__dict__["dedicated_host_cluster_name"] = dedicated_host_cluster_name
         __props__.__dict__["description"] = description
         __props__.__dict__["dry_run"] = dry_run
+        __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["tags"] = tags
         __props__.__dict__["zone_id"] = zone_id
         return EcsDedicatedHostCluster(resource_name, opts=opts, __props__=__props__)
@@ -374,12 +394,14 @@ class EcsDedicatedHostCluster(pulumi.CustomResource):
             dedicated_host_cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             zone_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["dedicatedHostClusterName"] = dedicated_host_cluster_name
         __props__["description"] = description
         __props__["dryRun"] = dry_run
+        __props__["resourceGroupId"] = resource_group_id
         __props__["tags"] = tags
         __props__["zoneId"] = zone_id
         return pulumi.runtime.exists_resource(None, 'alicloud:ecs/ecsDedicatedHostCluster:EcsDedicatedHostCluster', id, __props__, opts or pulumi.ResourceOptions())
@@ -407,6 +429,14 @@ class EcsDedicatedHostCluster(pulumi.CustomResource):
         The dry run.
         """
         return pulumi.get(self, "dry_run")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter

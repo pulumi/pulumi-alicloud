@@ -129,7 +129,9 @@ type VirtualNode struct {
 
 	// The Id of eip.
 	EipInstanceId pulumi.StringOutput `pulumi:"eipInstanceId"`
-	// Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+	// Whether to enable public network.
+	//
+	// > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
 	EnablePublicNetwork pulumi.BoolPtrOutput `pulumi:"enablePublicNetwork"`
 	// The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
 	KubeConfig pulumi.StringOutput `pulumi:"kubeConfig"`
@@ -137,7 +139,7 @@ type VirtualNode struct {
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
 	// The security group ID.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
-	// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+	// (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -192,7 +194,9 @@ func GetVirtualNode(ctx *pulumi.Context,
 type virtualNodeState struct {
 	// The Id of eip.
 	EipInstanceId *string `pulumi:"eipInstanceId"`
-	// Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+	// Whether to enable public network.
+	//
+	// > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
 	EnablePublicNetwork *bool `pulumi:"enablePublicNetwork"`
 	// The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
 	KubeConfig *string `pulumi:"kubeConfig"`
@@ -200,7 +204,7 @@ type virtualNodeState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The security group ID.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+	// (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -217,7 +221,9 @@ type virtualNodeState struct {
 type VirtualNodeState struct {
 	// The Id of eip.
 	EipInstanceId pulumi.StringPtrInput
-	// Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+	// Whether to enable public network.
+	//
+	// > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
 	EnablePublicNetwork pulumi.BoolPtrInput
 	// The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
 	KubeConfig pulumi.StringPtrInput
@@ -225,7 +231,7 @@ type VirtualNodeState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The security group ID.
 	SecurityGroupId pulumi.StringPtrInput
-	// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+	// (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -252,7 +258,9 @@ func VirtualNodeExists(ctx *pulumi.Context,
 type virtualNodeArgs struct {
 	// The Id of eip.
 	EipInstanceId *string `pulumi:"eipInstanceId"`
-	// Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+	// Whether to enable public network.
+	//
+	// > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
 	EnablePublicNetwork *bool `pulumi:"enablePublicNetwork"`
 	// The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
 	KubeConfig string `pulumi:"kubeConfig"`
@@ -276,7 +284,9 @@ type virtualNodeArgs struct {
 type VirtualNodeArgs struct {
 	// The Id of eip.
 	EipInstanceId pulumi.StringPtrInput
-	// Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+	// Whether to enable public network.
+	//
+	// > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
 	EnablePublicNetwork pulumi.BoolPtrInput
 	// The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
 	KubeConfig pulumi.StringInput
@@ -388,7 +398,9 @@ func (o VirtualNodeOutput) EipInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualNode) pulumi.StringOutput { return v.EipInstanceId }).(pulumi.StringOutput)
 }
 
-// Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+// Whether to enable public network.
+//
+// > **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
 func (o VirtualNodeOutput) EnablePublicNetwork() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VirtualNode) pulumi.BoolPtrOutput { return v.EnablePublicNetwork }).(pulumi.BoolPtrOutput)
 }
@@ -408,7 +420,7 @@ func (o VirtualNodeOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualNode) pulumi.StringOutput { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+// (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
 func (o VirtualNodeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualNode) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -68,7 +68,7 @@ class GetSourcesResult:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> Optional[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The ID of the gateway instance.
+        (String) The ID of the gateway instance.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -84,7 +84,7 @@ class GetSourcesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Source IDs.
+        (List) A list of Source IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -97,7 +97,7 @@ class GetSourcesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Sources.
+        (List) A list of name of Sources.
         """
         return pulumi.get(self, "names")
 
@@ -110,7 +110,7 @@ class GetSourcesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -118,7 +118,7 @@ class GetSourcesResult:
     @pulumi.getter
     def sources(self) -> Sequence['outputs.GetSourcesSourceResult']:
         """
-        A list of Source Entries. Each element contains the following attributes:
+        A list of Source Entries.
         """
         return pulumi.get(self, "sources")
 
@@ -126,7 +126,7 @@ class GetSourcesResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The type of the source.
+        (String) The type of the source.
         """
         return pulumi.get(self, "type")
 

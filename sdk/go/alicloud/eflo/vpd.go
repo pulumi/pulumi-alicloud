@@ -75,17 +75,19 @@ type Vpd struct {
 
 	// The CIDR block of the VPD.
 	Cidr pulumi.StringOutput `pulumi:"cidr"`
-	// The time when the activation code was created.
+	// (String) The time when the activation code was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The time when the O&M task was modified.
+	// (String) The time when the O&M task was modified.
 	GmtModified pulumi.StringOutput `pulumi:"gmtModified"`
-	// (Available since v1.263.0) The region ID.
+	// (String, Available since v1.263.0) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+	// The Resource group ID.
+	//
+	// > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The additional CIDR block.
 	SecondaryCidrBlocks pulumi.StringArrayOutput `pulumi:"secondaryCidrBlocks"`
-	// The current state of the instance.
+	// (String) The current state of the instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -131,17 +133,19 @@ func GetVpd(ctx *pulumi.Context,
 type vpdState struct {
 	// The CIDR block of the VPD.
 	Cidr *string `pulumi:"cidr"`
-	// The time when the activation code was created.
+	// (String) The time when the activation code was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The time when the O&M task was modified.
+	// (String) The time when the O&M task was modified.
 	GmtModified *string `pulumi:"gmtModified"`
-	// (Available since v1.263.0) The region ID.
+	// (String, Available since v1.263.0) The region ID.
 	RegionId *string `pulumi:"regionId"`
-	// The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+	// The Resource group ID.
+	//
+	// > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The additional CIDR block.
 	SecondaryCidrBlocks []string `pulumi:"secondaryCidrBlocks"`
-	// The current state of the instance.
+	// (String) The current state of the instance.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -152,17 +156,19 @@ type vpdState struct {
 type VpdState struct {
 	// The CIDR block of the VPD.
 	Cidr pulumi.StringPtrInput
-	// The time when the activation code was created.
+	// (String) The time when the activation code was created.
 	CreateTime pulumi.StringPtrInput
-	// The time when the O&M task was modified.
+	// (String) The time when the O&M task was modified.
 	GmtModified pulumi.StringPtrInput
-	// (Available since v1.263.0) The region ID.
+	// (String, Available since v1.263.0) The region ID.
 	RegionId pulumi.StringPtrInput
-	// The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+	// The Resource group ID.
+	//
+	// > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
 	// The additional CIDR block.
 	SecondaryCidrBlocks pulumi.StringArrayInput
-	// The current state of the instance.
+	// (String) The current state of the instance.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -183,7 +189,9 @@ func VpdExists(ctx *pulumi.Context,
 type vpdArgs struct {
 	// The CIDR block of the VPD.
 	Cidr string `pulumi:"cidr"`
-	// The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+	// The Resource group ID.
+	//
+	// > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The additional CIDR block.
 	SecondaryCidrBlocks []string `pulumi:"secondaryCidrBlocks"`
@@ -197,7 +205,9 @@ type vpdArgs struct {
 type VpdArgs struct {
 	// The CIDR block of the VPD.
 	Cidr pulumi.StringInput
-	// The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+	// The Resource group ID.
+	//
+	// > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
 	// The additional CIDR block.
 	SecondaryCidrBlocks pulumi.StringArrayInput
@@ -299,22 +309,24 @@ func (o VpdOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vpd) pulumi.StringOutput { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The time when the activation code was created.
+// (String) The time when the activation code was created.
 func (o VpdOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vpd) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The time when the O&M task was modified.
+// (String) The time when the O&M task was modified.
 func (o VpdOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vpd) pulumi.StringOutput { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// (Available since v1.263.0) The region ID.
+// (String, Available since v1.263.0) The region ID.
 func (o VpdOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vpd) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+// The Resource group ID.
+//
+// > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
 func (o VpdOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vpd) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -324,7 +336,7 @@ func (o VpdOutput) SecondaryCidrBlocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Vpd) pulumi.StringArrayOutput { return v.SecondaryCidrBlocks }).(pulumi.StringArrayOutput)
 }
 
-// The current state of the instance.
+// (String) The current state of the instance.
 func (o VpdOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vpd) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

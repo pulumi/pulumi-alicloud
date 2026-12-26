@@ -19,14 +19,14 @@ public final class ImageCacheState extends com.pulumi.resources.ResourceArgs {
     public static final ImageCacheState Empty = new ImageCacheState();
 
     /**
-     * The ID of the container group job that is used to create the image cache.
+     * (String) The ID of the container group job that is used to create the image cache.
      * 
      */
     @Import(name="containerGroupId")
     private @Nullable Output<String> containerGroupId;
 
     /**
-     * @return The ID of the container group job that is used to create the image cache.
+     * @return (String) The ID of the container group job that is used to create the image cache.
      * 
      */
     public Optional<Output<String>> containerGroupId() {
@@ -154,14 +154,14 @@ public final class ImageCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the image cache.
+     * (String) The status of the image cache.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the image cache.
+     * @return (String) The status of the image cache.
      * 
      */
     public Optional<Output<String>> status() {
@@ -234,7 +234,7 @@ public final class ImageCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param containerGroupId The ID of the container group job that is used to create the image cache.
+         * @param containerGroupId (String) The ID of the container group job that is used to create the image cache.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class ImageCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param containerGroupId The ID of the container group job that is used to create the image cache.
+         * @param containerGroupId (String) The ID of the container group job that is used to create the image cache.
          * 
          * @return builder
          * 
@@ -443,7 +443,7 @@ public final class ImageCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the image cache.
+         * @param status (String) The status of the image cache.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class ImageCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the image cache.
+         * @param status (String) The status of the image cache.
          * 
          * @return builder
          * 

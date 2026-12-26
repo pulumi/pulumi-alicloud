@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class LoadBalancerZoneMappingLoadBalancerAddress
     {
         /// <summary>
-        /// An IP address of the IPv4 type.
+        /// (String) An IP address of the IPv4 type.
         /// </summary>
         public readonly string? Address;
         /// <summary>
-        /// The elastic IP identifier.
+        /// (String) The elastic IP identifier.
         /// </summary>
         public readonly string? AllocationId;
         /// <summary>
-        /// The type of the public EIP. Value:
+        /// (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
         /// </summary>
         public readonly string? EipType;
         /// <summary>
-        /// IPv4 private network address.
+        /// (String) IPv4 private network address.
         /// </summary>
         public readonly string? IntranetAddress;
         /// <summary>
-        /// The private network IPv4 address detection status of the application-oriented load balancing instance.
+        /// (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
         /// </summary>
         public readonly string? IntranetAddressHcStatus;
         /// <summary>
-        /// IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+        /// (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
         /// </summary>
         public readonly ImmutableArray<string> Ipv4LocalAddresses;
         /// <summary>
-        /// An IP address of the IPv6 type.
+        /// (String) An IP address of the IPv6 type.
         /// </summary>
         public readonly string? Ipv6Address;
         /// <summary>
-        /// The IPv6 address detection status of the application-based load balancing instance.
+        /// (String) The IPv6 address detection status of the application-based load balancing instance.
         /// </summary>
         public readonly string? Ipv6AddressHcStatus;
         /// <summary>
-        /// IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+        /// (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
         /// </summary>
         public readonly ImmutableArray<string> Ipv6LocalAddresses;
 

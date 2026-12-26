@@ -143,19 +143,19 @@ type GetSecretsArgs struct {
 
 // A collection of values returned by getSecrets.
 type GetSecretsResult struct {
-	// The gateway type.
+	// (String) The gateway type.
 	GatewayType *string `pulumi:"gatewayType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameLike  *string  `pulumi:"nameLike"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Secret names.
+	// (List) A list of Secret names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Secrets. Each element contains the following attributes:
+	// A list of Secrets.
 	Secrets []GetSecretsSecret `pulumi:"secrets"`
-	// The status of the secret.
+	// (String) The status of the secret.
 	Status *string `pulumi:"status"`
 }
 
@@ -199,7 +199,7 @@ func (o GetSecretsResultOutput) ToGetSecretsResultOutputWithContext(ctx context.
 	return o
 }
 
-// The gateway type.
+// (String) The gateway type.
 func (o GetSecretsResultOutput) GatewayType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretsResult) *string { return v.GatewayType }).(pulumi.StringPtrOutput)
 }
@@ -221,7 +221,7 @@ func (o GetSecretsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Secret names.
+// (List) A list of Secret names.
 func (o GetSecretsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecretsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -230,12 +230,12 @@ func (o GetSecretsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Secrets. Each element contains the following attributes:
+// A list of Secrets.
 func (o GetSecretsResultOutput) Secrets() GetSecretsSecretArrayOutput {
 	return o.ApplyT(func(v GetSecretsResult) []GetSecretsSecret { return v.Secrets }).(GetSecretsSecretArrayOutput)
 }
 
-// The status of the secret.
+// (String) The status of the secret.
 func (o GetSecretsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

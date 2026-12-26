@@ -30,12 +30,7 @@ class ProtectionModuleArgs:
         :param pulumi.Input[_builtins.str] defense_type: The Protection Module. Valid values: `ac_cc`, `antifraud`, `dld`, `normalized`, `waf`.
         :param pulumi.Input[_builtins.str] domain: The domain name that is added to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
-        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defense_type` parameter.
-               * The `defense_type` is `waf`. `0`: block mode. `1`: warn mode.
-               * The `defense_type` is `dld`. `0`: warn mode. `1`: block mode.
-               * The `defense_type` is `ac_cc`. `0`: prevention mode. `1`: protection-emergency mode.
-               * The `defense_type` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-               * The `defense_type` is `normalized`. `0`: warn mode. `1`: block mode.
+        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. Supported values:
         :param pulumi.Input[_builtins.int] status: The status of the resource. Valid values: `0`, `1`.
         """
         pulumi.set(__self__, "defense_type", defense_type)
@@ -85,12 +80,7 @@ class ProtectionModuleArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[_builtins.int]:
         """
-        The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defense_type` parameter.
-        * The `defense_type` is `waf`. `0`: block mode. `1`: warn mode.
-        * The `defense_type` is `dld`. `0`: warn mode. `1`: block mode.
-        * The `defense_type` is `ac_cc`. `0`: prevention mode. `1`: protection-emergency mode.
-        * The `defense_type` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-        * The `defense_type` is `normalized`. `0`: warn mode. `1`: block mode.
+        The protection mode of the specified protection module. Supported values:
         """
         return pulumi.get(self, "mode")
 
@@ -125,12 +115,7 @@ class _ProtectionModuleState:
         :param pulumi.Input[_builtins.str] defense_type: The Protection Module. Valid values: `ac_cc`, `antifraud`, `dld`, `normalized`, `waf`.
         :param pulumi.Input[_builtins.str] domain: The domain name that is added to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
-        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defense_type` parameter.
-               * The `defense_type` is `waf`. `0`: block mode. `1`: warn mode.
-               * The `defense_type` is `dld`. `0`: warn mode. `1`: block mode.
-               * The `defense_type` is `ac_cc`. `0`: prevention mode. `1`: protection-emergency mode.
-               * The `defense_type` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-               * The `defense_type` is `normalized`. `0`: warn mode. `1`: block mode.
+        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. Supported values:
         :param pulumi.Input[_builtins.int] status: The status of the resource. Valid values: `0`, `1`.
         """
         if defense_type is not None:
@@ -184,12 +169,7 @@ class _ProtectionModuleState:
     @pulumi.getter
     def mode(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defense_type` parameter.
-        * The `defense_type` is `waf`. `0`: block mode. `1`: warn mode.
-        * The `defense_type` is `dld`. `0`: warn mode. `1`: block mode.
-        * The `defense_type` is `ac_cc`. `0`: prevention mode. `1`: protection-emergency mode.
-        * The `defense_type` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-        * The `defense_type` is `normalized`. `0`: warn mode. `1`: block mode.
+        The protection mode of the specified protection module. Supported values:
         """
         return pulumi.get(self, "mode")
 
@@ -227,7 +207,7 @@ class ProtectionModule(pulumi.CustomResource):
 
         For information about Web Application Firewall(WAF) Protection Module and how to use it, see [What is Protection Module](https://www.alibabacloud.com/help/en/doc-detail/160775.htm).
 
-        > **NOTE:** Available in v1.141.0+.
+        > **NOTE:** Available since v1.141.0+.
 
         ## Example Usage
 
@@ -278,12 +258,7 @@ class ProtectionModule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] defense_type: The Protection Module. Valid values: `ac_cc`, `antifraud`, `dld`, `normalized`, `waf`.
         :param pulumi.Input[_builtins.str] domain: The domain name that is added to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
-        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defense_type` parameter.
-               * The `defense_type` is `waf`. `0`: block mode. `1`: warn mode.
-               * The `defense_type` is `dld`. `0`: warn mode. `1`: block mode.
-               * The `defense_type` is `ac_cc`. `0`: prevention mode. `1`: protection-emergency mode.
-               * The `defense_type` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-               * The `defense_type` is `normalized`. `0`: warn mode. `1`: block mode.
+        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. Supported values:
         :param pulumi.Input[_builtins.int] status: The status of the resource. Valid values: `0`, `1`.
         """
         ...
@@ -297,7 +272,7 @@ class ProtectionModule(pulumi.CustomResource):
 
         For information about Web Application Firewall(WAF) Protection Module and how to use it, see [What is Protection Module](https://www.alibabacloud.com/help/en/doc-detail/160775.htm).
 
-        > **NOTE:** Available in v1.141.0+.
+        > **NOTE:** Available since v1.141.0+.
 
         ## Example Usage
 
@@ -410,12 +385,7 @@ class ProtectionModule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] defense_type: The Protection Module. Valid values: `ac_cc`, `antifraud`, `dld`, `normalized`, `waf`.
         :param pulumi.Input[_builtins.str] domain: The domain name that is added to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
-        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defense_type` parameter.
-               * The `defense_type` is `waf`. `0`: block mode. `1`: warn mode.
-               * The `defense_type` is `dld`. `0`: warn mode. `1`: block mode.
-               * The `defense_type` is `ac_cc`. `0`: prevention mode. `1`: protection-emergency mode.
-               * The `defense_type` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-               * The `defense_type` is `normalized`. `0`: warn mode. `1`: block mode.
+        :param pulumi.Input[_builtins.int] mode: The protection mode of the specified protection module. Supported values:
         :param pulumi.Input[_builtins.int] status: The status of the resource. Valid values: `0`, `1`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -473,12 +443,7 @@ class ProtectionModule(pulumi.CustomResource):
     @pulumi.getter
     def mode(self) -> pulumi.Output[_builtins.int]:
         """
-        The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defense_type` parameter.
-        * The `defense_type` is `waf`. `0`: block mode. `1`: warn mode.
-        * The `defense_type` is `dld`. `0`: warn mode. `1`: block mode.
-        * The `defense_type` is `ac_cc`. `0`: prevention mode. `1`: protection-emergency mode.
-        * The `defense_type` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-        * The `defense_type` is `normalized`. `0`: warn mode. `1`: block mode.
+        The protection mode of the specified protection module. Supported values:
         """
         return pulumi.get(self, "mode")
 

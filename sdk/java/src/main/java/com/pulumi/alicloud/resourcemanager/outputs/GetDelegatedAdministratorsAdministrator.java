@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetDelegatedAdministratorsAdministrator {
     /**
-     * @return The ID of the member account.
+     * @return (String) The ID of the member account.
      * 
      */
     private String accountId;
     /**
-     * @return The time when the member was specified as a delegated administrator account.
+     * @return (String) The time when the member was specified as a delegated administrator account.
      * 
      */
     private String delegationEnabledTime;
     /**
-     * @return The ID of the Delegated Administrator.
+     * @return (String) The ID of the Delegated Administrator.
      * 
      */
     private String id;
     /**
-     * @return The identity of the trusted service.
+     * @return The identification of the trusted service.
      * 
      */
     private String servicePrincipal;
 
     private GetDelegatedAdministratorsAdministrator() {}
     /**
-     * @return The ID of the member account.
+     * @return (String) The ID of the member account.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The time when the member was specified as a delegated administrator account.
+     * @return (String) The time when the member was specified as a delegated administrator account.
      * 
      */
     public String delegationEnabledTime() {
         return this.delegationEnabledTime;
     }
     /**
-     * @return The ID of the Delegated Administrator.
+     * @return (String) The ID of the Delegated Administrator.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The identity of the trusted service.
+     * @return The identification of the trusted service.
      * 
      */
     public String servicePrincipal() {

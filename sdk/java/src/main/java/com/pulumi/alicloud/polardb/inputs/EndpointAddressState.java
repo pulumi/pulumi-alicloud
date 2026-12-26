@@ -31,14 +31,14 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Connection cluster or endpoint string.
+     * (String) Connection cluster or endpoint string.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return Connection cluster or endpoint string.
+     * @return (String) Connection cluster or endpoint string.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -76,14 +76,14 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The ip address of connection string.
+     * @return (String) The ip address of connection string.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -91,14 +91,14 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+     * @return Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -106,14 +106,14 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Optional<Output<String>> port() {
@@ -172,7 +172,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionString Connection cluster or endpoint string.
+         * @param connectionString (String) Connection cluster or endpoint string.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionString Connection cluster or endpoint string.
+         * @param connectionString (String) Connection cluster or endpoint string.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ipAddress The ip address of connection string.
+         * @param ipAddress (String) The ip address of connection string.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ipAddress The ip address of connection string.
+         * @param ipAddress (String) The ip address of connection string.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param netType Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+         * @param netType Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param netType Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+         * @param netType Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class EndpointAddressState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 

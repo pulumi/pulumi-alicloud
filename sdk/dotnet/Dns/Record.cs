@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.Dns
     /// <summary>
     /// Provides a DNS Record resource.
     /// 
-    /// &gt; **DEPRECATED:**  This resource  has been deprecated from version `1.85.0`. Please use new resource alicloud_alidns_record.
+    /// &gt; **DEPRECATED:** This resource has been deprecated from version `1.85.0`. Please use new resource alicloud_alidns_record.
     /// 
     /// &gt; **NOTE:** When the site is an international site, the `Type` neither supports `REDIRECT_URL` nor `REDIRECT_URL`
     /// 
@@ -52,11 +52,14 @@ namespace Pulumi.AliCloud.Dns
     public partial class Record : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Host record for the domain record. This HostRecord can have at most 253 characters, and each part split with "." can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as "-",".","*","@",  and must not begin or end with "-".
+        /// Host record for the domain record. This `HostRecord` can have at most 253 characters, and each part split with "." can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as "-",".","*","@",  and must not begin or end with "-".
         /// </summary>
         [Output("hostRecord")]
         public Output<string> HostRecord { get; private set; } = null!;
 
+        /// <summary>
+        /// (Bool) The record locked state. `True` or `False`.
+        /// </summary>
         [Output("locked")]
         public Output<bool> Locked { get; private set; } = null!;
 
@@ -73,20 +76,19 @@ namespace Pulumi.AliCloud.Dns
         public Output<int?> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// The resolution line of domain record. Valid values are `Default`, `Telecom`, `Unicom`, `Mobile`, `Oversea`, `Edu`, `Drpeng`, `Btvn`, .etc. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using alicloud.dns.getResolutionLines in data source to get the value.
+        /// The resolution line of domain record. Valid values are `Default`, `Telecom`, `Unicom`, `Mobile`, `Oversea`, `Edu`, `Drpeng`, `Btvn`, .etc. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value: `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using `alicloud.dns.getResolutionLines` in data source to get the value.
         /// </summary>
         [Output("routing")]
         public Output<string?> Routing { get; private set; } = null!;
 
         /// <summary>
-        /// The record status. `Enable` or `Disable`.
-        /// * `Locked` - The record locked state. `True` or `False`.
+        /// (String) The record status. `Enable` or `Disable`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
+        /// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value: `600`.
         /// </summary>
         [Output("ttl")]
         public Output<int?> Ttl { get; private set; } = null!;
@@ -150,7 +152,7 @@ namespace Pulumi.AliCloud.Dns
     public sealed class RecordArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Host record for the domain record. This HostRecord can have at most 253 characters, and each part split with "." can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as "-",".","*","@",  and must not begin or end with "-".
+        /// Host record for the domain record. This `HostRecord` can have at most 253 characters, and each part split with "." can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as "-",".","*","@",  and must not begin or end with "-".
         /// </summary>
         [Input("hostRecord", required: true)]
         public Input<string> HostRecord { get; set; } = null!;
@@ -168,13 +170,13 @@ namespace Pulumi.AliCloud.Dns
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The resolution line of domain record. Valid values are `Default`, `Telecom`, `Unicom`, `Mobile`, `Oversea`, `Edu`, `Drpeng`, `Btvn`, .etc. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using alicloud.dns.getResolutionLines in data source to get the value.
+        /// The resolution line of domain record. Valid values are `Default`, `Telecom`, `Unicom`, `Mobile`, `Oversea`, `Edu`, `Drpeng`, `Btvn`, .etc. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value: `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using `alicloud.dns.getResolutionLines` in data source to get the value.
         /// </summary>
         [Input("routing")]
         public Input<string>? Routing { get; set; }
 
         /// <summary>
-        /// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
+        /// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value: `600`.
         /// </summary>
         [Input("ttl")]
         public Input<int>? Ttl { get; set; }
@@ -200,11 +202,14 @@ namespace Pulumi.AliCloud.Dns
     public sealed class RecordState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Host record for the domain record. This HostRecord can have at most 253 characters, and each part split with "." can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as "-",".","*","@",  and must not begin or end with "-".
+        /// Host record for the domain record. This `HostRecord` can have at most 253 characters, and each part split with "." can have at most 63 characters, and must contain only alphanumeric characters or hyphens, such as "-",".","*","@",  and must not begin or end with "-".
         /// </summary>
         [Input("hostRecord")]
         public Input<string>? HostRecord { get; set; }
 
+        /// <summary>
+        /// (Bool) The record locked state. `True` or `False`.
+        /// </summary>
         [Input("locked")]
         public Input<bool>? Locked { get; set; }
 
@@ -221,20 +226,19 @@ namespace Pulumi.AliCloud.Dns
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The resolution line of domain record. Valid values are `Default`, `Telecom`, `Unicom`, `Mobile`, `Oversea`, `Edu`, `Drpeng`, `Btvn`, .etc. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value is `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using alicloud.dns.getResolutionLines in data source to get the value.
+        /// The resolution line of domain record. Valid values are `Default`, `Telecom`, `Unicom`, `Mobile`, `Oversea`, `Edu`, `Drpeng`, `Btvn`, .etc. When the `Type` is `FORWORD_URL`, this parameter must be `Default`. Default value: `Default`. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/what-is-alibaba-cloud-dns) or using `alicloud.dns.getResolutionLines` in data source to get the value.
         /// </summary>
         [Input("routing")]
         public Input<string>? Routing { get; set; }
 
         /// <summary>
-        /// The record status. `Enable` or `Disable`.
-        /// * `Locked` - The record locked state. `True` or `False`.
+        /// (String) The record status. `Enable` or `Disable`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value is `600`.
+        /// The effective time of domain record. Its scope depends on the edition of the cloud resolution. Free is `[600, 86400]`, Basic is `[120, 86400]`, Standard is `[60, 86400]`, Ultimate is `[10, 86400]`, Exclusive is `[1, 86400]`. Default value: `600`.
         /// </summary>
         [Input("ttl")]
         public Input<int>? Ttl { get; set; }

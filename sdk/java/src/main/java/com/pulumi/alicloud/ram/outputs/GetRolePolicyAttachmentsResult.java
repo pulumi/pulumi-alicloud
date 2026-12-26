@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRolePolicyAttachmentsResult {
     /**
-     * @return A list of Role Policy Attachment Entries. Each element contains the following attributes:
+     * @return A list of Role Policy Attachment Entries.
      * 
      */
     private List<GetRolePolicyAttachmentsAttachment> attachments;
@@ -25,7 +25,7 @@ public final class GetRolePolicyAttachmentsResult {
      */
     private String id;
     /**
-     * @return A list of Role Policy Attachment IDs.
+     * @return (List) A list of Role Policy Attachment IDs.
      * 
      */
     private List<String> ids;
@@ -34,7 +34,7 @@ public final class GetRolePolicyAttachmentsResult {
 
     private GetRolePolicyAttachmentsResult() {}
     /**
-     * @return A list of Role Policy Attachment Entries. Each element contains the following attributes:
+     * @return A list of Role Policy Attachment Entries.
      * 
      */
     public List<GetRolePolicyAttachmentsAttachment> attachments() {
@@ -48,7 +48,7 @@ public final class GetRolePolicyAttachmentsResult {
         return this.id;
     }
     /**
-     * @return A list of Role Policy Attachment IDs.
+     * @return (List) A list of Role Policy Attachment IDs.
      * 
      */
     public List<String> ids() {

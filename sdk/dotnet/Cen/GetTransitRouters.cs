@@ -12,91 +12,25 @@ namespace Pulumi.AliCloud.Cen
     public static class GetTransitRouters
     {
         /// <summary>
-        /// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+        /// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = AliCloud.Cen.GetTransitRouters.Invoke(new()
-        ///     {
-        ///         CenId = "cen-id1",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstTransitRoutersType"] = @default.Apply(@default =&gt; @default.Apply(getTransitRoutersResult =&gt; getTransitRoutersResult.TransitRouters[0]?.Type)),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Task<GetTransitRoutersResult> InvokeAsync(GetTransitRoutersArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTransitRoutersResult>("alicloud:cen/getTransitRouters:getTransitRouters", args ?? new GetTransitRoutersArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+        /// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = AliCloud.Cen.GetTransitRouters.Invoke(new()
-        ///     {
-        ///         CenId = "cen-id1",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstTransitRoutersType"] = @default.Apply(@default =&gt; @default.Apply(getTransitRoutersResult =&gt; getTransitRoutersResult.TransitRouters[0]?.Type)),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Output<GetTransitRoutersResult> Invoke(GetTransitRoutersInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTransitRoutersResult>("alicloud:cen/getTransitRouters:getTransitRouters", args ?? new GetTransitRoutersInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://help.aliyun.com/document_detail/261219.html)
+        /// This data source provides CEN Transit Routers available to the user.[What is Cen Transit Routers](https://www.alibabacloud.com/help/doc-detail/261219.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.126.0+
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = AliCloud.Cen.GetTransitRouters.Invoke(new()
-        ///     {
-        ///         CenId = "cen-id1",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstTransitRoutersType"] = @default.Apply(@default =&gt; @default.Apply(getTransitRoutersResult =&gt; getTransitRoutersResult.TransitRouters[0]?.Type)),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.126.0+
         /// </summary>
         public static Output<GetTransitRoutersResult> Invoke(GetTransitRoutersInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTransitRoutersResult>("alicloud:cen/getTransitRouters:getTransitRouters", args ?? new GetTransitRoutersInvokeArgs(), options.WithDefaults());
@@ -115,7 +49,7 @@ namespace Pulumi.AliCloud.Cen
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of resource id. The element value is same as &lt;cen_id&gt;:&lt;transit_router_id&gt;`.
+        /// A list of resource id. The element value is same as `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
         /// </summary>
         public List<string> Ids
         {
@@ -177,7 +111,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of resource id. The element value is same as &lt;cen_id&gt;:&lt;transit_router_id&gt;`.
+        /// A list of resource id. The element value is same as `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
         /// </summary>
         public InputList<string> Ids
         {
@@ -232,7 +166,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetTransitRoutersResult
     {
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string CenId;
         /// <summary>
@@ -242,21 +176,21 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of  CEN Transit Routers names.
+        /// (List) A list of  CEN Transit Routers names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the transit router attachment.
+        /// (String) The status of the transit router attachment.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the transit router.
+        /// (String) The ID of the transit router.
         /// </summary>
         public readonly string? TransitRouterId;
         public readonly ImmutableArray<string> TransitRouterIds;
         /// <summary>
-        /// A list of CEN Transit Routers. Each element contains the following attributes:
+        /// A list of CEN Transit Routers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRoutersTransitRouterResult> TransitRouters;
 

@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshLoadBalancer {
     /**
-     * @return The IP address of a public network exposed API Server corresponding to the Load Balance.
+     * @return (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
      * 
      */
     private String apiServerLoadbalancerId;
     /**
-     * @return Whether to use the IP address of a public network exposed the API Server.
+     * @return (Bool) Whether to use the IP address of a public network exposed the API Server.
      * 
      */
     private Boolean apiServerPublicEip;
     /**
-     * @return Whether to use the IP address of a public network exposure the Istio Pilot.
+     * @return (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
      * 
      */
     private Boolean pilotPublicEip;
     /**
-     * @return The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+     * @return (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
      * 
      */
     private String pilotPublicLoadbalancerId;
 
     private GetServiceMeshesMeshLoadBalancer() {}
     /**
-     * @return The IP address of a public network exposed API Server corresponding to the Load Balance.
+     * @return (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
      * 
      */
     public String apiServerLoadbalancerId() {
         return this.apiServerLoadbalancerId;
     }
     /**
-     * @return Whether to use the IP address of a public network exposed the API Server.
+     * @return (Bool) Whether to use the IP address of a public network exposed the API Server.
      * 
      */
     public Boolean apiServerPublicEip() {
         return this.apiServerPublicEip;
     }
     /**
-     * @return Whether to use the IP address of a public network exposure the Istio Pilot.
+     * @return (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
      * 
      */
     public Boolean pilotPublicEip() {
         return this.pilotPublicEip;
     }
     /**
-     * @return The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+     * @return (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
      * 
      */
     public String pilotPublicLoadbalancerId() {

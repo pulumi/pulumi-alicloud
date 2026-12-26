@@ -19,14 +19,14 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
     public static final FirewallVpcFirewallState Empty = new FirewallVpcFirewallState();
 
     /**
-     * Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * @return (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      * 
      */
     public Optional<Output<Integer>> bandwidth() {
@@ -34,14 +34,14 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The communication type of the VPC firewall.
+     * (String) The communication type of the VPC firewall.
      * 
      */
     @Import(name="connectType")
     private @Nullable Output<String> connectType;
 
     /**
-     * @return The communication type of the VPC firewall.
+     * @return (String) The communication type of the VPC firewall.
      * 
      */
     public Optional<Output<String>> connectType() {
@@ -109,14 +109,14 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The region is open.
+     * (String) The region is open.
      * 
      */
     @Import(name="regionStatus")
     private @Nullable Output<String> regionStatus;
 
     /**
-     * @return The region is open.
+     * @return (String) The region is open.
      * 
      */
     public Optional<Output<String>> regionStatus() {
@@ -139,14 +139,14 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of the VPC firewall instance.
+     * (String) The ID of the VPC firewall instance.
      * 
      */
     @Import(name="vpcFirewallId")
     private @Nullable Output<String> vpcFirewallId;
 
     /**
-     * @return The ID of the VPC firewall instance.
+     * @return (String) The ID of the VPC firewall instance.
      * 
      */
     public Optional<Output<String>> vpcFirewallId() {
@@ -202,7 +202,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param bandwidth Bandwidth specifications for high-speed channels. Unit: Mbps.
+         * @param bandwidth (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param bandwidth Bandwidth specifications for high-speed channels. Unit: Mbps.
+         * @param bandwidth (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param connectType The communication type of the VPC firewall.
+         * @param connectType (String) The communication type of the VPC firewall.
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param connectType The communication type of the VPC firewall.
+         * @param connectType (String) The communication type of the VPC firewall.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param regionStatus The region is open.
+         * @param regionStatus (String) The region is open.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param regionStatus The region is open.
+         * @param regionStatus (String) The region is open.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vpcFirewallId The ID of the VPC firewall instance.
+         * @param vpcFirewallId (String) The ID of the VPC firewall instance.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class FirewallVpcFirewallState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param vpcFirewallId The ID of the VPC firewall instance.
+         * @param vpcFirewallId (String) The ID of the VPC firewall instance.
          * 
          * @return builder
          * 

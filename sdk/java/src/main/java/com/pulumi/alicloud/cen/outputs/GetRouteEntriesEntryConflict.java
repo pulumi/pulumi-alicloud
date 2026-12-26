@@ -21,17 +21,17 @@ public final class GetRouteEntriesEntryConflict {
      */
     private String instanceId;
     /**
-     * @return The type of the CEN child instance.
+     * @return (String) The type of the CEN child instance.
      * 
      */
     private String instanceType;
     /**
-     * @return ID of the region where the conflicted route entry is located.
+     * @return (String) ID of the region where the conflicted route entry is located.
      * 
      */
     private String regionId;
     /**
-     * @return Reasons of exceptions.
+     * @return (String) Reasons of exceptions.
      * 
      */
     private String status;
@@ -52,21 +52,21 @@ public final class GetRouteEntriesEntryConflict {
         return this.instanceId;
     }
     /**
-     * @return The type of the CEN child instance.
+     * @return (String) The type of the CEN child instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return ID of the region where the conflicted route entry is located.
+     * @return (String) ID of the region where the conflicted route entry is located.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return Reasons of exceptions.
+     * @return (String) Reasons of exceptions.
      * 
      */
     public String status() {

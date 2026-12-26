@@ -33,14 +33,18 @@ public final class ServiceCertificateArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     * 
+     * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
      * 
      */
     @Import(name="certificateName")
     private @Nullable Output<String> certificateName;
 
     /**
-     * @return A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * @return A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     * 
+     * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
      * 
      */
     public Optional<Output<String>> certificateName() {
@@ -110,14 +114,14 @@ public final class ServiceCertificateArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      * 
      */
     @Import(name="keyWoVersion")
     private @Nullable Output<Integer> keyWoVersion;
 
     /**
-     * @return The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * @return The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      * 
      */
     public Optional<Output<Integer>> keyWoVersion() {
@@ -284,7 +288,9 @@ public final class ServiceCertificateArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+         * 
+         * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
          * 
          * @return builder
          * 
@@ -295,7 +301,9 @@ public final class ServiceCertificateArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+         * 
+         * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
          * 
          * @return builder
          * 
@@ -391,7 +399,7 @@ public final class ServiceCertificateArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
          * 
          * @return builder
          * 
@@ -402,7 +410,7 @@ public final class ServiceCertificateArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
          * 
          * @return builder
          * 

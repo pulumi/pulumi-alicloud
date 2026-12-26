@@ -44,7 +44,7 @@ class LoadBalancerArgs:
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the load balancer must meet the domain name format verification and be a subdomain name under the site.
         :param pulumi.Input['LoadBalancerMonitorArgs'] monitor: Monitor configuration for health check. See `monitor` below.
         :param pulumi.Input[_builtins.str] site_id: The site ID.
-        :param pulumi.Input[_builtins.str] steering_policy: Load balancing policy.
+        :param pulumi.Input[_builtins.str] steering_policy: The load balancing policy. Supported values:
         :param pulumi.Input['LoadBalancerAdaptiveRoutingArgs'] adaptive_routing: Cross-pool origin configuration. See `adaptive_routing` below.
         :param pulumi.Input[_builtins.str] description: The detailed description of the load balancer for easy management and identification.
         :param pulumi.Input[_builtins.bool] enabled: Whether the load balancer is enabled.
@@ -144,7 +144,7 @@ class LoadBalancerArgs:
     @pulumi.getter(name="steeringPolicy")
     def steering_policy(self) -> pulumi.Input[_builtins.str]:
         """
-        Load balancing policy.
+        The load balancing policy. Supported values:
         """
         return pulumi.get(self, "steering_policy")
 
@@ -289,7 +289,7 @@ class _LoadBalancerState:
         :param pulumi.Input[_builtins.str] description: The detailed description of the load balancer for easy management and identification.
         :param pulumi.Input[_builtins.bool] enabled: Whether the load balancer is enabled.
         :param pulumi.Input[_builtins.str] fallback_pool: The fallback pool ID, to which traffic will be redirected if all other pools are unavailable.
-        :param pulumi.Input[_builtins.str] load_balancer_id: The unique identifier ID of the load balancer.
+        :param pulumi.Input[_builtins.str] load_balancer_id: (String) The unique identifier ID of the load balancer.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the load balancer must meet the domain name format verification and be a subdomain name under the site.
         :param pulumi.Input['LoadBalancerMonitorArgs'] monitor: Monitor configuration for health check. See `monitor` below.
         :param pulumi.Input['LoadBalancerRandomSteeringArgs'] random_steering: Weighted round-robin configuration, used to control the traffic distribution weights among different pools. See `random_steering` below.
@@ -297,8 +297,8 @@ class _LoadBalancerState:
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerRuleArgs']]] rules: Rule configuration list, used to define behavior under specific conditions. See `rules` below.
         :param pulumi.Input[_builtins.str] session_affinity: Session persistence. Valid values:
         :param pulumi.Input[_builtins.str] site_id: The site ID.
-        :param pulumi.Input[_builtins.str] status: The status of the load balancer.
-        :param pulumi.Input[_builtins.str] steering_policy: Load balancing policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the load balancer.
+        :param pulumi.Input[_builtins.str] steering_policy: The load balancing policy. Supported values:
         :param pulumi.Input[_builtins.str] sub_region_pools: Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
         :param pulumi.Input[_builtins.int] ttl: TTL value, the time-to-live for DNS records. The default value is 30. The value range is 10-600.
         """
@@ -401,7 +401,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier ID of the load balancer.
+        (String) The unique identifier ID of the load balancer.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -497,7 +497,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the load balancer.
+        (String) The status of the load balancer.
         """
         return pulumi.get(self, "status")
 
@@ -509,7 +509,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="steeringPolicy")
     def steering_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Load balancing policy.
+        The load balancing policy. Supported values:
         """
         return pulumi.get(self, "steering_policy")
 
@@ -647,7 +647,7 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerRuleArgs', 'LoadBalancerRuleArgsDict', 'outputs.LoadBalancerRule']]]] rules: Rule configuration list, used to define behavior under specific conditions. See `rules` below.
         :param pulumi.Input[_builtins.str] session_affinity: Session persistence. Valid values:
         :param pulumi.Input[_builtins.str] site_id: The site ID.
-        :param pulumi.Input[_builtins.str] steering_policy: Load balancing policy.
+        :param pulumi.Input[_builtins.str] steering_policy: The load balancing policy. Supported values:
         :param pulumi.Input[_builtins.str] sub_region_pools: Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
         :param pulumi.Input[_builtins.int] ttl: TTL value, the time-to-live for DNS records. The default value is 30. The value range is 10-600.
         """
@@ -833,7 +833,7 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The detailed description of the load balancer for easy management and identification.
         :param pulumi.Input[_builtins.bool] enabled: Whether the load balancer is enabled.
         :param pulumi.Input[_builtins.str] fallback_pool: The fallback pool ID, to which traffic will be redirected if all other pools are unavailable.
-        :param pulumi.Input[_builtins.str] load_balancer_id: The unique identifier ID of the load balancer.
+        :param pulumi.Input[_builtins.str] load_balancer_id: (String) The unique identifier ID of the load balancer.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the load balancer must meet the domain name format verification and be a subdomain name under the site.
         :param pulumi.Input[Union['LoadBalancerMonitorArgs', 'LoadBalancerMonitorArgsDict', 'outputs.LoadBalancerMonitor']] monitor: Monitor configuration for health check. See `monitor` below.
         :param pulumi.Input[Union['LoadBalancerRandomSteeringArgs', 'LoadBalancerRandomSteeringArgsDict', 'outputs.LoadBalancerRandomSteering']] random_steering: Weighted round-robin configuration, used to control the traffic distribution weights among different pools. See `random_steering` below.
@@ -841,8 +841,8 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerRuleArgs', 'LoadBalancerRuleArgsDict', 'outputs.LoadBalancerRule']]]] rules: Rule configuration list, used to define behavior under specific conditions. See `rules` below.
         :param pulumi.Input[_builtins.str] session_affinity: Session persistence. Valid values:
         :param pulumi.Input[_builtins.str] site_id: The site ID.
-        :param pulumi.Input[_builtins.str] status: The status of the load balancer.
-        :param pulumi.Input[_builtins.str] steering_policy: Load balancing policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the load balancer.
+        :param pulumi.Input[_builtins.str] steering_policy: The load balancing policy. Supported values:
         :param pulumi.Input[_builtins.str] sub_region_pools: Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
         :param pulumi.Input[_builtins.int] ttl: TTL value, the time-to-live for DNS records. The default value is 30. The value range is 10-600.
         """
@@ -953,7 +953,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier ID of the load balancer.
+        (String) The unique identifier ID of the load balancer.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -1017,7 +1017,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the load balancer.
+        (String) The status of the load balancer.
         """
         return pulumi.get(self, "status")
 
@@ -1025,7 +1025,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="steeringPolicy")
     def steering_policy(self) -> pulumi.Output[_builtins.str]:
         """
-        Load balancing policy.
+        The load balancing policy. Supported values:
         """
         return pulumi.get(self, "steering_policy")
 

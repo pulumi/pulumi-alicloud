@@ -147,13 +147,13 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableArray<Outputs.ScalingGroupAlbServerGroup>> AlbServerGroups { get; private set; } = null!;
 
         /// <summary>
-        /// The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        /// The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `Priority`, `lowestPrice`.
         /// </summary>
         [Output("allocationStrategy")]
         public Output<string> AllocationStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        /// Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `False`, `True`.
         /// </summary>
         [Output("autoRebalance")]
         public Output<bool?> AutoRebalance { get; private set; } = null!;
@@ -165,43 +165,43 @@ namespace Pulumi.AliCloud.Ess
         public Output<bool?> AzBalance { get; private set; } = null!;
 
         /// <summary>
-        /// The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+        /// The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
         /// </summary>
         [Output("balanceMode")]
         public Output<string?> BalanceMode { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `MultiAzPolicy` to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         [Output("capacityOptionsCompensateWithOnDemand")]
         public Output<bool> CapacityOptionsCompensateWithOnDemand { get; private set; } = null!;
 
         /// <summary>
-        /// The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+        /// The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `MultiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
         /// </summary>
         [Output("capacityOptionsOnDemandBaseCapacity")]
         public Output<int> CapacityOptionsOnDemandBaseCapacity { get; private set; } = null!;
 
         /// <summary>
-        /// The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+        /// The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `OnDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `MultiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
         /// </summary>
         [Output("capacityOptionsOnDemandPercentageAboveBaseCapacity")]
         public Output<int> CapacityOptionsOnDemandPercentageAboveBaseCapacity { get; private set; } = null!;
 
         /// <summary>
-        /// The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+        /// The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
         /// </summary>
         [Output("capacityOptionsPriceComparisonMode")]
         public Output<string> CapacityOptionsPriceComparisonMode { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        /// Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `CompensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `OnDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `CompensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `True`, `False`.
         /// </summary>
         [Output("capacityOptionsSpotAutoReplaceOnDemand")]
         public Output<bool> CapacityOptionsSpotAutoReplaceOnDemand { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `MultiAzPolicy` to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         [Output("compensateWithOnDemand")]
         public Output<bool> CompensateWithOnDemand { get; private set; } = null!;
@@ -227,7 +227,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<int?> DefaultCooldown { get; private set; } = null!;
 
         /// <summary>
-        /// Expected number of ECS instances in the scaling group. Value range: [min_size, MaxSize].
+        /// Expected number of ECS instances in the scaling group. Value range: [`MinSize`, `MaxSize`].
         /// </summary>
         [Output("desiredCapacity")]
         public Output<int?> DesiredCapacity { get; private set; } = null!;
@@ -239,19 +239,19 @@ namespace Pulumi.AliCloud.Ess
         public Output<bool?> GroupDeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+        /// Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
         /// </summary>
         [Output("groupType")]
         public Output<string> GroupType { get; private set; } = null!;
 
         /// <summary>
-        /// Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+        /// Resource type within scaling group. Default to `ECS`. It conflicts with `HealthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
         /// </summary>
         [Output("healthCheckType")]
         public Output<string> HealthCheckType { get; private set; } = null!;
 
         /// <summary>
-        /// The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        /// The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `HealthCheckType`.
         /// </summary>
         [Output("healthCheckTypes")]
         public Output<ImmutableArray<string>> HealthCheckTypes { get; private set; } = null!;
@@ -299,20 +299,22 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-        /// **NOTE:** From version 1.204.1, `MaxSize` can be set to `2000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `MaxSize` can be set to `2000`.
         /// </summary>
         [Output("maxSize")]
         public Output<int> MaxSize { get; private set; } = null!;
 
         /// <summary>
         /// Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-        /// **NOTE:** From version 1.204.1, `MinSize` can be set to `2000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `MinSize` can be set to `2000`.
         /// </summary>
         [Output("minSize")]
         public Output<int> MinSize { get; private set; } = null!;
 
         /// <summary>
-        /// Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+        /// Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         /// </summary>
         [Output("multiAzPolicy")]
         public Output<string?> MultiAzPolicy { get; private set; } = null!;
@@ -358,13 +360,13 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> ScalingGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+        /// The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `Recycle`, `Release`, `forceRecycle`, `forceRelease`.
         /// </summary>
         [Output("scalingPolicy")]
         public Output<string> ScalingPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        /// The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `Priority`, `lowestPrice`.
         /// </summary>
         [Output("spotAllocationStrategy")]
         public Output<string> SpotAllocationStrategy { get; private set; } = null!;
@@ -382,7 +384,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<bool> SpotInstanceRemedy { get; private set; } = null!;
 
         /// <summary>
-        /// The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        /// The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         /// </summary>
         [Output("stopInstanceTimeout")]
         public Output<int?> StopInstanceTimeout { get; private set; } = null!;
@@ -396,7 +398,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        /// It has been deprecated from version 1.7.1 and new field `VswitchIds` replaces it.
         /// </summary>
         [Output("vswitchId")]
         [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.")]
@@ -467,13 +469,13 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        /// The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `Priority`, `lowestPrice`.
         /// </summary>
         [Input("allocationStrategy")]
         public Input<string>? AllocationStrategy { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        /// Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `False`, `True`.
         /// </summary>
         [Input("autoRebalance")]
         public Input<bool>? AutoRebalance { get; set; }
@@ -485,43 +487,43 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? AzBalance { get; set; }
 
         /// <summary>
-        /// The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+        /// The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
         /// </summary>
         [Input("balanceMode")]
         public Input<string>? BalanceMode { get; set; }
 
         /// <summary>
-        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `MultiAzPolicy` to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         [Input("capacityOptionsCompensateWithOnDemand")]
         public Input<bool>? CapacityOptionsCompensateWithOnDemand { get; set; }
 
         /// <summary>
-        /// The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+        /// The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `MultiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
         /// </summary>
         [Input("capacityOptionsOnDemandBaseCapacity")]
         public Input<int>? CapacityOptionsOnDemandBaseCapacity { get; set; }
 
         /// <summary>
-        /// The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+        /// The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `OnDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `MultiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
         /// </summary>
         [Input("capacityOptionsOnDemandPercentageAboveBaseCapacity")]
         public Input<int>? CapacityOptionsOnDemandPercentageAboveBaseCapacity { get; set; }
 
         /// <summary>
-        /// The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+        /// The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
         /// </summary>
         [Input("capacityOptionsPriceComparisonMode")]
         public Input<string>? CapacityOptionsPriceComparisonMode { get; set; }
 
         /// <summary>
-        /// Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        /// Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `CompensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `OnDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `CompensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `True`, `False`.
         /// </summary>
         [Input("capacityOptionsSpotAutoReplaceOnDemand")]
         public Input<bool>? CapacityOptionsSpotAutoReplaceOnDemand { get; set; }
 
         /// <summary>
-        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `MultiAzPolicy` to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         [Input("compensateWithOnDemand")]
         public Input<bool>? CompensateWithOnDemand { get; set; }
@@ -553,7 +555,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? DefaultCooldown { get; set; }
 
         /// <summary>
-        /// Expected number of ECS instances in the scaling group. Value range: [min_size, MaxSize].
+        /// Expected number of ECS instances in the scaling group. Value range: [`MinSize`, `MaxSize`].
         /// </summary>
         [Input("desiredCapacity")]
         public Input<int>? DesiredCapacity { get; set; }
@@ -565,13 +567,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? GroupDeletionProtection { get; set; }
 
         /// <summary>
-        /// Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+        /// Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
         /// </summary>
         [Input("groupType")]
         public Input<string>? GroupType { get; set; }
 
         /// <summary>
-        /// Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+        /// Resource type within scaling group. Default to `ECS`. It conflicts with `HealthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
         /// </summary>
         [Input("healthCheckType")]
         public Input<string>? HealthCheckType { get; set; }
@@ -580,7 +582,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<string>? _healthCheckTypes;
 
         /// <summary>
-        /// The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        /// The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `HealthCheckType`.
         /// </summary>
         public InputList<string> HealthCheckTypes
         {
@@ -643,20 +645,22 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-        /// **NOTE:** From version 1.204.1, `MaxSize` can be set to `2000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `MaxSize` can be set to `2000`.
         /// </summary>
         [Input("maxSize", required: true)]
         public Input<int> MaxSize { get; set; } = null!;
 
         /// <summary>
         /// Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-        /// **NOTE:** From version 1.204.1, `MinSize` can be set to `2000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `MinSize` can be set to `2000`.
         /// </summary>
         [Input("minSize", required: true)]
         public Input<int> MinSize { get; set; } = null!;
 
         /// <summary>
-        /// Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+        /// Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         /// </summary>
         [Input("multiAzPolicy")]
         public Input<string>? MultiAzPolicy { get; set; }
@@ -714,13 +718,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScalingGroupName { get; set; }
 
         /// <summary>
-        /// The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+        /// The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `Recycle`, `Release`, `forceRecycle`, `forceRelease`.
         /// </summary>
         [Input("scalingPolicy")]
         public Input<string>? ScalingPolicy { get; set; }
 
         /// <summary>
-        /// The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        /// The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `Priority`, `lowestPrice`.
         /// </summary>
         [Input("spotAllocationStrategy")]
         public Input<string>? SpotAllocationStrategy { get; set; }
@@ -738,7 +742,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? SpotInstanceRemedy { get; set; }
 
         /// <summary>
-        /// The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        /// The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         /// </summary>
         [Input("stopInstanceTimeout")]
         public Input<int>? StopInstanceTimeout { get; set; }
@@ -758,7 +762,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        /// It has been deprecated from version 1.7.1 and new field `VswitchIds` replaces it.
         /// </summary>
         [Input("vswitchId")]
         [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.")]
@@ -797,13 +801,13 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        /// The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `Priority`, `lowestPrice`.
         /// </summary>
         [Input("allocationStrategy")]
         public Input<string>? AllocationStrategy { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+        /// Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `False`, `True`.
         /// </summary>
         [Input("autoRebalance")]
         public Input<bool>? AutoRebalance { get; set; }
@@ -815,43 +819,43 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? AzBalance { get; set; }
 
         /// <summary>
-        /// The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+        /// The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
         /// </summary>
         [Input("balanceMode")]
         public Input<string>? BalanceMode { get; set; }
 
         /// <summary>
-        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `MultiAzPolicy` to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         [Input("capacityOptionsCompensateWithOnDemand")]
         public Input<bool>? CapacityOptionsCompensateWithOnDemand { get; set; }
 
         /// <summary>
-        /// The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+        /// The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `MultiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
         /// </summary>
         [Input("capacityOptionsOnDemandBaseCapacity")]
         public Input<int>? CapacityOptionsOnDemandBaseCapacity { get; set; }
 
         /// <summary>
-        /// The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+        /// The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `OnDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `MultiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
         /// </summary>
         [Input("capacityOptionsOnDemandPercentageAboveBaseCapacity")]
         public Input<int>? CapacityOptionsOnDemandPercentageAboveBaseCapacity { get; set; }
 
         /// <summary>
-        /// The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+        /// The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
         /// </summary>
         [Input("capacityOptionsPriceComparisonMode")]
         public Input<string>? CapacityOptionsPriceComparisonMode { get; set; }
 
         /// <summary>
-        /// Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        /// Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `CompensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `OnDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `CompensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `True`, `False`.
         /// </summary>
         [Input("capacityOptionsSpotAutoReplaceOnDemand")]
         public Input<bool>? CapacityOptionsSpotAutoReplaceOnDemand { get; set; }
 
         /// <summary>
-        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+        /// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `MultiAzPolicy` to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         [Input("compensateWithOnDemand")]
         public Input<bool>? CompensateWithOnDemand { get; set; }
@@ -883,7 +887,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? DefaultCooldown { get; set; }
 
         /// <summary>
-        /// Expected number of ECS instances in the scaling group. Value range: [min_size, MaxSize].
+        /// Expected number of ECS instances in the scaling group. Value range: [`MinSize`, `MaxSize`].
         /// </summary>
         [Input("desiredCapacity")]
         public Input<int>? DesiredCapacity { get; set; }
@@ -895,13 +899,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? GroupDeletionProtection { get; set; }
 
         /// <summary>
-        /// Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+        /// Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
         /// </summary>
         [Input("groupType")]
         public Input<string>? GroupType { get; set; }
 
         /// <summary>
-        /// Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+        /// Resource type within scaling group. Default to `ECS`. It conflicts with `HealthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
         /// </summary>
         [Input("healthCheckType")]
         public Input<string>? HealthCheckType { get; set; }
@@ -910,7 +914,7 @@ namespace Pulumi.AliCloud.Ess
         private InputList<string>? _healthCheckTypes;
 
         /// <summary>
-        /// The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+        /// The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `HealthCheckType`.
         /// </summary>
         public InputList<string> HealthCheckTypes
         {
@@ -973,20 +977,22 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-        /// **NOTE:** From version 1.204.1, `MaxSize` can be set to `2000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `MaxSize` can be set to `2000`.
         /// </summary>
         [Input("maxSize")]
         public Input<int>? MaxSize { get; set; }
 
         /// <summary>
         /// Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-        /// **NOTE:** From version 1.204.1, `MinSize` can be set to `2000`.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `MinSize` can be set to `2000`.
         /// </summary>
         [Input("minSize")]
         public Input<int>? MinSize { get; set; }
 
         /// <summary>
-        /// Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+        /// Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
         /// </summary>
         [Input("multiAzPolicy")]
         public Input<string>? MultiAzPolicy { get; set; }
@@ -1044,13 +1050,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScalingGroupName { get; set; }
 
         /// <summary>
-        /// The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+        /// The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `Recycle`, `Release`, `forceRecycle`, `forceRelease`.
         /// </summary>
         [Input("scalingPolicy")]
         public Input<string>? ScalingPolicy { get; set; }
 
         /// <summary>
-        /// The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+        /// The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `Priority`, `lowestPrice`.
         /// </summary>
         [Input("spotAllocationStrategy")]
         public Input<string>? SpotAllocationStrategy { get; set; }
@@ -1068,7 +1074,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<bool>? SpotInstanceRemedy { get; set; }
 
         /// <summary>
-        /// The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+        /// The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
         /// </summary>
         [Input("stopInstanceTimeout")]
         public Input<int>? StopInstanceTimeout { get; set; }
@@ -1088,7 +1094,7 @@ namespace Pulumi.AliCloud.Ess
         }
 
         /// <summary>
-        /// It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+        /// It has been deprecated from version 1.7.1 and new field `VswitchIds` replaces it.
         /// </summary>
         [Input("vswitchId")]
         [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.")]

@@ -134,13 +134,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<int> PeerAsn { get; private set; } = null!;
 
         /// <summary>
-        /// The Region ID of the BGP group.
+        /// (String) The Region ID of the BGP group.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of routes supported by a BGP peer. Default value: 110.
+        /// The maximum number of routes supported by a BGP peer. Default value: `110`.
         /// </summary>
         [Output("routeLimit")]
         public Output<int> RouteLimit { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> RouterId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<int> PeerAsn { get; set; } = null!;
 
         /// <summary>
-        /// The maximum number of routes supported by a BGP peer. Default value: 110.
+        /// The maximum number of routes supported by a BGP peer. Default value: `110`.
         /// </summary>
         [Input("routeLimit")]
         public Input<int>? RouteLimit { get; set; }
@@ -328,13 +328,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<int>? PeerAsn { get; set; }
 
         /// <summary>
-        /// The Region ID of the BGP group.
+        /// (String) The Region ID of the BGP group.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The maximum number of routes supported by a BGP peer. Default value: 110.
+        /// The maximum number of routes supported by a BGP peer. Default value: `110`.
         /// </summary>
         [Input("routeLimit")]
         public Input<int>? RouteLimit { get; set; }
@@ -346,7 +346,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouterId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

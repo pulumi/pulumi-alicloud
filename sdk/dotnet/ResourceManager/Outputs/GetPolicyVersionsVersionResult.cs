@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetPolicyVersionsVersionResult
     {
         /// <summary>
-        /// The ID of the resource, the value is `&lt;policy_name&gt;`:`&lt;version_id&gt;`.
+        /// (String) The ID of the resource, the value is `&lt;policy_name&gt;`:`&lt;version_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the policy version is the default version.
+        /// (Bool) Indicates whether the policy version is the default version.
         /// </summary>
         public readonly bool IsDefaultVersion;
         /// <summary>
-        /// (Available in v1.114.0+) The policy document of the policy version.
+        /// (String, Available in v1.114.0+) The policy document of the policy version.
         /// </summary>
         public readonly string PolicyDocument;
         /// <summary>
-        /// The ID of the policy version.
+        /// (String) The ID of the policy version.
         /// </summary>
         public readonly string VersionId;
 

@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The region ID of the cluster.
+        /// (String) The region ID of the cluster.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The role of the cluster.
+        /// (String) The role of the cluster.
         /// </summary>
         public readonly string Role;
 

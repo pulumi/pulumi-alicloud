@@ -31,10 +31,10 @@ class WebLockConfigArgs:
         """
         The set of arguments for constructing a WebLockConfig resource.
 
-        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
         :param pulumi.Input[_builtins.str] dir: Specify the protection directory.
         :param pulumi.Input[_builtins.str] local_backup_dir: The local backup path is used to protect the safe backup of the Directory.
-        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
         :param pulumi.Input[_builtins.str] uuid: Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
         :param pulumi.Input[_builtins.str] exclusive_dir: Specify a directory address that does not require Web tamper protection (I. E. Excluded directories).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] exclusive_file: Specify files that do not need to enable tamper protection for web pages (that is, exclude files).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
@@ -59,7 +59,7 @@ class WebLockConfigArgs:
     @pulumi.getter(name="defenceMode")
     def defence_mode(self) -> pulumi.Input[_builtins.str]:
         """
-        Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
         """
         return pulumi.get(self, "defence_mode")
 
@@ -95,7 +95,7 @@ class WebLockConfigArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[_builtins.str]:
         """
-        Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
         """
         return pulumi.get(self, "mode")
 
@@ -179,14 +179,14 @@ class _WebLockConfigState:
         """
         Input properties used for looking up and filtering WebLockConfig resources.
 
-        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
         :param pulumi.Input[_builtins.str] dir: Specify the protection directory.
         :param pulumi.Input[_builtins.str] exclusive_dir: Specify a directory address that does not require Web tamper protection (I. E. Excluded directories).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] exclusive_file: Specify files that do not need to enable tamper protection for web pages (that is, exclude files).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] exclusive_file_type: Specify the type of file that does not require Web tamper protection (that is, the type of excluded file). When there are multiple file types, use semicolons (;) separation. Value:-php-jsp-asp-aspx-js-cgi-html-htm-xml-shtml-shtm-jpg-gif-png > The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] inclusive_file_type: Specify the type of file that requires tamper protection. When there are multiple file types, use semicolons (;) separation. Value:-php-jsp-asp-aspx-js-cgi-html-htm-xml-shtml-shtm-jpg-gif-png> The protection Mode **Mode** is set to **whitelist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] local_backup_dir: The local backup path is used to protect the safe backup of the Directory.
-        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
         :param pulumi.Input[_builtins.str] uuid: Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
         """
         if defence_mode is not None:
@@ -212,7 +212,7 @@ class _WebLockConfigState:
     @pulumi.getter(name="defenceMode")
     def defence_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
         """
         return pulumi.get(self, "defence_mode")
 
@@ -296,7 +296,7 @@ class _WebLockConfigState:
     @pulumi.getter
     def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
         """
         return pulumi.get(self, "mode")
 
@@ -371,14 +371,14 @@ class WebLockConfig(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
         :param pulumi.Input[_builtins.str] dir: Specify the protection directory.
         :param pulumi.Input[_builtins.str] exclusive_dir: Specify a directory address that does not require Web tamper protection (I. E. Excluded directories).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] exclusive_file: Specify files that do not need to enable tamper protection for web pages (that is, exclude files).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] exclusive_file_type: Specify the type of file that does not require Web tamper protection (that is, the type of excluded file). When there are multiple file types, use semicolons (;) separation. Value:-php-jsp-asp-aspx-js-cgi-html-htm-xml-shtml-shtm-jpg-gif-png > The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] inclusive_file_type: Specify the type of file that requires tamper protection. When there are multiple file types, use semicolons (;) separation. Value:-php-jsp-asp-aspx-js-cgi-html-htm-xml-shtml-shtm-jpg-gif-png> The protection Mode **Mode** is set to **whitelist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] local_backup_dir: The local backup path is used to protect the safe backup of the Directory.
-        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
         :param pulumi.Input[_builtins.str] uuid: Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
         """
         ...
@@ -501,14 +501,14 @@ class WebLockConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        :param pulumi.Input[_builtins.str] defence_mode: Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
         :param pulumi.Input[_builtins.str] dir: Specify the protection directory.
         :param pulumi.Input[_builtins.str] exclusive_dir: Specify a directory address that does not require Web tamper protection (I. E. Excluded directories).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] exclusive_file: Specify files that do not need to enable tamper protection for web pages (that is, exclude files).> The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] exclusive_file_type: Specify the type of file that does not require Web tamper protection (that is, the type of excluded file). When there are multiple file types, use semicolons (;) separation. Value:-php-jsp-asp-aspx-js-cgi-html-htm-xml-shtml-shtm-jpg-gif-png > The protection Mode **Mode** is set to **blacklist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] inclusive_file_type: Specify the type of file that requires tamper protection. When there are multiple file types, use semicolons (;) separation. Value:-php-jsp-asp-aspx-js-cgi-html-htm-xml-shtml-shtm-jpg-gif-png> The protection Mode **Mode** is set to **whitelist**, you need to configure this parameter.
         :param pulumi.Input[_builtins.str] local_backup_dir: The local backup path is used to protect the safe backup of the Directory.
-        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        :param pulumi.Input[_builtins.str] mode: Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
         :param pulumi.Input[_builtins.str] uuid: Specify the UUID of the server to which you want to add a protection directory.> You can call the DescribeCloudCenterInstances interface to obtain the UUID of the server.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -554,7 +554,7 @@ class WebLockConfig(pulumi.CustomResource):
     @pulumi.getter(name="defenceMode")
     def defence_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
         """
         return pulumi.get(self, "defence_mode")
 
@@ -610,7 +610,7 @@ class WebLockConfig(pulumi.CustomResource):
     @pulumi.getter
     def mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
         """
         return pulumi.get(self, "mode")
 

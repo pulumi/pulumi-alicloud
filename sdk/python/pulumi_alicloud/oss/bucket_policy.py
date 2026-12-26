@@ -25,7 +25,7 @@ class BucketPolicyArgs:
         The set of arguments for constructing a BucketPolicy resource.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.str] policy: Json-formatted authorization policies for buckets.
+        :param pulumi.Input[_builtins.str] policy: The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
         """
         pulumi.set(__self__, "bucket", bucket)
         pulumi.set(__self__, "policy", policy)
@@ -46,7 +46,7 @@ class BucketPolicyArgs:
     @pulumi.getter
     def policy(self) -> pulumi.Input[_builtins.str]:
         """
-        Json-formatted authorization policies for buckets.
+        The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
         """
         return pulumi.get(self, "policy")
 
@@ -64,7 +64,7 @@ class _BucketPolicyState:
         Input properties used for looking up and filtering BucketPolicy resources.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.str] policy: Json-formatted authorization policies for buckets.
+        :param pulumi.Input[_builtins.str] policy: The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -87,7 +87,7 @@ class _BucketPolicyState:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Json-formatted authorization policies for buckets.
+        The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
         """
         return pulumi.get(self, "policy")
 
@@ -162,7 +162,7 @@ class BucketPolicy(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.str] policy: Json-formatted authorization policies for buckets.
+        :param pulumi.Input[_builtins.str] policy: The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
         """
         ...
     @overload
@@ -276,7 +276,7 @@ class BucketPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.str] policy: Json-formatted authorization policies for buckets.
+        :param pulumi.Input[_builtins.str] policy: The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -308,7 +308,7 @@ class BucketPolicy(pulumi.CustomResource):
     @pulumi.getter
     def policy(self) -> pulumi.Output[_builtins.str]:
         """
-        Json-formatted authorization policies for buckets.
+        The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
         """
         return pulumi.get(self, "policy")
 

@@ -12,11 +12,50 @@ namespace Pulumi.AliCloud.Inputs
 
     public sealed class ProviderSignVersionArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Overrides the default request signature version for CMS calls.
+        /// </summary>
+        [Input("cms")]
+        public Input<string>? Cms { get; set; }
+
+        /// <summary>
+        /// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+        /// </summary>
+        [Input("default")]
+        public Input<string>? Default { get; set; }
+
+        /// <summary>
+        /// Overrides the default request signature version for ECS calls.
+        /// </summary>
+        [Input("ecs")]
+        public Input<string>? Ecs { get; set; }
+
+        /// <summary>
+        /// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+        /// </summary>
+        [Input("mns")]
+        public Input<string>? Mns { get; set; }
+
+        /// <summary>
+        /// Overrides the default request signature version for NAS calls.
+        /// </summary>
+        [Input("nas")]
+        public Input<string>? Nas { get; set; }
+
         [Input("oss")]
         public Input<string>? Oss { get; set; }
 
+        [Input("ots")]
+        public Input<string>? Ots { get; set; }
+
         [Input("sls")]
         public Input<string>? Sls { get; set; }
+
+        /// <summary>
+        /// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+        /// </summary>
+        [Input("vpc")]
+        public Input<string>? Vpc { get; set; }
 
         public ProviderSignVersionArgs()
         {

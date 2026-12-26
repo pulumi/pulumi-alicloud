@@ -30,7 +30,7 @@ class AuditArgs:
         :param pulumi.Input[_builtins.str] aliuid: Aliuid value of your account.
         :param pulumi.Input[_builtins.str] display_name: Name of SLS log audit.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] multi_accounts: Multi-account configuration, please fill in multiple aliuid.
-        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument multi_account should be provided.
+        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument `multi_account` should be provided. Valid values: `custom`, `all`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variable_map: Log audit detailed configuration.
         """
         pulumi.set(__self__, "aliuid", aliuid)
@@ -82,7 +82,7 @@ class AuditArgs:
     @pulumi.getter(name="resourceDirectoryType")
     def resource_directory_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource Directory type. Optional values are all or custom. If the value is custom, argument multi_account should be provided.
+        Resource Directory type. Optional values are all or custom. If the value is custom, argument `multi_account` should be provided. Valid values: `custom`, `all`.
         """
         return pulumi.get(self, "resource_directory_type")
 
@@ -117,7 +117,7 @@ class _AuditState:
         :param pulumi.Input[_builtins.str] aliuid: Aliuid value of your account.
         :param pulumi.Input[_builtins.str] display_name: Name of SLS log audit.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] multi_accounts: Multi-account configuration, please fill in multiple aliuid.
-        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument multi_account should be provided.
+        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument `multi_account` should be provided. Valid values: `custom`, `all`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variable_map: Log audit detailed configuration.
         """
         if aliuid is not None:
@@ -171,7 +171,7 @@ class _AuditState:
     @pulumi.getter(name="resourceDirectoryType")
     def resource_directory_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource Directory type. Optional values are all or custom. If the value is custom, argument multi_account should be provided.
+        Resource Directory type. Optional values are all or custom. If the value is custom, argument `multi_account` should be provided. Valid values: `custom`, `all`.
         """
         return pulumi.get(self, "resource_directory_type")
 
@@ -311,6 +311,7 @@ class Audit(pulumi.CustomResource):
                 "k8s_ingress_ttl": "180",
             })
         ```
+
         Multiple accounts Usage
 
         ```python
@@ -332,6 +333,7 @@ class Audit(pulumi.CustomResource):
                 "12345678912300123",
             ])
         ```
+
         Resource Directory Usage
 
         ```python
@@ -387,7 +389,7 @@ class Audit(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] aliuid: Aliuid value of your account.
         :param pulumi.Input[_builtins.str] display_name: Name of SLS log audit.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] multi_accounts: Multi-account configuration, please fill in multiple aliuid.
-        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument multi_account should be provided.
+        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument `multi_account` should be provided. Valid values: `custom`, `all`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variable_map: Log audit detailed configuration.
         """
         ...
@@ -503,6 +505,7 @@ class Audit(pulumi.CustomResource):
                 "k8s_ingress_ttl": "180",
             })
         ```
+
         Multiple accounts Usage
 
         ```python
@@ -524,6 +527,7 @@ class Audit(pulumi.CustomResource):
                 "12345678912300123",
             ])
         ```
+
         Resource Directory Usage
 
         ```python
@@ -637,7 +641,7 @@ class Audit(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] aliuid: Aliuid value of your account.
         :param pulumi.Input[_builtins.str] display_name: Name of SLS log audit.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] multi_accounts: Multi-account configuration, please fill in multiple aliuid.
-        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument multi_account should be provided.
+        :param pulumi.Input[_builtins.str] resource_directory_type: Resource Directory type. Optional values are all or custom. If the value is custom, argument `multi_account` should be provided. Valid values: `custom`, `all`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variable_map: Log audit detailed configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -695,7 +699,7 @@ class Audit(pulumi.CustomResource):
     @pulumi.getter(name="resourceDirectoryType")
     def resource_directory_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Resource Directory type. Optional values are all or custom. If the value is custom, argument multi_account should be provided.
+        Resource Directory type. Optional values are all or custom. If the value is custom, argument `multi_account` should be provided. Valid values: `custom`, `all`.
         """
         return pulumi.get(self, "resource_directory_type")
 

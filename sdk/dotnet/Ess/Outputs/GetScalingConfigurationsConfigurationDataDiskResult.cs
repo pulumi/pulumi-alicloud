@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScalingConfigurationsConfigurationDataDiskResult
     {
         /// <summary>
-        /// Category of data disk.
+        /// (String) Category of data disk.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// Delete_with_instance attribute of data disk.
+        /// (Bool) `DeleteWithInstance` attribute of data disk.
         /// </summary>
         public readonly bool DeleteWithInstance;
         /// <summary>
-        /// Device attribute of data disk.
+        /// (String) Device attribute of data disk.
         /// </summary>
         public readonly string Device;
         /// <summary>
-        /// The performance level of the ESSD used as data disk.
+        /// (String) The performance level of the ESSD used as data disk.
         /// </summary>
         public readonly string PerformanceLevel;
         /// <summary>
-        /// Size of data disk.
+        /// (Int) Size of data disk.
         /// </summary>
         public readonly int Size;
         /// <summary>
-        /// Size of data disk.
+        /// (String) Size of data disk.
         /// </summary>
         public readonly string SnapshotId;
 

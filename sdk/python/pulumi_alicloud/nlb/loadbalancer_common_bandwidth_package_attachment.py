@@ -66,7 +66,7 @@ class _LoadbalancerCommonBandwidthPackageAttachmentState:
 
         :param pulumi.Input[_builtins.str] bandwidth_package_id: Specifies whether only to precheck the request. Valid values:
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the EIP bandwidth plan.
-        :param pulumi.Input[_builtins.str] status: Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+        :param pulumi.Input[_builtins.str] status: (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
         """
         if bandwidth_package_id is not None:
             pulumi.set(__self__, "bandwidth_package_id", bandwidth_package_id)
@@ -103,7 +103,7 @@ class _LoadbalancerCommonBandwidthPackageAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+        (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
         """
         return pulumi.get(self, "status")
 
@@ -349,7 +349,7 @@ class LoadbalancerCommonBandwidthPackageAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bandwidth_package_id: Specifies whether only to precheck the request. Valid values:
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the EIP bandwidth plan.
-        :param pulumi.Input[_builtins.str] status: Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+        :param pulumi.Input[_builtins.str] status: (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -392,7 +392,7 @@ class LoadbalancerCommonBandwidthPackageAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+        (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
         """
         return pulumi.get(self, "status")
 

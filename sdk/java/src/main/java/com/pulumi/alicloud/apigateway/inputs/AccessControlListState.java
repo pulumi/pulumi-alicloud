@@ -34,7 +34,8 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
 
     /**
      * Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `aclEntrys` below.
-     * **NOTE:** Field &#39;acl_entrys&#39; has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource &#39;alicloud_api_gateway_acl_entry_attachment&#39;.
+     * 
+     * &gt; **NOTE:** Field `aclEntrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `alicloud.apigateway.AclEntryAttachment`.
      * 
      * @deprecated Field &#39;acl_entrys&#39; has been deprecated from provider version v1.228.0, and it will be removed in the future version. Please use the new resource &#39;alicloud_api_gateway_acl_entry_attachment&#39;.
      * 
@@ -45,7 +46,8 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
 
     /**
      * @return Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `aclEntrys` below.
-     * **NOTE:** Field &#39;acl_entrys&#39; has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource &#39;alicloud_api_gateway_acl_entry_attachment&#39;.
+     * 
+     * &gt; **NOTE:** Field `aclEntrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `alicloud.apigateway.AclEntryAttachment`.
      * 
      * @deprecated Field &#39;acl_entrys&#39; has been deprecated from provider version v1.228.0, and it will be removed in the future version. Please use the new resource &#39;alicloud_api_gateway_acl_entry_attachment&#39;.
      * 
@@ -56,14 +58,14 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The IP version. Valid values: ipv4 and ipv6.
+     * The IP version. Valid values: `ipv4` and `ipv6`.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The IP version. Valid values: ipv4 and ipv6.
+     * @return The IP version. Valid values: `ipv4` and `ipv6`.
      * 
      */
     public Optional<Output<String>> addressIpVersion() {
@@ -119,7 +121,8 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
 
         /**
          * @param aclEntrys Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `aclEntrys` below.
-         * **NOTE:** Field &#39;acl_entrys&#39; has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource &#39;alicloud_api_gateway_acl_entry_attachment&#39;.
+         * 
+         * &gt; **NOTE:** Field `aclEntrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `alicloud.apigateway.AclEntryAttachment`.
          * 
          * @return builder
          * 
@@ -134,7 +137,8 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
 
         /**
          * @param aclEntrys Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `aclEntrys` below.
-         * **NOTE:** Field &#39;acl_entrys&#39; has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource &#39;alicloud_api_gateway_acl_entry_attachment&#39;.
+         * 
+         * &gt; **NOTE:** Field `aclEntrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `alicloud.apigateway.AclEntryAttachment`.
          * 
          * @return builder
          * 
@@ -148,7 +152,8 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
 
         /**
          * @param aclEntrys Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `aclEntrys` below.
-         * **NOTE:** Field &#39;acl_entrys&#39; has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource &#39;alicloud_api_gateway_acl_entry_attachment&#39;.
+         * 
+         * &gt; **NOTE:** Field `aclEntrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `alicloud.apigateway.AclEntryAttachment`.
          * 
          * @return builder
          * 
@@ -161,7 +166,7 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param addressIpVersion The IP version. Valid values: ipv4 and ipv6.
+         * @param addressIpVersion The IP version. Valid values: `ipv4` and `ipv6`.
          * 
          * @return builder
          * 
@@ -172,7 +177,7 @@ public final class AccessControlListState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param addressIpVersion The IP version. Valid values: ipv4 and ipv6.
+         * @param addressIpVersion The IP version. Valid values: `ipv4` and `ipv6`.
          * 
          * @return builder
          * 

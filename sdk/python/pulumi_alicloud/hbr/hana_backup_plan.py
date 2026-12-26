@@ -192,7 +192,7 @@ class _HanaBackupPlanState:
                - `DIFFERENTIAL`: differential backup.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the SAP HANA instance.
         :param pulumi.Input[_builtins.str] database_name: The name of the database.
-        :param pulumi.Input[_builtins.str] plan_id: The id of the plan.
+        :param pulumi.Input[_builtins.str] plan_id: (String) The id of the plan.
         :param pulumi.Input[_builtins.str] plan_name: The name of the backup plan.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource attribute field that represents the resource group ID.
         :param pulumi.Input[_builtins.str] schedule: The backup policy. Format: `I|{startTime}|{interval}`. The system runs the first backup job at a point in time that is specified in the {startTime} parameter and the subsequent backup jobs at an interval that is specified in the {interval} parameter. The system does not run a backup job before the specified point in time. Each backup job, except the first one, starts only after the previous backup job is completed. For example, I|1631685600|P1D specifies that the system runs the first backup job at 14:00:00 on September 15, 2021 and the subsequent backup jobs once a day.
@@ -275,7 +275,7 @@ class _HanaBackupPlanState:
     @pulumi.getter(name="planId")
     def plan_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the plan.
+        (String) The id of the plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -580,7 +580,7 @@ class HanaBackupPlan(pulumi.CustomResource):
                - `DIFFERENTIAL`: differential backup.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the SAP HANA instance.
         :param pulumi.Input[_builtins.str] database_name: The name of the database.
-        :param pulumi.Input[_builtins.str] plan_id: The id of the plan.
+        :param pulumi.Input[_builtins.str] plan_id: (String) The id of the plan.
         :param pulumi.Input[_builtins.str] plan_name: The name of the backup plan.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource attribute field that represents the resource group ID.
         :param pulumi.Input[_builtins.str] schedule: The backup policy. Format: `I|{startTime}|{interval}`. The system runs the first backup job at a point in time that is specified in the {startTime} parameter and the subsequent backup jobs at an interval that is specified in the {interval} parameter. The system does not run a backup job before the specified point in time. Each backup job, except the first one, starts only after the previous backup job is completed. For example, I|1631685600|P1D specifies that the system runs the first backup job at 14:00:00 on September 15, 2021 and the subsequent backup jobs once a day.
@@ -668,7 +668,7 @@ class HanaBackupPlan(pulumi.CustomResource):
     @pulumi.getter(name="planId")
     def plan_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the plan.
+        (String) The id of the plan.
         """
         return pulumi.get(self, "plan_id")
 

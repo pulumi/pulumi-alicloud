@@ -19,67 +19,67 @@ public final class GetGtmInstancesInstance {
      */
     private List<GetGtmInstancesInstanceAlertConfig> alertConfigs;
     /**
-     * @return The alert group.
+     * @return (List) The alert group.
      * 
      */
     private List<String> alertGroups;
     /**
-     * @return The access type of the CNAME domain name.
+     * @return (String) The access type of the CNAME domain name.
      * 
      */
     private String cnameType;
     /**
-     * @return The CreateTime of the Gtm Instance.
+     * @return (String) The CreateTime of the Gtm Instance.
      * 
      */
     private String createTime;
     /**
-     * @return The ExpireTime of the Gtm Instance.
+     * @return (String) The ExpireTime of the Gtm Instance.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the Gtm Instance.
+     * @return (String) The ID of the Gtm Instance.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Gtm Instance.
+     * @return (String) The ID of the Gtm Instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the Gtm Instance.
+     * @return (String) The name of the Gtm Instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The version of the instance.
+     * @return (String) The version of the instance.
      * 
      */
     private String packageEdition;
     /**
-     * @return The paymentype of the resource.
+     * @return (String) The paymentype of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The Public Network domain name access method.
+     * @return (String) The Public Network domain name access method.
      * 
      */
     private String publicCnameMode;
     /**
-     * @return The CNAME access domain name.
+     * @return (String) The CNAME access domain name.
      * 
      */
     private String publicRr;
     /**
-     * @return The website domain name that the user uses on the Internet.
+     * @return (String) The website domain name that the user uses on the Internet.
      * 
      */
     private String publicUserDomainName;
     /**
-     * @return The domain name that is used to access GTM over the Internet.
+     * @return (String) The domain name that is used to access GTM over the Internet.
      * 
      */
     private String publicZoneName;
@@ -89,12 +89,12 @@ public final class GetGtmInstancesInstance {
      */
     private String resourceGroupId;
     /**
-     * @return The type of the access policy.
+     * @return (String) The type of the access policy.
      * 
      */
     private String strategyMode;
     /**
-     * @return The global time to live.
+     * @return (Int) The global time to live.
      * 
      */
     private Integer ttl;
@@ -108,91 +108,91 @@ public final class GetGtmInstancesInstance {
         return this.alertConfigs;
     }
     /**
-     * @return The alert group.
+     * @return (List) The alert group.
      * 
      */
     public List<String> alertGroups() {
         return this.alertGroups;
     }
     /**
-     * @return The access type of the CNAME domain name.
+     * @return (String) The access type of the CNAME domain name.
      * 
      */
     public String cnameType() {
         return this.cnameType;
     }
     /**
-     * @return The CreateTime of the Gtm Instance.
+     * @return (String) The CreateTime of the Gtm Instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ExpireTime of the Gtm Instance.
+     * @return (String) The ExpireTime of the Gtm Instance.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the Gtm Instance.
+     * @return (String) The ID of the Gtm Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Gtm Instance.
+     * @return (String) The ID of the Gtm Instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the Gtm Instance.
+     * @return (String) The name of the Gtm Instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The version of the instance.
+     * @return (String) The version of the instance.
      * 
      */
     public String packageEdition() {
         return this.packageEdition;
     }
     /**
-     * @return The paymentype of the resource.
+     * @return (String) The paymentype of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The Public Network domain name access method.
+     * @return (String) The Public Network domain name access method.
      * 
      */
     public String publicCnameMode() {
         return this.publicCnameMode;
     }
     /**
-     * @return The CNAME access domain name.
+     * @return (String) The CNAME access domain name.
      * 
      */
     public String publicRr() {
         return this.publicRr;
     }
     /**
-     * @return The website domain name that the user uses on the Internet.
+     * @return (String) The website domain name that the user uses on the Internet.
      * 
      */
     public String publicUserDomainName() {
         return this.publicUserDomainName;
     }
     /**
-     * @return The domain name that is used to access GTM over the Internet.
+     * @return (String) The domain name that is used to access GTM over the Internet.
      * 
      */
     public String publicZoneName() {
@@ -206,14 +206,14 @@ public final class GetGtmInstancesInstance {
         return this.resourceGroupId;
     }
     /**
-     * @return The type of the access policy.
+     * @return (String) The type of the access policy.
      * 
      */
     public String strategyMode() {
         return this.strategyMode;
     }
     /**
-     * @return The global time to live.
+     * @return (Int) The global time to live.
      * 
      */
     public Integer ttl() {

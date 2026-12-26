@@ -82,7 +82,7 @@ class GetEngineNamespacesResult:
     @pulumi.getter
     def namespaces(self) -> Sequence['outputs.GetEngineNamespacesNamespaceResult']:
         """
-        A list of Mse Engine Namespaces. Each element contains the following attributes:
+        A list of Mse Engine Namespaces.
         """
         return pulumi.get(self, "namespaces")
 
@@ -165,7 +165,7 @@ def get_engine_namespaces(accept_language: Optional[_builtins.str] = None,
     :param _builtins.str instance_id: The ID of the MSE Cluster Instance.It is formatted to `mse-cn-xxxxxxxxxxx`.Available since v1.232.0
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
            
-           **NOTE:** You must set `cluster_id` or `instance_id` or both.
+           > **NOTE:** You must set `cluster_id` or `instance_id` or both.
     """
     __args__ = dict()
     __args__['acceptLanguage'] = accept_language
@@ -242,7 +242,7 @@ def get_engine_namespaces_output(accept_language: pulumi.Input[Optional[_builtin
     :param _builtins.str instance_id: The ID of the MSE Cluster Instance.It is formatted to `mse-cn-xxxxxxxxxxx`.Available since v1.232.0
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
            
-           **NOTE:** You must set `cluster_id` or `instance_id` or both.
+           > **NOTE:** You must set `cluster_id` or `instance_id` or both.
     """
     __args__ = dict()
     __args__['acceptLanguage'] = accept_language

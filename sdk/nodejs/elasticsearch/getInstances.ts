@@ -6,6 +6,24 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+ * Filters support description regex, searches by tags, and other filters which are listed below.
+ *
+ * > **NOTE:** Available since v1.30.0.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const instances = alicloud.elasticsearch.getInstances({
+ *     descriptionRegex: "myes",
+ *     version: "5.5.3_with_X-Pack",
+ * });
+ * ```
+ */
 export function getInstances(args?: GetInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetInstancesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -22,10 +40,25 @@ export function getInstances(args?: GetInstancesArgs, opts?: pulumi.InvokeOption
  * A collection of arguments for invoking getInstances.
  */
 export interface GetInstancesArgs {
+    /**
+     * A regex string to apply to the instance description.
+     */
     descriptionRegex?: string;
+    /**
+     * A list of Elasticsearch instance IDs.
+     */
     ids?: string[];
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: string;
+    /**
+     * A map of tags assigned to instances.
+     */
     tags?: {[key: string]: string};
+    /**
+     * Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+     */
     version?: string;
 }
 
@@ -34,17 +67,50 @@ export interface GetInstancesArgs {
  */
 export interface GetInstancesResult {
     readonly descriptionRegex?: string;
+    /**
+     * (List) A list of Elasticsearch instance descriptions.
+     */
     readonly descriptions: string[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of Elasticsearch instance IDs.
+     */
     readonly ids: string[];
+    /**
+     * A list of Elasticsearch instances.
+     */
     readonly instances: outputs.elasticsearch.GetInstancesInstance[];
     readonly outputFile?: string;
+    /**
+     * (Map) A map of tags assigned to the instance.
+     */
     readonly tags?: {[key: string]: string};
+    /**
+     * (String) Elasticsearch version includes `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`.
+     */
     readonly version?: string;
 }
+/**
+ * The `alicloud.elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+ * Filters support description regex, searches by tags, and other filters which are listed below.
+ *
+ * > **NOTE:** Available since v1.30.0.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const instances = alicloud.elasticsearch.getInstances({
+ *     descriptionRegex: "myes",
+ *     version: "5.5.3_with_X-Pack",
+ * });
+ * ```
+ */
 export function getInstancesOutput(args?: GetInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInstancesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -61,9 +127,24 @@ export function getInstancesOutput(args?: GetInstancesOutputArgs, opts?: pulumi.
  * A collection of arguments for invoking getInstances.
  */
 export interface GetInstancesOutputArgs {
+    /**
+     * A regex string to apply to the instance description.
+     */
     descriptionRegex?: pulumi.Input<string | undefined>;
+    /**
+     * A list of Elasticsearch instance IDs.
+     */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * A map of tags assigned to instances.
+     */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+     */
     version?: pulumi.Input<string | undefined>;
 }

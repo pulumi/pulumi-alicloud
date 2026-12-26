@@ -84,7 +84,7 @@ class GetSwitchesResult:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> Optional[_builtins.str]:
         """
-        CIDR block of the vSwitch.
+        (String) CIDR block of the vSwitch.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -105,7 +105,7 @@ class GetSwitchesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of vSwitch IDs.
+        (List) A list of vSwitch IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -113,7 +113,7 @@ class GetSwitchesResult:
     @pulumi.getter(name="isDefault")
     def is_default(self) -> Optional[_builtins.bool]:
         """
-        Whether the vSwitch is the default one in the region.
+        (Bool) Whether the vSwitch is the default one in the region.
         """
         return pulumi.get(self, "is_default")
 
@@ -126,7 +126,7 @@ class GetSwitchesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of vSwitch names.
+        (List) A list of vSwitch names.
         """
         return pulumi.get(self, "names")
 
@@ -139,7 +139,7 @@ class GetSwitchesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The resource group ID of the vSwitch.
+        (String) The resource group ID of the vSwitch.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -147,7 +147,7 @@ class GetSwitchesResult:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> Optional[_builtins.str]:
         """
-        The route table ID of the vSwitch.
+        (String) The route table ID of the vSwitch.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -155,7 +155,7 @@ class GetSwitchesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the vSwitch.
+        (String) The status of the vSwitch.
         """
         return pulumi.get(self, "status")
 
@@ -163,7 +163,7 @@ class GetSwitchesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The Tags of the vSwitch.
+        (Map) The Tags of the vSwitch.
         """
         return pulumi.get(self, "tags")
 
@@ -171,7 +171,7 @@ class GetSwitchesResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        ID of the VPC that owns the vSwitch.
+        (String) ID of the VPC that owns the vSwitch.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -179,7 +179,7 @@ class GetSwitchesResult:
     @pulumi.getter(name="vswitchName")
     def vswitch_name(self) -> Optional[_builtins.str]:
         """
-        Name of the vSwitch.
+        (String) Name of the vSwitch.
         """
         return pulumi.get(self, "vswitch_name")
 
@@ -192,7 +192,7 @@ class GetSwitchesResult:
     @pulumi.getter
     def vswitches(self) -> Sequence['outputs.GetSwitchesVswitchResult']:
         """
-        A list of VSwitches. Each element contains the following attributes:
+        A list of VSwitches.
         """
         return pulumi.get(self, "vswitches")
 
@@ -200,7 +200,7 @@ class GetSwitchesResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        ID of the availability zone where the vSwitch is located.
+        (String) ID of the availability zone where the vSwitch is located.
         """
         return pulumi.get(self, "zone_id")
 

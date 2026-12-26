@@ -54,7 +54,8 @@ namespace Pulumi.AliCloud.Alb
     {
         /// <summary>
         /// The list of the ACL entries. You can add up to `20` entries in each call.  See `AclEntries` below for details.
-        /// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+        /// 
+        /// &gt; **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.",
         /// </summary>
         [Output("aclEntries")]
         [Obsolete(@"Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.")]
@@ -79,7 +80,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+        /// (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -141,7 +142,8 @@ namespace Pulumi.AliCloud.Alb
 
         /// <summary>
         /// The list of the ACL entries. You can add up to `20` entries in each call.  See `AclEntries` below for details.
-        /// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+        /// 
+        /// &gt; **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.",
         /// </summary>
         [Obsolete(@"Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.")]
         public InputList<Inputs.AclAclEntryArgs> AclEntries
@@ -193,7 +195,8 @@ namespace Pulumi.AliCloud.Alb
 
         /// <summary>
         /// The list of the ACL entries. You can add up to `20` entries in each call.  See `AclEntries` below for details.
-        /// **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+        /// 
+        /// &gt; **NOTE:** "Field `AclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.",
         /// </summary>
         [Obsolete(@"Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.")]
         public InputList<Inputs.AclAclEntryGetArgs> AclEntries
@@ -221,7 +224,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+        /// (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

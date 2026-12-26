@@ -20,6 +20,8 @@ import javax.annotation.Nullable;
 /**
  * Provides a KMS Key resource.
  * 
+ * &gt; **NOTE:** Destroying this resource schedules key deletion; it does not wait for permanent deletion after the waiting period. Before destroying or replacing a key, configure `pendingWindowInDays` (or the deprecated `deletionWindowInDays`). If deletion protection is enabled, first apply `deletionProtection = &#34;Disabled&#34;`. For details, see [ScheduleKeyDeletion](https://www.alibabacloud.com/help/en/kms/key-management-service/developer-reference/api-kms-2016-01-20-schedulekeydeletion).
+ * 
  * For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
  * 
  * &gt; **NOTE:** Available since v1.85.0.
@@ -27,6 +29,8 @@ import javax.annotation.Nullable;
  * ## Example Usage
  * 
  * Basic Usage
+ * 
+ * This example requires an available default customer-managed key slot in the provider region. Each account can have one default customer-managed key per region. To create a key in an existing KMS instance, set `dkmsInstanceId` and check that the instance has available key quota. See [Manage keys](https://www.alibabacloud.com/help/en/kms/key-management-service/user-guide/manage-keys-2).
  * 
  * <pre>
  * {@code
@@ -71,18 +75,20 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:kms/key:Key example &lt;id&gt;
  * ```
  * 
+ * Import does not populate `pendingWindowInDays` or `deletionWindowInDays`. Before destroying or replacing an imported key, set one of these arguments in the configuration and apply it.
+ * 
  */
 @ResourceType(type="alicloud:kms/key:Key")
 public class Key extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the key.
+     * (String) The ARN of the key.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the key.
+     * @return (String) The ARN of the key.
      * 
      */
     public Output<String> arn() {
@@ -103,42 +109,42 @@ public class Key extends com.pulumi.resources.CustomResource {
         return this.automaticRotation;
     }
     /**
-     * The time when the CMK was created.
+     * (String) The time when the CMK was created.
      * 
      */
     @Export(name="creationDate", refs={String.class}, tree="[0]")
     private Output<String> creationDate;
 
     /**
-     * @return The time when the CMK was created.
+     * @return (String) The time when the CMK was created.
      * 
      */
     public Output<String> creationDate() {
         return this.creationDate;
     }
     /**
-     * The creator of the CMK.
+     * (String) The creator of the CMK.
      * 
      */
     @Export(name="creator", refs={String.class}, tree="[0]")
     private Output<String> creator;
 
     /**
-     * @return The creator of the CMK.
+     * @return (String) The creator of the CMK.
      * 
      */
     public Output<String> creator() {
         return this.creator;
     }
     /**
-     * The time at which the CMK is scheduled for deletion.
+     * (String) The time at which the CMK is scheduled for deletion.
      * 
      */
     @Export(name="deleteDate", refs={String.class}, tree="[0]")
     private Output<String> deleteDate;
 
     /**
-     * @return The time at which the CMK is scheduled for deletion.
+     * @return (String) The time at which the CMK is scheduled for deletion.
      * 
      */
     public Output<String> deleteDate() {
@@ -159,21 +165,25 @@ public class Key extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
-     * The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+     * The description of deletion protection.
+     * 
+     * &gt; **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
      * 
      */
     @Export(name="deletionProtectionDescription", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> deletionProtectionDescription;
 
     /**
-     * @return The description of deletion protection. **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
+     * @return The description of deletion protection.
+     * 
+     * &gt; **NOTE:** `deletionProtectionDescription` takes effect only if `deletionProtection` is set to `Enabled`.
      * 
      */
     public Output<Optional<String>> deletionProtectionDescription() {
         return Codegen.optional(this.deletionProtectionDescription);
     }
     /**
-     * Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+     * Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
      * 
      * @deprecated Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
      * 
@@ -183,7 +193,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> deletionWindowInDays;
 
     /**
-     * @return Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. New field `pendingWindowInDays` instead.
+     * @return Field `deletionWindowInDays` has been deprecated from provider version 1.85.0. Use `pendingWindowInDays` instead. This argument conflicts with `pendingWindowInDays`; one of them must be configured before destroying or replacing the key.
      * 
      */
     public Output<Optional<Integer>> deletionWindowInDays() {
@@ -206,7 +216,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
      * 
-     * **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+     * &gt; **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
      * 
      */
     @Export(name="dkmsInstanceId", refs={String.class}, tree="[0]")
@@ -215,7 +225,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * @return The ID of the KMS instance. If specified, the key is created in the specified KMS instance; if omitted, a default key (master key) is created in the current region.
      * 
-     * **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
+     * &gt; **NOTE:** The two types of keys differ in capability: only keys in KMS instances support key policies (`policy`), and the valid values of `keySpec` and `rotationInterval` are determined by the key management type. For more information, see [CreateKey](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
      * 
      */
     public Output<String> dkmsInstanceId() {
@@ -253,7 +263,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
      * 
-     * **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+     * &gt; **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
      * 
      */
     @Export(name="keySpec", refs={String.class}, tree="[0]")
@@ -262,7 +272,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * @return The specification of the key. Default value: `Aliyun_AES_256`. Valid values: `Aliyun_AES_256`, `Aliyun_AES_128`, `Aliyun_AES_192`, `Aliyun_SM4`, `RSA_2048`, `RSA_3072`, `EC_P256`, `EC_P256K`, `EC_SM2`.
      * 
-     * **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
+     * &gt; **NOTE:** The valid values vary based on the key management type. For keys in KMS instances, the supported specifications are determined by the instance type.
      * 
      */
     public Output<String> keySpec() {
@@ -286,7 +296,7 @@ public class Key extends com.pulumi.resources.CustomResource {
         return this.keyState;
     }
     /**
-     * The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+     * The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
      * - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
      * - `SIGN/VERIFY`: Generates or verifies a digital signature.
      * 
@@ -295,7 +305,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     private Output<String> keyUsage;
 
     /**
-     * @return The usage of the key. Default value: `ENCRYPT/DECRYPT`. Valid values:
+     * @return The usage of the key. If omitted, KMS selects the default based on `keySpec`: `SIGN/VERIFY` for specifications that support signing, and `ENCRYPT/DECRYPT` otherwise. Valid values:
      * - `ENCRYPT/DECRYPT`: Encrypts or decrypts data.
      * - `SIGN/VERIFY`: Generates or verifies a digital signature.
      * 
@@ -304,70 +314,74 @@ public class Key extends com.pulumi.resources.CustomResource {
         return this.keyUsage;
     }
     /**
-     * The time when the last rotation was performed.
+     * (String) The time when the last rotation was performed.
      * 
      */
     @Export(name="lastRotationDate", refs={String.class}, tree="[0]")
     private Output<String> lastRotationDate;
 
     /**
-     * @return The time when the last rotation was performed.
+     * @return (String) The time when the last rotation was performed.
      * 
      */
     public Output<String> lastRotationDate() {
         return this.lastRotationDate;
     }
     /**
-     * The time when the key material expires.
+     * (String) The time when the key material expires.
      * 
      */
     @Export(name="materialExpireTime", refs={String.class}, tree="[0]")
     private Output<String> materialExpireTime;
 
     /**
-     * @return The time when the key material expires.
+     * @return (String) The time when the key material expires.
      * 
      */
     public Output<String> materialExpireTime() {
         return this.materialExpireTime;
     }
     /**
-     * The time when the next rotation will be performed.
+     * (String) The time when the next rotation will be performed.
      * 
      */
     @Export(name="nextRotationDate", refs={String.class}, tree="[0]")
     private Output<String> nextRotationDate;
 
     /**
-     * @return The time when the next rotation will be performed.
+     * @return (String) The time when the next rotation will be performed.
      * 
      */
     public Output<String> nextRotationDate() {
         return this.nextRotationDate;
     }
     /**
-     * The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+     * The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
      * 
      */
     @Export(name="origin", refs={String.class}, tree="[0]")
     private Output<String> origin;
 
     /**
-     * @return The key material origin. Default value: `Aliyun_KMS`. Valid values: `Aliyun_KMS`, `EXTERNAL`.
+     * @return The key material origin. Defaults to `Aliyun_KMS`. This default is selected by KMS when the argument is omitted. Valid values: `Aliyun_KMS`, `EXTERNAL`. For `EXTERNAL`, separately import key material before using the key; the key initially has the `PendingImport` state. Importing key material is different from using `pulumi import` to manage an existing key.
      * 
      */
     public Output<String> origin() {
         return this.origin;
     }
     /**
-     * The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+     * The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+     * 
+     * &gt; **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
      * 
      */
     @Export(name="pendingWindowInDays", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> pendingWindowInDays;
 
     /**
-     * @return The number of days before the CMK is deleted. During this period, the CMK is in the PendingDeletion state. After this period ends, you cannot cancel the deletion. Unit: days. Valid values: `7` to `366`. **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
+     * @return The waiting period before permanent key deletion, in days. Valid values: `7` to `366`. Configure this argument or the deprecated `deletionWindowInDays` before destroying or replacing the key; they conflict with each other and have no Provider default. This is a local deletion setting and is not recovered by import. During the waiting period, the key is in `PendingDeletion` and deletion can be cancelled through KMS. After permanent deletion, the key cannot be recovered.
+     * 
+     * &gt; **NOTE:** From version 1.184.0, `pendingWindowInDays` can be set to `366`.
      * 
      */
     public Output<Optional<Integer>> pendingWindowInDays() {
@@ -376,7 +390,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
      * 
-     * **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+     * &gt; **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
      * 
      */
     @Export(name="policy", refs={String.class}, tree="[0]")
@@ -385,21 +399,21 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * @return The content of the key policy. The value is in the JSON format. The value can be up to 32,768 bytes in length. For more information, see [How to use it](https://www.alibabacloud.com/help/en/kms/developer-reference/api-setkeypolicy).
      * 
-     * **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
+     * &gt; **NOTE:** This parameter takes effect only on keys in KMS instances (`dkmsInstanceId` specified). Default keys do not support key policies, and this parameter does not take effect on them.
      * 
      */
     public Output<String> policy() {
         return this.policy;
     }
     /**
-     * The ID of the current primary key version of the symmetric CMK.
+     * (String) The ID of the current primary key version of the symmetric CMK.
      * 
      */
     @Export(name="primaryKeyVersion", refs={String.class}, tree="[0]")
     private Output<String> primaryKeyVersion;
 
     /**
-     * @return The ID of the current primary key version of the symmetric CMK.
+     * @return (String) The ID of the current primary key version of the symmetric CMK.
      * 
      */
     public Output<String> primaryKeyVersion() {
@@ -408,7 +422,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
      * 
-     * **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+     * &gt; **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
      * 
      */
     @Export(name="protectionLevel", refs={String.class}, tree="[0]")
@@ -417,7 +431,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * @return The protection level of the key. Default value: `SOFTWARE`. Valid values: `SOFTWARE`, `HSM`.
      * 
-     * **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
+     * &gt; **NOTE:** The default value does not take effect when `dkmsInstanceId` is specified. In this case, this parameter is ignored and the instance type determines the protection level: keys in a software key management instance are `SOFTWARE`, and keys in a hardware key management instance are `HSM`. For keys whose actual protection level is `HSM` (such as hardware instance keys), explicitly set `protectionLevel` to `HSM`. Otherwise, the configuration (default `SOFTWARE`) never matches the actual level and Terraform forces key recreation on every apply.
      * 
      */
     public Output<Optional<String>> protectionLevel() {
@@ -426,7 +440,7 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
      * 
-     * **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+     * &gt; **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
      * 
      */
     @Export(name="rotationInterval", refs={String.class}, tree="[0]")
@@ -435,21 +449,25 @@ public class Key extends com.pulumi.resources.CustomResource {
     /**
      * @return The period of automatic key rotation. The following units are supported: d (day), h (hour), m (minute), and s (second). For example, you can use either 7d or 604800s to specify a seven-day interval.
      * 
-     * **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
+     * &gt; **NOTE:** This parameter is required if `automaticRotation` is set to `Enabled`, and takes effect only when the key management type supports automatic rotation: default keys support only a fixed period of 365 days, software-protected keys support 7 to 365 days, and hardware-protected keys do not support automatic rotation.
      * 
      */
     public Output<Optional<String>> rotationInterval() {
         return Codegen.optional(this.rotationInterval);
     }
     /**
-     * The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+     * The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = &#34;EXTERNAL&#34;` until key material is imported.
+     * 
+     * &gt; **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of key. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
+     * @return The key status. Use `Enabled` or `Disabled` to enable or disable a key. If omitted, KMS determines the initial state: `Enabled` for KMS-generated key material, or `PendingImport` for `origin = &#34;EXTERNAL&#34;` until key material is imported.
+     * 
+     * &gt; **NOTE:** Although the Provider accepts `PendingDeletion` as a configuration value, setting it does not schedule deletion. Use resource destruction with a configured deletion waiting period instead. The Provider treats a key already in `PendingDeletion` as absent. To manage it again, cancel deletion in KMS and re-import the key. `PendingImport` is a returned state, not a configurable `status` value; setting `Enabled` does not import key material.
      * 
      */
     public Output<String> status() {

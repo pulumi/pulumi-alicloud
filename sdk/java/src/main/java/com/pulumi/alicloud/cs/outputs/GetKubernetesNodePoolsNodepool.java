@@ -24,27 +24,27 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepool {
     /**
-     * @return Whether to enable automatic renewal for nodes in the node pool takes effect only when `instanceChargeType` is set to `PrePaid`. Default value: `false`. Valid values:- `true`: Automatic renewal. - `false`: Do not renew automatically.
+     * @return (Bool) Whether to enable automatic renewal for nodes in the node pool takes effect only when `instanceChargeType` is set to `PrePaid`. Default value: `false`. Valid values: `true` (automatic renewal) and `false` (do not renew automatically).
      * 
      */
     private Boolean autoRenew;
     /**
-     * @return The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+     * @return (Int) The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
      * 
      */
     private Integer autoRenewPeriod;
     /**
-     * @return Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `securityHardeningOs` instead.
+     * @return (Bool) Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `securityHardeningOs` instead.
      * 
      */
     private Boolean cisEnabled;
     /**
-     * @return Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multiAzPolicy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
+     * @return (Bool) Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multiAzPolicy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
      * 
      */
     private Boolean compensateWithOnDemand;
     /**
-     * @return Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
+     * @return (String) Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
      * 
      */
     private String cpuPolicy;
@@ -54,57 +54,57 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private List<GetKubernetesNodePoolsNodepoolDataDisk> dataDisks;
     /**
-     * @return The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
+     * @return (String) The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
      * 
      */
     private String deploymentSetId;
     /**
-     * @return Number of expected nodes in the node pool.
+     * @return (String) Number of expected nodes in the node pool.
      * 
      */
     private String desiredSize;
     /**
-     * @return The custom image ID. The system-provided image is used by default.
+     * @return (String) The custom image ID. The system-provided image is used by default.
      * 
      */
     private String imageId;
     /**
-     * @return The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
+     * @return (String) The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
      * 
      */
     private String imageType;
     /**
-     * @return Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:- `true` : install cloud monitoring on the ECS node.- `false` : does not install cloud monitoring on the ECS node.
+     * @return (Bool) Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values: `true` (install cloud monitoring on the ECS node) and `false` (do not install cloud monitoring on the ECS node).
      * 
      */
     private Boolean installCloudMonitor;
     /**
-     * @return Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
+     * @return (String) Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
      * 
      */
     private String instanceChargeType;
     /**
-     * @return In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
+     * @return (List) In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
      * 
      */
     private List<String> instanceTypes;
     /**
-     * @return The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eipInternetChargeType`, EIP and public network IP can only choose one.
+     * @return (String) The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eipInternetChargeType`, EIP and public network IP can only choose one.
      * 
      */
     private String internetChargeType;
     /**
-     * @return The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:&#92;[1,100&#92;]
+     * @return (Int) The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:&#92;[1,100&#92;]
      * 
      */
     private Integer internetMaxBandwidthOut;
     /**
-     * @return The name of the key pair. When the node pool is a managed node pool, only `keyName` is supported.
+     * @return (String) The name of the key pair. When the node pool is a managed node pool, only `keyName` is supported.
      * 
      */
     private String keyName;
     /**
-     * @return Kubelet configuration parameters for worker nodes. See `kubeletConfiguration` below. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
+     * @return Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
      * 
      */
     private GetKubernetesNodePoolsNodepoolKubeletConfiguration kubeletConfiguration;
@@ -114,7 +114,7 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private List<GetKubernetesNodePoolsNodepoolLabel> labels;
     /**
-     * @return Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
+     * @return (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
      * 
      */
     private Boolean loginAsNonRoot;
@@ -124,17 +124,17 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private GetKubernetesNodePoolsNodepoolManagement management;
     /**
-     * @return The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+     * @return (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
      * 
      */
     private String multiAzPolicy;
     /**
-     * @return Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where &#39;customized&#39; and &#39;ip&#39; are fixed strings, &#39;aliyun&#39; is the prefix, and &#39;com&#39; is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+     * @return (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
      * 
      */
     private String nodeNameMode;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String nodePoolId;
@@ -144,37 +144,37 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private String nodePoolName;
     /**
-     * @return The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+     * @return (String) The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
      * 
      */
     private String onDemandBaseCapacity;
     /**
-     * @return The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: 0 to 100.
+     * @return (String) The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: `0` to `100`.
      * 
      */
     private String onDemandPercentageAboveBaseCapacity;
     /**
-     * @return The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+     * @return (Sensitive, String) The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
      * 
      */
     private String password;
     /**
-     * @return Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
+     * @return (Int) Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
      * 
      */
     private Integer period;
     /**
-     * @return Node payment period unit, valid value: `Month`. Default is `Month`.
+     * @return (String) Node payment period unit, valid value: `Month`. Default is `Month`.
      * 
      */
     private String periodUnit;
     /**
-     * @return Operating system release, using `imageType` instead.
+     * @return (String) Operating system release, using `imageType` instead.
      * 
      */
     private String platform;
     /**
-     * @return Node pre custom data, base64-encoded, the script executed before the node is initialized.
+     * @return (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
      * 
      */
     private String preUserData;
@@ -184,27 +184,27 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private GetKubernetesNodePoolsNodepoolPrivatePoolOptions privatePoolOptions;
     /**
-     * @return The name of the Worker RAM role.* If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with &#39;KubernetesMasterRole-&#39;or &#39;KubernetesWorkerRole.&gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
+     * @return (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
      * 
      */
     private String ramRoleName;
     /**
-     * @return The list of RDS instances.
+     * @return (List) The list of RDS instances.
      * 
      */
     private List<String> rdsInstances;
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
+     * @return (String) The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
      * 
      */
     private String runtimeName;
     /**
-     * @return The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
+     * @return (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
      * 
      */
     private String runtimeVersion;
@@ -214,42 +214,42 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private GetKubernetesNodePoolsNodepoolScalingConfig scalingConfig;
     /**
-     * @return The ID of the scaling group.
+     * @return (String) The ID of the scaling group.
      * 
      */
     private String scalingGroupId;
     /**
-     * @return Scaling group mode, default value: `release`. Valid values:- `release`: in the standard mode, scaling is performed by creating and releasing ECS instances based on the usage of the application resource value.- `recycle`: in the speed mode, scaling is performed through creation, shutdown, and startup to increase the speed of scaling again (computing resources are not charged during shutdown, only storage fees are charged, except for local disk models).
+     * @return (String) Scaling group mode, default value: `release`. Valid values: `release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
      * 
      */
     private String scalingPolicy;
     /**
-     * @return The security group ID of the node pool. This field has been replaced by `securityGroupIds`, please use the `securityGroupIds` field instead.
+     * @return (String) The security group ID of the node pool. This field has been replaced by `securityGroupIds`, please use the `securityGroupIds` field instead.
      * 
      */
     private String securityGroupId;
     /**
-     * @return Multiple security groups can be configured for a node pool. If both `securityGroupIds` and `securityGroupId` are configured, `securityGroupIds` takes effect. This field cannot be modified.
+     * @return (List) Multiple security groups can be configured for a node pool. If both `securityGroupIds` and `securityGroupId` are configured, `securityGroupIds` takes effect. This field cannot be modified.
      * 
      */
     private List<String> securityGroupIds;
     /**
-     * @return Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
+     * @return (Bool) Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
      * 
      */
     private Boolean securityHardeningOs;
     /**
-     * @return Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).&gt; It is forbidden to set both `securityHardeningOs` and `socEnabled` to `true` at the same time.
+     * @return (Bool) Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).&gt; It is forbidden to set both `securityHardeningOs` and `socEnabled` to `true` at the same time.
      * 
      */
     private Boolean socEnabled;
     /**
-     * @return The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+     * @return (Int) The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
      * 
      */
     private Integer spotInstancePools;
     /**
-     * @return Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
+     * @return (Bool) Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
      * 
      */
     private Boolean spotInstanceRemedy;
@@ -259,62 +259,62 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private List<GetKubernetesNodePoolsNodepoolSpotPriceLimit> spotPriceLimits;
     /**
-     * @return The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
+     * @return (String) The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
      * 
      */
     private String spotStrategy;
     /**
-     * @return Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+     * @return (Bool) Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
      * 
      */
     private Boolean systemDiskBurstingEnabled;
     /**
-     * @return The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `systemDiskCategory`.
+     * @return (List) The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `systemDiskCategory`.
      * 
      */
     private List<String> systemDiskCategories;
     /**
-     * @return The category of the system disk for nodes. Default value: `cloudEfficiency`. Valid values:- `cloud`: basic disk.- `cloudEfficiency`: ultra disk.- `cloudSsd`: standard SSD.- `cloudEssd`: ESSD.- `cloudAuto`: ESSD AutoPL disk.- `cloudEssdEntry`: ESSD Entry disk.
+     * @return (String) The category of the system disk for nodes. Default value: `cloudEfficiency`. Valid values: `cloud` (basic disk), `cloudEfficiency` (ultra disk), `cloudSsd` (standard SSD), `cloudEssd` (ESSD), `cloudAuto` (ESSD AutoPL disk) and `cloudEssdEntry` (ESSD Entry disk).
      * 
      */
     private String systemDiskCategory;
     /**
-     * @return The encryption algorithm used by the system disk. Value range: aes-256.
+     * @return (String) The encryption algorithm used by the system disk. Value range: aes-256.
      * 
      */
     private String systemDiskEncryptAlgorithm;
     /**
-     * @return Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
+     * @return (Bool) Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
      * 
      */
     private Boolean systemDiskEncrypted;
     /**
-     * @return The ID of the KMS key used by the system disk.
+     * @return (String) The ID of the KMS key used by the system disk.
      * 
      */
     private String systemDiskKmsKey;
     /**
-     * @return The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
+     * @return (String) The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
      * 
      */
     private String systemDiskPerformanceLevel;
     /**
-     * @return The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+     * @return (Int) The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
      * 
      */
     private Integer systemDiskProvisionedIops;
     /**
-     * @return The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (cloud_auto): 1 to 2048.- Other disk categories: 20 to 2048.
+     * @return (Int) The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (`cloudEssd`): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (`cloudAuto`): 1 to 2048.- Other disk categories: 20 to 2048.
      * 
      */
     private Integer systemDiskSize;
     /**
-     * @return The ID of the automatic snapshot policy used by the system disk.
+     * @return (String) The ID of the automatic snapshot policy used by the system disk.
      * 
      */
     private String systemDiskSnapshotPolicyId;
     /**
-     * @return Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
+     * @return (Map) Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
      * 
      */
     private Map<String,String> tags;
@@ -329,52 +329,52 @@ public final class GetKubernetesNodePoolsNodepool {
      */
     private GetKubernetesNodePoolsNodepoolTeeConfig teeConfig;
     /**
-     * @return Whether the node after expansion can be scheduled.
+     * @return (Bool) Whether the node after expansion can be scheduled.
      * 
      */
     private Boolean unschedulable;
     /**
-     * @return Node custom data, base64-encoded.
+     * @return (String) Node custom data, base64-encoded.
      * 
      */
     private String userData;
     /**
-     * @return The vswitches used by node pool workers.
+     * @return (List) The vswitches used by node pool workers.
      * 
      */
     private List<String> vswitchIds;
 
     private GetKubernetesNodePoolsNodepool() {}
     /**
-     * @return Whether to enable automatic renewal for nodes in the node pool takes effect only when `instanceChargeType` is set to `PrePaid`. Default value: `false`. Valid values:- `true`: Automatic renewal. - `false`: Do not renew automatically.
+     * @return (Bool) Whether to enable automatic renewal for nodes in the node pool takes effect only when `instanceChargeType` is set to `PrePaid`. Default value: `false`. Valid values: `true` (automatic renewal) and `false` (do not renew automatically).
      * 
      */
     public Boolean autoRenew() {
         return this.autoRenew;
     }
     /**
-     * @return The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+     * @return (Int) The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
      * 
      */
     public Integer autoRenewPeriod() {
         return this.autoRenewPeriod;
     }
     /**
-     * @return Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `securityHardeningOs` instead.
+     * @return (Bool) Whether enable worker node to support cis security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. Use `securityHardeningOs` instead.
      * 
      */
     public Boolean cisEnabled() {
         return this.cisEnabled;
     }
     /**
-     * @return Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multiAzPolicy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
+     * @return (Bool) Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created due to reasons such as cost or insufficient inventory. This parameter takes effect when you set `multiAzPolicy` to `COST_OPTIMIZED`. Valid values: `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created. `false`: does not create pay-as-you-go instances to meet the required number of ECS instances if preemptible instances cannot be created.
      * 
      */
     public Boolean compensateWithOnDemand() {
         return this.compensateWithOnDemand;
     }
     /**
-     * @return Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
+     * @return (String) Node CPU management policies. Default value: `none`. When the cluster version is 1.12.6 or later, the following two policies are supported:- `static`: allows pods with certain resource characteristics on the node to enhance its CPU affinity and exclusivity.- `none`: Enables the existing default CPU affinity scheme.
      * 
      */
     public String cpuPolicy() {
@@ -388,77 +388,77 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.dataDisks;
     }
     /**
-     * @return The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
+     * @return (String) The deployment set of node pool. Specify the deploymentSet to ensure that the nodes in the node pool can be distributed on different physical machines.
      * 
      */
     public String deploymentSetId() {
         return this.deploymentSetId;
     }
     /**
-     * @return Number of expected nodes in the node pool.
+     * @return (String) Number of expected nodes in the node pool.
      * 
      */
     public String desiredSize() {
         return this.desiredSize;
     }
     /**
-     * @return The custom image ID. The system-provided image is used by default.
+     * @return (String) The custom image ID. The system-provided image is used by default.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
+     * @return (String) The operating system image type and the `platform` parameter can be selected from the following values:- `AliyunLinux` : Alinux2 image.- `AliyunLinux3` : Alinux3 image.- `AliyunLinux3Arm64` : Alinux3 image ARM version.- `AliyunLinuxUEFI` : Alinux2 Image UEFI version.- `CentOS` : CentOS image.- `Windows` : Windows image.- `WindowsCore` : WindowsCore image.- `ContainerOS` : container-optimized image.- `AliyunLinuxSecurity` : Alinux security-hardened image.- `Ubuntu`: Ubuntu image.- `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.- `Custom`：Custom image.- `AliyunLinux4ContainerOptimized`：Alinux4 container-optimized image.- `AliyunLinux4`: Alinux4 image.- `AliyunLinux4Arm64`: Alinux4 image ARM version.- `AliyunLinux4Security`: Alinux4 security-hardened image.- `AliyunLinux4ContainerOptimizedArm64`: Alinux4 container-optimized image ARM version.
      * 
      */
     public String imageType() {
         return this.imageType;
     }
     /**
-     * @return Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values:- `true` : install cloud monitoring on the ECS node.- `false` : does not install cloud monitoring on the ECS node.
+     * @return (Bool) Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `false`. Valid values: `true` (install cloud monitoring on the ECS node) and `false` (do not install cloud monitoring on the ECS node).
      * 
      */
     public Boolean installCloudMonitor() {
         return this.installCloudMonitor;
     }
     /**
-     * @return Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
+     * @return (String) Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `period`, `periodUnit`, `autoRenew` and `autoRenewPeriod` are required.
      * 
      */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * @return In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
+     * @return (List) In the node instance specification list, you can select multiple instance specifications as alternatives. When each node is created, it will try to purchase from the first specification until it is created successfully. The final purchased instance specifications may vary with inventory changes.
      * 
      */
     public List<String> instanceTypes() {
         return this.instanceTypes;
     }
     /**
-     * @return The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eipInternetChargeType`, EIP and public network IP can only choose one.
+     * @return (String) The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eipInternetChargeType`, EIP and public network IP can only choose one.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:&#92;[1,100&#92;]
+     * @return (Int) The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:&#92;[1,100&#92;]
      * 
      */
     public Integer internetMaxBandwidthOut() {
         return this.internetMaxBandwidthOut;
     }
     /**
-     * @return The name of the key pair. When the node pool is a managed node pool, only `keyName` is supported.
+     * @return (String) The name of the key pair. When the node pool is a managed node pool, only `keyName` is supported.
      * 
      */
     public String keyName() {
         return this.keyName;
     }
     /**
-     * @return Kubelet configuration parameters for worker nodes. See `kubeletConfiguration` below. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
+     * @return Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
      * 
      */
     public GetKubernetesNodePoolsNodepoolKubeletConfiguration kubeletConfiguration() {
@@ -472,7 +472,7 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.labels;
     }
     /**
-     * @return Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
+     * @return (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
      * 
      */
     public Boolean loginAsNonRoot() {
@@ -486,21 +486,21 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.management;
     }
     /**
-     * @return The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+     * @return (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
      * 
      */
     public String multiAzPolicy() {
         return this.multiAzPolicy;
     }
     /**
-     * @return Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where &#39;customized&#39; and &#39;ip&#39; are fixed strings, &#39;aliyun&#39; is the prefix, and &#39;com&#39; is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+     * @return (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by &#39;.&#39;, each part can use lowercase letters, numbers and &#39;-&#39;, and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
      * 
      */
     public String nodeNameMode() {
         return this.nodeNameMode;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String nodePoolId() {
@@ -514,49 +514,49 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.nodePoolName;
     }
     /**
-     * @return The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+     * @return (String) The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
      * 
      */
     public String onDemandBaseCapacity() {
         return this.onDemandBaseCapacity;
     }
     /**
-     * @return The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: 0 to 100.
+     * @return (String) The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `onDemandBaseCapacity`. Valid values: `0` to `100`.
      * 
      */
     public String onDemandPercentageAboveBaseCapacity() {
         return this.onDemandPercentageAboveBaseCapacity;
     }
     /**
-     * @return The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+     * @return (Sensitive, String) The password of ssh login. You have to specify one of `password` and `keyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
      * 
      */
     public String password() {
         return this.password;
     }
     /**
-     * @return Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
+     * @return (Int) Node payment period. Its valid value is one of {1, 2, 3, 6, 12}.
      * 
      */
     public Integer period() {
         return this.period;
     }
     /**
-     * @return Node payment period unit, valid value: `Month`. Default is `Month`.
+     * @return (String) Node payment period unit, valid value: `Month`. Default is `Month`.
      * 
      */
     public String periodUnit() {
         return this.periodUnit;
     }
     /**
-     * @return Operating system release, using `imageType` instead.
+     * @return (String) Operating system release, using `imageType` instead.
      * 
      */
     public String platform() {
         return this.platform;
     }
     /**
-     * @return Node pre custom data, base64-encoded, the script executed before the node is initialized.
+     * @return (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
      * 
      */
     public String preUserData() {
@@ -570,35 +570,35 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.privatePoolOptions;
     }
     /**
-     * @return The name of the Worker RAM role.* If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with &#39;KubernetesMasterRole-&#39;or &#39;KubernetesWorkerRole.&gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
+     * @return (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
      * 
      */
     public String ramRoleName() {
         return this.ramRoleName;
     }
     /**
-     * @return The list of RDS instances.
+     * @return (List) The list of RDS instances.
      * 
      */
     public List<String> rdsInstances() {
         return this.rdsInstances;
     }
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
+     * @return (String) The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
      * 
      */
     public String runtimeName() {
         return this.runtimeName;
     }
     /**
-     * @return The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
+     * @return (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
      * 
      */
     public String runtimeVersion() {
@@ -612,56 +612,56 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.scalingConfig;
     }
     /**
-     * @return The ID of the scaling group.
+     * @return (String) The ID of the scaling group.
      * 
      */
     public String scalingGroupId() {
         return this.scalingGroupId;
     }
     /**
-     * @return Scaling group mode, default value: `release`. Valid values:- `release`: in the standard mode, scaling is performed by creating and releasing ECS instances based on the usage of the application resource value.- `recycle`: in the speed mode, scaling is performed through creation, shutdown, and startup to increase the speed of scaling again (computing resources are not charged during shutdown, only storage fees are charged, except for local disk models).
+     * @return (String) Scaling group mode, default value: `release`. Valid values: `release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
      * 
      */
     public String scalingPolicy() {
         return this.scalingPolicy;
     }
     /**
-     * @return The security group ID of the node pool. This field has been replaced by `securityGroupIds`, please use the `securityGroupIds` field instead.
+     * @return (String) The security group ID of the node pool. This field has been replaced by `securityGroupIds`, please use the `securityGroupIds` field instead.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return Multiple security groups can be configured for a node pool. If both `securityGroupIds` and `securityGroupId` are configured, `securityGroupIds` takes effect. This field cannot be modified.
+     * @return (List) Multiple security groups can be configured for a node pool. If both `securityGroupIds` and `securityGroupId` are configured, `securityGroupIds` takes effect. This field cannot be modified.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * @return Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
+     * @return (Bool) Alibaba Cloud OS security reinforcement. Default value: `false`. Value:-`true`: enable Alibaba Cloud OS security reinforcement.-`false`: does not enable Alibaba Cloud OS security reinforcement.
      * 
      */
     public Boolean securityHardeningOs() {
         return this.securityHardeningOs;
     }
     /**
-     * @return Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).&gt; It is forbidden to set both `securityHardeningOs` and `socEnabled` to `true` at the same time.
+     * @return (Bool) Whether enable worker node to support soc security reinforcement, its valid value `true` or `false`. Default to `false` and apply to AliyunLinux series. See [SOC Reinforcement](https://help.aliyun.com/document_detail/196148.html).&gt; It is forbidden to set both `securityHardeningOs` and `socEnabled` to `true` at the same time.
      * 
      */
     public Boolean socEnabled() {
         return this.socEnabled;
     }
     /**
-     * @return The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+     * @return (Int) The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
      * 
      */
     public Integer spotInstancePools() {
         return this.spotInstancePools;
     }
     /**
-     * @return Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
+     * @return (Bool) Specifies whether to supplement preemptible instances when the number of preemptible instances drops below the specified minimum number. If you set the value to true, Auto Scaling attempts to create a new preemptible instance when the system notifies that an existing preemptible instance is about to be reclaimed. Valid values: `true`: enables the supplementation of preemptible instances. `false`: disables the supplementation of preemptible instances.
      * 
      */
     public Boolean spotInstanceRemedy() {
@@ -675,84 +675,84 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.spotPriceLimits;
     }
     /**
-     * @return The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
+     * @return (String) The preemptible instance type. Value:- `NoSpot` : Non-preemptible instance.- `SpotWithPriceLimit` : Set the upper limit of the preemptible instance price.- `SpotAsPriceGo` : The system automatically bids, following the actual price of the current market.
      * 
      */
     public String spotStrategy() {
         return this.spotStrategy;
     }
     /**
-     * @return Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+     * @return (Bool) Specifies whether to enable the burst feature for system disks. Valid values:`true`: enables the burst feature. `false`: disables the burst feature. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
      * 
      */
     public Boolean systemDiskBurstingEnabled() {
         return this.systemDiskBurstingEnabled;
     }
     /**
-     * @return The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `systemDiskCategory`.
+     * @return (List) The multi-disk categories of the system disk. When a high-priority disk type cannot be used, Auto Scaling automatically tries to create a system disk with the next priority disk category. Valid values see `systemDiskCategory`.
      * 
      */
     public List<String> systemDiskCategories() {
         return this.systemDiskCategories;
     }
     /**
-     * @return The category of the system disk for nodes. Default value: `cloudEfficiency`. Valid values:- `cloud`: basic disk.- `cloudEfficiency`: ultra disk.- `cloudSsd`: standard SSD.- `cloudEssd`: ESSD.- `cloudAuto`: ESSD AutoPL disk.- `cloudEssdEntry`: ESSD Entry disk.
+     * @return (String) The category of the system disk for nodes. Default value: `cloudEfficiency`. Valid values: `cloud` (basic disk), `cloudEfficiency` (ultra disk), `cloudSsd` (standard SSD), `cloudEssd` (ESSD), `cloudAuto` (ESSD AutoPL disk) and `cloudEssdEntry` (ESSD Entry disk).
      * 
      */
     public String systemDiskCategory() {
         return this.systemDiskCategory;
     }
     /**
-     * @return The encryption algorithm used by the system disk. Value range: aes-256.
+     * @return (String) The encryption algorithm used by the system disk. Value range: aes-256.
      * 
      */
     public String systemDiskEncryptAlgorithm() {
         return this.systemDiskEncryptAlgorithm;
     }
     /**
-     * @return Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
+     * @return (Bool) Whether to encrypt the system disk. Value range: `true`: encryption. `false`: Do not encrypt.
      * 
      */
     public Boolean systemDiskEncrypted() {
         return this.systemDiskEncrypted;
     }
     /**
-     * @return The ID of the KMS key used by the system disk.
+     * @return (String) The ID of the KMS key used by the system disk.
      * 
      */
     public String systemDiskKmsKey() {
         return this.systemDiskKmsKey;
     }
     /**
-     * @return The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
+     * @return (String) The system disk performance of the node takes effect only for the ESSD disk.- `PL0`: maximum random read/write IOPS 10000 for a single disk.- `PL1`: maximum random read/write IOPS 50000 for a single disk.- `PL2`: highest random read/write IOPS 100000 for a single disk.- `PL3`: maximum random read/write IOPS 1 million for a single disk.
      * 
      */
     public String systemDiskPerformanceLevel() {
         return this.systemDiskPerformanceLevel;
     }
     /**
-     * @return The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
+     * @return (Int) The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `systemDiskCategory` is set to `cloudAuto`.
      * 
      */
     public Integer systemDiskProvisionedIops() {
         return this.systemDiskProvisionedIops;
     }
     /**
-     * @return The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (cloud_auto): 1 to 2048.- Other disk categories: 20 to 2048.
+     * @return (Int) The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.- Basic disk: 20 to 500.- ESSD (`cloudEssd`): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.- ESSD AutoPL disk (`cloudAuto`): 1 to 2048.- Other disk categories: 20 to 2048.
      * 
      */
     public Integer systemDiskSize() {
         return this.systemDiskSize;
     }
     /**
-     * @return The ID of the automatic snapshot policy used by the system disk.
+     * @return (String) The ID of the automatic snapshot policy used by the system disk.
      * 
      */
     public String systemDiskSnapshotPolicyId() {
         return this.systemDiskSnapshotPolicyId;
     }
     /**
-     * @return Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
+     * @return (Map) Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
      * 
      */
     public Map<String,String> tags() {
@@ -773,21 +773,21 @@ public final class GetKubernetesNodePoolsNodepool {
         return this.teeConfig;
     }
     /**
-     * @return Whether the node after expansion can be scheduled.
+     * @return (Bool) Whether the node after expansion can be scheduled.
      * 
      */
     public Boolean unschedulable() {
         return this.unschedulable;
     }
     /**
-     * @return Node custom data, base64-encoded.
+     * @return (String) Node custom data, base64-encoded.
      * 
      */
     public String userData() {
         return this.userData;
     }
     /**
-     * @return The vswitches used by node pool workers.
+     * @return (List) The vswitches used by node pool workers.
      * 
      */
     public List<String> vswitchIds() {

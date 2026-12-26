@@ -18,17 +18,17 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupInitContainer {
     /**
-     * @return The arguments passed to the commands.
+     * @return (List) The arguments passed to the commands.
      * 
      */
     private List<String> args;
     /**
-     * @return The commands run by the container.
+     * @return (List) The commands run by the container.
      * 
      */
     private List<String> commands;
     /**
-     * @return The amount of CPU resources allocated to the container.
+     * @return (Float) The amount of CPU resources allocated to the container.
      * 
      */
     private Double cpu;
@@ -38,27 +38,27 @@ public final class GetContainerGroupsGroupInitContainer {
      */
     private List<GetContainerGroupsGroupInitContainerEnvironmentVar> environmentVars;
     /**
-     * @return The amount of GPU resources allocated to the container.
+     * @return (Int) The amount of GPU resources allocated to the container.
      * 
      */
     private Integer gpu;
     /**
-     * @return The image of the container.
+     * @return (String) The image of the container.
      * 
      */
     private String image;
     /**
-     * @return The policy for pulling an image.
+     * @return (String) The policy for pulling an image.
      * 
      */
     private String imagePullPolicy;
     /**
-     * @return The amount of memory resources allocated to the container.
+     * @return (Float) The amount of memory resources allocated to the container.
      * 
      */
     private Double memory;
     /**
-     * @return The name of the init container.
+     * @return (String) The name of the volume.
      * 
      */
     private String name;
@@ -68,12 +68,12 @@ public final class GetContainerGroupsGroupInitContainer {
      */
     private List<GetContainerGroupsGroupInitContainerPort> ports;
     /**
-     * @return Indicates whether the container is ready.
+     * @return (Bool) Indicates whether the container is ready.
      * 
      */
     private Boolean ready;
     /**
-     * @return The number of times that the container has restarted.
+     * @return (Int) The number of times that the container has restarted.
      * 
      */
     private Integer restartCount;
@@ -83,28 +83,28 @@ public final class GetContainerGroupsGroupInitContainer {
      */
     private List<GetContainerGroupsGroupInitContainerVolumeMount> volumeMounts;
     /**
-     * @return The working directory of the container.
+     * @return (String) The working directory of the container.
      * 
      */
     private String workingDir;
 
     private GetContainerGroupsGroupInitContainer() {}
     /**
-     * @return The arguments passed to the commands.
+     * @return (List) The arguments passed to the commands.
      * 
      */
     public List<String> args() {
         return this.args;
     }
     /**
-     * @return The commands run by the container.
+     * @return (List) The commands run by the container.
      * 
      */
     public List<String> commands() {
         return this.commands;
     }
     /**
-     * @return The amount of CPU resources allocated to the container.
+     * @return (Float) The amount of CPU resources allocated to the container.
      * 
      */
     public Double cpu() {
@@ -118,35 +118,35 @@ public final class GetContainerGroupsGroupInitContainer {
         return this.environmentVars;
     }
     /**
-     * @return The amount of GPU resources allocated to the container.
+     * @return (Int) The amount of GPU resources allocated to the container.
      * 
      */
     public Integer gpu() {
         return this.gpu;
     }
     /**
-     * @return The image of the container.
+     * @return (String) The image of the container.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return The policy for pulling an image.
+     * @return (String) The policy for pulling an image.
      * 
      */
     public String imagePullPolicy() {
         return this.imagePullPolicy;
     }
     /**
-     * @return The amount of memory resources allocated to the container.
+     * @return (Float) The amount of memory resources allocated to the container.
      * 
      */
     public Double memory() {
         return this.memory;
     }
     /**
-     * @return The name of the init container.
+     * @return (String) The name of the volume.
      * 
      */
     public String name() {
@@ -160,14 +160,14 @@ public final class GetContainerGroupsGroupInitContainer {
         return this.ports;
     }
     /**
-     * @return Indicates whether the container is ready.
+     * @return (Bool) Indicates whether the container is ready.
      * 
      */
     public Boolean ready() {
         return this.ready;
     }
     /**
-     * @return The number of times that the container has restarted.
+     * @return (Int) The number of times that the container has restarted.
      * 
      */
     public Integer restartCount() {
@@ -181,7 +181,7 @@ public final class GetContainerGroupsGroupInitContainer {
         return this.volumeMounts;
     }
     /**
-     * @return The working directory of the container.
+     * @return (String) The working directory of the container.
      * 
      */
     public String workingDir() {

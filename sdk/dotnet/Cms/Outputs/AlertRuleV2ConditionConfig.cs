@@ -14,71 +14,139 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2ConditionConfig
     {
         /// <summary>
+        /// Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+        /// </summary>
+        public readonly double? AbsDeviation;
+        /// <summary>
         /// Aggregation Function
         /// </summary>
         public readonly string? Aggregate;
         /// <summary>
-        /// Multiple comparison list (used when type=APM_COMPOSITE) See `CompareList` below.
+        /// Consecutive trigger count for `SLS_MULTI_CONDITION`.
+        /// </summary>
+        public readonly int? AlertCount;
+        /// <summary>
+        /// Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+        /// </summary>
+        public readonly string? BaselinePeriod;
+        /// <summary>
+        /// Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `CompareList` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompareList> CompareLists;
         /// <summary>
-        /// The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `CompositeEscalation` below.
+        /// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `EscalationType = "COMPOSITE"`. If this is the only configured escalation block and `EscalationType` is omitted, `COMPOSITE` is inferred. See `CompositeEscalation` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompositeEscalation> CompositeEscalations;
         /// <summary>
-        /// Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+        /// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `CountCondition` instead.
+        /// </summary>
+        public readonly string? CountOperator;
+        /// <summary>
+        /// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `CountCondition` instead. This field is retained only for Read and Import of existing remote objects.
+        /// </summary>
+        public readonly int? CountThreshold;
+        /// <summary>
+        /// Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
         /// </summary>
         public readonly int? DurationSecs;
         /// <summary>
-        /// The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+        /// Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+        /// </summary>
+        public readonly bool? EnableSeveritySuppression;
+        /// <summary>
+        /// The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `SimpleEscalation` or `CompositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
         /// </summary>
         public readonly string? EscalationType;
         /// <summary>
-        /// Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `ExpressEscalation` below.
+        /// Expression trigger configuration returned for a Cloud Monitoring expression condition. See `ExpressEscalation` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigExpressEscalation> ExpressEscalations;
         /// <summary>
-        /// The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+        /// The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
         /// </summary>
         public readonly string? LegacyRaw;
         /// <summary>
-        /// Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+        /// Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
         /// </summary>
         public readonly string? LegacyType;
         /// <summary>
-        /// No-data processing policy (type=CLOUD_MONITORING)
+        /// Deprecated SLS match field. Do not use it on the SLS write path; use `Condition` instead.
+        /// </summary>
+        public readonly string? MatchField;
+        /// <summary>
+        /// Deprecated SLS match operator. Do not use it on the SLS write path; use `Condition` instead.
+        /// </summary>
+        public readonly string? MatchOperator;
+        /// <summary>
+        /// Deprecated SLS match value. Do not use it on the SLS write path; use `Condition` instead.
+        /// </summary>
+        public readonly string? MatchValue;
+        /// <summary>
+        /// Child upper bound. Required with `Min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        /// </summary>
+        public readonly double? Max;
+        /// <summary>
+        /// Child lower bound. Required with `Max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        /// </summary>
+        public readonly double? Min;
+        /// <summary>
+        /// No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+        /// </summary>
+        public readonly string? NoDataAlertLevel;
+        /// <summary>
+        /// No-data alert severity for Prometheus simple and multi conditions. It requires `NoDataPolicy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+        /// </summary>
+        public readonly string? NoDataAlertSeverity;
+        /// <summary>
+        /// Value appended when an APM simple or composite condition uses `NoDataPolicy = "APPEND_VALUE"`. Explicit zero is supported.
+        /// </summary>
+        public readonly double? NoDataAppendValue;
+        /// <summary>
+        /// Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+        /// </summary>
+        public readonly int? NoDataDurationSecs;
+        /// <summary>
+        /// No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
         /// </summary>
         public readonly string? NoDataPolicy;
         /// <summary>
-        /// Comparison Operator
+        /// Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `Min`, and `Max`.
         /// </summary>
         public readonly string? Operator;
         /// <summary>
-        /// The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `Prometheus` below.
+        /// The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `Prometheus` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigPrometheus> Prometheuses;
         /// <summary>
-        /// The logical relationship between multiple metrics
+        /// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
         /// </summary>
         public readonly string? Relation;
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+        /// </summary>
+        public readonly string? Sensitivity;
+        /// <summary>
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         public readonly string? Severity;
         /// <summary>
-        /// Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `SimpleEscalation` below.
+        /// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `EscalationType = "SIMPLE"`. If this is the only configured escalation block and `EscalationType` is omitted, `SIMPLE` is inferred. See `SimpleEscalation` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigSimpleEscalation> SimpleEscalations;
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         public readonly double? Threshold;
         /// <summary>
-        /// Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `ThresholdList` below.
+        /// Multi-threshold list for APM simple conditions. See `ThresholdList` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigThresholdList> ThresholdLists;
         /// <summary>
-        /// The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+        /// Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `Condition` and `CountCondition`; multi entries use `ExpressionType = "SIMPLE"` with `QueryName`, or `COMPOSITE` with `LogicOperator` and `Conditions`. See `Triggers` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigTrigger> Triggers;
+        /// <summary>
+        /// The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
         /// </summary>
         public readonly string Type;
         /// <summary>
@@ -92,13 +160,25 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
         [OutputConstructor]
         private AlertRuleV2ConditionConfig(
+            double? absDeviation,
+
             string? aggregate,
+
+            int? alertCount,
+
+            string? baselinePeriod,
 
             ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompareList> compareLists,
 
             ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompositeEscalation> compositeEscalations,
 
+            string? countOperator,
+
+            int? countThreshold,
+
             int? durationSecs,
+
+            bool? enableSeveritySuppression,
 
             string? escalationType,
 
@@ -108,6 +188,24 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             string? legacyType,
 
+            string? matchField,
+
+            string? matchOperator,
+
+            string? matchValue,
+
+            double? max,
+
+            double? min,
+
+            string? noDataAlertLevel,
+
+            string? noDataAlertSeverity,
+
+            double? noDataAppendValue,
+
+            int? noDataDurationSecs,
+
             string? noDataPolicy,
 
             string? @operator,
@@ -115,6 +213,8 @@ namespace Pulumi.AliCloud.Cms.Outputs
             ImmutableArray<Outputs.AlertRuleV2ConditionConfigPrometheus> prometheuses,
 
             string? relation,
+
+            string? sensitivity,
 
             string? severity,
 
@@ -124,28 +224,47 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             ImmutableArray<Outputs.AlertRuleV2ConditionConfigThresholdList> thresholdLists,
 
+            ImmutableArray<Outputs.AlertRuleV2ConditionConfigTrigger> triggers,
+
             string type,
 
             string? yoyTimeUnit,
 
             int? yoyTimeValue)
         {
+            AbsDeviation = absDeviation;
             Aggregate = aggregate;
+            AlertCount = alertCount;
+            BaselinePeriod = baselinePeriod;
             CompareLists = compareLists;
             CompositeEscalations = compositeEscalations;
+            CountOperator = countOperator;
+            CountThreshold = countThreshold;
             DurationSecs = durationSecs;
+            EnableSeveritySuppression = enableSeveritySuppression;
             EscalationType = escalationType;
             ExpressEscalations = expressEscalations;
             LegacyRaw = legacyRaw;
             LegacyType = legacyType;
+            MatchField = matchField;
+            MatchOperator = matchOperator;
+            MatchValue = matchValue;
+            Max = max;
+            Min = min;
+            NoDataAlertLevel = noDataAlertLevel;
+            NoDataAlertSeverity = noDataAlertSeverity;
+            NoDataAppendValue = noDataAppendValue;
+            NoDataDurationSecs = noDataDurationSecs;
             NoDataPolicy = noDataPolicy;
             Operator = @operator;
             Prometheuses = prometheuses;
             Relation = relation;
+            Sensitivity = sensitivity;
             Severity = severity;
             SimpleEscalations = simpleEscalations;
             Threshold = threshold;
             ThresholdLists = thresholdLists;
+            Triggers = triggers;
             Type = type;
             YoyTimeUnit = yoyTimeUnit;
             YoyTimeValue = yoyTimeValue;

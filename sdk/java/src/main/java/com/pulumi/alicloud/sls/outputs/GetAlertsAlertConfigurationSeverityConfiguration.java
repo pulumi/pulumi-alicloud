@@ -17,7 +17,7 @@ public final class GetAlertsAlertConfigurationSeverityConfiguration {
      */
     private GetAlertsAlertConfigurationSeverityConfigurationEvalCondition evalCondition;
     /**
-     * @return Alarm severity.
+     * @return (Int) Alarm severity.
      * 
      */
     private Integer severity;
@@ -31,7 +31,7 @@ public final class GetAlertsAlertConfigurationSeverityConfiguration {
         return this.evalCondition;
     }
     /**
-     * @return Alarm severity.
+     * @return (Int) Alarm severity.
      * 
      */
     public Integer severity() {

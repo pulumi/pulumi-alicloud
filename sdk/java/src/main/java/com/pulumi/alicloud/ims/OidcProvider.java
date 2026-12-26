@@ -25,6 +25,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.210.0.
  * 
+ * &gt; **NOTE:** The `fingerprints` value in the example below is a historical sample and does not match the current certificate of `https://oauth.aliyun.com`. `fingerprints` is the SHA-1 verification fingerprint of a CA certificate in the issuer&#39;s current HTTPS certificate chain, and the value changes whenever the issuer rotates its certificate. Replace it with the fingerprint of the issuer&#39;s current certificate before running `pulumi up`; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -70,6 +72,8 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * The `fingerprints` value in this example is a historical sample. Before you run `pulumi up`, replace it with the SHA-1 fingerprint of a CA certificate in the issuer&#39;s current HTTPS certificate chain; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`. See the note at the top of this page and the `fingerprints` argument reference below for how to obtain and rotate the fingerprint.
+ * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
  * ## Import
@@ -84,14 +88,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ims/oidcProvider:OidcProvider")
 public class OidcProvider extends com.pulumi.resources.CustomResource {
     /**
-     * ARN of OIDC identity provider.
+     * (String) ARN of OIDC identity provider.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return ARN of OIDC identity provider.
+     * @return (String) ARN of OIDC identity provider.
      * 
      */
     public Output<String> arn() {
@@ -112,14 +116,14 @@ public class OidcProvider extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clientIds);
     }
     /**
-     * Creation Time (UTC time).
+     * (String) Creation Time (UTC time).
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation Time (UTC time).
+     * @return (String) Creation Time (UTC time).
      * 
      */
     public Output<String> createTime() {
@@ -140,14 +144,14 @@ public class OidcProvider extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The authentication fingerprint of the HTTPS CA certificate.
+     * The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer&#39;s current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect &lt;issuer-host&gt;:443 -servername &lt;issuer-host&gt; -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate&#39;s fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
      * 
      */
     @Export(name="fingerprints", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> fingerprints;
 
     /**
-     * @return The authentication fingerprint of the HTTPS CA certificate.
+     * @return The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer&#39;s current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect &lt;issuer-host&gt;:443 -servername &lt;issuer-host&gt; -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate&#39;s fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
      * 
      */
     public Output<Optional<List<String>>> fingerprints() {

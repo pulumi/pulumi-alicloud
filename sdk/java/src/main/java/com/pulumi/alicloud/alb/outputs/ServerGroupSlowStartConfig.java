@@ -15,9 +15,9 @@ public final class ServerGroupSlowStartConfig {
     /**
      * @return The duration of a slow start.
      * 
-     * Valid values: 30 to 900.
+     * Valid values: `30` to `900`.
      * 
-     * Default value: 30.
+     * Default value: `30`.
      * 
      */
     private @Nullable Integer slowStartDuration;
@@ -31,9 +31,9 @@ public final class ServerGroupSlowStartConfig {
     /**
      * @return The duration of a slow start.
      * 
-     * Valid values: 30 to 900.
+     * Valid values: `30` to `900`.
      * 
-     * Default value: 30.
+     * Default value: `30`.
      * 
      */
     public Optional<Integer> slowStartDuration() {

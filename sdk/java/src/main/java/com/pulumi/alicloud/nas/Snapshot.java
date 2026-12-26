@@ -55,7 +55,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("testacc");
+ *         final var name = config.get("name").orElse("terraform-example");
  *         final var default = NasFunctions.getZones(GetZonesArgs.builder()
  *             .fileSystemType("extreme")
  *             .build());
@@ -152,14 +152,14 @@ public class Snapshot extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.snapshotName);
     }
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the snapshot.
+     * @return (String) The status of the snapshot.
      * 
      */
     public Output<String> status() {

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSnatEntriesResult {
     /**
-     * @return A list of Snat Entries. Each element contains the following attributes:
+     * @return A list of Snat Entries.
      * 
      */
     private List<GetSnatEntriesEntry> entries;
@@ -25,47 +25,47 @@ public final class GetSnatEntriesResult {
      */
     private String id;
     /**
-     * @return (Optional) A list of Snat Entries IDs.
+     * @return (Optional, List) A list of Snat Entries IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Snat Entries names.
+     * @return (List) A list of Snat Entries names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The name of snat entry.
+     * @return (String) The name of snat entry.
      * 
      */
     private @Nullable String snatEntryName;
     /**
-     * @return The public IP of the Snat Entry.
+     * @return (String) The public IP of the Snat Entry.
      * 
      */
     private @Nullable String snatIp;
     private String snatTableId;
     /**
-     * @return The source CIDR block of the Snat Entry.
+     * @return (String) The source CIDR block of the Snat Entry.
      * 
      */
     private @Nullable String sourceCidr;
     /**
-     * @return The source vswitch ID.
+     * @return (String) The source vswitch ID.
      * 
      */
     private @Nullable String sourceVswitchId;
     /**
-     * @return The status of the Snat Entry.
+     * @return (String) The status of the Snat Entry.
      * 
      */
     private @Nullable String status;
 
     private GetSnatEntriesResult() {}
     /**
-     * @return A list of Snat Entries. Each element contains the following attributes:
+     * @return A list of Snat Entries.
      * 
      */
     public List<GetSnatEntriesEntry> entries() {
@@ -79,7 +79,7 @@ public final class GetSnatEntriesResult {
         return this.id;
     }
     /**
-     * @return (Optional) A list of Snat Entries IDs.
+     * @return (Optional, List) A list of Snat Entries IDs.
      * 
      */
     public List<String> ids() {
@@ -89,7 +89,7 @@ public final class GetSnatEntriesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Snat Entries names.
+     * @return (List) A list of Snat Entries names.
      * 
      */
     public List<String> names() {
@@ -99,14 +99,14 @@ public final class GetSnatEntriesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of snat entry.
+     * @return (String) The name of snat entry.
      * 
      */
     public Optional<String> snatEntryName() {
         return Optional.ofNullable(this.snatEntryName);
     }
     /**
-     * @return The public IP of the Snat Entry.
+     * @return (String) The public IP of the Snat Entry.
      * 
      */
     public Optional<String> snatIp() {
@@ -116,21 +116,21 @@ public final class GetSnatEntriesResult {
         return this.snatTableId;
     }
     /**
-     * @return The source CIDR block of the Snat Entry.
+     * @return (String) The source CIDR block of the Snat Entry.
      * 
      */
     public Optional<String> sourceCidr() {
         return Optional.ofNullable(this.sourceCidr);
     }
     /**
-     * @return The source vswitch ID.
+     * @return (String) The source vswitch ID.
      * 
      */
     public Optional<String> sourceVswitchId() {
         return Optional.ofNullable(this.sourceVswitchId);
     }
     /**
-     * @return The status of the Snat Entry.
+     * @return (String) The status of the Snat Entry.
      * 
      */
     public Optional<String> status() {

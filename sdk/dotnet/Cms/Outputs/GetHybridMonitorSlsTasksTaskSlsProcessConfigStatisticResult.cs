@@ -13,16 +13,25 @@ namespace Pulumi.AliCloud.Cms.Outputs
     [OutputType]
     public sealed class GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticResult
     {
+        /// <summary>
+        /// (String) The alias of the aggregation result.
+        /// </summary>
         public readonly string Alias;
+        /// <summary>
+        /// (String) The function that is used to aggregate log data within a statistical period.
+        /// </summary>
         public readonly string Function;
         /// <summary>
-        /// The value of the function that is used to aggregate logs imported from Log Service.
+        /// (String) The value of the function that is used to aggregate logs imported from Log Service.
         /// </summary>
         public readonly string ParameterOne;
         /// <summary>
-        /// The value of the function that is used to aggregate logs imported from Log Service.
+        /// (String) The value of the function that is used to aggregate logs imported from Log Service.
         /// </summary>
         public readonly string ParameterTwo;
+        /// <summary>
+        /// (String) The name of the key that is used to aggregate logs imported from Log Service.
+        /// </summary>
         public readonly string SlsKeyName;
 
         [OutputConstructor]

@@ -35,6 +35,8 @@ __all__ = [
     'NetworkIpv6CidrBlockArgsDict',
     'PrefixListEntryArgs',
     'PrefixListEntryArgsDict',
+    'PrefixListEntryTimeoutsArgs',
+    'PrefixListEntryTimeoutsArgsDict',
     'PrefixListPrefixListAssociationArgs',
     'PrefixListPrefixListAssociationArgsDict',
     'RouteTargetGroupRouteTargetMemberListArgs',
@@ -60,7 +62,7 @@ class DhcpOptionsSetAssociateVpcArgsDict(TypedDict):
     """
     associate_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the VPC associated with the DHCP option set.
+    (String) The status of the VPC associated with the DHCP option set.
     """
 
 @pulumi.input_type
@@ -70,7 +72,7 @@ class DhcpOptionsSetAssociateVpcArgs:
                  associate_status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC network that is associated with the DHCP options set.
-        :param pulumi.Input[_builtins.str] associate_status: The status of the VPC associated with the DHCP option set.
+        :param pulumi.Input[_builtins.str] associate_status: (String) The status of the VPC associated with the DHCP option set.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if associate_status is not None:
@@ -92,7 +94,7 @@ class DhcpOptionsSetAssociateVpcArgs:
     @pulumi.getter(name="associateStatus")
     def associate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the VPC associated with the DHCP option set.
+        (String) The status of the VPC associated with the DHCP option set.
         """
         return pulumi.get(self, "associate_status")
 
@@ -108,7 +110,9 @@ class NatGatewayAccessModeArgsDict(TypedDict):
     """
     tunnel_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
+    The type of Tunnel. Valid values: `geneve`.
+
+    > **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
     """
 
 @pulumi.input_type
@@ -118,7 +122,9 @@ class NatGatewayAccessModeArgs:
                  tunnel_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] mode_value: The mode of Access. Valid values:
-        :param pulumi.Input[_builtins.str] tunnel_type: The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
+        :param pulumi.Input[_builtins.str] tunnel_type: The type of Tunnel. Valid values: `geneve`.
+               
+               > **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
         """
         if mode_value is not None:
             pulumi.set(__self__, "mode_value", mode_value)
@@ -141,7 +147,9 @@ class NatGatewayAccessModeArgs:
     @pulumi.getter(name="tunnelType")
     def tunnel_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
+        The type of Tunnel. Valid values: `geneve`.
+
+        > **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
         """
         return pulumi.get(self, "tunnel_type")
 
@@ -216,7 +224,7 @@ class NetworkAclEgressAclEntryArgsDict(TypedDict):
     """
     ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+    The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
     """
     network_acl_entry_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -264,7 +272,7 @@ class NetworkAclEgressAclEntryArgs:
                custom custom rule
                system system rules
                service Cloud service rules
-        :param pulumi.Input[_builtins.str] ip_version: The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        :param pulumi.Input[_builtins.str] ip_version: The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         :param pulumi.Input[_builtins.str] network_acl_entry_name: Name of the outbound rule entry. Currently, this name is displayed in the console.
                The name must be 1 to 128 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] policy: The action to be performed on network traffic that matches the rule. Valid values:
@@ -341,7 +349,7 @@ class NetworkAclEgressAclEntryArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         """
         return pulumi.get(self, "ip_version")
 
@@ -718,7 +726,7 @@ class NetworkAclIngressAclEntryArgsDict(TypedDict):
     """
     ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+    The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
     """
     network_acl_entry_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -766,7 +774,7 @@ class NetworkAclIngressAclEntryArgs:
         :param pulumi.Input[_builtins.str] description: Description of the inbound rule. Currently, the description is only returned by the API and is not displayed in the console. To configure the name displayed in the console, use `network_acl_entry_name`.
                The description must be 1 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] entry_type: The route entry type. Value
-        :param pulumi.Input[_builtins.str] ip_version: The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        :param pulumi.Input[_builtins.str] ip_version: The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         :param pulumi.Input[_builtins.str] network_acl_entry_name: The name of the inbound rule entry. Currently, this name is displayed in the console.
                The name must be 1 to 128 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.str] policy: The action to be performed on network traffic that matches the rule. Valid values:
@@ -829,7 +837,7 @@ class NetworkAclIngressAclEntryArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         """
         return pulumi.get(self, "ip_version")
 
@@ -919,7 +927,7 @@ class NetworkAclResourceArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The state of the network ACL.
+    (String) The state of the associated resource
     """
 
 @pulumi.input_type
@@ -931,7 +939,7 @@ class NetworkAclResourceArgs:
         """
         :param pulumi.Input[_builtins.str] resource_id: The ID of the associated resource.
         :param pulumi.Input[_builtins.str] resource_type: The type of the associated resource.
-        :param pulumi.Input[_builtins.str] status: The state of the network ACL.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the associated resource
         """
         pulumi.set(__self__, "resource_id", resource_id)
         pulumi.set(__self__, "resource_type", resource_type)
@@ -966,7 +974,7 @@ class NetworkAclResourceArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the network ACL.
+        (String) The state of the associated resource
         """
         return pulumi.get(self, "status")
 
@@ -1097,38 +1105,107 @@ class PrefixListEntryArgs:
         pulumi.set(self, "description", value)
 
 
+class PrefixListEntryTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class PrefixListEntryTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class PrefixListPrefixListAssociationArgsDict(TypedDict):
     owner_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+    (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
     """
     prefix_list_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the query Prefix List.
+    (String) The instance ID of the prefix list.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Reason when the association fails.
+    (String) Reason when the association fails.
     """
     region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The region ID of the prefix list to be queried.
+    (String) The region ID of the prefix list to be queried.
     """
     resource_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the associated resource.
+    (String) The ID of the associated resource.
     """
     resource_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+    (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
     """
     resource_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+    (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Resource attribute fields that represent the status of the resource.
+    (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
     """
 
 @pulumi.input_type
@@ -1143,14 +1220,14 @@ class PrefixListPrefixListAssociationArgs:
                  resource_uid: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] owner_id: The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
-        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the query Prefix List.
-        :param pulumi.Input[_builtins.str] reason: Reason when the association fails.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the prefix list to be queried.
-        :param pulumi.Input[_builtins.str] resource_id: The ID of the associated resource.
-        :param pulumi.Input[_builtins.str] resource_type: The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
-        :param pulumi.Input[_builtins.str] resource_uid: The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
-        :param pulumi.Input[_builtins.str] status: Resource attribute fields that represent the status of the resource.
+        :param pulumi.Input[_builtins.str] owner_id: (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+        :param pulumi.Input[_builtins.str] prefix_list_id: (String) The instance ID of the prefix list.
+        :param pulumi.Input[_builtins.str] reason: (String) Reason when the association fails.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the prefix list to be queried.
+        :param pulumi.Input[_builtins.str] resource_id: (String) The ID of the associated resource.
+        :param pulumi.Input[_builtins.str] resource_type: (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+        :param pulumi.Input[_builtins.str] resource_uid: (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+        :param pulumi.Input[_builtins.str] status: (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         """
         if owner_id is not None:
             pulumi.set(__self__, "owner_id", owner_id)
@@ -1173,7 +1250,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+        (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -1185,7 +1262,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the query Prefix List.
+        (String) The instance ID of the prefix list.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -1197,7 +1274,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Reason when the association fails.
+        (String) Reason when the association fails.
         """
         return pulumi.get(self, "reason")
 
@@ -1209,7 +1286,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the prefix list to be queried.
+        (String) The region ID of the prefix list to be queried.
         """
         return pulumi.get(self, "region_id")
 
@@ -1221,7 +1298,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the associated resource.
+        (String) The ID of the associated resource.
         """
         return pulumi.get(self, "resource_id")
 
@@ -1233,7 +1310,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+        (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
         """
         return pulumi.get(self, "resource_type")
 
@@ -1245,7 +1322,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter(name="resourceUid")
     def resource_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+        (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
         """
         return pulumi.get(self, "resource_uid")
 
@@ -1257,7 +1334,7 @@ class PrefixListPrefixListAssociationArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource attribute fields that represent the status of the resource.
+        (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1281,16 +1358,17 @@ class RouteTargetGroupRouteTargetMemberListArgsDict(TypedDict):
     Sets the weight attribute for the current route target configuration.
 
     In active-standby mode, the weight can only be set to 0 or 100:
-    - Only one route target configuration can be set to 100, serving as the active instance.
-    - Only one route target configuration can be set to 0, serving as the standby instance.
+
+    * Only one route target configuration can be set to 100, serving as the active instance.
+    * Only one route target configuration can be set to 0, serving as the standby instance.
     """
     enable_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+    (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
     """
     health_check_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The health check status of the current route target configuration.
+    (String) The health check status of the current route target configuration.
     """
 
 @pulumi.input_type
@@ -1308,10 +1386,11 @@ class RouteTargetGroupRouteTargetMemberListArgs:
         :param pulumi.Input[_builtins.int] weight: Sets the weight attribute for the current route target configuration.
                
                In active-standby mode, the weight can only be set to 0 or 100:
-               - Only one route target configuration can be set to 100, serving as the active instance.
-               - Only one route target configuration can be set to 0, serving as the standby instance.
-        :param pulumi.Input[_builtins.str] enable_status: Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
-        :param pulumi.Input[_builtins.str] health_check_status: The health check status of the current route target configuration.
+               
+               * Only one route target configuration can be set to 100, serving as the active instance.
+               * Only one route target configuration can be set to 0, serving as the standby instance.
+        :param pulumi.Input[_builtins.str] enable_status: (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+        :param pulumi.Input[_builtins.str] health_check_status: (String) The health check status of the current route target configuration.
         """
         pulumi.set(__self__, "member_id", member_id)
         pulumi.set(__self__, "member_type", member_type)
@@ -1353,8 +1432,9 @@ class RouteTargetGroupRouteTargetMemberListArgs:
         Sets the weight attribute for the current route target configuration.
 
         In active-standby mode, the weight can only be set to 0 or 100:
-        - Only one route target configuration can be set to 100, serving as the active instance.
-        - Only one route target configuration can be set to 0, serving as the standby instance.
+
+        * Only one route target configuration can be set to 100, serving as the active instance.
+        * Only one route target configuration can be set to 0, serving as the standby instance.
         """
         return pulumi.get(self, "weight")
 
@@ -1366,7 +1446,7 @@ class RouteTargetGroupRouteTargetMemberListArgs:
     @pulumi.getter(name="enableStatus")
     def enable_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+        (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
         """
         return pulumi.get(self, "enable_status")
 
@@ -1378,7 +1458,7 @@ class RouteTargetGroupRouteTargetMemberListArgs:
     @pulumi.getter(name="healthCheckStatus")
     def health_check_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The health check status of the current route target configuration.
+        (String) The health check status of the current route target configuration.
         """
         return pulumi.get(self, "health_check_status")
 
@@ -1389,13 +1469,51 @@ class RouteTargetGroupRouteTargetMemberListArgs:
 
 class TrafficMirrorFilterEgressRuleArgsDict(TypedDict):
     action: pulumi.Input[_builtins.str]
+    """
+    The collection policy of the outbound rule. Valid values:
+    """
     protocol: pulumi.Input[_builtins.str]
+    """
+    The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+    - `ALL`: All protocols.
+    - `ICMP`: Internet Control Message Protocol.
+    - `TCP`: Transmission Control Protocol.
+    - `UDP`: User Datagram Protocol.
+
+    > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+    """
     destination_cidr_block: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The destination CIDR block of the network traffic for the outbound rule.
+    """
     destination_port_range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+
+    > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+    """
+    ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IP version of the instance. Valid values:
+    - `IPv4`: IPv4 version.
+    - `IPv6`: IPv6 version.
+    """
     priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+    """
     source_cidr_block: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source CIDR block of the network traffic for the outbound rule.
+    """
     source_port_range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+    """
     traffic_mirror_filter_rule_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the outbound rule.
+    """
 
 @pulumi.input_type
 class TrafficMirrorFilterEgressRuleArgs:
@@ -1404,16 +1522,40 @@ class TrafficMirrorFilterEgressRuleArgs:
                  protocol: pulumi.Input[_builtins.str],
                  destination_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  destination_port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_version: pulumi.Input[Optional[_builtins.str]] = None,
                  priority: pulumi.Input[Optional[_builtins.int]] = None,
                  source_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  source_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  traffic_mirror_filter_rule_status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: The collection policy of the outbound rule. Valid values:
+        :param pulumi.Input[_builtins.str] protocol: The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+               - `ALL`: All protocols.
+               - `ICMP`: Internet Control Message Protocol.
+               - `TCP`: Transmission Control Protocol.
+               - `UDP`: User Datagram Protocol.
+               
+               > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        :param pulumi.Input[_builtins.str] destination_cidr_block: The destination CIDR block of the network traffic for the outbound rule.
+        :param pulumi.Input[_builtins.str] destination_port_range: The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+               
+               > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        :param pulumi.Input[_builtins.str] ip_version: The IP version of the instance. Valid values:
+               - `IPv4`: IPv4 version.
+               - `IPv6`: IPv6 version.
+        :param pulumi.Input[_builtins.int] priority: The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+        :param pulumi.Input[_builtins.str] source_cidr_block: The source CIDR block of the network traffic for the outbound rule.
+        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        :param pulumi.Input[_builtins.str] traffic_mirror_filter_rule_status: The status of the outbound rule.
+        """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "protocol", protocol)
         if destination_cidr_block is not None:
             pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
         if destination_port_range is not None:
             pulumi.set(__self__, "destination_port_range", destination_port_range)
+        if ip_version is not None:
+            pulumi.set(__self__, "ip_version", ip_version)
         if priority is not None:
             pulumi.set(__self__, "priority", priority)
         if source_cidr_block is not None:
@@ -1426,6 +1568,9 @@ class TrafficMirrorFilterEgressRuleArgs:
     @_builtins.property
     @pulumi.getter
     def action(self) -> pulumi.Input[_builtins.str]:
+        """
+        The collection policy of the outbound rule. Valid values:
+        """
         return pulumi.get(self, "action")
 
     @action.setter
@@ -1435,6 +1580,15 @@ class TrafficMirrorFilterEgressRuleArgs:
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
+        """
+        The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+        - `ALL`: All protocols.
+        - `ICMP`: Internet Control Message Protocol.
+        - `TCP`: Transmission Control Protocol.
+        - `UDP`: User Datagram Protocol.
+
+        > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        """
         return pulumi.get(self, "protocol")
 
     @protocol.setter
@@ -1444,6 +1598,9 @@ class TrafficMirrorFilterEgressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="destinationCidrBlock")
     def destination_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The destination CIDR block of the network traffic for the outbound rule.
+        """
         return pulumi.get(self, "destination_cidr_block")
 
     @destination_cidr_block.setter
@@ -1453,6 +1610,11 @@ class TrafficMirrorFilterEgressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+
+        > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        """
         return pulumi.get(self, "destination_port_range")
 
     @destination_port_range.setter
@@ -1460,8 +1622,25 @@ class TrafficMirrorFilterEgressRuleArgs:
         pulumi.set(self, "destination_port_range", value)
 
     @_builtins.property
+    @pulumi.getter(name="ipVersion")
+    def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IP version of the instance. Valid values:
+        - `IPv4`: IPv4 version.
+        - `IPv6`: IPv6 version.
+        """
+        return pulumi.get(self, "ip_version")
+
+    @ip_version.setter
+    def ip_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_version", value)
+
+    @_builtins.property
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+        """
         return pulumi.get(self, "priority")
 
     @priority.setter
@@ -1471,6 +1650,9 @@ class TrafficMirrorFilterEgressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="sourceCidrBlock")
     def source_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source CIDR block of the network traffic for the outbound rule.
+        """
         return pulumi.get(self, "source_cidr_block")
 
     @source_cidr_block.setter
@@ -1480,6 +1662,9 @@ class TrafficMirrorFilterEgressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        """
         return pulumi.get(self, "source_port_range")
 
     @source_port_range.setter
@@ -1489,6 +1674,9 @@ class TrafficMirrorFilterEgressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="trafficMirrorFilterRuleStatus")
     def traffic_mirror_filter_rule_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the outbound rule.
+        """
         return pulumi.get(self, "traffic_mirror_filter_rule_status")
 
     @traffic_mirror_filter_rule_status.setter
@@ -1498,13 +1686,51 @@ class TrafficMirrorFilterEgressRuleArgs:
 
 class TrafficMirrorFilterIngressRuleArgsDict(TypedDict):
     action: pulumi.Input[_builtins.str]
+    """
+    The collection policy of the inbound rule. Valid values:
+    """
     protocol: pulumi.Input[_builtins.str]
+    """
+    The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+    - `ALL`: All protocols.
+    - `ICMP`: Internet Control Message Protocol.
+    - `TCP`: Transmission Control Protocol.
+    - `UDP`: User Datagram Protocol.
+
+    > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+    """
     destination_cidr_block: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The destination CIDR block of the network traffic for the inbound rule.
+    """
     destination_port_range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+
+    > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+    """
+    ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IP version of the instance. Valid values:
+    - `IPv4`: IPv4 version.
+    - `IPv6`: IPv6 version.
+    """
     priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+    """
     source_cidr_block: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source CIDR block of the network traffic for the inbound rule.
+    """
     source_port_range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+    """
     traffic_mirror_filter_rule_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the inbound rule.
+    """
 
 @pulumi.input_type
 class TrafficMirrorFilterIngressRuleArgs:
@@ -1513,16 +1739,40 @@ class TrafficMirrorFilterIngressRuleArgs:
                  protocol: pulumi.Input[_builtins.str],
                  destination_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  destination_port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_version: pulumi.Input[Optional[_builtins.str]] = None,
                  priority: pulumi.Input[Optional[_builtins.int]] = None,
                  source_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  source_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  traffic_mirror_filter_rule_status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values:
+        :param pulumi.Input[_builtins.str] protocol: The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+               - `ALL`: All protocols.
+               - `ICMP`: Internet Control Message Protocol.
+               - `TCP`: Transmission Control Protocol.
+               - `UDP`: User Datagram Protocol.
+               
+               > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        :param pulumi.Input[_builtins.str] destination_cidr_block: The destination CIDR block of the network traffic for the inbound rule.
+        :param pulumi.Input[_builtins.str] destination_port_range: The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+               
+               > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        :param pulumi.Input[_builtins.str] ip_version: The IP version of the instance. Valid values:
+               - `IPv4`: IPv4 version.
+               - `IPv6`: IPv6 version.
+        :param pulumi.Input[_builtins.int] priority: The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+        :param pulumi.Input[_builtins.str] source_cidr_block: The source CIDR block of the network traffic for the inbound rule.
+        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        :param pulumi.Input[_builtins.str] traffic_mirror_filter_rule_status: The status of the inbound rule.
+        """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "protocol", protocol)
         if destination_cidr_block is not None:
             pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
         if destination_port_range is not None:
             pulumi.set(__self__, "destination_port_range", destination_port_range)
+        if ip_version is not None:
+            pulumi.set(__self__, "ip_version", ip_version)
         if priority is not None:
             pulumi.set(__self__, "priority", priority)
         if source_cidr_block is not None:
@@ -1535,6 +1785,9 @@ class TrafficMirrorFilterIngressRuleArgs:
     @_builtins.property
     @pulumi.getter
     def action(self) -> pulumi.Input[_builtins.str]:
+        """
+        The collection policy of the inbound rule. Valid values:
+        """
         return pulumi.get(self, "action")
 
     @action.setter
@@ -1544,6 +1797,15 @@ class TrafficMirrorFilterIngressRuleArgs:
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
+        """
+        The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+        - `ALL`: All protocols.
+        - `ICMP`: Internet Control Message Protocol.
+        - `TCP`: Transmission Control Protocol.
+        - `UDP`: User Datagram Protocol.
+
+        > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        """
         return pulumi.get(self, "protocol")
 
     @protocol.setter
@@ -1553,6 +1815,9 @@ class TrafficMirrorFilterIngressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="destinationCidrBlock")
     def destination_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The destination CIDR block of the network traffic for the inbound rule.
+        """
         return pulumi.get(self, "destination_cidr_block")
 
     @destination_cidr_block.setter
@@ -1562,6 +1827,11 @@ class TrafficMirrorFilterIngressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+
+        > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        """
         return pulumi.get(self, "destination_port_range")
 
     @destination_port_range.setter
@@ -1569,8 +1839,25 @@ class TrafficMirrorFilterIngressRuleArgs:
         pulumi.set(self, "destination_port_range", value)
 
     @_builtins.property
+    @pulumi.getter(name="ipVersion")
+    def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IP version of the instance. Valid values:
+        - `IPv4`: IPv4 version.
+        - `IPv6`: IPv6 version.
+        """
+        return pulumi.get(self, "ip_version")
+
+    @ip_version.setter
+    def ip_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_version", value)
+
+    @_builtins.property
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+        """
         return pulumi.get(self, "priority")
 
     @priority.setter
@@ -1580,6 +1867,9 @@ class TrafficMirrorFilterIngressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="sourceCidrBlock")
     def source_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source CIDR block of the network traffic for the inbound rule.
+        """
         return pulumi.get(self, "source_cidr_block")
 
     @source_cidr_block.setter
@@ -1589,6 +1879,9 @@ class TrafficMirrorFilterIngressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        """
         return pulumi.get(self, "source_port_range")
 
     @source_port_range.setter
@@ -1598,6 +1891,9 @@ class TrafficMirrorFilterIngressRuleArgs:
     @_builtins.property
     @pulumi.getter(name="trafficMirrorFilterRuleStatus")
     def traffic_mirror_filter_rule_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the inbound rule.
+        """
         return pulumi.get(self, "traffic_mirror_filter_rule_status")
 
     @traffic_mirror_filter_rule_status.setter
@@ -1608,11 +1904,11 @@ class TrafficMirrorFilterIngressRuleArgs:
 class VPCRouteEntryNextHopArgsDict(TypedDict):
     enabled: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Whether the route is available.
+    (Int) Whether the route is available.
     """
     next_hop_region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The region of the next instance.
+    (String) The region of the next instance.
     """
     next_hop_related_info: NotRequired[pulumi.Input[Optional['VPCRouteEntryNextHopNextHopRelatedInfoArgsDict']]]
     """
@@ -1641,8 +1937,8 @@ class VPCRouteEntryNextHopArgs:
                  nexthop_type: pulumi.Input[Optional[_builtins.str]] = None,
                  weight: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] enabled: Whether the route is available.
-        :param pulumi.Input[_builtins.str] next_hop_region_id: The region of the next instance.
+        :param pulumi.Input[_builtins.int] enabled: (Int) Whether the route is available.
+        :param pulumi.Input[_builtins.str] next_hop_region_id: (String) The region of the next instance.
         :param pulumi.Input['VPCRouteEntryNextHopNextHopRelatedInfoArgs'] next_hop_related_info: Next hop information.
         :param pulumi.Input[_builtins.str] nexthop_id: ID of next hop
         :param pulumi.Input[_builtins.str] nexthop_type: type of next hop
@@ -1665,7 +1961,7 @@ class VPCRouteEntryNextHopArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Whether the route is available.
+        (Int) Whether the route is available.
         """
         return pulumi.get(self, "enabled")
 
@@ -1677,7 +1973,7 @@ class VPCRouteEntryNextHopArgs:
     @pulumi.getter(name="nextHopRegionId")
     def next_hop_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region of the next instance.
+        (String) The region of the next instance.
         """
         return pulumi.get(self, "next_hop_region_id")
 
@@ -1737,15 +2033,15 @@ class VPCRouteEntryNextHopArgs:
 class VPCRouteEntryNextHopNextHopRelatedInfoArgsDict(TypedDict):
     instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    InstanceId
+    (String) InstanceId
     """
     instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    InstanceType
+    (String) InstanceType
     """
     region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The region of the instance associated with the next hop.
+    (String) The region of the instance associated with the next hop.
     """
 
 @pulumi.input_type
@@ -1755,9 +2051,9 @@ class VPCRouteEntryNextHopNextHopRelatedInfoArgs:
                  instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  region_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] instance_id: InstanceId
-        :param pulumi.Input[_builtins.str] instance_type: InstanceType
-        :param pulumi.Input[_builtins.str] region_id: The region of the instance associated with the next hop.
+        :param pulumi.Input[_builtins.str] instance_id: (String) InstanceId
+        :param pulumi.Input[_builtins.str] instance_type: (String) InstanceType
+        :param pulumi.Input[_builtins.str] region_id: (String) The region of the instance associated with the next hop.
         """
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
@@ -1770,7 +2066,7 @@ class VPCRouteEntryNextHopNextHopRelatedInfoArgs:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        InstanceId
+        (String) InstanceId
         """
         return pulumi.get(self, "instance_id")
 
@@ -1782,7 +2078,7 @@ class VPCRouteEntryNextHopNextHopRelatedInfoArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        InstanceType
+        (String) InstanceType
         """
         return pulumi.get(self, "instance_type")
 
@@ -1794,7 +2090,7 @@ class VPCRouteEntryNextHopNextHopRelatedInfoArgs:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region of the instance associated with the next hop.
+        (String) The region of the instance associated with the next hop.
         """
         return pulumi.get(self, "region_id")
 
@@ -1806,11 +2102,11 @@ class VPCRouteEntryNextHopNextHopRelatedInfoArgs:
 class VPCRouteEntryRoutePublishTargetArgsDict(TypedDict):
     target_type: pulumi.Input[_builtins.str]
     """
-    Route publish target type
+    Route publish target type. Valid values: `ECR`.
     """
     publish_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Route Publish Status
+    (String) Route Publish Status
     """
     target_instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1824,8 +2120,8 @@ class VPCRouteEntryRoutePublishTargetArgs:
                  publish_status: pulumi.Input[Optional[_builtins.str]] = None,
                  target_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] target_type: Route publish target type
-        :param pulumi.Input[_builtins.str] publish_status: Route Publish Status
+        :param pulumi.Input[_builtins.str] target_type: Route publish target type. Valid values: `ECR`.
+        :param pulumi.Input[_builtins.str] publish_status: (String) Route Publish Status
         :param pulumi.Input[_builtins.str] target_instance_id: Route publish target instance id.
         """
         pulumi.set(__self__, "target_type", target_type)
@@ -1838,7 +2134,7 @@ class VPCRouteEntryRoutePublishTargetArgs:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Route publish target type
+        Route publish target type. Valid values: `ECR`.
         """
         return pulumi.get(self, "target_type")
 
@@ -1850,7 +2146,7 @@ class VPCRouteEntryRoutePublishTargetArgs:
     @pulumi.getter(name="publishStatus")
     def publish_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Route Publish Status
+        (String) Route Publish Status
         """
         return pulumi.get(self, "publish_status")
 

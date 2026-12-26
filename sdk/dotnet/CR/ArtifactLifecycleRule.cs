@@ -89,7 +89,7 @@ namespace Pulumi.AliCloud.CR
     public partial class ArtifactLifecycleRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("artifactLifecycleRuleId")]
         public Output<string> ArtifactLifecycleRuleId { get; private set; } = null!;
@@ -101,7 +101,7 @@ namespace Pulumi.AliCloud.CR
         public Output<bool> Auto { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (Int) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Change time.
+        /// (Int) Change time.
         /// </summary>
         [Output("modifiedTime")]
         public Output<int> ModifiedTime { get; private set; } = null!;
@@ -257,7 +257,7 @@ namespace Pulumi.AliCloud.CR
     public sealed class ArtifactLifecycleRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("artifactLifecycleRuleId")]
         public Input<string>? ArtifactLifecycleRuleId { get; set; }
@@ -269,7 +269,7 @@ namespace Pulumi.AliCloud.CR
         public Input<bool>? Auto { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (Int) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -281,7 +281,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Change time.
+        /// (Int) Change time.
         /// </summary>
         [Input("modifiedTime")]
         public Input<int>? ModifiedTime { get; set; }

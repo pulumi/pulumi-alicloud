@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as std from "@pulumi/std";
  *
- * const example = new alicloud.mns.Topic("example", {name: "test-topic"});
+ * const example = new alicloud.mns.Topic("example", {name: "example-topic"});
  * // Example for create a MNS delivery channel
  * const exampleDeliveryChannel = new alicloud.cfg.DeliveryChannel("example", {
  *     description: "channel_description",

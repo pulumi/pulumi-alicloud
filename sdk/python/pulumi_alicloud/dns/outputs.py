@@ -216,7 +216,9 @@ class AddressPoolAddress(dict):
                * `LineCodes`: List of home lineCodes.
                * `lineCodeRectifyType`: The rectification type of the line code. Default value: `AUTO`. Valid values: `NO_NEED`: no need for rectification. `RECTIFIED`: rectified. `AUTO`: automatic rectification.
         :param _builtins.str mode: The type of the address. Valid values:`SMART`, `ONLINE` and `OFFLINE`.
-        :param _builtins.int lba_weight: The weight of the address. **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
+        :param _builtins.int lba_weight: The weight of the address.
+               
+               > **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
         :param _builtins.str remark: The description of the address.
         """
         pulumi.set(__self__, "address", address)
@@ -257,7 +259,9 @@ class AddressPoolAddress(dict):
     @pulumi.getter(name="lbaWeight")
     def lba_weight(self) -> Optional[_builtins.int]:
         """
-        The weight of the address. **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
+        The weight of the address.
+
+        > **NOTE:** The attribute is valid when the attribute `lba_strategy` is `RATIO`.
         """
         return pulumi.get(self, "lba_weight")
 
@@ -484,30 +488,32 @@ class GetAccessStrategiesStrategyResult(dict):
                  strategy_mode: _builtins.str,
                  strategy_name: _builtins.str):
         """
-        :param _builtins.str access_mode: The primary/secondary switchover policy for address pool groups.
-        :param _builtins.str access_strategy_id: The first ID of the resource.
-        :param _builtins.str create_time: The time when the access policy was created.
-        :param _builtins.str create_timestamp: The timestamp that indicates when the access policy was created.
-        :param _builtins.str default_addr_pool_type: The type of the primary address pool.
+        :param _builtins.str access_mode: (String) The primary/secondary switchover policy for address pool groups.
+        :param _builtins.str access_strategy_id: (String) The first ID of the resource.
+        :param _builtins.str create_time: (String) The time when the access policy was created.
+        :param _builtins.str create_timestamp: (String) The timestamp that indicates when the access policy was created.
+        :param _builtins.str default_addr_pool_type: (String) The type of the primary address pool.
         :param Sequence['GetAccessStrategiesStrategyDefaultAddrPoolArgs'] default_addr_pools: The address pools in the primary address pool group.
-        :param _builtins.int default_available_addr_num: The number of addresses currently available in the primary address pool.
-        :param _builtins.str default_latency_optimization: Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
-        :param _builtins.str default_lba_strategy: The load balancing policy of the primary address pool group.
-        :param _builtins.int default_max_return_addr_num: The maximum number of addresses returned by the primary address pool set.
-        :param _builtins.int default_min_available_addr_num: The minimum number of available addresses for the primary address pool set.
-        :param _builtins.str effective_addr_pool_group_type: The type of the active address pool group.
-        :param _builtins.str failover_addr_pool_type: The type of the secondary address pool.
+        :param _builtins.int default_available_addr_num: (Int) The number of addresses currently available in the primary address pool.
+        :param _builtins.str default_latency_optimization: (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+        :param _builtins.str default_lba_strategy: (String) The load balancing policy of the primary address pool group.
+        :param _builtins.int default_max_return_addr_num: (Int) The maximum number of addresses returned by the primary address pool set.
+        :param _builtins.int default_min_available_addr_num: (Int) The minimum number of available addresses for the primary address pool set.
+        :param _builtins.str effective_addr_pool_group_type: (String) The type of the active address pool group.
+        :param _builtins.str failover_addr_pool_type: (String) The type of the secondary address pool.
         :param Sequence['GetAccessStrategiesStrategyFailoverAddrPoolArgs'] failover_addr_pools: The address pools in the secondary address pool group.
-        :param _builtins.int failover_available_addr_num: The number of available addresses in the standby address pool.
-        :param _builtins.str failover_latency_optimization: Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
-        :param _builtins.str failover_lba_strategy: The load balancing policy of the secondary address pool group.
-        :param _builtins.int failover_max_return_addr_num: The maximum number of returned addresses in the standby address pool.
-        :param _builtins.int failover_min_available_addr_num: The minimum number of available addresses in the standby address pool.
-        :param _builtins.str id: The ID of the Access Strategy.
+        :param _builtins.int failover_available_addr_num: (Int) The number of available addresses in the standby address pool.
+        :param _builtins.str failover_latency_optimization: (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+        :param _builtins.str failover_lba_strategy: (String) The load balancing policy of the secondary address pool group.
+        :param _builtins.int failover_max_return_addr_num: (Int) The maximum number of returned addresses in the standby address pool.
+        :param _builtins.int failover_min_available_addr_num: (Int) The minimum number of available addresses in the standby address pool.
+        :param _builtins.str id: (String) The ID of the Access Strategy.
         :param _builtins.str instance_id: The Id of the associated instance.
         :param Sequence['GetAccessStrategiesStrategyLineArgs'] lines: List of source regions.
-        :param _builtins.str strategy_mode: The type of the access policy.
-        :param _builtins.str strategy_name: The name of the access policy.
+        :param _builtins.str strategy_mode: The type of the access policy. Valid values:
+               - `GEO`: based on geographic location.
+               - `LATENCY`: Based on delay.
+        :param _builtins.str strategy_name: (String) The name of the access policy.
         """
         pulumi.set(__self__, "access_mode", access_mode)
         pulumi.set(__self__, "access_strategy_id", access_strategy_id)
@@ -538,7 +544,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="accessMode")
     def access_mode(self) -> _builtins.str:
         """
-        The primary/secondary switchover policy for address pool groups.
+        (String) The primary/secondary switchover policy for address pool groups.
         """
         return pulumi.get(self, "access_mode")
 
@@ -546,7 +552,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="accessStrategyId")
     def access_strategy_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "access_strategy_id")
 
@@ -554,7 +560,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the access policy was created.
+        (String) The time when the access policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -562,7 +568,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> _builtins.str:
         """
-        The timestamp that indicates when the access policy was created.
+        (String) The timestamp that indicates when the access policy was created.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -570,7 +576,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="defaultAddrPoolType")
     def default_addr_pool_type(self) -> _builtins.str:
         """
-        The type of the primary address pool.
+        (String) The type of the primary address pool.
         """
         return pulumi.get(self, "default_addr_pool_type")
 
@@ -586,7 +592,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="defaultAvailableAddrNum")
     def default_available_addr_num(self) -> _builtins.int:
         """
-        The number of addresses currently available in the primary address pool.
+        (Int) The number of addresses currently available in the primary address pool.
         """
         return pulumi.get(self, "default_available_addr_num")
 
@@ -594,7 +600,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="defaultLatencyOptimization")
     def default_latency_optimization(self) -> _builtins.str:
         """
-        Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+        (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
         """
         return pulumi.get(self, "default_latency_optimization")
 
@@ -602,7 +608,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="defaultLbaStrategy")
     def default_lba_strategy(self) -> _builtins.str:
         """
-        The load balancing policy of the primary address pool group.
+        (String) The load balancing policy of the primary address pool group.
         """
         return pulumi.get(self, "default_lba_strategy")
 
@@ -610,7 +616,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="defaultMaxReturnAddrNum")
     def default_max_return_addr_num(self) -> _builtins.int:
         """
-        The maximum number of addresses returned by the primary address pool set.
+        (Int) The maximum number of addresses returned by the primary address pool set.
         """
         return pulumi.get(self, "default_max_return_addr_num")
 
@@ -618,7 +624,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="defaultMinAvailableAddrNum")
     def default_min_available_addr_num(self) -> _builtins.int:
         """
-        The minimum number of available addresses for the primary address pool set.
+        (Int) The minimum number of available addresses for the primary address pool set.
         """
         return pulumi.get(self, "default_min_available_addr_num")
 
@@ -626,7 +632,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="effectiveAddrPoolGroupType")
     def effective_addr_pool_group_type(self) -> _builtins.str:
         """
-        The type of the active address pool group.
+        (String) The type of the active address pool group.
         """
         return pulumi.get(self, "effective_addr_pool_group_type")
 
@@ -634,7 +640,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="failoverAddrPoolType")
     def failover_addr_pool_type(self) -> _builtins.str:
         """
-        The type of the secondary address pool.
+        (String) The type of the secondary address pool.
         """
         return pulumi.get(self, "failover_addr_pool_type")
 
@@ -650,7 +656,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="failoverAvailableAddrNum")
     def failover_available_addr_num(self) -> _builtins.int:
         """
-        The number of available addresses in the standby address pool.
+        (Int) The number of available addresses in the standby address pool.
         """
         return pulumi.get(self, "failover_available_addr_num")
 
@@ -658,7 +664,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="failoverLatencyOptimization")
     def failover_latency_optimization(self) -> _builtins.str:
         """
-        Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+        (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
         """
         return pulumi.get(self, "failover_latency_optimization")
 
@@ -666,7 +672,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="failoverLbaStrategy")
     def failover_lba_strategy(self) -> _builtins.str:
         """
-        The load balancing policy of the secondary address pool group.
+        (String) The load balancing policy of the secondary address pool group.
         """
         return pulumi.get(self, "failover_lba_strategy")
 
@@ -674,7 +680,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="failoverMaxReturnAddrNum")
     def failover_max_return_addr_num(self) -> _builtins.int:
         """
-        The maximum number of returned addresses in the standby address pool.
+        (Int) The maximum number of returned addresses in the standby address pool.
         """
         return pulumi.get(self, "failover_max_return_addr_num")
 
@@ -682,7 +688,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="failoverMinAvailableAddrNum")
     def failover_min_available_addr_num(self) -> _builtins.int:
         """
-        The minimum number of available addresses in the standby address pool.
+        (Int) The minimum number of available addresses in the standby address pool.
         """
         return pulumi.get(self, "failover_min_available_addr_num")
 
@@ -690,7 +696,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Access Strategy.
+        (String) The ID of the Access Strategy.
         """
         return pulumi.get(self, "id")
 
@@ -714,7 +720,9 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="strategyMode")
     def strategy_mode(self) -> _builtins.str:
         """
-        The type of the access policy.
+        The type of the access policy. Valid values:
+        - `GEO`: based on geographic location.
+        - `LATENCY`: Based on delay.
         """
         return pulumi.get(self, "strategy_mode")
 
@@ -722,7 +730,7 @@ class GetAccessStrategiesStrategyResult(dict):
     @pulumi.getter(name="strategyName")
     def strategy_name(self) -> _builtins.str:
         """
-        The name of the access policy.
+        (String) The name of the access policy.
         """
         return pulumi.get(self, "strategy_name")
 
@@ -735,10 +743,10 @@ class GetAccessStrategiesStrategyDefaultAddrPoolResult(dict):
                  lba_weight: _builtins.int,
                  name: _builtins.str):
         """
-        :param _builtins.int addr_count: The number of addresses in the address pool.
-        :param _builtins.str addr_pool_id: The ID of the address pool.
-        :param _builtins.int lba_weight: The weight of the address pool.
-        :param _builtins.str name: The name of the address pool.
+        :param _builtins.int addr_count: (Int) The number of addresses in the address pool.
+        :param _builtins.str addr_pool_id: (String) The ID of the address pool.
+        :param _builtins.int lba_weight: (Int) The weight of the address pool.
+        :param _builtins.str name: (String) The name of the address pool.
         """
         pulumi.set(__self__, "addr_count", addr_count)
         pulumi.set(__self__, "addr_pool_id", addr_pool_id)
@@ -749,7 +757,7 @@ class GetAccessStrategiesStrategyDefaultAddrPoolResult(dict):
     @pulumi.getter(name="addrCount")
     def addr_count(self) -> _builtins.int:
         """
-        The number of addresses in the address pool.
+        (Int) The number of addresses in the address pool.
         """
         return pulumi.get(self, "addr_count")
 
@@ -757,7 +765,7 @@ class GetAccessStrategiesStrategyDefaultAddrPoolResult(dict):
     @pulumi.getter(name="addrPoolId")
     def addr_pool_id(self) -> _builtins.str:
         """
-        The ID of the address pool.
+        (String) The ID of the address pool.
         """
         return pulumi.get(self, "addr_pool_id")
 
@@ -765,7 +773,7 @@ class GetAccessStrategiesStrategyDefaultAddrPoolResult(dict):
     @pulumi.getter(name="lbaWeight")
     def lba_weight(self) -> _builtins.int:
         """
-        The weight of the address pool.
+        (Int) The weight of the address pool.
         """
         return pulumi.get(self, "lba_weight")
 
@@ -773,7 +781,7 @@ class GetAccessStrategiesStrategyDefaultAddrPoolResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the address pool.
+        (String) The name of the address pool.
         """
         return pulumi.get(self, "name")
 
@@ -786,10 +794,10 @@ class GetAccessStrategiesStrategyFailoverAddrPoolResult(dict):
                  lba_weight: _builtins.int,
                  name: _builtins.str):
         """
-        :param _builtins.int addr_count: The number of addresses in the address pool.
-        :param _builtins.str addr_pool_id: The ID of the address pool.
-        :param _builtins.int lba_weight: The weight of the address pool.
-        :param _builtins.str name: The name of the address pool.
+        :param _builtins.int addr_count: (Int) The number of addresses in the address pool.
+        :param _builtins.str addr_pool_id: (String) The ID of the address pool.
+        :param _builtins.int lba_weight: (Int) The weight of the address pool.
+        :param _builtins.str name: (String) The name of the address pool.
         """
         pulumi.set(__self__, "addr_count", addr_count)
         pulumi.set(__self__, "addr_pool_id", addr_pool_id)
@@ -800,7 +808,7 @@ class GetAccessStrategiesStrategyFailoverAddrPoolResult(dict):
     @pulumi.getter(name="addrCount")
     def addr_count(self) -> _builtins.int:
         """
-        The number of addresses in the address pool.
+        (Int) The number of addresses in the address pool.
         """
         return pulumi.get(self, "addr_count")
 
@@ -808,7 +816,7 @@ class GetAccessStrategiesStrategyFailoverAddrPoolResult(dict):
     @pulumi.getter(name="addrPoolId")
     def addr_pool_id(self) -> _builtins.str:
         """
-        The ID of the address pool.
+        (String) The ID of the address pool.
         """
         return pulumi.get(self, "addr_pool_id")
 
@@ -816,7 +824,7 @@ class GetAccessStrategiesStrategyFailoverAddrPoolResult(dict):
     @pulumi.getter(name="lbaWeight")
     def lba_weight(self) -> _builtins.int:
         """
-        The weight of the address pool.
+        (Int) The weight of the address pool.
         """
         return pulumi.get(self, "lba_weight")
 
@@ -824,7 +832,7 @@ class GetAccessStrategiesStrategyFailoverAddrPoolResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the address pool.
+        (String) The name of the address pool.
         """
         return pulumi.get(self, "name")
 
@@ -837,10 +845,10 @@ class GetAccessStrategiesStrategyLineResult(dict):
                  line_code: _builtins.str,
                  line_name: _builtins.str):
         """
-        :param _builtins.str group_code: The code of the source region group.
-        :param _builtins.str group_name: The name of the source region group.
-        :param _builtins.str line_code: The line code of the source region.
-        :param _builtins.str line_name: The line name of the source region.
+        :param _builtins.str group_code: (String) The code of the source region group.
+        :param _builtins.str group_name: (String) The name of the source region group.
+        :param _builtins.str line_code: (String) The line code of the source region.
+        :param _builtins.str line_name: (String) The line name of the source region.
         """
         pulumi.set(__self__, "group_code", group_code)
         pulumi.set(__self__, "group_name", group_name)
@@ -851,7 +859,7 @@ class GetAccessStrategiesStrategyLineResult(dict):
     @pulumi.getter(name="groupCode")
     def group_code(self) -> _builtins.str:
         """
-        The code of the source region group.
+        (String) The code of the source region group.
         """
         return pulumi.get(self, "group_code")
 
@@ -859,7 +867,7 @@ class GetAccessStrategiesStrategyLineResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The name of the source region group.
+        (String) The name of the source region group.
         """
         return pulumi.get(self, "group_name")
 
@@ -867,7 +875,7 @@ class GetAccessStrategiesStrategyLineResult(dict):
     @pulumi.getter(name="lineCode")
     def line_code(self) -> _builtins.str:
         """
-        The line code of the source region.
+        (String) The line code of the source region.
         """
         return pulumi.get(self, "line_code")
 
@@ -875,7 +883,7 @@ class GetAccessStrategiesStrategyLineResult(dict):
     @pulumi.getter(name="lineName")
     def line_name(self) -> _builtins.str:
         """
-        The line name of the source region.
+        (String) The line name of the source region.
         """
         return pulumi.get(self, "line_name")
 
@@ -897,19 +905,19 @@ class GetAddressPoolsPoolResult(dict):
                  update_time: _builtins.str,
                  update_timestamp: _builtins.str):
         """
-        :param _builtins.str address_pool_id: The first ID of the resource.
-        :param _builtins.str address_pool_name: The name of the address pool.
-        :param Sequence['GetAddressPoolsPoolAddressArgs'] addresses: The address lists of the Address Pool.
-        :param _builtins.str create_time: The time when the address pool was created.
-        :param _builtins.str create_timestamp: The timestamp that indicates when the address pool was created.
-        :param _builtins.str id: The ID of the Address Pool.
+        :param _builtins.str address_pool_id: (String) The first ID of the resource.
+        :param _builtins.str address_pool_name: (String) The name of the address pool.
+        :param Sequence['GetAddressPoolsPoolAddressArgs'] addresses: (String) The address that you want to add to the address pool.
+        :param _builtins.str create_time: (String) The time when the address pool was created.
+        :param _builtins.str create_timestamp: (String) The timestamp that indicates when the address pool was created.
+        :param _builtins.str id: (String) The ID of the Address Pool.
         :param _builtins.str instance_id: The id of the instance.
-        :param _builtins.str lba_strategy: The load balancing policy of the address pool.
-        :param _builtins.str monitor_config_id: The ID of the health check task.
-        :param _builtins.str monitor_status: Indicates whether health checks are configured.
-        :param _builtins.str type: The type of the address pool.
-        :param _builtins.str update_time: The time when the address pool was updated.
-        :param _builtins.str update_timestamp: The timestamp that indicates when the address pool was updated.
+        :param _builtins.str lba_strategy: (String) The load balancing policy of the address pool.
+        :param _builtins.str monitor_config_id: (String) The ID of the health check task.
+        :param _builtins.str monitor_status: (String) Indicates whether health checks are configured.
+        :param _builtins.str type: (String) The type of the address pool.
+        :param _builtins.str update_time: (String) The time when the address pool was updated.
+        :param _builtins.str update_timestamp: (String) The timestamp that indicates when the address pool was updated.
         """
         pulumi.set(__self__, "address_pool_id", address_pool_id)
         pulumi.set(__self__, "address_pool_name", address_pool_name)
@@ -929,7 +937,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="addressPoolId")
     def address_pool_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "address_pool_id")
 
@@ -937,7 +945,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="addressPoolName")
     def address_pool_name(self) -> _builtins.str:
         """
-        The name of the address pool.
+        (String) The name of the address pool.
         """
         return pulumi.get(self, "address_pool_name")
 
@@ -945,7 +953,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter
     def addresses(self) -> Sequence['outputs.GetAddressPoolsPoolAddressResult']:
         """
-        The address lists of the Address Pool.
+        (String) The address that you want to add to the address pool.
         """
         return pulumi.get(self, "addresses")
 
@@ -953,7 +961,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the address pool was created.
+        (String) The time when the address pool was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -961,7 +969,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> _builtins.str:
         """
-        The timestamp that indicates when the address pool was created.
+        (String) The timestamp that indicates when the address pool was created.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -969,7 +977,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Address Pool.
+        (String) The ID of the Address Pool.
         """
         return pulumi.get(self, "id")
 
@@ -985,7 +993,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="lbaStrategy")
     def lba_strategy(self) -> _builtins.str:
         """
-        The load balancing policy of the address pool.
+        (String) The load balancing policy of the address pool.
         """
         return pulumi.get(self, "lba_strategy")
 
@@ -993,7 +1001,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="monitorConfigId")
     def monitor_config_id(self) -> _builtins.str:
         """
-        The ID of the health check task.
+        (String) The ID of the health check task.
         """
         return pulumi.get(self, "monitor_config_id")
 
@@ -1001,7 +1009,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="monitorStatus")
     def monitor_status(self) -> _builtins.str:
         """
-        Indicates whether health checks are configured.
+        (String) Indicates whether health checks are configured.
         """
         return pulumi.get(self, "monitor_status")
 
@@ -1009,7 +1017,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the address pool.
+        (String) The type of the address pool.
         """
         return pulumi.get(self, "type")
 
@@ -1017,7 +1025,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The time when the address pool was updated.
+        (String) The time when the address pool was updated.
         """
         return pulumi.get(self, "update_time")
 
@@ -1025,7 +1033,7 @@ class GetAddressPoolsPoolResult(dict):
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> _builtins.str:
         """
-        The timestamp that indicates when the address pool was updated.
+        (String) The timestamp that indicates when the address pool was updated.
         """
         return pulumi.get(self, "update_timestamp")
 
@@ -1039,11 +1047,11 @@ class GetAddressPoolsPoolAddressResult(dict):
                  mode: _builtins.str,
                  remark: _builtins.str):
         """
-        :param _builtins.str address: The address that you want to add to the address pool.
-        :param _builtins.str attribute_info: The source region of the address.
-        :param _builtins.int lba_weight: The weight of the address.
-        :param _builtins.str mode: The type of the address.
-        :param _builtins.str remark: The description of the address.
+        :param _builtins.str address: (String) The address that you want to add to the address pool.
+        :param _builtins.str attribute_info: (String) The source region of the address.
+        :param _builtins.int lba_weight: (Int) The weight of the address.
+        :param _builtins.str mode: (String) The type of the address.
+        :param _builtins.str remark: (String) The description of the address.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "attribute_info", attribute_info)
@@ -1055,7 +1063,7 @@ class GetAddressPoolsPoolAddressResult(dict):
     @pulumi.getter
     def address(self) -> _builtins.str:
         """
-        The address that you want to add to the address pool.
+        (String) The address that you want to add to the address pool.
         """
         return pulumi.get(self, "address")
 
@@ -1063,7 +1071,7 @@ class GetAddressPoolsPoolAddressResult(dict):
     @pulumi.getter(name="attributeInfo")
     def attribute_info(self) -> _builtins.str:
         """
-        The source region of the address.
+        (String) The source region of the address.
         """
         return pulumi.get(self, "attribute_info")
 
@@ -1071,7 +1079,7 @@ class GetAddressPoolsPoolAddressResult(dict):
     @pulumi.getter(name="lbaWeight")
     def lba_weight(self) -> _builtins.int:
         """
-        The weight of the address.
+        (Int) The weight of the address.
         """
         return pulumi.get(self, "lba_weight")
 
@@ -1079,7 +1087,7 @@ class GetAddressPoolsPoolAddressResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        The type of the address.
+        (String) The type of the address.
         """
         return pulumi.get(self, "mode")
 
@@ -1087,7 +1095,7 @@ class GetAddressPoolsPoolAddressResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The description of the address.
+        (String) The description of the address.
         """
         return pulumi.get(self, "remark")
 
@@ -1100,10 +1108,10 @@ class GetAlidnsDomainGroupsGroupResult(dict):
                  group_name: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.int domain_count: Number of domain names in the group.
-        :param _builtins.str group_id: Id of the domain group.
-        :param _builtins.str group_name: The name of the domain group.
-        :param _builtins.str id: Id of the instance.
+        :param _builtins.int domain_count: (Int) Number of domain names in the group.
+        :param _builtins.str group_id: (String) Id of the domain group.
+        :param _builtins.str group_name: (String) The name of the domain group.
+        :param _builtins.str id: (String) Id of the instance.
         """
         pulumi.set(__self__, "domain_count", domain_count)
         pulumi.set(__self__, "group_id", group_id)
@@ -1114,7 +1122,7 @@ class GetAlidnsDomainGroupsGroupResult(dict):
     @pulumi.getter(name="domainCount")
     def domain_count(self) -> _builtins.int:
         """
-        Number of domain names in the group.
+        (Int) Number of domain names in the group.
         """
         return pulumi.get(self, "domain_count")
 
@@ -1122,7 +1130,7 @@ class GetAlidnsDomainGroupsGroupResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        Id of the domain group.
+        (String) Id of the domain group.
         """
         return pulumi.get(self, "group_id")
 
@@ -1130,7 +1138,7 @@ class GetAlidnsDomainGroupsGroupResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The name of the domain group.
+        (String) The name of the domain group.
         """
         return pulumi.get(self, "group_name")
 
@@ -1138,7 +1146,7 @@ class GetAlidnsDomainGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Id of the instance.
+        (String) Id of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -1171,28 +1179,28 @@ class GetAlidnsDomainsDomainResult(dict):
                  version_name: _builtins.str):
         """
         :param _builtins.bool ali_domain: Specifies whether the domain is from Alibaba Cloud or not.
-        :param Sequence[_builtins.int] available_ttls: List of available TTLs.
-        :param Sequence[_builtins.str] dns_servers: DNS list of domain names in the resolution system.
-        :param _builtins.str domain_id: ID of the domain.
-        :param _builtins.str domain_name: Name of the domain.
+        :param Sequence[_builtins.int] available_ttls: (List) List of available TTLs.
+        :param Sequence[_builtins.str] dns_servers: (List) DNS list of domain names in the resolution system.
+        :param _builtins.str domain_id: (String) ID of the domain.
+        :param _builtins.str domain_name: (String) Name of the domain.
         :param _builtins.str group_id: Domain group ID, if not filled, the default is all groups.
-        :param _builtins.str group_name: Name of group that contains the domain.
-        :param _builtins.str id: The Id of resource.
-        :param _builtins.bool in_black_hole: Whether it is in black hole.
-        :param _builtins.bool in_clean: Whether it is cleaning.
+        :param _builtins.str group_name: (String) Name of group that contains the domain.
+        :param _builtins.str id: (String) The Id of resource.
+        :param _builtins.bool in_black_hole: (Bool) Whether it is in black hole.
+        :param _builtins.bool in_clean: (Bool) Whether it is cleaning.
         :param _builtins.str instance_id: Cloud analysis product ID.
-        :param _builtins.str line_type: The type of the DNS request line.
-        :param _builtins.int min_ttl: Minimum TTL.
-        :param _builtins.str puny_code: Punycode of the Chinese domain.
-        :param _builtins.str record_line_tree_json: Tree-like analytical line list.
+        :param _builtins.str line_type: (String) The type of the DNS request line.
+        :param _builtins.int min_ttl: (Int) Minimum TTL.
+        :param _builtins.str puny_code: (String) Punycode of the Chinese domain.
+        :param _builtins.str record_line_tree_json: (String) Tree-like analytical line list.
         :param Sequence['GetAlidnsDomainsDomainRecordLineArgs'] record_lines: Parse the line data list.
-        :param _builtins.bool region_lines: Whether it is a regional route.
-        :param _builtins.str remark: The Id of resource group which the dns belongs.
+        :param _builtins.bool region_lines: (Bool) Whether it is a regional route.
+        :param _builtins.str remark: (String) The Id of resource group which the dns belongs.
         :param _builtins.str resource_group_id: The Id of resource group which the dns belongs.
-        :param _builtins.bool slave_dns: Whether to allow auxiliary dns.
+        :param _builtins.bool slave_dns: (Bool) Whether to allow auxiliary dns.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str version_code: Cloud analysis version code.
-        :param _builtins.str version_name: Cloud analysis version name of the domain.
+        :param _builtins.str version_name: (String) Cloud analysis version name of the domain.
         """
         pulumi.set(__self__, "ali_domain", ali_domain)
         pulumi.set(__self__, "available_ttls", available_ttls)
@@ -1230,7 +1238,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="availableTtls")
     def available_ttls(self) -> Sequence[_builtins.int]:
         """
-        List of available TTLs.
+        (List) List of available TTLs.
         """
         return pulumi.get(self, "available_ttls")
 
@@ -1238,7 +1246,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> Sequence[_builtins.str]:
         """
-        DNS list of domain names in the resolution system.
+        (List) DNS list of domain names in the resolution system.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -1246,7 +1254,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        ID of the domain.
+        (String) ID of the domain.
         """
         return pulumi.get(self, "domain_id")
 
@@ -1254,7 +1262,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Name of the domain.
+        (String) Name of the domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -1270,7 +1278,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        Name of group that contains the domain.
+        (String) Name of group that contains the domain.
         """
         return pulumi.get(self, "group_name")
 
@@ -1278,7 +1286,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Id of resource.
+        (String) The Id of resource.
         """
         return pulumi.get(self, "id")
 
@@ -1286,7 +1294,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="inBlackHole")
     def in_black_hole(self) -> _builtins.bool:
         """
-        Whether it is in black hole.
+        (Bool) Whether it is in black hole.
         """
         return pulumi.get(self, "in_black_hole")
 
@@ -1294,7 +1302,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="inClean")
     def in_clean(self) -> _builtins.bool:
         """
-        Whether it is cleaning.
+        (Bool) Whether it is cleaning.
         """
         return pulumi.get(self, "in_clean")
 
@@ -1310,7 +1318,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="lineType")
     def line_type(self) -> _builtins.str:
         """
-        The type of the DNS request line.
+        (String) The type of the DNS request line.
         """
         return pulumi.get(self, "line_type")
 
@@ -1318,7 +1326,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="minTtl")
     def min_ttl(self) -> _builtins.int:
         """
-        Minimum TTL.
+        (Int) Minimum TTL.
         """
         return pulumi.get(self, "min_ttl")
 
@@ -1326,7 +1334,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="punyCode")
     def puny_code(self) -> _builtins.str:
         """
-        Punycode of the Chinese domain.
+        (String) Punycode of the Chinese domain.
         """
         return pulumi.get(self, "puny_code")
 
@@ -1334,7 +1342,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="recordLineTreeJson")
     def record_line_tree_json(self) -> _builtins.str:
         """
-        Tree-like analytical line list.
+        (String) Tree-like analytical line list.
         """
         return pulumi.get(self, "record_line_tree_json")
 
@@ -1350,7 +1358,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="regionLines")
     def region_lines(self) -> _builtins.bool:
         """
-        Whether it is a regional route.
+        (Bool) Whether it is a regional route.
         """
         return pulumi.get(self, "region_lines")
 
@@ -1358,7 +1366,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The Id of resource group which the dns belongs.
+        (String) The Id of resource group which the dns belongs.
         """
         return pulumi.get(self, "remark")
 
@@ -1374,7 +1382,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="slaveDns")
     def slave_dns(self) -> _builtins.bool:
         """
-        Whether to allow auxiliary dns.
+        (Bool) Whether to allow auxiliary dns.
         """
         return pulumi.get(self, "slave_dns")
 
@@ -1398,7 +1406,7 @@ class GetAlidnsDomainsDomainResult(dict):
     @pulumi.getter(name="versionName")
     def version_name(self) -> _builtins.str:
         """
-        Cloud analysis version name of the domain.
+        (String) Cloud analysis version name of the domain.
         """
         return pulumi.get(self, "version_name")
 
@@ -1411,10 +1419,10 @@ class GetAlidnsDomainsDomainRecordLineResult(dict):
                  line_display_name: _builtins.str,
                  line_name: _builtins.str):
         """
-        :param _builtins.str father_code: The code of the parent line, or empty if there is none.
-        :param _builtins.str line_code: Sub-line Code.
-        :param _builtins.str line_display_name: Parent line display name.
-        :param _builtins.str line_name: Sub-line display name.
+        :param _builtins.str father_code: (String) The code of the parent line, or empty if there is none.
+        :param _builtins.str line_code: (String) Sub-line Code.
+        :param _builtins.str line_display_name: (String) Parent line display name.
+        :param _builtins.str line_name: (String) Sub-line display name.
         """
         pulumi.set(__self__, "father_code", father_code)
         pulumi.set(__self__, "line_code", line_code)
@@ -1425,7 +1433,7 @@ class GetAlidnsDomainsDomainRecordLineResult(dict):
     @pulumi.getter(name="fatherCode")
     def father_code(self) -> _builtins.str:
         """
-        The code of the parent line, or empty if there is none.
+        (String) The code of the parent line, or empty if there is none.
         """
         return pulumi.get(self, "father_code")
 
@@ -1433,7 +1441,7 @@ class GetAlidnsDomainsDomainRecordLineResult(dict):
     @pulumi.getter(name="lineCode")
     def line_code(self) -> _builtins.str:
         """
-        Sub-line Code.
+        (String) Sub-line Code.
         """
         return pulumi.get(self, "line_code")
 
@@ -1441,7 +1449,7 @@ class GetAlidnsDomainsDomainRecordLineResult(dict):
     @pulumi.getter(name="lineDisplayName")
     def line_display_name(self) -> _builtins.str:
         """
-        Parent line display name.
+        (String) Parent line display name.
         """
         return pulumi.get(self, "line_display_name")
 
@@ -1449,7 +1457,7 @@ class GetAlidnsDomainsDomainRecordLineResult(dict):
     @pulumi.getter(name="lineName")
     def line_name(self) -> _builtins.str:
         """
-        Sub-line display name.
+        (String) Sub-line display name.
         """
         return pulumi.get(self, "line_name")
 
@@ -1466,14 +1474,14 @@ class GetAlidnsInstancesInstanceResult(dict):
                  version_code: _builtins.str,
                  version_name: _builtins.str):
         """
-        :param _builtins.str dns_security: DNS security level.
-        :param _builtins.str domain: (Available in 1.124.1+) The domain name.
-        :param _builtins.str domain_numbers: Number of domain names bound.
-        :param _builtins.str id: Id of the instance.
-        :param _builtins.str instance_id: Id of the instance resource.
-        :param _builtins.str payment_type: (Available in 1.124.1+) The payment type of alidns instance.
-        :param _builtins.str version_code: Paid package version.
-        :param _builtins.str version_name: Paid package version name.
+        :param _builtins.str dns_security: (String) DNS security level.
+        :param _builtins.str domain: (String, Available in 1.124.1+) The domain name.
+        :param _builtins.str domain_numbers: (String) Number of domain names bound.
+        :param _builtins.str id: (String) Id of the instance.
+        :param _builtins.str instance_id: (String) Id of the instance resource.
+        :param _builtins.str payment_type: (String, Available in 1.124.1+) The payment type of alidns instance.
+        :param _builtins.str version_code: (String) Paid package version.
+        :param _builtins.str version_name: (String) Paid package version name.
         """
         pulumi.set(__self__, "dns_security", dns_security)
         pulumi.set(__self__, "domain", domain)
@@ -1488,7 +1496,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter(name="dnsSecurity")
     def dns_security(self) -> _builtins.str:
         """
-        DNS security level.
+        (String) DNS security level.
         """
         return pulumi.get(self, "dns_security")
 
@@ -1496,7 +1504,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The domain name.
+        (String, Available in 1.124.1+) The domain name.
         """
         return pulumi.get(self, "domain")
 
@@ -1504,7 +1512,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter(name="domainNumbers")
     def domain_numbers(self) -> _builtins.str:
         """
-        Number of domain names bound.
+        (String) Number of domain names bound.
         """
         return pulumi.get(self, "domain_numbers")
 
@@ -1512,7 +1520,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Id of the instance.
+        (String) Id of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -1520,7 +1528,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Id of the instance resource.
+        (String) Id of the instance resource.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1528,7 +1536,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        (Available in 1.124.1+) The payment type of alidns instance.
+        (String, Available in 1.124.1+) The payment type of alidns instance.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1536,7 +1544,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter(name="versionCode")
     def version_code(self) -> _builtins.str:
         """
-        Paid package version.
+        (String) Paid package version.
         """
         return pulumi.get(self, "version_code")
 
@@ -1544,7 +1552,7 @@ class GetAlidnsInstancesInstanceResult(dict):
     @pulumi.getter(name="versionName")
     def version_name(self) -> _builtins.str:
         """
-        Paid package version name.
+        (String) Paid package version name.
         """
         return pulumi.get(self, "version_name")
 
@@ -1566,17 +1574,17 @@ class GetAlidnsRecordsRecordResult(dict):
                  value: _builtins.str):
         """
         :param _builtins.str domain_name: The domain name associated to the records.
-        :param _builtins.str id: ID of the resource.
-        :param _builtins.str line: ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
-        :param _builtins.bool locked: Indicates whether the record is locked.
-        :param _builtins.int priority: Priority of the `MX` record.
-        :param _builtins.str record_id: ID of the record.
-        :param _builtins.str remark: The remark of the domain record.  **NOTE:** Available in 1.144.0+.
-        :param _builtins.str rr: Host record of the domain.
-        :param _builtins.str status: Record status. Valid values: `ENABLE` and `DISABLE`.
-        :param _builtins.int ttl: TTL of the record.
-        :param _builtins.str type: Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
-        :param _builtins.str value: Host record value of the domain.
+        :param _builtins.str id: (String) ID of the resource.
+        :param _builtins.str line: ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
+        :param _builtins.bool locked: (Bool) Indicates whether the record is locked.
+        :param _builtins.int priority: (Int) Priority of the `MX` record.
+        :param _builtins.str record_id: (String) ID of the record.
+        :param _builtins.str remark: (String) The remark of the domain record.
+        :param _builtins.str rr: (String) Host record of the domain.
+        :param _builtins.str status: Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
+        :param _builtins.int ttl: (Int) TTL of the record.
+        :param _builtins.str type: Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
+        :param _builtins.str value: (String) Host record value of the domain.
         """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "id", id)
@@ -1603,7 +1611,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the resource.
+        (String) ID of the resource.
         """
         return pulumi.get(self, "id")
 
@@ -1611,7 +1619,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def line(self) -> _builtins.str:
         """
-        ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+        ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
         """
         return pulumi.get(self, "line")
 
@@ -1619,7 +1627,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def locked(self) -> _builtins.bool:
         """
-        Indicates whether the record is locked.
+        (Bool) Indicates whether the record is locked.
         """
         return pulumi.get(self, "locked")
 
@@ -1627,7 +1635,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Priority of the `MX` record.
+        (Int) Priority of the `MX` record.
         """
         return pulumi.get(self, "priority")
 
@@ -1635,7 +1643,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter(name="recordId")
     def record_id(self) -> _builtins.str:
         """
-        ID of the record.
+        (String) ID of the record.
         """
         return pulumi.get(self, "record_id")
 
@@ -1643,7 +1651,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The remark of the domain record.  **NOTE:** Available in 1.144.0+.
+        (String) The remark of the domain record.
         """
         return pulumi.get(self, "remark")
 
@@ -1651,7 +1659,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def rr(self) -> _builtins.str:
         """
-        Host record of the domain.
+        (String) Host record of the domain.
         """
         return pulumi.get(self, "rr")
 
@@ -1659,7 +1667,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Record status. Valid values: `ENABLE` and `DISABLE`.
+        Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
         """
         return pulumi.get(self, "status")
 
@@ -1667,7 +1675,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.int:
         """
-        TTL of the record.
+        (Int) TTL of the record.
         """
         return pulumi.get(self, "ttl")
 
@@ -1675,7 +1683,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         """
         return pulumi.get(self, "type")
 
@@ -1683,7 +1691,7 @@ class GetAlidnsRecordsRecordResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Host record value of the domain.
+        (String) Host record value of the domain.
         """
         return pulumi.get(self, "value")
 
@@ -1698,11 +1706,11 @@ class GetCustomLinesLineResult(dict):
                  id: _builtins.str,
                  ip_segment_lists: Sequence['outputs.GetCustomLinesLineIpSegmentListResult']):
         """
-        :param _builtins.str code: The Custom line Code.
-        :param _builtins.str custom_line_id: The first ID of the resource.
-        :param _builtins.str custom_line_name: Line name.
+        :param _builtins.str code: (String) The Custom line Code.
+        :param _builtins.str custom_line_id: (String) The first ID of the resource.
+        :param _builtins.str custom_line_name: (String) Line name.
         :param _builtins.str domain_name: The Domain name.
-        :param _builtins.str id: The ID of the Custom Line.
+        :param _builtins.str id: (String) The ID of the Custom Line.
         :param Sequence['GetCustomLinesLineIpSegmentListArgs'] ip_segment_lists: The IP segment list.
         """
         pulumi.set(__self__, "code", code)
@@ -1716,7 +1724,7 @@ class GetCustomLinesLineResult(dict):
     @pulumi.getter
     def code(self) -> _builtins.str:
         """
-        The Custom line Code.
+        (String) The Custom line Code.
         """
         return pulumi.get(self, "code")
 
@@ -1724,7 +1732,7 @@ class GetCustomLinesLineResult(dict):
     @pulumi.getter(name="customLineId")
     def custom_line_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "custom_line_id")
 
@@ -1732,7 +1740,7 @@ class GetCustomLinesLineResult(dict):
     @pulumi.getter(name="customLineName")
     def custom_line_name(self) -> _builtins.str:
         """
-        Line name.
+        (String) Line name.
         """
         return pulumi.get(self, "custom_line_name")
 
@@ -1748,7 +1756,7 @@ class GetCustomLinesLineResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Custom Line.
+        (String) The ID of the Custom Line.
         """
         return pulumi.get(self, "id")
 
@@ -1767,8 +1775,8 @@ class GetCustomLinesLineIpSegmentListResult(dict):
                  end_ip: _builtins.str,
                  start_ip: _builtins.str):
         """
-        :param _builtins.str end_ip: The end IP address of the CIDR block.
-        :param _builtins.str start_ip: The start IP address of the CIDR block.
+        :param _builtins.str end_ip: (String) The end IP address of the CIDR block.
+        :param _builtins.str start_ip: (String) The start IP address of the CIDR block.
         """
         pulumi.set(__self__, "end_ip", end_ip)
         pulumi.set(__self__, "start_ip", start_ip)
@@ -1777,7 +1785,7 @@ class GetCustomLinesLineIpSegmentListResult(dict):
     @pulumi.getter(name="endIp")
     def end_ip(self) -> _builtins.str:
         """
-        The end IP address of the CIDR block.
+        (String) The end IP address of the CIDR block.
         """
         return pulumi.get(self, "end_ip")
 
@@ -1785,7 +1793,7 @@ class GetCustomLinesLineIpSegmentListResult(dict):
     @pulumi.getter(name="startIp")
     def start_ip(self) -> _builtins.str:
         """
-        The start IP address of the CIDR block.
+        (String) The start IP address of the CIDR block.
         """
         return pulumi.get(self, "start_ip")
 
@@ -1795,17 +1803,27 @@ class GetDomainGroupsGroupResult(dict):
     def __init__(__self__, *,
                  group_id: _builtins.str,
                  group_name: _builtins.str):
+        """
+        :param _builtins.str group_id: (String) The ID of the group.
+        :param _builtins.str group_name: (String) The name of the group.
+        """
         pulumi.set(__self__, "group_id", group_id)
         pulumi.set(__self__, "group_name", group_name)
 
     @_builtins.property
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the group.
+        """
         return pulumi.get(self, "group_id")
 
     @_builtins.property
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
+        """
+        (String) The name of the group.
+        """
         return pulumi.get(self, "group_name")
 
 
@@ -1822,6 +1840,18 @@ class GetDomainRecordsRecordResult(dict):
                  ttl: _builtins.float,
                  type: _builtins.str,
                  value: _builtins.str):
+        """
+        :param _builtins.str domain_name: The domain name associated with the records.
+        :param _builtins.str host_record: (String) The host record.
+        :param _builtins.str line: The ISP line of the record.
+        :param _builtins.bool locked: (Bool) Whether the record is locked.
+        :param _builtins.int priority: (Int) The priority of the MX record.
+        :param _builtins.str record_id: (String) The ID of the record.
+        :param _builtins.str status: The status of the record. Valid values: `enable` and `disable`.
+        :param _builtins.float ttl: (Float) The TTL of the record.
+        :param _builtins.str type: The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+        :param _builtins.str value: (String) The value of the record.
+        """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "host_record", host_record)
         pulumi.set(__self__, "line", line)
@@ -1836,51 +1866,81 @@ class GetDomainRecordsRecordResult(dict):
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
+        """
+        The domain name associated with the records.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
     @pulumi.getter(name="hostRecord")
     def host_record(self) -> _builtins.str:
+        """
+        (String) The host record.
+        """
         return pulumi.get(self, "host_record")
 
     @_builtins.property
     @pulumi.getter
     def line(self) -> _builtins.str:
+        """
+        The ISP line of the record.
+        """
         return pulumi.get(self, "line")
 
     @_builtins.property
     @pulumi.getter
     def locked(self) -> _builtins.bool:
+        """
+        (Bool) Whether the record is locked.
+        """
         return pulumi.get(self, "locked")
 
     @_builtins.property
     @pulumi.getter
     def priority(self) -> _builtins.int:
+        """
+        (Int) The priority of the MX record.
+        """
         return pulumi.get(self, "priority")
 
     @_builtins.property
     @pulumi.getter(name="recordId")
     def record_id(self) -> _builtins.str:
+        """
+        (String) The ID of the record.
+        """
         return pulumi.get(self, "record_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        The status of the record. Valid values: `enable` and `disable`.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
     def ttl(self) -> _builtins.float:
+        """
+        (Float) The TTL of the record.
+        """
         return pulumi.get(self, "ttl")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+        """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> _builtins.str:
+        """
+        (String) The value of the record.
+        """
         return pulumi.get(self, "value")
 
 
@@ -1912,24 +1972,28 @@ class GetDomainsDomainResult(dict):
                  version_name: _builtins.str):
         """
         :param _builtins.bool ali_domain: Specifies whether the domain is from Alibaba Cloud or not.
-        :param Sequence[_builtins.str] dns_servers: DNS list of domain names in the resolution system.
-        :param _builtins.str domain_id: ID of the domain.
-        :param _builtins.str domain_name: Name of the domain.
+        :param Sequence[_builtins.int] available_ttls: (List) The list of available TTLs.
+        :param Sequence[_builtins.str] dns_servers: (List) DNS list of domain names in the resolution system.
+        :param _builtins.str domain_id: (String) ID of the domain.
+        :param _builtins.str domain_name: (String) Name of the domain.
         :param _builtins.str group_id: Domain group ID, if not filled, the default is all groups.
-        :param _builtins.str group_name: Name of group that contains the domain.
-        :param _builtins.str id: The Id of resource.
-        :param _builtins.bool in_black_hole: Whether it is in black hole.
-        :param _builtins.bool in_clean: Whether it is cleaning.
+        :param _builtins.str group_name: (String) Name of group that contains the domain.
+        :param _builtins.str id: (String) The Id of resource.
+        :param _builtins.bool in_black_hole: (Bool) Whether it is in black hole.
+        :param _builtins.bool in_clean: (Bool) Whether it is cleaning.
         :param _builtins.str instance_id: Cloud analysis product ID.
-        :param _builtins.int min_ttl: Minimum TTL.
-        :param _builtins.str puny_code: Punycode of the Chinese domain.
-        :param _builtins.str record_line_tree_json: Tree-like analytical line list.
-        :param _builtins.bool region_lines: Whether it is a regional route.
-        :param _builtins.str remark: The Id of resource group which the dns belongs.
+        :param _builtins.str line_type: (String) The type of the DNS line.
+        :param _builtins.int min_ttl: (Int) Minimum TTL.
+        :param _builtins.str puny_code: (String) Punycode of the Chinese domain.
+        :param _builtins.str record_line_tree_json: (String) Tree-like analytical line list.
+        :param Sequence['GetDomainsDomainRecordLineArgs'] record_lines: The list of record lines.
+        :param _builtins.bool region_lines: (Bool) Whether it is a regional route.
+        :param _builtins.str remark: (String) The Id of resource group which the dns belongs.
         :param _builtins.str resource_group_id: The Id of resource group which the dns belongs.
-        :param _builtins.bool slave_dns: Whether to allow auxiliary dns.
+        :param _builtins.bool slave_dns: (Bool) Whether to allow auxiliary dns.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str version_code: Cloud analysis version code.
+        :param _builtins.str version_name: (String) The version name of the domain.
         """
         pulumi.set(__self__, "ali_domain", ali_domain)
         pulumi.set(__self__, "available_ttls", available_ttls)
@@ -1966,13 +2030,16 @@ class GetDomainsDomainResult(dict):
     @_builtins.property
     @pulumi.getter(name="availableTtls")
     def available_ttls(self) -> Sequence[_builtins.int]:
+        """
+        (List) The list of available TTLs.
+        """
         return pulumi.get(self, "available_ttls")
 
     @_builtins.property
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> Sequence[_builtins.str]:
         """
-        DNS list of domain names in the resolution system.
+        (List) DNS list of domain names in the resolution system.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -1980,7 +2047,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        ID of the domain.
+        (String) ID of the domain.
         """
         return pulumi.get(self, "domain_id")
 
@@ -1988,7 +2055,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Name of the domain.
+        (String) Name of the domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -2004,7 +2071,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        Name of group that contains the domain.
+        (String) Name of group that contains the domain.
         """
         return pulumi.get(self, "group_name")
 
@@ -2012,7 +2079,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Id of resource.
+        (String) The Id of resource.
         """
         return pulumi.get(self, "id")
 
@@ -2020,7 +2087,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="inBlackHole")
     def in_black_hole(self) -> _builtins.bool:
         """
-        Whether it is in black hole.
+        (Bool) Whether it is in black hole.
         """
         return pulumi.get(self, "in_black_hole")
 
@@ -2028,7 +2095,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="inClean")
     def in_clean(self) -> _builtins.bool:
         """
-        Whether it is cleaning.
+        (Bool) Whether it is cleaning.
         """
         return pulumi.get(self, "in_clean")
 
@@ -2043,13 +2110,16 @@ class GetDomainsDomainResult(dict):
     @_builtins.property
     @pulumi.getter(name="lineType")
     def line_type(self) -> _builtins.str:
+        """
+        (String) The type of the DNS line.
+        """
         return pulumi.get(self, "line_type")
 
     @_builtins.property
     @pulumi.getter(name="minTtl")
     def min_ttl(self) -> _builtins.int:
         """
-        Minimum TTL.
+        (Int) Minimum TTL.
         """
         return pulumi.get(self, "min_ttl")
 
@@ -2057,7 +2127,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="punyCode")
     def puny_code(self) -> _builtins.str:
         """
-        Punycode of the Chinese domain.
+        (String) Punycode of the Chinese domain.
         """
         return pulumi.get(self, "puny_code")
 
@@ -2065,20 +2135,23 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="recordLineTreeJson")
     def record_line_tree_json(self) -> _builtins.str:
         """
-        Tree-like analytical line list.
+        (String) Tree-like analytical line list.
         """
         return pulumi.get(self, "record_line_tree_json")
 
     @_builtins.property
     @pulumi.getter(name="recordLines")
     def record_lines(self) -> Sequence['outputs.GetDomainsDomainRecordLineResult']:
+        """
+        The list of record lines.
+        """
         return pulumi.get(self, "record_lines")
 
     @_builtins.property
     @pulumi.getter(name="regionLines")
     def region_lines(self) -> _builtins.bool:
         """
-        Whether it is a regional route.
+        (Bool) Whether it is a regional route.
         """
         return pulumi.get(self, "region_lines")
 
@@ -2086,7 +2159,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The Id of resource group which the dns belongs.
+        (String) The Id of resource group which the dns belongs.
         """
         return pulumi.get(self, "remark")
 
@@ -2102,7 +2175,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="slaveDns")
     def slave_dns(self) -> _builtins.bool:
         """
-        Whether to allow auxiliary dns.
+        (Bool) Whether to allow auxiliary dns.
         """
         return pulumi.get(self, "slave_dns")
 
@@ -2125,6 +2198,9 @@ class GetDomainsDomainResult(dict):
     @_builtins.property
     @pulumi.getter(name="versionName")
     def version_name(self) -> _builtins.str:
+        """
+        (String) The version name of the domain.
+        """
         return pulumi.get(self, "version_name")
 
 
@@ -2135,6 +2211,12 @@ class GetDomainsDomainRecordLineResult(dict):
                  line_code: _builtins.str,
                  line_display_name: _builtins.str,
                  line_name: _builtins.str):
+        """
+        :param _builtins.str father_code: (String) The code of the parent line.
+        :param _builtins.str line_code: (String) The code of the line.
+        :param _builtins.str line_display_name: (String) The display name of the line.
+        :param _builtins.str line_name: (String) The name of the line.
+        """
         pulumi.set(__self__, "father_code", father_code)
         pulumi.set(__self__, "line_code", line_code)
         pulumi.set(__self__, "line_display_name", line_display_name)
@@ -2143,21 +2225,33 @@ class GetDomainsDomainRecordLineResult(dict):
     @_builtins.property
     @pulumi.getter(name="fatherCode")
     def father_code(self) -> _builtins.str:
+        """
+        (String) The code of the parent line.
+        """
         return pulumi.get(self, "father_code")
 
     @_builtins.property
     @pulumi.getter(name="lineCode")
     def line_code(self) -> _builtins.str:
+        """
+        (String) The code of the line.
+        """
         return pulumi.get(self, "line_code")
 
     @_builtins.property
     @pulumi.getter(name="lineDisplayName")
     def line_display_name(self) -> _builtins.str:
+        """
+        (String) The display name of the line.
+        """
         return pulumi.get(self, "line_display_name")
 
     @_builtins.property
     @pulumi.getter(name="lineName")
     def line_name(self) -> _builtins.str:
+        """
+        (String) The name of the line.
+        """
         return pulumi.get(self, "line_name")
 
 
@@ -2167,8 +2261,8 @@ class GetGroupsGroupResult(dict):
                  group_id: _builtins.str,
                  group_name: _builtins.str):
         """
-        :param _builtins.str group_id: Id of the group.
-        :param _builtins.str group_name: Name of the group.
+        :param _builtins.str group_id: (String) Id of the group.
+        :param _builtins.str group_name: (String) Name of the group.
         """
         pulumi.set(__self__, "group_id", group_id)
         pulumi.set(__self__, "group_name", group_name)
@@ -2177,7 +2271,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        Id of the group.
+        (String) Id of the group.
         """
         return pulumi.get(self, "group_id")
 
@@ -2185,7 +2279,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        Name of the group.
+        (String) Name of the group.
         """
         return pulumi.get(self, "group_name")
 
@@ -2212,22 +2306,22 @@ class GetGtmInstancesInstanceResult(dict):
                  ttl: _builtins.int):
         """
         :param Sequence['GetGtmInstancesInstanceAlertConfigArgs'] alert_configs: The alert notification methods.
-        :param Sequence[_builtins.str] alert_groups: The alert group.
-        :param _builtins.str cname_type: The access type of the CNAME domain name.
-        :param _builtins.str create_time: The CreateTime of the Gtm Instance.
-        :param _builtins.str expire_time: The ExpireTime of the Gtm Instance.
-        :param _builtins.str id: The ID of the Gtm Instance.
-        :param _builtins.str instance_id: The ID of the Gtm Instance.
-        :param _builtins.str instance_name: The name of the Gtm Instance.
-        :param _builtins.str package_edition: The version of the instance.
-        :param _builtins.str payment_type: The paymentype of the resource.
-        :param _builtins.str public_cname_mode: The Public Network domain name access method.
-        :param _builtins.str public_rr: The CNAME access domain name.
-        :param _builtins.str public_user_domain_name: The website domain name that the user uses on the Internet.
-        :param _builtins.str public_zone_name: The domain name that is used to access GTM over the Internet.
+        :param Sequence[_builtins.str] alert_groups: (List) The alert group.
+        :param _builtins.str cname_type: (String) The access type of the CNAME domain name.
+        :param _builtins.str create_time: (String) The CreateTime of the Gtm Instance.
+        :param _builtins.str expire_time: (String) The ExpireTime of the Gtm Instance.
+        :param _builtins.str id: (String) The ID of the Gtm Instance.
+        :param _builtins.str instance_id: (String) The ID of the Gtm Instance.
+        :param _builtins.str instance_name: (String) The name of the Gtm Instance.
+        :param _builtins.str package_edition: (String) The version of the instance.
+        :param _builtins.str payment_type: (String) The paymentype of the resource.
+        :param _builtins.str public_cname_mode: (String) The Public Network domain name access method.
+        :param _builtins.str public_rr: (String) The CNAME access domain name.
+        :param _builtins.str public_user_domain_name: (String) The website domain name that the user uses on the Internet.
+        :param _builtins.str public_zone_name: (String) The domain name that is used to access GTM over the Internet.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str strategy_mode: The type of the access policy.
-        :param _builtins.int ttl: The global time to live.
+        :param _builtins.str strategy_mode: (String) The type of the access policy.
+        :param _builtins.int ttl: (Int) The global time to live.
         """
         pulumi.set(__self__, "alert_configs", alert_configs)
         pulumi.set(__self__, "alert_groups", alert_groups)
@@ -2259,7 +2353,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="alertGroups")
     def alert_groups(self) -> Sequence[_builtins.str]:
         """
-        The alert group.
+        (List) The alert group.
         """
         return pulumi.get(self, "alert_groups")
 
@@ -2267,7 +2361,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="cnameType")
     def cname_type(self) -> _builtins.str:
         """
-        The access type of the CNAME domain name.
+        (String) The access type of the CNAME domain name.
         """
         return pulumi.get(self, "cname_type")
 
@@ -2275,7 +2369,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the Gtm Instance.
+        (String) The CreateTime of the Gtm Instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -2283,7 +2377,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The ExpireTime of the Gtm Instance.
+        (String) The ExpireTime of the Gtm Instance.
         """
         return pulumi.get(self, "expire_time")
 
@@ -2291,7 +2385,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Gtm Instance.
+        (String) The ID of the Gtm Instance.
         """
         return pulumi.get(self, "id")
 
@@ -2299,7 +2393,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the Gtm Instance.
+        (String) The ID of the Gtm Instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -2307,7 +2401,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the Gtm Instance.
+        (String) The name of the Gtm Instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -2315,7 +2409,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="packageEdition")
     def package_edition(self) -> _builtins.str:
         """
-        The version of the instance.
+        (String) The version of the instance.
         """
         return pulumi.get(self, "package_edition")
 
@@ -2323,7 +2417,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The paymentype of the resource.
+        (String) The paymentype of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2331,7 +2425,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="publicCnameMode")
     def public_cname_mode(self) -> _builtins.str:
         """
-        The Public Network domain name access method.
+        (String) The Public Network domain name access method.
         """
         return pulumi.get(self, "public_cname_mode")
 
@@ -2339,7 +2433,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="publicRr")
     def public_rr(self) -> _builtins.str:
         """
-        The CNAME access domain name.
+        (String) The CNAME access domain name.
         """
         return pulumi.get(self, "public_rr")
 
@@ -2347,7 +2441,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="publicUserDomainName")
     def public_user_domain_name(self) -> _builtins.str:
         """
-        The website domain name that the user uses on the Internet.
+        (String) The website domain name that the user uses on the Internet.
         """
         return pulumi.get(self, "public_user_domain_name")
 
@@ -2355,7 +2449,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="publicZoneName")
     def public_zone_name(self) -> _builtins.str:
         """
-        The domain name that is used to access GTM over the Internet.
+        (String) The domain name that is used to access GTM over the Internet.
         """
         return pulumi.get(self, "public_zone_name")
 
@@ -2371,7 +2465,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter(name="strategyMode")
     def strategy_mode(self) -> _builtins.str:
         """
-        The type of the access policy.
+        (String) The type of the access policy.
         """
         return pulumi.get(self, "strategy_mode")
 
@@ -2379,7 +2473,7 @@ class GetGtmInstancesInstanceResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.int:
         """
-        The global time to live.
+        (Int) The global time to live.
         """
         return pulumi.get(self, "ttl")
 
@@ -2392,10 +2486,10 @@ class GetGtmInstancesInstanceAlertConfigResult(dict):
                  notice_type: _builtins.str,
                  sms_notice: _builtins.bool):
         """
-        :param _builtins.bool dingtalk_notice: Whether to configure DingTalk notifications.
-        :param _builtins.bool email_notice: Whether to configure mail notification.
-        :param _builtins.str notice_type: The Alarm Event Type.
-        :param _builtins.bool sms_notice: Whether to configure SMS notification.
+        :param _builtins.bool dingtalk_notice: (Bool) Whether to configure DingTalk notifications.
+        :param _builtins.bool email_notice: (Bool) Whether to configure mail notification.
+        :param _builtins.str notice_type: (String) The Alarm Event Type.
+        :param _builtins.bool sms_notice: (Bool) Whether to configure SMS notification.
         """
         pulumi.set(__self__, "dingtalk_notice", dingtalk_notice)
         pulumi.set(__self__, "email_notice", email_notice)
@@ -2406,7 +2500,7 @@ class GetGtmInstancesInstanceAlertConfigResult(dict):
     @pulumi.getter(name="dingtalkNotice")
     def dingtalk_notice(self) -> _builtins.bool:
         """
-        Whether to configure DingTalk notifications.
+        (Bool) Whether to configure DingTalk notifications.
         """
         return pulumi.get(self, "dingtalk_notice")
 
@@ -2414,7 +2508,7 @@ class GetGtmInstancesInstanceAlertConfigResult(dict):
     @pulumi.getter(name="emailNotice")
     def email_notice(self) -> _builtins.bool:
         """
-        Whether to configure mail notification.
+        (Bool) Whether to configure mail notification.
         """
         return pulumi.get(self, "email_notice")
 
@@ -2422,7 +2516,7 @@ class GetGtmInstancesInstanceAlertConfigResult(dict):
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> _builtins.str:
         """
-        The Alarm Event Type.
+        (String) The Alarm Event Type.
         """
         return pulumi.get(self, "notice_type")
 
@@ -2430,7 +2524,7 @@ class GetGtmInstancesInstanceAlertConfigResult(dict):
     @pulumi.getter(name="smsNotice")
     def sms_notice(self) -> _builtins.bool:
         """
-        Whether to configure SMS notification.
+        (Bool) Whether to configure SMS notification.
         """
         return pulumi.get(self, "sms_notice")
 
@@ -2447,12 +2541,14 @@ class GetInstancesInstanceResult(dict):
                  version_code: _builtins.str,
                  version_name: _builtins.str):
         """
-        :param _builtins.str dns_security: DNS security level.
-        :param _builtins.str domain_numbers: Number of domain names bound.
-        :param _builtins.str id: Id of the instance.
-        :param _builtins.str instance_id: Id of the instance resource.
-        :param _builtins.str version_code: Paid package version.
-        :param _builtins.str version_name: Paid package version name.
+        :param _builtins.str dns_security: (String) DNS security level.
+        :param _builtins.str domain: (String) The domain name bound to the instance.
+        :param _builtins.str domain_numbers: (String) Number of domain names bound.
+        :param _builtins.str id: (String) Id of the instance.
+        :param _builtins.str instance_id: (String) Id of the instance resource.
+        :param _builtins.str payment_type: (String) The billing method of the instance.
+        :param _builtins.str version_code: (String) Paid package version.
+        :param _builtins.str version_name: (String) Paid package version name.
         """
         pulumi.set(__self__, "dns_security", dns_security)
         pulumi.set(__self__, "domain", domain)
@@ -2467,20 +2563,23 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dnsSecurity")
     def dns_security(self) -> _builtins.str:
         """
-        DNS security level.
+        (String) DNS security level.
         """
         return pulumi.get(self, "dns_security")
 
     @_builtins.property
     @pulumi.getter
     def domain(self) -> _builtins.str:
+        """
+        (String) The domain name bound to the instance.
+        """
         return pulumi.get(self, "domain")
 
     @_builtins.property
     @pulumi.getter(name="domainNumbers")
     def domain_numbers(self) -> _builtins.str:
         """
-        Number of domain names bound.
+        (String) Number of domain names bound.
         """
         return pulumi.get(self, "domain_numbers")
 
@@ -2488,7 +2587,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Id of the instance.
+        (String) Id of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -2496,20 +2595,23 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Id of the instance resource.
+        (String) Id of the instance resource.
         """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
+        """
+        (String) The billing method of the instance.
+        """
         return pulumi.get(self, "payment_type")
 
     @_builtins.property
     @pulumi.getter(name="versionCode")
     def version_code(self) -> _builtins.str:
         """
-        Paid package version.
+        (String) Paid package version.
         """
         return pulumi.get(self, "version_code")
 
@@ -2517,7 +2619,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="versionName")
     def version_name(self) -> _builtins.str:
         """
-        Paid package version name.
+        (String) Paid package version name.
         """
         return pulumi.get(self, "version_name")
 
@@ -2537,15 +2639,15 @@ class GetRecordsRecordResult(dict):
                  value: _builtins.str):
         """
         :param _builtins.str domain_name: The domain name associated to the records.
-        :param _builtins.str host_record: Host record of the domain.
+        :param _builtins.str host_record: (String) Host record of the domain.
         :param _builtins.str line: ISP line. Valid items are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
-        :param _builtins.bool locked: Indicates whether the record is locked.
-        :param _builtins.int priority: Priority of the `MX` record.
-        :param _builtins.str record_id: ID of the record.
-        :param _builtins.str status: Record status. Valid items are `ENABLE` and `DISABLE`.
-        :param _builtins.float ttl: TTL of the record.
-        :param _builtins.str type: Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
-        :param _builtins.str value: Host record value of the domain.
+        :param _builtins.bool locked: (Bool) Indicates whether the record is locked.
+        :param _builtins.int priority: (Int) Priority of the `MX` record.
+        :param _builtins.str record_id: (String) ID of the record.
+        :param _builtins.str status: Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
+        :param _builtins.float ttl: (Float) TTL of the record.
+        :param _builtins.str type: Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
+        :param _builtins.str value: (String) Host record value of the domain.
         """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "host_record", host_record)
@@ -2570,7 +2672,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter(name="hostRecord")
     def host_record(self) -> _builtins.str:
         """
-        Host record of the domain.
+        (String) Host record of the domain.
         """
         return pulumi.get(self, "host_record")
 
@@ -2586,7 +2688,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter
     def locked(self) -> _builtins.bool:
         """
-        Indicates whether the record is locked.
+        (Bool) Indicates whether the record is locked.
         """
         return pulumi.get(self, "locked")
 
@@ -2594,7 +2696,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Priority of the `MX` record.
+        (Int) Priority of the `MX` record.
         """
         return pulumi.get(self, "priority")
 
@@ -2602,7 +2704,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter(name="recordId")
     def record_id(self) -> _builtins.str:
         """
-        ID of the record.
+        (String) ID of the record.
         """
         return pulumi.get(self, "record_id")
 
@@ -2610,7 +2712,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Record status. Valid items are `ENABLE` and `DISABLE`.
+        Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
         """
         return pulumi.get(self, "status")
 
@@ -2618,7 +2720,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.float:
         """
-        TTL of the record.
+        (Float) TTL of the record.
         """
         return pulumi.get(self, "ttl")
 
@@ -2626,7 +2728,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         """
         return pulumi.get(self, "type")
 
@@ -2634,7 +2736,7 @@ class GetRecordsRecordResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Host record value of the domain.
+        (String) Host record value of the domain.
         """
         return pulumi.get(self, "value")
 
@@ -2646,8 +2748,9 @@ class GetResolutionLinesLineResult(dict):
                  line_display_name: _builtins.str,
                  line_name: _builtins.str):
         """
-        :param _builtins.str line_display_name: Line display name.
-        :param _builtins.str line_name: Line name.
+        :param _builtins.str line_code: (String) Line code.
+        :param _builtins.str line_display_name: (String) Line display name.
+        :param _builtins.str line_name: (String) Line name.
         """
         pulumi.set(__self__, "line_code", line_code)
         pulumi.set(__self__, "line_display_name", line_display_name)
@@ -2656,13 +2759,16 @@ class GetResolutionLinesLineResult(dict):
     @_builtins.property
     @pulumi.getter(name="lineCode")
     def line_code(self) -> _builtins.str:
+        """
+        (String) Line code.
+        """
         return pulumi.get(self, "line_code")
 
     @_builtins.property
     @pulumi.getter(name="lineDisplayName")
     def line_display_name(self) -> _builtins.str:
         """
-        Line display name.
+        (String) Line display name.
         """
         return pulumi.get(self, "line_display_name")
 
@@ -2670,7 +2776,7 @@ class GetResolutionLinesLineResult(dict):
     @pulumi.getter(name="lineName")
     def line_name(self) -> _builtins.str:
         """
-        Line name.
+        (String) Line name.
         """
         return pulumi.get(self, "line_name")
 

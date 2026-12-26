@@ -103,11 +103,13 @@ export class Cluster extends pulumi.CustomResource {
     }
 
     /**
-     * The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+     * The whitelist.
+     *
+     * > **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
      */
     declare public readonly aclEntryLists: pulumi.Output<string[] | undefined>;
     /**
-     * (Available since v1.205.0) The application version.
+     * (String, Available since v1.205.0) The application version.
      */
     declare public /*out*/ readonly appVersion: pulumi.Output<string>;
     /**
@@ -115,11 +117,14 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly clusterAliasName: pulumi.Output<string>;
     /**
-     * (Available since v1.162.0) The cluster id of Cluster.
+     * (String, Available since v1.162.0) The cluster id of Cluster.
      */
     declare public /*out*/ readonly clusterId: pulumi.Output<string>;
     /**
-     * The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * The engine specification of MSE Cluster.
+     *
+     * > **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     *
      * - Professional Edition
      * - `MSE_SC_1_2_60_c`: 1C2G
      * - `MSE_SC_2_4_60_c`: 2C4G
@@ -141,7 +146,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly clusterSpecification: pulumi.Output<string>;
     /**
-     * The type of MSE Cluster.
+     * The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
      */
     declare public readonly clusterType: pulumi.Output<string>;
     /**
@@ -149,7 +154,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly clusterVersion: pulumi.Output<string>;
     /**
-     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mseVersion is `mseDev`,please use `singleEni`.
+     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mseVersion` is `mseDev`,please use `singleEni`.
      */
     declare public readonly connectionType: pulumi.Output<string>;
     /**
@@ -157,11 +162,13 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly diskType: pulumi.Output<string | undefined>;
     /**
-     * The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+     * The count of instance.
+     *
+     * > **NOTE:** From version 1.188.0, `instanceCount` can be modified.
      */
     declare public readonly instanceCount: pulumi.Output<number>;
     /**
-     * The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+     * The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
      */
     declare public readonly mseVersion: pulumi.Output<string>;
     /**
@@ -169,7 +176,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly netType: pulumi.Output<string>;
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -193,7 +200,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of MSE Cluster.
+     * (String) The status of MSE Cluster.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -303,11 +310,13 @@ export class Cluster extends pulumi.CustomResource {
  */
 export interface ClusterState {
     /**
-     * The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+     * The whitelist.
+     *
+     * > **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
      */
     aclEntryLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Available since v1.205.0) The application version.
+     * (String, Available since v1.205.0) The application version.
      */
     appVersion?: pulumi.Input<string | undefined>;
     /**
@@ -315,11 +324,14 @@ export interface ClusterState {
      */
     clusterAliasName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.162.0) The cluster id of Cluster.
+     * (String, Available since v1.162.0) The cluster id of Cluster.
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * The engine specification of MSE Cluster.
+     *
+     * > **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     *
      * - Professional Edition
      * - `MSE_SC_1_2_60_c`: 1C2G
      * - `MSE_SC_2_4_60_c`: 2C4G
@@ -341,7 +353,7 @@ export interface ClusterState {
      */
     clusterSpecification?: pulumi.Input<string | undefined>;
     /**
-     * The type of MSE Cluster.
+     * The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
      */
     clusterType?: pulumi.Input<string | undefined>;
     /**
@@ -349,7 +361,7 @@ export interface ClusterState {
      */
     clusterVersion?: pulumi.Input<string | undefined>;
     /**
-     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mseVersion is `mseDev`,please use `singleEni`.
+     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mseVersion` is `mseDev`,please use `singleEni`.
      */
     connectionType?: pulumi.Input<string | undefined>;
     /**
@@ -357,11 +369,13 @@ export interface ClusterState {
      */
     diskType?: pulumi.Input<string | undefined>;
     /**
-     * The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+     * The count of instance.
+     *
+     * > **NOTE:** From version 1.188.0, `instanceCount` can be modified.
      */
     instanceCount?: pulumi.Input<number | undefined>;
     /**
-     * The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+     * The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
      */
     mseVersion?: pulumi.Input<string | undefined>;
     /**
@@ -369,7 +383,7 @@ export interface ClusterState {
      */
     netType?: pulumi.Input<string | undefined>;
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -393,7 +407,7 @@ export interface ClusterState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of MSE Cluster.
+     * (String) The status of MSE Cluster.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -419,7 +433,9 @@ export interface ClusterState {
  */
 export interface ClusterArgs {
     /**
-     * The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+     * The whitelist.
+     *
+     * > **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
      */
     aclEntryLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -427,7 +443,10 @@ export interface ClusterArgs {
      */
     clusterAliasName?: pulumi.Input<string | undefined>;
     /**
-     * The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * The engine specification of MSE Cluster.
+     *
+     * > **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     *
      * - Professional Edition
      * - `MSE_SC_1_2_60_c`: 1C2G
      * - `MSE_SC_2_4_60_c`: 2C4G
@@ -449,7 +468,7 @@ export interface ClusterArgs {
      */
     clusterSpecification: pulumi.Input<string>;
     /**
-     * The type of MSE Cluster.
+     * The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
      */
     clusterType: pulumi.Input<string>;
     /**
@@ -457,7 +476,7 @@ export interface ClusterArgs {
      */
     clusterVersion: pulumi.Input<string>;
     /**
-     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's mseVersion is `mseDev`,please use `singleEni`.
+     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster's `mseVersion` is `mseDev`,please use `singleEni`.
      */
     connectionType?: pulumi.Input<string | undefined>;
     /**
@@ -465,11 +484,13 @@ export interface ClusterArgs {
      */
     diskType?: pulumi.Input<string | undefined>;
     /**
-     * The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+     * The count of instance.
+     *
+     * > **NOTE:** From version 1.188.0, `instanceCount` can be modified.
      */
     instanceCount: pulumi.Input<number>;
     /**
-     * The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+     * The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
      */
     mseVersion?: pulumi.Input<string | undefined>;
     /**
@@ -477,7 +498,7 @@ export interface ClusterArgs {
      */
     netType: pulumi.Input<string>;
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**

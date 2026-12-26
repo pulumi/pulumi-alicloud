@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetTlsCipherPoliciesPolicyRelateListener {
     /**
-     * @return The ID of SLB instance.
+     * @return (String) The ID of SLB instance.
      * 
      */
     private String loadBalancerId;
     /**
-     * @return Listening port. Valid value: 1 to 65535.
+     * @return (Int) Listening port. Valid value: `1` to `65535`.
      * 
      */
     private Integer port;
     /**
-     * @return Snooping protocols. Valid values: `TCP`, `UDP`, `HTTP`, or `HTTPS`.
+     * @return (String) Snooping protocols. Valid values: `TCP`, `UDP`, `HTTP`, or `HTTPS`.
      * 
      */
     private String protocol;
 
     private GetTlsCipherPoliciesPolicyRelateListener() {}
     /**
-     * @return The ID of SLB instance.
+     * @return (String) The ID of SLB instance.
      * 
      */
     public String loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * @return Listening port. Valid value: 1 to 65535.
+     * @return (Int) Listening port. Valid value: `1` to `65535`.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Snooping protocols. Valid values: `TCP`, `UDP`, `HTTP`, or `HTTPS`.
+     * @return (String) Snooping protocols. Valid values: `TCP`, `UDP`, `HTTP`, or `HTTPS`.
      * 
      */
     public String protocol() {

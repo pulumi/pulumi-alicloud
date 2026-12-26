@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetRegionsRegionResult
     {
         /// <summary>
-        /// The name of the region.
+        /// (String) The name of the region.
         /// </summary>
         public readonly string LocalName;
         /// <summary>
-        /// The endpoint of the region.
+        /// (String) The endpoint of the region.
         /// </summary>
         public readonly string RegionEndpoint;
         /// <summary>
-        /// The ID of the region.
+        /// (String) The ID of the region.
         /// </summary>
         public readonly string RegionId;
 

@@ -33,14 +33,14 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the api gateway group. Defaults to null.
+     * The description of the api gateway group. Defaults to `null`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the api gateway group. Defaults to null.
+     * @return The description of the api gateway group. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -63,14 +63,14 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the api gateway group. Defaults to null.
+     * The name of the api gateway group. Defaults to `null`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the api gateway group. Defaults to null.
+     * @return The name of the api gateway group. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -78,14 +78,14 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      * 
      */
     @Import(name="userLogConfig")
     private @Nullable Output<GroupUserLogConfigArgs> userLogConfig;
 
     /**
-     * @return user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * @return `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      * 
      */
     public Optional<Output<GroupUserLogConfigArgs>> userLogConfig() {
@@ -158,7 +158,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the api gateway group. Defaults to null.
+         * @param description The description of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the api gateway group. Defaults to null.
+         * @param description The description of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the api gateway group. Defaults to null.
+         * @param name The name of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the api gateway group. Defaults to null.
+         * @param name The name of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userLogConfig user_log_config defines the config of user log of the group. See `userLogConfig` below.
+         * @param userLogConfig `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userLogConfig user_log_config defines the config of user log of the group. See `userLogConfig` below.
+         * @param userLogConfig `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
          * 
          * @return builder
          * 

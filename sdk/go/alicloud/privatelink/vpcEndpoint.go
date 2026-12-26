@@ -115,6 +115,85 @@ import (
 //
 // ```
 //
+// # Usage with Vpc Endpoint Zone
+//
+// The `privatelink.VpcEndpoint` and `privatelink.VpcEndpointZone` resources are separate. You can use them together to add a zone to a VPC endpoint. The following example creates a VPC endpoint and then adds a zone to it by referencing the endpoint ID, a vSwitch in the same zone, and the zone ID.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/privatelink"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "terraform-example"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			example, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
+//				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("10.0.0.0/8"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("10.1.0.0/16"),
+//				VpcId:       exampleNetwork.ID(),
+//				ZoneId:      pulumi.String(example.Zones[0].Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleSecurityGroup, err := ecs.NewSecurityGroup(ctx, "example", &ecs.SecurityGroupArgs{
+//				Name:  pulumi.String(name),
+//				VpcId: exampleNetwork.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleVpcEndpoint, err := privatelink.NewVpcEndpoint(ctx, "example", &privatelink.VpcEndpointArgs{
+//				ServiceId: pulumi.String("epsrv-k1apjysze8u1l9t6uyg9"),
+//				SecurityGroupIds: pulumi.StringArray{
+//					exampleSecurityGroup.ID(),
+//				},
+//				VpcId:           exampleNetwork.ID(),
+//				VpcEndpointName: pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = privatelink.NewVpcEndpointZone(ctx, "example", &privatelink.VpcEndpointZoneArgs{
+//				EndpointId: exampleVpcEndpoint.ID(),
+//				VswitchId:  exampleSwitch.ID(),
+//				ZoneId:     pulumi.String(example.Zones[0].Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
@@ -127,35 +206,36 @@ import (
 type VpcEndpoint struct {
 	pulumi.CustomResourceState
 
-	// The IP address version. Valid values:
+	// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
 	// - `IPv4` (default): IPv4.
 	// - `DualStack`: dual-stack.
 	AddressIpVersion pulumi.StringOutput `pulumi:"addressIpVersion"`
-	// The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+	// (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
-	// The state of the endpoint connection.
+	// (String) The state of the endpoint connection.
 	ConnectionStatus pulumi.StringOutput `pulumi:"connectionStatus"`
-	// The time when the endpoint was created.
+	// (String) The time when the endpoint was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The cross-region bandwidth that is supported by the cross-region endpoint.
 	CrossRegionBandwidth pulumi.IntOutput `pulumi:"crossRegionBandwidth"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// The service state of the endpoint.
+	// (String) The service state of the endpoint.
 	EndpointBusinessStatus pulumi.StringOutput `pulumi:"endpointBusinessStatus"`
 	// The description of the endpoint.
 	EndpointDescription pulumi.StringPtrOutput `pulumi:"endpointDescription"`
-	// The domain name of the endpoint.
+	// (String) The domain name of the endpoint.
 	EndpointDomain pulumi.StringOutput `pulumi:"endpointDomain"`
 	// The type of the endpoint. Valid values:
 	// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+	// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
 	// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
 	EndpointType pulumi.StringOutput `pulumi:"endpointType"`
 	// RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
 	PolicyDocument pulumi.StringOutput `pulumi:"policyDocument"`
 	// Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:
 	ProtectedEnabled pulumi.BoolPtrOutput `pulumi:"protectedEnabled"`
-	// (Available since v1.239.0) The region ID of the endpoint.
+	// (String, Available since v1.239.0) The region ID of the endpoint.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The resource group ID.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -169,7 +249,7 @@ type VpcEndpoint struct {
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
 	// The region ID of the endpoint service.
 	ServiceRegionId pulumi.StringOutput `pulumi:"serviceRegionId"`
-	// The state of the endpoint.
+	// (String) The state of the endpoint.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The list of tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -214,35 +294,36 @@ func GetVpcEndpoint(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpcEndpoint resources.
 type vpcEndpointState struct {
-	// The IP address version. Valid values:
+	// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
 	// - `IPv4` (default): IPv4.
 	// - `DualStack`: dual-stack.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
-	// The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+	// (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// The state of the endpoint connection.
+	// (String) The state of the endpoint connection.
 	ConnectionStatus *string `pulumi:"connectionStatus"`
-	// The time when the endpoint was created.
+	// (String) The time when the endpoint was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The cross-region bandwidth that is supported by the cross-region endpoint.
 	CrossRegionBandwidth *int `pulumi:"crossRegionBandwidth"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
-	// The service state of the endpoint.
+	// (String) The service state of the endpoint.
 	EndpointBusinessStatus *string `pulumi:"endpointBusinessStatus"`
 	// The description of the endpoint.
 	EndpointDescription *string `pulumi:"endpointDescription"`
-	// The domain name of the endpoint.
+	// (String) The domain name of the endpoint.
 	EndpointDomain *string `pulumi:"endpointDomain"`
 	// The type of the endpoint. Valid values:
 	// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+	// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
 	// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
 	EndpointType *string `pulumi:"endpointType"`
 	// RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:
 	ProtectedEnabled *bool `pulumi:"protectedEnabled"`
-	// (Available since v1.239.0) The region ID of the endpoint.
+	// (String, Available since v1.239.0) The region ID of the endpoint.
 	RegionId *string `pulumi:"regionId"`
 	// The resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -256,7 +337,7 @@ type vpcEndpointState struct {
 	ServiceName *string `pulumi:"serviceName"`
 	// The region ID of the endpoint service.
 	ServiceRegionId *string `pulumi:"serviceRegionId"`
-	// The state of the endpoint.
+	// (String) The state of the endpoint.
 	Status *string `pulumi:"status"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
@@ -269,35 +350,36 @@ type vpcEndpointState struct {
 }
 
 type VpcEndpointState struct {
-	// The IP address version. Valid values:
+	// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
 	// - `IPv4` (default): IPv4.
 	// - `DualStack`: dual-stack.
 	AddressIpVersion pulumi.StringPtrInput
-	// The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+	// (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
 	Bandwidth pulumi.IntPtrInput
-	// The state of the endpoint connection.
+	// (String) The state of the endpoint connection.
 	ConnectionStatus pulumi.StringPtrInput
-	// The time when the endpoint was created.
+	// (String) The time when the endpoint was created.
 	CreateTime pulumi.StringPtrInput
 	// The cross-region bandwidth that is supported by the cross-region endpoint.
 	CrossRegionBandwidth pulumi.IntPtrInput
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrInput
-	// The service state of the endpoint.
+	// (String) The service state of the endpoint.
 	EndpointBusinessStatus pulumi.StringPtrInput
 	// The description of the endpoint.
 	EndpointDescription pulumi.StringPtrInput
-	// The domain name of the endpoint.
+	// (String) The domain name of the endpoint.
 	EndpointDomain pulumi.StringPtrInput
 	// The type of the endpoint. Valid values:
 	// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+	// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
 	// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
 	EndpointType pulumi.StringPtrInput
 	// RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
 	PolicyDocument pulumi.StringPtrInput
 	// Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:
 	ProtectedEnabled pulumi.BoolPtrInput
-	// (Available since v1.239.0) The region ID of the endpoint.
+	// (String, Available since v1.239.0) The region ID of the endpoint.
 	RegionId pulumi.StringPtrInput
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
@@ -311,7 +393,7 @@ type VpcEndpointState struct {
 	ServiceName pulumi.StringPtrInput
 	// The region ID of the endpoint service.
 	ServiceRegionId pulumi.StringPtrInput
-	// The state of the endpoint.
+	// (String) The state of the endpoint.
 	Status pulumi.StringPtrInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
@@ -334,7 +416,7 @@ func VpcEndpointExists(ctx *pulumi.Context,
 }
 
 type vpcEndpointArgs struct {
-	// The IP address version. Valid values:
+	// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
 	// - `IPv4` (default): IPv4.
 	// - `DualStack`: dual-stack.
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
@@ -346,6 +428,7 @@ type vpcEndpointArgs struct {
 	EndpointDescription *string `pulumi:"endpointDescription"`
 	// The type of the endpoint. Valid values:
 	// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+	// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
 	// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
 	EndpointType *string `pulumi:"endpointType"`
 	// RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
@@ -376,7 +459,7 @@ type vpcEndpointArgs struct {
 
 // The set of arguments for constructing a VpcEndpoint resource.
 type VpcEndpointArgs struct {
-	// The IP address version. Valid values:
+	// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
 	// - `IPv4` (default): IPv4.
 	// - `DualStack`: dual-stack.
 	AddressIpVersion pulumi.StringPtrInput
@@ -388,6 +471,7 @@ type VpcEndpointArgs struct {
 	EndpointDescription pulumi.StringPtrInput
 	// The type of the endpoint. Valid values:
 	// - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+	// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
 	// - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
 	EndpointType pulumi.StringPtrInput
 	// RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
@@ -503,24 +587,24 @@ func (o VpcEndpointOutput) ToVpcEndpointOutputWithContext(ctx context.Context) V
 	return o
 }
 
-// The IP address version. Valid values:
+// The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
 // - `IPv4` (default): IPv4.
 // - `DualStack`: dual-stack.
 func (o VpcEndpointOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+// (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
 func (o VpcEndpointOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The state of the endpoint connection.
+// (String) The state of the endpoint connection.
 func (o VpcEndpointOutput) ConnectionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.ConnectionStatus }).(pulumi.StringOutput)
 }
 
-// The time when the endpoint was created.
+// (String) The time when the endpoint was created.
 func (o VpcEndpointOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -535,7 +619,7 @@ func (o VpcEndpointOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// The service state of the endpoint.
+// (String) The service state of the endpoint.
 func (o VpcEndpointOutput) EndpointBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.EndpointBusinessStatus }).(pulumi.StringOutput)
 }
@@ -545,13 +629,14 @@ func (o VpcEndpointOutput) EndpointDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringPtrOutput { return v.EndpointDescription }).(pulumi.StringPtrOutput)
 }
 
-// The domain name of the endpoint.
+// (String) The domain name of the endpoint.
 func (o VpcEndpointOutput) EndpointDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.EndpointDomain }).(pulumi.StringOutput)
 }
 
 // The type of the endpoint. Valid values:
 // - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+// - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
 // - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
 func (o VpcEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.EndpointType }).(pulumi.StringOutput)
@@ -567,7 +652,7 @@ func (o VpcEndpointOutput) ProtectedEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.BoolPtrOutput { return v.ProtectedEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since v1.239.0) The region ID of the endpoint.
+// (String, Available since v1.239.0) The region ID of the endpoint.
 func (o VpcEndpointOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -599,7 +684,7 @@ func (o VpcEndpointOutput) ServiceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.ServiceRegionId }).(pulumi.StringOutput)
 }
 
-// The state of the endpoint.
+// (String) The state of the endpoint.
 func (o VpcEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

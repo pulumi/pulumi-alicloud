@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> AppName { get; private set; } = null!;
 
         /// <summary>
-        /// Application type. Currently, only `Supabase` is supported.
+        /// Application type. Supported values:
         /// </summary>
         [Output("appType")]
         public Output<string> AppType { get; private set; } = null!;
@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string> AppName { get; set; } = null!;
 
         /// <summary>
-        /// Application type. Currently, only `Supabase` is supported.
+        /// Application type. Supported values:
         /// </summary>
         [Input("appType", required: true)]
         public Input<string> AppType { get; set; } = null!;
@@ -365,7 +365,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? AppName { get; set; }
 
         /// <summary>
-        /// Application type. Currently, only `Supabase` is supported.
+        /// Application type. Supported values:
         /// </summary>
         [Input("appType")]
         public Input<string>? AppType { get; set; }

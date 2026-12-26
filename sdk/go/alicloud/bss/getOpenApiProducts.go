@@ -14,6 +14,33 @@ import (
 // This data source provides Bss Open Api Product available to the user.[What is Product](https://www.alibabacloud.com/help/en/boa/latest/api-bssopenapi-2017-12-14-queryproductlist)
 //
 // > **NOTE:** Available since v1.195.0.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/bss"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_default, err := bss.GetOpenApiProducts(ctx, &bss.GetOpenApiProductsArgs{
+//				NameRegex: pulumi.StringRef("内容分发网络CDN"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("alicloudBssOpenApiProductExampleId", _default.Products[0].ProductCode)
+//			return nil
+//		})
+//	}
+//
+// ```
 func GetOpenApiProducts(ctx *pulumi.Context, args *GetOpenApiProductsArgs, opts ...pulumi.InvokeOption) (*GetOpenApiProductsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetOpenApiProductsResult
@@ -40,10 +67,10 @@ type GetOpenApiProductsResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Products.
+	// (List) A list of name of Products.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Product Entries. Each element contains the following attributes:
+	// A list of Product Entries.
 	Products []GetOpenApiProductsProduct `pulumi:"products"`
 }
 
@@ -94,7 +121,7 @@ func (o GetOpenApiProductsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOpenApiProductsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Products.
+// (List) A list of name of Products.
 func (o GetOpenApiProductsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOpenApiProductsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -103,7 +130,7 @@ func (o GetOpenApiProductsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOpenApiProductsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Product Entries. Each element contains the following attributes:
+// A list of Product Entries.
 func (o GetOpenApiProductsResultOutput) Products() GetOpenApiProductsProductArrayOutput {
 	return o.ApplyT(func(v GetOpenApiProductsResult) []GetOpenApiProductsProduct { return v.Products }).(GetOpenApiProductsProductArrayOutput)
 }

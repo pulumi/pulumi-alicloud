@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleActionIntegrationConfigResult> ActionIntegrationConfigs;
         /// <summary>
-        /// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        /// (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         /// </summary>
         public readonly string AlertRuleV2Id;
         /// <summary>
-        /// Annotations.
+        /// (Map) Annotations.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Annotations;
         /// <summary>
@@ -30,39 +30,39 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleArmsIntegrationConfigResult> ArmsIntegrationConfigs;
         /// <summary>
-        /// Unified alert condition configuration.
+        /// (List) Unified alert condition configuration. See `ConditionConfig` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigResult> ConditionConfigs;
         /// <summary>
-        /// The alert content template.
+        /// (String) The alert content template.
         /// </summary>
         public readonly string ContentTemplate;
         /// <summary>
-        /// Creation time (read-only), in ISO 8601 format.
+        /// (String) Creation time (read-only), in ISO 8601 format.
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// Unified data source configuration.
+        /// (List) Unified data source configuration. See `DatasourceConfig` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleDatasourceConfigResult> DatasourceConfigs;
         /// <summary>
-        /// Data source type (read-only, derived).
+        /// (String) Data source type (read-only, derived).
         /// </summary>
         public readonly string DatasourceType;
         /// <summary>
-        /// The display name of the alert rule.
+        /// (String) The display name of the alert rule.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// Specifies whether the alert rule is enabled.
+        /// (Bool) Specifies whether to enable ARMS integration.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Labels.
+        /// (Map) Labels.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Labels;
         /// <summary>
@@ -70,43 +70,51 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleNotifyConfigResult> NotifyConfigs;
         /// <summary>
-        /// Notification policy ID (read-only, derived).
+        /// (String) Notification policy ID (read-only, derived).
         /// </summary>
         public readonly string NotifyStrategyId;
         /// <summary>
-        /// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        /// (List, Available since 待发布) Observed resource configuration. See `ObserveResourceConfig` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleObserveResourceConfigResult> ObserveResourceConfigs;
+        /// <summary>
+        /// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
         /// </summary>
         public readonly bool ObserveResourceGlobalScope;
         /// <summary>
-        /// Observable resource type (read-only, derived).
+        /// (String) Observable resource type (read-only, derived).
         /// </summary>
         public readonly string ObserveResourceType;
         /// <summary>
-        /// The partition key.
+        /// (String) The partition key.
         /// </summary>
         public readonly string PartitionKey;
         /// <summary>
-        /// Unified query configuration.
+        /// (List) Unified query configuration. See `QueryConfig` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigResult> QueryConfigs;
+        /// <summary>
+        /// (List, Available since 待发布) Root-cause analysis configuration. See `RcaConfig` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleRcaConfigResult> RcaConfigs;
         /// <summary>
         /// Unified scheduling configuration.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleScheduleConfigResult> ScheduleConfigs;
         /// <summary>
-        /// The severity levels covered by this rule, separated by commas (read-only derived).
+        /// (String) The severity levels covered by this rule, separated by commas (read-only derived).
         /// </summary>
         public readonly string SeverityLevels;
         /// <summary>
-        /// Alert status (read-only).
+        /// (String) Alert status (read-only).
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The update time (read-only), in ISO 8601 format.
+        /// (String) The update time (read-only), in ISO 8601 format.
         /// </summary>
         public readonly string UpdatedAt;
         /// <summary>
-        /// Workspace.
+        /// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
         /// </summary>
         public readonly string Workspace;
 
@@ -142,6 +150,8 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             string notifyStrategyId,
 
+            ImmutableArray<Outputs.GetAlertRulesV2RuleObserveResourceConfigResult> observeResourceConfigs,
+
             bool observeResourceGlobalScope,
 
             string observeResourceType,
@@ -149,6 +159,8 @@ namespace Pulumi.AliCloud.Cms.Outputs
             string partitionKey,
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleQueryConfigResult> queryConfigs,
+
+            ImmutableArray<Outputs.GetAlertRulesV2RuleRcaConfigResult> rcaConfigs,
 
             ImmutableArray<Outputs.GetAlertRulesV2RuleScheduleConfigResult> scheduleConfigs,
 
@@ -175,10 +187,12 @@ namespace Pulumi.AliCloud.Cms.Outputs
             Labels = labels;
             NotifyConfigs = notifyConfigs;
             NotifyStrategyId = notifyStrategyId;
+            ObserveResourceConfigs = observeResourceConfigs;
             ObserveResourceGlobalScope = observeResourceGlobalScope;
             ObserveResourceType = observeResourceType;
             PartitionKey = partitionKey;
             QueryConfigs = queryConfigs;
+            RcaConfigs = rcaConfigs;
             ScheduleConfigs = scheduleConfigs;
             SeverityLevels = severityLevels;
             Status = status;

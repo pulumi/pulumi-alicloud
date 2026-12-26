@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.CR
     public partial class StorageDomainRoutingRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (Int) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.CR
         public Output<ImmutableArray<Outputs.StorageDomainRoutingRuleRoute>> Routes { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Rule.
+        /// (String) The ID of the Rule.
         /// </summary>
         [Output("ruleId")]
         public Output<string> RuleId { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.CR
     public sealed class StorageDomainRoutingRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (Int) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.CR
         }
 
         /// <summary>
-        /// The ID of the Rule.
+        /// (String) The ID of the Rule.
         /// </summary>
         [Input("ruleId")]
         public Input<string>? RuleId { get; set; }

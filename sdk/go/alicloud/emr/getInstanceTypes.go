@@ -14,7 +14,7 @@ import (
 // The `emr.getInstanceTypes` data source provides a collection of ecs
 // instance types available in Alibaba Cloud account when create a emr cluster.
 //
-// > **NOTE:** Available in 1.59.0+
+// > **NOTE:** Available since v1.59.0+.
 //
 // ## Example Usage
 //
@@ -62,9 +62,13 @@ func GetInstanceTypes(ctx *pulumi.Context, args *GetInstanceTypesArgs, opts ...p
 
 // A collection of arguments for invoking getInstanceTypes.
 type GetInstanceTypesArgs struct {
-	// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+	// The cluster type of the EMR cluster instance. Supported values:
+	// - `HADOOP`: Hadoop.
+	// - `KAFKA`: Kafka.
+	// - `ZOOKEEPER`: ZooKeeper.
+	// - `DRUID`: Druid.
 	ClusterType string `pulumi:"clusterType"`
-	// The destination resource of emr cluster instance
+	// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
 	DestinationResource string `pulumi:"destinationResource"`
 	// Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
@@ -72,7 +76,7 @@ type GetInstanceTypesArgs struct {
 	InstanceType *string `pulumi:"instanceType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Whether the current storage disk is local or not.
+	// Whether the current storage disk is local or not. Default Value: `false`.
 	SupportLocalStorage *bool `pulumi:"supportLocalStorage"`
 	// The specific supported node type list.
 	// Possible values may be any one or combination of these: ["MASTER", "CORE", "TASK", "GATEWAY"]
@@ -87,16 +91,16 @@ type GetInstanceTypesResult struct {
 	DestinationResource string `pulumi:"destinationResource"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of emr instance types IDs.
+	// (List) A list of emr instance types IDs.
 	Ids                 []string `pulumi:"ids"`
 	InstanceChargeType  string   `pulumi:"instanceChargeType"`
 	InstanceType        *string  `pulumi:"instanceType"`
 	OutputFile          *string  `pulumi:"outputFile"`
 	SupportLocalStorage *bool    `pulumi:"supportLocalStorage"`
 	SupportNodeTypes    []string `pulumi:"supportNodeTypes"`
-	// A list of emr instance types. Each element contains the following attributes:
+	// A list of emr instance types.
 	Types []GetInstanceTypesType `pulumi:"types"`
-	// The available zone id in Alibaba Cloud account
+	// (String) The available zone id in Alibaba Cloud account
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -107,9 +111,13 @@ func GetInstanceTypesOutput(ctx *pulumi.Context, args GetInstanceTypesOutputArgs
 
 // A collection of arguments for invoking getInstanceTypes.
 type GetInstanceTypesOutputArgs struct {
-	// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+	// The cluster type of the EMR cluster instance. Supported values:
+	// - `HADOOP`: Hadoop.
+	// - `KAFKA`: Kafka.
+	// - `ZOOKEEPER`: ZooKeeper.
+	// - `DRUID`: Druid.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The destination resource of emr cluster instance
+	// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
 	DestinationResource pulumi.StringInput `pulumi:"destinationResource"`
 	// Filter the results by charge type. Valid values: `PrePaid` and `PostPaid`. Default to `PostPaid`.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
@@ -117,7 +125,7 @@ type GetInstanceTypesOutputArgs struct {
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Whether the current storage disk is local or not.
+	// Whether the current storage disk is local or not. Default Value: `false`.
 	SupportLocalStorage pulumi.BoolPtrInput `pulumi:"supportLocalStorage"`
 	// The specific supported node type list.
 	// Possible values may be any one or combination of these: ["MASTER", "CORE", "TASK", "GATEWAY"]
@@ -158,7 +166,7 @@ func (o GetInstanceTypesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of emr instance types IDs.
+// (List) A list of emr instance types IDs.
 func (o GetInstanceTypesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -183,12 +191,12 @@ func (o GetInstanceTypesResultOutput) SupportNodeTypes() pulumi.StringArrayOutpu
 	return o.ApplyT(func(v GetInstanceTypesResult) []string { return v.SupportNodeTypes }).(pulumi.StringArrayOutput)
 }
 
-// A list of emr instance types. Each element contains the following attributes:
+// A list of emr instance types.
 func (o GetInstanceTypesResultOutput) Types() GetInstanceTypesTypeArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) []GetInstanceTypesType { return v.Types }).(GetInstanceTypesTypeArrayOutput)
 }
 
-// The available zone id in Alibaba Cloud account
+// (String) The available zone id in Alibaba Cloud account
 func (o GetInstanceTypesResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypesResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

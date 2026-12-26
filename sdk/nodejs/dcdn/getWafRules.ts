@@ -69,7 +69,7 @@ export interface GetWafRulesResult {
     readonly pageSize?: number;
     readonly queryArgs?: string;
     /**
-     * A list of Waf Rule Entries. Each element contains the following attributes:
+     * A list of Waf Rule Entries.
      */
     readonly wafRules: outputs.dcdn.GetWafRulesWafRule[];
 }

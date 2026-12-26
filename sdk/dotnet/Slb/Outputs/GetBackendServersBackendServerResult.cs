@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetBackendServersBackendServerResult
     {
         /// <summary>
-        /// backend server ID.
+        /// (String) backend server ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Type of the backend server.
+        /// (String) Type of the backend server.
         /// </summary>
         public readonly string ServerType;
         /// <summary>
-        /// Weight associated to the ECS instance.
+        /// (Int) Weight associated to the ECS instance.
         /// </summary>
         public readonly int Weight;
 

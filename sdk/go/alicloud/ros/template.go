@@ -16,7 +16,7 @@ import (
 //
 // For information about ROS Template and how to use it, see [What is Template](https://www.alibabacloud.com/help/en/doc-detail/141851.htm).
 //
-// > **NOTE:** Available in v1.108.0+.
+// > **NOTE:** Available since v1.108.0+.
 //
 // ## Example Usage
 //
@@ -36,7 +36,35 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := ros.NewTemplate(ctx, "example", &ros.TemplateArgs{
 //				TemplateName: pulumi.String("example_value"),
-//				TemplateBody: pulumi.String("    {\n    \\t\\\"ROSTemplateFormatVersion\\\": \\\"2015-09-01\\\"\n    }\n"),
+//				TemplateBody: pulumi.String("{\n \\\"ROSTemplateFormatVersion\\\": \\\"2015-09-01\\\"\n}\n"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// # Rotate old template versions when the version limit is reached
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ros"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := ros.NewTemplate(ctx, "rotate", &ros.TemplateArgs{
+//				TemplateName:   pulumi.String("tf-example-rotate"),
+//				TemplateBody:   pulumi.String("{\n \\\"ROSTemplateFormatVersion\\\": \\\"2015-09-01\\\"\n}\n"),
+//				RotateStrategy: pulumi.String("DeleteOldestNonSharedVersionWhenLimitExceeded"),
 //			})
 //			if err != nil {
 //				return err
@@ -61,13 +89,21 @@ type Template struct {
 
 	// The description of the template. The description can be up to 256 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// A mapping of tags to assign to the resource.
+	// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+	// - `None`: reports an error when the number of template versions reaches the upper limit.
+	// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+	//
+	// > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+	RotateStrategy pulumi.StringPtrOutput `pulumi:"rotateStrategy"`
+	// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
+	// > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody pulumi.StringPtrOutput `pulumi:"templateBody"`
-	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 	TemplateName pulumi.StringOutput `pulumi:"templateName"`
-	// The template url.
+	// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
 	TemplateUrl pulumi.StringPtrOutput `pulumi:"templateUrl"`
 }
 
@@ -106,26 +142,42 @@ func GetTemplate(ctx *pulumi.Context,
 type templateState struct {
 	// The description of the template. The description can be up to 256 characters in length.
 	Description *string `pulumi:"description"`
-	// A mapping of tags to assign to the resource.
+	// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+	// - `None`: reports an error when the number of template versions reaches the upper limit.
+	// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+	//
+	// > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+	RotateStrategy *string `pulumi:"rotateStrategy"`
+	// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
+	// > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
 	Tags map[string]string `pulumi:"tags"`
 	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody *string `pulumi:"templateBody"`
-	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 	TemplateName *string `pulumi:"templateName"`
-	// The template url.
+	// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
 	TemplateUrl *string `pulumi:"templateUrl"`
 }
 
 type TemplateState struct {
 	// The description of the template. The description can be up to 256 characters in length.
 	Description pulumi.StringPtrInput
-	// A mapping of tags to assign to the resource.
+	// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+	// - `None`: reports an error when the number of template versions reaches the upper limit.
+	// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+	//
+	// > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+	RotateStrategy pulumi.StringPtrInput
+	// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
+	// > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
 	Tags pulumi.StringMapInput
 	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody pulumi.StringPtrInput
-	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 	TemplateName pulumi.StringPtrInput
-	// The template url.
+	// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
 	TemplateUrl pulumi.StringPtrInput
 }
 
@@ -142,13 +194,21 @@ func TemplateExists(ctx *pulumi.Context,
 type templateArgs struct {
 	// The description of the template. The description can be up to 256 characters in length.
 	Description *string `pulumi:"description"`
-	// A mapping of tags to assign to the resource.
+	// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+	// - `None`: reports an error when the number of template versions reaches the upper limit.
+	// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+	//
+	// > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+	RotateStrategy *string `pulumi:"rotateStrategy"`
+	// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
+	// > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
 	Tags map[string]string `pulumi:"tags"`
 	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody *string `pulumi:"templateBody"`
-	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 	TemplateName string `pulumi:"templateName"`
-	// The template url.
+	// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
 	TemplateUrl *string `pulumi:"templateUrl"`
 }
 
@@ -156,13 +216,21 @@ type templateArgs struct {
 type TemplateArgs struct {
 	// The description of the template. The description can be up to 256 characters in length.
 	Description pulumi.StringPtrInput
-	// A mapping of tags to assign to the resource.
+	// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+	// - `None`: reports an error when the number of template versions reaches the upper limit.
+	// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+	//
+	// > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+	RotateStrategy pulumi.StringPtrInput
+	// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	//
+	// > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
 	Tags pulumi.StringMapInput
 	// The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
 	TemplateBody pulumi.StringPtrInput
-	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 	TemplateName pulumi.StringInput
-	// The template url.
+	// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
 	TemplateUrl pulumi.StringPtrInput
 }
 
@@ -258,7 +326,18 @@ func (o TemplateOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+// - `None`: reports an error when the number of template versions reaches the upper limit.
+// - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+//
+// > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+func (o TemplateOutput) RotateStrategy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Template) pulumi.StringPtrOutput { return v.RotateStrategy }).(pulumi.StringPtrOutput)
+}
+
+// The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+//
+// > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
 func (o TemplateOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -268,12 +347,12 @@ func (o TemplateOutput) TemplateBody() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringPtrOutput { return v.TemplateBody }).(pulumi.StringPtrOutput)
 }
 
-// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+// The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
 func (o TemplateOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.TemplateName }).(pulumi.StringOutput)
 }
 
-// The template url.
+// The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `templateBody` and `templateUrl` parameters, but you cannot specify both of them.
 func (o TemplateOutput) TemplateUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringPtrOutput { return v.TemplateUrl }).(pulumi.StringPtrOutput)
 }

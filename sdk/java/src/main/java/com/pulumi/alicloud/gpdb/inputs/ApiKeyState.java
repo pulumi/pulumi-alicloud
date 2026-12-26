@@ -32,14 +32,14 @@ public final class ApiKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the API key.
+     * (String) The ID of the API key.
      * 
      */
     @Import(name="keyId")
     private @Nullable Output<String> keyId;
 
     /**
-     * @return The ID of the API key.
+     * @return (String) The ID of the API key.
      * 
      */
     public Optional<Output<String>> keyId() {
@@ -141,7 +141,7 @@ public final class ApiKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyId The ID of the API key.
+         * @param keyId (String) The ID of the API key.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class ApiKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyId The ID of the API key.
+         * @param keyId (String) The ID of the API key.
          * 
          * @return builder
          * 

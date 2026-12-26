@@ -19,14 +19,14 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
     public static final InstanceDataNodeConfigurationArgs Empty = new InstanceDataNodeConfigurationArgs();
 
     /**
-     * Number of data nodes. Valid values: 2 to 50.
+     * Number of data nodes. Valid values: `2` to `50`.
      * 
      */
     @Import(name="amount")
     private @Nullable Output<Integer> amount;
 
     /**
-     * @return Number of data nodes. Valid values: 2 to 50.
+     * @return Number of data nodes. Valid values: `2` to `50`.
      * 
      */
     public Optional<Output<Integer>> amount() {
@@ -87,14 +87,14 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
     }
 
     /**
-     * Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+     * Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
      * 
      */
     @Import(name="performanceLevel")
     private @Nullable Output<String> performanceLevel;
 
     /**
-     * @return Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+     * @return Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
      * 
      */
     public Optional<Output<String>> performanceLevel() {
@@ -102,14 +102,14 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
     }
 
     /**
-     * Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+     * Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
      * 
      */
     @Import(name="spec", required=true)
     private Output<String> spec;
 
     /**
-     * @return Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+     * @return Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
      * 
      */
     public Output<String> spec() {
@@ -146,7 +146,7 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param amount Number of data nodes. Valid values: 2 to 50.
+         * @param amount Number of data nodes. Valid values: `2` to `50`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param amount Number of data nodes. Valid values: 2 to 50.
+         * @param amount Number of data nodes. Valid values: `2` to `50`.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param performanceLevel Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+         * @param performanceLevel Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param performanceLevel Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+         * @param performanceLevel Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param spec Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+         * @param spec Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class InstanceDataNodeConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param spec Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+         * @param spec Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
          * 
          * @return builder
          * 

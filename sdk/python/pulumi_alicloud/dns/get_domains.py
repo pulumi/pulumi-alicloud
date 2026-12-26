@@ -87,7 +87,7 @@ class GetDomainsResult:
     @pulumi.getter(name="aliDomain")
     def ali_domain(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether the domain is an Alibaba Cloud domain.
+        (Bool) Indicates whether the domain is an Alibaba Cloud domain.
         """
         return pulumi.get(self, "ali_domain")
 
@@ -100,7 +100,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
         """
-        A list of domains. Each element contains the following attributes:
+        A list of domains.
         """
         return pulumi.get(self, "domains")
 
@@ -113,7 +113,7 @@ class GetDomainsResult:
     @pulumi.getter(name="groupId")
     def group_id(self) -> Optional[_builtins.str]:
         """
-        Id of group that contains the domain.
+        (String) Id of group that contains the domain.
         """
         return pulumi.get(self, "group_id")
 
@@ -134,7 +134,7 @@ class GetDomainsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of domain IDs.
+        (List) A list of domain IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -142,7 +142,7 @@ class GetDomainsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        Cloud analysis product ID of the domain.
+        (String) Cloud analysis product ID of the domain.
         """
         return pulumi.get(self, "instance_id")
 
@@ -160,7 +160,7 @@ class GetDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of domain names.
+        (List) A list of domain names.
         """
         return pulumi.get(self, "names")
 
@@ -173,7 +173,7 @@ class GetDomainsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The Id of resource group which the dns belongs.
+        (String) The Id of resource group which the dns belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -190,13 +190,16 @@ class GetDomainsResult:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        (Map) The tags of the domain.
+        """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="versionCode")
     def version_code(self) -> Optional[_builtins.str]:
         """
-        Cloud resolution version ID.
+        (String) Cloud resolution version ID.
         """
         return pulumi.get(self, "version_code")
 
@@ -262,6 +265,7 @@ def get_domains(ali_domain: Optional[_builtins.bool] = None,
 
     :param _builtins.bool ali_domain: Specifies whether the domain is from Alibaba Cloud or not.
     :param _builtins.str domain_name_regex: A regex string to filter results by the domain name.
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param _builtins.str group_id: Domain group ID, if not filled, the default is all groups.
     :param _builtins.str group_name_regex: A regex string to filter results by the group name.
     :param Sequence[_builtins.str] ids: A list of domain IDs.
@@ -348,6 +352,7 @@ def get_domains_output(ali_domain: pulumi.Input[Optional[_builtins.bool]] = None
 
     :param _builtins.bool ali_domain: Specifies whether the domain is from Alibaba Cloud or not.
     :param _builtins.str domain_name_regex: A regex string to filter results by the domain name.
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param _builtins.str group_id: Domain group ID, if not filled, the default is all groups.
     :param _builtins.str group_name_regex: A regex string to filter results by the group name.
     :param Sequence[_builtins.str] ids: A list of domain IDs.

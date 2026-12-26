@@ -17,14 +17,14 @@ public final class TemplateApplicationsQuotaApplicationDetailPeriodArgs extends 
     public static final TemplateApplicationsQuotaApplicationDetailPeriodArgs Empty = new TemplateApplicationsQuotaApplicationDetailPeriodArgs();
 
     /**
-     * Quota calculation cycle unit.
+     * (String) Quota calculation cycle unit.
      * 
      */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
     /**
-     * @return Quota calculation cycle unit.
+     * @return (String) Quota calculation cycle unit.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -32,14 +32,14 @@ public final class TemplateApplicationsQuotaApplicationDetailPeriodArgs extends 
     }
 
     /**
-     * The quota calculation period value.
+     * (Int) The quota calculation period value.
      * 
      */
     @Import(name="periodValue")
     private @Nullable Output<Integer> periodValue;
 
     /**
-     * @return The quota calculation period value.
+     * @return (Int) The quota calculation period value.
      * 
      */
     public Optional<Output<Integer>> periodValue() {
@@ -72,7 +72,7 @@ public final class TemplateApplicationsQuotaApplicationDetailPeriodArgs extends 
         }
 
         /**
-         * @param periodUnit Quota calculation cycle unit.
+         * @param periodUnit (String) Quota calculation cycle unit.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class TemplateApplicationsQuotaApplicationDetailPeriodArgs extends 
         }
 
         /**
-         * @param periodUnit Quota calculation cycle unit.
+         * @param periodUnit (String) Quota calculation cycle unit.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class TemplateApplicationsQuotaApplicationDetailPeriodArgs extends 
         }
 
         /**
-         * @param periodValue The quota calculation period value.
+         * @param periodValue (Int) The quota calculation period value.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class TemplateApplicationsQuotaApplicationDetailPeriodArgs extends 
         }
 
         /**
-         * @param periodValue The quota calculation period value.
+         * @param periodValue (Int) The quota calculation period value.
          * 
          * @return builder
          * 

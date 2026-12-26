@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type StudioApplicationInstance struct {
-	// The resource ID in terraform of Application.
+	// The id of the instance.
 	Id *string `pulumi:"id"`
 	// The name of the instance.
 	NodeName *string `pulumi:"nodeName"`
@@ -34,7 +34,7 @@ type StudioApplicationInstanceInput interface {
 }
 
 type StudioApplicationInstanceArgs struct {
-	// The resource ID in terraform of Application.
+	// The id of the instance.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// The name of the instance.
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
@@ -93,7 +93,7 @@ func (o StudioApplicationInstanceOutput) ToStudioApplicationInstanceOutputWithCo
 	return o
 }
 
-// The resource ID in terraform of Application.
+// The id of the instance.
 func (o StudioApplicationInstanceOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StudioApplicationInstance) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
@@ -129,21 +129,21 @@ func (o StudioApplicationInstanceArrayOutput) Index(i pulumi.IntInput) StudioApp
 }
 
 type GetStudioApplicationsApplication struct {
-	// The ID of the Application.
+	// (String) The ID of the Application.
 	ApplicationId string `pulumi:"applicationId"`
-	// The name of the Application.
+	// (String) The name of the Application.
 	ApplicationName string `pulumi:"applicationName"`
-	// The creation time of the Application.
+	// (String) The creation time of the Application.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Application.
+	// (String) The ID of the Application.
 	Id string `pulumi:"id"`
-	// The image url of the Application.
+	// (String) The image url of the Application.
 	ImageUrl string `pulumi:"imageUrl"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// The status of the Application. Valid values: `success`, `release`.
 	Status string `pulumi:"status"`
-	// (Deprecated) The topo url of the Application.
+	// (Deprecated, String) The topo url of the Application.
 	//
 	// Deprecated: Field 'topo_url' has been deprecated and it is no longer returned by the server.
 	TopoUrl string `pulumi:"topoUrl"`
@@ -161,21 +161,21 @@ type GetStudioApplicationsApplicationInput interface {
 }
 
 type GetStudioApplicationsApplicationArgs struct {
-	// The ID of the Application.
+	// (String) The ID of the Application.
 	ApplicationId pulumi.StringInput `pulumi:"applicationId"`
-	// The name of the Application.
+	// (String) The name of the Application.
 	ApplicationName pulumi.StringInput `pulumi:"applicationName"`
-	// The creation time of the Application.
+	// (String) The creation time of the Application.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Application.
+	// (String) The ID of the Application.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The image url of the Application.
+	// (String) The image url of the Application.
 	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// The status of the Application. Valid values: `success`, `release`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// (Deprecated) The topo url of the Application.
+	// (Deprecated, String) The topo url of the Application.
 	//
 	// Deprecated: Field 'topo_url' has been deprecated and it is no longer returned by the server.
 	TopoUrl pulumi.StringInput `pulumi:"topoUrl"`
@@ -232,27 +232,27 @@ func (o GetStudioApplicationsApplicationOutput) ToGetStudioApplicationsApplicati
 	return o
 }
 
-// The ID of the Application.
+// (String) The ID of the Application.
 func (o GetStudioApplicationsApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStudioApplicationsApplication) string { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
-// The name of the Application.
+// (String) The name of the Application.
 func (o GetStudioApplicationsApplicationOutput) ApplicationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStudioApplicationsApplication) string { return v.ApplicationName }).(pulumi.StringOutput)
 }
 
-// The creation time of the Application.
+// (String) The creation time of the Application.
 func (o GetStudioApplicationsApplicationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStudioApplicationsApplication) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Application.
+// (String) The ID of the Application.
 func (o GetStudioApplicationsApplicationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStudioApplicationsApplication) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The image url of the Application.
+// (String) The image url of the Application.
 func (o GetStudioApplicationsApplicationOutput) ImageUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStudioApplicationsApplication) string { return v.ImageUrl }).(pulumi.StringOutput)
 }
@@ -267,7 +267,7 @@ func (o GetStudioApplicationsApplicationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStudioApplicationsApplication) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Deprecated) The topo url of the Application.
+// (Deprecated, String) The topo url of the Application.
 //
 // Deprecated: Field 'topo_url' has been deprecated and it is no longer returned by the server.
 func (o GetStudioApplicationsApplicationOutput) TopoUrl() pulumi.StringOutput {

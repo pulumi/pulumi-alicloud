@@ -46,14 +46,14 @@ public final class HdMonitorRegionConfigState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of the region in which the resource resides.
+     * (String) The ID of the region in which the resource resides.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region in which the resource resides.
+     * @return (String) The ID of the region in which the resource resides.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -129,7 +129,7 @@ public final class HdMonitorRegionConfigState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param regionId The ID of the region in which the resource resides.
+         * @param regionId (String) The ID of the region in which the resource resides.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class HdMonitorRegionConfigState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param regionId The ID of the region in which the resource resides.
+         * @param regionId (String) The ID of the region in which the resource resides.
          * 
          * @return builder
          * 

@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseAccountResult> Accounts;
         /// <summary>
-        /// The character set name of database.
+        /// (String) The character set name of database.
         /// </summary>
         public readonly string CharacterSetName;
         /// <summary>
-        /// Database description.
+        /// (String) Database description.
         /// </summary>
         public readonly string DbDescription;
         /// <summary>
-        /// Database name.
+        /// (String) Database name.
         /// </summary>
         public readonly string DbName;
         /// <summary>
-        /// The status of database.
+        /// (String) The status of database.
         /// </summary>
         public readonly string DbStatus;
         /// <summary>
-        /// The engine of database.
+        /// (String) The engine of database.
         /// </summary>
         public readonly string Engine;
 

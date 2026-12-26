@@ -79,7 +79,7 @@ import (
 type SchedulerRule struct {
 	pulumi.CustomResourceState
 
-	// The cname is the traffic scheduler corresponding to rules.
+	// (String) The cname is the traffic scheduler corresponding to rules.
 	Cname pulumi.StringOutput `pulumi:"cname"`
 	// The scheduling rule for the Global Accelerator instance that interacts with Anti-DDoS Pro or Anti-DDoS Premium.
 	Param pulumi.StringPtrOutput `pulumi:"param"`
@@ -135,7 +135,7 @@ func GetSchedulerRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SchedulerRule resources.
 type schedulerRuleState struct {
-	// The cname is the traffic scheduler corresponding to rules.
+	// (String) The cname is the traffic scheduler corresponding to rules.
 	Cname *string `pulumi:"cname"`
 	// The scheduling rule for the Global Accelerator instance that interacts with Anti-DDoS Pro or Anti-DDoS Premium.
 	Param *string `pulumi:"param"`
@@ -153,7 +153,7 @@ type schedulerRuleState struct {
 }
 
 type SchedulerRuleState struct {
-	// The cname is the traffic scheduler corresponding to rules.
+	// (String) The cname is the traffic scheduler corresponding to rules.
 	Cname pulumi.StringPtrInput
 	// The scheduling rule for the Global Accelerator instance that interacts with Anti-DDoS Pro or Anti-DDoS Premium.
 	Param pulumi.StringPtrInput
@@ -300,7 +300,7 @@ func (o SchedulerRuleOutput) ToSchedulerRuleOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The cname is the traffic scheduler corresponding to rules.
+// (String) The cname is the traffic scheduler corresponding to rules.
 func (o SchedulerRuleOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v *SchedulerRule) pulumi.StringOutput { return v.Cname }).(pulumi.StringOutput)
 }

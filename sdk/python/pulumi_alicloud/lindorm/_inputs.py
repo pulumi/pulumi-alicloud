@@ -31,6 +31,7 @@ class InstanceV2EngineListArgsDict(TypedDict):
     Engine
 
     Enumeration value:
+
     - `TABLE`: Wide table engine
     - `TSDB`: Time series Engine
     - `LSEARCH`: Search engine
@@ -49,11 +50,11 @@ class InstanceV2EngineListArgsDict(TypedDict):
     """
     is_last_version: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether it is the latest version
+    (Bool) Whether it is the latest version
     """
     latest_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Latest Version
+    (String) Latest Version
     """
     node_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['InstanceV2EngineListNodeGroupArgsDict']]]]]
     """
@@ -61,7 +62,7 @@ class InstanceV2EngineListArgsDict(TypedDict):
     """
     version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Engine Version
+    (String) Engine Version
     """
 
 @pulumi.input_type
@@ -77,6 +78,7 @@ class InstanceV2EngineListArgs:
         :param pulumi.Input[_builtins.str] engine_type: Engine
                
                Enumeration value:
+               
                - `TABLE`: Wide table engine
                - `TSDB`: Time series Engine
                - `LSEARCH`: Search engine
@@ -89,10 +91,10 @@ class InstanceV2EngineListArgs:
                - `LROW`: Wide table Engine 3.0
                - `LSTREAM`: Stream engine
         :param pulumi.Input[Sequence[pulumi.Input['InstanceV2EngineListConnectAddressListArgs']]] connect_address_lists: Connect Address List
-        :param pulumi.Input[_builtins.bool] is_last_version: Whether it is the latest version
-        :param pulumi.Input[_builtins.str] latest_version: Latest Version
+        :param pulumi.Input[_builtins.bool] is_last_version: (Bool) Whether it is the latest version
+        :param pulumi.Input[_builtins.str] latest_version: (String) Latest Version
         :param pulumi.Input[Sequence[pulumi.Input['InstanceV2EngineListNodeGroupArgs']]] node_groups: Node Group List See `node_group` below.
-        :param pulumi.Input[_builtins.str] version: Engine Version
+        :param pulumi.Input[_builtins.str] version: (String) Engine Version
         """
         pulumi.set(__self__, "engine_type", engine_type)
         if connect_address_lists is not None:
@@ -113,6 +115,7 @@ class InstanceV2EngineListArgs:
         Engine
 
         Enumeration value:
+
         - `TABLE`: Wide table engine
         - `TSDB`: Time series Engine
         - `LSEARCH`: Search engine
@@ -147,7 +150,7 @@ class InstanceV2EngineListArgs:
     @pulumi.getter(name="isLastVersion")
     def is_last_version(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether it is the latest version
+        (Bool) Whether it is the latest version
         """
         return pulumi.get(self, "is_last_version")
 
@@ -159,7 +162,7 @@ class InstanceV2EngineListArgs:
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Latest Version
+        (String) Latest Version
         """
         return pulumi.get(self, "latest_version")
 
@@ -183,7 +186,7 @@ class InstanceV2EngineListArgs:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Engine Version
+        (String) Engine Version
         """
         return pulumi.get(self, "version")
 
@@ -195,15 +198,15 @@ class InstanceV2EngineListArgs:
 class InstanceV2EngineListConnectAddressListArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Connect Address
+    (String) Connect Address
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Connect Port
+    (String) Connect Port
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Connect Type:
+    (String) Connect Type:
     """
 
 @pulumi.input_type
@@ -213,9 +216,9 @@ class InstanceV2EngineListConnectAddressListArgs:
                  port: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: Connect Address
-        :param pulumi.Input[_builtins.str] port: Connect Port
-        :param pulumi.Input[_builtins.str] type: Connect Type:
+        :param pulumi.Input[_builtins.str] address: (String) Connect Address
+        :param pulumi.Input[_builtins.str] port: (String) Connect Port
+        :param pulumi.Input[_builtins.str] type: (String) Connect Type:
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -228,7 +231,7 @@ class InstanceV2EngineListConnectAddressListArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connect Address
+        (String) Connect Address
         """
         return pulumi.get(self, "address")
 
@@ -240,7 +243,7 @@ class InstanceV2EngineListConnectAddressListArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connect Port
+        (String) Connect Port
         """
         return pulumi.get(self, "port")
 
@@ -252,7 +255,7 @@ class InstanceV2EngineListConnectAddressListArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connect Type:
+        (String) Connect Type:
         """
         return pulumi.get(self, "type")
 
@@ -311,19 +314,19 @@ class InstanceV2EngineListNodeGroupArgsDict(TypedDict):
     """
     category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Node Type
+    (String) Node Type
     """
     cpu_core_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of CPU cores
+    (Int) Number of CPU cores
     """
     enable_attach_local_disk: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to mount  local cloud disks
+    (Bool) Whether to mount  local cloud disks
     """
     memory_size_gi_b: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Node memory size
+    (Int) Node memory size
     """
     node_disk_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -335,11 +338,11 @@ class InstanceV2EngineListNodeGroupArgsDict(TypedDict):
     """
     spec_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Spec Id
+    (String) Spec Id
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Node Status
+    (String) Node Status
     """
 
 @pulumi.input_type
@@ -395,14 +398,14 @@ class InstanceV2EngineListNodeGroupArgs:
                - **lindorm.i2.4xlarge**, 16 cores 128GB(I2)
                - **lindorm.i2.8xlarge**, 32 cores 256GB(I2)
         :param pulumi.Input[_builtins.str] resource_group_name: Resource group name
-        :param pulumi.Input[_builtins.str] category: Node Type
-        :param pulumi.Input[_builtins.int] cpu_core_count: Number of CPU cores
-        :param pulumi.Input[_builtins.bool] enable_attach_local_disk: Whether to mount  local cloud disks
-        :param pulumi.Input[_builtins.int] memory_size_gi_b: Node memory size
+        :param pulumi.Input[_builtins.str] category: (String) Node Type
+        :param pulumi.Input[_builtins.int] cpu_core_count: (Int) Number of CPU cores
+        :param pulumi.Input[_builtins.bool] enable_attach_local_disk: (Bool) Whether to mount  local cloud disks
+        :param pulumi.Input[_builtins.int] memory_size_gi_b: (Int) Node memory size
         :param pulumi.Input[_builtins.int] node_disk_size: Local cloud disk storage capacity
         :param pulumi.Input[_builtins.str] node_disk_type: Node Disk Type
-        :param pulumi.Input[_builtins.str] spec_id: Spec Id
-        :param pulumi.Input[_builtins.str] status: Node Status
+        :param pulumi.Input[_builtins.str] spec_id: (String) Spec Id
+        :param pulumi.Input[_builtins.str] status: (String) Node Status
         """
         pulumi.set(__self__, "node_count", node_count)
         pulumi.set(__self__, "node_spec", node_spec)
@@ -499,7 +502,7 @@ class InstanceV2EngineListNodeGroupArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Node Type
+        (String) Node Type
         """
         return pulumi.get(self, "category")
 
@@ -511,7 +514,7 @@ class InstanceV2EngineListNodeGroupArgs:
     @pulumi.getter(name="cpuCoreCount")
     def cpu_core_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of CPU cores
+        (Int) Number of CPU cores
         """
         return pulumi.get(self, "cpu_core_count")
 
@@ -523,7 +526,7 @@ class InstanceV2EngineListNodeGroupArgs:
     @pulumi.getter(name="enableAttachLocalDisk")
     def enable_attach_local_disk(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mount  local cloud disks
+        (Bool) Whether to mount  local cloud disks
         """
         return pulumi.get(self, "enable_attach_local_disk")
 
@@ -535,7 +538,7 @@ class InstanceV2EngineListNodeGroupArgs:
     @pulumi.getter(name="memorySizeGiB")
     def memory_size_gi_b(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Node memory size
+        (Int) Node memory size
         """
         return pulumi.get(self, "memory_size_gi_b")
 
@@ -571,7 +574,7 @@ class InstanceV2EngineListNodeGroupArgs:
     @pulumi.getter(name="specId")
     def spec_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Spec Id
+        (String) Spec Id
         """
         return pulumi.get(self, "spec_id")
 
@@ -583,7 +586,7 @@ class InstanceV2EngineListNodeGroupArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Node Status
+        (String) Node Status
         """
         return pulumi.get(self, "status")
 

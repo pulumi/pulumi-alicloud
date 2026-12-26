@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCustomRoutingEndpointsResult {
     /**
-     * @return The ID of the GA instance with which the endpoint is associated.
+     * @return (String) The ID of the GA instance with which the endpoint is associated.
      * 
      */
     private String acceleratorId;
     /**
-     * @return A list of Custom Routing Endpoints. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoints.
      * 
      */
     private List<GetCustomRoutingEndpointsCustomRoutingEndpoint> customRoutingEndpoints;
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     private @Nullable String endpointGroupId;
@@ -37,7 +37,7 @@ public final class GetCustomRoutingEndpointsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the listener with which the endpoint is associated.
+     * @return (String) The ID of the listener with which the endpoint is associated.
      * 
      */
     private @Nullable String listenerId;
@@ -47,21 +47,21 @@ public final class GetCustomRoutingEndpointsResult {
 
     private GetCustomRoutingEndpointsResult() {}
     /**
-     * @return The ID of the GA instance with which the endpoint is associated.
+     * @return (String) The ID of the GA instance with which the endpoint is associated.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return A list of Custom Routing Endpoints. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoints.
      * 
      */
     public List<GetCustomRoutingEndpointsCustomRoutingEndpoint> customRoutingEndpoints() {
         return this.customRoutingEndpoints;
     }
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     public Optional<String> endpointGroupId() {
@@ -78,7 +78,7 @@ public final class GetCustomRoutingEndpointsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the listener with which the endpoint is associated.
+     * @return (String) The ID of the listener with which the endpoint is associated.
      * 
      */
     public Optional<String> listenerId() {

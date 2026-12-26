@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEtlsEtlConfigurationSink {
     /**
-     * @return Write Result Set.
+     * @return (List) Write Result Set.
      * 
      */
     private List<String> datasets;
     /**
-     * @return The endpoint of the region where the target Project is located.
+     * @return (String) The endpoint of the region where the target Project is located.
      * 
      */
     private String endpoint;
@@ -27,7 +27,7 @@ public final class GetEtlsEtlConfigurationSink {
      */
     private String logstore;
     /**
-     * @return Output Destination Name.
+     * @return (String) Output Destination Name.
      * 
      */
     private String name;
@@ -37,21 +37,21 @@ public final class GetEtlsEtlConfigurationSink {
      */
     private String project;
     /**
-     * @return The ARN role that authorizes writing to the target Logstore.
+     * @return (String) The ARN role that authorizes writing to the target Logstore.
      * 
      */
     private String roleArn;
 
     private GetEtlsEtlConfigurationSink() {}
     /**
-     * @return Write Result Set.
+     * @return (List) Write Result Set.
      * 
      */
     public List<String> datasets() {
         return this.datasets;
     }
     /**
-     * @return The endpoint of the region where the target Project is located.
+     * @return (String) The endpoint of the region where the target Project is located.
      * 
      */
     public String endpoint() {
@@ -65,7 +65,7 @@ public final class GetEtlsEtlConfigurationSink {
         return this.logstore;
     }
     /**
-     * @return Output Destination Name.
+     * @return (String) Output Destination Name.
      * 
      */
     public String name() {
@@ -79,7 +79,7 @@ public final class GetEtlsEtlConfigurationSink {
         return this.project;
     }
     /**
-     * @return The ARN role that authorizes writing to the target Logstore.
+     * @return (String) The ARN role that authorizes writing to the target Logstore.
      * 
      */
     public String roleArn() {

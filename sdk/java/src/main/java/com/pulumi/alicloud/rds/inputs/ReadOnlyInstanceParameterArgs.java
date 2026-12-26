@@ -32,12 +32,16 @@ public final class ReadOnlyInstanceParameterArgs extends com.pulumi.resources.Re
     /**
      * The parameter value.
      * 
+     * &gt; **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance&#39;s parameter &#39;&lt;name&gt;&#39; requires setting &#39;force_restart = true&#39;.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
+     * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
      * @return The parameter value.
+     * 
+     * &gt; **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance&#39;s parameter &#39;&lt;name&gt;&#39; requires setting &#39;force_restart = true&#39;.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
      * 
      */
     public Output<String> value() {
@@ -93,6 +97,8 @@ public final class ReadOnlyInstanceParameterArgs extends com.pulumi.resources.Re
         /**
          * @param value The parameter value.
          * 
+         * &gt; **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance&#39;s parameter &#39;&lt;name&gt;&#39; requires setting &#39;force_restart = true&#39;.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
+         * 
          * @return builder
          * 
          */
@@ -103,6 +109,8 @@ public final class ReadOnlyInstanceParameterArgs extends com.pulumi.resources.Re
 
         /**
          * @param value The parameter value.
+         * 
+         * &gt; **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance&#39;s parameter &#39;&lt;name&gt;&#39; requires setting &#39;force_restart = true&#39;.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
          * 
          * @return builder
          * 

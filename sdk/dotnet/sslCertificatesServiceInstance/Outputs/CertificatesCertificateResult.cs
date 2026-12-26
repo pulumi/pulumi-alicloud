@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance.Outputs
     public sealed class CertificatesCertificateResult
     {
         /// <summary>
-        /// The encryption algorithm of the certificate.
+        /// (String) The encryption algorithm of the certificate.
         /// </summary>
         public readonly string Algorithm;
         /// <summary>
-        /// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        /// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         /// </summary>
         public readonly string CertIdentifier;
         /// <summary>
-        /// The ID of the certificate.
+        /// (Int) The ID of the certificate.
         /// </summary>
         public readonly int CertificateId;
         /// <summary>
-        /// The name of the certificate.
+        /// (String) The name of the certificate.
         /// </summary>
         public readonly string CertificateName;
         /// <summary>
@@ -38,23 +38,23 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance.Outputs
         /// </summary>
         public readonly string CertificateStatus;
         /// <summary>
-        /// The common name of the certificate.
+        /// (String) The common name of the certificate.
         /// </summary>
         public readonly string CommonName;
         /// <summary>
-        /// All domain names covered by the certificate, separated by commas.
+        /// (String) All domain names covered by the certificate, separated by commas.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// Indicates whether the private key of the certificate is held on the server side.
+        /// (Bool) Indicates whether the private key of the certificate is held on the server side.
         /// </summary>
         public readonly bool ExistPrivateKey;
         /// <summary>
-        /// The public key fingerprint of the certificate.
+        /// (String) The public key fingerprint of the certificate.
         /// </summary>
         public readonly string FingerPrint;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (Int) The ID of the resource supplied above.
         /// </summary>
         public readonly int Id;
         /// <summary>
@@ -62,19 +62,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceInstance.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The certificate authority that issued the certificate.
+        /// (String) The certificate authority that issued the certificate.
         /// </summary>
         public readonly string Issuer;
         /// <summary>
-        /// The key length of the certificate algorithm.
+        /// (Int) The key length of the certificate algorithm.
         /// </summary>
         public readonly int KeySize;
         /// <summary>
-        /// The end of the certificate validity period.
+        /// (Int) The end of the certificate validity period.
         /// </summary>
         public readonly int NotAfter;
         /// <summary>
-        /// The start of the certificate validity period.
+        /// (Int) The start of the certificate validity period.
         /// </summary>
         public readonly int NotBefore;
 

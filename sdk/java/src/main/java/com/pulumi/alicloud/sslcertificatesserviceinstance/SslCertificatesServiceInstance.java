@@ -93,7 +93,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:sslcertificatesserviceinstance/sslCertificatesServiceInstance:SslCertificatesServiceInstance")
 public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomResource {
     /**
-     * Specifies whether to enable managed renewal.
+     * Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      * 
@@ -104,7 +104,7 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
     private Output<String> autoReissue;
 
     /**
-     * @return Specifies whether to enable managed renewal.
+     * @return Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      * 
@@ -115,56 +115,56 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.autoReissue;
     }
     /**
-     * Average waiting time for issuing a certificate of this specification, in seconds.
+     * (String) Average waiting time for issuing a certificate of this specification, in seconds.
      * 
      */
     @Export(name="averageWaitingTime", refs={String.class}, tree="[0]")
     private Output<String> averageWaitingTime;
 
     /**
-     * @return Average waiting time for issuing a certificate of this specification, in seconds.
+     * @return (String) Average waiting time for issuing a certificate of this specification, in seconds.
      * 
      */
     public Output<String> averageWaitingTime() {
         return this.averageWaitingTime;
     }
     /**
-     * The certificate brand.
+     * (String) The certificate brand.
      * 
      */
     @Export(name="brand", refs={String.class}, tree="[0]")
     private Output<String> brand;
 
     /**
-     * @return The certificate brand.
+     * @return (String) The certificate brand.
      * 
      */
     public Output<String> brand() {
         return this.brand;
     }
     /**
-     * The type of the certificate.
+     * (String) The type of the certificate.
      * 
      */
     @Export(name="certificateType", refs={String.class}, tree="[0]")
     private Output<String> certificateType;
 
     /**
-     * @return The type of the certificate.
+     * @return (String) The type of the certificate.
      * 
      */
     public Output<String> certificateType() {
         return this.certificateType;
     }
     /**
-     * The city of the address recorded on the instance.
+     * (String) The city of the address recorded on the instance.
      * 
      */
     @Export(name="city", refs={String.class}, tree="[0]")
     private Output<String> city;
 
     /**
-     * @return The city of the address recorded on the instance.
+     * @return (String) The city of the address recorded on the instance.
      * 
      */
     public Output<String> city() {
@@ -267,21 +267,21 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.domain;
     }
     /**
-     * The number of single domain names included in the instance.
+     * (Int) The number of single domain names included in the instance.
      * 
      */
     @Export(name="fullDomainCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> fullDomainCount;
 
     /**
-     * @return The number of single domain names included in the instance.
+     * @return (Int) The number of single domain names included in the instance.
      * 
      */
     public Output<Integer> fullDomainCount() {
         return this.fullDomainCount;
     }
     /**
-     * The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      * 
@@ -290,7 +290,7 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
     private Output<String> generateCsrMethod;
 
     /**
-     * @return The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * @return The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      * 
@@ -299,14 +299,14 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.generateCsrMethod;
     }
     /**
-     * Instance expiration time, a UNIX timestamp in seconds.
+     * (Int) Instance expiration time, a UNIX timestamp in seconds.
      * 
      */
     @Export(name="instanceEndTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceEndTime;
 
     /**
-     * @return Instance expiration time, a UNIX timestamp in seconds.
+     * @return (Int) Instance expiration time, a UNIX timestamp in seconds.
      * 
      */
     public Output<Integer> instanceEndTime() {
@@ -327,35 +327,35 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.instanceName;
     }
     /**
-     * Instance start time, a UNIX timestamp in seconds.
+     * (Int) Instance start time, a UNIX timestamp in seconds.
      * 
      */
     @Export(name="instanceStartTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceStartTime;
 
     /**
-     * @return Instance start time, a UNIX timestamp in seconds.
+     * @return (Int) Instance start time, a UNIX timestamp in seconds.
      * 
      */
     public Output<Integer> instanceStartTime() {
         return this.instanceStartTime;
     }
     /**
-     * The instance type.
+     * (String) The instance type.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return The instance type.
+     * @return (String) The instance type.
      * 
      */
     public Output<String> instanceType() {
         return this.instanceType;
     }
     /**
-     * The certificate algorithm. Default value: RSA_2048.
+     * The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -367,7 +367,7 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
     private Output<String> keyAlgorithm;
 
     /**
-     * @return The certificate algorithm. Default value: RSA_2048.
+     * @return The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -379,28 +379,28 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.keyAlgorithm;
     }
     /**
-     * Order end time, a UNIX timestamp in seconds.
+     * (Int) Order end time, a UNIX timestamp in seconds.
      * 
      */
     @Export(name="orderEndTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> orderEndTime;
 
     /**
-     * @return Order end time, a UNIX timestamp in seconds.
+     * @return (Int) Order end time, a UNIX timestamp in seconds.
      * 
      */
     public Output<Integer> orderEndTime() {
         return this.orderEndTime;
     }
     /**
-     * Order start time, a UNIX timestamp in seconds.
+     * (Int) Order start time, a UNIX timestamp in seconds.
      * 
      */
     @Export(name="orderStartTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> orderStartTime;
 
     /**
-     * @return Order start time, a UNIX timestamp in seconds.
+     * @return (Int) Order start time, a UNIX timestamp in seconds.
      * 
      */
     public Output<Integer> orderStartTime() {
@@ -448,7 +448,7 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      * 
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      * 
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      * 
@@ -464,7 +464,7 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      * 
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      * 
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      * 
@@ -493,14 +493,14 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.productType;
     }
     /**
-     * The province or region of the address recorded on the instance.
+     * (String) The province or region of the address recorded on the instance.
      * 
      */
     @Export(name="province", refs={String.class}, tree="[0]")
     private Output<String> province;
 
     /**
-     * @return The province or region of the address recorded on the instance.
+     * @return (String) The province or region of the address recorded on the instance.
      * 
      */
     public Output<String> province() {
@@ -521,28 +521,28 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.resourceGroupId;
     }
     /**
-     * The specification of the purchased instance.
+     * (String) The specification of the purchased instance.
      * 
      */
     @Export(name="spec", refs={String.class}, tree="[0]")
     private Output<String> spec;
 
     /**
-     * @return The specification of the purchased instance.
+     * @return (String) The specification of the purchased instance.
      * 
      */
     public Output<String> spec() {
         return this.spec;
     }
     /**
-     * The instance status.
+     * (String) The instance status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Output<String> status() {
@@ -563,21 +563,21 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return Codegen.optional(this.tags);
     }
     /**
-     * The upgrade status of the instance.
+     * (String) The upgrade status of the instance.
      * 
      */
     @Export(name="upgradeStatus", refs={String.class}, tree="[0]")
     private Output<String> upgradeStatus;
 
     /**
-     * @return The upgrade status of the instance.
+     * @return (String) The upgrade status of the instance.
      * 
      */
     public Output<String> upgradeStatus() {
         return this.upgradeStatus;
     }
     /**
-     * The verification method for the certificate application.
+     * The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      * 
@@ -586,7 +586,7 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
     private Output<String> validationMethod;
 
     /**
-     * @return The verification method for the certificate application.
+     * @return The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      * 
@@ -595,14 +595,14 @@ public class SslCertificatesServiceInstance extends com.pulumi.resources.CustomR
         return this.validationMethod;
     }
     /**
-     * The number of wildcard domain names included in the instance.
+     * (Int) The number of wildcard domain names included in the instance.
      * 
      */
     @Export(name="wildcardDomainCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> wildcardDomainCount;
 
     /**
-     * @return The number of wildcard domain names included in the instance.
+     * @return (Int) The number of wildcard domain names included in the instance.
      * 
      */
     public Output<Integer> wildcardDomainCount() {

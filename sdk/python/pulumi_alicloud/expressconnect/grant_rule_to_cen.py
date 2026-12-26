@@ -82,7 +82,7 @@ class _GrantRuleToCenState:
 
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance to which you want to grant permissions.
         :param pulumi.Input[_builtins.str] cen_owner_id: The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.263.0) The time when the instance was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.263.0) The time when the instance was created.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the VBR.
         """
         if cen_id is not None:
@@ -122,7 +122,7 @@ class _GrantRuleToCenState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.263.0) The time when the instance was created.
+        (String, Available since v1.263.0) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -331,7 +331,7 @@ class GrantRuleToCen(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance to which you want to grant permissions.
         :param pulumi.Input[_builtins.str] cen_owner_id: The user ID (UID) of the Alibaba Cloud account to which the CEN instance belongs.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.263.0) The time when the instance was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.263.0) The time when the instance was created.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the VBR.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -378,7 +378,7 @@ class GrantRuleToCen(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.263.0) The time when the instance was created.
+        (String, Available since v1.263.0) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 

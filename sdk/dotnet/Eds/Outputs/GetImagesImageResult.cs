@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetImagesImageResult
     {
         /// <summary>
-        /// The creation time of the image.
+        /// (String) The creation time of the image.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The size of data disk of the image.
+        /// (Int) The size of data disk of the image.
         /// </summary>
         public readonly int DataDiskSize;
         /// <summary>
-        /// The description of the image.
+        /// (String) The description of the image.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The Gpu Category of the image.
+        /// (Bool) The Gpu Category of the image.
         /// </summary>
         public readonly bool GpuCategory;
         /// <summary>
-        /// The ID of the Image.
+        /// (String) The ID of the Image.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The image id of the image.
+        /// (String) The image id of the image.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The image name.
+        /// (String) The image name.
         /// </summary>
         public readonly string ImageName;
         /// <summary>
@@ -46,15 +46,15 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string ImageType;
         /// <summary>
-        /// The os type of the image.
+        /// The operating system type of the image. Valid values: `Windows` and `Linux`.
         /// </summary>
         public readonly string OsType;
         /// <summary>
-        /// The progress of the image.
+        /// (String) The progress of the image.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// The size of the image.
+        /// (Int) The size of the image.
         /// </summary>
         public readonly int Size;
         /// <summary>

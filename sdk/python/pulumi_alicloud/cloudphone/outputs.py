@@ -56,12 +56,12 @@ class PolicyNetRedirectPolicy(dict):
                  proxy_type: Optional[_builtins.str] = None,
                  proxy_user_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str custom_proxy: Whether to manually configure the transparent proxy.
+        :param _builtins.str custom_proxy: Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
         :param _builtins.str host_addr: The transparent proxy IP address. The format is IPv4 address.
-        :param _builtins.str net_redirect: Whether to enable network redirection.
+        :param _builtins.str net_redirect: Whether to enable network redirection. Valid values: `on`, `off`.
         :param _builtins.str port: Transparent proxy port. The Port value range is 1\\~ 65535.
         :param _builtins.str proxy_password: The proxy password. The length range is 1\\~ 256. Chinese characters and white space characters are not allowed.
-        :param _builtins.str proxy_type: Agent protocol type.
+        :param _builtins.str proxy_type: Agent protocol type. Valid values: `socks5`.
         :param _builtins.str proxy_user_name: The proxy user name. The length range is 1\\~ 256. Chinese characters and white space characters are not allowed.
         """
         if custom_proxy is not None:
@@ -83,7 +83,7 @@ class PolicyNetRedirectPolicy(dict):
     @pulumi.getter(name="customProxy")
     def custom_proxy(self) -> Optional[_builtins.str]:
         """
-        Whether to manually configure the transparent proxy.
+        Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "custom_proxy")
 
@@ -99,7 +99,7 @@ class PolicyNetRedirectPolicy(dict):
     @pulumi.getter(name="netRedirect")
     def net_redirect(self) -> Optional[_builtins.str]:
         """
-        Whether to enable network redirection.
+        Whether to enable network redirection. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "net_redirect")
 
@@ -123,7 +123,7 @@ class PolicyNetRedirectPolicy(dict):
     @pulumi.getter(name="proxyType")
     def proxy_type(self) -> Optional[_builtins.str]:
         """
-        Agent protocol type.
+        Agent protocol type. Valid values: `socks5`.
         """
         return pulumi.get(self, "proxy_type")
 

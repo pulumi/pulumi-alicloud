@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the EIP instance.
+        /// (String) The creation time of the EIP instance.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> EnsRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        /// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         /// </summary>
         [Output("internetChargeType")]
         public Output<string> InternetChargeType { get; private set; } = null!;
@@ -102,13 +102,13 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> Isp { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the EIP. Valid value: `PayAsYouGo`.
+        /// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the EIP.
+        /// (String) The status of the EIP.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string> EnsRegionId { get; set; } = null!;
 
         /// <summary>
-        /// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        /// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         /// </summary>
         [Input("internetChargeType", required: true)]
         public Input<string> InternetChargeType { get; set; } = null!;
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? Isp { get; set; }
 
         /// <summary>
-        /// The billing method of the EIP. Valid value: `PayAsYouGo`.
+        /// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The creation time of the EIP instance.
+        /// (String) The creation time of the EIP instance.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -240,7 +240,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? EnsRegionId { get; set; }
 
         /// <summary>
-        /// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+        /// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
@@ -252,13 +252,13 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? Isp { get; set; }
 
         /// <summary>
-        /// The billing method of the EIP. Valid value: `PayAsYouGo`.
+        /// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The status of the EIP.
+        /// (String) The status of the EIP.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -74,7 +74,7 @@ import (
 //				Inputs: pulumi.StringMapArray{
 //					pulumi.StringMap{
 //						"Type":                     pulumi.String("input_file"),
-//						"FilePaths":                pulumi.String("[\\\"/home/*.log\\\"]"),
+//						"FilePaths":                pulumi.String("[\"/home/*.log\"]"),
 //						"EnableContainerDiscovery": pulumi.String("false"),
 //						"MaxDirSearchDepth":        pulumi.String("0"),
 //						"FileEncoding":             pulumi.String("utf8"),
@@ -85,7 +85,7 @@ import (
 //						"Type":      pulumi.String("processor_parse_regex_native"),
 //						"SourceKey": pulumi.String("content"),
 //						"Regex":     pulumi.String(".*"),
-//						"Keys":      pulumi.String("[\\\"key1\\\",\\\"key2\\\"]"),
+//						"Keys":      pulumi.String("[\"key1\",\"key2\"]"),
 //					},
 //				},
 //				Flushers: pulumi.StringMapArray{

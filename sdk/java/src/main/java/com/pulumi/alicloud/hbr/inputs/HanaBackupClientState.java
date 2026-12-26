@@ -17,14 +17,14 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
     public static final HanaBackupClientState Empty = new HanaBackupClientState();
 
     /**
-     * The alert settings. Valid value: `INHERITED`.
+     * The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      * 
      */
     @Import(name="alertSetting")
     private @Nullable Output<String> alertSetting;
 
     /**
-     * @return The alert settings. Valid value: `INHERITED`.
+     * @return The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      * 
      */
     public Optional<Output<String>> alertSetting() {
@@ -32,14 +32,14 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the backup client.
+     * (String) The ID of the backup client.
      * 
      */
     @Import(name="clientId")
     private @Nullable Output<String> clientId;
 
     /**
-     * @return The ID of the backup client.
+     * @return (String) The ID of the backup client.
      * 
      */
     public Optional<Output<String>> clientId() {
@@ -62,14 +62,14 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the SAP HANA instance.
+     * (String) The ID of the SAP HANA instance.
      * 
      */
     @Import(name="clusterId")
     private @Nullable Output<String> clusterId;
 
     /**
-     * @return The ID of the SAP HANA instance.
+     * @return (String) The ID of the SAP HANA instance.
      * 
      */
     public Optional<Output<String>> clusterId() {
@@ -77,14 +77,14 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -92,14 +92,14 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the Hana Backup Client.
+     * (String) The status of the Hana Backup Client.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Hana Backup Client.
+     * @return (String) The status of the Hana Backup Client.
      * 
      */
     public Optional<Output<String>> status() {
@@ -168,7 +168,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientId The ID of the backup client.
+         * @param clientId (String) The ID of the backup client.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientId The ID of the backup client.
+         * @param clientId (String) The ID of the backup client.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clusterId The ID of the SAP HANA instance.
+         * @param clusterId (String) The ID of the SAP HANA instance.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clusterId The ID of the SAP HANA instance.
+         * @param clusterId (String) The ID of the SAP HANA instance.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param instanceId The ID of the instance.
+         * @param instanceId (String) The ID of the instance.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param instanceId The ID of the instance.
+         * @param instanceId (String) The ID of the instance.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the Hana Backup Client.
+         * @param status (String) The status of the Hana Backup Client.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class HanaBackupClientState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the Hana Backup Client.
+         * @param status (String) The status of the Hana Backup Client.
          * 
          * @return builder
          * 

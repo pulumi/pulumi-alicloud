@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class InstanceZoneInfo
     {
         /// <summary>
-        /// The ID of the node.
+        /// (String) The ID of the node.
         /// </summary>
         public readonly string? InsName;
         /// <summary>
-        /// The type of the node.
+        /// (String) The type of the node.
         /// </summary>
         public readonly string? NodeType;
         /// <summary>
-        /// The id of the role.
+        /// (String) The id of the role.
         /// </summary>
         public readonly string? RoleId;
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         public readonly string? RoleType;
         /// <summary>

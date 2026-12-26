@@ -55,6 +55,7 @@ import (
 //				AlertLevel: pulumi.Int(0),
 //				SwitchId:   pulumi.String("FILE_PROTECT_RULE_SWITCH_TYPE_1693474122929"),
 //				RuleName:   pulumi.String("rule_example"),
+//				Platform:   pulumi.String("linux"),
 //			})
 //			if err != nil {
 //				return err
@@ -77,19 +78,21 @@ import (
 type ClientFileProtect struct {
 	pulumi.CustomResourceState
 
-	// 0 no alert 1 info 2 suspicious 3 critical.
+	// The alert notification level. Supported values:
 	AlertLevel pulumi.IntPtrOutput `pulumi:"alertLevel"`
 	// file operation.
 	FileOps pulumi.StringArrayOutput `pulumi:"fileOps"`
 	// file path.
 	FilePaths pulumi.StringArrayOutput `pulumi:"filePaths"`
+	// The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+	Platform pulumi.StringOutput `pulumi:"platform"`
 	// process path.
 	ProcPaths pulumi.StringArrayOutput `pulumi:"procPaths"`
-	// rule action, pass or alert.
+	// rule action, pass or alert. Valid values: `pass`, `alert`.
 	RuleAction pulumi.StringOutput `pulumi:"ruleAction"`
 	// ruleName.
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
-	// rule status 0 is disable 1 is enable.
+	// The rule status. Supported values:
 	Status pulumi.IntOutput `pulumi:"status"`
 	// switch id.
 	SwitchId pulumi.StringPtrOutput `pulumi:"switchId"`
@@ -140,38 +143,42 @@ func GetClientFileProtect(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ClientFileProtect resources.
 type clientFileProtectState struct {
-	// 0 no alert 1 info 2 suspicious 3 critical.
+	// The alert notification level. Supported values:
 	AlertLevel *int `pulumi:"alertLevel"`
 	// file operation.
 	FileOps []string `pulumi:"fileOps"`
 	// file path.
 	FilePaths []string `pulumi:"filePaths"`
+	// The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+	Platform *string `pulumi:"platform"`
 	// process path.
 	ProcPaths []string `pulumi:"procPaths"`
-	// rule action, pass or alert.
+	// rule action, pass or alert. Valid values: `pass`, `alert`.
 	RuleAction *string `pulumi:"ruleAction"`
 	// ruleName.
 	RuleName *string `pulumi:"ruleName"`
-	// rule status 0 is disable 1 is enable.
+	// The rule status. Supported values:
 	Status *int `pulumi:"status"`
 	// switch id.
 	SwitchId *string `pulumi:"switchId"`
 }
 
 type ClientFileProtectState struct {
-	// 0 no alert 1 info 2 suspicious 3 critical.
+	// The alert notification level. Supported values:
 	AlertLevel pulumi.IntPtrInput
 	// file operation.
 	FileOps pulumi.StringArrayInput
 	// file path.
 	FilePaths pulumi.StringArrayInput
+	// The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+	Platform pulumi.StringPtrInput
 	// process path.
 	ProcPaths pulumi.StringArrayInput
-	// rule action, pass or alert.
+	// rule action, pass or alert. Valid values: `pass`, `alert`.
 	RuleAction pulumi.StringPtrInput
 	// ruleName.
 	RuleName pulumi.StringPtrInput
-	// rule status 0 is disable 1 is enable.
+	// The rule status. Supported values:
 	Status pulumi.IntPtrInput
 	// switch id.
 	SwitchId pulumi.StringPtrInput
@@ -188,19 +195,21 @@ func ClientFileProtectExists(ctx *pulumi.Context,
 }
 
 type clientFileProtectArgs struct {
-	// 0 no alert 1 info 2 suspicious 3 critical.
+	// The alert notification level. Supported values:
 	AlertLevel *int `pulumi:"alertLevel"`
 	// file operation.
 	FileOps []string `pulumi:"fileOps"`
 	// file path.
 	FilePaths []string `pulumi:"filePaths"`
+	// The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+	Platform *string `pulumi:"platform"`
 	// process path.
 	ProcPaths []string `pulumi:"procPaths"`
-	// rule action, pass or alert.
+	// rule action, pass or alert. Valid values: `pass`, `alert`.
 	RuleAction string `pulumi:"ruleAction"`
 	// ruleName.
 	RuleName string `pulumi:"ruleName"`
-	// rule status 0 is disable 1 is enable.
+	// The rule status. Supported values:
 	Status *int `pulumi:"status"`
 	// switch id.
 	SwitchId *string `pulumi:"switchId"`
@@ -208,19 +217,21 @@ type clientFileProtectArgs struct {
 
 // The set of arguments for constructing a ClientFileProtect resource.
 type ClientFileProtectArgs struct {
-	// 0 no alert 1 info 2 suspicious 3 critical.
+	// The alert notification level. Supported values:
 	AlertLevel pulumi.IntPtrInput
 	// file operation.
 	FileOps pulumi.StringArrayInput
 	// file path.
 	FilePaths pulumi.StringArrayInput
+	// The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+	Platform pulumi.StringPtrInput
 	// process path.
 	ProcPaths pulumi.StringArrayInput
-	// rule action, pass or alert.
+	// rule action, pass or alert. Valid values: `pass`, `alert`.
 	RuleAction pulumi.StringInput
 	// ruleName.
 	RuleName pulumi.StringInput
-	// rule status 0 is disable 1 is enable.
+	// The rule status. Supported values:
 	Status pulumi.IntPtrInput
 	// switch id.
 	SwitchId pulumi.StringPtrInput
@@ -313,7 +324,7 @@ func (o ClientFileProtectOutput) ToClientFileProtectOutputWithContext(ctx contex
 	return o
 }
 
-// 0 no alert 1 info 2 suspicious 3 critical.
+// The alert notification level. Supported values:
 func (o ClientFileProtectOutput) AlertLevel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ClientFileProtect) pulumi.IntPtrOutput { return v.AlertLevel }).(pulumi.IntPtrOutput)
 }
@@ -328,12 +339,17 @@ func (o ClientFileProtectOutput) FilePaths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ClientFileProtect) pulumi.StringArrayOutput { return v.FilePaths }).(pulumi.StringArrayOutput)
 }
 
+// The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+func (o ClientFileProtectOutput) Platform() pulumi.StringOutput {
+	return o.ApplyT(func(v *ClientFileProtect) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
+}
+
 // process path.
 func (o ClientFileProtectOutput) ProcPaths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ClientFileProtect) pulumi.StringArrayOutput { return v.ProcPaths }).(pulumi.StringArrayOutput)
 }
 
-// rule action, pass or alert.
+// rule action, pass or alert. Valid values: `pass`, `alert`.
 func (o ClientFileProtectOutput) RuleAction() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientFileProtect) pulumi.StringOutput { return v.RuleAction }).(pulumi.StringOutput)
 }
@@ -343,7 +359,7 @@ func (o ClientFileProtectOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientFileProtect) pulumi.StringOutput { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// rule status 0 is disable 1 is enable.
+// The rule status. Supported values:
 func (o ClientFileProtectOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClientFileProtect) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }

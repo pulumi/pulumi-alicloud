@@ -12,146 +12,146 @@ import java.util.Objects;
 @CustomType
 public final class GetSnapshotsSnapshot {
     /**
-     * @return The time when the snapshot was created.
+     * @return (String) The time when the snapshot was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     private String description;
     /**
-     * @return The ID of the cloud desktop to which the snapshot belongs.
+     * @return The ID of the Desktop.
      * 
      */
     private String desktopId;
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     private String id;
     /**
-     * @return The progress of creating the snapshot.
+     * @return (String) The progress of creating the snapshot.
      * 
      */
     private String progress;
     /**
-     * @return The remaining time that is required to create the snapshot. Unit: seconds.
+     * @return (Int) The remaining time that is required to create the snapshot. Unit: seconds.
      * 
      */
     private Integer remainTime;
     /**
-     * @return The ID of the snapshot.
+     * @return The ID of the Snapshot.
      * 
      */
     private String snapshotId;
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     private String snapshotName;
     /**
-     * @return The type of the snapshot.
+     * @return (String) The type of the snapshot.
      * 
      */
     private String snapshotType;
     /**
-     * @return The capacity of the source disk. Unit: GiB.
+     * @return (String) The capacity of the source disk. Unit: GiB.
      * 
      */
     private String sourceDiskSize;
     /**
-     * @return The type of the source disk.
+     * @return (String) The type of the source disk.
      * 
      */
     private String sourceDiskType;
     /**
-     * @return The status of the snapshot.
+     * @return (String) The status of the snapshot.
      * 
      */
     private String status;
 
     private GetSnapshotsSnapshot() {}
     /**
-     * @return The time when the snapshot was created.
+     * @return (String) The time when the snapshot was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the cloud desktop to which the snapshot belongs.
+     * @return The ID of the Desktop.
      * 
      */
     public String desktopId() {
         return this.desktopId;
     }
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The progress of creating the snapshot.
+     * @return (String) The progress of creating the snapshot.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The remaining time that is required to create the snapshot. Unit: seconds.
+     * @return (Int) The remaining time that is required to create the snapshot. Unit: seconds.
      * 
      */
     public Integer remainTime() {
         return this.remainTime;
     }
     /**
-     * @return The ID of the snapshot.
+     * @return The ID of the Snapshot.
      * 
      */
     public String snapshotId() {
         return this.snapshotId;
     }
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     public String snapshotName() {
         return this.snapshotName;
     }
     /**
-     * @return The type of the snapshot.
+     * @return (String) The type of the snapshot.
      * 
      */
     public String snapshotType() {
         return this.snapshotType;
     }
     /**
-     * @return The capacity of the source disk. Unit: GiB.
+     * @return (String) The capacity of the source disk. Unit: GiB.
      * 
      */
     public String sourceDiskSize() {
         return this.sourceDiskSize;
     }
     /**
-     * @return The type of the source disk.
+     * @return (String) The type of the source disk.
      * 
      */
     public String sourceDiskType() {
         return this.sourceDiskType;
     }
     /**
-     * @return The status of the snapshot.
+     * @return (String) The status of the snapshot.
      * 
      */
     public String status() {

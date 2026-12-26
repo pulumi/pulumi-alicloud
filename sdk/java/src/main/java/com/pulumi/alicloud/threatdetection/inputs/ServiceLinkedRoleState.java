@@ -17,14 +17,14 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
     public static final ServiceLinkedRoleState Empty = new ServiceLinkedRoleState();
 
     /**
-     * Whether the service linked role exists.
+     * (Bool) Whether the service linked role exists.
      * 
      */
     @Import(name="roleStatus")
     private @Nullable Output<Boolean> roleStatus;
 
     /**
-     * @return Whether the service linked role exists.
+     * @return (Bool) Whether the service linked role exists.
      * 
      */
     public Optional<Output<Boolean>> roleStatus() {
@@ -32,14 +32,30 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the service linked role.
+     * The name of the service linked role. Defaults to `AliyunServiceRoleForSas`. Valid values:
+     * - `AliyunServiceRoleForSas`
+     * - `AliyunServiceRoleForSasCspm`
+     * - `AliyunServiceRoleForSasAgentless`
+     * - `AliyunServiceRoleForOssMfd`
+     * - `AliyunServiceRoleForAntiRansomwareMssp`
+     * - `AliyunServiceRoleForSasSecllm`
+     * - `AliyunServiceRoleForSasAI`
+     * - `AliyunLogETLRole`
      * 
      */
     @Import(name="serviceLinkedRole")
     private @Nullable Output<String> serviceLinkedRole;
 
     /**
-     * @return The name of the service linked role.
+     * @return The name of the service linked role. Defaults to `AliyunServiceRoleForSas`. Valid values:
+     * - `AliyunServiceRoleForSas`
+     * - `AliyunServiceRoleForSasCspm`
+     * - `AliyunServiceRoleForSasAgentless`
+     * - `AliyunServiceRoleForOssMfd`
+     * - `AliyunServiceRoleForAntiRansomwareMssp`
+     * - `AliyunServiceRoleForSasSecllm`
+     * - `AliyunServiceRoleForSasAI`
+     * - `AliyunLogETLRole`
      * 
      */
     public Optional<Output<String>> serviceLinkedRole() {
@@ -72,7 +88,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleStatus Whether the service linked role exists.
+         * @param roleStatus (Bool) Whether the service linked role exists.
          * 
          * @return builder
          * 
@@ -83,7 +99,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param roleStatus Whether the service linked role exists.
+         * @param roleStatus (Bool) Whether the service linked role exists.
          * 
          * @return builder
          * 
@@ -93,7 +109,15 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param serviceLinkedRole The name of the service linked role.
+         * @param serviceLinkedRole The name of the service linked role. Defaults to `AliyunServiceRoleForSas`. Valid values:
+         * - `AliyunServiceRoleForSas`
+         * - `AliyunServiceRoleForSasCspm`
+         * - `AliyunServiceRoleForSasAgentless`
+         * - `AliyunServiceRoleForOssMfd`
+         * - `AliyunServiceRoleForAntiRansomwareMssp`
+         * - `AliyunServiceRoleForSasSecllm`
+         * - `AliyunServiceRoleForSasAI`
+         * - `AliyunLogETLRole`
          * 
          * @return builder
          * 
@@ -104,7 +128,15 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param serviceLinkedRole The name of the service linked role.
+         * @param serviceLinkedRole The name of the service linked role. Defaults to `AliyunServiceRoleForSas`. Valid values:
+         * - `AliyunServiceRoleForSas`
+         * - `AliyunServiceRoleForSasCspm`
+         * - `AliyunServiceRoleForSasAgentless`
+         * - `AliyunServiceRoleForOssMfd`
+         * - `AliyunServiceRoleForAntiRansomwareMssp`
+         * - `AliyunServiceRoleForSasSecllm`
+         * - `AliyunServiceRoleForSasAI`
+         * - `AliyunLogETLRole`
          * 
          * @return builder
          * 

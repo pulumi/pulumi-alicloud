@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string> PolicyVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Backup Policy instance.
+        /// (String) The status of the Backup Policy instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? PolicyVersion { get; set; }
 
         /// <summary>
-        /// The status of the Backup Policy instance.
+        /// (String) The status of the Backup Policy instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

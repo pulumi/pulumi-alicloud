@@ -18,7 +18,7 @@ public final class ApiConstantParameter {
      */
     private @Nullable String description;
     /**
-     * @return Constant parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * @return Constant parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     private String in;
@@ -42,7 +42,7 @@ public final class ApiConstantParameter {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return Constant parameter location; values: &#39;HEAD&#39; and &#39;QUERY&#39;.
+     * @return Constant parameter location; values: `HEAD` and `QUERY`.
      * 
      */
     public String in() {

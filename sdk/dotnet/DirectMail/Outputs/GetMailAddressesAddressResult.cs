@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.DirectMail.Outputs
     public sealed class GetMailAddressesAddressResult
     {
         /// <summary>
-        /// The sender address.
+        /// (String) The sender address.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// The creation of the record time.
+        /// (String) The creation of the record time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// On the quota limit.
+        /// (String) On the quota limit.
         /// </summary>
         public readonly string DailyCount;
         /// <summary>
-        /// On the quota.
+        /// (String) On the quota.
         /// </summary>
         public readonly string DailyReqCount;
         /// <summary>
-        /// Domain name status. Valid values: `0`, `1`.
+        /// (String) Domain name status. Valid values: `0`, `1`.
         /// </summary>
         public readonly string DomainStatus;
         /// <summary>
-        /// The ID of the Mail Address.
+        /// (String) The ID of the Mail Address.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The sender address ID.
+        /// (String) The sender address ID.
         /// </summary>
         public readonly string MailAddressId;
         /// <summary>
-        /// Monthly quota limit.
+        /// (String) Monthly quota limit.
         /// </summary>
         public readonly string MonthCount;
         /// <summary>
-        /// Months amount.
+        /// (String) Months amount.
         /// </summary>
         public readonly string MonthReqCount;
         /// <summary>
-        /// Return address.
+        /// (String) Return address.
         /// </summary>
         public readonly string ReplyAddress;
         /// <summary>
-        /// If using STMP address status.
+        /// (String) If using STMP address status.
         /// </summary>
         public readonly string ReplyStatus;
         /// <summary>
-        /// Account type.
+        /// Account type. Valid values: `Batch`, `Trigger`.
         /// </summary>
         public readonly string Sendtype;
         /// <summary>

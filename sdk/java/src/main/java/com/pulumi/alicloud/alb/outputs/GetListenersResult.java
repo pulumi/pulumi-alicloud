@@ -23,10 +23,22 @@ public final class GetListenersResult {
     private String id;
     private List<String> ids;
     private @Nullable List<String> listenerIds;
+    /**
+     * @return (String) Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
+     * 
+     */
     private @Nullable String listenerProtocol;
+    /**
+     * @return A list of Alb Listeners.
+     * 
+     */
     private List<GetListenersListener> listeners;
     private @Nullable List<String> loadBalancerIds;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+     * 
+     */
     private @Nullable String status;
 
     private GetListenersResult() {}
@@ -46,9 +58,17 @@ public final class GetListenersResult {
     public List<String> listenerIds() {
         return this.listenerIds == null ? List.of() : this.listenerIds;
     }
+    /**
+     * @return (String) Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
+     * 
+     */
     public Optional<String> listenerProtocol() {
         return Optional.ofNullable(this.listenerProtocol);
     }
+    /**
+     * @return A list of Alb Listeners.
+     * 
+     */
     public List<GetListenersListener> listeners() {
         return this.listeners;
     }
@@ -58,6 +78,10 @@ public final class GetListenersResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

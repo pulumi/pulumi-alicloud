@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetOpenSourceAccountsResult {
     /**
-     * @return A list of Open Source Account Entries. Each element contains the following attributes:
+     * @return A list of Open Source Account Entries.
      * 
      */
     private List<GetOpenSourceAccountsAccount> accounts;
@@ -25,12 +25,12 @@ public final class GetOpenSourceAccountsResult {
      */
     private String id;
     /**
-     * @return A list of Open Source Account IDs.
+     * @return (List) A list of Open Source Account IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     private String instanceId;
@@ -38,7 +38,7 @@ public final class GetOpenSourceAccountsResult {
 
     private GetOpenSourceAccountsResult() {}
     /**
-     * @return A list of Open Source Account Entries. Each element contains the following attributes:
+     * @return A list of Open Source Account Entries.
      * 
      */
     public List<GetOpenSourceAccountsAccount> accounts() {
@@ -52,14 +52,14 @@ public final class GetOpenSourceAccountsResult {
         return this.id;
     }
     /**
-     * @return A list of Open Source Account IDs.
+     * @return (List) A list of Open Source Account IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Instance ID.
+     * @return (String) Instance ID.
      * 
      */
     public String instanceId() {

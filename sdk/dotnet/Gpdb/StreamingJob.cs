@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> Consistency { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> DestDatabase { get; private set; } = null!;
 
         /// <summary>
-        /// Target Schema
+        /// Target schema name, for example `Public`.
         /// </summary>
         [Output("destSchema")]
         public Output<string?> DestSchema { get; private set; } = null!;
@@ -258,7 +258,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> JobDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The job ID.
+        /// (String) The job ID.
         /// </summary>
         [Output("jobId")]
         public Output<string> JobId { get; private set; } = null!;
@@ -278,9 +278,9 @@ namespace Pulumi.AliCloud.Gpdb
         /// <summary>
         /// The configuration mode. Valid values:
         /// 
-        /// 1.  basic: In basic mode, you must configure the configuration parameters.
+        /// 1. basic: In basic mode, you must configure the configuration parameters.
         /// 
-        /// 2.  professional: In professional mode, you can submit a YAML configuration file.
+        /// 2. professional: In professional mode, you can submit a YAML configuration file.
         /// </summary>
         [Output("mode")]
         public Output<string?> Mode { get; private set; } = null!;
@@ -298,7 +298,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<ImmutableArray<string>> SrcColumns { get; private set; } = null!;
 
         /// <summary>
-        /// Service status, value:
+        /// (String) Service status, value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -309,7 +309,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// - true
         /// - false
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Output("tryRun")]
         public Output<bool?> TryRun { get; private set; } = null!;
@@ -426,7 +426,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DestDatabase { get; set; }
 
         /// <summary>
-        /// Target Schema
+        /// Target schema name, for example `Public`.
         /// </summary>
         [Input("destSchema")]
         public Input<string>? DestSchema { get; set; }
@@ -488,9 +488,9 @@ namespace Pulumi.AliCloud.Gpdb
         /// <summary>
         /// The configuration mode. Valid values:
         /// 
-        /// 1.  basic: In basic mode, you must configure the configuration parameters.
+        /// 1. basic: In basic mode, you must configure the configuration parameters.
         /// 
-        /// 2.  professional: In professional mode, you can submit a YAML configuration file.
+        /// 2. professional: In professional mode, you can submit a YAML configuration file.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
@@ -519,7 +519,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// - true
         /// - false
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Input("tryRun")]
         public Input<bool>? TryRun { get; set; }
@@ -574,7 +574,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? Consistency { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -610,7 +610,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DestDatabase { get; set; }
 
         /// <summary>
-        /// Target Schema
+        /// Target schema name, for example `Public`.
         /// </summary>
         [Input("destSchema")]
         public Input<string>? DestSchema { get; set; }
@@ -652,7 +652,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? JobDescription { get; set; }
 
         /// <summary>
-        /// The job ID.
+        /// (String) The job ID.
         /// </summary>
         [Input("jobId")]
         public Input<string>? JobId { get; set; }
@@ -678,9 +678,9 @@ namespace Pulumi.AliCloud.Gpdb
         /// <summary>
         /// The configuration mode. Valid values:
         /// 
-        /// 1.  basic: In basic mode, you must configure the configuration parameters.
+        /// 1. basic: In basic mode, you must configure the configuration parameters.
         /// 
-        /// 2.  professional: In professional mode, you can submit a YAML configuration file.
+        /// 2. professional: In professional mode, you can submit a YAML configuration file.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
@@ -704,7 +704,7 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// Service status, value:
+        /// (String) Service status, value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -715,7 +715,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// - true
         /// - false
         /// 
-        /// Default value: false.
+        /// Default value: `False`.
         /// </summary>
         [Input("tryRun")]
         public Input<bool>? TryRun { get; set; }

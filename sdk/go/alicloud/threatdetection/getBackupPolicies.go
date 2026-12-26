@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Threat Detection Backup Policies of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.195.0+.
+// > **NOTE:** Available since v1.195.0.
 //
 // ## Example Usage
 //
@@ -64,6 +64,7 @@ func GetBackupPolicies(ctx *pulumi.Context, args *GetBackupPoliciesArgs, opts ..
 
 // A collection of arguments for invoking getBackupPolicies.
 type GetBackupPoliciesArgs struct {
+	// The page number. Must be greater than 0.
 	CurrentPage *int `pulumi:"currentPage"`
 	// A list of Threat Detection Backup Policies IDs.
 	Ids []string `pulumi:"ids"`
@@ -76,7 +77,7 @@ type GetBackupPoliciesArgs struct {
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
 	Status *string `pulumi:"status"`
 }
 
@@ -89,13 +90,13 @@ type GetBackupPoliciesResult struct {
 	MachineRemark *string  `pulumi:"machineRemark"`
 	Name          *string  `pulumi:"name"`
 	NameRegex     *string  `pulumi:"nameRegex"`
-	// A list of Threat Detection Backup Policy names.
+	// (List) A list of Threat Detection Backup Policy names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// A list of Threat Detection Backup policies. Each element contains the following attributes:
+	// A list of Threat Detection Backup policies.
 	Policies []GetBackupPoliciesPolicy `pulumi:"policies"`
-	// The status of the anti-ransomware policy.
+	// (String) The status of the anti-ransomware policy.
 	Status *string `pulumi:"status"`
 }
 
@@ -106,6 +107,7 @@ func GetBackupPoliciesOutput(ctx *pulumi.Context, args GetBackupPoliciesOutputAr
 
 // A collection of arguments for invoking getBackupPolicies.
 type GetBackupPoliciesOutputArgs struct {
+	// The page number. Must be greater than 0.
 	CurrentPage pulumi.IntPtrInput `pulumi:"currentPage"`
 	// A list of Threat Detection Backup Policies IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -118,7 +120,7 @@ type GetBackupPoliciesOutputArgs struct {
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	PageSize   pulumi.IntPtrInput    `pulumi:"pageSize"`
-	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -166,7 +168,7 @@ func (o GetBackupPoliciesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBackupPoliciesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Threat Detection Backup Policy names.
+// (List) A list of Threat Detection Backup Policy names.
 func (o GetBackupPoliciesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackupPoliciesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -179,12 +181,12 @@ func (o GetBackupPoliciesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetBackupPoliciesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// A list of Threat Detection Backup policies. Each element contains the following attributes:
+// A list of Threat Detection Backup policies.
 func (o GetBackupPoliciesResultOutput) Policies() GetBackupPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetBackupPoliciesResult) []GetBackupPoliciesPolicy { return v.Policies }).(GetBackupPoliciesPolicyArrayOutput)
 }
 
-// The status of the anti-ransomware policy.
+// (String) The status of the anti-ransomware policy.
 func (o GetBackupPoliciesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBackupPoliciesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

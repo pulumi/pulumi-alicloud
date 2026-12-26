@@ -64,18 +64,26 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Message Service Service can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:message/serviceService:ServiceService example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:message/serviceService:ServiceService")
 public class ServiceService extends com.pulumi.resources.CustomResource {
     /**
-     * The status of the Service.
+     * (String) The status of the Service.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Service.
+     * @return (String) The status of the Service.
      * 
      */
     public Output<String> status() {

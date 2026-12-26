@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationInitContainerPort {
     /**
-     * @return Port number.
+     * @return (Int) Port number.
      * 
      */
     private Integer port;
     /**
-     * @return Protocol of the port.
+     * @return (String) Protocol of the port.
      * 
      */
     private String protocol;
 
     private GetEciScalingConfigurationsConfigurationInitContainerPort() {}
     /**
-     * @return Port number.
+     * @return (Int) Port number.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Protocol of the port.
+     * @return (String) Protocol of the port.
      * 
      */
     public String protocol() {

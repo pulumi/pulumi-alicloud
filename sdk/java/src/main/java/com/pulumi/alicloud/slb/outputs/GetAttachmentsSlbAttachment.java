@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAttachmentsSlbAttachment {
     /**
-     * @return ID of the attached ECS instance.
+     * @return (String) ID of the attached ECS instance.
      * 
      */
     private String instanceId;
     /**
-     * @return Weight associated to the ECS instance.
+     * @return (Int) Weight associated to the ECS instance.
      * 
      */
     private Integer weight;
 
     private GetAttachmentsSlbAttachment() {}
     /**
-     * @return ID of the attached ECS instance.
+     * @return (String) ID of the attached ECS instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Weight associated to the ECS instance.
+     * @return (Int) Weight associated to the ECS instance.
      * 
      */
     public Integer weight() {

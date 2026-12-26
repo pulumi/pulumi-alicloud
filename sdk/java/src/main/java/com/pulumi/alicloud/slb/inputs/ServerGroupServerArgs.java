@@ -34,14 +34,14 @@ public final class ServerGroupServerArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+     * The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
      * 
      */
     @Import(name="serverIds", required=true)
     private Output<List<String>> serverIds;
 
     /**
-     * @return The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+     * @return The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
      * 
      */
     public Output<List<String>> serverIds() {
@@ -49,14 +49,14 @@ public final class ServerGroupServerArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+     * Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+     * @return Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -127,7 +127,7 @@ public final class ServerGroupServerArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param serverIds The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+         * @param serverIds The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class ServerGroupServerArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param serverIds The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+         * @param serverIds The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class ServerGroupServerArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param serverIds The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+         * @param serverIds The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ServerGroupServerArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param type Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+         * @param type Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class ServerGroupServerArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param type Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+         * @param type Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
          * 
          * @return builder
          * 

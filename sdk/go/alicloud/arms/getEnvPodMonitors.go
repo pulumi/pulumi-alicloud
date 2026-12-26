@@ -225,15 +225,15 @@ type GetEnvPodMonitorsArgs struct {
 
 // A collection of values returned by getEnvPodMonitors.
 type GetEnvPodMonitorsResult struct {
-	// The environment ID.
+	// (String) The environment ID.
 	EnvironmentId string `pulumi:"environmentId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of ARMS Env Pod Monitors. Each element contains the following attributes:
+	// A list of ARMS Env Pod Monitors.
 	Monitors  []GetEnvPodMonitorsMonitor `pulumi:"monitors"`
 	NameRegex *string                    `pulumi:"nameRegex"`
-	// A list of ARMS Env Pod Monitor names.
+	// (List) A list of ARMS Env Pod Monitor names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -274,7 +274,7 @@ func (o GetEnvPodMonitorsResultOutput) ToGetEnvPodMonitorsResultOutputWithContex
 	return o
 }
 
-// The environment ID.
+// (String) The environment ID.
 func (o GetEnvPodMonitorsResultOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsResult) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
@@ -288,7 +288,7 @@ func (o GetEnvPodMonitorsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of ARMS Env Pod Monitors. Each element contains the following attributes:
+// A list of ARMS Env Pod Monitors.
 func (o GetEnvPodMonitorsResultOutput) Monitors() GetEnvPodMonitorsMonitorArrayOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsResult) []GetEnvPodMonitorsMonitor { return v.Monitors }).(GetEnvPodMonitorsMonitorArrayOutput)
 }
@@ -297,7 +297,7 @@ func (o GetEnvPodMonitorsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Env Pod Monitor names.
+// (List) A list of ARMS Env Pod Monitor names.
 func (o GetEnvPodMonitorsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvPodMonitorsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

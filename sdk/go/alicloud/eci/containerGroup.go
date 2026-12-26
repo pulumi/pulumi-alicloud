@@ -187,6 +187,8 @@ import (
 // ```sh
 // $ pulumi import alicloud:eci/containerGroup:ContainerGroup example <container_group_id>
 // ```
+//
+// > **NOTE:** `acrRegistryInfo` (including `arnService` and `arnUser`) cannot be read back from the API, so it is not reconstructed on import. Configuring these role ARNs after import requires replacement of the container group; review the plan before applying.
 type ContainerGroup struct {
 	pulumi.CustomResourceState
 
@@ -222,9 +224,9 @@ type ContainerGroup struct {
 	InsecureRegistry pulumi.StringPtrOutput `pulumi:"insecureRegistry"`
 	// The type of the ECS instance.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// (Available since v1.170.0) The Public IP of the container group.
+	// (String, Available since v1.170.0) The Public IP of the container group.
 	InternetIp pulumi.StringOutput `pulumi:"internetIp"`
-	// (Available since v1.170.0) The Private IP of the container group.
+	// (String, Available since v1.170.0) The Private IP of the container group.
 	IntranetIp pulumi.StringOutput `pulumi:"intranetIp"`
 	// The amount of memory resources allocated to the container group.
 	Memory pulumi.Float64Output `pulumi:"memory"`
@@ -232,7 +234,9 @@ type ContainerGroup struct {
 	PlainHttpRegistry pulumi.StringPtrOutput `pulumi:"plainHttpRegistry"`
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName pulumi.StringPtrOutput `pulumi:"ramRoleName"`
-	// The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
 	RestartPolicy pulumi.StringOutput `pulumi:"restartPolicy"`
@@ -244,7 +248,7 @@ type ContainerGroup struct {
 	SpotPriceLimit pulumi.Float64Output `pulumi:"spotPriceLimit"`
 	// Filter the results by ECI spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
 	SpotStrategy pulumi.StringOutput `pulumi:"spotStrategy"`
-	// The status of container group.
+	// (String) The status of container group.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -255,7 +259,8 @@ type ContainerGroup struct {
 	// The list of volumes. See `volumes` below.
 	Volumes ContainerGroupVolumeArrayOutput `pulumi:"volumes"`
 	// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-	// **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+	//
+	// > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
 	// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
@@ -335,9 +340,9 @@ type containerGroupState struct {
 	InsecureRegistry *string `pulumi:"insecureRegistry"`
 	// The type of the ECS instance.
 	InstanceType *string `pulumi:"instanceType"`
-	// (Available since v1.170.0) The Public IP of the container group.
+	// (String, Available since v1.170.0) The Public IP of the container group.
 	InternetIp *string `pulumi:"internetIp"`
-	// (Available since v1.170.0) The Private IP of the container group.
+	// (String, Available since v1.170.0) The Private IP of the container group.
 	IntranetIp *string `pulumi:"intranetIp"`
 	// The amount of memory resources allocated to the container group.
 	Memory *float64 `pulumi:"memory"`
@@ -345,7 +350,9 @@ type containerGroupState struct {
 	PlainHttpRegistry *string `pulumi:"plainHttpRegistry"`
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName *string `pulumi:"ramRoleName"`
-	// The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
 	RestartPolicy *string `pulumi:"restartPolicy"`
@@ -357,7 +364,7 @@ type containerGroupState struct {
 	SpotPriceLimit *float64 `pulumi:"spotPriceLimit"`
 	// Filter the results by ECI spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
 	SpotStrategy *string `pulumi:"spotStrategy"`
-	// The status of container group.
+	// (String) The status of container group.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -368,7 +375,8 @@ type containerGroupState struct {
 	// The list of volumes. See `volumes` below.
 	Volumes []ContainerGroupVolume `pulumi:"volumes"`
 	// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-	// **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+	//
+	// > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
 	VswitchId *string `pulumi:"vswitchId"`
 	// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 	ZoneId *string `pulumi:"zoneId"`
@@ -407,9 +415,9 @@ type ContainerGroupState struct {
 	InsecureRegistry pulumi.StringPtrInput
 	// The type of the ECS instance.
 	InstanceType pulumi.StringPtrInput
-	// (Available since v1.170.0) The Public IP of the container group.
+	// (String, Available since v1.170.0) The Public IP of the container group.
 	InternetIp pulumi.StringPtrInput
-	// (Available since v1.170.0) The Private IP of the container group.
+	// (String, Available since v1.170.0) The Private IP of the container group.
 	IntranetIp pulumi.StringPtrInput
 	// The amount of memory resources allocated to the container group.
 	Memory pulumi.Float64PtrInput
@@ -417,7 +425,9 @@ type ContainerGroupState struct {
 	PlainHttpRegistry pulumi.StringPtrInput
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName pulumi.StringPtrInput
-	// The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
 	// The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
 	RestartPolicy pulumi.StringPtrInput
@@ -429,7 +439,7 @@ type ContainerGroupState struct {
 	SpotPriceLimit pulumi.Float64PtrInput
 	// Filter the results by ECI spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
 	SpotStrategy pulumi.StringPtrInput
-	// The status of container group.
+	// (String) The status of container group.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -440,7 +450,8 @@ type ContainerGroupState struct {
 	// The list of volumes. See `volumes` below.
 	Volumes ContainerGroupVolumeArrayInput
 	// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-	// **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+	//
+	// > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
 	VswitchId pulumi.StringPtrInput
 	// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 	ZoneId pulumi.StringPtrInput
@@ -495,7 +506,9 @@ type containerGroupArgs struct {
 	PlainHttpRegistry *string `pulumi:"plainHttpRegistry"`
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName *string `pulumi:"ramRoleName"`
-	// The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
 	RestartPolicy *string `pulumi:"restartPolicy"`
@@ -516,7 +529,8 @@ type containerGroupArgs struct {
 	// The list of volumes. See `volumes` below.
 	Volumes []ContainerGroupVolume `pulumi:"volumes"`
 	// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-	// **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+	//
+	// > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
 	VswitchId string `pulumi:"vswitchId"`
 	// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 	ZoneId *string `pulumi:"zoneId"`
@@ -562,7 +576,9 @@ type ContainerGroupArgs struct {
 	PlainHttpRegistry pulumi.StringPtrInput
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName pulumi.StringPtrInput
-	// The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
 	// The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
 	RestartPolicy pulumi.StringPtrInput
@@ -583,7 +599,8 @@ type ContainerGroupArgs struct {
 	// The list of volumes. See `volumes` below.
 	Volumes ContainerGroupVolumeArrayInput
 	// The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-	// **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+	//
+	// > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
 	VswitchId pulumi.StringInput
 	// The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
 	ZoneId pulumi.StringPtrInput
@@ -758,12 +775,12 @@ func (o ContainerGroupOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.170.0) The Public IP of the container group.
+// (String, Available since v1.170.0) The Public IP of the container group.
 func (o ContainerGroupOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringOutput { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// (Available since v1.170.0) The Private IP of the container group.
+// (String, Available since v1.170.0) The Private IP of the container group.
 func (o ContainerGroupOutput) IntranetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringOutput { return v.IntranetIp }).(pulumi.StringOutput)
 }
@@ -783,7 +800,9 @@ func (o ContainerGroupOutput) RamRoleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringPtrOutput { return v.RamRoleName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+// The ID of the resource group.
+//
+// > **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
 func (o ContainerGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -813,7 +832,7 @@ func (o ContainerGroupOutput) SpotStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringOutput { return v.SpotStrategy }).(pulumi.StringOutput)
 }
 
-// The status of container group.
+// (String) The status of container group.
 func (o ContainerGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -836,7 +855,8 @@ func (o ContainerGroupOutput) Volumes() ContainerGroupVolumeArrayOutput {
 }
 
 // The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-// **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+//
+// > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
 func (o ContainerGroupOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContainerGroup) pulumi.StringOutput { return v.VswitchId }).(pulumi.StringOutput)
 }

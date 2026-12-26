@@ -87,7 +87,7 @@ class GetWafRulesResult:
     @pulumi.getter(name="wafRules")
     def waf_rules(self) -> Sequence['outputs.GetWafRulesWafRuleResult']:
         """
-        A list of Waf Rule Entries. Each element contains the following attributes:
+        A list of Waf Rule Entries.
         """
         return pulumi.get(self, "waf_rules")
 

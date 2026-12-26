@@ -24,7 +24,7 @@ public final class DeploymentStreamingResourceSetting {
      */
     private @Nullable DeploymentStreamingResourceSettingExpertResourceSetting expertResourceSetting;
     /**
-     * @return Resource mode used in streaming mode, valid values: BASIC or EXPERT
+     * @return Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
      * 
      */
     private @Nullable String resourceSettingMode;
@@ -45,7 +45,7 @@ public final class DeploymentStreamingResourceSetting {
         return Optional.ofNullable(this.expertResourceSetting);
     }
     /**
-     * @return Resource mode used in streaming mode, valid values: BASIC or EXPERT
+     * @return Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
      * 
      */
     public Optional<String> resourceSettingMode() {

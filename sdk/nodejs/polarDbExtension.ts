@@ -130,7 +130,7 @@ export class PolarDbExtension extends pulumi.CustomResource {
      */
     declare public readonly dbName: pulumi.Output<string>;
     /**
-     * Default version.
+     * (String) Default version.
      */
     declare public /*out*/ readonly defaultVersion: pulumi.Output<string>;
     /**
@@ -204,7 +204,7 @@ export interface PolarDbExtensionState {
      */
     dbName?: pulumi.Input<string | undefined>;
     /**
-     * Default version.
+     * (String) Default version.
      */
     defaultVersion?: pulumi.Input<string | undefined>;
     /**

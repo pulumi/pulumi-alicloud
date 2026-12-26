@@ -123,14 +123,14 @@ public class AdConnectorOfficeSite extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.adHostname);
     }
     /**
-     * The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+     * The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
      * 
      */
     @Export(name="bandwidth", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> bandwidth;
 
     /**
-     * @return The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+     * @return The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
      * 
      */
     public Output<Optional<Integer>> bandwidth() {
@@ -179,7 +179,10 @@ public class AdConnectorOfficeSite extends com.pulumi.resources.CustomResource {
         return this.cidrBlock;
     }
     /**
-     * The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * The method that you use to connect to cloud desktops.
+     * 
+     * &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * 
      * - `INTERNET`: connects clients to cloud desktops only over the Internet.
      * - `VPC`: connects clients to cloud desktops only over a VPC.
      * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -189,7 +192,10 @@ public class AdConnectorOfficeSite extends com.pulumi.resources.CustomResource {
     private Output<String> desktopAccessType;
 
     /**
-     * @return The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * @return The method that you use to connect to cloud desktops.
+     * 
+     * &gt; **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+     * 
      * - `INTERNET`: connects clients to cloud desktops only over the Internet.
      * - `VPC`: connects clients to cloud desktops only over a VPC.
      * - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -255,14 +261,14 @@ public class AdConnectorOfficeSite extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.domainUserName);
     }
     /**
-     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+     * Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
      * 
      */
     @Export(name="enableAdminAccess", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enableAdminAccess;
 
     /**
-     * @return Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+     * @return Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
      * 
      */
     public Output<Boolean> enableAdminAccess() {
@@ -325,14 +331,14 @@ public class AdConnectorOfficeSite extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.specification);
     }
     /**
-     * The resource State.
+     * (String) The resource State.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The resource State.
+     * @return (String) The resource State.
      * 
      */
     public Output<String> status() {

@@ -20,11 +20,11 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
         /// </summary>
         public readonly int ElasticReservedCu;
         /// <summary>
-        /// The value of maxCU in Reserved CUs.
+        /// (Int) The value of maxCU in Reserved CUs.
         /// </summary>
         public readonly int MaxCu;
         /// <summary>
-        /// The value of minCU in Reserved CUs.
+        /// (Int) The value of minCU in Reserved CUs.
         /// </summary>
         public readonly int MinCu;
 

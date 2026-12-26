@@ -54,7 +54,7 @@ class GetDataCentersResult:
     @pulumi.getter
     def centers(self) -> Sequence['outputs.GetDataCentersCenterResult']:
         """
-        A list of Cassandra data centers. Its every element contains the following attributes:
+        A list of Cassandra data centers.
         """
         return pulumi.get(self, "centers")
 
@@ -62,7 +62,7 @@ class GetDataCentersResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the Cassandra cluster.
+        (String) The ID of the Cassandra cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -78,7 +78,7 @@ class GetDataCentersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        The list of Cassandra data center ids.
+        (List) The list of Cassandra data center ids.
         """
         return pulumi.get(self, "ids")
 
@@ -91,7 +91,7 @@ class GetDataCentersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        The name list of Cassandra data centers.
+        (List) The name list of Cassandra data centers.
         """
         return pulumi.get(self, "names")
 
@@ -125,7 +125,7 @@ def get_data_centers(cluster_id: Optional[_builtins.str] = None,
     The `cassandra_get_data_centers` data source provides a collection of Cassandra Data Centers available in Alicloud account.
     Filters support regular expression for the cluster name or ids.
 
-    > **NOTE:**  Available in 1.88.0+.
+    > **NOTE:** Available since v1.88.0.
 
     > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 
@@ -170,7 +170,7 @@ def get_data_centers_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = 
     The `cassandra_get_data_centers` data source provides a collection of Cassandra Data Centers available in Alicloud account.
     Filters support regular expression for the cluster name or ids.
 
-    > **NOTE:**  Available in 1.88.0+.
+    > **NOTE:** Available since v1.88.0.
 
     > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 

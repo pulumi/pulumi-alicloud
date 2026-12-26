@@ -34,7 +34,9 @@ class PrometheusViewArgs:
         :param pulumi.Input[_builtins.str] prometheus_view_name: The name of the Prometheus view.
         :param pulumi.Input[_builtins.str] version: The version. Valid values: `V1`, `V2`.
         :param pulumi.Input[_builtins.str] workspace: The workspace to which the environment belongs.
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         """
         pulumi.set(__self__, "prometheus_instances", prometheus_instances)
@@ -98,7 +100,9 @@ class PrometheusViewArgs:
     @pulumi.getter(name="authFreeReadPolicy")
     def auth_free_read_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Read password-free address whitelist policy.
+        Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         """
         return pulumi.get(self, "auth_free_read_policy")
 
@@ -133,12 +137,14 @@ class _PrometheusViewState:
         """
         Input properties used for looking up and filtering PrometheusView resources.
 
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy.
-        :param pulumi.Input[_builtins.str] create_time: The time when the instance was created.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the instance was created.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input['PrometheusViewPrometheusInstanceArgs']]] prometheus_instances: The list of Prometheus instances. See `prometheus_instances` below.
         :param pulumi.Input[_builtins.str] prometheus_view_name: The name of the Prometheus view.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] version: The version. Valid values: `V1`, `V2`.
         :param pulumi.Input[_builtins.str] workspace: The workspace to which the environment belongs.
         """
@@ -163,7 +169,9 @@ class _PrometheusViewState:
     @pulumi.getter(name="authFreeReadPolicy")
     def auth_free_read_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Read password-free address whitelist policy.
+        Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         """
         return pulumi.get(self, "auth_free_read_policy")
 
@@ -175,7 +183,7 @@ class _PrometheusViewState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -223,7 +231,7 @@ class _PrometheusViewState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -324,7 +332,9 @@ class PrometheusView(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PrometheusViewPrometheusInstanceArgs', 'PrometheusViewPrometheusInstanceArgsDict', 'outputs.PrometheusViewPrometheusInstance']]]] prometheus_instances: The list of Prometheus instances. See `prometheus_instances` below.
         :param pulumi.Input[_builtins.str] prometheus_view_name: The name of the Prometheus view.
@@ -461,12 +471,14 @@ class PrometheusView(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy.
-        :param pulumi.Input[_builtins.str] create_time: The time when the instance was created.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the instance was created.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PrometheusViewPrometheusInstanceArgs', 'PrometheusViewPrometheusInstanceArgsDict', 'outputs.PrometheusViewPrometheusInstance']]]] prometheus_instances: The list of Prometheus instances. See `prometheus_instances` below.
         :param pulumi.Input[_builtins.str] prometheus_view_name: The name of the Prometheus view.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] version: The version. Valid values: `V1`, `V2`.
         :param pulumi.Input[_builtins.str] workspace: The workspace to which the environment belongs.
         """
@@ -510,7 +522,9 @@ class PrometheusView(pulumi.CustomResource):
     @pulumi.getter(name="authFreeReadPolicy")
     def auth_free_read_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Read password-free address whitelist policy.
+        Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         """
         return pulumi.get(self, "auth_free_read_policy")
 
@@ -518,7 +532,7 @@ class PrometheusView(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -550,7 +564,7 @@ class PrometheusView(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 

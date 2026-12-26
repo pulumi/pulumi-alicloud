@@ -126,7 +126,7 @@ export class AccessPoint extends pulumi.CustomResource {
      */
     declare public readonly accessGroup: pulumi.Output<string>;
     /**
-     * The ID of the access point.
+     * (String) The ID of the access point.
      */
     declare public /*out*/ readonly accessPointId: pulumi.Output<string>;
     /**
@@ -134,7 +134,7 @@ export class AccessPoint extends pulumi.CustomResource {
      */
     declare public readonly accessPointName: pulumi.Output<string | undefined>;
     /**
-     * The time when the access point was created.
+     * (String) The time when the access point was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export class AccessPoint extends pulumi.CustomResource {
      */
     declare public readonly posixUser: pulumi.Output<outputs.nas.AccessPointPosixUser>;
     /**
-     * (Available since v1.254.0) The region ID.
+     * (String, Available since v1.254.0) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -162,7 +162,7 @@ export class AccessPoint extends pulumi.CustomResource {
      */
     declare public readonly rootPathPermission: pulumi.Output<outputs.nas.AccessPointRootPathPermission>;
     /**
-     * The status of the access point.
+     * (String) The status of the access point.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -242,7 +242,7 @@ export interface AccessPointState {
      */
     accessGroup?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the access point.
+     * (String) The ID of the access point.
      */
     accessPointId?: pulumi.Input<string | undefined>;
     /**
@@ -250,7 +250,7 @@ export interface AccessPointState {
      */
     accessPointName?: pulumi.Input<string | undefined>;
     /**
-     * The time when the access point was created.
+     * (String) The time when the access point was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -266,7 +266,7 @@ export interface AccessPointState {
      */
     posixUser?: pulumi.Input<inputs.nas.AccessPointPosixUser | undefined>;
     /**
-     * (Available since v1.254.0) The region ID.
+     * (String, Available since v1.254.0) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -278,7 +278,7 @@ export interface AccessPointState {
      */
     rootPathPermission?: pulumi.Input<inputs.nas.AccessPointRootPathPermission | undefined>;
     /**
-     * The status of the access point.
+     * (String) The status of the access point.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetDedicatedHostsHostResult
     {
         /// <summary>
-        /// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+        /// (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
         /// </summary>
         public readonly string ActionOnMaintenance;
         /// <summary>
-        /// Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+        /// (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
         /// </summary>
         public readonly string AutoPlacement;
         /// <summary>
-        /// The automatic release time of the dedicated host.
+        /// (String) The automatic release time of the dedicated host.
         /// </summary>
         public readonly string AutoReleaseTime;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDedicatedHostsHostCapacityResult> Capacities;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Int) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly int Cores;
         /// <summary>
-        /// (Available since v1.123.1) CPU oversold ratio.
+        /// (Float, Available since v1.123.1) CPU oversold ratio.
         /// </summary>
         public readonly double CpuOverCommitRatio;
         /// <summary>
@@ -50,19 +50,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string DedicatedHostType;
         /// <summary>
-        /// The description of the dedicated host.
+        /// (String) The description of the dedicated host.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The expiration time of the subscription dedicated host.
+        /// (String) The expiration time of the subscription dedicated host.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The GPU model.
+        /// (String) The GPU model.
         /// </summary>
         public readonly string GpuSpec;
         /// <summary>
-        /// ID of the ECS Dedicated Host.
+        /// (String) ID of the ECS Dedicated Host.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -70,11 +70,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDedicatedHostsHostInstanceResult> Instances;
         /// <summary>
-        /// The machine code of the dedicated host.
+        /// (String) The machine code of the dedicated host.
         /// </summary>
         public readonly string MachineId;
         /// <summary>
-        /// dedicated host network parameters. contains the following attributes:
+        /// dedicated host network parameters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDedicatedHostsHostNetworkAttributeResult> NetworkAttributes;
         /// <summary>
@@ -82,11 +82,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDedicatedHostsHostOperationLockResult> OperationLocks;
         /// <summary>
-        /// The billing method of the dedicated host.
+        /// (String) The billing method of the dedicated host.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The number of physical GPUs.
+        /// (Int) The number of physical GPUs.
         /// </summary>
         public readonly int PhysicalGpus;
         /// <summary>
@@ -94,27 +94,27 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The unit of the subscription billing method.
+        /// (String) The unit of the subscription billing method.
         /// </summary>
         public readonly string SaleCycle;
         /// <summary>
-        /// The number of physical CPUs.
+        /// (Int) The number of physical CPUs.
         /// </summary>
         public readonly int Sockets;
         /// <summary>
-        /// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+        /// The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// (Available since v1.123.1) A custom instance type family supported by a dedicated host.
+        /// (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
         /// </summary>
         public readonly ImmutableArray<string> SupportedCustomInstanceTypeFamilies;
         /// <summary>
-        /// (Available since v1.123.1) ECS instance type family supported by the dedicated host.
+        /// (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
         /// </summary>
         public readonly ImmutableArray<string> SupportedInstanceTypeFamilies;
         /// <summary>
-        /// The list of ECS instance.
+        /// (List) The list of ECS instance.
         /// </summary>
         public readonly ImmutableArray<string> SupportedInstanceTypesLists;
         /// <summary>

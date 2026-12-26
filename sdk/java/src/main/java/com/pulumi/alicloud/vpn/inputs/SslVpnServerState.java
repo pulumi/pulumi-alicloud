@@ -69,14 +69,14 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of current connections.
+     * (Int) The number of current connections.
      * 
      */
     @Import(name="connections")
     private @Nullable Output<Integer> connections;
 
     /**
-     * @return The number of current connections.
+     * @return (Int) The number of current connections.
      * 
      */
     public Optional<Output<Integer>> connections() {
@@ -84,14 +84,14 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The internet IP of the SSL-VPN server.
+     * (String) The internet IP of the SSL-VPN server.
      * 
      */
     @Import(name="internetIp")
     private @Nullable Output<String> internetIp;
 
     /**
-     * @return The internet IP of the SSL-VPN server.
+     * @return (String) The internet IP of the SSL-VPN server.
      * 
      */
     public Optional<Output<String>> internetIp() {
@@ -114,14 +114,14 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum number of connections.
+     * (Int) The maximum number of connections.
      * 
      */
     @Import(name="maxConnections")
     private @Nullable Output<Integer> maxConnections;
 
     /**
-     * @return The maximum number of connections.
+     * @return (Int) The maximum number of connections.
      * 
      */
     public Optional<Output<Integer>> maxConnections() {
@@ -159,14 +159,14 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * @return The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -292,7 +292,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connections The number of current connections.
+         * @param connections (Int) The number of current connections.
          * 
          * @return builder
          * 
@@ -303,7 +303,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connections The number of current connections.
+         * @param connections (Int) The number of current connections.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetIp The internet IP of the SSL-VPN server.
+         * @param internetIp (String) The internet IP of the SSL-VPN server.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetIp The internet IP of the SSL-VPN server.
+         * @param internetIp (String) The internet IP of the SSL-VPN server.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxConnections The maximum number of connections.
+         * @param maxConnections (Int) The maximum number of connections.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxConnections The maximum number of connections.
+         * @param maxConnections (Int) The maximum number of connections.
          * 
          * @return builder
          * 
@@ -418,7 +418,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+         * @param protocol The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
          * 
          * @return builder
          * 
@@ -429,7 +429,7 @@ public final class SslVpnServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+         * @param protocol The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
          * 
          * @return builder
          * 

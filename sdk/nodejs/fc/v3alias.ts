@@ -93,7 +93,7 @@ export class V3Alias extends pulumi.CustomResource {
      */
     declare public readonly aliasName: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class V3Alias extends pulumi.CustomResource {
      */
     declare public readonly functionName: pulumi.Output<string>;
     /**
-     * (Available since v1.234.0) Last modification time
+     * (String, Available since v1.234.0) Last modification time
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
@@ -164,7 +164,7 @@ export interface V3AliasState {
      */
     aliasName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -176,7 +176,7 @@ export interface V3AliasState {
      */
     functionName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) Last modification time
+     * (String, Available since v1.234.0) Last modification time
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**

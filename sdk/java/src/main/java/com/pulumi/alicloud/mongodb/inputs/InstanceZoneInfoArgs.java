@@ -16,14 +16,14 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
     public static final InstanceZoneInfoArgs Empty = new InstanceZoneInfoArgs();
 
     /**
-     * The ID of the node.
+     * (String) The ID of the node.
      * 
      */
     @Import(name="insName")
     private @Nullable Output<String> insName;
 
     /**
-     * @return The ID of the node.
+     * @return (String) The ID of the node.
      * 
      */
     public Optional<Output<String>> insName() {
@@ -31,14 +31,14 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The type of the node.
+     * (String) The type of the node.
      * 
      */
     @Import(name="nodeType")
     private @Nullable Output<String> nodeType;
 
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     public Optional<Output<String>> nodeType() {
@@ -46,14 +46,14 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The id of the role.
+     * (String) The id of the role.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The id of the role.
+     * @return (String) The id of the role.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -61,14 +61,14 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The role of the node.
+     * (String) The role of the node.
      * 
      */
     @Import(name="roleType")
     private @Nullable Output<String> roleType;
 
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<Output<String>> roleType() {
@@ -123,7 +123,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param insName The ID of the node.
+         * @param insName (String) The ID of the node.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param insName The ID of the node.
+         * @param insName (String) The ID of the node.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeType The type of the node.
+         * @param nodeType (String) The type of the node.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeType The type of the node.
+         * @param nodeType (String) The type of the node.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param roleId The id of the role.
+         * @param roleId (String) The id of the role.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param roleId The id of the role.
+         * @param roleId (String) The id of the role.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param roleType The role of the node.
+         * @param roleType (String) The role of the node.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class InstanceZoneInfoArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param roleType The role of the node.
+         * @param roleType (String) The role of the node.
          * 
          * @return builder
          * 

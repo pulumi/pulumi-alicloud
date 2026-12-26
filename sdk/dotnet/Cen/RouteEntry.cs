@@ -132,10 +132,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The destination CIDR block of the route entry to publish.
-        /// 
-        /// -&gt;**NOTE:** The "AlicloudCenInstanceRouteEntries" resource depends on the related "alicloud.cen.InstanceAttachment" resource.
-        /// 
-        /// -&gt;**NOTE:** The "alicloud.cen.InstanceAttachment" resource should depend on the related "alicloud.vpc.Switch" resource.
         /// </summary>
         [Output("cidrBlock")]
         public Output<string> CidrBlock { get; private set; } = null!;
@@ -200,10 +196,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The destination CIDR block of the route entry to publish.
-        /// 
-        /// -&gt;**NOTE:** The "AlicloudCenInstanceRouteEntries" resource depends on the related "alicloud.cen.InstanceAttachment" resource.
-        /// 
-        /// -&gt;**NOTE:** The "alicloud.cen.InstanceAttachment" resource should depend on the related "alicloud.vpc.Switch" resource.
         /// </summary>
         [Input("cidrBlock", required: true)]
         public Input<string> CidrBlock { get; set; } = null!;
@@ -230,10 +222,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The destination CIDR block of the route entry to publish.
-        /// 
-        /// -&gt;**NOTE:** The "AlicloudCenInstanceRouteEntries" resource depends on the related "alicloud.cen.InstanceAttachment" resource.
-        /// 
-        /// -&gt;**NOTE:** The "alicloud.cen.InstanceAttachment" resource should depend on the related "alicloud.vpc.Switch" resource.
         /// </summary>
         [Input("cidrBlock")]
         public Input<string>? CidrBlock { get; set; }

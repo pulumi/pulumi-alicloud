@@ -85,18 +85,18 @@ type PasswordPolicy struct {
 	HardExpiry pulumi.BoolPtrOutput `pulumi:"hardExpiry"`
 	// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
 	// Value range: 0~32.
-	// Default value: 0, which means that the password retry constraint is not enabled.
+	// Default value: `0`, which means that the password retry constraint is not enabled.
 	MaxLoginAttemps pulumi.IntPtrOutput `pulumi:"maxLoginAttemps"`
 	// Password validity period.
 	// Value range: 0~1095. Unit: days.
-	// Default value: 0, which means never expires.
+	// Default value: `0`, which means never expires.
 	MaxPasswordAge pulumi.IntPtrOutput `pulumi:"maxPasswordAge"`
 	// The minimum number of unique characters in the password.
-	// Valid values: 0 to 8.
+	// Valid values: `0` to `8`.
 	// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
 	MinimumPasswordDifferentCharacter pulumi.IntPtrOutput `pulumi:"minimumPasswordDifferentCharacter"`
 	// The minimum number of characters in the password.
-	// Valid values: 8 to 32. Default value: 8.
+	// Valid values: `8` to `32`. Default value: `8`.
 	MinimumPasswordLength pulumi.IntOutput `pulumi:"minimumPasswordLength"`
 	// Whether the user name is not allowed in the password. Value:
 	// - true: The password cannot contain the user name.
@@ -104,7 +104,7 @@ type PasswordPolicy struct {
 	PasswordNotContainUserName pulumi.BoolPtrOutput `pulumi:"passwordNotContainUserName"`
 	// Historical password check policy.
 	// Do not use the previous N Passwords. The value range of N is 0 to 24.
-	// Default value: 0, indicating that the historical password check policy is not enabled.
+	// Default value: `0`, indicating that the historical password check policy is not enabled.
 	PasswordReusePrevention pulumi.IntPtrOutput `pulumi:"passwordReusePrevention"`
 	// Specifies whether the password must contain lowercase letters. Valid values:
 	// - true
@@ -160,18 +160,18 @@ type passwordPolicyState struct {
 	HardExpiry *bool `pulumi:"hardExpiry"`
 	// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
 	// Value range: 0~32.
-	// Default value: 0, which means that the password retry constraint is not enabled.
+	// Default value: `0`, which means that the password retry constraint is not enabled.
 	MaxLoginAttemps *int `pulumi:"maxLoginAttemps"`
 	// Password validity period.
 	// Value range: 0~1095. Unit: days.
-	// Default value: 0, which means never expires.
+	// Default value: `0`, which means never expires.
 	MaxPasswordAge *int `pulumi:"maxPasswordAge"`
 	// The minimum number of unique characters in the password.
-	// Valid values: 0 to 8.
+	// Valid values: `0` to `8`.
 	// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
 	MinimumPasswordDifferentCharacter *int `pulumi:"minimumPasswordDifferentCharacter"`
 	// The minimum number of characters in the password.
-	// Valid values: 8 to 32. Default value: 8.
+	// Valid values: `8` to `32`. Default value: `8`.
 	MinimumPasswordLength *int `pulumi:"minimumPasswordLength"`
 	// Whether the user name is not allowed in the password. Value:
 	// - true: The password cannot contain the user name.
@@ -179,7 +179,7 @@ type passwordPolicyState struct {
 	PasswordNotContainUserName *bool `pulumi:"passwordNotContainUserName"`
 	// Historical password check policy.
 	// Do not use the previous N Passwords. The value range of N is 0 to 24.
-	// Default value: 0, indicating that the historical password check policy is not enabled.
+	// Default value: `0`, indicating that the historical password check policy is not enabled.
 	PasswordReusePrevention *int `pulumi:"passwordReusePrevention"`
 	// Specifies whether the password must contain lowercase letters. Valid values:
 	// - true
@@ -206,18 +206,18 @@ type PasswordPolicyState struct {
 	HardExpiry pulumi.BoolPtrInput
 	// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
 	// Value range: 0~32.
-	// Default value: 0, which means that the password retry constraint is not enabled.
+	// Default value: `0`, which means that the password retry constraint is not enabled.
 	MaxLoginAttemps pulumi.IntPtrInput
 	// Password validity period.
 	// Value range: 0~1095. Unit: days.
-	// Default value: 0, which means never expires.
+	// Default value: `0`, which means never expires.
 	MaxPasswordAge pulumi.IntPtrInput
 	// The minimum number of unique characters in the password.
-	// Valid values: 0 to 8.
+	// Valid values: `0` to `8`.
 	// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
 	MinimumPasswordDifferentCharacter pulumi.IntPtrInput
 	// The minimum number of characters in the password.
-	// Valid values: 8 to 32. Default value: 8.
+	// Valid values: `8` to `32`. Default value: `8`.
 	MinimumPasswordLength pulumi.IntPtrInput
 	// Whether the user name is not allowed in the password. Value:
 	// - true: The password cannot contain the user name.
@@ -225,7 +225,7 @@ type PasswordPolicyState struct {
 	PasswordNotContainUserName pulumi.BoolPtrInput
 	// Historical password check policy.
 	// Do not use the previous N Passwords. The value range of N is 0 to 24.
-	// Default value: 0, indicating that the historical password check policy is not enabled.
+	// Default value: `0`, indicating that the historical password check policy is not enabled.
 	PasswordReusePrevention pulumi.IntPtrInput
 	// Specifies whether the password must contain lowercase letters. Valid values:
 	// - true
@@ -262,18 +262,18 @@ type passwordPolicyArgs struct {
 	HardExpiry *bool `pulumi:"hardExpiry"`
 	// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
 	// Value range: 0~32.
-	// Default value: 0, which means that the password retry constraint is not enabled.
+	// Default value: `0`, which means that the password retry constraint is not enabled.
 	MaxLoginAttemps *int `pulumi:"maxLoginAttemps"`
 	// Password validity period.
 	// Value range: 0~1095. Unit: days.
-	// Default value: 0, which means never expires.
+	// Default value: `0`, which means never expires.
 	MaxPasswordAge *int `pulumi:"maxPasswordAge"`
 	// The minimum number of unique characters in the password.
-	// Valid values: 0 to 8.
+	// Valid values: `0` to `8`.
 	// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
 	MinimumPasswordDifferentCharacter *int `pulumi:"minimumPasswordDifferentCharacter"`
 	// The minimum number of characters in the password.
-	// Valid values: 8 to 32. Default value: 8.
+	// Valid values: `8` to `32`. Default value: `8`.
 	MinimumPasswordLength *int `pulumi:"minimumPasswordLength"`
 	// Whether the user name is not allowed in the password. Value:
 	// - true: The password cannot contain the user name.
@@ -281,7 +281,7 @@ type passwordPolicyArgs struct {
 	PasswordNotContainUserName *bool `pulumi:"passwordNotContainUserName"`
 	// Historical password check policy.
 	// Do not use the previous N Passwords. The value range of N is 0 to 24.
-	// Default value: 0, indicating that the historical password check policy is not enabled.
+	// Default value: `0`, indicating that the historical password check policy is not enabled.
 	PasswordReusePrevention *int `pulumi:"passwordReusePrevention"`
 	// Specifies whether the password must contain lowercase letters. Valid values:
 	// - true
@@ -309,18 +309,18 @@ type PasswordPolicyArgs struct {
 	HardExpiry pulumi.BoolPtrInput
 	// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
 	// Value range: 0~32.
-	// Default value: 0, which means that the password retry constraint is not enabled.
+	// Default value: `0`, which means that the password retry constraint is not enabled.
 	MaxLoginAttemps pulumi.IntPtrInput
 	// Password validity period.
 	// Value range: 0~1095. Unit: days.
-	// Default value: 0, which means never expires.
+	// Default value: `0`, which means never expires.
 	MaxPasswordAge pulumi.IntPtrInput
 	// The minimum number of unique characters in the password.
-	// Valid values: 0 to 8.
+	// Valid values: `0` to `8`.
 	// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
 	MinimumPasswordDifferentCharacter pulumi.IntPtrInput
 	// The minimum number of characters in the password.
-	// Valid values: 8 to 32. Default value: 8.
+	// Valid values: `8` to `32`. Default value: `8`.
 	MinimumPasswordLength pulumi.IntPtrInput
 	// Whether the user name is not allowed in the password. Value:
 	// - true: The password cannot contain the user name.
@@ -328,7 +328,7 @@ type PasswordPolicyArgs struct {
 	PasswordNotContainUserName pulumi.BoolPtrInput
 	// Historical password check policy.
 	// Do not use the previous N Passwords. The value range of N is 0 to 24.
-	// Default value: 0, indicating that the historical password check policy is not enabled.
+	// Default value: `0`, indicating that the historical password check policy is not enabled.
 	PasswordReusePrevention pulumi.IntPtrInput
 	// Specifies whether the password must contain lowercase letters. Valid values:
 	// - true
@@ -444,27 +444,27 @@ func (o PasswordPolicyOutput) HardExpiry() pulumi.BoolPtrOutput {
 
 // Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
 // Value range: 0~32.
-// Default value: 0, which means that the password retry constraint is not enabled.
+// Default value: `0`, which means that the password retry constraint is not enabled.
 func (o PasswordPolicyOutput) MaxLoginAttemps() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PasswordPolicy) pulumi.IntPtrOutput { return v.MaxLoginAttemps }).(pulumi.IntPtrOutput)
 }
 
 // Password validity period.
 // Value range: 0~1095. Unit: days.
-// Default value: 0, which means never expires.
+// Default value: `0`, which means never expires.
 func (o PasswordPolicyOutput) MaxPasswordAge() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PasswordPolicy) pulumi.IntPtrOutput { return v.MaxPasswordAge }).(pulumi.IntPtrOutput)
 }
 
 // The minimum number of unique characters in the password.
-// Valid values: 0 to 8.
+// Valid values: `0` to `8`.
 // The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
 func (o PasswordPolicyOutput) MinimumPasswordDifferentCharacter() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PasswordPolicy) pulumi.IntPtrOutput { return v.MinimumPasswordDifferentCharacter }).(pulumi.IntPtrOutput)
 }
 
 // The minimum number of characters in the password.
-// Valid values: 8 to 32. Default value: 8.
+// Valid values: `8` to `32`. Default value: `8`.
 func (o PasswordPolicyOutput) MinimumPasswordLength() pulumi.IntOutput {
 	return o.ApplyT(func(v *PasswordPolicy) pulumi.IntOutput { return v.MinimumPasswordLength }).(pulumi.IntOutput)
 }
@@ -478,7 +478,7 @@ func (o PasswordPolicyOutput) PasswordNotContainUserName() pulumi.BoolPtrOutput 
 
 // Historical password check policy.
 // Do not use the previous N Passwords. The value range of N is 0 to 24.
-// Default value: 0, indicating that the historical password check policy is not enabled.
+// Default value: `0`, indicating that the historical password check policy is not enabled.
 func (o PasswordPolicyOutput) PasswordReusePrevention() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PasswordPolicy) pulumi.IntPtrOutput { return v.PasswordReusePrevention }).(pulumi.IntPtrOutput)
 }

@@ -150,11 +150,11 @@ export class ScalingGroup extends pulumi.CustomResource {
      */
     declare public readonly albServerGroups: pulumi.Output<outputs.ess.ScalingGroupAlbServerGroup[] | undefined>;
     /**
-     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      */
     declare public readonly allocationStrategy: pulumi.Output<string>;
     /**
-     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
      */
     declare public readonly autoRebalance: pulumi.Output<boolean | undefined>;
     /**
@@ -162,31 +162,31 @@ export class ScalingGroup extends pulumi.CustomResource {
      */
     declare public readonly azBalance: pulumi.Output<boolean | undefined>;
     /**
-     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
      */
     declare public readonly balanceMode: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      */
     declare public readonly capacityOptionsCompensateWithOnDemand: pulumi.Output<boolean>;
     /**
-     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
      */
     declare public readonly capacityOptionsOnDemandBaseCapacity: pulumi.Output<number>;
     /**
-     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `onDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
      */
     declare public readonly capacityOptionsOnDemandPercentageAboveBaseCapacity: pulumi.Output<number>;
     /**
-     * The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+     * The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
      */
     declare public readonly capacityOptionsPriceComparisonMode: pulumi.Output<string>;
     /**
-     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `onDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
      */
     declare public readonly capacityOptionsSpotAutoReplaceOnDemand: pulumi.Output<boolean>;
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      */
     declare public readonly compensateWithOnDemand: pulumi.Output<boolean>;
     /**
@@ -204,7 +204,7 @@ export class ScalingGroup extends pulumi.CustomResource {
      */
     declare public readonly defaultCooldown: pulumi.Output<number | undefined>;
     /**
-     * Expected number of ECS instances in the scaling group. Value range: [min_size, maxSize].
+     * Expected number of ECS instances in the scaling group. Value range: [`minSize`, `maxSize`].
      */
     declare public readonly desiredCapacity: pulumi.Output<number | undefined>;
     /**
@@ -212,15 +212,15 @@ export class ScalingGroup extends pulumi.CustomResource {
      */
     declare public readonly groupDeletionProtection: pulumi.Output<boolean | undefined>;
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+     * Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
      */
     declare public readonly groupType: pulumi.Output<string>;
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+     * Resource type within scaling group. Default to `ECS`. It conflicts with `healthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
      */
     declare public readonly healthCheckType: pulumi.Output<string>;
     /**
-     * The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+     * The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
      */
     declare public readonly healthCheckTypes: pulumi.Output<string[] | undefined>;
     /**
@@ -254,16 +254,18 @@ export class ScalingGroup extends pulumi.CustomResource {
     declare public readonly maxInstanceLifetime: pulumi.Output<number | undefined>;
     /**
      * Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
+     *
+     * > **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
      */
     declare public readonly maxSize: pulumi.Output<number>;
     /**
      * Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
+     *
+     * > **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
      */
     declare public readonly minSize: pulumi.Output<number>;
     /**
-     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
      */
     declare public readonly multiAzPolicy: pulumi.Output<string | undefined>;
     /**
@@ -295,11 +297,11 @@ export class ScalingGroup extends pulumi.CustomResource {
      */
     declare public readonly scalingGroupName: pulumi.Output<string | undefined>;
     /**
-     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
      */
     declare public readonly scalingPolicy: pulumi.Output<string>;
     /**
-     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      */
     declare public readonly spotAllocationStrategy: pulumi.Output<string>;
     /**
@@ -311,7 +313,7 @@ export class ScalingGroup extends pulumi.CustomResource {
      */
     declare public readonly spotInstanceRemedy: pulumi.Output<boolean>;
     /**
-     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
      */
     declare public readonly stopInstanceTimeout: pulumi.Output<number | undefined>;
     /**
@@ -321,7 +323,7 @@ export class ScalingGroup extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+     * It has been deprecated from version 1.7.1 and new field `vswitchIds` replaces it.
      *
      * @deprecated Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.
      */
@@ -451,11 +453,11 @@ export interface ScalingGroupState {
      */
     albServerGroups?: pulumi.Input<pulumi.Input<inputs.ess.ScalingGroupAlbServerGroup>[] | undefined>;
     /**
-     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      */
     allocationStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
      */
     autoRebalance?: pulumi.Input<boolean | undefined>;
     /**
@@ -463,31 +465,31 @@ export interface ScalingGroupState {
      */
     azBalance?: pulumi.Input<boolean | undefined>;
     /**
-     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
      */
     balanceMode?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      */
     capacityOptionsCompensateWithOnDemand?: pulumi.Input<boolean | undefined>;
     /**
-     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
      */
     capacityOptionsOnDemandBaseCapacity?: pulumi.Input<number | undefined>;
     /**
-     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `onDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
      */
     capacityOptionsOnDemandPercentageAboveBaseCapacity?: pulumi.Input<number | undefined>;
     /**
-     * The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+     * The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
      */
     capacityOptionsPriceComparisonMode?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `onDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
      */
     capacityOptionsSpotAutoReplaceOnDemand?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      */
     compensateWithOnDemand?: pulumi.Input<boolean | undefined>;
     /**
@@ -505,7 +507,7 @@ export interface ScalingGroupState {
      */
     defaultCooldown?: pulumi.Input<number | undefined>;
     /**
-     * Expected number of ECS instances in the scaling group. Value range: [min_size, maxSize].
+     * Expected number of ECS instances in the scaling group. Value range: [`minSize`, `maxSize`].
      */
     desiredCapacity?: pulumi.Input<number | undefined>;
     /**
@@ -513,15 +515,15 @@ export interface ScalingGroupState {
      */
     groupDeletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+     * Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
      */
     groupType?: pulumi.Input<string | undefined>;
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+     * Resource type within scaling group. Default to `ECS`. It conflicts with `healthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
      */
     healthCheckType?: pulumi.Input<string | undefined>;
     /**
-     * The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+     * The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
      */
     healthCheckTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -555,16 +557,18 @@ export interface ScalingGroupState {
     maxInstanceLifetime?: pulumi.Input<number | undefined>;
     /**
      * Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
+     *
+     * > **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
      */
     maxSize?: pulumi.Input<number | undefined>;
     /**
      * Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
+     *
+     * > **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
      */
     minSize?: pulumi.Input<number | undefined>;
     /**
-     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
      */
     multiAzPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -596,11 +600,11 @@ export interface ScalingGroupState {
      */
     scalingGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
      */
     scalingPolicy?: pulumi.Input<string | undefined>;
     /**
-     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      */
     spotAllocationStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -612,7 +616,7 @@ export interface ScalingGroupState {
      */
     spotInstanceRemedy?: pulumi.Input<boolean | undefined>;
     /**
-     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
      */
     stopInstanceTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -622,7 +626,7 @@ export interface ScalingGroupState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+     * It has been deprecated from version 1.7.1 and new field `vswitchIds` replaces it.
      *
      * @deprecated Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.
      */
@@ -642,11 +646,11 @@ export interface ScalingGroupArgs {
      */
     albServerGroups?: pulumi.Input<pulumi.Input<inputs.ess.ScalingGroupAlbServerGroup>[] | undefined>;
     /**
-     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      */
     allocationStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
      */
     autoRebalance?: pulumi.Input<boolean | undefined>;
     /**
@@ -654,31 +658,31 @@ export interface ScalingGroupArgs {
      */
     azBalance?: pulumi.Input<boolean | undefined>;
     /**
-     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
      */
     balanceMode?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      */
     capacityOptionsCompensateWithOnDemand?: pulumi.Input<boolean | undefined>;
     /**
-     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 0.
+     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
      */
     capacityOptionsOnDemandBaseCapacity?: pulumi.Input<number | undefined>;
     /**
-     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. 'on_demand_base_capacity' specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set 'multi_az_policy' to COMPOSABLE, the default value of this parameter is 100.
+     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `onDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
      */
     capacityOptionsOnDemandPercentageAboveBaseCapacity?: pulumi.Input<number | undefined>;
     /**
-     * The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+     * The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
      */
     capacityOptionsPriceComparisonMode?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify 'compensate_with_on_demand', it may result in a higher percentage of pay-as-you-go instances compared to the value of 'on_demand_percentage_above_base_capacity'. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify 'compensate_with_on_demand', Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `onDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
      */
     capacityOptionsSpotAutoReplaceOnDemand?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set 'multi_az_policy' to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      */
     compensateWithOnDemand?: pulumi.Input<boolean | undefined>;
     /**
@@ -696,7 +700,7 @@ export interface ScalingGroupArgs {
      */
     defaultCooldown?: pulumi.Input<number | undefined>;
     /**
-     * Expected number of ECS instances in the scaling group. Value range: [min_size, maxSize].
+     * Expected number of ECS instances in the scaling group. Value range: [`minSize`, `maxSize`].
      */
     desiredCapacity?: pulumi.Input<number | undefined>;
     /**
@@ -704,15 +708,15 @@ export interface ScalingGroupArgs {
      */
     groupDeletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+     * Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
      */
     groupType?: pulumi.Input<string | undefined>;
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+     * Resource type within scaling group. Default to `ECS`. It conflicts with `healthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
      */
     healthCheckType?: pulumi.Input<string | undefined>;
     /**
-     * The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+     * The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
      */
     healthCheckTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -746,16 +750,18 @@ export interface ScalingGroupArgs {
     maxInstanceLifetime?: pulumi.Input<number | undefined>;
     /**
      * Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
+     *
+     * > **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
      */
     maxSize: pulumi.Input<number>;
     /**
      * Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
+     *
+     * > **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
      */
     minSize: pulumi.Input<number>;
     /**
-     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
      */
     multiAzPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -787,11 +793,11 @@ export interface ScalingGroupArgs {
      */
     scalingGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
      */
     scalingPolicy?: pulumi.Input<string | undefined>;
     /**
-     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      */
     spotAllocationStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -803,7 +809,7 @@ export interface ScalingGroupArgs {
      */
     spotInstanceRemedy?: pulumi.Input<boolean | undefined>;
     /**
-     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
      */
     stopInstanceTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -813,7 +819,7 @@ export interface ScalingGroupArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
+     * It has been deprecated from version 1.7.1 and new field `vswitchIds` replaces it.
      *
      * @deprecated Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.
      */

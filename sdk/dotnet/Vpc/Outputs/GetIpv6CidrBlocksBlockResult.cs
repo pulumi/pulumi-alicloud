@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpv6CidrBlocksBlockResult
     {
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The additional IPv6 CIDR block to be removed.
+        /// (String) The additional IPv6 CIDR block to be removed.
         /// </summary>
         public readonly string Ipv6CidrBlock;
 

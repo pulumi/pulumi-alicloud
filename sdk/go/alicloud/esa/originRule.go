@@ -75,7 +75,7 @@ import (
 type OriginRule struct {
 	pulumi.CustomResourceState
 
-	// Back-to-source rule configuration ID
+	// (Int) Back-to-source rule configuration ID
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Overwrite the DNS resolution record of the origin request.
 	DnsRecord pulumi.StringPtrOutput `pulumi:"dnsRecord"`
@@ -121,7 +121,7 @@ type OriginRule struct {
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
 	// The site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 }
 
@@ -158,7 +158,7 @@ func GetOriginRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering OriginRule resources.
 type originRuleState struct {
-	// Back-to-source rule configuration ID
+	// (Int) Back-to-source rule configuration ID
 	ConfigId *int `pulumi:"configId"`
 	// Overwrite the DNS resolution record of the origin request.
 	DnsRecord *string `pulumi:"dnsRecord"`
@@ -204,12 +204,12 @@ type originRuleState struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
 type OriginRuleState struct {
-	// Back-to-source rule configuration ID
+	// (Int) Back-to-source rule configuration ID
 	ConfigId pulumi.IntPtrInput
 	// Overwrite the DNS resolution record of the origin request.
 	DnsRecord pulumi.StringPtrInput
@@ -255,7 +255,7 @@ type OriginRuleState struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -314,7 +314,7 @@ type originRuleArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
@@ -364,7 +364,7 @@ type OriginRuleArgs struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -455,7 +455,7 @@ func (o OriginRuleOutput) ToOriginRuleOutputWithContext(ctx context.Context) Ori
 	return o
 }
 
-// Back-to-source rule configuration ID
+// (Int) Back-to-source rule configuration ID
 func (o OriginRuleOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *OriginRule) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -567,7 +567,7 @@ func (o OriginRuleOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginRule) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o OriginRuleOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OriginRule) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

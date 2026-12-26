@@ -5,6 +5,7 @@ package com.pulumi.alicloud.esa;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -76,6 +77,21 @@ public final class RoutineArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     * 
+     */
+    @Import(name="hasAssets")
+    private @Nullable Output<Boolean> hasAssets;
+
+    /**
+     * @return Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     * 
+     */
+    public Optional<Output<Boolean>> hasAssets() {
+        return Optional.ofNullable(this.hasAssets);
+    }
+
+    /**
      * Routine Name, which must be unique in the same account.
      * 
      */
@@ -97,6 +113,7 @@ public final class RoutineArgs extends com.pulumi.resources.ResourceArgs {
         this.codeDescription = $.codeDescription;
         this.deployEnv = $.deployEnv;
         this.description = $.description;
+        this.hasAssets = $.hasAssets;
         this.name = $.name;
     }
 
@@ -200,6 +217,27 @@ public final class RoutineArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder description(String description) {
             return description(Output.of(description));
+        }
+
+        /**
+         * @param hasAssets Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hasAssets(@Nullable Output<Boolean> hasAssets) {
+            $.hasAssets = hasAssets;
+            return this;
+        }
+
+        /**
+         * @param hasAssets Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hasAssets(Boolean hasAssets) {
+            return hasAssets(Output.of(hasAssets));
         }
 
         /**

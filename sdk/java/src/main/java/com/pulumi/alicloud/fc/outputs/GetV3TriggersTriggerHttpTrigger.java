@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetV3TriggersTriggerHttpTrigger {
     /**
-     * @return The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+     * @return (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
      * 
      */
     private String urlInternet;
     /**
-     * @return The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+     * @return (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
      * 
      */
     private String urlIntranet;
 
     private GetV3TriggersTriggerHttpTrigger() {}
     /**
-     * @return The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+     * @return (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
      * 
      */
     public String urlInternet() {
         return this.urlInternet;
     }
     /**
-     * @return The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+     * @return (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
      * 
      */
     public String urlIntranet() {

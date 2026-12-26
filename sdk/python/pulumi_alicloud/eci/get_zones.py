@@ -55,7 +55,7 @@ class GetZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetZonesZoneResult']:
         """
-        A list of eci Instance zones. Each element contains the following attributes:
+        A list of eci Instance zones.
         """
         return pulumi.get(self, "zones")
 

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cddc.Outputs
     public sealed class GetDedicatedHostAccountsAccountResult
     {
         /// <summary>
-        /// The name of the Dedicated host account.
+        /// (String) The name of the Dedicated host account.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// The ID of the Dedicated host.
+        /// The ID of the host.
         /// </summary>
         public readonly string DedicatedHostId;
         /// <summary>
-        /// The ID of the Dedicated Host Account. The value formats as `&lt;dedicated_host_id&gt;:&lt;account_name&gt;`.
+        /// (String) The ID of the Dedicated Host Account. The value formats as `&lt;dedicated_host_id&gt;:&lt;account_name&gt;`.
         /// </summary>
         public readonly string Id;
 

@@ -143,14 +143,14 @@ public class InterRegionTrafficQosPolicy extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.interRegionTrafficQosPolicyName);
     }
     /**
-     * The status of the traffic scheduling policy.
+     * (String) The status of the traffic scheduling policy.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the traffic scheduling policy.
+     * @return (String) The status of the traffic scheduling policy.
      * 
      */
     public Output<String> status() {

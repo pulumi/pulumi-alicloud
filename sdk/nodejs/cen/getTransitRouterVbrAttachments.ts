@@ -7,9 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+ * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
  *
- * > **NOTE:** Available in 1.126.0+
+ * > **NOTE:** Available since v1.126.0+
  *
  * ## Example Usage
  *
@@ -65,7 +65,7 @@ export interface GetTransitRouterVbrAttachmentsArgs {
  */
 export interface GetTransitRouterVbrAttachmentsResult {
     /**
-     * A list of CEN Transit Router VBR Attachments. Each element contains the following attributes:
+     * A list of CEN Transit Router VBR Attachments.
      */
     readonly attachments: outputs.cen.GetTransitRouterVbrAttachmentsAttachment[];
     readonly cenId: string;
@@ -74,20 +74,20 @@ export interface GetTransitRouterVbrAttachmentsResult {
      */
     readonly id: string;
     /**
-     * A list of CEN Transit Router VBR attachment IDs.
+     * (List) A list of CEN Transit Router VBR attachment IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the transit router attachment.
+     * (String) The status of the transit router attachment.
      */
     readonly status?: string;
     readonly transitRouterId?: string;
 }
 /**
- * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+ * This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
  *
- * > **NOTE:** Available in 1.126.0+
+ * > **NOTE:** Available since v1.126.0+
  *
  * ## Example Usage
  *

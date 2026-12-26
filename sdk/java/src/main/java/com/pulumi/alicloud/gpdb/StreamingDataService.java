@@ -116,14 +116,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:gpdb/streamingDataService:StreamingDataService")
 public class StreamingDataService extends com.pulumi.resources.CustomResource {
     /**
-     * Create time
+     * (String) Create time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Create time
+     * @return (String) Create time
      * 
      */
     public Output<String> createTime() {
@@ -158,14 +158,14 @@ public class StreamingDataService extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceDescription);
     }
     /**
-     * Service ID
+     * (String) Service ID
      * 
      */
     @Export(name="serviceId", refs={String.class}, tree="[0]")
     private Output<String> serviceId;
 
     /**
-     * @return Service ID
+     * @return (String) Service ID
      * 
      */
     public Output<String> serviceId() {
@@ -186,28 +186,28 @@ public class StreamingDataService extends com.pulumi.resources.CustomResource {
         return this.serviceName;
     }
     /**
-     * Resource Specifications
+     * The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      * 
      */
     @Export(name="serviceSpec", refs={String.class}, tree="[0]")
     private Output<String> serviceSpec;
 
     /**
-     * @return Resource Specifications
+     * @return The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      * 
      */
     public Output<String> serviceSpec() {
         return this.serviceSpec;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

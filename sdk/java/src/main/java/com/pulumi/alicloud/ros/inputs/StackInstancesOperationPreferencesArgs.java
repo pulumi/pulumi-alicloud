@@ -17,14 +17,14 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
     public static final StackInstancesOperationPreferencesArgs Empty = new StackInstancesOperationPreferencesArgs();
 
     /**
-     * Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+     * Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
      * 
      */
     @Import(name="failureToleranceCount")
     private @Nullable Output<Integer> failureToleranceCount;
 
     /**
-     * @return Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+     * @return Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
      * 
      */
     public Optional<Output<Integer>> failureToleranceCount() {
@@ -32,14 +32,14 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
     }
 
     /**
-     * Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+     * Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
      * 
      */
     @Import(name="failureTolerancePercentage")
     private @Nullable Output<Integer> failureTolerancePercentage;
 
     /**
-     * @return Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+     * @return Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
      * 
      */
     public Optional<Output<Integer>> failureTolerancePercentage() {
@@ -47,14 +47,14 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
     }
 
     /**
-     * Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+     * Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
      * 
      */
     @Import(name="maxConcurrentCount")
     private @Nullable Output<Integer> maxConcurrentCount;
 
     /**
-     * @return Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+     * @return Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
      * 
      */
     public Optional<Output<Integer>> maxConcurrentCount() {
@@ -62,14 +62,14 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
     }
 
     /**
-     * Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+     * Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
      * 
      */
     @Import(name="maxConcurrentPercentage")
     private @Nullable Output<Integer> maxConcurrentPercentage;
 
     /**
-     * @return Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+     * @return Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
      * 
      */
     public Optional<Output<Integer>> maxConcurrentPercentage() {
@@ -120,7 +120,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param failureToleranceCount Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+         * @param failureToleranceCount Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param failureToleranceCount Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+         * @param failureToleranceCount Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param failureTolerancePercentage Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+         * @param failureTolerancePercentage Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param failureTolerancePercentage Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+         * @param failureTolerancePercentage Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param maxConcurrentCount Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+         * @param maxConcurrentCount Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param maxConcurrentCount Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+         * @param maxConcurrentCount Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param maxConcurrentPercentage Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+         * @param maxConcurrentPercentage Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class StackInstancesOperationPreferencesArgs extends com.pulumi.res
         }
 
         /**
-         * @param maxConcurrentPercentage Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+         * @param maxConcurrentPercentage Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
          * 
          * @return builder
          * 

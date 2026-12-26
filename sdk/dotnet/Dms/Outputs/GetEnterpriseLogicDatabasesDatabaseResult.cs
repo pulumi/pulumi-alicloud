@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Dms.Outputs
     public sealed class GetEnterpriseLogicDatabasesDatabaseResult
     {
         /// <summary>
-        /// Logical Library alias.
+        /// (String) Logical Library alias.
         /// </summary>
         public readonly string Alias;
         /// <summary>
-        /// Sub-Database ID.
+        /// (List) Sub-Database ID.
         /// </summary>
         public readonly ImmutableArray<string> DatabaseIds;
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         public readonly string DbType;
         /// <summary>
-        /// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+        /// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
         /// </summary>
         public readonly string EnvType;
         /// <summary>
-        /// Logic Database ID.
+        /// (String) Logic Database ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether it is a logical Library, the return value is true.
+        /// (Bool) Whether it is a logical Library, the return value is true.
         /// </summary>
         public readonly bool Logic;
         /// <summary>
-        /// The ID of the logical Library.
+        /// (String) The ID of the logical Library.
         /// </summary>
         public readonly string LogicDatabaseId;
         /// <summary>
-        /// The user ID list of the logical library Owner.
+        /// (List) The user ID list of the logical library Owner.
         /// </summary>
         public readonly ImmutableArray<string> OwnerIdLists;
         /// <summary>
-        /// The nickname list of the logical library Owner.
+        /// (List) The nickname list of the logical library Owner.
         /// </summary>
         public readonly ImmutableArray<string> OwnerNameLists;
         /// <summary>
-        /// Logical Library name.
+        /// (String) Logical Library name.
         /// </summary>
         public readonly string SchemaName;
         /// <summary>
-        /// Logical library search name.
+        /// (String) Logical library search name.
         /// </summary>
         public readonly string SearchName;
 

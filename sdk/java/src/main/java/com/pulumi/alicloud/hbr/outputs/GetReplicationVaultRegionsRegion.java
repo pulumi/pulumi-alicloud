@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetReplicationVaultRegionsRegion {
     /**
-     * @return The ID of the replication region.
+     * @return (String) The ID of the replication region.
      * 
      */
     private String replicationRegionId;
 
     private GetReplicationVaultRegionsRegion() {}
     /**
-     * @return The ID of the replication region.
+     * @return (String) The ID of the replication region.
      * 
      */
     public String replicationRegionId() {

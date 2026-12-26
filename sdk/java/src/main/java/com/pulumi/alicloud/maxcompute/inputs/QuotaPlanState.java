@@ -18,16 +18,18 @@ public final class QuotaPlanState extends com.pulumi.resources.ResourceArgs {
     public static final QuotaPlanState Empty = new QuotaPlanState();
 
     /**
-     * Whether to take effect immediately. “Valid values: true”&#92;
-     * .&gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+     * Whether to take effect immediately. Valid values: `true`.
+     * 
+     * &gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
      * 
      */
     @Import(name="isEffective")
     private @Nullable Output<Boolean> isEffective;
 
     /**
-     * @return Whether to take effect immediately. “Valid values: true”&#92;
-     * .&gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+     * @return Whether to take effect immediately. Valid values: `true`.
+     * 
+     * &gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
      * 
      */
     public Optional<Output<Boolean>> isEffective() {
@@ -107,8 +109,9 @@ public final class QuotaPlanState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isEffective Whether to take effect immediately. “Valid values: true”&#92;
-         * .&gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+         * @param isEffective Whether to take effect immediately. Valid values: `true`.
+         * 
+         * &gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
          * 
          * @return builder
          * 
@@ -119,8 +122,9 @@ public final class QuotaPlanState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isEffective Whether to take effect immediately. “Valid values: true”&#92;
-         * .&gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+         * @param isEffective Whether to take effect immediately. Valid values: `true`.
+         * 
+         * &gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
          * 
          * @return builder
          * 

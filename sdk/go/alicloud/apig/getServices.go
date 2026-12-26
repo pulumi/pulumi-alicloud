@@ -70,7 +70,6 @@ import (
 //				},
 //				Vswitch: &apig.GatewayVswitchArgs{
 //					VswitchId: defaultvswitch.ID(),
-//					Name:      defaultvswitch.VswitchName,
 //				},
 //				ZoneConfig: &apig.GatewayZoneConfigArgs{
 //					SelectOption: pulumi.String("Auto"),
@@ -146,21 +145,21 @@ type GetServicesArgs struct {
 
 // A collection of values returned by getServices.
 type GetServicesResult struct {
-	// The ID of the Cloud Native API Gateway.
+	// (String) The ID of the Cloud Native API Gateway.
 	GatewayId *string `pulumi:"gatewayId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Service IDs.
+	// (List) A list of Service IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Services.
+	// (List) A list of name of Services.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// A list of Service Entries. Each element contains the following attributes:
+	// A list of Service Entries.
 	Services []GetServicesService `pulumi:"services"`
-	// service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
+	// (String) service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
 	SourceType *string `pulumi:"sourceType"`
 }
 
@@ -204,7 +203,7 @@ func (o GetServicesResultOutput) ToGetServicesResultOutputWithContext(ctx contex
 	return o
 }
 
-// The ID of the Cloud Native API Gateway.
+// (String) The ID of the Cloud Native API Gateway.
 func (o GetServicesResultOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServicesResult) *string { return v.GatewayId }).(pulumi.StringPtrOutput)
 }
@@ -214,7 +213,7 @@ func (o GetServicesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Service IDs.
+// (List) A list of Service IDs.
 func (o GetServicesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -223,7 +222,7 @@ func (o GetServicesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServicesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Services.
+// (List) A list of name of Services.
 func (o GetServicesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -232,17 +231,17 @@ func (o GetServicesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServicesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetServicesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServicesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Service Entries. Each element contains the following attributes:
+// A list of Service Entries.
 func (o GetServicesResultOutput) Services() GetServicesServiceArrayOutput {
 	return o.ApplyT(func(v GetServicesResult) []GetServicesService { return v.Services }).(GetServicesServiceArrayOutput)
 }
 
-// service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
+// (String) service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
 func (o GetServicesResultOutput) SourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServicesResult) *string { return v.SourceType }).(pulumi.StringPtrOutput)
 }

@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Amqp
         public Output<string?> MaxLength { get; private set; } = null!;
 
         /// <summary>
-        /// The priority of the queue.
+        /// The priority of the queue. Valid values: `1` to `10` (recommended).
         /// </summary>
         [Output("maximumPriority")]
         public Output<int?> MaximumPriority { get; private set; } = null!;
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.Amqp
         public Input<string>? MaxLength { get; set; }
 
         /// <summary>
-        /// The priority of the queue.
+        /// The priority of the queue. Valid values: `1` to `10` (recommended).
         /// </summary>
         [Input("maximumPriority")]
         public Input<int>? MaximumPriority { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.AliCloud.Amqp
         public Input<string>? MaxLength { get; set; }
 
         /// <summary>
-        /// The priority of the queue.
+        /// The priority of the queue. Valid values: `1` to `10` (recommended).
         /// </summary>
         [Input("maximumPriority")]
         public Input<int>? MaximumPriority { get; set; }

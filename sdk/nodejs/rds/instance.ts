@@ -15,6 +15,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.155.0.
  *
+ * > **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, set `forceDelete` to `true` to convert the instance to `PostPaid` before deletion, or convert it by setting `instanceChargeType` to `PostPaid` and re-applying. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * ### Create RDS MySQL instance
@@ -56,7 +58,7 @@ import * as utilities from "../utilities";
  *     engine: "MySQL",
  *     engineVersion: "8.0",
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceChargeType: "Postpaid",
  *     instanceName: "terraform-example",
  *     vswitchId: exampleSwitch.id,
@@ -105,7 +107,7 @@ import * as utilities from "../utilities";
  *     engine: "MySQL",
  *     engineVersion: "8.0",
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceChargeType: "Postpaid",
  *     instanceName: "terraform-example",
  *     vswitchId: exampleSwitch.id,
@@ -174,7 +176,7 @@ import * as utilities from "../utilities";
  *     engine: "MySQL",
  *     engineVersion: "8.0",
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceChargeType: "Postpaid",
  *     instanceName: "terraform-example",
  *     vswitchId: std.joinOutput({
@@ -236,7 +238,7 @@ import * as utilities from "../utilities";
  *     }));
  * }
  * const exampleSecurityGroup = new alicloud.ecs.SecurityGroup("example", {
- *     name: name,
+ *     securityGroupName: name,
  *     vpcId: exampleNetwork.id,
  * });
  * const exampleInstance = new alicloud.rds.Instance("example", {
@@ -244,7 +246,7 @@ import * as utilities from "../utilities";
  *     engineVersion: "8.0",
  *     category: "HighAvailability",
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceChargeType: "Postpaid",
  *     instanceName: name,
  *     vswitchId: std.joinOutput({
@@ -303,7 +305,7 @@ import * as utilities from "../utilities";
  *     }));
  * }
  * const exampleSecurityGroup = new alicloud.ecs.SecurityGroup("example", {
- *     name: name,
+ *     securityGroupName: name,
  *     vpcId: exampleNetwork.id,
  * });
  * const exampleInstance = new alicloud.rds.Instance("example", {
@@ -362,7 +364,7 @@ import * as utilities from "../utilities";
  * const exampleInstance = new alicloud.rds.Instance("example", {
  *     engine: "MySQL",
  *     engineVersion: "8.0",
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
  *     instanceChargeType: "Serverless",
  *     instanceName: name,
@@ -413,7 +415,7 @@ import * as utilities from "../utilities";
  * const exampleInstance = new alicloud.rds.Instance("example", {
  *     engine: "PostgreSQL",
  *     engineVersion: "14.0",
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
  *     instanceChargeType: "Serverless",
  *     instanceName: name,
@@ -466,7 +468,7 @@ import * as utilities from "../utilities";
  * const exampleInstance = new alicloud.rds.Instance("example", {
  *     engine: "SQLServer",
  *     engineVersion: "2019_std_sl",
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
  *     instanceChargeType: "Serverless",
  *     instanceName: name,
@@ -485,6 +487,84 @@ import * as utilities from "../utilities";
  *         maxCapacity: 8,
  *         minCapacity: 2,
  *     }],
+ * });
+ * ```
+ *
+ * ### Create a RDS MySQL instance with multiple whitelist groups
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ * import * as std from "@pulumi/std";
+ *
+ * const config = new pulumi.Config();
+ * const name = config.get("name") || "terraform-example";
+ * const example = alicloud.rds.getZones({
+ *     engine: "MySQL",
+ *     engineVersion: "8.0",
+ *     instanceChargeType: "PostPaid",
+ *     category: "HighAvailability",
+ *     dbInstanceStorageType: "cloud_essd",
+ * });
+ * const exampleGetInstanceClasses = example.then(example => alicloud.rds.getInstanceClasses({
+ *     zoneId: example.zones?.[0]?.id,
+ *     engine: "MySQL",
+ *     engineVersion: "8.0",
+ *     category: "HighAvailability",
+ *     dbInstanceStorageType: "cloud_essd",
+ *     instanceChargeType: "PostPaid",
+ * }));
+ * const _default = alicloud.vpc.getNetworks({
+ *     nameRegex: "^default-NODELETING$",
+ * });
+ * const defaultGetSwitches = Promise.all([_default, example]).then(([_default, example]) => alicloud.vpc.getSwitches({
+ *     vpcId: _default.ids?.[0],
+ *     zoneId: example.zones?.[0]?.id,
+ * }));
+ * const _this: alicloud.vpc.Switch[] = [];
+ * defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.ids.length).apply(length => {
+ *     for (let range = 0; range < (length > 0 ? 0 : 1); range++) {
+ *         _this.push(new alicloud.vpc.Switch(`this-${range}`, {
+ *             vswitchName: name,
+ *             vpcId: _default.then(_default => _default.ids?.[0]),
+ *             zoneId: example.then(example => example.zones?.[0]?.id),
+ *             cidrBlock: _default.then(_default => std.cidrsubnet({
+ *                 input: _default.vpcs?.[0]?.cidrBlock,
+ *                 newbits: 8,
+ *                 netnum: 4,
+ *             })).then(invoke => invoke.result),
+ *         }));
+ *     }
+ * });
+ * const vswitchId = Promise.all([defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.ids.length), defaultGetSwitches, std.concat({
+ *     input: [
+ *         _this.map(__item => __item.id),
+ *         [""],
+ *     ],
+ * })]).then(([length, defaultGetSwitches, invoke]) => length > 0 ? defaultGetSwitches.ids?.[0] : invoke.result?.[0]);
+ * const exampleInstance = new alicloud.rds.Instance("example", {
+ *     engine: "MySQL",
+ *     engineVersion: "8.0",
+ *     dbInstanceStorageType: "cloud_essd",
+ *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
+ *     instanceChargeType: "Postpaid",
+ *     instanceName: name,
+ *     vswitchId: String(vswitchId),
+ *     securityIps: ["10.0.0.1"],
+ *     dbInstanceIpArrays: [
+ *         {
+ *             name: "office",
+ *             securityIps: ["10.10.10.0/24"],
+ *         },
+ *         {
+ *             name: "partner",
+ *             securityIps: [
+ *                 "172.16.0.0/24",
+ *                 "192.168.1.10",
+ *             ],
+ *         },
+ *     ],
  * });
  * ```
  *
@@ -552,17 +632,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly acl: pulumi.Output<string>;
     /**
-     * Whether to renewal a DB instance automatically or not. It is valid when instanceChargeType is `PrePaid`. Default to `false`.
+     * Whether to renewal a DB instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `false`.
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * Auto-renewal period of an instance, in the unit of the month. It is valid when instanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+     * Auto-renewal period of an instance, in the unit of the month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
      */
     declare public readonly autoRenewPeriod: pulumi.Output<number | undefined>;
     /**
      * The upgrade method to use. Valid values:
-     * - Auto: Instances are automatically upgraded to a higher minor version.
-     * - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+     * - `Auto`: Instances are automatically upgraded to a higher minor version.
+     * - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
      *
      * See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
      */
@@ -587,23 +667,20 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly burstingEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. **NOTE:** From version 1.231.0, `caType` start  support `MySQL` engine. Value range:
+     * The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun.
+     *
+     * > **NOTE:** From version 1.231.0, `caType` starts to support `MySQL` engine. Value range:
+     *
      * - aliyun: a cloud certificate
      * - custom: a custom certificate
      */
     declare public readonly caType: pulumi.Output<string>;
     /**
      * The RDS edition of the instance. If you want to create a serverless instance, you must use this value. Valid values:
-     * * **Basic**: Basic Edition.
-     * * **HighAvailability**: High-availability Edition.
-     * * **AlwaysOn**: Cluster Edition.
-     * * **Finance**: Enterprise Edition.
-     * * **cluster**: MySQL Cluster Edition. (Available since v1.202.0)
-     * * **serverless_basic**: RDS Serverless Basic Edition. This edition is available only for instances that run MySQL and PostgreSQL. (Available since v1.200.0)
-     * * **serverless_standard**: RDS Serverless Basic Edition. This edition is available only for instances that run MySQL and PostgreSQL. (Available since v1.204.0)
-     * * **serverless_ha**: RDS Serverless High-availability Edition for SQL Server. (Available since v1.204.0)
-     *
-     * > **NOTE:** `zoneIdSlaveA` and `zoneIdSlaveB` can specify slave zone ids when creating the high-availability or enterprise edition instances. Meanwhile, `vswitchId` needs to pass in the corresponding vswitch id to the slave zone by order (If the `vswitchId` is not specified, the classic network version will be created). For example, `zoneId` = "zone-a" and `zoneIdSlaveA` = "zone-c", `zoneIdSlaveB` = "zone-b", then the `vswitchId` must be "vsw-zone-a,vsw-zone-c,vsw-zone-b". Of course, you can also choose automatic allocation , for example, `zoneId` = "zone-a" and `zoneIdSlaveA` = "Auto",`zoneIdSlaveB` = "Auto", then the `vswitchId` must be "vsw-zone-a,Auto,Auto". The list contains up to 2 slave zone ids , separated by commas.
+     * * `Basic`: Basic Edition.
+     * * `HighAvailability`: High-availability Edition.
+     * * `AlwaysOn`: Cluster Edition.
+     * * `Finance`: Enterprise Edition.
      */
     declare public readonly category: pulumi.Output<string>;
     /**
@@ -650,7 +727,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly collation: pulumi.Output<string>;
     /**
-     * Specify the point in time at which the system collects the statistics of the instance.
+     * Specify the point in time at which the system collects the statistics of the instance. Valid values: `Before`, `After`.
      * - Before: The system collects the statistics of the instance before the switchover to ensure service stability. If the instance contains a large amount of data, the upgrade may require a long period of time.
      * - After: The system collects the statistics of the instance after the switchover to accelerate the upgrade. After the upgrade, if you access tables for which no statistics are generated, the query plans may be inaccurate, and your database service may be unavailable during peak hours.
      *
@@ -658,16 +735,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly collectStatMode: pulumi.Output<string | undefined>;
     /**
-     * RDS database connection string.
+     * (String) RDS database connection string.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
-     * The private connection string prefix. If you want to update public connection string prefix, please use resource alicloud.rds.Connection connection_prefix.
-     * > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+     * The private connection string prefix. If you want to update public connection string prefix, please use resource `alicloud.rds.Connection` `connectionPrefix`.
+     *
+     * > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
      */
     declare public readonly connectionStringPrefix: pulumi.Output<string>;
     /**
-     * (Available since v1.204.1) The creation time of db instance.
+     * (String, Available since v1.204.1) The creation time of db instance.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -677,23 +755,37 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceIpArrayAttribute: pulumi.Output<string | undefined>;
     /**
-     * The name of the IP address whitelist. Default value: Default.
+     * The name of the IP address whitelist. Default value: `Default`. The whitelist group is matched case-insensitively when the whitelist is read back, so a group whose name differs from this value only in letter case still reads back its addresses instead of appearing empty.
      *
      * > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
      */
     declare public readonly dbInstanceIpArrayName: pulumi.Output<string | undefined>;
     /**
+     * A set of IP address whitelist group blocks for MySQL, PostgreSQL and SQL Server instances. Each block manages one whitelist group, and all configured groups are created, updated or deleted within a single apply. The ModifySecurityIps API contract documents a maximum of 200 whitelist groups per instance, subject to engine- and account-specific quotas. The undeletable `default` group always uses one group, and a `dbInstanceIpArrayName` other than `default` uses a second one. The schema allows at most 199 blocks as a static upper bound, and the plan refuses a configuration beyond what this reserved-group occupancy leaves. See `dbInstanceIpArrays` below. It conflicts with `templateIdList`.
+     *
+     * > **NOTE:** The ModifySecurityIps API contract also covers MariaDB, but this resource does not support MariaDB groups. Engine- and account-specific quotas can be lower than the API contract's 200-group maximum; in particular, the SQL Server and PostgreSQL console documentation separately reports a limit of 50 whitelist groups per instance. The provider enforces the 199-block schema limit and the plan-time reserved-group check, but does not preflight engine- or account-specific quotas. Hidden system groups used by Alibaba Cloud services (such as DMS, DTS and DAS) and groups created outside Terraform also occupy the instance quota but cannot be counted during plan. The ModifySecurityIps call enforces the effective limit at apply time, so a plan that passes the provider's checks can still fail when the available quota is exhausted or lower than the static upper bound.
+     *
+     * > **NOTE:** Group names must be unique and must differ from `dbInstanceIpArrayName`. Group names are compared case-insensitively, so names that differ only in letter case (for example `office` and `Office`) name the same group: they are rejected as duplicates, and a case variant of `default` or of `dbInstanceIpArrayName` is reserved. The ModifySecurityIps contract documents the default group as `Default` while its own examples and the console use `default`, and how the service treats names that differ only in case is not documented, so the provider refuses ambiguous case variants during plan instead of writing, adopting or deleting a group whose identity is uncertain. The group configured through `securityIps` is managed separately and is not managed by `dbInstanceIpArrays`. Removing a block removes that group from the instance and renaming a block removes the old group and creates the new one, except that a rename which differs only in letter case (for example `office` to `Office`) is rejected during the plan, because the service would treat it as a delete and re-create of the same group; remove the group and apply first, then re-add it with the new name. The ModifySecurityIps API has no documented delete-group operation: its `Delete` mode removes the specified IP addresses from a group and requires at least one address to remain, and no group-removal API is documented for any engine. Removal first tries `ModifyMode=Cover` with an empty IP list; if the group remains, the provider tries `ModifyMode=Delete` with the group's current IP list, then requires consistent absence read-backs. This fallback is not a deletion guarantee for every engine or combination. If the write or read-back fails, or absence is not confirmed, the apply returns the original error and the group must be checked outside Terraform. The `default` group and groups that are not managed by this resource are never deleted. Groups with a nonempty `DBInstanceIPArrayAttribute`, including system- or template-provided groups, are protected: they are not adopted, modified or deleted through `dbInstanceIpArrays`. If a previously managed group acquires a nonempty attribute, direct management stops with an error instead of removing its ownership record or changing the group.
+     *
+     * > **NOTE:** This resource never takes over an existing whitelist group that was created outside Terraform. When a declared group already exists on the instance and is not present in `dbInstanceIpArraysManaged`, the plan fails before any change is made. Delete the group outside Terraform or choose another name. Ownership is recorded only after the API write and a read-back confirm the group, and a failed apply never grants ownership of the declared groups.
+     *
+     * > **NOTE:** Import does not populate `dbInstanceIpArrays` or `dbInstanceIpArraysManaged`, so whitelist groups created outside Terraform are not adopted. A plan that declares an already existing group after import is refused; remove the group outside Terraform before declaring it.
+     *
+     * > **NOTE:** The group name must be unique within the block and is validated by the API; it is limited to 1 to 64 characters, and names the API rejects (for example, names containing spaces) are not created. If the API rejects a group during apply, other field updates may already have taken effect. The provider attempts to remove groups created in the same apply and to restore confirmed changes and deletions of previously managed groups, so the recorded prior whitelist matches the cloud; other completed field changes are not restored, and any group whose write outcome is unknown must be checked outside Terraform. The original error is returned.
+     *
+     * > **NOTE:** `dbInstanceIpArrays` and `templateIdList` are mutually exclusive. Remove all directly managed groups before attaching a whitelist template, and detach the template before declaring directly managed groups. Before creating, modifying or finally removing direct groups, the provider also checks for externally linked whitelist templates and rejects the change if any are linked, so direct writes cannot interfere with template-managed groups.
+     */
+    declare public readonly dbInstanceIpArrays: pulumi.Output<outputs.rds.InstanceDbInstanceIpArray[] | undefined>;
+    /**
+     * (Map, Computed, Available since v2.4.0) The provider-maintained ownership record for directly managed whitelist groups and their last confirmed addresses. It is used to decide whether a declared group may be updated or removed. Its keys and values are internal state data and must not be configured or relied upon as a stable user-facing representation.
+     */
+    declare public /*out*/ readonly dbInstanceIpArraysManaged: pulumi.Output<{[key: string]: string}>;
+    /**
      * The storage type of the instance. Serverless instance, only `cloudEssd` can be selected. Valid values:
-     * - local_ssd: specifies to use local SSDs. This value is recommended.
-     * - cloud_ssd: specifies to use standard SSDs.
-     * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-     * - general_essd: general essd.
      */
     declare public readonly dbInstanceStorageType: pulumi.Output<string>;
     /**
-     * (Available since v1.197.0) The type of db instance.
+     * (String, Available since v1.197.0) The type of db instance.
      */
     declare public /*out*/ readonly dbInstanceType: pulumi.Output<string>;
     /**
@@ -707,7 +799,7 @@ export class Instance extends pulumi.CustomResource {
     /**
      * The time zone of the instance. This parameter takes effect only when you set the `Engine` parameter to MySQL or PostgreSQL.
      * - If you set the `Engine` parameter to MySQL.
-     * - This time zone of the instance is in UTC. Valid values: -12:59 to +13:00.
+     * - This time zone of the instance is in UTC. Valid values: `-12:59` to +13:00.
      * - You can specify this parameter when the instance is equipped with local SSDs. For example, you can specify the time zone to Asia/Hong_Kong. For more information about time zones, see [Time zones](https://www.alibabacloud.com/help/doc-detail/297356.htm).
      * - If you set the `Engine` parameter to PostgreSQL.
      * - This time zone of the instance is not in UTC. For more information about time zones, see [Time zones](https://www.alibabacloud.com/help/doc-detail/297356.htm).
@@ -717,7 +809,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly dbTimeZone: pulumi.Output<string>;
     /**
-     * The switch of delete protection. Valid values:
+     * The switch of delete protection. Default Value: `false`. Valid values:
      * - true: delete protect.
      * - false: no delete protect.
      *
@@ -725,13 +817,13 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
-     * The instance configuration type. Valid values: ["Up", "Down", "TempUpgrade", "Serverless"]
+     * The instance configuration type. Valid values: `Up`, `Down`, `TempUpgrade`, `Serverless`
      */
     declare public readonly direction: pulumi.Output<string | undefined>;
     /**
-     * The method to update the engine version and change.  Default value: Immediate. Valid values:
+     * The method to update the engine version and change.  Default value: `Immediate`. Valid values:
      * - Immediate: The change immediately takes effect.
-     * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+     * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
      */
     declare public readonly effectiveTime: pulumi.Output<string | undefined>;
     /**
@@ -740,13 +832,18 @@ export class Instance extends pulumi.CustomResource {
      * - ServiceKey: Enable disk encryption using the service-managed key (Default Service CMK) automatically generated by Alibaba Cloud RDS.
      * - <Key ID>: Use a custom key to enable cloud disk encryption or change the current key. For example: 494c98ce-f2b5-48ab-96ab-36c986b6****.
      * - disabled: Turn off cloud disk encryption.
+     *
      * > **NOTE:** This parameter is available when the instance runs MySQL.
      */
     declare public readonly encryptionKey: pulumi.Output<string>;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      *
-     * > **NOTE:** When the 'engine_version' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+     * > **NOTE:** When the `engineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
      */
     declare public readonly engine: pulumi.Output<string>;
     /**
@@ -764,8 +861,8 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
      * Specifies whether to enable forcible switching. Valid values:
-     * - Yes
-     * - No
+     * - `Yes`
+     * - `No`
      */
     declare public readonly force: pulumi.Output<string | undefined>;
     /**
@@ -773,13 +870,13 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
     /**
-     * Specifies whether to enable the forceful SSL encryption feature. This parameter is supported only for ApsaraDB RDS for MySQL and SQL Server instances. Valid values:
+     * Specifies whether to enable the forceful SSL encryption feature. This parameter is supported for ApsaraDB RDS for MySQL, PostgreSQL and SQL Server instances. Valid values:
      * - 1: enables the feature.
      * - 0: disables the feature.
      */
     declare public readonly forceEncryption: pulumi.Output<number>;
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      */
     declare public readonly forceRestart: pulumi.Output<boolean | undefined>;
     /**
@@ -789,9 +886,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly freshWhiteListReadins: pulumi.Output<string | undefined>;
     /**
-     * The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+     * The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
      * - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-     * - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+     * - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
      */
     declare public readonly haConfig: pulumi.Output<string>;
     /**
@@ -834,14 +931,14 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly manualHaTime: pulumi.Output<string | undefined>;
     /**
-     * The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+     * The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
      * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-     * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-     * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+     * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+     * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
      */
     declare public readonly modifyMode: pulumi.Output<string | undefined>;
     /**
-     * The monitoring frequency in seconds. Valid values are 5, 10, 60, 300. Defaults to 300.
+     * The monitoring frequency in seconds. Valid values are 5, 10, 60, 300. Defaults to `300`.
      */
     declare public readonly monitoringPeriod: pulumi.Output<number>;
     /**
@@ -850,8 +947,6 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly nodeId: pulumi.Output<string>;
     /**
      * Write optimization function switch. supported engine type: `MySQL`. Valid values:
-     * - optimized: Enable
-     * - none: Disable
      */
     declare public readonly optimizedWrites: pulumi.Output<string>;
     /**
@@ -861,7 +956,8 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly parameters: pulumi.Output<outputs.rds.InstanceParameter[]>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when instanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
@@ -876,7 +972,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly pgHbaConfs: pulumi.Output<outputs.rds.InstancePgHbaConf[]>;
     /**
-     * The private port of the database service. If you want to update public port, please use resource alicloud.rds.Connection port.
+     * The private port of the database service. If you want to update public port, please use resource `alicloud.rds.Connection` port.
      */
     declare public readonly port: pulumi.Output<string>;
     /**
@@ -886,14 +982,15 @@ export class Instance extends pulumi.CustomResource {
     /**
      * Enable the Simple Recovery Model for an RDS SQL Server Instance.The Simple Recovery Model feature is only supported by the Basic Series of RDS SQL Server instances. Once this feature is enabled, it cannot be disabled.Valid values:
      * - simple: Enable Simple Recovery.
+     *
      * > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
      */
     declare public readonly recoveryModel: pulumi.Output<string>;
     /**
      * The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-     * - None: No archived backup files are retained.
-     * - Lastest: Only the last archived backup file is retained.
-     * - All: All the archived backup files are retained.
+     * - `None`: No archived backup files are retained.
+     * - `Lastest`: Only the last archived backup file is retained.
+     * - `All`: All the archived backup files are retained.
      *
      * > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
      */
@@ -936,15 +1033,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly securityIpType: pulumi.Output<string | undefined>;
     /**
-     * List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
+     * List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). The provider retains the legacy serialization behavior for these entries; the API may reject malformed values. When `modifyMode` is `Cover` or unset (the API default), applying `securityIps = []` to an existing instance writes `127.0.0.1` to the selected whitelist group. Read returns that address, and subsequent plans treat the explicit empty list as converged with the `127.0.0.1` state without rewriting the whitelist. Explicit `Append` preserves existing addresses while adding `127.0.0.1`, and `Delete` requests removal of `127.0.0.1`; these modes follow their API semantics and do not guarantee a localhost-only state or the convergence behavior above. During instance creation, if `dbInstanceIpArrayName` selects a non-default group that does not already exist, `securityIps = []` does not create or converge that named group: the create request uses `127.0.0.1` without selecting the group, and the legacy-group update is skipped for the new resource. Ensure that the named group exists before relying on the empty-list behavior in a subsequent update. Leaving `securityIps` unset preserves the cloud value.
      */
     declare public readonly securityIps: pulumi.Output<string[]>;
     /**
-     * The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter. **NOTE:** From version 1.231.0, `serverCert` start  support `MySQL` engine.
+     * The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
+     *
+     * > **NOTE:** From version 1.231.0, `serverCert` start  support `MySQL` engine.
      */
     declare public readonly serverCert: pulumi.Output<string>;
     /**
-     * The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter. **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
+     * The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
+     *
+     * > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
      */
     declare public readonly serverKey: pulumi.Output<string>;
     /**
@@ -953,6 +1054,7 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly serverlessConfigs: pulumi.Output<outputs.rds.InstanceServerlessConfig[] | undefined>;
     /**
      * The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
+     *
      * > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
      */
     declare public readonly sqlCollectorConfigValue: pulumi.Output<number | undefined>;
@@ -985,24 +1087,24 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly sslPassword: pulumi.Output<string | undefined>;
     /**
-     * Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+     * (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
      */
     declare public /*out*/ readonly sslStatus: pulumi.Output<string>;
     /**
-     * (Available since v1.204.1) The status of db instance.
+     * (String, Available since v1.204.1) The status of db instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
      * Automatic storage space expansion switch. Valid values:
-     * - Enable
-     * - Disable
+     * - `Enable`
+     * - `Disable`
      *
      * > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
      */
     declare public readonly storageAutoScale: pulumi.Output<string | undefined>;
     /**
      * The threshold in percentage based on which an automatic storage expansion is triggered. If the available storage reaches the threshold, ApsaraDB RDS increases the storage capacity of the instance.
-     * Valid values: [10, 20, 30, 40, 50].
+     * Valid values: `10`, `20`, `30`, `40`, `50`.
      *
      * > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable. The value must be greater than or equal to the total size of the current storage space of the instance.
      */
@@ -1024,7 +1126,7 @@ export class Instance extends pulumi.CustomResource {
      * - Key: It can be up to 64 characters in length. It cannot begin with `aliyun`, `acs:`, `aliyun`, or `https://`. It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with `aliyun`, `acs:`, `http://`, or `https://`. It can be a null string.
      *
-     * > **Note:** From 1.63.0, the tag key and value are case sensitive. Before that, they are not case sensitive.
+     * > **NOTE:** From 1.63.0, the tag key and value are case sensitive. Before that, they are not case sensitive.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
@@ -1041,8 +1143,8 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly targetMinorVersion: pulumi.Output<string>;
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      */
     declare public readonly tcpConnectionType: pulumi.Output<string>;
     /**
@@ -1068,17 +1170,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly tdePrivateKey: pulumi.Output<string | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. After TDE is turned on, it cannot be turned off. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+     * The TDE(Transparent Data Encryption) status. After TDE is turned on, it cannot be turned off. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`, `Disabled`.
      *
      * > **NOTE:** When creating an instance and enabling disk encryption, the value of encryptionKey can only be a Key ID; it cannot be a ServiceKey. After the instance is created, you can manage the disk encryption using: ServiceKey, Key ID, or disabled.
      */
     declare public readonly tdeStatus: pulumi.Output<string>;
     /**
-     * Whitelist Template ID List.
+     * Whitelist Template ID List. It conflicts with `dbInstanceIpArrays`.
      */
     declare public readonly templateIdLists: pulumi.Output<number[] | undefined>;
     /**
-     * (Computed, Available since v1.254.0) Whitelist Template Details.
+     * (Computed, List, Available since v1.254.0) Whitelist Template Details.
      */
     declare public /*out*/ readonly templates: pulumi.Output<{[key: string]: string}[]>;
     /**
@@ -1102,10 +1204,10 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly upgradeDbInstanceKernelVersion: pulumi.Output<boolean | undefined>;
     /**
-     * The method to update the minor engine version. Default value: Immediate. It is valid only when `targetMinorVersion` is changed. Valid values:
+     * The method to update the minor engine version. Default value: `Immediate`. It is valid only when `targetMinorVersion` is changed. Valid values:
      * - Immediate: The minor engine version is immediately updated.
-     * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-     * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+     * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+     * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
      */
     declare public readonly upgradeTime: pulumi.Output<string | undefined>;
     /**
@@ -1119,9 +1221,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly vswitchId: pulumi.Output<string | undefined>;
     /**
-     * The network type of the IP address whitelist. Default value: MIX. Valid values:
-     * - Classic: classic network in enhanced whitelist mode
-     * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+     * The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+     * - `Classic`: classic network in enhanced whitelist mode
+     * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
      * - MIX: standard whitelist mode
      *
      * > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -1176,6 +1278,8 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["dbInstanceIpArrayAttribute"] = state?.dbInstanceIpArrayAttribute;
             resourceInputs["dbInstanceIpArrayName"] = state?.dbInstanceIpArrayName;
+            resourceInputs["dbInstanceIpArrays"] = state?.dbInstanceIpArrays;
+            resourceInputs["dbInstanceIpArraysManaged"] = state?.dbInstanceIpArraysManaged;
             resourceInputs["dbInstanceStorageType"] = state?.dbInstanceStorageType;
             resourceInputs["dbInstanceType"] = state?.dbInstanceType;
             resourceInputs["dbIsIgnoreCase"] = state?.dbIsIgnoreCase;
@@ -1287,6 +1391,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["connectionStringPrefix"] = args?.connectionStringPrefix;
             resourceInputs["dbInstanceIpArrayAttribute"] = args?.dbInstanceIpArrayAttribute;
             resourceInputs["dbInstanceIpArrayName"] = args?.dbInstanceIpArrayName;
+            resourceInputs["dbInstanceIpArrays"] = args?.dbInstanceIpArrays;
             resourceInputs["dbInstanceStorageType"] = args?.dbInstanceStorageType;
             resourceInputs["dbIsIgnoreCase"] = args?.dbIsIgnoreCase;
             resourceInputs["dbParamGroupId"] = args?.dbParamGroupId;
@@ -1330,7 +1435,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["securityIpType"] = args?.securityIpType;
             resourceInputs["securityIps"] = args?.securityIps;
             resourceInputs["serverCert"] = args?.serverCert ? pulumi.secret(args.serverCert) : undefined;
-            resourceInputs["serverKey"] = args?.serverKey;
+            resourceInputs["serverKey"] = args?.serverKey ? pulumi.secret(args.serverKey) : undefined;
             resourceInputs["serverlessConfigs"] = args?.serverlessConfigs;
             resourceInputs["sqlCollectorConfigValue"] = args?.sqlCollectorConfigValue;
             resourceInputs["sqlCollectorStatus"] = args?.sqlCollectorStatus;
@@ -1363,13 +1468,14 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["zoneIdSlaveB"] = args?.zoneIdSlaveB;
             resourceInputs["connectionString"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
+            resourceInputs["dbInstanceIpArraysManaged"] = undefined /*out*/;
             resourceInputs["dbInstanceType"] = undefined /*out*/;
             resourceInputs["sslStatus"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["templates"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["clientCaCert", "serverCert", "sslCertificate", "sslPassword", "tdeCertificate", "tdePassword", "tdePrivateKey"] };
+        const secretOpts = { additionalSecretOutputs: ["clientCaCert", "serverCert", "serverKey", "sslCertificate", "sslPassword", "tdeCertificate", "tdePassword", "tdePrivateKey"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Instance.__pulumiType, name, resourceInputs, opts);
     }
@@ -1388,17 +1494,17 @@ export interface InstanceState {
      */
     acl?: pulumi.Input<string | undefined>;
     /**
-     * Whether to renewal a DB instance automatically or not. It is valid when instanceChargeType is `PrePaid`. Default to `false`.
+     * Whether to renewal a DB instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `false`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * Auto-renewal period of an instance, in the unit of the month. It is valid when instanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+     * Auto-renewal period of an instance, in the unit of the month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
      * The upgrade method to use. Valid values:
-     * - Auto: Instances are automatically upgraded to a higher minor version.
-     * - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+     * - `Auto`: Instances are automatically upgraded to a higher minor version.
+     * - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
      *
      * See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
      */
@@ -1423,23 +1529,20 @@ export interface InstanceState {
      */
     burstingEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. **NOTE:** From version 1.231.0, `caType` start  support `MySQL` engine. Value range:
+     * The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun.
+     *
+     * > **NOTE:** From version 1.231.0, `caType` starts to support `MySQL` engine. Value range:
+     *
      * - aliyun: a cloud certificate
      * - custom: a custom certificate
      */
     caType?: pulumi.Input<string | undefined>;
     /**
      * The RDS edition of the instance. If you want to create a serverless instance, you must use this value. Valid values:
-     * * **Basic**: Basic Edition.
-     * * **HighAvailability**: High-availability Edition.
-     * * **AlwaysOn**: Cluster Edition.
-     * * **Finance**: Enterprise Edition.
-     * * **cluster**: MySQL Cluster Edition. (Available since v1.202.0)
-     * * **serverless_basic**: RDS Serverless Basic Edition. This edition is available only for instances that run MySQL and PostgreSQL. (Available since v1.200.0)
-     * * **serverless_standard**: RDS Serverless Basic Edition. This edition is available only for instances that run MySQL and PostgreSQL. (Available since v1.204.0)
-     * * **serverless_ha**: RDS Serverless High-availability Edition for SQL Server. (Available since v1.204.0)
-     *
-     * > **NOTE:** `zoneIdSlaveA` and `zoneIdSlaveB` can specify slave zone ids when creating the high-availability or enterprise edition instances. Meanwhile, `vswitchId` needs to pass in the corresponding vswitch id to the slave zone by order (If the `vswitchId` is not specified, the classic network version will be created). For example, `zoneId` = "zone-a" and `zoneIdSlaveA` = "zone-c", `zoneIdSlaveB` = "zone-b", then the `vswitchId` must be "vsw-zone-a,vsw-zone-c,vsw-zone-b". Of course, you can also choose automatic allocation , for example, `zoneId` = "zone-a" and `zoneIdSlaveA` = "Auto",`zoneIdSlaveB` = "Auto", then the `vswitchId` must be "vsw-zone-a,Auto,Auto". The list contains up to 2 slave zone ids , separated by commas.
+     * * `Basic`: Basic Edition.
+     * * `HighAvailability`: High-availability Edition.
+     * * `AlwaysOn`: Cluster Edition.
+     * * `Finance`: Enterprise Edition.
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -1486,7 +1589,7 @@ export interface InstanceState {
      */
     collation?: pulumi.Input<string | undefined>;
     /**
-     * Specify the point in time at which the system collects the statistics of the instance.
+     * Specify the point in time at which the system collects the statistics of the instance. Valid values: `Before`, `After`.
      * - Before: The system collects the statistics of the instance before the switchover to ensure service stability. If the instance contains a large amount of data, the upgrade may require a long period of time.
      * - After: The system collects the statistics of the instance after the switchover to accelerate the upgrade. After the upgrade, if you access tables for which no statistics are generated, the query plans may be inaccurate, and your database service may be unavailable during peak hours.
      *
@@ -1494,16 +1597,17 @@ export interface InstanceState {
      */
     collectStatMode?: pulumi.Input<string | undefined>;
     /**
-     * RDS database connection string.
+     * (String) RDS database connection string.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
-     * The private connection string prefix. If you want to update public connection string prefix, please use resource alicloud.rds.Connection connection_prefix.
-     * > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+     * The private connection string prefix. If you want to update public connection string prefix, please use resource `alicloud.rds.Connection` `connectionPrefix`.
+     *
+     * > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
      */
     connectionStringPrefix?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.204.1) The creation time of db instance.
+     * (String, Available since v1.204.1) The creation time of db instance.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -1513,23 +1617,37 @@ export interface InstanceState {
      */
     dbInstanceIpArrayAttribute?: pulumi.Input<string | undefined>;
     /**
-     * The name of the IP address whitelist. Default value: Default.
+     * The name of the IP address whitelist. Default value: `Default`. The whitelist group is matched case-insensitively when the whitelist is read back, so a group whose name differs from this value only in letter case still reads back its addresses instead of appearing empty.
      *
      * > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
      */
     dbInstanceIpArrayName?: pulumi.Input<string | undefined>;
     /**
+     * A set of IP address whitelist group blocks for MySQL, PostgreSQL and SQL Server instances. Each block manages one whitelist group, and all configured groups are created, updated or deleted within a single apply. The ModifySecurityIps API contract documents a maximum of 200 whitelist groups per instance, subject to engine- and account-specific quotas. The undeletable `default` group always uses one group, and a `dbInstanceIpArrayName` other than `default` uses a second one. The schema allows at most 199 blocks as a static upper bound, and the plan refuses a configuration beyond what this reserved-group occupancy leaves. See `dbInstanceIpArrays` below. It conflicts with `templateIdList`.
+     *
+     * > **NOTE:** The ModifySecurityIps API contract also covers MariaDB, but this resource does not support MariaDB groups. Engine- and account-specific quotas can be lower than the API contract's 200-group maximum; in particular, the SQL Server and PostgreSQL console documentation separately reports a limit of 50 whitelist groups per instance. The provider enforces the 199-block schema limit and the plan-time reserved-group check, but does not preflight engine- or account-specific quotas. Hidden system groups used by Alibaba Cloud services (such as DMS, DTS and DAS) and groups created outside Terraform also occupy the instance quota but cannot be counted during plan. The ModifySecurityIps call enforces the effective limit at apply time, so a plan that passes the provider's checks can still fail when the available quota is exhausted or lower than the static upper bound.
+     *
+     * > **NOTE:** Group names must be unique and must differ from `dbInstanceIpArrayName`. Group names are compared case-insensitively, so names that differ only in letter case (for example `office` and `Office`) name the same group: they are rejected as duplicates, and a case variant of `default` or of `dbInstanceIpArrayName` is reserved. The ModifySecurityIps contract documents the default group as `Default` while its own examples and the console use `default`, and how the service treats names that differ only in case is not documented, so the provider refuses ambiguous case variants during plan instead of writing, adopting or deleting a group whose identity is uncertain. The group configured through `securityIps` is managed separately and is not managed by `dbInstanceIpArrays`. Removing a block removes that group from the instance and renaming a block removes the old group and creates the new one, except that a rename which differs only in letter case (for example `office` to `Office`) is rejected during the plan, because the service would treat it as a delete and re-create of the same group; remove the group and apply first, then re-add it with the new name. The ModifySecurityIps API has no documented delete-group operation: its `Delete` mode removes the specified IP addresses from a group and requires at least one address to remain, and no group-removal API is documented for any engine. Removal first tries `ModifyMode=Cover` with an empty IP list; if the group remains, the provider tries `ModifyMode=Delete` with the group's current IP list, then requires consistent absence read-backs. This fallback is not a deletion guarantee for every engine or combination. If the write or read-back fails, or absence is not confirmed, the apply returns the original error and the group must be checked outside Terraform. The `default` group and groups that are not managed by this resource are never deleted. Groups with a nonempty `DBInstanceIPArrayAttribute`, including system- or template-provided groups, are protected: they are not adopted, modified or deleted through `dbInstanceIpArrays`. If a previously managed group acquires a nonempty attribute, direct management stops with an error instead of removing its ownership record or changing the group.
+     *
+     * > **NOTE:** This resource never takes over an existing whitelist group that was created outside Terraform. When a declared group already exists on the instance and is not present in `dbInstanceIpArraysManaged`, the plan fails before any change is made. Delete the group outside Terraform or choose another name. Ownership is recorded only after the API write and a read-back confirm the group, and a failed apply never grants ownership of the declared groups.
+     *
+     * > **NOTE:** Import does not populate `dbInstanceIpArrays` or `dbInstanceIpArraysManaged`, so whitelist groups created outside Terraform are not adopted. A plan that declares an already existing group after import is refused; remove the group outside Terraform before declaring it.
+     *
+     * > **NOTE:** The group name must be unique within the block and is validated by the API; it is limited to 1 to 64 characters, and names the API rejects (for example, names containing spaces) are not created. If the API rejects a group during apply, other field updates may already have taken effect. The provider attempts to remove groups created in the same apply and to restore confirmed changes and deletions of previously managed groups, so the recorded prior whitelist matches the cloud; other completed field changes are not restored, and any group whose write outcome is unknown must be checked outside Terraform. The original error is returned.
+     *
+     * > **NOTE:** `dbInstanceIpArrays` and `templateIdList` are mutually exclusive. Remove all directly managed groups before attaching a whitelist template, and detach the template before declaring directly managed groups. Before creating, modifying or finally removing direct groups, the provider also checks for externally linked whitelist templates and rejects the change if any are linked, so direct writes cannot interfere with template-managed groups.
+     */
+    dbInstanceIpArrays?: pulumi.Input<pulumi.Input<inputs.rds.InstanceDbInstanceIpArray>[] | undefined>;
+    /**
+     * (Map, Computed, Available since v2.4.0) The provider-maintained ownership record for directly managed whitelist groups and their last confirmed addresses. It is used to decide whether a declared group may be updated or removed. Its keys and values are internal state data and must not be configured or relied upon as a stable user-facing representation.
+     */
+    dbInstanceIpArraysManaged?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
      * The storage type of the instance. Serverless instance, only `cloudEssd` can be selected. Valid values:
-     * - local_ssd: specifies to use local SSDs. This value is recommended.
-     * - cloud_ssd: specifies to use standard SSDs.
-     * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-     * - general_essd: general essd.
      */
     dbInstanceStorageType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.197.0) The type of db instance.
+     * (String, Available since v1.197.0) The type of db instance.
      */
     dbInstanceType?: pulumi.Input<string | undefined>;
     /**
@@ -1543,7 +1661,7 @@ export interface InstanceState {
     /**
      * The time zone of the instance. This parameter takes effect only when you set the `Engine` parameter to MySQL or PostgreSQL.
      * - If you set the `Engine` parameter to MySQL.
-     * - This time zone of the instance is in UTC. Valid values: -12:59 to +13:00.
+     * - This time zone of the instance is in UTC. Valid values: `-12:59` to +13:00.
      * - You can specify this parameter when the instance is equipped with local SSDs. For example, you can specify the time zone to Asia/Hong_Kong. For more information about time zones, see [Time zones](https://www.alibabacloud.com/help/doc-detail/297356.htm).
      * - If you set the `Engine` parameter to PostgreSQL.
      * - This time zone of the instance is not in UTC. For more information about time zones, see [Time zones](https://www.alibabacloud.com/help/doc-detail/297356.htm).
@@ -1553,7 +1671,7 @@ export interface InstanceState {
      */
     dbTimeZone?: pulumi.Input<string | undefined>;
     /**
-     * The switch of delete protection. Valid values:
+     * The switch of delete protection. Default Value: `false`. Valid values:
      * - true: delete protect.
      * - false: no delete protect.
      *
@@ -1561,13 +1679,13 @@ export interface InstanceState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The instance configuration type. Valid values: ["Up", "Down", "TempUpgrade", "Serverless"]
+     * The instance configuration type. Valid values: `Up`, `Down`, `TempUpgrade`, `Serverless`
      */
     direction?: pulumi.Input<string | undefined>;
     /**
-     * The method to update the engine version and change.  Default value: Immediate. Valid values:
+     * The method to update the engine version and change.  Default value: `Immediate`. Valid values:
      * - Immediate: The change immediately takes effect.
-     * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+     * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
      */
     effectiveTime?: pulumi.Input<string | undefined>;
     /**
@@ -1576,13 +1694,18 @@ export interface InstanceState {
      * - ServiceKey: Enable disk encryption using the service-managed key (Default Service CMK) automatically generated by Alibaba Cloud RDS.
      * - <Key ID>: Use a custom key to enable cloud disk encryption or change the current key. For example: 494c98ce-f2b5-48ab-96ab-36c986b6****.
      * - disabled: Turn off cloud disk encryption.
+     *
      * > **NOTE:** This parameter is available when the instance runs MySQL.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      *
-     * > **NOTE:** When the 'engine_version' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+     * > **NOTE:** When the `engineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -1600,8 +1723,8 @@ export interface InstanceState {
     engineVersion?: pulumi.Input<string | undefined>;
     /**
      * Specifies whether to enable forcible switching. Valid values:
-     * - Yes
-     * - No
+     * - `Yes`
+     * - `No`
      */
     force?: pulumi.Input<string | undefined>;
     /**
@@ -1609,13 +1732,13 @@ export interface InstanceState {
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies whether to enable the forceful SSL encryption feature. This parameter is supported only for ApsaraDB RDS for MySQL and SQL Server instances. Valid values:
+     * Specifies whether to enable the forceful SSL encryption feature. This parameter is supported for ApsaraDB RDS for MySQL, PostgreSQL and SQL Server instances. Valid values:
      * - 1: enables the feature.
      * - 0: disables the feature.
      */
     forceEncryption?: pulumi.Input<number | undefined>;
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      */
     forceRestart?: pulumi.Input<boolean | undefined>;
     /**
@@ -1625,9 +1748,9 @@ export interface InstanceState {
      */
     freshWhiteListReadins?: pulumi.Input<string | undefined>;
     /**
-     * The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+     * The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
      * - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-     * - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+     * - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
      */
     haConfig?: pulumi.Input<string | undefined>;
     /**
@@ -1670,14 +1793,14 @@ export interface InstanceState {
      */
     manualHaTime?: pulumi.Input<string | undefined>;
     /**
-     * The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+     * The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
      * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-     * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-     * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+     * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+     * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
      */
     modifyMode?: pulumi.Input<string | undefined>;
     /**
-     * The monitoring frequency in seconds. Valid values are 5, 10, 60, 300. Defaults to 300.
+     * The monitoring frequency in seconds. Valid values are 5, 10, 60, 300. Defaults to `300`.
      */
     monitoringPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -1686,8 +1809,6 @@ export interface InstanceState {
     nodeId?: pulumi.Input<string | undefined>;
     /**
      * Write optimization function switch. supported engine type: `MySQL`. Valid values:
-     * - optimized: Enable
-     * - none: Disable
      */
     optimizedWrites?: pulumi.Input<string | undefined>;
     /**
@@ -1697,7 +1818,8 @@ export interface InstanceState {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.rds.InstanceParameter>[] | undefined>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when instanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;
@@ -1712,7 +1834,7 @@ export interface InstanceState {
      */
     pgHbaConfs?: pulumi.Input<pulumi.Input<inputs.rds.InstancePgHbaConf>[] | undefined>;
     /**
-     * The private port of the database service. If you want to update public port, please use resource alicloud.rds.Connection port.
+     * The private port of the database service. If you want to update public port, please use resource `alicloud.rds.Connection` port.
      */
     port?: pulumi.Input<string | undefined>;
     /**
@@ -1722,14 +1844,15 @@ export interface InstanceState {
     /**
      * Enable the Simple Recovery Model for an RDS SQL Server Instance.The Simple Recovery Model feature is only supported by the Basic Series of RDS SQL Server instances. Once this feature is enabled, it cannot be disabled.Valid values:
      * - simple: Enable Simple Recovery.
+     *
      * > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
      */
     recoveryModel?: pulumi.Input<string | undefined>;
     /**
      * The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-     * - None: No archived backup files are retained.
-     * - Lastest: Only the last archived backup file is retained.
-     * - All: All the archived backup files are retained.
+     * - `None`: No archived backup files are retained.
+     * - `Lastest`: Only the last archived backup file is retained.
+     * - `All`: All the archived backup files are retained.
      *
      * > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
      */
@@ -1772,15 +1895,19 @@ export interface InstanceState {
      */
     securityIpType?: pulumi.Input<string | undefined>;
     /**
-     * List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
+     * List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). The provider retains the legacy serialization behavior for these entries; the API may reject malformed values. When `modifyMode` is `Cover` or unset (the API default), applying `securityIps = []` to an existing instance writes `127.0.0.1` to the selected whitelist group. Read returns that address, and subsequent plans treat the explicit empty list as converged with the `127.0.0.1` state without rewriting the whitelist. Explicit `Append` preserves existing addresses while adding `127.0.0.1`, and `Delete` requests removal of `127.0.0.1`; these modes follow their API semantics and do not guarantee a localhost-only state or the convergence behavior above. During instance creation, if `dbInstanceIpArrayName` selects a non-default group that does not already exist, `securityIps = []` does not create or converge that named group: the create request uses `127.0.0.1` without selecting the group, and the legacy-group update is skipped for the new resource. Ensure that the named group exists before relying on the empty-list behavior in a subsequent update. Leaving `securityIps` unset preserves the cloud value.
      */
     securityIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter. **NOTE:** From version 1.231.0, `serverCert` start  support `MySQL` engine.
+     * The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
+     *
+     * > **NOTE:** From version 1.231.0, `serverCert` start  support `MySQL` engine.
      */
     serverCert?: pulumi.Input<string | undefined>;
     /**
-     * The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter. **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
+     * The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
+     *
+     * > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
      */
     serverKey?: pulumi.Input<string | undefined>;
     /**
@@ -1789,6 +1916,7 @@ export interface InstanceState {
     serverlessConfigs?: pulumi.Input<pulumi.Input<inputs.rds.InstanceServerlessConfig>[] | undefined>;
     /**
      * The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
+     *
      * > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
      */
     sqlCollectorConfigValue?: pulumi.Input<number | undefined>;
@@ -1821,24 +1949,24 @@ export interface InstanceState {
      */
     sslPassword?: pulumi.Input<string | undefined>;
     /**
-     * Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
+     * (String) Status of the SSL feature. `Yes`: SSL is turned on; `No`: SSL is turned off.
      */
     sslStatus?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.204.1) The status of db instance.
+     * (String, Available since v1.204.1) The status of db instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
      * Automatic storage space expansion switch. Valid values:
-     * - Enable
-     * - Disable
+     * - `Enable`
+     * - `Disable`
      *
      * > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
      */
     storageAutoScale?: pulumi.Input<string | undefined>;
     /**
      * The threshold in percentage based on which an automatic storage expansion is triggered. If the available storage reaches the threshold, ApsaraDB RDS increases the storage capacity of the instance.
-     * Valid values: [10, 20, 30, 40, 50].
+     * Valid values: `10`, `20`, `30`, `40`, `50`.
      *
      * > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable. The value must be greater than or equal to the total size of the current storage space of the instance.
      */
@@ -1860,7 +1988,7 @@ export interface InstanceState {
      * - Key: It can be up to 64 characters in length. It cannot begin with `aliyun`, `acs:`, `aliyun`, or `https://`. It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with `aliyun`, `acs:`, `http://`, or `https://`. It can be a null string.
      *
-     * > **Note:** From 1.63.0, the tag key and value are case sensitive. Before that, they are not case sensitive.
+     * > **NOTE:** From 1.63.0, the tag key and value are case sensitive. Before that, they are not case sensitive.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -1877,8 +2005,8 @@ export interface InstanceState {
     targetMinorVersion?: pulumi.Input<string | undefined>;
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      */
     tcpConnectionType?: pulumi.Input<string | undefined>;
     /**
@@ -1904,17 +2032,17 @@ export interface InstanceState {
      */
     tdePrivateKey?: pulumi.Input<string | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. After TDE is turned on, it cannot be turned off. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+     * The TDE(Transparent Data Encryption) status. After TDE is turned on, it cannot be turned off. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`, `Disabled`.
      *
      * > **NOTE:** When creating an instance and enabling disk encryption, the value of encryptionKey can only be a Key ID; it cannot be a ServiceKey. After the instance is created, you can manage the disk encryption using: ServiceKey, Key ID, or disabled.
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * Whitelist Template ID List.
+     * Whitelist Template ID List. It conflicts with `dbInstanceIpArrays`.
      */
     templateIdLists?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
-     * (Computed, Available since v1.254.0) Whitelist Template Details.
+     * (Computed, List, Available since v1.254.0) Whitelist Template Details.
      */
     templates?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
     /**
@@ -1938,10 +2066,10 @@ export interface InstanceState {
      */
     upgradeDbInstanceKernelVersion?: pulumi.Input<boolean | undefined>;
     /**
-     * The method to update the minor engine version. Default value: Immediate. It is valid only when `targetMinorVersion` is changed. Valid values:
+     * The method to update the minor engine version. Default value: `Immediate`. It is valid only when `targetMinorVersion` is changed. Valid values:
      * - Immediate: The minor engine version is immediately updated.
-     * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-     * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+     * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+     * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
      */
     upgradeTime?: pulumi.Input<string | undefined>;
     /**
@@ -1955,9 +2083,9 @@ export interface InstanceState {
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the IP address whitelist. Default value: MIX. Valid values:
-     * - Classic: classic network in enhanced whitelist mode
-     * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+     * The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+     * - `Classic`: classic network in enhanced whitelist mode
+     * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
      * - MIX: standard whitelist mode
      *
      * > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
@@ -1992,17 +2120,17 @@ export interface InstanceArgs {
      */
     acl?: pulumi.Input<string | undefined>;
     /**
-     * Whether to renewal a DB instance automatically or not. It is valid when instanceChargeType is `PrePaid`. Default to `false`.
+     * Whether to renewal a DB instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `false`.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * Auto-renewal period of an instance, in the unit of the month. It is valid when instanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+     * Auto-renewal period of an instance, in the unit of the month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
      * The upgrade method to use. Valid values:
-     * - Auto: Instances are automatically upgraded to a higher minor version.
-     * - Manual: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
+     * - `Auto`: Instances are automatically upgraded to a higher minor version.
+     * - `Manual`: Instances are forcibly upgraded to a higher minor version when the current version is unpublished.
      *
      * See more [details and limitation](https://www.alibabacloud.com/help/doc-detail/123605.htm).
      */
@@ -2027,23 +2155,20 @@ export interface InstanceArgs {
      */
     burstingEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. **NOTE:** From version 1.231.0, `caType` start  support `MySQL` engine. Value range:
+     * The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun.
+     *
+     * > **NOTE:** From version 1.231.0, `caType` starts to support `MySQL` engine. Value range:
+     *
      * - aliyun: a cloud certificate
      * - custom: a custom certificate
      */
     caType?: pulumi.Input<string | undefined>;
     /**
      * The RDS edition of the instance. If you want to create a serverless instance, you must use this value. Valid values:
-     * * **Basic**: Basic Edition.
-     * * **HighAvailability**: High-availability Edition.
-     * * **AlwaysOn**: Cluster Edition.
-     * * **Finance**: Enterprise Edition.
-     * * **cluster**: MySQL Cluster Edition. (Available since v1.202.0)
-     * * **serverless_basic**: RDS Serverless Basic Edition. This edition is available only for instances that run MySQL and PostgreSQL. (Available since v1.200.0)
-     * * **serverless_standard**: RDS Serverless Basic Edition. This edition is available only for instances that run MySQL and PostgreSQL. (Available since v1.204.0)
-     * * **serverless_ha**: RDS Serverless High-availability Edition for SQL Server. (Available since v1.204.0)
-     *
-     * > **NOTE:** `zoneIdSlaveA` and `zoneIdSlaveB` can specify slave zone ids when creating the high-availability or enterprise edition instances. Meanwhile, `vswitchId` needs to pass in the corresponding vswitch id to the slave zone by order (If the `vswitchId` is not specified, the classic network version will be created). For example, `zoneId` = "zone-a" and `zoneIdSlaveA` = "zone-c", `zoneIdSlaveB` = "zone-b", then the `vswitchId` must be "vsw-zone-a,vsw-zone-c,vsw-zone-b". Of course, you can also choose automatic allocation , for example, `zoneId` = "zone-a" and `zoneIdSlaveA` = "Auto",`zoneIdSlaveB` = "Auto", then the `vswitchId` must be "vsw-zone-a,Auto,Auto". The list contains up to 2 slave zone ids , separated by commas.
+     * * `Basic`: Basic Edition.
+     * * `HighAvailability`: High-availability Edition.
+     * * `AlwaysOn`: Cluster Edition.
+     * * `Finance`: Enterprise Edition.
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -2090,7 +2215,7 @@ export interface InstanceArgs {
      */
     collation?: pulumi.Input<string | undefined>;
     /**
-     * Specify the point in time at which the system collects the statistics of the instance.
+     * Specify the point in time at which the system collects the statistics of the instance. Valid values: `Before`, `After`.
      * - Before: The system collects the statistics of the instance before the switchover to ensure service stability. If the instance contains a large amount of data, the upgrade may require a long period of time.
      * - After: The system collects the statistics of the instance after the switchover to accelerate the upgrade. After the upgrade, if you access tables for which no statistics are generated, the query plans may be inaccurate, and your database service may be unavailable during peak hours.
      *
@@ -2098,8 +2223,9 @@ export interface InstanceArgs {
      */
     collectStatMode?: pulumi.Input<string | undefined>;
     /**
-     * The private connection string prefix. If you want to update public connection string prefix, please use resource alicloud.rds.Connection connection_prefix.
-     * > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and special characters ~!#%^&*=+\|{};:'",<>/?
+     * The private connection string prefix. If you want to update public connection string prefix, please use resource `alicloud.rds.Connection` `connectionPrefix`.
+     *
+     * > **NOTE:** The prefix must be 8 to 64 characters in length and can contain letters, digits, and hyphens (-). It cannot contain Chinese characters and the special characters `~!#%^&*=+|{};:'",<>/?`
      */
     connectionStringPrefix?: pulumi.Input<string | undefined>;
     /**
@@ -2109,19 +2235,29 @@ export interface InstanceArgs {
      */
     dbInstanceIpArrayAttribute?: pulumi.Input<string | undefined>;
     /**
-     * The name of the IP address whitelist. Default value: Default.
+     * The name of the IP address whitelist. Default value: `Default`. The whitelist group is matched case-insensitively when the whitelist is read back, so a group whose name differs from this value only in letter case still reads back its addresses instead of appearing empty.
      *
      * > **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
      */
     dbInstanceIpArrayName?: pulumi.Input<string | undefined>;
     /**
+     * A set of IP address whitelist group blocks for MySQL, PostgreSQL and SQL Server instances. Each block manages one whitelist group, and all configured groups are created, updated or deleted within a single apply. The ModifySecurityIps API contract documents a maximum of 200 whitelist groups per instance, subject to engine- and account-specific quotas. The undeletable `default` group always uses one group, and a `dbInstanceIpArrayName` other than `default` uses a second one. The schema allows at most 199 blocks as a static upper bound, and the plan refuses a configuration beyond what this reserved-group occupancy leaves. See `dbInstanceIpArrays` below. It conflicts with `templateIdList`.
+     *
+     * > **NOTE:** The ModifySecurityIps API contract also covers MariaDB, but this resource does not support MariaDB groups. Engine- and account-specific quotas can be lower than the API contract's 200-group maximum; in particular, the SQL Server and PostgreSQL console documentation separately reports a limit of 50 whitelist groups per instance. The provider enforces the 199-block schema limit and the plan-time reserved-group check, but does not preflight engine- or account-specific quotas. Hidden system groups used by Alibaba Cloud services (such as DMS, DTS and DAS) and groups created outside Terraform also occupy the instance quota but cannot be counted during plan. The ModifySecurityIps call enforces the effective limit at apply time, so a plan that passes the provider's checks can still fail when the available quota is exhausted or lower than the static upper bound.
+     *
+     * > **NOTE:** Group names must be unique and must differ from `dbInstanceIpArrayName`. Group names are compared case-insensitively, so names that differ only in letter case (for example `office` and `Office`) name the same group: they are rejected as duplicates, and a case variant of `default` or of `dbInstanceIpArrayName` is reserved. The ModifySecurityIps contract documents the default group as `Default` while its own examples and the console use `default`, and how the service treats names that differ only in case is not documented, so the provider refuses ambiguous case variants during plan instead of writing, adopting or deleting a group whose identity is uncertain. The group configured through `securityIps` is managed separately and is not managed by `dbInstanceIpArrays`. Removing a block removes that group from the instance and renaming a block removes the old group and creates the new one, except that a rename which differs only in letter case (for example `office` to `Office`) is rejected during the plan, because the service would treat it as a delete and re-create of the same group; remove the group and apply first, then re-add it with the new name. The ModifySecurityIps API has no documented delete-group operation: its `Delete` mode removes the specified IP addresses from a group and requires at least one address to remain, and no group-removal API is documented for any engine. Removal first tries `ModifyMode=Cover` with an empty IP list; if the group remains, the provider tries `ModifyMode=Delete` with the group's current IP list, then requires consistent absence read-backs. This fallback is not a deletion guarantee for every engine or combination. If the write or read-back fails, or absence is not confirmed, the apply returns the original error and the group must be checked outside Terraform. The `default` group and groups that are not managed by this resource are never deleted. Groups with a nonempty `DBInstanceIPArrayAttribute`, including system- or template-provided groups, are protected: they are not adopted, modified or deleted through `dbInstanceIpArrays`. If a previously managed group acquires a nonempty attribute, direct management stops with an error instead of removing its ownership record or changing the group.
+     *
+     * > **NOTE:** This resource never takes over an existing whitelist group that was created outside Terraform. When a declared group already exists on the instance and is not present in `dbInstanceIpArraysManaged`, the plan fails before any change is made. Delete the group outside Terraform or choose another name. Ownership is recorded only after the API write and a read-back confirm the group, and a failed apply never grants ownership of the declared groups.
+     *
+     * > **NOTE:** Import does not populate `dbInstanceIpArrays` or `dbInstanceIpArraysManaged`, so whitelist groups created outside Terraform are not adopted. A plan that declares an already existing group after import is refused; remove the group outside Terraform before declaring it.
+     *
+     * > **NOTE:** The group name must be unique within the block and is validated by the API; it is limited to 1 to 64 characters, and names the API rejects (for example, names containing spaces) are not created. If the API rejects a group during apply, other field updates may already have taken effect. The provider attempts to remove groups created in the same apply and to restore confirmed changes and deletions of previously managed groups, so the recorded prior whitelist matches the cloud; other completed field changes are not restored, and any group whose write outcome is unknown must be checked outside Terraform. The original error is returned.
+     *
+     * > **NOTE:** `dbInstanceIpArrays` and `templateIdList` are mutually exclusive. Remove all directly managed groups before attaching a whitelist template, and detach the template before declaring directly managed groups. Before creating, modifying or finally removing direct groups, the provider also checks for externally linked whitelist templates and rejects the change if any are linked, so direct writes cannot interfere with template-managed groups.
+     */
+    dbInstanceIpArrays?: pulumi.Input<pulumi.Input<inputs.rds.InstanceDbInstanceIpArray>[] | undefined>;
+    /**
      * The storage type of the instance. Serverless instance, only `cloudEssd` can be selected. Valid values:
-     * - local_ssd: specifies to use local SSDs. This value is recommended.
-     * - cloud_ssd: specifies to use standard SSDs.
-     * - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-     * - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-     * - general_essd: general essd.
      */
     dbInstanceStorageType?: pulumi.Input<string | undefined>;
     /**
@@ -2135,7 +2271,7 @@ export interface InstanceArgs {
     /**
      * The time zone of the instance. This parameter takes effect only when you set the `Engine` parameter to MySQL or PostgreSQL.
      * - If you set the `Engine` parameter to MySQL.
-     * - This time zone of the instance is in UTC. Valid values: -12:59 to +13:00.
+     * - This time zone of the instance is in UTC. Valid values: `-12:59` to +13:00.
      * - You can specify this parameter when the instance is equipped with local SSDs. For example, you can specify the time zone to Asia/Hong_Kong. For more information about time zones, see [Time zones](https://www.alibabacloud.com/help/doc-detail/297356.htm).
      * - If you set the `Engine` parameter to PostgreSQL.
      * - This time zone of the instance is not in UTC. For more information about time zones, see [Time zones](https://www.alibabacloud.com/help/doc-detail/297356.htm).
@@ -2145,7 +2281,7 @@ export interface InstanceArgs {
      */
     dbTimeZone?: pulumi.Input<string | undefined>;
     /**
-     * The switch of delete protection. Valid values:
+     * The switch of delete protection. Default Value: `false`. Valid values:
      * - true: delete protect.
      * - false: no delete protect.
      *
@@ -2153,13 +2289,13 @@ export interface InstanceArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The instance configuration type. Valid values: ["Up", "Down", "TempUpgrade", "Serverless"]
+     * The instance configuration type. Valid values: `Up`, `Down`, `TempUpgrade`, `Serverless`
      */
     direction?: pulumi.Input<string | undefined>;
     /**
-     * The method to update the engine version and change.  Default value: Immediate. Valid values:
+     * The method to update the engine version and change.  Default value: `Immediate`. Valid values:
      * - Immediate: The change immediately takes effect.
-     * - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+     * - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
      */
     effectiveTime?: pulumi.Input<string | undefined>;
     /**
@@ -2168,13 +2304,18 @@ export interface InstanceArgs {
      * - ServiceKey: Enable disk encryption using the service-managed key (Default Service CMK) automatically generated by Alibaba Cloud RDS.
      * - <Key ID>: Use a custom key to enable cloud disk encryption or change the current key. For example: 494c98ce-f2b5-48ab-96ab-36c986b6****.
      * - disabled: Turn off cloud disk encryption.
+     *
      * > **NOTE:** This parameter is available when the instance runs MySQL.
      */
     encryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      *
-     * > **NOTE:** When the 'engine_version' changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
+     * > **NOTE:** When the `engineVersion` changes, it can be used as the target database version for the large version upgrade of RDS for MySQL instance.
      */
     engine: pulumi.Input<string>;
     /**
@@ -2192,8 +2333,8 @@ export interface InstanceArgs {
     engineVersion: pulumi.Input<string>;
     /**
      * Specifies whether to enable forcible switching. Valid values:
-     * - Yes
-     * - No
+     * - `Yes`
+     * - `No`
      */
     force?: pulumi.Input<string | undefined>;
     /**
@@ -2201,13 +2342,13 @@ export interface InstanceArgs {
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies whether to enable the forceful SSL encryption feature. This parameter is supported only for ApsaraDB RDS for MySQL and SQL Server instances. Valid values:
+     * Specifies whether to enable the forceful SSL encryption feature. This parameter is supported for ApsaraDB RDS for MySQL, PostgreSQL and SQL Server instances. Valid values:
      * - 1: enables the feature.
      * - 0: disables the feature.
      */
     forceEncryption?: pulumi.Input<number | undefined>;
     /**
-     * Set it to true to make some parameter efficient when modifying them. Default to false.
+     * Set it to true to make some parameter efficient when modifying them. Default to `false`.
      */
     forceRestart?: pulumi.Input<boolean | undefined>;
     /**
@@ -2217,9 +2358,9 @@ export interface InstanceArgs {
      */
     freshWhiteListReadins?: pulumi.Input<string | undefined>;
     /**
-     * The primary/secondary switchover mode of the instance. Default value: Auto. Valid values:
+     * The primary/secondary switchover mode of the instance. Default value: `Auto`. Valid values:
      * - Auto: The system automatically switches over services from the primary to secondary instances in the event of a fault.
-     * - Manual: You must manually switch over services from the primary to secondary instances in the event of a fault.
+     * - `Manual`: You must manually switch over services from the primary to secondary instances in the event of a fault.
      */
     haConfig?: pulumi.Input<string | undefined>;
     /**
@@ -2262,14 +2403,14 @@ export interface InstanceArgs {
      */
     manualHaTime?: pulumi.Input<string | undefined>;
     /**
-     * The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+     * The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
      * - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-     * - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-     * - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+     * - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+     * - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
      */
     modifyMode?: pulumi.Input<string | undefined>;
     /**
-     * The monitoring frequency in seconds. Valid values are 5, 10, 60, 300. Defaults to 300.
+     * The monitoring frequency in seconds. Valid values are 5, 10, 60, 300. Defaults to `300`.
      */
     monitoringPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -2278,8 +2419,6 @@ export interface InstanceArgs {
     nodeId?: pulumi.Input<string | undefined>;
     /**
      * Write optimization function switch. supported engine type: `MySQL`. Valid values:
-     * - optimized: Enable
-     * - none: Disable
      */
     optimizedWrites?: pulumi.Input<string | undefined>;
     /**
@@ -2289,7 +2428,8 @@ export interface InstanceArgs {
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.rds.InstanceParameter>[] | undefined>;
     /**
-     * The duration that you will buy DB instance (in month). It is valid when instanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+     *
      * > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      */
     period?: pulumi.Input<number | undefined>;
@@ -2304,7 +2444,7 @@ export interface InstanceArgs {
      */
     pgHbaConfs?: pulumi.Input<pulumi.Input<inputs.rds.InstancePgHbaConf>[] | undefined>;
     /**
-     * The private port of the database service. If you want to update public port, please use resource alicloud.rds.Connection port.
+     * The private port of the database service. If you want to update public port, please use resource `alicloud.rds.Connection` port.
      */
     port?: pulumi.Input<string | undefined>;
     /**
@@ -2314,14 +2454,15 @@ export interface InstanceArgs {
     /**
      * Enable the Simple Recovery Model for an RDS SQL Server Instance.The Simple Recovery Model feature is only supported by the Basic Series of RDS SQL Server instances. Once this feature is enabled, it cannot be disabled.Valid values:
      * - simple: Enable Simple Recovery.
+     *
      * > **NOTE:** If you set this parameter to Manual, you must specify the ManualHATime parameter.
      */
     recoveryModel?: pulumi.Input<string | undefined>;
     /**
      * The policy based on which ApsaraDB RDS retains archived backup files after the instance is released. Valid values:
-     * - None: No archived backup files are retained.
-     * - Lastest: Only the last archived backup file is retained.
-     * - All: All the archived backup files are retained.
+     * - `None`: No archived backup files are retained.
+     * - `Lastest`: Only the last archived backup file is retained.
+     * - `All`: All the archived backup files are retained.
      *
      * > **NOTE:** This parameter is supported only when the instance runs the MySQL database engine.
      */
@@ -2364,15 +2505,19 @@ export interface InstanceArgs {
      */
     securityIpType?: pulumi.Input<string | undefined>;
     /**
-     * List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
+     * List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). The provider retains the legacy serialization behavior for these entries; the API may reject malformed values. When `modifyMode` is `Cover` or unset (the API default), applying `securityIps = []` to an existing instance writes `127.0.0.1` to the selected whitelist group. Read returns that address, and subsequent plans treat the explicit empty list as converged with the `127.0.0.1` state without rewriting the whitelist. Explicit `Append` preserves existing addresses while adding `127.0.0.1`, and `Delete` requests removal of `127.0.0.1`; these modes follow their API semantics and do not guarantee a localhost-only state or the convergence behavior above. During instance creation, if `dbInstanceIpArrayName` selects a non-default group that does not already exist, `securityIps = []` does not create or converge that named group: the create request uses `127.0.0.1` without selecting the group, and the legacy-group update is skipped for the new resource. Ensure that the named group exists before relying on the empty-list behavior in a subsequent update. Leaving `securityIps` unset preserves the cloud value.
      */
     securityIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter. **NOTE:** From version 1.231.0, `serverCert` start  support `MySQL` engine.
+     * The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
+     *
+     * > **NOTE:** From version 1.231.0, `serverCert` start  support `MySQL` engine.
      */
     serverCert?: pulumi.Input<string | undefined>;
     /**
-     * The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter. **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
+     * The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
+     *
+     * > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
      */
     serverKey?: pulumi.Input<string | undefined>;
     /**
@@ -2381,6 +2526,7 @@ export interface InstanceArgs {
     serverlessConfigs?: pulumi.Input<pulumi.Input<inputs.rds.InstanceServerlessConfig>[] | undefined>;
     /**
      * The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
+     *
      * > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
      */
     sqlCollectorConfigValue?: pulumi.Input<number | undefined>;
@@ -2414,15 +2560,15 @@ export interface InstanceArgs {
     sslPassword?: pulumi.Input<string | undefined>;
     /**
      * Automatic storage space expansion switch. Valid values:
-     * - Enable
-     * - Disable
+     * - `Enable`
+     * - `Disable`
      *
      * > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable.
      */
     storageAutoScale?: pulumi.Input<string | undefined>;
     /**
      * The threshold in percentage based on which an automatic storage expansion is triggered. If the available storage reaches the threshold, ApsaraDB RDS increases the storage capacity of the instance.
-     * Valid values: [10, 20, 30, 40, 50].
+     * Valid values: `10`, `20`, `30`, `40`, `50`.
      *
      * > **NOTE:** This parameter only takes effect when the StorageAutoScale parameter is set to Enable. The value must be greater than or equal to the total size of the current storage space of the instance.
      */
@@ -2444,7 +2590,7 @@ export interface InstanceArgs {
      * - Key: It can be up to 64 characters in length. It cannot begin with `aliyun`, `acs:`, `aliyun`, or `https://`. It cannot be a null string.
      * - Value: It can be up to 128 characters in length. It cannot begin with `aliyun`, `acs:`, `http://`, or `https://`. It can be a null string.
      *
-     * > **Note:** From 1.63.0, the tag key and value are case sensitive. Before that, they are not case sensitive.
+     * > **NOTE:** From 1.63.0, the tag key and value are case sensitive. Before that, they are not case sensitive.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -2461,8 +2607,8 @@ export interface InstanceArgs {
     targetMinorVersion?: pulumi.Input<string | undefined>;
     /**
      * The availability check method of the instance. Valid values:
-     * - **SHORT**: Alibaba Cloud uses short-lived connections to check the availability of the instance.
-     * - **LONG**: Alibaba Cloud uses persistent connections to check the availability of the instance.
+     * - `SHORT`: Alibaba Cloud uses short-lived connections to check the availability of the instance.
+     * - `LONG`: Alibaba Cloud uses persistent connections to check the availability of the instance.
      */
     tcpConnectionType?: pulumi.Input<string | undefined>;
     /**
@@ -2488,13 +2634,13 @@ export interface InstanceArgs {
      */
     tdePrivateKey?: pulumi.Input<string | undefined>;
     /**
-     * The TDE(Transparent Data Encryption) status. After TDE is turned on, it cannot be turned off. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm).
+     * The TDE(Transparent Data Encryption) status. After TDE is turned on, it cannot be turned off. See more [engine and engineVersion limitation](https://www.alibabacloud.com/help/zh/doc-detail/26256.htm). Valid values: `Enabled`, `Disabled`.
      *
      * > **NOTE:** When creating an instance and enabling disk encryption, the value of encryptionKey can only be a Key ID; it cannot be a ServiceKey. After the instance is created, you can manage the disk encryption using: ServiceKey, Key ID, or disabled.
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * Whitelist Template ID List.
+     * Whitelist Template ID List. It conflicts with `dbInstanceIpArrays`.
      */
     templateIdLists?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
@@ -2518,10 +2664,10 @@ export interface InstanceArgs {
      */
     upgradeDbInstanceKernelVersion?: pulumi.Input<boolean | undefined>;
     /**
-     * The method to update the minor engine version. Default value: Immediate. It is valid only when `targetMinorVersion` is changed. Valid values:
+     * The method to update the minor engine version. Default value: `Immediate`. It is valid only when `targetMinorVersion` is changed. Valid values:
      * - Immediate: The minor engine version is immediately updated.
-     * - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-     * - SpecifyTime: The minor engine version is updated at the point in time you specify.
+     * - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+     * - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
      */
     upgradeTime?: pulumi.Input<string | undefined>;
     /**
@@ -2535,9 +2681,9 @@ export interface InstanceArgs {
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the IP address whitelist. Default value: MIX. Valid values:
-     * - Classic: classic network in enhanced whitelist mode
-     * - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+     * The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+     * - `Classic`: classic network in enhanced whitelist mode
+     * - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
      * - MIX: standard whitelist mode
      *
      * > **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.

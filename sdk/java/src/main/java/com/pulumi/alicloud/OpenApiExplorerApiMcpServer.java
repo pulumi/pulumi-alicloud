@@ -339,14 +339,14 @@ public class OpenApiExplorerApiMcpServer extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.assumeRoleName);
     }
     /**
-     * MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+     * (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+     * @return (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
      * 
      */
     public Output<String> createTime() {
@@ -367,14 +367,14 @@ public class OpenApiExplorerApiMcpServer extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.description);
     }
     /**
-     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+     * Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
      * 
      */
     @Export(name="enableAssumeRole", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableAssumeRole;
 
     /**
-     * @return Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+     * @return Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
      * 
      */
     public Output<Optional<Boolean>> enableAssumeRole() {
@@ -409,14 +409,14 @@ public class OpenApiExplorerApiMcpServer extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.instructions);
     }
     /**
-     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI&#39;s response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+     * Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI&#39;s response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
      * 
      */
     @Export(name="language", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> language;
 
     /**
-     * @return Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI&#39;s response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+     * @return Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI&#39;s response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
      * 
      */
     public Output<Optional<String>> language() {
@@ -437,16 +437,14 @@ public class OpenApiExplorerApiMcpServer extends com.pulumi.resources.CustomReso
         return this.name;
     }
     /**
-     * The custom OAuth Client ID when selecting a custom OAuth configuration.
-     * `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+     * The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
      * 
      */
     @Export(name="oauthClientId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> oauthClientId;
 
     /**
-     * @return The custom OAuth Client ID when selecting a custom OAuth configuration.
-     * `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+     * @return The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
      * 
      */
     public Output<Optional<String>> oauthClientId() {
@@ -468,9 +466,6 @@ public class OpenApiExplorerApiMcpServer extends com.pulumi.resources.CustomReso
     }
     /**
      * Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-     * - on: enables public network access;
-     * - off: disables public network access;
-     * - follow: inherits the account-level configuration.
      * 
      */
     @Export(name="publicAccess", refs={String.class}, tree="[0]")
@@ -478,9 +473,6 @@ public class OpenApiExplorerApiMcpServer extends com.pulumi.resources.CustomReso
 
     /**
      * @return Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-     * - on: enables public network access;
-     * - off: disables public network access;
-     * - follow: inherits the account-level configuration.
      * 
      */
     public Output<Optional<String>> publicAccess() {

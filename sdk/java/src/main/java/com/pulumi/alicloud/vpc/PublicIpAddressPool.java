@@ -85,28 +85,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/publicIpAddressPool:PublicIpAddressPool")
 public class PublicIpAddressPool extends com.pulumi.resources.CustomResource {
     /**
-     * The name of the VPC Public IP address pool.
+     * The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      * 
      */
     @Export(name="bizType", refs={String.class}, tree="[0]")
     private Output<String> bizType;
 
     /**
-     * @return The name of the VPC Public IP address pool.
+     * @return The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
      * 
      */
     public Output<String> bizType() {
         return this.bizType;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -127,14 +127,14 @@ public class PublicIpAddressPool extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Whether there is a free IP address.
+     * (Bool) Whether there is a free IP address.
      * 
      */
     @Export(name="ipAddressRemaining", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> ipAddressRemaining;
 
     /**
-     * @return Whether there is a free IP address.
+     * @return (Bool) Whether there is a free IP address.
      * 
      */
     public Output<Boolean> ipAddressRemaining() {
@@ -155,14 +155,14 @@ public class PublicIpAddressPool extends com.pulumi.resources.CustomResource {
         return this.isp;
     }
     /**
-     * The resource ID in terraform of VPC Public Ip Address Pool.
+     * (String) The resource ID in terraform of VPC Public Ip Address Pool.
      * 
      */
     @Export(name="publicIpAddressPoolId", refs={String.class}, tree="[0]")
     private Output<String> publicIpAddressPoolId;
 
     /**
-     * @return The resource ID in terraform of VPC Public Ip Address Pool.
+     * @return (String) The resource ID in terraform of VPC Public Ip Address Pool.
      * 
      */
     public Output<String> publicIpAddressPoolId() {
@@ -215,14 +215,14 @@ public class PublicIpAddressPool extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityProtectionTypes);
     }
     /**
-     * The status of the VPC Public IP address pool.
+     * (String) The status of the VPC Public IP address pool.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the VPC Public IP address pool.
+     * @return (String) The status of the VPC Public IP address pool.
      * 
      */
     public Output<String> status() {
@@ -243,28 +243,28 @@ public class PublicIpAddressPool extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The total number of public IP address pools.
+     * (Int) The total number of public IP address pools.
      * 
      */
     @Export(name="totalIpNum", refs={Integer.class}, tree="[0]")
     private Output<Integer> totalIpNum;
 
     /**
-     * @return The total number of public IP address pools.
+     * @return (Int) The total number of public IP address pools.
      * 
      */
     public Output<Integer> totalIpNum() {
         return this.totalIpNum;
     }
     /**
-     * The number of used IP addresses in the public IP address pool.
+     * (Int) The number of used IP addresses in the public IP address pool.
      * 
      */
     @Export(name="usedIpNum", refs={Integer.class}, tree="[0]")
     private Output<Integer> usedIpNum;
 
     /**
-     * @return The number of used IP addresses in the public IP address pool.
+     * @return (Int) The number of used IP addresses in the public IP address pool.
      * 
      */
     public Output<Integer> usedIpNum() {

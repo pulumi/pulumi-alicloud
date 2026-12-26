@@ -119,14 +119,14 @@ class _ReplicaSetRoleState:
         """
         Input properties used for looking up and filtering ReplicaSetRole resources.
 
-        :param pulumi.Input[_builtins.str] connection_domain: The connection address of the role.
+        :param pulumi.Input[_builtins.str] connection_domain: (String) The connection address of the role.
         :param pulumi.Input[_builtins.int] connection_port: The port of the connection string, will be computed if not specified.`
         :param pulumi.Input[_builtins.str] connection_prefix: The prefix of the connection string, will be computed if not specified.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] network_type: The network type of the connection string. Valid values:
                - `VPC`: private network address.
                - `Public`: public network address.
-        :param pulumi.Input[_builtins.str] replica_set_role: The role of the related connection string.
+        :param pulumi.Input[_builtins.str] replica_set_role: (String) The role of the related connection string.
         :param pulumi.Input[_builtins.str] role_id: The role ID in the replica set.
         """
         if connection_domain is not None:
@@ -148,7 +148,7 @@ class _ReplicaSetRoleState:
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection address of the role.
+        (String) The connection address of the role.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -210,7 +210,7 @@ class _ReplicaSetRoleState:
     @pulumi.getter(name="replicaSetRole")
     def replica_set_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role of the related connection string.
+        (String) The role of the related connection string.
         """
         return pulumi.get(self, "replica_set_role")
 
@@ -455,14 +455,14 @@ class ReplicaSetRole(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_domain: The connection address of the role.
+        :param pulumi.Input[_builtins.str] connection_domain: (String) The connection address of the role.
         :param pulumi.Input[_builtins.int] connection_port: The port of the connection string, will be computed if not specified.`
         :param pulumi.Input[_builtins.str] connection_prefix: The prefix of the connection string, will be computed if not specified.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] network_type: The network type of the connection string. Valid values:
                - `VPC`: private network address.
                - `Public`: public network address.
-        :param pulumi.Input[_builtins.str] replica_set_role: The role of the related connection string.
+        :param pulumi.Input[_builtins.str] replica_set_role: (String) The role of the related connection string.
         :param pulumi.Input[_builtins.str] role_id: The role ID in the replica set.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -502,7 +502,7 @@ class ReplicaSetRole(pulumi.CustomResource):
     @pulumi.getter(name="connectionDomain")
     def connection_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The connection address of the role.
+        (String) The connection address of the role.
         """
         return pulumi.get(self, "connection_domain")
 
@@ -544,7 +544,7 @@ class ReplicaSetRole(pulumi.CustomResource):
     @pulumi.getter(name="replicaSetRole")
     def replica_set_role(self) -> pulumi.Output[_builtins.str]:
         """
-        The role of the related connection string.
+        (String) The role of the related connection string.
         """
         return pulumi.get(self, "replica_set_role")
 

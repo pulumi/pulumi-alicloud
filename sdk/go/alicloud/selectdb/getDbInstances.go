@@ -111,7 +111,7 @@ type GetDbInstancesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of SelectDB DBInstance. Each element contains the following attributes:
+	// A list of SelectDB DBInstance.
 	Instances  []GetDbInstancesInstance `pulumi:"instances"`
 	OutputFile *string                  `pulumi:"outputFile"`
 	Tags       map[string]string        `pulumi:"tags"`
@@ -162,7 +162,7 @@ func (o GetDbInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDbInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of SelectDB DBInstance. Each element contains the following attributes:
+// A list of SelectDB DBInstance.
 func (o GetDbInstancesResultOutput) Instances() GetDbInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetDbInstancesResult) []GetDbInstancesInstance { return v.Instances }).(GetDbInstancesInstanceArrayOutput)
 }

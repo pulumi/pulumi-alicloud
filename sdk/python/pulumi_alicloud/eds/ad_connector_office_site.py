@@ -47,15 +47,18 @@ class AdConnectorOfficeSiteArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_addresses: The IP address N of the DNS server of the enterprise AD system. You can specify only one IP address.
         :param pulumi.Input[_builtins.str] domain_name: The domain name of the enterprise AD system. You can register each domain name only once.
         :param pulumi.Input[_builtins.str] ad_hostname: The ad hostname.
-        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
-        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops.
+               
+               > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+               
                - `INTERNET`: connects clients to cloud desktops only over the Internet.
                - `VPC`: connects clients to cloud desktops only over a VPC.
                - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
         :param pulumi.Input[_builtins.str] domain_password: The password of the domain administrator. The password can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] domain_user_name: The username of the domain administrator. The username can be up to 64 characters in length.
-        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
         :param pulumi.Input[_builtins.bool] enable_internet_access: Specifies whether to enable Internet access.
         :param pulumi.Input[_builtins.bool] mfa_enabled: Specifies whether to enable multi-factor authentication (MFA).
         :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Valid values: `ASP`, `HDX`.
@@ -174,7 +177,7 @@ class AdConnectorOfficeSiteArgs:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -198,7 +201,10 @@ class AdConnectorOfficeSiteArgs:
     @pulumi.getter(name="desktopAccessType")
     def desktop_access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        The method that you use to connect to cloud desktops.
+
+        > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+
         - `INTERNET`: connects clients to cloud desktops only over the Internet.
         - `VPC`: connects clients to cloud desktops only over a VPC.
         - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -237,7 +243,7 @@ class AdConnectorOfficeSiteArgs:
     @pulumi.getter(name="enableAdminAccess")
     def enable_admin_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
         """
         return pulumi.get(self, "enable_admin_access")
 
@@ -358,11 +364,14 @@ class _AdConnectorOfficeSiteState:
 
         :param pulumi.Input[_builtins.str] ad_connector_office_site_name: The name of the workspace. The name must be 2 to 255 characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
         :param pulumi.Input[_builtins.str] ad_hostname: The ad hostname.
-        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
         :param pulumi.Input[_builtins.str] cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
-        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops.
+               
+               > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+               
                - `INTERNET`: connects clients to cloud desktops only over the Internet.
                - `VPC`: connects clients to cloud desktops only over a VPC.
                - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -370,12 +379,12 @@ class _AdConnectorOfficeSiteState:
         :param pulumi.Input[_builtins.str] domain_name: The domain name of the enterprise AD system. You can register each domain name only once.
         :param pulumi.Input[_builtins.str] domain_password: The password of the domain administrator. The password can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] domain_user_name: The username of the domain administrator. The username can be up to 64 characters in length.
-        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
         :param pulumi.Input[_builtins.bool] enable_internet_access: Specifies whether to enable Internet access.
         :param pulumi.Input[_builtins.bool] mfa_enabled: Specifies whether to enable multi-factor authentication (MFA).
         :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Valid values: `ASP`, `HDX`.
         :param pulumi.Input[_builtins.int] specification: The AD Connector specifications. Valid values: `1`, `2`.
-        :param pulumi.Input[_builtins.str] status: The resource State.
+        :param pulumi.Input[_builtins.str] status: (String) The resource State.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sub_domain_dns_addresses: The DNS address N of the enterprise AD subdomain. If you specify a value for the `sub_domain_name` parameter but you do not specify a value for this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
         :param pulumi.Input[_builtins.str] sub_domain_name: The domain name of the enterprise AD subdomain.
         :param pulumi.Input[_builtins.str] verify_code: The verification code. If the CEN instance that you specify for the CenId parameter belongs to another Alibaba Cloud account, you must call the SendVerifyCode operation to obtain the verification code.
@@ -449,7 +458,7 @@ class _AdConnectorOfficeSiteState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -497,7 +506,10 @@ class _AdConnectorOfficeSiteState:
     @pulumi.getter(name="desktopAccessType")
     def desktop_access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        The method that you use to connect to cloud desktops.
+
+        > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+
         - `INTERNET`: connects clients to cloud desktops only over the Internet.
         - `VPC`: connects clients to cloud desktops only over a VPC.
         - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -560,7 +572,7 @@ class _AdConnectorOfficeSiteState:
     @pulumi.getter(name="enableAdminAccess")
     def enable_admin_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
         """
         return pulumi.get(self, "enable_admin_access")
 
@@ -620,7 +632,7 @@ class _AdConnectorOfficeSiteState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource State.
+        (String) The resource State.
         """
         return pulumi.get(self, "status")
 
@@ -745,11 +757,14 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ad_connector_office_site_name: The name of the workspace. The name must be 2 to 255 characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
         :param pulumi.Input[_builtins.str] ad_hostname: The ad hostname.
-        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
         :param pulumi.Input[_builtins.str] cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
-        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops.
+               
+               > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+               
                - `INTERNET`: connects clients to cloud desktops only over the Internet.
                - `VPC`: connects clients to cloud desktops only over a VPC.
                - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -757,7 +772,7 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] domain_name: The domain name of the enterprise AD system. You can register each domain name only once.
         :param pulumi.Input[_builtins.str] domain_password: The password of the domain administrator. The password can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] domain_user_name: The username of the domain administrator. The username can be up to 64 characters in length.
-        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
         :param pulumi.Input[_builtins.bool] enable_internet_access: Specifies whether to enable Internet access.
         :param pulumi.Input[_builtins.bool] mfa_enabled: Specifies whether to enable multi-factor authentication (MFA).
         :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Valid values: `ASP`, `HDX`.
@@ -936,11 +951,14 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ad_connector_office_site_name: The name of the workspace. The name must be 2 to 255 characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
         :param pulumi.Input[_builtins.str] ad_hostname: The ad hostname.
-        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        :param pulumi.Input[_builtins.int] bandwidth: The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
         :param pulumi.Input[_builtins.str] cen_owner_id: The cen owner id.
         :param pulumi.Input[_builtins.str] cidr_block: Workspace Corresponds to the Security Office Network of IPv4 Segment.
-        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        :param pulumi.Input[_builtins.str] desktop_access_type: The method that you use to connect to cloud desktops.
+               
+               > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+               
                - `INTERNET`: connects clients to cloud desktops only over the Internet.
                - `VPC`: connects clients to cloud desktops only over a VPC.
                - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -948,12 +966,12 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] domain_name: The domain name of the enterprise AD system. You can register each domain name only once.
         :param pulumi.Input[_builtins.str] domain_password: The password of the domain administrator. The password can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] domain_user_name: The username of the domain administrator. The username can be up to 64 characters in length.
-        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        :param pulumi.Input[_builtins.bool] enable_admin_access: Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
         :param pulumi.Input[_builtins.bool] enable_internet_access: Specifies whether to enable Internet access.
         :param pulumi.Input[_builtins.bool] mfa_enabled: Specifies whether to enable multi-factor authentication (MFA).
         :param pulumi.Input[_builtins.str] protocol_type: The protocol type. Valid values: `ASP`, `HDX`.
         :param pulumi.Input[_builtins.int] specification: The AD Connector specifications. Valid values: `1`, `2`.
-        :param pulumi.Input[_builtins.str] status: The resource State.
+        :param pulumi.Input[_builtins.str] status: (String) The resource State.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sub_domain_dns_addresses: The DNS address N of the enterprise AD subdomain. If you specify a value for the `sub_domain_name` parameter but you do not specify a value for this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
         :param pulumi.Input[_builtins.str] sub_domain_name: The domain name of the enterprise AD subdomain.
         :param pulumi.Input[_builtins.str] verify_code: The verification code. If the CEN instance that you specify for the CenId parameter belongs to another Alibaba Cloud account, you must call the SendVerifyCode operation to obtain the verification code.
@@ -1050,7 +1068,7 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The maximum public bandwidth value. Valid values: 0 to 200. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
+        The maximum public bandwidth value. Valid values: `0` to `200`. If you do not specify this parameter or you set this parameter to 0, Internet access is disabled.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1082,7 +1100,10 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
     @pulumi.getter(name="desktopAccessType")
     def desktop_access_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The method that you use to connect to cloud desktops. **Note:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+        The method that you use to connect to cloud desktops.
+
+        > **NOTE:** The VPC connection method is provided by Alibaba Cloud PrivateLink. You are not charged for PrivateLink. When you set this parameter to VPC or Any, PrivateLink is automatically activated. Default value: `INTERNET`. Valid values:
+
         - `INTERNET`: connects clients to cloud desktops only over the Internet.
         - `VPC`: connects clients to cloud desktops only over a VPC.
         - `ANY`: connects clients to cloud desktops over the Internet or a VPC. You can select a connection method when you use a client to connect to the cloud desktop.
@@ -1125,7 +1146,7 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
     @pulumi.getter(name="enableAdminAccess")
     def enable_admin_access(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: true.
+        Specifies whether to grant the permissions of the local administrator to the desktop users. Default value: `true`.
         """
         return pulumi.get(self, "enable_admin_access")
 
@@ -1165,7 +1186,7 @@ class AdConnectorOfficeSite(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource State.
+        (String) The resource State.
         """
         return pulumi.get(self, "status")
 

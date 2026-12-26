@@ -22,7 +22,8 @@ class AccountArgs:
                  instance_id: pulumi.Input[_builtins.str],
                  password: pulumi.Input[_builtins.str],
                  username: pulumi.Input[_builtins.str],
-                 account_status: pulumi.Input[Optional[_builtins.str]] = None):
+                 account_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Account resource.
 
@@ -30,12 +31,15 @@ class AccountArgs:
         :param pulumi.Input[_builtins.str] password: The password of the account.
         :param pulumi.Input[_builtins.str] username: The username of the account.
         :param pulumi.Input[_builtins.str] account_status: The status of the account. Valid values: `DISABLE`, `ENABLE`.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "password", password)
         pulumi.set(__self__, "username", username)
         if account_status is not None:
             pulumi.set(__self__, "account_status", account_status)
+        if remark is not None:
+            pulumi.set(__self__, "remark", remark)
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -85,6 +89,18 @@ class AccountArgs:
     def account_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_status", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+        """
+        return pulumi.get(self, "remark")
+
+    @remark.setter
+    def remark(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "remark", value)
+
 
 @pulumi.input_type
 class _AccountState:
@@ -92,6 +108,7 @@ class _AccountState:
                  account_status: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Account resources.
@@ -99,6 +116,7 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] account_status: The status of the account. Valid values: `DISABLE`, `ENABLE`.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] password: The password of the account.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
         :param pulumi.Input[_builtins.str] username: The username of the account.
         """
         if account_status is not None:
@@ -107,6 +125,8 @@ class _AccountState:
             pulumi.set(__self__, "instance_id", instance_id)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if remark is not None:
+            pulumi.set(__self__, "remark", remark)
         if username is not None:
             pulumi.set(__self__, "username", username)
 
@@ -148,6 +168,18 @@ class _AccountState:
 
     @_builtins.property
     @pulumi.getter
+    def remark(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+        """
+        return pulumi.get(self, "remark")
+
+    @remark.setter
+    def remark(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "remark", value)
+
+    @_builtins.property
+    @pulumi.getter
     def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The username of the account.
@@ -168,6 +200,7 @@ class Account(pulumi.CustomResource):
                  account_status: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -210,9 +243,6 @@ class Account(pulumi.CustomResource):
             instance_name=name,
             sub_series_code="cluster_ha",
             remark="example",
-            software={
-                "maintain_time": "02:00-06:00",
-            },
             tags={
                 "Created": "TF",
                 "For": "example",
@@ -241,7 +271,8 @@ class Account(pulumi.CustomResource):
             account_status="ENABLE",
             instance_id=default9h_ab83.id,
             username="tfexample",
-            password="1741835136")
+            password="1741835136",
+            remark="remark-example")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -260,6 +291,7 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_status: The status of the account. Valid values: `DISABLE`, `ENABLE`.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] password: The password of the account.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
         :param pulumi.Input[_builtins.str] username: The username of the account.
         """
         ...
@@ -308,9 +340,6 @@ class Account(pulumi.CustomResource):
             instance_name=name,
             sub_series_code="cluster_ha",
             remark="example",
-            software={
-                "maintain_time": "02:00-06:00",
-            },
             tags={
                 "Created": "TF",
                 "For": "example",
@@ -339,7 +368,8 @@ class Account(pulumi.CustomResource):
             account_status="ENABLE",
             instance_id=default9h_ab83.id,
             username="tfexample",
-            password="1741835136")
+            password="1741835136",
+            remark="remark-example")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -371,6 +401,7 @@ class Account(pulumi.CustomResource):
                  account_status: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 remark: pulumi.Input[Optional[_builtins.str]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -388,6 +419,7 @@ class Account(pulumi.CustomResource):
             if password is None and not opts.urn:
                 raise TypeError("Missing required property 'password'")
             __props__.__dict__["password"] = password
+            __props__.__dict__["remark"] = remark
             if username is None and not opts.urn:
                 raise TypeError("Missing required property 'username'")
             __props__.__dict__["username"] = username
@@ -404,6 +436,7 @@ class Account(pulumi.CustomResource):
             account_status: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            remark: pulumi.Input[Optional[_builtins.str]] = None,
             username: pulumi.Input[Optional[_builtins.str]] = None) -> 'Account':
         """
         Get an existing Account resource's state with the given name, id, and optional extra
@@ -415,6 +448,7 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_status: The status of the account. Valid values: `DISABLE`, `ENABLE`.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] password: The password of the account.
+        :param pulumi.Input[_builtins.str] remark: The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
         :param pulumi.Input[_builtins.str] username: The username of the account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -424,6 +458,7 @@ class Account(pulumi.CustomResource):
         __props__.__dict__["account_status"] = account_status
         __props__.__dict__["instance_id"] = instance_id
         __props__.__dict__["password"] = password
+        __props__.__dict__["remark"] = remark
         __props__.__dict__["username"] = username
         return Account(resource_name, opts=opts, __props__=__props__)
 
@@ -433,11 +468,13 @@ class Account(pulumi.CustomResource):
             account_status: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            remark: pulumi.Input[Optional[_builtins.str]] = None,
             username: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountStatus"] = account_status
         __props__["instanceId"] = instance_id
         __props__["password"] = password
+        __props__["remark"] = remark
         __props__["username"] = username
         return pulumi.runtime.exists_resource(None, 'alicloud:rocketmq/account:Account', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -464,6 +501,14 @@ class Account(pulumi.CustomResource):
         The password of the account.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> pulumi.Output[_builtins.str]:
+        """
+        The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+        """
+        return pulumi.get(self, "remark")
 
     @_builtins.property
     @pulumi.getter

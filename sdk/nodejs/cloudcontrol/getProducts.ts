@@ -61,17 +61,17 @@ export interface GetProductsResult {
      */
     readonly id: string;
     /**
-     * A list of Product IDs.
+     * (List) A list of Product IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Products.
+     * (List) A list of name of Products.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Product Entries. Each element contains the following attributes:
+     * A list of Product Entries.
      */
     readonly products: outputs.cloudcontrol.GetProductsProduct[];
 }

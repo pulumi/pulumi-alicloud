@@ -38,30 +38,38 @@ namespace Pulumi.AliCloud.Oss
     ///     var bucketSrc = new AliCloud.Oss.Bucket("bucket_src", new()
     ///     {
     ///         BucketName = $"example-src-{@default.Result}",
+    ///         Versioning = new AliCloud.Oss.Inputs.BucketVersioningArgs
+    ///         {
+    ///             Status = "Enabled",
+    ///         },
     ///     });
     /// 
     ///     var bucketDest = new AliCloud.Oss.Bucket("bucket_dest", new()
     ///     {
     ///         BucketName = $"example-dest-{@default.Result}",
+    ///         Versioning = new AliCloud.Oss.Inputs.BucketVersioningArgs
+    ///         {
+    ///             Status = "Enabled",
+    ///         },
     ///     });
     /// 
     ///     var role = new AliCloud.Ram.Role("role", new()
     ///     {
     ///         RoleName = $"example-role-{@default.Result}",
-    ///         AssumeRolePolicyDocument = @"\t\t{
-    /// \t\t  \""Statement\"": [
-    /// \t\t\t{
-    /// \t\t\t  \""Action\"": \""sts:AssumeRole\"",
-    /// \t\t\t  \""Effect\"": \""Allow\"",
-    /// \t\t\t  \""Principal\"": {
-    /// \t\t\t\t\""Service\"": [
-    /// \t\t\t\t  \""oss.aliyuncs.com\""
-    /// \t\t\t\t]
-    /// \t\t\t  }
-    /// \t\t\t}
-    /// \t\t  ],
-    /// \t\t  \""Version\"": \""1\""
-    /// \t\t}
+    ///         AssumeRolePolicyDocument = @"{
+    ///   \""Statement\"": [
+    ///  {
+    ///    \""Action\"": \""sts:AssumeRole\"",
+    ///    \""Effect\"": \""Allow\"",
+    ///    \""Principal\"": {
+    ///   \""Service\"": [
+    ///     \""oss.aliyuncs.com\""
+    ///   ]
+    ///    }
+    ///  }
+    ///   ],
+    ///   \""Version\"": \""1\""
+    /// }
     /// ",
     ///         Description = "this is a test",
     ///         Force = true,
@@ -70,20 +78,20 @@ namespace Pulumi.AliCloud.Oss
     ///     var policy = new AliCloud.Ram.Policy("policy", new()
     ///     {
     ///         PolicyName = $"example-policy-{@default.Result}",
-    ///         PolicyDocument = @"\t\t{
-    /// \t\t  \""Statement\"": [
-    /// \t\t\t{
-    /// \t\t\t  \""Action\"": [
-    /// \t\t\t\t\""*\""
-    /// \t\t\t  ],
-    /// \t\t\t  \""Effect\"": \""Allow\"",
-    /// \t\t\t  \""Resource\"": [
-    /// \t\t\t\t\""*\""
-    /// \t\t\t  ]
-    /// \t\t\t}
-    /// \t\t  ],
-    /// \t\t\t\""Version\"": \""1\""
-    /// \t\t}
+    ///         PolicyDocument = @"{
+    ///   \""Statement\"": [
+    ///  {
+    ///    \""Action\"": [
+    ///   \""*\""
+    ///    ],
+    ///    \""Effect\"": \""Allow\"",
+    ///    \""Resource\"": [
+    ///   \""*\""
+    ///    ]
+    ///  }
+    ///   ],
+    ///  \""Version\"": \""1\""
+    /// }
     /// ",
     ///         Description = "this is a policy test",
     ///         Force = true,
@@ -132,6 +140,10 @@ namespace Pulumi.AliCloud.Oss
     ///             {
     ///                 Status = "Enabled",
     ///             },
+    ///             IncrementalDeleteMarker = new AliCloud.Oss.Inputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs
+    ///             {
+    ///                 Status = "Enabled",
+    ///             },
     ///         },
     ///     });
     /// 
@@ -176,7 +188,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<Outputs.BucketReplicationEncryptionConfiguration?> EncryptionConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `Enabled` or `Disabled`. Defaults to `Enabled`.
+        /// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `Enabled` or `Disabled`. Defaults to `Enabled`. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Output("historicalObjectReplication")]
         public Output<string?> HistoricalObjectReplication { get; private set; } = null!;
@@ -200,7 +212,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<Outputs.BucketReplicationRtc> Rtc { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the data replication rule.
+        /// (String) The ID of the data replication rule.
         /// </summary>
         [Output("ruleId")]
         public Output<string> RuleId { get; private set; } = null!;
@@ -212,7 +224,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<Outputs.BucketReplicationSourceSelectionCriteria?> SourceSelectionCriteria { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the data replication task. Can be starting, doing and closing.
+        /// (String) The status of the data replication task. Can be starting, doing and closing.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -294,7 +306,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketReplicationEncryptionConfigurationArgs>? EncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `Enabled` or `Disabled`. Defaults to `Enabled`.
+        /// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `Enabled` or `Disabled`. Defaults to `Enabled`. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("historicalObjectReplication")]
         public Input<string>? HistoricalObjectReplication { get; set; }
@@ -362,7 +374,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketReplicationEncryptionConfigurationGetArgs>? EncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `Enabled` or `Disabled`. Defaults to `Enabled`.
+        /// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `Enabled` or `Disabled`. Defaults to `Enabled`. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("historicalObjectReplication")]
         public Input<string>? HistoricalObjectReplication { get; set; }
@@ -386,7 +398,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketReplicationRtcGetArgs>? Rtc { get; set; }
 
         /// <summary>
-        /// The ID of the data replication rule.
+        /// (String) The ID of the data replication rule.
         /// </summary>
         [Input("ruleId")]
         public Input<string>? RuleId { get; set; }
@@ -398,7 +410,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketReplicationSourceSelectionCriteriaGetArgs>? SourceSelectionCriteria { get; set; }
 
         /// <summary>
-        /// The status of the data replication task. Can be starting, doing and closing.
+        /// (String) The status of the data replication task. Can be starting, doing and closing.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

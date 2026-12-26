@@ -103,19 +103,19 @@ export interface GetRouterVbrChildInstancesArgs {
  */
 export interface GetRouterVbrChildInstancesResult {
     /**
-     * The ID of the virtual border router instance.
+     * (String) The ID of the virtual border router instance.
      */
     readonly childInstanceId?: string;
     /**
-     * The region of the child instance.
+     * (String) The region of the child instance.
      */
     readonly childInstanceRegionId?: string;
     /**
-     * The type of the child instance.
+     * (String) The type of the child instance.
      */
     readonly childInstanceType?: string;
     /**
-     * The ID of the Express Connect Router instance.
+     * (String) The ID of the Express Connect Router instance.
      */
     readonly ecrId: string;
     /**
@@ -124,12 +124,12 @@ export interface GetRouterVbrChildInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Vbr Child Instances. Each element contains the following attributes:
+     * A list of Vbr Child Instances.
      */
     readonly instances: outputs.expressconnect.GetRouterVbrChildInstancesInstance[];
     readonly outputFile?: string;
     /**
-     * The deployment status of the associated instance.
+     * (String) The deployment status of the associated instance.
      */
     readonly status?: string;
 }

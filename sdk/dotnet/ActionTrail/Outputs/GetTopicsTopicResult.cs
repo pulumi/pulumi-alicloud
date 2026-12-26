@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetTopicsTopicResult
     {
         /// <summary>
-        /// whether the current topic is kafka compact topic or not.
+        /// (Bool) whether the current topic is kafka compact topic or not.
         /// </summary>
         public readonly bool CompactTopic;
         /// <summary>
-        /// Time of creation.
+        /// (String) Time of creation.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the topic, It is formatted to `&lt;instance_id&gt;:&lt;topic&gt;`.
+        /// (String) The ID of the topic, It is formatted to `&lt;instance_id&gt;:&lt;topic&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,23 +30,23 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// whether the current topic is kafka local topic or not.
+        /// (Bool) whether the current topic is kafka local topic or not.
         /// </summary>
         public readonly bool LocalTopic;
         /// <summary>
-        /// Partition number of the topic.
+        /// (Int) Partition number of the topic.
         /// </summary>
         public readonly int PartitionNum;
         /// <summary>
-        /// Remark of the topic.
+        /// (String) Remark of the topic.
         /// </summary>
         public readonly string Remark;
         /// <summary>
-        /// The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
+        /// (Int) The current status code of the topic. There are three values to describe the topic status: 0 stands for the topic is in service, 1 stands for freezing and 2 stands for pause.
         /// </summary>
         public readonly int Status;
         /// <summary>
-        /// The StatusName of the topic.
+        /// (String) The `StatusName` of the topic.
         /// </summary>
         public readonly string StatusName;
         /// <summary>

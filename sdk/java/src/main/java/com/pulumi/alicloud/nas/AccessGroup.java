@@ -82,42 +82,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:nas/accessGroup:AccessGroup")
 public class AccessGroup extends com.pulumi.resources.CustomResource {
     /**
-     * The name of the permission group.
+     * The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      */
     @Export(name="accessGroupName", refs={String.class}, tree="[0]")
     private Output<String> accessGroupName;
 
     /**
-     * @return The name of the permission group.
+     * @return The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      */
     public Output<String> accessGroupName() {
         return this.accessGroupName;
     }
     /**
-     * Permission group types, including Vpc.
+     * Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
      * 
      */
     @Export(name="accessGroupType", refs={String.class}, tree="[0]")
     private Output<String> accessGroupType;
 
     /**
-     * @return Permission group types, including Vpc.
+     * @return Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
      * 
      */
     public Output<String> accessGroupType() {
         return this.accessGroupType;
     }
     /**
-     * (Available since v1.218.0) Creation time.
+     * (String, Available since v1.218.0) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.218.0) Creation time.
+     * @return (String, Available since v1.218.0) Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -138,9 +138,10 @@ public class AccessGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * File system type.
+     * File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
      * 
      * Value:
+     * 
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      * 
@@ -151,9 +152,10 @@ public class AccessGroup extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> fileSystemType;
 
     /**
-     * @return File system type.
+     * @return File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
      * 
      * Value:
+     * 
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      * 
@@ -164,7 +166,7 @@ public class AccessGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.fileSystemType);
     }
     /**
-     * Field &#39;name&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_name&#39; instead.
+     * Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.218.0. New field &#39;access_group_name&#39; instead.
      * 
@@ -174,28 +176,28 @@ public class AccessGroup extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return Field &#39;name&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_name&#39; instead.
+     * @return Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * (Available since v1.256.0) The region ID.
+     * (String, Available since v1.256.0) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.256.0) The region ID.
+     * @return (String, Available since v1.256.0) The region ID.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * Field &#39;type&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_type&#39; instead.
+     * Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated since provider version 1.218.0. New field &#39;access_group_type&#39; instead.
      * 
@@ -205,7 +207,7 @@ public class AccessGroup extends com.pulumi.resources.CustomResource {
     private Output<String> type;
 
     /**
-     * @return Field &#39;type&#39; has been deprecated from provider version 1.218.0. New field &#39;access_group_type&#39; instead.
+     * @return Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
      * 
      */
     public Output<String> type() {

@@ -16,14 +16,14 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
     public static final RdsServiceLinkedRoleState Empty = new RdsServiceLinkedRoleState();
 
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the role.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the role.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the role.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the role.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -31,14 +31,14 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The ID of the role.
+     * (String) The ID of the role.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The ID of the role.
+     * @return (String) The ID of the role.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -46,14 +46,14 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The name of the role.
+     * (String) The name of the role.
      * 
      */
     @Import(name="roleName")
     private @Nullable Output<String> roleName;
 
     /**
-     * @return The name of the role.
+     * @return (String) The name of the role.
      * 
      */
     public Optional<Output<String>> roleName() {
@@ -103,7 +103,7 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param arn The Alibaba Cloud Resource Name (ARN) of the role.
+         * @param arn (String) The Alibaba Cloud Resource Name (ARN) of the role.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param arn The Alibaba Cloud Resource Name (ARN) of the role.
+         * @param arn (String) The Alibaba Cloud Resource Name (ARN) of the role.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param roleId The ID of the role.
+         * @param roleId (String) The ID of the role.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param roleId The ID of the role.
+         * @param roleId (String) The ID of the role.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param roleName The name of the role.
+         * @param roleName (String) The name of the role.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class RdsServiceLinkedRoleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param roleName The name of the role.
+         * @param roleName (String) The name of the role.
          * 
          * @return builder
          * 

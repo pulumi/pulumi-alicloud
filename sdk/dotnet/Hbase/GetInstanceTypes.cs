@@ -127,19 +127,19 @@ namespace Pulumi.AliCloud.Hbase
     public sealed class GetInstanceTypesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+        /// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
         /// </summary>
         [Input("chargeType")]
         public string? ChargeType { get; set; }
 
         /// <summary>
-        /// The disk type, `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`.
+        /// The disk type, `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`. Valid values: `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`.
         /// </summary>
         [Input("diskType")]
         public string? DiskType { get; set; }
 
         /// <summary>
-        /// The engine name, `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`.
+        /// The engine name, `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`. Valid values: `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`.
         /// </summary>
         [Input("engine")]
         public string? Engine { get; set; }
@@ -183,19 +183,19 @@ namespace Pulumi.AliCloud.Hbase
     public sealed class GetInstanceTypesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
+        /// The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
-        /// The disk type, `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`.
+        /// The disk type, `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`. Valid values: `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`.
         /// </summary>
         [Input("diskType")]
         public Input<string>? DiskType { get; set; }
 
         /// <summary>
-        /// The engine name, `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`.
+        /// The engine name, `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`. Valid values: `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -242,12 +242,12 @@ namespace Pulumi.AliCloud.Hbase
     {
         public readonly string? ChargeType;
         /// <summary>
-        /// (Available in 1.115.0+) A list of core instance types. Each element contains the following attributes:
+        /// (Available in 1.115.0+) A list of core instance types.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypesCoreInstanceTypeResult> CoreInstanceTypes;
         public readonly string? DiskType;
         /// <summary>
-        /// Name of the engine.
+        /// (String) Name of the engine.
         /// </summary>
         public readonly string? Engine;
         /// <summary>
@@ -255,25 +255,25 @@ namespace Pulumi.AliCloud.Hbase
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance types type IDs.
+        /// (List) A list of instance types type IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Name of the instance type.
+        /// (String) Name of the instance type.
         /// </summary>
         public readonly string? InstanceType;
         /// <summary>
-        /// (Available in 1.115.0+) A list of master instance types. Each element contains the following attributes:
+        /// (Available in 1.115.0+) A list of master instance types.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypesMasterInstanceTypeResult> MasterInstanceTypes;
         public readonly string? OutputFile;
         public readonly string? RegionId;
         /// <summary>
-        /// (Deprecated) A list of instance types. Each element contains the following attributes:
+        /// A list of instance types.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypesTypeResult> Types;
         /// <summary>
-        /// The version of the engine.
+        /// (String) The version of the engine.
         /// </summary>
         public readonly string? Version;
         public readonly string? ZoneId;

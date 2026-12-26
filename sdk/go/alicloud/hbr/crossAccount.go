@@ -30,6 +30,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/hbr"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -42,8 +43,12 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_, err := hbr.NewCrossAccount(ctx, "default", &hbr.CrossAccountArgs{
-//				CrossAccountUserId:   pulumi.Int(1),
+//			_default, err := resourcemanager.GetAccounts(ctx, &resourcemanager.GetAccountsArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = hbr.NewCrossAccount(ctx, "default", &hbr.CrossAccountArgs{
+//				CrossAccountUserId:   pulumi.String(_default.Accounts[0].Id),
 //				CrossAccountRoleName: pulumi.String(name),
 //				Alias:                pulumi.String(name),
 //			})
@@ -56,7 +61,9 @@ import (
 //
 // ```
 //
-// 📚 Need more examples? VIEW MORE EXAMPLES
+// # Resource Directory Mode
+//
+// The resource-directory mode does not require `crossAccountRoleName` or `alias`. The member account ID must belong to the configured resource directory.
 //
 // ## Import
 //
@@ -65,15 +72,23 @@ import (
 // ```sh
 // $ pulumi import alicloud:hbr/crossAccount:CrossAccount example <cross_account_user_id>:<cross_account_role_name>
 // ```
+//
+// For a resource-directory relationship, use `<cross_account_user_id>:` with the trailing colon preserved:
+//
+// ```sh
+// $ pulumi import alicloud:hbr/crossAccount:CrossAccount resource_directory <cross_account_user_id>:
+// ```
 type CrossAccount struct {
 	pulumi.CustomResourceState
 
-	// Backup account alias
+	// Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	Alias pulumi.StringPtrOutput `pulumi:"alias"`
-	// Timestamp of the creation time
+	// (Int) Timestamp of the creation time
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
-	// The name of RAM role that the backup account authorizes the management account to manage its resources
+	// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	CrossAccountRoleName pulumi.StringOutput `pulumi:"crossAccountRoleName"`
+	// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+	CrossAccountType pulumi.StringOutput `pulumi:"crossAccountType"`
 	// The uid of the backup account.
 	CrossAccountUserId pulumi.IntOutput `pulumi:"crossAccountUserId"`
 }
@@ -85,9 +100,6 @@ func NewCrossAccount(ctx *pulumi.Context,
 		return nil, errors.New("missing one or more required arguments")
 	}
 
-	if args.CrossAccountRoleName == nil {
-		return nil, errors.New("invalid value for required argument 'CrossAccountRoleName'")
-	}
 	if args.CrossAccountUserId == nil {
 		return nil, errors.New("invalid value for required argument 'CrossAccountUserId'")
 	}
@@ -114,23 +126,27 @@ func GetCrossAccount(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CrossAccount resources.
 type crossAccountState struct {
-	// Backup account alias
+	// Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	Alias *string `pulumi:"alias"`
-	// Timestamp of the creation time
+	// (Int) Timestamp of the creation time
 	CreateTime *int `pulumi:"createTime"`
-	// The name of RAM role that the backup account authorizes the management account to manage its resources
+	// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	CrossAccountRoleName *string `pulumi:"crossAccountRoleName"`
+	// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+	CrossAccountType *string `pulumi:"crossAccountType"`
 	// The uid of the backup account.
 	CrossAccountUserId *int `pulumi:"crossAccountUserId"`
 }
 
 type CrossAccountState struct {
-	// Backup account alias
+	// Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	Alias pulumi.StringPtrInput
-	// Timestamp of the creation time
+	// (Int) Timestamp of the creation time
 	CreateTime pulumi.IntPtrInput
-	// The name of RAM role that the backup account authorizes the management account to manage its resources
+	// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	CrossAccountRoleName pulumi.StringPtrInput
+	// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+	CrossAccountType pulumi.StringPtrInput
 	// The uid of the backup account.
 	CrossAccountUserId pulumi.IntPtrInput
 }
@@ -146,20 +162,24 @@ func CrossAccountExists(ctx *pulumi.Context,
 }
 
 type crossAccountArgs struct {
-	// Backup account alias
+	// Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	Alias *string `pulumi:"alias"`
-	// The name of RAM role that the backup account authorizes the management account to manage its resources
-	CrossAccountRoleName string `pulumi:"crossAccountRoleName"`
+	// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
+	CrossAccountRoleName *string `pulumi:"crossAccountRoleName"`
+	// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+	CrossAccountType *string `pulumi:"crossAccountType"`
 	// The uid of the backup account.
 	CrossAccountUserId int `pulumi:"crossAccountUserId"`
 }
 
 // The set of arguments for constructing a CrossAccount resource.
 type CrossAccountArgs struct {
-	// Backup account alias
+	// Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 	Alias pulumi.StringPtrInput
-	// The name of RAM role that the backup account authorizes the management account to manage its resources
-	CrossAccountRoleName pulumi.StringInput
+	// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
+	CrossAccountRoleName pulumi.StringPtrInput
+	// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+	CrossAccountType pulumi.StringPtrInput
 	// The uid of the backup account.
 	CrossAccountUserId pulumi.IntInput
 }
@@ -251,19 +271,24 @@ func (o CrossAccountOutput) ToCrossAccountOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Backup account alias
+// Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 func (o CrossAccountOutput) Alias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CrossAccount) pulumi.StringPtrOutput { return v.Alias }).(pulumi.StringPtrOutput)
 }
 
-// Timestamp of the creation time
+// (Int) Timestamp of the creation time
 func (o CrossAccountOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *CrossAccount) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The name of RAM role that the backup account authorizes the management account to manage its resources
+// The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
 func (o CrossAccountOutput) CrossAccountRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *CrossAccount) pulumi.StringOutput { return v.CrossAccountRoleName }).(pulumi.StringOutput)
+}
+
+// The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+func (o CrossAccountOutput) CrossAccountType() pulumi.StringOutput {
+	return o.ApplyT(func(v *CrossAccount) pulumi.StringOutput { return v.CrossAccountType }).(pulumi.StringOutput)
 }
 
 // The uid of the backup account.

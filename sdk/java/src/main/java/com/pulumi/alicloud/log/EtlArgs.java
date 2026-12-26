@@ -321,14 +321,14 @@ public final class EtlArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Processing operation grammar.
+     * The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key=&#39;value&#39;` or `e_set(&#39;new&#39;,&#39;test&#39;)`.
      * 
      */
     @Import(name="script", required=true)
     private Output<String> script;
 
     /**
-     * @return Processing operation grammar.
+     * @return The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key=&#39;value&#39;` or `e_set(&#39;new&#39;,&#39;test&#39;)`.
      * 
      */
     public Output<String> script() {
@@ -353,12 +353,16 @@ public final class EtlArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
      * 
+     * &gt; **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
+     * 
      */
     @Import(name="toTime")
     private @Nullable Output<Integer> toTime;
 
     /**
      * @return Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+     * 
+     * &gt; **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
      * 
      */
     public Optional<Output<Integer>> toTime() {
@@ -858,7 +862,7 @@ public final class EtlArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param script Processing operation grammar.
+         * @param script The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key=&#39;value&#39;` or `e_set(&#39;new&#39;,&#39;test&#39;)`.
          * 
          * @return builder
          * 
@@ -869,7 +873,7 @@ public final class EtlArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param script Processing operation grammar.
+         * @param script The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key=&#39;value&#39;` or `e_set(&#39;new&#39;,&#39;test&#39;)`.
          * 
          * @return builder
          * 
@@ -902,6 +906,8 @@ public final class EtlArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param toTime Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
          * 
+         * &gt; **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
+         * 
          * @return builder
          * 
          */
@@ -912,6 +918,8 @@ public final class EtlArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param toTime Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+         * 
+         * &gt; **NOTE:** `fromTime` and `toTime` no modification allowed after successful creation.
          * 
          * @return builder
          * 

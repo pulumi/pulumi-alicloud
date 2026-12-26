@@ -51,7 +51,7 @@ class GetDedicatedBlockStorageClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetDedicatedBlockStorageClustersClusterResult']:
         """
-        A list of Dedicated Block Storage Cluster Entries. Each element contains the following attributes:
+        A list of Dedicated Block Storage Cluster Entries.
         """
         return pulumi.get(self, "clusters")
 
@@ -67,7 +67,7 @@ class GetDedicatedBlockStorageClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Dedicated Block Storage Cluster IDs.
+        (List) A list of Dedicated Block Storage Cluster IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetDedicatedBlockStorageClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Dedicated Block Storage Clusters.
+        (List) A list of name of Dedicated Block Storage Clusters.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ def get_dedicated_block_storage_clusters(ids: Optional[Sequence[_builtins.str]] 
     """
     This data source provides Ebs Dedicated Block Storage Cluster available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0.
 
     ## Example Usage
 
@@ -150,7 +150,7 @@ def get_dedicated_block_storage_clusters_output(ids: pulumi.Input[Optional[Seque
     """
     This data source provides Ebs Dedicated Block Storage Cluster available to the user.
 
-    > **NOTE:** Available in 1.196.0+
+    > **NOTE:** Available since v1.196.0.
 
     ## Example Usage
 

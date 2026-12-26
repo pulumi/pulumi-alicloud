@@ -66,7 +66,9 @@ namespace Pulumi.AliCloud
         public Output<string> ServerUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        /// The name of the Webhook.
+        /// 
+        /// &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         /// </summary>
         [Output("webhookName")]
         public Output<string> WebhookName { get; private set; } = null!;
@@ -124,7 +126,9 @@ namespace Pulumi.AliCloud
         public Input<string> ServerUrl { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        /// The name of the Webhook.
+        /// 
+        /// &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         /// </summary>
         [Input("webhookName", required: true)]
         public Input<string> WebhookName { get; set; } = null!;
@@ -144,7 +148,9 @@ namespace Pulumi.AliCloud
         public Input<string>? ServerUrl { get; set; }
 
         /// <summary>
-        /// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        /// The name of the Webhook.
+        /// 
+        /// &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
         /// </summary>
         [Input("webhookName")]
         public Input<string>? WebhookName { get; set; }

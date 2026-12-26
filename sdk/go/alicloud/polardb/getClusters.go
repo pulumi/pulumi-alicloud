@@ -16,69 +16,7 @@ import (
 //
 // > **NOTE:** Available since v1.66.0+.
 //
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/polardb"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			this, err := polardb.GetNodeClasses(ctx, &polardb.GetNodeClassesArgs{
-//				DbType:    pulumi.StringRef("MySQL"),
-//				DbVersion: pulumi.StringRef("8.0"),
-//				PayType:   "PostPaid",
-//				Category:  pulumi.StringRef("Normal"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_default, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-//				VpcName:   pulumi.String("terraform-example"),
-//				CidrBlock: pulumi.String("172.16.0.0/16"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
-//				VpcId:       _default.ID(),
-//				CidrBlock:   pulumi.String("172.16.0.0/24"),
-//				ZoneId:      pulumi.String(this.Classes[0].ZoneId),
-//				VswitchName: pulumi.String("terraform-example"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			cluster, err := polardb.NewCluster(ctx, "cluster", &polardb.ClusterArgs{
-//				DbType:      pulumi.String("MySQL"),
-//				DbVersion:   pulumi.String("8.0"),
-//				PayType:     pulumi.String("PostPaid"),
-//				DbNodeCount: pulumi.Int(2),
-//				DbNodeClass: pulumi.String(this.Classes[0].SupportedEngines[0].AvailableResources[0].DbNodeClass),
-//				VswitchId:   defaultSwitch.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			polardbClustersDs := polardb.GetClustersOutput(ctx, polardb.GetClustersOutputArgs{
-//				DescriptionRegex: cluster.ID(),
-//				Status:           pulumi.String("Running"),
-//			}, nil)
-//			ctx.Export("firstPolardbClusterId", polardbClustersDs.ApplyT(func(polardbClustersDs polardb.GetClustersResult) (*string, error) {
-//				return polardbClustersDs.Clusters[0].Id, nil
-//			}).(pulumi.StringPtrOutput))
-//			return nil
-//		})
-//	}
-//
-// ```
+// > **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
 func GetClusters(ctx *pulumi.Context, args *GetClustersArgs, opts ...pulumi.InvokeOption) (*GetClustersResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetClustersResult
@@ -91,7 +29,10 @@ func GetClusters(ctx *pulumi.Context, args *GetClustersArgs, opts ...pulumi.Invo
 
 // A collection of arguments for invoking getClusters.
 type GetClustersArgs struct {
-	// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+	// Database type. If no value is specified, all types are returned. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
+	// - `PostgreSQL`: PolarDB for PostgreSQL.
+	// - `Oracle`: PolarDB for Oracle.
 	DbType *string `pulumi:"dbType"`
 	// A regex string to filter results by cluster description.
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
@@ -109,19 +50,22 @@ type GetClustersArgs struct {
 
 // A collection of values returned by getClusters.
 type GetClustersResult struct {
-	// A list of PolarDB clusters. Each element contains the following attributes:
+	// A list of PolarDB clusters.
 	Clusters []GetClustersCluster `pulumi:"clusters"`
-	// Database type. Value options: MySQL, PostgreSQL and Oracle.
+	// (String) Database type. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
+	// - `PostgreSQL`: PolarDB for PostgreSQL.
+	// - `Oracle`: PolarDB for Oracle.
 	DbType           *string `pulumi:"dbType"`
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
-	// A list of RDS cluster descriptions.
+	// (List) A list of RDS cluster descriptions.
 	Descriptions []string `pulumi:"descriptions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of RDS cluster IDs.
+	// (List) A list of RDS cluster IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// Status of the cluster.
+	// (String) Status of the cluster.
 	Status *string           `pulumi:"status"`
 	Tags   map[string]string `pulumi:"tags"`
 }
@@ -133,7 +77,10 @@ func GetClustersOutput(ctx *pulumi.Context, args GetClustersOutputArgs, opts ...
 
 // A collection of arguments for invoking getClusters.
 type GetClustersOutputArgs struct {
-	// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+	// Database type. If no value is specified, all types are returned. Supported values:
+	// - `MySQL`: PolarDB for MySQL.
+	// - `PostgreSQL`: PolarDB for PostgreSQL.
+	// - `Oracle`: PolarDB for Oracle.
 	DbType pulumi.StringPtrInput `pulumi:"dbType"`
 	// A regex string to filter results by cluster description.
 	DescriptionRegex pulumi.StringPtrInput `pulumi:"descriptionRegex"`
@@ -168,12 +115,15 @@ func (o GetClustersResultOutput) ToGetClustersResultOutputWithContext(ctx contex
 	return o
 }
 
-// A list of PolarDB clusters. Each element contains the following attributes:
+// A list of PolarDB clusters.
 func (o GetClustersResultOutput) Clusters() GetClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []GetClustersCluster { return v.Clusters }).(GetClustersClusterArrayOutput)
 }
 
-// Database type. Value options: MySQL, PostgreSQL and Oracle.
+// (String) Database type. Supported values:
+// - `MySQL`: PolarDB for MySQL.
+// - `PostgreSQL`: PolarDB for PostgreSQL.
+// - `Oracle`: PolarDB for Oracle.
 func (o GetClustersResultOutput) DbType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.DbType }).(pulumi.StringPtrOutput)
 }
@@ -182,7 +132,7 @@ func (o GetClustersResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of RDS cluster descriptions.
+// (List) A list of RDS cluster descriptions.
 func (o GetClustersResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
@@ -192,7 +142,7 @@ func (o GetClustersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of RDS cluster IDs.
+// (List) A list of RDS cluster IDs.
 func (o GetClustersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -201,7 +151,7 @@ func (o GetClustersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Status of the cluster.
+// (String) Status of the cluster.
 func (o GetClustersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

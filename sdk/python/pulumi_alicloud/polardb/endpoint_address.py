@@ -30,8 +30,8 @@ class EndpointAddressArgs:
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
         :param pulumi.Input[_builtins.str] db_endpoint_id: The Id of endpoint that can run database.
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
-        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
         pulumi.set(__self__, "db_endpoint_id", db_endpoint_id)
@@ -82,7 +82,7 @@ class EndpointAddressArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+        Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "net_type")
 
@@ -94,7 +94,7 @@ class EndpointAddressArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -117,12 +117,12 @@ class _EndpointAddressState:
         Input properties used for looking up and filtering EndpointAddress resources.
 
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
-        :param pulumi.Input[_builtins.str] connection_string: Connection cluster or endpoint string.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection cluster or endpoint string.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
         :param pulumi.Input[_builtins.str] db_endpoint_id: The Id of endpoint that can run database.
-        :param pulumi.Input[_builtins.str] ip_address: The ip address of connection string.
-        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The ip address of connection string.
+        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         if connection_prefix is not None:
             pulumi.set(__self__, "connection_prefix", connection_prefix)
@@ -155,7 +155,7 @@ class _EndpointAddressState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connection cluster or endpoint string.
+        (String) Connection cluster or endpoint string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -191,7 +191,7 @@ class _EndpointAddressState:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ip address of connection string.
+        (String) The ip address of connection string.
         """
         return pulumi.get(self, "ip_address")
 
@@ -203,7 +203,7 @@ class _EndpointAddressState:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+        Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "net_type")
 
@@ -215,7 +215,7 @@ class _EndpointAddressState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -291,8 +291,8 @@ class EndpointAddress(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
         :param pulumi.Input[_builtins.str] db_endpoint_id: The Id of endpoint that can run database.
-        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         ...
     @overload
@@ -415,12 +415,12 @@ class EndpointAddress(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
-        :param pulumi.Input[_builtins.str] connection_string: Connection cluster or endpoint string.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection cluster or endpoint string.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
         :param pulumi.Input[_builtins.str] db_endpoint_id: The Id of endpoint that can run database.
-        :param pulumi.Input[_builtins.str] ip_address: The ip address of connection string.
-        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
-        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: 3000 to 5999.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The ip address of connection string.
+        :param pulumi.Input[_builtins.str] net_type: Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
+        :param pulumi.Input[_builtins.str] port: Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -467,7 +467,7 @@ class EndpointAddress(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        Connection cluster or endpoint string.
+        (String) Connection cluster or endpoint string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -491,7 +491,7 @@ class EndpointAddress(pulumi.CustomResource):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The ip address of connection string.
+        (String) The ip address of connection string.
         """
         return pulumi.get(self, "ip_address")
 
@@ -499,7 +499,7 @@ class EndpointAddress(pulumi.CustomResource):
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+        Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
         """
         return pulumi.get(self, "net_type")
 
@@ -507,7 +507,7 @@ class EndpointAddress(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        Port of the specified endpoint. Valid values: 3000 to 5999.
+        Port of the specified endpoint. Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 

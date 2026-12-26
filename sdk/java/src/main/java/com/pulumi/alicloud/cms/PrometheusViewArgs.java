@@ -20,14 +20,18 @@ public final class PrometheusViewArgs extends com.pulumi.resources.ResourceArgs 
     public static final PrometheusViewArgs Empty = new PrometheusViewArgs();
 
     /**
-     * Read password-free address whitelist policy.
+     * Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     @Import(name="authFreeReadPolicy")
     private @Nullable Output<String> authFreeReadPolicy;
 
     /**
-     * @return Read password-free address whitelist policy.
+     * @return Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     public Optional<Output<String>> authFreeReadPolicy() {
@@ -139,7 +143,9 @@ public final class PrometheusViewArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param authFreeReadPolicy Read password-free address whitelist policy.
+         * @param authFreeReadPolicy Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 
@@ -150,7 +156,9 @@ public final class PrometheusViewArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param authFreeReadPolicy Read password-free address whitelist policy.
+         * @param authFreeReadPolicy Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 

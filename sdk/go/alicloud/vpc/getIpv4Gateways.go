@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Ipv4 Gateways of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.181.0+.
+// > **NOTE:** Available since v1.181.0+.
 //
 // ## Example Usage
 //
@@ -76,16 +76,21 @@ type GetIpv4GatewaysArgs struct {
 
 // A collection of values returned by getIpv4Gateways.
 type GetIpv4GatewaysResult struct {
+	// A list of Vpc Ipv4 Gateways.
 	Gateways []GetIpv4GatewaysGateway `pulumi:"gateways"`
 	// The provider-assigned unique ID for this managed resource.
-	Id              string   `pulumi:"id"`
-	Ids             []string `pulumi:"ids"`
-	Ipv4GatewayName *string  `pulumi:"ipv4GatewayName"`
-	NameRegex       *string  `pulumi:"nameRegex"`
-	Names           []string `pulumi:"names"`
-	OutputFile      *string  `pulumi:"outputFile"`
-	Status          *string  `pulumi:"status"`
-	VpcId           *string  `pulumi:"vpcId"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The name of the IPv4 gateway.
+	Ipv4GatewayName *string `pulumi:"ipv4GatewayName"`
+	NameRegex       *string `pulumi:"nameRegex"`
+	// (List) A list of Ipv4 Gateway names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// (String) The status of the resource.
+	Status *string `pulumi:"status"`
+	// (String) The ID of the VPC associated with the IPv4 Gateway.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 func GetIpv4GatewaysOutput(ctx *pulumi.Context, args GetIpv4GatewaysOutputArgs, opts ...pulumi.InvokeOption) GetIpv4GatewaysResultOutput {
@@ -128,6 +133,7 @@ func (o GetIpv4GatewaysResultOutput) ToGetIpv4GatewaysResultOutputWithContext(ct
 	return o
 }
 
+// A list of Vpc Ipv4 Gateways.
 func (o GetIpv4GatewaysResultOutput) Gateways() GetIpv4GatewaysGatewayArrayOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) []GetIpv4GatewaysGateway { return v.Gateways }).(GetIpv4GatewaysGatewayArrayOutput)
 }
@@ -141,6 +147,7 @@ func (o GetIpv4GatewaysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The name of the IPv4 gateway.
 func (o GetIpv4GatewaysResultOutput) Ipv4GatewayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) *string { return v.Ipv4GatewayName }).(pulumi.StringPtrOutput)
 }
@@ -149,6 +156,7 @@ func (o GetIpv4GatewaysResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Ipv4 Gateway names.
 func (o GetIpv4GatewaysResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -157,10 +165,12 @@ func (o GetIpv4GatewaysResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of the resource.
 func (o GetIpv4GatewaysResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the VPC associated with the IPv4 Gateway.
 func (o GetIpv4GatewaysResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         public Input<string>? AuthInfo { get; set; }
 
         /// <summary>
-        /// Authentication type. anonymous, function, or jwt.
+        /// Authentication type. anonymous, function, or jwt. Valid values: `Anonymous`, `Function`, `Jwt`.
         /// </summary>
         [Input("authType")]
         public Input<string>? AuthType { get; set; }

@@ -17,14 +17,18 @@ public final class EcsBackupClientState extends com.pulumi.resources.ResourceArg
     public static final EcsBackupClientState Empty = new EcsBackupClientState();
 
     /**
-     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+     * The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+     * 
+     * &gt; **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
      * 
      */
     @Import(name="dataNetworkType")
     private @Nullable Output<String> dataNetworkType;
 
     /**
-     * @return The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+     * @return The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+     * 
+     * &gt; **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
      * 
      */
     public Optional<Output<String>> dataNetworkType() {
@@ -152,14 +156,14 @@ public final class EcsBackupClientState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+     * Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+     * @return Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -216,7 +220,9 @@ public final class EcsBackupClientState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dataNetworkType The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+         * @param dataNetworkType The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+         * 
+         * &gt; **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
          * 
          * @return builder
          * 
@@ -227,7 +233,9 @@ public final class EcsBackupClientState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dataNetworkType The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+         * @param dataNetworkType The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+         * 
+         * &gt; **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
          * 
          * @return builder
          * 
@@ -405,7 +413,7 @@ public final class EcsBackupClientState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+         * @param status Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
          * 
          * @return builder
          * 
@@ -416,7 +424,7 @@ public final class EcsBackupClientState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+         * @param status Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
          * 
          * @return builder
          * 

@@ -16,22 +16,46 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesResult {
     private @Nullable String descriptionRegex;
+    /**
+     * @return (List) A list of Elasticsearch instance descriptions.
+     * 
+     */
     private List<String> descriptions;
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of Elasticsearch instance IDs.
+     * 
+     */
     private List<String> ids;
+    /**
+     * @return A list of Elasticsearch instances.
+     * 
+     */
     private List<GetInstancesInstance> instances;
     private @Nullable String outputFile;
+    /**
+     * @return (Map) A map of tags assigned to the instance.
+     * 
+     */
     private @Nullable Map<String,String> tags;
+    /**
+     * @return (String) Elasticsearch version includes `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`.
+     * 
+     */
     private @Nullable String version;
 
     private GetInstancesResult() {}
     public Optional<String> descriptionRegex() {
         return Optional.ofNullable(this.descriptionRegex);
     }
+    /**
+     * @return (List) A list of Elasticsearch instance descriptions.
+     * 
+     */
     public List<String> descriptions() {
         return this.descriptions;
     }
@@ -42,18 +66,34 @@ public final class GetInstancesResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of Elasticsearch instance IDs.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return A list of Elasticsearch instances.
+     * 
+     */
     public List<GetInstancesInstance> instances() {
         return this.instances;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (Map) A map of tags assigned to the instance.
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
+    /**
+     * @return (String) Elasticsearch version includes `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`.
+     * 
+     */
     public Optional<String> version() {
         return Optional.ofNullable(this.version);
     }

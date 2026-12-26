@@ -117,7 +117,7 @@ class _CallbackState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callback_suggestions: List of audit results supported by message notification. Value: block: confirmed violation, review: Suspected violation, review: normal.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callback_types: A list of Callback types. Value: machineScan: Machine audit result notification, selfAudit: self-service audit notification.
         :param pulumi.Input[_builtins.str] callback_url: The detection result will be called back to the url.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the Callback.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the Callback.
         :param pulumi.Input[_builtins.int] crypt_type: The encryption algorithm is used to verify that the callback request is sent by the Aliyun Green Service to your business service. Value: 0:SHA256,1: SM3.
         """
         if callback_name is not None:
@@ -185,7 +185,7 @@ class _CallbackState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the Callback.
+        (String) The creation time of the Callback.
         """
         return pulumi.get(self, "create_time")
 
@@ -398,7 +398,7 @@ class Callback(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callback_suggestions: List of audit results supported by message notification. Value: block: confirmed violation, review: Suspected violation, review: normal.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callback_types: A list of Callback types. Value: machineScan: Machine audit result notification, selfAudit: self-service audit notification.
         :param pulumi.Input[_builtins.str] callback_url: The detection result will be called back to the url.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the Callback.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the Callback.
         :param pulumi.Input[_builtins.int] crypt_type: The encryption algorithm is used to verify that the callback request is sent by the Aliyun Green Service to your business service. Value: 0:SHA256,1: SM3.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -467,7 +467,7 @@ class Callback(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the Callback.
+        (String) The creation time of the Callback.
         """
         return pulumi.get(self, "create_time")
 

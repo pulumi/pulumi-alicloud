@@ -66,10 +66,11 @@ func GetRules(ctx *pulumi.Context, args *GetRulesArgs, opts ...pulumi.InvokeOpti
 type GetRulesArgs struct {
 	// Sensitive Data Identification Rules for the Type of. Valid values:
 	Category *int `pulumi:"category"`
-	// The Content Classification.
+	// The content category. Supported values:
 	ContentCategory *string `pulumi:"contentCategory"`
 	// Sensitive Data Identification Rules of Type. Valid values:
-	CustomType    *int  `pulumi:"customType"`
+	CustomType *int `pulumi:"customType"`
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of Rule IDs.
 	Ids []string `pulumi:"ids"`
@@ -83,9 +84,9 @@ type GetRulesArgs struct {
 	ProductId *string `pulumi:"productId"`
 	// Sensitive Data Identification Rules of Risk Level ID. Valid values:
 	RiskLevelId *string `pulumi:"riskLevelId"`
-	// Rule Type.
+	// The rule type. Valid values: `1`, `2`, `3`.
 	RuleType *int `pulumi:"ruleType"`
-	// Sensitive Data Identification Rules Detection State of.
+	// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
 	Status *string `pulumi:"status"`
 	// The Level of Risk. Valid values:
 	WarnLevel *int `pulumi:"warnLevel"`
@@ -93,31 +94,32 @@ type GetRulesArgs struct {
 
 // A collection of values returned by getRules.
 type GetRulesResult struct {
-	// Sensitive Data Identification Rules for the Type of.
+	// (Int) Sensitive Data Identification Rules for the Type of.
 	Category *int `pulumi:"category"`
-	// The Content Classification.
+	// (String) The Content Classification.
 	ContentCategory *string `pulumi:"contentCategory"`
-	// Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
+	// (Int) Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
 	CustomType    *int  `pulumi:"customType"`
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id        string   `pulumi:"id"`
-	Ids       []string `pulumi:"ids"`
-	Name      *string  `pulumi:"name"`
-	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Rule names.
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The name of rule.
+	Name      *string `pulumi:"name"`
+	NameRegex *string `pulumi:"nameRegex"`
+	// (List) A list of Rule names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// Product ID.
+	// (String) Product ID.
 	ProductId *string `pulumi:"productId"`
-	// Sensitive Data Identification Rules of Risk Level ID. Valid values:1:S1, Weak Risk Level. 2:S2, Medium Risk Level. 3:S3 High Risk Level. 4:S4, the Highest Risk Level.
+	// (String) Sensitive Data Identification Rules of Risk Level ID. Valid values: `1` (S1, weak risk level), `2` (S2, medium risk level), `3` (S3, high risk level) and `4` (S4, the highest risk level).
 	RiskLevelId *string `pulumi:"riskLevelId"`
 	RuleType    *int    `pulumi:"ruleType"`
-	// A list of Sddp Rules. Each element contains the following attributes:
+	// A list of Sddp Rules.
 	Rules []GetRulesRule `pulumi:"rules"`
-	// Sensitive Data Identification Rules Detection State of.
+	// (Int) Sensitive Data Identification Rules Detection State of.
 	Status *string `pulumi:"status"`
-	// The Level of Risk.
+	// (Int) The Level of Risk.
 	WarnLevel *int `pulumi:"warnLevel"`
 }
 
@@ -130,10 +132,11 @@ func GetRulesOutput(ctx *pulumi.Context, args GetRulesOutputArgs, opts ...pulumi
 type GetRulesOutputArgs struct {
 	// Sensitive Data Identification Rules for the Type of. Valid values:
 	Category pulumi.IntPtrInput `pulumi:"category"`
-	// The Content Classification.
+	// The content category. Supported values:
 	ContentCategory pulumi.StringPtrInput `pulumi:"contentCategory"`
 	// Sensitive Data Identification Rules of Type. Valid values:
-	CustomType    pulumi.IntPtrInput  `pulumi:"customType"`
+	CustomType pulumi.IntPtrInput `pulumi:"customType"`
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of Rule IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -147,9 +150,9 @@ type GetRulesOutputArgs struct {
 	ProductId pulumi.StringPtrInput `pulumi:"productId"`
 	// Sensitive Data Identification Rules of Risk Level ID. Valid values:
 	RiskLevelId pulumi.StringPtrInput `pulumi:"riskLevelId"`
-	// Rule Type.
+	// The rule type. Valid values: `1`, `2`, `3`.
 	RuleType pulumi.IntPtrInput `pulumi:"ruleType"`
-	// Sensitive Data Identification Rules Detection State of.
+	// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The Level of Risk. Valid values:
 	WarnLevel pulumi.IntPtrInput `pulumi:"warnLevel"`
@@ -174,17 +177,17 @@ func (o GetRulesResultOutput) ToGetRulesResultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Sensitive Data Identification Rules for the Type of.
+// (Int) Sensitive Data Identification Rules for the Type of.
 func (o GetRulesResultOutput) Category() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *int { return v.Category }).(pulumi.IntPtrOutput)
 }
 
-// The Content Classification.
+// (String) The Content Classification.
 func (o GetRulesResultOutput) ContentCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.ContentCategory }).(pulumi.StringPtrOutput)
 }
 
-// Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
+// (Int) Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
 func (o GetRulesResultOutput) CustomType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *int { return v.CustomType }).(pulumi.IntPtrOutput)
 }
@@ -202,6 +205,7 @@ func (o GetRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The name of rule.
 func (o GetRulesResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -210,7 +214,7 @@ func (o GetRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Rule names.
+// (List) A list of Rule names.
 func (o GetRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -219,12 +223,12 @@ func (o GetRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Product ID.
+// (String) Product ID.
 func (o GetRulesResultOutput) ProductId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.ProductId }).(pulumi.StringPtrOutput)
 }
 
-// Sensitive Data Identification Rules of Risk Level ID. Valid values:1:S1, Weak Risk Level. 2:S2, Medium Risk Level. 3:S3 High Risk Level. 4:S4, the Highest Risk Level.
+// (String) Sensitive Data Identification Rules of Risk Level ID. Valid values: `1` (S1, weak risk level), `2` (S2, medium risk level), `3` (S3, high risk level) and `4` (S4, the highest risk level).
 func (o GetRulesResultOutput) RiskLevelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.RiskLevelId }).(pulumi.StringPtrOutput)
 }
@@ -233,17 +237,17 @@ func (o GetRulesResultOutput) RuleType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *int { return v.RuleType }).(pulumi.IntPtrOutput)
 }
 
-// A list of Sddp Rules. Each element contains the following attributes:
+// A list of Sddp Rules.
 func (o GetRulesResultOutput) Rules() GetRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []GetRulesRule { return v.Rules }).(GetRulesRuleArrayOutput)
 }
 
-// Sensitive Data Identification Rules Detection State of.
+// (Int) Sensitive Data Identification Rules Detection State of.
 func (o GetRulesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The Level of Risk.
+// (Int) The Level of Risk.
 func (o GetRulesResultOutput) WarnLevel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *int { return v.WarnLevel }).(pulumi.IntPtrOutput)
 }

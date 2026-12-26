@@ -33,14 +33,14 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The time when the customer gateway was created.
+     * (Int) The time when the customer gateway was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The time when the customer gateway was created.
+     * @return (Int) The time when the customer gateway was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -93,7 +93,7 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;customer_gateway_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.210.0. New field &#39;customer_gateway_name&#39; instead.
      * 
@@ -103,7 +103,7 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;customer_gateway_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.210.0. New field &#39;customer_gateway_name&#39; instead.
      * 
@@ -111,6 +111,21 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
     @Deprecated
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
+    }
+
+    /**
+     * The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
     }
 
     /**
@@ -141,6 +156,7 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
         this.description = $.description;
         this.ipAddress = $.ipAddress;
         this.name = $.name;
+        this.resourceGroupId = $.resourceGroupId;
         this.tags = $.tags;
     }
 
@@ -184,7 +200,7 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The time when the customer gateway was created.
+         * @param createTime (Int) The time when the customer gateway was created.
          * 
          * @return builder
          * 
@@ -195,7 +211,7 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The time when the customer gateway was created.
+         * @param createTime (Int) The time when the customer gateway was created.
          * 
          * @return builder
          * 
@@ -268,7 +284,7 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;customer_gateway_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
          * 
          * @return builder
          * 
@@ -282,7 +298,7 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;customer_gateway_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
          * 
          * @return builder
          * 
@@ -292,6 +308,27 @@ public final class CustomerGatewayState extends com.pulumi.resources.ResourceArg
         @Deprecated
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
         }
 
         /**

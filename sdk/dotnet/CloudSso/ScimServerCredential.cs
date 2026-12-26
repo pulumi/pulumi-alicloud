@@ -57,13 +57,13 @@ namespace Pulumi.AliCloud.CloudSso
     public partial class ScimServerCredential : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.245.0) The time when the SCIM credential was created.
+        /// (String, Available since v1.245.0) The time when the SCIM credential was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the SCIM credential.
+        /// (String) The ID of the SCIM credential.
         /// </summary>
         [Output("credentialId")]
         public Output<string> CredentialId { get; private set; } = null!;
@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string?> CredentialSecretFile { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.245.0) The type of the SCIM credential.
+        /// (String, Available since v1.245.0) The type of the SCIM credential.
         /// </summary>
         [Output("credentialType")]
         public Output<string> CredentialType { get; private set; } = null!;
@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> DirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.245.0) The time when the SCIM credential expires.
+        /// (String, Available since v1.245.0) The time when the SCIM credential expires.
         /// </summary>
         [Output("expireTime")]
         public Output<string> ExpireTime { get; private set; } = null!;
@@ -171,13 +171,13 @@ namespace Pulumi.AliCloud.CloudSso
     public sealed class ScimServerCredentialState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.245.0) The time when the SCIM credential was created.
+        /// (String, Available since v1.245.0) The time when the SCIM credential was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The ID of the SCIM credential.
+        /// (String) The ID of the SCIM credential.
         /// </summary>
         [Input("credentialId")]
         public Input<string>? CredentialId { get; set; }
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? CredentialSecretFile { get; set; }
 
         /// <summary>
-        /// (Available since v1.245.0) The type of the SCIM credential.
+        /// (String, Available since v1.245.0) The type of the SCIM credential.
         /// </summary>
         [Input("credentialType")]
         public Input<string>? CredentialType { get; set; }
@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? DirectoryId { get; set; }
 
         /// <summary>
-        /// (Available since v1.245.0) The time when the SCIM credential expires.
+        /// (String, Available since v1.245.0) The time when the SCIM credential expires.
         /// </summary>
         [Input("expireTime")]
         public Input<string>? ExpireTime { get; set; }

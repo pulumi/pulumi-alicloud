@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.Ehpc.Inputs
         private Input<string>? _password;
 
         /// <summary>
-        /// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ &amp; * - = + { } [ ] : ; ',. ? /
+        /// The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ &amp; * - = + { } [ ] : ; ' , . ? /`.
         /// </summary>
         public Input<string>? Password
         {

@@ -356,45 +356,45 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Ipam Pool IDs.
+        /// (List) A list of Ipam Pool IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string? IpamPoolId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string? IpamPoolName;
         /// <summary>
-        /// Ipam scope id.
+        /// (String) Ipam scope id.
         /// </summary>
         public readonly string? IpamScopeId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Ipam Pools.
+        /// (List) A list of name of Ipam Pools.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The effective region of the IPAM address pool.
+        /// (String) The effective region of the IPAM address pool.
         /// </summary>
         public readonly string? PoolRegionId;
         /// <summary>
-        /// A list of Ipam Pool Entries. Each element contains the following attributes:
+        /// A list of Ipam Pool Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpamIpamPoolsPoolResult> Pools;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The instance ID of the source IPAM address pool.&gt; If this parameter is not entered, the created address pool is the parent address pool.
+        /// (String) The instance ID of the source IPAM address pool.&gt; If this parameter is not entered, the created address pool is the parent address pool.
         /// </summary>
         public readonly string? SourceIpamPoolId;
         /// <summary>
-        /// The tag of the resource.
+        /// (Map) The tag of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

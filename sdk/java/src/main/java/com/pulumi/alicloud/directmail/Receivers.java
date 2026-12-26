@@ -122,14 +122,14 @@ public class Receivers extends com.pulumi.resources.CustomResource {
         return this.receiversName;
     }
     /**
-     * The status of the resource. `0` means uploading, `1` means upload completed.
+     * (Int) The status of the resource. `0` means uploading, `1` means upload completed.
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of the resource. `0` means uploading, `1` means upload completed.
+     * @return (Int) The status of the resource. `0` means uploading, `1` means upload completed.
      * 
      */
     public Output<Integer> status() {

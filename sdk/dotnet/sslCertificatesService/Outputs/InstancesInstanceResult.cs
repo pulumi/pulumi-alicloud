@@ -14,91 +14,91 @@ namespace Pulumi.AliCloud.sslCertificatesService.Outputs
     public sealed class InstancesInstanceResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Specifies whether to enable managed renewal.
+        /// (String) Specifies whether to enable managed renewal.
         /// </summary>
         public readonly string AutoReissue;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Average waiting time for issuing a certificate of this specification, in seconds.
+        /// (String) Average waiting time for issuing a certificate of this specification, in seconds.
         /// </summary>
         public readonly string AverageWaitingTime;
         /// <summary>
-        /// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+        /// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
         /// </summary>
         public readonly string Brand;
         /// <summary>
-        /// The type of the certificate. Valid values: DV, OV, and EV.
+        /// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
         /// </summary>
         public readonly string CertificateType;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The city where the company or organization to which the certificate purchaser belongs is located.
+        /// (String) The city where the company or organization to which the certificate purchaser belongs is located.
         /// </summary>
         public readonly string City;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The company information ID.
+        /// (String) The company information ID.
         /// </summary>
         public readonly string CompanyId;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The list of contact IDs.
+        /// (List) The list of contact IDs.
         /// </summary>
         public readonly ImmutableArray<int> ContactIdLists;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The code of the country or region where the certificate organization is located.
+        /// (String) The code of the country or region where the certificate organization is located.
         /// </summary>
         public readonly string CountryCode;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The CSR content.
+        /// (String) The CSR content.
         /// </summary>
         public readonly string Csr;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The domain names to be bound to the certificate.
+        /// (String) The domain names to be bound to the certificate.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The number of single domain names included in the instance.
+        /// (Int) The number of single domain names included in the instance.
         /// </summary>
         public readonly int FullDomainCount;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The method used to generate the Certificate Signing Request (CSR).
+        /// (String) The method used to generate the Certificate Signing Request (CSR).
         /// </summary>
         public readonly string GenerateCsrMethod;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Instance expiration time, a UNIX timestamp in seconds.
+        /// (Int) Instance expiration time, a UNIX timestamp in seconds.
         /// </summary>
         public readonly int InstanceEndTime;
         /// <summary>
-        /// The instance ID.
+        /// (String) The instance ID.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The name of the instance.
+        /// (String) The name of the instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Instance start time, a UNIX timestamp in seconds.
+        /// (Int) Instance start time, a UNIX timestamp in seconds.
         /// </summary>
         public readonly int InstanceStartTime;
         /// <summary>
-        /// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+        /// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The certificate algorithm.
+        /// (String) The certificate algorithm.
         /// </summary>
         public readonly string KeyAlgorithm;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Order end time, a UNIX timestamp in seconds.
+        /// (Int) Order end time, a UNIX timestamp in seconds.
         /// </summary>
         public readonly int OrderEndTime;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Order start time, a UNIX timestamp in seconds.
+        /// (Int) Order start time, a UNIX timestamp in seconds.
         /// </summary>
         public readonly int OrderStartTime;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The province or region where the company is located.
+        /// (String) The province or region where the company is located.
         /// </summary>
         public readonly string Province;
         /// <summary>
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.sslCertificatesService.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The specification of the purchased instance.
+        /// (String) The specification of the purchased instance.
         /// </summary>
         public readonly string Spec;
         /// <summary>
@@ -114,19 +114,19 @@ namespace Pulumi.AliCloud.sslCertificatesService.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The tags of the instance.
+        /// (Map) The tags of the instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The upgrade status of the instance.
+        /// (String) The upgrade status of the instance.
         /// </summary>
         public readonly string UpgradeStatus;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The verification method for the certificate application.
+        /// (String) The verification method for the certificate application.
         /// </summary>
         public readonly string ValidationMethod;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The number of wildcard domain names included in the instance.
+        /// (Int) The number of wildcard domain names included in the instance.
         /// </summary>
         public readonly int WildcardDomainCount;
 

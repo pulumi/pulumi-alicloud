@@ -17,27 +17,27 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingRulesRule {
     /**
-     * @return Adjustment type of the scaling rule.
+     * @return (String) Adjustment type of the scaling rule.
      * 
      */
     private String adjustmentType;
     /**
-     * @return Adjustment value of the scaling rule.
+     * @return (Int) Adjustment value of the scaling rule.
      * 
      */
     private Integer adjustmentValue;
     /**
-     * @return Cooldown time of the scaling rule.
+     * @return (Int) Cooldown time of the scaling rule.
      * 
      */
     private Integer cooldown;
     /**
-     * @return (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
+     * @return (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `true`, `false`.
      * 
      */
     private Boolean disableScaleIn;
     /**
-     * @return (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+     * @return (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
      * 
      */
     private Integer estimatedInstanceWarmup;
@@ -47,67 +47,67 @@ public final class GetScalingRulesRule {
      */
     private List<GetScalingRulesRuleHybridMetric> hybridMetrics;
     /**
-     * @return (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+     * @return (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
      * 
      */
     private String hybridMonitorNamespace;
     /**
-     * @return (Available since v1.250.0) The reference ID of the metric in the metric expression.
+     * @return (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+     * @return (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
      * 
      */
     private Integer initialMaxSize;
     /**
-     * @return (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+     * @return (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
      * 
      */
     private String metricName;
     /**
-     * @return (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+     * @return (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
      * 
      */
     private String metricType;
     /**
-     * @return Min adjustment magnitude of scaling rule.
+     * @return (Int) Min adjustment magnitude of scaling rule.
      * 
      */
     private Integer minAdjustmentMagnitude;
     /**
-     * @return Name of the scaling rule.
+     * @return (String) Name of the scaling rule.
      * 
      */
     private String name;
     /**
-     * @return (Available since v1.242.0) The mode of the predictive scaling rule.
+     * @return (String, Available since v1.242.0) The mode of the predictive scaling rule.
      * 
      */
     private String predictiveScalingMode;
     /**
-     * @return (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+     * @return (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
      * 
      */
     private Integer predictiveTaskBufferTime;
     /**
-     * @return (Available since v1.242.0) The action on the predicted maximum value.
+     * @return (String, Available since v1.242.0) The action on the predicted maximum value.
      * 
      */
     private String predictiveValueBehavior;
     /**
-     * @return (Available since v1.242.0) The ratio based on which the predicted value is increased if you set predictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+     * @return (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `predictiveValueBehavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
      * 
      */
     private Integer predictiveValueBuffer;
     /**
-     * @return (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+     * @return (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
      * 
      */
     private Integer scaleInEvaluationCount;
     /**
-     * @return (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+     * @return (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
      * 
      */
     private Integer scaleOutEvaluationCount;
@@ -117,7 +117,7 @@ public final class GetScalingRulesRule {
      */
     private String scalingGroupId;
     /**
-     * @return Ari of scaling rule.
+     * @return (String) Ari of scaling rule.
      * 
      */
     private String scalingRuleAri;
@@ -127,47 +127,51 @@ public final class GetScalingRulesRule {
      */
     private List<GetScalingRulesRuleStepAdjustment> stepAdjustments;
     /**
-     * @return (Available since v1.242.0) The target value of the metric.
+     * @return (Float, Available since v1.242.0) The target value of the metric.
      * 
      */
     private Double targetValue;
     /**
-     * @return Type of scaling rule.
+     * @return The type of the scaling rule. Supported values:
+     * - `SimpleScalingRule`: Simple scaling rule.
+     * - `TargetTrackingScalingRule`: Target tracking scaling rule.
+     * - `StepScalingRule`: Step scaling rule.
+     * - `PredictiveScalingRule`: Predictive scaling rule.
      * 
      */
     private String type;
 
     private GetScalingRulesRule() {}
     /**
-     * @return Adjustment type of the scaling rule.
+     * @return (String) Adjustment type of the scaling rule.
      * 
      */
     public String adjustmentType() {
         return this.adjustmentType;
     }
     /**
-     * @return Adjustment value of the scaling rule.
+     * @return (Int) Adjustment value of the scaling rule.
      * 
      */
     public Integer adjustmentValue() {
         return this.adjustmentValue;
     }
     /**
-     * @return Cooldown time of the scaling rule.
+     * @return (Int) Cooldown time of the scaling rule.
      * 
      */
     public Integer cooldown() {
         return this.cooldown;
     }
     /**
-     * @return (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
+     * @return (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `true`, `false`.
      * 
      */
     public Boolean disableScaleIn() {
         return this.disableScaleIn;
     }
     /**
-     * @return (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+     * @return (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
      * 
      */
     public Integer estimatedInstanceWarmup() {
@@ -181,91 +185,91 @@ public final class GetScalingRulesRule {
         return this.hybridMetrics;
     }
     /**
-     * @return (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+     * @return (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
      * 
      */
     public String hybridMonitorNamespace() {
         return this.hybridMonitorNamespace;
     }
     /**
-     * @return (Available since v1.250.0) The reference ID of the metric in the metric expression.
+     * @return (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+     * @return (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
      * 
      */
     public Integer initialMaxSize() {
         return this.initialMaxSize;
     }
     /**
-     * @return (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+     * @return (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
      * 
      */
     public String metricName() {
         return this.metricName;
     }
     /**
-     * @return (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+     * @return (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
      * 
      */
     public String metricType() {
         return this.metricType;
     }
     /**
-     * @return Min adjustment magnitude of scaling rule.
+     * @return (Int) Min adjustment magnitude of scaling rule.
      * 
      */
     public Integer minAdjustmentMagnitude() {
         return this.minAdjustmentMagnitude;
     }
     /**
-     * @return Name of the scaling rule.
+     * @return (String) Name of the scaling rule.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (Available since v1.242.0) The mode of the predictive scaling rule.
+     * @return (String, Available since v1.242.0) The mode of the predictive scaling rule.
      * 
      */
     public String predictiveScalingMode() {
         return this.predictiveScalingMode;
     }
     /**
-     * @return (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+     * @return (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
      * 
      */
     public Integer predictiveTaskBufferTime() {
         return this.predictiveTaskBufferTime;
     }
     /**
-     * @return (Available since v1.242.0) The action on the predicted maximum value.
+     * @return (String, Available since v1.242.0) The action on the predicted maximum value.
      * 
      */
     public String predictiveValueBehavior() {
         return this.predictiveValueBehavior;
     }
     /**
-     * @return (Available since v1.242.0) The ratio based on which the predicted value is increased if you set predictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+     * @return (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `predictiveValueBehavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
      * 
      */
     public Integer predictiveValueBuffer() {
         return this.predictiveValueBuffer;
     }
     /**
-     * @return (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+     * @return (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
      * 
      */
     public Integer scaleInEvaluationCount() {
         return this.scaleInEvaluationCount;
     }
     /**
-     * @return (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+     * @return (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
      * 
      */
     public Integer scaleOutEvaluationCount() {
@@ -279,7 +283,7 @@ public final class GetScalingRulesRule {
         return this.scalingGroupId;
     }
     /**
-     * @return Ari of scaling rule.
+     * @return (String) Ari of scaling rule.
      * 
      */
     public String scalingRuleAri() {
@@ -293,14 +297,18 @@ public final class GetScalingRulesRule {
         return this.stepAdjustments;
     }
     /**
-     * @return (Available since v1.242.0) The target value of the metric.
+     * @return (Float, Available since v1.242.0) The target value of the metric.
      * 
      */
     public Double targetValue() {
         return this.targetValue;
     }
     /**
-     * @return Type of scaling rule.
+     * @return The type of the scaling rule. Supported values:
+     * - `SimpleScalingRule`: Simple scaling rule.
+     * - `TargetTrackingScalingRule`: Target tracking scaling rule.
+     * - `StepScalingRule`: Step scaling rule.
+     * - `PredictiveScalingRule`: Predictive scaling rule.
      * 
      */
     public String type() {

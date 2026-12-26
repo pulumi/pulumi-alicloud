@@ -57,7 +57,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
         """
-        A list of Domain Entries. Each element contains the following attributes:
+        A list of Domain Entries.
         """
         return pulumi.get(self, "domains")
 
@@ -78,7 +78,7 @@ class GetDomainsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Domain IDs.
+        (List) A list of Domain IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -91,7 +91,7 @@ class GetDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Domains.
+        (List) A list of name of Domains.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetDomainsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 

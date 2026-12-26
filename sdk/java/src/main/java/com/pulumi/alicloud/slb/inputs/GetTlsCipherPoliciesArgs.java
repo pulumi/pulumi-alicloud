@@ -33,14 +33,14 @@ public final class GetTlsCipherPoliciesArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * The include listener.
+     * Whether to return the listeners associated with the TLS cipher policies. Valid values: `true`, `false`.
      * 
      */
     @Import(name="includeListener")
     private @Nullable Output<Boolean> includeListener;
 
     /**
-     * @return The include listener.
+     * @return Whether to return the listeners associated with the TLS cipher policies. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<Boolean>> includeListener() {
@@ -168,7 +168,7 @@ public final class GetTlsCipherPoliciesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param includeListener The include listener.
+         * @param includeListener Whether to return the listeners associated with the TLS cipher policies. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class GetTlsCipherPoliciesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param includeListener The include listener.
+         * @param includeListener Whether to return the listeners associated with the TLS cipher policies. Valid values: `true`, `false`.
          * 
          * @return builder
          * 

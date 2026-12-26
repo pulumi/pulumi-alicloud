@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc {
     /**
-     * @return Indicates whether the default policy is used to access the instance.
+     * @return (Bool) Indicates whether the default policy is used to access the instance.
      * 
      */
     private Boolean defaultAccess;
     /**
-     * @return The ID of the Vpc Endpoint Linked Vpc. It formats as `&lt;instance_id&gt;:&lt;vpc_id&gt;:&lt;vswitch_id&gt;:&lt;module_name&gt;`.
+     * @return (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `&lt;instance_id&gt;:&lt;vpc_id&gt;:&lt;vswitch_id&gt;:&lt;module_name&gt;`.
      * 
      */
     private String id;
@@ -27,7 +27,7 @@ public final class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc {
      */
     private String instanceId;
     /**
-     * @return IP address.
+     * @return (String) IP address.
      * 
      */
     private String ip;
@@ -44,26 +44,26 @@ public final class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc {
      */
     private String status;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     private String vswitchId;
 
     private GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc() {}
     /**
-     * @return Indicates whether the default policy is used to access the instance.
+     * @return (Bool) Indicates whether the default policy is used to access the instance.
      * 
      */
     public Boolean defaultAccess() {
         return this.defaultAccess;
     }
     /**
-     * @return The ID of the Vpc Endpoint Linked Vpc. It formats as `&lt;instance_id&gt;:&lt;vpc_id&gt;:&lt;vswitch_id&gt;:&lt;module_name&gt;`.
+     * @return (String) The ID of the Vpc Endpoint Linked Vpc. It formats as `&lt;instance_id&gt;:&lt;vpc_id&gt;:&lt;vswitch_id&gt;:&lt;module_name&gt;`.
      * 
      */
     public String id() {
@@ -77,7 +77,7 @@ public final class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc {
         return this.instanceId;
     }
     /**
-     * @return IP address.
+     * @return (String) IP address.
      * 
      */
     public String ip() {
@@ -100,14 +100,14 @@ public final class GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc {
         return this.status;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     public String vswitchId() {

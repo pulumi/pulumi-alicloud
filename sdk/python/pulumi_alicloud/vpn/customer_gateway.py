@@ -24,6 +24,7 @@ class CustomerGatewayArgs:
                  customer_gateway_name: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a CustomerGateway resource.
@@ -32,7 +33,8 @@ class CustomerGatewayArgs:
         :param pulumi.Input[_builtins.str] asn: Asn.
         :param pulumi.Input[_builtins.str] customer_gateway_name: The name of the customer gateway.
         :param pulumi.Input[_builtins.str] description: The description of the customer gateway.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `customer_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -49,6 +51,8 @@ class CustomerGatewayArgs:
             pulumi.log.warn("""name is deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.""")
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -105,13 +109,25 @@ class CustomerGatewayArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `customer_gateway_name` instead.
         """
         return pulumi.get(self, "name")
 
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -137,16 +153,18 @@ class _CustomerGatewayState:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering CustomerGateway resources.
 
         :param pulumi.Input[_builtins.str] asn: Asn.
-        :param pulumi.Input[_builtins.int] create_time: The time when the customer gateway was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the customer gateway was created.
         :param pulumi.Input[_builtins.str] customer_gateway_name: The name of the customer gateway.
         :param pulumi.Input[_builtins.str] description: The description of the customer gateway.
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the customer gateway.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `customer_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -166,6 +184,8 @@ class _CustomerGatewayState:
             pulumi.log.warn("""name is deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.""")
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -185,7 +205,7 @@ class _CustomerGatewayState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the customer gateway was created.
+        (Int) The time when the customer gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -234,13 +254,25 @@ class _CustomerGatewayState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `customer_gateway_name` instead.
         """
         return pulumi.get(self, "name")
 
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -268,6 +300,7 @@ class CustomerGateway(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
@@ -315,7 +348,8 @@ class CustomerGateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] customer_gateway_name: The name of the customer gateway.
         :param pulumi.Input[_builtins.str] description: The description of the customer gateway.
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the customer gateway.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `customer_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -385,6 +419,7 @@ class CustomerGateway(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -402,6 +437,7 @@ class CustomerGateway(pulumi.CustomResource):
                 raise TypeError("Missing required property 'ip_address'")
             __props__.__dict__["ip_address"] = ip_address
             __props__.__dict__["name"] = name
+            __props__.__dict__["resource_group_id"] = resource_group_id
             __props__.__dict__["tags"] = tags
             __props__.__dict__["create_time"] = None
         super(CustomerGateway, __self__).__init__(
@@ -420,6 +456,7 @@ class CustomerGateway(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'CustomerGateway':
         """
         Get an existing CustomerGateway resource's state with the given name, id, and optional extra
@@ -429,11 +466,12 @@ class CustomerGateway(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] asn: Asn.
-        :param pulumi.Input[_builtins.int] create_time: The time when the customer gateway was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the customer gateway was created.
         :param pulumi.Input[_builtins.str] customer_gateway_name: The name of the customer gateway.
         :param pulumi.Input[_builtins.str] description: The description of the customer gateway.
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the customer gateway.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.216.0. New field `customer_gateway_name` instead.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -448,6 +486,7 @@ class CustomerGateway(pulumi.CustomResource):
         __props__.__dict__["description"] = description
         __props__.__dict__["ip_address"] = ip_address
         __props__.__dict__["name"] = name
+        __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["tags"] = tags
         return CustomerGateway(resource_name, opts=opts, __props__=__props__)
 
@@ -460,6 +499,7 @@ class CustomerGateway(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["asn"] = asn
@@ -468,6 +508,7 @@ class CustomerGateway(pulumi.CustomResource):
         __props__["description"] = description
         __props__["ipAddress"] = ip_address
         __props__["name"] = name
+        __props__["resourceGroupId"] = resource_group_id
         __props__["tags"] = tags
         return pulumi.runtime.exists_resource(None, 'alicloud:vpn/customerGateway:CustomerGateway', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -483,7 +524,7 @@ class CustomerGateway(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the customer gateway was created.
+        (Int) The time when the customer gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -516,9 +557,17 @@ class CustomerGateway(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+        . Field `name` has been deprecated from provider version 1.216.0. New field `customer_gateway_name` instead.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+        """
+        return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter

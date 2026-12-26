@@ -22,8 +22,18 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "terraform-example";
- * const _default = new alicloud.cms.EventNotifyPolicy("default", {
+ * const name = config.get("name") || "terraform-example-cms-notify-policy";
+ * const _default = new alicloud.log.Project("default", {projectName: name});
+ * const defaultWorkspace = new alicloud.cms.Workspace("default", {
+ *     workspaceName: name,
+ *     slsProject: _default.projectName,
+ * });
+ * const defaultAlertWebhook = new alicloud.cms.AlertWebhook("default", {
+ *     name: `${name}-receiver`,
+ *     url: "https://example.invalid/cms-events",
+ *     workspace: defaultWorkspace.workspaceName,
+ * });
+ * const defaultEventNotifyPolicy = new alicloud.cms.EventNotifyPolicy("default", {
  *     description: "Event notification policy managed by Terraform",
  *     responsePlan: {
  *         repeatNotifySetting: {
@@ -55,9 +65,8 @@ import * as utilities from "../utilities";
  *                 ],
  *             },
  *             channels: [{
- *                 receivers: ["tf-example-group"],
- *                 channelType: "DING",
- *                 enabledSubChannels: [],
+ *                 channelType: "WEBHOOK",
+ *                 receivers: [defaultAlertWebhook.id],
  *             }],
  *         }],
  *     },
@@ -72,8 +81,87 @@ import * as utilities from "../utilities";
  *             }],
  *         },
  *     },
- *     workspace: "default-workspace-cn-hangzhou",
- *     name: "tf-list-enp-0716a",
+ *     workspace: defaultWorkspace.id,
+ *     name: name,
+ * });
+ * export const responsePlanId = defaultEventNotifyPolicy.responsePlanId;
+ * ```
+ *
+ * A notification policy needs at least one route channel with a non-empty
+ * `receivers` list, so the example creates a Cms 2.0 webhook with
+ * `alicloud.cms.AlertWebhook` and references its ID directly. The CMS 1.0
+ * `alicloud.cms.AlarmContact` and `alicloud.cms.AlarmContactGroup` resources
+ * manage CMS 1.0 contact objects and do not provide the CMS 2.0 receiver IDs used
+ * here. See `notify_strategy-routes-channels`
+ * for the other receiver types and for optional workspace filtering.
+ *
+ * ### Subscription Referencing the Response Plan
+ *
+ * The response plan is a sub-entity of the notification policy. The policy exports the plan id as the computed `responsePlanId` attribute, and the subscription references that attribute directly through `pushing_setting.response_plan_id`, so Terraform creates the policy before the subscription and destroys the subscription before the policy. Both resources must belong to the same workspace; the example creates them from the same `alicloud_cms_workspace.default`.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const config = new pulumi.Config();
+ * const name = config.get("name") || "terraform-example-cms-policy-response-plan";
+ * const _default = new alicloud.log.Project("default", {projectName: name});
+ * const defaultWorkspace = new alicloud.cms.Workspace("default", {
+ *     workspaceName: name,
+ *     slsProject: _default.projectName,
+ * });
+ * const defaultAlertWebhook = new alicloud.cms.AlertWebhook("default", {
+ *     name: `${name}-receiver`,
+ *     url: "https://example.invalid/cms-events",
+ *     workspace: defaultWorkspace.workspaceName,
+ * });
+ * const defaultEventNotifyPolicy = new alicloud.cms.EventNotifyPolicy("default", {
+ *     workspace: defaultWorkspace.workspaceName,
+ *     name: name,
+ *     description: "Response plan managed by Terraform",
+ *     responsePlan: {
+ *         repeatNotifySetting: {
+ *             endIncidentState: "resolved",
+ *             repeatInterval: 30,
+ *         },
+ *         autoRecoverSeconds: 600,
+ *     },
+ *     notifyStrategy: {
+ *         description: "Notify strategy for the response plan",
+ *         ignoreRestoredNotification: false,
+ *         groupingSetting: {
+ *             groupingKeys: ["severity"],
+ *             periodMin: 5,
+ *             times: 1,
+ *             silenceSec: 300,
+ *         },
+ *         routes: [{
+ *             effectTimeRange: {
+ *                 timeZone: "Asia/Shanghai",
+ *                 startTimeInMinute: 0,
+ *                 endTimeInMinute: 1439,
+ *                 dayInWeeks: [
+ *                     1,
+ *                     2,
+ *                     3,
+ *                     4,
+ *                     5,
+ *                 ],
+ *             },
+ *             channels: [{
+ *                 channelType: "WEBHOOK",
+ *                 receivers: [defaultAlertWebhook.id],
+ *             }],
+ *         }],
+ *     },
+ * });
+ * const defaultSubscription = new alicloud.cms.Subscription("default", {
+ *     subscriptionName: name,
+ *     workspace: defaultWorkspace.workspaceName,
+ *     description: "Event subscription that references the response plan",
+ *     pushingSetting: {
+ *         responsePlanId: defaultEventNotifyPolicy.responsePlanId,
+ *     },
  * });
  * ```
  *
@@ -127,7 +215,7 @@ export class EventNotifyPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time.
+     * (String) The creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -151,23 +239,27 @@ export class EventNotifyPolicy extends pulumi.CustomResource {
      */
     declare public readonly responsePlan: pulumi.Output<outputs.cms.EventNotifyPolicyResponsePlan | undefined>;
     /**
+     * (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+     */
+    declare public /*out*/ readonly responsePlanId: pulumi.Output<string>;
+    /**
      * Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `subscription` below.
      */
     declare public readonly subscription: pulumi.Output<outputs.cms.EventNotifyPolicySubscription | undefined>;
     /**
-     * The update time.
+     * (String) The update time.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
     /**
-     * The user ID.
+     * (String) The user ID.
      */
     declare public /*out*/ readonly userId: pulumi.Output<string>;
     /**
-     * The unique identifier of the notification policy, which is generated by the server on creation.
+     * (String) The unique identifier of the notification policy, which is generated by the server on creation.
      */
     declare public /*out*/ readonly uuid: pulumi.Output<string>;
     /**
-     * The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+     * (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
      */
     declare public /*out*/ readonly version: pulumi.Output<number>;
     /**
@@ -194,6 +286,7 @@ export class EventNotifyPolicy extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["notifyStrategy"] = state?.notifyStrategy;
             resourceInputs["responsePlan"] = state?.responsePlan;
+            resourceInputs["responsePlanId"] = state?.responsePlanId;
             resourceInputs["subscription"] = state?.subscription;
             resourceInputs["updateTime"] = state?.updateTime;
             resourceInputs["userId"] = state?.userId;
@@ -213,6 +306,7 @@ export class EventNotifyPolicy extends pulumi.CustomResource {
             resourceInputs["subscription"] = args?.subscription;
             resourceInputs["workspace"] = args?.workspace;
             resourceInputs["createTime"] = undefined /*out*/;
+            resourceInputs["responsePlanId"] = undefined /*out*/;
             resourceInputs["updateTime"] = undefined /*out*/;
             resourceInputs["userId"] = undefined /*out*/;
             resourceInputs["uuid"] = undefined /*out*/;
@@ -228,7 +322,7 @@ export class EventNotifyPolicy extends pulumi.CustomResource {
  */
 export interface EventNotifyPolicyState {
     /**
-     * The creation time.
+     * (String) The creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -252,23 +346,27 @@ export interface EventNotifyPolicyState {
      */
     responsePlan?: pulumi.Input<inputs.cms.EventNotifyPolicyResponsePlan | undefined>;
     /**
+     * (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+     */
+    responsePlanId?: pulumi.Input<string | undefined>;
+    /**
      * Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `subscription` below.
      */
     subscription?: pulumi.Input<inputs.cms.EventNotifyPolicySubscription | undefined>;
     /**
-     * The update time.
+     * (String) The update time.
      */
     updateTime?: pulumi.Input<string | undefined>;
     /**
-     * The user ID.
+     * (String) The user ID.
      */
     userId?: pulumi.Input<string | undefined>;
     /**
-     * The unique identifier of the notification policy, which is generated by the server on creation.
+     * (String) The unique identifier of the notification policy, which is generated by the server on creation.
      */
     uuid?: pulumi.Input<string | undefined>;
     /**
-     * The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+     * (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
      */
     version?: pulumi.Input<number | undefined>;
     /**

@@ -25,18 +25,18 @@ public final class GetAggregateCompliancePacksResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Config Aggregate Compliance Pack names.
+     * @return (List) A list of Config Aggregate Compliance Pack names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Config Aggregate Compliance Packs. Each element contains the following attributes:
+     * @return A list of Config Aggregate Compliance Packs.
      * 
      */
     private List<GetAggregateCompliancePacksPack> packs;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
@@ -62,7 +62,7 @@ public final class GetAggregateCompliancePacksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Config Aggregate Compliance Pack names.
+     * @return (List) A list of Config Aggregate Compliance Pack names.
      * 
      */
     public List<String> names() {
@@ -72,14 +72,14 @@ public final class GetAggregateCompliancePacksResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Config Aggregate Compliance Packs. Each element contains the following attributes:
+     * @return A list of Config Aggregate Compliance Packs.
      * 
      */
     public List<GetAggregateCompliancePacksPack> packs() {
         return this.packs;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {

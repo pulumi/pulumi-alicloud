@@ -13,91 +13,89 @@ import java.util.Objects;
 @CustomType
 public final class GetVaultsVault {
     /**
-     * @return The name of the OSS bucket of the Vault.
+     * @return (String) The name of the OSS bucket of the Vault.
      * 
      */
     private String bucketName;
     /**
-     * @return The amount of backup data. The unit is Byte.
+     * @return (String) The amount of backup data. The unit is Byte.
      * 
      */
     private String bytesDone;
     /**
-     * @return The creation time of the Vault. UNIX time in seconds.
+     * @return (String) The creation time of the Vault. UNIX time in seconds.
      * 
      */
     private String createdTime;
     /**
-     * @return Whether to enable the deduplication function for the database backup Vault.
+     * @return (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
      * 
      */
     private Boolean dedup;
     /**
-     * @return The description of the vault.
+     * @return (String) The description of the vault.
      * 
      */
     private String description;
     /**
-     * @return The ID of vault.
+     * @return (String) The ID of vault.
      * 
      */
     private String id;
     /**
-     * @return Index available.
+     * @return (Bool) (Not yet open) Index available.
      * 
      */
     private Boolean indexAvailable;
     /**
-     * @return Index level.
+     * @return (String) (Not yet open) Index level.
      * 
      */
     private String indexLevel;
     /**
-     * @return Index update time.
+     * @return (String) (Not yet open) Index update time.
      * 
      */
     private String indexUpdateTime;
     /**
-     * @return The time of the last remote backup synchronization.
+     * @return (String) The time of the last remote backup synchronization.
      * 
      */
     private String latestReplicationTime;
     /**
-     * @return Billing model, possible values:
-     * * `FREE` is not billed
-     * * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-     * * `V2` new version of metering mode
-     * * `AEGIS` Billing method for cloud security use
-     * * `UNI_BACKUP` the backup of deduplication database
-     * * `ARCHIVE` archive library.
+     * @return (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
      * 
      */
     private String paymentType;
     /**
-     * @return Whether it is a remote backup warehouse. It&#39;s a boolean value.
+     * @return (Bool) Whether it is a remote backup warehouse. It&#39;s a boolean value.
      * 
      */
     private Boolean replication;
     /**
-     * @return The region ID to which the remote backup Vault belongs.
+     * @return (String) The region ID to which the remote backup Vault belongs.
      * 
      */
     private String replicationSourceRegionId;
     /**
-     * @return The source vault ID of the remote backup Vault.
+     * @return (String) The source vault ID of the remote backup Vault.
      * 
      */
     private String replicationSourceVaultId;
     /**
-     * @return Warehouse-level data retention days, only valid for archive libraries.
+     * @return (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
      * 
      */
     private String retention;
     /**
-     * @return Whether to enable the backup search function.
+     * @return (Bool) (Not yet open) Whether to enable the backup search function.
      * 
      */
     private Boolean searchEnabled;
+    /**
+     * @return (List) The list of data source types supported by the vault.
+     * 
+     */
     private List<String> sourceTypes;
     /**
      * @return The status of Vault. Valid values: `CREATED`, `ERROR`, `UNKNOWN`.
@@ -105,160 +103,160 @@ public final class GetVaultsVault {
      */
     private String status;
     /**
-     * @return Backup vault storage usage. The unit is Byte.
+     * @return (String) Backup vault storage usage. The unit is Byte.
      * 
      */
     private String storageSize;
     /**
-     * @return The update time of the Vault. UNIX time in seconds.
+     * @return (String) The update time of the Vault. UNIX time in seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of vault, same as `id`.
+     * @return (String) The ID of vault, same as `id`.
      * 
      */
     private String vaultId;
     /**
-     * @return The name of vault.
+     * @return (String) The name of vault.
      * 
      */
     private String vaultName;
     /**
-     * @return Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+     * @return (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
      * 
      */
     private String vaultStatusMessage;
     /**
-     * @return The storage class of vault. Valid values: `STANDARD`.
+     * @return (String) The storage class of vault. Valid values: `STANDARD`.
      * 
      */
     private String vaultStorageClass;
     /**
-     * @return The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+     * @return VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+     * - `STANDARD` - used in OSS, NAS and ECS File backup.
+     * - `OTS_BACKUP` -  used in OTS backup.
      * 
      */
     private String vaultType;
 
     private GetVaultsVault() {}
     /**
-     * @return The name of the OSS bucket of the Vault.
+     * @return (String) The name of the OSS bucket of the Vault.
      * 
      */
     public String bucketName() {
         return this.bucketName;
     }
     /**
-     * @return The amount of backup data. The unit is Byte.
+     * @return (String) The amount of backup data. The unit is Byte.
      * 
      */
     public String bytesDone() {
         return this.bytesDone;
     }
     /**
-     * @return The creation time of the Vault. UNIX time in seconds.
+     * @return (String) The creation time of the Vault. UNIX time in seconds.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return Whether to enable the deduplication function for the database backup Vault.
+     * @return (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
      * 
      */
     public Boolean dedup() {
         return this.dedup;
     }
     /**
-     * @return The description of the vault.
+     * @return (String) The description of the vault.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of vault.
+     * @return (String) The ID of vault.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Index available.
+     * @return (Bool) (Not yet open) Index available.
      * 
      */
     public Boolean indexAvailable() {
         return this.indexAvailable;
     }
     /**
-     * @return Index level.
+     * @return (String) (Not yet open) Index level.
      * 
      */
     public String indexLevel() {
         return this.indexLevel;
     }
     /**
-     * @return Index update time.
+     * @return (String) (Not yet open) Index update time.
      * 
      */
     public String indexUpdateTime() {
         return this.indexUpdateTime;
     }
     /**
-     * @return The time of the last remote backup synchronization.
+     * @return (String) The time of the last remote backup synchronization.
      * 
      */
     public String latestReplicationTime() {
         return this.latestReplicationTime;
     }
     /**
-     * @return Billing model, possible values:
-     * * `FREE` is not billed
-     * * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-     * * `V2` new version of metering mode
-     * * `AEGIS` Billing method for cloud security use
-     * * `UNI_BACKUP` the backup of deduplication database
-     * * `ARCHIVE` archive library.
+     * @return (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Whether it is a remote backup warehouse. It&#39;s a boolean value.
+     * @return (Bool) Whether it is a remote backup warehouse. It&#39;s a boolean value.
      * 
      */
     public Boolean replication() {
         return this.replication;
     }
     /**
-     * @return The region ID to which the remote backup Vault belongs.
+     * @return (String) The region ID to which the remote backup Vault belongs.
      * 
      */
     public String replicationSourceRegionId() {
         return this.replicationSourceRegionId;
     }
     /**
-     * @return The source vault ID of the remote backup Vault.
+     * @return (String) The source vault ID of the remote backup Vault.
      * 
      */
     public String replicationSourceVaultId() {
         return this.replicationSourceVaultId;
     }
     /**
-     * @return Warehouse-level data retention days, only valid for archive libraries.
+     * @return (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return Whether to enable the backup search function.
+     * @return (Bool) (Not yet open) Whether to enable the backup search function.
      * 
      */
     public Boolean searchEnabled() {
         return this.searchEnabled;
     }
+    /**
+     * @return (List) The list of data source types supported by the vault.
+     * 
+     */
     public List<String> sourceTypes() {
         return this.sourceTypes;
     }
@@ -270,49 +268,51 @@ public final class GetVaultsVault {
         return this.status;
     }
     /**
-     * @return Backup vault storage usage. The unit is Byte.
+     * @return (String) Backup vault storage usage. The unit is Byte.
      * 
      */
     public String storageSize() {
         return this.storageSize;
     }
     /**
-     * @return The update time of the Vault. UNIX time in seconds.
+     * @return (String) The update time of the Vault. UNIX time in seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of vault, same as `id`.
+     * @return (String) The ID of vault, same as `id`.
      * 
      */
     public String vaultId() {
         return this.vaultId;
     }
     /**
-     * @return The name of vault.
+     * @return (String) The name of vault.
      * 
      */
     public String vaultName() {
         return this.vaultName;
     }
     /**
-     * @return Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+     * @return (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
      * 
      */
     public String vaultStatusMessage() {
         return this.vaultStatusMessage;
     }
     /**
-     * @return The storage class of vault. Valid values: `STANDARD`.
+     * @return (String) The storage class of vault. Valid values: `STANDARD`.
      * 
      */
     public String vaultStorageClass() {
         return this.vaultStorageClass;
     }
     /**
-     * @return The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+     * @return VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+     * - `STANDARD` - used in OSS, NAS and ECS File backup.
+     * - `OTS_BACKUP` -  used in OTS backup.
      * 
      */
     public String vaultType() {

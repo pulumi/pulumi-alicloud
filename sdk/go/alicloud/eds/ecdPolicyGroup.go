@@ -17,6 +17,8 @@ import (
 //
 // > **NOTE:** Available since v1.130.0.
 //
+// > **NOTE:** Importing a policy group records the domain access control the server returns: `domainResolveRuleType` comes from the service, and the rules are recorded as `domainList` when they carry no descriptions or as `domainResolveRule` blocks when they do. Dropping the recorded fields without managing them is a visible removal diff, and applying it disables the control. To take over an imported configuration, manage the same form with matching values; to clear it, set `domainResolveRuleType = "off"`. Refresh records the switch the server reports, so a close that failed or was reverted out of band reappears as a plan diff against the configured value and the next apply re-sends it.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -68,6 +70,67 @@ import (
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
+// # Domain Access Control Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/eds"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := eds.NewEcdPolicyGroup(ctx, "default", &eds.EcdPolicyGroupArgs{
+//				PolicyGroupName:       pulumi.String("terraform-example"),
+//				DomainResolveRuleType: pulumi.String("on"),
+//				DomainResolveRules: eds.EcdPolicyGroupDomainResolveRuleArray{
+//					&eds.EcdPolicyGroupDomainResolveRuleArgs{
+//						Domain:      pulumi.String("*.trycloudflare.com"),
+//						Policy:      pulumi.String("block"),
+//						Description: pulumi.String("block wildcard domain"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// To remove the domain access control configuration, set `domainResolveRuleType` to `off` (and drop the `domainResolveRule` blocks):
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/eds"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := eds.NewEcdPolicyGroup(ctx, "default", &eds.EcdPolicyGroupArgs{
+//				PolicyGroupName:       pulumi.String("terraform-example"),
+//				DomainResolveRuleType: pulumi.String("off"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Elastic Desktop Service (ECD) Policy Group can be imported using the id, e.g.
@@ -84,29 +147,45 @@ type EcdPolicyGroup struct {
 	AuthorizeSecurityPolicyRules EcdPolicyGroupAuthorizeSecurityPolicyRuleArrayOutput `pulumi:"authorizeSecurityPolicyRules"`
 	// Whether to enable local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect pulumi.StringOutput `pulumi:"cameraRedirect"`
+	// The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+	ClientTypes EcdPolicyGroupClientTypeArrayOutput `pulumi:"clientTypes"`
 	// The clipboard policy. Valid values: `off`, `read`, `readwrite`.
 	Clipboard pulumi.StringOutput `pulumi:"clipboard"`
-	// The list of domain.
+	// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+	//
+	// > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
 	DomainList pulumi.StringPtrOutput `pulumi:"domainList"`
+	// The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+	DomainResolveRuleType pulumi.StringOutput `pulumi:"domainResolveRuleType"`
+	// The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+	DomainResolveRules EcdPolicyGroupDomainResolveRuleArrayOutput `pulumi:"domainResolveRules"`
+	// Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+	EndUserApplyAdminCoordinate pulumi.StringOutput `pulumi:"endUserApplyAdminCoordinate"`
+	// Whether to allow end users to join user groups. Valid values: `off`, `on`.
+	EndUserGroupCoordinate pulumi.StringOutput `pulumi:"endUserGroupCoordinate"`
 	// The access of html5. Valid values: `off`, `on`.
 	HtmlAccess pulumi.StringOutput `pulumi:"htmlAccess"`
 	// The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
 	HtmlFileTransfer pulumi.StringOutput `pulumi:"htmlFileTransfer"`
-	// Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+	// The network communication protocol. Valid values: `BOTH`, `TCP`.
+	InternetCommunicationProtocol pulumi.StringOutput `pulumi:"internetCommunicationProtocol"`
+	// Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
 	LocalDrive pulumi.StringOutput `pulumi:"localDrive"`
-	// The name of policy group.
-	PolicyGroupName pulumi.StringPtrOutput `pulumi:"policyGroupName"`
-	// Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+	// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
+	PolicyGroupName pulumi.StringOutput `pulumi:"policyGroupName"`
+	// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 	Recording pulumi.StringOutput `pulumi:"recording"`
+	// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+	RecordingDuration pulumi.IntOutput `pulumi:"recordingDuration"`
 	// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingEndTime pulumi.StringPtrOutput `pulumi:"recordingEndTime"`
-	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
 	RecordingExpires pulumi.IntOutput `pulumi:"recordingExpires"`
 	// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 	RecordingFps pulumi.IntOutput `pulumi:"recordingFps"`
 	// The start time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingStartTime pulumi.StringPtrOutput `pulumi:"recordingStartTime"`
-	// The status of policy.
+	// (String) The status of policy.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The usb redirect policy. Valid values: `off`, `on`.
 	UsbRedirect pulumi.StringOutput `pulumi:"usbRedirect"`
@@ -156,29 +235,45 @@ type ecdPolicyGroupState struct {
 	AuthorizeSecurityPolicyRules []EcdPolicyGroupAuthorizeSecurityPolicyRule `pulumi:"authorizeSecurityPolicyRules"`
 	// Whether to enable local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect *string `pulumi:"cameraRedirect"`
+	// The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+	ClientTypes []EcdPolicyGroupClientType `pulumi:"clientTypes"`
 	// The clipboard policy. Valid values: `off`, `read`, `readwrite`.
 	Clipboard *string `pulumi:"clipboard"`
-	// The list of domain.
+	// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+	//
+	// > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
 	DomainList *string `pulumi:"domainList"`
+	// The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+	DomainResolveRuleType *string `pulumi:"domainResolveRuleType"`
+	// The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+	DomainResolveRules []EcdPolicyGroupDomainResolveRule `pulumi:"domainResolveRules"`
+	// Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+	EndUserApplyAdminCoordinate *string `pulumi:"endUserApplyAdminCoordinate"`
+	// Whether to allow end users to join user groups. Valid values: `off`, `on`.
+	EndUserGroupCoordinate *string `pulumi:"endUserGroupCoordinate"`
 	// The access of html5. Valid values: `off`, `on`.
 	HtmlAccess *string `pulumi:"htmlAccess"`
 	// The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
 	HtmlFileTransfer *string `pulumi:"htmlFileTransfer"`
-	// Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+	// The network communication protocol. Valid values: `BOTH`, `TCP`.
+	InternetCommunicationProtocol *string `pulumi:"internetCommunicationProtocol"`
+	// Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
 	LocalDrive *string `pulumi:"localDrive"`
-	// The name of policy group.
+	// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
 	PolicyGroupName *string `pulumi:"policyGroupName"`
-	// Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+	// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 	Recording *string `pulumi:"recording"`
+	// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+	RecordingDuration *int `pulumi:"recordingDuration"`
 	// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingEndTime *string `pulumi:"recordingEndTime"`
-	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
 	RecordingExpires *int `pulumi:"recordingExpires"`
 	// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 	RecordingFps *int `pulumi:"recordingFps"`
 	// The start time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingStartTime *string `pulumi:"recordingStartTime"`
-	// The status of policy.
+	// (String) The status of policy.
 	Status *string `pulumi:"status"`
 	// The usb redirect policy. Valid values: `off`, `on`.
 	UsbRedirect *string `pulumi:"usbRedirect"`
@@ -199,29 +294,45 @@ type EcdPolicyGroupState struct {
 	AuthorizeSecurityPolicyRules EcdPolicyGroupAuthorizeSecurityPolicyRuleArrayInput
 	// Whether to enable local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect pulumi.StringPtrInput
+	// The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+	ClientTypes EcdPolicyGroupClientTypeArrayInput
 	// The clipboard policy. Valid values: `off`, `read`, `readwrite`.
 	Clipboard pulumi.StringPtrInput
-	// The list of domain.
+	// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+	//
+	// > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
 	DomainList pulumi.StringPtrInput
+	// The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+	DomainResolveRuleType pulumi.StringPtrInput
+	// The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+	DomainResolveRules EcdPolicyGroupDomainResolveRuleArrayInput
+	// Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+	EndUserApplyAdminCoordinate pulumi.StringPtrInput
+	// Whether to allow end users to join user groups. Valid values: `off`, `on`.
+	EndUserGroupCoordinate pulumi.StringPtrInput
 	// The access of html5. Valid values: `off`, `on`.
 	HtmlAccess pulumi.StringPtrInput
 	// The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
 	HtmlFileTransfer pulumi.StringPtrInput
-	// Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+	// The network communication protocol. Valid values: `BOTH`, `TCP`.
+	InternetCommunicationProtocol pulumi.StringPtrInput
+	// Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
 	LocalDrive pulumi.StringPtrInput
-	// The name of policy group.
+	// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
 	PolicyGroupName pulumi.StringPtrInput
-	// Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+	// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 	Recording pulumi.StringPtrInput
+	// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+	RecordingDuration pulumi.IntPtrInput
 	// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingEndTime pulumi.StringPtrInput
-	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
 	RecordingExpires pulumi.IntPtrInput
 	// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 	RecordingFps pulumi.IntPtrInput
 	// The start time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingStartTime pulumi.StringPtrInput
-	// The status of policy.
+	// (String) The status of policy.
 	Status pulumi.StringPtrInput
 	// The usb redirect policy. Valid values: `off`, `on`.
 	UsbRedirect pulumi.StringPtrInput
@@ -252,23 +363,39 @@ type ecdPolicyGroupArgs struct {
 	AuthorizeSecurityPolicyRules []EcdPolicyGroupAuthorizeSecurityPolicyRule `pulumi:"authorizeSecurityPolicyRules"`
 	// Whether to enable local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect *string `pulumi:"cameraRedirect"`
+	// The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+	ClientTypes []EcdPolicyGroupClientType `pulumi:"clientTypes"`
 	// The clipboard policy. Valid values: `off`, `read`, `readwrite`.
 	Clipboard *string `pulumi:"clipboard"`
-	// The list of domain.
+	// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+	//
+	// > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
 	DomainList *string `pulumi:"domainList"`
+	// The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+	DomainResolveRuleType *string `pulumi:"domainResolveRuleType"`
+	// The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+	DomainResolveRules []EcdPolicyGroupDomainResolveRule `pulumi:"domainResolveRules"`
+	// Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+	EndUserApplyAdminCoordinate *string `pulumi:"endUserApplyAdminCoordinate"`
+	// Whether to allow end users to join user groups. Valid values: `off`, `on`.
+	EndUserGroupCoordinate *string `pulumi:"endUserGroupCoordinate"`
 	// The access of html5. Valid values: `off`, `on`.
 	HtmlAccess *string `pulumi:"htmlAccess"`
 	// The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
 	HtmlFileTransfer *string `pulumi:"htmlFileTransfer"`
-	// Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+	// The network communication protocol. Valid values: `BOTH`, `TCP`.
+	InternetCommunicationProtocol *string `pulumi:"internetCommunicationProtocol"`
+	// Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
 	LocalDrive *string `pulumi:"localDrive"`
-	// The name of policy group.
+	// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
 	PolicyGroupName *string `pulumi:"policyGroupName"`
-	// Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+	// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 	Recording *string `pulumi:"recording"`
+	// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+	RecordingDuration *int `pulumi:"recordingDuration"`
 	// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingEndTime *string `pulumi:"recordingEndTime"`
-	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
 	RecordingExpires *int `pulumi:"recordingExpires"`
 	// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 	RecordingFps *int `pulumi:"recordingFps"`
@@ -294,23 +421,39 @@ type EcdPolicyGroupArgs struct {
 	AuthorizeSecurityPolicyRules EcdPolicyGroupAuthorizeSecurityPolicyRuleArrayInput
 	// Whether to enable local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect pulumi.StringPtrInput
+	// The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+	ClientTypes EcdPolicyGroupClientTypeArrayInput
 	// The clipboard policy. Valid values: `off`, `read`, `readwrite`.
 	Clipboard pulumi.StringPtrInput
-	// The list of domain.
+	// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+	//
+	// > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
 	DomainList pulumi.StringPtrInput
+	// The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+	DomainResolveRuleType pulumi.StringPtrInput
+	// The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+	DomainResolveRules EcdPolicyGroupDomainResolveRuleArrayInput
+	// Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+	EndUserApplyAdminCoordinate pulumi.StringPtrInput
+	// Whether to allow end users to join user groups. Valid values: `off`, `on`.
+	EndUserGroupCoordinate pulumi.StringPtrInput
 	// The access of html5. Valid values: `off`, `on`.
 	HtmlAccess pulumi.StringPtrInput
 	// The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
 	HtmlFileTransfer pulumi.StringPtrInput
-	// Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+	// The network communication protocol. Valid values: `BOTH`, `TCP`.
+	InternetCommunicationProtocol pulumi.StringPtrInput
+	// Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
 	LocalDrive pulumi.StringPtrInput
-	// The name of policy group.
+	// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
 	PolicyGroupName pulumi.StringPtrInput
-	// Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+	// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 	Recording pulumi.StringPtrInput
+	// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+	RecordingDuration pulumi.IntPtrInput
 	// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
 	RecordingEndTime pulumi.StringPtrInput
-	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+	// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
 	RecordingExpires pulumi.IntPtrInput
 	// The fps of recording. Valid values: `2`, `5`, `10`, `15`.
 	RecordingFps pulumi.IntPtrInput
@@ -434,14 +577,41 @@ func (o EcdPolicyGroupOutput) CameraRedirect() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.CameraRedirect }).(pulumi.StringOutput)
 }
 
+// The list of client type access rules used to control which clients can access cloud desktops. See `clientTypes` below.
+func (o EcdPolicyGroupOutput) ClientTypes() EcdPolicyGroupClientTypeArrayOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) EcdPolicyGroupClientTypeArrayOutput { return v.ClientTypes }).(EcdPolicyGroupClientTypeArrayOutput)
+}
+
 // The clipboard policy. Valid values: `off`, `read`, `readwrite`.
 func (o EcdPolicyGroupOutput) Clipboard() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.Clipboard }).(pulumi.StringOutput)
 }
 
-// The list of domain.
+// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domainResolveRule` and `domainResolveRuleType`.
+//
+// > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domainResolveRuleType` together with `domainResolveRule` for new configurations. Switching between `domainList` and `domainResolveRule` in a single apply is rejected: disable domain access control first (`domainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
 func (o EcdPolicyGroupOutput) DomainList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringPtrOutput { return v.DomainList }).(pulumi.StringPtrOutput)
+}
+
+// The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domainList`/`domainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+func (o EcdPolicyGroupOutput) DomainResolveRuleType() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.DomainResolveRuleType }).(pulumi.StringOutput)
+}
+
+// The list of domain resolve rules. See `domainResolveRule` below. It conflicts with `domainList`.
+func (o EcdPolicyGroupOutput) DomainResolveRules() EcdPolicyGroupDomainResolveRuleArrayOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) EcdPolicyGroupDomainResolveRuleArrayOutput { return v.DomainResolveRules }).(EcdPolicyGroupDomainResolveRuleArrayOutput)
+}
+
+// Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+func (o EcdPolicyGroupOutput) EndUserApplyAdminCoordinate() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.EndUserApplyAdminCoordinate }).(pulumi.StringOutput)
+}
+
+// Whether to allow end users to join user groups. Valid values: `off`, `on`.
+func (o EcdPolicyGroupOutput) EndUserGroupCoordinate() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.EndUserGroupCoordinate }).(pulumi.StringOutput)
 }
 
 // The access of html5. Valid values: `off`, `on`.
@@ -454,19 +624,29 @@ func (o EcdPolicyGroupOutput) HtmlFileTransfer() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.HtmlFileTransfer }).(pulumi.StringOutput)
 }
 
-// Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+// The network communication protocol. Valid values: `BOTH`, `TCP`.
+func (o EcdPolicyGroupOutput) InternetCommunicationProtocol() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.InternetCommunicationProtocol }).(pulumi.StringOutput)
+}
+
+// Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
 func (o EcdPolicyGroupOutput) LocalDrive() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.LocalDrive }).(pulumi.StringOutput)
 }
 
-// The name of policy group.
-func (o EcdPolicyGroupOutput) PolicyGroupName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringPtrOutput { return v.PolicyGroupName }).(pulumi.StringPtrOutput)
+// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
+func (o EcdPolicyGroupOutput) PolicyGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.PolicyGroupName }).(pulumi.StringOutput)
 }
 
-// Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+// Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
 func (o EcdPolicyGroupOutput) Recording() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.Recording }).(pulumi.StringOutput)
+}
+
+// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+func (o EcdPolicyGroupOutput) RecordingDuration() pulumi.IntOutput {
+	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.IntOutput { return v.RecordingDuration }).(pulumi.IntOutput)
 }
 
 // The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
@@ -474,7 +654,7 @@ func (o EcdPolicyGroupOutput) RecordingEndTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringPtrOutput { return v.RecordingEndTime }).(pulumi.StringPtrOutput)
 }
 
-// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
 func (o EcdPolicyGroupOutput) RecordingExpires() pulumi.IntOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.IntOutput { return v.RecordingExpires }).(pulumi.IntOutput)
 }
@@ -489,7 +669,7 @@ func (o EcdPolicyGroupOutput) RecordingStartTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringPtrOutput { return v.RecordingStartTime }).(pulumi.StringPtrOutput)
 }
 
-// The status of policy.
+// (String) The status of policy.
 func (o EcdPolicyGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcdPolicyGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

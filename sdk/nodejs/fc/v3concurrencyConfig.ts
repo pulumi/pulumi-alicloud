@@ -93,7 +93,7 @@ export class V3ConcurrencyConfig extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.234.0) Resource identity of the function
+     * (String, Available since v1.234.0) Resource identity of the function
      */
     declare public /*out*/ readonly functionArn: pulumi.Output<string>;
     /**
@@ -140,7 +140,7 @@ export class V3ConcurrencyConfig extends pulumi.CustomResource {
  */
 export interface V3ConcurrencyConfigState {
     /**
-     * (Available since v1.234.0) Resource identity of the function
+     * (String, Available since v1.234.0) Resource identity of the function
      */
     functionArn?: pulumi.Input<string | undefined>;
     /**

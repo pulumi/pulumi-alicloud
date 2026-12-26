@@ -155,7 +155,7 @@ export class StarRocksInstance extends pulumi.CustomResource {
      */
     declare public readonly clusterZoneId: pulumi.Output<string>;
     /**
-     * The creation time of the instance.
+     * (String) The creation time of the instance.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -210,7 +210,7 @@ export class StarRocksInstance extends pulumi.CustomResource {
      */
     declare public readonly promotionOptionNo: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -225,7 +225,7 @@ export class StarRocksInstance extends pulumi.CustomResource {
      */
     declare public readonly runMode: pulumi.Output<string>;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -362,7 +362,7 @@ export interface StarRocksInstanceState {
      */
     clusterZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the instance.
+     * (String) The creation time of the instance.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -417,7 +417,7 @@ export interface StarRocksInstanceState {
      */
     promotionOptionNo?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -432,7 +432,7 @@ export interface StarRocksInstanceState {
      */
     runMode?: pulumi.Input<string | undefined>;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**

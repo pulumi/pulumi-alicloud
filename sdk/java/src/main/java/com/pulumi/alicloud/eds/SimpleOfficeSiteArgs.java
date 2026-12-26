@@ -19,7 +19,7 @@ public final class SimpleOfficeSiteArgs extends com.pulumi.resources.ResourceArg
     public static final SimpleOfficeSiteArgs Empty = new SimpleOfficeSiteArgs();
 
     /**
-     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      * 
      * @deprecated Field &#39;bandwidth&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -29,7 +29,7 @@ public final class SimpleOfficeSiteArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      * 
      * @deprecated Field &#39;bandwidth&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -230,7 +230,7 @@ public final class SimpleOfficeSiteArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class SimpleOfficeSiteArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
          * 
          * @return builder
          * 

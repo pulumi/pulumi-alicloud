@@ -145,6 +145,11 @@ export type IntegrationExporter = import("./integrationExporter").IntegrationExp
 export const IntegrationExporter: typeof import("./integrationExporter").IntegrationExporter = null as any;
 utilities.lazyLoad(exports, ["IntegrationExporter"], () => require("./integrationExporter"));
 
+export { NotificationPolicyArgs, NotificationPolicyState } from "./notificationPolicy";
+export type NotificationPolicy = import("./notificationPolicy").NotificationPolicy;
+export const NotificationPolicy: typeof import("./notificationPolicy").NotificationPolicy = null as any;
+utilities.lazyLoad(exports, ["NotificationPolicy"], () => require("./notificationPolicy"));
+
 export { PrometheusArgs, PrometheusState } from "./prometheus";
 export type Prometheus = import("./prometheus").Prometheus;
 export const Prometheus: typeof import("./prometheus").Prometheus = null as any;
@@ -169,6 +174,11 @@ export { SyntheticTaskArgs, SyntheticTaskState } from "./syntheticTask";
 export type SyntheticTask = import("./syntheticTask").SyntheticTask;
 export const SyntheticTask: typeof import("./syntheticTask").SyntheticTask = null as any;
 utilities.lazyLoad(exports, ["SyntheticTask"], () => require("./syntheticTask"));
+
+export { WebhookContactArgs, WebhookContactState } from "./webhookContact";
+export type WebhookContact = import("./webhookContact").WebhookContact;
+export const WebhookContact: typeof import("./webhookContact").WebhookContact = null as any;
+utilities.lazyLoad(exports, ["WebhookContact"], () => require("./webhookContact"));
 
 
 const _module = {
@@ -199,6 +209,8 @@ const _module = {
                 return new GrafanaWorkspace(name, <any>undefined, { urn })
             case "alicloud:arms/integrationExporter:IntegrationExporter":
                 return new IntegrationExporter(name, <any>undefined, { urn })
+            case "alicloud:arms/notificationPolicy:NotificationPolicy":
+                return new NotificationPolicy(name, <any>undefined, { urn })
             case "alicloud:arms/prometheus:Prometheus":
                 return new Prometheus(name, <any>undefined, { urn })
             case "alicloud:arms/prometheusAlertRule:PrometheusAlertRule":
@@ -209,6 +221,8 @@ const _module = {
                 return new RemoteWrite(name, <any>undefined, { urn })
             case "alicloud:arms/syntheticTask:SyntheticTask":
                 return new SyntheticTask(name, <any>undefined, { urn })
+            case "alicloud:arms/webhookContact:WebhookContact":
+                return new WebhookContact(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -226,8 +240,10 @@ pulumi.runtime.registerResourceModule("alicloud", "arms/envServiceMonitor", _mod
 pulumi.runtime.registerResourceModule("alicloud", "arms/environment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "arms/grafanaWorkspace", _module)
 pulumi.runtime.registerResourceModule("alicloud", "arms/integrationExporter", _module)
+pulumi.runtime.registerResourceModule("alicloud", "arms/notificationPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "arms/prometheus", _module)
 pulumi.runtime.registerResourceModule("alicloud", "arms/prometheusAlertRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "arms/prometheusMonitoring", _module)
 pulumi.runtime.registerResourceModule("alicloud", "arms/remoteWrite", _module)
 pulumi.runtime.registerResourceModule("alicloud", "arms/syntheticTask", _module)
+pulumi.runtime.registerResourceModule("alicloud", "arms/webhookContact", _module)

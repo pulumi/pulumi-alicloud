@@ -17,6 +17,8 @@ import (
 //
 // > **NOTE:** Available since v1.182.0.
 //
+// > NOTE: The `entrys` field of this resource cannot be used together with `vpc.PrefixListEntry` resources on the same prefix list. This resource reconciles `entrys` as a full set: its read records every cloud entry of the list, so even without `entrys` in the configuration its plans will propose removing entries added by `vpc.PrefixListEntry` or out-of-band, and applying them will remove those entries. When the entries of this prefix list are managed by `vpc.PrefixListEntry` resources in other modules or states, declare `lifecycle { ignoreChanges = [entrys] }` on this resource.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -36,19 +38,19 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "tf-testacc-example"
+//			name := "tf-prefixlist-example"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
 //			defaultRg, err := resourcemanager.NewResourceGroup(ctx, "defaultRg", &resourcemanager.ResourceGroupArgs{
-//				DisplayName:       pulumi.String("tf-testacc-chenyi"),
+//				DisplayName:       pulumi.String("tf-prefixlist-default-rg"),
 //				ResourceGroupName: pulumi.String(name),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = resourcemanager.NewResourceGroup(ctx, "changeRg", &resourcemanager.ResourceGroupArgs{
-//				DisplayName:       pulumi.String("tf-testacc-chenyi-change"),
+//				DisplayName:       pulumi.String("tf-prefixlist-change-rg"),
 //				ResourceGroupName: pulumi.Sprintf("%v1", name),
 //			})
 //			if err != nil {
@@ -60,8 +62,8 @@ import (
 //				PrefixListDescription: pulumi.String("test"),
 //				IpVersion:             pulumi.String("IPV4"),
 //				PrefixListName:        pulumi.String(name),
-//				Entrys: vpc.PrefixListEntryArray{
-//					&vpc.PrefixListEntryArgs{
+//				Entrys: vpc.PrefixListEntryTypeArray{
+//					&vpc.PrefixListEntryTypeArgs{
 //						Cidr:        pulumi.String("192.168.0.0/16"),
 //						Description: pulumi.String("test"),
 //					},
@@ -88,11 +90,11 @@ import (
 type PrefixList struct {
 	pulumi.CustomResourceState
 
-	// The time when the prefix list was created.
+	// (String) The time when the prefix list was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The CIDR address block list of the prefix list.See the following `Block Entrys`.
-	Entrys PrefixListEntryArrayOutput `pulumi:"entrys"`
-	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+	// The CIDR address block list of the prefix list. See `entrys` below.
+	Entrys PrefixListEntryTypeArrayOutput `pulumi:"entrys"`
+	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
 	IpVersion pulumi.StringOutput `pulumi:"ipVersion"`
 	// The maximum number of entries for CIDR address blocks in the prefix list.
 	MaxEntries pulumi.IntOutput `pulumi:"maxEntries"`
@@ -100,15 +102,15 @@ type PrefixList struct {
 	PrefixListAssociations PrefixListPrefixListAssociationArrayOutput `pulumi:"prefixListAssociations"`
 	// The description of the prefix list.It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
 	PrefixListDescription pulumi.StringPtrOutput `pulumi:"prefixListDescription"`
-	// The ID of the query Prefix List.
+	// (String) The instance ID of the prefix list.
 	PrefixListId pulumi.StringOutput `pulumi:"prefixListId"`
 	// The name of the prefix list. The name must be 2 to 128 characters in length, and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	PrefixListName pulumi.StringPtrOutput `pulumi:"prefixListName"`
 	// The ID of the resource group to which the PrefixList belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+	// (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
 	ShareType pulumi.StringOutput `pulumi:"shareType"`
-	// Resource attribute fields that represent the status of the resource.
+	// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of PrefixList.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -144,11 +146,11 @@ func GetPrefixList(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PrefixList resources.
 type prefixListState struct {
-	// The time when the prefix list was created.
+	// (String) The time when the prefix list was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The CIDR address block list of the prefix list.See the following `Block Entrys`.
-	Entrys []PrefixListEntry `pulumi:"entrys"`
-	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+	// The CIDR address block list of the prefix list. See `entrys` below.
+	Entrys []PrefixListEntryType `pulumi:"entrys"`
+	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
 	IpVersion *string `pulumi:"ipVersion"`
 	// The maximum number of entries for CIDR address blocks in the prefix list.
 	MaxEntries *int `pulumi:"maxEntries"`
@@ -156,26 +158,26 @@ type prefixListState struct {
 	PrefixListAssociations []PrefixListPrefixListAssociation `pulumi:"prefixListAssociations"`
 	// The description of the prefix list.It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
 	PrefixListDescription *string `pulumi:"prefixListDescription"`
-	// The ID of the query Prefix List.
+	// (String) The instance ID of the prefix list.
 	PrefixListId *string `pulumi:"prefixListId"`
 	// The name of the prefix list. The name must be 2 to 128 characters in length, and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	PrefixListName *string `pulumi:"prefixListName"`
 	// The ID of the resource group to which the PrefixList belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+	// (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
 	ShareType *string `pulumi:"shareType"`
-	// Resource attribute fields that represent the status of the resource.
+	// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
 	Status *string `pulumi:"status"`
 	// The tags of PrefixList.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type PrefixListState struct {
-	// The time when the prefix list was created.
+	// (String) The time when the prefix list was created.
 	CreateTime pulumi.StringPtrInput
-	// The CIDR address block list of the prefix list.See the following `Block Entrys`.
-	Entrys PrefixListEntryArrayInput
-	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+	// The CIDR address block list of the prefix list. See `entrys` below.
+	Entrys PrefixListEntryTypeArrayInput
+	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
 	IpVersion pulumi.StringPtrInput
 	// The maximum number of entries for CIDR address blocks in the prefix list.
 	MaxEntries pulumi.IntPtrInput
@@ -183,15 +185,15 @@ type PrefixListState struct {
 	PrefixListAssociations PrefixListPrefixListAssociationArrayInput
 	// The description of the prefix list.It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
 	PrefixListDescription pulumi.StringPtrInput
-	// The ID of the query Prefix List.
+	// (String) The instance ID of the prefix list.
 	PrefixListId pulumi.StringPtrInput
 	// The name of the prefix list. The name must be 2 to 128 characters in length, and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	PrefixListName pulumi.StringPtrInput
 	// The ID of the resource group to which the PrefixList belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+	// (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
 	ShareType pulumi.StringPtrInput
-	// Resource attribute fields that represent the status of the resource.
+	// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
 	Status pulumi.StringPtrInput
 	// The tags of PrefixList.
 	Tags pulumi.StringMapInput
@@ -208,9 +210,9 @@ func PrefixListExists(ctx *pulumi.Context,
 }
 
 type prefixListArgs struct {
-	// The CIDR address block list of the prefix list.See the following `Block Entrys`.
-	Entrys []PrefixListEntry `pulumi:"entrys"`
-	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+	// The CIDR address block list of the prefix list. See `entrys` below.
+	Entrys []PrefixListEntryType `pulumi:"entrys"`
+	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
 	IpVersion *string `pulumi:"ipVersion"`
 	// The maximum number of entries for CIDR address blocks in the prefix list.
 	MaxEntries *int `pulumi:"maxEntries"`
@@ -226,9 +228,9 @@ type prefixListArgs struct {
 
 // The set of arguments for constructing a PrefixList resource.
 type PrefixListArgs struct {
-	// The CIDR address block list of the prefix list.See the following `Block Entrys`.
-	Entrys PrefixListEntryArrayInput
-	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+	// The CIDR address block list of the prefix list. See `entrys` below.
+	Entrys PrefixListEntryTypeArrayInput
+	// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
 	IpVersion pulumi.StringPtrInput
 	// The maximum number of entries for CIDR address blocks in the prefix list.
 	MaxEntries pulumi.IntPtrInput
@@ -329,17 +331,17 @@ func (o PrefixListOutput) ToPrefixListOutputWithContext(ctx context.Context) Pre
 	return o
 }
 
-// The time when the prefix list was created.
+// (String) The time when the prefix list was created.
 func (o PrefixListOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixList) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The CIDR address block list of the prefix list.See the following `Block Entrys`.
-func (o PrefixListOutput) Entrys() PrefixListEntryArrayOutput {
-	return o.ApplyT(func(v *PrefixList) PrefixListEntryArrayOutput { return v.Entrys }).(PrefixListEntryArrayOutput)
+// The CIDR address block list of the prefix list. See `entrys` below.
+func (o PrefixListOutput) Entrys() PrefixListEntryTypeArrayOutput {
+	return o.ApplyT(func(v *PrefixList) PrefixListEntryTypeArrayOutput { return v.Entrys }).(PrefixListEntryTypeArrayOutput)
 }
 
-// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
 func (o PrefixListOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixList) pulumi.StringOutput { return v.IpVersion }).(pulumi.StringOutput)
 }
@@ -359,7 +361,7 @@ func (o PrefixListOutput) PrefixListDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PrefixList) pulumi.StringPtrOutput { return v.PrefixListDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the query Prefix List.
+// (String) The instance ID of the prefix list.
 func (o PrefixListOutput) PrefixListId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixList) pulumi.StringOutput { return v.PrefixListId }).(pulumi.StringOutput)
 }
@@ -374,12 +376,12 @@ func (o PrefixListOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixList) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+// (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
 func (o PrefixListOutput) ShareType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixList) pulumi.StringOutput { return v.ShareType }).(pulumi.StringOutput)
 }
 
-// Resource attribute fields that represent the status of the resource.
+// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
 func (o PrefixListOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixList) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

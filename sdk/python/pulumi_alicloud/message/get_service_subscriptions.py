@@ -81,7 +81,7 @@ class GetServiceSubscriptionsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Subscription names.
+        (List) A list of Subscription names.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetServiceSubscriptionsResult:
     @pulumi.getter(name="subscriptionName")
     def subscription_name(self) -> Optional[_builtins.str]:
         """
-        The name of the subscription.
+        (String) The name of the subscription.
         """
         return pulumi.get(self, "subscription_name")
 
@@ -112,7 +112,7 @@ class GetServiceSubscriptionsResult:
     @pulumi.getter
     def subscriptions(self) -> Sequence['outputs.GetServiceSubscriptionsSubscriptionResult']:
         """
-        A list of Subscriptions. Each element contains the following attributes:
+        A list of Subscriptions.
         """
         return pulumi.get(self, "subscriptions")
 
@@ -120,7 +120,7 @@ class GetServiceSubscriptionsResult:
     @pulumi.getter(name="topicName")
     def topic_name(self) -> _builtins.str:
         """
-        The name of the topic.
+        (String) The name of the topic.
         """
         return pulumi.get(self, "topic_name")
 
@@ -154,7 +154,7 @@ def get_service_subscriptions(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 
@@ -209,7 +209,7 @@ def get_service_subscriptions_output(ids: pulumi.Input[Optional[Sequence[pulumi.
     """
     This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 

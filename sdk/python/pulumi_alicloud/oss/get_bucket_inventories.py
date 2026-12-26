@@ -48,7 +48,7 @@ class GetBucketInventoriesResult:
     @pulumi.getter
     def bucket(self) -> _builtins.str:
         """
-        The Bucket where the exported manifest file is stored.
+        (String) The Bucket where the exported manifest file is stored.
         """
         return pulumi.get(self, "bucket")
 
@@ -64,7 +64,7 @@ class GetBucketInventoriesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Bucket Inventory IDs.
+        (List) A list of Bucket Inventory IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetBucketInventoriesResult:
     @pulumi.getter
     def inventories(self) -> Sequence['outputs.GetBucketInventoriesInventoryResult']:
         """
-        A list of Bucket Inventory Entries. Each element contains the following attributes:
+        A list of Bucket Inventory Entries.
         """
         return pulumi.get(self, "inventories")
 
@@ -114,9 +114,64 @@ def get_bucket_inventories(bucket: Optional[_builtins.str] = None,
     name = config.get("name")
     if name is None:
         name = "terraform-example"
+    current = alicloud.get_account()
     create_bucket = alicloud.oss.Bucket("CreateBucket", storage_class="Standard")
+    destination_bucket = alicloud.oss.Bucket("DestinationBucket", storage_class="Standard")
+    default_role = alicloud.ram.Role("default",
+        role_name=f"{name}-inventory",
+        description="The role that OSS assumes to export the inventory manifest.",
+        force=True,
+        assume_role_policy_document=\"\"\"{
+      \\"Statement\\": [
+        {
+          \\"Action\\": \\"sts:AssumeRole\\",
+          \\"Effect\\": \\"Allow\\",
+          \\"Principal\\": {
+            \\"Service\\": [
+              \\"oss.aliyuncs.com\\"
+            ]
+          }
+        }
+      ],
+      \\"Version\\": \\"1\\"
+    }
+    \"\"\")
+    default_policy = alicloud.ram.Policy("default",
+        policy_name=f"{name}-inventory",
+        force=True,
+        policy_document=pulumi.Output.all(
+            createBucketId=create_bucket.id,
+            destinationBucketId=destination_bucket.id
+    ).apply(lambda resolved_outputs: f\"\"\"{{
+      \\"Statement\\": [
+        {{
+          \\"Action\\": [\\"oss:GetObject\\", \\"oss:ListObjects\\", \\"oss:PutObject\\", \\"oss:AbortMultipartUpload\\"],
+          \\"Effect\\": \\"Allow\\",
+          \\"Resource\\": [
+            \\"acs:oss:*:*:{resolved_outputs['createBucketId']}\\",
+            \\"acs:oss:*:*:{resolved_outputs['createBucketId']}/*\\",
+            \\"acs:oss:*:*:{resolved_outputs['destinationBucketId']}/*\\"
+          ]
+        }}
+      ],
+      \\"Version\\": \\"1\\"
+    }}
+    \"\"\")
+    )
+    default_role_policy_attachment = alicloud.ram.RolePolicyAttachment("default",
+        policy_name=default_policy.policy_name,
+        policy_type=default_policy.type,
+        role_name=default_role.role_name)
     default_bucket_inventory = alicloud.oss.BucketInventory("default",
-        destination={},
+        destination={
+            "oss_bucket_destination": {
+                "format": "CSV",
+                "account_id": current.id,
+                "role_arn": default_role_policy_attachment.role_name.apply(lambda role_name: f"acs:ram::{current.id}:role/{role_name}"),
+                "bucket": destination_bucket.id.apply(lambda id: f"acs:oss:::{id}"),
+                "prefix": "inventory/",
+            },
+        },
         optional_fields={
             "fields": [
                 "Size",
@@ -125,18 +180,12 @@ def get_bucket_inventories(bucket: Optional[_builtins.str] = None,
             ],
         },
         bucket=create_bucket.id,
-        filter={
-            "prefix": "Pics/",
-            "lower_size_bound": 256,
-            "upper_size_bound": 999999,
-            "storage_class": "Standard",
-        },
         included_object_versions="Current",
         schedule={
             "frequency": "Daily",
         },
         inventory_id="report01",
-        is_enabled=False)
+        is_enabled=True)
     default = alicloud.oss.get_bucket_inventories_output(ids=[default_bucket_inventory.id],
         bucket=create_bucket.id)
     pulumi.export("alicloudOssBucketInventoryExampleId", default.inventories[0].id)
@@ -179,9 +228,64 @@ def get_bucket_inventories_output(bucket: pulumi.Input[Optional[_builtins.str]] 
     name = config.get("name")
     if name is None:
         name = "terraform-example"
+    current = alicloud.get_account()
     create_bucket = alicloud.oss.Bucket("CreateBucket", storage_class="Standard")
+    destination_bucket = alicloud.oss.Bucket("DestinationBucket", storage_class="Standard")
+    default_role = alicloud.ram.Role("default",
+        role_name=f"{name}-inventory",
+        description="The role that OSS assumes to export the inventory manifest.",
+        force=True,
+        assume_role_policy_document=\"\"\"{
+      \\"Statement\\": [
+        {
+          \\"Action\\": \\"sts:AssumeRole\\",
+          \\"Effect\\": \\"Allow\\",
+          \\"Principal\\": {
+            \\"Service\\": [
+              \\"oss.aliyuncs.com\\"
+            ]
+          }
+        }
+      ],
+      \\"Version\\": \\"1\\"
+    }
+    \"\"\")
+    default_policy = alicloud.ram.Policy("default",
+        policy_name=f"{name}-inventory",
+        force=True,
+        policy_document=pulumi.Output.all(
+            createBucketId=create_bucket.id,
+            destinationBucketId=destination_bucket.id
+    ).apply(lambda resolved_outputs: f\"\"\"{{
+      \\"Statement\\": [
+        {{
+          \\"Action\\": [\\"oss:GetObject\\", \\"oss:ListObjects\\", \\"oss:PutObject\\", \\"oss:AbortMultipartUpload\\"],
+          \\"Effect\\": \\"Allow\\",
+          \\"Resource\\": [
+            \\"acs:oss:*:*:{resolved_outputs['createBucketId']}\\",
+            \\"acs:oss:*:*:{resolved_outputs['createBucketId']}/*\\",
+            \\"acs:oss:*:*:{resolved_outputs['destinationBucketId']}/*\\"
+          ]
+        }}
+      ],
+      \\"Version\\": \\"1\\"
+    }}
+    \"\"\")
+    )
+    default_role_policy_attachment = alicloud.ram.RolePolicyAttachment("default",
+        policy_name=default_policy.policy_name,
+        policy_type=default_policy.type,
+        role_name=default_role.role_name)
     default_bucket_inventory = alicloud.oss.BucketInventory("default",
-        destination={},
+        destination={
+            "oss_bucket_destination": {
+                "format": "CSV",
+                "account_id": current.id,
+                "role_arn": default_role_policy_attachment.role_name.apply(lambda role_name: f"acs:ram::{current.id}:role/{role_name}"),
+                "bucket": destination_bucket.id.apply(lambda id: f"acs:oss:::{id}"),
+                "prefix": "inventory/",
+            },
+        },
         optional_fields={
             "fields": [
                 "Size",
@@ -190,18 +294,12 @@ def get_bucket_inventories_output(bucket: pulumi.Input[Optional[_builtins.str]] 
             ],
         },
         bucket=create_bucket.id,
-        filter={
-            "prefix": "Pics/",
-            "lower_size_bound": 256,
-            "upper_size_bound": 999999,
-            "storage_class": "Standard",
-        },
         included_object_versions="Current",
         schedule={
             "frequency": "Daily",
         },
         inventory_id="report01",
-        is_enabled=False)
+        is_enabled=True)
     default = alicloud.oss.get_bucket_inventories_output(ids=[default_bucket_inventory.id],
         bucket=create_bucket.id)
     pulumi.export("alicloudOssBucketInventoryExampleId", default.inventories[0].id)

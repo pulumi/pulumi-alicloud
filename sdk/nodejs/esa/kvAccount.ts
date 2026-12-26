@@ -33,7 +33,7 @@ import * as utilities from "../utilities";
  * ESA Kv Account can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_esa_kv_account.example 
+ * $ terraform import alicloud_esa_kv_account.example
  * ```
  */
 export class KvAccount extends pulumi.CustomResource {
@@ -76,7 +76,7 @@ export class KvAccount extends pulumi.CustomResource {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -108,7 +108,7 @@ export class KvAccount extends pulumi.CustomResource {
  */
 export interface KvAccountState {
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -30,7 +30,13 @@ namespace Pulumi.AliCloud.Quotas
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new AliCloud.Quotas.QuotaApplication("default", new()
+    ///     var @default = AliCloud.Quotas.GetQuotas.Invoke(new()
+    ///     {
+    ///         ProductCode = "gws",
+    ///         QuotaActionCode = "q_desktop-count",
+    ///     });
+    /// 
+    ///     var defaultQuotaApplication = new AliCloud.Quotas.QuotaApplication("default", new()
     ///     {
     ///         QuotaActionCode = "q_desktop-count",
     ///         ProductCode = "gws",
@@ -44,8 +50,8 @@ namespace Pulumi.AliCloud.Quotas
     ///                 Value = "cn-hangzhou",
     ///             },
     ///         },
-    ///         DesireValue = 1001.0,
-    ///         Reason = "测试",
+    ///         DesireValue = Output.Create(@default.Apply(@default =&gt; @default.Apply(getQuotasResult =&gt; getQuotasResult.Quotas[0]?.ApplicableRanges[0]))).Apply(x =&gt; double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+    ///         Reason = "test",
     ///         EnvLanguage = "zh",
     ///     });
     /// 
@@ -70,27 +76,27 @@ namespace Pulumi.AliCloud.Quotas
     public partial class QuotaApplication : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The approve value of the quota application.
+        /// (String) The approve value of the quota application.
         /// </summary>
         [Output("approveValue")]
         public Output<string> ApproveValue { get; private set; } = null!;
 
         /// <summary>
         /// This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-        /// - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-        /// - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        /// - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+        /// - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         /// </summary>
         [Output("auditMode")]
         public Output<string> AuditMode { get; private set; } = null!;
 
         /// <summary>
-        /// The audit reason.
+        /// (String) The audit reason.
         /// </summary>
         [Output("auditReason")]
         public Output<string> AuditReason { get; private set; } = null!;
 
         /// <summary>
-        /// Resource attribute field representing creation time.
+        /// (String) Resource attribute field representing creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -115,8 +121,6 @@ namespace Pulumi.AliCloud.Quotas
 
         /// <summary>
         /// The language of the quota alert notification. Value:
-        /// - zh (default): Chinese.
-        /// - en: English.
         /// </summary>
         [Output("envLanguage")]
         public Output<string?> EnvLanguage { get; private set; } = null!;
@@ -128,13 +132,13 @@ namespace Pulumi.AliCloud.Quotas
         public Output<string?> ExpireTime { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+        /// Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
         /// </summary>
         [Output("noticeType")]
         public Output<int> NoticeType { get; private set; } = null!;
 
         /// <summary>
-        /// The product code.
+        /// The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         /// </summary>
         [Output("productCode")]
         public Output<string> ProductCode { get; private set; } = null!;
@@ -146,7 +150,7 @@ namespace Pulumi.AliCloud.Quotas
         public Output<string> QuotaActionCode { get; private set; } = null!;
 
         /// <summary>
-        /// The quota type.
+        /// The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
         /// - CommonQuota (default): Generic quota.
         /// - FlowControl:API rate quota.
         /// - WhiteListLabel: Equity quota.
@@ -155,19 +159,19 @@ namespace Pulumi.AliCloud.Quotas
         public Output<string?> QuotaCategory { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the quota application.
+        /// (String) The description of the quota application.
         /// </summary>
         [Output("quotaDescription")]
         public Output<string> QuotaDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the quota application.
+        /// (String) The name of the quota application.
         /// </summary>
         [Output("quotaName")]
         public Output<string> QuotaName { get; private set; } = null!;
 
         /// <summary>
-        /// The unit of the quota application.
+        /// (String) The unit of the quota application.
         /// </summary>
         [Output("quotaUnit")]
         public Output<string> QuotaUnit { get; private set; } = null!;
@@ -179,7 +183,7 @@ namespace Pulumi.AliCloud.Quotas
         public Output<string> Reason { get; private set; } = null!;
 
         /// <summary>
-        /// Application Status:
+        /// (String) Application Status:
         /// - Disagree: reject.
         /// - Agree: Approved.
         /// - Process: under review.
@@ -236,8 +240,8 @@ namespace Pulumi.AliCloud.Quotas
     {
         /// <summary>
         /// This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-        /// - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-        /// - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        /// - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+        /// - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         /// </summary>
         [Input("auditMode")]
         public Input<string>? AuditMode { get; set; }
@@ -268,8 +272,6 @@ namespace Pulumi.AliCloud.Quotas
 
         /// <summary>
         /// The language of the quota alert notification. Value:
-        /// - zh (default): Chinese.
-        /// - en: English.
         /// </summary>
         [Input("envLanguage")]
         public Input<string>? EnvLanguage { get; set; }
@@ -281,13 +283,13 @@ namespace Pulumi.AliCloud.Quotas
         public Input<string>? ExpireTime { get; set; }
 
         /// <summary>
-        /// Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+        /// Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
         /// </summary>
         [Input("noticeType")]
         public Input<int>? NoticeType { get; set; }
 
         /// <summary>
-        /// The product code.
+        /// The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         /// </summary>
         [Input("productCode", required: true)]
         public Input<string> ProductCode { get; set; } = null!;
@@ -299,7 +301,7 @@ namespace Pulumi.AliCloud.Quotas
         public Input<string> QuotaActionCode { get; set; } = null!;
 
         /// <summary>
-        /// The quota type.
+        /// The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
         /// - CommonQuota (default): Generic quota.
         /// - FlowControl:API rate quota.
         /// - WhiteListLabel: Equity quota.
@@ -322,27 +324,27 @@ namespace Pulumi.AliCloud.Quotas
     public sealed class QuotaApplicationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The approve value of the quota application.
+        /// (String) The approve value of the quota application.
         /// </summary>
         [Input("approveValue")]
         public Input<string>? ApproveValue { get; set; }
 
         /// <summary>
         /// This parameter is discontinued and is not recommended. The mode in which you want the application to be reviewed. Valid values:
-        /// - Sync: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
-        /// - Async: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
+        /// - `Sync`: The application is reviewed in a synchronous manner. Quota Center automatically reviews the application. The result is returned immediately after you submit the application. However, the chance of an approval for an application that is reviewed in Sync mode is lower than the chance of an approval for an application that is reviewed in Async mode. The validity period of the new quota value is 1 hour.
+        /// - `Async`: The application is reviewed in an asynchronous manner. An Alibaba Cloud support engineer reviews the application. The chance of an approval for an application that is reviewed in Async mode is higher than the chance of an approval for an application that is reviewed in Sync mode. The validity period of the new quota value is one month.
         /// </summary>
         [Input("auditMode")]
         public Input<string>? AuditMode { get; set; }
 
         /// <summary>
-        /// The audit reason.
+        /// (String) The audit reason.
         /// </summary>
         [Input("auditReason")]
         public Input<string>? AuditReason { get; set; }
 
         /// <summary>
-        /// Resource attribute field representing creation time.
+        /// (String) Resource attribute field representing creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -373,8 +375,6 @@ namespace Pulumi.AliCloud.Quotas
 
         /// <summary>
         /// The language of the quota alert notification. Value:
-        /// - zh (default): Chinese.
-        /// - en: English.
         /// </summary>
         [Input("envLanguage")]
         public Input<string>? EnvLanguage { get; set; }
@@ -386,13 +386,13 @@ namespace Pulumi.AliCloud.Quotas
         public Input<string>? ExpireTime { get; set; }
 
         /// <summary>
-        /// Specifies whether to send a notification about the application result. Valid values:0: sends a notification about the application result.3: A notification about the application result is sent.
+        /// Specifies whether to send a notification about the application result. Valid values: `0` (the application result is not notified) and `3` (a notification about the application result is sent).
         /// </summary>
         [Input("noticeType")]
         public Input<int>? NoticeType { get; set; }
 
         /// <summary>
-        /// The product code.
+        /// The product code. You can call the [ListProductQuotas](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotas) operation and use the value of `ProductCode` in the response, or call the [ListProducts](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProducts) operation to query the product codes of all Alibaba Cloud services.
         /// </summary>
         [Input("productCode")]
         public Input<string>? ProductCode { get; set; }
@@ -404,7 +404,7 @@ namespace Pulumi.AliCloud.Quotas
         public Input<string>? QuotaActionCode { get; set; }
 
         /// <summary>
-        /// The quota type.
+        /// The quota type. Valid values: `CommonQuota`, `FlowControl`, `WhiteListLabel`.
         /// - CommonQuota (default): Generic quota.
         /// - FlowControl:API rate quota.
         /// - WhiteListLabel: Equity quota.
@@ -413,19 +413,19 @@ namespace Pulumi.AliCloud.Quotas
         public Input<string>? QuotaCategory { get; set; }
 
         /// <summary>
-        /// The description of the quota application.
+        /// (String) The description of the quota application.
         /// </summary>
         [Input("quotaDescription")]
         public Input<string>? QuotaDescription { get; set; }
 
         /// <summary>
-        /// The name of the quota application.
+        /// (String) The name of the quota application.
         /// </summary>
         [Input("quotaName")]
         public Input<string>? QuotaName { get; set; }
 
         /// <summary>
-        /// The unit of the quota application.
+        /// (String) The unit of the quota application.
         /// </summary>
         [Input("quotaUnit")]
         public Input<string>? QuotaUnit { get; set; }
@@ -437,7 +437,7 @@ namespace Pulumi.AliCloud.Quotas
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// Application Status:
+        /// (String) Application Status:
         /// - Disagree: reject.
         /// - Agree: Approved.
         /// - Process: under review.

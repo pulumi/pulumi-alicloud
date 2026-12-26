@@ -226,15 +226,15 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetCustomRoutingEndpointsResult
     {
         /// <summary>
-        /// The ID of the GA instance with which the endpoint is associated.
+        /// (String) The ID of the GA instance with which the endpoint is associated.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// A list of Custom Routing Endpoints. Each element contains the following attributes:
+        /// A list of Custom Routing Endpoints.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCustomRoutingEndpointsCustomRoutingEndpointResult> CustomRoutingEndpoints;
         /// <summary>
-        /// The ID of the Custom Routing Endpoint Group.
+        /// (String) The ID of the Custom Routing Endpoint Group.
         /// </summary>
         public readonly string? EndpointGroupId;
         /// <summary>
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.Ga
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the listener with which the endpoint is associated.
+        /// (String) The ID of the listener with which the endpoint is associated.
         /// </summary>
         public readonly string? ListenerId;
         public readonly string? OutputFile;

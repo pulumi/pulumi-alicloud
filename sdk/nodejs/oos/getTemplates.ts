@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in v1.92.0+.
+ * > **NOTE:** Available since v1.92.0.
  *
  * ## Example Usage
  *
@@ -56,7 +56,13 @@ export function getTemplates(args?: GetTemplatesArgs, opts?: pulumi.InvokeOption
  */
 export interface GetTemplatesArgs {
     /**
-     * The category of template.
+     * The category of template. Supported values:
+     * - `TimerTrigger`: Timer trigger template.
+     * - `EventTrigger`: Event trigger template.
+     * - `AlarmTrigger`: Alarm trigger template.
+     * - `Other`: Other template.
+     *
+     * > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
      */
     category?: string;
     /**
@@ -76,11 +82,11 @@ export interface GetTemplatesArgs {
      */
     hasTrigger?: boolean;
     /**
-     * A list of OOS Template ids. Each element in the list is same as template_name.
+     * A list of OOS Template ids. Each element in the list is same as `templateName`.
      */
     ids?: string[];
     /**
-     * A regex string to filter the results by the template_name.
+     * A regex string to filter the results by the `templateName`.
      */
     nameRegex?: string;
     /**
@@ -108,7 +114,10 @@ export interface GetTemplatesArgs {
      */
     templateFormat?: string;
     /**
-     * The type of OOS Template.
+     * The type of OOS template. Supported values:
+     * - `Automation`: Automation template.
+     * - `State`: Configuration list (State) template.
+     * - `Package`: Package template.
      */
     templateType?: string;
 }
@@ -117,40 +126,64 @@ export interface GetTemplatesArgs {
  * A collection of values returned by getTemplates.
  */
 export interface GetTemplatesResult {
+    /**
+     * (String) The category of the template.
+     */
     readonly category?: string;
+    /**
+     * (String) The user who created the template.
+     */
     readonly createdBy?: string;
+    /**
+     * (String) The time when the template was created.
+     */
     readonly createdDate?: string;
     readonly createdDateAfter?: string;
+    /**
+     * (Bool) Whether the template has a trigger.
+     */
     readonly hasTrigger?: boolean;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     /**
-     * A list of OOS Template ids. Each element in the list is same as template_name.
+     * (List) A list of OOS Template ids. Each element in the list is same as `templateName`.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * (Available in v1.114.0+) A list of OOS Template names.
+     * (List, Available in v1.114.0+) A list of OOS Template names.
      */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The sharing type of the template.
+     */
     readonly shareType?: string;
     readonly sortField?: string;
     readonly sortOrder?: string;
+    /**
+     * (Map) The tag of the resource.
+     */
     readonly tags?: {[key: string]: string};
+    /**
+     * (String) The format of the template.
+     */
     readonly templateFormat?: string;
+    /**
+     * (String) The type of the OOS Template.
+     */
     readonly templateType?: string;
     /**
-     * A list of OOS Templates. Each element contains the following attributes:
+     * A list of OOS Templates.
      */
     readonly templates: outputs.oos.GetTemplatesTemplate[];
 }
 /**
  * This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in v1.92.0+.
+ * > **NOTE:** Available since v1.92.0.
  *
  * ## Example Usage
  *
@@ -197,7 +230,13 @@ export function getTemplatesOutput(args?: GetTemplatesOutputArgs, opts?: pulumi.
  */
 export interface GetTemplatesOutputArgs {
     /**
-     * The category of template.
+     * The category of template. Supported values:
+     * - `TimerTrigger`: Timer trigger template.
+     * - `EventTrigger`: Event trigger template.
+     * - `AlarmTrigger`: Alarm trigger template.
+     * - `Other`: Other template.
+     *
+     * > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
      */
     category?: pulumi.Input<string | undefined>;
     /**
@@ -217,11 +256,11 @@ export interface GetTemplatesOutputArgs {
      */
     hasTrigger?: pulumi.Input<boolean | undefined>;
     /**
-     * A list of OOS Template ids. Each element in the list is same as template_name.
+     * A list of OOS Template ids. Each element in the list is same as `templateName`.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A regex string to filter the results by the template_name.
+     * A regex string to filter the results by the `templateName`.
      */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
@@ -249,7 +288,10 @@ export interface GetTemplatesOutputArgs {
      */
     templateFormat?: pulumi.Input<string | undefined>;
     /**
-     * The type of OOS Template.
+     * The type of OOS template. Supported values:
+     * - `Automation`: Automation template.
+     * - `State`: Configuration list (State) template.
+     * - `Package`: Package template.
      */
     templateType?: pulumi.Input<string | undefined>;
 }

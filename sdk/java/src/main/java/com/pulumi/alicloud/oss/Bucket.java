@@ -459,7 +459,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * Set bucket policy
+ * Set a bucket policy that grants the current Alibaba Cloud account read access to objects under `reports/`.
  * 
  * <pre>
  * {@code
@@ -470,10 +470,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.random.Integer;
  * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.BucketAcl;
  * import com.pulumi.alicloud.oss.BucketAclArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -481,28 +483,33 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var default_ = new Integer("default", IntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
+ *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+ * 
+ *         final var bucketName = String.format("example-policy-%s", default_.get("result"));
+ * 
  *         var bucket_policy = new Bucket("bucket-policy", BucketArgs.builder()
- *             .bucket(String.format("example-policy-%s", default_.get("result")))
- *             .policy("""
- *   }{&#92;{@code "Statement}&#92;{@code ":
- *       [}{&#92;{@code "Action}&#92;{@code ":
- *           [}&#92;{@code "oss:PutObject}&#92;{@code ", }&#92;{@code "oss:GetObject}&#92;{@code ", }&#92;{@code "oss:DeleteBucket}&#92;{@code "],
- *         }&#92;{@code "Effect}&#92;{@code ":}&#92;{@code "Allow}&#92;{@code ",
- *         }&#92;{@code "Resource}&#92;{@code ":
- *             [}&#92;{@code "acs:oss:*:*:*}&#92;{@code "]}}{@code ],
- *    }&#92;{@code "Version}&#92;{@code ":}&#92;{@code "1}&#92;{@code "}}{@code
- *             """)
+ *             .bucket(bucketName)
+ *             .policy(serializeJson(
+ *                 jsonObject(
+ *                     jsonProperty("Version", "1"),
+ *                     jsonProperty("Statement", jsonArray(jsonObject(
+ *                         jsonProperty("Effect", "Allow"),
+ *                         jsonProperty("Principal", jsonArray(current.id())),
+ *                         jsonProperty("Action", jsonArray("oss:GetObject")),
+ *                         jsonProperty("Resource", jsonArray(String.format("acs:oss:*:%s:%s/reports/*", current.id(),bucketName)))
+ *                     )))
+ *                 )))
  *             .build());
  * 
  *         var defaultBucketAcl = new BucketAcl("defaultBucketAcl", BucketAclArgs.builder()
@@ -510,8 +517,8 @@ import javax.annotation.Nullable;
  *             .acl("private")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -969,7 +976,7 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return this.accessMonitor;
     }
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be &#34;private&#34;, &#34;public-read&#34; and &#34;public-read-write&#34;. This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be &#34;private&#34;, &#34;public-read&#34; and &#34;public-read-write&#34;. This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
      * 
      * @deprecated Field &#39;acl&#39; has been deprecated since provider version 1.220.0. New resource &#39;alicloud_oss_bucket_acl&#39; instead.
      * 
@@ -979,7 +986,7 @@ public class Bucket extends com.pulumi.resources.CustomResource {
     private Output<String> acl;
 
     /**
-     * @return The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be &#34;private&#34;, &#34;public-read&#34; and &#34;public-read-write&#34;. This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
+     * @return The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be &#34;private&#34;, &#34;public-read&#34; and &#34;public-read-write&#34;. This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead. Valid values: `private`, `public-read`, `public-read-write`.
      * 
      */
     public Output<String> acl() {
@@ -1014,70 +1021,70 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.corsRules);
     }
     /**
-     * The creation date of the bucket.
+     * (String) The creation date of the bucket.
      * 
      */
     @Export(name="creationDate", refs={String.class}, tree="[0]")
     private Output<String> creationDate;
 
     /**
-     * @return The creation date of the bucket.
+     * @return (String) The creation date of the bucket.
      * 
      */
     public Output<String> creationDate() {
         return this.creationDate;
     }
     /**
-     * The extranet access endpoint of the bucket.
+     * (String) The extranet access endpoint of the bucket.
      * 
      */
     @Export(name="extranetEndpoint", refs={String.class}, tree="[0]")
     private Output<String> extranetEndpoint;
 
     /**
-     * @return The extranet access endpoint of the bucket.
+     * @return (String) The extranet access endpoint of the bucket.
      * 
      */
     public Output<String> extranetEndpoint() {
         return this.extranetEndpoint;
     }
     /**
-     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to &#34;false&#34;.
+     * A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
      * 
      */
     @Export(name="forceDestroy", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> forceDestroy;
 
     /**
-     * @return A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to &#34;false&#34;.
+     * @return A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Defaults to `false`.
      * 
      */
     public Output<Optional<Boolean>> forceDestroy() {
         return Codegen.optional(this.forceDestroy);
     }
     /**
-     * The intranet access endpoint of the bucket.
+     * (String) The intranet access endpoint of the bucket.
      * 
      */
     @Export(name="intranetEndpoint", refs={String.class}, tree="[0]")
     private Output<String> intranetEndpoint;
 
     /**
-     * @return The intranet access endpoint of the bucket.
+     * @return (String) The intranet access endpoint of the bucket.
      * 
      */
     public Output<String> intranetEndpoint() {
         return this.intranetEndpoint;
     }
     /**
-     * A boolean that indicates lifecycle rules allow prefix overlap.
+     * A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
      * 
      */
     @Export(name="lifecycleRuleAllowSameActionOverlap", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> lifecycleRuleAllowSameActionOverlap;
 
     /**
-     * @return A boolean that indicates lifecycle rules allow prefix overlap.
+     * @return A boolean that indicates lifecycle rules allow prefix overlap. Default Value: `false`.
      * 
      */
     public Output<Optional<Boolean>> lifecycleRuleAllowSameActionOverlap() {
@@ -1098,14 +1105,14 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.lifecycleRules);
     }
     /**
-     * The location of the bucket.
+     * (String) The location of the bucket.
      * 
      */
     @Export(name="location", refs={String.class}, tree="[0]")
     private Output<String> location;
 
     /**
-     * @return The location of the bucket.
+     * @return (String) The location of the bucket.
      * 
      */
     public Output<String> location() {
@@ -1143,56 +1150,56 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.loggingIsenable);
     }
     /**
-     * The bucket owner.
+     * (String) The bucket owner.
      * 
      */
     @Export(name="owner", refs={String.class}, tree="[0]")
     private Output<String> owner;
 
     /**
-     * @return The bucket owner.
+     * @return (String) The bucket owner.
      * 
      */
     public Output<String> owner() {
         return this.owner;
     }
     /**
-     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+     * Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
      * 
      */
     @Export(name="policy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> policy;
 
     /**
-     * @return Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketPolicy` instead.
+     * @return Json format text of bucket policy [bucket policy management](https://www.alibabacloud.com/help/doc-detail/100680.htm).
      * 
      */
     public Output<Optional<String>> policy() {
         return Codegen.optional(this.policy);
     }
     /**
-     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be &#34;LRS&#34;, and &#34;ZRS&#34;. Defaults to &#34;LRS&#34;.
+     * The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be &#34;LRS&#34;, and &#34;ZRS&#34;. Defaults to `LRS`.
      * 
      */
     @Export(name="redundancyType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> redundancyType;
 
     /**
-     * @return The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be &#34;LRS&#34;, and &#34;ZRS&#34;. Defaults to &#34;LRS&#34;.
+     * @return The [redundancy type](https://www.alibabacloud.com/help/doc-detail/90589.htm) to enable. Can be &#34;LRS&#34;, and &#34;ZRS&#34;. Defaults to `LRS`.
      * 
      */
     public Output<Optional<String>> redundancyType() {
         return Codegen.optional(this.redundancyType);
     }
     /**
-     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `refererConfig` below.
+     * The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `refererConfig` below.
      * 
      */
     @Export(name="refererConfig", refs={BucketRefererConfig.class}, tree="[0]")
     private Output</* @Nullable */ BucketRefererConfig> refererConfig;
 
     /**
-     * @return The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketReferer` instead. See `refererConfig` below.
+     * @return The configuration of [referer](https://www.alibabacloud.com/help/doc-detail/31901.htm). See `refererConfig` below.
      * 
      */
     public Output<Optional<BucketRefererConfig>> refererConfig() {
@@ -1227,14 +1234,14 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serverSideEncryptionRule);
     }
     /**
-     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to &#34;Standard&#34;. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
+     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to `Standard`. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
      * 
      */
     @Export(name="storageClass", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> storageClass;
 
     /**
-     * @return The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to &#34;Standard&#34;. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
+     * @return The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to `Standard`. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
      * 
      */
     public Output<Optional<String>> storageClass() {

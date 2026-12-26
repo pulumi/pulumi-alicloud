@@ -133,7 +133,9 @@ import (
 type UserPermission struct {
 	pulumi.CustomResourceState
 
-	// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+	// List of permissions.
+	//
+	// > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
 	Permissions UserPermissionPermissionArrayOutput `pulumi:"permissions"`
 	// The configuration of the Load Balancer. See the following `Block loadBalancer`.
 	SubAccountUserId pulumi.StringOutput `pulumi:"subAccountUserId"`
@@ -172,14 +174,18 @@ func GetUserPermission(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering UserPermission resources.
 type userPermissionState struct {
-	// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+	// List of permissions.
+	//
+	// > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
 	Permissions []UserPermissionPermission `pulumi:"permissions"`
 	// The configuration of the Load Balancer. See the following `Block loadBalancer`.
 	SubAccountUserId *string `pulumi:"subAccountUserId"`
 }
 
 type UserPermissionState struct {
-	// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+	// List of permissions.
+	//
+	// > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
 	Permissions UserPermissionPermissionArrayInput
 	// The configuration of the Load Balancer. See the following `Block loadBalancer`.
 	SubAccountUserId pulumi.StringPtrInput
@@ -196,7 +202,9 @@ func UserPermissionExists(ctx *pulumi.Context,
 }
 
 type userPermissionArgs struct {
-	// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+	// List of permissions.
+	//
+	// > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
 	Permissions []UserPermissionPermission `pulumi:"permissions"`
 	// The configuration of the Load Balancer. See the following `Block loadBalancer`.
 	SubAccountUserId string `pulumi:"subAccountUserId"`
@@ -204,7 +212,9 @@ type userPermissionArgs struct {
 
 // The set of arguments for constructing a UserPermission resource.
 type UserPermissionArgs struct {
-	// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+	// List of permissions.
+	//
+	// > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
 	Permissions UserPermissionPermissionArrayInput
 	// The configuration of the Load Balancer. See the following `Block loadBalancer`.
 	SubAccountUserId pulumi.StringInput
@@ -297,7 +307,9 @@ func (o UserPermissionOutput) ToUserPermissionOutputWithContext(ctx context.Cont
 	return o
 }
 
-// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+// List of permissions.
+//
+// > **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
 func (o UserPermissionOutput) Permissions() UserPermissionPermissionArrayOutput {
 	return o.ApplyT(func(v *UserPermission) UserPermissionPermissionArrayOutput { return v.Permissions }).(UserPermissionPermissionArrayOutput)
 }

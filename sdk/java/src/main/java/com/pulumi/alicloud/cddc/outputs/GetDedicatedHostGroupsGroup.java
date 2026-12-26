@@ -16,32 +16,32 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedHostGroupsGroup {
     /**
-     * @return The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
+     * @return (String) The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
      * 
      */
     private String allocationPolicy;
     /**
-     * @return The Bastion Instance id of the Dedicated Host Group.
+     * @return (String) The Bastion Instance id of the Dedicated Host Group.
      * 
      */
     private String bastionInstanceId;
     /**
-     * @return The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: 100 to 300. Default value: 200.
+     * @return (Float) The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     private Double cpuAllocateRation;
     /**
-     * @return The CPU Allocated Amount of the Dedicated Host Group.
+     * @return (Float) The CPU Allocated Amount of the Dedicated Host Group.
      * 
      */
     private Double cpuAllocatedAmount;
     /**
-     * @return The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * @return (Int) The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     private Integer cpuAllocationRatio;
     /**
-     * @return The Created Time of the Dedicated Host Group.
+     * @return (String) The Created Time of the Dedicated Host Group.
      * 
      */
     private String createTime;
@@ -51,149 +51,149 @@ public final class GetDedicatedHostGroupsGroup {
      */
     private List<GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostType> dedicatedHostCountGroupByHostTypes;
     /**
-     * @return The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
+     * @return (String) The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
      * 
      */
     private String dedicatedHostGroupDesc;
     /**
-     * @return Dedicated Host Group ID.
+     * @return (String) Dedicated Host Group ID.
      * 
      */
     private String dedicatedHostGroupId;
     /**
-     * @return The Deployment Type of the Dedicated Host Group.
+     * @return (String) The Deployment Type of the Dedicated Host Group.
      * 
      */
     private String deployType;
     /**
-     * @return The storage overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * @return (Float) The storage overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     private Double diskAllocateRation;
     /**
-     * @return The Disk Allocated Amount of the Dedicated Host Group.
+     * @return (Float) The Disk Allocated Amount of the Dedicated Host Group.
      * 
      */
     private Double diskAllocatedAmount;
     /**
-     * @return The Disk Allocation Ratio of the Dedicated Host Group.
+     * @return (Int) The Disk Allocation Ratio of the Dedicated Host Group.
      * 
      */
     private Integer diskAllocationRatio;
     /**
-     * @return The DiskUsedAmount of the Dedicated Host Group.
+     * @return (Float) The DiskUsedAmount of the Dedicated Host Group.
      * 
      */
     private Double diskUsedAmount;
     /**
-     * @return The DiskUtility of the Dedicated Host Group.
+     * @return (Float) The DiskUtility of the Dedicated Host Group.
      * 
      */
     private Double diskUtility;
     /**
-     * @return Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
+     * @return Database Engine Type. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
      * 
      */
     private String engine;
     /**
-     * @return The Total Host Number  of the Dedicated Host Group.
+     * @return (Int) The Total Host Number  of the Dedicated Host Group.
      * 
      */
     private Integer hostNumber;
     /**
-     * @return The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
+     * @return (String) The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
      * 
      */
     private String hostReplacePolicy;
     /**
-     * @return The ID of the Dedicated Host Group.
+     * @return (String) The ID of the Dedicated Host Group.
      * 
      */
     private String id;
     /**
-     * @return The Total Instance Number of the Dedicated Host Group.
+     * @return (Int) The Total Instance Number of the Dedicated Host Group.
      * 
      */
     private Integer instanceNumber;
     /**
-     * @return The maximum memory usage of each host in the dedicated cluster.Valid values: 0 to 90. Default value: 90.
+     * @return (Float) The maximum memory usage of each host in the dedicated cluster.Valid values: `0` to `90`. Default value: `90`.
      * 
      */
     private Double memAllocateRation;
     /**
-     * @return The MemAllocatedAmount of the Dedicated Host Group.
+     * @return (Float) The MemAllocatedAmount of the Dedicated Host Group.
      * 
      */
     private Double memAllocatedAmount;
     /**
-     * @return The Memory Allocation Ratio of the Dedicated Host Group.
+     * @return (Int) The Memory Allocation Ratio of the Dedicated Host Group.
      * 
      */
     private Integer memAllocationRatio;
     /**
-     * @return The MemUsedAmount of the Dedicated Host Group.
+     * @return (Float) The MemUsedAmount of the Dedicated Host Group.
      * 
      */
     private Double memUsedAmount;
     /**
-     * @return The Mem Utility of the Dedicated Host Group.
+     * @return (Float) The Mem Utility of the Dedicated Host Group.
      * 
      */
     private Double memUtility;
     /**
-     * @return The Text of the Dedicated Host Group.
+     * @return (String) The Text of the Dedicated Host Group.
      * 
      */
     private String text;
     /**
-     * @return The virtual private cloud (VPC) ID of the dedicated cluster.
+     * @return (String) The virtual private cloud (VPC) ID of the dedicated cluster.
      * 
      */
     private String vpcId;
     /**
-     * @return The ZoneIDList of the Dedicated Host Group.
+     * @return (List) The list of zone IDs of the Dedicated Host Group.
      * 
      */
     private List<GetDedicatedHostGroupsGroupZoneIdList> zoneIdLists;
 
     private GetDedicatedHostGroupsGroup() {}
     /**
-     * @return The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
+     * @return (String) The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
      * 
      */
     public String allocationPolicy() {
         return this.allocationPolicy;
     }
     /**
-     * @return The Bastion Instance id of the Dedicated Host Group.
+     * @return (String) The Bastion Instance id of the Dedicated Host Group.
      * 
      */
     public String bastionInstanceId() {
         return this.bastionInstanceId;
     }
     /**
-     * @return The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: 100 to 300. Default value: 200.
+     * @return (Float) The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     public Double cpuAllocateRation() {
         return this.cpuAllocateRation;
     }
     /**
-     * @return The CPU Allocated Amount of the Dedicated Host Group.
+     * @return (Float) The CPU Allocated Amount of the Dedicated Host Group.
      * 
      */
     public Double cpuAllocatedAmount() {
         return this.cpuAllocatedAmount;
     }
     /**
-     * @return The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * @return (Int) The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     public Integer cpuAllocationRatio() {
         return this.cpuAllocationRatio;
     }
     /**
-     * @return The Created Time of the Dedicated Host Group.
+     * @return (String) The Created Time of the Dedicated Host Group.
      * 
      */
     public String createTime() {
@@ -207,147 +207,147 @@ public final class GetDedicatedHostGroupsGroup {
         return this.dedicatedHostCountGroupByHostTypes;
     }
     /**
-     * @return The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
+     * @return (String) The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
      * 
      */
     public String dedicatedHostGroupDesc() {
         return this.dedicatedHostGroupDesc;
     }
     /**
-     * @return Dedicated Host Group ID.
+     * @return (String) Dedicated Host Group ID.
      * 
      */
     public String dedicatedHostGroupId() {
         return this.dedicatedHostGroupId;
     }
     /**
-     * @return The Deployment Type of the Dedicated Host Group.
+     * @return (String) The Deployment Type of the Dedicated Host Group.
      * 
      */
     public String deployType() {
         return this.deployType;
     }
     /**
-     * @return The storage overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * @return (Float) The storage overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     public Double diskAllocateRation() {
         return this.diskAllocateRation;
     }
     /**
-     * @return The Disk Allocated Amount of the Dedicated Host Group.
+     * @return (Float) The Disk Allocated Amount of the Dedicated Host Group.
      * 
      */
     public Double diskAllocatedAmount() {
         return this.diskAllocatedAmount;
     }
     /**
-     * @return The Disk Allocation Ratio of the Dedicated Host Group.
+     * @return (Int) The Disk Allocation Ratio of the Dedicated Host Group.
      * 
      */
     public Integer diskAllocationRatio() {
         return this.diskAllocationRatio;
     }
     /**
-     * @return The DiskUsedAmount of the Dedicated Host Group.
+     * @return (Float) The DiskUsedAmount of the Dedicated Host Group.
      * 
      */
     public Double diskUsedAmount() {
         return this.diskUsedAmount;
     }
     /**
-     * @return The DiskUtility of the Dedicated Host Group.
+     * @return (Float) The DiskUtility of the Dedicated Host Group.
      * 
      */
     public Double diskUtility() {
         return this.diskUtility;
     }
     /**
-     * @return Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
+     * @return Database Engine Type. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The Total Host Number  of the Dedicated Host Group.
+     * @return (Int) The Total Host Number  of the Dedicated Host Group.
      * 
      */
     public Integer hostNumber() {
         return this.hostNumber;
     }
     /**
-     * @return The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
+     * @return (String) The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
      * 
      */
     public String hostReplacePolicy() {
         return this.hostReplacePolicy;
     }
     /**
-     * @return The ID of the Dedicated Host Group.
+     * @return (String) The ID of the Dedicated Host Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Total Instance Number of the Dedicated Host Group.
+     * @return (Int) The Total Instance Number of the Dedicated Host Group.
      * 
      */
     public Integer instanceNumber() {
         return this.instanceNumber;
     }
     /**
-     * @return The maximum memory usage of each host in the dedicated cluster.Valid values: 0 to 90. Default value: 90.
+     * @return (Float) The maximum memory usage of each host in the dedicated cluster.Valid values: `0` to `90`. Default value: `90`.
      * 
      */
     public Double memAllocateRation() {
         return this.memAllocateRation;
     }
     /**
-     * @return The MemAllocatedAmount of the Dedicated Host Group.
+     * @return (Float) The MemAllocatedAmount of the Dedicated Host Group.
      * 
      */
     public Double memAllocatedAmount() {
         return this.memAllocatedAmount;
     }
     /**
-     * @return The Memory Allocation Ratio of the Dedicated Host Group.
+     * @return (Int) The Memory Allocation Ratio of the Dedicated Host Group.
      * 
      */
     public Integer memAllocationRatio() {
         return this.memAllocationRatio;
     }
     /**
-     * @return The MemUsedAmount of the Dedicated Host Group.
+     * @return (Float) The MemUsedAmount of the Dedicated Host Group.
      * 
      */
     public Double memUsedAmount() {
         return this.memUsedAmount;
     }
     /**
-     * @return The Mem Utility of the Dedicated Host Group.
+     * @return (Float) The Mem Utility of the Dedicated Host Group.
      * 
      */
     public Double memUtility() {
         return this.memUtility;
     }
     /**
-     * @return The Text of the Dedicated Host Group.
+     * @return (String) The Text of the Dedicated Host Group.
      * 
      */
     public String text() {
         return this.text;
     }
     /**
-     * @return The virtual private cloud (VPC) ID of the dedicated cluster.
+     * @return (String) The virtual private cloud (VPC) ID of the dedicated cluster.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ZoneIDList of the Dedicated Host Group.
+     * @return (List) The list of zone IDs of the Dedicated Host Group.
      * 
      */
     public List<GetDedicatedHostGroupsGroupZoneIdList> zoneIdLists() {

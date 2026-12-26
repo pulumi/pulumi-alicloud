@@ -97,21 +97,21 @@ type GetIpamIpamsArgs struct {
 type GetIpamIpamsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Ipam IDs.
+	// (List) A list of Ipam IDs.
 	Ids []string `pulumi:"ids"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	IpamId *string `pulumi:"ipamId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	IpamName *string `pulumi:"ipamName"`
-	// A list of Ipam Entries. Each element contains the following attributes:
+	// A list of Ipam Entries.
 	Ipams     []GetIpamIpamsIpam `pulumi:"ipams"`
 	NameRegex *string            `pulumi:"nameRegex"`
-	// A list of name of Ipams.
+	// (List) A list of name of Ipams.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The tag of the resource.
+	// (Map) The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -162,22 +162,22 @@ func (o GetIpamIpamsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Ipam IDs.
+// (List) A list of Ipam IDs.
 func (o GetIpamIpamsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetIpamIpamsResultOutput) IpamId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) *string { return v.IpamId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetIpamIpamsResultOutput) IpamName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) *string { return v.IpamName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ipam Entries. Each element contains the following attributes:
+// A list of Ipam Entries.
 func (o GetIpamIpamsResultOutput) Ipams() GetIpamIpamsIpamArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) []GetIpamIpamsIpam { return v.Ipams }).(GetIpamIpamsIpamArrayOutput)
 }
@@ -186,7 +186,7 @@ func (o GetIpamIpamsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Ipams.
+// (List) A list of name of Ipams.
 func (o GetIpamIpamsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -195,12 +195,12 @@ func (o GetIpamIpamsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetIpamIpamsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The tag of the resource.
+// (Map) The tag of the resource.
 func (o GetIpamIpamsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetIpamIpamsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

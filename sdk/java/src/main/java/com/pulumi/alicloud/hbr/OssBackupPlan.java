@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.131.0.
  * 
- * &gt; **NOTE:** Deprecated since v1.249.0.
+ * &gt; **DEPRECATED:** Deprecated since v1.249.0.
  * 
  * &gt; **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource alicloud.hbr.Policy and alicloud_hbr_policy_binding.
  * 

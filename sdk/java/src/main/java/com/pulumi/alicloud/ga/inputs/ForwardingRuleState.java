@@ -35,14 +35,14 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The ID of the Forwarding Rule.
+     * (String) The ID of the Forwarding Rule.
      * 
      */
     @Import(name="forwardingRuleId")
     private @Nullable Output<String> forwardingRuleId;
 
     /**
-     * @return The ID of the Forwarding Rule.
+     * @return (String) The ID of the Forwarding Rule.
      * 
      */
     public Optional<Output<String>> forwardingRuleId() {
@@ -65,14 +65,14 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of the Forwarding Rule.
+     * (String) The status of the Forwarding Rule.
      * 
      */
     @Import(name="forwardingRuleStatus")
     private @Nullable Output<String> forwardingRuleStatus;
 
     /**
-     * @return The status of the Forwarding Rule.
+     * @return (String) The status of the Forwarding Rule.
      * 
      */
     public Optional<Output<String>> forwardingRuleStatus() {
@@ -95,14 +95,14 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Forwarding policy priority.
+     * Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return Forwarding policy priority.
+     * @return Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -192,7 +192,7 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param forwardingRuleId The ID of the Forwarding Rule.
+         * @param forwardingRuleId (String) The ID of the Forwarding Rule.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param forwardingRuleId The ID of the Forwarding Rule.
+         * @param forwardingRuleId (String) The ID of the Forwarding Rule.
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param forwardingRuleStatus The status of the Forwarding Rule.
+         * @param forwardingRuleStatus (String) The status of the Forwarding Rule.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param forwardingRuleStatus The status of the Forwarding Rule.
+         * @param forwardingRuleStatus (String) The status of the Forwarding Rule.
          * 
          * @return builder
          * 
@@ -276,7 +276,7 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param priority Forwarding policy priority.
+         * @param priority Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param priority Forwarding policy priority.
+         * @param priority Forwarding policy priority. Valid values: `1` to `10000`. A smaller value indicates a higher priority.
          * 
          * @return builder
          * 

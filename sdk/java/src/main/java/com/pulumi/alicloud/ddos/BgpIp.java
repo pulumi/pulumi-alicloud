@@ -154,14 +154,14 @@ public class BgpIp extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resourceGroupId);
     }
     /**
-     * The status of the IP address.
+     * (String) The status of the IP address.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the IP address.
+     * @return (String) The status of the IP address.
      * 
      */
     public Output<String> status() {

@@ -12,32 +12,32 @@ import java.util.Objects;
 @CustomType
 public final class GetPbrRouteEntriesEntry {
     /**
-     * @return The creation time of the VPN Pbr Route Entry.
+     * @return (String) The creation time of the VPN Pbr Route Entry.
      * 
      */
     private String createTime;
     /**
-     * @return The id of the vpn pbr route entry. The value formats as `&lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;`.
+     * @return (String) The id of the vpn pbr route entry. The value formats as `&lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The next hop of the policy-based route.
+     * @return (String) The next hop of the policy-based route.
      * 
      */
     private String nextHop;
     /**
-     * @return The destination CIDR block of the policy-based route.
+     * @return (String) The destination CIDR block of the policy-based route.
      * 
      */
     private String routeDest;
     /**
-     * @return The source CIDR block of the policy-based route.
+     * @return (String) The source CIDR block of the policy-based route.
      * 
      */
     private String routeSource;
     /**
-     * @return The status of the VPN Pbr Route Entry.
+     * @return (String) The status of the VPN Pbr Route Entry.
      * 
      */
     private String status;
@@ -47,49 +47,49 @@ public final class GetPbrRouteEntriesEntry {
      */
     private String vpnGatewayId;
     /**
-     * @return The weight of the policy-based route. Valid values: 0 and 100.
+     * @return (Int) The weight of the policy-based route. Valid values: `0` and `100`.
      * 
      */
     private Integer weight;
 
     private GetPbrRouteEntriesEntry() {}
     /**
-     * @return The creation time of the VPN Pbr Route Entry.
+     * @return (String) The creation time of the VPN Pbr Route Entry.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The id of the vpn pbr route entry. The value formats as `&lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;`.
+     * @return (String) The id of the vpn pbr route entry. The value formats as `&lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The next hop of the policy-based route.
+     * @return (String) The next hop of the policy-based route.
      * 
      */
     public String nextHop() {
         return this.nextHop;
     }
     /**
-     * @return The destination CIDR block of the policy-based route.
+     * @return (String) The destination CIDR block of the policy-based route.
      * 
      */
     public String routeDest() {
         return this.routeDest;
     }
     /**
-     * @return The source CIDR block of the policy-based route.
+     * @return (String) The source CIDR block of the policy-based route.
      * 
      */
     public String routeSource() {
         return this.routeSource;
     }
     /**
-     * @return The status of the VPN Pbr Route Entry.
+     * @return (String) The status of the VPN Pbr Route Entry.
      * 
      */
     public String status() {
@@ -103,7 +103,7 @@ public final class GetPbrRouteEntriesEntry {
         return this.vpnGatewayId;
     }
     /**
-     * @return The weight of the policy-based route. Valid values: 0 and 100.
+     * @return (Int) The weight of the policy-based route. Valid values: `0` and `100`.
      * 
      */
     public Integer weight() {

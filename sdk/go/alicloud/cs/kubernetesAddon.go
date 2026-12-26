@@ -93,7 +93,7 @@ import (
 //			defaultManagedKubernetes, err := cs.NewManagedKubernetes(ctx, "default", &cs.ManagedKubernetesArgs{
 //				NamePrefix:  pulumi.String(name),
 //				ClusterSpec: pulumi.String("ack.pro.small"),
-//				WorkerVswitchIds: pulumi.StringArray{
+//				VswitchIds: pulumi.StringArray{
 //					defaultSwitch.ID(),
 //				},
 //				NewNatGateway:      pulumi.Bool(false),
@@ -136,8 +136,10 @@ import (
 //	}
 //
 // ```
+//
 // **Installing of addon**
 // When a cluster is created, some system addons and those specified at the time of cluster creation will be installed, so when an addon resource is applied:
+//
 // * If the addon already exists in the cluster and its version is the same as the specified version, it will be skipped and will not be reinstalled.
 // * If the addon already exists in the cluster and its version is different from the specified version, the addon will be upgraded.
 // * If the addon does not exist in the cluster, it will be installed.
@@ -151,10 +153,12 @@ import (
 // ```sh
 // $ pulumi import alicloud:cs/kubernetesAddon:KubernetesAddon my_addon <cluster_id>:<addon_name>
 // ```
+//
+// Terraform v1.12 and later also supports importing an addon with its `clusterId` and `name` identity attributes:
 type KubernetesAddon struct {
 	pulumi.CustomResourceState
 
-	// (Deprecated since v1.273.0) Is the addon ready for upgrade.
+	// (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
 	//
 	// Deprecated: Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 	CanUpgrade pulumi.BoolOutput `pulumi:"canUpgrade"`
@@ -166,11 +170,11 @@ type KubernetesAddon struct {
 	Config pulumi.StringOutput `pulumi:"config"`
 	// The name of addon.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// (Deprecated since v1.273.0) The version which addon can be upgraded to.
+	// (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
 	//
 	// Deprecated: Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 	NextVersion pulumi.StringOutput `pulumi:"nextVersion"`
-	// Is it a mandatory addon to be installed.
+	// (Bool) Is it a mandatory addon to be installed.
 	Required pulumi.BoolOutput `pulumi:"required"`
 	// The current version of addon.
 	Version pulumi.StringOutput `pulumi:"version"`
@@ -209,7 +213,7 @@ func GetKubernetesAddon(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KubernetesAddon resources.
 type kubernetesAddonState struct {
-	// (Deprecated since v1.273.0) Is the addon ready for upgrade.
+	// (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
 	//
 	// Deprecated: Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 	CanUpgrade *bool `pulumi:"canUpgrade"`
@@ -221,18 +225,18 @@ type kubernetesAddonState struct {
 	Config *string `pulumi:"config"`
 	// The name of addon.
 	Name *string `pulumi:"name"`
-	// (Deprecated since v1.273.0) The version which addon can be upgraded to.
+	// (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
 	//
 	// Deprecated: Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 	NextVersion *string `pulumi:"nextVersion"`
-	// Is it a mandatory addon to be installed.
+	// (Bool) Is it a mandatory addon to be installed.
 	Required *bool `pulumi:"required"`
 	// The current version of addon.
 	Version *string `pulumi:"version"`
 }
 
 type KubernetesAddonState struct {
-	// (Deprecated since v1.273.0) Is the addon ready for upgrade.
+	// (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
 	//
 	// Deprecated: Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 	CanUpgrade pulumi.BoolPtrInput
@@ -244,11 +248,11 @@ type KubernetesAddonState struct {
 	Config pulumi.StringPtrInput
 	// The name of addon.
 	Name pulumi.StringPtrInput
-	// (Deprecated since v1.273.0) The version which addon can be upgraded to.
+	// (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
 	//
 	// Deprecated: Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 	NextVersion pulumi.StringPtrInput
-	// Is it a mandatory addon to be installed.
+	// (Bool) Is it a mandatory addon to be installed.
 	Required pulumi.BoolPtrInput
 	// The current version of addon.
 	Version pulumi.StringPtrInput
@@ -378,7 +382,7 @@ func (o KubernetesAddonOutput) ToKubernetesAddonOutputWithContext(ctx context.Co
 	return o
 }
 
-// (Deprecated since v1.273.0) Is the addon ready for upgrade.
+// (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
 //
 // Deprecated: Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 func (o KubernetesAddonOutput) CanUpgrade() pulumi.BoolOutput {
@@ -405,14 +409,14 @@ func (o KubernetesAddonOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesAddon) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Deprecated since v1.273.0) The version which addon can be upgraded to.
+// (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
 //
 // Deprecated: Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it
 func (o KubernetesAddonOutput) NextVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesAddon) pulumi.StringOutput { return v.NextVersion }).(pulumi.StringOutput)
 }
 
-// Is it a mandatory addon to be installed.
+// (Bool) Is it a mandatory addon to be installed.
 func (o KubernetesAddonOutput) Required() pulumi.BoolOutput {
 	return o.ApplyT(func(v *KubernetesAddon) pulumi.BoolOutput { return v.Required }).(pulumi.BoolOutput)
 }

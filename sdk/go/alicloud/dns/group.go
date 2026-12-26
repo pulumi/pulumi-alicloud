@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **DEPRECATED:**  This resource  has been deprecated from version `1.84.0`. Please use new resource alicloud_alidns_domain_group.
+// > **DEPRECATED:** This resource has been deprecated from version `1.84.0`. Please use new resource alicloud_alidns_domain_group.
 //
 // Provides a DNS Group resource.
 //
@@ -31,7 +31,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Add a new Domain group.
 //			_, err := dns.NewGroup(ctx, "group", &dns.GroupArgs{
-//				Name: pulumi.String("testgroup"),
+//				Name: pulumi.String("example-group"),
 //			})
 //			if err != nil {
 //				return err

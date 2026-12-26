@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayVpnAttachmentsAttachmentResult
     {
         /// <summary>
-        /// attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
+        /// (String) attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
         /// </summary>
         public readonly string AttachType;
         /// <summary>
@@ -22,31 +22,31 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentBgpConfigResult> BgpConfigs;
         /// <summary>
-        /// IPsec connection status- **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+        /// (String) IPsec connection status- `IkeSaNotEstablished`: Phase 1 negotiations failed.- `IkeSaEstablished`: Phase 1 negotiations succeeded.- `IpsecSaNotEstablished`: Phase 2 negotiations failed.- `IpsecSaEstablished`: Phase 2 negotiations succeeded.
         /// </summary>
         public readonly string ConnectionStatus;
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+        /// (String) The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
         /// </summary>
         public readonly string CustomerGatewayId;
         /// <summary>
-        /// Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:- **true**: immediately starts IPsec negotiations after the configuration is complete.- **false** (default): starts IPsec negotiations when inbound traffic is received.
+        /// (Bool) Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values: `True` (immediately starts IPsec negotiations after the configuration is complete) and `False` (the default; starts IPsec negotiations when inbound traffic is received).
         /// </summary>
         public readonly bool EffectImmediately;
         /// <summary>
-        /// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+        /// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
         /// </summary>
         public readonly bool EnableDpd;
         /// <summary>
-        /// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+        /// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
         /// </summary>
         public readonly bool EnableNatTraversal;
         /// <summary>
-        /// You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).&gt; before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
+        /// (Bool) You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).&gt; before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
         /// </summary>
         public readonly bool EnableTunnelsBgp;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult> HealthCheckConfigs;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentIkeConfigResult> IkeConfigs;
         /// <summary>
-        /// The local internet IP in Tunnel.
+        /// (String) The local internet IP in Tunnel.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
@@ -70,19 +70,19 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentIpsecConfigResult> IpsecConfigs;
         /// <summary>
-        /// The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+        /// (String) The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
         /// </summary>
         public readonly string LocalSubnet;
         /// <summary>
-        /// network type- **public** (default)- **private**
+        /// (String) network type- **public** (default)- **private**
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+        /// (String) The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
         /// </summary>
         public readonly string RemoteSubnet;
         /// <summary>
-        /// The ID of the resource group
+        /// (String) The ID of the resource group
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
@@ -90,23 +90,23 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Tags
+        /// (Map) Tags
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The bandwidth specification of a single VPN tunnel. Valid values: **Standard** (default, 1 Gbps) and **Large** (3 Gbps).
+        /// (String) The bandwidth specification of a single VPN tunnel. Valid values: `Standard` (default, 1 Gbps) and **Large** (3 Gbps).
         /// </summary>
         public readonly string TunnelBandwidth;
         /// <summary>
-        /// Configure the tunnel.-You can configure parameters in the **tunnel_options_specification** array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
+        /// Configure the tunnel.-You can configure parameters in the `TunnelOptionsSpecification` array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult> TunnelOptionsSpecifications;
         /// <summary>
-        /// vpn attachment name
+        /// (String) vpn attachment name
         /// </summary>
         public readonly string VpnAttachmentName;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string VpnConnectionId;
 

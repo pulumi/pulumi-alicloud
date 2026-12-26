@@ -134,7 +134,7 @@ class _EcsDiskAttachmentState:
 
         :param pulumi.Input[_builtins.bool] bootable: Whether to mount as a system disk. Default to: `false`.
         :param pulumi.Input[_builtins.bool] delete_with_instance: Indicates whether the disk is released together with the instance. Default to: `false`.
-        :param pulumi.Input[_builtins.str] device: The name of the cloud disk device.
+        :param pulumi.Input[_builtins.str] device: (String) The name of the cloud disk device.
         :param pulumi.Input[_builtins.str] disk_id: ID of the Disk to be attached.
         :param pulumi.Input[_builtins.str] instance_id: ID of the Instance to attach to.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of key pair
@@ -183,7 +183,7 @@ class _EcsDiskAttachmentState:
     @pulumi.getter
     def device(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the cloud disk device.
+        (String) The name of the cloud disk device.
         """
         return pulumi.get(self, "device")
 
@@ -483,7 +483,7 @@ class EcsDiskAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] bootable: Whether to mount as a system disk. Default to: `false`.
         :param pulumi.Input[_builtins.bool] delete_with_instance: Indicates whether the disk is released together with the instance. Default to: `false`.
-        :param pulumi.Input[_builtins.str] device: The name of the cloud disk device.
+        :param pulumi.Input[_builtins.str] device: (String) The name of the cloud disk device.
         :param pulumi.Input[_builtins.str] disk_id: ID of the Disk to be attached.
         :param pulumi.Input[_builtins.str] instance_id: ID of the Instance to attach to.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of key pair
@@ -542,7 +542,7 @@ class EcsDiskAttachment(pulumi.CustomResource):
     @pulumi.getter
     def device(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the cloud disk device.
+        (String) The name of the cloud disk device.
         """
         return pulumi.get(self, "device")
 

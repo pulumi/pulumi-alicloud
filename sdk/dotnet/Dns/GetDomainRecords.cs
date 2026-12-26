@@ -12,19 +12,19 @@ namespace Pulumi.AliCloud.Dns
     public static class GetDomainRecords
     {
         /// <summary>
-        /// &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
         /// </summary>
         public static Task<GetDomainRecordsResult> InvokeAsync(GetDomainRecordsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDomainRecordsResult>("alicloud:dns/getDomainRecords:getDomainRecords", args ?? new GetDomainRecordsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
         /// </summary>
         public static Output<GetDomainRecordsResult> Invoke(GetDomainRecordsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDomainRecordsResult>("alicloud:dns/getDomainRecords:getDomainRecords", args ?? new GetDomainRecordsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** This resource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getRecords` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getRecords` instead.
         /// </summary>
         public static Output<GetDomainRecordsResult> Invoke(GetDomainRecordsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDomainRecordsResult>("alicloud:dns/getDomainRecords:getDomainRecords", args ?? new GetDomainRecordsInvokeArgs(), options.WithDefaults());
@@ -33,35 +33,63 @@ namespace Pulumi.AliCloud.Dns
 
     public sealed class GetDomainRecordsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The domain name associated with the records.
+        /// </summary>
         [Input("domainName", required: true)]
         public string DomainName { get; set; } = null!;
 
+        /// <summary>
+        /// A regex string to filter results by host record.
+        /// </summary>
         [Input("hostRecordRegex")]
         public string? HostRecordRegex { get; set; }
 
         [Input("ids")]
         private List<string>? _ids;
+
+        /// <summary>
+        /// A list of record IDs.
+        /// </summary>
         public List<string> Ids
         {
             get => _ids ?? (_ids = new List<string>());
             set => _ids = value;
         }
 
+        /// <summary>
+        /// Whether the record is locked.
+        /// </summary>
         [Input("isLocked")]
         public bool? IsLocked { get; set; }
 
+        /// <summary>
+        /// The ISP line of the record.
+        /// </summary>
         [Input("line")]
         public string? Line { get; set; }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
+        /// <summary>
+        /// The status of the record. Valid values: `Enable` and `Disable`.
+        /// </summary>
         [Input("status")]
         public string? Status { get; set; }
 
+        /// <summary>
+        /// The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+        /// </summary>
         [Input("type")]
         public string? Type { get; set; }
 
+        /// <summary>
+        /// A regex string to filter results by record value.
+        /// </summary>
         [Input("valueRegex")]
         public string? ValueRegex { get; set; }
 
@@ -73,35 +101,63 @@ namespace Pulumi.AliCloud.Dns
 
     public sealed class GetDomainRecordsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The domain name associated with the records.
+        /// </summary>
         [Input("domainName", required: true)]
         public Input<string> DomainName { get; set; } = null!;
 
+        /// <summary>
+        /// A regex string to filter results by host record.
+        /// </summary>
         [Input("hostRecordRegex")]
         public Input<string>? HostRecordRegex { get; set; }
 
         [Input("ids")]
         private InputList<string>? _ids;
+
+        /// <summary>
+        /// A list of record IDs.
+        /// </summary>
         public InputList<string> Ids
         {
             get => _ids ?? (_ids = new InputList<string>());
             set => _ids = value;
         }
 
+        /// <summary>
+        /// Whether the record is locked.
+        /// </summary>
         [Input("isLocked")]
         public Input<bool>? IsLocked { get; set; }
 
+        /// <summary>
+        /// The ISP line of the record.
+        /// </summary>
         [Input("line")]
         public Input<string>? Line { get; set; }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
+        /// <summary>
+        /// The status of the record. Valid values: `Enable` and `Disable`.
+        /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
+        /// <summary>
+        /// The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+        /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 
+        /// <summary>
+        /// A regex string to filter results by record value.
+        /// </summary>
         [Input("valueRegex")]
         public Input<string>? ValueRegex { get; set; }
 
@@ -115,6 +171,9 @@ namespace Pulumi.AliCloud.Dns
     [OutputType]
     public sealed class GetDomainRecordsResult
     {
+        /// <summary>
+        /// (String) The domain name associated with the record.
+        /// </summary>
         public readonly string DomainName;
         public readonly string? HostRecordRegex;
         /// <summary>
@@ -123,11 +182,26 @@ namespace Pulumi.AliCloud.Dns
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IsLocked;
+        /// <summary>
+        /// (String) The ISP line of the record.
+        /// </summary>
         public readonly string? Line;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of records.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainRecordsRecordResult> Records;
+        /// <summary>
+        /// (String) The status of the record.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (String) The type of the record.
+        /// </summary>
         public readonly string? Type;
+        /// <summary>
+        /// (List) A list of record URLs.
+        /// </summary>
         public readonly ImmutableArray<string> Urls;
         public readonly string? ValueRegex;
 

@@ -406,21 +406,21 @@ func (o InstanceLdapAuthServerArrayOutput) Index(i pulumi.IntInput) InstanceLdap
 }
 
 type GetHostAccountsAccount struct {
-	// Whether to set a new password.
+	// (Bool) Whether to set a new password.
 	HasPassword bool `pulumi:"hasPassword"`
-	// Hosting account ID.
+	// (String) Hosting account ID.
 	HostAccountId string `pulumi:"hostAccountId"`
 	// Specify the new hosting account's name, support the longest 128 characters.
 	HostAccountName string `pulumi:"hostAccountName"`
 	// Specifies the database where you want to create your hosting account's host ID.
 	HostId string `pulumi:"hostId"`
-	// The ID of the Host Account.
+	// (String) The ID of the Host Account.
 	Id string `pulumi:"id"`
 	// Specifies the database where you want to create your hosting account's host bastion host ID of.
 	InstanceId string `pulumi:"instanceId"`
-	// The situation where the private keys of the fingerprint information.
+	// (String) The situation where the private keys of the fingerprint information.
 	PrivateKeyFingerprint string `pulumi:"privateKeyFingerprint"`
-	// Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+	// Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
 	ProtocolName string `pulumi:"protocolName"`
 }
 
@@ -436,21 +436,21 @@ type GetHostAccountsAccountInput interface {
 }
 
 type GetHostAccountsAccountArgs struct {
-	// Whether to set a new password.
+	// (Bool) Whether to set a new password.
 	HasPassword pulumi.BoolInput `pulumi:"hasPassword"`
-	// Hosting account ID.
+	// (String) Hosting account ID.
 	HostAccountId pulumi.StringInput `pulumi:"hostAccountId"`
 	// Specify the new hosting account's name, support the longest 128 characters.
 	HostAccountName pulumi.StringInput `pulumi:"hostAccountName"`
 	// Specifies the database where you want to create your hosting account's host ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// The ID of the Host Account.
+	// (String) The ID of the Host Account.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Specifies the database where you want to create your hosting account's host bastion host ID of.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The situation where the private keys of the fingerprint information.
+	// (String) The situation where the private keys of the fingerprint information.
 	PrivateKeyFingerprint pulumi.StringInput `pulumi:"privateKeyFingerprint"`
-	// Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+	// Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
 	ProtocolName pulumi.StringInput `pulumi:"protocolName"`
 }
 
@@ -505,12 +505,12 @@ func (o GetHostAccountsAccountOutput) ToGetHostAccountsAccountOutputWithContext(
 	return o
 }
 
-// Whether to set a new password.
+// (Bool) Whether to set a new password.
 func (o GetHostAccountsAccountOutput) HasPassword() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHostAccountsAccount) bool { return v.HasPassword }).(pulumi.BoolOutput)
 }
 
-// Hosting account ID.
+// (String) Hosting account ID.
 func (o GetHostAccountsAccountOutput) HostAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostAccountsAccount) string { return v.HostAccountId }).(pulumi.StringOutput)
 }
@@ -525,7 +525,7 @@ func (o GetHostAccountsAccountOutput) HostId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostAccountsAccount) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// The ID of the Host Account.
+// (String) The ID of the Host Account.
 func (o GetHostAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -535,12 +535,12 @@ func (o GetHostAccountsAccountOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostAccountsAccount) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The situation where the private keys of the fingerprint information.
+// (String) The situation where the private keys of the fingerprint information.
 func (o GetHostAccountsAccountOutput) PrivateKeyFingerprint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostAccountsAccount) string { return v.PrivateKeyFingerprint }).(pulumi.StringOutput)
 }
 
-// Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+// Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
 func (o GetHostAccountsAccountOutput) ProtocolName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostAccountsAccount) string { return v.ProtocolName }).(pulumi.StringOutput)
 }
@@ -566,13 +566,13 @@ func (o GetHostAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetHostAccou
 }
 
 type GetHostGroupsGroup struct {
-	// Specify the New Host Group of Notes, Supports up to 500 Characters.
+	// (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
 	Comment string `pulumi:"comment"`
-	// Host Group ID.
+	// (String) Host Group ID.
 	HostGroupId string `pulumi:"hostGroupId"`
 	// Specify the New Host Group Name, Supports up to 128 Characters.
 	HostGroupName string `pulumi:"hostGroupName"`
-	// The ID of the Host Group.
+	// (String) The ID of the Host Group.
 	Id string `pulumi:"id"`
 	// Specify the New Host Group Where the Bastion Host ID of.
 	InstanceId string `pulumi:"instanceId"`
@@ -590,13 +590,13 @@ type GetHostGroupsGroupInput interface {
 }
 
 type GetHostGroupsGroupArgs struct {
-	// Specify the New Host Group of Notes, Supports up to 500 Characters.
+	// (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
 	Comment pulumi.StringInput `pulumi:"comment"`
-	// Host Group ID.
+	// (String) Host Group ID.
 	HostGroupId pulumi.StringInput `pulumi:"hostGroupId"`
 	// Specify the New Host Group Name, Supports up to 128 Characters.
 	HostGroupName pulumi.StringInput `pulumi:"hostGroupName"`
-	// The ID of the Host Group.
+	// (String) The ID of the Host Group.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Specify the New Host Group Where the Bastion Host ID of.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -653,12 +653,12 @@ func (o GetHostGroupsGroupOutput) ToGetHostGroupsGroupOutputWithContext(ctx cont
 	return o
 }
 
-// Specify the New Host Group of Notes, Supports up to 500 Characters.
+// (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
 func (o GetHostGroupsGroupOutput) Comment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostGroupsGroup) string { return v.Comment }).(pulumi.StringOutput)
 }
 
-// Host Group ID.
+// (String) Host Group ID.
 func (o GetHostGroupsGroupOutput) HostGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostGroupsGroup) string { return v.HostGroupId }).(pulumi.StringOutput)
 }
@@ -668,7 +668,7 @@ func (o GetHostGroupsGroupOutput) HostGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostGroupsGroup) string { return v.HostGroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the Host Group.
+// (String) The ID of the Host Group.
 func (o GetHostGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -699,15 +699,15 @@ func (o GetHostGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetHostGroupsGro
 }
 
 type GetHostShareKeysKey struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	HostShareKeyId string `pulumi:"hostShareKeyId"`
-	// The name of the host shared key.
+	// (String) The name of the host shared key.
 	HostShareKeyName string `pulumi:"hostShareKeyName"`
-	// The ID of the Host Share Key.
+	// (String) The ID of the Host Share Key.
 	Id string `pulumi:"id"`
 	// The ID of the Bastion instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The fingerprint of the private key.
+	// (String) The fingerprint of the private key.
 	PrivateKeyFingerPrint string `pulumi:"privateKeyFingerPrint"`
 }
 
@@ -723,15 +723,15 @@ type GetHostShareKeysKeyInput interface {
 }
 
 type GetHostShareKeysKeyArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	HostShareKeyId pulumi.StringInput `pulumi:"hostShareKeyId"`
-	// The name of the host shared key.
+	// (String) The name of the host shared key.
 	HostShareKeyName pulumi.StringInput `pulumi:"hostShareKeyName"`
-	// The ID of the Host Share Key.
+	// (String) The ID of the Host Share Key.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the Bastion instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The fingerprint of the private key.
+	// (String) The fingerprint of the private key.
 	PrivateKeyFingerPrint pulumi.StringInput `pulumi:"privateKeyFingerPrint"`
 }
 
@@ -786,17 +786,17 @@ func (o GetHostShareKeysKeyOutput) ToGetHostShareKeysKeyOutputWithContext(ctx co
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetHostShareKeysKeyOutput) HostShareKeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostShareKeysKey) string { return v.HostShareKeyId }).(pulumi.StringOutput)
 }
 
-// The name of the host shared key.
+// (String) The name of the host shared key.
 func (o GetHostShareKeysKeyOutput) HostShareKeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostShareKeysKey) string { return v.HostShareKeyName }).(pulumi.StringOutput)
 }
 
-// The ID of the Host Share Key.
+// (String) The ID of the Host Share Key.
 func (o GetHostShareKeysKeyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostShareKeysKey) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -806,7 +806,7 @@ func (o GetHostShareKeysKeyOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostShareKeysKey) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The fingerprint of the private key.
+// (String) The fingerprint of the private key.
 func (o GetHostShareKeysKeyOutput) PrivateKeyFingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostShareKeysKey) string { return v.PrivateKeyFingerPrint }).(pulumi.StringOutput)
 }
@@ -832,27 +832,27 @@ func (o GetHostShareKeysKeyArrayOutput) Index(i pulumi.IntInput) GetHostShareKey
 }
 
 type GetHostsHost struct {
-	// Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
+	// (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
 	ActiveAddressType string `pulumi:"activeAddressType"`
-	// Specify a host of notes, supports up to 500 characters.
+	// (String) Specify a host of notes, supports up to 500 characters.
 	Comment string `pulumi:"comment"`
-	// The host ID.
+	// (String) The host ID.
 	HostId string `pulumi:"hostId"`
 	// Specify the new create a host name of the supports up to 128 characters.
 	HostName string `pulumi:"hostName"`
-	// Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+	// (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
 	HostPrivateAddress string `pulumi:"hostPrivateAddress"`
-	// Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+	// (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
 	HostPublicAddress string `pulumi:"hostPublicAddress"`
-	// The ID of the Host.
+	// (String) The ID of the Host.
 	Id string `pulumi:"id"`
 	// Specify the new create a host where the Bastion host ID of.
 	InstanceId string `pulumi:"instanceId"`
-	// Specify the new create the host's operating system. Valid values: Linux Windows.
+	// Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
 	OsType string `pulumi:"osType"`
 	// The host of the protocol information.
 	Protocols []GetHostsHostProtocol `pulumi:"protocols"`
-	// Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+	// Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
 	Source string `pulumi:"source"`
 	// Specify the newly created ECS instance ID or dedicated cluster host ID.
 	SourceInstanceId string `pulumi:"sourceInstanceId"`
@@ -870,27 +870,27 @@ type GetHostsHostInput interface {
 }
 
 type GetHostsHostArgs struct {
-	// Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
+	// (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
 	ActiveAddressType pulumi.StringInput `pulumi:"activeAddressType"`
-	// Specify a host of notes, supports up to 500 characters.
+	// (String) Specify a host of notes, supports up to 500 characters.
 	Comment pulumi.StringInput `pulumi:"comment"`
-	// The host ID.
+	// (String) The host ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
 	// Specify the new create a host name of the supports up to 128 characters.
 	HostName pulumi.StringInput `pulumi:"hostName"`
-	// Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+	// (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
 	HostPrivateAddress pulumi.StringInput `pulumi:"hostPrivateAddress"`
-	// Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+	// (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
 	HostPublicAddress pulumi.StringInput `pulumi:"hostPublicAddress"`
-	// The ID of the Host.
+	// (String) The ID of the Host.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Specify the new create a host where the Bastion host ID of.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Specify the new create the host's operating system. Valid values: Linux Windows.
+	// Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
 	OsType pulumi.StringInput `pulumi:"osType"`
 	// The host of the protocol information.
 	Protocols GetHostsHostProtocolArrayInput `pulumi:"protocols"`
-	// Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+	// Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
 	Source pulumi.StringInput `pulumi:"source"`
 	// Specify the newly created ECS instance ID or dedicated cluster host ID.
 	SourceInstanceId pulumi.StringInput `pulumi:"sourceInstanceId"`
@@ -947,17 +947,17 @@ func (o GetHostsHostOutput) ToGetHostsHostOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
+// (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
 func (o GetHostsHostOutput) ActiveAddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.ActiveAddressType }).(pulumi.StringOutput)
 }
 
-// Specify a host of notes, supports up to 500 characters.
+// (String) Specify a host of notes, supports up to 500 characters.
 func (o GetHostsHostOutput) Comment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.Comment }).(pulumi.StringOutput)
 }
 
-// The host ID.
+// (String) The host ID.
 func (o GetHostsHostOutput) HostId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.HostId }).(pulumi.StringOutput)
 }
@@ -967,17 +967,17 @@ func (o GetHostsHostOutput) HostName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.HostName }).(pulumi.StringOutput)
 }
 
-// Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+// (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
 func (o GetHostsHostOutput) HostPrivateAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.HostPrivateAddress }).(pulumi.StringOutput)
 }
 
-// Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+// (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
 func (o GetHostsHostOutput) HostPublicAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.HostPublicAddress }).(pulumi.StringOutput)
 }
 
-// The ID of the Host.
+// (String) The ID of the Host.
 func (o GetHostsHostOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -987,7 +987,7 @@ func (o GetHostsHostOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Specify the new create the host's operating system. Valid values: Linux Windows.
+// Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
 func (o GetHostsHostOutput) OsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.OsType }).(pulumi.StringOutput)
 }
@@ -997,7 +997,7 @@ func (o GetHostsHostOutput) Protocols() GetHostsHostProtocolArrayOutput {
 	return o.ApplyT(func(v GetHostsHost) []GetHostsHostProtocol { return v.Protocols }).(GetHostsHostProtocolArrayOutput)
 }
 
-// Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+// Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
 func (o GetHostsHostOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHost) string { return v.Source }).(pulumi.StringOutput)
 }
@@ -1028,11 +1028,11 @@ func (o GetHostsHostArrayOutput) Index(i pulumi.IntInput) GetHostsHostOutput {
 }
 
 type GetHostsHostProtocol struct {
-	// Host fingerprint information, it is possible to uniquely identify a host.
+	// (String) Host fingerprint information, it is possible to uniquely identify a host.
 	HostFingerPrint string `pulumi:"hostFingerPrint"`
-	// Host the service port of the RDS.
+	// (Int) Host the service port of the RDS.
 	Port int `pulumi:"port"`
-	// The host uses the protocol name.
+	// (String) The host uses the protocol name.
 	ProtocolName string `pulumi:"protocolName"`
 }
 
@@ -1048,11 +1048,11 @@ type GetHostsHostProtocolInput interface {
 }
 
 type GetHostsHostProtocolArgs struct {
-	// Host fingerprint information, it is possible to uniquely identify a host.
+	// (String) Host fingerprint information, it is possible to uniquely identify a host.
 	HostFingerPrint pulumi.StringInput `pulumi:"hostFingerPrint"`
-	// Host the service port of the RDS.
+	// (Int) Host the service port of the RDS.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The host uses the protocol name.
+	// (String) The host uses the protocol name.
 	ProtocolName pulumi.StringInput `pulumi:"protocolName"`
 }
 
@@ -1107,17 +1107,17 @@ func (o GetHostsHostProtocolOutput) ToGetHostsHostProtocolOutputWithContext(ctx 
 	return o
 }
 
-// Host fingerprint information, it is possible to uniquely identify a host.
+// (String) Host fingerprint information, it is possible to uniquely identify a host.
 func (o GetHostsHostProtocolOutput) HostFingerPrint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHostProtocol) string { return v.HostFingerPrint }).(pulumi.StringOutput)
 }
 
-// Host the service port of the RDS.
+// (Int) Host the service port of the RDS.
 func (o GetHostsHostProtocolOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHostsHostProtocol) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The host uses the protocol name.
+// (String) The host uses the protocol name.
 func (o GetHostsHostProtocolOutput) ProtocolName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHostsHostProtocol) string { return v.ProtocolName }).(pulumi.StringOutput)
 }
@@ -1143,29 +1143,29 @@ func (o GetHostsHostProtocolArrayOutput) Index(i pulumi.IntInput) GetHostsHostPr
 }
 
 type GetInstancesInstance struct {
-	// The bandwidth of Cloud Bastionhost instance.
+	// (String) The bandwidth of Cloud Bastionhost instance.
 	Bandwidth string `pulumi:"bandwidth"`
-	// The instance's remark.
+	// (String) The instance's remark.
 	Description string `pulumi:"description"`
-	// The instance's id.
+	// (String) The instance's id.
 	Id string `pulumi:"id"`
-	// The instance's status.
+	// (String) The instance's status.
 	InstanceStatus string `pulumi:"instanceStatus"`
-	// The instance's license code.
+	// (String) The instance's license code.
 	LicenseCode string `pulumi:"licenseCode"`
-	// The instance's private domain name.
+	// (String) The instance's private domain name.
 	PrivateDomain string `pulumi:"privateDomain"`
-	// The instance's public domain name.
+	// (String) The instance's public domain name.
 	PublicDomain string `pulumi:"publicDomain"`
-	// The instance's public network access configuration.
+	// (Bool) The instance's public network access configuration.
 	PublicNetworkAccess bool `pulumi:"publicNetworkAccess"`
-	// The instance's security group configuration.
+	// (List) The instance's security group configuration.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The storage of Cloud Bastionhost instance in TB.
+	// (String) The storage of Cloud Bastionhost instance in TB.
 	Storage string `pulumi:"storage"`
 	// A map of tags assigned to the bastionhost instance.
 	Tags map[string]string `pulumi:"tags"`
-	// The instance's vSwitch ID.
+	// (String) The instance's vSwitch ID.
 	UserVswitchId string `pulumi:"userVswitchId"`
 }
 
@@ -1181,29 +1181,29 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The bandwidth of Cloud Bastionhost instance.
+	// (String) The bandwidth of Cloud Bastionhost instance.
 	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
-	// The instance's remark.
+	// (String) The instance's remark.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The instance's id.
+	// (String) The instance's id.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The instance's status.
+	// (String) The instance's status.
 	InstanceStatus pulumi.StringInput `pulumi:"instanceStatus"`
-	// The instance's license code.
+	// (String) The instance's license code.
 	LicenseCode pulumi.StringInput `pulumi:"licenseCode"`
-	// The instance's private domain name.
+	// (String) The instance's private domain name.
 	PrivateDomain pulumi.StringInput `pulumi:"privateDomain"`
-	// The instance's public domain name.
+	// (String) The instance's public domain name.
 	PublicDomain pulumi.StringInput `pulumi:"publicDomain"`
-	// The instance's public network access configuration.
+	// (Bool) The instance's public network access configuration.
 	PublicNetworkAccess pulumi.BoolInput `pulumi:"publicNetworkAccess"`
-	// The instance's security group configuration.
+	// (List) The instance's security group configuration.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
-	// The storage of Cloud Bastionhost instance in TB.
+	// (String) The storage of Cloud Bastionhost instance in TB.
 	Storage pulumi.StringInput `pulumi:"storage"`
 	// A map of tags assigned to the bastionhost instance.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The instance's vSwitch ID.
+	// (String) The instance's vSwitch ID.
 	UserVswitchId pulumi.StringInput `pulumi:"userVswitchId"`
 }
 
@@ -1258,52 +1258,52 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The bandwidth of Cloud Bastionhost instance.
+// (String) The bandwidth of Cloud Bastionhost instance.
 func (o GetInstancesInstanceOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
-// The instance's remark.
+// (String) The instance's remark.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The instance's id.
+// (String) The instance's id.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The instance's status.
+// (String) The instance's status.
 func (o GetInstancesInstanceOutput) InstanceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceStatus }).(pulumi.StringOutput)
 }
 
-// The instance's license code.
+// (String) The instance's license code.
 func (o GetInstancesInstanceOutput) LicenseCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.LicenseCode }).(pulumi.StringOutput)
 }
 
-// The instance's private domain name.
+// (String) The instance's private domain name.
 func (o GetInstancesInstanceOutput) PrivateDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PrivateDomain }).(pulumi.StringOutput)
 }
 
-// The instance's public domain name.
+// (String) The instance's public domain name.
 func (o GetInstancesInstanceOutput) PublicDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PublicDomain }).(pulumi.StringOutput)
 }
 
-// The instance's public network access configuration.
+// (Bool) The instance's public network access configuration.
 func (o GetInstancesInstanceOutput) PublicNetworkAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.PublicNetworkAccess }).(pulumi.BoolOutput)
 }
 
-// The instance's security group configuration.
+// (List) The instance's security group configuration.
 func (o GetInstancesInstanceOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The storage of Cloud Bastionhost instance in TB.
+// (String) The storage of Cloud Bastionhost instance in TB.
 func (o GetInstancesInstanceOutput) Storage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Storage }).(pulumi.StringOutput)
 }
@@ -1313,7 +1313,7 @@ func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The instance's vSwitch ID.
+// (String) The instance's vSwitch ID.
 func (o GetInstancesInstanceOutput) UserVswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.UserVswitchId }).(pulumi.StringOutput)
 }
@@ -1339,13 +1339,13 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetUserGroupsGroup struct {
-	// Specify the New Group of Remark Information. Supports up to 500 Characters.
+	// (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
 	Comment string `pulumi:"comment"`
-	// The ID of the User Group.
+	// (String) The ID of the User Group.
 	Id string `pulumi:"id"`
 	// Specify the New Group of the Bastion Host of Instance Id.
 	InstanceId string `pulumi:"instanceId"`
-	// The User Group ID.
+	// (String) The User Group ID.
 	UserGroupId string `pulumi:"userGroupId"`
 	// Specify the New Group Name. Supports up to 128 Characters.
 	UserGroupName string `pulumi:"userGroupName"`
@@ -1363,13 +1363,13 @@ type GetUserGroupsGroupInput interface {
 }
 
 type GetUserGroupsGroupArgs struct {
-	// Specify the New Group of Remark Information. Supports up to 500 Characters.
+	// (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
 	Comment pulumi.StringInput `pulumi:"comment"`
-	// The ID of the User Group.
+	// (String) The ID of the User Group.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Specify the New Group of the Bastion Host of Instance Id.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The User Group ID.
+	// (String) The User Group ID.
 	UserGroupId pulumi.StringInput `pulumi:"userGroupId"`
 	// Specify the New Group Name. Supports up to 128 Characters.
 	UserGroupName pulumi.StringInput `pulumi:"userGroupName"`
@@ -1426,12 +1426,12 @@ func (o GetUserGroupsGroupOutput) ToGetUserGroupsGroupOutputWithContext(ctx cont
 	return o
 }
 
-// Specify the New Group of Remark Information. Supports up to 500 Characters.
+// (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
 func (o GetUserGroupsGroupOutput) Comment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserGroupsGroup) string { return v.Comment }).(pulumi.StringOutput)
 }
 
-// The ID of the User Group.
+// (String) The ID of the User Group.
 func (o GetUserGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1441,7 +1441,7 @@ func (o GetUserGroupsGroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserGroupsGroup) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The User Group ID.
+// (String) The User Group ID.
 func (o GetUserGroupsGroupOutput) UserGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserGroupsGroup) string { return v.UserGroupId }).(pulumi.StringOutput)
 }
@@ -1472,27 +1472,27 @@ func (o GetUserGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetUserGroupsGro
 }
 
 type GetUsersUser struct {
-	// Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+	// (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
 	Comment string `pulumi:"comment"`
 	// Specify the New Created the User's Display Name. Supports up to 128 Characters.
 	DisplayName string `pulumi:"displayName"`
-	// Specify the New User's Mailbox.
+	// (String) Specify the New User's Mailbox.
 	Email string `pulumi:"email"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id string `pulumi:"id"`
 	// You Want to Query the User the Bastion Host ID of.
 	InstanceId string `pulumi:"instanceId"`
 	// Specify the New of the User That Created a Different Mobile Phone Number from Your.
 	Mobile string `pulumi:"mobile"`
-	// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+	// (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
 	MobileCountryCode string `pulumi:"mobileCountryCode"`
-	// Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+	// Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
 	Source string `pulumi:"source"`
 	// Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
 	SourceUserId string `pulumi:"sourceUserId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
 	Status string `pulumi:"status"`
-	// The User ID.
+	// (String) The User ID.
 	UserId string `pulumi:"userId"`
 	// Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
 	UserName string `pulumi:"userName"`
@@ -1510,27 +1510,27 @@ type GetUsersUserInput interface {
 }
 
 type GetUsersUserArgs struct {
-	// Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+	// (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
 	Comment pulumi.StringInput `pulumi:"comment"`
 	// Specify the New Created the User's Display Name. Supports up to 128 Characters.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Specify the New User's Mailbox.
+	// (String) Specify the New User's Mailbox.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The ID of the User.
+	// (String) The ID of the User.
 	Id pulumi.StringInput `pulumi:"id"`
 	// You Want to Query the User the Bastion Host ID of.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 	// Specify the New of the User That Created a Different Mobile Phone Number from Your.
 	Mobile pulumi.StringInput `pulumi:"mobile"`
-	// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+	// (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
 	MobileCountryCode pulumi.StringInput `pulumi:"mobileCountryCode"`
-	// Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+	// Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
 	Source pulumi.StringInput `pulumi:"source"`
 	// Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
 	SourceUserId pulumi.StringInput `pulumi:"sourceUserId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The User ID.
+	// (String) The User ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
 	// Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
 	UserName pulumi.StringInput `pulumi:"userName"`
@@ -1587,7 +1587,7 @@ func (o GetUsersUserOutput) ToGetUsersUserOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+// (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
 func (o GetUsersUserOutput) Comment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Comment }).(pulumi.StringOutput)
 }
@@ -1597,12 +1597,12 @@ func (o GetUsersUserOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Specify the New User's Mailbox.
+// (String) Specify the New User's Mailbox.
 func (o GetUsersUserOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The ID of the User.
+// (String) The ID of the User.
 func (o GetUsersUserOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1617,12 +1617,12 @@ func (o GetUsersUserOutput) Mobile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Mobile }).(pulumi.StringOutput)
 }
 
-// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+// (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
 func (o GetUsersUserOutput) MobileCountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.MobileCountryCode }).(pulumi.StringOutput)
 }
 
-// Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+// Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
 func (o GetUsersUserOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Source }).(pulumi.StringOutput)
 }
@@ -1632,12 +1632,12 @@ func (o GetUsersUserOutput) SourceUserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.SourceUserId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
 func (o GetUsersUserOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The User ID.
+// (String) The User ID.
 func (o GetUsersUserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersUser) string { return v.UserId }).(pulumi.StringOutput)
 }

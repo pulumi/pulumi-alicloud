@@ -69,14 +69,14 @@ public final class DiJobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Integration Task Id
+     * (Int) Integration Task Id
      * 
      */
     @Import(name="diJobId")
     private @Nullable Output<Integer> diJobId;
 
     /**
-     * @return Integration Task Id
+     * @return (Int) Integration Task Id
      * 
      */
     public Optional<Output<Integer>> diJobId() {
@@ -114,34 +114,24 @@ public final class DiJobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Synchronization type, optional enumeration values are:
-     * 
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     * 
-     * RealtimeIncremental
-     * 
-     * Full
-     * 
-     * Offflineincremental
-     * 
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      * 
      */
     @Import(name="migrationType")
     private @Nullable Output<String> migrationType;
 
     /**
-     * @return Synchronization type, optional enumeration values are:
-     * 
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     * 
-     * RealtimeIncremental
-     * 
-     * Full
-     * 
-     * Offflineincremental
-     * 
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * @return Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      * 
      */
     public Optional<Output<String>> migrationType() {
@@ -348,7 +338,7 @@ public final class DiJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diJobId Integration Task Id
+         * @param diJobId (Int) Integration Task Id
          * 
          * @return builder
          * 
@@ -359,7 +349,7 @@ public final class DiJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diJobId Integration Task Id
+         * @param diJobId (Int) Integration Task Id
          * 
          * @return builder
          * 
@@ -411,17 +401,12 @@ public final class DiJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param migrationType Synchronization type, optional enumeration values are:
-         * 
-         * Fulllandrealtimeincremental (full and real-time incremental)
-         * 
-         * RealtimeIncremental
-         * 
-         * Full
-         * 
-         * Offflineincremental
-         * 
-         * FullAndOfflineIncremental (full amount + offline increment)
+         * @param migrationType Synchronization type. Supported values:
+         * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+         * - `RealtimeIncremental`: Real-time incremental.
+         * - `Full`: Full.
+         * - `Offflineincremental`: Offline incremental.
+         * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
          * 
          * @return builder
          * 
@@ -432,17 +417,12 @@ public final class DiJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param migrationType Synchronization type, optional enumeration values are:
-         * 
-         * Fulllandrealtimeincremental (full and real-time incremental)
-         * 
-         * RealtimeIncremental
-         * 
-         * Full
-         * 
-         * Offflineincremental
-         * 
-         * FullAndOfflineIncremental (full amount + offline increment)
+         * @param migrationType Synchronization type. Supported values:
+         * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+         * - `RealtimeIncremental`: Real-time incremental.
+         * - `Full`: Full.
+         * - `Offflineincremental`: Offline incremental.
+         * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
          * 
          * @return builder
          * 

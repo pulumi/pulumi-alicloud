@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetV3FunctionsResult {
     /**
-     * @return A list of Function Entries. Each element contains the following attributes:
+     * @return A list of Function Entries.
      * 
      */
     private List<GetV3FunctionsFunction> functions;
@@ -25,27 +25,27 @@ public final class GetV3FunctionsResult {
      */
     private String id;
     /**
-     * @return A list of Function IDs.
+     * @return (List) A list of Function IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Functions.
+     * @return (List) A list of name of Functions.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable String prefix;
     /**
-     * @return Resource Group ID
+     * @return (String) Resource Group ID
      * 
      */
     private @Nullable String resourceGroupId;
 
     private GetV3FunctionsResult() {}
     /**
-     * @return A list of Function Entries. Each element contains the following attributes:
+     * @return A list of Function Entries.
      * 
      */
     public List<GetV3FunctionsFunction> functions() {
@@ -59,7 +59,7 @@ public final class GetV3FunctionsResult {
         return this.id;
     }
     /**
-     * @return A list of Function IDs.
+     * @return (List) A list of Function IDs.
      * 
      */
     public List<String> ids() {
@@ -69,7 +69,7 @@ public final class GetV3FunctionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Functions.
+     * @return (List) A list of name of Functions.
      * 
      */
     public List<String> names() {
@@ -82,7 +82,7 @@ public final class GetV3FunctionsResult {
         return Optional.ofNullable(this.prefix);
     }
     /**
-     * @return Resource Group ID
+     * @return (String) Resource Group ID
      * 
      */
     public Optional<String> resourceGroupId() {

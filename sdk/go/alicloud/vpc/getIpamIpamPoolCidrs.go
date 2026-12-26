@@ -92,13 +92,13 @@ type GetIpamIpamPoolCidrsArgs struct {
 
 // A collection of values returned by getIpamIpamPoolCidrs.
 type GetIpamIpamPoolCidrsResult struct {
-	// The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
+	// (String) The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
 	Cidr *string `pulumi:"cidr"`
-	// A list of Ipam Pool Cidr Entries. Each element contains the following attributes:
+	// A list of Ipam Pool Cidr Entries.
 	Cidrs []GetIpamIpamPoolCidrsCidr `pulumi:"cidrs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The ID of the IPAM pool instance.
+	// (String) The ID of the IPAM pool instance.
 	IpamPoolId string  `pulumi:"ipamPoolId"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -137,12 +137,12 @@ func (o GetIpamIpamPoolCidrsResultOutput) ToGetIpamIpamPoolCidrsResultOutputWith
 	return o
 }
 
-// The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
+// (String) The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
 func (o GetIpamIpamPoolCidrsResultOutput) Cidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsResult) *string { return v.Cidr }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ipam Pool Cidr Entries. Each element contains the following attributes:
+// A list of Ipam Pool Cidr Entries.
 func (o GetIpamIpamPoolCidrsResultOutput) Cidrs() GetIpamIpamPoolCidrsCidrArrayOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsResult) []GetIpamIpamPoolCidrsCidr { return v.Cidrs }).(GetIpamIpamPoolCidrsCidrArrayOutput)
 }
@@ -152,7 +152,7 @@ func (o GetIpamIpamPoolCidrsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the IPAM pool instance.
+// (String) The ID of the IPAM pool instance.
 func (o GetIpamIpamPoolCidrsResultOutput) IpamPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsResult) string { return v.IpamPoolId }).(pulumi.StringOutput)
 }

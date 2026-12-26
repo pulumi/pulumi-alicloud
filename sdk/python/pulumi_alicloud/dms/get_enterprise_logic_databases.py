@@ -45,7 +45,7 @@ class GetEnterpriseLogicDatabasesResult:
     @pulumi.getter
     def databases(self) -> Sequence['outputs.GetEnterpriseLogicDatabasesDatabaseResult']:
         """
-        A list of Logic Database Entries. Each element contains the following attributes:
+        A list of Logic Database Entries.
         """
         return pulumi.get(self, "databases")
 
@@ -61,7 +61,7 @@ class GetEnterpriseLogicDatabasesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Logic Database IDs.
+        (List) A list of Logic Database IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -101,7 +101,7 @@ def get_enterprise_logic_databases(ids: Optional[Sequence[_builtins.str]] = None
 
     dms_enterprise_instances_ds = alicloud.dms.get_enterprise_instances(instance_type="mysql",
         search_key="tf-test-no-deleting")
-    default = alicloud.dms.get_enterprise_logic_databases(instance_id=dms_enterprise_instances_ds.instances[0].instance_id)
+    default = alicloud.dms.get_enterprise_logic_databases(output_file="logic_databases.json")
     pulumi.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default.databases[0].id)
     ```
 
@@ -138,7 +138,7 @@ def get_enterprise_logic_databases_output(ids: pulumi.Input[Optional[Sequence[pu
 
     dms_enterprise_instances_ds = alicloud.dms.get_enterprise_instances(instance_type="mysql",
         search_key="tf-test-no-deleting")
-    default = alicloud.dms.get_enterprise_logic_databases(instance_id=dms_enterprise_instances_ds.instances[0].instance_id)
+    default = alicloud.dms.get_enterprise_logic_databases(output_file="logic_databases.json")
     pulumi.export("alicloudDmsEnterpriseLogicDatabaseExampleId", default.databases[0].id)
     ```
 

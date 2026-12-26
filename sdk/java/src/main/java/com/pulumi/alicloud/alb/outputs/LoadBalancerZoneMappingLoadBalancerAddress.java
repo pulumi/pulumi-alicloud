@@ -13,110 +13,110 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LoadBalancerZoneMappingLoadBalancerAddress {
     /**
-     * @return An IP address of the IPv4 type.
+     * @return (String) An IP address of the IPv4 type.
      * 
      */
     private @Nullable String address;
     /**
-     * @return The elastic IP identifier.
+     * @return (String) The elastic IP identifier.
      * 
      */
     private @Nullable String allocationId;
     /**
-     * @return The type of the public EIP. Value:
+     * @return (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
      * 
      */
     private @Nullable String eipType;
     /**
-     * @return IPv4 private network address.
+     * @return (String) IPv4 private network address.
      * 
      */
     private @Nullable String intranetAddress;
     /**
-     * @return The private network IPv4 address detection status of the application-oriented load balancing instance.
+     * @return (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
      * 
      */
     private @Nullable String intranetAddressHcStatus;
     /**
-     * @return IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * @return (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     private @Nullable List<String> ipv4LocalAddresses;
     /**
-     * @return An IP address of the IPv6 type.
+     * @return (String) An IP address of the IPv6 type.
      * 
      */
     private @Nullable String ipv6Address;
     /**
-     * @return The IPv6 address detection status of the application-based load balancing instance.
+     * @return (String) The IPv6 address detection status of the application-based load balancing instance.
      * 
      */
     private @Nullable String ipv6AddressHcStatus;
     /**
-     * @return IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * @return (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     private @Nullable List<String> ipv6LocalAddresses;
 
     private LoadBalancerZoneMappingLoadBalancerAddress() {}
     /**
-     * @return An IP address of the IPv4 type.
+     * @return (String) An IP address of the IPv4 type.
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return The elastic IP identifier.
+     * @return (String) The elastic IP identifier.
      * 
      */
     public Optional<String> allocationId() {
         return Optional.ofNullable(this.allocationId);
     }
     /**
-     * @return The type of the public EIP. Value:
+     * @return (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
      * 
      */
     public Optional<String> eipType() {
         return Optional.ofNullable(this.eipType);
     }
     /**
-     * @return IPv4 private network address.
+     * @return (String) IPv4 private network address.
      * 
      */
     public Optional<String> intranetAddress() {
         return Optional.ofNullable(this.intranetAddress);
     }
     /**
-     * @return The private network IPv4 address detection status of the application-oriented load balancing instance.
+     * @return (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
      * 
      */
     public Optional<String> intranetAddressHcStatus() {
         return Optional.ofNullable(this.intranetAddressHcStatus);
     }
     /**
-     * @return IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * @return (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     public List<String> ipv4LocalAddresses() {
         return this.ipv4LocalAddresses == null ? List.of() : this.ipv4LocalAddresses;
     }
     /**
-     * @return An IP address of the IPv6 type.
+     * @return (String) An IP address of the IPv6 type.
      * 
      */
     public Optional<String> ipv6Address() {
         return Optional.ofNullable(this.ipv6Address);
     }
     /**
-     * @return The IPv6 address detection status of the application-based load balancing instance.
+     * @return (String) The IPv6 address detection status of the application-based load balancing instance.
      * 
      */
     public Optional<String> ipv6AddressHcStatus() {
         return Optional.ofNullable(this.ipv6AddressHcStatus);
     }
     /**
-     * @return IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * @return (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     public List<String> ipv6LocalAddresses() {

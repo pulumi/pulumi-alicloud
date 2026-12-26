@@ -16,12 +16,12 @@ public final class GetPluginsPlugin {
      */
     private String gatewayId;
     /**
-     * @return The gateway name.
+     * @return (String) The gateway name.
      * 
      */
     private String gatewayName;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -36,7 +36,7 @@ public final class GetPluginsPlugin {
      */
     private String pluginClassName;
     /**
-     * @return The plugin ID.
+     * @return (String) The plugin ID.
      * 
      */
     private String pluginId;
@@ -50,14 +50,14 @@ public final class GetPluginsPlugin {
         return this.gatewayId;
     }
     /**
-     * @return The gateway name.
+     * @return (String) The gateway name.
      * 
      */
     public String gatewayName() {
         return this.gatewayName;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -78,7 +78,7 @@ public final class GetPluginsPlugin {
         return this.pluginClassName;
     }
     /**
-     * @return The plugin ID.
+     * @return (String) The plugin ID.
      * 
      */
     public String pluginId() {

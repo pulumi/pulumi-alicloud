@@ -69,7 +69,7 @@ class GetInstancesResult:
     @pulumi.getter
     def brand(self) -> Optional[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The certificate brand.
+        (String) The certificate brand.
         """
         return pulumi.get(self, "brand")
 
@@ -82,7 +82,7 @@ class GetInstancesResult:
     @pulumi.getter(name="certificateType")
     def certificate_type(self) -> Optional[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The type of the certificate.
+        (String) The type of the certificate.
         """
         return pulumi.get(self, "certificate_type")
 
@@ -103,7 +103,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Instance IDs.
+        (List) A list of Instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -111,7 +111,7 @@ class GetInstancesResult:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The instance type.
+        (String) The instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -119,7 +119,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of Instance Entries. Each element contains the following attributes:
+        A list of Instance Entries.
         """
         return pulumi.get(self, "instances")
 
@@ -137,7 +137,7 @@ class GetInstancesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -145,7 +145,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The instance status.
+        (String) The instance status.
         """
         return pulumi.get(self, "status")
 
@@ -216,12 +216,12 @@ def get_instances(brand: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str brand: The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+    :param _builtins.str brand: The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
     :param _builtins.str certificate_status: The status of the certificate.
-    :param _builtins.str certificate_type: The type of the certificate. Valid values: DV, OV, and EV.
+    :param _builtins.str certificate_type: The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
-    :param _builtins.str instance_type: The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+    :param _builtins.str instance_type: The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
     :param _builtins.str keyword: Fuzzy search that matches domain names, instance names, or corresponding resource IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the resource group.
@@ -300,12 +300,12 @@ def get_instances_output(brand: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str brand: The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+    :param _builtins.str brand: The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
     :param _builtins.str certificate_status: The status of the certificate.
-    :param _builtins.str certificate_type: The type of the certificate. Valid values: DV, OV, and EV.
+    :param _builtins.str certificate_type: The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
-    :param _builtins.str instance_type: The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+    :param _builtins.str instance_type: The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
     :param _builtins.str keyword: Fuzzy search that matches domain names, instance names, or corresponding resource IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the resource group.

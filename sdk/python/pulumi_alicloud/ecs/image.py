@@ -42,14 +42,14 @@ class ImageArgs:
         """
         The set of arguments for constructing a Image resource.
 
-        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\\_64`, `arm64`. Default value: `x86\\_64`.
+        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x86_64`. Default value: `x86\\_64`.
         :param pulumi.Input[_builtins.str] boot_mode: The new boot mode of the image. Valid values:
                
-               *   BIOS: Basic Input/Output System (BIOS)
+               * BIOS: Basic Input/Output System (BIOS)
                
-               *   UEFI: Unified Extensible Firmware Interface (UEFI)
+               * UEFI: Unified Extensible Firmware Interface (UEFI)
                
-               *   UEFI-Preferred: BIOS and UEFI
+               * UEFI-Preferred: BIOS and UEFI
                
                > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
                
@@ -65,7 +65,7 @@ class ImageArgs:
                - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
                - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
                
-               Default value: false
+               Default value: `false`
         :param pulumi.Input[_builtins.str] image_family: The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty.
         :param pulumi.Input[_builtins.str] image_name: The name of the custom image. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty. In this case, the original name is retained.
         :param pulumi.Input[_builtins.str] image_version: The image version.
@@ -73,7 +73,7 @@ class ImageArgs:
                > **NOTE:**  If you specify an instance by configuring `InstanceId`, and the instance uses an Alibaba Cloud Marketplace image or a custom image that is created from an Alibaba Cloud Marketplace image, you must leave this parameter empty or set this parameter to the value of ImageVersion of the instance.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] license_type: The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.227.0. New field `image_name` instead.
         :param pulumi.Input[_builtins.str] platform: The operating system distribution for the system disk in the custom image. If you specify a data disk snapshot to create the system disk of the custom image, use Platform to specify the operating system distribution for the system disk. Valid values: `Aliyun`, `Anolis`, `CentOS`, `Ubuntu`, `CoreOS`, `SUSE`, `Debian`, `OpenSUSE`, `FreeBSD`, `RedHat`, `Kylin`, `UOS`, `Fedora`, `Fedora CoreOS`, `CentOS Stream`, `AlmaLinux`, `Rocky Linux`, `Gentoo`, `Customized Linux`, `Others Linux`, `Windows Server 2022`, `Windows Server 2019`, `Windows Server 2016`, `Windows Server 2012`, `Windows Server 2008`, `Windows Server 2003`. Default value: `Others Linux`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which to assign the custom image. If you do not specify this parameter, the image is assigned to the default resource group.
                
@@ -127,7 +127,7 @@ class ImageArgs:
     @pulumi.getter
     def architecture(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\\_64`, `arm64`. Default value: `x86\\_64`.
+        The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x86_64`. Default value: `x86\\_64`.
         """
         return pulumi.get(self, "architecture")
 
@@ -141,11 +141,11 @@ class ImageArgs:
         """
         The new boot mode of the image. Valid values:
 
-        *   BIOS: Basic Input/Output System (BIOS)
+        * BIOS: Basic Input/Output System (BIOS)
 
-        *   UEFI: Unified Extensible Firmware Interface (UEFI)
+        * UEFI: Unified Extensible Firmware Interface (UEFI)
 
-        *   UEFI-Preferred: BIOS and UEFI
+        * UEFI-Preferred: BIOS and UEFI
 
         > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 
@@ -227,7 +227,7 @@ class ImageArgs:
         - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
         - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 
-        Default value: false
+        Default value: `false`
         """
         return pulumi.get(self, "force")
 
@@ -302,7 +302,7 @@ class ImageArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        . Field `name` has been deprecated from provider version 1.227.0. New field `image_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -390,19 +390,19 @@ class _ImageState:
         """
         Input properties used for looking up and filtering Image resources.
 
-        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\\_64`, `arm64`. Default value: `x86\\_64`.
+        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x86_64`. Default value: `x86\\_64`.
         :param pulumi.Input[_builtins.str] boot_mode: The new boot mode of the image. Valid values:
                
-               *   BIOS: Basic Input/Output System (BIOS)
+               * BIOS: Basic Input/Output System (BIOS)
                
-               *   UEFI: Unified Extensible Firmware Interface (UEFI)
+               * UEFI: Unified Extensible Firmware Interface (UEFI)
                
-               *   UEFI-Preferred: BIOS and UEFI
+               * UEFI-Preferred: BIOS and UEFI
                
                > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
                
                > **NOTE:**   For information about the UEFI-Preferred boot mode, see [Best practices for ECS instance boot modes](https://www.alibabacloud.com/help/en/doc-detail/2244655.html).
-        :param pulumi.Input[_builtins.str] create_time: The create time
+        :param pulumi.Input[_builtins.str] create_time: (String) The create time
         :param pulumi.Input[_builtins.bool] delete_auto_snapshot: Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
         :param pulumi.Input[_builtins.str] description: The new description of the custom image. The description must be 2 to 256 characters in length It cannot start with `http://` or `https://`. This parameter is empty by default, which specifies that the original description is retained.
         :param pulumi.Input[_builtins.str] detection_strategy: The mode in which to check the custom image. If you do not specify this parameter, the image is not checked. Only the standard check mode is supported.
@@ -414,7 +414,7 @@ class _ImageState:
                - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
                - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
                
-               Default value: false
+               Default value: `false`
         :param pulumi.Input[_builtins.str] image_family: The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty.
         :param pulumi.Input[_builtins.str] image_name: The name of the custom image. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty. In this case, the original name is retained.
         :param pulumi.Input[_builtins.str] image_version: The image version.
@@ -422,17 +422,19 @@ class _ImageState:
                > **NOTE:**  If you specify an instance by configuring `InstanceId`, and the instance uses an Alibaba Cloud Marketplace image or a custom image that is created from an Alibaba Cloud Marketplace image, you must leave this parameter empty or set this parameter to the value of ImageVersion of the instance.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] license_type: The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.227.0. New field `image_name` instead.
         :param pulumi.Input[_builtins.str] platform: The operating system distribution for the system disk in the custom image. If you specify a data disk snapshot to create the system disk of the custom image, use Platform to specify the operating system distribution for the system disk. Valid values: `Aliyun`, `Anolis`, `CentOS`, `Ubuntu`, `CoreOS`, `SUSE`, `Debian`, `OpenSUSE`, `FreeBSD`, `RedHat`, `Kylin`, `UOS`, `Fedora`, `Fedora CoreOS`, `CentOS Stream`, `AlmaLinux`, `Rocky Linux`, `Gentoo`, `Customized Linux`, `Others Linux`, `Windows Server 2022`, `Windows Server 2019`, `Windows Server 2016`, `Windows Server 2012`, `Windows Server 2008`, `Windows Server 2003`. Default value: `Others Linux`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which to assign the custom image. If you do not specify this parameter, the image is assigned to the default resource group.
                
                > **NOTE:**   If you call the CreateImage operation as a Resource Access Management (RAM) user who does not have the permissions to manage the default resource group and do not specify `ResourceGroupId`, the `Forbbiden: User not authorized to operate on the specified resource` error message is returned. You must specify the ID of a resource group that the RAM user has the permissions to manage or grant the RAM user the permissions to manage the default resource group before you call the CreateImage operation again.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot that you want to use to create the custom image.
-        :param pulumi.Input[_builtins.str] status: The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.bool] usable: Indicates whether the image is available. Valid values:
+        :param pulumi.Input[_builtins.bool] usable: (Bool) Indicates whether the image is available. Valid values:
+               * true: The image is available and can be used to create ECS instances.
+               * false: The image is unavailable and cannot be used to create ECS instances.
         """
         if architecture is not None:
             pulumi.set(__self__, "architecture", architecture)
@@ -484,7 +486,7 @@ class _ImageState:
     @pulumi.getter
     def architecture(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\\_64`, `arm64`. Default value: `x86\\_64`.
+        The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x86_64`. Default value: `x86\\_64`.
         """
         return pulumi.get(self, "architecture")
 
@@ -498,11 +500,11 @@ class _ImageState:
         """
         The new boot mode of the image. Valid values:
 
-        *   BIOS: Basic Input/Output System (BIOS)
+        * BIOS: Basic Input/Output System (BIOS)
 
-        *   UEFI: Unified Extensible Firmware Interface (UEFI)
+        * UEFI: Unified Extensible Firmware Interface (UEFI)
 
-        *   UEFI-Preferred: BIOS and UEFI
+        * UEFI-Preferred: BIOS and UEFI
 
         > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 
@@ -518,7 +520,7 @@ class _ImageState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The create time
+        (String) The create time
         """
         return pulumi.get(self, "create_time")
 
@@ -596,7 +598,7 @@ class _ImageState:
         - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
         - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 
-        Default value: false
+        Default value: `false`
         """
         return pulumi.get(self, "force")
 
@@ -671,7 +673,7 @@ class _ImageState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        . Field `name` has been deprecated from provider version 1.227.0. New field `image_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -721,7 +723,7 @@ class _ImageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+        (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
         """
         return pulumi.get(self, "status")
 
@@ -747,7 +749,9 @@ class _ImageState:
     @pulumi.getter
     def usable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the image is available. Valid values:
+        (Bool) Indicates whether the image is available. Valid values:
+        * true: The image is available and can be used to create ECS instances.
+        * false: The image is unavailable and cannot be used to create ECS instances.
         """
         return pulumi.get(self, "usable")
 
@@ -854,14 +858,14 @@ class Image(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\\_64`, `arm64`. Default value: `x86\\_64`.
+        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x86_64`. Default value: `x86\\_64`.
         :param pulumi.Input[_builtins.str] boot_mode: The new boot mode of the image. Valid values:
                
-               *   BIOS: Basic Input/Output System (BIOS)
+               * BIOS: Basic Input/Output System (BIOS)
                
-               *   UEFI: Unified Extensible Firmware Interface (UEFI)
+               * UEFI: Unified Extensible Firmware Interface (UEFI)
                
-               *   UEFI-Preferred: BIOS and UEFI
+               * UEFI-Preferred: BIOS and UEFI
                
                > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
                
@@ -877,7 +881,7 @@ class Image(pulumi.CustomResource):
                - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
                - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
                
-               Default value: false
+               Default value: `false`
         :param pulumi.Input[_builtins.str] image_family: The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty.
         :param pulumi.Input[_builtins.str] image_name: The name of the custom image. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty. In this case, the original name is retained.
         :param pulumi.Input[_builtins.str] image_version: The image version.
@@ -885,7 +889,7 @@ class Image(pulumi.CustomResource):
                > **NOTE:**  If you specify an instance by configuring `InstanceId`, and the instance uses an Alibaba Cloud Marketplace image or a custom image that is created from an Alibaba Cloud Marketplace image, you must leave this parameter empty or set this parameter to the value of ImageVersion of the instance.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] license_type: The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.227.0. New field `image_name` instead.
         :param pulumi.Input[_builtins.str] platform: The operating system distribution for the system disk in the custom image. If you specify a data disk snapshot to create the system disk of the custom image, use Platform to specify the operating system distribution for the system disk. Valid values: `Aliyun`, `Anolis`, `CentOS`, `Ubuntu`, `CoreOS`, `SUSE`, `Debian`, `OpenSUSE`, `FreeBSD`, `RedHat`, `Kylin`, `UOS`, `Fedora`, `Fedora CoreOS`, `CentOS Stream`, `AlmaLinux`, `Rocky Linux`, `Gentoo`, `Customized Linux`, `Others Linux`, `Windows Server 2022`, `Windows Server 2019`, `Windows Server 2016`, `Windows Server 2012`, `Windows Server 2008`, `Windows Server 2003`. Default value: `Others Linux`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which to assign the custom image. If you do not specify this parameter, the image is assigned to the default resource group.
                
@@ -1073,19 +1077,19 @@ class Image(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\\_64`, `arm64`. Default value: `x86\\_64`.
+        :param pulumi.Input[_builtins.str] architecture: The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x86_64`. Default value: `x86\\_64`.
         :param pulumi.Input[_builtins.str] boot_mode: The new boot mode of the image. Valid values:
                
-               *   BIOS: Basic Input/Output System (BIOS)
+               * BIOS: Basic Input/Output System (BIOS)
                
-               *   UEFI: Unified Extensible Firmware Interface (UEFI)
+               * UEFI: Unified Extensible Firmware Interface (UEFI)
                
-               *   UEFI-Preferred: BIOS and UEFI
+               * UEFI-Preferred: BIOS and UEFI
                
                > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
                
                > **NOTE:**   For information about the UEFI-Preferred boot mode, see [Best practices for ECS instance boot modes](https://www.alibabacloud.com/help/en/doc-detail/2244655.html).
-        :param pulumi.Input[_builtins.str] create_time: The create time
+        :param pulumi.Input[_builtins.str] create_time: (String) The create time
         :param pulumi.Input[_builtins.bool] delete_auto_snapshot: Not the public attribute and it used to automatically delete dependence snapshots while deleting the image.
         :param pulumi.Input[_builtins.str] description: The new description of the custom image. The description must be 2 to 256 characters in length It cannot start with `http://` or `https://`. This parameter is empty by default, which specifies that the original description is retained.
         :param pulumi.Input[_builtins.str] detection_strategy: The mode in which to check the custom image. If you do not specify this parameter, the image is not checked. Only the standard check mode is supported.
@@ -1097,7 +1101,7 @@ class Image(pulumi.CustomResource):
                - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
                - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
                
-               Default value: false
+               Default value: `false`
         :param pulumi.Input[_builtins.str] image_family: The name of the image family. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty.
         :param pulumi.Input[_builtins.str] image_name: The name of the custom image. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with acs: or aliyun. It cannot contain http:// or https://. It can contain letters, digits, periods (.), colons (:), underscores (\\_), and hyphens (-). By default, this parameter is empty. In this case, the original name is retained.
         :param pulumi.Input[_builtins.str] image_version: The image version.
@@ -1105,17 +1109,19 @@ class Image(pulumi.CustomResource):
                > **NOTE:**  If you specify an instance by configuring `InstanceId`, and the instance uses an Alibaba Cloud Marketplace image or a custom image that is created from an Alibaba Cloud Marketplace image, you must leave this parameter empty or set this parameter to the value of ImageVersion of the instance.
         :param pulumi.Input[_builtins.str] instance_id: The instance ID.
         :param pulumi.Input[_builtins.str] license_type: The type of the license that is used to activate the operating system after the image is imported. Set the value to BYOL. BYOL: The license that comes with the source operating system is used. When you use the BYOL license, make sure that your license key is supported by Alibaba Cloud.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.227.0. New field `image_name` instead.
         :param pulumi.Input[_builtins.str] platform: The operating system distribution for the system disk in the custom image. If you specify a data disk snapshot to create the system disk of the custom image, use Platform to specify the operating system distribution for the system disk. Valid values: `Aliyun`, `Anolis`, `CentOS`, `Ubuntu`, `CoreOS`, `SUSE`, `Debian`, `OpenSUSE`, `FreeBSD`, `RedHat`, `Kylin`, `UOS`, `Fedora`, `Fedora CoreOS`, `CentOS Stream`, `AlmaLinux`, `Rocky Linux`, `Gentoo`, `Customized Linux`, `Others Linux`, `Windows Server 2022`, `Windows Server 2019`, `Windows Server 2016`, `Windows Server 2012`, `Windows Server 2008`, `Windows Server 2003`. Default value: `Others Linux`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which to assign the custom image. If you do not specify this parameter, the image is assigned to the default resource group.
                
                > **NOTE:**   If you call the CreateImage operation as a Resource Access Management (RAM) user who does not have the permissions to manage the default resource group and do not specify `ResourceGroupId`, the `Forbbiden: User not authorized to operate on the specified resource` error message is returned. You must specify the ID of a resource group that the RAM user has the permissions to manage or grant the RAM user the permissions to manage the default resource group before you call the CreateImage operation again.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot that you want to use to create the custom image.
-        :param pulumi.Input[_builtins.str] status: The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.bool] usable: Indicates whether the image is available. Valid values:
+        :param pulumi.Input[_builtins.bool] usable: (Bool) Indicates whether the image is available. Valid values:
+               * true: The image is available and can be used to create ECS instances.
+               * false: The image is unavailable and cannot be used to create ECS instances.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1196,7 +1202,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter
     def architecture(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\\_64`, `arm64`. Default value: `x86\\_64`.
+        The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x86_64`. Default value: `x86\\_64`.
         """
         return pulumi.get(self, "architecture")
 
@@ -1206,11 +1212,11 @@ class Image(pulumi.CustomResource):
         """
         The new boot mode of the image. Valid values:
 
-        *   BIOS: Basic Input/Output System (BIOS)
+        * BIOS: Basic Input/Output System (BIOS)
 
-        *   UEFI: Unified Extensible Firmware Interface (UEFI)
+        * UEFI: Unified Extensible Firmware Interface (UEFI)
 
-        *   UEFI-Preferred: BIOS and UEFI
+        * UEFI-Preferred: BIOS and UEFI
 
         > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
 
@@ -1222,7 +1228,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The create time
+        (String) The create time
         """
         return pulumi.get(self, "create_time")
 
@@ -1276,7 +1282,7 @@ class Image(pulumi.CustomResource):
         - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
         - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
 
-        Default value: false
+        Default value: `false`
         """
         return pulumi.get(self, "force")
 
@@ -1327,7 +1333,7 @@ class Image(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        . Field `name` has been deprecated from provider version 1.227.0. New field `image_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -1361,7 +1367,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+        (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
         """
         return pulumi.get(self, "status")
 
@@ -1379,7 +1385,9 @@ class Image(pulumi.CustomResource):
     @pulumi.getter
     def usable(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether the image is available. Valid values:
+        (Bool) Indicates whether the image is available. Valid values:
+        * true: The image is available and can be used to create ECS instances.
+        * false: The image is unavailable and cannot be used to create ECS instances.
         """
         return pulumi.get(self, "usable")
 

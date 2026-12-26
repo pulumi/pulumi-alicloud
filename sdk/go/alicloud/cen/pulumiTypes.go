@@ -19,16 +19,17 @@ type TrafficMarkingPolicyTrafficMatchRule struct {
 	// The destination network segment of the traffic message.
 	// The flow classification matches the traffic of the destination IP address in the destination network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination IP address.
 	DstCidr *string `pulumi:"dstCidr"`
-	// The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+	// The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
 	//
 	// The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
 	//
 	// The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-	// - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-	// - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+	//
+	// - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+	// - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
 	// - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
 	DstPortRanges []int `pulumi:"dstPortRanges"`
-	// The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+	// The DSCP value of the traffic message. Valid values: `0` to **63**.
 	//
 	// The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
 	//
@@ -40,13 +41,14 @@ type TrafficMarkingPolicyTrafficMatchRule struct {
 	// The source network segment of the traffic message.
 	// The flow classification rule matches the traffic of the source IP address in the source network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any source IP address.
 	SrcCidr *string `pulumi:"srcCidr"`
-	// The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+	// The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
 	//
 	// The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
 	//
 	// The current parameter supports entering up to two port numbers. The input format is described as follows:
-	// - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-	// - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+	//
+	// - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+	// - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
 	// - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
 	SrcPortRanges []int `pulumi:"srcPortRanges"`
 	// The description information of the stream classification rule.
@@ -74,16 +76,17 @@ type TrafficMarkingPolicyTrafficMatchRuleArgs struct {
 	// The destination network segment of the traffic message.
 	// The flow classification matches the traffic of the destination IP address in the destination network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination IP address.
 	DstCidr pulumi.StringPtrInput `pulumi:"dstCidr"`
-	// The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+	// The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
 	//
 	// The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
 	//
 	// The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-	// - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-	// - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+	//
+	// - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+	// - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
 	// - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
 	DstPortRanges pulumi.IntArrayInput `pulumi:"dstPortRanges"`
-	// The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+	// The DSCP value of the traffic message. Valid values: `0` to **63**.
 	//
 	// The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
 	//
@@ -95,13 +98,14 @@ type TrafficMarkingPolicyTrafficMatchRuleArgs struct {
 	// The source network segment of the traffic message.
 	// The flow classification rule matches the traffic of the source IP address in the source network segment. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any source IP address.
 	SrcCidr pulumi.StringPtrInput `pulumi:"srcCidr"`
-	// The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+	// The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
 	//
 	// The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
 	//
 	// The current parameter supports entering up to two port numbers. The input format is described as follows:
-	// - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-	// - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+	//
+	// - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+	// - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
 	// - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
 	SrcPortRanges pulumi.IntArrayInput `pulumi:"srcPortRanges"`
 	// The description information of the stream classification rule.
@@ -174,19 +178,20 @@ func (o TrafficMarkingPolicyTrafficMatchRuleOutput) DstCidr() pulumi.StringPtrOu
 	return o.ApplyT(func(v TrafficMarkingPolicyTrafficMatchRule) *string { return v.DstCidr }).(pulumi.StringPtrOutput)
 }
 
-// The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+// The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
 //
 // The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
 //
 // The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-// - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-// - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+//
+// - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+// - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
 // - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
 func (o TrafficMarkingPolicyTrafficMatchRuleOutput) DstPortRanges() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v TrafficMarkingPolicyTrafficMatchRule) []int { return v.DstPortRanges }).(pulumi.IntArrayOutput)
 }
 
-// The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+// The DSCP value of the traffic message. Valid values: `0` to **63**.
 //
 // The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
 //
@@ -207,13 +212,14 @@ func (o TrafficMarkingPolicyTrafficMatchRuleOutput) SrcCidr() pulumi.StringPtrOu
 	return o.ApplyT(func(v TrafficMarkingPolicyTrafficMatchRule) *string { return v.SrcCidr }).(pulumi.StringPtrOutput)
 }
 
-// The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+// The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
 //
 // The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
 //
 // The current parameter supports entering up to two port numbers. The input format is described as follows:
-// - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-// - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+//
+// - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+// - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
 // - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
 func (o TrafficMarkingPolicyTrafficMatchRuleOutput) SrcPortRanges() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v TrafficMarkingPolicyTrafficMatchRule) []int { return v.SrcPortRanges }).(pulumi.IntArrayOutput)
@@ -385,6 +391,143 @@ func (o TransitRouterMulticastDomainOptionsPtrOutput) Igmpv2Support() pulumi.Str
 			return nil
 		}
 		return v.Igmpv2Support
+	}).(pulumi.StringPtrOutput)
+}
+
+type TransitRouterServiceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+}
+
+// TransitRouterServiceTimeoutsInput is an input type that accepts TransitRouterServiceTimeoutsArgs and TransitRouterServiceTimeoutsOutput values.
+// You can construct a concrete instance of `TransitRouterServiceTimeoutsInput` via:
+//
+//	TransitRouterServiceTimeoutsArgs{...}
+type TransitRouterServiceTimeoutsInput interface {
+	pulumi.Input
+
+	ToTransitRouterServiceTimeoutsOutput() TransitRouterServiceTimeoutsOutput
+	ToTransitRouterServiceTimeoutsOutputWithContext(context.Context) TransitRouterServiceTimeoutsOutput
+}
+
+type TransitRouterServiceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (TransitRouterServiceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TransitRouterServiceTimeouts)(nil)).Elem()
+}
+
+func (i TransitRouterServiceTimeoutsArgs) ToTransitRouterServiceTimeoutsOutput() TransitRouterServiceTimeoutsOutput {
+	return i.ToTransitRouterServiceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i TransitRouterServiceTimeoutsArgs) ToTransitRouterServiceTimeoutsOutputWithContext(ctx context.Context) TransitRouterServiceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TransitRouterServiceTimeoutsOutput)
+}
+
+func (i TransitRouterServiceTimeoutsArgs) ToTransitRouterServiceTimeoutsPtrOutput() TransitRouterServiceTimeoutsPtrOutput {
+	return i.ToTransitRouterServiceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i TransitRouterServiceTimeoutsArgs) ToTransitRouterServiceTimeoutsPtrOutputWithContext(ctx context.Context) TransitRouterServiceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TransitRouterServiceTimeoutsOutput).ToTransitRouterServiceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// TransitRouterServiceTimeoutsPtrInput is an input type that accepts TransitRouterServiceTimeoutsArgs, TransitRouterServiceTimeoutsPtr and TransitRouterServiceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `TransitRouterServiceTimeoutsPtrInput` via:
+//
+//	        TransitRouterServiceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type TransitRouterServiceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToTransitRouterServiceTimeoutsPtrOutput() TransitRouterServiceTimeoutsPtrOutput
+	ToTransitRouterServiceTimeoutsPtrOutputWithContext(context.Context) TransitRouterServiceTimeoutsPtrOutput
+}
+
+type transitRouterServiceTimeoutsPtrType TransitRouterServiceTimeoutsArgs
+
+func TransitRouterServiceTimeoutsPtr(v *TransitRouterServiceTimeoutsArgs) TransitRouterServiceTimeoutsPtrInput {
+	return (*transitRouterServiceTimeoutsPtrType)(v)
+}
+
+func (*transitRouterServiceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TransitRouterServiceTimeouts)(nil)).Elem()
+}
+
+func (i *transitRouterServiceTimeoutsPtrType) ToTransitRouterServiceTimeoutsPtrOutput() TransitRouterServiceTimeoutsPtrOutput {
+	return i.ToTransitRouterServiceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *transitRouterServiceTimeoutsPtrType) ToTransitRouterServiceTimeoutsPtrOutputWithContext(ctx context.Context) TransitRouterServiceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TransitRouterServiceTimeoutsPtrOutput)
+}
+
+type TransitRouterServiceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (TransitRouterServiceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TransitRouterServiceTimeouts)(nil)).Elem()
+}
+
+func (o TransitRouterServiceTimeoutsOutput) ToTransitRouterServiceTimeoutsOutput() TransitRouterServiceTimeoutsOutput {
+	return o
+}
+
+func (o TransitRouterServiceTimeoutsOutput) ToTransitRouterServiceTimeoutsOutputWithContext(ctx context.Context) TransitRouterServiceTimeoutsOutput {
+	return o
+}
+
+func (o TransitRouterServiceTimeoutsOutput) ToTransitRouterServiceTimeoutsPtrOutput() TransitRouterServiceTimeoutsPtrOutput {
+	return o.ToTransitRouterServiceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o TransitRouterServiceTimeoutsOutput) ToTransitRouterServiceTimeoutsPtrOutputWithContext(ctx context.Context) TransitRouterServiceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TransitRouterServiceTimeouts) *TransitRouterServiceTimeouts {
+		return &v
+	}).(TransitRouterServiceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o TransitRouterServiceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TransitRouterServiceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type TransitRouterServiceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (TransitRouterServiceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TransitRouterServiceTimeouts)(nil)).Elem()
+}
+
+func (o TransitRouterServiceTimeoutsPtrOutput) ToTransitRouterServiceTimeoutsPtrOutput() TransitRouterServiceTimeoutsPtrOutput {
+	return o
+}
+
+func (o TransitRouterServiceTimeoutsPtrOutput) ToTransitRouterServiceTimeoutsPtrOutputWithContext(ctx context.Context) TransitRouterServiceTimeoutsPtrOutput {
+	return o
+}
+
+func (o TransitRouterServiceTimeoutsPtrOutput) Elem() TransitRouterServiceTimeoutsOutput {
+	return o.ApplyT(func(v *TransitRouterServiceTimeouts) TransitRouterServiceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret TransitRouterServiceTimeouts
+		return ret
+	}).(TransitRouterServiceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o TransitRouterServiceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TransitRouterServiceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -772,16 +915,26 @@ func (o TransitRouterVpnAttachmentZoneArrayOutput) Index(i pulumi.IntInput) Tran
 }
 
 type GetBandwidthLimitsLimit struct {
-	// The bandwidth limit configured for the interconnected regions communication.
+	// (Int) The bandwidth limit configured for the interconnected regions communication.
 	BandwidthLimit int `pulumi:"bandwidthLimit"`
-	// ID of the CEN instance.
+	// (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
+	// (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+	BandwidthType string `pulumi:"bandwidthType"`
+	// (String) The ID of the CEN instance.
+	CenId string `pulumi:"cenId"`
+	// (String) The ID of the geographic span of the interconnected regions.
+	GeographicSpanId string `pulumi:"geographicSpanId"`
+	// (String) ID of the CEN instance.
 	InstanceId string `pulumi:"instanceId"`
-	// ID of local region.
+	// (String) ID of local region.
 	LocalRegionId string `pulumi:"localRegionId"`
-	// ID of opposite region.
+	// (String) ID of opposite region.
 	OppositeRegionId string `pulumi:"oppositeRegionId"`
-	// Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
+	// (String) Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
 	Status string `pulumi:"status"`
+	// (String) The ID of the transit router attachment associated with the bandwidth limit.
+	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
 }
 
 // GetBandwidthLimitsLimitInput is an input type that accepts GetBandwidthLimitsLimitArgs and GetBandwidthLimitsLimitOutput values.
@@ -796,16 +949,26 @@ type GetBandwidthLimitsLimitInput interface {
 }
 
 type GetBandwidthLimitsLimitArgs struct {
-	// The bandwidth limit configured for the interconnected regions communication.
+	// (Int) The bandwidth limit configured for the interconnected regions communication.
 	BandwidthLimit pulumi.IntInput `pulumi:"bandwidthLimit"`
-	// ID of the CEN instance.
+	// (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+	BandwidthPackageId pulumi.StringInput `pulumi:"bandwidthPackageId"`
+	// (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+	BandwidthType pulumi.StringInput `pulumi:"bandwidthType"`
+	// (String) The ID of the CEN instance.
+	CenId pulumi.StringInput `pulumi:"cenId"`
+	// (String) The ID of the geographic span of the interconnected regions.
+	GeographicSpanId pulumi.StringInput `pulumi:"geographicSpanId"`
+	// (String) ID of the CEN instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// ID of local region.
+	// (String) ID of local region.
 	LocalRegionId pulumi.StringInput `pulumi:"localRegionId"`
-	// ID of opposite region.
+	// (String) ID of opposite region.
 	OppositeRegionId pulumi.StringInput `pulumi:"oppositeRegionId"`
-	// Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
+	// (String) Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
 	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The ID of the transit router attachment associated with the bandwidth limit.
+	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
 }
 
 func (GetBandwidthLimitsLimitArgs) ElementType() reflect.Type {
@@ -859,29 +1022,54 @@ func (o GetBandwidthLimitsLimitOutput) ToGetBandwidthLimitsLimitOutputWithContex
 	return o
 }
 
-// The bandwidth limit configured for the interconnected regions communication.
+// (Int) The bandwidth limit configured for the interconnected regions communication.
 func (o GetBandwidthLimitsLimitOutput) BandwidthLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBandwidthLimitsLimit) int { return v.BandwidthLimit }).(pulumi.IntOutput)
 }
 
-// ID of the CEN instance.
+// (String) The ID of the cross-region bandwidth package used by the interconnected regions.
+func (o GetBandwidthLimitsLimitOutput) BandwidthPackageId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.BandwidthPackageId }).(pulumi.StringOutput)
+}
+
+// (String) The bandwidth type of the interconnected regions. Valid value: `BandwidthPackage`.
+func (o GetBandwidthLimitsLimitOutput) BandwidthType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.BandwidthType }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the CEN instance.
+func (o GetBandwidthLimitsLimitOutput) CenId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.CenId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the geographic span of the interconnected regions.
+func (o GetBandwidthLimitsLimitOutput) GeographicSpanId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.GeographicSpanId }).(pulumi.StringOutput)
+}
+
+// (String) ID of the CEN instance.
 func (o GetBandwidthLimitsLimitOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// ID of local region.
+// (String) ID of local region.
 func (o GetBandwidthLimitsLimitOutput) LocalRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.LocalRegionId }).(pulumi.StringOutput)
 }
 
-// ID of opposite region.
+// (String) ID of opposite region.
 func (o GetBandwidthLimitsLimitOutput) OppositeRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.OppositeRegionId }).(pulumi.StringOutput)
 }
 
-// Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
+// (String) Status of the CEN Bandwidth Limit, including "Active" and "Modifying".
 func (o GetBandwidthLimitsLimitOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the transit router attachment associated with the bandwidth limit.
+func (o GetBandwidthLimitsLimitOutput) TransitRouterAttachmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBandwidthLimitsLimit) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
 
 type GetBandwidthLimitsLimitArrayOutput struct{ *pulumi.OutputState }
@@ -905,48 +1093,49 @@ func (o GetBandwidthLimitsLimitArrayOutput) Index(i pulumi.IntInput) GetBandwidt
 }
 
 type GetBandwidthPackagesPackage struct {
-	// The bandwidth in Mbps of the CEN bandwidth package.
+	// (Int) The bandwidth in Mbps of the CEN bandwidth package.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The billing method, including `POSTPAY` and `PREPAY`.
+	// (String) The billing method, including `POSTPAY` and `PREPAY`.
 	BandwidthPackageChargeType string `pulumi:"bandwidthPackageChargeType"`
-	// Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+	// (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// The ID of the bandwidth package.
+	// (String) The ID of the bandwidth package.
 	CenBandwidthPackageId string `pulumi:"cenBandwidthPackageId"`
-	// The name of the bandwidth package.
+	// (String) The name of the bandwidth package.
 	CenBandwidthPackageName string `pulumi:"cenBandwidthPackageName"`
-	// The list of CEN instances that are associated with the bandwidth package.
+	// (List) The list of CEN instances that are associated with the bandwidth package.
 	CenIds []string `pulumi:"cenIds"`
-	// Description of the CEN Bandwidth Package.
+	// (String) Description of the CEN Bandwidth Package.
 	Description string `pulumi:"description"`
+	// (String) The expiration time of the CEN Bandwidth Package.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// Region ID of the interconnected regions.
+	// (String) Region ID of the interconnected regions.
 	GeographicRegionAId string `pulumi:"geographicRegionAId"`
-	// Region ID of the interconnected regions.
+	// (String) Region ID of the interconnected regions.
 	GeographicRegionBId string `pulumi:"geographicRegionBId"`
-	// The area ID of the cross-area connection.
+	// (String) The area ID of the cross-area connection.
 	GeographicSpanId string `pulumi:"geographicSpanId"`
-	// Indicates whether renewal data is involved.
+	// (String) Indicates whether renewal data is involved.
 	HasReservationData string `pulumi:"hasReservationData"`
-	// ID of the CEN Bandwidth Package.
+	// (String) ID of the CEN Bandwidth Package.
 	Id string `pulumi:"id"`
 	// ID of a CEN instance.
 	InstanceId string `pulumi:"instanceId"`
-	// Indicates whether the bandwidth package is a cross-border bandwidth package.
+	// (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
 	IsCrossBorder bool `pulumi:"isCrossBorder"`
-	// Name of the CEN Bandwidth Package.
+	// (String) Name of the CEN Bandwidth Package.
 	Name string `pulumi:"name"`
-	// The billing method of the bandwidth package.
+	// (String) The billing method of the bandwidth package.
 	PaymentType string `pulumi:"paymentType"`
-	// The expiration time of the temporary upgrade.
+	// (String) The expiration time of the temporary upgrade.
 	ReservationActiveTime string `pulumi:"reservationActiveTime"`
-	// The restored bandwidth after the temporary upgrade.
+	// (String) The restored bandwidth after the temporary upgrade.
 	ReservationBandwidth string `pulumi:"reservationBandwidth"`
-	// The billing method after the configuration change.
+	// (String) The billing method after the configuration change.
 	ReservationInternetChargeType string `pulumi:"reservationInternetChargeType"`
-	// The type of the configuration change.
+	// (String) The type of the configuration change.
 	ReservationOrderType string `pulumi:"reservationOrderType"`
-	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
 	Status string `pulumi:"status"`
 }
 
@@ -962,48 +1151,49 @@ type GetBandwidthPackagesPackageInput interface {
 }
 
 type GetBandwidthPackagesPackageArgs struct {
-	// The bandwidth in Mbps of the CEN bandwidth package.
+	// (Int) The bandwidth in Mbps of the CEN bandwidth package.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The billing method, including `POSTPAY` and `PREPAY`.
+	// (String) The billing method, including `POSTPAY` and `PREPAY`.
 	BandwidthPackageChargeType pulumi.StringInput `pulumi:"bandwidthPackageChargeType"`
-	// Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+	// (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// The ID of the bandwidth package.
+	// (String) The ID of the bandwidth package.
 	CenBandwidthPackageId pulumi.StringInput `pulumi:"cenBandwidthPackageId"`
-	// The name of the bandwidth package.
+	// (String) The name of the bandwidth package.
 	CenBandwidthPackageName pulumi.StringInput `pulumi:"cenBandwidthPackageName"`
-	// The list of CEN instances that are associated with the bandwidth package.
+	// (List) The list of CEN instances that are associated with the bandwidth package.
 	CenIds pulumi.StringArrayInput `pulumi:"cenIds"`
-	// Description of the CEN Bandwidth Package.
+	// (String) Description of the CEN Bandwidth Package.
 	Description pulumi.StringInput `pulumi:"description"`
+	// (String) The expiration time of the CEN Bandwidth Package.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// Region ID of the interconnected regions.
+	// (String) Region ID of the interconnected regions.
 	GeographicRegionAId pulumi.StringInput `pulumi:"geographicRegionAId"`
-	// Region ID of the interconnected regions.
+	// (String) Region ID of the interconnected regions.
 	GeographicRegionBId pulumi.StringInput `pulumi:"geographicRegionBId"`
-	// The area ID of the cross-area connection.
+	// (String) The area ID of the cross-area connection.
 	GeographicSpanId pulumi.StringInput `pulumi:"geographicSpanId"`
-	// Indicates whether renewal data is involved.
+	// (String) Indicates whether renewal data is involved.
 	HasReservationData pulumi.StringInput `pulumi:"hasReservationData"`
-	// ID of the CEN Bandwidth Package.
+	// (String) ID of the CEN Bandwidth Package.
 	Id pulumi.StringInput `pulumi:"id"`
 	// ID of a CEN instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Indicates whether the bandwidth package is a cross-border bandwidth package.
+	// (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
 	IsCrossBorder pulumi.BoolInput `pulumi:"isCrossBorder"`
-	// Name of the CEN Bandwidth Package.
+	// (String) Name of the CEN Bandwidth Package.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The billing method of the bandwidth package.
+	// (String) The billing method of the bandwidth package.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The expiration time of the temporary upgrade.
+	// (String) The expiration time of the temporary upgrade.
 	ReservationActiveTime pulumi.StringInput `pulumi:"reservationActiveTime"`
-	// The restored bandwidth after the temporary upgrade.
+	// (String) The restored bandwidth after the temporary upgrade.
 	ReservationBandwidth pulumi.StringInput `pulumi:"reservationBandwidth"`
-	// The billing method after the configuration change.
+	// (String) The billing method after the configuration change.
 	ReservationInternetChargeType pulumi.StringInput `pulumi:"reservationInternetChargeType"`
-	// The type of the configuration change.
+	// (String) The type of the configuration change.
 	ReservationOrderType pulumi.StringInput `pulumi:"reservationOrderType"`
-	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+	// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1058,66 +1248,67 @@ func (o GetBandwidthPackagesPackageOutput) ToGetBandwidthPackagesPackageOutputWi
 	return o
 }
 
-// The bandwidth in Mbps of the CEN bandwidth package.
+// (Int) The bandwidth in Mbps of the CEN bandwidth package.
 func (o GetBandwidthPackagesPackageOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The billing method, including `POSTPAY` and `PREPAY`.
+// (String) The billing method, including `POSTPAY` and `PREPAY`.
 func (o GetBandwidthPackagesPackageOutput) BandwidthPackageChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.BandwidthPackageChargeType }).(pulumi.StringOutput)
 }
 
-// Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+// (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
 func (o GetBandwidthPackagesPackageOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the bandwidth package.
+// (String) The ID of the bandwidth package.
 func (o GetBandwidthPackagesPackageOutput) CenBandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.CenBandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// The name of the bandwidth package.
+// (String) The name of the bandwidth package.
 func (o GetBandwidthPackagesPackageOutput) CenBandwidthPackageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.CenBandwidthPackageName }).(pulumi.StringOutput)
 }
 
-// The list of CEN instances that are associated with the bandwidth package.
+// (List) The list of CEN instances that are associated with the bandwidth package.
 func (o GetBandwidthPackagesPackageOutput) CenIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) []string { return v.CenIds }).(pulumi.StringArrayOutput)
 }
 
-// Description of the CEN Bandwidth Package.
+// (String) Description of the CEN Bandwidth Package.
 func (o GetBandwidthPackagesPackageOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// (String) The expiration time of the CEN Bandwidth Package.
 func (o GetBandwidthPackagesPackageOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// Region ID of the interconnected regions.
+// (String) Region ID of the interconnected regions.
 func (o GetBandwidthPackagesPackageOutput) GeographicRegionAId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.GeographicRegionAId }).(pulumi.StringOutput)
 }
 
-// Region ID of the interconnected regions.
+// (String) Region ID of the interconnected regions.
 func (o GetBandwidthPackagesPackageOutput) GeographicRegionBId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.GeographicRegionBId }).(pulumi.StringOutput)
 }
 
-// The area ID of the cross-area connection.
+// (String) The area ID of the cross-area connection.
 func (o GetBandwidthPackagesPackageOutput) GeographicSpanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.GeographicSpanId }).(pulumi.StringOutput)
 }
 
-// Indicates whether renewal data is involved.
+// (String) Indicates whether renewal data is involved.
 func (o GetBandwidthPackagesPackageOutput) HasReservationData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.HasReservationData }).(pulumi.StringOutput)
 }
 
-// ID of the CEN Bandwidth Package.
+// (String) ID of the CEN Bandwidth Package.
 func (o GetBandwidthPackagesPackageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1127,42 +1318,42 @@ func (o GetBandwidthPackagesPackageOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Indicates whether the bandwidth package is a cross-border bandwidth package.
+// (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
 func (o GetBandwidthPackagesPackageOutput) IsCrossBorder() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) bool { return v.IsCrossBorder }).(pulumi.BoolOutput)
 }
 
-// Name of the CEN Bandwidth Package.
+// (String) Name of the CEN Bandwidth Package.
 func (o GetBandwidthPackagesPackageOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The billing method of the bandwidth package.
+// (String) The billing method of the bandwidth package.
 func (o GetBandwidthPackagesPackageOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The expiration time of the temporary upgrade.
+// (String) The expiration time of the temporary upgrade.
 func (o GetBandwidthPackagesPackageOutput) ReservationActiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.ReservationActiveTime }).(pulumi.StringOutput)
 }
 
-// The restored bandwidth after the temporary upgrade.
+// (String) The restored bandwidth after the temporary upgrade.
 func (o GetBandwidthPackagesPackageOutput) ReservationBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.ReservationBandwidth }).(pulumi.StringOutput)
 }
 
-// The billing method after the configuration change.
+// (String) The billing method after the configuration change.
 func (o GetBandwidthPackagesPackageOutput) ReservationInternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.ReservationInternetChargeType }).(pulumi.StringOutput)
 }
 
-// The type of the configuration change.
+// (String) The type of the configuration change.
 func (o GetBandwidthPackagesPackageOutput) ReservationOrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.ReservationOrderType }).(pulumi.StringOutput)
 }
 
-// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+// Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
 func (o GetBandwidthPackagesPackageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBandwidthPackagesPackage) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1192,13 +1383,14 @@ type GetChildInstanceRouteEntryToAttachmentsAttachment struct {
 	CenId string `pulumi:"cenId"`
 	// The first ID of the resource
 	ChildInstanceRouteTableId string `pulumi:"childInstanceRouteTableId"`
-	// DestinationCidrBlock
+	// (String) DestinationCidrBlock
 	DestinationCidrBlock string `pulumi:"destinationCidrBlock"`
-	// The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+	// (String) The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
 	Id string `pulumi:"id"`
-	// ServiceType
+	// The route hosting type. Supported values:
+	// - `TR`: The route is hosted by a transit router.
 	ServiceType string `pulumi:"serviceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
@@ -1220,13 +1412,14 @@ type GetChildInstanceRouteEntryToAttachmentsAttachmentArgs struct {
 	CenId pulumi.StringInput `pulumi:"cenId"`
 	// The first ID of the resource
 	ChildInstanceRouteTableId pulumi.StringInput `pulumi:"childInstanceRouteTableId"`
-	// DestinationCidrBlock
+	// (String) DestinationCidrBlock
 	DestinationCidrBlock pulumi.StringInput `pulumi:"destinationCidrBlock"`
-	// The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+	// (String) The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ServiceType
+	// The route hosting type. Supported values:
+	// - `TR`: The route is hosted by a transit router.
 	ServiceType pulumi.StringInput `pulumi:"serviceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
@@ -1293,22 +1486,23 @@ func (o GetChildInstanceRouteEntryToAttachmentsAttachmentOutput) ChildInstanceRo
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsAttachment) string { return v.ChildInstanceRouteTableId }).(pulumi.StringOutput)
 }
 
-// DestinationCidrBlock
+// (String) DestinationCidrBlock
 func (o GetChildInstanceRouteEntryToAttachmentsAttachmentOutput) DestinationCidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsAttachment) string { return v.DestinationCidrBlock }).(pulumi.StringOutput)
 }
 
-// The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+// (String) The ID of the resource. The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
 func (o GetChildInstanceRouteEntryToAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ServiceType
+// The route hosting type. Supported values:
+// - `TR`: The route is hosted by a transit router.
 func (o GetChildInstanceRouteEntryToAttachmentsAttachmentOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsAttachment) string { return v.ServiceType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetChildInstanceRouteEntryToAttachmentsAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1341,7 +1535,7 @@ func (o GetChildInstanceRouteEntryToAttachmentsAttachmentArrayOutput) Index(i pu
 type GetFlowlogsFlowlog struct {
 	// The ID of Cen instance.
 	CenId string `pulumi:"cenId"`
-	// The createTime of flowlog.
+	// (String) The createTime of flowlog.
 	CreateTime string `pulumi:"createTime"`
 	// The description of the flowlog.
 	Description string `pulumi:"description"`
@@ -1351,25 +1545,25 @@ type GetFlowlogsFlowlog struct {
 	FlowLogName string `pulumi:"flowLogName"`
 	// Flowlog Version.
 	FlowLogVersion string `pulumi:"flowLogVersion"`
-	// The ID of FlowLog.
+	// (String) The ID of FlowLog.
 	Id string `pulumi:"id"`
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval int `pulumi:"interval"`
-	// (Available since v1.236.0) Log Format.
+	// (String, Available since v1.236.0) Log Format.
 	LogFormatString string `pulumi:"logFormatString"`
 	// The LogStore that stores the flowlog.
 	LogStoreName string `pulumi:"logStoreName"`
 	// The Project that stores the flowlog.
 	ProjectName string `pulumi:"projectName"`
-	// (Available since v1.236.0) Total number of records.
+	// (String, Available since v1.236.0) Total number of records.
 	RecordTotal string `pulumi:"recordTotal"`
 	// Region id
 	RegionId string `pulumi:"regionId"`
-	// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+	// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
 	Status string `pulumi:"status"`
-	// The tag of the resource.
+	// (Map) The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
+	// (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
 	// Transit Router ID
 	TransitRouterId string `pulumi:"transitRouterId"`
@@ -1389,7 +1583,7 @@ type GetFlowlogsFlowlogInput interface {
 type GetFlowlogsFlowlogArgs struct {
 	// The ID of Cen instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The createTime of flowlog.
+	// (String) The createTime of flowlog.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The description of the flowlog.
 	Description pulumi.StringInput `pulumi:"description"`
@@ -1399,25 +1593,25 @@ type GetFlowlogsFlowlogArgs struct {
 	FlowLogName pulumi.StringInput `pulumi:"flowLogName"`
 	// Flowlog Version.
 	FlowLogVersion pulumi.StringInput `pulumi:"flowLogVersion"`
-	// The ID of FlowLog.
+	// (String) The ID of FlowLog.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+	// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 	Interval pulumi.IntInput `pulumi:"interval"`
-	// (Available since v1.236.0) Log Format.
+	// (String, Available since v1.236.0) Log Format.
 	LogFormatString pulumi.StringInput `pulumi:"logFormatString"`
 	// The LogStore that stores the flowlog.
 	LogStoreName pulumi.StringInput `pulumi:"logStoreName"`
 	// The Project that stores the flowlog.
 	ProjectName pulumi.StringInput `pulumi:"projectName"`
-	// (Available since v1.236.0) Total number of records.
+	// (String, Available since v1.236.0) Total number of records.
 	RecordTotal pulumi.StringInput `pulumi:"recordTotal"`
 	// Region id
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+	// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
 	Status pulumi.StringInput `pulumi:"status"`
-	// The tag of the resource.
+	// (Map) The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
+	// (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
 	// Transit Router ID
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
@@ -1479,7 +1673,7 @@ func (o GetFlowlogsFlowlogOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The createTime of flowlog.
+// (String) The createTime of flowlog.
 func (o GetFlowlogsFlowlogOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -1504,17 +1698,17 @@ func (o GetFlowlogsFlowlogOutput) FlowLogVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.FlowLogVersion }).(pulumi.StringOutput)
 }
 
-// The ID of FlowLog.
+// (String) The ID of FlowLog.
 func (o GetFlowlogsFlowlogOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
 func (o GetFlowlogsFlowlogOutput) Interval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) int { return v.Interval }).(pulumi.IntOutput)
 }
 
-// (Available since v1.236.0) Log Format.
+// (String, Available since v1.236.0) Log Format.
 func (o GetFlowlogsFlowlogOutput) LogFormatString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.LogFormatString }).(pulumi.StringOutput)
 }
@@ -1529,7 +1723,7 @@ func (o GetFlowlogsFlowlogOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.236.0) Total number of records.
+// (String, Available since v1.236.0) Total number of records.
 func (o GetFlowlogsFlowlogOutput) RecordTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.RecordTotal }).(pulumi.StringOutput)
 }
@@ -1539,17 +1733,17 @@ func (o GetFlowlogsFlowlogOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
 func (o GetFlowlogsFlowlogOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// (Map) The tag of the resource.
 func (o GetFlowlogsFlowlogOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
+// (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.> This parameter is required.
 func (o GetFlowlogsFlowlogOutput) TransitRouterAttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlowlogsFlowlog) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
@@ -1580,21 +1774,21 @@ func (o GetFlowlogsFlowlogArrayOutput) Index(i pulumi.IntInput) GetFlowlogsFlowl
 }
 
 type GetInstanceAttachmentsAttachment struct {
-	// The time when the network is associated with the CEN instance.
+	// (String) The time when the network is associated with the CEN instance.
 	ChildInstanceAttachTime string `pulumi:"childInstanceAttachTime"`
-	// The ID of the network.
+	// (String) The ID of the network.
 	ChildInstanceId string `pulumi:"childInstanceId"`
-	// The ID of the account to which the network belongs.
+	// (Int) The ID of the account to which the network belongs.
 	ChildInstanceOwnerId int `pulumi:"childInstanceOwnerId"`
 	// The region to which the network to be queried belongs.
 	ChildInstanceRegionId string `pulumi:"childInstanceRegionId"`
 	// The type of the associated network. Valid values: `VPC`, `VBR` and `CCN`.
 	ChildInstanceType string `pulumi:"childInstanceType"`
-	// The ID of the CEN Instance Attachment.
+	// (String) The ID of the CEN Instance Attachment.
 	Id string `pulumi:"id"`
 	// The ID of the CEN instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
 	Status string `pulumi:"status"`
 }
 
@@ -1610,21 +1804,21 @@ type GetInstanceAttachmentsAttachmentInput interface {
 }
 
 type GetInstanceAttachmentsAttachmentArgs struct {
-	// The time when the network is associated with the CEN instance.
+	// (String) The time when the network is associated with the CEN instance.
 	ChildInstanceAttachTime pulumi.StringInput `pulumi:"childInstanceAttachTime"`
-	// The ID of the network.
+	// (String) The ID of the network.
 	ChildInstanceId pulumi.StringInput `pulumi:"childInstanceId"`
-	// The ID of the account to which the network belongs.
+	// (Int) The ID of the account to which the network belongs.
 	ChildInstanceOwnerId pulumi.IntInput `pulumi:"childInstanceOwnerId"`
 	// The region to which the network to be queried belongs.
 	ChildInstanceRegionId pulumi.StringInput `pulumi:"childInstanceRegionId"`
 	// The type of the associated network. Valid values: `VPC`, `VBR` and `CCN`.
 	ChildInstanceType pulumi.StringInput `pulumi:"childInstanceType"`
-	// The ID of the CEN Instance Attachment.
+	// (String) The ID of the CEN Instance Attachment.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the CEN instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+	// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1679,17 +1873,17 @@ func (o GetInstanceAttachmentsAttachmentOutput) ToGetInstanceAttachmentsAttachme
 	return o
 }
 
-// The time when the network is associated with the CEN instance.
+// (String) The time when the network is associated with the CEN instance.
 func (o GetInstanceAttachmentsAttachmentOutput) ChildInstanceAttachTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.ChildInstanceAttachTime }).(pulumi.StringOutput)
 }
 
-// The ID of the network.
+// (String) The ID of the network.
 func (o GetInstanceAttachmentsAttachmentOutput) ChildInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.ChildInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the account to which the network belongs.
+// (Int) The ID of the account to which the network belongs.
 func (o GetInstanceAttachmentsAttachmentOutput) ChildInstanceOwnerId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) int { return v.ChildInstanceOwnerId }).(pulumi.IntOutput)
 }
@@ -1704,7 +1898,7 @@ func (o GetInstanceAttachmentsAttachmentOutput) ChildInstanceType() pulumi.Strin
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.ChildInstanceType }).(pulumi.StringOutput)
 }
 
-// The ID of the CEN Instance Attachment.
+// (String) The ID of the CEN Instance Attachment.
 func (o GetInstanceAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1714,7 +1908,7 @@ func (o GetInstanceAttachmentsAttachmentOutput) InstanceId() pulumi.StringOutput
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
 func (o GetInstanceAttachmentsAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceAttachmentsAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1740,23 +1934,23 @@ func (o GetInstanceAttachmentsAttachmentArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetInstancesInstance struct {
-	// List of CEN Bandwidth Package IDs in the specified CEN instance.
+	// (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
 	CenBandwidthPackageIds []string `pulumi:"cenBandwidthPackageIds"`
-	// ID of the CEN instance.
+	// (String) ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// Name of the CEN instance.
+	// (String) Name of the CEN instance.
 	CenInstanceName string `pulumi:"cenInstanceName"`
-	// The creation time of the CEN Instance.
+	// (String) The creation time of the CEN Instance.
 	CreateTime string `pulumi:"createTime"`
-	// Description of the CEN instance.
+	// (String) Description of the CEN instance.
 	Description string `pulumi:"description"`
-	// ID of the CEN instance.
+	// (String) ID of the CEN instance.
 	Id string `pulumi:"id"`
-	// Name of the CEN instance.
+	// (String) Name of the CEN instance.
 	Name string `pulumi:"name"`
-	// Indicates the allowed level of CIDR block overlapping.
+	// (String) Indicates the allowed level of CIDR block overlapping.
 	ProtectionLevel string `pulumi:"protectionLevel"`
-	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -1774,23 +1968,23 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// List of CEN Bandwidth Package IDs in the specified CEN instance.
+	// (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
 	CenBandwidthPackageIds pulumi.StringArrayInput `pulumi:"cenBandwidthPackageIds"`
-	// ID of the CEN instance.
+	// (String) ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// Name of the CEN instance.
+	// (String) Name of the CEN instance.
 	CenInstanceName pulumi.StringInput `pulumi:"cenInstanceName"`
-	// The creation time of the CEN Instance.
+	// (String) The creation time of the CEN Instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Description of the CEN instance.
+	// (String) Description of the CEN instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the CEN instance.
+	// (String) ID of the CEN instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Name of the CEN instance.
+	// (String) Name of the CEN instance.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Indicates the allowed level of CIDR block overlapping.
+	// (String) Indicates the allowed level of CIDR block overlapping.
 	ProtectionLevel pulumi.StringInput `pulumi:"protectionLevel"`
-	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+	// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -1847,47 +2041,47 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// List of CEN Bandwidth Package IDs in the specified CEN instance.
+// (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
 func (o GetInstancesInstanceOutput) CenBandwidthPackageIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.CenBandwidthPackageIds }).(pulumi.StringArrayOutput)
 }
 
-// ID of the CEN instance.
+// (String) ID of the CEN instance.
 func (o GetInstancesInstanceOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// Name of the CEN instance.
+// (String) Name of the CEN instance.
 func (o GetInstancesInstanceOutput) CenInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CenInstanceName }).(pulumi.StringOutput)
 }
 
-// The creation time of the CEN Instance.
+// (String) The creation time of the CEN Instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Description of the CEN instance.
+// (String) Description of the CEN instance.
 func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the CEN instance.
+// (String) ID of the CEN instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the CEN instance.
+// (String) Name of the CEN instance.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Indicates the allowed level of CIDR block overlapping.
+// (String) Indicates the allowed level of CIDR block overlapping.
 func (o GetInstancesInstanceOutput) ProtectionLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ProtectionLevel }).(pulumi.StringOutput)
 }
 
-// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1918,15 +2112,15 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetInterRegionTrafficQosPoliciesPolicy struct {
-	// The ID of the Inter Region Traffic Qos Policy.
+	// (String) The ID of the Inter Region Traffic Qos Policy.
 	Id string `pulumi:"id"`
-	// The description of the Inter Region Traffic Qos Policy.
+	// (String) The description of the Inter Region Traffic Qos Policy.
 	InterRegionTrafficQosPolicyDescription string `pulumi:"interRegionTrafficQosPolicyDescription"`
-	// The ID of the Inter Region Traffic Qos Policy.
+	// (String) The ID of the Inter Region Traffic Qos Policy.
 	InterRegionTrafficQosPolicyId string `pulumi:"interRegionTrafficQosPolicyId"`
-	// The name of the Inter Region Traffic Qos Policy.
+	// (String) The name of the Inter Region Traffic Qos Policy.
 	InterRegionTrafficQosPolicyName string `pulumi:"interRegionTrafficQosPolicyName"`
-	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
 	Status string `pulumi:"status"`
 	// The ID of the inter-region connection.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
@@ -1946,15 +2140,15 @@ type GetInterRegionTrafficQosPoliciesPolicyInput interface {
 }
 
 type GetInterRegionTrafficQosPoliciesPolicyArgs struct {
-	// The ID of the Inter Region Traffic Qos Policy.
+	// (String) The ID of the Inter Region Traffic Qos Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The description of the Inter Region Traffic Qos Policy.
+	// (String) The description of the Inter Region Traffic Qos Policy.
 	InterRegionTrafficQosPolicyDescription pulumi.StringInput `pulumi:"interRegionTrafficQosPolicyDescription"`
-	// The ID of the Inter Region Traffic Qos Policy.
+	// (String) The ID of the Inter Region Traffic Qos Policy.
 	InterRegionTrafficQosPolicyId pulumi.StringInput `pulumi:"interRegionTrafficQosPolicyId"`
-	// The name of the Inter Region Traffic Qos Policy.
+	// (String) The name of the Inter Region Traffic Qos Policy.
 	InterRegionTrafficQosPolicyName pulumi.StringInput `pulumi:"interRegionTrafficQosPolicyName"`
-	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+	// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the inter-region connection.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
@@ -2013,27 +2207,27 @@ func (o GetInterRegionTrafficQosPoliciesPolicyOutput) ToGetInterRegionTrafficQos
 	return o
 }
 
-// The ID of the Inter Region Traffic Qos Policy.
+// (String) The ID of the Inter Region Traffic Qos Policy.
 func (o GetInterRegionTrafficQosPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The description of the Inter Region Traffic Qos Policy.
+// (String) The description of the Inter Region Traffic Qos Policy.
 func (o GetInterRegionTrafficQosPoliciesPolicyOutput) InterRegionTrafficQosPolicyDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesPolicy) string { return v.InterRegionTrafficQosPolicyDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the Inter Region Traffic Qos Policy.
+// (String) The ID of the Inter Region Traffic Qos Policy.
 func (o GetInterRegionTrafficQosPoliciesPolicyOutput) InterRegionTrafficQosPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesPolicy) string { return v.InterRegionTrafficQosPolicyId }).(pulumi.StringOutput)
 }
 
-// The name of the Inter Region Traffic Qos Policy.
+// (String) The name of the Inter Region Traffic Qos Policy.
 func (o GetInterRegionTrafficQosPoliciesPolicyOutput) InterRegionTrafficQosPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesPolicy) string { return v.InterRegionTrafficQosPolicyName }).(pulumi.StringOutput)
 }
 
-// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+// The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
 func (o GetInterRegionTrafficQosPoliciesPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2069,18 +2263,19 @@ func (o GetInterRegionTrafficQosPoliciesPolicyArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetInterRegionTrafficQosQueuesQueue struct {
-	// The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+	// (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
 	Dscps []string `pulumi:"dscps"`
-	Id    string   `pulumi:"id"`
-	// The description information of the traffic scheduling policy.
+	// (String) The ID of the Inter Region Traffic Qos Queue.
+	Id string `pulumi:"id"`
+	// (String) The description information of the traffic scheduling policy.
 	InterRegionTrafficQosQueueDescription string `pulumi:"interRegionTrafficQosQueueDescription"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	InterRegionTrafficQosQueueId string `pulumi:"interRegionTrafficQosQueueId"`
-	// The name of the traffic scheduling policy.
+	// (String) The name of the traffic scheduling policy.
 	InterRegionTrafficQosQueueName string `pulumi:"interRegionTrafficQosQueueName"`
-	// The percentage of cross-region bandwidth that the current queue can use.
+	// (Int) The percentage of cross-region bandwidth that the current queue can use.
 	RemainBandwidthPercent int `pulumi:"remainBandwidthPercent"`
-	// The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+	// (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
 	Status string `pulumi:"status"`
 	// The ID of the traffic scheduling policy.
 	TrafficQosPolicyId string `pulumi:"trafficQosPolicyId"`
@@ -2098,18 +2293,19 @@ type GetInterRegionTrafficQosQueuesQueueInput interface {
 }
 
 type GetInterRegionTrafficQosQueuesQueueArgs struct {
-	// The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+	// (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
 	Dscps pulumi.StringArrayInput `pulumi:"dscps"`
-	Id    pulumi.StringInput      `pulumi:"id"`
-	// The description information of the traffic scheduling policy.
+	// (String) The ID of the Inter Region Traffic Qos Queue.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The description information of the traffic scheduling policy.
 	InterRegionTrafficQosQueueDescription pulumi.StringInput `pulumi:"interRegionTrafficQosQueueDescription"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	InterRegionTrafficQosQueueId pulumi.StringInput `pulumi:"interRegionTrafficQosQueueId"`
-	// The name of the traffic scheduling policy.
+	// (String) The name of the traffic scheduling policy.
 	InterRegionTrafficQosQueueName pulumi.StringInput `pulumi:"interRegionTrafficQosQueueName"`
-	// The percentage of cross-region bandwidth that the current queue can use.
+	// (Int) The percentage of cross-region bandwidth that the current queue can use.
 	RemainBandwidthPercent pulumi.IntInput `pulumi:"remainBandwidthPercent"`
-	// The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+	// (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the traffic scheduling policy.
 	TrafficQosPolicyId pulumi.StringInput `pulumi:"trafficQosPolicyId"`
@@ -2166,36 +2362,37 @@ func (o GetInterRegionTrafficQosQueuesQueueOutput) ToGetInterRegionTrafficQosQue
 	return o
 }
 
-// The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
+// (List) The DSCP value of the traffic packet to be matched in the current queue, ranging from 0 to 63.
 func (o GetInterRegionTrafficQosQueuesQueueOutput) Dscps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesQueue) []string { return v.Dscps }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of the Inter Region Traffic Qos Queue.
 func (o GetInterRegionTrafficQosQueuesQueueOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesQueue) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The description information of the traffic scheduling policy.
+// (String) The description information of the traffic scheduling policy.
 func (o GetInterRegionTrafficQosQueuesQueueOutput) InterRegionTrafficQosQueueDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesQueue) string { return v.InterRegionTrafficQosQueueDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetInterRegionTrafficQosQueuesQueueOutput) InterRegionTrafficQosQueueId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesQueue) string { return v.InterRegionTrafficQosQueueId }).(pulumi.StringOutput)
 }
 
-// The name of the traffic scheduling policy.
+// (String) The name of the traffic scheduling policy.
 func (o GetInterRegionTrafficQosQueuesQueueOutput) InterRegionTrafficQosQueueName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesQueue) string { return v.InterRegionTrafficQosQueueName }).(pulumi.StringOutput)
 }
 
-// The percentage of cross-region bandwidth that the current queue can use.
+// (Int) The percentage of cross-region bandwidth that the current queue can use.
 func (o GetInterRegionTrafficQosQueuesQueueOutput) RemainBandwidthPercent() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesQueue) int { return v.RemainBandwidthPercent }).(pulumi.IntOutput)
 }
 
-// The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
+// (String) The status of the traffic scheduling policy. -**Creating**: The function is being created.-**Active**: available.-**Modifying**: is being modified.-**Deleting**: Deleted.-**Deleted**: Deleted.
 func (o GetInterRegionTrafficQosQueuesQueueOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesQueue) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2226,19 +2423,19 @@ func (o GetInterRegionTrafficQosQueuesQueueArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetPrivateZonesZone struct {
-	// The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+	// (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
 	AccessRegionId string `pulumi:"accessRegionId"`
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+	// The service region is the target region of the PrivateZone service accessed through CEN.
 	HostRegionId string `pulumi:"hostRegionId"`
-	// The VPC that belongs to the service region.
+	// (String) The VPC that belongs to the service region.
 	HostVpcId string `pulumi:"hostVpcId"`
-	// The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
+	// (String) The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
 	Id string `pulumi:"id"`
-	// The DNS IP addresses of the PrivateZone service.
+	// (String) The DNS IP addresses of the PrivateZone service.
 	PrivateZoneDnsServers string `pulumi:"privateZoneDnsServers"`
-	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status string `pulumi:"status"`
 }
 
@@ -2254,19 +2451,19 @@ type GetPrivateZonesZoneInput interface {
 }
 
 type GetPrivateZonesZoneArgs struct {
-	// The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+	// (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
 	AccessRegionId pulumi.StringInput `pulumi:"accessRegionId"`
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+	// The service region is the target region of the PrivateZone service accessed through CEN.
 	HostRegionId pulumi.StringInput `pulumi:"hostRegionId"`
-	// The VPC that belongs to the service region.
+	// (String) The VPC that belongs to the service region.
 	HostVpcId pulumi.StringInput `pulumi:"hostVpcId"`
-	// The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
+	// (String) The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The DNS IP addresses of the PrivateZone service.
+	// (String) The DNS IP addresses of the PrivateZone service.
 	PrivateZoneDnsServers pulumi.StringInput `pulumi:"privateZoneDnsServers"`
-	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2321,7 +2518,7 @@ func (o GetPrivateZonesZoneOutput) ToGetPrivateZonesZoneOutputWithContext(ctx co
 	return o
 }
 
-// The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+// (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
 func (o GetPrivateZonesZoneOutput) AccessRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesZone) string { return v.AccessRegionId }).(pulumi.StringOutput)
 }
@@ -2331,27 +2528,27 @@ func (o GetPrivateZonesZoneOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesZone) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+// The service region is the target region of the PrivateZone service accessed through CEN.
 func (o GetPrivateZonesZoneOutput) HostRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesZone) string { return v.HostRegionId }).(pulumi.StringOutput)
 }
 
-// The VPC that belongs to the service region.
+// (String) The VPC that belongs to the service region.
 func (o GetPrivateZonesZoneOutput) HostVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesZone) string { return v.HostVpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
+// (String) The ID of the private zone. It formats as `<cen_id>:<access_region_id>`.
 func (o GetPrivateZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The DNS IP addresses of the PrivateZone service.
+// (String) The DNS IP addresses of the PrivateZone service.
 func (o GetPrivateZonesZoneOutput) PrivateZoneDnsServers() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesZone) string { return v.PrivateZoneDnsServers }).(pulumi.StringOutput)
 }
 
-// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 func (o GetPrivateZonesZoneOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesZone) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2377,15 +2574,15 @@ func (o GetPrivateZonesZoneArrayOutput) Index(i pulumi.IntInput) GetPrivateZones
 }
 
 type GetRegionRouteEntriesEntry struct {
-	// The destination CIDR block of the route entry.
+	// (String) The destination CIDR block of the route entry.
 	CidrBlock string `pulumi:"cidrBlock"`
-	// ID of the next hop.
+	// (String) ID of the next hop.
 	NextHopId string `pulumi:"nextHopId"`
-	// ID of the region where the next hop is located.
+	// (String) ID of the region where the next hop is located.
 	NextHopRegionId string `pulumi:"nextHopRegionId"`
-	// Type of the next hop.
+	// (String) Type of the next hop.
 	NextHopType string `pulumi:"nextHopType"`
-	// Type of the route entry.
+	// (String) Type of the route entry.
 	Type string `pulumi:"type"`
 }
 
@@ -2401,15 +2598,15 @@ type GetRegionRouteEntriesEntryInput interface {
 }
 
 type GetRegionRouteEntriesEntryArgs struct {
-	// The destination CIDR block of the route entry.
+	// (String) The destination CIDR block of the route entry.
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// ID of the next hop.
+	// (String) ID of the next hop.
 	NextHopId pulumi.StringInput `pulumi:"nextHopId"`
-	// ID of the region where the next hop is located.
+	// (String) ID of the region where the next hop is located.
 	NextHopRegionId pulumi.StringInput `pulumi:"nextHopRegionId"`
-	// Type of the next hop.
+	// (String) Type of the next hop.
 	NextHopType pulumi.StringInput `pulumi:"nextHopType"`
-	// Type of the route entry.
+	// (String) Type of the route entry.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2464,27 +2661,27 @@ func (o GetRegionRouteEntriesEntryOutput) ToGetRegionRouteEntriesEntryOutputWith
 	return o
 }
 
-// The destination CIDR block of the route entry.
+// (String) The destination CIDR block of the route entry.
 func (o GetRegionRouteEntriesEntryOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionRouteEntriesEntry) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// ID of the next hop.
+// (String) ID of the next hop.
 func (o GetRegionRouteEntriesEntryOutput) NextHopId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionRouteEntriesEntry) string { return v.NextHopId }).(pulumi.StringOutput)
 }
 
-// ID of the region where the next hop is located.
+// (String) ID of the region where the next hop is located.
 func (o GetRegionRouteEntriesEntryOutput) NextHopRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionRouteEntriesEntry) string { return v.NextHopRegionId }).(pulumi.StringOutput)
 }
 
-// Type of the next hop.
+// (String) Type of the next hop.
 func (o GetRegionRouteEntriesEntryOutput) NextHopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionRouteEntriesEntry) string { return v.NextHopType }).(pulumi.StringOutput)
 }
 
-// Type of the route entry.
+// (String) Type of the route entry.
 func (o GetRegionRouteEntriesEntryOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionRouteEntriesEntry) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2512,19 +2709,19 @@ func (o GetRegionRouteEntriesEntryArrayOutput) Index(i pulumi.IntInput) GetRegio
 type GetRouteEntriesEntry struct {
 	// The destination CIDR block of the route entry to query.
 	CidrBlock string `pulumi:"cidrBlock"`
-	// A list of conflicted Route Entries. Each element contains the following attributes:
+	// A list of conflicted Route Entries.
 	Conflicts []GetRouteEntriesEntryConflict `pulumi:"conflicts"`
-	// ID of the next hop.
+	// (String) ID of the next hop.
 	NextHopId string `pulumi:"nextHopId"`
-	// Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
+	// (String) Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
 	NextHopType string `pulumi:"nextHopType"`
-	// Whether to allow the route entry to be published or removed to or from CEN.
+	// (Bool) Whether to allow the route entry to be published or removed to or from CEN.
 	OperationalMode bool `pulumi:"operationalMode"`
-	// The publish status of the route entry in CEN, including "Published" and "NonPublished".
+	// (String) The publish status of the route entry in CEN, including "Published" and "NonPublished".
 	PublishStatus string `pulumi:"publishStatus"`
 	// ID of the route table of the VPC or VBR.
 	RouteTableId string `pulumi:"routeTableId"`
-	// Type of the route entry, including "System", "Custom" and "BGP".
+	// (String) Type of the route entry, including "System", "Custom" and "BGP".
 	RouteType string `pulumi:"routeType"`
 }
 
@@ -2542,19 +2739,19 @@ type GetRouteEntriesEntryInput interface {
 type GetRouteEntriesEntryArgs struct {
 	// The destination CIDR block of the route entry to query.
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// A list of conflicted Route Entries. Each element contains the following attributes:
+	// A list of conflicted Route Entries.
 	Conflicts GetRouteEntriesEntryConflictArrayInput `pulumi:"conflicts"`
-	// ID of the next hop.
+	// (String) ID of the next hop.
 	NextHopId pulumi.StringInput `pulumi:"nextHopId"`
-	// Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
+	// (String) Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
 	NextHopType pulumi.StringInput `pulumi:"nextHopType"`
-	// Whether to allow the route entry to be published or removed to or from CEN.
+	// (Bool) Whether to allow the route entry to be published or removed to or from CEN.
 	OperationalMode pulumi.BoolInput `pulumi:"operationalMode"`
-	// The publish status of the route entry in CEN, including "Published" and "NonPublished".
+	// (String) The publish status of the route entry in CEN, including "Published" and "NonPublished".
 	PublishStatus pulumi.StringInput `pulumi:"publishStatus"`
 	// ID of the route table of the VPC or VBR.
 	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
-	// Type of the route entry, including "System", "Custom" and "BGP".
+	// (String) Type of the route entry, including "System", "Custom" and "BGP".
 	RouteType pulumi.StringInput `pulumi:"routeType"`
 }
 
@@ -2614,27 +2811,27 @@ func (o GetRouteEntriesEntryOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// A list of conflicted Route Entries. Each element contains the following attributes:
+// A list of conflicted Route Entries.
 func (o GetRouteEntriesEntryOutput) Conflicts() GetRouteEntriesEntryConflictArrayOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) []GetRouteEntriesEntryConflict { return v.Conflicts }).(GetRouteEntriesEntryConflictArrayOutput)
 }
 
-// ID of the next hop.
+// (String) ID of the next hop.
 func (o GetRouteEntriesEntryOutput) NextHopId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.NextHopId }).(pulumi.StringOutput)
 }
 
-// Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
+// (String) Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
 func (o GetRouteEntriesEntryOutput) NextHopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.NextHopType }).(pulumi.StringOutput)
 }
 
-// Whether to allow the route entry to be published or removed to or from CEN.
+// (Bool) Whether to allow the route entry to be published or removed to or from CEN.
 func (o GetRouteEntriesEntryOutput) OperationalMode() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) bool { return v.OperationalMode }).(pulumi.BoolOutput)
 }
 
-// The publish status of the route entry in CEN, including "Published" and "NonPublished".
+// (String) The publish status of the route entry in CEN, including "Published" and "NonPublished".
 func (o GetRouteEntriesEntryOutput) PublishStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.PublishStatus }).(pulumi.StringOutput)
 }
@@ -2644,7 +2841,7 @@ func (o GetRouteEntriesEntryOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// Type of the route entry, including "System", "Custom" and "BGP".
+// (String) Type of the route entry, including "System", "Custom" and "BGP".
 func (o GetRouteEntriesEntryOutput) RouteType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.RouteType }).(pulumi.StringOutput)
 }
@@ -2674,11 +2871,11 @@ type GetRouteEntriesEntryConflict struct {
 	CidrBlock string `pulumi:"cidrBlock"`
 	// ID of the CEN instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the CEN child instance.
+	// (String) The type of the CEN child instance.
 	InstanceType string `pulumi:"instanceType"`
-	// ID of the region where the conflicted route entry is located.
+	// (String) ID of the region where the conflicted route entry is located.
 	RegionId string `pulumi:"regionId"`
-	// Reasons of exceptions.
+	// (String) Reasons of exceptions.
 	Status string `pulumi:"status"`
 }
 
@@ -2698,11 +2895,11 @@ type GetRouteEntriesEntryConflictArgs struct {
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
 	// ID of the CEN instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The type of the CEN child instance.
+	// (String) The type of the CEN child instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// ID of the region where the conflicted route entry is located.
+	// (String) ID of the region where the conflicted route entry is located.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// Reasons of exceptions.
+	// (String) Reasons of exceptions.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2767,17 +2964,17 @@ func (o GetRouteEntriesEntryConflictOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntryConflict) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the CEN child instance.
+// (String) The type of the CEN child instance.
 func (o GetRouteEntriesEntryConflictOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntryConflict) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// ID of the region where the conflicted route entry is located.
+// (String) ID of the region where the conflicted route entry is located.
 func (o GetRouteEntriesEntryConflictOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntryConflict) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Reasons of exceptions.
+// (String) Reasons of exceptions.
 func (o GetRouteEntriesEntryConflictOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntryConflict) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2803,65 +3000,67 @@ func (o GetRouteEntriesEntryConflictArrayOutput) Index(i pulumi.IntInput) GetRou
 }
 
 type GetRouteMapsMap struct {
-	// A match statement. It indicates the mode in which the as-path attribute is matched.
+	// (String) A match statement. It indicates the mode in which the as-path attribute is matched.
 	AsPathMatchMode string `pulumi:"asPathMatchMode"`
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
 	// The ID of the region to which the CEN instance belongs.
 	CenRegionId string `pulumi:"cenRegionId"`
-	// A match statement. It indicates the mode in which the prefix attribute is matched.
+	// (String) A match statement. It indicates the mode in which the prefix attribute is matched.
 	CidrMatchMode string `pulumi:"cidrMatchMode"`
-	// A match statement. It indicates the mode in which the community attribute is matched.
+	// (String) A match statement. It indicates the mode in which the community attribute is matched.
 	CommunityMatchMode string `pulumi:"communityMatchMode"`
-	// An action statement. It indicates the mode in which the community attribute is operated.
+	// (String) An action statement. It indicates the mode in which the community attribute is operated.
 	CommunityOperateMode string `pulumi:"communityOperateMode"`
-	// The description of the route map.
+	// (String) The description of the route map.
 	Description string `pulumi:"description"`
-	// A match statement that indicates the list of IDs of the destination instances.
+	// (List) A match statement that indicates the list of IDs of the destination instances.
 	DestinationChildInstanceTypes []string `pulumi:"destinationChildInstanceTypes"`
-	// A match statement that indicates the prefix list.
+	// (List) A match statement that indicates the prefix list.
 	DestinationCidrBlocks []string `pulumi:"destinationCidrBlocks"`
-	// A match statement that indicates the list of IDs of the destination instances.
+	// (List) A match statement that indicates the list of IDs of the destination instances.
 	DestinationInstanceIds []string `pulumi:"destinationInstanceIds"`
-	// Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+	// (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
 	DestinationInstanceIdsReverseMatch bool `pulumi:"destinationInstanceIdsReverseMatch"`
-	// A match statement that indicates the list of IDs of the destination route tables.
+	// (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+	DestinationRegionIds []string `pulumi:"destinationRegionIds"`
+	// (List) A match statement that indicates the list of IDs of the destination route tables.
 	DestinationRouteTableIds []string `pulumi:"destinationRouteTableIds"`
-	// The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `routeMapId`.
+	// (String) The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `routeMapId`.
 	Id string `pulumi:"id"`
-	// The action that is performed to a route if the route meets all the match conditions.
+	// (String) The action that is performed to a route if the route meets all the match conditions.
 	MapResult string `pulumi:"mapResult"`
-	// A match statement that indicates the As path list.
+	// (List) A match statement that indicates the As path list.
 	MatchAsns []string `pulumi:"matchAsns"`
-	// A match statement that indicates the community set.
+	// (List) A match statement that indicates the community set.
 	MatchCommunitySets []string `pulumi:"matchCommunitySets"`
-	// The priority of the next route map that is associated with the current route map.
+	// (Int) The priority of the next route map that is associated with the current route map.
 	NextPriority int `pulumi:"nextPriority"`
-	// An action statement that operates the community attribute.
+	// (List) An action statement that operates the community attribute.
 	OperateCommunitySets []string `pulumi:"operateCommunitySets"`
-	// An action statement that modifies the preference of the route.
+	// (Int) An action statement that modifies the preference of the route.
 	Preference int `pulumi:"preference"`
-	// Indicates AS Path prepending when a regional gateway receives or publishes a route.
+	// (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
 	PrependAsPaths []string `pulumi:"prependAsPaths"`
-	// The priority of the route map.
+	// (Int) The priority of the route map.
 	Priority int `pulumi:"priority"`
-	// The ID of the route map.
+	// (String) The ID of the route map.
 	RouteMapId string `pulumi:"routeMapId"`
-	// A match statement that indicates the list of route types.
+	// (List) A match statement that indicates the list of route types.
 	RouteTypes []string `pulumi:"routeTypes"`
-	// A match statement that indicates the list of IDs of the source instances.
+	// (List) A match statement that indicates the list of IDs of the source instances.
 	SourceChildInstanceTypes []string `pulumi:"sourceChildInstanceTypes"`
-	// A match statement that indicates the list of IDs of the source instances.
+	// (List) A match statement that indicates the list of IDs of the source instances.
 	SourceInstanceIds []string `pulumi:"sourceInstanceIds"`
-	// Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+	// (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
 	SourceInstanceIdsReverseMatch bool `pulumi:"sourceInstanceIdsReverseMatch"`
-	// A match statement that indicates the list of IDs of the source regions.
+	// (List) A match statement that indicates the list of IDs of the source regions.
 	SourceRegionIds []string `pulumi:"sourceRegionIds"`
-	// A match statement that indicates the list of IDs of the source route tables.
+	// (List) A match statement that indicates the list of IDs of the source route tables.
 	SourceRouteTableIds []string `pulumi:"sourceRouteTableIds"`
-	// The status of the route map, including `Creating`, `Active` and `Deleting`.
+	// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status string `pulumi:"status"`
-	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection string `pulumi:"transmitDirection"`
 }
 
@@ -2877,65 +3076,67 @@ type GetRouteMapsMapInput interface {
 }
 
 type GetRouteMapsMapArgs struct {
-	// A match statement. It indicates the mode in which the as-path attribute is matched.
+	// (String) A match statement. It indicates the mode in which the as-path attribute is matched.
 	AsPathMatchMode pulumi.StringInput `pulumi:"asPathMatchMode"`
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
 	// The ID of the region to which the CEN instance belongs.
 	CenRegionId pulumi.StringInput `pulumi:"cenRegionId"`
-	// A match statement. It indicates the mode in which the prefix attribute is matched.
+	// (String) A match statement. It indicates the mode in which the prefix attribute is matched.
 	CidrMatchMode pulumi.StringInput `pulumi:"cidrMatchMode"`
-	// A match statement. It indicates the mode in which the community attribute is matched.
+	// (String) A match statement. It indicates the mode in which the community attribute is matched.
 	CommunityMatchMode pulumi.StringInput `pulumi:"communityMatchMode"`
-	// An action statement. It indicates the mode in which the community attribute is operated.
+	// (String) An action statement. It indicates the mode in which the community attribute is operated.
 	CommunityOperateMode pulumi.StringInput `pulumi:"communityOperateMode"`
-	// The description of the route map.
+	// (String) The description of the route map.
 	Description pulumi.StringInput `pulumi:"description"`
-	// A match statement that indicates the list of IDs of the destination instances.
+	// (List) A match statement that indicates the list of IDs of the destination instances.
 	DestinationChildInstanceTypes pulumi.StringArrayInput `pulumi:"destinationChildInstanceTypes"`
-	// A match statement that indicates the prefix list.
+	// (List) A match statement that indicates the prefix list.
 	DestinationCidrBlocks pulumi.StringArrayInput `pulumi:"destinationCidrBlocks"`
-	// A match statement that indicates the list of IDs of the destination instances.
+	// (List) A match statement that indicates the list of IDs of the destination instances.
 	DestinationInstanceIds pulumi.StringArrayInput `pulumi:"destinationInstanceIds"`
-	// Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+	// (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
 	DestinationInstanceIdsReverseMatch pulumi.BoolInput `pulumi:"destinationInstanceIdsReverseMatch"`
-	// A match statement that indicates the list of IDs of the destination route tables.
+	// (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+	DestinationRegionIds pulumi.StringArrayInput `pulumi:"destinationRegionIds"`
+	// (List) A match statement that indicates the list of IDs of the destination route tables.
 	DestinationRouteTableIds pulumi.StringArrayInput `pulumi:"destinationRouteTableIds"`
-	// The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `routeMapId`.
+	// (String) The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `routeMapId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The action that is performed to a route if the route meets all the match conditions.
+	// (String) The action that is performed to a route if the route meets all the match conditions.
 	MapResult pulumi.StringInput `pulumi:"mapResult"`
-	// A match statement that indicates the As path list.
+	// (List) A match statement that indicates the As path list.
 	MatchAsns pulumi.StringArrayInput `pulumi:"matchAsns"`
-	// A match statement that indicates the community set.
+	// (List) A match statement that indicates the community set.
 	MatchCommunitySets pulumi.StringArrayInput `pulumi:"matchCommunitySets"`
-	// The priority of the next route map that is associated with the current route map.
+	// (Int) The priority of the next route map that is associated with the current route map.
 	NextPriority pulumi.IntInput `pulumi:"nextPriority"`
-	// An action statement that operates the community attribute.
+	// (List) An action statement that operates the community attribute.
 	OperateCommunitySets pulumi.StringArrayInput `pulumi:"operateCommunitySets"`
-	// An action statement that modifies the preference of the route.
+	// (Int) An action statement that modifies the preference of the route.
 	Preference pulumi.IntInput `pulumi:"preference"`
-	// Indicates AS Path prepending when a regional gateway receives or publishes a route.
+	// (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
 	PrependAsPaths pulumi.StringArrayInput `pulumi:"prependAsPaths"`
-	// The priority of the route map.
+	// (Int) The priority of the route map.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The ID of the route map.
+	// (String) The ID of the route map.
 	RouteMapId pulumi.StringInput `pulumi:"routeMapId"`
-	// A match statement that indicates the list of route types.
+	// (List) A match statement that indicates the list of route types.
 	RouteTypes pulumi.StringArrayInput `pulumi:"routeTypes"`
-	// A match statement that indicates the list of IDs of the source instances.
+	// (List) A match statement that indicates the list of IDs of the source instances.
 	SourceChildInstanceTypes pulumi.StringArrayInput `pulumi:"sourceChildInstanceTypes"`
-	// A match statement that indicates the list of IDs of the source instances.
+	// (List) A match statement that indicates the list of IDs of the source instances.
 	SourceInstanceIds pulumi.StringArrayInput `pulumi:"sourceInstanceIds"`
-	// Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+	// (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
 	SourceInstanceIdsReverseMatch pulumi.BoolInput `pulumi:"sourceInstanceIdsReverseMatch"`
-	// A match statement that indicates the list of IDs of the source regions.
+	// (List) A match statement that indicates the list of IDs of the source regions.
 	SourceRegionIds pulumi.StringArrayInput `pulumi:"sourceRegionIds"`
-	// A match statement that indicates the list of IDs of the source route tables.
+	// (List) A match statement that indicates the list of IDs of the source route tables.
 	SourceRouteTableIds pulumi.StringArrayInput `pulumi:"sourceRouteTableIds"`
-	// The status of the route map, including `Creating`, `Active` and `Deleting`.
+	// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection pulumi.StringInput `pulumi:"transmitDirection"`
 }
 
@@ -2990,7 +3191,7 @@ func (o GetRouteMapsMapOutput) ToGetRouteMapsMapOutputWithContext(ctx context.Co
 	return o
 }
 
-// A match statement. It indicates the mode in which the as-path attribute is matched.
+// (String) A match statement. It indicates the mode in which the as-path attribute is matched.
 func (o GetRouteMapsMapOutput) AsPathMatchMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.AsPathMatchMode }).(pulumi.StringOutput)
 }
@@ -3005,137 +3206,142 @@ func (o GetRouteMapsMapOutput) CenRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.CenRegionId }).(pulumi.StringOutput)
 }
 
-// A match statement. It indicates the mode in which the prefix attribute is matched.
+// (String) A match statement. It indicates the mode in which the prefix attribute is matched.
 func (o GetRouteMapsMapOutput) CidrMatchMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.CidrMatchMode }).(pulumi.StringOutput)
 }
 
-// A match statement. It indicates the mode in which the community attribute is matched.
+// (String) A match statement. It indicates the mode in which the community attribute is matched.
 func (o GetRouteMapsMapOutput) CommunityMatchMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.CommunityMatchMode }).(pulumi.StringOutput)
 }
 
-// An action statement. It indicates the mode in which the community attribute is operated.
+// (String) An action statement. It indicates the mode in which the community attribute is operated.
 func (o GetRouteMapsMapOutput) CommunityOperateMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.CommunityOperateMode }).(pulumi.StringOutput)
 }
 
-// The description of the route map.
+// (String) The description of the route map.
 func (o GetRouteMapsMapOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// A match statement that indicates the list of IDs of the destination instances.
+// (List) A match statement that indicates the list of IDs of the destination instances.
 func (o GetRouteMapsMapOutput) DestinationChildInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.DestinationChildInstanceTypes }).(pulumi.StringArrayOutput)
 }
 
-// A match statement that indicates the prefix list.
+// (List) A match statement that indicates the prefix list.
 func (o GetRouteMapsMapOutput) DestinationCidrBlocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.DestinationCidrBlocks }).(pulumi.StringArrayOutput)
 }
 
-// A match statement that indicates the list of IDs of the destination instances.
+// (List) A match statement that indicates the list of IDs of the destination instances.
 func (o GetRouteMapsMapOutput) DestinationInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.DestinationInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+// (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
 func (o GetRouteMapsMapOutput) DestinationInstanceIdsReverseMatch() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) bool { return v.DestinationInstanceIdsReverseMatch }).(pulumi.BoolOutput)
 }
 
-// A match statement that indicates the list of IDs of the destination route tables.
+// (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+func (o GetRouteMapsMapOutput) DestinationRegionIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.DestinationRegionIds }).(pulumi.StringArrayOutput)
+}
+
+// (List) A match statement that indicates the list of IDs of the destination route tables.
 func (o GetRouteMapsMapOutput) DestinationRouteTableIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.DestinationRouteTableIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `routeMapId`.
+// (String) The ID of the route map. It formats as `<cen_id>:<route_map_id>`. Before 1.161.0, it is `routeMapId`.
 func (o GetRouteMapsMapOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The action that is performed to a route if the route meets all the match conditions.
+// (String) The action that is performed to a route if the route meets all the match conditions.
 func (o GetRouteMapsMapOutput) MapResult() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.MapResult }).(pulumi.StringOutput)
 }
 
-// A match statement that indicates the As path list.
+// (List) A match statement that indicates the As path list.
 func (o GetRouteMapsMapOutput) MatchAsns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.MatchAsns }).(pulumi.StringArrayOutput)
 }
 
-// A match statement that indicates the community set.
+// (List) A match statement that indicates the community set.
 func (o GetRouteMapsMapOutput) MatchCommunitySets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.MatchCommunitySets }).(pulumi.StringArrayOutput)
 }
 
-// The priority of the next route map that is associated with the current route map.
+// (Int) The priority of the next route map that is associated with the current route map.
 func (o GetRouteMapsMapOutput) NextPriority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) int { return v.NextPriority }).(pulumi.IntOutput)
 }
 
-// An action statement that operates the community attribute.
+// (List) An action statement that operates the community attribute.
 func (o GetRouteMapsMapOutput) OperateCommunitySets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.OperateCommunitySets }).(pulumi.StringArrayOutput)
 }
 
-// An action statement that modifies the preference of the route.
+// (Int) An action statement that modifies the preference of the route.
 func (o GetRouteMapsMapOutput) Preference() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) int { return v.Preference }).(pulumi.IntOutput)
 }
 
-// Indicates AS Path prepending when a regional gateway receives or publishes a route.
+// (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
 func (o GetRouteMapsMapOutput) PrependAsPaths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.PrependAsPaths }).(pulumi.StringArrayOutput)
 }
 
-// The priority of the route map.
+// (Int) The priority of the route map.
 func (o GetRouteMapsMapOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The ID of the route map.
+// (String) The ID of the route map.
 func (o GetRouteMapsMapOutput) RouteMapId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.RouteMapId }).(pulumi.StringOutput)
 }
 
-// A match statement that indicates the list of route types.
+// (List) A match statement that indicates the list of route types.
 func (o GetRouteMapsMapOutput) RouteTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.RouteTypes }).(pulumi.StringArrayOutput)
 }
 
-// A match statement that indicates the list of IDs of the source instances.
+// (List) A match statement that indicates the list of IDs of the source instances.
 func (o GetRouteMapsMapOutput) SourceChildInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.SourceChildInstanceTypes }).(pulumi.StringArrayOutput)
 }
 
-// A match statement that indicates the list of IDs of the source instances.
+// (List) A match statement that indicates the list of IDs of the source instances.
 func (o GetRouteMapsMapOutput) SourceInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.SourceInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+// (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
 func (o GetRouteMapsMapOutput) SourceInstanceIdsReverseMatch() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) bool { return v.SourceInstanceIdsReverseMatch }).(pulumi.BoolOutput)
 }
 
-// A match statement that indicates the list of IDs of the source regions.
+// (List) A match statement that indicates the list of IDs of the source regions.
 func (o GetRouteMapsMapOutput) SourceRegionIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.SourceRegionIds }).(pulumi.StringArrayOutput)
 }
 
-// A match statement that indicates the list of IDs of the source route tables.
+// (List) A match statement that indicates the list of IDs of the source route tables.
 func (o GetRouteMapsMapOutput) SourceRouteTableIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) []string { return v.SourceRouteTableIds }).(pulumi.StringArrayOutput)
 }
 
-// The status of the route map, including `Creating`, `Active` and `Deleting`.
+// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 func (o GetRouteMapsMapOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
 func (o GetRouteMapsMapOutput) TransmitDirection() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsMap) string { return v.TransmitDirection }).(pulumi.StringOutput)
 }
@@ -3165,9 +3371,9 @@ type GetRouteServicesService struct {
 	AccessRegionId string `pulumi:"accessRegionId"`
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The IP address of the cloud service.
+	// (List) The IP address of the cloud service.
 	Cidrs []string `pulumi:"cidrs"`
-	// The description of the cloud service.
+	// (String) The description of the cloud service.
 	Description string `pulumi:"description"`
 	// The domain name or IP address of the cloud service.
 	Host string `pulumi:"host"`
@@ -3175,11 +3381,11 @@ type GetRouteServicesService struct {
 	HostRegionId string `pulumi:"hostRegionId"`
 	// The VPC associated with the cloud service.
 	HostVpcId string `pulumi:"hostVpcId"`
-	// The ID of the route service.
+	// (String) The ID of the route service.
 	Id string `pulumi:"id"`
 	// The status of the cloud service. Valid values: `Active`, `Creating` and `Deleting`.
 	Status string `pulumi:"status"`
-	// The update interval. Default value: 5. The value cannot be modified.
+	// (String) The update interval. Default value: `5`. The value cannot be modified.
 	UpdateInterval string `pulumi:"updateInterval"`
 }
 
@@ -3199,9 +3405,9 @@ type GetRouteServicesServiceArgs struct {
 	AccessRegionId pulumi.StringInput `pulumi:"accessRegionId"`
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The IP address of the cloud service.
+	// (List) The IP address of the cloud service.
 	Cidrs pulumi.StringArrayInput `pulumi:"cidrs"`
-	// The description of the cloud service.
+	// (String) The description of the cloud service.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The domain name or IP address of the cloud service.
 	Host pulumi.StringInput `pulumi:"host"`
@@ -3209,11 +3415,11 @@ type GetRouteServicesServiceArgs struct {
 	HostRegionId pulumi.StringInput `pulumi:"hostRegionId"`
 	// The VPC associated with the cloud service.
 	HostVpcId pulumi.StringInput `pulumi:"hostVpcId"`
-	// The ID of the route service.
+	// (String) The ID of the route service.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The status of the cloud service. Valid values: `Active`, `Creating` and `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The update interval. Default value: 5. The value cannot be modified.
+	// (String) The update interval. Default value: `5`. The value cannot be modified.
 	UpdateInterval pulumi.StringInput `pulumi:"updateInterval"`
 }
 
@@ -3278,12 +3484,12 @@ func (o GetRouteServicesServiceOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesService) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The IP address of the cloud service.
+// (List) The IP address of the cloud service.
 func (o GetRouteServicesServiceOutput) Cidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteServicesService) []string { return v.Cidrs }).(pulumi.StringArrayOutput)
 }
 
-// The description of the cloud service.
+// (String) The description of the cloud service.
 func (o GetRouteServicesServiceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesService) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -3303,7 +3509,7 @@ func (o GetRouteServicesServiceOutput) HostVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesService) string { return v.HostVpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the route service.
+// (String) The ID of the route service.
 func (o GetRouteServicesServiceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesService) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3313,7 +3519,7 @@ func (o GetRouteServicesServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesService) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update interval. Default value: 5. The value cannot be modified.
+// (String) The update interval. Default value: `5`. The value cannot be modified.
 func (o GetRouteServicesServiceOutput) UpdateInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteServicesService) string { return v.UpdateInterval }).(pulumi.StringOutput)
 }
@@ -3339,19 +3545,19 @@ func (o GetRouteServicesServiceArrayOutput) Index(i pulumi.IntInput) GetRouteSer
 }
 
 type GetTrafficMarkingPoliciesPolicy struct {
-	// The description of the Traffic Marking Policy.
+	// The traffic marking policy description.
 	Description string `pulumi:"description"`
-	// The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
+	// (String) The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
 	Id string `pulumi:"id"`
-	// The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+	// (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
 	MarkingDscp int `pulumi:"markingDscp"`
-	// The Priority of the Traffic Marking Policy.
+	// (Int) The Priority of the Traffic Marking Policy.
 	Priority int `pulumi:"priority"`
-	// The status of the resource.
+	// The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	Status string `pulumi:"status"`
-	// The ID of the Traffic Marking Policy.
+	// (String) The ID of the Traffic Marking Policy.
 	TrafficMarkingPolicyId string `pulumi:"trafficMarkingPolicyId"`
-	// The name of the Traffic Marking Policy.
+	// (String) The name of the Traffic Marking Policy.
 	TrafficMarkingPolicyName string `pulumi:"trafficMarkingPolicyName"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
@@ -3369,19 +3575,19 @@ type GetTrafficMarkingPoliciesPolicyInput interface {
 }
 
 type GetTrafficMarkingPoliciesPolicyArgs struct {
-	// The description of the Traffic Marking Policy.
+	// The traffic marking policy description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
+	// (String) The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+	// (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
 	MarkingDscp pulumi.IntInput `pulumi:"markingDscp"`
-	// The Priority of the Traffic Marking Policy.
+	// (Int) The Priority of the Traffic Marking Policy.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The status of the resource.
+	// The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the Traffic Marking Policy.
+	// (String) The ID of the Traffic Marking Policy.
 	TrafficMarkingPolicyId pulumi.StringInput `pulumi:"trafficMarkingPolicyId"`
-	// The name of the Traffic Marking Policy.
+	// (String) The name of the Traffic Marking Policy.
 	TrafficMarkingPolicyName pulumi.StringInput `pulumi:"trafficMarkingPolicyName"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
@@ -3438,37 +3644,37 @@ func (o GetTrafficMarkingPoliciesPolicyOutput) ToGetTrafficMarkingPoliciesPolicy
 	return o
 }
 
-// The description of the Traffic Marking Policy.
+// The traffic marking policy description.
 func (o GetTrafficMarkingPoliciesPolicyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMarkingPoliciesPolicy) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
+// (String) The ID of the resource. The value is formatted `<transit_router_id>:<traffic_marking_policy_id>`.
 func (o GetTrafficMarkingPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMarkingPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+// (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
 func (o GetTrafficMarkingPoliciesPolicyOutput) MarkingDscp() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTrafficMarkingPoliciesPolicy) int { return v.MarkingDscp }).(pulumi.IntOutput)
 }
 
-// The Priority of the Traffic Marking Policy.
+// (Int) The Priority of the Traffic Marking Policy.
 func (o GetTrafficMarkingPoliciesPolicyOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTrafficMarkingPoliciesPolicy) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The status of the resource.
+// The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 func (o GetTrafficMarkingPoliciesPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMarkingPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the Traffic Marking Policy.
+// (String) The ID of the Traffic Marking Policy.
 func (o GetTrafficMarkingPoliciesPolicyOutput) TrafficMarkingPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMarkingPoliciesPolicy) string { return v.TrafficMarkingPolicyId }).(pulumi.StringOutput)
 }
 
-// The name of the Traffic Marking Policy.
+// (String) The name of the Traffic Marking Policy.
 func (o GetTrafficMarkingPoliciesPolicyOutput) TrafficMarkingPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMarkingPoliciesPolicy) string { return v.TrafficMarkingPolicyName }).(pulumi.StringOutput)
 }
@@ -3499,19 +3705,19 @@ func (o GetTrafficMarkingPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetTransitRouteTableAggregationsTransitRouteTableAggregation struct {
-	// The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
+	// (String) The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
 	Id string `pulumi:"id"`
-	// The route type of the aggregate route.
+	// (String) The route type of the aggregate route.
 	RouteType string `pulumi:"routeType"`
 	// The status of Transit Route Table Aggregation. Valid Values: `AllConfigured`, `Configuring`, `ConfigFailed`, `PartialConfigured`, `Deleting`.
 	Status string `pulumi:"status"`
 	// The destination CIDR block of the aggregate route.
 	TransitRouteTableAggregationCidr string `pulumi:"transitRouteTableAggregationCidr"`
-	// The description of the aggregate route.
+	// (String) The description of the aggregate route.
 	TransitRouteTableAggregationDescription string `pulumi:"transitRouteTableAggregationDescription"`
-	// The name of the aggregate route.
+	// (String) The name of the aggregate route.
 	TransitRouteTableAggregationName string `pulumi:"transitRouteTableAggregationName"`
-	// The scope of networks that you want to advertise the aggregate route.
+	// (String) The scope of networks that you want to advertise the aggregate route.
 	TransitRouteTableAggregationScope string `pulumi:"transitRouteTableAggregationScope"`
 	// The ID of the route table of the Enterprise Edition transit router.
 	TransitRouteTableId string `pulumi:"transitRouteTableId"`
@@ -3529,19 +3735,19 @@ type GetTransitRouteTableAggregationsTransitRouteTableAggregationInput interface
 }
 
 type GetTransitRouteTableAggregationsTransitRouteTableAggregationArgs struct {
-	// The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
+	// (String) The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The route type of the aggregate route.
+	// (String) The route type of the aggregate route.
 	RouteType pulumi.StringInput `pulumi:"routeType"`
 	// The status of Transit Route Table Aggregation. Valid Values: `AllConfigured`, `Configuring`, `ConfigFailed`, `PartialConfigured`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The destination CIDR block of the aggregate route.
 	TransitRouteTableAggregationCidr pulumi.StringInput `pulumi:"transitRouteTableAggregationCidr"`
-	// The description of the aggregate route.
+	// (String) The description of the aggregate route.
 	TransitRouteTableAggregationDescription pulumi.StringInput `pulumi:"transitRouteTableAggregationDescription"`
-	// The name of the aggregate route.
+	// (String) The name of the aggregate route.
 	TransitRouteTableAggregationName pulumi.StringInput `pulumi:"transitRouteTableAggregationName"`
-	// The scope of networks that you want to advertise the aggregate route.
+	// (String) The scope of networks that you want to advertise the aggregate route.
 	TransitRouteTableAggregationScope pulumi.StringInput `pulumi:"transitRouteTableAggregationScope"`
 	// The ID of the route table of the Enterprise Edition transit router.
 	TransitRouteTableId pulumi.StringInput `pulumi:"transitRouteTableId"`
@@ -3598,12 +3804,12 @@ func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationOutput) ToGe
 	return o
 }
 
-// The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
+// (String) The ID of the Transit Route Table Aggregation. It formats as `<transit_route_table_id>:<transit_route_table_aggregation_cidr>`.
 func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsTransitRouteTableAggregation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The route type of the aggregate route.
+// (String) The route type of the aggregate route.
 func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationOutput) RouteType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsTransitRouteTableAggregation) string { return v.RouteType }).(pulumi.StringOutput)
 }
@@ -3620,21 +3826,21 @@ func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationOutput) Tran
 	}).(pulumi.StringOutput)
 }
 
-// The description of the aggregate route.
+// (String) The description of the aggregate route.
 func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationOutput) TransitRouteTableAggregationDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsTransitRouteTableAggregation) string {
 		return v.TransitRouteTableAggregationDescription
 	}).(pulumi.StringOutput)
 }
 
-// The name of the aggregate route.
+// (String) The name of the aggregate route.
 func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationOutput) TransitRouteTableAggregationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsTransitRouteTableAggregation) string {
 		return v.TransitRouteTableAggregationName
 	}).(pulumi.StringOutput)
 }
 
-// The scope of networks that you want to advertise the aggregate route.
+// (String) The scope of networks that you want to advertise the aggregate route.
 func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationOutput) TransitRouteTableAggregationScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsTransitRouteTableAggregation) string {
 		return v.TransitRouteTableAggregationScope
@@ -3669,11 +3875,11 @@ func (o GetTransitRouteTableAggregationsTransitRouteTableAggregationArrayOutput)
 }
 
 type GetTransitRouterAvailableResourcesResource struct {
-	// (Available since v1.225.0) The list of available zones.
+	// (List, Available since v1.225.0) The list of available zones.
 	AvailableZones []string `pulumi:"availableZones"`
-	// The list of primary zones.
+	// (List) The list of primary zones.
 	MasterZones []string `pulumi:"masterZones"`
-	// The list of secondary zones.
+	// (List) The list of secondary zones.
 	SlaveZones []string `pulumi:"slaveZones"`
 	// Specifies whether to query only the zones in which the multicast feature is supported.
 	SupportMulticast bool `pulumi:"supportMulticast"`
@@ -3691,11 +3897,11 @@ type GetTransitRouterAvailableResourcesResourceInput interface {
 }
 
 type GetTransitRouterAvailableResourcesResourceArgs struct {
-	// (Available since v1.225.0) The list of available zones.
+	// (List, Available since v1.225.0) The list of available zones.
 	AvailableZones pulumi.StringArrayInput `pulumi:"availableZones"`
-	// The list of primary zones.
+	// (List) The list of primary zones.
 	MasterZones pulumi.StringArrayInput `pulumi:"masterZones"`
-	// The list of secondary zones.
+	// (List) The list of secondary zones.
 	SlaveZones pulumi.StringArrayInput `pulumi:"slaveZones"`
 	// Specifies whether to query only the zones in which the multicast feature is supported.
 	SupportMulticast pulumi.BoolInput `pulumi:"supportMulticast"`
@@ -3752,17 +3958,17 @@ func (o GetTransitRouterAvailableResourcesResourceOutput) ToGetTransitRouterAvai
 	return o
 }
 
-// (Available since v1.225.0) The list of available zones.
+// (List, Available since v1.225.0) The list of available zones.
 func (o GetTransitRouterAvailableResourcesResourceOutput) AvailableZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterAvailableResourcesResource) []string { return v.AvailableZones }).(pulumi.StringArrayOutput)
 }
 
-// The list of primary zones.
+// (List) The list of primary zones.
 func (o GetTransitRouterAvailableResourcesResourceOutput) MasterZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterAvailableResourcesResource) []string { return v.MasterZones }).(pulumi.StringArrayOutput)
 }
 
-// The list of secondary zones.
+// (List) The list of secondary zones.
 func (o GetTransitRouterAvailableResourcesResourceOutput) SlaveZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterAvailableResourcesResource) []string { return v.SlaveZones }).(pulumi.StringArrayOutput)
 }
@@ -3793,19 +3999,19 @@ func (o GetTransitRouterAvailableResourcesResourceArrayOutput) Index(i pulumi.In
 }
 
 type GetTransitRouterCidrsCidr struct {
-	// The cidr of the transit router.
+	// (String) The cidr of the transit router.
 	Cidr string `pulumi:"cidr"`
-	// The description of the transit router.
+	// (String) The description of the transit router.
 	Description string `pulumi:"description"`
-	// The type of the transit router cidr.
+	// (String) The type of the transit router cidr.
 	Family string `pulumi:"family"`
-	// The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
+	// (String) The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
 	Id string `pulumi:"id"`
-	// Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+	// (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
 	PublishCidrRoute bool `pulumi:"publishCidrRoute"`
 	// The ID of the transit router cidr.
 	TransitRouterCidrId string `pulumi:"transitRouterCidrId"`
-	// The name of the transit router.
+	// (String) The name of the transit router.
 	TransitRouterCidrName string `pulumi:"transitRouterCidrName"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
@@ -3823,19 +4029,19 @@ type GetTransitRouterCidrsCidrInput interface {
 }
 
 type GetTransitRouterCidrsCidrArgs struct {
-	// The cidr of the transit router.
+	// (String) The cidr of the transit router.
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// The description of the transit router.
+	// (String) The description of the transit router.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The type of the transit router cidr.
+	// (String) The type of the transit router cidr.
 	Family pulumi.StringInput `pulumi:"family"`
-	// The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
+	// (String) The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+	// (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
 	PublishCidrRoute pulumi.BoolInput `pulumi:"publishCidrRoute"`
 	// The ID of the transit router cidr.
 	TransitRouterCidrId pulumi.StringInput `pulumi:"transitRouterCidrId"`
-	// The name of the transit router.
+	// (String) The name of the transit router.
 	TransitRouterCidrName pulumi.StringInput `pulumi:"transitRouterCidrName"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
@@ -3892,27 +4098,27 @@ func (o GetTransitRouterCidrsCidrOutput) ToGetTransitRouterCidrsCidrOutputWithCo
 	return o
 }
 
-// The cidr of the transit router.
+// (String) The cidr of the transit router.
 func (o GetTransitRouterCidrsCidrOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterCidrsCidr) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The description of the transit router.
+// (String) The description of the transit router.
 func (o GetTransitRouterCidrsCidrOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterCidrsCidr) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The type of the transit router cidr.
+// (String) The type of the transit router cidr.
 func (o GetTransitRouterCidrsCidrOutput) Family() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterCidrsCidr) string { return v.Family }).(pulumi.StringOutput)
 }
 
-// The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
+// (String) The ID of the Cen Transit Router Cidr. It formats as `<transit_router_id>:<transit_router_cidr_id>`.
 func (o GetTransitRouterCidrsCidrOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterCidrsCidr) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
+// (Bool) Whether to allow automatically adding Transit Router Cidr in Transit Router Route Table.
 func (o GetTransitRouterCidrsCidrOutput) PublishCidrRoute() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTransitRouterCidrsCidr) bool { return v.PublishCidrRoute }).(pulumi.BoolOutput)
 }
@@ -3922,7 +4128,7 @@ func (o GetTransitRouterCidrsCidrOutput) TransitRouterCidrId() pulumi.StringOutp
 	return o.ApplyT(func(v GetTransitRouterCidrsCidr) string { return v.TransitRouterCidrId }).(pulumi.StringOutput)
 }
 
-// The name of the transit router.
+// (String) The name of the transit router.
 func (o GetTransitRouterCidrsCidrOutput) TransitRouterCidrName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterCidrsCidr) string { return v.TransitRouterCidrName }).(pulumi.StringOutput)
 }
@@ -3953,15 +4159,15 @@ func (o GetTransitRouterCidrsCidrArrayOutput) Index(i pulumi.IntInput) GetTransi
 }
 
 type GetTransitRouterMulticastDomainAssociationsAssociation struct {
-	// The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
+	// (String) The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
 	Id string `pulumi:"id"`
 	// The ID of the resource associated with the multicast domain.
 	ResourceId string `pulumi:"resourceId"`
-	// The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+	// (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
 	ResourceOwnerId int `pulumi:"resourceOwnerId"`
-	// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+	// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
 	ResourceType string `pulumi:"resourceType"`
-	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
 	Status string `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
@@ -3983,15 +4189,15 @@ type GetTransitRouterMulticastDomainAssociationsAssociationInput interface {
 }
 
 type GetTransitRouterMulticastDomainAssociationsAssociationArgs struct {
-	// The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
+	// (String) The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the resource associated with the multicast domain.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+	// (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
 	ResourceOwnerId pulumi.IntInput `pulumi:"resourceOwnerId"`
-	// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+	// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+	// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
@@ -4052,7 +4258,7 @@ func (o GetTransitRouterMulticastDomainAssociationsAssociationOutput) ToGetTrans
 	return o
 }
 
-// The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
+// (String) The ID of the Transit Router Multicast Domain Association. It formats as `<transit_router_multicast_domain_id>:<transit_router_attachment_id>:<vswitch_id>`.
 func (o GetTransitRouterMulticastDomainAssociationsAssociationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4062,17 +4268,17 @@ func (o GetTransitRouterMulticastDomainAssociationsAssociationOutput) ResourceId
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsAssociation) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
+// (Int) The ID of the Alibaba Cloud account to which the resource associated with the multicast domain belongs.
 func (o GetTransitRouterMulticastDomainAssociationsAssociationOutput) ResourceOwnerId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsAssociation) int { return v.ResourceOwnerId }).(pulumi.IntOutput)
 }
 
-// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
 func (o GetTransitRouterMulticastDomainAssociationsAssociationOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsAssociation) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
 func (o GetTransitRouterMulticastDomainAssociationsAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainAssociationsAssociation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4117,17 +4323,17 @@ func (o GetTransitRouterMulticastDomainAssociationsAssociationArrayOutput) Index
 }
 
 type GetTransitRouterMulticastDomainMembersMember struct {
-	// The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+	// (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
 	GroupIpAddress string `pulumi:"groupIpAddress"`
-	// The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
 	Id string `pulumi:"id"`
 	// The ID of the ENI.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast member belongs.
 	TransitRouterMulticastDomainId string `pulumi:"transitRouterMulticastDomainId"`
-	// The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+	// (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -4143,17 +4349,17 @@ type GetTransitRouterMulticastDomainMembersMemberInput interface {
 }
 
 type GetTransitRouterMulticastDomainMembersMemberArgs struct {
-	// The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+	// (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
 	GroupIpAddress pulumi.StringInput `pulumi:"groupIpAddress"`
-	// The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the ENI.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast member belongs.
 	TransitRouterMulticastDomainId pulumi.StringInput `pulumi:"transitRouterMulticastDomainId"`
-	// The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+	// (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -4208,12 +4414,12 @@ func (o GetTransitRouterMulticastDomainMembersMemberOutput) ToGetTransitRouterMu
 	return o
 }
 
-// The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+// (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
 func (o GetTransitRouterMulticastDomainMembersMemberOutput) GroupIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainMembersMember) string { return v.GroupIpAddress }).(pulumi.StringOutput)
 }
 
-// The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
+// (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<network_interface_id>`.
 func (o GetTransitRouterMulticastDomainMembersMemberOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainMembersMember) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4223,7 +4429,7 @@ func (o GetTransitRouterMulticastDomainMembersMemberOutput) NetworkInterfaceId()
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainMembersMember) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetTransitRouterMulticastDomainMembersMemberOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainMembersMember) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4233,7 +4439,7 @@ func (o GetTransitRouterMulticastDomainMembersMemberOutput) TransitRouterMultica
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainMembersMember) string { return v.TransitRouterMulticastDomainId }).(pulumi.StringOutput)
 }
 
-// The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+// (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
 func (o GetTransitRouterMulticastDomainMembersMemberOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainMembersMember) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -4259,13 +4465,13 @@ func (o GetTransitRouterMulticastDomainMembersMemberArrayOutput) Index(i pulumi.
 }
 
 type GetTransitRouterMulticastDomainPeerMembersMember struct {
-	// The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+	// (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
 	GroupIpAddress string `pulumi:"groupIpAddress"`
-	// The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
 	Id string `pulumi:"id"`
-	// The multicast domain ID of the peer transit router.
+	// (String) The multicast domain ID of the peer transit router.
 	PeerTransitRouterMulticastDomainId string `pulumi:"peerTransitRouterMulticastDomainId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast member belongs.
 	TransitRouterMulticastDomainId string `pulumi:"transitRouterMulticastDomainId"`
@@ -4283,13 +4489,13 @@ type GetTransitRouterMulticastDomainPeerMembersMemberInput interface {
 }
 
 type GetTransitRouterMulticastDomainPeerMembersMemberArgs struct {
-	// The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+	// (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
 	GroupIpAddress pulumi.StringInput `pulumi:"groupIpAddress"`
-	// The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The multicast domain ID of the peer transit router.
+	// (String) The multicast domain ID of the peer transit router.
 	PeerTransitRouterMulticastDomainId pulumi.StringInput `pulumi:"peerTransitRouterMulticastDomainId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast member belongs.
 	TransitRouterMulticastDomainId pulumi.StringInput `pulumi:"transitRouterMulticastDomainId"`
@@ -4346,24 +4552,24 @@ func (o GetTransitRouterMulticastDomainPeerMembersMemberOutput) ToGetTransitRout
 	return o
 }
 
-// The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+// (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
 func (o GetTransitRouterMulticastDomainPeerMembersMemberOutput) GroupIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersMember) string { return v.GroupIpAddress }).(pulumi.StringOutput)
 }
 
-// The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
+// (String) The `key` of the resource supplied above.The value is formulated as `<transit_router_multicast_domain_id>:<group_ip_address>:<peer_transit_router_multicast_domain_id>`.
 func (o GetTransitRouterMulticastDomainPeerMembersMemberOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersMember) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The multicast domain ID of the peer transit router.
+// (String) The multicast domain ID of the peer transit router.
 func (o GetTransitRouterMulticastDomainPeerMembersMemberOutput) PeerTransitRouterMulticastDomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersMember) string {
 		return v.PeerTransitRouterMulticastDomainId
 	}).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetTransitRouterMulticastDomainPeerMembersMemberOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainPeerMembersMember) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4396,17 +4602,17 @@ func (o GetTransitRouterMulticastDomainPeerMembersMemberArrayOutput) Index(i pul
 }
 
 type GetTransitRouterMulticastDomainSourcesSource struct {
-	// The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+	// (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
 	GroupIpAddress string `pulumi:"groupIpAddress"`
-	// The id of the resource.
+	// (String) The id of the resource.
 	Id string `pulumi:"id"`
-	// ENI ID of the multicast source.
+	// (String) ENI ID of the multicast source.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast source belongs.
 	TransitRouterMulticastDomainId string `pulumi:"transitRouterMulticastDomainId"`
-	// The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+	// (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -4422,17 +4628,17 @@ type GetTransitRouterMulticastDomainSourcesSourceInput interface {
 }
 
 type GetTransitRouterMulticastDomainSourcesSourceArgs struct {
-	// The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+	// (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
 	GroupIpAddress pulumi.StringInput `pulumi:"groupIpAddress"`
-	// The id of the resource.
+	// (String) The id of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ENI ID of the multicast source.
+	// (String) ENI ID of the multicast source.
 	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the multicast domain to which the multicast source belongs.
 	TransitRouterMulticastDomainId pulumi.StringInput `pulumi:"transitRouterMulticastDomainId"`
-	// The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+	// (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -4487,22 +4693,22 @@ func (o GetTransitRouterMulticastDomainSourcesSourceOutput) ToGetTransitRouterMu
 	return o
 }
 
-// The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+// (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
 func (o GetTransitRouterMulticastDomainSourcesSourceOutput) GroupIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesSource) string { return v.GroupIpAddress }).(pulumi.StringOutput)
 }
 
-// The id of the resource.
+// (String) The id of the resource.
 func (o GetTransitRouterMulticastDomainSourcesSourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesSource) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ENI ID of the multicast source.
+// (String) ENI ID of the multicast source.
 func (o GetTransitRouterMulticastDomainSourcesSourceOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesSource) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetTransitRouterMulticastDomainSourcesSourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesSource) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4512,7 +4718,7 @@ func (o GetTransitRouterMulticastDomainSourcesSourceOutput) TransitRouterMultica
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesSource) string { return v.TransitRouterMulticastDomainId }).(pulumi.StringOutput)
 }
 
-// The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+// (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
 func (o GetTransitRouterMulticastDomainSourcesSourceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainSourcesSource) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -4538,17 +4744,21 @@ func (o GetTransitRouterMulticastDomainSourcesSourceArrayOutput) Index(i pulumi.
 }
 
 type GetTransitRouterMulticastDomainsDomain struct {
-	// The ID of the Transit Router Multicast Domain.
+	// (String) The ID of the CEN instance.
+	CenId string `pulumi:"cenId"`
+	// (String) The ID of the Transit Router Multicast Domain.
 	Id string `pulumi:"id"`
-	// The status of the multicast domain. Valid Value: `Active`.
+	// (String) The ID of the region where the multicast domain is deployed.
+	RegionId string `pulumi:"regionId"`
+	// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
 	Status string `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
-	// The description of the Transit Router Multicast Domain.
+	// (String) The description of the Transit Router Multicast Domain.
 	TransitRouterMulticastDomainDescription string `pulumi:"transitRouterMulticastDomainDescription"`
 	// The ID of the multicast domain.
 	TransitRouterMulticastDomainId string `pulumi:"transitRouterMulticastDomainId"`
-	// The name of the Transit Router Multicast Domain.
+	// (String) The name of the Transit Router Multicast Domain.
 	TransitRouterMulticastDomainName string `pulumi:"transitRouterMulticastDomainName"`
 }
 
@@ -4564,17 +4774,21 @@ type GetTransitRouterMulticastDomainsDomainInput interface {
 }
 
 type GetTransitRouterMulticastDomainsDomainArgs struct {
-	// The ID of the Transit Router Multicast Domain.
+	// (String) The ID of the CEN instance.
+	CenId pulumi.StringInput `pulumi:"cenId"`
+	// (String) The ID of the Transit Router Multicast Domain.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the multicast domain. Valid Value: `Active`.
+	// (String) The ID of the region where the multicast domain is deployed.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
-	// The description of the Transit Router Multicast Domain.
+	// (String) The description of the Transit Router Multicast Domain.
 	TransitRouterMulticastDomainDescription pulumi.StringInput `pulumi:"transitRouterMulticastDomainDescription"`
 	// The ID of the multicast domain.
 	TransitRouterMulticastDomainId pulumi.StringInput `pulumi:"transitRouterMulticastDomainId"`
-	// The name of the Transit Router Multicast Domain.
+	// (String) The name of the Transit Router Multicast Domain.
 	TransitRouterMulticastDomainName pulumi.StringInput `pulumi:"transitRouterMulticastDomainName"`
 }
 
@@ -4629,12 +4843,22 @@ func (o GetTransitRouterMulticastDomainsDomainOutput) ToGetTransitRouterMulticas
 	return o
 }
 
-// The ID of the Transit Router Multicast Domain.
+// (String) The ID of the CEN instance.
+func (o GetTransitRouterMulticastDomainsDomainOutput) CenId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string { return v.CenId }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Transit Router Multicast Domain.
 func (o GetTransitRouterMulticastDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the multicast domain. Valid Value: `Active`.
+// (String) The ID of the region where the multicast domain is deployed.
+func (o GetTransitRouterMulticastDomainsDomainOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
 func (o GetTransitRouterMulticastDomainsDomainOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4644,7 +4868,7 @@ func (o GetTransitRouterMulticastDomainsDomainOutput) TransitRouterId() pulumi.S
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string { return v.TransitRouterId }).(pulumi.StringOutput)
 }
 
-// The description of the Transit Router Multicast Domain.
+// (String) The description of the Transit Router Multicast Domain.
 func (o GetTransitRouterMulticastDomainsDomainOutput) TransitRouterMulticastDomainDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string {
 		return v.TransitRouterMulticastDomainDescription
@@ -4656,7 +4880,7 @@ func (o GetTransitRouterMulticastDomainsDomainOutput) TransitRouterMulticastDoma
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string { return v.TransitRouterMulticastDomainId }).(pulumi.StringOutput)
 }
 
-// The name of the Transit Router Multicast Domain.
+// (String) The name of the Transit Router Multicast Domain.
 func (o GetTransitRouterMulticastDomainsDomainOutput) TransitRouterMulticastDomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsDomain) string { return v.TransitRouterMulticastDomainName }).(pulumi.StringOutput)
 }
@@ -4682,31 +4906,31 @@ func (o GetTransitRouterMulticastDomainsDomainArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetTransitRouterPeerAttachmentsAttachment struct {
-	// Auto publish route enabled.
+	// (Bool) Auto publish route enabled.
 	AutoPublishRouteEnabled bool `pulumi:"autoPublishRouteEnabled"`
-	// The bandwidth of the bandwidth package.
+	// (Int) The bandwidth of the bandwidth package.
 	Bandwidth int `pulumi:"bandwidth"`
-	// ID of the CEN bandwidth package.
+	// (String) ID of the CEN bandwidth package.
 	CenBandwidthPackageId string `pulumi:"cenBandwidthPackageId"`
-	// ID of the geographic.
+	// (String) ID of the geographic.
 	GeographicSpanId string `pulumi:"geographicSpanId"`
-	// The ID of CEN Transit Router peer attachments.
+	// (String) The ID of CEN Transit Router peer attachments.
 	Id string `pulumi:"id"`
-	// ID of the peer transit router.
+	// (String) ID of the peer transit router.
 	PeerTransitRouterId string `pulumi:"peerTransitRouterId"`
-	// Owner ID of the peer transit router.
+	// (String) Owner ID of the peer transit router.
 	PeerTransitRouterOwnerId string `pulumi:"peerTransitRouterOwnerId"`
-	// Region ID of the peer transit router.
+	// (String) Region ID of the peer transit router.
 	PeerTransitRouterRegionId string `pulumi:"peerTransitRouterRegionId"`
-	// Type of the resource.
+	// (String) Type of the resource.
 	ResourceType string `pulumi:"resourceType"`
 	// The status of CEN Transit Router peer attachment. Valid values `Attached`, `Attaching` and `Detaching`.
 	Status string `pulumi:"status"`
-	// The description of CEN Transit Router peer attachments.
+	// (String) The description of CEN Transit Router peer attachments.
 	TransitRouterAttachmentDescription string `pulumi:"transitRouterAttachmentDescription"`
 	// The ID of CEN Transit Router peer attachments.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
-	// Name of the transit router attachment.
+	// (String) Name of the transit router attachment.
 	TransitRouterAttachmentName string `pulumi:"transitRouterAttachmentName"`
 	// The ID of transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
@@ -4724,31 +4948,31 @@ type GetTransitRouterPeerAttachmentsAttachmentInput interface {
 }
 
 type GetTransitRouterPeerAttachmentsAttachmentArgs struct {
-	// Auto publish route enabled.
+	// (Bool) Auto publish route enabled.
 	AutoPublishRouteEnabled pulumi.BoolInput `pulumi:"autoPublishRouteEnabled"`
-	// The bandwidth of the bandwidth package.
+	// (Int) The bandwidth of the bandwidth package.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// ID of the CEN bandwidth package.
+	// (String) ID of the CEN bandwidth package.
 	CenBandwidthPackageId pulumi.StringInput `pulumi:"cenBandwidthPackageId"`
-	// ID of the geographic.
+	// (String) ID of the geographic.
 	GeographicSpanId pulumi.StringInput `pulumi:"geographicSpanId"`
-	// The ID of CEN Transit Router peer attachments.
+	// (String) The ID of CEN Transit Router peer attachments.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ID of the peer transit router.
+	// (String) ID of the peer transit router.
 	PeerTransitRouterId pulumi.StringInput `pulumi:"peerTransitRouterId"`
-	// Owner ID of the peer transit router.
+	// (String) Owner ID of the peer transit router.
 	PeerTransitRouterOwnerId pulumi.StringInput `pulumi:"peerTransitRouterOwnerId"`
-	// Region ID of the peer transit router.
+	// (String) Region ID of the peer transit router.
 	PeerTransitRouterRegionId pulumi.StringInput `pulumi:"peerTransitRouterRegionId"`
-	// Type of the resource.
+	// (String) Type of the resource.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 	// The status of CEN Transit Router peer attachment. Valid values `Attached`, `Attaching` and `Detaching`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The description of CEN Transit Router peer attachments.
+	// (String) The description of CEN Transit Router peer attachments.
 	TransitRouterAttachmentDescription pulumi.StringInput `pulumi:"transitRouterAttachmentDescription"`
 	// The ID of CEN Transit Router peer attachments.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
-	// Name of the transit router attachment.
+	// (String) Name of the transit router attachment.
 	TransitRouterAttachmentName pulumi.StringInput `pulumi:"transitRouterAttachmentName"`
 	// The ID of transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
@@ -4805,47 +5029,47 @@ func (o GetTransitRouterPeerAttachmentsAttachmentOutput) ToGetTransitRouterPeerA
 	return o
 }
 
-// Auto publish route enabled.
+// (Bool) Auto publish route enabled.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) AutoPublishRouteEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) bool { return v.AutoPublishRouteEnabled }).(pulumi.BoolOutput)
 }
 
-// The bandwidth of the bandwidth package.
+// (Int) The bandwidth of the bandwidth package.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// ID of the CEN bandwidth package.
+// (String) ID of the CEN bandwidth package.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) CenBandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.CenBandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// ID of the geographic.
+// (String) ID of the geographic.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) GeographicSpanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.GeographicSpanId }).(pulumi.StringOutput)
 }
 
-// The ID of CEN Transit Router peer attachments.
+// (String) The ID of CEN Transit Router peer attachments.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ID of the peer transit router.
+// (String) ID of the peer transit router.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) PeerTransitRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.PeerTransitRouterId }).(pulumi.StringOutput)
 }
 
-// Owner ID of the peer transit router.
+// (String) Owner ID of the peer transit router.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) PeerTransitRouterOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.PeerTransitRouterOwnerId }).(pulumi.StringOutput)
 }
 
-// Region ID of the peer transit router.
+// (String) Region ID of the peer transit router.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) PeerTransitRouterRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.PeerTransitRouterRegionId }).(pulumi.StringOutput)
 }
 
-// Type of the resource.
+// (String) Type of the resource.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -4855,7 +5079,7 @@ func (o GetTransitRouterPeerAttachmentsAttachmentOutput) Status() pulumi.StringO
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The description of CEN Transit Router peer attachments.
+// (String) The description of CEN Transit Router peer attachments.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) TransitRouterAttachmentDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.TransitRouterAttachmentDescription }).(pulumi.StringOutput)
 }
@@ -4865,7 +5089,7 @@ func (o GetTransitRouterPeerAttachmentsAttachmentOutput) TransitRouterAttachment
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
 
-// Name of the transit router attachment.
+// (String) Name of the transit router attachment.
 func (o GetTransitRouterPeerAttachmentsAttachmentOutput) TransitRouterAttachmentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPeerAttachmentsAttachment) string { return v.TransitRouterAttachmentName }).(pulumi.StringOutput)
 }
@@ -4896,19 +5120,19 @@ func (o GetTransitRouterPeerAttachmentsAttachmentArrayOutput) Index(i pulumi.Int
 }
 
 type GetTransitRouterPrefixListAssociationsAssociation struct {
-	// The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
+	// (String) The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
 	Id string `pulumi:"id"`
-	// The ID of the next hop connection.
+	// (String) The ID of the next hop connection.
 	NextHop string `pulumi:"nextHop"`
-	// The ID of the network instance associated with the next hop connection.
+	// (String) The ID of the network instance associated with the next hop connection.
 	NextHopInstanceId string `pulumi:"nextHopInstanceId"`
-	// The type of the next hop.
+	// (String) The type of the next hop.
 	NextHopType string `pulumi:"nextHopType"`
 	// The ID of the Alibaba Cloud account to which the prefix list belongs.
 	OwnerUid int `pulumi:"ownerUid"`
 	// The ID of the prefix list.
 	PrefixListId string `pulumi:"prefixListId"`
-	// The status of the prefix list.
+	// The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
 	Status string `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
@@ -4928,19 +5152,19 @@ type GetTransitRouterPrefixListAssociationsAssociationInput interface {
 }
 
 type GetTransitRouterPrefixListAssociationsAssociationArgs struct {
-	// The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
+	// (String) The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the next hop connection.
+	// (String) The ID of the next hop connection.
 	NextHop pulumi.StringInput `pulumi:"nextHop"`
-	// The ID of the network instance associated with the next hop connection.
+	// (String) The ID of the network instance associated with the next hop connection.
 	NextHopInstanceId pulumi.StringInput `pulumi:"nextHopInstanceId"`
-	// The type of the next hop.
+	// (String) The type of the next hop.
 	NextHopType pulumi.StringInput `pulumi:"nextHopType"`
 	// The ID of the Alibaba Cloud account to which the prefix list belongs.
 	OwnerUid pulumi.IntInput `pulumi:"ownerUid"`
 	// The ID of the prefix list.
 	PrefixListId pulumi.StringInput `pulumi:"prefixListId"`
-	// The status of the prefix list.
+	// The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
@@ -4999,22 +5223,22 @@ func (o GetTransitRouterPrefixListAssociationsAssociationOutput) ToGetTransitRou
 	return o
 }
 
-// The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
+// (String) The ID of the Cen Transit Router Prefix List Association. It formats as `<prefix_list_id>:<transit_router_id>:<transit_router_table_id>:<next_hop>`.
 func (o GetTransitRouterPrefixListAssociationsAssociationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPrefixListAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the next hop connection.
+// (String) The ID of the next hop connection.
 func (o GetTransitRouterPrefixListAssociationsAssociationOutput) NextHop() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPrefixListAssociationsAssociation) string { return v.NextHop }).(pulumi.StringOutput)
 }
 
-// The ID of the network instance associated with the next hop connection.
+// (String) The ID of the network instance associated with the next hop connection.
 func (o GetTransitRouterPrefixListAssociationsAssociationOutput) NextHopInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPrefixListAssociationsAssociation) string { return v.NextHopInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the next hop.
+// (String) The type of the next hop.
 func (o GetTransitRouterPrefixListAssociationsAssociationOutput) NextHopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPrefixListAssociationsAssociation) string { return v.NextHopType }).(pulumi.StringOutput)
 }
@@ -5029,7 +5253,7 @@ func (o GetTransitRouterPrefixListAssociationsAssociationOutput) PrefixListId() 
 	return o.ApplyT(func(v GetTransitRouterPrefixListAssociationsAssociation) string { return v.PrefixListId }).(pulumi.StringOutput)
 }
 
-// The status of the prefix list.
+// The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
 func (o GetTransitRouterPrefixListAssociationsAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterPrefixListAssociationsAssociation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5065,18 +5289,41 @@ func (o GetTransitRouterPrefixListAssociationsAssociationArrayOutput) Index(i pu
 }
 
 type GetTransitRouterRouteEntriesEntry struct {
-	Id                                 string `pulumi:"id"`
-	Status                             string `pulumi:"status"`
+	// (String) The ID of the CEN Transit Router Route Entry.
+	Id string `pulumi:"id"`
+	// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+	Status string `pulumi:"status"`
+	// (String) The time when the route entry was created.
+	TransitRouterRouteEntryCreateTime string `pulumi:"transitRouterRouteEntryCreateTime"`
+	// (String) The description of the transit router route entry.
 	TransitRouterRouteEntryDescription string `pulumi:"transitRouterRouteEntryDescription"`
-	// The target network segment of the route entry.
+	// The destination CIDR block of the route entry.
+	//
+	// > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
 	TransitRouterRouteEntryDestinationCidrBlock string `pulumi:"transitRouterRouteEntryDestinationCidrBlock"`
-	TransitRouterRouteEntryId                   string `pulumi:"transitRouterRouteEntryId"`
-	TransitRouterRouteEntryName                 string `pulumi:"transitRouterRouteEntryName"`
-	// ID of the next hop.
+	// (String) The ID of the route entry.
+	TransitRouterRouteEntryId string `pulumi:"transitRouterRouteEntryId"`
+	// (String) The name of the transit router route entry.
+	TransitRouterRouteEntryName string `pulumi:"transitRouterRouteEntryName"`
+	// The ID of the next hop.
 	TransitRouterRouteEntryNextHopId string `pulumi:"transitRouterRouteEntryNextHopId"`
-	// Type of the next hop.
+	// The resource ID of the next hop.
+	TransitRouterRouteEntryNextHopResourceId string `pulumi:"transitRouterRouteEntryNextHopResourceId"`
+	// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryNextHopResourceType string `pulumi:"transitRouterRouteEntryNextHopResourceType"`
+	// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
 	TransitRouterRouteEntryNextHopType string `pulumi:"transitRouterRouteEntryNextHopType"`
-	// Type of the route entry.
+	// (Bool) Indicates whether the route entry is in operational mode.
+	TransitRouterRouteEntryOperationalMode bool `pulumi:"transitRouterRouteEntryOperationalMode"`
+	// The origin resource ID of the route entry.
+	TransitRouterRouteEntryOriginResourceId string `pulumi:"transitRouterRouteEntryOriginResourceId"`
+	// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryOriginResourceType string `pulumi:"transitRouterRouteEntryOriginResourceType"`
+	// (String) The ID of the prefix list.
+	TransitRouterRouteEntryPrefixListId string `pulumi:"transitRouterRouteEntryPrefixListId"`
+	// (String) The tag of the route entry.
+	TransitRouterRouteEntryTag string `pulumi:"transitRouterRouteEntryTag"`
+	// The type of the route entry. Valid values: `Static`, `Propagated`.
 	TransitRouterRouteEntryType string `pulumi:"transitRouterRouteEntryType"`
 }
 
@@ -5092,18 +5339,41 @@ type GetTransitRouterRouteEntriesEntryInput interface {
 }
 
 type GetTransitRouterRouteEntriesEntryArgs struct {
-	Id                                 pulumi.StringInput `pulumi:"id"`
-	Status                             pulumi.StringInput `pulumi:"status"`
+	// (String) The ID of the CEN Transit Router Route Entry.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The time when the route entry was created.
+	TransitRouterRouteEntryCreateTime pulumi.StringInput `pulumi:"transitRouterRouteEntryCreateTime"`
+	// (String) The description of the transit router route entry.
 	TransitRouterRouteEntryDescription pulumi.StringInput `pulumi:"transitRouterRouteEntryDescription"`
-	// The target network segment of the route entry.
+	// The destination CIDR block of the route entry.
+	//
+	// > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
 	TransitRouterRouteEntryDestinationCidrBlock pulumi.StringInput `pulumi:"transitRouterRouteEntryDestinationCidrBlock"`
-	TransitRouterRouteEntryId                   pulumi.StringInput `pulumi:"transitRouterRouteEntryId"`
-	TransitRouterRouteEntryName                 pulumi.StringInput `pulumi:"transitRouterRouteEntryName"`
-	// ID of the next hop.
+	// (String) The ID of the route entry.
+	TransitRouterRouteEntryId pulumi.StringInput `pulumi:"transitRouterRouteEntryId"`
+	// (String) The name of the transit router route entry.
+	TransitRouterRouteEntryName pulumi.StringInput `pulumi:"transitRouterRouteEntryName"`
+	// The ID of the next hop.
 	TransitRouterRouteEntryNextHopId pulumi.StringInput `pulumi:"transitRouterRouteEntryNextHopId"`
-	// Type of the next hop.
+	// The resource ID of the next hop.
+	TransitRouterRouteEntryNextHopResourceId pulumi.StringInput `pulumi:"transitRouterRouteEntryNextHopResourceId"`
+	// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryNextHopResourceType pulumi.StringInput `pulumi:"transitRouterRouteEntryNextHopResourceType"`
+	// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
 	TransitRouterRouteEntryNextHopType pulumi.StringInput `pulumi:"transitRouterRouteEntryNextHopType"`
-	// Type of the route entry.
+	// (Bool) Indicates whether the route entry is in operational mode.
+	TransitRouterRouteEntryOperationalMode pulumi.BoolInput `pulumi:"transitRouterRouteEntryOperationalMode"`
+	// The origin resource ID of the route entry.
+	TransitRouterRouteEntryOriginResourceId pulumi.StringInput `pulumi:"transitRouterRouteEntryOriginResourceId"`
+	// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+	TransitRouterRouteEntryOriginResourceType pulumi.StringInput `pulumi:"transitRouterRouteEntryOriginResourceType"`
+	// (String) The ID of the prefix list.
+	TransitRouterRouteEntryPrefixListId pulumi.StringInput `pulumi:"transitRouterRouteEntryPrefixListId"`
+	// (String) The tag of the route entry.
+	TransitRouterRouteEntryTag pulumi.StringInput `pulumi:"transitRouterRouteEntryTag"`
+	// The type of the route entry. Valid values: `Static`, `Propagated`.
 	TransitRouterRouteEntryType pulumi.StringInput `pulumi:"transitRouterRouteEntryType"`
 }
 
@@ -5158,42 +5428,89 @@ func (o GetTransitRouterRouteEntriesEntryOutput) ToGetTransitRouterRouteEntriesE
 	return o
 }
 
+// (String) The ID of the CEN Transit Router Route Entry.
 func (o GetTransitRouterRouteEntriesEntryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
 func (o GetTransitRouterRouteEntriesEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// (String) The time when the route entry was created.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryCreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryCreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The description of the transit router route entry.
 func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryDescription }).(pulumi.StringOutput)
 }
 
-// The target network segment of the route entry.
+// The destination CIDR block of the route entry.
+//
+// > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
 func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryDestinationCidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryDestinationCidrBlock }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the route entry.
 func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryId }).(pulumi.StringOutput)
 }
 
+// (String) The name of the transit router route entry.
 func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryName }).(pulumi.StringOutput)
 }
 
-// ID of the next hop.
+// The ID of the next hop.
 func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryNextHopId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryNextHopId }).(pulumi.StringOutput)
 }
 
-// Type of the next hop.
+// The resource ID of the next hop.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryNextHopResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryNextHopResourceId }).(pulumi.StringOutput)
+}
+
+// The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryNextHopResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryNextHopResourceType }).(pulumi.StringOutput)
+}
+
+// The type of the next hop. Valid values: `BlackHole`, `Attachment`.
 func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryNextHopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryNextHopType }).(pulumi.StringOutput)
 }
 
-// Type of the route entry.
+// (Bool) Indicates whether the route entry is in operational mode.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryOperationalMode() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) bool { return v.TransitRouterRouteEntryOperationalMode }).(pulumi.BoolOutput)
+}
+
+// The origin resource ID of the route entry.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryOriginResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryOriginResourceId }).(pulumi.StringOutput)
+}
+
+// The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryOriginResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryOriginResourceType }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the prefix list.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryPrefixListId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryPrefixListId }).(pulumi.StringOutput)
+}
+
+// (String) The tag of the route entry.
+func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryTag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryTag }).(pulumi.StringOutput)
+}
+
+// The type of the route entry. Valid values: `Static`, `Propagated`.
 func (o GetTransitRouterRouteEntriesEntryOutput) TransitRouterRouteEntryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteEntriesEntry) string { return v.TransitRouterRouteEntryType }).(pulumi.StringOutput)
 }
@@ -5218,13 +5535,120 @@ func (o GetTransitRouterRouteEntriesEntryArrayOutput) Index(i pulumi.IntInput) G
 	}).(GetTransitRouterRouteEntriesEntryOutput)
 }
 
+type GetTransitRouterRouteEntriesRouteFilter struct {
+	// (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+	Key *string `pulumi:"key"`
+	// (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+	Values []string `pulumi:"values"`
+}
+
+// GetTransitRouterRouteEntriesRouteFilterInput is an input type that accepts GetTransitRouterRouteEntriesRouteFilterArgs and GetTransitRouterRouteEntriesRouteFilterOutput values.
+// You can construct a concrete instance of `GetTransitRouterRouteEntriesRouteFilterInput` via:
+//
+//	GetTransitRouterRouteEntriesRouteFilterArgs{...}
+type GetTransitRouterRouteEntriesRouteFilterInput interface {
+	pulumi.Input
+
+	ToGetTransitRouterRouteEntriesRouteFilterOutput() GetTransitRouterRouteEntriesRouteFilterOutput
+	ToGetTransitRouterRouteEntriesRouteFilterOutputWithContext(context.Context) GetTransitRouterRouteEntriesRouteFilterOutput
+}
+
+type GetTransitRouterRouteEntriesRouteFilterArgs struct {
+	// (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetTransitRouterRouteEntriesRouteFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTransitRouterRouteEntriesRouteFilter)(nil)).Elem()
+}
+
+func (i GetTransitRouterRouteEntriesRouteFilterArgs) ToGetTransitRouterRouteEntriesRouteFilterOutput() GetTransitRouterRouteEntriesRouteFilterOutput {
+	return i.ToGetTransitRouterRouteEntriesRouteFilterOutputWithContext(context.Background())
+}
+
+func (i GetTransitRouterRouteEntriesRouteFilterArgs) ToGetTransitRouterRouteEntriesRouteFilterOutputWithContext(ctx context.Context) GetTransitRouterRouteEntriesRouteFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTransitRouterRouteEntriesRouteFilterOutput)
+}
+
+// GetTransitRouterRouteEntriesRouteFilterArrayInput is an input type that accepts GetTransitRouterRouteEntriesRouteFilterArray and GetTransitRouterRouteEntriesRouteFilterArrayOutput values.
+// You can construct a concrete instance of `GetTransitRouterRouteEntriesRouteFilterArrayInput` via:
+//
+//	GetTransitRouterRouteEntriesRouteFilterArray{ GetTransitRouterRouteEntriesRouteFilterArgs{...} }
+type GetTransitRouterRouteEntriesRouteFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetTransitRouterRouteEntriesRouteFilterArrayOutput() GetTransitRouterRouteEntriesRouteFilterArrayOutput
+	ToGetTransitRouterRouteEntriesRouteFilterArrayOutputWithContext(context.Context) GetTransitRouterRouteEntriesRouteFilterArrayOutput
+}
+
+type GetTransitRouterRouteEntriesRouteFilterArray []GetTransitRouterRouteEntriesRouteFilterInput
+
+func (GetTransitRouterRouteEntriesRouteFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTransitRouterRouteEntriesRouteFilter)(nil)).Elem()
+}
+
+func (i GetTransitRouterRouteEntriesRouteFilterArray) ToGetTransitRouterRouteEntriesRouteFilterArrayOutput() GetTransitRouterRouteEntriesRouteFilterArrayOutput {
+	return i.ToGetTransitRouterRouteEntriesRouteFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetTransitRouterRouteEntriesRouteFilterArray) ToGetTransitRouterRouteEntriesRouteFilterArrayOutputWithContext(ctx context.Context) GetTransitRouterRouteEntriesRouteFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTransitRouterRouteEntriesRouteFilterArrayOutput)
+}
+
+type GetTransitRouterRouteEntriesRouteFilterOutput struct{ *pulumi.OutputState }
+
+func (GetTransitRouterRouteEntriesRouteFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTransitRouterRouteEntriesRouteFilter)(nil)).Elem()
+}
+
+func (o GetTransitRouterRouteEntriesRouteFilterOutput) ToGetTransitRouterRouteEntriesRouteFilterOutput() GetTransitRouterRouteEntriesRouteFilterOutput {
+	return o
+}
+
+func (o GetTransitRouterRouteEntriesRouteFilterOutput) ToGetTransitRouterRouteEntriesRouteFilterOutputWithContext(ctx context.Context) GetTransitRouterRouteEntriesRouteFilterOutput {
+	return o
+}
+
+// (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+func (o GetTransitRouterRouteEntriesRouteFilterOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesRouteFilter) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+func (o GetTransitRouterRouteEntriesRouteFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTransitRouterRouteEntriesRouteFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetTransitRouterRouteEntriesRouteFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTransitRouterRouteEntriesRouteFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTransitRouterRouteEntriesRouteFilter)(nil)).Elem()
+}
+
+func (o GetTransitRouterRouteEntriesRouteFilterArrayOutput) ToGetTransitRouterRouteEntriesRouteFilterArrayOutput() GetTransitRouterRouteEntriesRouteFilterArrayOutput {
+	return o
+}
+
+func (o GetTransitRouterRouteEntriesRouteFilterArrayOutput) ToGetTransitRouterRouteEntriesRouteFilterArrayOutputWithContext(ctx context.Context) GetTransitRouterRouteEntriesRouteFilterArrayOutput {
+	return o
+}
+
+func (o GetTransitRouterRouteEntriesRouteFilterArrayOutput) Index(i pulumi.IntInput) GetTransitRouterRouteEntriesRouteFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTransitRouterRouteEntriesRouteFilter {
+		return vs[0].([]GetTransitRouterRouteEntriesRouteFilter)[vs[1].(int)]
+	}).(GetTransitRouterRouteEntriesRouteFilterOutput)
+}
+
 type GetTransitRouterRouteTableAssociationsAssociation struct {
+	// (String) The ID of the transit router attachment that is associated with the route table.
 	Id string `pulumi:"id"`
-	// ID of the transit router route table association.
+	// (String) The ID of the next hop. The value corresponds to `resourceType`, for example the ID of a VPC, VBR, transit router, or VPN connection.
 	ResourceId string `pulumi:"resourceId"`
-	// Type of the resource.
+	// (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
 	ResourceType string `pulumi:"resourceType"`
-	// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+	// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
 	Status string `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
@@ -5244,12 +5668,13 @@ type GetTransitRouterRouteTableAssociationsAssociationInput interface {
 }
 
 type GetTransitRouterRouteTableAssociationsAssociationArgs struct {
+	// (String) The ID of the transit router attachment that is associated with the route table.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ID of the transit router route table association.
+	// (String) The ID of the next hop. The value corresponds to `resourceType`, for example the ID of a VPC, VBR, transit router, or VPN connection.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// Type of the resource.
+	// (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+	// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the network instance connection.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
@@ -5308,21 +5733,22 @@ func (o GetTransitRouterRouteTableAssociationsAssociationOutput) ToGetTransitRou
 	return o
 }
 
+// (String) The ID of the transit router attachment that is associated with the route table.
 func (o GetTransitRouterRouteTableAssociationsAssociationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsAssociation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ID of the transit router route table association.
+// (String) The ID of the next hop. The value corresponds to `resourceType`, for example the ID of a VPC, VBR, transit router, or VPN connection.
 func (o GetTransitRouterRouteTableAssociationsAssociationOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsAssociation) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// Type of the resource.
+// (String) The type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
 func (o GetTransitRouterRouteTableAssociationsAssociationOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsAssociation) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The status of the route table, including `Active`, `Associating`, `Dissociating`.
+// The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
 func (o GetTransitRouterRouteTableAssociationsAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTableAssociationsAssociation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5358,11 +5784,11 @@ func (o GetTransitRouterRouteTableAssociationsAssociationArrayOutput) Index(i pu
 }
 
 type GetTransitRouterRouteTablePropagationsPropagation struct {
-	// The ID of the network instance connection.
+	// (String) The ID of the network instance connection.
 	Id string `pulumi:"id"`
-	// The ID of the network instance.
+	// (String) The ID of the network instance.
 	ResourceId string `pulumi:"resourceId"`
-	// The type of the network instance.
+	// (String) The type of the network instance.
 	ResourceType string `pulumi:"resourceType"`
 	// The status of the route learning correlation. Valid values: `Active`, `Enabling`, `Disabling`.
 	Status string `pulumi:"status"`
@@ -5384,11 +5810,11 @@ type GetTransitRouterRouteTablePropagationsPropagationInput interface {
 }
 
 type GetTransitRouterRouteTablePropagationsPropagationArgs struct {
-	// The ID of the network instance connection.
+	// (String) The ID of the network instance connection.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the network instance.
+	// (String) The ID of the network instance.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The type of the network instance.
+	// (String) The type of the network instance.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 	// The status of the route learning correlation. Valid values: `Active`, `Enabling`, `Disabling`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -5449,17 +5875,17 @@ func (o GetTransitRouterRouteTablePropagationsPropagationOutput) ToGetTransitRou
 	return o
 }
 
-// The ID of the network instance connection.
+// (String) The ID of the network instance connection.
 func (o GetTransitRouterRouteTablePropagationsPropagationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsPropagation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the network instance.
+// (String) The ID of the network instance.
 func (o GetTransitRouterRouteTablePropagationsPropagationOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsPropagation) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The type of the network instance.
+// (String) The type of the network instance.
 func (o GetTransitRouterRouteTablePropagationsPropagationOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablePropagationsPropagation) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -5500,15 +5926,15 @@ func (o GetTransitRouterRouteTablePropagationsPropagationArrayOutput) Index(i pu
 }
 
 type GetTransitRouterRouteTablesTable struct {
-	// The ID of the Transit Router Route Table.
+	// (String) The ID of the Transit Router Route Table.
 	Id string `pulumi:"id"`
-	// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+	// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	Status string `pulumi:"status"`
-	// The description of the route table.
+	// (String) The description of the route table.
 	TransitRouterRouteTableDescription string `pulumi:"transitRouterRouteTableDescription"`
-	// The ID of the Transit Router Route Table.
+	// (String) The ID of the Transit Router Route Table.
 	TransitRouterRouteTableId string `pulumi:"transitRouterRouteTableId"`
-	// The name of the route table.
+	// (String) The name of the route table.
 	TransitRouterRouteTableName string `pulumi:"transitRouterRouteTableName"`
 	// The type of the route table. Valid values: `System`, `Custom`.
 	TransitRouterRouteTableType string `pulumi:"transitRouterRouteTableType"`
@@ -5526,15 +5952,15 @@ type GetTransitRouterRouteTablesTableInput interface {
 }
 
 type GetTransitRouterRouteTablesTableArgs struct {
-	// The ID of the Transit Router Route Table.
+	// (String) The ID of the Transit Router Route Table.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+	// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The description of the route table.
+	// (String) The description of the route table.
 	TransitRouterRouteTableDescription pulumi.StringInput `pulumi:"transitRouterRouteTableDescription"`
-	// The ID of the Transit Router Route Table.
+	// (String) The ID of the Transit Router Route Table.
 	TransitRouterRouteTableId pulumi.StringInput `pulumi:"transitRouterRouteTableId"`
-	// The name of the route table.
+	// (String) The name of the route table.
 	TransitRouterRouteTableName pulumi.StringInput `pulumi:"transitRouterRouteTableName"`
 	// The type of the route table. Valid values: `System`, `Custom`.
 	TransitRouterRouteTableType pulumi.StringInput `pulumi:"transitRouterRouteTableType"`
@@ -5591,27 +6017,27 @@ func (o GetTransitRouterRouteTablesTableOutput) ToGetTransitRouterRouteTablesTab
 	return o
 }
 
-// The ID of the Transit Router Route Table.
+// (String) The ID of the Transit Router Route Table.
 func (o GetTransitRouterRouteTablesTableOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesTable) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 func (o GetTransitRouterRouteTablesTableOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesTable) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The description of the route table.
+// (String) The description of the route table.
 func (o GetTransitRouterRouteTablesTableOutput) TransitRouterRouteTableDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesTable) string { return v.TransitRouterRouteTableDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the Transit Router Route Table.
+// (String) The ID of the Transit Router Route Table.
 func (o GetTransitRouterRouteTablesTableOutput) TransitRouterRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesTable) string { return v.TransitRouterRouteTableId }).(pulumi.StringOutput)
 }
 
-// The name of the route table.
+// (String) The name of the route table.
 func (o GetTransitRouterRouteTablesTableOutput) TransitRouterRouteTableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesTable) string { return v.TransitRouterRouteTableName }).(pulumi.StringOutput)
 }
@@ -5642,21 +6068,23 @@ func (o GetTransitRouterRouteTablesTableArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetTransitRouterVbrAttachmentsAttachment struct {
-	// ID of the region where the conflicted VBR is located.
-	AutoPublishRouteEnabled bool   `pulumi:"autoPublishRouteEnabled"`
-	Id                      string `pulumi:"id"`
-	// Type of the resource.
+	// (Bool) Auto publish route enabled.
+	AutoPublishRouteEnabled bool `pulumi:"autoPublishRouteEnabled"`
+	// (String) The ID of the CEN Transit Router VBR Attachment.
+	Id string `pulumi:"id"`
+	// (String) Type of the resource.
 	ResourceType string `pulumi:"resourceType"`
 	// The status of the resource. Valid values `Attached`, `Attaching` and `Detaching`.
-	Status                             string `pulumi:"status"`
+	Status string `pulumi:"status"`
+	// (String) The description of the transit router attachment.
 	TransitRouterAttachmentDescription string `pulumi:"transitRouterAttachmentDescription"`
-	// ID of the transit router VBR attachment.
+	// (String) ID of the transit router attachment.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
-	// Name of the transit router attachment.
+	// (String) Name of the transit router attachment.
 	TransitRouterAttachmentName string `pulumi:"transitRouterAttachmentName"`
-	// ID of the VBR.
+	// (String) ID of the VBR.
 	VbrId string `pulumi:"vbrId"`
-	// The Owner ID of the VBR.
+	// (String) The Owner ID of the VBR.
 	VbrOwnerId string `pulumi:"vbrOwnerId"`
 }
 
@@ -5672,21 +6100,23 @@ type GetTransitRouterVbrAttachmentsAttachmentInput interface {
 }
 
 type GetTransitRouterVbrAttachmentsAttachmentArgs struct {
-	// ID of the region where the conflicted VBR is located.
-	AutoPublishRouteEnabled pulumi.BoolInput   `pulumi:"autoPublishRouteEnabled"`
-	Id                      pulumi.StringInput `pulumi:"id"`
-	// Type of the resource.
+	// (Bool) Auto publish route enabled.
+	AutoPublishRouteEnabled pulumi.BoolInput `pulumi:"autoPublishRouteEnabled"`
+	// (String) The ID of the CEN Transit Router VBR Attachment.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) Type of the resource.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 	// The status of the resource. Valid values `Attached`, `Attaching` and `Detaching`.
-	Status                             pulumi.StringInput `pulumi:"status"`
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The description of the transit router attachment.
 	TransitRouterAttachmentDescription pulumi.StringInput `pulumi:"transitRouterAttachmentDescription"`
-	// ID of the transit router VBR attachment.
+	// (String) ID of the transit router attachment.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
-	// Name of the transit router attachment.
+	// (String) Name of the transit router attachment.
 	TransitRouterAttachmentName pulumi.StringInput `pulumi:"transitRouterAttachmentName"`
-	// ID of the VBR.
+	// (String) ID of the VBR.
 	VbrId pulumi.StringInput `pulumi:"vbrId"`
-	// The Owner ID of the VBR.
+	// (String) The Owner ID of the VBR.
 	VbrOwnerId pulumi.StringInput `pulumi:"vbrOwnerId"`
 }
 
@@ -5741,16 +6171,17 @@ func (o GetTransitRouterVbrAttachmentsAttachmentOutput) ToGetTransitRouterVbrAtt
 	return o
 }
 
-// ID of the region where the conflicted VBR is located.
+// (Bool) Auto publish route enabled.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) AutoPublishRouteEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) bool { return v.AutoPublishRouteEnabled }).(pulumi.BoolOutput)
 }
 
+// (String) The ID of the CEN Transit Router VBR Attachment.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Type of the resource.
+// (String) Type of the resource.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -5760,26 +6191,27 @@ func (o GetTransitRouterVbrAttachmentsAttachmentOutput) Status() pulumi.StringOu
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// (String) The description of the transit router attachment.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) TransitRouterAttachmentDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.TransitRouterAttachmentDescription }).(pulumi.StringOutput)
 }
 
-// ID of the transit router VBR attachment.
+// (String) ID of the transit router attachment.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) TransitRouterAttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
 
-// Name of the transit router attachment.
+// (String) Name of the transit router attachment.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) TransitRouterAttachmentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.TransitRouterAttachmentName }).(pulumi.StringOutput)
 }
 
-// ID of the VBR.
+// (String) ID of the VBR.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) VbrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.VbrId }).(pulumi.StringOutput)
 }
 
-// The Owner ID of the VBR.
+// (String) The Owner ID of the VBR.
 func (o GetTransitRouterVbrAttachmentsAttachmentOutput) VbrOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsAttachment) string { return v.VbrOwnerId }).(pulumi.StringOutput)
 }
@@ -5805,31 +6237,33 @@ func (o GetTransitRouterVbrAttachmentsAttachmentArrayOutput) Index(i pulumi.IntI
 }
 
 type GetTransitRouterVpcAttachmentsAttachment struct {
-	// (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+	// (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
 	AutoPublishRouteEnabled bool `pulumi:"autoPublishRouteEnabled"`
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
+	// (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
 	Id string `pulumi:"id"`
 	// (Available since v1.279.0) A collection of feature attributes.
 	Options []GetTransitRouterVpcAttachmentsAttachmentOption `pulumi:"options"`
-	// The payment type of the resource.
+	// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+	OrderType string `pulumi:"orderType"`
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The resource type of the Transit Router VPC Attachment.
+	// (String) The resource type of the Transit Router VPC Attachment.
 	ResourceType string `pulumi:"resourceType"`
 	// The status of the Transit Router VPC Attachment. Valid Values: `Attached`, `Attaching`, `Detaching`.
 	Status string `pulumi:"status"`
-	// The description of the Transit Router VPC Attachment.
+	// (String) The description of the Transit Router VPC Attachment.
 	TransitRouterAttachmentDescription string `pulumi:"transitRouterAttachmentDescription"`
 	// The ID of the Transit Router VPC Attachment.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
-	// The name of the Transit Router VPC Attachment.
+	// (String) The name of the Transit Router VPC Attachment.
 	TransitRouterAttachmentName string `pulumi:"transitRouterAttachmentName"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
 	// The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The Owner ID of the VPC.
+	// (String) The Owner ID of the VPC.
 	VpcOwnerId string `pulumi:"vpcOwnerId"`
 	// The list of zone mapping of the VPC.
 	ZoneMappings []GetTransitRouterVpcAttachmentsAttachmentZoneMapping `pulumi:"zoneMappings"`
@@ -5847,31 +6281,33 @@ type GetTransitRouterVpcAttachmentsAttachmentInput interface {
 }
 
 type GetTransitRouterVpcAttachmentsAttachmentArgs struct {
-	// (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+	// (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
 	AutoPublishRouteEnabled pulumi.BoolInput `pulumi:"autoPublishRouteEnabled"`
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
+	// (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// (Available since v1.279.0) A collection of feature attributes.
 	Options GetTransitRouterVpcAttachmentsAttachmentOptionArrayInput `pulumi:"options"`
-	// The payment type of the resource.
+	// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+	OrderType pulumi.StringInput `pulumi:"orderType"`
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The resource type of the Transit Router VPC Attachment.
+	// (String) The resource type of the Transit Router VPC Attachment.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 	// The status of the Transit Router VPC Attachment. Valid Values: `Attached`, `Attaching`, `Detaching`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The description of the Transit Router VPC Attachment.
+	// (String) The description of the Transit Router VPC Attachment.
 	TransitRouterAttachmentDescription pulumi.StringInput `pulumi:"transitRouterAttachmentDescription"`
 	// The ID of the Transit Router VPC Attachment.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
-	// The name of the Transit Router VPC Attachment.
+	// (String) The name of the Transit Router VPC Attachment.
 	TransitRouterAttachmentName pulumi.StringInput `pulumi:"transitRouterAttachmentName"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
 	// The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The Owner ID of the VPC.
+	// (String) The Owner ID of the VPC.
 	VpcOwnerId pulumi.StringInput `pulumi:"vpcOwnerId"`
 	// The list of zone mapping of the VPC.
 	ZoneMappings GetTransitRouterVpcAttachmentsAttachmentZoneMappingArrayInput `pulumi:"zoneMappings"`
@@ -5928,7 +6364,7 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOutput) ToGetTransitRouterVpcAtt
 	return o
 }
 
-// (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+// (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
 func (o GetTransitRouterVpcAttachmentsAttachmentOutput) AutoPublishRouteEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) bool { return v.AutoPublishRouteEnabled }).(pulumi.BoolOutput)
 }
@@ -5938,7 +6374,7 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOutput) CenId() pulumi.StringOut
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
+// (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `<cen_id>:<transit_router_attachment_id>`.
 func (o GetTransitRouterVpcAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5950,12 +6386,17 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOutput) Options() GetTransitRout
 	}).(GetTransitRouterVpcAttachmentsAttachmentOptionArrayOutput)
 }
 
-// The payment type of the resource.
+// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+func (o GetTransitRouterVpcAttachmentsAttachmentOutput) OrderType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.OrderType }).(pulumi.StringOutput)
+}
+
+// (String) The payment type of the resource.
 func (o GetTransitRouterVpcAttachmentsAttachmentOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The resource type of the Transit Router VPC Attachment.
+// (String) The resource type of the Transit Router VPC Attachment.
 func (o GetTransitRouterVpcAttachmentsAttachmentOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -5965,7 +6406,7 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOutput) Status() pulumi.StringOu
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The description of the Transit Router VPC Attachment.
+// (String) The description of the Transit Router VPC Attachment.
 func (o GetTransitRouterVpcAttachmentsAttachmentOutput) TransitRouterAttachmentDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.TransitRouterAttachmentDescription }).(pulumi.StringOutput)
 }
@@ -5975,7 +6416,7 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOutput) TransitRouterAttachmentI
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
 
-// The name of the Transit Router VPC Attachment.
+// (String) The name of the Transit Router VPC Attachment.
 func (o GetTransitRouterVpcAttachmentsAttachmentOutput) TransitRouterAttachmentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.TransitRouterAttachmentName }).(pulumi.StringOutput)
 }
@@ -5990,7 +6431,7 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOutput) VpcId() pulumi.StringOut
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The Owner ID of the VPC.
+// (String) The Owner ID of the VPC.
 func (o GetTransitRouterVpcAttachmentsAttachmentOutput) VpcOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachment) string { return v.VpcOwnerId }).(pulumi.StringOutput)
 }
@@ -6023,9 +6464,9 @@ func (o GetTransitRouterVpcAttachmentsAttachmentArrayOutput) Index(i pulumi.IntI
 }
 
 type GetTransitRouterVpcAttachmentsAttachmentOption struct {
-	// Indicates whether appliance mode is enabled.
+	// (String) Indicates whether appliance mode is enabled.
 	ApplianceModeSupport string `pulumi:"applianceModeSupport"`
-	// Indicates whether IPv6 is supported.
+	// (String) Indicates whether IPv6 is supported.
 	Ipv6Support string `pulumi:"ipv6Support"`
 }
 
@@ -6041,9 +6482,9 @@ type GetTransitRouterVpcAttachmentsAttachmentOptionInput interface {
 }
 
 type GetTransitRouterVpcAttachmentsAttachmentOptionArgs struct {
-	// Indicates whether appliance mode is enabled.
+	// (String) Indicates whether appliance mode is enabled.
 	ApplianceModeSupport pulumi.StringInput `pulumi:"applianceModeSupport"`
-	// Indicates whether IPv6 is supported.
+	// (String) Indicates whether IPv6 is supported.
 	Ipv6Support pulumi.StringInput `pulumi:"ipv6Support"`
 }
 
@@ -6098,12 +6539,12 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOptionOutput) ToGetTransitRouter
 	return o
 }
 
-// Indicates whether appliance mode is enabled.
+// (String) Indicates whether appliance mode is enabled.
 func (o GetTransitRouterVpcAttachmentsAttachmentOptionOutput) ApplianceModeSupport() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachmentOption) string { return v.ApplianceModeSupport }).(pulumi.StringOutput)
 }
 
-// Indicates whether IPv6 is supported.
+// (String) Indicates whether IPv6 is supported.
 func (o GetTransitRouterVpcAttachmentsAttachmentOptionOutput) Ipv6Support() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachmentOption) string { return v.Ipv6Support }).(pulumi.StringOutput)
 }
@@ -6129,9 +6570,9 @@ func (o GetTransitRouterVpcAttachmentsAttachmentOptionArrayOutput) Index(i pulum
 }
 
 type GetTransitRouterVpcAttachmentsAttachmentZoneMapping struct {
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -6147,9 +6588,9 @@ type GetTransitRouterVpcAttachmentsAttachmentZoneMappingInput interface {
 }
 
 type GetTransitRouterVpcAttachmentsAttachmentZoneMappingArgs struct {
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The ID of the zone.
+	// (String) The ID of the zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -6204,12 +6645,12 @@ func (o GetTransitRouterVpcAttachmentsAttachmentZoneMappingOutput) ToGetTransitR
 	return o
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetTransitRouterVpcAttachmentsAttachmentZoneMappingOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachmentZoneMapping) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The ID of the zone.
+// (String) The ID of the zone.
 func (o GetTransitRouterVpcAttachmentsAttachmentZoneMappingOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsAttachmentZoneMapping) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -6235,33 +6676,33 @@ func (o GetTransitRouterVpcAttachmentsAttachmentZoneMappingArrayOutput) Index(i 
 }
 
 type GetTransitRouterVpnAttachmentsAttachment struct {
-	// Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+	// (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
 	AutoPublishRouteEnabled bool `pulumi:"autoPublishRouteEnabled"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId string `pulumi:"cenId"`
-	// (Available since v1.245.0) The billing method of the VPN attachment.
+	// (String, Available since v1.245.0) The billing method of the VPN attachment.
 	ChargeType string `pulumi:"chargeType"`
-	// The time when the VPN connection was created.
+	// (String) The time when the VPN connection was created.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The type of resource attached to the transit router.
+	// (String) The type of resource attached to the transit router.
 	ResourceType string `pulumi:"resourceType"`
 	// The Status of Transit Router Vpn Attachment. Valid values: `Attached`, `Attaching`, `Detaching`.
 	Status string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The description of the IPsec-VPN connection.
+	// (String) The description of the IPsec-VPN connection.
 	TransitRouterAttachmentDescription string `pulumi:"transitRouterAttachmentDescription"`
 	// The ID of the VPN attachment.
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
-	// The name of the VPN attachment.
+	// (String) The name of the VPN attachment.
 	TransitRouterAttachmentName string `pulumi:"transitRouterAttachmentName"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
-	// The ID of the IPsec-VPN attachment.
+	// (String) The ID of the IPsec-VPN attachment.
 	VpnId string `pulumi:"vpnId"`
-	// The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+	// (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
 	VpnOwnerId int `pulumi:"vpnOwnerId"`
 	// The Zone ID in the current region.System will create resources under the Zone that you specify.Left blank if associated IPSec connection is in dual-tunnel mode.
 	Zones []GetTransitRouterVpnAttachmentsAttachmentZone `pulumi:"zones"`
@@ -6279,33 +6720,33 @@ type GetTransitRouterVpnAttachmentsAttachmentInput interface {
 }
 
 type GetTransitRouterVpnAttachmentsAttachmentArgs struct {
-	// Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+	// (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
 	AutoPublishRouteEnabled pulumi.BoolInput `pulumi:"autoPublishRouteEnabled"`
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// (Available since v1.245.0) The billing method of the VPN attachment.
+	// (String, Available since v1.245.0) The billing method of the VPN attachment.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// The time when the VPN connection was created.
+	// (String) The time when the VPN connection was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type of resource attached to the transit router.
+	// (String) The type of resource attached to the transit router.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 	// The Status of Transit Router Vpn Attachment. Valid values: `Attached`, `Attaching`, `Detaching`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The description of the IPsec-VPN connection.
+	// (String) The description of the IPsec-VPN connection.
 	TransitRouterAttachmentDescription pulumi.StringInput `pulumi:"transitRouterAttachmentDescription"`
 	// The ID of the VPN attachment.
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
-	// The name of the VPN attachment.
+	// (String) The name of the VPN attachment.
 	TransitRouterAttachmentName pulumi.StringInput `pulumi:"transitRouterAttachmentName"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
-	// The ID of the IPsec-VPN attachment.
+	// (String) The ID of the IPsec-VPN attachment.
 	VpnId pulumi.StringInput `pulumi:"vpnId"`
-	// The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+	// (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
 	VpnOwnerId pulumi.IntInput `pulumi:"vpnOwnerId"`
 	// The Zone ID in the current region.System will create resources under the Zone that you specify.Left blank if associated IPSec connection is in dual-tunnel mode.
 	Zones GetTransitRouterVpnAttachmentsAttachmentZoneArrayInput `pulumi:"zones"`
@@ -6362,7 +6803,7 @@ func (o GetTransitRouterVpnAttachmentsAttachmentOutput) ToGetTransitRouterVpnAtt
 	return o
 }
 
-// Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+// (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) AutoPublishRouteEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) bool { return v.AutoPublishRouteEnabled }).(pulumi.BoolOutput)
 }
@@ -6372,22 +6813,22 @@ func (o GetTransitRouterVpnAttachmentsAttachmentOutput) CenId() pulumi.StringOut
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.245.0) The billing method of the VPN attachment.
+// (String, Available since v1.245.0) The billing method of the VPN attachment.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// The time when the VPN connection was created.
+// (String) The time when the VPN connection was created.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of resource attached to the transit router.
+// (String) The type of resource attached to the transit router.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -6402,7 +6843,7 @@ func (o GetTransitRouterVpnAttachmentsAttachmentOutput) Tags() pulumi.StringMapO
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The description of the IPsec-VPN connection.
+// (String) The description of the IPsec-VPN connection.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) TransitRouterAttachmentDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.TransitRouterAttachmentDescription }).(pulumi.StringOutput)
 }
@@ -6412,7 +6853,7 @@ func (o GetTransitRouterVpnAttachmentsAttachmentOutput) TransitRouterAttachmentI
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }
 
-// The name of the VPN attachment.
+// (String) The name of the VPN attachment.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) TransitRouterAttachmentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.TransitRouterAttachmentName }).(pulumi.StringOutput)
 }
@@ -6422,12 +6863,12 @@ func (o GetTransitRouterVpnAttachmentsAttachmentOutput) TransitRouterId() pulumi
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.TransitRouterId }).(pulumi.StringOutput)
 }
 
-// The ID of the IPsec-VPN attachment.
+// (String) The ID of the IPsec-VPN attachment.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) VpnId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) string { return v.VpnId }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+// (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
 func (o GetTransitRouterVpnAttachmentsAttachmentOutput) VpnOwnerId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachment) int { return v.VpnOwnerId }).(pulumi.IntOutput)
 }
@@ -6460,7 +6901,7 @@ func (o GetTransitRouterVpnAttachmentsAttachmentArrayOutput) Index(i pulumi.IntI
 }
 
 type GetTransitRouterVpnAttachmentsAttachmentZone struct {
-	// The zone ID of the read-only instance.
+	// (String) The zone ID of the read-only instance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -6476,7 +6917,7 @@ type GetTransitRouterVpnAttachmentsAttachmentZoneInput interface {
 }
 
 type GetTransitRouterVpnAttachmentsAttachmentZoneArgs struct {
-	// The zone ID of the read-only instance.
+	// (String) The zone ID of the read-only instance.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -6531,7 +6972,7 @@ func (o GetTransitRouterVpnAttachmentsAttachmentZoneOutput) ToGetTransitRouterVp
 	return o
 }
 
-// The zone ID of the read-only instance.
+// (String) The zone ID of the read-only instance.
 func (o GetTransitRouterVpnAttachmentsAttachmentZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsAttachmentZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -6557,23 +6998,25 @@ func (o GetTransitRouterVpnAttachmentsAttachmentZoneArrayOutput) Index(i pulumi.
 }
 
 type GetTransitRoutersTransitRouter struct {
-	// The UID of the Aliyun.
+	// (String) The UID of the Aliyun.
 	AliUid string `pulumi:"aliUid"`
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`. **NOTE:** Before 1.151.0, It is formatted to `<transit_router_id>`.
+	// (String) The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`.
 	Id string `pulumi:"id"`
+	// (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
+	RegionId string `pulumi:"regionId"`
 	// The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
 	Status string `pulumi:"status"`
-	// The description of the transit router.
+	// (String) The description of the transit router.
 	TransitRouterDescription string `pulumi:"transitRouterDescription"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
-	// The name of the transit router.
+	// (String) The name of the transit router.
 	TransitRouterName string `pulumi:"transitRouterName"`
-	// The Type of the transit router.
+	// (String) The Type of the transit router.
 	Type string `pulumi:"type"`
-	// The vip of the XGW.
+	// (String) The vip of the XGW.
 	XgwVip string `pulumi:"xgwVip"`
 }
 
@@ -6589,23 +7032,25 @@ type GetTransitRoutersTransitRouterInput interface {
 }
 
 type GetTransitRoutersTransitRouterArgs struct {
-	// The UID of the Aliyun.
+	// (String) The UID of the Aliyun.
 	AliUid pulumi.StringInput `pulumi:"aliUid"`
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`. **NOTE:** Before 1.151.0, It is formatted to `<transit_router_id>`.
+	// (String) The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
+	// (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The description of the transit router.
+	// (String) The description of the transit router.
 	TransitRouterDescription pulumi.StringInput `pulumi:"transitRouterDescription"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
-	// The name of the transit router.
+	// (String) The name of the transit router.
 	TransitRouterName pulumi.StringInput `pulumi:"transitRouterName"`
-	// The Type of the transit router.
+	// (String) The Type of the transit router.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The vip of the XGW.
+	// (String) The vip of the XGW.
 	XgwVip pulumi.StringInput `pulumi:"xgwVip"`
 }
 
@@ -6660,7 +7105,7 @@ func (o GetTransitRoutersTransitRouterOutput) ToGetTransitRoutersTransitRouterOu
 	return o
 }
 
-// The UID of the Aliyun.
+// (String) The UID of the Aliyun.
 func (o GetTransitRoutersTransitRouterOutput) AliUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.AliUid }).(pulumi.StringOutput)
 }
@@ -6670,9 +7115,14 @@ func (o GetTransitRoutersTransitRouterOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`. **NOTE:** Before 1.151.0, It is formatted to `<transit_router_id>`.
+// (String) The ID of the resource, It is formatted to `<cen_id>:<transit_router_id>`.
 func (o GetTransitRoutersTransitRouterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
+func (o GetTransitRoutersTransitRouterOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
 // The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
@@ -6680,7 +7130,7 @@ func (o GetTransitRoutersTransitRouterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The description of the transit router.
+// (String) The description of the transit router.
 func (o GetTransitRoutersTransitRouterOutput) TransitRouterDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.TransitRouterDescription }).(pulumi.StringOutput)
 }
@@ -6690,17 +7140,17 @@ func (o GetTransitRoutersTransitRouterOutput) TransitRouterId() pulumi.StringOut
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.TransitRouterId }).(pulumi.StringOutput)
 }
 
-// The name of the transit router.
+// (String) The name of the transit router.
 func (o GetTransitRoutersTransitRouterOutput) TransitRouterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.TransitRouterName }).(pulumi.StringOutput)
 }
 
-// The Type of the transit router.
+// (String) The Type of the transit router.
 func (o GetTransitRoutersTransitRouterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The vip of the XGW.
+// (String) The vip of the XGW.
 func (o GetTransitRoutersTransitRouterOutput) XgwVip() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRoutersTransitRouter) string { return v.XgwVip }).(pulumi.StringOutput)
 }
@@ -6728,15 +7178,15 @@ func (o GetTransitRoutersTransitRouterArrayOutput) Index(i pulumi.IntInput) GetT
 type GetVbrHealthChecksCheck struct {
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId string `pulumi:"cenId"`
-	// The time interval at which probe packets are sent during the health check.
+	// (Int) The time interval at which probe packets are sent during the health check.
 	HealthCheckInterval int `pulumi:"healthCheckInterval"`
-	// The source IP address of the health check.
+	// (String) The source IP address of the health check.
 	HealthCheckSourceIp string `pulumi:"healthCheckSourceIp"`
-	// The destination IP address of the health check.
+	// (String) The destination IP address of the health check.
 	HealthCheckTargetIp string `pulumi:"healthCheckTargetIp"`
-	// The number of probe packets that are sent during the health check.
+	// (Int) The number of probe packets that are sent during the health check.
 	HealthyThreshold int `pulumi:"healthyThreshold"`
-	// The ID of the CEN VBR Heath Check.
+	// (String) The ID of the CEN VBR Heath Check.
 	Id string `pulumi:"id"`
 	// The ID of the VBR instance.
 	VbrInstanceId string `pulumi:"vbrInstanceId"`
@@ -6758,15 +7208,15 @@ type GetVbrHealthChecksCheckInput interface {
 type GetVbrHealthChecksCheckArgs struct {
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The time interval at which probe packets are sent during the health check.
+	// (Int) The time interval at which probe packets are sent during the health check.
 	HealthCheckInterval pulumi.IntInput `pulumi:"healthCheckInterval"`
-	// The source IP address of the health check.
+	// (String) The source IP address of the health check.
 	HealthCheckSourceIp pulumi.StringInput `pulumi:"healthCheckSourceIp"`
-	// The destination IP address of the health check.
+	// (String) The destination IP address of the health check.
 	HealthCheckTargetIp pulumi.StringInput `pulumi:"healthCheckTargetIp"`
-	// The number of probe packets that are sent during the health check.
+	// (Int) The number of probe packets that are sent during the health check.
 	HealthyThreshold pulumi.IntInput `pulumi:"healthyThreshold"`
-	// The ID of the CEN VBR Heath Check.
+	// (String) The ID of the CEN VBR Heath Check.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the VBR instance.
 	VbrInstanceId pulumi.StringInput `pulumi:"vbrInstanceId"`
@@ -6830,27 +7280,27 @@ func (o GetVbrHealthChecksCheckOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksCheck) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The time interval at which probe packets are sent during the health check.
+// (Int) The time interval at which probe packets are sent during the health check.
 func (o GetVbrHealthChecksCheckOutput) HealthCheckInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksCheck) int { return v.HealthCheckInterval }).(pulumi.IntOutput)
 }
 
-// The source IP address of the health check.
+// (String) The source IP address of the health check.
 func (o GetVbrHealthChecksCheckOutput) HealthCheckSourceIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksCheck) string { return v.HealthCheckSourceIp }).(pulumi.StringOutput)
 }
 
-// The destination IP address of the health check.
+// (String) The destination IP address of the health check.
 func (o GetVbrHealthChecksCheckOutput) HealthCheckTargetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksCheck) string { return v.HealthCheckTargetIp }).(pulumi.StringOutput)
 }
 
-// The number of probe packets that are sent during the health check.
+// (Int) The number of probe packets that are sent during the health check.
 func (o GetVbrHealthChecksCheckOutput) HealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksCheck) int { return v.HealthyThreshold }).(pulumi.IntOutput)
 }
 
-// The ID of the CEN VBR Heath Check.
+// (String) The ID of the CEN VBR Heath Check.
 func (o GetVbrHealthChecksCheckOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVbrHealthChecksCheck) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -6890,6 +7340,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TrafficMarkingPolicyTrafficMatchRuleArrayInput)(nil)).Elem(), TrafficMarkingPolicyTrafficMatchRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TransitRouterMulticastDomainOptionsInput)(nil)).Elem(), TransitRouterMulticastDomainOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TransitRouterMulticastDomainOptionsPtrInput)(nil)).Elem(), TransitRouterMulticastDomainOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TransitRouterServiceTimeoutsInput)(nil)).Elem(), TransitRouterServiceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TransitRouterServiceTimeoutsPtrInput)(nil)).Elem(), TransitRouterServiceTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TransitRouterVpcAttachmentOptionsInput)(nil)).Elem(), TransitRouterVpcAttachmentOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TransitRouterVpcAttachmentOptionsPtrInput)(nil)).Elem(), TransitRouterVpcAttachmentOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TransitRouterVpcAttachmentZoneMappingInput)(nil)).Elem(), TransitRouterVpcAttachmentZoneMappingArgs{})
@@ -6948,6 +7400,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterPrefixListAssociationsAssociationArrayInput)(nil)).Elem(), GetTransitRouterPrefixListAssociationsAssociationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterRouteEntriesEntryInput)(nil)).Elem(), GetTransitRouterRouteEntriesEntryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterRouteEntriesEntryArrayInput)(nil)).Elem(), GetTransitRouterRouteEntriesEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterRouteEntriesRouteFilterInput)(nil)).Elem(), GetTransitRouterRouteEntriesRouteFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterRouteEntriesRouteFilterArrayInput)(nil)).Elem(), GetTransitRouterRouteEntriesRouteFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterRouteTableAssociationsAssociationInput)(nil)).Elem(), GetTransitRouterRouteTableAssociationsAssociationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterRouteTableAssociationsAssociationArrayInput)(nil)).Elem(), GetTransitRouterRouteTableAssociationsAssociationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitRouterRouteTablePropagationsPropagationInput)(nil)).Elem(), GetTransitRouterRouteTablePropagationsPropagationArgs{})
@@ -6974,6 +7428,8 @@ func init() {
 	pulumi.RegisterOutputType(TrafficMarkingPolicyTrafficMatchRuleArrayOutput{})
 	pulumi.RegisterOutputType(TransitRouterMulticastDomainOptionsOutput{})
 	pulumi.RegisterOutputType(TransitRouterMulticastDomainOptionsPtrOutput{})
+	pulumi.RegisterOutputType(TransitRouterServiceTimeoutsOutput{})
+	pulumi.RegisterOutputType(TransitRouterServiceTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(TransitRouterVpcAttachmentOptionsOutput{})
 	pulumi.RegisterOutputType(TransitRouterVpcAttachmentOptionsPtrOutput{})
 	pulumi.RegisterOutputType(TransitRouterVpcAttachmentZoneMappingOutput{})
@@ -7032,6 +7488,8 @@ func init() {
 	pulumi.RegisterOutputType(GetTransitRouterPrefixListAssociationsAssociationArrayOutput{})
 	pulumi.RegisterOutputType(GetTransitRouterRouteEntriesEntryOutput{})
 	pulumi.RegisterOutputType(GetTransitRouterRouteEntriesEntryArrayOutput{})
+	pulumi.RegisterOutputType(GetTransitRouterRouteEntriesRouteFilterOutput{})
+	pulumi.RegisterOutputType(GetTransitRouterRouteEntriesRouteFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetTransitRouterRouteTableAssociationsAssociationOutput{})
 	pulumi.RegisterOutputType(GetTransitRouterRouteTableAssociationsAssociationArrayOutput{})
 	pulumi.RegisterOutputType(GetTransitRouterRouteTablePropagationsPropagationOutput{})

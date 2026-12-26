@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstanceAttachmentsResult {
     /**
-     * @return A list of CEN Instance Attachments. Each element contains the following attributes:
+     * @return A list of CEN Instance Attachments.
      * 
      */
     private List<GetInstanceAttachmentsAttachment> attachments;
     /**
-     * @return The ID of the region to which the network belongs.
+     * @return (String) The ID of the region to which the network belongs.
      * 
      */
     private @Nullable String childInstanceRegionId;
     /**
-     * @return The type of the associated network.
+     * @return (String) The type of the associated network.
      * 
      */
     private @Nullable String childInstanceType;
@@ -35,39 +35,39 @@ public final class GetInstanceAttachmentsResult {
      */
     private String id;
     /**
-     * @return A list of CEN Instance Attachment IDs.
+     * @return (List) A list of CEN Instance Attachment IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private String instanceId;
     private @Nullable String outputFile;
     /**
-     * @return The status of the network.
+     * @return (String) The status of the network.
      * 
      */
     private @Nullable String status;
 
     private GetInstanceAttachmentsResult() {}
     /**
-     * @return A list of CEN Instance Attachments. Each element contains the following attributes:
+     * @return A list of CEN Instance Attachments.
      * 
      */
     public List<GetInstanceAttachmentsAttachment> attachments() {
         return this.attachments;
     }
     /**
-     * @return The ID of the region to which the network belongs.
+     * @return (String) The ID of the region to which the network belongs.
      * 
      */
     public Optional<String> childInstanceRegionId() {
         return Optional.ofNullable(this.childInstanceRegionId);
     }
     /**
-     * @return The type of the associated network.
+     * @return (String) The type of the associated network.
      * 
      */
     public Optional<String> childInstanceType() {
@@ -81,14 +81,14 @@ public final class GetInstanceAttachmentsResult {
         return this.id;
     }
     /**
-     * @return A list of CEN Instance Attachment IDs.
+     * @return (List) A list of CEN Instance Attachment IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public String instanceId() {
@@ -98,7 +98,7 @@ public final class GetInstanceAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the network.
+     * @return (String) The status of the network.
      * 
      */
     public Optional<String> status() {

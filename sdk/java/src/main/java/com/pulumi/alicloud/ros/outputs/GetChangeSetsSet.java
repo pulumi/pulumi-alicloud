@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetChangeSetsSet {
     /**
-     * @return The ID of the change set.
+     * @return (String) The ID of the change set.
      * 
      */
     private String changeSetId;
@@ -25,32 +25,32 @@ public final class GetChangeSetsSet {
      */
     private String changeSetName;
     /**
-     * @return The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * @return (String) The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
      * 
      */
     private String changeSetType;
     /**
-     * @return The description of the change set. The description can be up to 1,024 bytes in length.
+     * @return (String) The description of the change set. The description can be up to 1,024 bytes in length.
      * 
      */
     private String description;
     /**
-     * @return Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return (Bool) Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     private Boolean disableRollback;
     /**
-     * @return The execution status of change set N. Maximum value of N: 5. Valid values:  UNAVAILABLE AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
+     * @return (String) The execution status of change set N. Maximum value of N: 5. Valid values:  `UNAVAILABLE` AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
      * 
      */
     private String executionStatus;
     /**
-     * @return The ID of the Change Set.
+     * @return (String) The ID of the Change Set.
      * 
      */
     private String id;
     /**
-     * @return Parameters.
+     * @return Parameters. See `parameters` below.
      * 
      */
     private List<GetChangeSetsSetParameter> parameters;
@@ -60,29 +60,29 @@ public final class GetChangeSetsSet {
      */
     private String stackId;
     /**
-     * @return The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return (String) The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     private String stackName;
     /**
-     * @return The status of the change set.
+     * @return The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
      * 
      */
     private String status;
     /**
-     * @return The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
+     * @return (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
      * 
      */
     private String templateBody;
     /**
-     * @return Timeout In Minutes.
+     * @return (Int) Timeout In Minutes.
      * 
      */
     private Integer timeoutInMinutes;
 
     private GetChangeSetsSet() {}
     /**
-     * @return The ID of the change set.
+     * @return (String) The ID of the change set.
      * 
      */
     public String changeSetId() {
@@ -96,42 +96,42 @@ public final class GetChangeSetsSet {
         return this.changeSetName;
     }
     /**
-     * @return The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * @return (String) The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
      * 
      */
     public String changeSetType() {
         return this.changeSetType;
     }
     /**
-     * @return The description of the change set. The description can be up to 1,024 bytes in length.
+     * @return (String) The description of the change set. The description can be up to 1,024 bytes in length.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return (Bool) Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     public Boolean disableRollback() {
         return this.disableRollback;
     }
     /**
-     * @return The execution status of change set N. Maximum value of N: 5. Valid values:  UNAVAILABLE AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
+     * @return (String) The execution status of change set N. Maximum value of N: 5. Valid values:  `UNAVAILABLE` AVAILABLE EXECUTE_IN_PROGRESS EXECUTE_COMPLETE EXECUTE_FAILED OBSOLETE.
      * 
      */
     public String executionStatus() {
         return this.executionStatus;
     }
     /**
-     * @return The ID of the Change Set.
+     * @return (String) The ID of the Change Set.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Parameters.
+     * @return Parameters. See `parameters` below.
      * 
      */
     public List<GetChangeSetsSetParameter> parameters() {
@@ -145,28 +145,28 @@ public final class GetChangeSetsSet {
         return this.stackId;
     }
     /**
-     * @return The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return (String) The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     public String stackName() {
         return this.stackName;
     }
     /**
-     * @return The status of the change set.
+     * @return The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
+     * @return (String) The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
      * 
      */
     public String templateBody() {
         return this.templateBody;
     }
     /**
-     * @return Timeout In Minutes.
+     * @return (Int) Timeout In Minutes.
      * 
      */
     public Integer timeoutInMinutes() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.MarketPlace
         /// <summary>
         /// This data source provides the Market product items of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.64.0+
+        /// &gt; **NOTE:** Available since v1.64.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.MarketPlace
         /// <summary>
         /// This data source provides the Market product items of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.64.0+
+        /// &gt; **NOTE:** Available since v1.64.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.MarketPlace
         /// <summary>
         /// This data source provides the Market product items of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in 1.64.0+
+        /// &gt; **NOTE:** Available since v1.64.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.MarketPlace
     public sealed class GetProductsResult
     {
         /// <summary>
-        /// The category id of the product.
+        /// (Int) The category id of the product.
         /// </summary>
         public readonly string? CategoryId;
         /// <summary>
@@ -273,24 +273,24 @@ namespace Pulumi.AliCloud.MarketPlace
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of product codes.
+        /// (List) A list of product codes.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         public readonly string? OutputFile;
         public readonly string? ProductType;
         /// <summary>
-        /// A list of products. Each element contains the following attributes:
+        /// A list of products.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductsProductResult> Products;
         public readonly string? SearchTerm;
         public readonly string? Sort;
         /// <summary>
-        /// The suggested price of the product.
+        /// (String) The suggested price of the product.
         /// </summary>
         public readonly double? SuggestedPrice;
         /// <summary>
-        /// The supplier id of the product.
+        /// (Int) The supplier id of the product.
         /// </summary>
         public readonly string? SupplierId;
         public readonly string? SupplierNameKeyword;

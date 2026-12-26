@@ -23,7 +23,7 @@ public final class InstanceClientNodeConfiguration {
      */
     private @Nullable Integer disk;
     /**
-     * @return Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+     * @return Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
      * 
      */
     private @Nullable String diskType;
@@ -49,7 +49,7 @@ public final class InstanceClientNodeConfiguration {
         return Optional.ofNullable(this.disk);
     }
     /**
-     * @return Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+     * @return Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
      * 
      */
     public Optional<String> diskType() {

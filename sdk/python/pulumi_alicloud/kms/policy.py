@@ -28,7 +28,7 @@ class PolicyArgs:
         """
         The set of arguments for constructing a Policy resource.
 
-        :param pulumi.Input[_builtins.str] access_control_rules: Network Rules in JSON struct.
+        :param pulumi.Input[_builtins.str] access_control_rules: The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
         :param pulumi.Input[_builtins.str] kms_instance_id: KMS instance .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permissions: Allowed permissions (RBAC)Optional values:"RbacPermission/Template/CryptoServiceKeyUser" and "RbacPermission/Template/CryptoServiceSecretUser".
         :param pulumi.Input[_builtins.str] policy_name: Policy Name.
@@ -47,7 +47,7 @@ class PolicyArgs:
     @pulumi.getter(name="accessControlRules")
     def access_control_rules(self) -> pulumi.Input[_builtins.str]:
         """
-        Network Rules in JSON struct.
+        The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
         """
         return pulumi.get(self, "access_control_rules")
 
@@ -128,7 +128,7 @@ class _PolicyState:
         """
         Input properties used for looking up and filtering Policy resources.
 
-        :param pulumi.Input[_builtins.str] access_control_rules: Network Rules in JSON struct.
+        :param pulumi.Input[_builtins.str] access_control_rules: The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
         :param pulumi.Input[_builtins.str] description: Description.
         :param pulumi.Input[_builtins.str] kms_instance_id: KMS instance .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permissions: Allowed permissions (RBAC)Optional values:"RbacPermission/Template/CryptoServiceKeyUser" and "RbacPermission/Template/CryptoServiceSecretUser".
@@ -152,7 +152,7 @@ class _PolicyState:
     @pulumi.getter(name="accessControlRules")
     def access_control_rules(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network Rules in JSON struct.
+        The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
         """
         return pulumi.get(self, "access_control_rules")
 
@@ -302,7 +302,7 @@ class Policy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_control_rules: Network Rules in JSON struct.
+        :param pulumi.Input[_builtins.str] access_control_rules: The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
         :param pulumi.Input[_builtins.str] description: Description.
         :param pulumi.Input[_builtins.str] kms_instance_id: KMS instance .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permissions: Allowed permissions (RBAC)Optional values:"RbacPermission/Template/CryptoServiceKeyUser" and "RbacPermission/Template/CryptoServiceSecretUser".
@@ -450,7 +450,7 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_control_rules: Network Rules in JSON struct.
+        :param pulumi.Input[_builtins.str] access_control_rules: The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
         :param pulumi.Input[_builtins.str] description: Description.
         :param pulumi.Input[_builtins.str] kms_instance_id: KMS instance .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permissions: Allowed permissions (RBAC)Optional values:"RbacPermission/Template/CryptoServiceKeyUser" and "RbacPermission/Template/CryptoServiceSecretUser".
@@ -491,7 +491,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="accessControlRules")
     def access_control_rules(self) -> pulumi.Output[_builtins.str]:
         """
-        Network Rules in JSON struct.
+        The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
         """
         return pulumi.get(self, "access_control_rules")
 

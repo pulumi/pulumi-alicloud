@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
         /// instance types available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
         /// instance types available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
         /// instance types available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -136,13 +136,17 @@ namespace Pulumi.AliCloud.Emr
     public sealed class GetInstanceTypesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+        /// The cluster type of the EMR cluster instance. Supported values:
+        /// - `HADOOP`: Hadoop.
+        /// - `KAFKA`: Kafka.
+        /// - `ZOOKEEPER`: ZooKeeper.
+        /// - `DRUID`: Druid.
         /// </summary>
         [Input("clusterType", required: true)]
         public string ClusterType { get; set; } = null!;
 
         /// <summary>
-        /// The destination resource of emr cluster instance
+        /// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
         /// </summary>
         [Input("destinationResource", required: true)]
         public string DestinationResource { get; set; } = null!;
@@ -166,7 +170,7 @@ namespace Pulumi.AliCloud.Emr
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Whether the current storage disk is local or not.
+        /// Whether the current storage disk is local or not. Default Value: `False`.
         /// </summary>
         [Input("supportLocalStorage")]
         public bool? SupportLocalStorage { get; set; }
@@ -199,13 +203,17 @@ namespace Pulumi.AliCloud.Emr
     public sealed class GetInstanceTypesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+        /// The cluster type of the EMR cluster instance. Supported values:
+        /// - `HADOOP`: Hadoop.
+        /// - `KAFKA`: Kafka.
+        /// - `ZOOKEEPER`: ZooKeeper.
+        /// - `DRUID`: Druid.
         /// </summary>
         [Input("clusterType", required: true)]
         public Input<string> ClusterType { get; set; } = null!;
 
         /// <summary>
-        /// The destination resource of emr cluster instance
+        /// The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
         /// </summary>
         [Input("destinationResource", required: true)]
         public Input<string> DestinationResource { get; set; } = null!;
@@ -229,7 +237,7 @@ namespace Pulumi.AliCloud.Emr
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Whether the current storage disk is local or not.
+        /// Whether the current storage disk is local or not. Default Value: `False`.
         /// </summary>
         [Input("supportLocalStorage")]
         public Input<bool>? SupportLocalStorage { get; set; }
@@ -270,7 +278,7 @@ namespace Pulumi.AliCloud.Emr
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of emr instance types IDs.
+        /// (List) A list of emr instance types IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string InstanceChargeType;
@@ -279,11 +287,11 @@ namespace Pulumi.AliCloud.Emr
         public readonly bool? SupportLocalStorage;
         public readonly ImmutableArray<string> SupportNodeTypes;
         /// <summary>
-        /// A list of emr instance types. Each element contains the following attributes:
+        /// A list of emr instance types.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypesTypeResult> Types;
         /// <summary>
-        /// The available zone id in Alibaba Cloud account
+        /// (String) The available zone id in Alibaba Cloud account
         /// </summary>
         public readonly string? ZoneId;
 

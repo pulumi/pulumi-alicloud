@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcCenTrFirewallsFirewallIpsConfig {
     /**
-     * @return Basic rule switch. Value:-**1**: On-**0**: Closed state.
+     * @return (Int) Basic rule switch. Value:-**1**: On-**0**: Closed state.
      * 
      */
     private Integer basicRules;
     /**
-     * @return Virtual patch switch. Value:-**1**: On-**0**: Closed state.
+     * @return (Int) Virtual patch switch. Value:-**1**: On-**0**: Closed state.
      * 
      */
     private Integer enableAllPatch;
     /**
-     * @return IPS defense mode. Value:-**1**: Intercept mode-**0**: Observation mode.
+     * @return (Int) IPS defense mode. Value:-**1**: Intercept mode-**0**: Observation mode.
      * 
      */
     private Integer runMode;
 
     private GetVpcCenTrFirewallsFirewallIpsConfig() {}
     /**
-     * @return Basic rule switch. Value:-**1**: On-**0**: Closed state.
+     * @return (Int) Basic rule switch. Value:-**1**: On-**0**: Closed state.
      * 
      */
     public Integer basicRules() {
         return this.basicRules;
     }
     /**
-     * @return Virtual patch switch. Value:-**1**: On-**0**: Closed state.
+     * @return (Int) Virtual patch switch. Value:-**1**: On-**0**: Closed state.
      * 
      */
     public Integer enableAllPatch() {
         return this.enableAllPatch;
     }
     /**
-     * @return IPS defense mode. Value:-**1**: Intercept mode-**0**: Observation mode.
+     * @return (Int) IPS defense mode. Value:-**1**: Intercept mode-**0**: Observation mode.
      * 
      */
     public Integer runMode() {

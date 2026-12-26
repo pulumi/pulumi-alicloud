@@ -75,70 +75,70 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/handshake:Handshake")
 public class Handshake extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the invitation was created. The time is displayed in UTC.
+     * (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the invitation was created. The time is displayed in UTC.
+     * @return (String) The time when the invitation was created. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The time when the invitation expires. The time is displayed in UTC.
+     * (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     @Export(name="expireTime", refs={String.class}, tree="[0]")
     private Output<String> expireTime;
 
     /**
-     * @return The time when the invitation expires. The time is displayed in UTC.
+     * @return (String) The time when the invitation expires. The time is displayed in UTC.
      * 
      */
     public Output<String> expireTime() {
         return this.expireTime;
     }
     /**
-     * The ID of the management account of the resource directory.
+     * (String) The ID of the management account of the resource directory.
      * 
      */
     @Export(name="masterAccountId", refs={String.class}, tree="[0]")
     private Output<String> masterAccountId;
 
     /**
-     * @return The ID of the management account of the resource directory.
+     * @return (String) The ID of the management account of the resource directory.
      * 
      */
     public Output<String> masterAccountId() {
         return this.masterAccountId;
     }
     /**
-     * The name of the management account of the resource directory.
+     * (String) The name of the management account of the resource directory.
      * 
      */
     @Export(name="masterAccountName", refs={String.class}, tree="[0]")
     private Output<String> masterAccountName;
 
     /**
-     * @return The name of the management account of the resource directory.
+     * @return (String) The name of the management account of the resource directory.
      * 
      */
     public Output<String> masterAccountName() {
         return this.masterAccountName;
     }
     /**
-     * The time when the invitation was modified. The time is displayed in UTC.
+     * (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     @Export(name="modifyTime", refs={String.class}, tree="[0]")
     private Output<String> modifyTime;
 
     /**
-     * @return The time when the invitation was modified. The time is displayed in UTC.
+     * @return (String) The time when the invitation was modified. The time is displayed in UTC.
      * 
      */
     public Output<String> modifyTime() {
@@ -161,28 +161,28 @@ public class Handshake extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.note);
     }
     /**
-     * The ID of the resource directory.
+     * (String) The ID of the resource directory.
      * 
      */
     @Export(name="resourceDirectoryId", refs={String.class}, tree="[0]")
     private Output<String> resourceDirectoryId;
 
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     public Output<String> resourceDirectoryId() {
         return this.resourceDirectoryId;
     }
     /**
-     * The status of the invitation.
+     * (String) The status of the invitation.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the invitation.
+     * @return (String) The status of the invitation.
      * 
      */
     public Output<String> status() {

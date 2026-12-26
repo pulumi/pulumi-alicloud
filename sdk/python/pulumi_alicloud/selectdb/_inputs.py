@@ -81,31 +81,31 @@ class DbClusterDesiredParamArgs:
 class DbClusterParamChangeLogArgsDict(TypedDict):
     config_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The id of parameter change.
+    (Int) The id of parameter change.
     """
     gmt_created: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    When the parameter change is created.
+    (String) When the parameter change is created.
     """
     gmt_modified: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    When the parameter change is modified.
+    (String) When the parameter change is modified.
     """
     is_applied: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the parameter changing is applied.
+    (Bool) Whether the parameter changing is applied.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Changed parameter name.
+    (String) Changed parameter name.
     """
     new_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The new value of parameter.
+    (String) The new value of parameter.
     """
     old_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The old value of parameter.
+    (String) The old value of parameter.
     """
 
 @pulumi.input_type
@@ -119,13 +119,13 @@ class DbClusterParamChangeLogArgs:
                  new_value: pulumi.Input[Optional[_builtins.str]] = None,
                  old_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] config_id: The id of parameter change.
-        :param pulumi.Input[_builtins.str] gmt_created: When the parameter change is created.
-        :param pulumi.Input[_builtins.str] gmt_modified: When the parameter change is modified.
-        :param pulumi.Input[_builtins.bool] is_applied: Whether the parameter changing is applied.
-        :param pulumi.Input[_builtins.str] name: Changed parameter name.
-        :param pulumi.Input[_builtins.str] new_value: The new value of parameter.
-        :param pulumi.Input[_builtins.str] old_value: The old value of parameter.
+        :param pulumi.Input[_builtins.int] config_id: (Int) The id of parameter change.
+        :param pulumi.Input[_builtins.str] gmt_created: (String) When the parameter change is created.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) When the parameter change is modified.
+        :param pulumi.Input[_builtins.bool] is_applied: (Bool) Whether the parameter changing is applied.
+        :param pulumi.Input[_builtins.str] name: (String) Changed parameter name.
+        :param pulumi.Input[_builtins.str] new_value: (String) The new value of parameter.
+        :param pulumi.Input[_builtins.str] old_value: (String) The old value of parameter.
         """
         if config_id is not None:
             pulumi.set(__self__, "config_id", config_id)
@@ -146,7 +146,7 @@ class DbClusterParamChangeLogArgs:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The id of parameter change.
+        (Int) The id of parameter change.
         """
         return pulumi.get(self, "config_id")
 
@@ -158,7 +158,7 @@ class DbClusterParamChangeLogArgs:
     @pulumi.getter(name="gmtCreated")
     def gmt_created(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the parameter change is created.
+        (String) When the parameter change is created.
         """
         return pulumi.get(self, "gmt_created")
 
@@ -170,7 +170,7 @@ class DbClusterParamChangeLogArgs:
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the parameter change is modified.
+        (String) When the parameter change is modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -182,7 +182,7 @@ class DbClusterParamChangeLogArgs:
     @pulumi.getter(name="isApplied")
     def is_applied(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the parameter changing is applied.
+        (Bool) Whether the parameter changing is applied.
         """
         return pulumi.get(self, "is_applied")
 
@@ -194,7 +194,7 @@ class DbClusterParamChangeLogArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Changed parameter name.
+        (String) Changed parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -206,7 +206,7 @@ class DbClusterParamChangeLogArgs:
     @pulumi.getter(name="newValue")
     def new_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The new value of parameter.
+        (String) The new value of parameter.
         """
         return pulumi.get(self, "new_value")
 
@@ -218,7 +218,7 @@ class DbClusterParamChangeLogArgs:
     @pulumi.getter(name="oldValue")
     def old_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The old value of parameter.
+        (String) The old value of parameter.
         """
         return pulumi.get(self, "old_value")
 
@@ -279,15 +279,15 @@ class DbInstanceDesiredSecurityIpListArgs:
 class DbInstanceInstanceNetInfoArgsDict(TypedDict):
     connection_string: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The connection string of the instance.
+    (String) The connection string of the instance.
     """
     db_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP address of the instance.
+    (String) The IP address of the instance.
     """
     net_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The network type of the instance.
+    (String) The network type of the instance.
     """
     port_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DbInstanceInstanceNetInfoPortListArgsDict']]]]]
     """
@@ -295,7 +295,7 @@ class DbInstanceInstanceNetInfoArgsDict(TypedDict):
     """
     vpc_instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The VPC ID.
+    (String) The VPC ID.
     """
     vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -312,11 +312,11 @@ class DbInstanceInstanceNetInfoArgs:
                  vpc_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] connection_string: The connection string of the instance.
-        :param pulumi.Input[_builtins.str] db_ip: The IP address of the instance.
-        :param pulumi.Input[_builtins.str] net_type: The network type of the instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The connection string of the instance.
+        :param pulumi.Input[_builtins.str] db_ip: (String) The IP address of the instance.
+        :param pulumi.Input[_builtins.str] net_type: (String) The network type of the instance.
         :param pulumi.Input[Sequence[pulumi.Input['DbInstanceInstanceNetInfoPortListArgs']]] port_lists: A list for port provides SelectDB service.
-        :param pulumi.Input[_builtins.str] vpc_instance_id: The VPC ID.
+        :param pulumi.Input[_builtins.str] vpc_instance_id: (String) The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of vswitch for DBInstance.
         """
         if connection_string is not None:
@@ -336,7 +336,7 @@ class DbInstanceInstanceNetInfoArgs:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection string of the instance.
+        (String) The connection string of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -348,7 +348,7 @@ class DbInstanceInstanceNetInfoArgs:
     @pulumi.getter(name="dbIp")
     def db_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the instance.
+        (String) The IP address of the instance.
         """
         return pulumi.get(self, "db_ip")
 
@@ -360,7 +360,7 @@ class DbInstanceInstanceNetInfoArgs:
     @pulumi.getter(name="netType")
     def net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "net_type")
 
@@ -384,7 +384,7 @@ class DbInstanceInstanceNetInfoArgs:
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPC ID.
+        (String) The VPC ID.
         """
         return pulumi.get(self, "vpc_instance_id")
 
@@ -408,11 +408,11 @@ class DbInstanceInstanceNetInfoArgs:
 class DbInstanceInstanceNetInfoPortListArgsDict(TypedDict):
     port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The port that is used to connect.
+    (String) The port that is used to connect.
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol of the port.
+    (String) The protocol of the port.
     """
 
 @pulumi.input_type
@@ -421,8 +421,8 @@ class DbInstanceInstanceNetInfoPortListArgs:
                  port: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] port: The port that is used to connect.
-        :param pulumi.Input[_builtins.str] protocol: The protocol of the port.
+        :param pulumi.Input[_builtins.str] port: (String) The port that is used to connect.
+        :param pulumi.Input[_builtins.str] protocol: (String) The protocol of the port.
         """
         if port is not None:
             pulumi.set(__self__, "port", port)
@@ -433,7 +433,7 @@ class DbInstanceInstanceNetInfoPortListArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port that is used to connect.
+        (String) The port that is used to connect.
         """
         return pulumi.get(self, "port")
 
@@ -445,7 +445,7 @@ class DbInstanceInstanceNetInfoPortListArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol of the port.
+        (String) The protocol of the port.
         """
         return pulumi.get(self, "protocol")
 
@@ -457,23 +457,23 @@ class DbInstanceInstanceNetInfoPortListArgs:
 class DbInstanceSecurityIpListArgsDict(TypedDict):
     group_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Security group name.
+    (String) Security group name.
     """
     group_tag: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The tag of Security group.
+    (String) The tag of Security group.
     """
     list_net_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The network type of Security group.
+    (String) The network type of Security group.
     """
     security_ip_list: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP list of Security group. Each single IP value should be Separated by comma.
+    (String) The IP list of Security group. Each single IP value should be Separated by comma.
     """
     security_ip_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+    (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
     """
 
 @pulumi.input_type
@@ -485,11 +485,11 @@ class DbInstanceSecurityIpListArgs:
                  security_ip_list: pulumi.Input[Optional[_builtins.str]] = None,
                  security_ip_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] group_name: Security group name.
-        :param pulumi.Input[_builtins.str] group_tag: The tag of Security group.
-        :param pulumi.Input[_builtins.str] list_net_type: The network type of Security group.
-        :param pulumi.Input[_builtins.str] security_ip_list: The IP list of Security group. Each single IP value should be Separated by comma.
-        :param pulumi.Input[_builtins.str] security_ip_type: The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+        :param pulumi.Input[_builtins.str] group_name: (String) Security group name.
+        :param pulumi.Input[_builtins.str] group_tag: (String) The tag of Security group.
+        :param pulumi.Input[_builtins.str] list_net_type: (String) The network type of Security group.
+        :param pulumi.Input[_builtins.str] security_ip_list: (String) The IP list of Security group. Each single IP value should be Separated by comma.
+        :param pulumi.Input[_builtins.str] security_ip_type: (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
         """
         if group_name is not None:
             pulumi.set(__self__, "group_name", group_name)
@@ -506,7 +506,7 @@ class DbInstanceSecurityIpListArgs:
     @pulumi.getter(name="groupName")
     def group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Security group name.
+        (String) Security group name.
         """
         return pulumi.get(self, "group_name")
 
@@ -518,7 +518,7 @@ class DbInstanceSecurityIpListArgs:
     @pulumi.getter(name="groupTag")
     def group_tag(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tag of Security group.
+        (String) The tag of Security group.
         """
         return pulumi.get(self, "group_tag")
 
@@ -530,7 +530,7 @@ class DbInstanceSecurityIpListArgs:
     @pulumi.getter(name="listNetType")
     def list_net_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type of Security group.
+        (String) The network type of Security group.
         """
         return pulumi.get(self, "list_net_type")
 
@@ -542,7 +542,7 @@ class DbInstanceSecurityIpListArgs:
     @pulumi.getter(name="securityIpList")
     def security_ip_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP list of Security group. Each single IP value should be Separated by comma.
+        (String) The IP list of Security group. Each single IP value should be Separated by comma.
         """
         return pulumi.get(self, "security_ip_list")
 
@@ -554,7 +554,7 @@ class DbInstanceSecurityIpListArgs:
     @pulumi.getter(name="securityIpType")
     def security_ip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+        (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
         """
         return pulumi.get(self, "security_ip_type")
 

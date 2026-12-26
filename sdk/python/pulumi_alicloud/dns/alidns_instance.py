@@ -155,7 +155,7 @@ class _AlidnsInstanceState:
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, default to `ManualRenewal`.
         :param pulumi.Input[_builtins.str] version_code: Paid package version. Valid values: `version_personal`, `version_enterprise_basic`, `version_enterprise_advanced`.
-        :param pulumi.Input[_builtins.str] version_name: Paid package version name.
+        :param pulumi.Input[_builtins.str] version_name: (String) Paid package version name.
         """
         if dns_security is not None:
             pulumi.set(__self__, "dns_security", dns_security)
@@ -262,7 +262,7 @@ class _AlidnsInstanceState:
     @pulumi.getter(name="versionName")
     def version_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Paid package version name.
+        (String) Paid package version name.
         """
         return pulumi.get(self, "version_name")
 
@@ -444,7 +444,7 @@ class AlidnsInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, default to `ManualRenewal`.
         :param pulumi.Input[_builtins.str] version_code: Paid package version. Valid values: `version_personal`, `version_enterprise_basic`, `version_enterprise_advanced`.
-        :param pulumi.Input[_builtins.str] version_name: Paid package version name.
+        :param pulumi.Input[_builtins.str] version_name: (String) Paid package version name.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -542,7 +542,7 @@ class AlidnsInstance(pulumi.CustomResource):
     @pulumi.getter(name="versionName")
     def version_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Paid package version name.
+        (String) Paid package version name.
         """
         return pulumi.get(self, "version_name")
 

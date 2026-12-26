@@ -16,14 +16,14 @@ public final class AScriptExtAttributeArgs extends com.pulumi.resources.Resource
     public static final AScriptExtAttributeArgs Empty = new AScriptExtAttributeArgs();
 
     /**
-     * Key to extend attribute
+     * Key to extend attribute. Valid values: `EsDebug`.
      * 
      */
     @Import(name="attributeKey")
     private @Nullable Output<String> attributeKey;
 
     /**
-     * @return Key to extend attribute
+     * @return Key to extend attribute. Valid values: `EsDebug`.
      * 
      */
     public Optional<Output<String>> attributeKey() {
@@ -71,7 +71,7 @@ public final class AScriptExtAttributeArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param attributeKey Key to extend attribute
+         * @param attributeKey Key to extend attribute. Valid values: `EsDebug`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class AScriptExtAttributeArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param attributeKey Key to extend attribute
+         * @param attributeKey Key to extend attribute. Valid values: `EsDebug`.
          * 
          * @return builder
          * 

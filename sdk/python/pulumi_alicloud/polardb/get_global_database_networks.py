@@ -63,7 +63,7 @@ class GetGlobalDatabaseNetworksResult:
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the PolarDB cluster.
+        (String) The ID of the PolarDB cluster.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -71,7 +71,7 @@ class GetGlobalDatabaseNetworksResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        The description of the Global Database Network.
+        (String) The description of the Global Database Network.
         """
         return pulumi.get(self, "description")
 
@@ -79,7 +79,7 @@ class GetGlobalDatabaseNetworksResult:
     @pulumi.getter(name="gdnId")
     def gdn_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Global Database Network.
+        (String) The ID of the Global Database Network.
         """
         return pulumi.get(self, "gdn_id")
 
@@ -100,7 +100,7 @@ class GetGlobalDatabaseNetworksResult:
     @pulumi.getter
     def networks(self) -> Sequence['outputs.GetGlobalDatabaseNetworksNetworkResult']:
         """
-        A list of PolarDB Global Database Networks. Each element contains the following attributes:
+        A list of PolarDB Global Database Networks.
         """
         return pulumi.get(self, "networks")
 
@@ -123,7 +123,7 @@ class GetGlobalDatabaseNetworksResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Global Database Network.
+        (String) The status of the Global Database Network.
         """
         return pulumi.get(self, "status")
 
@@ -167,29 +167,34 @@ def get_global_database_networks(db_cluster_id: Optional[_builtins.str] = None,
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import pulumi_std as std
 
     this = alicloud.polardb.get_node_classes(db_type="MySQL",
         db_version="8.0",
         pay_type="PostPaid",
         category="Normal")
+    gdn_node_class = "polar.mysql.x4.medium"
+    gdn_node_class_zones = [class_.zone_id for class in this.classes if std.contains(input=std.flatten(input=[[node.db_node_class for node in engine.available_resources] for engine in class_.supported_engines]).result,
+        element=gdn_node_class).result]
     default = alicloud.vpc.Network("default",
         vpc_name="terraform-example",
         cidr_block="172.16.0.0/16")
     default_switch = alicloud.vpc.Switch("default",
         vpc_id=default.id,
         cidr_block="172.16.0.0/24",
-        zone_id=this.classes[0].zone_id,
+        zone_id=gdn_node_class_zones[0],
         vswitch_name="terraform-example")
     cluster = alicloud.polardb.Cluster("cluster",
         db_type="MySQL",
         db_version="8.0",
         pay_type="PostPaid",
         db_node_count=2,
-        db_node_class=this.classes[0].supported_engines[0].available_resources[0].db_node_class,
+        db_node_class=gdn_node_class,
         vswitch_id=default_switch.id)
     default_global_database_network = alicloud.polardb.GlobalDatabaseNetwork("default",
         db_cluster_id=cluster.id,
-        description=cluster.id)
+        description=cluster.id,
+        gdn_version="1.0")
     ids = alicloud.polardb.get_global_database_networks_output(ids=[default_global_database_network.id])
     pulumi.export("polardbGlobalDatabaseNetworkId1", ids.networks[0].id)
     description = alicloud.polardb.get_global_database_networks_output(description=default_global_database_network.description)
@@ -248,29 +253,34 @@ def get_global_database_networks_output(db_cluster_id: pulumi.Input[Optional[_bu
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import pulumi_std as std
 
     this = alicloud.polardb.get_node_classes(db_type="MySQL",
         db_version="8.0",
         pay_type="PostPaid",
         category="Normal")
+    gdn_node_class = "polar.mysql.x4.medium"
+    gdn_node_class_zones = [class_.zone_id for class in this.classes if std.contains(input=std.flatten(input=[[node.db_node_class for node in engine.available_resources] for engine in class_.supported_engines]).result,
+        element=gdn_node_class).result]
     default = alicloud.vpc.Network("default",
         vpc_name="terraform-example",
         cidr_block="172.16.0.0/16")
     default_switch = alicloud.vpc.Switch("default",
         vpc_id=default.id,
         cidr_block="172.16.0.0/24",
-        zone_id=this.classes[0].zone_id,
+        zone_id=gdn_node_class_zones[0],
         vswitch_name="terraform-example")
     cluster = alicloud.polardb.Cluster("cluster",
         db_type="MySQL",
         db_version="8.0",
         pay_type="PostPaid",
         db_node_count=2,
-        db_node_class=this.classes[0].supported_engines[0].available_resources[0].db_node_class,
+        db_node_class=gdn_node_class,
         vswitch_id=default_switch.id)
     default_global_database_network = alicloud.polardb.GlobalDatabaseNetwork("default",
         db_cluster_id=cluster.id,
-        description=cluster.id)
+        description=cluster.id,
+        gdn_version="1.0")
     ids = alicloud.polardb.get_global_database_networks_output(ids=[default_global_database_network.id])
     pulumi.export("polardbGlobalDatabaseNetworkId1", ids.networks[0].id)
     description = alicloud.polardb.get_global_database_networks_output(description=default_global_database_network.description)

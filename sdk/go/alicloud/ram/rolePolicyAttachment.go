@@ -38,21 +38,21 @@ import (
 //			// Create a RAM Role Policy attachment.
 //			role, err := ram.NewRole(ctx, "role", &ram.RoleArgs{
 //				RoleName: pulumi.String("roleName"),
-//				AssumeRolePolicyDocument: pulumi.String(`    {
-//	      \"Statement\": [
-//	        {
-//	          \"Action\": \"sts:AssumeRole\",
-//	          \"Effect\": \"Allow\",
-//	          \"Principal\": {
-//	            \"Service\": [
-//	              \"apigateway.aliyuncs.com\",
-//	              \"ecs.aliyuncs.com\"
-//	            ]
-//	          }
-//	        }
-//	      ],
-//	      \"Version\": \"1\"
+//				AssumeRolePolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": \"sts:AssumeRole\",
+//	      \"Effect\": \"Allow\",
+//	      \"Principal\": {
+//	        \"Service\": [
+//	          \"apigateway.aliyuncs.com\",
+//	          \"ecs.aliyuncs.com\"
+//	        ]
+//	      }
 //	    }
+//	  ],
+//	  \"Version\": \"1\"
+//	}
 //
 // `),
 //
@@ -70,22 +70,22 @@ import (
 //			}
 //			policy, err := ram.NewPolicy(ctx, "policy", &ram.PolicyArgs{
 //				PolicyName: pulumi.Sprintf("tf-example-%v", _default.Result),
-//				PolicyDocument: pulumi.String(`  {
-//	    \"Statement\": [
-//	      {
-//	        \"Action\": [
-//	          \"oss:ListObjects\",
-//	          \"oss:GetObject\"
-//	        ],
-//	        \"Effect\": \"Allow\",
-//	        \"Resource\": [
-//	          \"acs:oss:*:*:mybucket\",
-//	          \"acs:oss:*:*:mybucket/*\"
-//	        ]
-//	      }
-//	    ],
-//	      \"Version\": \"1\"
-//	  }
+//				PolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": [
+//	        \"oss:ListObjects\",
+//	        \"oss:GetObject\"
+//	      ],
+//	      \"Effect\": \"Allow\",
+//	      \"Resource\": [
+//	        \"acs:oss:*:*:mybucket\",
+//	        \"acs:oss:*:*:mybucket/*\"
+//	      ]
+//	    }
+//	  ],
+//	    \"Version\": \"1\"
+//	}
 //
 // `),
 //
@@ -122,7 +122,7 @@ type RolePolicyAttachment struct {
 
 	// The name of the policy.
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringOutput `pulumi:"policyType"`
@@ -171,7 +171,7 @@ func GetRolePolicyAttachment(ctx *pulumi.Context,
 type rolePolicyAttachmentState struct {
 	// The name of the policy.
 	PolicyName *string `pulumi:"policyName"`
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType *string `pulumi:"policyType"`
@@ -182,7 +182,7 @@ type rolePolicyAttachmentState struct {
 type RolePolicyAttachmentState struct {
 	// The name of the policy.
 	PolicyName pulumi.StringPtrInput
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringPtrInput
@@ -203,7 +203,7 @@ func RolePolicyAttachmentExists(ctx *pulumi.Context,
 type rolePolicyAttachmentArgs struct {
 	// The name of the policy.
 	PolicyName string `pulumi:"policyName"`
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType string `pulumi:"policyType"`
@@ -215,7 +215,7 @@ type rolePolicyAttachmentArgs struct {
 type RolePolicyAttachmentArgs struct {
 	// The name of the policy.
 	PolicyName pulumi.StringInput
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringInput
@@ -315,7 +315,7 @@ func (o RolePolicyAttachmentOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RolePolicyAttachment) pulumi.StringOutput { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// Policy type.
+// Policy type. Valid values: `System`, `Custom`.
 // - Custom: Custom policy.
 // - System: System policy.
 func (o RolePolicyAttachmentOutput) PolicyType() pulumi.StringOutput {

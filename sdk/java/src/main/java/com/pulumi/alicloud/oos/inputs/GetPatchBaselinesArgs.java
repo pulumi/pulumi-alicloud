@@ -63,14 +63,14 @@ public final class GetPatchBaselinesArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+     * Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
      * 
      */
     @Import(name="operationSystem")
     private @Nullable Output<String> operationSystem;
 
     /**
-     * @return Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+     * @return Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
      * 
      */
     public Optional<Output<String>> operationSystem() {
@@ -210,7 +210,7 @@ public final class GetPatchBaselinesArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param operationSystem Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+         * @param operationSystem Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class GetPatchBaselinesArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param operationSystem Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+         * @param operationSystem Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
          * 
          * @return builder
          * 

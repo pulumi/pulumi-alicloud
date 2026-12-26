@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
     public sealed class GetDbClustersClusterParamResult
     {
         /// <summary>
-        /// The comments on the parameter.
+        /// (String) The comments on the parameter.
         /// </summary>
         public readonly string Comment;
         /// <summary>
-        /// The default value of the parameter.
+        /// (String) The default value of the parameter.
         /// </summary>
         public readonly string DefaultValue;
         /// <summary>
-        /// Indicates whether the parameter immediately takes effect without requiring a restart.
+        /// (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
         /// </summary>
         public readonly int IsDynamic;
         /// <summary>
-        /// Indicates whether the parameter is modifiable.
+        /// (Int) Indicates whether the parameter is modifiable.
         /// </summary>
         public readonly int IsUserModifiable;
         /// <summary>
-        /// Changed parameter name.
+        /// (String) Changed parameter name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The value range of the parameter.
+        /// (String) The value range of the parameter.
         /// </summary>
         public readonly string Optional;
         /// <summary>
-        /// The category of the parameter.
+        /// (String) The category of the parameter.
         /// </summary>
         public readonly string ParamCategory;
         /// <summary>
-        /// The new value of Parameter.
+        /// (String) The new value of Parameter.
         /// </summary>
         public readonly string Value;
 

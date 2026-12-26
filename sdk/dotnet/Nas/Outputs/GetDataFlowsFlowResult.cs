@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetDataFlowsFlowResult
     {
         /// <summary>
-        /// The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
+        /// (String) The time when Fileset was created. Executing the ISO8601 standard means that the return format is: 'yyyy-MM-ddTHH:mm:ssZ'.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Data Flow.
+        /// (String) The ID of the Data Flow.
         /// </summary>
         public readonly string DataFlowId;
         /// <summary>
-        /// The Description of data flow.
+        /// (String) The Description of data flow.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Error message.
+        /// (String) Error message.
         /// </summary>
         public readonly string ErrorMessage;
         /// <summary>
@@ -34,35 +34,35 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The path of Fileset in the CPFS file system.
+        /// (String) The path of Fileset in the CPFS file system.
         /// </summary>
         public readonly string FileSystemPath;
         /// <summary>
-        /// Description of automatic update.
+        /// (String) Description of automatic update.
         /// </summary>
         public readonly string FsetDescription;
         /// <summary>
-        /// The ID of the Fileset.
+        /// (String) The ID of the Fileset.
         /// </summary>
         public readonly string FsetId;
         /// <summary>
-        /// The resource ID of the data flow. The value formats as `&lt;file_system_id&gt;:&lt;data_flow_id&gt;`.
+        /// (String) The resource ID of the data flow. The value formats as `&lt;file_system_id&gt;:&lt;data_flow_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The security protection type of the source storage.
+        /// (String) The security protection type of the source storage.
         /// </summary>
         public readonly string SourceSecurityType;
         /// <summary>
-        /// The access path of the source store. Format: `&lt;storage type&gt;://&lt;path&gt;`.
+        /// (String) The access path of the source store. Format: `&lt;storage type&gt;://&lt;path&gt;`.
         /// </summary>
         public readonly string SourceStorage;
         /// <summary>
-        /// The status of the Data flow.
+        /// The status of the Data flow. Including: `Starting`, `Running`, `Updating`, `Deleting`, `Stopping`, `Stopped`, `Misconfigured`. Valid values: `Starting`, `Running`, `Stopped`, `Updating`, `Deleting`, `Stopping`, `Misconfigured`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The maximum transmission bandwidth of data flow, unit: `MB/s`.
+        /// (Int) The maximum transmission bandwidth of data flow, unit: `MB/s`.
         /// </summary>
         public readonly int Throughput;
 

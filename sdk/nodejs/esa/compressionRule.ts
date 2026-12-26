@@ -18,15 +18,27 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
+ * import * as random from "@pulumi/random";
  *
- * const _default = alicloud.esa.getSites({
- *     planSubscribeType: "enterpriseplan",
+ * const example = new alicloud.esa.RatePlanInstance("example", {
+ *     type: "NS",
+ *     autoRenew: false,
+ *     period: 1,
+ *     paymentType: "Subscription",
+ *     coverage: "overseas",
+ *     autoPay: true,
+ *     planName: "high",
  * });
- * const example = new alicloud.esa.Site("example", {
- *     siteName: "compression.example.com",
- *     instanceId: _default.then(_default => _default.sites?.[0]?.instanceId),
- *     coverage: "domestic",
+ * const _default = new random.index.Integer("default", {
+ *     min: 10000,
+ *     max: 99999,
+ * });
+ * const exampleSite = new alicloud.esa.Site("example", {
+ *     siteName: `compression-${_default.result}.com`,
+ *     instanceId: example.id,
+ *     coverage: "overseas",
  *     accessType: "NS",
+ *     flattenMode: "flatten_at_root",
  * });
  * const defaultCompressionRule = new alicloud.esa.CompressionRule("default", {
  *     gzip: "off",
@@ -34,7 +46,7 @@ import * as utilities from "../utilities";
  *     rule: "http.host eq \"video.example.com\"",
  *     siteVersion: 0,
  *     ruleName: "rule_example",
- *     siteId: example.id,
+ *     siteId: exampleSite.id,
  *     zstd: "off",
  *     ruleEnable: "off",
  * });
@@ -94,7 +106,7 @@ export class CompressionRule extends pulumi.CustomResource {
      */
     declare public readonly brotli: pulumi.Output<string | undefined>;
     /**
-     * Config Id
+     * (Int) Config Id
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -108,9 +120,9 @@ export class CompressionRule extends pulumi.CustomResource {
      */
     declare public readonly rule: pulumi.Output<string | undefined>;
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
      */
-    declare public readonly ruleEnable: pulumi.Output<string | undefined>;
+    declare public readonly ruleEnable: pulumi.Output<string>;
     /**
      * Rule name. When adding global configuration, this parameter does not need to be set.
      */
@@ -124,7 +136,7 @@ export class CompressionRule extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
     /**
@@ -185,7 +197,7 @@ export interface CompressionRuleState {
      */
     brotli?: pulumi.Input<string | undefined>;
     /**
-     * Config Id
+     * (Int) Config Id
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -199,7 +211,7 @@ export interface CompressionRuleState {
      */
     rule?: pulumi.Input<string | undefined>;
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +227,7 @@ export interface CompressionRuleState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
@@ -243,7 +255,7 @@ export interface CompressionRuleArgs {
      */
     rule?: pulumi.Input<string | undefined>;
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. When the configuration leaves it out, the current server value is kept instead of sending an empty value, so an update never overwrites it with an invalid empty rule switch. Value range:
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +271,7 @@ export interface CompressionRuleArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**

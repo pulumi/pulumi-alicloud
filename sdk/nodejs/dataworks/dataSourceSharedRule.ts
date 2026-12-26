@@ -127,7 +127,7 @@ export class DataSourceSharedRule extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the data source sharing rule.
+     * (Int) The creation time of the data source sharing rule.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -135,7 +135,7 @@ export class DataSourceSharedRule extends pulumi.CustomResource {
      */
     declare public readonly dataSourceId: pulumi.Output<number>;
     /**
-     * The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+     * (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
      */
     declare public /*out*/ readonly dataSourceSharedRuleId: pulumi.Output<string>;
     /**
@@ -198,7 +198,7 @@ export class DataSourceSharedRule extends pulumi.CustomResource {
  */
 export interface DataSourceSharedRuleState {
     /**
-     * The creation time of the data source sharing rule.
+     * (Int) The creation time of the data source sharing rule.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -206,7 +206,7 @@ export interface DataSourceSharedRuleState {
      */
     dataSourceId?: pulumi.Input<number | undefined>;
     /**
-     * The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+     * (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
      */
     dataSourceSharedRuleId?: pulumi.Input<string | undefined>;
     /**

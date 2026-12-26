@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDataCentersResult {
     /**
-     * @return A list of Cassandra data centers. Its every element contains the following attributes:
+     * @return A list of Cassandra data centers.
      * 
      */
     private List<GetDataCentersCenter> centers;
     /**
-     * @return The ID of the Cassandra cluster.
+     * @return (String) The ID of the Cassandra cluster.
      * 
      */
     private String clusterId;
@@ -30,13 +30,13 @@ public final class GetDataCentersResult {
      */
     private String id;
     /**
-     * @return The list of Cassandra data center ids.
+     * @return (List) The list of Cassandra data center ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return The name list of Cassandra data centers.
+     * @return (List) The name list of Cassandra data centers.
      * 
      */
     private List<String> names;
@@ -44,14 +44,14 @@ public final class GetDataCentersResult {
 
     private GetDataCentersResult() {}
     /**
-     * @return A list of Cassandra data centers. Its every element contains the following attributes:
+     * @return A list of Cassandra data centers.
      * 
      */
     public List<GetDataCentersCenter> centers() {
         return this.centers;
     }
     /**
-     * @return The ID of the Cassandra cluster.
+     * @return (String) The ID of the Cassandra cluster.
      * 
      */
     public String clusterId() {
@@ -65,7 +65,7 @@ public final class GetDataCentersResult {
         return this.id;
     }
     /**
-     * @return The list of Cassandra data center ids.
+     * @return (List) The list of Cassandra data center ids.
      * 
      */
     public List<String> ids() {
@@ -75,7 +75,7 @@ public final class GetDataCentersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return The name list of Cassandra data centers.
+     * @return (List) The name list of Cassandra data centers.
      * 
      */
     public List<String> names() {

@@ -11,9 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** Available in v1.162.0+.
-//
 // The data source lists a number of VPN Pbr Route Entries resource information owned by an Alicloud account.
+//
+// > **NOTE:** Available since v1.162.0+.
 //
 // ## Example Usage
 //
@@ -66,13 +66,13 @@ type GetPbrRouteEntriesArgs struct {
 
 // A collection of values returned by getPbrRouteEntries.
 type GetPbrRouteEntriesResult struct {
-	// A list of VPN Pbr Route Entries. Each element contains the following attributes:
+	// A list of VPN Pbr Route Entries.
 	Entries []GetPbrRouteEntriesEntry `pulumi:"entries"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the vpn gateway.
+	// (String) The ID of the vpn gateway.
 	VpnGatewayId string `pulumi:"vpnGatewayId"`
 }
 
@@ -110,7 +110,7 @@ func (o GetPbrRouteEntriesResultOutput) ToGetPbrRouteEntriesResultOutputWithCont
 	return o
 }
 
-// A list of VPN Pbr Route Entries. Each element contains the following attributes:
+// A list of VPN Pbr Route Entries.
 func (o GetPbrRouteEntriesResultOutput) Entries() GetPbrRouteEntriesEntryArrayOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesResult) []GetPbrRouteEntriesEntry { return v.Entries }).(GetPbrRouteEntriesEntryArrayOutput)
 }
@@ -128,7 +128,7 @@ func (o GetPbrRouteEntriesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the vpn gateway.
+// (String) The ID of the vpn gateway.
 func (o GetPbrRouteEntriesResultOutput) VpnGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesResult) string { return v.VpnGatewayId }).(pulumi.StringOutput)
 }

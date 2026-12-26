@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.Eflo
     public partial class Er : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> MasterZoneId { get; private set; } = null!;
 
         /// <summary>
-        /// region information
+        /// (String) region information
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Status
+        /// (String) Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Eflo
     public sealed class ErState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? MasterZoneId { get; set; }
 
         /// <summary>
-        /// region information
+        /// (String) region information
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Status
+        /// (String) Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

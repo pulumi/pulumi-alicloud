@@ -96,7 +96,7 @@ export class TrafficQosQueue extends pulumi.CustomResource {
     /**
      * QoS queue bandwidth percentage.
      *
-     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
      * - When the QoS queue type is `Default`, this field is "-".
      */
     declare public readonly bandwidthPercent: pulumi.Output<string>;
@@ -106,16 +106,16 @@ export class TrafficQosQueue extends pulumi.CustomResource {
     declare public readonly qosId: pulumi.Output<string>;
     /**
      * The description of the QoS queue.
-     * The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      */
     declare public readonly queueDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the QoS queue.
+     * (String) The ID of the QoS queue.
      */
     declare public /*out*/ readonly queueId: pulumi.Output<string>;
     /**
      * The name of the QoS queue.
-     * The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      */
     declare public readonly queueName: pulumi.Output<string | undefined>;
     /**
@@ -128,7 +128,7 @@ export class TrafficQosQueue extends pulumi.CustomResource {
      */
     declare public readonly queueType: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -180,7 +180,7 @@ export interface TrafficQosQueueState {
     /**
      * QoS queue bandwidth percentage.
      *
-     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
      * - When the QoS queue type is `Default`, this field is "-".
      */
     bandwidthPercent?: pulumi.Input<string | undefined>;
@@ -190,16 +190,16 @@ export interface TrafficQosQueueState {
     qosId?: pulumi.Input<string | undefined>;
     /**
      * The description of the QoS queue.
-     * The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      */
     queueDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the QoS queue.
+     * (String) The ID of the QoS queue.
      */
     queueId?: pulumi.Input<string | undefined>;
     /**
      * The name of the QoS queue.
-     * The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      */
     queueName?: pulumi.Input<string | undefined>;
     /**
@@ -212,7 +212,7 @@ export interface TrafficQosQueueState {
      */
     queueType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -224,7 +224,7 @@ export interface TrafficQosQueueArgs {
     /**
      * QoS queue bandwidth percentage.
      *
-     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
      * - When the QoS queue type is `Default`, this field is "-".
      */
     bandwidthPercent?: pulumi.Input<string | undefined>;
@@ -234,12 +234,12 @@ export interface TrafficQosQueueArgs {
     qosId: pulumi.Input<string>;
     /**
      * The description of the QoS queue.
-     * The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      */
     queueDescription?: pulumi.Input<string | undefined>;
     /**
      * The name of the QoS queue.
-     * The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      */
     queueName?: pulumi.Input<string | undefined>;
     /**

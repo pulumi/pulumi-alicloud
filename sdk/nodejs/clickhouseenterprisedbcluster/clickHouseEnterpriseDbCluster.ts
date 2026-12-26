@@ -122,19 +122,19 @@ export class ClickHouseEnterpriseDbCluster extends pulumi.CustomResource {
     }
 
     /**
-     * Instance type.
+     * (String) Instance type.
      */
     declare public /*out*/ readonly category: pulumi.Output<string>;
     /**
-     * The billing method.
+     * (String) The billing method.
      */
     declare public /*out*/ readonly chargeType: pulumi.Output<string>;
     /**
-     * List of computing group IDs.
+     * (List) List of computing group IDs.
      */
     declare public /*out*/ readonly computingGroupIds: pulumi.Output<string[]>;
     /**
-     * The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -146,11 +146,11 @@ export class ClickHouseEnterpriseDbCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly endpoints: pulumi.Output<outputs.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbClusterEndpoint[]>;
     /**
-     * The minor version number of the cluster engine.
+     * (String) The minor version number of the cluster engine.
      */
     declare public /*out*/ readonly engineMinorVersion: pulumi.Output<string>;
     /**
-     * Network type of the instance.
+     * (String) Network type of the instance.
      */
     declare public /*out*/ readonly instanceNetworkType: pulumi.Output<string>;
     /**
@@ -158,7 +158,7 @@ export class ClickHouseEnterpriseDbCluster extends pulumi.CustomResource {
      */
     declare public readonly multiZones: pulumi.Output<outputs.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbClusterMultiZone[]>;
     /**
-     * The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      */
     declare public readonly nodeCount: pulumi.Output<number>;
     /**
@@ -166,11 +166,11 @@ export class ClickHouseEnterpriseDbCluster extends pulumi.CustomResource {
      */
     declare public readonly nodeScaleMax: pulumi.Output<number>;
     /**
-     * The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      */
     declare public readonly nodeScaleMin: pulumi.Output<number>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -186,19 +186,19 @@ export class ClickHouseEnterpriseDbCluster extends pulumi.CustomResource {
      */
     declare public readonly scaleMin: pulumi.Output<string>;
     /**
-     * The instance status.
+     * (String) Status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Pre-purchased storage capacity (GB).
+     * (String) Pre-purchased storage capacity (GB).
      */
     declare public /*out*/ readonly storageQuota: pulumi.Output<string>;
     /**
-     * The storage capacity.
+     * (Int) The storage capacity.
      */
     declare public /*out*/ readonly storageSize: pulumi.Output<number>;
     /**
-     * The storage type.
+     * (String) The storage type.
      */
     declare public /*out*/ readonly storageType: pulumi.Output<string>;
     /**
@@ -292,19 +292,19 @@ export class ClickHouseEnterpriseDbCluster extends pulumi.CustomResource {
  */
 export interface ClickHouseEnterpriseDbClusterState {
     /**
-     * Instance type.
+     * (String) Instance type.
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The billing method.
+     * (String) The billing method.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
-     * List of computing group IDs.
+     * (List) List of computing group IDs.
      */
     computingGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -316,11 +316,11 @@ export interface ClickHouseEnterpriseDbClusterState {
      */
     endpoints?: pulumi.Input<pulumi.Input<inputs.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbClusterEndpoint>[] | undefined>;
     /**
-     * The minor version number of the cluster engine.
+     * (String) The minor version number of the cluster engine.
      */
     engineMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * Network type of the instance.
+     * (String) Network type of the instance.
      */
     instanceNetworkType?: pulumi.Input<string | undefined>;
     /**
@@ -328,7 +328,7 @@ export interface ClickHouseEnterpriseDbClusterState {
      */
     multiZones?: pulumi.Input<pulumi.Input<inputs.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbClusterMultiZone>[] | undefined>;
     /**
-     * The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      */
     nodeCount?: pulumi.Input<number | undefined>;
     /**
@@ -336,11 +336,11 @@ export interface ClickHouseEnterpriseDbClusterState {
      */
     nodeScaleMax?: pulumi.Input<number | undefined>;
     /**
-     * The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      */
     nodeScaleMin?: pulumi.Input<number | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -356,19 +356,19 @@ export interface ClickHouseEnterpriseDbClusterState {
      */
     scaleMin?: pulumi.Input<string | undefined>;
     /**
-     * The instance status.
+     * (String) Status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Pre-purchased storage capacity (GB).
+     * (String) Pre-purchased storage capacity (GB).
      */
     storageQuota?: pulumi.Input<string | undefined>;
     /**
-     * The storage capacity.
+     * (Int) The storage capacity.
      */
     storageSize?: pulumi.Input<number | undefined>;
     /**
-     * The storage type.
+     * (String) The storage type.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
@@ -402,7 +402,7 @@ export interface ClickHouseEnterpriseDbClusterArgs {
      */
     multiZones?: pulumi.Input<pulumi.Input<inputs.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbClusterMultiZone>[] | undefined>;
     /**
-     * The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      */
     nodeCount?: pulumi.Input<number | undefined>;
     /**
@@ -410,7 +410,7 @@ export interface ClickHouseEnterpriseDbClusterArgs {
      */
     nodeScaleMax?: pulumi.Input<number | undefined>;
     /**
-     * The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      */
     nodeScaleMin?: pulumi.Input<number | undefined>;
     /**

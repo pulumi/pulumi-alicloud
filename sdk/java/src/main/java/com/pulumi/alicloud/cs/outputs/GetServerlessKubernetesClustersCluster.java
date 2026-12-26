@@ -20,47 +20,47 @@ public final class GetServerlessKubernetesClustersCluster {
      */
     private List<GetServerlessKubernetesClustersClusterConnection> connections;
     /**
-     * @return Whether the cluster support delete protection.
+     * @return (Bool) Whether the cluster support delete protection.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return Whether to create internet eip for API Server.
+     * @return (Bool) Whether to create internet eip for API Server.
      * 
      */
     private Boolean endpointPublicAccessEnabled;
     /**
-     * @return The ID of the container cluster.
+     * @return (String) The ID of the container cluster.
      * 
      */
     private String id;
     /**
-     * @return The name of the container cluster.
+     * @return (String) The name of the container cluster.
      * 
      */
     private String name;
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     private String natGatewayId;
     /**
-     * @return The ID of security group where the current cluster  is located.
+     * @return (String) The ID of security group where the current cluster  is located.
      * 
      */
     private String securityGroupId;
     /**
-     * @return A map of tags assigned to the kubernetes cluster.
+     * @return (Map) A map of tags assigned to the kubernetes cluster.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of vSwitch where the current cluster is located.
+     * @return (String) The ID of vSwitch where the current cluster is located.
      * 
      */
     private String vswitchId;
@@ -74,63 +74,63 @@ public final class GetServerlessKubernetesClustersCluster {
         return this.connections;
     }
     /**
-     * @return Whether the cluster support delete protection.
+     * @return (Bool) Whether the cluster support delete protection.
      * 
      */
     public Boolean deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return Whether to create internet eip for API Server.
+     * @return (Bool) Whether to create internet eip for API Server.
      * 
      */
     public Boolean endpointPublicAccessEnabled() {
         return this.endpointPublicAccessEnabled;
     }
     /**
-     * @return The ID of the container cluster.
+     * @return (String) The ID of the container cluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the container cluster.
+     * @return (String) The name of the container cluster.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     public String natGatewayId() {
         return this.natGatewayId;
     }
     /**
-     * @return The ID of security group where the current cluster  is located.
+     * @return (String) The ID of security group where the current cluster  is located.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return A map of tags assigned to the kubernetes cluster.
+     * @return (Map) A map of tags assigned to the kubernetes cluster.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of vSwitch where the current cluster is located.
+     * @return (String) The ID of vSwitch where the current cluster is located.
      * 
      */
     public String vswitchId() {

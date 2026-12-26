@@ -61,11 +61,11 @@ export interface GetApiKeysResult {
      */
     readonly id: string;
     /**
-     * A list of Api Key IDs.
+     * (List) A list of Api Key IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Api Key Entries. Each element contains the following attributes:
+     * A list of Api Key Entries.
      */
     readonly keys: outputs.gpdb.GetApiKeysKey[];
     readonly outputFile?: string;

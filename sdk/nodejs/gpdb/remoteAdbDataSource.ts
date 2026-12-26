@@ -163,7 +163,7 @@ export class RemoteAdbDataSource extends pulumi.CustomResource {
      */
     declare public readonly managerUserPassword: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      */
     declare public /*out*/ readonly remoteAdbDataSourceId: pulumi.Output<number>;
     /**
@@ -175,7 +175,7 @@ export class RemoteAdbDataSource extends pulumi.CustomResource {
      */
     declare public readonly remoteDbInstanceId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -281,7 +281,7 @@ export interface RemoteAdbDataSourceState {
      */
     managerUserPassword?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      */
     remoteAdbDataSourceId?: pulumi.Input<number | undefined>;
     /**
@@ -293,7 +293,7 @@ export interface RemoteAdbDataSourceState {
      */
     remoteDbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**

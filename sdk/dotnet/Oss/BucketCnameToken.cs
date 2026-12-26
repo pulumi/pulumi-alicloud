@@ -77,7 +77,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// Token used to verify domain ownership
+        /// (String) Token used to verify domain ownership
         /// </summary>
         [Output("token")]
         public Output<string> Token { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// Token used to verify domain ownership
+        /// (String) Token used to verify domain ownership
         /// </summary>
         [Input("token")]
         public Input<string>? Token { get; set; }

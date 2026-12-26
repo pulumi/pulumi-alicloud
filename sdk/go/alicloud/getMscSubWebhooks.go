@@ -78,10 +78,10 @@ type GetMscSubWebhooksResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Webhook names.
+	// (List) A list of Webhook names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Msc Sub Webhooks. Each element contains the following attributes:
+	// A list of Msc Sub Webhooks.
 	Webhooks []GetMscSubWebhooksWebhook `pulumi:"webhooks"`
 }
 
@@ -132,7 +132,7 @@ func (o GetMscSubWebhooksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Webhook names.
+// (List) A list of Webhook names.
 func (o GetMscSubWebhooksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetMscSubWebhooksResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Msc Sub Webhooks. Each element contains the following attributes:
+// A list of Msc Sub Webhooks.
 func (o GetMscSubWebhooksResultOutput) Webhooks() GetMscSubWebhooksWebhookArrayOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksResult) []GetMscSubWebhooksWebhook { return v.Webhooks }).(GetMscSubWebhooksWebhookArrayOutput)
 }

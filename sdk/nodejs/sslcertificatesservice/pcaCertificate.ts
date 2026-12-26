@@ -163,7 +163,7 @@ export class PcaCertificate extends pulumi.CustomResource {
      */
     declare public readonly state: pulumi.Output<string>;
     /**
-     * The current CA status.
+     * (String) The current CA status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -341,7 +341,7 @@ export interface PcaCertificateState {
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * The current CA status.
+     * (String) The current CA status.
      */
     status?: pulumi.Input<string | undefined>;
     /**

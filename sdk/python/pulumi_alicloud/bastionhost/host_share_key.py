@@ -98,12 +98,12 @@ class _HostShareKeyState:
         """
         Input properties used for looking up and filtering HostShareKey resources.
 
-        :param pulumi.Input[_builtins.str] host_share_key_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] host_share_key_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] host_share_key_name: The name of the host shared key to be added. The name can be a maximum of 128 characters in length.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Bastion instance.
         :param pulumi.Input[_builtins.str] pass_phrase: The password of the private key. The value is a Base64-encoded string.
         :param pulumi.Input[_builtins.str] private_key: The private key. The value is a Base64-encoded string.
-        :param pulumi.Input[_builtins.str] private_key_finger_print: The fingerprint of the private key.
+        :param pulumi.Input[_builtins.str] private_key_finger_print: (String) The fingerprint of the private key.
         """
         if host_share_key_id is not None:
             pulumi.set(__self__, "host_share_key_id", host_share_key_id)
@@ -122,7 +122,7 @@ class _HostShareKeyState:
     @pulumi.getter(name="hostShareKeyId")
     def host_share_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "host_share_key_id")
 
@@ -182,7 +182,7 @@ class _HostShareKeyState:
     @pulumi.getter(name="privateKeyFingerPrint")
     def private_key_finger_print(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The fingerprint of the private key.
+        (String) The fingerprint of the private key.
         """
         return pulumi.get(self, "private_key_finger_print")
 
@@ -416,12 +416,12 @@ class HostShareKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] host_share_key_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.str] host_share_key_id: (String) The first ID of the resource.
         :param pulumi.Input[_builtins.str] host_share_key_name: The name of the host shared key to be added. The name can be a maximum of 128 characters in length.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Bastion instance.
         :param pulumi.Input[_builtins.str] pass_phrase: The password of the private key. The value is a Base64-encoded string.
         :param pulumi.Input[_builtins.str] private_key: The private key. The value is a Base64-encoded string.
-        :param pulumi.Input[_builtins.str] private_key_finger_print: The fingerprint of the private key.
+        :param pulumi.Input[_builtins.str] private_key_finger_print: (String) The fingerprint of the private key.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -457,7 +457,7 @@ class HostShareKey(pulumi.CustomResource):
     @pulumi.getter(name="hostShareKeyId")
     def host_share_key_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "host_share_key_id")
 
@@ -497,7 +497,7 @@ class HostShareKey(pulumi.CustomResource):
     @pulumi.getter(name="privateKeyFingerPrint")
     def private_key_finger_print(self) -> pulumi.Output[_builtins.str]:
         """
-        The fingerprint of the private key.
+        (String) The fingerprint of the private key.
         """
         return pulumi.get(self, "private_key_finger_print")
 

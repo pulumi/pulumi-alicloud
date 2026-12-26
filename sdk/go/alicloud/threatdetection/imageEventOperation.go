@@ -80,17 +80,19 @@ import (
 type ImageEventOperation struct {
 	pulumi.CustomResourceState
 
-	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+	//
+	// > **NOTE:** From version 1.255.0, `conditions` can be modified.
 	Conditions pulumi.StringOutput `pulumi:"conditions"`
 	// The keyword of the alert item.
 	EventKey pulumi.StringPtrOutput `pulumi:"eventKey"`
 	// The name of the alert item.
 	EventName pulumi.StringPtrOutput `pulumi:"eventName"`
-	// The alert type.
+	// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
 	EventType pulumi.StringOutput `pulumi:"eventType"`
 	// The remarks.
 	Note pulumi.StringPtrOutput `pulumi:"note"`
-	// The operation code.
+	// The operation code. Valid values: `whitelist`.
 	OperationCode pulumi.StringOutput `pulumi:"operationCode"`
 	// The application scope of the rule.
 	Scenarios pulumi.StringOutput `pulumi:"scenarios"`
@@ -137,17 +139,19 @@ func GetImageEventOperation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ImageEventOperation resources.
 type imageEventOperationState struct {
-	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+	//
+	// > **NOTE:** From version 1.255.0, `conditions` can be modified.
 	Conditions *string `pulumi:"conditions"`
 	// The keyword of the alert item.
 	EventKey *string `pulumi:"eventKey"`
 	// The name of the alert item.
 	EventName *string `pulumi:"eventName"`
-	// The alert type.
+	// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
 	EventType *string `pulumi:"eventType"`
 	// The remarks.
 	Note *string `pulumi:"note"`
-	// The operation code.
+	// The operation code. Valid values: `whitelist`.
 	OperationCode *string `pulumi:"operationCode"`
 	// The application scope of the rule.
 	Scenarios *string `pulumi:"scenarios"`
@@ -156,17 +160,19 @@ type imageEventOperationState struct {
 }
 
 type ImageEventOperationState struct {
-	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+	//
+	// > **NOTE:** From version 1.255.0, `conditions` can be modified.
 	Conditions pulumi.StringPtrInput
 	// The keyword of the alert item.
 	EventKey pulumi.StringPtrInput
 	// The name of the alert item.
 	EventName pulumi.StringPtrInput
-	// The alert type.
+	// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
 	EventType pulumi.StringPtrInput
 	// The remarks.
 	Note pulumi.StringPtrInput
-	// The operation code.
+	// The operation code. Valid values: `whitelist`.
 	OperationCode pulumi.StringPtrInput
 	// The application scope of the rule.
 	Scenarios pulumi.StringPtrInput
@@ -185,17 +191,19 @@ func ImageEventOperationExists(ctx *pulumi.Context,
 }
 
 type imageEventOperationArgs struct {
-	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+	//
+	// > **NOTE:** From version 1.255.0, `conditions` can be modified.
 	Conditions string `pulumi:"conditions"`
 	// The keyword of the alert item.
 	EventKey *string `pulumi:"eventKey"`
 	// The name of the alert item.
 	EventName *string `pulumi:"eventName"`
-	// The alert type.
+	// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
 	EventType string `pulumi:"eventType"`
 	// The remarks.
 	Note *string `pulumi:"note"`
-	// The operation code.
+	// The operation code. Valid values: `whitelist`.
 	OperationCode string `pulumi:"operationCode"`
 	// The application scope of the rule.
 	Scenarios *string `pulumi:"scenarios"`
@@ -205,17 +213,19 @@ type imageEventOperationArgs struct {
 
 // The set of arguments for constructing a ImageEventOperation resource.
 type ImageEventOperationArgs struct {
-	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+	// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+	//
+	// > **NOTE:** From version 1.255.0, `conditions` can be modified.
 	Conditions pulumi.StringInput
 	// The keyword of the alert item.
 	EventKey pulumi.StringPtrInput
 	// The name of the alert item.
 	EventName pulumi.StringPtrInput
-	// The alert type.
+	// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
 	EventType pulumi.StringInput
 	// The remarks.
 	Note pulumi.StringPtrInput
-	// The operation code.
+	// The operation code. Valid values: `whitelist`.
 	OperationCode pulumi.StringInput
 	// The application scope of the rule.
 	Scenarios pulumi.StringPtrInput
@@ -310,7 +320,9 @@ func (o ImageEventOperationOutput) ToImageEventOperationOutputWithContext(ctx co
 	return o
 }
 
-// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+// The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+//
+// > **NOTE:** From version 1.255.0, `conditions` can be modified.
 func (o ImageEventOperationOutput) Conditions() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImageEventOperation) pulumi.StringOutput { return v.Conditions }).(pulumi.StringOutput)
 }
@@ -325,7 +337,7 @@ func (o ImageEventOperationOutput) EventName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ImageEventOperation) pulumi.StringPtrOutput { return v.EventName }).(pulumi.StringPtrOutput)
 }
 
-// The alert type.
+// The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
 func (o ImageEventOperationOutput) EventType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImageEventOperation) pulumi.StringOutput { return v.EventType }).(pulumi.StringOutput)
 }
@@ -335,7 +347,7 @@ func (o ImageEventOperationOutput) Note() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ImageEventOperation) pulumi.StringPtrOutput { return v.Note }).(pulumi.StringPtrOutput)
 }
 
-// The operation code.
+// The operation code. Valid values: `whitelist`.
 func (o ImageEventOperationOutput) OperationCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImageEventOperation) pulumi.StringOutput { return v.OperationCode }).(pulumi.StringOutput)
 }

@@ -74,14 +74,14 @@ class EciScalingConfigurationArgs:
         :param pulumi.Input[_builtins.int] active_deadline_seconds: The duration in seconds relative to the startTime that the job may be active before the system tries to terminate it.
         :param pulumi.Input[_builtins.bool] auto_create_eip: Whether create eip automatically.
         :param pulumi.Input[_builtins.bool] auto_match_image_cache: Whether to automatically match the image cache.
-        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `name_prefix`\\(AUTO_INCREMENT\\)[`begin_number`,bits]`name_suffix`.
                name_prefix: the prefix of the hostname.
                (AUTO_INCREMENT): the sort method. This is a static field.
-               begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-               bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
+               begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+               bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
                name_suffix: the suffix of the hostname. This field is optional.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationContainerArgs']]] containers: The list of containers. See `containers` below for details.
-        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
         :param pulumi.Input[_builtins.float] cpu: The amount of CPU resources allocated to the container group.
         :param pulumi.Input[_builtins.int] cpu_options_core: The number of physical CPU cores. You can specify this parameter for only specific instance types.
         :param pulumi.Input[_builtins.int] cpu_options_threads_per_core: The number of threads per core. You can specify this parameter for only specific instance types. If you set this parameter to 1, Hyper-Threading is disabled.
@@ -89,13 +89,15 @@ class EciScalingConfigurationArgs:
                256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationDnsConfigOptionArgs']]] dns_config_options: The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dns_config_options` below for
                details.
-        :param pulumi.Input[_builtins.str] dns_policy: dns policy of contain group.
+        :param pulumi.Input[_builtins.str] dns_policy: The DNS policy of the container group. Valid values:
+               - `Default`: Inherit the DNS settings of the runtime environment.
+               - `None`: Use the DNS settings specified by the DNS configuration parameters.
         :param pulumi.Input[_builtins.int] egress_bandwidth: egress bandwidth.
         :param pulumi.Input[_builtins.int] eip_bandwidth: Eip bandwidth.
         :param pulumi.Input[_builtins.bool] enable_sls: Enable sls log service.
         :param pulumi.Input[_builtins.int] ephemeral_storage: The size of ephemeral storage.
         :param pulumi.Input[_builtins.bool] force_delete: The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-               Default to false.
+               Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationHostAliasArgs']]] host_aliases: HostAliases. See `host_aliases` below.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECI instance.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationImageRegistryCredentialArgs']]] image_registry_credentials: The image registry credential.   See `image_registry_credentials` below for
@@ -103,12 +105,12 @@ class EciScalingConfigurationArgs:
         :param pulumi.Input[_builtins.str] image_snapshot_id: The ID of image cache.
         :param pulumi.Input[_builtins.int] ingress_bandwidth: Ingress bandwidth.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationInitContainerArgs']]] init_containers: The list of initContainers. See `init_containers` below for details.
-        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: The specified ECS instance types. You can specify up to five ECS instance types.
         :param pulumi.Input[_builtins.int] ipv6_address_count: Number of IPv6 addresses.
         :param pulumi.Input[_builtins.int] load_balancer_weight: The weight of an ECI instance attached to the Server Group.
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
-        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Default to `Always`.
@@ -294,11 +296,11 @@ class EciScalingConfigurationArgs:
     @pulumi.getter(name="containerGroupName")
     def container_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `name_prefix`\\(AUTO_INCREMENT\\)[`begin_number`,bits]`name_suffix`.
         name_prefix: the prefix of the hostname.
         (AUTO_INCREMENT): the sort method. This is a static field.
-        begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-        bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
+        begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+        bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
         name_suffix: the suffix of the hostname. This field is optional.
         """
         return pulumi.get(self, "container_group_name")
@@ -323,7 +325,7 @@ class EciScalingConfigurationArgs:
     @pulumi.getter(name="costOptimization")
     def cost_optimization(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
         """
         return pulumi.get(self, "cost_optimization")
 
@@ -397,7 +399,9 @@ class EciScalingConfigurationArgs:
     @pulumi.getter(name="dnsPolicy")
     def dns_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        dns policy of contain group.
+        The DNS policy of the container group. Valid values:
+        - `Default`: Inherit the DNS settings of the runtime environment.
+        - `None`: Use the DNS settings specified by the DNS configuration parameters.
         """
         return pulumi.get(self, "dns_policy")
 
@@ -458,7 +462,7 @@ class EciScalingConfigurationArgs:
     def force_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-        Default to false.
+        Default to `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -543,7 +547,7 @@ class EciScalingConfigurationArgs:
     @pulumi.getter(name="instanceFamilyLevel")
     def instance_family_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         """
         return pulumi.get(self, "instance_family_level")
 
@@ -603,7 +607,7 @@ class EciScalingConfigurationArgs:
     @pulumi.getter
     def override(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to overwrite the data. Valid values: true, false.
+        Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
         """
         return pulumi.get(self, "override")
 
@@ -809,14 +813,14 @@ class _EciScalingConfigurationState:
         :param pulumi.Input[_builtins.int] active_deadline_seconds: The duration in seconds relative to the startTime that the job may be active before the system tries to terminate it.
         :param pulumi.Input[_builtins.bool] auto_create_eip: Whether create eip automatically.
         :param pulumi.Input[_builtins.bool] auto_match_image_cache: Whether to automatically match the image cache.
-        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `name_prefix`\\(AUTO_INCREMENT\\)[`begin_number`,bits]`name_suffix`.
                name_prefix: the prefix of the hostname.
                (AUTO_INCREMENT): the sort method. This is a static field.
-               begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-               bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
+               begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+               bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
                name_suffix: the suffix of the hostname. This field is optional.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationContainerArgs']]] containers: The list of containers. See `containers` below for details.
-        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
         :param pulumi.Input[_builtins.float] cpu: The amount of CPU resources allocated to the container group.
         :param pulumi.Input[_builtins.int] cpu_options_core: The number of physical CPU cores. You can specify this parameter for only specific instance types.
         :param pulumi.Input[_builtins.int] cpu_options_threads_per_core: The number of threads per core. You can specify this parameter for only specific instance types. If you set this parameter to 1, Hyper-Threading is disabled.
@@ -824,13 +828,15 @@ class _EciScalingConfigurationState:
                256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationDnsConfigOptionArgs']]] dns_config_options: The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dns_config_options` below for
                details.
-        :param pulumi.Input[_builtins.str] dns_policy: dns policy of contain group.
+        :param pulumi.Input[_builtins.str] dns_policy: The DNS policy of the container group. Valid values:
+               - `Default`: Inherit the DNS settings of the runtime environment.
+               - `None`: Use the DNS settings specified by the DNS configuration parameters.
         :param pulumi.Input[_builtins.int] egress_bandwidth: egress bandwidth.
         :param pulumi.Input[_builtins.int] eip_bandwidth: Eip bandwidth.
         :param pulumi.Input[_builtins.bool] enable_sls: Enable sls log service.
         :param pulumi.Input[_builtins.int] ephemeral_storage: The size of ephemeral storage.
         :param pulumi.Input[_builtins.bool] force_delete: The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-               Default to false.
+               Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationHostAliasArgs']]] host_aliases: HostAliases. See `host_aliases` below.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECI instance.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationImageRegistryCredentialArgs']]] image_registry_credentials: The image registry credential.   See `image_registry_credentials` below for
@@ -838,12 +844,12 @@ class _EciScalingConfigurationState:
         :param pulumi.Input[_builtins.str] image_snapshot_id: The ID of image cache.
         :param pulumi.Input[_builtins.int] ingress_bandwidth: Ingress bandwidth.
         :param pulumi.Input[Sequence[pulumi.Input['EciScalingConfigurationInitContainerArgs']]] init_containers: The list of initContainers. See `init_containers` below for details.
-        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: The specified ECS instance types. You can specify up to five ECS instance types.
         :param pulumi.Input[_builtins.int] ipv6_address_count: Number of IPv6 addresses.
         :param pulumi.Input[_builtins.int] load_balancer_weight: The weight of an ECI instance attached to the Server Group.
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
-        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Default to `Always`.
@@ -1019,11 +1025,11 @@ class _EciScalingConfigurationState:
     @pulumi.getter(name="containerGroupName")
     def container_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `name_prefix`\\(AUTO_INCREMENT\\)[`begin_number`,bits]`name_suffix`.
         name_prefix: the prefix of the hostname.
         (AUTO_INCREMENT): the sort method. This is a static field.
-        begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-        bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
+        begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+        bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
         name_suffix: the suffix of the hostname. This field is optional.
         """
         return pulumi.get(self, "container_group_name")
@@ -1048,7 +1054,7 @@ class _EciScalingConfigurationState:
     @pulumi.getter(name="costOptimization")
     def cost_optimization(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
         """
         return pulumi.get(self, "cost_optimization")
 
@@ -1122,7 +1128,9 @@ class _EciScalingConfigurationState:
     @pulumi.getter(name="dnsPolicy")
     def dns_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        dns policy of contain group.
+        The DNS policy of the container group. Valid values:
+        - `Default`: Inherit the DNS settings of the runtime environment.
+        - `None`: Use the DNS settings specified by the DNS configuration parameters.
         """
         return pulumi.get(self, "dns_policy")
 
@@ -1183,7 +1191,7 @@ class _EciScalingConfigurationState:
     def force_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-        Default to false.
+        Default to `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -1268,7 +1276,7 @@ class _EciScalingConfigurationState:
     @pulumi.getter(name="instanceFamilyLevel")
     def instance_family_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         """
         return pulumi.get(self, "instance_family_level")
 
@@ -1328,7 +1336,7 @@ class _EciScalingConfigurationState:
     @pulumi.getter
     def override(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to overwrite the data. Valid values: true, false.
+        Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
         """
         return pulumi.get(self, "override")
 
@@ -1621,14 +1629,14 @@ class EciScalingConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] active_deadline_seconds: The duration in seconds relative to the startTime that the job may be active before the system tries to terminate it.
         :param pulumi.Input[_builtins.bool] auto_create_eip: Whether create eip automatically.
         :param pulumi.Input[_builtins.bool] auto_match_image_cache: Whether to automatically match the image cache.
-        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `name_prefix`\\(AUTO_INCREMENT\\)[`begin_number`,bits]`name_suffix`.
                name_prefix: the prefix of the hostname.
                (AUTO_INCREMENT): the sort method. This is a static field.
-               begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-               bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
+               begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+               bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
                name_suffix: the suffix of the hostname. This field is optional.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationContainerArgs', 'EciScalingConfigurationContainerArgsDict', 'outputs.EciScalingConfigurationContainer']]]] containers: The list of containers. See `containers` below for details.
-        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
         :param pulumi.Input[_builtins.float] cpu: The amount of CPU resources allocated to the container group.
         :param pulumi.Input[_builtins.int] cpu_options_core: The number of physical CPU cores. You can specify this parameter for only specific instance types.
         :param pulumi.Input[_builtins.int] cpu_options_threads_per_core: The number of threads per core. You can specify this parameter for only specific instance types. If you set this parameter to 1, Hyper-Threading is disabled.
@@ -1636,13 +1644,15 @@ class EciScalingConfiguration(pulumi.CustomResource):
                256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationDnsConfigOptionArgs', 'EciScalingConfigurationDnsConfigOptionArgsDict', 'outputs.EciScalingConfigurationDnsConfigOption']]]] dns_config_options: The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dns_config_options` below for
                details.
-        :param pulumi.Input[_builtins.str] dns_policy: dns policy of contain group.
+        :param pulumi.Input[_builtins.str] dns_policy: The DNS policy of the container group. Valid values:
+               - `Default`: Inherit the DNS settings of the runtime environment.
+               - `None`: Use the DNS settings specified by the DNS configuration parameters.
         :param pulumi.Input[_builtins.int] egress_bandwidth: egress bandwidth.
         :param pulumi.Input[_builtins.int] eip_bandwidth: Eip bandwidth.
         :param pulumi.Input[_builtins.bool] enable_sls: Enable sls log service.
         :param pulumi.Input[_builtins.int] ephemeral_storage: The size of ephemeral storage.
         :param pulumi.Input[_builtins.bool] force_delete: The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-               Default to false.
+               Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationHostAliasArgs', 'EciScalingConfigurationHostAliasArgsDict', 'outputs.EciScalingConfigurationHostAlias']]]] host_aliases: HostAliases. See `host_aliases` below.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECI instance.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationImageRegistryCredentialArgs', 'EciScalingConfigurationImageRegistryCredentialArgsDict', 'outputs.EciScalingConfigurationImageRegistryCredential']]]] image_registry_credentials: The image registry credential.   See `image_registry_credentials` below for
@@ -1650,12 +1660,12 @@ class EciScalingConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] image_snapshot_id: The ID of image cache.
         :param pulumi.Input[_builtins.int] ingress_bandwidth: Ingress bandwidth.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationInitContainerArgs', 'EciScalingConfigurationInitContainerArgsDict', 'outputs.EciScalingConfigurationInitContainer']]]] init_containers: The list of initContainers. See `init_containers` below for details.
-        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: The specified ECS instance types. You can specify up to five ECS instance types.
         :param pulumi.Input[_builtins.int] ipv6_address_count: Number of IPv6 addresses.
         :param pulumi.Input[_builtins.int] load_balancer_weight: The weight of an ECI instance attached to the Server Group.
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
-        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Default to `Always`.
@@ -1935,14 +1945,14 @@ class EciScalingConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] active_deadline_seconds: The duration in seconds relative to the startTime that the job may be active before the system tries to terminate it.
         :param pulumi.Input[_builtins.bool] auto_create_eip: Whether create eip automatically.
         :param pulumi.Input[_builtins.bool] auto_match_image_cache: Whether to automatically match the image cache.
-        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        :param pulumi.Input[_builtins.str] container_group_name: The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `name_prefix`\\(AUTO_INCREMENT\\)[`begin_number`,bits]`name_suffix`.
                name_prefix: the prefix of the hostname.
                (AUTO_INCREMENT): the sort method. This is a static field.
-               begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-               bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
+               begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+               bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
                name_suffix: the suffix of the hostname. This field is optional.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationContainerArgs', 'EciScalingConfigurationContainerArgsDict', 'outputs.EciScalingConfigurationContainer']]]] containers: The list of containers. See `containers` below for details.
-        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        :param pulumi.Input[_builtins.bool] cost_optimization: Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
         :param pulumi.Input[_builtins.float] cpu: The amount of CPU resources allocated to the container group.
         :param pulumi.Input[_builtins.int] cpu_options_core: The number of physical CPU cores. You can specify this parameter for only specific instance types.
         :param pulumi.Input[_builtins.int] cpu_options_threads_per_core: The number of threads per core. You can specify this parameter for only specific instance types. If you set this parameter to 1, Hyper-Threading is disabled.
@@ -1950,13 +1960,15 @@ class EciScalingConfiguration(pulumi.CustomResource):
                256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationDnsConfigOptionArgs', 'EciScalingConfigurationDnsConfigOptionArgsDict', 'outputs.EciScalingConfigurationDnsConfigOption']]]] dns_config_options: The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dns_config_options` below for
                details.
-        :param pulumi.Input[_builtins.str] dns_policy: dns policy of contain group.
+        :param pulumi.Input[_builtins.str] dns_policy: The DNS policy of the container group. Valid values:
+               - `Default`: Inherit the DNS settings of the runtime environment.
+               - `None`: Use the DNS settings specified by the DNS configuration parameters.
         :param pulumi.Input[_builtins.int] egress_bandwidth: egress bandwidth.
         :param pulumi.Input[_builtins.int] eip_bandwidth: Eip bandwidth.
         :param pulumi.Input[_builtins.bool] enable_sls: Enable sls log service.
         :param pulumi.Input[_builtins.int] ephemeral_storage: The size of ephemeral storage.
         :param pulumi.Input[_builtins.bool] force_delete: The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-               Default to false.
+               Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationHostAliasArgs', 'EciScalingConfigurationHostAliasArgsDict', 'outputs.EciScalingConfigurationHostAlias']]]] host_aliases: HostAliases. See `host_aliases` below.
         :param pulumi.Input[_builtins.str] host_name: Hostname of an ECI instance.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationImageRegistryCredentialArgs', 'EciScalingConfigurationImageRegistryCredentialArgsDict', 'outputs.EciScalingConfigurationImageRegistryCredential']]]] image_registry_credentials: The image registry credential.   See `image_registry_credentials` below for
@@ -1964,12 +1976,12 @@ class EciScalingConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] image_snapshot_id: The ID of image cache.
         :param pulumi.Input[_builtins.int] ingress_bandwidth: Ingress bandwidth.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EciScalingConfigurationInitContainerArgs', 'EciScalingConfigurationInitContainerArgsDict', 'outputs.EciScalingConfigurationInitContainer']]]] init_containers: The list of initContainers. See `init_containers` below for details.
-        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        :param pulumi.Input[_builtins.str] instance_family_level: The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: The specified ECS instance types. You can specify up to five ECS instance types.
         :param pulumi.Input[_builtins.int] ipv6_address_count: Number of IPv6 addresses.
         :param pulumi.Input[_builtins.int] load_balancer_weight: The weight of an ECI instance attached to the Server Group.
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
-        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] override: Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
         :param pulumi.Input[_builtins.str] resource_group_id: ID of resource group.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Default to `Always`.
@@ -2179,11 +2191,11 @@ class EciScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="containerGroupName")
     def container_group_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+        The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `name_prefix`\\(AUTO_INCREMENT\\)[`begin_number`,bits]`name_suffix`.
         name_prefix: the prefix of the hostname.
         (AUTO_INCREMENT): the sort method. This is a static field.
-        begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-        bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
+        begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+        bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified begin_number value is greater than the value of the bits field, the bits field is automatically set to 6.
         name_suffix: the suffix of the hostname. This field is optional.
         """
         return pulumi.get(self, "container_group_name")
@@ -2200,7 +2212,7 @@ class EciScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="costOptimization")
     def cost_optimization(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+        Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
         """
         return pulumi.get(self, "cost_optimization")
 
@@ -2250,7 +2262,9 @@ class EciScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="dnsPolicy")
     def dns_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        dns policy of contain group.
+        The DNS policy of the container group. Valid values:
+        - `Default`: Inherit the DNS settings of the runtime environment.
+        - `None`: Use the DNS settings specified by the DNS configuration parameters.
         """
         return pulumi.get(self, "dns_policy")
 
@@ -2291,7 +2305,7 @@ class EciScalingConfiguration(pulumi.CustomResource):
     def force_delete(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-        Default to false.
+        Default to `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -2348,7 +2362,7 @@ class EciScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="instanceFamilyLevel")
     def instance_family_level(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+        The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         """
         return pulumi.get(self, "instance_family_level")
 
@@ -2388,7 +2402,7 @@ class EciScalingConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def override(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to overwrite the data. Valid values: true, false.
+        Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
         """
         return pulumi.get(self, "override")
 

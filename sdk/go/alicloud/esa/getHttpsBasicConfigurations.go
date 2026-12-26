@@ -107,20 +107,20 @@ type GetHttpsBasicConfigurationsArgs struct {
 
 // A collection of values returned by getHttpsBasicConfigurations.
 type GetHttpsBasicConfigurationsResult struct {
-	// The ID of the Configuration.
+	// (String) The ID of the Configuration.
 	ConfigId *string `pulumi:"configId"`
-	// The type of the Configuration.
+	// (String) The type of the Configuration.
 	ConfigType *string `pulumi:"configType"`
-	// A list of Https Basic Configurations. Each element contains the following attributes:
+	// A list of Https Basic Configurations.
 	Configurations []GetHttpsBasicConfigurationsConfiguration `pulumi:"configurations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Https Basic Configuration names.
+	// (List) A list of Https Basic Configuration names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// Rule name.
+	// (String) Rule name.
 	RuleName *string `pulumi:"ruleName"`
 	SiteId   string  `pulumi:"siteId"`
 }
@@ -167,17 +167,17 @@ func (o GetHttpsBasicConfigurationsResultOutput) ToGetHttpsBasicConfigurationsRe
 	return o
 }
 
-// The ID of the Configuration.
+// (String) The ID of the Configuration.
 func (o GetHttpsBasicConfigurationsResultOutput) ConfigId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsResult) *string { return v.ConfigId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the Configuration.
+// (String) The type of the Configuration.
 func (o GetHttpsBasicConfigurationsResultOutput) ConfigType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsResult) *string { return v.ConfigType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Https Basic Configurations. Each element contains the following attributes:
+// A list of Https Basic Configurations.
 func (o GetHttpsBasicConfigurationsResultOutput) Configurations() GetHttpsBasicConfigurationsConfigurationArrayOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsResult) []GetHttpsBasicConfigurationsConfiguration {
 		return v.Configurations
@@ -197,7 +197,7 @@ func (o GetHttpsBasicConfigurationsResultOutput) NameRegex() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Https Basic Configuration names.
+// (List) A list of Https Basic Configuration names.
 func (o GetHttpsBasicConfigurationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -206,7 +206,7 @@ func (o GetHttpsBasicConfigurationsResultOutput) OutputFile() pulumi.StringPtrOu
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Rule name.
+// (String) Rule name.
 func (o GetHttpsBasicConfigurationsResultOutput) RuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsResult) *string { return v.RuleName }).(pulumi.StringPtrOutput)
 }

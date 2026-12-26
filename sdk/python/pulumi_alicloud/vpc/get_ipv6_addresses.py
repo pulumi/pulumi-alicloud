@@ -59,11 +59,17 @@ class GetIpv6AddressesResult:
     @_builtins.property
     @pulumi.getter
     def addresses(self) -> Sequence['outputs.GetIpv6AddressesAddressResult']:
+        """
+        A list of Vpc Ipv6 Addresses.
+        """
         return pulumi.get(self, "addresses")
 
     @_builtins.property
     @pulumi.getter(name="associatedInstanceId")
     def associated_instance_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the instance that is assigned the IPv6 address.
+        """
         return pulumi.get(self, "associated_instance_id")
 
     @_builtins.property
@@ -82,6 +88,9 @@ class GetIpv6AddressesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Ipv6 Address names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -92,16 +101,25 @@ class GetIpv6AddressesResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the IPv6 address. Valid values:`Pending` or `Available`.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the VPC to which the IPv6 address belongs.
+        """
         return pulumi.get(self, "vpc_id")
 
     @_builtins.property
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the vSwitch to which the IPv6 address belongs.
+        """
         return pulumi.get(self, "vswitch_id")
 
 
@@ -132,7 +150,7 @@ def get_ipv6_addresses(associated_instance_id: Optional[_builtins.str] = None,
     """
     This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.142.0+.
+    > **NOTE:** Available since v1.142.0+.
 
     ## Example Usage
 
@@ -154,6 +172,7 @@ def get_ipv6_addresses(associated_instance_id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str associated_instance_id: The ID of the instance that is assigned the IPv6 address.
+    :param Sequence[_builtins.str] ids: A list of Ipv6 Address IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the IPv6 address. Valid values:`Pending` or `Available`.
            - `Pending`: The IPv6 address is being configured.
@@ -191,7 +210,7 @@ def get_ipv6_addresses_output(associated_instance_id: pulumi.Input[Optional[_bui
     """
     This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.142.0+.
+    > **NOTE:** Available since v1.142.0+.
 
     ## Example Usage
 
@@ -213,6 +232,7 @@ def get_ipv6_addresses_output(associated_instance_id: pulumi.Input[Optional[_bui
 
 
     :param _builtins.str associated_instance_id: The ID of the instance that is assigned the IPv6 address.
+    :param Sequence[_builtins.str] ids: A list of Ipv6 Address IDs.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the IPv6 address. Valid values:`Pending` or `Available`.
            - `Pending`: The IPv6 address is being configured.

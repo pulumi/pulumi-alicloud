@@ -16,14 +16,14 @@ public final class EdgeKubernetesWorkerNodeArgs extends com.pulumi.resources.Res
     public static final EdgeKubernetesWorkerNodeArgs Empty = new EdgeKubernetesWorkerNodeArgs();
 
     /**
-     * ID of the node.
+     * (String) ID of the node.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     public Optional<Output<String>> id() {
@@ -46,14 +46,14 @@ public final class EdgeKubernetesWorkerNodeArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The private IP address of node.
+     * (String) The private IP address of node.
      * 
      */
     @Import(name="privateIp")
     private @Nullable Output<String> privateIp;
 
     /**
-     * @return The private IP address of node.
+     * @return (String) The private IP address of node.
      * 
      */
     public Optional<Output<String>> privateIp() {
@@ -87,7 +87,7 @@ public final class EdgeKubernetesWorkerNodeArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param id ID of the node.
+         * @param id (String) ID of the node.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class EdgeKubernetesWorkerNodeArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param id ID of the node.
+         * @param id (String) ID of the node.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class EdgeKubernetesWorkerNodeArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param privateIp The private IP address of node.
+         * @param privateIp (String) The private IP address of node.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class EdgeKubernetesWorkerNodeArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param privateIp The private IP address of node.
+         * @param privateIp (String) The private IP address of node.
          * 
          * @return builder
          * 

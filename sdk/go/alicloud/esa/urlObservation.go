@@ -83,7 +83,7 @@ import (
 type UrlObservation struct {
 	pulumi.CustomResourceState
 
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// SDK integration mode. Value:
 	SdkType pulumi.StringOutput `pulumi:"sdkType"`
@@ -132,7 +132,7 @@ func GetUrlObservation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering UrlObservation resources.
 type urlObservationState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// SDK integration mode. Value:
 	SdkType *string `pulumi:"sdkType"`
@@ -143,7 +143,7 @@ type urlObservationState struct {
 }
 
 type UrlObservationState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// SDK integration mode. Value:
 	SdkType pulumi.StringPtrInput
@@ -269,7 +269,7 @@ func (o UrlObservationOutput) ToUrlObservationOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Config Id
+// (Int) Config Id
 func (o UrlObservationOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *UrlObservation) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }

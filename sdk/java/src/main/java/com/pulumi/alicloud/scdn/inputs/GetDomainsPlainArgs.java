@@ -92,14 +92,14 @@ public final class GetDomainsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the resource. Valid values: &#34;checkFailed&#34;, &#34;checking&#34;, &#34;configureFailed&#34;, &#34;configuring&#34;, &#34;offline&#34;, &#34;online&#34;.
+     * The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the resource. Valid values: &#34;checkFailed&#34;, &#34;checking&#34;, &#34;configureFailed&#34;, &#34;configuring&#34;, &#34;offline&#34;, &#34;online&#34;.
+     * @return The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     public Optional<String> status() {
@@ -201,7 +201,7 @@ public final class GetDomainsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: &#34;checkFailed&#34;, &#34;checking&#34;, &#34;configureFailed&#34;, &#34;configuring&#34;, &#34;offline&#34;, &#34;online&#34;.
+         * @param status The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
          * 
          * @return builder
          * 

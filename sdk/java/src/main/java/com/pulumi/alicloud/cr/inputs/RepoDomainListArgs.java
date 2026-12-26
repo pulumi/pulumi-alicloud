@@ -16,14 +16,14 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
     public static final RepoDomainListArgs Empty = new RepoDomainListArgs();
 
     /**
-     * Domain of internal endpoint, only in some regions.
+     * (String) Domain of internal endpoint, only in some regions.
      * 
      */
     @Import(name="internal")
     private @Nullable Output<String> internal;
 
     /**
-     * @return Domain of internal endpoint, only in some regions.
+     * @return (String) Domain of internal endpoint, only in some regions.
      * 
      */
     public Optional<Output<String>> internal() {
@@ -31,14 +31,14 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Domain of public endpoint.
+     * (String) Domain of public endpoint.
      * 
      */
     @Import(name="public")
     private @Nullable Output<String> public_;
 
     /**
-     * @return Domain of public endpoint.
+     * @return (String) Domain of public endpoint.
      * 
      */
     public Optional<Output<String>> public_() {
@@ -46,14 +46,14 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Domain of vpc endpoint.
+     * (String) Domain of vpc endpoint.
      * 
      */
     @Import(name="vpc")
     private @Nullable Output<String> vpc;
 
     /**
-     * @return Domain of vpc endpoint.
+     * @return (String) Domain of vpc endpoint.
      * 
      */
     public Optional<Output<String>> vpc() {
@@ -87,7 +87,7 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param internal Domain of internal endpoint, only in some regions.
+         * @param internal (String) Domain of internal endpoint, only in some regions.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param internal Domain of internal endpoint, only in some regions.
+         * @param internal (String) Domain of internal endpoint, only in some regions.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param public_ Domain of public endpoint.
+         * @param public_ (String) Domain of public endpoint.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param public_ Domain of public endpoint.
+         * @param public_ (String) Domain of public endpoint.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param vpc Domain of vpc endpoint.
+         * @param vpc (String) Domain of vpc endpoint.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class RepoDomainListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param vpc Domain of vpc endpoint.
+         * @param vpc (String) Domain of vpc endpoint.
          * 
          * @return builder
          * 

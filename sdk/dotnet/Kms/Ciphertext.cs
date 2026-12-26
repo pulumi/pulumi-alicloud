@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Kms
     /// 
     /// &gt; **NOTE:** The `PlaintextWo` and `PlaintextWoVersion` arguments require Terraform v1.11.0 or later. When `PlaintextWo` is in use, `Plaintext` is empty in the state and plan.
     /// 
-    /// &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+    /// &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
     /// 
     /// ## Example Usage
     /// 
@@ -45,12 +45,20 @@ namespace Pulumi.AliCloud.Kms
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Kms Ciphertext can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:kms/ciphertext:Ciphertext example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:kms/ciphertext:Ciphertext")]
     public partial class Ciphertext : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ciphertext of the data key encrypted with the primary CMK version.
+        /// (String) The ciphertext of the data key encrypted with the primary CMK version.
         /// </summary>
         [Output("ciphertextBlob")]
         public Output<string> CiphertextBlob { get; private set; } = null!;
@@ -81,7 +89,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<string?> PlaintextWo { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `PlaintextWo` value.
+        /// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `PlaintextWo` value. This parameter must be specified together with `PlaintextWo`.
         /// </summary>
         [Output("plaintextWoVersion")]
         public Output<int?> PlaintextWoVersion { get; private set; } = null!;
@@ -189,7 +197,7 @@ namespace Pulumi.AliCloud.Kms
         }
 
         /// <summary>
-        /// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `PlaintextWo` value.
+        /// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `PlaintextWo` value. This parameter must be specified together with `PlaintextWo`.
         /// </summary>
         [Input("plaintextWoVersion")]
         public Input<int>? PlaintextWoVersion { get; set; }
@@ -203,7 +211,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class CiphertextState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ciphertext of the data key encrypted with the primary CMK version.
+        /// (String) The ciphertext of the data key encrypted with the primary CMK version.
         /// </summary>
         [Input("ciphertextBlob")]
         public Input<string>? CiphertextBlob { get; set; }
@@ -260,7 +268,7 @@ namespace Pulumi.AliCloud.Kms
         }
 
         /// <summary>
-        /// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `PlaintextWo` value.
+        /// The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `PlaintextWo` value. This parameter must be specified together with `PlaintextWo`.
         /// </summary>
         [Input("plaintextWoVersion")]
         public Input<int>? PlaintextWoVersion { get; set; }

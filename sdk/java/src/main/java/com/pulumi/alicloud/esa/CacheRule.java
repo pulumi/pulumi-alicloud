@@ -185,14 +185,14 @@ public class CacheRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cacheReserveEligibility);
     }
     /**
-     * Cache Rule Id.
+     * (Int) Cache Rule Id.
      * 
      */
     @Export(name="cacheRuleId", refs={Integer.class}, tree="[0]")
     private Output<Integer> cacheRuleId;
 
     /**
-     * @return Cache Rule Id.
+     * @return (Int) Cache Rule Id.
      * 
      */
     public Output<Integer> cacheRuleId() {
@@ -317,14 +317,14 @@ public class CacheRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.postBodyCacheKey);
     }
     /**
-     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
      * 
      */
     @Export(name="postBodySizeLimit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> postBodySizeLimit;
 
     /**
-     * @return Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+     * @return Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
      * 
      */
     public Output<Optional<String>> postBodySizeLimit() {
@@ -461,14 +461,14 @@ public class CacheRule extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Export(name="siteVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Output<Optional<Integer>> siteVersion() {

@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the apps of the current Alibaba Cloud user.
  *
+ * > **NOTE:** Available since v1.23.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -59,7 +61,7 @@ export interface GetAppsArgs {
  */
 export interface GetAppsResult {
     /**
-     * A list of apps. Each element contains the following attributes:
+     * A list of apps.
      */
     readonly apps: outputs.apigateway.GetAppsApp[];
     /**
@@ -67,12 +69,12 @@ export interface GetAppsResult {
      */
     readonly id: string;
     /**
-     * A list of app IDs.
+     * (List) A list of app IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of app names.
+     * (List) A list of app names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -80,6 +82,8 @@ export interface GetAppsResult {
 }
 /**
  * This data source provides the apps of the current Alibaba Cloud user.
+ *
+ * > **NOTE:** Available since v1.23.0+.
  *
  * ## Example Usage
  *

@@ -23,9 +23,9 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const aliyunUser = config.get("aliyunUser") || "ALIYUN$openapiautomation@test.aliyunid.com";
- * const ramUser = config.get("ramUser") || "RAM$openapiautomation@test.aliyunid.com:tf-example";
- * const ramRole = config.get("ramRole") || "RAM$openapiautomation@test.aliyunid.com:role/terraform-no-ak-assumerole-no-deleting";
+ * const aliyunUser = config.get("aliyunUser") || "ALIYUN$openapiautomation@example.aliyunid.com";
+ * const ramUser = config.get("ramUser") || "RAM$openapiautomation@example.aliyunid.com:tf-example";
+ * const ramRole = config.get("ramRole") || "RAM$openapiautomation@example.aliyunid.com:role/terraform-no-ak-assumerole-no-deleting";
  * const roleName = config.get("roleName") || "role_project_admin";
  * const projectName = config.get("projectName") || "default_project_669886c";
  * const _default = new alicloud.maxcompute.RoleUserAttachment("default", {
@@ -89,7 +89,7 @@ export class RoleUserAttachment extends pulumi.CustomResource {
      */
     declare public readonly projectName: pulumi.Output<string>;
     /**
-     * Role Name, Valid Values: super_administrator, admin, Custom Role
+     * Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
      *
      * > **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
      */
@@ -143,7 +143,7 @@ export interface RoleUserAttachmentState {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
-     * Role Name, Valid Values: super_administrator, admin, Custom Role
+     * Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
      *
      * > **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
      */
@@ -165,7 +165,7 @@ export interface RoleUserAttachmentArgs {
      */
     projectName: pulumi.Input<string>;
     /**
-     * Role Name, Valid Values: super_administrator, admin, Custom Role
+     * Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
      *
      * > **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
      */

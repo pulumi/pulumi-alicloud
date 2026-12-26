@@ -19,14 +19,26 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetTemplatesArgs Empty = new GetTemplatesArgs();
 
     /**
-     * The category of template.
+     * The category of template. Supported values:
+     * - `TimerTrigger`: Timer trigger template.
+     * - `EventTrigger`: Event trigger template.
+     * - `AlarmTrigger`: Alarm trigger template.
+     * - `Other`: Other template.
+     * 
+     * &gt; **NOTE:** The API description lists these categories with &#34;etc.&#34;; additional categories may be supported.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return The category of template.
+     * @return The category of template. Supported values:
+     * - `TimerTrigger`: Timer trigger template.
+     * - `EventTrigger`: Event trigger template.
+     * - `AlarmTrigger`: Alarm trigger template.
+     * - `Other`: Other template.
+     * 
+     * &gt; **NOTE:** The API description lists these categories with &#34;etc.&#34;; additional categories may be supported.
      * 
      */
     public Optional<Output<String>> category() {
@@ -94,14 +106,14 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A list of OOS Template ids. Each element in the list is same as template_name.
+     * A list of OOS Template ids. Each element in the list is same as `templateName`.
      * 
      */
     @Import(name="ids")
     private @Nullable Output<List<String>> ids;
 
     /**
-     * @return A list of OOS Template ids. Each element in the list is same as template_name.
+     * @return A list of OOS Template ids. Each element in the list is same as `templateName`.
      * 
      */
     public Optional<Output<List<String>>> ids() {
@@ -109,14 +121,14 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A regex string to filter the results by the template_name.
+     * A regex string to filter the results by the `templateName`.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
     /**
-     * @return A regex string to filter the results by the template_name.
+     * @return A regex string to filter the results by the `templateName`.
      * 
      */
     public Optional<Output<String>> nameRegex() {
@@ -214,14 +226,20 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The type of OOS Template.
+     * The type of OOS template. Supported values:
+     * - `Automation`: Automation template.
+     * - `State`: Configuration list (State) template.
+     * - `Package`: Package template.
      * 
      */
     @Import(name="templateType")
     private @Nullable Output<String> templateType;
 
     /**
-     * @return The type of OOS Template.
+     * @return The type of OOS template. Supported values:
+     * - `Automation`: Automation template.
+     * - `State`: Configuration list (State) template.
+     * - `Package`: Package template.
      * 
      */
     public Optional<Output<String>> templateType() {
@@ -266,7 +284,13 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param category The category of template.
+         * @param category The category of template. Supported values:
+         * - `TimerTrigger`: Timer trigger template.
+         * - `EventTrigger`: Event trigger template.
+         * - `AlarmTrigger`: Alarm trigger template.
+         * - `Other`: Other template.
+         * 
+         * &gt; **NOTE:** The API description lists these categories with &#34;etc.&#34;; additional categories may be supported.
          * 
          * @return builder
          * 
@@ -277,7 +301,13 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param category The category of template.
+         * @param category The category of template. Supported values:
+         * - `TimerTrigger`: Timer trigger template.
+         * - `EventTrigger`: Event trigger template.
+         * - `AlarmTrigger`: Alarm trigger template.
+         * - `Other`: Other template.
+         * 
+         * &gt; **NOTE:** The API description lists these categories with &#34;etc.&#34;; additional categories may be supported.
          * 
          * @return builder
          * 
@@ -371,7 +401,7 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of OOS Template ids. Each element in the list is same as template_name.
+         * @param ids A list of OOS Template ids. Each element in the list is same as `templateName`.
          * 
          * @return builder
          * 
@@ -382,7 +412,7 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of OOS Template ids. Each element in the list is same as template_name.
+         * @param ids A list of OOS Template ids. Each element in the list is same as `templateName`.
          * 
          * @return builder
          * 
@@ -392,7 +422,7 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of OOS Template ids. Each element in the list is same as template_name.
+         * @param ids A list of OOS Template ids. Each element in the list is same as `templateName`.
          * 
          * @return builder
          * 
@@ -402,7 +432,7 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the template_name.
+         * @param nameRegex A regex string to filter the results by the `templateName`.
          * 
          * @return builder
          * 
@@ -413,7 +443,7 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter the results by the template_name.
+         * @param nameRegex A regex string to filter the results by the `templateName`.
          * 
          * @return builder
          * 
@@ -549,7 +579,10 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param templateType The type of OOS Template.
+         * @param templateType The type of OOS template. Supported values:
+         * - `Automation`: Automation template.
+         * - `State`: Configuration list (State) template.
+         * - `Package`: Package template.
          * 
          * @return builder
          * 
@@ -560,7 +593,10 @@ public final class GetTemplatesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param templateType The type of OOS Template.
+         * @param templateType The type of OOS template. Supported values:
+         * - `Automation`: Automation template.
+         * - `State`: Configuration list (State) template.
+         * - `Package`: Package template.
          * 
          * @return builder
          * 

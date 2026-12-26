@@ -31,14 +31,6 @@ public final class GetClassDetailsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      * 
      */
     @Import(name="commodityCode", required=true)
@@ -46,14 +38,6 @@ public final class GetClassDetailsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * @return The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      * 
      */
     public Output<String> commodityCode() {
@@ -61,14 +45,22 @@ public final class GetClassDetailsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      * 
      */
     @Import(name="engine", required=true)
     private Output<String> engine;
 
     /**
-     * @return Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * @return Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      * 
      */
     public Output<String> engine() {
@@ -148,14 +140,6 @@ public final class GetClassDetailsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param commodityCode The commodity code of the instance. Valid values:
-         * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-         * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-         * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-         * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-         * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -167,14 +151,6 @@ public final class GetClassDetailsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param commodityCode The commodity code of the instance. Valid values:
-         * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-         * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-         * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-         * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-         * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -184,7 +160,11 @@ public final class GetClassDetailsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param engine Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+         * @param engine Database type. Supported values:
+         * - `MySQL`: MySQL.
+         * - `SQLServer`: SQL Server.
+         * - `PostgreSQL`: PostgreSQL.
+         * - `MariaDB`: MariaDB.
          * 
          * @return builder
          * 
@@ -195,7 +175,11 @@ public final class GetClassDetailsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param engine Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+         * @param engine Database type. Supported values:
+         * - `MySQL`: MySQL.
+         * - `SQLServer`: SQL Server.
+         * - `PostgreSQL`: PostgreSQL.
+         * - `MariaDB`: MariaDB.
          * 
          * @return builder
          * 

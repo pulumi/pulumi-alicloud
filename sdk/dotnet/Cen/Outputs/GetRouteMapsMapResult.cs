@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetRouteMapsMapResult
     {
         /// <summary>
-        /// A match statement. It indicates the mode in which the as-path attribute is matched.
+        /// (String) A match statement. It indicates the mode in which the as-path attribute is matched.
         /// </summary>
         public readonly string AsPathMatchMode;
         /// <summary>
@@ -26,111 +26,115 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenRegionId;
         /// <summary>
-        /// A match statement. It indicates the mode in which the prefix attribute is matched.
+        /// (String) A match statement. It indicates the mode in which the prefix attribute is matched.
         /// </summary>
         public readonly string CidrMatchMode;
         /// <summary>
-        /// A match statement. It indicates the mode in which the community attribute is matched.
+        /// (String) A match statement. It indicates the mode in which the community attribute is matched.
         /// </summary>
         public readonly string CommunityMatchMode;
         /// <summary>
-        /// An action statement. It indicates the mode in which the community attribute is operated.
+        /// (String) An action statement. It indicates the mode in which the community attribute is operated.
         /// </summary>
         public readonly string CommunityOperateMode;
         /// <summary>
-        /// The description of the route map.
+        /// (String) The description of the route map.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// A match statement that indicates the list of IDs of the destination instances.
+        /// (List) A match statement that indicates the list of IDs of the destination instances.
         /// </summary>
         public readonly ImmutableArray<string> DestinationChildInstanceTypes;
         /// <summary>
-        /// A match statement that indicates the prefix list.
+        /// (List) A match statement that indicates the prefix list.
         /// </summary>
         public readonly ImmutableArray<string> DestinationCidrBlocks;
         /// <summary>
-        /// A match statement that indicates the list of IDs of the destination instances.
+        /// (List) A match statement that indicates the list of IDs of the destination instances.
         /// </summary>
         public readonly ImmutableArray<string> DestinationInstanceIds;
         /// <summary>
-        /// Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+        /// (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
         /// </summary>
         public readonly bool DestinationInstanceIdsReverseMatch;
         /// <summary>
-        /// A match statement that indicates the list of IDs of the destination route tables.
+        /// (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+        /// </summary>
+        public readonly ImmutableArray<string> DestinationRegionIds;
+        /// <summary>
+        /// (List) A match statement that indicates the list of IDs of the destination route tables.
         /// </summary>
         public readonly ImmutableArray<string> DestinationRouteTableIds;
         /// <summary>
-        /// The ID of the route map. It formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, it is `RouteMapId`.
+        /// (String) The ID of the route map. It formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, it is `RouteMapId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The action that is performed to a route if the route meets all the match conditions.
+        /// (String) The action that is performed to a route if the route meets all the match conditions.
         /// </summary>
         public readonly string MapResult;
         /// <summary>
-        /// A match statement that indicates the As path list.
+        /// (List) A match statement that indicates the As path list.
         /// </summary>
         public readonly ImmutableArray<string> MatchAsns;
         /// <summary>
-        /// A match statement that indicates the community set.
+        /// (List) A match statement that indicates the community set.
         /// </summary>
         public readonly ImmutableArray<string> MatchCommunitySets;
         /// <summary>
-        /// The priority of the next route map that is associated with the current route map.
+        /// (Int) The priority of the next route map that is associated with the current route map.
         /// </summary>
         public readonly int NextPriority;
         /// <summary>
-        /// An action statement that operates the community attribute.
+        /// (List) An action statement that operates the community attribute.
         /// </summary>
         public readonly ImmutableArray<string> OperateCommunitySets;
         /// <summary>
-        /// An action statement that modifies the preference of the route.
+        /// (Int) An action statement that modifies the preference of the route.
         /// </summary>
         public readonly int Preference;
         /// <summary>
-        /// Indicates AS Path prepending when a regional gateway receives or publishes a route.
+        /// (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
         /// </summary>
         public readonly ImmutableArray<string> PrependAsPaths;
         /// <summary>
-        /// The priority of the route map.
+        /// (Int) The priority of the route map.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// The ID of the route map.
+        /// (String) The ID of the route map.
         /// </summary>
         public readonly string RouteMapId;
         /// <summary>
-        /// A match statement that indicates the list of route types.
+        /// (List) A match statement that indicates the list of route types.
         /// </summary>
         public readonly ImmutableArray<string> RouteTypes;
         /// <summary>
-        /// A match statement that indicates the list of IDs of the source instances.
+        /// (List) A match statement that indicates the list of IDs of the source instances.
         /// </summary>
         public readonly ImmutableArray<string> SourceChildInstanceTypes;
         /// <summary>
-        /// A match statement that indicates the list of IDs of the source instances.
+        /// (List) A match statement that indicates the list of IDs of the source instances.
         /// </summary>
         public readonly ImmutableArray<string> SourceInstanceIds;
         /// <summary>
-        /// Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+        /// (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
         /// </summary>
         public readonly bool SourceInstanceIdsReverseMatch;
         /// <summary>
-        /// A match statement that indicates the list of IDs of the source regions.
+        /// (List) A match statement that indicates the list of IDs of the source regions.
         /// </summary>
         public readonly ImmutableArray<string> SourceRegionIds;
         /// <summary>
-        /// A match statement that indicates the list of IDs of the source route tables.
+        /// (List) A match statement that indicates the list of IDs of the source route tables.
         /// </summary>
         public readonly ImmutableArray<string> SourceRouteTableIds;
         /// <summary>
-        /// The status of the route map, including `Creating`, `Active` and `Deleting`.
+        /// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+        /// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
         /// </summary>
         public readonly string TransmitDirection;
 
@@ -157,6 +161,8 @@ namespace Pulumi.AliCloud.Cen.Outputs
             ImmutableArray<string> destinationInstanceIds,
 
             bool destinationInstanceIdsReverseMatch,
+
+            ImmutableArray<string> destinationRegionIds,
 
             ImmutableArray<string> destinationRouteTableIds,
 
@@ -207,6 +213,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
             DestinationCidrBlocks = destinationCidrBlocks;
             DestinationInstanceIds = destinationInstanceIds;
             DestinationInstanceIdsReverseMatch = destinationInstanceIdsReverseMatch;
+            DestinationRegionIds = destinationRegionIds;
             DestinationRouteTableIds = destinationRouteTableIds;
             Id = id;
             MapResult = mapResult;

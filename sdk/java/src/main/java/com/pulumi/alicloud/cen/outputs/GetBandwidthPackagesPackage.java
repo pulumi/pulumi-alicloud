@@ -14,63 +14,67 @@ import java.util.Objects;
 @CustomType
 public final class GetBandwidthPackagesPackage {
     /**
-     * @return The bandwidth in Mbps of the CEN bandwidth package.
+     * @return (Int) The bandwidth in Mbps of the CEN bandwidth package.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The billing method, including `POSTPAY` and `PREPAY`.
+     * @return (String) The billing method, including `POSTPAY` and `PREPAY`.
      * 
      */
     private String bandwidthPackageChargeType;
     /**
-     * @return Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * @return (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
      * 
      */
     private String businessStatus;
     /**
-     * @return The ID of the bandwidth package.
+     * @return (String) The ID of the bandwidth package.
      * 
      */
     private String cenBandwidthPackageId;
     /**
-     * @return The name of the bandwidth package.
+     * @return (String) The name of the bandwidth package.
      * 
      */
     private String cenBandwidthPackageName;
     /**
-     * @return The list of CEN instances that are associated with the bandwidth package.
+     * @return (List) The list of CEN instances that are associated with the bandwidth package.
      * 
      */
     private List<String> cenIds;
     /**
-     * @return Description of the CEN Bandwidth Package.
+     * @return (String) Description of the CEN Bandwidth Package.
      * 
      */
     private String description;
+    /**
+     * @return (String) The expiration time of the CEN Bandwidth Package.
+     * 
+     */
     private String expiredTime;
     /**
-     * @return Region ID of the interconnected regions.
+     * @return (String) Region ID of the interconnected regions.
      * 
      */
     private String geographicRegionAId;
     /**
-     * @return Region ID of the interconnected regions.
+     * @return (String) Region ID of the interconnected regions.
      * 
      */
     private String geographicRegionBId;
     /**
-     * @return The area ID of the cross-area connection.
+     * @return (String) The area ID of the cross-area connection.
      * 
      */
     private String geographicSpanId;
     /**
-     * @return Indicates whether renewal data is involved.
+     * @return (String) Indicates whether renewal data is involved.
      * 
      */
     private String hasReservationData;
     /**
-     * @return ID of the CEN Bandwidth Package.
+     * @return (String) ID of the CEN Bandwidth Package.
      * 
      */
     private String id;
@@ -80,129 +84,133 @@ public final class GetBandwidthPackagesPackage {
      */
     private String instanceId;
     /**
-     * @return Indicates whether the bandwidth package is a cross-border bandwidth package.
+     * @return (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
      * 
      */
     private Boolean isCrossBorder;
     /**
-     * @return Name of the CEN Bandwidth Package.
+     * @return (String) Name of the CEN Bandwidth Package.
      * 
      */
     private String name;
     /**
-     * @return The billing method of the bandwidth package.
+     * @return (String) The billing method of the bandwidth package.
      * 
      */
     private String paymentType;
     /**
-     * @return The expiration time of the temporary upgrade.
+     * @return (String) The expiration time of the temporary upgrade.
      * 
      */
     private String reservationActiveTime;
     /**
-     * @return The restored bandwidth after the temporary upgrade.
+     * @return (String) The restored bandwidth after the temporary upgrade.
      * 
      */
     private String reservationBandwidth;
     /**
-     * @return The billing method after the configuration change.
+     * @return (String) The billing method after the configuration change.
      * 
      */
     private String reservationInternetChargeType;
     /**
-     * @return The type of the configuration change.
+     * @return (String) The type of the configuration change.
      * 
      */
     private String reservationOrderType;
     /**
-     * @return Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+     * @return Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
      * 
      */
     private String status;
 
     private GetBandwidthPackagesPackage() {}
     /**
-     * @return The bandwidth in Mbps of the CEN bandwidth package.
+     * @return (Int) The bandwidth in Mbps of the CEN bandwidth package.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The billing method, including `POSTPAY` and `PREPAY`.
+     * @return (String) The billing method, including `POSTPAY` and `PREPAY`.
      * 
      */
     public String bandwidthPackageChargeType() {
         return this.bandwidthPackageChargeType;
     }
     /**
-     * @return Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * @return (String) Status of the CEN Bandwidth Package, including `Normal`, `FinancialLocked` and `SecurityLocked`.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return The ID of the bandwidth package.
+     * @return (String) The ID of the bandwidth package.
      * 
      */
     public String cenBandwidthPackageId() {
         return this.cenBandwidthPackageId;
     }
     /**
-     * @return The name of the bandwidth package.
+     * @return (String) The name of the bandwidth package.
      * 
      */
     public String cenBandwidthPackageName() {
         return this.cenBandwidthPackageName;
     }
     /**
-     * @return The list of CEN instances that are associated with the bandwidth package.
+     * @return (List) The list of CEN instances that are associated with the bandwidth package.
      * 
      */
     public List<String> cenIds() {
         return this.cenIds;
     }
     /**
-     * @return Description of the CEN Bandwidth Package.
+     * @return (String) Description of the CEN Bandwidth Package.
      * 
      */
     public String description() {
         return this.description;
     }
+    /**
+     * @return (String) The expiration time of the CEN Bandwidth Package.
+     * 
+     */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return Region ID of the interconnected regions.
+     * @return (String) Region ID of the interconnected regions.
      * 
      */
     public String geographicRegionAId() {
         return this.geographicRegionAId;
     }
     /**
-     * @return Region ID of the interconnected regions.
+     * @return (String) Region ID of the interconnected regions.
      * 
      */
     public String geographicRegionBId() {
         return this.geographicRegionBId;
     }
     /**
-     * @return The area ID of the cross-area connection.
+     * @return (String) The area ID of the cross-area connection.
      * 
      */
     public String geographicSpanId() {
         return this.geographicSpanId;
     }
     /**
-     * @return Indicates whether renewal data is involved.
+     * @return (String) Indicates whether renewal data is involved.
      * 
      */
     public String hasReservationData() {
         return this.hasReservationData;
     }
     /**
-     * @return ID of the CEN Bandwidth Package.
+     * @return (String) ID of the CEN Bandwidth Package.
      * 
      */
     public String id() {
@@ -216,56 +224,56 @@ public final class GetBandwidthPackagesPackage {
         return this.instanceId;
     }
     /**
-     * @return Indicates whether the bandwidth package is a cross-border bandwidth package.
+     * @return (Bool) Indicates whether the bandwidth package is a cross-border bandwidth package.
      * 
      */
     public Boolean isCrossBorder() {
         return this.isCrossBorder;
     }
     /**
-     * @return Name of the CEN Bandwidth Package.
+     * @return (String) Name of the CEN Bandwidth Package.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The billing method of the bandwidth package.
+     * @return (String) The billing method of the bandwidth package.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The expiration time of the temporary upgrade.
+     * @return (String) The expiration time of the temporary upgrade.
      * 
      */
     public String reservationActiveTime() {
         return this.reservationActiveTime;
     }
     /**
-     * @return The restored bandwidth after the temporary upgrade.
+     * @return (String) The restored bandwidth after the temporary upgrade.
      * 
      */
     public String reservationBandwidth() {
         return this.reservationBandwidth;
     }
     /**
-     * @return The billing method after the configuration change.
+     * @return (String) The billing method after the configuration change.
      * 
      */
     public String reservationInternetChargeType() {
         return this.reservationInternetChargeType;
     }
     /**
-     * @return The type of the configuration change.
+     * @return (String) The type of the configuration change.
      * 
      */
     public String reservationOrderType() {
         return this.reservationOrderType;
     }
     /**
-     * @return Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+     * @return Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
      * 
      */
     public String status() {

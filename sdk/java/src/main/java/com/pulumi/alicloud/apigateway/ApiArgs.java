@@ -42,14 +42,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The authorization Type including APP and ANONYMOUS. Defaults to null.
+     * The authorization Type including APP and ANONYMOUS. Defaults to `null`.
      * 
      */
     @Import(name="authType", required=true)
     private Output<String> authType;
 
     /**
-     * @return The authorization Type including APP and ANONYMOUS. Defaults to null.
+     * @return The authorization Type including APP and ANONYMOUS. Defaults to `null`.
      * 
      */
     public Output<String> authType() {
@@ -87,14 +87,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+     * `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
      * 
      */
     @Import(name="constantParameters")
     private @Nullable Output<List<ApiConstantParameterArgs>> constantParameters;
 
     /**
-     * @return constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+     * @return `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
      * 
      */
     public Optional<Output<List<ApiConstantParameterArgs>>> constantParameters() {
@@ -102,14 +102,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the api. Defaults to null.
+     * The description of the api. Defaults to `null`.
      * 
      */
     @Import(name="description", required=true)
     private Output<String> description;
 
     /**
-     * @return The description of the api. Defaults to null.
+     * @return The description of the api. Defaults to `null`.
      * 
      */
     public Output<String> description() {
@@ -117,14 +117,29 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * fc_service_config defines the config when serviceType selected &#39;FunctionCompute&#39;. See `fcServiceConfig` below.
+     * Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+     * 
+     */
+    @Import(name="disableInternet")
+    private @Nullable Output<Boolean> disableInternet;
+
+    /**
+     * @return Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+     * 
+     */
+    public Optional<Output<Boolean>> disableInternet() {
+        return Optional.ofNullable(this.disableInternet);
+    }
+
+    /**
+     * `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
      * 
      */
     @Import(name="fcServiceConfig")
     private @Nullable Output<ApiFcServiceConfigArgs> fcServiceConfig;
 
     /**
-     * @return fc_service_config defines the config when serviceType selected &#39;FunctionCompute&#39;. See `fcServiceConfig` below.
+     * @return `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
      * 
      */
     public Optional<Output<ApiFcServiceConfigArgs>> fcServiceConfig() {
@@ -147,14 +162,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The api gateway that the api belongs to. Defaults to null.
+     * The api gateway that the api belongs to. Defaults to `null`.
      * 
      */
     @Import(name="groupId", required=true)
     private Output<String> groupId;
 
     /**
-     * @return The api gateway that the api belongs to. Defaults to null.
+     * @return The api gateway that the api belongs to. Defaults to `null`.
      * 
      */
     public Output<String> groupId() {
@@ -162,14 +177,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * http_service_config defines the config when serviceType selected &#39;HTTP&#39;. See `httpServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
      * 
      */
     @Import(name="httpServiceConfig")
     private @Nullable Output<ApiHttpServiceConfigArgs> httpServiceConfig;
 
     /**
-     * @return http_service_config defines the config when serviceType selected &#39;HTTP&#39;. See `httpServiceConfig` below.
+     * @return `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
      * 
      */
     public Optional<Output<ApiHttpServiceConfigArgs>> httpServiceConfig() {
@@ -177,14 +192,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * http_vpc_service_config defines the config when serviceType selected &#39;HTTP-VPC&#39;. See `httpVpcServiceConfig` below.
+     * `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
      * 
      */
     @Import(name="httpVpcServiceConfig")
     private @Nullable Output<ApiHttpVpcServiceConfigArgs> httpVpcServiceConfig;
 
     /**
-     * @return http_vpc_service_config defines the config when serviceType selected &#39;HTTP-VPC&#39;. See `httpVpcServiceConfig` below.
+     * @return `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
      * 
      */
     public Optional<Output<ApiHttpVpcServiceConfigArgs>> httpVpcServiceConfig() {
@@ -192,14 +207,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * http_service_config defines the config when serviceType selected &#39;MOCK&#39;. See `mockServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
      * 
      */
     @Import(name="mockServiceConfig")
     private @Nullable Output<ApiMockServiceConfigArgs> mockServiceConfig;
 
     /**
-     * @return http_service_config defines the config when serviceType selected &#39;MOCK&#39;. See `mockServiceConfig` below.
+     * @return `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
      * 
      */
     public Optional<Output<ApiMockServiceConfigArgs>> mockServiceConfig() {
@@ -207,14 +222,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the api gateway api. Defaults to null.
+     * The name of the api gateway api. Defaults to `null`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the api gateway api. Defaults to null.
+     * @return The name of the api gateway api. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -222,14 +237,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Request_config defines how users can send requests to your API. See `requestConfig` below.
+     * The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
      * 
      */
     @Import(name="requestConfig", required=true)
     private Output<ApiRequestConfigArgs> requestConfig;
 
     /**
-     * @return Request_config defines how users can send requests to your API. See `requestConfig` below.
+     * @return The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
      * 
      */
     public Output<ApiRequestConfigArgs> requestConfig() {
@@ -237,14 +252,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * request_parameters defines the request parameters of the api. See `requestParameters` below.
+     * `requestParameters` defines the request parameters of the api. See `requestParameters` below.
      * 
      */
     @Import(name="requestParameters")
     private @Nullable Output<List<ApiRequestParameterArgs>> requestParameters;
 
     /**
-     * @return request_parameters defines the request parameters of the api. See `requestParameters` below.
+     * @return `requestParameters` defines the request parameters of the api. See `requestParameters` below.
      * 
      */
     public Optional<Output<List<ApiRequestParameterArgs>>> requestParameters() {
@@ -252,14 +267,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+     * The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
      * 
      */
     @Import(name="serviceType", required=true)
     private Output<String> serviceType;
 
     /**
-     * @return The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+     * @return The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
      * 
      */
     public Output<String> serviceType() {
@@ -282,14 +297,14 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * system_parameters defines the system parameters of the api. See `systemParameters` below.
+     * `systemParameters` defines the system parameters of the api. See `systemParameters` below.
      * 
      */
     @Import(name="systemParameters")
     private @Nullable Output<List<ApiSystemParameterArgs>> systemParameters;
 
     /**
-     * @return system_parameters defines the system parameters of the api. See `systemParameters` below.
+     * @return `systemParameters` defines the system parameters of the api. See `systemParameters` below.
      * 
      */
     public Optional<Output<List<ApiSystemParameterArgs>>> systemParameters() {
@@ -305,6 +320,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         this.backendId = $.backendId;
         this.constantParameters = $.constantParameters;
         this.description = $.description;
+        this.disableInternet = $.disableInternet;
         this.fcServiceConfig = $.fcServiceConfig;
         this.forceNonceCheck = $.forceNonceCheck;
         this.groupId = $.groupId;
@@ -359,7 +375,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authType The authorization Type including APP and ANONYMOUS. Defaults to null.
+         * @param authType The authorization Type including APP and ANONYMOUS. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -370,7 +386,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authType The authorization Type including APP and ANONYMOUS. Defaults to null.
+         * @param authType The authorization Type including APP and ANONYMOUS. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -422,7 +438,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constantParameters constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+         * @param constantParameters `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
          * 
          * @return builder
          * 
@@ -433,7 +449,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constantParameters constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+         * @param constantParameters `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
          * 
          * @return builder
          * 
@@ -443,7 +459,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constantParameters constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+         * @param constantParameters `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
          * 
          * @return builder
          * 
@@ -453,7 +469,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the api. Defaults to null.
+         * @param description The description of the api. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -464,7 +480,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the api. Defaults to null.
+         * @param description The description of the api. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -474,7 +490,28 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fcServiceConfig fc_service_config defines the config when serviceType selected &#39;FunctionCompute&#39;. See `fcServiceConfig` below.
+         * @param disableInternet Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disableInternet(@Nullable Output<Boolean> disableInternet) {
+            $.disableInternet = disableInternet;
+            return this;
+        }
+
+        /**
+         * @param disableInternet Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disableInternet(Boolean disableInternet) {
+            return disableInternet(Output.of(disableInternet));
+        }
+
+        /**
+         * @param fcServiceConfig `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
          * 
          * @return builder
          * 
@@ -485,7 +522,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fcServiceConfig fc_service_config defines the config when serviceType selected &#39;FunctionCompute&#39;. See `fcServiceConfig` below.
+         * @param fcServiceConfig `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
          * 
          * @return builder
          * 
@@ -516,7 +553,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupId The api gateway that the api belongs to. Defaults to null.
+         * @param groupId The api gateway that the api belongs to. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -527,7 +564,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupId The api gateway that the api belongs to. Defaults to null.
+         * @param groupId The api gateway that the api belongs to. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -537,7 +574,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpServiceConfig http_service_config defines the config when serviceType selected &#39;HTTP&#39;. See `httpServiceConfig` below.
+         * @param httpServiceConfig `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
          * 
          * @return builder
          * 
@@ -548,7 +585,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpServiceConfig http_service_config defines the config when serviceType selected &#39;HTTP&#39;. See `httpServiceConfig` below.
+         * @param httpServiceConfig `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
          * 
          * @return builder
          * 
@@ -558,7 +595,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpVpcServiceConfig http_vpc_service_config defines the config when serviceType selected &#39;HTTP-VPC&#39;. See `httpVpcServiceConfig` below.
+         * @param httpVpcServiceConfig `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
          * 
          * @return builder
          * 
@@ -569,7 +606,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpVpcServiceConfig http_vpc_service_config defines the config when serviceType selected &#39;HTTP-VPC&#39;. See `httpVpcServiceConfig` below.
+         * @param httpVpcServiceConfig `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
          * 
          * @return builder
          * 
@@ -579,7 +616,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mockServiceConfig http_service_config defines the config when serviceType selected &#39;MOCK&#39;. See `mockServiceConfig` below.
+         * @param mockServiceConfig `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
          * 
          * @return builder
          * 
@@ -590,7 +627,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mockServiceConfig http_service_config defines the config when serviceType selected &#39;MOCK&#39;. See `mockServiceConfig` below.
+         * @param mockServiceConfig `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
          * 
          * @return builder
          * 
@@ -600,7 +637,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the api gateway api. Defaults to null.
+         * @param name The name of the api gateway api. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -611,7 +648,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the api gateway api. Defaults to null.
+         * @param name The name of the api gateway api. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -621,7 +658,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestConfig Request_config defines how users can send requests to your API. See `requestConfig` below.
+         * @param requestConfig The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
          * 
          * @return builder
          * 
@@ -632,7 +669,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestConfig Request_config defines how users can send requests to your API. See `requestConfig` below.
+         * @param requestConfig The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
          * 
          * @return builder
          * 
@@ -642,7 +679,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestParameters request_parameters defines the request parameters of the api. See `requestParameters` below.
+         * @param requestParameters `requestParameters` defines the request parameters of the api. See `requestParameters` below.
          * 
          * @return builder
          * 
@@ -653,7 +690,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestParameters request_parameters defines the request parameters of the api. See `requestParameters` below.
+         * @param requestParameters `requestParameters` defines the request parameters of the api. See `requestParameters` below.
          * 
          * @return builder
          * 
@@ -663,7 +700,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestParameters request_parameters defines the request parameters of the api. See `requestParameters` below.
+         * @param requestParameters `requestParameters` defines the request parameters of the api. See `requestParameters` below.
          * 
          * @return builder
          * 
@@ -673,7 +710,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceType The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+         * @param serviceType The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
          * 
          * @return builder
          * 
@@ -684,7 +721,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceType The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+         * @param serviceType The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
          * 
          * @return builder
          * 
@@ -725,7 +762,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemParameters system_parameters defines the system parameters of the api. See `systemParameters` below.
+         * @param systemParameters `systemParameters` defines the system parameters of the api. See `systemParameters` below.
          * 
          * @return builder
          * 
@@ -736,7 +773,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemParameters system_parameters defines the system parameters of the api. See `systemParameters` below.
+         * @param systemParameters `systemParameters` defines the system parameters of the api. See `systemParameters` below.
          * 
          * @return builder
          * 
@@ -746,7 +783,7 @@ public final class ApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemParameters system_parameters defines the system parameters of the api. See `systemParameters` below.
+         * @param systemParameters `systemParameters` defines the system parameters of the api. See `systemParameters` below.
          * 
          * @return builder
          * 

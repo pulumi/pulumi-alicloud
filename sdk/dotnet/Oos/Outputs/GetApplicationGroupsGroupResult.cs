@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetApplicationGroupsGroupResult
     {
         /// <summary>
-        /// The name of the Application group.
+        /// (String) The name of the Application group.
         /// </summary>
         public readonly string ApplicationGroupName;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string ApplicationName;
         /// <summary>
-        /// The ID of the cloud monitor group.
+        /// (String) The ID of the cloud monitor group.
         /// </summary>
         public readonly string CmsGroupId;
         /// <summary>
-        /// The Creation time of the resource.
+        /// (String) The Creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -34,23 +34,23 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string DeployRegionId;
         /// <summary>
-        /// Application group description information.
+        /// (String) Application group description information.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Application Group. Its value is same as Queue Name.
+        /// (String) The ID of the Application Group. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Label key.
+        /// (String) Label key.
         /// </summary>
         public readonly string ImportTagKey;
         /// <summary>
-        /// Label value.
+        /// (String) Label value.
         /// </summary>
         public readonly string ImportTagValue;
         /// <summary>
-        /// The Update time of the resource.
+        /// (String) The Update time of the resource.
         /// </summary>
         public readonly string UpdateTime;
 

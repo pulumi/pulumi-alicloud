@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetHostsHost {
     /**
-     * @return Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
+     * @return (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
      * 
      */
     private String activeAddressType;
     /**
-     * @return Specify a host of notes, supports up to 500 characters.
+     * @return (String) Specify a host of notes, supports up to 500 characters.
      * 
      */
     private String comment;
     /**
-     * @return The host ID.
+     * @return (String) The host ID.
      * 
      */
     private String hostId;
@@ -33,17 +33,17 @@ public final class GetHostsHost {
      */
     private String hostName;
     /**
-     * @return Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     * @return (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
      * 
      */
     private String hostPrivateAddress;
     /**
-     * @return Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+     * @return (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
      * 
      */
     private String hostPublicAddress;
     /**
-     * @return The ID of the Host.
+     * @return (String) The ID of the Host.
      * 
      */
     private String id;
@@ -53,7 +53,7 @@ public final class GetHostsHost {
      */
     private String instanceId;
     /**
-     * @return Specify the new create the host&#39;s operating system. Valid values: Linux Windows.
+     * @return Specify the new create the host&#39;s operating system. Valid values: `Linux`, `Windows`.
      * 
      */
     private String osType;
@@ -63,7 +63,7 @@ public final class GetHostsHost {
      */
     private List<GetHostsHostProtocol> protocols;
     /**
-     * @return Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+     * @return Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
      * 
      */
     private String source;
@@ -75,21 +75,21 @@ public final class GetHostsHost {
 
     private GetHostsHost() {}
     /**
-     * @return Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
+     * @return (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
      * 
      */
     public String activeAddressType() {
         return this.activeAddressType;
     }
     /**
-     * @return Specify a host of notes, supports up to 500 characters.
+     * @return (String) Specify a host of notes, supports up to 500 characters.
      * 
      */
     public String comment() {
         return this.comment;
     }
     /**
-     * @return The host ID.
+     * @return (String) The host ID.
      * 
      */
     public String hostId() {
@@ -103,21 +103,21 @@ public final class GetHostsHost {
         return this.hostName;
     }
     /**
-     * @return Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+     * @return (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
      * 
      */
     public String hostPrivateAddress() {
         return this.hostPrivateAddress;
     }
     /**
-     * @return Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+     * @return (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
      * 
      */
     public String hostPublicAddress() {
         return this.hostPublicAddress;
     }
     /**
-     * @return The ID of the Host.
+     * @return (String) The ID of the Host.
      * 
      */
     public String id() {
@@ -131,7 +131,7 @@ public final class GetHostsHost {
         return this.instanceId;
     }
     /**
-     * @return Specify the new create the host&#39;s operating system. Valid values: Linux Windows.
+     * @return Specify the new create the host&#39;s operating system. Valid values: `Linux`, `Windows`.
      * 
      */
     public String osType() {
@@ -145,7 +145,7 @@ public final class GetHostsHost {
         return this.protocols;
     }
     /**
-     * @return Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+     * @return Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
      * 
      */
     public String source() {

@@ -34,13 +34,15 @@ namespace Pulumi.AliCloud.Ess
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group. **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
+        /// The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        /// 
+        /// &gt; **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
         /// </summary>
         [Output("desiredCapacity")]
         public Output<int?> DesiredCapacity { get; private set; } = null!;
 
         /// <summary>
-        /// The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: 0 to 1800, Available since v1.240.0. Default value: 600
+        /// The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: `0` to `1800`, Available since v1.240.0. Default value: `600`
         /// </summary>
         [Output("launchExpirationTime")]
         public Output<int?> LaunchExpirationTime { get; private set; } = null!;
@@ -67,40 +69,51 @@ namespace Pulumi.AliCloud.Ess
         public Output<int?> MinValue { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-        /// The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
+        /// Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
         /// </summary>
         [Output("recurrenceEndTime")]
         public Output<string> RecurrenceEndTime { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the recurrence type of the scheduled task. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
-        /// - Daily: The scheduled task is executed once every specified number of days.
-        /// - Weekly: The scheduled task is executed on each specified day of a week.
-        /// - Monthly: The scheduled task is executed on each specified day of a month.
-        /// - Cron: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
+        /// Specifies the recurrence type of the scheduled task.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
+        /// 
+        /// - `Daily`: The scheduled task is executed once every specified number of days.
+        /// - `Weekly`: The scheduled task is executed on each specified day of a week.
+        /// - `Monthly`: The scheduled task is executed on each specified day of a month.
+        /// - `Cron`: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
         /// </summary>
         [Output("recurrenceType")]
         public Output<string> RecurrenceType { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies how often a scheduled task recurs. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `RecurrenceType`
-        /// - Daily: You can enter one value. Valid values: 1 to 31.
-        /// - Weekly: You can enter multiple values and separate them with commas (,). For example, the values 0 to 6 correspond to the days of the week in sequence from Sunday to Saturday.
-        /// - Monthly: You can enter two values in A-B format. Valid values of A and B: 1 to 31. The value of B must be greater than or equal to the value of A.
-        /// - Cron: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
+        /// Specifies how often a scheduled task recurs.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `RecurrenceType`
+        /// 
+        /// - `Daily`: You can enter one value. Valid values: `1-31`.
+        /// - `Weekly`: You can enter multiple values and separate them with commas (,). For example, the values `0-6` correspond to the days of the week in sequence from Sunday to Saturday.
+        /// - `Monthly`: You can enter two values in `A-B` format. Valid values of `A` and `B`: `1-31`. The value of `B` must be greater than or equal to the value of `A`.
+        /// - `Cron`: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
         /// </summary>
         [Output("recurrenceValue")]
         public Output<string> RecurrenceValue { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`. **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
+        /// The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
         /// </summary>
         [Output("scalingGroupId")]
         public Output<string> ScalingGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
+        /// The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. This parameter conflicts with `ScalingGroupId`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
         /// </summary>
         [Output("scheduledAction")]
         public Output<string?> ScheduledAction { get; private set; } = null!;
@@ -112,7 +125,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> ScheduledTaskName { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to start the scheduled task. Default to true.
+        /// Specifies whether to start the scheduled task. Default to `True`.
         /// </summary>
         [Output("taskEnabled")]
         public Output<bool?> TaskEnabled { get; private set; } = null!;
@@ -170,13 +183,15 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group. **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
+        /// The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        /// 
+        /// &gt; **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
         /// </summary>
         [Input("desiredCapacity")]
         public Input<int>? DesiredCapacity { get; set; }
 
         /// <summary>
-        /// The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: 0 to 1800, Available since v1.240.0. Default value: 600
+        /// The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: `0` to `1800`, Available since v1.240.0. Default value: `600`
         /// </summary>
         [Input("launchExpirationTime")]
         public Input<int>? LaunchExpirationTime { get; set; }
@@ -203,40 +218,51 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? MinValue { get; set; }
 
         /// <summary>
-        /// Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-        /// The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
+        /// Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
         /// </summary>
         [Input("recurrenceEndTime")]
         public Input<string>? RecurrenceEndTime { get; set; }
 
         /// <summary>
-        /// Specifies the recurrence type of the scheduled task. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
-        /// - Daily: The scheduled task is executed once every specified number of days.
-        /// - Weekly: The scheduled task is executed on each specified day of a week.
-        /// - Monthly: The scheduled task is executed on each specified day of a month.
-        /// - Cron: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
+        /// Specifies the recurrence type of the scheduled task.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
+        /// 
+        /// - `Daily`: The scheduled task is executed once every specified number of days.
+        /// - `Weekly`: The scheduled task is executed on each specified day of a week.
+        /// - `Monthly`: The scheduled task is executed on each specified day of a month.
+        /// - `Cron`: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
         /// </summary>
         [Input("recurrenceType")]
         public Input<string>? RecurrenceType { get; set; }
 
         /// <summary>
-        /// Specifies how often a scheduled task recurs. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `RecurrenceType`
-        /// - Daily: You can enter one value. Valid values: 1 to 31.
-        /// - Weekly: You can enter multiple values and separate them with commas (,). For example, the values 0 to 6 correspond to the days of the week in sequence from Sunday to Saturday.
-        /// - Monthly: You can enter two values in A-B format. Valid values of A and B: 1 to 31. The value of B must be greater than or equal to the value of A.
-        /// - Cron: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
+        /// Specifies how often a scheduled task recurs.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `RecurrenceType`
+        /// 
+        /// - `Daily`: You can enter one value. Valid values: `1-31`.
+        /// - `Weekly`: You can enter multiple values and separate them with commas (,). For example, the values `0-6` correspond to the days of the week in sequence from Sunday to Saturday.
+        /// - `Monthly`: You can enter two values in `A-B` format. Valid values of `A` and `B`: `1-31`. The value of `B` must be greater than or equal to the value of `A`.
+        /// - `Cron`: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
         /// </summary>
         [Input("recurrenceValue")]
         public Input<string>? RecurrenceValue { get; set; }
 
         /// <summary>
-        /// The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`. **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
+        /// The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
         /// </summary>
         [Input("scalingGroupId")]
         public Input<string>? ScalingGroupId { get; set; }
 
         /// <summary>
-        /// The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
+        /// The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. This parameter conflicts with `ScalingGroupId`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
         /// </summary>
         [Input("scheduledAction")]
         public Input<string>? ScheduledAction { get; set; }
@@ -248,7 +274,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScheduledTaskName { get; set; }
 
         /// <summary>
-        /// Specifies whether to start the scheduled task. Default to true.
+        /// Specifies whether to start the scheduled task. Default to `True`.
         /// </summary>
         [Input("taskEnabled")]
         public Input<bool>? TaskEnabled { get; set; }
@@ -268,13 +294,15 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group. **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
+        /// The expected number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        /// 
+        /// &gt; **NOTE:** You must specify the `DesiredCapacity` parameter when you create the scaling group.
         /// </summary>
         [Input("desiredCapacity")]
         public Input<int>? DesiredCapacity { get; set; }
 
         /// <summary>
-        /// The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: 0 to 1800, Available since v1.240.0. Default value: 600
+        /// The time period during which a failed scheduled task is retried. Unit: seconds. Valid values: `0` to `1800`, Available since v1.240.0. Default value: `600`
         /// </summary>
         [Input("launchExpirationTime")]
         public Input<int>? LaunchExpirationTime { get; set; }
@@ -301,40 +329,51 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? MinValue { get; set; }
 
         /// <summary>
-        /// Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-        /// The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
+        /// Specifies the end time after which the scheduled task is no longer repeated. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. You cannot enter a time point later than 365 days from the date of scheduled task creation.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time.
         /// </summary>
         [Input("recurrenceEndTime")]
         public Input<string>? RecurrenceEndTime { get; set; }
 
         /// <summary>
-        /// Specifies the recurrence type of the scheduled task. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
-        /// - Daily: The scheduled task is executed once every specified number of days.
-        /// - Weekly: The scheduled task is executed on each specified day of a week.
-        /// - Monthly: The scheduled task is executed on each specified day of a month.
-        /// - Cron: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
+        /// Specifies the recurrence type of the scheduled task.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. Valid values:
+        /// 
+        /// - `Daily`: The scheduled task is executed once every specified number of days.
+        /// - `Weekly`: The scheduled task is executed on each specified day of a week.
+        /// - `Monthly`: The scheduled task is executed on each specified day of a month.
+        /// - `Cron`: (Available in 1.60.0+) The scheduled task is executed based on the specified cron expression.
         /// </summary>
         [Input("recurrenceType")]
         public Input<string>? RecurrenceType { get; set; }
 
         /// <summary>
-        /// Specifies how often a scheduled task recurs. **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `RecurrenceType`
-        /// - Daily: You can enter one value. Valid values: 1 to 31.
-        /// - Weekly: You can enter multiple values and separate them with commas (,). For example, the values 0 to 6 correspond to the days of the week in sequence from Sunday to Saturday.
-        /// - Monthly: You can enter two values in A-B format. Valid values of A and B: 1 to 31. The value of B must be greater than or equal to the value of A.
-        /// - Cron: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
+        /// Specifies how often a scheduled task recurs.
+        /// 
+        /// &gt; **NOTE:** You must specify `RecurrenceType`, `RecurrenceValue`, and `RecurrenceEndTime` at the same time. The valid value depends on `RecurrenceType`
+        /// 
+        /// - `Daily`: You can enter one value. Valid values: `1-31`.
+        /// - `Weekly`: You can enter multiple values and separate them with commas (,). For example, the values `0-6` correspond to the days of the week in sequence from Sunday to Saturday.
+        /// - `Monthly`: You can enter two values in `A-B` format. Valid values of `A` and `B`: `1-31`. The value of `B` must be greater than or equal to the value of `A`.
+        /// - `Cron`: You can enter a cron expression which is written in UTC and consists of five fields: minute, hour, day of month (date), month, and day of week. The expression can contain wildcard characters including commas (,), question marks (?), hyphens (-), asterisks (*), number signs (#), forward slashes (/), and the L and W letters.
         /// </summary>
         [Input("recurrenceValue")]
         public Input<string>? RecurrenceValue { get; set; }
 
         /// <summary>
-        /// The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`. **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
+        /// The ID of the scaling group where the number of instances is modified when the scheduled task is triggered. After the `ScalingGroupId` parameter is specified, the scaling method of the scheduled task is to specify the number of instances in a scaling group. You must specify at least one of the following parameters: `MinValue`, `MaxValue`, and `DesiredCapacity`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
         /// </summary>
         [Input("scalingGroupId")]
         public Input<string>? ScalingGroupId { get; set; }
 
         /// <summary>
-        /// The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
+        /// The operation to be performed when a scheduled task is triggered. Enter the unique identifier of a scaling rule. This parameter conflicts with `ScalingGroupId`.
+        /// 
+        /// &gt; **NOTE:** You cannot specify `ScheduledAction` and `ScalingGroupId` at the same time.
         /// </summary>
         [Input("scheduledAction")]
         public Input<string>? ScheduledAction { get; set; }
@@ -346,7 +385,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScheduledTaskName { get; set; }
 
         /// <summary>
-        /// Specifies whether to start the scheduled task. Default to true.
+        /// Specifies whether to start the scheduled task. Default to `True`.
         /// </summary>
         [Input("taskEnabled")]
         public Input<bool>? TaskEnabled { get; set; }

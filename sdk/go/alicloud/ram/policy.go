@@ -17,7 +17,7 @@ import (
 //
 // > **NOTE:** Available since v1.0.0.
 //
-// > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+// > **NOTE:** To have Terraform detach this policy from RAM users, groups, and roles and delete its non-default versions before deletion, set `force = true` and run `pulumi up` while the policy is still in the configuration. The delete operation uses the value saved in state.
 //
 // > **NOTE:** Each strategy can have a maximum of five versions. When the number of versions reaches five, the oldest version is not automatically deleted by default. You need to explicitly set `rotateStrategy = DeleteOldestNonDefaultVersionWhenLimitExceeded` to automatically delete the oldest version.
 //
@@ -50,22 +50,22 @@ import (
 //			}
 //			_, err = ram.NewPolicy(ctx, "policy", &ram.PolicyArgs{
 //				PolicyName: pulumi.Sprintf("tf-example-%v", _default.Result),
-//				PolicyDocument: pulumi.String(`  {
-//	    \"Statement\": [
-//	      {
-//	        \"Action\": [
-//	          \"oss:ListObjects\",
-//	          \"oss:GetObject\"
-//	        ],
-//	        \"Effect\": \"Allow\",
-//	        \"Resource\": [
-//	          \"acs:oss:*:*:mybucket\",
-//	          \"acs:oss:*:*:mybucket/*\"
-//	        ]
-//	      }
-//	    ],
-//	      \"Version\": \"1\"
-//	  }
+//				PolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	    {
+//	      \"Action\": [
+//	        \"oss:ListObjects\",
+//	        \"oss:GetObject\"
+//	      ],
+//	      \"Effect\": \"Allow\",
+//	      \"Resource\": [
+//	        \"acs:oss:*:*:mybucket\",
+//	        \"acs:oss:*:*:mybucket/*\"
+//	      ]
+//	    }
+//	  ],
+//	    \"Version\": \"1\"
+//	}
 //
 // `),
 //
@@ -92,25 +92,25 @@ import (
 type Policy struct {
 	pulumi.CustomResourceState
 
-	// Number of attachments of the policy.
+	// (Int) Number of attachments of the policy.
 	AttachmentCount pulumi.IntOutput `pulumi:"attachmentCount"`
-	// (Available since v1.246.0) The create time of the policy.
+	// (String, Available since v1.246.0) The create time of the policy.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The default version ID of the policy.
+	// (String) The default version ID of the policy.
 	DefaultVersion pulumi.StringOutput `pulumi:"defaultVersion"`
 	// The description of the policy. It can be 1 to 1024 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
 	Document pulumi.StringOutput `pulumi:"document"`
-	// Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+	// Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// Field `name` has been deprecated from provider version 1.114.0. New field `policyName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The content of the policy. The maximum length is 6144 bytes.
+	// The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
 	PolicyDocument pulumi.StringOutput `pulumi:"policyDocument"`
 	// The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
@@ -118,19 +118,19 @@ type Policy struct {
 	// - `None`: Turn off the rotation mechanism.
 	// - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
 	RotateStrategy pulumi.StringPtrOutput `pulumi:"rotateStrategy"`
-	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Statements PolicyStatementArrayOutput `pulumi:"statements"`
 	// The list of tags on the policy.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The type of the policy.
+	// (String) The type of the policy.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Version pulumi.StringPtrOutput `pulumi:"version"`
-	// The ID of the default policy version.
+	// (String) The ID of the default policy version.
 	VersionId pulumi.StringOutput `pulumi:"versionId"`
 }
 
@@ -164,25 +164,25 @@ func GetPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Policy resources.
 type policyState struct {
-	// Number of attachments of the policy.
+	// (Int) Number of attachments of the policy.
 	AttachmentCount *int `pulumi:"attachmentCount"`
-	// (Available since v1.246.0) The create time of the policy.
+	// (String, Available since v1.246.0) The create time of the policy.
 	CreateTime *string `pulumi:"createTime"`
-	// The default version ID of the policy.
+	// (String) The default version ID of the policy.
 	DefaultVersion *string `pulumi:"defaultVersion"`
 	// The description of the policy. It can be 1 to 1024 characters in length.
 	Description *string `pulumi:"description"`
-	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
 	Document *string `pulumi:"document"`
-	// Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+	// Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
 	Force *bool `pulumi:"force"`
 	// Field `name` has been deprecated from provider version 1.114.0. New field `policyName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.
 	Name *string `pulumi:"name"`
-	// The content of the policy. The maximum length is 6144 bytes.
+	// The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
 	PolicyName *string `pulumi:"policyName"`
@@ -190,42 +190,42 @@ type policyState struct {
 	// - `None`: Turn off the rotation mechanism.
 	// - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
 	RotateStrategy *string `pulumi:"rotateStrategy"`
-	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Statements []PolicyStatement `pulumi:"statements"`
 	// The list of tags on the policy.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of the policy.
+	// (String) The type of the policy.
 	Type *string `pulumi:"type"`
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Version *string `pulumi:"version"`
-	// The ID of the default policy version.
+	// (String) The ID of the default policy version.
 	VersionId *string `pulumi:"versionId"`
 }
 
 type PolicyState struct {
-	// Number of attachments of the policy.
+	// (Int) Number of attachments of the policy.
 	AttachmentCount pulumi.IntPtrInput
-	// (Available since v1.246.0) The create time of the policy.
+	// (String, Available since v1.246.0) The create time of the policy.
 	CreateTime pulumi.StringPtrInput
-	// The default version ID of the policy.
+	// (String) The default version ID of the policy.
 	DefaultVersion pulumi.StringPtrInput
 	// The description of the policy. It can be 1 to 1024 characters in length.
 	Description pulumi.StringPtrInput
-	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
 	Document pulumi.StringPtrInput
-	// Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+	// Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
 	Force pulumi.BoolPtrInput
 	// Field `name` has been deprecated from provider version 1.114.0. New field `policyName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.
 	Name pulumi.StringPtrInput
-	// The content of the policy. The maximum length is 6144 bytes.
+	// The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
 	PolicyDocument pulumi.StringPtrInput
 	// The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
 	PolicyName pulumi.StringPtrInput
@@ -233,19 +233,19 @@ type PolicyState struct {
 	// - `None`: Turn off the rotation mechanism.
 	// - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
 	RotateStrategy pulumi.StringPtrInput
-	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Statements PolicyStatementArrayInput
 	// The list of tags on the policy.
 	Tags pulumi.StringMapInput
-	// The type of the policy.
+	// (String) The type of the policy.
 	Type pulumi.StringPtrInput
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Version pulumi.StringPtrInput
-	// The ID of the default policy version.
+	// (String) The ID of the default policy version.
 	VersionId pulumi.StringPtrInput
 }
 
@@ -262,17 +262,17 @@ func PolicyExists(ctx *pulumi.Context,
 type policyArgs struct {
 	// The description of the policy. It can be 1 to 1024 characters in length.
 	Description *string `pulumi:"description"`
-	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
 	Document *string `pulumi:"document"`
-	// Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+	// Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
 	Force *bool `pulumi:"force"`
 	// Field `name` has been deprecated from provider version 1.114.0. New field `policyName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.
 	Name *string `pulumi:"name"`
-	// The content of the policy. The maximum length is 6144 bytes.
+	// The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
 	PolicyName *string `pulumi:"policyName"`
@@ -280,13 +280,13 @@ type policyArgs struct {
 	// - `None`: Turn off the rotation mechanism.
 	// - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
 	RotateStrategy *string `pulumi:"rotateStrategy"`
-	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Statements []PolicyStatement `pulumi:"statements"`
 	// The list of tags on the policy.
 	Tags map[string]string `pulumi:"tags"`
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Version *string `pulumi:"version"`
@@ -296,17 +296,17 @@ type policyArgs struct {
 type PolicyArgs struct {
 	// The description of the policy. It can be 1 to 1024 characters in length.
 	Description pulumi.StringPtrInput
-	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
 	Document pulumi.StringPtrInput
-	// Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+	// Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
 	Force pulumi.BoolPtrInput
 	// Field `name` has been deprecated from provider version 1.114.0. New field `policyName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.
 	Name pulumi.StringPtrInput
-	// The content of the policy. The maximum length is 6144 bytes.
+	// The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
 	PolicyDocument pulumi.StringPtrInput
 	// The policy name. It can be 1 to 128 characters in length and can contain English letters, digits, and dashes (-).
 	PolicyName pulumi.StringPtrInput
@@ -314,13 +314,13 @@ type PolicyArgs struct {
 	// - `None`: Turn off the rotation mechanism.
 	// - `DeleteOldestNonDefaultVersionWhenLimitExceeded`: When the number of permission policy versions exceeds the limit, the oldest and inactive version is deleted.
 	RotateStrategy pulumi.StringPtrInput
-	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+	// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Statements PolicyStatementArrayInput
 	// The list of tags on the policy.
 	Tags pulumi.StringMapInput
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace.
 	Version pulumi.StringPtrInput
@@ -413,17 +413,17 @@ func (o PolicyOutput) ToPolicyOutputWithContext(ctx context.Context) PolicyOutpu
 	return o
 }
 
-// Number of attachments of the policy.
+// (Int) Number of attachments of the policy.
 func (o PolicyOutput) AttachmentCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Policy) pulumi.IntOutput { return v.AttachmentCount }).(pulumi.IntOutput)
 }
 
-// (Available since v1.246.0) The create time of the policy.
+// (String, Available since v1.246.0) The create time of the policy.
 func (o PolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The default version ID of the policy.
+// (String) The default version ID of the policy.
 func (o PolicyOutput) DefaultVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.DefaultVersion }).(pulumi.StringOutput)
 }
@@ -433,14 +433,14 @@ func (o PolicyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+// Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
 //
 // Deprecated: Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.
 func (o PolicyOutput) Document() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.Document }).(pulumi.StringOutput)
 }
 
-// Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+// Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
 func (o PolicyOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Policy) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }
@@ -452,7 +452,7 @@ func (o PolicyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The content of the policy. The maximum length is 6144 bytes.
+// The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
 func (o PolicyOutput) PolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.PolicyDocument }).(pulumi.StringOutput)
 }
@@ -469,7 +469,7 @@ func (o PolicyOutput) RotateStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringPtrOutput { return v.RotateStrategy }).(pulumi.StringPtrOutput)
 }
 
-// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+// Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
 //
 // Deprecated: Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace.
 func (o PolicyOutput) Statements() PolicyStatementArrayOutput {
@@ -481,19 +481,19 @@ func (o PolicyOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The type of the policy.
+// (String) The type of the policy.
 func (o PolicyOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
 //
 // Deprecated: Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace.
 func (o PolicyOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringPtrOutput { return v.Version }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the default policy version.
+// (String) The ID of the default policy version.
 func (o PolicyOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.VersionId }).(pulumi.StringOutput)
 }

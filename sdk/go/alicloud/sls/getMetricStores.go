@@ -77,10 +77,10 @@ type GetMetricStoresResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of MetricStores. Each element contains the following attributes:
+	// A list of MetricStores.
 	MetricStores []GetMetricStoresMetricStore `pulumi:"metricStores"`
 	NameRegex    *string                      `pulumi:"nameRegex"`
-	// A list of MetricStore names.
+	// (List) A list of MetricStore names.
 	Names       []string `pulumi:"names"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	ProjectName string   `pulumi:"projectName"`
@@ -131,7 +131,7 @@ func (o GetMetricStoresResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMetricStoresResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of MetricStores. Each element contains the following attributes:
+// A list of MetricStores.
 func (o GetMetricStoresResultOutput) MetricStores() GetMetricStoresMetricStoreArrayOutput {
 	return o.ApplyT(func(v GetMetricStoresResult) []GetMetricStoresMetricStore { return v.MetricStores }).(GetMetricStoresMetricStoreArrayOutput)
 }
@@ -140,7 +140,7 @@ func (o GetMetricStoresResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMetricStoresResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of MetricStore names.
+// (List) A list of MetricStore names.
 func (o GetMetricStoresResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMetricStoresResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

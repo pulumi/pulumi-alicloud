@@ -17,23 +17,23 @@ import javax.annotation.Nullable;
 public final class GetNacosConfigsResult {
     private @Nullable String acceptLanguage;
     /**
-     * @return The name of the application.
+     * @return (String) The name of the application.
      * 
      */
     private @Nullable String appName;
     /**
-     * @return A list of Mse Nacos Configs. Each element contains the following attributes:
+     * @return A list of Mse Nacos Configs.
      * 
      */
     private List<GetNacosConfigsConfig> configs;
     /**
-     * @return The ID of the data.
+     * @return (String) The ID of the data.
      * 
      */
     private @Nullable String dataId;
     private @Nullable Boolean enableDetails;
     /**
-     * @return The ID of the group.
+     * @return (String) The ID of the group.
      * 
      */
     private @Nullable String group;
@@ -48,7 +48,7 @@ public final class GetNacosConfigsResult {
     private @Nullable String outputFile;
     private @Nullable String requestPars;
     /**
-     * @return The tags of the configuration.
+     * @return (String) The tags of the configuration.
      * 
      */
     private @Nullable String tags;
@@ -58,21 +58,21 @@ public final class GetNacosConfigsResult {
         return Optional.ofNullable(this.acceptLanguage);
     }
     /**
-     * @return The name of the application.
+     * @return (String) The name of the application.
      * 
      */
     public Optional<String> appName() {
         return Optional.ofNullable(this.appName);
     }
     /**
-     * @return A list of Mse Nacos Configs. Each element contains the following attributes:
+     * @return A list of Mse Nacos Configs.
      * 
      */
     public List<GetNacosConfigsConfig> configs() {
         return this.configs;
     }
     /**
-     * @return The ID of the data.
+     * @return (String) The ID of the data.
      * 
      */
     public Optional<String> dataId() {
@@ -82,7 +82,7 @@ public final class GetNacosConfigsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return The ID of the group.
+     * @return (String) The ID of the group.
      * 
      */
     public Optional<String> group() {
@@ -111,7 +111,7 @@ public final class GetNacosConfigsResult {
         return Optional.ofNullable(this.requestPars);
     }
     /**
-     * @return The tags of the configuration.
+     * @return (String) The tags of the configuration.
      * 
      */
     public Optional<String> tags() {

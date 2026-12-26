@@ -77,9 +77,9 @@ type RatePlanInstance struct {
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
 	// The service locations for the websites that can be associated with the plan. Multiple values are separated by commas (,). Valid values:
 	Coverage pulumi.StringPtrOutput `pulumi:"coverage"`
-	// The time when the plan was purchased.
+	// (String) The time when the plan was purchased.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The instance status.
+	// (String) The instance status.
 	InstanceStatus pulumi.StringOutput `pulumi:"instanceStatus"`
 	// The billing method. Valid values:
 	// - `Subscription`: subscription.
@@ -92,7 +92,7 @@ type RatePlanInstance struct {
 	//
 	// For China site accounts:
 	PlanName pulumi.StringPtrOutput `pulumi:"planName"`
-	// The plan status.
+	// (String) The plan status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The DNS setup option for the website. Valid values:
 	// - `NS`
@@ -140,9 +140,9 @@ type ratePlanInstanceState struct {
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// The service locations for the websites that can be associated with the plan. Multiple values are separated by commas (,). Valid values:
 	Coverage *string `pulumi:"coverage"`
-	// The time when the plan was purchased.
+	// (String) The time when the plan was purchased.
 	CreateTime *string `pulumi:"createTime"`
-	// The instance status.
+	// (String) The instance status.
 	InstanceStatus *string `pulumi:"instanceStatus"`
 	// The billing method. Valid values:
 	// - `Subscription`: subscription.
@@ -155,7 +155,7 @@ type ratePlanInstanceState struct {
 	//
 	// For China site accounts:
 	PlanName *string `pulumi:"planName"`
-	// The plan status.
+	// (String) The plan status.
 	Status *string `pulumi:"status"`
 	// The DNS setup option for the website. Valid values:
 	// - `NS`
@@ -174,9 +174,9 @@ type RatePlanInstanceState struct {
 	AutoRenew pulumi.BoolPtrInput
 	// The service locations for the websites that can be associated with the plan. Multiple values are separated by commas (,). Valid values:
 	Coverage pulumi.StringPtrInput
-	// The time when the plan was purchased.
+	// (String) The time when the plan was purchased.
 	CreateTime pulumi.StringPtrInput
-	// The instance status.
+	// (String) The instance status.
 	InstanceStatus pulumi.StringPtrInput
 	// The billing method. Valid values:
 	// - `Subscription`: subscription.
@@ -189,7 +189,7 @@ type RatePlanInstanceState struct {
 	//
 	// For China site accounts:
 	PlanName pulumi.StringPtrInput
-	// The plan status.
+	// (String) The plan status.
 	Status pulumi.StringPtrInput
 	// The DNS setup option for the website. Valid values:
 	// - `NS`
@@ -370,12 +370,12 @@ func (o RatePlanInstanceOutput) Coverage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RatePlanInstance) pulumi.StringPtrOutput { return v.Coverage }).(pulumi.StringPtrOutput)
 }
 
-// The time when the plan was purchased.
+// (String) The time when the plan was purchased.
 func (o RatePlanInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RatePlanInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The instance status.
+// (String) The instance status.
 func (o RatePlanInstanceOutput) InstanceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *RatePlanInstance) pulumi.StringOutput { return v.InstanceStatus }).(pulumi.StringOutput)
 }
@@ -400,7 +400,7 @@ func (o RatePlanInstanceOutput) PlanName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RatePlanInstance) pulumi.StringPtrOutput { return v.PlanName }).(pulumi.StringPtrOutput)
 }
 
-// The plan status.
+// (String) The plan status.
 func (o RatePlanInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RatePlanInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

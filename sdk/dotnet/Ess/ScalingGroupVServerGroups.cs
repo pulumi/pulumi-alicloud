@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Ess
     public partial class ScalingGroupVServerGroups : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        /// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `True`.
         /// </summary>
         [Output("force")]
         public Output<bool?> Force { get; private set; } = null!;
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class ScalingGroupVServerGroupsArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        /// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `True`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -138,7 +138,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class ScalingGroupVServerGroupsState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        /// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `True`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }

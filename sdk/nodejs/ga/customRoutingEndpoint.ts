@@ -124,11 +124,11 @@ export class CustomRoutingEndpoint extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the GA instance with which the endpoint is associated.
+     * (String) The ID of the GA instance with which the endpoint is associated.
      */
     declare public /*out*/ readonly acceleratorId: pulumi.Output<string>;
     /**
-     * The ID of the Custom Routing Endpoint.
+     * (String) The ID of the Custom Routing Endpoint.
      */
     declare public /*out*/ readonly customRoutingEndpointId: pulumi.Output<string>;
     /**
@@ -140,11 +140,11 @@ export class CustomRoutingEndpoint extends pulumi.CustomResource {
      */
     declare public readonly endpointGroupId: pulumi.Output<string>;
     /**
-     * The ID of the listener with which the endpoint is associated.
+     * (String) The ID of the listener with which the endpoint is associated.
      */
     declare public /*out*/ readonly listenerId: pulumi.Output<string>;
     /**
-     * The status of the Custom Routing Endpoint.
+     * (String) The status of the Custom Routing Endpoint.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -210,11 +210,11 @@ export class CustomRoutingEndpoint extends pulumi.CustomResource {
  */
 export interface CustomRoutingEndpointState {
     /**
-     * The ID of the GA instance with which the endpoint is associated.
+     * (String) The ID of the GA instance with which the endpoint is associated.
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Custom Routing Endpoint.
+     * (String) The ID of the Custom Routing Endpoint.
      */
     customRoutingEndpointId?: pulumi.Input<string | undefined>;
     /**
@@ -226,11 +226,11 @@ export interface CustomRoutingEndpointState {
      */
     endpointGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the listener with which the endpoint is associated.
+     * (String) The ID of the listener with which the endpoint is associated.
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Custom Routing Endpoint.
+     * (String) The status of the Custom Routing Endpoint.
      */
     status?: pulumi.Input<string | undefined>;
     /**

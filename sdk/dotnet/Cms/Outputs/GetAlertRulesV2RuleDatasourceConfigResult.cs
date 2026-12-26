@@ -14,27 +14,35 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleDatasourceConfigResult
     {
         /// <summary>
-        /// The Prometheus instance ID.
+        /// (String) The Prometheus instance ID.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        /// (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
         /// </summary>
         public readonly string LegacyRaw;
         /// <summary>
-        /// Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        /// (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
         /// </summary>
         public readonly string LegacyType;
         /// <summary>
-        /// The cloud service category.
+        /// (String, Available since 待发布) Observed resource product category.
         /// </summary>
         public readonly string ProductCategory;
         /// <summary>
-        /// The region ID.
+        /// (String, Available since 待发布) SLS project name.
+        /// </summary>
+        public readonly string Project;
+        /// <summary>
+        /// (String) The region ID.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The scheduling type.
+        /// (List, Available since 待发布) Ordered SLS stores. See `Stores` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleDatasourceConfigStoreResult> Stores;
+        /// <summary>
+        /// (String) The scheduling type.
         /// </summary>
         public readonly string Type;
 
@@ -48,7 +56,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             string productCategory,
 
+            string project,
+
             string regionId,
+
+            ImmutableArray<Outputs.GetAlertRulesV2RuleDatasourceConfigStoreResult> stores,
 
             string type)
         {
@@ -56,7 +68,9 @@ namespace Pulumi.AliCloud.Cms.Outputs
             LegacyRaw = legacyRaw;
             LegacyType = legacyType;
             ProductCategory = productCategory;
+            Project = project;
             RegionId = regionId;
+            Stores = stores;
             Type = type;
         }
     }

@@ -12,42 +12,44 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsImageComponentsComponent {
     /**
-     * @return The type of the image component.
+     * @return (String) The type of the image component.
      * 
      */
     private String componentType;
     /**
-     * @return The content of the image component.
+     * @return (String) The content of the image component.
      * 
      */
     private String content;
     /**
-     * @return The time when the image component was created.
+     * @return (String) The time when the image component was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the image component.
+     * @return (String) The description of the image component.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Image Component.
+     * @return (String) The ID of the Image Component.
      * 
      */
     private String id;
     /**
-     * @return The ID of the image component.
+     * @return (String) The ID of the image component.
      * 
      */
     private String imageComponentId;
     /**
-     * @return The name of the image component.
+     * @return The name of the component.
      * 
      */
     private String imageComponentName;
     /**
-     * @return The type of the image component.
+     * @return Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+     * - SELF: The custom image component you created.
+     * - ALIYUN: System components provided by Alibaba Cloud.
      * 
      */
     private String owner;
@@ -57,68 +59,70 @@ public final class GetEcsImageComponentsComponent {
      */
     private String resourceGroupId;
     /**
-     * @return The operating system type supported by the image component.
+     * @return (String) The operating system type supported by the image component.
      * 
      */
     private String systemType;
     /**
-     * @return List of label key-value pairs.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
 
     private GetEcsImageComponentsComponent() {}
     /**
-     * @return The type of the image component.
+     * @return (String) The type of the image component.
      * 
      */
     public String componentType() {
         return this.componentType;
     }
     /**
-     * @return The content of the image component.
+     * @return (String) The content of the image component.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The time when the image component was created.
+     * @return (String) The time when the image component was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the image component.
+     * @return (String) The description of the image component.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Image Component.
+     * @return (String) The ID of the Image Component.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the image component.
+     * @return (String) The ID of the image component.
      * 
      */
     public String imageComponentId() {
         return this.imageComponentId;
     }
     /**
-     * @return The name of the image component.
+     * @return The name of the component.
      * 
      */
     public String imageComponentName() {
         return this.imageComponentName;
     }
     /**
-     * @return The type of the image component.
+     * @return Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+     * - SELF: The custom image component you created.
+     * - ALIYUN: System components provided by Alibaba Cloud.
      * 
      */
     public String owner() {
@@ -132,14 +136,14 @@ public final class GetEcsImageComponentsComponent {
         return this.resourceGroupId;
     }
     /**
-     * @return The operating system type supported by the image component.
+     * @return (String) The operating system type supported by the image component.
      * 
      */
     public String systemType() {
         return this.systemType;
     }
     /**
-     * @return List of label key-value pairs.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

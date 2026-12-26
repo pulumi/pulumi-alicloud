@@ -13,50 +13,50 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupsGroupStickySessionConfig {
     /**
-     * @return the cookie that is configured on the server.
+     * @return (String) the cookie that is configured on the server.
      * 
      */
     private String cookie;
     /**
-     * @return The timeout period of a cookie. The timeout period of a cookie.
+     * @return (Int) The timeout period of a cookie. The timeout period of a cookie.
      * 
      */
     private Integer cookieTimeout;
     /**
-     * @return Indicates whether sticky session is enabled.
+     * @return (Bool) Indicates whether sticky session is enabled.
      * 
      */
     private Boolean stickySessionEnabled;
     /**
-     * @return The method that is used to handle a cookie.
+     * @return (String) The method that is used to handle a cookie.
      * 
      */
     private String stickySessionType;
 
     private GetServerGroupsGroupStickySessionConfig() {}
     /**
-     * @return the cookie that is configured on the server.
+     * @return (String) the cookie that is configured on the server.
      * 
      */
     public String cookie() {
         return this.cookie;
     }
     /**
-     * @return The timeout period of a cookie. The timeout period of a cookie.
+     * @return (Int) The timeout period of a cookie. The timeout period of a cookie.
      * 
      */
     public Integer cookieTimeout() {
         return this.cookieTimeout;
     }
     /**
-     * @return Indicates whether sticky session is enabled.
+     * @return (Bool) Indicates whether sticky session is enabled.
      * 
      */
     public Boolean stickySessionEnabled() {
         return this.stickySessionEnabled;
     }
     /**
-     * @return The method that is used to handle a cookie.
+     * @return (String) The method that is used to handle a cookie.
      * 
      */
     public String stickySessionType() {

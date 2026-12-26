@@ -70,7 +70,7 @@ import (
 type LoginProfile struct {
 	pulumi.CustomResourceState
 
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to forcefully enable multi-factor authentication (MFA) for the RAM user. Valid values:
 	// - true: forcefully enables MFA for the RAM user. The RAM user must bind an MFA device upon the next logon.
@@ -122,7 +122,7 @@ func GetLoginProfile(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering LoginProfile resources.
 type loginProfileState struct {
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to forcefully enable multi-factor authentication (MFA) for the RAM user. Valid values:
 	// - true: forcefully enables MFA for the RAM user. The RAM user must bind an MFA device upon the next logon.
@@ -139,7 +139,7 @@ type loginProfileState struct {
 }
 
 type LoginProfileState struct {
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to forcefully enable multi-factor authentication (MFA) for the RAM user. Valid values:
 	// - true: forcefully enables MFA for the RAM user. The RAM user must bind an MFA device upon the next logon.
@@ -283,7 +283,7 @@ func (o LoginProfileOutput) ToLoginProfileOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Creation time.
+// (String) Creation time.
 func (o LoginProfileOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoginProfile) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

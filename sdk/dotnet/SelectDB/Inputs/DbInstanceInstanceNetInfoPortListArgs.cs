@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.SelectDB.Inputs
     public sealed class DbInstanceInstanceNetInfoPortListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The port that is used to connect.
+        /// (String) The port that is used to connect.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// The protocol of the port.
+        /// (String) The protocol of the port.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

@@ -60,6 +60,8 @@ import (
 //
 // # Project With Policy Usage
 //
+// Terraform compares the JSON content of `policy` when planning. If you delete the policy outside Terraform while it is still configured, the next plan proposes restoring it. To clear a configured policy, remove the argument or set it to `"{}"`, then apply.
+//
 // ```go
 // package main
 //
@@ -132,25 +134,29 @@ import (
 type Project struct {
 	pulumi.CustomResourceState
 
-	// CreateTime.
+	// (String) CreateTime.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
+	// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+	DataRedundancyType pulumi.StringOutput `pulumi:"dataRedundancyType"`
 	// Description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+	// . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Log project policy, used to set a policy for a project.
+	// The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
 	Policy pulumi.StringPtrOutput `pulumi:"policy"`
-	// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+	// The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
 	// - The project name must be globally unique.
 	// - The name can contain only lowercase letters, digits, and hyphens (-).
 	// - It must start and end with a lowercase letter or number.
 	// - The value contains 3 to 63 characters.
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
+	// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+	RecycleBinEnabled pulumi.BoolOutput `pulumi:"recycleBinEnabled"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Tag.
 	//
@@ -188,25 +194,29 @@ func GetProject(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Project resources.
 type projectState struct {
-	// CreateTime.
+	// (String) CreateTime.
 	CreateTime *string `pulumi:"createTime"`
+	// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+	DataRedundancyType *string `pulumi:"dataRedundancyType"`
 	// Description.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+	// . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.
 	Name *string `pulumi:"name"`
-	// Log project policy, used to set a policy for a project.
+	// The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
 	Policy *string `pulumi:"policy"`
-	// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+	// The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
 	// - The project name must be globally unique.
 	// - The name can contain only lowercase letters, digits, and hyphens (-).
 	// - It must start and end with a lowercase letter or number.
 	// - The value contains 3 to 63 characters.
 	ProjectName *string `pulumi:"projectName"`
+	// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+	RecycleBinEnabled *bool `pulumi:"recycleBinEnabled"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// Tag.
 	//
@@ -215,25 +225,29 @@ type projectState struct {
 }
 
 type ProjectState struct {
-	// CreateTime.
+	// (String) CreateTime.
 	CreateTime pulumi.StringPtrInput
+	// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+	DataRedundancyType pulumi.StringPtrInput
 	// Description.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+	// . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.
 	Name pulumi.StringPtrInput
-	// Log project policy, used to set a policy for a project.
+	// The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
 	Policy pulumi.StringPtrInput
-	// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+	// The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
 	// - The project name must be globally unique.
 	// - The name can contain only lowercase letters, digits, and hyphens (-).
 	// - It must start and end with a lowercase letter or number.
 	// - The value contains 3 to 63 characters.
 	ProjectName pulumi.StringPtrInput
+	// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+	RecycleBinEnabled pulumi.BoolPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// Tag.
 	//
@@ -252,20 +266,24 @@ func ProjectExists(ctx *pulumi.Context,
 }
 
 type projectArgs struct {
+	// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+	DataRedundancyType *string `pulumi:"dataRedundancyType"`
 	// Description.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+	// . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.
 	Name *string `pulumi:"name"`
-	// Log project policy, used to set a policy for a project.
+	// The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
 	Policy *string `pulumi:"policy"`
-	// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+	// The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
 	// - The project name must be globally unique.
 	// - The name can contain only lowercase letters, digits, and hyphens (-).
 	// - It must start and end with a lowercase letter or number.
 	// - The value contains 3 to 63 characters.
 	ProjectName *string `pulumi:"projectName"`
+	// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+	RecycleBinEnabled *bool `pulumi:"recycleBinEnabled"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Tag.
@@ -276,20 +294,24 @@ type projectArgs struct {
 
 // The set of arguments for constructing a Project resource.
 type ProjectArgs struct {
+	// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+	DataRedundancyType pulumi.StringPtrInput
 	// Description.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+	// . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.
 	Name pulumi.StringPtrInput
-	// Log project policy, used to set a policy for a project.
+	// The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
 	Policy pulumi.StringPtrInput
-	// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+	// The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
 	// - The project name must be globally unique.
 	// - The name can contain only lowercase letters, digits, and hyphens (-).
 	// - It must start and end with a lowercase letter or number.
 	// - The value contains 3 to 63 characters.
 	ProjectName pulumi.StringPtrInput
+	// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+	RecycleBinEnabled pulumi.BoolPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// Tag.
@@ -385,9 +407,14 @@ func (o ProjectOutput) ToProjectOutputWithContext(ctx context.Context) ProjectOu
 	return o
 }
 
-// CreateTime.
+// (String) CreateTime.
 func (o ProjectOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+func (o ProjectOutput) DataRedundancyType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.DataRedundancyType }).(pulumi.StringOutput)
 }
 
 // Description.
@@ -395,19 +422,19 @@ func (o ProjectOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+// . Field `name` has been deprecated from provider version 1.223.0. New field `projectName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.
 func (o ProjectOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Log project policy, used to set a policy for a project.
+// The project's access policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
 func (o ProjectOutput) Policy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.Policy }).(pulumi.StringPtrOutput)
 }
 
-// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+// The globally unique project name. Specify exactly one of `projectName` and the deprecated `name`; use `projectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
 // - The project name must be globally unique.
 // - The name can contain only lowercase letters, digits, and hyphens (-).
 // - It must start and end with a lowercase letter or number.
@@ -416,12 +443,17 @@ func (o ProjectOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.ProjectName }).(pulumi.StringOutput)
 }
 
+// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `true` to enable the recycle bin or `false` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+func (o ProjectOutput) RecycleBinEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Project) pulumi.BoolOutput { return v.RecycleBinEnabled }).(pulumi.BoolOutput)
+}
+
 // The ID of the resource group.
 func (o ProjectOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o ProjectOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

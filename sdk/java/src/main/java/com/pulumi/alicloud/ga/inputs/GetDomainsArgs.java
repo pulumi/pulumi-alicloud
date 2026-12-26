@@ -33,14 +33,14 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+     * The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      * 
      */
     @Import(name="domain")
     private @Nullable Output<String> domain;
 
     /**
-     * @return The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+     * @return The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      * 
      */
     public Optional<Output<String>> domain() {
@@ -158,7 +158,7 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param domain The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+         * @param domain The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param domain The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+         * @param domain The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
          * 
          * @return builder
          * 

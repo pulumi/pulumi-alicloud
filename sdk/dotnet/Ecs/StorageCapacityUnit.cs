@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.Ecs
     ///     {
     ///         Capacity = 20,
     ///         Description = "tftestdescription",
-    ///         StorageCapacityUnitName = "tftestname",
+    ///         StorageCapacityUnitName = "tf-example-name",
     ///     });
     /// 
     /// });
@@ -78,13 +78,15 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> PeriodUnit { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        /// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+        /// 
+        /// &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         /// </summary>
         [Output("startTime")]
         public Output<string> StartTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Storage Capacity Unit.
+        /// (String) The status of Storage Capacity Unit.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -168,7 +170,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        /// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+        /// 
+        /// &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         /// </summary>
         [Input("startTime")]
         public Input<string>? StartTime { get; set; }
@@ -214,13 +218,15 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+        /// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+        /// 
+        /// &gt; **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
         /// </summary>
         [Input("startTime")]
         public Input<string>? StartTime { get; set; }
 
         /// <summary>
-        /// The status of Storage Capacity Unit.
+        /// (String) The status of Storage Capacity Unit.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

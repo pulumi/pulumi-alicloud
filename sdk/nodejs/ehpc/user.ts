@@ -203,7 +203,7 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly group: pulumi.Output<string>;
     /**
-     * The user group ID.
+     * (String) The user group ID.
      */
     declare public /*out*/ readonly groupId: pulumi.Output<string>;
     /**
@@ -219,7 +219,7 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
-     * The user ID.
+     * (String) The user ID.
      */
     declare public /*out*/ readonly userId: pulumi.Output<string>;
     /**
@@ -286,7 +286,7 @@ export interface UserState {
      */
     group?: pulumi.Input<string | undefined>;
     /**
-     * The user group ID.
+     * (String) The user group ID.
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
@@ -302,7 +302,7 @@ export interface UserState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The user ID.
+     * (String) The user ID.
      */
     userId?: pulumi.Input<string | undefined>;
     /**

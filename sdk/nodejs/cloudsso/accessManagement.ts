@@ -118,11 +118,13 @@ export class AccessManagement extends pulumi.CustomResource {
      */
     declare public readonly accessConfigurationId: pulumi.Output<string>;
     /**
-     * (Available since v1.254.0) The time when the access permissions were assigned.
+     * (String, Available since v1.254.0) The time when the access permissions were assigned.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+     * Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+     *
+     * > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
      */
     declare public readonly deprovisionStrategy: pulumi.Output<string | undefined>;
     /**
@@ -210,11 +212,13 @@ export interface AccessManagementState {
      */
     accessConfigurationId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.254.0) The time when the access permissions were assigned.
+     * (String, Available since v1.254.0) The time when the access permissions were assigned.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+     * Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+     *
+     * > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
      */
     deprovisionStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +252,9 @@ export interface AccessManagementArgs {
      */
     accessConfigurationId: pulumi.Input<string>;
     /**
-     * Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+     * Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+     *
+     * > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
      */
     deprovisionStrategy?: pulumi.Input<string | undefined>;
     /**

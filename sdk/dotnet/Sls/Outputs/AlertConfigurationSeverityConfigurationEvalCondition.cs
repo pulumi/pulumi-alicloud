@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly string? Condition;
         /// <summary>
-        /// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__&gt; 3.
+        /// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`&gt; 3.
         /// </summary>
         public readonly string? CountCondition;
 

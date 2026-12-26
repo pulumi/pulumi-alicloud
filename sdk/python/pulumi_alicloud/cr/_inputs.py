@@ -33,8 +33,12 @@ __all__ = [
     'InternetEndpointEntryArgsDict',
     'RegistryEnterpriseInstanceInstanceEndpointArgs',
     'RegistryEnterpriseInstanceInstanceEndpointArgsDict',
+    'RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs',
+    'RegistryEnterpriseInstanceInstanceEndpointAclEntryArgsDict',
     'RegistryEnterpriseInstanceInstanceEndpointDomainArgs',
     'RegistryEnterpriseInstanceInstanceEndpointDomainArgsDict',
+    'RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs',
+    'RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgsDict',
     'RepoDomainListArgs',
     'RepoDomainListArgsDict',
     'StorageDomainRoutingRuleRouteArgs',
@@ -168,7 +172,9 @@ class ChainChainConfigNodeArgs:
 class ChainChainConfigNodeNodeConfigArgsDict(TypedDict):
     deny_policies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ChainChainConfigNodeNodeConfigDenyPolicyArgsDict']]]]]
     """
-    Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below. **Note:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
+    Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below.
+
+    > **NOTE:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
     """
 
 @pulumi.input_type
@@ -176,7 +182,9 @@ class ChainChainConfigNodeNodeConfigArgs:
     def __init__(__self__, *,
                  deny_policies: pulumi.Input[Optional[Sequence[pulumi.Input['ChainChainConfigNodeNodeConfigDenyPolicyArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['ChainChainConfigNodeNodeConfigDenyPolicyArgs']]] deny_policies: Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below. **Note:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
+        :param pulumi.Input[Sequence[pulumi.Input['ChainChainConfigNodeNodeConfigDenyPolicyArgs']]] deny_policies: Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below.
+               
+               > **NOTE:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
         """
         if deny_policies is not None:
             pulumi.set(__self__, "deny_policies", deny_policies)
@@ -185,7 +193,9 @@ class ChainChainConfigNodeNodeConfigArgs:
     @pulumi.getter(name="denyPolicies")
     def deny_policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ChainChainConfigNodeNodeConfigDenyPolicyArgs']]]]:
         """
-        Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below. **Note:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
+        Blocking rules for scanning nodes in delivery chain nodes. See `deny_policy` below.
+
+        > **NOTE:** When `node_name` is `VULNERABILITY_SCANNING`, the parameters in `deny_policy` need to be filled in.
         """
         return pulumi.get(self, "deny_policies")
 
@@ -446,36 +456,92 @@ class InternetEndpointEntryArgs:
 
 
 class RegistryEnterpriseInstanceInstanceEndpointArgsDict(TypedDict):
+    acl_enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+    """
+    acl_entries: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointAclEntryArgsDict']]]]]
+    """
+    (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+    """
     domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointDomainArgsDict']]]]]
     """
     Domain List
     """
     enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    enable
+    (Bool) enable
     """
     endpoint_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Network Access Endpoint Type
+    (String) Network Access Endpoint Type
+    """
+    linked_vpcs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgsDict']]]]]
+    """
+    (List, Available since v2.3.0) The VPCs linked to the endpoint.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
     """
 
 @pulumi.input_type
 class RegistryEnterpriseInstanceInstanceEndpointArgs:
     def __init__(__self__, *,
+                 acl_enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 acl_entries: pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs']]]] = None,
                  domains: pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointDomainArgs']]]] = None,
                  enable: pulumi.Input[Optional[_builtins.bool]] = None,
-                 endpoint_type: pulumi.Input[Optional[_builtins.str]] = None):
+                 endpoint_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 linked_vpcs: pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs']]]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
+        :param pulumi.Input[_builtins.bool] acl_enable: (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+        :param pulumi.Input[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs']]] acl_entries: (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
         :param pulumi.Input[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointDomainArgs']]] domains: Domain List
-        :param pulumi.Input[_builtins.bool] enable: enable
-        :param pulumi.Input[_builtins.str] endpoint_type: Network Access Endpoint Type
+        :param pulumi.Input[_builtins.bool] enable: (Bool) enable
+        :param pulumi.Input[_builtins.str] endpoint_type: (String) Network Access Endpoint Type
+        :param pulumi.Input[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs']]] linked_vpcs: (List, Available since v2.3.0) The VPCs linked to the endpoint.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
         """
+        if acl_enable is not None:
+            pulumi.set(__self__, "acl_enable", acl_enable)
+        if acl_entries is not None:
+            pulumi.set(__self__, "acl_entries", acl_entries)
         if domains is not None:
             pulumi.set(__self__, "domains", domains)
         if enable is not None:
             pulumi.set(__self__, "enable", enable)
         if endpoint_type is not None:
             pulumi.set(__self__, "endpoint_type", endpoint_type)
+        if linked_vpcs is not None:
+            pulumi.set(__self__, "linked_vpcs", linked_vpcs)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="aclEnable")
+    def acl_enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+        """
+        return pulumi.get(self, "acl_enable")
+
+    @acl_enable.setter
+    def acl_enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "acl_enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="aclEntries")
+    def acl_entries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs']]]]:
+        """
+        (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+        """
+        return pulumi.get(self, "acl_entries")
+
+    @acl_entries.setter
+    def acl_entries(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs']]]]):
+        pulumi.set(self, "acl_entries", value)
 
     @_builtins.property
     @pulumi.getter
@@ -493,7 +559,7 @@ class RegistryEnterpriseInstanceInstanceEndpointArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        enable
+        (Bool) enable
         """
         return pulumi.get(self, "enable")
 
@@ -505,7 +571,7 @@ class RegistryEnterpriseInstanceInstanceEndpointArgs:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network Access Endpoint Type
+        (String) Network Access Endpoint Type
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -513,15 +579,68 @@ class RegistryEnterpriseInstanceInstanceEndpointArgs:
     def endpoint_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint_type", value)
 
+    @_builtins.property
+    @pulumi.getter(name="linkedVpcs")
+    def linked_vpcs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs']]]]:
+        """
+        (List, Available since v2.3.0) The VPCs linked to the endpoint.
+        """
+        return pulumi.get(self, "linked_vpcs")
+
+    @linked_vpcs.setter
+    def linked_vpcs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs']]]]):
+        pulumi.set(self, "linked_vpcs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+
+class RegistryEnterpriseInstanceInstanceEndpointAclEntryArgsDict(TypedDict):
+    entry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) The ACL entry, e.g. an IP address or CIDR block.
+    """
+
+@pulumi.input_type
+class RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs:
+    def __init__(__self__, *,
+                 entry: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] entry: (String) The ACL entry, e.g. an IP address or CIDR block.
+        """
+        if entry is not None:
+            pulumi.set(__self__, "entry", entry)
+
+    @_builtins.property
+    @pulumi.getter
+    def entry(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The ACL entry, e.g. an IP address or CIDR block.
+        """
+        return pulumi.get(self, "entry")
+
+    @entry.setter
+    def entry(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "entry", value)
+
 
 class RegistryEnterpriseInstanceInstanceEndpointDomainArgsDict(TypedDict):
     domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Domain
+    (String) Domain
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Domain Type
+    (String) Domain Type
     """
 
 @pulumi.input_type
@@ -530,8 +649,8 @@ class RegistryEnterpriseInstanceInstanceEndpointDomainArgs:
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] domain: Domain
-        :param pulumi.Input[_builtins.str] type: Domain Type
+        :param pulumi.Input[_builtins.str] domain: (String) Domain
+        :param pulumi.Input[_builtins.str] type: (String) Domain Type
         """
         if domain is not None:
             pulumi.set(__self__, "domain", domain)
@@ -542,7 +661,7 @@ class RegistryEnterpriseInstanceInstanceEndpointDomainArgs:
     @pulumi.getter
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Domain
+        (String) Domain
         """
         return pulumi.get(self, "domain")
 
@@ -554,7 +673,7 @@ class RegistryEnterpriseInstanceInstanceEndpointDomainArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Domain Type
+        (String) Domain Type
         """
         return pulumi.get(self, "type")
 
@@ -563,18 +682,47 @@ class RegistryEnterpriseInstanceInstanceEndpointDomainArgs:
         pulumi.set(self, "type", value)
 
 
+class RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgsDict(TypedDict):
+    vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) The ID of the linked VPC.
+    """
+
+@pulumi.input_type
+class RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs:
+    def __init__(__self__, *,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of the linked VPC.
+        """
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The ID of the linked VPC.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_id", value)
+
+
 class RepoDomainListArgsDict(TypedDict):
     internal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Domain of internal endpoint, only in some regions.
+    (String) Domain of internal endpoint, only in some regions.
     """
     public: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Domain of public endpoint.
+    (String) Domain of public endpoint.
     """
     vpc: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Domain of vpc endpoint.
+    (String) Domain of vpc endpoint.
     """
 
 @pulumi.input_type
@@ -584,9 +732,9 @@ class RepoDomainListArgs:
                  public: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] internal: Domain of internal endpoint, only in some regions.
-        :param pulumi.Input[_builtins.str] public: Domain of public endpoint.
-        :param pulumi.Input[_builtins.str] vpc: Domain of vpc endpoint.
+        :param pulumi.Input[_builtins.str] internal: (String) Domain of internal endpoint, only in some regions.
+        :param pulumi.Input[_builtins.str] public: (String) Domain of public endpoint.
+        :param pulumi.Input[_builtins.str] vpc: (String) Domain of vpc endpoint.
         """
         if internal is not None:
             pulumi.set(__self__, "internal", internal)
@@ -599,7 +747,7 @@ class RepoDomainListArgs:
     @pulumi.getter
     def internal(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Domain of internal endpoint, only in some regions.
+        (String) Domain of internal endpoint, only in some regions.
         """
         return pulumi.get(self, "internal")
 
@@ -611,7 +759,7 @@ class RepoDomainListArgs:
     @pulumi.getter
     def public(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Domain of public endpoint.
+        (String) Domain of public endpoint.
         """
         return pulumi.get(self, "public")
 
@@ -623,7 +771,7 @@ class RepoDomainListArgs:
     @pulumi.getter
     def vpc(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Domain of vpc endpoint.
+        (String) Domain of vpc endpoint.
         """
         return pulumi.get(self, "vpc")
 

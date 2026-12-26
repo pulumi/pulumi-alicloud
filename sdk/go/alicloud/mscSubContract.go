@@ -16,6 +16,8 @@ import (
 //
 // > **NOTE:** Available since v1.132.0.
 //
+// > **NOTE:** When the user creates a contact, the user should use `getMscSubContactVerificationMessage` to receive the verification message and confirm it.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -65,15 +67,15 @@ import (
 type MscSubContract struct {
 	pulumi.CustomResourceState
 
-	// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+	// The User's Contact Name.
+	//
+	// > **NOTE:** The name must be 2 to 12 characters in length.
 	ContactName pulumi.StringOutput `pulumi:"contactName"`
 	// The User's Contact Email Address.
 	Email pulumi.StringOutput `pulumi:"email"`
 	// The User's Telephone.
 	Mobile pulumi.StringOutput `pulumi:"mobile"`
 	// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-	//
-	// > **NOTE:** When the user creates a contact, the user should use `getMscSubContactVerificationMessage` to receive the verification message and confirm it.
 	Position pulumi.StringOutput `pulumi:"position"`
 }
 
@@ -119,28 +121,28 @@ func GetMscSubContract(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MscSubContract resources.
 type mscSubContractState struct {
-	// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+	// The User's Contact Name.
+	//
+	// > **NOTE:** The name must be 2 to 12 characters in length.
 	ContactName *string `pulumi:"contactName"`
 	// The User's Contact Email Address.
 	Email *string `pulumi:"email"`
 	// The User's Telephone.
 	Mobile *string `pulumi:"mobile"`
 	// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-	//
-	// > **NOTE:** When the user creates a contact, the user should use `getMscSubContactVerificationMessage` to receive the verification message and confirm it.
 	Position *string `pulumi:"position"`
 }
 
 type MscSubContractState struct {
-	// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+	// The User's Contact Name.
+	//
+	// > **NOTE:** The name must be 2 to 12 characters in length.
 	ContactName pulumi.StringPtrInput
 	// The User's Contact Email Address.
 	Email pulumi.StringPtrInput
 	// The User's Telephone.
 	Mobile pulumi.StringPtrInput
 	// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-	//
-	// > **NOTE:** When the user creates a contact, the user should use `getMscSubContactVerificationMessage` to receive the verification message and confirm it.
 	Position pulumi.StringPtrInput
 }
 
@@ -155,29 +157,29 @@ func MscSubContractExists(ctx *pulumi.Context,
 }
 
 type mscSubContractArgs struct {
-	// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+	// The User's Contact Name.
+	//
+	// > **NOTE:** The name must be 2 to 12 characters in length.
 	ContactName string `pulumi:"contactName"`
 	// The User's Contact Email Address.
 	Email string `pulumi:"email"`
 	// The User's Telephone.
 	Mobile string `pulumi:"mobile"`
 	// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-	//
-	// > **NOTE:** When the user creates a contact, the user should use `getMscSubContactVerificationMessage` to receive the verification message and confirm it.
 	Position string `pulumi:"position"`
 }
 
 // The set of arguments for constructing a MscSubContract resource.
 type MscSubContractArgs struct {
-	// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+	// The User's Contact Name.
+	//
+	// > **NOTE:** The name must be 2 to 12 characters in length.
 	ContactName pulumi.StringInput
 	// The User's Contact Email Address.
 	Email pulumi.StringInput
 	// The User's Telephone.
 	Mobile pulumi.StringInput
 	// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-	//
-	// > **NOTE:** When the user creates a contact, the user should use `getMscSubContactVerificationMessage` to receive the verification message and confirm it.
 	Position pulumi.StringInput
 }
 
@@ -268,7 +270,9 @@ func (o MscSubContractOutput) ToMscSubContractOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+// The User's Contact Name.
+//
+// > **NOTE:** The name must be 2 to 12 characters in length.
 func (o MscSubContractOutput) ContactName() pulumi.StringOutput {
 	return o.ApplyT(func(v *MscSubContract) pulumi.StringOutput { return v.ContactName }).(pulumi.StringOutput)
 }
@@ -284,8 +288,6 @@ func (o MscSubContractOutput) Mobile() pulumi.StringOutput {
 }
 
 // The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-//
-// > **NOTE:** When the user creates a contact, the user should use `getMscSubContactVerificationMessage` to receive the verification message and confirm it.
 func (o MscSubContractOutput) Position() pulumi.StringOutput {
 	return o.ApplyT(func(v *MscSubContract) pulumi.StringOutput { return v.Position }).(pulumi.StringOutput)
 }

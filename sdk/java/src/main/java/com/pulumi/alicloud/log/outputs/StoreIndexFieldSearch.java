@@ -21,17 +21,17 @@ public final class StoreIndexFieldSearch {
      */
     private @Nullable String alias;
     /**
-     * @return Whether the case sensitive for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * @return Whether the case sensitive for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     private @Nullable Boolean caseSensitive;
     /**
-     * @return Whether to enable field analytics. Default to true.
+     * @return Whether to enable field analytics. Default to `true`.
      * 
      */
     private @Nullable Boolean enableAnalytics;
     /**
-     * @return Whether includes the chinese for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * @return Whether includes the chinese for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     private @Nullable Boolean includeChinese;
@@ -41,7 +41,7 @@ public final class StoreIndexFieldSearch {
      */
     private @Nullable List<StoreIndexFieldSearchJsonKey> jsonKeys;
     /**
-     * @return When using the jsonKeys field, this field is required.
+     * @return When using the `jsonKeys` field, this field is required.
      * 
      */
     private String name;
@@ -51,7 +51,7 @@ public final class StoreIndexFieldSearch {
      */
     private @Nullable String token;
     /**
-     * @return The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * @return The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     private @Nullable String type;
@@ -65,21 +65,21 @@ public final class StoreIndexFieldSearch {
         return Optional.ofNullable(this.alias);
     }
     /**
-     * @return Whether the case sensitive for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * @return Whether the case sensitive for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     public Optional<Boolean> caseSensitive() {
         return Optional.ofNullable(this.caseSensitive);
     }
     /**
-     * @return Whether to enable field analytics. Default to true.
+     * @return Whether to enable field analytics. Default to `true`.
      * 
      */
     public Optional<Boolean> enableAnalytics() {
         return Optional.ofNullable(this.enableAnalytics);
     }
     /**
-     * @return Whether includes the chinese for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * @return Whether includes the chinese for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     public Optional<Boolean> includeChinese() {
@@ -93,7 +93,7 @@ public final class StoreIndexFieldSearch {
         return this.jsonKeys == null ? List.of() : this.jsonKeys;
     }
     /**
-     * @return When using the jsonKeys field, this field is required.
+     * @return When using the `jsonKeys` field, this field is required.
      * 
      */
     public String name() {
@@ -107,7 +107,7 @@ public final class StoreIndexFieldSearch {
         return Optional.ofNullable(this.token);
     }
     /**
-     * @return The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * @return The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     public Optional<String> type() {

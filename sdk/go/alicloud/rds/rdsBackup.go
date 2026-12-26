@@ -30,25 +30,58 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/rds"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			example, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
-//				Engine:                pulumi.String("MySQL"),
-//				EngineVersion:         pulumi.String("5.6"),
-//				InstanceType:          pulumi.String("rds.mysql.t1.small"),
-//				InstanceStorage:       pulumi.Int(30),
-//				InstanceChargeType:    pulumi.String("Postpaid"),
-//				DbInstanceStorageType: pulumi.String("local_ssd"),
+//			example, err := rds.GetZones(ctx, &rds.GetZonesArgs{
+//				Engine:                pulumi.StringRef("MySQL"),
+//				EngineVersion:         pulumi.StringRef("8.0"),
+//				InstanceChargeType:    pulumi.StringRef("PostPaid"),
+//				Category:              pulumi.StringRef("HighAvailability"),
+//				DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String("terraform-example"),
+//				CidrBlock: pulumi.String("172.16.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+//				VpcId:       exampleNetwork.ID(),
+//				CidrBlock:   pulumi.String("172.16.0.0/24"),
+//				ZoneId:      pulumi.String(example.Zones[0].Id),
+//				VswitchName: pulumi.String("terraform-example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleInstance, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
+//				Engine:                  pulumi.String("MySQL"),
+//				EngineVersion:           pulumi.String("8.0"),
+//				InstanceType:            pulumi.String("mysql.x2.large.2c"),
+//				InstanceStorage:         pulumi.Int(20),
+//				InstanceChargeType:      pulumi.String("Postpaid"),
+//				InstanceName:            pulumi.String("terraform-example"),
+//				VswitchId:               exampleSwitch.ID(),
+//				DbInstanceStorageType:   pulumi.String("cloud_essd"),
+//				SqlCollectorStatus:      pulumi.String("Enabled"),
+//				SqlCollectorConfigValue: pulumi.Int(30),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = rds.NewRdsBackup(ctx, "example", &rds.RdsBackupArgs{
-//				DbInstanceId: example.ID(),
+//				DbInstanceId:    exampleInstance.ID(),
+//				BackupMethod:    pulumi.String("Snapshot"),
+//				RemoveFromState: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -71,8 +104,10 @@ import (
 type RdsBackup struct {
 	pulumi.CustomResourceState
 
-	// The backup set ID.
+	// (String) The backup set ID.
 	BackupId pulumi.StringOutput `pulumi:"backupId"`
+	// (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+	BackupJobId pulumi.StringOutput `pulumi:"backupJobId"`
 	// The backup type. Valid values:
 	// * `Logical`: logical backup (supported only for MySQL)
 	// * `Physical`: physical backup (supported for MySQL, SQL Server, and PostgreSQL)
@@ -84,7 +119,7 @@ type RdsBackup struct {
 	//
 	// > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
 	BackupMethod pulumi.StringOutput `pulumi:"backupMethod"`
-	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	BackupRetentionPeriod pulumi.IntPtrOutput `pulumi:"backupRetentionPeriod"`
@@ -102,11 +137,103 @@ type RdsBackup struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	DbName pulumi.StringPtrOutput `pulumi:"dbName"`
+	// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+	//
+	// > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+	//
+	// > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+	//
+	// > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+	//
+	// SQL Server single-database physical full backup with a retention period and an extended expire time:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/rds"
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		example, err := rds.GetZones(ctx, &rds.GetZonesArgs{
+	// 			Engine:                pulumi.StringRef("SQLServer"),
+	// 			EngineVersion:         pulumi.StringRef("2019_ent"),
+	// 			InstanceChargeType:    pulumi.StringRef("PostPaid"),
+	// 			Category:              pulumi.StringRef("AlwaysOn"),
+	// 			DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+	// 		}, nil)
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+	// 			VpcName:   pulumi.String("terraform-example"),
+	// 			CidrBlock: pulumi.String("172.16.0.0/16"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+	// 			VpcId:       exampleNetwork.ID(),
+	// 			CidrBlock:   pulumi.String("172.16.0.0/24"),
+	// 			ZoneId:      pulumi.String(example.Zones[0].Id),
+	// 			VswitchName: pulumi.String("terraform-example"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleInstance, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
+	// 			Engine:                  pulumi.String("SQLServer"),
+	// 			EngineVersion:           pulumi.String("2019_ent"),
+	// 			DbInstanceStorageType:   pulumi.String("cloud_essd"),
+	// 			InstanceType:            pulumi.String("mssql.x4.medium.e2"),
+	// 			InstanceStorage:         pulumi.Int(20),
+	// 			VswitchId:               exampleSwitch.ID(),
+	// 			InstanceName:            pulumi.String("terraform-example"),
+	// 			Category:                pulumi.String("AlwaysOn"),
+	// 			SqlCollectorStatus:      pulumi.String("Enabled"),
+	// 			SqlCollectorConfigValue: pulumi.Int(30),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleDatabase, err := rds.NewDatabase(ctx, "example", &rds.DatabaseArgs{
+	// 			InstanceId:   exampleInstance.ID(),
+	// 			DataBaseName: pulumi.String("exampledb"),
+	// 			CharacterSet: pulumi.String("Chinese_PRC_CI_AS"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		// expect_expire_time only extends the expire time: the new point must be
+	// 		// later than the current expire time and no more than 730 days beyond it.
+	// 		// Use a fixed UTC time point inside that window; timestamp()-based
+	// 		// expressions change on every plan and never converge.
+	// 		_, err = rds.NewRdsBackup(ctx, "example", &rds.RdsBackupArgs{
+	// 			DbInstanceId:          exampleInstance.ID(),
+	// 			BackupStrategy:        pulumi.String("db"),
+	// 			BackupMethod:          pulumi.String("Physical"),
+	// 			BackupType:            pulumi.String("FullBackup"),
+	// 			BackupRetentionPeriod: pulumi.Int(7),
+	// 			DbName:                exampleDatabase.DataBaseName,
+	// 			ExpectExpireTime:      pulumi.String("2028-11-01T00:00Z"),
+	// 			RemoveFromState:       pulumi.Bool(true),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	ExpectExpireTime pulumi.StringOutput `pulumi:"expectExpireTime"`
 	// Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
 	RemoveFromState pulumi.BoolPtrOutput `pulumi:"removeFromState"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Indicates whether the backup can be deleted.
+	// (String) Indicates whether the backup can be deleted.
 	StoreStatus pulumi.StringOutput `pulumi:"storeStatus"`
 }
 
@@ -143,8 +270,10 @@ func GetRdsBackup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RdsBackup resources.
 type rdsBackupState struct {
-	// The backup set ID.
+	// (String) The backup set ID.
 	BackupId *string `pulumi:"backupId"`
+	// (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+	BackupJobId *string `pulumi:"backupJobId"`
 	// The backup type. Valid values:
 	// * `Logical`: logical backup (supported only for MySQL)
 	// * `Physical`: physical backup (supported for MySQL, SQL Server, and PostgreSQL)
@@ -156,7 +285,7 @@ type rdsBackupState struct {
 	//
 	// > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
 	BackupMethod *string `pulumi:"backupMethod"`
-	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
@@ -174,17 +303,111 @@ type rdsBackupState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	DbName *string `pulumi:"dbName"`
+	// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+	//
+	// > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+	//
+	// > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+	//
+	// > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+	//
+	// SQL Server single-database physical full backup with a retention period and an extended expire time:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/rds"
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		example, err := rds.GetZones(ctx, &rds.GetZonesArgs{
+	// 			Engine:                pulumi.StringRef("SQLServer"),
+	// 			EngineVersion:         pulumi.StringRef("2019_ent"),
+	// 			InstanceChargeType:    pulumi.StringRef("PostPaid"),
+	// 			Category:              pulumi.StringRef("AlwaysOn"),
+	// 			DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+	// 		}, nil)
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+	// 			VpcName:   pulumi.String("terraform-example"),
+	// 			CidrBlock: pulumi.String("172.16.0.0/16"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+	// 			VpcId:       exampleNetwork.ID(),
+	// 			CidrBlock:   pulumi.String("172.16.0.0/24"),
+	// 			ZoneId:      pulumi.String(example.Zones[0].Id),
+	// 			VswitchName: pulumi.String("terraform-example"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleInstance, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
+	// 			Engine:                  pulumi.String("SQLServer"),
+	// 			EngineVersion:           pulumi.String("2019_ent"),
+	// 			DbInstanceStorageType:   pulumi.String("cloud_essd"),
+	// 			InstanceType:            pulumi.String("mssql.x4.medium.e2"),
+	// 			InstanceStorage:         pulumi.Int(20),
+	// 			VswitchId:               exampleSwitch.ID(),
+	// 			InstanceName:            pulumi.String("terraform-example"),
+	// 			Category:                pulumi.String("AlwaysOn"),
+	// 			SqlCollectorStatus:      pulumi.String("Enabled"),
+	// 			SqlCollectorConfigValue: pulumi.Int(30),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleDatabase, err := rds.NewDatabase(ctx, "example", &rds.DatabaseArgs{
+	// 			InstanceId:   exampleInstance.ID(),
+	// 			DataBaseName: pulumi.String("exampledb"),
+	// 			CharacterSet: pulumi.String("Chinese_PRC_CI_AS"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		// expect_expire_time only extends the expire time: the new point must be
+	// 		// later than the current expire time and no more than 730 days beyond it.
+	// 		// Use a fixed UTC time point inside that window; timestamp()-based
+	// 		// expressions change on every plan and never converge.
+	// 		_, err = rds.NewRdsBackup(ctx, "example", &rds.RdsBackupArgs{
+	// 			DbInstanceId:          exampleInstance.ID(),
+	// 			BackupStrategy:        pulumi.String("db"),
+	// 			BackupMethod:          pulumi.String("Physical"),
+	// 			BackupType:            pulumi.String("FullBackup"),
+	// 			BackupRetentionPeriod: pulumi.Int(7),
+	// 			DbName:                exampleDatabase.DataBaseName,
+	// 			ExpectExpireTime:      pulumi.String("2028-11-01T00:00Z"),
+	// 			RemoveFromState:       pulumi.Bool(true),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	ExpectExpireTime *string `pulumi:"expectExpireTime"`
 	// Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
 	RemoveFromState *bool `pulumi:"removeFromState"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// Indicates whether the backup can be deleted.
+	// (String) Indicates whether the backup can be deleted.
 	StoreStatus *string `pulumi:"storeStatus"`
 }
 
 type RdsBackupState struct {
-	// The backup set ID.
+	// (String) The backup set ID.
 	BackupId pulumi.StringPtrInput
+	// (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+	BackupJobId pulumi.StringPtrInput
 	// The backup type. Valid values:
 	// * `Logical`: logical backup (supported only for MySQL)
 	// * `Physical`: physical backup (supported for MySQL, SQL Server, and PostgreSQL)
@@ -196,7 +419,7 @@ type RdsBackupState struct {
 	//
 	// > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
 	BackupMethod pulumi.StringPtrInput
-	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	BackupRetentionPeriod pulumi.IntPtrInput
@@ -214,11 +437,103 @@ type RdsBackupState struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	DbName pulumi.StringPtrInput
+	// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+	//
+	// > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+	//
+	// > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+	//
+	// > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+	//
+	// SQL Server single-database physical full backup with a retention period and an extended expire time:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/rds"
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		example, err := rds.GetZones(ctx, &rds.GetZonesArgs{
+	// 			Engine:                pulumi.StringRef("SQLServer"),
+	// 			EngineVersion:         pulumi.StringRef("2019_ent"),
+	// 			InstanceChargeType:    pulumi.StringRef("PostPaid"),
+	// 			Category:              pulumi.StringRef("AlwaysOn"),
+	// 			DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+	// 		}, nil)
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+	// 			VpcName:   pulumi.String("terraform-example"),
+	// 			CidrBlock: pulumi.String("172.16.0.0/16"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+	// 			VpcId:       exampleNetwork.ID(),
+	// 			CidrBlock:   pulumi.String("172.16.0.0/24"),
+	// 			ZoneId:      pulumi.String(example.Zones[0].Id),
+	// 			VswitchName: pulumi.String("terraform-example"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleInstance, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
+	// 			Engine:                  pulumi.String("SQLServer"),
+	// 			EngineVersion:           pulumi.String("2019_ent"),
+	// 			DbInstanceStorageType:   pulumi.String("cloud_essd"),
+	// 			InstanceType:            pulumi.String("mssql.x4.medium.e2"),
+	// 			InstanceStorage:         pulumi.Int(20),
+	// 			VswitchId:               exampleSwitch.ID(),
+	// 			InstanceName:            pulumi.String("terraform-example"),
+	// 			Category:                pulumi.String("AlwaysOn"),
+	// 			SqlCollectorStatus:      pulumi.String("Enabled"),
+	// 			SqlCollectorConfigValue: pulumi.Int(30),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleDatabase, err := rds.NewDatabase(ctx, "example", &rds.DatabaseArgs{
+	// 			InstanceId:   exampleInstance.ID(),
+	// 			DataBaseName: pulumi.String("exampledb"),
+	// 			CharacterSet: pulumi.String("Chinese_PRC_CI_AS"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		// expect_expire_time only extends the expire time: the new point must be
+	// 		// later than the current expire time and no more than 730 days beyond it.
+	// 		// Use a fixed UTC time point inside that window; timestamp()-based
+	// 		// expressions change on every plan and never converge.
+	// 		_, err = rds.NewRdsBackup(ctx, "example", &rds.RdsBackupArgs{
+	// 			DbInstanceId:          exampleInstance.ID(),
+	// 			BackupStrategy:        pulumi.String("db"),
+	// 			BackupMethod:          pulumi.String("Physical"),
+	// 			BackupType:            pulumi.String("FullBackup"),
+	// 			BackupRetentionPeriod: pulumi.Int(7),
+	// 			DbName:                exampleDatabase.DataBaseName,
+	// 			ExpectExpireTime:      pulumi.String("2028-11-01T00:00Z"),
+	// 			RemoveFromState:       pulumi.Bool(true),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	ExpectExpireTime pulumi.StringPtrInput
 	// Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
 	RemoveFromState pulumi.BoolPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
-	// Indicates whether the backup can be deleted.
+	// (String) Indicates whether the backup can be deleted.
 	StoreStatus pulumi.StringPtrInput
 }
 
@@ -244,7 +559,7 @@ type rdsBackupArgs struct {
 	//
 	// > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
 	BackupMethod *string `pulumi:"backupMethod"`
-	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
@@ -262,6 +577,98 @@ type rdsBackupArgs struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	DbName *string `pulumi:"dbName"`
+	// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+	//
+	// > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+	//
+	// > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+	//
+	// > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+	//
+	// SQL Server single-database physical full backup with a retention period and an extended expire time:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/rds"
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		example, err := rds.GetZones(ctx, &rds.GetZonesArgs{
+	// 			Engine:                pulumi.StringRef("SQLServer"),
+	// 			EngineVersion:         pulumi.StringRef("2019_ent"),
+	// 			InstanceChargeType:    pulumi.StringRef("PostPaid"),
+	// 			Category:              pulumi.StringRef("AlwaysOn"),
+	// 			DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+	// 		}, nil)
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+	// 			VpcName:   pulumi.String("terraform-example"),
+	// 			CidrBlock: pulumi.String("172.16.0.0/16"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+	// 			VpcId:       exampleNetwork.ID(),
+	// 			CidrBlock:   pulumi.String("172.16.0.0/24"),
+	// 			ZoneId:      pulumi.String(example.Zones[0].Id),
+	// 			VswitchName: pulumi.String("terraform-example"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleInstance, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
+	// 			Engine:                  pulumi.String("SQLServer"),
+	// 			EngineVersion:           pulumi.String("2019_ent"),
+	// 			DbInstanceStorageType:   pulumi.String("cloud_essd"),
+	// 			InstanceType:            pulumi.String("mssql.x4.medium.e2"),
+	// 			InstanceStorage:         pulumi.Int(20),
+	// 			VswitchId:               exampleSwitch.ID(),
+	// 			InstanceName:            pulumi.String("terraform-example"),
+	// 			Category:                pulumi.String("AlwaysOn"),
+	// 			SqlCollectorStatus:      pulumi.String("Enabled"),
+	// 			SqlCollectorConfigValue: pulumi.Int(30),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleDatabase, err := rds.NewDatabase(ctx, "example", &rds.DatabaseArgs{
+	// 			InstanceId:   exampleInstance.ID(),
+	// 			DataBaseName: pulumi.String("exampledb"),
+	// 			CharacterSet: pulumi.String("Chinese_PRC_CI_AS"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		// expect_expire_time only extends the expire time: the new point must be
+	// 		// later than the current expire time and no more than 730 days beyond it.
+	// 		// Use a fixed UTC time point inside that window; timestamp()-based
+	// 		// expressions change on every plan and never converge.
+	// 		_, err = rds.NewRdsBackup(ctx, "example", &rds.RdsBackupArgs{
+	// 			DbInstanceId:          exampleInstance.ID(),
+	// 			BackupStrategy:        pulumi.String("db"),
+	// 			BackupMethod:          pulumi.String("Physical"),
+	// 			BackupType:            pulumi.String("FullBackup"),
+	// 			BackupRetentionPeriod: pulumi.Int(7),
+	// 			DbName:                exampleDatabase.DataBaseName,
+	// 			ExpectExpireTime:      pulumi.String("2028-11-01T00:00Z"),
+	// 			RemoveFromState:       pulumi.Bool(true),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	ExpectExpireTime *string `pulumi:"expectExpireTime"`
 	// Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
 	RemoveFromState *bool `pulumi:"removeFromState"`
 }
@@ -279,7 +686,7 @@ type RdsBackupArgs struct {
 	//
 	// > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
 	BackupMethod pulumi.StringPtrInput
-	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+	// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	BackupRetentionPeriod pulumi.IntPtrInput
@@ -297,6 +704,98 @@ type RdsBackupArgs struct {
 	//
 	// > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 	DbName pulumi.StringPtrInput
+	// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+	//
+	// > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+	//
+	// > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+	//
+	// > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+	//
+	// SQL Server single-database physical full backup with a retention period and an extended expire time:
+	//
+	// ```go
+	// package main
+	//
+	// import (
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/rds"
+	// 	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+	// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	// )
+	//
+	// func main() {
+	// 	pulumi.Run(func(ctx *pulumi.Context) error {
+	// 		example, err := rds.GetZones(ctx, &rds.GetZonesArgs{
+	// 			Engine:                pulumi.StringRef("SQLServer"),
+	// 			EngineVersion:         pulumi.StringRef("2019_ent"),
+	// 			InstanceChargeType:    pulumi.StringRef("PostPaid"),
+	// 			Category:              pulumi.StringRef("AlwaysOn"),
+	// 			DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+	// 		}, nil)
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+	// 			VpcName:   pulumi.String("terraform-example"),
+	// 			CidrBlock: pulumi.String("172.16.0.0/16"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+	// 			VpcId:       exampleNetwork.ID(),
+	// 			CidrBlock:   pulumi.String("172.16.0.0/24"),
+	// 			ZoneId:      pulumi.String(example.Zones[0].Id),
+	// 			VswitchName: pulumi.String("terraform-example"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleInstance, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
+	// 			Engine:                  pulumi.String("SQLServer"),
+	// 			EngineVersion:           pulumi.String("2019_ent"),
+	// 			DbInstanceStorageType:   pulumi.String("cloud_essd"),
+	// 			InstanceType:            pulumi.String("mssql.x4.medium.e2"),
+	// 			InstanceStorage:         pulumi.Int(20),
+	// 			VswitchId:               exampleSwitch.ID(),
+	// 			InstanceName:            pulumi.String("terraform-example"),
+	// 			Category:                pulumi.String("AlwaysOn"),
+	// 			SqlCollectorStatus:      pulumi.String("Enabled"),
+	// 			SqlCollectorConfigValue: pulumi.Int(30),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		exampleDatabase, err := rds.NewDatabase(ctx, "example", &rds.DatabaseArgs{
+	// 			InstanceId:   exampleInstance.ID(),
+	// 			DataBaseName: pulumi.String("exampledb"),
+	// 			CharacterSet: pulumi.String("Chinese_PRC_CI_AS"),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		// expect_expire_time only extends the expire time: the new point must be
+	// 		// later than the current expire time and no more than 730 days beyond it.
+	// 		// Use a fixed UTC time point inside that window; timestamp()-based
+	// 		// expressions change on every plan and never converge.
+	// 		_, err = rds.NewRdsBackup(ctx, "example", &rds.RdsBackupArgs{
+	// 			DbInstanceId:          exampleInstance.ID(),
+	// 			BackupStrategy:        pulumi.String("db"),
+	// 			BackupMethod:          pulumi.String("Physical"),
+	// 			BackupType:            pulumi.String("FullBackup"),
+	// 			BackupRetentionPeriod: pulumi.Int(7),
+	// 			DbName:                exampleDatabase.DataBaseName,
+	// 			ExpectExpireTime:      pulumi.String("2028-11-01T00:00Z"),
+	// 			RemoveFromState:       pulumi.Bool(true),
+	// 		})
+	// 		if err != nil {
+	// 			return err
+	// 		}
+	// 		return nil
+	// 	})
+	// }
+	// ```
+	ExpectExpireTime pulumi.StringPtrInput
 	// Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
 	RemoveFromState pulumi.BoolPtrInput
 }
@@ -388,9 +887,14 @@ func (o RdsBackupOutput) ToRdsBackupOutputWithContext(ctx context.Context) RdsBa
 	return o
 }
 
-// The backup set ID.
+// (String) The backup set ID.
 func (o RdsBackupOutput) BackupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsBackup) pulumi.StringOutput { return v.BackupId }).(pulumi.StringOutput)
+}
+
+// (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+func (o RdsBackupOutput) BackupJobId() pulumi.StringOutput {
+	return o.ApplyT(func(v *RdsBackup) pulumi.StringOutput { return v.BackupJobId }).(pulumi.StringOutput)
 }
 
 // The backup type. Valid values:
@@ -407,7 +911,7 @@ func (o RdsBackupOutput) BackupMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsBackup) pulumi.StringOutput { return v.BackupMethod }).(pulumi.StringOutput)
 }
 
-// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+// When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 //
 // > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
 func (o RdsBackupOutput) BackupRetentionPeriod() pulumi.IntPtrOutput {
@@ -440,17 +944,115 @@ func (o RdsBackupOutput) DbName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RdsBackup) pulumi.StringPtrOutput { return v.DbName }).(pulumi.StringPtrOutput)
 }
 
+// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backupRetentionPeriod`.
+//
+// > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backupRetentionPeriod` to be set. The provider rejects `expectExpireTime` at plan time when `backupRetentionPeriod` is not set.
+//
+// > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+//
+// > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+//
+// SQL Server single-database physical full backup with a retention period and an extended expire time:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/rds"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := rds.GetZones(ctx, &rds.GetZonesArgs{
+//				Engine:                pulumi.StringRef("SQLServer"),
+//				EngineVersion:         pulumi.StringRef("2019_ent"),
+//				InstanceChargeType:    pulumi.StringRef("PostPaid"),
+//				Category:              pulumi.StringRef("AlwaysOn"),
+//				DbInstanceStorageType: pulumi.StringRef("cloud_essd"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String("terraform-example"),
+//				CidrBlock: pulumi.String("172.16.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+//				VpcId:       exampleNetwork.ID(),
+//				CidrBlock:   pulumi.String("172.16.0.0/24"),
+//				ZoneId:      pulumi.String(example.Zones[0].Id),
+//				VswitchName: pulumi.String("terraform-example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleInstance, err := rds.NewInstance(ctx, "example", &rds.InstanceArgs{
+//				Engine:                  pulumi.String("SQLServer"),
+//				EngineVersion:           pulumi.String("2019_ent"),
+//				DbInstanceStorageType:   pulumi.String("cloud_essd"),
+//				InstanceType:            pulumi.String("mssql.x4.medium.e2"),
+//				InstanceStorage:         pulumi.Int(20),
+//				VswitchId:               exampleSwitch.ID(),
+//				InstanceName:            pulumi.String("terraform-example"),
+//				Category:                pulumi.String("AlwaysOn"),
+//				SqlCollectorStatus:      pulumi.String("Enabled"),
+//				SqlCollectorConfigValue: pulumi.Int(30),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleDatabase, err := rds.NewDatabase(ctx, "example", &rds.DatabaseArgs{
+//				InstanceId:   exampleInstance.ID(),
+//				DataBaseName: pulumi.String("exampledb"),
+//				CharacterSet: pulumi.String("Chinese_PRC_CI_AS"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// expect_expire_time only extends the expire time: the new point must be
+//			// later than the current expire time and no more than 730 days beyond it.
+//			// Use a fixed UTC time point inside that window; timestamp()-based
+//			// expressions change on every plan and never converge.
+//			_, err = rds.NewRdsBackup(ctx, "example", &rds.RdsBackupArgs{
+//				DbInstanceId:          exampleInstance.ID(),
+//				BackupStrategy:        pulumi.String("db"),
+//				BackupMethod:          pulumi.String("Physical"),
+//				BackupType:            pulumi.String("FullBackup"),
+//				BackupRetentionPeriod: pulumi.Int(7),
+//				DbName:                exampleDatabase.DataBaseName,
+//				ExpectExpireTime:      pulumi.String("2028-11-01T00:00Z"),
+//				RemoveFromState:       pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+func (o RdsBackupOutput) ExpectExpireTime() pulumi.StringOutput {
+	return o.ApplyT(func(v *RdsBackup) pulumi.StringOutput { return v.ExpectExpireTime }).(pulumi.StringOutput)
+}
+
 // Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
 func (o RdsBackupOutput) RemoveFromState() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RdsBackup) pulumi.BoolPtrOutput { return v.RemoveFromState }).(pulumi.BoolPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o RdsBackupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsBackup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Indicates whether the backup can be deleted.
+// (String) Indicates whether the backup can be deleted.
 func (o RdsBackupOutput) StoreStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsBackup) pulumi.StringOutput { return v.StoreStatus }).(pulumi.StringOutput)
 }

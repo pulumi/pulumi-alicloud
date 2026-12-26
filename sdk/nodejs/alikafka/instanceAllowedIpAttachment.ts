@@ -112,7 +112,9 @@ export class InstanceAllowedIpAttachment extends pulumi.CustomResource {
      */
     declare public readonly allowedIp: pulumi.Output<string>;
     /**
-     * The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+     * The type of the whitelist. Valid Value: `vpc`, `internet`.
+     *
+     * > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
      */
     declare public readonly allowedType: pulumi.Output<string>;
     /**
@@ -120,7 +122,10 @@ export class InstanceAllowedIpAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+     * The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+     *
+     * > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+     *
      * - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
      * - `9093/9093`: The port range for access from the Internet.
      * - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -178,7 +183,9 @@ export interface InstanceAllowedIpAttachmentState {
      */
     allowedIp?: pulumi.Input<string | undefined>;
     /**
-     * The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+     * The type of the whitelist. Valid Value: `vpc`, `internet`.
+     *
+     * > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
      */
     allowedType?: pulumi.Input<string | undefined>;
     /**
@@ -186,7 +193,10 @@ export interface InstanceAllowedIpAttachmentState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+     * The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+     *
+     * > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+     *
      * - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
      * - `9093/9093`: The port range for access from the Internet.
      * - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -204,7 +214,9 @@ export interface InstanceAllowedIpAttachmentArgs {
      */
     allowedIp: pulumi.Input<string>;
     /**
-     * The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+     * The type of the whitelist. Valid Value: `vpc`, `internet`.
+     *
+     * > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
      */
     allowedType: pulumi.Input<string>;
     /**
@@ -212,7 +224,10 @@ export interface InstanceAllowedIpAttachmentArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+     * The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+     *
+     * > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+     *
      * - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
      * - `9093/9093`: The port range for access from the Internet.
      * - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.

@@ -336,14 +336,14 @@ public class PcaCertificate extends com.pulumi.resources.CustomResource {
         return this.state;
     }
     /**
-     * The current CA status.
+     * (String) The current CA status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The current CA status.
+     * @return (String) The current CA status.
      * 
      */
     public Output<String> status() {

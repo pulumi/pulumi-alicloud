@@ -16,14 +16,14 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     public static final BackupPolicyArgs Empty = new BackupPolicyArgs();
 
     /**
-     * Backup retention time.
+     * Backup retention period in `days` (`BackupRetentionPeriod`).
      * 
      */
     @Import(name="backupRetentionPeriod", required=true)
     private Output<Integer> backupRetentionPeriod;
 
     /**
-     * @return Backup retention time.
+     * @return Backup retention period in `days` (`BackupRetentionPeriod`).
      * 
      */
     public Output<Integer> backupRetentionPeriod() {
@@ -46,14 +46,28 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backup period.
+     * The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     @Import(name="preferredBackupPeriod", required=true)
     private Output<String> preferredBackupPeriod;
 
     /**
-     * @return Backup period.
+     * @return The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      * 
      */
     public Output<String> preferredBackupPeriod() {
@@ -103,7 +117,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod Backup retention time.
+         * @param backupRetentionPeriod Backup retention period in `days` (`BackupRetentionPeriod`).
          * 
          * @return builder
          * 
@@ -114,7 +128,7 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod Backup retention time.
+         * @param backupRetentionPeriod Backup retention period in `days` (`BackupRetentionPeriod`).
          * 
          * @return builder
          * 
@@ -145,7 +159,14 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriod Backup period.
+         * @param preferredBackupPeriod The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+         * - `Monday`: Monday.
+         * - `Tuesday`: Tuesday.
+         * - `Wednesday`: Wednesday.
+         * - `Thursday`: Thursday.
+         * - `Friday`: Friday.
+         * - `Saturday`: Saturday.
+         * - `Sunday`: Sunday.
          * 
          * @return builder
          * 
@@ -156,7 +177,14 @@ public final class BackupPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriod Backup period.
+         * @param preferredBackupPeriod The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+         * - `Monday`: Monday.
+         * - `Tuesday`: Tuesday.
+         * - `Wednesday`: Wednesday.
+         * - `Thursday`: Thursday.
+         * - `Friday`: Friday.
+         * - `Saturday`: Saturday.
+         * - `Sunday`: Sunday.
          * 
          * @return builder
          * 

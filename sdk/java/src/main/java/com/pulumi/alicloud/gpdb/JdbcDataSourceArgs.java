@@ -47,14 +47,14 @@ public final class JdbcDataSourceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      * 
      */
     @Import(name="dataSourceType")
     private @Nullable Output<String> dataSourceType;
 
     /**
-     * @return Data Source Type
+     * @return The data source type. Supported values:
      * 
      */
     public Optional<Output<String>> dataSourceType() {
@@ -194,7 +194,7 @@ public final class JdbcDataSourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class JdbcDataSourceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 

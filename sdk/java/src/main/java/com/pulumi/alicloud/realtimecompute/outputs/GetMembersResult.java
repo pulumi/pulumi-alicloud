@@ -21,18 +21,18 @@ public final class GetMembersResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Members. Each element contains the following attributes:
+     * @return A list of Members.
      * 
      */
     private List<GetMembersMember> members;
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     private String namespace;
     private @Nullable String outputFile;
     /**
-     * @return The workspace ID.
+     * @return (String) The workspace ID.
      * 
      */
     private String resourceId;
@@ -49,14 +49,14 @@ public final class GetMembersResult {
         return this.ids;
     }
     /**
-     * @return A list of Members. Each element contains the following attributes:
+     * @return A list of Members.
      * 
      */
     public List<GetMembersMember> members() {
         return this.members;
     }
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     public String namespace() {
@@ -66,7 +66,7 @@ public final class GetMembersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The workspace ID.
+     * @return (String) The workspace ID.
      * 
      */
     public String resourceId() {

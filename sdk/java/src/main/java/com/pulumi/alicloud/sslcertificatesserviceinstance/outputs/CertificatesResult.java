@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CertificatesResult {
     /**
-     * @return The source of the certificate.
+     * @return (String) The source of the certificate.
      * 
      */
     private @Nullable String certificateSource;
     /**
-     * @return The status of the certificate.
+     * @return (String) The status of the certificate.
      * 
      */
     private @Nullable String certificateStatus;
     /**
-     * @return A list of Instance Certificate Entries. Each element contains the following attributes:
+     * @return A list of Instance Certificate Entries.
      * 
      */
     private List<CertificatesCertificate> certificates;
@@ -35,12 +35,12 @@ public final class CertificatesResult {
      */
     private String id;
     /**
-     * @return A list of Instance Certificate IDs.
+     * @return (List) A list of Instance Certificate IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The ID of the certificate instance that issued this certificate.
+     * @return (String) The ID of the certificate instance that issued this certificate.
      * 
      */
     private @Nullable String instanceId;
@@ -48,21 +48,21 @@ public final class CertificatesResult {
 
     private CertificatesResult() {}
     /**
-     * @return The source of the certificate.
+     * @return (String) The source of the certificate.
      * 
      */
     public Optional<String> certificateSource() {
         return Optional.ofNullable(this.certificateSource);
     }
     /**
-     * @return The status of the certificate.
+     * @return (String) The status of the certificate.
      * 
      */
     public Optional<String> certificateStatus() {
         return Optional.ofNullable(this.certificateStatus);
     }
     /**
-     * @return A list of Instance Certificate Entries. Each element contains the following attributes:
+     * @return A list of Instance Certificate Entries.
      * 
      */
     public List<CertificatesCertificate> certificates() {
@@ -76,14 +76,14 @@ public final class CertificatesResult {
         return this.id;
     }
     /**
-     * @return A list of Instance Certificate IDs.
+     * @return (List) A list of Instance Certificate IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The ID of the certificate instance that issued this certificate.
+     * @return (String) The ID of the certificate instance that issued this certificate.
      * 
      */
     public Optional<String> instanceId() {

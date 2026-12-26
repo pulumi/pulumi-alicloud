@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// &gt; **NOTE:** Available since v1.120.0.
     /// 
+    /// &gt; **NOTE:** During ordinary refreshes, the `SecurityOptions` block is read back into state only when it is already present in state (for example after it was configured). Managing a template created without `SecurityOptions` does not add this block to state, so plans that do not update the template leave out-of-band `SecurityOptions` values untouched. Import restores the block and its public `TrustedSystemMode` value when the remote object contains readable security options, but never restores the unreadable `EnableSecureBoot` value. Creating a new version (for example by changing another versioned argument) is a full snapshot that does not carry out-of-band `SecurityOptions`, so those values are cleared by such an update. Declaring `SecurityOptions` for an imported template creates a new version, or replaces the template when `EnableSecureBoot` changes.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -32,11 +34,6 @@ namespace Pulumi.AliCloud.Ecs
     ///     {
     ///         AvailableDiskCategory = "cloud_efficiency",
     ///         AvailableResourceCreation = "VSwitch",
-    ///     });
-    /// 
-    ///     var defaultGetInstanceTypes = AliCloud.Ecs.GetInstanceTypes.Invoke(new()
-    ///     {
-    ///         AvailabilityZone = @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
     ///     });
     /// 
     ///     var defaultGetImages = AliCloud.Ecs.GetImages.Invoke(new()
@@ -73,7 +70,7 @@ namespace Pulumi.AliCloud.Ecs
     ///         HostName = "terraform-example",
     ///         InstanceChargeType = "PrePaid",
     ///         InstanceName = "terraform-example",
-    ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
+    ///         InstanceType = "ecs.s6-c1m1.small",
     ///         InternetChargeType = "PayByBandwidth",
     ///         InternetMaxBandwidthIn = 5,
     ///         InternetMaxBandwidthOut = 5,
@@ -167,7 +164,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The auto-renewal period of the instance. Valid values when `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        /// The auto-renewal period of the instance. Valid values when `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int> AutoRenewPeriod { get; private set; } = null!;
@@ -179,7 +176,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableArray<Outputs.EcsLaunchTemplateDataDisk>> DataDisks { get; private set; } = null!;
 
         /// <summary>
-        /// The version number of the default launch template version. Default to 1. It is conflict with `UpdateDefaultVersionNumber`.
+        /// The version number of the default launch template version. Default to `1`. It is conflict with `UpdateDefaultVersionNumber`.
         /// </summary>
         [Output("defaultVersionNumber")]
         public Output<int> DefaultVersionNumber { get; private set; } = null!;
@@ -212,7 +209,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Whether to enable access to instance metadata. Valid values:
         /// - enabled: Enabled.
         /// - disabled: Disabled.
-        ///   **NOTE:** From version 1.260.0, `HttpEndpoint` can be modified.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.0, `HttpEndpoint` can be modified.
         /// </summary>
         [Output("httpEndpoint")]
         public Output<string> HttpEndpoint { get; private set; } = null!;
@@ -229,7 +227,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
         /// - optional: Not mandatory.
         /// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-        ///   **NOTE:** From version 1.260.0, `HttpTokens` can be modified.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.0, `HttpTokens` can be modified.
         /// </summary>
         [Output("httpTokens")]
         public Output<string> HttpTokens { get; private set; } = null!;
@@ -247,7 +246,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<Outputs.EcsLaunchTemplateImageOptions> ImageOptions { get; private set; } = null!;
 
         /// <summary>
-        /// Mirror source. Valid values: `System`, `Self`, `Others`, `Marketplace`, `""`. Default to: `""`.
+        /// Mirror source. Valid values: `Marketplace`, `Others`, `Self`, `System`. Default to: `""`.
         /// </summary>
         [Output("imageOwnerAlias")]
         public Output<string?> ImageOwnerAlias { get; private set; } = null!;
@@ -265,7 +264,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// Instance type. For more information, call ResourceAlicloudInstances to obtain the latest instance type list.
+        /// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         /// </summary>
         [Output("instanceType")]
         public Output<string?> InstanceType { get; private set; } = null!;
@@ -303,7 +302,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> KeyPairName { get; private set; } = null!;
 
         /// <summary>
-        /// The latest version number of the launch template.
+        /// (Int) The latest version number of the launch template.
         /// </summary>
         [Output("latestVersionNumber")]
         public Output<int> LatestVersionNumber { get; private set; } = null!;
@@ -390,6 +389,12 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
 
         /// <summary>
+        /// The security options of the instance. See `SecurityOptions` below.
+        /// </summary>
+        [Output("securityOptions")]
+        public Output<Outputs.EcsLaunchTemplateSecurityOptions?> SecurityOptions { get; private set; } = null!;
+
+        /// <summary>
         /// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
         /// </summary>
         [Output("spotDuration")]
@@ -414,14 +419,14 @@ namespace Pulumi.AliCloud.Ecs
         public Output<Outputs.EcsLaunchTemplateSystemDisk> SystemDisk { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. Valid values: `All`, `Cloud`, `EphemeralSsd`, `CloudEssd`, `CloudEfficiency`, `CloudSsd`, `LocalDisk`. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Output("systemDiskCategory")]
         [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<string> SystemDiskCategory { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Output("systemDiskDescription")]
         [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
@@ -435,7 +440,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> SystemDiskName { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Output("systemDiskSize")]
         [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
@@ -468,13 +473,13 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool?> UpdateDefaultVersionNumber { get; private set; } = null!;
 
         /// <summary>
-        /// The User Data.
+        /// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `Userdata`, which has been deprecated from version 1.120.0; use `UserData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
         /// </summary>
         [Output("userData")]
         public Output<string> UserData { get; private set; } = null!;
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `UserData` instead.
+        /// It has been deprecated from version 1.120.0, and use field `UserData` instead. This parameter conflicts with `UserData`.
         /// </summary>
         [Output("userdata")]
         [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
@@ -563,7 +568,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto-renewal period of the instance. Valid values when `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        /// The auto-renewal period of the instance. Valid values when `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -581,7 +586,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The version number of the default launch template version. Default to 1. It is conflict with `UpdateDefaultVersionNumber`.
+        /// The version number of the default launch template version. Default to `1`. It is conflict with `UpdateDefaultVersionNumber`.
         /// </summary>
         [Input("defaultVersionNumber")]
         public Input<int>? DefaultVersionNumber { get; set; }
@@ -614,7 +619,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Whether to enable access to instance metadata. Valid values:
         /// - enabled: Enabled.
         /// - disabled: Disabled.
-        ///   **NOTE:** From version 1.260.0, `HttpEndpoint` can be modified.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.0, `HttpEndpoint` can be modified.
         /// </summary>
         [Input("httpEndpoint")]
         public Input<string>? HttpEndpoint { get; set; }
@@ -631,7 +637,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
         /// - optional: Not mandatory.
         /// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-        ///   **NOTE:** From version 1.260.0, `HttpTokens` can be modified.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.0, `HttpTokens` can be modified.
         /// </summary>
         [Input("httpTokens")]
         public Input<string>? HttpTokens { get; set; }
@@ -649,7 +656,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<Inputs.EcsLaunchTemplateImageOptionsArgs>? ImageOptions { get; set; }
 
         /// <summary>
-        /// Mirror source. Valid values: `System`, `Self`, `Others`, `Marketplace`, `""`. Default to: `""`.
+        /// Mirror source. Valid values: `Marketplace`, `Others`, `Self`, `System`. Default to: `""`.
         /// </summary>
         [Input("imageOwnerAlias")]
         public Input<string>? ImageOwnerAlias { get; set; }
@@ -667,7 +674,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// Instance type. For more information, call ResourceAlicloudInstances to obtain the latest instance type list.
+        /// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -792,6 +799,12 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
+        /// The security options of the instance. See `SecurityOptions` below.
+        /// </summary>
+        [Input("securityOptions")]
+        public Input<Inputs.EcsLaunchTemplateSecurityOptionsArgs>? SecurityOptions { get; set; }
+
+        /// <summary>
         /// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
         /// </summary>
         [Input("spotDuration")]
@@ -816,14 +829,14 @@ namespace Pulumi.AliCloud.Ecs
         public Input<Inputs.EcsLaunchTemplateSystemDiskArgs>? SystemDisk { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. Valid values: `All`, `Cloud`, `EphemeralSsd`, `CloudEssd`, `CloudEfficiency`, `CloudSsd`, `LocalDisk`. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Input("systemDiskCategory")]
         [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Input("systemDiskDescription")]
         [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
@@ -837,7 +850,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SystemDiskName { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Input("systemDiskSize")]
         [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
@@ -882,13 +895,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? UpdateDefaultVersionNumber { get; set; }
 
         /// <summary>
-        /// The User Data.
+        /// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `Userdata`, which has been deprecated from version 1.120.0; use `UserData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `UserData` instead.
+        /// It has been deprecated from version 1.120.0, and use field `UserData` instead. This parameter conflicts with `UserData`.
         /// </summary>
         [Input("userdata")]
         [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
@@ -939,7 +952,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto-renewal period of the instance. Valid values when `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        /// The auto-renewal period of the instance. Valid values when `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -957,7 +970,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The version number of the default launch template version. Default to 1. It is conflict with `UpdateDefaultVersionNumber`.
+        /// The version number of the default launch template version. Default to `1`. It is conflict with `UpdateDefaultVersionNumber`.
         /// </summary>
         [Input("defaultVersionNumber")]
         public Input<int>? DefaultVersionNumber { get; set; }
@@ -990,7 +1003,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Whether to enable access to instance metadata. Valid values:
         /// - enabled: Enabled.
         /// - disabled: Disabled.
-        ///   **NOTE:** From version 1.260.0, `HttpEndpoint` can be modified.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.0, `HttpEndpoint` can be modified.
         /// </summary>
         [Input("httpEndpoint")]
         public Input<string>? HttpEndpoint { get; set; }
@@ -1007,7 +1021,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
         /// - optional: Not mandatory.
         /// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-        ///   **NOTE:** From version 1.260.0, `HttpTokens` can be modified.
+        /// 
+        /// &gt; **NOTE:** From version 1.260.0, `HttpTokens` can be modified.
         /// </summary>
         [Input("httpTokens")]
         public Input<string>? HttpTokens { get; set; }
@@ -1025,7 +1040,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<Inputs.EcsLaunchTemplateImageOptionsGetArgs>? ImageOptions { get; set; }
 
         /// <summary>
-        /// Mirror source. Valid values: `System`, `Self`, `Others`, `Marketplace`, `""`. Default to: `""`.
+        /// Mirror source. Valid values: `Marketplace`, `Others`, `Self`, `System`. Default to: `""`.
         /// </summary>
         [Input("imageOwnerAlias")]
         public Input<string>? ImageOwnerAlias { get; set; }
@@ -1043,7 +1058,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// Instance type. For more information, call ResourceAlicloudInstances to obtain the latest instance type list.
+        /// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -1081,7 +1096,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? KeyPairName { get; set; }
 
         /// <summary>
-        /// The latest version number of the launch template.
+        /// (Int) The latest version number of the launch template.
         /// </summary>
         [Input("latestVersionNumber")]
         public Input<int>? LatestVersionNumber { get; set; }
@@ -1174,6 +1189,12 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
+        /// The security options of the instance. See `SecurityOptions` below.
+        /// </summary>
+        [Input("securityOptions")]
+        public Input<Inputs.EcsLaunchTemplateSecurityOptionsGetArgs>? SecurityOptions { get; set; }
+
+        /// <summary>
         /// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
         /// </summary>
         [Input("spotDuration")]
@@ -1198,14 +1219,14 @@ namespace Pulumi.AliCloud.Ecs
         public Input<Inputs.EcsLaunchTemplateSystemDiskGetArgs>? SystemDisk { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. Valid values: `All`, `Cloud`, `EphemeralSsd`, `CloudEssd`, `CloudEfficiency`, `CloudSsd`, `LocalDisk`. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Input("systemDiskCategory")]
         [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Input("systemDiskDescription")]
         [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
@@ -1219,7 +1240,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SystemDiskName { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
+        /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead. This parameter conflicts with `SystemDisk`.
         /// </summary>
         [Input("systemDiskSize")]
         [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
@@ -1264,13 +1285,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? UpdateDefaultVersionNumber { get; set; }
 
         /// <summary>
-        /// The User Data.
+        /// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `Userdata`, which has been deprecated from version 1.120.0; use `UserData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
 
         /// <summary>
-        /// It has been deprecated from version 1.120.0, and use field `UserData` instead.
+        /// It has been deprecated from version 1.120.0, and use field `UserData` instead. This parameter conflicts with `UserData`.
         /// </summary>
         [Input("userdata")]
         [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]

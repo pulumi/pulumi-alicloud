@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
     public sealed class GetEndUserProductsResult
     {
         /// <summary>
-        /// A list of End User Product Entries. Each element contains the following attributes:
+        /// A list of End User Product Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndUserProductsEndUserProductResult> EndUserProducts;
         /// <summary>
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of End User Product IDs.
+        /// (List) A list of End User Product IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;

@@ -103,6 +103,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &PeerConnectionAccepter{}
 	case "alicloud:vpc/prefixList:PrefixList":
 		r = &PrefixList{}
+	case "alicloud:vpc/prefixListEntry:PrefixListEntry":
+		r = &PrefixListEntry{}
 	case "alicloud:vpc/publicIpAddressPool:PublicIpAddressPool":
 		r = &PublicIpAddressPool{}
 	case "alicloud:vpc/publicIpAddressPoolCidrBlock:PublicIpAddressPoolCidrBlock":
@@ -357,6 +359,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"vpc/prefixList",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"vpc/prefixListEntry",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

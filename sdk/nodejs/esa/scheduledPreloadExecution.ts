@@ -101,7 +101,7 @@ export class ScheduledPreloadExecution extends pulumi.CustomResource {
      */
     declare public readonly interval: pulumi.Output<number>;
     /**
-     * The ID of the prefetch plan.
+     * (String) The ID of the prefetch plan.
      */
     declare public /*out*/ readonly scheduledPreloadExecutionId: pulumi.Output<string>;
     /**
@@ -117,7 +117,7 @@ export class ScheduledPreloadExecution extends pulumi.CustomResource {
      */
     declare public readonly startTime: pulumi.Output<string | undefined>;
     /**
-     * The status of the prefetch plan, including the following statuses.
+     * (String) The status of the prefetch plan, including the following statuses.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -178,7 +178,7 @@ export interface ScheduledPreloadExecutionState {
      */
     interval?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the prefetch plan.
+     * (String) The ID of the prefetch plan.
      */
     scheduledPreloadExecutionId?: pulumi.Input<string | undefined>;
     /**
@@ -194,7 +194,7 @@ export interface ScheduledPreloadExecutionState {
      */
     startTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the prefetch plan, including the following statuses.
+     * (String) The status of the prefetch plan, including the following statuses.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -63,7 +63,7 @@ class GetJobTemplatesResult:
     @pulumi.getter
     def templates(self) -> Sequence['outputs.GetJobTemplatesTemplateResult']:
         """
-        A list of Ehpc Job Templates. Each element contains the following attributes:
+        A list of Ehpc Job Templates.
         """
         return pulumi.get(self, "templates")
 

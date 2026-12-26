@@ -104,11 +104,11 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly babelfishPort: pulumi.Output<string>;
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
      */
     declare public readonly connectionPrefix: pulumi.Output<string>;
     /**
-     * Connection instance string.
+     * (String) Connection instance string.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -116,11 +116,11 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      */
     declare public /*out*/ readonly ipAddress: pulumi.Output<string>;
     /**
-     * Internet connection port. Valid value: [1000-5999]. Default to 3306.
+     * Internet connection port. Valid value: `1000-5999`. Default to `3306`.
      */
     declare public readonly port: pulumi.Output<string | undefined>;
 
@@ -171,11 +171,11 @@ export interface ConnectionState {
      */
     babelfishPort?: pulumi.Input<string | undefined>;
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
      */
     connectionPrefix?: pulumi.Input<string | undefined>;
     /**
-     * Connection instance string.
+     * (String) Connection instance string.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -183,11 +183,11 @@ export interface ConnectionState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * Internet connection port. Valid value: [1000-5999]. Default to 3306.
+     * Internet connection port. Valid value: `1000-5999`. Default to `3306`.
      */
     port?: pulumi.Input<string | undefined>;
 }
@@ -203,7 +203,7 @@ export interface ConnectionArgs {
      */
     babelfishPort?: pulumi.Input<string | undefined>;
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
      */
     connectionPrefix?: pulumi.Input<string | undefined>;
     /**
@@ -211,7 +211,7 @@ export interface ConnectionArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * Internet connection port. Valid value: [1000-5999]. Default to 3306.
+     * Internet connection port. Valid value: `1000-5999`. Default to `3306`.
      */
     port?: pulumi.Input<string | undefined>;
 }

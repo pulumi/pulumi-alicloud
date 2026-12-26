@@ -43,14 +43,18 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+     * Additional security Group IDS for Cluster, you can also specify this key for each node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
      * 
      */
     @Import(name="additionalSecurityGroupIds")
     private @Nullable Output<List<String>> additionalSecurityGroupIds;
 
     /**
-     * @return Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+     * @return Additional security Group IDS for Cluster, you can also specify this key for each node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
      * 
      */
     public Optional<Output<List<String>>> additionalSecurityGroupIds() {
@@ -73,14 +77,18 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+     * The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
      * 
      */
     @Import(name="costOptimizedConfig")
     private @Nullable Output<ClusterNodeGroupCostOptimizedConfigArgs> costOptimizedConfig;
 
     /**
-     * @return The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+     * @return The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
      * 
      */
     public Optional<Output<ClusterNodeGroupCostOptimizedConfigArgs>> costOptimizedConfig() {
@@ -103,14 +111,18 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+     * Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
      * 
      */
     @Import(name="deploymentSetStrategy")
     private @Nullable Output<String> deploymentSetStrategy;
 
     /**
-     * @return Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+     * @return Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
      * 
      */
     public Optional<Output<String>> deploymentSetStrategy() {
@@ -133,14 +145,18 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+     * Host Ecs instance types.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
      * 
      */
     @Import(name="instanceTypes", required=true)
     private Output<List<String>> instanceTypes;
 
     /**
-     * @return Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+     * @return Host Ecs instance types.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
      * 
      */
     public Output<List<String>> instanceTypes() {
@@ -178,14 +194,14 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+     * The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
      * 
      */
     @Import(name="nodeGroupType", required=true)
     private Output<String> nodeGroupType;
 
     /**
-     * @return The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+     * @return The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
      * 
      */
     public Output<String> nodeGroupType() {
@@ -193,14 +209,14 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+     * Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
      * 
      */
     @Import(name="nodeResizeStrategy")
     private @Nullable Output<String> nodeResizeStrategy;
 
     /**
-     * @return Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+     * @return Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
      * 
      */
     public Optional<Output<String>> nodeResizeStrategy() {
@@ -313,14 +329,18 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+     * Global vSwitch ids, you can also specify it in node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
      * 
      */
     @Import(name="vswitchIds")
     private @Nullable Output<List<String>> vswitchIds;
 
     /**
-     * @return Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+     * @return Global vSwitch ids, you can also specify it in node group.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
      * 
      */
     public Optional<Output<List<String>>> vswitchIds() {
@@ -328,14 +348,18 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+     * Whether the node has a public IP address enabled.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
      * 
      */
     @Import(name="withPublicIp")
     private @Nullable Output<Boolean> withPublicIp;
 
     /**
-     * @return Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+     * @return Whether the node has a public IP address enabled.
+     * 
+     * &gt; **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
      * 
      */
     public Optional<Output<Boolean>> withPublicIp() {
@@ -408,7 +432,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param additionalSecurityGroupIds Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+         * @param additionalSecurityGroupIds Additional security Group IDS for Cluster, you can also specify this key for each node group.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
          * 
          * @return builder
          * 
@@ -419,7 +445,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param additionalSecurityGroupIds Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+         * @param additionalSecurityGroupIds Additional security Group IDS for Cluster, you can also specify this key for each node group.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
          * 
          * @return builder
          * 
@@ -429,7 +457,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param additionalSecurityGroupIds Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+         * @param additionalSecurityGroupIds Additional security Group IDS for Cluster, you can also specify this key for each node group.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
          * 
          * @return builder
          * 
@@ -460,7 +490,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param costOptimizedConfig The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+         * @param costOptimizedConfig The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
          * 
          * @return builder
          * 
@@ -471,7 +503,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param costOptimizedConfig The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+         * @param costOptimizedConfig The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
          * 
          * @return builder
          * 
@@ -512,7 +546,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param deploymentSetStrategy Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+         * @param deploymentSetStrategy Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
          * 
          * @return builder
          * 
@@ -523,7 +559,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param deploymentSetStrategy Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+         * @param deploymentSetStrategy Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
          * 
          * @return builder
          * 
@@ -554,7 +592,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceTypes Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+         * @param instanceTypes Host Ecs instance types.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
          * 
          * @return builder
          * 
@@ -565,7 +605,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceTypes Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+         * @param instanceTypes Host Ecs instance types.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
          * 
          * @return builder
          * 
@@ -575,7 +617,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceTypes Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+         * @param instanceTypes Host Ecs instance types.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
          * 
          * @return builder
          * 
@@ -627,7 +671,7 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeGroupType The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+         * @param nodeGroupType The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
          * 
          * @return builder
          * 
@@ -638,7 +682,7 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeGroupType The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+         * @param nodeGroupType The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
          * 
          * @return builder
          * 
@@ -648,7 +692,7 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeResizeStrategy Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+         * @param nodeResizeStrategy Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
          * 
          * @return builder
          * 
@@ -659,7 +703,7 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeResizeStrategy Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+         * @param nodeResizeStrategy Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
          * 
          * @return builder
          * 
@@ -826,7 +870,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vswitchIds Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+         * @param vswitchIds Global vSwitch ids, you can also specify it in node group.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
          * 
          * @return builder
          * 
@@ -837,7 +883,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vswitchIds Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+         * @param vswitchIds Global vSwitch ids, you can also specify it in node group.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
          * 
          * @return builder
          * 
@@ -847,7 +895,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vswitchIds Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+         * @param vswitchIds Global vSwitch ids, you can also specify it in node group.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
          * 
          * @return builder
          * 
@@ -857,7 +907,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param withPublicIp Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+         * @param withPublicIp Whether the node has a public IP address enabled.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
          * 
          * @return builder
          * 
@@ -868,7 +920,9 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param withPublicIp Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+         * @param withPublicIp Whether the node has a public IP address enabled.
+         * 
+         * &gt; **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
          * 
          * @return builder
          * 

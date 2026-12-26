@@ -8,6 +8,7 @@ import com.pulumi.alicloud.apig.inputs.RouteEnvironmentInfoArgs;
 import com.pulumi.alicloud.apig.inputs.RouteMatchArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -36,14 +37,14 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether the route is a built-in route.
+     * (String) Indicates whether the route is a built-in route.
      * 
      */
     @Import(name="builtin")
     private @Nullable Output<String> builtin;
 
     /**
-     * @return Indicates whether the route is a built-in route.
+     * @return (String) Indicates whether the route is a built-in route.
      * 
      */
     public Optional<Output<String>> builtin() {
@@ -51,18 +52,49 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public Optional<Output<String>> createTime() {
         return Optional.ofNullable(this.createTime);
+    }
+
+    /**
+     * Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+     * 
+     * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     * 
+     * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     * 
+     */
+    @Import(name="deploy")
+    private @Nullable Output<Boolean> deploy;
+
+    /**
+     * @return Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+     * 
+     * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     * 
+     * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     * 
+     */
+    public Optional<Output<Boolean>> deploy() {
+        return Optional.ofNullable(this.deploy);
     }
 
     /**
@@ -115,14 +147,14 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The publishing status of the route on each gateway.
+     * (Map) The publishing status of the route on each gateway.
      * 
      */
     @Import(name="gatewayStatus")
     private @Nullable Output<Map<String,String>> gatewayStatus;
 
     /**
-     * @return The publishing status of the route on each gateway.
+     * @return (Map) The publishing status of the route on each gateway.
      * 
      */
     public Optional<Output<Map<String,String>>> gatewayStatus() {
@@ -160,14 +192,14 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identifier of the APIG HTTP API route generated by the service backend.
+     * (String) The unique identifier of the APIG HTTP API route generated by the service backend.
      * 
      */
     @Import(name="routeId")
     private @Nullable Output<String> routeId;
 
     /**
-     * @return The unique identifier of the APIG HTTP API route generated by the service backend.
+     * @return (String) The unique identifier of the APIG HTTP API route generated by the service backend.
      * 
      */
     public Optional<Output<String>> routeId() {
@@ -194,14 +226,14 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The deployment status of the route.
+     * (String) The deployment status of the route.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The deployment status of the route.
+     * @return (String) The deployment status of the route.
      * 
      */
     public Optional<Output<String>> status() {
@@ -209,14 +241,14 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The update time in Greenwich Mean Time (GMT).
+     * (String) The update time in Greenwich Mean Time (GMT).
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return The update time in Greenwich Mean Time (GMT).
+     * @return (String) The update time in Greenwich Mean Time (GMT).
      * 
      */
     public Optional<Output<String>> updateTime() {
@@ -229,6 +261,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         this.backend = $.backend;
         this.builtin = $.builtin;
         this.createTime = $.createTime;
+        this.deploy = $.deploy;
         this.description = $.description;
         this.domainIds = $.domainIds;
         this.environmentInfo = $.environmentInfo;
@@ -281,7 +314,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param builtin Indicates whether the route is a built-in route.
+         * @param builtin (String) Indicates whether the route is a built-in route.
          * 
          * @return builder
          * 
@@ -292,7 +325,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param builtin Indicates whether the route is a built-in route.
+         * @param builtin (String) Indicates whether the route is a built-in route.
          * 
          * @return builder
          * 
@@ -302,7 +335,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+         * @param createTime (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
@@ -313,13 +346,50 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+         * @param createTime (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
          */
         public Builder createTime(String createTime) {
             return createTime(Output.of(createTime));
+        }
+
+        /**
+         * @param deploy Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+         * 
+         * &gt; **NOTE:** Available since v2.5.0.
+         * 
+         * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+         * 
+         * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+         * 
+         * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder deploy(@Nullable Output<Boolean> deploy) {
+            $.deploy = deploy;
+            return this;
+        }
+
+        /**
+         * @param deploy Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+         * 
+         * &gt; **NOTE:** Available since v2.5.0.
+         * 
+         * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+         * 
+         * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+         * 
+         * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder deploy(Boolean deploy) {
+            return deploy(Output.of(deploy));
         }
 
         /**
@@ -402,7 +472,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayStatus The publishing status of the route on each gateway.
+         * @param gatewayStatus (Map) The publishing status of the route on each gateway.
          * 
          * @return builder
          * 
@@ -413,7 +483,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayStatus The publishing status of the route on each gateway.
+         * @param gatewayStatus (Map) The publishing status of the route on each gateway.
          * 
          * @return builder
          * 
@@ -465,7 +535,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeId The unique identifier of the APIG HTTP API route generated by the service backend.
+         * @param routeId (String) The unique identifier of the APIG HTTP API route generated by the service backend.
          * 
          * @return builder
          * 
@@ -476,7 +546,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeId The unique identifier of the APIG HTTP API route generated by the service backend.
+         * @param routeId (String) The unique identifier of the APIG HTTP API route generated by the service backend.
          * 
          * @return builder
          * 
@@ -511,7 +581,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The deployment status of the route.
+         * @param status (String) The deployment status of the route.
          * 
          * @return builder
          * 
@@ -522,7 +592,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The deployment status of the route.
+         * @param status (String) The deployment status of the route.
          * 
          * @return builder
          * 
@@ -532,7 +602,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The update time in Greenwich Mean Time (GMT).
+         * @param updateTime (String) The update time in Greenwich Mean Time (GMT).
          * 
          * @return builder
          * 
@@ -543,7 +613,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The update time in Greenwich Mean Time (GMT).
+         * @param updateTime (String) The update time in Greenwich Mean Time (GMT).
          * 
          * @return builder
          * 

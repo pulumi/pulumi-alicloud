@@ -23,7 +23,7 @@ public final class InstanceDataDisk {
      */
     private @Nullable String category;
     /**
-     * @return Cloud Disk ID.
+     * @return (String) Cloud Disk ID.
      * 
      */
     private @Nullable String diskId;
@@ -56,7 +56,7 @@ public final class InstanceDataDisk {
         return Optional.ofNullable(this.category);
     }
     /**
-     * @return Cloud Disk ID.
+     * @return (String) Cloud Disk ID.
      * 
      */
     public Optional<String> diskId() {

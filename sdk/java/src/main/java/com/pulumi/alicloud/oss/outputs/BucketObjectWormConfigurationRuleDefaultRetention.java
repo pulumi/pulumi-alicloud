@@ -18,12 +18,12 @@ public final class BucketObjectWormConfigurationRuleDefaultRetention {
      */
     private @Nullable Integer days;
     /**
-     * @return Compliance retention mode.
+     * @return Compliance retention mode. Valid values: `COMPLIANCE`.
      * 
      */
     private @Nullable String mode;
     /**
-     * @return Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+     * @return Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
      * 
      */
     private @Nullable Integer years;
@@ -37,14 +37,14 @@ public final class BucketObjectWormConfigurationRuleDefaultRetention {
         return Optional.ofNullable(this.days);
     }
     /**
-     * @return Compliance retention mode.
+     * @return Compliance retention mode. Valid values: `COMPLIANCE`.
      * 
      */
     public Optional<String> mode() {
         return Optional.ofNullable(this.mode);
     }
     /**
-     * @return Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+     * @return Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
      * 
      */
     public Optional<Integer> years() {

@@ -103,7 +103,7 @@ export class TransportLayerApplication extends pulumi.CustomResource {
     }
 
     /**
-     * Layer 4 application ID.
+     * (Int) Layer 4 application ID.
      */
     declare public /*out*/ readonly applicationId: pulumi.Output<number>;
     /**
@@ -131,7 +131,7 @@ export class TransportLayerApplication extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * Status of the transport layer application, modification and deletion are not allowed.
+     * (String) Status of the transport layer application, modification and deletion are not allowed.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -186,7 +186,7 @@ export class TransportLayerApplication extends pulumi.CustomResource {
  */
 export interface TransportLayerApplicationState {
     /**
-     * Layer 4 application ID.
+     * (Int) Layer 4 application ID.
      */
     applicationId?: pulumi.Input<number | undefined>;
     /**
@@ -214,7 +214,7 @@ export interface TransportLayerApplicationState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * Status of the transport layer application, modification and deletion are not allowed.
+     * (String) Status of the transport layer application, modification and deletion are not allowed.
      */
     status?: pulumi.Input<string | undefined>;
 }

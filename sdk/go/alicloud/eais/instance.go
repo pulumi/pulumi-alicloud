@@ -105,7 +105,7 @@ type Instance struct {
 
 	// EAIS instance category, valid values: `eais`, `jupyter`, `ei`, default is `eais`.
 	Category pulumi.StringOutput `pulumi:"category"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Setting environment variables in eais instance on Initialization See `environmentVar` below.
 	EnvironmentVars InstanceEnvironmentVarArrayOutput `pulumi:"environmentVars"`
@@ -117,15 +117,26 @@ type Instance struct {
 	Image pulumi.StringPtrOutput `pulumi:"image"`
 	// Name of the instance
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
-	// EAIS instance type
+	// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// Region ID
+	// (String) Region ID
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// Security group ID
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -174,7 +185,7 @@ func GetInstance(ctx *pulumi.Context,
 type instanceState struct {
 	// EAIS instance category, valid values: `eais`, `jupyter`, `ei`, default is `eais`.
 	Category *string `pulumi:"category"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Setting environment variables in eais instance on Initialization See `environmentVar` below.
 	EnvironmentVars []InstanceEnvironmentVar `pulumi:"environmentVars"`
@@ -186,15 +197,26 @@ type instanceState struct {
 	Image *string `pulumi:"image"`
 	// Name of the instance
 	InstanceName *string `pulumi:"instanceName"`
-	// EAIS instance type
+	// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
 	InstanceType *string `pulumi:"instanceType"`
-	// Region ID
+	// (String) Region ID
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Security group ID
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
 	Status *string `pulumi:"status"`
 	// The tags.
 	Tags map[string]string `pulumi:"tags"`
@@ -205,7 +227,7 @@ type instanceState struct {
 type InstanceState struct {
 	// EAIS instance category, valid values: `eais`, `jupyter`, `ei`, default is `eais`.
 	Category pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Setting environment variables in eais instance on Initialization See `environmentVar` below.
 	EnvironmentVars InstanceEnvironmentVarArrayInput
@@ -217,15 +239,26 @@ type InstanceState struct {
 	Image pulumi.StringPtrInput
 	// Name of the instance
 	InstanceName pulumi.StringPtrInput
-	// EAIS instance type
+	// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
 	InstanceType pulumi.StringPtrInput
-	// Region ID
+	// (String) Region ID
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
 	// Security group ID
 	SecurityGroupId pulumi.StringPtrInput
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
 	Status pulumi.StringPtrInput
 	// The tags.
 	Tags pulumi.StringMapInput
@@ -256,13 +289,24 @@ type instanceArgs struct {
 	Image *string `pulumi:"image"`
 	// Name of the instance
 	InstanceName *string `pulumi:"instanceName"`
-	// EAIS instance type
+	// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
 	InstanceType string `pulumi:"instanceType"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Security group ID
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
 	Status *string `pulumi:"status"`
 	// The tags.
 	Tags map[string]string `pulumi:"tags"`
@@ -284,13 +328,24 @@ type InstanceArgs struct {
 	Image pulumi.StringPtrInput
 	// Name of the instance
 	InstanceName pulumi.StringPtrInput
-	// EAIS instance type
+	// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
 	InstanceType pulumi.StringInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
 	// Security group ID
 	SecurityGroupId pulumi.StringInput
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
 	Status pulumi.StringPtrInput
 	// The tags.
 	Tags pulumi.StringMapInput
@@ -390,7 +445,7 @@ func (o InstanceOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -417,12 +472,12 @@ func (o InstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// EAIS instance type
+// EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
 func (o InstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Region ID
+// (String) Region ID
 func (o InstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -437,7 +492,18 @@ func (o InstanceOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// The status of the EAIS instance. Supported values:
+// - `Attaching`: The instance is being attached.
+// - `Available`: The instance is available.
+// - `Bindable`: The instance is ready to be bound.
+// - `Bound`: The instance is bound.
+// - `Detaching`: The instance is being detached.
+// - `InUse`: The instance is in use.
+// - `Starting`: The instance is starting.
+// - `Stopped`: The instance is stopped.
+// - `Unavailable`: The instance is unavailable.
+//
+// > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

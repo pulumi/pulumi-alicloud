@@ -58,13 +58,14 @@ import (
 //			}
 //			_, err = cms.NewGroupMetricRule(ctx, "this", &cms.GroupMetricRuleArgs{
 //				GroupId:             defaultMonitorGroup.ID(),
+//				ContactGroups:       _default.ID(),
 //				GroupMetricRuleName: pulumi.String(name),
 //				Category:            pulumi.String("ecs"),
 //				MetricName:          pulumi.String("cpu_total"),
 //				Namespace:           pulumi.String("acs_ecs_dashboard"),
 //				RuleId:              pulumi.String(name),
 //				Period:              pulumi.Int(60),
-//				Interval:            pulumi.String("3600"),
+//				Interval:            pulumi.String("60"),
 //				SilenceTime:         pulumi.Int(85800),
 //				NoEffectiveInterval: pulumi.String("00:00-05:30"),
 //				Webhook:             pulumi.String("http://www.aliyun.com"),
@@ -106,11 +107,11 @@ type GroupMetricRule struct {
 
 	// The abbreviation of the service name.
 	Category pulumi.StringPtrOutput `pulumi:"category"`
-	// Alarm contact group.
+	// The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `cms.MonitorGroup` takes a list of names instead.
 	ContactGroups pulumi.StringOutput `pulumi:"contactGroups"`
 	// The dimensions that specify the resources to be associated with the alert rule.
 	Dimensions pulumi.StringOutput `pulumi:"dimensions"`
-	// The time period during which the alert rule is effective.
+	// The time window when the rule is active, for example `05:31-23:59`.
 	EffectiveInterval pulumi.StringPtrOutput `pulumi:"effectiveInterval"`
 	// The subject of the alert notification email.
 	EmailSubject pulumi.StringOutput `pulumi:"emailSubject"`
@@ -120,25 +121,25 @@ type GroupMetricRule struct {
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
 	// The name of the alert rule.
 	GroupMetricRuleName pulumi.StringOutput `pulumi:"groupMetricRuleName"`
-	// The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
-	Interval pulumi.StringPtrOutput `pulumi:"interval"`
+	// The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
+	Interval pulumi.StringOutput `pulumi:"interval"`
 	// The name of the metric.
 	MetricName pulumi.StringOutput `pulumi:"metricName"`
 	// The namespace of the service.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// The time period during which the alert rule is ineffective.
+	// The time window when the rule is inactive, for example `00:00-05:30`.
 	NoEffectiveInterval pulumi.StringPtrOutput `pulumi:"noEffectiveInterval"`
-	// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+	// The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
 	Period pulumi.IntOutput `pulumi:"period"`
 	// The ID of the alert rule.
 	RuleId pulumi.StringOutput `pulumi:"ruleId"`
 	// The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
 	SilenceTime pulumi.IntOutput `pulumi:"silenceTime"`
-	// The status of Group Metric Rule.
+	// (String) The status of Group Metric Rule.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The information about the resource for which alerts are triggered. See `targets` below.
 	Targets GroupMetricRuleTargetArrayOutput `pulumi:"targets"`
-	// The callback URL.
+	// A publicly reachable callback URL that accepts HTTP `POST` notifications.
 	Webhook pulumi.StringPtrOutput `pulumi:"webhook"`
 }
 
@@ -192,11 +193,11 @@ func GetGroupMetricRule(ctx *pulumi.Context,
 type groupMetricRuleState struct {
 	// The abbreviation of the service name.
 	Category *string `pulumi:"category"`
-	// Alarm contact group.
+	// The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `cms.MonitorGroup` takes a list of names instead.
 	ContactGroups *string `pulumi:"contactGroups"`
 	// The dimensions that specify the resources to be associated with the alert rule.
 	Dimensions *string `pulumi:"dimensions"`
-	// The time period during which the alert rule is effective.
+	// The time window when the rule is active, for example `05:31-23:59`.
 	EffectiveInterval *string `pulumi:"effectiveInterval"`
 	// The subject of the alert notification email.
 	EmailSubject *string `pulumi:"emailSubject"`
@@ -206,36 +207,36 @@ type groupMetricRuleState struct {
 	GroupId *string `pulumi:"groupId"`
 	// The name of the alert rule.
 	GroupMetricRuleName *string `pulumi:"groupMetricRuleName"`
-	// The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+	// The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
 	Interval *string `pulumi:"interval"`
 	// The name of the metric.
 	MetricName *string `pulumi:"metricName"`
 	// The namespace of the service.
 	Namespace *string `pulumi:"namespace"`
-	// The time period during which the alert rule is ineffective.
+	// The time window when the rule is inactive, for example `00:00-05:30`.
 	NoEffectiveInterval *string `pulumi:"noEffectiveInterval"`
-	// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+	// The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
 	Period *int `pulumi:"period"`
 	// The ID of the alert rule.
 	RuleId *string `pulumi:"ruleId"`
 	// The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
 	SilenceTime *int `pulumi:"silenceTime"`
-	// The status of Group Metric Rule.
+	// (String) The status of Group Metric Rule.
 	Status *string `pulumi:"status"`
 	// The information about the resource for which alerts are triggered. See `targets` below.
 	Targets []GroupMetricRuleTarget `pulumi:"targets"`
-	// The callback URL.
+	// A publicly reachable callback URL that accepts HTTP `POST` notifications.
 	Webhook *string `pulumi:"webhook"`
 }
 
 type GroupMetricRuleState struct {
 	// The abbreviation of the service name.
 	Category pulumi.StringPtrInput
-	// Alarm contact group.
+	// The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `cms.MonitorGroup` takes a list of names instead.
 	ContactGroups pulumi.StringPtrInput
 	// The dimensions that specify the resources to be associated with the alert rule.
 	Dimensions pulumi.StringPtrInput
-	// The time period during which the alert rule is effective.
+	// The time window when the rule is active, for example `05:31-23:59`.
 	EffectiveInterval pulumi.StringPtrInput
 	// The subject of the alert notification email.
 	EmailSubject pulumi.StringPtrInput
@@ -245,25 +246,25 @@ type GroupMetricRuleState struct {
 	GroupId pulumi.StringPtrInput
 	// The name of the alert rule.
 	GroupMetricRuleName pulumi.StringPtrInput
-	// The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+	// The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
 	Interval pulumi.StringPtrInput
 	// The name of the metric.
 	MetricName pulumi.StringPtrInput
 	// The namespace of the service.
 	Namespace pulumi.StringPtrInput
-	// The time period during which the alert rule is ineffective.
+	// The time window when the rule is inactive, for example `00:00-05:30`.
 	NoEffectiveInterval pulumi.StringPtrInput
-	// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+	// The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
 	Period pulumi.IntPtrInput
 	// The ID of the alert rule.
 	RuleId pulumi.StringPtrInput
 	// The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
 	SilenceTime pulumi.IntPtrInput
-	// The status of Group Metric Rule.
+	// (String) The status of Group Metric Rule.
 	Status pulumi.StringPtrInput
 	// The information about the resource for which alerts are triggered. See `targets` below.
 	Targets GroupMetricRuleTargetArrayInput
-	// The callback URL.
+	// A publicly reachable callback URL that accepts HTTP `POST` notifications.
 	Webhook pulumi.StringPtrInput
 }
 
@@ -280,11 +281,11 @@ func GroupMetricRuleExists(ctx *pulumi.Context,
 type groupMetricRuleArgs struct {
 	// The abbreviation of the service name.
 	Category *string `pulumi:"category"`
-	// Alarm contact group.
+	// The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `cms.MonitorGroup` takes a list of names instead.
 	ContactGroups *string `pulumi:"contactGroups"`
 	// The dimensions that specify the resources to be associated with the alert rule.
 	Dimensions *string `pulumi:"dimensions"`
-	// The time period during which the alert rule is effective.
+	// The time window when the rule is active, for example `05:31-23:59`.
 	EffectiveInterval *string `pulumi:"effectiveInterval"`
 	// The subject of the alert notification email.
 	EmailSubject *string `pulumi:"emailSubject"`
@@ -294,15 +295,15 @@ type groupMetricRuleArgs struct {
 	GroupId string `pulumi:"groupId"`
 	// The name of the alert rule.
 	GroupMetricRuleName string `pulumi:"groupMetricRuleName"`
-	// The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+	// The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
 	Interval *string `pulumi:"interval"`
 	// The name of the metric.
 	MetricName string `pulumi:"metricName"`
 	// The namespace of the service.
 	Namespace string `pulumi:"namespace"`
-	// The time period during which the alert rule is ineffective.
+	// The time window when the rule is inactive, for example `00:00-05:30`.
 	NoEffectiveInterval *string `pulumi:"noEffectiveInterval"`
-	// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+	// The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
 	Period *int `pulumi:"period"`
 	// The ID of the alert rule.
 	RuleId string `pulumi:"ruleId"`
@@ -310,7 +311,7 @@ type groupMetricRuleArgs struct {
 	SilenceTime *int `pulumi:"silenceTime"`
 	// The information about the resource for which alerts are triggered. See `targets` below.
 	Targets []GroupMetricRuleTarget `pulumi:"targets"`
-	// The callback URL.
+	// A publicly reachable callback URL that accepts HTTP `POST` notifications.
 	Webhook *string `pulumi:"webhook"`
 }
 
@@ -318,11 +319,11 @@ type groupMetricRuleArgs struct {
 type GroupMetricRuleArgs struct {
 	// The abbreviation of the service name.
 	Category pulumi.StringPtrInput
-	// Alarm contact group.
+	// The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `cms.MonitorGroup` takes a list of names instead.
 	ContactGroups pulumi.StringPtrInput
 	// The dimensions that specify the resources to be associated with the alert rule.
 	Dimensions pulumi.StringPtrInput
-	// The time period during which the alert rule is effective.
+	// The time window when the rule is active, for example `05:31-23:59`.
 	EffectiveInterval pulumi.StringPtrInput
 	// The subject of the alert notification email.
 	EmailSubject pulumi.StringPtrInput
@@ -332,15 +333,15 @@ type GroupMetricRuleArgs struct {
 	GroupId pulumi.StringInput
 	// The name of the alert rule.
 	GroupMetricRuleName pulumi.StringInput
-	// The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+	// The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
 	Interval pulumi.StringPtrInput
 	// The name of the metric.
 	MetricName pulumi.StringInput
 	// The namespace of the service.
 	Namespace pulumi.StringInput
-	// The time period during which the alert rule is ineffective.
+	// The time window when the rule is inactive, for example `00:00-05:30`.
 	NoEffectiveInterval pulumi.StringPtrInput
-	// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+	// The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
 	Period pulumi.IntPtrInput
 	// The ID of the alert rule.
 	RuleId pulumi.StringInput
@@ -348,7 +349,7 @@ type GroupMetricRuleArgs struct {
 	SilenceTime pulumi.IntPtrInput
 	// The information about the resource for which alerts are triggered. See `targets` below.
 	Targets GroupMetricRuleTargetArrayInput
-	// The callback URL.
+	// A publicly reachable callback URL that accepts HTTP `POST` notifications.
 	Webhook pulumi.StringPtrInput
 }
 
@@ -444,7 +445,7 @@ func (o GroupMetricRuleOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringPtrOutput { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// Alarm contact group.
+// The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `cms.MonitorGroup` takes a list of names instead.
 func (o GroupMetricRuleOutput) ContactGroups() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringOutput { return v.ContactGroups }).(pulumi.StringOutput)
 }
@@ -454,7 +455,7 @@ func (o GroupMetricRuleOutput) Dimensions() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringOutput { return v.Dimensions }).(pulumi.StringOutput)
 }
 
-// The time period during which the alert rule is effective.
+// The time window when the rule is active, for example `05:31-23:59`.
 func (o GroupMetricRuleOutput) EffectiveInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringPtrOutput { return v.EffectiveInterval }).(pulumi.StringPtrOutput)
 }
@@ -479,9 +480,9 @@ func (o GroupMetricRuleOutput) GroupMetricRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringOutput { return v.GroupMetricRuleName }).(pulumi.StringOutput)
 }
 
-// The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
-func (o GroupMetricRuleOutput) Interval() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringPtrOutput { return v.Interval }).(pulumi.StringPtrOutput)
+// The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
+func (o GroupMetricRuleOutput) Interval() pulumi.StringOutput {
+	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringOutput { return v.Interval }).(pulumi.StringOutput)
 }
 
 // The name of the metric.
@@ -494,12 +495,12 @@ func (o GroupMetricRuleOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The time period during which the alert rule is ineffective.
+// The time window when the rule is inactive, for example `00:00-05:30`.
 func (o GroupMetricRuleOutput) NoEffectiveInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringPtrOutput { return v.NoEffectiveInterval }).(pulumi.StringPtrOutput)
 }
 
-// The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+// The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
 func (o GroupMetricRuleOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.IntOutput { return v.Period }).(pulumi.IntOutput)
 }
@@ -514,7 +515,7 @@ func (o GroupMetricRuleOutput) SilenceTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.IntOutput { return v.SilenceTime }).(pulumi.IntOutput)
 }
 
-// The status of Group Metric Rule.
+// (String) The status of Group Metric Rule.
 func (o GroupMetricRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -524,7 +525,7 @@ func (o GroupMetricRuleOutput) Targets() GroupMetricRuleTargetArrayOutput {
 	return o.ApplyT(func(v *GroupMetricRule) GroupMetricRuleTargetArrayOutput { return v.Targets }).(GroupMetricRuleTargetArrayOutput)
 }
 
-// The callback URL.
+// A publicly reachable callback URL that accepts HTTP `POST` notifications.
 func (o GroupMetricRuleOutput) Webhook() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GroupMetricRule) pulumi.StringPtrOutput { return v.Webhook }).(pulumi.StringPtrOutput)
 }

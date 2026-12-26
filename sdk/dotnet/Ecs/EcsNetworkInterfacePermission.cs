@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Permission { get; private set; } = null!;
 
         /// <summary>
-        /// The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+        /// (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Permission { get; set; }
 
         /// <summary>
-        /// The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
+        /// (String) The Status of the Network Interface Permissions. Valid values: `Pending`, `Granted`, `Revoking`, `Revoked`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -70,10 +70,6 @@ namespace Pulumi.AliCloud.RocketMQ
     ///             "10.10.0.0/16",
     ///             "172.168.0.0/16",
     ///         },
-    ///         Software = new AliCloud.RocketMQ.Inputs.RocketMQInstanceSoftwareArgs
-    ///         {
-    ///             MaintainTime = "02:00-06:00",
-    ///         },
     ///         Tags = 
     ///         {
     ///             { "Created", "TF" },
@@ -127,16 +123,22 @@ namespace Pulumi.AliCloud.RocketMQ
     public partial class RocketMQTopic : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Instance ID.
+        /// The ID of the instance to which the topic belongs.
         /// </summary>
         [Output("instanceId")]
         public Output<string> InstanceId { get; private set; } = null!;
+
+        /// <summary>
+        /// The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `LiteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `MessageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+        /// </summary>
+        [Output("liteTopicExpiration")]
+        public Output<int> LiteTopicExpiration { get; private set; } = null!;
 
         /// <summary>
         /// The maximum TPS for message sending.
@@ -145,31 +147,31 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<int?> MaxSendTps { get; private set; } = null!;
 
         /// <summary>
-        /// Message type.
+        /// The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
         /// </summary>
         [Output("messageType")]
         public Output<string?> MessageType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.247.0) The region ID to which the instance belongs.
+        /// (String, Available since v1.247.0) The region ID to which the instance belongs.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Custom remarks.
+        /// The description of the topic that you want to create.
         /// </summary>
         [Output("remark")]
         public Output<string?> Remark { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Topic name and identification.
+        /// The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `A` to `Z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         /// </summary>
         [Output("topicName")]
         public Output<string> TopicName { get; private set; } = null!;
@@ -221,10 +223,16 @@ namespace Pulumi.AliCloud.RocketMQ
     public sealed class RocketMQTopicArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Instance ID.
+        /// The ID of the instance to which the topic belongs.
         /// </summary>
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
+
+        /// <summary>
+        /// The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `LiteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `MessageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+        /// </summary>
+        [Input("liteTopicExpiration")]
+        public Input<int>? LiteTopicExpiration { get; set; }
 
         /// <summary>
         /// The maximum TPS for message sending.
@@ -233,19 +241,19 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<int>? MaxSendTps { get; set; }
 
         /// <summary>
-        /// Message type.
+        /// The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
         /// </summary>
         [Input("messageType")]
         public Input<string>? MessageType { get; set; }
 
         /// <summary>
-        /// Custom remarks.
+        /// The description of the topic that you want to create.
         /// </summary>
         [Input("remark")]
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// Topic name and identification.
+        /// The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `A` to `Z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         /// </summary>
         [Input("topicName", required: true)]
         public Input<string> TopicName { get; set; } = null!;
@@ -259,16 +267,22 @@ namespace Pulumi.AliCloud.RocketMQ
     public sealed class RocketMQTopicState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Instance ID.
+        /// The ID of the instance to which the topic belongs.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
+
+        /// <summary>
+        /// The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `LiteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `MessageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+        /// </summary>
+        [Input("liteTopicExpiration")]
+        public Input<int>? LiteTopicExpiration { get; set; }
 
         /// <summary>
         /// The maximum TPS for message sending.
@@ -277,31 +291,31 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<int>? MaxSendTps { get; set; }
 
         /// <summary>
-        /// Message type.
+        /// The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
         /// </summary>
         [Input("messageType")]
         public Input<string>? MessageType { get; set; }
 
         /// <summary>
-        /// (Available since v1.247.0) The region ID to which the instance belongs.
+        /// (String, Available since v1.247.0) The region ID to which the instance belongs.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Custom remarks.
+        /// The description of the topic that you want to create.
         /// </summary>
         [Input("remark")]
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Topic name and identification.
+        /// The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `A` to `Z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
         /// </summary>
         [Input("topicName")]
         public Input<string>? TopicName { get; set; }

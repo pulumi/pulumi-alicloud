@@ -158,12 +158,12 @@ namespace Pulumi.AliCloud.PrivateLink
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpc Endpoint Service Resource IDs.
+        /// (List) A list of Vpc Endpoint Service Resource IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Privatelink Vpc Endpoint Service Resources. Each element contains the following attributes:
+        /// A list of Privatelink Vpc Endpoint Service Resources.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcEndpointServiceResourcesResourceResult> Resources;
         public readonly string ServiceId;

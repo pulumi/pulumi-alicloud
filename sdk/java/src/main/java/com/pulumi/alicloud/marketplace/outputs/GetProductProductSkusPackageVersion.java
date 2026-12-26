@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetProductProductSkusPackageVersion {
     /**
-     * @return The package name of this product sku package.
+     * @return (String) The package name of this product sku package.
      * 
      */
     private String packageName;
     /**
-     * @return The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+     * @return (String) The package version of this product sku package. Currently, the API products can return `packageVersion`, but others can not for ensure.
      * 
      */
     private String packageVersion;
 
     private GetProductProductSkusPackageVersion() {}
     /**
-     * @return The package name of this product sku package.
+     * @return (String) The package name of this product sku package.
      * 
      */
     public String packageName() {
         return this.packageName;
     }
     /**
-     * @return The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+     * @return (String) The package version of this product sku package. Currently, the API products can return `packageVersion`, but others can not for ensure.
      * 
      */
     public String packageVersion() {

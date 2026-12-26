@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetPolicyGroupsGroupAuthorizeAccessPolicyRule {
     /**
-     * @return The cidrip of authorize access rule..
+     * @return (String) The cidrip of security rules.
      * 
      */
     private String cidrIp;
     /**
-     * @return The description of authorize access rule.
+     * @return (String) The description of security rules.
      * 
      */
     private String description;
 
     private GetPolicyGroupsGroupAuthorizeAccessPolicyRule() {}
     /**
-     * @return The cidrip of authorize access rule..
+     * @return (String) The cidrip of security rules.
      * 
      */
     public String cidrIp() {
         return this.cidrIp;
     }
     /**
-     * @return The description of authorize access rule.
+     * @return (String) The description of security rules.
      * 
      */
     public String description() {

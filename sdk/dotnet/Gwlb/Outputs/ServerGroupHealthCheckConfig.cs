@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Gwlb.Outputs
         /// <summary>
         /// The URL that is used for health checks.
         /// 
-        /// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: \_ ; ~ ! ( ) \* \[ ] @ $ ^ : ' , + =
+        /// The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
         /// 
         /// The URL must start with a forward slash (/).
         /// 

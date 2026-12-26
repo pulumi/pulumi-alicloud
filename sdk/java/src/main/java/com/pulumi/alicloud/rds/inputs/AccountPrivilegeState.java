@@ -64,11 +64,11 @@ public final class AccountPrivilegeState extends com.pulumi.resources.ResourceAr
     /**
      * The privilege of one account access database. Valid values:
      * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-     * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-     * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-     *   Default to &#34;ReadOnly&#34;.
+     * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+     * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+     *   Default to `ReadOnly`.
      * 
      */
     @Import(name="privilege")
@@ -77,11 +77,11 @@ public final class AccountPrivilegeState extends com.pulumi.resources.ResourceAr
     /**
      * @return The privilege of one account access database. Valid values:
      * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-     * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-     * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-     *   Default to &#34;ReadOnly&#34;.
+     * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+     * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+     *   Default to `ReadOnly`.
      * 
      */
     public Optional<Output<String>> privilege() {
@@ -191,11 +191,11 @@ public final class AccountPrivilegeState extends com.pulumi.resources.ResourceAr
         /**
          * @param privilege The privilege of one account access database. Valid values:
          * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-         * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-         * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-         * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-         * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-         *   Default to &#34;ReadOnly&#34;.
+         * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+         * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+         * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+         * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+         *   Default to `ReadOnly`.
          * 
          * @return builder
          * 
@@ -208,11 +208,11 @@ public final class AccountPrivilegeState extends com.pulumi.resources.ResourceAr
         /**
          * @param privilege The privilege of one account access database. Valid values:
          * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-         * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-         * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-         * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-         * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-         *   Default to &#34;ReadOnly&#34;.
+         * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+         * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+         * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+         * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+         *   Default to `ReadOnly`.
          * 
          * @return builder
          * 

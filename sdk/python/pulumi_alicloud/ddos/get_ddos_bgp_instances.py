@@ -59,7 +59,7 @@ class GetDdosBgpInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance IDs.
+        (List) A list of instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -67,7 +67,7 @@ class GetDdosBgpInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetDdosBgpInstancesInstanceResult']:
         """
-        A list of apis. Each element contains the following attributes:
+        A list of apis.
         """
         return pulumi.get(self, "instances")
 
@@ -80,7 +80,7 @@ class GetDdosBgpInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of instance names.
+        (List) A list of instance names.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ def get_ddos_bgp_instances(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in v1.183.0+ .
+    > **NOTE:** Available since v1.183.0+ .
 
     ## Example Usage
 
@@ -161,7 +161,7 @@ def get_ddos_bgp_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     """
     This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in v1.183.0+ .
+    > **NOTE:** Available since v1.183.0+ .
 
     ## Example Usage
 

@@ -64,6 +64,9 @@ class GetDomainsResult:
     @_builtins.property
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
+        """
+        A list of Vod Domains.
+        """
         return pulumi.get(self, "domains")
 
     @_builtins.property
@@ -87,6 +90,9 @@ class GetDomainsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Domain names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -97,6 +103,9 @@ class GetDomainsResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
@@ -132,7 +141,7 @@ def get_domains(domain_search_type: Optional[_builtins.str] = None,
     """
     This data source provides the Vod Domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.136.0+.
+    > **NOTE:** Available since v1.136.0.
 
     ## Example Usage
 
@@ -167,7 +176,7 @@ def get_domains(domain_search_type: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] ids: A list of Domain IDs. Its element value is same as Domain Name.
     :param _builtins.str name_regex: A regex string to filter results by Domain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the domain name. The value of this parameter is used as a condition to filter domain names.
+    :param _builtins.str status: The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
            * `Key`: It can be up to 64 characters in length. It cannot be a null string.
            * `Value`: It can be up to 128 characters in length. It can be a null string.
@@ -202,7 +211,7 @@ def get_domains_output(domain_search_type: pulumi.Input[Optional[_builtins.str]]
     """
     This data source provides the Vod Domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.136.0+.
+    > **NOTE:** Available since v1.136.0.
 
     ## Example Usage
 
@@ -237,7 +246,7 @@ def get_domains_output(domain_search_type: pulumi.Input[Optional[_builtins.str]]
     :param Sequence[_builtins.str] ids: A list of Domain IDs. Its element value is same as Domain Name.
     :param _builtins.str name_regex: A regex string to filter results by Domain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the domain name. The value of this parameter is used as a condition to filter domain names.
+    :param _builtins.str status: The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
            * `Key`: It can be up to 64 characters in length. It cannot be a null string.
            * `Value`: It can be up to 128 characters in length. It can be a null string.

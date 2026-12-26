@@ -153,11 +153,11 @@ import (
 type DataSourceSharedRule struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the data source sharing rule.
+	// (Int) The creation time of the data source sharing rule.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The ID of the data source, that is, the unique identifier of the data source.
 	DataSourceId pulumi.IntOutput `pulumi:"dataSourceId"`
-	// The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+	// (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
 	DataSourceSharedRuleId pulumi.StringOutput `pulumi:"dataSourceSharedRuleId"`
 	// The environment type of the data source shared to the target project, such as Dev (Development Environment) and Prod (production environment).
 	EnvType pulumi.StringOutput `pulumi:"envType"`
@@ -206,11 +206,11 @@ func GetDataSourceSharedRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DataSourceSharedRule resources.
 type dataSourceSharedRuleState struct {
-	// The creation time of the data source sharing rule.
+	// (Int) The creation time of the data source sharing rule.
 	CreateTime *int `pulumi:"createTime"`
 	// The ID of the data source, that is, the unique identifier of the data source.
 	DataSourceId *int `pulumi:"dataSourceId"`
-	// The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+	// (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
 	DataSourceSharedRuleId *string `pulumi:"dataSourceSharedRuleId"`
 	// The environment type of the data source shared to the target project, such as Dev (Development Environment) and Prod (production environment).
 	EnvType *string `pulumi:"envType"`
@@ -221,11 +221,11 @@ type dataSourceSharedRuleState struct {
 }
 
 type DataSourceSharedRuleState struct {
-	// The creation time of the data source sharing rule.
+	// (Int) The creation time of the data source sharing rule.
 	CreateTime pulumi.IntPtrInput
 	// The ID of the data source, that is, the unique identifier of the data source.
 	DataSourceId pulumi.IntPtrInput
-	// The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+	// (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
 	DataSourceSharedRuleId pulumi.StringPtrInput
 	// The environment type of the data source shared to the target project, such as Dev (Development Environment) and Prod (production environment).
 	EnvType pulumi.StringPtrInput
@@ -355,7 +355,7 @@ func (o DataSourceSharedRuleOutput) ToDataSourceSharedRuleOutputWithContext(ctx 
 	return o
 }
 
-// The creation time of the data source sharing rule.
+// (Int) The creation time of the data source sharing rule.
 func (o DataSourceSharedRuleOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *DataSourceSharedRule) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -365,7 +365,7 @@ func (o DataSourceSharedRuleOutput) DataSourceId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DataSourceSharedRule) pulumi.IntOutput { return v.DataSourceId }).(pulumi.IntOutput)
 }
 
-// The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+// (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
 func (o DataSourceSharedRuleOutput) DataSourceSharedRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataSourceSharedRule) pulumi.StringOutput { return v.DataSourceSharedRuleId }).(pulumi.StringOutput)
 }

@@ -77,7 +77,7 @@ class GetNacosConfigsResult:
     @pulumi.getter(name="appName")
     def app_name(self) -> Optional[_builtins.str]:
         """
-        The name of the application.
+        (String) The name of the application.
         """
         return pulumi.get(self, "app_name")
 
@@ -85,7 +85,7 @@ class GetNacosConfigsResult:
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetNacosConfigsConfigResult']:
         """
-        A list of Mse Nacos Configs. Each element contains the following attributes:
+        A list of Mse Nacos Configs.
         """
         return pulumi.get(self, "configs")
 
@@ -93,7 +93,7 @@ class GetNacosConfigsResult:
     @pulumi.getter(name="dataId")
     def data_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the data.
+        (String) The ID of the data.
         """
         return pulumi.get(self, "data_id")
 
@@ -106,7 +106,7 @@ class GetNacosConfigsResult:
     @pulumi.getter
     def group(self) -> Optional[_builtins.str]:
         """
-        The ID of the group.
+        (String) The ID of the group.
         """
         return pulumi.get(self, "group")
 
@@ -147,7 +147,7 @@ class GetNacosConfigsResult:
     @pulumi.getter
     def tags(self) -> Optional[_builtins.str]:
         """
-        The tags of the configuration.
+        (String) The tags of the configuration.
         """
         return pulumi.get(self, "tags")
 

@@ -56,17 +56,17 @@ func GetZones(ctx *pulumi.Context, args *GetZonesArgs, opts ...pulumi.InvokeOpti
 
 // A collection of arguments for invoking getZones.
 type GetZonesArgs struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
 	Category *string `pulumi:"category"`
-	// The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+	// The DB instance storage space required by the user. Valid values: `cloudAuto`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `cloudSsd`, `generalEssd`, `localSsd`.
 	DbInstanceStorageType *string `pulumi:"dbInstanceStorageType"`
-	// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine *string `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Filter the results by a specific instance charge type. Valid values: `PrePaid` and `PostPaid` and `Serverless`. Default to `PostPaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// It has been deprecated from version 1.137.0 and using `multiZone` instead.
+	// It has been deprecated from version 1.137.0 and using `multiZone` instead. Default Value: `false`.
 	//
 	// Deprecated: It has been deprecated from version 1.137.0 and using `multiZone` instead.
 	Multi *bool `pulumi:"multi"`
@@ -84,14 +84,14 @@ type GetZonesResult struct {
 	EngineVersion         *string `pulumi:"engineVersion"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of zone IDs.
+	// (List) A list of zone IDs.
 	Ids                []string `pulumi:"ids"`
 	InstanceChargeType *string  `pulumi:"instanceChargeType"`
 	// Deprecated: It has been deprecated from version 1.137.0 and using `multiZone` instead.
 	Multi      *bool   `pulumi:"multi"`
 	MultiZone  *bool   `pulumi:"multiZone"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of availability zones. Each element contains the following attributes:
+	// A list of availability zones.
 	Zones []GetZonesZone `pulumi:"zones"`
 }
 
@@ -102,17 +102,17 @@ func GetZonesOutput(ctx *pulumi.Context, args GetZonesOutputArgs, opts ...pulumi
 
 // A collection of arguments for invoking getZones.
 type GetZonesOutputArgs struct {
-	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+	// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`, `serverlessBasic`, `serverlessStandard`, `serverlessHa`, `cluster`.
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// The DB instance storage space required by the user. Valid values: "cloudSsd", "localSsd", "cloudEssd", "cloudEssd2", "cloudEssd3".
+	// The DB instance storage space required by the user. Valid values: `cloudAuto`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`, `cloudSsd`, `generalEssd`, `localSsd`.
 	DbInstanceStorageType pulumi.StringPtrInput `pulumi:"dbInstanceStorageType"`
-	// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+	// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
 	Engine pulumi.StringPtrInput `pulumi:"engine"`
 	// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/26228.htm) `EngineVersion`.
 	EngineVersion pulumi.StringPtrInput `pulumi:"engineVersion"`
 	// Filter the results by a specific instance charge type. Valid values: `PrePaid` and `PostPaid` and `Serverless`. Default to `PostPaid`.
 	InstanceChargeType pulumi.StringPtrInput `pulumi:"instanceChargeType"`
-	// It has been deprecated from version 1.137.0 and using `multiZone` instead.
+	// It has been deprecated from version 1.137.0 and using `multiZone` instead. Default Value: `false`.
 	//
 	// Deprecated: It has been deprecated from version 1.137.0 and using `multiZone` instead.
 	Multi pulumi.BoolPtrInput `pulumi:"multi"`
@@ -162,7 +162,7 @@ func (o GetZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone IDs.
+// (List) A list of zone IDs.
 func (o GetZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -184,7 +184,7 @@ func (o GetZonesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of availability zones. Each element contains the following attributes:
+// A list of availability zones.
 func (o GetZonesResultOutput) Zones() GetZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []GetZonesZone { return v.Zones }).(GetZonesZoneArrayOutput)
 }

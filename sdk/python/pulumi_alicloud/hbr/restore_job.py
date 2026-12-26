@@ -49,30 +49,54 @@ class RestoreJobArgs:
         """
         The set of arguments for constructing a RestoreJob resource.
 
-        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+               
+               > **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         :param pulumi.Input[_builtins.str] snapshot_hash: The hashcode of Snapshot.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of Snapshot.
-        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
         :param pulumi.Input[_builtins.str] vault_id: The ID of backup vault.
         :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
-        :param pulumi.Input[_builtins.str] exclude: The exclude path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] include: The include path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] options: Recovery options. **NOTE:** Required while source_type equals `OSS` or `NAS`, invalid while source_type equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
-        :param pulumi.Input['RestoreJobOtsDetailArgs'] ots_detail: The details about the Tablestore instance. See the following `Block ots_detail`.
+        :param pulumi.Input[_builtins.str] exclude: The exclude path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] include: The include path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] options: Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
+        :param pulumi.Input['RestoreJobOtsDetailArgs'] ots_detail: The details about the Tablestore instance. See `ots_detail` below.
         :param pulumi.Input[_builtins.str] restore_job_id: Restore Job ID. It's the unique key of this resource, if you want to set this argument by yourself, you must specify a unique keyword that never appears.
-        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket. **NOTE:** Required while source_type equals `OSS`,
+        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket.
+               
+               > **NOTE:** Required while source_type equals `OSS`,
         :param pulumi.Input[_builtins.str] target_client_id: The target client ID.
-        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System. **NOTE:** While source_type equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System.
+               
+               > **NOTE:** While `source_type` equals `NAS`, this parameter must be set. It is not required when `source_type` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         :param pulumi.Input[_builtins.str] target_data_source_id: The target data source ID.
-        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System. **NOTE:** Required while source_type equals `NAS`
-        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance. **NOTE:** Required while source_type equals `ECS_FILE`
-        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.**WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance. **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object. **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data. **WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System.
+               
+               > **NOTE:** Required while `source_type` equals `NAS` or `CPFS`.
+        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance.
+               
+               > **NOTE:** Required while source_type equals `ECS_FILE`
+        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance.
+               
+               > **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object.
+               
+               > **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         :param pulumi.Input[_builtins.str] udm_detail: The full machine backup details.
         """
         pulumi.set(__self__, "restore_type", restore_type)
@@ -125,7 +149,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="restoreType")
     def restore_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+
+        > **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         """
         return pulumi.get(self, "restore_type")
 
@@ -161,7 +187,7 @@ class RestoreJobArgs:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+        The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
         """
         return pulumi.get(self, "source_type")
 
@@ -221,7 +247,9 @@ class RestoreJobArgs:
     @pulumi.getter
     def exclude(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The exclude path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The exclude path.
+
+        > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "exclude")
 
@@ -233,7 +261,9 @@ class RestoreJobArgs:
     @pulumi.getter
     def include(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The include path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The include path.
+
+        > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "include")
 
@@ -245,7 +275,7 @@ class RestoreJobArgs:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Recovery options. **NOTE:** Required while source_type equals `OSS` or `NAS`, invalid while source_type equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
+        Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
         """
         return pulumi.get(self, "options")
 
@@ -257,7 +287,7 @@ class RestoreJobArgs:
     @pulumi.getter(name="otsDetail")
     def ots_detail(self) -> pulumi.Input[Optional['RestoreJobOtsDetailArgs']]:
         """
-        The details about the Tablestore instance. See the following `Block ots_detail`.
+        The details about the Tablestore instance. See `ots_detail` below.
         """
         return pulumi.get(self, "ots_detail")
 
@@ -281,7 +311,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetBucket")
     def target_bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target name of OSS bucket. **NOTE:** Required while source_type equals `OSS`,
+        The target name of OSS bucket.
+
+        > **NOTE:** Required while source_type equals `OSS`,
         """
         return pulumi.get(self, "target_bucket")
 
@@ -305,7 +337,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetCreateTime")
     def target_create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of destination File System. **NOTE:** While source_type equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        The creation time of destination File System.
+
+        > **NOTE:** While `source_type` equals `NAS`, this parameter must be set. It is not required when `source_type` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         """
         return pulumi.get(self, "target_create_time")
 
@@ -329,7 +363,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetFileSystemId")
     def target_file_system_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of destination File System. **NOTE:** Required while source_type equals `NAS`
+        The ID of destination File System.
+
+        > **NOTE:** Required while `source_type` equals `NAS` or `CPFS`.
         """
         return pulumi.get(self, "target_file_system_id")
 
@@ -341,7 +377,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetInstanceId")
     def target_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target ID of ECS instance. **NOTE:** Required while source_type equals `ECS_FILE`
+        The target ID of ECS instance.
+
+        > **NOTE:** Required while source_type equals `ECS_FILE`
         """
         return pulumi.get(self, "target_instance_id")
 
@@ -353,7 +391,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetInstanceName")
     def target_instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Table store instance to which you want to restore data.**WARNING:** Required while source_type equals `OTS_TABLE`.
+        The name of the Table store instance to which you want to restore data.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "target_instance_name")
 
@@ -365,7 +405,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetPath")
     def target_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target file path of (ECS) instance. **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The target file path of (ECS) instance.
+
+        > **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "target_path")
 
@@ -377,7 +419,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetPrefix")
     def target_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target prefix of the OSS object. **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The target prefix of the OSS object.
+
+        > **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "target_prefix")
 
@@ -389,7 +433,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetTableName")
     def target_table_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the table that stores the restored data. **WARNING:** Required while source_type equals `OTS_TABLE`.
+        The name of the table that stores the restored data.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "target_table_name")
 
@@ -401,7 +447,9 @@ class RestoreJobArgs:
     @pulumi.getter(name="targetTime")
     def target_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         """
         return pulumi.get(self, "target_time")
 
@@ -457,27 +505,51 @@ class _RestoreJobState:
         :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
-        :param pulumi.Input[_builtins.str] exclude: The exclude path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] include: The include path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] options: Recovery options. **NOTE:** Required while source_type equals `OSS` or `NAS`, invalid while source_type equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
-        :param pulumi.Input['RestoreJobOtsDetailArgs'] ots_detail: The details about the Tablestore instance. See the following `Block ots_detail`.
+        :param pulumi.Input[_builtins.str] exclude: The exclude path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] include: The include path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] options: Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
+        :param pulumi.Input['RestoreJobOtsDetailArgs'] ots_detail: The details about the Tablestore instance. See `ots_detail` below.
         :param pulumi.Input[_builtins.str] restore_job_id: Restore Job ID. It's the unique key of this resource, if you want to set this argument by yourself, you must specify a unique keyword that never appears.
-        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+               
+               > **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         :param pulumi.Input[_builtins.str] snapshot_hash: The hashcode of Snapshot.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of Snapshot.
-        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
-        :param pulumi.Input[_builtins.str] status: The Restore Job Status.
-        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket. **NOTE:** Required while source_type equals `OSS`,
+        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
+        :param pulumi.Input[_builtins.str] status: (String) The Restore Job Status.
+        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket.
+               
+               > **NOTE:** Required while source_type equals `OSS`,
         :param pulumi.Input[_builtins.str] target_client_id: The target client ID.
-        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System. **NOTE:** While source_type equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System.
+               
+               > **NOTE:** While `source_type` equals `NAS`, this parameter must be set. It is not required when `source_type` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         :param pulumi.Input[_builtins.str] target_data_source_id: The target data source ID.
-        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System. **NOTE:** Required while source_type equals `NAS`
-        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance. **NOTE:** Required while source_type equals `ECS_FILE`
-        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.**WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance. **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object. **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data. **WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System.
+               
+               > **NOTE:** Required while `source_type` equals `NAS` or `CPFS`.
+        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance.
+               
+               > **NOTE:** Required while source_type equals `ECS_FILE`
+        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance.
+               
+               > **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object.
+               
+               > **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         :param pulumi.Input[_builtins.str] udm_detail: The full machine backup details.
         :param pulumi.Input[_builtins.str] vault_id: The ID of backup vault.
         """
@@ -574,7 +646,9 @@ class _RestoreJobState:
     @pulumi.getter
     def exclude(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The exclude path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The exclude path.
+
+        > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "exclude")
 
@@ -586,7 +660,9 @@ class _RestoreJobState:
     @pulumi.getter
     def include(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The include path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The include path.
+
+        > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "include")
 
@@ -598,7 +674,7 @@ class _RestoreJobState:
     @pulumi.getter
     def options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Recovery options. **NOTE:** Required while source_type equals `OSS` or `NAS`, invalid while source_type equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
+        Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
         """
         return pulumi.get(self, "options")
 
@@ -610,7 +686,7 @@ class _RestoreJobState:
     @pulumi.getter(name="otsDetail")
     def ots_detail(self) -> pulumi.Input[Optional['RestoreJobOtsDetailArgs']]:
         """
-        The details about the Tablestore instance. See the following `Block ots_detail`.
+        The details about the Tablestore instance. See `ots_detail` below.
         """
         return pulumi.get(self, "ots_detail")
 
@@ -634,7 +710,9 @@ class _RestoreJobState:
     @pulumi.getter(name="restoreType")
     def restore_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+
+        > **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         """
         return pulumi.get(self, "restore_type")
 
@@ -670,7 +748,7 @@ class _RestoreJobState:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+        The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
         """
         return pulumi.get(self, "source_type")
 
@@ -682,7 +760,7 @@ class _RestoreJobState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Restore Job Status.
+        (String) The Restore Job Status.
         """
         return pulumi.get(self, "status")
 
@@ -694,7 +772,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetBucket")
     def target_bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target name of OSS bucket. **NOTE:** Required while source_type equals `OSS`,
+        The target name of OSS bucket.
+
+        > **NOTE:** Required while source_type equals `OSS`,
         """
         return pulumi.get(self, "target_bucket")
 
@@ -718,7 +798,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetCreateTime")
     def target_create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of destination File System. **NOTE:** While source_type equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        The creation time of destination File System.
+
+        > **NOTE:** While `source_type` equals `NAS`, this parameter must be set. It is not required when `source_type` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         """
         return pulumi.get(self, "target_create_time")
 
@@ -742,7 +824,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetFileSystemId")
     def target_file_system_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of destination File System. **NOTE:** Required while source_type equals `NAS`
+        The ID of destination File System.
+
+        > **NOTE:** Required while `source_type` equals `NAS` or `CPFS`.
         """
         return pulumi.get(self, "target_file_system_id")
 
@@ -754,7 +838,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetInstanceId")
     def target_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target ID of ECS instance. **NOTE:** Required while source_type equals `ECS_FILE`
+        The target ID of ECS instance.
+
+        > **NOTE:** Required while source_type equals `ECS_FILE`
         """
         return pulumi.get(self, "target_instance_id")
 
@@ -766,7 +852,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetInstanceName")
     def target_instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Table store instance to which you want to restore data.**WARNING:** Required while source_type equals `OTS_TABLE`.
+        The name of the Table store instance to which you want to restore data.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "target_instance_name")
 
@@ -778,7 +866,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetPath")
     def target_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target file path of (ECS) instance. **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The target file path of (ECS) instance.
+
+        > **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "target_path")
 
@@ -790,7 +880,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetPrefix")
     def target_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target prefix of the OSS object. **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The target prefix of the OSS object.
+
+        > **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "target_prefix")
 
@@ -802,7 +894,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetTableName")
     def target_table_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the table that stores the restored data. **WARNING:** Required while source_type equals `OTS_TABLE`.
+        The name of the table that stores the restored data.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "target_table_name")
 
@@ -814,7 +908,9 @@ class _RestoreJobState:
     @pulumi.getter(name="targetTime")
     def target_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         """
         return pulumi.get(self, "target_time")
 
@@ -886,6 +982,8 @@ class RestoreJob(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.133.0.
 
+        > **NOTE:** Creating a restore job succeeds once the job is accepted by the service (`RUNNING`) or already `COMPLETE`; the `create` timeout only bounds this acceptance wait (default 3 minutes). If the job reaches `PARTIAL_COMPLETE` (partially successful per the HBR API), `FAILED`, `CANCELED` or `EXPIRED` within that window, creation fails with that terminal status; otherwise the terminal status is reflected by the `status` attribute on refresh.
+
         ## Example Usage
 
         Basic Usage
@@ -934,6 +1032,32 @@ class RestoreJob(pulumi.CustomResource):
             snapshot_id=ecs_snapshots.snapshots[0].snapshot_id,
             target_instance_id=default.plans[0].instance_id,
             target_path="/")
+        ```
+
+        CPFS Agentless Restore
+
+        This example restores an existing CPFS backup point to a target CPFS file system. Set the vault, snapshot ID, snapshot hash and target file system variables to values from your existing CPFS backup infrastructure.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        config = pulumi.Config()
+        # The ID of the backup vault that stores the CPFS snapshot.
+        cpfs_vault_id = config.require("cpfsVaultId")
+        # The ID of the CPFS snapshot to restore.
+        cpfs_snapshot_id = config.require("cpfsSnapshotId")
+        # The hash of the CPFS snapshot to restore.
+        cpfs_snapshot_hash = config.require("cpfsSnapshotHash")
+        # The ID of the target CPFS file system.
+        cpfs_target_file_system_id = config.require("cpfsTargetFileSystemId")
+        cpfs = alicloud.hbr.RestoreJob("cpfs",
+            vault_id=cpfs_vault_id,
+            snapshot_id=cpfs_snapshot_id,
+            snapshot_hash=cpfs_snapshot_hash,
+            source_type="CPFS",
+            restore_type="CPFS",
+            target_file_system_id=cpfs_target_file_system_id)
         ```
 
         > **NOTE:** This resource can only be created, cannot be modified or deleted. Therefore, any modification of the resource attribute will not affect exist resource.
@@ -954,26 +1078,50 @@ class RestoreJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
-        :param pulumi.Input[_builtins.str] exclude: The exclude path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] include: The include path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] options: Recovery options. **NOTE:** Required while source_type equals `OSS` or `NAS`, invalid while source_type equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
-        :param pulumi.Input[Union['RestoreJobOtsDetailArgs', 'RestoreJobOtsDetailArgsDict', 'outputs.RestoreJobOtsDetail']] ots_detail: The details about the Tablestore instance. See the following `Block ots_detail`.
+        :param pulumi.Input[_builtins.str] exclude: The exclude path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] include: The include path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] options: Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
+        :param pulumi.Input[Union['RestoreJobOtsDetailArgs', 'RestoreJobOtsDetailArgsDict', 'outputs.RestoreJobOtsDetail']] ots_detail: The details about the Tablestore instance. See `ots_detail` below.
         :param pulumi.Input[_builtins.str] restore_job_id: Restore Job ID. It's the unique key of this resource, if you want to set this argument by yourself, you must specify a unique keyword that never appears.
-        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+               
+               > **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         :param pulumi.Input[_builtins.str] snapshot_hash: The hashcode of Snapshot.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of Snapshot.
-        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
-        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket. **NOTE:** Required while source_type equals `OSS`,
+        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
+        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket.
+               
+               > **NOTE:** Required while source_type equals `OSS`,
         :param pulumi.Input[_builtins.str] target_client_id: The target client ID.
-        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System. **NOTE:** While source_type equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System.
+               
+               > **NOTE:** While `source_type` equals `NAS`, this parameter must be set. It is not required when `source_type` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         :param pulumi.Input[_builtins.str] target_data_source_id: The target data source ID.
-        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System. **NOTE:** Required while source_type equals `NAS`
-        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance. **NOTE:** Required while source_type equals `ECS_FILE`
-        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.**WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance. **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object. **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data. **WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System.
+               
+               > **NOTE:** Required while `source_type` equals `NAS` or `CPFS`.
+        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance.
+               
+               > **NOTE:** Required while source_type equals `ECS_FILE`
+        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance.
+               
+               > **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object.
+               
+               > **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         :param pulumi.Input[_builtins.str] udm_detail: The full machine backup details.
         :param pulumi.Input[_builtins.str] vault_id: The ID of backup vault.
         """
@@ -989,6 +1137,8 @@ class RestoreJob(pulumi.CustomResource):
         For information about Hybrid Backup Recovery (HBR) Restore Job and how to use it, see [What is Restore Job](https://www.alibabacloud.com/help/doc-detail/186575.htm).
 
         > **NOTE:** Available since v1.133.0.
+
+        > **NOTE:** Creating a restore job succeeds once the job is accepted by the service (`RUNNING`) or already `COMPLETE`; the `create` timeout only bounds this acceptance wait (default 3 minutes). If the job reaches `PARTIAL_COMPLETE` (partially successful per the HBR API), `FAILED`, `CANCELED` or `EXPIRED` within that window, creation fails with that terminal status; otherwise the terminal status is reflected by the `status` attribute on refresh.
 
         ## Example Usage
 
@@ -1038,6 +1188,32 @@ class RestoreJob(pulumi.CustomResource):
             snapshot_id=ecs_snapshots.snapshots[0].snapshot_id,
             target_instance_id=default.plans[0].instance_id,
             target_path="/")
+        ```
+
+        CPFS Agentless Restore
+
+        This example restores an existing CPFS backup point to a target CPFS file system. Set the vault, snapshot ID, snapshot hash and target file system variables to values from your existing CPFS backup infrastructure.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        config = pulumi.Config()
+        # The ID of the backup vault that stores the CPFS snapshot.
+        cpfs_vault_id = config.require("cpfsVaultId")
+        # The ID of the CPFS snapshot to restore.
+        cpfs_snapshot_id = config.require("cpfsSnapshotId")
+        # The hash of the CPFS snapshot to restore.
+        cpfs_snapshot_hash = config.require("cpfsSnapshotHash")
+        # The ID of the target CPFS file system.
+        cpfs_target_file_system_id = config.require("cpfsTargetFileSystemId")
+        cpfs = alicloud.hbr.RestoreJob("cpfs",
+            vault_id=cpfs_vault_id,
+            snapshot_id=cpfs_snapshot_id,
+            snapshot_hash=cpfs_snapshot_hash,
+            source_type="CPFS",
+            restore_type="CPFS",
+            target_file_system_id=cpfs_target_file_system_id)
         ```
 
         > **NOTE:** This resource can only be created, cannot be modified or deleted. Therefore, any modification of the resource attribute will not affect exist resource.
@@ -1184,27 +1360,51 @@ class RestoreJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
-        :param pulumi.Input[_builtins.str] exclude: The exclude path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] include: The include path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] options: Recovery options. **NOTE:** Required while source_type equals `OSS` or `NAS`, invalid while source_type equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
-        :param pulumi.Input[Union['RestoreJobOtsDetailArgs', 'RestoreJobOtsDetailArgsDict', 'outputs.RestoreJobOtsDetail']] ots_detail: The details about the Tablestore instance. See the following `Block ots_detail`.
+        :param pulumi.Input[_builtins.str] exclude: The exclude path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] include: The include path.
+               
+               > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] options: Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
+        :param pulumi.Input[Union['RestoreJobOtsDetailArgs', 'RestoreJobOtsDetailArgsDict', 'outputs.RestoreJobOtsDetail']] ots_detail: The details about the Tablestore instance. See `ots_detail` below.
         :param pulumi.Input[_builtins.str] restore_job_id: Restore Job ID. It's the unique key of this resource, if you want to set this argument by yourself, you must specify a unique keyword that never appears.
-        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        :param pulumi.Input[_builtins.str] restore_type: The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+               
+               > **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         :param pulumi.Input[_builtins.str] snapshot_hash: The hashcode of Snapshot.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of Snapshot.
-        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
-        :param pulumi.Input[_builtins.str] status: The Restore Job Status.
-        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket. **NOTE:** Required while source_type equals `OSS`,
+        :param pulumi.Input[_builtins.str] source_type: The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
+        :param pulumi.Input[_builtins.str] status: (String) The Restore Job Status.
+        :param pulumi.Input[_builtins.str] target_bucket: The target name of OSS bucket.
+               
+               > **NOTE:** Required while source_type equals `OSS`,
         :param pulumi.Input[_builtins.str] target_client_id: The target client ID.
-        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System. **NOTE:** While source_type equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] target_create_time: The creation time of destination File System.
+               
+               > **NOTE:** While `source_type` equals `NAS`, this parameter must be set. It is not required when `source_type` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         :param pulumi.Input[_builtins.str] target_data_source_id: The target data source ID.
-        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System. **NOTE:** Required while source_type equals `NAS`
-        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance. **NOTE:** Required while source_type equals `ECS_FILE`
-        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.**WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance. **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object. **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
-        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data. **WARNING:** Required while source_type equals `OTS_TABLE`.
-        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        :param pulumi.Input[_builtins.str] target_file_system_id: The ID of destination File System.
+               
+               > **NOTE:** Required while `source_type` equals `NAS` or `CPFS`.
+        :param pulumi.Input[_builtins.str] target_instance_id: The target ID of ECS instance.
+               
+               > **NOTE:** Required while source_type equals `ECS_FILE`
+        :param pulumi.Input[_builtins.str] target_instance_name: The name of the Table store instance to which you want to restore data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_path: The target file path of (ECS) instance.
+               
+               > **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_prefix: The target prefix of the OSS object.
+               
+               > **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        :param pulumi.Input[_builtins.str] target_table_name: The name of the table that stores the restored data.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] target_time: The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+               
+               > **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         :param pulumi.Input[_builtins.str] udm_detail: The full machine backup details.
         :param pulumi.Input[_builtins.str] vault_id: The ID of backup vault.
         """
@@ -1326,7 +1526,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter
     def exclude(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The exclude path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The exclude path.
+
+        > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "exclude")
 
@@ -1334,7 +1536,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter
     def include(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The include path. **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The include path.
+
+        > **NOTE:** Invalid while source_type equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while source_type equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "include")
 
@@ -1342,7 +1546,7 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter
     def options(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Recovery options. **NOTE:** Required while source_type equals `OSS` or `NAS`, invalid while source_type equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
+        Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
         """
         return pulumi.get(self, "options")
 
@@ -1350,7 +1554,7 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="otsDetail")
     def ots_detail(self) -> pulumi.Output['outputs.RestoreJobOtsDetail']:
         """
-        The details about the Tablestore instance. See the following `Block ots_detail`.
+        The details about the Tablestore instance. See `ots_detail` below.
         """
         return pulumi.get(self, "ots_detail")
 
@@ -1366,7 +1570,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="restoreType")
     def restore_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+
+        > **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         """
         return pulumi.get(self, "restore_type")
 
@@ -1390,7 +1596,7 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+        The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
         """
         return pulumi.get(self, "source_type")
 
@@ -1398,7 +1604,7 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The Restore Job Status.
+        (String) The Restore Job Status.
         """
         return pulumi.get(self, "status")
 
@@ -1406,7 +1612,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetBucket")
     def target_bucket(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The target name of OSS bucket. **NOTE:** Required while source_type equals `OSS`,
+        The target name of OSS bucket.
+
+        > **NOTE:** Required while source_type equals `OSS`,
         """
         return pulumi.get(self, "target_bucket")
 
@@ -1420,9 +1628,11 @@ class RestoreJob(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="targetCreateTime")
-    def target_create_time(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def target_create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of destination File System. **NOTE:** While source_type equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        The creation time of destination File System.
+
+        > **NOTE:** While `source_type` equals `NAS`, this parameter must be set. It is not required when `source_type` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         """
         return pulumi.get(self, "target_create_time")
 
@@ -1438,7 +1648,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetFileSystemId")
     def target_file_system_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of destination File System. **NOTE:** Required while source_type equals `NAS`
+        The ID of destination File System.
+
+        > **NOTE:** Required while `source_type` equals `NAS` or `CPFS`.
         """
         return pulumi.get(self, "target_file_system_id")
 
@@ -1446,7 +1658,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetInstanceId")
     def target_instance_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The target ID of ECS instance. **NOTE:** Required while source_type equals `ECS_FILE`
+        The target ID of ECS instance.
+
+        > **NOTE:** Required while source_type equals `ECS_FILE`
         """
         return pulumi.get(self, "target_instance_id")
 
@@ -1454,7 +1668,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetInstanceName")
     def target_instance_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the Table store instance to which you want to restore data.**WARNING:** Required while source_type equals `OTS_TABLE`.
+        The name of the Table store instance to which you want to restore data.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "target_instance_name")
 
@@ -1462,7 +1678,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetPath")
     def target_path(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The target file path of (ECS) instance. **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The target file path of (ECS) instance.
+
+        > **WARNING:** Required while source_type equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "target_path")
 
@@ -1470,7 +1688,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetPrefix")
     def target_prefix(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The target prefix of the OSS object. **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        The target prefix of the OSS object.
+
+        > **WARNING:** Required while source_type equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         """
         return pulumi.get(self, "target_prefix")
 
@@ -1478,7 +1698,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetTableName")
     def target_table_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the table that stores the restored data. **WARNING:** Required while source_type equals `OTS_TABLE`.
+        The name of the table that stores the restored data.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "target_table_name")
 
@@ -1486,7 +1708,9 @@ class RestoreJob(pulumi.CustomResource):
     @pulumi.getter(name="targetTime")
     def target_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+
+        > **WARNING:** Required while source_type equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         """
         return pulumi.get(self, "target_time")
 

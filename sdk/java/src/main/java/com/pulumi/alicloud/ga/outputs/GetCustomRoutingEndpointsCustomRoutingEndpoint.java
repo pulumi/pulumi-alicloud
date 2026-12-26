@@ -16,12 +16,12 @@ public final class GetCustomRoutingEndpointsCustomRoutingEndpoint {
      */
     private String acceleratorId;
     /**
-     * @return The ID of the Custom Routing Endpoint.
+     * @return (String) The ID of the Custom Routing Endpoint.
      * 
      */
     private String customRoutingEndpointId;
     /**
-     * @return The ID of the endpoint (vSwitch).
+     * @return (String) The ID of the endpoint (vSwitch).
      * 
      */
     private String endpoint;
@@ -31,7 +31,7 @@ public final class GetCustomRoutingEndpointsCustomRoutingEndpoint {
      */
     private String endpointGroupId;
     /**
-     * @return The id of the Global Accelerator Custom Routing Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_id&gt;`.
+     * @return (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_id&gt;`.
      * 
      */
     private String id;
@@ -41,12 +41,12 @@ public final class GetCustomRoutingEndpointsCustomRoutingEndpoint {
      */
     private String listenerId;
     /**
-     * @return The access policy of traffic for the specified endpoint.
+     * @return (String) The access policy of traffic for the specified endpoint.
      * 
      */
     private String trafficToEndpointPolicy;
     /**
-     * @return The backend service type of the endpoint.
+     * @return (String) The backend service type of the endpoint.
      * 
      */
     private String type;
@@ -60,14 +60,14 @@ public final class GetCustomRoutingEndpointsCustomRoutingEndpoint {
         return this.acceleratorId;
     }
     /**
-     * @return The ID of the Custom Routing Endpoint.
+     * @return (String) The ID of the Custom Routing Endpoint.
      * 
      */
     public String customRoutingEndpointId() {
         return this.customRoutingEndpointId;
     }
     /**
-     * @return The ID of the endpoint (vSwitch).
+     * @return (String) The ID of the endpoint (vSwitch).
      * 
      */
     public String endpoint() {
@@ -81,7 +81,7 @@ public final class GetCustomRoutingEndpointsCustomRoutingEndpoint {
         return this.endpointGroupId;
     }
     /**
-     * @return The id of the Global Accelerator Custom Routing Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_id&gt;`.
+     * @return (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_id&gt;`.
      * 
      */
     public String id() {
@@ -95,14 +95,14 @@ public final class GetCustomRoutingEndpointsCustomRoutingEndpoint {
         return this.listenerId;
     }
     /**
-     * @return The access policy of traffic for the specified endpoint.
+     * @return (String) The access policy of traffic for the specified endpoint.
      * 
      */
     public String trafficToEndpointPolicy() {
         return this.trafficToEndpointPolicy;
     }
     /**
-     * @return The backend service type of the endpoint.
+     * @return (String) The backend service type of the endpoint.
      * 
      */
     public String type() {

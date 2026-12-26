@@ -27,24 +27,24 @@ public final class GetSecurityGroupsResult {
      */
     private String id;
     /**
-     * @return A list of Security Group IDs.
+     * @return (List) A list of Security Group IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Security Group names.
+     * @return (List) A list of Security Group names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the Security Group.
+     * @return (String) The ID of the Security Group.
      * 
      */
     private @Nullable String securityGroupId;
     /**
-     * @return Security group name.
+     * @return (String) Security group name.
      * 
      */
     private @Nullable String securityGroupName;
@@ -68,7 +68,7 @@ public final class GetSecurityGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of Security Group IDs.
+     * @return (List) A list of Security Group IDs.
      * 
      */
     public List<String> ids() {
@@ -78,7 +78,7 @@ public final class GetSecurityGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Security Group names.
+     * @return (List) A list of Security Group names.
      * 
      */
     public List<String> names() {
@@ -88,14 +88,14 @@ public final class GetSecurityGroupsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the Security Group.
+     * @return (String) The ID of the Security Group.
      * 
      */
     public Optional<String> securityGroupId() {
         return Optional.ofNullable(this.securityGroupId);
     }
     /**
-     * @return Security group name.
+     * @return (String) Security group name.
      * 
      */
     public Optional<String> securityGroupName() {

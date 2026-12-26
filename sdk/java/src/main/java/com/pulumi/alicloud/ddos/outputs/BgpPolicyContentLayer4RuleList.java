@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class BgpPolicyContentLayer4RuleList {
     /**
-     * @return 1 for observation 2 for blocking.
+     * @return The action of the layer 4 rule. Valid values: `observe` and `block`.
      * 
      */
     private String action;
@@ -51,7 +51,7 @@ public final class BgpPolicyContentLayer4RuleList {
 
     private BgpPolicyContentLayer4RuleList() {}
     /**
-     * @return 1 for observation 2 for blocking.
+     * @return The action of the layer 4 rule. Valid values: `observe` and `block`.
      * 
      */
     public String action() {

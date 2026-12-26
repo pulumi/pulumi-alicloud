@@ -295,7 +295,7 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetAccountsResult
     {
         /// <summary>
-        /// A list of PolarDB cluster accounts. Each element contains the following attributes:
+        /// A list of PolarDB cluster accounts.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccountsAccountResult> Accounts;
         public readonly string DbClusterId;
@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.PolarDB
         public readonly string Id;
         public readonly string? NameRegex;
         /// <summary>
-        /// Account name of the cluster.
+        /// (List) Account name of the cluster.
         /// </summary>
         public readonly ImmutableArray<string> Names;
 

@@ -54,6 +54,7 @@ namespace Pulumi.AliCloud.Eflo
     /// 
     /// });
     /// ```
+    /// 
     /// Creating a PayAsYouGo eflo node
     /// 
     /// ```csharp
@@ -183,14 +184,14 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// Node Model
+        /// Node Model. This parameter conflicts with `MachineType`.
         /// </summary>
         [Output("computingServer")]
         [Obsolete(@"Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.")]
         public Output<string> ComputingServer { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -252,7 +253,11 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> NodeGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// node type
+        /// The node type. Supported values:
+        /// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+        /// - `ebs-enhanced`: Enhanced EBS node specification.
+        /// - `cpfs-enhanced`: Enhanced CPFS node specification.
+        /// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         /// </summary>
         [Output("nodeType")]
         public Output<string> NodeType { get; private set; } = null!;
@@ -266,7 +271,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> PaymentRatio { get; private set; } = null!;
 
         /// <summary>
-        /// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        /// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
         /// The default is Subscription.
         /// </summary>
         [Output("paymentType")]
@@ -289,13 +294,13 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> ProductForm { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic renewal period, in months.
+        /// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
         /// 
         /// &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         /// </summary>
@@ -304,8 +309,8 @@ namespace Pulumi.AliCloud.Eflo
 
         /// <summary>
         /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// The default ManualRenewal.
         /// </summary>
@@ -335,7 +340,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> StageNum { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Valid values: `Unused`, `Using`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -347,7 +352,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Custom Data
+        /// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Output("userData")]
         public Output<string> UserData { get; private set; } = null!;
@@ -443,7 +448,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// Node Model
+        /// Node Model. This parameter conflicts with `MachineType`.
         /// </summary>
         [Input("computingServer")]
         [Obsolete(@"Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.")]
@@ -528,7 +533,11 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? NodeGroupId { get; set; }
 
         /// <summary>
-        /// node type
+        /// The node type. Supported values:
+        /// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+        /// - `ebs-enhanced`: Enhanced EBS node specification.
+        /// - `cpfs-enhanced`: Enhanced CPFS node specification.
+        /// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         /// </summary>
         [Input("nodeType")]
         public Input<string>? NodeType { get; set; }
@@ -542,7 +551,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? PaymentRatio { get; set; }
 
         /// <summary>
-        /// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        /// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
         /// The default is Subscription.
         /// </summary>
         [Input("paymentType")]
@@ -565,7 +574,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ProductForm { get; set; }
 
         /// <summary>
-        /// Automatic renewal period, in months.
+        /// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
         /// 
         /// &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         /// </summary>
@@ -574,8 +583,8 @@ namespace Pulumi.AliCloud.Eflo
 
         /// <summary>
         /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// The default ManualRenewal.
         /// </summary>
@@ -605,7 +614,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? StageNum { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Valid values: `Unused`, `Using`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -623,7 +632,7 @@ namespace Pulumi.AliCloud.Eflo
         }
 
         /// <summary>
-        /// Custom Data
+        /// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
@@ -677,14 +686,14 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// Node Model
+        /// Node Model. This parameter conflicts with `MachineType`.
         /// </summary>
         [Input("computingServer")]
         [Obsolete(@"Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.")]
         public Input<string>? ComputingServer { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -768,7 +777,11 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? NodeGroupId { get; set; }
 
         /// <summary>
-        /// node type
+        /// The node type. Supported values:
+        /// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+        /// - `ebs-enhanced`: Enhanced EBS node specification.
+        /// - `cpfs-enhanced`: Enhanced CPFS node specification.
+        /// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         /// </summary>
         [Input("nodeType")]
         public Input<string>? NodeType { get; set; }
@@ -782,7 +795,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? PaymentRatio { get; set; }
 
         /// <summary>
-        /// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        /// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
         /// The default is Subscription.
         /// </summary>
         [Input("paymentType")]
@@ -805,13 +818,13 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ProductForm { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Automatic renewal period, in months.
+        /// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
         /// 
         /// &gt; **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         /// </summary>
@@ -820,8 +833,8 @@ namespace Pulumi.AliCloud.Eflo
 
         /// <summary>
         /// Automatic renewal status, value:
-        /// - AutoRenewal: automatic renewal.
-        /// - ManualRenewal: manual renewal.
+        /// - `AutoRenewal`: automatic renewal.
+        /// - `ManualRenewal`: manual renewal.
         /// 
         /// The default ManualRenewal.
         /// </summary>
@@ -851,7 +864,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? StageNum { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Valid values: `Unused`, `Using`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -869,7 +882,7 @@ namespace Pulumi.AliCloud.Eflo
         }
 
         /// <summary>
-        /// Custom Data
+        /// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }

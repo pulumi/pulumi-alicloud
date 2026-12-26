@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Express Connect Virtual Physical Connection available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0
  *
  * ## Example Usage
  *
@@ -50,15 +50,18 @@ export function getVirtualPhysicalConnections(args?: GetVirtualPhysicalConnectio
 export interface GetVirtualPhysicalConnectionsArgs {
     /**
      * The commercial status of the physical line. Value:
-     * - **Normal**: activated.
-     * - **Financialized**: Arrears locked.
-     * - **SecurityLocked**: locked for security reasons.
+     * - `Normal`: activated.
+     * - `FinancialLocked`: Arrears locked.
+     * - `SecurityLocked`: locked for security reasons.
      */
     businessStatus?: string;
     /**
      * A list of Virtual Physical Connection IDs.
      */
     ids?: string[];
+    /**
+     * Whether the virtual physical connection is confirmed.
+     */
     isConfirmed?: boolean;
     /**
      * A regex string to filter results by Group Metric Rule name.
@@ -78,9 +81,9 @@ export interface GetVirtualPhysicalConnectionsArgs {
     virtualPhysicalConnectionIds?: string[];
     /**
      * The business status of the shared line. Value:
-     * - **Confirmed**: The shared line has been Confirmed to receive.
-     * - **UnConfirmed**: The shared line has not been confirmed to be received.
-     * - **Deleted**: The shared line has been Deleted.
+     * - `Confirmed`: The shared line has been Confirmed to receive.
+     * - `UnConfirmed`: The shared line has not been confirmed to be received.
+     * - `Deleted`: The shared line has been Deleted.
      */
     virtualPhysicalConnectionStatus?: string;
     /**
@@ -98,11 +101,11 @@ export interface GetVirtualPhysicalConnectionsArgs {
  */
 export interface GetVirtualPhysicalConnectionsResult {
     /**
-     * The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      */
     readonly businessStatus?: string;
     /**
-     * A list of Virtual Physical Connection Entries. Each element contains the following attributes:
+     * A list of Virtual Physical Connection Entries.
      */
     readonly connections: outputs.expressconnect.GetVirtualPhysicalConnectionsConnection[];
     /**
@@ -110,35 +113,35 @@ export interface GetVirtualPhysicalConnectionsResult {
      */
     readonly id: string;
     /**
-     * A list of Virtual Physical Connection IDs.
+     * (List) A list of Virtual Physical Connection IDs.
      */
     readonly ids: string[];
     readonly isConfirmed?: boolean;
     readonly nameRegex?: string;
     /**
-     * A list of name of Virtual Physical Connections.
+     * (List) A list of name of Virtual Physical Connections.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the instance of the physical connection.
+     * (String) The ID of the instance of the physical connection.
      */
     readonly parentPhysicalConnectionId?: string;
     readonly virtualPhysicalConnectionIds?: string[];
     /**
-     * The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      */
     readonly virtualPhysicalConnectionStatus?: string;
     readonly vlanIds?: number[];
     /**
-     * The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
+     * (String) The ID of the Alibaba Cloud account (primary account) of the owner of the shared line.
      */
     readonly vpconnAliUid?: string;
 }
 /**
  * This data source provides Express Connect Virtual Physical Connection available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0
  *
  * ## Example Usage
  *
@@ -179,15 +182,18 @@ export function getVirtualPhysicalConnectionsOutput(args?: GetVirtualPhysicalCon
 export interface GetVirtualPhysicalConnectionsOutputArgs {
     /**
      * The commercial status of the physical line. Value:
-     * - **Normal**: activated.
-     * - **Financialized**: Arrears locked.
-     * - **SecurityLocked**: locked for security reasons.
+     * - `Normal`: activated.
+     * - `FinancialLocked`: Arrears locked.
+     * - `SecurityLocked`: locked for security reasons.
      */
     businessStatus?: pulumi.Input<string | undefined>;
     /**
      * A list of Virtual Physical Connection IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Whether the virtual physical connection is confirmed.
+     */
     isConfirmed?: pulumi.Input<boolean | undefined>;
     /**
      * A regex string to filter results by Group Metric Rule name.
@@ -207,9 +213,9 @@ export interface GetVirtualPhysicalConnectionsOutputArgs {
     virtualPhysicalConnectionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The business status of the shared line. Value:
-     * - **Confirmed**: The shared line has been Confirmed to receive.
-     * - **UnConfirmed**: The shared line has not been confirmed to be received.
-     * - **Deleted**: The shared line has been Deleted.
+     * - `Confirmed`: The shared line has been Confirmed to receive.
+     * - `UnConfirmed`: The shared line has not been confirmed to be received.
+     * - `Deleted`: The shared line has been Deleted.
      */
     virtualPhysicalConnectionStatus?: pulumi.Input<string | undefined>;
     /**

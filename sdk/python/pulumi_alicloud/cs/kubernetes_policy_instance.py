@@ -29,7 +29,7 @@ class KubernetesPolicyInstanceArgs:
 
         :param pulumi.Input[_builtins.str] cluster_id: Target cluster ID
         :param pulumi.Input[_builtins.str] policy_name: Policy Name
-        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions
+        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: Limits the namespace of the policy implementation. Empty indicates all namespaces.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The parameter configuration of the current rule instance. For more information about the parameters supported by each policy rule, see [Container Security Policy Rule Base Description](https://www.alibabacloud.com/help/doc-detail/359819.html).
         """
@@ -70,7 +70,7 @@ class KubernetesPolicyInstanceArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy Governance Implementation Actions
+        Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
         """
         return pulumi.get(self, "action")
 
@@ -115,9 +115,9 @@ class _KubernetesPolicyInstanceState:
         """
         Input properties used for looking up and filtering KubernetesPolicyInstance resources.
 
-        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions
+        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
         :param pulumi.Input[_builtins.str] cluster_id: Target cluster ID
-        :param pulumi.Input[_builtins.str] instance_name: Rule Instance Name
+        :param pulumi.Input[_builtins.str] instance_name: (String) Rule Instance Name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: Limits the namespace of the policy implementation. Empty indicates all namespaces.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The parameter configuration of the current rule instance. For more information about the parameters supported by each policy rule, see [Container Security Policy Rule Base Description](https://www.alibabacloud.com/help/doc-detail/359819.html).
         :param pulumi.Input[_builtins.str] policy_name: Policy Name
@@ -139,7 +139,7 @@ class _KubernetesPolicyInstanceState:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy Governance Implementation Actions
+        Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
         """
         return pulumi.get(self, "action")
 
@@ -163,7 +163,7 @@ class _KubernetesPolicyInstanceState:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule Instance Name
+        (String) Rule Instance Name
         """
         return pulumi.get(self, "instance_name")
 
@@ -363,7 +363,7 @@ class KubernetesPolicyInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions
+        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
         :param pulumi.Input[_builtins.str] cluster_id: Target cluster ID
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: Limits the namespace of the policy implementation. Empty indicates all namespaces.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The parameter configuration of the current rule instance. For more information about the parameters supported by each policy rule, see [Container Security Policy Rule Base Description](https://www.alibabacloud.com/help/doc-detail/359819.html).
@@ -578,9 +578,9 @@ class KubernetesPolicyInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions
+        :param pulumi.Input[_builtins.str] action: Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
         :param pulumi.Input[_builtins.str] cluster_id: Target cluster ID
-        :param pulumi.Input[_builtins.str] instance_name: Rule Instance Name
+        :param pulumi.Input[_builtins.str] instance_name: (String) Rule Instance Name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: Limits the namespace of the policy implementation. Empty indicates all namespaces.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The parameter configuration of the current rule instance. For more information about the parameters supported by each policy rule, see [Container Security Policy Rule Base Description](https://www.alibabacloud.com/help/doc-detail/359819.html).
         :param pulumi.Input[_builtins.str] policy_name: Policy Name
@@ -619,7 +619,7 @@ class KubernetesPolicyInstance(pulumi.CustomResource):
     @pulumi.getter
     def action(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy Governance Implementation Actions
+        Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
         """
         return pulumi.get(self, "action")
 
@@ -635,7 +635,7 @@ class KubernetesPolicyInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Rule Instance Name
+        (String) Rule Instance Name
         """
         return pulumi.get(self, "instance_name")
 

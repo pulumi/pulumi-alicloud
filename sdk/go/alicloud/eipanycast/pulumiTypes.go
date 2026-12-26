@@ -111,33 +111,33 @@ func (o AnycastEipAddressAttachmentPopLocationArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetAnycastEipAddressesAddress struct {
-	// Anycast EIP instance account ID.
+	// (Int) Anycast EIP instance account ID.
 	AliUid int `pulumi:"aliUid"`
 	// Anycast EIP instance name.
 	AnycastEipAddressName string `pulumi:"anycastEipAddressName"`
 	// AnycastEip binding information.
 	AnycastEipBindInfoLists []GetAnycastEipAddressesAddressAnycastEipBindInfoList `pulumi:"anycastEipBindInfoLists"`
-	// Anycast EIP instance ID.
+	// (String) Anycast EIP instance ID.
 	AnycastId string `pulumi:"anycastId"`
-	// The peak bandwidth of the Anycast EIP instance, in Mbps.
+	// (Int) The peak bandwidth of the Anycast EIP instance, in Mbps.
 	Bandwidth int `pulumi:"bandwidth"`
-	// Anycast EIP instance account BID.
+	// (String) Anycast EIP instance account BID.
 	Bid string `pulumi:"bid"`
 	// The business status of the Anycast EIP instance. -`Normal`: Normal state. -`FinancialLocked`: The status of arrears locked.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// Anycast EIP instance description.
+	// (String) Anycast EIP instance description.
 	Description string `pulumi:"description"`
-	// The ID of the Anycast Eip Address.
+	// (String) The ID of the Anycast Eip Address.
 	Id string `pulumi:"id"`
-	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType string `pulumi:"internetChargeType"`
 	// Anycast EIP instance IP address.
 	IpAddress string `pulumi:"ipAddress"`
-	// The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
+	// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
+	// Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
 	ServiceLocation string `pulumi:"serviceLocation"`
-	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
 	Status string `pulumi:"status"`
 }
 
@@ -153,33 +153,33 @@ type GetAnycastEipAddressesAddressInput interface {
 }
 
 type GetAnycastEipAddressesAddressArgs struct {
-	// Anycast EIP instance account ID.
+	// (Int) Anycast EIP instance account ID.
 	AliUid pulumi.IntInput `pulumi:"aliUid"`
 	// Anycast EIP instance name.
 	AnycastEipAddressName pulumi.StringInput `pulumi:"anycastEipAddressName"`
 	// AnycastEip binding information.
 	AnycastEipBindInfoLists GetAnycastEipAddressesAddressAnycastEipBindInfoListArrayInput `pulumi:"anycastEipBindInfoLists"`
-	// Anycast EIP instance ID.
+	// (String) Anycast EIP instance ID.
 	AnycastId pulumi.StringInput `pulumi:"anycastId"`
-	// The peak bandwidth of the Anycast EIP instance, in Mbps.
+	// (Int) The peak bandwidth of the Anycast EIP instance, in Mbps.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// Anycast EIP instance account BID.
+	// (String) Anycast EIP instance account BID.
 	Bid pulumi.StringInput `pulumi:"bid"`
 	// The business status of the Anycast EIP instance. -`Normal`: Normal state. -`FinancialLocked`: The status of arrears locked.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// Anycast EIP instance description.
+	// (String) Anycast EIP instance description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Anycast Eip Address.
+	// (String) The ID of the Anycast Eip Address.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
 	// Anycast EIP instance IP address.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
+	// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
+	// Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
 	ServiceLocation pulumi.StringInput `pulumi:"serviceLocation"`
-	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+	// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -234,7 +234,7 @@ func (o GetAnycastEipAddressesAddressOutput) ToGetAnycastEipAddressesAddressOutp
 	return o
 }
 
-// Anycast EIP instance account ID.
+// (Int) Anycast EIP instance account ID.
 func (o GetAnycastEipAddressesAddressOutput) AliUid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) int { return v.AliUid }).(pulumi.IntOutput)
 }
@@ -251,17 +251,17 @@ func (o GetAnycastEipAddressesAddressOutput) AnycastEipBindInfoLists() GetAnycas
 	}).(GetAnycastEipAddressesAddressAnycastEipBindInfoListArrayOutput)
 }
 
-// Anycast EIP instance ID.
+// (String) Anycast EIP instance ID.
 func (o GetAnycastEipAddressesAddressOutput) AnycastId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.AnycastId }).(pulumi.StringOutput)
 }
 
-// The peak bandwidth of the Anycast EIP instance, in Mbps.
+// (Int) The peak bandwidth of the Anycast EIP instance, in Mbps.
 func (o GetAnycastEipAddressesAddressOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// Anycast EIP instance account BID.
+// (String) Anycast EIP instance account BID.
 func (o GetAnycastEipAddressesAddressOutput) Bid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.Bid }).(pulumi.StringOutput)
 }
@@ -271,17 +271,17 @@ func (o GetAnycastEipAddressesAddressOutput) BusinessStatus() pulumi.StringOutpu
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// Anycast EIP instance description.
+// (String) Anycast EIP instance description.
 func (o GetAnycastEipAddressesAddressOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Anycast Eip Address.
+// (String) The ID of the Anycast Eip Address.
 func (o GetAnycastEipAddressesAddressOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 func (o GetAnycastEipAddressesAddressOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
@@ -291,17 +291,17 @@ func (o GetAnycastEipAddressesAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
+// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
 func (o GetAnycastEipAddressesAddressOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
+// Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
 func (o GetAnycastEipAddressesAddressOutput) ServiceLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.ServiceLocation }).(pulumi.StringOutput)
 }
 
-// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
 func (o GetAnycastEipAddressesAddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddress) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -327,13 +327,13 @@ func (o GetAnycastEipAddressesAddressArrayOutput) Index(i pulumi.IntInput) GetAn
 }
 
 type GetAnycastEipAddressesAddressAnycastEipBindInfoList struct {
-	// The bound cloud resource instance ID.
+	// (String) The bound cloud resource instance ID.
 	BindInstanceId string `pulumi:"bindInstanceId"`
-	// The region ID of the bound cloud resource instance.
+	// (String) The region ID of the bound cloud resource instance.
 	BindInstanceRegionId string `pulumi:"bindInstanceRegionId"`
-	// Bind the cloud resource instance type.
+	// (String) Bind the cloud resource instance type.
 	BindInstanceType string `pulumi:"bindInstanceType"`
-	// Binding time.
+	// (String) Binding time.
 	BindTime string `pulumi:"bindTime"`
 }
 
@@ -349,13 +349,13 @@ type GetAnycastEipAddressesAddressAnycastEipBindInfoListInput interface {
 }
 
 type GetAnycastEipAddressesAddressAnycastEipBindInfoListArgs struct {
-	// The bound cloud resource instance ID.
+	// (String) The bound cloud resource instance ID.
 	BindInstanceId pulumi.StringInput `pulumi:"bindInstanceId"`
-	// The region ID of the bound cloud resource instance.
+	// (String) The region ID of the bound cloud resource instance.
 	BindInstanceRegionId pulumi.StringInput `pulumi:"bindInstanceRegionId"`
-	// Bind the cloud resource instance type.
+	// (String) Bind the cloud resource instance type.
 	BindInstanceType pulumi.StringInput `pulumi:"bindInstanceType"`
-	// Binding time.
+	// (String) Binding time.
 	BindTime pulumi.StringInput `pulumi:"bindTime"`
 }
 
@@ -410,22 +410,22 @@ func (o GetAnycastEipAddressesAddressAnycastEipBindInfoListOutput) ToGetAnycastE
 	return o
 }
 
-// The bound cloud resource instance ID.
+// (String) The bound cloud resource instance ID.
 func (o GetAnycastEipAddressesAddressAnycastEipBindInfoListOutput) BindInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddressAnycastEipBindInfoList) string { return v.BindInstanceId }).(pulumi.StringOutput)
 }
 
-// The region ID of the bound cloud resource instance.
+// (String) The region ID of the bound cloud resource instance.
 func (o GetAnycastEipAddressesAddressAnycastEipBindInfoListOutput) BindInstanceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddressAnycastEipBindInfoList) string { return v.BindInstanceRegionId }).(pulumi.StringOutput)
 }
 
-// Bind the cloud resource instance type.
+// (String) Bind the cloud resource instance type.
 func (o GetAnycastEipAddressesAddressAnycastEipBindInfoListOutput) BindInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddressAnycastEipBindInfoList) string { return v.BindInstanceType }).(pulumi.StringOutput)
 }
 
-// Binding time.
+// (String) Binding time.
 func (o GetAnycastEipAddressesAddressAnycastEipBindInfoListOutput) BindTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAnycastEipAddressesAddressAnycastEipBindInfoList) string { return v.BindTime }).(pulumi.StringOutput)
 }

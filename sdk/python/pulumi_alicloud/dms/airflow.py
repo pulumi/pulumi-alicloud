@@ -38,7 +38,12 @@ class AirflowArgs:
         The set of arguments for constructing a Airflow resource.
 
         :param pulumi.Input[_builtins.str] airflow_name: Name of the Airflow instance
-        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications
+        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications. Supported values:
+               - `SMALL`: Small specification.
+               - `MEDIUM`: Medium specification.
+               - `LARGE`: Large specification.
+               - `XLARGE`: Extra large specification.
+               - `X2LARGE`: Double extra large specification.
         :param pulumi.Input[_builtins.str] description: Description of the airflow instance
         :param pulumi.Input[_builtins.str] oss_bucket_name: OSS bucket name
         :param pulumi.Input[_builtins.str] oss_path: OSS path
@@ -89,7 +94,12 @@ class AirflowArgs:
     @pulumi.getter(name="appSpec")
     def app_spec(self) -> pulumi.Input[_builtins.str]:
         """
-        Airflow instance specifications
+        Airflow instance specifications. Supported values:
+        - `SMALL`: Small specification.
+        - `MEDIUM`: Medium specification.
+        - `LARGE`: Large specification.
+        - `XLARGE`: Extra large specification.
+        - `X2LARGE`: Double extra large specification.
         """
         return pulumi.get(self, "app_spec")
 
@@ -277,15 +287,20 @@ class _AirflowState:
         """
         Input properties used for looking up and filtering Airflow resources.
 
-        :param pulumi.Input[_builtins.str] airflow_id: AirflowId
+        :param pulumi.Input[_builtins.str] airflow_id: (String) AirflowId
         :param pulumi.Input[_builtins.str] airflow_name: Name of the Airflow instance
-        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications
+        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications. Supported values:
+               - `SMALL`: Small specification.
+               - `MEDIUM`: Medium specification.
+               - `LARGE`: Large specification.
+               - `XLARGE`: Extra large specification.
+               - `X2LARGE`: Double extra large specification.
         :param pulumi.Input[_builtins.str] dags_dir: Dag scan path
         :param pulumi.Input[_builtins.str] description: Description of the airflow instance
         :param pulumi.Input[_builtins.str] oss_bucket_name: OSS bucket name
         :param pulumi.Input[_builtins.str] oss_path: OSS path
         :param pulumi.Input[_builtins.str] plugins_dir: The path of the plugin scanned by the airflow instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] requirement_file: Path to installable package
         :param pulumi.Input[_builtins.str] security_group_id: Security group ID
         :param pulumi.Input[_builtins.str] startup_file: Launch script for the airflow container
@@ -334,7 +349,7 @@ class _AirflowState:
     @pulumi.getter(name="airflowId")
     def airflow_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AirflowId
+        (String) AirflowId
         """
         return pulumi.get(self, "airflow_id")
 
@@ -358,7 +373,12 @@ class _AirflowState:
     @pulumi.getter(name="appSpec")
     def app_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Airflow instance specifications
+        Airflow instance specifications. Supported values:
+        - `SMALL`: Small specification.
+        - `MEDIUM`: Medium specification.
+        - `LARGE`: Large specification.
+        - `XLARGE`: Extra large specification.
+        - `X2LARGE`: Double extra large specification.
         """
         return pulumi.get(self, "app_spec")
 
@@ -430,7 +450,7 @@ class _AirflowState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -623,7 +643,12 @@ class Airflow(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] airflow_name: Name of the Airflow instance
-        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications
+        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications. Supported values:
+               - `SMALL`: Small specification.
+               - `MEDIUM`: Medium specification.
+               - `LARGE`: Large specification.
+               - `XLARGE`: Extra large specification.
+               - `X2LARGE`: Double extra large specification.
         :param pulumi.Input[_builtins.str] dags_dir: Dag scan path
         :param pulumi.Input[_builtins.str] description: Description of the airflow instance
         :param pulumi.Input[_builtins.str] oss_bucket_name: OSS bucket name
@@ -819,15 +844,20 @@ class Airflow(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] airflow_id: AirflowId
+        :param pulumi.Input[_builtins.str] airflow_id: (String) AirflowId
         :param pulumi.Input[_builtins.str] airflow_name: Name of the Airflow instance
-        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications
+        :param pulumi.Input[_builtins.str] app_spec: Airflow instance specifications. Supported values:
+               - `SMALL`: Small specification.
+               - `MEDIUM`: Medium specification.
+               - `LARGE`: Large specification.
+               - `XLARGE`: Extra large specification.
+               - `X2LARGE`: Double extra large specification.
         :param pulumi.Input[_builtins.str] dags_dir: Dag scan path
         :param pulumi.Input[_builtins.str] description: Description of the airflow instance
         :param pulumi.Input[_builtins.str] oss_bucket_name: OSS bucket name
         :param pulumi.Input[_builtins.str] oss_path: OSS path
         :param pulumi.Input[_builtins.str] plugins_dir: The path of the plugin scanned by the airflow instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] requirement_file: Path to installable package
         :param pulumi.Input[_builtins.str] security_group_id: Security group ID
         :param pulumi.Input[_builtins.str] startup_file: Launch script for the airflow container
@@ -904,7 +934,7 @@ class Airflow(pulumi.CustomResource):
     @pulumi.getter(name="airflowId")
     def airflow_id(self) -> pulumi.Output[_builtins.str]:
         """
-        AirflowId
+        (String) AirflowId
         """
         return pulumi.get(self, "airflow_id")
 
@@ -920,7 +950,12 @@ class Airflow(pulumi.CustomResource):
     @pulumi.getter(name="appSpec")
     def app_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        Airflow instance specifications
+        Airflow instance specifications. Supported values:
+        - `SMALL`: Small specification.
+        - `MEDIUM`: Medium specification.
+        - `LARGE`: Large specification.
+        - `XLARGE`: Extra large specification.
+        - `X2LARGE`: Double extra large specification.
         """
         return pulumi.get(self, "app_spec")
 
@@ -968,7 +1003,7 @@ class Airflow(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 

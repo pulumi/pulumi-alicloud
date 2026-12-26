@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects {
     /**
-     * @return The status of the data replication task. Can be starting, doing and closing.
+     * @return (String) The status of the data replication task. Can be starting, doing and closing.
      * 
      */
     private @Nullable String status;
 
     private BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects() {}
     /**
-     * @return The status of the data replication task. Can be starting, doing and closing.
+     * @return (String) The status of the data replication task. Can be starting, doing and closing.
      * 
      */
     public Optional<String> status() {

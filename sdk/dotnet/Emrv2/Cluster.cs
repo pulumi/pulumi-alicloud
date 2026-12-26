@@ -248,7 +248,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Output<string> ClusterName { get; private set; } = null!;
 
         /// <summary>
-        /// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+        /// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
         /// </summary>
         [Output("clusterType")]
         public Output<string> ClusterType { get; private set; } = null!;
@@ -260,7 +260,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Output<bool?> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+        /// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
         /// </summary>
         [Output("deployMode")]
         public Output<string> DeployMode { get; private set; } = null!;
@@ -278,13 +278,17 @@ namespace Pulumi.AliCloud.Emrv2
         public Output<ImmutableArray<Outputs.ClusterNodeAttribute>> NodeAttributes { get; private set; } = null!;
 
         /// <summary>
-        /// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `NodeGroups` below. **NOTE:** Since version 1.227.0, the type of `NodeGroups` changed from Set to List.
+        /// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `NodeGroups` below.
+        /// 
+        /// &gt; **NOTE:** Since version 1.227.0, the type of `NodeGroups` changed from Set to List.
         /// </summary>
         [Output("nodeGroups")]
         public Output<ImmutableArray<Outputs.ClusterNodeGroup>> NodeGroups { get; private set; } = null!;
 
         /// <summary>
-        /// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `PaymentType` can be modified.
+        /// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.227.0, `PaymentType` can be modified.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -302,7 +306,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+        /// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
         /// </summary>
         [Output("securityMode")]
         public Output<string> SecurityMode { get; private set; } = null!;
@@ -408,7 +412,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Input<string> ClusterName { get; set; } = null!;
 
         /// <summary>
-        /// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+        /// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
         /// </summary>
         [Input("clusterType", required: true)]
         public Input<string> ClusterType { get; set; } = null!;
@@ -420,7 +424,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+        /// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
         /// </summary>
         [Input("deployMode")]
         public Input<string>? DeployMode { get; set; }
@@ -447,7 +451,9 @@ namespace Pulumi.AliCloud.Emrv2
         private InputList<Inputs.ClusterNodeGroupArgs>? _nodeGroups;
 
         /// <summary>
-        /// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `NodeGroups` below. **NOTE:** Since version 1.227.0, the type of `NodeGroups` changed from Set to List.
+        /// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `NodeGroups` below.
+        /// 
+        /// &gt; **NOTE:** Since version 1.227.0, the type of `NodeGroups` changed from Set to List.
         /// </summary>
         public InputList<Inputs.ClusterNodeGroupArgs> NodeGroups
         {
@@ -456,7 +462,9 @@ namespace Pulumi.AliCloud.Emrv2
         }
 
         /// <summary>
-        /// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `PaymentType` can be modified.
+        /// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.227.0, `PaymentType` can be modified.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -474,7 +482,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+        /// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
         /// </summary>
         [Input("securityMode")]
         public Input<string>? SecurityMode { get; set; }
@@ -548,7 +556,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Input<string>? ClusterName { get; set; }
 
         /// <summary>
-        /// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+        /// EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
         /// </summary>
         [Input("clusterType")]
         public Input<string>? ClusterType { get; set; }
@@ -560,7 +568,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+        /// The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
         /// </summary>
         [Input("deployMode")]
         public Input<string>? DeployMode { get; set; }
@@ -587,7 +595,9 @@ namespace Pulumi.AliCloud.Emrv2
         private InputList<Inputs.ClusterNodeGroupGetArgs>? _nodeGroups;
 
         /// <summary>
-        /// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `NodeGroups` below. **NOTE:** Since version 1.227.0, the type of `NodeGroups` changed from Set to List.
+        /// Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `NodeGroups` below.
+        /// 
+        /// &gt; **NOTE:** Since version 1.227.0, the type of `NodeGroups` changed from Set to List.
         /// </summary>
         public InputList<Inputs.ClusterNodeGroupGetArgs> NodeGroups
         {
@@ -596,7 +606,9 @@ namespace Pulumi.AliCloud.Emrv2
         }
 
         /// <summary>
-        /// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `PaymentType` can be modified.
+        /// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.227.0, `PaymentType` can be modified.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -614,7 +626,7 @@ namespace Pulumi.AliCloud.Emrv2
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+        /// The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
         /// </summary>
         [Input("securityMode")]
         public Input<string>? SecurityMode { get; set; }

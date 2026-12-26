@@ -61,14 +61,14 @@ public final class VpcNetworkAclAttachmentState extends com.pulumi.resources.Res
     }
 
     /**
-     * The status of the Network Acl Attachment.
+     * (String) The status of the Network Acl Attachment.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Network Acl Attachment.
+     * @return (String) The status of the Network Acl Attachment.
      * 
      */
     public Optional<Output<String>> status() {
@@ -166,7 +166,7 @@ public final class VpcNetworkAclAttachmentState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the Network Acl Attachment.
+         * @param status (String) The status of the Network Acl Attachment.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class VpcNetworkAclAttachmentState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the Network Acl Attachment.
+         * @param status (String) The status of the Network Acl Attachment.
          * 
          * @return builder
          * 

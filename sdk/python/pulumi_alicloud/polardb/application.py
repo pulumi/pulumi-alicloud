@@ -49,8 +49,8 @@ class ApplicationArgs:
         """
         The set of arguments for constructing a Application resource.
 
-        :param pulumi.Input[_builtins.str] application_type: The type of the application. Valid value `polarclaw`.
-        :param pulumi.Input[_builtins.str] architecture: The architecture of the application. Valid value `x86`.
+        :param pulumi.Input[_builtins.str] application_type: The type of the application. Supported values:
+        :param pulumi.Input[_builtins.str] architecture: The CPU architecture of the application. Supported values:
         :param pulumi.Input[_builtins.str] region_id: The region ID of the application.
         :param pulumi.Input[_builtins.str] ai_db_cluster_id: The ID of the AI DB cluster.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal. Valid values are `true`, `false`.
@@ -63,10 +63,14 @@ class ApplicationArgs:
         :param pulumi.Input[_builtins.str] model_base_url: The base URL for the model API.
         :param pulumi.Input[_builtins.str] model_from: The source of the model. Valid values are `bailian`,`custom`,`maas`.
         :param pulumi.Input[_builtins.str] model_name: The name of the model.
-        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Supported values:
+               - `Cover`: Overwrites the original IP whitelist (default).
+               - `Append`: Appends IP addresses.
+               - `Delete`: Deletes IP addresses.
         :param pulumi.Input[Sequence[pulumi.Input['ApplicationParameterArgs']]] parameters: The parameters of the application. See `parameters` below.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
         :param pulumi.Input[_builtins.int] period: The subscription duration in months. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_ip_array_name: The name of the IP whitelist group.
@@ -128,7 +132,7 @@ class ApplicationArgs:
     @pulumi.getter(name="applicationType")
     def application_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the application. Valid value `polarclaw`.
+        The type of the application. Supported values:
         """
         return pulumi.get(self, "application_type")
 
@@ -140,7 +144,7 @@ class ApplicationArgs:
     @pulumi.getter
     def architecture(self) -> pulumi.Input[_builtins.str]:
         """
-        The architecture of the application. Valid value `x86`.
+        The CPU architecture of the application. Supported values:
         """
         return pulumi.get(self, "architecture")
 
@@ -296,7 +300,10 @@ class ApplicationArgs:
     @pulumi.getter(name="modifyMode")
     def modify_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        The method for modifying the IP whitelist. Supported values:
+        - `Cover`: Overwrites the original IP whitelist (default).
+        - `Append`: Appends IP addresses.
+        - `Delete`: Deletes IP addresses.
         """
         return pulumi.get(self, "modify_mode")
 
@@ -333,6 +340,7 @@ class ApplicationArgs:
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The subscription duration in months. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -459,8 +467,8 @@ class _ApplicationState:
         Input properties used for looking up and filtering Application resources.
 
         :param pulumi.Input[_builtins.str] ai_db_cluster_id: The ID of the AI DB cluster.
-        :param pulumi.Input[_builtins.str] application_type: The type of the application. Valid value `polarclaw`.
-        :param pulumi.Input[_builtins.str] architecture: The architecture of the application. Valid value `x86`.
+        :param pulumi.Input[_builtins.str] application_type: The type of the application. Supported values:
+        :param pulumi.Input[_builtins.str] architecture: The CPU architecture of the application. Supported values:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal. Valid values are `true`, `false`.
         :param pulumi.Input[_builtins.str] component_id: The ID of the component.
         :param pulumi.Input[Sequence[pulumi.Input['ApplicationComponentArgs']]] components: The components of the application. See `components` below.
@@ -471,16 +479,20 @@ class _ApplicationState:
         :param pulumi.Input[_builtins.str] model_base_url: The base URL for the model API.
         :param pulumi.Input[_builtins.str] model_from: The source of the model. Valid values are `bailian`,`custom`,`maas`.
         :param pulumi.Input[_builtins.str] model_name: The name of the model.
-        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Supported values:
+               - `Cover`: Overwrites the original IP whitelist (default).
+               - `Append`: Appends IP addresses.
+               - `Delete`: Deletes IP addresses.
         :param pulumi.Input[Sequence[pulumi.Input['ApplicationParameterArgs']]] parameters: The parameters of the application. See `parameters` below.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
         :param pulumi.Input[_builtins.int] period: The subscription duration in months. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] region_id: The region ID of the application.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_ip_array_name: The name of the IP whitelist group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: The list of IP addresses allowed to access the application.
-        :param pulumi.Input[_builtins.str] status: The status of the application.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the application.
         :param pulumi.Input[_builtins.bool] upgrade_version: Whether to upgrade the version. Valid values are `true`, `false`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch.
@@ -555,7 +567,7 @@ class _ApplicationState:
     @pulumi.getter(name="applicationType")
     def application_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the application. Valid value `polarclaw`.
+        The type of the application. Supported values:
         """
         return pulumi.get(self, "application_type")
 
@@ -567,7 +579,7 @@ class _ApplicationState:
     @pulumi.getter
     def architecture(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The architecture of the application. Valid value `x86`.
+        The CPU architecture of the application. Supported values:
         """
         return pulumi.get(self, "architecture")
 
@@ -699,7 +711,10 @@ class _ApplicationState:
     @pulumi.getter(name="modifyMode")
     def modify_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        The method for modifying the IP whitelist. Supported values:
+        - `Cover`: Overwrites the original IP whitelist (default).
+        - `Append`: Appends IP addresses.
+        - `Delete`: Deletes IP addresses.
         """
         return pulumi.get(self, "modify_mode")
 
@@ -736,6 +751,7 @@ class _ApplicationState:
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The subscription duration in months. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -796,7 +812,7 @@ class _ApplicationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the application.
+        (String) The status of the application.
         """
         return pulumi.get(self, "status")
 
@@ -960,8 +976,8 @@ class Application(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ai_db_cluster_id: The ID of the AI DB cluster.
-        :param pulumi.Input[_builtins.str] application_type: The type of the application. Valid value `polarclaw`.
-        :param pulumi.Input[_builtins.str] architecture: The architecture of the application. Valid value `x86`.
+        :param pulumi.Input[_builtins.str] application_type: The type of the application. Supported values:
+        :param pulumi.Input[_builtins.str] architecture: The CPU architecture of the application. Supported values:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal. Valid values are `true`, `false`.
         :param pulumi.Input[_builtins.str] component_id: The ID of the component.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationComponentArgs', 'ApplicationComponentArgsDict', 'outputs.ApplicationComponent']]]] components: The components of the application. See `components` below.
@@ -972,10 +988,14 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] model_base_url: The base URL for the model API.
         :param pulumi.Input[_builtins.str] model_from: The source of the model. Valid values are `bailian`,`custom`,`maas`.
         :param pulumi.Input[_builtins.str] model_name: The name of the model.
-        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Supported values:
+               - `Cover`: Overwrites the original IP whitelist (default).
+               - `Append`: Appends IP addresses.
+               - `Delete`: Deletes IP addresses.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationParameterArgs', 'ApplicationParameterArgsDict', 'outputs.ApplicationParameter']]]] parameters: The parameters of the application. See `parameters` below.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
         :param pulumi.Input[_builtins.int] period: The subscription duration in months. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] region_id: The region ID of the application.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -1191,8 +1211,8 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ai_db_cluster_id: The ID of the AI DB cluster.
-        :param pulumi.Input[_builtins.str] application_type: The type of the application. Valid value `polarclaw`.
-        :param pulumi.Input[_builtins.str] architecture: The architecture of the application. Valid value `x86`.
+        :param pulumi.Input[_builtins.str] application_type: The type of the application. Supported values:
+        :param pulumi.Input[_builtins.str] architecture: The CPU architecture of the application. Supported values:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal. Valid values are `true`, `false`.
         :param pulumi.Input[_builtins.str] component_id: The ID of the component.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationComponentArgs', 'ApplicationComponentArgsDict', 'outputs.ApplicationComponent']]]] components: The components of the application. See `components` below.
@@ -1203,16 +1223,20 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] model_base_url: The base URL for the model API.
         :param pulumi.Input[_builtins.str] model_from: The source of the model. Valid values are `bailian`,`custom`,`maas`.
         :param pulumi.Input[_builtins.str] model_name: The name of the model.
-        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        :param pulumi.Input[_builtins.str] modify_mode: The method for modifying the IP whitelist. Supported values:
+               - `Cover`: Overwrites the original IP whitelist (default).
+               - `Append`: Appends IP addresses.
+               - `Delete`: Deletes IP addresses.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationParameterArgs', 'ApplicationParameterArgsDict', 'outputs.ApplicationParameter']]]] parameters: The parameters of the application. See `parameters` below.
         :param pulumi.Input[_builtins.str] pay_type: The billing method. Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`.
         :param pulumi.Input[_builtins.int] period: The subscription duration in months. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         :param pulumi.Input[_builtins.str] region_id: The region ID of the application.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_ip_array_name: The name of the IP whitelist group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: The list of IP addresses allowed to access the application.
-        :param pulumi.Input[_builtins.str] status: The status of the application.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the application.
         :param pulumi.Input[_builtins.bool] upgrade_version: Whether to upgrade the version. Valid values are `true`, `false`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch.
@@ -1320,7 +1344,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="applicationType")
     def application_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the application. Valid value `polarclaw`.
+        The type of the application. Supported values:
         """
         return pulumi.get(self, "application_type")
 
@@ -1328,7 +1352,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def architecture(self) -> pulumi.Output[_builtins.str]:
         """
-        The architecture of the application. Valid value `x86`.
+        The CPU architecture of the application. Supported values:
         """
         return pulumi.get(self, "architecture")
 
@@ -1416,7 +1440,10 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="modifyMode")
     def modify_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+        The method for modifying the IP whitelist. Supported values:
+        - `Cover`: Overwrites the original IP whitelist (default).
+        - `Append`: Appends IP addresses.
+        - `Delete`: Deletes IP addresses.
         """
         return pulumi.get(self, "modify_mode")
 
@@ -1441,6 +1468,7 @@ class Application(pulumi.CustomResource):
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The subscription duration in months. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -1481,7 +1509,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the application.
+        (String) The status of the application.
         """
         return pulumi.get(self, "status")
 

@@ -17,18 +17,14 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
     public static final ClientUserDefineRuleState Empty = new ClientUserDefineRuleState();
 
     /**
-     * The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * The operation type. Supported values:
      * 
      */
     @Import(name="actionType")
     private @Nullable Output<Integer> actionType;
 
     /**
-     * @return The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * @return The operation type. Supported values:
      * 
      */
     public Optional<Output<Integer>> actionType() {
@@ -66,14 +62,14 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (Int) The creation time of the resource.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -172,9 +168,6 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
 
     /**
      * The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      * 
      */
     @Import(name="platform")
@@ -182,9 +175,6 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
 
     /**
      * @return The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      * 
      */
     public Optional<Output<String>> platform() {
@@ -252,28 +242,14 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * The rule type. Supported values:
      * 
      */
     @Import(name="type")
     private @Nullable Output<Integer> type;
 
     /**
-     * @return The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * @return The rule type. Supported values:
      * 
      */
     public Optional<Output<Integer>> type() {
@@ -320,9 +296,7 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param actionType The operation type. Value:
-         * - **0**: plus White
-         * - **1**: Plus Black.
+         * @param actionType The operation type. Supported values:
          * 
          * @return builder
          * 
@@ -333,9 +307,7 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param actionType The operation type. Value:
-         * - **0**: plus White
-         * - **1**: Plus Black.
+         * @param actionType The operation type. Supported values:
          * 
          * @return builder
          * 
@@ -387,7 +359,7 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (Int) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -398,7 +370,7 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (Int) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -535,9 +507,6 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
 
         /**
          * @param platform The operating system type. Value:
-         * - **windows**:widows
-         * - **linux**:linux
-         * - **all**: all.
          * 
          * @return builder
          * 
@@ -549,9 +518,6 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
 
         /**
          * @param platform The operating system type. Value:
-         * - **windows**:widows
-         * - **linux**:linux
-         * - **all**: all.
          * 
          * @return builder
          * 
@@ -645,14 +611,7 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type The rule type. Value:
-         * - **1**: Process hash
-         * - **2**: command line
-         * - **3**: Process network
-         * - **4**: File reading and writing
-         * - **5**: Operate the registry
-         * - **6**: Load Dynamic Link Library
-         * - **7**: File Rename.
+         * @param type The rule type. Supported values:
          * 
          * @return builder
          * 
@@ -663,14 +622,7 @@ public final class ClientUserDefineRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type The rule type. Value:
-         * - **1**: Process hash
-         * - **2**: command line
-         * - **3**: Process network
-         * - **4**: File reading and writing
-         * - **5**: Operate the registry
-         * - **6**: Load Dynamic Link Library
-         * - **7**: File Rename.
+         * @param type The rule type. Supported values:
          * 
          * @return builder
          * 

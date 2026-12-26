@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleConditionCookieConfigValueResult
     {
         /// <summary>
-        /// The key of the query string.
+        /// (String) The key of the response header field.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The value of the query string.
+        /// (String) The value of the query string.
         /// </summary>
         public readonly string Value;
 

@@ -21,13 +21,13 @@ namespace Pulumi.AliCloud.MaxCompute.Inputs
         public Input<int> ElasticReservedCu { get; set; } = null!;
 
         /// <summary>
-        /// The value of maxCU in Reserved CUs.
+        /// (Int) The value of maxCU in Reserved CUs.
         /// </summary>
         [Input("maxCu")]
         public Input<int>? MaxCu { get; set; }
 
         /// <summary>
-        /// The value of minCU in Reserved CUs.
+        /// (Int) The value of minCU in Reserved CUs.
         /// </summary>
         [Input("minCu")]
         public Input<int>? MinCu { get; set; }

@@ -95,9 +95,9 @@ import (
 type FirewallVpcFirewall struct {
 	pulumi.CustomResourceState
 
-	// Bandwidth specifications for high-speed channels. Unit: Mbps.
+	// (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
-	// The communication type of the VPC firewall.
+	// (String) The communication type of the VPC firewall.
 	ConnectType pulumi.StringOutput `pulumi:"connectType"`
 	// The language type of the requested and received messages. Valid values:
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
@@ -107,11 +107,11 @@ type FirewallVpcFirewall struct {
 	MemberUid pulumi.StringPtrOutput `pulumi:"memberUid"`
 	// The details of the peer VPC. See `peerVpc` below.
 	PeerVpc FirewallVpcFirewallPeerVpcOutput `pulumi:"peerVpc"`
-	// The region is open.
+	// (String) The region is open.
 	RegionStatus pulumi.StringOutput `pulumi:"regionStatus"`
 	// The status of the resource. Valid values:
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The ID of the VPC firewall instance.
+	// (String) The ID of the VPC firewall instance.
 	VpcFirewallId pulumi.StringOutput `pulumi:"vpcFirewallId"`
 	// The name of the VPC firewall instance.
 	VpcFirewallName pulumi.StringOutput `pulumi:"vpcFirewallName"`
@@ -159,9 +159,9 @@ func GetFirewallVpcFirewall(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FirewallVpcFirewall resources.
 type firewallVpcFirewallState struct {
-	// Bandwidth specifications for high-speed channels. Unit: Mbps.
+	// (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// The communication type of the VPC firewall.
+	// (String) The communication type of the VPC firewall.
 	ConnectType *string `pulumi:"connectType"`
 	// The language type of the requested and received messages. Valid values:
 	Lang *string `pulumi:"lang"`
@@ -171,20 +171,20 @@ type firewallVpcFirewallState struct {
 	MemberUid *string `pulumi:"memberUid"`
 	// The details of the peer VPC. See `peerVpc` below.
 	PeerVpc *FirewallVpcFirewallPeerVpc `pulumi:"peerVpc"`
-	// The region is open.
+	// (String) The region is open.
 	RegionStatus *string `pulumi:"regionStatus"`
 	// The status of the resource. Valid values:
 	Status *string `pulumi:"status"`
-	// The ID of the VPC firewall instance.
+	// (String) The ID of the VPC firewall instance.
 	VpcFirewallId *string `pulumi:"vpcFirewallId"`
 	// The name of the VPC firewall instance.
 	VpcFirewallName *string `pulumi:"vpcFirewallName"`
 }
 
 type FirewallVpcFirewallState struct {
-	// Bandwidth specifications for high-speed channels. Unit: Mbps.
+	// (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
 	Bandwidth pulumi.IntPtrInput
-	// The communication type of the VPC firewall.
+	// (String) The communication type of the VPC firewall.
 	ConnectType pulumi.StringPtrInput
 	// The language type of the requested and received messages. Valid values:
 	Lang pulumi.StringPtrInput
@@ -194,11 +194,11 @@ type FirewallVpcFirewallState struct {
 	MemberUid pulumi.StringPtrInput
 	// The details of the peer VPC. See `peerVpc` below.
 	PeerVpc FirewallVpcFirewallPeerVpcPtrInput
-	// The region is open.
+	// (String) The region is open.
 	RegionStatus pulumi.StringPtrInput
 	// The status of the resource. Valid values:
 	Status pulumi.StringPtrInput
-	// The ID of the VPC firewall instance.
+	// (String) The ID of the VPC firewall instance.
 	VpcFirewallId pulumi.StringPtrInput
 	// The name of the VPC firewall instance.
 	VpcFirewallName pulumi.StringPtrInput
@@ -332,12 +332,12 @@ func (o FirewallVpcFirewallOutput) ToFirewallVpcFirewallOutputWithContext(ctx co
 	return o
 }
 
-// Bandwidth specifications for high-speed channels. Unit: Mbps.
+// (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
 func (o FirewallVpcFirewallOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewall) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The communication type of the VPC firewall.
+// (String) The communication type of the VPC firewall.
 func (o FirewallVpcFirewallOutput) ConnectType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewall) pulumi.StringOutput { return v.ConnectType }).(pulumi.StringOutput)
 }
@@ -362,7 +362,7 @@ func (o FirewallVpcFirewallOutput) PeerVpc() FirewallVpcFirewallPeerVpcOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewall) FirewallVpcFirewallPeerVpcOutput { return v.PeerVpc }).(FirewallVpcFirewallPeerVpcOutput)
 }
 
-// The region is open.
+// (String) The region is open.
 func (o FirewallVpcFirewallOutput) RegionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewall) pulumi.StringOutput { return v.RegionStatus }).(pulumi.StringOutput)
 }
@@ -372,7 +372,7 @@ func (o FirewallVpcFirewallOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewall) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC firewall instance.
+// (String) The ID of the VPC firewall instance.
 func (o FirewallVpcFirewallOutput) VpcFirewallId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewall) pulumi.StringOutput { return v.VpcFirewallId }).(pulumi.StringOutput)
 }

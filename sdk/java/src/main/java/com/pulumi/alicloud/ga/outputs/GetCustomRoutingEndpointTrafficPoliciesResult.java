@@ -16,27 +16,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCustomRoutingEndpointTrafficPoliciesResult {
     /**
-     * @return The ID of the GA instance to which the endpoint belongs.
+     * @return (String) The ID of the GA instance to which the endpoint belongs.
      * 
      */
     private String acceleratorId;
     /**
-     * @return The IP address of the traffic policy.
+     * @return (String) The IP address of the traffic policy.
      * 
      */
     private @Nullable String address;
     /**
-     * @return A list of Custom Routing Endpoint Traffic Policies. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoint Traffic Policies.
      * 
      */
     private List<GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicy> customRoutingEndpointTrafficPolicies;
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     private @Nullable String endpointGroupId;
     /**
-     * @return The ID of the Custom Routing Endpoint.
+     * @return (String) The ID of the Custom Routing Endpoint.
      * 
      */
     private @Nullable String endpointId;
@@ -47,7 +47,7 @@ public final class GetCustomRoutingEndpointTrafficPoliciesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the custom routing listener to which the endpoint belongs.
+     * @return (String) The ID of the custom routing listener to which the endpoint belongs.
      * 
      */
     private @Nullable String listenerId;
@@ -57,35 +57,35 @@ public final class GetCustomRoutingEndpointTrafficPoliciesResult {
 
     private GetCustomRoutingEndpointTrafficPoliciesResult() {}
     /**
-     * @return The ID of the GA instance to which the endpoint belongs.
+     * @return (String) The ID of the GA instance to which the endpoint belongs.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return The IP address of the traffic policy.
+     * @return (String) The IP address of the traffic policy.
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return A list of Custom Routing Endpoint Traffic Policies. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoint Traffic Policies.
      * 
      */
     public List<GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicy> customRoutingEndpointTrafficPolicies() {
         return this.customRoutingEndpointTrafficPolicies;
     }
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     public Optional<String> endpointGroupId() {
         return Optional.ofNullable(this.endpointGroupId);
     }
     /**
-     * @return The ID of the Custom Routing Endpoint.
+     * @return (String) The ID of the Custom Routing Endpoint.
      * 
      */
     public Optional<String> endpointId() {
@@ -102,7 +102,7 @@ public final class GetCustomRoutingEndpointTrafficPoliciesResult {
         return this.ids;
     }
     /**
-     * @return The ID of the custom routing listener to which the endpoint belongs.
+     * @return (String) The ID of the custom routing listener to which the endpoint belongs.
      * 
      */
     public Optional<String> listenerId() {

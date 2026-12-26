@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in 1.198.0+
+        /// &gt; **NOTE:** Available since v1.198.0.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in 1.198.0+
+        /// &gt; **NOTE:** Available since v1.198.0.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Hbr
         /// <summary>
         /// This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in 1.198.0+
+        /// &gt; **NOTE:** Available since v1.198.0.
         /// 
         /// ## Example Usage
         /// 
@@ -238,15 +238,15 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class GetHanaBackupClientsResult
     {
         /// <summary>
-        /// The ID of the backup client.
+        /// (String) The ID of the backup client.
         /// </summary>
         public readonly string? ClientId;
         /// <summary>
-        /// The ID of the SAP HANA instance.
+        /// (String) The ID of the SAP HANA instance.
         /// </summary>
         public readonly string? ClusterId;
         /// <summary>
-        /// A list of Hana Backup Clients. Each element contains the following attributes:
+        /// A list of Hana Backup Clients.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHanaBackupClientsHanaBackupClientResult> HanaBackupClients;
         /// <summary>
@@ -258,11 +258,11 @@ namespace Pulumi.AliCloud.Hbr
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The status of the backup client.
+        /// (String) The status of the backup client.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the backup vault.
+        /// (String) The ID of the backup vault.
         /// </summary>
         public readonly string VaultId;
 

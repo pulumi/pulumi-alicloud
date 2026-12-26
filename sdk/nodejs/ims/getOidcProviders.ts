@@ -74,17 +74,17 @@ export interface GetOidcProvidersResult {
      */
     readonly id: string;
     /**
-     * A list of Oidc Provider IDs.
+     * (List) A list of Oidc Provider IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Oidc Providers.
+     * (List) A list of name of Oidc Providers.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Oidc Provider Entries. Each element contains the following attributes:
+     * A list of Oidc Provider Entries.
      */
     readonly providers: outputs.ims.GetOidcProvidersProvider[];
 }

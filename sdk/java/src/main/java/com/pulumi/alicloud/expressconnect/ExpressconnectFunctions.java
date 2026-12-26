@@ -18,6 +18,8 @@ import com.pulumi.alicloud.expressconnect.inputs.GetRouterGrantAssociationsArgs;
 import com.pulumi.alicloud.expressconnect.inputs.GetRouterGrantAssociationsPlainArgs;
 import com.pulumi.alicloud.expressconnect.inputs.GetRouterInterfacesArgs;
 import com.pulumi.alicloud.expressconnect.inputs.GetRouterInterfacesPlainArgs;
+import com.pulumi.alicloud.expressconnect.inputs.GetRouterRouteMapAssociationsArgs;
+import com.pulumi.alicloud.expressconnect.inputs.GetRouterRouteMapAssociationsPlainArgs;
 import com.pulumi.alicloud.expressconnect.inputs.GetRouterTrAssociationsArgs;
 import com.pulumi.alicloud.expressconnect.inputs.GetRouterTrAssociationsPlainArgs;
 import com.pulumi.alicloud.expressconnect.inputs.GetRouterVbrChildInstancesArgs;
@@ -37,6 +39,7 @@ import com.pulumi.alicloud.expressconnect.outputs.GetPhysicalConnectionsResult;
 import com.pulumi.alicloud.expressconnect.outputs.GetRouterExpressConnectRoutersResult;
 import com.pulumi.alicloud.expressconnect.outputs.GetRouterGrantAssociationsResult;
 import com.pulumi.alicloud.expressconnect.outputs.GetRouterInterfacesResult;
+import com.pulumi.alicloud.expressconnect.outputs.GetRouterRouteMapAssociationsResult;
 import com.pulumi.alicloud.expressconnect.outputs.GetRouterTrAssociationsResult;
 import com.pulumi.alicloud.expressconnect.outputs.GetRouterVbrChildInstancesResult;
 import com.pulumi.alicloud.expressconnect.outputs.GetRouterVpcAssociationsResult;
@@ -54,7 +57,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Access Points of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -104,7 +107,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Access Points of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -154,7 +157,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Access Points of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -204,7 +207,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Access Points of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -254,7 +257,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Access Points of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -304,7 +307,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Access Points of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -354,7 +357,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Access Points of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -404,7 +407,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -450,7 +453,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -496,7 +499,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -542,7 +545,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -588,7 +591,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.196.0+.
+     * &gt; **NOTE:** Available since v1.196.0+.
      * 
      * ## Example Usage
      * 
@@ -942,7 +945,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -992,7 +995,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1042,7 +1045,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1092,7 +1095,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1142,7 +1145,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1192,7 +1195,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1242,7 +1245,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1973,7 +1976,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0
      * 
      * ## Example Usage
      * 
@@ -2017,7 +2020,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0
      * 
      * ## Example Usage
      * 
@@ -2061,7 +2064,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0
      * 
      * ## Example Usage
      * 
@@ -2105,7 +2108,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0
      * 
      * ## Example Usage
      * 
@@ -2149,7 +2152,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0
      * 
      * ## Example Usage
      * 
@@ -2193,7 +2196,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0
      * 
      * ## Example Usage
      * 
@@ -2237,7 +2240,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
      * 
-     * &gt; **NOTE:** Available in 1.199.0+
+     * &gt; **NOTE:** Available since v1.199.0
      * 
      * ## Example Usage
      * 
@@ -2277,6 +2280,286 @@ public final class ExpressconnectFunctions {
      */
     public static CompletableFuture<GetRouterInterfacesResult> getRouterInterfacesPlain(GetRouterInterfacesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:expressconnect/getRouterInterfaces:getRouterInterfaces", TypeShape.of(GetRouterInterfacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Express Connect Router Route Map Associations of the current Alibaba Cloud user. Each association binds an Express Connect Router (ECR) to a route map.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Associations are created by `alicloud.expressconnect.RouterRouteMapAssociation` and bind an account-level route map with an `rm-*` id to an Express Connect Router. Route maps are created with the Cbn `CreateRouteMap` API or on the **Route Policies** (路由策略) page of the Cloud Enterprise Network console. `alicloud.cen.RouteMap` creates a CEN route map with a `cenrmap-*` id that belongs to a `cenId`, so it cannot be used here, and this provider does not manage account-level route maps. For details, see [What is a route map](https://www.alibabacloud.com/help/express-connect/user-guide/ecr-route-map).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouter;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouterArgs;
+     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
+     * import com.pulumi.alicloud.expressconnect.inputs.GetRouterRouteMapAssociationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultRouterExpressConnectRouter = new RouterExpressConnectRouter("defaultRouterExpressConnectRouter", RouterExpressConnectRouterArgs.builder()
+     *             .alibabaSideAsn(65534)
+     *             .ecrName(name)
+     *             .build());
+     * 
+     *         // Bind a route map to this router with
+     *         // alicloud_express_connect_router_route_map_association to get non-empty results.
+     *         final var default = ExpressconnectFunctions.getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs.builder()
+     *             .ecrId(defaultRouterExpressConnectRouter.id())
+     *             .build());
+     * 
+     *         ctx.export("routeMapAssociationIds", default_.applyValue(_default_ -> _default_.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRouterRouteMapAssociationsResult> getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs args) {
+        return getRouterRouteMapAssociations(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Express Connect Router Route Map Associations of the current Alibaba Cloud user. Each association binds an Express Connect Router (ECR) to a route map.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Associations are created by `alicloud.expressconnect.RouterRouteMapAssociation` and bind an account-level route map with an `rm-*` id to an Express Connect Router. Route maps are created with the Cbn `CreateRouteMap` API or on the **Route Policies** (路由策略) page of the Cloud Enterprise Network console. `alicloud.cen.RouteMap` creates a CEN route map with a `cenrmap-*` id that belongs to a `cenId`, so it cannot be used here, and this provider does not manage account-level route maps. For details, see [What is a route map](https://www.alibabacloud.com/help/express-connect/user-guide/ecr-route-map).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouter;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouterArgs;
+     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
+     * import com.pulumi.alicloud.expressconnect.inputs.GetRouterRouteMapAssociationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultRouterExpressConnectRouter = new RouterExpressConnectRouter("defaultRouterExpressConnectRouter", RouterExpressConnectRouterArgs.builder()
+     *             .alibabaSideAsn(65534)
+     *             .ecrName(name)
+     *             .build());
+     * 
+     *         // Bind a route map to this router with
+     *         // alicloud_express_connect_router_route_map_association to get non-empty results.
+     *         final var default = ExpressconnectFunctions.getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs.builder()
+     *             .ecrId(defaultRouterExpressConnectRouter.id())
+     *             .build());
+     * 
+     *         ctx.export("routeMapAssociationIds", default_.applyValue(_default_ -> _default_.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetRouterRouteMapAssociationsResult> getRouterRouteMapAssociationsPlain(GetRouterRouteMapAssociationsPlainArgs args) {
+        return getRouterRouteMapAssociationsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Express Connect Router Route Map Associations of the current Alibaba Cloud user. Each association binds an Express Connect Router (ECR) to a route map.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Associations are created by `alicloud.expressconnect.RouterRouteMapAssociation` and bind an account-level route map with an `rm-*` id to an Express Connect Router. Route maps are created with the Cbn `CreateRouteMap` API or on the **Route Policies** (路由策略) page of the Cloud Enterprise Network console. `alicloud.cen.RouteMap` creates a CEN route map with a `cenrmap-*` id that belongs to a `cenId`, so it cannot be used here, and this provider does not manage account-level route maps. For details, see [What is a route map](https://www.alibabacloud.com/help/express-connect/user-guide/ecr-route-map).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouter;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouterArgs;
+     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
+     * import com.pulumi.alicloud.expressconnect.inputs.GetRouterRouteMapAssociationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultRouterExpressConnectRouter = new RouterExpressConnectRouter("defaultRouterExpressConnectRouter", RouterExpressConnectRouterArgs.builder()
+     *             .alibabaSideAsn(65534)
+     *             .ecrName(name)
+     *             .build());
+     * 
+     *         // Bind a route map to this router with
+     *         // alicloud_express_connect_router_route_map_association to get non-empty results.
+     *         final var default = ExpressconnectFunctions.getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs.builder()
+     *             .ecrId(defaultRouterExpressConnectRouter.id())
+     *             .build());
+     * 
+     *         ctx.export("routeMapAssociationIds", default_.applyValue(_default_ -> _default_.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRouterRouteMapAssociationsResult> getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:expressconnect/getRouterRouteMapAssociations:getRouterRouteMapAssociations", TypeShape.of(GetRouterRouteMapAssociationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Express Connect Router Route Map Associations of the current Alibaba Cloud user. Each association binds an Express Connect Router (ECR) to a route map.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Associations are created by `alicloud.expressconnect.RouterRouteMapAssociation` and bind an account-level route map with an `rm-*` id to an Express Connect Router. Route maps are created with the Cbn `CreateRouteMap` API or on the **Route Policies** (路由策略) page of the Cloud Enterprise Network console. `alicloud.cen.RouteMap` creates a CEN route map with a `cenrmap-*` id that belongs to a `cenId`, so it cannot be used here, and this provider does not manage account-level route maps. For details, see [What is a route map](https://www.alibabacloud.com/help/express-connect/user-guide/ecr-route-map).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouter;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouterArgs;
+     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
+     * import com.pulumi.alicloud.expressconnect.inputs.GetRouterRouteMapAssociationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultRouterExpressConnectRouter = new RouterExpressConnectRouter("defaultRouterExpressConnectRouter", RouterExpressConnectRouterArgs.builder()
+     *             .alibabaSideAsn(65534)
+     *             .ecrName(name)
+     *             .build());
+     * 
+     *         // Bind a route map to this router with
+     *         // alicloud_express_connect_router_route_map_association to get non-empty results.
+     *         final var default = ExpressconnectFunctions.getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs.builder()
+     *             .ecrId(defaultRouterExpressConnectRouter.id())
+     *             .build());
+     * 
+     *         ctx.export("routeMapAssociationIds", default_.applyValue(_default_ -> _default_.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetRouterRouteMapAssociationsResult> getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:expressconnect/getRouterRouteMapAssociations:getRouterRouteMapAssociations", TypeShape.of(GetRouterRouteMapAssociationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Express Connect Router Route Map Associations of the current Alibaba Cloud user. Each association binds an Express Connect Router (ECR) to a route map.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Associations are created by `alicloud.expressconnect.RouterRouteMapAssociation` and bind an account-level route map with an `rm-*` id to an Express Connect Router. Route maps are created with the Cbn `CreateRouteMap` API or on the **Route Policies** (路由策略) page of the Cloud Enterprise Network console. `alicloud.cen.RouteMap` creates a CEN route map with a `cenrmap-*` id that belongs to a `cenId`, so it cannot be used here, and this provider does not manage account-level route maps. For details, see [What is a route map](https://www.alibabacloud.com/help/express-connect/user-guide/ecr-route-map).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouter;
+     * import com.pulumi.alicloud.expressconnect.RouterExpressConnectRouterArgs;
+     * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
+     * import com.pulumi.alicloud.expressconnect.inputs.GetRouterRouteMapAssociationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultRouterExpressConnectRouter = new RouterExpressConnectRouter("defaultRouterExpressConnectRouter", RouterExpressConnectRouterArgs.builder()
+     *             .alibabaSideAsn(65534)
+     *             .ecrName(name)
+     *             .build());
+     * 
+     *         // Bind a route map to this router with
+     *         // alicloud_express_connect_router_route_map_association to get non-empty results.
+     *         final var default = ExpressconnectFunctions.getRouterRouteMapAssociations(GetRouterRouteMapAssociationsArgs.builder()
+     *             .ecrId(defaultRouterExpressConnectRouter.id())
+     *             .build());
+     * 
+     *         ctx.export("routeMapAssociationIds", default_.applyValue(_default_ -> _default_.ids()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetRouterRouteMapAssociationsResult> getRouterRouteMapAssociationsPlain(GetRouterRouteMapAssociationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:expressconnect/getRouterRouteMapAssociations:getRouterRouteMapAssociations", TypeShape.of(GetRouterRouteMapAssociationsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the  Express Connect Router Tr Association of the current Alibaba Cloud user.
@@ -3566,7 +3849,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Vbr Pconn Association available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -3610,7 +3893,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Vbr Pconn Association available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -3654,7 +3937,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Vbr Pconn Association available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -3698,7 +3981,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Vbr Pconn Association available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -3742,7 +4025,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Vbr Pconn Association available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -3786,7 +4069,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Vbr Pconn Association available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -3830,7 +4113,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Vbr Pconn Association available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0.
      * 
      * ## Example Usage
      * 
@@ -4329,7 +4612,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Virtual Physical Connection available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -4376,7 +4659,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Virtual Physical Connection available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -4423,7 +4706,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Virtual Physical Connection available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -4470,7 +4753,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Virtual Physical Connection available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -4517,7 +4800,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Virtual Physical Connection available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -4564,7 +4847,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Virtual Physical Connection available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 
@@ -4611,7 +4894,7 @@ public final class ExpressconnectFunctions {
     /**
      * This data source provides Express Connect Virtual Physical Connection available to the user.
      * 
-     * &gt; **NOTE:** Available in 1.196.0+
+     * &gt; **NOTE:** Available since v1.196.0
      * 
      * ## Example Usage
      * 

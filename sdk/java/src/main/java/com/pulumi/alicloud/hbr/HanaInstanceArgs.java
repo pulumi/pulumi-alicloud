@@ -20,14 +20,14 @@ public final class HanaInstanceArgs extends com.pulumi.resources.ResourceArgs {
     public static final HanaInstanceArgs Empty = new HanaInstanceArgs();
 
     /**
-     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      * 
      */
     @Import(name="alertSetting")
     private @Nullable Output<String> alertSetting;
 
     /**
-     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      * 
      */
     public Optional<Output<String>> alertSetting() {
@@ -235,7 +235,7 @@ public final class HanaInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class HanaInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+         * @param alertSetting The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
          * 
          * @return builder
          * 

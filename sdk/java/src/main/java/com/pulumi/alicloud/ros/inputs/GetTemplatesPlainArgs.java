@@ -108,14 +108,14 @@ public final class GetTemplatesPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      * 
      */
     @Import(name="templateName")
     private @Nullable String templateName;
 
     /**
-     * @return The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      * 
      */
     public Optional<String> templateName() {
@@ -229,7 +229,7 @@ public final class GetTemplatesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param templateName The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+         * @param templateName The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
          * 
          * @return builder
          * 

@@ -150,7 +150,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Output<string> SlsProject { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `Enabled`, `Disable`.
+        /// The status of the resource. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string> SlsProject { get; set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `Enabled`, `Disable`.
+        /// The status of the resource. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -252,7 +252,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
         public Input<string>? SlsProject { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `Enabled`, `Disable`.
+        /// The status of the resource. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

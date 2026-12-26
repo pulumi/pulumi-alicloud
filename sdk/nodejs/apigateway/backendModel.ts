@@ -96,7 +96,7 @@ export class BackendModel extends pulumi.CustomResource {
      */
     declare public readonly backendModelData: pulumi.Output<string>;
     /**
-     * The ID of the Backend Model.
+     * (String) The ID of the Backend Model.
      */
     declare public /*out*/ readonly backendModelId: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export interface BackendModelState {
      */
     backendModelData?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Backend Model.
+     * (String) The ID of the Backend Model.
      */
     backendModelId?: pulumi.Input<string | undefined>;
     /**

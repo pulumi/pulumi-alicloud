@@ -59,19 +59,19 @@ class _HandshakeAcceptanceState:
         """
         Input properties used for looking up and filtering HandshakeAcceptance resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the invitation was created. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] expire_time: The time when the invitation expires. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the invitation was created. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] expire_time: (String) The time when the invitation expires. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] handshake_id: The ID of the invitation.
-        :param pulumi.Input[_builtins.str] invited_account_real_name: The real-name verification information of the invited account.
-        :param pulumi.Input[_builtins.str] master_account_id: The ID of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] master_account_name: The name of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] master_account_real_name: The real-name verification information of the management account.
-        :param pulumi.Input[_builtins.str] modify_time: The time when the invitation was modified. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] note: The note of the invitation.
-        :param pulumi.Input[_builtins.str] resource_directory_id: The ID of the resource directory.
-        :param pulumi.Input[_builtins.str] status: The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
-        :param pulumi.Input[_builtins.str] target_entity: The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
-        :param pulumi.Input[_builtins.str] target_type: The type of the invited account. Valid values: `Account` and `Email`.
+        :param pulumi.Input[_builtins.str] invited_account_real_name: (String) The real-name verification information of the invited account.
+        :param pulumi.Input[_builtins.str] master_account_id: (String) The ID of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] master_account_name: (String) The name of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] master_account_real_name: (String) The real-name verification information of the management account.
+        :param pulumi.Input[_builtins.str] modify_time: (String) The time when the invitation was modified. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] note: (String) The note of the invitation.
+        :param pulumi.Input[_builtins.str] resource_directory_id: (String) The ID of the resource directory.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+        :param pulumi.Input[_builtins.str] target_entity: (String) The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
+        :param pulumi.Input[_builtins.str] target_type: (String) The type of the invited account. Valid values: `Account` and `Email`.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -104,7 +104,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the invitation was created. The time is displayed in UTC.
+        (String) The time when the invitation was created. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -116,7 +116,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the invitation expires. The time is displayed in UTC.
+        (String) The time when the invitation expires. The time is displayed in UTC.
         """
         return pulumi.get(self, "expire_time")
 
@@ -140,7 +140,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="invitedAccountRealName")
     def invited_account_real_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The real-name verification information of the invited account.
+        (String) The real-name verification information of the invited account.
         """
         return pulumi.get(self, "invited_account_real_name")
 
@@ -152,7 +152,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the management account of the resource directory.
+        (String) The ID of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_id")
 
@@ -164,7 +164,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the management account of the resource directory.
+        (String) The name of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_name")
 
@@ -176,7 +176,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="masterAccountRealName")
     def master_account_real_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The real-name verification information of the management account.
+        (String) The real-name verification information of the management account.
         """
         return pulumi.get(self, "master_account_real_name")
 
@@ -188,7 +188,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the invitation was modified. The time is displayed in UTC.
+        (String) The time when the invitation was modified. The time is displayed in UTC.
         """
         return pulumi.get(self, "modify_time")
 
@@ -200,7 +200,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter
     def note(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The note of the invitation.
+        (String) The note of the invitation.
         """
         return pulumi.get(self, "note")
 
@@ -212,7 +212,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource directory.
+        (String) The ID of the resource directory.
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -224,7 +224,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+        (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
         """
         return pulumi.get(self, "status")
 
@@ -236,7 +236,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="targetEntity")
     def target_entity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
+        (String) The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
         """
         return pulumi.get(self, "target_entity")
 
@@ -248,7 +248,7 @@ class _HandshakeAcceptanceState:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the invited account. Valid values: `Account` and `Email`.
+        (String) The type of the invited account. Valid values: `Account` and `Email`.
         """
         return pulumi.get(self, "target_type")
 
@@ -441,19 +441,19 @@ class HandshakeAcceptance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the invitation was created. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] expire_time: The time when the invitation expires. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the invitation was created. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] expire_time: (String) The time when the invitation expires. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] handshake_id: The ID of the invitation.
-        :param pulumi.Input[_builtins.str] invited_account_real_name: The real-name verification information of the invited account.
-        :param pulumi.Input[_builtins.str] master_account_id: The ID of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] master_account_name: The name of the management account of the resource directory.
-        :param pulumi.Input[_builtins.str] master_account_real_name: The real-name verification information of the management account.
-        :param pulumi.Input[_builtins.str] modify_time: The time when the invitation was modified. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] note: The note of the invitation.
-        :param pulumi.Input[_builtins.str] resource_directory_id: The ID of the resource directory.
-        :param pulumi.Input[_builtins.str] status: The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
-        :param pulumi.Input[_builtins.str] target_entity: The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
-        :param pulumi.Input[_builtins.str] target_type: The type of the invited account. Valid values: `Account` and `Email`.
+        :param pulumi.Input[_builtins.str] invited_account_real_name: (String) The real-name verification information of the invited account.
+        :param pulumi.Input[_builtins.str] master_account_id: (String) The ID of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] master_account_name: (String) The name of the management account of the resource directory.
+        :param pulumi.Input[_builtins.str] master_account_real_name: (String) The real-name verification information of the management account.
+        :param pulumi.Input[_builtins.str] modify_time: (String) The time when the invitation was modified. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] note: (String) The note of the invitation.
+        :param pulumi.Input[_builtins.str] resource_directory_id: (String) The ID of the resource directory.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+        :param pulumi.Input[_builtins.str] target_entity: (String) The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
+        :param pulumi.Input[_builtins.str] target_type: (String) The type of the invited account. Valid values: `Account` and `Email`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -510,7 +510,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the invitation was created. The time is displayed in UTC.
+        (String) The time when the invitation was created. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -518,7 +518,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the invitation expires. The time is displayed in UTC.
+        (String) The time when the invitation expires. The time is displayed in UTC.
         """
         return pulumi.get(self, "expire_time")
 
@@ -534,7 +534,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="invitedAccountRealName")
     def invited_account_real_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The real-name verification information of the invited account.
+        (String) The real-name verification information of the invited account.
         """
         return pulumi.get(self, "invited_account_real_name")
 
@@ -542,7 +542,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the management account of the resource directory.
+        (String) The ID of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_id")
 
@@ -550,7 +550,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the management account of the resource directory.
+        (String) The name of the management account of the resource directory.
         """
         return pulumi.get(self, "master_account_name")
 
@@ -558,7 +558,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="masterAccountRealName")
     def master_account_real_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The real-name verification information of the management account.
+        (String) The real-name verification information of the management account.
         """
         return pulumi.get(self, "master_account_real_name")
 
@@ -566,7 +566,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the invitation was modified. The time is displayed in UTC.
+        (String) The time when the invitation was modified. The time is displayed in UTC.
         """
         return pulumi.get(self, "modify_time")
 
@@ -574,7 +574,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter
     def note(self) -> pulumi.Output[_builtins.str]:
         """
-        The note of the invitation.
+        (String) The note of the invitation.
         """
         return pulumi.get(self, "note")
 
@@ -582,7 +582,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource directory.
+        (String) The ID of the resource directory.
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -590,7 +590,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+        (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
         """
         return pulumi.get(self, "status")
 
@@ -598,7 +598,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="targetEntity")
     def target_entity(self) -> pulumi.Output[_builtins.str]:
         """
-        The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
+        (String) The invited account. The value is an account ID when `target_type` is `Account`, or a logon email address when `target_type` is `Email`.
         """
         return pulumi.get(self, "target_entity")
 
@@ -606,7 +606,7 @@ class HandshakeAcceptance(pulumi.CustomResource):
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the invited account. Valid values: `Account` and `Email`.
+        (String) The type of the invited account. Valid values: `Account` and `Email`.
         """
         return pulumi.get(self, "target_type")
 

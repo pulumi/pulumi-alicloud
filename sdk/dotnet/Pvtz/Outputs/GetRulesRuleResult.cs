@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetRulesRuleResult
     {
         /// <summary>
-        /// The List of the VPC. See the following `Block BindVpcs`. **NOTE:** Available in v1.158.0+.
+        /// The List of the VPC.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleBindVpcResult> BindVpcs;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -26,28 +26,31 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
-        /// The Name of the Endpoint.
+        /// (String) The Name of the Endpoint.
         /// </summary>
         public readonly string EndpointName;
+        /// <summary>
+        /// Forwarding targets.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleForwardIpResult> ForwardIps;
         /// <summary>
-        /// The ID of the Rule.
+        /// (String) The ID of the Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string RuleId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// The type of the rule.
+        /// (String) The type of the rule.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The name of the forwarding zone.
+        /// (String) The name of the forwarding zone.
         /// </summary>
         public readonly string ZoneName;
 

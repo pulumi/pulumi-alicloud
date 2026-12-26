@@ -62,17 +62,17 @@ export interface GetSystemPolicysResult {
      */
     readonly id: string;
     /**
-     * A list of System Policy IDs.
+     * (List) A list of System Policy IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of System Policys.
+     * (List) A list of name of System Policys.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of System Policy Entries. Each element contains the following attributes:
+     * A list of System Policy Entries.
      */
     readonly policys: outputs.ram.GetSystemPolicysPolicy[];
 }

@@ -77,14 +77,14 @@ public final class EnvCustomJobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status: run, stop.
+     * Status: run, stop. Valid values: `run`, `stop`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status: run, stop.
+     * @return Status: run, stop. Valid values: `run`, `stop`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -204,7 +204,7 @@ public final class EnvCustomJobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status: run, stop.
+         * @param status Status: run, stop. Valid values: `run`, `stop`.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class EnvCustomJobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status: run, stop.
+         * @param status Status: run, stop. Valid values: `run`, `stop`.
          * 
          * @return builder
          * 

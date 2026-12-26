@@ -69,7 +69,7 @@ class GetDbExtensionsResult:
     @pulumi.getter
     def extensions(self) -> Sequence['outputs.GetDbExtensionsExtensionResult']:
         """
-        A list of Db Extension Entries. Each element contains the following attributes:
+        A list of Db Extension Entries.
         """
         return pulumi.get(self, "extensions")
 
@@ -85,7 +85,7 @@ class GetDbExtensionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Db Extension IDs.
+        (List) A list of Db Extension IDs.
         """
         return pulumi.get(self, "ids")
 

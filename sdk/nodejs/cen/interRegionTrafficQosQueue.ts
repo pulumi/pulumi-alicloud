@@ -142,7 +142,7 @@ export class InterRegionTrafficQosQueue extends pulumi.CustomResource {
      */
     declare public readonly remainBandwidthPercent: pulumi.Output<number | undefined>;
     /**
-     * The status of the traffic scheduling policy.
+     * (String) The status of the traffic scheduling policy.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -216,7 +216,7 @@ export interface InterRegionTrafficQosQueueState {
      */
     remainBandwidthPercent?: pulumi.Input<number | undefined>;
     /**
-     * The status of the traffic scheduling policy.
+     * (String) The status of the traffic scheduling policy.
      */
     status?: pulumi.Input<string | undefined>;
     /**

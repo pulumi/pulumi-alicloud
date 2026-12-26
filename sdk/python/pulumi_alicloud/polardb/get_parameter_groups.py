@@ -57,7 +57,7 @@ class GetParameterGroupsResult:
     @pulumi.getter(name="dbType")
     def db_type(self) -> Optional[_builtins.str]:
         """
-        The type of the database engine.
+        (String) The type of the database engine.
         """
         return pulumi.get(self, "db_type")
 
@@ -65,7 +65,7 @@ class GetParameterGroupsResult:
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> Optional[_builtins.str]:
         """
-        The version number of the database engine.
+        (String) The version number of the database engine.
         """
         return pulumi.get(self, "db_version")
 
@@ -73,7 +73,7 @@ class GetParameterGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetParameterGroupsGroupResult']:
         """
-        A list of PolarDB Parameter Groups. Each element contains the following attributes:
+        A list of PolarDB Parameter Groups.
         """
         return pulumi.get(self, "groups")
 
@@ -99,7 +99,7 @@ class GetParameterGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Parameter Group names.
+        (List) A list of Parameter Group names.
         """
         return pulumi.get(self, "names")
 
@@ -153,7 +153,7 @@ def get_parameter_groups(db_type: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str db_type: The type of the database engine. Only `MySQL` is supported.
+    :param _builtins.str db_type: The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
     :param _builtins.str db_version: The version number of the database engine. Valid values: `5.6`, `5.7`, `8.0`.
     :param Sequence[_builtins.str] ids: A list of Parameter Group IDs.
     :param _builtins.str name_regex: A regex string to filter results by Parameter Group name.
@@ -205,7 +205,7 @@ def get_parameter_groups_output(db_type: pulumi.Input[Optional[_builtins.str]] =
     ```
 
 
-    :param _builtins.str db_type: The type of the database engine. Only `MySQL` is supported.
+    :param _builtins.str db_type: The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
     :param _builtins.str db_version: The version number of the database engine. Valid values: `5.6`, `5.7`, `8.0`.
     :param Sequence[_builtins.str] ids: A list of Parameter Group IDs.
     :param _builtins.str name_regex: A regex string to filter results by Parameter Group name.

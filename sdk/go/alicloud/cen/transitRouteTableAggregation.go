@@ -82,7 +82,7 @@ import (
 type TransitRouteTableAggregation struct {
 	pulumi.CustomResourceState
 
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The destination CIDR block of the aggregate route.
 	//
@@ -144,7 +144,7 @@ func GetTransitRouteTableAggregation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TransitRouteTableAggregation resources.
 type transitRouteTableAggregationState struct {
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The destination CIDR block of the aggregate route.
 	//
@@ -171,7 +171,7 @@ type transitRouteTableAggregationState struct {
 }
 
 type TransitRouteTableAggregationState struct {
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The destination CIDR block of the aggregate route.
 	//
@@ -345,7 +345,7 @@ func (o TransitRouteTableAggregationOutput) ToTransitRouteTableAggregationOutput
 	return o
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o TransitRouteTableAggregationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouteTableAggregation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

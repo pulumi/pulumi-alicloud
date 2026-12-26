@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
     public sealed class GetServerCustomImagesImageResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string CustomImageId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string CustomImageName;
         /// <summary>
-        /// Image description information.
+        /// (String) Image description information.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Custom Image.
+        /// (String) The ID of the Custom Image.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+        /// (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
         /// </summary>
         public readonly string Platform;
 

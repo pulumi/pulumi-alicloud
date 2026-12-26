@@ -86,10 +86,10 @@ class _PublishTaskState:
 
         :param pulumi.Input[_builtins.str] agent_key: The business space key. If you do not set it, the default business space is accessed. The key value is obtained on the business management page of the primary account.
         :param pulumi.Input[_builtins.str] biz_type: The type of the publishing unit. Please use the CreateInstancePublishTask API to publish the robot.
-        :param pulumi.Input[_builtins.str] create_time: UTC time of task creation
+        :param pulumi.Input[_builtins.str] create_time: (String) UTC time of task creation
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_id_lists: Additional release information. Currently supported: If the BizType is faq, enter the category Id in this field to indicate that only the knowledge under these categories is published.
-        :param pulumi.Input[_builtins.str] modify_time: UTC time for task modification
-        :param pulumi.Input[_builtins.str] status: The status of the task.
+        :param pulumi.Input[_builtins.str] modify_time: (String) UTC time for task modification
+        :param pulumi.Input[_builtins.str] status: (String) The status of the task.
         """
         if agent_key is not None:
             pulumi.set(__self__, "agent_key", agent_key)
@@ -132,7 +132,7 @@ class _PublishTaskState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        UTC time of task creation
+        (String) UTC time of task creation
         """
         return pulumi.get(self, "create_time")
 
@@ -156,7 +156,7 @@ class _PublishTaskState:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        UTC time for task modification
+        (String) UTC time for task modification
         """
         return pulumi.get(self, "modify_time")
 
@@ -168,7 +168,7 @@ class _PublishTaskState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the task.
+        (String) The status of the task.
         """
         return pulumi.get(self, "status")
 
@@ -190,7 +190,7 @@ class PublishTask(pulumi.CustomResource):
         """
         Provides a Chatbot Publish Task resource.
 
-        For information about Chatbot Publish Task and how to use it, see [What is Publish Task](https://help.aliyun.com/document_detail/433996.html).
+        For information about Chatbot Publish Task and how to use it, see [CreateInstancePublishTask API](https://next.api.alibabacloud.com/document/Chatbot/2022-04-08/CreateInstancePublishTask).
 
         > **NOTE:** Available since v1.203.0.
 
@@ -234,7 +234,7 @@ class PublishTask(pulumi.CustomResource):
         """
         Provides a Chatbot Publish Task resource.
 
-        For information about Chatbot Publish Task and how to use it, see [What is Publish Task](https://help.aliyun.com/document_detail/433996.html).
+        For information about Chatbot Publish Task and how to use it, see [CreateInstancePublishTask API](https://next.api.alibabacloud.com/document/Chatbot/2022-04-08/CreateInstancePublishTask).
 
         > **NOTE:** Available since v1.203.0.
 
@@ -323,10 +323,10 @@ class PublishTask(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] agent_key: The business space key. If you do not set it, the default business space is accessed. The key value is obtained on the business management page of the primary account.
         :param pulumi.Input[_builtins.str] biz_type: The type of the publishing unit. Please use the CreateInstancePublishTask API to publish the robot.
-        :param pulumi.Input[_builtins.str] create_time: UTC time of task creation
+        :param pulumi.Input[_builtins.str] create_time: (String) UTC time of task creation
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_id_lists: Additional release information. Currently supported: If the BizType is faq, enter the category Id in this field to indicate that only the knowledge under these categories is published.
-        :param pulumi.Input[_builtins.str] modify_time: UTC time for task modification
-        :param pulumi.Input[_builtins.str] status: The status of the task.
+        :param pulumi.Input[_builtins.str] modify_time: (String) UTC time for task modification
+        :param pulumi.Input[_builtins.str] status: (String) The status of the task.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -378,7 +378,7 @@ class PublishTask(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        UTC time of task creation
+        (String) UTC time of task creation
         """
         return pulumi.get(self, "create_time")
 
@@ -394,7 +394,7 @@ class PublishTask(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        UTC time for task modification
+        (String) UTC time for task modification
         """
         return pulumi.get(self, "modify_time")
 
@@ -402,7 +402,7 @@ class PublishTask(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the task.
+        (String) The status of the task.
         """
         return pulumi.get(self, "status")
 

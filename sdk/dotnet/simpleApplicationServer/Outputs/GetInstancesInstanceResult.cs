@@ -14,55 +14,55 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+        /// (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
         /// </summary>
         public readonly string BusinessStatus;
         /// <summary>
-        /// The time when the simple application server was created.
+        /// (String) The time when the simple application server was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+        /// (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
         /// </summary>
         public readonly string DdosStatus;
         /// <summary>
-        /// The time when the simple application server expires.
+        /// (String) The time when the simple application server expires.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The ID of the Instance.
+        /// (String) The ID of the Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the simple application server Image.
+        /// (String) The ID of the simple application server Image.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The internal IP address of the simple application server.
+        /// (String) The internal IP address of the simple application server.
         /// </summary>
         public readonly string InnerIpAddress;
         /// <summary>
-        /// The ID of the simple application server.
+        /// (String) The ID of the simple application server.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The billing method of the simple application server.
+        /// The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The ID of the simple application server plan.
+        /// (String) The ID of the simple application server plan.
         /// </summary>
         public readonly string PlanId;
         /// <summary>
-        /// The public IP address of the simple application server.
+        /// (String) The public IP address of the simple application server.
         /// </summary>
         public readonly string PublicIpAddress;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
         /// </summary>
         public readonly string Status;
 

@@ -114,7 +114,7 @@ export class HostShareKey extends pulumi.CustomResource {
     }
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly hostShareKeyId: pulumi.Output<string>;
     /**
@@ -134,7 +134,7 @@ export class HostShareKey extends pulumi.CustomResource {
      */
     declare public readonly privateKey: pulumi.Output<string>;
     /**
-     * The fingerprint of the private key.
+     * (String) The fingerprint of the private key.
      */
     declare public /*out*/ readonly privateKeyFingerPrint: pulumi.Output<string>;
 
@@ -187,7 +187,7 @@ export class HostShareKey extends pulumi.CustomResource {
  */
 export interface HostShareKeyState {
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     hostShareKeyId?: pulumi.Input<string | undefined>;
     /**
@@ -207,7 +207,7 @@ export interface HostShareKeyState {
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * The fingerprint of the private key.
+     * (String) The fingerprint of the private key.
      */
     privateKeyFingerPrint?: pulumi.Input<string | undefined>;
 }

@@ -108,10 +108,14 @@ import (
 //				Ids: pulumi.StringArray{
 //					defaultManagedKubernetes.ID(),
 //				},
-//				NameRegex: defaultManagedKubernetes.Name,
+//				NameRegex:     defaultManagedKubernetes.Name,
+//				EnableDetails: pulumi.Bool(true),
 //			}, nil)
 //			ctx.Export("alicloudCsManagedKubernetesExampleId", _default.ApplyT(func(_default cs.GetClustersResult) (*string, error) {
 //				return _default.Clusters[0].Id, nil
+//			}).(pulumi.StringPtrOutput))
+//			ctx.Export("alicloudCsManagedKubernetesExampleApiServerInternet", _default.ApplyT(func(_default cs.GetClustersResult) (*string, error) {
+//				return _default.Clusters[0].Connections[0].ApiServerInternet, nil
 //			}).(pulumi.StringPtrOutput))
 //			return nil
 //		})
@@ -166,26 +170,26 @@ type GetClustersArgs struct {
 
 // A collection of values returned by getClusters.
 type GetClustersResult struct {
-	// The cluster ID.
+	// (String) The cluster ID.
 	ClusterId *string `pulumi:"clusterId"`
-	// Custom cluster name.
+	// (String) Custom cluster name.
 	ClusterName *string `pulumi:"clusterName"`
-	// The cluster specification.
+	// (String) The cluster specification.
 	ClusterSpec *string `pulumi:"clusterSpec"`
-	// The cluster type.
+	// (String) The cluster type.
 	ClusterType *string `pulumi:"clusterType"`
-	// A list of Cluster Entries. Each element contains the following attributes:
+	// A list of Cluster Entries.
 	Clusters      []GetClustersCluster `pulumi:"clusters"`
 	EnableDetails *bool                `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Cluster IDs.
+	// (List) A list of Cluster IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Clusters.
+	// (List) A list of name of Clusters.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ACK managed cluster profile.
+	// (String) ACK managed cluster profile.
 	Profile *string `pulumi:"profile"`
 }
 
@@ -249,27 +253,27 @@ func (o GetClustersResultOutput) ToGetClustersResultOutputWithContext(ctx contex
 	return o
 }
 
-// The cluster ID.
+// (String) The cluster ID.
 func (o GetClustersResultOutput) ClusterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.ClusterId }).(pulumi.StringPtrOutput)
 }
 
-// Custom cluster name.
+// (String) Custom cluster name.
 func (o GetClustersResultOutput) ClusterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.ClusterName }).(pulumi.StringPtrOutput)
 }
 
-// The cluster specification.
+// (String) The cluster specification.
 func (o GetClustersResultOutput) ClusterSpec() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.ClusterSpec }).(pulumi.StringPtrOutput)
 }
 
-// The cluster type.
+// (String) The cluster type.
 func (o GetClustersResultOutput) ClusterType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.ClusterType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Cluster Entries. Each element contains the following attributes:
+// A list of Cluster Entries.
 func (o GetClustersResultOutput) Clusters() GetClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []GetClustersCluster { return v.Clusters }).(GetClustersClusterArrayOutput)
 }
@@ -283,7 +287,7 @@ func (o GetClustersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Cluster IDs.
+// (List) A list of Cluster IDs.
 func (o GetClustersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -292,7 +296,7 @@ func (o GetClustersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Clusters.
+// (List) A list of name of Clusters.
 func (o GetClustersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -301,7 +305,7 @@ func (o GetClustersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ACK managed cluster profile.
+// (String) ACK managed cluster profile.
 func (o GetClustersResultOutput) Profile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetClustersResult) *string { return v.Profile }).(pulumi.StringPtrOutput)
 }

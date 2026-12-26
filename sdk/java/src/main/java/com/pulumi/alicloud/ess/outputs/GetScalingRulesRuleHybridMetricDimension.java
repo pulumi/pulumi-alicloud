@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetScalingRulesRuleHybridMetricDimension {
     /**
-     * @return (Available since v1.250.0) The dimension key of the metric.
+     * @return (String, Available since v1.250.0) The dimension key of the metric.
      * 
      */
     private String dimensionKey;
     /**
-     * @return (Available since v1.250.0) The dimension value of the metric.
+     * @return (String, Available since v1.250.0) The dimension value of the metric.
      * 
      */
     private String dimensionValue;
 
     private GetScalingRulesRuleHybridMetricDimension() {}
     /**
-     * @return (Available since v1.250.0) The dimension key of the metric.
+     * @return (String, Available since v1.250.0) The dimension key of the metric.
      * 
      */
     public String dimensionKey() {
         return this.dimensionKey;
     }
     /**
-     * @return (Available since v1.250.0) The dimension value of the metric.
+     * @return (String, Available since v1.250.0) The dimension value of the metric.
      * 
      */
     public String dimensionValue() {

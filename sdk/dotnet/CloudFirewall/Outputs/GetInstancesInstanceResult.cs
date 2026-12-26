@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The Creation time of the resource.
+        /// (String) The Creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The end time of the resource..
+        /// (String) The end time of the resource..
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// The ID of the Instance.
+        /// (String) The ID of the Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The payment type of the resource. Valid values: `Subscription`.
+        /// The payment type of the cloud firewall instance. Valid values: `PayAsYouGo`,`Subscription`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Automatic renewal period unit. Valid values: `Month`,`Year`.
+        /// (String) Automatic renewal period unit. Valid values: `Month`,`Year`.
         /// </summary>
         public readonly string RenewalDurationUnit;
         /// <summary>
-        /// Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
+        /// (String) Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
         /// </summary>
         public readonly string RenewalStatus;
         /// <summary>
-        /// The Status of Instance.
+        /// (String) The Status of Instance.
         /// </summary>
         public readonly string Status;
 

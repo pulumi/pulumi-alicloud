@@ -32,56 +32,10 @@ namespace Pulumi.AliCloud.Alb
     ///     var name = config.Get("name") ?? "terraform-example";
     ///     var example = AliCloud.ResourceManager.GetResourceGroups.Invoke();
     /// 
-    ///     var exampleGetZones = AliCloud.GetZones.Invoke(new()
-    ///     {
-    ///         AvailableResourceCreation = "Instance",
-    ///     });
-    /// 
-    ///     var exampleGetInstanceTypes = AliCloud.Ecs.GetInstanceTypes.Invoke(new()
-    ///     {
-    ///         AvailabilityZone = exampleGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
-    ///         CpuCoreCount = 1,
-    ///         MemorySize = 2.0,
-    ///     });
-    /// 
-    ///     var exampleGetImages = AliCloud.Ecs.GetImages.Invoke(new()
-    ///     {
-    ///         NameRegex = "^ubuntu_18.*64",
-    ///         Owners = "system",
-    ///     });
-    /// 
     ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
     ///     {
     ///         VpcName = name,
     ///         CidrBlock = "10.4.0.0/16",
-    ///     });
-    /// 
-    ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
-    ///     {
-    ///         VswitchName = name,
-    ///         CidrBlock = "10.4.0.0/16",
-    ///         VpcId = exampleNetwork.Id,
-    ///         ZoneId = exampleGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
-    ///     });
-    /// 
-    ///     var exampleSecurityGroup = new AliCloud.Ecs.SecurityGroup("example", new()
-    ///     {
-    ///         Name = name,
-    ///         Description = name,
-    ///         VpcId = exampleNetwork.Id,
-    ///     });
-    /// 
-    ///     var exampleInstance = new AliCloud.Ecs.Instance("example", new()
-    ///     {
-    ///         AvailabilityZone = exampleGetZones.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
-    ///         InstanceName = name,
-    ///         ImageId = exampleGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
-    ///         InstanceType = exampleGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-    ///         SecurityGroups = new[]
-    ///         {
-    ///             exampleSecurityGroup.Id,
-    ///         },
-    ///         VswitchId = exampleSwitch.Id,
     ///     });
     /// 
     ///     var exampleServerGroup = new AliCloud.Alb.ServerGroup("example", new()
@@ -116,18 +70,6 @@ namespace Pulumi.AliCloud.Alb
     ///             HealthyThreshold = 3,
     ///             UnhealthyThreshold = 3,
     ///         },
-    ///         Servers = new[]
-    ///         {
-    ///             new AliCloud.Alb.Inputs.ServerGroupServerArgs
-    ///             {
-    ///                 Description = name,
-    ///                 Port = 80,
-    ///                 ServerId = exampleInstance.Id,
-    ///                 ServerIp = exampleInstance.PrivateIp,
-    ///                 ServerType = "Ecs",
-    ///                 Weight = 10,
-    ///             },
-    ///         },
     ///         Tags = 
     ///         {
     ///             { "Created", "TF" },
@@ -157,7 +99,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<Outputs.ServerGroupConnectionDrainConfig> ConnectionDrainConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -199,11 +141,11 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// The backend protocol. Valid values:
         /// 
-        /// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+        /// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
         /// 
-        /// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+        /// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
         /// 
-        /// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+        /// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
         /// 
         /// &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         /// </summary>
@@ -217,13 +159,13 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The scheduling algorithm. Valid values:
+        /// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
         /// 
-        /// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+        /// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
         /// 
-        /// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+        /// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
         /// 
-        /// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+        /// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
         /// 
         /// &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         /// </summary>
@@ -254,9 +196,11 @@ namespace Pulumi.AliCloud.Alb
 
         /// <summary>
         /// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+        /// 
+        /// &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `ServiceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `ServiceName = ""` is rejected during planning.
         /// </summary>
         [Output("serviceName")]
-        public Output<string?> ServiceName { get; private set; } = null!;
+        public Output<string> ServiceName { get; private set; } = null!;
 
         /// <summary>
         /// Slow start configuration. See `SlowStartConfig` below.
@@ -265,16 +209,18 @@ namespace Pulumi.AliCloud.Alb
         public Output<Outputs.ServerGroupSlowStartConfig> SlowStartConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The addition status of the backend server. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The configuration of health checks See `StickySessionConfig` below.
+        /// The configuration of the session persistence. See `StickySessionConfig` below.
+        /// 
+        /// &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `StickySessionEnabled = false` to disable session persistence explicitly.
         /// </summary>
         [Output("stickySessionConfig")]
-        public Output<Outputs.ServerGroupStickySessionConfig?> StickySessionConfig { get; private set; } = null!;
+        public Output<Outputs.ServerGroupStickySessionConfig> StickySessionConfig { get; private set; } = null!;
 
         /// <summary>
         /// The creation time of the resource
@@ -391,11 +337,11 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// The backend protocol. Valid values:
         /// 
-        /// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+        /// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
         /// 
-        /// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+        /// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
         /// 
-        /// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+        /// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
         /// 
         /// &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         /// </summary>
@@ -409,13 +355,13 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The scheduling algorithm. Valid values:
+        /// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
         /// 
-        /// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+        /// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
         /// 
-        /// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+        /// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
         /// 
-        /// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+        /// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
         /// 
         /// &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         /// </summary>
@@ -452,6 +398,8 @@ namespace Pulumi.AliCloud.Alb
 
         /// <summary>
         /// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+        /// 
+        /// &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `ServiceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `ServiceName = ""` is rejected during planning.
         /// </summary>
         [Input("serviceName")]
         public Input<string>? ServiceName { get; set; }
@@ -463,7 +411,9 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.ServerGroupSlowStartConfigArgs>? SlowStartConfig { get; set; }
 
         /// <summary>
-        /// The configuration of health checks See `StickySessionConfig` below.
+        /// The configuration of the session persistence. See `StickySessionConfig` below.
+        /// 
+        /// &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `StickySessionEnabled = false` to disable session persistence explicitly.
         /// </summary>
         [Input("stickySessionConfig")]
         public Input<Inputs.ServerGroupStickySessionConfigArgs>? StickySessionConfig { get; set; }
@@ -515,7 +465,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.ServerGroupConnectionDrainConfigGetArgs>? ConnectionDrainConfig { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -557,11 +507,11 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// The backend protocol. Valid values:
         /// 
-        /// *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+        /// * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
         /// 
-        /// *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+        /// * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
         /// 
-        /// *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+        /// * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
         /// 
         /// &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
         /// </summary>
@@ -575,13 +525,13 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The scheduling algorithm. Valid values:
+        /// The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
         /// 
-        /// *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+        /// * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
         /// 
-        /// *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+        /// * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
         /// 
-        /// *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+        /// * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
         /// 
         /// &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
         /// </summary>
@@ -618,6 +568,8 @@ namespace Pulumi.AliCloud.Alb
 
         /// <summary>
         /// Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+        /// 
+        /// &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `ServiceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `ServiceName = ""` is rejected during planning.
         /// </summary>
         [Input("serviceName")]
         public Input<string>? ServiceName { get; set; }
@@ -629,13 +581,15 @@ namespace Pulumi.AliCloud.Alb
         public Input<Inputs.ServerGroupSlowStartConfigGetArgs>? SlowStartConfig { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The addition status of the backend server. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The configuration of health checks See `StickySessionConfig` below.
+        /// The configuration of the session persistence. See `StickySessionConfig` below.
+        /// 
+        /// &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `StickySessionEnabled = false` to disable session persistence explicitly.
         /// </summary>
         [Input("stickySessionConfig")]
         public Input<Inputs.ServerGroupStickySessionConfigGetArgs>? StickySessionConfig { get; set; }

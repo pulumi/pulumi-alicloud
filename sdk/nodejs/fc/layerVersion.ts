@@ -97,15 +97,15 @@ export class LayerVersion extends pulumi.CustomResource {
     }
 
     /**
-     * The access mode of Layer Version.
+     * (String) The access mode of Layer Version.
      */
     declare public /*out*/ readonly acl: pulumi.Output<string>;
     /**
-     * The arn of Layer Version.
+     * (String) The arn of Layer Version.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The checksum of the layer code package.
+     * (String) The checksum of the layer code package.
      */
     declare public /*out*/ readonly codeCheckSum: pulumi.Output<string>;
     /**
@@ -121,11 +121,11 @@ export class LayerVersion extends pulumi.CustomResource {
      */
     declare public readonly layerName: pulumi.Output<string>;
     /**
-     * The name of the OSS bucket that stores the ZIP package of the function code.
+     * The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      */
     declare public readonly ossBucketName: pulumi.Output<string | undefined>;
     /**
-     * The name of the OSS object (ZIP package) that contains the function code.
+     * The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      */
     declare public readonly ossObjectName: pulumi.Output<string | undefined>;
     /**
@@ -133,11 +133,11 @@ export class LayerVersion extends pulumi.CustomResource {
      */
     declare public readonly skipDestroy: pulumi.Output<boolean | undefined>;
     /**
-     * The version of Layer Version.
+     * (String) The version of Layer Version.
      */
     declare public /*out*/ readonly version: pulumi.Output<string>;
     /**
-     * The ZIP package of the function code that is encoded in the Base64 format.
+     * The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      *
      * > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      */
@@ -197,15 +197,15 @@ export class LayerVersion extends pulumi.CustomResource {
  */
 export interface LayerVersionState {
     /**
-     * The access mode of Layer Version.
+     * (String) The access mode of Layer Version.
      */
     acl?: pulumi.Input<string | undefined>;
     /**
-     * The arn of Layer Version.
+     * (String) The arn of Layer Version.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The checksum of the layer code package.
+     * (String) The checksum of the layer code package.
      */
     codeCheckSum?: pulumi.Input<string | undefined>;
     /**
@@ -221,11 +221,11 @@ export interface LayerVersionState {
      */
     layerName?: pulumi.Input<string | undefined>;
     /**
-     * The name of the OSS bucket that stores the ZIP package of the function code.
+     * The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      */
     ossBucketName?: pulumi.Input<string | undefined>;
     /**
-     * The name of the OSS object (ZIP package) that contains the function code.
+     * The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      */
     ossObjectName?: pulumi.Input<string | undefined>;
     /**
@@ -233,11 +233,11 @@ export interface LayerVersionState {
      */
     skipDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The version of Layer Version.
+     * (String) The version of Layer Version.
      */
     version?: pulumi.Input<string | undefined>;
     /**
-     * The ZIP package of the function code that is encoded in the Base64 format.
+     * The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      *
      * > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      */
@@ -261,11 +261,11 @@ export interface LayerVersionArgs {
      */
     layerName: pulumi.Input<string>;
     /**
-     * The name of the OSS bucket that stores the ZIP package of the function code.
+     * The name of the OSS bucket that stores the ZIP package of the function code. It conflicts with `zipFile`.
      */
     ossBucketName?: pulumi.Input<string | undefined>;
     /**
-     * The name of the OSS object (ZIP package) that contains the function code.
+     * The name of the OSS object (ZIP package) that contains the function code. It conflicts with `zipFile`.
      */
     ossObjectName?: pulumi.Input<string | undefined>;
     /**
@@ -273,7 +273,7 @@ export interface LayerVersionArgs {
      */
     skipDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The ZIP package of the function code that is encoded in the Base64 format.
+     * The ZIP package of the function code that is encoded in the Base64 format. It conflicts with `ossObjectName` and `ossBucketName`.
      *
      * > **NOTE:** `zipFile` and `ossBucketName`, `ossObjectName` cannot be used together.
      */

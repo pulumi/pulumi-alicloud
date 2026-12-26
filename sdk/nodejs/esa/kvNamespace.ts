@@ -83,7 +83,7 @@ export class KvNamespace extends pulumi.CustomResource {
      */
     declare public readonly kvNamespace: pulumi.Output<string>;
     /**
-     * The status of the namespace.
+     * (String) The status of the namespace.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -130,7 +130,7 @@ export interface KvNamespaceState {
      */
     kvNamespace?: pulumi.Input<string | undefined>;
     /**
-     * The status of the namespace.
+     * (String) The status of the namespace.
      */
     status?: pulumi.Input<string | undefined>;
 }

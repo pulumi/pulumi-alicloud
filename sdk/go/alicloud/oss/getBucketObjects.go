@@ -13,6 +13,8 @@ import (
 
 // This data source provides the objects of an OSS bucket.
 //
+// > **NOTE:** Available since v1.17.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -69,7 +71,7 @@ type GetBucketObjectsResult struct {
 	Id        string  `pulumi:"id"`
 	KeyPrefix *string `pulumi:"keyPrefix"`
 	KeyRegex  *string `pulumi:"keyRegex"`
-	// A list of bucket objects. Each element contains the following attributes:
+	// A list of bucket objects.
 	Objects    []GetBucketObjectsObject `pulumi:"objects"`
 	OutputFile *string                  `pulumi:"outputFile"`
 }
@@ -127,7 +129,7 @@ func (o GetBucketObjectsResultOutput) KeyRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBucketObjectsResult) *string { return v.KeyRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of bucket objects. Each element contains the following attributes:
+// A list of bucket objects.
 func (o GetBucketObjectsResultOutput) Objects() GetBucketObjectsObjectArrayOutput {
 	return o.ApplyT(func(v GetBucketObjectsResult) []GetBucketObjectsObject { return v.Objects }).(GetBucketObjectsObjectArrayOutput)
 }

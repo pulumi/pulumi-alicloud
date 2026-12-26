@@ -84,7 +84,9 @@ export class MscSubWebhook extends pulumi.CustomResource {
      */
     declare public readonly serverUrl: pulumi.Output<string>;
     /**
-     * The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * The name of the Webhook.
+     *
+     * > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
      */
     declare public readonly webhookName: pulumi.Output<string>;
 
@@ -128,7 +130,9 @@ export interface MscSubWebhookState {
      */
     serverUrl?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * The name of the Webhook.
+     *
+     * > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
      */
     webhookName?: pulumi.Input<string | undefined>;
 }
@@ -142,7 +146,9 @@ export interface MscSubWebhookArgs {
      */
     serverUrl: pulumi.Input<string>;
     /**
-     * The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * The name of the Webhook.
+     *
+     * > **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
      */
     webhookName: pulumi.Input<string>;
 }

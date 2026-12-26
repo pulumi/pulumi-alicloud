@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class KubernetesAddon
     {
         /// <summary>
-        /// The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        /// The ACK add-on configurations. For more config information, see `CsKubernetesAddonMetadata`.
         /// </summary>
         public readonly string? Config;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// 
         /// The following example is the definition of addons block, The type of this field is list:
         /// 
-        /// ```
+        /// ```text
         /// # install nginx ingress, conflict with SLB ingress
         /// addons {
         /// name = "nginx-ingress-controller"

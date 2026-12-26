@@ -77,7 +77,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string> ControlPolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the access control policy was created.
+        /// (String) The time when the access control policy was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -221,7 +221,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? ControlPolicyName { get; set; }
 
         /// <summary>
-        /// The time when the access control policy was created.
+        /// (String) The time when the access control policy was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

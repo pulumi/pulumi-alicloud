@@ -129,14 +129,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:redis/backup:Backup")
 public class Backup extends com.pulumi.resources.CustomResource {
     /**
-     * Backup ID.
+     * (Int) Backup ID.
      * 
      */
     @Export(name="backupId", refs={Integer.class}, tree="[0]")
     private Output<Integer> backupId;
 
     /**
-     * @return Backup ID.
+     * @return (Int) Backup ID.
      * 
      */
     public Output<Integer> backupId() {
@@ -175,14 +175,14 @@ public class Backup extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * Backup status.
+     * (String) Backup status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Backup status.
+     * @return (String) Backup status.
      * 
      */
     public Output<String> status() {

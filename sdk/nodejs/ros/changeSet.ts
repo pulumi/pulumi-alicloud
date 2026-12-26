@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.105.0.
  *
+ * > **NOTE:** One of the input parameters `templateBody`, `templateUrl` should be specified.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -85,11 +87,11 @@ export class ChangeSet extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      */
     declare public readonly changeSetName: pulumi.Output<string>;
     /**
-     * The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
      */
     declare public readonly changeSetType: pulumi.Output<string | undefined>;
     /**
@@ -97,7 +99,7 @@ export class ChangeSet extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      */
     declare public readonly disableRollback: pulumi.Output<boolean | undefined>;
     /**
@@ -105,7 +107,7 @@ export class ChangeSet extends pulumi.CustomResource {
      */
     declare public readonly notificationUrls: pulumi.Output<string[] | undefined>;
     /**
-     * Parameters.
+     * Parameters. See `parameters` below.
      */
     declare public readonly parameters: pulumi.Output<outputs.ros.ChangeSetParameter[]>;
     /**
@@ -113,7 +115,7 @@ export class ChangeSet extends pulumi.CustomResource {
      */
     declare public readonly ramRoleName: pulumi.Output<string | undefined>;
     /**
-     * The replacement option.
+     * Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
      */
     declare public readonly replacementOption: pulumi.Output<string | undefined>;
     /**
@@ -121,15 +123,15 @@ export class ChangeSet extends pulumi.CustomResource {
      */
     declare public readonly stackId: pulumi.Output<string>;
     /**
-     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      */
     declare public readonly stackName: pulumi.Output<string | undefined>;
     /**
-     * The stack policy body.
+     * The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
      */
     declare public readonly stackPolicyBody: pulumi.Output<string | undefined>;
     /**
-     * The stack policy during update body.
+     * The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
      */
     declare public readonly stackPolicyDuringUpdateBody: pulumi.Output<string | undefined>;
     /**
@@ -141,7 +143,7 @@ export class ChangeSet extends pulumi.CustomResource {
      */
     declare public readonly stackPolicyUrl: pulumi.Output<string | undefined>;
     /**
-     * The status of the change set.
+     * (String) The status of the change set.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -228,11 +230,11 @@ export class ChangeSet extends pulumi.CustomResource {
  */
 export interface ChangeSetState {
     /**
-     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      */
     changeSetName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
      */
     changeSetType?: pulumi.Input<string | undefined>;
     /**
@@ -240,7 +242,7 @@ export interface ChangeSetState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      */
     disableRollback?: pulumi.Input<boolean | undefined>;
     /**
@@ -248,7 +250,7 @@ export interface ChangeSetState {
      */
     notificationUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Parameters.
+     * Parameters. See `parameters` below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.ros.ChangeSetParameter>[] | undefined>;
     /**
@@ -256,7 +258,7 @@ export interface ChangeSetState {
      */
     ramRoleName?: pulumi.Input<string | undefined>;
     /**
-     * The replacement option.
+     * Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
      */
     replacementOption?: pulumi.Input<string | undefined>;
     /**
@@ -264,15 +266,15 @@ export interface ChangeSetState {
      */
     stackId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      */
     stackName?: pulumi.Input<string | undefined>;
     /**
-     * The stack policy body.
+     * The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
      */
     stackPolicyBody?: pulumi.Input<string | undefined>;
     /**
-     * The stack policy during update body.
+     * The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
      */
     stackPolicyDuringUpdateBody?: pulumi.Input<string | undefined>;
     /**
@@ -284,7 +286,7 @@ export interface ChangeSetState {
      */
     stackPolicyUrl?: pulumi.Input<string | undefined>;
     /**
-     * The status of the change set.
+     * (String) The status of the change set.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -310,11 +312,11 @@ export interface ChangeSetState {
  */
 export interface ChangeSetArgs {
     /**
-     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      */
     changeSetName: pulumi.Input<string>;
     /**
-     * The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
      */
     changeSetType?: pulumi.Input<string | undefined>;
     /**
@@ -322,7 +324,7 @@ export interface ChangeSetArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      */
     disableRollback?: pulumi.Input<boolean | undefined>;
     /**
@@ -330,7 +332,7 @@ export interface ChangeSetArgs {
      */
     notificationUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Parameters.
+     * Parameters. See `parameters` below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.ros.ChangeSetParameter>[] | undefined>;
     /**
@@ -338,7 +340,7 @@ export interface ChangeSetArgs {
      */
     ramRoleName?: pulumi.Input<string | undefined>;
     /**
-     * The replacement option.
+     * Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
      */
     replacementOption?: pulumi.Input<string | undefined>;
     /**
@@ -346,15 +348,15 @@ export interface ChangeSetArgs {
      */
     stackId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      */
     stackName?: pulumi.Input<string | undefined>;
     /**
-     * The stack policy body.
+     * The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
      */
     stackPolicyBody?: pulumi.Input<string | undefined>;
     /**
-     * The stack policy during update body.
+     * The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
      */
     stackPolicyDuringUpdateBody?: pulumi.Input<string | undefined>;
     /**

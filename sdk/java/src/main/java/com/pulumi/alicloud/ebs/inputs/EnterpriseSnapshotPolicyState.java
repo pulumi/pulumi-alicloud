@@ -22,14 +22,14 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
     public static final EnterpriseSnapshotPolicyState Empty = new EnterpriseSnapshotPolicyState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -142,14 +142,18 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
     }
 
     /**
-     * The status of the resource.
+     * The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      * 
      */
     public Optional<Output<String>> status() {
@@ -187,14 +191,16 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
     }
 
     /**
-     * Represents the target type of resource binding.
+     * The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      * 
      */
     @Import(name="targetType")
     private @Nullable Output<String> targetType;
 
     /**
-     * @return Represents the target type of resource binding.
+     * @return The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      * 
      */
     public Optional<Output<String>> targetType() {
@@ -237,7 +243,7 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -248,7 +254,7 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -405,7 +411,9 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Supported values:
+         * - `DISABLED`: The policy is disabled.
+         * - `ENABLED`: The policy is enabled.
          * 
          * @return builder
          * 
@@ -416,7 +424,9 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Supported values:
+         * - `DISABLED`: The policy is disabled.
+         * - `ENABLED`: The policy is enabled.
          * 
          * @return builder
          * 
@@ -468,7 +478,8 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param targetType Represents the target type of resource binding.
+         * @param targetType The target type of resource binding. Supported values:
+         * - `DISK`: Disk.
          * 
          * @return builder
          * 
@@ -479,7 +490,8 @@ public final class EnterpriseSnapshotPolicyState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param targetType Represents the target type of resource binding.
+         * @param targetType The target type of resource binding. Supported values:
+         * - `DISK`: Disk.
          * 
          * @return builder
          * 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.CR
         /// <summary>
         /// This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.149.0+.
+        /// &gt; **NOTE:** Available since v1.149.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.CR
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition repositories.
+        /// A list of Chart Repository IDs.
         /// </summary>
         public List<string> Ids
         {
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.CR
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition repositories.
+        /// A list of Chart Repository IDs.
         /// </summary>
         public InputList<string> Ids
         {
@@ -208,11 +208,23 @@ namespace Pulumi.AliCloud.CR
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (List) A list of matched Container Registry Enterprise Edition repositories.
+        /// </summary>
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The ID of the Container Registry instance.
+        /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of repository names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of Cr Chart Repositories.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetChartRepositoriesRepositoryResult> Repositories;
 
         [OutputConstructor]

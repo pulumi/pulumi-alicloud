@@ -75,7 +75,7 @@ class GetServiceMeshesResult:
     @pulumi.getter
     def meshes(self) -> Sequence['outputs.GetServiceMeshesMeshResult']:
         """
-        A list of Service Mesh Service Meshes. Each element contains the following attributes:
+        A list of Service Mesh Service Meshes.
         """
         return pulumi.get(self, "meshes")
 
@@ -88,7 +88,7 @@ class GetServiceMeshesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Service Mesh names.
+        (List) A list of Service Mesh names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetServiceMeshesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Service Mesh instance.
+        (String) The status of the Service Mesh instance.
         """
         return pulumi.get(self, "status")
 

@@ -19,17 +19,17 @@ public final class GetAlertRulesV2RuleConditionConfigCompositeEscalation {
      */
     private List<GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalation> escalations;
     /**
-     * @return The logical relationship between conditions (type=APM_COMPOSITE).
+     * @return (String) The logical relationship between multiple metrics.
      * 
      */
     private String relation;
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     private String severity;
     /**
-     * @return Consecutive Trigger Count.
+     * @return (Int) Consecutive Trigger Count.
      * 
      */
     private Integer times;
@@ -43,21 +43,21 @@ public final class GetAlertRulesV2RuleConditionConfigCompositeEscalation {
         return this.escalations;
     }
     /**
-     * @return The logical relationship between conditions (type=APM_COMPOSITE).
+     * @return (String) The logical relationship between multiple metrics.
      * 
      */
     public String relation() {
         return this.relation;
     }
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     public String severity() {
         return this.severity;
     }
     /**
-     * @return Consecutive Trigger Count.
+     * @return (Int) Consecutive Trigger Count.
      * 
      */
     public Integer times() {

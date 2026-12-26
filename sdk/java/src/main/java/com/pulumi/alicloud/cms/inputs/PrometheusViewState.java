@@ -19,14 +19,18 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
     public static final PrometheusViewState Empty = new PrometheusViewState();
 
     /**
-     * Read password-free address whitelist policy.
+     * Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     @Import(name="authFreeReadPolicy")
     private @Nullable Output<String> authFreeReadPolicy;
 
     /**
-     * @return Read password-free address whitelist policy.
+     * @return Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     public Optional<Output<String>> authFreeReadPolicy() {
@@ -34,14 +38,14 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The time when the instance was created.
+     * (String) The time when the instance was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -94,14 +98,14 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -170,7 +174,9 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param authFreeReadPolicy Read password-free address whitelist policy.
+         * @param authFreeReadPolicy Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 
@@ -181,7 +187,9 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param authFreeReadPolicy Read password-free address whitelist policy.
+         * @param authFreeReadPolicy Read password-free address whitelist policy, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`. The API currently marks this parameter as deprecated.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 
@@ -191,7 +199,7 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The time when the instance was created.
+         * @param createTime (String) The time when the instance was created.
          * 
          * @return builder
          * 
@@ -202,7 +210,7 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The time when the instance was created.
+         * @param createTime (String) The time when the instance was created.
          * 
          * @return builder
          * 
@@ -285,7 +293,7 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -296,7 +304,7 @@ public final class PrometheusViewState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 

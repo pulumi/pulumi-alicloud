@@ -72,15 +72,15 @@ export interface GetCustomRoutingEndpointsArgs {
  */
 export interface GetCustomRoutingEndpointsResult {
     /**
-     * The ID of the GA instance with which the endpoint is associated.
+     * (String) The ID of the GA instance with which the endpoint is associated.
      */
     readonly acceleratorId: string;
     /**
-     * A list of Custom Routing Endpoints. Each element contains the following attributes:
+     * A list of Custom Routing Endpoints.
      */
     readonly customRoutingEndpoints: outputs.ga.GetCustomRoutingEndpointsCustomRoutingEndpoint[];
     /**
-     * The ID of the Custom Routing Endpoint Group.
+     * (String) The ID of the Custom Routing Endpoint Group.
      */
     readonly endpointGroupId?: string;
     /**
@@ -89,7 +89,7 @@ export interface GetCustomRoutingEndpointsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the listener with which the endpoint is associated.
+     * (String) The ID of the listener with which the endpoint is associated.
      */
     readonly listenerId?: string;
     readonly outputFile?: string;

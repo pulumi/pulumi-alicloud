@@ -35,14 +35,14 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Whether the case sensitive for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * Whether the case sensitive for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     @Import(name="caseSensitive")
     private @Nullable Output<Boolean> caseSensitive;
 
     /**
-     * @return Whether the case sensitive for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * @return Whether the case sensitive for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     public Optional<Output<Boolean>> caseSensitive() {
@@ -50,14 +50,14 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Whether to enable field analytics. Default to true.
+     * Whether to enable field analytics. Default to `true`.
      * 
      */
     @Import(name="enableAnalytics")
     private @Nullable Output<Boolean> enableAnalytics;
 
     /**
-     * @return Whether to enable field analytics. Default to true.
+     * @return Whether to enable field analytics. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> enableAnalytics() {
@@ -65,14 +65,14 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Whether includes the chinese for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * Whether includes the chinese for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     @Import(name="includeChinese")
     private @Nullable Output<Boolean> includeChinese;
 
     /**
-     * @return Whether includes the chinese for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+     * @return Whether includes the chinese for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
      * 
      */
     public Optional<Output<Boolean>> includeChinese() {
@@ -95,14 +95,14 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * When using the jsonKeys field, this field is required.
+     * When using the `jsonKeys` field, this field is required.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return When using the jsonKeys field, this field is required.
+     * @return When using the `jsonKeys` field, this field is required.
      * 
      */
     public Output<String> name() {
@@ -125,14 +125,14 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * @return The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     public Optional<Output<String>> type() {
@@ -192,7 +192,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param caseSensitive Whether the case sensitive for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+         * @param caseSensitive Whether the case sensitive for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param caseSensitive Whether the case sensitive for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+         * @param caseSensitive Whether the case sensitive for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enableAnalytics Whether to enable field analytics. Default to true.
+         * @param enableAnalytics Whether to enable field analytics. Default to `true`.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param enableAnalytics Whether to enable field analytics. Default to true.
+         * @param enableAnalytics Whether to enable field analytics. Default to `true`.
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param includeChinese Whether includes the chinese for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+         * @param includeChinese Whether includes the chinese for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param includeChinese Whether includes the chinese for the field. Default to false. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
+         * @param includeChinese Whether includes the chinese for the field. Default to `false`. It is valid when &#34;type&#34; is &#34;text&#34; or &#34;json&#34;.
          * 
          * @return builder
          * 
@@ -286,7 +286,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param name When using the jsonKeys field, this field is required.
+         * @param name When using the `jsonKeys` field, this field is required.
          * 
          * @return builder
          * 
@@ -297,7 +297,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param name When using the jsonKeys field, this field is required.
+         * @param name When using the `jsonKeys` field, this field is required.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+         * @param type The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class StoreIndexFieldSearchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+         * @param type The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
          * 
          * @return builder
          * 

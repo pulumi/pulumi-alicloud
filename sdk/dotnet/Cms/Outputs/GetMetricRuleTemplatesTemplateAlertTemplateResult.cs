@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetMetricRuleTemplatesTemplateAlertTemplateResult
     {
         /// <summary>
-        /// The abbreviation of the service name. Valid values: `Ecs`, `Rds`, `Ads`, `Slb`, `Vpc`, `Apigateway`, `Cdn`, `Cs`, `Dcdn`, `Ddos`, `Eip`, `Elasticsearch`, `Emr`, `Ess`, `Hbase`, `IotEdge`, `KvstoreSharding`, `KvstoreSplitrw`, `KvstoreStandard`, `Memcache`, `Mns`, `Mongodb`, `MongodbCluster`, `MongodbSharding`, `MqTopic`, `Ocs`, `Opensearch`, `Oss`, `Polardb`, `Petadata`, `Scdn`, `Sharebandwidthpackages`, `Sls`, `Vpn`.
+        /// (String) The abbreviation of the service name. Valid values: `Ecs`, `Rds`, `Ads`, `Slb`, `Vpc`, `Apigateway`, `Cdn`, `Cs`, `Dcdn`, `Ddos`, `Eip`, `Elasticsearch`, `Emr`, `Ess`, `Hbase`, `IotEdge`, `KvstoreSharding`, `KvstoreSplitrw`, `KvstoreStandard`, `Memcache`, `Mns`, `Mongodb`, `MongodbCluster`, `MongodbSharding`, `MqTopic`, `Ocs`, `Opensearch`, `Oss`, `Polardb`, `Petadata`, `Scdn`, `Sharebandwidthpackages`, `Sls`, `Vpn`.
         /// </summary>
         public readonly string Category;
         /// <summary>
@@ -22,20 +22,23 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMetricRuleTemplatesTemplateAlertTemplateEscalationResult> Escalations;
         /// <summary>
-        /// The name of the metric.
+        /// (String) The name of the metric.
         /// </summary>
         public readonly string MetricName;
         /// <summary>
-        /// The namespace of the service.
+        /// (String) The namespace of the service.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The name of the alert rule.
+        /// (String) The name of the alert rule.
         /// </summary>
         public readonly string RuleName;
+        /// <summary>
+        /// (String) The extended dimension options of the alert.
+        /// </summary>
         public readonly string Selector;
         /// <summary>
-        /// The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+        /// (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
         /// </summary>
         public readonly string Webhook;
 

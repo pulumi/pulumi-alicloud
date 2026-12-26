@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Sae
         public Output<string?> NamespaceDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        /// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `NamespaceId` and `NamespaceShortId` must be specified.
         /// </summary>
         [Output("namespaceId")]
         public Output<string> NamespaceId { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? NamespaceDescription { get; set; }
 
         /// <summary>
-        /// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        /// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `NamespaceId` and `NamespaceShortId` must be specified.
         /// </summary>
         [Input("namespaceId")]
         public Input<string>? NamespaceId { get; set; }
@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? NamespaceDescription { get; set; }
 
         /// <summary>
-        /// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+        /// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `NamespaceId` and `NamespaceShortId` must be specified.
         /// </summary>
         [Input("namespaceId")]
         public Input<string>? NamespaceId { get; set; }

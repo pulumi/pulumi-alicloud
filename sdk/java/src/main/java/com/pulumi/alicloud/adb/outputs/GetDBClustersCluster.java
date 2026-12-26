@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDBClustersCluster {
     /**
-     * @return Auto-renewal period of an cluster, in the unit of the month.
+     * @return (Int) Auto-renewal period of an cluster, in the unit of the month.
      * 
      */
     private Integer autoRenewPeriod;
@@ -25,67 +25,67 @@ public final class GetDBClustersCluster {
      */
     private List<GetDBClustersClusterAvailableKernelVersion> availableKernelVersions;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String chargeType;
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     private String commodityCode;
     /**
-     * @return The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+     * @return (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
      * 
      */
     private String computeResource;
     /**
-     * @return The endpoint of the cluster.
+     * @return (String) The endpoint of the cluster.
      * 
      */
     private String connectionString;
     /**
-     * @return The CreateTime of the ADB cluster.
+     * @return (String) The CreateTime of the ADB cluster.
      * 
      */
     private String createTime;
     /**
-     * @return The db cluster category.
+     * @return (String) The db cluster category.
      * 
      */
     private String dbClusterCategory;
     /**
-     * @return The db cluster id.
+     * @return (String) The db cluster id.
      * 
      */
     private String dbClusterId;
     /**
-     * @return The db cluster network type.
+     * @return (String) The db cluster network type.
      * 
      */
     private String dbClusterNetworkType;
     /**
-     * @return The db cluster type.
+     * @return (String) The db cluster type.
      * 
      */
     private String dbClusterType;
     /**
-     * @return The db cluster version.
+     * @return (String) The db cluster version.
      * 
      */
     private String dbClusterVersion;
     /**
-     * @return The db node class.
+     * @return (String) The db node class.
      * 
      */
     private String dbNodeClass;
     /**
-     * @return The db node count.
+     * @return (Int) The db node count.
      * 
      */
     private Integer dbNodeCount;
     /**
-     * @return The db node storage.
+     * @return (Int) The db node storage.
      * 
      */
     private Integer dbNodeStorage;
@@ -95,102 +95,102 @@ public final class GetDBClustersCluster {
      */
     private String description;
     /**
-     * @return The type of the disk.
+     * @return (String) The type of the disk.
      * 
      */
     private String diskType;
     /**
-     * @return The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+     * @return (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
      * 
      */
     private String dtsJobId;
     /**
-     * @return The elastic io resource.
+     * @return (Int) The elastic io resource.
      * 
      */
     private Integer elasticIoResource;
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     private String engine;
     /**
-     * @return The engine version of the database.
+     * @return (String) The engine version of the database.
      * 
      */
     private String engineVersion;
     /**
-     * @return The number of nodes. The node resources are used for data computing in elastic mode.
+     * @return (String) The number of nodes. The node resources are used for data computing in elastic mode.
      * 
      */
     private String executorCount;
     /**
-     * @return The time when the cluster expires.
+     * @return (String) The time when the cluster expires.
      * 
      */
     private String expireTime;
     /**
-     * @return Indicates whether the cluster has expired.
+     * @return (String) Indicates whether the cluster has expired.
      * 
      */
     private String expired;
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The ID of the DBCluster.
      * 
      */
     private String id;
     /**
-     * @return The minor version. Example: 3.1.9.
+     * @return (String) The minor version. Example: 3.1.9.
      * 
      */
     private String kernelVersion;
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     private String lockMode;
     /**
-     * @return The reason why the cluster is locked.
+     * @return (String) The reason why the cluster is locked.
      * 
      */
     private String lockReason;
     /**
-     * @return The maintenance window of the cluster.
+     * @return (String) The maintenance window of the cluster.
      * 
      */
     private String maintainTime;
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     private String mode;
     /**
-     * @return The db cluster network type.
+     * @return (String) The db cluster network type.
      * 
      */
     private String networkType;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The port that is used to access the cluster.
+     * @return (Int) The port that is used to access the cluster.
      * 
      */
     private Integer port;
     /**
-     * @return The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+     * @return (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
      * 
      */
     private String rdsInstanceId;
     /**
-     * @return The region ID  of the resource.
+     * @return (String) The region ID  of the resource.
      * 
      */
     private String regionId;
     /**
-     * @return The status of renewal.
+     * @return (String) The status of renewal.
      * 
      */
     private String renewalStatus;
@@ -200,17 +200,17 @@ public final class GetDBClustersCluster {
      */
     private String resourceGroupId;
     /**
-     * @return List of IP addresses allowed to access all databases of an cluster.
+     * @return (List) List of IP addresses allowed to access all databases of an cluster.
      * 
      */
     private List<String> securityIps;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
      * 
      */
     private String status;
     /**
-     * @return The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+     * @return (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
      * 
      */
     private String storageResource;
@@ -220,29 +220,29 @@ public final class GetDBClustersCluster {
      */
     private Map<String,String> tags;
     /**
-     * @return The vpc cloud instance id.
+     * @return (String) The vpc cloud instance id.
      * 
      */
     private String vpcCloudInstanceId;
     /**
-     * @return The vpc id.
+     * @return (String) The vpc id.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID  of the resource.
+     * @return (String) The zone ID  of the resource.
      * 
      */
     private String zoneId;
 
     private GetDBClustersCluster() {}
     /**
-     * @return Auto-renewal period of an cluster, in the unit of the month.
+     * @return (Int) Auto-renewal period of an cluster, in the unit of the month.
      * 
      */
     public Integer autoRenewPeriod() {
@@ -256,91 +256,91 @@ public final class GetDBClustersCluster {
         return this.availableKernelVersions;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     public String commodityCode() {
         return this.commodityCode;
     }
     /**
-     * @return The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+     * @return (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
      * 
      */
     public String computeResource() {
         return this.computeResource;
     }
     /**
-     * @return The endpoint of the cluster.
+     * @return (String) The endpoint of the cluster.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return The CreateTime of the ADB cluster.
+     * @return (String) The CreateTime of the ADB cluster.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The db cluster category.
+     * @return (String) The db cluster category.
      * 
      */
     public String dbClusterCategory() {
         return this.dbClusterCategory;
     }
     /**
-     * @return The db cluster id.
+     * @return (String) The db cluster id.
      * 
      */
     public String dbClusterId() {
         return this.dbClusterId;
     }
     /**
-     * @return The db cluster network type.
+     * @return (String) The db cluster network type.
      * 
      */
     public String dbClusterNetworkType() {
         return this.dbClusterNetworkType;
     }
     /**
-     * @return The db cluster type.
+     * @return (String) The db cluster type.
      * 
      */
     public String dbClusterType() {
         return this.dbClusterType;
     }
     /**
-     * @return The db cluster version.
+     * @return (String) The db cluster version.
      * 
      */
     public String dbClusterVersion() {
         return this.dbClusterVersion;
     }
     /**
-     * @return The db node class.
+     * @return (String) The db node class.
      * 
      */
     public String dbNodeClass() {
         return this.dbNodeClass;
     }
     /**
-     * @return The db node count.
+     * @return (Int) The db node count.
      * 
      */
     public Integer dbNodeCount() {
         return this.dbNodeCount;
     }
     /**
-     * @return The db node storage.
+     * @return (Int) The db node storage.
      * 
      */
     public Integer dbNodeStorage() {
@@ -354,140 +354,140 @@ public final class GetDBClustersCluster {
         return this.description;
     }
     /**
-     * @return The type of the disk.
+     * @return (String) The type of the disk.
      * 
      */
     public String diskType() {
         return this.diskType;
     }
     /**
-     * @return The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+     * @return (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
      * 
      */
     public String dtsJobId() {
         return this.dtsJobId;
     }
     /**
-     * @return The elastic io resource.
+     * @return (Int) The elastic io resource.
      * 
      */
     public Integer elasticIoResource() {
         return this.elasticIoResource;
     }
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The engine version of the database.
+     * @return (String) The engine version of the database.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The number of nodes. The node resources are used for data computing in elastic mode.
+     * @return (String) The number of nodes. The node resources are used for data computing in elastic mode.
      * 
      */
     public String executorCount() {
         return this.executorCount;
     }
     /**
-     * @return The time when the cluster expires.
+     * @return (String) The time when the cluster expires.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return Indicates whether the cluster has expired.
+     * @return (String) Indicates whether the cluster has expired.
      * 
      */
     public String expired() {
         return this.expired;
     }
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The ID of the DBCluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The minor version. Example: 3.1.9.
+     * @return (String) The minor version. Example: 3.1.9.
      * 
      */
     public String kernelVersion() {
         return this.kernelVersion;
     }
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The reason why the cluster is locked.
+     * @return (String) The reason why the cluster is locked.
      * 
      */
     public String lockReason() {
         return this.lockReason;
     }
     /**
-     * @return The maintenance window of the cluster.
+     * @return (String) The maintenance window of the cluster.
      * 
      */
     public String maintainTime() {
         return this.maintainTime;
     }
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     public String mode() {
         return this.mode;
     }
     /**
-     * @return The db cluster network type.
+     * @return (String) The db cluster network type.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The port that is used to access the cluster.
+     * @return (Int) The port that is used to access the cluster.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+     * @return (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
      * 
      */
     public String rdsInstanceId() {
         return this.rdsInstanceId;
     }
     /**
-     * @return The region ID  of the resource.
+     * @return (String) The region ID  of the resource.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of renewal.
+     * @return (String) The status of renewal.
      * 
      */
     public String renewalStatus() {
@@ -501,21 +501,21 @@ public final class GetDBClustersCluster {
         return this.resourceGroupId;
     }
     /**
-     * @return List of IP addresses allowed to access all databases of an cluster.
+     * @return (List) List of IP addresses allowed to access all databases of an cluster.
      * 
      */
     public List<String> securityIps() {
         return this.securityIps;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+     * @return (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
      * 
      */
     public String storageResource() {
@@ -529,28 +529,28 @@ public final class GetDBClustersCluster {
         return this.tags;
     }
     /**
-     * @return The vpc cloud instance id.
+     * @return (String) The vpc cloud instance id.
      * 
      */
     public String vpcCloudInstanceId() {
         return this.vpcCloudInstanceId;
     }
     /**
-     * @return The vpc id.
+     * @return (String) The vpc id.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID  of the resource.
+     * @return (String) The zone ID  of the resource.
      * 
      */
     public String zoneId() {

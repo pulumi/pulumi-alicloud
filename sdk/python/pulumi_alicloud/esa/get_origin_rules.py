@@ -66,7 +66,7 @@ class GetOriginRulesResult:
     @pulumi.getter(name="configId")
     def config_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Configuration.
+        (String) The ID of the Configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -74,7 +74,7 @@ class GetOriginRulesResult:
     @pulumi.getter(name="configType")
     def config_type(self) -> Optional[_builtins.str]:
         """
-        The type of the Configuration.
+        (String) The type of the Configuration.
         """
         return pulumi.get(self, "config_type")
 
@@ -100,7 +100,7 @@ class GetOriginRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Origin Rule names.
+        (List) A list of Origin Rule names.
         """
         return pulumi.get(self, "names")
 
@@ -113,7 +113,7 @@ class GetOriginRulesResult:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> Optional[_builtins.str]:
         """
-        Rule name.
+        (String) Rule name.
         """
         return pulumi.get(self, "rule_name")
 
@@ -121,7 +121,7 @@ class GetOriginRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetOriginRulesRuleResult']:
         """
-        A list of Origin Rules. Each element contains the following attributes:
+        A list of Origin Rules.
         """
         return pulumi.get(self, "rules")
 
@@ -134,7 +134,7 @@ class GetOriginRulesResult:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> Optional[_builtins.int]:
         """
-        The version of the site.
+        (Int) The version of the site.
         """
         return pulumi.get(self, "site_version")
 

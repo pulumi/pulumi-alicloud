@@ -33,8 +33,8 @@ class DbInstanceEndpointArgs:
 
         :param pulumi.Input[_builtins.str] connection_string_prefix: The IP address of the internal endpoint.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceEndpointNodeItemArgs']]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `node_items` below.
-        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceEndpointNodeItemArgs']]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(`node_id` and weight). See `node_items` below.
+        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] vpc_id: The virtual private cloud (VPC) ID of the internal endpoint.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the internal endpoint.
         :param pulumi.Input[_builtins.str] db_instance_endpoint_description: The user-defined description of the endpoint.
@@ -76,7 +76,7 @@ class DbInstanceEndpointArgs:
     @pulumi.getter(name="nodeItems")
     def node_items(self) -> pulumi.Input[Sequence[pulumi.Input['DbInstanceEndpointNodeItemArgs']]]:
         """
-        The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `node_items` below.
+        The information about the node that is configured for the endpoint.  It contains two sub-fields(`node_id` and weight). See `node_items` below.
         """
         return pulumi.get(self, "node_items")
 
@@ -88,7 +88,7 @@ class DbInstanceEndpointArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[_builtins.str]:
         """
-        The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -151,16 +151,16 @@ class _DbInstanceEndpointState:
         """
         Input properties used for looking up and filtering DbInstanceEndpoint resources.
 
-        :param pulumi.Input[_builtins.str] connection_string: The internal endpoint.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The internal endpoint.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The IP address of the internal endpoint.
         :param pulumi.Input[_builtins.str] db_instance_endpoint_description: The user-defined description of the endpoint.
-        :param pulumi.Input[_builtins.str] db_instance_endpoint_id: The Endpoint ID of the instance.
-        :param pulumi.Input[_builtins.str] db_instance_endpoint_type: The type of the endpoint.
+        :param pulumi.Input[_builtins.str] db_instance_endpoint_id: (String) The Endpoint ID of the instance.
+        :param pulumi.Input[_builtins.str] db_instance_endpoint_type: (String) The type of the endpoint.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] ip_type: The type of the IP address.
-        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceEndpointNodeItemArgs']]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `node_items` below.
-        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
-        :param pulumi.Input[_builtins.str] private_ip_address: The IP address of the internal endpoint.
+        :param pulumi.Input[_builtins.str] ip_type: (String) The type of the IP address.
+        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceEndpointNodeItemArgs']]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(`node_id` and weight). See `node_items` below.
+        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
+        :param pulumi.Input[_builtins.str] private_ip_address: (String) The IP address of the internal endpoint.
         :param pulumi.Input[_builtins.str] vpc_id: The virtual private cloud (VPC) ID of the internal endpoint.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the internal endpoint.
         """
@@ -193,7 +193,7 @@ class _DbInstanceEndpointState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internal endpoint.
+        (String) The internal endpoint.
         """
         return pulumi.get(self, "connection_string")
 
@@ -229,7 +229,7 @@ class _DbInstanceEndpointState:
     @pulumi.getter(name="dbInstanceEndpointId")
     def db_instance_endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Endpoint ID of the instance.
+        (String) The Endpoint ID of the instance.
         """
         return pulumi.get(self, "db_instance_endpoint_id")
 
@@ -241,7 +241,7 @@ class _DbInstanceEndpointState:
     @pulumi.getter(name="dbInstanceEndpointType")
     def db_instance_endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the endpoint.
+        (String) The type of the endpoint.
         """
         return pulumi.get(self, "db_instance_endpoint_type")
 
@@ -265,7 +265,7 @@ class _DbInstanceEndpointState:
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the IP address.
+        (String) The type of the IP address.
         """
         return pulumi.get(self, "ip_type")
 
@@ -277,7 +277,7 @@ class _DbInstanceEndpointState:
     @pulumi.getter(name="nodeItems")
     def node_items(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbInstanceEndpointNodeItemArgs']]]]:
         """
-        The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `node_items` below.
+        The information about the node that is configured for the endpoint.  It contains two sub-fields(`node_id` and weight). See `node_items` below.
         """
         return pulumi.get(self, "node_items")
 
@@ -289,7 +289,7 @@ class _DbInstanceEndpointState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -301,7 +301,7 @@ class _DbInstanceEndpointState:
     @pulumi.getter(name="privateIpAddress")
     def private_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the internal endpoint.
+        (String) The IP address of the internal endpoint.
         """
         return pulumi.get(self, "private_ip_address")
 
@@ -431,8 +431,8 @@ class DbInstanceEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connection_string_prefix: The IP address of the internal endpoint.
         :param pulumi.Input[_builtins.str] db_instance_endpoint_description: The user-defined description of the endpoint.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceEndpointNodeItemArgs', 'DbInstanceEndpointNodeItemArgsDict', 'outputs.DbInstanceEndpointNodeItem']]]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `node_items` below.
-        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceEndpointNodeItemArgs', 'DbInstanceEndpointNodeItemArgsDict', 'outputs.DbInstanceEndpointNodeItem']]]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(`node_id` and weight). See `node_items` below.
+        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         :param pulumi.Input[_builtins.str] vpc_id: The virtual private cloud (VPC) ID of the internal endpoint.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the internal endpoint.
         """
@@ -604,16 +604,16 @@ class DbInstanceEndpoint(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_string: The internal endpoint.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The internal endpoint.
         :param pulumi.Input[_builtins.str] connection_string_prefix: The IP address of the internal endpoint.
         :param pulumi.Input[_builtins.str] db_instance_endpoint_description: The user-defined description of the endpoint.
-        :param pulumi.Input[_builtins.str] db_instance_endpoint_id: The Endpoint ID of the instance.
-        :param pulumi.Input[_builtins.str] db_instance_endpoint_type: The type of the endpoint.
+        :param pulumi.Input[_builtins.str] db_instance_endpoint_id: (String) The Endpoint ID of the instance.
+        :param pulumi.Input[_builtins.str] db_instance_endpoint_type: (String) The type of the endpoint.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] ip_type: The type of the IP address.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceEndpointNodeItemArgs', 'DbInstanceEndpointNodeItemArgsDict', 'outputs.DbInstanceEndpointNodeItem']]]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `node_items` below.
-        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
-        :param pulumi.Input[_builtins.str] private_ip_address: The IP address of the internal endpoint.
+        :param pulumi.Input[_builtins.str] ip_type: (String) The type of the IP address.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceEndpointNodeItemArgs', 'DbInstanceEndpointNodeItemArgsDict', 'outputs.DbInstanceEndpointNodeItem']]]] node_items: The information about the node that is configured for the endpoint.  It contains two sub-fields(`node_id` and weight). See `node_items` below.
+        :param pulumi.Input[_builtins.str] port: The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
+        :param pulumi.Input[_builtins.str] private_ip_address: (String) The IP address of the internal endpoint.
         :param pulumi.Input[_builtins.str] vpc_id: The virtual private cloud (VPC) ID of the internal endpoint.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the internal endpoint.
         """
@@ -669,7 +669,7 @@ class DbInstanceEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The internal endpoint.
+        (String) The internal endpoint.
         """
         return pulumi.get(self, "connection_string")
 
@@ -693,7 +693,7 @@ class DbInstanceEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="dbInstanceEndpointId")
     def db_instance_endpoint_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Endpoint ID of the instance.
+        (String) The Endpoint ID of the instance.
         """
         return pulumi.get(self, "db_instance_endpoint_id")
 
@@ -701,7 +701,7 @@ class DbInstanceEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="dbInstanceEndpointType")
     def db_instance_endpoint_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the endpoint.
+        (String) The type of the endpoint.
         """
         return pulumi.get(self, "db_instance_endpoint_type")
 
@@ -717,7 +717,7 @@ class DbInstanceEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the IP address.
+        (String) The type of the IP address.
         """
         return pulumi.get(self, "ip_type")
 
@@ -725,7 +725,7 @@ class DbInstanceEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="nodeItems")
     def node_items(self) -> pulumi.Output[Sequence['outputs.DbInstanceEndpointNodeItem']]:
         """
-        The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `node_items` below.
+        The information about the node that is configured for the endpoint.  It contains two sub-fields(`node_id` and weight). See `node_items` below.
         """
         return pulumi.get(self, "node_items")
 
@@ -733,7 +733,7 @@ class DbInstanceEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         """
         return pulumi.get(self, "port")
 
@@ -741,7 +741,7 @@ class DbInstanceEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="privateIpAddress")
     def private_ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP address of the internal endpoint.
+        (String) The IP address of the internal endpoint.
         """
         return pulumi.get(self, "private_ip_address")
 

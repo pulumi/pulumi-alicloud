@@ -16,6 +16,10 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesResult {
     private @Nullable String descriptionRegex;
+    /**
+     * @return (List) A list of descriptions of the matched instances.
+     * 
+     */
     private List<String> descriptions;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -24,13 +28,13 @@ public final class GetInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of apis. Each element contains the following attributes:
+     * @return A list of apis.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String outputFile;
     /**
-     * @return A map of tags assigned to the bastionhost instance.
+     * @return (Map) A map of tags assigned to the bastionhost instance.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -39,6 +43,10 @@ public final class GetInstancesResult {
     public Optional<String> descriptionRegex() {
         return Optional.ofNullable(this.descriptionRegex);
     }
+    /**
+     * @return (List) A list of descriptions of the matched instances.
+     * 
+     */
     public List<String> descriptions() {
         return this.descriptions;
     }
@@ -53,7 +61,7 @@ public final class GetInstancesResult {
         return this.ids;
     }
     /**
-     * @return A list of apis. Each element contains the following attributes:
+     * @return A list of apis.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -63,7 +71,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A map of tags assigned to the bastionhost instance.
+     * @return (Map) A map of tags assigned to the bastionhost instance.
      * 
      */
     public Map<String,String> tags() {

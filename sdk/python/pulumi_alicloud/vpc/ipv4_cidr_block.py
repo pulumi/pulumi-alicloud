@@ -104,7 +104,7 @@ class _Ipv4CidrBlockState:
         Input properties used for looking up and filtering Ipv4CidrBlock resources.
 
         :param pulumi.Input[_builtins.str] ipv4_ipam_pool_id: The ID of the IP Address Manager (IPAM) pool that contains IPv4 addresses.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the VPC resides.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the VPC resides.
         :param pulumi.Input[_builtins.str] secondary_cidr_block: Additional network segment information.
         :param pulumi.Input[_builtins.int] secondary_cidr_mask: Add an additional CIDR block from the IPAM address pool to the VPC by entering a mask.
                
@@ -138,7 +138,7 @@ class _Ipv4CidrBlockState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the VPC resides.
+        (String) The ID of the region where the VPC resides.
         """
         return pulumi.get(self, "region_id")
 
@@ -345,7 +345,7 @@ class Ipv4CidrBlock(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ipv4_ipam_pool_id: The ID of the IP Address Manager (IPAM) pool that contains IPv4 addresses.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the VPC resides.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the VPC resides.
         :param pulumi.Input[_builtins.str] secondary_cidr_block: Additional network segment information.
         :param pulumi.Input[_builtins.int] secondary_cidr_mask: Add an additional CIDR block from the IPAM address pool to the VPC by entering a mask.
                
@@ -391,7 +391,7 @@ class Ipv4CidrBlock(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the VPC resides.
+        (String) The ID of the region where the VPC resides.
         """
         return pulumi.get(self, "region_id")
 

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Dts.Outputs
     public sealed class GetSubscriptionJobsJobSubscriptionHostResult
     {
         /// <summary>
-        /// Classic network address.
+        /// (String) Classic network address.
         /// </summary>
         public readonly string PrivateHost;
         /// <summary>
-        /// Public network address.
+        /// (String) Public network address.
         /// </summary>
         public readonly string PublicHost;
         /// <summary>
-        /// VPC network address.
+        /// (String) VPC network address.
         /// </summary>
         public readonly string VpcHost;
 

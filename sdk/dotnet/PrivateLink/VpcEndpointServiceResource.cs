@@ -70,6 +70,7 @@ namespace Pulumi.AliCloud.PrivateLink
     ///         VswitchId = exampleSwitch.Id,
     ///         LoadBalancerSpec = "slb.s2.small",
     ///         AddressType = "intranet",
+    ///         DeleteProtection = "on",
     ///     });
     /// 
     ///     var exampleVpcEndpoint = new AliCloud.PrivateLink.VpcEndpoint("example", new()
@@ -88,6 +89,7 @@ namespace Pulumi.AliCloud.PrivateLink
     ///         ServiceId = exampleVpcEndpointService.Id,
     ///         ResourceId = exampleApplicationLoadBalancer.Id,
     ///         ResourceType = "slb",
+    ///         AutoAllocatedEnabled = true,
     ///     });
     /// 
     /// });
@@ -107,22 +109,52 @@ namespace Pulumi.AliCloud.PrivateLink
     public partial class VpcEndpointServiceResource : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+        /// </summary>
+        [Output("autoAllocatedEnabled")]
+        public Output<bool> AutoAllocatedEnabled { get; private set; } = null!;
+
+        /// <summary>
         /// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         /// </summary>
         [Output("dryRun")]
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.235.0) The ID of the region where the service resource is deployed.
+        /// (String, Available since 待发布) The IP address of the service resource.
+        /// </summary>
+        [Output("ip")]
+        public Output<string> Ip { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
+
+        /// <summary>
+        /// (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+        /// </summary>
+        [Output("relatedDeprecatedEndpointCount")]
+        public Output<int> RelatedDeprecatedEndpointCount { get; private set; } = null!;
+
+        /// <summary>
+        /// (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+        /// </summary>
+        [Output("relatedEndpointCount")]
+        public Output<int> RelatedEndpointCount { get; private set; } = null!;
 
         /// <summary>
         /// The service resource ID.
         /// </summary>
         [Output("resourceId")]
         public Output<string> ResourceId { get; private set; } = null!;
+
+        /// <summary>
+        /// (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+        /// </summary>
+        [Output("resourceSupportIpv6")]
+        public Output<bool> ResourceSupportIpv6 { get; private set; } = null!;
 
         /// <summary>
         /// Service resource type, value:
@@ -135,6 +167,18 @@ namespace Pulumi.AliCloud.PrivateLink
         /// </summary>
         [Output("serviceId")]
         public Output<string> ServiceId { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+        /// </summary>
+        [Output("vpcId")]
+        public Output<string> VpcId { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+        /// </summary>
+        [Output("vswitchId")]
+        public Output<string> VswitchId { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
@@ -189,6 +233,12 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointServiceResourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+        /// </summary>
+        [Input("autoAllocatedEnabled")]
+        public Input<bool>? AutoAllocatedEnabled { get; set; }
+
+        /// <summary>
         /// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         /// </summary>
         [Input("dryRun")]
@@ -227,22 +277,52 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class VpcEndpointServiceResourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+        /// </summary>
+        [Input("autoAllocatedEnabled")]
+        public Input<bool>? AutoAllocatedEnabled { get; set; }
+
+        /// <summary>
         /// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         /// </summary>
         [Input("dryRun")]
         public Input<bool>? DryRun { get; set; }
 
         /// <summary>
-        /// (Available since v1.235.0) The ID of the region where the service resource is deployed.
+        /// (String, Available since 待发布) The IP address of the service resource.
+        /// </summary>
+        [Input("ip")]
+        public Input<string>? Ip { get; set; }
+
+        /// <summary>
+        /// (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
+
+        /// <summary>
+        /// (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+        /// </summary>
+        [Input("relatedDeprecatedEndpointCount")]
+        public Input<int>? RelatedDeprecatedEndpointCount { get; set; }
+
+        /// <summary>
+        /// (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+        /// </summary>
+        [Input("relatedEndpointCount")]
+        public Input<int>? RelatedEndpointCount { get; set; }
 
         /// <summary>
         /// The service resource ID.
         /// </summary>
         [Input("resourceId")]
         public Input<string>? ResourceId { get; set; }
+
+        /// <summary>
+        /// (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+        /// </summary>
+        [Input("resourceSupportIpv6")]
+        public Input<bool>? ResourceSupportIpv6 { get; set; }
 
         /// <summary>
         /// Service resource type, value:
@@ -255,6 +335,18 @@ namespace Pulumi.AliCloud.PrivateLink
         /// </summary>
         [Input("serviceId")]
         public Input<string>? ServiceId { get; set; }
+
+        /// <summary>
+        /// (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+        /// </summary>
+        [Input("vpcId")]
+        public Input<string>? VpcId { get; set; }
+
+        /// <summary>
+        /// (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+        /// </summary>
+        [Input("vswitchId")]
+        public Input<string>? VswitchId { get; set; }
 
         /// <summary>
         /// The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).

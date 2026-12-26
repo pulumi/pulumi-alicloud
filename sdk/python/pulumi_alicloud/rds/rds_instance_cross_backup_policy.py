@@ -29,9 +29,9 @@ class RdsInstanceCrossBackupPolicyArgs:
         :param pulumi.Input[_builtins.str] cross_backup_region: The ID of the destination region where the cross-region backup files of the instance are stored.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] log_backup_enabled: The status of the cross-region log backup feature on the instance. Valid values:
-               - Enable: Enables the feature.
-               - Disabled: Disables the feature.
-        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+               - `Enable`: Enables the feature.
+               - `Disabled`: Disables the feature.
+        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         """
         pulumi.set(__self__, "cross_backup_region", cross_backup_region)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -69,8 +69,8 @@ class RdsInstanceCrossBackupPolicyArgs:
     def log_backup_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the cross-region log backup feature on the instance. Valid values:
-        - Enable: Enables the feature.
-        - Disabled: Disables the feature.
+        - `Enable`: Enables the feature.
+        - `Disabled`: Disables the feature.
         """
         return pulumi.get(self, "log_backup_enabled")
 
@@ -82,7 +82,7 @@ class RdsInstanceCrossBackupPolicyArgs:
     @pulumi.getter
     def retention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+        The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         """
         return pulumi.get(self, "retention")
 
@@ -108,26 +108,26 @@ class _RdsInstanceCrossBackupPolicyState:
         """
         Input properties used for looking up and filtering RdsInstanceCrossBackupPolicy resources.
 
-        :param pulumi.Input[_builtins.str] backup_enabled: The status of the overall cross-region backup switch on the instance. Valid values:
+        :param pulumi.Input[_builtins.str] backup_enabled: (String) The status of the overall cross-region backup switch on the instance. Valid values:
                - Disabled
                - Enable
-        :param pulumi.Input[_builtins.str] backup_enabled_time: The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] backup_enabled_time: (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] cross_backup_region: The ID of the destination region where the cross-region backup files of the instance are stored.
-        :param pulumi.Input[_builtins.str] cross_backup_type: The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
-        :param pulumi.Input[_builtins.str] db_instance_status: The state of the instance. For more information, see Instance status.
+        :param pulumi.Input[_builtins.str] cross_backup_type: (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
+        :param pulumi.Input[_builtins.str] db_instance_status: (String) The state of the instance. For more information, see Instance status.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] lock_mode: The lock status of the instance. Valid values:
+        :param pulumi.Input[_builtins.str] lock_mode: (String) The lock status of the instance. Valid values:
                - Unlock: The instance is not locked.
                - ManualLock: The instance is manually locked.
                - LockByExpiration: The instance is locked upon expiration.
                - LockByRestoration: The instance is automatically locked before a rollback.
                - LockByDiskQuota: The instance is automatically locked because its storage space is exhausted. In this situation, the instance is inaccessible.
         :param pulumi.Input[_builtins.str] log_backup_enabled: The status of the cross-region log backup feature on the instance. Valid values:
-               - Enable: Enables the feature.
-               - Disabled: Disables the feature.
-        :param pulumi.Input[_builtins.str] log_backup_enabled_time: The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] retent_type: The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
-        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+               - `Enable`: Enables the feature.
+               - `Disabled`: Disables the feature.
+        :param pulumi.Input[_builtins.str] log_backup_enabled_time: (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] retent_type: (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         """
         if backup_enabled is not None:
             pulumi.set(__self__, "backup_enabled", backup_enabled)
@@ -156,7 +156,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter(name="backupEnabled")
     def backup_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the overall cross-region backup switch on the instance. Valid values:
+        (String) The status of the overall cross-region backup switch on the instance. Valid values:
         - Disabled
         - Enable
         """
@@ -170,7 +170,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter(name="backupEnabledTime")
     def backup_enabled_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "backup_enabled_time")
 
@@ -194,7 +194,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter(name="crossBackupType")
     def cross_backup_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+        (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
         """
         return pulumi.get(self, "cross_backup_type")
 
@@ -206,7 +206,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter(name="dbInstanceStatus")
     def db_instance_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the instance. For more information, see Instance status.
+        (String) The state of the instance. For more information, see Instance status.
         """
         return pulumi.get(self, "db_instance_status")
 
@@ -230,7 +230,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The lock status of the instance. Valid values:
+        (String) The lock status of the instance. Valid values:
         - Unlock: The instance is not locked.
         - ManualLock: The instance is manually locked.
         - LockByExpiration: The instance is locked upon expiration.
@@ -248,8 +248,8 @@ class _RdsInstanceCrossBackupPolicyState:
     def log_backup_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the cross-region log backup feature on the instance. Valid values:
-        - Enable: Enables the feature.
-        - Disabled: Disables the feature.
+        - `Enable`: Enables the feature.
+        - `Disabled`: Disables the feature.
         """
         return pulumi.get(self, "log_backup_enabled")
 
@@ -261,7 +261,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter(name="logBackupEnabledTime")
     def log_backup_enabled_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "log_backup_enabled_time")
 
@@ -273,7 +273,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter(name="retentType")
     def retent_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+        (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
         """
         return pulumi.get(self, "retent_type")
 
@@ -285,7 +285,7 @@ class _RdsInstanceCrossBackupPolicyState:
     @pulumi.getter
     def retention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+        The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         """
         return pulumi.get(self, "retention")
 
@@ -371,9 +371,9 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cross_backup_region: The ID of the destination region where the cross-region backup files of the instance are stored.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] log_backup_enabled: The status of the cross-region log backup feature on the instance. Valid values:
-               - Enable: Enables the feature.
-               - Disabled: Disables the feature.
-        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+               - `Enable`: Enables the feature.
+               - `Disabled`: Disables the feature.
+        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         """
         ...
     @overload
@@ -513,26 +513,26 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] backup_enabled: The status of the overall cross-region backup switch on the instance. Valid values:
+        :param pulumi.Input[_builtins.str] backup_enabled: (String) The status of the overall cross-region backup switch on the instance. Valid values:
                - Disabled
                - Enable
-        :param pulumi.Input[_builtins.str] backup_enabled_time: The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] backup_enabled_time: (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] cross_backup_region: The ID of the destination region where the cross-region backup files of the instance are stored.
-        :param pulumi.Input[_builtins.str] cross_backup_type: The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
-        :param pulumi.Input[_builtins.str] db_instance_status: The state of the instance. For more information, see Instance status.
+        :param pulumi.Input[_builtins.str] cross_backup_type: (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
+        :param pulumi.Input[_builtins.str] db_instance_status: (String) The state of the instance. For more information, see Instance status.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] lock_mode: The lock status of the instance. Valid values:
+        :param pulumi.Input[_builtins.str] lock_mode: (String) The lock status of the instance. Valid values:
                - Unlock: The instance is not locked.
                - ManualLock: The instance is manually locked.
                - LockByExpiration: The instance is locked upon expiration.
                - LockByRestoration: The instance is automatically locked before a rollback.
                - LockByDiskQuota: The instance is automatically locked because its storage space is exhausted. In this situation, the instance is inaccessible.
         :param pulumi.Input[_builtins.str] log_backup_enabled: The status of the cross-region log backup feature on the instance. Valid values:
-               - Enable: Enables the feature.
-               - Disabled: Disables the feature.
-        :param pulumi.Input[_builtins.str] log_backup_enabled_time: The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param pulumi.Input[_builtins.str] retent_type: The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
-        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+               - `Enable`: Enables the feature.
+               - `Disabled`: Disables the feature.
+        :param pulumi.Input[_builtins.str] log_backup_enabled_time: (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] retent_type: (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+        :param pulumi.Input[_builtins.int] retention: The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -583,7 +583,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="backupEnabled")
     def backup_enabled(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the overall cross-region backup switch on the instance. Valid values:
+        (String) The status of the overall cross-region backup switch on the instance. Valid values:
         - Disabled
         - Enable
         """
@@ -593,7 +593,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="backupEnabledTime")
     def backup_enabled_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "backup_enabled_time")
 
@@ -609,7 +609,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="crossBackupType")
     def cross_backup_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+        (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
         """
         return pulumi.get(self, "cross_backup_type")
 
@@ -617,7 +617,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="dbInstanceStatus")
     def db_instance_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the instance. For more information, see Instance status.
+        (String) The state of the instance. For more information, see Instance status.
         """
         return pulumi.get(self, "db_instance_status")
 
@@ -633,7 +633,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The lock status of the instance. Valid values:
+        (String) The lock status of the instance. Valid values:
         - Unlock: The instance is not locked.
         - ManualLock: The instance is manually locked.
         - LockByExpiration: The instance is locked upon expiration.
@@ -647,8 +647,8 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     def log_backup_enabled(self) -> pulumi.Output[_builtins.str]:
         """
         The status of the cross-region log backup feature on the instance. Valid values:
-        - Enable: Enables the feature.
-        - Disabled: Disables the feature.
+        - `Enable`: Enables the feature.
+        - `Disabled`: Disables the feature.
         """
         return pulumi.get(self, "log_backup_enabled")
 
@@ -656,7 +656,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="logBackupEnabledTime")
     def log_backup_enabled_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "log_backup_enabled_time")
 
@@ -664,7 +664,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="retentType")
     def retent_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+        (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
         """
         return pulumi.get(self, "retent_type")
 
@@ -672,7 +672,7 @@ class RdsInstanceCrossBackupPolicy(pulumi.CustomResource):
     @pulumi.getter
     def retention(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+        The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         """
         return pulumi.get(self, "retention")
 

@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** The number of instances in the same region cannot exceed 8. At present, the resource does not support region "mq-internet-access" and "ap-southeast-5".
  *
- * > **NOTE:** Available in 1.51.0+
+ * > **NOTE:** Available since v1.51.0+.
  *
  * ## Example Usage
  *
@@ -88,11 +88,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly instanceName: pulumi.Output<string>;
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      */
     declare public /*out*/ readonly instanceStatus: pulumi.Output<number>;
     /**
-     * The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+     * (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
      */
     declare public /*out*/ readonly instanceType: pulumi.Output<number>;
     /**
@@ -102,7 +102,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Platinum edition instance expiration time.
+     * (String) Platinum edition instance expiration time.
      */
     declare public /*out*/ readonly releaseTime: pulumi.Output<string>;
     /**
@@ -110,7 +110,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly remark: pulumi.Output<string | undefined>;
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
     /**
@@ -166,11 +166,11 @@ export interface InstanceState {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      */
     instanceStatus?: pulumi.Input<number | undefined>;
     /**
-     * The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+     * (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
      */
     instanceType?: pulumi.Input<number | undefined>;
     /**
@@ -180,7 +180,7 @@ export interface InstanceState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Platinum edition instance expiration time.
+     * (String) Platinum edition instance expiration time.
      */
     releaseTime?: pulumi.Input<string | undefined>;
     /**
@@ -188,7 +188,7 @@ export interface InstanceState {
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      */
     status?: pulumi.Input<number | undefined>;
     /**

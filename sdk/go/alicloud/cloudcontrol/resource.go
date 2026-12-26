@@ -100,7 +100,7 @@ type Resource struct {
 	DesireAttributes pulumi.StringPtrOutput `pulumi:"desireAttributes"`
 	// The product Code represents the product to be operated. Currently supported products and resources can be queried at the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
 	Product pulumi.StringOutput `pulumi:"product"`
-	// The collection of properties for the resource.
+	// (String) The collection of properties for the resource.
 	ResourceAttributes pulumi.StringOutput `pulumi:"resourceAttributes"`
 	// Resource Code, if there is a parent resource, split with `::`, such as VPC::VSwitch. The supported resource Code can be obtained from the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
 	ResourceCode pulumi.StringOutput `pulumi:"resourceCode"`
@@ -155,7 +155,7 @@ type resourceState struct {
 	DesireAttributes *string `pulumi:"desireAttributes"`
 	// The product Code represents the product to be operated. Currently supported products and resources can be queried at the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
 	Product *string `pulumi:"product"`
-	// The collection of properties for the resource.
+	// (String) The collection of properties for the resource.
 	ResourceAttributes *string `pulumi:"resourceAttributes"`
 	// Resource Code, if there is a parent resource, split with `::`, such as VPC::VSwitch. The supported resource Code can be obtained from the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
 	ResourceCode *string `pulumi:"resourceCode"`
@@ -168,7 +168,7 @@ type ResourceState struct {
 	DesireAttributes pulumi.StringPtrInput
 	// The product Code represents the product to be operated. Currently supported products and resources can be queried at the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
 	Product pulumi.StringPtrInput
-	// The collection of properties for the resource.
+	// (String) The collection of properties for the resource.
 	ResourceAttributes pulumi.StringPtrInput
 	// Resource Code, if there is a parent resource, split with `::`, such as VPC::VSwitch. The supported resource Code can be obtained from the following link: [supported-services-and-resource-types](https://help.aliyun.com/zh/cloud-control-api/product-overview/supported-services-and-resource-types).
 	ResourceCode pulumi.StringPtrInput
@@ -306,7 +306,7 @@ func (o ResourceOutput) Product() pulumi.StringOutput {
 	return o.ApplyT(func(v *Resource) pulumi.StringOutput { return v.Product }).(pulumi.StringOutput)
 }
 
-// The collection of properties for the resource.
+// (String) The collection of properties for the resource.
 func (o ResourceOutput) ResourceAttributes() pulumi.StringOutput {
 	return o.ApplyT(func(v *Resource) pulumi.StringOutput { return v.ResourceAttributes }).(pulumi.StringOutput)
 }

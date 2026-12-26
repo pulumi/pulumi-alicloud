@@ -39,6 +39,7 @@ class InstanceArgs:
                  enable_kibana_public_network: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  force: pulumi.Input[Optional[_builtins.bool]] = None,
+                 index_node_configuration: pulumi.Input[Optional['InstanceIndexNodeConfigurationArgs']] = None,
                  instance_category: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  kibana_configuration: pulumi.Input[Optional['InstanceKibanaConfigurationArgs']] = None,
@@ -53,6 +54,8 @@ class InstanceArgs:
                  master_node_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  order_action_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
                  private_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -61,6 +64,7 @@ class InstanceArgs:
                  renew_status: pulumi.Input[Optional[_builtins.str]] = None,
                  renewal_duration_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 search_node_configuration: pulumi.Input[Optional['InstanceSearchNodeConfigurationArgs']] = None,
                  setting_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  update_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -95,7 +99,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.bool] data_node_disk_encrypted: If encrypt the data node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.str] data_node_disk_performance_level: Cloud disk performance level. Valid values are `PL0`, `PL1`, `PL2`, `PL3`. The `data_node_disk_type` muse be `cloud_essd`.
         :param pulumi.Input[_builtins.int] data_node_disk_size: The single data node storage space.
-        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: `cloud_ssd`, `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] data_node_spec: The data node specifications of the Elasticsearch instance.
         :param pulumi.Input[_builtins.str] description: Instance name, which supports fuzzy search. For example, searching for all instances containing `abc` may return instances named `abc`, `abcde`, `xyabc`, or `xabcy`.
         :param pulumi.Input[_builtins.bool] enable_kibana_private_network: Indicates whether private network access to Kibana is enabled. Valid values:
@@ -112,32 +116,40 @@ class InstanceArgs:
                - false (default): No.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
+        :param pulumi.Input['InstanceIndexNodeConfigurationArgs'] index_node_configuration: Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `index_node_configuration` below.
         :param pulumi.Input[_builtins.str] instance_category: Edition type:
-               - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-               - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instance_charge_ype from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
+               - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+               - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instance_charge_type` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
         :param pulumi.Input['InstanceKibanaConfigurationArgs'] kibana_configuration: The configuration of Elasticsearch Kibana nodes. See `kibana_configuration` below.
         :param pulumi.Input[_builtins.str] kibana_node_spec: The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
         :param pulumi.Input[_builtins.str] kibana_private_security_group_id: List of security groups.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_private_whitelists: List of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kms_encrypted_password` and `password_wo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kms_encrypted_password` from the configuration does not reset the instance password.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
         :param pulumi.Input['InstanceMasterConfigurationArgs'] master_configuration: Configuration information for Elasticsearch dedicated master nodes. See `master_configuration` below.
-        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `cloud_ssd`, `cloud_essd`.
         :param pulumi.Input[_builtins.str] master_node_spec: The dedicated master node spec. If specified, dedicated master node will be created.
-        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Valid values:
-               - upgrade (default): Upgrade configuration
-               - downgrade: Downgrade configuration.
+        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Supported values:
+               - `UPGRADE` (default): Upgrade configuration
+               - `DOWNGRADE`: Downgrade configuration.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
-        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kms_encrypted_password` and `password_wo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kms_encrypted_password`. This parameter must be specified together with `password_wo_version`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Supported values:
                - `PayAsYouGo`: Pay-as-you-go
                - `Subscription`: Subscription
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+               
+               > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS.
+        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+               
+               > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `client_node_configuration` (or the deprecated `client_node_spec` and `client_node_amount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_whitelists: The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status. Valid values:
                - AutoRenewal: Auto-renewal.
@@ -148,7 +160,8 @@ class InstanceArgs:
                - Y: Year.
                
                > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
+        :param pulumi.Input['InstanceSearchNodeConfigurationArgs'] search_node_configuration: Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `search_node_configuration` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] setting_config: YML configuration file settings for the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag group.
         :param pulumi.Input[_builtins.str] update_strategy: Elasticsearch update strategy (for example, index updates, cluster upgrades, or service deployments). Valid values:
@@ -161,9 +174,9 @@ class InstanceArgs:
         :param pulumi.Input['InstanceWarmNodeConfigurationArgs'] warm_node_configuration: Cold data node configuration for the Elasticsearch cluster. See `warm_node_configuration` below.
         :param pulumi.Input[_builtins.bool] warm_node_disk_encrypted: If encrypt the warm node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.int] warm_node_disk_size: The single warm node storage space, should between 500 and 20480
-        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  cloud_efficiency.
+        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] warm_node_spec: The warm node specifications of the Elasticsearch instance.
-        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -225,6 +238,8 @@ class InstanceArgs:
             pulumi.set(__self__, "enable_public", enable_public)
         if force is not None:
             pulumi.set(__self__, "force", force)
+        if index_node_configuration is not None:
+            pulumi.set(__self__, "index_node_configuration", index_node_configuration)
         if instance_category is not None:
             pulumi.set(__self__, "instance_category", instance_category)
         if instance_charge_type is not None:
@@ -265,6 +280,10 @@ class InstanceArgs:
             pulumi.set(__self__, "order_action_type", order_action_type)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if payment_type is not None:
             pulumi.set(__self__, "payment_type", payment_type)
         if period is not None:
@@ -281,6 +300,8 @@ class InstanceArgs:
             pulumi.set(__self__, "renewal_duration_unit", renewal_duration_unit)
         if resource_group_id is not None:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
+        if search_node_configuration is not None:
+            pulumi.set(__self__, "search_node_configuration", search_node_configuration)
         if setting_config is not None:
             pulumi.set(__self__, "setting_config", setting_config)
         if tags is not None:
@@ -470,7 +491,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.""")
     def data_node_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        The data node disk type. Supported values: `cloud_ssd`, `cloud_efficiency`.
         """
         return pulumi.get(self, "data_node_disk_type")
 
@@ -562,12 +583,24 @@ class InstanceArgs:
         pulumi.set(self, "force", value)
 
     @_builtins.property
+    @pulumi.getter(name="indexNodeConfiguration")
+    def index_node_configuration(self) -> pulumi.Input[Optional['InstanceIndexNodeConfigurationArgs']]:
+        """
+        Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `index_node_configuration` below.
+        """
+        return pulumi.get(self, "index_node_configuration")
+
+    @index_node_configuration.setter
+    def index_node_configuration(self, value: pulumi.Input[Optional['InstanceIndexNodeConfigurationArgs']]):
+        pulumi.set(self, "index_node_configuration", value)
+
+    @_builtins.property
     @pulumi.getter(name="instanceCategory")
     def instance_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Edition type:
-        - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-        - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+        - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
         """
         return pulumi.get(self, "instance_category")
 
@@ -580,7 +613,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instance_charge_ype from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
+        Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instance_charge_type` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -653,7 +686,7 @@ class InstanceArgs:
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kms_encrypted_password` fields.
+        An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kms_encrypted_password` and `password_wo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kms_encrypted_password` from the configuration does not reset the instance password.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -690,7 +723,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.""")
     def master_node_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        The single master node storage space. Valid values are `cloud_ssd`, `cloud_essd`.
         """
         return pulumi.get(self, "master_node_disk_type")
 
@@ -715,9 +748,9 @@ class InstanceArgs:
     @pulumi.getter(name="orderActionType")
     def order_action_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configuration change type. Valid values:
-        - upgrade (default): Upgrade configuration
-        - downgrade: Downgrade configuration.
+        Configuration change type. Supported values:
+        - `UPGRADE` (default): Upgrade configuration
+        - `DOWNGRADE`: Downgrade configuration.
 
         > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
         """
@@ -731,7 +764,7 @@ class InstanceArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+        The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kms_encrypted_password` and `password_wo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
         """
         return pulumi.get(self, "password")
 
@@ -740,12 +773,39 @@ class InstanceArgs:
         pulumi.set(self, "password", value)
 
     @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kms_encrypted_password`. This parameter must be specified together with `password_wo_version`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The billing method of the instance. Supported values:
         - `PayAsYouGo`: Pay-as-you-go
         - `Subscription`: Subscription
+
+        > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
         """
         return pulumi.get(self, "payment_type")
 
@@ -757,7 +817,7 @@ class InstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         """
         return pulumi.get(self, "period")
 
@@ -781,7 +841,9 @@ class InstanceArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access protocol. Supported protocols: HTTP and HTTPS.
+        The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+
+        > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `client_node_configuration` (or the deprecated `client_node_spec` and `client_node_amount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         """
         return pulumi.get(self, "protocol")
 
@@ -836,13 +898,25 @@ class InstanceArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group to which the instance belongs.
+        The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
         """
         return pulumi.get(self, "resource_group_id")
 
     @resource_group_id.setter
     def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="searchNodeConfiguration")
+    def search_node_configuration(self) -> pulumi.Input[Optional['InstanceSearchNodeConfigurationArgs']]:
+        """
+        Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `search_node_configuration` below.
+        """
+        return pulumi.get(self, "search_node_configuration")
+
+    @search_node_configuration.setter
+    def search_node_configuration(self, value: pulumi.Input[Optional['InstanceSearchNodeConfigurationArgs']]):
+        pulumi.set(self, "search_node_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="settingConfig")
@@ -941,7 +1015,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.""")
     def warm_node_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The warm node disk type. Supported values:  cloud_efficiency.
+        The warm node disk type. Supported values:  `cloud_efficiency`.
         """
         return pulumi.get(self, "warm_node_disk_type")
 
@@ -966,7 +1040,7 @@ class InstanceArgs:
     @pulumi.getter(name="zoneCount")
     def zone_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -999,6 +1073,7 @@ class _InstanceState:
                  enable_kibana_public_network: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  force: pulumi.Input[Optional[_builtins.bool]] = None,
+                 index_node_configuration: pulumi.Input[Optional['InstanceIndexNodeConfigurationArgs']] = None,
                  instance_category: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  kibana_configuration: pulumi.Input[Optional['InstanceKibanaConfigurationArgs']] = None,
@@ -1016,6 +1091,8 @@ class _InstanceState:
                  master_node_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  order_action_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1027,6 +1104,7 @@ class _InstanceState:
                  renew_status: pulumi.Input[Optional[_builtins.str]] = None,
                  renewal_duration_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 search_node_configuration: pulumi.Input[Optional['InstanceSearchNodeConfigurationArgs']] = None,
                  setting_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1043,21 +1121,21 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.str] arch_type: The deployment mode or architecture type:.
+        :param pulumi.Input[_builtins.str] arch_type: (String) The deployment mode or architecture type:.
         :param pulumi.Input[_builtins.int] auto_renew_duration: Number of auto-renewal periods.
         :param pulumi.Input[_builtins.int] client_node_amount: The Elasticsearch cluster's client node quantity, between 2 and 25.
         :param pulumi.Input['InstanceClientNodeConfigurationArgs'] client_node_configuration: Configuration of dedicated coordinating nodes in the Elasticsearch cluster.   See `client_node_configuration` below.
         :param pulumi.Input[_builtins.str] client_node_spec: The client node spec. If specified, client node will be created.
-        :param pulumi.Input[_builtins.str] create_time: The time when the instance was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the instance was created.
         :param pulumi.Input[_builtins.int] data_node_amount: The Elasticsearch cluster's data node quantity, between 2 and 50.
         :param pulumi.Input['InstanceDataNodeConfigurationArgs'] data_node_configuration: Elasticsearch data node information. See `data_node_configuration` below.
         :param pulumi.Input[_builtins.bool] data_node_disk_encrypted: If encrypt the data node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.str] data_node_disk_performance_level: Cloud disk performance level. Valid values are `PL0`, `PL1`, `PL2`, `PL3`. The `data_node_disk_type` muse be `cloud_essd`.
         :param pulumi.Input[_builtins.int] data_node_disk_size: The single data node storage space.
-        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: `cloud_ssd`, `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] data_node_spec: The data node specifications of the Elasticsearch instance.
         :param pulumi.Input[_builtins.str] description: Instance name, which supports fuzzy search. For example, searching for all instances containing `abc` may return instances named `abc`, `abcde`, `xyabc`, or `xabcy`.
-        :param pulumi.Input[_builtins.str] domain: The internal network address of the instance.
+        :param pulumi.Input[_builtins.str] domain: (String) The internal network address of the instance.
         :param pulumi.Input[_builtins.bool] enable_kibana_private_network: Indicates whether private network access to Kibana is enabled. Valid values:
                - true: Enabled
                - false: Disabled
@@ -1072,38 +1150,46 @@ class _InstanceState:
                - false (default): No.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
+        :param pulumi.Input['InstanceIndexNodeConfigurationArgs'] index_node_configuration: Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `index_node_configuration` below.
         :param pulumi.Input[_builtins.str] instance_category: Edition type:
-               - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-               - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instance_charge_ype from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
+               - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+               - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instance_charge_type` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
         :param pulumi.Input['InstanceKibanaConfigurationArgs'] kibana_configuration: The configuration of Elasticsearch Kibana nodes. See `kibana_configuration` below.
-        :param pulumi.Input[_builtins.str] kibana_domain: Kibana endpoint.
+        :param pulumi.Input[_builtins.str] kibana_domain: (String) Kibana endpoint.
         :param pulumi.Input[_builtins.str] kibana_node_spec: The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
-        :param pulumi.Input[_builtins.int] kibana_port: The access port for Kibana.
-        :param pulumi.Input[_builtins.str] kibana_private_domain: The private endpoint of Kibana.
+        :param pulumi.Input[_builtins.int] kibana_port: (Int) The access port for Kibana.
+        :param pulumi.Input[_builtins.str] kibana_private_domain: (String) The private endpoint of Kibana.
         :param pulumi.Input[_builtins.str] kibana_private_security_group_id: List of security groups.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_private_whitelists: List of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kms_encrypted_password` and `password_wo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kms_encrypted_password` from the configuration does not reset the instance password.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
         :param pulumi.Input['InstanceMasterConfigurationArgs'] master_configuration: Configuration information for Elasticsearch dedicated master nodes. See `master_configuration` below.
-        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `cloud_ssd`, `cloud_essd`.
         :param pulumi.Input[_builtins.str] master_node_spec: The dedicated master node spec. If specified, dedicated master node will be created.
-        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Valid values:
-               - upgrade (default): Upgrade configuration
-               - downgrade: Downgrade configuration.
+        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Supported values:
+               - `UPGRADE` (default): Upgrade configuration
+               - `DOWNGRADE`: Downgrade configuration.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
-        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kms_encrypted_password` and `password_wo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kms_encrypted_password`. This parameter must be specified together with `password_wo_version`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Supported values:
                - `PayAsYouGo`: Pay-as-you-go
                - `Subscription`: Subscription
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
-        :param pulumi.Input[_builtins.int] port: Instance connection port.
+               
+               > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        :param pulumi.Input[_builtins.int] port: (Int) Instance connection port.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS.
-        :param pulumi.Input[_builtins.str] public_domain: The public endpoint of the instance.
-        :param pulumi.Input[_builtins.int] public_port: The public access port of the instance.
+        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+               
+               > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `client_node_configuration` (or the deprecated `client_node_spec` and `client_node_amount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
+        :param pulumi.Input[_builtins.str] public_domain: (String) The public endpoint of the instance.
+        :param pulumi.Input[_builtins.int] public_port: (Int) The public access port of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_whitelists: The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status. Valid values:
                - AutoRenewal: Auto-renewal.
@@ -1114,9 +1200,10 @@ class _InstanceState:
                - Y: Year.
                
                > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
+        :param pulumi.Input['InstanceSearchNodeConfigurationArgs'] search_node_configuration: Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `search_node_configuration` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] setting_config: YML configuration file settings for the instance.
-        :param pulumi.Input[_builtins.str] status: The status of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag group.
         :param pulumi.Input[_builtins.str] update_strategy: Elasticsearch update strategy (for example, index updates, cluster upgrades, or service deployments). Valid values:
                - blue_green: Blue-green deployment, which enables seamless switching by running two identical environments (blue and green) in parallel.
@@ -1140,9 +1227,9 @@ class _InstanceState:
         :param pulumi.Input['InstanceWarmNodeConfigurationArgs'] warm_node_configuration: Cold data node configuration for the Elasticsearch cluster. See `warm_node_configuration` below.
         :param pulumi.Input[_builtins.bool] warm_node_disk_encrypted: If encrypt the warm node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.int] warm_node_disk_size: The single warm node storage space, should between 500 and 20480
-        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  cloud_efficiency.
+        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] warm_node_spec: The warm node specifications of the Elasticsearch instance.
-        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -1208,6 +1295,8 @@ class _InstanceState:
             pulumi.set(__self__, "enable_public", enable_public)
         if force is not None:
             pulumi.set(__self__, "force", force)
+        if index_node_configuration is not None:
+            pulumi.set(__self__, "index_node_configuration", index_node_configuration)
         if instance_category is not None:
             pulumi.set(__self__, "instance_category", instance_category)
         if instance_charge_type is not None:
@@ -1254,6 +1343,10 @@ class _InstanceState:
             pulumi.set(__self__, "order_action_type", order_action_type)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if payment_type is not None:
             pulumi.set(__self__, "payment_type", payment_type)
         if period is not None:
@@ -1276,6 +1369,8 @@ class _InstanceState:
             pulumi.set(__self__, "renewal_duration_unit", renewal_duration_unit)
         if resource_group_id is not None:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
+        if search_node_configuration is not None:
+            pulumi.set(__self__, "search_node_configuration", search_node_configuration)
         if setting_config is not None:
             pulumi.set(__self__, "setting_config", setting_config)
         if status is not None:
@@ -1322,7 +1417,7 @@ class _InstanceState:
     @pulumi.getter(name="archType")
     def arch_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The deployment mode or architecture type:.
+        (String) The deployment mode or architecture type:.
         """
         return pulumi.get(self, "arch_type")
 
@@ -1384,7 +1479,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1461,7 +1556,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.""")
     def data_node_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        The data node disk type. Supported values: `cloud_ssd`, `cloud_efficiency`.
         """
         return pulumi.get(self, "data_node_disk_type")
 
@@ -1498,7 +1593,7 @@ class _InstanceState:
     @pulumi.getter
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internal network address of the instance.
+        (String) The internal network address of the instance.
         """
         return pulumi.get(self, "domain")
 
@@ -1565,12 +1660,24 @@ class _InstanceState:
         pulumi.set(self, "force", value)
 
     @_builtins.property
+    @pulumi.getter(name="indexNodeConfiguration")
+    def index_node_configuration(self) -> pulumi.Input[Optional['InstanceIndexNodeConfigurationArgs']]:
+        """
+        Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `index_node_configuration` below.
+        """
+        return pulumi.get(self, "index_node_configuration")
+
+    @index_node_configuration.setter
+    def index_node_configuration(self, value: pulumi.Input[Optional['InstanceIndexNodeConfigurationArgs']]):
+        pulumi.set(self, "index_node_configuration", value)
+
+    @_builtins.property
     @pulumi.getter(name="instanceCategory")
     def instance_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Edition type:
-        - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-        - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+        - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
         """
         return pulumi.get(self, "instance_category")
 
@@ -1583,7 +1690,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instance_charge_ype from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
+        Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instance_charge_type` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -1607,7 +1714,7 @@ class _InstanceState:
     @pulumi.getter(name="kibanaDomain")
     def kibana_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kibana endpoint.
+        (String) Kibana endpoint.
         """
         return pulumi.get(self, "kibana_domain")
 
@@ -1632,7 +1739,7 @@ class _InstanceState:
     @pulumi.getter(name="kibanaPort")
     def kibana_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The access port for Kibana.
+        (Int) The access port for Kibana.
         """
         return pulumi.get(self, "kibana_port")
 
@@ -1644,7 +1751,7 @@ class _InstanceState:
     @pulumi.getter(name="kibanaPrivateDomain")
     def kibana_private_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private endpoint of Kibana.
+        (String) The private endpoint of Kibana.
         """
         return pulumi.get(self, "kibana_private_domain")
 
@@ -1692,7 +1799,7 @@ class _InstanceState:
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kms_encrypted_password` fields.
+        An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kms_encrypted_password` and `password_wo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kms_encrypted_password` from the configuration does not reset the instance password.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -1729,7 +1836,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.""")
     def master_node_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        The single master node storage space. Valid values are `cloud_ssd`, `cloud_essd`.
         """
         return pulumi.get(self, "master_node_disk_type")
 
@@ -1754,9 +1861,9 @@ class _InstanceState:
     @pulumi.getter(name="orderActionType")
     def order_action_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configuration change type. Valid values:
-        - upgrade (default): Upgrade configuration
-        - downgrade: Downgrade configuration.
+        Configuration change type. Supported values:
+        - `UPGRADE` (default): Upgrade configuration
+        - `DOWNGRADE`: Downgrade configuration.
 
         > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
         """
@@ -1770,7 +1877,7 @@ class _InstanceState:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+        The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kms_encrypted_password` and `password_wo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
         """
         return pulumi.get(self, "password")
 
@@ -1779,12 +1886,39 @@ class _InstanceState:
         pulumi.set(self, "password", value)
 
     @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kms_encrypted_password`. This parameter must be specified together with `password_wo_version`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The billing method of the instance. Supported values:
         - `PayAsYouGo`: Pay-as-you-go
         - `Subscription`: Subscription
+
+        > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1796,7 +1930,7 @@ class _InstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         """
         return pulumi.get(self, "period")
 
@@ -1808,7 +1942,7 @@ class _InstanceState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Instance connection port.
+        (Int) Instance connection port.
         """
         return pulumi.get(self, "port")
 
@@ -1832,7 +1966,9 @@ class _InstanceState:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access protocol. Supported protocols: HTTP and HTTPS.
+        The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+
+        > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `client_node_configuration` (or the deprecated `client_node_spec` and `client_node_amount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         """
         return pulumi.get(self, "protocol")
 
@@ -1844,7 +1980,7 @@ class _InstanceState:
     @pulumi.getter(name="publicDomain")
     def public_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The public endpoint of the instance.
+        (String) The public endpoint of the instance.
         """
         return pulumi.get(self, "public_domain")
 
@@ -1856,7 +1992,7 @@ class _InstanceState:
     @pulumi.getter(name="publicPort")
     def public_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The public access port of the instance.
+        (Int) The public access port of the instance.
         """
         return pulumi.get(self, "public_port")
 
@@ -1911,13 +2047,25 @@ class _InstanceState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group to which the instance belongs.
+        The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
         """
         return pulumi.get(self, "resource_group_id")
 
     @resource_group_id.setter
     def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="searchNodeConfiguration")
+    def search_node_configuration(self) -> pulumi.Input[Optional['InstanceSearchNodeConfigurationArgs']]:
+        """
+        Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `search_node_configuration` below.
+        """
+        return pulumi.get(self, "search_node_configuration")
+
+    @search_node_configuration.setter
+    def search_node_configuration(self, value: pulumi.Input[Optional['InstanceSearchNodeConfigurationArgs']]):
+        pulumi.set(self, "search_node_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="settingConfig")
@@ -1935,7 +2083,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -2062,7 +2210,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.""")
     def warm_node_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The warm node disk type. Supported values:  cloud_efficiency.
+        The warm node disk type. Supported values:  `cloud_efficiency`.
         """
         return pulumi.get(self, "warm_node_disk_type")
 
@@ -2087,7 +2235,7 @@ class _InstanceState:
     @pulumi.getter(name="zoneCount")
     def zone_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -2120,6 +2268,7 @@ class Instance(pulumi.CustomResource):
                  enable_kibana_public_network: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  force: pulumi.Input[Optional[_builtins.bool]] = None,
+                 index_node_configuration: pulumi.Input[Optional[Union['InstanceIndexNodeConfigurationArgs', 'InstanceIndexNodeConfigurationArgsDict', 'outputs.InstanceIndexNodeConfiguration']]] = None,
                  instance_category: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  kibana_configuration: pulumi.Input[Optional[Union['InstanceKibanaConfigurationArgs', 'InstanceKibanaConfigurationArgsDict', 'outputs.InstanceKibanaConfiguration']]] = None,
@@ -2134,6 +2283,8 @@ class Instance(pulumi.CustomResource):
                  master_node_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  order_action_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
                  private_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -2142,6 +2293,7 @@ class Instance(pulumi.CustomResource):
                  renew_status: pulumi.Input[Optional[_builtins.str]] = None,
                  renewal_duration_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 search_node_configuration: pulumi.Input[Optional[Union['InstanceSearchNodeConfigurationArgs', 'InstanceSearchNodeConfigurationArgsDict', 'outputs.InstanceSearchNodeConfiguration']]] = None,
                  setting_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  update_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2161,6 +2313,9 @@ class Instance(pulumi.CustomResource):
         For information about Elasticsearch Instance and how to use it, see [What is Instance](https://next.api.alibabacloud.com/document/elasticsearch/2017-06-13/createInstance).
 
         > **NOTE:** Available since v1.30.0.
+
+        > **NOTE:** A `PayAsYouGo` instance is released through the Elasticsearch `DeleteInstance` API with the default protected release window: the instance stays in the instance list for 24 hours and can be restored during that window, while the Terraform state is removed once the release is accepted. An unexpired `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release requested, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/), and the instance is released after the request is accepted; transient failures of the Elasticsearch `DescribeInstance` API or the BSS APIs while the release is being confirmed are retried within the remaining `delete` timeout instead of failing the destroy. Destroying an unexpired `Subscription` instance requires permission to call the BSS `RefundInstance` API (see the [API reference](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-refundinstance)). An expired `Subscription` instance cannot be released through the `DeleteInstance` API: the release guard of that API only accepts pay-as-you-go instances, so `terraform destroy` on an expired `Subscription` instance fails with `ReleasePrepaidInstancePermissionDenied` and keeps the instance and the state. Release such an instance in the console as described in [Release an instance](https://www.alibabacloud.com/help/en/es/user-guide/release-a-cluster-1), or contact support, and run `terraform destroy` again after the instance is gone. Instance data cannot be recovered after the protected window ends or after an immediate release. If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+        **NOTE:** The instance specifications (`spec` of each node configuration) supported by an Elasticsearch instance vary by region. Before you create or update an instance, check the specifications that are supported in the target region. For more information, see [Elasticsearch node specifications](https://www.alibabacloud.com/help/es/product-overview/node-specifications). In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you create an instance whose data nodes use the new-generation cloud disk type, the data node `spec` must be specified as a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families.
 
         ## Example Usage
 
@@ -2189,12 +2344,16 @@ class Instance(pulumi.CustomResource):
             password="Examplw1234",
             version="7.10_with_X-Pack",
             payment_type="PayAsYouGo",
-            data_node_amount=2,
-            data_node_spec="elasticsearch.sn2ne.large",
-            data_node_disk_size=20,
-            data_node_disk_type="cloud_ssd",
-            kibana_node_spec="elasticsearch.sn2ne.large",
-            data_node_disk_performance_level="PL1",
+            data_node_configuration={
+                "amount": 2,
+                "spec": "elasticsearch.sn2ne.large",
+                "disk": 20,
+                "disk_type": "cloud_essd",
+                "performance_level": "PL1",
+            },
+            kibana_configuration={
+                "spec": "elasticsearch.sn2ne.large",
+            },
             tags={
                 "Created": "TF",
                 "For": "example",
@@ -2223,7 +2382,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] data_node_disk_encrypted: If encrypt the data node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.str] data_node_disk_performance_level: Cloud disk performance level. Valid values are `PL0`, `PL1`, `PL2`, `PL3`. The `data_node_disk_type` muse be `cloud_essd`.
         :param pulumi.Input[_builtins.int] data_node_disk_size: The single data node storage space.
-        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: `cloud_ssd`, `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] data_node_spec: The data node specifications of the Elasticsearch instance.
         :param pulumi.Input[_builtins.str] description: Instance name, which supports fuzzy search. For example, searching for all instances containing `abc` may return instances named `abc`, `abcde`, `xyabc`, or `xabcy`.
         :param pulumi.Input[_builtins.bool] enable_kibana_private_network: Indicates whether private network access to Kibana is enabled. Valid values:
@@ -2240,32 +2399,40 @@ class Instance(pulumi.CustomResource):
                - false (default): No.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
+        :param pulumi.Input[Union['InstanceIndexNodeConfigurationArgs', 'InstanceIndexNodeConfigurationArgsDict', 'outputs.InstanceIndexNodeConfiguration']] index_node_configuration: Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `index_node_configuration` below.
         :param pulumi.Input[_builtins.str] instance_category: Edition type:
-               - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-               - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instance_charge_ype from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
+               - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+               - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instance_charge_type` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
         :param pulumi.Input[Union['InstanceKibanaConfigurationArgs', 'InstanceKibanaConfigurationArgsDict', 'outputs.InstanceKibanaConfiguration']] kibana_configuration: The configuration of Elasticsearch Kibana nodes. See `kibana_configuration` below.
         :param pulumi.Input[_builtins.str] kibana_node_spec: The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
         :param pulumi.Input[_builtins.str] kibana_private_security_group_id: List of security groups.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_private_whitelists: List of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kms_encrypted_password` and `password_wo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kms_encrypted_password` from the configuration does not reset the instance password.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
         :param pulumi.Input[Union['InstanceMasterConfigurationArgs', 'InstanceMasterConfigurationArgsDict', 'outputs.InstanceMasterConfiguration']] master_configuration: Configuration information for Elasticsearch dedicated master nodes. See `master_configuration` below.
-        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `cloud_ssd`, `cloud_essd`.
         :param pulumi.Input[_builtins.str] master_node_spec: The dedicated master node spec. If specified, dedicated master node will be created.
-        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Valid values:
-               - upgrade (default): Upgrade configuration
-               - downgrade: Downgrade configuration.
+        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Supported values:
+               - `UPGRADE` (default): Upgrade configuration
+               - `DOWNGRADE`: Downgrade configuration.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
-        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kms_encrypted_password` and `password_wo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kms_encrypted_password`. This parameter must be specified together with `password_wo_version`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Supported values:
                - `PayAsYouGo`: Pay-as-you-go
                - `Subscription`: Subscription
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+               
+               > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS.
+        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+               
+               > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `client_node_configuration` (or the deprecated `client_node_spec` and `client_node_amount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_whitelists: The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status. Valid values:
                - AutoRenewal: Auto-renewal.
@@ -2276,7 +2443,8 @@ class Instance(pulumi.CustomResource):
                - Y: Year.
                
                > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
+        :param pulumi.Input[Union['InstanceSearchNodeConfigurationArgs', 'InstanceSearchNodeConfigurationArgsDict', 'outputs.InstanceSearchNodeConfiguration']] search_node_configuration: Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `search_node_configuration` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] setting_config: YML configuration file settings for the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag group.
         :param pulumi.Input[_builtins.str] update_strategy: Elasticsearch update strategy (for example, index updates, cluster upgrades, or service deployments). Valid values:
@@ -2301,9 +2469,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[Union['InstanceWarmNodeConfigurationArgs', 'InstanceWarmNodeConfigurationArgsDict', 'outputs.InstanceWarmNodeConfiguration']] warm_node_configuration: Cold data node configuration for the Elasticsearch cluster. See `warm_node_configuration` below.
         :param pulumi.Input[_builtins.bool] warm_node_disk_encrypted: If encrypt the warm node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.int] warm_node_disk_size: The single warm node storage space, should between 500 and 20480
-        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  cloud_efficiency.
+        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] warm_node_spec: The warm node specifications of the Elasticsearch instance.
-        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -2319,6 +2487,9 @@ class Instance(pulumi.CustomResource):
         For information about Elasticsearch Instance and how to use it, see [What is Instance](https://next.api.alibabacloud.com/document/elasticsearch/2017-06-13/createInstance).
 
         > **NOTE:** Available since v1.30.0.
+
+        > **NOTE:** A `PayAsYouGo` instance is released through the Elasticsearch `DeleteInstance` API with the default protected release window: the instance stays in the instance list for 24 hours and can be restored during that window, while the Terraform state is removed once the release is accepted. An unexpired `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release requested, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/), and the instance is released after the request is accepted; transient failures of the Elasticsearch `DescribeInstance` API or the BSS APIs while the release is being confirmed are retried within the remaining `delete` timeout instead of failing the destroy. Destroying an unexpired `Subscription` instance requires permission to call the BSS `RefundInstance` API (see the [API reference](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-refundinstance)). An expired `Subscription` instance cannot be released through the `DeleteInstance` API: the release guard of that API only accepts pay-as-you-go instances, so `terraform destroy` on an expired `Subscription` instance fails with `ReleasePrepaidInstancePermissionDenied` and keeps the instance and the state. Release such an instance in the console as described in [Release an instance](https://www.alibabacloud.com/help/en/es/user-guide/release-a-cluster-1), or contact support, and run `terraform destroy` again after the instance is gone. Instance data cannot be recovered after the protected window ends or after an immediate release. If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+        **NOTE:** The instance specifications (`spec` of each node configuration) supported by an Elasticsearch instance vary by region. Before you create or update an instance, check the specifications that are supported in the target region. For more information, see [Elasticsearch node specifications](https://www.alibabacloud.com/help/es/product-overview/node-specifications). In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you create an instance whose data nodes use the new-generation cloud disk type, the data node `spec` must be specified as a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families.
 
         ## Example Usage
 
@@ -2347,12 +2518,16 @@ class Instance(pulumi.CustomResource):
             password="Examplw1234",
             version="7.10_with_X-Pack",
             payment_type="PayAsYouGo",
-            data_node_amount=2,
-            data_node_spec="elasticsearch.sn2ne.large",
-            data_node_disk_size=20,
-            data_node_disk_type="cloud_ssd",
-            kibana_node_spec="elasticsearch.sn2ne.large",
-            data_node_disk_performance_level="PL1",
+            data_node_configuration={
+                "amount": 2,
+                "spec": "elasticsearch.sn2ne.large",
+                "disk": 20,
+                "disk_type": "cloud_essd",
+                "performance_level": "PL1",
+            },
+            kibana_configuration={
+                "spec": "elasticsearch.sn2ne.large",
+            },
             tags={
                 "Created": "TF",
                 "For": "example",
@@ -2401,6 +2576,7 @@ class Instance(pulumi.CustomResource):
                  enable_kibana_public_network: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  force: pulumi.Input[Optional[_builtins.bool]] = None,
+                 index_node_configuration: pulumi.Input[Optional[Union['InstanceIndexNodeConfigurationArgs', 'InstanceIndexNodeConfigurationArgsDict', 'outputs.InstanceIndexNodeConfiguration']]] = None,
                  instance_category: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  kibana_configuration: pulumi.Input[Optional[Union['InstanceKibanaConfigurationArgs', 'InstanceKibanaConfigurationArgsDict', 'outputs.InstanceKibanaConfiguration']]] = None,
@@ -2415,6 +2591,8 @@ class Instance(pulumi.CustomResource):
                  master_node_spec: pulumi.Input[Optional[_builtins.str]] = None,
                  order_action_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
                  private_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -2423,6 +2601,7 @@ class Instance(pulumi.CustomResource):
                  renew_status: pulumi.Input[Optional[_builtins.str]] = None,
                  renewal_duration_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 search_node_configuration: pulumi.Input[Optional[Union['InstanceSearchNodeConfigurationArgs', 'InstanceSearchNodeConfigurationArgsDict', 'outputs.InstanceSearchNodeConfiguration']]] = None,
                  setting_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  update_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2460,6 +2639,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["enable_kibana_public_network"] = enable_kibana_public_network
             __props__.__dict__["enable_public"] = enable_public
             __props__.__dict__["force"] = force
+            __props__.__dict__["index_node_configuration"] = index_node_configuration
             __props__.__dict__["instance_category"] = instance_category
             __props__.__dict__["instance_charge_type"] = instance_charge_type
             __props__.__dict__["kibana_configuration"] = kibana_configuration
@@ -2474,6 +2654,8 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["master_node_spec"] = master_node_spec
             __props__.__dict__["order_action_type"] = order_action_type
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
+            __props__.__dict__["password_wo"] = None if password_wo is None else pulumi.Output.secret(password_wo)
+            __props__.__dict__["password_wo_version"] = password_wo_version
             __props__.__dict__["payment_type"] = payment_type
             __props__.__dict__["period"] = period
             __props__.__dict__["private_whitelists"] = private_whitelists
@@ -2482,6 +2664,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["renew_status"] = renew_status
             __props__.__dict__["renewal_duration_unit"] = renewal_duration_unit
             __props__.__dict__["resource_group_id"] = resource_group_id
+            __props__.__dict__["search_node_configuration"] = search_node_configuration
             __props__.__dict__["setting_config"] = setting_config
             __props__.__dict__["tags"] = tags
             __props__.__dict__["update_strategy"] = update_strategy
@@ -2508,7 +2691,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["public_domain"] = None
             __props__.__dict__["public_port"] = None
             __props__.__dict__["status"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "passwordWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Instance, __self__).__init__(
             'alicloud:elasticsearch/instance:Instance',
@@ -2539,6 +2722,7 @@ class Instance(pulumi.CustomResource):
             enable_kibana_public_network: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_public: pulumi.Input[Optional[_builtins.bool]] = None,
             force: pulumi.Input[Optional[_builtins.bool]] = None,
+            index_node_configuration: pulumi.Input[Optional[Union['InstanceIndexNodeConfigurationArgs', 'InstanceIndexNodeConfigurationArgsDict', 'outputs.InstanceIndexNodeConfiguration']]] = None,
             instance_category: pulumi.Input[Optional[_builtins.str]] = None,
             instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
             kibana_configuration: pulumi.Input[Optional[Union['InstanceKibanaConfigurationArgs', 'InstanceKibanaConfigurationArgsDict', 'outputs.InstanceKibanaConfiguration']]] = None,
@@ -2556,6 +2740,8 @@ class Instance(pulumi.CustomResource):
             master_node_spec: pulumi.Input[Optional[_builtins.str]] = None,
             order_action_type: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.int]] = None,
             port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2567,6 +2753,7 @@ class Instance(pulumi.CustomResource):
             renew_status: pulumi.Input[Optional[_builtins.str]] = None,
             renewal_duration_unit: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            search_node_configuration: pulumi.Input[Optional[Union['InstanceSearchNodeConfigurationArgs', 'InstanceSearchNodeConfigurationArgsDict', 'outputs.InstanceSearchNodeConfiguration']]] = None,
             setting_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -2587,21 +2774,21 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arch_type: The deployment mode or architecture type:.
+        :param pulumi.Input[_builtins.str] arch_type: (String) The deployment mode or architecture type:.
         :param pulumi.Input[_builtins.int] auto_renew_duration: Number of auto-renewal periods.
         :param pulumi.Input[_builtins.int] client_node_amount: The Elasticsearch cluster's client node quantity, between 2 and 25.
         :param pulumi.Input[Union['InstanceClientNodeConfigurationArgs', 'InstanceClientNodeConfigurationArgsDict', 'outputs.InstanceClientNodeConfiguration']] client_node_configuration: Configuration of dedicated coordinating nodes in the Elasticsearch cluster.   See `client_node_configuration` below.
         :param pulumi.Input[_builtins.str] client_node_spec: The client node spec. If specified, client node will be created.
-        :param pulumi.Input[_builtins.str] create_time: The time when the instance was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the instance was created.
         :param pulumi.Input[_builtins.int] data_node_amount: The Elasticsearch cluster's data node quantity, between 2 and 50.
         :param pulumi.Input[Union['InstanceDataNodeConfigurationArgs', 'InstanceDataNodeConfigurationArgsDict', 'outputs.InstanceDataNodeConfiguration']] data_node_configuration: Elasticsearch data node information. See `data_node_configuration` below.
         :param pulumi.Input[_builtins.bool] data_node_disk_encrypted: If encrypt the data node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.str] data_node_disk_performance_level: Cloud disk performance level. Valid values are `PL0`, `PL1`, `PL2`, `PL3`. The `data_node_disk_type` muse be `cloud_essd`.
         :param pulumi.Input[_builtins.int] data_node_disk_size: The single data node storage space.
-        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        :param pulumi.Input[_builtins.str] data_node_disk_type: The data node disk type. Supported values: `cloud_ssd`, `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] data_node_spec: The data node specifications of the Elasticsearch instance.
         :param pulumi.Input[_builtins.str] description: Instance name, which supports fuzzy search. For example, searching for all instances containing `abc` may return instances named `abc`, `abcde`, `xyabc`, or `xabcy`.
-        :param pulumi.Input[_builtins.str] domain: The internal network address of the instance.
+        :param pulumi.Input[_builtins.str] domain: (String) The internal network address of the instance.
         :param pulumi.Input[_builtins.bool] enable_kibana_private_network: Indicates whether private network access to Kibana is enabled. Valid values:
                - true: Enabled
                - false: Disabled
@@ -2616,38 +2803,46 @@ class Instance(pulumi.CustomResource):
                - false (default): No.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
+        :param pulumi.Input[Union['InstanceIndexNodeConfigurationArgs', 'InstanceIndexNodeConfigurationArgsDict', 'outputs.InstanceIndexNodeConfiguration']] index_node_configuration: Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `index_node_configuration` below.
         :param pulumi.Input[_builtins.str] instance_category: Edition type:
-               - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-               - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instance_charge_ype from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
+               - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+               - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instance_charge_type` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
         :param pulumi.Input[Union['InstanceKibanaConfigurationArgs', 'InstanceKibanaConfigurationArgsDict', 'outputs.InstanceKibanaConfiguration']] kibana_configuration: The configuration of Elasticsearch Kibana nodes. See `kibana_configuration` below.
-        :param pulumi.Input[_builtins.str] kibana_domain: Kibana endpoint.
+        :param pulumi.Input[_builtins.str] kibana_domain: (String) Kibana endpoint.
         :param pulumi.Input[_builtins.str] kibana_node_spec: The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
-        :param pulumi.Input[_builtins.int] kibana_port: The access port for Kibana.
-        :param pulumi.Input[_builtins.str] kibana_private_domain: The private endpoint of Kibana.
+        :param pulumi.Input[_builtins.int] kibana_port: (Int) The access port for Kibana.
+        :param pulumi.Input[_builtins.str] kibana_private_domain: (String) The private endpoint of Kibana.
         :param pulumi.Input[_builtins.str] kibana_private_security_group_id: List of security groups.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_private_whitelists: List of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kibana_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kms_encrypted_password` fields.
+        :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kms_encrypted_password` and `password_wo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kms_encrypted_password` from the configuration does not reset the instance password.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
         :param pulumi.Input[Union['InstanceMasterConfigurationArgs', 'InstanceMasterConfigurationArgsDict', 'outputs.InstanceMasterConfiguration']] master_configuration: Configuration information for Elasticsearch dedicated master nodes. See `master_configuration` below.
-        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        :param pulumi.Input[_builtins.str] master_node_disk_type: The single master node storage space. Valid values are `cloud_ssd`, `cloud_essd`.
         :param pulumi.Input[_builtins.str] master_node_spec: The dedicated master node spec. If specified, dedicated master node will be created.
-        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Valid values:
-               - upgrade (default): Upgrade configuration
-               - downgrade: Downgrade configuration.
+        :param pulumi.Input[_builtins.str] order_action_type: Configuration change type. Supported values:
+               - `UPGRADE` (default): Upgrade configuration
+               - `DOWNGRADE`: Downgrade configuration.
                
                > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
-        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+        :param pulumi.Input[_builtins.str] password: The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kms_encrypted_password` and `password_wo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kms_encrypted_password`. This parameter must be specified together with `password_wo_version`.
+        :param pulumi.Input[_builtins.int] password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
         :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Supported values:
                - `PayAsYouGo`: Pay-as-you-go
                - `Subscription`: Subscription
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
-        :param pulumi.Input[_builtins.int] port: Instance connection port.
+               
+               > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        :param pulumi.Input[_builtins.int] port: (Int) Instance connection port.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_whitelists: The list of IP addresses in the whitelist. This parameter is available when whiteIpGroup is empty and modifies the default group's whitelist.
-        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS.
-        :param pulumi.Input[_builtins.str] public_domain: The public endpoint of the instance.
-        :param pulumi.Input[_builtins.int] public_port: The public access port of the instance.
+        :param pulumi.Input[_builtins.str] protocol: The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+               
+               > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `client_node_configuration` (or the deprecated `client_node_spec` and `client_node_amount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
+        :param pulumi.Input[_builtins.str] public_domain: (String) The public endpoint of the instance.
+        :param pulumi.Input[_builtins.int] public_port: (Int) The public access port of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_whitelists: The IP address whitelist. This parameter is available when whiteIpGroup is empty and is used to modify the default group's whitelist.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status. Valid values:
                - AutoRenewal: Auto-renewal.
@@ -2658,9 +2853,10 @@ class Instance(pulumi.CustomResource):
                - Y: Year.
                
                > **NOTE:**  This parameter is required when RenewalStatus is set to AutoRenewal.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
+        :param pulumi.Input[Union['InstanceSearchNodeConfigurationArgs', 'InstanceSearchNodeConfigurationArgsDict', 'outputs.InstanceSearchNodeConfiguration']] search_node_configuration: Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `search_node_configuration` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] setting_config: YML configuration file settings for the instance.
-        :param pulumi.Input[_builtins.str] status: The status of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag group.
         :param pulumi.Input[_builtins.str] update_strategy: Elasticsearch update strategy (for example, index updates, cluster upgrades, or service deployments). Valid values:
                - blue_green: Blue-green deployment, which enables seamless switching by running two identical environments (blue and green) in parallel.
@@ -2684,9 +2880,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[Union['InstanceWarmNodeConfigurationArgs', 'InstanceWarmNodeConfigurationArgsDict', 'outputs.InstanceWarmNodeConfiguration']] warm_node_configuration: Cold data node configuration for the Elasticsearch cluster. See `warm_node_configuration` below.
         :param pulumi.Input[_builtins.bool] warm_node_disk_encrypted: If encrypt the warm node disk. Valid values are `true`, `false`. Default to `false`.
         :param pulumi.Input[_builtins.int] warm_node_disk_size: The single warm node storage space, should between 500 and 20480
-        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  cloud_efficiency.
+        :param pulumi.Input[_builtins.str] warm_node_disk_type: The warm node disk type. Supported values:  `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] warm_node_spec: The warm node specifications of the Elasticsearch instance.
-        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        :param pulumi.Input[_builtins.int] zone_count: The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -2713,6 +2909,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["enable_kibana_public_network"] = enable_kibana_public_network
         __props__.__dict__["enable_public"] = enable_public
         __props__.__dict__["force"] = force
+        __props__.__dict__["index_node_configuration"] = index_node_configuration
         __props__.__dict__["instance_category"] = instance_category
         __props__.__dict__["instance_charge_type"] = instance_charge_type
         __props__.__dict__["kibana_configuration"] = kibana_configuration
@@ -2730,6 +2927,8 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["master_node_spec"] = master_node_spec
         __props__.__dict__["order_action_type"] = order_action_type
         __props__.__dict__["password"] = password
+        __props__.__dict__["password_wo"] = password_wo
+        __props__.__dict__["password_wo_version"] = password_wo_version
         __props__.__dict__["payment_type"] = payment_type
         __props__.__dict__["period"] = period
         __props__.__dict__["port"] = port
@@ -2741,6 +2940,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["renew_status"] = renew_status
         __props__.__dict__["renewal_duration_unit"] = renewal_duration_unit
         __props__.__dict__["resource_group_id"] = resource_group_id
+        __props__.__dict__["search_node_configuration"] = search_node_configuration
         __props__.__dict__["setting_config"] = setting_config
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
@@ -2778,6 +2978,7 @@ class Instance(pulumi.CustomResource):
             enable_kibana_public_network: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_public: pulumi.Input[Optional[_builtins.bool]] = None,
             force: pulumi.Input[Optional[_builtins.bool]] = None,
+            index_node_configuration: pulumi.Input[Optional[Union['InstanceIndexNodeConfigurationArgs', 'InstanceIndexNodeConfigurationArgsDict', 'outputs.InstanceIndexNodeConfiguration']]] = None,
             instance_category: pulumi.Input[Optional[_builtins.str]] = None,
             instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
             kibana_configuration: pulumi.Input[Optional[Union['InstanceKibanaConfigurationArgs', 'InstanceKibanaConfigurationArgsDict', 'outputs.InstanceKibanaConfiguration']]] = None,
@@ -2795,6 +2996,8 @@ class Instance(pulumi.CustomResource):
             master_node_spec: pulumi.Input[Optional[_builtins.str]] = None,
             order_action_type: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.int]] = None,
             port: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2806,6 +3009,7 @@ class Instance(pulumi.CustomResource):
             renew_status: pulumi.Input[Optional[_builtins.str]] = None,
             renewal_duration_unit: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            search_node_configuration: pulumi.Input[Optional[Union['InstanceSearchNodeConfigurationArgs', 'InstanceSearchNodeConfigurationArgsDict', 'outputs.InstanceSearchNodeConfiguration']]] = None,
             setting_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -2839,6 +3043,7 @@ class Instance(pulumi.CustomResource):
         __props__["enableKibanaPublicNetwork"] = enable_kibana_public_network
         __props__["enablePublic"] = enable_public
         __props__["force"] = force
+        __props__["indexNodeConfiguration"] = index_node_configuration
         __props__["instanceCategory"] = instance_category
         __props__["instanceChargeType"] = instance_charge_type
         __props__["kibanaConfiguration"] = kibana_configuration
@@ -2856,6 +3061,8 @@ class Instance(pulumi.CustomResource):
         __props__["masterNodeSpec"] = master_node_spec
         __props__["orderActionType"] = order_action_type
         __props__["password"] = password
+        __props__["passwordWo"] = password_wo
+        __props__["passwordWoVersion"] = password_wo_version
         __props__["paymentType"] = payment_type
         __props__["period"] = period
         __props__["port"] = port
@@ -2867,6 +3074,7 @@ class Instance(pulumi.CustomResource):
         __props__["renewStatus"] = renew_status
         __props__["renewalDurationUnit"] = renewal_duration_unit
         __props__["resourceGroupId"] = resource_group_id
+        __props__["searchNodeConfiguration"] = search_node_configuration
         __props__["settingConfig"] = setting_config
         __props__["status"] = status
         __props__["tags"] = tags
@@ -2886,7 +3094,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="archType")
     def arch_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The deployment mode or architecture type:.
+        (String) The deployment mode or architecture type:.
         """
         return pulumi.get(self, "arch_type")
 
@@ -2928,7 +3136,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the instance was created.
+        (String) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -2981,7 +3189,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.""")
     def data_node_disk_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
+        The data node disk type. Supported values: `cloud_ssd`, `cloud_efficiency`.
         """
         return pulumi.get(self, "data_node_disk_type")
 
@@ -3006,7 +3214,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The internal network address of the instance.
+        (String) The internal network address of the instance.
         """
         return pulumi.get(self, "domain")
 
@@ -3053,12 +3261,20 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "force")
 
     @_builtins.property
+    @pulumi.getter(name="indexNodeConfiguration")
+    def index_node_configuration(self) -> pulumi.Output['outputs.InstanceIndexNodeConfiguration']:
+        """
+        Configuration of index nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `index_node_configuration` below.
+        """
+        return pulumi.get(self, "index_node_configuration")
+
+    @_builtins.property
     @pulumi.getter(name="instanceCategory")
     def instance_category(self) -> pulumi.Output[_builtins.str]:
         """
         Edition type:
-        - x-pack: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
-        - IS: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
+        - `x-pack`: Creates a commercial edition instance, or a kernel-enhanced edition instance without Indexing Service or OpenStore enabled.
+        - `IS`: Creates a kernel-enhanced edition instance with Indexing Service or OpenStore enabled.
         """
         return pulumi.get(self, "instance_category")
 
@@ -3067,7 +3283,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your instance_charge_ype from `PostPaid` to `PrePaid`, the following attributes are required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
+        Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your `instance_charge_type` between `PostPaid` and `PrePaid` in both directions. When you convert the instance to `PrePaid`, the following attribute is required: `period`. Use `payment_type` instead with values `PayAsYouGo` or `Subscription`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -3083,7 +3299,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="kibanaDomain")
     def kibana_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        Kibana endpoint.
+        (String) Kibana endpoint.
         """
         return pulumi.get(self, "kibana_domain")
 
@@ -3100,7 +3316,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="kibanaPort")
     def kibana_port(self) -> pulumi.Output[_builtins.int]:
         """
-        The access port for Kibana.
+        (Int) The access port for Kibana.
         """
         return pulumi.get(self, "kibana_port")
 
@@ -3108,7 +3324,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="kibanaPrivateDomain")
     def kibana_private_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The private endpoint of Kibana.
+        (String) The private endpoint of Kibana.
         """
         return pulumi.get(self, "kibana_private_domain")
 
@@ -3140,7 +3356,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="kmsEncryptedPassword")
     def kms_encrypted_password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored, but you have to specify one of `password` and `kms_encrypted_password` fields.
+        An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. You have to specify one of `password`, `kms_encrypted_password` and `password_wo` fields when creating the instance. An in-place update does not require a password source unless you want to change the password, and removing `password` or `kms_encrypted_password` from the configuration does not reset the instance password.
         """
         return pulumi.get(self, "kms_encrypted_password")
 
@@ -3165,7 +3381,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.""")
     def master_node_disk_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
+        The single master node storage space. Valid values are `cloud_ssd`, `cloud_essd`.
         """
         return pulumi.get(self, "master_node_disk_type")
 
@@ -3182,9 +3398,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="orderActionType")
     def order_action_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Configuration change type. Valid values:
-        - upgrade (default): Upgrade configuration
-        - downgrade: Downgrade configuration.
+        Configuration change type. Supported values:
+        - `UPGRADE` (default): Upgrade configuration
+        - `DOWNGRADE`: Downgrade configuration.
 
         > **NOTE:** This parameter only takes effect when other resource properties are also modified. Changing this parameter alone will not trigger a resource update.
         """
@@ -3194,9 +3410,26 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=).
+        The access password for the instance. It must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters (!@#$%^&*()_+-=). One of `password`, `kms_encrypted_password` and `password_wo` is required when creating the instance. Removing `password` from the configuration does not reset the instance password on later in-place updates.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `password_wo_version` changes and is never stored in the state or plan. This parameter conflicts with `password`, `kms_encrypted_password`. This parameter must be specified together with `password_wo_version`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `password_wo` changes. This parameter must be specified together with `password_wo`.
+        """
+        return pulumi.get(self, "password_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="paymentType")
@@ -3205,6 +3438,8 @@ class Instance(pulumi.CustomResource):
         The billing method of the instance. Supported values:
         - `PayAsYouGo`: Pay-as-you-go
         - `Subscription`: Subscription
+
+        > **NOTE:** The billing method of the instance can be converted in both directions between `PayAsYouGo` and `Subscription`. When you convert the instance to `Subscription`, the `period` attribute is required.
         """
         return pulumi.get(self, "payment_type")
 
@@ -3212,7 +3447,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[_builtins.int]:
         """
-        The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36. Default to 1. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
+        The duration that you will buy Elasticsearch instance (in month). It is valid when PaymentType is `Subscription`. Valid values: `1~9`, 12, 24, 36. Default to `1`. From version 1.69.2, when to modify this value, the resource can renewal a `PrePaid` instance.
         """
         return pulumi.get(self, "period")
 
@@ -3220,7 +3455,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.int]:
         """
-        Instance connection port.
+        (Int) Instance connection port.
         """
         return pulumi.get(self, "port")
 
@@ -3236,7 +3471,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The access protocol. Supported protocols: HTTP and HTTPS.
+        The access protocol. Supported protocols: HTTP and HTTPS. Valid values: `HTTP`, `HTTPS`.
+
+        > **NOTE:** For instances of version 7.10 and earlier (region-dependent for 7.10), setting `protocol` to `HTTPS` requires dedicated coordinating nodes. Without them, the creation fails with the `HttpsNeedClientNode` error, and coordinating nodes purchased on these versions cannot be disabled or removed afterwards. Set `client_node_configuration` (or the deprecated `client_node_spec` and `client_node_amount`) together with `protocol` on affected versions. Instances of version 7.16 and later do not require coordinating nodes for `HTTPS`. For more information, see [FAQ about Alibaba Cloud Elasticsearch clusters](https://www.alibabacloud.com/help/en/es/support/faq-about-alibaba-cloud-elasticsearch-clusters).
         """
         return pulumi.get(self, "protocol")
 
@@ -3244,7 +3481,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="publicDomain")
     def public_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The public endpoint of the instance.
+        (String) The public endpoint of the instance.
         """
         return pulumi.get(self, "public_domain")
 
@@ -3252,7 +3489,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="publicPort")
     def public_port(self) -> pulumi.Output[_builtins.int]:
         """
-        The public access port of the instance.
+        (Int) The public access port of the instance.
         """
         return pulumi.get(self, "public_port")
 
@@ -3291,9 +3528,17 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group to which the instance belongs.
+        The ID of the resource group to which the instance belongs. Updating this field moves the instance to the target resource group via ResourceManager MoveResources.
         """
         return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="searchNodeConfiguration")
+    def search_node_configuration(self) -> pulumi.Output['outputs.InstanceSearchNodeConfiguration']:
+        """
+        Configuration of search (query) nodes for the Elasticsearch cluster. Search (query) and index nodes are supported only on Elasticsearch `9.99` instances and cannot coexist with data nodes, cold nodes, or coordinator nodes; a `9.99` instance is composed of these node roles and they are set at creation. **Note: The `spec` parameter is immutable after resource creation.** See `search_node_configuration` below.
+        """
+        return pulumi.get(self, "search_node_configuration")
 
     @_builtins.property
     @pulumi.getter(name="settingConfig")
@@ -3307,7 +3552,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -3398,7 +3643,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.""")
     def warm_node_disk_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The warm node disk type. Supported values:  cloud_efficiency.
+        The warm node disk type. Supported values:  `cloud_efficiency`.
         """
         return pulumi.get(self, "warm_node_disk_type")
 
@@ -3415,7 +3660,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="zoneCount")
     def zone_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
+        The number of zones for the instance. Valid values: `1`, `2`, and `3`. Default value: `1`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """

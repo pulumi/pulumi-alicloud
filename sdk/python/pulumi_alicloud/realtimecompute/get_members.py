@@ -64,7 +64,7 @@ class GetMembersResult:
     @pulumi.getter
     def members(self) -> Sequence['outputs.GetMembersMemberResult']:
         """
-        A list of Members. Each element contains the following attributes:
+        A list of Members.
         """
         return pulumi.get(self, "members")
 
@@ -72,7 +72,7 @@ class GetMembersResult:
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The name of the namespace.
+        (String) The name of the namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -85,7 +85,7 @@ class GetMembersResult:
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        The workspace ID.
+        (String) The workspace ID.
         """
         return pulumi.get(self, "resource_id")
 

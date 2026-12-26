@@ -66,21 +66,21 @@ type EnterpriseLogicDatabase struct {
 	Alias pulumi.StringOutput `pulumi:"alias"`
 	// Sub-Database ID
 	DatabaseIds pulumi.StringArrayOutput `pulumi:"databaseIds"`
-	// Database type.
+	// (String) Database type.
 	DbType pulumi.StringOutput `pulumi:"dbType"`
-	// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+	// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
 	EnvType pulumi.StringOutput `pulumi:"envType"`
-	// Whether it is a logical Library, the return value is true.
+	// (Bool) Whether it is a logical Library, the return value is true.
 	Logic pulumi.BoolOutput `pulumi:"logic"`
-	// The ID of the logical Library.
+	// (Optional, String) The ID of the logical Library.
 	LogicDatabaseId pulumi.StringOutput `pulumi:"logicDatabaseId"`
-	// The user ID list of the logical library Owner.
+	// (List) The user ID list of the logical library Owner.
 	OwnerIdLists pulumi.StringArrayOutput `pulumi:"ownerIdLists"`
-	// The nickname list of the logical library Owner.
+	// (List) The nickname list of the logical library Owner.
 	OwnerNameLists pulumi.StringArrayOutput `pulumi:"ownerNameLists"`
-	// Logical Library name.
+	// (String) Logical Library name.
 	SchemaName pulumi.StringOutput `pulumi:"schemaName"`
-	// Logical library search name.
+	// (String) Logical library search name.
 	SearchName pulumi.StringOutput `pulumi:"searchName"`
 }
 
@@ -124,21 +124,21 @@ type enterpriseLogicDatabaseState struct {
 	Alias *string `pulumi:"alias"`
 	// Sub-Database ID
 	DatabaseIds []string `pulumi:"databaseIds"`
-	// Database type.
+	// (String) Database type.
 	DbType *string `pulumi:"dbType"`
-	// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+	// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
 	EnvType *string `pulumi:"envType"`
-	// Whether it is a logical Library, the return value is true.
+	// (Bool) Whether it is a logical Library, the return value is true.
 	Logic *bool `pulumi:"logic"`
-	// The ID of the logical Library.
+	// (Optional, String) The ID of the logical Library.
 	LogicDatabaseId *string `pulumi:"logicDatabaseId"`
-	// The user ID list of the logical library Owner.
+	// (List) The user ID list of the logical library Owner.
 	OwnerIdLists []string `pulumi:"ownerIdLists"`
-	// The nickname list of the logical library Owner.
+	// (List) The nickname list of the logical library Owner.
 	OwnerNameLists []string `pulumi:"ownerNameLists"`
-	// Logical Library name.
+	// (String) Logical Library name.
 	SchemaName *string `pulumi:"schemaName"`
-	// Logical library search name.
+	// (String) Logical library search name.
 	SearchName *string `pulumi:"searchName"`
 }
 
@@ -147,21 +147,21 @@ type EnterpriseLogicDatabaseState struct {
 	Alias pulumi.StringPtrInput
 	// Sub-Database ID
 	DatabaseIds pulumi.StringArrayInput
-	// Database type.
+	// (String) Database type.
 	DbType pulumi.StringPtrInput
-	// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+	// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
 	EnvType pulumi.StringPtrInput
-	// Whether it is a logical Library, the return value is true.
+	// (Bool) Whether it is a logical Library, the return value is true.
 	Logic pulumi.BoolPtrInput
-	// The ID of the logical Library.
+	// (Optional, String) The ID of the logical Library.
 	LogicDatabaseId pulumi.StringPtrInput
-	// The user ID list of the logical library Owner.
+	// (List) The user ID list of the logical library Owner.
 	OwnerIdLists pulumi.StringArrayInput
-	// The nickname list of the logical library Owner.
+	// (List) The nickname list of the logical library Owner.
 	OwnerNameLists pulumi.StringArrayInput
-	// Logical Library name.
+	// (String) Logical Library name.
 	SchemaName pulumi.StringPtrInput
-	// Logical library search name.
+	// (String) Logical library search name.
 	SearchName pulumi.StringPtrInput
 }
 
@@ -180,7 +180,7 @@ type enterpriseLogicDatabaseArgs struct {
 	Alias string `pulumi:"alias"`
 	// Sub-Database ID
 	DatabaseIds []string `pulumi:"databaseIds"`
-	// The ID of the logical Library.
+	// (Optional, String) The ID of the logical Library.
 	LogicDatabaseId *string `pulumi:"logicDatabaseId"`
 }
 
@@ -190,7 +190,7 @@ type EnterpriseLogicDatabaseArgs struct {
 	Alias pulumi.StringInput
 	// Sub-Database ID
 	DatabaseIds pulumi.StringArrayInput
-	// The ID of the logical Library.
+	// (Optional, String) The ID of the logical Library.
 	LogicDatabaseId pulumi.StringPtrInput
 }
 
@@ -291,42 +291,42 @@ func (o EnterpriseLogicDatabaseOutput) DatabaseIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringArrayOutput { return v.DatabaseIds }).(pulumi.StringArrayOutput)
 }
 
-// Database type.
+// (String) Database type.
 func (o EnterpriseLogicDatabaseOutput) DbType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringOutput { return v.DbType }).(pulumi.StringOutput)
 }
 
-// Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+// (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
 func (o EnterpriseLogicDatabaseOutput) EnvType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringOutput { return v.EnvType }).(pulumi.StringOutput)
 }
 
-// Whether it is a logical Library, the return value is true.
+// (Bool) Whether it is a logical Library, the return value is true.
 func (o EnterpriseLogicDatabaseOutput) Logic() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.BoolOutput { return v.Logic }).(pulumi.BoolOutput)
 }
 
-// The ID of the logical Library.
+// (Optional, String) The ID of the logical Library.
 func (o EnterpriseLogicDatabaseOutput) LogicDatabaseId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringOutput { return v.LogicDatabaseId }).(pulumi.StringOutput)
 }
 
-// The user ID list of the logical library Owner.
+// (List) The user ID list of the logical library Owner.
 func (o EnterpriseLogicDatabaseOutput) OwnerIdLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringArrayOutput { return v.OwnerIdLists }).(pulumi.StringArrayOutput)
 }
 
-// The nickname list of the logical library Owner.
+// (List) The nickname list of the logical library Owner.
 func (o EnterpriseLogicDatabaseOutput) OwnerNameLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringArrayOutput { return v.OwnerNameLists }).(pulumi.StringArrayOutput)
 }
 
-// Logical Library name.
+// (String) Logical Library name.
 func (o EnterpriseLogicDatabaseOutput) SchemaName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringOutput { return v.SchemaName }).(pulumi.StringOutput)
 }
 
-// Logical library search name.
+// (String) Logical library search name.
 func (o EnterpriseLogicDatabaseOutput) SearchName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseLogicDatabase) pulumi.StringOutput { return v.SearchName }).(pulumi.StringOutput)
 }

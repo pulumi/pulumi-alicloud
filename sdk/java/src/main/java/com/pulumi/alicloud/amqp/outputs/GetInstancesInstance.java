@@ -13,67 +13,67 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The timestamp that indicates when the order was created.
+     * @return (String) The timestamp that indicates when the order was created.
      * 
      */
     private String createTime;
     /**
-     * @return The timestamp that indicates when the instance expires.
+     * @return (String) The timestamp that indicates when the instance expires.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return THe instance Id.
+     * @return (String) THe instance Id.
      * 
      */
     private String instanceId;
     /**
-     * @return THe instance name.
+     * @return (String) THe instance name.
      * 
      */
     private String instanceName;
     /**
-     * @return The instance type.
+     * @return (String) The instance type.
      * 
      */
     private String instanceType;
     /**
-     * @return The billing method of the instance. **Note:** `paymentType` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The billing method of the instance.
      * 
      */
     private String paymentType;
     /**
-     * @return The virtual private cloud (VPC) endpoint of the instance.
+     * @return (String) The virtual private cloud (VPC) endpoint of the instance.
      * 
      */
     private String privateEndPoint;
     /**
-     * @return The public endpoint of the instance.
+     * @return (String) The public endpoint of the instance.
      * 
      */
     private String publicEndpoint;
     /**
-     * @return Auto renewal period of an instance. **Note:** `renewalDuration` takes effect only if `enableDetails` is set to `true`.
+     * @return (Int) Auto renewal period of an instance.
      * 
      */
     private Integer renewalDuration;
     /**
-     * @return Automatic renewal period unit. **Note:** `renewalDurationUnit` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Automatic renewal period unit.
      * 
      */
     private String renewalDurationUnit;
     /**
-     * @return Whether to renew an instance automatically or not. **Note:** `renewalStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Whether to renew an instance automatically or not.
      * 
      */
     private String renewalStatus;
     /**
-     * @return (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+     * @return (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
      * 
      */
     private Boolean serverlessSwitch;
@@ -83,98 +83,98 @@ public final class GetInstancesInstance {
      */
     private String status;
     /**
-     * @return Indicates whether the instance supports elastic IP addresses (EIPs).
+     * @return (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
      * 
      */
     private Boolean supportEip;
 
     private GetInstancesInstance() {}
     /**
-     * @return The timestamp that indicates when the order was created.
+     * @return (String) The timestamp that indicates when the order was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The timestamp that indicates when the instance expires.
+     * @return (String) The timestamp that indicates when the instance expires.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return THe instance Id.
+     * @return (String) THe instance Id.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return THe instance name.
+     * @return (String) THe instance name.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The instance type.
+     * @return (String) The instance type.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The billing method of the instance. **Note:** `paymentType` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The billing method of the instance.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The virtual private cloud (VPC) endpoint of the instance.
+     * @return (String) The virtual private cloud (VPC) endpoint of the instance.
      * 
      */
     public String privateEndPoint() {
         return this.privateEndPoint;
     }
     /**
-     * @return The public endpoint of the instance.
+     * @return (String) The public endpoint of the instance.
      * 
      */
     public String publicEndpoint() {
         return this.publicEndpoint;
     }
     /**
-     * @return Auto renewal period of an instance. **Note:** `renewalDuration` takes effect only if `enableDetails` is set to `true`.
+     * @return (Int) Auto renewal period of an instance.
      * 
      */
     public Integer renewalDuration() {
         return this.renewalDuration;
     }
     /**
-     * @return Automatic renewal period unit. **Note:** `renewalDurationUnit` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Automatic renewal period unit.
      * 
      */
     public String renewalDurationUnit() {
         return this.renewalDurationUnit;
     }
     /**
-     * @return Whether to renew an instance automatically or not. **Note:** `renewalStatus` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) Whether to renew an instance automatically or not.
      * 
      */
     public String renewalStatus() {
         return this.renewalStatus;
     }
     /**
-     * @return (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+     * @return (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
      * 
      */
     public Boolean serverlessSwitch() {
@@ -188,7 +188,7 @@ public final class GetInstancesInstance {
         return this.status;
     }
     /**
-     * @return Indicates whether the instance supports elastic IP addresses (EIPs).
+     * @return (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
      * 
      */
     public Boolean supportEip() {

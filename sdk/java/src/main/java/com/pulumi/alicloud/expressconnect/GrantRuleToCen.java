@@ -137,14 +137,14 @@ public class GrantRuleToCen extends com.pulumi.resources.CustomResource {
         return this.cenOwnerId;
     }
     /**
-     * (Available since v1.263.0) The time when the instance was created.
+     * (String, Available since v1.263.0) The time when the instance was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.263.0) The time when the instance was created.
+     * @return (String, Available since v1.263.0) The time when the instance was created.
      * 
      */
     public Output<String> createTime() {

@@ -79,7 +79,7 @@ type TenantRoleUserAttachment struct {
 	// 3. If the user is a RAM role, the AccountId format is v4_UID.
 	// Example: v4_300007628597555555
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
-	// Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+	// Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
 	TenantRole pulumi.StringOutput `pulumi:"tenantRole"`
 }
 
@@ -124,7 +124,7 @@ type tenantRoleUserAttachmentState struct {
 	// 3. If the user is a RAM role, the AccountId format is v4_UID.
 	// Example: v4_300007628597555555
 	AccountId *string `pulumi:"accountId"`
-	// Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+	// Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
 	TenantRole *string `pulumi:"tenantRole"`
 }
 
@@ -140,7 +140,7 @@ type TenantRoleUserAttachmentState struct {
 	// 3. If the user is a RAM role, the AccountId format is v4_UID.
 	// Example: v4_300007628597555555
 	AccountId pulumi.StringPtrInput
-	// Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+	// Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
 	TenantRole pulumi.StringPtrInput
 }
 
@@ -166,7 +166,7 @@ type tenantRoleUserAttachmentArgs struct {
 	// 3. If the user is a RAM role, the AccountId format is v4_UID.
 	// Example: v4_300007628597555555
 	AccountId *string `pulumi:"accountId"`
-	// Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+	// Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
 	TenantRole *string `pulumi:"tenantRole"`
 }
 
@@ -183,7 +183,7 @@ type TenantRoleUserAttachmentArgs struct {
 	// 3. If the user is a RAM role, the AccountId format is v4_UID.
 	// Example: v4_300007628597555555
 	AccountId pulumi.StringPtrInput
-	// Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+	// Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
 	TenantRole pulumi.StringPtrInput
 }
 
@@ -288,7 +288,7 @@ func (o TenantRoleUserAttachmentOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TenantRoleUserAttachment) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+// Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
 func (o TenantRoleUserAttachmentOutput) TenantRole() pulumi.StringOutput {
 	return o.ApplyT(func(v *TenantRoleUserAttachment) pulumi.StringOutput { return v.TenantRole }).(pulumi.StringOutput)
 }

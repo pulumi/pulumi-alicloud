@@ -20,12 +20,12 @@ public final class GetPlaintextResult {
      */
     private String id;
     /**
-     * @return The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
+     * @return (String) The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
      * 
      */
     private String keyId;
     /**
-     * @return The decrypted plaintext.
+     * @return (String) The decrypted plaintext.
      * 
      */
     private String plaintext;
@@ -45,14 +45,14 @@ public final class GetPlaintextResult {
         return this.id;
     }
     /**
-     * @return The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
+     * @return (String) The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
      * 
      */
     public String keyId() {
         return this.keyId;
     }
     /**
-     * @return The decrypted plaintext.
+     * @return (String) The decrypted plaintext.
      * 
      */
     public String plaintext() {

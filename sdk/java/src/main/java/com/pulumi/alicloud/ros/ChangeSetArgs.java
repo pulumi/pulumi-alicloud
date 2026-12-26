@@ -21,14 +21,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     public static final ChangeSetArgs Empty = new ChangeSetArgs();
 
     /**
-     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     @Import(name="changeSetName", required=true)
     private Output<String> changeSetName;
 
     /**
-     * @return The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     public Output<String> changeSetName() {
@@ -36,14 +36,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
      * 
      */
     @Import(name="changeSetType")
     private @Nullable Output<String> changeSetType;
 
     /**
-     * @return The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+     * @return The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
      * 
      */
     public Optional<Output<String>> changeSetType() {
@@ -66,14 +66,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     @Import(name="disableRollback")
     private @Nullable Output<Boolean> disableRollback;
 
     /**
-     * @return Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     public Optional<Output<Boolean>> disableRollback() {
@@ -96,14 +96,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Parameters.
+     * Parameters. See `parameters` below.
      * 
      */
     @Import(name="parameters")
     private @Nullable Output<List<ChangeSetParameterArgs>> parameters;
 
     /**
-     * @return Parameters.
+     * @return Parameters. See `parameters` below.
      * 
      */
     public Optional<Output<List<ChangeSetParameterArgs>>> parameters() {
@@ -126,14 +126,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The replacement option.
+     * Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
      * 
      */
     @Import(name="replacementOption")
     private @Nullable Output<String> replacementOption;
 
     /**
-     * @return The replacement option.
+     * @return Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
      * 
      */
     public Optional<Output<String>> replacementOption() {
@@ -156,14 +156,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     @Import(name="stackName")
     private @Nullable Output<String> stackName;
 
     /**
-     * @return The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+     * @return The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
      * 
      */
     public Optional<Output<String>> stackName() {
@@ -171,14 +171,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The stack policy body.
+     * The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     @Import(name="stackPolicyBody")
     private @Nullable Output<String> stackPolicyBody;
 
     /**
-     * @return The stack policy body.
+     * @return The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     public Optional<Output<String>> stackPolicyBody() {
@@ -186,14 +186,14 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The stack policy during update body.
+     * The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     @Import(name="stackPolicyDuringUpdateBody")
     private @Nullable Output<String> stackPolicyDuringUpdateBody;
 
     /**
-     * @return The stack policy during update body.
+     * @return The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
      * 
      */
     public Optional<Output<String>> stackPolicyDuringUpdateBody() {
@@ -332,7 +332,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param changeSetName The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+         * @param changeSetName The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param changeSetName The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+         * @param changeSetName The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param changeSetType The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+         * @param changeSetType The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param changeSetType The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+         * @param changeSetType The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param disableRollback Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+         * @param disableRollback Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param disableRollback Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+         * @param disableRollback Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
          * 
          * @return builder
          * 
@@ -447,7 +447,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters Parameters.
+         * @param parameters Parameters. See `parameters` below.
          * 
          * @return builder
          * 
@@ -458,7 +458,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters Parameters.
+         * @param parameters Parameters. See `parameters` below.
          * 
          * @return builder
          * 
@@ -468,7 +468,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters Parameters.
+         * @param parameters Parameters. See `parameters` below.
          * 
          * @return builder
          * 
@@ -499,7 +499,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replacementOption The replacement option.
+         * @param replacementOption Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
          * 
          * @return builder
          * 
@@ -510,7 +510,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replacementOption The replacement option.
+         * @param replacementOption Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
          * 
          * @return builder
          * 
@@ -541,7 +541,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackName The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+         * @param stackName The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
          * 
          * @return builder
          * 
@@ -552,7 +552,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackName The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+         * @param stackName The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
          * 
          * @return builder
          * 
@@ -562,7 +562,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackPolicyBody The stack policy body.
+         * @param stackPolicyBody The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
          * 
          * @return builder
          * 
@@ -573,7 +573,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackPolicyBody The stack policy body.
+         * @param stackPolicyBody The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
          * 
          * @return builder
          * 
@@ -583,7 +583,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackPolicyDuringUpdateBody The stack policy during update body.
+         * @param stackPolicyDuringUpdateBody The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class ChangeSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackPolicyDuringUpdateBody The stack policy during update body.
+         * @param stackPolicyDuringUpdateBody The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stackPolicyBody`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:&#34;Update:*&#34;,&#34;Principal&#34;:&#34;*&#34;,&#34;Resource&#34;:&#34;*&#34;}]}`.
          * 
          * @return builder
          * 

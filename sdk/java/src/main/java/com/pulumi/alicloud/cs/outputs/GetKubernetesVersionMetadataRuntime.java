@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesVersionMetadataRuntime {
     /**
-     * @return The runtime name.
+     * @return (String) The runtime name.
      * 
      */
     private String name;
     /**
-     * @return The runtime version.
+     * @return (String) The runtime version.
      * 
      */
     private String version;
 
     private GetKubernetesVersionMetadataRuntime() {}
     /**
-     * @return The runtime name.
+     * @return (String) The runtime name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The runtime version.
+     * @return (String) The runtime version.
      * 
      */
     public String version() {

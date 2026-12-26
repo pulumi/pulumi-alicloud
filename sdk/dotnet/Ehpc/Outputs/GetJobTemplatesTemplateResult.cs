@@ -14,79 +14,79 @@ namespace Pulumi.AliCloud.Ehpc.Outputs
     public sealed class GetJobTemplatesTemplateResult
     {
         /// <summary>
-        /// Queue Jobs, Is of the Form: 1-10:2.
+        /// (String) Queue Jobs, Is of the Form: 1-10:2.
         /// </summary>
         public readonly string ArrayRequest;
         /// <summary>
-        /// Job Maximum Run Time.
+        /// (String) Job Maximum Run Time.
         /// </summary>
         public readonly string ClockTime;
         /// <summary>
-        /// Job Commands.
+        /// (String) Job Commands.
         /// </summary>
         public readonly string CommandLine;
         /// <summary>
-        /// A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+        /// (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
         /// </summary>
         public readonly int Gpu;
         /// <summary>
-        /// The ID of the Job Template.
+        /// (String) The ID of the Job Template.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string JobTemplateId;
         /// <summary>
-        /// A Job Template Name.
+        /// (String) A Job Template Name.
         /// </summary>
         public readonly string JobTemplateName;
         /// <summary>
-        /// A Single Compute Node Maximum Memory.
+        /// (String) A Single Compute Node Maximum Memory.
         /// </summary>
         public readonly string Mem;
         /// <summary>
-        /// Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+        /// (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
         /// </summary>
         public readonly int Node;
         /// <summary>
-        /// Job Commands the Directory.
+        /// (String) Job Commands the Directory.
         /// </summary>
         public readonly string PackagePath;
         /// <summary>
-        /// The Job Priority.Possible Values: 0~9.
+        /// (Int) The Job Priority.Possible Values: 0~9.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// The Job Queue.
+        /// (String) The Job Queue.
         /// </summary>
         public readonly string Queue;
         /// <summary>
-        /// If the Job Is Support for the Re-Run.
+        /// (Bool) If the Job Is Support for the Re-Run.
         /// </summary>
         public readonly bool ReRunable;
         /// <summary>
-        /// The name of the user who performed the job.
+        /// (String) The name of the user who performed the job.
         /// </summary>
         public readonly string RunasUser;
         /// <summary>
-        /// Error Output Path.
+        /// (String) Error Output Path.
         /// </summary>
         public readonly string StderrRedirectPath;
         /// <summary>
-        /// Standard Output Path and.
+        /// (String) Standard Output Path and.
         /// </summary>
         public readonly string StdoutRedirectPath;
         /// <summary>
-        /// A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+        /// (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
         /// </summary>
         public readonly int Task;
         /// <summary>
-        /// A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+        /// (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
         /// </summary>
         public readonly int Thread;
         /// <summary>
-        /// The Job of the Environment Variable.
+        /// (String) The Job of the Environment Variable.
         /// </summary>
         public readonly string Variables;
 

@@ -19,14 +19,14 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
     public static final ScalingConfigurationInstancePatternInfoArgs Empty = new ScalingConfigurationInstancePatternInfoArgs();
 
     /**
-     * Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+     * Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
      * 
      */
     @Import(name="architectures")
     private @Nullable Output<List<String>> architectures;
 
     /**
-     * @return Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+     * @return Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
      * 
      */
     public Optional<Output<List<String>>> architectures() {
@@ -34,14 +34,14 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
     }
 
     /**
-     * Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+     * Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
      * 
      */
     @Import(name="burstablePerformance")
     private @Nullable Output<String> burstablePerformance;
 
     /**
-     * @return Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+     * @return Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
      * 
      */
     public Optional<Output<String>> burstablePerformance() {
@@ -64,14 +64,14 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
     }
 
     /**
-     * CPU architecture N of the instance types. Valid values: x86,Arm.
+     * CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
      * 
      */
     @Import(name="cpuArchitectures")
     private @Nullable Output<List<String>> cpuArchitectures;
 
     /**
-     * @return CPU architecture N of the instance types. Valid values: x86,Arm.
+     * @return CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
      * 
      */
     public Optional<Output<List<String>>> cpuArchitectures() {
@@ -109,14 +109,14 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
     }
 
     /**
-     * Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+     * Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
      * 
      */
     @Import(name="instanceCategories")
     private @Nullable Output<List<String>> instanceCategories;
 
     /**
-     * @return Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+     * @return Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
      * 
      */
     public Optional<Output<List<String>>> instanceCategories() {
@@ -124,14 +124,14 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
     }
 
     /**
-     * The instance family level in instancePatternInfo.
+     * The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      * 
      */
     @Import(name="instanceFamilyLevel")
     private @Nullable Output<String> instanceFamilyLevel;
 
     /**
-     * @return The instance family level in instancePatternInfo.
+     * @return The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      * 
      */
     public Optional<Output<String>> instanceFamilyLevel() {
@@ -410,7 +410,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param architectures Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+         * @param architectures Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
          * 
          * @return builder
          * 
@@ -421,7 +421,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param architectures Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+         * @param architectures Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param architectures Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+         * @param architectures Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
          * 
          * @return builder
          * 
@@ -441,7 +441,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param burstablePerformance Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+         * @param burstablePerformance Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
          * 
          * @return builder
          * 
@@ -452,7 +452,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param burstablePerformance Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+         * @param burstablePerformance Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
          * 
          * @return builder
          * 
@@ -483,7 +483,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param cpuArchitectures CPU architecture N of the instance types. Valid values: x86,Arm.
+         * @param cpuArchitectures CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
          * 
          * @return builder
          * 
@@ -494,7 +494,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param cpuArchitectures CPU architecture N of the instance types. Valid values: x86,Arm.
+         * @param cpuArchitectures CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
          * 
          * @return builder
          * 
@@ -504,7 +504,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param cpuArchitectures CPU architecture N of the instance types. Valid values: x86,Arm.
+         * @param cpuArchitectures CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
          * 
          * @return builder
          * 
@@ -576,7 +576,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param instanceCategories Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+         * @param instanceCategories Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
          * 
          * @return builder
          * 
@@ -587,7 +587,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param instanceCategories Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+         * @param instanceCategories Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
          * 
          * @return builder
          * 
@@ -597,7 +597,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param instanceCategories Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+         * @param instanceCategories Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
          * 
          * @return builder
          * 
@@ -607,7 +607,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param instanceFamilyLevel The instance family level in instancePatternInfo.
+         * @param instanceFamilyLevel The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
          * 
          * @return builder
          * 
@@ -618,7 +618,7 @@ public final class ScalingConfigurationInstancePatternInfoArgs extends com.pulum
         }
 
         /**
-         * @param instanceFamilyLevel The instance family level in instancePatternInfo.
+         * @param instanceFamilyLevel The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
          * 
          * @return builder
          * 

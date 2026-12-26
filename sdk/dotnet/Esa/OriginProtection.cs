@@ -16,6 +16,10 @@ namespace Pulumi.AliCloud.Esa
     /// 
     /// &gt; **NOTE:** Available since v1.256.0.
     /// 
+    /// &gt; **NOTE:** `AutoConfirmIpList` and `OriginConverge` cannot both be set to `On`. The Provider rejects this combination with a `FunctionArgConflict.OriginProtection` diagnostic during planning when both values are known, and again before Create or Update requests when final values are available.
+    /// 
+    /// &gt; **NOTE:** After an ambiguous Create failure, the Provider reads the remote protection before retrying and adopts the SiteId when it observes `On`. An already dispatched Create request and any ambiguous outcome are reconciled for up to 30 seconds beyond the create deadline. If a delayed response or recovery read confirms the protection within that window, the Provider uses the remaining settlement budget to finish the configured trailing Update and Read before returning; it never starts another Create. The API does not provide an operation token, so if another actor concurrently changes the Site to `On` during this window, that change is indistinguishable from the Provider's own request and the SiteId is also adopted. Manage each Site with only one Terraform configuration, or use `pulumi import` to take ownership explicitly.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -30,23 +34,31 @@ namespace Pulumi.AliCloud.Esa
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = AliCloud.Esa.GetSites.Invoke(new()
+    ///     var example = new AliCloud.Esa.RatePlanInstance("example", new()
     ///     {
-    ///         PlanSubscribeType = "enterpriseplan",
+    ///         Type = "NS",
+    ///         AutoRenew = false,
+    ///         Period = 1,
+    ///         PaymentType = "Subscription",
+    ///         Coverage = "overseas",
+    ///         PlanName = "basic",
+    ///         AutoPay = true,
     ///     });
     /// 
-    ///     var defaultSite = new AliCloud.Esa.Site("default", new()
+    ///     var @default = new AliCloud.Esa.Site("default", new()
     ///     {
-    ///         SiteName = "chenxin0116.site",
-    ///         InstanceId = @default.Apply(@default =&gt; @default.Apply(getSitesResult =&gt; getSitesResult.Sites[0]?.InstanceId)),
+    ///         SiteName = example.Id.Apply(id =&gt; $"tf-example-{id}.com"),
+    ///         InstanceId = example.Id,
     ///         Coverage = "overseas",
     ///         AccessType = "NS",
+    ///         FlattenMode = "flatten_at_root",
     ///     });
     /// 
     ///     var defaultOriginProtection = new AliCloud.Esa.OriginProtection("default", new()
     ///     {
-    ///         OriginConverge = "on",
-    ///         SiteId = defaultSite.Id,
+    ///         OriginConverge = "off",
+    ///         AutoConfirmIpList = "on",
+    ///         SiteId = @default.Id,
     ///     });
     /// 
     /// });
@@ -66,16 +78,19 @@ namespace Pulumi.AliCloud.Esa
     public partial class OriginProtection : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The IP convergence status.
-        /// 
-        /// - on
-        /// - off
+        /// Specifies whether to automatically enable the latest origin IP list. Defaults to `Off`. Valid values:
         /// </summary>
-        [Output("originConverge")]
-        public Output<string?> OriginConverge { get; private set; } = null!;
+        [Output("autoConfirmIpList")]
+        public Output<string> AutoConfirmIpList { get; private set; } = null!;
 
         /// <summary>
-        /// Site Id
+        /// The IP convergence status. Valid values:
+        /// </summary>
+        [Output("originConverge")]
+        public Output<string> OriginConverge { get; private set; } = null!;
+
+        /// <summary>
+        /// Site Id. Must be a positive integer (`&gt;= 1`).
         /// </summary>
         [Output("siteId")]
         public Output<string> SiteId { get; private set; } = null!;
@@ -127,16 +142,19 @@ namespace Pulumi.AliCloud.Esa
     public sealed class OriginProtectionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP convergence status.
-        /// 
-        /// - on
-        /// - off
+        /// Specifies whether to automatically enable the latest origin IP list. Defaults to `Off`. Valid values:
+        /// </summary>
+        [Input("autoConfirmIpList")]
+        public Input<string>? AutoConfirmIpList { get; set; }
+
+        /// <summary>
+        /// The IP convergence status. Valid values:
         /// </summary>
         [Input("originConverge")]
         public Input<string>? OriginConverge { get; set; }
 
         /// <summary>
-        /// Site Id
+        /// Site Id. Must be a positive integer (`&gt;= 1`).
         /// </summary>
         [Input("siteId", required: true)]
         public Input<string> SiteId { get; set; } = null!;
@@ -150,16 +168,19 @@ namespace Pulumi.AliCloud.Esa
     public sealed class OriginProtectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The IP convergence status.
-        /// 
-        /// - on
-        /// - off
+        /// Specifies whether to automatically enable the latest origin IP list. Defaults to `Off`. Valid values:
+        /// </summary>
+        [Input("autoConfirmIpList")]
+        public Input<string>? AutoConfirmIpList { get; set; }
+
+        /// <summary>
+        /// The IP convergence status. Valid values:
         /// </summary>
         [Input("originConverge")]
         public Input<string>? OriginConverge { get; set; }
 
         /// <summary>
-        /// Site Id
+        /// Site Id. Must be a positive integer (`&gt;= 1`).
         /// </summary>
         [Input("siteId")]
         public Input<string>? SiteId { get; set; }

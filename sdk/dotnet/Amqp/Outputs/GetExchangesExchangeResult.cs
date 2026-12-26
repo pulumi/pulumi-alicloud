@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Amqp.Outputs
     public sealed class GetExchangesExchangeResult
     {
         /// <summary>
-        /// The attributes.
+        /// (Map) The attributes.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Attributes;
         /// <summary>
-        /// Indicates whether the Auto Delete attribute is configured.
+        /// (Bool) Indicates whether the Auto Delete attribute is configured.
         /// </summary>
         public readonly bool AutoDeleteState;
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The name of the exchange.
+        /// (String) The name of the exchange.
         /// </summary>
         public readonly string ExchangeName;
         /// <summary>
-        /// The type of the exchange.
+        /// (String) The type of the exchange.
         /// </summary>
         public readonly string ExchangeType;
         /// <summary>
-        /// The ID of the Exchange. Its value is same as Queue Name.
+        /// (String) The ID of the Exchange. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>

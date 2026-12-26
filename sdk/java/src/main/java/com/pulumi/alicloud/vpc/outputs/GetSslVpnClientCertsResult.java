@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSslVpnClientCertsResult {
     /**
-     * @return A list of SSL-VPN client certificates. Each element contains the following attributes:
+     * @return A list of SSL-VPN client certificates.
      * 
      */
     private List<GetSslVpnClientCertsCert> certs;
@@ -25,26 +25,26 @@ public final class GetSslVpnClientCertsResult {
      */
     private String id;
     /**
-     * @return A list of SSL-VPN client cert IDs.
+     * @return (List) A list of SSL-VPN client cert IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SSL-VPN client cert names.
+     * @return (List) A list of SSL-VPN client cert names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return ID of the SSL-VPN Server.
+     * @return (String) ID of the SSL-VPN Server.
      * 
      */
     private @Nullable String sslVpnServerId;
 
     private GetSslVpnClientCertsResult() {}
     /**
-     * @return A list of SSL-VPN client certificates. Each element contains the following attributes:
+     * @return A list of SSL-VPN client certificates.
      * 
      */
     public List<GetSslVpnClientCertsCert> certs() {
@@ -58,7 +58,7 @@ public final class GetSslVpnClientCertsResult {
         return this.id;
     }
     /**
-     * @return A list of SSL-VPN client cert IDs.
+     * @return (List) A list of SSL-VPN client cert IDs.
      * 
      */
     public List<String> ids() {
@@ -68,7 +68,7 @@ public final class GetSslVpnClientCertsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SSL-VPN client cert names.
+     * @return (List) A list of SSL-VPN client cert names.
      * 
      */
     public List<String> names() {
@@ -78,7 +78,7 @@ public final class GetSslVpnClientCertsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ID of the SSL-VPN Server.
+     * @return (String) ID of the SSL-VPN Server.
      * 
      */
     public Optional<String> sslVpnServerId() {

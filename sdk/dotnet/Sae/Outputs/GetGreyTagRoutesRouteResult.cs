@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetGreyTagRoutesRouteResult
     {
         /// <summary>
-        /// The description of GreyTagRoute.
+        /// (String) The description of GreyTagRoute.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGreyTagRoutesRouteDubboRuleResult> DubboRules;
         /// <summary>
-        /// The name of GreyTagRoute.
+        /// (String) The name of GreyTagRoute.
         /// </summary>
         public readonly string GreyTagRouteName;
         /// <summary>
-        /// The ID of the GreyTagRoute.
+        /// (String) The ID of the GreyTagRoute.
         /// </summary>
         public readonly string Id;
         /// <summary>

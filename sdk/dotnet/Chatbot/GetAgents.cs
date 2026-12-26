@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Chatbot
         /// <summary>
         /// This data source provides the Chatbot Agents of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Chatbot
         /// <summary>
         /// This data source provides the Chatbot Agents of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Chatbot
         /// <summary>
         /// This data source provides the Chatbot Agents of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -172,21 +172,24 @@ namespace Pulumi.AliCloud.Chatbot
     public sealed class GetAgentsResult
     {
         /// <summary>
-        /// The agent Name.
+        /// (String) The agent Name.
         /// </summary>
         public readonly string AgentName;
         /// <summary>
-        /// A list of availability zones. Each element contains the following attributes:
+        /// A list of availability zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAgentsAgentResult> Agents;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (List) A list of chatbot agents IDs.
+        /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of chatbot agents names.
+        /// (List) A list of chatbot agents names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

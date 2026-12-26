@@ -91,7 +91,7 @@ import (
 type ScanRule struct {
 	pulumi.CustomResourceState
 
-	// Creation time
+	// (Int) Creation time
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Instance ID
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -107,9 +107,9 @@ type ScanRule struct {
 	RepoTagFilterPattern pulumi.StringOutput `pulumi:"repoTagFilterPattern"`
 	// Event rule name
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
-	// Rule ID
+	// (String) Rule ID
 	ScanRuleId pulumi.StringOutput `pulumi:"scanRuleId"`
-	// Scan scope
+	// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
 	ScanScope pulumi.StringOutput `pulumi:"scanScope"`
 	// Scan type:
 	// - `VUL`: Artifact vulnerability scan
@@ -117,7 +117,7 @@ type ScanRule struct {
 	//
 	// The default value of this parameter is `VUL`.
 	ScanType pulumi.StringOutput `pulumi:"scanType"`
-	// Trigger type
+	// Trigger type. Valid values: `MANUAL`, `AUTO`.
 	TriggerType pulumi.StringOutput `pulumi:"triggerType"`
 }
 
@@ -169,7 +169,7 @@ func GetScanRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ScanRule resources.
 type scanRuleState struct {
-	// Creation time
+	// (Int) Creation time
 	CreateTime *int `pulumi:"createTime"`
 	// Instance ID
 	InstanceId *string `pulumi:"instanceId"`
@@ -185,9 +185,9 @@ type scanRuleState struct {
 	RepoTagFilterPattern *string `pulumi:"repoTagFilterPattern"`
 	// Event rule name
 	RuleName *string `pulumi:"ruleName"`
-	// Rule ID
+	// (String) Rule ID
 	ScanRuleId *string `pulumi:"scanRuleId"`
-	// Scan scope
+	// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
 	ScanScope *string `pulumi:"scanScope"`
 	// Scan type:
 	// - `VUL`: Artifact vulnerability scan
@@ -195,12 +195,12 @@ type scanRuleState struct {
 	//
 	// The default value of this parameter is `VUL`.
 	ScanType *string `pulumi:"scanType"`
-	// Trigger type
+	// Trigger type. Valid values: `MANUAL`, `AUTO`.
 	TriggerType *string `pulumi:"triggerType"`
 }
 
 type ScanRuleState struct {
-	// Creation time
+	// (Int) Creation time
 	CreateTime pulumi.IntPtrInput
 	// Instance ID
 	InstanceId pulumi.StringPtrInput
@@ -216,9 +216,9 @@ type ScanRuleState struct {
 	RepoTagFilterPattern pulumi.StringPtrInput
 	// Event rule name
 	RuleName pulumi.StringPtrInput
-	// Rule ID
+	// (String) Rule ID
 	ScanRuleId pulumi.StringPtrInput
-	// Scan scope
+	// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
 	ScanScope pulumi.StringPtrInput
 	// Scan type:
 	// - `VUL`: Artifact vulnerability scan
@@ -226,7 +226,7 @@ type ScanRuleState struct {
 	//
 	// The default value of this parameter is `VUL`.
 	ScanType pulumi.StringPtrInput
-	// Trigger type
+	// Trigger type. Valid values: `MANUAL`, `AUTO`.
 	TriggerType pulumi.StringPtrInput
 }
 
@@ -255,7 +255,7 @@ type scanRuleArgs struct {
 	RepoTagFilterPattern string `pulumi:"repoTagFilterPattern"`
 	// Event rule name
 	RuleName string `pulumi:"ruleName"`
-	// Scan scope
+	// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
 	ScanScope string `pulumi:"scanScope"`
 	// Scan type:
 	// - `VUL`: Artifact vulnerability scan
@@ -263,7 +263,7 @@ type scanRuleArgs struct {
 	//
 	// The default value of this parameter is `VUL`.
 	ScanType string `pulumi:"scanType"`
-	// Trigger type
+	// Trigger type. Valid values: `MANUAL`, `AUTO`.
 	TriggerType string `pulumi:"triggerType"`
 }
 
@@ -283,7 +283,7 @@ type ScanRuleArgs struct {
 	RepoTagFilterPattern pulumi.StringInput
 	// Event rule name
 	RuleName pulumi.StringInput
-	// Scan scope
+	// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
 	ScanScope pulumi.StringInput
 	// Scan type:
 	// - `VUL`: Artifact vulnerability scan
@@ -291,7 +291,7 @@ type ScanRuleArgs struct {
 	//
 	// The default value of this parameter is `VUL`.
 	ScanType pulumi.StringInput
-	// Trigger type
+	// Trigger type. Valid values: `MANUAL`, `AUTO`.
 	TriggerType pulumi.StringInput
 }
 
@@ -382,7 +382,7 @@ func (o ScanRuleOutput) ToScanRuleOutputWithContext(ctx context.Context) ScanRul
 	return o
 }
 
-// Creation time
+// (Int) Creation time
 func (o ScanRuleOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ScanRule) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -416,12 +416,12 @@ func (o ScanRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScanRule) pulumi.StringOutput { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// Rule ID
+// (String) Rule ID
 func (o ScanRuleOutput) ScanRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScanRule) pulumi.StringOutput { return v.ScanRuleId }).(pulumi.StringOutput)
 }
 
-// Scan scope
+// Scan scope. Valid values: `NAMESPACE`, `REPO`, `INSTANCE`.
 func (o ScanRuleOutput) ScanScope() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScanRule) pulumi.StringOutput { return v.ScanScope }).(pulumi.StringOutput)
 }
@@ -435,7 +435,7 @@ func (o ScanRuleOutput) ScanType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScanRule) pulumi.StringOutput { return v.ScanType }).(pulumi.StringOutput)
 }
 
-// Trigger type
+// Trigger type. Valid values: `MANUAL`, `AUTO`.
 func (o ScanRuleOutput) TriggerType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScanRule) pulumi.StringOutput { return v.TriggerType }).(pulumi.StringOutput)
 }

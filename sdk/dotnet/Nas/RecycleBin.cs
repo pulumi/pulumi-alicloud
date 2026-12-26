@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas
     /// 
     /// For information about File Storage (NAS) Recycle Bin and how to use it, see [What is Recycle Bin](https://www.alibabacloud.com/help/en/doc-detail/264185.html).
     /// 
-    /// &gt; **NOTE:** Available in v1.155.0+.
+    /// &gt; **NOTE:** Available since v1.155.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -77,7 +77,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<int> ReservedDays { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the recycle bin.
+        /// (String) The status of the recycle bin.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<int>? ReservedDays { get; set; }
 
         /// <summary>
-        /// The status of the recycle bin.
+        /// (String) The status of the recycle bin.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

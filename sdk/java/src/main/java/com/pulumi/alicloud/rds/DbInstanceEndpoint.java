@@ -147,14 +147,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:rds/dbInstanceEndpoint:DbInstanceEndpoint")
 public class DbInstanceEndpoint extends com.pulumi.resources.CustomResource {
     /**
-     * The internal endpoint.
+     * (String) The internal endpoint.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return The internal endpoint.
+     * @return (String) The internal endpoint.
      * 
      */
     public Output<String> connectionString() {
@@ -189,28 +189,28 @@ public class DbInstanceEndpoint extends com.pulumi.resources.CustomResource {
         return this.dbInstanceEndpointDescription;
     }
     /**
-     * The Endpoint ID of the instance.
+     * (String) The Endpoint ID of the instance.
      * 
      */
     @Export(name="dbInstanceEndpointId", refs={String.class}, tree="[0]")
     private Output<String> dbInstanceEndpointId;
 
     /**
-     * @return The Endpoint ID of the instance.
+     * @return (String) The Endpoint ID of the instance.
      * 
      */
     public Output<String> dbInstanceEndpointId() {
         return this.dbInstanceEndpointId;
     }
     /**
-     * The type of the endpoint.
+     * (String) The type of the endpoint.
      * 
      */
     @Export(name="dbInstanceEndpointType", refs={String.class}, tree="[0]")
     private Output<String> dbInstanceEndpointType;
 
     /**
-     * @return The type of the endpoint.
+     * @return (String) The type of the endpoint.
      * 
      */
     public Output<String> dbInstanceEndpointType() {
@@ -231,56 +231,56 @@ public class DbInstanceEndpoint extends com.pulumi.resources.CustomResource {
         return this.dbInstanceId;
     }
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      * 
      */
     @Export(name="ipType", refs={String.class}, tree="[0]")
     private Output<String> ipType;
 
     /**
-     * @return The type of the IP address.
+     * @return (String) The type of the IP address.
      * 
      */
     public Output<String> ipType() {
         return this.ipType;
     }
     /**
-     * The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      * 
      */
     @Export(name="nodeItems", refs={List.class,DbInstanceEndpointNodeItem.class}, tree="[0,1]")
     private Output<List<DbInstanceEndpointNodeItem>> nodeItems;
 
     /**
-     * @return The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * @return The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      * 
      */
     public Output<List<DbInstanceEndpointNodeItem>> nodeItems() {
         return this.nodeItems;
     }
     /**
-     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * @return The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      * 
      */
     public Output<String> port() {
         return this.port;
     }
     /**
-     * The IP address of the internal endpoint.
+     * (String) The IP address of the internal endpoint.
      * 
      */
     @Export(name="privateIpAddress", refs={String.class}, tree="[0]")
     private Output<String> privateIpAddress;
 
     /**
-     * @return The IP address of the internal endpoint.
+     * @return (String) The IP address of the internal endpoint.
      * 
      */
     public Output<String> privateIpAddress() {

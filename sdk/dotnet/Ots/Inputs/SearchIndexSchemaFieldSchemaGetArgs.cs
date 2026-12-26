@@ -13,46 +13,90 @@ namespace Pulumi.AliCloud.Ots.Inputs
     public sealed class SearchIndexSchemaFieldSchemaGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+        /// Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
         /// </summary>
         [Input("analyzer")]
         public Input<string>? Analyzer { get; set; }
 
+        [Input("dateFormatLists")]
+        private InputList<string>? _dateFormatLists;
+
         /// <summary>
-        /// Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which EnableSortAndAgg is set to true.
+        /// Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `FieldType` is `Date`. Use `EpochSecond`, `EpochMillis`, `EpochMicros` or `EpochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+        /// </summary>
+        public InputList<string> DateFormatLists
+        {
+            get => _dateFormatLists ?? (_dateFormatLists = new InputList<string>());
+            set => _dateFormatLists = value;
+        }
+
+        /// <summary>
+        /// Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
         /// </summary>
         [Input("enableSortAndAgg")]
         public Input<bool>? EnableSortAndAgg { get; set; }
 
         /// <summary>
-        /// The name of the field that is used to sort data. only required if SorterType is FieldSort.
+        /// The name of the field that is used to sort data. only required if `SorterType` is FieldSort.
         /// </summary>
         [Input("fieldName", required: true)]
         public Input<string> FieldName { get; set; } = null!;
 
         /// <summary>
-        /// Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+        /// Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
         /// </summary>
         [Input("fieldType", required: true)]
         public Input<string> FieldType { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable indexing for the column. Type: Boolean.
+        /// Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `True`. Available since v2.4.0.
         /// </summary>
         [Input("index")]
         public Input<bool>? Index { get; set; }
 
         /// <summary>
-        /// Specifies whether the value is an array. Type: Boolean.
+        /// Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
         /// </summary>
         [Input("isArray")]
         public Input<bool>? IsArray { get; set; }
 
         /// <summary>
-        /// Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+        /// Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `True`, `SourceFieldName` is required and `Index` must be `True`. Available since v2.4.0.
+        /// </summary>
+        [Input("isVirtualField")]
+        public Input<bool>? IsVirtualField { get; set; }
+
+        /// <summary>
+        /// Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `IsVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+        /// </summary>
+        [Input("sourceFieldName")]
+        public Input<string>? SourceFieldName { get; set; }
+
+        /// <summary>
+        /// Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `False` for `Text` and `True` for the other supported sub-field types. Available since v2.4.0.
         /// </summary>
         [Input("store")]
         public Input<bool>? Store { get; set; }
+
+        [Input("subFieldSchemas")]
+        private InputList<Inputs.SearchIndexSchemaFieldSchemaSubFieldSchemaGetArgs>? _subFieldSchemas;
+
+        /// <summary>
+        /// The sub-fields of a top-level field whose `FieldType` is `Nested`; required in that case. Only one nesting level is supported. See `SubFieldSchemas` below. Available since v2.4.0.
+        /// 
+        /// &gt; **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `IsArray = true`, `store = true`, a non-empty `Analyzer`, `EnableSortAndAgg = true` and `IsVirtualField = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `Index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+        /// </summary>
+        public InputList<Inputs.SearchIndexSchemaFieldSchemaSubFieldSchemaGetArgs> SubFieldSchemas
+        {
+            get => _subFieldSchemas ?? (_subFieldSchemas = new InputList<Inputs.SearchIndexSchemaFieldSchemaSubFieldSchemaGetArgs>());
+            set => _subFieldSchemas = value;
+        }
+
+        /// <summary>
+        /// The vector settings of a field whose `FieldType` is `Vector`. Required for `Vector` fields and not supported for other field types. See `VectorOptions` below. Available since v2.4.0.
+        /// </summary>
+        [Input("vectorOptions")]
+        public Input<Inputs.SearchIndexSchemaFieldSchemaVectorOptionsGetArgs>? VectorOptions { get; set; }
 
         public SearchIndexSchemaFieldSchemaGetArgs()
         {

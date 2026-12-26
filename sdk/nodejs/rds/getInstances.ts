@@ -54,11 +54,11 @@ export function getInstances(args?: GetInstancesArgs, opts?: pulumi.InvokeOption
  */
 export interface GetInstancesArgs {
     /**
-     * `Standard` for standard access mode and `Safe` for high security access mode.
+     * `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
      */
     connectionMode?: string;
     /**
-     * `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
      */
     dbType?: string;
     /**
@@ -107,16 +107,16 @@ export interface GetInstancesArgs {
  */
 export interface GetInstancesResult {
     /**
-     * `Standard` for standard access mode and `Safe` for high security access mode.
+     * (String) `Standard` for standard access mode and `Safe` for high security access mode.
      */
     readonly connectionMode?: string;
     /**
-     * `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * (String) `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
      */
     readonly dbType?: string;
     readonly enableDetails?: boolean;
     /**
-     * Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
+     * (String) Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
      */
     readonly engine?: string;
     /**
@@ -124,33 +124,33 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of RDS instance IDs.
+     * (List) A list of RDS instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of RDS instances. Each element contains the following attributes:
+     * A list of RDS instances.
      */
     readonly instances: outputs.rds.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of RDS instance names.
+     * (List) A list of RDS instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * Status of the instance.
+     * (String) Status of the instance.
      */
     readonly status?: string;
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * ID of the VPC the instance belongs to.
+     * (String) ID of the VPC the instance belongs to.
      */
     readonly vpcId?: string;
     /**
-     * ID of the vSwitch the instance belongs to.
+     * (String) ID of the vSwitch the instance belongs to.
      */
     readonly vswitchId?: string;
 }
@@ -202,11 +202,11 @@ export function getInstancesOutput(args?: GetInstancesOutputArgs, opts?: pulumi.
  */
 export interface GetInstancesOutputArgs {
     /**
-     * `Standard` for standard access mode and `Safe` for high security access mode.
+     * `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
      */
     connectionMode?: pulumi.Input<string | undefined>;
     /**
-     * `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**

@@ -89,6 +89,10 @@ __all__ = [
     'LoadBalancerInternetInternetArgsDict',
     'LoadBalancerIntranetIntranetArgs',
     'LoadBalancerIntranetIntranetArgsDict',
+    'LoadBalancerNlbListenerArgs',
+    'LoadBalancerNlbListenerArgsDict',
+    'LoadBalancerNlbZoneMappingArgs',
+    'LoadBalancerNlbZoneMappingArgsDict',
 ]
 
 class ApplicationConfigMapMountDescV2ArgsDict(TypedDict):
@@ -1478,7 +1482,8 @@ class ApplicationScalingRuleScalingRuleMetricMetricArgsDict(TypedDict):
     - SLB_RT: The average response time of public network SLB within 15 seconds.
     - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
     - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-      **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+
+    > **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
     """
     slb_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1518,7 +1523,8 @@ class ApplicationScalingRuleScalingRuleMetricMetricArgs:
                - SLB_RT: The average response time of public network SLB within 15 seconds.
                - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
                - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-                 **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+               
+               > **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
         :param pulumi.Input[_builtins.str] slb_id: SLB ID.
         :param pulumi.Input[_builtins.str] slb_log_store: The log store of the Log Service.
         :param pulumi.Input[_builtins.str] slb_project: The project of the Log Service.
@@ -1563,7 +1569,8 @@ class ApplicationScalingRuleScalingRuleMetricMetricArgs:
         - SLB_RT: The average response time of public network SLB within 15 seconds.
         - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
         - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-          **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+
+        > **NOTE:** From version 1.206.0, `metric_type` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -1856,7 +1863,9 @@ class ApplicationScalingRuleScalingRuleTimerScheduleArgsDict(TypedDict):
     min_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     target_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
+    This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+
+    > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
     """
 
 @pulumi.input_type
@@ -1868,7 +1877,9 @@ class ApplicationScalingRuleScalingRuleTimerScheduleArgs:
                  target_replicas: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] at_time: Trigger point in time. When supporting format: minutes, for example: `08:00`.
-        :param pulumi.Input[_builtins.int] target_replicas: This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
+        :param pulumi.Input[_builtins.int] target_replicas: This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+               
+               > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
         """
         if at_time is not None:
             pulumi.set(__self__, "at_time", at_time)
@@ -1913,7 +1924,9 @@ class ApplicationScalingRuleScalingRuleTimerScheduleArgs:
     @pulumi.getter(name="targetReplicas")
     def target_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
+        This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+
+        > **NOTE:** The attribute is valid when the attribute `scaling_rule_type` is `timing`.
         """
         return pulumi.get(self, "target_replicas")
 
@@ -2912,5 +2925,149 @@ class LoadBalancerIntranetIntranetArgs:
     @target_port.setter
     def target_port(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "target_port", value)
+
+
+class LoadBalancerNlbListenerArgsDict(TypedDict):
+    cert_ids: pulumi.Input[_builtins.str]
+    """
+    The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `cert_ids = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `cert_identifier` value has the `<certificate_id>-<region_id>` format.
+
+    > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `target_port` or `cert_ids` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+    """
+    port: pulumi.Input[_builtins.int]
+    """
+    The frontend port of the listener. Valid values: `0` to `65535`.
+    """
+    protocol: pulumi.Input[_builtins.str]
+    """
+    The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+    """
+    target_port: pulumi.Input[_builtins.int]
+    """
+    The backend port of the listener. Valid values: `0` to `65535`.
+    """
+
+@pulumi.input_type
+class LoadBalancerNlbListenerArgs:
+    def __init__(__self__, *,
+                 cert_ids: pulumi.Input[_builtins.str],
+                 port: pulumi.Input[_builtins.int],
+                 protocol: pulumi.Input[_builtins.str],
+                 target_port: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.str] cert_ids: The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `cert_ids = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `cert_identifier` value has the `<certificate_id>-<region_id>` format.
+               
+               > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `target_port` or `cert_ids` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+        :param pulumi.Input[_builtins.int] port: The frontend port of the listener. Valid values: `0` to `65535`.
+        :param pulumi.Input[_builtins.str] protocol: The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+        :param pulumi.Input[_builtins.int] target_port: The backend port of the listener. Valid values: `0` to `65535`.
+        """
+        pulumi.set(__self__, "cert_ids", cert_ids)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "protocol", protocol)
+        pulumi.set(__self__, "target_port", target_port)
+
+    @_builtins.property
+    @pulumi.getter(name="certIds")
+    def cert_ids(self) -> pulumi.Input[_builtins.str]:
+        """
+        The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `cas.ServiceCertificate` and reference its exported global identifier, for example `cert_ids = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `cert_identifier` value has the `<certificate_id>-<region_id>` format.
+
+        > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `target_port` or `cert_ids` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+        """
+        return pulumi.get(self, "cert_ids")
+
+    @cert_ids.setter
+    def cert_ids(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "cert_ids", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[_builtins.int]:
+        """
+        The frontend port of the listener. Valid values: `0` to `65535`.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[_builtins.str]:
+        """
+        The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetPort")
+    def target_port(self) -> pulumi.Input[_builtins.int]:
+        """
+        The backend port of the listener. Valid values: `0` to `65535`.
+        """
+        return pulumi.get(self, "target_port")
+
+    @target_port.setter
+    def target_port(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "target_port", value)
+
+
+class LoadBalancerNlbZoneMappingArgsDict(TypedDict):
+    vswitch_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the vSwitch in the zone.
+
+    > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+    """
+    zone_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the zone.
+    """
+
+@pulumi.input_type
+class LoadBalancerNlbZoneMappingArgs:
+    def __init__(__self__, *,
+                 vswitch_id: pulumi.Input[_builtins.str],
+                 zone_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch in the zone.
+               
+               > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+        :param pulumi.Input[_builtins.str] zone_id: The ID of the zone.
+        """
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the vSwitch in the zone.
+
+        > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @vswitch_id.setter
+    def vswitch_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "vswitch_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the zone.
+        """
+        return pulumi.get(self, "zone_id")
+
+    @zone_id.setter
+    def zone_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "zone_id", value)
 
 

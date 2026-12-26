@@ -57,7 +57,7 @@ class GetTemplateApplicationsResult:
     @pulumi.getter
     def applications(self) -> Sequence['outputs.GetTemplateApplicationsApplicationResult']:
         """
-        A list of Template Applications Entries. Each element contains the following attributes:
+        A list of Template Applications Entries.
         """
         return pulumi.get(self, "applications")
 
@@ -65,7 +65,7 @@ class GetTemplateApplicationsResult:
     @pulumi.getter(name="batchQuotaApplicationId")
     def batch_quota_application_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the quota application batch.
+        (String) The ID of the quota application batch.
         """
         return pulumi.get(self, "batch_quota_application_id")
 
@@ -81,7 +81,7 @@ class GetTemplateApplicationsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Template Applications IDs.
+        (List) A list of Template Applications IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -94,7 +94,7 @@ class GetTemplateApplicationsResult:
     @pulumi.getter(name="productCode")
     def product_code(self) -> Optional[_builtins.str]:
         """
-        Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
+        (String) Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
         """
         return pulumi.get(self, "product_code")
 
@@ -102,7 +102,7 @@ class GetTemplateApplicationsResult:
     @pulumi.getter(name="quotaActionCode")
     def quota_action_code(self) -> Optional[_builtins.str]:
         """
-        The quota ID.
+        (String) The quota ID.
         """
         return pulumi.get(self, "quota_action_code")
 
@@ -110,7 +110,7 @@ class GetTemplateApplicationsResult:
     @pulumi.getter(name="quotaCategory")
     def quota_category(self) -> Optional[_builtins.str]:
         """
-        The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
+        (String) The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
         """
         return pulumi.get(self, "quota_category")
 
@@ -150,31 +150,7 @@ def get_template_applications(batch_quota_application_id: Optional[_builtins.str
     import pulumi_alicloud as alicloud
 
     default = alicloud.resourcemanager.get_accounts(status="CreateSuccess")
-    default_template_applications = alicloud.quotas.TemplateApplications("default",
-        quota_action_code="vpc_whitelist/ha_vip_whitelist",
-        product_code="vpc",
-        quota_category="FlowControl",
-        aliyun_uids=[default.ids[0]],
-        desire_value=float(6),
-        notice_type=0,
-        env_language="zh",
-        reason="example",
-        dimensions=[
-            {
-                "key": "apiName",
-                "value": "GetProductQuotaDimension",
-            },
-            {
-                "key": "apiVersion",
-                "value": "2020-05-10",
-            },
-            {
-                "key": "regionId",
-                "value": "cn-hangzhou",
-            },
-        ])
-    default_get_template_applications = alicloud.quotas.get_template_applications_output(ids=[default_template_applications.id],
-        product_code="vpc",
+    default_get_template_applications = alicloud.quotas.get_template_applications(product_code="vpc",
         quota_action_code="vpc_whitelist/ha_vip_whitelist",
         quota_category="FlowControl")
     pulumi.export("alicloudQuotasTemplateApplicationsExampleId", default_get_template_applications.applications[0].id)
@@ -186,7 +162,10 @@ def get_template_applications(batch_quota_application_id: Optional[_builtins.str
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_code: Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
     :param _builtins.str quota_action_code: The quota ID.
-    :param _builtins.str quota_category: The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+    :param _builtins.str quota_category: The quota type. Supported values:
+           - `CommonQuota`: Common quota.
+           - `FlowControl`: Flow control.
+           - `WhiteListLabel`: Whitelist label.
     """
     __args__ = dict()
     __args__['batchQuotaApplicationId'] = batch_quota_application_id
@@ -226,31 +205,7 @@ def get_template_applications_output(batch_quota_application_id: pulumi.Input[Op
     import pulumi_alicloud as alicloud
 
     default = alicloud.resourcemanager.get_accounts(status="CreateSuccess")
-    default_template_applications = alicloud.quotas.TemplateApplications("default",
-        quota_action_code="vpc_whitelist/ha_vip_whitelist",
-        product_code="vpc",
-        quota_category="FlowControl",
-        aliyun_uids=[default.ids[0]],
-        desire_value=float(6),
-        notice_type=0,
-        env_language="zh",
-        reason="example",
-        dimensions=[
-            {
-                "key": "apiName",
-                "value": "GetProductQuotaDimension",
-            },
-            {
-                "key": "apiVersion",
-                "value": "2020-05-10",
-            },
-            {
-                "key": "regionId",
-                "value": "cn-hangzhou",
-            },
-        ])
-    default_get_template_applications = alicloud.quotas.get_template_applications_output(ids=[default_template_applications.id],
-        product_code="vpc",
+    default_get_template_applications = alicloud.quotas.get_template_applications(product_code="vpc",
         quota_action_code="vpc_whitelist/ha_vip_whitelist",
         quota_category="FlowControl")
     pulumi.export("alicloudQuotasTemplateApplicationsExampleId", default_get_template_applications.applications[0].id)
@@ -262,7 +217,10 @@ def get_template_applications_output(batch_quota_application_id: pulumi.Input[Op
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_code: Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
     :param _builtins.str quota_action_code: The quota ID.
-    :param _builtins.str quota_category: The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+    :param _builtins.str quota_category: The quota type. Supported values:
+           - `CommonQuota`: Common quota.
+           - `FlowControl`: Flow control.
+           - `WhiteListLabel`: Whitelist label.
     """
     __args__ = dict()
     __args__['batchQuotaApplicationId'] = batch_quota_application_id

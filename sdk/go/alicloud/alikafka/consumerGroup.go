@@ -74,7 +74,7 @@ type ConsumerGroup struct {
 
 	// ID of the consumer group.
 	ConsumerId pulumi.StringOutput `pulumi:"consumerId"`
-	// (Available since v1.268.0) The timestamp of when the group was created.
+	// (Int, Available since v1.268.0) The timestamp of when the group was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Field `description` has been deprecated from provider version 1.268.0. New field `remark` instead.
 	//
@@ -82,7 +82,7 @@ type ConsumerGroup struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// ID of the ALIKAFKA Instance that owns the groups.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// (Available since v1.268.0) The region ID.
+	// (String, Available since v1.268.0) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The remark of the resource.
 	Remark pulumi.StringOutput `pulumi:"remark"`
@@ -128,7 +128,7 @@ func GetConsumerGroup(ctx *pulumi.Context,
 type consumerGroupState struct {
 	// ID of the consumer group.
 	ConsumerId *string `pulumi:"consumerId"`
-	// (Available since v1.268.0) The timestamp of when the group was created.
+	// (Int, Available since v1.268.0) The timestamp of when the group was created.
 	CreateTime *int `pulumi:"createTime"`
 	// Field `description` has been deprecated from provider version 1.268.0. New field `remark` instead.
 	//
@@ -136,7 +136,7 @@ type consumerGroupState struct {
 	Description *string `pulumi:"description"`
 	// ID of the ALIKAFKA Instance that owns the groups.
 	InstanceId *string `pulumi:"instanceId"`
-	// (Available since v1.268.0) The region ID.
+	// (String, Available since v1.268.0) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The remark of the resource.
 	Remark *string `pulumi:"remark"`
@@ -147,7 +147,7 @@ type consumerGroupState struct {
 type ConsumerGroupState struct {
 	// ID of the consumer group.
 	ConsumerId pulumi.StringPtrInput
-	// (Available since v1.268.0) The timestamp of when the group was created.
+	// (Int, Available since v1.268.0) The timestamp of when the group was created.
 	CreateTime pulumi.IntPtrInput
 	// Field `description` has been deprecated from provider version 1.268.0. New field `remark` instead.
 	//
@@ -155,7 +155,7 @@ type ConsumerGroupState struct {
 	Description pulumi.StringPtrInput
 	// ID of the ALIKAFKA Instance that owns the groups.
 	InstanceId pulumi.StringPtrInput
-	// (Available since v1.268.0) The region ID.
+	// (String, Available since v1.268.0) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The remark of the resource.
 	Remark pulumi.StringPtrInput
@@ -296,7 +296,7 @@ func (o ConsumerGroupOutput) ConsumerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringOutput { return v.ConsumerId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.268.0) The timestamp of when the group was created.
+// (Int, Available since v1.268.0) The timestamp of when the group was created.
 func (o ConsumerGroupOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -313,7 +313,7 @@ func (o ConsumerGroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.268.0) The region ID.
+// (String, Available since v1.268.0) The region ID.
 func (o ConsumerGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

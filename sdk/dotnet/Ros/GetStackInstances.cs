@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ros
         /// <summary>
         /// This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.145.0+.
+        /// &gt; **NOTE:** Available since v1.145.0.
         /// 
         /// ## Example Usage
         /// 
@@ -28,35 +28,75 @@ namespace Pulumi.AliCloud.Ros
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     var name = config.Get("name") ?? "tf-example-ds";
+        ///     var @this = AliCloud.GetAccount.Invoke();
+        /// 
+        ///     var defaultStackGroup = new AliCloud.Ros.StackGroup("default", new()
+        ///     {
+        ///         StackGroupName = name,
+        ///         TemplateBody = "{\"ROSTemplateFormatVersion\":\"2015-09-01\", \"Parameters\": {\"VpcName\": {\"Type\": \"String\"},\"InstanceType\": {\"Type\": \"String\"}}}",
+        ///         Description = "test for stack groups",
+        ///         Parameters = new[]
+        ///         {
+        ///             new AliCloud.Ros.Inputs.StackGroupParameterArgs
+        ///             {
+        ///                 ParameterKey = "VpcName",
+        ///                 ParameterValue = "VpcName",
+        ///             },
+        ///             new AliCloud.Ros.Inputs.StackGroupParameterArgs
+        ///             {
+        ///                 ParameterKey = "InstanceType",
+        ///                 ParameterValue = "InstanceType",
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     var @default = AliCloud.Ros.GetRegions.Invoke();
+        /// 
+        ///     var defaultStackInstance = new AliCloud.Ros.StackInstance("default", new()
+        ///     {
+        ///         StackInstanceAccountId = @this.Apply(@this =&gt; @this.Apply(getAccountResult =&gt; getAccountResult.Id)),
+        ///         StackGroupName = defaultStackGroup.StackGroupName,
+        ///         StackInstanceRegionId = @default.Apply(@default =&gt; @default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.RegionId)),
+        ///         ParameterOverrides = new[]
+        ///         {
+        ///             new AliCloud.Ros.Inputs.StackInstanceParameterOverrideArgs
+        ///             {
+        ///                 ParameterValue = "VpcName",
+        ///                 ParameterKey = "VpcName",
+        ///             },
+        ///         },
+        ///     });
+        /// 
         ///     var ids = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
+        ///         StackGroupName = defaultStackGroup.StackGroupName,
         ///         Ids = new[]
         ///         {
-        ///             "example_value-1",
-        ///             "example_value-2",
+        ///             defaultStackInstance.Id,
         ///         },
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var status = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
         ///         Status = "CURRENT",
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var regionId = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
-        ///         StackInstanceRegionId = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
+        ///         StackInstanceRegionId = defaultStackInstance.StackInstanceRegionId,
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var accountId = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
-        ///         StackInstanceAccountId = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
+        ///         StackInstanceAccountId = defaultStackInstance.StackInstanceAccountId,
         ///         EnableDetails = true,
         ///     });
         /// 
@@ -76,7 +116,7 @@ namespace Pulumi.AliCloud.Ros
         /// <summary>
         /// This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.145.0+.
+        /// &gt; **NOTE:** Available since v1.145.0.
         /// 
         /// ## Example Usage
         /// 
@@ -90,35 +130,75 @@ namespace Pulumi.AliCloud.Ros
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     var name = config.Get("name") ?? "tf-example-ds";
+        ///     var @this = AliCloud.GetAccount.Invoke();
+        /// 
+        ///     var defaultStackGroup = new AliCloud.Ros.StackGroup("default", new()
+        ///     {
+        ///         StackGroupName = name,
+        ///         TemplateBody = "{\"ROSTemplateFormatVersion\":\"2015-09-01\", \"Parameters\": {\"VpcName\": {\"Type\": \"String\"},\"InstanceType\": {\"Type\": \"String\"}}}",
+        ///         Description = "test for stack groups",
+        ///         Parameters = new[]
+        ///         {
+        ///             new AliCloud.Ros.Inputs.StackGroupParameterArgs
+        ///             {
+        ///                 ParameterKey = "VpcName",
+        ///                 ParameterValue = "VpcName",
+        ///             },
+        ///             new AliCloud.Ros.Inputs.StackGroupParameterArgs
+        ///             {
+        ///                 ParameterKey = "InstanceType",
+        ///                 ParameterValue = "InstanceType",
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     var @default = AliCloud.Ros.GetRegions.Invoke();
+        /// 
+        ///     var defaultStackInstance = new AliCloud.Ros.StackInstance("default", new()
+        ///     {
+        ///         StackInstanceAccountId = @this.Apply(@this =&gt; @this.Apply(getAccountResult =&gt; getAccountResult.Id)),
+        ///         StackGroupName = defaultStackGroup.StackGroupName,
+        ///         StackInstanceRegionId = @default.Apply(@default =&gt; @default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.RegionId)),
+        ///         ParameterOverrides = new[]
+        ///         {
+        ///             new AliCloud.Ros.Inputs.StackInstanceParameterOverrideArgs
+        ///             {
+        ///                 ParameterValue = "VpcName",
+        ///                 ParameterKey = "VpcName",
+        ///             },
+        ///         },
+        ///     });
+        /// 
         ///     var ids = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
+        ///         StackGroupName = defaultStackGroup.StackGroupName,
         ///         Ids = new[]
         ///         {
-        ///             "example_value-1",
-        ///             "example_value-2",
+        ///             defaultStackInstance.Id,
         ///         },
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var status = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
         ///         Status = "CURRENT",
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var regionId = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
-        ///         StackInstanceRegionId = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
+        ///         StackInstanceRegionId = defaultStackInstance.StackInstanceRegionId,
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var accountId = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
-        ///         StackInstanceAccountId = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
+        ///         StackInstanceAccountId = defaultStackInstance.StackInstanceAccountId,
         ///         EnableDetails = true,
         ///     });
         /// 
@@ -138,7 +218,7 @@ namespace Pulumi.AliCloud.Ros
         /// <summary>
         /// This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.145.0+.
+        /// &gt; **NOTE:** Available since v1.145.0.
         /// 
         /// ## Example Usage
         /// 
@@ -152,35 +232,75 @@ namespace Pulumi.AliCloud.Ros
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     var name = config.Get("name") ?? "tf-example-ds";
+        ///     var @this = AliCloud.GetAccount.Invoke();
+        /// 
+        ///     var defaultStackGroup = new AliCloud.Ros.StackGroup("default", new()
+        ///     {
+        ///         StackGroupName = name,
+        ///         TemplateBody = "{\"ROSTemplateFormatVersion\":\"2015-09-01\", \"Parameters\": {\"VpcName\": {\"Type\": \"String\"},\"InstanceType\": {\"Type\": \"String\"}}}",
+        ///         Description = "test for stack groups",
+        ///         Parameters = new[]
+        ///         {
+        ///             new AliCloud.Ros.Inputs.StackGroupParameterArgs
+        ///             {
+        ///                 ParameterKey = "VpcName",
+        ///                 ParameterValue = "VpcName",
+        ///             },
+        ///             new AliCloud.Ros.Inputs.StackGroupParameterArgs
+        ///             {
+        ///                 ParameterKey = "InstanceType",
+        ///                 ParameterValue = "InstanceType",
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     var @default = AliCloud.Ros.GetRegions.Invoke();
+        /// 
+        ///     var defaultStackInstance = new AliCloud.Ros.StackInstance("default", new()
+        ///     {
+        ///         StackInstanceAccountId = @this.Apply(@this =&gt; @this.Apply(getAccountResult =&gt; getAccountResult.Id)),
+        ///         StackGroupName = defaultStackGroup.StackGroupName,
+        ///         StackInstanceRegionId = @default.Apply(@default =&gt; @default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.RegionId)),
+        ///         ParameterOverrides = new[]
+        ///         {
+        ///             new AliCloud.Ros.Inputs.StackInstanceParameterOverrideArgs
+        ///             {
+        ///                 ParameterValue = "VpcName",
+        ///                 ParameterKey = "VpcName",
+        ///             },
+        ///         },
+        ///     });
+        /// 
         ///     var ids = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
+        ///         StackGroupName = defaultStackGroup.StackGroupName,
         ///         Ids = new[]
         ///         {
-        ///             "example_value-1",
-        ///             "example_value-2",
+        ///             defaultStackInstance.Id,
         ///         },
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var status = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
         ///         Status = "CURRENT",
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var regionId = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
-        ///         StackInstanceRegionId = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
+        ///         StackInstanceRegionId = defaultStackInstance.StackInstanceRegionId,
         ///         EnableDetails = true,
         ///     });
         /// 
         ///     var accountId = AliCloud.Ros.GetStackInstances.Invoke(new()
         ///     {
-        ///         StackGroupName = "example_value",
-        ///         StackInstanceAccountId = "example_value",
+        ///         StackGroupName = defaultStackInstance.StackGroupName,
+        ///         StackInstanceAccountId = defaultStackInstance.StackInstanceAccountId,
         ///         EnableDetails = true,
         ///     });
         /// 
@@ -226,7 +346,7 @@ namespace Pulumi.AliCloud.Ros
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The name of the stack group.
+        /// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         [Input("stackGroupName", required: true)]
         public string StackGroupName { get; set; } = null!;
@@ -287,7 +407,7 @@ namespace Pulumi.AliCloud.Ros
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The name of the stack group.
+        /// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         [Input("stackGroupName", required: true)]
         public Input<string> StackGroupName { get; set; } = null!;
@@ -331,11 +451,26 @@ namespace Pulumi.AliCloud.Ros
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// A list of Ros Stack Instances.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetStackInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The name of the stack group.
+        /// </summary>
         public readonly string StackGroupName;
+        /// <summary>
+        /// (String) The account to which the stack instance belongs.
+        /// </summary>
         public readonly string? StackInstanceAccountId;
+        /// <summary>
+        /// (String) The region of the stack instance.
+        /// </summary>
         public readonly string? StackInstanceRegionId;
+        /// <summary>
+        /// (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

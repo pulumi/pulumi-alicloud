@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The ID of the notification policy. This parameter is required when the `NotifyType` parameter is set to `DISPATCH_RULE`.
+        /// (String) The ID of the notification policy. This parameter is required when the `NotifyType` parameter is set to `DISPATCH_RULE`.
         /// </summary>
         public readonly string DispatchRuleId;
         /// <summary>
-        /// The duration of the alert.
+        /// (String) The duration of the alert.
         /// </summary>
         public readonly string Duration;
         /// <summary>
-        /// The alert rule expression that follows the PromQL syntax..
+        /// (String) The alert rule expression that follows the PromQL syntax..
         /// </summary>
         public readonly string Expression;
         /// <summary>
-        /// The ID of the Prometheus Alert Rule.
+        /// (String) The ID of the Prometheus Alert Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,19 +42,19 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPrometheusAlertRulesRuleLabelResult> Labels;
         /// <summary>
-        /// The message of the alert notification.
+        /// (String) The message of the alert notification.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+        /// (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
         /// </summary>
         public readonly string NotifyType;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string PrometheusAlertRuleId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string PrometheusAlertRuleName;
         /// <summary>

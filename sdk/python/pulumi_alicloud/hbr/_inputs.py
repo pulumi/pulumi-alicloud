@@ -39,6 +39,10 @@ __all__ = [
     'ServerBackupPlanDetailArgsDict',
     'GetBackupJobsFilterArgs',
     'GetBackupJobsFilterArgsDict',
+    'GetProtectedResourceSnapshotsTimeoutsArgs',
+    'GetProtectedResourceSnapshotsTimeoutsArgsDict',
+    'GetProtectedResourcesTimeoutsArgs',
+    'GetProtectedResourcesTimeoutsArgsDict',
     'GetServerBackupPlansFilterArgs',
     'GetServerBackupPlansFilterArgsDict',
 ]
@@ -46,7 +50,9 @@ __all__ = [
 class OtsBackupPlanOtsDetailArgsDict(TypedDict):
     table_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The names of the destination tables in the Tablestore instance. **Note:** Required while source_type equals `OTS_TABLE`.
+    The names of the destination tables in the Tablestore instance.
+
+    > **NOTE:** Required while source_type equals `OTS_TABLE`.
     """
 
 @pulumi.input_type
@@ -54,7 +60,9 @@ class OtsBackupPlanOtsDetailArgs:
     def __init__(__self__, *,
                  table_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] table_names: The names of the destination tables in the Tablestore instance. **Note:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] table_names: The names of the destination tables in the Tablestore instance.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         if table_names is not None:
             pulumi.set(__self__, "table_names", table_names)
@@ -63,7 +71,9 @@ class OtsBackupPlanOtsDetailArgs:
     @pulumi.getter(name="tableNames")
     def table_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The names of the destination tables in the Tablestore instance. **Note:** Required while source_type equals `OTS_TABLE`.
+        The names of the destination tables in the Tablestore instance.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "table_names")
 
@@ -75,23 +85,32 @@ class OtsBackupPlanOtsDetailArgs:
 class OtsBackupPlanRuleArgsDict(TypedDict):
     backup_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Backup type. Valid values: `COMPLETE`.
+    The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+
+    > **NOTE:** Required while source_type equals `OTS_TABLE`.
     """
     disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+    Whether to disable the backup task. Valid values: `true`, `false`.
     """
     retention: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Backup retention days, the minimum is 1.
+
+    > **NOTE:** Required while source_type equals `OTS_TABLE`.
     """
     rule_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the backup rule.**Note:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
+    The name of the backup rule.
+
+    > **NOTE:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
     """
     schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+
+    > **NOTE:** Required while source_type equals `OTS_TABLE`.
+
     - `startTime` Backup start time, UNIX time seconds.
     """
 
@@ -104,11 +123,20 @@ class OtsBackupPlanRuleArgs:
                  rule_name: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] backup_type: Backup type. Valid values: `COMPLETE`.
-        :param pulumi.Input[_builtins.bool] disabled: Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+        :param pulumi.Input[_builtins.str] backup_type: The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.bool] disabled: Whether to disable the backup task. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
-        :param pulumi.Input[_builtins.str] rule_name: The name of the backup rule.**Note:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
+        :param pulumi.Input[_builtins.str] rule_name: The name of the backup rule.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+               
+               > **NOTE:** Required while source_type equals `OTS_TABLE`.
+               
                - `startTime` Backup start time, UNIX time seconds.
         """
         if backup_type is not None:
@@ -126,7 +154,9 @@ class OtsBackupPlanRuleArgs:
     @pulumi.getter(name="backupType")
     def backup_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup type. Valid values: `COMPLETE`.
+        The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -138,7 +168,7 @@ class OtsBackupPlanRuleArgs:
     @pulumi.getter
     def disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+        Whether to disable the backup task. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "disabled")
 
@@ -151,6 +181,8 @@ class OtsBackupPlanRuleArgs:
     def retention(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Backup retention days, the minimum is 1.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
         """
         return pulumi.get(self, "retention")
 
@@ -162,7 +194,9 @@ class OtsBackupPlanRuleArgs:
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the backup rule.**Note:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
+        The name of the backup rule.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`. `rule_name` should be unique for the specific user.
         """
         return pulumi.get(self, "rule_name")
 
@@ -175,6 +209,9 @@ class OtsBackupPlanRuleArgs:
     def schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+
+        > **NOTE:** Required while source_type equals `OTS_TABLE`.
+
         - `startTime` Backup start time, UNIX time seconds.
         """
         return pulumi.get(self, "schedule")
@@ -554,7 +591,7 @@ class PolicyRuleArgsDict(TypedDict):
     """
     backup_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+    This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
     """
     data_source_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleDataSourceFilterArgsDict']]]]]
     """
@@ -562,7 +599,7 @@ class PolicyRuleArgsDict(TypedDict):
     """
     immutable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+    Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
     """
     keep_latest_snapshots: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -582,7 +619,7 @@ class PolicyRuleArgsDict(TypedDict):
     """
     rule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Rule ID
+    (String) Rule ID
     """
     schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -616,14 +653,14 @@ class PolicyRuleArgs:
         """
         :param pulumi.Input[_builtins.str] rule_type: Rule Type. Valid values: `BACKUP`, `TRANSITION`, `REPLICATION`, `TAG` and `SECURITY`. The `SECURITY` value is used for immutable backup rules, where backups cannot be deleted until the retention period expires.
         :param pulumi.Input[_builtins.int] archive_days: This parameter is required only when the value of `RuleType` is **TRANSITION. The minimum value is 30, and the Retention-ArchiveDays needs to be greater than or equal to 60
-        :param pulumi.Input[_builtins.str] backup_type: This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+        :param pulumi.Input[_builtins.str] backup_type: This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
         :param pulumi.Input[Sequence[pulumi.Input['PolicyRuleDataSourceFilterArgs']]] data_source_filters: This parameter is required only when the value of RuleType is TAG. See `data_source_filters` below.
-        :param pulumi.Input[_builtins.bool] immutable: Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+        :param pulumi.Input[_builtins.bool] immutable: Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
         :param pulumi.Input[_builtins.int] keep_latest_snapshots: This parameter is required only when `RuleType` is set to `BACKUP`
         :param pulumi.Input[_builtins.str] replication_region_id: Only when the `RuleType` value is
         :param pulumi.Input[_builtins.int] retention: Retention time, in days
         :param pulumi.Input[Sequence[pulumi.Input['PolicyRuleRetentionRuleArgs']]] retention_rules: This parameter is required only when the value of `RuleType` is `TRANSITION`. See `retention_rules` below.
-        :param pulumi.Input[_builtins.str] rule_id: Rule ID
+        :param pulumi.Input[_builtins.str] rule_id: (String) Rule ID
         :param pulumi.Input[_builtins.str] schedule: This parameter is required only if you set the `RuleType` parameter to `BACKUP`. This parameter specifies the backup schedule settings. Format: `I|{startTime}|{interval}`. The system runs the first backup job at a point in time that is specified in the {startTime} parameter and the subsequent backup jobs at an interval that is specified in the {interval} parameter. The system does not run a backup job before the specified point in time. Each backup job, except the first one, starts only after the previous backup job is complete. For example, `I|1631685600|P1D` specifies that the system runs the first backup job at 14:00:00 on September 15, 2021 and the subsequent backup jobs once a day.  - startTime: the time at which the system starts to run a backup job. The time must follow the UNIX time format. Unit: seconds. - interval: the interval at which the system runs a backup job. The interval must follow the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
         :param pulumi.Input[Sequence[pulumi.Input['PolicyRuleTagFilterArgs']]] tag_filters: This parameter is required only when the value of RuleType is TAG. Resource label filtering rules. See `tag_filters` below.
         :param pulumi.Input[_builtins.str] vault_id: Vault ID
@@ -682,7 +719,7 @@ class PolicyRuleArgs:
     @pulumi.getter(name="backupType")
     def backup_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+        This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -706,7 +743,7 @@ class PolicyRuleArgs:
     @pulumi.getter
     def immutable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+        Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
         """
         return pulumi.get(self, "immutable")
 
@@ -766,7 +803,7 @@ class PolicyRuleArgs:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule ID
+        (String) Rule ID
         """
         return pulumi.get(self, "rule_id")
 
@@ -843,7 +880,7 @@ class PolicyRuleDataSourceFilterArgs:
 class PolicyRuleRetentionRuleArgsDict(TypedDict):
     advanced_retention_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+    Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
     """
     retention: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -856,7 +893,7 @@ class PolicyRuleRetentionRuleArgs:
                  advanced_retention_type: pulumi.Input[Optional[_builtins.str]] = None,
                  retention: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] advanced_retention_type: Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+        :param pulumi.Input[_builtins.str] advanced_retention_type: Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
         :param pulumi.Input[_builtins.int] retention: Retention time, in days
         """
         if advanced_retention_type is not None:
@@ -868,7 +905,7 @@ class PolicyRuleRetentionRuleArgs:
     @pulumi.getter(name="advancedRetentionType")
     def advanced_retention_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+        Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
         """
         return pulumi.get(self, "advanced_retention_type")
 
@@ -998,11 +1035,15 @@ class ServerBackupPlanDetailArgsDict(TypedDict):
     """
     destination_region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+    Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+
+    > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
     """
     destination_retention: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+    Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+
+    > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
     """
     disk_id_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -1045,8 +1086,12 @@ class ServerBackupPlanDetailArgs:
         """
         :param pulumi.Input[_builtins.bool] app_consistent: Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] snapshot_group: Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] destination_region_id: Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param pulumi.Input[_builtins.int] destination_retention: Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] destination_region_id: Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.int] destination_retention: Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_id_lists: The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
         :param pulumi.Input[_builtins.bool] do_copy: Whether replicate to another region. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_fs_freeze: Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
@@ -1101,7 +1146,9 @@ class ServerBackupPlanDetailArgs:
     @pulumi.getter(name="destinationRegionId")
     def destination_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "destination_region_id")
 
@@ -1113,7 +1160,9 @@ class ServerBackupPlanDetailArgs:
     @pulumi.getter(name="destinationRetention")
     def destination_retention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "destination_retention")
 
@@ -1267,6 +1316,64 @@ class GetBackupJobsFilterArgs:
     @values.setter
     def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
+
+
+class GetProtectedResourceSnapshotsTimeoutsArgsDict(TypedDict):
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class GetProtectedResourceSnapshotsTimeoutsArgs:
+    def __init__(__self__, *,
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
+
+
+class GetProtectedResourcesTimeoutsArgsDict(TypedDict):
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class GetProtectedResourcesTimeoutsArgs:
+    def __init__(__self__, *,
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
 
 
 class GetServerBackupPlansFilterArgsDict(TypedDict):

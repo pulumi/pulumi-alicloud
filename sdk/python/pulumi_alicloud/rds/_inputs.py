@@ -25,18 +25,24 @@ __all__ = [
     'CustomSystemDiskArgsDict',
     'DbInstanceEndpointNodeItemArgs',
     'DbInstanceEndpointNodeItemArgsDict',
+    'DbInstanceSecurityGroupRuleTimeoutsArgs',
+    'DbInstanceSecurityGroupRuleTimeoutsArgsDict',
     'DdrInstanceParameterArgs',
     'DdrInstanceParameterArgsDict',
     'DdrInstancePgHbaConfArgs',
     'DdrInstancePgHbaConfArgsDict',
     'InstanceBabelfishConfigArgs',
     'InstanceBabelfishConfigArgsDict',
+    'InstanceDbInstanceIpArrayArgs',
+    'InstanceDbInstanceIpArrayArgsDict',
     'InstanceParameterArgs',
     'InstanceParameterArgsDict',
     'InstancePgHbaConfArgs',
     'InstancePgHbaConfArgsDict',
     'InstanceServerlessConfigArgs',
     'InstanceServerlessConfigArgsDict',
+    'PostgresExtensionsTimeoutsArgs',
+    'PostgresExtensionsTimeoutsArgsDict',
     'RdsCloneDbInstanceParameterArgs',
     'RdsCloneDbInstanceParameterArgsDict',
     'RdsCloneDbInstancePgHbaConfArgs',
@@ -318,7 +324,7 @@ class DbInstanceEndpointNodeItemArgsDict(TypedDict):
     """
     weight: pulumi.Input[_builtins.int]
     """
-    The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+    The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
     """
 
 @pulumi.input_type
@@ -328,7 +334,7 @@ class DbInstanceEndpointNodeItemArgs:
                  weight: pulumi.Input[_builtins.int]):
         """
         :param pulumi.Input[_builtins.str] node_id: The ID of the node.
-        :param pulumi.Input[_builtins.int] weight: The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+        :param pulumi.Input[_builtins.int] weight: The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
         """
         pulumi.set(__self__, "node_id", node_id)
         pulumi.set(__self__, "weight", weight)
@@ -349,13 +355,82 @@ class DbInstanceEndpointNodeItemArgs:
     @pulumi.getter
     def weight(self) -> pulumi.Input[_builtins.int]:
         """
-        The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+        The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
         """
         return pulumi.get(self, "weight")
 
     @weight.setter
     def weight(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "weight", value)
+
+
+class DbInstanceSecurityGroupRuleTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class DbInstanceSecurityGroupRuleTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 
 class DdrInstanceParameterArgsDict(TypedDict):
@@ -420,7 +495,7 @@ class DdrInstancePgHbaConfArgsDict(TypedDict):
     """
     priority_id: pulumi.Input[_builtins.int]
     """
-    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
     """
     type: pulumi.Input[_builtins.str]
     """
@@ -459,7 +534,7 @@ class DdrInstancePgHbaConfArgs:
         :param pulumi.Input[_builtins.str] address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param pulumi.Input[_builtins.str] database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param pulumi.Input[_builtins.str] method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param pulumi.Input[_builtins.str] type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -521,7 +596,7 @@ class DdrInstancePgHbaConfArgs:
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> pulumi.Input[_builtins.int]:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -598,7 +673,7 @@ class InstanceBabelfishConfigArgsDict(TypedDict):
     """
     migration_mode: pulumi.Input[_builtins.str]
     """
-    The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+    The migration mode of the instance. Valid values: `multi-db`, `single-db`.
     """
 
 @pulumi.input_type
@@ -612,7 +687,7 @@ class InstanceBabelfishConfigArgs:
         :param pulumi.Input[_builtins.str] babelfish_enabled: specifies whether to enable the Babelfish for the instance. If you set this parameter to **true**, you enable Babelfish for the instance. If you leave this parameter empty, you disable Babelfish for the instance.
         :param pulumi.Input[_builtins.str] master_user_password: The password of the administrator account. The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. It must be 8 to 32 characters in length. The password can contain any of the following characters:! @ # $ % ^ & * () _ + - =
         :param pulumi.Input[_builtins.str] master_username: The name of the administrator account. The name can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It can be up to 63 characters in length and cannot start with pg.
-        :param pulumi.Input[_builtins.str] migration_mode: The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+        :param pulumi.Input[_builtins.str] migration_mode: The migration mode of the instance. Valid values: `multi-db`, `single-db`.
         """
         pulumi.set(__self__, "babelfish_enabled", babelfish_enabled)
         pulumi.set(__self__, "master_user_password", master_user_password)
@@ -659,13 +734,62 @@ class InstanceBabelfishConfigArgs:
     @pulumi.getter(name="migrationMode")
     def migration_mode(self) -> pulumi.Input[_builtins.str]:
         """
-        The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+        The migration mode of the instance. Valid values: `multi-db`, `single-db`.
         """
         return pulumi.get(self, "migration_mode")
 
     @migration_mode.setter
     def migration_mode(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "migration_mode", value)
+
+
+class InstanceDbInstanceIpArrayArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the IP address whitelist group. When a `db_instance_ip_arrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `db_instance_ip_array_name`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+    """
+    security_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `security_ips` attribute continues to accept comma-separated entries.
+    """
+
+@pulumi.input_type
+class InstanceDbInstanceIpArrayArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the IP address whitelist group. When a `db_instance_ip_arrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `db_instance_ip_array_name`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `security_ips` attribute continues to accept comma-separated entries.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if security_ips is not None:
+            pulumi.set(__self__, "security_ips", security_ips)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the IP address whitelist group. When a `db_instance_ip_arrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `db_instance_ip_array_name`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityIps")
+    def security_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `security_ips` attribute continues to accept comma-separated entries.
+        """
+        return pulumi.get(self, "security_ips")
+
+    @security_ips.setter
+    def security_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "security_ips", value)
 
 
 class InstanceParameterArgsDict(TypedDict):
@@ -730,7 +854,7 @@ class InstancePgHbaConfArgsDict(TypedDict):
     """
     priority_id: pulumi.Input[_builtins.int]
     """
-    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
     """
     type: pulumi.Input[_builtins.str]
     """
@@ -747,11 +871,11 @@ class InstancePgHbaConfArgsDict(TypedDict):
     """
     mask: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+    The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
     """
     option: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+    Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
     """
 
 @pulumi.input_type
@@ -769,7 +893,7 @@ class InstancePgHbaConfArgs:
         :param pulumi.Input[_builtins.str] address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param pulumi.Input[_builtins.str] database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param pulumi.Input[_builtins.str] method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param pulumi.Input[_builtins.str] type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -777,8 +901,8 @@ class InstancePgHbaConfArgs:
                
                > **NOTE:** You can set this parameter to hostssl only when SSL encryption is enabled for the instance. For more information, see [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/en/doc-detail/229518.htm).
         :param pulumi.Input[_builtins.str] user: The user that is allowed to access the instance. If you specify multiple users, separate the usernames with commas (,).
-        :param pulumi.Input[_builtins.str] mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
-        :param pulumi.Input[_builtins.str] option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        :param pulumi.Input[_builtins.str] mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
+        :param pulumi.Input[_builtins.str] option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "database", database)
@@ -831,7 +955,7 @@ class InstancePgHbaConfArgs:
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> pulumi.Input[_builtins.int]:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -872,7 +996,7 @@ class InstancePgHbaConfArgs:
     @pulumi.getter
     def mask(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
         """
         return pulumi.get(self, "mask")
 
@@ -884,7 +1008,7 @@ class InstancePgHbaConfArgs:
     @pulumi.getter
     def option(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         return pulumi.get(self, "option")
 
@@ -1022,6 +1146,95 @@ class InstanceServerlessConfigArgs:
         pulumi.set(self, "switch_force", value)
 
 
+class PostgresExtensionsTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class PostgresExtensionsTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 read: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class RdsCloneDbInstanceParameterArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
@@ -1084,7 +1297,7 @@ class RdsCloneDbInstancePgHbaConfArgsDict(TypedDict):
     """
     priority_id: pulumi.Input[_builtins.int]
     """
-    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
     """
     type: pulumi.Input[_builtins.str]
     """
@@ -1101,11 +1314,11 @@ class RdsCloneDbInstancePgHbaConfArgsDict(TypedDict):
     """
     mask: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+    The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
     """
     option: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+    Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
     """
 
 @pulumi.input_type
@@ -1123,7 +1336,7 @@ class RdsCloneDbInstancePgHbaConfArgs:
         :param pulumi.Input[_builtins.str] address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param pulumi.Input[_builtins.str] database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param pulumi.Input[_builtins.str] method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param pulumi.Input[_builtins.str] type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -1131,8 +1344,8 @@ class RdsCloneDbInstancePgHbaConfArgs:
                
                > **NOTE:** You can set this parameter to hostssl only when SSL encryption is enabled for the instance. For more information, see [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/en/doc-detail/229518.htm).
         :param pulumi.Input[_builtins.str] user: The user that is allowed to access the instance. If you specify multiple users, separate the usernames with commas (,).
-        :param pulumi.Input[_builtins.str] mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
-        :param pulumi.Input[_builtins.str] option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        :param pulumi.Input[_builtins.str] mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
+        :param pulumi.Input[_builtins.str] option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "database", database)
@@ -1185,7 +1398,7 @@ class RdsCloneDbInstancePgHbaConfArgs:
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> pulumi.Input[_builtins.int]:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -1226,7 +1439,7 @@ class RdsCloneDbInstancePgHbaConfArgs:
     @pulumi.getter
     def mask(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
         """
         return pulumi.get(self, "mask")
 
@@ -1238,7 +1451,7 @@ class RdsCloneDbInstancePgHbaConfArgs:
     @pulumi.getter
     def option(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         return pulumi.get(self, "option")
 
@@ -1529,7 +1742,7 @@ class RdsUpgradeDbInstancePgHbaConfArgsDict(TypedDict):
     """
     priority_id: pulumi.Input[_builtins.int]
     """
-    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+    The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
     """
     type: pulumi.Input[_builtins.str]
     """
@@ -1546,11 +1759,11 @@ class RdsUpgradeDbInstancePgHbaConfArgsDict(TypedDict):
     """
     mask: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+    The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
     """
     option: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+    Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
     """
 
 @pulumi.input_type
@@ -1568,7 +1781,7 @@ class RdsUpgradeDbInstancePgHbaConfArgs:
         :param pulumi.Input[_builtins.str] address: The IP addresses from which the specified users can access the specified databases. If you set this parameter to 0.0.0.0/0, the specified users are allowed to access the specified databases from all IP addresses.
         :param pulumi.Input[_builtins.str] database: The name of the database that the specified users are allowed to access. If you set this parameter to all, the specified users are allowed to access all databases in the instance. If you specify multiple databases, separate the database names with commas (,).
         :param pulumi.Input[_builtins.str] method: The authentication method of Lightweight Directory Access Protocol (LDAP). Valid values: `trust`, `reject`, `scram-sha-256`, `md5`, `password`, `gss`, `sspi`, `ldap`, `radius`, `cert`, `pam`.
-        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        :param pulumi.Input[_builtins.int] priority_id: The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         :param pulumi.Input[_builtins.str] type: The type of connection to the instance. Valid values:
                * **host**: specifies to verify TCP/IP connections, including SSL connections and non-SSL connections.
                * **hostssl**: specifies to verify only TCP/IP connections that are established over SSL connections.
@@ -1576,8 +1789,8 @@ class RdsUpgradeDbInstancePgHbaConfArgs:
                
                > **NOTE:** You can set this parameter to hostssl only when SSL encryption is enabled for the instance. For more information, see [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://www.alibabacloud.com/help/en/doc-detail/229518.htm).
         :param pulumi.Input[_builtins.str] user: The user that is allowed to access the instance. If you specify multiple users, separate the usernames with commas (,).
-        :param pulumi.Input[_builtins.str] mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
-        :param pulumi.Input[_builtins.str] option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        :param pulumi.Input[_builtins.str] mask: The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
+        :param pulumi.Input[_builtins.str] option: Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "database", database)
@@ -1630,7 +1843,7 @@ class RdsUpgradeDbInstancePgHbaConfArgs:
     @pulumi.getter(name="priorityId")
     def priority_id(self) -> pulumi.Input[_builtins.int]:
         """
-        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+        The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
         """
         return pulumi.get(self, "priority_id")
 
@@ -1671,7 +1884,7 @@ class RdsUpgradeDbInstancePgHbaConfArgs:
     @pulumi.getter
     def mask(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+        The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
         """
         return pulumi.get(self, "mask")
 
@@ -1683,7 +1896,7 @@ class RdsUpgradeDbInstancePgHbaConfArgs:
     @pulumi.getter
     def option(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+        Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
         """
         return pulumi.get(self, "option")
 
@@ -1700,6 +1913,8 @@ class ReadOnlyInstanceParameterArgsDict(TypedDict):
     value: pulumi.Input[_builtins.str]
     """
     The parameter value.
+
+    > **NOTE:** By default (`force_restart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `force_restart` to `true` to apply such parameters, which restarts the instance.
     """
 
 @pulumi.input_type
@@ -1710,6 +1925,8 @@ class ReadOnlyInstanceParameterArgs:
         """
         :param pulumi.Input[_builtins.str] name: The parameter name.
         :param pulumi.Input[_builtins.str] value: The parameter value.
+               
+               > **NOTE:** By default (`force_restart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `force_restart` to `true` to apply such parameters, which restarts the instance.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -1731,6 +1948,8 @@ class ReadOnlyInstanceParameterArgs:
     def value(self) -> pulumi.Input[_builtins.str]:
         """
         The parameter value.
+
+        > **NOTE:** By default (`force_restart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `force_restart` to `true` to apply such parameters, which restarts the instance.
         """
         return pulumi.get(self, "value")
 
@@ -1742,15 +1961,15 @@ class ReadOnlyInstanceParameterArgs:
 class GetCollationTimeZonesCollationTimeZoneArgsDict(TypedDict):
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The code of the instance type.
+    The description.
     """
     standard_time_offset: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+    The offset of the UTC time.
     """
     time_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The time zone that is available for use in ApsaraDB RDS.
+    The time zone.
     """
 
 @pulumi.input_type
@@ -1760,9 +1979,9 @@ class GetCollationTimeZonesCollationTimeZoneArgs:
                  standard_time_offset: pulumi.Input[Optional[_builtins.str]] = None,
                  time_zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] description: The code of the instance type.
-        :param pulumi.Input[_builtins.str] standard_time_offset: The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
-        :param pulumi.Input[_builtins.str] time_zone: The time zone that is available for use in ApsaraDB RDS.
+        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] standard_time_offset: The offset of the UTC time.
+        :param pulumi.Input[_builtins.str] time_zone: The time zone.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -1775,7 +1994,7 @@ class GetCollationTimeZonesCollationTimeZoneArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the instance type.
+        The description.
         """
         return pulumi.get(self, "description")
 
@@ -1787,7 +2006,7 @@ class GetCollationTimeZonesCollationTimeZoneArgs:
     @pulumi.getter(name="standardTimeOffset")
     def standard_time_offset(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+        The offset of the UTC time.
         """
         return pulumi.get(self, "standard_time_offset")
 
@@ -1799,7 +2018,7 @@ class GetCollationTimeZonesCollationTimeZoneArgs:
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time zone that is available for use in ApsaraDB RDS.
+        The time zone.
         """
         return pulumi.get(self, "time_zone")
 

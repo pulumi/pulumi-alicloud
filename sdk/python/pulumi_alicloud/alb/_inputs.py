@@ -105,6 +105,8 @@ __all__ = [
     'RuleRuleConditionResponseStatusCodeConfigArgsDict',
     'RuleRuleConditionSourceIpConfigArgs',
     'RuleRuleConditionSourceIpConfigArgsDict',
+    'ServerGroupAttachmentTimeoutsArgs',
+    'ServerGroupAttachmentTimeoutsArgsDict',
     'ServerGroupConnectionDrainConfigArgs',
     'ServerGroupConnectionDrainConfigArgsDict',
     'ServerGroupHealthCheckConfigArgs',
@@ -122,7 +124,7 @@ __all__ = [
 class AScriptExtAttributeArgsDict(TypedDict):
     attribute_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Key to extend attribute
+    Key to extend attribute. Valid values: `EsDebug`.
     """
     attribute_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -135,7 +137,7 @@ class AScriptExtAttributeArgs:
                  attribute_key: pulumi.Input[Optional[_builtins.str]] = None,
                  attribute_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] attribute_key: Key to extend attribute
+        :param pulumi.Input[_builtins.str] attribute_key: Key to extend attribute. Valid values: `EsDebug`.
         :param pulumi.Input[_builtins.str] attribute_value: The value of the extended attribute
         """
         if attribute_key is not None:
@@ -147,7 +149,7 @@ class AScriptExtAttributeArgs:
     @pulumi.getter(name="attributeKey")
     def attribute_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Key to extend attribute
+        Key to extend attribute. Valid values: `EsDebug`.
         """
         return pulumi.get(self, "attribute_key")
 
@@ -327,7 +329,7 @@ class ListenerAccessLogTracingConfigArgsDict(TypedDict):
     """
     tracing_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Xtrace Type Value Is `Zipkin`.
+    Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
 
     > **NOTE:**  `tracingenabled` valued True When Effective.
     """
@@ -343,7 +345,7 @@ class ListenerAccessLogTracingConfigArgs:
                
                > **NOTE:**  Only Instances outside the Security Group to Access the Log Switch `accesslogenabled` Open, in Order to Set This Parameter to the value `true`.
         :param pulumi.Input[_builtins.int] tracing_sample: Xtrace Sampling Rate. Value: 1~10000. `tracingenabled` valued True When Effective.
-        :param pulumi.Input[_builtins.str] tracing_type: Xtrace Type Value Is `Zipkin`.
+        :param pulumi.Input[_builtins.str] tracing_type: Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
                
                > **NOTE:**  `tracingenabled` valued True When Effective.
         """
@@ -383,7 +385,7 @@ class ListenerAccessLogTracingConfigArgs:
     @pulumi.getter(name="tracingType")
     def tracing_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Xtrace Type Value Is `Zipkin`.
+        Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
 
         > **NOTE:**  `tracingenabled` valued True When Effective.
         """
@@ -450,7 +452,13 @@ class ListenerAclConfigAclRelationArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Current IP Address of the Listened State
+    The current status of the listener. Supported values:
+    - `Provisioning`: Provisioning.
+    - `Running`: Running.
+    - `Configuring`: Configuring.
+    - `Stopped`: Stopped.
+
+    > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
     """
 
 @pulumi.input_type
@@ -460,7 +468,13 @@ class ListenerAclConfigAclRelationArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] acl_id: Snooping Binding of the Access Policy Group ID List.
-        :param pulumi.Input[_builtins.str] status: The Current IP Address of the Listened State
+        :param pulumi.Input[_builtins.str] status: The current status of the listener. Supported values:
+               - `Provisioning`: Provisioning.
+               - `Running`: Running.
+               - `Configuring`: Configuring.
+               - `Stopped`: Stopped.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         """
         if acl_id is not None:
             pulumi.set(__self__, "acl_id", acl_id)
@@ -483,7 +497,13 @@ class ListenerAclConfigAclRelationArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Current IP Address of the Listened State
+        The current status of the listener. Supported values:
+        - `Provisioning`: Provisioning.
+        - `Running`: Running.
+        - `Configuring`: Configuring.
+        - `Stopped`: Stopped.
+
+        > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         """
         return pulumi.get(self, "status")
 
@@ -1108,7 +1128,7 @@ class LoadBalancerDeletionProtectionConfigArgsDict(TypedDict):
     """
     enabled_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+    (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
     """
 
 @pulumi.input_type
@@ -1118,7 +1138,7 @@ class LoadBalancerDeletionProtectionConfigArgs:
                  enabled_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Remove the Protection Status
-        :param pulumi.Input[_builtins.str] enabled_time: Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+        :param pulumi.Input[_builtins.str] enabled_time: (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -1141,7 +1161,7 @@ class LoadBalancerDeletionProtectionConfigArgs:
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+        (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
         """
         return pulumi.get(self, "enabled_time")
 
@@ -1153,7 +1173,7 @@ class LoadBalancerDeletionProtectionConfigArgs:
 class LoadBalancerLoadBalancerBillingConfigArgsDict(TypedDict):
     pay_type: pulumi.Input[_builtins.str]
     """
-    Pay Type
+    Pay Type. Valid values: `PayAsYouGo`.
     """
 
 @pulumi.input_type
@@ -1161,7 +1181,7 @@ class LoadBalancerLoadBalancerBillingConfigArgs:
     def __init__(__self__, *,
                  pay_type: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] pay_type: Pay Type
+        :param pulumi.Input[_builtins.str] pay_type: Pay Type. Valid values: `PayAsYouGo`.
         """
         pulumi.set(__self__, "pay_type", pay_type)
 
@@ -1169,7 +1189,7 @@ class LoadBalancerLoadBalancerBillingConfigArgs:
     @pulumi.getter(name="payType")
     def pay_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Pay Type
+        Pay Type. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "pay_type")
 
@@ -1238,7 +1258,7 @@ class LoadBalancerZoneMappingArgsDict(TypedDict):
     """
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    An IP address of the IPv4 type.
+    (String) An IP address of the IPv4 type.
     """
     allocation_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1246,7 +1266,7 @@ class LoadBalancerZoneMappingArgsDict(TypedDict):
     """
     eip_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the EIP instance.
+    The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
     """
     intranet_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1254,7 +1274,7 @@ class LoadBalancerZoneMappingArgsDict(TypedDict):
     """
     ipv6_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    An IP address of the IPv6 type.
+    (String) An IP address of the IPv6 type.
     """
     load_balancer_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerZoneMappingLoadBalancerAddressArgsDict']]]]]
     """
@@ -1275,11 +1295,11 @@ class LoadBalancerZoneMappingArgs:
         """
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch that corresponds to the zone. Each zone can use only one vSwitch and subnet.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone to which the SLB instance belongs.
-        :param pulumi.Input[_builtins.str] address: An IP address of the IPv4 type.
+        :param pulumi.Input[_builtins.str] address: (String) An IP address of the IPv4 type.
         :param pulumi.Input[_builtins.str] allocation_id: The ID of the EIP instance.
-        :param pulumi.Input[_builtins.str] eip_type: The type of the EIP instance.
+        :param pulumi.Input[_builtins.str] eip_type: The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
         :param pulumi.Input[_builtins.str] intranet_address: IPv4 private network address.
-        :param pulumi.Input[_builtins.str] ipv6_address: An IP address of the IPv6 type.
+        :param pulumi.Input[_builtins.str] ipv6_address: (String) An IP address of the IPv6 type.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingLoadBalancerAddressArgs']]] load_balancer_addresses: The instance address.
         """
         pulumi.set(__self__, "vswitch_id", vswitch_id)
@@ -1325,7 +1345,7 @@ class LoadBalancerZoneMappingArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An IP address of the IPv4 type.
+        (String) An IP address of the IPv4 type.
         """
         return pulumi.get(self, "address")
 
@@ -1349,7 +1369,7 @@ class LoadBalancerZoneMappingArgs:
     @pulumi.getter(name="eipType")
     def eip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the EIP instance.
+        The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
         """
         return pulumi.get(self, "eip_type")
 
@@ -1373,7 +1393,7 @@ class LoadBalancerZoneMappingArgs:
     @pulumi.getter(name="ipv6Address")
     def ipv6_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An IP address of the IPv6 type.
+        (String) An IP address of the IPv6 type.
         """
         return pulumi.get(self, "ipv6_address")
 
@@ -1397,39 +1417,39 @@ class LoadBalancerZoneMappingArgs:
 class LoadBalancerZoneMappingLoadBalancerAddressArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    An IP address of the IPv4 type.
+    (String) An IP address of the IPv4 type.
     """
     allocation_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The elastic IP identifier.
+    (String) The elastic IP identifier.
     """
     eip_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the public EIP. Value:
+    (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
     """
     intranet_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    IPv4 private network address.
+    (String) IPv4 private network address.
     """
     intranet_address_hc_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private network IPv4 address detection status of the application-oriented load balancing instance.
+    (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
     """
     ipv4_local_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+    (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
     """
     ipv6_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    An IP address of the IPv6 type.
+    (String) An IP address of the IPv6 type.
     """
     ipv6_address_hc_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IPv6 address detection status of the application-based load balancing instance.
+    (String) The IPv6 address detection status of the application-based load balancing instance.
     """
     ipv6_local_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+    (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
     """
 
 @pulumi.input_type
@@ -1445,15 +1465,15 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
                  ipv6_address_hc_status: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv6_local_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: An IP address of the IPv4 type.
-        :param pulumi.Input[_builtins.str] allocation_id: The elastic IP identifier.
-        :param pulumi.Input[_builtins.str] eip_type: The type of the public EIP. Value:
-        :param pulumi.Input[_builtins.str] intranet_address: IPv4 private network address.
-        :param pulumi.Input[_builtins.str] intranet_address_hc_status: The private network IPv4 address detection status of the application-oriented load balancing instance.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_local_addresses: IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
-        :param pulumi.Input[_builtins.str] ipv6_address: An IP address of the IPv6 type.
-        :param pulumi.Input[_builtins.str] ipv6_address_hc_status: The IPv6 address detection status of the application-based load balancing instance.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_local_addresses: IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+        :param pulumi.Input[_builtins.str] address: (String) An IP address of the IPv4 type.
+        :param pulumi.Input[_builtins.str] allocation_id: (String) The elastic IP identifier.
+        :param pulumi.Input[_builtins.str] eip_type: (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
+        :param pulumi.Input[_builtins.str] intranet_address: (String) IPv4 private network address.
+        :param pulumi.Input[_builtins.str] intranet_address_hc_status: (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_local_addresses: (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+        :param pulumi.Input[_builtins.str] ipv6_address: (String) An IP address of the IPv6 type.
+        :param pulumi.Input[_builtins.str] ipv6_address_hc_status: (String) The IPv6 address detection status of the application-based load balancing instance.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_local_addresses: (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -1478,7 +1498,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An IP address of the IPv4 type.
+        (String) An IP address of the IPv4 type.
         """
         return pulumi.get(self, "address")
 
@@ -1490,7 +1510,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The elastic IP identifier.
+        (String) The elastic IP identifier.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -1502,7 +1522,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="eipType")
     def eip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the public EIP. Value:
+        (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
         """
         return pulumi.get(self, "eip_type")
 
@@ -1514,7 +1534,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="intranetAddress")
     def intranet_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IPv4 private network address.
+        (String) IPv4 private network address.
         """
         return pulumi.get(self, "intranet_address")
 
@@ -1526,7 +1546,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="intranetAddressHcStatus")
     def intranet_address_hc_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private network IPv4 address detection status of the application-oriented load balancing instance.
+        (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
         """
         return pulumi.get(self, "intranet_address_hc_status")
 
@@ -1538,7 +1558,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="ipv4LocalAddresses")
     def ipv4_local_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+        (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
         """
         return pulumi.get(self, "ipv4_local_addresses")
 
@@ -1550,7 +1570,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="ipv6Address")
     def ipv6_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An IP address of the IPv6 type.
+        (String) An IP address of the IPv6 type.
         """
         return pulumi.get(self, "ipv6_address")
 
@@ -1562,7 +1582,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="ipv6AddressHcStatus")
     def ipv6_address_hc_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IPv6 address detection status of the application-based load balancing instance.
+        (String) The IPv6 address detection status of the application-based load balancing instance.
         """
         return pulumi.get(self, "ipv6_address_hc_status")
 
@@ -1574,7 +1594,7 @@ class LoadBalancerZoneMappingLoadBalancerAddressArgs:
     @pulumi.getter(name="ipv6LocalAddresses")
     def ipv6_local_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+        (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
         """
         return pulumi.get(self, "ipv6_local_addresses")
 
@@ -2251,7 +2271,7 @@ class RuleRuleActionInsertHeaderConfigArgs:
 class RuleRuleActionRedirectConfigArgsDict(TypedDict):
     host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+    The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
     """
     http_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2259,21 +2279,21 @@ class RuleRuleActionRedirectConfigArgsDict(TypedDict):
     """
     path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+    The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+    The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+    The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
 
     > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
     """
     query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+    The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
     """
 
 @pulumi.input_type
@@ -2286,14 +2306,14 @@ class RuleRuleActionRedirectConfigArgs:
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  query: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] host: The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+        :param pulumi.Input[_builtins.str] host: The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
         :param pulumi.Input[_builtins.str] http_code: The redirect method. Valid values: `301`, `302`, `303`, `307`, and `308`.
-        :param pulumi.Input[_builtins.str] path: The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
-        :param pulumi.Input[_builtins.str] port: The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
-        :param pulumi.Input[_builtins.str] protocol: The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+        :param pulumi.Input[_builtins.str] path: The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
+        :param pulumi.Input[_builtins.str] port: The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
+        :param pulumi.Input[_builtins.str] protocol: The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
                
                > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
-        :param pulumi.Input[_builtins.str] query: The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+        :param pulumi.Input[_builtins.str] query: The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
         """
         if host is not None:
             pulumi.set(__self__, "host", host)
@@ -2312,7 +2332,7 @@ class RuleRuleActionRedirectConfigArgs:
     @pulumi.getter
     def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+        The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
         """
         return pulumi.get(self, "host")
 
@@ -2336,7 +2356,7 @@ class RuleRuleActionRedirectConfigArgs:
     @pulumi.getter
     def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+        The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
         """
         return pulumi.get(self, "path")
 
@@ -2348,7 +2368,7 @@ class RuleRuleActionRedirectConfigArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+        The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
         """
         return pulumi.get(self, "port")
 
@@ -2360,7 +2380,7 @@ class RuleRuleActionRedirectConfigArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+        The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
 
         > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
         """
@@ -2374,7 +2394,7 @@ class RuleRuleActionRedirectConfigArgs:
     @pulumi.getter
     def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+        The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
         """
         return pulumi.get(self, "query")
 
@@ -2406,15 +2426,15 @@ class RuleRuleActionRemoveHeaderConfigArgs:
 class RuleRuleActionRewriteConfigArgsDict(TypedDict):
     host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+    The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
     """
     path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+    The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
     """
     query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+    The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
     """
 
 @pulumi.input_type
@@ -2424,9 +2444,9 @@ class RuleRuleActionRewriteConfigArgs:
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  query: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] host: The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
-        :param pulumi.Input[_builtins.str] path: The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
-        :param pulumi.Input[_builtins.str] query: The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+        :param pulumi.Input[_builtins.str] host: The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
+        :param pulumi.Input[_builtins.str] path: The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
+        :param pulumi.Input[_builtins.str] query: The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
         """
         if host is not None:
             pulumi.set(__self__, "host", host)
@@ -2439,7 +2459,7 @@ class RuleRuleActionRewriteConfigArgs:
     @pulumi.getter
     def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+        The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
         """
         return pulumi.get(self, "host")
 
@@ -2451,7 +2471,7 @@ class RuleRuleActionRewriteConfigArgs:
     @pulumi.getter
     def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+        The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
         """
         return pulumi.get(self, "path")
 
@@ -2463,7 +2483,7 @@ class RuleRuleActionRewriteConfigArgs:
     @pulumi.getter
     def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+        The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \\ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
         """
         return pulumi.get(self, "query")
 
@@ -3228,6 +3248,75 @@ class RuleRuleConditionSourceIpConfigArgs:
         pulumi.set(self, "values", value)
 
 
+class ServerGroupAttachmentTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class ServerGroupAttachmentTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class ServerGroupConnectionDrainConfigArgsDict(TypedDict):
     connection_drain_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -3312,15 +3401,15 @@ class ServerGroupHealthCheckConfigArgsDict(TypedDict):
     """
     The domain name that is used for health checks.
 
-    *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+    * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
 
-    *   **Custom Domain Name**: Enter a domain name.
+    * **Custom Domain Name**: Enter a domain name.
 
-    *   The domain name must be 1 to 80 characters in length.
-    *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-    *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-    *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-    *   The domain name cannot start or end with a hyphen (-).
+    * The domain name must be 1 to 80 characters in length.
+    * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+    * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+    * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+    * The domain name cannot start or end with a hyphen (-).
 
     > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
     """
@@ -3328,9 +3417,9 @@ class ServerGroupHealthCheckConfigArgsDict(TypedDict):
     """
     The HTTP version that is used for health checks. Valid values:
 
-    *   **HTTP1.0**
+    * **HTTP1.0**
 
-    *   **HTTP1.1**
+    * **HTTP1.1**
 
     > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
     """
@@ -3346,11 +3435,11 @@ class ServerGroupHealthCheckConfigArgsDict(TypedDict):
     """
     The HTTP method that is used for health checks. Valid values:
 
-    *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+    * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
 
-    *   `POST`: gRPC health checks use the POST method by default.
+    * `POST`: gRPC health checks use the POST method by default.
 
-    *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+    * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
 
     > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
     """
@@ -3423,22 +3512,22 @@ class ServerGroupHealthCheckConfigArgs:
                > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to `true`.
         :param pulumi.Input[_builtins.str] health_check_host: The domain name that is used for health checks.
                
-               *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+               * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
                
-               *   **Custom Domain Name**: Enter a domain name.
+               * **Custom Domain Name**: Enter a domain name.
                
-               *   The domain name must be 1 to 80 characters in length.
-               *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-               *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-               *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-               *   The domain name cannot start or end with a hyphen (-).
+               * The domain name must be 1 to 80 characters in length.
+               * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+               * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+               * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+               * The domain name cannot start or end with a hyphen (-).
                
                > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
         :param pulumi.Input[_builtins.str] health_check_http_version: The HTTP version that is used for health checks. Valid values:
                
-               *   **HTTP1.0**
+               * **HTTP1.0**
                
-               *   **HTTP1.1**
+               * **HTTP1.1**
                
                > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
         :param pulumi.Input[_builtins.int] health_check_interval: The interval at which health checks are performed. Unit: seconds.
@@ -3448,11 +3537,11 @@ class ServerGroupHealthCheckConfigArgs:
                > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to `true`.
         :param pulumi.Input[_builtins.str] health_check_method: The HTTP method that is used for health checks. Valid values:
                
-               *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+               * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
                
-               *   `POST`: gRPC health checks use the POST method by default.
+               * `POST`: gRPC health checks use the POST method by default.
                
-               *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+               * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
                
                > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
         :param pulumi.Input[_builtins.str] health_check_path: The URL that is used for health checks.
@@ -3554,15 +3643,15 @@ class ServerGroupHealthCheckConfigArgs:
         """
         The domain name that is used for health checks.
 
-        *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+        * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
 
-        *   **Custom Domain Name**: Enter a domain name.
+        * **Custom Domain Name**: Enter a domain name.
 
-        *   The domain name must be 1 to 80 characters in length.
-        *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-        *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-        *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-        *   The domain name cannot start or end with a hyphen (-).
+        * The domain name must be 1 to 80 characters in length.
+        * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+        * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+        * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+        * The domain name cannot start or end with a hyphen (-).
 
         > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
         """
@@ -3578,9 +3667,9 @@ class ServerGroupHealthCheckConfigArgs:
         """
         The HTTP version that is used for health checks. Valid values:
 
-        *   **HTTP1.0**
+        * **HTTP1.0**
 
-        *   **HTTP1.1**
+        * **HTTP1.1**
 
         > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
         """
@@ -3612,11 +3701,11 @@ class ServerGroupHealthCheckConfigArgs:
         """
         The HTTP method that is used for health checks. Valid values:
 
-        *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+        * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
 
-        *   `POST`: gRPC health checks use the POST method by default.
+        * `POST`: gRPC health checks use the POST method by default.
 
-        *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+        * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
 
         > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
         """
@@ -3713,9 +3802,9 @@ class ServerGroupServerArgsDict(TypedDict):
     """
     The ID of the backend server. You can specify at most 200 servers in each call.
 
-    *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+    * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
 
-    *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+    * If the server group is of the `Ip` type, set ServerId to IP addresses.
 
     > **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
     """
@@ -3745,7 +3834,7 @@ class ServerGroupServerArgsDict(TypedDict):
     """
     server_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the server group.
+    (String) The ID of the server group.
     """
     server_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3755,14 +3844,15 @@ class ServerGroupServerArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the resource
+    (String) The addition status of the backend server. Value:
     """
     weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
 
     > **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-    **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+
+    > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
     """
 
 @pulumi.input_type
@@ -3780,9 +3870,9 @@ class ServerGroupServerArgs:
         """
         :param pulumi.Input[_builtins.str] server_id: The ID of the backend server. You can specify at most 200 servers in each call.
                
-               *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+               * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
                
-               *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+               * If the server group is of the `Ip` type, set ServerId to IP addresses.
                
                > **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
         :param pulumi.Input[_builtins.str] server_type: The type of the backend server. You can specify at most 200 servers in each call. Default values:
@@ -3797,15 +3887,16 @@ class ServerGroupServerArgs:
                
                > **NOTE:**   This parameter is required if you set `ServerType` to `Ecs`, `Eni`, `Eci`, or `Ip`. You do not need to set this parameter if `ServerType` is set to `Fc`.
         :param pulumi.Input[_builtins.bool] remote_ip_enabled: Specifies whether to enable the remote IP feature. You can specify at most 200 servers in each call. Default values:
-        :param pulumi.Input[_builtins.str] server_group_id: The ID of the server group.
+        :param pulumi.Input[_builtins.str] server_group_id: (String) The ID of the server group.
         :param pulumi.Input[_builtins.str] server_ip: The IP address of the backend server. You can specify at most 200 servers in each call.
                
                > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The addition status of the backend server. Value:
         :param pulumi.Input[_builtins.int] weight: The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
                
                > **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-               **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+               
+               > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
         """
         pulumi.set(__self__, "server_id", server_id)
         pulumi.set(__self__, "server_type", server_type)
@@ -3830,9 +3921,9 @@ class ServerGroupServerArgs:
         """
         The ID of the backend server. You can specify at most 200 servers in each call.
 
-        *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+        * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
 
-        *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+        * If the server group is of the `Ip` type, set ServerId to IP addresses.
 
         > **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
         """
@@ -3902,7 +3993,7 @@ class ServerGroupServerArgs:
     @pulumi.getter(name="serverGroupId")
     def server_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server group.
+        (String) The ID of the server group.
         """
         return pulumi.get(self, "server_group_id")
 
@@ -3928,7 +4019,7 @@ class ServerGroupServerArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The addition status of the backend server. Value:
         """
         return pulumi.get(self, "status")
 
@@ -3943,7 +4034,8 @@ class ServerGroupServerArgs:
         The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
 
         > **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-        **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+
+        > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
         """
         return pulumi.get(self, "weight")
 
@@ -3957,9 +4049,9 @@ class ServerGroupSlowStartConfigArgsDict(TypedDict):
     """
     The duration of a slow start.
 
-    Valid values: 30 to 900.
+    Valid values: `30` to `900`.
 
-    Default value: 30.
+    Default value: `30`.
     """
     slow_start_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -3974,9 +4066,9 @@ class ServerGroupSlowStartConfigArgs:
         """
         :param pulumi.Input[_builtins.int] slow_start_duration: The duration of a slow start.
                
-               Valid values: 30 to 900.
+               Valid values: `30` to `900`.
                
-               Default value: 30.
+               Default value: `30`.
         :param pulumi.Input[_builtins.bool] slow_start_enabled: Indicates whether slow starts are enabled. Valid values:
         """
         if slow_start_duration is not None:
@@ -3990,9 +4082,9 @@ class ServerGroupSlowStartConfigArgs:
         """
         The duration of a slow start.
 
-        Valid values: 30 to 900.
+        Valid values: `30` to `900`.
 
-        Default value: 30.
+        Default value: `30`.
         """
         return pulumi.get(self, "slow_start_duration")
 
@@ -4040,11 +4132,11 @@ class ServerGroupStickySessionConfigArgsDict(TypedDict):
     """
     The method that is used to handle a cookie. Valid values:
 
-    *   `Insert`: inserts a cookie.
+    * `Insert`: inserts a cookie.
 
     ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
 
-    *   `Server`: rewrites a cookie.
+    * `Server`: rewrites a cookie.
 
     When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
 
@@ -4074,11 +4166,11 @@ class ServerGroupStickySessionConfigArgs:
         :param pulumi.Input[_builtins.bool] sticky_session_enabled: Specifies whether to enable session persistence. Valid values:
         :param pulumi.Input[_builtins.str] sticky_session_type: The method that is used to handle a cookie. Valid values:
                
-               *   `Insert`: inserts a cookie.
+               * `Insert`: inserts a cookie.
                
                ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
                
-               *   `Server`: rewrites a cookie.
+               * `Server`: rewrites a cookie.
                
                When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
                
@@ -4145,11 +4237,11 @@ class ServerGroupStickySessionConfigArgs:
         """
         The method that is used to handle a cookie. Valid values:
 
-        *   `Insert`: inserts a cookie.
+        * `Insert`: inserts a cookie.
 
         ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
 
-        *   `Server`: rewrites a cookie.
+        * `Server`: rewrites a cookie.
 
         When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
 
@@ -4165,7 +4257,7 @@ class ServerGroupStickySessionConfigArgs:
 class ServerGroupUchConfigArgsDict(TypedDict):
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The parameter type. Only QueryString can be filled.
+    The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4178,7 +4270,7 @@ class ServerGroupUchConfigArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: The parameter type. Only QueryString can be filled.
+        :param pulumi.Input[_builtins.str] type: The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
         :param pulumi.Input[_builtins.str] value: Consistency hash parameter value
         """
         if type is not None:
@@ -4190,7 +4282,7 @@ class ServerGroupUchConfigArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The parameter type. Only QueryString can be filled.
+        The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
         """
         return pulumi.get(self, "type")
 

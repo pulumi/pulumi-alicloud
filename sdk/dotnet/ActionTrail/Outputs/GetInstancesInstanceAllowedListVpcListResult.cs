@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetInstancesInstanceAllowedListVpcListResult
     {
         /// <summary>
-        /// The allowed ip list of the internet_list.
+        /// (List) The allowed ip list of the `InternetList`.
         /// </summary>
         public readonly ImmutableArray<string> AllowedIpLists;
         /// <summary>
-        /// The port range of the internet_list.
+        /// (String) The port range of the `InternetList`.
         /// </summary>
         public readonly string PortRange;
 

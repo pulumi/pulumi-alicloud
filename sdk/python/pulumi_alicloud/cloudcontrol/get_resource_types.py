@@ -56,7 +56,7 @@ class GetResourceTypesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Resource Type IDs.
+        (List) A list of Resource Type IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -69,7 +69,7 @@ class GetResourceTypesResult:
     @pulumi.getter
     def product(self) -> _builtins.str:
         """
-        Product Code.
+        (String) Product Code.
         """
         return pulumi.get(self, "product")
 
@@ -77,7 +77,7 @@ class GetResourceTypesResult:
     @pulumi.getter
     def types(self) -> Sequence['outputs.GetResourceTypesTypeResult']:
         """
-        A list of Resource Type Entries. Each element contains the following attributes:
+        A list of Resource Type Entries.
         """
         return pulumi.get(self, "types")
 

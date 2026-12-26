@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterVpnAttachmentsAttachmentResult
     {
         /// <summary>
-        /// Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+        /// (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
         /// </summary>
         public readonly bool AutoPublishRouteEnabled;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// (Available since v1.245.0) The billing method of the VPN attachment.
+        /// (String, Available since v1.245.0) The billing method of the VPN attachment.
         /// </summary>
         public readonly string ChargeType;
         /// <summary>
-        /// The time when the VPN connection was created.
+        /// (String) The time when the VPN connection was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type of resource attached to the transit router.
+        /// (String) The type of resource attached to the transit router.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The description of the IPsec-VPN connection.
+        /// (String) The description of the IPsec-VPN connection.
         /// </summary>
         public readonly string TransitRouterAttachmentDescription;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterAttachmentId;
         /// <summary>
-        /// The name of the VPN attachment.
+        /// (String) The name of the VPN attachment.
         /// </summary>
         public readonly string TransitRouterAttachmentName;
         /// <summary>
@@ -62,11 +62,11 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterId;
         /// <summary>
-        /// The ID of the IPsec-VPN attachment.
+        /// (String) The ID of the IPsec-VPN attachment.
         /// </summary>
         public readonly string VpnId;
         /// <summary>
-        /// The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+        /// (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
         /// </summary>
         public readonly int VpnOwnerId;
         /// <summary>

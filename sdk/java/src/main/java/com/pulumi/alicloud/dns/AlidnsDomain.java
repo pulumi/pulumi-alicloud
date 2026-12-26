@@ -81,28 +81,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dns/alidnsDomain:AlidnsDomain")
 public class AlidnsDomain extends com.pulumi.resources.CustomResource {
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      * 
      */
     @Export(name="dnsServers", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> dnsServers;
 
     /**
-     * @return A list of the dns server name.
+     * @return (Set) A list of the dns server name.
      * 
      */
     public Output<List<String>> dnsServers() {
         return this.dnsServers;
     }
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Export(name="domainId", refs={String.class}, tree="[0]")
     private Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Output<String> domainId() {
@@ -137,14 +137,14 @@ public class AlidnsDomain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.groupId);
     }
     /**
-     * Domain name group name.
+     * (String) Domain name group name.
      * 
      */
     @Export(name="groupName", refs={String.class}, tree="[0]")
     private Output<String> groupName;
 
     /**
-     * @return Domain name group name.
+     * @return (String) Domain name group name.
      * 
      */
     public Output<String> groupName() {
@@ -165,14 +165,14 @@ public class AlidnsDomain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.lang);
     }
     /**
-     * Only return punycode codes for Chinese domain names.
+     * (String) Only return punycode codes for Chinese domain names.
      * 
      */
     @Export(name="punyCode", refs={String.class}, tree="[0]")
     private Output<String> punyCode;
 
     /**
-     * @return Only return punycode codes for Chinese domain names.
+     * @return (String) Only return punycode codes for Chinese domain names.
      * 
      */
     public Output<String> punyCode() {

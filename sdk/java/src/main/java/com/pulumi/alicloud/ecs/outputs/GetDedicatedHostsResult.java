@@ -17,22 +17,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDedicatedHostsResult {
     /**
-     * @return ID of the ECS Dedicated Host.
+     * @return (String) ID of the ECS Dedicated Host.
      * 
      */
     private @Nullable String dedicatedHostId;
     /**
-     * @return The name of the dedicated host.
+     * @return (String) The name of the dedicated host.
      * 
      */
     private @Nullable String dedicatedHostName;
     /**
-     * @return The type of the dedicated host.
+     * @return (String) The type of the dedicated host.
      * 
      */
     private @Nullable String dedicatedHostType;
     /**
-     * @return A list of ECS Dedicated Hosts. Each element contains the following attributes:
+     * @return A list of ECS Dedicated Hosts.
      * 
      */
     private List<GetDedicatedHostsHost> hosts;
@@ -44,61 +44,61 @@ public final class GetDedicatedHostsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ECS Dedicated Host names.
+     * @return (List) A list of ECS Dedicated Host names.
      * 
      */
     private List<String> names;
     /**
-     * @return (Available since v1.123.1) The operation_locks. contains the following attribute:
+     * @return (Available since v1.123.1) The `operationLocks`.
      * 
      */
     private @Nullable List<GetDedicatedHostsOperationLock> operationLocks;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group to which the dedicated host belongs.
+     * @return (String) The ID of the resource group to which the dedicated host belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The service status of the dedicated host.
+     * @return (String) The service status of the dedicated host.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The tags of the dedicated host.
+     * @return (Map) The tags of the dedicated host.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The zone id of the dedicated host.
+     * @return (String) The zone id of the dedicated host.
      * 
      */
     private @Nullable String zoneId;
 
     private GetDedicatedHostsResult() {}
     /**
-     * @return ID of the ECS Dedicated Host.
+     * @return (String) ID of the ECS Dedicated Host.
      * 
      */
     public Optional<String> dedicatedHostId() {
         return Optional.ofNullable(this.dedicatedHostId);
     }
     /**
-     * @return The name of the dedicated host.
+     * @return (String) The name of the dedicated host.
      * 
      */
     public Optional<String> dedicatedHostName() {
         return Optional.ofNullable(this.dedicatedHostName);
     }
     /**
-     * @return The type of the dedicated host.
+     * @return (String) The type of the dedicated host.
      * 
      */
     public Optional<String> dedicatedHostType() {
         return Optional.ofNullable(this.dedicatedHostType);
     }
     /**
-     * @return A list of ECS Dedicated Hosts. Each element contains the following attributes:
+     * @return A list of ECS Dedicated Hosts.
      * 
      */
     public List<GetDedicatedHostsHost> hosts() {
@@ -118,14 +118,14 @@ public final class GetDedicatedHostsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ECS Dedicated Host names.
+     * @return (List) A list of ECS Dedicated Host names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return (Available since v1.123.1) The operation_locks. contains the following attribute:
+     * @return (Available since v1.123.1) The `operationLocks`.
      * 
      */
     public List<GetDedicatedHostsOperationLock> operationLocks() {
@@ -135,28 +135,28 @@ public final class GetDedicatedHostsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group to which the dedicated host belongs.
+     * @return (String) The ID of the resource group to which the dedicated host belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The service status of the dedicated host.
+     * @return (String) The service status of the dedicated host.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The tags of the dedicated host.
+     * @return (Map) The tags of the dedicated host.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The zone id of the dedicated host.
+     * @return (String) The zone id of the dedicated host.
      * 
      */
     public Optional<String> zoneId() {

@@ -18,14 +18,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
     public static final ClickHouseEnterpriseDbClusterEndpointArgs Empty = new ClickHouseEnterpriseDbClusterEndpointArgs();
 
     /**
-     * The computing group ID.
+     * (String) The computing group ID.
      * 
      */
     @Import(name="computingGroupId")
     private @Nullable Output<String> computingGroupId;
 
     /**
-     * @return The computing group ID.
+     * @return (String) The computing group ID.
      * 
      */
     public Optional<Output<String>> computingGroupId() {
@@ -33,14 +33,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
     }
 
     /**
-     * The instance connection string.
+     * (String) The instance connection string.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return The instance connection string.
+     * @return (String) The instance connection string.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -48,14 +48,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
     }
 
     /**
-     * The endpoint name.
+     * (String) The endpoint name.
      * 
      */
     @Import(name="endpointName")
     private @Nullable Output<String> endpointName;
 
     /**
-     * @return The endpoint name.
+     * @return (String) The endpoint name.
      * 
      */
     public Optional<Output<String>> endpointName() {
@@ -63,14 +63,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
     }
 
     /**
-     * The IP address.
+     * (String) The IP address.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The IP address.
+     * @return (String) The IP address.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -78,14 +78,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
     }
 
     /**
-     * The network type of the connection string.
+     * (String) The network type of the connection string.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The network type of the connection string.
+     * @return (String) The network type of the connection string.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -108,14 +108,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
     }
 
     /**
-     * The instance status.
+     * (String) Status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance status.
+     * @return (String) Status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -138,14 +138,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
     }
 
     /**
-     * The VPC instance ID.
+     * (String) The VPC instance ID.
      * 
      */
     @Import(name="vpcInstanceId")
     private @Nullable Output<String> vpcInstanceId;
 
     /**
-     * @return The VPC instance ID.
+     * @return (String) The VPC instance ID.
      * 
      */
     public Optional<Output<String>> vpcInstanceId() {
@@ -201,7 +201,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param computingGroupId The computing group ID.
+         * @param computingGroupId (String) The computing group ID.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param computingGroupId The computing group ID.
+         * @param computingGroupId (String) The computing group ID.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param connectionString The instance connection string.
+         * @param connectionString (String) The instance connection string.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param connectionString The instance connection string.
+         * @param connectionString (String) The instance connection string.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param endpointName The endpoint name.
+         * @param endpointName (String) The endpoint name.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param endpointName The endpoint name.
+         * @param endpointName (String) The endpoint name.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param ipAddress The IP address.
+         * @param ipAddress (String) The IP address.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param ipAddress The IP address.
+         * @param ipAddress (String) The IP address.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param netType The network type of the connection string.
+         * @param netType (String) The network type of the connection string.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param netType The network type of the connection string.
+         * @param netType (String) The network type of the connection string.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) Status.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) Status.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param vpcInstanceId The VPC instance ID.
+         * @param vpcInstanceId (String) The VPC instance ID.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointArgs extends com.pulumi.
         }
 
         /**
-         * @param vpcInstanceId The VPC instance ID.
+         * @param vpcInstanceId (String) The VPC instance ID.
          * 
          * @return builder
          * 

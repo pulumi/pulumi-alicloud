@@ -41,7 +41,7 @@ public final class TransportLayerApplicationRule {
      */
     private String protocol;
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     private @Nullable Integer ruleId;
@@ -98,7 +98,7 @@ public final class TransportLayerApplicationRule {
         return this.protocol;
     }
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     public Optional<Integer> ruleId() {

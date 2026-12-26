@@ -126,7 +126,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string?> Entry { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Only exported when `Entry` is set. When `Entries` is set, the status of each entry is exported in its `Entries` block.
+        /// (String) The status of the resource. Only exported when `Entry` is set. When `Entries` is set, the status of each entry is exported in its `Entries` block.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -248,7 +248,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? Entry { get; set; }
 
         /// <summary>
-        /// The status of the resource. Only exported when `Entry` is set. When `Entries` is set, the status of each entry is exported in its `Entries` block.
+        /// (String) The status of the resource. Only exported when `Entry` is set. When `Entries` is set, the status of each entry is exported in its `Entries` block.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

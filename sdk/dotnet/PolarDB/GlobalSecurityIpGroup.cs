@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> GlobalIpList { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the IP whitelist template.
+        /// (String) The region ID of the IP whitelist template.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? GlobalIpList { get; set; }
 
         /// <summary>
-        /// The region ID of the IP whitelist template.
+        /// (String) The region ID of the IP whitelist template.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

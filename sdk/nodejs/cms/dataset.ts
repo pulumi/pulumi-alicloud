@@ -91,7 +91,7 @@ export class Dataset extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -103,15 +103,15 @@ export class Dataset extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The schema definition of the dataset, in JSON format.
+     * The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
      */
     declare public readonly schema: pulumi.Output<string>;
     /**
-     * The last modified time of the resource.
+     * (String) The last modified time of the resource.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
     /**
@@ -168,7 +168,7 @@ export class Dataset extends pulumi.CustomResource {
  */
 export interface DatasetState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -180,15 +180,15 @@ export interface DatasetState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The schema definition of the dataset, in JSON format.
+     * The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
      */
     schema?: pulumi.Input<string | undefined>;
     /**
-     * The last modified time of the resource.
+     * (String) The last modified time of the resource.
      */
     updateTime?: pulumi.Input<string | undefined>;
     /**
@@ -210,7 +210,7 @@ export interface DatasetArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The schema definition of the dataset, in JSON format.
+     * The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
      */
     schema: pulumi.Input<string>;
     /**

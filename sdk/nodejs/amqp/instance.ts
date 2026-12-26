@@ -147,9 +147,11 @@ import * as utilities from "../utilities";
  *
  * ### Deleting `alicloud.amqp.Instance` or removing it from your configuration
  *
- * The `alicloud.amqp.Instance` resource allows you to manage  `paymentType = "PayAsYouGo"`  instance, but Terraform cannot destroy it.
- * Deleting the subscription resource or removing it from your configuration will remove it from your state file and management, but will not destroy the Instance.
- * You can resume managing the subscription instance via the AlibabaCloud Console.
+ * This resource supports destroying both post-paid and subscription instances. Post-paid instances (`paymentType = "PayAsYouGo"`, including Serverless instances) are released through the `amqp-open DeleteInstance` API, and subscription (`paymentType = "Subscription"`) instances are unsubscribed through the BSS `RefundInstance` API. Deleting the resource or removing it from your configuration removes it from your state file and releases the instance; Terraform waits until the instance no longer exists before completing.
+ *
+ * > **NOTE:** To keep the instance managed outside of Terraform without releasing it, use `lifecycle { preventDestroy = true }` or `terraform state rm` instead of removing the resource block; simply removing the block releases the instance.
+ *
+ * > **NOTE:** Unsubscribing a subscription instance is subject to BSS business rules (for example, an existing refunding order blocks a new refund) and may take longer than the default `delete` timeout (5 minutes, of which 3 minutes are a fixed initial delay before polling). If the refund is slow to take effect, raise `timeouts { delete = ... }` accordingly. Destroy is idempotent: re-running destroy after the instance is already released or the refund order already exists succeeds without error.
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
  *
@@ -209,7 +211,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * The time when the order was created. Unix timestamp, to millisecond level.
+     * (String) The time when the order was created. Unix timestamp, to millisecond level.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -230,11 +232,6 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly instanceName: pulumi.Output<string>;
     /**
      * Instance type. Valid values:
-     * - professional: professional Edition
-     * - enterprise: enterprise Edition
-     * - vip: Platinum Edition.
-     * - serverless: Serverless Edition.
-     * > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
@@ -259,14 +256,14 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly maxTps: pulumi.Output<string>;
     /**
      * This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-     * - Upgrade: Upgrade
-     * - Downgrade: Downgrading.
+     * - `Upgrade`: Upgrade
+     * - `Downgrade`: Downgrading.
      */
     declare public readonly modifyType: pulumi.Output<string | undefined>;
     /**
      * The Payment type. Valid value:
-     * - Subscription: Pre-paid.
-     * - PayAsYouGo: Post-paid, and for serverless Edition.
+     * - `Subscription`: Pre-paid.
+     * - `PayAsYouGo`: Post-paid, and for serverless Edition.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -274,7 +271,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * Prepaid cycle units. Value: Month, Year.
+     * Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
      */
     declare public readonly periodCycle: pulumi.Output<string | undefined>;
     /**
@@ -290,15 +287,17 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly renewalDuration: pulumi.Output<number>;
     /**
-     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
      */
     declare public readonly renewalDurationUnit: pulumi.Output<string>;
     /**
-     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
      */
     declare public readonly renewalStatus: pulumi.Output<string>;
     /**
-     * The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+     * The ID of the security group.
+     *
+     * > **NOTE:** From version 1.274.0, `securityGroupId` is required.
      */
     declare public readonly securityGroupId: pulumi.Output<string | undefined>;
     /**
@@ -310,7 +309,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly serverlessSwitch: pulumi.Output<boolean>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -334,11 +333,15 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly tracingStorageTime: pulumi.Output<number>;
     /**
-     * The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+     * The ID of the VPC.
+     *
+     * > **NOTE:** From version 1.274.0, `vpcId` is required.
      */
     declare public readonly vpcId: pulumi.Output<string | undefined>;
     /**
-     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+     *
+     * > **NOTE:** From version 1.274.0, `vswitchIds` is required.
      */
     declare public readonly vswitchIds: pulumi.Output<string[] | undefined>;
 
@@ -443,7 +446,7 @@ export interface InstanceState {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The time when the order was created. Unix timestamp, to millisecond level.
+     * (String) The time when the order was created. Unix timestamp, to millisecond level.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -464,11 +467,6 @@ export interface InstanceState {
     instanceName?: pulumi.Input<string | undefined>;
     /**
      * Instance type. Valid values:
-     * - professional: professional Edition
-     * - enterprise: enterprise Edition
-     * - vip: Platinum Edition.
-     * - serverless: Serverless Edition.
-     * > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -493,14 +491,14 @@ export interface InstanceState {
     maxTps?: pulumi.Input<string | undefined>;
     /**
      * This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-     * - Upgrade: Upgrade
-     * - Downgrade: Downgrading.
+     * - `Upgrade`: Upgrade
+     * - `Downgrade`: Downgrading.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
      * The Payment type. Valid value:
-     * - Subscription: Pre-paid.
-     * - PayAsYouGo: Post-paid, and for serverless Edition.
+     * - `Subscription`: Pre-paid.
+     * - `PayAsYouGo`: Post-paid, and for serverless Edition.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -508,7 +506,7 @@ export interface InstanceState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Prepaid cycle units. Value: Month, Year.
+     * Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
      */
     periodCycle?: pulumi.Input<string | undefined>;
     /**
@@ -524,15 +522,17 @@ export interface InstanceState {
      */
     renewalDuration?: pulumi.Input<number | undefined>;
     /**
-     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
      */
     renewalDurationUnit?: pulumi.Input<string | undefined>;
     /**
-     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+     * The ID of the security group.
+     *
+     * > **NOTE:** From version 1.274.0, `securityGroupId` is required.
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -544,7 +544,7 @@ export interface InstanceState {
      */
     serverlessSwitch?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -568,11 +568,15 @@ export interface InstanceState {
      */
     tracingStorageTime?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+     * The ID of the VPC.
+     *
+     * > **NOTE:** From version 1.274.0, `vpcId` is required.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+     *
+     * > **NOTE:** From version 1.274.0, `vswitchIds` is required.
      */
     vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -607,11 +611,6 @@ export interface InstanceArgs {
     instanceName?: pulumi.Input<string | undefined>;
     /**
      * Instance type. Valid values:
-     * - professional: professional Edition
-     * - enterprise: enterprise Edition
-     * - vip: Platinum Edition.
-     * - serverless: Serverless Edition.
-     * > **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = "PayAsYouGo"` and choose `serverlessChargeType = "onDemand"` or `serverlessChargeType = "provisioned"`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -636,14 +635,14 @@ export interface InstanceArgs {
     maxTps?: pulumi.Input<string | undefined>;
     /**
      * This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-     * - Upgrade: Upgrade
-     * - Downgrade: Downgrading.
+     * - `Upgrade`: Upgrade
+     * - `Downgrade`: Downgrading.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
      * The Payment type. Valid value:
-     * - Subscription: Pre-paid.
-     * - PayAsYouGo: Post-paid, and for serverless Edition.
+     * - `Subscription`: Pre-paid.
+     * - `PayAsYouGo`: Post-paid, and for serverless Edition.
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -651,7 +650,7 @@ export interface InstanceArgs {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Prepaid cycle units. Value: Month, Year.
+     * Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
      */
     periodCycle?: pulumi.Input<string | undefined>;
     /**
@@ -667,15 +666,17 @@ export interface InstanceArgs {
      */
     renewalDuration?: pulumi.Input<number | undefined>;
     /**
-     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
      */
     renewalDurationUnit?: pulumi.Input<string | undefined>;
     /**
-     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+     * The ID of the security group.
+     *
+     * > **NOTE:** From version 1.274.0, `securityGroupId` is required.
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -707,11 +708,15 @@ export interface InstanceArgs {
      */
     tracingStorageTime?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+     * The ID of the VPC.
+     *
+     * > **NOTE:** From version 1.274.0, `vpcId` is required.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+     *
+     * > **NOTE:** From version 1.274.0, `vswitchIds` is required.
      */
     vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

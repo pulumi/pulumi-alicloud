@@ -26,12 +26,12 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfiguration {
     /**
-     * @return Template Annotations.
+     * @return (Map) Template Annotations.
      * 
      */
     private List<GetAlertsAlertConfigurationAnnotation> annotations;
     /**
-     * @return Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+     * @return (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
      * 
      */
     private Boolean autoAnnotation;
@@ -41,7 +41,7 @@ public final class GetAlertsAlertConfiguration {
      */
     private GetAlertsAlertConfigurationConditionConfiguration conditionConfiguration;
     /**
-     * @return The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+     * @return (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
      * 
      */
     private String dashboard;
@@ -61,17 +61,17 @@ public final class GetAlertsAlertConfiguration {
      */
     private List<GetAlertsAlertConfigurationLabel> labels;
     /**
-     * @return Second-level timestamp representing the temporary shutdown deadline.
+     * @return (Int) Second-level timestamp representing the temporary shutdown deadline.
      * 
      */
     private Integer muteUntil;
     /**
-     * @return Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+     * @return (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
      * 
      */
     private Boolean noDataFire;
     /**
-     * @return Alarm severity when no data triggers an alarm.
+     * @return (Int) Alarm severity when no data triggers an alarm.
      * 
      */
     private Integer noDataSeverity;
@@ -86,7 +86,7 @@ public final class GetAlertsAlertConfiguration {
      */
     private List<GetAlertsAlertConfigurationQueryList> queryLists;
     /**
-     * @return Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+     * @return (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
      * 
      */
     private Boolean sendResolved;
@@ -111,7 +111,7 @@ public final class GetAlertsAlertConfiguration {
      */
     private GetAlertsAlertConfigurationSinkEventStore sinkEventStore;
     /**
-     * @return Customize the category of alarm monitoring rules.
+     * @return (List) Customize the category of alarm monitoring rules.
      * 
      */
     private List<String> tags;
@@ -121,31 +121,31 @@ public final class GetAlertsAlertConfiguration {
      */
     private GetAlertsAlertConfigurationTemplateConfiguration templateConfiguration;
     /**
-     * @return Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+     * @return (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
      * 
      */
     private Integer threshold;
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     private String type;
     /**
-     * @return Fixed as 2.0.
+     * @return (String) Template Version.
      * 
      */
     private String version;
 
     private GetAlertsAlertConfiguration() {}
     /**
-     * @return Template Annotations.
+     * @return (Map) Template Annotations.
      * 
      */
     public List<GetAlertsAlertConfigurationAnnotation> annotations() {
         return this.annotations;
     }
     /**
-     * @return Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+     * @return (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
      * 
      */
     public Boolean autoAnnotation() {
@@ -159,7 +159,7 @@ public final class GetAlertsAlertConfiguration {
         return this.conditionConfiguration;
     }
     /**
-     * @return The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+     * @return (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
      * 
      */
     public String dashboard() {
@@ -187,21 +187,21 @@ public final class GetAlertsAlertConfiguration {
         return this.labels;
     }
     /**
-     * @return Second-level timestamp representing the temporary shutdown deadline.
+     * @return (Int) Second-level timestamp representing the temporary shutdown deadline.
      * 
      */
     public Integer muteUntil() {
         return this.muteUntil;
     }
     /**
-     * @return Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+     * @return (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
      * 
      */
     public Boolean noDataFire() {
         return this.noDataFire;
     }
     /**
-     * @return Alarm severity when no data triggers an alarm.
+     * @return (Int) Alarm severity when no data triggers an alarm.
      * 
      */
     public Integer noDataSeverity() {
@@ -222,7 +222,7 @@ public final class GetAlertsAlertConfiguration {
         return this.queryLists;
     }
     /**
-     * @return Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+     * @return (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
      * 
      */
     public Boolean sendResolved() {
@@ -257,7 +257,7 @@ public final class GetAlertsAlertConfiguration {
         return this.sinkEventStore;
     }
     /**
-     * @return Customize the category of alarm monitoring rules.
+     * @return (List) Customize the category of alarm monitoring rules.
      * 
      */
     public List<String> tags() {
@@ -271,21 +271,21 @@ public final class GetAlertsAlertConfiguration {
         return this.templateConfiguration;
     }
     /**
-     * @return Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+     * @return (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
      * 
      */
     public Integer threshold() {
         return this.threshold;
     }
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return Fixed as 2.0.
+     * @return (String) Template Version.
      * 
      */
     public String version() {

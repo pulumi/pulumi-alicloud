@@ -136,31 +136,31 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Output<string?> Comments { get; private set; } = null!;
 
         /// <summary>
-        /// The number of vCPUs.
+        /// (Int) The number of vCPUs.
         /// </summary>
         [Output("cpu")]
         public Output<int> Cpu { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        /// (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account that created the desktop group.
+        /// (String) The ID of the Alibaba Cloud account that created the desktop group.
         /// </summary>
         [Output("creator")]
         public Output<string> Creator { get; private set; } = null!;
 
         /// <summary>
-        /// The category of the data disk.
+        /// (String) The category of the data disk.
         /// </summary>
         [Output("dataDiskCategory")]
         public Output<string> DataDiskCategory { get; private set; } = null!;
 
         /// <summary>
-        /// The size of the data disk. Unit: GiB.
+        /// (String) The size of the data disk. Unit: GiB.
         /// </summary>
         [Output("dataDiskSize")]
         public Output<string> DataDiskSize { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Output<string> DirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the directory.
+        /// (String) The type of the directory.
         /// </summary>
         [Output("directoryType")]
         public Output<string> DirectoryType { get; private set; } = null!;
@@ -190,19 +190,19 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Output<ImmutableArray<string>> EndUserIds { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        /// (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
         /// </summary>
         [Output("expiredTime")]
         public Output<string> ExpiredTime { get; private set; } = null!;
 
         /// <summary>
-        /// The number of GPUs.
+        /// (Float) The number of GPUs.
         /// </summary>
         [Output("gpuCount")]
         public Output<double> GpuCount { get; private set; } = null!;
 
         /// <summary>
-        /// The GPU specifications.
+        /// (String) The GPU specifications.
         /// </summary>
         [Output("gpuSpec")]
         public Output<string> GpuSpec { get; private set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Output<int> MaxDesktopsCount { get; private set; } = null!;
 
         /// <summary>
-        /// The memory size. Unit: MiB.
+        /// (Int) The memory size. Unit: MiB.
         /// </summary>
         [Output("memory")]
         public Output<int> Memory { get; private set; } = null!;
@@ -238,19 +238,19 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Output<string> OfficeSiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the office network.
+        /// (String) The name of the office network.
         /// </summary>
         [Output("officeSiteName")]
         public Output<string> OfficeSiteName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the account system of the office network.
+        /// (String) The type of the account system of the office network.
         /// </summary>
         [Output("officeSiteType")]
         public Output<string> OfficeSiteType { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the desktop template.
+        /// (String) The name of the desktop template.
         /// </summary>
         [Output("ownBundleName")]
         public Output<string> OwnBundleName { get; private set; } = null!;
@@ -268,13 +268,13 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Output<string> PolicyGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the policy group.
+        /// (String) The name of the policy group.
         /// </summary>
         [Output("policyGroupName")]
         public Output<string> PolicyGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the resource.
+        /// (Int) The type of the resource.
         /// </summary>
         [Output("resType")]
         public Output<int> ResType { get; private set; } = null!;
@@ -286,13 +286,13 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Output<string?> ScaleStrategyId { get; private set; } = null!;
 
         /// <summary>
-        /// The category of the system disk.
+        /// (String) The category of the system disk.
         /// </summary>
         [Output("systemDiskCategory")]
         public Output<string> SystemDiskCategory { get; private set; } = null!;
 
         /// <summary>
-        /// The size of the system disk. Unit: GiB.
+        /// (Int) The size of the system disk. Unit: GiB.
         /// </summary>
         [Output("systemDiskSize")]
         public Output<int> SystemDiskSize { get; private set; } = null!;
@@ -466,31 +466,31 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Input<string>? Comments { get; set; }
 
         /// <summary>
-        /// The number of vCPUs.
+        /// (Int) The number of vCPUs.
         /// </summary>
         [Input("cpu")]
         public Input<int>? Cpu { get; set; }
 
         /// <summary>
-        /// The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+        /// (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account that created the desktop group.
+        /// (String) The ID of the Alibaba Cloud account that created the desktop group.
         /// </summary>
         [Input("creator")]
         public Input<string>? Creator { get; set; }
 
         /// <summary>
-        /// The category of the data disk.
+        /// (String) The category of the data disk.
         /// </summary>
         [Input("dataDiskCategory")]
         public Input<string>? DataDiskCategory { get; set; }
 
         /// <summary>
-        /// The size of the data disk. Unit: GiB.
+        /// (String) The size of the data disk. Unit: GiB.
         /// </summary>
         [Input("dataDiskSize")]
         public Input<string>? DataDiskSize { get; set; }
@@ -508,7 +508,7 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Input<string>? DirectoryId { get; set; }
 
         /// <summary>
-        /// The type of the directory.
+        /// (String) The type of the directory.
         /// </summary>
         [Input("directoryType")]
         public Input<string>? DirectoryType { get; set; }
@@ -526,19 +526,19 @@ namespace Pulumi.AliCloud.ecdDesktop
         }
 
         /// <summary>
-        /// The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+        /// (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
         /// </summary>
         [Input("expiredTime")]
         public Input<string>? ExpiredTime { get; set; }
 
         /// <summary>
-        /// The number of GPUs.
+        /// (Float) The number of GPUs.
         /// </summary>
         [Input("gpuCount")]
         public Input<double>? GpuCount { get; set; }
 
         /// <summary>
-        /// The GPU specifications.
+        /// (String) The GPU specifications.
         /// </summary>
         [Input("gpuSpec")]
         public Input<string>? GpuSpec { get; set; }
@@ -556,7 +556,7 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Input<int>? MaxDesktopsCount { get; set; }
 
         /// <summary>
-        /// The memory size. Unit: MiB.
+        /// (Int) The memory size. Unit: MiB.
         /// </summary>
         [Input("memory")]
         public Input<int>? Memory { get; set; }
@@ -574,19 +574,19 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Input<string>? OfficeSiteId { get; set; }
 
         /// <summary>
-        /// The name of the office network.
+        /// (String) The name of the office network.
         /// </summary>
         [Input("officeSiteName")]
         public Input<string>? OfficeSiteName { get; set; }
 
         /// <summary>
-        /// The type of the account system of the office network.
+        /// (String) The type of the account system of the office network.
         /// </summary>
         [Input("officeSiteType")]
         public Input<string>? OfficeSiteType { get; set; }
 
         /// <summary>
-        /// The name of the desktop template.
+        /// (String) The name of the desktop template.
         /// </summary>
         [Input("ownBundleName")]
         public Input<string>? OwnBundleName { get; set; }
@@ -604,13 +604,13 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Input<string>? PolicyGroupId { get; set; }
 
         /// <summary>
-        /// The name of the policy group.
+        /// (String) The name of the policy group.
         /// </summary>
         [Input("policyGroupName")]
         public Input<string>? PolicyGroupName { get; set; }
 
         /// <summary>
-        /// The type of the resource.
+        /// (Int) The type of the resource.
         /// </summary>
         [Input("resType")]
         public Input<int>? ResType { get; set; }
@@ -622,13 +622,13 @@ namespace Pulumi.AliCloud.ecdDesktop
         public Input<string>? ScaleStrategyId { get; set; }
 
         /// <summary>
-        /// The category of the system disk.
+        /// (String) The category of the system disk.
         /// </summary>
         [Input("systemDiskCategory")]
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
-        /// The size of the system disk. Unit: GiB.
+        /// (Int) The size of the system disk. Unit: GiB.
         /// </summary>
         [Input("systemDiskSize")]
         public Input<int>? SystemDiskSize { get; set; }

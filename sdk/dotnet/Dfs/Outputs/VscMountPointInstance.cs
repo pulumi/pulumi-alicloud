@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Dfs.Outputs
     public sealed class VscMountPointInstance
     {
         /// <summary>
-        /// The ID of the ECS instance to which the HDFS file system is mounted.
+        /// (String) The ID of the ECS instance to which the HDFS file system is mounted.
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
-        /// The status of the ECS instance on which the HDFS file system is mounted.
+        /// (String) The status of the ECS instance on which the HDFS file system is mounted.
         /// </summary>
         public readonly string? Status;
         /// <summary>

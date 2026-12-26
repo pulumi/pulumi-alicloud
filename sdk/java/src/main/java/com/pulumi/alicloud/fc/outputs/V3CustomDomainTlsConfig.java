@@ -18,12 +18,12 @@ public final class V3CustomDomainTlsConfig {
      */
     private @Nullable List<String> cipherSuites;
     /**
-     * @return The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+     * @return The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
      * 
      */
     private @Nullable String maxVersion;
     /**
-     * @return TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+     * @return TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
      * 
      */
     private @Nullable String minVersion;
@@ -37,14 +37,14 @@ public final class V3CustomDomainTlsConfig {
         return this.cipherSuites == null ? List.of() : this.cipherSuites;
     }
     /**
-     * @return The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+     * @return The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
      * 
      */
     public Optional<String> maxVersion() {
         return Optional.ofNullable(this.maxVersion);
     }
     /**
-     * @return TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+     * @return TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
      * 
      */
     public Optional<String> minVersion() {

@@ -20,6 +20,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Terraform will auto Create a Private Zone Record while it uses `alicloud.pvtz.ZoneRecord` to build a Private Zone Record resource.
  * 
+ * &gt; **NOTE:** Available since v1.13.0.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -49,7 +51,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var zone = new Zone("zone", ZoneArgs.builder()
- *             .zoneName("foo.test.com")
+ *             .zoneName("terraform-example.com")
  *             .build());
  * 
  *         var foo = new ZoneRecord("foo", ZoneRecordArgs.builder()
@@ -57,6 +59,49 @@ import javax.annotation.Nullable;
  *             .rr("www")
  *             .type("CNAME")
  *             .value("bbb.test.com")
+ *             .ttl(60)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * AAAA (IPv6) Record
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.pvtz.Zone;
+ * import com.pulumi.alicloud.pvtz.ZoneArgs;
+ * import com.pulumi.alicloud.pvtz.ZoneRecord;
+ * import com.pulumi.alicloud.pvtz.ZoneRecordArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var zone = new Zone("zone", ZoneArgs.builder()
+ *             .zoneName("terraform-example-aaaa.com")
+ *             .build());
+ * 
+ *         var foo = new ZoneRecord("foo", ZoneRecordArgs.builder()
+ *             .zoneId(zone.id())
+ *             .rr("www")
+ *             .type("AAAA")
+ *             .value("2001:db8::1")
  *             .ttl(60)
  *             .build());
  * 
@@ -93,28 +138,28 @@ public class ZoneRecord extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.lang);
     }
     /**
-     * The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: [1-99]. Default to 1.
+     * The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: `1-99`. Default to `1`.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> priority;
 
     /**
-     * @return The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: [1-99]. Default to 1.
+     * @return The priority of the Private Zone Record. At present, only can &#34;MX&#34; record support it. Valid values: `1-99`. Default to `1`.
      * 
      */
     public Output<Optional<Integer>> priority() {
         return Codegen.optional(this.priority);
     }
     /**
-     * The Private Zone Record ID.
+     * (String) The Private Zone Record ID.
      * 
      */
     @Export(name="recordId", refs={String.class}, tree="[0]")
     private Output<String> recordId;
 
     /**
-     * @return The Private Zone Record ID.
+     * @return (String) The Private Zone Record ID.
      * 
      */
     public Output<String> recordId() {
@@ -135,7 +180,7 @@ public class ZoneRecord extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.remark);
     }
     /**
-     * The resource record of the Private Zone Record.
+     * The resource record of the Private Zone Record. This parameter conflicts with `rr`.
      * 
      * @deprecated Field &#39;resource_record&#39; has been deprecated from version 1.109.0. Use &#39;rr&#39; instead.
      * 
@@ -145,39 +190,39 @@ public class ZoneRecord extends com.pulumi.resources.CustomResource {
     private Output<String> resourceRecord;
 
     /**
-     * @return The resource record of the Private Zone Record.
+     * @return The resource record of the Private Zone Record. This parameter conflicts with `rr`.
      * 
      */
     public Output<String> resourceRecord() {
         return this.resourceRecord;
     }
     /**
-     * The rr of the Private Zone Record.
+     * The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
      * 
      */
     @Export(name="rr", refs={String.class}, tree="[0]")
     private Output<String> rr;
 
     /**
-     * @return The rr of the Private Zone Record.
+     * @return The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
      * 
      */
     public Output<String> rr() {
         return this.rr;
     }
     /**
-     * Resolve record status. Value:
-     * - ENABLE: enable resolution.
-     * - DISABLE: pause parsing.
+     * Resolve record status. Default value: `ENABLE`. Supported values:
+     * - `ENABLE`: enable resolution.
+     * - `DISABLE`: pause parsing.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> status;
 
     /**
-     * @return Resolve record status. Value:
-     * - ENABLE: enable resolution.
-     * - DISABLE: pause parsing.
+     * @return Resolve record status. Default value: `ENABLE`. Supported values:
+     * - `ENABLE`: enable resolution.
+     * - `DISABLE`: pause parsing.
      * 
      */
     public Output<Optional<String>> status() {
@@ -198,22 +243,30 @@ public class ZoneRecord extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ttl);
     }
     /**
-     * The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+     * The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+     * @return The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
      * 
      */
     public Output<String> type() {
         return this.type;
     }
+    /**
+     * The user client ip of the Private Zone Record.
+     * 
+     */
     @Export(name="userClientIp", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> userClientIp;
 
+    /**
+     * @return The user client ip of the Private Zone Record.
+     * 
+     */
     public Output<Optional<String>> userClientIp() {
         return Codegen.optional(this.userClientIp);
     }

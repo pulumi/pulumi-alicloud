@@ -14,24 +14,27 @@ namespace Pulumi.AliCloud.Ecp.Outputs
     public sealed class GetInstanceTypesInstanceTypeResult
     {
         /// <summary>
-        /// The cpu core count of the current instance type.
+        /// (Int) The cpu core count of the current instance type.
         /// </summary>
         public readonly int CpuCoreCount;
         /// <summary>
-        /// The default resolution of the current instance type.
+        /// (String) The default resolution of the current instance type.
         /// </summary>
         public readonly string DefaultResolution;
         /// <summary>
-        /// The list of available instance type.
+        /// (String) The list of available instance type.
         /// </summary>
         public readonly string InstanceType;
+        /// <summary>
+        /// (String) The family of the current instance type.
+        /// </summary>
         public readonly string InstanceTypeFamily;
         /// <summary>
-        /// The name of the current instance type.
+        /// (String) The name of the current instance type.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The English name of the current instance type.
+        /// (String) The English name of the current instance type.
         /// </summary>
         public readonly string NameEn;
 

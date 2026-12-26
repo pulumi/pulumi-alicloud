@@ -14,17 +14,17 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class ConnectionTunnelOptionsSpecificationTunnelBgpConfig
     {
         /// <summary>
-        /// Whether BGP function is turned on.
+        /// (String) Whether BGP function is turned on.
         /// </summary>
         public readonly string? BgpStatus;
         public readonly string? LocalAsn;
         public readonly string? LocalBgpIp;
         /// <summary>
-        /// Peer asn.
+        /// (String) Peer asn.
         /// </summary>
         public readonly string? PeerAsn;
         /// <summary>
-        /// Peer bgp ip.
+        /// (String) Peer bgp ip.
         /// </summary>
         public readonly string? PeerBgpIp;
         public readonly string? TunnelCidr;

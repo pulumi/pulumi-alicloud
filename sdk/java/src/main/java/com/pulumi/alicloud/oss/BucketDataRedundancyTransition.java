@@ -99,42 +99,42 @@ public class BucketDataRedundancyTransition extends com.pulumi.resources.CustomR
         return this.bucket;
     }
     /**
-     * Stores the creation time of the redundant transformation task.
+     * (String) Stores the creation time of the redundant transformation task.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Stores the creation time of the redundant transformation task.
+     * @return (String) Stores the creation time of the redundant transformation task.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+     * (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+     * @return (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Unique identification of the storage redundancy conversion task.
+     * (String) Unique identification of the storage redundancy conversion task.
      * 
      */
     @Export(name="taskId", refs={String.class}, tree="[0]")
     private Output<String> taskId;
 
     /**
-     * @return Unique identification of the storage redundancy conversion task.
+     * @return (String) Unique identification of the storage redundancy conversion task.
      * 
      */
     public Output<String> taskId() {

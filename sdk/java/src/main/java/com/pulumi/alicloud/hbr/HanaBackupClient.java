@@ -161,28 +161,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:hbr/hanaBackupClient:HanaBackupClient")
 public class HanaBackupClient extends com.pulumi.resources.CustomResource {
     /**
-     * The alert settings. Valid value: `INHERITED`.
+     * The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      * 
      */
     @Export(name="alertSetting", refs={String.class}, tree="[0]")
     private Output<String> alertSetting;
 
     /**
-     * @return The alert settings. Valid value: `INHERITED`.
+     * @return The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      * 
      */
     public Output<String> alertSetting() {
         return this.alertSetting;
     }
     /**
-     * The ID of the backup client.
+     * (String) The ID of the backup client.
      * 
      */
     @Export(name="clientId", refs={String.class}, tree="[0]")
     private Output<String> clientId;
 
     /**
-     * @return The ID of the backup client.
+     * @return (String) The ID of the backup client.
      * 
      */
     public Output<String> clientId() {
@@ -203,42 +203,42 @@ public class HanaBackupClient extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clientInfo);
     }
     /**
-     * The ID of the SAP HANA instance.
+     * (String) The ID of the SAP HANA instance.
      * 
      */
     @Export(name="clusterId", refs={String.class}, tree="[0]")
     private Output<String> clusterId;
 
     /**
-     * @return The ID of the SAP HANA instance.
+     * @return (String) The ID of the SAP HANA instance.
      * 
      */
     public Output<String> clusterId() {
         return this.clusterId;
     }
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      * 
      */
     @Export(name="instanceId", refs={String.class}, tree="[0]")
     private Output<String> instanceId;
 
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public Output<String> instanceId() {
         return this.instanceId;
     }
     /**
-     * The status of the Hana Backup Client.
+     * (String) The status of the Hana Backup Client.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Hana Backup Client.
+     * @return (String) The status of the Hana Backup Client.
      * 
      */
     public Output<String> status() {

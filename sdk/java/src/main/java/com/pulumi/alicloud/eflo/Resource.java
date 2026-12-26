@@ -163,14 +163,14 @@ public class Resource extends com.pulumi.resources.CustomResource {
         return this.machineTypes;
     }
     /**
-     * The ID of the Resource.
+     * (String) The ID of the Resource.
      * 
      */
     @Export(name="resourceId", refs={String.class}, tree="[0]")
     private Output<String> resourceId;
 
     /**
-     * @return The ID of the Resource.
+     * @return (String) The ID of the Resource.
      * 
      */
     public Output<String> resourceId() {

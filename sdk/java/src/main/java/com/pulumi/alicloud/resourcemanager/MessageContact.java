@@ -79,14 +79,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:resourcemanager/messageContact:MessageContact")
 public class MessageContact extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the contact was created.
+     * (String) The time when the contact was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the contact was created.
+     * @return (String) The time when the contact was created.
      * 
      */
     public Output<String> createTime() {
@@ -94,7 +94,7 @@ public class MessageContact extends com.pulumi.resources.CustomResource {
     }
     /**
      * The email address of the contact.
-     * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+     * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
      * 
      */
     @Export(name="emailAddress", refs={String.class}, tree="[0]")
@@ -102,7 +102,7 @@ public class MessageContact extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The email address of the contact.
-     * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+     * After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
      * 
      */
     public Output<String> emailAddress() {
@@ -147,7 +147,7 @@ public class MessageContact extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
      * 
-     * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+     * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      * 
      */
     @Export(name="phoneNumber", refs={String.class}, tree="[0]")
@@ -160,21 +160,21 @@ public class MessageContact extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
      * 
-     * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+     * After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      * 
      */
     public Output<Optional<String>> phoneNumber() {
         return Codegen.optional(this.phoneNumber);
     }
     /**
-     * The status of the contact.
+     * (String) The status of the contact.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the contact.
+     * @return (String) The status of the contact.
      * 
      */
     public Output<String> status() {
@@ -182,12 +182,11 @@ public class MessageContact extends com.pulumi.resources.CustomResource {
     }
     /**
      * The job title of the contact.Valid values:
-     * - FinanceDirector
-     * - TechnicalDirector
-     * - MaintenanceDirector
-     * - CEO
-     * - ProjectDirector
-     * - Other
+     * - `TechnicalDirector`
+     * - `MaintenanceDirector`
+     * - `CEO`
+     * - `ProjectDirector`
+     * - `Other`
      * 
      */
     @Export(name="title", refs={String.class}, tree="[0]")
@@ -195,12 +194,11 @@ public class MessageContact extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The job title of the contact.Valid values:
-     * - FinanceDirector
-     * - TechnicalDirector
-     * - MaintenanceDirector
-     * - CEO
-     * - ProjectDirector
-     * - Other
+     * - `TechnicalDirector`
+     * - `MaintenanceDirector`
+     * - `CEO`
+     * - `ProjectDirector`
+     * - `Other`
      * 
      */
     public Output<String> title() {

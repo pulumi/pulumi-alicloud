@@ -35,14 +35,14 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     @Import(name="deleteProtectionValidation")
     private @Nullable Output<Boolean> deleteProtectionValidation;
 
     /**
-     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * @return Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> deleteProtectionValidation() {
@@ -80,14 +80,14 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of the instances. Valid value ecs, eni. Default to ecs.
+     * Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
      * 
      */
     @Import(name="serverType")
     private @Nullable Output<String> serverType;
 
     /**
-     * @return Type of the instances. Valid value ecs, eni. Default to ecs.
+     * @return Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
      * 
      */
     public Optional<Output<String>> serverType() {
@@ -95,14 +95,14 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Weight of the instances. Valid value range: [0-100]. Default to 100.
+     * Weight of the instances. Valid value range: [0-100]. Default to `100`.
      * 
      */
     @Import(name="weight")
     private @Nullable Output<Integer> weight;
 
     /**
-     * @return Weight of the instances. Valid value range: [0-100]. Default to 100.
+     * @return Weight of the instances. Valid value range: [0-100]. Default to `100`.
      * 
      */
     public Optional<Output<Integer>> weight() {
@@ -160,7 +160,7 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+         * @param deleteProtectionValidation Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverType Type of the instances. Valid value ecs, eni. Default to ecs.
+         * @param serverType Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverType Type of the instances. Valid value ecs, eni. Default to ecs.
+         * @param serverType Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param weight Weight of the instances. Valid value range: [0-100]. Default to 100.
+         * @param weight Weight of the instances. Valid value range: [0-100]. Default to `100`.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class AttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param weight Weight of the instances. Valid value range: [0-100]. Default to 100.
+         * @param weight Weight of the instances. Valid value range: [0-100]. Default to `100`.
          * 
          * @return builder
          * 

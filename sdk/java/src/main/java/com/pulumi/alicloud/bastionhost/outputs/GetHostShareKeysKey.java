@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetHostShareKeysKey {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String hostShareKeyId;
     /**
-     * @return The name of the host shared key.
+     * @return (String) The name of the host shared key.
      * 
      */
     private String hostShareKeyName;
     /**
-     * @return The ID of the Host Share Key.
+     * @return (String) The ID of the Host Share Key.
      * 
      */
     private String id;
@@ -31,28 +31,28 @@ public final class GetHostShareKeysKey {
      */
     private String instanceId;
     /**
-     * @return The fingerprint of the private key.
+     * @return (String) The fingerprint of the private key.
      * 
      */
     private String privateKeyFingerPrint;
 
     private GetHostShareKeysKey() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String hostShareKeyId() {
         return this.hostShareKeyId;
     }
     /**
-     * @return The name of the host shared key.
+     * @return (String) The name of the host shared key.
      * 
      */
     public String hostShareKeyName() {
         return this.hostShareKeyName;
     }
     /**
-     * @return The ID of the Host Share Key.
+     * @return (String) The ID of the Host Share Key.
      * 
      */
     public String id() {
@@ -66,7 +66,7 @@ public final class GetHostShareKeysKey {
         return this.instanceId;
     }
     /**
-     * @return The fingerprint of the private key.
+     * @return (String) The fingerprint of the private key.
      * 
      */
     public String privateKeyFingerPrint() {

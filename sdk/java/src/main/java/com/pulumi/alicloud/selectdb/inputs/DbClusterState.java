@@ -35,14 +35,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     @Import(name="cpu")
     private @Nullable Output<Integer> cpu;
 
     /**
-     * @return The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     public Optional<Output<Integer>> cpu() {
@@ -50,14 +50,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when DBCluster is created.
+     * (String) The time when DBCluster is created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when DBCluster is created.
+     * @return (String) The time when DBCluster is created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -65,14 +65,28 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      * 
      */
     @Import(name="dbClusterClass")
     private @Nullable Output<String> dbClusterClass;
 
     /**
-     * @return The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      * 
      */
     public Optional<Output<String>> dbClusterClass() {
@@ -95,14 +109,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of the cluster.
+     * (String) The id of the cluster.
      * 
      */
     @Import(name="dbClusterId")
     private @Nullable Output<String> dbClusterId;
 
     /**
-     * @return The id of the cluster.
+     * @return (String) The id of the cluster.
      * 
      */
     public Optional<Output<String>> dbClusterId() {
@@ -140,14 +154,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      * 
      */
     @Import(name="desiredStatus")
     private @Nullable Output<String> desiredStatus;
 
     /**
-     * @return The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * @return The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      * 
      */
     public Optional<Output<String>> desiredStatus() {
@@ -155,14 +169,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The engine of DBCluster. Always `selectdb`.
+     * (String) The engine of DBCluster. Always `selectdb`.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return The engine of DBCluster. Always `selectdb`.
+     * @return (String) The engine of DBCluster. Always `selectdb`.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -170,14 +184,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of DBCluster.
+     * (String) The version of DBCluster.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The version of DBCluster.
+     * @return (String) The version of DBCluster.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -185,14 +199,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     @Import(name="memory")
     private @Nullable Output<Integer> memory;
 
     /**
-     * @return The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * @return (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      * 
      */
     public Optional<Output<Integer>> memory() {
@@ -230,14 +244,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of region for the cluster.
+     * (String) The ID of region for the cluster.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of region for the cluster.
+     * @return (String) The ID of region for the cluster.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -245,14 +259,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The current status of the resource.
+     * (String) The current status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The current status of the resource.
+     * @return (String) The current status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -260,14 +274,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the VPC for the cluster.
+     * (String) The ID of the VPC for the cluster.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC for the cluster.
+     * @return (String) The ID of the VPC for the cluster.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -275,14 +289,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of zone for the cluster.
+     * (String) The ID of zone for the cluster.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return The ID of zone for the cluster.
+     * @return (String) The ID of zone for the cluster.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -352,7 +366,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+         * @param cpu (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
          * 
          * @return builder
          * 
@@ -363,7 +377,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+         * @param cpu (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
          * 
          * @return builder
          * 
@@ -373,7 +387,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when DBCluster is created.
+         * @param createTime (String) The time when DBCluster is created.
          * 
          * @return builder
          * 
@@ -384,7 +398,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when DBCluster is created.
+         * @param createTime (String) The time when DBCluster is created.
          * 
          * @return builder
          * 
@@ -394,7 +408,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbClusterClass The DBCluster class. Supported values:
+         * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+         * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+         * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+         * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+         * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+         * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+         * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
          * 
          * @return builder
          * 
@@ -405,7 +426,14 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbClusterClass The DBCluster class. Supported values:
+         * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+         * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+         * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+         * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+         * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+         * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+         * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
          * 
          * @return builder
          * 
@@ -436,7 +464,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterId The id of the cluster.
+         * @param dbClusterId (String) The id of the cluster.
          * 
          * @return builder
          * 
@@ -447,7 +475,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterId The id of the cluster.
+         * @param dbClusterId (String) The id of the cluster.
          * 
          * @return builder
          * 
@@ -509,7 +537,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredStatus The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+         * @param desiredStatus The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
          * 
          * @return builder
          * 
@@ -520,7 +548,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredStatus The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+         * @param desiredStatus The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
          * 
          * @return builder
          * 
@@ -530,7 +558,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engine The engine of DBCluster. Always `selectdb`.
+         * @param engine (String) The engine of DBCluster. Always `selectdb`.
          * 
          * @return builder
          * 
@@ -541,7 +569,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engine The engine of DBCluster. Always `selectdb`.
+         * @param engine (String) The engine of DBCluster. Always `selectdb`.
          * 
          * @return builder
          * 
@@ -551,7 +579,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The version of DBCluster.
+         * @param engineVersion (String) The version of DBCluster.
          * 
          * @return builder
          * 
@@ -562,7 +590,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The version of DBCluster.
+         * @param engineVersion (String) The version of DBCluster.
          * 
          * @return builder
          * 
@@ -572,7 +600,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memory The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+         * @param memory (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
          * 
          * @return builder
          * 
@@ -583,7 +611,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memory The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+         * @param memory (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
          * 
          * @return builder
          * 
@@ -645,7 +673,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of region for the cluster.
+         * @param regionId (String) The ID of region for the cluster.
          * 
          * @return builder
          * 
@@ -656,7 +684,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of region for the cluster.
+         * @param regionId (String) The ID of region for the cluster.
          * 
          * @return builder
          * 
@@ -666,7 +694,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The current status of the resource.
+         * @param status (String) The current status of the resource.
          * 
          * @return builder
          * 
@@ -677,7 +705,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The current status of the resource.
+         * @param status (String) The current status of the resource.
          * 
          * @return builder
          * 
@@ -687,7 +715,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the VPC for the cluster.
+         * @param vpcId (String) The ID of the VPC for the cluster.
          * 
          * @return builder
          * 
@@ -698,7 +726,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the VPC for the cluster.
+         * @param vpcId (String) The ID of the VPC for the cluster.
          * 
          * @return builder
          * 
@@ -708,7 +736,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The ID of zone for the cluster.
+         * @param zoneId (String) The ID of zone for the cluster.
          * 
          * @return builder
          * 
@@ -719,7 +747,7 @@ public final class DbClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The ID of zone for the cluster.
+         * @param zoneId (String) The ID of zone for the cluster.
          * 
          * @return builder
          * 

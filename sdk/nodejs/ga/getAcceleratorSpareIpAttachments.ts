@@ -66,11 +66,11 @@ export interface GetAcceleratorSpareIpAttachmentsArgs {
  */
 export interface GetAcceleratorSpareIpAttachmentsResult {
     /**
-     * The ID of the global acceleration instance.
+     * (String) The ID of the global acceleration instance.
      */
     readonly acceleratorId: string;
     /**
-     * A list of Ga Accelerator Spare Ip Attachments. Each element contains the following attributes:
+     * A list of Ga Accelerator Spare Ip Attachments.
      */
     readonly attachments: outputs.ga.GetAcceleratorSpareIpAttachmentsAttachment[];
     /**
@@ -80,7 +80,7 @@ export interface GetAcceleratorSpareIpAttachmentsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
+     * (String) The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
      */
     readonly status?: string;
 }

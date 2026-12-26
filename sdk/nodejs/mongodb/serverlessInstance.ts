@@ -11,9 +11,9 @@ import * as utilities from "../utilities";
  *
  * For information about MongoDB Serverless Instance and how to use it, see [What is Serverless Instance](https://www.alibabacloud.com/help/doc-detail/26558.html).
  *
- * > **NOTE:** Deprecated since v1.214.0.
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
  *
- * > **DEPRECATED:**  This resource has been deprecated from version `1.214.0`.
+ * > **DEPRECATED:** This resource has been deprecated from v1.214.0.
  *
  * ## Example Usage
  *
@@ -138,7 +138,9 @@ export class ServerlessInstance extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+     *
+     * > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
      */
     declare public readonly maintainEndTime: pulumi.Output<string>;
     /**
@@ -158,11 +160,11 @@ export class ServerlessInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * An array that consists of the information of IP whitelists.
+     * An array that consists of the information of IP whitelists. See `securityIpGroups` below.
      */
     declare public readonly securityIpGroups: pulumi.Output<outputs.mongodb.ServerlessInstanceSecurityIpGroup[] | undefined>;
     /**
-     * The instance status. For more information, see the instance Status Table.
+     * (String) The instance status. For more information, see the instance Status Table.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -303,7 +305,9 @@ export interface ServerlessInstanceState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+     *
+     * > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
      */
     maintainEndTime?: pulumi.Input<string | undefined>;
     /**
@@ -323,11 +327,11 @@ export interface ServerlessInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * An array that consists of the information of IP whitelists.
+     * An array that consists of the information of IP whitelists. See `securityIpGroups` below.
      */
     securityIpGroups?: pulumi.Input<pulumi.Input<inputs.mongodb.ServerlessInstanceSecurityIpGroup>[] | undefined>;
     /**
-     * The instance status. For more information, see the instance Status Table.
+     * (String) The instance status. For more information, see the instance Status Table.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -387,7 +391,9 @@ export interface ServerlessInstanceArgs {
      */
     engineVersion: pulumi.Input<string>;
     /**
-     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+     *
+     * > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
      */
     maintainEndTime?: pulumi.Input<string | undefined>;
     /**
@@ -407,7 +413,7 @@ export interface ServerlessInstanceArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * An array that consists of the information of IP whitelists.
+     * An array that consists of the information of IP whitelists. See `securityIpGroups` below.
      */
     securityIpGroups?: pulumi.Input<pulumi.Input<inputs.mongodb.ServerlessInstanceSecurityIpGroup>[] | undefined>;
     /**

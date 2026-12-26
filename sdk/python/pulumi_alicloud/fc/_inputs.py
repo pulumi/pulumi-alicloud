@@ -179,11 +179,11 @@ class CustomDomainCertConfigArgsDict(TypedDict):
     """
     certificate: pulumi.Input[_builtins.str]
     """
-    Certificate data of the HTTPS certificates, follow the 'pem' format.
+    Certificate data of the HTTPS certificates, follow the `pem` format.
     """
     private_key: pulumi.Input[_builtins.str]
     """
-    Private key of the HTTPS certificates, follow the 'pem' format.
+    Private key of the HTTPS certificates, follow the `pem` format.
     """
 
 @pulumi.input_type
@@ -194,8 +194,8 @@ class CustomDomainCertConfigArgs:
                  private_key: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[_builtins.str] cert_name: The name of the certificate, used to distinguish different certificates.
-        :param pulumi.Input[_builtins.str] certificate: Certificate data of the HTTPS certificates, follow the 'pem' format.
-        :param pulumi.Input[_builtins.str] private_key: Private key of the HTTPS certificates, follow the 'pem' format.
+        :param pulumi.Input[_builtins.str] certificate: Certificate data of the HTTPS certificates, follow the `pem` format.
+        :param pulumi.Input[_builtins.str] private_key: Private key of the HTTPS certificates, follow the `pem` format.
         """
         pulumi.set(__self__, "cert_name", cert_name)
         pulumi.set(__self__, "certificate", certificate)
@@ -217,7 +217,7 @@ class CustomDomainCertConfigArgs:
     @pulumi.getter
     def certificate(self) -> pulumi.Input[_builtins.str]:
         """
-        Certificate data of the HTTPS certificates, follow the 'pem' format.
+        Certificate data of the HTTPS certificates, follow the `pem` format.
         """
         return pulumi.get(self, "certificate")
 
@@ -229,7 +229,7 @@ class CustomDomainCertConfigArgs:
     @pulumi.getter(name="privateKey")
     def private_key(self) -> pulumi.Input[_builtins.str]:
         """
-        Private key of the HTTPS certificates, follow the 'pem' format.
+        Private key of the HTTPS certificates, follow the `pem` format.
         """
         return pulumi.get(self, "private_key")
 
@@ -720,7 +720,7 @@ class ServiceNasConfigMountPointArgs:
 class ServiceTracingConfigArgsDict(TypedDict):
     params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
-    Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+    Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
     """
     type: pulumi.Input[_builtins.str]
     """
@@ -733,7 +733,7 @@ class ServiceTracingConfigArgs:
                  params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  type: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
         :param pulumi.Input[_builtins.str] type: Tracing protocol type. Currently, only Jaeger is supported.
         """
         pulumi.set(__self__, "params", params)
@@ -743,7 +743,7 @@ class ServiceTracingConfigArgs:
     @pulumi.getter
     def params(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
-        Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+        Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
         """
         return pulumi.get(self, "params")
 
@@ -1566,7 +1566,7 @@ class V3CustomDomainAuthConfigArgsDict(TypedDict):
     """
     auth_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Authentication type. anonymous, function, or jwt.
+    Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
     """
 
 @pulumi.input_type
@@ -1576,7 +1576,7 @@ class V3CustomDomainAuthConfigArgs:
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] auth_info: Authentication Information
-        :param pulumi.Input[_builtins.str] auth_type: Authentication type. anonymous, function, or jwt.
+        :param pulumi.Input[_builtins.str] auth_type: Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
         """
         if auth_info is not None:
             pulumi.set(__self__, "auth_info", auth_info)
@@ -1599,7 +1599,7 @@ class V3CustomDomainAuthConfigArgs:
     @pulumi.getter(name="authType")
     def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Authentication type. anonymous, function, or jwt.
+        Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
         """
         return pulumi.get(self, "auth_type")
 
@@ -2167,11 +2167,11 @@ class V3CustomDomainTlsConfigArgsDict(TypedDict):
     """
     max_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+    The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
     """
     min_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+    TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
     """
 
 @pulumi.input_type
@@ -2182,8 +2182,8 @@ class V3CustomDomainTlsConfigArgs:
                  min_version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cipher_suites: List of TLS cipher suites
-        :param pulumi.Input[_builtins.str] max_version: The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
-        :param pulumi.Input[_builtins.str] min_version: TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+        :param pulumi.Input[_builtins.str] max_version: The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
+        :param pulumi.Input[_builtins.str] min_version: TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
         """
         if cipher_suites is not None:
             pulumi.set(__self__, "cipher_suites", cipher_suites)
@@ -2208,7 +2208,7 @@ class V3CustomDomainTlsConfigArgs:
     @pulumi.getter(name="maxVersion")
     def max_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+        The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
         """
         return pulumi.get(self, "max_version")
 
@@ -2220,7 +2220,7 @@ class V3CustomDomainTlsConfigArgs:
     @pulumi.getter(name="minVersion")
     def min_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+        TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
         """
         return pulumi.get(self, "min_version")
 
@@ -2354,7 +2354,7 @@ class V3FunctionCustomContainerConfigArgsDict(TypedDict):
     """
     acceleration_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+    Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
     """
     acr_instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2386,7 +2386,7 @@ class V3FunctionCustomContainerConfigArgsDict(TypedDict):
     """
     resolved_image_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+    (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
     """
 
 @pulumi.input_type
@@ -2404,7 +2404,7 @@ class V3FunctionCustomContainerConfigArgs:
                  resolved_image_uri: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input['V3FunctionCustomContainerConfigAccelerationInfoArgs'] acceleration_info: (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
-        :param pulumi.Input[_builtins.str] acceleration_type: Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        :param pulumi.Input[_builtins.str] acceleration_type: Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         :param pulumi.Input[_builtins.str] acr_instance_id: ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] commands: Container startup parameters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] entrypoints: Container start command.
@@ -2412,7 +2412,7 @@ class V3FunctionCustomContainerConfigArgs:
         :param pulumi.Input[_builtins.str] image: The container Image address.
         :param pulumi.Input[_builtins.int] port: The listening port of the HTTP Server when the custom container runs.
         :param pulumi.Input['V3FunctionCustomContainerConfigRegistryConfigArgs'] registry_config: The configuration of the custom image registry. See `registry_config` below.
-        :param pulumi.Input[_builtins.str] resolved_image_uri: The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        :param pulumi.Input[_builtins.str] resolved_image_uri: (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         """
         if acceleration_info is not None:
             warnings.warn("""Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)""", DeprecationWarning)
@@ -2462,7 +2462,7 @@ class V3FunctionCustomContainerConfigArgs:
     @_utilities.deprecated("""Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)""")
     def acceleration_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         """
         return pulumi.get(self, "acceleration_type")
 
@@ -2559,7 +2559,7 @@ class V3FunctionCustomContainerConfigArgs:
     @pulumi.getter(name="resolvedImageUri")
     def resolved_image_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         """
         return pulumi.get(self, "resolved_image_uri")
 
@@ -2571,7 +2571,7 @@ class V3FunctionCustomContainerConfigArgs:
 class V3FunctionCustomContainerConfigAccelerationInfoArgsDict(TypedDict):
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Image Acceleration Status (Deprecated)
+    (Deprecated, String) Image Acceleration Status (Deprecated)
     """
 
 @pulumi.input_type
@@ -2579,7 +2579,7 @@ class V3FunctionCustomContainerConfigAccelerationInfoArgs:
     def __init__(__self__, *,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] status: Image Acceleration Status (Deprecated)
+        :param pulumi.Input[_builtins.str] status: (Deprecated, String) Image Acceleration Status (Deprecated)
         """
         if status is not None:
             warnings.warn("""Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)""", DeprecationWarning)
@@ -2592,7 +2592,7 @@ class V3FunctionCustomContainerConfigAccelerationInfoArgs:
     @_utilities.deprecated("""Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)""")
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Image Acceleration Status (Deprecated)
+        (Deprecated, String) Image Acceleration Status (Deprecated)
         """
         return pulumi.get(self, "status")
 
@@ -3203,14 +3203,17 @@ class V3FunctionCustomRuntimeConfigHealthCheckConfigArgs:
 class V3FunctionGpuConfigArgsDict(TypedDict):
     gpu_memory_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    GPU memory specification, unit: MB, multiple of 1024MB
+    GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
     """
     gpu_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    GPU card architecture.
+    GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
     - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
     - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-    - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+    - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+    - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+    - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+    - g1 is the same as fc.gpu.tesla.1.
     """
 
 @pulumi.input_type
@@ -3219,11 +3222,14 @@ class V3FunctionGpuConfigArgs:
                  gpu_memory_size: pulumi.Input[Optional[_builtins.int]] = None,
                  gpu_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] gpu_memory_size: GPU memory specification, unit: MB, multiple of 1024MB
-        :param pulumi.Input[_builtins.str] gpu_type: GPU card architecture.
+        :param pulumi.Input[_builtins.int] gpu_memory_size: GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
+        :param pulumi.Input[_builtins.str] gpu_type: GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
                - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
                - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-               - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+               - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+               - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+               - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+               - g1 is the same as fc.gpu.tesla.1.
         """
         if gpu_memory_size is not None:
             pulumi.set(__self__, "gpu_memory_size", gpu_memory_size)
@@ -3234,7 +3240,7 @@ class V3FunctionGpuConfigArgs:
     @pulumi.getter(name="gpuMemorySize")
     def gpu_memory_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        GPU memory specification, unit: MB, multiple of 1024MB
+        GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
         """
         return pulumi.get(self, "gpu_memory_size")
 
@@ -3246,10 +3252,13 @@ class V3FunctionGpuConfigArgs:
     @pulumi.getter(name="gpuType")
     def gpu_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        GPU card architecture.
+        GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
         - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
         - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-        - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+        - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+        - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+        - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+        - g1 is the same as fc.gpu.tesla.1.
         """
         return pulumi.get(self, "gpu_type")
 
@@ -3425,7 +3434,7 @@ class V3FunctionInvocationRestrictionArgsDict(TypedDict):
     """
     last_modified_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Last time the function was Updated
+    (String) Last modified time of invocation restriction
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3440,7 +3449,7 @@ class V3FunctionInvocationRestrictionArgs:
                  reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] disable: Whether invocation is disabled
-        :param pulumi.Input[_builtins.str] last_modified_time: Last time the function was Updated
+        :param pulumi.Input[_builtins.str] last_modified_time: (String) Last modified time of invocation restriction
         :param pulumi.Input[_builtins.str] reason: Disable Reason
         """
         if disable is not None:
@@ -3466,7 +3475,7 @@ class V3FunctionInvocationRestrictionArgs:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last time the function was Updated
+        (String) Last modified time of invocation restriction
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -3498,7 +3507,7 @@ class V3FunctionLogConfigArgsDict(TypedDict):
     """
     log_begin_rule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Log Line First Matching Rules
+    Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
     """
     logstore: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3520,7 +3529,7 @@ class V3FunctionLogConfigArgs:
         """
         :param pulumi.Input[_builtins.bool] enable_instance_metrics: After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
         :param pulumi.Input[_builtins.bool] enable_request_metrics: After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
-        :param pulumi.Input[_builtins.str] log_begin_rule: Log Line First Matching Rules
+        :param pulumi.Input[_builtins.str] log_begin_rule: Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
         :param pulumi.Input[_builtins.str] logstore: The Logstore name of log service.
         :param pulumi.Input[_builtins.str] project: The name of the log service Project.
         """
@@ -3563,7 +3572,7 @@ class V3FunctionLogConfigArgs:
     @pulumi.getter(name="logBeginRule")
     def log_begin_rule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Log Line First Matching Rules
+        Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
         """
         return pulumi.get(self, "log_begin_rule")
 
@@ -3861,11 +3870,11 @@ class V3FunctionOssMountConfigMountPointArgs:
 class V3FunctionTracingConfigArgsDict(TypedDict):
     params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Tracing parameters
+    (Map) Tracing parameters
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The tracing protocol type. Currently, only Jaeger is supported.
+    (String) The tracing protocol type. Currently, only Jaeger is supported.
     """
 
 @pulumi.input_type
@@ -3874,8 +3883,8 @@ class V3FunctionTracingConfigArgs:
                  params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Tracing parameters
-        :param pulumi.Input[_builtins.str] type: The tracing protocol type. Currently, only Jaeger is supported.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: (Map) Tracing parameters
+        :param pulumi.Input[_builtins.str] type: (String) The tracing protocol type. Currently, only Jaeger is supported.
         """
         if params is not None:
             pulumi.set(__self__, "params", params)
@@ -3886,7 +3895,7 @@ class V3FunctionTracingConfigArgs:
     @pulumi.getter
     def params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Tracing parameters
+        (Map) Tracing parameters
         """
         return pulumi.get(self, "params")
 
@@ -3898,7 +3907,7 @@ class V3FunctionTracingConfigArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The tracing protocol type. Currently, only Jaeger is supported.
+        (String) The tracing protocol type. Currently, only Jaeger is supported.
         """
         return pulumi.get(self, "type")
 
@@ -4366,11 +4375,11 @@ class V3ProvisionConfigTargetTrackingPolicyArgs:
 class V3TriggerHttpTriggerArgsDict(TypedDict):
     url_internet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+    (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
     """
     url_intranet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+    (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
     """
 
 @pulumi.input_type
@@ -4379,8 +4388,8 @@ class V3TriggerHttpTriggerArgs:
                  url_internet: pulumi.Input[Optional[_builtins.str]] = None,
                  url_intranet: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] url_internet: The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
-        :param pulumi.Input[_builtins.str] url_intranet: The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        :param pulumi.Input[_builtins.str] url_internet: (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        :param pulumi.Input[_builtins.str] url_intranet: (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         """
         if url_internet is not None:
             pulumi.set(__self__, "url_internet", url_internet)
@@ -4391,7 +4400,7 @@ class V3TriggerHttpTriggerArgs:
     @pulumi.getter(name="urlInternet")
     def url_internet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+        (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
         """
         return pulumi.get(self, "url_internet")
 
@@ -4403,7 +4412,7 @@ class V3TriggerHttpTriggerArgs:
     @pulumi.getter(name="urlIntranet")
     def url_intranet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+        (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
         """
         return pulumi.get(self, "url_intranet")
 

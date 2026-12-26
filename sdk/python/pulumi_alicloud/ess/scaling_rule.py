@@ -49,31 +49,31 @@ class ScalingRuleArgs:
 
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling rule.
         :param pulumi.Input[_builtins.str] adjustment_type: Adjustment mode of a scaling rule. Optional values:
-               - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-               - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-               - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+               - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+               - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+               - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         :param pulumi.Input[_builtins.int] adjustment_value: The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
                - QuantityChangeInCapacity：(0, 500] U (-500, 0]
                - PercentChangeInCapacity：[0, 10000] U [-100, 0]
                - TotalCapacity：[0, 1000]
         :param pulumi.Input['ScalingRuleAlarmDimensionArgs'] alarm_dimension: AlarmDimension for StepScalingRule. See `alarm_dimension` below.
         :param pulumi.Input[_builtins.int] cooldown: The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
-        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to false.
-        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
+        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingRuleHybridMetricArgs']]] hybrid_metrics: The Hybrid Cloud Monitoring metrics. See `hybrid_metrics` below.
         :param pulumi.Input[_builtins.str] hybrid_monitor_namespace: The ID of the Hybrid Cloud Monitoring metric repository.
         :param pulumi.Input[_builtins.int] initial_max_size: The maximum number of ECS instances that can be added to the scaling group. If you specify InitialMaxSize, you must also specify PredictiveValueBehavior.
         :param pulumi.Input[_builtins.str] metric_name: A CloudMonitor metric name.
-        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: system, custom, hybrid.
+        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: `system`, `custom`, `hybrid`.
         :param pulumi.Input[_builtins.int] min_adjustment_magnitude: The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
-        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
-        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
-        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
-        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
+        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
+        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
+        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         :param pulumi.Input[_builtins.int] scale_in_evaluation_count: The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.int] scale_out_evaluation_count: The number of consecutive times that the event-triggered task created for scale-outs must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.str] scaling_rule_name: Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
-        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingRuleStepAdjustmentArgs']]] step_adjustments: Steps for StepScalingRule. See `step_adjustment` below.
         :param pulumi.Input[_builtins.float] target_value: The target value for the metric.
         """
@@ -140,9 +140,9 @@ class ScalingRuleArgs:
     def adjustment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Adjustment mode of a scaling rule. Optional values:
-        - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-        - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-        - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+        - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+        - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+        - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         """
         return pulumi.get(self, "adjustment_type")
 
@@ -193,7 +193,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="disableScaleIn")
     def disable_scale_in(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether scale in by the target tracking policy is disabled. Default to false.
+        Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
         """
         return pulumi.get(self, "disable_scale_in")
 
@@ -205,7 +205,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="estimatedInstanceWarmup")
     def estimated_instance_warmup(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         """
         return pulumi.get(self, "estimated_instance_warmup")
 
@@ -265,7 +265,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the metric. Valid values: system, custom, hybrid.
+        The type of the metric. Valid values: `system`, `custom`, `hybrid`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -289,7 +289,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="predictiveScalingMode")
     def predictive_scaling_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+        The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
         """
         return pulumi.get(self, "predictive_scaling_mode")
 
@@ -301,7 +301,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="predictiveTaskBufferTime")
     def predictive_task_buffer_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+        The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
         """
         return pulumi.get(self, "predictive_task_buffer_time")
 
@@ -313,7 +313,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="predictiveValueBehavior")
     def predictive_value_behavior(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+        The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
         """
         return pulumi.get(self, "predictive_value_behavior")
 
@@ -325,7 +325,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="predictiveValueBuffer")
     def predictive_value_buffer(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         """
         return pulumi.get(self, "predictive_value_buffer")
 
@@ -373,7 +373,7 @@ class ScalingRuleArgs:
     @pulumi.getter(name="scalingRuleType")
     def scaling_rule_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         """
         return pulumi.get(self, "scaling_rule_type")
 
@@ -437,33 +437,33 @@ class _ScalingRuleState:
         Input properties used for looking up and filtering ScalingRule resources.
 
         :param pulumi.Input[_builtins.str] adjustment_type: Adjustment mode of a scaling rule. Optional values:
-               - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-               - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-               - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+               - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+               - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+               - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         :param pulumi.Input[_builtins.int] adjustment_value: The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
                - QuantityChangeInCapacity：(0, 500] U (-500, 0]
                - PercentChangeInCapacity：[0, 10000] U [-100, 0]
                - TotalCapacity：[0, 1000]
         :param pulumi.Input['ScalingRuleAlarmDimensionArgs'] alarm_dimension: AlarmDimension for StepScalingRule. See `alarm_dimension` below.
-        :param pulumi.Input[_builtins.str] ari: The unique identifier of the scaling rule.
+        :param pulumi.Input[_builtins.str] ari: (Computed, String) The unique identifier of the scaling rule.
         :param pulumi.Input[_builtins.int] cooldown: The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
-        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to false.
-        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
+        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingRuleHybridMetricArgs']]] hybrid_metrics: The Hybrid Cloud Monitoring metrics. See `hybrid_metrics` below.
         :param pulumi.Input[_builtins.str] hybrid_monitor_namespace: The ID of the Hybrid Cloud Monitoring metric repository.
         :param pulumi.Input[_builtins.int] initial_max_size: The maximum number of ECS instances that can be added to the scaling group. If you specify InitialMaxSize, you must also specify PredictiveValueBehavior.
         :param pulumi.Input[_builtins.str] metric_name: A CloudMonitor metric name.
-        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: system, custom, hybrid.
+        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: `system`, `custom`, `hybrid`.
         :param pulumi.Input[_builtins.int] min_adjustment_magnitude: The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
-        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
-        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
-        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
-        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
+        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
+        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
+        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         :param pulumi.Input[_builtins.int] scale_in_evaluation_count: The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.int] scale_out_evaluation_count: The number of consecutive times that the event-triggered task created for scale-outs must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling rule.
         :param pulumi.Input[_builtins.str] scaling_rule_name: Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
-        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingRuleStepAdjustmentArgs']]] step_adjustments: Steps for StepScalingRule. See `step_adjustment` below.
         :param pulumi.Input[_builtins.float] target_value: The target value for the metric.
         """
@@ -521,9 +521,9 @@ class _ScalingRuleState:
     def adjustment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Adjustment mode of a scaling rule. Optional values:
-        - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-        - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-        - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+        - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+        - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+        - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         """
         return pulumi.get(self, "adjustment_type")
 
@@ -562,7 +562,7 @@ class _ScalingRuleState:
     @pulumi.getter
     def ari(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the scaling rule.
+        (Computed, String) The unique identifier of the scaling rule.
         """
         return pulumi.get(self, "ari")
 
@@ -586,7 +586,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="disableScaleIn")
     def disable_scale_in(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether scale in by the target tracking policy is disabled. Default to false.
+        Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
         """
         return pulumi.get(self, "disable_scale_in")
 
@@ -598,7 +598,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="estimatedInstanceWarmup")
     def estimated_instance_warmup(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         """
         return pulumi.get(self, "estimated_instance_warmup")
 
@@ -658,7 +658,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the metric. Valid values: system, custom, hybrid.
+        The type of the metric. Valid values: `system`, `custom`, `hybrid`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -682,7 +682,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="predictiveScalingMode")
     def predictive_scaling_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+        The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
         """
         return pulumi.get(self, "predictive_scaling_mode")
 
@@ -694,7 +694,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="predictiveTaskBufferTime")
     def predictive_task_buffer_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+        The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
         """
         return pulumi.get(self, "predictive_task_buffer_time")
 
@@ -706,7 +706,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="predictiveValueBehavior")
     def predictive_value_behavior(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+        The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
         """
         return pulumi.get(self, "predictive_value_behavior")
 
@@ -718,7 +718,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="predictiveValueBuffer")
     def predictive_value_buffer(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         """
         return pulumi.get(self, "predictive_value_buffer")
 
@@ -778,7 +778,7 @@ class _ScalingRuleState:
     @pulumi.getter(name="scalingRuleType")
     def scaling_rule_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         """
         return pulumi.get(self, "scaling_rule_type")
 
@@ -931,32 +931,32 @@ class ScalingRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] adjustment_type: Adjustment mode of a scaling rule. Optional values:
-               - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-               - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-               - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+               - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+               - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+               - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         :param pulumi.Input[_builtins.int] adjustment_value: The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
                - QuantityChangeInCapacity：(0, 500] U (-500, 0]
                - PercentChangeInCapacity：[0, 10000] U [-100, 0]
                - TotalCapacity：[0, 1000]
         :param pulumi.Input[Union['ScalingRuleAlarmDimensionArgs', 'ScalingRuleAlarmDimensionArgsDict', 'outputs.ScalingRuleAlarmDimension']] alarm_dimension: AlarmDimension for StepScalingRule. See `alarm_dimension` below.
         :param pulumi.Input[_builtins.int] cooldown: The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
-        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to false.
-        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
+        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingRuleHybridMetricArgs', 'ScalingRuleHybridMetricArgsDict', 'outputs.ScalingRuleHybridMetric']]]] hybrid_metrics: The Hybrid Cloud Monitoring metrics. See `hybrid_metrics` below.
         :param pulumi.Input[_builtins.str] hybrid_monitor_namespace: The ID of the Hybrid Cloud Monitoring metric repository.
         :param pulumi.Input[_builtins.int] initial_max_size: The maximum number of ECS instances that can be added to the scaling group. If you specify InitialMaxSize, you must also specify PredictiveValueBehavior.
         :param pulumi.Input[_builtins.str] metric_name: A CloudMonitor metric name.
-        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: system, custom, hybrid.
+        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: `system`, `custom`, `hybrid`.
         :param pulumi.Input[_builtins.int] min_adjustment_magnitude: The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
-        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
-        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
-        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
-        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
+        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
+        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
+        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         :param pulumi.Input[_builtins.int] scale_in_evaluation_count: The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.int] scale_out_evaluation_count: The number of consecutive times that the event-triggered task created for scale-outs must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling rule.
         :param pulumi.Input[_builtins.str] scaling_rule_name: Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
-        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingRuleStepAdjustmentArgs', 'ScalingRuleStepAdjustmentArgsDict', 'outputs.ScalingRuleStepAdjustment']]]] step_adjustments: Steps for StepScalingRule. See `step_adjustment` below.
         :param pulumi.Input[_builtins.float] target_value: The target value for the metric.
         """
@@ -1168,33 +1168,33 @@ class ScalingRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] adjustment_type: Adjustment mode of a scaling rule. Optional values:
-               - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-               - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-               - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+               - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+               - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+               - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         :param pulumi.Input[_builtins.int] adjustment_value: The number of ECS instances to be adjusted in the scaling rule. This parameter is required and applicable only to simple scaling rules. The number of ECS instances to be adjusted in a single scaling activity cannot exceed 500. Value range:
                - QuantityChangeInCapacity：(0, 500] U (-500, 0]
                - PercentChangeInCapacity：[0, 10000] U [-100, 0]
                - TotalCapacity：[0, 1000]
         :param pulumi.Input[Union['ScalingRuleAlarmDimensionArgs', 'ScalingRuleAlarmDimensionArgsDict', 'outputs.ScalingRuleAlarmDimension']] alarm_dimension: AlarmDimension for StepScalingRule. See `alarm_dimension` below.
-        :param pulumi.Input[_builtins.str] ari: The unique identifier of the scaling rule.
+        :param pulumi.Input[_builtins.str] ari: (Computed, String) The unique identifier of the scaling rule.
         :param pulumi.Input[_builtins.int] cooldown: The cooldown time of the scaling rule. This parameter is applicable only to simple scaling rules. Value range: [0, 86,400], in seconds. The default value is empty，if not set, the return value will be 0, which is the default value of integer.
-        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to false.
-        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        :param pulumi.Input[_builtins.bool] disable_scale_in: Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
+        :param pulumi.Input[_builtins.int] estimated_instance_warmup: The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingRuleHybridMetricArgs', 'ScalingRuleHybridMetricArgsDict', 'outputs.ScalingRuleHybridMetric']]]] hybrid_metrics: The Hybrid Cloud Monitoring metrics. See `hybrid_metrics` below.
         :param pulumi.Input[_builtins.str] hybrid_monitor_namespace: The ID of the Hybrid Cloud Monitoring metric repository.
         :param pulumi.Input[_builtins.int] initial_max_size: The maximum number of ECS instances that can be added to the scaling group. If you specify InitialMaxSize, you must also specify PredictiveValueBehavior.
         :param pulumi.Input[_builtins.str] metric_name: A CloudMonitor metric name.
-        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: system, custom, hybrid.
+        :param pulumi.Input[_builtins.str] metric_type: The type of the metric. Valid values: `system`, `custom`, `hybrid`.
         :param pulumi.Input[_builtins.int] min_adjustment_magnitude: The minimum number of instances that must be scaled. This parameter takes effect if you set ScalingRuleType to SimpleScalingRule or StepScalingRule, and AdjustmentType to PercentChangeInCapacity.
-        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
-        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
-        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
-        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        :param pulumi.Input[_builtins.str] predictive_scaling_mode: The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
+        :param pulumi.Input[_builtins.int] predictive_task_buffer_time: The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
+        :param pulumi.Input[_builtins.str] predictive_value_behavior: The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
+        :param pulumi.Input[_builtins.int] predictive_value_buffer: The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         :param pulumi.Input[_builtins.int] scale_in_evaluation_count: The number of consecutive times that the event-triggered task created for scale-ins must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.int] scale_out_evaluation_count: The number of consecutive times that the event-triggered task created for scale-outs must meet the threshold conditions before an alert is triggered. After a target tracking scaling rule is created, an event-triggered task is automatically created and associated with the target tracking scaling rule.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling rule.
         :param pulumi.Input[_builtins.str] scaling_rule_name: Name shown for the scaling rule, which must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is scaling rule id.
-        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        :param pulumi.Input[_builtins.str] scaling_rule_type: The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingRuleStepAdjustmentArgs', 'ScalingRuleStepAdjustmentArgsDict', 'outputs.ScalingRuleStepAdjustment']]]] step_adjustments: Steps for StepScalingRule. See `step_adjustment` below.
         :param pulumi.Input[_builtins.float] target_value: The target value for the metric.
         """
@@ -1287,9 +1287,9 @@ class ScalingRule(pulumi.CustomResource):
     def adjustment_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Adjustment mode of a scaling rule. Optional values:
-        - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-        - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-        - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+        - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+        - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+        - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         """
         return pulumi.get(self, "adjustment_type")
 
@@ -1316,7 +1316,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter
     def ari(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the scaling rule.
+        (Computed, String) The unique identifier of the scaling rule.
         """
         return pulumi.get(self, "ari")
 
@@ -1332,7 +1332,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="disableScaleIn")
     def disable_scale_in(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether scale in by the target tracking policy is disabled. Default to false.
+        Indicates whether scale in by the target tracking policy is disabled. Default to `false`.
         """
         return pulumi.get(self, "disable_scale_in")
 
@@ -1340,7 +1340,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="estimatedInstanceWarmup")
     def estimated_instance_warmup(self) -> pulumi.Output[_builtins.int]:
         """
-        The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         """
         return pulumi.get(self, "estimated_instance_warmup")
 
@@ -1380,7 +1380,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the metric. Valid values: system, custom, hybrid.
+        The type of the metric. Valid values: `system`, `custom`, `hybrid`.
         """
         return pulumi.get(self, "metric_type")
 
@@ -1396,7 +1396,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="predictiveScalingMode")
     def predictive_scaling_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+        The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
         """
         return pulumi.get(self, "predictive_scaling_mode")
 
@@ -1404,7 +1404,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="predictiveTaskBufferTime")
     def predictive_task_buffer_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+        The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
         """
         return pulumi.get(self, "predictive_task_buffer_time")
 
@@ -1412,7 +1412,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="predictiveValueBehavior")
     def predictive_value_behavior(self) -> pulumi.Output[_builtins.str]:
         """
-        The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+        The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
         """
         return pulumi.get(self, "predictive_value_behavior")
 
@@ -1420,7 +1420,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="predictiveValueBuffer")
     def predictive_value_buffer(self) -> pulumi.Output[_builtins.int]:
         """
-        The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         """
         return pulumi.get(self, "predictive_value_buffer")
 
@@ -1460,7 +1460,7 @@ class ScalingRule(pulumi.CustomResource):
     @pulumi.getter(name="scalingRuleType")
     def scaling_rule_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         """
         return pulumi.get(self, "scaling_rule_type")
 

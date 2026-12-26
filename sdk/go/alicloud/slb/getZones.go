@@ -13,7 +13,7 @@ import (
 
 // This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 //
-// > **NOTE:** Available in v1.73.0+.
+// > **NOTE:** Available since v1.73.0+.
 //
 // ## Example Usage
 //
@@ -53,14 +53,11 @@ func GetZones(ctx *pulumi.Context, args *GetZonesArgs, opts ...pulumi.InvokeOpti
 
 // A collection of arguments for invoking getZones.
 type GetZonesArgs struct {
-	// Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
+	// Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
 	AvailableSlbAddressIpVersion *string `pulumi:"availableSlbAddressIpVersion"`
-	// Filter the results by a slb instance network type. Valid values:
-	// * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-	// * classic_internet: a public-facing SLB instance.
-	// * classic_intranet: an internal SLB instance that is deployed in a classic network.
+	// Filter the results by a slb instance network type. Supported values:
 	AvailableSlbAddressType *string `pulumi:"availableSlbAddressType"`
-	// Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+	// Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
 	//
 	// Deprecated: The parameter enableDetails has been deprecated from version v1.154.0+
 	EnableDetails *bool `pulumi:"enableDetails"`
@@ -80,14 +77,14 @@ type GetZonesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of primary zone IDs.
+	// (List) A list of primary zone IDs.
 	Ids []string `pulumi:"ids"`
-	// (Available in 1.157.0+) The primary zone.
+	// (String, Available in 1.157.0+) The primary zone.
 	MasterZoneId *string `pulumi:"masterZoneId"`
 	OutputFile   *string `pulumi:"outputFile"`
-	// (Available in 1.157.0+) The secondary zone.
+	// (String, Available in 1.157.0+) The secondary zone.
 	SlaveZoneId *string `pulumi:"slaveZoneId"`
-	// A list of availability zones. Each element contains the following attributes:
+	// A list of availability zones.
 	Zones []GetZonesZone `pulumi:"zones"`
 }
 
@@ -98,14 +95,11 @@ func GetZonesOutput(ctx *pulumi.Context, args GetZonesOutputArgs, opts ...pulumi
 
 // A collection of arguments for invoking getZones.
 type GetZonesOutputArgs struct {
-	// Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
+	// Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
 	AvailableSlbAddressIpVersion pulumi.StringPtrInput `pulumi:"availableSlbAddressIpVersion"`
-	// Filter the results by a slb instance network type. Valid values:
-	// * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-	// * classic_internet: a public-facing SLB instance.
-	// * classic_intranet: an internal SLB instance that is deployed in a classic network.
+	// Filter the results by a slb instance network type. Supported values:
 	AvailableSlbAddressType pulumi.StringPtrInput `pulumi:"availableSlbAddressType"`
-	// Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+	// Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
 	//
 	// Deprecated: The parameter enableDetails has been deprecated from version v1.154.0+
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
@@ -154,12 +148,12 @@ func (o GetZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of primary zone IDs.
+// (List) A list of primary zone IDs.
 func (o GetZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// (Available in 1.157.0+) The primary zone.
+// (String, Available in 1.157.0+) The primary zone.
 func (o GetZonesResultOutput) MasterZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.MasterZoneId }).(pulumi.StringPtrOutput)
 }
@@ -168,12 +162,12 @@ func (o GetZonesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// (Available in 1.157.0+) The secondary zone.
+// (String, Available in 1.157.0+) The secondary zone.
 func (o GetZonesResultOutput) SlaveZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.SlaveZoneId }).(pulumi.StringPtrOutput)
 }
 
-// A list of availability zones. Each element contains the following attributes:
+// A list of availability zones.
 func (o GetZonesResultOutput) Zones() GetZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []GetZonesZone { return v.Zones }).(GetZonesZoneArrayOutput)
 }

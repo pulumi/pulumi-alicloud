@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// ID of the zone. It is same as `MasterZoneId`.
+        /// (String) ID of the zone. It is same as `MasterZoneId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string SlaveZoneId;
         /// <summary>
-        /// (Deprecated from 1.157.0) A list of slb slave zone ids in which the slb master zone.
+        /// (Deprecated from 1.157.0, List) A list of slb slave zone ids in which the slb master zone.
         /// It has been deprecated from v1.157.0 and use `SlaveZoneId` instead.
         /// </summary>
         [Obsolete(@"the attribute SlbSlaveZoneIds has been deprecated from version 1.157.0 and use SlaveZoneId instead.")]

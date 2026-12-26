@@ -17,6 +17,8 @@ from . import outputs
 
 __all__ = [
     'EndpointIpConfig',
+    'InboundEndpointIpConfig',
+    'InboundEndpointTimeouts',
     'RuleAttachmentVpc',
     'RuleForwardIp',
     'ZoneAttachmentVpc',
@@ -106,6 +108,122 @@ class EndpointIpConfig(dict):
 
 
 @pulumi.output_type
+class InboundEndpointIpConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "azId":
+            suggest = "az_id"
+        elif key == "cidrBlock":
+            suggest = "cidr_block"
+        elif key == "vswitchId":
+            suggest = "vswitch_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InboundEndpointIpConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InboundEndpointIpConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InboundEndpointIpConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 az_id: _builtins.str,
+                 cidr_block: _builtins.str,
+                 vswitch_id: _builtins.str,
+                 ip: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str az_id: The availability zone ID of the VSwitch.
+        :param _builtins.str cidr_block: The subnet mask, in the CIDR format of the VSwitch.
+        :param _builtins.str vswitch_id: The VSwitch ID.
+        :param _builtins.str ip: The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ip_configs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+        """
+        pulumi.set(__self__, "az_id", az_id)
+        pulumi.set(__self__, "cidr_block", cidr_block)
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+
+    @_builtins.property
+    @pulumi.getter(name="azId")
+    def az_id(self) -> _builtins.str:
+        """
+        The availability zone ID of the VSwitch.
+        """
+        return pulumi.get(self, "az_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cidrBlock")
+    def cidr_block(self) -> _builtins.str:
+        """
+        The subnet mask, in the CIDR format of the VSwitch.
+        """
+        return pulumi.get(self, "cidr_block")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> _builtins.str:
+        """
+        The VSwitch ID.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> Optional[_builtins.str]:
+        """
+        The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ip_configs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+        """
+        return pulumi.get(self, "ip")
+
+
+@pulumi.output_type
+class InboundEndpointTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class RuleAttachmentVpc(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -131,7 +249,9 @@ class RuleAttachmentVpc(dict):
                  vpc_id: _builtins.str):
         """
         :param _builtins.str region_id: The region of the vpc. If not set, the current region will instead of.
-        :param _builtins.str vpc_id: The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+        :param _builtins.str vpc_id: The ID of the VPC.
+               
+               > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
         """
         pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -148,7 +268,9 @@ class RuleAttachmentVpc(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+        The ID of the VPC.
+
+        > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -294,14 +416,15 @@ class GetEndpointsEndpointResult(dict):
                  vpc_name: _builtins.str,
                  vpc_region_id: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str endpoint_name: The name of the resource.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str endpoint_name: (String) The name of the resource.
+        :param _builtins.str id: (String) The ID of the Endpoint.
         :param Sequence['GetEndpointsEndpointIpConfigArgs'] ip_configs: The Ip Configs.
-        :param _builtins.str security_group_id: The ID of the Security Group.
-        :param _builtins.str status: The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
-        :param _builtins.str vpc_id: The VPC ID.
-        :param _builtins.str vpc_name: The name of the VPC.
-        :param _builtins.str vpc_region_id: The Region of the VPC.
+        :param _builtins.str security_group_id: (String) The ID of the Security Group.
+        :param _builtins.str status: The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        :param _builtins.str vpc_id: (String) The VPC ID.
+        :param _builtins.str vpc_name: (String) The name of the VPC.
+        :param _builtins.str vpc_region_id: (String) The Region of the VPC.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "endpoint_name", endpoint_name)
@@ -317,7 +440,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -325,13 +448,16 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "endpoint_name")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Endpoint.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
@@ -346,7 +472,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the Security Group.
+        (String) The ID of the Security Group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -354,7 +480,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+        The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
         """
         return pulumi.get(self, "status")
 
@@ -362,7 +488,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The VPC ID.
+        (String) The VPC ID.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -370,7 +496,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> _builtins.str:
         """
-        The name of the VPC.
+        (String) The name of the VPC.
         """
         return pulumi.get(self, "vpc_name")
 
@@ -378,7 +504,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="vpcRegionId")
     def vpc_region_id(self) -> _builtins.str:
         """
-        The Region of the VPC.
+        (String) The Region of the VPC.
         """
         return pulumi.get(self, "vpc_region_id")
 
@@ -391,10 +517,10 @@ class GetEndpointsEndpointIpConfigResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str cidr_block: The Subnet mask.
-        :param _builtins.str ip: The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
-        :param _builtins.str vswitch_id: The Vswitch id.
-        :param _builtins.str zone_id: The Zone ID.
+        :param _builtins.str cidr_block: (String) The Subnet mask.
+        :param _builtins.str ip: (String) The IP address within the parameter range of the subnet mask.
+        :param _builtins.str vswitch_id: (String) The Vswitch id.
+        :param _builtins.str zone_id: (String) The Zone ID.
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "ip", ip)
@@ -405,7 +531,7 @@ class GetEndpointsEndpointIpConfigResult(dict):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> _builtins.str:
         """
-        The Subnet mask.
+        (String) The Subnet mask.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -413,7 +539,7 @@ class GetEndpointsEndpointIpConfigResult(dict):
     @pulumi.getter
     def ip(self) -> _builtins.str:
         """
-        The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
+        (String) The IP address within the parameter range of the subnet mask.
         """
         return pulumi.get(self, "ip")
 
@@ -421,7 +547,7 @@ class GetEndpointsEndpointIpConfigResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The Vswitch id.
+        (String) The Vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -429,7 +555,7 @@ class GetEndpointsEndpointIpConfigResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The Zone ID.
+        (String) The Zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -440,8 +566,8 @@ class GetResolverZonesZoneResult(dict):
                  status: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str status: The status of the Zone.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str status: The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -450,7 +576,7 @@ class GetResolverZonesZoneResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Zone.
+        The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
         """
         return pulumi.get(self, "status")
 
@@ -458,7 +584,7 @@ class GetResolverZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -477,15 +603,16 @@ class GetRulesRuleResult(dict):
                  type: _builtins.str,
                  zone_name: _builtins.str):
         """
-        :param Sequence['GetRulesRuleBindVpcArgs'] bind_vpcs: The List of the VPC. See the following `Block bind_vpcs`. **NOTE:** Available in v1.158.0+.
-        :param _builtins.str create_time: The creation time of the resource.
+        :param Sequence['GetRulesRuleBindVpcArgs'] bind_vpcs: The List of the VPC.
+        :param _builtins.str create_time: (String) The creation time of the resource.
         :param _builtins.str endpoint_id: The ID of the Endpoint.
-        :param _builtins.str endpoint_name: The Name of the Endpoint.
-        :param _builtins.str id: The ID of the Rule.
-        :param _builtins.str rule_id: The first ID of the resource.
-        :param _builtins.str rule_name: The name of the resource.
-        :param _builtins.str type: The type of the rule.
-        :param _builtins.str zone_name: The name of the forwarding zone.
+        :param _builtins.str endpoint_name: (String) The Name of the Endpoint.
+        :param Sequence['GetRulesRuleForwardIpArgs'] forward_ips: Forwarding targets.
+        :param _builtins.str id: (String) The ID of the Rule.
+        :param _builtins.str rule_id: (String) The first ID of the resource.
+        :param _builtins.str rule_name: (String) The name of the resource.
+        :param _builtins.str type: (String) The type of the rule.
+        :param _builtins.str zone_name: (String) The name of the forwarding zone.
         """
         pulumi.set(__self__, "bind_vpcs", bind_vpcs)
         pulumi.set(__self__, "create_time", create_time)
@@ -502,7 +629,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="bindVpcs")
     def bind_vpcs(self) -> Sequence['outputs.GetRulesRuleBindVpcResult']:
         """
-        The List of the VPC. See the following `Block bind_vpcs`. **NOTE:** Available in v1.158.0+.
+        The List of the VPC.
         """
         return pulumi.get(self, "bind_vpcs")
 
@@ -510,7 +637,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -526,20 +653,23 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> _builtins.str:
         """
-        The Name of the Endpoint.
+        (String) The Name of the Endpoint.
         """
         return pulumi.get(self, "endpoint_name")
 
     @_builtins.property
     @pulumi.getter(name="forwardIps")
     def forward_ips(self) -> Sequence['outputs.GetRulesRuleForwardIpResult']:
+        """
+        Forwarding targets.
+        """
         return pulumi.get(self, "forward_ips")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Rule.
+        (String) The ID of the Rule.
         """
         return pulumi.get(self, "id")
 
@@ -547,7 +677,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "rule_id")
 
@@ -555,7 +685,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "rule_name")
 
@@ -563,7 +693,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the rule.
+        (String) The type of the rule.
         """
         return pulumi.get(self, "type")
 
@@ -571,7 +701,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="zoneName")
     def zone_name(self) -> _builtins.str:
         """
-        The name of the forwarding zone.
+        (String) The name of the forwarding zone.
         """
         return pulumi.get(self, "zone_name")
 
@@ -584,10 +714,10 @@ class GetRulesRuleBindVpcResult(dict):
                  vpc_id: _builtins.str,
                  vpc_name: _builtins.str):
         """
-        :param _builtins.str region_id: The region ID of the vpc.
-        :param _builtins.str region_name: The Region Name of the vpc.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vpc_name: The Name of the VPC.
+        :param _builtins.str region_id: (String) The region ID of the vpc.
+        :param _builtins.str region_name: (String) The Region Name of the vpc.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vpc_name: (String) The Name of the VPC.
         """
         pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "region_name", region_name)
@@ -598,7 +728,7 @@ class GetRulesRuleBindVpcResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the vpc.
+        (String) The region ID of the vpc.
         """
         return pulumi.get(self, "region_id")
 
@@ -606,7 +736,7 @@ class GetRulesRuleBindVpcResult(dict):
     @pulumi.getter(name="regionName")
     def region_name(self) -> _builtins.str:
         """
-        The Region Name of the vpc.
+        (String) The Region Name of the vpc.
         """
         return pulumi.get(self, "region_name")
 
@@ -614,7 +744,7 @@ class GetRulesRuleBindVpcResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -622,7 +752,7 @@ class GetRulesRuleBindVpcResult(dict):
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> _builtins.str:
         """
-        The Name of the VPC.
+        (String) The Name of the VPC.
         """
         return pulumi.get(self, "vpc_name")
 
@@ -632,17 +762,27 @@ class GetRulesRuleForwardIpResult(dict):
     def __init__(__self__, *,
                  ip: _builtins.str,
                  port: _builtins.int):
+        """
+        :param _builtins.str ip: (String) The ip of the forwarding destination.
+        :param _builtins.int port: (Int) The port of the forwarding destination.
+        """
         pulumi.set(__self__, "ip", ip)
         pulumi.set(__self__, "port", port)
 
     @_builtins.property
     @pulumi.getter
     def ip(self) -> _builtins.str:
+        """
+        (String) The ip of the forwarding destination.
+        """
         return pulumi.get(self, "ip")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> _builtins.int:
+        """
+        (Int) The port of the forwarding destination.
+        """
         return pulumi.get(self, "port")
 
 
@@ -660,18 +800,18 @@ class GetZoneRecordsRecordResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Private Zone Record.
-        :param _builtins.int priority: The priority of the MX record.
-        :param _builtins.str record_id: The ID of the Record.
-        :param _builtins.str remark: The description of the Private Zone Record.
-        :param _builtins.str resource_record: The hostname of the Private Zone Record.
-        :param _builtins.str rr: The hostname of the Private Zone Record.
+        :param _builtins.str id: (String) The ID of the Private Zone Record.
+        :param _builtins.int priority: (Int) The priority of the MX record.
+        :param _builtins.str record_id: (String) The ID of the Record.
+        :param _builtins.str remark: (String) The description of the Private Zone Record.
+        :param _builtins.str resource_record: (String) The hostname of the Private Zone Record.
+        :param _builtins.str rr: (String) The hostname of the Private Zone Record.
         :param _builtins.str status: The status of the Resolve record. Valid values:
                - `ENABLE`: Enable resolution.
                - `DISABLE`: Pause parsing.
-        :param _builtins.int ttl: The time to live (TTL) of the Private Zone Record.
-        :param _builtins.str type: The type of the Private Zone Record.
-        :param _builtins.str value: The value of the Private Zone Record.
+        :param _builtins.int ttl: (Int) The time to live (TTL) of the Private Zone Record.
+        :param _builtins.str type: (String) The type of the Private Zone Record.
+        :param _builtins.str value: (String) The value of the Private Zone Record.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "priority", priority)
@@ -688,7 +828,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Private Zone Record.
+        (String) The ID of the Private Zone Record.
         """
         return pulumi.get(self, "id")
 
@@ -696,7 +836,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The priority of the MX record.
+        (Int) The priority of the MX record.
         """
         return pulumi.get(self, "priority")
 
@@ -704,7 +844,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter(name="recordId")
     def record_id(self) -> _builtins.str:
         """
-        The ID of the Record.
+        (String) The ID of the Record.
         """
         return pulumi.get(self, "record_id")
 
@@ -712,7 +852,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The description of the Private Zone Record.
+        (String) The description of the Private Zone Record.
         """
         return pulumi.get(self, "remark")
 
@@ -720,7 +860,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter(name="resourceRecord")
     def resource_record(self) -> _builtins.str:
         """
-        The hostname of the Private Zone Record.
+        (String) The hostname of the Private Zone Record.
         """
         return pulumi.get(self, "resource_record")
 
@@ -728,7 +868,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter
     def rr(self) -> _builtins.str:
         """
-        The hostname of the Private Zone Record.
+        (String) The hostname of the Private Zone Record.
         """
         return pulumi.get(self, "rr")
 
@@ -746,7 +886,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.int:
         """
-        The time to live (TTL) of the Private Zone Record.
+        (Int) The time to live (TTL) of the Private Zone Record.
         """
         return pulumi.get(self, "ttl")
 
@@ -754,7 +894,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the Private Zone Record.
+        (String) The type of the Private Zone Record.
         """
         return pulumi.get(self, "type")
 
@@ -762,7 +902,7 @@ class GetZoneRecordsRecordResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the Private Zone Record.
+        (String) The value of the Private Zone Record.
         """
         return pulumi.get(self, "value")
 
@@ -784,19 +924,19 @@ class GetZonesZoneResult(dict):
                  zone_id: _builtins.str,
                  zone_name: _builtins.str):
         """
-        :param Sequence['GetZonesZoneBindVpcArgs'] bind_vpcs: The VPCs associated with the zone. **Note:** `bind_vpcs` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.int create_timestamp: The time when the zone was created.
-        :param _builtins.str id: The ID of the Private Zone.
-        :param _builtins.bool is_ptr: Indicates whether the zone is a reverse lookup zone.
-        :param _builtins.str name: The Name of the Zone.
-        :param _builtins.str proxy_pattern: Indicates whether the recursive resolution proxy for subdomain names is enabled.
-        :param _builtins.int record_count: The number of Domain Name System (DNS) records added in the zone.
-        :param _builtins.str remark: The description of the zone.
+        :param Sequence['GetZonesZoneBindVpcArgs'] bind_vpcs: The VPCs associated with the zone.
+        :param _builtins.int create_timestamp: (Int) The time when the zone was created.
+        :param _builtins.str id: (String) The ID of the Private Zone.
+        :param _builtins.bool is_ptr: (Bool) Indicates whether the zone is a reverse lookup zone.
+        :param _builtins.str name: (String) The Name of the Zone.
+        :param _builtins.str proxy_pattern: (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
+        :param _builtins.int record_count: (Int) The number of Domain Name System (DNS) records added in the zone.
+        :param _builtins.str remark: (String) The description of the zone.
         :param _builtins.str resource_group_id: The ID of the resource group to which the zone belongs.
-        :param _builtins.bool slave_dns: Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `slave_dns` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.int update_timestamp: The time when the DNS record was updated.
-        :param _builtins.str zone_id: The ID of the Zone.
-        :param _builtins.str zone_name: The Name of the Private Zone.
+        :param _builtins.bool slave_dns: (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
+        :param _builtins.int update_timestamp: (Int) The time when the DNS record was updated.
+        :param _builtins.str zone_id: (String) The ID of the Zone.
+        :param _builtins.str zone_name: (String) The Name of the Private Zone.
         """
         pulumi.set(__self__, "bind_vpcs", bind_vpcs)
         pulumi.set(__self__, "create_timestamp", create_timestamp)
@@ -816,7 +956,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="bindVpcs")
     def bind_vpcs(self) -> Sequence['outputs.GetZonesZoneBindVpcResult']:
         """
-        The VPCs associated with the zone. **Note:** `bind_vpcs` takes effect only if `enable_details` is set to `true`.
+        The VPCs associated with the zone.
         """
         return pulumi.get(self, "bind_vpcs")
 
@@ -824,7 +964,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> _builtins.int:
         """
-        The time when the zone was created.
+        (Int) The time when the zone was created.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -832,7 +972,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Private Zone.
+        (String) The ID of the Private Zone.
         """
         return pulumi.get(self, "id")
 
@@ -840,7 +980,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="isPtr")
     def is_ptr(self) -> _builtins.bool:
         """
-        Indicates whether the zone is a reverse lookup zone.
+        (Bool) Indicates whether the zone is a reverse lookup zone.
         """
         return pulumi.get(self, "is_ptr")
 
@@ -848,7 +988,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The Name of the Zone.
+        (String) The Name of the Zone.
         """
         return pulumi.get(self, "name")
 
@@ -856,7 +996,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="proxyPattern")
     def proxy_pattern(self) -> _builtins.str:
         """
-        Indicates whether the recursive resolution proxy for subdomain names is enabled.
+        (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
         """
         return pulumi.get(self, "proxy_pattern")
 
@@ -864,7 +1004,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="recordCount")
     def record_count(self) -> _builtins.int:
         """
-        The number of Domain Name System (DNS) records added in the zone.
+        (Int) The number of Domain Name System (DNS) records added in the zone.
         """
         return pulumi.get(self, "record_count")
 
@@ -872,7 +1012,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The description of the zone.
+        (String) The description of the zone.
         """
         return pulumi.get(self, "remark")
 
@@ -888,7 +1028,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="slaveDns")
     def slave_dns(self) -> _builtins.bool:
         """
-        Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `slave_dns` takes effect only if `enable_details` is set to `true`.
+        (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
         """
         return pulumi.get(self, "slave_dns")
 
@@ -896,7 +1036,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> _builtins.int:
         """
-        The time when the DNS record was updated.
+        (Int) The time when the DNS record was updated.
         """
         return pulumi.get(self, "update_timestamp")
 
@@ -904,7 +1044,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the Zone.
+        (String) The ID of the Zone.
         """
         return pulumi.get(self, "zone_id")
 
@@ -912,7 +1052,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneName")
     def zone_name(self) -> _builtins.str:
         """
-        The Name of the Private Zone.
+        (String) The Name of the Private Zone.
         """
         return pulumi.get(self, "zone_name")
 
@@ -925,10 +1065,10 @@ class GetZonesZoneBindVpcResult(dict):
                  vpc_id: _builtins.str,
                  vpc_name: _builtins.str):
         """
-        :param _builtins.str region_id: The region ID of the VPC.
-        :param _builtins.str region_name: The name of the region where the VPC resides.
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vpc_name: The Name of the VPC.
+        :param _builtins.str region_id: (String) The region ID of the VPC.
+        :param _builtins.str region_name: (String) The name of the region where the VPC resides.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vpc_name: (String) The Name of the VPC.
         """
         pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "region_name", region_name)
@@ -939,7 +1079,7 @@ class GetZonesZoneBindVpcResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the VPC.
+        (String) The region ID of the VPC.
         """
         return pulumi.get(self, "region_id")
 
@@ -947,7 +1087,7 @@ class GetZonesZoneBindVpcResult(dict):
     @pulumi.getter(name="regionName")
     def region_name(self) -> _builtins.str:
         """
-        The name of the region where the VPC resides.
+        (String) The name of the region where the VPC resides.
         """
         return pulumi.get(self, "region_name")
 
@@ -955,7 +1095,7 @@ class GetZonesZoneBindVpcResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -963,7 +1103,7 @@ class GetZonesZoneBindVpcResult(dict):
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> _builtins.str:
         """
-        The Name of the VPC.
+        (String) The Name of the VPC.
         """
         return pulumi.get(self, "vpc_name")
 

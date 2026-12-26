@@ -109,12 +109,20 @@ namespace Pulumi.AliCloud.ApiGateway
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Api Gateway Plugin Attachment can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:apigateway/pluginAttachment:PluginAttachment example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:apigateway/pluginAttachment:PluginAttachment")]
     public partial class PluginAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ApiId that plugin attaches to.
+        /// The `ApiId` that plugin attaches to.
         /// </summary>
         [Output("apiId")]
         public Output<string> ApiId { get; private set; } = null!;
@@ -132,7 +140,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string> PluginId { get; private set; } = null!;
 
         /// <summary>
-        /// Stage that the plugin attaches to.
+        /// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         /// </summary>
         [Output("stageName")]
         public Output<string> StageName { get; private set; } = null!;
@@ -184,7 +192,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class PluginAttachmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ApiId that plugin attaches to.
+        /// The `ApiId` that plugin attaches to.
         /// </summary>
         [Input("apiId", required: true)]
         public Input<string> ApiId { get; set; } = null!;
@@ -202,7 +210,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string> PluginId { get; set; } = null!;
 
         /// <summary>
-        /// Stage that the plugin attaches to.
+        /// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         /// </summary>
         [Input("stageName", required: true)]
         public Input<string> StageName { get; set; } = null!;
@@ -216,7 +224,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class PluginAttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ApiId that plugin attaches to.
+        /// The `ApiId` that plugin attaches to.
         /// </summary>
         [Input("apiId")]
         public Input<string>? ApiId { get; set; }
@@ -234,7 +242,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? PluginId { get; set; }
 
         /// <summary>
-        /// Stage that the plugin attaches to.
+        /// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
         /// </summary>
         [Input("stageName")]
         public Input<string>? StageName { get; set; }

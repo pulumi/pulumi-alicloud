@@ -70,7 +70,7 @@ type ResourceShare struct {
 	// - false (default): Only sharing within the resource directory is allowed.
 	// - true: Allow sharing to any account.
 	AllowExternalTargets pulumi.BoolPtrOutput `pulumi:"allowExternalTargets"`
-	// The create time of resource share.
+	// (String) The create time of resource share.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Share permission name. When it is empty, the system automatically binds the default permissions associated with the resource type. For more information, see [Permission Library](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/user-guide/permissions-for-resource-sharing).
 	//
@@ -86,13 +86,13 @@ type ResourceShare struct {
 	ResourceProperties ResourceShareResourcePropertyArrayOutput `pulumi:"resourceProperties"`
 	// The name of resource share.
 	ResourceShareName pulumi.StringOutput `pulumi:"resourceShareName"`
-	// The owner of resource share,  `Self` and `OtherAccounts`.
+	// (String) The owner of resource share,  `Self` and `OtherAccounts`.
 	ResourceShareOwner pulumi.StringOutput `pulumi:"resourceShareOwner"`
 	// List of shared resources. See `resources` below.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Resources ResourceShareResourceArrayOutput `pulumi:"resources"`
-	// The status of resource share.  `Active`,`Deleted` and `Deleting`.
+	// (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -139,7 +139,7 @@ type resourceShareState struct {
 	// - false (default): Only sharing within the resource directory is allowed.
 	// - true: Allow sharing to any account.
 	AllowExternalTargets *bool `pulumi:"allowExternalTargets"`
-	// The create time of resource share.
+	// (String) The create time of resource share.
 	CreateTime *string `pulumi:"createTime"`
 	// Share permission name. When it is empty, the system automatically binds the default permissions associated with the resource type. For more information, see [Permission Library](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/user-guide/permissions-for-resource-sharing).
 	//
@@ -155,13 +155,13 @@ type resourceShareState struct {
 	ResourceProperties []ResourceShareResourceProperty `pulumi:"resourceProperties"`
 	// The name of resource share.
 	ResourceShareName *string `pulumi:"resourceShareName"`
-	// The owner of resource share,  `Self` and `OtherAccounts`.
+	// (String) The owner of resource share,  `Self` and `OtherAccounts`.
 	ResourceShareOwner *string `pulumi:"resourceShareOwner"`
 	// List of shared resources. See `resources` below.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Resources []ResourceShareResource `pulumi:"resources"`
-	// The status of resource share.  `Active`,`Deleted` and `Deleting`.
+	// (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -176,7 +176,7 @@ type ResourceShareState struct {
 	// - false (default): Only sharing within the resource directory is allowed.
 	// - true: Allow sharing to any account.
 	AllowExternalTargets pulumi.BoolPtrInput
-	// The create time of resource share.
+	// (String) The create time of resource share.
 	CreateTime pulumi.StringPtrInput
 	// Share permission name. When it is empty, the system automatically binds the default permissions associated with the resource type. For more information, see [Permission Library](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/user-guide/permissions-for-resource-sharing).
 	//
@@ -192,13 +192,13 @@ type ResourceShareState struct {
 	ResourceProperties ResourceShareResourcePropertyArrayInput
 	// The name of resource share.
 	ResourceShareName pulumi.StringPtrInput
-	// The owner of resource share,  `Self` and `OtherAccounts`.
+	// (String) The owner of resource share,  `Self` and `OtherAccounts`.
 	ResourceShareOwner pulumi.StringPtrInput
 	// List of shared resources. See `resources` below.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Resources ResourceShareResourceArrayInput
-	// The status of resource share.  `Active`,`Deleted` and `Deleting`.
+	// (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -375,7 +375,7 @@ func (o ResourceShareOutput) AllowExternalTargets() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ResourceShare) pulumi.BoolPtrOutput { return v.AllowExternalTargets }).(pulumi.BoolPtrOutput)
 }
 
-// The create time of resource share.
+// (String) The create time of resource share.
 func (o ResourceShareOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceShare) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -409,7 +409,7 @@ func (o ResourceShareOutput) ResourceShareName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceShare) pulumi.StringOutput { return v.ResourceShareName }).(pulumi.StringOutput)
 }
 
-// The owner of resource share,  `Self` and `OtherAccounts`.
+// (String) The owner of resource share,  `Self` and `OtherAccounts`.
 func (o ResourceShareOutput) ResourceShareOwner() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceShare) pulumi.StringOutput { return v.ResourceShareOwner }).(pulumi.StringOutput)
 }
@@ -421,7 +421,7 @@ func (o ResourceShareOutput) Resources() ResourceShareResourceArrayOutput {
 	return o.ApplyT(func(v *ResourceShare) ResourceShareResourceArrayOutput { return v.Resources }).(ResourceShareResourceArrayOutput)
 }
 
-// The status of resource share.  `Active`,`Deleted` and `Deleting`.
+// (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
 func (o ResourceShareOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceShare) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

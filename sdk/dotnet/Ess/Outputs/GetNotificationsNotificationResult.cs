@@ -14,21 +14,21 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetNotificationsNotificationResult
     {
         /// <summary>
-        /// ID of the notification.
+        /// (String) ID of the notification.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Optional,Available since v1.283.0) The encoding format for the message content. Valid values:
+        /// (Computed, String, Available since v1.283.0) The encoding format for the message content. Valid values:
         /// - `PlainText`: PlainText: The content is in plaintext. No need to be encoded.
         /// - `Base64`: The content is Base64-encoded.
         /// </summary>
         public readonly string MessageEncoding;
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) for the notification object.
+        /// (String) The Alibaba Cloud Resource Name (ARN) for the notification object.
         /// </summary>
         public readonly string NotificationArn;
         /// <summary>
-        /// The notification types of Auto Scaling events and resource changes.
+        /// (Set) The notification types of Auto Scaling events and resource changes.
         /// </summary>
         public readonly ImmutableArray<string> NotificationTypes;
         /// <summary>
@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly string ScalingGroupId;
         /// <summary>
-        /// (Optional,Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
+        /// (Computed, String, Available since v1.283.0) The time zone of notifications. The value is displayed in UTC. For example, a value of UTC+8 indicates that the time is 8 hours ahead of Coordinated Universal Time, and a value of UTC-7 indicates that the time is 7 hours behind Coordinated Universal Time.
         /// </summary>
         public readonly string TimeZone;
 

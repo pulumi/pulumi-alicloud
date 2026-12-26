@@ -57,7 +57,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
      * 
      * @deprecated Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
      * 
@@ -67,7 +67,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Map<String,String>> dimensions;
 
     /**
-     * @return Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+     * @return Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
      * 
      * @deprecated Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
      * 
@@ -78,14 +78,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`.
+     * The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
      * 
      */
     @Import(name="effectiveInterval")
     private @Nullable Output<String> effectiveInterval;
 
     /**
-     * @return The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`.
+     * @return The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
      * 
      */
     public Optional<Output<String>> effectiveInterval() {
@@ -108,7 +108,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      * &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
      * 
@@ -120,7 +120,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> endTime;
 
     /**
-     * @return Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * @return Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      * &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
      * 
@@ -193,14 +193,14 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+     * Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
      * 
      */
     @Import(name="metricDimensions")
     private @Nullable Output<String> metricDimensions;
 
     /**
-     * @return Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+     * @return Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
      * 
      */
     public Optional<Output<String>> metricDimensions() {
@@ -239,7 +239,8 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-     * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+     * 
+     * &gt; **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
      * 
      */
     @Import(name="project", required=true)
@@ -247,7 +248,8 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-     * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+     * 
+     * &gt; **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
      * 
      */
     public Output<String> project() {
@@ -255,14 +257,18 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+     * The Prometheus alert rule. See `prometheus` below.
+     * 
+     * &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
      * 
      */
     @Import(name="prometheuses")
     private @Nullable Output<List<AlarmPrometheusArgs>> prometheuses;
 
     /**
-     * @return The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+     * @return The Prometheus alert rule. See `prometheus` below.
+     * 
+     * &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
      * 
      */
     public Optional<Output<List<AlarmPrometheusArgs>>> prometheuses() {
@@ -285,7 +291,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      * @deprecated Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
      * 
@@ -295,7 +301,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> startTime;
 
     /**
-     * @return Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * @return Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      * @deprecated Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
      * 
@@ -446,7 +452,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dimensions Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+         * @param dimensions Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
          * 
          * @return builder
          * 
@@ -460,7 +466,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dimensions Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+         * @param dimensions Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
          * 
          * @return builder
          * 
@@ -473,7 +479,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effectiveInterval The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`.
+         * @param effectiveInterval The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
          * 
          * @return builder
          * 
@@ -484,7 +490,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effectiveInterval The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`.
+         * @param effectiveInterval The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
          * 
          * @return builder
          * 
@@ -515,7 +521,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+         * @param endTime Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
          * 
          * &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
          * 
@@ -531,7 +537,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+         * @param endTime Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
          * 
          * &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
          * 
@@ -630,7 +636,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricDimensions Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+         * @param metricDimensions Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
          * 
          * @return builder
          * 
@@ -641,7 +647,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricDimensions Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+         * @param metricDimensions Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
          * 
          * @return builder
          * 
@@ -694,7 +700,8 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param project The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-         * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+         * 
+         * &gt; **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
          * 
          * @return builder
          * 
@@ -706,7 +713,8 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param project The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-         * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+         * 
+         * &gt; **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
          * 
          * @return builder
          * 
@@ -716,7 +724,9 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param prometheuses The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+         * @param prometheuses The Prometheus alert rule. See `prometheus` below.
+         * 
+         * &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
          * 
          * @return builder
          * 
@@ -727,7 +737,9 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param prometheuses The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+         * @param prometheuses The Prometheus alert rule. See `prometheus` below.
+         * 
+         * &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
          * 
          * @return builder
          * 
@@ -737,7 +749,9 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param prometheuses The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+         * @param prometheuses The Prometheus alert rule. See `prometheus` below.
+         * 
+         * &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
          * 
          * @return builder
          * 
@@ -768,7 +782,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startTime Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+         * @param startTime Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
          * 
          * @return builder
          * 
@@ -782,7 +796,7 @@ public final class AlarmArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startTime Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+         * @param startTime Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
          * 
          * @return builder
          * 

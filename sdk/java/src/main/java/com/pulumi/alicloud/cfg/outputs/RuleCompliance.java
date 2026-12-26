@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RuleCompliance {
     /**
-     * @return The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+     * @return (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
      * 
      */
     private @Nullable String complianceType;
     /**
-     * @return The count of compliance.
+     * @return (Int) The count of compliance.
      * 
      */
     private @Nullable Integer count;
 
     private RuleCompliance() {}
     /**
-     * @return The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+     * @return (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
      * 
      */
     public Optional<String> complianceType() {
         return Optional.ofNullable(this.complianceType);
     }
     /**
-     * @return The count of compliance.
+     * @return (Int) The count of compliance.
      * 
      */
     public Optional<Integer> count() {

@@ -62,14 +62,22 @@ public final class WorkspaceRunArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource attribute fields representing the source type
+     * The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     * 
+     * &gt; **NOTE:** The default is empty (not set).
      * 
      */
     @Import(name="sourceType")
     private @Nullable Output<String> sourceType;
 
     /**
-     * @return Resource attribute fields representing the source type
+     * @return The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     * 
+     * &gt; **NOTE:** The default is empty (not set).
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -167,7 +175,11 @@ public final class WorkspaceRunArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceType Resource attribute fields representing the source type
+         * @param sourceType The source type of the PAI workload associated with the run. Supported values:
+         * - `TrainingService`: PAI TrainingService.
+         * - `DLC`: Data Lake Compute (DLC).
+         * 
+         * &gt; **NOTE:** The default is empty (not set).
          * 
          * @return builder
          * 
@@ -178,7 +190,11 @@ public final class WorkspaceRunArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceType Resource attribute fields representing the source type
+         * @param sourceType The source type of the PAI workload associated with the run. Supported values:
+         * - `TrainingService`: PAI TrainingService.
+         * - `DLC`: Data Lake Compute (DLC).
+         * 
+         * &gt; **NOTE:** The default is empty (not set).
          * 
          * @return builder
          * 

@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetBaseInstancesInstance {
     /**
-     * @return The product code of the OceanBase cluster.
+     * @return (String) The product code of the OceanBase cluster.
      * 
      */
     private String commodityCode;
     /**
-     * @return The number of CPU cores of the cluster.
+     * @return (Int) The number of CPU cores of the cluster.
      * 
      */
     private Integer cpu;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The size of the storage space, in GB.
+     * @return (String) The size of the storage space, in GB.
      * 
      */
     private String diskSize;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return Cluster specification information.
+     * @return (String) Cluster specification information.
      * 
      */
     private String instanceClass;
@@ -48,17 +48,17 @@ public final class GetBaseInstancesInstance {
      */
     private String instanceId;
     /**
-     * @return OceanBase cluster name.
+     * @return OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
      * 
      */
     private String instanceName;
     /**
-     * @return The number of nodes in the cluster.
+     * @return (String) The number of nodes in the cluster.
      * 
      */
     private String nodeNum;
     /**
-     * @return The payment method of the instance.
+     * @return (String) The payment method of the instance.
      * 
      */
     private String paymentType;
@@ -68,59 +68,59 @@ public final class GetBaseInstancesInstance {
      */
     private String resourceGroupId;
     /**
-     * @return Series of OceanBase clusters.
+     * @return (String) Series of OceanBase clusters.
      * 
      */
     private String series;
     /**
-     * @return The status of the resource.
+     * @return The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
      * 
      */
     private String status;
     /**
-     * @return Information about the zone where the cluster is deployed.
+     * @return (List) Information about the zone where the cluster is deployed.
      * 
      */
     private List<String> zones;
 
     private GetBaseInstancesInstance() {}
     /**
-     * @return The product code of the OceanBase cluster.
+     * @return (String) The product code of the OceanBase cluster.
      * 
      */
     public String commodityCode() {
         return this.commodityCode;
     }
     /**
-     * @return The number of CPU cores of the cluster.
+     * @return (Int) The number of CPU cores of the cluster.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The size of the storage space, in GB.
+     * @return (String) The size of the storage space, in GB.
      * 
      */
     public String diskSize() {
         return this.diskSize;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Cluster specification information.
+     * @return (String) Cluster specification information.
      * 
      */
     public String instanceClass() {
@@ -134,21 +134,21 @@ public final class GetBaseInstancesInstance {
         return this.instanceId;
     }
     /**
-     * @return OceanBase cluster name.
+     * @return OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The number of nodes in the cluster.
+     * @return (String) The number of nodes in the cluster.
      * 
      */
     public String nodeNum() {
         return this.nodeNum;
     }
     /**
-     * @return The payment method of the instance.
+     * @return (String) The payment method of the instance.
      * 
      */
     public String paymentType() {
@@ -162,21 +162,21 @@ public final class GetBaseInstancesInstance {
         return this.resourceGroupId;
     }
     /**
-     * @return Series of OceanBase clusters.
+     * @return (String) Series of OceanBase clusters.
      * 
      */
     public String series() {
         return this.series;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Information about the zone where the cluster is deployed.
+     * @return (List) Information about the zone where the cluster is deployed.
      * 
      */
     public List<String> zones() {

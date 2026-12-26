@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAclsAclAclEntry {
     /**
-     * @return Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
+     * @return (String) Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
      * 
      */
     private String description;
     /**
-     * @return The resource ID in terraform of Acl.
+     * @return (String) The resource ID in terraform of Acl.
      * 
      */
     private String entry;
     /**
-     * @return The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+     * @return The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     private String status;
 
     private GetAclsAclAclEntry() {}
     /**
-     * @return Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
+     * @return (String) Access Control Entries Note Description Length Is Limited to 1 to 256 Characters, Letters, digital, the Dash (-), a Forward Slash (/), Half a Period (.) and Underscores (_), Support Chinese Characters.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The resource ID in terraform of Acl.
+     * @return (String) The resource ID in terraform of Acl.
      * 
      */
     public String entry() {
         return this.entry;
     }
     /**
-     * @return The status of the ACL entry. Valid values: `Adding` , `Available` and `Removing`. `Adding`: The entry is being added. `Available`: The entry is added and available. `Removing`: The entry is being removed.
+     * @return The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     public String status() {

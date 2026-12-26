@@ -35,14 +35,14 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Alarm contact group.
+     * The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
      * 
      */
     @Import(name="contactGroups")
     private @Nullable Output<String> contactGroups;
 
     /**
-     * @return Alarm contact group.
+     * @return The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
      * 
      */
     public Optional<Output<String>> contactGroups() {
@@ -65,14 +65,14 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The time period during which the alert rule is effective.
+     * The time window when the rule is active, for example `05:31-23:59`.
      * 
      */
     @Import(name="effectiveInterval")
     private @Nullable Output<String> effectiveInterval;
 
     /**
-     * @return The time period during which the alert rule is effective.
+     * @return The time window when the rule is active, for example `05:31-23:59`.
      * 
      */
     public Optional<Output<String>> effectiveInterval() {
@@ -140,14 +140,14 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+     * The alert detection interval in seconds, for example `&#34;60&#34;`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
      * 
      */
     @Import(name="interval")
     private @Nullable Output<String> interval;
 
     /**
-     * @return The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+     * @return The alert detection interval in seconds, for example `&#34;60&#34;`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
      * 
      */
     public Optional<Output<String>> interval() {
@@ -185,14 +185,14 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The time period during which the alert rule is ineffective.
+     * The time window when the rule is inactive, for example `00:00-05:30`.
      * 
      */
     @Import(name="noEffectiveInterval")
     private @Nullable Output<String> noEffectiveInterval;
 
     /**
-     * @return The time period during which the alert rule is ineffective.
+     * @return The time window when the rule is inactive, for example `00:00-05:30`.
      * 
      */
     public Optional<Output<String>> noEffectiveInterval() {
@@ -200,14 +200,14 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * @return The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -245,14 +245,14 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of Group Metric Rule.
+     * (String) The status of Group Metric Rule.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Group Metric Rule.
+     * @return (String) The status of Group Metric Rule.
      * 
      */
     public Optional<Output<String>> status() {
@@ -275,14 +275,14 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The callback URL.
+     * A publicly reachable callback URL that accepts HTTP `POST` notifications.
      * 
      */
     @Import(name="webhook")
     private @Nullable Output<String> webhook;
 
     /**
-     * @return The callback URL.
+     * @return A publicly reachable callback URL that accepts HTTP `POST` notifications.
      * 
      */
     public Optional<Output<String>> webhook() {
@@ -352,7 +352,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param contactGroups Alarm contact group.
+         * @param contactGroups The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param contactGroups Alarm contact group.
+         * @param contactGroups The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param effectiveInterval The time period during which the alert rule is effective.
+         * @param effectiveInterval The time window when the rule is active, for example `05:31-23:59`.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param effectiveInterval The time period during which the alert rule is effective.
+         * @param effectiveInterval The time window when the rule is active, for example `05:31-23:59`.
          * 
          * @return builder
          * 
@@ -499,7 +499,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param interval The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+         * @param interval The alert detection interval in seconds, for example `&#34;60&#34;`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
          * 
          * @return builder
          * 
@@ -510,7 +510,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param interval The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+         * @param interval The alert detection interval in seconds, for example `&#34;60&#34;`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
          * 
          * @return builder
          * 
@@ -562,7 +562,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param noEffectiveInterval The time period during which the alert rule is ineffective.
+         * @param noEffectiveInterval The time window when the rule is inactive, for example `00:00-05:30`.
          * 
          * @return builder
          * 
@@ -573,7 +573,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param noEffectiveInterval The time period during which the alert rule is ineffective.
+         * @param noEffectiveInterval The time window when the rule is inactive, for example `00:00-05:30`.
          * 
          * @return builder
          * 
@@ -583,7 +583,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+         * @param period The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
          * 
          * @return builder
          * 
@@ -594,7 +594,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+         * @param period The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
          * 
          * @return builder
          * 
@@ -646,7 +646,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of Group Metric Rule.
+         * @param status (String) The status of Group Metric Rule.
          * 
          * @return builder
          * 
@@ -657,7 +657,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of Group Metric Rule.
+         * @param status (String) The status of Group Metric Rule.
          * 
          * @return builder
          * 
@@ -698,7 +698,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param webhook The callback URL.
+         * @param webhook A publicly reachable callback URL that accepts HTTP `POST` notifications.
          * 
          * @return builder
          * 
@@ -709,7 +709,7 @@ public final class GroupMetricRuleState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param webhook The callback URL.
+         * @param webhook A publicly reachable callback URL that accepts HTTP `POST` notifications.
          * 
          * @return builder
          * 

@@ -109,14 +109,14 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Script execution location.
+     * Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      * 
      */
     @Import(name="position")
     private @Nullable Output<String> position;
 
     /**
-     * @return Script execution location.
+     * @return Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
      * 
      */
     public Optional<Output<String>> position() {
@@ -124,14 +124,14 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * AScript script content.
+     * The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
      * 
      */
     @Import(name="scriptContent")
     private @Nullable Output<String> scriptContent;
 
     /**
-     * @return AScript script content.
+     * @return The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
      * 
      */
     public Optional<Output<String>> scriptContent() {
@@ -139,14 +139,14 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Script status
+     * (String) Script status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Script status
+     * @return (String) Script status
      * 
      */
     public Optional<Output<String>> status() {
@@ -322,7 +322,7 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param position Script execution location.
+         * @param position Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param position Script execution location.
+         * @param position Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scriptContent AScript script content.
+         * @param scriptContent The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scriptContent AScript script content.
+         * @param scriptContent The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, &#39;^/1.txt$&#39;), $arg_type) { rewrite(concat(&#39;/1.&#39;, $arg_type), &#39;break&#39;) }`.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Script status
+         * @param status (String) Script status
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class AScriptState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Script status
+         * @param status (String) Script status
          * 
          * @return builder
          * 

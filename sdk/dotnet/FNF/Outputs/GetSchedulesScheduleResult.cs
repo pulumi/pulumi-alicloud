@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.FNF.Outputs
     public sealed class GetSchedulesScheduleResult
     {
         /// <summary>
-        /// The CRON expression of the time-based schedule to be created.
+        /// (String) The CRON expression of the time-based schedule to be created.
         /// </summary>
         public readonly string CronExpression;
         /// <summary>
-        /// The description of the time-based schedule to be created.
+        /// (String) The description of the time-based schedule to be created.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Specifies whether to enable the time-based schedule you want to create.
+        /// (Bool) Specifies whether to enable the time-based schedule you want to create.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// The ID of the Schedule.
+        /// (String) The ID of the Schedule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the time-based schedule was last updated.
+        /// (String) The time when the time-based schedule was last updated.
         /// </summary>
         public readonly string LastModifiedTime;
         /// <summary>
-        /// The trigger message of the time-based schedule to be created. It must be in JSON object format.
+        /// (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
         /// </summary>
         public readonly string Payload;
         /// <summary>
-        /// The ID of the time-based schedule.
+        /// (String) The ID of the time-based schedule.
         /// </summary>
         public readonly string ScheduleId;
         /// <summary>
-        /// The name of the time-based schedule to be created.
+        /// (String) The name of the time-based schedule to be created.
         /// </summary>
         public readonly string ScheduleName;
 

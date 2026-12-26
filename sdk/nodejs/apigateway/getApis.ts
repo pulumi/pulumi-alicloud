@@ -102,15 +102,15 @@ export interface GetApisArgs {
  */
 export interface GetApisResult {
     /**
-     * (Available since v1.224.0) The ID of the API.
+     * (String, Available since v1.224.0) The ID of the API.
      */
     readonly apiId?: string;
     /**
-     * A list of APIs. Each element contains the following attributes:
+     * A list of APIs.
      */
     readonly apis: outputs.apigateway.GetApisApi[];
     /**
-     * The ID of the API group.
+     * (String) The ID of the API group.
      */
     readonly groupId?: string;
     /**
@@ -120,7 +120,7 @@ export interface GetApisResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of API names.
+     * (List) A list of API names.
      */
     readonly names: string[];
     readonly outputFile?: string;

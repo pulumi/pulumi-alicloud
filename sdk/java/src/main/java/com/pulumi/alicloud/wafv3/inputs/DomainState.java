@@ -41,14 +41,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The CNAME assigned by WAF to the domain name.
+     * (String) The CNAME assigned by WAF to the domain name.
      * 
      */
     @Import(name="cname")
     private @Nullable Output<String> cname;
 
     /**
-     * @return The CNAME assigned by WAF to the domain name.
+     * @return (String) The CNAME assigned by WAF to the domain name.
      * 
      */
     public Optional<Output<String>> cname() {
@@ -71,14 +71,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Import(name="domainId")
     private @Nullable Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Optional<Output<String>> domainId() {
@@ -146,14 +146,14 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the domain name.
+     * (Int) The status of the domain name.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the domain name.
+     * @return (Int) The status of the domain name.
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -236,7 +236,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cname The CNAME assigned by WAF to the domain name.
+         * @param cname (String) The CNAME assigned by WAF to the domain name.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cname The CNAME assigned by WAF to the domain name.
+         * @param cname (String) The CNAME assigned by WAF to the domain name.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the domain name.
+         * @param status (Int) The status of the domain name.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class DomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the domain name.
+         * @param status (Int) The status of the domain name.
          * 
          * @return builder
          * 

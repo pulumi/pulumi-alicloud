@@ -34,14 +34,14 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The specifications of the PolarDB gateway.
+     * The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     @Import(name="dbClusterClass")
     private @Nullable Output<String> dbClusterClass;
 
     /**
-     * @return The specifications of the PolarDB gateway.
+     * @return The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     public Optional<Output<String>> dbClusterClass() {
@@ -49,14 +49,14 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     @Import(name="dbType")
     private @Nullable Output<String> dbType;
 
     /**
-     * @return The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * @return The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     public Optional<Output<String>> dbType() {
@@ -154,14 +154,14 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zone ID of the PolarDB gateway.
+     * The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return The zone ID of the PolarDB gateway.
+     * @return The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -223,7 +223,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The specifications of the PolarDB gateway.
+         * @param dbClusterClass The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The specifications of the PolarDB gateway.
+         * @param dbClusterClass The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`.
+         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -255,7 +255,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`.
+         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The zone ID of the PolarDB gateway.
+         * @param zoneId The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
          * 
          * @return builder
          * 
@@ -402,7 +402,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The zone ID of the PolarDB gateway.
+         * @param zoneId The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
          * 
          * @return builder
          * 

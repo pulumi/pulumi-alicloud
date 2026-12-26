@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Cfg
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+        /// The risk level. Supported values:
         /// </summary>
         [Input("riskLevel")]
         public int? RiskLevel { get; set; }
@@ -231,7 +231,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+        /// The risk level. Supported values:
         /// </summary>
         [Input("riskLevel")]
         public Input<int>? RiskLevel { get; set; }
@@ -253,11 +253,11 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class GetAggregateConfigRulesResult
     {
         /// <summary>
-        /// The name of the rule.
+        /// (String) The name of the rule.
         /// </summary>
         public readonly string? AggregateConfigRuleName;
         /// <summary>
-        /// The ID of Aggregator.
+        /// (String) The ID of Aggregator.
         /// </summary>
         public readonly string AggregatorId;
         public readonly bool? EnableDetails;
@@ -268,20 +268,20 @@ namespace Pulumi.AliCloud.Cfg
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Aggregate Config Rule names.
+        /// (List) A list of Aggregate Config Rule names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
+        /// (Int) The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
         /// </summary>
         public readonly int? RiskLevel;
         /// <summary>
-        /// A list of Config Aggregate Config Rules. Each element contains the following attributes:
+        /// A list of Config Aggregate Config Rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAggregateConfigRulesRuleResult> Rules;
         /// <summary>
-        /// The status of the rule.
+        /// (String) The status of the rule.
         /// </summary>
         public readonly string? Status;
 

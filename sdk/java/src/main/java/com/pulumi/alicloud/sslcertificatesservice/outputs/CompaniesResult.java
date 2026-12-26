@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CompaniesResult {
     /**
-     * @return A list of Company Entries. Each element contains the following attributes:
+     * @return A list of Company Entries.
      * 
      */
     private List<CompaniesCompany> companies;
     /**
-     * @return The ID of the company.
+     * @return (Int) The ID of the company.
      * 
      */
     private @Nullable Integer companyId;
@@ -31,14 +31,14 @@ public final class CompaniesResult {
      */
     private String id;
     /**
-     * @return A list of Company IDs.
+     * @return (List) A list of Company IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String keyword;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Companies.
+     * @return (List) A list of name of Companies.
      * 
      */
     private List<String> names;
@@ -46,14 +46,14 @@ public final class CompaniesResult {
 
     private CompaniesResult() {}
     /**
-     * @return A list of Company Entries. Each element contains the following attributes:
+     * @return A list of Company Entries.
      * 
      */
     public List<CompaniesCompany> companies() {
         return this.companies;
     }
     /**
-     * @return The ID of the company.
+     * @return (Int) The ID of the company.
      * 
      */
     public Optional<Integer> companyId() {
@@ -67,7 +67,7 @@ public final class CompaniesResult {
         return this.id;
     }
     /**
-     * @return A list of Company IDs.
+     * @return (List) A list of Company IDs.
      * 
      */
     public List<String> ids() {
@@ -80,7 +80,7 @@ public final class CompaniesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Companies.
+     * @return (List) A list of name of Companies.
      * 
      */
     public List<String> names() {

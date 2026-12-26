@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 public final class GetFileSystemsResult {
     private @Nullable String descriptionRegex;
     /**
-     * @return A list of FileSystem descriptions.
+     * @return (List) A list of FileSystem descriptions.
      * 
      */
     private List<String> descriptions;
     /**
-     * @return (Optional, Available in v1.140.0+) The type of the file system.
+     * @return (Computed, String, Available in v1.140.0+) The type of the file system.
      * Valid values:
      * `standard`,
      * `extreme`,
@@ -36,23 +36,23 @@ public final class GetFileSystemsResult {
      */
     private String id;
     /**
-     * @return A list of FileSystem Id.
+     * @return (List) A list of FileSystem Id.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return ProtocolType block of the FileSystem
+     * @return (String) ProtocolType block of the FileSystem
      * 
      */
     private @Nullable String protocolType;
     /**
-     * @return StorageType block of the FileSystem.
+     * @return (String) StorageType block of the FileSystem.
      * 
      */
     private @Nullable String storageType;
     /**
-     * @return A list of VPCs. Each element contains the following attributes:
+     * @return A list of VPCs.
      * 
      */
     private List<GetFileSystemsSystem> systems;
@@ -62,14 +62,14 @@ public final class GetFileSystemsResult {
         return Optional.ofNullable(this.descriptionRegex);
     }
     /**
-     * @return A list of FileSystem descriptions.
+     * @return (List) A list of FileSystem descriptions.
      * 
      */
     public List<String> descriptions() {
         return this.descriptions;
     }
     /**
-     * @return (Optional, Available in v1.140.0+) The type of the file system.
+     * @return (Computed, String, Available in v1.140.0+) The type of the file system.
      * Valid values:
      * `standard`,
      * `extreme`,
@@ -88,7 +88,7 @@ public final class GetFileSystemsResult {
         return this.id;
     }
     /**
-     * @return A list of FileSystem Id.
+     * @return (List) A list of FileSystem Id.
      * 
      */
     public List<String> ids() {
@@ -98,21 +98,21 @@ public final class GetFileSystemsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ProtocolType block of the FileSystem
+     * @return (String) ProtocolType block of the FileSystem
      * 
      */
     public Optional<String> protocolType() {
         return Optional.ofNullable(this.protocolType);
     }
     /**
-     * @return StorageType block of the FileSystem.
+     * @return (String) StorageType block of the FileSystem.
      * 
      */
     public Optional<String> storageType() {
         return Optional.ofNullable(this.storageType);
     }
     /**
-     * @return A list of VPCs. Each element contains the following attributes:
+     * @return A list of VPCs.
      * 
      */
     public List<GetFileSystemsSystem> systems() {

@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
  *
  * Using this data source can create Dbfs service-linked roles(SLR). Dbfs may need to access another Alibaba Cloud service to implement a specific feature. In this case, Dbfs must assume a specific service-linked role, which is a Resource Access Management (RAM) role, to obtain permissions to access another Alibaba Cloud service.
  *
@@ -76,7 +76,7 @@ export class ServiceLinkedRole extends pulumi.CustomResource {
      */
     declare public readonly productName: pulumi.Output<string>;
     /**
-     * The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      */
     declare public /*out*/ readonly status: pulumi.Output<boolean>;
 
@@ -117,7 +117,7 @@ export interface ServiceLinkedRoleState {
      */
     productName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      */
     status?: pulumi.Input<boolean | undefined>;
 }

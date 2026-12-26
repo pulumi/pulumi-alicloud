@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class NodePoolContainerdConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to ignore volumes defined in the image. Valid values: lowercase `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+        /// Whether to ignore volumes defined in the image. Valid values: `Lowercase` `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
         /// </summary>
         [Input("ignoreImageDefinedVolume")]
         public Input<string>? IgnoreImageDefinedVolume { get; set; }

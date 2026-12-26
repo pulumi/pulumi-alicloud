@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<bool?> Active { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -103,7 +103,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string> ProductVersionName { get; private set; } = null!;
 
         /// <summary>
-        /// Template Type
+        /// The template type. Supported values:
+        /// - `RosTerraformTemplate`: Terraform template supported by ROS.
+        /// - `RosStandardTemplate`: Standard ROS template.
         /// </summary>
         [Output("templateType")]
         public Output<string> TemplateType { get; private set; } = null!;
@@ -191,7 +193,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string> ProductVersionName { get; set; } = null!;
 
         /// <summary>
-        /// Template Type
+        /// The template type. Supported values:
+        /// - `RosTerraformTemplate`: Terraform template supported by ROS.
+        /// - `RosStandardTemplate`: Standard ROS template.
         /// </summary>
         [Input("templateType", required: true)]
         public Input<string> TemplateType { get; set; } = null!;
@@ -217,7 +221,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<bool>? Active { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -247,7 +251,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? ProductVersionName { get; set; }
 
         /// <summary>
-        /// Template Type
+        /// The template type. Supported values:
+        /// - `RosTerraformTemplate`: Terraform template supported by ROS.
+        /// - `RosStandardTemplate`: Standard ROS template.
         /// </summary>
         [Input("templateType")]
         public Input<string>? TemplateType { get; set; }

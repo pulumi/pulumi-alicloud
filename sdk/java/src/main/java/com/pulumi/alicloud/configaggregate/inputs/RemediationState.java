@@ -50,22 +50,22 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Correction of execution mode. Value:
-     * - NON_EXECUTION: Not executed.
-     * - AUTO_EXECUTION: Automatically executed.
-     * - MANUAL_EXECUTION: Execute manually.
-     * - NOT_CONFIG: Not set.
+     * The execution mode of the remediation. Supported values:
+     * - `NON_EXECUTION`: Not executed.
+     * - `AUTO_EXECUTION`: Automatically executed.
+     * - `MANUAL_EXECUTION`: Execute manually.
+     * - `NOT_CONFIG`: Not set.
      * 
      */
     @Import(name="invokeType")
     private @Nullable Output<String> invokeType;
 
     /**
-     * @return Correction of execution mode. Value:
-     * - NON_EXECUTION: Not executed.
-     * - AUTO_EXECUTION: Automatically executed.
-     * - MANUAL_EXECUTION: Execute manually.
-     * - NOT_CONFIG: Not set.
+     * @return The execution mode of the remediation. Supported values:
+     * - `NON_EXECUTION`: Not executed.
+     * - `AUTO_EXECUTION`: Automatically executed.
+     * - `MANUAL_EXECUTION`: Execute manually.
+     * - `NOT_CONFIG`: Not set.
      * 
      */
     public Optional<Output<String>> invokeType() {
@@ -73,14 +73,14 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Multi-account remediation ID
+     * (String) Multi-account remediation ID
      * 
      */
     @Import(name="remediationId")
     private @Nullable Output<String> remediationId;
 
     /**
-     * @return Multi-account remediation ID
+     * @return (String) Multi-account remediation ID
      * 
      */
     public Optional<Output<String>> remediationId() {
@@ -88,16 +88,14 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Correct the parameters of the settings.
-     * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+     * The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
      * 
      */
     @Import(name="remediationOriginParams")
     private @Nullable Output<String> remediationOriginParams;
 
     /**
-     * @return Correct the parameters of the settings.
-     * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+     * @return The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
      * 
      */
     public Optional<Output<String>> remediationOriginParams() {
@@ -141,18 +139,18 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Remediation type. Value:
-     * - OOS: Operation and maintenance orchestration (Template correction).
-     * - FC: Function Compute (custom correction).
+     * Remediation type. Supported values:
+     * - `OOS`: Operation and maintenance orchestration (template correction).
+     * - `FC`: Function Compute (custom correction).
      * 
      */
     @Import(name="remediationType")
     private @Nullable Output<String> remediationType;
 
     /**
-     * @return Remediation type. Value:
-     * - OOS: Operation and maintenance orchestration (Template correction).
-     * - FC: Function Compute (custom correction).
+     * @return Remediation type. Supported values:
+     * - `OOS`: Operation and maintenance orchestration (template correction).
+     * - `FC`: Function Compute (custom correction).
      * 
      */
     public Optional<Output<String>> remediationType() {
@@ -237,11 +235,11 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param invokeType Correction of execution mode. Value:
-         * - NON_EXECUTION: Not executed.
-         * - AUTO_EXECUTION: Automatically executed.
-         * - MANUAL_EXECUTION: Execute manually.
-         * - NOT_CONFIG: Not set.
+         * @param invokeType The execution mode of the remediation. Supported values:
+         * - `NON_EXECUTION`: Not executed.
+         * - `AUTO_EXECUTION`: Automatically executed.
+         * - `MANUAL_EXECUTION`: Execute manually.
+         * - `NOT_CONFIG`: Not set.
          * 
          * @return builder
          * 
@@ -252,11 +250,11 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param invokeType Correction of execution mode. Value:
-         * - NON_EXECUTION: Not executed.
-         * - AUTO_EXECUTION: Automatically executed.
-         * - MANUAL_EXECUTION: Execute manually.
-         * - NOT_CONFIG: Not set.
+         * @param invokeType The execution mode of the remediation. Supported values:
+         * - `NON_EXECUTION`: Not executed.
+         * - `AUTO_EXECUTION`: Automatically executed.
+         * - `MANUAL_EXECUTION`: Execute manually.
+         * - `NOT_CONFIG`: Not set.
          * 
          * @return builder
          * 
@@ -266,7 +264,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationId Multi-account remediation ID
+         * @param remediationId (String) Multi-account remediation ID
          * 
          * @return builder
          * 
@@ -277,7 +275,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationId Multi-account remediation ID
+         * @param remediationId (String) Multi-account remediation ID
          * 
          * @return builder
          * 
@@ -287,8 +285,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationOriginParams Correct the parameters of the settings.
-         * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+         * @param remediationOriginParams The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
          * 
          * @return builder
          * 
@@ -299,8 +296,7 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationOriginParams Correct the parameters of the settings.
-         * For more information about how to obtain the parameters of remediation settings, see the parameter &#39;Template definition&#39; in ListRemediationTemplates &#39;.
+         * @param remediationOriginParams The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
          * 
          * @return builder
          * 
@@ -358,9 +354,9 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationType Remediation type. Value:
-         * - OOS: Operation and maintenance orchestration (Template correction).
-         * - FC: Function Compute (custom correction).
+         * @param remediationType Remediation type. Supported values:
+         * - `OOS`: Operation and maintenance orchestration (template correction).
+         * - `FC`: Function Compute (custom correction).
          * 
          * @return builder
          * 
@@ -371,9 +367,9 @@ public final class RemediationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remediationType Remediation type. Value:
-         * - OOS: Operation and maintenance orchestration (Template correction).
-         * - FC: Function Compute (custom correction).
+         * @param remediationType Remediation type. Supported values:
+         * - `OOS`: Operation and maintenance orchestration (template correction).
+         * - `FC`: Function Compute (custom correction).
          * 
          * @return builder
          * 

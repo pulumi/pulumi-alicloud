@@ -12,98 +12,98 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewaySlbList {
     /**
-     * @return The associate id.
+     * @return (String) The associate id.
      * 
      */
     private @Nullable String associateId;
     /**
-     * @return The Mode of the gateway slb.
+     * @return (String) The Mode of the gateway slb.
      * 
      */
     private @Nullable String gatewaySlbMode;
     /**
-     * @return The Status of the gateway slb.
+     * @return (String) The Status of the gateway slb.
      * 
      */
     private @Nullable String gatewaySlbStatus;
     /**
-     * @return The creation time of the gateway slb.
+     * @return (String) The creation time of the gateway slb.
      * 
      */
     private @Nullable String gmtCreate;
     /**
-     * @return The ID of the gateway slb.
+     * @return (String) The ID of the gateway slb.
      * 
      */
     private @Nullable String slbId;
     /**
-     * @return The ip of the gateway slb.
+     * @return (String) The ip of the gateway slb.
      * 
      */
     private @Nullable String slbIp;
     /**
-     * @return The port of the gateway slb.
+     * @return (String) The port of the gateway slb.
      * 
      */
     private @Nullable String slbPort;
     /**
-     * @return The type of the gateway slb.
+     * @return (String) The type of the gateway slb.
      * 
      */
     private @Nullable String type;
 
     private GatewaySlbList() {}
     /**
-     * @return The associate id.
+     * @return (String) The associate id.
      * 
      */
     public Optional<String> associateId() {
         return Optional.ofNullable(this.associateId);
     }
     /**
-     * @return The Mode of the gateway slb.
+     * @return (String) The Mode of the gateway slb.
      * 
      */
     public Optional<String> gatewaySlbMode() {
         return Optional.ofNullable(this.gatewaySlbMode);
     }
     /**
-     * @return The Status of the gateway slb.
+     * @return (String) The Status of the gateway slb.
      * 
      */
     public Optional<String> gatewaySlbStatus() {
         return Optional.ofNullable(this.gatewaySlbStatus);
     }
     /**
-     * @return The creation time of the gateway slb.
+     * @return (String) The creation time of the gateway slb.
      * 
      */
     public Optional<String> gmtCreate() {
         return Optional.ofNullable(this.gmtCreate);
     }
     /**
-     * @return The ID of the gateway slb.
+     * @return (String) The ID of the gateway slb.
      * 
      */
     public Optional<String> slbId() {
         return Optional.ofNullable(this.slbId);
     }
     /**
-     * @return The ip of the gateway slb.
+     * @return (String) The ip of the gateway slb.
      * 
      */
     public Optional<String> slbIp() {
         return Optional.ofNullable(this.slbIp);
     }
     /**
-     * @return The port of the gateway slb.
+     * @return (String) The port of the gateway slb.
      * 
      */
     public Optional<String> slbPort() {
         return Optional.ofNullable(this.slbPort);
     }
     /**
-     * @return The type of the gateway slb.
+     * @return (String) The type of the gateway slb.
      * 
      */
     public Optional<String> type() {

@@ -23,7 +23,7 @@ namespace Pulumi.AliCloud.Ens.Inputs
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// Cloud Disk ID.
+        /// (String) Cloud Disk ID.
         /// </summary>
         [Input("diskId")]
         public Input<string>? DiskId { get; set; }

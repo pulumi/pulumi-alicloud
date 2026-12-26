@@ -127,13 +127,13 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstancesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// `Standard` for standard access mode and `Safe` for high security access mode.
+        /// `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
         /// </summary>
         [Input("connectionMode")]
         public string? ConnectionMode { get; set; }
 
         /// <summary>
-        /// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+        /// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
         /// </summary>
         [Input("dbType")]
         public string? DbType { get; set; }
@@ -220,13 +220,13 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// `Standard` for standard access mode and `Safe` for high security access mode.
+        /// `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
         /// </summary>
         [Input("connectionMode")]
         public Input<string>? ConnectionMode { get; set; }
 
         /// <summary>
-        /// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+        /// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
@@ -315,16 +315,16 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstancesResult
     {
         /// <summary>
-        /// `Standard` for standard access mode and `Safe` for high security access mode.
+        /// (String) `Standard` for standard access mode and `Safe` for high security access mode.
         /// </summary>
         public readonly string? ConnectionMode;
         /// <summary>
-        /// `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+        /// (String) `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
         /// </summary>
         public readonly string? DbType;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
+        /// (String) Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
         /// </summary>
         public readonly string? Engine;
         /// <summary>
@@ -332,33 +332,33 @@ namespace Pulumi.AliCloud.Rds
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of RDS instance IDs.
+        /// (List) A list of RDS instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of RDS instances. Each element contains the following attributes:
+        /// A list of RDS instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of RDS instance names.
+        /// (List) A list of RDS instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// Status of the instance.
+        /// (String) Status of the instance.
         /// </summary>
         public readonly string? Status;
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// ID of the VPC the instance belongs to.
+        /// (String) ID of the VPC the instance belongs to.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// ID of the vSwitch the instance belongs to.
+        /// (String) ID of the vSwitch the instance belongs to.
         /// </summary>
         public readonly string? VswitchId;
 

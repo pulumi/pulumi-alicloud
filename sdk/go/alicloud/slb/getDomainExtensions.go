@@ -13,7 +13,7 @@ import (
 
 // This data source provides the domain extensions associated with a server load balancer listener.
 //
-// > **NOTE:** Available in 1.60.0+
+// > **NOTE:** Available since v1.60.0
 //
 // ## Example Usage
 //
@@ -56,18 +56,19 @@ func GetDomainExtensions(ctx *pulumi.Context, args *GetDomainExtensionsArgs, opt
 
 // A collection of arguments for invoking getDomainExtensions.
 type GetDomainExtensionsArgs struct {
-	// The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+	// The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
 	FrontendPort int `pulumi:"frontendPort"`
 	// IDs of the SLB domain extensions.
 	Ids []string `pulumi:"ids"`
 	// The ID of the SLB instance.
-	LoadBalancerId string  `pulumi:"loadBalancerId"`
-	OutputFile     *string `pulumi:"outputFile"`
+	LoadBalancerId string `pulumi:"loadBalancerId"`
+	// File name where to save data source results (after running `pulumi preview`).
+	OutputFile *string `pulumi:"outputFile"`
 }
 
 // A collection of values returned by getDomainExtensions.
 type GetDomainExtensionsResult struct {
-	// A list of SLB domain extension. Each element contains the following attributes:
+	// A list of SLB domain extension.
 	Extensions   []GetDomainExtensionsExtension `pulumi:"extensions"`
 	FrontendPort int                            `pulumi:"frontendPort"`
 	// The provider-assigned unique ID for this managed resource.
@@ -84,13 +85,14 @@ func GetDomainExtensionsOutput(ctx *pulumi.Context, args GetDomainExtensionsOutp
 
 // A collection of arguments for invoking getDomainExtensions.
 type GetDomainExtensionsOutputArgs struct {
-	// The frontend port used by the HTTPS listener of the SLB instance. Valid values: 1–65535.
+	// The frontend port used by the HTTPS listener of the SLB instance. Valid values: `1` to `65535`.
 	FrontendPort pulumi.IntInput `pulumi:"frontendPort"`
 	// IDs of the SLB domain extensions.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The ID of the SLB instance.
-	LoadBalancerId pulumi.StringInput    `pulumi:"loadBalancerId"`
-	OutputFile     pulumi.StringPtrInput `pulumi:"outputFile"`
+	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
+	// File name where to save data source results (after running `pulumi preview`).
+	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
 func (GetDomainExtensionsOutputArgs) ElementType() reflect.Type {
@@ -112,7 +114,7 @@ func (o GetDomainExtensionsResultOutput) ToGetDomainExtensionsResultOutputWithCo
 	return o
 }
 
-// A list of SLB domain extension. Each element contains the following attributes:
+// A list of SLB domain extension.
 func (o GetDomainExtensionsResultOutput) Extensions() GetDomainExtensionsExtensionArrayOutput {
 	return o.ApplyT(func(v GetDomainExtensionsResult) []GetDomainExtensionsExtension { return v.Extensions }).(GetDomainExtensionsExtensionArrayOutput)
 }

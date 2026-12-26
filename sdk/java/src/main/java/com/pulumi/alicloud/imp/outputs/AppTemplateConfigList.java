@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AppTemplateConfigList {
     /**
-     * @return Configuration item key. Valid values: [&#34;config.appCallbackAuthKey&#34;,&#34;config.appCallbackUrl&#34;,&#34;config.callbackClass.live&#34;,&#34;config.callbackClass.user&#34;,&#34;config.livePullDomain&#34;,&#34;config.livePushDomain&#34;,&#34;config.multipleClientsLogin&#34;,&#34;config.regionId&#34;,&#34;config.streamChangeCallbackUrl&#34;].
+     * @return Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
      * 
      */
     private @Nullable String key;
@@ -26,7 +26,7 @@ public final class AppTemplateConfigList {
 
     private AppTemplateConfigList() {}
     /**
-     * @return Configuration item key. Valid values: [&#34;config.appCallbackAuthKey&#34;,&#34;config.appCallbackUrl&#34;,&#34;config.callbackClass.live&#34;,&#34;config.callbackClass.user&#34;,&#34;config.livePullDomain&#34;,&#34;config.livePushDomain&#34;,&#34;config.multipleClientsLogin&#34;,&#34;config.regionId&#34;,&#34;config.streamChangeCallbackUrl&#34;].
+     * @return Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
      * 
      */
     public Optional<String> key() {

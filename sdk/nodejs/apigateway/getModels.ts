@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Api Gateway Models of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0.
  *
  * ## Example Usage
  *
@@ -76,7 +76,7 @@ export interface GetModelsArgs {
  */
 export interface GetModelsResult {
     /**
-     * The group of the model belongs to.
+     * (String) The group of the model belongs to.
      */
     readonly groupId: string;
     /**
@@ -85,16 +85,16 @@ export interface GetModelsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The name of the Model.
+     * (String) The name of the Model.
      */
     readonly modelName?: string;
     /**
-     * A list of Api Gateway Models. Each element contains the following attributes:
+     * A list of Api Gateway Models.
      */
     readonly models: outputs.apigateway.GetModelsModel[];
     readonly nameRegex?: string;
     /**
-     * A list of Model names.
+     * (List) A list of Model names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -104,7 +104,7 @@ export interface GetModelsResult {
 /**
  * This data source provides the Api Gateway Models of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0.
  *
  * ## Example Usage
  *

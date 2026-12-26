@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Dms.Outputs
     public sealed class GetEnterpriseInstancesInstanceResult
     {
         /// <summary>
-        /// The name of the data link for the database instance.
+        /// (String) The name of the data link for the database instance.
         /// </summary>
         public readonly string DataLinkName;
         /// <summary>
-        /// The logon password of the database instance.
+        /// (String) The logon password of the database instance.
         /// </summary>
         public readonly string DatabasePassword;
         /// <summary>
-        /// The logon username of the database instance.
+        /// (String) The logon username of the database instance.
         /// </summary>
         public readonly string DatabaseUser;
         /// <summary>
-        /// The ID of the database administrator (DBA) of the database instance.
+        /// (String) The ID of the database administrator (DBA) of the database instance.
         /// </summary>
         public readonly string DbaId;
         /// <summary>
-        /// The nickname of the DBA.
+        /// (String) The nickname of the DBA.
         /// </summary>
         public readonly string DbaNickName;
         /// <summary>
-        /// Indicates whether the online data description language (DDL) service was enabled for the database instance.
+        /// (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
         /// </summary>
         public readonly int DdlOnline;
         /// <summary>
-        /// The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+        /// (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
         /// </summary>
         public readonly string EcsInstanceId;
         /// <summary>
-        /// The region where the database instance resides.
+        /// (String) The region where the database instance resides.
         /// </summary>
         public readonly string EcsRegion;
         /// <summary>
@@ -50,57 +50,63 @@ namespace Pulumi.AliCloud.Dms.Outputs
         /// </summary>
         public readonly string EnvType;
         /// <summary>
-        /// The timeout period for exporting the database instance.
+        /// (Int) The timeout period for exporting the database instance.
         /// </summary>
         public readonly int ExportTimeout;
         /// <summary>
-        /// The endpoint of the database instance.
+        /// (String) The endpoint of the database instance.
         /// </summary>
         public readonly string Host;
+        /// <summary>
+        /// (String) The ID of the DMS Enterprise Instance.
+        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The alias of the database instance.
+        /// (String) The alias of the database instance.
         /// </summary>
         public readonly string InstanceAlias;
         /// <summary>
-        /// The ID of the database instance.
+        /// (String) The ID of the database instance.
         /// </summary>
         public readonly string InstanceId;
+        /// <summary>
+        /// (String) The name of the database instance.
+        /// </summary>
         public readonly string InstanceName;
         /// <summary>
         /// The source of the database instance.
         /// </summary>
         public readonly string InstanceSource;
         /// <summary>
-        /// The ID of the database instance.
+        /// The type of the database instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The connection port of the database instance.
+        /// (Int) The connection port of the database instance.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The timeout period for querying the database instance.
+        /// (Int) The timeout period for querying the database instance.
         /// </summary>
         public readonly int QueryTimeout;
         /// <summary>
-        /// The ID of the security rule for the database instance.
+        /// (String) The ID of the security rule for the database instance.
         /// </summary>
         public readonly string SafeRuleId;
         /// <summary>
-        /// The system ID (SID) of the database instance.
+        /// (String) The system ID (SID) of the database instance.
         /// </summary>
         public readonly string Sid;
         /// <summary>
-        /// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+        /// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Indicates whether cross-database query was enabled for the database instance.
+        /// (Int) Indicates whether cross-database query was enabled for the database instance.
         /// </summary>
         public readonly int UseDsql;
         /// <summary>
-        /// The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+        /// (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
         /// </summary>
         public readonly string VpcId;
 

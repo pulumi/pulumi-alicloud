@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDomainsResult {
     /**
-     * @return A list of Domain Entries. Each element contains the following attributes:
+     * @return A list of Domain Entries.
      * 
      */
     private List<GetDomainsDomain> domains;
@@ -27,26 +27,26 @@ public final class GetDomainsResult {
      */
     private String id;
     /**
-     * @return A list of Domain IDs.
+     * @return (List) A list of Domain IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Domains.
+     * @return (List) A list of name of Domains.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
 
     private GetDomainsResult() {}
     /**
-     * @return A list of Domain Entries. Each element contains the following attributes:
+     * @return A list of Domain Entries.
      * 
      */
     public List<GetDomainsDomain> domains() {
@@ -63,7 +63,7 @@ public final class GetDomainsResult {
         return this.id;
     }
     /**
-     * @return A list of Domain IDs.
+     * @return (List) A list of Domain IDs.
      * 
      */
     public List<String> ids() {
@@ -73,7 +73,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Domains.
+     * @return (List) A list of name of Domains.
      * 
      */
     public List<String> names() {
@@ -83,7 +83,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {

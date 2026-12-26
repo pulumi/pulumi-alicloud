@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Outputs
     public sealed class ClickHouseEnterpriseDbClusterEndpoint
     {
         /// <summary>
-        /// The computing group ID.
+        /// (String) The computing group ID.
         /// </summary>
         public readonly string? ComputingGroupId;
         /// <summary>
-        /// The instance connection string.
+        /// (String) The instance connection string.
         /// </summary>
         public readonly string? ConnectionString;
         /// <summary>
-        /// The endpoint name.
+        /// (String) The endpoint name.
         /// </summary>
         public readonly string? EndpointName;
         /// <summary>
-        /// The IP address.
+        /// (String) The IP address.
         /// </summary>
         public readonly string? IpAddress;
         /// <summary>
-        /// The network type of the connection string.
+        /// (String) The network type of the connection string.
         /// </summary>
         public readonly string? NetType;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.ClickHouseEnterpriseDbClusterEndpointPort> Ports;
         /// <summary>
-        /// The instance status.
+        /// (String) Status.
         /// </summary>
         public readonly string? Status;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Outputs
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// The VPC instance ID.
+        /// (String) The VPC instance ID.
         /// </summary>
         public readonly string? VpcInstanceId;
         /// <summary>

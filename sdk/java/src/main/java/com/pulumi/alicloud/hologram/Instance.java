@@ -26,6 +26,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.213.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -117,6 +119,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * Whether to pay automatically. The default value is true. Value:
      * - true: automatic payment
      * - false: only generate orders, not pay
+     * 
      * &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
      * 
      */
@@ -127,6 +130,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * @return Whether to pay automatically. The default value is true. Value:
      * - true: automatic payment
      * - false: only generate orders, not pay
+     * 
      * &gt; **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
      * 
      */
@@ -135,6 +139,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Instance low-frequency storage space. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
      * 
      */
@@ -143,6 +148,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Instance low-frequency storage space. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
      * 
      */
@@ -157,6 +163,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - 64 core 256 GB (number of compute nodes: 4)
      * - 96 core 384 GB (number of computing nodes: 6)
      * - 128 core 512 GB (number of compute nodes: 8)
+     * 
      * &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
      * 
      */
@@ -171,6 +178,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - 64 core 256 GB (number of compute nodes: 4)
      * - 96 core 384 GB (number of computing nodes: 6)
      * - 128 core 512 GB (number of compute nodes: 8)
+     * 
      * &gt; **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
      * 
      */
@@ -178,14 +186,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.cpu;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -277,11 +285,11 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The instance type. Value:
-     * - Standard: Universal.
-     * - Follower: Read-only slave instance.
-     * - Warehouse: calculation group type.
-     * - Shared: Shared.
-     * - Serverless: (Available since v1.259.0) Serverless.
+     * - `Standard`: Universal.
+     * - `Follower`: Read-only slave instance.
+     * - `Warehouse`: calculation group type.
+     * - `Shared`: Shared.
+     * - `Serverless`: (Available since v1.259.0) Serverless.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
@@ -289,11 +297,11 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The instance type. Value:
-     * - Standard: Universal.
-     * - Follower: Read-only slave instance.
-     * - Warehouse: calculation group type.
-     * - Shared: Shared.
-     * - Serverless: (Available since v1.259.0) Serverless.
+     * - `Standard`: Universal.
+     * - `Follower`: Read-only slave instance.
+     * - `Warehouse`: calculation group type.
+     * - `Shared`: Shared.
+     * - `Serverless`: (Available since v1.259.0) Serverless.
      * 
      */
     public Output<String> instanceType() {
@@ -314,14 +322,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.leaderInstanceId);
     }
     /**
-     * The payment type of the resource.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -329,8 +337,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Billing cycle. Value:
-     * - Month: monthly billing
-     * - Hour: hourly billing
+     * - `Month`: monthly billing
+     * - `Hour`: hourly billing
+     * 
      * &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
      * 
      */
@@ -339,8 +348,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Billing cycle. Value:
-     * - Month: monthly billing
-     * - Hour: hourly billing
+     * - `Month`: monthly billing
+     * - `Hour`: hourly billing
+     * 
      * &gt; **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
      * 
      */
@@ -348,14 +358,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pricingCycle);
     }
     /**
-     * (Available since v1.259.0) The region ID.
+     * (String, Available since v1.259.0) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.259.0) The region ID.
+     * @return (String, Available since v1.259.0) The region ID.
      * 
      */
     public Output<String> regionId() {
@@ -377,8 +387,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * Change matching type. Value:
-     * - UPGRADE: UPGRADE
-     * - DOWNGRADE: Downgrading
+     * - `UPGRADE`: UPGRADE
+     * - `DOWNGRADE`: Downgrading
+     * 
      * &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
      * 
      */
@@ -387,8 +398,9 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Change matching type. Value:
-     * - UPGRADE: UPGRADE
-     * - DOWNGRADE: Downgrading
+     * - `UPGRADE`: UPGRADE
+     * - `DOWNGRADE`: Downgrading
+     * 
      * &gt; **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
      * 
      */
@@ -396,14 +408,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.scaleType);
     }
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
      * 
      */
     public Output<String> status() {
@@ -411,6 +423,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The standard storage space of the instance. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
      * 
      */
@@ -419,6 +432,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The standard storage space of the instance. Unit: GB.
+     * 
      * &gt; **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
      * 
      */

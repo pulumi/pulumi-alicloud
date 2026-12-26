@@ -65,14 +65,14 @@ public final class FunctionAsyncInvokeConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      * 
      */
     @Import(name="maximumRetryAttempts")
     private @Nullable Output<Integer> maximumRetryAttempts;
 
     /**
-     * @return Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * @return Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      * 
      */
     public Optional<Output<Integer>> maximumRetryAttempts() {
@@ -218,7 +218,7 @@ public final class FunctionAsyncInvokeConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class FunctionAsyncInvokeConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+         * @param maximumRetryAttempts Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
          * 
          * @return builder
          * 

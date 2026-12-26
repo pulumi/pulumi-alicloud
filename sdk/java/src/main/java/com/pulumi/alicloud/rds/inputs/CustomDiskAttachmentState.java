@@ -44,14 +44,14 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+     * The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      * 
      */
     @Import(name="diskId")
     private @Nullable Output<String> diskId;
 
     /**
-     * @return The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+     * @return The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      * 
      */
     public Optional<Output<String>> diskId() {
@@ -74,14 +74,14 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -89,18 +89,33 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the disk.
+     * @return (String) The status of the disk.
      * 
      */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
+    }
+
+    /**
+     * (String, Available since v2.8.0) The zone ID of the disk.
+     * 
+     */
+    @Import(name="zoneId")
+    private @Nullable Output<String> zoneId;
+
+    /**
+     * @return (String, Available since v2.8.0) The zone ID of the disk.
+     * 
+     */
+    public Optional<Output<String>> zoneId() {
+        return Optional.ofNullable(this.zoneId);
     }
 
     private CustomDiskAttachmentState() {}
@@ -111,6 +126,7 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
         this.instanceId = $.instanceId;
         this.regionId = $.regionId;
         this.status = $.status;
+        this.zoneId = $.zoneId;
     }
 
     public static Builder builder() {
@@ -165,7 +181,7 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
          * 
          * @return builder
          * 
@@ -176,7 +192,7 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+         * @param diskId The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
          * 
          * @return builder
          * 
@@ -207,7 +223,7 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -218,7 +234,7 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -228,7 +244,7 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the disk.
+         * @param status (String) The status of the disk.
          * 
          * @return builder
          * 
@@ -239,13 +255,34 @@ public final class CustomDiskAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the disk.
+         * @param status (String) The status of the disk.
          * 
          * @return builder
          * 
          */
         public Builder status(String status) {
             return status(Output.of(status));
+        }
+
+        /**
+         * @param zoneId (String, Available since v2.8.0) The zone ID of the disk.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder zoneId(@Nullable Output<String> zoneId) {
+            $.zoneId = zoneId;
+            return this;
+        }
+
+        /**
+         * @param zoneId (String, Available since v2.8.0) The zone ID of the disk.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder zoneId(String zoneId) {
+            return zoneId(Output.of(zoneId));
         }
 
         public CustomDiskAttachmentState build() {

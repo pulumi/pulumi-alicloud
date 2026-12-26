@@ -96,7 +96,7 @@ export class EnterpriseSnapshotPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -128,7 +128,9 @@ export class EnterpriseSnapshotPolicy extends pulumi.CustomResource {
      */
     declare public readonly specialRetainRules: pulumi.Output<outputs.ebs.EnterpriseSnapshotPolicySpecialRetainRules>;
     /**
-     * The status of the resource.
+     * The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -140,7 +142,8 @@ export class EnterpriseSnapshotPolicy extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Represents the target type of resource binding.
+     * The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      */
     declare public readonly targetType: pulumi.Output<string>;
 
@@ -206,7 +209,7 @@ export class EnterpriseSnapshotPolicy extends pulumi.CustomResource {
  */
 export interface EnterpriseSnapshotPolicyState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -238,7 +241,9 @@ export interface EnterpriseSnapshotPolicyState {
      */
     specialRetainRules?: pulumi.Input<inputs.ebs.EnterpriseSnapshotPolicySpecialRetainRules | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -250,7 +255,8 @@ export interface EnterpriseSnapshotPolicyState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Represents the target type of resource binding.
+     * The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      */
     targetType?: pulumi.Input<string | undefined>;
 }
@@ -288,7 +294,9 @@ export interface EnterpriseSnapshotPolicyArgs {
      */
     specialRetainRules?: pulumi.Input<inputs.ebs.EnterpriseSnapshotPolicySpecialRetainRules | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -300,7 +308,8 @@ export interface EnterpriseSnapshotPolicyArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Represents the target type of resource binding.
+     * The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      */
     targetType: pulumi.Input<string>;
 }

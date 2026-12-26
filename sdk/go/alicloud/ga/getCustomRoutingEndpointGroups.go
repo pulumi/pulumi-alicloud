@@ -86,24 +86,24 @@ type GetCustomRoutingEndpointGroupsArgs struct {
 
 // A collection of values returned by getCustomRoutingEndpointGroups.
 type GetCustomRoutingEndpointGroupsResult struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The ID of the Custom Routing Endpoint Group.
+	// (String) The ID of the Custom Routing Endpoint Group.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
-	// A list of Custom Routing Endpoint Groups. Each element contains the following attributes:
+	// A list of Custom Routing Endpoint Groups.
 	Groups []GetCustomRoutingEndpointGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the custom routing listener.
+	// (String) The ID of the custom routing listener.
 	ListenerId *string `pulumi:"listenerId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of Custom Routing Endpoint Group names.
+	// (List) A list of Custom Routing Endpoint Group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The status of the endpoint group.
+	// (String) The status of the endpoint group.
 	Status *string `pulumi:"status"`
 }
 
@@ -151,17 +151,17 @@ func (o GetCustomRoutingEndpointGroupsResultOutput) ToGetCustomRoutingEndpointGr
 	return o
 }
 
-// The ID of the GA instance.
+// (String) The ID of the GA instance.
 func (o GetCustomRoutingEndpointGroupsResultOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) string { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Routing Endpoint Group.
+// (String) The ID of the Custom Routing Endpoint Group.
 func (o GetCustomRoutingEndpointGroupsResultOutput) EndpointGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) *string { return v.EndpointGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Custom Routing Endpoint Groups. Each element contains the following attributes:
+// A list of Custom Routing Endpoint Groups.
 func (o GetCustomRoutingEndpointGroupsResultOutput) Groups() GetCustomRoutingEndpointGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) []GetCustomRoutingEndpointGroupsGroup { return v.Groups }).(GetCustomRoutingEndpointGroupsGroupArrayOutput)
 }
@@ -175,7 +175,7 @@ func (o GetCustomRoutingEndpointGroupsResultOutput) Ids() pulumi.StringArrayOutp
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the custom routing listener.
+// (String) The ID of the custom routing listener.
 func (o GetCustomRoutingEndpointGroupsResultOutput) ListenerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) *string { return v.ListenerId }).(pulumi.StringPtrOutput)
 }
@@ -184,7 +184,7 @@ func (o GetCustomRoutingEndpointGroupsResultOutput) NameRegex() pulumi.StringPtr
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Custom Routing Endpoint Group names.
+// (List) A list of Custom Routing Endpoint Group names.
 func (o GetCustomRoutingEndpointGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -201,7 +201,7 @@ func (o GetCustomRoutingEndpointGroupsResultOutput) PageSize() pulumi.IntPtrOutp
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The status of the endpoint group.
+// (String) The status of the endpoint group.
 func (o GetCustomRoutingEndpointGroupsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomRoutingEndpointGroupsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

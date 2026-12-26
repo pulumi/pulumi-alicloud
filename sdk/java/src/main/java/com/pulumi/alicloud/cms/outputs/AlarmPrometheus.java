@@ -24,7 +24,9 @@ public final class AlarmPrometheus {
      */
     private @Nullable String level;
     /**
-     * @return The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+     * @return The PromQL query statement.
+     * 
+     * &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
      * 
      */
     private @Nullable String promQl;
@@ -50,7 +52,9 @@ public final class AlarmPrometheus {
         return Optional.ofNullable(this.level);
     }
     /**
-     * @return The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+     * @return The PromQL query statement.
+     * 
+     * &gt; **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
      * 
      */
     public Optional<String> promQl() {

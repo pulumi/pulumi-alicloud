@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRoutersTransitRouterResult
     {
         /// <summary>
-        /// The UID of the Aliyun.
+        /// (String) The UID of the Aliyun.
         /// </summary>
         public readonly string AliUid;
         /// <summary>
@@ -22,15 +22,19 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The ID of the resource, It is formatted to `&lt;cen_id&gt;:&lt;transit_router_id&gt;`. **NOTE:** Before 1.151.0, It is formatted to `&lt;transit_router_id&gt;`.
+        /// (String) The ID of the resource, It is formatted to `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
+        /// </summary>
+        public readonly string RegionId;
         /// <summary>
         /// The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The description of the transit router.
+        /// (String) The description of the transit router.
         /// </summary>
         public readonly string TransitRouterDescription;
         /// <summary>
@@ -38,15 +42,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterId;
         /// <summary>
-        /// The name of the transit router.
+        /// (String) The name of the transit router.
         /// </summary>
         public readonly string TransitRouterName;
         /// <summary>
-        /// The Type of the transit router.
+        /// (String) The Type of the transit router.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The vip of the XGW.
+        /// (String) The vip of the XGW.
         /// </summary>
         public readonly string XgwVip;
 
@@ -57,6 +61,8 @@ namespace Pulumi.AliCloud.Cen.Outputs
             string cenId,
 
             string id,
+
+            string regionId,
 
             string status,
 
@@ -73,6 +79,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
             AliUid = aliUid;
             CenId = cenId;
             Id = id;
+            RegionId = regionId;
             Status = status;
             TransitRouterDescription = transitRouterDescription;
             TransitRouterId = transitRouterId;

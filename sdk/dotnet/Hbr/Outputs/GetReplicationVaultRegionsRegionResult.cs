@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetReplicationVaultRegionsRegionResult
     {
         /// <summary>
-        /// The ID of the replication region.
+        /// (String) The ID of the replication region.
         /// </summary>
         public readonly string ReplicationRegionId;
 

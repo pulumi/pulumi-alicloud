@@ -53,7 +53,7 @@ export interface GetDdosCooDomainResourcesArgs {
      */
     outputFile?: string;
     /**
-     * Match the pattern.
+     * Match the pattern. Valid values: `fuzzy`, `exact`.
      */
     queryDomainPattern?: string;
 }
@@ -68,13 +68,13 @@ export interface GetDdosCooDomainResourcesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list ID of instance that you want to associate.
+     * (List) A list ID of instance that you want to associate.
      */
     readonly instanceIds?: string[];
     readonly outputFile?: string;
     readonly queryDomainPattern?: string;
     /**
-     * A list of Ddoscoo Domain Resources. Each element contains the following attributes:
+     * A list of Ddoscoo Domain Resources.
      */
     readonly resources: outputs.ddos.GetDdosCooDomainResourcesResource[];
 }
@@ -125,7 +125,7 @@ export interface GetDdosCooDomainResourcesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Match the pattern.
+     * Match the pattern. Valid values: `fuzzy`, `exact`.
      */
     queryDomainPattern?: pulumi.Input<string | undefined>;
 }

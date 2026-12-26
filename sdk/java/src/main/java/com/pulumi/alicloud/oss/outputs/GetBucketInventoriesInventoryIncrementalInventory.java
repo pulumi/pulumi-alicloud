@@ -14,38 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketInventoriesInventoryIncrementalInventory {
     /**
-     * @return Identification of whether the manifest feature is enabled.
+     * @return (Bool) Incremental inventory enabled.
      * 
      */
     private Boolean isEnabled;
     /**
-     * @return Sets the configuration items included in the manifest results.
+     * @return Configuration container for incremental manifest file properties.
      * 
      */
     private List<GetBucketInventoriesInventoryIncrementalInventoryOptionalField> optionalFields;
     /**
-     * @return Container for storing inventory export cycle information.
+     * @return Incremental inventory export cycle container.
      * 
      */
     private List<GetBucketInventoriesInventoryIncrementalInventorySchedule> schedules;
 
     private GetBucketInventoriesInventoryIncrementalInventory() {}
     /**
-     * @return Identification of whether the manifest feature is enabled.
+     * @return (Bool) Incremental inventory enabled.
      * 
      */
     public Boolean isEnabled() {
         return this.isEnabled;
     }
     /**
-     * @return Sets the configuration items included in the manifest results.
+     * @return Configuration container for incremental manifest file properties.
      * 
      */
     public List<GetBucketInventoriesInventoryIncrementalInventoryOptionalField> optionalFields() {
         return this.optionalFields;
     }
     /**
-     * @return Container for storing inventory export cycle information.
+     * @return Incremental inventory export cycle container.
      * 
      */
     public List<GetBucketInventoriesInventoryIncrementalInventorySchedule> schedules() {

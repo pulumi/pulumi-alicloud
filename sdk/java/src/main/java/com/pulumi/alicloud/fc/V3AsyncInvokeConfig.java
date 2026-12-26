@@ -170,14 +170,14 @@ public class V3AsyncInvokeConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.asyncTask);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -198,14 +198,14 @@ public class V3AsyncInvokeConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.destinationConfig);
     }
     /**
-     * (Available since v1.234.0) Function resource identification
+     * (String, Available since v1.234.0) Function resource identification
      * 
      */
     @Export(name="functionArn", refs={String.class}, tree="[0]")
     private Output<String> functionArn;
 
     /**
-     * @return (Available since v1.234.0) Function resource identification
+     * @return (String, Available since v1.234.0) Function resource identification
      * 
      */
     public Output<String> functionArn() {
@@ -226,14 +226,14 @@ public class V3AsyncInvokeConfig extends com.pulumi.resources.CustomResource {
         return this.functionName;
     }
     /**
-     * (Available since v1.234.0) Last modification time
+     * (String, Available since v1.234.0) Last modification time
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return (Available since v1.234.0) Last modification time
+     * @return (String, Available since v1.234.0) Last modification time
      * 
      */
     public Output<String> lastModifiedTime() {

@@ -118,13 +118,13 @@ namespace Pulumi.AliCloud.Cms
     public partial class MetricRuleBlackList : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        /// Cloud service classification. For example, Redis includes `KvstoreStandard`, `KvstoreSharding`, and `KvstoreSplitrw`.
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        /// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<bool> IsEnable { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the blacklist policy.
+        /// (String) The ID of the blacklist policy.
         /// </summary>
         [Output("metricRuleBlackListId")]
         public Output<string> MetricRuleBlackListId { get; private set; } = null!;
@@ -190,13 +190,13 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> ScopeType { get; private set; } = null!;
 
         /// <summary>
-        /// Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when 'ScopeType' is 'GROUP.
+        /// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         /// </summary>
         [Output("scopeValues")]
         public Output<ImmutableArray<string>> ScopeValues { get; private set; } = null!;
 
         /// <summary>
-        /// Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+        /// (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
@@ -248,7 +248,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class MetricRuleBlackListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        /// Cloud service classification. For example, Redis includes `KvstoreStandard`, `KvstoreSharding`, and `KvstoreSplitrw`.
         /// </summary>
         [Input("category", required: true)]
         public Input<string> Category { get; set; } = null!;
@@ -323,7 +323,7 @@ namespace Pulumi.AliCloud.Cms
         private InputList<string>? _scopeValues;
 
         /// <summary>
-        /// Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when 'ScopeType' is 'GROUP.
+        /// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         /// </summary>
         public InputList<string> ScopeValues
         {
@@ -340,13 +340,13 @@ namespace Pulumi.AliCloud.Cms
     public sealed class MetricRuleBlackListState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        /// Cloud service classification. For example, Redis includes `KvstoreStandard`, `KvstoreSharding`, and `KvstoreSplitrw`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        /// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -388,7 +388,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<bool>? IsEnable { get; set; }
 
         /// <summary>
-        /// The ID of the blacklist policy.
+        /// (String) The ID of the blacklist policy.
         /// </summary>
         [Input("metricRuleBlackListId")]
         public Input<string>? MetricRuleBlackListId { get; set; }
@@ -427,7 +427,7 @@ namespace Pulumi.AliCloud.Cms
         private InputList<string>? _scopeValues;
 
         /// <summary>
-        /// Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when 'ScopeType' is 'GROUP.
+        /// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         /// </summary>
         public InputList<string> ScopeValues
         {
@@ -436,7 +436,7 @@ namespace Pulumi.AliCloud.Cms
         }
 
         /// <summary>
-        /// Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+        /// (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }

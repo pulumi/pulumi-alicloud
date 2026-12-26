@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetUserGroupsGroupResult
     {
         /// <summary>
-        /// Specify the New Group of Remark Information. Supports up to 500 Characters.
+        /// (String) Specify the New Group of Remark Information. Supports up to 500 Characters.
         /// </summary>
         public readonly string Comment;
         /// <summary>
-        /// The ID of the User Group.
+        /// (String) The ID of the User Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The User Group ID.
+        /// (String) The User Group ID.
         /// </summary>
         public readonly string UserGroupId;
         /// <summary>

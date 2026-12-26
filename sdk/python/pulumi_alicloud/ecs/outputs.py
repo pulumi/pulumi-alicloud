@@ -20,14 +20,17 @@ __all__ = [
     'AutoSnapshotPolicyCopyEncryptionConfiguration',
     'AutoSnapshotPolicyTargetTag',
     'DedicatedHostNetworkAttribute',
+    'DiagnosticReportTimeouts',
     'EcsInstanceSetDataDisk',
     'EcsInstanceSetExcludeInstanceFilter',
     'EcsInstanceSetNetworkInterface',
     'EcsLaunchTemplateDataDisk',
     'EcsLaunchTemplateImageOptions',
     'EcsLaunchTemplateNetworkInterfaces',
+    'EcsLaunchTemplateSecurityOptions',
     'EcsLaunchTemplateSystemDisk',
     'EcsPrefixListEntry',
+    'ElasticityAssuranceRecurrenceRule',
     'ImageDiskDeviceMapping',
     'ImageFeatures',
     'ImageImportDiskDeviceMapping',
@@ -40,11 +43,23 @@ __all__ = [
     'LaunchTemplateDataDisk',
     'LaunchTemplateImageOptions',
     'LaunchTemplateNetworkInterfaces',
+    'LaunchTemplateSecurityOptions',
     'LaunchTemplateSystemDisk',
+    'PlanMaintenanceWindowTag',
+    'PlanMaintenanceWindowTimePeriod',
+    'PlanMaintenanceWindowTimePeriodRangeList',
+    'PlanMaintenanceWindowTimeouts',
     'ReservedInstanceOperationLock',
     'SnapshotPolicyCopyEncryptionConfiguration',
     'SnapshotPolicyTargetTag',
     'GetActivationsActivationResult',
+    'GetAutoProvisioningGroupsGroupResult',
+    'GetAutoProvisioningGroupsGroupCandidateOptionResult',
+    'GetAutoProvisioningGroupsGroupCapacitySpecificationResult',
+    'GetAutoProvisioningGroupsGroupLaunchTemplateConfigResult',
+    'GetAutoProvisioningGroupsGroupPayAsYouGoOptionResult',
+    'GetAutoProvisioningGroupsGroupSpotOptionResult',
+    'GetAutoProvisioningGroupsGroupTargetCapacitySpecificationResult',
     'GetAutoSnapshotPoliciesPolicyResult',
     'GetAutoSnapshotPoliciesPolicyTargetTagResult',
     'GetCapacityReservationsReservationResult',
@@ -94,6 +109,7 @@ __all__ = [
     'GetElasticityAssurancesAssuranceResult',
     'GetElasticityAssurancesAssuranceAllocatedResourceResult',
     'GetHpcClustersClusterResult',
+    'GetImagePipelineExecutionsExecutionResult',
     'GetImagesImageResult',
     'GetImagesImageDiskDeviceMappingResult',
     'GetInstanceTypeFamiliesFamilyResult',
@@ -109,6 +125,11 @@ __all__ = [
     'GetKeyPairsPairInstanceResult',
     'GetNetworkInterfacesInterfaceResult',
     'GetNetworkInterfacesInterfaceAssociatedPublicIpResult',
+    'GetPlanMaintenanceWindowsTimeoutsResult',
+    'GetPlanMaintenanceWindowsWindowResult',
+    'GetPlanMaintenanceWindowsWindowTagResult',
+    'GetPlanMaintenanceWindowsWindowTimePeriodResult',
+    'GetPlanMaintenanceWindowsWindowTimePeriodRangeListResult',
     'GetSecurityGroupRulesRuleResult',
     'GetSecurityGroupsGroupResult',
     'GetSnapshotsSnapshotResult',
@@ -324,8 +345,8 @@ class DedicatedHostNetworkAttribute(dict):
                  slb_udp_timeout: Optional[_builtins.int] = None,
                  udp_timeout: Optional[_builtins.int] = None):
         """
-        :param _builtins.int slb_udp_timeout: The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
-        :param _builtins.int udp_timeout: The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        :param _builtins.int slb_udp_timeout: The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
+        :param _builtins.int udp_timeout: The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         """
         if slb_udp_timeout is not None:
             pulumi.set(__self__, "slb_udp_timeout", slb_udp_timeout)
@@ -336,7 +357,7 @@ class DedicatedHostNetworkAttribute(dict):
     @pulumi.getter(name="slbUdpTimeout")
     def slb_udp_timeout(self) -> Optional[_builtins.int]:
         """
-        The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         """
         return pulumi.get(self, "slb_udp_timeout")
 
@@ -344,9 +365,52 @@ class DedicatedHostNetworkAttribute(dict):
     @pulumi.getter(name="udpTimeout")
     def udp_timeout(self) -> Optional[_builtins.int]:
         """
-        The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+        The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
         """
         return pulumi.get(self, "udp_timeout")
+
+
+@pulumi.output_type
+class DiagnosticReportTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
 
 
 @pulumi.output_type
@@ -399,7 +463,7 @@ class EcsInstanceSetDataDisk(dict):
                - When `disk_category` is `cloud_essd`, Valid values: `20` to `32768`.
                - When `disk_category` is `cloud`, Valid values: `5` to `200`.
         :param _builtins.str auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
-        :param _builtins.str disk_category: The category of the disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
+        :param _builtins.str disk_category: The category of the disk. Valid values: `cloud`, `cloud_auto`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         :param _builtins.str disk_description: The description of the data disk.
         :param _builtins.str disk_name: The name of the data disk.
         :param _builtins.bool encrypted: Encrypted the data in this disk. Default value: `false`.
@@ -449,7 +513,7 @@ class EcsInstanceSetDataDisk(dict):
     @pulumi.getter(name="diskCategory")
     def disk_category(self) -> Optional[_builtins.str]:
         """
-        The category of the disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
+        The category of the disk. Valid values: `cloud`, `cloud_auto`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         """
         return pulumi.get(self, "disk_category")
 
@@ -813,6 +877,10 @@ class EcsLaunchTemplateNetworkInterfaces(dict):
         suggest = None
         if key == "deleteOnRelease":
             suggest = "delete_on_release"
+        elif key == "instanceType":
+            suggest = "instance_type"
+        elif key == "networkInterfaceTrafficMode":
+            suggest = "network_interface_traffic_mode"
         elif key == "primaryIp":
             suggest = "primary_ip"
         elif key == "securityGroupId":
@@ -834,15 +902,19 @@ class EcsLaunchTemplateNetworkInterfaces(dict):
     def __init__(__self__, *,
                  delete_on_release: Optional[_builtins.bool] = None,
                  description: Optional[_builtins.str] = None,
+                 instance_type: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
+                 network_interface_traffic_mode: Optional[_builtins.str] = None,
                  primary_ip: Optional[_builtins.str] = None,
                  security_group_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
         :param _builtins.bool delete_on_release: Specifies whether to release ENI N when the instance is released. Valid values: `true`, `false`.
         :param _builtins.str description: The ENI description.
+        :param _builtins.str instance_type: The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
         :param _builtins.str name: The ENI name.
-        :param _builtins.str primary_ip: The primary private IP address of the ENI.
+        :param _builtins.str network_interface_traffic_mode: The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        :param _builtins.str primary_ip: The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         :param _builtins.str security_group_id: The security group ID must be one in the same VPC.
         :param _builtins.str vswitch_id: The VSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
@@ -850,8 +922,12 @@ class EcsLaunchTemplateNetworkInterfaces(dict):
             pulumi.set(__self__, "delete_on_release", delete_on_release)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if instance_type is not None:
+            pulumi.set(__self__, "instance_type", instance_type)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if network_interface_traffic_mode is not None:
+            pulumi.set(__self__, "network_interface_traffic_mode", network_interface_traffic_mode)
         if primary_ip is not None:
             pulumi.set(__self__, "primary_ip", primary_ip)
         if security_group_id is not None:
@@ -876,6 +952,14 @@ class EcsLaunchTemplateNetworkInterfaces(dict):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> Optional[_builtins.str]:
+        """
+        The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
@@ -884,10 +968,18 @@ class EcsLaunchTemplateNetworkInterfaces(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="networkInterfaceTrafficMode")
+    def network_interface_traffic_mode(self) -> Optional[_builtins.str]:
+        """
+        The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        """
+        return pulumi.get(self, "network_interface_traffic_mode")
+
+    @_builtins.property
     @pulumi.getter(name="primaryIp")
     def primary_ip(self) -> Optional[_builtins.str]:
         """
-        The primary private IP address of the ENI.
+        The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         """
         return pulumi.get(self, "primary_ip")
 
@@ -906,6 +998,60 @@ class EcsLaunchTemplateNetworkInterfaces(dict):
         The VSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
         return pulumi.get(self, "vswitch_id")
+
+
+@pulumi.output_type
+class EcsLaunchTemplateSecurityOptions(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "enableSecureBoot":
+            suggest = "enable_secure_boot"
+        elif key == "trustedSystemMode":
+            suggest = "trusted_system_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EcsLaunchTemplateSecurityOptions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EcsLaunchTemplateSecurityOptions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EcsLaunchTemplateSecurityOptions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enable_secure_boot: Optional[_builtins.bool] = None,
+                 trusted_system_mode: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enable_secure_boot: Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+               
+               > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        :param _builtins.str trusted_system_mode: The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        if enable_secure_boot is not None:
+            pulumi.set(__self__, "enable_secure_boot", enable_secure_boot)
+        if trusted_system_mode is not None:
+            pulumi.set(__self__, "trusted_system_mode", trusted_system_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSecureBoot")
+    def enable_secure_boot(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+
+        > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        """
+        return pulumi.get(self, "enable_secure_boot")
+
+    @_builtins.property
+    @pulumi.getter(name="trustedSystemMode")
+    def trusted_system_mode(self) -> Optional[_builtins.str]:
+        """
+        The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        return pulumi.get(self, "trusted_system_mode")
 
 
 @pulumi.output_type
@@ -1088,6 +1234,90 @@ class EcsPrefixListEntry(dict):
 
 
 @pulumi.output_type
+class ElasticityAssuranceRecurrenceRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endHour":
+            suggest = "end_hour"
+        elif key == "recurrenceType":
+            suggest = "recurrence_type"
+        elif key == "recurrenceValue":
+            suggest = "recurrence_value"
+        elif key == "startHour":
+            suggest = "start_hour"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ElasticityAssuranceRecurrenceRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ElasticityAssuranceRecurrenceRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ElasticityAssuranceRecurrenceRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 end_hour: Optional[_builtins.int] = None,
+                 recurrence_type: Optional[_builtins.str] = None,
+                 recurrence_value: Optional[_builtins.str] = None,
+                 start_hour: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int end_hour: The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        :param _builtins.str recurrence_type: The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        :param _builtins.str recurrence_value: The value on which the recurrence rule is executed.
+               - When `recurrence_type` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+               - When `recurrence_type` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+               - When `recurrence_type` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        :param _builtins.int start_hour: The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        """
+        if end_hour is not None:
+            pulumi.set(__self__, "end_hour", end_hour)
+        if recurrence_type is not None:
+            pulumi.set(__self__, "recurrence_type", recurrence_type)
+        if recurrence_value is not None:
+            pulumi.set(__self__, "recurrence_value", recurrence_value)
+        if start_hour is not None:
+            pulumi.set(__self__, "start_hour", start_hour)
+
+    @_builtins.property
+    @pulumi.getter(name="endHour")
+    def end_hour(self) -> Optional[_builtins.int]:
+        """
+        The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        """
+        return pulumi.get(self, "end_hour")
+
+    @_builtins.property
+    @pulumi.getter(name="recurrenceType")
+    def recurrence_type(self) -> Optional[_builtins.str]:
+        """
+        The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        """
+        return pulumi.get(self, "recurrence_type")
+
+    @_builtins.property
+    @pulumi.getter(name="recurrenceValue")
+    def recurrence_value(self) -> Optional[_builtins.str]:
+        """
+        The value on which the recurrence rule is executed.
+        - When `recurrence_type` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+        - When `recurrence_type` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+        - When `recurrence_type` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrence_type` and `recurrence_value`.
+        """
+        return pulumi.get(self, "recurrence_value")
+
+    @_builtins.property
+    @pulumi.getter(name="startHour")
+    def start_hour(self) -> Optional[_builtins.int]:
+        """
+        The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `start_hour` and `end_hour`, and the difference between them must be at least `4` hours.
+        """
+        return pulumi.get(self, "start_hour")
+
+
+@pulumi.output_type
 class ImageDiskDeviceMapping(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1131,15 +1361,15 @@ class ImageDiskDeviceMapping(dict):
         :param _builtins.str disk_type: The type of disk N in the custom image. You can specify this parameter to create the system disk of the custom image from a data disk snapshot. If you do not specify this parameter, the disk type is determined by the corresponding snapshot. Valid values:
                - system: system disk. You can specify only one snapshot to use to create the system disk in the custom image.
                - data: data disk. You can specify up to 16 snapshots to use to create data disks in the custom image.
-        :param _builtins.str format: Image format.
-        :param _builtins.str import_oss_bucket: Import the bucket of the OSS to which the image belongs.
-        :param _builtins.str import_oss_object: Import the object of the OSS to which the image file belongs.
-        :param _builtins.str progress: Copy the progress of the task.
-        :param _builtins.int remain_time: For an image being replicated, return the remaining time of the replication task, in seconds.
+        :param _builtins.str format: (String) Image format.
+        :param _builtins.str import_oss_bucket: (String) Import the bucket of the OSS to which the image belongs.
+        :param _builtins.str import_oss_object: (String) Import the object of the OSS to which the image file belongs.
+        :param _builtins.str progress: (String) Copy the progress of the task.
+        :param _builtins.int remain_time: (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
         :param _builtins.int size: The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
                - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-               *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-               *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+               * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+               * For other disks, the valid values range from 20 to 32768, and the default value is 20.
                - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
         :param _builtins.str snapshot_id: The ID of snapshot N to use to create the custom image. .
         """
@@ -1186,7 +1416,7 @@ class ImageDiskDeviceMapping(dict):
     @pulumi.getter
     def format(self) -> Optional[_builtins.str]:
         """
-        Image format.
+        (String) Image format.
         """
         return pulumi.get(self, "format")
 
@@ -1194,7 +1424,7 @@ class ImageDiskDeviceMapping(dict):
     @pulumi.getter(name="importOssBucket")
     def import_oss_bucket(self) -> Optional[_builtins.str]:
         """
-        Import the bucket of the OSS to which the image belongs.
+        (String) Import the bucket of the OSS to which the image belongs.
         """
         return pulumi.get(self, "import_oss_bucket")
 
@@ -1202,7 +1432,7 @@ class ImageDiskDeviceMapping(dict):
     @pulumi.getter(name="importOssObject")
     def import_oss_object(self) -> Optional[_builtins.str]:
         """
-        Import the object of the OSS to which the image file belongs.
+        (String) Import the object of the OSS to which the image file belongs.
         """
         return pulumi.get(self, "import_oss_object")
 
@@ -1210,7 +1440,7 @@ class ImageDiskDeviceMapping(dict):
     @pulumi.getter
     def progress(self) -> Optional[_builtins.str]:
         """
-        Copy the progress of the task.
+        (String) Copy the progress of the task.
         """
         return pulumi.get(self, "progress")
 
@@ -1218,7 +1448,7 @@ class ImageDiskDeviceMapping(dict):
     @pulumi.getter(name="remainTime")
     def remain_time(self) -> Optional[_builtins.int]:
         """
-        For an image being replicated, return the remaining time of the replication task, in seconds.
+        (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
         """
         return pulumi.get(self, "remain_time")
 
@@ -1228,8 +1458,8 @@ class ImageDiskDeviceMapping(dict):
         """
         The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
         - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-        *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-        *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+        * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+        * For other disks, the valid values range from 20 to 32768, and the default value is 20.
         - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
         """
         return pulumi.get(self, "size")
@@ -1541,8 +1771,8 @@ class InstanceDataDisk(dict):
                - ephemeral_ssd: [5, 800]
         :param _builtins.str auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
         :param _builtins.bool bursting_enabled: Specifies whether to enable the performance burst feature for the system disk. Valid values:
-        :param _builtins.str category: The category of the disk. Default value: `cloud_efficiency`. Valid values:
-        :param _builtins.bool delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloud_ssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+        :param _builtins.str category: The category of the disk. Defaults to `cloud_efficiency`. Valid values:
+        :param _builtins.bool delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, `cloud_efficiency`, `cloud_essd`, `cloud_ssd` disk. If the category of this data disk was `ephemeral_ssd`, please don't set this param. Default value: `true`.
         :param _builtins.str description: The description of the data disk.
         :param _builtins.str device: The mount point of the data disk.
         :param _builtins.bool encrypted: Encrypted the data in this disk. Default value: `false`.
@@ -1616,7 +1846,7 @@ class InstanceDataDisk(dict):
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        The category of the disk. Default value: `cloud_efficiency`. Valid values:
+        The category of the disk. Defaults to `cloud_efficiency`. Valid values:
         """
         return pulumi.get(self, "category")
 
@@ -1624,7 +1854,7 @@ class InstanceDataDisk(dict):
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> Optional[_builtins.bool]:
         """
-        Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloud_ssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+        Delete this data disk when the instance is destroyed. It only works on cloud, `cloud_efficiency`, `cloud_essd`, `cloud_ssd` disk. If the category of this data disk was `ephemeral_ssd`, please don't set this param. Default value: `true`.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -1945,29 +2175,16 @@ class LaunchTemplateDataDisk(dict):
                  size: Optional[_builtins.int] = None,
                  snapshot_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str category: The category of the disk:
-               - cloud: Basic cloud disk.
-               - cloud_efficiency: Ultra cloud disk.
-               - cloud_ssd: SSD cloud Disks.
-               - ephemeral_ssd: local SSD Disks
-               - cloud_essd: ESSD cloud Disks.
-               
-               Default to `cloud_efficiency`.
-        :param _builtins.bool delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-               
-               Default to true
+        :param _builtins.str category: The category of the disk.
+        :param _builtins.bool delete_with_instance: Delete this data disk when the instance is destroyed. Default to `true`.
         :param _builtins.str description: The description of the data disk.
-        :param _builtins.bool encrypted: Encrypted the data in this disk.
-               
-               Default to false
+        :param _builtins.str device: The mount point of the data disk.
+        :param _builtins.bool encrypted: Encrypted the data in this disk. Default to `false`.
+        :param _builtins.str kms_key_id: The ID of the KMS key used for the data disk.
         :param _builtins.str name: The name of the data disk.
+        :param _builtins.str performance_level: The performance level of the ESSD used as the data disk.
         :param _builtins.int size: The size of the data disk.
-               - cloud：[5, 2000]
-               - cloud_efficiency：[20, 32768]
-               - cloud_ssd：[20, 32768]
-               - cloud_essd：[20, 32768]
-               - ephemeral_ssd: [5, 800]
-        :param _builtins.str snapshot_id: The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+        :param _builtins.str snapshot_id: The snapshot ID used to initialize the data disk.
         """
         if category is not None:
             pulumi.set(__self__, "category", category)
@@ -1994,14 +2211,7 @@ class LaunchTemplateDataDisk(dict):
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        The category of the disk:
-        - cloud: Basic cloud disk.
-        - cloud_efficiency: Ultra cloud disk.
-        - cloud_ssd: SSD cloud Disks.
-        - ephemeral_ssd: local SSD Disks
-        - cloud_essd: ESSD cloud Disks.
-
-        Default to `cloud_efficiency`.
+        The category of the disk.
         """
         return pulumi.get(self, "category")
 
@@ -2009,9 +2219,7 @@ class LaunchTemplateDataDisk(dict):
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> Optional[_builtins.bool]:
         """
-        Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-
-        Default to true
+        Delete this data disk when the instance is destroyed. Default to `true`.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -2026,21 +2234,25 @@ class LaunchTemplateDataDisk(dict):
     @_builtins.property
     @pulumi.getter
     def device(self) -> Optional[_builtins.str]:
+        """
+        The mount point of the data disk.
+        """
         return pulumi.get(self, "device")
 
     @_builtins.property
     @pulumi.getter
     def encrypted(self) -> Optional[_builtins.bool]:
         """
-        Encrypted the data in this disk.
-
-        Default to false
+        Encrypted the data in this disk. Default to `false`.
         """
         return pulumi.get(self, "encrypted")
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the KMS key used for the data disk.
+        """
         return pulumi.get(self, "kms_key_id")
 
     @_builtins.property
@@ -2054,6 +2266,9 @@ class LaunchTemplateDataDisk(dict):
     @_builtins.property
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> Optional[_builtins.str]:
+        """
+        The performance level of the ESSD used as the data disk.
+        """
         return pulumi.get(self, "performance_level")
 
     @_builtins.property
@@ -2061,11 +2276,6 @@ class LaunchTemplateDataDisk(dict):
     def size(self) -> Optional[_builtins.int]:
         """
         The size of the data disk.
-        - cloud：[5, 2000]
-        - cloud_efficiency：[20, 32768]
-        - cloud_ssd：[20, 32768]
-        - cloud_essd：[20, 32768]
-        - ephemeral_ssd: [5, 800]
         """
         return pulumi.get(self, "size")
 
@@ -2073,7 +2283,7 @@ class LaunchTemplateDataDisk(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> Optional[_builtins.str]:
         """
-        The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+        The snapshot ID used to initialize the data disk.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -2099,12 +2309,18 @@ class LaunchTemplateImageOptions(dict):
 
     def __init__(__self__, *,
                  login_as_non_root: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool login_as_non_root: Whether the instance that uses the image supports logons of the ecs-user user.
+        """
         if login_as_non_root is not None:
             pulumi.set(__self__, "login_as_non_root", login_as_non_root)
 
     @_builtins.property
     @pulumi.getter(name="loginAsNonRoot")
     def login_as_non_root(self) -> Optional[_builtins.bool]:
+        """
+        Whether the instance that uses the image supports logons of the ecs-user user.
+        """
         return pulumi.get(self, "login_as_non_root")
 
 
@@ -2115,6 +2331,10 @@ class LaunchTemplateNetworkInterfaces(dict):
         suggest = None
         if key == "deleteOnRelease":
             suggest = "delete_on_release"
+        elif key == "instanceType":
+            suggest = "instance_type"
+        elif key == "networkInterfaceTrafficMode":
+            suggest = "network_interface_traffic_mode"
         elif key == "primaryIp":
             suggest = "primary_ip"
         elif key == "securityGroupId":
@@ -2136,14 +2356,19 @@ class LaunchTemplateNetworkInterfaces(dict):
     def __init__(__self__, *,
                  delete_on_release: Optional[_builtins.bool] = None,
                  description: Optional[_builtins.str] = None,
+                 instance_type: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
+                 network_interface_traffic_mode: Optional[_builtins.str] = None,
                  primary_ip: Optional[_builtins.str] = None,
                  security_group_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
+        :param _builtins.bool delete_on_release: Whether to release the ENI when the instance is released.
         :param _builtins.str description: The ENI description.
+        :param _builtins.str instance_type: The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
         :param _builtins.str name: ENI name.
-        :param _builtins.str primary_ip: The primary private IP address of the ENI.
+        :param _builtins.str network_interface_traffic_mode: The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        :param _builtins.str primary_ip: The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         :param _builtins.str security_group_id: The security group ID must be one in the same VPC.
         :param _builtins.str vswitch_id: The VSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
@@ -2151,8 +2376,12 @@ class LaunchTemplateNetworkInterfaces(dict):
             pulumi.set(__self__, "delete_on_release", delete_on_release)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if instance_type is not None:
+            pulumi.set(__self__, "instance_type", instance_type)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if network_interface_traffic_mode is not None:
+            pulumi.set(__self__, "network_interface_traffic_mode", network_interface_traffic_mode)
         if primary_ip is not None:
             pulumi.set(__self__, "primary_ip", primary_ip)
         if security_group_id is not None:
@@ -2163,6 +2392,9 @@ class LaunchTemplateNetworkInterfaces(dict):
     @_builtins.property
     @pulumi.getter(name="deleteOnRelease")
     def delete_on_release(self) -> Optional[_builtins.bool]:
+        """
+        Whether to release the ENI when the instance is released.
+        """
         return pulumi.get(self, "delete_on_release")
 
     @_builtins.property
@@ -2174,6 +2406,14 @@ class LaunchTemplateNetworkInterfaces(dict):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> Optional[_builtins.str]:
+        """
+        The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `security_group_id` and `vswitch_id` for the ENI and do not set top-level `security_group_id`, `security_group_ids`, or `vswitch_id`.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
@@ -2182,10 +2422,18 @@ class LaunchTemplateNetworkInterfaces(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="networkInterfaceTrafficMode")
+    def network_interface_traffic_mode(self) -> Optional[_builtins.str]:
+        """
+        The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+        """
+        return pulumi.get(self, "network_interface_traffic_mode")
+
+    @_builtins.property
     @pulumi.getter(name="primaryIp")
     def primary_ip(self) -> Optional[_builtins.str]:
         """
-        The primary private IP address of the ENI.
+        The primary private IP address of the ENI. When `instance_type` is `Primary`, this value conflicts with top-level `private_ip_address`.
         """
         return pulumi.get(self, "primary_ip")
 
@@ -2204,6 +2452,60 @@ class LaunchTemplateNetworkInterfaces(dict):
         The VSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
         return pulumi.get(self, "vswitch_id")
+
+
+@pulumi.output_type
+class LaunchTemplateSecurityOptions(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "enableSecureBoot":
+            suggest = "enable_secure_boot"
+        elif key == "trustedSystemMode":
+            suggest = "trusted_system_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LaunchTemplateSecurityOptions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LaunchTemplateSecurityOptions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LaunchTemplateSecurityOptions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enable_secure_boot: Optional[_builtins.bool] = None,
+                 trusted_system_mode: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enable_secure_boot: Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+               
+               > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        :param _builtins.str trusted_system_mode: The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        if enable_secure_boot is not None:
+            pulumi.set(__self__, "enable_secure_boot", enable_secure_boot)
+        if trusted_system_mode is not None:
+            pulumi.set(__self__, "trusted_system_mode", trusted_system_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSecureBoot")
+    def enable_secure_boot(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+
+        > **NOTE:** `enable_secure_boot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enable_secure_boot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enable_secure_boot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enable_secure_boot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enable_secure_boot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `security_options` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enable_secure_boot` is `true` or not yet known (the block or `enable_secure_boot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enable_secure_boot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enable_secure_boot` itself) already turns the plan into a whole-template replacement, unknown `security_options` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enable_secure_boot = true`, a known change to another versioned argument also forces replacement if the planned `security_options` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latest_version_number` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enable_secure_boot` again after import forces the launch template to be replaced.
+        """
+        return pulumi.get(self, "enable_secure_boot")
+
+    @_builtins.property
+    @pulumi.getter(name="trustedSystemMode")
+    def trusted_system_mode(self) -> Optional[_builtins.str]:
+        """
+        The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `security_options` is already managed; import restores the public remote value without restoring the unreadable `enable_secure_boot` value.
+        """
+        return pulumi.get(self, "trusted_system_mode")
 
 
 @pulumi.output_type
@@ -2240,28 +2542,15 @@ class LaunchTemplateSystemDisk(dict):
                  performance_level: Optional[_builtins.str] = None,
                  size: Optional[_builtins.int] = None):
         """
-        :param _builtins.str category: The category of the disk:
-               - cloud: Basic cloud disk.
-               - cloud_efficiency: Ultra cloud disk.
-               - cloud_ssd: SSD cloud Disks.
-               - ephemeral_ssd: local SSD Disks
-               - cloud_essd: ESSD cloud Disks.
-               
-               Default to `cloud_efficiency`.
-        :param _builtins.bool delete_with_instance: Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-               
-               Default to true
-        :param _builtins.str description: Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
-        :param _builtins.bool encrypted: Encrypted the data in this disk.
-               
-               Default to false
-        :param _builtins.str name: Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
-        :param _builtins.int size: The size of the data disk.
-               - cloud：[5, 2000]
-               - cloud_efficiency：[20, 32768]
-               - cloud_ssd：[20, 32768]
-               - cloud_essd：[20, 32768]
-               - ephemeral_ssd: [5, 800]
+        :param _builtins.str category: The category of the system disk.
+        :param _builtins.bool delete_with_instance: Whether to release the system disk when the instance is released. Default to `true`.
+        :param _builtins.str description: System disk description.
+        :param _builtins.bool encrypted: Whether the system disk is encrypted.
+        :param _builtins.str iops: The Iops.
+        :param _builtins.str kms_key_id: The ID of the KMS key to use for the system disk.
+        :param _builtins.str name: System disk name.
+        :param _builtins.str performance_level: The performance level of the ESSD used as the system disk.
+        :param _builtins.int size: Size of the system disk, measured in GB.
         """
         if category is not None:
             pulumi.set(__self__, "category", category)
@@ -2286,14 +2575,7 @@ class LaunchTemplateSystemDisk(dict):
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        The category of the disk:
-        - cloud: Basic cloud disk.
-        - cloud_efficiency: Ultra cloud disk.
-        - cloud_ssd: SSD cloud Disks.
-        - ephemeral_ssd: local SSD Disks
-        - cloud_essd: ESSD cloud Disks.
-
-        Default to `cloud_efficiency`.
+        The category of the system disk.
         """
         return pulumi.get(self, "category")
 
@@ -2301,9 +2583,7 @@ class LaunchTemplateSystemDisk(dict):
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> Optional[_builtins.bool]:
         """
-        Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_ssd and cloud_essd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-
-        Default to true
+        Whether to release the system disk when the instance is released. Default to `true`.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -2311,7 +2591,7 @@ class LaunchTemplateSystemDisk(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+        System disk description.
         """
         return pulumi.get(self, "description")
 
@@ -2319,47 +2599,229 @@ class LaunchTemplateSystemDisk(dict):
     @pulumi.getter
     def encrypted(self) -> Optional[_builtins.bool]:
         """
-        Encrypted the data in this disk.
-
-        Default to false
+        Whether the system disk is encrypted.
         """
         return pulumi.get(self, "encrypted")
 
     @_builtins.property
     @pulumi.getter
     def iops(self) -> Optional[_builtins.str]:
+        """
+        The Iops.
+        """
         return pulumi.get(self, "iops")
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the KMS key to use for the system disk.
+        """
         return pulumi.get(self, "kms_key_id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
+        System disk name.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> Optional[_builtins.str]:
+        """
+        The performance level of the ESSD used as the system disk.
+        """
         return pulumi.get(self, "performance_level")
 
     @_builtins.property
     @pulumi.getter
     def size(self) -> Optional[_builtins.int]:
         """
-        The size of the data disk.
-        - cloud：[5, 2000]
-        - cloud_efficiency：[20, 32768]
-        - cloud_ssd：[20, 32768]
-        - cloud_essd：[20, 32768]
-        - ephemeral_ssd: [5, 800]
+        Size of the system disk, measured in GB.
         """
         return pulumi.get(self, "size")
+
+
+@pulumi.output_type
+class PlanMaintenanceWindowTag(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: The key of the tag used to filter the target resources.
+        :param _builtins.str value: The value of the tag used to filter the target resources.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        The key of the tag used to filter the target resources.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value of the tag used to filter the target resources.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class PlanMaintenanceWindowTimePeriod(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "periodUnit":
+            suggest = "period_unit"
+        elif key == "rangeLists":
+            suggest = "range_lists"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PlanMaintenanceWindowTimePeriod. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PlanMaintenanceWindowTimePeriod.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PlanMaintenanceWindowTimePeriod.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 period_unit: _builtins.str,
+                 range_lists: Sequence['outputs.PlanMaintenanceWindowTimePeriodRangeList']):
+        """
+        :param _builtins.str period_unit: The period unit of the window. Valid values: `Daily`, `Weekly`.
+        :param Sequence['PlanMaintenanceWindowTimePeriodRangeListArgs'] range_lists: The time ranges in which the window takes effect within the period. See `range_list` below.
+        """
+        pulumi.set(__self__, "period_unit", period_unit)
+        pulumi.set(__self__, "range_lists", range_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="periodUnit")
+    def period_unit(self) -> _builtins.str:
+        """
+        The period unit of the window. Valid values: `Daily`, `Weekly`.
+        """
+        return pulumi.get(self, "period_unit")
+
+    @_builtins.property
+    @pulumi.getter(name="rangeLists")
+    def range_lists(self) -> Sequence['outputs.PlanMaintenanceWindowTimePeriodRangeList']:
+        """
+        The time ranges in which the window takes effect within the period. See `range_list` below.
+        """
+        return pulumi.get(self, "range_lists")
+
+
+@pulumi.output_type
+class PlanMaintenanceWindowTimePeriodRangeList(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endTime":
+            suggest = "end_time"
+        elif key == "startTime":
+            suggest = "start_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PlanMaintenanceWindowTimePeriodRangeList. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PlanMaintenanceWindowTimePeriodRangeList.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PlanMaintenanceWindowTimePeriodRangeList.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 end_time: _builtins.str,
+                 start_time: _builtins.str):
+        """
+        :param _builtins.str end_time: The end time of the window (UTC), in the same format as `start_time`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+        :param _builtins.str start_time: The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+        """
+        pulumi.set(__self__, "end_time", end_time)
+        pulumi.set(__self__, "start_time", start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="endTime")
+    def end_time(self) -> _builtins.str:
+        """
+        The end time of the window (UTC), in the same format as `start_time`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+        """
+        return pulumi.get(self, "end_time")
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> _builtins.str:
+        """
+        The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+        """
+        return pulumi.get(self, "start_time")
+
+
+@pulumi.output_type
+class PlanMaintenanceWindowTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
 
 
 @pulumi.output_type
@@ -2384,7 +2846,7 @@ class ReservedInstanceOperationLock(dict):
     def __init__(__self__, *,
                  lock_reason: Optional[_builtins.str] = None):
         """
-        :param _builtins.str lock_reason: The reason why the reserved instance was locked.
+        :param _builtins.str lock_reason: (String) The reason why the reserved instance was locked.
         """
         if lock_reason is not None:
             pulumi.set(__self__, "lock_reason", lock_reason)
@@ -2393,7 +2855,7 @@ class ReservedInstanceOperationLock(dict):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> Optional[_builtins.str]:
         """
-        The reason why the reserved instance was locked.
+        (String) The reason why the reserved instance was locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -2420,6 +2882,10 @@ class SnapshotPolicyCopyEncryptionConfiguration(dict):
     def __init__(__self__, *,
                  encrypted: Optional[_builtins.bool] = None,
                  kms_key_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool encrypted: Whether to encrypt the snapshot.
+        :param _builtins.str kms_key_id: The KMS key ID used for encryption.
+        """
         if encrypted is not None:
             pulumi.set(__self__, "encrypted", encrypted)
         if kms_key_id is not None:
@@ -2428,11 +2894,17 @@ class SnapshotPolicyCopyEncryptionConfiguration(dict):
     @_builtins.property
     @pulumi.getter
     def encrypted(self) -> Optional[_builtins.bool]:
+        """
+        Whether to encrypt the snapshot.
+        """
         return pulumi.get(self, "encrypted")
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> Optional[_builtins.str]:
+        """
+        The KMS key ID used for encryption.
+        """
         return pulumi.get(self, "kms_key_id")
 
 
@@ -2460,6 +2932,10 @@ class SnapshotPolicyTargetTag(dict):
     def __init__(__self__, *,
                  tag_key: Optional[_builtins.str] = None,
                  tag_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str tag_key: The key of the tag.
+        :param _builtins.str tag_value: The value of the tag.
+        """
         if tag_key is not None:
             pulumi.set(__self__, "tag_key", tag_key)
         if tag_value is not None:
@@ -2468,11 +2944,17 @@ class SnapshotPolicyTargetTag(dict):
     @_builtins.property
     @pulumi.getter(name="tagKey")
     def tag_key(self) -> Optional[_builtins.str]:
+        """
+        The key of the tag.
+        """
         return pulumi.get(self, "tag_key")
 
     @_builtins.property
     @pulumi.getter(name="tagValue")
     def tag_value(self) -> Optional[_builtins.str]:
+        """
+        The value of the tag.
+        """
         return pulumi.get(self, "tag_value")
 
 
@@ -2491,17 +2973,17 @@ class GetActivationsActivationResult(dict):
                  registered_count: _builtins.int,
                  time_to_live_in_hours: _builtins.int):
         """
-        :param _builtins.str activation_id: The ID of the activation code.
-        :param _builtins.str create_time: The time when the activation code was created.
-        :param _builtins.int deregistered_count: The number of instances that have been logged out.
-        :param _builtins.str description: Description of the corresponding activation code.
-        :param _builtins.bool disabled: Indicates whether the activation code is disabled.
-        :param _builtins.str id: The ID of the Activation.
-        :param _builtins.int instance_count: The maximum number of times the activation code is used to register a managed instance.
+        :param _builtins.str activation_id: (String) The ID of the activation code.
+        :param _builtins.str create_time: (String) The time when the activation code was created.
+        :param _builtins.int deregistered_count: (Int) The number of instances that have been logged out.
+        :param _builtins.str description: (String) Description of the corresponding activation code.
+        :param _builtins.bool disabled: (Bool) Indicates whether the activation code is disabled.
+        :param _builtins.str id: (String) The ID of the Activation.
+        :param _builtins.int instance_count: (Int) The maximum number of times the activation code is used to register a managed instance.
         :param _builtins.str instance_name: The default prefix of the instance name.
-        :param _builtins.str ip_address_range: The IP address of the host that allows the activation code to be used.
-        :param _builtins.int registered_count: The number of instances that were registered.
-        :param _builtins.int time_to_live_in_hours: The validity period of the activation code. Unit: hours.
+        :param _builtins.str ip_address_range: (String) The IP address of the host that allows the activation code to be used.
+        :param _builtins.int registered_count: (Int) The number of instances that were registered.
+        :param _builtins.int time_to_live_in_hours: (Int) The validity period of the activation code. Unit: hours.
         """
         pulumi.set(__self__, "activation_id", activation_id)
         pulumi.set(__self__, "create_time", create_time)
@@ -2519,7 +3001,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter(name="activationId")
     def activation_id(self) -> _builtins.str:
         """
-        The ID of the activation code.
+        (String) The ID of the activation code.
         """
         return pulumi.get(self, "activation_id")
 
@@ -2527,7 +3009,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the activation code was created.
+        (String) The time when the activation code was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -2535,7 +3017,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter(name="deregisteredCount")
     def deregistered_count(self) -> _builtins.int:
         """
-        The number of instances that have been logged out.
+        (Int) The number of instances that have been logged out.
         """
         return pulumi.get(self, "deregistered_count")
 
@@ -2543,7 +3025,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the corresponding activation code.
+        (String) Description of the corresponding activation code.
         """
         return pulumi.get(self, "description")
 
@@ -2551,7 +3033,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter
     def disabled(self) -> _builtins.bool:
         """
-        Indicates whether the activation code is disabled.
+        (Bool) Indicates whether the activation code is disabled.
         """
         return pulumi.get(self, "disabled")
 
@@ -2559,7 +3041,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Activation.
+        (String) The ID of the Activation.
         """
         return pulumi.get(self, "id")
 
@@ -2567,7 +3049,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> _builtins.int:
         """
-        The maximum number of times the activation code is used to register a managed instance.
+        (Int) The maximum number of times the activation code is used to register a managed instance.
         """
         return pulumi.get(self, "instance_count")
 
@@ -2583,7 +3065,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter(name="ipAddressRange")
     def ip_address_range(self) -> _builtins.str:
         """
-        The IP address of the host that allows the activation code to be used.
+        (String) The IP address of the host that allows the activation code to be used.
         """
         return pulumi.get(self, "ip_address_range")
 
@@ -2591,7 +3073,7 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter(name="registeredCount")
     def registered_count(self) -> _builtins.int:
         """
-        The number of instances that were registered.
+        (Int) The number of instances that were registered.
         """
         return pulumi.get(self, "registered_count")
 
@@ -2599,9 +3081,520 @@ class GetActivationsActivationResult(dict):
     @pulumi.getter(name="timeToLiveInHours")
     def time_to_live_in_hours(self) -> _builtins.int:
         """
-        The validity period of the activation code. Unit: hours.
+        (Int) The validity period of the activation code. Unit: hours.
         """
         return pulumi.get(self, "time_to_live_in_hours")
+
+
+@pulumi.output_type
+class GetAutoProvisioningGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 auto_provisioning_group_id: _builtins.str,
+                 auto_provisioning_group_name: _builtins.str,
+                 auto_provisioning_group_type: _builtins.str,
+                 candidate_options: Sequence['outputs.GetAutoProvisioningGroupsGroupCandidateOptionResult'],
+                 capacity_specifications: Sequence['outputs.GetAutoProvisioningGroupsGroupCapacitySpecificationResult'],
+                 creation_time: _builtins.str,
+                 excess_capacity_termination_policy: _builtins.str,
+                 launch_template_configs: Sequence['outputs.GetAutoProvisioningGroupsGroupLaunchTemplateConfigResult'],
+                 launch_template_id: _builtins.str,
+                 launch_template_version: _builtins.str,
+                 max_spot_price: _builtins.str,
+                 pay_as_you_go_options: Sequence['outputs.GetAutoProvisioningGroupsGroupPayAsYouGoOptionResult'],
+                 region_id: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 spot_options: Sequence['outputs.GetAutoProvisioningGroupsGroupSpotOptionResult'],
+                 state: _builtins.str,
+                 status: _builtins.str,
+                 suspended_processes: Sequence[_builtins.str],
+                 tags: Mapping[str, _builtins.str],
+                 target_capacity_specifications: Sequence['outputs.GetAutoProvisioningGroupsGroupTargetCapacitySpecificationResult'],
+                 terminate_instances: _builtins.bool,
+                 terminate_instances_with_expiration: _builtins.bool,
+                 valid_from: _builtins.str,
+                 valid_until: _builtins.str):
+        """
+        :param _builtins.str auto_provisioning_group_id: (String) The ID of the auto provisioning group.
+        :param _builtins.str auto_provisioning_group_name: The name of the auto provisioning group. The filter is sent to the server.
+        :param _builtins.str auto_provisioning_group_type: (String) The delivery type. Valid values: `request`, `maintain` and `candidate`.
+        :param Sequence['GetAutoProvisioningGroupsGroupCandidateOptionArgs'] candidate_options: (List of Object) A single-element list with the candidate auto provisioning group options.
+        :param Sequence['GetAutoProvisioningGroupsGroupCapacitySpecificationArgs'] capacity_specifications: (List of Object) A single-element list with the current capacity distribution of the group.
+        :param _builtins.str creation_time: (String) The time when the auto provisioning group was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        :param _builtins.str excess_capacity_termination_policy: (String) The policy applied when the current capacity exceeds the target capacity and a scale-in is triggered. `termination` releases the scaled-in instances; `no-termination` only removes them from the auto provisioning group without releasing them. Valid values: `no-termination` and `termination`.
+        :param Sequence['GetAutoProvisioningGroupsGroupLaunchTemplateConfigArgs'] launch_template_configs: (List of Object) A list of extended configurations of the launch template.
+        :param _builtins.str launch_template_id: (String) The ID of the launch template.
+        :param _builtins.str launch_template_version: (String) The version of the launch template.
+        :param _builtins.str max_spot_price: (String) The global maximum price for preemptible instances, as returned by the service.
+        :param Sequence['GetAutoProvisioningGroupsGroupPayAsYouGoOptionArgs'] pay_as_you_go_options: (List of Object) A single-element list with the pay-as-you-go options.
+        :param _builtins.str region_id: (String) The ID of the region.
+        :param _builtins.str resource_group_id: The ID of the resource group to which the auto provisioning group belongs.
+        :param Sequence['GetAutoProvisioningGroupsGroupSpotOptionArgs'] spot_options: (List of Object) A single-element list with the preemptible instance options.
+        :param _builtins.str state: (String) The scheduling state of the auto provisioning group. Valid values: `fulfilled`, `pending-fulfillment`, `pending-termination` and `error`.
+        :param _builtins.str status: (String) The status of the auto provisioning group. Valid values: `submitted`, `active`, `deleted`, `delete-running` and `modifying`.
+        :param Sequence[_builtins.str] suspended_processes: (List of String) The processes that are suspended for the group. Valid values: `ScaleIn` and `ScaleOut`.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to filter by. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+        :param Sequence['GetAutoProvisioningGroupsGroupTargetCapacitySpecificationArgs'] target_capacity_specifications: (List of Object) A single-element list describing the target capacity.
+        :param _builtins.bool terminate_instances: (Bool) Whether the instances in the auto provisioning group are released when the group is deleted. When `false`, the instances are retained.
+        :param _builtins.bool terminate_instances_with_expiration: (Bool) Whether the instances in the auto provisioning group are released when the group expires. When `false`, the instances are only removed from the group and are not released.
+        :param _builtins.str valid_from: (String) The time when the auto provisioning group takes effect, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        :param _builtins.str valid_until: (String) The time when the auto provisioning group expires, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        """
+        pulumi.set(__self__, "auto_provisioning_group_id", auto_provisioning_group_id)
+        pulumi.set(__self__, "auto_provisioning_group_name", auto_provisioning_group_name)
+        pulumi.set(__self__, "auto_provisioning_group_type", auto_provisioning_group_type)
+        pulumi.set(__self__, "candidate_options", candidate_options)
+        pulumi.set(__self__, "capacity_specifications", capacity_specifications)
+        pulumi.set(__self__, "creation_time", creation_time)
+        pulumi.set(__self__, "excess_capacity_termination_policy", excess_capacity_termination_policy)
+        pulumi.set(__self__, "launch_template_configs", launch_template_configs)
+        pulumi.set(__self__, "launch_template_id", launch_template_id)
+        pulumi.set(__self__, "launch_template_version", launch_template_version)
+        pulumi.set(__self__, "max_spot_price", max_spot_price)
+        pulumi.set(__self__, "pay_as_you_go_options", pay_as_you_go_options)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "spot_options", spot_options)
+        pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "suspended_processes", suspended_processes)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "target_capacity_specifications", target_capacity_specifications)
+        pulumi.set(__self__, "terminate_instances", terminate_instances)
+        pulumi.set(__self__, "terminate_instances_with_expiration", terminate_instances_with_expiration)
+        pulumi.set(__self__, "valid_from", valid_from)
+        pulumi.set(__self__, "valid_until", valid_until)
+
+    @_builtins.property
+    @pulumi.getter(name="autoProvisioningGroupId")
+    def auto_provisioning_group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the auto provisioning group.
+        """
+        return pulumi.get(self, "auto_provisioning_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="autoProvisioningGroupName")
+    def auto_provisioning_group_name(self) -> _builtins.str:
+        """
+        The name of the auto provisioning group. The filter is sent to the server.
+        """
+        return pulumi.get(self, "auto_provisioning_group_name")
+
+    @_builtins.property
+    @pulumi.getter(name="autoProvisioningGroupType")
+    def auto_provisioning_group_type(self) -> _builtins.str:
+        """
+        (String) The delivery type. Valid values: `request`, `maintain` and `candidate`.
+        """
+        return pulumi.get(self, "auto_provisioning_group_type")
+
+    @_builtins.property
+    @pulumi.getter(name="candidateOptions")
+    def candidate_options(self) -> Sequence['outputs.GetAutoProvisioningGroupsGroupCandidateOptionResult']:
+        """
+        (List of Object) A single-element list with the candidate auto provisioning group options.
+        """
+        return pulumi.get(self, "candidate_options")
+
+    @_builtins.property
+    @pulumi.getter(name="capacitySpecifications")
+    def capacity_specifications(self) -> Sequence['outputs.GetAutoProvisioningGroupsGroupCapacitySpecificationResult']:
+        """
+        (List of Object) A single-element list with the current capacity distribution of the group.
+        """
+        return pulumi.get(self, "capacity_specifications")
+
+    @_builtins.property
+    @pulumi.getter(name="creationTime")
+    def creation_time(self) -> _builtins.str:
+        """
+        (String) The time when the auto provisioning group was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        """
+        return pulumi.get(self, "creation_time")
+
+    @_builtins.property
+    @pulumi.getter(name="excessCapacityTerminationPolicy")
+    def excess_capacity_termination_policy(self) -> _builtins.str:
+        """
+        (String) The policy applied when the current capacity exceeds the target capacity and a scale-in is triggered. `termination` releases the scaled-in instances; `no-termination` only removes them from the auto provisioning group without releasing them. Valid values: `no-termination` and `termination`.
+        """
+        return pulumi.get(self, "excess_capacity_termination_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="launchTemplateConfigs")
+    def launch_template_configs(self) -> Sequence['outputs.GetAutoProvisioningGroupsGroupLaunchTemplateConfigResult']:
+        """
+        (List of Object) A list of extended configurations of the launch template.
+        """
+        return pulumi.get(self, "launch_template_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="launchTemplateId")
+    def launch_template_id(self) -> _builtins.str:
+        """
+        (String) The ID of the launch template.
+        """
+        return pulumi.get(self, "launch_template_id")
+
+    @_builtins.property
+    @pulumi.getter(name="launchTemplateVersion")
+    def launch_template_version(self) -> _builtins.str:
+        """
+        (String) The version of the launch template.
+        """
+        return pulumi.get(self, "launch_template_version")
+
+    @_builtins.property
+    @pulumi.getter(name="maxSpotPrice")
+    def max_spot_price(self) -> _builtins.str:
+        """
+        (String) The global maximum price for preemptible instances, as returned by the service.
+        """
+        return pulumi.get(self, "max_spot_price")
+
+    @_builtins.property
+    @pulumi.getter(name="payAsYouGoOptions")
+    def pay_as_you_go_options(self) -> Sequence['outputs.GetAutoProvisioningGroupsGroupPayAsYouGoOptionResult']:
+        """
+        (List of Object) A single-element list with the pay-as-you-go options.
+        """
+        return pulumi.get(self, "pay_as_you_go_options")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String) The ID of the region.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        The ID of the resource group to which the auto provisioning group belongs.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="spotOptions")
+    def spot_options(self) -> Sequence['outputs.GetAutoProvisioningGroupsGroupSpotOptionResult']:
+        """
+        (List of Object) A single-element list with the preemptible instance options.
+        """
+        return pulumi.get(self, "spot_options")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> _builtins.str:
+        """
+        (String) The scheduling state of the auto provisioning group. Valid values: `fulfilled`, `pending-fulfillment`, `pending-termination` and `error`.
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the auto provisioning group. Valid values: `submitted`, `active`, `deleted`, `delete-running` and `modifying`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="suspendedProcesses")
+    def suspended_processes(self) -> Sequence[_builtins.str]:
+        """
+        (List of String) The processes that are suspended for the group. Valid values: `ScaleIn` and `ScaleOut`.
+        """
+        return pulumi.get(self, "suspended_processes")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        A mapping of tags to filter by. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCapacitySpecifications")
+    def target_capacity_specifications(self) -> Sequence['outputs.GetAutoProvisioningGroupsGroupTargetCapacitySpecificationResult']:
+        """
+        (List of Object) A single-element list describing the target capacity.
+        """
+        return pulumi.get(self, "target_capacity_specifications")
+
+    @_builtins.property
+    @pulumi.getter(name="terminateInstances")
+    def terminate_instances(self) -> _builtins.bool:
+        """
+        (Bool) Whether the instances in the auto provisioning group are released when the group is deleted. When `false`, the instances are retained.
+        """
+        return pulumi.get(self, "terminate_instances")
+
+    @_builtins.property
+    @pulumi.getter(name="terminateInstancesWithExpiration")
+    def terminate_instances_with_expiration(self) -> _builtins.bool:
+        """
+        (Bool) Whether the instances in the auto provisioning group are released when the group expires. When `false`, the instances are only removed from the group and are not released.
+        """
+        return pulumi.get(self, "terminate_instances_with_expiration")
+
+    @_builtins.property
+    @pulumi.getter(name="validFrom")
+    def valid_from(self) -> _builtins.str:
+        """
+        (String) The time when the auto provisioning group takes effect, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        """
+        return pulumi.get(self, "valid_from")
+
+    @_builtins.property
+    @pulumi.getter(name="validUntil")
+    def valid_until(self) -> _builtins.str:
+        """
+        (String) The time when the auto provisioning group expires, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        """
+        return pulumi.get(self, "valid_until")
+
+
+@pulumi.output_type
+class GetAutoProvisioningGroupsGroupCandidateOptionResult(dict):
+    def __init__(__self__, *,
+                 timeout_minutes: _builtins.int):
+        """
+        :param _builtins.int timeout_minutes: (Int) The timeout, in minutes, that the group tries to reach the target capacity.
+        """
+        pulumi.set(__self__, "timeout_minutes", timeout_minutes)
+
+    @_builtins.property
+    @pulumi.getter(name="timeoutMinutes")
+    def timeout_minutes(self) -> _builtins.int:
+        """
+        (Int) The timeout, in minutes, that the group tries to reach the target capacity.
+        """
+        return pulumi.get(self, "timeout_minutes")
+
+
+@pulumi.output_type
+class GetAutoProvisioningGroupsGroupCapacitySpecificationResult(dict):
+    def __init__(__self__, *,
+                 pay_as_you_go_capacity: _builtins.str,
+                 pre_paid_capacity: _builtins.str,
+                 spot_capacity: _builtins.str,
+                 total_capacity: _builtins.str):
+        """
+        :param _builtins.str pay_as_you_go_capacity: (String) The current capacity of pay-as-you-go instances.
+        :param _builtins.str pre_paid_capacity: (String) The current capacity of subscription instances.
+        :param _builtins.str spot_capacity: (String) The current capacity of preemptible instances.
+        :param _builtins.str total_capacity: (String) The current total capacity of the group.
+        """
+        pulumi.set(__self__, "pay_as_you_go_capacity", pay_as_you_go_capacity)
+        pulumi.set(__self__, "pre_paid_capacity", pre_paid_capacity)
+        pulumi.set(__self__, "spot_capacity", spot_capacity)
+        pulumi.set(__self__, "total_capacity", total_capacity)
+
+    @_builtins.property
+    @pulumi.getter(name="payAsYouGoCapacity")
+    def pay_as_you_go_capacity(self) -> _builtins.str:
+        """
+        (String) The current capacity of pay-as-you-go instances.
+        """
+        return pulumi.get(self, "pay_as_you_go_capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="prePaidCapacity")
+    def pre_paid_capacity(self) -> _builtins.str:
+        """
+        (String) The current capacity of subscription instances.
+        """
+        return pulumi.get(self, "pre_paid_capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="spotCapacity")
+    def spot_capacity(self) -> _builtins.str:
+        """
+        (String) The current capacity of preemptible instances.
+        """
+        return pulumi.get(self, "spot_capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="totalCapacity")
+    def total_capacity(self) -> _builtins.str:
+        """
+        (String) The current total capacity of the group.
+        """
+        return pulumi.get(self, "total_capacity")
+
+
+@pulumi.output_type
+class GetAutoProvisioningGroupsGroupLaunchTemplateConfigResult(dict):
+    def __init__(__self__, *,
+                 instance_type: _builtins.str,
+                 max_price: _builtins.str,
+                 priority: _builtins.str,
+                 vswitch_id: _builtins.str,
+                 weighted_capacity: _builtins.str):
+        """
+        :param _builtins.str instance_type: (String) The instance type.
+        :param _builtins.str max_price: (String) The maximum price.
+        :param _builtins.str priority: (String) The priority of the instance type.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
+        :param _builtins.str weighted_capacity: (String) The weight of the instance type.
+        """
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "max_price", max_price)
+        pulumi.set(__self__, "priority", priority)
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+        pulumi.set(__self__, "weighted_capacity", weighted_capacity)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        (String) The instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="maxPrice")
+    def max_price(self) -> _builtins.str:
+        """
+        (String) The maximum price.
+        """
+        return pulumi.get(self, "max_price")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> _builtins.str:
+        """
+        (String) The priority of the instance type.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> _builtins.str:
+        """
+        (String) The ID of the vSwitch.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @_builtins.property
+    @pulumi.getter(name="weightedCapacity")
+    def weighted_capacity(self) -> _builtins.str:
+        """
+        (String) The weight of the instance type.
+        """
+        return pulumi.get(self, "weighted_capacity")
+
+
+@pulumi.output_type
+class GetAutoProvisioningGroupsGroupPayAsYouGoOptionResult(dict):
+    def __init__(__self__, *,
+                 allocation_strategy: _builtins.str):
+        """
+        :param _builtins.str allocation_strategy: (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+        """
+        pulumi.set(__self__, "allocation_strategy", allocation_strategy)
+
+    @_builtins.property
+    @pulumi.getter(name="allocationStrategy")
+    def allocation_strategy(self) -> _builtins.str:
+        """
+        (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+        """
+        return pulumi.get(self, "allocation_strategy")
+
+
+@pulumi.output_type
+class GetAutoProvisioningGroupsGroupSpotOptionResult(dict):
+    def __init__(__self__, *,
+                 allocation_strategy: _builtins.str,
+                 instance_interruption_behavior: _builtins.str,
+                 instance_pools_to_use_count: _builtins.int):
+        """
+        :param _builtins.str allocation_strategy: (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+        :param _builtins.str instance_interruption_behavior: (String) The behavior after a preemptible instance is shut down. Valid values: `stop` and `terminate`.
+        :param _builtins.int instance_pools_to_use_count: (Int) The number of instance pools to use when the strategy is `lowest-price`.
+        """
+        pulumi.set(__self__, "allocation_strategy", allocation_strategy)
+        pulumi.set(__self__, "instance_interruption_behavior", instance_interruption_behavior)
+        pulumi.set(__self__, "instance_pools_to_use_count", instance_pools_to_use_count)
+
+    @_builtins.property
+    @pulumi.getter(name="allocationStrategy")
+    def allocation_strategy(self) -> _builtins.str:
+        """
+        (String) The scale-out policy. Valid values: `lowest-price` and `prioritized`.
+        """
+        return pulumi.get(self, "allocation_strategy")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceInterruptionBehavior")
+    def instance_interruption_behavior(self) -> _builtins.str:
+        """
+        (String) The behavior after a preemptible instance is shut down. Valid values: `stop` and `terminate`.
+        """
+        return pulumi.get(self, "instance_interruption_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="instancePoolsToUseCount")
+    def instance_pools_to_use_count(self) -> _builtins.int:
+        """
+        (Int) The number of instance pools to use when the strategy is `lowest-price`.
+        """
+        return pulumi.get(self, "instance_pools_to_use_count")
+
+
+@pulumi.output_type
+class GetAutoProvisioningGroupsGroupTargetCapacitySpecificationResult(dict):
+    def __init__(__self__, *,
+                 default_target_capacity_type: _builtins.str,
+                 pay_as_you_go_target_capacity: _builtins.str,
+                 spot_target_capacity: _builtins.str,
+                 total_target_capacity: _builtins.str):
+        """
+        :param _builtins.str default_target_capacity_type: (String) The capacity type used for supplemental instances. Valid values: `PayAsYouGo` and `Spot`.
+        :param _builtins.str pay_as_you_go_target_capacity: (String) The target capacity of pay-as-you-go instances.
+        :param _builtins.str spot_target_capacity: (String) The target capacity of preemptible instances.
+        :param _builtins.str total_target_capacity: (String) The total target capacity.
+        """
+        pulumi.set(__self__, "default_target_capacity_type", default_target_capacity_type)
+        pulumi.set(__self__, "pay_as_you_go_target_capacity", pay_as_you_go_target_capacity)
+        pulumi.set(__self__, "spot_target_capacity", spot_target_capacity)
+        pulumi.set(__self__, "total_target_capacity", total_target_capacity)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultTargetCapacityType")
+    def default_target_capacity_type(self) -> _builtins.str:
+        """
+        (String) The capacity type used for supplemental instances. Valid values: `PayAsYouGo` and `Spot`.
+        """
+        return pulumi.get(self, "default_target_capacity_type")
+
+    @_builtins.property
+    @pulumi.getter(name="payAsYouGoTargetCapacity")
+    def pay_as_you_go_target_capacity(self) -> _builtins.str:
+        """
+        (String) The target capacity of pay-as-you-go instances.
+        """
+        return pulumi.get(self, "pay_as_you_go_target_capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="spotTargetCapacity")
+    def spot_target_capacity(self) -> _builtins.str:
+        """
+        (String) The target capacity of preemptible instances.
+        """
+        return pulumi.get(self, "spot_target_capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="totalTargetCapacity")
+    def total_target_capacity(self) -> _builtins.str:
+        """
+        (String) The total target capacity.
+        """
+        return pulumi.get(self, "total_target_capacity")
 
 
 @pulumi.output_type
@@ -2626,24 +3619,24 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
                  time_points: Sequence[_builtins.str],
                  volume_nums: _builtins.int):
         """
-        :param _builtins.str association_type: The association type between the automatic snapshot policy and target resources.
-        :param _builtins.str auto_snapshot_policy_id: The ID of the Auto Snapshot Policy.
-        :param _builtins.str auto_snapshot_policy_name: The name of the automatic snapshot policy.
-        :param _builtins.int copied_snapshots_retention_days: The retention period of the snapshot copied across regions.
-        :param _builtins.str create_time: The time when the automatic snapshot policy was created.
-        :param _builtins.int disk_nums: The number of disks to which the automatic snapshot policy is applied.
-        :param _builtins.bool enable_cross_region_copy: Specifies whether to enable the system to automatically copy snapshots across regions.
-        :param _builtins.str id: The ID of the Auto Snapshot Policy.
-        :param _builtins.int record_total: The total number of records.
-        :param _builtins.str region_id: The region ID of the automatic snapshot policy.
-        :param Sequence[_builtins.str] repeat_weekdays: The automatic snapshot repetition dates.
-        :param _builtins.int retention_days: The snapshot retention time, and the unit of measurement is day.
+        :param _builtins.str association_type: (String) The association type between the automatic snapshot policy and target resources.
+        :param _builtins.str auto_snapshot_policy_id: (String) The ID of the Auto Snapshot Policy.
+        :param _builtins.str auto_snapshot_policy_name: (String) The name of the automatic snapshot policy.
+        :param _builtins.int copied_snapshots_retention_days: (Int) The retention period of the snapshot copied across regions.
+        :param _builtins.str create_time: (String) The time when the automatic snapshot policy was created.
+        :param _builtins.int disk_nums: (Int) The number of disks to which the automatic snapshot policy is applied.
+        :param _builtins.bool enable_cross_region_copy: (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
+        :param _builtins.str id: (String) The ID of the Auto Snapshot Policy.
+        :param _builtins.int record_total: (Int) The total number of records.
+        :param _builtins.str region_id: (String) The region ID of the automatic snapshot policy.
+        :param Sequence[_builtins.str] repeat_weekdays: (List) The automatic snapshot repetition dates.
+        :param _builtins.int retention_days: (Int) The snapshot retention time, and the unit of measurement is day.
         :param _builtins.str status: The status of Auto Snapshot Policy. Valid Values: `Expire`, `Normal`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param Sequence[_builtins.str] target_copy_regions: The destination region to which the snapshot is copied.
-        :param Sequence['GetAutoSnapshotPoliciesPolicyTargetTagArgs'] target_tags: The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
-        :param Sequence[_builtins.str] time_points: The automatic snapshot creation schedule, and the unit of measurement is hour.
-        :param _builtins.int volume_nums: The number of extended volumes on which this policy is enabled.
+        :param Sequence[_builtins.str] target_copy_regions: (List) The destination region to which the snapshot is copied.
+        :param Sequence['GetAutoSnapshotPoliciesPolicyTargetTagArgs'] target_tags: The tags used to associate the automatic snapshot policy with ECS instances.
+        :param Sequence[_builtins.str] time_points: (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
+        :param _builtins.int volume_nums: (Int) The number of extended volumes on which this policy is enabled.
         """
         pulumi.set(__self__, "association_type", association_type)
         pulumi.set(__self__, "auto_snapshot_policy_id", auto_snapshot_policy_id)
@@ -2668,7 +3661,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="associationType")
     def association_type(self) -> _builtins.str:
         """
-        The association type between the automatic snapshot policy and target resources.
+        (String) The association type between the automatic snapshot policy and target resources.
         """
         return pulumi.get(self, "association_type")
 
@@ -2676,7 +3669,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="autoSnapshotPolicyId")
     def auto_snapshot_policy_id(self) -> _builtins.str:
         """
-        The ID of the Auto Snapshot Policy.
+        (String) The ID of the Auto Snapshot Policy.
         """
         return pulumi.get(self, "auto_snapshot_policy_id")
 
@@ -2684,7 +3677,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="autoSnapshotPolicyName")
     def auto_snapshot_policy_name(self) -> _builtins.str:
         """
-        The name of the automatic snapshot policy.
+        (String) The name of the automatic snapshot policy.
         """
         return pulumi.get(self, "auto_snapshot_policy_name")
 
@@ -2692,7 +3685,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="copiedSnapshotsRetentionDays")
     def copied_snapshots_retention_days(self) -> _builtins.int:
         """
-        The retention period of the snapshot copied across regions.
+        (Int) The retention period of the snapshot copied across regions.
         """
         return pulumi.get(self, "copied_snapshots_retention_days")
 
@@ -2700,7 +3693,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the automatic snapshot policy was created.
+        (String) The time when the automatic snapshot policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -2708,7 +3701,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="diskNums")
     def disk_nums(self) -> _builtins.int:
         """
-        The number of disks to which the automatic snapshot policy is applied.
+        (Int) The number of disks to which the automatic snapshot policy is applied.
         """
         return pulumi.get(self, "disk_nums")
 
@@ -2716,7 +3709,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="enableCrossRegionCopy")
     def enable_cross_region_copy(self) -> _builtins.bool:
         """
-        Specifies whether to enable the system to automatically copy snapshots across regions.
+        (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
         """
         return pulumi.get(self, "enable_cross_region_copy")
 
@@ -2724,7 +3717,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Auto Snapshot Policy.
+        (String) The ID of the Auto Snapshot Policy.
         """
         return pulumi.get(self, "id")
 
@@ -2732,7 +3725,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="recordTotal")
     def record_total(self) -> _builtins.int:
         """
-        The total number of records.
+        (Int) The total number of records.
         """
         return pulumi.get(self, "record_total")
 
@@ -2740,7 +3733,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the automatic snapshot policy.
+        (String) The region ID of the automatic snapshot policy.
         """
         return pulumi.get(self, "region_id")
 
@@ -2748,7 +3741,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="repeatWeekdays")
     def repeat_weekdays(self) -> Sequence[_builtins.str]:
         """
-        The automatic snapshot repetition dates.
+        (List) The automatic snapshot repetition dates.
         """
         return pulumi.get(self, "repeat_weekdays")
 
@@ -2756,7 +3749,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        The snapshot retention time, and the unit of measurement is day.
+        (Int) The snapshot retention time, and the unit of measurement is day.
         """
         return pulumi.get(self, "retention_days")
 
@@ -2780,7 +3773,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="targetCopyRegions")
     def target_copy_regions(self) -> Sequence[_builtins.str]:
         """
-        The destination region to which the snapshot is copied.
+        (List) The destination region to which the snapshot is copied.
         """
         return pulumi.get(self, "target_copy_regions")
 
@@ -2788,7 +3781,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="targetTags")
     def target_tags(self) -> Sequence['outputs.GetAutoSnapshotPoliciesPolicyTargetTagResult']:
         """
-        The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
+        The tags used to associate the automatic snapshot policy with ECS instances.
         """
         return pulumi.get(self, "target_tags")
 
@@ -2796,7 +3789,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="timePoints")
     def time_points(self) -> Sequence[_builtins.str]:
         """
-        The automatic snapshot creation schedule, and the unit of measurement is hour.
+        (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
         """
         return pulumi.get(self, "time_points")
 
@@ -2804,7 +3797,7 @@ class GetAutoSnapshotPoliciesPolicyResult(dict):
     @pulumi.getter(name="volumeNums")
     def volume_nums(self) -> _builtins.int:
         """
-        The number of extended volumes on which this policy is enabled.
+        (Int) The number of extended volumes on which this policy is enabled.
         """
         return pulumi.get(self, "volume_nums")
 
@@ -2815,8 +3808,8 @@ class GetAutoSnapshotPoliciesPolicyTargetTagResult(dict):
                  tag_key: _builtins.str,
                  tag_value: _builtins.str):
         """
-        :param _builtins.str tag_key: The key of the target tag.
-        :param _builtins.str tag_value: The value of the target tag.
+        :param _builtins.str tag_key: (String) The key of the target tag.
+        :param _builtins.str tag_value: (String) The value of the target tag.
         """
         pulumi.set(__self__, "tag_key", tag_key)
         pulumi.set(__self__, "tag_value", tag_value)
@@ -2825,7 +3818,7 @@ class GetAutoSnapshotPoliciesPolicyTargetTagResult(dict):
     @pulumi.getter(name="tagKey")
     def tag_key(self) -> _builtins.str:
         """
-        The key of the target tag.
+        (String) The key of the target tag.
         """
         return pulumi.get(self, "tag_key")
 
@@ -2833,7 +3826,7 @@ class GetAutoSnapshotPoliciesPolicyTargetTagResult(dict):
     @pulumi.getter(name="tagValue")
     def tag_value(self) -> _builtins.str:
         """
-        The value of the target tag.
+        (String) The value of the target tag.
         """
         return pulumi.get(self, "tag_value")
 
@@ -2860,23 +3853,23 @@ class GetCapacityReservationsReservationResult(dict):
                  zone_ids: Sequence[_builtins.str],
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str capacity_reservation_id: Capacity Reservation id
-        :param _builtins.str capacity_reservation_name: Capacity reservation service name.
-        :param _builtins.str description: description of the capacity reservation instance
-        :param _builtins.str end_time: end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
-        :param _builtins.str end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
-        :param _builtins.str id: The ID of the Capacity Reservation.
-        :param _builtins.str instance_amount: The total number of instances that need to be reserved within the capacity reservation
+        :param _builtins.str capacity_reservation_id: (String) Capacity Reservation id
+        :param _builtins.str capacity_reservation_name: (String) Capacity reservation service name.
+        :param _builtins.str description: (String) description of the capacity reservation instance
+        :param _builtins.str end_time: (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        :param _builtins.str end_time_type: (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        :param _builtins.str id: (String) The ID of the Capacity Reservation.
+        :param _builtins.str instance_amount: (String) The total number of instances that need to be reserved within the capacity reservation
         :param _builtins.str instance_type: Instance type. Currently, you can only set the capacity reservation service for one instance type.
-        :param _builtins.str match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
-        :param _builtins.str payment_type: The payment type of the resource. value range `PostPaid`, `PrePaid`.
-        :param _builtins.str platform: platform of the capacity reservation , value range `windows`, `linux`, `all`.
+        :param _builtins.str match_criteria: (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
+        :param _builtins.str payment_type: The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
+        :param _builtins.str platform: platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
         :param _builtins.str resource_group_id: The resource group id.
-        :param _builtins.str start_time: time of the capacity reservation which become active
-        :param _builtins.str start_time_type: The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
-        :param _builtins.str status: The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
-        :param _builtins.str time_slot: This parameter is under test and is not yet open for use.
-        :param Sequence[_builtins.str] zone_ids: The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+        :param _builtins.str start_time: (String) time of the capacity reservation which become active
+        :param _builtins.str start_time_type: (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        :param _builtins.str status: The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+        :param _builtins.str time_slot: (String) This parameter is under test and is not yet open for use.
+        :param Sequence[_builtins.str] zone_ids: (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
         :param Mapping[str, _builtins.str] tags: The tag of the resource.
         """
         pulumi.set(__self__, "capacity_reservation_id", capacity_reservation_id)
@@ -2903,7 +3896,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="capacityReservationId")
     def capacity_reservation_id(self) -> _builtins.str:
         """
-        Capacity Reservation id
+        (String) Capacity Reservation id
         """
         return pulumi.get(self, "capacity_reservation_id")
 
@@ -2911,7 +3904,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="capacityReservationName")
     def capacity_reservation_name(self) -> _builtins.str:
         """
-        Capacity reservation service name.
+        (String) Capacity reservation service name.
         """
         return pulumi.get(self, "capacity_reservation_name")
 
@@ -2919,7 +3912,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        description of the capacity reservation instance
+        (String) description of the capacity reservation instance
         """
         return pulumi.get(self, "description")
 
@@ -2927,7 +3920,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
         """
         return pulumi.get(self, "end_time")
 
@@ -2935,7 +3928,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="endTimeType")
     def end_time_type(self) -> _builtins.str:
         """
-        Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
         """
         return pulumi.get(self, "end_time_type")
 
@@ -2943,7 +3936,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Capacity Reservation.
+        (String) The ID of the Capacity Reservation.
         """
         return pulumi.get(self, "id")
 
@@ -2951,7 +3944,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="instanceAmount")
     def instance_amount(self) -> _builtins.str:
         """
-        The total number of instances that need to be reserved within the capacity reservation
+        (String) The total number of instances that need to be reserved within the capacity reservation
         """
         return pulumi.get(self, "instance_amount")
 
@@ -2967,7 +3960,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="matchCriteria")
     def match_criteria(self) -> _builtins.str:
         """
-        The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
         """
         return pulumi.get(self, "match_criteria")
 
@@ -2975,7 +3968,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource. value range `PostPaid`, `PrePaid`.
+        The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2983,7 +3976,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter
     def platform(self) -> _builtins.str:
         """
-        platform of the capacity reservation , value range `windows`, `linux`, `all`.
+        platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
         """
         return pulumi.get(self, "platform")
 
@@ -2999,7 +3992,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        time of the capacity reservation which become active
+        (String) time of the capacity reservation which become active
         """
         return pulumi.get(self, "start_time")
 
@@ -3007,7 +4000,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="startTimeType")
     def start_time_type(self) -> _builtins.str:
         """
-        The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         """
         return pulumi.get(self, "start_time_type")
 
@@ -3015,7 +4008,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+        The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
         """
         return pulumi.get(self, "status")
 
@@ -3023,7 +4016,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="timeSlot")
     def time_slot(self) -> _builtins.str:
         """
-        This parameter is under test and is not yet open for use.
+        (String) This parameter is under test and is not yet open for use.
         """
         return pulumi.get(self, "time_slot")
 
@@ -3031,7 +4024,7 @@ class GetCapacityReservationsReservationResult(dict):
     @pulumi.getter(name="zoneIds")
     def zone_ids(self) -> Sequence[_builtins.str]:
         """
-        The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+        (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
         """
         return pulumi.get(self, "zone_ids")
 
@@ -3058,16 +4051,16 @@ class GetCommandsCommandResult(dict):
                  type: _builtins.str,
                  working_dir: _builtins.str):
         """
-        :param _builtins.str command_content: The Base64-encoded content of the command.
-        :param _builtins.str command_id: The ID of the Command.
+        :param _builtins.str command_content: (String) The Base64-encoded content of the command.
+        :param _builtins.str command_id: (String) The ID of the Command.
         :param _builtins.str description: The description of command.
-        :param _builtins.bool enable_parameter: Specifies whether to use custom parameters in the command to be created.
-        :param _builtins.str id: The ID of the Command.
-        :param _builtins.str name: The name of the command
-        :param Sequence[_builtins.str] parameter_names: A list of custom parameter names which are parsed from the command content specified when the command was being created.
-        :param _builtins.int timeout: The timeout period that is specified for the command to be run on ECS instances.
-        :param _builtins.str type: The command type.
-        :param _builtins.str working_dir: The execution path of the command in the ECS instance.
+        :param _builtins.bool enable_parameter: (Bool) Specifies whether to use custom parameters in the command to be created.
+        :param _builtins.str id: (String) The ID of the Command.
+        :param _builtins.str name: The name of the command.
+        :param Sequence[_builtins.str] parameter_names: (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
+        :param _builtins.int timeout: (Int) The timeout period that is specified for the command to be run on ECS instances.
+        :param _builtins.str type: The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
+        :param _builtins.str working_dir: (String) The execution path of the command in the ECS instance.
         """
         pulumi.set(__self__, "command_content", command_content)
         pulumi.set(__self__, "command_id", command_id)
@@ -3084,7 +4077,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="commandContent")
     def command_content(self) -> _builtins.str:
         """
-        The Base64-encoded content of the command.
+        (String) The Base64-encoded content of the command.
         """
         return pulumi.get(self, "command_content")
 
@@ -3092,7 +4085,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="commandId")
     def command_id(self) -> _builtins.str:
         """
-        The ID of the Command.
+        (String) The ID of the Command.
         """
         return pulumi.get(self, "command_id")
 
@@ -3108,7 +4101,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="enableParameter")
     def enable_parameter(self) -> _builtins.bool:
         """
-        Specifies whether to use custom parameters in the command to be created.
+        (Bool) Specifies whether to use custom parameters in the command to be created.
         """
         return pulumi.get(self, "enable_parameter")
 
@@ -3116,7 +4109,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Command.
+        (String) The ID of the Command.
         """
         return pulumi.get(self, "id")
 
@@ -3124,7 +4117,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the command
+        The name of the command.
         """
         return pulumi.get(self, "name")
 
@@ -3132,7 +4125,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="parameterNames")
     def parameter_names(self) -> Sequence[_builtins.str]:
         """
-        A list of custom parameter names which are parsed from the command content specified when the command was being created.
+        (List) A list of custom parameter names which are parsed from the command content specified when the command was being created.
         """
         return pulumi.get(self, "parameter_names")
 
@@ -3140,7 +4133,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter
     def timeout(self) -> _builtins.int:
         """
-        The timeout period that is specified for the command to be run on ECS instances.
+        (Int) The timeout period that is specified for the command to be run on ECS instances.
         """
         return pulumi.get(self, "timeout")
 
@@ -3148,7 +4141,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The command type.
+        The command type. Valid Values: `RunBatScript`, `RunPowerShellScript` and `RunShellScript`.
         """
         return pulumi.get(self, "type")
 
@@ -3156,7 +4149,7 @@ class GetCommandsCommandResult(dict):
     @pulumi.getter(name="workingDir")
     def working_dir(self) -> _builtins.str:
         """
-        The execution path of the command in the ECS instance.
+        (String) The execution path of the command in the ECS instance.
         """
         return pulumi.get(self, "working_dir")
 
@@ -3193,32 +4186,32 @@ class GetDedicatedHostsHostResult(dict):
                  tags: Mapping[str, _builtins.str],
                  zone_id: _builtins.str):
         """
-        :param _builtins.str action_on_maintenance: The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
-        :param _builtins.str auto_placement: Specifies whether to add the dedicated host to the resource pool for automatic deployment.
-        :param _builtins.str auto_release_time: The automatic release time of the dedicated host.
+        :param _builtins.str action_on_maintenance: (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+        :param _builtins.str auto_placement: (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+        :param _builtins.str auto_release_time: (String) The automatic release time of the dedicated host.
         :param Sequence['GetDedicatedHostsHostCapacityArgs'] capacities: (Available since v1.123.1) A collection of proprietary host performance indicators.
-        :param _builtins.int cores: A mapping of tags to assign to the resource.
-        :param _builtins.float cpu_over_commit_ratio: (Available since v1.123.1) CPU oversold ratio.
+        :param _builtins.int cores: (Int) A mapping of tags to assign to the resource.
+        :param _builtins.float cpu_over_commit_ratio: (Float, Available since v1.123.1) CPU oversold ratio.
         :param _builtins.str dedicated_host_id: The ID of ECS Dedicated Host.
         :param _builtins.str dedicated_host_name: The name of ECS Dedicated Host.
         :param _builtins.str dedicated_host_type: The type of the dedicated host.
-        :param _builtins.str description: The description of the dedicated host.
-        :param _builtins.str expired_time: The expiration time of the subscription dedicated host.
-        :param _builtins.str gpu_spec: The GPU model.
-        :param _builtins.str id: ID of the ECS Dedicated Host.
+        :param _builtins.str description: (String) The description of the dedicated host.
+        :param _builtins.str expired_time: (String) The expiration time of the subscription dedicated host.
+        :param _builtins.str gpu_spec: (String) The GPU model.
+        :param _builtins.str id: (String) ID of the ECS Dedicated Host.
         :param Sequence['GetDedicatedHostsHostInstanceArgs'] instances: (Available since v1.250.0) The ECS instances that were created on the dedicated host.
-        :param _builtins.str machine_id: The machine code of the dedicated host.
-        :param Sequence['GetDedicatedHostsHostNetworkAttributeArgs'] network_attributes: dedicated host network parameters. contains the following attributes:
+        :param _builtins.str machine_id: (String) The machine code of the dedicated host.
+        :param Sequence['GetDedicatedHostsHostNetworkAttributeArgs'] network_attributes: dedicated host network parameters.
         :param Sequence['GetDedicatedHostsHostOperationLockArgs'] operation_locks: The reason why the dedicated host resource is locked. See `operation_locks` below.
-        :param _builtins.str payment_type: The billing method of the dedicated host.
-        :param _builtins.int physical_gpus: The number of physical GPUs.
+        :param _builtins.str payment_type: (String) The billing method of the dedicated host.
+        :param _builtins.int physical_gpus: (Int) The number of physical GPUs.
         :param _builtins.str resource_group_id: The ID of the resource group to which the ECS Dedicated Host belongs.
-        :param _builtins.str sale_cycle: The unit of the subscription billing method.
-        :param _builtins.int sockets: The number of physical CPUs.
-        :param _builtins.str status: The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
-        :param Sequence[_builtins.str] supported_custom_instance_type_families: (Available since v1.123.1) A custom instance type family supported by a dedicated host.
-        :param Sequence[_builtins.str] supported_instance_type_families: (Available since v1.123.1) ECS instance type family supported by the dedicated host.
-        :param Sequence[_builtins.str] supported_instance_types_lists: The list of ECS instance.
+        :param _builtins.str sale_cycle: (String) The unit of the subscription billing method.
+        :param _builtins.int sockets: (Int) The number of physical CPUs.
+        :param _builtins.str status: The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+        :param Sequence[_builtins.str] supported_custom_instance_type_families: (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
+        :param Sequence[_builtins.str] supported_instance_type_families: (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
+        :param Sequence[_builtins.str] supported_instance_types_lists: (List) The list of ECS instance.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str zone_id: The zone ID of the ECS Dedicated Host.
         """
@@ -3255,7 +4248,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="actionOnMaintenance")
     def action_on_maintenance(self) -> _builtins.str:
         """
-        The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
+        (String) The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online.
         """
         return pulumi.get(self, "action_on_maintenance")
 
@@ -3263,7 +4256,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="autoPlacement")
     def auto_placement(self) -> _builtins.str:
         """
-        Specifies whether to add the dedicated host to the resource pool for automatic deployment.
+        (String) Specifies whether to add the dedicated host to the resource pool for automatic deployment.
         """
         return pulumi.get(self, "auto_placement")
 
@@ -3271,7 +4264,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="autoReleaseTime")
     def auto_release_time(self) -> _builtins.str:
         """
-        The automatic release time of the dedicated host.
+        (String) The automatic release time of the dedicated host.
         """
         return pulumi.get(self, "auto_release_time")
 
@@ -3287,7 +4280,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def cores(self) -> _builtins.int:
         """
-        A mapping of tags to assign to the resource.
+        (Int) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "cores")
 
@@ -3295,7 +4288,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="cpuOverCommitRatio")
     def cpu_over_commit_ratio(self) -> _builtins.float:
         """
-        (Available since v1.123.1) CPU oversold ratio.
+        (Float, Available since v1.123.1) CPU oversold ratio.
         """
         return pulumi.get(self, "cpu_over_commit_ratio")
 
@@ -3327,7 +4320,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the dedicated host.
+        (String) The description of the dedicated host.
         """
         return pulumi.get(self, "description")
 
@@ -3335,7 +4328,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expiration time of the subscription dedicated host.
+        (String) The expiration time of the subscription dedicated host.
         """
         return pulumi.get(self, "expired_time")
 
@@ -3343,7 +4336,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="gpuSpec")
     def gpu_spec(self) -> _builtins.str:
         """
-        The GPU model.
+        (String) The GPU model.
         """
         return pulumi.get(self, "gpu_spec")
 
@@ -3351,7 +4344,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the ECS Dedicated Host.
+        (String) ID of the ECS Dedicated Host.
         """
         return pulumi.get(self, "id")
 
@@ -3367,7 +4360,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="machineId")
     def machine_id(self) -> _builtins.str:
         """
-        The machine code of the dedicated host.
+        (String) The machine code of the dedicated host.
         """
         return pulumi.get(self, "machine_id")
 
@@ -3375,7 +4368,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="networkAttributes")
     def network_attributes(self) -> Sequence['outputs.GetDedicatedHostsHostNetworkAttributeResult']:
         """
-        dedicated host network parameters. contains the following attributes:
+        dedicated host network parameters.
         """
         return pulumi.get(self, "network_attributes")
 
@@ -3391,7 +4384,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the dedicated host.
+        (String) The billing method of the dedicated host.
         """
         return pulumi.get(self, "payment_type")
 
@@ -3399,7 +4392,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="physicalGpus")
     def physical_gpus(self) -> _builtins.int:
         """
-        The number of physical GPUs.
+        (Int) The number of physical GPUs.
         """
         return pulumi.get(self, "physical_gpus")
 
@@ -3415,7 +4408,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="saleCycle")
     def sale_cycle(self) -> _builtins.str:
         """
-        The unit of the subscription billing method.
+        (String) The unit of the subscription billing method.
         """
         return pulumi.get(self, "sale_cycle")
 
@@ -3423,7 +4416,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def sockets(self) -> _builtins.int:
         """
-        The number of physical CPUs.
+        (Int) The number of physical CPUs.
         """
         return pulumi.get(self, "sockets")
 
@@ -3431,7 +4424,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
+        The status of the ECS Dedicated Host. Valid Value: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`. Valid values: `Available`, `Creating`, `PermanentFailure`, `Released`, `UnderAssessment`.
         """
         return pulumi.get(self, "status")
 
@@ -3439,7 +4432,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="supportedCustomInstanceTypeFamilies")
     def supported_custom_instance_type_families(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.123.1) A custom instance type family supported by a dedicated host.
+        (List, Available since v1.123.1) A custom instance type family supported by a dedicated host.
         """
         return pulumi.get(self, "supported_custom_instance_type_families")
 
@@ -3447,7 +4440,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="supportedInstanceTypeFamilies")
     def supported_instance_type_families(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.123.1) ECS instance type family supported by the dedicated host.
+        (List, Available since v1.123.1) ECS instance type family supported by the dedicated host.
         """
         return pulumi.get(self, "supported_instance_type_families")
 
@@ -3455,7 +4448,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="supportedInstanceTypesLists")
     def supported_instance_types_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of ECS instance.
+        (List) The list of ECS instance.
         """
         return pulumi.get(self, "supported_instance_types_lists")
 
@@ -3489,15 +4482,15 @@ class GetDedicatedHostsHostCapacityResult(dict):
                  total_vcpus: _builtins.int,
                  total_vgpus: _builtins.int):
         """
-        :param _builtins.int available_local_storage: The remaining local disk capacity. Unit: GiB.
-        :param _builtins.float available_memory: The remaining memory capacity, unit: GiB.
-        :param _builtins.int available_vcpus: The number of remaining vCPU cores.
-        :param _builtins.int available_vgpus: The number of available virtual GPUs.
-        :param _builtins.str local_storage_category: Local disk type.
-        :param _builtins.int total_local_storage: The total capacity of the local disk, in GiB.
-        :param _builtins.float total_memory: The total memory capacity, unit: GiB.
-        :param _builtins.int total_vcpus: The total number of vCPU cores.
-        :param _builtins.int total_vgpus: The total number of virtual GPUs.
+        :param _builtins.int available_local_storage: (Int) The remaining local disk capacity. Unit: GiB.
+        :param _builtins.float available_memory: (Float) The remaining memory capacity, unit: GiB.
+        :param _builtins.int available_vcpus: (Int) The number of remaining vCPU cores.
+        :param _builtins.int available_vgpus: (Int) The number of available virtual GPUs.
+        :param _builtins.str local_storage_category: (String) Local disk type.
+        :param _builtins.int total_local_storage: (Int) The total capacity of the local disk, in GiB.
+        :param _builtins.float total_memory: (Float) The total memory capacity, unit: GiB.
+        :param _builtins.int total_vcpus: (Int) The total number of vCPU cores.
+        :param _builtins.int total_vgpus: (Int) The total number of virtual GPUs.
         """
         pulumi.set(__self__, "available_local_storage", available_local_storage)
         pulumi.set(__self__, "available_memory", available_memory)
@@ -3513,7 +4506,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="availableLocalStorage")
     def available_local_storage(self) -> _builtins.int:
         """
-        The remaining local disk capacity. Unit: GiB.
+        (Int) The remaining local disk capacity. Unit: GiB.
         """
         return pulumi.get(self, "available_local_storage")
 
@@ -3521,7 +4514,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="availableMemory")
     def available_memory(self) -> _builtins.float:
         """
-        The remaining memory capacity, unit: GiB.
+        (Float) The remaining memory capacity, unit: GiB.
         """
         return pulumi.get(self, "available_memory")
 
@@ -3529,7 +4522,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="availableVcpus")
     def available_vcpus(self) -> _builtins.int:
         """
-        The number of remaining vCPU cores.
+        (Int) The number of remaining vCPU cores.
         """
         return pulumi.get(self, "available_vcpus")
 
@@ -3537,7 +4530,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="availableVgpus")
     def available_vgpus(self) -> _builtins.int:
         """
-        The number of available virtual GPUs.
+        (Int) The number of available virtual GPUs.
         """
         return pulumi.get(self, "available_vgpus")
 
@@ -3545,7 +4538,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="localStorageCategory")
     def local_storage_category(self) -> _builtins.str:
         """
-        Local disk type.
+        (String) Local disk type.
         """
         return pulumi.get(self, "local_storage_category")
 
@@ -3553,7 +4546,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="totalLocalStorage")
     def total_local_storage(self) -> _builtins.int:
         """
-        The total capacity of the local disk, in GiB.
+        (Int) The total capacity of the local disk, in GiB.
         """
         return pulumi.get(self, "total_local_storage")
 
@@ -3561,7 +4554,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="totalMemory")
     def total_memory(self) -> _builtins.float:
         """
-        The total memory capacity, unit: GiB.
+        (Float) The total memory capacity, unit: GiB.
         """
         return pulumi.get(self, "total_memory")
 
@@ -3569,7 +4562,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="totalVcpus")
     def total_vcpus(self) -> _builtins.int:
         """
-        The total number of vCPU cores.
+        (Int) The total number of vCPU cores.
         """
         return pulumi.get(self, "total_vcpus")
 
@@ -3577,7 +4570,7 @@ class GetDedicatedHostsHostCapacityResult(dict):
     @pulumi.getter(name="totalVgpus")
     def total_vgpus(self) -> _builtins.int:
         """
-        The total number of virtual GPUs.
+        (Int) The total number of virtual GPUs.
         """
         return pulumi.get(self, "total_vgpus")
 
@@ -3590,10 +4583,10 @@ class GetDedicatedHostsHostInstanceResult(dict):
                  instance_type: _builtins.str,
                  socket_id: _builtins.str):
         """
-        :param _builtins.str instance_id: The ID of the ECS instance.
-        :param _builtins.int instance_owner_id: The ID of the ECS instance owner.
-        :param _builtins.str instance_type: The instance type of the ECS instance that was created on the dedicated host.
-        :param _builtins.str socket_id: The ID of the socket to which the ECS instance belongs.
+        :param _builtins.str instance_id: (String) The ID of the ECS instance.
+        :param _builtins.int instance_owner_id: (Int) The ID of the ECS instance owner.
+        :param _builtins.str instance_type: (String) The instance type of the ECS instance that was created on the dedicated host.
+        :param _builtins.str socket_id: (String) The ID of the socket to which the ECS instance belongs.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "instance_owner_id", instance_owner_id)
@@ -3604,7 +4597,7 @@ class GetDedicatedHostsHostInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance.
+        (String) The ID of the ECS instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -3612,7 +4605,7 @@ class GetDedicatedHostsHostInstanceResult(dict):
     @pulumi.getter(name="instanceOwnerId")
     def instance_owner_id(self) -> _builtins.int:
         """
-        The ID of the ECS instance owner.
+        (Int) The ID of the ECS instance owner.
         """
         return pulumi.get(self, "instance_owner_id")
 
@@ -3620,7 +4613,7 @@ class GetDedicatedHostsHostInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of the ECS instance that was created on the dedicated host.
+        (String) The instance type of the ECS instance that was created on the dedicated host.
         """
         return pulumi.get(self, "instance_type")
 
@@ -3628,7 +4621,7 @@ class GetDedicatedHostsHostInstanceResult(dict):
     @pulumi.getter(name="socketId")
     def socket_id(self) -> _builtins.str:
         """
-        The ID of the socket to which the ECS instance belongs.
+        (String) The ID of the socket to which the ECS instance belongs.
         """
         return pulumi.get(self, "socket_id")
 
@@ -3639,8 +4632,8 @@ class GetDedicatedHostsHostNetworkAttributeResult(dict):
                  slb_udp_timeout: _builtins.int,
                  udp_timeout: _builtins.int):
         """
-        :param _builtins.int slb_udp_timeout: The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
-        :param _builtins.int udp_timeout: (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+        :param _builtins.int slb_udp_timeout: (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+        :param _builtins.int udp_timeout: (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
         """
         pulumi.set(__self__, "slb_udp_timeout", slb_udp_timeout)
         pulumi.set(__self__, "udp_timeout", udp_timeout)
@@ -3649,7 +4642,7 @@ class GetDedicatedHostsHostNetworkAttributeResult(dict):
     @pulumi.getter(name="slbUdpTimeout")
     def slb_udp_timeout(self) -> _builtins.int:
         """
-        The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+        (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
         """
         return pulumi.get(self, "slb_udp_timeout")
 
@@ -3657,7 +4650,7 @@ class GetDedicatedHostsHostNetworkAttributeResult(dict):
     @pulumi.getter(name="udpTimeout")
     def udp_timeout(self) -> _builtins.int:
         """
-        (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+        (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
         """
         return pulumi.get(self, "udp_timeout")
 
@@ -3744,24 +4737,46 @@ class GetDisksDiskResult(dict):
                  type: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str attached_time: Disk attachment time.
-        :param _builtins.str availability_zone: Availability zone of the disk.
-        :param _builtins.str category: Disk category. Possible values: `cloud` (basic cloud disk), `cloud_efficiency` (ultra cloud disk), `ephemeral_ssd` (local SSD cloud disk), `cloud_ssd` (SSD cloud disk), and `cloud_essd` (ESSD cloud disk), `cloud_essd_entry`.
-        :param _builtins.str creation_time: Disk creation time.
-        :param _builtins.str description: Disk description.
-        :param _builtins.str detached_time: Disk detachment time.
+        :param _builtins.str attached_time: (String) The attached time.
+        :param _builtins.str auto_snapshot_policy_id: The ID of the automatic snapshot policy.
+        :param _builtins.str availability_zone: The availability zone. Deprecated; use `zone_id` instead.
+        :param _builtins.str category: Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`, `cloud_essd`, `cloud_auto`, `cloud_essd_entry`, and `cloud_regional_disk_auto` (Regional ESSD).
+        :param _builtins.str creation_time: (String) Disk creation time.
+        :param _builtins.bool delete_auto_snapshot: Whether to delete the automatic snapshot.
+        :param _builtins.bool delete_with_instance: Whether to delete the disk with the instance.
+        :param _builtins.str description: (String) Disk description.
+        :param _builtins.str detached_time: (String) Disk detachment time.
+        :param _builtins.str device: (String) The device name.
+        :param _builtins.str disk_id: (String) The ID of the disk.
+        :param _builtins.str disk_name: The name of the disk.
+        :param _builtins.str disk_type: Disk type. Valid values: `system`, `data`, `all`.
+        :param _builtins.bool enable_auto_snapshot: Whether to enable the automatic snapshot.
+        :param _builtins.bool enable_automated_snapshot_policy: Whether to enable the automated snapshot policy.
         :param _builtins.str encrypted: Indicate whether the disk is encrypted or not. Possible values: `on` and `off`.
-        :param _builtins.str expiration_time: Disk expiration time.
-        :param _builtins.str id: ID of the disk.
-        :param _builtins.str image_id: ID of the image from which the disk is created. It is null unless the disk is created using an image.
+        :param _builtins.str expiration_time: (String) Disk expiration time.
+        :param _builtins.str expired_time: (String) The expired time of the disk.
+        :param _builtins.str id: (String) ID of the disk.
+        :param _builtins.str image_id: (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
         :param _builtins.str instance_id: Filter the results by the specified ECS instance ID.
-        :param _builtins.str name: Disk name.
-        :param _builtins.str region_id: Region ID the disk belongs to.
+        :param _builtins.int iops: (Int) The IOPS of the disk.
+        :param _builtins.int iops_read: (Int) The read IOPS.
+        :param _builtins.int iops_write: (Int) The write IOPS.
+        :param _builtins.str kms_key_id: The KMS key ID.
+        :param _builtins.int mount_instance_num: (Int) The number of mounted instances.
+        :param Sequence['GetDisksDiskMountInstanceArgs'] mount_instances: A list of mounted instances.
+        :param _builtins.str name: (String) Disk name.
+        :param Sequence['GetDisksDiskOperationLockArgs'] operation_locks: Operation locks. See `operation_locks` below.
+        :param _builtins.str payment_type: The payment type. Valid values: `PayAsYouGo`, `Subscription`.
+        :param _builtins.str performance_level: (String) The performance level of the ESSD.
+        :param _builtins.bool portable: Whether the disk is portable.
+        :param _builtins.str product_code: (String) The product code.
+        :param _builtins.str region_id: (String) Region ID the disk belongs to.
         :param _builtins.str resource_group_id: The Id of resource group which the disk belongs.
-        :param _builtins.int size: Disk size in GiB.
-        :param _builtins.str snapshot_id: Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
-        :param _builtins.str status: Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
+        :param _builtins.int size: (Int) Disk size in GiB.
+        :param _builtins.str snapshot_id: The snapshot ID.
+        :param _builtins.str status: The status of the disk. Valid values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the disks. It must be in the format:
+               
                ```python
                import pulumi
                import pulumi_alicloud as alicloud
@@ -3771,7 +4786,8 @@ class GetDisksDiskResult(dict):
                    "tagKey2": "tagValue2",
                })
                ```
-        :param _builtins.str type: Disk type. Possible values: `system` and `data`.
+        :param _builtins.str type: Disk type. Valid values: `system`, `data`, `all`.
+        :param _builtins.str zone_id: The zone ID.
         """
         pulumi.set(__self__, "attached_time", attached_time)
         pulumi.set(__self__, "auto_snapshot_policy_id", auto_snapshot_policy_id)
@@ -3819,20 +4835,23 @@ class GetDisksDiskResult(dict):
     @pulumi.getter(name="attachedTime")
     def attached_time(self) -> _builtins.str:
         """
-        Disk attachment time.
+        (String) The attached time.
         """
         return pulumi.get(self, "attached_time")
 
     @_builtins.property
     @pulumi.getter(name="autoSnapshotPolicyId")
     def auto_snapshot_policy_id(self) -> _builtins.str:
+        """
+        The ID of the automatic snapshot policy.
+        """
         return pulumi.get(self, "auto_snapshot_policy_id")
 
     @_builtins.property
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        Availability zone of the disk.
+        The availability zone. Deprecated; use `zone_id` instead.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -3840,7 +4859,7 @@ class GetDisksDiskResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Disk category. Possible values: `cloud` (basic cloud disk), `cloud_efficiency` (ultra cloud disk), `ephemeral_ssd` (local SSD cloud disk), `cloud_ssd` (SSD cloud disk), and `cloud_essd` (ESSD cloud disk), `cloud_essd_entry`.
+        Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`, `cloud_essd`, `cloud_auto`, `cloud_essd_entry`, and `cloud_regional_disk_auto` (Regional ESSD).
         """
         return pulumi.get(self, "category")
 
@@ -3848,25 +4867,31 @@ class GetDisksDiskResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Disk creation time.
+        (String) Disk creation time.
         """
         return pulumi.get(self, "creation_time")
 
     @_builtins.property
     @pulumi.getter(name="deleteAutoSnapshot")
     def delete_auto_snapshot(self) -> _builtins.bool:
+        """
+        Whether to delete the automatic snapshot.
+        """
         return pulumi.get(self, "delete_auto_snapshot")
 
     @_builtins.property
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> _builtins.bool:
+        """
+        Whether to delete the disk with the instance.
+        """
         return pulumi.get(self, "delete_with_instance")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Disk description.
+        (String) Disk description.
         """
         return pulumi.get(self, "description")
 
@@ -3874,38 +4899,56 @@ class GetDisksDiskResult(dict):
     @pulumi.getter(name="detachedTime")
     def detached_time(self) -> _builtins.str:
         """
-        Disk detachment time.
+        (String) Disk detachment time.
         """
         return pulumi.get(self, "detached_time")
 
     @_builtins.property
     @pulumi.getter
     def device(self) -> _builtins.str:
+        """
+        (String) The device name.
+        """
         return pulumi.get(self, "device")
 
     @_builtins.property
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
+        """
+        (String) The ID of the disk.
+        """
         return pulumi.get(self, "disk_id")
 
     @_builtins.property
     @pulumi.getter(name="diskName")
     def disk_name(self) -> _builtins.str:
+        """
+        The name of the disk.
+        """
         return pulumi.get(self, "disk_name")
 
     @_builtins.property
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
+        """
+        Disk type. Valid values: `system`, `data`, `all`.
+        """
         return pulumi.get(self, "disk_type")
 
     @_builtins.property
     @pulumi.getter(name="enableAutoSnapshot")
     def enable_auto_snapshot(self) -> _builtins.bool:
+        """
+        Whether to enable the automatic snapshot.
+        """
         return pulumi.get(self, "enable_auto_snapshot")
 
     @_builtins.property
     @pulumi.getter(name="enableAutomatedSnapshotPolicy")
     def enable_automated_snapshot_policy(self) -> _builtins.bool:
+        """
+        Whether to enable the automated snapshot policy.
+        """
         return pulumi.get(self, "enable_automated_snapshot_policy")
 
     @_builtins.property
@@ -3920,20 +4963,23 @@ class GetDisksDiskResult(dict):
     @pulumi.getter(name="expirationTime")
     def expiration_time(self) -> _builtins.str:
         """
-        Disk expiration time.
+        (String) Disk expiration time.
         """
         return pulumi.get(self, "expiration_time")
 
     @_builtins.property
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
+        """
+        (String) The expired time of the disk.
+        """
         return pulumi.get(self, "expired_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the disk.
+        (String) ID of the disk.
         """
         return pulumi.get(self, "id")
 
@@ -3941,7 +4987,7 @@ class GetDisksDiskResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        ID of the image from which the disk is created. It is null unless the disk is created using an image.
+        (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
         """
         return pulumi.get(self, "image_id")
 
@@ -3956,71 +5002,104 @@ class GetDisksDiskResult(dict):
     @_builtins.property
     @pulumi.getter
     def iops(self) -> _builtins.int:
+        """
+        (Int) The IOPS of the disk.
+        """
         return pulumi.get(self, "iops")
 
     @_builtins.property
     @pulumi.getter(name="iopsRead")
     def iops_read(self) -> _builtins.int:
+        """
+        (Int) The read IOPS.
+        """
         return pulumi.get(self, "iops_read")
 
     @_builtins.property
     @pulumi.getter(name="iopsWrite")
     def iops_write(self) -> _builtins.int:
+        """
+        (Int) The write IOPS.
+        """
         return pulumi.get(self, "iops_write")
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> _builtins.str:
+        """
+        The KMS key ID.
+        """
         return pulumi.get(self, "kms_key_id")
 
     @_builtins.property
     @pulumi.getter(name="mountInstanceNum")
     def mount_instance_num(self) -> _builtins.int:
+        """
+        (Int) The number of mounted instances.
+        """
         return pulumi.get(self, "mount_instance_num")
 
     @_builtins.property
     @pulumi.getter(name="mountInstances")
     def mount_instances(self) -> Sequence['outputs.GetDisksDiskMountInstanceResult']:
+        """
+        A list of mounted instances.
+        """
         return pulumi.get(self, "mount_instances")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Disk name.
+        (String) Disk name.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="operationLocks")
     def operation_locks(self) -> Sequence['outputs.GetDisksDiskOperationLockResult']:
+        """
+        Operation locks. See `operation_locks` below.
+        """
         return pulumi.get(self, "operation_locks")
 
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
+        """
+        The payment type. Valid values: `PayAsYouGo`, `Subscription`.
+        """
         return pulumi.get(self, "payment_type")
 
     @_builtins.property
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
+        """
+        (String) The performance level of the ESSD.
+        """
         return pulumi.get(self, "performance_level")
 
     @_builtins.property
     @pulumi.getter
     def portable(self) -> _builtins.bool:
+        """
+        Whether the disk is portable.
+        """
         return pulumi.get(self, "portable")
 
     @_builtins.property
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
+        """
+        (String) The product code.
+        """
         return pulumi.get(self, "product_code")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the disk belongs to.
+        (String) Region ID the disk belongs to.
         """
         return pulumi.get(self, "region_id")
 
@@ -4036,7 +5115,7 @@ class GetDisksDiskResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        Disk size in GiB.
+        (Int) Disk size in GiB.
         """
         return pulumi.get(self, "size")
 
@@ -4044,7 +5123,7 @@ class GetDisksDiskResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+        The snapshot ID.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -4052,7 +5131,7 @@ class GetDisksDiskResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Current status. Possible values: `In_use`, `Available`, `Attaching`, `Detaching`, `Creating` and `ReIniting`.
+        The status of the disk. Valid values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
         """
         return pulumi.get(self, "status")
 
@@ -4061,6 +5140,7 @@ class GetDisksDiskResult(dict):
     def tags(self) -> Mapping[str, _builtins.str]:
         """
         A map of tags assigned to the disks. It must be in the format:
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -4077,13 +5157,16 @@ class GetDisksDiskResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Disk type. Possible values: `system` and `data`.
+        Disk type. Valid values: `system`, `data`, `all`.
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
+        """
+        The zone ID.
+        """
         return pulumi.get(self, "zone_id")
 
 
@@ -4094,7 +5177,8 @@ class GetDisksDiskMountInstanceResult(dict):
                  device: _builtins.str,
                  instance_id: _builtins.str):
         """
-        :param _builtins.str attached_time: Disk attachment time.
+        :param _builtins.str attached_time: (String) The attached time.
+        :param _builtins.str device: (String) The device name.
         :param _builtins.str instance_id: Filter the results by the specified ECS instance ID.
         """
         pulumi.set(__self__, "attached_time", attached_time)
@@ -4105,13 +5189,16 @@ class GetDisksDiskMountInstanceResult(dict):
     @pulumi.getter(name="attachedTime")
     def attached_time(self) -> _builtins.str:
         """
-        Disk attachment time.
+        (String) The attached time.
         """
         return pulumi.get(self, "attached_time")
 
     @_builtins.property
     @pulumi.getter
     def device(self) -> _builtins.str:
+        """
+        (String) The device name.
+        """
         return pulumi.get(self, "device")
 
     @_builtins.property
@@ -4127,11 +5214,17 @@ class GetDisksDiskMountInstanceResult(dict):
 class GetDisksDiskOperationLockResult(dict):
     def __init__(__self__, *,
                  lock_reason: _builtins.str):
+        """
+        :param _builtins.str lock_reason: The reason of the operation lock.
+        """
         pulumi.set(__self__, "lock_reason", lock_reason)
 
     @_builtins.property
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
+        """
+        The reason of the operation lock.
+        """
         return pulumi.get(self, "lock_reason")
 
 
@@ -4139,12 +5232,18 @@ class GetDisksDiskOperationLockResult(dict):
 class GetDisksOperationLockResult(dict):
     def __init__(__self__, *,
                  lock_reason: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str lock_reason: The reason of the operation lock.
+        """
         if lock_reason is not None:
             pulumi.set(__self__, "lock_reason", lock_reason)
 
     @_builtins.property
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> Optional[_builtins.str]:
+        """
+        The reason of the operation lock.
+        """
         return pulumi.get(self, "lock_reason")
 
 
@@ -4162,12 +5261,12 @@ class GetEcsDedicatedHostClustersClusterResult(dict):
                  zone_id: _builtins.str):
         """
         :param Sequence['GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityArgs'] dedicated_host_cluster_capacities: The capacity of the dedicated host cluster.
-        :param _builtins.str dedicated_host_cluster_id: The ID of the dedicated host cluster.
+        :param _builtins.str dedicated_host_cluster_id: (String) The ID of the dedicated host cluster.
         :param _builtins.str dedicated_host_cluster_name: The name of the dedicated host cluster.
-        :param Sequence[_builtins.str] dedicated_host_ids: The IDs of dedicated hosts in the dedicated host cluster.
-        :param _builtins.str description: The description of the dedicated host cluster.
-        :param _builtins.str id: The ID of the Dedicated Host Cluster.
-        :param _builtins.str resource_group_id: The ID of the resource group to which the dedicated host cluster belongs.
+        :param Sequence[_builtins.str] dedicated_host_ids: (List) The IDs of dedicated hosts in the dedicated host cluster.
+        :param _builtins.str description: (String) The description of the dedicated host cluster.
+        :param _builtins.str id: (String) The ID of the Dedicated Host Cluster.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group to which the dedicated host cluster belongs.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str zone_id: The zone ID of the dedicated host cluster.
         """
@@ -4193,7 +5292,7 @@ class GetEcsDedicatedHostClustersClusterResult(dict):
     @pulumi.getter(name="dedicatedHostClusterId")
     def dedicated_host_cluster_id(self) -> _builtins.str:
         """
-        The ID of the dedicated host cluster.
+        (String) The ID of the dedicated host cluster.
         """
         return pulumi.get(self, "dedicated_host_cluster_id")
 
@@ -4209,7 +5308,7 @@ class GetEcsDedicatedHostClustersClusterResult(dict):
     @pulumi.getter(name="dedicatedHostIds")
     def dedicated_host_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of dedicated hosts in the dedicated host cluster.
+        (List) The IDs of dedicated hosts in the dedicated host cluster.
         """
         return pulumi.get(self, "dedicated_host_ids")
 
@@ -4217,7 +5316,7 @@ class GetEcsDedicatedHostClustersClusterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the dedicated host cluster.
+        (String) The description of the dedicated host cluster.
         """
         return pulumi.get(self, "description")
 
@@ -4225,7 +5324,7 @@ class GetEcsDedicatedHostClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Dedicated Host Cluster.
+        (String) The ID of the Dedicated Host Cluster.
         """
         return pulumi.get(self, "id")
 
@@ -4233,7 +5332,7 @@ class GetEcsDedicatedHostClustersClusterResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group to which the dedicated host cluster belongs.
+        (String) The ID of the resource group to which the dedicated host cluster belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -4263,11 +5362,11 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityResult(dict)
                  total_memory: _builtins.int,
                  total_vcpus: _builtins.int):
         """
-        :param _builtins.int available_memory: The available memory size. Unit: `GiB`.
-        :param _builtins.int available_vcpus: The number of available vCPUs.
+        :param _builtins.int available_memory: (Int) The available memory size. Unit: `GiB`.
+        :param _builtins.int available_vcpus: (Int) The number of available vCPUs.
         :param Sequence['GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorageCapacityArgs'] local_storage_capacities: The local storage.
-        :param _builtins.int total_memory: The total memory size. Unit: `GiB`.
-        :param _builtins.int total_vcpus: The total number of vCPUs.
+        :param _builtins.int total_memory: (Int) The total memory size. Unit: `GiB`.
+        :param _builtins.int total_vcpus: (Int) The total number of vCPUs.
         """
         pulumi.set(__self__, "available_memory", available_memory)
         pulumi.set(__self__, "available_vcpus", available_vcpus)
@@ -4279,7 +5378,7 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityResult(dict)
     @pulumi.getter(name="availableMemory")
     def available_memory(self) -> _builtins.int:
         """
-        The available memory size. Unit: `GiB`.
+        (Int) The available memory size. Unit: `GiB`.
         """
         return pulumi.get(self, "available_memory")
 
@@ -4287,7 +5386,7 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityResult(dict)
     @pulumi.getter(name="availableVcpus")
     def available_vcpus(self) -> _builtins.int:
         """
-        The number of available vCPUs.
+        (Int) The number of available vCPUs.
         """
         return pulumi.get(self, "available_vcpus")
 
@@ -4303,7 +5402,7 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityResult(dict)
     @pulumi.getter(name="totalMemory")
     def total_memory(self) -> _builtins.int:
         """
-        The total memory size. Unit: `GiB`.
+        (Int) The total memory size. Unit: `GiB`.
         """
         return pulumi.get(self, "total_memory")
 
@@ -4311,7 +5410,7 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityResult(dict)
     @pulumi.getter(name="totalVcpus")
     def total_vcpus(self) -> _builtins.int:
         """
-        The total number of vCPUs.
+        (Int) The total number of vCPUs.
         """
         return pulumi.get(self, "total_vcpus")
 
@@ -4323,9 +5422,9 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorage
                  data_disk_category: _builtins.str,
                  total_disk: _builtins.int):
         """
-        :param _builtins.int available_disk: The available capacity of the local disk. Unit: `GiB`.
-        :param _builtins.str data_disk_category: The category of the data disk. Valid values:`cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`, `cloud_essd`.
-        :param _builtins.int total_disk: The total capacity of the local disk. Unit: `GiB`.
+        :param _builtins.int available_disk: (Int) The available capacity of the local disk. Unit: `GiB`.
+        :param _builtins.str data_disk_category: (String) The category of the data disk. Valid values:`cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`, `cloud_essd`.
+        :param _builtins.int total_disk: (Int) The total capacity of the local disk. Unit: `GiB`.
         """
         pulumi.set(__self__, "available_disk", available_disk)
         pulumi.set(__self__, "data_disk_category", data_disk_category)
@@ -4335,7 +5434,7 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorage
     @pulumi.getter(name="availableDisk")
     def available_disk(self) -> _builtins.int:
         """
-        The available capacity of the local disk. Unit: `GiB`.
+        (Int) The available capacity of the local disk. Unit: `GiB`.
         """
         return pulumi.get(self, "available_disk")
 
@@ -4343,7 +5442,7 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorage
     @pulumi.getter(name="dataDiskCategory")
     def data_disk_category(self) -> _builtins.str:
         """
-        The category of the data disk. Valid values:`cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`, `cloud_essd`.
+        (String) The category of the data disk. Valid values:`cloud`, `cloud_efficiency`, `cloud_ssd`, `ephemeral_ssd`, `cloud_essd`.
         """
         return pulumi.get(self, "data_disk_category")
 
@@ -4351,7 +5450,7 @@ class GetEcsDedicatedHostClustersClusterDedicatedHostClusterCapacityLocalStorage
     @pulumi.getter(name="totalDisk")
     def total_disk(self) -> _builtins.int:
         """
-        The total capacity of the local disk. Unit: `GiB`.
+        (Int) The total capacity of the local disk. Unit: `GiB`.
         """
         return pulumi.get(self, "total_disk")
 
@@ -4370,16 +5469,16 @@ class GetEcsDeploymentSetsSetResult(dict):
                  instance_ids: Sequence[_builtins.str],
                  strategy: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the deployment set was created.
-        :param _builtins.str deployment_set_id: The ID of the Deployment Set.
+        :param _builtins.str create_time: (String) The time when the deployment set was created.
+        :param _builtins.str deployment_set_id: (String) The ID of the Deployment Set.
         :param _builtins.str deployment_set_name: The name of the deployment set.
-        :param _builtins.str description: The description of the deployment set.
-        :param _builtins.str domain: The deployment domain.
-        :param _builtins.str granularity: The deployment granularity.
-        :param _builtins.str id: The ID of the Deployment Set.
-        :param _builtins.int instance_amount: The number of instances in the deployment set.
-        :param Sequence[_builtins.str] instance_ids: The IDs of the instances in the deployment set.
-        :param _builtins.str strategy: The deployment strategy.
+        :param _builtins.str description: (String) The description of the deployment set.
+        :param _builtins.str domain: (String) The deployment domain.
+        :param _builtins.str granularity: (String) The deployment granularity.
+        :param _builtins.str id: (String) The ID of the Deployment Set.
+        :param _builtins.int instance_amount: (Int) The number of instances in the deployment set.
+        :param Sequence[_builtins.str] instance_ids: (List) The IDs of the instances in the deployment set.
+        :param _builtins.str strategy: The deployment strategy. Valid values: `Availability`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "deployment_set_id", deployment_set_id)
@@ -4396,7 +5495,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the deployment set was created.
+        (String) The time when the deployment set was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -4404,7 +5503,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter(name="deploymentSetId")
     def deployment_set_id(self) -> _builtins.str:
         """
-        The ID of the Deployment Set.
+        (String) The ID of the Deployment Set.
         """
         return pulumi.get(self, "deployment_set_id")
 
@@ -4420,7 +5519,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the deployment set.
+        (String) The description of the deployment set.
         """
         return pulumi.get(self, "description")
 
@@ -4428,7 +5527,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        The deployment domain.
+        (String) The deployment domain.
         """
         return pulumi.get(self, "domain")
 
@@ -4436,7 +5535,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter
     def granularity(self) -> _builtins.str:
         """
-        The deployment granularity.
+        (String) The deployment granularity.
         """
         return pulumi.get(self, "granularity")
 
@@ -4444,7 +5543,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Deployment Set.
+        (String) The ID of the Deployment Set.
         """
         return pulumi.get(self, "id")
 
@@ -4452,7 +5551,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter(name="instanceAmount")
     def instance_amount(self) -> _builtins.int:
         """
-        The number of instances in the deployment set.
+        (Int) The number of instances in the deployment set.
         """
         return pulumi.get(self, "instance_amount")
 
@@ -4460,7 +5559,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter(name="instanceIds")
     def instance_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of the instances in the deployment set.
+        (List) The IDs of the instances in the deployment set.
         """
         return pulumi.get(self, "instance_ids")
 
@@ -4468,7 +5567,7 @@ class GetEcsDeploymentSetsSetResult(dict):
     @pulumi.getter
     def strategy(self) -> _builtins.str:
         """
-        The deployment strategy.
+        The deployment strategy. Valid values: `Availability`.
         """
         return pulumi.get(self, "strategy")
 
@@ -4518,46 +5617,46 @@ class GetEcsDisksDiskResult(dict):
                  type: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str attached_time: A mount of time.
+        :param _builtins.str attached_time: (String) A mount of time.
         :param _builtins.str auto_snapshot_policy_id: Query cloud disks based on the automatic snapshot policy ID.
         :param _builtins.str availability_zone: Field `availability_zone` has been deprecated from provider version 1.122.0. New field `zone_id` instead.
-        :param _builtins.str category: Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`.
-        :param _builtins.str creation_time: Disk creation time.
+        :param _builtins.str category: Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`, `cloud_regional_disk_auto`.
+        :param _builtins.str creation_time: (String) Disk creation time.
         :param _builtins.bool delete_auto_snapshot: Indicates whether the automatic snapshot is deleted when the disk is released.
         :param _builtins.bool delete_with_instance: Indicates whether the disk is released together with the instance.
-        :param _builtins.str description: Disk description.
-        :param _builtins.str detached_time: Disk detachment time.
-        :param _builtins.str device: The mount point of the disk.
-        :param _builtins.str disk_id: ID of the disk.
+        :param _builtins.str description: (String) Disk description.
+        :param _builtins.str detached_time: (String) Disk detachment time.
+        :param _builtins.str device: (String) The mount point of the disk.
+        :param _builtins.str disk_id: (String) ID of the disk.
         :param _builtins.str disk_name: The disk name.
         :param _builtins.str disk_type: The disk type. Valid values: `system`, `data`, `all`.
         :param _builtins.bool enable_auto_snapshot: Indicates whether the automatic snapshot is deleted when the disk is released.
         :param _builtins.bool enable_automated_snapshot_policy: Whether the cloud disk has an automatic snapshot policy
         :param _builtins.str encrypted: Indicate whether the disk is encrypted or not. Valid values: `on` and `off`.
-        :param _builtins.str expiration_time: The time when the subscription disk expires.
-        :param _builtins.str expired_time: The time when the subscription disk expires.
-        :param _builtins.str id: ID of the disk.
-        :param _builtins.str image_id: ID of the image from which the disk is created. It is null unless the disk is created using an image.
+        :param _builtins.str expiration_time: (String) The time when the subscription disk expires.
+        :param _builtins.str expired_time: (String) The time when the subscription disk expires.
+        :param _builtins.str id: (String) ID of the disk.
+        :param _builtins.str image_id: (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
         :param _builtins.str instance_id: Filter the results by the specified ECS instance ID.
-        :param _builtins.int iops: The maximum number of read and write operations per second.
-        :param _builtins.int iops_read: The maximum number of read operations per second.
-        :param _builtins.int iops_write: The maximum number of write operations per second.
+        :param _builtins.int iops: (Int) The maximum number of read and write operations per second.
+        :param _builtins.int iops_read: (Int) The maximum number of read operations per second.
+        :param _builtins.int iops_write: (Int) The maximum number of write operations per second.
         :param _builtins.str kms_key_id: The kms key id.
-        :param _builtins.int mount_instance_num: Number of instances mounted on shared storage.
+        :param _builtins.int mount_instance_num: (Int) Number of instances mounted on shared storage.
         :param Sequence['GetEcsDisksDiskMountInstanceArgs'] mount_instances: Disk mount instances.
-        :param _builtins.str name: Disk name.
+        :param _builtins.str name: (String) Disk name.
         :param Sequence['GetEcsDisksDiskOperationLockArgs'] operation_locks: The reasons why the disk was locked. See `operation_locks` below for details.
         :param _builtins.str payment_type: Payment method for disk. Valid Values: `PayAsYouGo`, `Subscription`.
-        :param _builtins.str performance_level: Performance levels of ESSD cloud disk.
+        :param _builtins.str performance_level: (String) Performance levels of ESSD cloud disk.
         :param _builtins.bool portable: Whether the cloud disk or local disk supports uninstallation.
-        :param _builtins.str product_code: The product logo of the cloud market.
-        :param _builtins.str region_id: Region ID the disk belongs to.
+        :param _builtins.str product_code: (String) The product logo of the cloud market.
+        :param _builtins.str region_id: (String) Region ID the disk belongs to.
         :param _builtins.str resource_group_id: The Id of resource group which the disk belongs.
-        :param _builtins.int size: Disk size in GiB.
+        :param _builtins.int size: (Int) Disk size in GiB.
         :param _builtins.str snapshot_id: The source snapshot id.
         :param _builtins.str status: The status of disk. Valid Values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the disks.
-        :param _builtins.str type: Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead.
+        :param _builtins.str type: Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead. Valid values: `system`, `data`, `all`.
         :param _builtins.str zone_id: ID of the free zone to which the disk belongs.
         """
         pulumi.set(__self__, "attached_time", attached_time)
@@ -4606,7 +5705,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="attachedTime")
     def attached_time(self) -> _builtins.str:
         """
-        A mount of time.
+        (String) A mount of time.
         """
         return pulumi.get(self, "attached_time")
 
@@ -4630,7 +5729,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`.
+        Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`, `cloud_regional_disk_auto`.
         """
         return pulumi.get(self, "category")
 
@@ -4638,7 +5737,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Disk creation time.
+        (String) Disk creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -4662,7 +5761,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Disk description.
+        (String) Disk description.
         """
         return pulumi.get(self, "description")
 
@@ -4670,7 +5769,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="detachedTime")
     def detached_time(self) -> _builtins.str:
         """
-        Disk detachment time.
+        (String) Disk detachment time.
         """
         return pulumi.get(self, "detached_time")
 
@@ -4678,7 +5777,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        The mount point of the disk.
+        (String) The mount point of the disk.
         """
         return pulumi.get(self, "device")
 
@@ -4686,7 +5785,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        ID of the disk.
+        (String) ID of the disk.
         """
         return pulumi.get(self, "disk_id")
 
@@ -4734,7 +5833,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="expirationTime")
     def expiration_time(self) -> _builtins.str:
         """
-        The time when the subscription disk expires.
+        (String) The time when the subscription disk expires.
         """
         return pulumi.get(self, "expiration_time")
 
@@ -4742,7 +5841,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the subscription disk expires.
+        (String) The time when the subscription disk expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -4750,7 +5849,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the disk.
+        (String) ID of the disk.
         """
         return pulumi.get(self, "id")
 
@@ -4758,7 +5857,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        ID of the image from which the disk is created. It is null unless the disk is created using an image.
+        (String) ID of the image from which the disk is created. It is null unless the disk is created using an image.
         """
         return pulumi.get(self, "image_id")
 
@@ -4774,7 +5873,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def iops(self) -> _builtins.int:
         """
-        The maximum number of read and write operations per second.
+        (Int) The maximum number of read and write operations per second.
         """
         return pulumi.get(self, "iops")
 
@@ -4782,7 +5881,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="iopsRead")
     def iops_read(self) -> _builtins.int:
         """
-        The maximum number of read operations per second.
+        (Int) The maximum number of read operations per second.
         """
         return pulumi.get(self, "iops_read")
 
@@ -4790,7 +5889,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="iopsWrite")
     def iops_write(self) -> _builtins.int:
         """
-        The maximum number of write operations per second.
+        (Int) The maximum number of write operations per second.
         """
         return pulumi.get(self, "iops_write")
 
@@ -4806,7 +5905,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="mountInstanceNum")
     def mount_instance_num(self) -> _builtins.int:
         """
-        Number of instances mounted on shared storage.
+        (Int) Number of instances mounted on shared storage.
         """
         return pulumi.get(self, "mount_instance_num")
 
@@ -4822,7 +5921,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Disk name.
+        (String) Disk name.
         """
         return pulumi.get(self, "name")
 
@@ -4846,7 +5945,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
         """
-        Performance levels of ESSD cloud disk.
+        (String) Performance levels of ESSD cloud disk.
         """
         return pulumi.get(self, "performance_level")
 
@@ -4862,7 +5961,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
         """
-        The product logo of the cloud market.
+        (String) The product logo of the cloud market.
         """
         return pulumi.get(self, "product_code")
 
@@ -4870,7 +5969,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the disk belongs to.
+        (String) Region ID the disk belongs to.
         """
         return pulumi.get(self, "region_id")
 
@@ -4886,7 +5985,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        Disk size in GiB.
+        (Int) Disk size in GiB.
         """
         return pulumi.get(self, "size")
 
@@ -4918,7 +6017,7 @@ class GetEcsDisksDiskResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead.
+        Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead. Valid values: `system`, `data`, `all`.
         """
         return pulumi.get(self, "type")
 
@@ -4938,8 +6037,8 @@ class GetEcsDisksDiskMountInstanceResult(dict):
                  device: _builtins.str,
                  instance_id: _builtins.str):
         """
-        :param _builtins.str attached_time: A mount of time.
-        :param _builtins.str device: The mount point of the disk.
+        :param _builtins.str attached_time: (String) A mount of time.
+        :param _builtins.str device: (String) The mount point of the disk.
         :param _builtins.str instance_id: Filter the results by the specified ECS instance ID.
         """
         pulumi.set(__self__, "attached_time", attached_time)
@@ -4950,7 +6049,7 @@ class GetEcsDisksDiskMountInstanceResult(dict):
     @pulumi.getter(name="attachedTime")
     def attached_time(self) -> _builtins.str:
         """
-        A mount of time.
+        (String) A mount of time.
         """
         return pulumi.get(self, "attached_time")
 
@@ -4958,7 +6057,7 @@ class GetEcsDisksDiskMountInstanceResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        The mount point of the disk.
+        (String) The mount point of the disk.
         """
         return pulumi.get(self, "device")
 
@@ -5023,17 +6122,19 @@ class GetEcsImageComponentsComponentResult(dict):
                  system_type: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str component_type: The type of the image component.
-        :param _builtins.str content: The content of the image component.
-        :param _builtins.str create_time: The time when the image component was created.
-        :param _builtins.str description: The description of the image component.
-        :param _builtins.str id: The ID of the Image Component.
-        :param _builtins.str image_component_id: The ID of the image component.
-        :param _builtins.str image_component_name: The name of the image component.
-        :param _builtins.str owner: The type of the image component.
+        :param _builtins.str component_type: (String) The type of the image component.
+        :param _builtins.str content: (String) The content of the image component.
+        :param _builtins.str create_time: (String) The time when the image component was created.
+        :param _builtins.str description: (String) The description of the image component.
+        :param _builtins.str id: (String) The ID of the Image Component.
+        :param _builtins.str image_component_id: (String) The ID of the image component.
+        :param _builtins.str image_component_name: The name of the component.
+        :param _builtins.str owner: Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+               - SELF: The custom image component you created.
+               - ALIYUN: System components provided by Alibaba Cloud.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str system_type: The operating system type supported by the image component.
-        :param Mapping[str, _builtins.str] tags: List of label key-value pairs.
+        :param _builtins.str system_type: (String) The operating system type supported by the image component.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "component_type", component_type)
         pulumi.set(__self__, "content", content)
@@ -5051,7 +6152,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter(name="componentType")
     def component_type(self) -> _builtins.str:
         """
-        The type of the image component.
+        (String) The type of the image component.
         """
         return pulumi.get(self, "component_type")
 
@@ -5059,7 +6160,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The content of the image component.
+        (String) The content of the image component.
         """
         return pulumi.get(self, "content")
 
@@ -5067,7 +6168,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the image component was created.
+        (String) The time when the image component was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -5075,7 +6176,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the image component.
+        (String) The description of the image component.
         """
         return pulumi.get(self, "description")
 
@@ -5083,7 +6184,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Image Component.
+        (String) The ID of the Image Component.
         """
         return pulumi.get(self, "id")
 
@@ -5091,7 +6192,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter(name="imageComponentId")
     def image_component_id(self) -> _builtins.str:
         """
-        The ID of the image component.
+        (String) The ID of the image component.
         """
         return pulumi.get(self, "image_component_id")
 
@@ -5099,7 +6200,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter(name="imageComponentName")
     def image_component_name(self) -> _builtins.str:
         """
-        The name of the image component.
+        The name of the component.
         """
         return pulumi.get(self, "image_component_name")
 
@@ -5107,7 +6208,9 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter
     def owner(self) -> _builtins.str:
         """
-        The type of the image component.
+        Mirror component type. Valid values: `SELF` or `ALIYUN`. Possible values:
+        - SELF: The custom image component you created.
+        - ALIYUN: System components provided by Alibaba Cloud.
         """
         return pulumi.get(self, "owner")
 
@@ -5123,7 +6226,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter(name="systemType")
     def system_type(self) -> _builtins.str:
         """
-        The operating system type supported by the image component.
+        (String) The operating system type supported by the image component.
         """
         return pulumi.get(self, "system_type")
 
@@ -5131,7 +6234,7 @@ class GetEcsImageComponentsComponentResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        List of label key-value pairs.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -5158,23 +6261,23 @@ class GetEcsImagePipelinePipelineResult(dict):
                  vswitch_id: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] add_accounts: The IDs of Alibaba Cloud accounts to which the image was shared.
-        :param _builtins.str base_image: The source image.
-        :param _builtins.str base_image_type: The type of the source image.
-        :param _builtins.str build_content: The content of the image template.
-        :param _builtins.str creation_time: The time when the image template was created.
-        :param _builtins.bool delete_instance_on_failure: Indicates whether the intermediate instance was released when the image failed to be created.
-        :param _builtins.str description: The description of the image template.
-        :param _builtins.str id: The ID of the Image Pipeline.
-        :param _builtins.str image_name: The name prefix of the created image.
-        :param _builtins.str image_pipeline_id: The ID of the image template.
-        :param _builtins.str instance_type: The instance type of the intermediate instance.
-        :param _builtins.int internet_max_bandwidth_out: The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+        :param Sequence[_builtins.str] add_accounts: (List) The IDs of Alibaba Cloud accounts to which the image was shared.
+        :param _builtins.str base_image: (String) The source image.
+        :param _builtins.str base_image_type: (String) The type of the source image.
+        :param _builtins.str build_content: (String) The content of the image template.
+        :param _builtins.str creation_time: (String) The time when the image template was created.
+        :param _builtins.bool delete_instance_on_failure: (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
+        :param _builtins.str description: (String) The description of the image template.
+        :param _builtins.str id: (String) The ID of the Image Pipeline.
+        :param _builtins.str image_name: (String) The name prefix of the created image.
+        :param _builtins.str image_pipeline_id: (String) The ID of the image template.
+        :param _builtins.str instance_type: (String) The instance type of the intermediate instance.
+        :param _builtins.int internet_max_bandwidth_out: (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
         :param _builtins.str name: The name of the image template.
         :param _builtins.str resource_group_id: The ID of the resource group to which the image template belongs.
-        :param _builtins.int system_disk_size: The system disk size of the intermediate instance. Unit: `GiB`.
-        :param Sequence[_builtins.str] to_region_ids: The IDs of regions to which to distribute the created image.
-        :param _builtins.str vswitch_id: The vswitch id.
+        :param _builtins.int system_disk_size: (Int) The system disk size of the intermediate instance. Unit: `GiB`.
+        :param Sequence[_builtins.str] to_region_ids: (List) The IDs of regions to which to distribute the created image.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "add_accounts", add_accounts)
@@ -5201,7 +6304,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="addAccounts")
     def add_accounts(self) -> Sequence[_builtins.str]:
         """
-        The IDs of Alibaba Cloud accounts to which the image was shared.
+        (List) The IDs of Alibaba Cloud accounts to which the image was shared.
         """
         return pulumi.get(self, "add_accounts")
 
@@ -5209,7 +6312,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="baseImage")
     def base_image(self) -> _builtins.str:
         """
-        The source image.
+        (String) The source image.
         """
         return pulumi.get(self, "base_image")
 
@@ -5217,7 +6320,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="baseImageType")
     def base_image_type(self) -> _builtins.str:
         """
-        The type of the source image.
+        (String) The type of the source image.
         """
         return pulumi.get(self, "base_image_type")
 
@@ -5225,7 +6328,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="buildContent")
     def build_content(self) -> _builtins.str:
         """
-        The content of the image template.
+        (String) The content of the image template.
         """
         return pulumi.get(self, "build_content")
 
@@ -5233,7 +6336,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        The time when the image template was created.
+        (String) The time when the image template was created.
         """
         return pulumi.get(self, "creation_time")
 
@@ -5241,7 +6344,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="deleteInstanceOnFailure")
     def delete_instance_on_failure(self) -> _builtins.bool:
         """
-        Indicates whether the intermediate instance was released when the image failed to be created.
+        (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
         """
         return pulumi.get(self, "delete_instance_on_failure")
 
@@ -5249,7 +6352,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the image template.
+        (String) The description of the image template.
         """
         return pulumi.get(self, "description")
 
@@ -5257,7 +6360,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Image Pipeline.
+        (String) The ID of the Image Pipeline.
         """
         return pulumi.get(self, "id")
 
@@ -5265,7 +6368,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="imageName")
     def image_name(self) -> _builtins.str:
         """
-        The name prefix of the created image.
+        (String) The name prefix of the created image.
         """
         return pulumi.get(self, "image_name")
 
@@ -5273,7 +6376,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="imagePipelineId")
     def image_pipeline_id(self) -> _builtins.str:
         """
-        The ID of the image template.
+        (String) The ID of the image template.
         """
         return pulumi.get(self, "image_pipeline_id")
 
@@ -5281,7 +6384,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of the intermediate instance.
+        (String) The instance type of the intermediate instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -5289,7 +6392,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> _builtins.int:
         """
-        The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+        (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -5313,7 +6416,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> _builtins.int:
         """
-        The system disk size of the intermediate instance. Unit: `GiB`.
+        (Int) The system disk size of the intermediate instance. Unit: `GiB`.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -5321,7 +6424,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="toRegionIds")
     def to_region_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of regions to which to distribute the created image.
+        (List) The IDs of regions to which to distribute the created image.
         """
         return pulumi.get(self, "to_region_ids")
 
@@ -5329,7 +6432,7 @@ class GetEcsImagePipelinePipelineResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -5361,21 +6464,21 @@ class GetEcsInvocationsInvocationResult(dict):
                  timed: _builtins.bool,
                  username: _builtins.str):
         """
-        :param _builtins.str command_content: The Base64-encoded command content.
-        :param _builtins.str command_id: The ID of the command.
-        :param _builtins.str command_name: The name of the command.
-        :param _builtins.str command_type: The type of the command.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str frequency: The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
-        :param _builtins.str id: The ID of the Invocation.
-        :param _builtins.str invocation_id: The ID of the Invocation.
-        :param _builtins.str invocation_status: The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+        :param _builtins.str command_content: (String) The Base64-encoded command content.
+        :param _builtins.str command_id: The execution ID of the command.
+        :param _builtins.str command_name: (String) The name of the command.
+        :param _builtins.str command_type: (String) The type of the command.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str frequency: (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+        :param _builtins.str id: (String) The ID of the Invocation.
+        :param _builtins.str invocation_id: (String) The ID of the Invocation.
+        :param _builtins.str invocation_status: (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
         :param Sequence['GetEcsInvocationsInvocationInvokeInstanceArgs'] invoke_instances: Execute target instance set type.
-        :param _builtins.str invoke_status: The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `invocation_status` response parameter for the overall execution state.
-        :param _builtins.str parameters: The custom parameters in the command.
-        :param _builtins.str repeat_mode: Indicates the execution mode of the command.
-        :param _builtins.bool timed: Indicates whether the commands are to be automatically run.
-        :param _builtins.str username: The username that was used to run the command on the instance.
+        :param _builtins.str invoke_status: The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
+        :param _builtins.str parameters: (String) The custom parameters in the command.
+        :param _builtins.str repeat_mode: (String) Indicates the execution mode of the command.
+        :param _builtins.bool timed: (Bool) Indicates whether the commands are to be automatically run.
+        :param _builtins.str username: (String) The username that was used to run the command on the instance.
         """
         pulumi.set(__self__, "command_content", command_content)
         pulumi.set(__self__, "command_id", command_id)
@@ -5397,7 +6500,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="commandContent")
     def command_content(self) -> _builtins.str:
         """
-        The Base64-encoded command content.
+        (String) The Base64-encoded command content.
         """
         return pulumi.get(self, "command_content")
 
@@ -5405,7 +6508,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="commandId")
     def command_id(self) -> _builtins.str:
         """
-        The ID of the command.
+        The execution ID of the command.
         """
         return pulumi.get(self, "command_id")
 
@@ -5413,7 +6516,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="commandName")
     def command_name(self) -> _builtins.str:
         """
-        The name of the command.
+        (String) The name of the command.
         """
         return pulumi.get(self, "command_name")
 
@@ -5421,7 +6524,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="commandType")
     def command_type(self) -> _builtins.str:
         """
-        The type of the command.
+        (String) The type of the command.
         """
         return pulumi.get(self, "command_type")
 
@@ -5429,7 +6532,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -5437,7 +6540,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter
     def frequency(self) -> _builtins.str:
         """
-        The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
+        (String) The schedule on which the recurring execution of the command takes place. For information about the value specifications, see [Cron expression](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/cron-expression).
         """
         return pulumi.get(self, "frequency")
 
@@ -5445,7 +6548,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Invocation.
+        (String) The ID of the Invocation.
         """
         return pulumi.get(self, "id")
 
@@ -5453,7 +6556,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="invocationId")
     def invocation_id(self) -> _builtins.str:
         """
-        The ID of the Invocation.
+        (String) The ID of the Invocation.
         """
         return pulumi.get(self, "invocation_id")
 
@@ -5461,7 +6564,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="invocationStatus")
     def invocation_status(self) -> _builtins.str:
         """
-        The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances.
+        (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
         """
         return pulumi.get(self, "invocation_status")
 
@@ -5477,7 +6580,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="invokeStatus")
     def invoke_status(self) -> _builtins.str:
         """
-        The overall execution state of the command. **Note:** We recommend that you ignore this parameter and check the value of the `invocation_status` response parameter for the overall execution state.
+        The overall execution state of the command. The value of this parameter depends on the execution states on all the involved instances. Valid values: `Running`, `Finished`, `Failed`, `PartialFailed`, `Stopped`.
         """
         return pulumi.get(self, "invoke_status")
 
@@ -5485,7 +6588,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter
     def parameters(self) -> _builtins.str:
         """
-        The custom parameters in the command.
+        (String) The custom parameters in the command.
         """
         return pulumi.get(self, "parameters")
 
@@ -5493,7 +6596,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter(name="repeatMode")
     def repeat_mode(self) -> _builtins.str:
         """
-        Indicates the execution mode of the command.
+        (String) Indicates the execution mode of the command.
         """
         return pulumi.get(self, "repeat_mode")
 
@@ -5501,7 +6604,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter
     def timed(self) -> _builtins.bool:
         """
-        Indicates whether the commands are to be automatically run.
+        (Bool) Indicates whether the commands are to be automatically run.
         """
         return pulumi.get(self, "timed")
 
@@ -5509,7 +6612,7 @@ class GetEcsInvocationsInvocationResult(dict):
     @pulumi.getter
     def username(self) -> _builtins.str:
         """
-        The username that was used to run the command on the instance.
+        (String) The username that was used to run the command on the instance.
         """
         return pulumi.get(self, "username")
 
@@ -5533,21 +6636,21 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
                  timed: _builtins.bool,
                  update_time: _builtins.str):
         """
-        :param _builtins.str creation_time: The start time of the execution.
-        :param _builtins.int dropped: The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
-        :param _builtins.str error_info: Details about the reason why the command failed to be sent or run.
-        :param _builtins.int exit_code: The exit code of the execution.
-        :param _builtins.str finish_time: The end time of the execution.
-        :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str invocation_status: The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
-        :param _builtins.str output: The output of the command.
-        :param _builtins.int repeats: The number of times that the command is run on the instance.
-        :param _builtins.str start_time: The time when the command started to be run on the instance.
-        :param _builtins.str stop_time: The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
-        :param _builtins.bool timed: Indicates whether the commands are to be automatically run.
-               * `error_code	` - The code that indicates why the command failed to be sent or run.
-               * `instance_invoke_status	` - **Note:** We recommend that you ignore this parameter and check the value of the `invocation_status` response parameter for the overall execution state.
-        :param _builtins.str update_time: The time when the execution state was updated.
+        :param _builtins.str creation_time: (String) The start time of the execution.
+        :param _builtins.int dropped: (Int) The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
+        :param _builtins.str error_code: (String) The code that indicates why the command failed to be sent or run.
+        :param _builtins.str error_info: (String) Details about the reason why the command failed to be sent or run.
+        :param _builtins.int exit_code: (Int) The exit code of the execution.
+        :param _builtins.str finish_time: (String) The end time of the execution.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_invoke_status: (String) The execution state on a single instance.
+        :param _builtins.str invocation_status: (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
+        :param _builtins.str output: (String) The output of the command.
+        :param _builtins.int repeats: (Int) The number of times that the command is run on the instance.
+        :param _builtins.str start_time: (String) The time when the command started to be run on the instance.
+        :param _builtins.str stop_time: (String) The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
+        :param _builtins.bool timed: (Bool) Indicates whether the commands are to be automatically run.
+        :param _builtins.str update_time: (String) The time when the execution state was updated.
         """
         pulumi.set(__self__, "creation_time", creation_time)
         pulumi.set(__self__, "dropped", dropped)
@@ -5569,7 +6672,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        The start time of the execution.
+        (String) The start time of the execution.
         """
         return pulumi.get(self, "creation_time")
 
@@ -5577,20 +6680,23 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter
     def dropped(self) -> _builtins.int:
         """
-        The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
+        (Int) The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
         """
         return pulumi.get(self, "dropped")
 
     @_builtins.property
     @pulumi.getter(name="errorCode")
     def error_code(self) -> _builtins.str:
+        """
+        (String) The code that indicates why the command failed to be sent or run.
+        """
         return pulumi.get(self, "error_code")
 
     @_builtins.property
     @pulumi.getter(name="errorInfo")
     def error_info(self) -> _builtins.str:
         """
-        Details about the reason why the command failed to be sent or run.
+        (String) Details about the reason why the command failed to be sent or run.
         """
         return pulumi.get(self, "error_info")
 
@@ -5598,7 +6704,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter(name="exitCode")
     def exit_code(self) -> _builtins.int:
         """
-        The exit code of the execution.
+        (Int) The exit code of the execution.
         """
         return pulumi.get(self, "exit_code")
 
@@ -5606,7 +6712,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter(name="finishTime")
     def finish_time(self) -> _builtins.str:
         """
-        The end time of the execution.
+        (String) The end time of the execution.
         """
         return pulumi.get(self, "finish_time")
 
@@ -5614,20 +6720,23 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceInvokeStatus")
     def instance_invoke_status(self) -> _builtins.str:
+        """
+        (String) The execution state on a single instance.
+        """
         return pulumi.get(self, "instance_invoke_status")
 
     @_builtins.property
     @pulumi.getter(name="invocationStatus")
     def invocation_status(self) -> _builtins.str:
         """
-        The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
+        (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
         """
         return pulumi.get(self, "invocation_status")
 
@@ -5635,7 +6744,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter
     def output(self) -> _builtins.str:
         """
-        The output of the command.
+        (String) The output of the command.
         """
         return pulumi.get(self, "output")
 
@@ -5643,7 +6752,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter
     def repeats(self) -> _builtins.int:
         """
-        The number of times that the command is run on the instance.
+        (Int) The number of times that the command is run on the instance.
         """
         return pulumi.get(self, "repeats")
 
@@ -5651,7 +6760,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The time when the command started to be run on the instance.
+        (String) The time when the command started to be run on the instance.
         """
         return pulumi.get(self, "start_time")
 
@@ -5659,7 +6768,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter(name="stopTime")
     def stop_time(self) -> _builtins.str:
         """
-        The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
+        (String) The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
         """
         return pulumi.get(self, "stop_time")
 
@@ -5667,9 +6776,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter
     def timed(self) -> _builtins.bool:
         """
-        Indicates whether the commands are to be automatically run.
-        * `error_code	` - The code that indicates why the command failed to be sent or run.
-        * `instance_invoke_status	` - **Note:** We recommend that you ignore this parameter and check the value of the `invocation_status` response parameter for the overall execution state.
+        (Bool) Indicates whether the commands are to be automatically run.
         """
         return pulumi.get(self, "timed")
 
@@ -5677,7 +6784,7 @@ class GetEcsInvocationsInvocationInvokeInstanceResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The time when the execution state was updated.
+        (String) The time when the execution state was updated.
         """
         return pulumi.get(self, "update_time")
 
@@ -5694,10 +6801,10 @@ class GetEcsKeyPairsKeyPairResult(dict):
                  tags: Mapping[str, _builtins.str]):
         """
         :param _builtins.str finger_print: The fingerprint of the key pair.
-        :param _builtins.str id: The ID of the Key Pair.
+        :param _builtins.str id: (String) The ID of the Key Pair.
         :param Sequence['GetEcsKeyPairsKeyPairInstanceArgs'] instances: A list of ECS instances that has been bound this Key Pair.
-        :param _builtins.str key_name: The name of the key pair.
-        :param _builtins.str key_pair_name: The name of the Key Pair.
+        :param _builtins.str key_name: (String) The name of the key pair.
+        :param _builtins.str key_pair_name: (String) The name of the Key Pair.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
@@ -5721,7 +6828,7 @@ class GetEcsKeyPairsKeyPairResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Key Pair.
+        (String) The ID of the Key Pair.
         """
         return pulumi.get(self, "id")
 
@@ -5737,7 +6844,7 @@ class GetEcsKeyPairsKeyPairResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        The name of the key pair.
+        (String) The name of the key pair.
         """
         return pulumi.get(self, "key_name")
 
@@ -5745,7 +6852,7 @@ class GetEcsKeyPairsKeyPairResult(dict):
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> _builtins.str:
         """
-        The name of the Key Pair.
+        (String) The name of the Key Pair.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -5782,18 +6889,18 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
                  status: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str availability_zone: The zone ID of the instance.
-        :param _builtins.str description: The description of the ECS instance.
-        :param _builtins.str image_id: The image ID of the instance.
-        :param _builtins.str instance_id: The ID of the ECS instance.
-        :param _builtins.str instance_name: The name of the ECS instance.
-        :param _builtins.str instance_type: The instance type of the instance.
-        :param _builtins.str key_name: The name of the key pair.
-        :param _builtins.str private_ip: The private IP address of the ECS instance.
-        :param _builtins.str public_ip: The public IP address or EIP of the ECS instance.
-        :param _builtins.str region_id: The region ID of the instance.
-        :param _builtins.str status: The status of the instance.
-        :param _builtins.str vswitch_id: The ID of the vSwitch.
+        :param _builtins.str availability_zone: (String) The zone ID of the instance.
+        :param _builtins.str description: (String) The description of the ECS instance.
+        :param _builtins.str image_id: (String) The image ID of the instance.
+        :param _builtins.str instance_id: (String) The ID of the ECS instance.
+        :param _builtins.str instance_name: (String) The name of the ECS instance.
+        :param _builtins.str instance_type: (String) The instance type of the instance.
+        :param _builtins.str key_name: (String) The name of the key pair.
+        :param _builtins.str private_ip: (String) The private IP address of the ECS instance.
+        :param _builtins.str public_ip: (String) The public IP address or EIP of the ECS instance.
+        :param _builtins.str region_id: (String) The region ID of the instance.
+        :param _builtins.str status: (String) The status of the instance.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
         pulumi.set(__self__, "description", description)
@@ -5812,7 +6919,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        The zone ID of the instance.
+        (String) The zone ID of the instance.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -5820,7 +6927,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the ECS instance.
+        (String) The description of the ECS instance.
         """
         return pulumi.get(self, "description")
 
@@ -5828,7 +6935,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The image ID of the instance.
+        (String) The image ID of the instance.
         """
         return pulumi.get(self, "image_id")
 
@@ -5836,7 +6943,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance.
+        (String) The ID of the ECS instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -5844,7 +6951,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the ECS instance.
+        (String) The name of the ECS instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -5852,7 +6959,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of the instance.
+        (String) The instance type of the instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -5860,7 +6967,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        The name of the key pair.
+        (String) The name of the key pair.
         """
         return pulumi.get(self, "key_name")
 
@@ -5868,7 +6975,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of the ECS instance.
+        (String) The private IP address of the ECS instance.
         """
         return pulumi.get(self, "private_ip")
 
@@ -5876,7 +6983,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> _builtins.str:
         """
-        The public IP address or EIP of the ECS instance.
+        (String) The public IP address or EIP of the ECS instance.
         """
         return pulumi.get(self, "public_ip")
 
@@ -5884,7 +6991,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -5892,7 +6999,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -5900,7 +7007,7 @@ class GetEcsKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch.
+        (String) The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -5917,10 +7024,10 @@ class GetEcsKeyPairsPairResult(dict):
                  tags: Mapping[str, _builtins.str]):
         """
         :param _builtins.str finger_print: The fingerprint of the key pair.
-        :param _builtins.str id: The ID of the Key Pair.
+        :param _builtins.str id: (String) The ID of the Key Pair.
         :param Sequence['GetEcsKeyPairsPairInstanceArgs'] instances: A list of ECS instances that has been bound this Key Pair.
-        :param _builtins.str key_name: The name of the key pair.
-        :param _builtins.str key_pair_name: The name of the Key Pair.
+        :param _builtins.str key_name: (String) The name of the key pair.
+        :param _builtins.str key_pair_name: (String) The name of the Key Pair.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
@@ -5944,7 +7051,7 @@ class GetEcsKeyPairsPairResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Key Pair.
+        (String) The ID of the Key Pair.
         """
         return pulumi.get(self, "id")
 
@@ -5960,7 +7067,7 @@ class GetEcsKeyPairsPairResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        The name of the key pair.
+        (String) The name of the key pair.
         """
         return pulumi.get(self, "key_name")
 
@@ -5968,7 +7075,7 @@ class GetEcsKeyPairsPairResult(dict):
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> _builtins.str:
         """
-        The name of the Key Pair.
+        (String) The name of the Key Pair.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -6005,18 +7112,18 @@ class GetEcsKeyPairsPairInstanceResult(dict):
                  status: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str availability_zone: The zone ID of the instance.
-        :param _builtins.str description: The description of the ECS instance.
-        :param _builtins.str image_id: The image ID of the instance.
-        :param _builtins.str instance_id: The ID of the ECS instance.
-        :param _builtins.str instance_name: The name of the ECS instance.
-        :param _builtins.str instance_type: The instance type of the instance.
-        :param _builtins.str key_name: The name of the key pair.
-        :param _builtins.str private_ip: The private IP address of the ECS instance.
-        :param _builtins.str public_ip: The public IP address or EIP of the ECS instance.
-        :param _builtins.str region_id: The region ID of the instance.
-        :param _builtins.str status: The status of the instance.
-        :param _builtins.str vswitch_id: The ID of the vSwitch.
+        :param _builtins.str availability_zone: (String) The zone ID of the instance.
+        :param _builtins.str description: (String) The description of the ECS instance.
+        :param _builtins.str image_id: (String) The image ID of the instance.
+        :param _builtins.str instance_id: (String) The ID of the ECS instance.
+        :param _builtins.str instance_name: (String) The name of the ECS instance.
+        :param _builtins.str instance_type: (String) The instance type of the instance.
+        :param _builtins.str key_name: (String) The name of the key pair.
+        :param _builtins.str private_ip: (String) The private IP address of the ECS instance.
+        :param _builtins.str public_ip: (String) The public IP address or EIP of the ECS instance.
+        :param _builtins.str region_id: (String) The region ID of the instance.
+        :param _builtins.str status: (String) The status of the instance.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
         pulumi.set(__self__, "description", description)
@@ -6035,7 +7142,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        The zone ID of the instance.
+        (String) The zone ID of the instance.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -6043,7 +7150,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the ECS instance.
+        (String) The description of the ECS instance.
         """
         return pulumi.get(self, "description")
 
@@ -6051,7 +7158,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The image ID of the instance.
+        (String) The image ID of the instance.
         """
         return pulumi.get(self, "image_id")
 
@@ -6059,7 +7166,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance.
+        (String) The ID of the ECS instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -6067,7 +7174,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the ECS instance.
+        (String) The name of the ECS instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -6075,7 +7182,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of the instance.
+        (String) The instance type of the instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -6083,7 +7190,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        The name of the key pair.
+        (String) The name of the key pair.
         """
         return pulumi.get(self, "key_name")
 
@@ -6091,7 +7198,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of the ECS instance.
+        (String) The private IP address of the ECS instance.
         """
         return pulumi.get(self, "private_ip")
 
@@ -6099,7 +7206,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> _builtins.str:
         """
-        The public IP address or EIP of the ECS instance.
+        (String) The public IP address or EIP of the ECS instance.
         """
         return pulumi.get(self, "public_ip")
 
@@ -6107,7 +7214,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -6115,7 +7222,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the instance.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -6123,7 +7230,7 @@ class GetEcsKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch.
+        (String) The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -6178,52 +7285,52 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str auto_release_time: The automatic release time of the instance.
-        :param _builtins.str created_by: The ID of the Alibaba Cloud account that created the launch template.
+        :param _builtins.str auto_release_time: (String) The automatic release time of the instance.
+        :param _builtins.str created_by: (String) The ID of the Alibaba Cloud account that created the launch template.
         :param Sequence['GetEcsLaunchTemplatesTemplateDataDiskArgs'] data_disks: The list of data disks created with instance.
-        :param _builtins.int default_version_number: The default version number of the launch template.
-        :param _builtins.str deployment_set_id: The ID of the deployment set.
-        :param _builtins.str description: System disk description.
-        :param _builtins.bool enable_vm_os_config: Indicates whether the operating system configuration of the instance is enabled.
-        :param _builtins.str host_name: The hostname of the instance.
-        :param _builtins.str http_endpoint: Whether to enable access to instance metadata.
-        :param _builtins.int http_put_response_hop_limit: The HTTP PUT response hop limit required for instance metadata requests.
-        :param _builtins.str http_tokens: Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
-        :param _builtins.str id: The ID of the Launch Template.
-        :param _builtins.str image_id: The ID of the image.
-        :param _builtins.str image_owner_alias: The source of the image.
-        :param _builtins.str instance_charge_type: The billing method of the instance.
-        :param _builtins.str instance_name: The name of the instance.
-        :param _builtins.str instance_type: The instance type of the instance.
-        :param _builtins.str internet_charge_type: The billing method for network usage.
-        :param _builtins.int internet_max_bandwidth_in: The maximum inbound public bandwidth.
-        :param _builtins.int internet_max_bandwidth_out: The maximum outbound public bandwidth.
-        :param _builtins.str io_optimized: Indicates whether the instance is I/O optimized.
-        :param _builtins.str key_pair_name: The name of the key pair.
-        :param _builtins.int latest_version_number: The latest version number of the launch template.
-        :param _builtins.str launch_template_id: The ID of the Launch Template.
+        :param _builtins.int default_version_number: (Int) The default version number of the launch template.
+        :param _builtins.str deployment_set_id: (String) The ID of the deployment set.
+        :param _builtins.str description: (String) System disk description.
+        :param _builtins.bool enable_vm_os_config: (Bool) Indicates whether the operating system configuration of the instance is enabled.
+        :param _builtins.str host_name: (String) The hostname of the instance.
+        :param _builtins.str http_endpoint: (String) Whether to enable access to instance metadata.
+        :param _builtins.int http_put_response_hop_limit: (Int) The HTTP PUT response hop limit required for instance metadata requests.
+        :param _builtins.str http_tokens: (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+        :param _builtins.str id: (String) The ID of the Launch Template.
+        :param _builtins.str image_id: (String) The ID of the image.
+        :param _builtins.str image_owner_alias: (String) The source of the image.
+        :param _builtins.str instance_charge_type: (String) The billing method of the instance.
+        :param _builtins.str instance_name: (String) The name of the instance.
+        :param _builtins.str instance_type: (String) The instance type of the instance.
+        :param _builtins.str internet_charge_type: (String) The billing method for network usage.
+        :param _builtins.int internet_max_bandwidth_in: (Int) The maximum inbound public bandwidth.
+        :param _builtins.int internet_max_bandwidth_out: (Int) The maximum outbound public bandwidth.
+        :param _builtins.str io_optimized: (String) Indicates whether the instance is I/O optimized.
+        :param _builtins.str key_pair_name: (String) The name of the key pair.
+        :param _builtins.int latest_version_number: (Int) The latest version number of the launch template.
+        :param _builtins.str launch_template_id: (String) The ID of the Launch Template.
         :param _builtins.str launch_template_name: The name of the launch template.
-        :param _builtins.str modified_time: The time when a version was added to or deleted from the launch template.
+        :param _builtins.str modified_time: (String) The time when a version was added to or deleted from the launch template.
         :param Sequence['GetEcsLaunchTemplatesTemplateNetworkInterfaceArgs'] network_interfaces: The list of network interfaces created with instance.
-        :param _builtins.str network_type: Network type of the instance.
-        :param _builtins.bool password_inherit: Whether to use the password preset by the mirror.
-        :param _builtins.int period: The subscription period of the instance.
-        :param _builtins.str private_ip_address: The private IP address of the instance.
-        :param _builtins.str ram_role_name: The RAM role name of the instance.
-        :param _builtins.str resource_group_id: The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
-        :param _builtins.str security_enhancement_strategy: Whether or not to activate the security enhancement feature and install network security software free of charge.
-        :param _builtins.str security_group_id: The security group ID must be one in the same VPC.
-        :param Sequence[_builtins.str] security_group_ids: The security group IDs.
-        :param _builtins.str spot_duration: The protection period of the preemptible instance.
-        :param _builtins.float spot_price_limit: Sets the maximum hourly instance price.
-        :param _builtins.str spot_strategy: The spot strategy for a Pay-As-You-Go instance.
+        :param _builtins.str network_type: (String) Network type of the instance.
+        :param _builtins.bool password_inherit: (Bool) Whether to use the password preset by the mirror.
+        :param _builtins.int period: (Int) The subscription period of the instance.
+        :param _builtins.str private_ip_address: (String) The private IP address of the instance.
+        :param _builtins.str ram_role_name: (String) The RAM role name of the instance.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+        :param _builtins.str security_enhancement_strategy: (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
+        :param _builtins.str security_group_id: (String) The security group ID must be one in the same VPC.
+        :param Sequence[_builtins.str] security_group_ids: (List) The security group IDs.
+        :param _builtins.str spot_duration: (String) The protection period of the preemptible instance.
+        :param _builtins.float spot_price_limit: (Float) Sets the maximum hourly instance price.
+        :param _builtins.str spot_strategy: (String) The spot strategy for a Pay-As-You-Go instance.
         :param Sequence['GetEcsLaunchTemplatesTemplateSystemDiskArgs'] system_disks: The System Disk.
         :param Mapping[str, _builtins.str] template_tags: The tags of the launch template.
-        :param _builtins.str user_data: The user data of the instance.
-        :param _builtins.str version_description: The Version Description.
-        :param _builtins.str vpc_id: VpcId.
-        :param _builtins.str vswitch_id: The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
-        :param _builtins.str zone_id: The Zone Id.
+        :param _builtins.str user_data: (String) The user data of the instance.
+        :param _builtins.str version_description: (String) The Version Description.
+        :param _builtins.str vpc_id: (String) VpcId.
+        :param _builtins.str vswitch_id: (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+        :param _builtins.str zone_id: (String) The Zone Id.
         """
         pulumi.set(__self__, "auto_release_time", auto_release_time)
         pulumi.set(__self__, "created_by", created_by)
@@ -6276,7 +7383,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="autoReleaseTime")
     def auto_release_time(self) -> _builtins.str:
         """
-        The automatic release time of the instance.
+        (String) The automatic release time of the instance.
         """
         return pulumi.get(self, "auto_release_time")
 
@@ -6284,7 +7391,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="createdBy")
     def created_by(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account that created the launch template.
+        (String) The ID of the Alibaba Cloud account that created the launch template.
         """
         return pulumi.get(self, "created_by")
 
@@ -6300,7 +7407,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="defaultVersionNumber")
     def default_version_number(self) -> _builtins.int:
         """
-        The default version number of the launch template.
+        (Int) The default version number of the launch template.
         """
         return pulumi.get(self, "default_version_number")
 
@@ -6308,7 +7415,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="deploymentSetId")
     def deployment_set_id(self) -> _builtins.str:
         """
-        The ID of the deployment set.
+        (String) The ID of the deployment set.
         """
         return pulumi.get(self, "deployment_set_id")
 
@@ -6316,7 +7423,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        System disk description.
+        (String) System disk description.
         """
         return pulumi.get(self, "description")
 
@@ -6324,7 +7431,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="enableVmOsConfig")
     def enable_vm_os_config(self) -> _builtins.bool:
         """
-        Indicates whether the operating system configuration of the instance is enabled.
+        (Bool) Indicates whether the operating system configuration of the instance is enabled.
         """
         return pulumi.get(self, "enable_vm_os_config")
 
@@ -6332,7 +7439,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="hostName")
     def host_name(self) -> _builtins.str:
         """
-        The hostname of the instance.
+        (String) The hostname of the instance.
         """
         return pulumi.get(self, "host_name")
 
@@ -6340,7 +7447,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="httpEndpoint")
     def http_endpoint(self) -> _builtins.str:
         """
-        Whether to enable access to instance metadata.
+        (String) Whether to enable access to instance metadata.
         """
         return pulumi.get(self, "http_endpoint")
 
@@ -6348,7 +7455,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="httpPutResponseHopLimit")
     def http_put_response_hop_limit(self) -> _builtins.int:
         """
-        The HTTP PUT response hop limit required for instance metadata requests.
+        (Int) The HTTP PUT response hop limit required for instance metadata requests.
         """
         return pulumi.get(self, "http_put_response_hop_limit")
 
@@ -6356,7 +7463,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="httpTokens")
     def http_tokens(self) -> _builtins.str:
         """
-        Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+        (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -6364,7 +7471,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Launch Template.
+        (String) The ID of the Launch Template.
         """
         return pulumi.get(self, "id")
 
@@ -6372,7 +7479,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The ID of the image.
+        (String) The ID of the image.
         """
         return pulumi.get(self, "image_id")
 
@@ -6380,7 +7487,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="imageOwnerAlias")
     def image_owner_alias(self) -> _builtins.str:
         """
-        The source of the image.
+        (String) The source of the image.
         """
         return pulumi.get(self, "image_owner_alias")
 
@@ -6388,7 +7495,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
         """
-        The billing method of the instance.
+        (String) The billing method of the instance.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -6396,7 +7503,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the instance.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -6404,7 +7511,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of the instance.
+        (String) The instance type of the instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -6412,7 +7519,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The billing method for network usage.
+        (String) The billing method for network usage.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -6420,7 +7527,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="internetMaxBandwidthIn")
     def internet_max_bandwidth_in(self) -> _builtins.int:
         """
-        The maximum inbound public bandwidth.
+        (Int) The maximum inbound public bandwidth.
         """
         return pulumi.get(self, "internet_max_bandwidth_in")
 
@@ -6428,7 +7535,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> _builtins.int:
         """
-        The maximum outbound public bandwidth.
+        (Int) The maximum outbound public bandwidth.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -6436,7 +7543,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="ioOptimized")
     def io_optimized(self) -> _builtins.str:
         """
-        Indicates whether the instance is I/O optimized.
+        (String) Indicates whether the instance is I/O optimized.
         """
         return pulumi.get(self, "io_optimized")
 
@@ -6444,7 +7551,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> _builtins.str:
         """
-        The name of the key pair.
+        (String) The name of the key pair.
         """
         return pulumi.get(self, "key_pair_name")
 
@@ -6452,7 +7559,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="latestVersionNumber")
     def latest_version_number(self) -> _builtins.int:
         """
-        The latest version number of the launch template.
+        (Int) The latest version number of the launch template.
         """
         return pulumi.get(self, "latest_version_number")
 
@@ -6460,7 +7567,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="launchTemplateId")
     def launch_template_id(self) -> _builtins.str:
         """
-        The ID of the Launch Template.
+        (String) The ID of the Launch Template.
         """
         return pulumi.get(self, "launch_template_id")
 
@@ -6476,7 +7583,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        The time when a version was added to or deleted from the launch template.
+        (String) The time when a version was added to or deleted from the launch template.
         """
         return pulumi.get(self, "modified_time")
 
@@ -6492,7 +7599,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        Network type of the instance.
+        (String) Network type of the instance.
         """
         return pulumi.get(self, "network_type")
 
@@ -6500,7 +7607,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="passwordInherit")
     def password_inherit(self) -> _builtins.bool:
         """
-        Whether to use the password preset by the mirror.
+        (Bool) Whether to use the password preset by the mirror.
         """
         return pulumi.get(self, "password_inherit")
 
@@ -6508,7 +7615,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        The subscription period of the instance.
+        (Int) The subscription period of the instance.
         """
         return pulumi.get(self, "period")
 
@@ -6516,7 +7623,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="privateIpAddress")
     def private_ip_address(self) -> _builtins.str:
         """
-        The private IP address of the instance.
+        (String) The private IP address of the instance.
         """
         return pulumi.get(self, "private_ip_address")
 
@@ -6524,7 +7631,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="ramRoleName")
     def ram_role_name(self) -> _builtins.str:
         """
-        The RAM role name of the instance.
+        (String) The RAM role name of the instance.
         """
         return pulumi.get(self, "ram_role_name")
 
@@ -6532,7 +7639,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+        (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -6540,7 +7647,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="securityEnhancementStrategy")
     def security_enhancement_strategy(self) -> _builtins.str:
         """
-        Whether or not to activate the security enhancement feature and install network security software free of charge.
+        (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
         """
         return pulumi.get(self, "security_enhancement_strategy")
 
@@ -6548,7 +7655,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The security group ID must be one in the same VPC.
+        (String) The security group ID must be one in the same VPC.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -6556,7 +7663,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
         """
-        The security group IDs.
+        (List) The security group IDs.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -6564,7 +7671,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="spotDuration")
     def spot_duration(self) -> _builtins.str:
         """
-        The protection period of the preemptible instance.
+        (String) The protection period of the preemptible instance.
         """
         return pulumi.get(self, "spot_duration")
 
@@ -6572,7 +7679,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> _builtins.float:
         """
-        Sets the maximum hourly instance price.
+        (Float) Sets the maximum hourly instance price.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -6580,7 +7687,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> _builtins.str:
         """
-        The spot strategy for a Pay-As-You-Go instance.
+        (String) The spot strategy for a Pay-As-You-Go instance.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -6604,7 +7711,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="userData")
     def user_data(self) -> _builtins.str:
         """
-        The user data of the instance.
+        (String) The user data of the instance.
         """
         return pulumi.get(self, "user_data")
 
@@ -6612,7 +7719,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="versionDescription")
     def version_description(self) -> _builtins.str:
         """
-        The Version Description.
+        (String) The Version Description.
         """
         return pulumi.get(self, "version_description")
 
@@ -6620,7 +7727,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        VpcId.
+        (String) VpcId.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -6628,7 +7735,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+        (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -6636,7 +7743,7 @@ class GetEcsLaunchTemplatesTemplateResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The Zone Id.
+        (String) The Zone Id.
         """
         return pulumi.get(self, "zone_id")
 
@@ -6653,14 +7760,14 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
                  size: _builtins.int,
                  snapshot_id: _builtins.str):
         """
-        :param _builtins.str category: The category of the system disk.
-        :param _builtins.bool delete_with_instance: Specifies whether to release the system disk when the instance is released.
-        :param _builtins.str description: System disk description.
-        :param _builtins.bool encrypted: Encrypted the data in this disk.
-        :param _builtins.str name: System disk name.
-        :param _builtins.str performance_level: The performance level of the ESSD used as the system disk.
-        :param _builtins.int size: Size of the system disk, measured in GB.
-        :param _builtins.str snapshot_id: The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+        :param _builtins.str category: (String) The category of the system disk.
+        :param _builtins.bool delete_with_instance: (Bool) Specifies whether to release the system disk when the instance is released.
+        :param _builtins.str description: (String) System disk description.
+        :param _builtins.bool encrypted: (Bool) Encrypted the data in this disk.
+        :param _builtins.str name: (String) System disk name.
+        :param _builtins.str performance_level: (String) The performance level of the ESSD used as the system disk.
+        :param _builtins.int size: (Int) Size of the system disk, measured in GB.
+        :param _builtins.str snapshot_id: (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "delete_with_instance", delete_with_instance)
@@ -6675,7 +7782,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The category of the system disk.
+        (String) The category of the system disk.
         """
         return pulumi.get(self, "category")
 
@@ -6683,7 +7790,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> _builtins.bool:
         """
-        Specifies whether to release the system disk when the instance is released.
+        (Bool) Specifies whether to release the system disk when the instance is released.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -6691,7 +7798,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        System disk description.
+        (String) System disk description.
         """
         return pulumi.get(self, "description")
 
@@ -6699,7 +7806,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter
     def encrypted(self) -> _builtins.bool:
         """
-        Encrypted the data in this disk.
+        (Bool) Encrypted the data in this disk.
         """
         return pulumi.get(self, "encrypted")
 
@@ -6707,7 +7814,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        System disk name.
+        (String) System disk name.
         """
         return pulumi.get(self, "name")
 
@@ -6715,7 +7822,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
         """
-        The performance level of the ESSD used as the system disk.
+        (String) The performance level of the ESSD used as the system disk.
         """
         return pulumi.get(self, "performance_level")
 
@@ -6723,7 +7830,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        Size of the system disk, measured in GB.
+        (Int) Size of the system disk, measured in GB.
         """
         return pulumi.get(self, "size")
 
@@ -6731,7 +7838,7 @@ class GetEcsLaunchTemplatesTemplateDataDiskResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+        (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -6745,11 +7852,11 @@ class GetEcsLaunchTemplatesTemplateNetworkInterfaceResult(dict):
                  security_group_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str description: System disk description.
-        :param _builtins.str name: System disk name.
-        :param _builtins.str primary_ip: The primary private IP address of the ENI.
-        :param _builtins.str security_group_id: The security group ID must be one in the same VPC.
-        :param _builtins.str vswitch_id: The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+        :param _builtins.str description: (String) System disk description.
+        :param _builtins.str name: (String) System disk name.
+        :param _builtins.str primary_ip: (String) The primary private IP address of the ENI.
+        :param _builtins.str security_group_id: (String) The security group ID must be one in the same VPC.
+        :param _builtins.str vswitch_id: (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "name", name)
@@ -6761,7 +7868,7 @@ class GetEcsLaunchTemplatesTemplateNetworkInterfaceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        System disk description.
+        (String) System disk description.
         """
         return pulumi.get(self, "description")
 
@@ -6769,7 +7876,7 @@ class GetEcsLaunchTemplatesTemplateNetworkInterfaceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        System disk name.
+        (String) System disk name.
         """
         return pulumi.get(self, "name")
 
@@ -6777,7 +7884,7 @@ class GetEcsLaunchTemplatesTemplateNetworkInterfaceResult(dict):
     @pulumi.getter(name="primaryIp")
     def primary_ip(self) -> _builtins.str:
         """
-        The primary private IP address of the ENI.
+        (String) The primary private IP address of the ENI.
         """
         return pulumi.get(self, "primary_ip")
 
@@ -6785,7 +7892,7 @@ class GetEcsLaunchTemplatesTemplateNetworkInterfaceResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The security group ID must be one in the same VPC.
+        (String) The security group ID must be one in the same VPC.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -6793,7 +7900,7 @@ class GetEcsLaunchTemplatesTemplateNetworkInterfaceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+        (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -6809,13 +7916,13 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
                  performance_level: _builtins.str,
                  size: _builtins.int):
         """
-        :param _builtins.str category: The category of the system disk.
-        :param _builtins.bool delete_with_instance: Specifies whether to release the system disk when the instance is released.
-        :param _builtins.str description: System disk description.
-        :param _builtins.str iops: The Iops.
-        :param _builtins.str name: System disk name.
-        :param _builtins.str performance_level: The performance level of the ESSD used as the system disk.
-        :param _builtins.int size: Size of the system disk, measured in GB.
+        :param _builtins.str category: (String) The category of the system disk.
+        :param _builtins.bool delete_with_instance: (Bool) Specifies whether to release the system disk when the instance is released.
+        :param _builtins.str description: (String) System disk description.
+        :param _builtins.str iops: (String) The Iops.
+        :param _builtins.str name: (String) System disk name.
+        :param _builtins.str performance_level: (String) The performance level of the ESSD used as the system disk.
+        :param _builtins.int size: (Int) Size of the system disk, measured in GB.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "delete_with_instance", delete_with_instance)
@@ -6829,7 +7936,7 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The category of the system disk.
+        (String) The category of the system disk.
         """
         return pulumi.get(self, "category")
 
@@ -6837,7 +7944,7 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> _builtins.bool:
         """
-        Specifies whether to release the system disk when the instance is released.
+        (Bool) Specifies whether to release the system disk when the instance is released.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -6845,7 +7952,7 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        System disk description.
+        (String) System disk description.
         """
         return pulumi.get(self, "description")
 
@@ -6853,7 +7960,7 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
     @pulumi.getter
     def iops(self) -> _builtins.str:
         """
-        The Iops.
+        (String) The Iops.
         """
         return pulumi.get(self, "iops")
 
@@ -6861,7 +7968,7 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        System disk name.
+        (String) System disk name.
         """
         return pulumi.get(self, "name")
 
@@ -6869,7 +7976,7 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> _builtins.str:
         """
-        The performance level of the ESSD used as the system disk.
+        (String) The performance level of the ESSD used as the system disk.
         """
         return pulumi.get(self, "performance_level")
 
@@ -6877,7 +7984,7 @@ class GetEcsLaunchTemplatesTemplateSystemDiskResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        Size of the system disk, measured in GB.
+        (Int) Size of the system disk, measured in GB.
         """
         return pulumi.get(self, "size")
 
@@ -6893,13 +8000,13 @@ class GetEcsNetworkInterfacePermissionsPermissionResult(dict):
                  service_name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_id: Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
-        :param _builtins.str id: The ID of the Network Interface Permission.
+        :param _builtins.str account_id: (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+        :param _builtins.str id: (String) The ID of the Network Interface Permission.
         :param _builtins.str network_interface_id: The ID of the network interface.
-        :param _builtins.str network_interface_permission_id: The ID of the Network Interface Permissions.
-        :param _builtins.str permission: The permissions of the Network Interface.
-        :param _builtins.str service_name: Alibaba Cloud service name.
-        :param _builtins.str status: The Status of the Network Interface Permissions.
+        :param _builtins.str network_interface_permission_id: (String) The ID of the Network Interface Permissions.
+        :param _builtins.str permission: (String) The permissions of the Network Interface.
+        :param _builtins.str service_name: (String) Alibaba Cloud service name.
+        :param _builtins.str status: The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "id", id)
@@ -6913,7 +8020,7 @@ class GetEcsNetworkInterfacePermissionsPermissionResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+        (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
         """
         return pulumi.get(self, "account_id")
 
@@ -6921,7 +8028,7 @@ class GetEcsNetworkInterfacePermissionsPermissionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Network Interface Permission.
+        (String) The ID of the Network Interface Permission.
         """
         return pulumi.get(self, "id")
 
@@ -6937,7 +8044,7 @@ class GetEcsNetworkInterfacePermissionsPermissionResult(dict):
     @pulumi.getter(name="networkInterfacePermissionId")
     def network_interface_permission_id(self) -> _builtins.str:
         """
-        The ID of the Network Interface Permissions.
+        (String) The ID of the Network Interface Permissions.
         """
         return pulumi.get(self, "network_interface_permission_id")
 
@@ -6945,7 +8052,7 @@ class GetEcsNetworkInterfacePermissionsPermissionResult(dict):
     @pulumi.getter
     def permission(self) -> _builtins.str:
         """
-        The permissions of the Network Interface.
+        (String) The permissions of the Network Interface.
         """
         return pulumi.get(self, "permission")
 
@@ -6953,7 +8060,7 @@ class GetEcsNetworkInterfacePermissionsPermissionResult(dict):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> _builtins.str:
         """
-        Alibaba Cloud service name.
+        (String) Alibaba Cloud service name.
         """
         return pulumi.get(self, "service_name")
 
@@ -6961,7 +8068,7 @@ class GetEcsNetworkInterfacePermissionsPermissionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The Status of the Network Interface Permissions.
+        The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
         """
         return pulumi.get(self, "status")
 
@@ -6998,34 +8105,34 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param Sequence['GetEcsNetworkInterfacesInterfaceAssociatedPublicIpArgs'] associated_public_ips: The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
-        :param _builtins.str creation_time: The creation time.
-        :param _builtins.str description: The description of the ENI.
-        :param _builtins.str id: The ID of the Network Interface.
+        :param Sequence['GetEcsNetworkInterfacesInterfaceAssociatedPublicIpArgs'] associated_public_ips: (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
+        :param _builtins.str creation_time: (String) The creation time.
+        :param _builtins.str description: (String) The description of the ENI.
+        :param _builtins.str id: (String) The ID of the Network Interface.
         :param _builtins.str instance_id: The instance id.
-        :param Sequence[_builtins.str] ipv6_sets: A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
-        :param _builtins.str mac: The MAC address of the ENI.
+        :param Sequence[_builtins.str] ipv6_sets: (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
+        :param _builtins.str mac: (String) The MAC address of the ENI.
         :param _builtins.str name: Field `name` has been deprecated from provider version 1.123.1. New field `network_interface_name` instead
-        :param _builtins.str network_interface_id: The network interface id.
+        :param _builtins.str network_interface_id: (String) The network interface id.
         :param _builtins.str network_interface_name: The network interface name.
-        :param _builtins.str network_interface_traffic_mode: The communication mode of the elastic network card.
-        :param _builtins.str owner_id: The ID of the account to which the ENIC belongs.
+        :param _builtins.str network_interface_traffic_mode: (String) The communication mode of the elastic network card.
+        :param _builtins.str owner_id: (String) The ID of the account to which the ENIC belongs.
         :param _builtins.str primary_ip_address: The primary private IP address of the ENI.
         :param _builtins.str private_ip: Field `private_ip` has been deprecated from provider version 1.123.1. New field `primary_ip_address` instead
-        :param Sequence[_builtins.str] private_ip_addresses: A list of secondary private IP address that is assigned to the ENI.
-        :param Sequence[_builtins.str] private_ips: A list of secondary private IP address that is assigned to the ENI.
-        :param _builtins.int queue_number: Number of network card queues.
+        :param Sequence[_builtins.str] private_ip_addresses: (List) A list of secondary private IP address that is assigned to the ENI.
+        :param Sequence[_builtins.str] private_ips: (List) A list of secondary private IP address that is assigned to the ENI.
+        :param _builtins.int queue_number: (Int) Number of network card queues.
         :param _builtins.str resource_group_id: The resource group id.
-        :param Sequence[_builtins.str] security_group_ids: The security group ids.
-        :param Sequence[_builtins.str] security_groups: The security groups.
-        :param _builtins.int service_id: The service id.
+        :param Sequence[_builtins.str] security_group_ids: (List) The security group ids.
+        :param Sequence[_builtins.str] security_groups: (List) The security groups.
+        :param _builtins.int service_id: (Int) The service id.
         :param _builtins.bool service_managed: Whether the user of the elastic network card is a cloud product or a virtual vendor.
         :param _builtins.str status: The status of ENI. Valid Values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to ENIs.
         :param _builtins.str type: The type of ENI. Valid Values: `Primary`, `Secondary`.
         :param _builtins.str vpc_id: The vpc id.
         :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone id.
+        :param _builtins.str zone_id: (String) The zone id.
         """
         pulumi.set(__self__, "associated_public_ips", associated_public_ips)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -7060,7 +8167,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="associatedPublicIps")
     def associated_public_ips(self) -> Sequence['outputs.GetEcsNetworkInterfacesInterfaceAssociatedPublicIpResult']:
         """
-        The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
+        (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
         """
         return pulumi.get(self, "associated_public_ips")
 
@@ -7068,7 +8175,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -7076,7 +8183,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the ENI.
+        (String) The description of the ENI.
         """
         return pulumi.get(self, "description")
 
@@ -7084,7 +8191,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Network Interface.
+        (String) The ID of the Network Interface.
         """
         return pulumi.get(self, "id")
 
@@ -7100,7 +8207,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="ipv6Sets")
     def ipv6_sets(self) -> Sequence[_builtins.str]:
         """
-        A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
+        (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
         """
         return pulumi.get(self, "ipv6_sets")
 
@@ -7108,7 +8215,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter
     def mac(self) -> _builtins.str:
         """
-        The MAC address of the ENI.
+        (String) The MAC address of the ENI.
         """
         return pulumi.get(self, "mac")
 
@@ -7124,7 +8231,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> _builtins.str:
         """
-        The network interface id.
+        (String) The network interface id.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -7140,7 +8247,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="networkInterfaceTrafficMode")
     def network_interface_traffic_mode(self) -> _builtins.str:
         """
-        The communication mode of the elastic network card.
+        (String) The communication mode of the elastic network card.
         """
         return pulumi.get(self, "network_interface_traffic_mode")
 
@@ -7148,7 +8255,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
         """
-        The ID of the account to which the ENIC belongs.
+        (String) The ID of the account to which the ENIC belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -7172,7 +8279,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="privateIpAddresses")
     def private_ip_addresses(self) -> Sequence[_builtins.str]:
         """
-        A list of secondary private IP address that is assigned to the ENI.
+        (List) A list of secondary private IP address that is assigned to the ENI.
         """
         return pulumi.get(self, "private_ip_addresses")
 
@@ -7180,7 +8287,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Sequence[_builtins.str]:
         """
-        A list of secondary private IP address that is assigned to the ENI.
+        (List) A list of secondary private IP address that is assigned to the ENI.
         """
         return pulumi.get(self, "private_ips")
 
@@ -7188,7 +8295,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="queueNumber")
     def queue_number(self) -> _builtins.int:
         """
-        Number of network card queues.
+        (Int) Number of network card queues.
         """
         return pulumi.get(self, "queue_number")
 
@@ -7204,7 +8311,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
         """
-        The security group ids.
+        (List) The security group ids.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -7212,7 +8319,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="securityGroups")
     def security_groups(self) -> Sequence[_builtins.str]:
         """
-        The security groups.
+        (List) The security groups.
         """
         return pulumi.get(self, "security_groups")
 
@@ -7220,7 +8327,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.int:
         """
-        The service id.
+        (Int) The service id.
         """
         return pulumi.get(self, "service_id")
 
@@ -7276,7 +8383,7 @@ class GetEcsNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone id.
+        (String) The zone id.
         """
         return pulumi.get(self, "zone_id")
 
@@ -7286,7 +8393,7 @@ class GetEcsNetworkInterfacesInterfaceAssociatedPublicIpResult(dict):
     def __init__(__self__, *,
                  public_ip_address: _builtins.str):
         """
-        :param _builtins.str public_ip_address: The EIP of the ENI.
+        :param _builtins.str public_ip_address: (String) The EIP of the ENI.
         """
         pulumi.set(__self__, "public_ip_address", public_ip_address)
 
@@ -7294,7 +8401,7 @@ class GetEcsNetworkInterfacesInterfaceAssociatedPublicIpResult(dict):
     @pulumi.getter(name="publicIpAddress")
     def public_ip_address(self) -> _builtins.str:
         """
-        The EIP of the ENI.
+        (String) The EIP of the ENI.
         """
         return pulumi.get(self, "public_ip_address")
 
@@ -7312,14 +8419,15 @@ class GetEcsPrefixListsListResult(dict):
                  prefix_list_id: _builtins.str,
                  prefix_list_name: _builtins.str):
         """
-        :param _builtins.str address_family: The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
-        :param _builtins.int association_count: The amount of associated resources.
-        :param _builtins.str create_time: The time when the prefix list was created.
-        :param _builtins.str description: The description of the prefix list.
-        :param _builtins.str id: The ID of the prefix list.
-        :param _builtins.int max_entries: The maximum number of entries that the prefix list supports.
-        :param _builtins.str prefix_list_id: The ID of the prefix list.
-        :param _builtins.str prefix_list_name: The name of the prefix list.
+        :param _builtins.str address_family: The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
+        :param _builtins.int association_count: (Int) The amount of associated resources.
+        :param _builtins.str create_time: (String) The time when the prefix list was created.
+        :param _builtins.str description: (String) The description of the entry.
+        :param Sequence['GetEcsPrefixListsListEntryArgs'] entries: The entries of the prefix list.
+        :param _builtins.str id: (String) The ID of the prefix list.
+        :param _builtins.int max_entries: (Int) The maximum number of entries that the prefix list supports.
+        :param _builtins.str prefix_list_id: (String) The ID of the prefix list.
+        :param _builtins.str prefix_list_name: (String) The name of the prefix list.
         """
         pulumi.set(__self__, "address_family", address_family)
         pulumi.set(__self__, "association_count", association_count)
@@ -7335,7 +8443,7 @@ class GetEcsPrefixListsListResult(dict):
     @pulumi.getter(name="addressFamily")
     def address_family(self) -> _builtins.str:
         """
-        The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
+        The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
         """
         return pulumi.get(self, "address_family")
 
@@ -7343,7 +8451,7 @@ class GetEcsPrefixListsListResult(dict):
     @pulumi.getter(name="associationCount")
     def association_count(self) -> _builtins.int:
         """
-        The amount of associated resources.
+        (Int) The amount of associated resources.
         """
         return pulumi.get(self, "association_count")
 
@@ -7351,7 +8459,7 @@ class GetEcsPrefixListsListResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the prefix list was created.
+        (String) The time when the prefix list was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -7359,20 +8467,23 @@ class GetEcsPrefixListsListResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the prefix list.
+        (String) The description of the entry.
         """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetEcsPrefixListsListEntryResult']:
+        """
+        The entries of the prefix list.
+        """
         return pulumi.get(self, "entries")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the prefix list.
+        (String) The ID of the prefix list.
         """
         return pulumi.get(self, "id")
 
@@ -7380,7 +8491,7 @@ class GetEcsPrefixListsListResult(dict):
     @pulumi.getter(name="maxEntries")
     def max_entries(self) -> _builtins.int:
         """
-        The maximum number of entries that the prefix list supports.
+        (Int) The maximum number of entries that the prefix list supports.
         """
         return pulumi.get(self, "max_entries")
 
@@ -7388,7 +8499,7 @@ class GetEcsPrefixListsListResult(dict):
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> _builtins.str:
         """
-        The ID of the prefix list.
+        (String) The ID of the prefix list.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -7396,7 +8507,7 @@ class GetEcsPrefixListsListResult(dict):
     @pulumi.getter(name="prefixListName")
     def prefix_list_name(self) -> _builtins.str:
         """
-        The name of the prefix list.
+        (String) The name of the prefix list.
         """
         return pulumi.get(self, "prefix_list_name")
 
@@ -7407,7 +8518,8 @@ class GetEcsPrefixListsListEntryResult(dict):
                  cidr: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str description: The description of the prefix list.
+        :param _builtins.str cidr: (String) The CIDR block of the entry.
+        :param _builtins.str description: (String) The description of the entry.
         """
         pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "description", description)
@@ -7415,13 +8527,16 @@ class GetEcsPrefixListsListEntryResult(dict):
     @_builtins.property
     @pulumi.getter
     def cidr(self) -> _builtins.str:
+        """
+        (String) The CIDR block of the entry.
+        """
         return pulumi.get(self, "cidr")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the prefix list.
+        (String) The description of the entry.
         """
         return pulumi.get(self, "description")
 
@@ -7438,14 +8553,14 @@ class GetEcsSnapshotGroupsGroupResult(dict):
                  status: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str description: The description of the snapshot-consistent group.
-        :param _builtins.str id: The ID of the Snapshot Group.
+        :param _builtins.str description: (String) The description of the snapshot-consistent group.
+        :param _builtins.str id: (String) The ID of the Snapshot Group.
         :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str resource_group_id: The ID of the resource group to which the snapshot consistency group belongs.
-        :param _builtins.str snapshot_group_id: The first ID of the resource.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group to which the snapshot consistency group belongs.
+        :param _builtins.str snapshot_group_id: (String) The first ID of the resource.
         :param _builtins.str snapshot_group_name: The name of the snapshot-consistent group.
-        :param _builtins.str status: The status of the resource.
-        :param Mapping[str, _builtins.str] tags: List of label key-value pairs.
+        :param _builtins.str status: The state of snapshot-consistent group. Valid Values: `accomplished`, `failed` and `progressing`.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the snapshot group.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -7461,7 +8576,7 @@ class GetEcsSnapshotGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the snapshot-consistent group.
+        (String) The description of the snapshot-consistent group.
         """
         return pulumi.get(self, "description")
 
@@ -7469,7 +8584,7 @@ class GetEcsSnapshotGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snapshot Group.
+        (String) The ID of the Snapshot Group.
         """
         return pulumi.get(self, "id")
 
@@ -7485,7 +8600,7 @@ class GetEcsSnapshotGroupsGroupResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group to which the snapshot consistency group belongs.
+        (String) The ID of the resource group to which the snapshot consistency group belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -7493,7 +8608,7 @@ class GetEcsSnapshotGroupsGroupResult(dict):
     @pulumi.getter(name="snapshotGroupId")
     def snapshot_group_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "snapshot_group_id")
 
@@ -7509,7 +8624,7 @@ class GetEcsSnapshotGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The state of snapshot-consistent group. Valid Values: `accomplished`, `failed` and `progressing`.
         """
         return pulumi.get(self, "status")
 
@@ -7517,7 +8632,7 @@ class GetEcsSnapshotGroupsGroupResult(dict):
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        List of label key-value pairs.
+        A mapping of tags to assign to the snapshot group.
         """
         return pulumi.get(self, "tags")
 
@@ -7553,27 +8668,27 @@ class GetEcsSnapshotsSnapshotResult(dict):
                  usage: _builtins.str):
         """
         :param _builtins.str category: The category of the snapshot. Valid Values: `flash` and `standard`.
-        :param _builtins.str creation_time: The time when the snapshot was created.
-        :param _builtins.str description: The description of the snapshot.
-        :param _builtins.str disk_id: The ID of the source disk.
+        :param _builtins.str creation_time: (String) The time when the snapshot was created.
+        :param _builtins.str description: (String) The description of the snapshot.
+        :param _builtins.str disk_id: (String) The ID of the source disk.
         :param _builtins.bool encrypted: Specifies whether the snapshot is encrypted.
-        :param _builtins.str id: The ID of the Snapshot.
-        :param _builtins.bool instant_access: Indicates whether the instant access feature is enabled.
-        :param _builtins.int instant_access_retention_days: Indicates the validity period of the instant access feature.
-        :param _builtins.str name: The name of the snapshot.
-        :param _builtins.str product_code: The product code of the Alibaba Cloud Marketplace image.
-        :param _builtins.str progress: The progress of the snapshot creation task.
-        :param _builtins.int remain_time: The amount of remaining time required to create the snapshot.
+        :param _builtins.str id: (String) The ID of the Snapshot.
+        :param _builtins.bool instant_access: (Bool) Indicates whether the instant access feature is enabled.
+        :param _builtins.int instant_access_retention_days: (Int) Indicates the validity period of the instant access feature.
+        :param _builtins.str name: (String) The name of the snapshot.
+        :param _builtins.str product_code: (String) The product code of the Alibaba Cloud Marketplace image.
+        :param _builtins.str progress: (String) The progress of the snapshot creation task.
+        :param _builtins.int remain_time: (Int) The amount of remaining time required to create the snapshot.
         :param _builtins.str resource_group_id: The resource group id.
-        :param _builtins.int retention_days: The retention period of the automatic snapshot.
-        :param _builtins.str snapshot_id: The ID of the snapshot.
+        :param _builtins.int retention_days: (Int) The retention period of the automatic snapshot.
+        :param _builtins.str snapshot_id: (String) The ID of the snapshot.
         :param _builtins.str snapshot_name: The name of the snapshot.
-        :param _builtins.str snapshot_sn: The serial number of the snapshot.
+        :param _builtins.str snapshot_sn: (String) The serial number of the snapshot.
         :param _builtins.str snapshot_type: The type of the snapshot. Valid Values: `auto`, `user` and `all`. Default to: `all`.
-        :param _builtins.str source_disk_id: The ID of the source disk.
-        :param _builtins.str source_disk_size: The capacity of the source disk.
+        :param _builtins.str source_disk_id: (String) The ID of the source disk.
+        :param _builtins.str source_disk_size: (String) The capacity of the source disk.
         :param _builtins.str source_disk_type: The type of the disk for which the snapshot was created. Valid Values: `System`, `Data`.
-        :param _builtins.str source_storage_type: The category of the source disk.
+        :param _builtins.str source_storage_type: (String) The category of the source disk.
         :param _builtins.str status: The status of the snapshot. Valid Values: `accomplished`, `failed`, `progressing` and `all`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the snapshot.
         :param _builtins.str type: The type of the snapshot. Valid Values: `auto`, `user` and `all`. Default to: `all`.
@@ -7618,7 +8733,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        The time when the snapshot was created.
+        (String) The time when the snapshot was created.
         """
         return pulumi.get(self, "creation_time")
 
@@ -7626,7 +8741,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the snapshot.
+        (String) The description of the snapshot.
         """
         return pulumi.get(self, "description")
 
@@ -7634,7 +8749,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The ID of the source disk.
+        (String) The ID of the source disk.
         """
         return pulumi.get(self, "disk_id")
 
@@ -7650,7 +8765,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snapshot.
+        (String) The ID of the Snapshot.
         """
         return pulumi.get(self, "id")
 
@@ -7658,7 +8773,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="instantAccess")
     def instant_access(self) -> _builtins.bool:
         """
-        Indicates whether the instant access feature is enabled.
+        (Bool) Indicates whether the instant access feature is enabled.
         """
         return pulumi.get(self, "instant_access")
 
@@ -7666,7 +8781,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="instantAccessRetentionDays")
     def instant_access_retention_days(self) -> _builtins.int:
         """
-        Indicates the validity period of the instant access feature.
+        (Int) Indicates the validity period of the instant access feature.
         """
         return pulumi.get(self, "instant_access_retention_days")
 
@@ -7674,7 +8789,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the snapshot.
+        (String) The name of the snapshot.
         """
         return pulumi.get(self, "name")
 
@@ -7682,7 +8797,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
         """
-        The product code of the Alibaba Cloud Marketplace image.
+        (String) The product code of the Alibaba Cloud Marketplace image.
         """
         return pulumi.get(self, "product_code")
 
@@ -7690,7 +8805,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        The progress of the snapshot creation task.
+        (String) The progress of the snapshot creation task.
         """
         return pulumi.get(self, "progress")
 
@@ -7698,7 +8813,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="remainTime")
     def remain_time(self) -> _builtins.int:
         """
-        The amount of remaining time required to create the snapshot.
+        (Int) The amount of remaining time required to create the snapshot.
         """
         return pulumi.get(self, "remain_time")
 
@@ -7714,7 +8829,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        The retention period of the automatic snapshot.
+        (Int) The retention period of the automatic snapshot.
         """
         return pulumi.get(self, "retention_days")
 
@@ -7722,7 +8837,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
         """
-        The ID of the snapshot.
+        (String) The ID of the snapshot.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -7738,7 +8853,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="snapshotSn")
     def snapshot_sn(self) -> _builtins.str:
         """
-        The serial number of the snapshot.
+        (String) The serial number of the snapshot.
         """
         return pulumi.get(self, "snapshot_sn")
 
@@ -7754,7 +8869,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceDiskId")
     def source_disk_id(self) -> _builtins.str:
         """
-        The ID of the source disk.
+        (String) The ID of the source disk.
         """
         return pulumi.get(self, "source_disk_id")
 
@@ -7762,7 +8877,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceDiskSize")
     def source_disk_size(self) -> _builtins.str:
         """
-        The capacity of the source disk.
+        (String) The capacity of the source disk.
         """
         return pulumi.get(self, "source_disk_size")
 
@@ -7778,7 +8893,7 @@ class GetEcsSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceStorageType")
     def source_storage_type(self) -> _builtins.str:
         """
-        The category of the source disk.
+        (String) The category of the source disk.
         """
         return pulumi.get(self, "source_storage_type")
 
@@ -7829,16 +8944,16 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
                  storage_capacity_unit_id: _builtins.str,
                  storage_capacity_unit_name: _builtins.str):
         """
-        :param _builtins.str allocation_status: When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
-        :param _builtins.int capacity: The capacity of the Storage Capacity Unit.
-        :param _builtins.str create_time: The time when the Storage Capacity Unit was created.
-        :param _builtins.str description: The description of the Storage Capacity Unit.
-        :param _builtins.str expired_time: The time when the Storage Capacity Unit expires.
-        :param _builtins.str id: The ID of the Storage Capacity Unit.
-        :param _builtins.str start_time: The effective time of the Storage Capacity Unit.
-        :param _builtins.str status: The status of Storage Capacity Unit.
-        :param _builtins.str storage_capacity_unit_id: The ID of Storage Capacity Unit.
-        :param _builtins.str storage_capacity_unit_name: The name of the Storage Capacity Unit.
+        :param _builtins.str allocation_status: (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
+        :param _builtins.int capacity: (Int) The capacity of the Storage Capacity Unit.
+        :param _builtins.str create_time: (String) The time when the Storage Capacity Unit was created.
+        :param _builtins.str description: (String) The description of the Storage Capacity Unit.
+        :param _builtins.str expired_time: (String) The time when the Storage Capacity Unit expires.
+        :param _builtins.str id: (String) The ID of the Storage Capacity Unit.
+        :param _builtins.str start_time: (String) The effective time of the Storage Capacity Unit.
+        :param _builtins.str status: The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
+        :param _builtins.str storage_capacity_unit_id: (String) The ID of Storage Capacity Unit.
+        :param _builtins.str storage_capacity_unit_name: (String) The name of the Storage Capacity Unit.
         """
         pulumi.set(__self__, "allocation_status", allocation_status)
         pulumi.set(__self__, "capacity", capacity)
@@ -7855,7 +8970,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter(name="allocationStatus")
     def allocation_status(self) -> _builtins.str:
         """
-        When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
+        (String) When the AllocationType value is Shared, this parameter indicates the allocation status of Storage Capacity Unit. Valid values: `allocated`, `Ignored`.
         """
         return pulumi.get(self, "allocation_status")
 
@@ -7863,7 +8978,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter
     def capacity(self) -> _builtins.int:
         """
-        The capacity of the Storage Capacity Unit.
+        (Int) The capacity of the Storage Capacity Unit.
         """
         return pulumi.get(self, "capacity")
 
@@ -7871,7 +8986,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the Storage Capacity Unit was created.
+        (String) The time when the Storage Capacity Unit was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -7879,7 +8994,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Storage Capacity Unit.
+        (String) The description of the Storage Capacity Unit.
         """
         return pulumi.get(self, "description")
 
@@ -7887,7 +9002,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the Storage Capacity Unit expires.
+        (String) The time when the Storage Capacity Unit expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -7895,7 +9010,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Storage Capacity Unit.
+        (String) The ID of the Storage Capacity Unit.
         """
         return pulumi.get(self, "id")
 
@@ -7903,7 +9018,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The effective time of the Storage Capacity Unit.
+        (String) The effective time of the Storage Capacity Unit.
         """
         return pulumi.get(self, "start_time")
 
@@ -7911,7 +9026,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of Storage Capacity Unit.
+        The status of Storage Capacity Unit. Valid values: `Active`, `Creating`, `Expired`, `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -7919,7 +9034,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter(name="storageCapacityUnitId")
     def storage_capacity_unit_id(self) -> _builtins.str:
         """
-        The ID of Storage Capacity Unit.
+        (String) The ID of Storage Capacity Unit.
         """
         return pulumi.get(self, "storage_capacity_unit_id")
 
@@ -7927,7 +9042,7 @@ class GetEcsStorageCapacityUnitsUnitResult(dict):
     @pulumi.getter(name="storageCapacityUnitName")
     def storage_capacity_unit_name(self) -> _builtins.str:
         """
-        The name of the Storage Capacity Unit.
+        (String) The name of the Storage Capacity Unit.
         """
         return pulumi.get(self, "storage_capacity_unit_name")
 
@@ -7967,37 +9082,39 @@ class GetEipAddressesAddressResult(dict):
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str address_name: The name of the EIP.
-        :param _builtins.str allocation_id: The ID of the EIP.
-        :param Sequence[_builtins.str] available_regions: The ID of the region to which the EIP belongs.
-        :param _builtins.str bandwidth: The maximum bandwidth of the EIP. Unit: Mbit/s.
-        :param _builtins.str bandwidth_package_bandwidth: The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
-        :param _builtins.str bandwidth_package_id: The ID of the EIP bandwidth plan.
-        :param _builtins.str bandwidth_package_type: The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
-        :param _builtins.str create_time: The time when the EIP was created.
-        :param _builtins.bool deletion_protection: Indicates whether deletion protection is enabled.
-        :param _builtins.str description: The description of the EIP.
-        :param _builtins.str expired_time: The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
-        :param _builtins.str has_reservation_data: Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
-        :param _builtins.str hd_monitor_status: Indicates whether fine-grained monitoring is enabled for the EIP.
-        :param _builtins.str id: The ID of the Address.
-        :param _builtins.str instance_id: The ID of the instance with which the EIP is associated.
-        :param _builtins.str instance_region_id: The region ID of the associated resource.
-        :param _builtins.str instance_type: The type of the instance with which the EIP is associated.
-        :param _builtins.str internet_charge_type: The metering method of the EIP.
-        :param _builtins.str ip_address: The IP address of the EIP.
-        :param _builtins.str isp: The Internet service provider (ISP).
-        :param Sequence[_builtins.str] operation_locks: The details about the locked EIP.
-        :param _builtins.str payment_type: The billing method of the EIP.
-        :param _builtins.str reservation_active_time: The time when the renewal takes effect.
-        :param _builtins.str reservation_bandwidth: The bandwidth after the renewal takes effect.
-        :param _builtins.str reservation_internet_charge_type: The metering method of the renewal.
-        :param _builtins.str reservation_order_type: The type of the renewal order.
+        :param _builtins.str address_name: The eip name.
+        :param _builtins.str allocation_id: (String) The ID of the EIP.
+        :param Sequence[_builtins.str] available_regions: (List) The ID of the region to which the EIP belongs.
+        :param _builtins.str bandwidth: (String) The maximum bandwidth of the EIP.
+        :param _builtins.str bandwidth_package_bandwidth: (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+        :param _builtins.str bandwidth_package_id: (String) The ID of the EIP bandwidth plan.
+        :param _builtins.str bandwidth_package_type: (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+        :param _builtins.str create_time: (String) The time when the EIP was created.
+        :param _builtins.bool deletion_protection: (Bool) Indicates whether deletion protection is enabled.
+        :param _builtins.str description: (String) The description of the EIP.
+        :param _builtins.str expired_time: (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+        :param _builtins.str has_reservation_data: (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+        :param _builtins.str hd_monitor_status: (String) Indicates whether fine-grained monitoring is enabled for the EIP.
+        :param _builtins.str id: (String) The ID of the EIP.
+        :param _builtins.str instance_id: (String) The ID of the instance with which the EIP is associated.
+        :param _builtins.str instance_region_id: (String) The region ID of the associated resource.
+        :param _builtins.str instance_type: (String) The type of the instance with which the EIP is associated.
+        :param _builtins.str internet_charge_type: (String) The metering method of the EIP.
+        :param _builtins.str ip_address: The eip address.
+        :param _builtins.str isp: The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
+        :param Sequence[_builtins.str] operation_locks: (List) The details about the locked EIP.
+        :param _builtins.str payment_type: The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
+        :param _builtins.str reservation_active_time: (String) The time when the renewal takes effect.
+        :param _builtins.str reservation_bandwidth: (String) The bandwidth after the renewal takes effect.
+        :param _builtins.str reservation_internet_charge_type: (String) The metering method of the renewal.
+        :param _builtins.str reservation_order_type: (String) The type of the renewal order.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.bool second_limited: Indicates whether level-2 throttling is configured.
-        :param _builtins.str segment_instance_id: The IDs of the contiguous EIPs.
-        :param _builtins.str status: The status of the EIP.
+        :param _builtins.bool second_limited: (Bool) Indicates whether level-2 throttling is configured.
+        :param _builtins.str segment_instance_id: The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
+        :param _builtins.str status: The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
+               
+               The following arguments will be discarded. Please use new fields as soon as possible:
         """
         pulumi.set(__self__, "address_name", address_name)
         pulumi.set(__self__, "allocation_id", allocation_id)
@@ -8035,7 +9152,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="addressName")
     def address_name(self) -> _builtins.str:
         """
-        The name of the EIP.
+        The eip name.
         """
         return pulumi.get(self, "address_name")
 
@@ -8043,7 +9160,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> _builtins.str:
         """
-        The ID of the EIP.
+        (String) The ID of the EIP.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -8051,7 +9168,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="availableRegions")
     def available_regions(self) -> Sequence[_builtins.str]:
         """
-        The ID of the region to which the EIP belongs.
+        (List) The ID of the region to which the EIP belongs.
         """
         return pulumi.get(self, "available_regions")
 
@@ -8059,7 +9176,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        The maximum bandwidth of the EIP. Unit: Mbit/s.
+        (String) The maximum bandwidth of the EIP.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -8067,7 +9184,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="bandwidthPackageBandwidth")
     def bandwidth_package_bandwidth(self) -> _builtins.str:
         """
-        The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+        (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
         """
         return pulumi.get(self, "bandwidth_package_bandwidth")
 
@@ -8075,7 +9192,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> _builtins.str:
         """
-        The ID of the EIP bandwidth plan.
+        (String) The ID of the EIP bandwidth plan.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -8083,7 +9200,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="bandwidthPackageType")
     def bandwidth_package_type(self) -> _builtins.str:
         """
-        The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+        (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
         """
         return pulumi.get(self, "bandwidth_package_type")
 
@@ -8091,7 +9208,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the EIP was created.
+        (String) The time when the EIP was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -8099,7 +9216,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        Indicates whether deletion protection is enabled.
+        (Bool) Indicates whether deletion protection is enabled.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -8107,7 +9224,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the EIP.
+        (String) The description of the EIP.
         """
         return pulumi.get(self, "description")
 
@@ -8115,7 +9232,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+        (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
         """
         return pulumi.get(self, "expired_time")
 
@@ -8123,7 +9240,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> _builtins.str:
         """
-        Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+        (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
         """
         return pulumi.get(self, "has_reservation_data")
 
@@ -8131,7 +9248,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="hdMonitorStatus")
     def hd_monitor_status(self) -> _builtins.str:
         """
-        Indicates whether fine-grained monitoring is enabled for the EIP.
+        (String) Indicates whether fine-grained monitoring is enabled for the EIP.
         """
         return pulumi.get(self, "hd_monitor_status")
 
@@ -8139,7 +9256,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Address.
+        (String) The ID of the EIP.
         """
         return pulumi.get(self, "id")
 
@@ -8147,7 +9264,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance with which the EIP is associated.
+        (String) The ID of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_id")
 
@@ -8155,7 +9272,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="instanceRegionId")
     def instance_region_id(self) -> _builtins.str:
         """
-        The region ID of the associated resource.
+        (String) The region ID of the associated resource.
         """
         return pulumi.get(self, "instance_region_id")
 
@@ -8163,7 +9280,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The type of the instance with which the EIP is associated.
+        (String) The type of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_type")
 
@@ -8171,7 +9288,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The metering method of the EIP.
+        (String) The metering method of the EIP.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -8179,7 +9296,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The IP address of the EIP.
+        The eip address.
         """
         return pulumi.get(self, "ip_address")
 
@@ -8187,7 +9304,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter
     def isp(self) -> _builtins.str:
         """
-        The Internet service provider (ISP).
+        The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
         """
         return pulumi.get(self, "isp")
 
@@ -8195,7 +9312,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="operationLocks")
     def operation_locks(self) -> Sequence[_builtins.str]:
         """
-        The details about the locked EIP.
+        (List) The details about the locked EIP.
         """
         return pulumi.get(self, "operation_locks")
 
@@ -8203,7 +9320,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the EIP.
+        The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -8211,7 +9328,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> _builtins.str:
         """
-        The time when the renewal takes effect.
+        (String) The time when the renewal takes effect.
         """
         return pulumi.get(self, "reservation_active_time")
 
@@ -8219,7 +9336,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="reservationBandwidth")
     def reservation_bandwidth(self) -> _builtins.str:
         """
-        The bandwidth after the renewal takes effect.
+        (String) The bandwidth after the renewal takes effect.
         """
         return pulumi.get(self, "reservation_bandwidth")
 
@@ -8227,7 +9344,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> _builtins.str:
         """
-        The metering method of the renewal.
+        (String) The metering method of the renewal.
         """
         return pulumi.get(self, "reservation_internet_charge_type")
 
@@ -8235,7 +9352,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> _builtins.str:
         """
-        The type of the renewal order.
+        (String) The type of the renewal order.
         """
         return pulumi.get(self, "reservation_order_type")
 
@@ -8251,7 +9368,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="secondLimited")
     def second_limited(self) -> _builtins.bool:
         """
-        Indicates whether level-2 throttling is configured.
+        (Bool) Indicates whether level-2 throttling is configured.
         """
         return pulumi.get(self, "second_limited")
 
@@ -8259,7 +9376,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter(name="segmentInstanceId")
     def segment_instance_id(self) -> _builtins.str:
         """
-        The IDs of the contiguous EIPs.
+        The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
         """
         return pulumi.get(self, "segment_instance_id")
 
@@ -8267,7 +9384,7 @@ class GetEipAddressesAddressResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the EIP.
+        The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         """
         return pulumi.get(self, "status")
 
@@ -8276,6 +9393,8 @@ class GetEipAddressesAddressResult(dict):
     def tags(self) -> Mapping[str, _builtins.str]:
         """
         A mapping of tags to assign to the resource.
+
+        The following arguments will be discarded. Please use new fields as soon as possible:
         """
         return pulumi.get(self, "tags")
 
@@ -8293,14 +9412,15 @@ class GetEipAddressesEipResult(dict):
                  ip_address: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str bandwidth: The maximum bandwidth of the EIP. Unit: Mbit/s.
-        :param _builtins.bool deletion_protection: Indicates whether deletion protection is enabled.
-        :param _builtins.str id: The ID of the Address.
-        :param _builtins.str instance_id: The ID of the instance with which the EIP is associated.
-        :param _builtins.str instance_type: The type of the instance with which the EIP is associated.
-        :param _builtins.str internet_charge_type: The metering method of the EIP.
+        :param _builtins.str bandwidth: (String) The maximum bandwidth of the EIP.
+        :param _builtins.str creation_time: (String) The time when the EIP was created.
+        :param _builtins.bool deletion_protection: (Bool) Indicates whether deletion protection is enabled.
+        :param _builtins.str id: (String) The ID of the EIP.
+        :param _builtins.str instance_id: (String) The ID of the instance with which the EIP is associated.
+        :param _builtins.str instance_type: (String) The type of the instance with which the EIP is associated.
+        :param _builtins.str internet_charge_type: (String) The metering method of the EIP.
         :param _builtins.str ip_address: The eip address.
-        :param _builtins.str status: The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+        :param _builtins.str status: The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -8316,20 +9436,23 @@ class GetEipAddressesEipResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        The maximum bandwidth of the EIP. Unit: Mbit/s.
+        (String) The maximum bandwidth of the EIP.
         """
         return pulumi.get(self, "bandwidth")
 
     @_builtins.property
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
+        """
+        (String) The time when the EIP was created.
+        """
         return pulumi.get(self, "creation_time")
 
     @_builtins.property
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        Indicates whether deletion protection is enabled.
+        (Bool) Indicates whether deletion protection is enabled.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -8337,7 +9460,7 @@ class GetEipAddressesEipResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Address.
+        (String) The ID of the EIP.
         """
         return pulumi.get(self, "id")
 
@@ -8345,7 +9468,7 @@ class GetEipAddressesEipResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance with which the EIP is associated.
+        (String) The ID of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_id")
 
@@ -8353,7 +9476,7 @@ class GetEipAddressesEipResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The type of the instance with which the EIP is associated.
+        (String) The type of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_type")
 
@@ -8361,7 +9484,7 @@ class GetEipAddressesEipResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The metering method of the EIP.
+        (String) The metering method of the EIP.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -8377,7 +9500,7 @@ class GetEipAddressesEipResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+        The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         """
         return pulumi.get(self, "status")
 
@@ -8417,16 +9540,39 @@ class GetEipsAddressResult(dict):
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str bandwidth: EIP internet max bandwidth in Mbps.
-        :param _builtins.bool deletion_protection: (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
-        :param _builtins.str id: ID of the EIP.
-        :param _builtins.str instance_id: The ID of the instance that is being bound.
-        :param _builtins.str instance_type: The instance type of that the EIP is bound.
-        :param _builtins.str internet_charge_type: EIP internet charge type.
-        :param _builtins.str ip_address: Public IP Address of the the EIP.
-        :param _builtins.str resource_group_id: The Id of resource group which the eips belongs.
-        :param _builtins.str status: EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+        :param _builtins.str address_name: The eip name.
+        :param _builtins.str allocation_id: (String) The ID of the EIP.
+        :param Sequence[_builtins.str] available_regions: (List) The ID of the region to which the EIP belongs.
+        :param _builtins.str bandwidth: (String) The maximum bandwidth of the EIP.
+        :param _builtins.str bandwidth_package_bandwidth: (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+        :param _builtins.str bandwidth_package_id: (String) The ID of the EIP bandwidth plan.
+        :param _builtins.str bandwidth_package_type: (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+        :param _builtins.str create_time: (String) The time when the EIP was created.
+        :param _builtins.bool deletion_protection: (Bool) Indicates whether deletion protection is enabled.
+        :param _builtins.str description: (String) The description of the EIP.
+        :param _builtins.str expired_time: (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+        :param _builtins.str has_reservation_data: (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+        :param _builtins.str hd_monitor_status: (String) Indicates whether fine-grained monitoring is enabled for the EIP.
+        :param _builtins.str id: (String) The ID of the EIP.
+        :param _builtins.str instance_id: (String) The ID of the instance with which the EIP is associated.
+        :param _builtins.str instance_region_id: (String) The region ID of the associated resource.
+        :param _builtins.str instance_type: (String) The type of the instance with which the EIP is associated.
+        :param _builtins.str internet_charge_type: (String) The metering method of the EIP.
+        :param _builtins.str ip_address: The eip address.
+        :param _builtins.str isp: The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
+        :param Sequence[_builtins.str] operation_locks: (List) The details about the locked EIP.
+        :param _builtins.str payment_type: The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
+        :param _builtins.str reservation_active_time: (String) The time when the renewal takes effect.
+        :param _builtins.str reservation_bandwidth: (String) The bandwidth after the renewal takes effect.
+        :param _builtins.str reservation_internet_charge_type: (String) The metering method of the renewal.
+        :param _builtins.str reservation_order_type: (String) The type of the renewal order.
+        :param _builtins.str resource_group_id: The ID of the resource group.
+        :param _builtins.bool second_limited: (Bool) Indicates whether level-2 throttling is configured.
+        :param _builtins.str segment_instance_id: The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
+        :param _builtins.str status: The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
+               
+               The following arguments will be discarded. Please use new fields as soon as possible:
         """
         pulumi.set(__self__, "address_name", address_name)
         pulumi.set(__self__, "allocation_id", allocation_id)
@@ -8463,79 +9609,112 @@ class GetEipsAddressResult(dict):
     @_builtins.property
     @pulumi.getter(name="addressName")
     def address_name(self) -> _builtins.str:
+        """
+        The eip name.
+        """
         return pulumi.get(self, "address_name")
 
     @_builtins.property
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> _builtins.str:
+        """
+        (String) The ID of the EIP.
+        """
         return pulumi.get(self, "allocation_id")
 
     @_builtins.property
     @pulumi.getter(name="availableRegions")
     def available_regions(self) -> Sequence[_builtins.str]:
+        """
+        (List) The ID of the region to which the EIP belongs.
+        """
         return pulumi.get(self, "available_regions")
 
     @_builtins.property
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        EIP internet max bandwidth in Mbps.
+        (String) The maximum bandwidth of the EIP.
         """
         return pulumi.get(self, "bandwidth")
 
     @_builtins.property
     @pulumi.getter(name="bandwidthPackageBandwidth")
     def bandwidth_package_bandwidth(self) -> _builtins.str:
+        """
+        (String) The bandwidth value of the EIP bandwidth plan with which the EIP is associated.
+        """
         return pulumi.get(self, "bandwidth_package_bandwidth")
 
     @_builtins.property
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> _builtins.str:
+        """
+        (String) The ID of the EIP bandwidth plan.
+        """
         return pulumi.get(self, "bandwidth_package_id")
 
     @_builtins.property
     @pulumi.getter(name="bandwidthPackageType")
     def bandwidth_package_type(self) -> _builtins.str:
+        """
+        (String) The type of the bandwidth. Only CommonBandwidthPackage (an EIP bandwidth plan) is returned.
+        """
         return pulumi.get(self, "bandwidth_package_type")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
+        """
+        (String) The time when the EIP was created.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
+        (Bool) Indicates whether deletion protection is enabled.
         """
         return pulumi.get(self, "deletion_protection")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) The description of the EIP.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
+        """
+        (String) The expiration date. The time follows the ISO 8601 standard and is displayed in UTC. Format: YYYY-MM-DDThh:mmZ.
+        """
         return pulumi.get(self, "expired_time")
 
     @_builtins.property
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> _builtins.str:
+        """
+        (String) Indicates whether renewal data is included. This parameter returns true only when the parameter IncludeReservationData is set to true, and some orders have not taken effect.
+        """
         return pulumi.get(self, "has_reservation_data")
 
     @_builtins.property
     @pulumi.getter(name="hdMonitorStatus")
     def hd_monitor_status(self) -> _builtins.str:
+        """
+        (String) Indicates whether fine-grained monitoring is enabled for the EIP.
+        """
         return pulumi.get(self, "hd_monitor_status")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the EIP.
+        (String) The ID of the EIP.
         """
         return pulumi.get(self, "id")
 
@@ -8543,20 +9722,23 @@ class GetEipsAddressResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance that is being bound.
+        (String) The ID of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceRegionId")
     def instance_region_id(self) -> _builtins.str:
+        """
+        (String) The region ID of the associated resource.
+        """
         return pulumi.get(self, "instance_region_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of that the EIP is bound.
+        (String) The type of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_type")
 
@@ -8564,7 +9746,7 @@ class GetEipsAddressResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        EIP internet charge type.
+        (String) The metering method of the EIP.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -8572,68 +9754,95 @@ class GetEipsAddressResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        Public IP Address of the the EIP.
+        The eip address.
         """
         return pulumi.get(self, "ip_address")
 
     @_builtins.property
     @pulumi.getter
     def isp(self) -> _builtins.str:
+        """
+        The Internet service provider (ISP). Valid values `BGP` and `BGP_PRO`.
+        """
         return pulumi.get(self, "isp")
 
     @_builtins.property
     @pulumi.getter(name="operationLocks")
     def operation_locks(self) -> Sequence[_builtins.str]:
+        """
+        (List) The details about the locked EIP.
+        """
         return pulumi.get(self, "operation_locks")
 
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
+        """
+        The billing method of the EIP. Valid values: `Subscription` and `PayAsYouGo`.
+        """
         return pulumi.get(self, "payment_type")
 
     @_builtins.property
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> _builtins.str:
+        """
+        (String) The time when the renewal takes effect.
+        """
         return pulumi.get(self, "reservation_active_time")
 
     @_builtins.property
     @pulumi.getter(name="reservationBandwidth")
     def reservation_bandwidth(self) -> _builtins.str:
+        """
+        (String) The bandwidth after the renewal takes effect.
+        """
         return pulumi.get(self, "reservation_bandwidth")
 
     @_builtins.property
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> _builtins.str:
+        """
+        (String) The metering method of the renewal.
+        """
         return pulumi.get(self, "reservation_internet_charge_type")
 
     @_builtins.property
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> _builtins.str:
+        """
+        (String) The type of the renewal order.
+        """
         return pulumi.get(self, "reservation_order_type")
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The Id of resource group which the eips belongs.
+        The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter(name="secondLimited")
     def second_limited(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether level-2 throttling is configured.
+        """
         return pulumi.get(self, "second_limited")
 
     @_builtins.property
     @pulumi.getter(name="segmentInstanceId")
     def segment_instance_id(self) -> _builtins.str:
+        """
+        The IDs of the contiguous EIPs.  This value is returned only when contiguous EIPs are specified.
+        """
         return pulumi.get(self, "segment_instance_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+        The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         """
         return pulumi.get(self, "status")
 
@@ -8642,6 +9851,8 @@ class GetEipsAddressResult(dict):
     def tags(self) -> Mapping[str, _builtins.str]:
         """
         A mapping of tags to assign to the resource.
+
+        The following arguments will be discarded. Please use new fields as soon as possible:
         """
         return pulumi.get(self, "tags")
 
@@ -8659,15 +9870,15 @@ class GetEipsEipResult(dict):
                  ip_address: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str bandwidth: EIP internet max bandwidth in Mbps.
-        :param _builtins.str creation_time: Time of creation.
-        :param _builtins.bool deletion_protection: (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
-        :param _builtins.str id: ID of the EIP.
-        :param _builtins.str instance_id: The ID of the instance that is being bound.
-        :param _builtins.str instance_type: The instance type of that the EIP is bound.
-        :param _builtins.str internet_charge_type: EIP internet charge type.
-        :param _builtins.str ip_address: Public IP Address of the the EIP.
-        :param _builtins.str status: EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+        :param _builtins.str bandwidth: (String) The maximum bandwidth of the EIP.
+        :param _builtins.str creation_time: (String) The time when the EIP was created.
+        :param _builtins.bool deletion_protection: (Bool) Indicates whether deletion protection is enabled.
+        :param _builtins.str id: (String) The ID of the EIP.
+        :param _builtins.str instance_id: (String) The ID of the instance with which the EIP is associated.
+        :param _builtins.str instance_type: (String) The type of the instance with which the EIP is associated.
+        :param _builtins.str internet_charge_type: (String) The metering method of the EIP.
+        :param _builtins.str ip_address: The eip address.
+        :param _builtins.str status: The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -8683,7 +9894,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        EIP internet max bandwidth in Mbps.
+        (String) The maximum bandwidth of the EIP.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -8691,7 +9902,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Time of creation.
+        (String) The time when the EIP was created.
         """
         return pulumi.get(self, "creation_time")
 
@@ -8699,7 +9910,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        (Optional, Available in v1.124.4+) Whether enable the deletion protection or not.
+        (Bool) Indicates whether deletion protection is enabled.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -8707,7 +9918,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the EIP.
+        (String) The ID of the EIP.
         """
         return pulumi.get(self, "id")
 
@@ -8715,7 +9926,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance that is being bound.
+        (String) The ID of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_id")
 
@@ -8723,7 +9934,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The instance type of that the EIP is bound.
+        (String) The type of the instance with which the EIP is associated.
         """
         return pulumi.get(self, "instance_type")
 
@@ -8731,7 +9942,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        EIP internet charge type.
+        (String) The metering method of the EIP.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -8739,7 +9950,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        Public IP Address of the the EIP.
+        The eip address.
         """
         return pulumi.get(self, "ip_address")
 
@@ -8747,7 +9958,7 @@ class GetEipsEipResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        EIP status. Possible values are: `Associating`, `Unassociating`, `InUse` and `Available`.
+        The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         """
         return pulumi.get(self, "status")
 
@@ -8773,20 +9984,20 @@ class GetElasticityAssurancesAssuranceResult(dict):
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
         :param Sequence['GetElasticityAssurancesAssuranceAllocatedResourceArgs'] allocated_resources: Details of resource allocation.
-        :param _builtins.str description: Description of flexible guarantee service.
-        :param _builtins.str elasticity_assurance_id: The first ID of the resource
-        :param _builtins.str end_time: Flexible guarantee service failure time.
-        :param _builtins.str id: ID of flexible guarantee service.
-        :param _builtins.str instance_charge_type: The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
-        :param _builtins.str private_pool_options_id: The ID of the elasticity assurance.
-        :param _builtins.str private_pool_options_match_criteria: The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
-        :param _builtins.str private_pool_options_name: The name of the elasticity assurance.
+        :param _builtins.str description: (String) Description of flexible guarantee service.
+        :param _builtins.str elasticity_assurance_id: (String) The first ID of the resource
+        :param _builtins.str end_time: (String) Flexible guarantee service failure time.
+        :param _builtins.str id: (String) ID of flexible guarantee service.
+        :param _builtins.str instance_charge_type: (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+        :param _builtins.str private_pool_options_id: (String) The ID of the elasticity assurance.
+        :param _builtins.str private_pool_options_match_criteria: (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+        :param _builtins.str private_pool_options_name: (String) The name of the elasticity assurance.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str start_time: Flexible guarantee service effective time.
-        :param _builtins.str start_time_type: Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        :param _builtins.str start_time: (String) Flexible guarantee service effective time.
+        :param _builtins.str start_time_type: (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         :param _builtins.str status: The status of flexible guarantee services. Possible values: `All`, `Preparing`, `Prepared`, `Active`, `Released`.
-        :param _builtins.str total_assurance_times: The total number of flexible guarantee services.
-        :param _builtins.int used_assurance_times: This parameter is not yet available.
+        :param _builtins.str total_assurance_times: (String) The total number of flexible guarantee services.
+        :param _builtins.int used_assurance_times: (Int) This parameter is not yet available.
         :param Mapping[str, _builtins.str] tags: The tag key-value pair information bound by the elastic guarantee service.
         """
         pulumi.set(__self__, "allocated_resources", allocated_resources)
@@ -8819,7 +10030,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of flexible guarantee service.
+        (String) Description of flexible guarantee service.
         """
         return pulumi.get(self, "description")
 
@@ -8827,7 +10038,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="elasticityAssuranceId")
     def elasticity_assurance_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "elasticity_assurance_id")
 
@@ -8835,7 +10046,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        Flexible guarantee service failure time.
+        (String) Flexible guarantee service failure time.
         """
         return pulumi.get(self, "end_time")
 
@@ -8843,7 +10054,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of flexible guarantee service.
+        (String) ID of flexible guarantee service.
         """
         return pulumi.get(self, "id")
 
@@ -8851,7 +10062,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
         """
-        The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+        (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -8859,7 +10070,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="privatePoolOptionsId")
     def private_pool_options_id(self) -> _builtins.str:
         """
-        The ID of the elasticity assurance.
+        (String) The ID of the elasticity assurance.
         """
         return pulumi.get(self, "private_pool_options_id")
 
@@ -8867,7 +10078,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="privatePoolOptionsMatchCriteria")
     def private_pool_options_match_criteria(self) -> _builtins.str:
         """
-        The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+        (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
         """
         return pulumi.get(self, "private_pool_options_match_criteria")
 
@@ -8875,7 +10086,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="privatePoolOptionsName")
     def private_pool_options_name(self) -> _builtins.str:
         """
-        The name of the elasticity assurance.
+        (String) The name of the elasticity assurance.
         """
         return pulumi.get(self, "private_pool_options_name")
 
@@ -8891,7 +10102,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        Flexible guarantee service effective time.
+        (String) Flexible guarantee service effective time.
         """
         return pulumi.get(self, "start_time")
 
@@ -8899,7 +10110,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="startTimeType")
     def start_time_type(self) -> _builtins.str:
         """
-        Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         """
         return pulumi.get(self, "start_time_type")
 
@@ -8915,7 +10126,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="totalAssuranceTimes")
     def total_assurance_times(self) -> _builtins.str:
         """
-        The total number of flexible guarantee services.
+        (String) The total number of flexible guarantee services.
         """
         return pulumi.get(self, "total_assurance_times")
 
@@ -8923,7 +10134,7 @@ class GetElasticityAssurancesAssuranceResult(dict):
     @pulumi.getter(name="usedAssuranceTimes")
     def used_assurance_times(self) -> _builtins.int:
         """
-        This parameter is not yet available.
+        (Int) This parameter is not yet available.
         """
         return pulumi.get(self, "used_assurance_times")
 
@@ -8944,10 +10155,10 @@ class GetElasticityAssurancesAssuranceAllocatedResourceResult(dict):
                  used_amount: _builtins.int,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str instance_type: Instance type.
-        :param _builtins.int total_amount: The total number of instances that need to be reserved within an instance type.
-        :param _builtins.int used_amount: The number of instances that have been used.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str instance_type: (String) Instance type.
+        :param _builtins.int total_amount: (Int) The total number of instances that need to be reserved within an instance type.
+        :param _builtins.int used_amount: (Int) The number of instances that have been used.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "instance_type", instance_type)
         pulumi.set(__self__, "total_amount", total_amount)
@@ -8958,7 +10169,7 @@ class GetElasticityAssurancesAssuranceAllocatedResourceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        Instance type.
+        (String) Instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -8966,7 +10177,7 @@ class GetElasticityAssurancesAssuranceAllocatedResourceResult(dict):
     @pulumi.getter(name="totalAmount")
     def total_amount(self) -> _builtins.int:
         """
-        The total number of instances that need to be reserved within an instance type.
+        (Int) The total number of instances that need to be reserved within an instance type.
         """
         return pulumi.get(self, "total_amount")
 
@@ -8974,7 +10185,7 @@ class GetElasticityAssurancesAssuranceAllocatedResourceResult(dict):
     @pulumi.getter(name="usedAmount")
     def used_amount(self) -> _builtins.int:
         """
-        The number of instances that have been used.
+        (Int) The number of instances that have been used.
         """
         return pulumi.get(self, "used_amount")
 
@@ -8982,7 +10193,7 @@ class GetElasticityAssurancesAssuranceAllocatedResourceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -8995,10 +10206,10 @@ class GetHpcClustersClusterResult(dict):
                  id: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str description: The description of ECS Hpc Cluster.
-        :param _builtins.str hpc_cluster_id: The ID of the Hpc Cluster.
-        :param _builtins.str id: The ID of the Hpc Cluster.
-        :param _builtins.str name: The name of ECS Hpc Cluster.
+        :param _builtins.str description: (String) The description of ECS Hpc Cluster.
+        :param _builtins.str hpc_cluster_id: (String) The ID of the Hpc Cluster.
+        :param _builtins.str id: (String) The ID of the Hpc Cluster.
+        :param _builtins.str name: (String) The name of ECS Hpc Cluster.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "hpc_cluster_id", hpc_cluster_id)
@@ -9009,7 +10220,7 @@ class GetHpcClustersClusterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of ECS Hpc Cluster.
+        (String) The description of ECS Hpc Cluster.
         """
         return pulumi.get(self, "description")
 
@@ -9017,7 +10228,7 @@ class GetHpcClustersClusterResult(dict):
     @pulumi.getter(name="hpcClusterId")
     def hpc_cluster_id(self) -> _builtins.str:
         """
-        The ID of the Hpc Cluster.
+        (String) The ID of the Hpc Cluster.
         """
         return pulumi.get(self, "hpc_cluster_id")
 
@@ -9025,7 +10236,7 @@ class GetHpcClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Hpc Cluster.
+        (String) The ID of the Hpc Cluster.
         """
         return pulumi.get(self, "id")
 
@@ -9033,9 +10244,137 @@ class GetHpcClustersClusterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of ECS Hpc Cluster.
+        (String) The name of ECS Hpc Cluster.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetImagePipelineExecutionsExecutionResult(dict):
+    def __init__(__self__, *,
+                 creation_time: _builtins.str,
+                 error_code: _builtins.str,
+                 error_info: _builtins.str,
+                 execution_id: _builtins.str,
+                 image_id: _builtins.str,
+                 image_pipeline_id: _builtins.str,
+                 message: _builtins.str,
+                 modified_time: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 status: _builtins.str,
+                 tags: Mapping[str, _builtins.str]):
+        """
+        :param _builtins.str creation_time: (String) The time when the execution was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        :param _builtins.str error_code: (String) The error code of the execution.
+        :param _builtins.str error_info: (String) The error details of the execution.
+        :param _builtins.str execution_id: The ID of a specific execution. At least one of `image_pipeline_id`, `execution_id` must be specified.
+        :param _builtins.str image_id: (String) The ID of the image created by the execution.
+        :param _builtins.str image_pipeline_id: The ID of the image pipeline whose executions are queried. At least one of `image_pipeline_id`, `execution_id` must be specified.
+        :param _builtins.str message: (String) The message about the execution.
+        :param _builtins.str modified_time: (String) The time when the execution was last modified, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group.
+        :param _builtins.str status: The execution status to filter by. Multiple statuses can be separated by commas. Valid values are the twelve status literals published by `DescribeImagePipelineExecutions`, namely `PREPARING`, `REPAIRING`, `BUILDING`, `TESTING`, `DISTRIBUTING`, `RELEASING`, `SUCCESS`, `PARTITION_SUCCESS`, `FAILED`, `TEST_FAILED`, `CANCELLING` and `CANCELLED`. Omit the attribute to query every status; a comma separated value must not contain empty entries.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to filter by. Each entry is sent as a `Tag` filter. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+        """
+        pulumi.set(__self__, "creation_time", creation_time)
+        pulumi.set(__self__, "error_code", error_code)
+        pulumi.set(__self__, "error_info", error_info)
+        pulumi.set(__self__, "execution_id", execution_id)
+        pulumi.set(__self__, "image_id", image_id)
+        pulumi.set(__self__, "image_pipeline_id", image_pipeline_id)
+        pulumi.set(__self__, "message", message)
+        pulumi.set(__self__, "modified_time", modified_time)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter(name="creationTime")
+    def creation_time(self) -> _builtins.str:
+        """
+        (String) The time when the execution was created, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        """
+        return pulumi.get(self, "creation_time")
+
+    @_builtins.property
+    @pulumi.getter(name="errorCode")
+    def error_code(self) -> _builtins.str:
+        """
+        (String) The error code of the execution.
+        """
+        return pulumi.get(self, "error_code")
+
+    @_builtins.property
+    @pulumi.getter(name="errorInfo")
+    def error_info(self) -> _builtins.str:
+        """
+        (String) The error details of the execution.
+        """
+        return pulumi.get(self, "error_info")
+
+    @_builtins.property
+    @pulumi.getter(name="executionId")
+    def execution_id(self) -> _builtins.str:
+        """
+        The ID of a specific execution. At least one of `image_pipeline_id`, `execution_id` must be specified.
+        """
+        return pulumi.get(self, "execution_id")
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> _builtins.str:
+        """
+        (String) The ID of the image created by the execution.
+        """
+        return pulumi.get(self, "image_id")
+
+    @_builtins.property
+    @pulumi.getter(name="imagePipelineId")
+    def image_pipeline_id(self) -> _builtins.str:
+        """
+        The ID of the image pipeline whose executions are queried. At least one of `image_pipeline_id`, `execution_id` must be specified.
+        """
+        return pulumi.get(self, "image_pipeline_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> _builtins.str:
+        """
+        (String) The message about the execution.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="modifiedTime")
+    def modified_time(self) -> _builtins.str:
+        """
+        (String) The time when the execution was last modified, in UTC and formatted as `2026-11-05T10:00:00Z`.
+        """
+        return pulumi.get(self, "modified_time")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The execution status to filter by. Multiple statuses can be separated by commas. Valid values are the twelve status literals published by `DescribeImagePipelineExecutions`, namely `PREPARING`, `REPAIRING`, `BUILDING`, `TESTING`, `DISTRIBUTING`, `RELEASING`, `SUCCESS`, `PARTITION_SUCCESS`, `FAILED`, `TEST_FAILED`, `CANCELLING` and `CANCELLED`. Omit the attribute to query every status; a comma separated value must not contain empty entries.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        A mapping of tags to filter by. Each entry is sent as a `Tag` filter. A maximum of 20 entries is allowed. A key must be 1 to 128 characters, must not start with `aliyun` or `acs:`, and must not contain `http://` or `https://`. A value may be empty, is limited to 128 characters and must not contain `http://` or `https://`. A null value is rejected: omit the entry to leave the tag out of the request, or use an empty string to send an empty value.
+        """
+        return pulumi.get(self, "tags")
 
 
 @pulumi.output_type
@@ -9067,21 +10406,26 @@ class GetImagesImageResult(dict):
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
         :param _builtins.str architecture: The image architecture. Valid values: `i386`, `x86_64`, `arm64`.
-        :param _builtins.str creation_time: The creation time.
-        :param _builtins.str description: The description of the image.
-        :param Sequence['GetImagesImageDiskDeviceMappingArgs'] disk_device_mappings: A `disk_device_mappings` block as defined below. Description of the system with disks and snapshots under the image.
-        :param _builtins.str id: The ID of the image.
+        :param _builtins.str creation_time: (String) The creation time.
+        :param _builtins.str description: (String) The description of the image.
+        :param Sequence['GetImagesImageDiskDeviceMappingArgs'] disk_device_mappings: A list of disk device mappings.
+        :param _builtins.str id: (String) The ID of the image.
         :param _builtins.str image_id: The ID of the image.
-        :param _builtins.str image_owner_alias: The alias of the image owner.
-        :param _builtins.str image_version: Version of the image.
-        :param _builtins.bool is_subscribed: Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+        :param _builtins.str image_owner_alias: (String) The alias of the image owner.
+        :param _builtins.str image_version: (String) Version of the image.
+        :param _builtins.bool is_copied: (Bool) Whether the image is copied.
+        :param _builtins.str is_self_shared: (String) Whether the image is shared by the current user.
+        :param _builtins.bool is_subscribed: (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
         :param _builtins.bool is_support_io_optimized: Specifies whether the image can be used on I/O optimized instances.
-        :param _builtins.str os_name: The display Chinese name of the OS.
-        :param _builtins.str os_name_en: The english name of the OS.
+        :param _builtins.str name: (String) The name of the image.
+        :param _builtins.str os_name: (String) The display Chinese name of the OS.
+        :param _builtins.str os_name_en: (String) The english name of the OS.
         :param _builtins.str os_type: The operating system type of the image. Valid values: `windows` and `linux`.
-        :param _builtins.str product_code: The product code of the image on the image market.
-        :param _builtins.str progress: Progress of image creation, presented in percentages.
-        :param _builtins.int size: The size of the created disk.
+        :param _builtins.str platform: (String) The platform of the image.
+        :param _builtins.str product_code: (String) The product code of the image on the image market.
+        :param _builtins.str progress: (String) Progress of image creation, presented in percentages.
+        :param _builtins.int size: (String) The size of the created disk.
+        :param _builtins.str state: (String) The state of the image.
         :param _builtins.str status: The status of the image. The following values are available, Separate multiple parameter values by using commas (,). Default value: `Available`. Valid values:
                - `Creating`: The image is being created.
                - `Waiting`: The image is waiting to be processed.
@@ -9130,7 +10474,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -9138,7 +10482,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the image.
+        (String) The description of the image.
         """
         return pulumi.get(self, "description")
 
@@ -9146,7 +10490,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="diskDeviceMappings")
     def disk_device_mappings(self) -> Sequence['outputs.GetImagesImageDiskDeviceMappingResult']:
         """
-        A `disk_device_mappings` block as defined below. Description of the system with disks and snapshots under the image.
+        A list of disk device mappings.
         """
         return pulumi.get(self, "disk_device_mappings")
 
@@ -9154,7 +10498,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the image.
+        (String) The ID of the image.
         """
         return pulumi.get(self, "id")
 
@@ -9170,7 +10514,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="imageOwnerAlias")
     def image_owner_alias(self) -> _builtins.str:
         """
-        The alias of the image owner.
+        (String) The alias of the image owner.
         """
         return pulumi.get(self, "image_owner_alias")
 
@@ -9178,25 +10522,31 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="imageVersion")
     def image_version(self) -> _builtins.str:
         """
-        Version of the image.
+        (String) Version of the image.
         """
         return pulumi.get(self, "image_version")
 
     @_builtins.property
     @pulumi.getter(name="isCopied")
     def is_copied(self) -> _builtins.bool:
+        """
+        (Bool) Whether the image is copied.
+        """
         return pulumi.get(self, "is_copied")
 
     @_builtins.property
     @pulumi.getter(name="isSelfShared")
     def is_self_shared(self) -> _builtins.str:
+        """
+        (String) Whether the image is shared by the current user.
+        """
         return pulumi.get(self, "is_self_shared")
 
     @_builtins.property
     @pulumi.getter(name="isSubscribed")
     def is_subscribed(self) -> _builtins.bool:
         """
-        Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
+        (Bool) Whether the user has subscribed to the terms of service for the image product corresponding to the ProductCode.
         """
         return pulumi.get(self, "is_subscribed")
 
@@ -9211,13 +10561,16 @@ class GetImagesImageResult(dict):
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        (String) The name of the image.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="osName")
     def os_name(self) -> _builtins.str:
         """
-        The display Chinese name of the OS.
+        (String) The display Chinese name of the OS.
         """
         return pulumi.get(self, "os_name")
 
@@ -9225,7 +10578,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter(name="osNameEn")
     def os_name_en(self) -> _builtins.str:
         """
-        The english name of the OS.
+        (String) The english name of the OS.
         """
         return pulumi.get(self, "os_name_en")
 
@@ -9240,13 +10593,16 @@ class GetImagesImageResult(dict):
     @_builtins.property
     @pulumi.getter
     def platform(self) -> _builtins.str:
+        """
+        (String) The platform of the image.
+        """
         return pulumi.get(self, "platform")
 
     @_builtins.property
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
         """
-        The product code of the image on the image market.
+        (String) The product code of the image on the image market.
         """
         return pulumi.get(self, "product_code")
 
@@ -9254,7 +10610,7 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        Progress of image creation, presented in percentages.
+        (String) Progress of image creation, presented in percentages.
         """
         return pulumi.get(self, "progress")
 
@@ -9262,13 +10618,16 @@ class GetImagesImageResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        The size of the created disk.
+        (String) The size of the created disk.
         """
         return pulumi.get(self, "size")
 
     @_builtins.property
     @pulumi.getter
     def state(self) -> _builtins.str:
+        """
+        (String) The state of the image.
+        """
         return pulumi.get(self, "state")
 
     @_builtins.property
@@ -9309,8 +10668,8 @@ class GetImagesImageDiskDeviceMappingResult(dict):
                  size: _builtins.str,
                  snapshot_id: _builtins.str):
         """
-        :param _builtins.str device: The device information of the created disk: such as /dev/xvdb.
-        :param _builtins.str size: The size of the created disk.
+        :param _builtins.str device: (String) The device information of the created disk: such as /dev/xvdb.
+        :param _builtins.str size: (String) The size of the created disk.
         :param _builtins.str snapshot_id: The ID of the snapshot used to create the custom image.
         """
         pulumi.set(__self__, "device", device)
@@ -9321,7 +10680,7 @@ class GetImagesImageDiskDeviceMappingResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        The device information of the created disk: such as /dev/xvdb.
+        (String) The device information of the created disk: such as /dev/xvdb.
         """
         return pulumi.get(self, "device")
 
@@ -9329,7 +10688,7 @@ class GetImagesImageDiskDeviceMappingResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.str:
         """
-        The size of the created disk.
+        (String) The size of the created disk.
         """
         return pulumi.get(self, "size")
 
@@ -9350,8 +10709,8 @@ class GetInstanceTypeFamiliesFamilyResult(dict):
                  zone_ids: Sequence[_builtins.str]):
         """
         :param _builtins.str generation: The generation of the instance type family, Valid values: `ecs-1`, `ecs-2`, `ecs-3`, `ecs-4`, `ecs-5`, `ecs-6`. For more information, see [Instance type families](https://www.alibabacloud.com/help/doc-detail/25378.htm).
-        :param _builtins.str id: ID of the instance type family.
-        :param Sequence[_builtins.str] zone_ids: A list of Zone to launch the instance.
+        :param _builtins.str id: (String) ID of the instance type family.
+        :param Sequence[_builtins.str] zone_ids: (List) A list of Zone to launch the instance.
         """
         pulumi.set(__self__, "generation", generation)
         pulumi.set(__self__, "id", id)
@@ -9369,7 +10728,7 @@ class GetInstanceTypeFamiliesFamilyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance type family.
+        (String) ID of the instance type family.
         """
         return pulumi.get(self, "id")
 
@@ -9377,7 +10736,7 @@ class GetInstanceTypeFamiliesFamilyResult(dict):
     @pulumi.getter(name="zoneIds")
     def zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Zone to launch the instance.
+        (List) A list of Zone to launch the instance.
         """
         return pulumi.get(self, "zone_ids")
 
@@ -9404,24 +10763,24 @@ class GetInstanceTypesInstanceTypeResult(dict):
                  secondary_eni_queue_number: _builtins.int,
                  total_eni_queue_quantity: _builtins.int):
         """
-        :param Sequence[_builtins.str] availability_zones: List of availability zones that support the instance type.
+        :param Sequence[_builtins.str] availability_zones: (List) List of availability zones that support the instance type.
         :param Sequence['GetInstanceTypesInstanceTypeBurstableInstanceArgs'] burstable_instances: A list of the burstable instance attribution.
         :param _builtins.int cpu_core_count: Filter the results to a specific number of cpu cores.
         :param _builtins.int eni_amount: Filter the result whose network interface number is no more than `eni_amount`.
-        :param _builtins.int eni_ipv6_address_quantity: (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
-        :param _builtins.int eni_private_ip_address_quantity: (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
-        :param _builtins.int eni_quantity: (Available since v1.239.0) The maximum number of ENIs per instance.
-        :param _builtins.str family: The instance type family.
-        :param Sequence['GetInstanceTypesInstanceTypeGpusArgs'] gpus: A list of GPU attributes of an instance type:
-        :param _builtins.str id: ID of the instance type.
+        :param _builtins.int eni_ipv6_address_quantity: (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+        :param _builtins.int eni_private_ip_address_quantity: (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+        :param _builtins.int eni_quantity: (Int, Available since v1.239.0) The maximum number of ENIs per instance.
+        :param _builtins.str family: (String) The instance type family.
+        :param Sequence['GetInstanceTypesInstanceTypeGpusArgs'] gpus: A list of GPU attributes of an instance type.
+        :param _builtins.str id: (String) ID of the instance type.
         :param Sequence['GetInstanceTypesInstanceTypeLocalStorageArgs'] local_storages: A list of local storage of an instance type.
-        :param _builtins.int maximum_queue_number_per_eni: (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+        :param _builtins.int maximum_queue_number_per_eni: (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
         :param _builtins.float memory_size: Filter the results to a specific memory size in GB.
-        :param _builtins.str nvme_support: Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
-        :param _builtins.str price: The price of instance type. **Note:** `price` takes effect only if `sorted_by` is set to `Price`.
-        :param _builtins.int primary_eni_queue_number: (Available since v1.239.0) The default number of queues per primary ENI.
-        :param _builtins.int secondary_eni_queue_number: (Available since v1.239.0) The default number of queues per secondary ENI.
-        :param _builtins.int total_eni_queue_quantity: (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+        :param _builtins.str nvme_support: (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+        :param _builtins.str price: (String) The price of instance type.
+        :param _builtins.int primary_eni_queue_number: (Int, Available since v1.239.0) The default number of queues per primary ENI.
+        :param _builtins.int secondary_eni_queue_number: (Int, Available since v1.239.0) The default number of queues per secondary ENI.
+        :param _builtins.int total_eni_queue_quantity: (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
         """
         pulumi.set(__self__, "availability_zones", availability_zones)
         pulumi.set(__self__, "burstable_instances", burstable_instances)
@@ -9446,7 +10805,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="availabilityZones")
     def availability_zones(self) -> Sequence[_builtins.str]:
         """
-        List of availability zones that support the instance type.
+        (List) List of availability zones that support the instance type.
         """
         return pulumi.get(self, "availability_zones")
 
@@ -9478,7 +10837,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="eniIpv6AddressQuantity")
     def eni_ipv6_address_quantity(self) -> _builtins.int:
         """
-        (Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
+        (Int, Available since v1.239.0) The maximum number of IPv6 addresses per ENI.
         """
         return pulumi.get(self, "eni_ipv6_address_quantity")
 
@@ -9486,7 +10845,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="eniPrivateIpAddressQuantity")
     def eni_private_ip_address_quantity(self) -> _builtins.int:
         """
-        (Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
+        (Int, Available since v1.239.0) The maximum number of IPv4 addresses per ENI.
         """
         return pulumi.get(self, "eni_private_ip_address_quantity")
 
@@ -9494,7 +10853,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="eniQuantity")
     def eni_quantity(self) -> _builtins.int:
         """
-        (Available since v1.239.0) The maximum number of ENIs per instance.
+        (Int, Available since v1.239.0) The maximum number of ENIs per instance.
         """
         return pulumi.get(self, "eni_quantity")
 
@@ -9502,7 +10861,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter
     def family(self) -> _builtins.str:
         """
-        The instance type family.
+        (String) The instance type family.
         """
         return pulumi.get(self, "family")
 
@@ -9510,7 +10869,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter
     def gpus(self) -> Sequence['outputs.GetInstanceTypesInstanceTypeGpusResult']:
         """
-        A list of GPU attributes of an instance type:
+        A list of GPU attributes of an instance type.
         """
         return pulumi.get(self, "gpus")
 
@@ -9518,7 +10877,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance type.
+        (String) ID of the instance type.
         """
         return pulumi.get(self, "id")
 
@@ -9534,7 +10893,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="maximumQueueNumberPerEni")
     def maximum_queue_number_per_eni(self) -> _builtins.int:
         """
-        (Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
+        (Int, Available since v1.239.0) The maximum number of queues per ENI, including primary and secondary ENIs.
         """
         return pulumi.get(self, "maximum_queue_number_per_eni")
 
@@ -9550,7 +10909,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="nvmeSupport")
     def nvme_support(self) -> _builtins.str:
         """
-        Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
+        (String) Indicates whether the cloud disk can be attached by using the nonvolatile memory express (NVMe) protocol.
         """
         return pulumi.get(self, "nvme_support")
 
@@ -9558,7 +10917,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter
     def price(self) -> _builtins.str:
         """
-        The price of instance type. **Note:** `price` takes effect only if `sorted_by` is set to `Price`.
+        (String) The price of instance type.
         """
         return pulumi.get(self, "price")
 
@@ -9566,7 +10925,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="primaryEniQueueNumber")
     def primary_eni_queue_number(self) -> _builtins.int:
         """
-        (Available since v1.239.0) The default number of queues per primary ENI.
+        (Int, Available since v1.239.0) The default number of queues per primary ENI.
         """
         return pulumi.get(self, "primary_eni_queue_number")
 
@@ -9574,7 +10933,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="secondaryEniQueueNumber")
     def secondary_eni_queue_number(self) -> _builtins.int:
         """
-        (Available since v1.239.0) The default number of queues per secondary ENI.
+        (Int, Available since v1.239.0) The default number of queues per secondary ENI.
         """
         return pulumi.get(self, "secondary_eni_queue_number")
 
@@ -9582,7 +10941,7 @@ class GetInstanceTypesInstanceTypeResult(dict):
     @pulumi.getter(name="totalEniQueueQuantity")
     def total_eni_queue_quantity(self) -> _builtins.int:
         """
-        (Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
+        (Int, Available since v1.239.0) The maximum number of queues on ENIs that the instance type supports.
         """
         return pulumi.get(self, "total_eni_queue_quantity")
 
@@ -9593,8 +10952,8 @@ class GetInstanceTypesInstanceTypeBurstableInstanceResult(dict):
                  baseline_credit: _builtins.str,
                  initial_credit: _builtins.str):
         """
-        :param _builtins.str baseline_credit: The compute performance benchmark CPU credit of a burstable instance.
-        :param _builtins.str initial_credit: The initial CPU credit of a burstable instance.
+        :param _builtins.str baseline_credit: (String) The compute performance benchmark CPU credit of a burstable instance.
+        :param _builtins.str initial_credit: (String) The initial CPU credit of a burstable instance.
         """
         pulumi.set(__self__, "baseline_credit", baseline_credit)
         pulumi.set(__self__, "initial_credit", initial_credit)
@@ -9603,7 +10962,7 @@ class GetInstanceTypesInstanceTypeBurstableInstanceResult(dict):
     @pulumi.getter(name="baselineCredit")
     def baseline_credit(self) -> _builtins.str:
         """
-        The compute performance benchmark CPU credit of a burstable instance.
+        (String) The compute performance benchmark CPU credit of a burstable instance.
         """
         return pulumi.get(self, "baseline_credit")
 
@@ -9611,7 +10970,7 @@ class GetInstanceTypesInstanceTypeBurstableInstanceResult(dict):
     @pulumi.getter(name="initialCredit")
     def initial_credit(self) -> _builtins.str:
         """
-        The initial CPU credit of a burstable instance.
+        (String) The initial CPU credit of a burstable instance.
         """
         return pulumi.get(self, "initial_credit")
 
@@ -9622,8 +10981,8 @@ class GetInstanceTypesInstanceTypeGpusResult(dict):
                  amount: _builtins.str,
                  category: _builtins.str):
         """
-        :param _builtins.str amount: The number of local storage devices that an instance has been attached to.
-        :param _builtins.str category: The category of local storage that an instance has been attached to.
+        :param _builtins.str amount: (String) The number of local storage devices that an instance has been attached to.
+        :param _builtins.str category: (String) The category of local storage that an instance has been attached to.
         """
         pulumi.set(__self__, "amount", amount)
         pulumi.set(__self__, "category", category)
@@ -9632,7 +10991,7 @@ class GetInstanceTypesInstanceTypeGpusResult(dict):
     @pulumi.getter
     def amount(self) -> _builtins.str:
         """
-        The number of local storage devices that an instance has been attached to.
+        (String) The number of local storage devices that an instance has been attached to.
         """
         return pulumi.get(self, "amount")
 
@@ -9640,7 +10999,7 @@ class GetInstanceTypesInstanceTypeGpusResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The category of local storage that an instance has been attached to.
+        (String) The category of local storage that an instance has been attached to.
         """
         return pulumi.get(self, "category")
 
@@ -9652,9 +11011,9 @@ class GetInstanceTypesInstanceTypeLocalStorageResult(dict):
                  capacity: _builtins.str,
                  category: _builtins.str):
         """
-        :param _builtins.str amount: The number of local storage devices that an instance has been attached to.
-        :param _builtins.str capacity: The capacity of a local storage in GB.
-        :param _builtins.str category: The category of local storage that an instance has been attached to.
+        :param _builtins.str amount: (String) The number of local storage devices that an instance has been attached to.
+        :param _builtins.str capacity: (String) The capacity of a local storage in GB.
+        :param _builtins.str category: (String) The category of local storage that an instance has been attached to.
         """
         pulumi.set(__self__, "amount", amount)
         pulumi.set(__self__, "capacity", capacity)
@@ -9664,7 +11023,7 @@ class GetInstanceTypesInstanceTypeLocalStorageResult(dict):
     @pulumi.getter
     def amount(self) -> _builtins.str:
         """
-        The number of local storage devices that an instance has been attached to.
+        (String) The number of local storage devices that an instance has been attached to.
         """
         return pulumi.get(self, "amount")
 
@@ -9672,7 +11031,7 @@ class GetInstanceTypesInstanceTypeLocalStorageResult(dict):
     @pulumi.getter
     def capacity(self) -> _builtins.str:
         """
-        The capacity of a local storage in GB.
+        (String) The capacity of a local storage in GB.
         """
         return pulumi.get(self, "capacity")
 
@@ -9680,7 +11039,7 @@ class GetInstanceTypesInstanceTypeLocalStorageResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The category of local storage that an instance has been attached to.
+        (String) The category of local storage that an instance has been attached to.
         """
         return pulumi.get(self, "category")
 
@@ -9714,27 +11073,28 @@ class GetInstancesInstanceResult(dict):
                  vswitch_id: _builtins.str):
         """
         :param _builtins.str availability_zone: Availability zone where instances are located.
-        :param _builtins.str creation_time: Instance creation time.
-        :param _builtins.str description: Instance description.
+        :param _builtins.str creation_time: (String) Instance creation time.
+        :param _builtins.str description: (String) Instance description.
         :param Sequence['GetInstancesInstanceDiskDeviceMappingArgs'] disk_device_mappings: Description of the attached disks.
-        :param _builtins.str eip: EIP address the VPC instance is using.
-        :param _builtins.str id: ID of the instance.
+        :param _builtins.str eip: (String) EIP address the VPC instance is using.
+        :param _builtins.str id: (String) ID of the instance.
         :param _builtins.str image_id: The image ID of some ECS instance used.
-        :param _builtins.str instance_charge_type: Instance charge type.
-        :param _builtins.str instance_type: Instance type.
-        :param _builtins.str internet_charge_type: Instance network charge type.
-        :param _builtins.int internet_max_bandwidth_out: Max output bandwidth for internet.
-        :param _builtins.str key_name: Key pair the instance is using.
-        :param _builtins.str name: Instance name.
-        :param _builtins.str private_ip: Instance private IP address.
-        :param _builtins.str public_ip: Instance public IP address.
+        :param _builtins.str instance_charge_type: (String) Instance charge type.
+        :param _builtins.str instance_type: (String) Instance type.
+        :param _builtins.str internet_charge_type: (String) Instance network charge type.
+        :param _builtins.int internet_max_bandwidth_out: (Int) Max output bandwidth for internet.
+        :param _builtins.str key_name: (String) Key pair the instance is using.
+        :param _builtins.str name: (String) Instance name.
+        :param _builtins.str private_ip: (String) Instance private IP address.
+        :param _builtins.str public_ip: (String) Instance public IP address.
         :param _builtins.str ram_role_name: The RAM role name which the instance attaches.
-        :param _builtins.str region_id: Region ID the instance belongs to.
+        :param _builtins.str region_id: (String) Region ID the instance belongs to.
         :param _builtins.str resource_group_id: The ID of resource group which the instance belongs.
-        :param Sequence[_builtins.str] security_groups: List of security group IDs the instance belongs to.
-        :param _builtins.str spot_strategy: Spot strategy the instance is using.
-        :param _builtins.str status: Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+        :param Sequence[_builtins.str] security_groups: (List) List of security group IDs the instance belongs to.
+        :param _builtins.str spot_strategy: (String) Spot strategy the instance is using.
+        :param _builtins.str status: Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the ECS instances. It must be in the format:
+               
                ```python
                import pulumi
                import pulumi_alicloud as alicloud
@@ -9784,7 +11144,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Instance creation time.
+        (String) Instance creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -9792,7 +11152,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Instance description.
+        (String) Instance description.
         """
         return pulumi.get(self, "description")
 
@@ -9808,7 +11168,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def eip(self) -> _builtins.str:
         """
-        EIP address the VPC instance is using.
+        (String) EIP address the VPC instance is using.
         """
         return pulumi.get(self, "eip")
 
@@ -9816,7 +11176,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance.
+        (String) ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -9832,7 +11192,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
         """
-        Instance charge type.
+        (String) Instance charge type.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -9840,7 +11200,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        Instance type.
+        (String) Instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -9848,7 +11208,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        Instance network charge type.
+        (String) Instance network charge type.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -9856,7 +11216,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> _builtins.int:
         """
-        Max output bandwidth for internet.
+        (Int) Max output bandwidth for internet.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -9864,7 +11224,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        Key pair the instance is using.
+        (String) Key pair the instance is using.
         """
         return pulumi.get(self, "key_name")
 
@@ -9872,7 +11232,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Instance name.
+        (String) Instance name.
         """
         return pulumi.get(self, "name")
 
@@ -9880,7 +11240,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        Instance private IP address.
+        (String) Instance private IP address.
         """
         return pulumi.get(self, "private_ip")
 
@@ -9888,7 +11248,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> _builtins.str:
         """
-        Instance public IP address.
+        (String) Instance public IP address.
         """
         return pulumi.get(self, "public_ip")
 
@@ -9904,7 +11264,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the instance belongs to.
+        (String) Region ID the instance belongs to.
         """
         return pulumi.get(self, "region_id")
 
@@ -9920,7 +11280,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="securityGroups")
     def security_groups(self) -> Sequence[_builtins.str]:
         """
-        List of security group IDs the instance belongs to.
+        (List) List of security group IDs the instance belongs to.
         """
         return pulumi.get(self, "security_groups")
 
@@ -9928,7 +11288,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> _builtins.str:
         """
-        Spot strategy the instance is using.
+        (String) Spot strategy the instance is using.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -9936,7 +11296,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+        Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
         """
         return pulumi.get(self, "status")
 
@@ -9945,6 +11305,7 @@ class GetInstancesInstanceResult(dict):
     def tags(self) -> Mapping[str, _builtins.str]:
         """
         A map of tags assigned to the ECS instances. It must be in the format:
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -9984,12 +11345,12 @@ class GetInstancesInstanceDiskDeviceMappingResult(dict):
                  size: _builtins.int,
                  type: _builtins.str):
         """
-        :param _builtins.str category: Cloud disk category.
-        :param _builtins.str device: Device information of the created disk: such as /dev/xvdb.
-        :param _builtins.str disk_id: The ID of the Disk.
-        :param _builtins.str disk_name: The name of the Disk.
-        :param _builtins.int size: Size of the created disk.
-        :param _builtins.str type: Cloud disk type: system disk or data disk.
+        :param _builtins.str category: (String) Cloud disk category.
+        :param _builtins.str device: (String) Device information of the created disk: such as /dev/xvdb.
+        :param _builtins.str disk_id: (String) The ID of the Disk.
+        :param _builtins.str disk_name: (String) The name of the Disk.
+        :param _builtins.int size: (Int) Size of the created disk.
+        :param _builtins.str type: (String) Cloud disk type: system disk or data disk.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "device", device)
@@ -10002,7 +11363,7 @@ class GetInstancesInstanceDiskDeviceMappingResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Cloud disk category.
+        (String) Cloud disk category.
         """
         return pulumi.get(self, "category")
 
@@ -10010,7 +11371,7 @@ class GetInstancesInstanceDiskDeviceMappingResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        Device information of the created disk: such as /dev/xvdb.
+        (String) Device information of the created disk: such as /dev/xvdb.
         """
         return pulumi.get(self, "device")
 
@@ -10018,7 +11379,7 @@ class GetInstancesInstanceDiskDeviceMappingResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The ID of the Disk.
+        (String) The ID of the Disk.
         """
         return pulumi.get(self, "disk_id")
 
@@ -10026,7 +11387,7 @@ class GetInstancesInstanceDiskDeviceMappingResult(dict):
     @pulumi.getter(name="diskName")
     def disk_name(self) -> _builtins.str:
         """
-        The name of the Disk.
+        (String) The name of the Disk.
         """
         return pulumi.get(self, "disk_name")
 
@@ -10034,7 +11395,7 @@ class GetInstancesInstanceDiskDeviceMappingResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        Size of the created disk.
+        (Int) Size of the created disk.
         """
         return pulumi.get(self, "size")
 
@@ -10042,7 +11403,7 @@ class GetInstancesInstanceDiskDeviceMappingResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Cloud disk type: system disk or data disk.
+        (String) Cloud disk type: system disk or data disk.
         """
         return pulumi.get(self, "type")
 
@@ -10059,9 +11420,10 @@ class GetKeyPairsKeyPairResult(dict):
                  tags: Mapping[str, _builtins.str]):
         """
         :param _builtins.str finger_print: A finger print used to retrieve specified key pair.
-        :param _builtins.str id: ID of the key pair.
-        :param Sequence['GetKeyPairsKeyPairInstanceArgs'] instances: A list of ECS instances that has been bound this key pair.
-        :param _builtins.str key_name: Name of the key pair.
+        :param _builtins.str id: (String) ID of the key pair.
+        :param Sequence['GetKeyPairsKeyPairInstanceArgs'] instances: A list of ECS instances bound to this key pair.
+        :param _builtins.str key_name: (String) The key name.
+        :param _builtins.str key_pair_name: (String) Name of the key pair.
         :param _builtins.str resource_group_id: The Id of resource group which the key pair belongs.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
@@ -10085,7 +11447,7 @@ class GetKeyPairsKeyPairResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the key pair.
+        (String) ID of the key pair.
         """
         return pulumi.get(self, "id")
 
@@ -10093,7 +11455,7 @@ class GetKeyPairsKeyPairResult(dict):
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetKeyPairsKeyPairInstanceResult']:
         """
-        A list of ECS instances that has been bound this key pair.
+        A list of ECS instances bound to this key pair.
         """
         return pulumi.get(self, "instances")
 
@@ -10101,13 +11463,16 @@ class GetKeyPairsKeyPairResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        Name of the key pair.
+        (String) The key name.
         """
         return pulumi.get(self, "key_name")
 
     @_builtins.property
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> _builtins.str:
+        """
+        (String) Name of the key pair.
+        """
         return pulumi.get(self, "key_pair_name")
 
     @_builtins.property
@@ -10143,13 +11508,18 @@ class GetKeyPairsKeyPairInstanceResult(dict):
                  status: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str availability_zone: The ID of the availability zone where the ECS instance is located.
-        :param _builtins.str instance_id: The ID of the ECS instance.
-        :param _builtins.str instance_name: The name of the ECS instance.
-        :param _builtins.str key_name: Name of the key pair.
-        :param _builtins.str private_ip: The private IP address of the ECS instance.
-        :param _builtins.str public_ip: The public IP address or EIP of the ECS instance.
-        :param _builtins.str vswitch_id: The ID of the vSwitch attached to the ECS instance.
+        :param _builtins.str availability_zone: (String) The availability zone ID.
+        :param _builtins.str description: (String) Description of the ECS instance.
+        :param _builtins.str image_id: (String) The image ID.
+        :param _builtins.str instance_id: (String) The ID of the ECS instance.
+        :param _builtins.str instance_name: (String) The name of the ECS instance.
+        :param _builtins.str instance_type: (String) The instance type.
+        :param _builtins.str key_name: (String) The key name.
+        :param _builtins.str private_ip: (String) The private IP address.
+        :param _builtins.str public_ip: (String) The public IP address.
+        :param _builtins.str region_id: (String) The region ID.
+        :param _builtins.str status: (String) The status of the ECS instance.
+        :param _builtins.str vswitch_id: (String) The vSwitch ID.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
         pulumi.set(__self__, "description", description)
@@ -10168,25 +11538,31 @@ class GetKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        The ID of the availability zone where the ECS instance is located.
+        (String) The availability zone ID.
         """
         return pulumi.get(self, "availability_zone")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) Description of the ECS instance.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
+        """
+        (String) The image ID.
+        """
         return pulumi.get(self, "image_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance.
+        (String) The ID of the ECS instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -10194,20 +11570,23 @@ class GetKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the ECS instance.
+        (String) The name of the ECS instance.
         """
         return pulumi.get(self, "instance_name")
 
     @_builtins.property
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
+        """
+        (String) The instance type.
+        """
         return pulumi.get(self, "instance_type")
 
     @_builtins.property
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        Name of the key pair.
+        (String) The key name.
         """
         return pulumi.get(self, "key_name")
 
@@ -10215,7 +11594,7 @@ class GetKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of the ECS instance.
+        (String) The private IP address.
         """
         return pulumi.get(self, "private_ip")
 
@@ -10223,25 +11602,31 @@ class GetKeyPairsKeyPairInstanceResult(dict):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> _builtins.str:
         """
-        The public IP address or EIP of the ECS instance.
+        (String) The public IP address.
         """
         return pulumi.get(self, "public_ip")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID.
+        """
         return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        (String) The status of the ECS instance.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch attached to the ECS instance.
+        (String) The vSwitch ID.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -10258,9 +11643,10 @@ class GetKeyPairsPairResult(dict):
                  tags: Mapping[str, _builtins.str]):
         """
         :param _builtins.str finger_print: A finger print used to retrieve specified key pair.
-        :param _builtins.str id: ID of the key pair.
-        :param Sequence['GetKeyPairsPairInstanceArgs'] instances: A list of ECS instances that has been bound this key pair.
-        :param _builtins.str key_name: Name of the key pair.
+        :param _builtins.str id: (String) ID of the key pair.
+        :param Sequence['GetKeyPairsPairInstanceArgs'] instances: A list of ECS instances bound to this key pair.
+        :param _builtins.str key_name: (String) The key name.
+        :param _builtins.str key_pair_name: (String) Name of the key pair.
         :param _builtins.str resource_group_id: The Id of resource group which the key pair belongs.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
@@ -10284,7 +11670,7 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the key pair.
+        (String) ID of the key pair.
         """
         return pulumi.get(self, "id")
 
@@ -10292,7 +11678,7 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetKeyPairsPairInstanceResult']:
         """
-        A list of ECS instances that has been bound this key pair.
+        A list of ECS instances bound to this key pair.
         """
         return pulumi.get(self, "instances")
 
@@ -10300,13 +11686,16 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        Name of the key pair.
+        (String) The key name.
         """
         return pulumi.get(self, "key_name")
 
     @_builtins.property
     @pulumi.getter(name="keyPairName")
     def key_pair_name(self) -> _builtins.str:
+        """
+        (String) Name of the key pair.
+        """
         return pulumi.get(self, "key_pair_name")
 
     @_builtins.property
@@ -10342,13 +11731,18 @@ class GetKeyPairsPairInstanceResult(dict):
                  status: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str availability_zone: The ID of the availability zone where the ECS instance is located.
-        :param _builtins.str instance_id: The ID of the ECS instance.
-        :param _builtins.str instance_name: The name of the ECS instance.
-        :param _builtins.str key_name: Name of the key pair.
-        :param _builtins.str private_ip: The private IP address of the ECS instance.
-        :param _builtins.str public_ip: The public IP address or EIP of the ECS instance.
-        :param _builtins.str vswitch_id: The ID of the vSwitch attached to the ECS instance.
+        :param _builtins.str availability_zone: (String) The availability zone ID.
+        :param _builtins.str description: (String) Description of the ECS instance.
+        :param _builtins.str image_id: (String) The image ID.
+        :param _builtins.str instance_id: (String) The ID of the ECS instance.
+        :param _builtins.str instance_name: (String) The name of the ECS instance.
+        :param _builtins.str instance_type: (String) The instance type.
+        :param _builtins.str key_name: (String) The key name.
+        :param _builtins.str private_ip: (String) The private IP address.
+        :param _builtins.str public_ip: (String) The public IP address.
+        :param _builtins.str region_id: (String) The region ID.
+        :param _builtins.str status: (String) The status of the ECS instance.
+        :param _builtins.str vswitch_id: (String) The vSwitch ID.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
         pulumi.set(__self__, "description", description)
@@ -10367,25 +11761,31 @@ class GetKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> _builtins.str:
         """
-        The ID of the availability zone where the ECS instance is located.
+        (String) The availability zone ID.
         """
         return pulumi.get(self, "availability_zone")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) Description of the ECS instance.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
+        """
+        (String) The image ID.
+        """
         return pulumi.get(self, "image_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the ECS instance.
+        (String) The ID of the ECS instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -10393,20 +11793,23 @@ class GetKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the ECS instance.
+        (String) The name of the ECS instance.
         """
         return pulumi.get(self, "instance_name")
 
     @_builtins.property
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
+        """
+        (String) The instance type.
+        """
         return pulumi.get(self, "instance_type")
 
     @_builtins.property
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        Name of the key pair.
+        (String) The key name.
         """
         return pulumi.get(self, "key_name")
 
@@ -10414,7 +11817,7 @@ class GetKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        The private IP address of the ECS instance.
+        (String) The private IP address.
         """
         return pulumi.get(self, "private_ip")
 
@@ -10422,25 +11825,31 @@ class GetKeyPairsPairInstanceResult(dict):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> _builtins.str:
         """
-        The public IP address or EIP of the ECS instance.
+        (String) The public IP address.
         """
         return pulumi.get(self, "public_ip")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID.
+        """
         return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        (String) The status of the ECS instance.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch attached to the ECS instance.
+        (String) The vSwitch ID.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -10477,21 +11886,34 @@ class GetNetworkInterfacesInterfaceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str creation_time: Creation time of the ENI.
-        :param _builtins.str description: Description of the ENI.
-        :param _builtins.str id: ID of the ENI.
-        :param _builtins.str instance_id: ID of the instance that the ENI is attached to.
-        :param _builtins.str mac: MAC address of the ENI.
-        :param _builtins.str name: Name of the ENI.
-        :param _builtins.str private_ip: Primary private IP of the ENI.
-        :param Sequence[_builtins.str] private_ips: A list of secondary private IP address that is assigned to the ENI.
-        :param _builtins.str resource_group_id: The Id of resource group.
-        :param Sequence[_builtins.str] security_groups: A list of security group that the ENI belongs to.
-        :param _builtins.str status: Current status of the ENI.
-        :param Mapping[str, _builtins.str] tags: A map of tags assigned to the ENI.
-        :param _builtins.str vpc_id: ID of the VPC that the ENI belongs to.
-        :param _builtins.str vswitch_id: ID of the vSwitch that the ENI is linked to.
-        :param _builtins.str zone_id: ID of the availability zone that the ENI belongs to.
+        :param Sequence['GetNetworkInterfacesInterfaceAssociatedPublicIpArgs'] associated_public_ips: The associated public IP.
+        :param _builtins.str creation_time: (String) Creation time of the ENI.
+        :param _builtins.str description: (String) Description of the ENI.
+        :param _builtins.str id: (String) ID of the ENI.
+        :param _builtins.str instance_id: The ECS instance ID that the ENI is attached to.
+        :param Sequence[_builtins.str] ipv6_sets: (List) A list of IPv6 addresses.
+        :param _builtins.str mac: (String) MAC address of the ENI.
+        :param _builtins.str name: The name of the ENIs. Deprecated; use `network_interface_name` instead.
+        :param _builtins.str network_interface_id: (String) The ID of the ENI.
+        :param _builtins.str network_interface_name: The name of the ENI.
+        :param _builtins.str network_interface_traffic_mode: (String) The traffic mode.
+        :param _builtins.str owner_id: (String) The owner ID.
+        :param _builtins.str primary_ip_address: The primary private IP address of the ENI.
+        :param _builtins.str private_ip: The primary private IP address of the ENI. Deprecated; use `primary_ip_address` instead.
+        :param Sequence[_builtins.str] private_ip_addresses: (List) A list of private IP addresses.
+        :param Sequence[_builtins.str] private_ips: (List) A list of secondary private IP address that is assigned to the ENI.
+        :param _builtins.int queue_number: (Int) The queue number.
+        :param _builtins.str resource_group_id: The Id of resource group which the network interface belongs.
+        :param Sequence[_builtins.str] security_group_ids: (List) A list of security group IDs.
+        :param Sequence[_builtins.str] security_groups: (List) A list of security group that the ENI belongs to.
+        :param _builtins.int service_id: (Int) The service ID.
+        :param _builtins.bool service_managed: Whether the ENI is service managed.
+        :param _builtins.str status: The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
+        :param Mapping[str, _builtins.str] tags: A map of tags assigned to ENIs.
+        :param _builtins.str type: The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
+        :param _builtins.str vpc_id: The VPC ID linked to ENIs.
+        :param _builtins.str vswitch_id: The vSwitch ID linked to ENIs.
+        :param _builtins.str zone_id: (String) ID of the availability zone that the ENI belongs to.
         """
         pulumi.set(__self__, "associated_public_ips", associated_public_ips)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -10525,13 +11947,16 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @_builtins.property
     @pulumi.getter(name="associatedPublicIps")
     def associated_public_ips(self) -> Sequence['outputs.GetNetworkInterfacesInterfaceAssociatedPublicIpResult']:
+        """
+        The associated public IP.
+        """
         return pulumi.get(self, "associated_public_ips")
 
     @_builtins.property
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Creation time of the ENI.
+        (String) Creation time of the ENI.
         """
         return pulumi.get(self, "creation_time")
 
@@ -10539,7 +11964,7 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the ENI.
+        (String) Description of the ENI.
         """
         return pulumi.get(self, "description")
 
@@ -10547,7 +11972,7 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the ENI.
+        (String) ID of the ENI.
         """
         return pulumi.get(self, "id")
 
@@ -10555,20 +11980,23 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of the instance that the ENI is attached to.
+        The ECS instance ID that the ENI is attached to.
         """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="ipv6Sets")
     def ipv6_sets(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of IPv6 addresses.
+        """
         return pulumi.get(self, "ipv6_sets")
 
     @_builtins.property
     @pulumi.getter
     def mac(self) -> _builtins.str:
         """
-        MAC address of the ENI.
+        (String) MAC address of the ENI.
         """
         return pulumi.get(self, "mac")
 
@@ -10576,97 +12004,127 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the ENI.
+        The name of the ENIs. Deprecated; use `network_interface_name` instead.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> _builtins.str:
+        """
+        (String) The ID of the ENI.
+        """
         return pulumi.get(self, "network_interface_id")
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaceName")
     def network_interface_name(self) -> _builtins.str:
+        """
+        The name of the ENI.
+        """
         return pulumi.get(self, "network_interface_name")
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaceTrafficMode")
     def network_interface_traffic_mode(self) -> _builtins.str:
+        """
+        (String) The traffic mode.
+        """
         return pulumi.get(self, "network_interface_traffic_mode")
 
     @_builtins.property
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
+        """
+        (String) The owner ID.
+        """
         return pulumi.get(self, "owner_id")
 
     @_builtins.property
     @pulumi.getter(name="primaryIpAddress")
     def primary_ip_address(self) -> _builtins.str:
+        """
+        The primary private IP address of the ENI.
+        """
         return pulumi.get(self, "primary_ip_address")
 
     @_builtins.property
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> _builtins.str:
         """
-        Primary private IP of the ENI.
+        The primary private IP address of the ENI. Deprecated; use `primary_ip_address` instead.
         """
         return pulumi.get(self, "private_ip")
 
     @_builtins.property
     @pulumi.getter(name="privateIpAddresses")
     def private_ip_addresses(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of private IP addresses.
+        """
         return pulumi.get(self, "private_ip_addresses")
 
     @_builtins.property
     @pulumi.getter(name="privateIps")
     def private_ips(self) -> Sequence[_builtins.str]:
         """
-        A list of secondary private IP address that is assigned to the ENI.
+        (List) A list of secondary private IP address that is assigned to the ENI.
         """
         return pulumi.get(self, "private_ips")
 
     @_builtins.property
     @pulumi.getter(name="queueNumber")
     def queue_number(self) -> _builtins.int:
+        """
+        (Int) The queue number.
+        """
         return pulumi.get(self, "queue_number")
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The Id of resource group.
+        The Id of resource group which the network interface belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of security group IDs.
+        """
         return pulumi.get(self, "security_group_ids")
 
     @_builtins.property
     @pulumi.getter(name="securityGroups")
     def security_groups(self) -> Sequence[_builtins.str]:
         """
-        A list of security group that the ENI belongs to.
+        (List) A list of security group that the ENI belongs to.
         """
         return pulumi.get(self, "security_groups")
 
     @_builtins.property
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.int:
+        """
+        (Int) The service ID.
+        """
         return pulumi.get(self, "service_id")
 
     @_builtins.property
     @pulumi.getter(name="serviceManaged")
     def service_managed(self) -> _builtins.bool:
+        """
+        Whether the ENI is service managed.
+        """
         return pulumi.get(self, "service_managed")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Current status of the ENI.
+        The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
         """
         return pulumi.get(self, "status")
 
@@ -10674,20 +12132,23 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A map of tags assigned to the ENI.
+        A map of tags assigned to ENIs.
         """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
+        """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        ID of the VPC that the ENI belongs to.
+        The VPC ID linked to ENIs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -10695,7 +12156,7 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        ID of the vSwitch that the ENI is linked to.
+        The vSwitch ID linked to ENIs.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -10703,7 +12164,7 @@ class GetNetworkInterfacesInterfaceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        ID of the availability zone that the ENI belongs to.
+        (String) ID of the availability zone that the ENI belongs to.
         """
         return pulumi.get(self, "zone_id")
 
@@ -10712,12 +12173,252 @@ class GetNetworkInterfacesInterfaceResult(dict):
 class GetNetworkInterfacesInterfaceAssociatedPublicIpResult(dict):
     def __init__(__self__, *,
                  public_ip_address: _builtins.str):
+        """
+        :param _builtins.str public_ip_address: (String) The public IP address.
+        """
         pulumi.set(__self__, "public_ip_address", public_ip_address)
 
     @_builtins.property
     @pulumi.getter(name="publicIpAddress")
     def public_ip_address(self) -> _builtins.str:
+        """
+        (String) The public IP address.
+        """
         return pulumi.get(self, "public_ip_address")
+
+
+@pulumi.output_type
+class GetPlanMaintenanceWindowsTimeoutsResult(dict):
+    def __init__(__self__, *,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str read: The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class GetPlanMaintenanceWindowsWindowResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 enable: _builtins.bool,
+                 min_maintenance_interval: _builtins.int,
+                 modified_time: _builtins.str,
+                 plan_window_id: _builtins.str,
+                 plan_window_name: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 scope: _builtins.str,
+                 support_maintenance_action: _builtins.str,
+                 tags: Sequence['outputs.GetPlanMaintenanceWindowsWindowTagResult'],
+                 time_period: 'outputs.GetPlanMaintenanceWindowsWindowTimePeriodResult'):
+        """
+        :param _builtins.str create_time: (String) The creation time of the window, in ISO 8601 UTC format.
+        :param _builtins.bool enable: Filter the plan maintenance windows by their enablement. The value is sent to the server as the `Enable` filter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        :param _builtins.int min_maintenance_interval: (Int) The minimum lead time, in hours, from publication of a matching planned-maintenance event to its planned execution. Defaults to `1` when not configured; only `Reboot`/`Redeploy` windows can carry a non-default value.
+        :param _builtins.str modified_time: (String) The last modification time of the window.
+        :param _builtins.str plan_window_id: (String) The unique ID of the plan maintenance window.
+        :param _builtins.str plan_window_name: (String) The name of the plan maintenance window.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group that the window applies to.
+        :param _builtins.str scope: (String) The scope of the target resources (`All`, `Tag` or `ResourceGroup`).
+        :param _builtins.str support_maintenance_action: (String) The maintenance action supported by the window. Valid values: `Redeploy`, `PerformanceImpact`, `Reboot`.
+        :param Sequence['GetPlanMaintenanceWindowsWindowTagArgs'] tags: (Set of Object) The tag key-value pairs used to filter the target resources. See `windows-tags` below.
+        :param 'GetPlanMaintenanceWindowsWindowTimePeriodArgs' time_period: (Object) The period and time ranges of the window. See `windows-time_period` below.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "min_maintenance_interval", min_maintenance_interval)
+        pulumi.set(__self__, "modified_time", modified_time)
+        pulumi.set(__self__, "plan_window_id", plan_window_id)
+        pulumi.set(__self__, "plan_window_name", plan_window_name)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "scope", scope)
+        pulumi.set(__self__, "support_maintenance_action", support_maintenance_action)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "time_period", time_period)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time of the window, in ISO 8601 UTC format.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> _builtins.bool:
+        """
+        Filter the plan maintenance windows by their enablement. The value is sent to the server as the `Enable` filter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="minMaintenanceInterval")
+    def min_maintenance_interval(self) -> _builtins.int:
+        """
+        (Int) The minimum lead time, in hours, from publication of a matching planned-maintenance event to its planned execution. Defaults to `1` when not configured; only `Reboot`/`Redeploy` windows can carry a non-default value.
+        """
+        return pulumi.get(self, "min_maintenance_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="modifiedTime")
+    def modified_time(self) -> _builtins.str:
+        """
+        (String) The last modification time of the window.
+        """
+        return pulumi.get(self, "modified_time")
+
+    @_builtins.property
+    @pulumi.getter(name="planWindowId")
+    def plan_window_id(self) -> _builtins.str:
+        """
+        (String) The unique ID of the plan maintenance window.
+        """
+        return pulumi.get(self, "plan_window_id")
+
+    @_builtins.property
+    @pulumi.getter(name="planWindowName")
+    def plan_window_name(self) -> _builtins.str:
+        """
+        (String) The name of the plan maintenance window.
+        """
+        return pulumi.get(self, "plan_window_name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the resource group that the window applies to.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> _builtins.str:
+        """
+        (String) The scope of the target resources (`All`, `Tag` or `ResourceGroup`).
+        """
+        return pulumi.get(self, "scope")
+
+    @_builtins.property
+    @pulumi.getter(name="supportMaintenanceAction")
+    def support_maintenance_action(self) -> _builtins.str:
+        """
+        (String) The maintenance action supported by the window. Valid values: `Redeploy`, `PerformanceImpact`, `Reboot`.
+        """
+        return pulumi.get(self, "support_maintenance_action")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetPlanMaintenanceWindowsWindowTagResult']:
+        """
+        (Set of Object) The tag key-value pairs used to filter the target resources. See `windows-tags` below.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="timePeriod")
+    def time_period(self) -> 'outputs.GetPlanMaintenanceWindowsWindowTimePeriodResult':
+        """
+        (Object) The period and time ranges of the window. See `windows-time_period` below.
+        """
+        return pulumi.get(self, "time_period")
+
+
+@pulumi.output_type
+class GetPlanMaintenanceWindowsWindowTagResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: (String) The key of the tag.
+        :param _builtins.str value: (String) The value of the tag.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        (String) The key of the tag.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (String) The value of the tag.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetPlanMaintenanceWindowsWindowTimePeriodResult(dict):
+    def __init__(__self__, *,
+                 period_unit: _builtins.str,
+                 range_lists: Sequence['outputs.GetPlanMaintenanceWindowsWindowTimePeriodRangeListResult']):
+        """
+        :param _builtins.str period_unit: (String) The period unit of the window (`Daily` or `Weekly`).
+        :param Sequence['GetPlanMaintenanceWindowsWindowTimePeriodRangeListArgs'] range_lists: (List of Object) The time ranges in which the window takes effect. See `windows-time_period-range_list` below.
+        """
+        pulumi.set(__self__, "period_unit", period_unit)
+        pulumi.set(__self__, "range_lists", range_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="periodUnit")
+    def period_unit(self) -> _builtins.str:
+        """
+        (String) The period unit of the window (`Daily` or `Weekly`).
+        """
+        return pulumi.get(self, "period_unit")
+
+    @_builtins.property
+    @pulumi.getter(name="rangeLists")
+    def range_lists(self) -> Sequence['outputs.GetPlanMaintenanceWindowsWindowTimePeriodRangeListResult']:
+        """
+        (List of Object) The time ranges in which the window takes effect. See `windows-time_period-range_list` below.
+        """
+        return pulumi.get(self, "range_lists")
+
+
+@pulumi.output_type
+class GetPlanMaintenanceWindowsWindowTimePeriodRangeListResult(dict):
+    def __init__(__self__, *,
+                 end_time: _builtins.str,
+                 start_time: _builtins.str):
+        """
+        :param _builtins.str end_time: (String) The end time of the window (UTC).
+        :param _builtins.str start_time: (String) The start time of the window (UTC).
+        """
+        pulumi.set(__self__, "end_time", end_time)
+        pulumi.set(__self__, "start_time", start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="endTime")
+    def end_time(self) -> _builtins.str:
+        """
+        (String) The end time of the window (UTC).
+        """
+        return pulumi.get(self, "end_time")
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> _builtins.str:
+        """
+        (String) The start time of the window (UTC).
+        """
+        return pulumi.get(self, "start_time")
 
 
 @pulumi.output_type
@@ -10737,19 +12438,19 @@ class GetSecurityGroupRulesRuleResult(dict):
                  source_group_id: _builtins.str,
                  source_group_owner_account: _builtins.str):
         """
-        :param _builtins.str description: The description of the rule.
-        :param _builtins.str dest_cidr_ip: Target IP address segment for egress authorization.
-        :param _builtins.str dest_group_id: Target security group id for ingress authorization.
-        :param _builtins.str dest_group_owner_account: Alibaba Cloud account of the target security group.
+        :param _builtins.str description: (String) The description of the rule.
+        :param _builtins.str dest_cidr_ip: (String) Target IP address segment for egress authorization.
+        :param _builtins.str dest_group_id: (String) Target security group id for ingress authorization.
+        :param _builtins.str dest_group_owner_account: (String) Alibaba Cloud account of the target security group.
         :param _builtins.str direction: Authorization direction. Valid values are: `ingress` or `egress`.
-        :param _builtins.str ip_protocol: The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
-        :param _builtins.str nic_type: Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
-        :param _builtins.str policy: Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
-        :param _builtins.str port_range: The range of port numbers.
-        :param _builtins.int priority: Rule priority.
-        :param _builtins.str source_cidr_ip: Source IP address segment for ingress authorization.
-        :param _builtins.str source_group_id: Source security group ID for ingress authorization.
-        :param _builtins.str source_group_owner_account: Alibaba Cloud account of the source security group.
+        :param _builtins.str ip_protocol: The IP protocol. Supported values:
+        :param _builtins.str nic_type: Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
+        :param _builtins.str policy: Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
+        :param _builtins.str port_range: (String) The range of port numbers.
+        :param _builtins.int priority: (Int) Rule priority.
+        :param _builtins.str source_cidr_ip: (String) Source IP address segment for ingress authorization.
+        :param _builtins.str source_group_id: (String) Source security group ID for ingress authorization.
+        :param _builtins.str source_group_owner_account: (String) Alibaba Cloud account of the source security group.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "dest_cidr_ip", dest_cidr_ip)
@@ -10769,7 +12470,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the rule.
+        (String) The description of the rule.
         """
         return pulumi.get(self, "description")
 
@@ -10777,7 +12478,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="destCidrIp")
     def dest_cidr_ip(self) -> _builtins.str:
         """
-        Target IP address segment for egress authorization.
+        (String) Target IP address segment for egress authorization.
         """
         return pulumi.get(self, "dest_cidr_ip")
 
@@ -10785,7 +12486,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="destGroupId")
     def dest_group_id(self) -> _builtins.str:
         """
-        Target security group id for ingress authorization.
+        (String) Target security group id for ingress authorization.
         """
         return pulumi.get(self, "dest_group_id")
 
@@ -10793,7 +12494,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="destGroupOwnerAccount")
     def dest_group_owner_account(self) -> _builtins.str:
         """
-        Alibaba Cloud account of the target security group.
+        (String) Alibaba Cloud account of the target security group.
         """
         return pulumi.get(self, "dest_group_owner_account")
 
@@ -10809,7 +12510,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> _builtins.str:
         """
-        The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+        The IP protocol. Supported values:
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -10817,7 +12518,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="nicType")
     def nic_type(self) -> _builtins.str:
         """
-        Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+        Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
         """
         return pulumi.get(self, "nic_type")
 
@@ -10825,7 +12526,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+        Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
         """
         return pulumi.get(self, "policy")
 
@@ -10833,7 +12534,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="portRange")
     def port_range(self) -> _builtins.str:
         """
-        The range of port numbers.
+        (String) The range of port numbers.
         """
         return pulumi.get(self, "port_range")
 
@@ -10841,7 +12542,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Rule priority.
+        (Int) Rule priority.
         """
         return pulumi.get(self, "priority")
 
@@ -10849,7 +12550,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="sourceCidrIp")
     def source_cidr_ip(self) -> _builtins.str:
         """
-        Source IP address segment for ingress authorization.
+        (String) Source IP address segment for ingress authorization.
         """
         return pulumi.get(self, "source_cidr_ip")
 
@@ -10857,7 +12558,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="sourceGroupId")
     def source_group_id(self) -> _builtins.str:
         """
-        Source security group ID for ingress authorization.
+        (String) Source security group ID for ingress authorization.
         """
         return pulumi.get(self, "source_group_id")
 
@@ -10865,7 +12566,7 @@ class GetSecurityGroupRulesRuleResult(dict):
     @pulumi.getter(name="sourceGroupOwnerAccount")
     def source_group_owner_account(self) -> _builtins.str:
         """
-        Alibaba Cloud account of the source security group.
+        (String) Alibaba Cloud account of the source security group.
         """
         return pulumi.get(self, "source_group_owner_account")
 
@@ -10883,15 +12584,16 @@ class GetSecurityGroupsGroupResult(dict):
                  vpc_id: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str creation_time: Creation time of the security group.
-        :param _builtins.str description: The description of the security group.
-        :param _builtins.str id: The ID of the security group.
-        :param _builtins.bool inner_access: Whether to allow inner network access.
-        :param _builtins.str name: The name of the security group.
-        :param _builtins.str resource_group_id: The Id of resource group which the security_group belongs.
-        :param _builtins.str security_group_type: The type of the security group.
+        :param _builtins.str creation_time: (String) Creation time of the security group.
+        :param _builtins.str description: (String) The description of the security group.
+        :param _builtins.str id: (String) The ID of the security group.
+        :param _builtins.bool inner_access: (Bool) Whether to allow inner network access.
+        :param _builtins.str name: (String) The name of the security group.
+        :param _builtins.str resource_group_id: The Id of resource group which the `security_group` belongs.
+        :param _builtins.str security_group_type: (String) The type of the security group.
         :param _builtins.str vpc_id: Used to retrieve security groups that belong to the specified VPC ID.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the ECS instances. It must be in the format:
+               
                ```python
                import pulumi
                import pulumi_alicloud as alicloud
@@ -10917,7 +12619,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Creation time of the security group.
+        (String) Creation time of the security group.
         """
         return pulumi.get(self, "creation_time")
 
@@ -10925,7 +12627,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the security group.
+        (String) The description of the security group.
         """
         return pulumi.get(self, "description")
 
@@ -10933,7 +12635,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "id")
 
@@ -10941,7 +12643,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter(name="innerAccess")
     def inner_access(self) -> _builtins.bool:
         """
-        Whether to allow inner network access.
+        (Bool) Whether to allow inner network access.
         """
         return pulumi.get(self, "inner_access")
 
@@ -10949,7 +12651,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the security group.
+        (String) The name of the security group.
         """
         return pulumi.get(self, "name")
 
@@ -10957,7 +12659,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The Id of resource group which the security_group belongs.
+        The Id of resource group which the `security_group` belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -10965,7 +12667,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter(name="securityGroupType")
     def security_group_type(self) -> _builtins.str:
         """
-        The type of the security group.
+        (String) The type of the security group.
         """
         return pulumi.get(self, "security_group_type")
 
@@ -10982,6 +12684,7 @@ class GetSecurityGroupsGroupResult(dict):
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         A map of tags assigned to the ECS instances. It must be in the format:
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -11025,21 +12728,37 @@ class GetSnapshotsSnapshotResult(dict):
                  type: _builtins.str,
                  usage: _builtins.str):
         """
-        :param _builtins.str creation_time: Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
-        :param _builtins.str description: Description of the snapshot.
-        :param _builtins.bool encrypted: Whether the snapshot is encrypted or not.
-        :param _builtins.str id: ID of the snapshot.
-        :param _builtins.str name: Name of the snapshot.
-        :param _builtins.str product_code: Product code on the image market place.
-        :param _builtins.str progress: Progress of snapshot creation, presented in percentage.
-        :param _builtins.int remain_time: The remaining time of a snapshot creation task, in seconds.
-        :param _builtins.int retention_days: The number of days that an automatic snapshot retains in the console for your instance.
-        :param _builtins.str source_disk_id: Source disk ID, which is retained after the source disk of the snapshot is deleted.
-        :param _builtins.str source_disk_size: Size of the source disk, measured in GB.
-        :param _builtins.str source_disk_type: Source disk attribute. Value range: `System`,`Data`.
-        :param _builtins.str status: The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
-        :param Mapping[str, _builtins.str] tags: A map of tags assigned to the snapshot.
-        :param _builtins.str usage: Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `image_disk` and `none`.
+        :param _builtins.str category: The category of the snapshot. Valid values: `flash`, `standard`.
+        :param _builtins.str creation_time: (String) Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
+        :param _builtins.str description: (String) Description of the snapshot.
+        :param _builtins.str disk_id: (String) The source disk ID.
+        :param _builtins.bool encrypted: Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
+        :param _builtins.str id: (String) ID of the snapshot.
+        :param _builtins.bool instant_access: (Bool) Whether instant access is enabled.
+        :param _builtins.int instant_access_retention_days: (Int) The retention days of instant access.
+        :param _builtins.str name: (String) Name of the snapshot.
+        :param _builtins.str product_code: (String) Product code on the image market place.
+        :param _builtins.str progress: (String) Progress of snapshot creation, presented in percentage.
+        :param _builtins.int remain_time: (Int) The remaining time of a snapshot creation task, in seconds.
+        :param _builtins.str resource_group_id: The resource group ID.
+        :param _builtins.int retention_days: (Int) The number of days that an automatic snapshot retains in the console for your instance.
+        :param _builtins.str snapshot_id: (String) The ID of the snapshot.
+        :param _builtins.str snapshot_name: The name of the snapshot.
+        :param _builtins.str snapshot_sn: (String) The SN of the snapshot.
+        :param _builtins.str snapshot_type: The type of the snapshot. Valid values: `auto`, `user`, `all`. Default Value: `all`.
+        :param _builtins.str source_disk_id: (String) Source disk ID, which is retained after the source disk of the snapshot is deleted.
+        :param _builtins.str source_disk_size: (String) Size of the source disk, measured in GB.
+        :param _builtins.str source_disk_type: The type of source disk:
+               * `System`: The snapshots are created for system disks.
+               * `Data`: The snapshots are created for data disks.
+        :param _builtins.str source_storage_type: (String) The source storage type.
+        :param _builtins.str status: The specified snapshot status. Default value: `all`. Optional values:
+        :param Mapping[str, _builtins.str] tags: A map of tags assigned to snapshots.
+        :param _builtins.str type: The snapshot category. Default value: `all`. Optional values:
+               * auto: Auto snapshots.
+               * user: Manual snapshots.
+               * all: Auto and manual snapshots.
+        :param _builtins.str usage: The usage of the snapshot:
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -11071,13 +12790,16 @@ class GetSnapshotsSnapshotResult(dict):
     @_builtins.property
     @pulumi.getter
     def category(self) -> _builtins.str:
+        """
+        The category of the snapshot. Valid values: `flash`, `standard`.
+        """
         return pulumi.get(self, "category")
 
     @_builtins.property
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
+        (String) Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
         """
         return pulumi.get(self, "creation_time")
 
@@ -11085,20 +12807,23 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the snapshot.
+        (String) Description of the snapshot.
         """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
+        """
+        (String) The source disk ID.
+        """
         return pulumi.get(self, "disk_id")
 
     @_builtins.property
     @pulumi.getter
     def encrypted(self) -> _builtins.bool:
         """
-        Whether the snapshot is encrypted or not.
+        Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
         """
         return pulumi.get(self, "encrypted")
 
@@ -11106,25 +12831,31 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the snapshot.
+        (String) ID of the snapshot.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="instantAccess")
     def instant_access(self) -> _builtins.bool:
+        """
+        (Bool) Whether instant access is enabled.
+        """
         return pulumi.get(self, "instant_access")
 
     @_builtins.property
     @pulumi.getter(name="instantAccessRetentionDays")
     def instant_access_retention_days(self) -> _builtins.int:
+        """
+        (Int) The retention days of instant access.
+        """
         return pulumi.get(self, "instant_access_retention_days")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the snapshot.
+        (String) Name of the snapshot.
         """
         return pulumi.get(self, "name")
 
@@ -11132,7 +12863,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
         """
-        Product code on the image market place.
+        (String) Product code on the image market place.
         """
         return pulumi.get(self, "product_code")
 
@@ -11140,7 +12871,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def progress(self) -> _builtins.str:
         """
-        Progress of snapshot creation, presented in percentage.
+        (String) Progress of snapshot creation, presented in percentage.
         """
         return pulumi.get(self, "progress")
 
@@ -11148,48 +12879,63 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="remainTime")
     def remain_time(self) -> _builtins.int:
         """
-        The remaining time of a snapshot creation task, in seconds.
+        (Int) The remaining time of a snapshot creation task, in seconds.
         """
         return pulumi.get(self, "remain_time")
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
+        """
+        The resource group ID.
+        """
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        The number of days that an automatic snapshot retains in the console for your instance.
+        (Int) The number of days that an automatic snapshot retains in the console for your instance.
         """
         return pulumi.get(self, "retention_days")
 
     @_builtins.property
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> _builtins.str:
+        """
+        (String) The ID of the snapshot.
+        """
         return pulumi.get(self, "snapshot_id")
 
     @_builtins.property
     @pulumi.getter(name="snapshotName")
     def snapshot_name(self) -> _builtins.str:
+        """
+        The name of the snapshot.
+        """
         return pulumi.get(self, "snapshot_name")
 
     @_builtins.property
     @pulumi.getter(name="snapshotSn")
     def snapshot_sn(self) -> _builtins.str:
+        """
+        (String) The SN of the snapshot.
+        """
         return pulumi.get(self, "snapshot_sn")
 
     @_builtins.property
     @pulumi.getter(name="snapshotType")
     def snapshot_type(self) -> _builtins.str:
+        """
+        The type of the snapshot. Valid values: `auto`, `user`, `all`. Default Value: `all`.
+        """
         return pulumi.get(self, "snapshot_type")
 
     @_builtins.property
     @pulumi.getter(name="sourceDiskId")
     def source_disk_id(self) -> _builtins.str:
         """
-        Source disk ID, which is retained after the source disk of the snapshot is deleted.
+        (String) Source disk ID, which is retained after the source disk of the snapshot is deleted.
         """
         return pulumi.get(self, "source_disk_id")
 
@@ -11197,7 +12943,7 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceDiskSize")
     def source_disk_size(self) -> _builtins.str:
         """
-        Size of the source disk, measured in GB.
+        (String) Size of the source disk, measured in GB.
         """
         return pulumi.get(self, "source_disk_size")
 
@@ -11205,20 +12951,25 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter(name="sourceDiskType")
     def source_disk_type(self) -> _builtins.str:
         """
-        Source disk attribute. Value range: `System`,`Data`.
+        The type of source disk:
+        * `System`: The snapshots are created for system disks.
+        * `Data`: The snapshots are created for data disks.
         """
         return pulumi.get(self, "source_disk_type")
 
     @_builtins.property
     @pulumi.getter(name="sourceStorageType")
     def source_storage_type(self) -> _builtins.str:
+        """
+        (String) The source storage type.
+        """
         return pulumi.get(self, "source_storage_type")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+        The specified snapshot status. Default value: `all`. Optional values:
         """
         return pulumi.get(self, "status")
 
@@ -11226,20 +12977,26 @@ class GetSnapshotsSnapshotResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A map of tags assigned to the snapshot.
+        A map of tags assigned to snapshots.
         """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        The snapshot category. Default value: `all`. Optional values:
+        * auto: Auto snapshots.
+        * user: Manual snapshots.
+        * all: Auto and manual snapshots.
+        """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
     def usage(self) -> _builtins.str:
         """
-        Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `image_disk` and `none`.
+        The usage of the snapshot:
         """
         return pulumi.get(self, "usage")
 

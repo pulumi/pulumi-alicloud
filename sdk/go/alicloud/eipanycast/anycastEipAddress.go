@@ -75,19 +75,19 @@ type AnycastEipAddress struct {
 	AnycastEipAddressName pulumi.StringPtrOutput `pulumi:"anycastEipAddressName"`
 	// The peak bandwidth of the Anycast EIP instance, in Mbps.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
-	// Anycast EIP instance creation time.
+	// (String) Anycast EIP instance creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Anycast EIP instance description
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrOutput `pulumi:"internetChargeType"`
-	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringPtrOutput `pulumi:"paymentType"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
 	ServiceLocation pulumi.StringOutput `pulumi:"serviceLocation"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// List of resource-bound tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -130,19 +130,19 @@ type anycastEipAddressState struct {
 	AnycastEipAddressName *string `pulumi:"anycastEipAddressName"`
 	// The peak bandwidth of the Anycast EIP instance, in Mbps.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// Anycast EIP instance creation time.
+	// (String) Anycast EIP instance creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Anycast EIP instance description
 	Description *string `pulumi:"description"`
-	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
 	ServiceLocation *string `pulumi:"serviceLocation"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// List of resource-bound tags.
 	Tags map[string]string `pulumi:"tags"`
@@ -153,19 +153,19 @@ type AnycastEipAddressState struct {
 	AnycastEipAddressName pulumi.StringPtrInput
 	// The peak bandwidth of the Anycast EIP instance, in Mbps.
 	Bandwidth pulumi.IntPtrInput
-	// Anycast EIP instance creation time.
+	// (String) Anycast EIP instance creation time.
 	CreateTime pulumi.StringPtrInput
 	// Anycast EIP instance description
 	Description pulumi.StringPtrInput
-	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
-	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringPtrInput
 	// Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
 	ServiceLocation pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// List of resource-bound tags.
 	Tags pulumi.StringMapInput
@@ -188,9 +188,9 @@ type anycastEipAddressArgs struct {
 	Bandwidth *int `pulumi:"bandwidth"`
 	// Anycast EIP instance description
 	Description *string `pulumi:"description"`
-	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -208,9 +208,9 @@ type AnycastEipAddressArgs struct {
 	Bandwidth pulumi.IntPtrInput
 	// Anycast EIP instance description
 	Description pulumi.StringPtrInput
-	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+	// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
-	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+	// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
 	// The ID of the resource group to which the instance belongs.
 	ResourceGroupId pulumi.StringPtrInput
@@ -317,7 +317,7 @@ func (o AnycastEipAddressOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *AnycastEipAddress) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// Anycast EIP instance creation time.
+// (String) Anycast EIP instance creation time.
 func (o AnycastEipAddressOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnycastEipAddress) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -327,12 +327,12 @@ func (o AnycastEipAddressOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AnycastEipAddress) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+// The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
 func (o AnycastEipAddressOutput) InternetChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AnycastEipAddress) pulumi.StringPtrOutput { return v.InternetChargeType }).(pulumi.StringPtrOutput)
 }
 
-// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+// The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 func (o AnycastEipAddressOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AnycastEipAddress) pulumi.StringPtrOutput { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
@@ -347,7 +347,7 @@ func (o AnycastEipAddressOutput) ServiceLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnycastEipAddress) pulumi.StringOutput { return v.ServiceLocation }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o AnycastEipAddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AnycastEipAddress) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -286,11 +286,11 @@ export class Secret extends pulumi.CustomResource {
     }
 
     /**
-     * The ARN of the secret.
+     * (String) The ARN of the secret.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * (Available since v1.224.0) The time when the secret is created.
+     * (String, Available since v1.224.0) The time when the secret is created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -298,7 +298,9 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS instance.
+     *
+     * > **NOTE:** In KMS 3.0, this parameter is required.
      */
     declare public readonly dkmsInstanceId: pulumi.Output<string | undefined>;
     /**
@@ -306,7 +308,9 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly enableAutomaticRotation: pulumi.Output<boolean | undefined>;
     /**
-     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+     *
+     * > **NOTE:** In KMS 3.0, this parameter is required.
      */
     declare public readonly encryptionKeyId: pulumi.Output<string | undefined>;
     /**
@@ -318,7 +322,7 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly forceDeleteWithoutRecovery: pulumi.Output<boolean | undefined>;
     /**
-     * The time when the secret is scheduled to be deleted.
+     * (String) The time when the secret is scheduled to be deleted.
      */
     declare public /*out*/ readonly plannedDeleteTime: pulumi.Output<string>;
     /**
@@ -326,7 +330,9 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly policy: pulumi.Output<string>;
     /**
-     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+     *
+     * > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
      */
     declare public readonly recoveryWindowInDays: pulumi.Output<number | undefined>;
     /**
@@ -334,7 +340,10 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly rotationInterval: pulumi.Output<string | undefined>;
     /**
-     * The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     * The data of the secret.
+     *
+     * > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     *
      * - `Generic`: any custom string.
      * - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
      * - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -448,11 +457,11 @@ export class Secret extends pulumi.CustomResource {
  */
 export interface SecretState {
     /**
-     * The ARN of the secret.
+     * (String) The ARN of the secret.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.224.0) The time when the secret is created.
+     * (String, Available since v1.224.0) The time when the secret is created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -460,7 +469,9 @@ export interface SecretState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS instance.
+     *
+     * > **NOTE:** In KMS 3.0, this parameter is required.
      */
     dkmsInstanceId?: pulumi.Input<string | undefined>;
     /**
@@ -468,7 +479,9 @@ export interface SecretState {
      */
     enableAutomaticRotation?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+     *
+     * > **NOTE:** In KMS 3.0, this parameter is required.
      */
     encryptionKeyId?: pulumi.Input<string | undefined>;
     /**
@@ -480,7 +493,7 @@ export interface SecretState {
      */
     forceDeleteWithoutRecovery?: pulumi.Input<boolean | undefined>;
     /**
-     * The time when the secret is scheduled to be deleted.
+     * (String) The time when the secret is scheduled to be deleted.
      */
     plannedDeleteTime?: pulumi.Input<string | undefined>;
     /**
@@ -488,7 +501,9 @@ export interface SecretState {
      */
     policy?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+     *
+     * > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
      */
     recoveryWindowInDays?: pulumi.Input<number | undefined>;
     /**
@@ -496,7 +511,10 @@ export interface SecretState {
      */
     rotationInterval?: pulumi.Input<string | undefined>;
     /**
-     * The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     * The data of the secret.
+     *
+     * > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     *
      * - `Generic`: any custom string.
      * - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
      * - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.
@@ -545,7 +563,9 @@ export interface SecretArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS instance.
+     *
+     * > **NOTE:** In KMS 3.0, this parameter is required.
      */
     dkmsInstanceId?: pulumi.Input<string | undefined>;
     /**
@@ -553,7 +573,9 @@ export interface SecretArgs {
      */
     enableAutomaticRotation?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+     * The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+     *
+     * > **NOTE:** In KMS 3.0, this parameter is required.
      */
     encryptionKeyId?: pulumi.Input<string | undefined>;
     /**
@@ -569,7 +591,9 @@ export interface SecretArgs {
      */
     policy?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
+     * Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+     *
+     * > **NOTE:** If `forceDeleteWithoutRecovery` is set to `true`, `recoveryWindowInDays` will be ignored.
      */
     recoveryWindowInDays?: pulumi.Input<number | undefined>;
     /**
@@ -577,7 +601,10 @@ export interface SecretArgs {
      */
     rotationInterval?: pulumi.Input<string | undefined>;
     /**
-     * The data of the secret. **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     * The data of the secret.
+     *
+     * > **NOTE:** From version 1.204.1, `secretData` updating diff will be ignored when `secretType` is not `Generic`. The expected format of `secretData` depends on `secretType`:
+     *
      * - `Generic`: any custom string.
      * - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"<rds-account-name>","AccountPassword":"<rds-account-password>"}]}`.
      * - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"<access-key-id>","AccessKeySecret":"<access-key-secret>"}]}`.

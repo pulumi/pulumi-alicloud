@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterVpnAttachmentsAttachment {
     /**
-     * @return Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+     * @return (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
      * 
      */
     private Boolean autoPublishRouteEnabled;
@@ -26,22 +26,22 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
      */
     private String cenId;
     /**
-     * @return (Available since v1.245.0) The billing method of the VPN attachment.
+     * @return (String, Available since v1.245.0) The billing method of the VPN attachment.
      * 
      */
     private String chargeType;
     /**
-     * @return The time when the VPN connection was created.
+     * @return (String) The time when the VPN connection was created.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The type of resource attached to the transit router.
+     * @return (String) The type of resource attached to the transit router.
      * 
      */
     private String resourceType;
@@ -56,7 +56,7 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
      */
     private Map<String,String> tags;
     /**
-     * @return The description of the IPsec-VPN connection.
+     * @return (String) The description of the IPsec-VPN connection.
      * 
      */
     private String transitRouterAttachmentDescription;
@@ -66,7 +66,7 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
      */
     private String transitRouterAttachmentId;
     /**
-     * @return The name of the VPN attachment.
+     * @return (String) The name of the VPN attachment.
      * 
      */
     private String transitRouterAttachmentName;
@@ -76,12 +76,12 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
      */
     private String transitRouterId;
     /**
-     * @return The ID of the IPsec-VPN attachment.
+     * @return (String) The ID of the IPsec-VPN attachment.
      * 
      */
     private String vpnId;
     /**
-     * @return The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+     * @return (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
      * 
      */
     private Integer vpnOwnerId;
@@ -93,7 +93,7 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
 
     private GetTransitRouterVpnAttachmentsAttachment() {}
     /**
-     * @return Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
+     * @return (Bool) Specifies whether to allow the transit router to automatically advertise routes to the IPsec-VPN attachment.
      * 
      */
     public Boolean autoPublishRouteEnabled() {
@@ -107,28 +107,28 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
         return this.cenId;
     }
     /**
-     * @return (Available since v1.245.0) The billing method of the VPN attachment.
+     * @return (String, Available since v1.245.0) The billing method of the VPN attachment.
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return The time when the VPN connection was created.
+     * @return (String) The time when the VPN connection was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type of resource attached to the transit router.
+     * @return (String) The type of resource attached to the transit router.
      * 
      */
     public String resourceType() {
@@ -149,7 +149,7 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
         return this.tags;
     }
     /**
-     * @return The description of the IPsec-VPN connection.
+     * @return (String) The description of the IPsec-VPN connection.
      * 
      */
     public String transitRouterAttachmentDescription() {
@@ -163,7 +163,7 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
         return this.transitRouterAttachmentId;
     }
     /**
-     * @return The name of the VPN attachment.
+     * @return (String) The name of the VPN attachment.
      * 
      */
     public String transitRouterAttachmentName() {
@@ -177,14 +177,14 @@ public final class GetTransitRouterVpnAttachmentsAttachment {
         return this.transitRouterId;
     }
     /**
-     * @return The ID of the IPsec-VPN attachment.
+     * @return (String) The ID of the IPsec-VPN attachment.
      * 
      */
     public String vpnId() {
         return this.vpnId;
     }
     /**
-     * @return The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
+     * @return (Int) The ID of the Alibaba Cloud account to which the IPsec-VPN connection belongs.
      * 
      */
     public Integer vpnOwnerId() {

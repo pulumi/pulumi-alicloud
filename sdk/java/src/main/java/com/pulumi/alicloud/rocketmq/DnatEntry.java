@@ -139,14 +139,14 @@ public class DnatEntry extends com.pulumi.resources.CustomResource {
         return this.internalPort;
     }
     /**
-     * The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+     * The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      * 
      */
     @Export(name="ipProtocol", refs={String.class}, tree="[0]")
     private Output<String> ipProtocol;
 
     /**
-     * @return The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+     * @return The protocol type. Valid values: `any`, `tcp`, `udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      * 
      */
     public Output<String> ipProtocol() {
@@ -167,14 +167,14 @@ public class DnatEntry extends com.pulumi.resources.CustomResource {
         return this.sagId;
     }
     /**
-     * The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+     * The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+     * @return The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
      * 
      */
     public Output<String> type() {

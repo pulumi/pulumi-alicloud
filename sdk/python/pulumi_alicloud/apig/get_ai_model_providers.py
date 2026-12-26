@@ -48,7 +48,7 @@ class GetAiModelProvidersResult:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> _builtins.str:
         """
-        The gateway ID of the model card.
+        (String) The gateway ID of the model card.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -64,7 +64,7 @@ class GetAiModelProvidersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Ai Model Provider IDs.
+        (List) A list of Ai Model Provider IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -77,7 +77,7 @@ class GetAiModelProvidersResult:
     @pulumi.getter
     def providers(self) -> Sequence['outputs.GetAiModelProvidersProviderResult']:
         """
-        A list of Ai Model Provider Entries. Each element contains the following attributes:
+        A list of Ai Model Provider Entries.
         """
         return pulumi.get(self, "providers")
 

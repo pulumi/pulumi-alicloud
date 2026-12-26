@@ -17,42 +17,42 @@ public final class GetDeployGroupsGroup {
      */
     private String appId;
     /**
-     * @return The version of the deployment package for the application.
+     * @return (String) The version of the deployment package for the application.
      * 
      */
     private String appVersionId;
     /**
-     * @return The ID of the cluster that you want to create the application.
+     * @return (String) The ID of the cluster that you want to create the application.
      * 
      */
     private String clusterId;
     /**
-     * @return The time when the instance group was created.
+     * @return (Int) The time when the instance group was created.
      * 
      */
     private Integer createTime;
     /**
-     * @return The ID of the instance group.
+     * @return (String) The ID of the instance group.
      * 
      */
     private String groupId;
     /**
-     * @return The name of the instance group. The length cannot exceed 64 characters.
+     * @return (String) The name of the instance group. The length cannot exceed 64 characters.
      * 
      */
     private String groupName;
     /**
-     * @return The type of the instance group. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+     * @return (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
      * 
      */
     private Integer groupType;
     /**
-     * @return The version of the deployment package for the instance group that was created.
+     * @return (String) The version of the deployment package for the instance group that was created.
      * 
      */
     private String packageVersionId;
     /**
-     * @return The time when the instance group was updated.
+     * @return (Int) The time when the instance group was updated.
      * 
      */
     private Integer updateTime;
@@ -66,56 +66,56 @@ public final class GetDeployGroupsGroup {
         return this.appId;
     }
     /**
-     * @return The version of the deployment package for the application.
+     * @return (String) The version of the deployment package for the application.
      * 
      */
     public String appVersionId() {
         return this.appVersionId;
     }
     /**
-     * @return The ID of the cluster that you want to create the application.
+     * @return (String) The ID of the cluster that you want to create the application.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The time when the instance group was created.
+     * @return (Int) The time when the instance group was created.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the instance group.
+     * @return (String) The ID of the instance group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The name of the instance group. The length cannot exceed 64 characters.
+     * @return (String) The name of the instance group. The length cannot exceed 64 characters.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The type of the instance group. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+     * @return (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
      * 
      */
     public Integer groupType() {
         return this.groupType;
     }
     /**
-     * @return The version of the deployment package for the instance group that was created.
+     * @return (String) The version of the deployment package for the instance group that was created.
      * 
      */
     public String packageVersionId() {
         return this.packageVersionId;
     }
     /**
-     * @return The time when the instance group was updated.
+     * @return (Int) The time when the instance group was updated.
      * 
      */
     public Integer updateTime() {

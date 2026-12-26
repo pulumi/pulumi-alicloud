@@ -162,11 +162,11 @@ export class CustomDomain extends pulumi.CustomResource {
     }
 
     /**
-     * The account id.
+     * (String) The account id.
      */
     declare public /*out*/ readonly accountId: pulumi.Output<string>;
     /**
-     * The api version of Function Compute.
+     * (String) The api version of Function Compute.
      */
     declare public /*out*/ readonly apiVersion: pulumi.Output<string>;
     /**
@@ -174,7 +174,7 @@ export class CustomDomain extends pulumi.CustomResource {
      */
     declare public readonly certConfig: pulumi.Output<outputs.fc.CustomDomainCertConfig | undefined>;
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      */
     declare public /*out*/ readonly createdTime: pulumi.Output<string>;
     /**
@@ -182,11 +182,13 @@ export class CustomDomain extends pulumi.CustomResource {
      */
     declare public readonly domainName: pulumi.Output<string>;
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
-     * The protocol, `HTTP` or `HTTP,HTTPS`.
+     * The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
@@ -242,11 +244,11 @@ export class CustomDomain extends pulumi.CustomResource {
  */
 export interface CustomDomainState {
     /**
-     * The account id.
+     * (String) The account id.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * The api version of Function Compute.
+     * (String) The api version of Function Compute.
      */
     apiVersion?: pulumi.Input<string | undefined>;
     /**
@@ -254,7 +256,7 @@ export interface CustomDomainState {
      */
     certConfig?: pulumi.Input<inputs.fc.CustomDomainCertConfig | undefined>;
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      */
     createdTime?: pulumi.Input<string | undefined>;
     /**
@@ -262,11 +264,13 @@ export interface CustomDomainState {
      */
     domainName?: pulumi.Input<string | undefined>;
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**
-     * The protocol, `HTTP` or `HTTP,HTTPS`.
+     * The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -288,7 +292,9 @@ export interface CustomDomainArgs {
      */
     domainName: pulumi.Input<string>;
     /**
-     * The protocol, `HTTP` or `HTTP,HTTPS`.
+     * The protocol. Supported values:
+     * - `HTTP`: HTTP protocol.
+     * - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
      */
     protocol: pulumi.Input<string>;
     /**

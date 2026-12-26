@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationsApplication {
     /**
-     * @return The ID of the application that you want to deploy.
+     * @return (String) The ID of the application that you want to deploy.
      * 
      */
     private String appId;
     /**
-     * @return The name of your EDAS application. Only letters &#39;-&#39; &#39;_&#39; and numbers are allowed. The length cannot exceed 36 characters.
+     * @return (String) The name of your EDAS application. Only letters &#39;-&#39; &#39;_&#39; and numbers are allowed. The length cannot exceed 36 characters.
      * 
      */
     private String appName;
     /**
-     * @return The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+     * @return (String) The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
      * 
      */
     private String applicationType;
     /**
-     * @return The package ID of Enterprise Distributed Application Service (EDAS) Container.
+     * @return (Int) The package ID of Enterprise Distributed Application Service (EDAS) Container.
      * 
      */
     private Integer buildPackageId;
     /**
-     * @return The ID of the cluster that you want to create the application.
+     * @return (String) The ID of the cluster that you want to create the application.
      * 
      */
     private String clusterId;
     /**
-     * @return The type of the cluster that you want to create. Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+     * @return (Int) The type of the cluster that you want to create. Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
      * 
      */
     private Integer clusterType;
     /**
-     * @return The ID of the namespace the application belongs to.
+     * @return (String) The ID of the namespace the application belongs to.
      * 
      */
     private String regionId;
 
     private GetApplicationsApplication() {}
     /**
-     * @return The ID of the application that you want to deploy.
+     * @return (String) The ID of the application that you want to deploy.
      * 
      */
     public String appId() {
         return this.appId;
     }
     /**
-     * @return The name of your EDAS application. Only letters &#39;-&#39; &#39;_&#39; and numbers are allowed. The length cannot exceed 36 characters.
+     * @return (String) The name of your EDAS application. Only letters &#39;-&#39; &#39;_&#39; and numbers are allowed. The length cannot exceed 36 characters.
      * 
      */
     public String appName() {
         return this.appName;
     }
     /**
-     * @return The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+     * @return (String) The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
      * 
      */
     public String applicationType() {
         return this.applicationType;
     }
     /**
-     * @return The package ID of Enterprise Distributed Application Service (EDAS) Container.
+     * @return (Int) The package ID of Enterprise Distributed Application Service (EDAS) Container.
      * 
      */
     public Integer buildPackageId() {
         return this.buildPackageId;
     }
     /**
-     * @return The ID of the cluster that you want to create the application.
+     * @return (String) The ID of the cluster that you want to create the application.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The type of the cluster that you want to create. Valid values: 1: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
+     * @return (Int) The type of the cluster that you want to create. Valid values: `1`: Swarm cluster. 2: ECS cluster. 3: Kubernetes cluster.
      * 
      */
     public Integer clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The ID of the namespace the application belongs to.
+     * @return (String) The ID of the namespace the application belongs to.
      * 
      */
     public String regionId() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesClustersClusterLogConfigResult
     {
         /// <summary>
-        /// Log Service project name.
+        /// (String) Log Service project name.
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// Type of collecting logs.
+        /// (String) Type of collecting logs.
         /// </summary>
         public readonly string Type;
 

@@ -41,14 +41,14 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -56,14 +56,14 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The file system type.
+     * The file system type. Valid values: `extreme`.
      * 
      */
     @Import(name="fileSystemType")
     private @Nullable Output<String> fileSystemType;
 
     /**
-     * @return The file system type.
+     * @return The file system type. Valid values: `extreme`.
      * 
      */
     public Optional<Output<String>> fileSystemType() {
@@ -107,14 +107,14 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the automatic snapshot policy.
+     * @return (String) The status of the automatic snapshot policy.
      * 
      */
     public Optional<Output<String>> status() {
@@ -200,7 +200,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param fileSystemType The file system type.
+         * @param fileSystemType The file system type. Valid values: `extreme`.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param fileSystemType The file system type.
+         * @param fileSystemType The file system type. Valid values: `extreme`.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the automatic snapshot policy.
+         * @param status (String) The status of the automatic snapshot policy.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the automatic snapshot policy.
+         * @param status (String) The status of the automatic snapshot policy.
          * 
          * @return builder
          * 

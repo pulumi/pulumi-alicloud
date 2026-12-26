@@ -98,20 +98,20 @@ export interface GetDataBackupsArgs {
  */
 export interface GetDataBackupsResult {
     /**
-     * Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
+     * (String) Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
      */
     readonly backupMode?: string;
     /**
-     * A list of Data Backup Entries. Each element contains the following attributes:
+     * A list of Data Backup Entries.
      */
     readonly backups: outputs.gpdb.GetDataBackupsBackup[];
     readonly dataBackupId?: string;
     /**
-     * The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
+     * (String) The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
      */
     readonly dataType?: string;
     /**
-     * The instance ID.
+     * (String) The instance ID.
      */
     readonly dbInstanceId: string;
     readonly endTime?: string;
@@ -120,7 +120,7 @@ export interface GetDataBackupsResult {
      */
     readonly id: string;
     /**
-     * A list of Data Backup IDs.
+     * (List) A list of Data Backup IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
@@ -128,7 +128,7 @@ export interface GetDataBackupsResult {
     readonly pageSize?: number;
     readonly startTime?: string;
     /**
-     * Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
+     * (String) Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
      */
     readonly status?: string;
 }

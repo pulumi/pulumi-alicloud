@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcFirewallsFirewallPeerVpcPeerVpcCidrTableListPeerRouteEntryList {
     /**
-     * @return The target network segment of the peer VPC.
+     * @return (String) The target network segment of the peer VPC.
      * 
      */
     private String peerDestinationCidr;
     /**
-     * @return The ID of the next-hop instance in the peer VPC.
+     * @return (String) The ID of the next-hop instance in the peer VPC.
      * 
      */
     private String peerNextHopInstanceId;
 
     private GetVpcFirewallsFirewallPeerVpcPeerVpcCidrTableListPeerRouteEntryList() {}
     /**
-     * @return The target network segment of the peer VPC.
+     * @return (String) The target network segment of the peer VPC.
      * 
      */
     public String peerDestinationCidr() {
         return this.peerDestinationCidr;
     }
     /**
-     * @return The ID of the next-hop instance in the peer VPC.
+     * @return (String) The ID of the next-hop instance in the peer VPC.
      * 
      */
     public String peerNextHopInstanceId() {

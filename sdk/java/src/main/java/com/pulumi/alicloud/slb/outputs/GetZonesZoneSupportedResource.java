@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZoneSupportedResource {
     /**
-     * @return The type of IP address.
+     * @return (String) The type of IP address.
      * 
      */
     private String addressIpVersion;
     /**
-     * @return The type of network.
+     * @return (String) The type of network.
      * 
      */
     private String addressType;
 
     private GetZonesZoneSupportedResource() {}
     /**
-     * @return The type of IP address.
+     * @return (String) The type of IP address.
      * 
      */
     public String addressIpVersion() {
         return this.addressIpVersion;
     }
     /**
-     * @return The type of network.
+     * @return (String) The type of network.
      * 
      */
     public String addressType() {

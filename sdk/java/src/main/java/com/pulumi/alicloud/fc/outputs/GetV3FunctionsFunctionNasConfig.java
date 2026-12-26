@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionNasConfig {
     /**
-     * @return Group ID.
+     * @return (Int) Group ID.
      * 
      */
     private Integer groupId;
@@ -23,14 +23,14 @@ public final class GetV3FunctionsFunctionNasConfig {
      */
     private List<GetV3FunctionsFunctionNasConfigMountPoint> mountPoints;
     /**
-     * @return Account ID.
+     * @return (Int) Account ID.
      * 
      */
     private Integer userId;
 
     private GetV3FunctionsFunctionNasConfig() {}
     /**
-     * @return Group ID.
+     * @return (Int) Group ID.
      * 
      */
     public Integer groupId() {
@@ -44,7 +44,7 @@ public final class GetV3FunctionsFunctionNasConfig {
         return this.mountPoints;
     }
     /**
-     * @return Account ID.
+     * @return (Int) Account ID.
      * 
      */
     public Integer userId() {

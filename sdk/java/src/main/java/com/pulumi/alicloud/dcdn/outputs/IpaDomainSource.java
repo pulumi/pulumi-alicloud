@@ -27,7 +27,7 @@ public final class IpaDomainSource {
      */
     private String priority;
     /**
-     * @return The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+     * @return The type of the origin server. Valid values: `domain`, `ipaddr`.
      * 
      */
     private String type;
@@ -60,7 +60,7 @@ public final class IpaDomainSource {
         return this.priority;
     }
     /**
-     * @return The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+     * @return The type of the origin server. Valid values: `domain`, `ipaddr`.
      * 
      */
     public String type() {

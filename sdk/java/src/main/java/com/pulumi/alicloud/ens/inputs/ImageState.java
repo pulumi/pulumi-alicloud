@@ -16,14 +16,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     public static final ImageState Empty = new ImageState();
 
     /**
-     * The image creation time.
+     * (String) The image creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The image creation time.
+     * @return (String) The image creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -76,14 +76,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the image.
+     * (String) The state of the image.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the image.
+     * @return (String) The state of the image.
      * 
      */
     public Optional<Output<String>> status() {
@@ -135,7 +135,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The image creation time.
+         * @param createTime (String) The image creation time.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The image creation time.
+         * @param createTime (String) The image creation time.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the image.
+         * @param status (String) The state of the image.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the image.
+         * @param status (String) The state of the image.
          * 
          * @return builder
          * 

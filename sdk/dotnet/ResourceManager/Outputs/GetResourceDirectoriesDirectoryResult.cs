@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetResourceDirectoriesDirectoryResult
     {
         /// <summary>
-        /// The ID of resource directory.
+        /// (String) The ID of resource directory.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the master account.
+        /// (String) The ID of the master account.
         /// </summary>
         public readonly string MasterAccountId;
         /// <summary>
-        /// The name of the master account.
+        /// (String) The name of the master account.
         /// </summary>
         public readonly string MasterAccountName;
         /// <summary>
-        /// The ID of the resource directory.
+        /// (String) The ID of the resource directory.
         /// </summary>
         public readonly string ResourceDirectoryId;
         /// <summary>
-        /// The ID of the root folder.
+        /// (String) The ID of the root folder.
         /// </summary>
         public readonly string RootFolderId;
         /// <summary>
-        /// (Available in 1.120.0+.) The status of the control policy.
+        /// (String, Available in 1.120.0+.) The status of the control policy.
         /// </summary>
         public readonly string Status;
 

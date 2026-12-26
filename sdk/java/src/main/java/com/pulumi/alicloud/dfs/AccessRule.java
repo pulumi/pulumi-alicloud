@@ -99,28 +99,28 @@ public class AccessRule extends com.pulumi.resources.CustomResource {
         return this.accessGroupId;
     }
     /**
-     * The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+     * (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
      * 
      */
     @Export(name="accessRuleId", refs={String.class}, tree="[0]")
     private Output<String> accessRuleId;
 
     /**
-     * @return The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+     * @return (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
      * 
      */
     public Output<String> accessRuleId() {
         return this.accessRuleId;
     }
     /**
-     * Permission rule resource creation time.
+     * (String) Permission rule resource creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Permission rule resource creation time.
+     * @return (String) Permission rule resource creation time.
      * 
      */
     public Output<String> createTime() {
@@ -169,14 +169,14 @@ public class AccessRule extends com.pulumi.resources.CustomResource {
         return this.priority;
     }
     /**
-     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     @Export(name="rwAccessType", refs={String.class}, tree="[0]")
     private Output<String> rwAccessType;
 
     /**
-     * @return The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * @return The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     public Output<String> rwAccessType() {

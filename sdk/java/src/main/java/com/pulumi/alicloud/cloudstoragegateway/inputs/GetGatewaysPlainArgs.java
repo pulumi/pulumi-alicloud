@@ -77,14 +77,14 @@ public final class GetGatewaysPlainArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * gateway status.
+     * gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return gateway status.
+     * @return gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
      * 
      */
     public Optional<String> status() {
@@ -190,7 +190,7 @@ public final class GetGatewaysPlainArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param status gateway status.
+         * @param status gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
          * 
          * @return builder
          * 

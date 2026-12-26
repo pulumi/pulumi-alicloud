@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAddressBooksResult {
     /**
-     * @return A list of Address Book Entries. Each element contains the following attributes:
+     * @return A list of Address Book Entries.
      * 
      */
     private List<GetAddressBooksBook> books;
@@ -27,14 +27,14 @@ public final class GetAddressBooksResult {
      */
     private String id;
     /**
-     * @return A list of Address Book IDs.
+     * @return (List) A list of Address Book IDs.
      * 
      */
     private List<String> ids;
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Address Books.
+     * @return (List) A list of name of Address Books.
      * 
      */
     private List<String> names;
@@ -42,7 +42,7 @@ public final class GetAddressBooksResult {
 
     private GetAddressBooksResult() {}
     /**
-     * @return A list of Address Book Entries. Each element contains the following attributes:
+     * @return A list of Address Book Entries.
      * 
      */
     public List<GetAddressBooksBook> books() {
@@ -59,7 +59,7 @@ public final class GetAddressBooksResult {
         return this.id;
     }
     /**
-     * @return A list of Address Book IDs.
+     * @return (List) A list of Address Book IDs.
      * 
      */
     public List<String> ids() {
@@ -72,7 +72,7 @@ public final class GetAddressBooksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Address Books.
+     * @return (List) A list of name of Address Books.
      * 
      */
     public List<String> names() {

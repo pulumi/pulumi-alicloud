@@ -107,84 +107,84 @@ public class Subnet extends com.pulumi.resources.CustomResource {
         return this.cidr;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Modification time.
+     * (String) Modification time.
      * 
      */
     @Export(name="gmtModified", refs={String.class}, tree="[0]")
     private Output<String> gmtModified;
 
     /**
-     * @return Modification time.
+     * @return (String) Modification time.
      * 
      */
     public Output<String> gmtModified() {
         return this.gmtModified;
     }
     /**
-     * Error message.
+     * (String) Error message.
      * 
      */
     @Export(name="message", refs={String.class}, tree="[0]")
     private Output<String> message;
 
     /**
-     * @return Error message.
+     * @return (String) Error message.
      * 
      */
     public Output<String> message() {
         return this.message;
     }
     /**
-     * Resource Group ID.
+     * (String) Resource Group ID.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return Resource Group ID.
+     * @return (String) Resource Group ID.
      * 
      */
     public Output<String> resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The id of the subnet.
+     * (String) The id of the subnet.
      * 
      */
     @Export(name="subnetId", refs={String.class}, tree="[0]")
     private Output<String> subnetId;
 
     /**
-     * @return The id of the subnet.
+     * @return (String) The id of the subnet.
      * 
      */
     public Output<String> subnetId() {
@@ -207,8 +207,8 @@ public class Subnet extends com.pulumi.resources.CustomResource {
     /**
      * Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
@@ -217,8 +217,8 @@ public class Subnet extends com.pulumi.resources.CustomResource {
     /**
      * @return Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     public Output<Optional<String>> type() {

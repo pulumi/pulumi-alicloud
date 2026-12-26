@@ -112,19 +112,19 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<string> ConnectionPropertiesMode { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (Int) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Creator of the data source
+        /// (String) Creator of the data source
         /// </summary>
         [Output("createUser")]
         public Output<string> CreateUser { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (Int) The first ID of the resource
         /// </summary>
         [Output("dataSourceId")]
         public Output<int> DataSourceId { get; private set; } = null!;
@@ -142,13 +142,13 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Modification time
+        /// (Int) Modification time
         /// </summary>
         [Output("modifyTime")]
         public Output<int> ModifyTime { get; private set; } = null!;
 
         /// <summary>
-        /// Modifier of the data source
+        /// (String) Modifier of the data source
         /// </summary>
         [Output("modifyUser")]
         public Output<string> ModifyUser { get; private set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<int> ProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// Business Unique Key of Data Source
+        /// (String) Business Unique Key of Data Source
         /// </summary>
         [Output("qualifiedName")]
         public Output<string> QualifiedName { get; private set; } = null!;
@@ -298,19 +298,19 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<string>? ConnectionPropertiesMode { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (Int) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
 
         /// <summary>
-        /// Creator of the data source
+        /// (String) Creator of the data source
         /// </summary>
         [Input("createUser")]
         public Input<string>? CreateUser { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (Int) The first ID of the resource
         /// </summary>
         [Input("dataSourceId")]
         public Input<int>? DataSourceId { get; set; }
@@ -328,13 +328,13 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Modification time
+        /// (Int) Modification time
         /// </summary>
         [Input("modifyTime")]
         public Input<int>? ModifyTime { get; set; }
 
         /// <summary>
-        /// Modifier of the data source
+        /// (String) Modifier of the data source
         /// </summary>
         [Input("modifyUser")]
         public Input<string>? ModifyUser { get; set; }
@@ -346,7 +346,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<int>? ProjectId { get; set; }
 
         /// <summary>
-        /// Business Unique Key of Data Source
+        /// (String) Business Unique Key of Data Source
         /// </summary>
         [Input("qualifiedName")]
         public Input<string>? QualifiedName { get; set; }

@@ -130,56 +130,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpn/sslVpnClientCert:SslVpnClientCert")
 public class SslVpnClientCert extends com.pulumi.resources.CustomResource {
     /**
-     * The client ca cert.
+     * (Computed, Sensitive, String) The client ca cert.
      * 
      */
     @Export(name="caCert", refs={String.class}, tree="[0]")
     private Output<String> caCert;
 
     /**
-     * @return The client ca cert.
+     * @return (Computed, Sensitive, String) The client ca cert.
      * 
      */
     public Output<String> caCert() {
         return this.caCert;
     }
     /**
-     * The client cert.
+     * (Computed, Sensitive, String) The client cert.
      * 
      */
     @Export(name="clientCert", refs={String.class}, tree="[0]")
     private Output<String> clientCert;
 
     /**
-     * @return The client cert.
+     * @return (Computed, Sensitive, String) The client cert.
      * 
      */
     public Output<String> clientCert() {
         return this.clientCert;
     }
     /**
-     * The vpn client config.
+     * (Computed, Sensitive, String) The vpn client config.
      * 
      */
     @Export(name="clientConfig", refs={String.class}, tree="[0]")
     private Output<String> clientConfig;
 
     /**
-     * @return The vpn client config.
+     * @return (Computed, Sensitive, String) The vpn client config.
      * 
      */
     public Output<String> clientConfig() {
         return this.clientConfig;
     }
     /**
-     * The client key.
+     * (Computed, Sensitive, String) The client key.
      * 
      */
     @Export(name="clientKey", refs={String.class}, tree="[0]")
     private Output<String> clientKey;
 
     /**
-     * @return The client key.
+     * @return (Computed, Sensitive, String) The client key.
      * 
      */
     public Output<String> clientKey() {
@@ -214,14 +214,14 @@ public class SslVpnClientCert extends com.pulumi.resources.CustomResource {
         return this.sslVpnServerId;
     }
     /**
-     * The status of the client certificate.
+     * (Computed, String) The status of the client certificate.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the client certificate.
+     * @return (Computed, String) The status of the client certificate.
      * 
      */
     public Output<String> status() {

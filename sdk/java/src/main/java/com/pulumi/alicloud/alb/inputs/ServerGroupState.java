@@ -40,14 +40,14 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -140,11 +140,11 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     /**
      * The backend protocol. Valid values:
      * 
-     * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+     * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
      * 
-     * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+     * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
      * 
-     * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+     * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
      * 
      * &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
      * 
@@ -155,11 +155,11 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The backend protocol. Valid values:
      * 
-     * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+     * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
      * 
-     * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+     * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
      * 
-     * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+     * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
      * 
      * &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
      * 
@@ -184,13 +184,13 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
      * 
-     * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+     * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
      * 
-     * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+     * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
      * 
-     * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+     * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
      * 
      * &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
      * 
@@ -199,13 +199,13 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> scheduler;
 
     /**
-     * @return The scheduling algorithm. Valid values:
+     * @return The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
      * 
-     * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+     * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
      * 
-     * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+     * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
      * 
-     * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+     * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
      * 
      * &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
      * 
@@ -270,12 +270,16 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     /**
      * Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
      * 
+     * &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = &#34;&#34;` is rejected during planning.
+     * 
      */
     @Import(name="serviceName")
     private @Nullable Output<String> serviceName;
 
     /**
      * @return Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+     * 
+     * &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = &#34;&#34;` is rejected during planning.
      * 
      */
     public Optional<Output<String>> serviceName() {
@@ -298,14 +302,14 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * (String) The addition status of the backend server. Value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The addition status of the backend server. Value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -313,14 +317,18 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The configuration of health checks See `stickySessionConfig` below.
+     * The configuration of the session persistence. See `stickySessionConfig` below.
+     * 
+     * &gt; **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
      * 
      */
     @Import(name="stickySessionConfig")
     private @Nullable Output<ServerGroupStickySessionConfigArgs> stickySessionConfig;
 
     /**
-     * @return The configuration of health checks See `stickySessionConfig` below.
+     * @return The configuration of the session persistence. See `stickySessionConfig` below.
+     * 
+     * &gt; **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
      * 
      */
     public Optional<Output<ServerGroupStickySessionConfigArgs>> stickySessionConfig() {
@@ -457,7 +465,7 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -468,7 +476,7 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -593,11 +601,11 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param protocol The backend protocol. Valid values:
          * 
-         * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+         * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
          * 
-         * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+         * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
          * 
-         * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+         * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
          * 
          * &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
          * 
@@ -612,11 +620,11 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param protocol The backend protocol. Valid values:
          * 
-         * *   `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
+         * * `HTTP`: allows you to associate an HTTPS, HTTP, or QUIC listener with the server group. This is the default value.
          * 
-         * *   `HTTPS`: allows you to associate HTTPS listeners with backend servers.
+         * * `HTTPS`: allows you to associate HTTPS listeners with backend servers.
          * 
-         * *   `gRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
+         * * `GRPC`: allows you to associate an HTTPS or QUIC listener with the server group.
          * 
          * &gt; **NOTE:**   You do not need to specify a backend protocol if you set `ServerGroupType` to `Fc`.
          * 
@@ -649,13 +657,13 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduler The scheduling algorithm. Valid values:
+         * @param scheduler The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
          * 
-         * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+         * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
          * 
-         * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+         * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
          * 
-         * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+         * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
          * 
          * &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
          * 
@@ -668,13 +676,13 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduler The scheduling algorithm. Valid values:
+         * @param scheduler The scheduling algorithm. Valid values: `Wrr`, `Wlc`, `Sch`, `Uch`.
          * 
-         * *   `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
+         * * `Wrr` (default): The weighted round-robin algorithm is used. Backend servers that have higher weights receive more requests than those that have lower weights.
          * 
-         * *   `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
+         * * `Wlc`: The weighted least connections algorithm is used. Requests are distributed based on the weights and the number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections is expected to receive more requests.
          * 
-         * *   `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
+         * * `Sch`: The consistent hashing algorithm is used. Requests from the same source IP address are distributed to the same backend server.
          * 
          * &gt; **NOTE:**  This parameter takes effect when the `ServerGroupType` parameter is set to `Instance` or `Ip`.
          * 
@@ -769,6 +777,8 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param serviceName Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
          * 
+         * &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = &#34;&#34;` is rejected during planning.
+         * 
          * @return builder
          * 
          */
@@ -779,6 +789,8 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param serviceName Only applicable to the ALB Ingress scenario, indicating the K8s Service name corresponding to the server group.
+         * 
+         * &gt; **NOTE:** ALB ignores an empty `ServiceName` in `UpdateServerGroupAttribute`. Because this attribute is `Computed`, removing `serviceName` from an existing configuration retains the current value; configure a new non-empty value to change it. An explicit `serviceName = &#34;&#34;` is rejected during planning.
          * 
          * @return builder
          * 
@@ -809,7 +821,7 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The addition status of the backend server. Value:
          * 
          * @return builder
          * 
@@ -820,7 +832,7 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The addition status of the backend server. Value:
          * 
          * @return builder
          * 
@@ -830,7 +842,9 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stickySessionConfig The configuration of health checks See `stickySessionConfig` below.
+         * @param stickySessionConfig The configuration of the session persistence. See `stickySessionConfig` below.
+         * 
+         * &gt; **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
          * 
          * @return builder
          * 
@@ -841,7 +855,9 @@ public final class ServerGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stickySessionConfig The configuration of health checks See `stickySessionConfig` below.
+         * @param stickySessionConfig The configuration of the session persistence. See `stickySessionConfig` below.
+         * 
+         * &gt; **NOTE:**  This parameter takes effect when the `serverGroupType` parameter is set to `Instance` or `Ip`. When the server group is created without this block, the Provider sends `StickySessionEnabled = false`. Because this attribute is `Computed`, removing the block from an existing configuration keeps the current value; set `stickySessionEnabled = false` to disable session persistence explicitly.
          * 
          * @return builder
          * 

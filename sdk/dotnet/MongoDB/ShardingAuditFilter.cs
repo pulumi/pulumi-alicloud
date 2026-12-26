@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<int> HotStoragePeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the sharding cluster instance.
+        /// (String) The region ID of the sharding cluster instance.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -278,7 +278,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<int>? HotStoragePeriod { get; set; }
 
         /// <summary>
-        /// The region ID of the sharding cluster instance.
+        /// (String) The region ID of the sharding cluster instance.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

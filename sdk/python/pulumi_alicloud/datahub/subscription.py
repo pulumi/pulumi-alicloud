@@ -27,7 +27,7 @@ class SubscriptionArgs:
 
         :param pulumi.Input[_builtins.str] project_name: The name of the datahub project that the subscription belongs to. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         :param pulumi.Input[_builtins.str] topic_name: The name of the datahub topic that the subscription belongs to. Its length is limited to 1-128 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         """
         pulumi.set(__self__, "project_name", project_name)
         pulumi.set(__self__, "topic_name", topic_name)
@@ -62,7 +62,7 @@ class SubscriptionArgs:
     @pulumi.getter
     def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comment of the datahub subscription. It cannot be longer than 255 characters.
+        Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         """
         return pulumi.get(self, "comment")
 
@@ -83,11 +83,11 @@ class _SubscriptionState:
         """
         Input properties used for looking up and filtering Subscription resources.
 
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters.
-        :param pulumi.Input[_builtins.str] create_time: Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
-        :param pulumi.Input[_builtins.str] last_modify_time: Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] last_modify_time: (String) Last modify time of the datahub subscription. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         :param pulumi.Input[_builtins.str] project_name: The name of the datahub project that the subscription belongs to. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
-        :param pulumi.Input[_builtins.str] sub_id: The identidy of the subscription, generate from server side.
+        :param pulumi.Input[_builtins.str] sub_id: (String) The identidy of the subscription, generate from server side.
         :param pulumi.Input[_builtins.str] topic_name: The name of the datahub topic that the subscription belongs to. Its length is limited to 1-128 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         """
         if comment is not None:
@@ -107,7 +107,7 @@ class _SubscriptionState:
     @pulumi.getter
     def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comment of the datahub subscription. It cannot be longer than 255 characters.
+        Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         """
         return pulumi.get(self, "comment")
 
@@ -119,7 +119,7 @@ class _SubscriptionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+        (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -131,7 +131,7 @@ class _SubscriptionState:
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        (String) Last modify time of the datahub subscription. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -155,7 +155,7 @@ class _SubscriptionState:
     @pulumi.getter(name="subId")
     def sub_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identidy of the subscription, generate from server side.
+        (String) The identidy of the subscription, generate from server side.
         """
         return pulumi.get(self, "sub_id")
 
@@ -232,7 +232,7 @@ class Subscription(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         :param pulumi.Input[_builtins.str] project_name: The name of the datahub project that the subscription belongs to. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         :param pulumi.Input[_builtins.str] topic_name: The name of the datahub topic that the subscription belongs to. Its length is limited to 1-128 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         """
@@ -346,11 +346,11 @@ class Subscription(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters.
-        :param pulumi.Input[_builtins.str] create_time: Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
-        :param pulumi.Input[_builtins.str] last_modify_time: Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] last_modify_time: (String) Last modify time of the datahub subscription. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         :param pulumi.Input[_builtins.str] project_name: The name of the datahub project that the subscription belongs to. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
-        :param pulumi.Input[_builtins.str] sub_id: The identidy of the subscription, generate from server side.
+        :param pulumi.Input[_builtins.str] sub_id: (String) The identidy of the subscription, generate from server side.
         :param pulumi.Input[_builtins.str] topic_name: The name of the datahub topic that the subscription belongs to. Its length is limited to 1-128 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -387,7 +387,7 @@ class Subscription(pulumi.CustomResource):
     @pulumi.getter
     def comment(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Comment of the datahub subscription. It cannot be longer than 255 characters.
+        Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         """
         return pulumi.get(self, "comment")
 
@@ -395,7 +395,7 @@ class Subscription(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+        (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -403,7 +403,7 @@ class Subscription(pulumi.CustomResource):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        (String) Last modify time of the datahub subscription. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -419,7 +419,7 @@ class Subscription(pulumi.CustomResource):
     @pulumi.getter(name="subId")
     def sub_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identidy of the subscription, generate from server side.
+        (String) The identidy of the subscription, generate from server side.
         """
         return pulumi.get(self, "sub_id")
 

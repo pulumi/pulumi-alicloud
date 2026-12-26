@@ -40,14 +40,22 @@ public final class SupabaseProjectArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * cloud disk performance level
+     * The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      * 
      */
     @Import(name="diskPerformanceLevel")
     private @Nullable Output<String> diskPerformanceLevel;
 
     /**
-     * @return cloud disk performance level
+     * @return The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      * 
      */
     public Optional<Output<String>> diskPerformanceLevel() {
@@ -76,14 +84,14 @@ public final class SupabaseProjectArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The performance level of the Supabase instance.
+     * The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      * 
      */
     @Import(name="projectSpec", required=true)
     private Output<String> projectSpec;
 
     /**
-     * @return The performance level of the Supabase instance.
+     * @return The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      * 
      */
     public Output<String> projectSpec() {
@@ -225,7 +233,11 @@ public final class SupabaseProjectArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param diskPerformanceLevel cloud disk performance level
+         * @param diskPerformanceLevel The cloud disk performance level. Default value: `PL0`. Supported values:
+         * - `PL0`: PL0 performance level.
+         * - `PL1`: PL1 performance level.
+         * - `PL2`: PL2 performance level.
+         * - `PL3`: PL3 performance level.
          * 
          * @return builder
          * 
@@ -236,7 +248,11 @@ public final class SupabaseProjectArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param diskPerformanceLevel cloud disk performance level
+         * @param diskPerformanceLevel The cloud disk performance level. Default value: `PL0`. Supported values:
+         * - `PL0`: PL0 performance level.
+         * - `PL1`: PL1 performance level.
+         * - `PL2`: PL2 performance level.
+         * - `PL3`: PL3 performance level.
          * 
          * @return builder
          * 
@@ -273,7 +289,7 @@ public final class SupabaseProjectArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param projectSpec The performance level of the Supabase instance.
+         * @param projectSpec The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
          * 
          * @return builder
          * 
@@ -284,7 +300,7 @@ public final class SupabaseProjectArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param projectSpec The performance level of the Supabase instance.
+         * @param projectSpec The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
          * 
          * @return builder
          * 

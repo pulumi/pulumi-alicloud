@@ -60,17 +60,17 @@ export interface GetServiceMeshesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Service Mesh Service Meshes. Each element contains the following attributes:
+     * A list of Service Mesh Service Meshes.
      */
     readonly meshes: outputs.servicemesh.GetServiceMeshesMesh[];
     readonly nameRegex?: string;
     /**
-     * A list of Service Mesh names.
+     * (List) A list of Service Mesh names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the Service Mesh instance.
+     * (String) The status of the Service Mesh instance.
      */
     readonly status?: string;
 }

@@ -77,7 +77,7 @@ class GetSaslUsersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Sasl User names.
+        (List) A list of Sasl User names.
         """
         return pulumi.get(self, "names")
 
@@ -90,7 +90,7 @@ class GetSaslUsersResult:
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetSaslUsersUserResult']:
         """
-        A list of Sasl Users. Each element contains the following attributes:
+        A list of Sasl Users.
         """
         return pulumi.get(self, "users")
 

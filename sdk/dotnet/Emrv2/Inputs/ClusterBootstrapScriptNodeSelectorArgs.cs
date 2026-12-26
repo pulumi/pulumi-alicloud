@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         }
 
         /// <summary>
-        /// The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+        /// The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
         /// </summary>
         [Input("nodeSelectType", required: true)]
         public Input<string> NodeSelectType { get; set; } = null!;

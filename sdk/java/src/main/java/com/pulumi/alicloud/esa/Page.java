@@ -11,6 +11,7 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
+import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -89,14 +90,24 @@ public class Page extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.content);
     }
     /**
-     * The Content-Type field in the HTTP header.
+     * The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+     * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+     * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+     * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+     * 
+     * &gt; **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
      * 
      */
     @Export(name="contentType", refs={String.class}, tree="[0]")
     private Output<String> contentType;
 
     /**
-     * @return The Content-Type field in the HTTP header.
+     * @return The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+     * - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+     * - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+     * - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+     * 
+     * &gt; **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
      * 
      */
     public Output<String> contentType() {
@@ -129,6 +140,20 @@ public class Page extends com.pulumi.resources.CustomResource {
      */
     public Output<String> pageName() {
         return this.pageName;
+    }
+    /**
+     * The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+     * 
+     */
+    @Export(name="siteIds", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> siteIds;
+
+    /**
+     * @return The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+     * 
+     */
+    public Output<List<String>> siteIds() {
+        return this.siteIds;
     }
 
     /**

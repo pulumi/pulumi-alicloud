@@ -64,13 +64,11 @@ import (
 type BaselineStrategy struct {
 	pulumi.CustomResourceState
 
-	// The ID of the baseline check policy.
+	// (String) The ID of the baseline check policy.
 	BaselineStrategyId pulumi.StringOutput `pulumi:"baselineStrategyId"`
 	// Policy name.
 	BaselineStrategyName pulumi.StringOutput `pulumi:"baselineStrategyName"`
 	// The type of policy. Value:
-	// * **common**: standard policy
-	// * **custom**: custom policy
 	CustomType pulumi.StringOutput `pulumi:"customType"`
 	// The detection period of the policy.
 	CycleDays pulumi.IntOutput `pulumi:"cycleDays"`
@@ -87,8 +85,7 @@ type BaselineStrategy struct {
 	// The baseline check policy start time.
 	StartTime pulumi.StringOutput `pulumi:"startTime"`
 	// The method of adding assets that take effect from the policy. Value:
-	// * **groupId**: Added by asset group.
-	// * **uuid**: Add by single asset.
+	// * `groupId`: Added by asset group.
 	TargetType pulumi.StringOutput `pulumi:"targetType"`
 }
 
@@ -143,13 +140,11 @@ func GetBaselineStrategy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BaselineStrategy resources.
 type baselineStrategyState struct {
-	// The ID of the baseline check policy.
+	// (String) The ID of the baseline check policy.
 	BaselineStrategyId *string `pulumi:"baselineStrategyId"`
 	// Policy name.
 	BaselineStrategyName *string `pulumi:"baselineStrategyName"`
 	// The type of policy. Value:
-	// * **common**: standard policy
-	// * **custom**: custom policy
 	CustomType *string `pulumi:"customType"`
 	// The detection period of the policy.
 	CycleDays *int `pulumi:"cycleDays"`
@@ -166,19 +161,16 @@ type baselineStrategyState struct {
 	// The baseline check policy start time.
 	StartTime *string `pulumi:"startTime"`
 	// The method of adding assets that take effect from the policy. Value:
-	// * **groupId**: Added by asset group.
-	// * **uuid**: Add by single asset.
+	// * `groupId`: Added by asset group.
 	TargetType *string `pulumi:"targetType"`
 }
 
 type BaselineStrategyState struct {
-	// The ID of the baseline check policy.
+	// (String) The ID of the baseline check policy.
 	BaselineStrategyId pulumi.StringPtrInput
 	// Policy name.
 	BaselineStrategyName pulumi.StringPtrInput
 	// The type of policy. Value:
-	// * **common**: standard policy
-	// * **custom**: custom policy
 	CustomType pulumi.StringPtrInput
 	// The detection period of the policy.
 	CycleDays pulumi.IntPtrInput
@@ -195,8 +187,7 @@ type BaselineStrategyState struct {
 	// The baseline check policy start time.
 	StartTime pulumi.StringPtrInput
 	// The method of adding assets that take effect from the policy. Value:
-	// * **groupId**: Added by asset group.
-	// * **uuid**: Add by single asset.
+	// * `groupId`: Added by asset group.
 	TargetType pulumi.StringPtrInput
 }
 
@@ -214,8 +205,6 @@ type baselineStrategyArgs struct {
 	// Policy name.
 	BaselineStrategyName string `pulumi:"baselineStrategyName"`
 	// The type of policy. Value:
-	// * **common**: standard policy
-	// * **custom**: custom policy
 	CustomType string `pulumi:"customType"`
 	// The detection period of the policy.
 	CycleDays int `pulumi:"cycleDays"`
@@ -232,8 +221,7 @@ type baselineStrategyArgs struct {
 	// The baseline check policy start time.
 	StartTime string `pulumi:"startTime"`
 	// The method of adding assets that take effect from the policy. Value:
-	// * **groupId**: Added by asset group.
-	// * **uuid**: Add by single asset.
+	// * `groupId`: Added by asset group.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -242,8 +230,6 @@ type BaselineStrategyArgs struct {
 	// Policy name.
 	BaselineStrategyName pulumi.StringInput
 	// The type of policy. Value:
-	// * **common**: standard policy
-	// * **custom**: custom policy
 	CustomType pulumi.StringInput
 	// The detection period of the policy.
 	CycleDays pulumi.IntInput
@@ -260,8 +246,7 @@ type BaselineStrategyArgs struct {
 	// The baseline check policy start time.
 	StartTime pulumi.StringInput
 	// The method of adding assets that take effect from the policy. Value:
-	// * **groupId**: Added by asset group.
-	// * **uuid**: Add by single asset.
+	// * `groupId`: Added by asset group.
 	TargetType pulumi.StringInput
 }
 
@@ -352,7 +337,7 @@ func (o BaselineStrategyOutput) ToBaselineStrategyOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the baseline check policy.
+// (String) The ID of the baseline check policy.
 func (o BaselineStrategyOutput) BaselineStrategyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BaselineStrategy) pulumi.StringOutput { return v.BaselineStrategyId }).(pulumi.StringOutput)
 }
@@ -363,8 +348,6 @@ func (o BaselineStrategyOutput) BaselineStrategyName() pulumi.StringOutput {
 }
 
 // The type of policy. Value:
-// * **common**: standard policy
-// * **custom**: custom policy
 func (o BaselineStrategyOutput) CustomType() pulumi.StringOutput {
 	return o.ApplyT(func(v *BaselineStrategy) pulumi.StringOutput { return v.CustomType }).(pulumi.StringOutput)
 }
@@ -399,8 +382,7 @@ func (o BaselineStrategyOutput) StartTime() pulumi.StringOutput {
 }
 
 // The method of adding assets that take effect from the policy. Value:
-// * **groupId**: Added by asset group.
-// * **uuid**: Add by single asset.
+// * `groupId`: Added by asset group.
 func (o BaselineStrategyOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *BaselineStrategy) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
 }

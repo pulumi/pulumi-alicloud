@@ -13,6 +13,306 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type WorkspaceConfigLabel struct {
+	// The key of the label, unique within the set. Any key is accepted, including keys that use the `system.` prefix, except `system.categoryName`, which PAI manages itself.
+	Key string `pulumi:"key"`
+	// The value of the label.
+	Value string `pulumi:"value"`
+}
+
+// WorkspaceConfigLabelInput is an input type that accepts WorkspaceConfigLabelArgs and WorkspaceConfigLabelOutput values.
+// You can construct a concrete instance of `WorkspaceConfigLabelInput` via:
+//
+//	WorkspaceConfigLabelArgs{...}
+type WorkspaceConfigLabelInput interface {
+	pulumi.Input
+
+	ToWorkspaceConfigLabelOutput() WorkspaceConfigLabelOutput
+	ToWorkspaceConfigLabelOutputWithContext(context.Context) WorkspaceConfigLabelOutput
+}
+
+type WorkspaceConfigLabelArgs struct {
+	// The key of the label, unique within the set. Any key is accepted, including keys that use the `system.` prefix, except `system.categoryName`, which PAI manages itself.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The value of the label.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (WorkspaceConfigLabelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceConfigLabel)(nil)).Elem()
+}
+
+func (i WorkspaceConfigLabelArgs) ToWorkspaceConfigLabelOutput() WorkspaceConfigLabelOutput {
+	return i.ToWorkspaceConfigLabelOutputWithContext(context.Background())
+}
+
+func (i WorkspaceConfigLabelArgs) ToWorkspaceConfigLabelOutputWithContext(ctx context.Context) WorkspaceConfigLabelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceConfigLabelOutput)
+}
+
+// WorkspaceConfigLabelArrayInput is an input type that accepts WorkspaceConfigLabelArray and WorkspaceConfigLabelArrayOutput values.
+// You can construct a concrete instance of `WorkspaceConfigLabelArrayInput` via:
+//
+//	WorkspaceConfigLabelArray{ WorkspaceConfigLabelArgs{...} }
+type WorkspaceConfigLabelArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceConfigLabelArrayOutput() WorkspaceConfigLabelArrayOutput
+	ToWorkspaceConfigLabelArrayOutputWithContext(context.Context) WorkspaceConfigLabelArrayOutput
+}
+
+type WorkspaceConfigLabelArray []WorkspaceConfigLabelInput
+
+func (WorkspaceConfigLabelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceConfigLabel)(nil)).Elem()
+}
+
+func (i WorkspaceConfigLabelArray) ToWorkspaceConfigLabelArrayOutput() WorkspaceConfigLabelArrayOutput {
+	return i.ToWorkspaceConfigLabelArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceConfigLabelArray) ToWorkspaceConfigLabelArrayOutputWithContext(ctx context.Context) WorkspaceConfigLabelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceConfigLabelArrayOutput)
+}
+
+type WorkspaceConfigLabelOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceConfigLabelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceConfigLabel)(nil)).Elem()
+}
+
+func (o WorkspaceConfigLabelOutput) ToWorkspaceConfigLabelOutput() WorkspaceConfigLabelOutput {
+	return o
+}
+
+func (o WorkspaceConfigLabelOutput) ToWorkspaceConfigLabelOutputWithContext(ctx context.Context) WorkspaceConfigLabelOutput {
+	return o
+}
+
+// The key of the label, unique within the set. Any key is accepted, including keys that use the `system.` prefix, except `system.categoryName`, which PAI manages itself.
+func (o WorkspaceConfigLabelOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceConfigLabel) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The value of the label.
+func (o WorkspaceConfigLabelOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceConfigLabel) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type WorkspaceConfigLabelArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceConfigLabelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceConfigLabel)(nil)).Elem()
+}
+
+func (o WorkspaceConfigLabelArrayOutput) ToWorkspaceConfigLabelArrayOutput() WorkspaceConfigLabelArrayOutput {
+	return o
+}
+
+func (o WorkspaceConfigLabelArrayOutput) ToWorkspaceConfigLabelArrayOutputWithContext(ctx context.Context) WorkspaceConfigLabelArrayOutput {
+	return o
+}
+
+func (o WorkspaceConfigLabelArrayOutput) Index(i pulumi.IntInput) WorkspaceConfigLabelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceConfigLabel {
+		return vs[0].([]WorkspaceConfigLabel)[vs[1].(int)]
+	}).(WorkspaceConfigLabelOutput)
+}
+
+type WorkspaceConfigTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// WorkspaceConfigTimeoutsInput is an input type that accepts WorkspaceConfigTimeoutsArgs and WorkspaceConfigTimeoutsOutput values.
+// You can construct a concrete instance of `WorkspaceConfigTimeoutsInput` via:
+//
+//	WorkspaceConfigTimeoutsArgs{...}
+type WorkspaceConfigTimeoutsInput interface {
+	pulumi.Input
+
+	ToWorkspaceConfigTimeoutsOutput() WorkspaceConfigTimeoutsOutput
+	ToWorkspaceConfigTimeoutsOutputWithContext(context.Context) WorkspaceConfigTimeoutsOutput
+}
+
+type WorkspaceConfigTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (WorkspaceConfigTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceConfigTimeouts)(nil)).Elem()
+}
+
+func (i WorkspaceConfigTimeoutsArgs) ToWorkspaceConfigTimeoutsOutput() WorkspaceConfigTimeoutsOutput {
+	return i.ToWorkspaceConfigTimeoutsOutputWithContext(context.Background())
+}
+
+func (i WorkspaceConfigTimeoutsArgs) ToWorkspaceConfigTimeoutsOutputWithContext(ctx context.Context) WorkspaceConfigTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceConfigTimeoutsOutput)
+}
+
+func (i WorkspaceConfigTimeoutsArgs) ToWorkspaceConfigTimeoutsPtrOutput() WorkspaceConfigTimeoutsPtrOutput {
+	return i.ToWorkspaceConfigTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i WorkspaceConfigTimeoutsArgs) ToWorkspaceConfigTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceConfigTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceConfigTimeoutsOutput).ToWorkspaceConfigTimeoutsPtrOutputWithContext(ctx)
+}
+
+// WorkspaceConfigTimeoutsPtrInput is an input type that accepts WorkspaceConfigTimeoutsArgs, WorkspaceConfigTimeoutsPtr and WorkspaceConfigTimeoutsPtrOutput values.
+// You can construct a concrete instance of `WorkspaceConfigTimeoutsPtrInput` via:
+//
+//	        WorkspaceConfigTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkspaceConfigTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToWorkspaceConfigTimeoutsPtrOutput() WorkspaceConfigTimeoutsPtrOutput
+	ToWorkspaceConfigTimeoutsPtrOutputWithContext(context.Context) WorkspaceConfigTimeoutsPtrOutput
+}
+
+type workspaceConfigTimeoutsPtrType WorkspaceConfigTimeoutsArgs
+
+func WorkspaceConfigTimeoutsPtr(v *WorkspaceConfigTimeoutsArgs) WorkspaceConfigTimeoutsPtrInput {
+	return (*workspaceConfigTimeoutsPtrType)(v)
+}
+
+func (*workspaceConfigTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceConfigTimeouts)(nil)).Elem()
+}
+
+func (i *workspaceConfigTimeoutsPtrType) ToWorkspaceConfigTimeoutsPtrOutput() WorkspaceConfigTimeoutsPtrOutput {
+	return i.ToWorkspaceConfigTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *workspaceConfigTimeoutsPtrType) ToWorkspaceConfigTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceConfigTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceConfigTimeoutsPtrOutput)
+}
+
+type WorkspaceConfigTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceConfigTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceConfigTimeouts)(nil)).Elem()
+}
+
+func (o WorkspaceConfigTimeoutsOutput) ToWorkspaceConfigTimeoutsOutput() WorkspaceConfigTimeoutsOutput {
+	return o
+}
+
+func (o WorkspaceConfigTimeoutsOutput) ToWorkspaceConfigTimeoutsOutputWithContext(ctx context.Context) WorkspaceConfigTimeoutsOutput {
+	return o
+}
+
+func (o WorkspaceConfigTimeoutsOutput) ToWorkspaceConfigTimeoutsPtrOutput() WorkspaceConfigTimeoutsPtrOutput {
+	return o.ToWorkspaceConfigTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o WorkspaceConfigTimeoutsOutput) ToWorkspaceConfigTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceConfigTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkspaceConfigTimeouts) *WorkspaceConfigTimeouts {
+		return &v
+	}).(WorkspaceConfigTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceConfigTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceConfigTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o WorkspaceConfigTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceConfigTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o WorkspaceConfigTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceConfigTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceConfigTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceConfigTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceConfigTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceConfigTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceConfigTimeouts)(nil)).Elem()
+}
+
+func (o WorkspaceConfigTimeoutsPtrOutput) ToWorkspaceConfigTimeoutsPtrOutput() WorkspaceConfigTimeoutsPtrOutput {
+	return o
+}
+
+func (o WorkspaceConfigTimeoutsPtrOutput) ToWorkspaceConfigTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceConfigTimeoutsPtrOutput {
+	return o
+}
+
+func (o WorkspaceConfigTimeoutsPtrOutput) Elem() WorkspaceConfigTimeoutsOutput {
+	return o.ApplyT(func(v *WorkspaceConfigTimeouts) WorkspaceConfigTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret WorkspaceConfigTimeouts
+		return ret
+	}).(WorkspaceConfigTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceConfigTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceConfigTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o WorkspaceConfigTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceConfigTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o WorkspaceConfigTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceConfigTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceConfigTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceConfigTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type WorkspaceDatasetLabel struct {
 	// The key of the tag. The length is limited to 128 bytes. "=" and "," are not supported.
 	Key *string `pulumi:"key"`
@@ -223,6 +523,479 @@ func (o WorkspaceDatasetversionLabelArrayOutput) Index(i pulumi.IntInput) Worksp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceDatasetversionLabel {
 		return vs[0].([]WorkspaceDatasetversionLabel)[vs[1].(int)]
 	}).(WorkspaceDatasetversionLabelOutput)
+}
+
+type WorkspaceDefaultWorkspaceCondition struct {
+	// (Computed, Int) The stage return code. `200` means the stage succeeded.
+	Code int `pulumi:"code"`
+	// (Computed, String) The error message of the stage. The value is empty when the return code is `200`.
+	Message string `pulumi:"message"`
+	// (Computed, String) The type of the stage. Valid values: `CREATING`, `WORKSPACE_CREATED`, `MEMBERS_ADDED`, `ENABLED`.
+	Type string `pulumi:"type"`
+}
+
+// WorkspaceDefaultWorkspaceConditionInput is an input type that accepts WorkspaceDefaultWorkspaceConditionArgs and WorkspaceDefaultWorkspaceConditionOutput values.
+// You can construct a concrete instance of `WorkspaceDefaultWorkspaceConditionInput` via:
+//
+//	WorkspaceDefaultWorkspaceConditionArgs{...}
+type WorkspaceDefaultWorkspaceConditionInput interface {
+	pulumi.Input
+
+	ToWorkspaceDefaultWorkspaceConditionOutput() WorkspaceDefaultWorkspaceConditionOutput
+	ToWorkspaceDefaultWorkspaceConditionOutputWithContext(context.Context) WorkspaceDefaultWorkspaceConditionOutput
+}
+
+type WorkspaceDefaultWorkspaceConditionArgs struct {
+	// (Computed, Int) The stage return code. `200` means the stage succeeded.
+	Code pulumi.IntInput `pulumi:"code"`
+	// (Computed, String) The error message of the stage. The value is empty when the return code is `200`.
+	Message pulumi.StringInput `pulumi:"message"`
+	// (Computed, String) The type of the stage. Valid values: `CREATING`, `WORKSPACE_CREATED`, `MEMBERS_ADDED`, `ENABLED`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkspaceDefaultWorkspaceConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceDefaultWorkspaceCondition)(nil)).Elem()
+}
+
+func (i WorkspaceDefaultWorkspaceConditionArgs) ToWorkspaceDefaultWorkspaceConditionOutput() WorkspaceDefaultWorkspaceConditionOutput {
+	return i.ToWorkspaceDefaultWorkspaceConditionOutputWithContext(context.Background())
+}
+
+func (i WorkspaceDefaultWorkspaceConditionArgs) ToWorkspaceDefaultWorkspaceConditionOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceDefaultWorkspaceConditionOutput)
+}
+
+// WorkspaceDefaultWorkspaceConditionArrayInput is an input type that accepts WorkspaceDefaultWorkspaceConditionArray and WorkspaceDefaultWorkspaceConditionArrayOutput values.
+// You can construct a concrete instance of `WorkspaceDefaultWorkspaceConditionArrayInput` via:
+//
+//	WorkspaceDefaultWorkspaceConditionArray{ WorkspaceDefaultWorkspaceConditionArgs{...} }
+type WorkspaceDefaultWorkspaceConditionArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceDefaultWorkspaceConditionArrayOutput() WorkspaceDefaultWorkspaceConditionArrayOutput
+	ToWorkspaceDefaultWorkspaceConditionArrayOutputWithContext(context.Context) WorkspaceDefaultWorkspaceConditionArrayOutput
+}
+
+type WorkspaceDefaultWorkspaceConditionArray []WorkspaceDefaultWorkspaceConditionInput
+
+func (WorkspaceDefaultWorkspaceConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceDefaultWorkspaceCondition)(nil)).Elem()
+}
+
+func (i WorkspaceDefaultWorkspaceConditionArray) ToWorkspaceDefaultWorkspaceConditionArrayOutput() WorkspaceDefaultWorkspaceConditionArrayOutput {
+	return i.ToWorkspaceDefaultWorkspaceConditionArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceDefaultWorkspaceConditionArray) ToWorkspaceDefaultWorkspaceConditionArrayOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceDefaultWorkspaceConditionArrayOutput)
+}
+
+type WorkspaceDefaultWorkspaceConditionOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceDefaultWorkspaceConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceDefaultWorkspaceCondition)(nil)).Elem()
+}
+
+func (o WorkspaceDefaultWorkspaceConditionOutput) ToWorkspaceDefaultWorkspaceConditionOutput() WorkspaceDefaultWorkspaceConditionOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceConditionOutput) ToWorkspaceDefaultWorkspaceConditionOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceConditionOutput {
+	return o
+}
+
+// (Computed, Int) The stage return code. `200` means the stage succeeded.
+func (o WorkspaceDefaultWorkspaceConditionOutput) Code() pulumi.IntOutput {
+	return o.ApplyT(func(v WorkspaceDefaultWorkspaceCondition) int { return v.Code }).(pulumi.IntOutput)
+}
+
+// (Computed, String) The error message of the stage. The value is empty when the return code is `200`.
+func (o WorkspaceDefaultWorkspaceConditionOutput) Message() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceDefaultWorkspaceCondition) string { return v.Message }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The type of the stage. Valid values: `CREATING`, `WORKSPACE_CREATED`, `MEMBERS_ADDED`, `ENABLED`.
+func (o WorkspaceDefaultWorkspaceConditionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceDefaultWorkspaceCondition) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkspaceDefaultWorkspaceConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceDefaultWorkspaceConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceDefaultWorkspaceCondition)(nil)).Elem()
+}
+
+func (o WorkspaceDefaultWorkspaceConditionArrayOutput) ToWorkspaceDefaultWorkspaceConditionArrayOutput() WorkspaceDefaultWorkspaceConditionArrayOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceConditionArrayOutput) ToWorkspaceDefaultWorkspaceConditionArrayOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceConditionArrayOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceConditionArrayOutput) Index(i pulumi.IntInput) WorkspaceDefaultWorkspaceConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceDefaultWorkspaceCondition {
+		return vs[0].([]WorkspaceDefaultWorkspaceCondition)[vs[1].(int)]
+	}).(WorkspaceDefaultWorkspaceConditionOutput)
+}
+
+type WorkspaceDefaultWorkspaceOwner struct {
+	// (Computed, String) The owner's user UID, as returned in `UserId`.
+	UserId string `pulumi:"userId"`
+	// (Computed, String) The owner's user UID, as returned in `UserKp`.
+	UserKp string `pulumi:"userKp"`
+	// (Computed, String) The user name of the owner.
+	UserName string `pulumi:"userName"`
+}
+
+// WorkspaceDefaultWorkspaceOwnerInput is an input type that accepts WorkspaceDefaultWorkspaceOwnerArgs and WorkspaceDefaultWorkspaceOwnerOutput values.
+// You can construct a concrete instance of `WorkspaceDefaultWorkspaceOwnerInput` via:
+//
+//	WorkspaceDefaultWorkspaceOwnerArgs{...}
+type WorkspaceDefaultWorkspaceOwnerInput interface {
+	pulumi.Input
+
+	ToWorkspaceDefaultWorkspaceOwnerOutput() WorkspaceDefaultWorkspaceOwnerOutput
+	ToWorkspaceDefaultWorkspaceOwnerOutputWithContext(context.Context) WorkspaceDefaultWorkspaceOwnerOutput
+}
+
+type WorkspaceDefaultWorkspaceOwnerArgs struct {
+	// (Computed, String) The owner's user UID, as returned in `UserId`.
+	UserId pulumi.StringInput `pulumi:"userId"`
+	// (Computed, String) The owner's user UID, as returned in `UserKp`.
+	UserKp pulumi.StringInput `pulumi:"userKp"`
+	// (Computed, String) The user name of the owner.
+	UserName pulumi.StringInput `pulumi:"userName"`
+}
+
+func (WorkspaceDefaultWorkspaceOwnerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceDefaultWorkspaceOwner)(nil)).Elem()
+}
+
+func (i WorkspaceDefaultWorkspaceOwnerArgs) ToWorkspaceDefaultWorkspaceOwnerOutput() WorkspaceDefaultWorkspaceOwnerOutput {
+	return i.ToWorkspaceDefaultWorkspaceOwnerOutputWithContext(context.Background())
+}
+
+func (i WorkspaceDefaultWorkspaceOwnerArgs) ToWorkspaceDefaultWorkspaceOwnerOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceOwnerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceDefaultWorkspaceOwnerOutput)
+}
+
+// WorkspaceDefaultWorkspaceOwnerArrayInput is an input type that accepts WorkspaceDefaultWorkspaceOwnerArray and WorkspaceDefaultWorkspaceOwnerArrayOutput values.
+// You can construct a concrete instance of `WorkspaceDefaultWorkspaceOwnerArrayInput` via:
+//
+//	WorkspaceDefaultWorkspaceOwnerArray{ WorkspaceDefaultWorkspaceOwnerArgs{...} }
+type WorkspaceDefaultWorkspaceOwnerArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceDefaultWorkspaceOwnerArrayOutput() WorkspaceDefaultWorkspaceOwnerArrayOutput
+	ToWorkspaceDefaultWorkspaceOwnerArrayOutputWithContext(context.Context) WorkspaceDefaultWorkspaceOwnerArrayOutput
+}
+
+type WorkspaceDefaultWorkspaceOwnerArray []WorkspaceDefaultWorkspaceOwnerInput
+
+func (WorkspaceDefaultWorkspaceOwnerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceDefaultWorkspaceOwner)(nil)).Elem()
+}
+
+func (i WorkspaceDefaultWorkspaceOwnerArray) ToWorkspaceDefaultWorkspaceOwnerArrayOutput() WorkspaceDefaultWorkspaceOwnerArrayOutput {
+	return i.ToWorkspaceDefaultWorkspaceOwnerArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceDefaultWorkspaceOwnerArray) ToWorkspaceDefaultWorkspaceOwnerArrayOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceOwnerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceDefaultWorkspaceOwnerArrayOutput)
+}
+
+type WorkspaceDefaultWorkspaceOwnerOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceDefaultWorkspaceOwnerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceDefaultWorkspaceOwner)(nil)).Elem()
+}
+
+func (o WorkspaceDefaultWorkspaceOwnerOutput) ToWorkspaceDefaultWorkspaceOwnerOutput() WorkspaceDefaultWorkspaceOwnerOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceOwnerOutput) ToWorkspaceDefaultWorkspaceOwnerOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceOwnerOutput {
+	return o
+}
+
+// (Computed, String) The owner's user UID, as returned in `UserId`.
+func (o WorkspaceDefaultWorkspaceOwnerOutput) UserId() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceDefaultWorkspaceOwner) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The owner's user UID, as returned in `UserKp`.
+func (o WorkspaceDefaultWorkspaceOwnerOutput) UserKp() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceDefaultWorkspaceOwner) string { return v.UserKp }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The user name of the owner.
+func (o WorkspaceDefaultWorkspaceOwnerOutput) UserName() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceDefaultWorkspaceOwner) string { return v.UserName }).(pulumi.StringOutput)
+}
+
+type WorkspaceDefaultWorkspaceOwnerArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceDefaultWorkspaceOwnerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceDefaultWorkspaceOwner)(nil)).Elem()
+}
+
+func (o WorkspaceDefaultWorkspaceOwnerArrayOutput) ToWorkspaceDefaultWorkspaceOwnerArrayOutput() WorkspaceDefaultWorkspaceOwnerArrayOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceOwnerArrayOutput) ToWorkspaceDefaultWorkspaceOwnerArrayOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceOwnerArrayOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceOwnerArrayOutput) Index(i pulumi.IntInput) WorkspaceDefaultWorkspaceOwnerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceDefaultWorkspaceOwner {
+		return vs[0].([]WorkspaceDefaultWorkspaceOwner)[vs[1].(int)]
+	}).(WorkspaceDefaultWorkspaceOwnerOutput)
+}
+
+type WorkspaceDefaultWorkspaceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+}
+
+// WorkspaceDefaultWorkspaceTimeoutsInput is an input type that accepts WorkspaceDefaultWorkspaceTimeoutsArgs and WorkspaceDefaultWorkspaceTimeoutsOutput values.
+// You can construct a concrete instance of `WorkspaceDefaultWorkspaceTimeoutsInput` via:
+//
+//	WorkspaceDefaultWorkspaceTimeoutsArgs{...}
+type WorkspaceDefaultWorkspaceTimeoutsInput interface {
+	pulumi.Input
+
+	ToWorkspaceDefaultWorkspaceTimeoutsOutput() WorkspaceDefaultWorkspaceTimeoutsOutput
+	ToWorkspaceDefaultWorkspaceTimeoutsOutputWithContext(context.Context) WorkspaceDefaultWorkspaceTimeoutsOutput
+}
+
+type WorkspaceDefaultWorkspaceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (WorkspaceDefaultWorkspaceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceDefaultWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (i WorkspaceDefaultWorkspaceTimeoutsArgs) ToWorkspaceDefaultWorkspaceTimeoutsOutput() WorkspaceDefaultWorkspaceTimeoutsOutput {
+	return i.ToWorkspaceDefaultWorkspaceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i WorkspaceDefaultWorkspaceTimeoutsArgs) ToWorkspaceDefaultWorkspaceTimeoutsOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceDefaultWorkspaceTimeoutsOutput)
+}
+
+func (i WorkspaceDefaultWorkspaceTimeoutsArgs) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutput() WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return i.ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i WorkspaceDefaultWorkspaceTimeoutsArgs) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceDefaultWorkspaceTimeoutsOutput).ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// WorkspaceDefaultWorkspaceTimeoutsPtrInput is an input type that accepts WorkspaceDefaultWorkspaceTimeoutsArgs, WorkspaceDefaultWorkspaceTimeoutsPtr and WorkspaceDefaultWorkspaceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `WorkspaceDefaultWorkspaceTimeoutsPtrInput` via:
+//
+//	        WorkspaceDefaultWorkspaceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkspaceDefaultWorkspaceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToWorkspaceDefaultWorkspaceTimeoutsPtrOutput() WorkspaceDefaultWorkspaceTimeoutsPtrOutput
+	ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(context.Context) WorkspaceDefaultWorkspaceTimeoutsPtrOutput
+}
+
+type workspaceDefaultWorkspaceTimeoutsPtrType WorkspaceDefaultWorkspaceTimeoutsArgs
+
+func WorkspaceDefaultWorkspaceTimeoutsPtr(v *WorkspaceDefaultWorkspaceTimeoutsArgs) WorkspaceDefaultWorkspaceTimeoutsPtrInput {
+	return (*workspaceDefaultWorkspaceTimeoutsPtrType)(v)
+}
+
+func (*workspaceDefaultWorkspaceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceDefaultWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (i *workspaceDefaultWorkspaceTimeoutsPtrType) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutput() WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return i.ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *workspaceDefaultWorkspaceTimeoutsPtrType) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceDefaultWorkspaceTimeoutsPtrOutput)
+}
+
+type WorkspaceDefaultWorkspaceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceDefaultWorkspaceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceDefaultWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (o WorkspaceDefaultWorkspaceTimeoutsOutput) ToWorkspaceDefaultWorkspaceTimeoutsOutput() WorkspaceDefaultWorkspaceTimeoutsOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceTimeoutsOutput) ToWorkspaceDefaultWorkspaceTimeoutsOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceTimeoutsOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceTimeoutsOutput) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutput() WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return o.ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o WorkspaceDefaultWorkspaceTimeoutsOutput) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkspaceDefaultWorkspaceTimeouts) *WorkspaceDefaultWorkspaceTimeouts {
+		return &v
+	}).(WorkspaceDefaultWorkspaceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceDefaultWorkspaceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceDefaultWorkspaceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceDefaultWorkspaceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceDefaultWorkspaceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceDefaultWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (o WorkspaceDefaultWorkspaceTimeoutsPtrOutput) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutput() WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceTimeoutsPtrOutput) ToWorkspaceDefaultWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceDefaultWorkspaceTimeoutsPtrOutput {
+	return o
+}
+
+func (o WorkspaceDefaultWorkspaceTimeoutsPtrOutput) Elem() WorkspaceDefaultWorkspaceTimeoutsOutput {
+	return o.ApplyT(func(v *WorkspaceDefaultWorkspaceTimeouts) WorkspaceDefaultWorkspaceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret WorkspaceDefaultWorkspaceTimeouts
+		return ret
+	}).(WorkspaceDefaultWorkspaceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceDefaultWorkspaceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceDefaultWorkspaceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceExperimentLabel struct {
+	// The key of the experiment label.
+	Key *string `pulumi:"key"`
+	// The value of the experiment label.
+	Value *string `pulumi:"value"`
+}
+
+// WorkspaceExperimentLabelInput is an input type that accepts WorkspaceExperimentLabelArgs and WorkspaceExperimentLabelOutput values.
+// You can construct a concrete instance of `WorkspaceExperimentLabelInput` via:
+//
+//	WorkspaceExperimentLabelArgs{...}
+type WorkspaceExperimentLabelInput interface {
+	pulumi.Input
+
+	ToWorkspaceExperimentLabelOutput() WorkspaceExperimentLabelOutput
+	ToWorkspaceExperimentLabelOutputWithContext(context.Context) WorkspaceExperimentLabelOutput
+}
+
+type WorkspaceExperimentLabelArgs struct {
+	// The key of the experiment label.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The value of the experiment label.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (WorkspaceExperimentLabelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceExperimentLabel)(nil)).Elem()
+}
+
+func (i WorkspaceExperimentLabelArgs) ToWorkspaceExperimentLabelOutput() WorkspaceExperimentLabelOutput {
+	return i.ToWorkspaceExperimentLabelOutputWithContext(context.Background())
+}
+
+func (i WorkspaceExperimentLabelArgs) ToWorkspaceExperimentLabelOutputWithContext(ctx context.Context) WorkspaceExperimentLabelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceExperimentLabelOutput)
+}
+
+// WorkspaceExperimentLabelArrayInput is an input type that accepts WorkspaceExperimentLabelArray and WorkspaceExperimentLabelArrayOutput values.
+// You can construct a concrete instance of `WorkspaceExperimentLabelArrayInput` via:
+//
+//	WorkspaceExperimentLabelArray{ WorkspaceExperimentLabelArgs{...} }
+type WorkspaceExperimentLabelArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceExperimentLabelArrayOutput() WorkspaceExperimentLabelArrayOutput
+	ToWorkspaceExperimentLabelArrayOutputWithContext(context.Context) WorkspaceExperimentLabelArrayOutput
+}
+
+type WorkspaceExperimentLabelArray []WorkspaceExperimentLabelInput
+
+func (WorkspaceExperimentLabelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceExperimentLabel)(nil)).Elem()
+}
+
+func (i WorkspaceExperimentLabelArray) ToWorkspaceExperimentLabelArrayOutput() WorkspaceExperimentLabelArrayOutput {
+	return i.ToWorkspaceExperimentLabelArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceExperimentLabelArray) ToWorkspaceExperimentLabelArrayOutputWithContext(ctx context.Context) WorkspaceExperimentLabelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceExperimentLabelArrayOutput)
+}
+
+type WorkspaceExperimentLabelOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceExperimentLabelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceExperimentLabel)(nil)).Elem()
+}
+
+func (o WorkspaceExperimentLabelOutput) ToWorkspaceExperimentLabelOutput() WorkspaceExperimentLabelOutput {
+	return o
+}
+
+func (o WorkspaceExperimentLabelOutput) ToWorkspaceExperimentLabelOutputWithContext(ctx context.Context) WorkspaceExperimentLabelOutput {
+	return o
+}
+
+// The key of the experiment label.
+func (o WorkspaceExperimentLabelOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceExperimentLabel) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// The value of the experiment label.
+func (o WorkspaceExperimentLabelOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceExperimentLabel) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceExperimentLabelArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceExperimentLabelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceExperimentLabel)(nil)).Elem()
+}
+
+func (o WorkspaceExperimentLabelArrayOutput) ToWorkspaceExperimentLabelArrayOutput() WorkspaceExperimentLabelArrayOutput {
+	return o
+}
+
+func (o WorkspaceExperimentLabelArrayOutput) ToWorkspaceExperimentLabelArrayOutputWithContext(ctx context.Context) WorkspaceExperimentLabelArrayOutput {
+	return o
+}
+
+func (o WorkspaceExperimentLabelArrayOutput) Index(i pulumi.IntInput) WorkspaceExperimentLabelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceExperimentLabel {
+		return vs[0].([]WorkspaceExperimentLabel)[vs[1].(int)]
+	}).(WorkspaceExperimentLabelOutput)
 }
 
 type WorkspaceModelLabel struct {
@@ -437,21 +1210,324 @@ func (o WorkspaceModelVersionLabelArrayOutput) Index(i pulumi.IntInput) Workspac
 	}).(WorkspaceModelVersionLabelOutput)
 }
 
+type WorkspaceProductInstanceProperty struct {
+	// The code of the instance property, such as `region`.
+	Code *string `pulumi:"code"`
+	// The display name of the instance property.
+	Name *string `pulumi:"name"`
+	// The value of the instance property, such as `cn-hangzhou` for the `region` property.
+	Value *string `pulumi:"value"`
+}
+
+// WorkspaceProductInstancePropertyInput is an input type that accepts WorkspaceProductInstancePropertyArgs and WorkspaceProductInstancePropertyOutput values.
+// You can construct a concrete instance of `WorkspaceProductInstancePropertyInput` via:
+//
+//	WorkspaceProductInstancePropertyArgs{...}
+type WorkspaceProductInstancePropertyInput interface {
+	pulumi.Input
+
+	ToWorkspaceProductInstancePropertyOutput() WorkspaceProductInstancePropertyOutput
+	ToWorkspaceProductInstancePropertyOutputWithContext(context.Context) WorkspaceProductInstancePropertyOutput
+}
+
+type WorkspaceProductInstancePropertyArgs struct {
+	// The code of the instance property, such as `region`.
+	Code pulumi.StringPtrInput `pulumi:"code"`
+	// The display name of the instance property.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The value of the instance property, such as `cn-hangzhou` for the `region` property.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (WorkspaceProductInstancePropertyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceProductInstanceProperty)(nil)).Elem()
+}
+
+func (i WorkspaceProductInstancePropertyArgs) ToWorkspaceProductInstancePropertyOutput() WorkspaceProductInstancePropertyOutput {
+	return i.ToWorkspaceProductInstancePropertyOutputWithContext(context.Background())
+}
+
+func (i WorkspaceProductInstancePropertyArgs) ToWorkspaceProductInstancePropertyOutputWithContext(ctx context.Context) WorkspaceProductInstancePropertyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceProductInstancePropertyOutput)
+}
+
+// WorkspaceProductInstancePropertyArrayInput is an input type that accepts WorkspaceProductInstancePropertyArray and WorkspaceProductInstancePropertyArrayOutput values.
+// You can construct a concrete instance of `WorkspaceProductInstancePropertyArrayInput` via:
+//
+//	WorkspaceProductInstancePropertyArray{ WorkspaceProductInstancePropertyArgs{...} }
+type WorkspaceProductInstancePropertyArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceProductInstancePropertyArrayOutput() WorkspaceProductInstancePropertyArrayOutput
+	ToWorkspaceProductInstancePropertyArrayOutputWithContext(context.Context) WorkspaceProductInstancePropertyArrayOutput
+}
+
+type WorkspaceProductInstancePropertyArray []WorkspaceProductInstancePropertyInput
+
+func (WorkspaceProductInstancePropertyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceProductInstanceProperty)(nil)).Elem()
+}
+
+func (i WorkspaceProductInstancePropertyArray) ToWorkspaceProductInstancePropertyArrayOutput() WorkspaceProductInstancePropertyArrayOutput {
+	return i.ToWorkspaceProductInstancePropertyArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceProductInstancePropertyArray) ToWorkspaceProductInstancePropertyArrayOutputWithContext(ctx context.Context) WorkspaceProductInstancePropertyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceProductInstancePropertyArrayOutput)
+}
+
+type WorkspaceProductInstancePropertyOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceProductInstancePropertyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceProductInstanceProperty)(nil)).Elem()
+}
+
+func (o WorkspaceProductInstancePropertyOutput) ToWorkspaceProductInstancePropertyOutput() WorkspaceProductInstancePropertyOutput {
+	return o
+}
+
+func (o WorkspaceProductInstancePropertyOutput) ToWorkspaceProductInstancePropertyOutputWithContext(ctx context.Context) WorkspaceProductInstancePropertyOutput {
+	return o
+}
+
+// The code of the instance property, such as `region`.
+func (o WorkspaceProductInstancePropertyOutput) Code() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceProductInstanceProperty) *string { return v.Code }).(pulumi.StringPtrOutput)
+}
+
+// The display name of the instance property.
+func (o WorkspaceProductInstancePropertyOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceProductInstanceProperty) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The value of the instance property, such as `cn-hangzhou` for the `region` property.
+func (o WorkspaceProductInstancePropertyOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceProductInstanceProperty) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceProductInstancePropertyArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceProductInstancePropertyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceProductInstanceProperty)(nil)).Elem()
+}
+
+func (o WorkspaceProductInstancePropertyArrayOutput) ToWorkspaceProductInstancePropertyArrayOutput() WorkspaceProductInstancePropertyArrayOutput {
+	return o
+}
+
+func (o WorkspaceProductInstancePropertyArrayOutput) ToWorkspaceProductInstancePropertyArrayOutputWithContext(ctx context.Context) WorkspaceProductInstancePropertyArrayOutput {
+	return o
+}
+
+func (o WorkspaceProductInstancePropertyArrayOutput) Index(i pulumi.IntInput) WorkspaceProductInstancePropertyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceProductInstanceProperty {
+		return vs[0].([]WorkspaceProductInstanceProperty)[vs[1].(int)]
+	}).(WorkspaceProductInstancePropertyOutput)
+}
+
+type WorkspaceProductTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+}
+
+// WorkspaceProductTimeoutsInput is an input type that accepts WorkspaceProductTimeoutsArgs and WorkspaceProductTimeoutsOutput values.
+// You can construct a concrete instance of `WorkspaceProductTimeoutsInput` via:
+//
+//	WorkspaceProductTimeoutsArgs{...}
+type WorkspaceProductTimeoutsInput interface {
+	pulumi.Input
+
+	ToWorkspaceProductTimeoutsOutput() WorkspaceProductTimeoutsOutput
+	ToWorkspaceProductTimeoutsOutputWithContext(context.Context) WorkspaceProductTimeoutsOutput
+}
+
+type WorkspaceProductTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (WorkspaceProductTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceProductTimeouts)(nil)).Elem()
+}
+
+func (i WorkspaceProductTimeoutsArgs) ToWorkspaceProductTimeoutsOutput() WorkspaceProductTimeoutsOutput {
+	return i.ToWorkspaceProductTimeoutsOutputWithContext(context.Background())
+}
+
+func (i WorkspaceProductTimeoutsArgs) ToWorkspaceProductTimeoutsOutputWithContext(ctx context.Context) WorkspaceProductTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceProductTimeoutsOutput)
+}
+
+func (i WorkspaceProductTimeoutsArgs) ToWorkspaceProductTimeoutsPtrOutput() WorkspaceProductTimeoutsPtrOutput {
+	return i.ToWorkspaceProductTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i WorkspaceProductTimeoutsArgs) ToWorkspaceProductTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceProductTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceProductTimeoutsOutput).ToWorkspaceProductTimeoutsPtrOutputWithContext(ctx)
+}
+
+// WorkspaceProductTimeoutsPtrInput is an input type that accepts WorkspaceProductTimeoutsArgs, WorkspaceProductTimeoutsPtr and WorkspaceProductTimeoutsPtrOutput values.
+// You can construct a concrete instance of `WorkspaceProductTimeoutsPtrInput` via:
+//
+//	        WorkspaceProductTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkspaceProductTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToWorkspaceProductTimeoutsPtrOutput() WorkspaceProductTimeoutsPtrOutput
+	ToWorkspaceProductTimeoutsPtrOutputWithContext(context.Context) WorkspaceProductTimeoutsPtrOutput
+}
+
+type workspaceProductTimeoutsPtrType WorkspaceProductTimeoutsArgs
+
+func WorkspaceProductTimeoutsPtr(v *WorkspaceProductTimeoutsArgs) WorkspaceProductTimeoutsPtrInput {
+	return (*workspaceProductTimeoutsPtrType)(v)
+}
+
+func (*workspaceProductTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceProductTimeouts)(nil)).Elem()
+}
+
+func (i *workspaceProductTimeoutsPtrType) ToWorkspaceProductTimeoutsPtrOutput() WorkspaceProductTimeoutsPtrOutput {
+	return i.ToWorkspaceProductTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *workspaceProductTimeoutsPtrType) ToWorkspaceProductTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceProductTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceProductTimeoutsPtrOutput)
+}
+
+type WorkspaceProductTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceProductTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceProductTimeouts)(nil)).Elem()
+}
+
+func (o WorkspaceProductTimeoutsOutput) ToWorkspaceProductTimeoutsOutput() WorkspaceProductTimeoutsOutput {
+	return o
+}
+
+func (o WorkspaceProductTimeoutsOutput) ToWorkspaceProductTimeoutsOutputWithContext(ctx context.Context) WorkspaceProductTimeoutsOutput {
+	return o
+}
+
+func (o WorkspaceProductTimeoutsOutput) ToWorkspaceProductTimeoutsPtrOutput() WorkspaceProductTimeoutsPtrOutput {
+	return o.ToWorkspaceProductTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o WorkspaceProductTimeoutsOutput) ToWorkspaceProductTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceProductTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkspaceProductTimeouts) *WorkspaceProductTimeouts {
+		return &v
+	}).(WorkspaceProductTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceProductTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceProductTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o WorkspaceProductTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceProductTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceProductTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceProductTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceProductTimeouts)(nil)).Elem()
+}
+
+func (o WorkspaceProductTimeoutsPtrOutput) ToWorkspaceProductTimeoutsPtrOutput() WorkspaceProductTimeoutsPtrOutput {
+	return o
+}
+
+func (o WorkspaceProductTimeoutsPtrOutput) ToWorkspaceProductTimeoutsPtrOutputWithContext(ctx context.Context) WorkspaceProductTimeoutsPtrOutput {
+	return o
+}
+
+func (o WorkspaceProductTimeoutsPtrOutput) Elem() WorkspaceProductTimeoutsOutput {
+	return o.ApplyT(func(v *WorkspaceProductTimeouts) WorkspaceProductTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret WorkspaceProductTimeouts
+		return ret
+	}).(WorkspaceProductTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o WorkspaceProductTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceProductTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o WorkspaceProductTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceProductTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceConfigLabelInput)(nil)).Elem(), WorkspaceConfigLabelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceConfigLabelArrayInput)(nil)).Elem(), WorkspaceConfigLabelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceConfigTimeoutsInput)(nil)).Elem(), WorkspaceConfigTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceConfigTimeoutsPtrInput)(nil)).Elem(), WorkspaceConfigTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDatasetLabelInput)(nil)).Elem(), WorkspaceDatasetLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDatasetLabelArrayInput)(nil)).Elem(), WorkspaceDatasetLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDatasetversionLabelInput)(nil)).Elem(), WorkspaceDatasetversionLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDatasetversionLabelArrayInput)(nil)).Elem(), WorkspaceDatasetversionLabelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultWorkspaceConditionInput)(nil)).Elem(), WorkspaceDefaultWorkspaceConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultWorkspaceConditionArrayInput)(nil)).Elem(), WorkspaceDefaultWorkspaceConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultWorkspaceOwnerInput)(nil)).Elem(), WorkspaceDefaultWorkspaceOwnerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultWorkspaceOwnerArrayInput)(nil)).Elem(), WorkspaceDefaultWorkspaceOwnerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultWorkspaceTimeoutsInput)(nil)).Elem(), WorkspaceDefaultWorkspaceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultWorkspaceTimeoutsPtrInput)(nil)).Elem(), WorkspaceDefaultWorkspaceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceExperimentLabelInput)(nil)).Elem(), WorkspaceExperimentLabelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceExperimentLabelArrayInput)(nil)).Elem(), WorkspaceExperimentLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceModelLabelInput)(nil)).Elem(), WorkspaceModelLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceModelLabelArrayInput)(nil)).Elem(), WorkspaceModelLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceModelVersionLabelInput)(nil)).Elem(), WorkspaceModelVersionLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceModelVersionLabelArrayInput)(nil)).Elem(), WorkspaceModelVersionLabelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceProductInstancePropertyInput)(nil)).Elem(), WorkspaceProductInstancePropertyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceProductInstancePropertyArrayInput)(nil)).Elem(), WorkspaceProductInstancePropertyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceProductTimeoutsInput)(nil)).Elem(), WorkspaceProductTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceProductTimeoutsPtrInput)(nil)).Elem(), WorkspaceProductTimeoutsArgs{})
+	pulumi.RegisterOutputType(WorkspaceConfigLabelOutput{})
+	pulumi.RegisterOutputType(WorkspaceConfigLabelArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceConfigTimeoutsOutput{})
+	pulumi.RegisterOutputType(WorkspaceConfigTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(WorkspaceDatasetLabelOutput{})
 	pulumi.RegisterOutputType(WorkspaceDatasetLabelArrayOutput{})
 	pulumi.RegisterOutputType(WorkspaceDatasetversionLabelOutput{})
 	pulumi.RegisterOutputType(WorkspaceDatasetversionLabelArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceDefaultWorkspaceConditionOutput{})
+	pulumi.RegisterOutputType(WorkspaceDefaultWorkspaceConditionArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceDefaultWorkspaceOwnerOutput{})
+	pulumi.RegisterOutputType(WorkspaceDefaultWorkspaceOwnerArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceDefaultWorkspaceTimeoutsOutput{})
+	pulumi.RegisterOutputType(WorkspaceDefaultWorkspaceTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(WorkspaceExperimentLabelOutput{})
+	pulumi.RegisterOutputType(WorkspaceExperimentLabelArrayOutput{})
 	pulumi.RegisterOutputType(WorkspaceModelLabelOutput{})
 	pulumi.RegisterOutputType(WorkspaceModelLabelArrayOutput{})
 	pulumi.RegisterOutputType(WorkspaceModelVersionLabelOutput{})
 	pulumi.RegisterOutputType(WorkspaceModelVersionLabelArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceProductInstancePropertyOutput{})
+	pulumi.RegisterOutputType(WorkspaceProductInstancePropertyArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceProductTimeoutsOutput{})
+	pulumi.RegisterOutputType(WorkspaceProductTimeoutsPtrOutput{})
 }

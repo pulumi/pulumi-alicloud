@@ -116,7 +116,7 @@ class _GatewayVcoRouteState:
         :param pulumi.Input[_builtins.str] next_hop: The next hop of the destination route.
         :param pulumi.Input[_builtins.str] overlay_mode: The tunneling protocol. Set the value to Ipsec, which specifies the IPsec tunneling protocol.
         :param pulumi.Input[_builtins.str] route_dest: The destination network segment of the destination route.
-        :param pulumi.Input[_builtins.str] status: The status of the vpn route entry.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the vpn route entry.
         :param pulumi.Input[_builtins.str] vpn_connection_id: The id of the vpn attachment.
         :param pulumi.Input[_builtins.int] weight: The weight value of the destination route. Valid values: `0`, `100`.
         """
@@ -173,7 +173,7 @@ class _GatewayVcoRouteState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the vpn route entry.
+        (String) The status of the vpn route entry.
         """
         return pulumi.get(self, "status")
 
@@ -509,7 +509,7 @@ class GatewayVcoRoute(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] next_hop: The next hop of the destination route.
         :param pulumi.Input[_builtins.str] overlay_mode: The tunneling protocol. Set the value to Ipsec, which specifies the IPsec tunneling protocol.
         :param pulumi.Input[_builtins.str] route_dest: The destination network segment of the destination route.
-        :param pulumi.Input[_builtins.str] status: The status of the vpn route entry.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the vpn route entry.
         :param pulumi.Input[_builtins.str] vpn_connection_id: The id of the vpn attachment.
         :param pulumi.Input[_builtins.int] weight: The weight value of the destination route. Valid values: `0`, `100`.
         """
@@ -571,7 +571,7 @@ class GatewayVcoRoute(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the vpn route entry.
+        (String) The status of the vpn route entry.
         """
         return pulumi.get(self, "status")
 

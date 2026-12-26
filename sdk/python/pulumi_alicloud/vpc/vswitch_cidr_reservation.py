@@ -30,10 +30,10 @@ class VswitchCidrReservationArgs:
         The set of arguments for constructing a VswitchCidrReservation resource.
 
         :param pulumi.Input[_builtins.str] vswitch_id: The Id of the switch instance.
-        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock.
+        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock. Exactly one of `cidr_reservation_cidr` and `cidr_reservation_mask` must be specified.
         :param pulumi.Input[_builtins.str] cidr_reservation_description: The description of the reserved CIDR block.
         :param pulumi.Input[_builtins.str] cidr_reservation_mask: Reserved segment mask.
-        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         :param pulumi.Input[_builtins.str] ip_version: Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
         :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_name: The name of the resource.
         """
@@ -67,7 +67,7 @@ class VswitchCidrReservationArgs:
     @pulumi.getter(name="cidrReservationCidr")
     def cidr_reservation_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Reserved network segment CIdrBlock.
+        Reserved network segment CIdrBlock. Exactly one of `cidr_reservation_cidr` and `cidr_reservation_mask` must be specified.
         """
         return pulumi.get(self, "cidr_reservation_cidr")
 
@@ -103,7 +103,7 @@ class VswitchCidrReservationArgs:
     @pulumi.getter(name="cidrReservationType")
     def cidr_reservation_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         """
         return pulumi.get(self, "cidr_reservation_type")
 
@@ -153,15 +153,15 @@ class _VswitchCidrReservationState:
         """
         Input properties used for looking up and filtering VswitchCidrReservation resources.
 
-        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock.
+        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock. Exactly one of `cidr_reservation_cidr` and `cidr_reservation_mask` must be specified.
         :param pulumi.Input[_builtins.str] cidr_reservation_description: The description of the reserved CIDR block.
         :param pulumi.Input[_builtins.str] cidr_reservation_mask: Reserved segment mask.
-        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ip_version: Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The id of the vpc instance to which the reserved CIDR block belongs.
-        :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_id: The resource attribute field of the resource ID.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The id of the vpc instance to which the reserved CIDR block belongs.
+        :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_id: (String) The resource attribute field of the resource ID.
         :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_name: The name of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The Id of the switch instance.
         """
@@ -192,7 +192,7 @@ class _VswitchCidrReservationState:
     @pulumi.getter(name="cidrReservationCidr")
     def cidr_reservation_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Reserved network segment CIdrBlock.
+        Reserved network segment CIdrBlock. Exactly one of `cidr_reservation_cidr` and `cidr_reservation_mask` must be specified.
         """
         return pulumi.get(self, "cidr_reservation_cidr")
 
@@ -228,7 +228,7 @@ class _VswitchCidrReservationState:
     @pulumi.getter(name="cidrReservationType")
     def cidr_reservation_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         """
         return pulumi.get(self, "cidr_reservation_type")
 
@@ -240,7 +240,7 @@ class _VswitchCidrReservationState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -264,7 +264,7 @@ class _VswitchCidrReservationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -276,7 +276,7 @@ class _VswitchCidrReservationState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the vpc instance to which the reserved CIDR block belongs.
+        (String) The id of the vpc instance to which the reserved CIDR block belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -288,7 +288,7 @@ class _VswitchCidrReservationState:
     @pulumi.getter(name="vswitchCidrReservationId")
     def vswitch_cidr_reservation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource attribute field of the resource ID.
+        (String) The resource attribute field of the resource ID.
         """
         return pulumi.get(self, "vswitch_cidr_reservation_id")
 
@@ -385,10 +385,10 @@ class VswitchCidrReservation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock.
+        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock. Exactly one of `cidr_reservation_cidr` and `cidr_reservation_mask` must be specified.
         :param pulumi.Input[_builtins.str] cidr_reservation_description: The description of the reserved CIDR block.
         :param pulumi.Input[_builtins.str] cidr_reservation_mask: Reserved segment mask.
-        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         :param pulumi.Input[_builtins.str] ip_version: Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
         :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_name: The name of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The Id of the switch instance.
@@ -519,15 +519,15 @@ class VswitchCidrReservation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock.
+        :param pulumi.Input[_builtins.str] cidr_reservation_cidr: Reserved network segment CIdrBlock. Exactly one of `cidr_reservation_cidr` and `cidr_reservation_mask` must be specified.
         :param pulumi.Input[_builtins.str] cidr_reservation_description: The description of the reserved CIDR block.
         :param pulumi.Input[_builtins.str] cidr_reservation_mask: Reserved segment mask.
-        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] cidr_reservation_type: Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ip_version: Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The id of the vpc instance to which the reserved CIDR block belongs.
-        :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_id: The resource attribute field of the resource ID.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The id of the vpc instance to which the reserved CIDR block belongs.
+        :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_id: (String) The resource attribute field of the resource ID.
         :param pulumi.Input[_builtins.str] vswitch_cidr_reservation_name: The name of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The Id of the switch instance.
         """
@@ -580,7 +580,7 @@ class VswitchCidrReservation(pulumi.CustomResource):
     @pulumi.getter(name="cidrReservationCidr")
     def cidr_reservation_cidr(self) -> pulumi.Output[_builtins.str]:
         """
-        Reserved network segment CIdrBlock.
+        Reserved network segment CIdrBlock. Exactly one of `cidr_reservation_cidr` and `cidr_reservation_mask` must be specified.
         """
         return pulumi.get(self, "cidr_reservation_cidr")
 
@@ -604,7 +604,7 @@ class VswitchCidrReservation(pulumi.CustomResource):
     @pulumi.getter(name="cidrReservationType")
     def cidr_reservation_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+        Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
         """
         return pulumi.get(self, "cidr_reservation_type")
 
@@ -612,7 +612,7 @@ class VswitchCidrReservation(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -628,7 +628,7 @@ class VswitchCidrReservation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -636,7 +636,7 @@ class VswitchCidrReservation(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the vpc instance to which the reserved CIDR block belongs.
+        (String) The id of the vpc instance to which the reserved CIDR block belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -644,7 +644,7 @@ class VswitchCidrReservation(pulumi.CustomResource):
     @pulumi.getter(name="vswitchCidrReservationId")
     def vswitch_cidr_reservation_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource attribute field of the resource ID.
+        (String) The resource attribute field of the resource ID.
         """
         return pulumi.get(self, "vswitch_cidr_reservation_id")
 

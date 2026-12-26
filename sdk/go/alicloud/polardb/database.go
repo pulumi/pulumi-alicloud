@@ -98,14 +98,18 @@ import (
 type Database struct {
 	pulumi.CustomResourceState
 
-	// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+	// The name of the account that is authorized to access the database.
+	//
+	// > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
 	AccountName pulumi.StringOutput `pulumi:"accountName"`
 	// The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
 	CharacterSetName pulumi.StringOutput `pulumi:"characterSetName"`
 	// The language that defines the collation rules in the database.
+	//
 	// > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Collate pulumi.StringPtrOutput `pulumi:"collate"`
 	// The language that indicates the character type of the database.
+	//
 	// > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Ctype pulumi.StringPtrOutput `pulumi:"ctype"`
 	// The ID of cluster.
@@ -116,7 +120,7 @@ type Database struct {
 	DbDescription pulumi.StringOutput `pulumi:"dbDescription"`
 	// The name of the database. It may consist of lower case letters, numbers, and underlines, and must start with a letterand have no more than 64 characters.
 	DbName pulumi.StringOutput `pulumi:"dbName"`
-	// (Available since v1.265.0) The state of the database.
+	// (String, Available since v1.265.0) The state of the database.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -156,14 +160,18 @@ func GetDatabase(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Database resources.
 type databaseState struct {
-	// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+	// The name of the account that is authorized to access the database.
+	//
+	// > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
 	AccountName *string `pulumi:"accountName"`
 	// The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
 	CharacterSetName *string `pulumi:"characterSetName"`
 	// The language that defines the collation rules in the database.
+	//
 	// > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Collate *string `pulumi:"collate"`
 	// The language that indicates the character type of the database.
+	//
 	// > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Ctype *string `pulumi:"ctype"`
 	// The ID of cluster.
@@ -174,19 +182,23 @@ type databaseState struct {
 	DbDescription *string `pulumi:"dbDescription"`
 	// The name of the database. It may consist of lower case letters, numbers, and underlines, and must start with a letterand have no more than 64 characters.
 	DbName *string `pulumi:"dbName"`
-	// (Available since v1.265.0) The state of the database.
+	// (String, Available since v1.265.0) The state of the database.
 	Status *string `pulumi:"status"`
 }
 
 type DatabaseState struct {
-	// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+	// The name of the account that is authorized to access the database.
+	//
+	// > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
 	AccountName pulumi.StringPtrInput
 	// The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
 	CharacterSetName pulumi.StringPtrInput
 	// The language that defines the collation rules in the database.
+	//
 	// > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Collate pulumi.StringPtrInput
 	// The language that indicates the character type of the database.
+	//
 	// > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Ctype pulumi.StringPtrInput
 	// The ID of cluster.
@@ -197,7 +209,7 @@ type DatabaseState struct {
 	DbDescription pulumi.StringPtrInput
 	// The name of the database. It may consist of lower case letters, numbers, and underlines, and must start with a letterand have no more than 64 characters.
 	DbName pulumi.StringPtrInput
-	// (Available since v1.265.0) The state of the database.
+	// (String, Available since v1.265.0) The state of the database.
 	Status pulumi.StringPtrInput
 }
 
@@ -212,14 +224,18 @@ func DatabaseExists(ctx *pulumi.Context,
 }
 
 type databaseArgs struct {
-	// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+	// The name of the account that is authorized to access the database.
+	//
+	// > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
 	AccountName *string `pulumi:"accountName"`
 	// The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
 	CharacterSetName *string `pulumi:"characterSetName"`
 	// The language that defines the collation rules in the database.
+	//
 	// > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Collate *string `pulumi:"collate"`
 	// The language that indicates the character type of the database.
+	//
 	// > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Ctype *string `pulumi:"ctype"`
 	// The ID of cluster.
@@ -234,14 +250,18 @@ type databaseArgs struct {
 
 // The set of arguments for constructing a Database resource.
 type DatabaseArgs struct {
-	// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+	// The name of the account that is authorized to access the database.
+	//
+	// > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
 	AccountName pulumi.StringPtrInput
 	// The character set that is used by the cluster. For more information, see [Character set tables](https://www.alibabacloud.com/help/en/doc-detail/99716.html).
 	CharacterSetName pulumi.StringPtrInput
 	// The language that defines the collation rules in the database.
+	//
 	// > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Collate pulumi.StringPtrInput
 	// The language that indicates the character type of the database.
+	//
 	// > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 	Ctype pulumi.StringPtrInput
 	// The ID of cluster.
@@ -341,7 +361,9 @@ func (o DatabaseOutput) ToDatabaseOutputWithContext(ctx context.Context) Databas
 	return o
 }
 
-// The name of the account that is authorized to access the database. **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
+// The name of the account that is authorized to access the database.
+//
+// > **NOTE:** From version 1.265.0, `accountName` can be modified. However, only PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL cluster can be modified.
 func (o DatabaseOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringOutput { return v.AccountName }).(pulumi.StringOutput)
 }
@@ -352,12 +374,14 @@ func (o DatabaseOutput) CharacterSetName() pulumi.StringOutput {
 }
 
 // The language that defines the collation rules in the database.
+//
 // > **NOTE:** The locale must be compatible with the character set set set by `characterSetName`. This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 func (o DatabaseOutput) Collate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringPtrOutput { return v.Collate }).(pulumi.StringPtrOutput)
 }
 
 // The language that indicates the character type of the database.
+//
 // > **NOTE:** The language must be compatible with the character set that is specified by `characterSetName`. The value that you specify must be the same as the value of `collate`. This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
 func (o DatabaseOutput) Ctype() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringPtrOutput { return v.Ctype }).(pulumi.StringPtrOutput)
@@ -380,7 +404,7 @@ func (o DatabaseOutput) DbName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringOutput { return v.DbName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.265.0) The state of the database.
+// (String, Available since v1.265.0) The state of the database.
 func (o DatabaseOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

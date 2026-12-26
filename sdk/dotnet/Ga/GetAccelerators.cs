@@ -206,9 +206,12 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetAcceleratorsResult
     {
         /// <summary>
-        /// A list of Ga Accelerators. Each element contains the following attributes:
+        /// A list of Ga Accelerators.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAcceleratorsAcceleratorResult> Accelerators;
+        /// <summary>
+        /// (String) The bandwidth billing type of the GA instance.
+        /// </summary>
         public readonly string? BandwidthBillingType;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -217,12 +220,12 @@ namespace Pulumi.AliCloud.Ga
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Accelerator names.
+        /// (List) A list of Accelerator names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the GA instance.
+        /// (String) The status of the GA instance.
         /// </summary>
         public readonly string? Status;
 

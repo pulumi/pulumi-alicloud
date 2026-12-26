@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Oos
     ///     {
     ///         PatchBaselineName = name,
     ///         OperationSystem = "Windows",
-    ///         ApprovalRules = "{\"PatchRules\":[{\"EnableNonSecurity\":true,\"PatchFilterGroup\":[{\"Values\":[\"*\"],\"Key\":\"Product\"},{\"Values\":[\"Security\",\"Bugfix\"],\"Key\":\"Classification\"},{\"Values\":[\"Critical\",\"Important\"],\"Key\":\"Severity\"}],\"ApproveAfterDays\":7,\"ComplianceLevel\":\"Unspecified\"}]}",
+    ///         ApprovalRules = "{\"PatchRules\":[{\"EnableNonSecurity\":true,\"PatchFilterGroup\":[{\"Values\":[\"OS\"],\"Key\":\"PatchSet\"},{\"Values\":[\"Windows\"],\"Key\":\"ProductFamily\"},{\"Values\":[\"*\"],\"Key\":\"Product\"},{\"Values\":[\"Security\",\"Bugfix\"],\"Key\":\"Classification\"},{\"Values\":[\"Critical\",\"Important\"],\"Key\":\"Severity\"}],\"ApproveAfterDays\":7,\"ComplianceLevel\":\"Unspecified\"}]}",
     ///     });
     /// 
     /// });
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<bool?> ApprovedPatchesEnableNonSecurity { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -85,17 +85,17 @@ namespace Pulumi.AliCloud.Oos
 
         /// <summary>
         /// Operating system type. Supported values:
-        /// - Windows
-        /// - Ubuntu
-        /// - CentOS
-        /// - Debian
-        /// - AliyunLinux
-        /// - RedhatEnterpriseLinux
-        /// - Anolis
-        /// - Fedora
-        /// - Suse
-        /// - RockyLinux
-        /// - AlmaLinux.
+        /// - `Windows`
+        /// - `Ubuntu`
+        /// - `CentOS`
+        /// - `Debian`
+        /// - `AliyunLinux`
+        /// - `RedhatEnterpriseLinux`
+        /// - `Anolis`
+        /// - `Fedora`
+        /// - `Suse`
+        /// - `RockyLinux`
+        /// - `AlmaLinux`.
         /// </summary>
         [Output("operationSystem")]
         public Output<string> OperationSystem { get; private set; } = null!;
@@ -214,17 +214,17 @@ namespace Pulumi.AliCloud.Oos
 
         /// <summary>
         /// Operating system type. Supported values:
-        /// - Windows
-        /// - Ubuntu
-        /// - CentOS
-        /// - Debian
-        /// - AliyunLinux
-        /// - RedhatEnterpriseLinux
-        /// - Anolis
-        /// - Fedora
-        /// - Suse
-        /// - RockyLinux
-        /// - AlmaLinux.
+        /// - `Windows`
+        /// - `Ubuntu`
+        /// - `CentOS`
+        /// - `Debian`
+        /// - `AliyunLinux`
+        /// - `RedhatEnterpriseLinux`
+        /// - `Anolis`
+        /// - `Fedora`
+        /// - `Suse`
+        /// - `RockyLinux`
+        /// - `AlmaLinux`.
         /// </summary>
         [Input("operationSystem", required: true)]
         public Input<string> OperationSystem { get; set; } = null!;
@@ -316,7 +316,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<bool>? ApprovedPatchesEnableNonSecurity { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -329,17 +329,17 @@ namespace Pulumi.AliCloud.Oos
 
         /// <summary>
         /// Operating system type. Supported values:
-        /// - Windows
-        /// - Ubuntu
-        /// - CentOS
-        /// - Debian
-        /// - AliyunLinux
-        /// - RedhatEnterpriseLinux
-        /// - Anolis
-        /// - Fedora
-        /// - Suse
-        /// - RockyLinux
-        /// - AlmaLinux.
+        /// - `Windows`
+        /// - `Ubuntu`
+        /// - `CentOS`
+        /// - `Debian`
+        /// - `AliyunLinux`
+        /// - `RedhatEnterpriseLinux`
+        /// - `Anolis`
+        /// - `Fedora`
+        /// - `Suse`
+        /// - `RockyLinux`
+        /// - `AlmaLinux`.
         /// </summary>
         [Input("operationSystem")]
         public Input<string>? OperationSystem { get; set; }

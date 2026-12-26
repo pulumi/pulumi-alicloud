@@ -236,14 +236,14 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.consistency);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -306,14 +306,14 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.destDatabase);
     }
     /**
-     * Target Schema
+     * Target schema name, for example `public`.
      * 
      */
     @Export(name="destSchema", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> destSchema;
 
     /**
-     * @return Target Schema
+     * @return Target schema name, for example `public`.
      * 
      */
     public Output<Optional<String>> destSchema() {
@@ -404,14 +404,14 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.jobDescription);
     }
     /**
-     * The job ID.
+     * (String) The job ID.
      * 
      */
     @Export(name="jobId", refs={String.class}, tree="[0]")
     private Output<String> jobId;
 
     /**
-     * @return The job ID.
+     * @return (String) The job ID.
      * 
      */
     public Output<String> jobId() {
@@ -448,9 +448,9 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
     /**
      * The configuration mode. Valid values:
      * 
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      * 
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      * 
      */
     @Export(name="mode", refs={String.class}, tree="[0]")
@@ -459,9 +459,9 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
     /**
      * @return The configuration mode. Valid values:
      * 
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      * 
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      * 
      */
     public Output<Optional<String>> mode() {
@@ -496,14 +496,14 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.srcColumns);
     }
     /**
-     * Service status, value:
+     * (String) Service status, value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Service status, value:
+     * @return (String) Service status, value:
      * 
      */
     public Output<String> status() {
@@ -515,7 +515,7 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
      * - true
      * - false
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     @Export(name="tryRun", refs={Boolean.class}, tree="[0]")
@@ -527,7 +527,7 @@ public class StreamingJob extends com.pulumi.resources.CustomResource {
      * - true
      * - false
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> tryRun() {

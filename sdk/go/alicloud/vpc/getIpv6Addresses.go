@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.142.0+.
+// > **NOTE:** Available since v1.142.0+.
 //
 // ## Example Usage
 //
@@ -77,8 +77,9 @@ func GetIpv6Addresses(ctx *pulumi.Context, args *GetIpv6AddressesArgs, opts ...p
 // A collection of arguments for invoking getIpv6Addresses.
 type GetIpv6AddressesArgs struct {
 	// The ID of the instance that is assigned the IPv6 address.
-	AssociatedInstanceId *string  `pulumi:"associatedInstanceId"`
-	Ids                  []string `pulumi:"ids"`
+	AssociatedInstanceId *string `pulumi:"associatedInstanceId"`
+	// A list of Ipv6 Address IDs.
+	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 	// The status of the IPv6 address. Valid values:`Pending` or `Available`.
@@ -93,16 +94,22 @@ type GetIpv6AddressesArgs struct {
 
 // A collection of values returned by getIpv6Addresses.
 type GetIpv6AddressesResult struct {
-	Addresses            []GetIpv6AddressesAddress `pulumi:"addresses"`
-	AssociatedInstanceId *string                   `pulumi:"associatedInstanceId"`
+	// A list of Vpc Ipv6 Addresses.
+	Addresses []GetIpv6AddressesAddress `pulumi:"addresses"`
+	// (String) The ID of the instance that is assigned the IPv6 address.
+	AssociatedInstanceId *string `pulumi:"associatedInstanceId"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string   `pulumi:"id"`
-	Ids        []string `pulumi:"ids"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (List) A list of Ipv6 Address names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	Status     *string  `pulumi:"status"`
-	VpcId      *string  `pulumi:"vpcId"`
-	VswitchId  *string  `pulumi:"vswitchId"`
+	// (String) The status of the IPv6 address. Valid values:`Pending` or `Available`.
+	Status *string `pulumi:"status"`
+	// (String) The ID of the VPC to which the IPv6 address belongs.
+	VpcId *string `pulumi:"vpcId"`
+	// (String) The ID of the vSwitch to which the IPv6 address belongs.
+	VswitchId *string `pulumi:"vswitchId"`
 }
 
 func GetIpv6AddressesOutput(ctx *pulumi.Context, args GetIpv6AddressesOutputArgs, opts ...pulumi.InvokeOption) GetIpv6AddressesResultOutput {
@@ -113,8 +120,9 @@ func GetIpv6AddressesOutput(ctx *pulumi.Context, args GetIpv6AddressesOutputArgs
 // A collection of arguments for invoking getIpv6Addresses.
 type GetIpv6AddressesOutputArgs struct {
 	// The ID of the instance that is assigned the IPv6 address.
-	AssociatedInstanceId pulumi.StringPtrInput   `pulumi:"associatedInstanceId"`
-	Ids                  pulumi.StringArrayInput `pulumi:"ids"`
+	AssociatedInstanceId pulumi.StringPtrInput `pulumi:"associatedInstanceId"`
+	// A list of Ipv6 Address IDs.
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The status of the IPv6 address. Valid values:`Pending` or `Available`.
@@ -146,10 +154,12 @@ func (o GetIpv6AddressesResultOutput) ToGetIpv6AddressesResultOutputWithContext(
 	return o
 }
 
+// A list of Vpc Ipv6 Addresses.
 func (o GetIpv6AddressesResultOutput) Addresses() GetIpv6AddressesAddressArrayOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) []GetIpv6AddressesAddress { return v.Addresses }).(GetIpv6AddressesAddressArrayOutput)
 }
 
+// (String) The ID of the instance that is assigned the IPv6 address.
 func (o GetIpv6AddressesResultOutput) AssociatedInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) *string { return v.AssociatedInstanceId }).(pulumi.StringPtrOutput)
 }
@@ -163,6 +173,7 @@ func (o GetIpv6AddressesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (List) A list of Ipv6 Address names.
 func (o GetIpv6AddressesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -171,14 +182,17 @@ func (o GetIpv6AddressesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of the IPv6 address. Valid values:`Pending` or `Available`.
 func (o GetIpv6AddressesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the VPC to which the IPv6 address belongs.
 func (o GetIpv6AddressesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the vSwitch to which the IPv6 address belongs.
 func (o GetIpv6AddressesResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6AddressesResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

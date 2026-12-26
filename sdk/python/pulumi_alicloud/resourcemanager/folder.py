@@ -25,8 +25,8 @@ class FolderArgs:
         """
         The set of arguments for constructing a Folder resource.
 
-        :param pulumi.Input[_builtins.str] folder_name: The name of the folder.
-        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder.
+        :param pulumi.Input[_builtins.str] folder_name: The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
+        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         pulumi.set(__self__, "folder_name", folder_name)
@@ -39,7 +39,7 @@ class FolderArgs:
     @pulumi.getter(name="folderName")
     def folder_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the folder.
+        The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
         """
         return pulumi.get(self, "folder_name")
 
@@ -51,7 +51,7 @@ class FolderArgs:
     @pulumi.getter(name="parentFolderId")
     def parent_folder_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent folder.
+        The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         """
         return pulumi.get(self, "parent_folder_id")
 
@@ -82,9 +82,9 @@ class _FolderState:
         """
         Input properties used for looking up and filtering Folder resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.259.0) The time when the folder was created.
-        :param pulumi.Input[_builtins.str] folder_name: The name of the folder.
-        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.259.0) The time when the folder was created.
+        :param pulumi.Input[_builtins.str] folder_name: The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
+        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         if create_time is not None:
@@ -100,7 +100,7 @@ class _FolderState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.259.0) The time when the folder was created.
+        (String, Available since v1.259.0) The time when the folder was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -112,7 +112,7 @@ class _FolderState:
     @pulumi.getter(name="folderName")
     def folder_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the folder.
+        The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
         """
         return pulumi.get(self, "folder_name")
 
@@ -124,7 +124,7 @@ class _FolderState:
     @pulumi.getter(name="parentFolderId")
     def parent_folder_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent folder.
+        The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         """
         return pulumi.get(self, "parent_folder_id")
 
@@ -164,6 +164,8 @@ class Folder(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.82.0.
 
+        > **NOTE:** Before deleting or replacing a folder, move out its member accounts and move or delete its child folders. This resource does not recursively clean up or move these objects. See [DeleteFolder](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcemanager-2020-03-31-deletefolder).
+
         ## Example Usage
 
         Basic Usage
@@ -196,8 +198,8 @@ class Folder(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] folder_name: The name of the folder.
-        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder.
+        :param pulumi.Input[_builtins.str] folder_name: The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
+        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         ...
@@ -214,6 +216,8 @@ class Folder(pulumi.CustomResource):
         For information about Resource Manager Folder and how to use it, see [What is Folder](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-createfolder).
 
         > **NOTE:** Available since v1.82.0.
+
+        > **NOTE:** Before deleting or replacing a folder, move out its member accounts and move or delete its child folders. This resource does not recursively clean up or move these objects. See [DeleteFolder](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcemanager-2020-03-31-deletefolder).
 
         ## Example Usage
 
@@ -299,9 +303,9 @@ class Folder(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.259.0) The time when the folder was created.
-        :param pulumi.Input[_builtins.str] folder_name: The name of the folder.
-        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.259.0) The time when the folder was created.
+        :param pulumi.Input[_builtins.str] folder_name: The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
+        :param pulumi.Input[_builtins.str] parent_folder_id: The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -332,7 +336,7 @@ class Folder(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.259.0) The time when the folder was created.
+        (String, Available since v1.259.0) The time when the folder was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -340,7 +344,7 @@ class Folder(pulumi.CustomResource):
     @pulumi.getter(name="folderName")
     def folder_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the folder.
+        The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
         """
         return pulumi.get(self, "folder_name")
 
@@ -348,7 +352,7 @@ class Folder(pulumi.CustomResource):
     @pulumi.getter(name="parentFolderId")
     def parent_folder_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent folder.
+        The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         """
         return pulumi.get(self, "parent_folder_id")
 

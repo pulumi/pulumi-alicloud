@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetEventRulesRule {
     /**
-     * @return The description of the rule.
+     * @return (String) The description of the rule.
      * 
      */
     private String description;
@@ -24,39 +24,39 @@ public final class GetEventRulesRule {
      */
     private List<GetEventRulesRuleEventPattern> eventPatterns;
     /**
-     * @return The name of the event rule.
+     * @return (String) The name of the event rule.
      * 
      */
     private String eventRuleName;
     /**
-     * @return The type of event.
+     * @return (String) The type of event.
      * 
      */
     private String eventType;
     /**
-     * @return The ID of the application Group.
+     * @return (String) The ID of the application Group.
      * 
      */
     private String groupId;
     /**
-     * @return The ID of the Event Rule. Its value is same as Event Rule Name.
+     * @return (String) The ID of the Event Rule. Its value is same as Event Rule Name.
      * 
      */
     private String id;
     /**
-     * @return The mute period during which new alerts are not sent even if the trigger conditions are met.
+     * @return (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
      * 
      */
     private Integer silenceTime;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `DISABLED`, `ENABLED`.
      * 
      */
     private String status;
 
     private GetEventRulesRule() {}
     /**
-     * @return The description of the rule.
+     * @return (String) The description of the rule.
      * 
      */
     public String description() {
@@ -70,42 +70,42 @@ public final class GetEventRulesRule {
         return this.eventPatterns;
     }
     /**
-     * @return The name of the event rule.
+     * @return (String) The name of the event rule.
      * 
      */
     public String eventRuleName() {
         return this.eventRuleName;
     }
     /**
-     * @return The type of event.
+     * @return (String) The type of event.
      * 
      */
     public String eventType() {
         return this.eventType;
     }
     /**
-     * @return The ID of the application Group.
+     * @return (String) The ID of the application Group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The ID of the Event Rule. Its value is same as Event Rule Name.
+     * @return (String) The ID of the Event Rule. Its value is same as Event Rule Name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The mute period during which new alerts are not sent even if the trigger conditions are met.
+     * @return (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
      * 
      */
     public Integer silenceTime() {
         return this.silenceTime;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `DISABLED`, `ENABLED`.
      * 
      */
     public String status() {

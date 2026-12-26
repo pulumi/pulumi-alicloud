@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshNetwork {
     /**
-     * @return The ID of the Security group
+     * @return (String) The ID of the Security group
      * 
      */
     private String securityGroupId;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The list of Virtual Switch.
+     * @return (List) The list of Virtual Switch.
      * 
      */
     private List<String> vswitcheLists;
 
     private GetServiceMeshesMeshNetwork() {}
     /**
-     * @return The ID of the Security group
+     * @return (String) The ID of the Security group
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The list of Virtual Switch.
+     * @return (List) The list of Virtual Switch.
      * 
      */
     public List<String> vswitcheLists() {

@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetRemoteWritesResult
     {
         /// <summary>
-        /// The ID of the Prometheus instance.
+        /// (String) The ID of the Prometheus instance.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -239,12 +239,12 @@ namespace Pulumi.AliCloud.Arms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Remote Write names.
+        /// (List) A list of Remote Write names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Remote Writes. Each element contains the following attributes:
+        /// A list of Remote Writes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRemoteWritesRemoteWriteResult> RemoteWrites;
 

@@ -14,33 +14,33 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type CompaniesCompany struct {
-	// The city where the company is located.
+	// (String) The city where the company is located.
 	City string `pulumi:"city"`
-	// The address of the company.
+	// (String) The address of the company.
 	CompanyAddress string `pulumi:"companyAddress"`
-	// The code of the company.
+	// (String) The code of the company.
 	CompanyCode string `pulumi:"companyCode"`
-	// The email address of the company.
+	// (String) The email address of the company.
 	CompanyEmail string `pulumi:"companyEmail"`
 	// The ID of the company used to filter the results.
 	CompanyId int `pulumi:"companyId"`
-	// The name of the company.
+	// (String) The name of the company.
 	CompanyName string `pulumi:"companyName"`
-	// The contact phone number of the company.
+	// (String) The contact phone number of the company.
 	CompanyPhone string `pulumi:"companyPhone"`
-	// The type of the company.
+	// (Int) The type of the company.
 	CompanyType int `pulumi:"companyType"`
-	// The country code of the company.
+	// (String) The country code of the company.
 	CountryCode string `pulumi:"countryCode"`
-	// The department of the company.
+	// (String) The department of the company.
 	Department string `pulumi:"department"`
-	// The ID of the Company.
+	// (Int) The ID of the Company.
 	Id int `pulumi:"id"`
-	// The natural language of the content within the request and response.
+	// (String) The natural language of the content within the request and response.
 	Lang string `pulumi:"lang"`
-	// The postal code of the company.
+	// (String) The postal code of the company.
 	PostCode string `pulumi:"postCode"`
-	// The province where the company is located.
+	// (String) The province where the company is located.
 	Province string `pulumi:"province"`
 }
 
@@ -56,33 +56,33 @@ type CompaniesCompanyInput interface {
 }
 
 type CompaniesCompanyArgs struct {
-	// The city where the company is located.
+	// (String) The city where the company is located.
 	City pulumi.StringInput `pulumi:"city"`
-	// The address of the company.
+	// (String) The address of the company.
 	CompanyAddress pulumi.StringInput `pulumi:"companyAddress"`
-	// The code of the company.
+	// (String) The code of the company.
 	CompanyCode pulumi.StringInput `pulumi:"companyCode"`
-	// The email address of the company.
+	// (String) The email address of the company.
 	CompanyEmail pulumi.StringInput `pulumi:"companyEmail"`
 	// The ID of the company used to filter the results.
 	CompanyId pulumi.IntInput `pulumi:"companyId"`
-	// The name of the company.
+	// (String) The name of the company.
 	CompanyName pulumi.StringInput `pulumi:"companyName"`
-	// The contact phone number of the company.
+	// (String) The contact phone number of the company.
 	CompanyPhone pulumi.StringInput `pulumi:"companyPhone"`
-	// The type of the company.
+	// (Int) The type of the company.
 	CompanyType pulumi.IntInput `pulumi:"companyType"`
-	// The country code of the company.
+	// (String) The country code of the company.
 	CountryCode pulumi.StringInput `pulumi:"countryCode"`
-	// The department of the company.
+	// (String) The department of the company.
 	Department pulumi.StringInput `pulumi:"department"`
-	// The ID of the Company.
+	// (Int) The ID of the Company.
 	Id pulumi.IntInput `pulumi:"id"`
-	// The natural language of the content within the request and response.
+	// (String) The natural language of the content within the request and response.
 	Lang pulumi.StringInput `pulumi:"lang"`
-	// The postal code of the company.
+	// (String) The postal code of the company.
 	PostCode pulumi.StringInput `pulumi:"postCode"`
-	// The province where the company is located.
+	// (String) The province where the company is located.
 	Province pulumi.StringInput `pulumi:"province"`
 }
 
@@ -137,22 +137,22 @@ func (o CompaniesCompanyOutput) ToCompaniesCompanyOutputWithContext(ctx context.
 	return o
 }
 
-// The city where the company is located.
+// (String) The city where the company is located.
 func (o CompaniesCompanyOutput) City() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.City }).(pulumi.StringOutput)
 }
 
-// The address of the company.
+// (String) The address of the company.
 func (o CompaniesCompanyOutput) CompanyAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyAddress }).(pulumi.StringOutput)
 }
 
-// The code of the company.
+// (String) The code of the company.
 func (o CompaniesCompanyOutput) CompanyCode() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyCode }).(pulumi.StringOutput)
 }
 
-// The email address of the company.
+// (String) The email address of the company.
 func (o CompaniesCompanyOutput) CompanyEmail() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyEmail }).(pulumi.StringOutput)
 }
@@ -162,47 +162,47 @@ func (o CompaniesCompanyOutput) CompanyId() pulumi.IntOutput {
 	return o.ApplyT(func(v CompaniesCompany) int { return v.CompanyId }).(pulumi.IntOutput)
 }
 
-// The name of the company.
+// (String) The name of the company.
 func (o CompaniesCompanyOutput) CompanyName() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyName }).(pulumi.StringOutput)
 }
 
-// The contact phone number of the company.
+// (String) The contact phone number of the company.
 func (o CompaniesCompanyOutput) CompanyPhone() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyPhone }).(pulumi.StringOutput)
 }
 
-// The type of the company.
+// (Int) The type of the company.
 func (o CompaniesCompanyOutput) CompanyType() pulumi.IntOutput {
 	return o.ApplyT(func(v CompaniesCompany) int { return v.CompanyType }).(pulumi.IntOutput)
 }
 
-// The country code of the company.
+// (String) The country code of the company.
 func (o CompaniesCompanyOutput) CountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.CountryCode }).(pulumi.StringOutput)
 }
 
-// The department of the company.
+// (String) The department of the company.
 func (o CompaniesCompanyOutput) Department() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.Department }).(pulumi.StringOutput)
 }
 
-// The ID of the Company.
+// (Int) The ID of the Company.
 func (o CompaniesCompanyOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v CompaniesCompany) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The natural language of the content within the request and response.
+// (String) The natural language of the content within the request and response.
 func (o CompaniesCompanyOutput) Lang() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.Lang }).(pulumi.StringOutput)
 }
 
-// The postal code of the company.
+// (String) The postal code of the company.
 func (o CompaniesCompanyOutput) PostCode() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.PostCode }).(pulumi.StringOutput)
 }
 
-// The province where the company is located.
+// (String) The province where the company is located.
 func (o CompaniesCompanyOutput) Province() pulumi.StringOutput {
 	return o.ApplyT(func(v CompaniesCompany) string { return v.Province }).(pulumi.StringOutput)
 }
@@ -228,17 +228,17 @@ func (o CompaniesCompanyArrayOutput) Index(i pulumi.IntInput) CompaniesCompanyOu
 }
 
 type ContactsContact struct {
-	// The first ID of the resource.
+	// (Int) The first ID of the resource.
 	ContactId int `pulumi:"contactId"`
-	// The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The email address of the contact.
 	Email string `pulumi:"email"`
-	// The ID of the resource supplied above.
+	// (Int) The ID of the resource supplied above.
 	Id int `pulumi:"id"`
-	// The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The mobile phone number of the contact.
 	Mobile string `pulumi:"mobile"`
 	// The name of the resource
 	Name string `pulumi:"name"`
-	// The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The Webhook address used to receive notifications.
 	Webhooks string `pulumi:"webhooks"`
 }
 
@@ -254,17 +254,17 @@ type ContactsContactInput interface {
 }
 
 type ContactsContactArgs struct {
-	// The first ID of the resource.
+	// (Int) The first ID of the resource.
 	ContactId pulumi.IntInput `pulumi:"contactId"`
-	// The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The email address of the contact.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The ID of the resource supplied above.
+	// (Int) The ID of the resource supplied above.
 	Id pulumi.IntInput `pulumi:"id"`
-	// The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The mobile phone number of the contact.
 	Mobile pulumi.StringInput `pulumi:"mobile"`
 	// The name of the resource
 	Name pulumi.StringInput `pulumi:"name"`
-	// The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The Webhook address used to receive notifications.
 	Webhooks pulumi.StringInput `pulumi:"webhooks"`
 }
 
@@ -319,22 +319,22 @@ func (o ContactsContactOutput) ToContactsContactOutputWithContext(ctx context.Co
 	return o
 }
 
-// The first ID of the resource.
+// (Int) The first ID of the resource.
 func (o ContactsContactOutput) ContactId() pulumi.IntOutput {
 	return o.ApplyT(func(v ContactsContact) int { return v.ContactId }).(pulumi.IntOutput)
 }
 
-// The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (String) The email address of the contact.
 func (o ContactsContactOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactsContact) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (Int) The ID of the resource supplied above.
 func (o ContactsContactOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v ContactsContact) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (String) The mobile phone number of the contact.
 func (o ContactsContactOutput) Mobile() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactsContact) string { return v.Mobile }).(pulumi.StringOutput)
 }
@@ -344,7 +344,7 @@ func (o ContactsContactOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactsContact) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (String) The Webhook address used to receive notifications.
 func (o ContactsContactOutput) Webhooks() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactsContact) string { return v.Webhooks }).(pulumi.StringOutput)
 }
@@ -370,63 +370,63 @@ func (o ContactsContactArrayOutput) Index(i pulumi.IntInput) ContactsContactOutp
 }
 
 type InstancesInstance struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+	// (String) Specifies whether to enable managed renewal.
 	AutoReissue string `pulumi:"autoReissue"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 	AverageWaitingTime string `pulumi:"averageWaitingTime"`
-	// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 	Brand string `pulumi:"brand"`
-	// The type of the certificate. Valid values: DV, OV, and EV.
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 	CertificateType string `pulumi:"certificateType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+	// (String) The city where the company or organization to which the certificate purchaser belongs is located.
 	City string `pulumi:"city"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+	// (String) The company information ID.
 	CompanyId string `pulumi:"companyId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+	// (List) The list of contact IDs.
 	ContactIdLists []int `pulumi:"contactIdLists"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+	// (String) The code of the country or region where the certificate organization is located.
 	CountryCode string `pulumi:"countryCode"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+	// (String) The CSR content.
 	Csr string `pulumi:"csr"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+	// (String) The domain names to be bound to the certificate.
 	Domain string `pulumi:"domain"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+	// (Int) The number of single domain names included in the instance.
 	FullDomainCount int `pulumi:"fullDomainCount"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+	// (String) The method used to generate the Certificate Signing Request (CSR).
 	GenerateCsrMethod string `pulumi:"generateCsrMethod"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
 	InstanceEndTime int `pulumi:"instanceEndTime"`
-	// The instance ID.
+	// (String) The instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+	// (String) The name of the instance.
 	InstanceName string `pulumi:"instanceName"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+	// (Int) Instance start time, a UNIX timestamp in seconds.
 	InstanceStartTime int `pulumi:"instanceStartTime"`
-	// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 	InstanceType string `pulumi:"instanceType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+	// (String) The certificate algorithm.
 	KeyAlgorithm string `pulumi:"keyAlgorithm"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+	// (Int) Order end time, a UNIX timestamp in seconds.
 	OrderEndTime int `pulumi:"orderEndTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+	// (Int) Order start time, a UNIX timestamp in seconds.
 	OrderStartTime int `pulumi:"orderStartTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+	// (String) The province or region where the company is located.
 	Province string `pulumi:"province"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+	// (String) The specification of the purchased instance.
 	Spec string `pulumi:"spec"`
 	// The instance status.
 	Status string `pulumi:"status"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+	// (Map) The tags of the instance.
 	Tags map[string]string `pulumi:"tags"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+	// (String) The upgrade status of the instance.
 	UpgradeStatus string `pulumi:"upgradeStatus"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+	// (String) The verification method for the certificate application.
 	ValidationMethod string `pulumi:"validationMethod"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+	// (Int) The number of wildcard domain names included in the instance.
 	WildcardDomainCount int `pulumi:"wildcardDomainCount"`
 }
 
@@ -442,63 +442,63 @@ type InstancesInstanceInput interface {
 }
 
 type InstancesInstanceArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+	// (String) Specifies whether to enable managed renewal.
 	AutoReissue pulumi.StringInput `pulumi:"autoReissue"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 	AverageWaitingTime pulumi.StringInput `pulumi:"averageWaitingTime"`
-	// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 	Brand pulumi.StringInput `pulumi:"brand"`
-	// The type of the certificate. Valid values: DV, OV, and EV.
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 	CertificateType pulumi.StringInput `pulumi:"certificateType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+	// (String) The city where the company or organization to which the certificate purchaser belongs is located.
 	City pulumi.StringInput `pulumi:"city"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+	// (String) The company information ID.
 	CompanyId pulumi.StringInput `pulumi:"companyId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+	// (List) The list of contact IDs.
 	ContactIdLists pulumi.IntArrayInput `pulumi:"contactIdLists"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+	// (String) The code of the country or region where the certificate organization is located.
 	CountryCode pulumi.StringInput `pulumi:"countryCode"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+	// (String) The CSR content.
 	Csr pulumi.StringInput `pulumi:"csr"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+	// (String) The domain names to be bound to the certificate.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+	// (Int) The number of single domain names included in the instance.
 	FullDomainCount pulumi.IntInput `pulumi:"fullDomainCount"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+	// (String) The method used to generate the Certificate Signing Request (CSR).
 	GenerateCsrMethod pulumi.StringInput `pulumi:"generateCsrMethod"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
 	InstanceEndTime pulumi.IntInput `pulumi:"instanceEndTime"`
-	// The instance ID.
+	// (String) The instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+	// (String) The name of the instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+	// (Int) Instance start time, a UNIX timestamp in seconds.
 	InstanceStartTime pulumi.IntInput `pulumi:"instanceStartTime"`
-	// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+	// (String) The certificate algorithm.
 	KeyAlgorithm pulumi.StringInput `pulumi:"keyAlgorithm"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+	// (Int) Order end time, a UNIX timestamp in seconds.
 	OrderEndTime pulumi.IntInput `pulumi:"orderEndTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+	// (Int) Order start time, a UNIX timestamp in seconds.
 	OrderStartTime pulumi.IntInput `pulumi:"orderStartTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+	// (String) The province or region where the company is located.
 	Province pulumi.StringInput `pulumi:"province"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+	// (String) The specification of the purchased instance.
 	Spec pulumi.StringInput `pulumi:"spec"`
 	// The instance status.
 	Status pulumi.StringInput `pulumi:"status"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+	// (Map) The tags of the instance.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+	// (String) The upgrade status of the instance.
 	UpgradeStatus pulumi.StringInput `pulumi:"upgradeStatus"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+	// (String) The verification method for the certificate application.
 	ValidationMethod pulumi.StringInput `pulumi:"validationMethod"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+	// (Int) The number of wildcard domain names included in the instance.
 	WildcardDomainCount pulumi.IntInput `pulumi:"wildcardDomainCount"`
 }
 
@@ -553,112 +553,112 @@ func (o InstancesInstanceOutput) ToInstancesInstanceOutputWithContext(ctx contex
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+// (String) Specifies whether to enable managed renewal.
 func (o InstancesInstanceOutput) AutoReissue() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.AutoReissue }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 func (o InstancesInstanceOutput) AverageWaitingTime() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.AverageWaitingTime }).(pulumi.StringOutput)
 }
 
-// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 func (o InstancesInstanceOutput) Brand() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.Brand }).(pulumi.StringOutput)
 }
 
-// The type of the certificate. Valid values: DV, OV, and EV.
+// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 func (o InstancesInstanceOutput) CertificateType() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.CertificateType }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+// (String) The city where the company or organization to which the certificate purchaser belongs is located.
 func (o InstancesInstanceOutput) City() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.City }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+// (String) The company information ID.
 func (o InstancesInstanceOutput) CompanyId() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.CompanyId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+// (List) The list of contact IDs.
 func (o InstancesInstanceOutput) ContactIdLists() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v InstancesInstance) []int { return v.ContactIdLists }).(pulumi.IntArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+// (String) The code of the country or region where the certificate organization is located.
 func (o InstancesInstanceOutput) CountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.CountryCode }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+// (String) The CSR content.
 func (o InstancesInstanceOutput) Csr() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.Csr }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+// (String) The domain names to be bound to the certificate.
 func (o InstancesInstanceOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+// (Int) The number of single domain names included in the instance.
 func (o InstancesInstanceOutput) FullDomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v InstancesInstance) int { return v.FullDomainCount }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+// (String) The method used to generate the Certificate Signing Request (CSR).
 func (o InstancesInstanceOutput) GenerateCsrMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.GenerateCsrMethod }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o InstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+// (Int) Instance expiration time, a UNIX timestamp in seconds.
 func (o InstancesInstanceOutput) InstanceEndTime() pulumi.IntOutput {
 	return o.ApplyT(func(v InstancesInstance) int { return v.InstanceEndTime }).(pulumi.IntOutput)
 }
 
-// The instance ID.
+// (String) The instance ID.
 func (o InstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+// (String) The name of the instance.
 func (o InstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+// (Int) Instance start time, a UNIX timestamp in seconds.
 func (o InstancesInstanceOutput) InstanceStartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v InstancesInstance) int { return v.InstanceStartTime }).(pulumi.IntOutput)
 }
 
-// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 func (o InstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+// (String) The certificate algorithm.
 func (o InstancesInstanceOutput) KeyAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.KeyAlgorithm }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+// (Int) Order end time, a UNIX timestamp in seconds.
 func (o InstancesInstanceOutput) OrderEndTime() pulumi.IntOutput {
 	return o.ApplyT(func(v InstancesInstance) int { return v.OrderEndTime }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+// (Int) Order start time, a UNIX timestamp in seconds.
 func (o InstancesInstanceOutput) OrderStartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v InstancesInstance) int { return v.OrderStartTime }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+// (String) The province or region where the company is located.
 func (o InstancesInstanceOutput) Province() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.Province }).(pulumi.StringOutput)
 }
@@ -668,7 +668,7 @@ func (o InstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+// (String) The specification of the purchased instance.
 func (o InstancesInstanceOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.Spec }).(pulumi.StringOutput)
 }
@@ -678,22 +678,22 @@ func (o InstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+// (Map) The tags of the instance.
 func (o InstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v InstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+// (String) The upgrade status of the instance.
 func (o InstancesInstanceOutput) UpgradeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.UpgradeStatus }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+// (String) The verification method for the certificate application.
 func (o InstancesInstanceOutput) ValidationMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v InstancesInstance) string { return v.ValidationMethod }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+// (Int) The number of wildcard domain names included in the instance.
 func (o InstancesInstanceOutput) WildcardDomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v InstancesInstance) int { return v.WildcardDomainCount }).(pulumi.IntOutput)
 }
@@ -719,33 +719,33 @@ func (o InstancesInstanceArrayOutput) Index(i pulumi.IntInput) InstancesInstance
 }
 
 type GetCompaniesCompany struct {
-	// The city where the company is located.
+	// (String) The city where the company is located.
 	City string `pulumi:"city"`
-	// The address of the company.
+	// (String) The address of the company.
 	CompanyAddress string `pulumi:"companyAddress"`
-	// The code of the company.
+	// (String) The code of the company.
 	CompanyCode string `pulumi:"companyCode"`
-	// The email address of the company.
+	// (String) The email address of the company.
 	CompanyEmail string `pulumi:"companyEmail"`
 	// The ID of the company used to filter the results.
 	CompanyId int `pulumi:"companyId"`
-	// The name of the company.
+	// (String) The name of the company.
 	CompanyName string `pulumi:"companyName"`
-	// The contact phone number of the company.
+	// (String) The contact phone number of the company.
 	CompanyPhone string `pulumi:"companyPhone"`
-	// The type of the company.
+	// (Int) The type of the company.
 	CompanyType int `pulumi:"companyType"`
-	// The country code of the company.
+	// (String) The country code of the company.
 	CountryCode string `pulumi:"countryCode"`
-	// The department of the company.
+	// (String) The department of the company.
 	Department string `pulumi:"department"`
-	// The ID of the Company.
+	// (Int) The ID of the Company.
 	Id int `pulumi:"id"`
-	// The natural language of the content within the request and response.
+	// (String) The natural language of the content within the request and response.
 	Lang string `pulumi:"lang"`
-	// The postal code of the company.
+	// (String) The postal code of the company.
 	PostCode string `pulumi:"postCode"`
-	// The province where the company is located.
+	// (String) The province where the company is located.
 	Province string `pulumi:"province"`
 }
 
@@ -761,33 +761,33 @@ type GetCompaniesCompanyInput interface {
 }
 
 type GetCompaniesCompanyArgs struct {
-	// The city where the company is located.
+	// (String) The city where the company is located.
 	City pulumi.StringInput `pulumi:"city"`
-	// The address of the company.
+	// (String) The address of the company.
 	CompanyAddress pulumi.StringInput `pulumi:"companyAddress"`
-	// The code of the company.
+	// (String) The code of the company.
 	CompanyCode pulumi.StringInput `pulumi:"companyCode"`
-	// The email address of the company.
+	// (String) The email address of the company.
 	CompanyEmail pulumi.StringInput `pulumi:"companyEmail"`
 	// The ID of the company used to filter the results.
 	CompanyId pulumi.IntInput `pulumi:"companyId"`
-	// The name of the company.
+	// (String) The name of the company.
 	CompanyName pulumi.StringInput `pulumi:"companyName"`
-	// The contact phone number of the company.
+	// (String) The contact phone number of the company.
 	CompanyPhone pulumi.StringInput `pulumi:"companyPhone"`
-	// The type of the company.
+	// (Int) The type of the company.
 	CompanyType pulumi.IntInput `pulumi:"companyType"`
-	// The country code of the company.
+	// (String) The country code of the company.
 	CountryCode pulumi.StringInput `pulumi:"countryCode"`
-	// The department of the company.
+	// (String) The department of the company.
 	Department pulumi.StringInput `pulumi:"department"`
-	// The ID of the Company.
+	// (Int) The ID of the Company.
 	Id pulumi.IntInput `pulumi:"id"`
-	// The natural language of the content within the request and response.
+	// (String) The natural language of the content within the request and response.
 	Lang pulumi.StringInput `pulumi:"lang"`
-	// The postal code of the company.
+	// (String) The postal code of the company.
 	PostCode pulumi.StringInput `pulumi:"postCode"`
-	// The province where the company is located.
+	// (String) The province where the company is located.
 	Province pulumi.StringInput `pulumi:"province"`
 }
 
@@ -842,22 +842,22 @@ func (o GetCompaniesCompanyOutput) ToGetCompaniesCompanyOutputWithContext(ctx co
 	return o
 }
 
-// The city where the company is located.
+// (String) The city where the company is located.
 func (o GetCompaniesCompanyOutput) City() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.City }).(pulumi.StringOutput)
 }
 
-// The address of the company.
+// (String) The address of the company.
 func (o GetCompaniesCompanyOutput) CompanyAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.CompanyAddress }).(pulumi.StringOutput)
 }
 
-// The code of the company.
+// (String) The code of the company.
 func (o GetCompaniesCompanyOutput) CompanyCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.CompanyCode }).(pulumi.StringOutput)
 }
 
-// The email address of the company.
+// (String) The email address of the company.
 func (o GetCompaniesCompanyOutput) CompanyEmail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.CompanyEmail }).(pulumi.StringOutput)
 }
@@ -867,47 +867,47 @@ func (o GetCompaniesCompanyOutput) CompanyId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) int { return v.CompanyId }).(pulumi.IntOutput)
 }
 
-// The name of the company.
+// (String) The name of the company.
 func (o GetCompaniesCompanyOutput) CompanyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.CompanyName }).(pulumi.StringOutput)
 }
 
-// The contact phone number of the company.
+// (String) The contact phone number of the company.
 func (o GetCompaniesCompanyOutput) CompanyPhone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.CompanyPhone }).(pulumi.StringOutput)
 }
 
-// The type of the company.
+// (Int) The type of the company.
 func (o GetCompaniesCompanyOutput) CompanyType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) int { return v.CompanyType }).(pulumi.IntOutput)
 }
 
-// The country code of the company.
+// (String) The country code of the company.
 func (o GetCompaniesCompanyOutput) CountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.CountryCode }).(pulumi.StringOutput)
 }
 
-// The department of the company.
+// (String) The department of the company.
 func (o GetCompaniesCompanyOutput) Department() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.Department }).(pulumi.StringOutput)
 }
 
-// The ID of the Company.
+// (Int) The ID of the Company.
 func (o GetCompaniesCompanyOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The natural language of the content within the request and response.
+// (String) The natural language of the content within the request and response.
 func (o GetCompaniesCompanyOutput) Lang() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.Lang }).(pulumi.StringOutput)
 }
 
-// The postal code of the company.
+// (String) The postal code of the company.
 func (o GetCompaniesCompanyOutput) PostCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.PostCode }).(pulumi.StringOutput)
 }
 
-// The province where the company is located.
+// (String) The province where the company is located.
 func (o GetCompaniesCompanyOutput) Province() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompaniesCompany) string { return v.Province }).(pulumi.StringOutput)
 }
@@ -933,17 +933,17 @@ func (o GetCompaniesCompanyArrayOutput) Index(i pulumi.IntInput) GetCompaniesCom
 }
 
 type GetContactsContact struct {
-	// The first ID of the resource.
+	// (Int) The first ID of the resource.
 	ContactId int `pulumi:"contactId"`
-	// The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The email address of the contact.
 	Email string `pulumi:"email"`
-	// The ID of the resource supplied above.
+	// (Int) The ID of the resource supplied above.
 	Id int `pulumi:"id"`
-	// The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The mobile phone number of the contact.
 	Mobile string `pulumi:"mobile"`
 	// The name of the resource
 	Name string `pulumi:"name"`
-	// The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The Webhook address used to receive notifications.
 	Webhooks string `pulumi:"webhooks"`
 }
 
@@ -959,17 +959,17 @@ type GetContactsContactInput interface {
 }
 
 type GetContactsContactArgs struct {
-	// The first ID of the resource.
+	// (Int) The first ID of the resource.
 	ContactId pulumi.IntInput `pulumi:"contactId"`
-	// The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The email address of the contact.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The ID of the resource supplied above.
+	// (Int) The ID of the resource supplied above.
 	Id pulumi.IntInput `pulumi:"id"`
-	// The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The mobile phone number of the contact.
 	Mobile pulumi.StringInput `pulumi:"mobile"`
 	// The name of the resource
 	Name pulumi.StringInput `pulumi:"name"`
-	// The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+	// (String) The Webhook address used to receive notifications.
 	Webhooks pulumi.StringInput `pulumi:"webhooks"`
 }
 
@@ -1024,22 +1024,22 @@ func (o GetContactsContactOutput) ToGetContactsContactOutputWithContext(ctx cont
 	return o
 }
 
-// The first ID of the resource.
+// (Int) The first ID of the resource.
 func (o GetContactsContactOutput) ContactId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContactsContact) int { return v.ContactId }).(pulumi.IntOutput)
 }
 
-// The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (String) The email address of the contact.
 func (o GetContactsContactOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContactsContact) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (Int) The ID of the resource supplied above.
 func (o GetContactsContactOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetContactsContact) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (String) The mobile phone number of the contact.
 func (o GetContactsContactOutput) Mobile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContactsContact) string { return v.Mobile }).(pulumi.StringOutput)
 }
@@ -1049,7 +1049,7 @@ func (o GetContactsContactOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContactsContact) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+// (String) The Webhook address used to receive notifications.
 func (o GetContactsContactOutput) Webhooks() pulumi.StringOutput {
 	return o.ApplyT(func(v GetContactsContact) string { return v.Webhooks }).(pulumi.StringOutput)
 }
@@ -1075,63 +1075,63 @@ func (o GetContactsContactArrayOutput) Index(i pulumi.IntInput) GetContactsConta
 }
 
 type GetInstancesInstance struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+	// (String) Specifies whether to enable managed renewal.
 	AutoReissue string `pulumi:"autoReissue"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 	AverageWaitingTime string `pulumi:"averageWaitingTime"`
-	// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 	Brand string `pulumi:"brand"`
-	// The type of the certificate. Valid values: DV, OV, and EV.
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 	CertificateType string `pulumi:"certificateType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+	// (String) The city where the company or organization to which the certificate purchaser belongs is located.
 	City string `pulumi:"city"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+	// (String) The company information ID.
 	CompanyId string `pulumi:"companyId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+	// (List) The list of contact IDs.
 	ContactIdLists []int `pulumi:"contactIdLists"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+	// (String) The code of the country or region where the certificate organization is located.
 	CountryCode string `pulumi:"countryCode"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+	// (String) The CSR content.
 	Csr string `pulumi:"csr"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+	// (String) The domain names to be bound to the certificate.
 	Domain string `pulumi:"domain"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+	// (Int) The number of single domain names included in the instance.
 	FullDomainCount int `pulumi:"fullDomainCount"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+	// (String) The method used to generate the Certificate Signing Request (CSR).
 	GenerateCsrMethod string `pulumi:"generateCsrMethod"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
 	InstanceEndTime int `pulumi:"instanceEndTime"`
-	// The instance ID.
+	// (String) The instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+	// (String) The name of the instance.
 	InstanceName string `pulumi:"instanceName"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+	// (Int) Instance start time, a UNIX timestamp in seconds.
 	InstanceStartTime int `pulumi:"instanceStartTime"`
-	// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 	InstanceType string `pulumi:"instanceType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+	// (String) The certificate algorithm.
 	KeyAlgorithm string `pulumi:"keyAlgorithm"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+	// (Int) Order end time, a UNIX timestamp in seconds.
 	OrderEndTime int `pulumi:"orderEndTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+	// (Int) Order start time, a UNIX timestamp in seconds.
 	OrderStartTime int `pulumi:"orderStartTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+	// (String) The province or region where the company is located.
 	Province string `pulumi:"province"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+	// (String) The specification of the purchased instance.
 	Spec string `pulumi:"spec"`
 	// The instance status.
 	Status string `pulumi:"status"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+	// (Map) The tags of the instance.
 	Tags map[string]string `pulumi:"tags"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+	// (String) The upgrade status of the instance.
 	UpgradeStatus string `pulumi:"upgradeStatus"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+	// (String) The verification method for the certificate application.
 	ValidationMethod string `pulumi:"validationMethod"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+	// (Int) The number of wildcard domain names included in the instance.
 	WildcardDomainCount int `pulumi:"wildcardDomainCount"`
 }
 
@@ -1147,63 +1147,63 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+	// (String) Specifies whether to enable managed renewal.
 	AutoReissue pulumi.StringInput `pulumi:"autoReissue"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 	AverageWaitingTime pulumi.StringInput `pulumi:"averageWaitingTime"`
-	// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 	Brand pulumi.StringInput `pulumi:"brand"`
-	// The type of the certificate. Valid values: DV, OV, and EV.
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 	CertificateType pulumi.StringInput `pulumi:"certificateType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+	// (String) The city where the company or organization to which the certificate purchaser belongs is located.
 	City pulumi.StringInput `pulumi:"city"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+	// (String) The company information ID.
 	CompanyId pulumi.StringInput `pulumi:"companyId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+	// (List) The list of contact IDs.
 	ContactIdLists pulumi.IntArrayInput `pulumi:"contactIdLists"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+	// (String) The code of the country or region where the certificate organization is located.
 	CountryCode pulumi.StringInput `pulumi:"countryCode"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+	// (String) The CSR content.
 	Csr pulumi.StringInput `pulumi:"csr"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+	// (String) The domain names to be bound to the certificate.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+	// (Int) The number of single domain names included in the instance.
 	FullDomainCount pulumi.IntInput `pulumi:"fullDomainCount"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+	// (String) The method used to generate the Certificate Signing Request (CSR).
 	GenerateCsrMethod pulumi.StringInput `pulumi:"generateCsrMethod"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
 	InstanceEndTime pulumi.IntInput `pulumi:"instanceEndTime"`
-	// The instance ID.
+	// (String) The instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+	// (String) The name of the instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+	// (Int) Instance start time, a UNIX timestamp in seconds.
 	InstanceStartTime pulumi.IntInput `pulumi:"instanceStartTime"`
-	// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+	// (String) The certificate algorithm.
 	KeyAlgorithm pulumi.StringInput `pulumi:"keyAlgorithm"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+	// (Int) Order end time, a UNIX timestamp in seconds.
 	OrderEndTime pulumi.IntInput `pulumi:"orderEndTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+	// (Int) Order start time, a UNIX timestamp in seconds.
 	OrderStartTime pulumi.IntInput `pulumi:"orderStartTime"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+	// (String) The province or region where the company is located.
 	Province pulumi.StringInput `pulumi:"province"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+	// (String) The specification of the purchased instance.
 	Spec pulumi.StringInput `pulumi:"spec"`
 	// The instance status.
 	Status pulumi.StringInput `pulumi:"status"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+	// (Map) The tags of the instance.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+	// (String) The upgrade status of the instance.
 	UpgradeStatus pulumi.StringInput `pulumi:"upgradeStatus"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+	// (String) The verification method for the certificate application.
 	ValidationMethod pulumi.StringInput `pulumi:"validationMethod"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+	// (Int) The number of wildcard domain names included in the instance.
 	WildcardDomainCount pulumi.IntInput `pulumi:"wildcardDomainCount"`
 }
 
@@ -1258,112 +1258,112 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Specifies whether to enable managed renewal.
+// (String) Specifies whether to enable managed renewal.
 func (o GetInstancesInstanceOutput) AutoReissue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AutoReissue }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Average waiting time for issuing a certificate of this specification, in seconds.
+// (String) Average waiting time for issuing a certificate of this specification, in seconds.
 func (o GetInstancesInstanceOutput) AverageWaitingTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AverageWaitingTime }).(pulumi.StringOutput)
 }
 
-// The certificate brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
 func (o GetInstancesInstanceOutput) Brand() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Brand }).(pulumi.StringOutput)
 }
 
-// The type of the certificate. Valid values: DV, OV, and EV.
+// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
 func (o GetInstancesInstanceOutput) CertificateType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CertificateType }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The city where the company or organization to which the certificate purchaser belongs is located.
+// (String) The city where the company or organization to which the certificate purchaser belongs is located.
 func (o GetInstancesInstanceOutput) City() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.City }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The company information ID.
+// (String) The company information ID.
 func (o GetInstancesInstanceOutput) CompanyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CompanyId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The list of contact IDs.
+// (List) The list of contact IDs.
 func (o GetInstancesInstanceOutput) ContactIdLists() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []int { return v.ContactIdLists }).(pulumi.IntArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The code of the country or region where the certificate organization is located.
+// (String) The code of the country or region where the certificate organization is located.
 func (o GetInstancesInstanceOutput) CountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CountryCode }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The CSR content.
+// (String) The CSR content.
 func (o GetInstancesInstanceOutput) Csr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Csr }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The domain names to be bound to the certificate.
+// (String) The domain names to be bound to the certificate.
 func (o GetInstancesInstanceOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The number of single domain names included in the instance.
+// (Int) The number of single domain names included in the instance.
 func (o GetInstancesInstanceOutput) FullDomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.FullDomainCount }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The method used to generate the Certificate Signing Request (CSR).
+// (String) The method used to generate the Certificate Signing Request (CSR).
 func (o GetInstancesInstanceOutput) GenerateCsrMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.GenerateCsrMethod }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Instance expiration time, a UNIX timestamp in seconds.
+// (Int) Instance expiration time, a UNIX timestamp in seconds.
 func (o GetInstancesInstanceOutput) InstanceEndTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.InstanceEndTime }).(pulumi.IntOutput)
 }
 
-// The instance ID.
+// (String) The instance ID.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The name of the instance.
+// (String) The name of the instance.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Instance start time, a UNIX timestamp in seconds.
+// (Int) Instance start time, a UNIX timestamp in seconds.
 func (o GetInstancesInstanceOutput) InstanceStartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.InstanceStartTime }).(pulumi.IntOutput)
 }
 
-// The instance type. Valid values: BUY: official certificate; TEST: test certificate.
+// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
 func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The certificate algorithm.
+// (String) The certificate algorithm.
 func (o GetInstancesInstanceOutput) KeyAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.KeyAlgorithm }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Order end time, a UNIX timestamp in seconds.
+// (Int) Order end time, a UNIX timestamp in seconds.
 func (o GetInstancesInstanceOutput) OrderEndTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.OrderEndTime }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Order start time, a UNIX timestamp in seconds.
+// (Int) Order start time, a UNIX timestamp in seconds.
 func (o GetInstancesInstanceOutput) OrderStartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.OrderStartTime }).(pulumi.IntOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The province or region where the company is located.
+// (String) The province or region where the company is located.
 func (o GetInstancesInstanceOutput) Province() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Province }).(pulumi.StringOutput)
 }
@@ -1373,7 +1373,7 @@ func (o GetInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The specification of the purchased instance.
+// (String) The specification of the purchased instance.
 func (o GetInstancesInstanceOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Spec }).(pulumi.StringOutput)
 }
@@ -1383,22 +1383,22 @@ func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The tags of the instance.
+// (Map) The tags of the instance.
 func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The upgrade status of the instance.
+// (String) The upgrade status of the instance.
 func (o GetInstancesInstanceOutput) UpgradeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.UpgradeStatus }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The verification method for the certificate application.
+// (String) The verification method for the certificate application.
 func (o GetInstancesInstanceOutput) ValidationMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ValidationMethod }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The number of wildcard domain names included in the instance.
+// (Int) The number of wildcard domain names included in the instance.
 func (o GetInstancesInstanceOutput) WildcardDomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.WildcardDomainCount }).(pulumi.IntOutput)
 }

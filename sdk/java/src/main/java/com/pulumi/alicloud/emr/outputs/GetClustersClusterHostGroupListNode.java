@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterHostGroupListNode {
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     private String createTime;
@@ -24,49 +24,49 @@ public final class GetClustersClusterHostGroupListNode {
      */
     private List<GetClustersClusterHostGroupListNodeDiskInfo> diskInfos;
     /**
-     * @return The timeout of the EMR.
+     * @return (String) The timeout of the EMR.
      * 
      */
     private String emrExpiredTime;
     /**
-     * @return Timeout time.
+     * @return (String) Timeout time.
      * 
      */
     private String expiredTime;
     /**
-     * @return The Intranet IP of the EMR.
+     * @return (String) The Intranet IP of the EMR.
      * 
      */
     private String innerIp;
     /**
-     * @return The ID of the ECS instance.
+     * @return (String) The ID of the ECS instance.
      * 
      */
     private String instanceId;
     /**
-     * @return Public IP address.
+     * @return (String) Public IP address.
      * 
      */
     private String pubIp;
     /**
-     * @return Status.
+     * @return (String) The status of the associated cluster.
      * 
      */
     private String status;
     /**
-     * @return Whether IPV6 is supported.
+     * @return (Bool) Whether IPV6 is supported.
      * 
      */
     private Boolean supportIpv6;
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     private String zoneId;
 
     private GetClustersClusterHostGroupListNode() {}
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public String createTime() {
@@ -80,56 +80,56 @@ public final class GetClustersClusterHostGroupListNode {
         return this.diskInfos;
     }
     /**
-     * @return The timeout of the EMR.
+     * @return (String) The timeout of the EMR.
      * 
      */
     public String emrExpiredTime() {
         return this.emrExpiredTime;
     }
     /**
-     * @return Timeout time.
+     * @return (String) Timeout time.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The Intranet IP of the EMR.
+     * @return (String) The Intranet IP of the EMR.
      * 
      */
     public String innerIp() {
         return this.innerIp;
     }
     /**
-     * @return The ID of the ECS instance.
+     * @return (String) The ID of the ECS instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Public IP address.
+     * @return (String) Public IP address.
      * 
      */
     public String pubIp() {
         return this.pubIp;
     }
     /**
-     * @return Status.
+     * @return (String) The status of the associated cluster.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Whether IPV6 is supported.
+     * @return (Bool) Whether IPV6 is supported.
      * 
      */
     public Boolean supportIpv6() {
         return this.supportIpv6;
     }
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     public String zoneId() {

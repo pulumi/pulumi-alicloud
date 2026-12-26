@@ -20,6 +20,10 @@ import (
 //
 // > **NOTE:** Available since v1.269.0.
 //
+// > **NOTE:** The billing method of an existing Cloud Firewall instance cannot be converted through the API or Terraform. To convert a `PayAsYouGo` instance to `Subscription`, perform the smooth conversion in the [Cloud Firewall console](https://www.alibabacloud.com/help/en/cloud-firewall/cloudfirewall/product-overview/smoothly-change-the-billing-method-between-pay-as-you-go-and-subscription) (**Overview** > **More** > **Convert Pay-As-You-Go to Subscription**). Changing `paymentType` on an existing instance that has not been converted returns an error, and the instance is never destroyed or recreated. When `paymentType` changes together with `productType` or `spec` (both ForceNew), the change is rejected during planning instead of planning a replacement. After the conversion, update `paymentType`, `productType` and `spec` in the configuration to match the converted instance (the instance ID is retained), or import the converted instance with `pulumi import`, and then run `pulumi preview` to confirm that no changes are pending. Changing only `spec` or only `productType` still replaces the instance.
+//
+// > **NOTE:** Destroying an instance releases it immediately and cannot be undone. A `PayAsYouGo` instance is released through the Cloud Firewall `ReleasePostInstance` API. A `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/). If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -65,23 +69,31 @@ type InstanceV2 struct {
 
 	// Whether to use log audit. Valid values:
 	CfwLog pulumi.BoolOutput `pulumi:"cfwLog"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The end time.
+	// (String) The end time.
 	EndTime pulumi.StringOutput `pulumi:"endTime"`
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType pulumi.StringPtrOutput `pulumi:"modifyType"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+	// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+	//
+	// > **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The product code. Valid values: `cfw`.
 	ProductCode pulumi.StringOutput `pulumi:"productCode"`
 	// The product type. Valid values: `cfwElasticityPublicCn`, `cfwElasticityPublicIntl`, `cfwSubPublicCn`, `cfwSubPublicIntl`.
 	ProductType pulumi.StringOutput `pulumi:"productType"`
-	// The release time.
+	// (String) The release time.
 	ReleaseTime pulumi.StringOutput `pulumi:"releaseTime"`
-	// The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// The auto-renewal duration.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration pulumi.IntPtrOutput `pulumi:"renewalDuration"`
 	// The unit of the auto-renewal period. Valid values:
 	// - `M`: Month.
@@ -95,10 +107,12 @@ type InstanceV2 struct {
 	// Data leakage protection status. Valid values: `true`, `false`.
 	Sdl pulumi.BoolPtrOutput `pulumi:"sdl"`
 	// The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	//
+	// > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
 	Spec pulumi.StringOutput `pulumi:"spec"`
-	// The status of Cloud Firewall Instance.
+	// (String) The status of Cloud Firewall Instance.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The user status of Cloud Firewall Instance.
+	// (String) The user status of Cloud Firewall Instance.
 	UserStatus pulumi.StringOutput `pulumi:"userStatus"`
 }
 
@@ -146,23 +160,31 @@ func GetInstanceV2(ctx *pulumi.Context,
 type instanceV2State struct {
 	// Whether to use log audit. Valid values:
 	CfwLog *bool `pulumi:"cfwLog"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime *string `pulumi:"createTime"`
-	// The end time.
+	// (String) The end time.
 	EndTime *string `pulumi:"endTime"`
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType *string `pulumi:"modifyType"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
 	PaymentType *string `pulumi:"paymentType"`
-	// The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+	// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+	//
+	// > **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
 	Period *int `pulumi:"period"`
 	// The product code. Valid values: `cfw`.
 	ProductCode *string `pulumi:"productCode"`
 	// The product type. Valid values: `cfwElasticityPublicCn`, `cfwElasticityPublicIntl`, `cfwSubPublicCn`, `cfwSubPublicIntl`.
 	ProductType *string `pulumi:"productType"`
-	// The release time.
+	// (String) The release time.
 	ReleaseTime *string `pulumi:"releaseTime"`
-	// The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// The auto-renewal duration.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration *int `pulumi:"renewalDuration"`
 	// The unit of the auto-renewal period. Valid values:
 	// - `M`: Month.
@@ -176,33 +198,43 @@ type instanceV2State struct {
 	// Data leakage protection status. Valid values: `true`, `false`.
 	Sdl *bool `pulumi:"sdl"`
 	// The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	//
+	// > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
 	Spec *string `pulumi:"spec"`
-	// The status of Cloud Firewall Instance.
+	// (String) The status of Cloud Firewall Instance.
 	Status *string `pulumi:"status"`
-	// The user status of Cloud Firewall Instance.
+	// (String) The user status of Cloud Firewall Instance.
 	UserStatus *string `pulumi:"userStatus"`
 }
 
 type InstanceV2State struct {
 	// Whether to use log audit. Valid values:
 	CfwLog pulumi.BoolPtrInput
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringPtrInput
-	// The end time.
+	// (String) The end time.
 	EndTime pulumi.StringPtrInput
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType pulumi.StringPtrInput
 	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
 	PaymentType pulumi.StringPtrInput
-	// The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+	// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+	//
+	// > **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
 	Period pulumi.IntPtrInput
 	// The product code. Valid values: `cfw`.
 	ProductCode pulumi.StringPtrInput
 	// The product type. Valid values: `cfwElasticityPublicCn`, `cfwElasticityPublicIntl`, `cfwSubPublicCn`, `cfwSubPublicIntl`.
 	ProductType pulumi.StringPtrInput
-	// The release time.
+	// (String) The release time.
 	ReleaseTime pulumi.StringPtrInput
-	// The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// The auto-renewal duration.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration pulumi.IntPtrInput
 	// The unit of the auto-renewal period. Valid values:
 	// - `M`: Month.
@@ -216,10 +248,12 @@ type InstanceV2State struct {
 	// Data leakage protection status. Valid values: `true`, `false`.
 	Sdl pulumi.BoolPtrInput
 	// The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	//
+	// > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
 	Spec pulumi.StringPtrInput
-	// The status of Cloud Firewall Instance.
+	// (String) The status of Cloud Firewall Instance.
 	Status pulumi.StringPtrInput
-	// The user status of Cloud Firewall Instance.
+	// (String) The user status of Cloud Firewall Instance.
 	UserStatus pulumi.StringPtrInput
 }
 
@@ -236,17 +270,25 @@ func InstanceV2Exists(ctx *pulumi.Context,
 type instanceV2Args struct {
 	// Whether to use log audit. Valid values:
 	CfwLog *bool `pulumi:"cfwLog"`
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType *string `pulumi:"modifyType"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
 	PaymentType string `pulumi:"paymentType"`
-	// The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+	// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+	//
+	// > **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
 	Period *int `pulumi:"period"`
 	// The product code. Valid values: `cfw`.
 	ProductCode string `pulumi:"productCode"`
 	// The product type. Valid values: `cfwElasticityPublicCn`, `cfwElasticityPublicIntl`, `cfwSubPublicCn`, `cfwSubPublicIntl`.
 	ProductType string `pulumi:"productType"`
-	// The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// The auto-renewal duration.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration *int `pulumi:"renewalDuration"`
 	// The unit of the auto-renewal period. Valid values:
 	// - `M`: Month.
@@ -260,6 +302,8 @@ type instanceV2Args struct {
 	// Data leakage protection status. Valid values: `true`, `false`.
 	Sdl *bool `pulumi:"sdl"`
 	// The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	//
+	// > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
 	Spec string `pulumi:"spec"`
 }
 
@@ -267,17 +311,25 @@ type instanceV2Args struct {
 type InstanceV2Args struct {
 	// Whether to use log audit. Valid values:
 	CfwLog pulumi.BoolPtrInput
-	// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+	// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+	//
+	// > **NOTE:** The `modifyType` is required when you execute an update operation.
 	ModifyType pulumi.StringPtrInput
 	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	//
+	// > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
 	PaymentType pulumi.StringInput
-	// The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+	// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+	//
+	// > **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
 	Period pulumi.IntPtrInput
 	// The product code. Valid values: `cfw`.
 	ProductCode pulumi.StringInput
 	// The product type. Valid values: `cfwElasticityPublicCn`, `cfwElasticityPublicIntl`, `cfwSubPublicCn`, `cfwSubPublicIntl`.
 	ProductType pulumi.StringInput
-	// The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+	// The auto-renewal duration.
+	//
+	// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 	RenewalDuration pulumi.IntPtrInput
 	// The unit of the auto-renewal period. Valid values:
 	// - `M`: Month.
@@ -291,6 +343,8 @@ type InstanceV2Args struct {
 	// Data leakage protection status. Valid values: `true`, `false`.
 	Sdl pulumi.BoolPtrInput
 	// The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+	//
+	// > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
 	Spec pulumi.StringInput
 }
 
@@ -386,27 +440,33 @@ func (o InstanceV2Output) CfwLog() pulumi.BoolOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.BoolOutput { return v.CfwLog }).(pulumi.BoolOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o InstanceV2Output) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The end time.
+// (String) The end time.
 func (o InstanceV2Output) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+// The type of modification. Valid values: `Upgrade`, `Downgrade`.
+//
+// > **NOTE:** The `modifyType` is required when you execute an update operation.
 func (o InstanceV2Output) ModifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringPtrOutput { return v.ModifyType }).(pulumi.StringPtrOutput)
 }
 
 // The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+//
+// > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
 func (o InstanceV2Output) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+// The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+//
+// > **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
 func (o InstanceV2Output) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
@@ -421,12 +481,14 @@ func (o InstanceV2Output) ProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.ProductType }).(pulumi.StringOutput)
 }
 
-// The release time.
+// (String) The release time.
 func (o InstanceV2Output) ReleaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.ReleaseTime }).(pulumi.StringOutput)
 }
 
-// The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+// The auto-renewal duration.
+//
+// > **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
 func (o InstanceV2Output) RenewalDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.IntPtrOutput { return v.RenewalDuration }).(pulumi.IntPtrOutput)
 }
@@ -452,16 +514,18 @@ func (o InstanceV2Output) Sdl() pulumi.BoolPtrOutput {
 }
 
 // The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+//
+// > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
 func (o InstanceV2Output) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The status of Cloud Firewall Instance.
+// (String) The status of Cloud Firewall Instance.
 func (o InstanceV2Output) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The user status of Cloud Firewall Instance.
+// (String) The user status of Cloud Firewall Instance.
 func (o InstanceV2Output) UserStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceV2) pulumi.StringOutput { return v.UserStatus }).(pulumi.StringOutput)
 }

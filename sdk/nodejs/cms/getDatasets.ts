@@ -84,7 +84,7 @@ export interface GetDatasetsArgs {
 export interface GetDatasetsResult {
     readonly datasetNameRegex?: string;
     /**
-     * A list of Cms Datasets. Each element contains the following attributes:
+     * A list of Cms Datasets.
      */
     readonly datasets: outputs.cms.GetDatasetsDataset[];
     /**
@@ -94,7 +94,7 @@ export interface GetDatasetsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The name of the workspace to which the dataset belongs.
+     * (String) The name of the workspace to which the dataset belongs.
      */
     readonly workspace: string;
 }

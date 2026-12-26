@@ -26,10 +26,10 @@ class GetGroupsGroupResult(dict):
                  group_name: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.int group_flag: GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
-        :param _builtins.str group_id: The ID of Group.
-        :param _builtins.str group_name: The name of Group.
-        :param _builtins.str id: The ID of the Group(same as the group_id).
+        :param _builtins.int group_flag: (Int) GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
+        :param _builtins.str group_id: (String) The ID of Group.
+        :param _builtins.str group_name: (String) The name of Group.
+        :param _builtins.str id: (String) The ID of the Group(same as the `group_id`).
         """
         pulumi.set(__self__, "group_flag", group_flag)
         pulumi.set(__self__, "group_id", group_id)
@@ -40,7 +40,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupFlag")
     def group_flag(self) -> _builtins.int:
         """
-        GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
+        (Int) GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
         """
         return pulumi.get(self, "group_flag")
 
@@ -48,7 +48,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The ID of Group.
+        (String) The ID of Group.
         """
         return pulumi.get(self, "group_id")
 
@@ -56,7 +56,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The name of Group.
+        (String) The name of Group.
         """
         return pulumi.get(self, "group_name")
 
@@ -64,7 +64,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Group(same as the group_id).
+        (String) The ID of the Group(same as the `group_id`).
         """
         return pulumi.get(self, "id")
 

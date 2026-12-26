@@ -112,7 +112,7 @@ import (
 type User struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.262.1) The time when the user was created.
+	// (String, Available since v1.262.1) The time when the user was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the user. The description can be up to 1,024 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -124,17 +124,21 @@ type User struct {
 	Email pulumi.StringPtrOutput `pulumi:"email"`
 	// The first name of the user. The first name can be up to 64 characters in length.
 	FirstName pulumi.StringPtrOutput `pulumi:"firstName"`
+	// Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+	GenerateRandomPassword pulumi.BoolPtrOutput `pulumi:"generateRandomPassword"`
 	// The last name of the user. The last name can be up to 64 characters in length.
 	LastName pulumi.StringPtrOutput `pulumi:"lastName"`
 	// Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationSettings pulumi.StringOutput `pulumi:"mfaAuthenticationSettings"`
-	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
+	// Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+	RequirePasswordResetForNextLogin pulumi.BoolPtrOutput `pulumi:"requirePasswordResetForNextLogin"`
 	// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The ID of the user.
+	// (String) The ID of the user.
 	UserId pulumi.StringOutput `pulumi:"userId"`
 	// The username of the user. The username can contain digits, letters, and the following special characters: @_-. The username can be up to 64 characters in length.
 	UserName pulumi.StringOutput `pulumi:"userName"`
@@ -183,7 +187,7 @@ func GetUser(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering User resources.
 type userState struct {
-	// (Available since v1.262.1) The time when the user was created.
+	// (String, Available since v1.262.1) The time when the user was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the user. The description can be up to 1,024 characters in length.
 	Description *string `pulumi:"description"`
@@ -195,24 +199,28 @@ type userState struct {
 	Email *string `pulumi:"email"`
 	// The first name of the user. The first name can be up to 64 characters in length.
 	FirstName *string `pulumi:"firstName"`
+	// Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+	GenerateRandomPassword *bool `pulumi:"generateRandomPassword"`
 	// The last name of the user. The last name can be up to 64 characters in length.
 	LastName *string `pulumi:"lastName"`
 	// Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationSettings *string `pulumi:"mfaAuthenticationSettings"`
-	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
 	Password *string `pulumi:"password"`
+	// Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+	RequirePasswordResetForNextLogin *bool `pulumi:"requirePasswordResetForNextLogin"`
 	// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the user.
+	// (String) The ID of the user.
 	UserId *string `pulumi:"userId"`
 	// The username of the user. The username can contain digits, letters, and the following special characters: @_-. The username can be up to 64 characters in length.
 	UserName *string `pulumi:"userName"`
 }
 
 type UserState struct {
-	// (Available since v1.262.1) The time when the user was created.
+	// (String, Available since v1.262.1) The time when the user was created.
 	CreateTime pulumi.StringPtrInput
 	// The description of the user. The description can be up to 1,024 characters in length.
 	Description pulumi.StringPtrInput
@@ -224,17 +232,21 @@ type UserState struct {
 	Email pulumi.StringPtrInput
 	// The first name of the user. The first name can be up to 64 characters in length.
 	FirstName pulumi.StringPtrInput
+	// Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+	GenerateRandomPassword pulumi.BoolPtrInput
 	// The last name of the user. The last name can be up to 64 characters in length.
 	LastName pulumi.StringPtrInput
 	// Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationSettings pulumi.StringPtrInput
-	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
 	Password pulumi.StringPtrInput
+	// Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+	RequirePasswordResetForNextLogin pulumi.BoolPtrInput
 	// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
-	// The ID of the user.
+	// (String) The ID of the user.
 	UserId pulumi.StringPtrInput
 	// The username of the user. The username can contain digits, letters, and the following special characters: @_-. The username can be up to 64 characters in length.
 	UserName pulumi.StringPtrInput
@@ -261,12 +273,16 @@ type userArgs struct {
 	Email *string `pulumi:"email"`
 	// The first name of the user. The first name can be up to 64 characters in length.
 	FirstName *string `pulumi:"firstName"`
+	// Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+	GenerateRandomPassword *bool `pulumi:"generateRandomPassword"`
 	// The last name of the user. The last name can be up to 64 characters in length.
 	LastName *string `pulumi:"lastName"`
 	// Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationSettings *string `pulumi:"mfaAuthenticationSettings"`
-	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
 	Password *string `pulumi:"password"`
+	// Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+	RequirePasswordResetForNextLogin *bool `pulumi:"requirePasswordResetForNextLogin"`
 	// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
@@ -287,12 +303,16 @@ type UserArgs struct {
 	Email pulumi.StringPtrInput
 	// The first name of the user. The first name can be up to 64 characters in length.
 	FirstName pulumi.StringPtrInput
+	// Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+	GenerateRandomPassword pulumi.BoolPtrInput
 	// The last name of the user. The last name can be up to 64 characters in length.
 	LastName pulumi.StringPtrInput
 	// Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	MfaAuthenticationSettings pulumi.StringPtrInput
-	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+	// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
 	Password pulumi.StringPtrInput
+	// Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+	RequirePasswordResetForNextLogin pulumi.BoolPtrInput
 	// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
@@ -388,7 +408,7 @@ func (o UserOutput) ToUserOutputWithContext(ctx context.Context) UserOutput {
 	return o
 }
 
-// (Available since v1.262.1) The time when the user was created.
+// (String, Available since v1.262.1) The time when the user was created.
 func (o UserOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -418,6 +438,11 @@ func (o UserOutput) FirstName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.FirstName }).(pulumi.StringPtrOutput)
 }
 
+// Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+func (o UserOutput) GenerateRandomPassword() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.BoolPtrOutput { return v.GenerateRandomPassword }).(pulumi.BoolPtrOutput)
+}
+
 // The last name of the user. The last name can be up to 64 characters in length.
 func (o UserOutput) LastName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.LastName }).(pulumi.StringPtrOutput)
@@ -428,9 +453,14 @@ func (o UserOutput) MfaAuthenticationSettings() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.MfaAuthenticationSettings }).(pulumi.StringOutput)
 }
 
-// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
 func (o UserOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+func (o UserOutput) RequirePasswordResetForNextLogin() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.BoolPtrOutput { return v.RequirePasswordResetForNextLogin }).(pulumi.BoolPtrOutput)
 }
 
 // The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
@@ -443,7 +473,7 @@ func (o UserOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *User) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the user.
+// (String) The ID of the user.
 func (o UserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.UserId }).(pulumi.StringOutput)
 }

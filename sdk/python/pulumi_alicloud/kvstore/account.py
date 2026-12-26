@@ -40,13 +40,13 @@ class AccountArgs:
         :param pulumi.Input[_builtins.str] account_password: The password of the account. The password must be 8 to 32 characters in length. It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `!@ # $ % ^ & * ( ) _ + - =`. It conflicts with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_privilege: The privilege of account access database. Default value: `RoleReadWrite`
                - `RoleReadOnly`: This value is only for Redis and Memcache
                - `RoleReadWrite`: This value is only for Redis and Memcache
         :param pulumi.Input[_builtins.str] account_type: Privilege type of account.
                - Normal: Common privilege.
-                 Default to Normal.
+                 Default to `Normal`.
         :param pulumi.Input[_builtins.str] description: Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a Tair (Redis OSS-Compatible) And Memcache (KVStore) account. If the `account_password` is filled in, this field will be ignored. It conflicts with `account_password_wo`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a Tair (Redis OSS-Compatible) And Memcache (KVStore) account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
@@ -126,7 +126,7 @@ class AccountArgs:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -154,7 +154,7 @@ class AccountArgs:
         """
         Privilege type of account.
         - Normal: Common privilege.
-          Default to Normal.
+          Default to `Normal`.
         """
         return pulumi.get(self, "account_type")
 
@@ -223,18 +223,18 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] account_password: The password of the account. The password must be 8 to 32 characters in length. It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `!@ # $ % ^ & * ( ) _ + - =`. It conflicts with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_privilege: The privilege of account access database. Default value: `RoleReadWrite`
                - `RoleReadOnly`: This value is only for Redis and Memcache
                - `RoleReadWrite`: This value is only for Redis and Memcache
         :param pulumi.Input[_builtins.str] account_type: Privilege type of account.
                - Normal: Common privilege.
-                 Default to Normal.
+                 Default to `Normal`.
         :param pulumi.Input[_builtins.str] description: Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance in which account belongs (The engine version of instance must be 4.0 or 4.0+).
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a Tair (Redis OSS-Compatible) And Memcache (KVStore) account. If the `account_password` is filled in, this field will be ignored. It conflicts with `account_password_wo`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a Tair (Redis OSS-Compatible) And Memcache (KVStore) account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] status: The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
         """
         if account_name is not None:
             pulumi.set(__self__, "account_name", account_name)
@@ -303,7 +303,7 @@ class _AccountState:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -331,7 +331,7 @@ class _AccountState:
         """
         Privilege type of account.
         - Normal: Common privilege.
-          Default to Normal.
+          Default to `Normal`.
         """
         return pulumi.get(self, "account_type")
 
@@ -391,7 +391,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+        (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
         """
         return pulumi.get(self, "status")
 
@@ -491,13 +491,13 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_password: The password of the account. The password must be 8 to 32 characters in length. It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `!@ # $ % ^ & * ( ) _ + - =`. It conflicts with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_privilege: The privilege of account access database. Default value: `RoleReadWrite`
                - `RoleReadOnly`: This value is only for Redis and Memcache
                - `RoleReadWrite`: This value is only for Redis and Memcache
         :param pulumi.Input[_builtins.str] account_type: Privilege type of account.
                - Normal: Common privilege.
-                 Default to Normal.
+                 Default to `Normal`.
         :param pulumi.Input[_builtins.str] description: Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance in which account belongs (The engine version of instance must be 4.0 or 4.0+).
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a Tair (Redis OSS-Compatible) And Memcache (KVStore) account. If the `account_password` is filled in, this field will be ignored. It conflicts with `account_password_wo`.
@@ -660,18 +660,18 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_password: The password of the account. The password must be 8 to 32 characters in length. It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `!@ # $ % ^ & * ( ) _ + - =`. It conflicts with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password` and `kms_encrypted_password`.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_privilege: The privilege of account access database. Default value: `RoleReadWrite`
                - `RoleReadOnly`: This value is only for Redis and Memcache
                - `RoleReadWrite`: This value is only for Redis and Memcache
         :param pulumi.Input[_builtins.str] account_type: Privilege type of account.
                - Normal: Common privilege.
-                 Default to Normal.
+                 Default to `Normal`.
         :param pulumi.Input[_builtins.str] description: Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance in which account belongs (The engine version of instance must be 4.0 or 4.0+).
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a Tair (Redis OSS-Compatible) And Memcache (KVStore) account. If the `account_password` is filled in, this field will be ignored. It conflicts with `account_password_wo`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating a Tair (Redis OSS-Compatible) And Memcache (KVStore) account with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.str] status: The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -750,7 +750,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -770,7 +770,7 @@ class Account(pulumi.CustomResource):
         """
         Privilege type of account.
         - Normal: Common privilege.
-          Default to Normal.
+          Default to `Normal`.
         """
         return pulumi.get(self, "account_type")
 
@@ -810,7 +810,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+        (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
         """
         return pulumi.get(self, "status")
 

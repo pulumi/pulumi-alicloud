@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.MongoDB
     public partial class ReplicaSetRole : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The connection address of the role.
+        /// (String) The connection address of the role.
         /// </summary>
         [Output("connectionDomain")]
         public Output<string> ConnectionDomain { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> NetworkType { get; private set; } = null!;
 
         /// <summary>
-        /// The role of the related connection string.
+        /// (String) The role of the related connection string.
         /// </summary>
         [Output("replicaSetRole")]
         public Output<string> ReplicaSetRoleOfRelatedConnectionString { get; private set; } = null!;
@@ -232,7 +232,7 @@ namespace Pulumi.AliCloud.MongoDB
     public sealed class ReplicaSetRoleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection address of the role.
+        /// (String) The connection address of the role.
         /// </summary>
         [Input("connectionDomain")]
         public Input<string>? ConnectionDomain { get; set; }
@@ -264,7 +264,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// The role of the related connection string.
+        /// (String) The role of the related connection string.
         /// </summary>
         [Input("replicaSetRole")]
         public Input<string>? ReplicaSetRoleOfRelatedConnectionString { get; set; }

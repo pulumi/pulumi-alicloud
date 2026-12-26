@@ -69,7 +69,7 @@ public final class ServerGroupHealthCheck {
      */
     private @Nullable String healthCheckReq;
     /**
-     * @return The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+     * @return The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
      * 
      */
     private @Nullable String healthCheckType;
@@ -178,7 +178,7 @@ public final class ServerGroupHealthCheck {
         return Optional.ofNullable(this.healthCheckReq);
     }
     /**
-     * @return The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+     * @return The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
      * 
      */
     public Optional<String> healthCheckType() {

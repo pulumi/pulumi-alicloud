@@ -37,14 +37,14 @@ class GetExpressSyncsSyncResult(dict):
                  id: _builtins.str,
                  mns_topic: _builtins.str):
         """
-        :param _builtins.str bucket_name: The name of the OSS Bucket.
-        :param _builtins.str bucket_prefix: The prefix of the OSS Bucket.
-        :param _builtins.str bucket_region: The region of the OSS Bucket.
-        :param _builtins.str description: The description of the Express Sync.
-        :param _builtins.str express_sync_id: The ID of the Express Sync.
-        :param _builtins.str express_sync_name: The name of the Express Sync.
-        :param _builtins.str id: The resource ID in terraform of Express Sync. The value is formate as <express_sync_id>.
-        :param _builtins.str mns_topic: The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+        :param _builtins.str bucket_name: (String) The name of the OSS Bucket.
+        :param _builtins.str bucket_prefix: (String) The prefix of the OSS Bucket.
+        :param _builtins.str bucket_region: (String) The region of the OSS Bucket.
+        :param _builtins.str description: (String) The description of the Express Sync.
+        :param _builtins.str express_sync_id: (String) The ID of the Express Sync.
+        :param _builtins.str express_sync_name: (String) The name of the Express Sync.
+        :param _builtins.str id: (String) The resource ID in terraform of Express Sync. The value is formate as `<express_sync_id>`.
+        :param _builtins.str mns_topic: (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
         pulumi.set(__self__, "bucket_prefix", bucket_prefix)
@@ -59,7 +59,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter(name="bucketName")
     def bucket_name(self) -> _builtins.str:
         """
-        The name of the OSS Bucket.
+        (String) The name of the OSS Bucket.
         """
         return pulumi.get(self, "bucket_name")
 
@@ -67,7 +67,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter(name="bucketPrefix")
     def bucket_prefix(self) -> _builtins.str:
         """
-        The prefix of the OSS Bucket.
+        (String) The prefix of the OSS Bucket.
         """
         return pulumi.get(self, "bucket_prefix")
 
@@ -75,7 +75,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter(name="bucketRegion")
     def bucket_region(self) -> _builtins.str:
         """
-        The region of the OSS Bucket.
+        (String) The region of the OSS Bucket.
         """
         return pulumi.get(self, "bucket_region")
 
@@ -83,7 +83,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Express Sync.
+        (String) The description of the Express Sync.
         """
         return pulumi.get(self, "description")
 
@@ -91,7 +91,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter(name="expressSyncId")
     def express_sync_id(self) -> _builtins.str:
         """
-        The ID of the Express Sync.
+        (String) The ID of the Express Sync.
         """
         return pulumi.get(self, "express_sync_id")
 
@@ -99,7 +99,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter(name="expressSyncName")
     def express_sync_name(self) -> _builtins.str:
         """
-        The name of the Express Sync.
+        (String) The name of the Express Sync.
         """
         return pulumi.get(self, "express_sync_name")
 
@@ -107,7 +107,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of Express Sync. The value is formate as <express_sync_id>.
+        (String) The resource ID in terraform of Express Sync. The value is formate as `<express_sync_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -115,7 +115,7 @@ class GetExpressSyncsSyncResult(dict):
     @pulumi.getter(name="mnsTopic")
     def mns_topic(self) -> _builtins.str:
         """
-        The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+        (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
         """
         return pulumi.get(self, "mns_topic")
 
@@ -150,31 +150,32 @@ class GetGatewayBlockVolumesVolumeResult(dict):
                  total_upload: _builtins.int,
                  volume_state: _builtins.int):
         """
-        :param _builtins.str address: The IP ADDRESS.
-        :param _builtins.str cache_mode: The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
-        :param _builtins.bool chap_enabled: Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
-        :param _builtins.str chap_in_user: The Inbound CHAP user.**NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
-        :param _builtins.int chunk_size: The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
-        :param _builtins.str disk_id: The cache disk ID.
-        :param _builtins.str disk_type: The cache disk type.
-        :param _builtins.bool enabled: Whether to enable Volume.
-        :param _builtins.str gateway_block_volume_name: The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+        :param _builtins.str address: (String) The IP ADDRESS.
+        :param _builtins.str cache_mode: (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+        :param _builtins.bool chap_enabled: (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
+        :param _builtins.str chap_in_user: (String) The Inbound CHAP user.
+        :param _builtins.int chunk_size: (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+        :param _builtins.str disk_id: (String) The cache disk ID.
+        :param _builtins.str disk_type: (String) The cache disk type.
+        :param _builtins.bool enabled: (Bool) Whether to enable Volume.
+        :param _builtins.str gateway_block_volume_name: (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
         :param _builtins.str gateway_id: The Gateway ID.
-        :param _builtins.str id: The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
-        :param _builtins.str index_id: The ID of the index.
-        :param _builtins.str local_path: CThe Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
-        :param _builtins.int lun_id: The Lun identifier.
-        :param _builtins.str oss_bucket_name: The name of the OSS Bucket.
-        :param _builtins.bool oss_bucket_ssl: Whether to enable SSL access your OSS Buckets. Default value: `true`.
-        :param _builtins.str oss_endpoint: The endpoint of the OSS Bucket.
-        :param _builtins.int port: The Port.
-        :param _builtins.str protocol: The Protocol.
-        :param _builtins.int size: The Volume size.
-        :param _builtins.str state: The Buffer status.
-        :param _builtins.int status: The status of volume.
-        :param _builtins.str target: The target.
-        :param _builtins.int total_download: The total amount of downloaded data. Unit: `B`.
-        :param _builtins.int total_upload: The total amount of uploaded data. Unit: `B`.
+        :param _builtins.str id: (String) The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
+        :param _builtins.str index_id: (String) The ID of the index.
+        :param _builtins.str local_path: (String) CThe Cache disk to local path.
+        :param _builtins.int lun_id: (Int) The Lun identifier.
+        :param _builtins.str oss_bucket_name: (String) The name of the OSS Bucket.
+        :param _builtins.bool oss_bucket_ssl: (Bool) Whether to enable SSL access your OSS Buckets. Default value: `true`.
+        :param _builtins.str oss_endpoint: (String) The endpoint of the OSS Bucket.
+        :param _builtins.int port: (Int) The Port.
+        :param _builtins.str protocol: (String) The Protocol.
+        :param _builtins.int size: (Int) The Volume size.
+        :param _builtins.str state: (String) The Buffer status.
+        :param _builtins.int status: The status of volume. Valid values:
+        :param _builtins.str target: (String) The target.
+        :param _builtins.int total_download: (Int) The total amount of downloaded data. Unit: `B`.
+        :param _builtins.int total_upload: (Int) The total amount of uploaded data. Unit: `B`.
+        :param _builtins.int volume_state: (Int) The state of volume.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "cache_mode", cache_mode)
@@ -207,7 +208,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def address(self) -> _builtins.str:
         """
-        The IP ADDRESS.
+        (String) The IP ADDRESS.
         """
         return pulumi.get(self, "address")
 
@@ -215,7 +216,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="cacheMode")
     def cache_mode(self) -> _builtins.str:
         """
-        The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
+        (String) The Block volume set mode to cache mode. Valid values: `Cache`, `WriteThrough`.
         """
         return pulumi.get(self, "cache_mode")
 
@@ -223,7 +224,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="chapEnabled")
     def chap_enabled(self) -> _builtins.bool:
         """
-        Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
+        (Bool) Whether to enable iSCSI access of CHAP authentication, which currently supports both CHAP inbound authentication.  Default value: `false`.
         """
         return pulumi.get(self, "chap_enabled")
 
@@ -231,7 +232,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="chapInUser")
     def chap_in_user(self) -> _builtins.str:
         """
-        The Inbound CHAP user.**NOTE:** When the `chap_enabled` is  `true` is,The `chap_in_password` is valid.
+        (String) The Inbound CHAP user.
         """
         return pulumi.get(self, "chap_in_user")
 
@@ -239,7 +240,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="chunkSize")
     def chunk_size(self) -> _builtins.int:
         """
-        The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
+        (Int) The Block volume storage allocation unit.  Valid values: `8192`, `16384`, `32768`, `65536`, `131072`. Default value: `32768`. Unit: `Byte`.
         """
         return pulumi.get(self, "chunk_size")
 
@@ -247,7 +248,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The cache disk ID.
+        (String) The cache disk ID.
         """
         return pulumi.get(self, "disk_id")
 
@@ -255,7 +256,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
         """
-        The cache disk type.
+        (String) The cache disk type.
         """
         return pulumi.get(self, "disk_type")
 
@@ -263,7 +264,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable Volume.
+        (Bool) Whether to enable Volume.
         """
         return pulumi.get(self, "enabled")
 
@@ -271,7 +272,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="gatewayBlockVolumeName")
     def gateway_block_volume_name(self) -> _builtins.str:
         """
-        The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
+        (String) The Block volume name.  The name must be 1 to 32 characters in length, and can contain lowercase letters, numbers.
         """
         return pulumi.get(self, "gateway_block_volume_name")
 
@@ -287,7 +288,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
+        (String) The ID of the Gateway Block Volume. The value formats as `<gateway_id>:<index_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -295,7 +296,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="indexId")
     def index_id(self) -> _builtins.str:
         """
-        The ID of the index.
+        (String) The ID of the index.
         """
         return pulumi.get(self, "index_id")
 
@@ -303,7 +304,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="localPath")
     def local_path(self) -> _builtins.str:
         """
-        CThe Cache disk to local path. **NOTE:**  When the `cache_mode` is  `Cache` is,The `chap_in_password` is valid.
+        (String) CThe Cache disk to local path.
         """
         return pulumi.get(self, "local_path")
 
@@ -311,7 +312,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="lunId")
     def lun_id(self) -> _builtins.int:
         """
-        The Lun identifier.
+        (Int) The Lun identifier.
         """
         return pulumi.get(self, "lun_id")
 
@@ -319,7 +320,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> _builtins.str:
         """
-        The name of the OSS Bucket.
+        (String) The name of the OSS Bucket.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -327,7 +328,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="ossBucketSsl")
     def oss_bucket_ssl(self) -> _builtins.bool:
         """
-        Whether to enable SSL access your OSS Buckets. Default value: `true`.
+        (Bool) Whether to enable SSL access your OSS Buckets. Default value: `true`.
         """
         return pulumi.get(self, "oss_bucket_ssl")
 
@@ -335,7 +336,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="ossEndpoint")
     def oss_endpoint(self) -> _builtins.str:
         """
-        The endpoint of the OSS Bucket.
+        (String) The endpoint of the OSS Bucket.
         """
         return pulumi.get(self, "oss_endpoint")
 
@@ -343,7 +344,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The Port.
+        (Int) The Port.
         """
         return pulumi.get(self, "port")
 
@@ -351,7 +352,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The Protocol.
+        (String) The Protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -359,7 +360,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        The Volume size.
+        (Int) The Volume size.
         """
         return pulumi.get(self, "size")
 
@@ -367,7 +368,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        The Buffer status.
+        (String) The Buffer status.
         """
         return pulumi.get(self, "state")
 
@@ -375,7 +376,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.int:
         """
-        The status of volume.
+        The status of volume. Valid values:
         """
         return pulumi.get(self, "status")
 
@@ -383,7 +384,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter
     def target(self) -> _builtins.str:
         """
-        The target.
+        (String) The target.
         """
         return pulumi.get(self, "target")
 
@@ -391,7 +392,7 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="totalDownload")
     def total_download(self) -> _builtins.int:
         """
-        The total amount of downloaded data. Unit: `B`.
+        (Int) The total amount of downloaded data. Unit: `B`.
         """
         return pulumi.get(self, "total_download")
 
@@ -399,13 +400,16 @@ class GetGatewayBlockVolumesVolumeResult(dict):
     @pulumi.getter(name="totalUpload")
     def total_upload(self) -> _builtins.int:
         """
-        The total amount of uploaded data. Unit: `B`.
+        (Int) The total amount of uploaded data. Unit: `B`.
         """
         return pulumi.get(self, "total_upload")
 
     @_builtins.property
     @pulumi.getter(name="volumeState")
     def volume_state(self) -> _builtins.int:
+        """
+        (Int) The state of volume.
+        """
         return pulumi.get(self, "volume_state")
 
 
@@ -424,17 +428,17 @@ class GetGatewayCacheDisksDiskResult(dict):
                  renew_url: _builtins.str,
                  status: _builtins.int):
         """
-        :param _builtins.str cache_disk_category: The category of eht cache disk.
-        :param _builtins.int cache_disk_size_in_gb: The size of the cache disk.
-        :param _builtins.str cache_id: The ID of the cache disk.
-        :param _builtins.int expired_time: The expiration time. Time stamp in seconds (s).
+        :param _builtins.str cache_disk_category: (String) The category of eht cache disk.
+        :param _builtins.int cache_disk_size_in_gb: (Int) The size of the cache disk.
+        :param _builtins.str cache_id: (String) The ID of the cache disk.
+        :param _builtins.int expired_time: (Int) The expiration time. Time stamp in seconds (s).
         :param _builtins.str gateway_id: The ID of the gateway.
-        :param _builtins.str id: The ID of the Gateway Cache Disk.
-        :param _builtins.int iops: Per second of the input output.
-        :param _builtins.bool is_used: Whether it is used.
-        :param _builtins.str local_file_path: The cache disk inside the device name.
-        :param _builtins.str renew_url: A renewal link of the cache disk.
-        :param _builtins.int status: The status of the resource.
+        :param _builtins.str id: (String) The ID of the Gateway Cache Disk.
+        :param _builtins.int iops: (Int) Per second of the input output.
+        :param _builtins.bool is_used: (Bool) Whether it is used.
+        :param _builtins.str local_file_path: (String) The cache disk inside the device name.
+        :param _builtins.str renew_url: (String) A renewal link of the cache disk.
+        :param _builtins.int status: The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
         """
         pulumi.set(__self__, "cache_disk_category", cache_disk_category)
         pulumi.set(__self__, "cache_disk_size_in_gb", cache_disk_size_in_gb)
@@ -452,7 +456,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter(name="cacheDiskCategory")
     def cache_disk_category(self) -> _builtins.str:
         """
-        The category of eht cache disk.
+        (String) The category of eht cache disk.
         """
         return pulumi.get(self, "cache_disk_category")
 
@@ -460,7 +464,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter(name="cacheDiskSizeInGb")
     def cache_disk_size_in_gb(self) -> _builtins.int:
         """
-        The size of the cache disk.
+        (Int) The size of the cache disk.
         """
         return pulumi.get(self, "cache_disk_size_in_gb")
 
@@ -468,7 +472,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter(name="cacheId")
     def cache_id(self) -> _builtins.str:
         """
-        The ID of the cache disk.
+        (String) The ID of the cache disk.
         """
         return pulumi.get(self, "cache_id")
 
@@ -476,7 +480,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.int:
         """
-        The expiration time. Time stamp in seconds (s).
+        (Int) The expiration time. Time stamp in seconds (s).
         """
         return pulumi.get(self, "expired_time")
 
@@ -492,7 +496,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Gateway Cache Disk.
+        (String) The ID of the Gateway Cache Disk.
         """
         return pulumi.get(self, "id")
 
@@ -500,7 +504,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter
     def iops(self) -> _builtins.int:
         """
-        Per second of the input output.
+        (Int) Per second of the input output.
         """
         return pulumi.get(self, "iops")
 
@@ -508,7 +512,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter(name="isUsed")
     def is_used(self) -> _builtins.bool:
         """
-        Whether it is used.
+        (Bool) Whether it is used.
         """
         return pulumi.get(self, "is_used")
 
@@ -516,7 +520,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter(name="localFilePath")
     def local_file_path(self) -> _builtins.str:
         """
-        The cache disk inside the device name.
+        (String) The cache disk inside the device name.
         """
         return pulumi.get(self, "local_file_path")
 
@@ -524,7 +528,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter(name="renewUrl")
     def renew_url(self) -> _builtins.str:
         """
-        A renewal link of the cache disk.
+        (String) A renewal link of the cache disk.
         """
         return pulumi.get(self, "renew_url")
 
@@ -532,7 +536,7 @@ class GetGatewayCacheDisksDiskResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.int:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
         """
         return pulumi.get(self, "status")
 
@@ -603,68 +607,68 @@ class GetGatewayFileSharesShareResult(dict):
                  used: _builtins.str,
                  windows_acl: _builtins.bool):
         """
-        :param _builtins.bool access_based_enumeration: The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
-        :param _builtins.str address: Share the private IP address of the RDS instance.
-        :param _builtins.int backend_limit: The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
-        :param _builtins.bool browsable: The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
-        :param _builtins.str bucket_infos: Multi-Bucket information.
-        :param _builtins.bool buckets_stub: Whether there are multiple buckets.
-        :param _builtins.bool bypass_cache_read: Direct reading OSS of the gateway file share.
-        :param _builtins.str cache_mode: The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
-        :param _builtins.str client_side_cmk: File share is enabled to client-side encryption, the encryption by the use of the KMS key. **NOTE:** note: This KMS key must be the gateway and is in the same Region.
-        :param _builtins.bool client_side_encryption: Whether to enabled to client-side encryption of the gateway file share. Default value: `false`. **NOTE:** need to contact us open whitelist before you can the settings, and only supports enhanced more than online gateway, at the same time, server-side encryption and to client-side encryption can not simultaneously configuration.
-        :param _builtins.bool direct_io: Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
-        :param _builtins.str disk_id: The ID of the disk.
-        :param _builtins.str disk_type: The cache disk type. Valid values: `cloud_efficiency`: Ultra cloud disk. `cloud_ssd`:SSD cloud disk.
-        :param _builtins.int download_limit: The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
-        :param _builtins.bool enabled: Shared whether the changes take effect.
-        :param _builtins.str express_sync_id: Speed synchronization group ID.
-        :param _builtins.bool fast_reclaim: The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
-        :param _builtins.int fe_limit: The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
-        :param _builtins.str file_num_limit: Supported by the file system file number.
-        :param _builtins.str fs_size_limit: File system capacity. Unit: `B`.
-        :param _builtins.str gateway_file_share_name: The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
+        :param _builtins.bool access_based_enumeration: (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+        :param _builtins.str address: (String) Share the private IP address of the RDS instance.
+        :param _builtins.int backend_limit: (Int) The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+        :param _builtins.bool browsable: (Bool) The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
+        :param _builtins.str bucket_infos: (String) Multi-Bucket information.
+        :param _builtins.bool buckets_stub: (Bool) Whether there are multiple buckets.
+        :param _builtins.bool bypass_cache_read: (Bool) Direct reading OSS of the gateway file share.
+        :param _builtins.str cache_mode: (String) The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
+        :param _builtins.str client_side_cmk: (String) File share is enabled to client-side encryption, the encryption by the use of the KMS key.
+        :param _builtins.bool client_side_encryption: (Bool) Whether to enabled to client-side encryption of the gateway file share. Default value: `false`.
+        :param _builtins.bool direct_io: (Bool) Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
+        :param _builtins.str disk_id: (String) The ID of the disk.
+        :param _builtins.str disk_type: (String) The cache disk type. Valid values: `cloud_efficiency`: Ultra cloud disk. `cloud_ssd`:SSD cloud disk.
+        :param _builtins.int download_limit: (Int) The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+        :param _builtins.bool enabled: (Bool) Shared whether the changes take effect.
+        :param _builtins.str express_sync_id: (String) Speed synchronization group ID.
+        :param _builtins.bool fast_reclaim: (Bool) The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`.
+        :param _builtins.int fe_limit: (Int) The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+        :param _builtins.str file_num_limit: (String) Supported by the file system file number.
+        :param _builtins.str fs_size_limit: (String) File system capacity. Unit: `B`.
+        :param _builtins.str gateway_file_share_name: (String) The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
         :param _builtins.str gateway_id: The ID of the gateway.
-        :param _builtins.str id: The ID of the Gateway File Share.
-        :param _builtins.bool ignore_delete: Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** Gateway version >= 1.0.40 above support.
-        :param _builtins.bool in_place: Whether debris optimization of the gateway file share. Default value: `false`.
-        :param _builtins.str in_rate: Cache growth. Unit: `B/s`.
-        :param _builtins.str index_id: The ID of the file share.
-        :param _builtins.int kms_rotate_period: File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
-        :param _builtins.str lag_period: The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
-        :param _builtins.str local_path: The cache disk inside the device name.
-        :param _builtins.str mns_health: The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
-        :param _builtins.bool nfs_v4_optimization: The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** turns on after I will not support NFS v3 mount the filesystem on a. Gateway version >= 1.2.0 above support.
-        :param _builtins.str obsolete_buckets: Multi-Bucket, removing the Bucket.
-        :param _builtins.str oss_bucket_name: The name of the Bucket.
-        :param _builtins.bool oss_bucket_ssl: Whether they are using SSL connect to OSS Bucket.
-        :param _builtins.str oss_endpoint: The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint:oss-cn-hangzhou-internal.aliyuncs.com.
-        :param _builtins.str oss_health: The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
-        :param _builtins.str oss_used: For a cloud-based data is. Unit: `B`.
-        :param _builtins.str out_rate: Upload speed. Unit: `B/s`.
-        :param _builtins.str partial_sync_paths: In part mode, the directory path group JSON format.
-        :param _builtins.str path_prefix: The prefix of the OSS.
-        :param _builtins.int polling_interval: The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
-        :param _builtins.str protocol: Share types. Valid values: `SMB`, `NFS`.
-        :param _builtins.str remaining_meta_space: You can use the metadata space. Unit: `B`.
-        :param _builtins.bool remote_sync: Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
-        :param _builtins.bool remote_sync_download: Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the shared opens the reverse synchronization or acceded to by the speed synchronization group, this parameter will not take effect.
-        :param _builtins.str ro_client_list: The read-only client list. When Protocol NFS is returned when the status is.
-        :param _builtins.str ro_user_list: The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
-        :param _builtins.str rw_client_list: Read and write the client list. When Protocol NFS is returned when the status is.
-        :param _builtins.str rw_user_list: Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
-        :param _builtins.str server_side_cmk: File share is enabled server-side encryption, encryption used by the KMS key.
-        :param _builtins.bool server_side_encryption: If the OSS Bucket side encryption.
-        :param _builtins.str size: The caching capacity. Unit: `B`.
-        :param _builtins.str squash: The set up gateway file share NFS protocol user mapping. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
-        :param _builtins.str state: File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
-        :param _builtins.bool support_archive: Whether to support the archive transparent read.
-        :param _builtins.int sync_progress: Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
-        :param _builtins.str total_download: The OSS Bucket to the Gateway total downloads. Unit: `B`.
-        :param _builtins.str total_upload: The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
-        :param _builtins.bool transfer_acceleration: The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
-        :param _builtins.str used: Used cache. Unit: `B`.
-        :param _builtins.bool windows_acl: The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+        :param _builtins.str id: (String) The ID of the Gateway File Share.
+        :param _builtins.bool ignore_delete: (Bool) Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+        :param _builtins.bool in_place: (Bool) Whether debris optimization of the gateway file share. Default value: `false`.
+        :param _builtins.str in_rate: (String) Cache growth. Unit: `B/s`.
+        :param _builtins.str index_id: (String) The ID of the file share.
+        :param _builtins.int kms_rotate_period: (Int) File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
+        :param _builtins.str lag_period: (String) The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+        :param _builtins.str local_path: (String) The cache disk inside the device name.
+        :param _builtins.str mns_health: (String) The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
+        :param _builtins.bool nfs_v4_optimization: (Bool) The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+        :param _builtins.str obsolete_buckets: (String) Multi-Bucket, removing the Bucket.
+        :param _builtins.str oss_bucket_name: (String) The name of the Bucket.
+        :param _builtins.bool oss_bucket_ssl: (Bool) Whether they are using SSL connect to OSS Bucket.
+        :param _builtins.str oss_endpoint: (String) The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+        :param _builtins.str oss_health: (String) The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
+        :param _builtins.str oss_used: (String) For a cloud-based data is. Unit: `B`.
+        :param _builtins.str out_rate: (String) Upload speed. Unit: `B/s`.
+        :param _builtins.str partial_sync_paths: (String) In part mode, the directory path group JSON format.
+        :param _builtins.str path_prefix: (String) The prefix of the OSS.
+        :param _builtins.int polling_interval: (Int) The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+        :param _builtins.str protocol: (String) Share types. Valid values: `SMB`, `NFS`.
+        :param _builtins.str remaining_meta_space: (String) You can use the metadata space. Unit: `B`.
+        :param _builtins.bool remote_sync: (Bool) Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
+        :param _builtins.bool remote_sync_download: (Bool) Copy mode, whether to download the file data. Default value: `false`.
+        :param _builtins.str ro_client_list: (String) The read-only client list. When Protocol NFS is returned when the status is.
+        :param _builtins.str ro_user_list: (String) The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
+        :param _builtins.str rw_client_list: (String) Read and write the client list. When Protocol NFS is returned when the status is.
+        :param _builtins.str rw_user_list: (String) Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
+        :param _builtins.str server_side_cmk: (String) File share is enabled server-side encryption, encryption used by the KMS key.
+        :param _builtins.bool server_side_encryption: (Bool) If the OSS Bucket side encryption.
+        :param _builtins.str size: (String) The caching capacity. Unit: `B`.
+        :param _builtins.str squash: (String) The set up gateway file share NFS protocol user mapping. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+        :param _builtins.str state: (String) File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
+        :param _builtins.bool support_archive: (Bool) Whether to support the archive transparent read.
+        :param _builtins.int sync_progress: (Int) Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
+        :param _builtins.str total_download: (String) The OSS Bucket to the Gateway total downloads. Unit: `B`.
+        :param _builtins.str total_upload: (String) The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
+        :param _builtins.bool transfer_acceleration: (Bool) The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+        :param _builtins.str used: (String) Used cache. Unit: `B`.
+        :param _builtins.bool windows_acl: (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
         """
         pulumi.set(__self__, "access_based_enumeration", access_based_enumeration)
         pulumi.set(__self__, "address", address)
@@ -733,7 +737,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="accessBasedEnumeration")
     def access_based_enumeration(self) -> _builtins.bool:
         """
-        The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+        (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
         """
         return pulumi.get(self, "access_based_enumeration")
 
@@ -741,7 +745,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def address(self) -> _builtins.str:
         """
-        Share the private IP address of the RDS instance.
+        (String) Share the private IP address of the RDS instance.
         """
         return pulumi.get(self, "address")
 
@@ -749,7 +753,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="backendLimit")
     def backend_limit(self) -> _builtins.int:
         """
-        The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+        (Int) The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
         """
         return pulumi.get(self, "backend_limit")
 
@@ -757,7 +761,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def browsable(self) -> _builtins.bool:
         """
-        The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
+        (Bool) The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
         """
         return pulumi.get(self, "browsable")
 
@@ -765,7 +769,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="bucketInfos")
     def bucket_infos(self) -> _builtins.str:
         """
-        Multi-Bucket information.
+        (String) Multi-Bucket information.
         """
         return pulumi.get(self, "bucket_infos")
 
@@ -773,7 +777,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="bucketsStub")
     def buckets_stub(self) -> _builtins.bool:
         """
-        Whether there are multiple buckets.
+        (Bool) Whether there are multiple buckets.
         """
         return pulumi.get(self, "buckets_stub")
 
@@ -781,7 +785,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="bypassCacheRead")
     def bypass_cache_read(self) -> _builtins.bool:
         """
-        Direct reading OSS of the gateway file share.
+        (Bool) Direct reading OSS of the gateway file share.
         """
         return pulumi.get(self, "bypass_cache_read")
 
@@ -789,7 +793,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="cacheMode")
     def cache_mode(self) -> _builtins.str:
         """
-        The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
+        (String) The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
         """
         return pulumi.get(self, "cache_mode")
 
@@ -797,7 +801,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="clientSideCmk")
     def client_side_cmk(self) -> _builtins.str:
         """
-        File share is enabled to client-side encryption, the encryption by the use of the KMS key. **NOTE:** note: This KMS key must be the gateway and is in the same Region.
+        (String) File share is enabled to client-side encryption, the encryption by the use of the KMS key.
         """
         return pulumi.get(self, "client_side_cmk")
 
@@ -805,7 +809,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="clientSideEncryption")
     def client_side_encryption(self) -> _builtins.bool:
         """
-        Whether to enabled to client-side encryption of the gateway file share. Default value: `false`. **NOTE:** need to contact us open whitelist before you can the settings, and only supports enhanced more than online gateway, at the same time, server-side encryption and to client-side encryption can not simultaneously configuration.
+        (Bool) Whether to enabled to client-side encryption of the gateway file share. Default value: `false`.
         """
         return pulumi.get(self, "client_side_encryption")
 
@@ -813,7 +817,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="directIo")
     def direct_io(self) -> _builtins.bool:
         """
-        Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
+        (Bool) Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
         """
         return pulumi.get(self, "direct_io")
 
@@ -821,7 +825,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> _builtins.str:
         """
-        The ID of the disk.
+        (String) The ID of the disk.
         """
         return pulumi.get(self, "disk_id")
 
@@ -829,7 +833,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="diskType")
     def disk_type(self) -> _builtins.str:
         """
-        The cache disk type. Valid values: `cloud_efficiency`: Ultra cloud disk. `cloud_ssd`:SSD cloud disk.
+        (String) The cache disk type. Valid values: `cloud_efficiency`: Ultra cloud disk. `cloud_ssd`:SSD cloud disk.
         """
         return pulumi.get(self, "disk_type")
 
@@ -837,7 +841,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="downloadLimit")
     def download_limit(self) -> _builtins.int:
         """
-        The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version >= 1.3.0 above support.
+        (Int) The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
         """
         return pulumi.get(self, "download_limit")
 
@@ -845,7 +849,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Shared whether the changes take effect.
+        (Bool) Shared whether the changes take effect.
         """
         return pulumi.get(self, "enabled")
 
@@ -853,7 +857,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="expressSyncId")
     def express_sync_id(self) -> _builtins.str:
         """
-        Speed synchronization group ID.
+        (String) Speed synchronization group ID.
         """
         return pulumi.get(self, "express_sync_id")
 
@@ -861,7 +865,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="fastReclaim")
     def fast_reclaim(self) -> _builtins.bool:
         """
-        The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version >= 1.0.39 above support.
+        (Bool) The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`.
         """
         return pulumi.get(self, "fast_reclaim")
 
@@ -869,7 +873,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="feLimit")
     def fe_limit(self) -> _builtins.int:
         """
-        The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+        (Int) The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
         """
         return pulumi.get(self, "fe_limit")
 
@@ -877,7 +881,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="fileNumLimit")
     def file_num_limit(self) -> _builtins.str:
         """
-        Supported by the file system file number.
+        (String) Supported by the file system file number.
         """
         return pulumi.get(self, "file_num_limit")
 
@@ -885,7 +889,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="fsSizeLimit")
     def fs_size_limit(self) -> _builtins.str:
         """
-        File system capacity. Unit: `B`.
+        (String) File system capacity. Unit: `B`.
         """
         return pulumi.get(self, "fs_size_limit")
 
@@ -893,7 +897,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="gatewayFileShareName")
     def gateway_file_share_name(self) -> _builtins.str:
         """
-        The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
+        (String) The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
         """
         return pulumi.get(self, "gateway_file_share_name")
 
@@ -909,7 +913,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Gateway File Share.
+        (String) The ID of the Gateway File Share.
         """
         return pulumi.get(self, "id")
 
@@ -917,7 +921,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="ignoreDelete")
     def ignore_delete(self) -> _builtins.bool:
         """
-        Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** Gateway version >= 1.0.40 above support.
+        (Bool) Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
         """
         return pulumi.get(self, "ignore_delete")
 
@@ -925,7 +929,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="inPlace")
     def in_place(self) -> _builtins.bool:
         """
-        Whether debris optimization of the gateway file share. Default value: `false`.
+        (Bool) Whether debris optimization of the gateway file share. Default value: `false`.
         """
         return pulumi.get(self, "in_place")
 
@@ -933,7 +937,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="inRate")
     def in_rate(self) -> _builtins.str:
         """
-        Cache growth. Unit: `B/s`.
+        (String) Cache growth. Unit: `B/s`.
         """
         return pulumi.get(self, "in_rate")
 
@@ -941,7 +945,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="indexId")
     def index_id(self) -> _builtins.str:
         """
-        The ID of the file share.
+        (String) The ID of the file share.
         """
         return pulumi.get(self, "index_id")
 
@@ -949,7 +953,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="kmsRotatePeriod")
     def kms_rotate_period(self) -> _builtins.int:
         """
-        File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
+        (Int) File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
         """
         return pulumi.get(self, "kms_rotate_period")
 
@@ -957,7 +961,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="lagPeriod")
     def lag_period(self) -> _builtins.str:
         """
-        The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version >= 1.0.40 above support.
+        (String) The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
         """
         return pulumi.get(self, "lag_period")
 
@@ -965,7 +969,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="localPath")
     def local_path(self) -> _builtins.str:
         """
-        The cache disk inside the device name.
+        (String) The cache disk inside the device name.
         """
         return pulumi.get(self, "local_path")
 
@@ -973,7 +977,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="mnsHealth")
     def mns_health(self) -> _builtins.str:
         """
-        The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
+        (String) The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
         """
         return pulumi.get(self, "mns_health")
 
@@ -981,7 +985,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="nfsV4Optimization")
     def nfs_v4_optimization(self) -> _builtins.bool:
         """
-        The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** turns on after I will not support NFS v3 mount the filesystem on a. Gateway version >= 1.2.0 above support.
+        (Bool) The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
         """
         return pulumi.get(self, "nfs_v4_optimization")
 
@@ -989,7 +993,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="obsoleteBuckets")
     def obsolete_buckets(self) -> _builtins.str:
         """
-        Multi-Bucket, removing the Bucket.
+        (String) Multi-Bucket, removing the Bucket.
         """
         return pulumi.get(self, "obsolete_buckets")
 
@@ -997,7 +1001,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="ossBucketName")
     def oss_bucket_name(self) -> _builtins.str:
         """
-        The name of the Bucket.
+        (String) The name of the Bucket.
         """
         return pulumi.get(self, "oss_bucket_name")
 
@@ -1005,7 +1009,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="ossBucketSsl")
     def oss_bucket_ssl(self) -> _builtins.bool:
         """
-        Whether they are using SSL connect to OSS Bucket.
+        (Bool) Whether they are using SSL connect to OSS Bucket.
         """
         return pulumi.get(self, "oss_bucket_ssl")
 
@@ -1013,7 +1017,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="ossEndpoint")
     def oss_endpoint(self) -> _builtins.str:
         """
-        The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint:oss-cn-hangzhou-internal.aliyuncs.com.
+        (String) The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
         """
         return pulumi.get(self, "oss_endpoint")
 
@@ -1021,7 +1025,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="ossHealth")
     def oss_health(self) -> _builtins.str:
         """
-        The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
+        (String) The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
         """
         return pulumi.get(self, "oss_health")
 
@@ -1029,7 +1033,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="ossUsed")
     def oss_used(self) -> _builtins.str:
         """
-        For a cloud-based data is. Unit: `B`.
+        (String) For a cloud-based data is. Unit: `B`.
         """
         return pulumi.get(self, "oss_used")
 
@@ -1037,7 +1041,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="outRate")
     def out_rate(self) -> _builtins.str:
         """
-        Upload speed. Unit: `B/s`.
+        (String) Upload speed. Unit: `B/s`.
         """
         return pulumi.get(self, "out_rate")
 
@@ -1045,7 +1049,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="partialSyncPaths")
     def partial_sync_paths(self) -> _builtins.str:
         """
-        In part mode, the directory path group JSON format.
+        (String) In part mode, the directory path group JSON format.
         """
         return pulumi.get(self, "partial_sync_paths")
 
@@ -1053,7 +1057,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="pathPrefix")
     def path_prefix(self) -> _builtins.str:
         """
-        The prefix of the OSS.
+        (String) The prefix of the OSS.
         """
         return pulumi.get(self, "path_prefix")
 
@@ -1061,7 +1065,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="pollingInterval")
     def polling_interval(self) -> _builtins.int:
         """
-        The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+        (Int) The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
         """
         return pulumi.get(self, "polling_interval")
 
@@ -1069,7 +1073,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Share types. Valid values: `SMB`, `NFS`.
+        (String) Share types. Valid values: `SMB`, `NFS`.
         """
         return pulumi.get(self, "protocol")
 
@@ -1077,7 +1081,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="remainingMetaSpace")
     def remaining_meta_space(self) -> _builtins.str:
         """
-        You can use the metadata space. Unit: `B`.
+        (String) You can use the metadata space. Unit: `B`.
         """
         return pulumi.get(self, "remaining_meta_space")
 
@@ -1085,7 +1089,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="remoteSync")
     def remote_sync(self) -> _builtins.bool:
         """
-        Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
+        (Bool) Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
         """
         return pulumi.get(self, "remote_sync")
 
@@ -1093,7 +1097,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="remoteSyncDownload")
     def remote_sync_download(self) -> _builtins.bool:
         """
-        Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the shared opens the reverse synchronization or acceded to by the speed synchronization group, this parameter will not take effect.
+        (Bool) Copy mode, whether to download the file data. Default value: `false`.
         """
         return pulumi.get(self, "remote_sync_download")
 
@@ -1101,7 +1105,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="roClientList")
     def ro_client_list(self) -> _builtins.str:
         """
-        The read-only client list. When Protocol NFS is returned when the status is.
+        (String) The read-only client list. When Protocol NFS is returned when the status is.
         """
         return pulumi.get(self, "ro_client_list")
 
@@ -1109,7 +1113,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="roUserList")
     def ro_user_list(self) -> _builtins.str:
         """
-        The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
+        (String) The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
         """
         return pulumi.get(self, "ro_user_list")
 
@@ -1117,7 +1121,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="rwClientList")
     def rw_client_list(self) -> _builtins.str:
         """
-        Read and write the client list. When Protocol NFS is returned when the status is.
+        (String) Read and write the client list. When Protocol NFS is returned when the status is.
         """
         return pulumi.get(self, "rw_client_list")
 
@@ -1125,7 +1129,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="rwUserList")
     def rw_user_list(self) -> _builtins.str:
         """
-        Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
+        (String) Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
         """
         return pulumi.get(self, "rw_user_list")
 
@@ -1133,7 +1137,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="serverSideCmk")
     def server_side_cmk(self) -> _builtins.str:
         """
-        File share is enabled server-side encryption, encryption used by the KMS key.
+        (String) File share is enabled server-side encryption, encryption used by the KMS key.
         """
         return pulumi.get(self, "server_side_cmk")
 
@@ -1141,7 +1145,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="serverSideEncryption")
     def server_side_encryption(self) -> _builtins.bool:
         """
-        If the OSS Bucket side encryption.
+        (Bool) If the OSS Bucket side encryption.
         """
         return pulumi.get(self, "server_side_encryption")
 
@@ -1149,7 +1153,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def size(self) -> _builtins.str:
         """
-        The caching capacity. Unit: `B`.
+        (String) The caching capacity. Unit: `B`.
         """
         return pulumi.get(self, "size")
 
@@ -1157,7 +1161,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def squash(self) -> _builtins.str:
         """
-        The set up gateway file share NFS protocol user mapping. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
+        (String) The set up gateway file share NFS protocol user mapping. Valid values: `none`, `root_squash`, `all_squash`, `all_anonymous`. Default value: `none`.
         """
         return pulumi.get(self, "squash")
 
@@ -1165,7 +1169,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
+        (String) File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
         """
         return pulumi.get(self, "state")
 
@@ -1173,7 +1177,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="supportArchive")
     def support_archive(self) -> _builtins.bool:
         """
-        Whether to support the archive transparent read.
+        (Bool) Whether to support the archive transparent read.
         """
         return pulumi.get(self, "support_archive")
 
@@ -1181,7 +1185,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="syncProgress")
     def sync_progress(self) -> _builtins.int:
         """
-        Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
+        (Int) Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
         """
         return pulumi.get(self, "sync_progress")
 
@@ -1189,7 +1193,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="totalDownload")
     def total_download(self) -> _builtins.str:
         """
-        The OSS Bucket to the Gateway total downloads. Unit: `B`.
+        (String) The OSS Bucket to the Gateway total downloads. Unit: `B`.
         """
         return pulumi.get(self, "total_download")
 
@@ -1197,7 +1201,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="totalUpload")
     def total_upload(self) -> _builtins.str:
         """
-        The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
+        (String) The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
         """
         return pulumi.get(self, "total_upload")
 
@@ -1205,7 +1209,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="transferAcceleration")
     def transfer_acceleration(self) -> _builtins.bool:
         """
-        The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version >= 1.3.0 above support.
+        (Bool) The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
         """
         return pulumi.get(self, "transfer_acceleration")
 
@@ -1213,7 +1217,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter
     def used(self) -> _builtins.str:
         """
-        Used cache. Unit: `B`.
+        (String) Used cache. Unit: `B`.
         """
         return pulumi.get(self, "used")
 
@@ -1221,7 +1225,7 @@ class GetGatewayFileSharesShareResult(dict):
     @pulumi.getter(name="windowsAcl")
     def windows_acl(self) -> _builtins.bool:
         """
-        The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** Gateway version >= 1.0.45 above support.
+        (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
         """
         return pulumi.get(self, "windows_acl")
 
@@ -1234,8 +1238,8 @@ class GetGatewaySmbUsersUserResult(dict):
                  username: _builtins.str):
         """
         :param _builtins.str gateway_id: The Gateway ID.
-        :param _builtins.str id: The ID of the Gateway SMB User.
-        :param _builtins.str username: The username of the Gateway SMB User.
+        :param _builtins.str id: (String) The ID of the Gateway SMB User.
+        :param _builtins.str username: (String) The username of the Gateway SMB User.
         """
         pulumi.set(__self__, "gateway_id", gateway_id)
         pulumi.set(__self__, "id", id)
@@ -1253,7 +1257,7 @@ class GetGatewaySmbUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Gateway SMB User.
+        (String) The ID of the Gateway SMB User.
         """
         return pulumi.get(self, "id")
 
@@ -1261,7 +1265,7 @@ class GetGatewaySmbUsersUserResult(dict):
     @pulumi.getter
     def username(self) -> _builtins.str:
         """
-        The username of the Gateway SMB User.
+        (String) The username of the Gateway SMB User.
         """
         return pulumi.get(self, "username")
 
@@ -1296,30 +1300,32 @@ class GetGatewaysGatewayResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str activated_time: gateway .
-        :param _builtins.str category: gateway category.
-        :param _builtins.str create_time: gateway created timestamp in second format.
-        :param _builtins.str description: gateway description.
-        :param _builtins.str ecs_instance_id: gateway ecs instance id.
-        :param _builtins.int expire_status: gateway expiration status.
-        :param _builtins.str expired_time: gateway expiration timestamp in second format.
-        :param _builtins.str gateway_class: gateway class.
-        :param _builtins.str gateway_id: gateway id.
-        :param _builtins.str gateway_name: gateway name.
-        :param _builtins.str gateway_version: gateway version.
-        :param _builtins.str id: The ID of the Gateway.
-        :param _builtins.str inner_ip: gateway service ip.
-        :param _builtins.str ip: gateway public ip.
-        :param _builtins.bool is_release_after_expiration: whether subscription gateway is released after expiration or not.
-        :param _builtins.str location: gateway location.
-        :param _builtins.str payment_type: gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
-        :param _builtins.int public_network_bandwidth: gateway public network bandwidth.
-        :param _builtins.str status: gateway status.
+        :param _builtins.str activated_time: (String) gateway .
+        :param _builtins.str buy_url: (String) gateway buy url.
+        :param _builtins.str category: (String) gateway category.
+        :param _builtins.str create_time: (String) gateway created timestamp in second format.
+        :param _builtins.str description: (String) gateway description.
+        :param _builtins.str ecs_instance_id: (String) gateway ecs instance id.
+        :param _builtins.int expire_status: (Int) gateway expiration status.
+        :param _builtins.str expired_time: (String) gateway expiration timestamp in second format.
+        :param _builtins.str gateway_class: (String) gateway class.
+        :param _builtins.str gateway_id: (String) gateway id.
+        :param _builtins.str gateway_name: (String) gateway name.
+        :param _builtins.str gateway_version: (String) gateway version.
+        :param _builtins.str id: (String) The ID of the Gateway.
+        :param _builtins.str inner_ip: (String) gateway service ip.
+        :param _builtins.str ip: (String) gateway public ip.
+        :param _builtins.bool is_release_after_expiration: (Bool) whether subscription gateway is released after expiration or not.
+        :param _builtins.str location: (String) gateway location.
+        :param _builtins.str payment_type: (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+        :param _builtins.int public_network_bandwidth: (Int) gateway public network bandwidth.
+        :param _builtins.str renew_url: (String) gateway renew url.
+        :param _builtins.str status: gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
         :param _builtins.str storage_bundle_id: storage bundle id.
-        :param _builtins.str task_id: gateway task id.
-        :param _builtins.str type: gateway type.
-        :param _builtins.str vpc_id: gateway vpc id.
-        :param _builtins.str vswitch_id: The vswitch id.
+        :param _builtins.str task_id: (String) gateway task id.
+        :param _builtins.str type: (String) gateway type.
+        :param _builtins.str vpc_id: (String) gateway vpc id.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
         """
         pulumi.set(__self__, "activated_time", activated_time)
         pulumi.set(__self__, "buy_url", buy_url)
@@ -1352,20 +1358,23 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="activatedTime")
     def activated_time(self) -> _builtins.str:
         """
-        gateway .
+        (String) gateway .
         """
         return pulumi.get(self, "activated_time")
 
     @_builtins.property
     @pulumi.getter(name="buyUrl")
     def buy_url(self) -> _builtins.str:
+        """
+        (String) gateway buy url.
+        """
         return pulumi.get(self, "buy_url")
 
     @_builtins.property
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        gateway category.
+        (String) gateway category.
         """
         return pulumi.get(self, "category")
 
@@ -1373,7 +1382,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        gateway created timestamp in second format.
+        (String) gateway created timestamp in second format.
         """
         return pulumi.get(self, "create_time")
 
@@ -1381,7 +1390,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        gateway description.
+        (String) gateway description.
         """
         return pulumi.get(self, "description")
 
@@ -1389,7 +1398,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="ecsInstanceId")
     def ecs_instance_id(self) -> _builtins.str:
         """
-        gateway ecs instance id.
+        (String) gateway ecs instance id.
         """
         return pulumi.get(self, "ecs_instance_id")
 
@@ -1397,7 +1406,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="expireStatus")
     def expire_status(self) -> _builtins.int:
         """
-        gateway expiration status.
+        (Int) gateway expiration status.
         """
         return pulumi.get(self, "expire_status")
 
@@ -1405,7 +1414,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        gateway expiration timestamp in second format.
+        (String) gateway expiration timestamp in second format.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1413,7 +1422,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayClass")
     def gateway_class(self) -> _builtins.str:
         """
-        gateway class.
+        (String) gateway class.
         """
         return pulumi.get(self, "gateway_class")
 
@@ -1421,7 +1430,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> _builtins.str:
         """
-        gateway id.
+        (String) gateway id.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -1429,7 +1438,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayName")
     def gateway_name(self) -> _builtins.str:
         """
-        gateway name.
+        (String) gateway name.
         """
         return pulumi.get(self, "gateway_name")
 
@@ -1437,7 +1446,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayVersion")
     def gateway_version(self) -> _builtins.str:
         """
-        gateway version.
+        (String) gateway version.
         """
         return pulumi.get(self, "gateway_version")
 
@@ -1445,7 +1454,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Gateway.
+        (String) The ID of the Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -1453,7 +1462,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="innerIp")
     def inner_ip(self) -> _builtins.str:
         """
-        gateway service ip.
+        (String) gateway service ip.
         """
         return pulumi.get(self, "inner_ip")
 
@@ -1461,7 +1470,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def ip(self) -> _builtins.str:
         """
-        gateway public ip.
+        (String) gateway public ip.
         """
         return pulumi.get(self, "ip")
 
@@ -1469,7 +1478,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="isReleaseAfterExpiration")
     def is_release_after_expiration(self) -> _builtins.bool:
         """
-        whether subscription gateway is released after expiration or not.
+        (Bool) whether subscription gateway is released after expiration or not.
         """
         return pulumi.get(self, "is_release_after_expiration")
 
@@ -1477,7 +1486,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def location(self) -> _builtins.str:
         """
-        gateway location.
+        (String) gateway location.
         """
         return pulumi.get(self, "location")
 
@@ -1485,7 +1494,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
+        (String) gateway payment type. The Payment type of gateway. The valid value: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1493,20 +1502,23 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="publicNetworkBandwidth")
     def public_network_bandwidth(self) -> _builtins.int:
         """
-        gateway public network bandwidth.
+        (Int) gateway public network bandwidth.
         """
         return pulumi.get(self, "public_network_bandwidth")
 
     @_builtins.property
     @pulumi.getter(name="renewUrl")
     def renew_url(self) -> _builtins.str:
+        """
+        (String) gateway renew url.
+        """
         return pulumi.get(self, "renew_url")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        gateway status.
+        gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
         """
         return pulumi.get(self, "status")
 
@@ -1522,7 +1534,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="taskId")
     def task_id(self) -> _builtins.str:
         """
-        gateway task id.
+        (String) gateway task id.
         """
         return pulumi.get(self, "task_id")
 
@@ -1530,7 +1542,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        gateway type.
+        (String) gateway type.
         """
         return pulumi.get(self, "type")
 
@@ -1538,7 +1550,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        gateway vpc id.
+        (String) gateway vpc id.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1546,7 +1558,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1557,8 +1569,8 @@ class GetStocksStockResult(dict):
                  available_gateway_classes: Sequence[_builtins.str],
                  zone_id: _builtins.str):
         """
-        :param Sequence[_builtins.str] available_gateway_classes: A list of available gateway class in this Zone ID.
-        :param _builtins.str zone_id: The Zone ID.
+        :param Sequence[_builtins.str] available_gateway_classes: (List) A list of available gateway class in this Zone ID.
+        :param _builtins.str zone_id: (String) The Zone ID.
         """
         pulumi.set(__self__, "available_gateway_classes", available_gateway_classes)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -1567,7 +1579,7 @@ class GetStocksStockResult(dict):
     @pulumi.getter(name="availableGatewayClasses")
     def available_gateway_classes(self) -> Sequence[_builtins.str]:
         """
-        A list of available gateway class in this Zone ID.
+        (List) A list of available gateway class in this Zone ID.
         """
         return pulumi.get(self, "available_gateway_classes")
 
@@ -1575,7 +1587,7 @@ class GetStocksStockResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The Zone ID.
+        (String) The Zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1589,6 +1601,14 @@ class GetStorageBundlesBundleResult(dict):
                  location: _builtins.str,
                  storage_bundle_id: _builtins.str,
                  storage_bundle_name: _builtins.str):
+        """
+        :param _builtins.str create_time: (String) Storage Bundle created time.
+        :param _builtins.str description: (String) Storage Bundle description.
+        :param _builtins.str id: (String) The ID of the Storage Bundle.
+        :param _builtins.str location: (String) Storage Bundle location.
+        :param _builtins.str storage_bundle_id: (String) The ID of the Storage Bundle.
+        :param _builtins.str storage_bundle_name: (String) The name of the Storage Bundle.
+        """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -1599,31 +1619,49 @@ class GetStorageBundlesBundleResult(dict):
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
+        """
+        (String) Storage Bundle created time.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) Storage Bundle description.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Storage Bundle.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def location(self) -> _builtins.str:
+        """
+        (String) Storage Bundle location.
+        """
         return pulumi.get(self, "location")
 
     @_builtins.property
     @pulumi.getter(name="storageBundleId")
     def storage_bundle_id(self) -> _builtins.str:
+        """
+        (String) The ID of the Storage Bundle.
+        """
         return pulumi.get(self, "storage_bundle_id")
 
     @_builtins.property
     @pulumi.getter(name="storageBundleName")
     def storage_bundle_name(self) -> _builtins.str:
+        """
+        (String) The name of the Storage Bundle.
+        """
         return pulumi.get(self, "storage_bundle_name")
 
 

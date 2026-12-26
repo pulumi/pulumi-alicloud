@@ -12,18 +12,18 @@ import java.util.Objects;
 public final class GetVersionsVersion {
     /**
      * @return The edition of the ASM instance. Valid values:
-     * - Default: Standard Edition
-     * - Pro: Professional Edition
+     * - `Default`: `Standard` Edition
+     * - `Pro`: Professional Edition
      * 
      */
     private String edition;
     /**
-     * @return The ASM version id. It formats as `&lt;edition&gt;:&lt;version&gt;`.
+     * @return (String) The ASM version id. It formats as `&lt;edition&gt;:&lt;version&gt;`.
      * 
      */
     private String id;
     /**
-     * @return A list of Service Mesh Service Meshes. Each element contains the following attributes:
+     * @return (String) The AMS version.
      * 
      */
     private String version;
@@ -31,22 +31,22 @@ public final class GetVersionsVersion {
     private GetVersionsVersion() {}
     /**
      * @return The edition of the ASM instance. Valid values:
-     * - Default: Standard Edition
-     * - Pro: Professional Edition
+     * - `Default`: `Standard` Edition
+     * - `Pro`: Professional Edition
      * 
      */
     public String edition() {
         return this.edition;
     }
     /**
-     * @return The ASM version id. It formats as `&lt;edition&gt;:&lt;version&gt;`.
+     * @return (String) The ASM version id. It formats as `&lt;edition&gt;:&lt;version&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return A list of Service Mesh Service Meshes. Each element contains the following attributes:
+     * @return (String) The AMS version.
      * 
      */
     public String version() {

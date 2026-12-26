@@ -134,7 +134,7 @@ class _ShardingNetworkPrivateAddressState:
                - The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `!#$%^&*()_+-=`.
                - The password must be 8 to 32 characters in length.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the sharded cluster instance.
-        :param pulumi.Input[Sequence[pulumi.Input['ShardingNetworkPrivateAddressNetworkAddressArgs']]] network_addresses: The connection string of the instance.
+        :param pulumi.Input[Sequence[pulumi.Input['ShardingNetworkPrivateAddressNetworkAddressArgs']]] network_addresses: (String) The connection string of the instance.
         :param pulumi.Input[_builtins.str] node_id: The ID of the Shard node or ConfigServer node.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
@@ -196,7 +196,7 @@ class _ShardingNetworkPrivateAddressState:
     @pulumi.getter(name="networkAddresses")
     def network_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShardingNetworkPrivateAddressNetworkAddressArgs']]]]:
         """
-        The connection string of the instance.
+        (String) The connection string of the instance.
         """
         return pulumi.get(self, "network_addresses")
 
@@ -476,7 +476,7 @@ class ShardingNetworkPrivateAddress(pulumi.CustomResource):
                - The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `!#$%^&*()_+-=`.
                - The password must be 8 to 32 characters in length.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the sharded cluster instance.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingNetworkPrivateAddressNetworkAddressArgs', 'ShardingNetworkPrivateAddressNetworkAddressArgsDict', 'outputs.ShardingNetworkPrivateAddressNetworkAddress']]]] network_addresses: The connection string of the instance.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingNetworkPrivateAddressNetworkAddressArgs', 'ShardingNetworkPrivateAddressNetworkAddressArgsDict', 'outputs.ShardingNetworkPrivateAddressNetworkAddress']]]] network_addresses: (String) The connection string of the instance.
         :param pulumi.Input[_builtins.str] node_id: The ID of the Shard node or ConfigServer node.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
         """
@@ -543,7 +543,7 @@ class ShardingNetworkPrivateAddress(pulumi.CustomResource):
     @pulumi.getter(name="networkAddresses")
     def network_addresses(self) -> pulumi.Output[Sequence['outputs.ShardingNetworkPrivateAddressNetworkAddress']]:
         """
-        The connection string of the instance.
+        (String) The connection string of the instance.
         """
         return pulumi.get(self, "network_addresses")
 

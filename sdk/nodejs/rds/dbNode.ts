@@ -125,15 +125,15 @@ export class DbNode extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The ID of the node.
+     * (String) The ID of the node.
      */
     declare public /*out*/ readonly nodeId: pulumi.Output<string>;
     /**
-     * The region ID of the node.
+     * (String) The region ID of the node.
      */
     declare public /*out*/ readonly nodeRegionId: pulumi.Output<string>;
     /**
-     * The role of node.
+     * (String) The role of node.
      */
     declare public /*out*/ readonly nodeRole: pulumi.Output<string>;
     /**
@@ -196,15 +196,15 @@ export interface DbNodeState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the node.
+     * (String) The ID of the node.
      */
     nodeId?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the node.
+     * (String) The region ID of the node.
      */
     nodeRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The role of node.
+     * (String) The role of node.
      */
     nodeRole?: pulumi.Input<string | undefined>;
     /**

@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.Ga
     public partial class CustomRoutingEndpointTrafficPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the GA instance.
+        /// (String) The ID of the GA instance.
         /// </summary>
         [Output("acceleratorId")]
         public Output<string> AcceleratorId { get; private set; } = null!;
@@ -159,13 +159,13 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> Address { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Custom Routing Endpoint Traffic Policy.
+        /// (String) The ID of the Custom Routing Endpoint Traffic Policy.
         /// </summary>
         [Output("customRoutingEndpointTrafficPolicyId")]
         public Output<string> CustomRoutingEndpointTrafficPolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the endpoint group.
+        /// (String) The ID of the endpoint group.
         /// </summary>
         [Output("endpointGroupId")]
         public Output<string> EndpointGroupId { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> EndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the listener.
+        /// (String) The ID of the listener.
         /// </summary>
         [Output("listenerId")]
         public Output<string> ListenerId { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<ImmutableArray<Outputs.CustomRoutingEndpointTrafficPolicyPortRange>> PortRanges { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Custom Routing Endpoint Traffic Policy.
+        /// (String) The status of the Custom Routing Endpoint Traffic Policy.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -273,7 +273,7 @@ namespace Pulumi.AliCloud.Ga
     public sealed class CustomRoutingEndpointTrafficPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the GA instance.
+        /// (String) The ID of the GA instance.
         /// </summary>
         [Input("acceleratorId")]
         public Input<string>? AcceleratorId { get; set; }
@@ -285,13 +285,13 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// The ID of the Custom Routing Endpoint Traffic Policy.
+        /// (String) The ID of the Custom Routing Endpoint Traffic Policy.
         /// </summary>
         [Input("customRoutingEndpointTrafficPolicyId")]
         public Input<string>? CustomRoutingEndpointTrafficPolicyId { get; set; }
 
         /// <summary>
-        /// The ID of the endpoint group.
+        /// (String) The ID of the endpoint group.
         /// </summary>
         [Input("endpointGroupId")]
         public Input<string>? EndpointGroupId { get; set; }
@@ -303,7 +303,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? EndpointId { get; set; }
 
         /// <summary>
-        /// The ID of the listener.
+        /// (String) The ID of the listener.
         /// </summary>
         [Input("listenerId")]
         public Input<string>? ListenerId { get; set; }
@@ -321,7 +321,7 @@ namespace Pulumi.AliCloud.Ga
         }
 
         /// <summary>
-        /// The status of the Custom Routing Endpoint Traffic Policy.
+        /// (String) The status of the Custom Routing Endpoint Traffic Policy.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

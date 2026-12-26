@@ -17,60 +17,7 @@ namespace Pulumi.AliCloud.PolarDB
         /// 
         /// &gt; **NOTE:** Available since v1.66.0+.
         /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @this = AliCloud.PolarDB.GetNodeClasses.Invoke(new()
-        ///     {
-        ///         DbType = "MySQL",
-        ///         DbVersion = "8.0",
-        ///         PayType = "PostPaid",
-        ///         Category = "Normal",
-        ///     });
-        /// 
-        ///     var @default = new AliCloud.Vpc.Network("default", new()
-        ///     {
-        ///         VpcName = "terraform-example",
-        ///         CidrBlock = "172.16.0.0/16",
-        ///     });
-        /// 
-        ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
-        ///     {
-        ///         VpcId = @default.Id,
-        ///         CidrBlock = "172.16.0.0/24",
-        ///         ZoneId = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.ZoneId)),
-        ///         VswitchName = "terraform-example",
-        ///     });
-        /// 
-        ///     var cluster = new AliCloud.PolarDB.Cluster("cluster", new()
-        ///     {
-        ///         DbType = "MySQL",
-        ///         DbVersion = "8.0",
-        ///         PayType = "PostPaid",
-        ///         DbNodeCount = 2,
-        ///         DbNodeClass = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.SupportedEngines[0]?.AvailableResources[0]?.DbNodeClass)),
-        ///         VswitchId = defaultSwitch.Id,
-        ///     });
-        /// 
-        ///     var polardbClustersDs = AliCloud.PolarDB.GetClusters.Invoke(new()
-        ///     {
-        ///         DescriptionRegex = cluster.Id,
-        ///         Status = "Running",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstPolardbClusterId"] = polardbClustersDs.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `ConnectionString` and `Port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
         /// </summary>
         public static Task<GetClustersResult> InvokeAsync(GetClustersArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetClustersResult>("alicloud:polardb/getClusters:getClusters", args ?? new GetClustersArgs(), options.WithDefaults());
@@ -81,60 +28,7 @@ namespace Pulumi.AliCloud.PolarDB
         /// 
         /// &gt; **NOTE:** Available since v1.66.0+.
         /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @this = AliCloud.PolarDB.GetNodeClasses.Invoke(new()
-        ///     {
-        ///         DbType = "MySQL",
-        ///         DbVersion = "8.0",
-        ///         PayType = "PostPaid",
-        ///         Category = "Normal",
-        ///     });
-        /// 
-        ///     var @default = new AliCloud.Vpc.Network("default", new()
-        ///     {
-        ///         VpcName = "terraform-example",
-        ///         CidrBlock = "172.16.0.0/16",
-        ///     });
-        /// 
-        ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
-        ///     {
-        ///         VpcId = @default.Id,
-        ///         CidrBlock = "172.16.0.0/24",
-        ///         ZoneId = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.ZoneId)),
-        ///         VswitchName = "terraform-example",
-        ///     });
-        /// 
-        ///     var cluster = new AliCloud.PolarDB.Cluster("cluster", new()
-        ///     {
-        ///         DbType = "MySQL",
-        ///         DbVersion = "8.0",
-        ///         PayType = "PostPaid",
-        ///         DbNodeCount = 2,
-        ///         DbNodeClass = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.SupportedEngines[0]?.AvailableResources[0]?.DbNodeClass)),
-        ///         VswitchId = defaultSwitch.Id,
-        ///     });
-        /// 
-        ///     var polardbClustersDs = AliCloud.PolarDB.GetClusters.Invoke(new()
-        ///     {
-        ///         DescriptionRegex = cluster.Id,
-        ///         Status = "Running",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstPolardbClusterId"] = polardbClustersDs.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `ConnectionString` and `Port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
         /// </summary>
         public static Output<GetClustersResult> Invoke(GetClustersInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetClustersResult>("alicloud:polardb/getClusters:getClusters", args ?? new GetClustersInvokeArgs(), options.WithDefaults());
@@ -145,60 +39,7 @@ namespace Pulumi.AliCloud.PolarDB
         /// 
         /// &gt; **NOTE:** Available since v1.66.0+.
         /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @this = AliCloud.PolarDB.GetNodeClasses.Invoke(new()
-        ///     {
-        ///         DbType = "MySQL",
-        ///         DbVersion = "8.0",
-        ///         PayType = "PostPaid",
-        ///         Category = "Normal",
-        ///     });
-        /// 
-        ///     var @default = new AliCloud.Vpc.Network("default", new()
-        ///     {
-        ///         VpcName = "terraform-example",
-        ///         CidrBlock = "172.16.0.0/16",
-        ///     });
-        /// 
-        ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
-        ///     {
-        ///         VpcId = @default.Id,
-        ///         CidrBlock = "172.16.0.0/24",
-        ///         ZoneId = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.ZoneId)),
-        ///         VswitchName = "terraform-example",
-        ///     });
-        /// 
-        ///     var cluster = new AliCloud.PolarDB.Cluster("cluster", new()
-        ///     {
-        ///         DbType = "MySQL",
-        ///         DbVersion = "8.0",
-        ///         PayType = "PostPaid",
-        ///         DbNodeCount = 2,
-        ///         DbNodeClass = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.SupportedEngines[0]?.AvailableResources[0]?.DbNodeClass)),
-        ///         VswitchId = defaultSwitch.Id,
-        ///     });
-        /// 
-        ///     var polardbClustersDs = AliCloud.PolarDB.GetClusters.Invoke(new()
-        ///     {
-        ///         DescriptionRegex = cluster.Id,
-        ///         Status = "Running",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["firstPolardbClusterId"] = polardbClustersDs.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `ConnectionString` and `Port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
         /// </summary>
         public static Output<GetClustersResult> Invoke(GetClustersInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetClustersResult>("alicloud:polardb/getClusters:getClusters", args ?? new GetClustersInvokeArgs(), options.WithDefaults());
@@ -208,7 +49,10 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetClustersArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+        /// Database type. If no value is specified, all types are returned. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         [Input("dbType")]
         public string? DbType { get; set; }
@@ -266,7 +110,10 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetClustersInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+        /// Database type. If no value is specified, all types are returned. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
@@ -326,16 +173,19 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetClustersResult
     {
         /// <summary>
-        /// A list of PolarDB clusters. Each element contains the following attributes:
+        /// A list of PolarDB clusters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterResult> Clusters;
         /// <summary>
-        /// Database type. Value options: MySQL, PostgreSQL and Oracle.
+        /// (String) Database type. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         public readonly string? DbType;
         public readonly string? DescriptionRegex;
         /// <summary>
-        /// A list of RDS cluster descriptions.
+        /// (List) A list of RDS cluster descriptions.
         /// </summary>
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
@@ -343,12 +193,12 @@ namespace Pulumi.AliCloud.PolarDB
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of RDS cluster IDs.
+        /// (List) A list of RDS cluster IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// Status of the cluster.
+        /// (String) Status of the cluster.
         /// </summary>
         public readonly string? Status;
         public readonly ImmutableDictionary<string, string>? Tags;

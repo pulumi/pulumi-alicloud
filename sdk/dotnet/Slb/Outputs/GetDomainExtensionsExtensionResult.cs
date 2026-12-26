@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetDomainExtensionsExtensionResult
     {
         /// <summary>
-        /// The domain name.
+        /// (String) The domain name.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The ID of the domain extension.
+        /// (String) The ID of the domain extension.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the certificate used by the domain name.
+        /// (String) The ID of the certificate used by the domain name.
         /// </summary>
         public readonly string ServerCertificateId;
 

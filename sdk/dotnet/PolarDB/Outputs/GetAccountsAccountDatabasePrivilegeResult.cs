@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetAccountsAccountDatabasePrivilegeResult
     {
         /// <summary>
-        /// Account privilege of database
+        /// (String) Account privilege of database
         /// </summary>
         public readonly string AccountPrivilege;
         /// <summary>
-        /// The account owned database name
+        /// (String) The account owned database name
         /// </summary>
         public readonly string DbName;
 

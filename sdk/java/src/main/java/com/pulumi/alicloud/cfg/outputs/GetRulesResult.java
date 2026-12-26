@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRulesResult {
     /**
-     * @return The state of the Config Rule.
+     * @return (String) The state of the Config Rule.
      * 
      * @deprecated Field &#39;config_rule_state&#39; has been deprecated from provider version 1.124.1. New field &#39;status&#39; instead.
      * 
@@ -31,41 +31,41 @@ public final class GetRulesResult {
      */
     private String id;
     /**
-     * @return A list of Config Rule IDs.
+     * @return (List) A list of Config Rule IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Config Rule names.
+     * @return (List) A list of Config Rule names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The risk level of the Config Rule.
+     * @return (Int) The risk level of the Config Rule.
      * 
      */
     private @Nullable Integer riskLevel;
     /**
-     * @return The name of the Config Rule.
+     * @return (String) The name of the Config Rule.
      * 
      */
     private @Nullable String ruleName;
     /**
-     * @return A list of Config Rules. Each element contains the following attributes:
+     * @return A list of Config Rules.
      * 
      */
     private List<GetRulesRule> rules;
     /**
-     * @return (Available since v1.124.1) The status of config rule.
+     * @return (String, Available since v1.124.1) The status of config rule.
      * 
      */
     private @Nullable String status;
 
     private GetRulesResult() {}
     /**
-     * @return The state of the Config Rule.
+     * @return (String) The state of the Config Rule.
      * 
      * @deprecated Field &#39;config_rule_state&#39; has been deprecated from provider version 1.124.1. New field &#39;status&#39; instead.
      * 
@@ -85,7 +85,7 @@ public final class GetRulesResult {
         return this.id;
     }
     /**
-     * @return A list of Config Rule IDs.
+     * @return (List) A list of Config Rule IDs.
      * 
      */
     public List<String> ids() {
@@ -95,7 +95,7 @@ public final class GetRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Config Rule names.
+     * @return (List) A list of Config Rule names.
      * 
      */
     public List<String> names() {
@@ -105,28 +105,28 @@ public final class GetRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The risk level of the Config Rule.
+     * @return (Int) The risk level of the Config Rule.
      * 
      */
     public Optional<Integer> riskLevel() {
         return Optional.ofNullable(this.riskLevel);
     }
     /**
-     * @return The name of the Config Rule.
+     * @return (String) The name of the Config Rule.
      * 
      */
     public Optional<String> ruleName() {
         return Optional.ofNullable(this.ruleName);
     }
     /**
-     * @return A list of Config Rules. Each element contains the following attributes:
+     * @return A list of Config Rules.
      * 
      */
     public List<GetRulesRule> rules() {
         return this.rules;
     }
     /**
-     * @return (Available since v1.124.1) The status of config rule.
+     * @return (String, Available since v1.124.1) The status of config rule.
      * 
      */
     public Optional<String> status() {

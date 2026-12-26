@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Iot
         /// 
         /// For information about IOT and how to use it, see [What is IOT](https://www.alibabacloud.com/help/en/product/30520.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.115.0+
+        /// &gt; **NOTE:** Available since v1.115.0+
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Iot
         /// 
         /// For information about IOT and how to use it, see [What is IOT](https://www.alibabacloud.com/help/en/product/30520.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.115.0+
+        /// &gt; **NOTE:** Available since v1.115.0+
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Iot
         /// 
         /// For information about IOT and how to use it, see [What is IOT](https://www.alibabacloud.com/help/en/product/30520.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.115.0+
+        /// &gt; **NOTE:** Available since v1.115.0+
         /// 
         /// ## Example Usage
         /// 
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.Iot
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

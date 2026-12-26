@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public partial class InstanceMember : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// When the cloud firewall member account was added.&gt; use second-level timestamp format.
+        /// (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -77,7 +77,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> MemberDesc { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the cloud firewall member account.
+        /// (String) The name of the cloud firewall member account.
         /// </summary>
         [Output("memberDisplayName")]
         public Output<string> MemberDisplayName { get; private set; } = null!;
@@ -89,13 +89,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> MemberUid { get; private set; } = null!;
 
         /// <summary>
-        /// The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+        /// (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
         /// </summary>
         [Output("modifyTime")]
         public Output<int> ModifyTime { get; private set; } = null!;
 
         /// <summary>
-        /// The resource attribute field that represents the resource status.
+        /// (String) The resource attribute field that represents the resource status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class InstanceMemberState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When the cloud firewall member account was added.&gt; use second-level timestamp format.
+        /// (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberDesc { get; set; }
 
         /// <summary>
-        /// The name of the cloud firewall member account.
+        /// (String) The name of the cloud firewall member account.
         /// </summary>
         [Input("memberDisplayName")]
         public Input<string>? MemberDisplayName { get; set; }
@@ -191,13 +191,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberUid { get; set; }
 
         /// <summary>
-        /// The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+        /// (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
         /// </summary>
         [Input("modifyTime")]
         public Input<int>? ModifyTime { get; set; }
 
         /// <summary>
-        /// The resource attribute field that represents the resource status.
+        /// (String) The resource attribute field that represents the resource status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

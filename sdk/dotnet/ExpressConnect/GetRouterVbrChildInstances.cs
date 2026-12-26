@@ -352,19 +352,19 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetRouterVbrChildInstancesResult
     {
         /// <summary>
-        /// The ID of the virtual border router instance.
+        /// (String) The ID of the virtual border router instance.
         /// </summary>
         public readonly string? ChildInstanceId;
         /// <summary>
-        /// The region of the child instance.
+        /// (String) The region of the child instance.
         /// </summary>
         public readonly string? ChildInstanceRegionId;
         /// <summary>
-        /// The type of the child instance.
+        /// (String) The type of the child instance.
         /// </summary>
         public readonly string? ChildInstanceType;
         /// <summary>
-        /// The ID of the Express Connect Router instance.
+        /// (String) The ID of the Express Connect Router instance.
         /// </summary>
         public readonly string EcrId;
         /// <summary>
@@ -373,12 +373,12 @@ namespace Pulumi.AliCloud.ExpressConnect
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Vbr Child Instances. Each element contains the following attributes:
+        /// A list of Vbr Child Instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouterVbrChildInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
         /// <summary>
-        /// The deployment status of the associated instance.
+        /// (String) The deployment status of the associated instance.
         /// </summary>
         public readonly string? Status;
 

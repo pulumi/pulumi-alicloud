@@ -13,42 +13,42 @@ import java.util.Objects;
 @CustomType
 public final class GetListenersSlbListener {
     /**
-     * @return Port opened on the backend server to receive requests.
+     * @return (Int) Port opened on the backend server to receive requests.
      * 
      */
     private Integer backendPort;
     /**
-     * @return Peak bandwidth. If the value is set to -1, the listener is not limited by bandwidth.
+     * @return (Int) Peak bandwidth. If the value is set to -1, the listener is not limited by bandwidth.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return ID of the CA certificate (only required when two-way authentication is used). Only available when the protocol is `https`.
+     * @return (String) ID of the CA certificate (only required when two-way authentication is used). Only available when the protocol is `https`.
      * 
      */
     private String caCertificateId;
     /**
-     * @return Cookie configured by the backend server. Only available when the stickySessionType is `server`.
+     * @return (String) Cookie configured by the backend server. Only available when the `stickySessionType` is `server`.
      * 
      */
     private String cookie;
     /**
-     * @return Cookie timeout in seconds. Only available when the stickySessionType is `insert`.
+     * @return (Int) Cookie timeout in seconds. Only available when the `stickySessionType` is `insert`.
      * 
      */
     private Integer cookieTimeout;
     /**
-     * @return The description of slb listener.
+     * @return (String) The description of slb listener.
      * 
      */
     private String description;
     /**
-     * @return Whether to enable https listener support http2 or not. Valid values are `on` and `off`. Default to `on`.
+     * @return (String) Whether to enable https listener support http2 or not. Valid values are `on` and `off`. Default to `on`.
      * 
      */
     private String enableHttp2;
     /**
-     * @return Connection timeout in seconds for the Layer 4 TCP listener. Only available when the protocol is `tcp`.
+     * @return (Int) Connection timeout in seconds for the Layer 4 TCP listener. Only available when the protocol is `tcp`.
      * 
      */
     private Integer establishedTimeout;
@@ -58,72 +58,77 @@ public final class GetListenersSlbListener {
      */
     private Integer frontendPort;
     /**
-     * @return Indicate whether Gzip compression is enabled or not. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether Gzip compression is enabled or not. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     private String gzip;
     /**
-     * @return Indicate whether health check is enabled of not. Possible values are `on` and `off`.
+     * @return (String) Indicate whether health check is enabled of not. Possible values are `on` and `off`.
      * 
      */
     private String healthCheck;
     /**
-     * @return Port used for health check.
+     * @return (Int) Port used for health check.
      * 
      */
     private Integer healthCheckConnectPort;
     /**
-     * @return Amount of time in seconds to wait for the response for a health check.
+     * @return (Int) Amount of time in seconds to wait for the response for a health check.
      * 
      */
     private Integer healthCheckConnectTimeout;
     /**
-     * @return Domain name used for health check. The SLB sends HTTP head requests to the backend server, the domain is useful when the backend server verifies the host field in the requests. Only available when the protocol is `http`, `https` or `tcp` (in this case healthCheckType must be `http`).
+     * @return (String) Domain name used for health check. The SLB sends HTTP head requests to the backend server, the domain is useful when the backend server verifies the host field in the requests. Only available when the protocol is `http`, `https` or `tcp` (in this case `healthCheckType` must be `http`).
      * 
      */
     private String healthCheckDomain;
     /**
-     * @return HTTP status codes indicating that the health check is normal. It can contain several comma-separated values such as &#34;http_2xx,http_3xx&#34;. Only available when the protocol is `http`, `https` or `tcp` (in this case healthCheckType must be `http`).
+     * @return (String) HTTP status codes indicating that the health check is normal. It can contain several comma-separated values such as &#34;`http2xx`,`http3xx`&#34;. Only available when the protocol is `http`, `https` or `tcp` (in this case `healthCheckType` must be `http`).
      * 
      */
     private String healthCheckHttpCode;
     /**
-     * @return Time interval between two consecutive health checks.
+     * @return (Int) Time interval between two consecutive health checks.
      * 
      */
     private Integer healthCheckInterval;
     /**
-     * @return Amount of time in seconds to wait for the response from a health check. If an ECS instance sends no response within the specified timeout period, the health check fails. Only available when the protocol is `http` or `https`.
+     * @return (Int) Amount of time in seconds to wait for the response from a health check. If an ECS instance sends no response within the specified timeout period, the health check fails. Only available when the protocol is `http` or `https`.
      * 
      */
     private Integer healthCheckTimeout;
     /**
-     * @return Health check method. Possible values are `tcp` and `http`. Only available when the protocol is `tcp`.
+     * @return (String) Health check method. Possible values are `tcp` and `http`. Only available when the protocol is `tcp`.
      * 
      */
     private String healthCheckType;
     /**
-     * @return URI used for health check. Only available when the protocol is `http`, `https` or `tcp` (in this case healthCheckType must be `http`).
+     * @return (String) URI used for health check. Only available when the protocol is `http`, `https` or `tcp` (in this case `healthCheckType` must be `http`).
      * 
      */
     private String healthCheckUri;
     /**
-     * @return Number of consecutive successes of health check performed on the same ECS instance (from failure to success).
+     * @return (Int) Number of consecutive successes of health check performed on the same ECS instance (from failure to success).
      * 
      */
     private Integer healthyThreshold;
     /**
-     * @return Timeout of http or https listener established connection idle timeout. Valid value range: [1-60] in seconds. Default to 15.
+     * @return (String, Available since v2.3.0) The listener ID, in the format of `&lt;load_balancer_id&gt;:&lt;protocol&gt;:&lt;frontend_port&gt;`. It is the same as the import ID of `alicloud.slb.Listener`.
+     * 
+     */
+    private String id;
+    /**
+     * @return (Int) Timeout of http or https listener established connection idle timeout. Valid value range: [1-60] in seconds. Default to `15`.
      * 
      */
     private Integer idleTimeout;
     /**
-     * @return ID of the active/standby server group.
+     * @return (String) ID of the active/standby server group.
      * 
      */
     private String masterSlaveServerGroupId;
     /**
-     * @return Timeout value of the TCP connection in seconds. If the value is 0, the session persistence function is disabled. Only available when the protocol is `tcp`.
+     * @return (Int) Timeout value of the TCP connection in seconds. If the value is 0, the session persistence function is disabled. Only available when the protocol is `tcp`.
      * 
      */
     private Integer persistenceTimeout;
@@ -133,134 +138,138 @@ public final class GetListenersSlbListener {
      */
     private String protocol;
     /**
-     * @return Whether to support carrying the client source address to the backend server through the Proxy Protocol. Valid values are `true` and `false`. Default to `false`.
+     * @return (Bool) Whether to support carrying the client source address to the backend server through the Proxy Protocol. Valid values are `true` and `false`. Default to `false`.
      * 
      */
     private Boolean proxyProtocolV2Enabled;
     /**
-     * @return Timeout of http or https listener request (which does not get response from backend) timeout. Valid value range: [1-180] in seconds. Default to 60.
+     * @return (Int) Timeout of http or https listener request (which does not get response from backend) timeout. Valid value range: [1-180] in seconds. Default to `60`.
      * 
      */
     private Integer requestTimeout;
     /**
-     * @return Algorithm used to distribute traffic. Possible values: `wrr` (weighted round robin), `wlc` (weighted least connection) and `rr` (round robin).
+     * @return (String) Algorithm used to distribute traffic. Possible values: `wrr` (weighted round robin), `wlc` (weighted least connection) and `rr` (round robin).
      * 
      */
     private String scheduler;
     /**
-     * @return Security status. Only available when the protocol is `https`.
+     * @return (String) Security status. Only available when the protocol is `https`.
      * 
      */
     private String securityStatus;
+    /**
+     * @return (String) ID of the server certificate. Only available when the protocol is `https`.
+     * 
+     */
     private String serverCertificateId;
     /**
-     * @return ID of the linked VServer group.
+     * @return (String) ID of the linked VServer group.
      * 
      */
     private String serverGroupId;
     /**
-     * @return ID of the server certificate. Only available when the protocol is `https`.
+     * @return (String) ID of the server certificate. Only available when the protocol is `https`.
      * 
      */
     private String sslCertificateId;
     /**
-     * @return Listener status.
+     * @return (String) Listener status.
      * 
      */
     private String status;
     /**
-     * @return Indicate whether session persistence is enabled or not. If enabled, all session requests from the same client are sent to the same backend server. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether session persistence is enabled or not. If enabled, all session requests from the same client are sent to the same backend server. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     private String stickySession;
     /**
-     * @return Method used to handle the cookie. Possible values are `insert` (cookie added to the response) and `server` (cookie set by the backend server). Only available when the protocol is `http` or `https` and stickySession is `on`.
+     * @return (String) Method used to handle the cookie. Possible values are `insert` (cookie added to the response) and `server` (cookie set by the backend server). Only available when the protocol is `http` or `https` and `stickySession` is `on`.
      * 
      */
     private String stickySessionType;
     /**
-     * @return Https listener TLS cipher policy. Valid values are `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`. Default to `tlsCipherPolicy10`.
+     * @return (String) Https listener TLS cipher policy. Valid values are `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`. Default to `tlsCipherPolicy10`.
      * 
      */
     private String tlsCipherPolicy;
     /**
-     * @return Number of consecutive failures of health check performed on the same ECS instance (from success to failure).
+     * @return (Int) Number of consecutive failures of health check performed on the same ECS instance (from success to failure).
      * 
      */
     private Integer unhealthyThreshold;
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For&#34; is added or not; it allows the backend server to know about the user&#39;s IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field &#34;X-Forwarded-For&#34; is added or not; it allows the backend server to know about the user&#39;s IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     private String xForwardedFor;
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For_SLBID&#34; is added or not; it allows the backend server to know about the SLB ID. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field `X-Forwarded-For_SLBID` is added or not; it allows the backend server to know about the SLB ID. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     private String xForwardedForSlbId;
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For_SLBIP&#34; is added or not; it allows the backend server to know about the SLB IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field `X-Forwarded-For_SLBIP` is added or not; it allows the backend server to know about the SLB IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     private String xForwardedForSlbIp;
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For_proto&#34; is added or not; it allows the backend server to know about the user&#39;s protocol. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field `X-Forwarded-For_proto` is added or not; it allows the backend server to know about the user&#39;s protocol. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     private String xForwardedForSlbProto;
 
     private GetListenersSlbListener() {}
     /**
-     * @return Port opened on the backend server to receive requests.
+     * @return (Int) Port opened on the backend server to receive requests.
      * 
      */
     public Integer backendPort() {
         return this.backendPort;
     }
     /**
-     * @return Peak bandwidth. If the value is set to -1, the listener is not limited by bandwidth.
+     * @return (Int) Peak bandwidth. If the value is set to -1, the listener is not limited by bandwidth.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return ID of the CA certificate (only required when two-way authentication is used). Only available when the protocol is `https`.
+     * @return (String) ID of the CA certificate (only required when two-way authentication is used). Only available when the protocol is `https`.
      * 
      */
     public String caCertificateId() {
         return this.caCertificateId;
     }
     /**
-     * @return Cookie configured by the backend server. Only available when the stickySessionType is `server`.
+     * @return (String) Cookie configured by the backend server. Only available when the `stickySessionType` is `server`.
      * 
      */
     public String cookie() {
         return this.cookie;
     }
     /**
-     * @return Cookie timeout in seconds. Only available when the stickySessionType is `insert`.
+     * @return (Int) Cookie timeout in seconds. Only available when the `stickySessionType` is `insert`.
      * 
      */
     public Integer cookieTimeout() {
         return this.cookieTimeout;
     }
     /**
-     * @return The description of slb listener.
+     * @return (String) The description of slb listener.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Whether to enable https listener support http2 or not. Valid values are `on` and `off`. Default to `on`.
+     * @return (String) Whether to enable https listener support http2 or not. Valid values are `on` and `off`. Default to `on`.
      * 
      */
     public String enableHttp2() {
         return this.enableHttp2;
     }
     /**
-     * @return Connection timeout in seconds for the Layer 4 TCP listener. Only available when the protocol is `tcp`.
+     * @return (Int) Connection timeout in seconds for the Layer 4 TCP listener. Only available when the protocol is `tcp`.
      * 
      */
     public Integer establishedTimeout() {
@@ -274,98 +283,105 @@ public final class GetListenersSlbListener {
         return this.frontendPort;
     }
     /**
-     * @return Indicate whether Gzip compression is enabled or not. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether Gzip compression is enabled or not. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     public String gzip() {
         return this.gzip;
     }
     /**
-     * @return Indicate whether health check is enabled of not. Possible values are `on` and `off`.
+     * @return (String) Indicate whether health check is enabled of not. Possible values are `on` and `off`.
      * 
      */
     public String healthCheck() {
         return this.healthCheck;
     }
     /**
-     * @return Port used for health check.
+     * @return (Int) Port used for health check.
      * 
      */
     public Integer healthCheckConnectPort() {
         return this.healthCheckConnectPort;
     }
     /**
-     * @return Amount of time in seconds to wait for the response for a health check.
+     * @return (Int) Amount of time in seconds to wait for the response for a health check.
      * 
      */
     public Integer healthCheckConnectTimeout() {
         return this.healthCheckConnectTimeout;
     }
     /**
-     * @return Domain name used for health check. The SLB sends HTTP head requests to the backend server, the domain is useful when the backend server verifies the host field in the requests. Only available when the protocol is `http`, `https` or `tcp` (in this case healthCheckType must be `http`).
+     * @return (String) Domain name used for health check. The SLB sends HTTP head requests to the backend server, the domain is useful when the backend server verifies the host field in the requests. Only available when the protocol is `http`, `https` or `tcp` (in this case `healthCheckType` must be `http`).
      * 
      */
     public String healthCheckDomain() {
         return this.healthCheckDomain;
     }
     /**
-     * @return HTTP status codes indicating that the health check is normal. It can contain several comma-separated values such as &#34;http_2xx,http_3xx&#34;. Only available when the protocol is `http`, `https` or `tcp` (in this case healthCheckType must be `http`).
+     * @return (String) HTTP status codes indicating that the health check is normal. It can contain several comma-separated values such as &#34;`http2xx`,`http3xx`&#34;. Only available when the protocol is `http`, `https` or `tcp` (in this case `healthCheckType` must be `http`).
      * 
      */
     public String healthCheckHttpCode() {
         return this.healthCheckHttpCode;
     }
     /**
-     * @return Time interval between two consecutive health checks.
+     * @return (Int) Time interval between two consecutive health checks.
      * 
      */
     public Integer healthCheckInterval() {
         return this.healthCheckInterval;
     }
     /**
-     * @return Amount of time in seconds to wait for the response from a health check. If an ECS instance sends no response within the specified timeout period, the health check fails. Only available when the protocol is `http` or `https`.
+     * @return (Int) Amount of time in seconds to wait for the response from a health check. If an ECS instance sends no response within the specified timeout period, the health check fails. Only available when the protocol is `http` or `https`.
      * 
      */
     public Integer healthCheckTimeout() {
         return this.healthCheckTimeout;
     }
     /**
-     * @return Health check method. Possible values are `tcp` and `http`. Only available when the protocol is `tcp`.
+     * @return (String) Health check method. Possible values are `tcp` and `http`. Only available when the protocol is `tcp`.
      * 
      */
     public String healthCheckType() {
         return this.healthCheckType;
     }
     /**
-     * @return URI used for health check. Only available when the protocol is `http`, `https` or `tcp` (in this case healthCheckType must be `http`).
+     * @return (String) URI used for health check. Only available when the protocol is `http`, `https` or `tcp` (in this case `healthCheckType` must be `http`).
      * 
      */
     public String healthCheckUri() {
         return this.healthCheckUri;
     }
     /**
-     * @return Number of consecutive successes of health check performed on the same ECS instance (from failure to success).
+     * @return (Int) Number of consecutive successes of health check performed on the same ECS instance (from failure to success).
      * 
      */
     public Integer healthyThreshold() {
         return this.healthyThreshold;
     }
     /**
-     * @return Timeout of http or https listener established connection idle timeout. Valid value range: [1-60] in seconds. Default to 15.
+     * @return (String, Available since v2.3.0) The listener ID, in the format of `&lt;load_balancer_id&gt;:&lt;protocol&gt;:&lt;frontend_port&gt;`. It is the same as the import ID of `alicloud.slb.Listener`.
+     * 
+     */
+    public String id() {
+        return this.id;
+    }
+    /**
+     * @return (Int) Timeout of http or https listener established connection idle timeout. Valid value range: [1-60] in seconds. Default to `15`.
      * 
      */
     public Integer idleTimeout() {
         return this.idleTimeout;
     }
     /**
-     * @return ID of the active/standby server group.
+     * @return (String) ID of the active/standby server group.
      * 
      */
     public String masterSlaveServerGroupId() {
         return this.masterSlaveServerGroupId;
     }
     /**
-     * @return Timeout value of the TCP connection in seconds. If the value is 0, the session persistence function is disabled. Only available when the protocol is `tcp`.
+     * @return (Int) Timeout value of the TCP connection in seconds. If the value is 0, the session persistence function is disabled. Only available when the protocol is `tcp`.
      * 
      */
     public Integer persistenceTimeout() {
@@ -379,108 +395,112 @@ public final class GetListenersSlbListener {
         return this.protocol;
     }
     /**
-     * @return Whether to support carrying the client source address to the backend server through the Proxy Protocol. Valid values are `true` and `false`. Default to `false`.
+     * @return (Bool) Whether to support carrying the client source address to the backend server through the Proxy Protocol. Valid values are `true` and `false`. Default to `false`.
      * 
      */
     public Boolean proxyProtocolV2Enabled() {
         return this.proxyProtocolV2Enabled;
     }
     /**
-     * @return Timeout of http or https listener request (which does not get response from backend) timeout. Valid value range: [1-180] in seconds. Default to 60.
+     * @return (Int) Timeout of http or https listener request (which does not get response from backend) timeout. Valid value range: [1-180] in seconds. Default to `60`.
      * 
      */
     public Integer requestTimeout() {
         return this.requestTimeout;
     }
     /**
-     * @return Algorithm used to distribute traffic. Possible values: `wrr` (weighted round robin), `wlc` (weighted least connection) and `rr` (round robin).
+     * @return (String) Algorithm used to distribute traffic. Possible values: `wrr` (weighted round robin), `wlc` (weighted least connection) and `rr` (round robin).
      * 
      */
     public String scheduler() {
         return this.scheduler;
     }
     /**
-     * @return Security status. Only available when the protocol is `https`.
+     * @return (String) Security status. Only available when the protocol is `https`.
      * 
      */
     public String securityStatus() {
         return this.securityStatus;
     }
+    /**
+     * @return (String) ID of the server certificate. Only available when the protocol is `https`.
+     * 
+     */
     public String serverCertificateId() {
         return this.serverCertificateId;
     }
     /**
-     * @return ID of the linked VServer group.
+     * @return (String) ID of the linked VServer group.
      * 
      */
     public String serverGroupId() {
         return this.serverGroupId;
     }
     /**
-     * @return ID of the server certificate. Only available when the protocol is `https`.
+     * @return (String) ID of the server certificate. Only available when the protocol is `https`.
      * 
      */
     public String sslCertificateId() {
         return this.sslCertificateId;
     }
     /**
-     * @return Listener status.
+     * @return (String) Listener status.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Indicate whether session persistence is enabled or not. If enabled, all session requests from the same client are sent to the same backend server. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether session persistence is enabled or not. If enabled, all session requests from the same client are sent to the same backend server. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     public String stickySession() {
         return this.stickySession;
     }
     /**
-     * @return Method used to handle the cookie. Possible values are `insert` (cookie added to the response) and `server` (cookie set by the backend server). Only available when the protocol is `http` or `https` and stickySession is `on`.
+     * @return (String) Method used to handle the cookie. Possible values are `insert` (cookie added to the response) and `server` (cookie set by the backend server). Only available when the protocol is `http` or `https` and `stickySession` is `on`.
      * 
      */
     public String stickySessionType() {
         return this.stickySessionType;
     }
     /**
-     * @return Https listener TLS cipher policy. Valid values are `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`. Default to `tlsCipherPolicy10`.
+     * @return (String) Https listener TLS cipher policy. Valid values are `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`. Default to `tlsCipherPolicy10`.
      * 
      */
     public String tlsCipherPolicy() {
         return this.tlsCipherPolicy;
     }
     /**
-     * @return Number of consecutive failures of health check performed on the same ECS instance (from success to failure).
+     * @return (Int) Number of consecutive failures of health check performed on the same ECS instance (from success to failure).
      * 
      */
     public Integer unhealthyThreshold() {
         return this.unhealthyThreshold;
     }
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For&#34; is added or not; it allows the backend server to know about the user&#39;s IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field &#34;X-Forwarded-For&#34; is added or not; it allows the backend server to know about the user&#39;s IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     public String xForwardedFor() {
         return this.xForwardedFor;
     }
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For_SLBID&#34; is added or not; it allows the backend server to know about the SLB ID. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field `X-Forwarded-For_SLBID` is added or not; it allows the backend server to know about the SLB ID. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     public String xForwardedForSlbId() {
         return this.xForwardedForSlbId;
     }
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For_SLBIP&#34; is added or not; it allows the backend server to know about the SLB IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field `X-Forwarded-For_SLBIP` is added or not; it allows the backend server to know about the SLB IP address. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     public String xForwardedForSlbIp() {
         return this.xForwardedForSlbIp;
     }
     /**
-     * @return Indicate whether the HTTP header field &#34;X-Forwarded-For_proto&#34; is added or not; it allows the backend server to know about the user&#39;s protocol. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
+     * @return (String) Indicate whether the HTTP header field `X-Forwarded-For_proto` is added or not; it allows the backend server to know about the user&#39;s protocol. Possible values are `on` and `off`. Only available when the protocol is `http` or `https`.
      * 
      */
     public String xForwardedForSlbProto() {
@@ -516,6 +536,7 @@ public final class GetListenersSlbListener {
         private String healthCheckType;
         private String healthCheckUri;
         private Integer healthyThreshold;
+        private String id;
         private Integer idleTimeout;
         private String masterSlaveServerGroupId;
         private Integer persistenceTimeout;
@@ -559,6 +580,7 @@ public final class GetListenersSlbListener {
     	      this.healthCheckType = defaults.healthCheckType;
     	      this.healthCheckUri = defaults.healthCheckUri;
     	      this.healthyThreshold = defaults.healthyThreshold;
+    	      this.id = defaults.id;
     	      this.idleTimeout = defaults.idleTimeout;
     	      this.masterSlaveServerGroupId = defaults.masterSlaveServerGroupId;
     	      this.persistenceTimeout = defaults.persistenceTimeout;
@@ -739,6 +761,14 @@ public final class GetListenersSlbListener {
               throw new MissingRequiredPropertyException("GetListenersSlbListener", "healthyThreshold");
             }
             this.healthyThreshold = healthyThreshold;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder id(String id) {
+            if (id == null) {
+              throw new MissingRequiredPropertyException("GetListenersSlbListener", "id");
+            }
+            this.id = id;
             return this;
         }
         @CustomType.Setter
@@ -923,6 +953,7 @@ public final class GetListenersSlbListener {
             _resultValue.healthCheckType = healthCheckType;
             _resultValue.healthCheckUri = healthCheckUri;
             _resultValue.healthyThreshold = healthyThreshold;
+            _resultValue.id = id;
             _resultValue.idleTimeout = idleTimeout;
             _resultValue.masterSlaveServerGroupId = masterSlaveServerGroupId;
             _resultValue.persistenceTimeout = persistenceTimeout;

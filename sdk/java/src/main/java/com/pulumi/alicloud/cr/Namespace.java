@@ -15,7 +15,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+ * &gt; **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in the future. Please use `alicloud.cs.RegistryEnterpriseNamespace` instead.
  * 
  * This resource will help you to manager Container Registry namespaces, see [What is Namespace](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createnamespace).
  * 
@@ -97,14 +97,14 @@ public class Namespace extends com.pulumi.resources.CustomResource {
         return this.autoCreate;
     }
     /**
-     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
      * 
      */
     @Export(name="defaultVisibility", refs={String.class}, tree="[0]")
     private Output<String> defaultVisibility;
 
     /**
-     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
      * 
      */
     public Output<String> defaultVisibility() {

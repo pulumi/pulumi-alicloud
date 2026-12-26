@@ -20,10 +20,22 @@ public final class GetKeyPairsResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The Private Key of the Fingerprint.
+     * 
+     */
     private @Nullable String keyPairFingerPrint;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Key Pair names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Ecp Key Pairs.
+     * 
+     */
     private List<GetKeyPairsPair> pairs;
 
     private GetKeyPairsResult() {}
@@ -37,18 +49,30 @@ public final class GetKeyPairsResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The Private Key of the Fingerprint.
+     * 
+     */
     public Optional<String> keyPairFingerPrint() {
         return Optional.ofNullable(this.keyPairFingerPrint);
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Key Pair names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Ecp Key Pairs.
+     * 
+     */
     public List<GetKeyPairsPair> pairs() {
         return this.pairs;
     }

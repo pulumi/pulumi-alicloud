@@ -8,7 +8,9 @@ import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2DatasourceConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -85,14 +87,14 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The alert content template.
+     * The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      * 
      */
     @Import(name="contentTemplate")
     private @Nullable Output<String> contentTemplate;
 
     /**
-     * @return The alert content template.
+     * @return The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      * 
      */
     public Optional<Output<String>> contentTemplate() {
@@ -175,6 +177,21 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Observable resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    @Import(name="observeResourceConfig")
+    private @Nullable Output<AlertRuleV2ObserveResourceConfigArgs> observeResourceConfig;
+
+    /**
+     * @return Observable resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    public Optional<Output<AlertRuleV2ObserveResourceConfigArgs>> observeResourceConfig() {
+        return Optional.ofNullable(this.observeResourceConfig);
+    }
+
+    /**
      * Unified query configuration. See `queryConfig` below.
      * 
      */
@@ -187,6 +204,21 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<AlertRuleV2QueryConfigArgs>> queryConfig() {
         return Optional.ofNullable(this.queryConfig);
+    }
+
+    /**
+     * RCA configuration. See `rcaConfig` below.
+     * 
+     */
+    @Import(name="rcaConfig")
+    private @Nullable Output<AlertRuleV2RcaConfigArgs> rcaConfig;
+
+    /**
+     * @return RCA configuration. See `rcaConfig` below.
+     * 
+     */
+    public Optional<Output<AlertRuleV2RcaConfigArgs>> rcaConfig() {
+        return Optional.ofNullable(this.rcaConfig);
     }
 
     /**
@@ -205,14 +237,14 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Workspace.
+     * Workspace. The example creates and references a CloudMonitor workspace.
      * 
      */
     @Import(name="workspace")
     private @Nullable Output<String> workspace;
 
     /**
-     * @return Workspace.
+     * @return Workspace. The example creates and references a CloudMonitor workspace.
      * 
      */
     public Optional<Output<String>> workspace() {
@@ -232,7 +264,9 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
         this.enabled = $.enabled;
         this.labels = $.labels;
         this.notifyConfig = $.notifyConfig;
+        this.observeResourceConfig = $.observeResourceConfig;
         this.queryConfig = $.queryConfig;
+        this.rcaConfig = $.rcaConfig;
         this.scheduleConfig = $.scheduleConfig;
         this.workspace = $.workspace;
     }
@@ -340,7 +374,7 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentTemplate The alert content template.
+         * @param contentTemplate The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
          * 
          * @return builder
          * 
@@ -351,7 +385,7 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentTemplate The alert content template.
+         * @param contentTemplate The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
          * 
          * @return builder
          * 
@@ -466,6 +500,27 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param observeResourceConfig Observable resource configuration. See `observeResourceConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder observeResourceConfig(@Nullable Output<AlertRuleV2ObserveResourceConfigArgs> observeResourceConfig) {
+            $.observeResourceConfig = observeResourceConfig;
+            return this;
+        }
+
+        /**
+         * @param observeResourceConfig Observable resource configuration. See `observeResourceConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs observeResourceConfig) {
+            return observeResourceConfig(Output.of(observeResourceConfig));
+        }
+
+        /**
          * @param queryConfig Unified query configuration. See `queryConfig` below.
          * 
          * @return builder
@@ -484,6 +539,27 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
          */
         public Builder queryConfig(AlertRuleV2QueryConfigArgs queryConfig) {
             return queryConfig(Output.of(queryConfig));
+        }
+
+        /**
+         * @param rcaConfig RCA configuration. See `rcaConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rcaConfig(@Nullable Output<AlertRuleV2RcaConfigArgs> rcaConfig) {
+            $.rcaConfig = rcaConfig;
+            return this;
+        }
+
+        /**
+         * @param rcaConfig RCA configuration. See `rcaConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rcaConfig(AlertRuleV2RcaConfigArgs rcaConfig) {
+            return rcaConfig(Output.of(rcaConfig));
         }
 
         /**
@@ -508,7 +584,7 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspace Workspace.
+         * @param workspace Workspace. The example creates and references a CloudMonitor workspace.
          * 
          * @return builder
          * 
@@ -519,7 +595,7 @@ public final class AlertRuleV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspace Workspace.
+         * @param workspace Workspace. The example creates and references a CloudMonitor workspace.
          * 
          * @return builder
          * 

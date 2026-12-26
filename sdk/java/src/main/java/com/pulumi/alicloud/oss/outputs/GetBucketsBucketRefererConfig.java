@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketRefererConfig {
     /**
-     * @return Indicate whether the access request referer field can be empty.
+     * @return (Bool) Indicate whether the access request referer field can be empty.
      * 
      */
     private Boolean allowEmpty;
     /**
-     * @return Referer access whitelist.
+     * @return (List) Referer access whitelist.
      * 
      */
     private List<String> referers;
 
     private GetBucketsBucketRefererConfig() {}
     /**
-     * @return Indicate whether the access request referer field can be empty.
+     * @return (Bool) Indicate whether the access request referer field can be empty.
      * 
      */
     public Boolean allowEmpty() {
         return this.allowEmpty;
     }
     /**
-     * @return Referer access whitelist.
+     * @return (List) Referer access whitelist.
      * 
      */
     public List<String> referers() {

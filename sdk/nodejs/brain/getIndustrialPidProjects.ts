@@ -77,20 +77,20 @@ export interface GetIndustrialPidProjectsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Pid Project names.
+     * (List) A list of Pid Project names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of Pid Organization.
+     * (String) The ID of Pid Organization.
      */
     readonly pidOrganizationId?: string;
     /**
-     * The name of Pid Project.
+     * (String) The name of Pid Project.
      */
     readonly pidProjectName?: string;
     /**
-     * A list of Brain Industrial Pid Projects. Each element contains the following attributes:
+     * A list of Brain Industrial Pid Projects.
      */
     readonly projects: outputs.brain.GetIndustrialPidProjectsProject[];
 }

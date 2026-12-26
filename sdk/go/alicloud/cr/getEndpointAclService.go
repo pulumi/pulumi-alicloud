@@ -65,7 +65,7 @@ type GetEndpointAclServiceArgs struct {
 	EndpointType string `pulumi:"endpointType"`
 	// The ID of the CR Instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The ModuleName. Valid values: `Registry`.
+	// The ModuleName. Valid values: `Chart`, `Registry`.
 	//
 	// > **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
 	//
@@ -81,7 +81,7 @@ type GetEndpointAclServiceResult struct {
 	Id         string  `pulumi:"id"`
 	InstanceId string  `pulumi:"instanceId"`
 	ModuleName *string `pulumi:"moduleName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -98,7 +98,7 @@ type GetEndpointAclServiceOutputArgs struct {
 	EndpointType pulumi.StringInput `pulumi:"endpointType"`
 	// The ID of the CR Instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The ModuleName. Valid values: `Registry`.
+	// The ModuleName. Valid values: `Chart`, `Registry`.
 	//
 	// > **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
 	//
@@ -146,7 +146,7 @@ func (o GetEndpointAclServiceResultOutput) ModuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEndpointAclServiceResult) *string { return v.ModuleName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetEndpointAclServiceResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointAclServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }

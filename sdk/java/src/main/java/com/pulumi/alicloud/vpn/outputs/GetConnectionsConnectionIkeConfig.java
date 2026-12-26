@@ -13,110 +13,110 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConnectionsConnectionIkeConfig {
     /**
-     * @return IKE auth Algorithm.
+     * @return (String) IKE auth Algorithm.
      * 
      */
     private @Nullable String ikeAuthAlg;
     /**
-     * @return IKE encript algorithm.
+     * @return (String) IKE encript algorithm.
      * 
      */
     private @Nullable String ikeEncAlg;
     /**
-     * @return IKE lifetime.
+     * @return (Int) IKE lifetime.
      * 
      */
     private @Nullable Integer ikeLifetime;
     /**
-     * @return The identification of the VPN gateway.
+     * @return (Optional, String) The identification of the VPN gateway.
      * 
      */
     private @Nullable String ikeLocalId;
     /**
-     * @return IKE Mode.
+     * @return (String) IKE Mode.
      * 
      */
     private @Nullable String ikeMode;
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     private @Nullable String ikePfs;
     /**
-     * @return The identification of the customer gateway.
+     * @return (Optional, String) The identification of the customer gateway.
      * 
      */
     private @Nullable String ikeRemoteId;
     /**
-     * @return IKE Version.
+     * @return (String) IKE Version.
      * 
      */
     private @Nullable String ikeVersion;
     /**
-     * @return Preshared secret key.
+     * @return (String) Preshared secret key.
      * 
      */
     private @Nullable String psk;
 
     private GetConnectionsConnectionIkeConfig() {}
     /**
-     * @return IKE auth Algorithm.
+     * @return (String) IKE auth Algorithm.
      * 
      */
     public Optional<String> ikeAuthAlg() {
         return Optional.ofNullable(this.ikeAuthAlg);
     }
     /**
-     * @return IKE encript algorithm.
+     * @return (String) IKE encript algorithm.
      * 
      */
     public Optional<String> ikeEncAlg() {
         return Optional.ofNullable(this.ikeEncAlg);
     }
     /**
-     * @return IKE lifetime.
+     * @return (Int) IKE lifetime.
      * 
      */
     public Optional<Integer> ikeLifetime() {
         return Optional.ofNullable(this.ikeLifetime);
     }
     /**
-     * @return The identification of the VPN gateway.
+     * @return (Optional, String) The identification of the VPN gateway.
      * 
      */
     public Optional<String> ikeLocalId() {
         return Optional.ofNullable(this.ikeLocalId);
     }
     /**
-     * @return IKE Mode.
+     * @return (String) IKE Mode.
      * 
      */
     public Optional<String> ikeMode() {
         return Optional.ofNullable(this.ikeMode);
     }
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     public Optional<String> ikePfs() {
         return Optional.ofNullable(this.ikePfs);
     }
     /**
-     * @return The identification of the customer gateway.
+     * @return (Optional, String) The identification of the customer gateway.
      * 
      */
     public Optional<String> ikeRemoteId() {
         return Optional.ofNullable(this.ikeRemoteId);
     }
     /**
-     * @return IKE Version.
+     * @return (String) IKE Version.
      * 
      */
     public Optional<String> ikeVersion() {
         return Optional.ofNullable(this.ikeVersion);
     }
     /**
-     * @return Preshared secret key.
+     * @return (String) Preshared secret key.
      * 
      */
     public Optional<String> psk() {

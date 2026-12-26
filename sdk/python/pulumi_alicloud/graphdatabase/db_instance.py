@@ -233,7 +233,7 @@ class _DbInstanceState:
         """
         Input properties used for looking up and filtering DbInstance resources.
 
-        :param pulumi.Input[_builtins.str] connection_string: (Available in 1.196.0+)  The connection string of the instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available in 1.196.0+)  The connection string of the instance.
         :param pulumi.Input[_builtins.str] db_instance_category: The category of the db instance. Valid values: `HA`, `SINGLE`(Available in 1.173.0+).
         :param pulumi.Input[_builtins.str] db_instance_description: According to the practical example or notes.
         :param pulumi.Input[Sequence[pulumi.Input['DbInstanceDbInstanceIpArrayArgs']]] db_instance_ip_arrays: IP ADDRESS whitelist for the instance group list. See `db_instance_ip_array` below.
@@ -243,8 +243,8 @@ class _DbInstanceState:
         :param pulumi.Input[_builtins.int] db_node_storage: Instance storage space, which is measured in GB.
         :param pulumi.Input[_builtins.str] db_version: Kernel Version. Valid values: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
         :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource. Valid values: `PayAsYouGo`.
-        :param pulumi.Input[_builtins.str] port: (Available in 1.196.0+) The connection port of the instance.
-        :param pulumi.Input[_builtins.str] status: Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+        :param pulumi.Input[_builtins.str] port: (String, Available in 1.196.0+) The connection port of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
         :param pulumi.Input[_builtins.str] vpc_id: ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching vswitch to instance.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the resource.
@@ -284,7 +284,7 @@ class _DbInstanceState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available in 1.196.0+)  The connection string of the instance.
+        (String, Available in 1.196.0+)  The connection string of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -404,7 +404,7 @@ class _DbInstanceState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available in 1.196.0+) The connection port of the instance.
+        (String, Available in 1.196.0+) The connection port of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -416,7 +416,7 @@ class _DbInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+        (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
         """
         return pulumi.get(self, "status")
 
@@ -680,7 +680,7 @@ class DbInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_string: (Available in 1.196.0+)  The connection string of the instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available in 1.196.0+)  The connection string of the instance.
         :param pulumi.Input[_builtins.str] db_instance_category: The category of the db instance. Valid values: `HA`, `SINGLE`(Available in 1.173.0+).
         :param pulumi.Input[_builtins.str] db_instance_description: According to the practical example or notes.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceDbInstanceIpArrayArgs', 'DbInstanceDbInstanceIpArrayArgsDict', 'outputs.DbInstanceDbInstanceIpArray']]]] db_instance_ip_arrays: IP ADDRESS whitelist for the instance group list. See `db_instance_ip_array` below.
@@ -690,8 +690,8 @@ class DbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] db_node_storage: Instance storage space, which is measured in GB.
         :param pulumi.Input[_builtins.str] db_version: Kernel Version. Valid values: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
         :param pulumi.Input[_builtins.str] payment_type: The paymen type of the resource. Valid values: `PayAsYouGo`.
-        :param pulumi.Input[_builtins.str] port: (Available in 1.196.0+) The connection port of the instance.
-        :param pulumi.Input[_builtins.str] status: Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+        :param pulumi.Input[_builtins.str] port: (String, Available in 1.196.0+) The connection port of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
         :param pulumi.Input[_builtins.str] vpc_id: ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of attaching vswitch to instance.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the resource.
@@ -757,7 +757,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available in 1.196.0+)  The connection string of the instance.
+        (String, Available in 1.196.0+)  The connection string of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -837,7 +837,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available in 1.196.0+) The connection port of the instance.
+        (String, Available in 1.196.0+) The connection port of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -845,7 +845,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+        (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
         """
         return pulumi.get(self, "status")
 

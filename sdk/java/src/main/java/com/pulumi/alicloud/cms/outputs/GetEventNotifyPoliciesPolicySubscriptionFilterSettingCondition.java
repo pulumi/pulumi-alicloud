@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicySubscriptionFilterSettingCondition {
     /**
-     * @return The filter field.
+     * @return (String) The filter field.
      * 
      */
     private String field;
     /**
-     * @return The filter operator.
+     * @return (String) The filter operator.
      * 
      */
     private String op;
     /**
-     * @return The filter value.
+     * @return (String) The filter value.
      * 
      */
     private String value;
 
     private GetEventNotifyPoliciesPolicySubscriptionFilterSettingCondition() {}
     /**
-     * @return The filter field.
+     * @return (String) The filter field.
      * 
      */
     public String field() {
         return this.field;
     }
     /**
-     * @return The filter operator.
+     * @return (String) The filter operator.
      * 
      */
     public String op() {
         return this.op;
     }
     /**
-     * @return The filter value.
+     * @return (String) The filter value.
      * 
      */
     public String value() {

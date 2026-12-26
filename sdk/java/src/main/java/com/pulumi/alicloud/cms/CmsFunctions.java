@@ -8,8 +8,14 @@ import com.pulumi.alicloud.cms.inputs.GetAlarmContactGroupsArgs;
 import com.pulumi.alicloud.cms.inputs.GetAlarmContactGroupsPlainArgs;
 import com.pulumi.alicloud.cms.inputs.GetAlarmContactsArgs;
 import com.pulumi.alicloud.cms.inputs.GetAlarmContactsPlainArgs;
+import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsPlainArgs;
 import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
 import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2PlainArgs;
+import com.pulumi.alicloud.cms.inputs.GetContactGroupsArgs;
+import com.pulumi.alicloud.cms.inputs.GetContactGroupsPlainArgs;
+import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+import com.pulumi.alicloud.cms.inputs.GetContactsPlainArgs;
 import com.pulumi.alicloud.cms.inputs.GetDatasetsArgs;
 import com.pulumi.alicloud.cms.inputs.GetDatasetsPlainArgs;
 import com.pulumi.alicloud.cms.inputs.GetDynamicTagGroupsArgs;
@@ -26,6 +32,8 @@ import com.pulumi.alicloud.cms.inputs.GetHybridMonitorFcTasksArgs;
 import com.pulumi.alicloud.cms.inputs.GetHybridMonitorFcTasksPlainArgs;
 import com.pulumi.alicloud.cms.inputs.GetHybridMonitorSlsTasksArgs;
 import com.pulumi.alicloud.cms.inputs.GetHybridMonitorSlsTasksPlainArgs;
+import com.pulumi.alicloud.cms.inputs.GetMetricListArgs;
+import com.pulumi.alicloud.cms.inputs.GetMetricListPlainArgs;
 import com.pulumi.alicloud.cms.inputs.GetMetricRuleBlackListsArgs;
 import com.pulumi.alicloud.cms.inputs.GetMetricRuleBlackListsPlainArgs;
 import com.pulumi.alicloud.cms.inputs.GetMetricRuleTemplatesArgs;
@@ -44,7 +52,10 @@ import com.pulumi.alicloud.cms.inputs.GetSlsGroupsArgs;
 import com.pulumi.alicloud.cms.inputs.GetSlsGroupsPlainArgs;
 import com.pulumi.alicloud.cms.outputs.GetAlarmContactGroupsResult;
 import com.pulumi.alicloud.cms.outputs.GetAlarmContactsResult;
+import com.pulumi.alicloud.cms.outputs.GetAlertMetricGroupsResult;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2Result;
+import com.pulumi.alicloud.cms.outputs.GetContactGroupsResult;
+import com.pulumi.alicloud.cms.outputs.GetContactsResult;
 import com.pulumi.alicloud.cms.outputs.GetDatasetsResult;
 import com.pulumi.alicloud.cms.outputs.GetDynamicTagGroupsResult;
 import com.pulumi.alicloud.cms.outputs.GetEventNotifyPoliciesResult;
@@ -53,6 +64,7 @@ import com.pulumi.alicloud.cms.outputs.GetGroupMetricRulesResult;
 import com.pulumi.alicloud.cms.outputs.GetHybridMonitorDatasResult;
 import com.pulumi.alicloud.cms.outputs.GetHybridMonitorFcTasksResult;
 import com.pulumi.alicloud.cms.outputs.GetHybridMonitorSlsTasksResult;
+import com.pulumi.alicloud.cms.outputs.GetMetricListResult;
 import com.pulumi.alicloud.cms.outputs.GetMetricRuleBlackListsResult;
 import com.pulumi.alicloud.cms.outputs.GetMetricRuleTemplatesResult;
 import com.pulumi.alicloud.cms.outputs.GetMonitorGroupInstancesResult;
@@ -72,7 +84,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the CMS Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.101.0+.
+     * &gt; **NOTE:** Available since v1.101.0+.
      * 
      * ## Example Usage
      * 
@@ -116,7 +128,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the CMS Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.101.0+.
+     * &gt; **NOTE:** Available since v1.101.0+.
      * 
      * ## Example Usage
      * 
@@ -160,7 +172,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the CMS Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.101.0+.
+     * &gt; **NOTE:** Available since v1.101.0+.
      * 
      * ## Example Usage
      * 
@@ -204,7 +216,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the CMS Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.101.0+.
+     * &gt; **NOTE:** Available since v1.101.0+.
      * 
      * ## Example Usage
      * 
@@ -248,7 +260,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the CMS Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.101.0+.
+     * &gt; **NOTE:** Available since v1.101.0+.
      * 
      * ## Example Usage
      * 
@@ -292,7 +304,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the CMS Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.101.0+.
+     * &gt; **NOTE:** Available since v1.101.0+.
      * 
      * ## Example Usage
      * 
@@ -336,7 +348,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the CMS Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.101.0+.
+     * &gt; **NOTE:** Available since v1.101.0+.
      * 
      * ## Example Usage
      * 
@@ -380,7 +392,7 @@ public final class CmsFunctions {
     /**
      * Provides a list of alarm contact owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in v1.99.0+.
+     * &gt; **NOTE:** Available since v1.99.0+.
      * 
      * ## Example Usage
      * 
@@ -425,7 +437,7 @@ public final class CmsFunctions {
     /**
      * Provides a list of alarm contact owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in v1.99.0+.
+     * &gt; **NOTE:** Available since v1.99.0+.
      * 
      * ## Example Usage
      * 
@@ -470,7 +482,7 @@ public final class CmsFunctions {
     /**
      * Provides a list of alarm contact owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in v1.99.0+.
+     * &gt; **NOTE:** Available since v1.99.0+.
      * 
      * ## Example Usage
      * 
@@ -515,7 +527,7 @@ public final class CmsFunctions {
     /**
      * Provides a list of alarm contact owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in v1.99.0+.
+     * &gt; **NOTE:** Available since v1.99.0+.
      * 
      * ## Example Usage
      * 
@@ -560,7 +572,7 @@ public final class CmsFunctions {
     /**
      * Provides a list of alarm contact owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in v1.99.0+.
+     * &gt; **NOTE:** Available since v1.99.0+.
      * 
      * ## Example Usage
      * 
@@ -605,7 +617,7 @@ public final class CmsFunctions {
     /**
      * Provides a list of alarm contact owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in v1.99.0+.
+     * &gt; **NOTE:** Available since v1.99.0+.
      * 
      * ## Example Usage
      * 
@@ -650,7 +662,7 @@ public final class CmsFunctions {
     /**
      * Provides a list of alarm contact owned by an Alibaba Cloud account.
      * 
-     * &gt; **NOTE:** Available in v1.99.0+.
+     * &gt; **NOTE:** Available since v1.99.0+.
      * 
      * ## Example Usage
      * 
@@ -693,6 +705,307 @@ public final class CmsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cms/getAlarmContacts:getAlarmContacts", TypeShape.of(GetAlarmContactsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Alert Metric Groups available in the current region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = CmsFunctions.getAlertMetricGroups(GetAlertMetricGroupsArgs.builder()
+     *             .includeDetails(true)
+     *             .build());
+     * 
+     *         ctx.export("alicloudCmsAlertMetricGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAlertMetricGroupsResult> getAlertMetricGroups() {
+        return getAlertMetricGroups(GetAlertMetricGroupsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Alert Metric Groups available in the current region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = CmsFunctions.getAlertMetricGroups(GetAlertMetricGroupsArgs.builder()
+     *             .includeDetails(true)
+     *             .build());
+     * 
+     *         ctx.export("alicloudCmsAlertMetricGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAlertMetricGroupsResult> getAlertMetricGroupsPlain() {
+        return getAlertMetricGroupsPlain(GetAlertMetricGroupsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Alert Metric Groups available in the current region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = CmsFunctions.getAlertMetricGroups(GetAlertMetricGroupsArgs.builder()
+     *             .includeDetails(true)
+     *             .build());
+     * 
+     *         ctx.export("alicloudCmsAlertMetricGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAlertMetricGroupsResult> getAlertMetricGroups(GetAlertMetricGroupsArgs args) {
+        return getAlertMetricGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Alert Metric Groups available in the current region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = CmsFunctions.getAlertMetricGroups(GetAlertMetricGroupsArgs.builder()
+     *             .includeDetails(true)
+     *             .build());
+     * 
+     *         ctx.export("alicloudCmsAlertMetricGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAlertMetricGroupsResult> getAlertMetricGroupsPlain(GetAlertMetricGroupsPlainArgs args) {
+        return getAlertMetricGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Alert Metric Groups available in the current region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = CmsFunctions.getAlertMetricGroups(GetAlertMetricGroupsArgs.builder()
+     *             .includeDetails(true)
+     *             .build());
+     * 
+     *         ctx.export("alicloudCmsAlertMetricGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAlertMetricGroupsResult> getAlertMetricGroups(GetAlertMetricGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getAlertMetricGroups:getAlertMetricGroups", TypeShape.of(GetAlertMetricGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Alert Metric Groups available in the current region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = CmsFunctions.getAlertMetricGroups(GetAlertMetricGroupsArgs.builder()
+     *             .includeDetails(true)
+     *             .build());
+     * 
+     *         ctx.export("alicloudCmsAlertMetricGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAlertMetricGroupsResult> getAlertMetricGroups(GetAlertMetricGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getAlertMetricGroups:getAlertMetricGroups", TypeShape.of(GetAlertMetricGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Alert Metric Groups available in the current region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetAlertMetricGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = CmsFunctions.getAlertMetricGroups(GetAlertMetricGroupsArgs.builder()
+     *             .includeDetails(true)
+     *             .build());
+     * 
+     *         ctx.export("alicloudCmsAlertMetricGroupIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAlertMetricGroupsResult> getAlertMetricGroupsPlain(GetAlertMetricGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:cms/getAlertMetricGroups:getAlertMetricGroups", TypeShape.of(GetAlertMetricGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides Cms Alert Rule V2 available to the user.[What is Alert Rule V2](https://next.api.alibabacloud.com/document/Cms/2024-03-30/ManageAlertRules)
      * 
      * &gt; **NOTE:** Available since v1.285.0.
@@ -706,6 +1019,10 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.cms.Workspace;
+     * import com.pulumi.alicloud.cms.WorkspaceArgs;
      * import com.pulumi.alicloud.cms.AlertRuleV2;
      * import com.pulumi.alicloud.cms.AlertRuleV2Args;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -714,9 +1031,9 @@ public final class CmsFunctions {
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
      * import com.pulumi.alicloud.cms.CmsFunctions;
      * import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
      * import java.util.ArrayList;
@@ -733,7 +1050,16 @@ public final class CmsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var name = config.get("name").orElse("tf-cms-alert-v2-d");
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("%s-sls", name))
+     *             .build());
+     * 
+     *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+     *             .workspaceName(name)
+     *             .slsProject(defaultProject.projectName())
+     *             .build());
+     * 
      *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
      *             .contentTemplate("umodel test alert on ${metric}")
      *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
@@ -750,10 +1076,12 @@ public final class CmsFunctions {
      *                 .enabled(false)
      *                 .build())
      *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
-     *                 .entityType("instance")
+     *                 .entityType("apm.service")
      *                 .type("UMODEL_METRICSET_QUERY")
-     *                 .entityDomain("ecs")
-     *                 .metric("CPUUtilization")
+     *                 .entityDomain("apm")
+     *                 .metric("request_count")
+     *                 .windowSecs(60)
+     *                 .aggregate("AVG")
      *                 .labelFilters(                
      *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
      *                         .operator("=")
@@ -765,23 +1093,25 @@ public final class CmsFunctions {
      *                         .value("production")
      *                         .name("env")
      *                         .build())
-     *                 .metricSet("acs_ecs_dashboard")
+     *                 .metricSet("apm.metric.apm.service")
      *                 .build())
-     *             .displayName("regression-umodel-10")
+     *             .displayName(name)
      *             .enabled(true)
-     *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
-     *                 .type("DIRECT_NOTIFY")
-     *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
-     *                     .type("GROUP")
-     *                     .identifiers("regression-test")
-     *                     .build())
-     *                 .build())
+     *             .workspace(defaultWorkspace.id())
      *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
      *                 .operator("GT")
      *                 .type("UMODEL_METRICSET_CONDITION")
      *                 .severity("CRITICAL")
      *                 .durationSecs(60)
      *                 .threshold(90.0)
+     *                 .build())
+     *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+     *                 .relationType("ALL")
+     *                 .resources()
+     *                 .build())
+     *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+     *                 .enableRca(false)
+     *                 .digitalEmployeeName("employee-a")
      *                 .build())
      *             .build());
      * 
@@ -813,6 +1143,10 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.cms.Workspace;
+     * import com.pulumi.alicloud.cms.WorkspaceArgs;
      * import com.pulumi.alicloud.cms.AlertRuleV2;
      * import com.pulumi.alicloud.cms.AlertRuleV2Args;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -821,9 +1155,9 @@ public final class CmsFunctions {
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
      * import com.pulumi.alicloud.cms.CmsFunctions;
      * import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
      * import java.util.ArrayList;
@@ -840,7 +1174,16 @@ public final class CmsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var name = config.get("name").orElse("tf-cms-alert-v2-d");
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("%s-sls", name))
+     *             .build());
+     * 
+     *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+     *             .workspaceName(name)
+     *             .slsProject(defaultProject.projectName())
+     *             .build());
+     * 
      *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
      *             .contentTemplate("umodel test alert on ${metric}")
      *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
@@ -857,10 +1200,12 @@ public final class CmsFunctions {
      *                 .enabled(false)
      *                 .build())
      *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
-     *                 .entityType("instance")
+     *                 .entityType("apm.service")
      *                 .type("UMODEL_METRICSET_QUERY")
-     *                 .entityDomain("ecs")
-     *                 .metric("CPUUtilization")
+     *                 .entityDomain("apm")
+     *                 .metric("request_count")
+     *                 .windowSecs(60)
+     *                 .aggregate("AVG")
      *                 .labelFilters(                
      *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
      *                         .operator("=")
@@ -872,23 +1217,25 @@ public final class CmsFunctions {
      *                         .value("production")
      *                         .name("env")
      *                         .build())
-     *                 .metricSet("acs_ecs_dashboard")
+     *                 .metricSet("apm.metric.apm.service")
      *                 .build())
-     *             .displayName("regression-umodel-10")
+     *             .displayName(name)
      *             .enabled(true)
-     *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
-     *                 .type("DIRECT_NOTIFY")
-     *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
-     *                     .type("GROUP")
-     *                     .identifiers("regression-test")
-     *                     .build())
-     *                 .build())
+     *             .workspace(defaultWorkspace.id())
      *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
      *                 .operator("GT")
      *                 .type("UMODEL_METRICSET_CONDITION")
      *                 .severity("CRITICAL")
      *                 .durationSecs(60)
      *                 .threshold(90.0)
+     *                 .build())
+     *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+     *                 .relationType("ALL")
+     *                 .resources()
+     *                 .build())
+     *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+     *                 .enableRca(false)
+     *                 .digitalEmployeeName("employee-a")
      *                 .build())
      *             .build());
      * 
@@ -920,6 +1267,10 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.cms.Workspace;
+     * import com.pulumi.alicloud.cms.WorkspaceArgs;
      * import com.pulumi.alicloud.cms.AlertRuleV2;
      * import com.pulumi.alicloud.cms.AlertRuleV2Args;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -928,9 +1279,9 @@ public final class CmsFunctions {
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
      * import com.pulumi.alicloud.cms.CmsFunctions;
      * import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
      * import java.util.ArrayList;
@@ -947,7 +1298,16 @@ public final class CmsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var name = config.get("name").orElse("tf-cms-alert-v2-d");
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("%s-sls", name))
+     *             .build());
+     * 
+     *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+     *             .workspaceName(name)
+     *             .slsProject(defaultProject.projectName())
+     *             .build());
+     * 
      *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
      *             .contentTemplate("umodel test alert on ${metric}")
      *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
@@ -964,10 +1324,12 @@ public final class CmsFunctions {
      *                 .enabled(false)
      *                 .build())
      *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
-     *                 .entityType("instance")
+     *                 .entityType("apm.service")
      *                 .type("UMODEL_METRICSET_QUERY")
-     *                 .entityDomain("ecs")
-     *                 .metric("CPUUtilization")
+     *                 .entityDomain("apm")
+     *                 .metric("request_count")
+     *                 .windowSecs(60)
+     *                 .aggregate("AVG")
      *                 .labelFilters(                
      *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
      *                         .operator("=")
@@ -979,23 +1341,25 @@ public final class CmsFunctions {
      *                         .value("production")
      *                         .name("env")
      *                         .build())
-     *                 .metricSet("acs_ecs_dashboard")
+     *                 .metricSet("apm.metric.apm.service")
      *                 .build())
-     *             .displayName("regression-umodel-10")
+     *             .displayName(name)
      *             .enabled(true)
-     *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
-     *                 .type("DIRECT_NOTIFY")
-     *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
-     *                     .type("GROUP")
-     *                     .identifiers("regression-test")
-     *                     .build())
-     *                 .build())
+     *             .workspace(defaultWorkspace.id())
      *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
      *                 .operator("GT")
      *                 .type("UMODEL_METRICSET_CONDITION")
      *                 .severity("CRITICAL")
      *                 .durationSecs(60)
      *                 .threshold(90.0)
+     *                 .build())
+     *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+     *                 .relationType("ALL")
+     *                 .resources()
+     *                 .build())
+     *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+     *                 .enableRca(false)
+     *                 .digitalEmployeeName("employee-a")
      *                 .build())
      *             .build());
      * 
@@ -1027,6 +1391,10 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.cms.Workspace;
+     * import com.pulumi.alicloud.cms.WorkspaceArgs;
      * import com.pulumi.alicloud.cms.AlertRuleV2;
      * import com.pulumi.alicloud.cms.AlertRuleV2Args;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -1035,9 +1403,9 @@ public final class CmsFunctions {
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
      * import com.pulumi.alicloud.cms.CmsFunctions;
      * import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
      * import java.util.ArrayList;
@@ -1054,7 +1422,16 @@ public final class CmsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var name = config.get("name").orElse("tf-cms-alert-v2-d");
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("%s-sls", name))
+     *             .build());
+     * 
+     *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+     *             .workspaceName(name)
+     *             .slsProject(defaultProject.projectName())
+     *             .build());
+     * 
      *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
      *             .contentTemplate("umodel test alert on ${metric}")
      *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
@@ -1071,10 +1448,12 @@ public final class CmsFunctions {
      *                 .enabled(false)
      *                 .build())
      *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
-     *                 .entityType("instance")
+     *                 .entityType("apm.service")
      *                 .type("UMODEL_METRICSET_QUERY")
-     *                 .entityDomain("ecs")
-     *                 .metric("CPUUtilization")
+     *                 .entityDomain("apm")
+     *                 .metric("request_count")
+     *                 .windowSecs(60)
+     *                 .aggregate("AVG")
      *                 .labelFilters(                
      *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
      *                         .operator("=")
@@ -1086,23 +1465,25 @@ public final class CmsFunctions {
      *                         .value("production")
      *                         .name("env")
      *                         .build())
-     *                 .metricSet("acs_ecs_dashboard")
+     *                 .metricSet("apm.metric.apm.service")
      *                 .build())
-     *             .displayName("regression-umodel-10")
+     *             .displayName(name)
      *             .enabled(true)
-     *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
-     *                 .type("DIRECT_NOTIFY")
-     *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
-     *                     .type("GROUP")
-     *                     .identifiers("regression-test")
-     *                     .build())
-     *                 .build())
+     *             .workspace(defaultWorkspace.id())
      *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
      *                 .operator("GT")
      *                 .type("UMODEL_METRICSET_CONDITION")
      *                 .severity("CRITICAL")
      *                 .durationSecs(60)
      *                 .threshold(90.0)
+     *                 .build())
+     *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+     *                 .relationType("ALL")
+     *                 .resources()
+     *                 .build())
+     *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+     *                 .enableRca(false)
+     *                 .digitalEmployeeName("employee-a")
      *                 .build())
      *             .build());
      * 
@@ -1134,6 +1515,10 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.cms.Workspace;
+     * import com.pulumi.alicloud.cms.WorkspaceArgs;
      * import com.pulumi.alicloud.cms.AlertRuleV2;
      * import com.pulumi.alicloud.cms.AlertRuleV2Args;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -1142,9 +1527,9 @@ public final class CmsFunctions {
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
      * import com.pulumi.alicloud.cms.CmsFunctions;
      * import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
      * import java.util.ArrayList;
@@ -1161,7 +1546,16 @@ public final class CmsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var name = config.get("name").orElse("tf-cms-alert-v2-d");
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("%s-sls", name))
+     *             .build());
+     * 
+     *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+     *             .workspaceName(name)
+     *             .slsProject(defaultProject.projectName())
+     *             .build());
+     * 
      *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
      *             .contentTemplate("umodel test alert on ${metric}")
      *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
@@ -1178,10 +1572,12 @@ public final class CmsFunctions {
      *                 .enabled(false)
      *                 .build())
      *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
-     *                 .entityType("instance")
+     *                 .entityType("apm.service")
      *                 .type("UMODEL_METRICSET_QUERY")
-     *                 .entityDomain("ecs")
-     *                 .metric("CPUUtilization")
+     *                 .entityDomain("apm")
+     *                 .metric("request_count")
+     *                 .windowSecs(60)
+     *                 .aggregate("AVG")
      *                 .labelFilters(                
      *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
      *                         .operator("=")
@@ -1193,23 +1589,25 @@ public final class CmsFunctions {
      *                         .value("production")
      *                         .name("env")
      *                         .build())
-     *                 .metricSet("acs_ecs_dashboard")
+     *                 .metricSet("apm.metric.apm.service")
      *                 .build())
-     *             .displayName("regression-umodel-10")
+     *             .displayName(name)
      *             .enabled(true)
-     *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
-     *                 .type("DIRECT_NOTIFY")
-     *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
-     *                     .type("GROUP")
-     *                     .identifiers("regression-test")
-     *                     .build())
-     *                 .build())
+     *             .workspace(defaultWorkspace.id())
      *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
      *                 .operator("GT")
      *                 .type("UMODEL_METRICSET_CONDITION")
      *                 .severity("CRITICAL")
      *                 .durationSecs(60)
      *                 .threshold(90.0)
+     *                 .build())
+     *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+     *                 .relationType("ALL")
+     *                 .resources()
+     *                 .build())
+     *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+     *                 .enableRca(false)
+     *                 .digitalEmployeeName("employee-a")
      *                 .build())
      *             .build());
      * 
@@ -1241,6 +1639,10 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.cms.Workspace;
+     * import com.pulumi.alicloud.cms.WorkspaceArgs;
      * import com.pulumi.alicloud.cms.AlertRuleV2;
      * import com.pulumi.alicloud.cms.AlertRuleV2Args;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -1249,9 +1651,9 @@ public final class CmsFunctions {
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
      * import com.pulumi.alicloud.cms.CmsFunctions;
      * import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
      * import java.util.ArrayList;
@@ -1268,7 +1670,16 @@ public final class CmsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var name = config.get("name").orElse("tf-cms-alert-v2-d");
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("%s-sls", name))
+     *             .build());
+     * 
+     *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+     *             .workspaceName(name)
+     *             .slsProject(defaultProject.projectName())
+     *             .build());
+     * 
      *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
      *             .contentTemplate("umodel test alert on ${metric}")
      *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
@@ -1285,10 +1696,12 @@ public final class CmsFunctions {
      *                 .enabled(false)
      *                 .build())
      *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
-     *                 .entityType("instance")
+     *                 .entityType("apm.service")
      *                 .type("UMODEL_METRICSET_QUERY")
-     *                 .entityDomain("ecs")
-     *                 .metric("CPUUtilization")
+     *                 .entityDomain("apm")
+     *                 .metric("request_count")
+     *                 .windowSecs(60)
+     *                 .aggregate("AVG")
      *                 .labelFilters(                
      *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
      *                         .operator("=")
@@ -1300,23 +1713,25 @@ public final class CmsFunctions {
      *                         .value("production")
      *                         .name("env")
      *                         .build())
-     *                 .metricSet("acs_ecs_dashboard")
+     *                 .metricSet("apm.metric.apm.service")
      *                 .build())
-     *             .displayName("regression-umodel-10")
+     *             .displayName(name)
      *             .enabled(true)
-     *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
-     *                 .type("DIRECT_NOTIFY")
-     *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
-     *                     .type("GROUP")
-     *                     .identifiers("regression-test")
-     *                     .build())
-     *                 .build())
+     *             .workspace(defaultWorkspace.id())
      *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
      *                 .operator("GT")
      *                 .type("UMODEL_METRICSET_CONDITION")
      *                 .severity("CRITICAL")
      *                 .durationSecs(60)
      *                 .threshold(90.0)
+     *                 .build())
+     *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+     *                 .relationType("ALL")
+     *                 .resources()
+     *                 .build())
+     *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+     *                 .enableRca(false)
+     *                 .digitalEmployeeName("employee-a")
      *                 .build())
      *             .build());
      * 
@@ -1348,6 +1763,10 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.log.Project;
+     * import com.pulumi.alicloud.log.ProjectArgs;
+     * import com.pulumi.alicloud.cms.Workspace;
+     * import com.pulumi.alicloud.cms.WorkspaceArgs;
      * import com.pulumi.alicloud.cms.AlertRuleV2;
      * import com.pulumi.alicloud.cms.AlertRuleV2Args;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
@@ -1356,9 +1775,9 @@ public final class CmsFunctions {
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigLabelFilterArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
-     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigChannelArgs;
      * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
+     * import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
      * import com.pulumi.alicloud.cms.CmsFunctions;
      * import com.pulumi.alicloud.cms.inputs.GetAlertRulesV2Args;
      * import java.util.ArrayList;
@@ -1375,7 +1794,16 @@ public final class CmsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("terraform-example");
+     *         final var name = config.get("name").orElse("tf-cms-alert-v2-d");
+     *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
+     *             .projectName(String.format("%s-sls", name))
+     *             .build());
+     * 
+     *         var defaultWorkspace = new Workspace("defaultWorkspace", WorkspaceArgs.builder()
+     *             .workspaceName(name)
+     *             .slsProject(defaultProject.projectName())
+     *             .build());
+     * 
      *         var defaultAlertRuleV2 = new AlertRuleV2("defaultAlertRuleV2", AlertRuleV2Args.builder()
      *             .contentTemplate("umodel test alert on ${metric}")
      *             .scheduleConfig(AlertRuleV2ScheduleConfigArgs.builder()
@@ -1392,10 +1820,12 @@ public final class CmsFunctions {
      *                 .enabled(false)
      *                 .build())
      *             .queryConfig(AlertRuleV2QueryConfigArgs.builder()
-     *                 .entityType("instance")
+     *                 .entityType("apm.service")
      *                 .type("UMODEL_METRICSET_QUERY")
-     *                 .entityDomain("ecs")
-     *                 .metric("CPUUtilization")
+     *                 .entityDomain("apm")
+     *                 .metric("request_count")
+     *                 .windowSecs(60)
+     *                 .aggregate("AVG")
      *                 .labelFilters(                
      *                     AlertRuleV2QueryConfigLabelFilterArgs.builder()
      *                         .operator("=")
@@ -1407,23 +1837,25 @@ public final class CmsFunctions {
      *                         .value("production")
      *                         .name("env")
      *                         .build())
-     *                 .metricSet("acs_ecs_dashboard")
+     *                 .metricSet("apm.metric.apm.service")
      *                 .build())
-     *             .displayName("regression-umodel-10")
+     *             .displayName(name)
      *             .enabled(true)
-     *             .notifyConfig(AlertRuleV2NotifyConfigArgs.builder()
-     *                 .type("DIRECT_NOTIFY")
-     *                 .channels(AlertRuleV2NotifyConfigChannelArgs.builder()
-     *                     .type("GROUP")
-     *                     .identifiers("regression-test")
-     *                     .build())
-     *                 .build())
+     *             .workspace(defaultWorkspace.id())
      *             .conditionConfig(AlertRuleV2ConditionConfigArgs.builder()
      *                 .operator("GT")
      *                 .type("UMODEL_METRICSET_CONDITION")
      *                 .severity("CRITICAL")
      *                 .durationSecs(60)
      *                 .threshold(90.0)
+     *                 .build())
+     *             .observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs.builder()
+     *                 .relationType("ALL")
+     *                 .resources()
+     *                 .build())
+     *             .rcaConfig(AlertRuleV2RcaConfigArgs.builder()
+     *                 .enableRca(false)
+     *                 .digitalEmployeeName("employee-a")
      *                 .build())
      *             .build());
      * 
@@ -1440,6 +1872,426 @@ public final class CmsFunctions {
      */
     public static CompletableFuture<GetAlertRulesV2Result> getAlertRulesV2Plain(GetAlertRulesV2PlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:cms/getAlertRulesV2:getAlertRulesV2", TypeShape.of(GetAlertRulesV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contact Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     */
+    public static Output<GetContactGroupsResult> getContactGroups() {
+        return getContactGroups(GetContactGroupsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contact Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     */
+    public static CompletableFuture<GetContactGroupsResult> getContactGroupsPlain() {
+        return getContactGroupsPlain(GetContactGroupsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contact Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     */
+    public static Output<GetContactGroupsResult> getContactGroups(GetContactGroupsArgs args) {
+        return getContactGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contact Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     */
+    public static CompletableFuture<GetContactGroupsResult> getContactGroupsPlain(GetContactGroupsPlainArgs args) {
+        return getContactGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contact Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     */
+    public static Output<GetContactGroupsResult> getContactGroups(GetContactGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getContactGroups:getContactGroups", TypeShape.of(GetContactGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contact Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     */
+    public static Output<GetContactGroupsResult> getContactGroups(GetContactGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getContactGroups:getContactGroups", TypeShape.of(GetContactGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contact Groups in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     */
+    public static CompletableFuture<GetContactGroupsResult> getContactGroupsPlain(GetContactGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:cms/getContactGroups:getContactGroups", TypeShape.of(GetContactGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contacts in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.Contact;
+     * import com.pulumi.alicloud.cms.ContactArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultContact = new Contact("defaultContact", ContactArgs.builder()
+     *             .name(name)
+     *             .email("terraform}{@literal @}{@code example.com")
+     *             .build());
+     * 
+     *         final var default = CmsFunctions.getContacts(GetContactsArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetContactsResult> getContacts() {
+        return getContacts(GetContactsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contacts in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.Contact;
+     * import com.pulumi.alicloud.cms.ContactArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultContact = new Contact("defaultContact", ContactArgs.builder()
+     *             .name(name)
+     *             .email("terraform}{@literal @}{@code example.com")
+     *             .build());
+     * 
+     *         final var default = CmsFunctions.getContacts(GetContactsArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetContactsResult> getContactsPlain() {
+        return getContactsPlain(GetContactsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contacts in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.Contact;
+     * import com.pulumi.alicloud.cms.ContactArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultContact = new Contact("defaultContact", ContactArgs.builder()
+     *             .name(name)
+     *             .email("terraform}{@literal @}{@code example.com")
+     *             .build());
+     * 
+     *         final var default = CmsFunctions.getContacts(GetContactsArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetContactsResult> getContacts(GetContactsArgs args) {
+        return getContacts(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contacts in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.Contact;
+     * import com.pulumi.alicloud.cms.ContactArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultContact = new Contact("defaultContact", ContactArgs.builder()
+     *             .name(name)
+     *             .email("terraform}{@literal @}{@code example.com")
+     *             .build());
+     * 
+     *         final var default = CmsFunctions.getContacts(GetContactsArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetContactsResult> getContactsPlain(GetContactsPlainArgs args) {
+        return getContactsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contacts in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.Contact;
+     * import com.pulumi.alicloud.cms.ContactArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultContact = new Contact("defaultContact", ContactArgs.builder()
+     *             .name(name)
+     *             .email("terraform}{@literal @}{@code example.com")
+     *             .build());
+     * 
+     *         final var default = CmsFunctions.getContacts(GetContactsArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetContactsResult> getContacts(GetContactsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getContacts:getContacts", TypeShape.of(GetContactsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contacts in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.Contact;
+     * import com.pulumi.alicloud.cms.ContactArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultContact = new Contact("defaultContact", ContactArgs.builder()
+     *             .name(name)
+     *             .email("terraform}{@literal @}{@code example.com")
+     *             .build());
+     * 
+     *         final var default = CmsFunctions.getContacts(GetContactsArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetContactsResult> getContacts(GetContactsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getContacts:getContacts", TypeShape.of(GetContactsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of Cloud Monitor (CMS) 2.0 Contacts in an Alibaba Cloud account according to the specified filters.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.Contact;
+     * import com.pulumi.alicloud.cms.ContactArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetContactsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var defaultContact = new Contact("defaultContact", ContactArgs.builder()
+     *             .name(name)
+     *             .email("terraform}{@literal @}{@code example.com")
+     *             .build());
+     * 
+     *         final var default = CmsFunctions.getContacts(GetContactsArgs.builder()
+     *             .nameRegex(String.format("^%s$", name))
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetContactsResult> getContactsPlain(GetContactsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:cms/getContacts:getContacts", TypeShape.of(GetContactsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the Cms Datasets of the current Alibaba Cloud user.
@@ -1839,7 +2691,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Dynamic Tag Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -1906,7 +2758,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Dynamic Tag Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -1973,7 +2825,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Dynamic Tag Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -2040,7 +2892,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Dynamic Tag Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -2107,7 +2959,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Dynamic Tag Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -2174,7 +3026,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Dynamic Tag Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -2241,7 +3093,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Dynamic Tag Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0+.
      * 
      * ## Example Usage
      * 
@@ -2863,48 +3715,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Event Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.182.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cms.CmsFunctions;
-     * import com.pulumi.alicloud.cms.inputs.GetEventRulesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .ids("example_id")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId1", ids.rules()[0].id());
-     *         final var nameRegex = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .nameRegex("^my-EventRule")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId2", nameRegex.rules()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.182.0+.
      * 
      */
     public static Output<GetEventRulesResult> getEventRules() {
@@ -2913,48 +3724,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Event Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.182.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cms.CmsFunctions;
-     * import com.pulumi.alicloud.cms.inputs.GetEventRulesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .ids("example_id")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId1", ids.rules()[0].id());
-     *         final var nameRegex = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .nameRegex("^my-EventRule")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId2", nameRegex.rules()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.182.0+.
      * 
      */
     public static CompletableFuture<GetEventRulesResult> getEventRulesPlain() {
@@ -2963,48 +3733,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Event Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.182.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cms.CmsFunctions;
-     * import com.pulumi.alicloud.cms.inputs.GetEventRulesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .ids("example_id")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId1", ids.rules()[0].id());
-     *         final var nameRegex = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .nameRegex("^my-EventRule")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId2", nameRegex.rules()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.182.0+.
      * 
      */
     public static Output<GetEventRulesResult> getEventRules(GetEventRulesArgs args) {
@@ -3013,48 +3742,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Event Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.182.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cms.CmsFunctions;
-     * import com.pulumi.alicloud.cms.inputs.GetEventRulesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .ids("example_id")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId1", ids.rules()[0].id());
-     *         final var nameRegex = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .nameRegex("^my-EventRule")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId2", nameRegex.rules()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.182.0+.
      * 
      */
     public static CompletableFuture<GetEventRulesResult> getEventRulesPlain(GetEventRulesPlainArgs args) {
@@ -3063,48 +3751,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Event Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.182.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cms.CmsFunctions;
-     * import com.pulumi.alicloud.cms.inputs.GetEventRulesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .ids("example_id")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId1", ids.rules()[0].id());
-     *         final var nameRegex = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .nameRegex("^my-EventRule")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId2", nameRegex.rules()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.182.0+.
      * 
      */
     public static Output<GetEventRulesResult> getEventRules(GetEventRulesArgs args, InvokeOptions options) {
@@ -3113,48 +3760,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Event Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.182.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cms.CmsFunctions;
-     * import com.pulumi.alicloud.cms.inputs.GetEventRulesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .ids("example_id")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId1", ids.rules()[0].id());
-     *         final var nameRegex = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .nameRegex("^my-EventRule")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId2", nameRegex.rules()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.182.0+.
      * 
      */
     public static Output<GetEventRulesResult> getEventRules(GetEventRulesArgs args, InvokeOutputOptions options) {
@@ -3163,48 +3769,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Event Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.182.0+.
-     * 
-     * ## Example Usage
-     * 
-     * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.cms.CmsFunctions;
-     * import com.pulumi.alicloud.cms.inputs.GetEventRulesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var ids = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .ids("example_id")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId1", ids.rules()[0].id());
-     *         final var nameRegex = CmsFunctions.getEventRules(GetEventRulesArgs.builder()
-     *             .nameRegex("^my-EventRule")
-     *             .build());
-     * 
-     *         ctx.export("cmsEventRuleId2", nameRegex.rules()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** Available since v1.182.0+.
      * 
      */
     public static CompletableFuture<GetEventRulesResult> getEventRulesPlain(GetEventRulesPlainArgs args, InvokeOptions options) {
@@ -3213,7 +3778,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.104.0+.
+     * &gt; **NOTE:** Available since v1.104.0+.
      * 
      * ## Example Usage
      * 
@@ -3259,7 +3824,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.104.0+.
+     * &gt; **NOTE:** Available since v1.104.0+.
      * 
      * ## Example Usage
      * 
@@ -3305,7 +3870,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.104.0+.
+     * &gt; **NOTE:** Available since v1.104.0+.
      * 
      * ## Example Usage
      * 
@@ -3351,7 +3916,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.104.0+.
+     * &gt; **NOTE:** Available since v1.104.0+.
      * 
      * ## Example Usage
      * 
@@ -3397,7 +3962,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.104.0+.
+     * &gt; **NOTE:** Available since v1.104.0+.
      * 
      * ## Example Usage
      * 
@@ -3443,7 +4008,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.104.0+.
+     * &gt; **NOTE:** Available since v1.104.0+.
      * 
      * ## Example Usage
      * 
@@ -3489,7 +4054,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Group Metric Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.104.0+.
+     * &gt; **NOTE:** Available since v1.104.0+.
      * 
      * ## Example Usage
      * 
@@ -3535,7 +4100,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Datas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0+.
      * 
      * ## Example Usage
      * 
@@ -3583,7 +4148,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Datas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0+.
      * 
      * ## Example Usage
      * 
@@ -3631,7 +4196,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Datas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0+.
      * 
      * ## Example Usage
      * 
@@ -3679,7 +4244,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Datas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0+.
      * 
      * ## Example Usage
      * 
@@ -3727,7 +4292,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Datas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.177.0+.
+     * &gt; **NOTE:** Available since v1.177.0+.
      * 
      * ## Example Usage
      * 
@@ -3775,7 +4340,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Fc Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -3820,7 +4385,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Fc Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -3865,7 +4430,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Fc Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -3910,7 +4475,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Fc Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -3955,7 +4520,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Fc Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4000,7 +4565,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Fc Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4045,7 +4610,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Fc Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4090,7 +4655,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Sls Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4135,7 +4700,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Sls Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4180,7 +4745,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Sls Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4225,7 +4790,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Sls Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4270,7 +4835,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Sls Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4315,7 +4880,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Sls Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4360,7 +4925,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Hybrid Monitor Sls Tasks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0+.
      * 
      * ## Example Usage
      * 
@@ -4403,9 +4968,54 @@ public final class CmsFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cms/getHybridMonitorSlsTasks:getHybridMonitorSlsTasks", TypeShape.of(GetHybridMonitorSlsTasksResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides the datapoints of a specified Cloud Monitor Service (CMS) metric within a time range. It wraps the `DescribeMetricList` API (Cms/2019-01-01) and paginates by `NextToken`.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     */
+    public static Output<GetMetricListResult> getMetricList(GetMetricListArgs args) {
+        return getMetricList(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the datapoints of a specified Cloud Monitor Service (CMS) metric within a time range. It wraps the `DescribeMetricList` API (Cms/2019-01-01) and paginates by `NextToken`.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     */
+    public static CompletableFuture<GetMetricListResult> getMetricListPlain(GetMetricListPlainArgs args) {
+        return getMetricListPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the datapoints of a specified Cloud Monitor Service (CMS) metric within a time range. It wraps the `DescribeMetricList` API (Cms/2019-01-01) and paginates by `NextToken`.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     */
+    public static Output<GetMetricListResult> getMetricList(GetMetricListArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getMetricList:getMetricList", TypeShape.of(GetMetricListResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the datapoints of a specified Cloud Monitor Service (CMS) metric within a time range. It wraps the `DescribeMetricList` API (Cms/2019-01-01) and paginates by `NextToken`.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     */
+    public static Output<GetMetricListResult> getMetricList(GetMetricListArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cms/getMetricList:getMetricList", TypeShape.of(GetMetricListResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the datapoints of a specified Cloud Monitor Service (CMS) metric within a time range. It wraps the `DescribeMetricList` API (Cms/2019-01-01) and paginates by `NextToken`.
+     * 
+     * &gt; **NOTE:** Available since v2.2.0.
+     * 
+     */
+    public static CompletableFuture<GetMetricListResult> getMetricListPlain(GetMetricListPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:cms/getMetricList:getMetricList", TypeShape.of(GetMetricListResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
      * 
-     * &gt; **NOTE:** Available in 1.194.0+
+     * &gt; **NOTE:** Available since v1.194.0+
      * 
      * ## Example Usage
      * 
@@ -4450,7 +5060,7 @@ public final class CmsFunctions {
     /**
      * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
      * 
-     * &gt; **NOTE:** Available in 1.194.0+
+     * &gt; **NOTE:** Available since v1.194.0+
      * 
      * ## Example Usage
      * 
@@ -4495,7 +5105,7 @@ public final class CmsFunctions {
     /**
      * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
      * 
-     * &gt; **NOTE:** Available in 1.194.0+
+     * &gt; **NOTE:** Available since v1.194.0+
      * 
      * ## Example Usage
      * 
@@ -4540,7 +5150,7 @@ public final class CmsFunctions {
     /**
      * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
      * 
-     * &gt; **NOTE:** Available in 1.194.0+
+     * &gt; **NOTE:** Available since v1.194.0+
      * 
      * ## Example Usage
      * 
@@ -4585,7 +5195,7 @@ public final class CmsFunctions {
     /**
      * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
      * 
-     * &gt; **NOTE:** Available in 1.194.0+
+     * &gt; **NOTE:** Available since v1.194.0+
      * 
      * ## Example Usage
      * 
@@ -4630,7 +5240,7 @@ public final class CmsFunctions {
     /**
      * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
      * 
-     * &gt; **NOTE:** Available in 1.194.0+
+     * &gt; **NOTE:** Available since v1.194.0+
      * 
      * ## Example Usage
      * 
@@ -4675,7 +5285,7 @@ public final class CmsFunctions {
     /**
      * This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
      * 
-     * &gt; **NOTE:** Available in 1.194.0+
+     * &gt; **NOTE:** Available since v1.194.0+
      * 
      * ## Example Usage
      * 
@@ -4720,7 +5330,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Metric Rule Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0.
      * 
      * ## Example Usage
      * 
@@ -4780,7 +5390,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Metric Rule Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0.
      * 
      * ## Example Usage
      * 
@@ -4840,7 +5450,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Metric Rule Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0.
      * 
      * ## Example Usage
      * 
@@ -4900,7 +5510,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Metric Rule Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0.
      * 
      * ## Example Usage
      * 
@@ -4960,7 +5570,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Metric Rule Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0.
      * 
      * ## Example Usage
      * 
@@ -5020,7 +5630,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Metric Rule Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0.
      * 
      * ## Example Usage
      * 
@@ -5080,7 +5690,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Metric Rule Templates of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.134.0+.
+     * &gt; **NOTE:** Available since v1.134.0.
      * 
      * ## Example Usage
      * 
@@ -5137,25 +5747,275 @@ public final class CmsFunctions {
     public static CompletableFuture<GetMetricRuleTemplatesResult> getMetricRuleTemplatesPlain(GetMetricRuleTemplatesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:cms/getMetricRuleTemplates:getMetricRuleTemplates", TypeShape.of(GetMetricRuleTemplatesResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Cms Monitor Group Instanceses of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.115.0.
+     * 
+     * &gt; **NOTE:** This data source is the legacy alias of `alicloud.cms.MonitorGroupInstances` and shares the same implementation.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.MonitorGroup;
+     * import com.pulumi.alicloud.cms.MonitorGroupArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetMonitorGroupInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleMonitorGroup = new MonitorGroup("exampleMonitorGroup", MonitorGroupArgs.builder()
+     *             .monitorGroupName("tf-example-accmonitorgroup")
+     *             .build());
+     * 
+     *         final var example = CmsFunctions.getMonitorGroupInstances(GetMonitorGroupInstancesArgs.builder()
+     *             .ids(exampleMonitorGroup.id())
+     *             .build());
+     * 
+     *         ctx.export("firstCmsMonitorGroupInstances", example.applyValue(_example -> _example.instances().get(0).instances()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetMonitorGroupInstancesResult> getMonitorGroupInstances(GetMonitorGroupInstancesArgs args) {
         return getMonitorGroupInstances(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Cms Monitor Group Instanceses of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.115.0.
+     * 
+     * &gt; **NOTE:** This data source is the legacy alias of `alicloud.cms.MonitorGroupInstances` and shares the same implementation.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.MonitorGroup;
+     * import com.pulumi.alicloud.cms.MonitorGroupArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetMonitorGroupInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleMonitorGroup = new MonitorGroup("exampleMonitorGroup", MonitorGroupArgs.builder()
+     *             .monitorGroupName("tf-example-accmonitorgroup")
+     *             .build());
+     * 
+     *         final var example = CmsFunctions.getMonitorGroupInstances(GetMonitorGroupInstancesArgs.builder()
+     *             .ids(exampleMonitorGroup.id())
+     *             .build());
+     * 
+     *         ctx.export("firstCmsMonitorGroupInstances", example.applyValue(_example -> _example.instances().get(0).instances()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetMonitorGroupInstancesResult> getMonitorGroupInstancesPlain(GetMonitorGroupInstancesPlainArgs args) {
         return getMonitorGroupInstancesPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Cms Monitor Group Instanceses of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.115.0.
+     * 
+     * &gt; **NOTE:** This data source is the legacy alias of `alicloud.cms.MonitorGroupInstances` and shares the same implementation.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.MonitorGroup;
+     * import com.pulumi.alicloud.cms.MonitorGroupArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetMonitorGroupInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleMonitorGroup = new MonitorGroup("exampleMonitorGroup", MonitorGroupArgs.builder()
+     *             .monitorGroupName("tf-example-accmonitorgroup")
+     *             .build());
+     * 
+     *         final var example = CmsFunctions.getMonitorGroupInstances(GetMonitorGroupInstancesArgs.builder()
+     *             .ids(exampleMonitorGroup.id())
+     *             .build());
+     * 
+     *         ctx.export("firstCmsMonitorGroupInstances", example.applyValue(_example -> _example.instances().get(0).instances()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetMonitorGroupInstancesResult> getMonitorGroupInstances(GetMonitorGroupInstancesArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:cms/getMonitorGroupInstances:getMonitorGroupInstances", TypeShape.of(GetMonitorGroupInstancesResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Cms Monitor Group Instanceses of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.115.0.
+     * 
+     * &gt; **NOTE:** This data source is the legacy alias of `alicloud.cms.MonitorGroupInstances` and shares the same implementation.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.MonitorGroup;
+     * import com.pulumi.alicloud.cms.MonitorGroupArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetMonitorGroupInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleMonitorGroup = new MonitorGroup("exampleMonitorGroup", MonitorGroupArgs.builder()
+     *             .monitorGroupName("tf-example-accmonitorgroup")
+     *             .build());
+     * 
+     *         final var example = CmsFunctions.getMonitorGroupInstances(GetMonitorGroupInstancesArgs.builder()
+     *             .ids(exampleMonitorGroup.id())
+     *             .build());
+     * 
+     *         ctx.export("firstCmsMonitorGroupInstances", example.applyValue(_example -> _example.instances().get(0).instances()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetMonitorGroupInstancesResult> getMonitorGroupInstances(GetMonitorGroupInstancesArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:cms/getMonitorGroupInstances:getMonitorGroupInstances", TypeShape.of(GetMonitorGroupInstancesResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Cms Monitor Group Instanceses of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.115.0.
+     * 
+     * &gt; **NOTE:** This data source is the legacy alias of `alicloud.cms.MonitorGroupInstances` and shares the same implementation.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cms.MonitorGroup;
+     * import com.pulumi.alicloud.cms.MonitorGroupArgs;
+     * import com.pulumi.alicloud.cms.CmsFunctions;
+     * import com.pulumi.alicloud.cms.inputs.GetMonitorGroupInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleMonitorGroup = new MonitorGroup("exampleMonitorGroup", MonitorGroupArgs.builder()
+     *             .monitorGroupName("tf-example-accmonitorgroup")
+     *             .build());
+     * 
+     *         final var example = CmsFunctions.getMonitorGroupInstances(GetMonitorGroupInstancesArgs.builder()
+     *             .ids(exampleMonitorGroup.id())
+     *             .build());
+     * 
+     *         ctx.export("firstCmsMonitorGroupInstances", example.applyValue(_example -> _example.instances().get(0).instances()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetMonitorGroupInstancesResult> getMonitorGroupInstancesPlain(GetMonitorGroupInstancesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:cms/getMonitorGroupInstances:getMonitorGroupInstances", TypeShape.of(GetMonitorGroupInstancesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the Cms Monitor Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.113.0+.
+     * &gt; **NOTE:** Available since v1.113.0.
      * 
      * ## Example Usage
      * 
@@ -5201,7 +6061,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Monitor Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.113.0+.
+     * &gt; **NOTE:** Available since v1.113.0.
      * 
      * ## Example Usage
      * 
@@ -5247,7 +6107,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Monitor Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.113.0+.
+     * &gt; **NOTE:** Available since v1.113.0.
      * 
      * ## Example Usage
      * 
@@ -5293,7 +6153,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Monitor Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.113.0+.
+     * &gt; **NOTE:** Available since v1.113.0.
      * 
      * ## Example Usage
      * 
@@ -5339,7 +6199,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Monitor Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.113.0+.
+     * &gt; **NOTE:** Available since v1.113.0.
      * 
      * ## Example Usage
      * 
@@ -5385,7 +6245,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Monitor Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.113.0+.
+     * &gt; **NOTE:** Available since v1.113.0.
      * 
      * ## Example Usage
      * 
@@ -5431,7 +6291,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Monitor Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.113.0+.
+     * &gt; **NOTE:** Available since v1.113.0.
      * 
      * ## Example Usage
      * 
@@ -5477,7 +6337,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -5522,7 +6382,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -5567,7 +6427,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -5612,7 +6472,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -5657,7 +6517,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -5702,7 +6562,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -5747,7 +6607,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Namespaces of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -5792,9 +6652,9 @@ public final class CmsFunctions {
     /**
      * Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+     * For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0+
      * 
      * &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
      * 
@@ -5838,9 +6698,9 @@ public final class CmsFunctions {
     /**
      * Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+     * For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0+
      * 
      * &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
      * 
@@ -5884,9 +6744,9 @@ public final class CmsFunctions {
     /**
      * Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+     * For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0+
      * 
      * &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
      * 
@@ -5930,9 +6790,9 @@ public final class CmsFunctions {
     /**
      * Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+     * For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0+
      * 
      * &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
      * 
@@ -5976,9 +6836,9 @@ public final class CmsFunctions {
     /**
      * Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+     * For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0+
      * 
      * &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
      * 
@@ -6022,9 +6882,9 @@ public final class CmsFunctions {
     /**
      * Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+     * For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0+
      * 
      * &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
      * 
@@ -6068,9 +6928,9 @@ public final class CmsFunctions {
     /**
      * Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+     * For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
      * 
-     * &gt; **NOTE:** Available in v1.111.0+
+     * &gt; **NOTE:** Available since v1.111.0+
      * 
      * &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
      * 
@@ -6702,7 +7562,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Sls Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -6752,7 +7612,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Sls Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -6802,7 +7662,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Sls Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -6852,7 +7712,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Sls Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -6902,7 +7762,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Sls Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -6952,7 +7812,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Sls Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 
@@ -7002,7 +7862,7 @@ public final class CmsFunctions {
     /**
      * This data source provides the Cms Sls Groups of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.171.0+.
+     * &gt; **NOTE:** Available since v1.171.0.
      * 
      * ## Example Usage
      * 

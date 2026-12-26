@@ -19,10 +19,26 @@ public final class GetChartNamespacesResult {
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of matched Container Registry Enterprise Edition namespaces.
+     * 
+     */
     private List<String> ids;
+    /**
+     * @return (String) The ID of the namespace.
+     * 
+     */
     private String instanceId;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of namespace names.
+     * 
+     */
     private List<String> names;
+    /**
+     * @return A list of Cr Chart Namespaces.
+     * 
+     */
     private List<GetChartNamespacesNamespace> namespaces;
     private @Nullable String outputFile;
 
@@ -34,18 +50,34 @@ public final class GetChartNamespacesResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of matched Container Registry Enterprise Edition namespaces.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The ID of the namespace.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of namespace names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
+    /**
+     * @return A list of Cr Chart Namespaces.
+     * 
+     */
     public List<GetChartNamespacesNamespace> namespaces() {
         return this.namespaces;
     }

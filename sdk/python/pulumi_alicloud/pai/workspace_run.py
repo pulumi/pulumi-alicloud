@@ -29,7 +29,11 @@ class WorkspaceRunArgs:
         :param pulumi.Input[_builtins.str] experiment_id: Resource attribute field of the experiment ID to which Run belongs
         :param pulumi.Input[_builtins.str] run_name: The name of the resource
         :param pulumi.Input[_builtins.str] source_id: Attribute Resource field representing the source task ID
-        :param pulumi.Input[_builtins.str] source_type: Resource attribute fields representing the source type
+        :param pulumi.Input[_builtins.str] source_type: The source type of the PAI workload associated with the run. Supported values:
+               - `TrainingService`: PAI TrainingService.
+               - `DLC`: Data Lake Compute (DLC).
+               
+               > **NOTE:** The default is empty (not set).
         """
         pulumi.set(__self__, "experiment_id", experiment_id)
         if run_name is not None:
@@ -79,7 +83,11 @@ class WorkspaceRunArgs:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource attribute fields representing the source type
+        The source type of the PAI workload associated with the run. Supported values:
+        - `TrainingService`: PAI TrainingService.
+        - `DLC`: Data Lake Compute (DLC).
+
+        > **NOTE:** The default is empty (not set).
         """
         return pulumi.get(self, "source_type")
 
@@ -99,11 +107,15 @@ class _WorkspaceRunState:
         """
         Input properties used for looking up and filtering WorkspaceRun resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] experiment_id: Resource attribute field of the experiment ID to which Run belongs
         :param pulumi.Input[_builtins.str] run_name: The name of the resource
         :param pulumi.Input[_builtins.str] source_id: Attribute Resource field representing the source task ID
-        :param pulumi.Input[_builtins.str] source_type: Resource attribute fields representing the source type
+        :param pulumi.Input[_builtins.str] source_type: The source type of the PAI workload associated with the run. Supported values:
+               - `TrainingService`: PAI TrainingService.
+               - `DLC`: Data Lake Compute (DLC).
+               
+               > **NOTE:** The default is empty (not set).
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -120,7 +132,7 @@ class _WorkspaceRunState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -168,7 +180,11 @@ class _WorkspaceRunState:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource attribute fields representing the source type
+        The source type of the PAI workload associated with the run. Supported values:
+        - `TrainingService`: PAI TrainingService.
+        - `DLC`: Data Lake Compute (DLC).
+
+        > **NOTE:** The default is empty (not set).
         """
         return pulumi.get(self, "source_type")
 
@@ -242,7 +258,11 @@ class WorkspaceRun(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] experiment_id: Resource attribute field of the experiment ID to which Run belongs
         :param pulumi.Input[_builtins.str] run_name: The name of the resource
         :param pulumi.Input[_builtins.str] source_id: Attribute Resource field representing the source task ID
-        :param pulumi.Input[_builtins.str] source_type: Resource attribute fields representing the source type
+        :param pulumi.Input[_builtins.str] source_type: The source type of the PAI workload associated with the run. Supported values:
+               - `TrainingService`: PAI TrainingService.
+               - `DLC`: Data Lake Compute (DLC).
+               
+               > **NOTE:** The default is empty (not set).
         """
         ...
     @overload
@@ -356,11 +376,15 @@ class WorkspaceRun(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] experiment_id: Resource attribute field of the experiment ID to which Run belongs
         :param pulumi.Input[_builtins.str] run_name: The name of the resource
         :param pulumi.Input[_builtins.str] source_id: Attribute Resource field representing the source task ID
-        :param pulumi.Input[_builtins.str] source_type: Resource attribute fields representing the source type
+        :param pulumi.Input[_builtins.str] source_type: The source type of the PAI workload associated with the run. Supported values:
+               - `TrainingService`: PAI TrainingService.
+               - `DLC`: Data Lake Compute (DLC).
+               
+               > **NOTE:** The default is empty (not set).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -393,7 +417,7 @@ class WorkspaceRun(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -425,7 +449,11 @@ class WorkspaceRun(pulumi.CustomResource):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Resource attribute fields representing the source type
+        The source type of the PAI workload associated with the run. Supported values:
+        - `TrainingService`: PAI TrainingService.
+        - `DLC`: Data Lake Compute (DLC).
+
+        > **NOTE:** The default is empty (not set).
         """
         return pulumi.get(self, "source_type")
 

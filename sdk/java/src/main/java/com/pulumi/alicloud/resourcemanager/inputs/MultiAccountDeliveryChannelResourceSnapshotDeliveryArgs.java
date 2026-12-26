@@ -104,6 +104,7 @@ public final class MultiAccountDeliveryChannelResourceSnapshotDeliveryArgs exten
      * The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - `OSS` for standard delivery
      * - `OSS` or `SLS` for custom delivery
      * 
@@ -115,6 +116,7 @@ public final class MultiAccountDeliveryChannelResourceSnapshotDeliveryArgs exten
      * @return The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - `OSS` for standard delivery
      * - `OSS` or `SLS` for custom delivery
      * 
@@ -269,6 +271,7 @@ public final class MultiAccountDeliveryChannelResourceSnapshotDeliveryArgs exten
          * @param targetType The type of the delivery destination.
          * 
          * Valid values:
+         * 
          * - `OSS` for standard delivery
          * - `OSS` or `SLS` for custom delivery
          * 
@@ -284,6 +287,7 @@ public final class MultiAccountDeliveryChannelResourceSnapshotDeliveryArgs exten
          * @param targetType The type of the delivery destination.
          * 
          * Valid values:
+         * 
          * - `OSS` for standard delivery
          * - `OSS` or `SLS` for custom delivery
          * 

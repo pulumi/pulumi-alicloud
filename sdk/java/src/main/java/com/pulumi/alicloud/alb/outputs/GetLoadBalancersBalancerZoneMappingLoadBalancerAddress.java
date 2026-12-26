@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetLoadBalancersBalancerZoneMappingLoadBalancerAddress {
     /**
-     * @return IPv4 address.
+     * @return (String) IPv4 address.
      * 
      */
     private String address;
     /**
-     * @return The elastic IP address (EIP).
+     * @return (String) The elastic IP address (EIP).
      * 
      */
     private String allocationId;
     /**
-     * @return The type of EIP.
+     * @return (String) The type of EIP.
      * 
      */
     private String eipType;
     /**
-     * @return The private IPv4 address.
+     * @return (String) The private IPv4 address.
      * 
      */
     private String intranetAddress;
     /**
-     * @return The health status of the private IPv4 address of the ALB instance.
+     * @return (String) The health status of the private IPv4 address of the ALB instance.
      * 
      */
     private String intranetAddressHcStatus;
     /**
-     * @return The IPv4 link-local addresses.
+     * @return (List) The IPv4 link-local addresses.
      * 
      */
     private List<String> ipv4LocalAddresses;
     /**
-     * @return IPv6 address.
+     * @return (String) IPv6 address.
      * 
      */
     private String ipv6Address;
     /**
-     * @return The health status of the private IPv6 address of the ALB instance.
+     * @return (String) The health status of the private IPv6 address of the ALB instance.
      * 
      */
     private String ipv6AddressHcStatus;
     /**
-     * @return The IPv6 link-local addresses.
+     * @return (List) The IPv6 link-local addresses.
      * 
      */
     private List<String> ipv6LocalAddresses;
 
     private GetLoadBalancersBalancerZoneMappingLoadBalancerAddress() {}
     /**
-     * @return IPv4 address.
+     * @return (String) IPv4 address.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return The elastic IP address (EIP).
+     * @return (String) The elastic IP address (EIP).
      * 
      */
     public String allocationId() {
         return this.allocationId;
     }
     /**
-     * @return The type of EIP.
+     * @return (String) The type of EIP.
      * 
      */
     public String eipType() {
         return this.eipType;
     }
     /**
-     * @return The private IPv4 address.
+     * @return (String) The private IPv4 address.
      * 
      */
     public String intranetAddress() {
         return this.intranetAddress;
     }
     /**
-     * @return The health status of the private IPv4 address of the ALB instance.
+     * @return (String) The health status of the private IPv4 address of the ALB instance.
      * 
      */
     public String intranetAddressHcStatus() {
         return this.intranetAddressHcStatus;
     }
     /**
-     * @return The IPv4 link-local addresses.
+     * @return (List) The IPv4 link-local addresses.
      * 
      */
     public List<String> ipv4LocalAddresses() {
         return this.ipv4LocalAddresses;
     }
     /**
-     * @return IPv6 address.
+     * @return (String) IPv6 address.
      * 
      */
     public String ipv6Address() {
         return this.ipv6Address;
     }
     /**
-     * @return The health status of the private IPv6 address of the ALB instance.
+     * @return (String) The health status of the private IPv6 address of the ALB instance.
      * 
      */
     public String ipv6AddressHcStatus() {
         return this.ipv6AddressHcStatus;
     }
     /**
-     * @return The IPv6 link-local addresses.
+     * @return (List) The IPv6 link-local addresses.
      * 
      */
     public List<String> ipv6LocalAddresses() {

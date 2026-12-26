@@ -113,10 +113,10 @@ type GetZoneRecordsResult struct {
 	Keyword    *string  `pulumi:"keyword"`
 	Lang       *string  `pulumi:"lang"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Zone Record. Each element contains the following attributes:
+	// A list of Zone Record.
 	Records    []GetZoneRecordsRecord `pulumi:"records"`
 	SearchMode *string                `pulumi:"searchMode"`
-	// The state of the Private Zone Record.
+	// (String) The state of the Private Zone Record.
 	Status       *string `pulumi:"status"`
 	Tag          *string `pulumi:"tag"`
 	UserClientIp *string `pulumi:"userClientIp"`
@@ -194,7 +194,7 @@ func (o GetZoneRecordsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZoneRecordsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Zone Record. Each element contains the following attributes:
+// A list of Zone Record.
 func (o GetZoneRecordsResultOutput) Records() GetZoneRecordsRecordArrayOutput {
 	return o.ApplyT(func(v GetZoneRecordsResult) []GetZoneRecordsRecord { return v.Records }).(GetZoneRecordsRecordArrayOutput)
 }
@@ -203,7 +203,7 @@ func (o GetZoneRecordsResultOutput) SearchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZoneRecordsResult) *string { return v.SearchMode }).(pulumi.StringPtrOutput)
 }
 
-// The state of the Private Zone Record.
+// (String) The state of the Private Zone Record.
 func (o GetZoneRecordsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZoneRecordsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

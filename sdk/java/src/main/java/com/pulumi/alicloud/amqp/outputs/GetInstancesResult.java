@@ -23,19 +23,19 @@ public final class GetInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Amqp Instances. Each element contains the following attributes:
+     * @return A list of Amqp Instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Instance names.
+     * @return (List) A list of Instance names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     private @Nullable String status;
@@ -55,7 +55,7 @@ public final class GetInstancesResult {
         return this.ids;
     }
     /**
-     * @return A list of Amqp Instances. Each element contains the following attributes:
+     * @return A list of Amqp Instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -65,7 +65,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Instance names.
+     * @return (List) A list of Instance names.
      * 
      */
     public List<String> names() {
@@ -75,7 +75,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the instance.
+     * @return (String) The status of the instance.
      * 
      */
     public Optional<String> status() {

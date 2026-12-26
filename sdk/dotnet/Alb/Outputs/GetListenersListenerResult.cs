@@ -14,9 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetListenersListenerResult
     {
         /// <summary>
-        /// Indicates whether the access log has a custom header field. Valid values: true and false. Default value: false.
-        /// 
-        /// &gt; **NOTE:** Only Instances outside the Security Group to Access the Log Switch **accesslogenabled** Open, in Order to Set This Parameter to the **True**.
+        /// (Bool) Indicates whether the access log has a custom header field. Valid values: `True` and `False`. Default value: `False`.
         /// </summary>
         public readonly bool AccessLogRecordCustomizedHeadersEnabled;
         /// <summary>
@@ -36,33 +34,31 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerDefaultActionResult> DefaultActions;
         /// <summary>
-        /// Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
+        /// (Bool) Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or `False`. Default Value: `True`.
         /// </summary>
         public readonly bool GzipEnabled;
         /// <summary>
-        /// Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
-        /// 
-        /// &gt; **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+        /// (Bool) Whether to Enable HTTP/2 Features. Valid Values: `True` Or `False`. Default Value: `True`.
         /// </summary>
         public readonly bool Http2Enabled;
         /// <summary>
-        /// The ID of the Listener.
+        /// (String) The ID of the Listener.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Specify the Connection Idle Timeout Value: `1` to `60`. Unit: Seconds.
+        /// (Int) Specify the Connection Idle Timeout Value: `1` to `600`. Unit: Seconds.
         /// </summary>
         public readonly int IdleTimeout;
         /// <summary>
-        /// Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
+        /// (String) Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
         /// </summary>
         public readonly string ListenerDescription;
         /// <summary>
-        /// on Behalf of the Resource Level Id of the Resources Property Fields.
+        /// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
+        /// (Int) The ALB Instance Front-End, and Those of the Ports Used. Value: `1~65535`.
         /// </summary>
         public readonly int ListenerPort;
         /// <summary>
@@ -70,7 +66,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string ListenerProtocol;
         /// <summary>
-        /// The ALB Instance Id.
+        /// (String) The ALB Instance Id.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
@@ -78,7 +74,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string MaxResults;
         /// <summary>
-        /// The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
+        /// (String) The Current Call Returns to the Position of the Set to Null Represents the Data Has Been Read to the End of.
         /// </summary>
         public readonly string NextToken;
         /// <summary>
@@ -86,17 +82,15 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetListenersListenerQuicConfigResult> QuicConfigs;
         /// <summary>
-        /// The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: 60. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        /// (Int) The Specified Request Timeout Time. Value: `1` to `180`. Unit: Seconds. Default Value: `60`. If the Timeout Time Within the Back-End Server Has Not Answered the ALB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         /// </summary>
         public readonly int RequestTimeout;
         /// <summary>
-        /// Security Policy.
-        /// 
-        /// &gt; **NOTE:** The attribute is valid when the attribute `ListenerProtocol` is `HTTPS`.
+        /// (String) Security Policy.
         /// </summary>
         public readonly string SecurityPolicyId;
         /// <summary>
-        /// The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+        /// The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
         /// </summary>
         public readonly string Status;
         /// <summary>

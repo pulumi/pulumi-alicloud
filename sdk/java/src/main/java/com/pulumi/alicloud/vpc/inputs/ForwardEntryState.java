@@ -53,14 +53,14 @@ public final class ForwardEntryState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.43.0) The id of the forward entry on the server.
+     * (String, Available since v1.43.0) The id of the forward entry on the server.
      * 
      */
     @Import(name="forwardEntryId")
     private @Nullable Output<String> forwardEntryId;
 
     /**
-     * @return (Available since v1.43.0) The id of the forward entry on the server.
+     * @return (String, Available since v1.43.0) The id of the forward entry on the server.
      * 
      */
     public Optional<Output<String>> forwardEntryId() {
@@ -185,14 +185,14 @@ public final class ForwardEntryState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.119.1) The status of forward entry.
+     * (String, Available since v1.119.1) The status of forward entry.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Available since v1.119.1) The status of forward entry.
+     * @return (String, Available since v1.119.1) The status of forward entry.
      * 
      */
     public Optional<Output<String>> status() {
@@ -282,7 +282,7 @@ public final class ForwardEntryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param forwardEntryId (Available since v1.43.0) The id of the forward entry on the server.
+         * @param forwardEntryId (String, Available since v1.43.0) The id of the forward entry on the server.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class ForwardEntryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param forwardEntryId (Available since v1.43.0) The id of the forward entry on the server.
+         * @param forwardEntryId (String, Available since v1.43.0) The id of the forward entry on the server.
          * 
          * @return builder
          * 
@@ -462,7 +462,7 @@ public final class ForwardEntryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.119.1) The status of forward entry.
+         * @param status (String, Available since v1.119.1) The status of forward entry.
          * 
          * @return builder
          * 
@@ -473,7 +473,7 @@ public final class ForwardEntryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.119.1) The status of forward entry.
+         * @param status (String, Available since v1.119.1) The status of forward entry.
          * 
          * @return builder
          * 

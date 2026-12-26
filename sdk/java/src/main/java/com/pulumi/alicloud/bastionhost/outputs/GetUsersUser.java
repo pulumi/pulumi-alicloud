@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetUsersUser {
     /**
-     * @return Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+     * @return (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
      * 
      */
     private String comment;
@@ -21,12 +21,12 @@ public final class GetUsersUser {
      */
     private String displayName;
     /**
-     * @return Specify the New User&#39;s Mailbox.
+     * @return (String) Specify the New User&#39;s Mailbox.
      * 
      */
     private String email;
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     private String id;
@@ -41,12 +41,12 @@ public final class GetUsersUser {
      */
     private String mobile;
     /**
-     * @return Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+     * @return (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
      * 
      */
     private String mobileCountryCode;
     /**
-     * @return Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+     * @return Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
      * 
      */
     private String source;
@@ -56,12 +56,12 @@ public final class GetUsersUser {
      */
     private String sourceUserId;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
      * 
      */
     private String status;
     /**
-     * @return The User ID.
+     * @return (String) The User ID.
      * 
      */
     private String userId;
@@ -73,7 +73,7 @@ public final class GetUsersUser {
 
     private GetUsersUser() {}
     /**
-     * @return Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
+     * @return (String) Specify the New of the User That Created the Remark Information. Supports up to 500 Characters.
      * 
      */
     public String comment() {
@@ -87,14 +87,14 @@ public final class GetUsersUser {
         return this.displayName;
     }
     /**
-     * @return Specify the New User&#39;s Mailbox.
+     * @return (String) Specify the New User&#39;s Mailbox.
      * 
      */
     public String email() {
         return this.email;
     }
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     public String id() {
@@ -115,14 +115,14 @@ public final class GetUsersUser {
         return this.mobile;
     }
     /**
-     * @return Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
+     * @return (String) Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN Value: CN: Mainland China (+86) HK: hong Kong, China (+852) Mo: Macau, China (+853) TW: Taiwan, China (+886) ru: Russian (+7) SG: Singapore (+65) My: malaysia (+60) ID: Indonesia (+62) De: Germany (+49) AU: Australia (+61) US: United States (+1) AE: dubai (+971) JP: Japan (+81) Introducing the Long-Range GB: United Kingdom (+44) in: India (+91) KR: South Korea (+82) Ph: philippines (+63) Ch: Switzerland (+41) Se: Sweden (+46).
      * 
      */
     public String mobileCountryCode() {
         return this.mobileCountryCode;
     }
     /**
-     * @return Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User.
+     * @return Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
      * 
      */
     public String source() {
@@ -136,14 +136,14 @@ public final class GetUsersUser {
         return this.sourceUserId;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The User ID.
+     * @return (String) The User ID.
      * 
      */
     public String userId() {

@@ -57,12 +57,15 @@ func GetInstances(ctx *pulumi.Context, args *GetInstancesArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getInstances.
 type GetInstancesArgs struct {
+	// The type of the domain name.
 	DomainType *string `pulumi:"domainType"`
 	// A list of instance IDs.
-	Ids  []string `pulumi:"ids"`
-	Lang *string  `pulumi:"lang"`
+	Ids []string `pulumi:"ids"`
+	// The language of the user.
+	Lang *string `pulumi:"lang"`
 	// File name where to save data source results (after running `pulumi preview`).
-	OutputFile   *string `pulumi:"outputFile"`
+	OutputFile *string `pulumi:"outputFile"`
+	// The IP address of the user client.
 	UserClientIp *string `pulumi:"userClientIp"`
 }
 
@@ -71,9 +74,9 @@ type GetInstancesResult struct {
 	DomainType *string `pulumi:"domainType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of instance IDs.
+	// (List) A list of instance IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of instances. Each element contains the following attributes:
+	// A list of instances.
 	Instances    []GetInstancesInstance `pulumi:"instances"`
 	Lang         *string                `pulumi:"lang"`
 	OutputFile   *string                `pulumi:"outputFile"`
@@ -87,12 +90,15 @@ func GetInstancesOutput(ctx *pulumi.Context, args GetInstancesOutputArgs, opts .
 
 // A collection of arguments for invoking getInstances.
 type GetInstancesOutputArgs struct {
+	// The type of the domain name.
 	DomainType pulumi.StringPtrInput `pulumi:"domainType"`
 	// A list of instance IDs.
-	Ids  pulumi.StringArrayInput `pulumi:"ids"`
-	Lang pulumi.StringPtrInput   `pulumi:"lang"`
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// The language of the user.
+	Lang pulumi.StringPtrInput `pulumi:"lang"`
 	// File name where to save data source results (after running `pulumi preview`).
-	OutputFile   pulumi.StringPtrInput `pulumi:"outputFile"`
+	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
+	// The IP address of the user client.
 	UserClientIp pulumi.StringPtrInput `pulumi:"userClientIp"`
 }
 
@@ -124,12 +130,12 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instance IDs.
+// (List) A list of instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of instances. Each element contains the following attributes:
+// A list of instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }

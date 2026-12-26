@@ -12,50 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetMasterSlaveServerGroupsGroupServer {
     /**
-     * @return ID of the attached ECS instance.
+     * @return (String) The description of the backend server. Available since v2.4.0.
+     * 
+     */
+    private String description;
+    /**
+     * @return (String) ID of the attached ECS instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The port used by the master slave server group.
+     * @return (Int) The port used by the master slave server group.
      * 
      */
     private Integer port;
     /**
-     * @return The server type of the attached ECS instance.
+     * @return (String) The server type of the attached ECS instance.
      * 
      */
     private String serverType;
     /**
-     * @return Weight associated to the ECS instance.
+     * @return (Int) Weight associated to the ECS instance.
      * 
      */
     private Integer weight;
 
     private GetMasterSlaveServerGroupsGroupServer() {}
     /**
-     * @return ID of the attached ECS instance.
+     * @return (String) The description of the backend server. Available since v2.4.0.
+     * 
+     */
+    public String description() {
+        return this.description;
+    }
+    /**
+     * @return (String) ID of the attached ECS instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The port used by the master slave server group.
+     * @return (Int) The port used by the master slave server group.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The server type of the attached ECS instance.
+     * @return (String) The server type of the attached ECS instance.
      * 
      */
     public String serverType() {
         return this.serverType;
     }
     /**
-     * @return Weight associated to the ECS instance.
+     * @return (Int) Weight associated to the ECS instance.
      * 
      */
     public Integer weight() {
@@ -71,6 +83,7 @@ public final class GetMasterSlaveServerGroupsGroupServer {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String description;
         private String instanceId;
         private Integer port;
         private String serverType;
@@ -78,12 +91,21 @@ public final class GetMasterSlaveServerGroupsGroupServer {
         public Builder() {}
         public Builder(GetMasterSlaveServerGroupsGroupServer defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.description = defaults.description;
     	      this.instanceId = defaults.instanceId;
     	      this.port = defaults.port;
     	      this.serverType = defaults.serverType;
     	      this.weight = defaults.weight;
         }
 
+        @CustomType.Setter
+        public Builder description(String description) {
+            if (description == null) {
+              throw new MissingRequiredPropertyException("GetMasterSlaveServerGroupsGroupServer", "description");
+            }
+            this.description = description;
+            return this;
+        }
         @CustomType.Setter
         public Builder instanceId(String instanceId) {
             if (instanceId == null) {
@@ -118,6 +140,7 @@ public final class GetMasterSlaveServerGroupsGroupServer {
         }
         public GetMasterSlaveServerGroupsGroupServer build() {
             final var _resultValue = new GetMasterSlaveServerGroupsGroupServer();
+            _resultValue.description = description;
             _resultValue.instanceId = instanceId;
             _resultValue.port = port;
             _resultValue.serverType = serverType;

@@ -15,17 +15,17 @@ import java.util.Objects;
 @CustomType
 public final class GetVirtualNodesNode {
     /**
-     * @return The Number of CPU.
+     * @return (Int) The Number of CPU.
      * 
      */
     private Integer cpu;
     /**
-     * @return The creation time of the virtual node.
+     * @return (String) The creation time of the virtual node.
      * 
      */
     private String createTime;
     /**
-     * @return The ENI instance ID.
+     * @return (String) The ENI instance ID.
      * 
      */
     private String eniInstanceId;
@@ -35,42 +35,42 @@ public final class GetVirtualNodesNode {
      */
     private List<GetVirtualNodesNodeEvent> events;
     /**
-     * @return The ID of the Virtual Node.
+     * @return (String) The ID of the Virtual Node.
      * 
      */
     private String id;
     /**
-     * @return The IP address of a public network.
+     * @return (String) The IP address of a public network.
      * 
      */
     private String internetIp;
     /**
-     * @return The private IP address of the RDS instance.
+     * @return (String) The private IP address of the RDS instance.
      * 
      */
     private String intranetIp;
     /**
-     * @return The memory size.
+     * @return (Int) The memory size.
      * 
      */
     private Integer memory;
     /**
-     * @return The ram role.
+     * @return (String) The ram role.
      * 
      */
     private String ramRoleName;
     /**
-     * @return The resource group ID.
+     * @return The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account&#39;s default resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The security group ID.
+     * @return VNode itself and by VNode created (ECI) the security group used by.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The Status of the virtual node.
+     * @return The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      * 
      */
     private String status;
@@ -80,7 +80,7 @@ public final class GetVirtualNodesNode {
      */
     private Map<String,String> tags;
     /**
-     * @return Of the virtual node number.
+     * @return (String) Of the virtual node number.
      * 
      */
     private String virtualNodeId;
@@ -89,35 +89,39 @@ public final class GetVirtualNodesNode {
      * 
      */
     private String virtualNodeName;
+    /**
+     * @return (String) The ID of the VPC.
+     * 
+     */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return The ID of the vSwitch.
      * 
      */
     private String vswitchId;
     /**
-     * @return The Zone.
+     * @return (String) The Zone.
      * 
      */
     private String zoneId;
 
     private GetVirtualNodesNode() {}
     /**
-     * @return The Number of CPU.
+     * @return (Int) The Number of CPU.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return The creation time of the virtual node.
+     * @return (String) The creation time of the virtual node.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ENI instance ID.
+     * @return (String) The ENI instance ID.
      * 
      */
     public String eniInstanceId() {
@@ -131,56 +135,56 @@ public final class GetVirtualNodesNode {
         return this.events;
     }
     /**
-     * @return The ID of the Virtual Node.
+     * @return (String) The ID of the Virtual Node.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The IP address of a public network.
+     * @return (String) The IP address of a public network.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The private IP address of the RDS instance.
+     * @return (String) The private IP address of the RDS instance.
      * 
      */
     public String intranetIp() {
         return this.intranetIp;
     }
     /**
-     * @return The memory size.
+     * @return (Int) The memory size.
      * 
      */
     public Integer memory() {
         return this.memory;
     }
     /**
-     * @return The ram role.
+     * @return (String) The ram role.
      * 
      */
     public String ramRoleName() {
         return this.ramRoleName;
     }
     /**
-     * @return The resource group ID.
+     * @return The resource group ID. If when you create a GPU does not specify a resource group instance will automatically add the account&#39;s default resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The security group ID.
+     * @return VNode itself and by VNode created (ECI) the security group used by.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The Status of the virtual node.
+     * @return The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      * 
      */
     public String status() {
@@ -194,7 +198,7 @@ public final class GetVirtualNodesNode {
         return this.tags;
     }
     /**
-     * @return Of the virtual node number.
+     * @return (String) Of the virtual node number.
      * 
      */
     public String virtualNodeId() {
@@ -207,18 +211,22 @@ public final class GetVirtualNodesNode {
     public String virtualNodeName() {
         return this.virtualNodeName;
     }
+    /**
+     * @return (String) The ID of the VPC.
+     * 
+     */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return The ID of the vSwitch.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The Zone.
+     * @return (String) The Zone.
      * 
      */
     public String zoneId() {

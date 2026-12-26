@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetGatewayVpnAttachmentsResult {
     /**
-     * @return A list of Vpn Attachment Entries. Each element contains the following attributes:
+     * @return A list of Vpn Attachment Entries.
      * 
      */
     private List<GetGatewayVpnAttachmentsAttachment> attachments;
@@ -26,13 +26,13 @@ public final class GetGatewayVpnAttachmentsResult {
      */
     private String id;
     /**
-     * @return A list of Vpn Attachment IDs.
+     * @return (List) A list of Vpn Attachment IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Vpn Attachments.
+     * @return (List) A list of name of Vpn Attachments.
      * 
      */
     private List<String> names;
@@ -40,14 +40,14 @@ public final class GetGatewayVpnAttachmentsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The negotiation status of Tunnel. - **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+     * @return (String) The negotiation status of Tunnel. - `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
      * 
      */
     private @Nullable String status;
 
     private GetGatewayVpnAttachmentsResult() {}
     /**
-     * @return A list of Vpn Attachment Entries. Each element contains the following attributes:
+     * @return A list of Vpn Attachment Entries.
      * 
      */
     public List<GetGatewayVpnAttachmentsAttachment> attachments() {
@@ -61,7 +61,7 @@ public final class GetGatewayVpnAttachmentsResult {
         return this.id;
     }
     /**
-     * @return A list of Vpn Attachment IDs.
+     * @return (List) A list of Vpn Attachment IDs.
      * 
      */
     public List<String> ids() {
@@ -71,7 +71,7 @@ public final class GetGatewayVpnAttachmentsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Vpn Attachments.
+     * @return (List) A list of name of Vpn Attachments.
      * 
      */
     public List<String> names() {
@@ -87,7 +87,7 @@ public final class GetGatewayVpnAttachmentsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The negotiation status of Tunnel. - **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+     * @return (String) The negotiation status of Tunnel. - `ikeSaNotEstablished`: Phase 1 negotiations failed.- `ikeSaEstablished`: Phase 1 negotiations succeeded.- `ipsecSaNotEstablished`: Phase 2 negotiations failed.- `ipsecSaEstablished`: Phase 2 negotiations succeeded.
      * 
      */
     public Optional<String> status() {

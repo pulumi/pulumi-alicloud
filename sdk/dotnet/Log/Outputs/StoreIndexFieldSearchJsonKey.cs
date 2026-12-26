@@ -18,17 +18,15 @@ namespace Pulumi.AliCloud.Log.Outputs
         /// </summary>
         public readonly string? Alias;
         /// <summary>
-        /// Whether to enable statistics. default to true.
-        /// 
-        /// &gt; **Note:** At least one of the "FullText" and "FieldSearch" should be specified.
+        /// Whether to enable statistics. default to `True`.
         /// </summary>
         public readonly bool? DocValue;
         /// <summary>
-        /// When using the JsonKeys field, this field is required.
+        /// When using the `JsonKeys` field, this field is required.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        /// The type of one field. Valid values: `Long`, `Text`, `Double`. Default to `Long`
         /// </summary>
         public readonly string? Type;
 

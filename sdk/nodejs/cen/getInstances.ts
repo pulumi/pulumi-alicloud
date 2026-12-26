@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN instances available to the user.
  *
+ * > **NOTE:** Available since v1.18.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -51,7 +53,7 @@ export interface GetInstancesArgs {
      */
     outputFile?: string;
     /**
-     * The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+     * The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      */
     status?: string;
     /**
@@ -69,30 +71,32 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of CEN instances IDs.
+     * (List) A list of CEN instances IDs.
      */
     readonly ids: string[];
     /**
-     * A list of CEN instances. Each element contains the following attributes:
+     * A list of CEN instances.
      */
     readonly instances: outputs.cen.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of CEN instances names.
+     * (List) A list of CEN instances names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * Status of the CEN instance, including "Creating", "Active" and "Deleting".
+     * (String) Status of the CEN instance, including "Creating", "Active" and "Deleting".
      */
     readonly status?: string;
     /**
-     * A map of tags assigned to the Cen Instance.
+     * (Map) A map of tags assigned to the Cen Instance.
      */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides CEN instances available to the user.
+ *
+ * > **NOTE:** Available since v1.18.0.
  *
  * ## Example Usage
  *
@@ -136,7 +140,7 @@ export interface GetInstancesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+     * The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

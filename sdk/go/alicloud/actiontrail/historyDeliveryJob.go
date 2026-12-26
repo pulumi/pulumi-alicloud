@@ -126,9 +126,9 @@ import (
 type HistoryDeliveryJob struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The status of the resource
+	// (Int) The status of the resource
 	Status pulumi.IntOutput `pulumi:"status"`
 	// The Track Name.
 	TrailName pulumi.StringOutput `pulumi:"trailName"`
@@ -167,18 +167,18 @@ func GetHistoryDeliveryJob(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HistoryDeliveryJob resources.
 type historyDeliveryJobState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// The status of the resource
+	// (Int) The status of the resource
 	Status *int `pulumi:"status"`
 	// The Track Name.
 	TrailName *string `pulumi:"trailName"`
 }
 
 type HistoryDeliveryJobState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// The status of the resource
+	// (Int) The status of the resource
 	Status pulumi.IntPtrInput
 	// The Track Name.
 	TrailName pulumi.StringPtrInput
@@ -292,12 +292,12 @@ func (o HistoryDeliveryJobOutput) ToHistoryDeliveryJobOutputWithContext(ctx cont
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o HistoryDeliveryJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HistoryDeliveryJob) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (Int) The status of the resource
 func (o HistoryDeliveryJobOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *HistoryDeliveryJob) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }

@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DbInstanceInstanceNetInfoPortList {
     /**
-     * @return The port that is used to connect.
+     * @return (String) The port that is used to connect.
      * 
      */
     private @Nullable String port;
     /**
-     * @return The protocol of the port.
+     * @return (String) The protocol of the port.
      * 
      */
     private @Nullable String protocol;
 
     private DbInstanceInstanceNetInfoPortList() {}
     /**
-     * @return The port that is used to connect.
+     * @return (String) The port that is used to connect.
      * 
      */
     public Optional<String> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The protocol of the port.
+     * @return (String) The protocol of the port.
      * 
      */
     public Optional<String> protocol() {

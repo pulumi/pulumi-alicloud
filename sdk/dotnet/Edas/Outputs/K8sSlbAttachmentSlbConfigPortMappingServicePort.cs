@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Edas.Outputs
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The protocol of k8s service, values can be 'TCP' or 'UDP'.
+        /// The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
         /// </summary>
         public readonly string Protocol;
         /// <summary>

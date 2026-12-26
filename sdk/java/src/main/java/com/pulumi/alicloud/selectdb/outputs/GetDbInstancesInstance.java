@@ -12,314 +12,314 @@ import java.util.Objects;
 @CustomType
 public final class GetDbInstancesInstance {
     /**
-     * @return The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     private Integer cacheSizePostpaid;
     /**
-     * @return The sum of cache size for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      * 
      */
     private Integer cacheSizePrepaid;
     /**
-     * @return The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      * 
      */
     private Integer clusterCountPostpaid;
     /**
-     * @return The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      * 
      */
     private Integer clusterCountPrepaid;
     /**
-     * @return The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     private Integer cpuPostpaid;
     /**
-     * @return The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      * 
      */
     private Integer cpuPrepaid;
     /**
-     * @return The DBInstance description.
+     * @return (String) The DBInstance description.
      * 
      */
     private String dbInstanceDescription;
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     private String dbInstanceId;
     /**
-     * @return The Engine of the DBInstance.
+     * @return (String) The Engine of the DBInstance.
      * 
      */
     private String engine;
     /**
-     * @return The engine minor version of the DBInstance.
+     * @return (String) The engine minor version of the DBInstance.
      * 
      */
     private String engineMinorVersion;
     /**
-     * @return The engine version of the DBInstance.
+     * @return (String) The engine version of the DBInstance.
      * 
      */
     private String engineVersion;
     /**
-     * @return The time when DBInstance is created.
+     * @return (String) The time when DBInstance is created.
      * 
      */
     private String gmtCreated;
     /**
-     * @return The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * @return (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      * 
      */
     private String gmtExpired;
     /**
-     * @return The time when DBInstance is modified.
+     * @return (String) The time when DBInstance is modified.
      * 
      */
     private String gmtModified;
     /**
-     * @return The resource ID in terraform of DBInstance.
+     * @return (String) The resource ID in terraform of DBInstance.
      * 
      */
     private String id;
     /**
-     * @return The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * @return (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      * 
      */
     private String lockMode;
     /**
-     * @return The reason why the instance is locked.
+     * @return (String) The reason why the instance is locked.
      * 
      */
     private String lockReason;
     /**
-     * @return The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     private Integer memoryPostpaid;
     /**
-     * @return The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      * 
      */
     private Integer memoryPrepaid;
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return The ID of region for DBInstance.
+     * @return (String) The ID of region for DBInstance.
      * 
      */
     private String regionId;
     /**
-     * @return The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+     * @return (String) The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
      * 
      */
     private String status;
     /**
-     * @return The sub domain of DBInstance.
+     * @return (String) The sub domain of DBInstance.
      * 
      */
     private String subDomain;
     /**
-     * @return The ID of the VPC for DBInstance.
+     * @return (String) The ID of the VPC for DBInstance.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of vswitch for DBInstance.
+     * @return (String) The ID of vswitch for DBInstance.
      * 
      */
     private String vswitchId;
     /**
-     * @return The ID of zone for DBInstance.
+     * @return (String) The ID of zone for DBInstance.
      * 
      */
     private String zoneId;
 
     private GetDbInstancesInstance() {}
     /**
-     * @return The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Integer cacheSizePostpaid() {
         return this.cacheSizePostpaid;
     }
     /**
-     * @return The sum of cache size for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      * 
      */
     public Integer cacheSizePrepaid() {
         return this.cacheSizePrepaid;
     }
     /**
-     * @return The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Integer clusterCountPostpaid() {
         return this.clusterCountPostpaid;
     }
     /**
-     * @return The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      * 
      */
     public Integer clusterCountPrepaid() {
         return this.clusterCountPrepaid;
     }
     /**
-     * @return The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Integer cpuPostpaid() {
         return this.cpuPostpaid;
     }
     /**
-     * @return The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      * 
      */
     public Integer cpuPrepaid() {
         return this.cpuPrepaid;
     }
     /**
-     * @return The DBInstance description.
+     * @return (String) The DBInstance description.
      * 
      */
     public String dbInstanceDescription() {
         return this.dbInstanceDescription;
     }
     /**
-     * @return The instance ID.
+     * @return (String) The instance ID.
      * 
      */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }
     /**
-     * @return The Engine of the DBInstance.
+     * @return (String) The Engine of the DBInstance.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The engine minor version of the DBInstance.
+     * @return (String) The engine minor version of the DBInstance.
      * 
      */
     public String engineMinorVersion() {
         return this.engineMinorVersion;
     }
     /**
-     * @return The engine version of the DBInstance.
+     * @return (String) The engine version of the DBInstance.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The time when DBInstance is created.
+     * @return (String) The time when DBInstance is created.
      * 
      */
     public String gmtCreated() {
         return this.gmtCreated;
     }
     /**
-     * @return The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * @return (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      * 
      */
     public String gmtExpired() {
         return this.gmtExpired;
     }
     /**
-     * @return The time when DBInstance is modified.
+     * @return (String) The time when DBInstance is modified.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The resource ID in terraform of DBInstance.
+     * @return (String) The resource ID in terraform of DBInstance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * @return (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The reason why the instance is locked.
+     * @return (String) The reason why the instance is locked.
      * 
      */
     public String lockReason() {
         return this.lockReason;
     }
     /**
-     * @return The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Integer memoryPostpaid() {
         return this.memoryPostpaid;
     }
     /**
-     * @return The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      * 
      */
     public Integer memoryPrepaid() {
         return this.memoryPrepaid;
     }
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+     * @return (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The ID of region for DBInstance.
+     * @return (String) The ID of region for DBInstance.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+     * @return (String) The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The sub domain of DBInstance.
+     * @return (String) The sub domain of DBInstance.
      * 
      */
     public String subDomain() {
         return this.subDomain;
     }
     /**
-     * @return The ID of the VPC for DBInstance.
+     * @return (String) The ID of the VPC for DBInstance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of vswitch for DBInstance.
+     * @return (String) The ID of vswitch for DBInstance.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The ID of zone for DBInstance.
+     * @return (String) The ID of zone for DBInstance.
      * 
      */
     public String zoneId() {

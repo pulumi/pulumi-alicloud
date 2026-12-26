@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Slb.Inputs
         private InputList<string>? _serverIds;
 
         /// <summary>
-        /// The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+        /// The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
         /// </summary>
         public InputList<string> ServerIds
         {
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Slb.Inputs
         }
 
         /// <summary>
-        /// Specify the type of the backend server. Default value: `Ecs`. Valid values: `Ecs`, `Eni`.
+        /// Specify the type of the backend server. Default value: `Ecs`. Valid values: `Ecs`, `Eni`, `Eci`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

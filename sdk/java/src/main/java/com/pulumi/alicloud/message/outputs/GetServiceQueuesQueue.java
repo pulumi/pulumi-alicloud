@@ -13,62 +13,62 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceQueuesQueue {
     /**
-     * @return The total number of messages that are in the Active state in the queue. The value is an approximate number.
+     * @return (Int) The total number of messages that are in the Active state in the queue. The value is an approximate number.
      * 
      */
     private Integer activeMessages;
     /**
-     * @return The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     private Integer createTime;
     /**
-     * @return The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
+     * @return (Int) The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
      * 
      */
     private Integer delayMessages;
     /**
-     * @return The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
+     * @return (Int) The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
      * 
      */
     private Integer delaySeconds;
     /**
-     * @return The ID of the Queue. Its value is same as Queue Name.
+     * @return (String) The ID of the Queue. Its value is same as Queue Name.
      * 
      */
     private String id;
     /**
-     * @return The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
+     * @return (Int) The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
      * 
      */
     private Integer inactiveMessages;
     /**
-     * @return The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     private Integer lastModifyTime;
     /**
-     * @return Indicates whether the log management feature is enabled for the queue.
+     * @return (Bool) Indicates whether the log management feature is enabled for the queue.
      * 
      */
     private Boolean loggingEnabled;
     /**
-     * @return The maximum size of a message body that can be sent to the queue. Unit: bytes.
+     * @return (Int) The maximum size of a message body that can be sent to the queue. Unit: bytes.
      * 
      */
     private Integer maximumMessageSize;
     /**
-     * @return The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
+     * @return (Int) The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
      * 
      */
     private Integer messageRetentionPeriod;
     /**
-     * @return The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
+     * @return (Int) The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
      * 
      */
     private Integer pollingWaitSeconds;
     /**
-     * @return The internal url of the queue.
+     * @return (String) The internal url of the queue.
      * 
      */
     private String queueInternalUrl;
@@ -78,96 +78,96 @@ public final class GetServiceQueuesQueue {
      */
     private String queueName;
     /**
-     * @return The url of the queue.
+     * @return (String) The url of the queue.
      * 
      */
     private String queueUrl;
     /**
-     * @return The invisibility period for which the received message remains the Inactive state. Unit: seconds.
+     * @return (Int) The invisibility period for which the received message remains the Inactive state. Unit: seconds.
      * 
      */
     private Integer visibilityTimeout;
 
     private GetServiceQueuesQueue() {}
     /**
-     * @return The total number of messages that are in the Active state in the queue. The value is an approximate number.
+     * @return (Int) The total number of messages that are in the Active state in the queue. The value is an approximate number.
      * 
      */
     public Integer activeMessages() {
         return this.activeMessages;
     }
     /**
-     * @return The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
+     * @return (Int) The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
      * 
      */
     public Integer delayMessages() {
         return this.delayMessages;
     }
     /**
-     * @return The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
+     * @return (Int) The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
      * 
      */
     public Integer delaySeconds() {
         return this.delaySeconds;
     }
     /**
-     * @return The ID of the Queue. Its value is same as Queue Name.
+     * @return (String) The ID of the Queue. Its value is same as Queue Name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
+     * @return (Int) The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
      * 
      */
     public Integer inactiveMessages() {
         return this.inactiveMessages;
     }
     /**
-     * @return The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     public Integer lastModifyTime() {
         return this.lastModifyTime;
     }
     /**
-     * @return Indicates whether the log management feature is enabled for the queue.
+     * @return (Bool) Indicates whether the log management feature is enabled for the queue.
      * 
      */
     public Boolean loggingEnabled() {
         return this.loggingEnabled;
     }
     /**
-     * @return The maximum size of a message body that can be sent to the queue. Unit: bytes.
+     * @return (Int) The maximum size of a message body that can be sent to the queue. Unit: bytes.
      * 
      */
     public Integer maximumMessageSize() {
         return this.maximumMessageSize;
     }
     /**
-     * @return The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
+     * @return (Int) The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
      * 
      */
     public Integer messageRetentionPeriod() {
         return this.messageRetentionPeriod;
     }
     /**
-     * @return The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
+     * @return (Int) The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
      * 
      */
     public Integer pollingWaitSeconds() {
         return this.pollingWaitSeconds;
     }
     /**
-     * @return The internal url of the queue.
+     * @return (String) The internal url of the queue.
      * 
      */
     public String queueInternalUrl() {
@@ -181,14 +181,14 @@ public final class GetServiceQueuesQueue {
         return this.queueName;
     }
     /**
-     * @return The url of the queue.
+     * @return (String) The url of the queue.
      * 
      */
     public String queueUrl() {
         return this.queueUrl;
     }
     /**
-     * @return The invisibility period for which the received message remains the Inactive state. Unit: seconds.
+     * @return (Int) The invisibility period for which the received message remains the Inactive state. Unit: seconds.
      * 
      */
     public Integer visibilityTimeout() {

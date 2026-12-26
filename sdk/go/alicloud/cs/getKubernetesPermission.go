@@ -70,7 +70,7 @@ type LookupKubernetesPermissionResult struct {
 	Id string `pulumi:"id"`
 	// A list of user permission. See `permissions` below.
 	Permissions []GetKubernetesPermissionPermission `pulumi:"permissions"`
-	// The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
+	// (String) The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
 	Uid string `pulumi:"uid"`
 }
 
@@ -114,7 +114,7 @@ func (o LookupKubernetesPermissionResultOutput) Permissions() GetKubernetesPermi
 	return o.ApplyT(func(v LookupKubernetesPermissionResult) []GetKubernetesPermissionPermission { return v.Permissions }).(GetKubernetesPermissionPermissionArrayOutput)
 }
 
-// The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
+// (String) The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
 func (o LookupKubernetesPermissionResultOutput) Uid() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesPermissionResult) string { return v.Uid }).(pulumi.StringOutput)
 }

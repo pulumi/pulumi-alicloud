@@ -71,17 +71,17 @@ import (
 type ScimServerCredential struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.245.0) The time when the SCIM credential was created.
+	// (String, Available since v1.245.0) The time when the SCIM credential was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The ID of the SCIM credential.
+	// (String) The ID of the SCIM credential.
 	CredentialId pulumi.StringOutput `pulumi:"credentialId"`
 	// The name of file that can save Credential ID and Credential Secret. Strongly suggest you to specified it when you creating credential, otherwise, you wouldn't get its secret ever.
 	CredentialSecretFile pulumi.StringPtrOutput `pulumi:"credentialSecretFile"`
-	// (Available since v1.245.0) The type of the SCIM credential.
+	// (String, Available since v1.245.0) The type of the SCIM credential.
 	CredentialType pulumi.StringOutput `pulumi:"credentialType"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringOutput `pulumi:"directoryId"`
-	// (Available since v1.245.0) The time when the SCIM credential expires.
+	// (String, Available since v1.245.0) The time when the SCIM credential expires.
 	ExpireTime pulumi.StringOutput `pulumi:"expireTime"`
 	// The status of the SCIM Server Credential. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -120,34 +120,34 @@ func GetScimServerCredential(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ScimServerCredential resources.
 type scimServerCredentialState struct {
-	// (Available since v1.245.0) The time when the SCIM credential was created.
+	// (String, Available since v1.245.0) The time when the SCIM credential was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The ID of the SCIM credential.
+	// (String) The ID of the SCIM credential.
 	CredentialId *string `pulumi:"credentialId"`
 	// The name of file that can save Credential ID and Credential Secret. Strongly suggest you to specified it when you creating credential, otherwise, you wouldn't get its secret ever.
 	CredentialSecretFile *string `pulumi:"credentialSecretFile"`
-	// (Available since v1.245.0) The type of the SCIM credential.
+	// (String, Available since v1.245.0) The type of the SCIM credential.
 	CredentialType *string `pulumi:"credentialType"`
 	// The ID of the Directory.
 	DirectoryId *string `pulumi:"directoryId"`
-	// (Available since v1.245.0) The time when the SCIM credential expires.
+	// (String, Available since v1.245.0) The time when the SCIM credential expires.
 	ExpireTime *string `pulumi:"expireTime"`
 	// The status of the SCIM Server Credential. Valid values: `Enabled`, `Disabled`.
 	Status *string `pulumi:"status"`
 }
 
 type ScimServerCredentialState struct {
-	// (Available since v1.245.0) The time when the SCIM credential was created.
+	// (String, Available since v1.245.0) The time when the SCIM credential was created.
 	CreateTime pulumi.StringPtrInput
-	// The ID of the SCIM credential.
+	// (String) The ID of the SCIM credential.
 	CredentialId pulumi.StringPtrInput
 	// The name of file that can save Credential ID and Credential Secret. Strongly suggest you to specified it when you creating credential, otherwise, you wouldn't get its secret ever.
 	CredentialSecretFile pulumi.StringPtrInput
-	// (Available since v1.245.0) The type of the SCIM credential.
+	// (String, Available since v1.245.0) The type of the SCIM credential.
 	CredentialType pulumi.StringPtrInput
 	// The ID of the Directory.
 	DirectoryId pulumi.StringPtrInput
-	// (Available since v1.245.0) The time when the SCIM credential expires.
+	// (String, Available since v1.245.0) The time when the SCIM credential expires.
 	ExpireTime pulumi.StringPtrInput
 	// The status of the SCIM Server Credential. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringPtrInput
@@ -269,12 +269,12 @@ func (o ScimServerCredentialOutput) ToScimServerCredentialOutputWithContext(ctx 
 	return o
 }
 
-// (Available since v1.245.0) The time when the SCIM credential was created.
+// (String, Available since v1.245.0) The time when the SCIM credential was created.
 func (o ScimServerCredentialOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimServerCredential) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the SCIM credential.
+// (String) The ID of the SCIM credential.
 func (o ScimServerCredentialOutput) CredentialId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimServerCredential) pulumi.StringOutput { return v.CredentialId }).(pulumi.StringOutput)
 }
@@ -284,7 +284,7 @@ func (o ScimServerCredentialOutput) CredentialSecretFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v *ScimServerCredential) pulumi.StringPtrOutput { return v.CredentialSecretFile }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.245.0) The type of the SCIM credential.
+// (String, Available since v1.245.0) The type of the SCIM credential.
 func (o ScimServerCredentialOutput) CredentialType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimServerCredential) pulumi.StringOutput { return v.CredentialType }).(pulumi.StringOutput)
 }
@@ -294,7 +294,7 @@ func (o ScimServerCredentialOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimServerCredential) pulumi.StringOutput { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.245.0) The time when the SCIM credential expires.
+// (String, Available since v1.245.0) The time when the SCIM credential expires.
 func (o ScimServerCredentialOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimServerCredential) pulumi.StringOutput { return v.ExpireTime }).(pulumi.StringOutput)
 }

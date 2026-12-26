@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Governance.Outputs
     public sealed class GetBaselinesBaselineResult
     {
         /// <summary>
-        /// Baseline ID
+        /// (String) Baseline ID
         /// </summary>
         public readonly string BaselineId;
         /// <summary>
-        /// Baseline Name.
+        /// (String) Baseline Name.
         /// </summary>
         public readonly string BaselineName;
         /// <summary>
-        /// Baseline Description.
+        /// (String) Baseline Description.
         /// </summary>
         public readonly string Description;
 

@@ -69,19 +69,19 @@ namespace Pulumi.AliCloud.cloudPhone
     public partial class Policy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether to turn on local camera redirection.
+        /// Whether to turn on local camera redirection. Valid values: `On`, `Off`.
         /// </summary>
         [Output("cameraRedirect")]
         public Output<string> CameraRedirect { get; private set; } = null!;
 
         /// <summary>
-        /// Clipboard permissions.
+        /// Clipboard permissions. Valid values: `Read`, `Write`, `Readwrite`, `Off`.
         /// </summary>
         [Output("clipboard")]
         public Output<string> Clipboard { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to lock the resolution.
+        /// Whether to lock the resolution. Valid values: `On`, `Off`.
         /// </summary>
         [Output("lockResolution")]
         public Output<string> LockResolution { get; private set; } = null!;
@@ -157,19 +157,19 @@ namespace Pulumi.AliCloud.cloudPhone
     public sealed class PolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to turn on local camera redirection.
+        /// Whether to turn on local camera redirection. Valid values: `On`, `Off`.
         /// </summary>
         [Input("cameraRedirect")]
         public Input<string>? CameraRedirect { get; set; }
 
         /// <summary>
-        /// Clipboard permissions.
+        /// Clipboard permissions. Valid values: `Read`, `Write`, `Readwrite`, `Off`.
         /// </summary>
         [Input("clipboard")]
         public Input<string>? Clipboard { get; set; }
 
         /// <summary>
-        /// Whether to lock the resolution.
+        /// Whether to lock the resolution. Valid values: `On`, `Off`.
         /// </summary>
         [Input("lockResolution")]
         public Input<string>? LockResolution { get; set; }
@@ -207,19 +207,19 @@ namespace Pulumi.AliCloud.cloudPhone
     public sealed class PolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to turn on local camera redirection.
+        /// Whether to turn on local camera redirection. Valid values: `On`, `Off`.
         /// </summary>
         [Input("cameraRedirect")]
         public Input<string>? CameraRedirect { get; set; }
 
         /// <summary>
-        /// Clipboard permissions.
+        /// Clipboard permissions. Valid values: `Read`, `Write`, `Readwrite`, `Off`.
         /// </summary>
         [Input("clipboard")]
         public Input<string>? Clipboard { get; set; }
 
         /// <summary>
-        /// Whether to lock the resolution.
+        /// Whether to lock the resolution. Valid values: `On`, `Off`.
         /// </summary>
         [Input("lockResolution")]
         public Input<string>? LockResolution { get; set; }

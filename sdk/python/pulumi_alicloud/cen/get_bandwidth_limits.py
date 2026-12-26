@@ -58,7 +58,7 @@ class GetBandwidthLimitsResult:
     @pulumi.getter
     def limits(self) -> Sequence['outputs.GetBandwidthLimitsLimitResult']:
         """
-        A list of CEN Bandwidth Limits. Each element contains the following attributes:
+        A list of CEN Bandwidth Limits.
         """
         return pulumi.get(self, "limits")
 
@@ -86,15 +86,7 @@ def get_bandwidth_limits(instance_ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides CEN Bandwidth Limits available to the user.
 
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    bwl = alicloud.cen.get_bandwidth_limits(instance_ids=["cen-id1"])
-    pulumi.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits[0].local_region_id)
-    ```
+    > **NOTE:** Available since v1.19.0+.
 
 
     :param Sequence[_builtins.str] instance_ids: A list of CEN instances IDs.
@@ -117,15 +109,7 @@ def get_bandwidth_limits_output(instance_ids: pulumi.Input[Optional[Sequence[pul
     """
     This data source provides CEN Bandwidth Limits available to the user.
 
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-
-    bwl = alicloud.cen.get_bandwidth_limits(instance_ids=["cen-id1"])
-    pulumi.export("firstCenBandwidthLimitsLocalRegionId", bwl.limits[0].local_region_id)
-    ```
+    > **NOTE:** Available since v1.19.0+.
 
 
     :param Sequence[_builtins.str] instance_ids: A list of CEN instances IDs.

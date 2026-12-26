@@ -50,7 +50,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of Sddp Instances. Each element contains the following attributes:
+        A list of Sddp Instances.
         """
         return pulumi.get(self, "instances")
 

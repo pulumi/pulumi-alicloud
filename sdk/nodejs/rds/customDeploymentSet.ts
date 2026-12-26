@@ -92,9 +92,9 @@ export class CustomDeploymentSet extends pulumi.CustomResource {
     /**
      * Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
      *
-     * Default value: 3
+     * Default value: `3`
      *
-     * > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+     * > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
      */
     declare public readonly groupCount: pulumi.Output<number | undefined>;
     /**
@@ -102,11 +102,11 @@ export class CustomDeploymentSet extends pulumi.CustomResource {
      * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
      * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
      *
-     * Default value: CancelMembershipAndStart.
+     * Default value: `CancelMembershipAndStart`.
      */
     declare public readonly onUnableToRedeployFailedInstance: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class CustomDeploymentSet extends pulumi.CustomResource {
      * - `AvailabilityGroup`: the high availability policy of the deployment set group.
      * - `LowLatency`: Network low latency policy.
      *
-     * Default value: Availability.
+     * Default value: `Availability`.
      */
     declare public readonly strategy: pulumi.Output<string>;
 
@@ -167,9 +167,9 @@ export interface CustomDeploymentSetState {
     /**
      * Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
      *
-     * Default value: 3
+     * Default value: `3`
      *
-     * > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+     * > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
      */
     groupCount?: pulumi.Input<number | undefined>;
     /**
@@ -177,11 +177,11 @@ export interface CustomDeploymentSetState {
      * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
      * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
      *
-     * Default value: CancelMembershipAndStart.
+     * Default value: `CancelMembershipAndStart`.
      */
     onUnableToRedeployFailedInstance?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -190,7 +190,7 @@ export interface CustomDeploymentSetState {
      * - `AvailabilityGroup`: the high availability policy of the deployment set group.
      * - `LowLatency`: Network low latency policy.
      *
-     * Default value: Availability.
+     * Default value: `Availability`.
      */
     strategy?: pulumi.Input<string | undefined>;
 }
@@ -210,9 +210,9 @@ export interface CustomDeploymentSetArgs {
     /**
      * Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
      *
-     * Default value: 3
+     * Default value: `3`
      *
-     * > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+     * > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
      */
     groupCount?: pulumi.Input<number | undefined>;
     /**
@@ -220,7 +220,7 @@ export interface CustomDeploymentSetArgs {
      * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
      * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
      *
-     * Default value: CancelMembershipAndStart.
+     * Default value: `CancelMembershipAndStart`.
      */
     onUnableToRedeployFailedInstance?: pulumi.Input<string | undefined>;
     /**
@@ -229,7 +229,7 @@ export interface CustomDeploymentSetArgs {
      * - `AvailabilityGroup`: the high availability policy of the deployment set group.
      * - `LowLatency`: Network low latency policy.
      *
-     * Default value: Availability.
+     * Default value: `Availability`.
      */
     strategy?: pulumi.Input<string | undefined>;
 }

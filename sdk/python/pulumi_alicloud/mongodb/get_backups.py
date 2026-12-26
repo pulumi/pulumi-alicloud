@@ -60,7 +60,7 @@ class GetBackupsResult:
     @pulumi.getter(name="backupId")
     def backup_id(self) -> Optional[_builtins.str]:
         """
-        Backup Id.
+        (String) Backup Id.
         """
         return pulumi.get(self, "backup_id")
 
@@ -68,7 +68,7 @@ class GetBackupsResult:
     @pulumi.getter
     def backups(self) -> Sequence['outputs.GetBackupsBackupResult']:
         """
-        A list of Backup Entries. Each element contains the following attributes:
+        A list of Backup Entries.
         """
         return pulumi.get(self, "backups")
 
@@ -99,7 +99,7 @@ class GetBackupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Backup IDs.
+        (List) A list of Backup IDs.
         """
         return pulumi.get(self, "ids")
 

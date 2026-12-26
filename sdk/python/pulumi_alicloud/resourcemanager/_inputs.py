@@ -39,6 +39,12 @@ __all__ = [
     'MultiAccountDeliveryChannelResourceSnapshotDeliverySlsPropertiesArgsDict',
     'ResourceGroupRegionStatusArgs',
     'ResourceGroupRegionStatusArgsDict',
+    'ResourceShareAccepterInvitationFailedDetailArgs',
+    'ResourceShareAccepterInvitationFailedDetailArgsDict',
+    'ResourceShareAccepterSharedResourceArgs',
+    'ResourceShareAccepterSharedResourceArgsDict',
+    'ResourceShareAccepterTimeoutsArgs',
+    'ResourceShareAccepterTimeoutsArgsDict',
     'ResourceShareResourceArgs',
     'ResourceShareResourceArgsDict',
     'ResourceShareResourcePropertyArgs',
@@ -150,6 +156,7 @@ class DeliveryChannelResourceChangeDeliveryArgsDict(TypedDict):
     The type of the delivery destination.
 
     Valid values:
+
     - SLS
     """
 
@@ -171,6 +178,7 @@ class DeliveryChannelResourceChangeDeliveryArgs:
         :param pulumi.Input[_builtins.str] target_type: The type of the delivery destination.
                
                Valid values:
+               
                - SLS
         """
         if enabled is not None:
@@ -229,6 +237,7 @@ class DeliveryChannelResourceChangeDeliveryArgs:
         The type of the delivery destination.
 
         Valid values:
+
         - SLS
         """
         return pulumi.get(self, "target_type")
@@ -288,6 +297,7 @@ class DeliveryChannelResourceSnapshotDeliveryArgsDict(TypedDict):
     The type of the delivery destination.
 
     Valid values:
+
     - `OSS` for standard delivery
     - `OSS` or `SLS` for custom delivery
     """
@@ -314,6 +324,7 @@ class DeliveryChannelResourceSnapshotDeliveryArgs:
         :param pulumi.Input[_builtins.str] target_type: The type of the delivery destination.
                
                Valid values:
+               
                - `OSS` for standard delivery
                - `OSS` or `SLS` for custom delivery
         """
@@ -401,6 +412,7 @@ class DeliveryChannelResourceSnapshotDeliveryArgs:
         The type of the delivery destination.
 
         Valid values:
+
         - `OSS` for standard delivery
         - `OSS` or `SLS` for custom delivery
         """
@@ -507,6 +519,7 @@ class MultiAccountDeliveryChannelResourceChangeDeliveryArgsDict(TypedDict):
     The type of the delivery destination.
 
     Valid values:
+
     - SLS
     """
 
@@ -528,6 +541,7 @@ class MultiAccountDeliveryChannelResourceChangeDeliveryArgs:
         :param pulumi.Input[_builtins.str] target_type: The type of the delivery destination.
                
                Valid values:
+               
                - SLS
         """
         if enabled is not None:
@@ -586,6 +600,7 @@ class MultiAccountDeliveryChannelResourceChangeDeliveryArgs:
         The type of the delivery destination.
 
         Valid values:
+
         - SLS
         """
         return pulumi.get(self, "target_type")
@@ -645,6 +660,7 @@ class MultiAccountDeliveryChannelResourceSnapshotDeliveryArgsDict(TypedDict):
     The type of the delivery destination.
 
     Valid values:
+
     - `OSS` for standard delivery
     - `OSS` or `SLS` for custom delivery
     """
@@ -671,6 +687,7 @@ class MultiAccountDeliveryChannelResourceSnapshotDeliveryArgs:
         :param pulumi.Input[_builtins.str] target_type: The type of the delivery destination.
                
                Valid values:
+               
                - `OSS` for standard delivery
                - `OSS` or `SLS` for custom delivery
         """
@@ -758,6 +775,7 @@ class MultiAccountDeliveryChannelResourceSnapshotDeliveryArgs:
         The type of the delivery destination.
 
         Valid values:
+
         - `OSS` for standard delivery
         - `OSS` or `SLS` for custom delivery
         """
@@ -791,11 +809,11 @@ class MultiAccountDeliveryChannelResourceSnapshotDeliverySlsPropertiesArgs:
 class ResourceGroupRegionStatusArgsDict(TypedDict):
     region_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the region.
+    (String) The ID of the region.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the resource group.
+    (String) The status of the resource group.
     """
 
 @pulumi.input_type
@@ -804,8 +822,8 @@ class ResourceGroupRegionStatusArgs:
                  region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] region_id: The status of the region.
-        :param pulumi.Input[_builtins.str] status: The status of the resource group.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource group.
         """
         if region_id is not None:
             pulumi.set(__self__, "region_id", region_id)
@@ -816,7 +834,7 @@ class ResourceGroupRegionStatusArgs:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the region.
+        (String) The ID of the region.
         """
         return pulumi.get(self, "region_id")
 
@@ -828,13 +846,346 @@ class ResourceGroupRegionStatusArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource group.
+        (String) The status of the resource group.
         """
         return pulumi.get(self, "status")
 
     @status.setter
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
+
+
+class ResourceShareAccepterInvitationFailedDetailArgsDict(TypedDict):
+    associate_type: pulumi.Input[_builtins.str]
+    """
+    (String) The associate type of the failure detail, e.g. `ResourceShare`.
+    """
+    failure_description: pulumi.Input[_builtins.str]
+    """
+    (String) The human-readable description of the failure.
+    """
+    failure_reason: pulumi.Input[_builtins.str]
+    """
+    (String) The machine-readable reason of the failure.
+    """
+    operation_type: pulumi.Input[_builtins.str]
+    """
+    (String) The operation of the failure detail, e.g. `Associate`.
+    """
+    resource_arn: pulumi.Input[_builtins.str]
+    """
+    (String) The ARN of the resource that failed to be associated.
+    """
+    resource_id: pulumi.Input[_builtins.str]
+    """
+    (String) The ID of the resource that failed to be associated.
+    """
+    resource_type: pulumi.Input[_builtins.str]
+    """
+    (String) The type of the resource that failed to be associated.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    (String) The status of the failure detail.
+    """
+    status_message: pulumi.Input[_builtins.str]
+    """
+    (String) The status message of the failure detail.
+    """
+
+@pulumi.input_type
+class ResourceShareAccepterInvitationFailedDetailArgs:
+    def __init__(__self__, *,
+                 associate_type: pulumi.Input[_builtins.str],
+                 failure_description: pulumi.Input[_builtins.str],
+                 failure_reason: pulumi.Input[_builtins.str],
+                 operation_type: pulumi.Input[_builtins.str],
+                 resource_arn: pulumi.Input[_builtins.str],
+                 resource_id: pulumi.Input[_builtins.str],
+                 resource_type: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 status_message: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] associate_type: (String) The associate type of the failure detail, e.g. `ResourceShare`.
+        :param pulumi.Input[_builtins.str] failure_description: (String) The human-readable description of the failure.
+        :param pulumi.Input[_builtins.str] failure_reason: (String) The machine-readable reason of the failure.
+        :param pulumi.Input[_builtins.str] operation_type: (String) The operation of the failure detail, e.g. `Associate`.
+        :param pulumi.Input[_builtins.str] resource_arn: (String) The ARN of the resource that failed to be associated.
+        :param pulumi.Input[_builtins.str] resource_id: (String) The ID of the resource that failed to be associated.
+        :param pulumi.Input[_builtins.str] resource_type: (String) The type of the resource that failed to be associated.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the failure detail.
+        :param pulumi.Input[_builtins.str] status_message: (String) The status message of the failure detail.
+        """
+        pulumi.set(__self__, "associate_type", associate_type)
+        pulumi.set(__self__, "failure_description", failure_description)
+        pulumi.set(__self__, "failure_reason", failure_reason)
+        pulumi.set(__self__, "operation_type", operation_type)
+        pulumi.set(__self__, "resource_arn", resource_arn)
+        pulumi.set(__self__, "resource_id", resource_id)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "status_message", status_message)
+
+    @_builtins.property
+    @pulumi.getter(name="associateType")
+    def associate_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The associate type of the failure detail, e.g. `ResourceShare`.
+        """
+        return pulumi.get(self, "associate_type")
+
+    @associate_type.setter
+    def associate_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "associate_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failureDescription")
+    def failure_description(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The human-readable description of the failure.
+        """
+        return pulumi.get(self, "failure_description")
+
+    @failure_description.setter
+    def failure_description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "failure_description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failureReason")
+    def failure_reason(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The machine-readable reason of the failure.
+        """
+        return pulumi.get(self, "failure_reason")
+
+    @failure_reason.setter
+    def failure_reason(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "failure_reason", value)
+
+    @_builtins.property
+    @pulumi.getter(name="operationType")
+    def operation_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The operation of the failure detail, e.g. `Associate`.
+        """
+        return pulumi.get(self, "operation_type")
+
+    @operation_type.setter
+    def operation_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "operation_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceArn")
+    def resource_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ARN of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_arn")
+
+    @resource_arn.setter
+    def resource_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ID of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @resource_id.setter
+    def resource_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The type of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @resource_type.setter
+    def resource_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The status of the failure detail.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The status message of the failure detail.
+        """
+        return pulumi.get(self, "status_message")
+
+    @status_message.setter
+    def status_message(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status_message", value)
+
+
+class ResourceShareAccepterSharedResourceArgsDict(TypedDict):
+    resource_arn: pulumi.Input[_builtins.str]
+    """
+    (String) The ARN of the resource that failed to be associated.
+    """
+    resource_id: pulumi.Input[_builtins.str]
+    """
+    (String) The ID of the resource that failed to be associated.
+    """
+    resource_status: pulumi.Input[_builtins.str]
+    """
+    (String) The association status of the shared resource, e.g. `Associated`.
+    """
+    resource_status_message: pulumi.Input[_builtins.str]
+    """
+    (String) The message attached to the association status of the shared resource.
+    """
+    resource_type: pulumi.Input[_builtins.str]
+    """
+    (String) The type of the resource that failed to be associated.
+    """
+
+@pulumi.input_type
+class ResourceShareAccepterSharedResourceArgs:
+    def __init__(__self__, *,
+                 resource_arn: pulumi.Input[_builtins.str],
+                 resource_id: pulumi.Input[_builtins.str],
+                 resource_status: pulumi.Input[_builtins.str],
+                 resource_status_message: pulumi.Input[_builtins.str],
+                 resource_type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] resource_arn: (String) The ARN of the resource that failed to be associated.
+        :param pulumi.Input[_builtins.str] resource_id: (String) The ID of the resource that failed to be associated.
+        :param pulumi.Input[_builtins.str] resource_status: (String) The association status of the shared resource, e.g. `Associated`.
+        :param pulumi.Input[_builtins.str] resource_status_message: (String) The message attached to the association status of the shared resource.
+        :param pulumi.Input[_builtins.str] resource_type: (String) The type of the resource that failed to be associated.
+        """
+        pulumi.set(__self__, "resource_arn", resource_arn)
+        pulumi.set(__self__, "resource_id", resource_id)
+        pulumi.set(__self__, "resource_status", resource_status)
+        pulumi.set(__self__, "resource_status_message", resource_status_message)
+        pulumi.set(__self__, "resource_type", resource_type)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceArn")
+    def resource_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ARN of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_arn")
+
+    @resource_arn.setter
+    def resource_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ID of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @resource_id.setter
+    def resource_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceStatus")
+    def resource_status(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The association status of the shared resource, e.g. `Associated`.
+        """
+        return pulumi.get(self, "resource_status")
+
+    @resource_status.setter
+    def resource_status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceStatusMessage")
+    def resource_status_message(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The message attached to the association status of the shared resource.
+        """
+        return pulumi.get(self, "resource_status_message")
+
+    @resource_status_message.setter
+    def resource_status_message(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_status_message", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The type of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @resource_type.setter
+    def resource_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_type", value)
+
+
+class ResourceShareAccepterTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+
+@pulumi.input_type
+class ResourceShareAccepterTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
 
 
 class ResourceShareResourceArgsDict(TypedDict):
@@ -844,7 +1195,7 @@ class ResourceShareResourceArgsDict(TypedDict):
 
     The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
 
-    > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+    > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
     """
     resource_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -854,7 +1205,7 @@ class ResourceShareResourceArgsDict(TypedDict):
 
     For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
 
-    > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+    > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
     """
 
 @pulumi.input_type
@@ -867,14 +1218,14 @@ class ResourceShareResourceArgs:
                
                The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
                
-               > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+               > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         :param pulumi.Input[_builtins.str] resource_type: Shared resource type.
                
                The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
                
                For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
                
-               > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+               > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         """
         if resource_id is not None:
             pulumi.set(__self__, "resource_id", resource_id)
@@ -889,7 +1240,7 @@ class ResourceShareResourceArgs:
 
         The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
 
-        > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+        > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         """
         return pulumi.get(self, "resource_id")
 
@@ -907,7 +1258,7 @@ class ResourceShareResourceArgs:
 
         For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
 
-        > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+        > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         """
         return pulumi.get(self, "resource_type")
 

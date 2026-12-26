@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
     public sealed class GetDbClustersClusterResult
     {
         /// <summary>
-        /// The cache size for DBCluster.
+        /// (Int) The cache size for DBCluster.
         /// </summary>
         public readonly int CacheSize;
         /// <summary>
-        /// The cpu resource amount of DBCluster. Depends on `DbClusterClass`.
+        /// (Int) The cpu resource amount of DBCluster. Depends on `DbClusterClass`.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The DBCluster class. DbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        /// (String) The DBCluster class. `DbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         /// </summary>
         public readonly string DbClusterClass;
         /// <summary>
-        /// The DBCluster description.
+        /// (String) The DBCluster description.
         /// </summary>
         public readonly string DbClusterDescription;
         /// <summary>
-        /// The cluster ID.
+        /// (String) The cluster ID.
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The instance ID.
+        /// (String) The instance ID.
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The Engine of the DBCluster.
+        /// (String) The Engine of the DBCluster.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// The engine version of the DBCluster.
+        /// (String) The engine version of the DBCluster.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The resource ID in terraform of DBCluster. It formats as &lt;db_instance_id&gt;:&lt;db_cluster_id&gt;.
+        /// (String) The resource ID in terraform of DBCluster. It formats as `&lt;db_instance_id&gt;:&lt;db_cluster_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The memory resource amount of DBCluster. Depends on `DbClusterClass`.
+        /// (Int) The memory resource amount of DBCluster. Depends on `DbClusterClass`.
         /// </summary>
         public readonly int Memory;
         /// <summary>
@@ -66,23 +66,23 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDbClustersClusterParamResult> Params;
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+        /// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The ID of region for the cluster.
+        /// (String) The ID of region for the cluster.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+        /// (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the VPC for the cluster.
+        /// (String) The ID of the VPC for the cluster.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of zone for the cluster.
+        /// (String) The ID of zone for the cluster.
         /// </summary>
         public readonly string ZoneId;
 

@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Ros.Inputs
         public Input<string> ResourceId { get; set; } = null!;
 
         /// <summary>
-        /// The type of the Source resource.
+        /// The type of the Source Resource.
         /// </summary>
         [Input("resourceType", required: true)]
         public Input<string> ResourceType { get; set; } = null!;

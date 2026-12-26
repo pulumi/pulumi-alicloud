@@ -150,7 +150,7 @@ import (
 type RegistryEnterpriseSyncRule struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.240.0) The time when the synchronization rule was created.
+	// (String, Available since v1.240.0) The time when the synchronization rule was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the Container Registry source instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -160,23 +160,24 @@ type RegistryEnterpriseSyncRule struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The namespace name of the source instance.
 	NamespaceName pulumi.StringOutput `pulumi:"namespaceName"`
-	// (Available since v1.240.0) The region ID of the source instance.
+	// (String, Available since v1.240.0) The region ID of the source instance.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The image repository name of the source instance.
 	RepoName pulumi.StringPtrOutput `pulumi:"repoName"`
-	// (Available since v1.240.0) The ID of the synchronization rule.
+	// (String, Available since v1.240.0) The ID of the synchronization rule.
 	RepoSyncRuleId pulumi.StringOutput `pulumi:"repoSyncRuleId"`
-	// (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+	// (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 	//
 	// Deprecated: Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 	RuleId pulumi.StringOutput `pulumi:"ruleId"`
-	// The synchronization direction.
+	// (String) The synchronization direction.
 	SyncDirection pulumi.StringOutput `pulumi:"syncDirection"`
 	// The name of the sync rule.
 	SyncRuleName pulumi.StringOutput `pulumi:"syncRuleName"`
 	// The synchronization scope. Valid values:
 	// - `REPO`: Encrypts or decrypts data.
 	// - `NAMESPACE`: Generates or verifies a digital signature.
+	//
 	// > **NOTE:** From version 1.240.0, `syncScope` can be set.
 	SyncScope pulumi.StringOutput `pulumi:"syncScope"`
 	// The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
@@ -245,7 +246,7 @@ func GetRegistryEnterpriseSyncRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RegistryEnterpriseSyncRule resources.
 type registryEnterpriseSyncRuleState struct {
-	// (Available since v1.240.0) The time when the synchronization rule was created.
+	// (String, Available since v1.240.0) The time when the synchronization rule was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the Container Registry source instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -255,23 +256,24 @@ type registryEnterpriseSyncRuleState struct {
 	Name *string `pulumi:"name"`
 	// The namespace name of the source instance.
 	NamespaceName *string `pulumi:"namespaceName"`
-	// (Available since v1.240.0) The region ID of the source instance.
+	// (String, Available since v1.240.0) The region ID of the source instance.
 	RegionId *string `pulumi:"regionId"`
 	// The image repository name of the source instance.
 	RepoName *string `pulumi:"repoName"`
-	// (Available since v1.240.0) The ID of the synchronization rule.
+	// (String, Available since v1.240.0) The ID of the synchronization rule.
 	RepoSyncRuleId *string `pulumi:"repoSyncRuleId"`
-	// (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+	// (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 	//
 	// Deprecated: Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 	RuleId *string `pulumi:"ruleId"`
-	// The synchronization direction.
+	// (String) The synchronization direction.
 	SyncDirection *string `pulumi:"syncDirection"`
 	// The name of the sync rule.
 	SyncRuleName *string `pulumi:"syncRuleName"`
 	// The synchronization scope. Valid values:
 	// - `REPO`: Encrypts or decrypts data.
 	// - `NAMESPACE`: Generates or verifies a digital signature.
+	//
 	// > **NOTE:** From version 1.240.0, `syncScope` can be set.
 	SyncScope *string `pulumi:"syncScope"`
 	// The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
@@ -293,7 +295,7 @@ type registryEnterpriseSyncRuleState struct {
 }
 
 type RegistryEnterpriseSyncRuleState struct {
-	// (Available since v1.240.0) The time when the synchronization rule was created.
+	// (String, Available since v1.240.0) The time when the synchronization rule was created.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the Container Registry source instance.
 	InstanceId pulumi.StringPtrInput
@@ -303,23 +305,24 @@ type RegistryEnterpriseSyncRuleState struct {
 	Name pulumi.StringPtrInput
 	// The namespace name of the source instance.
 	NamespaceName pulumi.StringPtrInput
-	// (Available since v1.240.0) The region ID of the source instance.
+	// (String, Available since v1.240.0) The region ID of the source instance.
 	RegionId pulumi.StringPtrInput
 	// The image repository name of the source instance.
 	RepoName pulumi.StringPtrInput
-	// (Available since v1.240.0) The ID of the synchronization rule.
+	// (String, Available since v1.240.0) The ID of the synchronization rule.
 	RepoSyncRuleId pulumi.StringPtrInput
-	// (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+	// (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 	//
 	// Deprecated: Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 	RuleId pulumi.StringPtrInput
-	// The synchronization direction.
+	// (String) The synchronization direction.
 	SyncDirection pulumi.StringPtrInput
 	// The name of the sync rule.
 	SyncRuleName pulumi.StringPtrInput
 	// The synchronization scope. Valid values:
 	// - `REPO`: Encrypts or decrypts data.
 	// - `NAMESPACE`: Generates or verifies a digital signature.
+	//
 	// > **NOTE:** From version 1.240.0, `syncScope` can be set.
 	SyncScope pulumi.StringPtrInput
 	// The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
@@ -366,6 +369,7 @@ type registryEnterpriseSyncRuleArgs struct {
 	// The synchronization scope. Valid values:
 	// - `REPO`: Encrypts or decrypts data.
 	// - `NAMESPACE`: Generates or verifies a digital signature.
+	//
 	// > **NOTE:** From version 1.240.0, `syncScope` can be set.
 	SyncScope *string `pulumi:"syncScope"`
 	// The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
@@ -403,6 +407,7 @@ type RegistryEnterpriseSyncRuleArgs struct {
 	// The synchronization scope. Valid values:
 	// - `REPO`: Encrypts or decrypts data.
 	// - `NAMESPACE`: Generates or verifies a digital signature.
+	//
 	// > **NOTE:** From version 1.240.0, `syncScope` can be set.
 	SyncScope pulumi.StringPtrInput
 	// The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
@@ -510,7 +515,7 @@ func (o RegistryEnterpriseSyncRuleOutput) ToRegistryEnterpriseSyncRuleOutputWith
 	return o
 }
 
-// (Available since v1.240.0) The time when the synchronization rule was created.
+// (String, Available since v1.240.0) The time when the synchronization rule was created.
 func (o RegistryEnterpriseSyncRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -532,7 +537,7 @@ func (o RegistryEnterpriseSyncRuleOutput) NamespaceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringOutput { return v.NamespaceName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.240.0) The region ID of the source instance.
+// (String, Available since v1.240.0) The region ID of the source instance.
 func (o RegistryEnterpriseSyncRuleOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -542,19 +547,19 @@ func (o RegistryEnterpriseSyncRuleOutput) RepoName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringPtrOutput { return v.RepoName }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.240.0) The ID of the synchronization rule.
+// (String, Available since v1.240.0) The ID of the synchronization rule.
 func (o RegistryEnterpriseSyncRuleOutput) RepoSyncRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringOutput { return v.RepoSyncRuleId }).(pulumi.StringOutput)
 }
 
-// (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+// (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 //
 // Deprecated: Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
 func (o RegistryEnterpriseSyncRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringOutput { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// The synchronization direction.
+// (String) The synchronization direction.
 func (o RegistryEnterpriseSyncRuleOutput) SyncDirection() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringOutput { return v.SyncDirection }).(pulumi.StringOutput)
 }
@@ -567,6 +572,7 @@ func (o RegistryEnterpriseSyncRuleOutput) SyncRuleName() pulumi.StringOutput {
 // The synchronization scope. Valid values:
 // - `REPO`: Encrypts or decrypts data.
 // - `NAMESPACE`: Generates or verifies a digital signature.
+//
 // > **NOTE:** From version 1.240.0, `syncScope` can be set.
 func (o RegistryEnterpriseSyncRuleOutput) SyncScope() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryEnterpriseSyncRule) pulumi.StringOutput { return v.SyncScope }).(pulumi.StringOutput)

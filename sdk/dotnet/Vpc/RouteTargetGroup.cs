@@ -199,13 +199,13 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The configuration mode of the route target group. Supported modes include:
-        /// - **Active-Standby**: active-standby mode.
+        /// - `Active-Standby`: active-standby mode.
         /// </summary>
         [Output("configMode")]
         public Output<string> ConfigMode { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the route target group was created.
+        /// (String) The time when the route target group was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -234,6 +234,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The member list of the route target group.
         /// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
         /// In active/standby mode, the following restrictions apply to route target group members:
+        /// 
         /// 1. The route target group must contain exactly two members.
         /// 2. The route target group members must belong to different zones. See `RouteTargetMemberList` below.
         /// </summary>
@@ -241,7 +242,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableArray<Outputs.RouteTargetGroupRouteTargetMemberList>> RouteTargetMemberLists { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the route target group. Valid values: `Pending`, `Available`.
+        /// (String) The status of the route target group. Valid values: `Pending`, `Available`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -306,7 +307,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The configuration mode of the route target group. Supported modes include:
-        /// - **Active-Standby**: active-standby mode.
+        /// - `Active-Standby`: active-standby mode.
         /// </summary>
         [Input("configMode", required: true)]
         public Input<string> ConfigMode { get; set; } = null!;
@@ -338,6 +339,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The member list of the route target group.
         /// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
         /// In active/standby mode, the following restrictions apply to route target group members:
+        /// 
         /// 1. The route target group must contain exactly two members.
         /// 2. The route target group members must belong to different zones. See `RouteTargetMemberList` below.
         /// </summary>
@@ -375,13 +377,13 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The configuration mode of the route target group. Supported modes include:
-        /// - **Active-Standby**: active-standby mode.
+        /// - `Active-Standby`: active-standby mode.
         /// </summary>
         [Input("configMode")]
         public Input<string>? ConfigMode { get; set; }
 
         /// <summary>
-        /// The time when the route target group was created.
+        /// (String) The time when the route target group was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -413,6 +415,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The member list of the route target group.
         /// **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
         /// In active/standby mode, the following restrictions apply to route target group members:
+        /// 
         /// 1. The route target group must contain exactly two members.
         /// 2. The route target group members must belong to different zones. See `RouteTargetMemberList` below.
         /// </summary>
@@ -423,7 +426,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The status of the route target group. Valid values: `Pending`, `Available`.
+        /// (String) The status of the route target group. Valid values: `Pending`, `Available`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

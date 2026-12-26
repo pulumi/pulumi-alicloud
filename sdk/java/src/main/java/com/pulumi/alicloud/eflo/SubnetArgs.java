@@ -49,8 +49,8 @@ public final class SubnetArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     @Import(name="type")
@@ -59,8 +59,8 @@ public final class SubnetArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return Eflo subnet usage type. optional value:
      * - General type is not filled in
-     * - OOB:OOB type
-     * - LB: LB type
+     * - `OOB`:OOB type
+     * - `LB`: LB type
      * 
      */
     public Optional<Output<String>> type() {
@@ -170,8 +170,8 @@ public final class SubnetArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param type Eflo subnet usage type. optional value:
          * - General type is not filled in
-         * - OOB:OOB type
-         * - LB: LB type
+         * - `OOB`:OOB type
+         * - `LB`: LB type
          * 
          * @return builder
          * 
@@ -184,8 +184,8 @@ public final class SubnetArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param type Eflo subnet usage type. optional value:
          * - General type is not filled in
-         * - OOB:OOB type
-         * - LB: LB type
+         * - `OOB`:OOB type
+         * - `LB`: LB type
          * 
          * @return builder
          * 

@@ -22,6 +22,8 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// 
     /// Basic Usage
     /// 
+    /// Before applying this configuration, create a Cloud Firewall instance and wait until it is available.
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -32,12 +34,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new AliCloud.CloudFirewall.Instance("default", new()
-    ///     {
-    ///         PaymentType = "PayAsYouGo",
-    ///     });
-    /// 
-    ///     var defaultIpsConfig = new AliCloud.CloudFirewall.IpsConfig("default", new()
+    ///     var @default = new AliCloud.CloudFirewall.IpsConfig("default", new()
     ///     {
     ///         Lang = "zh",
     ///         MaxSdl = 1000,
@@ -46,12 +43,6 @@ namespace Pulumi.AliCloud.CloudFirewall
     ///         CtiRules = 0,
     ///         PatchRules = 0,
     ///         RuleClass = 1,
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         DependsOn =
-    ///         {
-    ///             @default,
-    ///         },
     ///     });
     /// 
     /// });
@@ -68,24 +59,20 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// Cloud Firewall IPS Config can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_cloud_firewall_ips_config.example 
+    /// $ terraform import alicloud_cloud_firewall_ips_config.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:cloudfirewall/ipsConfig:IpsConfig")]
     public partial class IpsConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Basic rule switch. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Basic rule switch. Valid values:
         /// </summary>
         [Output("basicRules")]
         public Output<int?> BasicRules { get; private set; } = null!;
 
         /// <summary>
-        /// Threat intelligence. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Threat intelligence. Valid values:
         /// </summary>
         [Output("ctiRules")]
         public Output<int?> CtiRules { get; private set; } = null!;
@@ -97,32 +84,25 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+        /// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
         /// </summary>
         [Output("maxSdl")]
         public Output<int?> MaxSdl { get; private set; } = null!;
 
         /// <summary>
-        /// Virtual patch switch. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Virtual patch switch. Valid values:
         /// </summary>
         [Output("patchRules")]
         public Output<int?> PatchRules { get; private set; } = null!;
 
         /// <summary>
-        /// The IPS rule Group. Value:
-        /// - 1: loose rule Group.
-        /// - 2: Medium rule Group.
-        /// - 3: Strict rule groups.
+        /// The IPS rule group. Supported values:
         /// </summary>
         [Output("ruleClass")]
         public Output<int?> RuleClass { get; private set; } = null!;
 
         /// <summary>
-        /// IPS defense mode. Value:
-        /// - 1: Intercept mode.
-        /// - 0: Observation mode (Default).
+        /// The IPS defense mode. Supported values:
         /// </summary>
         [Output("runMode")]
         public Output<int?> RunMode { get; private set; } = null!;
@@ -174,17 +154,13 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class IpsConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Basic rule switch. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Basic rule switch. Valid values:
         /// </summary>
         [Input("basicRules")]
         public Input<int>? BasicRules { get; set; }
 
         /// <summary>
-        /// Threat intelligence. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Threat intelligence. Valid values:
         /// </summary>
         [Input("ctiRules")]
         public Input<int>? CtiRules { get; set; }
@@ -196,32 +172,25 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+        /// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
         /// </summary>
         [Input("maxSdl")]
         public Input<int>? MaxSdl { get; set; }
 
         /// <summary>
-        /// Virtual patch switch. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Virtual patch switch. Valid values:
         /// </summary>
         [Input("patchRules")]
         public Input<int>? PatchRules { get; set; }
 
         /// <summary>
-        /// The IPS rule Group. Value:
-        /// - 1: loose rule Group.
-        /// - 2: Medium rule Group.
-        /// - 3: Strict rule groups.
+        /// The IPS rule group. Supported values:
         /// </summary>
         [Input("ruleClass")]
         public Input<int>? RuleClass { get; set; }
 
         /// <summary>
-        /// IPS defense mode. Value:
-        /// - 1: Intercept mode.
-        /// - 0: Observation mode (Default).
+        /// The IPS defense mode. Supported values:
         /// </summary>
         [Input("runMode")]
         public Input<int>? RunMode { get; set; }
@@ -235,17 +204,13 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class IpsConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Basic rule switch. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Basic rule switch. Valid values:
         /// </summary>
         [Input("basicRules")]
         public Input<int>? BasicRules { get; set; }
 
         /// <summary>
-        /// Threat intelligence. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Threat intelligence. Valid values:
         /// </summary>
         [Input("ctiRules")]
         public Input<int>? CtiRules { get; set; }
@@ -257,32 +222,25 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+        /// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
         /// </summary>
         [Input("maxSdl")]
         public Input<int>? MaxSdl { get; set; }
 
         /// <summary>
-        /// Virtual patch switch. Value:
-        /// - 1: Open.
-        /// - 0: Closed (Default).
+        /// Virtual patch switch. Valid values:
         /// </summary>
         [Input("patchRules")]
         public Input<int>? PatchRules { get; set; }
 
         /// <summary>
-        /// The IPS rule Group. Value:
-        /// - 1: loose rule Group.
-        /// - 2: Medium rule Group.
-        /// - 3: Strict rule groups.
+        /// The IPS rule group. Supported values:
         /// </summary>
         [Input("ruleClass")]
         public Input<int>? RuleClass { get; set; }
 
         /// <summary>
-        /// IPS defense mode. Value:
-        /// - 1: Intercept mode.
-        /// - 0: Observation mode (Default).
+        /// The IPS defense mode. Supported values:
         /// </summary>
         [Input("runMode")]
         public Input<int>? RunMode { get; set; }

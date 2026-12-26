@@ -14,22 +14,48 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class IntegrationPolicyEntityGroup
     {
         /// <summary>
-        /// The cluster entity type.
+        /// The entity type of the cluster. If you do not specify it, the value is computed from `ClusterId`. Valid values:
+        /// - `acs.ack.cluster`: ACK cluster.
+        /// - `acs.one.cluster`: ACK One cluster.
+        /// - `acs.asi.cluster`: ACS cluster.
         /// </summary>
         public readonly string? ClusterEntityType;
         /// <summary>
-        /// The cluster ID.
+        /// The ID of the cluster to integrate.
         /// </summary>
         public readonly string? ClusterId;
+        /// <summary>
+        /// The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+        /// 
+        /// &gt; **NOTE:** If `DisablePolicyShare` is set to `True`, you can create multiple policies for a container cluster, and `ClusterNamespace` is required.
+        /// </summary>
+        public readonly string? ClusterNamespace;
+        /// <summary>
+        /// Specifies whether to disable unique policy binding. Default Value: `False`. Valid values: `True`, `False`.
+        /// </summary>
+        public readonly bool? DisablePolicyShare;
+        /// <summary>
+        /// The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+        /// </summary>
+        public readonly string? EntityUserId;
 
         [OutputConstructor]
         private IntegrationPolicyEntityGroup(
             string? clusterEntityType,
 
-            string? clusterId)
+            string? clusterId,
+
+            string? clusterNamespace,
+
+            bool? disablePolicyShare,
+
+            string? entityUserId)
         {
             ClusterEntityType = clusterEntityType;
             ClusterId = clusterId;
+            ClusterNamespace = clusterNamespace;
+            DisablePolicyShare = disablePolicyShare;
+            EntityUserId = entityUserId;
         }
     }
 }

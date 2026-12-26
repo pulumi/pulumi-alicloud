@@ -13,7 +13,7 @@ import (
 
 // This data source provides Router Interface available to the user.[What is Router Interface](https://www.alibabacloud.com/help/en/express-connect/developer-reference/api-vpc-2016-04-28-describerouterinterfaces-efficiency-channels)
 //
-// > **NOTE:** Available in 1.199.0+
+// > **NOTE:** Available since v1.199.0
 //
 // ## Example Usage
 //
@@ -56,6 +56,7 @@ func GetRouterInterfaces(ctx *pulumi.Context, args *GetRouterInterfacesArgs, opt
 
 // A collection of arguments for invoking getRouterInterfaces.
 type GetRouterInterfacesArgs struct {
+	// Custom filter block as described below. See `filter` below.
 	Filters []GetRouterInterfacesFilter `pulumi:"filters"`
 	// A list of Router Interface IDs.
 	Ids []string `pulumi:"ids"`
@@ -74,13 +75,13 @@ type GetRouterInterfacesResult struct {
 	Filters []GetRouterInterfacesFilter `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Router Interface IDs.
+	// (List) A list of Router Interface IDs.
 	Ids                    []string `pulumi:"ids"`
 	IncludeReservationData *string  `pulumi:"includeReservationData"`
-	// A list of Router Interface Entries. Each element contains the following attributes:
+	// A list of Router Interface Entries.
 	Interfaces []GetRouterInterfacesInterface `pulumi:"interfaces"`
 	NameRegex  *string                        `pulumi:"nameRegex"`
-	// A list of name of Router Interfaces.
+	// (List) A list of name of Router Interfaces.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
@@ -94,6 +95,7 @@ func GetRouterInterfacesOutput(ctx *pulumi.Context, args GetRouterInterfacesOutp
 
 // A collection of arguments for invoking getRouterInterfaces.
 type GetRouterInterfacesOutputArgs struct {
+	// Custom filter block as described below. See `filter` below.
 	Filters GetRouterInterfacesFilterArrayInput `pulumi:"filters"`
 	// A list of Router Interface IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -135,7 +137,7 @@ func (o GetRouterInterfacesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Router Interface IDs.
+// (List) A list of Router Interface IDs.
 func (o GetRouterInterfacesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -144,7 +146,7 @@ func (o GetRouterInterfacesResultOutput) IncludeReservationData() pulumi.StringP
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.IncludeReservationData }).(pulumi.StringPtrOutput)
 }
 
-// A list of Router Interface Entries. Each element contains the following attributes:
+// A list of Router Interface Entries.
 func (o GetRouterInterfacesResultOutput) Interfaces() GetRouterInterfacesInterfaceArrayOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) []GetRouterInterfacesInterface { return v.Interfaces }).(GetRouterInterfacesInterfaceArrayOutput)
 }
@@ -153,7 +155,7 @@ func (o GetRouterInterfacesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Router Interfaces.
+// (List) A list of name of Router Interfaces.
 func (o GetRouterInterfacesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterInterfacesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

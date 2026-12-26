@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServicesResult {
     /**
-     * @return The ID of the Cloud Native API Gateway.
+     * @return (String) The ID of the Cloud Native API Gateway.
      * 
      */
     private @Nullable String gatewayId;
@@ -25,36 +25,36 @@ public final class GetServicesResult {
      */
     private String id;
     /**
-     * @return A list of Service IDs.
+     * @return (List) A list of Service IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Services.
+     * @return (List) A list of name of Services.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return A list of Service Entries. Each element contains the following attributes:
+     * @return A list of Service Entries.
      * 
      */
     private List<GetServicesService> services;
     /**
-     * @return service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
+     * @return (String) service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
      * 
      */
     private @Nullable String sourceType;
 
     private GetServicesResult() {}
     /**
-     * @return The ID of the Cloud Native API Gateway.
+     * @return (String) The ID of the Cloud Native API Gateway.
      * 
      */
     public Optional<String> gatewayId() {
@@ -68,7 +68,7 @@ public final class GetServicesResult {
         return this.id;
     }
     /**
-     * @return A list of Service IDs.
+     * @return (List) A list of Service IDs.
      * 
      */
     public List<String> ids() {
@@ -78,7 +78,7 @@ public final class GetServicesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Services.
+     * @return (List) A list of name of Services.
      * 
      */
     public List<String> names() {
@@ -88,21 +88,21 @@ public final class GetServicesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return A list of Service Entries. Each element contains the following attributes:
+     * @return A list of Service Entries.
      * 
      */
     public List<GetServicesService> services() {
         return this.services;
     }
     /**
-     * @return service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
+     * @return (String) service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
      * 
      */
     public Optional<String> sourceType() {

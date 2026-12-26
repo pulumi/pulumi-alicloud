@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         /// <summary>
         /// This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.135.0+.
+        /// &gt; **NOTE:** Available since v1.135.0.
         /// 
         /// ## Example Usage
         /// 
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         /// <summary>
         /// This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.135.0+.
+        /// &gt; **NOTE:** Available since v1.135.0.
         /// 
         /// ## Example Usage
         /// 
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         /// <summary>
         /// This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.135.0+.
+        /// &gt; **NOTE:** Available since v1.135.0.
         /// 
         /// ## Example Usage
         /// 
@@ -163,13 +163,13 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The paymen type of the resource. Valid values: `Subscription`.
+        /// The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public string? PaymentType { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+        /// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -207,13 +207,13 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The paymen type of the resource. Valid values: `Subscription`.
+        /// The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+        /// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -233,11 +233,23 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// A list of Simple Application Server Instances.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Instance names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The billing method of the simple application server.
+        /// </summary>
         public readonly string? PaymentType;
+        /// <summary>
+        /// (String) The status of the resource.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

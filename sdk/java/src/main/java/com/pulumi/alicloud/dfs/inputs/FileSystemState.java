@@ -17,14 +17,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     public static final FileSystemState Empty = new FileSystemState();
 
     /**
-     * The creation time of the file system instance.
+     * (String) The creation time of the file system instance.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the file system instance.
+     * @return (String) The creation time of the file system instance.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -33,8 +33,8 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Redundancy mode of the file system. Value:
-     * - LRS (default): Local redundancy.
-     * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
+     * - `LRS` (default): Local redundancy.
+     * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
      * 
      */
     @Import(name="dataRedundancyType")
@@ -42,8 +42,8 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Redundancy mode of the file system. Value:
-     * - LRS (default): Local redundancy.
-     * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
+     * - `LRS` (default): Local redundancy.
+     * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
      * 
      */
     public Optional<Output<String>> dataRedundancyType() {
@@ -111,14 +111,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protocol type. Value: `HDFS`, `PANGU`.
+     * The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
      * 
      */
     @Import(name="protocolType")
     private @Nullable Output<String> protocolType;
 
     /**
-     * @return The protocol type. Value: `HDFS`, `PANGU`.
+     * @return The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
      * 
      */
     public Optional<Output<String>> protocolType() {
@@ -141,14 +141,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.242.0) The region ID of the File System.
+     * (String, Available since v1.242.0) The region ID of the File System.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.242.0) The region ID of the File System.
+     * @return (String, Available since v1.242.0) The region ID of the File System.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -186,14 +186,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
      * 
      */
     @Import(name="storageType")
     private @Nullable Output<String> storageType;
 
     /**
-     * @return The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+     * @return The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
      * 
      */
     public Optional<Output<String>> storageType() {
@@ -201,14 +201,14 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
      * 
      */
     @Import(name="throughputMode")
     private @Nullable Output<String> throughputMode;
 
     /**
-     * @return The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+     * @return The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
      * 
      */
     public Optional<Output<String>> throughputMode() {
@@ -268,7 +268,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the file system instance.
+         * @param createTime (String) The creation time of the file system instance.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the file system instance.
+         * @param createTime (String) The creation time of the file system instance.
          * 
          * @return builder
          * 
@@ -290,8 +290,8 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param dataRedundancyType Redundancy mode of the file system. Value:
-         * - LRS (default): Local redundancy.
-         * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
+         * - `LRS` (default): Local redundancy.
+         * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
          * 
          * @return builder
          * 
@@ -303,8 +303,8 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param dataRedundancyType Redundancy mode of the file system. Value:
-         * - LRS (default): Local redundancy.
-         * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
+         * - `LRS` (default): Local redundancy.
+         * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
          * 
          * @return builder
          * 
@@ -398,7 +398,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocolType The protocol type. Value: `HDFS`, `PANGU`.
+         * @param protocolType The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
          * 
          * @return builder
          * 
@@ -409,7 +409,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocolType The protocol type. Value: `HDFS`, `PANGU`.
+         * @param protocolType The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
          * 
          * @return builder
          * 
@@ -440,7 +440,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.242.0) The region ID of the File System.
+         * @param regionId (String, Available since v1.242.0) The region ID of the File System.
          * 
          * @return builder
          * 
@@ -451,7 +451,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.242.0) The region ID of the File System.
+         * @param regionId (String, Available since v1.242.0) The region ID of the File System.
          * 
          * @return builder
          * 
@@ -503,7 +503,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageType The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+         * @param storageType The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
          * 
          * @return builder
          * 
@@ -514,7 +514,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageType The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+         * @param storageType The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
          * 
          * @return builder
          * 
@@ -524,7 +524,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param throughputMode The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+         * @param throughputMode The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
          * 
          * @return builder
          * 
@@ -535,7 +535,7 @@ public final class FileSystemState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param throughputMode The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+         * @param throughputMode The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
          * 
          * @return builder
          * 

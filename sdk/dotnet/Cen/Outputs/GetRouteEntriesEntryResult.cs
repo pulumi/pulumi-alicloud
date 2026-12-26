@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CidrBlock;
         /// <summary>
-        /// A list of conflicted Route Entries. Each element contains the following attributes:
+        /// A list of conflicted Route Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteEntriesEntryConflictResult> Conflicts;
         /// <summary>
-        /// ID of the next hop.
+        /// (String) ID of the next hop.
         /// </summary>
         public readonly string NextHopId;
         /// <summary>
-        /// Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
+        /// (String) Type of the next hop, including "Instance", "HaVip" and "RouterInterface".
         /// </summary>
         public readonly string NextHopType;
         /// <summary>
-        /// Whether to allow the route entry to be published or removed to or from CEN.
+        /// (Bool) Whether to allow the route entry to be published or removed to or from CEN.
         /// </summary>
         public readonly bool OperationalMode;
         /// <summary>
-        /// The publish status of the route entry in CEN, including "Published" and "NonPublished".
+        /// (String) The publish status of the route entry in CEN, including "Published" and "NonPublished".
         /// </summary>
         public readonly string PublishStatus;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string RouteTableId;
         /// <summary>
-        /// Type of the route entry, including "System", "Custom" and "BGP".
+        /// (String) Type of the route entry, including "System", "Custom" and "BGP".
         /// </summary>
         public readonly string RouteType;
 

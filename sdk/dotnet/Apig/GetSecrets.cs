@@ -409,7 +409,7 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GetSecretsResult
     {
         /// <summary>
-        /// The gateway type.
+        /// (String) The gateway type.
         /// </summary>
         public readonly string? GatewayType;
         /// <summary>
@@ -420,16 +420,16 @@ namespace Pulumi.AliCloud.Apig
         public readonly string? NameLike;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Secret names.
+        /// (List) A list of Secret names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Secrets. Each element contains the following attributes:
+        /// A list of Secrets.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSecretsSecretResult> Secrets;
         /// <summary>
-        /// The status of the secret.
+        /// (String) The status of the secret.
         /// </summary>
         public readonly string? Status;
 

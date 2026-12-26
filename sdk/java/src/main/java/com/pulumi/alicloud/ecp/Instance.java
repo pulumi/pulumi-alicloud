@@ -24,6 +24,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.158.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -172,14 +174,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * The bandwidth of the elastic IP address (EIP).
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      * 
      */
     @Export(name="eipBandwidth", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> eipBandwidth;
 
     /**
-     * @return The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
+     * @return The bandwidth of the elastic IP address (EIP).
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `eipBandwidth` cannot be modified.
      * 
      */
     public Output<Optional<Integer>> eipBandwidth() {
@@ -256,14 +262,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.keyPairName);
     }
     /**
-     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
+     * @return The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `paymentType` cannot be modified.
      * 
      */
     public Output<String> paymentType() {
@@ -302,14 +312,46 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.periodUnit);
     }
     /**
-     * The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * (String, Available since v2.5.0) The private IP address of the instance.
+     * 
+     */
+    @Export(name="privateIp", refs={String.class}, tree="[0]")
+    private Output<String> privateIp;
+
+    /**
+     * @return (String, Available since v2.5.0) The private IP address of the instance.
+     * 
+     */
+    public Output<String> privateIp() {
+        return this.privateIp;
+    }
+    /**
+     * (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     * 
+     */
+    @Export(name="publicIp", refs={String.class}, tree="[0]")
+    private Output<String> publicIp;
+
+    /**
+     * @return (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+     * 
+     */
+    public Output<String> publicIp() {
+        return this.publicIp;
+    }
+    /**
+     * The resolution that you want to select for the ECP instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
      * 
      */
     @Export(name="resolution", refs={String.class}, tree="[0]")
     private Output<String> resolution;
 
     /**
-     * @return The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `resolution` can be modified.
+     * @return The resolution that you want to select for the ECP instance.
+     * 
+     * &gt; **NOTE:** From version 1.232.0, `resolution` can be modified.
      * 
      */
     public Output<String> resolution() {

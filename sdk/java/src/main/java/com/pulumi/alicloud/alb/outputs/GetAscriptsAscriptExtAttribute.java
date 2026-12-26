@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAscriptsAscriptExtAttribute {
     /**
-     * @return The key of the extended attribute.
+     * @return (String) The key of the extended attribute.
      * 
      */
     private String attributeKey;
     /**
-     * @return The value of the extended attribute.
+     * @return (String) The value of the extended attribute.
      * 
      */
     private String attributeValue;
 
     private GetAscriptsAscriptExtAttribute() {}
     /**
-     * @return The key of the extended attribute.
+     * @return (String) The key of the extended attribute.
      * 
      */
     public String attributeKey() {
         return this.attributeKey;
     }
     /**
-     * @return The value of the extended attribute.
+     * @return (String) The value of the extended attribute.
      * 
      */
     public String attributeValue() {

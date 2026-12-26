@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetAddressPoolsPool {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String addressPoolId;
     /**
-     * @return The name of the address pool.
+     * @return (String) The name of the address pool.
      * 
      */
     private String addressPoolName;
     /**
-     * @return The address lists of the Address Pool.
+     * @return (String) The address that you want to add to the address pool.
      * 
      */
     private List<GetAddressPoolsPoolAddress> addresses;
     /**
-     * @return The time when the address pool was created.
+     * @return (String) The time when the address pool was created.
      * 
      */
     private String createTime;
     /**
-     * @return The timestamp that indicates when the address pool was created.
+     * @return (String) The timestamp that indicates when the address pool was created.
      * 
      */
     private String createTimestamp;
     /**
-     * @return The ID of the Address Pool.
+     * @return (String) The ID of the Address Pool.
      * 
      */
     private String id;
@@ -48,74 +48,74 @@ public final class GetAddressPoolsPool {
      */
     private String instanceId;
     /**
-     * @return The load balancing policy of the address pool.
+     * @return (String) The load balancing policy of the address pool.
      * 
      */
     private String lbaStrategy;
     /**
-     * @return The ID of the health check task.
+     * @return (String) The ID of the health check task.
      * 
      */
     private String monitorConfigId;
     /**
-     * @return Indicates whether health checks are configured.
+     * @return (String) Indicates whether health checks are configured.
      * 
      */
     private String monitorStatus;
     /**
-     * @return The type of the address pool.
+     * @return (String) The type of the address pool.
      * 
      */
     private String type;
     /**
-     * @return The time when the address pool was updated.
+     * @return (String) The time when the address pool was updated.
      * 
      */
     private String updateTime;
     /**
-     * @return The timestamp that indicates when the address pool was updated.
+     * @return (String) The timestamp that indicates when the address pool was updated.
      * 
      */
     private String updateTimestamp;
 
     private GetAddressPoolsPool() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String addressPoolId() {
         return this.addressPoolId;
     }
     /**
-     * @return The name of the address pool.
+     * @return (String) The name of the address pool.
      * 
      */
     public String addressPoolName() {
         return this.addressPoolName;
     }
     /**
-     * @return The address lists of the Address Pool.
+     * @return (String) The address that you want to add to the address pool.
      * 
      */
     public List<GetAddressPoolsPoolAddress> addresses() {
         return this.addresses;
     }
     /**
-     * @return The time when the address pool was created.
+     * @return (String) The time when the address pool was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The timestamp that indicates when the address pool was created.
+     * @return (String) The timestamp that indicates when the address pool was created.
      * 
      */
     public String createTimestamp() {
         return this.createTimestamp;
     }
     /**
-     * @return The ID of the Address Pool.
+     * @return (String) The ID of the Address Pool.
      * 
      */
     public String id() {
@@ -129,42 +129,42 @@ public final class GetAddressPoolsPool {
         return this.instanceId;
     }
     /**
-     * @return The load balancing policy of the address pool.
+     * @return (String) The load balancing policy of the address pool.
      * 
      */
     public String lbaStrategy() {
         return this.lbaStrategy;
     }
     /**
-     * @return The ID of the health check task.
+     * @return (String) The ID of the health check task.
      * 
      */
     public String monitorConfigId() {
         return this.monitorConfigId;
     }
     /**
-     * @return Indicates whether health checks are configured.
+     * @return (String) Indicates whether health checks are configured.
      * 
      */
     public String monitorStatus() {
         return this.monitorStatus;
     }
     /**
-     * @return The type of the address pool.
+     * @return (String) The type of the address pool.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The time when the address pool was updated.
+     * @return (String) The time when the address pool was updated.
      * 
      */
     public String updateTime() {
         return this.updateTime;
     }
     /**
-     * @return The timestamp that indicates when the address pool was updated.
+     * @return (String) The timestamp that indicates when the address pool was updated.
      * 
      */
     public String updateTimestamp() {

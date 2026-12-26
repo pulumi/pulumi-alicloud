@@ -36,7 +36,7 @@ class PeerConnectionAccepterArgs:
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.bool] force_delete: Specifies whether to forcefully delete the VPC peering connection. Valid values:
-        :param pulumi.Input[_builtins.str] link_type: Link Type
+        :param pulumi.Input[_builtins.str] link_type: Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         :param pulumi.Input[_builtins.str] peer_connection_accepter_name: The new name of the VPC peering connection.
                The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
@@ -124,7 +124,7 @@ class PeerConnectionAccepterArgs:
     @pulumi.getter(name="linkType")
     def link_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Link Type
+        Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         """
         return pulumi.get(self, "link_type")
 
@@ -181,25 +181,25 @@ class _PeerConnectionAccepterState:
         """
         Input properties used for looking up and filtering PeerConnectionAccepter resources.
 
-        :param pulumi.Input[_builtins.int] accepting_owner_uid: The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
-        :param pulumi.Input[_builtins.str] accepting_region_id: The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
-        :param pulumi.Input[_builtins.str] accepting_vpc_id: The VPC ID of the receiving end of the VPC peer connection.
+        :param pulumi.Input[_builtins.int] accepting_owner_uid: (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+        :param pulumi.Input[_builtins.str] accepting_region_id: (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+        :param pulumi.Input[_builtins.str] accepting_vpc_id: (String) The VPC ID of the receiving end of the VPC peer connection.
         :param pulumi.Input[_builtins.int] bandwidth: The new bandwidth of the VPC peering connection. Unit: Mbit/s. The value must be an integer greater than 0.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         :param pulumi.Input[_builtins.str] description: The new description of the VPC peering connection.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.bool] force_delete: Specifies whether to forcefully delete the VPC peering connection. Valid values:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the VPC peering connection whose name or description you want to modify.
-        :param pulumi.Input[_builtins.str] link_type: Link Type
+        :param pulumi.Input[_builtins.str] link_type: Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         :param pulumi.Input[_builtins.str] peer_connection_accepter_name: The new name of the VPC peering connection.
                The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where you want to query VPC peering connections.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where you want to query VPC peering connections.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                
                > **NOTE:**   You can use resource groups to manage resources within your Alibaba Cloud account by group. This helps you resolve issues such as resource grouping and permission management for your Alibaba Cloud account. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the initiator of the VPC peering connection.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The VPC ID of the initiator of the VPC peering connection.
         """
         if accepting_owner_uid is not None:
             pulumi.set(__self__, "accepting_owner_uid", accepting_owner_uid)
@@ -236,7 +236,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter(name="acceptingOwnerUid")
     def accepting_owner_uid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+        (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
         """
         return pulumi.get(self, "accepting_owner_uid")
 
@@ -248,7 +248,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter(name="acceptingRegionId")
     def accepting_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+        (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
         """
         return pulumi.get(self, "accepting_region_id")
 
@@ -260,7 +260,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter(name="acceptingVpcId")
     def accepting_vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPC ID of the receiving end of the VPC peer connection.
+        (String) The VPC ID of the receiving end of the VPC peer connection.
         """
         return pulumi.get(self, "accepting_vpc_id")
 
@@ -284,7 +284,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         """
         return pulumi.get(self, "create_time")
 
@@ -345,7 +345,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter(name="linkType")
     def link_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Link Type
+        Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         """
         return pulumi.get(self, "link_type")
 
@@ -370,7 +370,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where you want to query VPC peering connections.
+        (String) The ID of the region where you want to query VPC peering connections.
         """
         return pulumi.get(self, "region_id")
 
@@ -396,7 +396,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -408,7 +408,7 @@ class _PeerConnectionAccepterState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPC ID of the initiator of the VPC peering connection.
+        (String) The VPC ID of the initiator of the VPC peering connection.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -495,7 +495,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.bool] force_delete: Specifies whether to forcefully delete the VPC peering connection. Valid values:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the VPC peering connection whose name or description you want to modify.
-        :param pulumi.Input[_builtins.str] link_type: Link Type
+        :param pulumi.Input[_builtins.str] link_type: Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         :param pulumi.Input[_builtins.str] peer_connection_accepter_name: The new name of the VPC peering connection.
                The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
@@ -644,25 +644,25 @@ class PeerConnectionAccepter(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] accepting_owner_uid: The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
-        :param pulumi.Input[_builtins.str] accepting_region_id: The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
-        :param pulumi.Input[_builtins.str] accepting_vpc_id: The VPC ID of the receiving end of the VPC peer connection.
+        :param pulumi.Input[_builtins.int] accepting_owner_uid: (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+        :param pulumi.Input[_builtins.str] accepting_region_id: (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+        :param pulumi.Input[_builtins.str] accepting_vpc_id: (String) The VPC ID of the receiving end of the VPC peer connection.
         :param pulumi.Input[_builtins.int] bandwidth: The new bandwidth of the VPC peering connection. Unit: Mbit/s. The value must be an integer greater than 0.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         :param pulumi.Input[_builtins.str] description: The new description of the VPC peering connection.
                The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.bool] force_delete: Specifies whether to forcefully delete the VPC peering connection. Valid values:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the VPC peering connection whose name or description you want to modify.
-        :param pulumi.Input[_builtins.str] link_type: Link Type
+        :param pulumi.Input[_builtins.str] link_type: Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         :param pulumi.Input[_builtins.str] peer_connection_accepter_name: The new name of the VPC peering connection.
                The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where you want to query VPC peering connections.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where you want to query VPC peering connections.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                
                > **NOTE:**   You can use resource groups to manage resources within your Alibaba Cloud account by group. This helps you resolve issues such as resource grouping and permission management for your Alibaba Cloud account. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID of the initiator of the VPC peering connection.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The VPC ID of the initiator of the VPC peering connection.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -725,7 +725,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="acceptingOwnerUid")
     def accepting_owner_uid(self) -> pulumi.Output[_builtins.int]:
         """
-        The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+        (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
         """
         return pulumi.get(self, "accepting_owner_uid")
 
@@ -733,7 +733,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="acceptingRegionId")
     def accepting_region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+        (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
         """
         return pulumi.get(self, "accepting_region_id")
 
@@ -741,7 +741,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="acceptingVpcId")
     def accepting_vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The VPC ID of the receiving end of the VPC peer connection.
+        (String) The VPC ID of the receiving end of the VPC peer connection.
         """
         return pulumi.get(self, "accepting_vpc_id")
 
@@ -757,7 +757,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
+        (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
         """
         return pulumi.get(self, "create_time")
 
@@ -798,7 +798,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="linkType")
     def link_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Link Type
+        Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
         """
         return pulumi.get(self, "link_type")
 
@@ -815,7 +815,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where you want to query VPC peering connections.
+        (String) The ID of the region where you want to query VPC peering connections.
         """
         return pulumi.get(self, "region_id")
 
@@ -833,7 +833,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -841,7 +841,7 @@ class PeerConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The VPC ID of the initiator of the VPC peering connection.
+        (String) The VPC ID of the initiator of the VPC peering connection.
         """
         return pulumi.get(self, "vpc_id")
 

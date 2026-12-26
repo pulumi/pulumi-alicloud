@@ -14,61 +14,76 @@ namespace Pulumi.AliCloud.Cas.Outputs
     public sealed class GetCertificatesCertificateResult
     {
         /// <summary>
-        /// The cert is buy from aliyun or not.
+        /// (Bool) Whether the certificate was purchased from Aliyun.
         /// </summary>
         public readonly bool BuyInAliyun;
+        /// <summary>
+        /// (String) The Cert of the certificate.
+        /// </summary>
         public readonly string Cert;
+        /// <summary>
+        /// (String) The ID of the certificate.
+        /// </summary>
         public readonly string CertId;
+        /// <summary>
+        /// (String) The name of the certificate.
+        /// </summary>
         public readonly string CertificateName;
         /// <summary>
-        /// The cert's city.
+        /// (String) The city in which the organization is located.
         /// </summary>
         public readonly string City;
         /// <summary>
-        /// The cert's common name.
+        /// (String) The parent domain name of the certificate.
         /// </summary>
         public readonly string Common;
         /// <summary>
-        /// The cert's country.
+        /// (String) The code of the country in which the organization is located.
         /// </summary>
         public readonly string Country;
         /// <summary>
-        /// The cert's not valid after time.
+        /// (String) The time at which the certificate expires.
         /// </summary>
         public readonly string EndDate;
         /// <summary>
-        /// The cert is expired or not.
+        /// (Bool) Whether the certificate has expired.
         /// </summary>
         public readonly bool Expired;
+        /// <summary>
+        /// (String) The fingerprint of the certificate.
+        /// </summary>
         public readonly string Fingerprint;
         /// <summary>
-        /// The cert's id.
+        /// (String) The ID of the Ssl Certificates Service Certificate.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The cert's .
+        /// (String) The issuer of the certificate.
         /// </summary>
         public readonly string Issuer;
+        /// <summary>
+        /// (String) The Key of the certificate.
+        /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The cert's name.
+        /// (Deprecated since v1.129.0, String) The name of the certificate. Use `CertificateName` instead.
         /// </summary>
         [Obsolete(@"Field `Name` has been deprecated from provider version 1.129.0. New field `CertificateName` instead.")]
         public readonly string Name;
         /// <summary>
-        /// The cert's organization.
+        /// (String) The name of the organization that is associated with the certificate.
         /// </summary>
         public readonly string OrgName;
         /// <summary>
-        /// The cert's province.
+        /// (String) The province or autonomous region in which the organization is located.
         /// </summary>
         public readonly string Province;
         /// <summary>
-        /// The cert's subject alternative name.
+        /// (String) All domain names that are bound to the certificate.
         /// </summary>
         public readonly string Sans;
         /// <summary>
-        /// The cert's not valid before time.
+        /// (String) The time at which the certificate starts to take effect.
         /// </summary>
         public readonly string StartDate;
 

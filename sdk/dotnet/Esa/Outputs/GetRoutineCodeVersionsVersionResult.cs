@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Esa.Outputs
     public sealed class GetRoutineCodeVersionsVersionResult
     {
         /// <summary>
-        /// The build ID of the code version.
+        /// (Int) The build ID of the code version.
         /// </summary>
         public readonly int BuildId;
         /// <summary>
-        /// The description of the code version.
+        /// (String) The description of the code version.
         /// </summary>
         public readonly string CodeDescription;
         /// <summary>
-        /// The code version number.
+        /// (String) The code version number.
         /// </summary>
         public readonly string CodeVersion;
         /// <summary>
-        /// The time when the code version was created, in RFC 3339 (UTC) format.
+        /// (String) The time when the code version was created, in RFC 3339 (UTC) format.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The environment bundled with the code version. Valid values: `Staging`, `Production`.
+        /// (String) The environment bundled with the code version. Valid values: `Staging`, `Production`.
         /// </summary>
         public readonly string DeployEnv;
         /// <summary>
-        /// Whether the code version bundles environment variables.
+        /// (Bool) Whether the code version bundles environment variables.
         /// </summary>
         public readonly bool HasEnvVars;
         /// <summary>
-        /// The ID of the code version. Same as `CodeVersion`.
+        /// (String) The ID of the code version. Same as `CodeVersion`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the code version.
+        /// (String) The status of the code version.
         /// </summary>
         public readonly string Status;
 

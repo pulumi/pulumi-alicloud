@@ -72,7 +72,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter
     def firewalls(self) -> Sequence['outputs.GetVpcFirewallsFirewallResult']:
         """
-        A list of Vpc Firewall Entries. Each element contains the following attributes:
+        A list of Vpc Firewall Entries.
         """
         return pulumi.get(self, "firewalls")
 
@@ -88,7 +88,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Firewall IDs.
+        (List) A list of Vpc Firewall IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -100,9 +100,6 @@ class GetVpcFirewallsResult:
     @_builtins.property
     @pulumi.getter(name="memberUid")
     def member_uid(self) -> Optional[_builtins.str]:
-        """
-        The UID of the Alibaba Cloud member account.
-        """
         return pulumi.get(self, "member_uid")
 
     @_builtins.property
@@ -114,7 +111,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Vpc Firewalls.
+        (List) A list of name of Vpc Firewalls.
         """
         return pulumi.get(self, "names")
 
@@ -127,7 +124,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter(name="regionNo")
     def region_no(self) -> Optional[_builtins.str]:
         """
-        The region ID of the peer VPC.
+        (String) The region ID of the peer VPC.
         """
         return pulumi.get(self, "region_no")
 
@@ -135,7 +132,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -143,7 +140,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter(name="vpcFirewallId")
     def vpc_firewall_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC firewall instance.
+        (String) The ID of the VPC firewall instance.
         """
         return pulumi.get(self, "vpc_firewall_id")
 
@@ -151,7 +148,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter(name="vpcFirewallName")
     def vpc_firewall_name(self) -> Optional[_builtins.str]:
         """
-        The name of the VPC firewall instance.
+        (String) The name of the VPC firewall instance.
         """
         return pulumi.get(self, "vpc_firewall_name")
 
@@ -159,7 +156,7 @@ class GetVpcFirewallsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the peer VPC instance.
+        (String) The ID of the peer VPC instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -197,7 +194,7 @@ def get_vpc_firewalls(ids: Optional[Sequence[_builtins.str]] = None,
                       vpc_id: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVpcFirewallsResult:
     """
-    This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+    This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
 
     > **NOTE:** Available since v1.194.0.
 
@@ -210,7 +207,7 @@ def get_vpc_firewalls(ids: Optional[Sequence[_builtins.str]] = None,
     default = alicloud.cloudfirewall.get_vpc_firewalls(ids=["id-example"],
         member_uid="1415189284827022",
         status="closed",
-        vpc_firewall_name="tf-test")
+        vpc_firewall_name="tf-example")
     pulumi.export("alicloudCfwVpcFirewallExampleId", default.firewalls[0].id)
     ```
 
@@ -220,11 +217,11 @@ def get_vpc_firewalls(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str member_uid: The UID of the Alibaba Cloud member account.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str region_no: The region ID of the peer VPC.
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str region_no: The region ID.
+    :param _builtins.str status: The status of the VPC firewall. Supported values:
     :param _builtins.str vpc_firewall_id: The ID of the VPC firewall instance.
     :param _builtins.str vpc_firewall_name: The name of the VPC firewall instance.
-    :param _builtins.str vpc_id: The ID of the peer VPC instance.
+    :param _builtins.str vpc_id: The ID of the VPC instance.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -266,7 +263,7 @@ def get_vpc_firewalls_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
                              vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcFirewallsResult]:
     """
-    This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+    This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
 
     > **NOTE:** Available since v1.194.0.
 
@@ -279,7 +276,7 @@ def get_vpc_firewalls_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     default = alicloud.cloudfirewall.get_vpc_firewalls(ids=["id-example"],
         member_uid="1415189284827022",
         status="closed",
-        vpc_firewall_name="tf-test")
+        vpc_firewall_name="tf-example")
     pulumi.export("alicloudCfwVpcFirewallExampleId", default.firewalls[0].id)
     ```
 
@@ -289,11 +286,11 @@ def get_vpc_firewalls_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_b
     :param _builtins.str member_uid: The UID of the Alibaba Cloud member account.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str region_no: The region ID of the peer VPC.
-    :param _builtins.str status: The status of the resource
+    :param _builtins.str region_no: The region ID.
+    :param _builtins.str status: The status of the VPC firewall. Supported values:
     :param _builtins.str vpc_firewall_id: The ID of the VPC firewall instance.
     :param _builtins.str vpc_firewall_name: The name of the VPC firewall instance.
-    :param _builtins.str vpc_id: The ID of the peer VPC instance.
+    :param _builtins.str vpc_id: The ID of the VPC instance.
     """
     __args__ = dict()
     __args__['ids'] = ids

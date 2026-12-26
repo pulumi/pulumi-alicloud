@@ -77,7 +77,7 @@ export class Portfolio extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the portfolio
+     * (String) The creation time of the portfolio
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -85,7 +85,7 @@ export class Portfolio extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ARN of the portfolio
+     * (String) The ARN of the portfolio
      */
     declare public /*out*/ readonly portfolioArn: pulumi.Output<string>;
     /**
@@ -139,7 +139,7 @@ export class Portfolio extends pulumi.CustomResource {
  */
 export interface PortfolioState {
     /**
-     * The creation time of the portfolio
+     * (String) The creation time of the portfolio
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -147,7 +147,7 @@ export interface PortfolioState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the portfolio
+     * (String) The ARN of the portfolio
      */
     portfolioArn?: pulumi.Input<string | undefined>;
     /**

@@ -104,42 +104,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/peerConnectionAccepter:PeerConnectionAccepter")
 public class PeerConnectionAccepter extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+     * (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
      * 
      */
     @Export(name="acceptingOwnerUid", refs={Integer.class}, tree="[0]")
     private Output<Integer> acceptingOwnerUid;
 
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+     * @return (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
      * 
      */
     public Output<Integer> acceptingOwnerUid() {
         return this.acceptingOwnerUid;
     }
     /**
-     * The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+     * (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
      * 
      */
     @Export(name="acceptingRegionId", refs={String.class}, tree="[0]")
     private Output<String> acceptingRegionId;
 
     /**
-     * @return The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+     * @return (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
      * 
      */
     public Output<String> acceptingRegionId() {
         return this.acceptingRegionId;
     }
     /**
-     * The VPC ID of the receiving end of the VPC peer connection.
+     * (String) The VPC ID of the receiving end of the VPC peer connection.
      * 
      */
     @Export(name="acceptingVpcId", refs={String.class}, tree="[0]")
     private Output<String> acceptingVpcId;
 
     /**
-     * @return The VPC ID of the receiving end of the VPC peer connection.
+     * @return (String) The VPC ID of the receiving end of the VPC peer connection.
      * 
      */
     public Output<String> acceptingVpcId() {
@@ -160,14 +160,14 @@ public class PeerConnectionAccepter extends com.pulumi.resources.CustomResource 
         return this.bandwidth;
     }
     /**
-     * The creation time of the VPC peer connection. Use UTC time in the format&#39; YYYY-MM-DDThh:mm:ssZ &#39;.
+     * (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the VPC peer connection. Use UTC time in the format&#39; YYYY-MM-DDThh:mm:ssZ &#39;.
+     * @return (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
      * 
      */
     public Output<String> createTime() {
@@ -232,14 +232,14 @@ public class PeerConnectionAccepter extends com.pulumi.resources.CustomResource 
         return this.instanceId;
     }
     /**
-     * Link Type
+     * Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
      * 
      */
     @Export(name="linkType", refs={String.class}, tree="[0]")
     private Output<String> linkType;
 
     /**
-     * @return Link Type
+     * @return Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
      * 
      */
     public Output<String> linkType() {
@@ -262,14 +262,14 @@ public class PeerConnectionAccepter extends com.pulumi.resources.CustomResource 
         return this.peerConnectionAccepterName;
     }
     /**
-     * The ID of the region where you want to query VPC peering connections.
+     * (String) The ID of the region where you want to query VPC peering connections.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where you want to query VPC peering connections.
+     * @return (String) The ID of the region where you want to query VPC peering connections.
      * 
      */
     public Output<String> regionId() {
@@ -294,28 +294,28 @@ public class PeerConnectionAccepter extends com.pulumi.resources.CustomResource 
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The VPC ID of the initiator of the VPC peering connection.
+     * (String) The VPC ID of the initiator of the VPC peering connection.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The VPC ID of the initiator of the VPC peering connection.
+     * @return (String) The VPC ID of the initiator of the VPC peering connection.
      * 
      */
     public Output<String> vpcId() {

@@ -191,7 +191,7 @@ type BackupPlan struct {
 	BackupPlanName pulumi.StringOutput `pulumi:"backupPlanName"`
 	// The backup rate limit.
 	BackupRateLimit pulumi.StringPtrOutput `pulumi:"backupRateLimit"`
-	// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+	// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
 	BackupRetentionPeriod pulumi.IntOutput `pulumi:"backupRetentionPeriod"`
 	// The backup speed limit.
 	BackupSpeedLimit pulumi.StringPtrOutput `pulumi:"backupSpeedLimit"`
@@ -321,7 +321,7 @@ type backupPlanState struct {
 	BackupPlanName *string `pulumi:"backupPlanName"`
 	// The backup rate limit.
 	BackupRateLimit *string `pulumi:"backupRateLimit"`
-	// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+	// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// The backup speed limit.
 	BackupSpeedLimit *string `pulumi:"backupSpeedLimit"`
@@ -400,7 +400,7 @@ type BackupPlanState struct {
 	BackupPlanName pulumi.StringPtrInput
 	// The backup rate limit.
 	BackupRateLimit pulumi.StringPtrInput
-	// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+	// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// The backup speed limit.
 	BackupSpeedLimit pulumi.StringPtrInput
@@ -489,7 +489,7 @@ type backupPlanArgs struct {
 	BackupPlanName string `pulumi:"backupPlanName"`
 	// The backup rate limit.
 	BackupRateLimit *string `pulumi:"backupRateLimit"`
-	// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+	// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// The backup speed limit.
 	BackupSpeedLimit *string `pulumi:"backupSpeedLimit"`
@@ -569,7 +569,7 @@ type BackupPlanArgs struct {
 	BackupPlanName pulumi.StringInput
 	// The backup rate limit.
 	BackupRateLimit pulumi.StringPtrInput
-	// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+	// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// The backup speed limit.
 	BackupSpeedLimit pulumi.StringPtrInput
@@ -755,7 +755,7 @@ func (o BackupPlanOutput) BackupRateLimit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BackupPlan) pulumi.StringPtrOutput { return v.BackupRateLimit }).(pulumi.StringPtrOutput)
 }
 
-// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
 func (o BackupPlanOutput) BackupRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *BackupPlan) pulumi.IntOutput { return v.BackupRetentionPeriod }).(pulumi.IntOutput)
 }

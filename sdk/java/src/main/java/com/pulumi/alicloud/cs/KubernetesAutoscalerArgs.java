@@ -35,14 +35,14 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The coolDownDuration option of cluster-autoscaler.
+     * The `coolDownDuration` option of cluster-autoscaler.
      * 
      */
     @Import(name="coolDownDuration", required=true)
     private Output<String> coolDownDuration;
 
     /**
-     * @return The coolDownDuration option of cluster-autoscaler.
+     * @return The `coolDownDuration` option of cluster-autoscaler.
      * 
      */
     public Output<String> coolDownDuration() {
@@ -50,14 +50,14 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The deferScaleInDuration option of cluster-autoscaler.
+     * The `deferScaleInDuration` option of cluster-autoscaler.
      * 
      */
     @Import(name="deferScaleInDuration", required=true)
     private Output<String> deferScaleInDuration;
 
     /**
-     * @return The deferScaleInDuration option of cluster-autoscaler.
+     * @return The `deferScaleInDuration` option of cluster-autoscaler.
      * 
      */
     public Output<String> deferScaleInDuration() {
@@ -80,14 +80,14 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
      * 
      */
     @Import(name="useEcsRamRoleToken")
     private @Nullable Output<Boolean> useEcsRamRoleToken;
 
     /**
-     * @return Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+     * @return Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
      * 
      */
     public Optional<Output<Boolean>> useEcsRamRoleToken() {
@@ -160,7 +160,7 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param coolDownDuration The coolDownDuration option of cluster-autoscaler.
+         * @param coolDownDuration The `coolDownDuration` option of cluster-autoscaler.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param coolDownDuration The coolDownDuration option of cluster-autoscaler.
+         * @param coolDownDuration The `coolDownDuration` option of cluster-autoscaler.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param deferScaleInDuration The deferScaleInDuration option of cluster-autoscaler.
+         * @param deferScaleInDuration The `deferScaleInDuration` option of cluster-autoscaler.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param deferScaleInDuration The deferScaleInDuration option of cluster-autoscaler.
+         * @param deferScaleInDuration The `deferScaleInDuration` option of cluster-autoscaler.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param useEcsRamRoleToken Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+         * @param useEcsRamRoleToken Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class KubernetesAutoscalerArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param useEcsRamRoleToken Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+         * @param useEcsRamRoleToken Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
          * 
          * @return builder
          * 

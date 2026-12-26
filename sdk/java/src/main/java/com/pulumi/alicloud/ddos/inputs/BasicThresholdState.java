@@ -77,14 +77,14 @@ public final class BasicThresholdState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Maximum flow cleaning threshold. Unit: Mbps.
+     * (Int) Maximum flow cleaning threshold. Unit: Mbps.
      * 
      */
     @Import(name="maxBps")
     private @Nullable Output<Integer> maxBps;
 
     /**
-     * @return Maximum flow cleaning threshold. Unit: Mbps.
+     * @return (Int) Maximum flow cleaning threshold. Unit: Mbps.
      * 
      */
     public Optional<Output<Integer>> maxBps() {
@@ -92,14 +92,14 @@ public final class BasicThresholdState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The maximum number of messages cleaning threshold. Unit: pps.
+     * (Int) The maximum number of messages cleaning threshold. Unit: pps.
      * 
      */
     @Import(name="maxPps")
     private @Nullable Output<Integer> maxPps;
 
     /**
-     * @return The maximum number of messages cleaning threshold. Unit: pps.
+     * @return (Int) The maximum number of messages cleaning threshold. Unit: pps.
      * 
      */
     public Optional<Output<Integer>> maxPps() {
@@ -236,7 +236,7 @@ public final class BasicThresholdState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param maxBps Maximum flow cleaning threshold. Unit: Mbps.
+         * @param maxBps (Int) Maximum flow cleaning threshold. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class BasicThresholdState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param maxBps Maximum flow cleaning threshold. Unit: Mbps.
+         * @param maxBps (Int) Maximum flow cleaning threshold. Unit: Mbps.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class BasicThresholdState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param maxPps The maximum number of messages cleaning threshold. Unit: pps.
+         * @param maxPps (Int) The maximum number of messages cleaning threshold. Unit: pps.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class BasicThresholdState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param maxPps The maximum number of messages cleaning threshold. Unit: pps.
+         * @param maxPps (Int) The maximum number of messages cleaning threshold. Unit: pps.
          * 
          * @return builder
          * 

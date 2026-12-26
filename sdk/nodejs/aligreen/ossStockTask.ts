@@ -196,7 +196,7 @@ export class OssStockTask extends pulumi.CustomResource {
      */
     declare public readonly bizType: pulumi.Output<string | undefined>;
     /**
-     * The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+     * The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
      */
     declare public readonly buckets: pulumi.Output<string | undefined>;
     /**
@@ -429,7 +429,7 @@ export interface OssStockTaskState {
      */
     bizType?: pulumi.Input<string | undefined>;
     /**
-     * The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+     * The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
      */
     buckets?: pulumi.Input<string | undefined>;
     /**
@@ -576,7 +576,7 @@ export interface OssStockTaskArgs {
      */
     bizType?: pulumi.Input<string | undefined>;
     /**
-     * The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"bucket01","Selected":true,"Prefixes":["img/test_"],"Type":"exclude"}]
+     * The bucket configuration list of the oss stock scan task. Example:[{"Bucket":"`bucket01`","Selected":true,"Prefixes":["img/`test_`"],"Type":"exclude"}]
      */
     buckets?: pulumi.Input<string | undefined>;
     /**

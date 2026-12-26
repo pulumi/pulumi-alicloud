@@ -92,14 +92,14 @@ public final class GetBasicAccelerateIpEndpointRelationsPlainArgs extends com.pu
     }
 
     /**
-     * The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+     * The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+     * @return The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
      * 
      */
     public Optional<String> status() {
@@ -201,7 +201,7 @@ public final class GetBasicAccelerateIpEndpointRelationsPlainArgs extends com.pu
         }
 
         /**
-         * @param status The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+         * @param status The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
          * 
          * @return builder
          * 

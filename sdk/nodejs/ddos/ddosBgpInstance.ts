@@ -118,7 +118,7 @@ export class DdosBgpInstance extends pulumi.CustomResource {
      */
     declare public readonly normalBandwidth: pulumi.Output<number>;
     /**
-     * The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+     * The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
@@ -126,7 +126,7 @@ export class DdosBgpInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * (Available since v1.259.0) The status of the Instance.
+     * (String, Available since v1.259.0) The status of the Instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -234,7 +234,7 @@ export interface DdosBgpInstanceState {
      */
     normalBandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+     * The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface DdosBgpInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.259.0) The status of the Instance.
+     * (String, Available since v1.259.0) The status of the Instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -292,7 +292,7 @@ export interface DdosBgpInstanceArgs {
      */
     normalBandwidth: pulumi.Input<number>;
     /**
-     * The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+     * The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
      */
     period?: pulumi.Input<number | undefined>;
     /**

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetWafDomainsDomainResult
     {
         /// <summary>
-        /// The client ip tag.
+        /// (String) The client ip tag.
         /// </summary>
         public readonly string ClientIpTag;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWafDomainsDomainDefenseSceneResult> DefenseScenes;
         /// <summary>
-        /// The accelerated domain name.
+        /// (String) The accelerated domain name.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The ID of the Waf Domain.
+        /// (String) The ID of the Waf Domain.
         /// </summary>
         public readonly string Id;
 

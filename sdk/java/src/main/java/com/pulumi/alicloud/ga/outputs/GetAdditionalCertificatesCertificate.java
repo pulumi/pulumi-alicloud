@@ -16,17 +16,17 @@ public final class GetAdditionalCertificatesCertificate {
      */
     private String acceleratorId;
     /**
-     * @return The Certificate ID.
+     * @return (String) The Certificate ID.
      * 
      */
     private String certificateId;
     /**
-     * @return The domain name specified by the certificate.
+     * @return (String) The domain name specified by the certificate.
      * 
      */
     private String domain;
     /**
-     * @return The ID of the Additional Certificate. The value formats as `&lt;accelerator_id&gt;:&lt;listener_id&gt;:&lt;domain&gt;`.
+     * @return (String) The ID of the Additional Certificate. The value formats as `&lt;accelerator_id&gt;:&lt;listener_id&gt;:&lt;domain&gt;`.
      * 
      */
     private String id;
@@ -45,21 +45,21 @@ public final class GetAdditionalCertificatesCertificate {
         return this.acceleratorId;
     }
     /**
-     * @return The Certificate ID.
+     * @return (String) The Certificate ID.
      * 
      */
     public String certificateId() {
         return this.certificateId;
     }
     /**
-     * @return The domain name specified by the certificate.
+     * @return (String) The domain name specified by the certificate.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return The ID of the Additional Certificate. The value formats as `&lt;accelerator_id&gt;:&lt;listener_id&gt;:&lt;domain&gt;`.
+     * @return (String) The ID of the Additional Certificate. The value formats as `&lt;accelerator_id&gt;:&lt;listener_id&gt;:&lt;domain&gt;`.
      * 
      */
     public String id() {

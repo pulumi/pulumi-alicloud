@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlertRuleV2DatasourceConfig
     {
         /// <summary>
-        /// The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+        /// The Prometheus instance ID. Required when `Type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
@@ -26,15 +26,23 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string? LegacyType;
         /// <summary>
-        /// The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+        /// The cloud service category. Used by Cloud Monitoring data sources.
         /// </summary>
         public readonly string? ProductCategory;
         /// <summary>
-        /// The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+        /// SLS project name. Required when `type = "SLS"`; all stores share this project.
+        /// </summary>
+        public readonly string? Project;
+        /// <summary>
+        /// The region ID. By default, the value is the same as the region where the rule resides.
         /// </summary>
         public readonly string? RegionId;
         /// <summary>
-        /// The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+        /// Ordered SLS store list. At least one entry is required for SLS, and each entry requires `Store` and `StoreType`. See `Stores` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AlertRuleV2DatasourceConfigStore> Stores;
+        /// <summary>
+        /// The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
         /// </summary>
         public readonly string Type;
 
@@ -48,7 +56,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             string? productCategory,
 
+            string? project,
+
             string? regionId,
+
+            ImmutableArray<Outputs.AlertRuleV2DatasourceConfigStore> stores,
 
             string type)
         {
@@ -56,7 +68,9 @@ namespace Pulumi.AliCloud.Cms.Outputs
             LegacyRaw = legacyRaw;
             LegacyType = legacyType;
             ProductCategory = productCategory;
+            Project = project;
             RegionId = regionId;
+            Stores = stores;
             Type = type;
         }
     }

@@ -211,42 +211,44 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clusterName);
     }
     /**
-     * cluster type
+     * The cluster type. Supported values:
+     * - `Lite`: Lite cluster.
      * 
      */
     @Export(name="clusterType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> clusterType;
 
     /**
-     * @return cluster type
+     * @return The cluster type. Supported values:
+     * - `Lite`: Lite cluster.
      * 
      */
     public Output<Optional<String>> clusterType() {
         return Codegen.optional(this.clusterType);
     }
     /**
-     * Component (software instance) See `components` below.
+     * Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     @Export(name="components", refs={List.class,ClusterComponent.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ClusterComponent>> components;
 
     /**
-     * @return Component (software instance) See `components` below.
+     * @return Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     public Output<Optional<List<ClusterComponent>>> components() {
         return Codegen.optional(this.components);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -267,28 +269,28 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.hpnZone);
     }
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     @Export(name="ignoreFailedNodeTasks", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> ignoreFailedNodeTasks;
 
     /**
-     * @return Whether to allow skipping failed nodes. Default value: False
+     * @return Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     public Output<Optional<Boolean>> ignoreFailedNodeTasks() {
         return Codegen.optional(this.ignoreFailedNodeTasks);
     }
     /**
-     * Network Information See `networks` below.
+     * Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     @Export(name="networks", refs={ClusterNetworks.class}, tree="[0]")
     private Output</* @Nullable */ ClusterNetworks> networks;
 
     /**
-     * @return Network Information See `networks` below.
+     * @return Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     public Output<Optional<ClusterNetworks>> networks() {
@@ -309,14 +311,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.nimizVswitches);
     }
     /**
-     * Node Group List See `nodeGroups` below.
+     * Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     @Export(name="nodeGroups", refs={List.class,ClusterNodeGroup.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ClusterNodeGroup>> nodeGroups;
 
     /**
-     * @return Node Group List See `nodeGroups` below.
+     * @return Node Group List See `nodeGroups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
      * 
      */
     public Output<Optional<List<ClusterNodeGroup>>> nodeGroups() {
@@ -351,14 +353,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

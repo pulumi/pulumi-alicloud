@@ -14,50 +14,50 @@ import java.util.Objects;
 @CustomType
 public final class GetProductProductSkus {
     /**
-     * @return The list of custom ECS images, Each element contains the following attributes:
+     * @return The list of custom ECS images,
      * 
      */
     private List<GetProductProductSkusImage> images;
     /**
-     * @return The list of package version details of this product sku, Each element contains the following attributes:
+     * @return The list of package version details of this product sku,
      * 
      */
     private List<GetProductProductSkusPackageVersion> packageVersions;
     /**
-     * @return The sku code of this product sku.
+     * @return (String) The sku code of this product sku.
      * 
      */
     private String skuCode;
     /**
-     * @return The sku name of this product sku.
+     * @return (String) The sku name of this product sku.
      * 
      */
     private String skuName;
 
     private GetProductProductSkus() {}
     /**
-     * @return The list of custom ECS images, Each element contains the following attributes:
+     * @return The list of custom ECS images,
      * 
      */
     public List<GetProductProductSkusImage> images() {
         return this.images;
     }
     /**
-     * @return The list of package version details of this product sku, Each element contains the following attributes:
+     * @return The list of package version details of this product sku,
      * 
      */
     public List<GetProductProductSkusPackageVersion> packageVersions() {
         return this.packageVersions;
     }
     /**
-     * @return The sku code of this product sku.
+     * @return (String) The sku code of this product sku.
      * 
      */
     public String skuCode() {
         return this.skuCode;
     }
     /**
-     * @return The sku name of this product sku.
+     * @return (String) The sku name of this product sku.
      * 
      */
     public String skuName() {

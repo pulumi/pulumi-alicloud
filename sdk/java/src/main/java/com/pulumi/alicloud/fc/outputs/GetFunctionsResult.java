@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetFunctionsResult {
     /**
-     * @return A list of functions. Each element contains the following attributes:
+     * @return A list of functions.
      * 
      */
     private List<GetFunctionsFunction> functions;
@@ -25,13 +25,13 @@ public final class GetFunctionsResult {
      */
     private String id;
     /**
-     * @return A list of functions ids.
+     * @return (List) A list of functions ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of functions names.
+     * @return (List) A list of functions names.
      * 
      */
     private List<String> names;
@@ -40,7 +40,7 @@ public final class GetFunctionsResult {
 
     private GetFunctionsResult() {}
     /**
-     * @return A list of functions. Each element contains the following attributes:
+     * @return A list of functions.
      * 
      */
     public List<GetFunctionsFunction> functions() {
@@ -54,7 +54,7 @@ public final class GetFunctionsResult {
         return this.id;
     }
     /**
-     * @return A list of functions ids.
+     * @return (List) A list of functions ids.
      * 
      */
     public List<String> ids() {
@@ -64,7 +64,7 @@ public final class GetFunctionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of functions names.
+     * @return (List) A list of functions names.
      * 
      */
     public List<String> names() {

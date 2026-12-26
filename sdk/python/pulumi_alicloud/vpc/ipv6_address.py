@@ -158,12 +158,12 @@ class _Ipv6AddressState:
         :param pulumi.Input[_builtins.str] address_type: The type of the IPv6 address. Value:
                - `IPv6Address` (default): indicates that the current instance is a single IPv6 address.
                - `IPv6Prefix`: indicates that the current instance is a contiguous block of IPv6 addresses.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ipv6_address: IPv6 address
         :param pulumi.Input[_builtins.str] ipv6_address_description: The description of the IPv6 Address. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] ipv6_address_name: The name of the IPv6 Address. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.  Available, Pending and Deleting.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.  Available, Pending and Deleting.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitchId of the IPv6 address.
         """
@@ -204,7 +204,7 @@ class _Ipv6AddressState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -264,7 +264,7 @@ class _Ipv6AddressState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.  Available, Pending and Deleting.
+        (String) The status of the resource.  Available, Pending and Deleting.
         """
         return pulumi.get(self, "status")
 
@@ -500,12 +500,12 @@ class Ipv6Address(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] address_type: The type of the IPv6 address. Value:
                - `IPv6Address` (default): indicates that the current instance is a single IPv6 address.
                - `IPv6Prefix`: indicates that the current instance is a contiguous block of IPv6 addresses.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ipv6_address: IPv6 address
         :param pulumi.Input[_builtins.str] ipv6_address_description: The description of the IPv6 Address. The description must be 2 to 256 characters in length. It cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] ipv6_address_name: The name of the IPv6 Address. The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter but cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.  Available, Pending and Deleting.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.  Available, Pending and Deleting.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitchId of the IPv6 address.
         """
@@ -562,7 +562,7 @@ class Ipv6Address(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -602,7 +602,7 @@ class Ipv6Address(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.  Available, Pending and Deleting.
+        (String) The status of the resource.  Available, Pending and Deleting.
         """
         return pulumi.get(self, "status")
 

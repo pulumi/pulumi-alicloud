@@ -48,14 +48,14 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+     * @return Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -179,7 +179,7 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+         * @param enable Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
          * 
          * @return builder
          * 

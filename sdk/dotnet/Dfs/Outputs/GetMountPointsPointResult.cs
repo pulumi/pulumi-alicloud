@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Dfs.Outputs
     public sealed class GetMountPointsPointResult
     {
         /// <summary>
-        /// The ID of the Access Group.
+        /// (String) The ID of the Access Group.
         /// </summary>
         public readonly string AccessGroupId;
         /// <summary>
-        /// The created time of the Mount Point.
+        /// (String) The created time of the Mount Point.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the Mount Point.
+        /// (String) The description of the Mount Point.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -30,19 +30,19 @@ namespace Pulumi.AliCloud.Dfs.Outputs
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The ID of the Mount Point.
+        /// (String) The ID of the Mount Point.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The domain name of the Mount Point.
+        /// (String) The domain name of the Mount Point.
         /// </summary>
         public readonly string MountPointDomain;
         /// <summary>
-        /// The ID of the Mount Point.
+        /// (String) The ID of the Mount Point.
         /// </summary>
         public readonly string MountPointId;
         /// <summary>
-        /// The network type of the Mount Point. Valid values: `VPC`.
+        /// (String) The network type of the Mount Point. Valid values: `VPC`.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
@@ -50,11 +50,11 @@ namespace Pulumi.AliCloud.Dfs.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the VPC network.
+        /// (String) The ID of the VPC network.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
 

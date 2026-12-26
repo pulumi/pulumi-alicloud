@@ -105,13 +105,14 @@ export class ProtocolService extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the protocol server service was created. The UTC time.
+     * (String) The time when the protocol server service was created. The UTC time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * Description of the agreement service.
      *
      * Limitations:
+     *
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -123,6 +124,7 @@ export class ProtocolService extends pulumi.CustomResource {
      * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
      *
      * Value:
+     *
      * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
      * - false (default): Send a normal request and directly create an instance after passing the check.
      *
@@ -134,13 +136,13 @@ export class ProtocolService extends pulumi.CustomResource {
      */
     declare public readonly fileSystemId: pulumi.Output<string>;
     /**
-     * Protocol Service ID
+     * (String) Protocol Service ID
      */
     declare public /*out*/ readonly protocolServiceId: pulumi.Output<string>;
     /**
-     * The specification of the protocol machine cluster.
+     * The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
      * - Value range: General、CL1、CL2
-     * - Default value: General
+     * - Default value: `General`
      */
     declare public readonly protocolSpec: pulumi.Output<string>;
     /**
@@ -148,14 +150,15 @@ export class ProtocolService extends pulumi.CustomResource {
      */
     declare public readonly protocolThroughput: pulumi.Output<number>;
     /**
-     * The protocol type supported by the protocol service.
+     * The protocol type supported by the protocol service. Valid values: `NFS`.
      *
      * Value range:
+     *
      * - NFS: Protocol Service supports NFS protocol access.
      */
     declare public readonly protocolType: pulumi.Output<string>;
     /**
-     * Agreement service status.
+     * (String) Agreement service status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -224,13 +227,14 @@ export class ProtocolService extends pulumi.CustomResource {
  */
 export interface ProtocolServiceState {
     /**
-     * The time when the protocol server service was created. The UTC time.
+     * (String) The time when the protocol server service was created. The UTC time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * Description of the agreement service.
      *
      * Limitations:
+     *
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -242,6 +246,7 @@ export interface ProtocolServiceState {
      * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
      *
      * Value:
+     *
      * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
      * - false (default): Send a normal request and directly create an instance after passing the check.
      *
@@ -253,13 +258,13 @@ export interface ProtocolServiceState {
      */
     fileSystemId?: pulumi.Input<string | undefined>;
     /**
-     * Protocol Service ID
+     * (String) Protocol Service ID
      */
     protocolServiceId?: pulumi.Input<string | undefined>;
     /**
-     * The specification of the protocol machine cluster.
+     * The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
      * - Value range: General、CL1、CL2
-     * - Default value: General
+     * - Default value: `General`
      */
     protocolSpec?: pulumi.Input<string | undefined>;
     /**
@@ -267,14 +272,15 @@ export interface ProtocolServiceState {
      */
     protocolThroughput?: pulumi.Input<number | undefined>;
     /**
-     * The protocol type supported by the protocol service.
+     * The protocol type supported by the protocol service. Valid values: `NFS`.
      *
      * Value range:
+     *
      * - NFS: Protocol Service supports NFS protocol access.
      */
     protocolType?: pulumi.Input<string | undefined>;
     /**
-     * Agreement service status.
+     * (String) Agreement service status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -295,6 +301,7 @@ export interface ProtocolServiceArgs {
      * Description of the agreement service.
      *
      * Limitations:
+     *
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -306,6 +313,7 @@ export interface ProtocolServiceArgs {
      * The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
      *
      * Value:
+     *
      * - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
      * - false (default): Send a normal request and directly create an instance after passing the check.
      *
@@ -317,9 +325,9 @@ export interface ProtocolServiceArgs {
      */
     fileSystemId: pulumi.Input<string>;
     /**
-     * The specification of the protocol machine cluster.
+     * The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
      * - Value range: General、CL1、CL2
-     * - Default value: General
+     * - Default value: `General`
      */
     protocolSpec: pulumi.Input<string>;
     /**
@@ -327,9 +335,10 @@ export interface ProtocolServiceArgs {
      */
     protocolThroughput?: pulumi.Input<number | undefined>;
     /**
-     * The protocol type supported by the protocol service.
+     * The protocol type supported by the protocol service. Valid values: `NFS`.
      *
      * Value range:
+     *
      * - NFS: Protocol Service supports NFS protocol access.
      */
     protocolType: pulumi.Input<string>;

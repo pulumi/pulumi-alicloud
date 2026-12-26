@@ -16,7 +16,7 @@ import (
 //
 // For information about Hybrid Backup Recovery (HBR) Ecs Backup Client and how to use it, see [What is Ecs Backup Client](https://www.alibabacloud.com/help/doc-detail/186570.htm).
 //
-// > **NOTE:** Available in v1.132.0+.
+// > **NOTE:** Available since v1.132.0+.
 //
 // ## Example Usage
 //
@@ -120,7 +120,8 @@ import (
 //
 // ## Notice
 //
-// > **Note:** Please read the following precautions carefully before deleting a client:
+// > **NOTE:** Please read the following precautions carefully before deleting a client:
+//
 // 1. You cannot delete active clients that have received heartbeat packets within one hour.
 // 2. You can make the client inactive by change the status of client to `STOPPED`.
 // 3. The resources bound to the client will be deleted in cascade, including:
@@ -138,7 +139,9 @@ import (
 type EcsBackupClient struct {
 	pulumi.CustomResourceState
 
-	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+	//
+	// > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
 	DataNetworkType pulumi.StringOutput `pulumi:"dataNetworkType"`
 	// The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
 	DataProxySetting pulumi.StringOutput `pulumi:"dataProxySetting"`
@@ -156,7 +159,7 @@ type EcsBackupClient struct {
 	ProxyPort pulumi.StringOutput `pulumi:"proxyPort"`
 	// The username of custom data plane proxy server.
 	ProxyUser pulumi.StringOutput `pulumi:"proxyUser"`
-	// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+	// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 	UseHttps pulumi.BoolOutput `pulumi:"useHttps"`
@@ -195,7 +198,9 @@ func GetEcsBackupClient(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EcsBackupClient resources.
 type ecsBackupClientState struct {
-	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+	//
+	// > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
 	DataNetworkType *string `pulumi:"dataNetworkType"`
 	// The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
 	DataProxySetting *string `pulumi:"dataProxySetting"`
@@ -213,14 +218,16 @@ type ecsBackupClientState struct {
 	ProxyPort *string `pulumi:"proxyPort"`
 	// The username of custom data plane proxy server.
 	ProxyUser *string `pulumi:"proxyUser"`
-	// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+	// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
 	Status *string `pulumi:"status"`
 	// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 	UseHttps *bool `pulumi:"useHttps"`
 }
 
 type EcsBackupClientState struct {
-	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+	//
+	// > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
 	DataNetworkType pulumi.StringPtrInput
 	// The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
 	DataProxySetting pulumi.StringPtrInput
@@ -238,7 +245,7 @@ type EcsBackupClientState struct {
 	ProxyPort pulumi.StringPtrInput
 	// The username of custom data plane proxy server.
 	ProxyUser pulumi.StringPtrInput
-	// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+	// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
 	Status pulumi.StringPtrInput
 	// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 	UseHttps pulumi.BoolPtrInput
@@ -255,7 +262,9 @@ func EcsBackupClientExists(ctx *pulumi.Context,
 }
 
 type ecsBackupClientArgs struct {
-	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+	//
+	// > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
 	DataNetworkType *string `pulumi:"dataNetworkType"`
 	// The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
 	DataProxySetting *string `pulumi:"dataProxySetting"`
@@ -273,7 +282,7 @@ type ecsBackupClientArgs struct {
 	ProxyPort *string `pulumi:"proxyPort"`
 	// The username of custom data plane proxy server.
 	ProxyUser *string `pulumi:"proxyUser"`
-	// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+	// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
 	Status *string `pulumi:"status"`
 	// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 	UseHttps *bool `pulumi:"useHttps"`
@@ -281,7 +290,9 @@ type ecsBackupClientArgs struct {
 
 // The set of arguments for constructing a EcsBackupClient resource.
 type EcsBackupClientArgs struct {
-	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+	// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+	//
+	// > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
 	DataNetworkType pulumi.StringPtrInput
 	// The data plane proxy settings. Valid values: `CUSTOM`, `DISABLE`, `USE_CONTROL_PROXY`.
 	DataProxySetting pulumi.StringPtrInput
@@ -299,7 +310,7 @@ type EcsBackupClientArgs struct {
 	ProxyPort pulumi.StringPtrInput
 	// The username of custom data plane proxy server.
 	ProxyUser pulumi.StringPtrInput
-	// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+	// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
 	Status pulumi.StringPtrInput
 	// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 	UseHttps pulumi.BoolPtrInput
@@ -392,7 +403,9 @@ func (o EcsBackupClientOutput) ToEcsBackupClientOutputWithContext(ctx context.Co
 	return o
 }
 
-// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`. **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
+// The data plane access point type. Valid values: `CLASSIC`, `PUBLIC`, `VPC`.
+//
+// > **NOTE:** The value of `CLASSIC` has been deprecated in v1.161.0+.
 func (o EcsBackupClientOutput) DataNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsBackupClient) pulumi.StringOutput { return v.DataNetworkType }).(pulumi.StringOutput)
 }
@@ -437,7 +450,7 @@ func (o EcsBackupClientOutput) ProxyUser() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsBackupClient) pulumi.StringOutput { return v.ProxyUser }).(pulumi.StringOutput)
 }
 
-// Status of client. Valid values: `ACTIVATED`, `STOPPED`. You can start or stop the client by specifying the status.
+// Status of client. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`. You can start or stop the client by specifying the status.
 func (o EcsBackupClientOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsBackupClient) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

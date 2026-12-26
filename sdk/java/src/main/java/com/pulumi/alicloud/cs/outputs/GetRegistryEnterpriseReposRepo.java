@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetRegistryEnterpriseReposRepo {
     /**
-     * @return The ID of the Repository.
+     * @return (String) The ID of the Repository.
      * 
      */
     private String id;
@@ -23,7 +23,7 @@ public final class GetRegistryEnterpriseReposRepo {
      */
     private String instanceId;
     /**
-     * @return The name of the Repository.
+     * @return (String) The name of the Repository.
      * 
      */
     private String name;
@@ -33,24 +33,24 @@ public final class GetRegistryEnterpriseReposRepo {
      */
     private String namespace;
     /**
-     * @return The type of the Repository.
+     * @return (String) The type of the Repository.
      * 
      */
     private String repoType;
     /**
-     * @return The summary of the Repository.
+     * @return (String) The summary of the Repository.
      * 
      */
     private String summary;
     /**
-     * @return A list of image tags belong to this Repository. **Note:** `tags` takes effect only if `enableDetails` is set to `true`.
+     * @return A list of image tags belong to this Repository.
      * 
      */
     private List<GetRegistryEnterpriseReposRepoTag> tags;
 
     private GetRegistryEnterpriseReposRepo() {}
     /**
-     * @return The ID of the Repository.
+     * @return (String) The ID of the Repository.
      * 
      */
     public String id() {
@@ -64,7 +64,7 @@ public final class GetRegistryEnterpriseReposRepo {
         return this.instanceId;
     }
     /**
-     * @return The name of the Repository.
+     * @return (String) The name of the Repository.
      * 
      */
     public String name() {
@@ -78,21 +78,21 @@ public final class GetRegistryEnterpriseReposRepo {
         return this.namespace;
     }
     /**
-     * @return The type of the Repository.
+     * @return (String) The type of the Repository.
      * 
      */
     public String repoType() {
         return this.repoType;
     }
     /**
-     * @return The summary of the Repository.
+     * @return (String) The summary of the Repository.
      * 
      */
     public String summary() {
         return this.summary;
     }
     /**
-     * @return A list of image tags belong to this Repository. **Note:** `tags` takes effect only if `enableDetails` is set to `true`.
+     * @return A list of image tags belong to this Repository.
      * 
      */
     public List<GetRegistryEnterpriseReposRepoTag> tags() {

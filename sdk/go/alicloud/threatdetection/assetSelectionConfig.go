@@ -72,11 +72,18 @@ import (
 type AssetSelectionConfig struct {
 	pulumi.CustomResourceState
 
-	// The first ID of the resource
+	// The business type of the asset selection. Supported values:
+	// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+	// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+	// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+	// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+	// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+	//
+	// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
 	BusinessType pulumi.StringOutput `pulumi:"businessType"`
-	// The operating system type.
+	// The operating system type. Valid values: `all`.
 	Platform pulumi.StringPtrOutput `pulumi:"platform"`
-	// Target object type.
+	// The target asset type. Supported values:
 	TargetType pulumi.StringOutput `pulumi:"targetType"`
 }
 
@@ -116,20 +123,34 @@ func GetAssetSelectionConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AssetSelectionConfig resources.
 type assetSelectionConfigState struct {
-	// The first ID of the resource
+	// The business type of the asset selection. Supported values:
+	// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+	// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+	// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+	// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+	// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+	//
+	// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
 	BusinessType *string `pulumi:"businessType"`
-	// The operating system type.
+	// The operating system type. Valid values: `all`.
 	Platform *string `pulumi:"platform"`
-	// Target object type.
+	// The target asset type. Supported values:
 	TargetType *string `pulumi:"targetType"`
 }
 
 type AssetSelectionConfigState struct {
-	// The first ID of the resource
+	// The business type of the asset selection. Supported values:
+	// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+	// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+	// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+	// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+	// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+	//
+	// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
 	BusinessType pulumi.StringPtrInput
-	// The operating system type.
+	// The operating system type. Valid values: `all`.
 	Platform pulumi.StringPtrInput
-	// Target object type.
+	// The target asset type. Supported values:
 	TargetType pulumi.StringPtrInput
 }
 
@@ -144,21 +165,35 @@ func AssetSelectionConfigExists(ctx *pulumi.Context,
 }
 
 type assetSelectionConfigArgs struct {
-	// The first ID of the resource
+	// The business type of the asset selection. Supported values:
+	// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+	// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+	// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+	// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+	// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+	//
+	// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
 	BusinessType string `pulumi:"businessType"`
-	// The operating system type.
+	// The operating system type. Valid values: `all`.
 	Platform *string `pulumi:"platform"`
-	// Target object type.
+	// The target asset type. Supported values:
 	TargetType string `pulumi:"targetType"`
 }
 
 // The set of arguments for constructing a AssetSelectionConfig resource.
 type AssetSelectionConfigArgs struct {
-	// The first ID of the resource
+	// The business type of the asset selection. Supported values:
+	// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+	// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+	// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+	// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+	// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+	//
+	// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
 	BusinessType pulumi.StringInput
-	// The operating system type.
+	// The operating system type. Valid values: `all`.
 	Platform pulumi.StringPtrInput
-	// Target object type.
+	// The target asset type. Supported values:
 	TargetType pulumi.StringInput
 }
 
@@ -249,17 +284,24 @@ func (o AssetSelectionConfigOutput) ToAssetSelectionConfigOutputWithContext(ctx 
 	return o
 }
 
-// The first ID of the resource
+// The business type of the asset selection. Supported values:
+// - `VIRUS_SCAN_CYCLE_CONFIG`: Virus scan configuration.
+// - `VIRUS_SCAN_ONCE_TASK`: One-time virus scan task.
+// - `AGENTLESS_MALICIOUS_WHITE_LIST_[ID]`: Agentless detection malicious alert whitelist rule.
+// - `AGENTLESS_VUL_WHITE_LIST_[ID]`: Agentless detection vulnerability whitelist rule.
+// - `FILE_PROTECT_RULE_SWITCH_TYPE_[ID]`: Core file protection.
+//
+// For the values ending with `[ID]`, replace `[ID]` with the rule ID.
 func (o AssetSelectionConfigOutput) BusinessType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AssetSelectionConfig) pulumi.StringOutput { return v.BusinessType }).(pulumi.StringOutput)
 }
 
-// The operating system type.
+// The operating system type. Valid values: `all`.
 func (o AssetSelectionConfigOutput) Platform() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AssetSelectionConfig) pulumi.StringPtrOutput { return v.Platform }).(pulumi.StringPtrOutput)
 }
 
-// Target object type.
+// The target asset type. Supported values:
 func (o AssetSelectionConfigOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AssetSelectionConfig) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
 }

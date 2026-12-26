@@ -64,7 +64,7 @@ class GetTopicSubscriptionsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of subscription names.
+        (List) A list of subscription names.
         """
         return pulumi.get(self, "names")
 
@@ -77,7 +77,7 @@ class GetTopicSubscriptionsResult:
     @pulumi.getter
     def subscriptions(self) -> Sequence['outputs.GetTopicSubscriptionsSubscriptionResult']:
         """
-        A list of subscriptions. Each element contains the following attributes:
+        A list of subscriptions.
         """
         return pulumi.get(self, "subscriptions")
 
@@ -85,7 +85,7 @@ class GetTopicSubscriptionsResult:
     @pulumi.getter(name="topicName")
     def topic_name(self) -> _builtins.str:
         """
-        The topic which The subscription belongs to was named with the name.
+        (String) The topic which The subscription belongs to was named with the name.
         """
         return pulumi.get(self, "topic_name")
 

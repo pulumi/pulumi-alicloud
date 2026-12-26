@@ -18,14 +18,22 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
     public static final GetInstanceTypesPlainArgs Empty = new GetInstanceTypesPlainArgs();
 
     /**
-     * The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      * 
      */
     @Import(name="clusterType", required=true)
     private String clusterType;
 
     /**
-     * @return The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * @return The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      * 
      */
     public String clusterType() {
@@ -33,14 +41,14 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * The destination resource of emr cluster instance
+     * The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      * 
      */
     @Import(name="destinationResource", required=true)
     private String destinationResource;
 
     /**
-     * @return The destination resource of emr cluster instance
+     * @return The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      * 
      */
     public String destinationResource() {
@@ -93,14 +101,14 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * Whether the current storage disk is local or not.
+     * Whether the current storage disk is local or not. Default Value: `false`.
      * 
      */
     @Import(name="supportLocalStorage")
     private @Nullable Boolean supportLocalStorage;
 
     /**
-     * @return Whether the current storage disk is local or not.
+     * @return Whether the current storage disk is local or not. Default Value: `false`.
      * 
      */
     public Optional<Boolean> supportLocalStorage() {
@@ -171,7 +179,11 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param clusterType The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+         * @param clusterType The cluster type of the EMR cluster instance. Supported values:
+         * - `HADOOP`: Hadoop.
+         * - `KAFKA`: Kafka.
+         * - `ZOOKEEPER`: ZooKeeper.
+         * - `DRUID`: Druid.
          * 
          * @return builder
          * 
@@ -182,7 +194,7 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param destinationResource The destination resource of emr cluster instance
+         * @param destinationResource The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
          * 
          * @return builder
          * 
@@ -226,7 +238,7 @@ public final class GetInstanceTypesPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param supportLocalStorage Whether the current storage disk is local or not.
+         * @param supportLocalStorage Whether the current storage disk is local or not. Default Value: `false`.
          * 
          * @return builder
          * 

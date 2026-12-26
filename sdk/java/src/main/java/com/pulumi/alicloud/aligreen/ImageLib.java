@@ -100,28 +100,28 @@ public class ImageLib extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.bizTypes);
     }
     /**
-     * The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+     * The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+     * @return The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
      * 
      */
     public Output<String> category() {
         return this.category;
     }
     /**
-     * Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+     * Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
      * 
      */
     @Export(name="enable", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+     * @return Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
      * 
      */
     public Output<Boolean> enable() {
@@ -142,14 +142,14 @@ public class ImageLib extends com.pulumi.resources.CustomResource {
         return this.imageLibName;
     }
     /**
-     * The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+     * The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
      * 
      */
     @Export(name="scene", refs={String.class}, tree="[0]")
     private Output<String> scene;
 
     /**
-     * @return The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+     * @return The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
      * 
      */
     public Output<String> scene() {

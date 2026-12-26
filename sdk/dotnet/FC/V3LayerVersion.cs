@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.FC
     public partial class V3LayerVersion : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The access permission of the layer, 1: public, 0: private, default is private
+        /// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         /// </summary>
         [Output("acl")]
         public Output<string?> Acl { get; private set; } = null!;
@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.V3LayerVersionCode?> Code { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) The code package size of the layer, in bytes.
+        /// (String, Available since v1.234.0) The code package size of the layer, in bytes.
         /// </summary>
         [Output("codeSize")]
         public Output<string> CodeSize { get; private set; } = null!;
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.FC
         public Output<ImmutableArray<string>> CompatibleRuntimes { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string> LayerName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+        /// (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
         /// </summary>
         [Output("layerVersionArn")]
         public Output<string> LayerVersionArn { get; private set; } = null!;
@@ -115,13 +115,13 @@ namespace Pulumi.AliCloud.FC
         public Output<string?> License { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        /// Whether to expose the layer. Enumeration values: true, false.
         /// </summary>
         [Output("public")]
         public Output<string?> Public { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the layer
+        /// (String) The version of the layer
         /// </summary>
         [Output("version")]
         public Output<string> Version { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class V3LayerVersionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The access permission of the layer, 1: public, 0: private, default is private
+        /// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
@@ -215,7 +215,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? License { get; set; }
 
         /// <summary>
-        /// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        /// Whether to expose the layer. Enumeration values: true, false.
         /// </summary>
         [Input("public")]
         public Input<string>? Public { get; set; }
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class V3LayerVersionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The access permission of the layer, 1: public, 0: private, default is private
+        /// The access permission of the layer, 1: public, 0: private, default is private. Valid values: `1`, `0`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
@@ -241,7 +241,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3LayerVersionCodeGetArgs>? Code { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) The code package size of the layer, in bytes.
+        /// (String, Available since v1.234.0) The code package size of the layer, in bytes.
         /// </summary>
         [Input("codeSize")]
         public Input<string>? CodeSize { get; set; }
@@ -259,7 +259,7 @@ namespace Pulumi.AliCloud.FC
         }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -277,7 +277,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? LayerName { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
+        /// (String, Available since v1.234.0) Layer version ARN. The format is acs:fc:{region }:{ accountID}:layers/{layerName}/versions/{layerVersion}.
         /// </summary>
         [Input("layerVersionArn")]
         public Input<string>? LayerVersionArn { get; set; }
@@ -289,13 +289,13 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? License { get; set; }
 
         /// <summary>
-        /// Whether to expose the layer. Enumeration values: true, false. (Deprecated, please use acl instead)
+        /// Whether to expose the layer. Enumeration values: true, false.
         /// </summary>
         [Input("public")]
         public Input<string>? Public { get; set; }
 
         /// <summary>
-        /// The version of the layer
+        /// (String) The version of the layer
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }

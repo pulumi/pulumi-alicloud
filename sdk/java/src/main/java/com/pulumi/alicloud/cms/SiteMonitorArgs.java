@@ -87,14 +87,18 @@ public final class SiteMonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      * 
      */
     @Import(name="interval")
     private @Nullable Output<String> interval;
 
     /**
-     * @return The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * @return The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      * 
      */
     public Optional<Output<String>> interval() {
@@ -335,7 +339,9 @@ public final class SiteMonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+         * 
+         * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
          * 
          * @return builder
          * 
@@ -346,7 +352,9 @@ public final class SiteMonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+         * 
+         * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
          * 
          * @return builder
          * 

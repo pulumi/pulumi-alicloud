@@ -33,11 +33,11 @@ type Domain struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	AccessType pulumi.StringPtrOutput `pulumi:"accessType"`
-	// The CNAME assigned by WAF to the domain name.
+	// (String) The CNAME assigned by WAF to the domain name.
 	Cname pulumi.StringOutput `pulumi:"cname"`
 	// The name of the domain name to query.
 	Domain pulumi.StringOutput `pulumi:"domain"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringOutput `pulumi:"domainId"`
 	// The ID of the Web Application Firewall (WAF) instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -47,7 +47,7 @@ type Domain struct {
 	Redirect DomainRedirectOutput `pulumi:"redirect"`
 	// The ID of the Alibaba Cloud resource group.
 	ResourceManagerResourceGroupId pulumi.StringOutput `pulumi:"resourceManagerResourceGroupId"`
-	// The status of the domain name.
+	// (Int) The status of the domain name.
 	Status pulumi.IntOutput `pulumi:"status"`
 	// The tags. You can specify up to 20 tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -100,11 +100,11 @@ type domainState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	AccessType *string `pulumi:"accessType"`
-	// The CNAME assigned by WAF to the domain name.
+	// (String) The CNAME assigned by WAF to the domain name.
 	Cname *string `pulumi:"cname"`
 	// The name of the domain name to query.
 	Domain *string `pulumi:"domain"`
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId *string `pulumi:"domainId"`
 	// The ID of the Web Application Firewall (WAF) instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -114,7 +114,7 @@ type domainState struct {
 	Redirect *DomainRedirect `pulumi:"redirect"`
 	// The ID of the Alibaba Cloud resource group.
 	ResourceManagerResourceGroupId *string `pulumi:"resourceManagerResourceGroupId"`
-	// The status of the domain name.
+	// (Int) The status of the domain name.
 	Status *int `pulumi:"status"`
 	// The tags. You can specify up to 20 tags.
 	Tags map[string]string `pulumi:"tags"`
@@ -126,11 +126,11 @@ type DomainState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	AccessType pulumi.StringPtrInput
-	// The CNAME assigned by WAF to the domain name.
+	// (String) The CNAME assigned by WAF to the domain name.
 	Cname pulumi.StringPtrInput
 	// The name of the domain name to query.
 	Domain pulumi.StringPtrInput
-	// The domain ID.
+	// (String) The domain ID.
 	DomainId pulumi.StringPtrInput
 	// The ID of the Web Application Firewall (WAF) instance.
 	InstanceId pulumi.StringPtrInput
@@ -140,7 +140,7 @@ type DomainState struct {
 	Redirect DomainRedirectPtrInput
 	// The ID of the Alibaba Cloud resource group.
 	ResourceManagerResourceGroupId pulumi.StringPtrInput
-	// The status of the domain name.
+	// (Int) The status of the domain name.
 	Status pulumi.IntPtrInput
 	// The tags. You can specify up to 20 tags.
 	Tags pulumi.StringMapInput
@@ -292,7 +292,7 @@ func (o DomainOutput) AccessType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.AccessType }).(pulumi.StringPtrOutput)
 }
 
-// The CNAME assigned by WAF to the domain name.
+// (String) The CNAME assigned by WAF to the domain name.
 func (o DomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.Cname }).(pulumi.StringOutput)
 }
@@ -302,7 +302,7 @@ func (o DomainOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The domain ID.
+// (String) The domain ID.
 func (o DomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.DomainId }).(pulumi.StringOutput)
 }
@@ -327,7 +327,7 @@ func (o DomainOutput) ResourceManagerResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.ResourceManagerResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the domain name.
+// (Int) The status of the domain name.
 func (o DomainOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *Domain) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }

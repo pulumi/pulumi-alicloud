@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> Certificate { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the certificate was created.
+        /// (String) The time when the certificate was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The certificate ID on ESA.
+        /// (String) The certificate ID on ESA.
         /// </summary>
         [Output("siteOriginClientCertificateId")]
         public Output<string> SiteOriginClientCertificateId { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> SiteOriginClientCertificateName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the certificate.
+        /// (String) The status of the certificate.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Certificate { get; set; }
 
         /// <summary>
-        /// The time when the certificate was created.
+        /// (String) The time when the certificate was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -266,7 +266,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// The certificate ID on ESA.
+        /// (String) The certificate ID on ESA.
         /// </summary>
         [Input("siteOriginClientCertificateId")]
         public Input<string>? SiteOriginClientCertificateId { get; set; }
@@ -278,7 +278,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteOriginClientCertificateName { get; set; }
 
         /// <summary>
-        /// The status of the certificate.
+        /// (String) The status of the certificate.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

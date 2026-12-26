@@ -81,14 +81,14 @@ public final class TrafficMarkingPolicyArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Priority
+     * The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
      * 
      */
     @Import(name="priority", required=true)
     private Output<Integer> priority;
 
     /**
-     * @return Priority
+     * @return The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
      * 
      */
     public Output<Integer> priority() {
@@ -258,7 +258,7 @@ public final class TrafficMarkingPolicyArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param priority Priority
+         * @param priority The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class TrafficMarkingPolicyArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param priority Priority
+         * @param priority The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
          * 
          * @return builder
          * 

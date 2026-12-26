@@ -90,7 +90,7 @@ class GetInstancesResult:
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> Optional[_builtins.str]:
         """
-        Availability zone the instance belongs to.
+        (String) Availability zone the instance belongs to.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -116,7 +116,7 @@ class GetInstancesResult:
     @pulumi.getter(name="imageId")
     def image_id(self) -> Optional[_builtins.str]:
         """
-        Image ID the instance is using.
+        (String) Image ID the instance is using.
         """
         return pulumi.get(self, "image_id")
 
@@ -129,7 +129,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of instances. Each element contains the following attributes:
+        A list of instances.
         """
         return pulumi.get(self, "instances")
 
@@ -142,7 +142,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of instances names.
+        (List) A list of instances names.
         """
         return pulumi.get(self, "names")
 
@@ -165,7 +165,7 @@ class GetInstancesResult:
     @pulumi.getter(name="ramRoleName")
     def ram_role_name(self) -> Optional[_builtins.str]:
         """
-        The Ram role name.
+        (String) The Ram role name.
         """
         return pulumi.get(self, "ram_role_name")
 
@@ -173,7 +173,7 @@ class GetInstancesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The Id of resource group.
+        (String) The Id of resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -181,7 +181,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Instance current status.
+        (String) Instance current status.
         """
         return pulumi.get(self, "status")
 
@@ -189,7 +189,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the ECS instance.
+        (Map) A map of tags assigned to the ECS instance.
         """
         return pulumi.get(self, "tags")
 
@@ -202,7 +202,7 @@ class GetInstancesResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        ID of the VPC the instance belongs to.
+        (String) ID of the VPC the instance belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -210,7 +210,7 @@ class GetInstancesResult:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        ID of the vSwitch the instance belongs to.
+        (String) ID of the vSwitch the instance belongs to.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -285,8 +285,9 @@ def get_instances(availability_zone: Optional[_builtins.str] = None,
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str ram_role_name: The RAM role name which the instance attaches.
     :param _builtins.str resource_group_id: The ID of resource group which the instance belongs.
-    :param _builtins.str status: Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+    :param _builtins.str status: Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the ECS instances. It must be in the format:
+           
            ```python
            import pulumi
            import pulumi_alicloud as alicloud
@@ -381,8 +382,9 @@ def get_instances_output(availability_zone: pulumi.Input[Optional[_builtins.str]
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str ram_role_name: The RAM role name which the instance attaches.
     :param _builtins.str resource_group_id: The ID of resource group which the instance belongs.
-    :param _builtins.str status: Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+    :param _builtins.str status: Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the ECS instances. It must be in the format:
+           
            ```python
            import pulumi
            import pulumi_alicloud as alicloud

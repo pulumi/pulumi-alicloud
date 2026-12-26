@@ -20,8 +20,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * Workspace visibility. The following values are supported:
-     * - PRIVATE (default): indicates that the workspace is visible to itself and the administrator.
-     * - PUBLIC: The workspace is visible to all users.
+     * - `PRIVATE` (default): indicates that the workspace is visible to itself and the administrator.
+     * - `PUBLIC`: The workspace is visible to all users.
      * 
      */
     @Import(name="accessibility")
@@ -29,8 +29,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return Workspace visibility. The following values are supported:
-     * - PRIVATE (default): indicates that the workspace is visible to itself and the administrator.
-     * - PUBLIC: The workspace is visible to all users.
+     * - `PRIVATE` (default): indicates that the workspace is visible to itself and the administrator.
+     * - `PUBLIC`: The workspace is visible to all users.
      * 
      */
     public Optional<Output<String>> accessibility() {
@@ -39,8 +39,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba cloud file storage (NAS).
      * 
      */
     @Import(name="dataSourceType", required=true)
@@ -48,8 +48,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba cloud file storage (NAS).
      * 
      */
     public Output<String> dataSourceType() {
@@ -58,11 +58,9 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The dataset type. The default value is COMMON. The following values are supported:
-     * - COMMON: COMMON.
-     * - PIC: picture.
-     * - TEXT: TEXT.
-     * - VIDEO: VIDEO.
-     * - AUDIO: AUDIO.
+     * - `COMMON`: COMMON.
+     * - `PIC`: picture.
+     * - `TEXT`: TEXT.
      * 
      */
     @Import(name="dataType")
@@ -70,11 +68,9 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The dataset type. The default value is COMMON. The following values are supported:
-     * - COMMON: COMMON.
-     * - PIC: picture.
-     * - TEXT: TEXT.
-     * - VIDEO: VIDEO.
-     * - AUDIO: AUDIO.
+     * - `COMMON`: COMMON.
+     * - `PIC`: picture.
+     * - `TEXT`: TEXT.
      * 
      */
     public Optional<Output<String>> dataType() {
@@ -133,18 +129,14 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/&#34;}`.
      * 
      */
     @Import(name="options")
     private @Nullable Output<String> options;
 
     /**
-     * @return The extended field, which is of the JsonString type.
-     * 
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * @return The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/&#34;}`.
      * 
      */
     public Optional<Output<String>> options() {
@@ -153,8 +145,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     @Import(name="property", required=true)
@@ -162,8 +154,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      * 
      */
     public Output<String> property() {
@@ -193,9 +185,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The data source type. The default value is USER. The following values are supported:
-     * - PAI-PUBLIC-DATASET:PAI public dataset.
-     * - ITAG: The dataset generated by the iTAG module annotation result.
-     * - USER: The data set registered by the USER.
+     * - `ITAG`: The dataset generated by the iTAG module annotation result.
+     * - `USER`: The data set registered by the USER.
      * 
      */
     @Import(name="sourceType")
@@ -203,9 +194,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The data source type. The default value is USER. The following values are supported:
-     * - PAI-PUBLIC-DATASET:PAI public dataset.
-     * - ITAG: The dataset generated by the iTAG module annotation result.
-     * - USER: The data set registered by the USER.
+     * - `ITAG`: The dataset generated by the iTAG module annotation result.
+     * - `USER`: The data set registered by the USER.
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -319,8 +309,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param accessibility Workspace visibility. The following values are supported:
-         * - PRIVATE (default): indicates that the workspace is visible to itself and the administrator.
-         * - PUBLIC: The workspace is visible to all users.
+         * - `PRIVATE` (default): indicates that the workspace is visible to itself and the administrator.
+         * - `PUBLIC`: The workspace is visible to all users.
          * 
          * @return builder
          * 
@@ -332,8 +322,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param accessibility Workspace visibility. The following values are supported:
-         * - PRIVATE (default): indicates that the workspace is visible to itself and the administrator.
-         * - PUBLIC: The workspace is visible to all users.
+         * - `PRIVATE` (default): indicates that the workspace is visible to itself and the administrator.
+         * - `PUBLIC`: The workspace is visible to all users.
          * 
          * @return builder
          * 
@@ -344,8 +334,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param dataSourceType The data source type. The following values are supported:
-         * - OSS: Alibaba Cloud Object Storage (OSS).
-         * - NAS: Alibaba cloud file storage (NAS).
+         * - `OSS`: Alibaba Cloud Object Storage (OSS).
+         * - `NAS`: Alibaba cloud file storage (NAS).
          * 
          * @return builder
          * 
@@ -357,8 +347,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param dataSourceType The data source type. The following values are supported:
-         * - OSS: Alibaba Cloud Object Storage (OSS).
-         * - NAS: Alibaba cloud file storage (NAS).
+         * - `OSS`: Alibaba Cloud Object Storage (OSS).
+         * - `NAS`: Alibaba cloud file storage (NAS).
          * 
          * @return builder
          * 
@@ -369,11 +359,9 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param dataType The dataset type. The default value is COMMON. The following values are supported:
-         * - COMMON: COMMON.
-         * - PIC: picture.
-         * - TEXT: TEXT.
-         * - VIDEO: VIDEO.
-         * - AUDIO: AUDIO.
+         * - `COMMON`: COMMON.
+         * - `PIC`: picture.
+         * - `TEXT`: TEXT.
          * 
          * @return builder
          * 
@@ -385,11 +373,9 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param dataType The dataset type. The default value is COMMON. The following values are supported:
-         * - COMMON: COMMON.
-         * - PIC: picture.
-         * - TEXT: TEXT.
-         * - VIDEO: VIDEO.
-         * - AUDIO: AUDIO.
+         * - `COMMON`: COMMON.
+         * - `PIC`: picture.
+         * - `TEXT`: TEXT.
          * 
          * @return builder
          * 
@@ -478,9 +464,7 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param options The extended field, which is of the JsonString type.
-         * 
-         * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+         * @param options The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/&#34;}`.
          * 
          * @return builder
          * 
@@ -491,9 +475,7 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param options The extended field, which is of the JsonString type.
-         * 
-         * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+         * @param options The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset, set the `mountPath` key, for example `{&#34;mountPath&#34;:&#34;/mnt/data/&#34;}`.
          * 
          * @return builder
          * 
@@ -504,8 +486,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param property The properties of the dataset. The following values are supported:
-         * - FILE: FILE.
-         * - DIRECTORY: folder.
+         * - `FILE`: FILE.
+         * - `DIRECTORY`: folder.
          * 
          * @return builder
          * 
@@ -517,8 +499,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param property The properties of the dataset. The following values are supported:
-         * - FILE: FILE.
-         * - DIRECTORY: folder.
+         * - `FILE`: FILE.
+         * - `DIRECTORY`: folder.
          * 
          * @return builder
          * 
@@ -556,9 +538,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param sourceType The data source type. The default value is USER. The following values are supported:
-         * - PAI-PUBLIC-DATASET:PAI public dataset.
-         * - ITAG: The dataset generated by the iTAG module annotation result.
-         * - USER: The data set registered by the USER.
+         * - `ITAG`: The dataset generated by the iTAG module annotation result.
+         * - `USER`: The data set registered by the USER.
          * 
          * @return builder
          * 
@@ -570,9 +551,8 @@ public final class WorkspaceDatasetArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param sourceType The data source type. The default value is USER. The following values are supported:
-         * - PAI-PUBLIC-DATASET:PAI public dataset.
-         * - ITAG: The dataset generated by the iTAG module annotation result.
-         * - USER: The data set registered by the USER.
+         * - `ITAG`: The dataset generated by the iTAG module annotation result.
+         * - `USER`: The data set registered by the USER.
          * 
          * @return builder
          * 

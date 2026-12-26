@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetModifyParameterLogsLogResult
     {
         /// <summary>
-        /// The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
+        /// (String) The time when the parameter was reconfigured. This value is a UNIX timestamp. Unit: milliseconds.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
-        /// The new value of the parameter.
+        /// (String) The new value of the parameter.
         /// </summary>
         public readonly string NewParameterValue;
         /// <summary>
-        /// The original value of the parameter.
+        /// (String) The original value of the parameter.
         /// </summary>
         public readonly string OldParameterValue;
         /// <summary>
-        /// The name of the parameter.
+        /// (String) The name of the parameter.
         /// </summary>
         public readonly string ParameterName;
         /// <summary>
-        /// The status of the new value specified for the parameter. Valid values:
+        /// (String) The status of the new value specified for the parameter. Valid values:
         /// * **Applied**: The new value has taken effect.
         /// * **Syncing**: The new value is being applied and has not taken effect.
         /// </summary>

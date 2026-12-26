@@ -16,6 +16,12 @@ namespace Pulumi.AliCloud.Ots
     /// 
     /// &gt; **NOTE:** Available since v1.187.0.
     /// 
+    /// &gt; **NOTE:** The examples use short fixed OTS instance names (`tf-example-ots2`, `tf-example-ots3`) to fit the 16-byte instance name limit. Destroy the instance before running an example again with the same account, or change the name.
+    /// 
+    /// &gt; **NOTE:** The search index API does not return every configured value, so the imported `Schema` is a best-effort reconstruction. `Store` is returned only when the service keeps it, the default `PrimaryKeySort` sorter is added when the index has no custom sort, and the `Mode` of a `FieldSort` sorter cannot be read back. Review the plan after importing and align the configuration with the imported state; the importer only fills `Schema` when the state does not have one, and normal refreshes never rewrite the configured schema.
+    /// 
+    /// &gt; **NOTE:** `schema.field_schema` remains a list in configuration, but the Provider ignores only the top-level field order when comparing the enclosing `Schema` block. Changing only the field order does not change the index or propose replacement; changing field membership or values still forces replacement. Order normalization changes the hash used to represent the existing `Schema` state, so review the first plan after upgrading the Provider before applying it.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -23,21 +29,14 @@ namespace Pulumi.AliCloud.Ots
     /// using System.Linq;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
-    /// using Random = Pulumi.Random;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = new Random.Integer("default", new()
+    ///     var @default = new AliCloud.Ots.Instance("default", new()
     ///     {
-    ///         Min = 10000,
-    ///         Max = 99999,
-    ///     });
-    /// 
-    ///     var defaultInstance = new AliCloud.Ots.Instance("default", new()
-    ///     {
-    ///         Name = $"{name}-{@default.Result}",
+    ///         Name = "tf-example-ots3",
     ///         Description = name,
     ///         AccessedBy = "Any",
     ///         Tags = 
@@ -49,7 +48,7 @@ namespace Pulumi.AliCloud.Ots
     /// 
     ///     var defaultTable = new AliCloud.Ots.Table("default", new()
     ///     {
-    ///         InstanceName = defaultInstance.Name,
+    ///         InstanceName = @default.Name,
     ///         TableName = "tf_example",
     ///         TimeToLive = -1,
     ///         MaxVersion = 1,
@@ -77,7 +76,7 @@ namespace Pulumi.AliCloud.Ots
     /// 
     ///     var defaultSearchIndex = new AliCloud.Ots.SearchIndex("default", new()
     ///     {
-    ///         InstanceName = defaultInstance.Name,
+    ///         InstanceName = @default.Name,
     ///         TableName = defaultTable.TableName,
     ///         IndexName = "example_index",
     ///         TimeToLive = -1,
@@ -154,6 +153,153 @@ namespace Pulumi.AliCloud.Ots
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
+    /// ### Search Index with Nested, Vector, Date and Virtual Fields
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @default = new AliCloud.Ots.Instance("default", new()
+    ///     {
+    ///         Name = "tf-example-ots2",
+    ///         Description = "tf-example-ots2",
+    ///         AccessedBy = "Any",
+    ///     });
+    /// 
+    ///     var defaultTable = new AliCloud.Ots.Table("default", new()
+    ///     {
+    ///         InstanceName = @default.Name,
+    ///         TableName = "terraform_example_nested",
+    ///         PrimaryKeys = new[]
+    ///         {
+    ///             new AliCloud.Ots.Inputs.TablePrimaryKeyArgs
+    ///             {
+    ///                 Name = "pk1",
+    ///                 Type = "Integer",
+    ///             },
+    ///             new AliCloud.Ots.Inputs.TablePrimaryKeyArgs
+    ///             {
+    ///                 Name = "pk2",
+    ///                 Type = "String",
+    ///             },
+    ///         },
+    ///         DefinedColumns = new[]
+    ///         {
+    ///             new AliCloud.Ots.Inputs.TableDefinedColumnArgs
+    ///             {
+    ///                 Name = "vector_col",
+    ///                 Type = "String",
+    ///             },
+    ///             new AliCloud.Ots.Inputs.TableDefinedColumnArgs
+    ///             {
+    ///                 Name = "fuzzy_col",
+    ///                 Type = "String",
+    ///             },
+    ///             new AliCloud.Ots.Inputs.TableDefinedColumnArgs
+    ///             {
+    ///                 Name = "nested_col",
+    ///                 Type = "String",
+    ///             },
+    ///             new AliCloud.Ots.Inputs.TableDefinedColumnArgs
+    ///             {
+    ///                 Name = "date_col",
+    ///                 Type = "String",
+    ///             },
+    ///         },
+    ///         TimeToLive = -1,
+    ///         MaxVersion = 1,
+    ///     });
+    /// 
+    ///     var defaultSearchIndex = new AliCloud.Ots.SearchIndex("default", new()
+    ///     {
+    ///         InstanceName = @default.Name,
+    ///         TableName = defaultTable.TableName,
+    ///         IndexName = "terraform_example_nested_index",
+    ///         TimeToLive = -1,
+    ///         Schemas = new[]
+    ///         {
+    ///             new AliCloud.Ots.Inputs.SearchIndexSchemaArgs
+    ///             {
+    ///                 FieldSchemas = new[]
+    ///                 {
+    ///                     new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaArgs
+    ///                     {
+    ///                         FieldName = "vector_col",
+    ///                         FieldType = "Vector",
+    ///                         VectorOptions = new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaVectorOptionsArgs
+    ///                         {
+    ///                             DataType = "float32",
+    ///                             Dimension = 4,
+    ///                             MetricType = "cosine",
+    ///                         },
+    ///                     },
+    ///                     new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaArgs
+    ///                     {
+    ///                         FieldName = "fuzzy_col",
+    ///                         FieldType = "FuzzyKeyword",
+    ///                     },
+    ///                     new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaArgs
+    ///                     {
+    ///                         FieldName = "nested_col",
+    ///                         FieldType = "Nested",
+    ///                         SubFieldSchemas = new[]
+    ///                         {
+    ///                             new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaSubFieldSchemaArgs
+    ///                             {
+    ///                                 FieldName = "nested_long",
+    ///                                 FieldType = "Long",
+    ///                                 EnableSortAndAgg = true,
+    ///                             },
+    ///                             new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaSubFieldSchemaArgs
+    ///                             {
+    ///                                 FieldName = "nested_text",
+    ///                                 FieldType = "Text",
+    ///                                 Analyzer = "SingleWord",
+    ///                                 Store = true,
+    ///                             },
+    ///                             new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaSubFieldSchemaArgs
+    ///                             {
+    ///                                 FieldName = "nested_virtual",
+    ///                                 FieldType = "Keyword",
+    ///                                 IsVirtualField = true,
+    ///                                 SourceFieldName = "pk2",
+    ///                             },
+    ///                         },
+    ///                     },
+    ///                     new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaArgs
+    ///                     {
+    ///                         FieldName = "date_col",
+    ///                         FieldType = "Date",
+    ///                         DateFormatLists = new[]
+    ///                         {
+    ///                             "yyyy-MM-dd HH:mm:ss",
+    ///                             "yyyy-MM-dd",
+    ///                         },
+    ///                     },
+    ///                     new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaArgs
+    ///                     {
+    ///                         FieldName = "virtual_keyword",
+    ///                         FieldType = "Keyword",
+    ///                         IsVirtualField = true,
+    ///                         SourceFieldName = "pk2",
+    ///                     },
+    ///                     new AliCloud.Ots.Inputs.SearchIndexSchemaFieldSchemaArgs
+    ///                     {
+    ///                         FieldName = "pk2",
+    ///                         FieldType = "Text",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// OTS search index can be imported using id, e.g.
@@ -161,24 +307,26 @@ namespace Pulumi.AliCloud.Ots
     /// ```sh
     /// $ pulumi import alicloud:ots/searchIndex:SearchIndex index1 &lt;instance_name&gt;:&lt;table_name&gt;:&lt;index_name&gt;:&lt;index_type&gt;
     /// ```
+    /// 
+    /// The importer reads `Schema`, `InstanceName`, `TableName`, `IndexName` and `TimeToLive` from the existing search index.
     /// </summary>
     [AliCloudResourceType("alicloud:ots/searchIndex:SearchIndex")]
     public partial class SearchIndex : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The search index create time.
+        /// (Int) The search index create time.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp for sync phase.
+        /// (Int) The timestamp for sync phase.
         /// </summary>
         [Output("currentSyncTimestamp")]
         public Output<int> CurrentSyncTimestamp { get; private set; } = null!;
 
         /// <summary>
-        /// The index id of the search index which could not be changed.
+        /// (String) The index id of the search index which could not be changed.
         /// </summary>
         [Output("indexId")]
         public Output<string> IndexId { get; private set; } = null!;
@@ -202,7 +350,7 @@ namespace Pulumi.AliCloud.Ots
         public Output<ImmutableArray<Outputs.SearchIndexSchema>> Schemas { get; private set; } = null!;
 
         /// <summary>
-        /// The search index sync phase. possible values: `Full`, `Incr`.
+        /// (String) The search index sync phase. possible values: `Full`, `Incr`.
         /// </summary>
         [Output("syncPhase")]
         public Output<string> SyncPhase { get; private set; } = null!;
@@ -214,7 +362,7 @@ namespace Pulumi.AliCloud.Ots
         public Output<string> TableName { get; private set; } = null!;
 
         /// <summary>
-        /// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        /// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
         /// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         /// </summary>
         [Output("timeToLive")]
@@ -297,7 +445,7 @@ namespace Pulumi.AliCloud.Ots
         public Input<string> TableName { get; set; } = null!;
 
         /// <summary>
-        /// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        /// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
         /// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         /// </summary>
         [Input("timeToLive")]
@@ -312,19 +460,19 @@ namespace Pulumi.AliCloud.Ots
     public sealed class SearchIndexState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The search index create time.
+        /// (Int) The search index create time.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
 
         /// <summary>
-        /// The timestamp for sync phase.
+        /// (Int) The timestamp for sync phase.
         /// </summary>
         [Input("currentSyncTimestamp")]
         public Input<int>? CurrentSyncTimestamp { get; set; }
 
         /// <summary>
-        /// The index id of the search index which could not be changed.
+        /// (String) The index id of the search index which could not be changed.
         /// </summary>
         [Input("indexId")]
         public Input<string>? IndexId { get; set; }
@@ -354,7 +502,7 @@ namespace Pulumi.AliCloud.Ots
         }
 
         /// <summary>
-        /// The search index sync phase. possible values: `Full`, `Incr`.
+        /// (String) The search index sync phase. possible values: `Full`, `Incr`.
         /// </summary>
         [Input("syncPhase")]
         public Input<string>? SyncPhase { get; set; }
@@ -366,7 +514,7 @@ namespace Pulumi.AliCloud.Ots
         public Input<string>? TableName { get; set; }
 
         /// <summary>
-        /// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+        /// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
         /// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
         /// </summary>
         [Input("timeToLive")]

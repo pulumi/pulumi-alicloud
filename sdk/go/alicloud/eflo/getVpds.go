@@ -11,9 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+// This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
 //
-// > **NOTE:** Available in 1.201.0+
+// > **NOTE:** Available since v1.201.0.
 //
 // ## Example Usage
 //
@@ -82,23 +82,23 @@ type GetVpdsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpd IDs.
+	// (List) A list of Vpd IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Vpds.
+	// (List) A list of name of Vpds.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// Resource group id
+	// (String) Resource group id
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The Vpd status.
+	// (String) The Vpd status.
 	Status *string `pulumi:"status"`
-	// The id of the vpd.
+	// (String) The id of the vpd.
 	VpdId *string `pulumi:"vpdId"`
-	// The Name of the VPD.
+	// (String) The Name of the VPD.
 	VpdName *string `pulumi:"vpdName"`
-	// A list of Vpd Entries. Each element contains the following attributes:
+	// A list of Vpd Entries.
 	Vpds []GetVpdsVpd `pulumi:"vpds"`
 }
 
@@ -157,7 +157,7 @@ func (o GetVpdsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpdsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpd IDs.
+// (List) A list of Vpd IDs.
 func (o GetVpdsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpdsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -166,7 +166,7 @@ func (o GetVpdsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpdsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Vpds.
+// (List) A list of name of Vpds.
 func (o GetVpdsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpdsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -183,27 +183,27 @@ func (o GetVpdsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetVpdsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// Resource group id
+// (String) Resource group id
 func (o GetVpdsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpdsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The Vpd status.
+// (String) The Vpd status.
 func (o GetVpdsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpdsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The id of the vpd.
+// (String) The id of the vpd.
 func (o GetVpdsResultOutput) VpdId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpdsResult) *string { return v.VpdId }).(pulumi.StringPtrOutput)
 }
 
-// The Name of the VPD.
+// (String) The Name of the VPD.
 func (o GetVpdsResultOutput) VpdName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpdsResult) *string { return v.VpdName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Vpd Entries. Each element contains the following attributes:
+// A list of Vpd Entries.
 func (o GetVpdsResultOutput) Vpds() GetVpdsVpdArrayOutput {
 	return o.ApplyT(func(v GetVpdsResult) []GetVpdsVpd { return v.Vpds }).(GetVpdsVpdArrayOutput)
 }

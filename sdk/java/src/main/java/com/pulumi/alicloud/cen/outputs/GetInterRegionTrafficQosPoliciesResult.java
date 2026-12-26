@@ -22,18 +22,18 @@ public final class GetInterRegionTrafficQosPoliciesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Inter Region Traffic Qos Policy names.
+     * @return (List) A list of Inter Region Traffic Qos Policy names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Cen Inter Region Traffic Qos Policies. Each element contains the following attributes:
+     * @return A list of Cen Inter Region Traffic Qos Policies.
      * 
      */
     private List<GetInterRegionTrafficQosPoliciesPolicy> policies;
     /**
-     * @return The status of the Inter Region Traffic Qos Policy.
+     * @return (String) The status of the Inter Region Traffic Qos Policy.
      * 
      */
     private @Nullable String status;
@@ -41,12 +41,12 @@ public final class GetInterRegionTrafficQosPoliciesResult {
     private @Nullable String trafficQosPolicyId;
     private @Nullable String trafficQosPolicyName;
     /**
-     * @return The ID of the inter-region connection.
+     * @return (String) The ID of the inter-region connection.
      * 
      */
     private String transitRouterAttachmentId;
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     private String transitRouterId;
@@ -66,7 +66,7 @@ public final class GetInterRegionTrafficQosPoliciesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Inter Region Traffic Qos Policy names.
+     * @return (List) A list of Inter Region Traffic Qos Policy names.
      * 
      */
     public List<String> names() {
@@ -76,14 +76,14 @@ public final class GetInterRegionTrafficQosPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Cen Inter Region Traffic Qos Policies. Each element contains the following attributes:
+     * @return A list of Cen Inter Region Traffic Qos Policies.
      * 
      */
     public List<GetInterRegionTrafficQosPoliciesPolicy> policies() {
         return this.policies;
     }
     /**
-     * @return The status of the Inter Region Traffic Qos Policy.
+     * @return (String) The status of the Inter Region Traffic Qos Policy.
      * 
      */
     public Optional<String> status() {
@@ -99,14 +99,14 @@ public final class GetInterRegionTrafficQosPoliciesResult {
         return Optional.ofNullable(this.trafficQosPolicyName);
     }
     /**
-     * @return The ID of the inter-region connection.
+     * @return (String) The ID of the inter-region connection.
      * 
      */
     public String transitRouterAttachmentId() {
         return this.transitRouterAttachmentId;
     }
     /**
-     * @return The ID of the transit router.
+     * @return (String) The ID of the transit router.
      * 
      */
     public String transitRouterId() {

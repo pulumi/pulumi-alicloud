@@ -73,7 +73,7 @@ class GetAttackPathWhitelistsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Attack Path Whitelist IDs.
+        (List) A list of Attack Path Whitelist IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -96,7 +96,7 @@ class GetAttackPathWhitelistsResult:
     @pulumi.getter(name="pathType")
     def path_type(self) -> Optional[_builtins.str]:
         """
-        The path type of the whitelist.
+        (String) The path type of the whitelist.
         """
         return pulumi.get(self, "path_type")
 
@@ -104,7 +104,7 @@ class GetAttackPathWhitelistsResult:
     @pulumi.getter(name="whitelistName")
     def whitelist_name(self) -> Optional[_builtins.str]:
         """
-        The name of the whitelist.
+        (String) The name of the whitelist.
         """
         return pulumi.get(self, "whitelist_name")
 
@@ -112,7 +112,7 @@ class GetAttackPathWhitelistsResult:
     @pulumi.getter
     def whitelists(self) -> Sequence['outputs.GetAttackPathWhitelistsWhitelistResult']:
         """
-        A list of Attack Path Whitelist Entries. Each element contains the following attributes:
+        A list of Attack Path Whitelist Entries.
         """
         return pulumi.get(self, "whitelists")
 

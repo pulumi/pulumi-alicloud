@@ -48,14 +48,14 @@ public final class ApplicationScaleState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+     * (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
      * 
      */
     @Import(name="eccInfo")
     private @Nullable Output<String> eccInfo;
 
     /**
-     * @return The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+     * @return (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
      * 
      */
     public Optional<Output<String>> eccInfo() {
@@ -163,7 +163,7 @@ public final class ApplicationScaleState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param eccInfo The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+         * @param eccInfo (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ApplicationScaleState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param eccInfo The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+         * @param eccInfo (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
          * 
          * @return builder
          * 

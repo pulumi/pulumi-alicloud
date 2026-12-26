@@ -80,13 +80,13 @@ type RoutineRelatedRecord struct {
 
 	// The routine name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The record ID.
+	// (Int) The record ID.
 	RecordId pulumi.IntOutput `pulumi:"recordId"`
 	// The record name.
 	RecordName pulumi.StringOutput `pulumi:"recordName"`
 	// The website ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// (Available since v1.282.0) site name.
+	// (String, Available since v1.282.0) site name.
 	SiteName pulumi.StringOutput `pulumi:"siteName"`
 }
 
@@ -128,26 +128,26 @@ func GetRoutineRelatedRecord(ctx *pulumi.Context,
 type routineRelatedRecordState struct {
 	// The routine name.
 	Name *string `pulumi:"name"`
-	// The record ID.
+	// (Int) The record ID.
 	RecordId *int `pulumi:"recordId"`
 	// The record name.
 	RecordName *string `pulumi:"recordName"`
 	// The website ID.
 	SiteId *string `pulumi:"siteId"`
-	// (Available since v1.282.0) site name.
+	// (String, Available since v1.282.0) site name.
 	SiteName *string `pulumi:"siteName"`
 }
 
 type RoutineRelatedRecordState struct {
 	// The routine name.
 	Name pulumi.StringPtrInput
-	// The record ID.
+	// (Int) The record ID.
 	RecordId pulumi.IntPtrInput
 	// The record name.
 	RecordName pulumi.StringPtrInput
 	// The website ID.
 	SiteId pulumi.StringPtrInput
-	// (Available since v1.282.0) site name.
+	// (String, Available since v1.282.0) site name.
 	SiteName pulumi.StringPtrInput
 }
 
@@ -272,7 +272,7 @@ func (o RoutineRelatedRecordOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RoutineRelatedRecord) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The record ID.
+// (Int) The record ID.
 func (o RoutineRelatedRecordOutput) RecordId() pulumi.IntOutput {
 	return o.ApplyT(func(v *RoutineRelatedRecord) pulumi.IntOutput { return v.RecordId }).(pulumi.IntOutput)
 }
@@ -287,7 +287,7 @@ func (o RoutineRelatedRecordOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RoutineRelatedRecord) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.282.0) site name.
+// (String, Available since v1.282.0) site name.
 func (o RoutineRelatedRecordOutput) SiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RoutineRelatedRecord) pulumi.StringOutput { return v.SiteName }).(pulumi.StringOutput)
 }

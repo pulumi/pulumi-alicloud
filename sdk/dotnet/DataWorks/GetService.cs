@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.DataWorks
         /// 
         /// For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+        /// &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.DataWorks
         /// 
         /// For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+        /// &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.DataWorks
         /// 
         /// For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+        /// &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
         /// 
         /// ## Example Usage
         /// 
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.DataWorks
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

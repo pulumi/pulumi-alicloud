@@ -39,14 +39,14 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cluster specification
+     * Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      * 
      */
     @Import(name="clusterSpec")
     private @Nullable Output<String> clusterSpec;
 
     /**
-     * @return Cluster specification
+     * @return Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      * 
      */
     public Optional<Output<String>> clusterSpec() {
@@ -55,10 +55,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Whether to customize Prometheus. Value:
-     * -&#39;true&#39;: custom Prometheus.
-     * -&#39;false&#39;: Do not customize Prometheus.
-     * 
-     * Default value: &#39;false &#39;.
      * 
      */
     @Import(name="customizedPrometheus")
@@ -66,10 +62,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Whether to customize Prometheus. Value:
-     * -&#39;true&#39;: custom Prometheus.
-     * -&#39;false&#39;: Do not customize Prometheus.
-     * 
-     * Default value: &#39;false &#39;.
      * 
      */
     public Optional<Output<Boolean>> customizedPrometheus() {
@@ -77,14 +69,14 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Grid instance version type (for example: the standard, the Pro version, etc.)
+     * Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      * 
      */
     @Import(name="edition")
     private @Nullable Output<String> edition;
 
     /**
-     * @return Grid instance version type (for example: the standard, the Pro version, etc.)
+     * @return Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      * 
      */
     public Optional<Output<String>> edition() {
@@ -108,10 +100,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Whether to forcibly delete the ASM instance. Value:
-     * -&#39;true&#39;: force deletion of ASM instance
-     * -&#39;false&#39;: no forced deletion of ASM instance
-     * 
-     * Default value: false
      * 
      */
     @Import(name="force")
@@ -119,10 +107,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Whether to forcibly delete the ASM instance. Value:
-     * -&#39;true&#39;: force deletion of ASM instance
-     * -&#39;false&#39;: no forced deletion of ASM instance
-     * 
-     * Default value: false
      * 
      */
     public Optional<Output<Boolean>> force() {
@@ -302,7 +286,7 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterSpec Cluster specification
+         * @param clusterSpec Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
          * 
          * @return builder
          * 
@@ -313,7 +297,7 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterSpec Cluster specification
+         * @param clusterSpec Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
          * 
          * @return builder
          * 
@@ -324,10 +308,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param customizedPrometheus Whether to customize Prometheus. Value:
-         * -&#39;true&#39;: custom Prometheus.
-         * -&#39;false&#39;: Do not customize Prometheus.
-         * 
-         * Default value: &#39;false &#39;.
          * 
          * @return builder
          * 
@@ -339,10 +319,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param customizedPrometheus Whether to customize Prometheus. Value:
-         * -&#39;true&#39;: custom Prometheus.
-         * -&#39;false&#39;: Do not customize Prometheus.
-         * 
-         * Default value: &#39;false &#39;.
          * 
          * @return builder
          * 
@@ -352,7 +328,7 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.)
+         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
          * 
          * @return builder
          * 
@@ -363,7 +339,7 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.)
+         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
          * 
          * @return builder
          * 
@@ -395,10 +371,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param force Whether to forcibly delete the ASM instance. Value:
-         * -&#39;true&#39;: force deletion of ASM instance
-         * -&#39;false&#39;: no forced deletion of ASM instance
-         * 
-         * Default value: false
          * 
          * @return builder
          * 
@@ -410,10 +382,6 @@ public final class ServiceMeshArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param force Whether to forcibly delete the ASM instance. Value:
-         * -&#39;true&#39;: force deletion of ASM instance
-         * -&#39;false&#39;: no forced deletion of ASM instance
-         * 
-         * Default value: false
          * 
          * @return builder
          * 

@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionRedirectConfigResult
     {
         /// <summary>
-        /// The host name of the destination to which requests are redirected within ALB.
+        /// (String) The host name of the destination to which requests are redirected within ALB.
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// The redirect method.
+        /// (String) The redirect method.
         /// </summary>
         public readonly string HttpCode;
         /// <summary>
-        /// The path to which requests are to be redirected within ALB.
+        /// (String) The path to which requests are to be redirected within ALB.
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// The port of the destination to which requests are redirected.
+        /// (String) The port of the destination to which requests are redirected.
         /// </summary>
         public readonly string Port;
         /// <summary>
-        /// The protocol of the requests to be redirected.
+        /// (String) The protocol of the requests to be redirected.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// The query string of the request to be redirected within ALB.
+        /// (String) The query string of the request to be redirected within ALB.
         /// </summary>
         public readonly string Query;
 

@@ -154,14 +154,14 @@ public class TransitRouterRouteEntry extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.dryRun);
     }
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The associating status of the Transit Router.
+     * @return (String) The associating status of the Transit Router.
      * 
      */
     public Output<String> status() {
@@ -196,14 +196,14 @@ public class TransitRouterRouteEntry extends com.pulumi.resources.CustomResource
         return this.transitRouterRouteEntryDestinationCidrBlock;
     }
     /**
-     * The ID of the route entry.
+     * (String) The ID of the route entry.
      * 
      */
     @Export(name="transitRouterRouteEntryId", refs={String.class}, tree="[0]")
     private Output<String> transitRouterRouteEntryId;
 
     /**
-     * @return The ID of the route entry.
+     * @return (String) The ID of the route entry.
      * 
      */
     public Output<String> transitRouterRouteEntryId() {

@@ -32,14 +32,14 @@ class GetExecutionsExecutionResult(dict):
                  status: _builtins.str,
                  stopped_time: _builtins.str):
         """
-        :param _builtins.str execution_name: The name of the execution.
+        :param _builtins.str execution_name: (String) The name of the execution.
         :param _builtins.str flow_name: The name of the flow.
-        :param _builtins.str id: The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
-        :param _builtins.str input: The Input information for this execution.
-        :param _builtins.str output: The output of the execution.
-        :param _builtins.str started_time: The started time of the execution.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str stopped_time: The stopped time of the execution.
+        :param _builtins.str id: (String) The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
+        :param _builtins.str input: (String) The Input information for this execution.
+        :param _builtins.str output: (String) The output of the execution.
+        :param _builtins.str started_time: (String) The started time of the execution.
+        :param _builtins.str status: The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
+        :param _builtins.str stopped_time: (String) The stopped time of the execution.
         """
         pulumi.set(__self__, "execution_name", execution_name)
         pulumi.set(__self__, "flow_name", flow_name)
@@ -54,7 +54,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="executionName")
     def execution_name(self) -> _builtins.str:
         """
-        The name of the execution.
+        (String) The name of the execution.
         """
         return pulumi.get(self, "execution_name")
 
@@ -70,7 +70,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
+        (String) The ID of the Execution. The value formats as `<flow_name>:<execution_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -78,7 +78,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def input(self) -> _builtins.str:
         """
-        The Input information for this execution.
+        (String) The Input information for this execution.
         """
         return pulumi.get(self, "input")
 
@@ -86,7 +86,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def output(self) -> _builtins.str:
         """
-        The output of the execution.
+        (String) The output of the execution.
         """
         return pulumi.get(self, "output")
 
@@ -94,7 +94,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="startedTime")
     def started_time(self) -> _builtins.str:
         """
-        The started time of the execution.
+        (String) The started time of the execution.
         """
         return pulumi.get(self, "started_time")
 
@@ -102,7 +102,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
         """
         return pulumi.get(self, "status")
 
@@ -110,7 +110,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="stoppedTime")
     def stopped_time(self) -> _builtins.str:
         """
-        The stopped time of the execution.
+        (String) The stopped time of the execution.
         """
         return pulumi.get(self, "stopped_time")
 
@@ -127,14 +127,14 @@ class GetFlowsFlowResult(dict):
                  role_arn: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str definition: The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
-        :param _builtins.str description: The description of the flow.
-        :param _builtins.str flow_id: The unique ID of the flow.
-        :param _builtins.str id: The ID of the Flow.
-        :param _builtins.str last_modified_time: The time when the flow was last modified.
-        :param _builtins.str name: The name of the flow. The name must be unique in an Alibaba Cloud account.
-        :param _builtins.str role_arn: The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
-        :param _builtins.str type: The type of the flow. Set the value to `FDL`.
+        :param _builtins.str definition: (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+        :param _builtins.str description: (String) The description of the flow.
+        :param _builtins.str flow_id: (String) The unique ID of the flow.
+        :param _builtins.str id: (String) The ID of the Flow.
+        :param _builtins.str last_modified_time: (String) The time when the flow was last modified.
+        :param _builtins.str name: (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
+        :param _builtins.str role_arn: (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+        :param _builtins.str type: (String) The type of the flow. Set the value to `FDL`.
         """
         pulumi.set(__self__, "definition", definition)
         pulumi.set(__self__, "description", description)
@@ -149,7 +149,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter
     def definition(self) -> _builtins.str:
         """
-        The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
+        (String) The definition of the flow. It must comply with the Flow Definition Language (FDL) syntax.
         """
         return pulumi.get(self, "definition")
 
@@ -157,7 +157,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the flow.
+        (String) The description of the flow.
         """
         return pulumi.get(self, "description")
 
@@ -165,7 +165,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter(name="flowId")
     def flow_id(self) -> _builtins.str:
         """
-        The unique ID of the flow.
+        (String) The unique ID of the flow.
         """
         return pulumi.get(self, "flow_id")
 
@@ -173,7 +173,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Flow.
+        (String) The ID of the Flow.
         """
         return pulumi.get(self, "id")
 
@@ -181,7 +181,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.str:
         """
-        The time when the flow was last modified.
+        (String) The time when the flow was last modified.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -189,7 +189,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the flow. The name must be unique in an Alibaba Cloud account.
+        (String) The name of the flow. The name must be unique in an Alibaba Cloud account.
         """
         return pulumi.get(self, "name")
 
@@ -197,7 +197,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
         """
-        The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
+        (String) The ARN of the specified RAM role that Serverless Workflow uses to assume the role when Serverless Workflow executes a flow.
         """
         return pulumi.get(self, "role_arn")
 
@@ -205,7 +205,7 @@ class GetFlowsFlowResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the flow. Set the value to `FDL`.
+        (String) The type of the flow. Set the value to `FDL`.
         """
         return pulumi.get(self, "type")
 
@@ -222,14 +222,14 @@ class GetSchedulesScheduleResult(dict):
                  schedule_id: _builtins.str,
                  schedule_name: _builtins.str):
         """
-        :param _builtins.str cron_expression: The CRON expression of the time-based schedule to be created.
-        :param _builtins.str description: The description of the time-based schedule to be created.
-        :param _builtins.bool enable: Specifies whether to enable the time-based schedule you want to create.
-        :param _builtins.str id: The ID of the Schedule.
-        :param _builtins.str last_modified_time: The time when the time-based schedule was last updated.
-        :param _builtins.str payload: The trigger message of the time-based schedule to be created. It must be in JSON object format.
-        :param _builtins.str schedule_id: The ID of the time-based schedule.
-        :param _builtins.str schedule_name: The name of the time-based schedule to be created.
+        :param _builtins.str cron_expression: (String) The CRON expression of the time-based schedule to be created.
+        :param _builtins.str description: (String) The description of the time-based schedule to be created.
+        :param _builtins.bool enable: (Bool) Specifies whether to enable the time-based schedule you want to create.
+        :param _builtins.str id: (String) The ID of the Schedule.
+        :param _builtins.str last_modified_time: (String) The time when the time-based schedule was last updated.
+        :param _builtins.str payload: (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
+        :param _builtins.str schedule_id: (String) The ID of the time-based schedule.
+        :param _builtins.str schedule_name: (String) The name of the time-based schedule to be created.
         """
         pulumi.set(__self__, "cron_expression", cron_expression)
         pulumi.set(__self__, "description", description)
@@ -244,7 +244,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter(name="cronExpression")
     def cron_expression(self) -> _builtins.str:
         """
-        The CRON expression of the time-based schedule to be created.
+        (String) The CRON expression of the time-based schedule to be created.
         """
         return pulumi.get(self, "cron_expression")
 
@@ -252,7 +252,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the time-based schedule to be created.
+        (String) The description of the time-based schedule to be created.
         """
         return pulumi.get(self, "description")
 
@@ -260,7 +260,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Specifies whether to enable the time-based schedule you want to create.
+        (Bool) Specifies whether to enable the time-based schedule you want to create.
         """
         return pulumi.get(self, "enable")
 
@@ -268,7 +268,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Schedule.
+        (String) The ID of the Schedule.
         """
         return pulumi.get(self, "id")
 
@@ -276,7 +276,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> _builtins.str:
         """
-        The time when the time-based schedule was last updated.
+        (String) The time when the time-based schedule was last updated.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -284,7 +284,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter
     def payload(self) -> _builtins.str:
         """
-        The trigger message of the time-based schedule to be created. It must be in JSON object format.
+        (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
         """
         return pulumi.get(self, "payload")
 
@@ -292,7 +292,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter(name="scheduleId")
     def schedule_id(self) -> _builtins.str:
         """
-        The ID of the time-based schedule.
+        (String) The ID of the time-based schedule.
         """
         return pulumi.get(self, "schedule_id")
 
@@ -300,7 +300,7 @@ class GetSchedulesScheduleResult(dict):
     @pulumi.getter(name="scheduleName")
     def schedule_name(self) -> _builtins.str:
         """
-        The name of the time-based schedule to be created.
+        (String) The name of the time-based schedule to be created.
         """
         return pulumi.get(self, "schedule_name")
 

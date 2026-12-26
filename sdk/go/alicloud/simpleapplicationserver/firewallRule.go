@@ -86,7 +86,7 @@ import (
 type FirewallRule struct {
 	pulumi.CustomResourceState
 
-	// The ID of the firewall rule.
+	// (String) The ID of the firewall rule.
 	FirewallRuleId pulumi.StringOutput `pulumi:"firewallRuleId"`
 	// Alibaba Cloud simple application server instance ID.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -137,7 +137,7 @@ func GetFirewallRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FirewallRule resources.
 type firewallRuleState struct {
-	// The ID of the firewall rule.
+	// (String) The ID of the firewall rule.
 	FirewallRuleId *string `pulumi:"firewallRuleId"`
 	// Alibaba Cloud simple application server instance ID.
 	InstanceId *string `pulumi:"instanceId"`
@@ -150,7 +150,7 @@ type firewallRuleState struct {
 }
 
 type FirewallRuleState struct {
-	// The ID of the firewall rule.
+	// (String) The ID of the firewall rule.
 	FirewallRuleId pulumi.StringPtrInput
 	// Alibaba Cloud simple application server instance ID.
 	InstanceId pulumi.StringPtrInput
@@ -282,7 +282,7 @@ func (o FirewallRuleOutput) ToFirewallRuleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of the firewall rule.
+// (String) The ID of the firewall rule.
 func (o FirewallRuleOutput) FirewallRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallRule) pulumi.StringOutput { return v.FirewallRuleId }).(pulumi.StringOutput)
 }

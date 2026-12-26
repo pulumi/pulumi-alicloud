@@ -51,7 +51,7 @@ class GetWafDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetWafDomainsDomainResult']:
         """
-        A list of Dcdn Waf Domains. Each element contains the following attributes:
+        A list of Dcdn Waf Domains.
         """
         return pulumi.get(self, "domains")
 

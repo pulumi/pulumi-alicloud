@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleActionRewriteConfig {
     /**
-     * @return The host name of the destination to which requests are redirected within ALB.
+     * @return (String) The host name of the destination to which requests are redirected within ALB.
      * 
      */
     private String host;
     /**
-     * @return The path to which requests are to be redirected within ALB.
+     * @return (String) The path to which requests are to be redirected within ALB.
      * 
      */
     private String path;
     /**
-     * @return The query string of the request to be redirected within ALB.
+     * @return (String) The query string of the request to be redirected within ALB.
      * 
      */
     private String query;
 
     private GetRulesRuleRuleActionRewriteConfig() {}
     /**
-     * @return The host name of the destination to which requests are redirected within ALB.
+     * @return (String) The host name of the destination to which requests are redirected within ALB.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return The path to which requests are to be redirected within ALB.
+     * @return (String) The path to which requests are to be redirected within ALB.
      * 
      */
     public String path() {
         return this.path;
     }
     /**
-     * @return The query string of the request to be redirected within ALB.
+     * @return (String) The query string of the request to be redirected within ALB.
      * 
      */
     public String query() {

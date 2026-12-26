@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RocketMQInstanceProductInfo {
     /**
-     * @return is open auto scaling.
+     * @return is open auto scaling. If not specified, the value on the server side is retained.
      * 
      */
     private @Nullable Boolean autoScaling;
@@ -46,7 +46,7 @@ public final class RocketMQInstanceProductInfo {
      */
     private @Nullable String storageSecretKey;
     /**
-     * @return is support auto scaling.
+     * @return (Bool) is support auto scaling.
      * 
      */
     private @Nullable Boolean supportAutoScaling;
@@ -58,7 +58,7 @@ public final class RocketMQInstanceProductInfo {
 
     private RocketMQInstanceProductInfo() {}
     /**
-     * @return is open auto scaling.
+     * @return is open auto scaling. If not specified, the value on the server side is retained.
      * 
      */
     public Optional<Boolean> autoScaling() {
@@ -100,7 +100,7 @@ public final class RocketMQInstanceProductInfo {
         return Optional.ofNullable(this.storageSecretKey);
     }
     /**
-     * @return is support auto scaling.
+     * @return (Bool) is support auto scaling.
      * 
      */
     public Optional<Boolean> supportAutoScaling() {

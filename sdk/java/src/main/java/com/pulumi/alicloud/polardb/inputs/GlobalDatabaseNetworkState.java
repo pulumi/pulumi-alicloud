@@ -5,6 +5,7 @@ package com.pulumi.alicloud.polardb.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -46,14 +47,44 @@ public final class GlobalDatabaseNetworkState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The status of the Global Database Network.
+     * Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+     * 
+     */
+    @Import(name="enableGlobalDomainName")
+    private @Nullable Output<Boolean> enableGlobalDomainName;
+
+    /**
+     * @return Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+     * 
+     */
+    public Optional<Output<Boolean>> enableGlobalDomainName() {
+        return Optional.ofNullable(this.enableGlobalDomainName);
+    }
+
+    /**
+     * The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource&#39;s response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+     * 
+     */
+    @Import(name="gdnVersion")
+    private @Nullable Output<String> gdnVersion;
+
+    /**
+     * @return The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource&#39;s response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+     * 
+     */
+    public Optional<Output<String>> gdnVersion() {
+        return Optional.ofNullable(this.gdnVersion);
+    }
+
+    /**
+     * (String) The status of the Global Database Network.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Global Database Network.
+     * @return (String) The status of the Global Database Network.
      * 
      */
     public Optional<Output<String>> status() {
@@ -65,6 +96,8 @@ public final class GlobalDatabaseNetworkState extends com.pulumi.resources.Resou
     private GlobalDatabaseNetworkState(GlobalDatabaseNetworkState $) {
         this.dbClusterId = $.dbClusterId;
         this.description = $.description;
+        this.enableGlobalDomainName = $.enableGlobalDomainName;
+        this.gdnVersion = $.gdnVersion;
         this.status = $.status;
     }
 
@@ -129,7 +162,49 @@ public final class GlobalDatabaseNetworkState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the Global Database Network.
+         * @param enableGlobalDomainName Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableGlobalDomainName(@Nullable Output<Boolean> enableGlobalDomainName) {
+            $.enableGlobalDomainName = enableGlobalDomainName;
+            return this;
+        }
+
+        /**
+         * @param enableGlobalDomainName Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableGlobalDomainName(Boolean enableGlobalDomainName) {
+            return enableGlobalDomainName(Output.of(enableGlobalDomainName));
+        }
+
+        /**
+         * @param gdnVersion The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource&#39;s response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gdnVersion(@Nullable Output<String> gdnVersion) {
+            $.gdnVersion = gdnVersion;
+            return this;
+        }
+
+        /**
+         * @param gdnVersion The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource&#39;s response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gdnVersion(String gdnVersion) {
+            return gdnVersion(Output.of(gdnVersion));
+        }
+
+        /**
+         * @param status (String) The status of the Global Database Network.
          * 
          * @return builder
          * 
@@ -140,7 +215,7 @@ public final class GlobalDatabaseNetworkState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the Global Database Network.
+         * @param status (String) The status of the Global Database Network.
          * 
          * @return builder
          * 

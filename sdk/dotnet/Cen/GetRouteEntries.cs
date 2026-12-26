@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Entries available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.20.0+
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -43,6 +45,8 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Entries available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.20.0+
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -71,6 +75,8 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// This data source provides CEN Route Entries available to the user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.20.0+
         /// 
         /// ## Example Usage
         /// 
@@ -169,11 +175,11 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetRouteEntriesResult
     {
         /// <summary>
-        /// The destination CIDR block of the conflicted route entry.
+        /// (String) The destination CIDR block of the conflicted route entry.
         /// </summary>
         public readonly string? CidrBlock;
         /// <summary>
-        /// A list of CEN Route Entries. Each element contains the following attributes:
+        /// A list of CEN Route Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteEntriesEntryResult> Entries;
         /// <summary>
@@ -181,12 +187,12 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ID of the CEN child instance.
+        /// (String) ID of the CEN child instance.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? OutputFile;
         /// <summary>
-        /// ID of the route table.
+        /// (String) ID of the route table.
         /// </summary>
         public readonly string RouteTableId;
 

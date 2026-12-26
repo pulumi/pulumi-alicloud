@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Smartag Flow Logs of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.168.0+.
+// > **NOTE:** Available since v1.168.0+
 //
 // ## Example Usage
 //
@@ -74,23 +74,27 @@ type GetSmartagFlowLogsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getSmartagFlowLogs.
 type GetSmartagFlowLogsResult struct {
+	// (String) The description of the flow log.
 	Description *string `pulumi:"description"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                  `pulumi:"id"`
-	Ids        []string                `pulumi:"ids"`
-	Logs       []GetSmartagFlowLogsLog `pulumi:"logs"`
-	NameRegex  *string                 `pulumi:"nameRegex"`
-	Names      []string                `pulumi:"names"`
-	OutputFile *string                 `pulumi:"outputFile"`
-	PageNumber *int                    `pulumi:"pageNumber"`
-	PageSize   *int                    `pulumi:"pageSize"`
-	Status     *string                 `pulumi:"status"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// A list of Smartag Flow Logs.
+	Logs      []GetSmartagFlowLogsLog `pulumi:"logs"`
+	NameRegex *string                 `pulumi:"nameRegex"`
+	// (List) A list of Flow Log names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	PageNumber *int     `pulumi:"pageNumber"`
+	PageSize   *int     `pulumi:"pageSize"`
+	// (String) The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	Status *string `pulumi:"status"`
 }
 
 func GetSmartagFlowLogsOutput(ctx *pulumi.Context, args GetSmartagFlowLogsOutputArgs, opts ...pulumi.InvokeOption) GetSmartagFlowLogsResultOutput {
@@ -110,7 +114,7 @@ type GetSmartagFlowLogsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	PageNumber pulumi.IntPtrInput    `pulumi:"pageNumber"`
 	PageSize   pulumi.IntPtrInput    `pulumi:"pageSize"`
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -133,6 +137,7 @@ func (o GetSmartagFlowLogsResultOutput) ToGetSmartagFlowLogsResultOutputWithCont
 	return o
 }
 
+// (String) The description of the flow log.
 func (o GetSmartagFlowLogsResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsResult) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -146,6 +151,7 @@ func (o GetSmartagFlowLogsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// A list of Smartag Flow Logs.
 func (o GetSmartagFlowLogsResultOutput) Logs() GetSmartagFlowLogsLogArrayOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsResult) []GetSmartagFlowLogsLog { return v.Logs }).(GetSmartagFlowLogsLogArrayOutput)
 }
@@ -154,6 +160,7 @@ func (o GetSmartagFlowLogsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Flow Log names.
 func (o GetSmartagFlowLogsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -170,6 +177,7 @@ func (o GetSmartagFlowLogsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
+// (String) The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
 func (o GetSmartagFlowLogsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSmartagFlowLogsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

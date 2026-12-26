@@ -109,7 +109,7 @@ export class AcceleratorSpareIpAttachment extends pulumi.CustomResource {
      */
     declare public readonly spareIp: pulumi.Output<string>;
     /**
-     * The status of the standby CNAME IP address.
+     * (String) The status of the standby CNAME IP address.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -165,7 +165,7 @@ export interface AcceleratorSpareIpAttachmentState {
      */
     spareIp?: pulumi.Input<string | undefined>;
     /**
-     * The status of the standby CNAME IP address.
+     * (String) The status of the standby CNAME IP address.
      */
     status?: pulumi.Input<string | undefined>;
 }

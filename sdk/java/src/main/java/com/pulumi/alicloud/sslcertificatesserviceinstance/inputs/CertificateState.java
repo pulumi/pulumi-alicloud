@@ -19,14 +19,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     public static final CertificateState Empty = new CertificateState();
 
     /**
-     * The encryption algorithm of the certificate.
+     * (String) The encryption algorithm of the certificate.
      * 
      */
     @Import(name="algorithm")
     private @Nullable Output<String> algorithm;
 
     /**
-     * @return The encryption algorithm of the certificate.
+     * @return (String) The encryption algorithm of the certificate.
      * 
      */
     public Optional<Output<String>> algorithm() {
@@ -34,14 +34,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     @Import(name="certIdentifier")
     private @Nullable Output<String> certIdentifier;
 
     /**
-     * @return The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * @return (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     public Optional<Output<String>> certIdentifier() {
@@ -64,14 +64,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the certificate.
+     * (String) The name of the certificate.
      * 
      */
     @Import(name="certificateName")
     private @Nullable Output<String> certificateName;
 
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     public Optional<Output<String>> certificateName() {
@@ -79,14 +79,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+     * (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
      * 
      */
     @Import(name="certificateSource")
     private @Nullable Output<String> certificateSource;
 
     /**
-     * @return The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+     * @return (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
      * 
      */
     public Optional<Output<String>> certificateSource() {
@@ -94,14 +94,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+     * (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
      * 
      */
     @Import(name="certificateStatus")
     private @Nullable Output<String> certificateStatus;
 
     /**
-     * @return The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+     * @return (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
      * 
      */
     public Optional<Output<String>> certificateStatus() {
@@ -109,14 +109,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The common name of the certificate.
+     * (String) The common name of the certificate.
      * 
      */
     @Import(name="commonName")
     private @Nullable Output<String> commonName;
 
     /**
-     * @return The common name of the certificate.
+     * @return (String) The common name of the certificate.
      * 
      */
     public Optional<Output<String>> commonName() {
@@ -124,14 +124,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * All domain names covered by the certificate, separated by commas.
+     * (String) All domain names covered by the certificate, separated by commas.
      * 
      */
     @Import(name="domain")
     private @Nullable Output<String> domain;
 
     /**
-     * @return All domain names covered by the certificate, separated by commas.
+     * @return (String) All domain names covered by the certificate, separated by commas.
      * 
      */
     public Optional<Output<String>> domain() {
@@ -139,14 +139,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether the private key of the certificate is held on the server side.
+     * (Bool) Indicates whether the private key of the certificate is held on the server side.
      * 
      */
     @Import(name="existPrivateKey")
     private @Nullable Output<Boolean> existPrivateKey;
 
     /**
-     * @return Indicates whether the private key of the certificate is held on the server side.
+     * @return (Bool) Indicates whether the private key of the certificate is held on the server side.
      * 
      */
     public Optional<Output<Boolean>> existPrivateKey() {
@@ -154,14 +154,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The public key fingerprint of the certificate.
+     * (String) The public key fingerprint of the certificate.
      * 
      */
     @Import(name="fingerPrint")
     private @Nullable Output<String> fingerPrint;
 
     /**
-     * @return The public key fingerprint of the certificate.
+     * @return (String) The public key fingerprint of the certificate.
      * 
      */
     public Optional<Output<String>> fingerPrint() {
@@ -169,14 +169,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the certificate instance that issued this certificate.
+     * (String) The ID of the certificate instance that issued this certificate.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return The ID of the certificate instance that issued this certificate.
+     * @return (String) The ID of the certificate instance that issued this certificate.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -184,14 +184,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The certificate authority that issued the certificate.
+     * (String) The certificate authority that issued the certificate.
      * 
      */
     @Import(name="issuer")
     private @Nullable Output<String> issuer;
 
     /**
-     * @return The certificate authority that issued the certificate.
+     * @return (String) The certificate authority that issued the certificate.
      * 
      */
     public Optional<Output<String>> issuer() {
@@ -199,14 +199,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The key length of the certificate algorithm.
+     * (Int) The key length of the certificate algorithm.
      * 
      */
     @Import(name="keySize")
     private @Nullable Output<Integer> keySize;
 
     /**
-     * @return The key length of the certificate algorithm.
+     * @return (Int) The key length of the certificate algorithm.
      * 
      */
     public Optional<Output<Integer>> keySize() {
@@ -214,14 +214,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The end of the certificate validity period.
+     * (Int) The end of the certificate validity period.
      * 
      */
     @Import(name="notAfter")
     private @Nullable Output<Integer> notAfter;
 
     /**
-     * @return The end of the certificate validity period.
+     * @return (Int) The end of the certificate validity period.
      * 
      */
     public Optional<Output<Integer>> notAfter() {
@@ -229,14 +229,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The start of the certificate validity period.
+     * (Int) The start of the certificate validity period.
      * 
      */
     @Import(name="notBefore")
     private @Nullable Output<Integer> notBefore;
 
     /**
-     * @return The start of the certificate validity period.
+     * @return (Int) The start of the certificate validity period.
      * 
      */
     public Optional<Output<Integer>> notBefore() {
@@ -244,14 +244,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The serial number of the certificate.
+     * (String) The serial number of the certificate.
      * 
      */
     @Import(name="serial")
     private @Nullable Output<String> serial;
 
     /**
-     * @return The serial number of the certificate.
+     * @return (String) The serial number of the certificate.
      * 
      */
     public Optional<Output<String>> serial() {
@@ -259,14 +259,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subject alternative names of the certificate.
+     * (List) The subject alternative names of the certificate.
      * 
      */
     @Import(name="subjectAlternativeNames")
     private @Nullable Output<List<String>> subjectAlternativeNames;
 
     /**
-     * @return The subject alternative names of the certificate.
+     * @return (List) The subject alternative names of the certificate.
      * 
      */
     public Optional<Output<List<String>>> subjectAlternativeNames() {
@@ -274,14 +274,14 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Alibaba Cloud services the certificate is currently deployed to.
+     * (List) The Alibaba Cloud services the certificate is currently deployed to.
      * 
      */
     @Import(name="usingProductLists")
     private @Nullable Output<List<String>> usingProductLists;
 
     /**
-     * @return The Alibaba Cloud services the certificate is currently deployed to.
+     * @return (List) The Alibaba Cloud services the certificate is currently deployed to.
      * 
      */
     public Optional<Output<List<String>>> usingProductLists() {
@@ -330,7 +330,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param algorithm The encryption algorithm of the certificate.
+         * @param algorithm (String) The encryption algorithm of the certificate.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param algorithm The encryption algorithm of the certificate.
+         * @param algorithm (String) The encryption algorithm of the certificate.
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certIdentifier The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+         * @param certIdentifier (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certIdentifier The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+         * @param certIdentifier (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
          * 
          * @return builder
          * 
@@ -393,7 +393,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateName The name of the certificate.
+         * @param certificateName (String) The name of the certificate.
          * 
          * @return builder
          * 
@@ -404,7 +404,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateName The name of the certificate.
+         * @param certificateName (String) The name of the certificate.
          * 
          * @return builder
          * 
@@ -414,7 +414,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateSource The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+         * @param certificateSource (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateSource The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+         * @param certificateSource (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
          * 
          * @return builder
          * 
@@ -435,7 +435,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateStatus The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+         * @param certificateStatus (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
          * 
          * @return builder
          * 
@@ -446,7 +446,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateStatus The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+         * @param certificateStatus (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
          * 
          * @return builder
          * 
@@ -456,7 +456,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commonName The common name of the certificate.
+         * @param commonName (String) The common name of the certificate.
          * 
          * @return builder
          * 
@@ -467,7 +467,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commonName The common name of the certificate.
+         * @param commonName (String) The common name of the certificate.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domain All domain names covered by the certificate, separated by commas.
+         * @param domain (String) All domain names covered by the certificate, separated by commas.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domain All domain names covered by the certificate, separated by commas.
+         * @param domain (String) All domain names covered by the certificate, separated by commas.
          * 
          * @return builder
          * 
@@ -498,7 +498,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param existPrivateKey Indicates whether the private key of the certificate is held on the server side.
+         * @param existPrivateKey (Bool) Indicates whether the private key of the certificate is held on the server side.
          * 
          * @return builder
          * 
@@ -509,7 +509,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param existPrivateKey Indicates whether the private key of the certificate is held on the server side.
+         * @param existPrivateKey (Bool) Indicates whether the private key of the certificate is held on the server side.
          * 
          * @return builder
          * 
@@ -519,7 +519,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fingerPrint The public key fingerprint of the certificate.
+         * @param fingerPrint (String) The public key fingerprint of the certificate.
          * 
          * @return builder
          * 
@@ -530,7 +530,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fingerPrint The public key fingerprint of the certificate.
+         * @param fingerPrint (String) The public key fingerprint of the certificate.
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceId The ID of the certificate instance that issued this certificate.
+         * @param instanceId (String) The ID of the certificate instance that issued this certificate.
          * 
          * @return builder
          * 
@@ -551,7 +551,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceId The ID of the certificate instance that issued this certificate.
+         * @param instanceId (String) The ID of the certificate instance that issued this certificate.
          * 
          * @return builder
          * 
@@ -561,7 +561,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param issuer The certificate authority that issued the certificate.
+         * @param issuer (String) The certificate authority that issued the certificate.
          * 
          * @return builder
          * 
@@ -572,7 +572,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param issuer The certificate authority that issued the certificate.
+         * @param issuer (String) The certificate authority that issued the certificate.
          * 
          * @return builder
          * 
@@ -582,7 +582,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keySize The key length of the certificate algorithm.
+         * @param keySize (Int) The key length of the certificate algorithm.
          * 
          * @return builder
          * 
@@ -593,7 +593,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keySize The key length of the certificate algorithm.
+         * @param keySize (Int) The key length of the certificate algorithm.
          * 
          * @return builder
          * 
@@ -603,7 +603,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notAfter The end of the certificate validity period.
+         * @param notAfter (Int) The end of the certificate validity period.
          * 
          * @return builder
          * 
@@ -614,7 +614,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notAfter The end of the certificate validity period.
+         * @param notAfter (Int) The end of the certificate validity period.
          * 
          * @return builder
          * 
@@ -624,7 +624,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notBefore The start of the certificate validity period.
+         * @param notBefore (Int) The start of the certificate validity period.
          * 
          * @return builder
          * 
@@ -635,7 +635,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notBefore The start of the certificate validity period.
+         * @param notBefore (Int) The start of the certificate validity period.
          * 
          * @return builder
          * 
@@ -645,7 +645,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serial The serial number of the certificate.
+         * @param serial (String) The serial number of the certificate.
          * 
          * @return builder
          * 
@@ -656,7 +656,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serial The serial number of the certificate.
+         * @param serial (String) The serial number of the certificate.
          * 
          * @return builder
          * 
@@ -666,7 +666,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subjectAlternativeNames The subject alternative names of the certificate.
+         * @param subjectAlternativeNames (List) The subject alternative names of the certificate.
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subjectAlternativeNames The subject alternative names of the certificate.
+         * @param subjectAlternativeNames (List) The subject alternative names of the certificate.
          * 
          * @return builder
          * 
@@ -687,7 +687,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subjectAlternativeNames The subject alternative names of the certificate.
+         * @param subjectAlternativeNames (List) The subject alternative names of the certificate.
          * 
          * @return builder
          * 
@@ -697,7 +697,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usingProductLists The Alibaba Cloud services the certificate is currently deployed to.
+         * @param usingProductLists (List) The Alibaba Cloud services the certificate is currently deployed to.
          * 
          * @return builder
          * 
@@ -708,7 +708,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usingProductLists The Alibaba Cloud services the certificate is currently deployed to.
+         * @param usingProductLists (List) The Alibaba Cloud services the certificate is currently deployed to.
          * 
          * @return builder
          * 
@@ -718,7 +718,7 @@ public final class CertificateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usingProductLists The Alibaba Cloud services the certificate is currently deployed to.
+         * @param usingProductLists (List) The Alibaba Cloud services the certificate is currently deployed to.
          * 
          * @return builder
          * 

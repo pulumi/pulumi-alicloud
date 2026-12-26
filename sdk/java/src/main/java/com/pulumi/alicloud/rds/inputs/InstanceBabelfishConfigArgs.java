@@ -60,14 +60,14 @@ public final class InstanceBabelfishConfigArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+     * The migration mode of the instance. Valid values: `multi-db`, `single-db`.
      * 
      */
     @Import(name="migrationMode", required=true)
     private Output<String> migrationMode;
 
     /**
-     * @return The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+     * @return The migration mode of the instance. Valid values: `multi-db`, `single-db`.
      * 
      */
     public Output<String> migrationMode() {
@@ -165,7 +165,7 @@ public final class InstanceBabelfishConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param migrationMode The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+         * @param migrationMode The migration mode of the instance. Valid values: `multi-db`, `single-db`.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class InstanceBabelfishConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param migrationMode The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+         * @param migrationMode The migration mode of the instance. Valid values: `multi-db`, `single-db`.
          * 
          * @return builder
          * 

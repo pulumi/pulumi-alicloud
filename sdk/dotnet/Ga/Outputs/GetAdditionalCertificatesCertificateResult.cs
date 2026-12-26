@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The Certificate ID.
+        /// (String) The Certificate ID.
         /// </summary>
         public readonly string CertificateId;
         /// <summary>
-        /// The domain name specified by the certificate.
+        /// (String) The domain name specified by the certificate.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// The ID of the Additional Certificate. The value formats as `&lt;accelerator_id&gt;:&lt;listener_id&gt;:&lt;domain&gt;`.
+        /// (String) The ID of the Additional Certificate. The value formats as `&lt;accelerator_id&gt;:&lt;listener_id&gt;:&lt;domain&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>

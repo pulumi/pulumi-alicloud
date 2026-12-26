@@ -12,34 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetTrailsTrail {
     /**
-     * @return Indicates whether the event is a read or a write event.
+     * @return (String) Indicates whether the event is a read or a write event.
      * 
      */
     private String eventRw;
     /**
-     * @return The id of the ActionTrail Trail. It is the same as trail name.
+     * @return (String) The id of the ActionTrail Trail. It is the same as trail name.
      * 
      */
     private String id;
+    /**
+     * @return (Bool) Indicates whether the trail is a multi-account trail.
+     * 
+     */
     private Boolean isOrganizationTrail;
     /**
-     * @return The name of the specified OSS bucket.
+     * @return (String) The name of the specified OSS bucket.
      * 
      */
     private String ossBucketName;
     /**
-     * @return The prefix of the specified OSS bucket name.
+     * @return (String) The prefix of the specified OSS bucket name.
      * 
      */
     private String ossKeyPrefix;
+    /**
+     * @return (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+     * 
+     */
     private String ossWriteRoleArn;
     /**
-     * @return The unique ARN of the Log Service project.
+     * @return (String) The unique ARN of the Log Service project.
      * 
      */
     private String slsProjectArn;
     /**
-     * @return The unique ARN of the Log Service role.
+     * @return (String) The unique ARN of the Log Service role.
      * 
      */
     private String slsWriteRoleArn;
@@ -49,60 +57,68 @@ public final class GetTrailsTrail {
      */
     private String status;
     /**
-     * @return The name of the ActionTrail Trail.
+     * @return (String) The name of the ActionTrail Trail.
      * 
      */
     private String trailName;
     /**
-     * @return The regions to which the trail is applied.
+     * @return (String) The regions to which the trail is applied.
      * 
      */
     private String trailRegion;
 
     private GetTrailsTrail() {}
     /**
-     * @return Indicates whether the event is a read or a write event.
+     * @return (String) Indicates whether the event is a read or a write event.
      * 
      */
     public String eventRw() {
         return this.eventRw;
     }
     /**
-     * @return The id of the ActionTrail Trail. It is the same as trail name.
+     * @return (String) The id of the ActionTrail Trail. It is the same as trail name.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (Bool) Indicates whether the trail is a multi-account trail.
+     * 
+     */
     public Boolean isOrganizationTrail() {
         return this.isOrganizationTrail;
     }
     /**
-     * @return The name of the specified OSS bucket.
+     * @return (String) The name of the specified OSS bucket.
      * 
      */
     public String ossBucketName() {
         return this.ossBucketName;
     }
     /**
-     * @return The prefix of the specified OSS bucket name.
+     * @return (String) The prefix of the specified OSS bucket name.
      * 
      */
     public String ossKeyPrefix() {
         return this.ossKeyPrefix;
     }
+    /**
+     * @return (String) The RAM role ARN that ActionTrail assumes to access the OSS bucket.
+     * 
+     */
     public String ossWriteRoleArn() {
         return this.ossWriteRoleArn;
     }
     /**
-     * @return The unique ARN of the Log Service project.
+     * @return (String) The unique ARN of the Log Service project.
      * 
      */
     public String slsProjectArn() {
         return this.slsProjectArn;
     }
     /**
-     * @return The unique ARN of the Log Service role.
+     * @return (String) The unique ARN of the Log Service role.
      * 
      */
     public String slsWriteRoleArn() {
@@ -116,14 +132,14 @@ public final class GetTrailsTrail {
         return this.status;
     }
     /**
-     * @return The name of the ActionTrail Trail.
+     * @return (String) The name of the ActionTrail Trail.
      * 
      */
     public String trailName() {
         return this.trailName;
     }
     /**
-     * @return The regions to which the trail is applied.
+     * @return (String) The regions to which the trail is applied.
      * 
      */
     public String trailRegion() {

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Lindorm.Outputs
     public sealed class InstanceV2EngineListConnectAddressList
     {
         /// <summary>
-        /// Connect Address
+        /// (String) Connect Address
         /// </summary>
         public readonly string? Address;
         /// <summary>
-        /// Connect Port
+        /// (String) Connect Port
         /// </summary>
         public readonly string? Port;
         /// <summary>
-        /// Connect Type:
+        /// (String) Connect Type:
         /// </summary>
         public readonly string? Type;
 

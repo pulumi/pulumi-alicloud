@@ -156,8 +156,8 @@ namespace Pulumi.AliCloud.PolarDB
     ///         var range = new { Value = rangeIndex };
     ///         @default.Add(new AliCloud.Ram.Role($"default-{range.Value}", new()
     ///         {
-    ///             Name = "AliyunRDSInstanceEncryptionDefaultRole",
-    ///             Document = @"    {
+    ///             RoleName = "AliyunRDSInstanceEncryptionDefaultRole",
+    ///             AssumeRolePolicyDocument = @"    {
     ///         \""Statement\"": [
     ///             {
     ///                \""Action\"": \""sts:AssumeRole\"",
@@ -183,13 +183,13 @@ namespace Pulumi.AliCloud.PolarDB
     ///         {
     ///             PolicyName = "AliyunRDSInstanceEncryptionRolePolicy",
     ///             PolicyType = "System",
-    ///             PrincipalName = Output.Tuple(roles.Apply(getRolesResult =&gt; getRolesResult.Roles).Length, roles, current, @default[0].Name).Apply(values =&gt;
+    ///             PrincipalName = Output.Tuple(roles.Apply(getRolesResult =&gt; getRolesResult.Roles).Length, roles, current, @default[0].RoleName).Apply(values =&gt;
     ///             {
     ///                 var length = values.Item1;
     ///                 var roles = values.Item2;
     ///                 var current = values.Item3;
-    ///                 var name = values.Item4;
-    ///                 return length &gt; 0 ? $"{roles.Apply(getRolesResult =&gt; getRolesResult.Roles[0]?.Name)}@role.{current.Apply(getAccountResult =&gt; getAccountResult.Id)}.onaliyunservice.com" : $"{name}@role.{current.Apply(getAccountResult =&gt; getAccountResult.Id)}.onaliyunservice.com";
+    ///                 var roleName = values.Item4;
+    ///                 return length &gt; 0 ? $"{roles.Apply(getRolesResult =&gt; getRolesResult.Roles[0]?.Name)}@role.{current.Apply(getAccountResult =&gt; getAccountResult.Id)}.onaliyunservice.com" : $"{roleName}@role.{current.Apply(getAccountResult =&gt; getAccountResult.Id)}.onaliyunservice.com";
     ///             }),
     ///             PrincipalType = "ServiceRole",
     ///             ResourceGroupId = current.Apply(getAccountResult =&gt; getAccountResult.Id),
@@ -211,24 +211,26 @@ namespace Pulumi.AliCloud.PolarDB
     /// ```sh
     /// $ pulumi import alicloud:polardb/cluster:Cluster example pc-abc12345678
     /// ```
+    /// 
+    /// When you regenerate the configuration from an imported cluster (e.g. with `pulumi preview -generate-config-out`), the generated `DbMinorVersion` may carry the engine's own version string (such as `v2.0.16.15.22.1#20261123`) instead of the creation input values `8.0.1`/`8.0.2`. That value is accepted by the resource and does not trigger a replacement on the next plan; replacing it with a creation input is also accepted without a planned replacement, because the read-back in state makes the two indistinguishable. Engine revision upgrades are managed by `TargetDbRevisionVersionCode`.
     /// </summary>
     [AliCloudResourceType("alicloud:polardb/cluster:Cluster")]
     public partial class Cluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specifies whether to enable the no-activity suspension feature. Default value: false. Valid values are `True`, `False`. This parameter is valid only for serverless clusters.
+        /// Specifies whether to enable the no-activity suspension feature. Default value: `False`. Valid values are `True`, `False`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Output("allowShutDown")]
         public Output<string> AllowShutDown { get; private set; } = null!;
 
         /// <summary>
-        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when PayType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
+        /// (String, Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
         /// </summary>
         [Output("automaticRotation")]
         public Output<string> AutomaticRotation { get; private set; } = null!;
@@ -241,6 +243,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The time point of data to be cloned. Valid values are `LATEST`,`BackupID`,`Timestamp`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CloneDataPoint`.
+        /// 
         /// &gt; **NOTE:** If CreationOption is set to CloneFromRDS, the value of this parameter must be `LATEST`. When clone to a historical backup set, you must specify a specific backup set ID. When clone to a specific point in time, specify a YYYY-MM-DDThh:mm:ssZ format UTC timestamp.
         /// </summary>
         [Output("cloneDataPoint")]
@@ -253,13 +256,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> CnNodeClass { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
+        /// (Set, Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
         /// </summary>
         [Output("cnNodeIds")]
         public Output<ImmutableArray<string>> CnNodeIds { get; private set; } = null!;
 
         /// <summary>
-        /// The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: 1 or more.
+        /// The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: `1` or `More`. It conflicts with `DbNodeClass`.
         /// </summary>
         [Output("cnNodeNum")]
         public Output<int> CnNodeNum { get; private set; } = null!;
@@ -271,52 +274,60 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> CollectorStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports.
+        /// Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports. Valid values: `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:** When the value of DbType is not MySQL, the value of CreationOption is neither empty nor Normal, and the value of StorageType is not PSL4, this field will be ignored.
         /// </summary>
         [Output("compressStorage")]
         public Output<string> CompressStorage { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since 1.81.0) PolarDB cluster connection string.
+        /// (String, Available since 1.81.0) PolarDB cluster connection string.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since 1.204.1) PolarDB cluster creation time.
+        /// (String, Available since 1.204.1) PolarDB cluster creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// The edition of the PolarDB service. Valid values are `Normal`,`Basic`,`ArchiveNormal`,`NormalMultimaster`,`SENormal`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationCategory`.
+        /// 
         /// &gt; **NOTE:** You can set this parameter to Basic only when DBType is set to MySQL and DBVersion is set to 5.6, 5.7, or 8.0. You can set this parameter to Archive only when DBType is set to MySQL and DBVersion is set to 8.0. From version 1.188.0, `CreationCategory` can be set to `NormalMultimaster`. From version 1.203.0, `CreationCategory` can be set to `SENormal`.
         /// </summary>
         [Output("creationCategory")]
         public Output<string> CreationCategory { get; private set; } = null!;
 
         /// <summary>
-        /// The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`. **NOTE:** From version 1.233.0, `CreationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `CreationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
-        /// * &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `CreationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
+        /// The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, `CreationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `CreationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
+        /// 
+        /// &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `CreationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
         /// </summary>
         [Output("creationOption")]
         public Output<string> CreationOption { get; private set; } = null!;
 
         /// <summary>
-        /// db_cluster_ip_array defines how users can send requests to your API. See `DbClusterIpArray` below.
+        /// `DbClusterIpArray` defines how users can send requests to your API. See `DbClusterIpArray` below.
         /// </summary>
         [Output("dbClusterIpArrays")]
         public Output<ImmutableArray<Outputs.ClusterDbClusterIpArray>> DbClusterIpArrays { get; private set; } = null!;
 
         /// <summary>
-        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// Database minor version. Creation input follows the [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion` contract and only accepts `8.0.1` or `8.0.2`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// 
+        /// &gt; **NOTE:** After the cluster is created, the value read back from the service follows the engine's own versioning and may no longer look like the creation input, e.g. `v2.0.16.15.22.1#20261123` once the cluster moves to revision versioning. This read-back value is stored in the state as-is, and Terraform does not plan a replacement for it even though it cannot be written as creation input. Editing `DbMinorVersion` to another creation input only recreates the cluster while the state still holds the creation input; once the state carries the read-back value, the new input is indistinguishable from the unchanged one and no replacement is planned. To upgrade the engine revision, use `TargetDbRevisionVersionCode` instead of `DbMinorVersion`.
         /// </summary>
         [Output("dbMinorVersion")]
         public Output<string> DbMinorVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The DbNodeClass of cluster node. Required for non-distributed clusters.
+        /// The `DbNodeClass` of cluster node. Required for non-distributed clusters. Exactly one of `DbNodeClass`, `CnNodeClass` must be specified.
+        /// 
         /// &gt; **NOTE:** Node specifications are divided into cluster version, single node version and History Library version. They can't change each other, but the general specification and exclusive specification of cluster version can be changed.
         /// From version 1.204.0, If you need to create a Serverless cluster with MySQL , `DbNodeClass` can be set to `polar.mysql.sl.small` for enterprise edition, and `polar.mysql.sl.small.c` for standard edition.
         /// From version 1.229.1, If you need to create a Serverless cluster with PostgreSQL, `DbNodeClass` can be set to `polar.pg.sl.small` for enterprise edition, and `polar.pg.sl.small.c` for standard edition. Region can refer to the latest docs(&lt;https://help.aliyun.com/zh/polardb/polardb-for-postgresql/the-public-preview-of-polardb-for-postgresql-serverless-ends?spm=a2c4g.11186623.0.0.2e9f6cf0B4rIfC&gt;).
@@ -325,7 +336,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> DbNodeClass { get; private set; } = null!;
 
         /// <summary>
-        /// Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: [2~16]. This argument does not apply to distributed clusters and conflicts with `CnNodeNum` and `DnNodeNum`.
+        /// Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: `2~16`. This argument does not apply to distributed clusters and conflicts with `CnNodeNum` and `DnNodeNum`.
+        /// 
         /// &gt; **NOTE:** To avoid adding or removing multiple read-only nodes by mistake, the system allows you to add or remove one read-only node at a time.
         /// </summary>
         [Output("dbNodeCount")]
@@ -339,19 +351,23 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The number of Standard and Enterprise Edition nodes. Default value: `1` for Standard Edition, `2` for Enterprise Edition. Valid values are `1`, `2`. From version 1.235.0, Valid values for PolarDB for MySQL Standard Edition: `1` to `8`. Valid values for PolarDB for MySQL Enterprise Edition: `1` to `16`.
+        /// 
         /// &gt; **NOTE:** This parameter only takes effect on creation. To further manage target db node number, please refer to parameter `DbNodeCount`.
         /// </summary>
         [Output("dbNodeNum")]
         public Output<int?> DbNodeNum { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.216.0) The DbRevisionVersionList supports the following:
+        /// (Available since v1.216.0) The `DbRevisionVersionList`.
         /// </summary>
         [Output("dbRevisionVersionLists")]
         public Output<ImmutableArray<Outputs.ClusterDbRevisionVersionList>> DbRevisionVersionLists { get; private set; } = null!;
 
         /// <summary>
-        /// Database type. Value options: MySQL, Oracle, PostgreSQL.
+        /// Database type. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         [Output("dbType")]
         public Output<string> DbType { get; private set; } = null!;
@@ -363,14 +379,16 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> DbVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: SYSTEM. This value indicates that the time zone of the cluster is the same as the time zone of the region.
+        /// The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: `SYSTEM`. This value indicates that the time zone of the cluster is the same as the time zone of the region. Valid values: `-12:00`, `-11:00`, `-10:00`, `-9:00`, `-8:00`, `-7:00`, `-6:00`, `-5:00`, `-4:00`, `-3:00`, `-2:00`, `-1:00`, `+0:00`, `+1:00`, `+2:00`, `+3:00`, `+4:00`, `+5:00`, `+6:00`, `+7:00`, `+8:00`, `+9:00`, `+10:00`, `+11:00`, `+12:00`, `+13:00`, `SYSTEM`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
         /// </summary>
         [Output("defaultTimeZone")]
         public Output<string> DefaultTimeZone { get; private set; } = null!;
 
         /// <summary>
-        /// turn on table deletion_lock. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+        /// turn on table `DeletionLock`. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+        /// 
         /// &gt; **NOTE:**  Cannot modify after created when `PayType` is `PrePaid` .`DeletionLock` the cluster protection lock can be turned on or off when `PayType` is `PostPaid`.
         /// </summary>
         [Output("deletionLock")]
@@ -389,25 +407,28 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> DnNodeClass { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
+        /// (Set, Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
         /// </summary>
         [Output("dnNodeIds")]
         public Output<ImmutableArray<string>> DnNodeIds { get; private set; } = null!;
 
         /// <summary>
-        /// The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: 2 or more.
+        /// The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: `2` or `More`. It conflicts with `DbNodeClass`.
         /// </summary>
         [Output("dnNodeNum")]
         public Output<int> DnNodeNum { get; private set; } = null!;
 
         /// <summary>
         /// Specifies whether to enable automatic rotation of the TDE encryption key. Default to `False`. Valid values are `True`, `False`. This parameter takes effect only after TDE is enabled.
+        /// 
+        /// &gt; **NOTE:** Only PostgreSQL-compatible and Oracle syntax-compatible clusters support automatic key rotation; a custom KMS key (`EncryptionKey`) must be specified and TDE must be already enabled.
         /// </summary>
         [Output("enableAutomaticRotation")]
         public Output<bool?> EnableAutomaticRotation { get; private set; } = null!;
 
         /// <summary>
         /// Specifies whether to enable DynamoDB compatibility. Valid values: `True`, `False`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to PostgreSQL.
         /// </summary>
         [Output("enableDynamodb")]
@@ -415,10 +436,11 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// turn on table auto encryption. Valid values are `ON`, `OFF`. Only MySQL 8.0 supports.
+        /// 
         /// &gt; **NOTE:** `EncryptNewTables` Polardb MySQL 8.0 cluster, after TDE and Automatic Encryption are enabled, all newly created tables are automatically encrypted in the cluster.
         /// </summary>
         [Output("encryptNewTables")]
-        public Output<string?> EncryptNewTables { get; private set; } = null!;
+        public Output<string> EncryptNewTables { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the custom key. `EncryptionKey` cannot be modified after TDE is opened.
@@ -434,6 +456,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the global database network (GDN).
+        /// 
         /// &gt; **NOTE:** This parameter is required if CreationOption is set to CreateGdnStandby.
         /// </summary>
         [Output("gdnId")]
@@ -446,28 +469,34 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<ImmutableArray<string>> GlobalSecurityGroupLists { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports.
+        /// Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports. This parameter must be specified together with `DbNodeId`.
         /// </summary>
         [Output("hotReplicaMode")]
         public Output<string> HotReplicaMode { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enable the hot standby cluster. Valid values are `ON`, `OFF`, `EQUAL`.
+        /// 
         /// &gt; **NOTE:** From version 1.249.0, `HotStandbyCluster` can be set to `EQUAL`, and this value is only valid for MySQL.
+        /// 
+        /// &gt; **NOTE:** Available since v2.3.0, switching `HotStandbyCluster` from `OFF` to `ON` is performed in place via `ModifyDBClusterArch` and keeps the cluster ID unchanged. The in-place upgrade applies only to PolarDB MySQL clusters (`DBType=MySQL` and `DeployUnit=Advanced`), and clusters that already have the hot standby enabled cannot switch via this API. Before the call, the provider verifies the live `DBType` and rejects any cluster that is not MySQL; for `DeployUnit`, only a returned value other than `Advanced` is rejected — the attribute is not documented in the cluster attribute response, so a missing, empty, or non-string `DeployUnit` is not verified client-side and is left to the server-side validation of `ModifyDBClusterArch`. Any other transition — turning the hot standby `OFF`, any change involving `EQUAL` (the `Equal` mode has been retired by `ModifyDBClusterArch`), or a non-MySQL cluster — is not supported in place and forces cluster recreation. On provider versions earlier than v2.3.0, every `HotStandbyCluster` change forces cluster recreation.
         /// </summary>
         [Output("hotStandbyCluster")]
         public Output<string> HotStandbyCluster { get; private set; } = null!;
 
         /// <summary>
         /// Specifies whether to enable the In-Memory Column Index (IMCI) feature. Valid values are `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:**  Only polardb MySQL Cluster version is available. The cluster with minor version number of 8.0.1 supports the column index feature, and the specific kernel version must be 8.0.1.1.22 or above.
-        /// **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
+        /// 
+        /// &gt; **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
         /// </summary>
         [Output("imciSwitch")]
         public Output<string> ImciSwitch { get; private set; } = null!;
 
         /// <summary>
         /// Enable the Binlog function. Default value: `OFF`. Valid values are `OFF`, `ON`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only MySQL Engine supports.
         /// </summary>
         [Output("loosePolarLogBin")]
@@ -475,13 +504,15 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Specifies whether to enable X-Engine. Valid values are `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:** This parameter takes effect only if you do not set `CreationOption` to CreateGdnStandby and you set `DbType` to MySQL and `DbVersion` to 8.0. To enable X-Engine on a node, make sure that the memory of the node is greater than or equal to 8 GB in size.
         /// </summary>
         [Output("looseXengine")]
         public Output<string> LooseXengine { get; private set; } = null!;
 
         /// <summary>
-        /// Set the ratio to enable the X-Engine storage engine. Valid values: 10 to 90.
+        /// Set the ratio to enable the X-Engine storage engine. Valid values: `10` to `90`.
+        /// 
         /// &gt; **NOTE:** When the parameter `LooseXengine` is ON, `LooseXengineUseMemoryPct` takes effect.
         /// </summary>
         [Output("looseXengineUseMemoryPct")]
@@ -489,6 +520,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Specifies whether the table names are case-sensitive. Default value: `1`.  Valid values are `1`, `0`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
         /// </summary>
         [Output("lowerCaseTableNames")]
@@ -508,6 +540,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the parameter template
+        /// 
         /// &gt; **NOTE:** You can call the [DescribeParameterGroups](https://www.alibabacloud.com/help/en/polardb/latest/describeparametergroups) operation to query the details of all parameter templates of a specified region, such as the ID of a parameter template.
         /// </summary>
         [Output("parameterGroupId")]
@@ -526,7 +559,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> PayType { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when PayType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PayType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Output("period")]
@@ -534,33 +568,37 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The latest time to start executing the target scheduled task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
-        /// &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task defaults to the start time+30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
+        /// 
+        /// &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task is the start time plus 30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
         /// </summary>
         [Output("plannedEndTime")]
         public Output<string?> PlannedEndTime { get; private set; } = null!;
 
         /// <summary>
         /// The earliest time to start executing a scheduled (i.e. within the target time period) kernel version upgrade task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
+        /// 
         /// &gt; **NOTE:** The starting time range is any time point within the next 24 hours. For example, the current time is 2021-01-14T09:00:00Z, and the allowed start time range for filling in here is 2021-01-14T09:00:00Z~2021-01-15T09:00:00Z. If this parameter is left blank, the kernel version upgrade task will be executed immediately by default.
         /// </summary>
         [Output("plannedStartTime")]
         public Output<string?> PlannedStartTime { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since 1.196.0) PolarDB cluster connection port.
+        /// (String, Available since 1.196.0) PolarDB cluster connection port.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
 
         /// <summary>
-        /// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+        /// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+        /// 
         /// &gt; **NOTE:** This parameter is available only if the StorageType parameter is set to ESSDAUTOPL.
         /// </summary>
         [Output("provisionedIops")]
         public Output<string> ProvisionedIops { get; private set; } = null!;
 
         /// <summary>
-        /// The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1)
+        /// The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) Valid values: `polar.maxscale.g2.medium.c`, `polar.maxscale.g2.large.c`, `polar.maxscale.g2.xlarge.c`, `polar.maxscale.g2.2xlarge.c`, `polar.maxscale.g2.3xlarge.c`, `polar.maxscale.g2.4xlarge.c`, `polar.maxscale.g2.8xlarge.c`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only for standard edition clusters.
         /// </summary>
         [Output("proxyClass")]
@@ -568,6 +606,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The type of PolarProxy. Valid values are `EXCLUSIVE` `GENERAL`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid for both standard and enterprise clusters.
         /// </summary>
         [Output("proxyType")]
@@ -581,6 +620,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of resource group which the PolarDB cluster belongs. If not specified, then it belongs to the default resource group.
+        /// 
         /// &gt; **NOTE:** From version 1.250.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Output("resourceGroupId")]
@@ -593,76 +633,77 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> RoleArn { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.289.0) The rotation interval of the TDE encryption key.
+        /// (String, Available since v1.289.0) The rotation interval of the TDE encryption key.
         /// </summary>
         [Output("rotationInterval")]
         public Output<string> RotationInterval { get; private set; } = null!;
 
         /// <summary>
-        /// Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+        /// Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
         /// </summary>
         [Output("scaleApRoNumMax")]
         public Output<int> ScaleApRoNumMax { get; private set; } = null!;
 
         /// <summary>
-        /// Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+        /// Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
         /// </summary>
         [Output("scaleApRoNumMin")]
         public Output<int> ScaleApRoNumMin { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of PCUs per node for scaling. Valid values: 1 PCU to 32 PCUs when ServerlessType is `AgileServerless` and 0 PCU to 8 PCUs when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The maximum number of PCUs per node for scaling. Valid values: `1` PCU to 32 PCUs when `ServerlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Output("scaleMax")]
         public Output<int?> ScaleMax { get; private set; } = null!;
 
         /// <summary>
-        /// The minimum number of PCUs per node for scaling. Valid values: 1 PCU to 31 PCUs when ServerlessType is `AgileServerless` and 0 PCU to 8 PCUs when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The minimum number of PCUs per node for scaling. Valid values: `1` PCU to 31 PCUs when `ServerlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Output("scaleMin")]
         public Output<int?> ScaleMin { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of read-only nodes for scaling. Valid values: 0 to 15 when ServerlessType is `AgileServerless` and 0 to 7 when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The maximum number of read-only nodes for scaling. Valid values: `0` to `15` when `ServerlessType` is `AgileServerless` and 0 to 7 when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Output("scaleRoNumMax")]
         public Output<int?> ScaleRoNumMax { get; private set; } = null!;
 
         /// <summary>
-        /// The minimum number of read-only nodes for scaling. Valid values: 0 to 15 when ServerlessType is `AgileServerless` and 0 to 7 when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The minimum number of read-only nodes for scaling. Valid values: `0` to `15` when `ServerlessType` is `AgileServerless` and 0 to 7 when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Output("scaleRoNumMin")]
         public Output<int?> ScaleRoNumMin { get; private set; } = null!;
 
         /// <summary>
-        /// The detection period for No-activity Suspension. Valid values: 300 to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
+        /// The detection period for No-activity Suspension. Valid values: `300` to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
         /// </summary>
         [Output("secondsUntilAutoPause")]
         public Output<int> SecondsUntilAutoPause { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the security group. Separate multiple security groups with commas (,). You can add a maximum of three security groups to a cluster.
+        /// 
         /// &gt; **NOTE:** Because of data backup and migration, change DB cluster type and storage would cost 15~20 minutes. Please make full preparation before changing them.
         /// </summary>
         [Output("securityGroupIds")]
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
 
         /// <summary>
-        /// This attribute has been deprecated from v1.130.0 and using `DbClusterIpArray` sub-element `SecurityIps` instead.
-        /// Its value is same as `DbClusterIpArray` sub-element `SecurityIps` value and its DbClusterIpArrayName is "default".
+        /// Its value is same as `DbClusterIpArray` sub-element `SecurityIps` value and its `DbClusterIpArrayName` is "default".
         /// </summary>
         [Output("securityIps")]
         public Output<ImmutableArray<string>> SecurityIps { get; private set; } = null!;
 
         /// <summary>
-        /// CPU upscale threshold. Valid values: 40 to 100. This parameter is valid only for serverless clusters.
+        /// CPU upscale threshold. Valid values: `40` to `100`. This parameter is valid only for serverless clusters.
+        /// 
         /// &gt; **NOTE:** `ServerlessRuleCpuEnlargeThreshold` should be at least 30 greater than `ServerlessRuleCpuShrinkThreshold`.
         /// </summary>
         [Output("serverlessRuleCpuEnlargeThreshold")]
         public Output<int> ServerlessRuleCpuEnlargeThreshold { get; private set; } = null!;
 
         /// <summary>
-        /// CPU downscale threshold. Valid values: 10 to 100. This parameter is valid only for serverless clusters.
+        /// CPU downscale threshold. Valid values: `10` to `100`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Output("serverlessRuleCpuShrinkThreshold")]
         public Output<int> ServerlessRuleCpuShrinkThreshold { get; private set; } = null!;
@@ -675,6 +716,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Serverless steady-state switch. Valid values are `ON`, `OFF`. This parameter is valid only for serverless clusters.
+        /// 
         /// &gt; **NOTE:** When ServerlessSteadySwitch is `ON` and ServerlessType is `SteadyServerless`, parameters `ScaleMin`, `ScaleMax`, `ScaleRoNumMin` and `ScaleRoNumMax` are all required.
         /// </summary>
         [Output("serverlessSteadySwitch")]
@@ -694,13 +736,14 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The availability zone where the hot standby cluster is stored, takes effect when `HotStandbyCluster` is `ON` or `EQUAL`.
+        /// 
         /// &gt; **NOTE:** `StandbyAz` is required when `HotStandbyCluster` is `EQUAL`.
         /// </summary>
         [Output("standbyAz")]
         public Output<string> StandbyAz { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since 1.204.1) PolarDB cluster status.
+        /// (String, Available since 1.204.1) PolarDB cluster status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -713,8 +756,10 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Storage space charged by space (monthly package). Unit: GB.
+        /// 
         /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when PayType are `PrePaid` ,`PostPaid`.
-        /// **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when PayType is `PrePaid`.
+        /// 
+        /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when PayType is `PrePaid`.
         /// </summary>
         [Output("storageSpace")]
         public Output<int> StorageSpace { get; private set; } = null!;
@@ -758,22 +803,21 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> TargetMinorVersion { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since 1.200.0) The region where the TDE key resides.
-        /// &gt; **NOTE:** TDE can be enabled on clusters that have joined a global database network (GDN). After TDE is enabled on the primary cluster in a GDN, TDE is enabled on the secondary clusters in the GDN by default. The key used by the secondary clusters and the region for the key resides must be the same as the primary cluster. The region of the key cannot be modified.
-        /// **NOTE:** You cannot enable TDE for the secondary clusters in a GDN. Used to view user KMS activation status.
+        /// (String, Available since 1.200.0) The region where the TDE key resides.
         /// </summary>
         [Output("tdeRegion")]
         public Output<string> TdeRegion { get; private set; } = null!;
 
         /// <summary>
         /// Specifies whether to enable TDE encryption. Valid values are `Enabled`, `Disabled`. Default to `Disabled`. TDE cannot be disabled after it is enabled. You can enable TDE during cluster creation or update an existing cluster to enable it.
+        /// 
         /// &gt; **NOTE:** `TdeStatus` only supports modification from `Disabled` to `Enabled`.
         /// </summary>
         [Output("tdeStatus")]
         public Output<string?> TdeStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously.
+        /// Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously. Valid values: `PROXY`, `DB`, `ALL`.
         /// </summary>
         [Output("upgradeType")]
         public Output<string?> UpgradeType { get; private set; } = null!;
@@ -786,6 +830,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The virtual switch ID to launch DB instances in one VPC.
+        /// 
         /// &gt; **NOTE:** If VswitchId is not specified, system will get a vswitch belongs to the user automatically.
         /// </summary>
         [Output("vswitchId")]
@@ -844,13 +889,13 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class ClusterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether to enable the no-activity suspension feature. Default value: false. Valid values are `True`, `False`. This parameter is valid only for serverless clusters.
+        /// Specifies whether to enable the no-activity suspension feature. Default value: `False`. Valid values are `True`, `False`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("allowShutDown")]
         public Input<string>? AllowShutDown { get; set; }
 
         /// <summary>
-        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when PayType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -863,6 +908,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The time point of data to be cloned. Valid values are `LATEST`,`BackupID`,`Timestamp`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CloneDataPoint`.
+        /// 
         /// &gt; **NOTE:** If CreationOption is set to CloneFromRDS, the value of this parameter must be `LATEST`. When clone to a historical backup set, you must specify a specific backup set ID. When clone to a specific point in time, specify a YYYY-MM-DDThh:mm:ssZ format UTC timestamp.
         /// </summary>
         [Input("cloneDataPoint")]
@@ -875,7 +921,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? CnNodeClass { get; set; }
 
         /// <summary>
-        /// The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: 1 or more.
+        /// The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: `1` or `More`. It conflicts with `DbNodeClass`.
         /// </summary>
         [Input("cnNodeNum")]
         public Input<int>? CnNodeNum { get; set; }
@@ -887,7 +933,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? CollectorStatus { get; set; }
 
         /// <summary>
-        /// Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports.
+        /// Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports. Valid values: `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:** When the value of DbType is not MySQL, the value of CreationOption is neither empty nor Normal, and the value of StorageType is not PSL4, this field will be ignored.
         /// </summary>
         [Input("compressStorage")]
@@ -895,14 +942,18 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The edition of the PolarDB service. Valid values are `Normal`,`Basic`,`ArchiveNormal`,`NormalMultimaster`,`SENormal`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationCategory`.
+        /// 
         /// &gt; **NOTE:** You can set this parameter to Basic only when DBType is set to MySQL and DBVersion is set to 5.6, 5.7, or 8.0. You can set this parameter to Archive only when DBType is set to MySQL and DBVersion is set to 8.0. From version 1.188.0, `CreationCategory` can be set to `NormalMultimaster`. From version 1.203.0, `CreationCategory` can be set to `SENormal`.
         /// </summary>
         [Input("creationCategory")]
         public Input<string>? CreationCategory { get; set; }
 
         /// <summary>
-        /// The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`. **NOTE:** From version 1.233.0, `CreationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `CreationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
-        /// * &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `CreationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
+        /// The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, `CreationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `CreationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
+        /// 
+        /// &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `CreationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
         /// </summary>
         [Input("creationOption")]
         public Input<string>? CreationOption { get; set; }
@@ -911,7 +962,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<Inputs.ClusterDbClusterIpArrayArgs>? _dbClusterIpArrays;
 
         /// <summary>
-        /// db_cluster_ip_array defines how users can send requests to your API. See `DbClusterIpArray` below.
+        /// `DbClusterIpArray` defines how users can send requests to your API. See `DbClusterIpArray` below.
         /// </summary>
         public InputList<Inputs.ClusterDbClusterIpArrayArgs> DbClusterIpArrays
         {
@@ -920,13 +971,16 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// Database minor version. Creation input follows the [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion` contract and only accepts `8.0.1` or `8.0.2`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// 
+        /// &gt; **NOTE:** After the cluster is created, the value read back from the service follows the engine's own versioning and may no longer look like the creation input, e.g. `v2.0.16.15.22.1#20261123` once the cluster moves to revision versioning. This read-back value is stored in the state as-is, and Terraform does not plan a replacement for it even though it cannot be written as creation input. Editing `DbMinorVersion` to another creation input only recreates the cluster while the state still holds the creation input; once the state carries the read-back value, the new input is indistinguishable from the unchanged one and no replacement is planned. To upgrade the engine revision, use `TargetDbRevisionVersionCode` instead of `DbMinorVersion`.
         /// </summary>
         [Input("dbMinorVersion")]
         public Input<string>? DbMinorVersion { get; set; }
 
         /// <summary>
-        /// The DbNodeClass of cluster node. Required for non-distributed clusters.
+        /// The `DbNodeClass` of cluster node. Required for non-distributed clusters. Exactly one of `DbNodeClass`, `CnNodeClass` must be specified.
+        /// 
         /// &gt; **NOTE:** Node specifications are divided into cluster version, single node version and History Library version. They can't change each other, but the general specification and exclusive specification of cluster version can be changed.
         /// From version 1.204.0, If you need to create a Serverless cluster with MySQL , `DbNodeClass` can be set to `polar.mysql.sl.small` for enterprise edition, and `polar.mysql.sl.small.c` for standard edition.
         /// From version 1.229.1, If you need to create a Serverless cluster with PostgreSQL, `DbNodeClass` can be set to `polar.pg.sl.small` for enterprise edition, and `polar.pg.sl.small.c` for standard edition. Region can refer to the latest docs(&lt;https://help.aliyun.com/zh/polardb/polardb-for-postgresql/the-public-preview-of-polardb-for-postgresql-serverless-ends?spm=a2c4g.11186623.0.0.2e9f6cf0B4rIfC&gt;).
@@ -935,7 +989,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbNodeClass { get; set; }
 
         /// <summary>
-        /// Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: [2~16]. This argument does not apply to distributed clusters and conflicts with `CnNodeNum` and `DnNodeNum`.
+        /// Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: `2~16`. This argument does not apply to distributed clusters and conflicts with `CnNodeNum` and `DnNodeNum`.
+        /// 
         /// &gt; **NOTE:** To avoid adding or removing multiple read-only nodes by mistake, the system allows you to add or remove one read-only node at a time.
         /// </summary>
         [Input("dbNodeCount")]
@@ -949,13 +1004,17 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The number of Standard and Enterprise Edition nodes. Default value: `1` for Standard Edition, `2` for Enterprise Edition. Valid values are `1`, `2`. From version 1.235.0, Valid values for PolarDB for MySQL Standard Edition: `1` to `8`. Valid values for PolarDB for MySQL Enterprise Edition: `1` to `16`.
+        /// 
         /// &gt; **NOTE:** This parameter only takes effect on creation. To further manage target db node number, please refer to parameter `DbNodeCount`.
         /// </summary>
         [Input("dbNodeNum")]
         public Input<int>? DbNodeNum { get; set; }
 
         /// <summary>
-        /// Database type. Value options: MySQL, Oracle, PostgreSQL.
+        /// Database type. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         [Input("dbType", required: true)]
         public Input<string> DbType { get; set; } = null!;
@@ -967,14 +1026,16 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> DbVersion { get; set; } = null!;
 
         /// <summary>
-        /// The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: SYSTEM. This value indicates that the time zone of the cluster is the same as the time zone of the region.
+        /// The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: `SYSTEM`. This value indicates that the time zone of the cluster is the same as the time zone of the region. Valid values: `-12:00`, `-11:00`, `-10:00`, `-9:00`, `-8:00`, `-7:00`, `-6:00`, `-5:00`, `-4:00`, `-3:00`, `-2:00`, `-1:00`, `+0:00`, `+1:00`, `+2:00`, `+3:00`, `+4:00`, `+5:00`, `+6:00`, `+7:00`, `+8:00`, `+9:00`, `+10:00`, `+11:00`, `+12:00`, `+13:00`, `SYSTEM`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
         /// </summary>
         [Input("defaultTimeZone")]
         public Input<string>? DefaultTimeZone { get; set; }
 
         /// <summary>
-        /// turn on table deletion_lock. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+        /// turn on table `DeletionLock`. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+        /// 
         /// &gt; **NOTE:**  Cannot modify after created when `PayType` is `PrePaid` .`DeletionLock` the cluster protection lock can be turned on or off when `PayType` is `PostPaid`.
         /// </summary>
         [Input("deletionLock")]
@@ -993,19 +1054,22 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DnNodeClass { get; set; }
 
         /// <summary>
-        /// The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: 2 or more.
+        /// The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: `2` or `More`. It conflicts with `DbNodeClass`.
         /// </summary>
         [Input("dnNodeNum")]
         public Input<int>? DnNodeNum { get; set; }
 
         /// <summary>
         /// Specifies whether to enable automatic rotation of the TDE encryption key. Default to `False`. Valid values are `True`, `False`. This parameter takes effect only after TDE is enabled.
+        /// 
+        /// &gt; **NOTE:** Only PostgreSQL-compatible and Oracle syntax-compatible clusters support automatic key rotation; a custom KMS key (`EncryptionKey`) must be specified and TDE must be already enabled.
         /// </summary>
         [Input("enableAutomaticRotation")]
         public Input<bool>? EnableAutomaticRotation { get; set; }
 
         /// <summary>
         /// Specifies whether to enable DynamoDB compatibility. Valid values: `True`, `False`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to PostgreSQL.
         /// </summary>
         [Input("enableDynamodb")]
@@ -1013,6 +1077,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// turn on table auto encryption. Valid values are `ON`, `OFF`. Only MySQL 8.0 supports.
+        /// 
         /// &gt; **NOTE:** `EncryptNewTables` Polardb MySQL 8.0 cluster, after TDE and Automatic Encryption are enabled, all newly created tables are automatically encrypted in the cluster.
         /// </summary>
         [Input("encryptNewTables")]
@@ -1032,6 +1097,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the global database network (GDN).
+        /// 
         /// &gt; **NOTE:** This parameter is required if CreationOption is set to CreateGdnStandby.
         /// </summary>
         [Input("gdnId")]
@@ -1050,28 +1116,34 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports.
+        /// Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports. This parameter must be specified together with `DbNodeId`.
         /// </summary>
         [Input("hotReplicaMode")]
         public Input<string>? HotReplicaMode { get; set; }
 
         /// <summary>
         /// Whether to enable the hot standby cluster. Valid values are `ON`, `OFF`, `EQUAL`.
+        /// 
         /// &gt; **NOTE:** From version 1.249.0, `HotStandbyCluster` can be set to `EQUAL`, and this value is only valid for MySQL.
+        /// 
+        /// &gt; **NOTE:** Available since v2.3.0, switching `HotStandbyCluster` from `OFF` to `ON` is performed in place via `ModifyDBClusterArch` and keeps the cluster ID unchanged. The in-place upgrade applies only to PolarDB MySQL clusters (`DBType=MySQL` and `DeployUnit=Advanced`), and clusters that already have the hot standby enabled cannot switch via this API. Before the call, the provider verifies the live `DBType` and rejects any cluster that is not MySQL; for `DeployUnit`, only a returned value other than `Advanced` is rejected — the attribute is not documented in the cluster attribute response, so a missing, empty, or non-string `DeployUnit` is not verified client-side and is left to the server-side validation of `ModifyDBClusterArch`. Any other transition — turning the hot standby `OFF`, any change involving `EQUAL` (the `Equal` mode has been retired by `ModifyDBClusterArch`), or a non-MySQL cluster — is not supported in place and forces cluster recreation. On provider versions earlier than v2.3.0, every `HotStandbyCluster` change forces cluster recreation.
         /// </summary>
         [Input("hotStandbyCluster")]
         public Input<string>? HotStandbyCluster { get; set; }
 
         /// <summary>
         /// Specifies whether to enable the In-Memory Column Index (IMCI) feature. Valid values are `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:**  Only polardb MySQL Cluster version is available. The cluster with minor version number of 8.0.1 supports the column index feature, and the specific kernel version must be 8.0.1.1.22 or above.
-        /// **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
+        /// 
+        /// &gt; **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
         /// </summary>
         [Input("imciSwitch")]
         public Input<string>? ImciSwitch { get; set; }
 
         /// <summary>
         /// Enable the Binlog function. Default value: `OFF`. Valid values are `OFF`, `ON`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only MySQL Engine supports.
         /// </summary>
         [Input("loosePolarLogBin")]
@@ -1079,13 +1151,15 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Specifies whether to enable X-Engine. Valid values are `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:** This parameter takes effect only if you do not set `CreationOption` to CreateGdnStandby and you set `DbType` to MySQL and `DbVersion` to 8.0. To enable X-Engine on a node, make sure that the memory of the node is greater than or equal to 8 GB in size.
         /// </summary>
         [Input("looseXengine")]
         public Input<string>? LooseXengine { get; set; }
 
         /// <summary>
-        /// Set the ratio to enable the X-Engine storage engine. Valid values: 10 to 90.
+        /// Set the ratio to enable the X-Engine storage engine. Valid values: `10` to `90`.
+        /// 
         /// &gt; **NOTE:** When the parameter `LooseXengine` is ON, `LooseXengineUseMemoryPct` takes effect.
         /// </summary>
         [Input("looseXengineUseMemoryPct")]
@@ -1093,6 +1167,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Specifies whether the table names are case-sensitive. Default value: `1`.  Valid values are `1`, `0`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
         /// </summary>
         [Input("lowerCaseTableNames")]
@@ -1112,6 +1187,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the parameter template
+        /// 
         /// &gt; **NOTE:** You can call the [DescribeParameterGroups](https://www.alibabacloud.com/help/en/polardb/latest/describeparametergroups) operation to query the details of all parameter templates of a specified region, such as the ID of a parameter template.
         /// </summary>
         [Input("parameterGroupId")]
@@ -1136,7 +1212,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? PayType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when PayType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PayType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -1144,27 +1221,31 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The latest time to start executing the target scheduled task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
-        /// &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task defaults to the start time+30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
+        /// 
+        /// &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task is the start time plus 30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
         /// </summary>
         [Input("plannedEndTime")]
         public Input<string>? PlannedEndTime { get; set; }
 
         /// <summary>
         /// The earliest time to start executing a scheduled (i.e. within the target time period) kernel version upgrade task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
+        /// 
         /// &gt; **NOTE:** The starting time range is any time point within the next 24 hours. For example, the current time is 2021-01-14T09:00:00Z, and the allowed start time range for filling in here is 2021-01-14T09:00:00Z~2021-01-15T09:00:00Z. If this parameter is left blank, the kernel version upgrade task will be executed immediately by default.
         /// </summary>
         [Input("plannedStartTime")]
         public Input<string>? PlannedStartTime { get; set; }
 
         /// <summary>
-        /// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+        /// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+        /// 
         /// &gt; **NOTE:** This parameter is available only if the StorageType parameter is set to ESSDAUTOPL.
         /// </summary>
         [Input("provisionedIops")]
         public Input<string>? ProvisionedIops { get; set; }
 
         /// <summary>
-        /// The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1)
+        /// The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) Valid values: `polar.maxscale.g2.medium.c`, `polar.maxscale.g2.large.c`, `polar.maxscale.g2.xlarge.c`, `polar.maxscale.g2.2xlarge.c`, `polar.maxscale.g2.3xlarge.c`, `polar.maxscale.g2.4xlarge.c`, `polar.maxscale.g2.8xlarge.c`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only for standard edition clusters.
         /// </summary>
         [Input("proxyClass")]
@@ -1172,6 +1253,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The type of PolarProxy. Valid values are `EXCLUSIVE` `GENERAL`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid for both standard and enterprise clusters.
         /// </summary>
         [Input("proxyType")]
@@ -1185,6 +1267,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of resource group which the PolarDB cluster belongs. If not specified, then it belongs to the default resource group.
+        /// 
         /// &gt; **NOTE:** From version 1.250.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
@@ -1197,43 +1280,43 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? RoleArn { get; set; }
 
         /// <summary>
-        /// Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+        /// Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
         /// </summary>
         [Input("scaleApRoNumMax")]
         public Input<int>? ScaleApRoNumMax { get; set; }
 
         /// <summary>
-        /// Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+        /// Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
         /// </summary>
         [Input("scaleApRoNumMin")]
         public Input<int>? ScaleApRoNumMin { get; set; }
 
         /// <summary>
-        /// The maximum number of PCUs per node for scaling. Valid values: 1 PCU to 32 PCUs when ServerlessType is `AgileServerless` and 0 PCU to 8 PCUs when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The maximum number of PCUs per node for scaling. Valid values: `1` PCU to 32 PCUs when `ServerlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleMax")]
         public Input<int>? ScaleMax { get; set; }
 
         /// <summary>
-        /// The minimum number of PCUs per node for scaling. Valid values: 1 PCU to 31 PCUs when ServerlessType is `AgileServerless` and 0 PCU to 8 PCUs when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The minimum number of PCUs per node for scaling. Valid values: `1` PCU to 31 PCUs when `ServerlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleMin")]
         public Input<int>? ScaleMin { get; set; }
 
         /// <summary>
-        /// The maximum number of read-only nodes for scaling. Valid values: 0 to 15 when ServerlessType is `AgileServerless` and 0 to 7 when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The maximum number of read-only nodes for scaling. Valid values: `0` to `15` when `ServerlessType` is `AgileServerless` and 0 to 7 when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleRoNumMax")]
         public Input<int>? ScaleRoNumMax { get; set; }
 
         /// <summary>
-        /// The minimum number of read-only nodes for scaling. Valid values: 0 to 15 when ServerlessType is `AgileServerless` and 0 to 7 when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The minimum number of read-only nodes for scaling. Valid values: `0` to `15` when `ServerlessType` is `AgileServerless` and 0 to 7 when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleRoNumMin")]
         public Input<int>? ScaleRoNumMin { get; set; }
 
         /// <summary>
-        /// The detection period for No-activity Suspension. Valid values: 300 to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
+        /// The detection period for No-activity Suspension. Valid values: `300` to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("secondsUntilAutoPause")]
         public Input<int>? SecondsUntilAutoPause { get; set; }
@@ -1243,6 +1326,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the security group. Separate multiple security groups with commas (,). You can add a maximum of three security groups to a cluster.
+        /// 
         /// &gt; **NOTE:** Because of data backup and migration, change DB cluster type and storage would cost 15~20 minutes. Please make full preparation before changing them.
         /// </summary>
         public InputList<string> SecurityGroupIds
@@ -1255,8 +1339,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<string>? _securityIps;
 
         /// <summary>
-        /// This attribute has been deprecated from v1.130.0 and using `DbClusterIpArray` sub-element `SecurityIps` instead.
-        /// Its value is same as `DbClusterIpArray` sub-element `SecurityIps` value and its DbClusterIpArrayName is "default".
+        /// Its value is same as `DbClusterIpArray` sub-element `SecurityIps` value and its `DbClusterIpArrayName` is "default".
         /// </summary>
         public InputList<string> SecurityIps
         {
@@ -1265,14 +1348,15 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// CPU upscale threshold. Valid values: 40 to 100. This parameter is valid only for serverless clusters.
+        /// CPU upscale threshold. Valid values: `40` to `100`. This parameter is valid only for serverless clusters.
+        /// 
         /// &gt; **NOTE:** `ServerlessRuleCpuEnlargeThreshold` should be at least 30 greater than `ServerlessRuleCpuShrinkThreshold`.
         /// </summary>
         [Input("serverlessRuleCpuEnlargeThreshold")]
         public Input<int>? ServerlessRuleCpuEnlargeThreshold { get; set; }
 
         /// <summary>
-        /// CPU downscale threshold. Valid values: 10 to 100. This parameter is valid only for serverless clusters.
+        /// CPU downscale threshold. Valid values: `10` to `100`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("serverlessRuleCpuShrinkThreshold")]
         public Input<int>? ServerlessRuleCpuShrinkThreshold { get; set; }
@@ -1285,6 +1369,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Serverless steady-state switch. Valid values are `ON`, `OFF`. This parameter is valid only for serverless clusters.
+        /// 
         /// &gt; **NOTE:** When ServerlessSteadySwitch is `ON` and ServerlessType is `SteadyServerless`, parameters `ScaleMin`, `ScaleMax`, `ScaleRoNumMin` and `ScaleRoNumMax` are all required.
         /// </summary>
         [Input("serverlessSteadySwitch")]
@@ -1304,6 +1389,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The availability zone where the hot standby cluster is stored, takes effect when `HotStandbyCluster` is `ON` or `EQUAL`.
+        /// 
         /// &gt; **NOTE:** `StandbyAz` is required when `HotStandbyCluster` is `EQUAL`.
         /// </summary>
         [Input("standbyAz")]
@@ -1317,8 +1403,10 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Storage space charged by space (monthly package). Unit: GB.
+        /// 
         /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when PayType are `PrePaid` ,`PostPaid`.
-        /// **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when PayType is `PrePaid`.
+        /// 
+        /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when PayType is `PrePaid`.
         /// </summary>
         [Input("storageSpace")]
         public Input<int>? StorageSpace { get; set; }
@@ -1369,13 +1457,14 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Specifies whether to enable TDE encryption. Valid values are `Enabled`, `Disabled`. Default to `Disabled`. TDE cannot be disabled after it is enabled. You can enable TDE during cluster creation or update an existing cluster to enable it.
+        /// 
         /// &gt; **NOTE:** `TdeStatus` only supports modification from `Disabled` to `Enabled`.
         /// </summary>
         [Input("tdeStatus")]
         public Input<string>? TdeStatus { get; set; }
 
         /// <summary>
-        /// Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously.
+        /// Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously. Valid values: `PROXY`, `DB`, `ALL`.
         /// </summary>
         [Input("upgradeType")]
         public Input<string>? UpgradeType { get; set; }
@@ -1388,6 +1477,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The virtual switch ID to launch DB instances in one VPC.
+        /// 
         /// &gt; **NOTE:** If VswitchId is not specified, system will get a vswitch belongs to the user automatically.
         /// </summary>
         [Input("vswitchId")]
@@ -1408,19 +1498,19 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class ClusterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether to enable the no-activity suspension feature. Default value: false. Valid values are `True`, `False`. This parameter is valid only for serverless clusters.
+        /// Specifies whether to enable the no-activity suspension feature. Default value: `False`. Valid values are `True`, `False`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("allowShutDown")]
         public Input<string>? AllowShutDown { get; set; }
 
         /// <summary>
-        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when PayType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
 
         /// <summary>
-        /// (Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
+        /// (String, Available since v1.289.0) Indicates whether automatic rotation of the TDE encryption key is enabled.
         /// </summary>
         [Input("automaticRotation")]
         public Input<string>? AutomaticRotation { get; set; }
@@ -1433,6 +1523,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The time point of data to be cloned. Valid values are `LATEST`,`BackupID`,`Timestamp`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CloneDataPoint`.
+        /// 
         /// &gt; **NOTE:** If CreationOption is set to CloneFromRDS, the value of this parameter must be `LATEST`. When clone to a historical backup set, you must specify a specific backup set ID. When clone to a specific point in time, specify a YYYY-MM-DDThh:mm:ssZ format UTC timestamp.
         /// </summary>
         [Input("cloneDataPoint")]
@@ -1448,7 +1539,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<string>? _cnNodeIds;
 
         /// <summary>
-        /// (Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
+        /// (Set, Available since v1.293.0) The IDs of the CN (Coordinator Node) nodes in a distributed cluster.
         /// </summary>
         public InputList<string> CnNodeIds
         {
@@ -1457,7 +1548,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: 1 or more.
+        /// The desired number of CN (Coordinator Node) nodes in a distributed cluster. Valid values: `1` or `More`. It conflicts with `DbNodeClass`.
         /// </summary>
         [Input("cnNodeNum")]
         public Input<int>? CnNodeNum { get; set; }
@@ -1469,34 +1560,39 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? CollectorStatus { get; set; }
 
         /// <summary>
-        /// Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports.
+        /// Enable storage compression function. The value of this parameter is `ON`. Only MySQL supports. Valid values: `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:** When the value of DbType is not MySQL, the value of CreationOption is neither empty nor Normal, and the value of StorageType is not PSL4, this field will be ignored.
         /// </summary>
         [Input("compressStorage")]
         public Input<string>? CompressStorage { get; set; }
 
         /// <summary>
-        /// (Available since 1.81.0) PolarDB cluster connection string.
+        /// (String, Available since 1.81.0) PolarDB cluster connection string.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
 
         /// <summary>
-        /// (Available since 1.204.1) PolarDB cluster creation time.
+        /// (String, Available since 1.204.1) PolarDB cluster creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// The edition of the PolarDB service. Valid values are `Normal`,`Basic`,`ArchiveNormal`,`NormalMultimaster`,`SENormal`.Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationCategory`.
+        /// 
         /// &gt; **NOTE:** You can set this parameter to Basic only when DBType is set to MySQL and DBVersion is set to 5.6, 5.7, or 8.0. You can set this parameter to Archive only when DBType is set to MySQL and DBVersion is set to 8.0. From version 1.188.0, `CreationCategory` can be set to `NormalMultimaster`. From version 1.203.0, `CreationCategory` can be set to `SENormal`.
         /// </summary>
         [Input("creationCategory")]
         public Input<string>? CreationCategory { get; set; }
 
         /// <summary>
-        /// The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`. **NOTE:** From version 1.233.0, `CreationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `CreationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
-        /// * &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `CreationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
+        /// The method that is used to create a cluster. Valid values are `Normal`,`CloneFromPolarDB`,`CloneFromRDS`,`MigrationFromRDS`,`CreateGdnStandby`,`RecoverFromRecyclebin`,`UpgradeFromPolarDB`.
+        /// 
+        /// &gt; **NOTE:** From version 1.233.0, `CreationOption` can be set to `RecoverFromRecyclebin`. From version 1.255.0, `CreationOption` can be set to `UpgradeFromPolarDB`. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `CreationOption`.
+        /// 
+        /// &gt; **NOTE:** The default value is Normal. If DBType is set to MySQL and DBVersion is set to 5.6 or 5.7, this parameter can be set to CloneFromRDS or MigrationFromRDS. If DBType is set to MySQL and DBVersion is set to 8.0, this parameter can be set to CreateGdnStandby. If `CreationOption` is RecoverFromRecyclebin, you need to pass in the released source PolarDB cluster ID for this parameter. The DBType of the cluster recovered from the recycle bin and the source cluster must be consistent. For example, if the source cluster is MySQL 8.0, the cluster recovered from the recycle bin also needs to have its DBType set to MySQL and DBVersion set to 8.0.
         /// </summary>
         [Input("creationOption")]
         public Input<string>? CreationOption { get; set; }
@@ -1505,7 +1601,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<Inputs.ClusterDbClusterIpArrayGetArgs>? _dbClusterIpArrays;
 
         /// <summary>
-        /// db_cluster_ip_array defines how users can send requests to your API. See `DbClusterIpArray` below.
+        /// `DbClusterIpArray` defines how users can send requests to your API. See `DbClusterIpArray` below.
         /// </summary>
         public InputList<Inputs.ClusterDbClusterIpArrayGetArgs> DbClusterIpArrays
         {
@@ -1514,13 +1610,16 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// Database minor version. Creation input follows the [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion` contract and only accepts `8.0.1` or `8.0.2`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// 
+        /// &gt; **NOTE:** After the cluster is created, the value read back from the service follows the engine's own versioning and may no longer look like the creation input, e.g. `v2.0.16.15.22.1#20261123` once the cluster moves to revision versioning. This read-back value is stored in the state as-is, and Terraform does not plan a replacement for it even though it cannot be written as creation input. Editing `DbMinorVersion` to another creation input only recreates the cluster while the state still holds the creation input; once the state carries the read-back value, the new input is indistinguishable from the unchanged one and no replacement is planned. To upgrade the engine revision, use `TargetDbRevisionVersionCode` instead of `DbMinorVersion`.
         /// </summary>
         [Input("dbMinorVersion")]
         public Input<string>? DbMinorVersion { get; set; }
 
         /// <summary>
-        /// The DbNodeClass of cluster node. Required for non-distributed clusters.
+        /// The `DbNodeClass` of cluster node. Required for non-distributed clusters. Exactly one of `DbNodeClass`, `CnNodeClass` must be specified.
+        /// 
         /// &gt; **NOTE:** Node specifications are divided into cluster version, single node version and History Library version. They can't change each other, but the general specification and exclusive specification of cluster version can be changed.
         /// From version 1.204.0, If you need to create a Serverless cluster with MySQL , `DbNodeClass` can be set to `polar.mysql.sl.small` for enterprise edition, and `polar.mysql.sl.small.c` for standard edition.
         /// From version 1.229.1, If you need to create a Serverless cluster with PostgreSQL, `DbNodeClass` can be set to `polar.pg.sl.small` for enterprise edition, and `polar.pg.sl.small.c` for standard edition. Region can refer to the latest docs(&lt;https://help.aliyun.com/zh/polardb/polardb-for-postgresql/the-public-preview-of-polardb-for-postgresql-serverless-ends?spm=a2c4g.11186623.0.0.2e9f6cf0B4rIfC&gt;).
@@ -1529,7 +1628,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbNodeClass { get; set; }
 
         /// <summary>
-        /// Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: [2~16]. This argument does not apply to distributed clusters and conflicts with `CnNodeNum` and `DnNodeNum`.
+        /// Number of the PolarDB cluster nodes, default is 2(Each cluster must contain at least a primary node and a read-only node). Add/remove nodes by modifying this parameter, valid values: `2~16`. This argument does not apply to distributed clusters and conflicts with `CnNodeNum` and `DnNodeNum`.
+        /// 
         /// &gt; **NOTE:** To avoid adding or removing multiple read-only nodes by mistake, the system allows you to add or remove one read-only node at a time.
         /// </summary>
         [Input("dbNodeCount")]
@@ -1543,6 +1643,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The number of Standard and Enterprise Edition nodes. Default value: `1` for Standard Edition, `2` for Enterprise Edition. Valid values are `1`, `2`. From version 1.235.0, Valid values for PolarDB for MySQL Standard Edition: `1` to `8`. Valid values for PolarDB for MySQL Enterprise Edition: `1` to `16`.
+        /// 
         /// &gt; **NOTE:** This parameter only takes effect on creation. To further manage target db node number, please refer to parameter `DbNodeCount`.
         /// </summary>
         [Input("dbNodeNum")]
@@ -1552,7 +1653,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<Inputs.ClusterDbRevisionVersionListGetArgs>? _dbRevisionVersionLists;
 
         /// <summary>
-        /// (Available since v1.216.0) The DbRevisionVersionList supports the following:
+        /// (Available since v1.216.0) The `DbRevisionVersionList`.
         /// </summary>
         public InputList<Inputs.ClusterDbRevisionVersionListGetArgs> DbRevisionVersionLists
         {
@@ -1561,7 +1662,10 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Database type. Value options: MySQL, Oracle, PostgreSQL.
+        /// Database type. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
@@ -1573,14 +1677,16 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbVersion { get; set; }
 
         /// <summary>
-        /// The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: SYSTEM. This value indicates that the time zone of the cluster is the same as the time zone of the region.
+        /// The time zone of the cluster. You can set the parameter to a value that is on the hour from -12:00 to +13:00 based on UTC. Example: 00:00. Default value: `SYSTEM`. This value indicates that the time zone of the cluster is the same as the time zone of the region. Valid values: `-12:00`, `-11:00`, `-10:00`, `-9:00`, `-8:00`, `-7:00`, `-6:00`, `-5:00`, `-4:00`, `-3:00`, `-2:00`, `-1:00`, `+0:00`, `+1:00`, `+2:00`, `+3:00`, `+4:00`, `+5:00`, `+6:00`, `+7:00`, `+8:00`, `+9:00`, `+10:00`, `+11:00`, `+12:00`, `+13:00`, `SYSTEM`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
         /// </summary>
         [Input("defaultTimeZone")]
         public Input<string>? DefaultTimeZone { get; set; }
 
         /// <summary>
-        /// turn on table deletion_lock. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+        /// turn on table `DeletionLock`. Valid values are 0, 1. 1 means to open the cluster protection lock, 0 means to close the cluster protection lock
+        /// 
         /// &gt; **NOTE:**  Cannot modify after created when `PayType` is `PrePaid` .`DeletionLock` the cluster protection lock can be turned on or off when `PayType` is `PostPaid`.
         /// </summary>
         [Input("deletionLock")]
@@ -1602,7 +1708,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<string>? _dnNodeIds;
 
         /// <summary>
-        /// (Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
+        /// (Set, Available since v1.293.0) The IDs of the DN (Data Node) nodes in a distributed cluster.
         /// </summary>
         public InputList<string> DnNodeIds
         {
@@ -1611,19 +1717,22 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: 2 or more.
+        /// The desired number of DN (Data Node) nodes in a distributed cluster. Valid values: `2` or `More`. It conflicts with `DbNodeClass`.
         /// </summary>
         [Input("dnNodeNum")]
         public Input<int>? DnNodeNum { get; set; }
 
         /// <summary>
         /// Specifies whether to enable automatic rotation of the TDE encryption key. Default to `False`. Valid values are `True`, `False`. This parameter takes effect only after TDE is enabled.
+        /// 
+        /// &gt; **NOTE:** Only PostgreSQL-compatible and Oracle syntax-compatible clusters support automatic key rotation; a custom KMS key (`EncryptionKey`) must be specified and TDE must be already enabled.
         /// </summary>
         [Input("enableAutomaticRotation")]
         public Input<bool>? EnableAutomaticRotation { get; set; }
 
         /// <summary>
         /// Specifies whether to enable DynamoDB compatibility. Valid values: `True`, `False`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to PostgreSQL.
         /// </summary>
         [Input("enableDynamodb")]
@@ -1631,6 +1740,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// turn on table auto encryption. Valid values are `ON`, `OFF`. Only MySQL 8.0 supports.
+        /// 
         /// &gt; **NOTE:** `EncryptNewTables` Polardb MySQL 8.0 cluster, after TDE and Automatic Encryption are enabled, all newly created tables are automatically encrypted in the cluster.
         /// </summary>
         [Input("encryptNewTables")]
@@ -1650,6 +1760,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the global database network (GDN).
+        /// 
         /// &gt; **NOTE:** This parameter is required if CreationOption is set to CreateGdnStandby.
         /// </summary>
         [Input("gdnId")]
@@ -1668,28 +1779,34 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports.
+        /// Indicates whether the hot standby feature is enabled. Valid values are `ON`, `OFF`. Only MySQL supports. This parameter must be specified together with `DbNodeId`.
         /// </summary>
         [Input("hotReplicaMode")]
         public Input<string>? HotReplicaMode { get; set; }
 
         /// <summary>
         /// Whether to enable the hot standby cluster. Valid values are `ON`, `OFF`, `EQUAL`.
+        /// 
         /// &gt; **NOTE:** From version 1.249.0, `HotStandbyCluster` can be set to `EQUAL`, and this value is only valid for MySQL.
+        /// 
+        /// &gt; **NOTE:** Available since v2.3.0, switching `HotStandbyCluster` from `OFF` to `ON` is performed in place via `ModifyDBClusterArch` and keeps the cluster ID unchanged. The in-place upgrade applies only to PolarDB MySQL clusters (`DBType=MySQL` and `DeployUnit=Advanced`), and clusters that already have the hot standby enabled cannot switch via this API. Before the call, the provider verifies the live `DBType` and rejects any cluster that is not MySQL; for `DeployUnit`, only a returned value other than `Advanced` is rejected — the attribute is not documented in the cluster attribute response, so a missing, empty, or non-string `DeployUnit` is not verified client-side and is left to the server-side validation of `ModifyDBClusterArch`. Any other transition — turning the hot standby `OFF`, any change involving `EQUAL` (the `Equal` mode has been retired by `ModifyDBClusterArch`), or a non-MySQL cluster — is not supported in place and forces cluster recreation. On provider versions earlier than v2.3.0, every `HotStandbyCluster` change forces cluster recreation.
         /// </summary>
         [Input("hotStandbyCluster")]
         public Input<string>? HotStandbyCluster { get; set; }
 
         /// <summary>
         /// Specifies whether to enable the In-Memory Column Index (IMCI) feature. Valid values are `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:**  Only polardb MySQL Cluster version is available. The cluster with minor version number of 8.0.1 supports the column index feature, and the specific kernel version must be 8.0.1.1.22 or above.
-        /// **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
+        /// 
+        /// &gt; **NOTE:**  The single node, the single node version of the history library, and the cluster version of the history library do not support column save indexes.
         /// </summary>
         [Input("imciSwitch")]
         public Input<string>? ImciSwitch { get; set; }
 
         /// <summary>
         /// Enable the Binlog function. Default value: `OFF`. Valid values are `OFF`, `ON`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only MySQL Engine supports.
         /// </summary>
         [Input("loosePolarLogBin")]
@@ -1697,13 +1814,15 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Specifies whether to enable X-Engine. Valid values are `ON`, `OFF`.
+        /// 
         /// &gt; **NOTE:** This parameter takes effect only if you do not set `CreationOption` to CreateGdnStandby and you set `DbType` to MySQL and `DbVersion` to 8.0. To enable X-Engine on a node, make sure that the memory of the node is greater than or equal to 8 GB in size.
         /// </summary>
         [Input("looseXengine")]
         public Input<string>? LooseXengine { get; set; }
 
         /// <summary>
-        /// Set the ratio to enable the X-Engine storage engine. Valid values: 10 to 90.
+        /// Set the ratio to enable the X-Engine storage engine. Valid values: `10` to `90`.
+        /// 
         /// &gt; **NOTE:** When the parameter `LooseXengine` is ON, `LooseXengineUseMemoryPct` takes effect.
         /// </summary>
         [Input("looseXengineUseMemoryPct")]
@@ -1711,6 +1830,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Specifies whether the table names are case-sensitive. Default value: `1`.  Valid values are `1`, `0`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only when the DBType parameter is set to MySQL.
         /// </summary>
         [Input("lowerCaseTableNames")]
@@ -1730,6 +1850,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the parameter template
+        /// 
         /// &gt; **NOTE:** You can call the [DescribeParameterGroups](https://www.alibabacloud.com/help/en/polardb/latest/describeparametergroups) operation to query the details of all parameter templates of a specified region, such as the ID of a parameter template.
         /// </summary>
         [Input("parameterGroupId")]
@@ -1754,7 +1875,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? PayType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when PayType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PayType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
@@ -1762,33 +1884,37 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The latest time to start executing the target scheduled task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
-        /// &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task defaults to the start time+30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
+        /// 
+        /// &gt; **NOTE:** The latest time must be 30 minutes or more later than the start time. If PlannedStartTime is set but this parameter is not specified, the latest time to execute the target task is the start time plus 30 minutes. For example, when the PlannedStartTime is set to 2021-01-14T09:00:00Z and this parameter is left blank, the target task will start executing at the latest on 2021-01-14T09:30:00Z.
         /// </summary>
         [Input("plannedEndTime")]
         public Input<string>? PlannedEndTime { get; set; }
 
         /// <summary>
         /// The earliest time to start executing a scheduled (i.e. within the target time period) kernel version upgrade task. The format is YYYY-MM-DDThh: mm: ssZ (UTC).
+        /// 
         /// &gt; **NOTE:** The starting time range is any time point within the next 24 hours. For example, the current time is 2021-01-14T09:00:00Z, and the allowed start time range for filling in here is 2021-01-14T09:00:00Z~2021-01-15T09:00:00Z. If this parameter is left blank, the kernel version upgrade task will be executed immediately by default.
         /// </summary>
         [Input("plannedStartTime")]
         public Input<string>? PlannedStartTime { get; set; }
 
         /// <summary>
-        /// (Available since 1.196.0) PolarDB cluster connection port.
+        /// (String, Available since 1.196.0) PolarDB cluster connection port.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+        /// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}.
+        /// 
         /// &gt; **NOTE:** This parameter is available only if the StorageType parameter is set to ESSDAUTOPL.
         /// </summary>
         [Input("provisionedIops")]
         public Input<string>? ProvisionedIops { get; set; }
 
         /// <summary>
-        /// The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1)
+        /// The specifications of the Standard Edition PolarProxy. Available parameters can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) Valid values: `polar.maxscale.g2.medium.c`, `polar.maxscale.g2.large.c`, `polar.maxscale.g2.xlarge.c`, `polar.maxscale.g2.2xlarge.c`, `polar.maxscale.g2.3xlarge.c`, `polar.maxscale.g2.4xlarge.c`, `polar.maxscale.g2.8xlarge.c`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid only for standard edition clusters.
         /// </summary>
         [Input("proxyClass")]
@@ -1796,6 +1922,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The type of PolarProxy. Valid values are `EXCLUSIVE` `GENERAL`.
+        /// 
         /// &gt; **NOTE:** This parameter is valid for both standard and enterprise clusters.
         /// </summary>
         [Input("proxyType")]
@@ -1809,6 +1936,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of resource group which the PolarDB cluster belongs. If not specified, then it belongs to the default resource group.
+        /// 
         /// &gt; **NOTE:** From version 1.250.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
@@ -1821,49 +1949,49 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? RoleArn { get; set; }
 
         /// <summary>
-        /// (Available since v1.289.0) The rotation interval of the TDE encryption key.
+        /// (String, Available since v1.289.0) The rotation interval of the TDE encryption key.
         /// </summary>
         [Input("rotationInterval")]
         public Input<string>? RotationInterval { get; set; }
 
         /// <summary>
-        /// Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+        /// Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
         /// </summary>
         [Input("scaleApRoNumMax")]
         public Input<int>? ScaleApRoNumMax { get; set; }
 
         /// <summary>
-        /// Number of Read-only Columnar Nodes. Valid values: 0 to 7. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
+        /// Number of Read-only Columnar Nodes. Valid values: `0` to `7`. This parameter is valid only for serverless clusters. This parameter is required when there are column nodes that support steady-state serverless.
         /// </summary>
         [Input("scaleApRoNumMin")]
         public Input<int>? ScaleApRoNumMin { get; set; }
 
         /// <summary>
-        /// The maximum number of PCUs per node for scaling. Valid values: 1 PCU to 32 PCUs when ServerlessType is `AgileServerless` and 0 PCU to 8 PCUs when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The maximum number of PCUs per node for scaling. Valid values: `1` PCU to 32 PCUs when `ServerlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleMax")]
         public Input<int>? ScaleMax { get; set; }
 
         /// <summary>
-        /// The minimum number of PCUs per node for scaling. Valid values: 1 PCU to 31 PCUs when ServerlessType is `AgileServerless` and 0 PCU to 8 PCUs when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The minimum number of PCUs per node for scaling. Valid values: `1` PCU to 31 PCUs when `ServerlessType` is `AgileServerless` and 0 PCU to 8 PCUs when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleMin")]
         public Input<int>? ScaleMin { get; set; }
 
         /// <summary>
-        /// The maximum number of read-only nodes for scaling. Valid values: 0 to 15 when ServerlessType is `AgileServerless` and 0 to 7 when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The maximum number of read-only nodes for scaling. Valid values: `0` to `15` when `ServerlessType` is `AgileServerless` and 0 to 7 when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleRoNumMax")]
         public Input<int>? ScaleRoNumMax { get; set; }
 
         /// <summary>
-        /// The minimum number of read-only nodes for scaling. Valid values: 0 to 15 when ServerlessType is `AgileServerless` and 0 to 7 when ServerlessType is `SteadyServerless`. This parameter is valid only for serverless clusters.
+        /// The minimum number of read-only nodes for scaling. Valid values: `0` to `15` when `ServerlessType` is `AgileServerless` and 0 to 7 when `ServerlessType` is `SteadyServerless`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("scaleRoNumMin")]
         public Input<int>? ScaleRoNumMin { get; set; }
 
         /// <summary>
-        /// The detection period for No-activity Suspension. Valid values: 300 to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
+        /// The detection period for No-activity Suspension. Valid values: `300` to 86,4005. Unit: seconds. The detection duration must be a multiple of 300 seconds. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("secondsUntilAutoPause")]
         public Input<int>? SecondsUntilAutoPause { get; set; }
@@ -1873,6 +2001,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The ID of the security group. Separate multiple security groups with commas (,). You can add a maximum of three security groups to a cluster.
+        /// 
         /// &gt; **NOTE:** Because of data backup and migration, change DB cluster type and storage would cost 15~20 minutes. Please make full preparation before changing them.
         /// </summary>
         public InputList<string> SecurityGroupIds
@@ -1885,8 +2014,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputList<string>? _securityIps;
 
         /// <summary>
-        /// This attribute has been deprecated from v1.130.0 and using `DbClusterIpArray` sub-element `SecurityIps` instead.
-        /// Its value is same as `DbClusterIpArray` sub-element `SecurityIps` value and its DbClusterIpArrayName is "default".
+        /// Its value is same as `DbClusterIpArray` sub-element `SecurityIps` value and its `DbClusterIpArrayName` is "default".
         /// </summary>
         public InputList<string> SecurityIps
         {
@@ -1895,14 +2023,15 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// CPU upscale threshold. Valid values: 40 to 100. This parameter is valid only for serverless clusters.
+        /// CPU upscale threshold. Valid values: `40` to `100`. This parameter is valid only for serverless clusters.
+        /// 
         /// &gt; **NOTE:** `ServerlessRuleCpuEnlargeThreshold` should be at least 30 greater than `ServerlessRuleCpuShrinkThreshold`.
         /// </summary>
         [Input("serverlessRuleCpuEnlargeThreshold")]
         public Input<int>? ServerlessRuleCpuEnlargeThreshold { get; set; }
 
         /// <summary>
-        /// CPU downscale threshold. Valid values: 10 to 100. This parameter is valid only for serverless clusters.
+        /// CPU downscale threshold. Valid values: `10` to `100`. This parameter is valid only for serverless clusters.
         /// </summary>
         [Input("serverlessRuleCpuShrinkThreshold")]
         public Input<int>? ServerlessRuleCpuShrinkThreshold { get; set; }
@@ -1915,6 +2044,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Serverless steady-state switch. Valid values are `ON`, `OFF`. This parameter is valid only for serverless clusters.
+        /// 
         /// &gt; **NOTE:** When ServerlessSteadySwitch is `ON` and ServerlessType is `SteadyServerless`, parameters `ScaleMin`, `ScaleMax`, `ScaleRoNumMin` and `ScaleRoNumMax` are all required.
         /// </summary>
         [Input("serverlessSteadySwitch")]
@@ -1934,13 +2064,14 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The availability zone where the hot standby cluster is stored, takes effect when `HotStandbyCluster` is `ON` or `EQUAL`.
+        /// 
         /// &gt; **NOTE:** `StandbyAz` is required when `HotStandbyCluster` is `EQUAL`.
         /// </summary>
         [Input("standbyAz")]
         public Input<string>? StandbyAz { get; set; }
 
         /// <summary>
-        /// (Available since 1.204.1) PolarDB cluster status.
+        /// (String, Available since 1.204.1) PolarDB cluster status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -1953,8 +2084,10 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// Storage space charged by space (monthly package). Unit: GB.
+        /// 
         /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when PayType are `PrePaid` ,`PostPaid`.
-        /// **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when PayType is `PrePaid`.
+        /// 
+        /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Enterprise Edition: 50 to 100000.It is valid when PayType is `PrePaid`.
         /// </summary>
         [Input("storageSpace")]
         public Input<int>? StorageSpace { get; set; }
@@ -2004,22 +2137,21 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? TargetMinorVersion { get; set; }
 
         /// <summary>
-        /// (Available since 1.200.0) The region where the TDE key resides.
-        /// &gt; **NOTE:** TDE can be enabled on clusters that have joined a global database network (GDN). After TDE is enabled on the primary cluster in a GDN, TDE is enabled on the secondary clusters in the GDN by default. The key used by the secondary clusters and the region for the key resides must be the same as the primary cluster. The region of the key cannot be modified.
-        /// **NOTE:** You cannot enable TDE for the secondary clusters in a GDN. Used to view user KMS activation status.
+        /// (String, Available since 1.200.0) The region where the TDE key resides.
         /// </summary>
         [Input("tdeRegion")]
         public Input<string>? TdeRegion { get; set; }
 
         /// <summary>
         /// Specifies whether to enable TDE encryption. Valid values are `Enabled`, `Disabled`. Default to `Disabled`. TDE cannot be disabled after it is enabled. You can enable TDE during cluster creation or update an existing cluster to enable it.
+        /// 
         /// &gt; **NOTE:** `TdeStatus` only supports modification from `Disabled` to `Enabled`.
         /// </summary>
         [Input("tdeStatus")]
         public Input<string>? TdeStatus { get; set; }
 
         /// <summary>
-        /// Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously.
+        /// Version upgrade type. Valid values are PROXY, DB, ALL. PROXY means upgrading the proxy version, DB means upgrading the db version, ALL means upgrading both db and proxy versions simultaneously. Valid values: `PROXY`, `DB`, `ALL`.
         /// </summary>
         [Input("upgradeType")]
         public Input<string>? UpgradeType { get; set; }
@@ -2032,6 +2164,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// The virtual switch ID to launch DB instances in one VPC.
+        /// 
         /// &gt; **NOTE:** If VswitchId is not specified, system will get a vswitch belongs to the user automatically.
         /// </summary>
         [Input("vswitchId")]

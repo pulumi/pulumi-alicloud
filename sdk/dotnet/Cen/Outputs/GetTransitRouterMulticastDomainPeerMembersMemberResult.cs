@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterMulticastDomainPeerMembersMemberResult
     {
         /// <summary>
-        /// The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+        /// (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
         /// </summary>
         public readonly string GroupIpAddress;
         /// <summary>
-        /// The `Key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;peer_transit_router_multicast_domain_id&gt;`.
+        /// (String) The `Key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;peer_transit_router_multicast_domain_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The multicast domain ID of the peer transit router.
+        /// (String) The multicast domain ID of the peer transit router.
         /// </summary>
         public readonly string PeerTransitRouterMulticastDomainId;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string Status;
         /// <summary>

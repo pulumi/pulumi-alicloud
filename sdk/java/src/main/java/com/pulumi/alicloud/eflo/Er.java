@@ -80,14 +80,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eflo/er:Er")
 public class Er extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -136,14 +136,14 @@ public class Er extends com.pulumi.resources.CustomResource {
         return this.masterZoneId;
     }
     /**
-     * region information
+     * (String) region information
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return region information
+     * @return (String) region information
      * 
      */
     public Output<String> regionId() {
@@ -164,14 +164,14 @@ public class Er extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * Status
+     * (String) Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status
+     * @return (String) Status
      * 
      */
     public Output<String> status() {

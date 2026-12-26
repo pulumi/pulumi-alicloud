@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRangeResult
     {
         /// <summary>
-        /// The first port of the port range.
+        /// (Int) The first port of the port range.
         /// </summary>
         public readonly int FromPort;
         /// <summary>
-        /// The last port of the port range.
+        /// (Int) The last port of the port range.
         /// </summary>
         public readonly int ToPort;
 

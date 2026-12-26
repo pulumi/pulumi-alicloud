@@ -79,14 +79,18 @@ public final class LakeAccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the account.
+     * The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      * 
      */
     @Import(name="accountType")
     private @Nullable Output<String> accountType;
 
     /**
-     * @return The type of the account.
+     * @return The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      * 
      */
     public Optional<Output<String>> accountType() {
@@ -248,7 +252,9 @@ public final class LakeAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The type of the account.
+         * @param accountType The type of the account. Supported values:
+         * - `Normal`: Normal account.
+         * - `Super`: Super account.
          * 
          * @return builder
          * 
@@ -259,7 +265,9 @@ public final class LakeAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountType The type of the account.
+         * @param accountType The type of the account. Supported values:
+         * - `Normal`: Normal account.
+         * - `Super`: Super account.
          * 
          * @return builder
          * 

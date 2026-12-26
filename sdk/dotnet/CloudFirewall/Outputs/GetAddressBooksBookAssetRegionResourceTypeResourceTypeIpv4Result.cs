@@ -14,71 +14,71 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetAddressBooksBookAssetRegionResourceTypeResourceTypeIpv4Result
     {
         /// <summary>
-        /// Whether the assets of the type AiGatewayEIP are included.
+        /// (Bool) Whether the assets of the type AiGatewayEIP are included.
         /// </summary>
         public readonly bool AiGatewayEip;
         /// <summary>
-        /// Whether the assets of the type AlbEIP are included.
+        /// (Bool) Whether the assets of the type AlbEIP are included.
         /// </summary>
         public readonly bool AlbEip;
         /// <summary>
-        /// Whether the assets of the type ApiGatewayEIP are included.
+        /// (Bool) Whether the assets of the type ApiGatewayEIP are included.
         /// </summary>
         public readonly bool ApiGatewayEip;
         /// <summary>
-        /// Whether the assets of the type BastionHostEgressIP are included.
+        /// (Bool) Whether the assets of the type BastionHostEgressIP are included.
         /// </summary>
         public readonly bool BastionHostEgressIp;
         /// <summary>
-        /// Whether the assets of the type BastionHostIngressIP are included.
+        /// (Bool) Whether the assets of the type BastionHostIngressIP are included.
         /// </summary>
         public readonly bool BastionHostIngressIp;
         /// <summary>
-        /// Whether the assets of the type BastionHostIP are included.
+        /// (Bool) Whether the assets of the type BastionHostIP are included.
         /// </summary>
         public readonly bool BastionHostIp;
         /// <summary>
-        /// Whether the assets of the type EcsEIP are included.
+        /// (Bool) Whether the assets of the type EcsEIP are included.
         /// </summary>
         public readonly bool EcsEip;
         /// <summary>
-        /// Whether the assets of the type EcsPublicIP are included.
+        /// (Bool) Whether the assets of the type EcsPublicIP are included.
         /// </summary>
         public readonly bool EcsPublicIp;
         /// <summary>
-        /// Whether the assets of the type EIP are included.
+        /// (Bool) Whether the assets of the type EIP are included.
         /// </summary>
         public readonly bool Eip;
         /// <summary>
-        /// Whether the assets of the type EniEIP are included.
+        /// (Bool) Whether the assets of the type EniEIP are included.
         /// </summary>
         public readonly bool EniEip;
         /// <summary>
-        /// Whether the assets of the type GaEIP are included.
+        /// (Bool) Whether the assets of the type GaEIP are included.
         /// </summary>
         public readonly bool GaEip;
         /// <summary>
-        /// Whether the assets of the type HAVIP are included.
+        /// (Bool) Whether the assets of the type HAVIP are included.
         /// </summary>
         public readonly bool Havip;
         /// <summary>
-        /// Whether the assets of the type NatEIP are included.
+        /// (Bool) Whether the assets of the type NatEIP are included.
         /// </summary>
         public readonly bool NatEip;
         /// <summary>
-        /// Whether the assets of the type NatPublicIP are included.
+        /// (Bool) Whether the assets of the type NatPublicIP are included.
         /// </summary>
         public readonly bool NatPublicIp;
         /// <summary>
-        /// Whether the assets of the type NlbEIP are included.
+        /// (Bool) Whether the assets of the type NlbEIP are included.
         /// </summary>
         public readonly bool NlbEip;
         /// <summary>
-        /// Whether the assets of the type SlbEIP are included.
+        /// (Bool) Whether the assets of the type SlbEIP are included.
         /// </summary>
         public readonly bool SlbEip;
         /// <summary>
-        /// Whether the assets of the type SlbPublicIP are included.
+        /// (Bool) Whether the assets of the type SlbPublicIP are included.
         /// </summary>
         public readonly bool SlbPublicIp;
 

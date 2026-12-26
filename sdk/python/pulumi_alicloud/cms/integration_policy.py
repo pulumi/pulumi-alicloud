@@ -30,8 +30,11 @@ class IntegrationPolicyArgs:
         The set of arguments for constructing a IntegrationPolicy resource.
 
         :param pulumi.Input[_builtins.str] integration_policy_name: The policy name.
-        :param pulumi.Input[_builtins.str] policy_type: The policy type.
-        :param pulumi.Input[_builtins.str] workspace: The workspace.
+        :param pulumi.Input[_builtins.str] policy_type: The type of the integration policy. Valid values:
+               - `CS`: The Container Service clusters. The `entity_group` block specifies the cluster to integrate (`cluster_id`).
+               - `ECS`: The Elastic Compute Service hosts.
+               - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
+        :param pulumi.Input[_builtins.str] workspace: The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
         :param pulumi.Input['IntegrationPolicyEntityGroupArgs'] entity_group: The entity group used to create the policy. See `entity_group` below.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the cloud native appliance. Valid values:
         """
@@ -59,7 +62,10 @@ class IntegrationPolicyArgs:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The policy type.
+        The type of the integration policy. Valid values:
+        - `CS`: The Container Service clusters. The `entity_group` block specifies the cluster to integrate (`cluster_id`).
+        - `ECS`: The Elastic Compute Service hosts.
+        - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
         """
         return pulumi.get(self, "policy_type")
 
@@ -71,7 +77,7 @@ class IntegrationPolicyArgs:
     @pulumi.getter
     def workspace(self) -> pulumi.Input[_builtins.str]:
         """
-        The workspace.
+        The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
         """
         return pulumi.get(self, "workspace")
 
@@ -119,9 +125,12 @@ class _IntegrationPolicyState:
         :param pulumi.Input['IntegrationPolicyEntityGroupArgs'] entity_group: The entity group used to create the policy. See `entity_group` below.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the cloud native appliance. Valid values:
         :param pulumi.Input[_builtins.str] integration_policy_name: The policy name.
-        :param pulumi.Input[_builtins.str] policy_type: The policy type.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
-        :param pulumi.Input[_builtins.str] workspace: The workspace.
+        :param pulumi.Input[_builtins.str] policy_type: The type of the integration policy. Valid values:
+               - `CS`: The Container Service clusters. The `entity_group` block specifies the cluster to integrate (`cluster_id`).
+               - `ECS`: The Elastic Compute Service hosts.
+               - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
+        :param pulumi.Input[_builtins.str] workspace: The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
         """
         if entity_group is not None:
             pulumi.set(__self__, "entity_group", entity_group)
@@ -176,7 +185,10 @@ class _IntegrationPolicyState:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy type.
+        The type of the integration policy. Valid values:
+        - `CS`: The Container Service clusters. The `entity_group` block specifies the cluster to integrate (`cluster_id`).
+        - `ECS`: The Elastic Compute Service hosts.
+        - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
         """
         return pulumi.get(self, "policy_type")
 
@@ -188,7 +200,7 @@ class _IntegrationPolicyState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -200,7 +212,7 @@ class _IntegrationPolicyState:
     @pulumi.getter
     def workspace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The workspace.
+        The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
         """
         return pulumi.get(self, "workspace")
 
@@ -272,8 +284,11 @@ class IntegrationPolicy(pulumi.CustomResource):
         :param pulumi.Input[Union['IntegrationPolicyEntityGroupArgs', 'IntegrationPolicyEntityGroupArgsDict', 'outputs.IntegrationPolicyEntityGroup']] entity_group: The entity group used to create the policy. See `entity_group` below.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the cloud native appliance. Valid values:
         :param pulumi.Input[_builtins.str] integration_policy_name: The policy name.
-        :param pulumi.Input[_builtins.str] policy_type: The policy type.
-        :param pulumi.Input[_builtins.str] workspace: The workspace.
+        :param pulumi.Input[_builtins.str] policy_type: The type of the integration policy. Valid values:
+               - `CS`: The Container Service clusters. The `entity_group` block specifies the cluster to integrate (`cluster_id`).
+               - `ECS`: The Elastic Compute Service hosts.
+               - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
+        :param pulumi.Input[_builtins.str] workspace: The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
         """
         ...
     @overload
@@ -394,9 +409,12 @@ class IntegrationPolicy(pulumi.CustomResource):
         :param pulumi.Input[Union['IntegrationPolicyEntityGroupArgs', 'IntegrationPolicyEntityGroupArgsDict', 'outputs.IntegrationPolicyEntityGroup']] entity_group: The entity group used to create the policy. See `entity_group` below.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the cloud native appliance. Valid values:
         :param pulumi.Input[_builtins.str] integration_policy_name: The policy name.
-        :param pulumi.Input[_builtins.str] policy_type: The policy type.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
-        :param pulumi.Input[_builtins.str] workspace: The workspace.
+        :param pulumi.Input[_builtins.str] policy_type: The type of the integration policy. Valid values:
+               - `CS`: The Container Service clusters. The `entity_group` block specifies the cluster to integrate (`cluster_id`).
+               - `ECS`: The Elastic Compute Service hosts.
+               - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
+        :param pulumi.Input[_builtins.str] workspace: The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -456,7 +474,10 @@ class IntegrationPolicy(pulumi.CustomResource):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The policy type.
+        The type of the integration policy. Valid values:
+        - `CS`: The Container Service clusters. The `entity_group` block specifies the cluster to integrate (`cluster_id`).
+        - `ECS`: The Elastic Compute Service hosts.
+        - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
         """
         return pulumi.get(self, "policy_type")
 
@@ -464,7 +485,7 @@ class IntegrationPolicy(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -472,7 +493,7 @@ class IntegrationPolicy(pulumi.CustomResource):
     @pulumi.getter
     def workspace(self) -> pulumi.Output[_builtins.str]:
         """
-        The workspace.
+        The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
         """
         return pulumi.get(self, "workspace")
 

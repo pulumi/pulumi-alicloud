@@ -12,42 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetSnapshotsSnapshot {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     private String description;
     /**
-     * @return The type of the encryption.
+     * @return (Int) The type of the encryption.
      * 
      */
     private Integer encryptType;
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     private String id;
     /**
-     * @return The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+     * @return (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
      * 
      */
     private String progress;
     /**
-     * @return The remaining time that is required to create the snapshot. Unit: seconds.
+     * @return (Int) The remaining time that is required to create the snapshot. Unit: seconds.
      * 
      */
     private Integer remainTime;
     /**
-     * @return The retention period of the automatic snapshot. Unit: days.
+     * @return (Int) The retention period of the automatic snapshot. Unit: days.
      * 
      */
     private Integer retentionDays;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String snapshotId;
@@ -57,78 +57,78 @@ public final class GetSnapshotsSnapshot {
      */
     private String snapshotName;
     /**
-     * @return The ID of the source file system.
+     * @return (String) The ID of the source file system.
      * 
      */
     private String sourceFileSystemId;
     /**
-     * @return The capacity of the source file system. Unit: GiB.
+     * @return (String) The capacity of the source file system. Unit: GiB.
      * 
      */
     private String sourceFileSystemSize;
     /**
-     * @return The version of the source file system.
+     * @return (String) The version of the source file system.
      * 
      */
     private String sourceFileSystemVersion;
     /**
-     * @return The status of the snapshot.
+     * @return Status. Valid values: `accomplished`, `failed`, `progressing`.
      * 
      */
     private String status;
 
     private GetSnapshotsSnapshot() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the snapshot.
+     * @return (String) The description of the snapshot.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The type of the encryption.
+     * @return (Int) The type of the encryption.
      * 
      */
     public Integer encryptType() {
         return this.encryptType;
     }
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+     * @return (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The remaining time that is required to create the snapshot. Unit: seconds.
+     * @return (Int) The remaining time that is required to create the snapshot. Unit: seconds.
      * 
      */
     public Integer remainTime() {
         return this.remainTime;
     }
     /**
-     * @return The retention period of the automatic snapshot. Unit: days.
+     * @return (Int) The retention period of the automatic snapshot. Unit: days.
      * 
      */
     public Integer retentionDays() {
         return this.retentionDays;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String snapshotId() {
@@ -142,28 +142,28 @@ public final class GetSnapshotsSnapshot {
         return this.snapshotName;
     }
     /**
-     * @return The ID of the source file system.
+     * @return (String) The ID of the source file system.
      * 
      */
     public String sourceFileSystemId() {
         return this.sourceFileSystemId;
     }
     /**
-     * @return The capacity of the source file system. Unit: GiB.
+     * @return (String) The capacity of the source file system. Unit: GiB.
      * 
      */
     public String sourceFileSystemSize() {
         return this.sourceFileSystemSize;
     }
     /**
-     * @return The version of the source file system.
+     * @return (String) The version of the source file system.
      * 
      */
     public String sourceFileSystemVersion() {
         return this.sourceFileSystemVersion;
     }
     /**
-     * @return The status of the snapshot.
+     * @return Status. Valid values: `accomplished`, `failed`, `progressing`.
      * 
      */
     public String status() {

@@ -20,18 +20,18 @@ public final class GetKeyVersionsResult {
      */
     private String id;
     /**
-     * @return A list of KMS KeyVersion IDs.
+     * @return (List) A list of KMS KeyVersion IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return ID of the key.
+     * @return (String) ID of the key.
      * 
      */
     private String keyId;
     private @Nullable String outputFile;
     /**
-     * @return A list of KMS KeyVersions. Each element contains the following attributes:
+     * @return A list of KMS KeyVersions.
      * 
      */
     private List<GetKeyVersionsVersion> versions;
@@ -45,14 +45,14 @@ public final class GetKeyVersionsResult {
         return this.id;
     }
     /**
-     * @return A list of KMS KeyVersion IDs.
+     * @return (List) A list of KMS KeyVersion IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return ID of the key.
+     * @return (String) ID of the key.
      * 
      */
     public String keyId() {
@@ -62,7 +62,7 @@ public final class GetKeyVersionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of KMS KeyVersions. Each element contains the following attributes:
+     * @return A list of KMS KeyVersions.
      * 
      */
     public List<GetKeyVersionsVersion> versions() {

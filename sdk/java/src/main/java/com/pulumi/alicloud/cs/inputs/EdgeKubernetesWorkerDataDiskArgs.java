@@ -31,14 +31,14 @@ public final class EdgeKubernetesWorkerDataDiskArgs extends com.pulumi.resources
     }
 
     /**
-     * The type of the data disks. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd` and `cloudEssd`. Default to `cloudEfficiency`.
+     * The type of the data disks. Valid values: `all`, `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `localDisk`. Default to `cloudEfficiency`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return The type of the data disks. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd` and `cloudEssd`. Default to `cloudEfficiency`.
+     * @return The type of the data disks. Valid values: `all`, `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `localDisk`. Default to `cloudEfficiency`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -61,14 +61,14 @@ public final class EdgeKubernetesWorkerDataDiskArgs extends com.pulumi.resources
     }
 
     /**
-     * Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+     * Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
      * 
      */
     @Import(name="encrypted")
     private @Nullable Output<String> encrypted;
 
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+     * @return Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
      * 
      */
     public Optional<Output<String>> encrypted() {
@@ -204,7 +204,7 @@ public final class EdgeKubernetesWorkerDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param category The type of the data disks. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd` and `cloudEssd`. Default to `cloudEfficiency`.
+         * @param category The type of the data disks. Valid values: `all`, `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `localDisk`. Default to `cloudEfficiency`.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class EdgeKubernetesWorkerDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param category The type of the data disks. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd` and `cloudEssd`. Default to `cloudEfficiency`.
+         * @param category The type of the data disks. Valid values: `all`, `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `localDisk`. Default to `cloudEfficiency`.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class EdgeKubernetesWorkerDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param encrypted Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+         * @param encrypted Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class EdgeKubernetesWorkerDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param encrypted Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+         * @param encrypted Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
          * 
          * @return builder
          * 

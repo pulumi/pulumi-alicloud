@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetMailAddressesAddress {
     /**
-     * @return The sender address.
+     * @return (String) The sender address.
      * 
      */
     private String accountName;
     /**
-     * @return The creation of the record time.
+     * @return (String) The creation of the record time.
      * 
      */
     private String createTime;
     /**
-     * @return On the quota limit.
+     * @return (String) On the quota limit.
      * 
      */
     private String dailyCount;
     /**
-     * @return On the quota.
+     * @return (String) On the quota.
      * 
      */
     private String dailyReqCount;
     /**
-     * @return Domain name status. Valid values: `0`, `1`.
+     * @return (String) Domain name status. Valid values: `0`, `1`.
      * 
      */
     private String domainStatus;
     /**
-     * @return The ID of the Mail Address.
+     * @return (String) The ID of the Mail Address.
      * 
      */
     private String id;
     /**
-     * @return The sender address ID.
+     * @return (String) The sender address ID.
      * 
      */
     private String mailAddressId;
     /**
-     * @return Monthly quota limit.
+     * @return (String) Monthly quota limit.
      * 
      */
     private String monthCount;
     /**
-     * @return Months amount.
+     * @return (String) Months amount.
      * 
      */
     private String monthReqCount;
     /**
-     * @return Return address.
+     * @return (String) Return address.
      * 
      */
     private String replyAddress;
     /**
-     * @return If using STMP address status.
+     * @return (String) If using STMP address status.
      * 
      */
     private String replyStatus;
     /**
-     * @return Account type.
+     * @return Account type. Valid values: `batch`, `trigger`.
      * 
      */
     private String sendtype;
@@ -78,84 +78,84 @@ public final class GetMailAddressesAddress {
 
     private GetMailAddressesAddress() {}
     /**
-     * @return The sender address.
+     * @return (String) The sender address.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return The creation of the record time.
+     * @return (String) The creation of the record time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return On the quota limit.
+     * @return (String) On the quota limit.
      * 
      */
     public String dailyCount() {
         return this.dailyCount;
     }
     /**
-     * @return On the quota.
+     * @return (String) On the quota.
      * 
      */
     public String dailyReqCount() {
         return this.dailyReqCount;
     }
     /**
-     * @return Domain name status. Valid values: `0`, `1`.
+     * @return (String) Domain name status. Valid values: `0`, `1`.
      * 
      */
     public String domainStatus() {
         return this.domainStatus;
     }
     /**
-     * @return The ID of the Mail Address.
+     * @return (String) The ID of the Mail Address.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The sender address ID.
+     * @return (String) The sender address ID.
      * 
      */
     public String mailAddressId() {
         return this.mailAddressId;
     }
     /**
-     * @return Monthly quota limit.
+     * @return (String) Monthly quota limit.
      * 
      */
     public String monthCount() {
         return this.monthCount;
     }
     /**
-     * @return Months amount.
+     * @return (String) Months amount.
      * 
      */
     public String monthReqCount() {
         return this.monthReqCount;
     }
     /**
-     * @return Return address.
+     * @return (String) Return address.
      * 
      */
     public String replyAddress() {
         return this.replyAddress;
     }
     /**
-     * @return If using STMP address status.
+     * @return (String) If using STMP address status.
      * 
      */
     public String replyStatus() {
         return this.replyStatus;
     }
     /**
-     * @return Account type.
+     * @return Account type. Valid values: `batch`, `trigger`.
      * 
      */
     public String sendtype() {

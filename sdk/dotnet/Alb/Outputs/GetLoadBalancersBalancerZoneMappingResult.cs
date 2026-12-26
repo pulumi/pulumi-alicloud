@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the vSwitch that corresponds to the zone.
+        /// (String) The ID of the vSwitch that corresponds to the zone.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>

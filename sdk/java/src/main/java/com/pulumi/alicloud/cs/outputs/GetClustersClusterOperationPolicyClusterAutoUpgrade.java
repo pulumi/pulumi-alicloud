@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterOperationPolicyClusterAutoUpgrade {
     /**
-     * @return Cluster automatic upgrade frequency.
+     * @return (String) Cluster automatic upgrade frequency.
      * 
      */
     private String channel;
     /**
-     * @return Whether to enable cluster automatic upgrade.
+     * @return (Bool) Whether to enable cluster automatic upgrade.
      * 
      */
     private Boolean enabled;
 
     private GetClustersClusterOperationPolicyClusterAutoUpgrade() {}
     /**
-     * @return Cluster automatic upgrade frequency.
+     * @return (String) Cluster automatic upgrade frequency.
      * 
      */
     public String channel() {
         return this.channel;
     }
     /**
-     * @return Whether to enable cluster automatic upgrade.
+     * @return (Bool) Whether to enable cluster automatic upgrade.
      * 
      */
     public Boolean enabled() {

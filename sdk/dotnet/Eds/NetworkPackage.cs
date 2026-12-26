@@ -66,13 +66,13 @@ namespace Pulumi.AliCloud.Eds
     public partial class NetworkPackage : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        /// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         /// </summary>
         [Output("bandwidth")]
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The internet charge type  of  package.
+        /// (Computed, String) The internet charge type  of  package.
         /// </summary>
         [Output("internetChargeType")]
         public Output<string> InternetChargeType { get; private set; } = null!;
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> OfficeSiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+        /// (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Eds
     public sealed class NetworkPackageArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        /// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         /// </summary>
         [Input("bandwidth", required: true)]
         public Input<int> Bandwidth { get; set; } = null!;
@@ -156,13 +156,13 @@ namespace Pulumi.AliCloud.Eds
     public sealed class NetworkPackageState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+        /// The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The internet charge type  of  package.
+        /// (Computed, String) The internet charge type  of  package.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
@@ -174,7 +174,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? OfficeSiteId { get; set; }
 
         /// <summary>
-        /// The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+        /// (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

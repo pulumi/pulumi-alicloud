@@ -131,7 +131,7 @@ export class TransitRouterVpcAttachment extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -154,11 +154,11 @@ export class TransitRouterVpcAttachment extends pulumi.CustomResource {
      */
     declare public readonly orderType: pulumi.Output<string>;
     /**
-     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The ID of the region where the VPC is deployed.
+     * (String) The ID of the region where the VPC is deployed.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -168,19 +168,23 @@ export class TransitRouterVpcAttachment extends pulumi.CustomResource {
      */
     declare public readonly resourceType: pulumi.Output<string>;
     /**
-     * Whether to enabled route table association. **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+     * Whether to enabled route table association.
+     *
+     * > **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
      *
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      */
     declare public readonly routeTableAssociationEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * Whether to enabled route table propagation. **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+     * Whether to enabled route table propagation.
+     *
+     * > **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
      *
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      */
     declare public readonly routeTablePropagationEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * Status.
+     * (String) Status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -189,15 +193,15 @@ export class TransitRouterVpcAttachment extends pulumi.CustomResource {
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The description of the VPC connection.
-     * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+     * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      */
     declare public readonly transitRouterAttachmentDescription: pulumi.Output<string | undefined>;
     /**
-     * The ID of the VPC connection.
+     * (String) The ID of the VPC connection.
      */
     declare public /*out*/ readonly transitRouterAttachmentId: pulumi.Output<string>;
     /**
-     * Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+     * Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
      */
@@ -208,7 +212,7 @@ export class TransitRouterVpcAttachment extends pulumi.CustomResource {
     declare public readonly transitRouterId: pulumi.Output<string>;
     /**
      * The name of the VPC connection.
-     * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
+     * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
      */
     declare public readonly transitRouterVpcAttachmentName: pulumi.Output<string>;
     /**
@@ -318,7 +322,7 @@ export interface TransitRouterVpcAttachmentState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -341,11 +345,11 @@ export interface TransitRouterVpcAttachmentState {
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
-     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region where the VPC is deployed.
+     * (String) The ID of the region where the VPC is deployed.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -355,19 +359,23 @@ export interface TransitRouterVpcAttachmentState {
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enabled route table association. **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+     * Whether to enabled route table association.
+     *
+     * > **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
      *
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      */
     routeTableAssociationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enabled route table propagation. **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+     * Whether to enabled route table propagation.
+     *
+     * > **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
      *
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      */
     routeTablePropagationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Status.
+     * (String) Status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -376,15 +384,15 @@ export interface TransitRouterVpcAttachmentState {
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The description of the VPC connection.
-     * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+     * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      */
     transitRouterAttachmentDescription?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC connection.
+     * (String) The ID of the VPC connection.
      */
     transitRouterAttachmentId?: pulumi.Input<string | undefined>;
     /**
-     * Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+     * Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
      */
@@ -395,7 +403,7 @@ export interface TransitRouterVpcAttachmentState {
     transitRouterId?: pulumi.Input<string | undefined>;
     /**
      * The name of the VPC connection.
-     * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
+     * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
      */
     transitRouterVpcAttachmentName?: pulumi.Input<string | undefined>;
     /**
@@ -452,7 +460,7 @@ export interface TransitRouterVpcAttachmentArgs {
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
-     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -462,13 +470,17 @@ export interface TransitRouterVpcAttachmentArgs {
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enabled route table association. **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+     * Whether to enabled route table association.
+     *
+     * > **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
      *
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      */
     routeTableAssociationEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enabled route table propagation. **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+     * Whether to enabled route table propagation.
+     *
+     * > **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
      *
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      */
@@ -479,11 +491,11 @@ export interface TransitRouterVpcAttachmentArgs {
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The description of the VPC connection.
-     * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+     * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      */
     transitRouterAttachmentDescription?: pulumi.Input<string | undefined>;
     /**
-     * Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+     * Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
      */
@@ -494,7 +506,7 @@ export interface TransitRouterVpcAttachmentArgs {
     transitRouterId?: pulumi.Input<string | undefined>;
     /**
      * The name of the VPC connection.
-     * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
+     * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
      */
     transitRouterVpcAttachmentName?: pulumi.Input<string | undefined>;
     /**

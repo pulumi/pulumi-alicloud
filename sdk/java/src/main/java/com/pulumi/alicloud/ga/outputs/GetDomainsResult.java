@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDomainsResult {
     /**
-     * @return The ID of the global acceleration instance.
+     * @return (String) The ID of the global acceleration instance.
      * 
      */
     private @Nullable String acceleratorId;
     /**
-     * @return The accelerated domain name to be added.
+     * @return (String) The accelerated domain name to be added.
      * 
      */
     private @Nullable String domain;
     /**
-     * @return A list of Domain Entries. Each element contains the following attributes:
+     * @return A list of Domain Entries.
      * 
      */
     private List<GetDomainsDomain> domains;
@@ -40,28 +40,28 @@ public final class GetDomainsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private @Nullable String status;
 
     private GetDomainsResult() {}
     /**
-     * @return The ID of the global acceleration instance.
+     * @return (String) The ID of the global acceleration instance.
      * 
      */
     public Optional<String> acceleratorId() {
         return Optional.ofNullable(this.acceleratorId);
     }
     /**
-     * @return The accelerated domain name to be added.
+     * @return (String) The accelerated domain name to be added.
      * 
      */
     public Optional<String> domain() {
         return Optional.ofNullable(this.domain);
     }
     /**
-     * @return A list of Domain Entries. Each element contains the following attributes:
+     * @return A list of Domain Entries.
      * 
      */
     public List<GetDomainsDomain> domains() {
@@ -87,7 +87,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<String> status() {

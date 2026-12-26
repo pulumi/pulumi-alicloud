@@ -16,14 +16,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     public static final GatewaySlbListArgs Empty = new GatewaySlbListArgs();
 
     /**
-     * The associate id.
+     * (String) The associate id.
      * 
      */
     @Import(name="associateId")
     private @Nullable Output<String> associateId;
 
     /**
-     * @return The associate id.
+     * @return (String) The associate id.
      * 
      */
     public Optional<Output<String>> associateId() {
@@ -31,14 +31,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The Mode of the gateway slb.
+     * (String) The Mode of the gateway slb.
      * 
      */
     @Import(name="gatewaySlbMode")
     private @Nullable Output<String> gatewaySlbMode;
 
     /**
-     * @return The Mode of the gateway slb.
+     * @return (String) The Mode of the gateway slb.
      * 
      */
     public Optional<Output<String>> gatewaySlbMode() {
@@ -46,14 +46,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The Status of the gateway slb.
+     * (String) The Status of the gateway slb.
      * 
      */
     @Import(name="gatewaySlbStatus")
     private @Nullable Output<String> gatewaySlbStatus;
 
     /**
-     * @return The Status of the gateway slb.
+     * @return (String) The Status of the gateway slb.
      * 
      */
     public Optional<Output<String>> gatewaySlbStatus() {
@@ -61,14 +61,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The creation time of the gateway slb.
+     * (String) The creation time of the gateway slb.
      * 
      */
     @Import(name="gmtCreate")
     private @Nullable Output<String> gmtCreate;
 
     /**
-     * @return The creation time of the gateway slb.
+     * @return (String) The creation time of the gateway slb.
      * 
      */
     public Optional<Output<String>> gmtCreate() {
@@ -76,14 +76,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the gateway slb.
+     * (String) The ID of the gateway slb.
      * 
      */
     @Import(name="slbId")
     private @Nullable Output<String> slbId;
 
     /**
-     * @return The ID of the gateway slb.
+     * @return (String) The ID of the gateway slb.
      * 
      */
     public Optional<Output<String>> slbId() {
@@ -91,14 +91,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ip of the gateway slb.
+     * (String) The ip of the gateway slb.
      * 
      */
     @Import(name="slbIp")
     private @Nullable Output<String> slbIp;
 
     /**
-     * @return The ip of the gateway slb.
+     * @return (String) The ip of the gateway slb.
      * 
      */
     public Optional<Output<String>> slbIp() {
@@ -106,14 +106,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The port of the gateway slb.
+     * (String) The port of the gateway slb.
      * 
      */
     @Import(name="slbPort")
     private @Nullable Output<String> slbPort;
 
     /**
-     * @return The port of the gateway slb.
+     * @return (String) The port of the gateway slb.
      * 
      */
     public Optional<Output<String>> slbPort() {
@@ -121,14 +121,14 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The type of the gateway slb.
+     * (String) The type of the gateway slb.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the gateway slb.
+     * @return (String) The type of the gateway slb.
      * 
      */
     public Optional<Output<String>> type() {
@@ -167,7 +167,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param associateId The associate id.
+         * @param associateId (String) The associate id.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param associateId The associate id.
+         * @param associateId (String) The associate id.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param gatewaySlbMode The Mode of the gateway slb.
+         * @param gatewaySlbMode (String) The Mode of the gateway slb.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param gatewaySlbMode The Mode of the gateway slb.
+         * @param gatewaySlbMode (String) The Mode of the gateway slb.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param gatewaySlbStatus The Status of the gateway slb.
+         * @param gatewaySlbStatus (String) The Status of the gateway slb.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param gatewaySlbStatus The Status of the gateway slb.
+         * @param gatewaySlbStatus (String) The Status of the gateway slb.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param gmtCreate The creation time of the gateway slb.
+         * @param gmtCreate (String) The creation time of the gateway slb.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param gmtCreate The creation time of the gateway slb.
+         * @param gmtCreate (String) The creation time of the gateway slb.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbId The ID of the gateway slb.
+         * @param slbId (String) The ID of the gateway slb.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbId The ID of the gateway slb.
+         * @param slbId (String) The ID of the gateway slb.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbIp The ip of the gateway slb.
+         * @param slbIp (String) The ip of the gateway slb.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbIp The ip of the gateway slb.
+         * @param slbIp (String) The ip of the gateway slb.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbPort The port of the gateway slb.
+         * @param slbPort (String) The port of the gateway slb.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slbPort The port of the gateway slb.
+         * @param slbPort (String) The port of the gateway slb.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The type of the gateway slb.
+         * @param type (String) The type of the gateway slb.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class GatewaySlbListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The type of the gateway slb.
+         * @param type (String) The type of the gateway slb.
          * 
          * @return builder
          * 

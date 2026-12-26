@@ -14,7 +14,9 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class OtsBackupPlanOtsDetail
     {
         /// <summary>
-        /// The names of the destination tables in the Tablestore instance. **Note:** Required while SourceType equals `OTS_TABLE`.
+        /// The names of the destination tables in the Tablestore instance.
+        /// 
+        /// &gt; **NOTE:** Required while SourceType equals `OTS_TABLE`.
         /// </summary>
         public readonly ImmutableArray<string> TableNames;
 

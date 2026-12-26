@@ -96,7 +96,11 @@ export interface GetScalingRulesArgs {
      */
     scalingGroupId?: string;
     /**
-     * Type of scaling rule.
+     * The type of the scaling rule. Supported values:
+     * - `SimpleScalingRule`: Simple scaling rule.
+     * - `TargetTrackingScalingRule`: Target tracking scaling rule.
+     * - `StepScalingRule`: Step scaling rule.
+     * - `PredictiveScalingRule`: Predictive scaling rule.
      */
     type?: string;
 }
@@ -110,25 +114,25 @@ export interface GetScalingRulesResult {
      */
     readonly id: string;
     /**
-     * A list of scaling rule ids.
+     * (List) A list of scaling rule ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of scaling rule names.
+     * (List) A list of scaling rule names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of scaling rules. Each element contains the following attributes:
+     * A list of scaling rules.
      */
     readonly rules: outputs.ess.GetScalingRulesRule[];
     /**
-     * ID of the scaling group.
+     * (String) ID of the scaling group.
      */
     readonly scalingGroupId?: string;
     /**
-     * Type of the scaling rule.
+     * (String) Type of the scaling rule.
      */
     readonly type?: string;
 }
@@ -222,7 +226,11 @@ export interface GetScalingRulesOutputArgs {
      */
     scalingGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Type of scaling rule.
+     * The type of the scaling rule. Supported values:
+     * - `SimpleScalingRule`: Simple scaling rule.
+     * - `TargetTrackingScalingRule`: Target tracking scaling rule.
+     * - `StepScalingRule`: Step scaling rule.
+     * - `PredictiveScalingRule`: Predictive scaling rule.
      */
     type?: pulumi.Input<string | undefined>;
 }

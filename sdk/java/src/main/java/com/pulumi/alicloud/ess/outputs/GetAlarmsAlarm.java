@@ -15,62 +15,62 @@ import java.util.Objects;
 @CustomType
 public final class GetAlarmsAlarm {
     /**
-     * @return The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
+     * @return (Set) The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
      * 
      */
     private List<String> alarmActions;
     /**
-     * @return Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
+     * @return (Int) Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
      * 
      */
     private Integer cloudMonitorGroupId;
     /**
-     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
+     * @return (String) The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
      * 
      */
     private String comparisonOperator;
     /**
-     * @return The description for the alarm.
+     * @return (String) The description for the alarm.
      * 
      */
     private String description;
     /**
-     * @return The dimension map for the alarm&#39;s associated metric.
+     * @return (Map) The dimension map for the alarm&#39;s associated metric.
      * 
      */
     private Map<String,String> dimensions;
     /**
-     * @return Whether to enable specific ess alarm.
+     * @return (Bool) Whether to enable specific ess alarm.
      * 
      */
     private Boolean enable;
     /**
-     * @return The number of times that needs to satisfies comparison condition before transition into ALARM state.
+     * @return (Int) The number of times that needs to satisfies comparison condition before transition into ALARM state.
      * 
      */
     private Integer evaluationCount;
     /**
-     * @return The id of alarm.
+     * @return (String) The id of alarm.
      * 
      */
     private String id;
     /**
-     * @return The name for the alarm&#39;s associated metric.
+     * @return (String) The name for the alarm&#39;s associated metric.
      * 
      */
     private String metricName;
     /**
-     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     private String metricType;
     /**
-     * @return The name for ess alarm.
+     * @return (String) The name for ess alarm.
      * 
      */
     private String name;
     /**
-     * @return The period in seconds over which the specified statistic is applied.
+     * @return (Int) The period in seconds over which the specified statistic is applied.
      * 
      */
     private Integer period;
@@ -80,101 +80,101 @@ public final class GetAlarmsAlarm {
      */
     private String scalingGroupId;
     /**
-     * @return The state of alarm task.
+     * @return (String) The state of alarm task.
      * 
      */
     private String state;
     /**
-     * @return The statistic to apply to the alarm&#39;s associated metric.
+     * @return (String) The statistic to apply to the alarm&#39;s associated metric.
      * 
      */
     private String statistics;
     /**
-     * @return The value against which the specified statistics is compared.
+     * @return (String) The value against which the specified statistics is compared.
      * 
      */
     private String threshold;
 
     private GetAlarmsAlarm() {}
     /**
-     * @return The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
+     * @return (Set) The list of actions to execute when this alarm transition into an ALARM state. Each action is specified as ess scaling rule ari.
      * 
      */
     public List<String> alarmActions() {
         return this.alarmActions;
     }
     /**
-     * @return Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
+     * @return (Int) Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
      * 
      */
     public Integer cloudMonitorGroupId() {
         return this.cloudMonitorGroupId;
     }
     /**
-     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
+     * @return (String) The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand.
      * 
      */
     public String comparisonOperator() {
         return this.comparisonOperator;
     }
     /**
-     * @return The description for the alarm.
+     * @return (String) The description for the alarm.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The dimension map for the alarm&#39;s associated metric.
+     * @return (Map) The dimension map for the alarm&#39;s associated metric.
      * 
      */
     public Map<String,String> dimensions() {
         return this.dimensions;
     }
     /**
-     * @return Whether to enable specific ess alarm.
+     * @return (Bool) Whether to enable specific ess alarm.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return The number of times that needs to satisfies comparison condition before transition into ALARM state.
+     * @return (Int) The number of times that needs to satisfies comparison condition before transition into ALARM state.
      * 
      */
     public Integer evaluationCount() {
         return this.evaluationCount;
     }
     /**
-     * @return The id of alarm.
+     * @return (String) The id of alarm.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name for the alarm&#39;s associated metric.
+     * @return (String) The name for the alarm&#39;s associated metric.
      * 
      */
     public String metricName() {
         return this.metricName;
     }
     /**
-     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     public String metricType() {
         return this.metricType;
     }
     /**
-     * @return The name for ess alarm.
+     * @return (String) The name for ess alarm.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The period in seconds over which the specified statistic is applied.
+     * @return (Int) The period in seconds over which the specified statistic is applied.
      * 
      */
     public Integer period() {
@@ -188,21 +188,21 @@ public final class GetAlarmsAlarm {
         return this.scalingGroupId;
     }
     /**
-     * @return The state of alarm task.
+     * @return (String) The state of alarm task.
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return The statistic to apply to the alarm&#39;s associated metric.
+     * @return (String) The statistic to apply to the alarm&#39;s associated metric.
      * 
      */
     public String statistics() {
         return this.statistics;
     }
     /**
-     * @return The value against which the specified statistics is compared.
+     * @return (String) The value against which the specified statistics is compared.
      * 
      */
     public String threshold() {

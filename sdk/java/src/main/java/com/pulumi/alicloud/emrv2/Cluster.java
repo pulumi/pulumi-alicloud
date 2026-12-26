@@ -288,14 +288,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.clusterName;
     }
     /**
-     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+     * EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
      * 
      */
     @Export(name="clusterType", refs={String.class}, tree="[0]")
     private Output<String> clusterType;
 
     /**
-     * @return EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console.
+     * @return EMR Cluster Type, e.g. DATALAKE, OLAP, DATAFLOW, DATASERVING, CUSTOM etc. You can find all valid EMR cluster type in emr web console. Valid values: `DATALAKE`, `OLAP`, `DATAFLOW`, `DATASERVING`, `CUSTOM`.
      * 
      */
     public Output<String> clusterType() {
@@ -316,14 +316,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deletionProtection);
     }
     /**
-     * The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+     * The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
      * 
      */
     @Export(name="deployMode", refs={String.class}, tree="[0]")
     private Output<String> deployMode;
 
     /**
-     * @return The deploy mode of EMR cluster. Supported value: NORMAL or HA.
+     * @return The deploy mode of EMR cluster. Supported value: NORMAL or HA. Valid values: `NORMAL`, `HA`.
      * 
      */
     public Output<String> deployMode() {
@@ -358,28 +358,36 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.nodeAttributes;
     }
     /**
-     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+     * Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+     * 
+     * &gt; **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
      * 
      */
     @Export(name="nodeGroups", refs={List.class,ClusterNodeGroup.class}, tree="[0,1]")
     private Output<List<ClusterNodeGroup>> nodeGroups;
 
     /**
-     * @return Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below. **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
+     * @return Groups of node, You can specify MASTER as a group, CORE as a group (just like the above example). See `nodeGroups` below.
+     * 
+     * &gt; **NOTE:** Since version 1.227.0, the type of `nodeGroups` changed from Set to List.
      * 
      */
     public Output<List<ClusterNodeGroup>> nodeGroups() {
         return this.nodeGroups;
     }
     /**
-     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+     * Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `paymentType` can be modified.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. **NOTE:** From version 1.227.0, `paymentType` can be modified.
+     * @return Payment Type for this cluster. Supported value: PayAsYouGo or Subscription. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `paymentType` can be modified.
      * 
      */
     public Output<String> paymentType() {
@@ -414,14 +422,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+     * The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
      * 
      */
     @Export(name="securityMode", refs={String.class}, tree="[0]")
     private Output<String> securityMode;
 
     /**
-     * @return The security mode of EMR cluster. Supported value: NORMAL or KERBEROS.
+     * @return The security mode of EMR cluster. Supported value: NORMAL or KERBEROS. Valid values: `NORMAL`, `KERBEROS`.
      * 
      */
     public Output<String> securityMode() {

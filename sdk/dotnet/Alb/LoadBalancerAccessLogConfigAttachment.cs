@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.Alb
     public partial class LoadBalancerAccessLogConfigAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.Alb
     public sealed class LoadBalancerAccessLogConfigAttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

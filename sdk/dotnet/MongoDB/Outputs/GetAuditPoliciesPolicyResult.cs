@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class GetAuditPoliciesPolicyResult
     {
         /// <summary>
-        /// The status of the log audit feature.
+        /// (String) The status of the log audit feature.
         /// </summary>
         public readonly string AuditStatus;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+        /// (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
         /// </summary>
         public readonly int HotStoragePeriod;
         /// <summary>
-        /// The ID of the Audit Policy.
+        /// (String) The ID of the Audit Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+        /// (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
         /// </summary>
         public readonly string ServiceType;
         /// <summary>
-        /// (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+        /// (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
         /// </summary>
         public readonly int StoragePeriod;
 

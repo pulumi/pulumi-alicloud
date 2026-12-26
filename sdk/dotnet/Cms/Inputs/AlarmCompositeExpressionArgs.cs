@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
     public sealed class AlarmCompositeExpressionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+        /// The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
         /// </summary>
         [Input("expressionListJoin")]
         public Input<string>? ExpressionListJoin { get; set; }

@@ -16,14 +16,14 @@ public final class GetInstanceEnginesPlainArgs extends com.pulumi.resources.Invo
     public static final GetInstanceEnginesPlainArgs Empty = new GetInstanceEnginesPlainArgs();
 
     /**
-     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
      * 
      */
     @Import(name="category")
     private @Nullable String category;
 
     /**
-     * @return DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+     * @return DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
      * 
      */
     public Optional<String> category() {
@@ -31,14 +31,14 @@ public final class GetInstanceEnginesPlainArgs extends com.pulumi.resources.Invo
     }
 
     /**
-     * The DB instance storage space required by the user. Valid values: &#34;cloudSsd&#34;, &#34;localSsd&#34;, &#34;cloudEssd&#34;, &#34;cloudEssd2&#34;, &#34;cloudEssd3&#34;.
+     * The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`.
      * 
      */
     @Import(name="dbInstanceStorageType")
     private @Nullable String dbInstanceStorageType;
 
     /**
-     * @return The DB instance storage space required by the user. Valid values: &#34;cloudSsd&#34;, &#34;localSsd&#34;, &#34;cloudEssd&#34;, &#34;cloudEssd2&#34;, &#34;cloudEssd3&#34;.
+     * @return The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`.
      * 
      */
     public Optional<String> dbInstanceStorageType() {
@@ -46,14 +46,14 @@ public final class GetInstanceEnginesPlainArgs extends com.pulumi.resources.Invo
     }
 
     /**
-     * Database type. Valid values: &#34;MySQL&#34;, &#34;SQLServer&#34;, &#34;PostgreSQL&#34;, &#34;MariaDB&#34;. If not set, it will match all of engines.
+     * Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      * 
      */
     @Import(name="engine")
     private @Nullable String engine;
 
     /**
-     * @return Database type. Valid values: &#34;MySQL&#34;, &#34;SQLServer&#34;, &#34;PostgreSQL&#34;, &#34;MariaDB&#34;. If not set, it will match all of engines.
+     * @return Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
      * 
      */
     public Optional<String> engine() {
@@ -167,7 +167,7 @@ public final class GetInstanceEnginesPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param category DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+         * @param category DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class GetInstanceEnginesPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param dbInstanceStorageType The DB instance storage space required by the user. Valid values: &#34;cloudSsd&#34;, &#34;localSsd&#34;, &#34;cloudEssd&#34;, &#34;cloudEssd2&#34;, &#34;cloudEssd3&#34;.
+         * @param dbInstanceStorageType The DB instance storage space required by the user. Valid values: `cloudSsd`, `localSsd`, `cloudEssd`, `cloudEssd2`, `cloudEssd3`.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class GetInstanceEnginesPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param engine Database type. Valid values: &#34;MySQL&#34;, &#34;SQLServer&#34;, &#34;PostgreSQL&#34;, &#34;MariaDB&#34;. If not set, it will match all of engines.
+         * @param engine Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
          * 
          * @return builder
          * 

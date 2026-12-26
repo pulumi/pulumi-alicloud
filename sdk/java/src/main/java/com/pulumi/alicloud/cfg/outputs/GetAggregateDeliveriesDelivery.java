@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAggregateDeliveriesDelivery {
     /**
-     * @return The Aliyun User Id.
+     * @return (String) The Aliyun User Id.
      * 
      */
     private String accountId;
@@ -23,62 +23,62 @@ public final class GetAggregateDeliveriesDelivery {
      */
     private String aggregatorId;
     /**
-     * @return Open or close delivery configuration change history.
+     * @return (Bool) Open or close delivery configuration change history.
      * 
      */
     private Boolean configurationItemChangeNotification;
     /**
-     * @return Open or close timed snapshot of shipping resources.
+     * @return (Bool) Open or close timed snapshot of shipping resources.
      * 
      */
     private Boolean configurationSnapshot;
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
      * 
      */
     private String deliveryChannelAssumeRoleArn;
     /**
-     * @return The rule attached to the delivery method.
+     * @return (String) The rule attached to the delivery method.
      * 
      */
     private String deliveryChannelCondition;
     /**
-     * @return The ID of the delivery method.
+     * @return (String) The ID of the delivery method.
      * 
      */
     private String deliveryChannelId;
     /**
-     * @return The name of the delivery method.
+     * @return (String) The name of the delivery method.
      * 
      */
     private String deliveryChannelName;
     /**
-     * @return The ARN of the delivery destination.
+     * @return (String) The ARN of the delivery destination.
      * 
      */
     private String deliveryChannelTargetArn;
     /**
-     * @return The type of the delivery method.
+     * @return (String) The type of the delivery method.
      * 
      */
     private String deliveryChannelType;
     /**
-     * @return The description of the delivery method.
+     * @return (String) The description of the delivery method.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Aggregate Delivery.
+     * @return (String) The ID of the Aggregate Delivery.
      * 
      */
     private String id;
     /**
-     * @return Open or close non-compliance events of delivery resources.
+     * @return (Bool) Open or close non-compliance events of delivery resources.
      * 
      */
     private Boolean nonCompliantNotification;
     /**
-     * @return The oss ARN of the delivery channel when the value data oversized limit.
+     * @return (String) The oss ARN of the delivery channel when the value data oversized limit.
      * 
      */
     private String oversizedDataOssTargetArn;
@@ -90,7 +90,7 @@ public final class GetAggregateDeliveriesDelivery {
 
     private GetAggregateDeliveriesDelivery() {}
     /**
-     * @return The Aliyun User Id.
+     * @return (String) The Aliyun User Id.
      * 
      */
     public String accountId() {
@@ -104,84 +104,84 @@ public final class GetAggregateDeliveriesDelivery {
         return this.aggregatorId;
     }
     /**
-     * @return Open or close delivery configuration change history.
+     * @return (Bool) Open or close delivery configuration change history.
      * 
      */
     public Boolean configurationItemChangeNotification() {
         return this.configurationItemChangeNotification;
     }
     /**
-     * @return Open or close timed snapshot of shipping resources.
+     * @return (Bool) Open or close timed snapshot of shipping resources.
      * 
      */
     public Boolean configurationSnapshot() {
         return this.configurationSnapshot;
     }
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
      * 
      */
     public String deliveryChannelAssumeRoleArn() {
         return this.deliveryChannelAssumeRoleArn;
     }
     /**
-     * @return The rule attached to the delivery method.
+     * @return (String) The rule attached to the delivery method.
      * 
      */
     public String deliveryChannelCondition() {
         return this.deliveryChannelCondition;
     }
     /**
-     * @return The ID of the delivery method.
+     * @return (String) The ID of the delivery method.
      * 
      */
     public String deliveryChannelId() {
         return this.deliveryChannelId;
     }
     /**
-     * @return The name of the delivery method.
+     * @return (String) The name of the delivery method.
      * 
      */
     public String deliveryChannelName() {
         return this.deliveryChannelName;
     }
     /**
-     * @return The ARN of the delivery destination.
+     * @return (String) The ARN of the delivery destination.
      * 
      */
     public String deliveryChannelTargetArn() {
         return this.deliveryChannelTargetArn;
     }
     /**
-     * @return The type of the delivery method.
+     * @return (String) The type of the delivery method.
      * 
      */
     public String deliveryChannelType() {
         return this.deliveryChannelType;
     }
     /**
-     * @return The description of the delivery method.
+     * @return (String) The description of the delivery method.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Aggregate Delivery.
+     * @return (String) The ID of the Aggregate Delivery.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Open or close non-compliance events of delivery resources.
+     * @return (Bool) Open or close non-compliance events of delivery resources.
      * 
      */
     public Boolean nonCompliantNotification() {
         return this.nonCompliantNotification;
     }
     /**
-     * @return The oss ARN of the delivery channel when the value data oversized limit.
+     * @return (String) The oss ARN of the delivery channel when the value data oversized limit.
      * 
      */
     public String oversizedDataOssTargetArn() {

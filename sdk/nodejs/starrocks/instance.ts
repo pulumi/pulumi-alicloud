@@ -152,7 +152,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly clusterZoneId: pulumi.Output<string>;
     /**
-     * The creation time of the instance.
+     * (String) The creation time of the instance.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -207,7 +207,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly promotionOptionNo: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -222,7 +222,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly runMode: pulumi.Output<string>;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -358,7 +358,7 @@ export interface InstanceState {
      */
     clusterZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the instance.
+     * (String) The creation time of the instance.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -413,7 +413,7 @@ export interface InstanceState {
      */
     promotionOptionNo?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -428,7 +428,7 @@ export interface InstanceState {
      */
     runMode?: pulumi.Input<string | undefined>;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**

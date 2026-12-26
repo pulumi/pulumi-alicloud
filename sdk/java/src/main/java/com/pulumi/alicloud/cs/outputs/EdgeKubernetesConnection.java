@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EdgeKubernetesConnection {
     /**
-     * @return API Server Internet endpoint.
+     * @return (String) API Server Internet endpoint.
      * 
      */
     private @Nullable String apiServerInternet;
     /**
-     * @return API Server Intranet endpoint.
+     * @return (String) API Server Intranet endpoint.
      * 
      */
     private @Nullable String apiServerIntranet;
     /**
-     * @return Master node SSH IP address.
+     * @return (String) Master node SSH IP address.
      * 
      */
     private @Nullable String masterPublicIp;
     /**
-     * @return Service Access Domain.
+     * @return (String) Service Access Domain.
      * 
      */
     private @Nullable String serviceDomain;
 
     private EdgeKubernetesConnection() {}
     /**
-     * @return API Server Internet endpoint.
+     * @return (String) API Server Internet endpoint.
      * 
      */
     public Optional<String> apiServerInternet() {
         return Optional.ofNullable(this.apiServerInternet);
     }
     /**
-     * @return API Server Intranet endpoint.
+     * @return (String) API Server Intranet endpoint.
      * 
      */
     public Optional<String> apiServerIntranet() {
         return Optional.ofNullable(this.apiServerIntranet);
     }
     /**
-     * @return Master node SSH IP address.
+     * @return (String) Master node SSH IP address.
      * 
      */
     public Optional<String> masterPublicIp() {
         return Optional.ofNullable(this.masterPublicIp);
     }
     /**
-     * @return Service Access Domain.
+     * @return (String) Service Access Domain.
      * 
      */
     public Optional<String> serviceDomain() {

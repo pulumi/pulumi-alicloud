@@ -18,14 +18,14 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
     public static final AggTaskGroupState Empty = new AggTaskGroupState();
 
     /**
-     * The configuration of the aggregation task group.
+     * The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      * 
      */
     @Import(name="aggTaskGroupConfig")
     private @Nullable Output<String> aggTaskGroupConfig;
 
     /**
-     * @return The configuration of the aggregation task group.
+     * @return The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
      * 
      */
     public Optional<Output<String>> aggTaskGroupConfig() {
@@ -33,14 +33,16 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the aggregation task group configuration.
+     * The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      * 
      */
     @Import(name="aggTaskGroupConfigType")
     private @Nullable Output<String> aggTaskGroupConfigType;
 
     /**
-     * @return The type of the aggregation task group configuration.
+     * @return The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+     * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
      * 
      */
     public Optional<Output<String>> aggTaskGroupConfigType() {
@@ -48,14 +50,14 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the aggregation task group.
+     * (String) The ID of the aggregation task group.
      * 
      */
     @Import(name="aggTaskGroupId")
     private @Nullable Output<String> aggTaskGroupId;
 
     /**
-     * @return The ID of the aggregation task group.
+     * @return (String) The ID of the aggregation task group.
      * 
      */
     public Optional<Output<String>> aggTaskGroupId() {
@@ -183,14 +185,14 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -329,7 +331,7 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfig The configuration of the aggregation task group.
+         * @param aggTaskGroupConfig The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
          * 
          * @return builder
          * 
@@ -340,7 +342,7 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfig The configuration of the aggregation task group.
+         * @param aggTaskGroupConfig The configuration of the aggregation task group, in YAML. It contains a `groups` list; each group has a `name`, an `interval` (for example `60s`) and a `rules` list, and each rule has a `record` (the name of the aggregated metric, for example `node_namespace_pod:kube_pod_info:`) and an `expr` (the Prometheus expression that produces it).
          * 
          * @return builder
          * 
@@ -350,7 +352,8 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfigType The type of the aggregation task group configuration.
+         * @param aggTaskGroupConfigType The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+         * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
          * 
          * @return builder
          * 
@@ -361,7 +364,8 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupConfigType The type of the aggregation task group configuration.
+         * @param aggTaskGroupConfigType The type of the aggregation task group configuration. Default value: `RecordingRuleYaml`. Supported values:
+         * - `RecordingRuleYaml`: Open source Prometheus RecordingRule format.
          * 
          * @return builder
          * 
@@ -371,7 +375,7 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupId The ID of the aggregation task group.
+         * @param aggTaskGroupId (String) The ID of the aggregation task group.
          * 
          * @return builder
          * 
@@ -382,7 +386,7 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggTaskGroupId The ID of the aggregation task group.
+         * @param aggTaskGroupId (String) The ID of the aggregation task group.
          * 
          * @return builder
          * 
@@ -560,7 +564,7 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -571,7 +575,7 @@ public final class AggTaskGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 

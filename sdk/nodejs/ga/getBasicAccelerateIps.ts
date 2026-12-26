@@ -63,7 +63,7 @@ export interface GetBasicAccelerateIpsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+     * The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
      */
     status?: string;
 }
@@ -73,11 +73,11 @@ export interface GetBasicAccelerateIpsArgs {
  */
 export interface GetBasicAccelerateIpsResult {
     /**
-     * The address of the Basic Accelerate IP.
+     * (String) The address of the Basic Accelerate IP.
      */
     readonly accelerateIpAddress?: string;
     /**
-     * The id of the Basic Accelerate IP.
+     * (String) The id of the Basic Accelerate IP.
      */
     readonly accelerateIpId?: string;
     /**
@@ -86,16 +86,16 @@ export interface GetBasicAccelerateIpsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the Basic Ip Set.
+     * (String) The ID of the Basic Ip Set.
      */
     readonly ipSetId: string;
     /**
-     * A list of Global Accelerator Basic Accelerate IPs. Each element contains the following attributes:
+     * A list of Global Accelerator Basic Accelerate IPs.
      */
     readonly ips: outputs.ga.GetBasicAccelerateIpsIp[];
     readonly outputFile?: string;
     /**
-     * The status of the Basic Accelerate IP instance.
+     * (String) The status of the Basic Accelerate IP instance.
      */
     readonly status?: string;
 }
@@ -156,7 +156,7 @@ export interface GetBasicAccelerateIpsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+     * The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
      */
     status?: pulumi.Input<string | undefined>;
 }

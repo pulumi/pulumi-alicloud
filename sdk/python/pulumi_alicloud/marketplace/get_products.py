@@ -69,7 +69,7 @@ class GetProductsResult:
     @pulumi.getter(name="categoryId")
     def category_id(self) -> Optional[_builtins.str]:
         """
-        The category id of the product.
+        (Int) The category id of the product.
         """
         return pulumi.get(self, "category_id")
 
@@ -85,7 +85,7 @@ class GetProductsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of product codes.
+        (List) A list of product codes.
         """
         return pulumi.get(self, "ids")
 
@@ -108,7 +108,7 @@ class GetProductsResult:
     @pulumi.getter
     def products(self) -> Sequence['outputs.GetProductsProductResult']:
         """
-        A list of products. Each element contains the following attributes:
+        A list of products.
         """
         return pulumi.get(self, "products")
 
@@ -126,7 +126,7 @@ class GetProductsResult:
     @pulumi.getter(name="suggestedPrice")
     def suggested_price(self) -> Optional[_builtins.float]:
         """
-        The suggested price of the product.
+        (String) The suggested price of the product.
         """
         return pulumi.get(self, "suggested_price")
 
@@ -134,7 +134,7 @@ class GetProductsResult:
     @pulumi.getter(name="supplierId")
     def supplier_id(self) -> Optional[_builtins.str]:
         """
-        The supplier id of the product.
+        (Int) The supplier id of the product.
         """
         return pulumi.get(self, "supplier_id")
 
@@ -178,7 +178,7 @@ def get_products(category_id: Optional[_builtins.str] = None,
     """
     This data source provides the Market product items of Alibaba Cloud.
 
-    > **NOTE:** Available in 1.64.0+
+    > **NOTE:** Available since v1.64.0+.
 
     ## Example Usage
 
@@ -246,7 +246,7 @@ def get_products_output(category_id: pulumi.Input[Optional[_builtins.str]] = Non
     """
     This data source provides the Market product items of Alibaba Cloud.
 
-    > **NOTE:** Available in 1.64.0+
+    > **NOTE:** Available since v1.64.0+.
 
     ## Example Usage
 

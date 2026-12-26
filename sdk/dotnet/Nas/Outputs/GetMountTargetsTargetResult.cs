@@ -18,15 +18,24 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string AccessGroupName;
         /// <summary>
-        /// ID of the MountTargetDomain.
+        /// (String) DualStackMountTargetDomain of The MountTarget, which is only available when the `IpVersion` is `DualStack`.
+        /// </summary>
+        public readonly string DualStackMountTargetDomain;
+        /// <summary>
+        /// (String) ID of the MountTargetDomain.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) IPVersion of The MountTarget. Valid values: `IPv4` and `DualStack`.
+        /// </summary>
+        public readonly string IpVersion;
         /// <summary>
         /// Field `MountTargetDomain` has been deprecated from provider version 1.53.0. New field `Ids` replaces it.
         /// </summary>
         public readonly string MountTargetDomain;
         /// <summary>
-        /// Filter results by a specific NetworkType.
+        /// Filter results by a specific network type. Supported values:
+        /// - `Vpc`: Virtual Private Cloud.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
@@ -50,7 +59,11 @@ namespace Pulumi.AliCloud.Nas.Outputs
         private GetMountTargetsTargetResult(
             string accessGroupName,
 
+            string dualStackMountTargetDomain,
+
             string id,
+
+            string ipVersion,
 
             string mountTargetDomain,
 
@@ -65,7 +78,9 @@ namespace Pulumi.AliCloud.Nas.Outputs
             string vswitchId)
         {
             AccessGroupName = accessGroupName;
+            DualStackMountTargetDomain = dualStackMountTargetDomain;
             Id = id;
+            IpVersion = ipVersion;
             MountTargetDomain = mountTargetDomain;
             NetworkType = networkType;
             Status = status;

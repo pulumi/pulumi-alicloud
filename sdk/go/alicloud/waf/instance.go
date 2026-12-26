@@ -92,29 +92,29 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+	// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
 	BigScreen pulumi.StringOutput `pulumi:"bigScreen"`
 	// Specify the number of exclusive WAF IP addresses.
 	ExclusiveIpPackage pulumi.StringOutput `pulumi:"exclusiveIpPackage"`
-	// The extra bandwidth. Unit: Mbit/s.
+	// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
 	ExtBandwidth pulumi.StringOutput `pulumi:"extBandwidth"`
 	// The number of extra domains.
 	ExtDomainPackage pulumi.StringOutput `pulumi:"extDomainPackage"`
-	// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+	// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
 	LogStorage pulumi.StringOutput `pulumi:"logStorage"`
-	// Log storage period. Unit: day. Valid values: [180, 360].
+	// Log storage period. Unit: day. Valid values: `180`, `360`.
 	LogTime pulumi.StringOutput `pulumi:"logTime"`
-	// Type of configuration change. Valid value: Upgrade.
+	// Type of configuration change. Valid value: `Upgrade`.
 	ModifyType pulumi.StringPtrOutput `pulumi:"modifyType"`
 	// Subscription plan:
-	// * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-	// * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+	// * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+	// * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
 	// * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
 	// * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
 	PackageCode pulumi.StringOutput `pulumi:"packageCode"`
 	// Service time of Web Application Firewall.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// Specify whether professional service is supported. Valid values: ["true", "false"]
+	// Specify whether professional service is supported. Valid values: `true`, `false`
 	PrefessionalService pulumi.StringOutput `pulumi:"prefessionalService"`
 	// The instance region ID.
 	Region pulumi.StringPtrOutput `pulumi:"region"`
@@ -122,15 +122,15 @@ type Instance struct {
 	RenewPeriod pulumi.IntPtrOutput `pulumi:"renewPeriod"`
 	// Renewal status of WAF service. Valid values:
 	// * AutoRenewal: The service time of WAF is renewed automatically.
-	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
 	RenewalStatus pulumi.StringPtrOutput `pulumi:"renewalStatus"`
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
-	// The status of the instance.
+	// (Int) The status of the instance.
 	Status pulumi.IntOutput `pulumi:"status"`
-	// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+	// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
 	SubscriptionType pulumi.StringOutput `pulumi:"subscriptionType"`
-	// Specify whether Log service is supported. Valid values: ["true", "false"]
+	// Specify whether Log service is supported. Valid values: `true`, `false`
 	WafLog pulumi.StringOutput `pulumi:"wafLog"`
 }
 
@@ -194,29 +194,29 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+	// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
 	BigScreen *string `pulumi:"bigScreen"`
 	// Specify the number of exclusive WAF IP addresses.
 	ExclusiveIpPackage *string `pulumi:"exclusiveIpPackage"`
-	// The extra bandwidth. Unit: Mbit/s.
+	// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
 	ExtBandwidth *string `pulumi:"extBandwidth"`
 	// The number of extra domains.
 	ExtDomainPackage *string `pulumi:"extDomainPackage"`
-	// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+	// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
 	LogStorage *string `pulumi:"logStorage"`
-	// Log storage period. Unit: day. Valid values: [180, 360].
+	// Log storage period. Unit: day. Valid values: `180`, `360`.
 	LogTime *string `pulumi:"logTime"`
-	// Type of configuration change. Valid value: Upgrade.
+	// Type of configuration change. Valid value: `Upgrade`.
 	ModifyType *string `pulumi:"modifyType"`
 	// Subscription plan:
-	// * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-	// * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+	// * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+	// * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
 	// * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
 	// * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
 	PackageCode *string `pulumi:"packageCode"`
 	// Service time of Web Application Firewall.
 	Period *int `pulumi:"period"`
-	// Specify whether professional service is supported. Valid values: ["true", "false"]
+	// Specify whether professional service is supported. Valid values: `true`, `false`
 	PrefessionalService *string `pulumi:"prefessionalService"`
 	// The instance region ID.
 	Region *string `pulumi:"region"`
@@ -224,42 +224,42 @@ type instanceState struct {
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Renewal status of WAF service. Valid values:
 	// * AutoRenewal: The service time of WAF is renewed automatically.
-	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the instance.
+	// (Int) The status of the instance.
 	Status *int `pulumi:"status"`
-	// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+	// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
 	SubscriptionType *string `pulumi:"subscriptionType"`
-	// Specify whether Log service is supported. Valid values: ["true", "false"]
+	// Specify whether Log service is supported. Valid values: `true`, `false`
 	WafLog *string `pulumi:"wafLog"`
 }
 
 type InstanceState struct {
-	// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+	// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
 	BigScreen pulumi.StringPtrInput
 	// Specify the number of exclusive WAF IP addresses.
 	ExclusiveIpPackage pulumi.StringPtrInput
-	// The extra bandwidth. Unit: Mbit/s.
+	// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
 	ExtBandwidth pulumi.StringPtrInput
 	// The number of extra domains.
 	ExtDomainPackage pulumi.StringPtrInput
-	// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+	// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
 	LogStorage pulumi.StringPtrInput
-	// Log storage period. Unit: day. Valid values: [180, 360].
+	// Log storage period. Unit: day. Valid values: `180`, `360`.
 	LogTime pulumi.StringPtrInput
-	// Type of configuration change. Valid value: Upgrade.
+	// Type of configuration change. Valid value: `Upgrade`.
 	ModifyType pulumi.StringPtrInput
 	// Subscription plan:
-	// * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-	// * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+	// * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+	// * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
 	// * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
 	// * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
 	PackageCode pulumi.StringPtrInput
 	// Service time of Web Application Firewall.
 	Period pulumi.IntPtrInput
-	// Specify whether professional service is supported. Valid values: ["true", "false"]
+	// Specify whether professional service is supported. Valid values: `true`, `false`
 	PrefessionalService pulumi.StringPtrInput
 	// The instance region ID.
 	Region pulumi.StringPtrInput
@@ -267,15 +267,15 @@ type InstanceState struct {
 	RenewPeriod pulumi.IntPtrInput
 	// Renewal status of WAF service. Valid values:
 	// * AutoRenewal: The service time of WAF is renewed automatically.
-	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
 	RenewalStatus pulumi.StringPtrInput
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the instance.
+	// (Int) The status of the instance.
 	Status pulumi.IntPtrInput
-	// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+	// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
 	SubscriptionType pulumi.StringPtrInput
-	// Specify whether Log service is supported. Valid values: ["true", "false"]
+	// Specify whether Log service is supported. Valid values: `true`, `false`
 	WafLog pulumi.StringPtrInput
 }
 
@@ -290,29 +290,29 @@ func InstanceExists(ctx *pulumi.Context,
 }
 
 type instanceArgs struct {
-	// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+	// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
 	BigScreen string `pulumi:"bigScreen"`
 	// Specify the number of exclusive WAF IP addresses.
 	ExclusiveIpPackage string `pulumi:"exclusiveIpPackage"`
-	// The extra bandwidth. Unit: Mbit/s.
+	// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
 	ExtBandwidth string `pulumi:"extBandwidth"`
 	// The number of extra domains.
 	ExtDomainPackage string `pulumi:"extDomainPackage"`
-	// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+	// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
 	LogStorage string `pulumi:"logStorage"`
-	// Log storage period. Unit: day. Valid values: [180, 360].
+	// Log storage period. Unit: day. Valid values: `180`, `360`.
 	LogTime string `pulumi:"logTime"`
-	// Type of configuration change. Valid value: Upgrade.
+	// Type of configuration change. Valid value: `Upgrade`.
 	ModifyType *string `pulumi:"modifyType"`
 	// Subscription plan:
-	// * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-	// * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+	// * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+	// * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
 	// * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
 	// * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
 	PackageCode string `pulumi:"packageCode"`
 	// Service time of Web Application Firewall.
 	Period *int `pulumi:"period"`
-	// Specify whether professional service is supported. Valid values: ["true", "false"]
+	// Specify whether professional service is supported. Valid values: `true`, `false`
 	PrefessionalService string `pulumi:"prefessionalService"`
 	// The instance region ID.
 	Region *string `pulumi:"region"`
@@ -320,41 +320,41 @@ type instanceArgs struct {
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Renewal status of WAF service. Valid values:
 	// * AutoRenewal: The service time of WAF is renewed automatically.
-	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+	// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
 	SubscriptionType string `pulumi:"subscriptionType"`
-	// Specify whether Log service is supported. Valid values: ["true", "false"]
+	// Specify whether Log service is supported. Valid values: `true`, `false`
 	WafLog string `pulumi:"wafLog"`
 }
 
 // The set of arguments for constructing a Instance resource.
 type InstanceArgs struct {
-	// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+	// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
 	BigScreen pulumi.StringInput
 	// Specify the number of exclusive WAF IP addresses.
 	ExclusiveIpPackage pulumi.StringInput
-	// The extra bandwidth. Unit: Mbit/s.
+	// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
 	ExtBandwidth pulumi.StringInput
 	// The number of extra domains.
 	ExtDomainPackage pulumi.StringInput
-	// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+	// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
 	LogStorage pulumi.StringInput
-	// Log storage period. Unit: day. Valid values: [180, 360].
+	// Log storage period. Unit: day. Valid values: `180`, `360`.
 	LogTime pulumi.StringInput
-	// Type of configuration change. Valid value: Upgrade.
+	// Type of configuration change. Valid value: `Upgrade`.
 	ModifyType pulumi.StringPtrInput
 	// Subscription plan:
-	// * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-	// * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+	// * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+	// * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
 	// * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
 	// * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
 	PackageCode pulumi.StringInput
 	// Service time of Web Application Firewall.
 	Period pulumi.IntPtrInput
-	// Specify whether professional service is supported. Valid values: ["true", "false"]
+	// Specify whether professional service is supported. Valid values: `true`, `false`
 	PrefessionalService pulumi.StringInput
 	// The instance region ID.
 	Region pulumi.StringPtrInput
@@ -362,13 +362,13 @@ type InstanceArgs struct {
 	RenewPeriod pulumi.IntPtrInput
 	// Renewal status of WAF service. Valid values:
 	// * AutoRenewal: The service time of WAF is renewed automatically.
-	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+	// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
 	RenewalStatus pulumi.StringPtrInput
 	// The resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
-	// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+	// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
 	SubscriptionType pulumi.StringInput
-	// Specify whether Log service is supported. Valid values: ["true", "false"]
+	// Specify whether Log service is supported. Valid values: `true`, `false`
 	WafLog pulumi.StringInput
 }
 
@@ -459,7 +459,7 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
 func (o InstanceOutput) BigScreen() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.BigScreen }).(pulumi.StringOutput)
 }
@@ -469,7 +469,7 @@ func (o InstanceOutput) ExclusiveIpPackage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ExclusiveIpPackage }).(pulumi.StringOutput)
 }
 
-// The extra bandwidth. Unit: Mbit/s.
+// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
 func (o InstanceOutput) ExtBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ExtBandwidth }).(pulumi.StringOutput)
 }
@@ -479,24 +479,24 @@ func (o InstanceOutput) ExtDomainPackage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ExtDomainPackage }).(pulumi.StringOutput)
 }
 
-// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
 func (o InstanceOutput) LogStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.LogStorage }).(pulumi.StringOutput)
 }
 
-// Log storage period. Unit: day. Valid values: [180, 360].
+// Log storage period. Unit: day. Valid values: `180`, `360`.
 func (o InstanceOutput) LogTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.LogTime }).(pulumi.StringOutput)
 }
 
-// Type of configuration change. Valid value: Upgrade.
+// Type of configuration change. Valid value: `Upgrade`.
 func (o InstanceOutput) ModifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ModifyType }).(pulumi.StringPtrOutput)
 }
 
 // Subscription plan:
-// * China site customers can purchase the following versions of China Mainland region, valid values: ["version3", "version4", "version5"].
-// * China site customers can purchase the following versions of International region, valid values: ["versionProAsia", "versionBusinessAsia", "versionEnterpriseAsia"]
+// * China site customers can purchase the following versions of China Mainland region, valid values: `version3`, `version4`, `version5`.
+// * China site customers can purchase the following versions of International region, valid values: `versionProAsia`, `versionBusinessAsia`, `versionEnterpriseAsia`
 // * International site customers can purchase the following versions of China Mainland region: ["versionProChina", "versionBusinessChina", "versionEnterpriseChina"]
 // * International site customers can purchase the following versions of International region: ["versionPro", "versionBusiness", "versionEnterprise"].
 func (o InstanceOutput) PackageCode() pulumi.StringOutput {
@@ -508,7 +508,7 @@ func (o InstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// Specify whether professional service is supported. Valid values: ["true", "false"]
+// Specify whether professional service is supported. Valid values: `true`, `false`
 func (o InstanceOutput) PrefessionalService() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PrefessionalService }).(pulumi.StringOutput)
 }
@@ -525,7 +525,7 @@ func (o InstanceOutput) RenewPeriod() pulumi.IntPtrOutput {
 
 // Renewal status of WAF service. Valid values:
 // * AutoRenewal: The service time of WAF is renewed automatically.
-// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
 func (o InstanceOutput) RenewalStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.RenewalStatus }).(pulumi.StringPtrOutput)
 }
@@ -535,17 +535,17 @@ func (o InstanceOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the instance.
+// (Int) The status of the instance.
 func (o InstanceOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }
 
-// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
 func (o InstanceOutput) SubscriptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SubscriptionType }).(pulumi.StringOutput)
 }
 
-// Specify whether Log service is supported. Valid values: ["true", "false"]
+// Specify whether Log service is supported. Valid values: `true`, `false`
 func (o InstanceOutput) WafLog() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.WafLog }).(pulumi.StringOutput)
 }

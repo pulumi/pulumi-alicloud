@@ -96,11 +96,11 @@ export class RegistryEnterpriseInstance extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+     * . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
      *
      * @deprecated Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.
      */
@@ -116,7 +116,7 @@ export class RegistryEnterpriseInstance extends pulumi.CustomResource {
      */
     declare public readonly defaultOssBucket: pulumi.Output<string | undefined>;
     /**
-     * Expiration Time
+     * (String) Expiration Time
      */
     declare public /*out*/ readonly endTime: pulumi.Output<string>;
     /**
@@ -166,7 +166,8 @@ export class RegistryEnterpriseInstance extends pulumi.CustomResource {
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
      * Payment type, value:
-     * - Subscription: Prepaid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -178,19 +179,21 @@ export class RegistryEnterpriseInstance extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * RegionId
+     * (String) RegionId
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Automatic renewal cycle, in months.
+     * Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
      *
      * > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+     *
+     * > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
      */
-    declare public readonly renewPeriod: pulumi.Output<number | undefined>;
+    declare public readonly renewPeriod: pulumi.Output<number>;
     /**
-     * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * Automatic renewal status, updated in place via SetRenewal. Valid values:
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * Default ManualRenewal.
      */
@@ -206,7 +209,7 @@ export class RegistryEnterpriseInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Instance Status
+     * (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -305,11 +308,11 @@ export class RegistryEnterpriseInstance extends pulumi.CustomResource {
  */
 export interface RegistryEnterpriseInstanceState {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
+     * . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
      *
      * @deprecated Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.
      */
@@ -325,7 +328,7 @@ export interface RegistryEnterpriseInstanceState {
      */
     defaultOssBucket?: pulumi.Input<string | undefined>;
     /**
-     * Expiration Time
+     * (String) Expiration Time
      */
     endTime?: pulumi.Input<string | undefined>;
     /**
@@ -375,7 +378,8 @@ export interface RegistryEnterpriseInstanceState {
     password?: pulumi.Input<string | undefined>;
     /**
      * Payment type, value:
-     * - Subscription: Prepaid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -387,19 +391,21 @@ export interface RegistryEnterpriseInstanceState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * RegionId
+     * (String) RegionId
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Automatic renewal cycle, in months.
+     * Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
      *
      * > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+     *
+     * > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
-     * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * Automatic renewal status, updated in place via SetRenewal. Valid values:
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * Default ManualRenewal.
      */
@@ -415,7 +421,7 @@ export interface RegistryEnterpriseInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Instance Status
+     * (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -489,7 +495,8 @@ export interface RegistryEnterpriseInstanceArgs {
     password?: pulumi.Input<string | undefined>;
     /**
      * Payment type, value:
-     * - Subscription: Prepaid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -501,15 +508,17 @@ export interface RegistryEnterpriseInstanceArgs {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * Automatic renewal cycle, in months.
+     * Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
      *
      * > **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+     *
+     * > **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
-     * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * Automatic renewal status, updated in place via SetRenewal. Valid values:
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * Default ManualRenewal.
      */

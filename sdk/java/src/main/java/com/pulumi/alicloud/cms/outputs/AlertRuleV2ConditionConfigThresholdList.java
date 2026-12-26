@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2ConditionConfigThresholdList {
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     private @Nullable String severity;
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     private @Nullable Double threshold;
 
     private AlertRuleV2ConditionConfigThresholdList() {}
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<String> severity() {
         return Optional.ofNullable(this.severity);
     }
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<Double> threshold() {

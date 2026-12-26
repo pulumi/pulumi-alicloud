@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ReservedInstanceOperationLock {
     /**
-     * @return The reason why the reserved instance was locked.
+     * @return (String) The reason why the reserved instance was locked.
      * 
      */
     private @Nullable String lockReason;
 
     private ReservedInstanceOperationLock() {}
     /**
-     * @return The reason why the reserved instance was locked.
+     * @return (String) The reason why the reserved instance was locked.
      * 
      */
     public Optional<String> lockReason() {

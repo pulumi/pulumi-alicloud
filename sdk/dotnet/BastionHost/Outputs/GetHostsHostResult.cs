@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetHostsHostResult
     {
         /// <summary>
-        /// Specify the new create a host of address types. Valid values: Public: the IP address of a Public network Private: Private network address.
+        /// (String) Specify the new create a host of address types. Valid values: `Public`: the IP address of a Public network Private: Private network address.
         /// </summary>
         public readonly string ActiveAddressType;
         /// <summary>
-        /// Specify a host of notes, supports up to 500 characters.
+        /// (String) Specify a host of notes, supports up to 500 characters.
         /// </summary>
         public readonly string Comment;
         /// <summary>
-        /// The host ID.
+        /// (String) The host ID.
         /// </summary>
         public readonly string HostId;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string HostName;
         /// <summary>
-        /// Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
+        /// (String) Specify the new create a host of the private network address, it is possible to use the domain name or IP ADDRESS.
         /// </summary>
         public readonly string HostPrivateAddress;
         /// <summary>
-        /// Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
+        /// (String) Specify the new create a host of the IP address of a public network, it is possible to use the domain name or IP ADDRESS.
         /// </summary>
         public readonly string HostPublicAddress;
         /// <summary>
-        /// The ID of the Host.
+        /// (String) The ID of the Host.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Specify the new create the host's operating system. Valid values: Linux Windows.
+        /// Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
         /// </summary>
         public readonly string OsType;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHostsHostProtocolResult> Protocols;
         /// <summary>
-        /// Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+        /// Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
         /// </summary>
         public readonly string Source;
         /// <summary>

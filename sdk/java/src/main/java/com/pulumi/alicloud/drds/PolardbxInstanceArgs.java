@@ -109,14 +109,14 @@ public final class PolardbxInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Engine version, default 5.7
+     * Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return Engine version, default 5.7
+     * @return Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -508,7 +508,7 @@ public final class PolardbxInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engineVersion Engine version, default 5.7
+         * @param engineVersion Engine version, default 5.7. Valid values: `5.7`, `8.0`.
          * 
          * @return builder
          * 
@@ -519,7 +519,7 @@ public final class PolardbxInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engineVersion Engine version, default 5.7
+         * @param engineVersion Engine version, default 5.7. Valid values: `5.7`, `8.0`.
          * 
          * @return builder
          * 

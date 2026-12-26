@@ -14,23 +14,23 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetStoresStore struct {
-	// The storage capacity of the instance. Unit: GiB.
+	// (Int) The storage capacity of the instance. Unit: GiB.
 	Capacity int `pulumi:"capacity"`
-	// The creation time of the instance (ISO 8601).
+	// (String) The creation time of the instance (ISO 8601).
 	CreateTime string `pulumi:"createTime"`
-	// The description of the instance.
+	// (String) The description of the instance.
 	Description string `pulumi:"description"`
-	// The cluster ID (HPN zone) of the instance.
+	// (String) The cluster ID (HPN zone) of the instance.
 	HpnZone string `pulumi:"hpnZone"`
-	// The ID of the instance. The value is the same as `kvcsId`.
+	// (String) The ID of the instance. The value is the same as `kvcsId`.
 	Id string `pulumi:"id"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	KvcsId string `pulumi:"kvcsId"`
 	// The instance name used to filter the results.
 	Name string `pulumi:"name"`
-	// The payment type of the instance.
+	// (String) The payment type of the instance.
 	PaymentType string `pulumi:"paymentType"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId string `pulumi:"regionId"`
 	// The instance status used to filter the results. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
 	Status string `pulumi:"status"`
@@ -50,23 +50,23 @@ type GetStoresStoreInput interface {
 }
 
 type GetStoresStoreArgs struct {
-	// The storage capacity of the instance. Unit: GiB.
+	// (Int) The storage capacity of the instance. Unit: GiB.
 	Capacity pulumi.IntInput `pulumi:"capacity"`
-	// The creation time of the instance (ISO 8601).
+	// (String) The creation time of the instance (ISO 8601).
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the instance.
+	// (String) The description of the instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The cluster ID (HPN zone) of the instance.
+	// (String) The cluster ID (HPN zone) of the instance.
 	HpnZone pulumi.StringInput `pulumi:"hpnZone"`
-	// The ID of the instance. The value is the same as `kvcsId`.
+	// (String) The ID of the instance. The value is the same as `kvcsId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	KvcsId pulumi.StringInput `pulumi:"kvcsId"`
 	// The instance name used to filter the results.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The payment type of the instance.
+	// (String) The payment type of the instance.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The instance status used to filter the results. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -125,32 +125,32 @@ func (o GetStoresStoreOutput) ToGetStoresStoreOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The storage capacity of the instance. Unit: GiB.
+// (Int) The storage capacity of the instance. Unit: GiB.
 func (o GetStoresStoreOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetStoresStore) int { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// The creation time of the instance (ISO 8601).
+// (String) The creation time of the instance (ISO 8601).
 func (o GetStoresStoreOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the instance.
+// (String) The description of the instance.
 func (o GetStoresStoreOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The cluster ID (HPN zone) of the instance.
+// (String) The cluster ID (HPN zone) of the instance.
 func (o GetStoresStoreOutput) HpnZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.HpnZone }).(pulumi.StringOutput)
 }
 
-// The ID of the instance. The value is the same as `kvcsId`.
+// (String) The ID of the instance. The value is the same as `kvcsId`.
 func (o GetStoresStoreOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetStoresStoreOutput) KvcsId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.KvcsId }).(pulumi.StringOutput)
 }
@@ -160,12 +160,12 @@ func (o GetStoresStoreOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The payment type of the instance.
+// (String) The payment type of the instance.
 func (o GetStoresStoreOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The region ID of the instance.
+// (String) The region ID of the instance.
 func (o GetStoresStoreOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.RegionId }).(pulumi.StringOutput)
 }

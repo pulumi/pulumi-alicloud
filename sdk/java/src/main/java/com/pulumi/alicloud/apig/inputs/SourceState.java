@@ -19,14 +19,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     public static final SourceState Empty = new SourceState();
 
     /**
-     * The reason for the association status.
+     * (String) The reason for the association status.
      * 
      */
     @Import(name="associationReason")
     private @Nullable Output<String> associationReason;
 
     /**
-     * @return The reason for the association status.
+     * @return (String) The reason for the association status.
      * 
      */
     public Optional<Output<String>> associationReason() {
@@ -34,14 +34,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The association status of the source.
+     * (String) The association status of the source.
      * 
      */
     @Import(name="associationStatus")
     private @Nullable Output<String> associationStatus;
 
     /**
-     * @return The association status of the source.
+     * @return (String) The association status of the source.
      * 
      */
     public Optional<Output<String>> associationStatus() {
@@ -49,14 +49,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation timestamp of the source.
+     * (Int) The creation timestamp of the source.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation timestamp of the source.
+     * @return (Int) The creation timestamp of the source.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -124,14 +124,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the source.
+     * (String) The name of the source.
      * 
      */
     @Import(name="sourceName")
     private @Nullable Output<String> sourceName;
 
     /**
-     * @return The name of the source.
+     * @return (String) The name of the source.
      * 
      */
     public Optional<Output<String>> sourceName() {
@@ -154,14 +154,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The update timestamp of the source.
+     * (Int) The update timestamp of the source.
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<Integer> updateTime;
 
     /**
-     * @return The update timestamp of the source.
+     * @return (Int) The update timestamp of the source.
      * 
      */
     public Optional<Output<Integer>> updateTime() {
@@ -202,7 +202,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associationReason The reason for the association status.
+         * @param associationReason (String) The reason for the association status.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associationReason The reason for the association status.
+         * @param associationReason (String) The reason for the association status.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associationStatus The association status of the source.
+         * @param associationStatus (String) The association status of the source.
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param associationStatus The association status of the source.
+         * @param associationStatus (String) The association status of the source.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation timestamp of the source.
+         * @param createTime (Int) The creation timestamp of the source.
          * 
          * @return builder
          * 
@@ -255,7 +255,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation timestamp of the source.
+         * @param createTime (Int) The creation timestamp of the source.
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceName The name of the source.
+         * @param sourceName (String) The name of the source.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceName The name of the source.
+         * @param sourceName (String) The name of the source.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The update timestamp of the source.
+         * @param updateTime (Int) The update timestamp of the source.
          * 
          * @return builder
          * 
@@ -402,7 +402,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The update timestamp of the source.
+         * @param updateTime (Int) The update timestamp of the source.
          * 
          * @return builder
          * 

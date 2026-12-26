@@ -25,6 +25,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.91.0.
  * 
+ * &gt; **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PostPaid` by setting `paymentType = &#34;PostPaid&#34;` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -107,6 +109,7 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * ### Deleting alicloud.ecs.DedicatedHost or removing it from your configuration
  * 
  * The alicloud.ecs.DedicatedHost resource allows you to manage paymentType = &#34;PrePaid&#34; dedicated host, but Terraform cannot destroy it.
@@ -128,14 +131,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/dedicatedHost:DedicatedHost")
 public class DedicatedHost extends com.pulumi.resources.CustomResource {
     /**
-     * The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+     * The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
      * 
      */
     @Export(name="actionOnMaintenance", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> actionOnMaintenance;
 
     /**
-     * @return The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+     * @return The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
      * 
      */
     public Output<Optional<String>> actionOnMaintenance() {
@@ -324,14 +327,14 @@ public class DedicatedHost extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.minQuantity);
     }
     /**
-     * dedicated host network parameters. contains the following attributes:
+     * Dedicated host network parameters. See `networkAttributes` below.
      * 
      */
     @Export(name="networkAttributes", refs={List.class,DedicatedHostNetworkAttribute.class}, tree="[0,1]")
     private Output</* @Nullable */ List<DedicatedHostNetworkAttribute>> networkAttributes;
 
     /**
-     * @return dedicated host network parameters. contains the following attributes:
+     * @return Dedicated host network parameters. See `networkAttributes` below.
      * 
      */
     public Output<Optional<List<DedicatedHostNetworkAttribute>>> networkAttributes() {
@@ -380,14 +383,14 @@ public class DedicatedHost extends com.pulumi.resources.CustomResource {
         return this.saleCycle;
     }
     /**
-     * The status of the dedicated host.
+     * (String) The status of the dedicated host.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the dedicated host.
+     * @return (String) The status of the dedicated host.
      * 
      */
     public Output<String> status() {

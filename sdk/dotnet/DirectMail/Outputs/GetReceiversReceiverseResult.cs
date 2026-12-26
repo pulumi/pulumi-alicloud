@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.DirectMail.Outputs
     public sealed class GetReceiversReceiverseResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description.
+        /// (String) The description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Receivers.
+        /// (String) The ID of the Receivers.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Receivers Alias.
+        /// (String) The Receivers Alias.
         /// </summary>
         public readonly string ReceiversAlias;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ReceiversId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string ReceiversName;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid Values: `0` means uploading, `1` means upload completed.
         /// </summary>
         public readonly int Status;
 

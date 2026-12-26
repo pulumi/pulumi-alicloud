@@ -13,6 +13,8 @@ import (
 
 // This data source provides the Function Compute functions of the current Alibaba Cloud user.
 //
+// > **NOTE:** Available since v1.17.0.
+//
 // ## Example Usage
 //
 // ```go
@@ -64,14 +66,14 @@ type GetFunctionsArgs struct {
 
 // A collection of values returned by getFunctions.
 type GetFunctionsResult struct {
-	// A list of functions. Each element contains the following attributes:
+	// A list of functions.
 	Functions []GetFunctionsFunction `pulumi:"functions"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of functions ids.
+	// (List) A list of functions ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of functions names.
+	// (List) A list of functions names.
 	Names       []string `pulumi:"names"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	ServiceName string   `pulumi:"serviceName"`
@@ -113,7 +115,7 @@ func (o GetFunctionsResultOutput) ToGetFunctionsResultOutputWithContext(ctx cont
 	return o
 }
 
-// A list of functions. Each element contains the following attributes:
+// A list of functions.
 func (o GetFunctionsResultOutput) Functions() GetFunctionsFunctionArrayOutput {
 	return o.ApplyT(func(v GetFunctionsResult) []GetFunctionsFunction { return v.Functions }).(GetFunctionsFunctionArrayOutput)
 }
@@ -123,7 +125,7 @@ func (o GetFunctionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of functions ids.
+// (List) A list of functions ids.
 func (o GetFunctionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFunctionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -132,7 +134,7 @@ func (o GetFunctionsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFunctionsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of functions names.
+// (List) A list of functions names.
 func (o GetFunctionsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFunctionsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

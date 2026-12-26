@@ -14,17 +14,17 @@ import java.util.Objects;
 @CustomType
 public final class GetWafRulesWafRule {
     /**
-     * @return Specifies the action of the rule.
+     * @return (String) Specifies the action of the rule.
      * 
      */
     private String action;
     /**
-     * @return Whether to turn on Frequency Control, on/off
+     * @return (String) Whether to turn on Frequency Control, on/off
      * 
      */
     private String ccStatus;
     /**
-     * @return The blocked regions in the Chinese mainland, separated by commas (,).
+     * @return (String) The blocked regions in the Chinese mainland, separated by commas (,).
      * 
      */
     private String cnRegionList;
@@ -34,32 +34,32 @@ public final class GetWafRulesWafRule {
      */
     private List<GetWafRulesWafRuleCondition> conditions;
     /**
-     * @return The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+     * @return (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
      * 
      */
     private String defenseScene;
     /**
-     * @return The effective range of the frequency control blacklist.
+     * @return (String) The effective range of the frequency control blacklist.
      * 
      */
     private String effect;
     /**
-     * @return Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the Waf Rule.
+     * @return (String) The ID of the Waf Rule.
      * 
      */
     private String id;
     /**
-     * @return The effective range of the frequency control blacklist.
+     * @return (String) The effective range of the frequency control blacklist.
      * 
      */
     private String otherRegionList;
     /**
-     * @return The protection policy ID.
+     * @return (String) The protection policy ID.
      * 
      */
     private String policyId;
@@ -69,27 +69,27 @@ public final class GetWafRulesWafRule {
      */
     private List<GetWafRulesWafRuleRateLimit> rateLimits;
     /**
-     * @return The regular expression.
+     * @return (List) The regular expression.
      * 
      */
     private List<String> regularRules;
     /**
-     * @return The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
+     * @return (List) The type of the regular expression. If the value of the tags field contains `wafGroup`, you can specify this field.
      * 
      */
     private List<String> regularTypes;
     /**
-     * @return Filter by IP address.
+     * @return (List) Filter by IP address.
      * 
      */
     private List<String> remoteAddrs;
     /**
-     * @return The name of the protection rule.
+     * @return (String) The name of the protection rule.
      * 
      */
     private String ruleName;
     /**
-     * @return List of protection scenarios
+     * @return (List) List of protection scenarios
      * 
      */
     private List<String> scenes;
@@ -99,33 +99,33 @@ public final class GetWafRulesWafRule {
      */
     private String status;
     /**
-     * @return The id of the waf rule group.
+     * @return (String) The id of the waf rule group.
      * 
      */
     private String wafGroupIds;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String wafRuleId;
 
     private GetWafRulesWafRule() {}
     /**
-     * @return Specifies the action of the rule.
+     * @return (String) Specifies the action of the rule.
      * 
      */
     public String action() {
         return this.action;
     }
     /**
-     * @return Whether to turn on Frequency Control, on/off
+     * @return (String) Whether to turn on Frequency Control, on/off
      * 
      */
     public String ccStatus() {
         return this.ccStatus;
     }
     /**
-     * @return The blocked regions in the Chinese mainland, separated by commas (,).
+     * @return (String) The blocked regions in the Chinese mainland, separated by commas (,).
      * 
      */
     public String cnRegionList() {
@@ -139,42 +139,42 @@ public final class GetWafRulesWafRule {
         return this.conditions;
     }
     /**
-     * @return The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+     * @return (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
      * 
      */
     public String defenseScene() {
         return this.defenseScene;
     }
     /**
-     * @return The effective range of the frequency control blacklist.
+     * @return (String) The effective range of the frequency control blacklist.
      * 
      */
     public String effect() {
         return this.effect;
     }
     /**
-     * @return Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the Waf Rule.
+     * @return (String) The ID of the Waf Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The effective range of the frequency control blacklist.
+     * @return (String) The effective range of the frequency control blacklist.
      * 
      */
     public String otherRegionList() {
         return this.otherRegionList;
     }
     /**
-     * @return The protection policy ID.
+     * @return (String) The protection policy ID.
      * 
      */
     public String policyId() {
@@ -188,35 +188,35 @@ public final class GetWafRulesWafRule {
         return this.rateLimits;
     }
     /**
-     * @return The regular expression.
+     * @return (List) The regular expression.
      * 
      */
     public List<String> regularRules() {
         return this.regularRules;
     }
     /**
-     * @return The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
+     * @return (List) The type of the regular expression. If the value of the tags field contains `wafGroup`, you can specify this field.
      * 
      */
     public List<String> regularTypes() {
         return this.regularTypes;
     }
     /**
-     * @return Filter by IP address.
+     * @return (List) Filter by IP address.
      * 
      */
     public List<String> remoteAddrs() {
         return this.remoteAddrs;
     }
     /**
-     * @return The name of the protection rule.
+     * @return (String) The name of the protection rule.
      * 
      */
     public String ruleName() {
         return this.ruleName;
     }
     /**
-     * @return List of protection scenarios
+     * @return (List) List of protection scenarios
      * 
      */
     public List<String> scenes() {
@@ -230,14 +230,14 @@ public final class GetWafRulesWafRule {
         return this.status;
     }
     /**
-     * @return The id of the waf rule group.
+     * @return (String) The id of the waf rule group.
      * 
      */
     public String wafGroupIds() {
         return this.wafGroupIds;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String wafRuleId() {

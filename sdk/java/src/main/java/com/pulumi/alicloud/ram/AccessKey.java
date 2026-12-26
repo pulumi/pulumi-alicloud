@@ -168,42 +168,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ram/accessKey:AccessKey")
 public class AccessKey extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.246.0) The create time of the AccessKey.
+     * (String, Available since v1.246.0) The create time of the AccessKey.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.246.0) The create time of the AccessKey.
+     * @return (String, Available since v1.246.0) The create time of the AccessKey.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+     * (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
      * 
      */
     @Export(name="encryptedSecret", refs={String.class}, tree="[0]")
     private Output<String> encryptedSecret;
 
     /**
-     * @return (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+     * @return (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
      * 
      */
     public Output<String> encryptedSecret() {
         return this.encryptedSecret;
     }
     /**
-     * (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+     * (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
      * 
      */
     @Export(name="keyFingerprint", refs={String.class}, tree="[0]")
     private Output<String> keyFingerprint;
 
     /**
-     * @return (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+     * @return (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
      * 
      */
     public Output<String> keyFingerprint() {
@@ -224,7 +224,7 @@ public class AccessKey extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pgpKey);
     }
     /**
-     * (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+     * (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
      * If you use this, please protect your backend state file judiciously.
      * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
      * at the cost of preventing the use of the secret key in automation.
@@ -234,7 +234,7 @@ public class AccessKey extends com.pulumi.resources.CustomResource {
     private Output<String> secret;
 
     /**
-     * @return (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+     * @return (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
      * If you use this, please protect your backend state file judiciously.
      * Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
      * at the cost of preventing the use of the secret key in automation.
@@ -259,8 +259,8 @@ public class AccessKey extends com.pulumi.resources.CustomResource {
     }
     /**
      * The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
@@ -268,8 +268,8 @@ public class AccessKey extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The status of the AccessKey. Value:
-     * - Active: Activated.
-     * - Inactive: Disabled.
+     * - `Active`: Activated.
+     * - `Inactive`: Disabled.
      * 
      */
     public Output<String> status() {

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides AccessRule available to the user.
  *
- * > **NOTE**: Available in 1.35.0+
+ * > **NOTE:** Available since v1.35.0+
  *
  * ## Example Usage
  *
@@ -18,7 +18,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const foo = alicloud.nas.getAccessRules({
- *     accessGroupName: "tf-testAccAccessGroupsdatasource",
+ *     accessGroupName: "tf-example",
  *     sourceCidrIp: "168.1.1.0/16",
  *     rwAccess: "RDWR",
  *     userAccess: "no_squash",
@@ -78,31 +78,31 @@ export interface GetAccessRulesResult {
      */
     readonly id: string;
     /**
-     * A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
+     * (List) A list of rule IDs, Each element set to `accessRuleId` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of AccessRules. Each element contains the following attributes:
+     * A list of AccessRules.
      */
     readonly rules: outputs.nas.GetAccessRulesRule[];
     /**
-     * RWAccess of the AccessRule.
+     * (String) RWAccess of the AccessRule.
      */
     readonly rwAccess?: string;
     /**
-     * SourceCidrIp of the AccessRule.
+     * (String) SourceCidrIp of the AccessRule.
      */
     readonly sourceCidrIp?: string;
     /**
-     * UserAccess of the AccessRule
+     * (String) UserAccess of the AccessRule
      */
     readonly userAccess?: string;
 }
 /**
  * This data source provides AccessRule available to the user.
  *
- * > **NOTE**: Available in 1.35.0+
+ * > **NOTE:** Available since v1.35.0+
  *
  * ## Example Usage
  *
@@ -111,7 +111,7 @@ export interface GetAccessRulesResult {
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const foo = alicloud.nas.getAccessRules({
- *     accessGroupName: "tf-testAccAccessGroupsdatasource",
+ *     accessGroupName: "tf-example",
  *     sourceCidrIp: "168.1.1.0/16",
  *     rwAccess: "RDWR",
  *     userAccess: "no_squash",

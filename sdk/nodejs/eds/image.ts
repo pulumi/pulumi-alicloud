@@ -130,7 +130,7 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly imageName: pulumi.Output<string | undefined>;
     /**
-     * The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+     * (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -183,7 +183,7 @@ export interface ImageState {
      */
     imageName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
+     * (String) The status of the image. Valid values: `Creating`, `Available`, `CreateFailed`.
      */
     status?: pulumi.Input<string | undefined>;
 }

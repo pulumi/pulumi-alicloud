@@ -121,11 +121,16 @@ type InstanceAllowedIpAttachment struct {
 
 	// The IP address whitelist. It can be a CIDR block.
 	AllowedIp pulumi.StringOutput `pulumi:"allowedIp"`
-	// The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+	// The type of the whitelist. Valid Value: `vpc`, `internet`.
+	//
+	// > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
 	AllowedType pulumi.StringOutput `pulumi:"allowedType"`
 	// The ID of the instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+	//
+	// > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	//
 	// - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
 	// - `9093/9093`: The port range for access from the Internet.
 	// - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -177,11 +182,16 @@ func GetInstanceAllowedIpAttachment(ctx *pulumi.Context,
 type instanceAllowedIpAttachmentState struct {
 	// The IP address whitelist. It can be a CIDR block.
 	AllowedIp *string `pulumi:"allowedIp"`
-	// The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+	// The type of the whitelist. Valid Value: `vpc`, `internet`.
+	//
+	// > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
 	AllowedType *string `pulumi:"allowedType"`
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+	//
+	// > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	//
 	// - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
 	// - `9093/9093`: The port range for access from the Internet.
 	// - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -192,11 +202,16 @@ type instanceAllowedIpAttachmentState struct {
 type InstanceAllowedIpAttachmentState struct {
 	// The IP address whitelist. It can be a CIDR block.
 	AllowedIp pulumi.StringPtrInput
-	// The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+	// The type of the whitelist. Valid Value: `vpc`, `internet`.
+	//
+	// > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
 	AllowedType pulumi.StringPtrInput
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+	//
+	// > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	//
 	// - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
 	// - `9093/9093`: The port range for access from the Internet.
 	// - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -217,11 +232,16 @@ func InstanceAllowedIpAttachmentExists(ctx *pulumi.Context,
 type instanceAllowedIpAttachmentArgs struct {
 	// The IP address whitelist. It can be a CIDR block.
 	AllowedIp string `pulumi:"allowedIp"`
-	// The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+	// The type of the whitelist. Valid Value: `vpc`, `internet`.
+	//
+	// > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
 	AllowedType string `pulumi:"allowedType"`
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+	//
+	// > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	//
 	// - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
 	// - `9093/9093`: The port range for access from the Internet.
 	// - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -233,11 +253,16 @@ type instanceAllowedIpAttachmentArgs struct {
 type InstanceAllowedIpAttachmentArgs struct {
 	// The IP address whitelist. It can be a CIDR block.
 	AllowedIp pulumi.StringInput
-	// The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+	// The type of the whitelist. Valid Value: `vpc`, `internet`.
+	//
+	// > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
 	AllowedType pulumi.StringInput
 	// The ID of the instance.
 	InstanceId pulumi.StringInput
-	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+	//
+	// > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+	//
 	// - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
 	// - `9093/9093`: The port range for access from the Internet.
 	// - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.
@@ -337,7 +362,9 @@ func (o InstanceAllowedIpAttachmentOutput) AllowedIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAllowedIpAttachment) pulumi.StringOutput { return v.AllowedIp }).(pulumi.StringOutput)
 }
 
-// The type of the whitelist. Valid Value: `vpc`, `internet`. **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
+// The type of the whitelist. Valid Value: `vpc`, `internet`.
+//
+// > **NOTE:** From version 1.179.0, `allowedType` can be set to `internet`.
 func (o InstanceAllowedIpAttachmentOutput) AllowedType() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAllowedIpAttachment) pulumi.StringOutput { return v.AllowedType }).(pulumi.StringOutput)
 }
@@ -347,7 +374,10 @@ func (o InstanceAllowedIpAttachmentOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceAllowedIpAttachment) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`. **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+// The Port range. Valid Value: `9092/9092`, `9093/9093`, `9094/9094`, `9095/9095`.
+//
+// > **NOTE:** From version 1.179.0, `portRange` can be set to `9093/9093`. From version 1.219.0, `portRange` can be set to `9094/9094`, `9095/9095`.
+//
 // - `9092/9092`: The port range for access from virtual private clouds (VPCs) by using the default endpoint.
 // - `9093/9093`: The port range for access from the Internet.
 // - `9094/9094`: The port range for access from VPCs by using the Simple Authentication and Security Layer (SASL) endpoint.

@@ -17,17 +17,17 @@ public final class GetZnodesZnode {
      */
     private String clusterId;
     /**
-     * @return The Node data.
+     * @return (String) The Node data.
      * 
      */
     private String data;
     /**
-     * @return Node list information, the value is as follows:
+     * @return (Bool) Node list information, the value is as follows:
      * 
      */
     private Boolean dir;
     /**
-     * @return The ID of the Znode. The value formats as `&lt;cluster_id&gt;:&lt;path&gt;`.
+     * @return (String) The ID of the Znode. The value formats as `&lt;cluster_id&gt;:&lt;path&gt;`.
      * 
      */
     private String id;
@@ -37,7 +37,7 @@ public final class GetZnodesZnode {
      */
     private String path;
     /**
-     * @return The Node name.
+     * @return (String) The Node name.
      * 
      */
     private String znodeName;
@@ -51,21 +51,21 @@ public final class GetZnodesZnode {
         return this.clusterId;
     }
     /**
-     * @return The Node data.
+     * @return (String) The Node data.
      * 
      */
     public String data() {
         return this.data;
     }
     /**
-     * @return Node list information, the value is as follows:
+     * @return (Bool) Node list information, the value is as follows:
      * 
      */
     public Boolean dir() {
         return this.dir;
     }
     /**
-     * @return The ID of the Znode. The value formats as `&lt;cluster_id&gt;:&lt;path&gt;`.
+     * @return (String) The ID of the Znode. The value formats as `&lt;cluster_id&gt;:&lt;path&gt;`.
      * 
      */
     public String id() {
@@ -79,7 +79,7 @@ public final class GetZnodesZnode {
         return this.path;
     }
     /**
-     * @return The Node name.
+     * @return (String) The Node name.
      * 
      */
     public String znodeName() {

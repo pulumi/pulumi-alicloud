@@ -91,7 +91,7 @@ export class BucketWorm extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class BucketWorm extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The ID of the retention policy.
+     * (String) The ID of the retention policy.
      */
     declare public /*out*/ readonly wormId: pulumi.Output<string>;
 
@@ -152,7 +152,7 @@ export interface BucketWormState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -166,7 +166,7 @@ export interface BucketWormState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the retention policy.
+     * (String) The ID of the retention policy.
      */
     wormId?: pulumi.Input<string | undefined>;
 }

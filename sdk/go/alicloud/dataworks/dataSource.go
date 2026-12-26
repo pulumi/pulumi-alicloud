@@ -124,23 +124,23 @@ type DataSource struct {
 	ConnectionProperties pulumi.StringOutput `pulumi:"connectionProperties"`
 	// The configuration mode of the data source. Different types of data sources have different configuration modes. For example, MySQL data sources support UrlMode and InstanceMode.
 	ConnectionPropertiesMode pulumi.StringOutput `pulumi:"connectionPropertiesMode"`
-	// The creation time of the resource
+	// (Int) The creation time of the resource
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
-	// Creator of the data source
+	// (String) Creator of the data source
 	CreateUser pulumi.StringOutput `pulumi:"createUser"`
-	// The first ID of the resource
+	// (Int) The first ID of the resource
 	DataSourceId pulumi.IntOutput `pulumi:"dataSourceId"`
 	// The data source name. The name of a data source in a specific environment (development environment or production environment) is unique in a project.
 	DataSourceName pulumi.StringOutput `pulumi:"dataSourceName"`
 	// Description of the data source
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Modification time
+	// (Int) Modification time
 	ModifyTime pulumi.IntOutput `pulumi:"modifyTime"`
-	// Modifier of the data source
+	// (String) Modifier of the data source
 	ModifyUser pulumi.StringOutput `pulumi:"modifyUser"`
 	// The ID of the project to which the data source belongs.
 	ProjectId pulumi.IntOutput `pulumi:"projectId"`
-	// Business Unique Key of Data Source
+	// (String) Business Unique Key of Data Source
 	QualifiedName pulumi.StringOutput `pulumi:"qualifiedName"`
 	// The type of data source. For a list of data source types, see the values listed in the API documentation.
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -202,23 +202,23 @@ type dataSourceState struct {
 	ConnectionProperties *string `pulumi:"connectionProperties"`
 	// The configuration mode of the data source. Different types of data sources have different configuration modes. For example, MySQL data sources support UrlMode and InstanceMode.
 	ConnectionPropertiesMode *string `pulumi:"connectionPropertiesMode"`
-	// The creation time of the resource
+	// (Int) The creation time of the resource
 	CreateTime *int `pulumi:"createTime"`
-	// Creator of the data source
+	// (String) Creator of the data source
 	CreateUser *string `pulumi:"createUser"`
-	// The first ID of the resource
+	// (Int) The first ID of the resource
 	DataSourceId *int `pulumi:"dataSourceId"`
 	// The data source name. The name of a data source in a specific environment (development environment or production environment) is unique in a project.
 	DataSourceName *string `pulumi:"dataSourceName"`
 	// Description of the data source
 	Description *string `pulumi:"description"`
-	// Modification time
+	// (Int) Modification time
 	ModifyTime *int `pulumi:"modifyTime"`
-	// Modifier of the data source
+	// (String) Modifier of the data source
 	ModifyUser *string `pulumi:"modifyUser"`
 	// The ID of the project to which the data source belongs.
 	ProjectId *int `pulumi:"projectId"`
-	// Business Unique Key of Data Source
+	// (String) Business Unique Key of Data Source
 	QualifiedName *string `pulumi:"qualifiedName"`
 	// The type of data source. For a list of data source types, see the values listed in the API documentation.
 	Type *string `pulumi:"type"`
@@ -229,23 +229,23 @@ type DataSourceState struct {
 	ConnectionProperties pulumi.StringPtrInput
 	// The configuration mode of the data source. Different types of data sources have different configuration modes. For example, MySQL data sources support UrlMode and InstanceMode.
 	ConnectionPropertiesMode pulumi.StringPtrInput
-	// The creation time of the resource
+	// (Int) The creation time of the resource
 	CreateTime pulumi.IntPtrInput
-	// Creator of the data source
+	// (String) Creator of the data source
 	CreateUser pulumi.StringPtrInput
-	// The first ID of the resource
+	// (Int) The first ID of the resource
 	DataSourceId pulumi.IntPtrInput
 	// The data source name. The name of a data source in a specific environment (development environment or production environment) is unique in a project.
 	DataSourceName pulumi.StringPtrInput
 	// Description of the data source
 	Description pulumi.StringPtrInput
-	// Modification time
+	// (Int) Modification time
 	ModifyTime pulumi.IntPtrInput
-	// Modifier of the data source
+	// (String) Modifier of the data source
 	ModifyUser pulumi.StringPtrInput
 	// The ID of the project to which the data source belongs.
 	ProjectId pulumi.IntPtrInput
-	// Business Unique Key of Data Source
+	// (String) Business Unique Key of Data Source
 	QualifiedName pulumi.StringPtrInput
 	// The type of data source. For a list of data source types, see the values listed in the API documentation.
 	Type pulumi.StringPtrInput
@@ -389,17 +389,17 @@ func (o DataSourceOutput) ConnectionPropertiesMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringOutput { return v.ConnectionPropertiesMode }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (Int) The creation time of the resource
 func (o DataSourceOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// Creator of the data source
+// (String) Creator of the data source
 func (o DataSourceOutput) CreateUser() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringOutput { return v.CreateUser }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (Int) The first ID of the resource
 func (o DataSourceOutput) DataSourceId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.IntOutput { return v.DataSourceId }).(pulumi.IntOutput)
 }
@@ -414,12 +414,12 @@ func (o DataSourceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Modification time
+// (Int) Modification time
 func (o DataSourceOutput) ModifyTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.IntOutput { return v.ModifyTime }).(pulumi.IntOutput)
 }
 
-// Modifier of the data source
+// (String) Modifier of the data source
 func (o DataSourceOutput) ModifyUser() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringOutput { return v.ModifyUser }).(pulumi.StringOutput)
 }
@@ -429,7 +429,7 @@ func (o DataSourceOutput) ProjectId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.IntOutput { return v.ProjectId }).(pulumi.IntOutput)
 }
 
-// Business Unique Key of Data Source
+// (String) Business Unique Key of Data Source
 func (o DataSourceOutput) QualifiedName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringOutput { return v.QualifiedName }).(pulumi.StringOutput)
 }

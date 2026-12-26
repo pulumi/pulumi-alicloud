@@ -36,14 +36,18 @@ public final class VirtualNodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * Whether to enable public network.
+     * 
+     * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      * 
      */
     @Import(name="enablePublicNetwork")
     private @Nullable Output<Boolean> enablePublicNetwork;
 
     /**
-     * @return Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * @return Whether to enable public network.
+     * 
+     * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      * 
      */
     public Optional<Output<Boolean>> enablePublicNetwork() {
@@ -225,7 +229,9 @@ public final class VirtualNodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enablePublicNetwork Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+         * @param enablePublicNetwork Whether to enable public network.
+         * 
+         * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
          * 
          * @return builder
          * 
@@ -236,7 +242,9 @@ public final class VirtualNodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enablePublicNetwork Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+         * @param enablePublicNetwork Whether to enable public network.
+         * 
+         * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
          * 
          * @return builder
          * 

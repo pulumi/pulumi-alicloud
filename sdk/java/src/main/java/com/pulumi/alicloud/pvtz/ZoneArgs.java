@@ -34,14 +34,14 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The language. Valid values: &#34;zh&#34;, &#34;en&#34;, &#34;jp&#34;.
+     * The language. Valid values: `zh`, `en`, `jp`.
      * 
      */
     @Import(name="lang")
     private @Nullable Output<String> lang;
 
     /**
-     * @return The language. Valid values: &#34;zh&#34;, &#34;en&#34;, &#34;jp&#34;.
+     * @return The language. Valid values: `zh`, `en`, `jp`.
      * 
      */
     public Optional<Output<String>> lang() {
@@ -49,7 +49,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use &#39;zone_name&#39; instead.
+     * The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated from version 1.107.0. Use &#39;zone_name&#39; instead.
      * 
@@ -59,7 +59,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use &#39;zone_name&#39; instead.
+     * @return The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated from version 1.107.0. Use &#39;zone_name&#39; instead.
      * 
@@ -72,8 +72,8 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The recursive DNS proxy. Valid values:
      * - ZONE: indicates that the recursive DNS proxy is disabled.
-     * - RECORD: indicates that the recursive DNS proxy is enabled.
-     *   Default to &#34;ZONE&#34;.
+     * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+     *   Default to `ZONE`.
      * 
      */
     @Import(name="proxyPattern")
@@ -82,8 +82,8 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The recursive DNS proxy. Valid values:
      * - ZONE: indicates that the recursive DNS proxy is disabled.
-     * - RECORD: indicates that the recursive DNS proxy is enabled.
-     *   Default to &#34;ZONE&#34;.
+     * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+     *   Default to `ZONE`.
      * 
      */
     public Optional<Output<String>> proxyPattern() {
@@ -121,14 +121,18 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+     * The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+     * 
+     * &gt; **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
      * 
      */
     @Import(name="syncStatus")
     private @Nullable Output<String> syncStatus;
 
     /**
-     * @return The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+     * @return The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+     * 
+     * &gt; **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
      * 
      */
     public Optional<Output<String>> syncStatus() {
@@ -181,14 +185,14 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+     * The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
      * 
      */
     @Import(name="zoneName")
     private @Nullable Output<String> zoneName;
 
     /**
-     * @return The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+     * @return The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
      * 
      */
     public Optional<Output<String>> zoneName() {
@@ -251,7 +255,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lang The language. Valid values: &#34;zh&#34;, &#34;en&#34;, &#34;jp&#34;.
+         * @param lang The language. Valid values: `zh`, `en`, `jp`.
          * 
          * @return builder
          * 
@@ -262,7 +266,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lang The language. Valid values: &#34;zh&#34;, &#34;en&#34;, &#34;jp&#34;.
+         * @param lang The language. Valid values: `zh`, `en`, `jp`.
          * 
          * @return builder
          * 
@@ -272,7 +276,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use &#39;zone_name&#39; instead.
+         * @param name The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
          * 
          * @return builder
          * 
@@ -286,7 +290,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use &#39;zone_name&#39; instead.
+         * @param name The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
          * 
          * @return builder
          * 
@@ -301,8 +305,8 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param proxyPattern The recursive DNS proxy. Valid values:
          * - ZONE: indicates that the recursive DNS proxy is disabled.
-         * - RECORD: indicates that the recursive DNS proxy is enabled.
-         *   Default to &#34;ZONE&#34;.
+         * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+         *   Default to `ZONE`.
          * 
          * @return builder
          * 
@@ -315,8 +319,8 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param proxyPattern The recursive DNS proxy. Valid values:
          * - ZONE: indicates that the recursive DNS proxy is disabled.
-         * - RECORD: indicates that the recursive DNS proxy is enabled.
-         *   Default to &#34;ZONE&#34;.
+         * - `RECORD`: indicates that the recursive DNS proxy is enabled.
+         *   Default to `ZONE`.
          * 
          * @return builder
          * 
@@ -368,7 +372,9 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param syncStatus The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+         * @param syncStatus The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+         * 
+         * &gt; **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
          * 
          * @return builder
          * 
@@ -379,7 +385,9 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param syncStatus The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+         * @param syncStatus The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+         * 
+         * &gt; **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
          * 
          * @return builder
          * 
@@ -462,7 +470,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneName The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+         * @param zoneName The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
          * 
          * @return builder
          * 
@@ -473,7 +481,7 @@ public final class ZoneArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneName The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+         * @param zoneName The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
          * 
          * @return builder
          * 

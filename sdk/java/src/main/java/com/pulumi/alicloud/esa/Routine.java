@@ -10,6 +10,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -104,14 +105,14 @@ public class Routine extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.codeDescription);
     }
     /**
-     * The time when the routine was created.
+     * (String) The time when the routine was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the routine was created.
+     * @return (String) The time when the routine was created.
      * 
      */
     public Output<String> createTime() {
@@ -146,14 +147,28 @@ public class Routine extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The most recent committed code version of the routine.
+     * Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     * 
+     */
+    @Export(name="hasAssets", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> hasAssets;
+
+    /**
+     * @return Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     * 
+     */
+    public Output<Boolean> hasAssets() {
+        return this.hasAssets;
+    }
+    /**
+     * (String) The most recent committed code version of the routine.
      * 
      */
     @Export(name="latestCodeVersion", refs={String.class}, tree="[0]")
     private Output<String> latestCodeVersion;
 
     /**
-     * @return The most recent committed code version of the routine.
+     * @return (String) The most recent committed code version of the routine.
      * 
      */
     public Output<String> latestCodeVersion() {

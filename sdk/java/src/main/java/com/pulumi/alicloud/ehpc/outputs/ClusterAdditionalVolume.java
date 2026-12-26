@@ -54,7 +54,7 @@ public final class ClusterAdditionalVolume {
      */
     private @Nullable String volumeMountpoint;
     /**
-     * @return The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+     * @return The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
      * 
      */
     private @Nullable String volumeProtocol;
@@ -122,7 +122,7 @@ public final class ClusterAdditionalVolume {
         return Optional.ofNullable(this.volumeMountpoint);
     }
     /**
-     * @return The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+     * @return The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
      * 
      */
     public Optional<String> volumeProtocol() {

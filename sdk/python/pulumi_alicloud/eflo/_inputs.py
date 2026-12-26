@@ -45,6 +45,8 @@ __all__ = [
     'ClusterNodeGroupArgsDict',
     'ClusterNodeGroupNodeArgs',
     'ClusterNodeGroupNodeArgsDict',
+    'ClusterNodeGroupSystemDiskArgs',
+    'ClusterNodeGroupSystemDiskArgsDict',
     'ExperimentPlanTemplateTemplatePipelineArgs',
     'ExperimentPlanTemplateTemplatePipelineArgsDict',
     'ExperimentPlanTemplateTemplatePipelineEnvParamsArgs',
@@ -71,6 +73,8 @@ __all__ = [
     'NodeGroupIpAllocationPolicyNodePolicyBondArgsDict',
     'NodeGroupNodeArgs',
     'NodeGroupNodeArgsDict',
+    'NodeGroupSystemDiskArgs',
+    'NodeGroupSystemDiskArgsDict',
     'NodeIpAllocationPolicyArgs',
     'NodeIpAllocationPolicyArgsDict',
     'NodeIpAllocationPolicyBondPolicyArgs',
@@ -971,9 +975,21 @@ class ClusterNetworksVpdInfoArgs:
 
 
 class ClusterNodeGroupArgsDict(TypedDict):
+    file_system_mount_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable file system mounting.
+    """
     image_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     System Image ID
+    """
+    key_pair_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the key pair.
+    """
+    login_password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Login Password
     """
     machine_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -991,9 +1007,21 @@ class ClusterNodeGroupArgsDict(TypedDict):
     """
     Node List See `nodes` below.
     """
+    ram_role_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The RAM role name of the node.
+    """
+    system_disk: NotRequired[pulumi.Input[Optional['ClusterNodeGroupSystemDiskArgsDict']]]
+    """
+    System disk configuration. See `system_disk` below.
+    """
     user_data: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
+    """
+    virtual_gpu_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable GPU splitting.
     """
     zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1003,24 +1031,42 @@ class ClusterNodeGroupArgsDict(TypedDict):
 @pulumi.input_type
 class ClusterNodeGroupArgs:
     def __init__(__self__, *,
+                 file_system_mount_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_pair_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 login_password: pulumi.Input[Optional[_builtins.str]] = None,
                  machine_type: pulumi.Input[Optional[_builtins.str]] = None,
                  node_group_description: pulumi.Input[Optional[_builtins.str]] = None,
                  node_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterNodeGroupNodeArgs']]]] = None,
+                 ram_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 system_disk: pulumi.Input[Optional['ClusterNodeGroupSystemDiskArgs']] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
+                 virtual_gpu_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
+        :param pulumi.Input[_builtins.bool] file_system_mount_enabled: Whether to enable file system mounting.
         :param pulumi.Input[_builtins.str] image_id: System Image ID
+        :param pulumi.Input[_builtins.str] key_pair_name: The name of the key pair.
+        :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Model
         :param pulumi.Input[_builtins.str] node_group_description: Node Group Description
         :param pulumi.Input[_builtins.str] node_group_name: Node Group Name
         :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupNodeArgs']]] nodes: Node List See `nodes` below.
+        :param pulumi.Input[_builtins.str] ram_role_name: The RAM role name of the node.
+        :param pulumi.Input['ClusterNodeGroupSystemDiskArgs'] system_disk: System disk configuration. See `system_disk` below.
         :param pulumi.Input[_builtins.str] user_data: Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
+        :param pulumi.Input[_builtins.bool] virtual_gpu_enabled: Whether to enable GPU splitting.
         :param pulumi.Input[_builtins.str] zone_id: Zone ID
         """
+        if file_system_mount_enabled is not None:
+            pulumi.set(__self__, "file_system_mount_enabled", file_system_mount_enabled)
         if image_id is not None:
             pulumi.set(__self__, "image_id", image_id)
+        if key_pair_name is not None:
+            pulumi.set(__self__, "key_pair_name", key_pair_name)
+        if login_password is not None:
+            pulumi.set(__self__, "login_password", login_password)
         if machine_type is not None:
             pulumi.set(__self__, "machine_type", machine_type)
         if node_group_description is not None:
@@ -1029,10 +1075,28 @@ class ClusterNodeGroupArgs:
             pulumi.set(__self__, "node_group_name", node_group_name)
         if nodes is not None:
             pulumi.set(__self__, "nodes", nodes)
+        if ram_role_name is not None:
+            pulumi.set(__self__, "ram_role_name", ram_role_name)
+        if system_disk is not None:
+            pulumi.set(__self__, "system_disk", system_disk)
         if user_data is not None:
             pulumi.set(__self__, "user_data", user_data)
+        if virtual_gpu_enabled is not None:
+            pulumi.set(__self__, "virtual_gpu_enabled", virtual_gpu_enabled)
         if zone_id is not None:
             pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="fileSystemMountEnabled")
+    def file_system_mount_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable file system mounting.
+        """
+        return pulumi.get(self, "file_system_mount_enabled")
+
+    @file_system_mount_enabled.setter
+    def file_system_mount_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "file_system_mount_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="imageId")
@@ -1045,6 +1109,30 @@ class ClusterNodeGroupArgs:
     @image_id.setter
     def image_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "image_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyPairName")
+    def key_pair_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the key pair.
+        """
+        return pulumi.get(self, "key_pair_name")
+
+    @key_pair_name.setter
+    def key_pair_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_pair_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loginPassword")
+    def login_password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Login Password
+        """
+        return pulumi.get(self, "login_password")
+
+    @login_password.setter
+    def login_password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "login_password", value)
 
     @_builtins.property
     @pulumi.getter(name="machineType")
@@ -1095,6 +1183,30 @@ class ClusterNodeGroupArgs:
         pulumi.set(self, "nodes", value)
 
     @_builtins.property
+    @pulumi.getter(name="ramRoleName")
+    def ram_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The RAM role name of the node.
+        """
+        return pulumi.get(self, "ram_role_name")
+
+    @ram_role_name.setter
+    def ram_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ram_role_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="systemDisk")
+    def system_disk(self) -> pulumi.Input[Optional['ClusterNodeGroupSystemDiskArgs']]:
+        """
+        System disk configuration. See `system_disk` below.
+        """
+        return pulumi.get(self, "system_disk")
+
+    @system_disk.setter
+    def system_disk(self, value: pulumi.Input[Optional['ClusterNodeGroupSystemDiskArgs']]):
+        pulumi.set(self, "system_disk", value)
+
+    @_builtins.property
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1105,6 +1217,18 @@ class ClusterNodeGroupArgs:
     @user_data.setter
     def user_data(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_data", value)
+
+    @_builtins.property
+    @pulumi.getter(name="virtualGpuEnabled")
+    def virtual_gpu_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable GPU splitting.
+        """
+        return pulumi.get(self, "virtual_gpu_enabled")
+
+    @virtual_gpu_enabled.setter
+    def virtual_gpu_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "virtual_gpu_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
@@ -1205,6 +1329,75 @@ class ClusterNodeGroupNodeArgs:
     @vswitch_id.setter
     def vswitch_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vswitch_id", value)
+
+
+class ClusterNodeGroupSystemDiskArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The category of the system disk. Valid values: `cloud_essd`.
+    """
+    performance_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+    """
+    size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The size of the system disk, in GB.
+    """
+
+@pulumi.input_type
+class ClusterNodeGroupSystemDiskArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 performance_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 size: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] category: The category of the system disk. Valid values: `cloud_essd`.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        :param pulumi.Input[_builtins.int] size: The size of the system disk, in GB.
+        """
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if performance_level is not None:
+            pulumi.set(__self__, "performance_level", performance_level)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The category of the system disk. Valid values: `cloud_essd`.
+        """
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter(name="performanceLevel")
+    def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        """
+        return pulumi.get(self, "performance_level")
+
+    @performance_level.setter
+    def performance_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "performance_level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The size of the system disk, in GB.
+        """
+        return pulumi.get(self, "size")
+
+    @size.setter
+    def size(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "size", value)
 
 
 class ExperimentPlanTemplateTemplatePipelineArgsDict(TypedDict):
@@ -2277,6 +2470,75 @@ class NodeGroupNodeArgs:
     @vswitch_id.setter
     def vswitch_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vswitch_id", value)
+
+
+class NodeGroupSystemDiskArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The category of the system disk. Valid values: `cloud_essd`.
+    """
+    performance_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+    """
+    size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The size of the system disk, in GB.
+    """
+
+@pulumi.input_type
+class NodeGroupSystemDiskArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 performance_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 size: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] category: The category of the system disk. Valid values: `cloud_essd`.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        :param pulumi.Input[_builtins.int] size: The size of the system disk, in GB.
+        """
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if performance_level is not None:
+            pulumi.set(__self__, "performance_level", performance_level)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The category of the system disk. Valid values: `cloud_essd`.
+        """
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter(name="performanceLevel")
+    def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+        """
+        return pulumi.get(self, "performance_level")
+
+    @performance_level.setter
+    def performance_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "performance_level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The size of the system disk, in GB.
+        """
+        return pulumi.get(self, "size")
+
+    @size.setter
+    def size(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "size", value)
 
 
 class NodeIpAllocationPolicyArgsDict(TypedDict):

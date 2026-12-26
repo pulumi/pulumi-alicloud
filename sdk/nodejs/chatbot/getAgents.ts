@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.203.0+.
+ * > **NOTE:** Available since v1.203.0+.
  *
  * ## Example Usage
  *
@@ -60,21 +60,24 @@ export interface GetAgentsArgs {
  */
 export interface GetAgentsResult {
     /**
-     * The agent Name.
+     * (String) The agent Name.
      */
     readonly agentName: string;
     /**
-     * A list of availability zones. Each element contains the following attributes:
+     * A list of availability zones.
      */
     readonly agents: outputs.chatbot.GetAgentsAgent[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of chatbot agents IDs.
+     */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of chatbot agents names.
+     * (List) A list of chatbot agents names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -84,7 +87,7 @@ export interface GetAgentsResult {
 /**
  * This data source provides the Chatbot Agents of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.203.0+.
+ * > **NOTE:** Available since v1.203.0+.
  *
  * ## Example Usage
  *

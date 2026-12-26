@@ -149,14 +149,14 @@ public class RemoteWrite extends com.pulumi.resources.CustomResource {
         return this.clusterId;
     }
     /**
-     * The name of the Remote Write configuration item.
+     * (String) The name of the Remote Write configuration item.
      * 
      */
     @Export(name="remoteWriteName", refs={String.class}, tree="[0]")
     private Output<String> remoteWriteName;
 
     /**
-     * @return The name of the Remote Write configuration item.
+     * @return (String) The name of the Remote Write configuration item.
      * 
      */
     public Output<String> remoteWriteName() {

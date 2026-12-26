@@ -41,6 +41,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
  * import com.pulumi.alicloud.vpc.Switch;
  * import com.pulumi.alicloud.vpc.SwitchArgs;
+ * import com.pulumi.alicloud.ecs.SecurityGroup;
+ * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
+ * import com.pulumi.alicloud.cs.ManagedKubernetes;
+ * import com.pulumi.alicloud.cs.ManagedKubernetesArgs;
  * import com.pulumi.alicloud.apig.Gateway;
  * import com.pulumi.alicloud.apig.GatewayArgs;
  * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
@@ -52,6 +56,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.apig.Source;
  * import com.pulumi.alicloud.apig.SourceArgs;
  * import com.pulumi.alicloud.apig.inputs.SourceK8sSourceInfoArgs;
+ * import com.pulumi.alicloud.apig.inputs.SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -67,7 +72,6 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         final var clusterId = config.require("clusterId");
  *         var default_ = new Network("default", NetworkArgs.builder()
  *             .vpcName(name)
  *             .cidrBlock("10.0.0.0/8")
@@ -78,6 +82,22 @@ import javax.annotation.Nullable;
  *             .vpcId(default_.id())
  *             .zoneId("cn-hangzhou-i")
  *             .cidrBlock("10.0.0.0/24")
+ *             .build());
+ * 
+ *         var defaultSecurityGroup = new SecurityGroup("defaultSecurityGroup", SecurityGroupArgs.builder()
+ *             .securityGroupName(name)
+ *             .vpcId(default_.id())
+ *             .build());
+ * 
+ *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
+ *             .name(name)
+ *             .clusterSpec("ack.pro.small")
+ *             .vswitchIds(defaultSwitch.id())
+ *             .podCidr("172.16.0.0/16")
+ *             .serviceCidr("172.23.0.0/16")
+ *             .slbInternetEnabled(true)
+ *             .newNatGateway(true)
+ *             .deletionProtection(false)
  *             .build());
  * 
  *         var defaultGateway = new Gateway("defaultGateway", GatewayArgs.builder()
@@ -109,7 +129,12 @@ import javax.annotation.Nullable;
  *             .type("K8S")
  *             .gatewayId(defaultGateway.id())
  *             .k8sSourceInfo(SourceK8sSourceInfoArgs.builder()
- *                 .clusterId(clusterId)
+ *                 .clusterId(defaultManagedKubernetes.id())
+ *                 .authorizeSecurityGroupRules(SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs.builder()
+ *                     .securityGroupId(defaultSecurityGroup.id())
+ *                     .portRanges("8080/8082")
+ *                     .description("Allow gateway access")
+ *                     .build())
  *                 .build())
  *             .build());
  * 
@@ -124,6 +149,8 @@ import javax.annotation.Nullable;
  * 
  * APIG Source can be imported using the id, e.g.
  * 
+ * GetSource does not return `authorizeSecurityGroupRules`. If you add non-empty rules after import, the next plan proposes to destroy and replace the Source because the rules are `ForceNew`. Review the plan and arrange a replacement window before applying it.
+ * 
  * ```sh
  * $ pulumi import alicloud:apig/source:Source example &lt;source_id&gt;
  * ```
@@ -132,42 +159,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apig/source:Source")
 public class Source extends com.pulumi.resources.CustomResource {
     /**
-     * The reason for the association status.
+     * (String) The reason for the association status.
      * 
      */
     @Export(name="associationReason", refs={String.class}, tree="[0]")
     private Output<String> associationReason;
 
     /**
-     * @return The reason for the association status.
+     * @return (String) The reason for the association status.
      * 
      */
     public Output<String> associationReason() {
         return this.associationReason;
     }
     /**
-     * The association status of the source.
+     * (String) The association status of the source.
      * 
      */
     @Export(name="associationStatus", refs={String.class}, tree="[0]")
     private Output<String> associationStatus;
 
     /**
-     * @return The association status of the source.
+     * @return (String) The association status of the source.
      * 
      */
     public Output<String> associationStatus() {
         return this.associationStatus;
     }
     /**
-     * The creation timestamp of the source.
+     * (Int) The creation timestamp of the source.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation timestamp of the source.
+     * @return (Int) The creation timestamp of the source.
      * 
      */
     public Output<Integer> createTime() {
@@ -230,14 +257,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The name of the source.
+     * (String) The name of the source.
      * 
      */
     @Export(name="sourceName", refs={String.class}, tree="[0]")
     private Output<String> sourceName;
 
     /**
-     * @return The name of the source.
+     * @return (String) The name of the source.
      * 
      */
     public Output<String> sourceName() {
@@ -258,14 +285,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.type;
     }
     /**
-     * The update timestamp of the source.
+     * (Int) The update timestamp of the source.
      * 
      */
     @Export(name="updateTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> updateTime;
 
     /**
-     * @return The update timestamp of the source.
+     * @return (Int) The update timestamp of the source.
      * 
      */
     public Output<Integer> updateTime() {

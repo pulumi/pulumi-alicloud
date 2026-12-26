@@ -81,7 +81,7 @@ class GetRulesResult:
     @pulumi.getter
     def category(self) -> Optional[_builtins.int]:
         """
-        Sensitive Data Identification Rules for the Type of.
+        (Int) Sensitive Data Identification Rules for the Type of.
         """
         return pulumi.get(self, "category")
 
@@ -89,7 +89,7 @@ class GetRulesResult:
     @pulumi.getter(name="contentCategory")
     def content_category(self) -> Optional[_builtins.str]:
         """
-        The Content Classification.
+        (String) The Content Classification.
         """
         return pulumi.get(self, "content_category")
 
@@ -97,7 +97,7 @@ class GetRulesResult:
     @pulumi.getter(name="customType")
     def custom_type(self) -> Optional[_builtins.int]:
         """
-        Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
+        (Int) Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
         """
         return pulumi.get(self, "custom_type")
 
@@ -122,6 +122,9 @@ class GetRulesResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
+        """
+        (String) The name of rule.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
@@ -133,7 +136,7 @@ class GetRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Rule names.
+        (List) A list of Rule names.
         """
         return pulumi.get(self, "names")
 
@@ -146,7 +149,7 @@ class GetRulesResult:
     @pulumi.getter(name="productId")
     def product_id(self) -> Optional[_builtins.str]:
         """
-        Product ID.
+        (String) Product ID.
         """
         return pulumi.get(self, "product_id")
 
@@ -154,7 +157,7 @@ class GetRulesResult:
     @pulumi.getter(name="riskLevelId")
     def risk_level_id(self) -> Optional[_builtins.str]:
         """
-        Sensitive Data Identification Rules of Risk Level ID. Valid values:1:S1, Weak Risk Level. 2:S2, Medium Risk Level. 3:S3 High Risk Level. 4:S4, the Highest Risk Level.
+        (String) Sensitive Data Identification Rules of Risk Level ID. Valid values: `1` (S1, weak risk level), `2` (S2, medium risk level), `3` (S3, high risk level) and `4` (S4, the highest risk level).
         """
         return pulumi.get(self, "risk_level_id")
 
@@ -167,7 +170,7 @@ class GetRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetRulesRuleResult']:
         """
-        A list of Sddp Rules. Each element contains the following attributes:
+        A list of Sddp Rules.
         """
         return pulumi.get(self, "rules")
 
@@ -175,7 +178,7 @@ class GetRulesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Sensitive Data Identification Rules Detection State of.
+        (Int) Sensitive Data Identification Rules Detection State of.
         """
         return pulumi.get(self, "status")
 
@@ -183,7 +186,7 @@ class GetRulesResult:
     @pulumi.getter(name="warnLevel")
     def warn_level(self) -> Optional[_builtins.int]:
         """
-        The Level of Risk.
+        (Int) The Level of Risk.
         """
         return pulumi.get(self, "warn_level")
 
@@ -251,16 +254,17 @@ def get_rules(category: Optional[_builtins.int] = None,
 
 
     :param _builtins.int category: Sensitive Data Identification Rules for the Type of. Valid values:
-    :param _builtins.str content_category: The Content Classification.
+    :param _builtins.str content_category: The content category. Supported values:
     :param _builtins.int custom_type: Sensitive Data Identification Rules of Type. Valid values:
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Rule IDs.
     :param _builtins.str name: The name of rule.
     :param _builtins.str name_regex: A regex string to filter results by Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_id: Product ID. Valid values:
     :param _builtins.str risk_level_id: Sensitive Data Identification Rules of Risk Level ID. Valid values:
-    :param _builtins.int rule_type: Rule Type.
-    :param _builtins.str status: Sensitive Data Identification Rules Detection State of.
+    :param _builtins.int rule_type: The rule type. Valid values: `1`, `2`, `3`.
+    :param _builtins.str status: Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
     :param _builtins.int warn_level: The Level of Risk. Valid values:
     """
     __args__ = dict()
@@ -336,16 +340,17 @@ def get_rules_output(category: pulumi.Input[Optional[_builtins.int]] = None,
 
 
     :param _builtins.int category: Sensitive Data Identification Rules for the Type of. Valid values:
-    :param _builtins.str content_category: The Content Classification.
+    :param _builtins.str content_category: The content category. Supported values:
     :param _builtins.int custom_type: Sensitive Data Identification Rules of Type. Valid values:
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Rule IDs.
     :param _builtins.str name: The name of rule.
     :param _builtins.str name_regex: A regex string to filter results by Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_id: Product ID. Valid values:
     :param _builtins.str risk_level_id: Sensitive Data Identification Rules of Risk Level ID. Valid values:
-    :param _builtins.int rule_type: Rule Type.
-    :param _builtins.str status: Sensitive Data Identification Rules Detection State of.
+    :param _builtins.int rule_type: The rule type. Valid values: `1`, `2`, `3`.
+    :param _builtins.str status: Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
     :param _builtins.int warn_level: The Level of Risk. Valid values:
     """
     __args__ = dict()

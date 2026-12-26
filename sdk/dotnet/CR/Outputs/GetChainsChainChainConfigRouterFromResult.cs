@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetChainsChainChainConfigRouterFromResult
     {
         /// <summary>
-        /// The name of delivery chain node.
+        /// (String) The name of delivery chain node.
         /// </summary>
         public readonly string NodeName;
 

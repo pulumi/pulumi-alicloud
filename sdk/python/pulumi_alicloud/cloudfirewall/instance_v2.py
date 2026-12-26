@@ -34,13 +34,23 @@ class InstanceV2Args:
         The set of arguments for constructing a InstanceV2 resource.
 
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+               
+               > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `product_type` or `spec` is rejected during planning, so no replacement is planned.
         :param pulumi.Input[_builtins.str] product_code: The product code. Valid values: `cfw`.
         :param pulumi.Input[_builtins.str] product_type: The product type. Valid values: `cfw_elasticity_public_cn`, `cfw_elasticity_public_intl`, `cfw_sub_public_cn`, `cfw_sub_public_intl`.
         :param pulumi.Input[_builtins.str] spec: The edition of the Cloud Firewall instance. Valid values: `payg_version`, `premium_version`, `enterprise_version`,`ultimate_version`.
+               
+               > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values:
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
-        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration. **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.int] period: The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+               
+               > **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
+        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: The unit of the auto-renewal period. Valid values:
                - `M`: Month.
                - `Y`: Year.
@@ -74,6 +84,8 @@ class InstanceV2Args:
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
         The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+
+        > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `product_type` or `spec` is rejected during planning, so no replacement is planned.
         """
         return pulumi.get(self, "payment_type")
 
@@ -110,6 +122,8 @@ class InstanceV2Args:
     def spec(self) -> pulumi.Input[_builtins.str]:
         """
         The edition of the Cloud Firewall instance. Valid values: `payg_version`, `premium_version`, `enterprise_version`,`ultimate_version`.
+
+        > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         """
         return pulumi.get(self, "spec")
 
@@ -133,7 +147,9 @@ class InstanceV2Args:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        The type of modification. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute an update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -145,7 +161,9 @@ class InstanceV2Args:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The prepaid period. **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
+        The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+
+        > **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
         """
         return pulumi.get(self, "period")
 
@@ -157,7 +175,9 @@ class InstanceV2Args:
     @pulumi.getter(name="renewalDuration")
     def renewal_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal duration. **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        The auto-renewal duration.
+
+        > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         """
         return pulumi.get(self, "renewal_duration")
 
@@ -230,15 +250,23 @@ class _InstanceV2State:
         Input properties used for looking up and filtering InstanceV2 resources.
 
         :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The creation time.
-        :param pulumi.Input[_builtins.str] end_time: The end time.
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time.
+        :param pulumi.Input[_builtins.str] end_time: (String) The end time.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
+               
+               > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `product_type` or `spec` is rejected during planning, so no replacement is planned.
+        :param pulumi.Input[_builtins.int] period: The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+               
+               > **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
         :param pulumi.Input[_builtins.str] product_code: The product code. Valid values: `cfw`.
         :param pulumi.Input[_builtins.str] product_type: The product type. Valid values: `cfw_elasticity_public_cn`, `cfw_elasticity_public_intl`, `cfw_sub_public_cn`, `cfw_sub_public_intl`.
-        :param pulumi.Input[_builtins.str] release_time: The release time.
-        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration. **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.str] release_time: (String) The release time.
+        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: The unit of the auto-renewal period. Valid values:
                - `M`: Month.
                - `Y`: Year.
@@ -248,8 +276,10 @@ class _InstanceV2State:
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
         :param pulumi.Input[_builtins.bool] sdl: Data leakage protection status. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] spec: The edition of the Cloud Firewall instance. Valid values: `payg_version`, `premium_version`, `enterprise_version`,`ultimate_version`.
-        :param pulumi.Input[_builtins.str] status: The status of Cloud Firewall Instance.
-        :param pulumi.Input[_builtins.str] user_status: The user status of Cloud Firewall Instance.
+               
+               > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Cloud Firewall Instance.
+        :param pulumi.Input[_builtins.str] user_status: (String) The user status of Cloud Firewall Instance.
         """
         if cfw_log is not None:
             pulumi.set(__self__, "cfw_log", cfw_log)
@@ -300,7 +330,7 @@ class _InstanceV2State:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -312,7 +342,7 @@ class _InstanceV2State:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The end time.
+        (String) The end time.
         """
         return pulumi.get(self, "end_time")
 
@@ -324,7 +354,9 @@ class _InstanceV2State:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        The type of modification. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute an update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -337,6 +369,8 @@ class _InstanceV2State:
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+
+        > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `product_type` or `spec` is rejected during planning, so no replacement is planned.
         """
         return pulumi.get(self, "payment_type")
 
@@ -348,7 +382,9 @@ class _InstanceV2State:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The prepaid period. **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
+        The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+
+        > **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
         """
         return pulumi.get(self, "period")
 
@@ -384,7 +420,7 @@ class _InstanceV2State:
     @pulumi.getter(name="releaseTime")
     def release_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The release time.
+        (String) The release time.
         """
         return pulumi.get(self, "release_time")
 
@@ -396,7 +432,9 @@ class _InstanceV2State:
     @pulumi.getter(name="renewalDuration")
     def renewal_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal duration. **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        The auto-renewal duration.
+
+        > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         """
         return pulumi.get(self, "renewal_duration")
 
@@ -450,6 +488,8 @@ class _InstanceV2State:
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The edition of the Cloud Firewall instance. Valid values: `payg_version`, `premium_version`, `enterprise_version`,`ultimate_version`.
+
+        > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         """
         return pulumi.get(self, "spec")
 
@@ -461,7 +501,7 @@ class _InstanceV2State:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Cloud Firewall Instance.
+        (String) The status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "status")
 
@@ -473,7 +513,7 @@ class _InstanceV2State:
     @pulumi.getter(name="userStatus")
     def user_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The user status of Cloud Firewall Instance.
+        (String) The user status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "user_status")
 
@@ -509,6 +549,10 @@ class InstanceV2(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.269.0.
 
+        > **NOTE:** The billing method of an existing Cloud Firewall instance cannot be converted through the API or Terraform. To convert a `PayAsYouGo` instance to `Subscription`, perform the smooth conversion in the [Cloud Firewall console](https://www.alibabacloud.com/help/en/cloud-firewall/cloudfirewall/product-overview/smoothly-change-the-billing-method-between-pay-as-you-go-and-subscription) (**Overview** > **More** > **Convert Pay-As-You-Go to Subscription**). Changing `payment_type` on an existing instance that has not been converted returns an error, and the instance is never destroyed or recreated. When `payment_type` changes together with `product_type` or `spec` (both ForceNew), the change is rejected during planning instead of planning a replacement. After the conversion, update `payment_type`, `product_type` and `spec` in the configuration to match the converted instance (the instance ID is retained), or import the converted instance with `pulumi import`, and then run `pulumi preview` to confirm that no changes are pending. Changing only `spec` or only `product_type` still replaces the instance.
+
+        > **NOTE:** Destroying an instance releases it immediately and cannot be undone. A `PayAsYouGo` instance is released through the Cloud Firewall `ReleasePostInstance` API. A `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/). If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
+
         ## Example Usage
 
         Basic Usage
@@ -538,12 +582,20 @@ class InstanceV2(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values:
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
+               
+               > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `product_type` or `spec` is rejected during planning, so no replacement is planned.
+        :param pulumi.Input[_builtins.int] period: The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+               
+               > **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
         :param pulumi.Input[_builtins.str] product_code: The product code. Valid values: `cfw`.
         :param pulumi.Input[_builtins.str] product_type: The product type. Valid values: `cfw_elasticity_public_cn`, `cfw_elasticity_public_intl`, `cfw_sub_public_cn`, `cfw_sub_public_intl`.
-        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration. **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: The unit of the auto-renewal period. Valid values:
                - `M`: Month.
                - `Y`: Year.
@@ -553,6 +605,8 @@ class InstanceV2(pulumi.CustomResource):
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
         :param pulumi.Input[_builtins.bool] sdl: Data leakage protection status. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] spec: The edition of the Cloud Firewall instance. Valid values: `payg_version`, `premium_version`, `enterprise_version`,`ultimate_version`.
+               
+               > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         """
         ...
     @overload
@@ -568,6 +622,10 @@ class InstanceV2(pulumi.CustomResource):
         For information about Cloud Firewall Instance V2 and how to use it, see [What is Instance V2](https://www.alibabacloud.com/help/en/product/90174.htm).
 
         > **NOTE:** Available since v1.269.0.
+
+        > **NOTE:** The billing method of an existing Cloud Firewall instance cannot be converted through the API or Terraform. To convert a `PayAsYouGo` instance to `Subscription`, perform the smooth conversion in the [Cloud Firewall console](https://www.alibabacloud.com/help/en/cloud-firewall/cloudfirewall/product-overview/smoothly-change-the-billing-method-between-pay-as-you-go-and-subscription) (**Overview** > **More** > **Convert Pay-As-You-Go to Subscription**). Changing `payment_type` on an existing instance that has not been converted returns an error, and the instance is never destroyed or recreated. When `payment_type` changes together with `product_type` or `spec` (both ForceNew), the change is rejected during planning instead of planning a replacement. After the conversion, update `payment_type`, `product_type` and `spec` in the configuration to match the converted instance (the instance ID is retained), or import the converted instance with `pulumi import`, and then run `pulumi preview` to confirm that no changes are pending. Changing only `spec` or only `product_type` still replaces the instance.
+
+        > **NOTE:** Destroying an instance releases it immediately and cannot be undone. A `PayAsYouGo` instance is released through the Cloud Firewall `ReleasePostInstance` API. A `Subscription` instance is unsubscribed through the BSS `RefundInstance` API with immediate release, so the unused part of the subscription is refunded according to the [unsubscription rules](https://www.alibabacloud.com/help/en/user-center/cancel-subscription/). If the refund is rejected, for example because the instance is not eligible for a refund, the refund quota is exhausted or the instance has an unsettled order, `terraform destroy` fails and the instance is kept so that the state still matches the cloud.
 
         ## Example Usage
 
@@ -688,15 +746,23 @@ class InstanceV2(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values:
-        :param pulumi.Input[_builtins.str] create_time: The creation time.
-        :param pulumi.Input[_builtins.str] end_time: The end time.
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time.
+        :param pulumi.Input[_builtins.str] end_time: (String) The end time.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
+               
+               > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `product_type` or `spec` is rejected during planning, so no replacement is planned.
+        :param pulumi.Input[_builtins.int] period: The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+               
+               > **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
         :param pulumi.Input[_builtins.str] product_code: The product code. Valid values: `cfw`.
         :param pulumi.Input[_builtins.str] product_type: The product type. Valid values: `cfw_elasticity_public_cn`, `cfw_elasticity_public_intl`, `cfw_sub_public_cn`, `cfw_sub_public_intl`.
-        :param pulumi.Input[_builtins.str] release_time: The release time.
-        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration. **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.str] release_time: (String) The release time.
+        :param pulumi.Input[_builtins.int] renewal_duration: The auto-renewal duration.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: The unit of the auto-renewal period. Valid values:
                - `M`: Month.
                - `Y`: Year.
@@ -706,8 +772,10 @@ class InstanceV2(pulumi.CustomResource):
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
         :param pulumi.Input[_builtins.bool] sdl: Data leakage protection status. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] spec: The edition of the Cloud Firewall instance. Valid values: `payg_version`, `premium_version`, `enterprise_version`,`ultimate_version`.
-        :param pulumi.Input[_builtins.str] status: The status of Cloud Firewall Instance.
-        :param pulumi.Input[_builtins.str] user_status: The user status of Cloud Firewall Instance.
+               
+               > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Cloud Firewall Instance.
+        :param pulumi.Input[_builtins.str] user_status: (String) The user status of Cloud Firewall Instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -781,7 +849,7 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -789,7 +857,7 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The end time.
+        (String) The end time.
         """
         return pulumi.get(self, "end_time")
 
@@ -797,7 +865,9 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        The type of modification. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute an update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -806,6 +876,8 @@ class InstanceV2(pulumi.CustomResource):
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
         The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+
+        > **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `product_type` or `spec` is rejected during planning, so no replacement is planned.
         """
         return pulumi.get(self, "payment_type")
 
@@ -813,7 +885,9 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The prepaid period. **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
+        The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+
+        > **NOTE:** If `payment_type` is set to `Subscription`, `period` is required.
         """
         return pulumi.get(self, "period")
 
@@ -837,7 +911,7 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="releaseTime")
     def release_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The release time.
+        (String) The release time.
         """
         return pulumi.get(self, "release_time")
 
@@ -845,7 +919,9 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="renewalDuration")
     def renewal_duration(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The auto-renewal duration. **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        The auto-renewal duration.
+
+        > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         """
         return pulumi.get(self, "renewal_duration")
 
@@ -883,6 +959,8 @@ class InstanceV2(pulumi.CustomResource):
     def spec(self) -> pulumi.Output[_builtins.str]:
         """
         The edition of the Cloud Firewall instance. Valid values: `payg_version`, `premium_version`, `enterprise_version`,`ultimate_version`.
+
+        > **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
         """
         return pulumi.get(self, "spec")
 
@@ -890,7 +968,7 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Cloud Firewall Instance.
+        (String) The status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "status")
 
@@ -898,7 +976,7 @@ class InstanceV2(pulumi.CustomResource):
     @pulumi.getter(name="userStatus")
     def user_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The user status of Cloud Firewall Instance.
+        (String) The user status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "user_status")
 

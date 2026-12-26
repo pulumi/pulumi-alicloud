@@ -31,7 +31,9 @@ class CertificateArgs:
         :param pulumi.Input[_builtins.str] domain: The domain that you want to add to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
         :param pulumi.Input[_builtins.str] certificate: Certificate file content.
-        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.
+               
+               > **NOTE:** you can also use Certificate ID saved in SSL.
         :param pulumi.Input[_builtins.str] certificate_name: Certificate file name.
         :param pulumi.Input[_builtins.str] private_key: The private key.
         """
@@ -86,7 +88,9 @@ class CertificateArgs:
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        The certificate id is automatically generated when you upload your certificate content.
+
+        > **NOTE:** you can also use Certificate ID saved in SSL.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -132,7 +136,9 @@ class _CertificateState:
         Input properties used for looking up and filtering Certificate resources.
 
         :param pulumi.Input[_builtins.str] certificate: Certificate file content.
-        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.
+               
+               > **NOTE:** you can also use Certificate ID saved in SSL.
         :param pulumi.Input[_builtins.str] certificate_name: Certificate file name.
         :param pulumi.Input[_builtins.str] domain: The domain that you want to add to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
@@ -167,7 +173,9 @@ class _CertificateState:
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        The certificate id is automatically generated when you upload your certificate content.
+
+        > **NOTE:** you can also use Certificate ID saved in SSL.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -242,7 +250,7 @@ class Certificate(pulumi.CustomResource):
 
         For information about WAF Certificate and how to use it, see [What is Certificate](https://www.alibabacloud.com/help/doc-detail/28517.htm).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0+.
 
         ## Example Usage
 
@@ -278,7 +286,9 @@ class Certificate(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate: Certificate file content.
-        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.
+               
+               > **NOTE:** you can also use Certificate ID saved in SSL.
         :param pulumi.Input[_builtins.str] certificate_name: Certificate file name.
         :param pulumi.Input[_builtins.str] domain: The domain that you want to add to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
@@ -295,7 +305,7 @@ class Certificate(pulumi.CustomResource):
 
         For information about WAF Certificate and how to use it, see [What is Certificate](https://www.alibabacloud.com/help/doc-detail/28517.htm).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0+.
 
         ## Example Usage
 
@@ -392,7 +402,9 @@ class Certificate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate: Certificate file content.
-        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        :param pulumi.Input[_builtins.str] certificate_id: The certificate id is automatically generated when you upload your certificate content.
+               
+               > **NOTE:** you can also use Certificate ID saved in SSL.
         :param pulumi.Input[_builtins.str] certificate_name: Certificate file name.
         :param pulumi.Input[_builtins.str] domain: The domain that you want to add to WAF.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the WAF instance.
@@ -440,7 +452,9 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+        The certificate id is automatically generated when you upload your certificate content.
+
+        > **NOTE:** you can also use Certificate ID saved in SSL.
         """
         return pulumi.get(self, "certificate_id")
 

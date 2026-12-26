@@ -32,6 +32,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] dns_security: DNS security level. Valid values: `no`, `basic`, `advanced`.
         :param pulumi.Input[_builtins.str] domain_numbers: Number of domain names bound.
         :param pulumi.Input[_builtins.str] version_code: Paid package version. Valid values: `version_personal`, `version_enterprise_basic`, `version_enterprise_advanced`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
         :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, default to `ManualRenewal`.
@@ -87,6 +88,9 @@ class InstanceArgs:
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+        """
         return pulumi.get(self, "payment_type")
 
     @payment_type.setter
@@ -146,11 +150,12 @@ class _InstanceState:
 
         :param pulumi.Input[_builtins.str] dns_security: DNS security level. Valid values: `no`, `basic`, `advanced`.
         :param pulumi.Input[_builtins.str] domain_numbers: Number of domain names bound.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
         :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, default to `ManualRenewal`.
         :param pulumi.Input[_builtins.str] version_code: Paid package version. Valid values: `version_personal`, `version_enterprise_basic`, `version_enterprise_advanced`.
-        :param pulumi.Input[_builtins.str] version_name: Paid package version name.
+        :param pulumi.Input[_builtins.str] version_name: (String) Paid package version name.
         """
         if dns_security is not None:
             pulumi.set(__self__, "dns_security", dns_security)
@@ -196,6 +201,9 @@ class _InstanceState:
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+        """
         return pulumi.get(self, "payment_type")
 
     @payment_type.setter
@@ -254,7 +262,7 @@ class _InstanceState:
     @pulumi.getter(name="versionName")
     def version_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Paid package version name.
+        (String) Paid package version name.
         """
         return pulumi.get(self, "version_name")
 
@@ -282,7 +290,7 @@ class Instance(pulumi.CustomResource):
 
         > **DEPRECATED:** This resource has been renamed to dns.AlidnsInstance from version 1.95.0.
 
-        > **NOTE:** Available in v1.80.0+.
+        > **NOTE:** Available since v1.80.0.
 
         ## Example Usage
 
@@ -316,6 +324,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dns_security: DNS security level. Valid values: `no`, `basic`, `advanced`.
         :param pulumi.Input[_builtins.str] domain_numbers: Number of domain names bound.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
         :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, default to `ManualRenewal`.
@@ -332,7 +341,7 @@ class Instance(pulumi.CustomResource):
 
         > **DEPRECATED:** This resource has been renamed to dns.AlidnsInstance from version 1.95.0.
 
-        > **NOTE:** Available in v1.80.0+.
+        > **NOTE:** Available since v1.80.0.
 
         ## Example Usage
 
@@ -434,11 +443,12 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dns_security: DNS security level. Valid values: `no`, `basic`, `advanced`.
         :param pulumi.Input[_builtins.str] domain_numbers: Number of domain names bound.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
         :param pulumi.Input[_builtins.int] period: Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, the unit is month. When setting RenewalStatus to AutoRenewal, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`, `ManualRenewal`, default to `ManualRenewal`.
         :param pulumi.Input[_builtins.str] version_code: Paid package version. Valid values: `version_personal`, `version_enterprise_basic`, `version_enterprise_advanced`.
-        :param pulumi.Input[_builtins.str] version_name: Paid package version name.
+        :param pulumi.Input[_builtins.str] version_name: (String) Paid package version name.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -495,6 +505,9 @@ class Instance(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+        """
         return pulumi.get(self, "payment_type")
 
     @_builtins.property
@@ -533,7 +546,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="versionName")
     def version_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Paid package version name.
+        (String) Paid package version name.
         """
         return pulumi.get(self, "version_name")
 

@@ -20,7 +20,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
 
     /**
      * The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      * 
      */
     @Import(name="accessGroupName")
@@ -28,7 +28,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
 
     /**
      * @return The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      * 
      */
     public Optional<Output<String>> accessGroupName() {
@@ -39,6 +39,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
      * Description of the protocol service mount target. Display as the export directory name in the console.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -51,6 +52,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
      * @return Description of the protocol service mount target. Display as the export directory name in the console.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -98,6 +100,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
      * The ID of the Fileset to be mounted.
      * 
      * Limitations:
+     * 
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -110,6 +113,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
      * @return The ID of the Fileset to be mounted.
      * 
      * Limitations:
+     * 
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -123,11 +127,13 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
      * The path of the CPFS directory to be mounted.
      * 
      * Limitations:
+     * 
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      * 
      * Format:
+     * 
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -140,11 +146,13 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
      * @return The path of the CPFS directory to be mounted.
      * 
      * Limitations:
+     * 
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      * 
      * Format:
+     * 
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -251,7 +259,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
 
         /**
          * @param accessGroupName The permission group name.
-         * Default value: DEFAULT_VPC_GROUP_NAME
+         * Default value: `DEFAULT_VPC_GROUP_NAME`
          * 
          * @return builder
          * 
@@ -263,7 +271,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
 
         /**
          * @param accessGroupName The permission group name.
-         * Default value: DEFAULT_VPC_GROUP_NAME
+         * Default value: `DEFAULT_VPC_GROUP_NAME`
          * 
          * @return builder
          * 
@@ -276,6 +284,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
          * @param description Description of the protocol service mount target. Display as the export directory name in the console.
          * 
          * Limitations:
+         * 
          * - Length is 2~128 English or Chinese characters.
          * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -292,6 +301,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
          * @param description Description of the protocol service mount target. Display as the export directory name in the console.
          * 
          * Limitations:
+         * 
          * - Length is 2~128 English or Chinese characters.
          * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
          * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -353,6 +363,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
          * @param fsetId The ID of the Fileset to be mounted.
          * 
          * Limitations:
+         * 
          * - The Fileset must already exist.
          * - A Fileset allows only one export directory to be created.
          * - Fileset and Path can and must specify only one.
@@ -369,6 +380,7 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
          * @param fsetId The ID of the Fileset to be mounted.
          * 
          * Limitations:
+         * 
          * - The Fileset must already exist.
          * - A Fileset allows only one export directory to be created.
          * - Fileset and Path can and must specify only one.
@@ -384,11 +396,13 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
          * @param path The path of the CPFS directory to be mounted.
          * 
          * Limitations:
+         * 
          * - The directory must be an existing directory on the CPFS.
          * - Only one export is allowed for the same directory.
          * - Fileset and Path can and must specify only one.
          * 
          * Format:
+         * 
          * - 1~1024 characters in length.
          * - Use UTF-8 encoding.
          * - Must start and end with a forward slash (/) and root directory is/.
@@ -405,11 +419,13 @@ public final class ProtocolMountTargetArgs extends com.pulumi.resources.Resource
          * @param path The path of the CPFS directory to be mounted.
          * 
          * Limitations:
+         * 
          * - The directory must be an existing directory on the CPFS.
          * - Only one export is allowed for the same directory.
          * - Fileset and Path can and must specify only one.
          * 
          * Format:
+         * 
          * - 1~1024 characters in length.
          * - Use UTF-8 encoding.
          * - Must start and end with a forward slash (/) and root directory is/.

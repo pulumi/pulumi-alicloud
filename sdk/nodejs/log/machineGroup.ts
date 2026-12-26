@@ -8,6 +8,8 @@ import * as utilities from "../utilities";
  * Log Service manages all the ECS instances whose logs need to be collected by using the Logtail client in the form of machine groups.
  *  [Refer to details](https://www.alibabacloud.com/help/doc-detail/28966.htm)
  *
+ * > **NOTE:** Available since v1.9.5.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -96,7 +98,7 @@ export class MachineGroup extends pulumi.CustomResource {
      */
     declare public readonly identifyLists: pulumi.Output<string[]>;
     /**
-     * The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+     * The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
      */
     declare public readonly identifyType: pulumi.Output<string | undefined>;
     /**
@@ -158,7 +160,7 @@ export interface MachineGroupState {
      */
     identifyLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+     * The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
      */
     identifyType?: pulumi.Input<string | undefined>;
     /**
@@ -184,7 +186,7 @@ export interface MachineGroupArgs {
      */
     identifyLists: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+     * The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
      */
     identifyType?: pulumi.Input<string | undefined>;
     /**

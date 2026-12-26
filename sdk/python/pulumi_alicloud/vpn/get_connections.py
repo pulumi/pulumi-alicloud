@@ -57,7 +57,7 @@ class GetConnectionsResult:
     @pulumi.getter
     def connections(self) -> Sequence['outputs.GetConnectionsConnectionResult']:
         """
-        A list of VPN connections. Each element contains the following attributes:
+        A list of VPN connections.
         """
         return pulumi.get(self, "connections")
 
@@ -65,7 +65,7 @@ class GetConnectionsResult:
     @pulumi.getter(name="customerGatewayId")
     def customer_gateway_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the customer gateway in Tunnel.
+        (String) The ID of the customer gateway in Tunnel.
         """
         return pulumi.get(self, "customer_gateway_id")
 
@@ -81,7 +81,7 @@ class GetConnectionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        (Optional) IDs of the VPN connections.
+        (List) IDs of the VPN connections.
         """
         return pulumi.get(self, "ids")
 
@@ -94,7 +94,7 @@ class GetConnectionsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        (Optional) names of the VPN connections.
+        (List) Names of the VPN connections.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetConnectionsResult:
     @pulumi.getter(name="vpnGatewayId")
     def vpn_gateway_id(self) -> Optional[_builtins.str]:
         """
-        ID of the VPN gateway.
+        (String) ID of the VPN gateway.
         """
         return pulumi.get(self, "vpn_gateway_id")
 

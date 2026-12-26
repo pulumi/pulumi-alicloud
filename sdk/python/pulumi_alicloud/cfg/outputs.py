@@ -456,7 +456,7 @@ class ReportTemplateReportScope(dict):
                - AggregatorId
                - CompliancePackId
                - RuleId
-        :param _builtins.str match_type: The matching logic. Currently, only In is supported.
+        :param _builtins.str match_type: The matching logic. Currently, only In is supported. Valid values: `In`.
         :param _builtins.str value: The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
         """
         if key is not None:
@@ -481,7 +481,7 @@ class ReportTemplateReportScope(dict):
     @pulumi.getter(name="matchType")
     def match_type(self) -> Optional[_builtins.str]:
         """
-        The matching logic. Currently, only In is supported.
+        The matching logic. Currently, only In is supported. Valid values: `In`.
         """
         return pulumi.get(self, "match_type")
 
@@ -517,8 +517,8 @@ class RuleCompliance(dict):
                  compliance_type: Optional[_builtins.str] = None,
                  count: Optional[_builtins.int] = None):
         """
-        :param _builtins.str compliance_type: The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
-        :param _builtins.int count: The count of compliance.
+        :param _builtins.str compliance_type: (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+        :param _builtins.int count: (Int) The count of compliance.
         """
         if compliance_type is not None:
             pulumi.set(__self__, "compliance_type", compliance_type)
@@ -529,7 +529,7 @@ class RuleCompliance(dict):
     @pulumi.getter(name="complianceType")
     def compliance_type(self) -> Optional[_builtins.str]:
         """
-        The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+        (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
         """
         return pulumi.get(self, "compliance_type")
 
@@ -537,7 +537,7 @@ class RuleCompliance(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        The count of compliance.
+        (Int) The count of compliance.
         """
         return pulumi.get(self, "count")
 
@@ -555,14 +555,14 @@ class GetAggregateCompliancePacksPackResult(dict):
                  risk_level: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.str account_id: The Aliyun User Id.
-        :param _builtins.str aggregate_compliance_pack_name: The Aggregate Compliance Package Name.
-        :param _builtins.str aggregator_compliance_pack_id: The Aggregate Compliance Package Id.
-        :param _builtins.str compliance_pack_template_id: The template ID of the Compliance Package.
+        :param _builtins.str account_id: (String) The Aliyun User Id.
+        :param _builtins.str aggregate_compliance_pack_name: (String) The Aggregate Compliance Package Name.
+        :param _builtins.str aggregator_compliance_pack_id: (String) The Aggregate Compliance Package Id.
+        :param _builtins.str compliance_pack_template_id: (String) The template ID of the Compliance Package.
         :param Sequence['GetAggregateCompliancePacksPackConfigRuleArgs'] config_rules: A list of The Aggregate Compliance Package Rules.
-        :param _builtins.str description: The description of aggregate compliance pack.
-        :param _builtins.str id: The ID of the Aggregate Compliance Pack.
-        :param _builtins.int risk_level: The Risk Level.
+        :param _builtins.str description: (String) The description of aggregate compliance pack.
+        :param _builtins.str id: (String) The ID of the Aggregate Compliance Pack.
+        :param _builtins.int risk_level: (Int) The Risk Level.
         :param _builtins.str status: The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
         """
         pulumi.set(__self__, "account_id", account_id)
@@ -579,7 +579,7 @@ class GetAggregateCompliancePacksPackResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The Aliyun User Id.
+        (String) The Aliyun User Id.
         """
         return pulumi.get(self, "account_id")
 
@@ -587,7 +587,7 @@ class GetAggregateCompliancePacksPackResult(dict):
     @pulumi.getter(name="aggregateCompliancePackName")
     def aggregate_compliance_pack_name(self) -> _builtins.str:
         """
-        The Aggregate Compliance Package Name.
+        (String) The Aggregate Compliance Package Name.
         """
         return pulumi.get(self, "aggregate_compliance_pack_name")
 
@@ -595,7 +595,7 @@ class GetAggregateCompliancePacksPackResult(dict):
     @pulumi.getter(name="aggregatorCompliancePackId")
     def aggregator_compliance_pack_id(self) -> _builtins.str:
         """
-        The Aggregate Compliance Package Id.
+        (String) The Aggregate Compliance Package Id.
         """
         return pulumi.get(self, "aggregator_compliance_pack_id")
 
@@ -603,7 +603,7 @@ class GetAggregateCompliancePacksPackResult(dict):
     @pulumi.getter(name="compliancePackTemplateId")
     def compliance_pack_template_id(self) -> _builtins.str:
         """
-        The template ID of the Compliance Package.
+        (String) The template ID of the Compliance Package.
         """
         return pulumi.get(self, "compliance_pack_template_id")
 
@@ -619,7 +619,7 @@ class GetAggregateCompliancePacksPackResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of aggregate compliance pack.
+        (String) The description of aggregate compliance pack.
         """
         return pulumi.get(self, "description")
 
@@ -627,7 +627,7 @@ class GetAggregateCompliancePacksPackResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Aggregate Compliance Pack.
+        (String) The ID of the Aggregate Compliance Pack.
         """
         return pulumi.get(self, "id")
 
@@ -635,7 +635,7 @@ class GetAggregateCompliancePacksPackResult(dict):
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> _builtins.int:
         """
-        The Risk Level.
+        (Int) The Risk Level.
         """
         return pulumi.get(self, "risk_level")
 
@@ -655,9 +655,9 @@ class GetAggregateCompliancePacksPackConfigRuleResult(dict):
                  config_rule_parameters: Sequence['outputs.GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterResult'],
                  managed_rule_identifier: _builtins.str):
         """
-        :param _builtins.str config_rule_id: The ID of the rule.
+        :param _builtins.str config_rule_id: (String) The ID of the rule.
         :param Sequence['GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterArgs'] config_rule_parameters: A list of parameter rules.
-        :param _builtins.str managed_rule_identifier: Managed Rule Identifier.
+        :param _builtins.str managed_rule_identifier: (String) Managed Rule Identifier.
         """
         pulumi.set(__self__, "config_rule_id", config_rule_id)
         pulumi.set(__self__, "config_rule_parameters", config_rule_parameters)
@@ -667,7 +667,7 @@ class GetAggregateCompliancePacksPackConfigRuleResult(dict):
     @pulumi.getter(name="configRuleId")
     def config_rule_id(self) -> _builtins.str:
         """
-        The ID of the rule.
+        (String) The ID of the rule.
         """
         return pulumi.get(self, "config_rule_id")
 
@@ -683,7 +683,7 @@ class GetAggregateCompliancePacksPackConfigRuleResult(dict):
     @pulumi.getter(name="managedRuleIdentifier")
     def managed_rule_identifier(self) -> _builtins.str:
         """
-        Managed Rule Identifier.
+        (String) Managed Rule Identifier.
         """
         return pulumi.get(self, "managed_rule_identifier")
 
@@ -695,9 +695,9 @@ class GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
                  parameter_value: _builtins.str,
                  required: _builtins.bool):
         """
-        :param _builtins.str parameter_name: The Parameter Name.
-        :param _builtins.str parameter_value: The Parameter Value.
-        :param _builtins.bool required: Required.
+        :param _builtins.str parameter_name: (String) The Parameter Name.
+        :param _builtins.str parameter_value: (String) The Parameter Value.
+        :param _builtins.bool required: (Bool) Required.
         """
         pulumi.set(__self__, "parameter_name", parameter_name)
         pulumi.set(__self__, "parameter_value", parameter_value)
@@ -707,7 +707,7 @@ class GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
     @pulumi.getter(name="parameterName")
     def parameter_name(self) -> _builtins.str:
         """
-        The Parameter Name.
+        (String) The Parameter Name.
         """
         return pulumi.get(self, "parameter_name")
 
@@ -715,7 +715,7 @@ class GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        The Parameter Value.
+        (String) The Parameter Value.
         """
         return pulumi.get(self, "parameter_value")
 
@@ -723,7 +723,7 @@ class GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
     @pulumi.getter
     def required(self) -> _builtins.bool:
         """
-        Required.
+        (Bool) Required.
         """
         return pulumi.get(self, "required")
 
@@ -756,30 +756,30 @@ class GetAggregateConfigRulesRuleResult(dict):
                  tag_key_scope: _builtins.str,
                  tag_value_scope: _builtins.str):
         """
-        :param _builtins.str account_id: The Aliyun User ID.
+        :param _builtins.str account_id: (String) The Aliyun User ID.
         :param _builtins.str aggregate_config_rule_name: The config rule name.
         :param _builtins.str aggregator_id: The ID of aggregator.
-        :param _builtins.str compliance_pack_id: The ID of Compliance Package.
+        :param _builtins.str compliance_pack_id: (String) The ID of Compliance Package.
         :param Sequence['GetAggregateConfigRulesRuleComplianceArgs'] compliances: The Compliance information.
-        :param _builtins.str config_rule_arn: The config rule arn.
-        :param _builtins.str config_rule_id: The ID of the rule.
-        :param _builtins.str config_rule_trigger_types: The trigger types of config rules.
-        :param _builtins.str description: The description of the rule.
-        :param _builtins.str event_source: Event source of the Config Rule.
-        :param _builtins.str exclude_resource_ids_scope: The id of the resources to be evaluated against the rule.
-        :param _builtins.str id: The ID of the Aggregate Config Rule.
-        :param Mapping[str, _builtins.str] input_parameters: The settings of the input parameters for the rule.
-        :param _builtins.str maximum_execution_frequency: The frequency of the compliance evaluations.
-        :param _builtins.str modified_timestamp: The timestamp when the rule was last modified.
-        :param _builtins.str region_ids_scope: The scope of resource region ids.
-        :param _builtins.str resource_group_ids_scope: The scope of resource group ids.
-        :param Sequence[_builtins.str] resource_types_scopes: The types of resources evaluated by the rule.
-        :param _builtins.int risk_level: The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
-        :param _builtins.str source_identifier: The identifier of the managed rule or the arn of the custom function.
-        :param _builtins.str source_owner: The source owner of the Config Rule.
+        :param _builtins.str config_rule_arn: (String) The config rule arn.
+        :param _builtins.str config_rule_id: (String) The ID of the rule.
+        :param _builtins.str config_rule_trigger_types: (String) The trigger types of config rules.
+        :param _builtins.str description: (String) The description of the rule.
+        :param _builtins.str event_source: (String) Event source of the Config Rule.
+        :param _builtins.str exclude_resource_ids_scope: (String) The id of the resources to be evaluated against the rule.
+        :param _builtins.str id: (String) The ID of the Aggregate Config Rule.
+        :param Mapping[str, _builtins.str] input_parameters: (Map) The settings of the input parameters for the rule.
+        :param _builtins.str maximum_execution_frequency: (String) The frequency of the compliance evaluations.
+        :param _builtins.str modified_timestamp: (String) The timestamp when the rule was last modified.
+        :param _builtins.str region_ids_scope: (String) The scope of resource region ids.
+        :param _builtins.str resource_group_ids_scope: (String) The scope of resource group ids.
+        :param Sequence[_builtins.str] resource_types_scopes: (List) The types of resources evaluated by the rule.
+        :param _builtins.int risk_level: The risk level. Supported values:
+        :param _builtins.str source_identifier: (String) The identifier of the managed rule or the arn of the custom function.
+        :param _builtins.str source_owner: (String) The source owner of the Config Rule.
         :param _builtins.str status: The state of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
-        :param _builtins.str tag_key_scope: The scope of tay key.
-        :param _builtins.str tag_value_scope: The scope of tay value.
+        :param _builtins.str tag_key_scope: (String) The scope of tay key.
+        :param _builtins.str tag_value_scope: (String) The scope of tay value.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "aggregate_config_rule_name", aggregate_config_rule_name)
@@ -810,7 +810,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The Aliyun User ID.
+        (String) The Aliyun User ID.
         """
         return pulumi.get(self, "account_id")
 
@@ -834,7 +834,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="compliancePackId")
     def compliance_pack_id(self) -> _builtins.str:
         """
-        The ID of Compliance Package.
+        (String) The ID of Compliance Package.
         """
         return pulumi.get(self, "compliance_pack_id")
 
@@ -850,7 +850,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="configRuleArn")
     def config_rule_arn(self) -> _builtins.str:
         """
-        The config rule arn.
+        (String) The config rule arn.
         """
         return pulumi.get(self, "config_rule_arn")
 
@@ -858,7 +858,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="configRuleId")
     def config_rule_id(self) -> _builtins.str:
         """
-        The ID of the rule.
+        (String) The ID of the rule.
         """
         return pulumi.get(self, "config_rule_id")
 
@@ -866,7 +866,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="configRuleTriggerTypes")
     def config_rule_trigger_types(self) -> _builtins.str:
         """
-        The trigger types of config rules.
+        (String) The trigger types of config rules.
         """
         return pulumi.get(self, "config_rule_trigger_types")
 
@@ -874,7 +874,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the rule.
+        (String) The description of the rule.
         """
         return pulumi.get(self, "description")
 
@@ -882,7 +882,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="eventSource")
     def event_source(self) -> _builtins.str:
         """
-        Event source of the Config Rule.
+        (String) Event source of the Config Rule.
         """
         return pulumi.get(self, "event_source")
 
@@ -890,7 +890,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="excludeResourceIdsScope")
     def exclude_resource_ids_scope(self) -> _builtins.str:
         """
-        The id of the resources to be evaluated against the rule.
+        (String) The id of the resources to be evaluated against the rule.
         """
         return pulumi.get(self, "exclude_resource_ids_scope")
 
@@ -898,7 +898,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Aggregate Config Rule.
+        (String) The ID of the Aggregate Config Rule.
         """
         return pulumi.get(self, "id")
 
@@ -906,7 +906,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="inputParameters")
     def input_parameters(self) -> Mapping[str, _builtins.str]:
         """
-        The settings of the input parameters for the rule.
+        (Map) The settings of the input parameters for the rule.
         """
         return pulumi.get(self, "input_parameters")
 
@@ -914,7 +914,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="maximumExecutionFrequency")
     def maximum_execution_frequency(self) -> _builtins.str:
         """
-        The frequency of the compliance evaluations.
+        (String) The frequency of the compliance evaluations.
         """
         return pulumi.get(self, "maximum_execution_frequency")
 
@@ -922,7 +922,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="modifiedTimestamp")
     def modified_timestamp(self) -> _builtins.str:
         """
-        The timestamp when the rule was last modified.
+        (String) The timestamp when the rule was last modified.
         """
         return pulumi.get(self, "modified_timestamp")
 
@@ -930,7 +930,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="regionIdsScope")
     def region_ids_scope(self) -> _builtins.str:
         """
-        The scope of resource region ids.
+        (String) The scope of resource region ids.
         """
         return pulumi.get(self, "region_ids_scope")
 
@@ -938,7 +938,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="resourceGroupIdsScope")
     def resource_group_ids_scope(self) -> _builtins.str:
         """
-        The scope of resource group ids.
+        (String) The scope of resource group ids.
         """
         return pulumi.get(self, "resource_group_ids_scope")
 
@@ -946,7 +946,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="resourceTypesScopes")
     def resource_types_scopes(self) -> Sequence[_builtins.str]:
         """
-        The types of resources evaluated by the rule.
+        (List) The types of resources evaluated by the rule.
         """
         return pulumi.get(self, "resource_types_scopes")
 
@@ -954,7 +954,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> _builtins.int:
         """
-        The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+        The risk level. Supported values:
         """
         return pulumi.get(self, "risk_level")
 
@@ -962,7 +962,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="sourceIdentifier")
     def source_identifier(self) -> _builtins.str:
         """
-        The identifier of the managed rule or the arn of the custom function.
+        (String) The identifier of the managed rule or the arn of the custom function.
         """
         return pulumi.get(self, "source_identifier")
 
@@ -970,7 +970,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="sourceOwner")
     def source_owner(self) -> _builtins.str:
         """
-        The source owner of the Config Rule.
+        (String) The source owner of the Config Rule.
         """
         return pulumi.get(self, "source_owner")
 
@@ -986,7 +986,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="tagKeyScope")
     def tag_key_scope(self) -> _builtins.str:
         """
-        The scope of tay key.
+        (String) The scope of tay key.
         """
         return pulumi.get(self, "tag_key_scope")
 
@@ -994,7 +994,7 @@ class GetAggregateConfigRulesRuleResult(dict):
     @pulumi.getter(name="tagValueScope")
     def tag_value_scope(self) -> _builtins.str:
         """
-        The scope of tay value.
+        (String) The scope of tay value.
         """
         return pulumi.get(self, "tag_value_scope")
 
@@ -1005,8 +1005,8 @@ class GetAggregateConfigRulesRuleComplianceResult(dict):
                  compliance_type: _builtins.str,
                  count: _builtins.int):
         """
-        :param _builtins.str compliance_type: The Compliance Type.
-        :param _builtins.int count: The Count.
+        :param _builtins.str compliance_type: (String) The Compliance Type.
+        :param _builtins.int count: (Int) The Count.
         """
         pulumi.set(__self__, "compliance_type", compliance_type)
         pulumi.set(__self__, "count", count)
@@ -1015,7 +1015,7 @@ class GetAggregateConfigRulesRuleComplianceResult(dict):
     @pulumi.getter(name="complianceType")
     def compliance_type(self) -> _builtins.str:
         """
-        The Compliance Type.
+        (String) The Compliance Type.
         """
         return pulumi.get(self, "compliance_type")
 
@@ -1023,7 +1023,7 @@ class GetAggregateConfigRulesRuleComplianceResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        The Count.
+        (Int) The Count.
         """
         return pulumi.get(self, "count")
 
@@ -1047,20 +1047,20 @@ class GetAggregateDeliveriesDeliveryResult(dict):
                  oversized_data_oss_target_arn: _builtins.str,
                  status: _builtins.int):
         """
-        :param _builtins.str account_id: The Aliyun User Id.
+        :param _builtins.str account_id: (String) The Aliyun User Id.
         :param _builtins.str aggregator_id: The ID of the Aggregator.
-        :param _builtins.bool configuration_item_change_notification: Open or close delivery configuration change history.
-        :param _builtins.bool configuration_snapshot: Open or close timed snapshot of shipping resources.
-        :param _builtins.str delivery_channel_assume_role_arn: The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
-        :param _builtins.str delivery_channel_condition: The rule attached to the delivery method.
-        :param _builtins.str delivery_channel_id: The ID of the delivery method.
-        :param _builtins.str delivery_channel_name: The name of the delivery method.
-        :param _builtins.str delivery_channel_target_arn: The ARN of the delivery destination.
-        :param _builtins.str delivery_channel_type: The type of the delivery method.
-        :param _builtins.str description: The description of the delivery method.
-        :param _builtins.str id: The ID of the Aggregate Delivery.
-        :param _builtins.bool non_compliant_notification: Open or close non-compliance events of delivery resources.
-        :param _builtins.str oversized_data_oss_target_arn: The oss ARN of the delivery channel when the value data oversized limit.
+        :param _builtins.bool configuration_item_change_notification: (Bool) Open or close delivery configuration change history.
+        :param _builtins.bool configuration_snapshot: (Bool) Open or close timed snapshot of shipping resources.
+        :param _builtins.str delivery_channel_assume_role_arn: (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+        :param _builtins.str delivery_channel_condition: (String) The rule attached to the delivery method.
+        :param _builtins.str delivery_channel_id: (String) The ID of the delivery method.
+        :param _builtins.str delivery_channel_name: (String) The name of the delivery method.
+        :param _builtins.str delivery_channel_target_arn: (String) The ARN of the delivery destination.
+        :param _builtins.str delivery_channel_type: (String) The type of the delivery method.
+        :param _builtins.str description: (String) The description of the delivery method.
+        :param _builtins.str id: (String) The ID of the Aggregate Delivery.
+        :param _builtins.bool non_compliant_notification: (Bool) Open or close non-compliance events of delivery resources.
+        :param _builtins.str oversized_data_oss_target_arn: (String) The oss ARN of the delivery channel when the value data oversized limit.
         :param _builtins.int status: The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
         """
         pulumi.set(__self__, "account_id", account_id)
@@ -1083,7 +1083,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The Aliyun User Id.
+        (String) The Aliyun User Id.
         """
         return pulumi.get(self, "account_id")
 
@@ -1099,7 +1099,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="configurationItemChangeNotification")
     def configuration_item_change_notification(self) -> _builtins.bool:
         """
-        Open or close delivery configuration change history.
+        (Bool) Open or close delivery configuration change history.
         """
         return pulumi.get(self, "configuration_item_change_notification")
 
@@ -1107,7 +1107,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="configurationSnapshot")
     def configuration_snapshot(self) -> _builtins.bool:
         """
-        Open or close timed snapshot of shipping resources.
+        (Bool) Open or close timed snapshot of shipping resources.
         """
         return pulumi.get(self, "configuration_snapshot")
 
@@ -1115,7 +1115,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelAssumeRoleArn")
     def delivery_channel_assume_role_arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+        (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
         """
         return pulumi.get(self, "delivery_channel_assume_role_arn")
 
@@ -1123,7 +1123,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelCondition")
     def delivery_channel_condition(self) -> _builtins.str:
         """
-        The rule attached to the delivery method.
+        (String) The rule attached to the delivery method.
         """
         return pulumi.get(self, "delivery_channel_condition")
 
@@ -1131,7 +1131,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelId")
     def delivery_channel_id(self) -> _builtins.str:
         """
-        The ID of the delivery method.
+        (String) The ID of the delivery method.
         """
         return pulumi.get(self, "delivery_channel_id")
 
@@ -1139,7 +1139,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelName")
     def delivery_channel_name(self) -> _builtins.str:
         """
-        The name of the delivery method.
+        (String) The name of the delivery method.
         """
         return pulumi.get(self, "delivery_channel_name")
 
@@ -1147,7 +1147,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelTargetArn")
     def delivery_channel_target_arn(self) -> _builtins.str:
         """
-        The ARN of the delivery destination.
+        (String) The ARN of the delivery destination.
         """
         return pulumi.get(self, "delivery_channel_target_arn")
 
@@ -1155,7 +1155,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelType")
     def delivery_channel_type(self) -> _builtins.str:
         """
-        The type of the delivery method.
+        (String) The type of the delivery method.
         """
         return pulumi.get(self, "delivery_channel_type")
 
@@ -1163,7 +1163,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the delivery method.
+        (String) The description of the delivery method.
         """
         return pulumi.get(self, "description")
 
@@ -1171,7 +1171,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Aggregate Delivery.
+        (String) The ID of the Aggregate Delivery.
         """
         return pulumi.get(self, "id")
 
@@ -1179,7 +1179,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="nonCompliantNotification")
     def non_compliant_notification(self) -> _builtins.bool:
         """
-        Open or close non-compliance events of delivery resources.
+        (Bool) Open or close non-compliance events of delivery resources.
         """
         return pulumi.get(self, "non_compliant_notification")
 
@@ -1187,7 +1187,7 @@ class GetAggregateDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="oversizedDataOssTargetArn")
     def oversized_data_oss_target_arn(self) -> _builtins.str:
         """
-        The oss ARN of the delivery channel when the value data oversized limit.
+        (String) The oss ARN of the delivery channel when the value data oversized limit.
         """
         return pulumi.get(self, "oversized_data_oss_target_arn")
 
@@ -1212,14 +1212,14 @@ class GetAggregatorsAggregatorResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_id: Aggregator account uid.
+        :param _builtins.str account_id: (String) Aggregator account uid.
         :param Sequence['GetAggregatorsAggregatorAggregatorAccountArgs'] aggregator_accounts: Account information in aggregator.
-        :param _builtins.str aggregator_id: The id of aggregator.
-        :param _builtins.str aggregator_name: The name of aggregator.
-        :param _builtins.str aggregator_type: The type of aggregator.
-        :param _builtins.str description: The description of aggregator.
-        :param _builtins.str id: The id of the aggregator.
-        :param _builtins.str status: The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+        :param _builtins.str aggregator_id: (String) The id of aggregator.
+        :param _builtins.str aggregator_name: (String) The name of aggregator.
+        :param _builtins.str aggregator_type: (String) The type of aggregator.
+        :param _builtins.str description: (String) The description of aggregator.
+        :param _builtins.str id: (String) The id of the aggregator.
+        :param _builtins.str status: The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "aggregator_accounts", aggregator_accounts)
@@ -1234,7 +1234,7 @@ class GetAggregatorsAggregatorResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        Aggregator account uid.
+        (String) Aggregator account uid.
         """
         return pulumi.get(self, "account_id")
 
@@ -1250,7 +1250,7 @@ class GetAggregatorsAggregatorResult(dict):
     @pulumi.getter(name="aggregatorId")
     def aggregator_id(self) -> _builtins.str:
         """
-        The id of aggregator.
+        (String) The id of aggregator.
         """
         return pulumi.get(self, "aggregator_id")
 
@@ -1258,7 +1258,7 @@ class GetAggregatorsAggregatorResult(dict):
     @pulumi.getter(name="aggregatorName")
     def aggregator_name(self) -> _builtins.str:
         """
-        The name of aggregator.
+        (String) The name of aggregator.
         """
         return pulumi.get(self, "aggregator_name")
 
@@ -1266,7 +1266,7 @@ class GetAggregatorsAggregatorResult(dict):
     @pulumi.getter(name="aggregatorType")
     def aggregator_type(self) -> _builtins.str:
         """
-        The type of aggregator.
+        (String) The type of aggregator.
         """
         return pulumi.get(self, "aggregator_type")
 
@@ -1274,7 +1274,7 @@ class GetAggregatorsAggregatorResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of aggregator.
+        (String) The description of aggregator.
         """
         return pulumi.get(self, "description")
 
@@ -1282,7 +1282,7 @@ class GetAggregatorsAggregatorResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the aggregator.
+        (String) The id of the aggregator.
         """
         return pulumi.get(self, "id")
 
@@ -1290,7 +1290,7 @@ class GetAggregatorsAggregatorResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+        The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
         """
         return pulumi.get(self, "status")
 
@@ -1302,9 +1302,9 @@ class GetAggregatorsAggregatorAggregatorAccountResult(dict):
                  account_name: _builtins.str,
                  account_type: _builtins.str):
         """
-        :param _builtins.str account_id: Aggregator account uid.
-        :param _builtins.str account_name: Aggregator account name.
-        :param _builtins.str account_type: Aggregator account source type.
+        :param _builtins.str account_id: (String) Aggregator account uid.
+        :param _builtins.str account_name: (String) Aggregator account name.
+        :param _builtins.str account_type: (String) Aggregator account source type.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "account_name", account_name)
@@ -1314,7 +1314,7 @@ class GetAggregatorsAggregatorAggregatorAccountResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        Aggregator account uid.
+        (String) Aggregator account uid.
         """
         return pulumi.get(self, "account_id")
 
@@ -1322,7 +1322,7 @@ class GetAggregatorsAggregatorAggregatorAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        Aggregator account name.
+        (String) Aggregator account name.
         """
         return pulumi.get(self, "account_name")
 
@@ -1330,7 +1330,7 @@ class GetAggregatorsAggregatorAggregatorAccountResult(dict):
     @pulumi.getter(name="accountType")
     def account_type(self) -> _builtins.str:
         """
-        Aggregator account source type.
+        (String) Aggregator account source type.
         """
         return pulumi.get(self, "account_type")
 
@@ -1348,15 +1348,15 @@ class GetCompliancePacksPackResult(dict):
                  risk_level: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.str account_id: The Aliyun User Id.
-        :param _builtins.str compliance_pack_id: The Compliance Package ID.
-        :param _builtins.str compliance_pack_name: The Compliance Package Name.
-        :param _builtins.str compliance_pack_template_id: The template ID of the Compliance Package.
+        :param _builtins.str account_id: (String) The Aliyun User Id.
+        :param _builtins.str compliance_pack_id: (String) The Compliance Package ID.
+        :param _builtins.str compliance_pack_name: (String) The Compliance Package Name.
+        :param _builtins.str compliance_pack_template_id: (String) The template ID of the Compliance Package.
         :param Sequence['GetCompliancePacksPackConfigRuleArgs'] config_rules: A list of The Compliance Package Rules.
-        :param _builtins.str description: The description of compliance pack.
-        :param _builtins.str id: The ID of the Compliance Pack.
-        :param _builtins.int risk_level: The Ris Level.
-        :param _builtins.str status: The status of the resource. Valid values `ACTIVE`, `CREATING`.
+        :param _builtins.str description: (String) The description of compliance pack.
+        :param _builtins.str id: (String) The ID of the Compliance Pack.
+        :param _builtins.int risk_level: (Int) The Ris Level.
+        :param _builtins.str status: The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "compliance_pack_id", compliance_pack_id)
@@ -1372,7 +1372,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The Aliyun User Id.
+        (String) The Aliyun User Id.
         """
         return pulumi.get(self, "account_id")
 
@@ -1380,7 +1380,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter(name="compliancePackId")
     def compliance_pack_id(self) -> _builtins.str:
         """
-        The Compliance Package ID.
+        (String) The Compliance Package ID.
         """
         return pulumi.get(self, "compliance_pack_id")
 
@@ -1388,7 +1388,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter(name="compliancePackName")
     def compliance_pack_name(self) -> _builtins.str:
         """
-        The Compliance Package Name.
+        (String) The Compliance Package Name.
         """
         return pulumi.get(self, "compliance_pack_name")
 
@@ -1396,7 +1396,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter(name="compliancePackTemplateId")
     def compliance_pack_template_id(self) -> _builtins.str:
         """
-        The template ID of the Compliance Package.
+        (String) The template ID of the Compliance Package.
         """
         return pulumi.get(self, "compliance_pack_template_id")
 
@@ -1412,7 +1412,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of compliance pack.
+        (String) The description of compliance pack.
         """
         return pulumi.get(self, "description")
 
@@ -1420,7 +1420,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Compliance Pack.
+        (String) The ID of the Compliance Pack.
         """
         return pulumi.get(self, "id")
 
@@ -1428,7 +1428,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> _builtins.int:
         """
-        The Ris Level.
+        (Int) The Ris Level.
         """
         return pulumi.get(self, "risk_level")
 
@@ -1436,7 +1436,7 @@ class GetCompliancePacksPackResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid values `ACTIVE`, `CREATING`.
+        The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
         """
         return pulumi.get(self, "status")
 
@@ -1448,9 +1448,9 @@ class GetCompliancePacksPackConfigRuleResult(dict):
                  config_rule_parameters: Sequence['outputs.GetCompliancePacksPackConfigRuleConfigRuleParameterResult'],
                  managed_rule_identifier: _builtins.str):
         """
-        :param _builtins.str config_rule_id: The ID of the rule.
+        :param _builtins.str config_rule_id: (String) The ID of the rule.
         :param Sequence['GetCompliancePacksPackConfigRuleConfigRuleParameterArgs'] config_rule_parameters: A list of parameter rules.
-        :param _builtins.str managed_rule_identifier: Managed Rule Identifier.
+        :param _builtins.str managed_rule_identifier: (String) Managed Rule Identifier.
         """
         pulumi.set(__self__, "config_rule_id", config_rule_id)
         pulumi.set(__self__, "config_rule_parameters", config_rule_parameters)
@@ -1460,7 +1460,7 @@ class GetCompliancePacksPackConfigRuleResult(dict):
     @pulumi.getter(name="configRuleId")
     def config_rule_id(self) -> _builtins.str:
         """
-        The ID of the rule.
+        (String) The ID of the rule.
         """
         return pulumi.get(self, "config_rule_id")
 
@@ -1476,7 +1476,7 @@ class GetCompliancePacksPackConfigRuleResult(dict):
     @pulumi.getter(name="managedRuleIdentifier")
     def managed_rule_identifier(self) -> _builtins.str:
         """
-        Managed Rule Identifier.
+        (String) Managed Rule Identifier.
         """
         return pulumi.get(self, "managed_rule_identifier")
 
@@ -1488,9 +1488,9 @@ class GetCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
                  parameter_value: _builtins.str,
                  required: _builtins.bool):
         """
-        :param _builtins.str parameter_name: The Parameter Name.
-        :param _builtins.str parameter_value: The Parameter Value.
-        :param _builtins.bool required: Required.
+        :param _builtins.str parameter_name: (String) The Parameter Name.
+        :param _builtins.str parameter_value: (String) The Parameter Value.
+        :param _builtins.bool required: (Bool) Required.
         """
         pulumi.set(__self__, "parameter_name", parameter_name)
         pulumi.set(__self__, "parameter_value", parameter_value)
@@ -1500,7 +1500,7 @@ class GetCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
     @pulumi.getter(name="parameterName")
     def parameter_name(self) -> _builtins.str:
         """
-        The Parameter Name.
+        (String) The Parameter Name.
         """
         return pulumi.get(self, "parameter_name")
 
@@ -1508,7 +1508,7 @@ class GetCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
     @pulumi.getter(name="parameterValue")
     def parameter_value(self) -> _builtins.str:
         """
-        The Parameter Value.
+        (String) The Parameter Value.
         """
         return pulumi.get(self, "parameter_value")
 
@@ -1516,7 +1516,7 @@ class GetCompliancePacksPackConfigRuleConfigRuleParameterResult(dict):
     @pulumi.getter
     def required(self) -> _builtins.bool:
         """
-        Required.
+        (Bool) Required.
         """
         return pulumi.get(self, "required")
 
@@ -1531,12 +1531,12 @@ class GetConfigurationRecordersRecorderResult(dict):
                  resource_types: Sequence[_builtins.str],
                  status: _builtins.str):
         """
-        :param _builtins.str account_id: The ID of the Alicloud account.
-        :param _builtins.str id: The ID of the Config Configuration Recorder. Value as the `account_id`.
-        :param _builtins.str organization_enable_status: Enterprise version configuration audit enabled status.
-        :param _builtins.int organization_master_id: The ID of the Enterprise management account.
-        :param Sequence[_builtins.str] resource_types: A list of resource types to be monitored.
-        :param _builtins.str status: Status of resource monitoring.
+        :param _builtins.str account_id: (String) The ID of the Alicloud account.
+        :param _builtins.str id: (String) The ID of the Config Configuration Recorder. Value as the `account_id`.
+        :param _builtins.str organization_enable_status: (String) Enterprise version configuration audit enabled status.
+        :param _builtins.int organization_master_id: (Int) The ID of the Enterprise management account.
+        :param Sequence[_builtins.str] resource_types: (List) A list of resource types to be monitored.
+        :param _builtins.str status: (String) Status of resource monitoring.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "id", id)
@@ -1549,7 +1549,7 @@ class GetConfigurationRecordersRecorderResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The ID of the Alicloud account.
+        (String) The ID of the Alicloud account.
         """
         return pulumi.get(self, "account_id")
 
@@ -1557,7 +1557,7 @@ class GetConfigurationRecordersRecorderResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Config Configuration Recorder. Value as the `account_id`.
+        (String) The ID of the Config Configuration Recorder. Value as the `account_id`.
         """
         return pulumi.get(self, "id")
 
@@ -1565,7 +1565,7 @@ class GetConfigurationRecordersRecorderResult(dict):
     @pulumi.getter(name="organizationEnableStatus")
     def organization_enable_status(self) -> _builtins.str:
         """
-        Enterprise version configuration audit enabled status.
+        (String) Enterprise version configuration audit enabled status.
         """
         return pulumi.get(self, "organization_enable_status")
 
@@ -1573,7 +1573,7 @@ class GetConfigurationRecordersRecorderResult(dict):
     @pulumi.getter(name="organizationMasterId")
     def organization_master_id(self) -> _builtins.int:
         """
-        The ID of the Enterprise management account.
+        (Int) The ID of the Enterprise management account.
         """
         return pulumi.get(self, "organization_master_id")
 
@@ -1581,7 +1581,7 @@ class GetConfigurationRecordersRecorderResult(dict):
     @pulumi.getter(name="resourceTypes")
     def resource_types(self) -> Sequence[_builtins.str]:
         """
-        A list of resource types to be monitored.
+        (List) A list of resource types to be monitored.
         """
         return pulumi.get(self, "resource_types")
 
@@ -1589,7 +1589,7 @@ class GetConfigurationRecordersRecorderResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of resource monitoring.
+        (String) Status of resource monitoring.
         """
         return pulumi.get(self, "status")
 
@@ -1612,19 +1612,19 @@ class GetDeliveriesDeliveryResult(dict):
                  oversized_data_oss_target_arn: _builtins.str,
                  status: _builtins.int):
         """
-        :param _builtins.str account_id: The Aliyun User Id.
-        :param _builtins.bool configuration_item_change_notification: Open or close delivery configuration change history.
-        :param _builtins.bool configuration_snapshot: Open or close timed snapshot of shipping resources.
-        :param _builtins.str delivery_channel_assume_role_arn: The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
-        :param _builtins.str delivery_channel_condition: The rule attached to the delivery method.
-        :param _builtins.str delivery_channel_id: The ID of the delivery method.
-        :param _builtins.str delivery_channel_name: The name of the delivery method.
-        :param _builtins.str delivery_channel_target_arn: The ARN of the delivery destination.
-        :param _builtins.str delivery_channel_type: The type of the delivery method.
-        :param _builtins.str description: The description of the delivery method.
-        :param _builtins.str id: The ID of the Delivery.
-        :param _builtins.bool non_compliant_notification: Open or close non-compliance events of delivery resources.
-        :param _builtins.str oversized_data_oss_target_arn: The oss ARN of the delivery channel when the value data oversized limit.
+        :param _builtins.str account_id: (String) The Aliyun User Id.
+        :param _builtins.bool configuration_item_change_notification: (Bool) Open or close delivery configuration change history.
+        :param _builtins.bool configuration_snapshot: (Bool) Open or close timed snapshot of shipping resources.
+        :param _builtins.str delivery_channel_assume_role_arn: (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+        :param _builtins.str delivery_channel_condition: (String) The rule attached to the delivery method.
+        :param _builtins.str delivery_channel_id: (String) The ID of the delivery method.
+        :param _builtins.str delivery_channel_name: (String) The name of the delivery method.
+        :param _builtins.str delivery_channel_target_arn: (String) The ARN of the delivery destination.
+        :param _builtins.str delivery_channel_type: (String) The type of the delivery method.
+        :param _builtins.str description: (String) The description of the delivery method.
+        :param _builtins.str id: (String) The ID of the Delivery.
+        :param _builtins.bool non_compliant_notification: (Bool) Open or close non-compliance events of delivery resources.
+        :param _builtins.str oversized_data_oss_target_arn: (String) The oss ARN of the delivery channel when the value data oversized limit.
         :param _builtins.int status: The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
         """
         pulumi.set(__self__, "account_id", account_id)
@@ -1646,7 +1646,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The Aliyun User Id.
+        (String) The Aliyun User Id.
         """
         return pulumi.get(self, "account_id")
 
@@ -1654,7 +1654,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="configurationItemChangeNotification")
     def configuration_item_change_notification(self) -> _builtins.bool:
         """
-        Open or close delivery configuration change history.
+        (Bool) Open or close delivery configuration change history.
         """
         return pulumi.get(self, "configuration_item_change_notification")
 
@@ -1662,7 +1662,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="configurationSnapshot")
     def configuration_snapshot(self) -> _builtins.bool:
         """
-        Open or close timed snapshot of shipping resources.
+        (Bool) Open or close timed snapshot of shipping resources.
         """
         return pulumi.get(self, "configuration_snapshot")
 
@@ -1670,7 +1670,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelAssumeRoleArn")
     def delivery_channel_assume_role_arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+        (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
         """
         return pulumi.get(self, "delivery_channel_assume_role_arn")
 
@@ -1678,7 +1678,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelCondition")
     def delivery_channel_condition(self) -> _builtins.str:
         """
-        The rule attached to the delivery method.
+        (String) The rule attached to the delivery method.
         """
         return pulumi.get(self, "delivery_channel_condition")
 
@@ -1686,7 +1686,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelId")
     def delivery_channel_id(self) -> _builtins.str:
         """
-        The ID of the delivery method.
+        (String) The ID of the delivery method.
         """
         return pulumi.get(self, "delivery_channel_id")
 
@@ -1694,7 +1694,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelName")
     def delivery_channel_name(self) -> _builtins.str:
         """
-        The name of the delivery method.
+        (String) The name of the delivery method.
         """
         return pulumi.get(self, "delivery_channel_name")
 
@@ -1702,7 +1702,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelTargetArn")
     def delivery_channel_target_arn(self) -> _builtins.str:
         """
-        The ARN of the delivery destination.
+        (String) The ARN of the delivery destination.
         """
         return pulumi.get(self, "delivery_channel_target_arn")
 
@@ -1710,7 +1710,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="deliveryChannelType")
     def delivery_channel_type(self) -> _builtins.str:
         """
-        The type of the delivery method.
+        (String) The type of the delivery method.
         """
         return pulumi.get(self, "delivery_channel_type")
 
@@ -1718,7 +1718,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the delivery method.
+        (String) The description of the delivery method.
         """
         return pulumi.get(self, "description")
 
@@ -1726,7 +1726,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Delivery.
+        (String) The ID of the Delivery.
         """
         return pulumi.get(self, "id")
 
@@ -1734,7 +1734,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="nonCompliantNotification")
     def non_compliant_notification(self) -> _builtins.bool:
         """
-        Open or close non-compliance events of delivery resources.
+        (Bool) Open or close non-compliance events of delivery resources.
         """
         return pulumi.get(self, "non_compliant_notification")
 
@@ -1742,7 +1742,7 @@ class GetDeliveriesDeliveryResult(dict):
     @pulumi.getter(name="oversizedDataOssTargetArn")
     def oversized_data_oss_target_arn(self) -> _builtins.str:
         """
-        The oss ARN of the delivery channel when the value data oversized limit.
+        (String) The oss ARN of the delivery channel when the value data oversized limit.
         """
         return pulumi.get(self, "oversized_data_oss_target_arn")
 
@@ -1768,14 +1768,14 @@ class GetDeliveryChannelsChannelResult(dict):
                  id: _builtins.str,
                  status: _builtins.int):
         """
-        :param _builtins.str delivery_channel_assume_role_arn: The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
-        :param _builtins.str delivery_channel_condition: The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
-        :param _builtins.str delivery_channel_id: The ID of the delivery channel.
-        :param _builtins.str delivery_channel_name: The name of the delivery channel.
-        :param _builtins.str delivery_channel_target_arn: The ARN of the delivery destination.
-        :param _builtins.str delivery_channel_type: The type of the delivery channel.
-        :param _builtins.str description: The description of the delivery channel.
-        :param _builtins.str id: The ID of the Config Delivery Channel.
+        :param _builtins.str delivery_channel_assume_role_arn: (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+        :param _builtins.str delivery_channel_condition: (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+        :param _builtins.str delivery_channel_id: (String) The ID of the delivery channel.
+        :param _builtins.str delivery_channel_name: (String) The name of the delivery channel.
+        :param _builtins.str delivery_channel_target_arn: (String) The ARN of the delivery destination.
+        :param _builtins.str delivery_channel_type: (String) The type of the delivery channel.
+        :param _builtins.str description: (String) The description of the delivery channel.
+        :param _builtins.str id: (String) The ID of the Config Delivery Channel.
         :param _builtins.int status: The status of the config delivery channel. Valid values `0`: Disable delivery channel, `1`: Enable delivery channel.
         """
         pulumi.set(__self__, "delivery_channel_assume_role_arn", delivery_channel_assume_role_arn)
@@ -1792,7 +1792,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter(name="deliveryChannelAssumeRoleArn")
     def delivery_channel_assume_role_arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+        (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
         """
         return pulumi.get(self, "delivery_channel_assume_role_arn")
 
@@ -1800,7 +1800,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter(name="deliveryChannelCondition")
     def delivery_channel_condition(self) -> _builtins.str:
         """
-        The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+        (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
         """
         return pulumi.get(self, "delivery_channel_condition")
 
@@ -1808,7 +1808,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter(name="deliveryChannelId")
     def delivery_channel_id(self) -> _builtins.str:
         """
-        The ID of the delivery channel.
+        (String) The ID of the delivery channel.
         """
         return pulumi.get(self, "delivery_channel_id")
 
@@ -1816,7 +1816,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter(name="deliveryChannelName")
     def delivery_channel_name(self) -> _builtins.str:
         """
-        The name of the delivery channel.
+        (String) The name of the delivery channel.
         """
         return pulumi.get(self, "delivery_channel_name")
 
@@ -1824,7 +1824,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter(name="deliveryChannelTargetArn")
     def delivery_channel_target_arn(self) -> _builtins.str:
         """
-        The ARN of the delivery destination.
+        (String) The ARN of the delivery destination.
         """
         return pulumi.get(self, "delivery_channel_target_arn")
 
@@ -1832,7 +1832,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter(name="deliveryChannelType")
     def delivery_channel_type(self) -> _builtins.str:
         """
-        The type of the delivery channel.
+        (String) The type of the delivery channel.
         """
         return pulumi.get(self, "delivery_channel_type")
 
@@ -1840,7 +1840,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the delivery channel.
+        (String) The description of the delivery channel.
         """
         return pulumi.get(self, "description")
 
@@ -1848,7 +1848,7 @@ class GetDeliveryChannelsChannelResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Config Delivery Channel.
+        (String) The ID of the Config Delivery Channel.
         """
         return pulumi.get(self, "id")
 
@@ -1892,33 +1892,33 @@ class GetRulesRuleResult(dict):
                  tag_key_scope: _builtins.str,
                  tag_value_scope: _builtins.str):
         """
-        :param _builtins.str account_id: The ID of the Alibaba Cloud account.
-        :param _builtins.str compliance_pack_id: The compliance package ID.
+        :param _builtins.str account_id: (String) The ID of the Alibaba Cloud account.
+        :param _builtins.str compliance_pack_id: (String) The compliance package ID.
         :param Sequence['GetRulesRuleComplianceArgs'] compliances: The information about the compliance evaluations based on the rule.
-        :param _builtins.str config_rule_arn: The ARN of the Config Rule.
-        :param _builtins.str config_rule_id: The ID of the Config Rule.
-        :param _builtins.str config_rule_state: Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead.
-        :param _builtins.str config_rule_trigger_types: (Available since v1.124.1) A list of trigger types of config rule.
-        :param _builtins.str description: The description of the Config Rule.
-        :param _builtins.str event_source: Event source of the Config Rule.
-        :param _builtins.str exclude_resource_ids_scope: (Available since v1.124.1) The scope of exclude of resource ids.
-        :param _builtins.str id: The ID of the Config Rule.
-        :param Mapping[str, _builtins.str] input_parameters: The input parameters of the Config Rule.
-        :param _builtins.str maximum_execution_frequency: (Available since v1.124.1) The frequency of maximum execution.
-        :param _builtins.str modified_timestamp: the timestamp of the Config Rule modified.
-        :param _builtins.str region_ids_scope: (Available since v1.124.1) The scope of region ids.
-        :param _builtins.str resource_group_ids_scope: (Available since v1.124.1) The scope of resource group ids.
-        :param Sequence[_builtins.str] resource_types_scopes: (Available since v1.124.1) The scope of resource types.
+        :param _builtins.str config_rule_arn: (String) The ARN of the Config Rule.
+        :param _builtins.str config_rule_id: (String) The ID of the Config Rule.
+        :param _builtins.str config_rule_state: Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
+        :param _builtins.str config_rule_trigger_types: (String, Available since v1.124.1) A list of trigger types of config rule.
+        :param _builtins.str description: (String) The description of the Config Rule.
+        :param _builtins.str event_source: (String) Event source of the Config Rule.
+        :param _builtins.str exclude_resource_ids_scope: (String, Available since v1.124.1) The scope of exclude of resource ids.
+        :param _builtins.str id: (String) The ID of the Config Rule.
+        :param Mapping[str, _builtins.str] input_parameters: (Map) The input parameters of the Config Rule.
+        :param _builtins.str maximum_execution_frequency: (String, Available since v1.124.1) The frequency of maximum execution.
+        :param _builtins.str modified_timestamp: (String) the timestamp of the Config Rule modified.
+        :param _builtins.str region_ids_scope: (String, Available since v1.124.1) The scope of region ids.
+        :param _builtins.str resource_group_ids_scope: (String, Available since v1.124.1) The scope of resource group ids.
+        :param Sequence[_builtins.str] resource_types_scopes: (List, Available since v1.124.1) The scope of resource types.
         :param _builtins.int risk_level: The risk level of Config Rule. Valid values: `1`: Critical ,`2`: Warning , `3`: Info.
         :param _builtins.str rule_name: The name of config rule.
-        :param Sequence[_builtins.str] scope_compliance_resource_types: The types of the resources to be evaluated against the rule.
-        :param _builtins.str source_detail_message_type: Rule trigger mechanism.
-        :param _builtins.str source_identifier: The identifier of the managed rule or the arn of the custom function.
-        :param _builtins.str source_maximum_execution_frequency: Rule execution cycle.
-        :param _builtins.str source_owner: The source owner of the Config Rule.
+        :param Sequence[_builtins.str] scope_compliance_resource_types: (List) The types of the resources to be evaluated against the rule.
+        :param _builtins.str source_detail_message_type: (String) Rule trigger mechanism.
+        :param _builtins.str source_identifier: (String) The identifier of the managed rule or the arn of the custom function.
+        :param _builtins.str source_maximum_execution_frequency: (String) Rule execution cycle.
+        :param _builtins.str source_owner: (String) The source owner of the Config Rule.
         :param _builtins.str status: The status of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
-        :param _builtins.str tag_key_scope: (Available since v1.124.1) The scope of tag key.
-        :param _builtins.str tag_value_scope: (Available since v1.124.1) The scope of tag value.
+        :param _builtins.str tag_key_scope: (String, Available since v1.124.1) The scope of tag key.
+        :param _builtins.str tag_value_scope: (String, Available since v1.124.1) The scope of tag value.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "compliance_pack_id", compliance_pack_id)
@@ -1952,7 +1952,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account.
+        (String) The ID of the Alibaba Cloud account.
         """
         return pulumi.get(self, "account_id")
 
@@ -1960,7 +1960,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="compliancePackId")
     def compliance_pack_id(self) -> _builtins.str:
         """
-        The compliance package ID.
+        (String) The compliance package ID.
         """
         return pulumi.get(self, "compliance_pack_id")
 
@@ -1976,7 +1976,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="configRuleArn")
     def config_rule_arn(self) -> _builtins.str:
         """
-        The ARN of the Config Rule.
+        (String) The ARN of the Config Rule.
         """
         return pulumi.get(self, "config_rule_arn")
 
@@ -1984,7 +1984,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="configRuleId")
     def config_rule_id(self) -> _builtins.str:
         """
-        The ID of the Config Rule.
+        (String) The ID of the Config Rule.
         """
         return pulumi.get(self, "config_rule_id")
 
@@ -1992,7 +1992,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="configRuleState")
     def config_rule_state(self) -> _builtins.str:
         """
-        Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead.
+        Field `config_rule_state` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
         """
         return pulumi.get(self, "config_rule_state")
 
@@ -2000,7 +2000,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="configRuleTriggerTypes")
     def config_rule_trigger_types(self) -> _builtins.str:
         """
-        (Available since v1.124.1) A list of trigger types of config rule.
+        (String, Available since v1.124.1) A list of trigger types of config rule.
         """
         return pulumi.get(self, "config_rule_trigger_types")
 
@@ -2008,7 +2008,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Config Rule.
+        (String) The description of the Config Rule.
         """
         return pulumi.get(self, "description")
 
@@ -2016,7 +2016,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="eventSource")
     def event_source(self) -> _builtins.str:
         """
-        Event source of the Config Rule.
+        (String) Event source of the Config Rule.
         """
         return pulumi.get(self, "event_source")
 
@@ -2024,7 +2024,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="excludeResourceIdsScope")
     def exclude_resource_ids_scope(self) -> _builtins.str:
         """
-        (Available since v1.124.1) The scope of exclude of resource ids.
+        (String, Available since v1.124.1) The scope of exclude of resource ids.
         """
         return pulumi.get(self, "exclude_resource_ids_scope")
 
@@ -2032,7 +2032,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Config Rule.
+        (String) The ID of the Config Rule.
         """
         return pulumi.get(self, "id")
 
@@ -2040,7 +2040,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="inputParameters")
     def input_parameters(self) -> Mapping[str, _builtins.str]:
         """
-        The input parameters of the Config Rule.
+        (Map) The input parameters of the Config Rule.
         """
         return pulumi.get(self, "input_parameters")
 
@@ -2048,7 +2048,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="maximumExecutionFrequency")
     def maximum_execution_frequency(self) -> _builtins.str:
         """
-        (Available since v1.124.1) The frequency of maximum execution.
+        (String, Available since v1.124.1) The frequency of maximum execution.
         """
         return pulumi.get(self, "maximum_execution_frequency")
 
@@ -2056,7 +2056,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="modifiedTimestamp")
     def modified_timestamp(self) -> _builtins.str:
         """
-        the timestamp of the Config Rule modified.
+        (String) the timestamp of the Config Rule modified.
         """
         return pulumi.get(self, "modified_timestamp")
 
@@ -2064,7 +2064,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="regionIdsScope")
     def region_ids_scope(self) -> _builtins.str:
         """
-        (Available since v1.124.1) The scope of region ids.
+        (String, Available since v1.124.1) The scope of region ids.
         """
         return pulumi.get(self, "region_ids_scope")
 
@@ -2072,7 +2072,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="resourceGroupIdsScope")
     def resource_group_ids_scope(self) -> _builtins.str:
         """
-        (Available since v1.124.1) The scope of resource group ids.
+        (String, Available since v1.124.1) The scope of resource group ids.
         """
         return pulumi.get(self, "resource_group_ids_scope")
 
@@ -2080,7 +2080,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="resourceTypesScopes")
     def resource_types_scopes(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.124.1) The scope of resource types.
+        (List, Available since v1.124.1) The scope of resource types.
         """
         return pulumi.get(self, "resource_types_scopes")
 
@@ -2104,7 +2104,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="scopeComplianceResourceTypes")
     def scope_compliance_resource_types(self) -> Sequence[_builtins.str]:
         """
-        The types of the resources to be evaluated against the rule.
+        (List) The types of the resources to be evaluated against the rule.
         """
         return pulumi.get(self, "scope_compliance_resource_types")
 
@@ -2112,7 +2112,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="sourceDetailMessageType")
     def source_detail_message_type(self) -> _builtins.str:
         """
-        Rule trigger mechanism.
+        (String) Rule trigger mechanism.
         """
         return pulumi.get(self, "source_detail_message_type")
 
@@ -2120,7 +2120,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="sourceIdentifier")
     def source_identifier(self) -> _builtins.str:
         """
-        The identifier of the managed rule or the arn of the custom function.
+        (String) The identifier of the managed rule or the arn of the custom function.
         """
         return pulumi.get(self, "source_identifier")
 
@@ -2128,7 +2128,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="sourceMaximumExecutionFrequency")
     def source_maximum_execution_frequency(self) -> _builtins.str:
         """
-        Rule execution cycle.
+        (String) Rule execution cycle.
         """
         return pulumi.get(self, "source_maximum_execution_frequency")
 
@@ -2136,7 +2136,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="sourceOwner")
     def source_owner(self) -> _builtins.str:
         """
-        The source owner of the Config Rule.
+        (String) The source owner of the Config Rule.
         """
         return pulumi.get(self, "source_owner")
 
@@ -2152,7 +2152,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="tagKeyScope")
     def tag_key_scope(self) -> _builtins.str:
         """
-        (Available since v1.124.1) The scope of tag key.
+        (String, Available since v1.124.1) The scope of tag key.
         """
         return pulumi.get(self, "tag_key_scope")
 
@@ -2160,7 +2160,7 @@ class GetRulesRuleResult(dict):
     @pulumi.getter(name="tagValueScope")
     def tag_value_scope(self) -> _builtins.str:
         """
-        (Available since v1.124.1) The scope of tag value.
+        (String, Available since v1.124.1) The scope of tag value.
         """
         return pulumi.get(self, "tag_value_scope")
 
@@ -2171,8 +2171,8 @@ class GetRulesRuleComplianceResult(dict):
                  compliance_type: _builtins.str,
                  count: _builtins.int):
         """
-        :param _builtins.str compliance_type: The compliance evaluation result of the target resources.
-        :param _builtins.int count: The number of resources with the specified compliance evaluation result.
+        :param _builtins.str compliance_type: (String) The compliance evaluation result of the target resources.
+        :param _builtins.int count: (Int) The number of resources with the specified compliance evaluation result.
         """
         pulumi.set(__self__, "compliance_type", compliance_type)
         pulumi.set(__self__, "count", count)
@@ -2181,7 +2181,7 @@ class GetRulesRuleComplianceResult(dict):
     @pulumi.getter(name="complianceType")
     def compliance_type(self) -> _builtins.str:
         """
-        The compliance evaluation result of the target resources.
+        (String) The compliance evaluation result of the target resources.
         """
         return pulumi.get(self, "compliance_type")
 
@@ -2189,7 +2189,7 @@ class GetRulesRuleComplianceResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        The number of resources with the specified compliance evaluation result.
+        (Int) The number of resources with the specified compliance evaluation result.
         """
         return pulumi.get(self, "count")
 

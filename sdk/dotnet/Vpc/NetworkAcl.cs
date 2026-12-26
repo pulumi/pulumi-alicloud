@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class NetworkAcl : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableArray<Outputs.NetworkAclIngressAclEntry>> IngressAclEntries { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.122.0. New field `NetworkAclName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.")]
@@ -159,7 +159,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> SourceNetworkAclId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the network ACL.
+        /// (String) The state of the associated resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -255,7 +255,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.122.0. New field `NetworkAclName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.")]
@@ -315,7 +315,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class NetworkAclState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -351,7 +351,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.122.0. New field `NetworkAclName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.")]
@@ -383,7 +383,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? SourceNetworkAclId { get; set; }
 
         /// <summary>
-        /// The state of the network ACL.
+        /// (String) The state of the associated resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

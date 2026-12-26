@@ -37,7 +37,7 @@ import * as utilities from "../utilities";
  * Vpc Ipam Service can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_vpc_ipam_service.example 
+ * $ terraform import alicloud_vpc_ipam_service.example
  * ```
  */
 export class IpamService extends pulumi.CustomResource {
@@ -80,7 +80,7 @@ export class IpamService extends pulumi.CustomResource {
     }
 
     /**
-     * Whether the IPAM service has been activated.
+     * (Bool) Whether the IPAM service has been activated.
      */
     declare public /*out*/ readonly enabled: pulumi.Output<boolean>;
 
@@ -112,7 +112,7 @@ export class IpamService extends pulumi.CustomResource {
  */
 export interface IpamServiceState {
     /**
-     * Whether the IPAM service has been activated.
+     * (Bool) Whether the IPAM service has been activated.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }

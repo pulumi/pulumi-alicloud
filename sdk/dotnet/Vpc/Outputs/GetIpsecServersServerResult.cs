@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpsecServersServerResult
     {
         /// <summary>
-        /// The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+        /// (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
         /// </summary>
         public readonly string ClientIpPool;
         /// <summary>
-        /// The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+        /// (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+        /// (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
         /// </summary>
         public readonly bool EffectImmediately;
         /// <summary>
-        /// The ID of the Ipsec Server.
+        /// (String) The ID of the Ipsec Server.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Identity as a Service (IDaaS) instance.
+        /// (String) The ID of the Identity as a Service (IDaaS) instance.
         /// </summary>
         public readonly string IdaasInstanceId;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpsecServersServerIkeConfigResult> IkeConfigs;
         /// <summary>
-        /// The public IP address of the VPN gateway.
+        /// (String) The public IP address of the VPN gateway.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpsecServersServerIpsecConfigResult> IpsecConfigs;
         /// <summary>
-        /// The ID of the IPsec server.
+        /// (String) The ID of the IPsec server.
         /// </summary>
         public readonly string IpsecServerId;
         /// <summary>
@@ -54,27 +54,27 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string IpsecServerName;
         /// <summary>
-        /// Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+        /// (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
         /// </summary>
         public readonly string LocalSubnet;
         /// <summary>
-        /// The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+        /// (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
         /// </summary>
         public readonly int MaxConnections;
         /// <summary>
-        /// Whether the two-factor authentication function has been turned on.
+        /// (Bool) Whether the two-factor authentication function has been turned on.
         /// </summary>
         public readonly bool MultiFactorAuthEnabled;
         /// <summary>
-        /// The number of clients that have connected to the IPsec server.
+        /// (Int) The number of clients that have connected to the IPsec server.
         /// </summary>
         public readonly int OnlineClientCount;
         /// <summary>
-        /// The pre-shared key.
+        /// (String) The pre-shared key.
         /// </summary>
         public readonly string Psk;
         /// <summary>
-        /// Whether to enable the pre-shared key authentication method. The value is only `True`, which indicates that the pre-shared key authentication method is enabled.
+        /// (Bool) Whether to enable the pre-shared key authentication method. The value is only `True`, which indicates that the pre-shared key authentication method is enabled.
         /// </summary>
         public readonly bool PskEnabled;
         /// <summary>

@@ -41,7 +41,7 @@ class ResourceGroupArgs:
         :param pulumi.Input[_builtins.str] cluster_size_resource: The resource specifications of a single compute cluster. Unit: ACU.
         :param pulumi.Input[_builtins.str] engine: The engine of the resource group. Default value: `AnalyticDB`. Valid values: `AnalyticDB`, `SparkWarehouse`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] engine_params: The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group.
-        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `batch`, `default_type`, `interactive`, `job`.
         :param pulumi.Input[_builtins.int] max_cluster_count: The maximum number of compute clusters that are allowed in the resource group.
         :param pulumi.Input[_builtins.str] max_compute_resource: The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster.
         :param pulumi.Input[_builtins.int] min_cluster_count: The minimum number of compute clusters that are required in the resource group.
@@ -150,7 +150,7 @@ class ResourceGroupArgs:
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+        The query execution mode. Default value: `interactive`. Valid values: `batch`, `default_type`, `interactive`, `job`.
         """
         return pulumi.get(self, "group_type")
 
@@ -258,22 +258,22 @@ class _ResourceGroupState:
 
         :param pulumi.Input[_builtins.str] cluster_mode: The working mode of the resource group. Default value: `Disable`. Valid values: `Disable`, `AutoScale`.
         :param pulumi.Input[_builtins.str] cluster_size_resource: The resource specifications of a single compute cluster. Unit: ACU.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.261.0) The endpoint of the resource group.
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource group was created.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.261.0) The endpoint of the resource group.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource group was created.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the DBCluster.
         :param pulumi.Input[_builtins.str] engine: The engine of the resource group. Default value: `AnalyticDB`. Valid values: `AnalyticDB`, `SparkWarehouse`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] engine_params: The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group.
         :param pulumi.Input[_builtins.str] group_name: The name of the resource group. The `group_name` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
-        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `batch`, `default_type`, `interactive`, `job`.
         :param pulumi.Input[_builtins.int] max_cluster_count: The maximum number of compute clusters that are allowed in the resource group.
         :param pulumi.Input[_builtins.str] max_compute_resource: The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster.
         :param pulumi.Input[_builtins.int] min_cluster_count: The minimum number of compute clusters that are required in the resource group.
         :param pulumi.Input[_builtins.str] min_compute_resource: The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
         :param pulumi.Input[_builtins.int] node_num: The number of nodes.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.261.0) The port number of the resource group.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.261.0) The status of the resource group.
-        :param pulumi.Input[_builtins.str] update_time: The time when the resource group was updated.
-        :param pulumi.Input[_builtins.str] user: The database accounts that are associated with the resource group.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.261.0) The port number of the resource group.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.261.0) The status of the resource group.
+        :param pulumi.Input[_builtins.str] update_time: (String) The time when the resource group was updated.
+        :param pulumi.Input[_builtins.str] user: (String) The database accounts that are associated with the resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The database accounts with which to associate the resource group.
         """
         if cluster_mode is not None:
@@ -343,7 +343,7 @@ class _ResourceGroupState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.261.0) The endpoint of the resource group.
+        (String, Available since v1.261.0) The endpoint of the resource group.
         """
         return pulumi.get(self, "connection_string")
 
@@ -355,7 +355,7 @@ class _ResourceGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the resource group was created.
+        (String) The time when the resource group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -415,7 +415,7 @@ class _ResourceGroupState:
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+        The query execution mode. Default value: `interactive`. Valid values: `batch`, `default_type`, `interactive`, `job`.
         """
         return pulumi.get(self, "group_type")
 
@@ -487,7 +487,7 @@ class _ResourceGroupState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.261.0) The port number of the resource group.
+        (String, Available since v1.261.0) The port number of the resource group.
         """
         return pulumi.get(self, "port")
 
@@ -499,7 +499,7 @@ class _ResourceGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.261.0) The status of the resource group.
+        (String, Available since v1.261.0) The status of the resource group.
         """
         return pulumi.get(self, "status")
 
@@ -511,7 +511,7 @@ class _ResourceGroupState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the resource group was updated.
+        (String) The time when the resource group was updated.
         """
         return pulumi.get(self, "update_time")
 
@@ -523,7 +523,7 @@ class _ResourceGroupState:
     @pulumi.getter
     def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The database accounts that are associated with the resource group.
+        (String) The database accounts that are associated with the resource group.
         """
         return pulumi.get(self, "user")
 
@@ -642,7 +642,7 @@ class ResourceGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] engine: The engine of the resource group. Default value: `AnalyticDB`. Valid values: `AnalyticDB`, `SparkWarehouse`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] engine_params: The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group.
         :param pulumi.Input[_builtins.str] group_name: The name of the resource group. The `group_name` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
-        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `batch`, `default_type`, `interactive`, `job`.
         :param pulumi.Input[_builtins.int] max_cluster_count: The maximum number of compute clusters that are allowed in the resource group.
         :param pulumi.Input[_builtins.str] max_compute_resource: The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster.
         :param pulumi.Input[_builtins.int] min_cluster_count: The minimum number of compute clusters that are required in the resource group.
@@ -824,22 +824,22 @@ class ResourceGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_mode: The working mode of the resource group. Default value: `Disable`. Valid values: `Disable`, `AutoScale`.
         :param pulumi.Input[_builtins.str] cluster_size_resource: The resource specifications of a single compute cluster. Unit: ACU.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.261.0) The endpoint of the resource group.
-        :param pulumi.Input[_builtins.str] create_time: The time when the resource group was created.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.261.0) The endpoint of the resource group.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the resource group was created.
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the DBCluster.
         :param pulumi.Input[_builtins.str] engine: The engine of the resource group. Default value: `AnalyticDB`. Valid values: `AnalyticDB`, `SparkWarehouse`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] engine_params: The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group.
         :param pulumi.Input[_builtins.str] group_name: The name of the resource group. The `group_name` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
-        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+        :param pulumi.Input[_builtins.str] group_type: The query execution mode. Default value: `interactive`. Valid values: `batch`, `default_type`, `interactive`, `job`.
         :param pulumi.Input[_builtins.int] max_cluster_count: The maximum number of compute clusters that are allowed in the resource group.
         :param pulumi.Input[_builtins.str] max_compute_resource: The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster.
         :param pulumi.Input[_builtins.int] min_cluster_count: The minimum number of compute clusters that are required in the resource group.
         :param pulumi.Input[_builtins.str] min_compute_resource: The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
         :param pulumi.Input[_builtins.int] node_num: The number of nodes.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.261.0) The port number of the resource group.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.261.0) The status of the resource group.
-        :param pulumi.Input[_builtins.str] update_time: The time when the resource group was updated.
-        :param pulumi.Input[_builtins.str] user: The database accounts that are associated with the resource group.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.261.0) The port number of the resource group.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.261.0) The status of the resource group.
+        :param pulumi.Input[_builtins.str] update_time: (String) The time when the resource group was updated.
+        :param pulumi.Input[_builtins.str] user: (String) The database accounts that are associated with the resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The database accounts with which to associate the resource group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -931,7 +931,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.261.0) The endpoint of the resource group.
+        (String, Available since v1.261.0) The endpoint of the resource group.
         """
         return pulumi.get(self, "connection_string")
 
@@ -939,7 +939,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the resource group was created.
+        (String) The time when the resource group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -979,7 +979,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="groupType")
     def group_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+        The query execution mode. Default value: `interactive`. Valid values: `batch`, `default_type`, `interactive`, `job`.
         """
         return pulumi.get(self, "group_type")
 
@@ -1027,7 +1027,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.261.0) The port number of the resource group.
+        (String, Available since v1.261.0) The port number of the resource group.
         """
         return pulumi.get(self, "port")
 
@@ -1035,7 +1035,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.261.0) The status of the resource group.
+        (String, Available since v1.261.0) The status of the resource group.
         """
         return pulumi.get(self, "status")
 
@@ -1043,7 +1043,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the resource group was updated.
+        (String) The time when the resource group was updated.
         """
         return pulumi.get(self, "update_time")
 
@@ -1051,7 +1051,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter
     def user(self) -> pulumi.Output[_builtins.str]:
         """
-        The database accounts that are associated with the resource group.
+        (String) The database accounts that are associated with the resource group.
         """
         return pulumi.get(self, "user")
 

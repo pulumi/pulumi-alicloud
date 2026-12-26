@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
     public sealed class GetMembersMemberResult
     {
         /// <summary>
-        /// The ID of the Member.
+        /// (String) The ID of the Member.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The member UID.
+        /// (String) The member UID.
         /// </summary>
         public readonly string Member;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The member role.
+        /// (String) The member role.
         /// </summary>
         public readonly string Role;
 

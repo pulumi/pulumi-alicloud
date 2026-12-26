@@ -71,7 +71,7 @@ class GetHoneypotNodesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Honeypot Node IDs.
+        (List) A list of Honeypot Node IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -84,7 +84,7 @@ class GetHoneypotNodesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Honeypot Node names.
+        (List) A list of Honeypot Node names.
         """
         return pulumi.get(self, "names")
 
@@ -92,7 +92,7 @@ class GetHoneypotNodesResult:
     @pulumi.getter(name="nodeId")
     def node_id(self) -> Optional[_builtins.str]:
         """
-        Honeypot management node id.
+        (String) Honeypot management node id.
         """
         return pulumi.get(self, "node_id")
 
@@ -100,7 +100,7 @@ class GetHoneypotNodesResult:
     @pulumi.getter(name="nodeName")
     def node_name(self) -> Optional[_builtins.str]:
         """
-        Management node name.
+        (String) Management node name.
         """
         return pulumi.get(self, "node_name")
 
@@ -108,7 +108,7 @@ class GetHoneypotNodesResult:
     @pulumi.getter
     def nodes(self) -> Sequence['outputs.GetHoneypotNodesNodeResult']:
         """
-        A list of Honeypot Node Entries. Each element contains the following attributes:
+        A list of Honeypot Node Entries.
         """
         return pulumi.get(self, "nodes")
 
@@ -157,7 +157,7 @@ def get_honeypot_nodes(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 
@@ -209,7 +209,7 @@ def get_honeypot_nodes_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_
     """
     This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0.
 
     ## Example Usage
 

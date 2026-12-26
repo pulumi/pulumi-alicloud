@@ -122,7 +122,7 @@ class _SchedulerRuleState:
         """
         Input properties used for looking up and filtering SchedulerRule resources.
 
-        :param pulumi.Input[_builtins.str] cname: The cname is the traffic scheduler corresponding to rules.
+        :param pulumi.Input[_builtins.str] cname: (String) The cname is the traffic scheduler corresponding to rules.
         :param pulumi.Input[_builtins.str] param: The scheduling rule for the Global Accelerator instance that interacts with Anti-DDoS Pro or Anti-DDoS Premium.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the anti-DDoS pro instance belongs in resource management. By default, no value is specified, indicating that the domains in the default resource group are listed.
         :param pulumi.Input[_builtins.str] rule_name: The name of the rule.
@@ -149,7 +149,7 @@ class _SchedulerRuleState:
     @pulumi.getter
     def cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The cname is the traffic scheduler corresponding to rules.
+        (String) The cname is the traffic scheduler corresponding to rules.
         """
         return pulumi.get(self, "cname")
 
@@ -412,7 +412,7 @@ class SchedulerRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cname: The cname is the traffic scheduler corresponding to rules.
+        :param pulumi.Input[_builtins.str] cname: (String) The cname is the traffic scheduler corresponding to rules.
         :param pulumi.Input[_builtins.str] param: The scheduling rule for the Global Accelerator instance that interacts with Anti-DDoS Pro or Anti-DDoS Premium.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the anti-DDoS pro instance belongs in resource management. By default, no value is specified, indicating that the domains in the default resource group are listed.
         :param pulumi.Input[_builtins.str] rule_name: The name of the rule.
@@ -456,7 +456,7 @@ class SchedulerRule(pulumi.CustomResource):
     @pulumi.getter
     def cname(self) -> pulumi.Output[_builtins.str]:
         """
-        The cname is the traffic scheduler corresponding to rules.
+        (String) The cname is the traffic scheduler corresponding to rules.
         """
         return pulumi.get(self, "cname")
 

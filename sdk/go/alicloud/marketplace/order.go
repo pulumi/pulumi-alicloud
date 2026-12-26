@@ -64,11 +64,11 @@ import (
 type Order struct {
 	pulumi.CustomResourceState
 
-	// Service providers customize additional components.
+	// Service providers customize additional components. Default Value: `{}`.
 	Components pulumi.StringMapOutput `pulumi:"components"`
 	// The coupon id of the market product.
 	CouponId pulumi.StringPtrOutput `pulumi:"couponId"`
-	// The number of purchase cycles.
+	// The number of purchase cycles. Default Value: `1`.
 	Duration pulumi.IntPtrOutput `pulumi:"duration"`
 	// The package version of the market product.
 	PackageVersion pulumi.StringOutput `pulumi:"packageVersion"`
@@ -76,9 +76,9 @@ type Order struct {
 	PayType pulumi.StringPtrOutput `pulumi:"payType"`
 	// The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
 	PricingCycle pulumi.StringOutput `pulumi:"pricingCycle"`
-	// The productCode of market place product.
+	// The `productCode` of market place product.
 	ProductCode pulumi.StringOutput `pulumi:"productCode"`
-	// The quantity of the market product will be purchased.
+	// The quantity of the market product will be purchased. Default Value: `1`.
 	Quantity pulumi.IntPtrOutput `pulumi:"quantity"`
 }
 
@@ -121,11 +121,11 @@ func GetOrder(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Order resources.
 type orderState struct {
-	// Service providers customize additional components.
+	// Service providers customize additional components. Default Value: `{}`.
 	Components map[string]string `pulumi:"components"`
 	// The coupon id of the market product.
 	CouponId *string `pulumi:"couponId"`
-	// The number of purchase cycles.
+	// The number of purchase cycles. Default Value: `1`.
 	Duration *int `pulumi:"duration"`
 	// The package version of the market product.
 	PackageVersion *string `pulumi:"packageVersion"`
@@ -133,18 +133,18 @@ type orderState struct {
 	PayType *string `pulumi:"payType"`
 	// The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The productCode of market place product.
+	// The `productCode` of market place product.
 	ProductCode *string `pulumi:"productCode"`
-	// The quantity of the market product will be purchased.
+	// The quantity of the market product will be purchased. Default Value: `1`.
 	Quantity *int `pulumi:"quantity"`
 }
 
 type OrderState struct {
-	// Service providers customize additional components.
+	// Service providers customize additional components. Default Value: `{}`.
 	Components pulumi.StringMapInput
 	// The coupon id of the market product.
 	CouponId pulumi.StringPtrInput
-	// The number of purchase cycles.
+	// The number of purchase cycles. Default Value: `1`.
 	Duration pulumi.IntPtrInput
 	// The package version of the market product.
 	PackageVersion pulumi.StringPtrInput
@@ -152,9 +152,9 @@ type OrderState struct {
 	PayType pulumi.StringPtrInput
 	// The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
 	PricingCycle pulumi.StringPtrInput
-	// The productCode of market place product.
+	// The `productCode` of market place product.
 	ProductCode pulumi.StringPtrInput
-	// The quantity of the market product will be purchased.
+	// The quantity of the market product will be purchased. Default Value: `1`.
 	Quantity pulumi.IntPtrInput
 }
 
@@ -169,11 +169,11 @@ func OrderExists(ctx *pulumi.Context,
 }
 
 type orderArgs struct {
-	// Service providers customize additional components.
+	// Service providers customize additional components. Default Value: `{}`.
 	Components map[string]string `pulumi:"components"`
 	// The coupon id of the market product.
 	CouponId *string `pulumi:"couponId"`
-	// The number of purchase cycles.
+	// The number of purchase cycles. Default Value: `1`.
 	Duration *int `pulumi:"duration"`
 	// The package version of the market product.
 	PackageVersion string `pulumi:"packageVersion"`
@@ -181,19 +181,19 @@ type orderArgs struct {
 	PayType *string `pulumi:"payType"`
 	// The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
 	PricingCycle string `pulumi:"pricingCycle"`
-	// The productCode of market place product.
+	// The `productCode` of market place product.
 	ProductCode string `pulumi:"productCode"`
-	// The quantity of the market product will be purchased.
+	// The quantity of the market product will be purchased. Default Value: `1`.
 	Quantity *int `pulumi:"quantity"`
 }
 
 // The set of arguments for constructing a Order resource.
 type OrderArgs struct {
-	// Service providers customize additional components.
+	// Service providers customize additional components. Default Value: `{}`.
 	Components pulumi.StringMapInput
 	// The coupon id of the market product.
 	CouponId pulumi.StringPtrInput
-	// The number of purchase cycles.
+	// The number of purchase cycles. Default Value: `1`.
 	Duration pulumi.IntPtrInput
 	// The package version of the market product.
 	PackageVersion pulumi.StringInput
@@ -201,9 +201,9 @@ type OrderArgs struct {
 	PayType pulumi.StringPtrInput
 	// The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
 	PricingCycle pulumi.StringInput
-	// The productCode of market place product.
+	// The `productCode` of market place product.
 	ProductCode pulumi.StringInput
-	// The quantity of the market product will be purchased.
+	// The quantity of the market product will be purchased. Default Value: `1`.
 	Quantity pulumi.IntPtrInput
 }
 
@@ -294,7 +294,7 @@ func (o OrderOutput) ToOrderOutputWithContext(ctx context.Context) OrderOutput {
 	return o
 }
 
-// Service providers customize additional components.
+// Service providers customize additional components. Default Value: `{}`.
 func (o OrderOutput) Components() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Order) pulumi.StringMapOutput { return v.Components }).(pulumi.StringMapOutput)
 }
@@ -304,7 +304,7 @@ func (o OrderOutput) CouponId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Order) pulumi.StringPtrOutput { return v.CouponId }).(pulumi.StringPtrOutput)
 }
 
-// The number of purchase cycles.
+// The number of purchase cycles. Default Value: `1`.
 func (o OrderOutput) Duration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Order) pulumi.IntPtrOutput { return v.Duration }).(pulumi.IntPtrOutput)
 }
@@ -324,12 +324,12 @@ func (o OrderOutput) PricingCycle() pulumi.StringOutput {
 	return o.ApplyT(func(v *Order) pulumi.StringOutput { return v.PricingCycle }).(pulumi.StringOutput)
 }
 
-// The productCode of market place product.
+// The `productCode` of market place product.
 func (o OrderOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Order) pulumi.StringOutput { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// The quantity of the market product will be purchased.
+// The quantity of the market product will be purchased. Default Value: `1`.
 func (o OrderOutput) Quantity() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Order) pulumi.IntPtrOutput { return v.Quantity }).(pulumi.IntPtrOutput)
 }

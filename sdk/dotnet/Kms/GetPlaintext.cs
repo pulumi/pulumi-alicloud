@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Kms
         /// 
         /// &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
         /// 
+        /// &gt; **NOTE:** Available since v1.63.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -60,6 +62,8 @@ namespace Pulumi.AliCloud.Kms
         /// 
         /// &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
         /// 
+        /// &gt; **NOTE:** Available since v1.63.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -103,6 +107,8 @@ namespace Pulumi.AliCloud.Kms
         /// Decrypt a given ciphertext with KMS to use the resulting plaintext in resources.
         /// 
         /// &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+        /// 
+        /// &gt; **NOTE:** Available since v1.63.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -157,7 +163,7 @@ namespace Pulumi.AliCloud.Kms
         private Dictionary<string, string>? _encryptionContext;
 
         /// <summary>
-        /// (Optional) The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
+        /// The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
         /// </summary>
         public Dictionary<string, string> EncryptionContext
         {
@@ -183,7 +189,7 @@ namespace Pulumi.AliCloud.Kms
         private InputMap<string>? _encryptionContext;
 
         /// <summary>
-        /// (Optional) The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
+        /// The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
         /// </summary>
         public InputMap<string> EncryptionContext
         {
@@ -208,11 +214,11 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
+        /// (String) The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
         /// </summary>
         public readonly string KeyId;
         /// <summary>
-        /// The decrypted plaintext.
+        /// (String) The decrypted plaintext.
         /// </summary>
         public readonly string Plaintext;
 

@@ -70,7 +70,7 @@ class GetAccessRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of rule IDs, Each element set to `access_rule_id` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
+        (List) A list of rule IDs, Each element set to `access_rule_id` (Each element formats as `<access_group_name>:<access_rule_id>` before 1.53.0).
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetAccessRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetAccessRulesRuleResult']:
         """
-        A list of AccessRules. Each element contains the following attributes:
+        A list of AccessRules.
         """
         return pulumi.get(self, "rules")
 
@@ -91,7 +91,7 @@ class GetAccessRulesResult:
     @pulumi.getter(name="rwAccess")
     def rw_access(self) -> Optional[_builtins.str]:
         """
-        RWAccess of the AccessRule.
+        (String) RWAccess of the AccessRule.
         """
         return pulumi.get(self, "rw_access")
 
@@ -99,7 +99,7 @@ class GetAccessRulesResult:
     @pulumi.getter(name="sourceCidrIp")
     def source_cidr_ip(self) -> Optional[_builtins.str]:
         """
-        SourceCidrIp of the AccessRule.
+        (String) SourceCidrIp of the AccessRule.
         """
         return pulumi.get(self, "source_cidr_ip")
 
@@ -107,7 +107,7 @@ class GetAccessRulesResult:
     @pulumi.getter(name="userAccess")
     def user_access(self) -> Optional[_builtins.str]:
         """
-        UserAccess of the AccessRule
+        (String) UserAccess of the AccessRule
         """
         return pulumi.get(self, "user_access")
 
@@ -138,7 +138,7 @@ def get_access_rules(access_group_name: Optional[_builtins.str] = None,
     """
     This data source provides AccessRule available to the user.
 
-    > **NOTE**: Available in 1.35.0+
+    > **NOTE:** Available since v1.35.0+
 
     ## Example Usage
 
@@ -146,7 +146,7 @@ def get_access_rules(access_group_name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_alicloud as alicloud
 
-    foo = alicloud.nas.get_access_rules(access_group_name="tf-testAccAccessGroupsdatasource",
+    foo = alicloud.nas.get_access_rules(access_group_name="tf-example",
         source_cidr_ip="168.1.1.0/16",
         rw_access="RDWR",
         user_access="no_squash")
@@ -190,7 +190,7 @@ def get_access_rules_output(access_group_name: pulumi.Input[Optional[_builtins.s
     """
     This data source provides AccessRule available to the user.
 
-    > **NOTE**: Available in 1.35.0+
+    > **NOTE:** Available since v1.35.0+
 
     ## Example Usage
 
@@ -198,7 +198,7 @@ def get_access_rules_output(access_group_name: pulumi.Input[Optional[_builtins.s
     import pulumi
     import pulumi_alicloud as alicloud
 
-    foo = alicloud.nas.get_access_rules(access_group_name="tf-testAccAccessGroupsdatasource",
+    foo = alicloud.nas.get_access_rules(access_group_name="tf-example",
         source_cidr_ip="168.1.1.0/16",
         rw_access="RDWR",
         user_access="no_squash")

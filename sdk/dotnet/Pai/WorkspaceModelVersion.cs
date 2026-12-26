@@ -134,6 +134,12 @@ namespace Pulumi.AliCloud.Pai
         public Output<string> ApprovalStatus { get; private set; } = null!;
 
         /// <summary>
+        /// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+        /// </summary>
+        [Output("distillationSpec")]
+        public Output<string> DistillationSpec { get; private set; } = null!;
+
+        /// <summary>
         /// Other information.
         /// </summary>
         [Output("extraInfo")]
@@ -193,7 +199,7 @@ namespace Pulumi.AliCloud.Pai
         public Output<string> ModelId { get; private set; } = null!;
 
         /// <summary>
-        /// The extended field. This is a JSON string.
+        /// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `Options` attribute is populated from the API response.
         /// </summary>
         [Output("options")]
         public Output<string?> Options { get; private set; } = null!;
@@ -292,6 +298,12 @@ namespace Pulumi.AliCloud.Pai
         [Input("approvalStatus")]
         public Input<string>? ApprovalStatus { get; set; }
 
+        /// <summary>
+        /// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+        /// </summary>
+        [Input("distillationSpec")]
+        public Input<string>? DistillationSpec { get; set; }
+
         [Input("extraInfo")]
         private InputMap<string>? _extraInfo;
 
@@ -376,7 +388,7 @@ namespace Pulumi.AliCloud.Pai
         public Input<string> ModelId { get; set; } = null!;
 
         /// <summary>
-        /// The extended field. This is a JSON string.
+        /// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `Options` attribute is populated from the API response.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }
@@ -442,6 +454,12 @@ namespace Pulumi.AliCloud.Pai
         /// </summary>
         [Input("approvalStatus")]
         public Input<string>? ApprovalStatus { get; set; }
+
+        /// <summary>
+        /// The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+        /// </summary>
+        [Input("distillationSpec")]
+        public Input<string>? DistillationSpec { get; set; }
 
         [Input("extraInfo")]
         private InputMap<string>? _extraInfo;
@@ -527,7 +545,7 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? ModelId { get; set; }
 
         /// <summary>
-        /// The extended field. This is a JSON string.
+        /// The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{"test":"options"}`. The value is passed through to the API, and the `Options` attribute is populated from the API response.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }

@@ -199,14 +199,14 @@ public class WafRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.siteVersion);
     }
     /**
-     * The unique identifier of the WAF rule.
+     * (Int) The unique identifier of the WAF rule.
      * 
      */
     @Export(name="wafRuleId", refs={Integer.class}, tree="[0]")
     private Output<Integer> wafRuleId;
 
     /**
-     * @return The unique identifier of the WAF rule.
+     * @return (Int) The unique identifier of the WAF rule.
      * 
      */
     public Output<Integer> wafRuleId() {

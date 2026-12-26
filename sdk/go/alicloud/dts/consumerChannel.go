@@ -187,7 +187,7 @@ import (
 type ConsumerChannel struct {
 	pulumi.CustomResourceState
 
-	// The ID of the consumer group.
+	// (String) The ID of the consumer group.
 	ConsumerGroupId pulumi.StringOutput `pulumi:"consumerGroupId"`
 	// The name of the consumer group.
 	ConsumerGroupName pulumi.StringOutput `pulumi:"consumerGroupName"`
@@ -241,7 +241,7 @@ func GetConsumerChannel(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ConsumerChannel resources.
 type consumerChannelState struct {
-	// The ID of the consumer group.
+	// (String) The ID of the consumer group.
 	ConsumerGroupId *string `pulumi:"consumerGroupId"`
 	// The name of the consumer group.
 	ConsumerGroupName *string `pulumi:"consumerGroupName"`
@@ -254,7 +254,7 @@ type consumerChannelState struct {
 }
 
 type ConsumerChannelState struct {
-	// The ID of the consumer group.
+	// (String) The ID of the consumer group.
 	ConsumerGroupId pulumi.StringPtrInput
 	// The name of the consumer group.
 	ConsumerGroupName pulumi.StringPtrInput
@@ -386,7 +386,7 @@ func (o ConsumerChannelOutput) ToConsumerChannelOutputWithContext(ctx context.Co
 	return o
 }
 
-// The ID of the consumer group.
+// (String) The ID of the consumer group.
 func (o ConsumerChannelOutput) ConsumerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerChannel) pulumi.StringOutput { return v.ConsumerGroupId }).(pulumi.StringOutput)
 }

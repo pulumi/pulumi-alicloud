@@ -141,6 +141,9 @@ namespace Pulumi.AliCloud.Dms
 
     public sealed class GetEnterpriseProxyAccessesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Whether to retrieve the access details.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -176,6 +179,9 @@ namespace Pulumi.AliCloud.Dms
 
     public sealed class GetEnterpriseProxyAccessesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Whether to retrieve the access details.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -214,7 +220,7 @@ namespace Pulumi.AliCloud.Dms
     public sealed class GetEnterpriseProxyAccessesResult
     {
         /// <summary>
-        /// A list of Proxy Access Entries. Each element contains the following attributes:
+        /// A list of Proxy Access Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnterpriseProxyAccessesAccessResult> Accesses;
         public readonly bool? EnableDetails;
@@ -223,12 +229,12 @@ namespace Pulumi.AliCloud.Dms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Proxy Access IDs.
+        /// (List) A list of Proxy Access IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the security agent.
+        /// (String) The ID of the security agent.
         /// </summary>
         public readonly string ProxyId;
 

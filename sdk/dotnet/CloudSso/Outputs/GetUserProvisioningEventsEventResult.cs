@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class GetUserProvisioningEventsEventResult
     {
         /// <summary>
-        /// Event content
+        /// (String) Event content
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Processing policy when you delete a RAM user
+        /// (String) Processing policy when you delete a RAM user
         /// </summary>
         public readonly string DeletionStrategy;
         /// <summary>
@@ -30,63 +30,63 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// Conflict strategy
+        /// (String) Conflict strategy
         /// </summary>
         public readonly string DuplicationStrategy;
         /// <summary>
-        /// Number of manual retry failures
+        /// (Float) Number of manual retry failures
         /// </summary>
         public readonly double ErrorCount;
         /// <summary>
-        /// Error message for last failure
+        /// (String) Error message for last failure
         /// </summary>
         public readonly string ErrorInfo;
         /// <summary>
-        /// Dead letter event ID
+        /// (String) Dead letter event ID
         /// </summary>
         public readonly string EventId;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Last synchronization time
+        /// (String) Last synchronization time
         /// </summary>
         public readonly string LastSyncTime;
         /// <summary>
-        /// User Provisioning body ID
+        /// (String) User Provisioning body ID
         /// </summary>
         public readonly string PrincipalId;
         /// <summary>
-        /// User Provisioning body name
+        /// (String) User Provisioning body name
         /// </summary>
         public readonly string PrincipalName;
         /// <summary>
-        /// User Provisioning body type
+        /// (String) User Provisioning body type
         /// </summary>
         public readonly string PrincipalType;
         /// <summary>
-        /// The type of the source action that triggered the event.
+        /// (String) The type of the source action that triggered the event.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// User Provisioning target ID
+        /// (String) User Provisioning target ID
         /// </summary>
         public readonly string TargetId;
         /// <summary>
-        /// User Provisioning target name
+        /// (String) User Provisioning target name
         /// </summary>
         public readonly string TargetName;
         /// <summary>
-        /// RD path of User Provisioning target
+        /// (String) RD path of User Provisioning target
         /// </summary>
         public readonly string TargetPath;
         /// <summary>
-        /// User Provisioning target type
+        /// (String) User Provisioning target type
         /// </summary>
         public readonly string TargetType;
         /// <summary>
-        /// Event update time
+        /// (String) Event update time
         /// </summary>
         public readonly string UpdateTime;
         /// <summary>

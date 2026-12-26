@@ -100,7 +100,7 @@ class CustomArgs:
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-               Valid values: 0 to 1024. Default value: 0.
+               Valid values: `0` to `1024`. Default value: `0`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] io_optimized: This parameter is reserved and currently unsupported.
@@ -473,7 +473,7 @@ class CustomArgs:
     def internet_max_bandwidth_out(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-        Valid values: 0 to 1024. Default value: 0.
+        Valid values: `0` to `1024`. Default value: `0`.
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -776,7 +776,7 @@ class _CustomState:
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-               Valid values: 0 to 1024. Default value: 0.
+               Valid values: `0` to `1024`. Default value: `0`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] io_optimized: This parameter is reserved and currently unsupported.
@@ -797,7 +797,7 @@ class _CustomState:
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] private_ip_address: The private IP address of the instance. When assigning a private IP address to an ECS instance in a Virtual Private Cloud (VPC), you must select an available IP address from the CIDR block of the specified vSwitch (VSwitchId).
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID. You can call ListResourceGroups to obtain it.
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: This is a reserved parameter and is not currently supported.
                
@@ -822,7 +822,7 @@ class _CustomState:
         :param pulumi.Input['CustomSystemDiskArgs'] system_disk: The system disk specification. See `system_disk` below.
                
                > **NOTE:** Since v1.279.0, `system_disk` is treated as a ForceNew field. Any change to this field, including its nested `category` and `size` values, will force replacement of the `rds.Custom` resource.
-        :param pulumi.Input[_builtins.str] system_disk_id: The ID of the system disk attached to the Custom instance.
+        :param pulumi.Input[_builtins.str] system_disk_id: (String) The ID of the system disk attached to the Custom instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Details of the queried instances and their tags.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID of the target instance. If you are creating a VPC-type RDS Custom instance, you must specify the virtual switch ID, and the security group and virtual switch must belong to the same Virtual Private Cloud (VPC).
                
@@ -1146,7 +1146,7 @@ class _CustomState:
     def internet_max_bandwidth_out(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-        Valid values: 0 to 1024. Default value: 0.
+        Valid values: `0` to `1024`. Default value: `0`.
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -1244,7 +1244,7 @@ class _CustomState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -1357,7 +1357,7 @@ class _CustomState:
     @pulumi.getter(name="systemDiskId")
     def system_disk_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the system disk attached to the Custom instance.
+        (String) The ID of the system disk attached to the Custom instance.
         """
         return pulumi.get(self, "system_disk_id")
 
@@ -1592,7 +1592,7 @@ class Custom(pulumi.CustomResource):
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-               Valid values: 0 to 1024. Default value: 0.
+               Valid values: `0` to `1024`. Default value: `0`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] io_optimized: This parameter is reserved and currently unsupported.
@@ -1947,7 +1947,7 @@ class Custom(pulumi.CustomResource):
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-               Valid values: 0 to 1024. Default value: 0.
+               Valid values: `0` to `1024`. Default value: `0`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] io_optimized: This parameter is reserved and currently unsupported.
@@ -1968,7 +1968,7 @@ class Custom(pulumi.CustomResource):
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] private_ip_address: The private IP address of the instance. When assigning a private IP address to an ECS instance in a Virtual Private Cloud (VPC), you must select an available IP address from the CIDR block of the specified vSwitch (VSwitchId).
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID. You can call ListResourceGroups to obtain it.
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: This is a reserved parameter and is not currently supported.
                
@@ -1993,7 +1993,7 @@ class Custom(pulumi.CustomResource):
         :param pulumi.Input[Union['CustomSystemDiskArgs', 'CustomSystemDiskArgsDict', 'outputs.CustomSystemDisk']] system_disk: The system disk specification. See `system_disk` below.
                
                > **NOTE:** Since v1.279.0, `system_disk` is treated as a ForceNew field. Any change to this field, including its nested `category` and `size` values, will force replacement of the `rds.Custom` resource.
-        :param pulumi.Input[_builtins.str] system_disk_id: The ID of the system disk attached to the Custom instance.
+        :param pulumi.Input[_builtins.str] system_disk_id: (String) The ID of the system disk attached to the Custom instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Details of the queried instances and their tags.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID of the target instance. If you are creating a VPC-type RDS Custom instance, you must specify the virtual switch ID, and the security group and virtual switch must belong to the same Virtual Private Cloud (VPC).
                
@@ -2293,7 +2293,7 @@ class Custom(pulumi.CustomResource):
     def internet_max_bandwidth_out(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-        Valid values: 0 to 1024. Default value: 0.
+        Valid values: `0` to `1024`. Default value: `0`.
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -2363,7 +2363,7 @@ class Custom(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -2444,7 +2444,7 @@ class Custom(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskId")
     def system_disk_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the system disk attached to the Custom instance.
+        (String) The ID of the system disk attached to the Custom instance.
         """
         return pulumi.get(self, "system_disk_id")
 

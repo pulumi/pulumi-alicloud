@@ -96,84 +96,84 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:expressconnect/virtualPhysicalConnection:VirtualPhysicalConnection")
 public class VirtualPhysicalConnection extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the access point of the physical connection.
+     * (String) The ID of the access point of the physical connection.
      * 
      */
     @Export(name="accessPointId", refs={String.class}, tree="[0]")
     private Output<String> accessPointId;
 
     /**
-     * @return The ID of the access point of the physical connection.
+     * @return (String) The ID of the access point of the physical connection.
      * 
      */
     public Output<String> accessPointId() {
         return this.accessPointId;
     }
     /**
-     * The physical location where the physical connection access device is located.
+     * (String) The physical location where the physical connection access device is located.
      * 
      */
     @Export(name="adLocation", refs={String.class}, tree="[0]")
     private Output<String> adLocation;
 
     /**
-     * @return The physical location where the physical connection access device is located.
+     * @return (String) The physical location where the physical connection access device is located.
      * 
      */
     public Output<String> adLocation() {
         return this.adLocation;
     }
     /**
-     * The bandwidth of the physical connection. Unit: Mbps.
+     * (String) The bandwidth of the physical connection. Unit: Mbps.
      * 
      */
     @Export(name="bandwidth", refs={String.class}, tree="[0]")
     private Output<String> bandwidth;
 
     /**
-     * @return The bandwidth of the physical connection. Unit: Mbps.
+     * @return (String) The bandwidth of the physical connection. Unit: Mbps.
      * 
      */
     public Output<String> bandwidth() {
         return this.bandwidth;
     }
     /**
-     * The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      * 
      */
     @Export(name="businessStatus", refs={String.class}, tree="[0]")
     private Output<String> businessStatus;
 
     /**
-     * @return The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
+     * @return (String) The commercial status of the physical line. Value:-**Normal**: activated.-**Financialized**: Arrears locked.-**SecurityLocked**: locked for security reasons.
      * 
      */
     public Output<String> businessStatus() {
         return this.businessStatus;
     }
     /**
-     * The circuit code provided by the operator for the physical connection.
+     * (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     @Export(name="circuitCode", refs={String.class}, tree="[0]")
     private Output<String> circuitCode;
 
     /**
-     * @return The circuit code provided by the operator for the physical connection.
+     * @return (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     public Output<String> circuitCode() {
         return this.circuitCode;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -208,102 +208,106 @@ public class VirtualPhysicalConnection extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.dryRun);
     }
     /**
-     * The opening time of the physical connection.
+     * (String) The opening time of the physical connection.
      * 
      */
     @Export(name="enabledTime", refs={String.class}, tree="[0]")
     private Output<String> enabledTime;
 
     /**
-     * @return The opening time of the physical connection.
+     * @return (String) The opening time of the physical connection.
      * 
      */
     public Output<String> enabledTime() {
         return this.enabledTime;
     }
     /**
-     * The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     @Export(name="endTime", refs={String.class}, tree="[0]")
     private Output<String> endTime;
 
     /**
-     * @return The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     public Output<String> endTime() {
         return this.endTime;
     }
     /**
-     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     @Export(name="expectSpec", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> expectSpec;
 
     /**
-     * @return The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * @return The estimated bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     public Output<Optional<String>> expectSpec() {
         return Codegen.optional(this.expectSpec);
     }
     /**
-     * Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      * 
      */
     @Export(name="lineOperator", refs={String.class}, tree="[0]")
     private Output<String> lineOperator;
 
     /**
-     * @return Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * @return (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      * 
      */
     public Output<String> lineOperator() {
         return this.lineOperator;
     }
     /**
-     * The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      * 
      */
     @Export(name="loaStatus", refs={String.class}, tree="[0]")
     private Output<String> loaStatus;
 
     /**
-     * @return The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * @return (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      * 
      */
     public Output<String> loaStatus() {
         return this.loaStatus;
     }
     /**
-     * The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      * 
      */
     @Export(name="orderMode", refs={String.class}, tree="[0]")
     private Output<String> orderMode;
 
     /**
-     * @return The payment method of shared dedicated line. Value:
-     * - **PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.
-     * - **PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * @return The payment method of the shared dedicated line. Supported values:
+     * - `PayByPhysicalConnectionOwner`: The owner of the physical line associated with the shared line pays.
+     * - `PayByVirtualPhysicalConnectionOwner`: The owner of the shared line pays.
      * 
      */
     public Output<String> orderMode() {
         return this.orderMode;
     }
     /**
-     * The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      * 
      */
     @Export(name="parentPhysicalConnectionAliUid", refs={String.class}, tree="[0]")
     private Output<String> parentPhysicalConnectionAliUid;
 
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      * 
      */
     public Output<String> parentPhysicalConnectionAliUid() {
@@ -324,56 +328,56 @@ public class VirtualPhysicalConnection extends com.pulumi.resources.CustomResour
         return this.parentPhysicalConnectionId;
     }
     /**
-     * The geographic location of the local data center.
+     * (String) The geographic location of the local data center.
      * 
      */
     @Export(name="peerLocation", refs={String.class}, tree="[0]")
     private Output<String> peerLocation;
 
     /**
-     * @return The geographic location of the local data center.
+     * @return (String) The geographic location of the local data center.
      * 
      */
     public Output<String> peerLocation() {
         return this.peerLocation;
     }
     /**
-     * The port number of the physical connection device.
+     * (String) The port number of the physical connection device.
      * 
      */
     @Export(name="portNumber", refs={String.class}, tree="[0]")
     private Output<String> portNumber;
 
     /**
-     * @return The port number of the physical connection device.
+     * @return (String) The port number of the physical connection device.
      * 
      */
     public Output<String> portNumber() {
         return this.portNumber;
     }
     /**
-     * Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      * 
      */
     @Export(name="portType", refs={String.class}, tree="[0]")
     private Output<String> portType;
 
     /**
-     * @return Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * @return (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      * 
      */
     public Output<String> portType() {
         return this.portType;
     }
     /**
-     * The ID of the redundant physical connection.
+     * (String) The ID of the redundant physical connection.
      * 
      */
     @Export(name="redundantPhysicalConnectionId", refs={String.class}, tree="[0]")
     private Output<String> redundantPhysicalConnectionId;
 
     /**
-     * @return The ID of the redundant physical connection.
+     * @return (String) The ID of the redundant physical connection.
      * 
      */
     public Output<String> redundantPhysicalConnectionId() {
@@ -394,28 +398,32 @@ public class VirtualPhysicalConnection extends com.pulumi.resources.CustomResour
         return this.resourceGroupId;
     }
     /**
-     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     @Export(name="spec", refs={String.class}, tree="[0]")
     private Output<String> spec;
 
     /**
-     * @return The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`. **Note**: By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
+     * @return The bandwidth value of the shared line. Valid values: `50M`, `100M`, `200M`, `300M`, `400M`, `500M`, `1G`, `2G`, `5G`, `8G`, and `10G`.
+     * 
+     * &gt; **NOTE:** : By default, the values of 2G, 5G, 8G, and 10G are unavailable. If you want to specify these values, contact your customer manager. Unit: **M** indicates Mbps, **G** indicates Gbps.
      * 
      */
     public Output<String> spec() {
         return this.spec;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
@@ -436,14 +444,14 @@ public class VirtualPhysicalConnection extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.virtualPhysicalConnectionName);
     }
     /**
-     * The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      * 
      */
     @Export(name="virtualPhysicalConnectionStatus", refs={String.class}, tree="[0]")
     private Output<String> virtualPhysicalConnectionStatus;
 
     /**
-     * @return The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
+     * @return (String) The business status of the shared line. Value:-**Confirmed**: The shared line has been Confirmed to receive.-**UnConfirmed**: The shared line has not been confirmed to be received.-**Deleted**: The shared line has been Deleted.
      * 
      */
     public Output<String> virtualPhysicalConnectionStatus() {

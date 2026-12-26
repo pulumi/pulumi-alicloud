@@ -15,6 +15,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.285.0.
  *
+ * > **NOTE:** The newly added fields under `conditionConfig`, `datasourceConfig`, `observeResourceConfig`, `queryConfig`, and `rca_config.enable_rca` are replacement fields. Adding or changing them after upgrading the provider plans a destroy and recreate of the alert rule. An unchanged existing configuration does not require a state migration. Review the plan and allow replacement before applying; see Upgrade compatibility.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -24,8 +26,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "terraform-example";
- * const _default = new alicloud.cms.AlertRuleV2("default", {
+ * const name = config.get("name") || "tf-cms-alert-v2-r";
+ * const _default = new alicloud.log.Project("default", {projectName: `${name}-sls`});
+ * const defaultWorkspace = new alicloud.cms.Workspace("default", {
+ *     workspaceName: name,
+ *     slsProject: _default.projectName,
+ * });
+ * const defaultAlertRuleV2 = new alicloud.cms.AlertRuleV2("default", {
  *     contentTemplate: "umodel example alert on ${metric}",
  *     scheduleConfig: {
  *         type: "FIXED",
@@ -41,10 +48,12 @@ import * as utilities from "../utilities";
  *         enabled: false,
  *     },
  *     queryConfig: {
- *         entityType: "instance",
+ *         entityType: "apm.service",
  *         type: "UMODEL_METRICSET_QUERY",
- *         entityDomain: "ecs",
- *         metric: "CPUUtilization",
+ *         entityDomain: "apm",
+ *         metric: "request_count",
+ *         windowSecs: 60,
+ *         aggregate: "AVG",
  *         labelFilters: [
  *             {
  *                 operator: "=",
@@ -57,17 +66,11 @@ import * as utilities from "../utilities";
  *                 name: "env",
  *             },
  *         ],
- *         metricSet: "acs_ecs_dashboard",
+ *         metricSet: "apm.metric.apm.service",
  *     },
- *     displayName: "regression-umodel-10",
+ *     displayName: name,
  *     enabled: true,
- *     notifyConfig: {
- *         type: "DIRECT_NOTIFY",
- *         channels: [{
- *             type: "GROUP",
- *             identifiers: ["regression-example"],
- *         }],
- *     },
+ *     workspace: defaultWorkspace.id,
  *     conditionConfig: {
  *         operator: "GT",
  *         type: "UMODEL_METRICSET_CONDITION",
@@ -75,10 +78,36 @@ import * as utilities from "../utilities";
  *         durationSecs: 60,
  *         threshold: 90,
  *     },
+ *     observeResourceConfig: {
+ *         relationType: "ALL",
+ *         resources: [],
+ *     },
+ *     rcaConfig: {
+ *         enableRca: false,
+ *         digitalEmployeeName: "employee-a",
+ *     },
  * });
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Upgrade compatibility
+ *
+ * The following newly added field groups use `ForceNew`. Changing an existing rule by adding or modifying any of these fields replaces that rule. Leaving a valid previous configuration unchanged produces no replacement solely because the provider was upgraded. Older configurations must first satisfy the documented conditional requirements, including `query_config.window_secs` and `aggregate` for UModel metric-set queries, `windowSecs`, `logSet`, and `expr` for UModel log-set queries, and the fields required by the selected condition type.
+ *
+ * | Configuration group | Replacement fields |
+ * | --- | --- |
+ * | `conditionConfig` | `noDataAlertSeverity`, `noDataAlertLevel`, `noDataDurationSecs`, `noDataAppendValue`, `matchOperator`, `matchField`, `matchValue`, `countOperator`, `countThreshold`, `alertCount`, `min`, `max`, `sensitivity`, `absDeviation`, `baselinePeriod`, `enableSeveritySuppression` |
+ * | `condition_config.triggers` | `triggers`, `expressionType`, `queryName`, `operator`, `threshold`, `min`, `max`, `logicOperator`, `conditions`, `condition`, `countCondition`, `matchField`, `matchOperator`, `matchValue`, `countOperator`, `countThreshold`, `durationSecs`, `severity` |
+ * | `condition_config.triggers.conditions` | `expressionType`, `queryName`, `operator`, `threshold`, `min`, `max`, `sensitivity`, `absDeviation`, `baselinePeriod` |
+ * | `datasourceConfig` | `project`, `stores`, `stores.store`, `stores.store_type` |
+ * | `observeResourceConfig` | the block itself, `entityDomain`, `entityType`, `resources`, `relationType`, `namespace`, `productCategory` |
+ * | `queryConfig` | `logSet`, `windowSecs`, `offsetSecs`, `aggregate`, `groupType`, `groupFieldList` |
+ * | `query_config.queries` | `queries`, `name`, `expr`, `metricSet`, `metric`, `labelFilters`, `label_filters.name`, `label_filters.operator`, `label_filters.value`, `timeUnit`, `start`, `end`, `window` |
+ * | `query_config.joinings` | `joinings`, `type`, `conditions`, `conditions.lhs_field`, `conditions.rhs_field`, `conditions.operator` |
+ * | `rcaConfig` | `enableRca` |
+ *
+ * Before applying an upgrade or configuration change, run `pulumi preview` and confirm that the rule's destroy/recreate action is acceptable. Apply the plan only when replacement is intended. Existing state remains in the current schema; no manual state edit is required.
  *
  * ## Import
  *
@@ -132,7 +161,7 @@ export class AlertRuleV2 extends pulumi.CustomResource {
      */
     declare public readonly actionIntegrationConfig: pulumi.Output<outputs.cms.AlertRuleV2ActionIntegrationConfig>;
     /**
-     * The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      */
     declare public /*out*/ readonly alertRuleV2Id: pulumi.Output<string>;
     /**
@@ -148,11 +177,11 @@ export class AlertRuleV2 extends pulumi.CustomResource {
      */
     declare public readonly conditionConfig: pulumi.Output<outputs.cms.AlertRuleV2ConditionConfig>;
     /**
-     * The alert content template.
+     * The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      */
     declare public readonly contentTemplate: pulumi.Output<string>;
     /**
-     * Creation time (read-only), in ISO 8601 format.
+     * (String) Creation time (read-only), in ISO 8601 format.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
@@ -160,7 +189,7 @@ export class AlertRuleV2 extends pulumi.CustomResource {
      */
     declare public readonly datasourceConfig: pulumi.Output<outputs.cms.AlertRuleV2DatasourceConfig>;
     /**
-     * Data source type (read-only, derived).
+     * (String) Data source type (read-only, derived).
      */
     declare public /*out*/ readonly datasourceType: pulumi.Output<string>;
     /**
@@ -180,19 +209,23 @@ export class AlertRuleV2 extends pulumi.CustomResource {
      */
     declare public readonly notifyConfig: pulumi.Output<outputs.cms.AlertRuleV2NotifyConfig>;
     /**
-     * Notification policy ID (read-only, derived).
+     * (String) Notification policy ID (read-only, derived).
      */
     declare public /*out*/ readonly notifyStrategyId: pulumi.Output<string>;
     /**
-     * Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * Observable resource configuration. See `observeResourceConfig` below.
+     */
+    declare public readonly observeResourceConfig: pulumi.Output<outputs.cms.AlertRuleV2ObserveResourceConfig>;
+    /**
+     * (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      */
     declare public /*out*/ readonly observeResourceGlobalScope: pulumi.Output<boolean>;
     /**
-     * Observable resource type (read-only, derived).
+     * (String) Observable resource type (read-only, derived).
      */
     declare public /*out*/ readonly observeResourceType: pulumi.Output<string>;
     /**
-     * The partition key.
+     * (String) The partition key.
      */
     declare public /*out*/ readonly partitionKey: pulumi.Output<string>;
     /**
@@ -200,23 +233,27 @@ export class AlertRuleV2 extends pulumi.CustomResource {
      */
     declare public readonly queryConfig: pulumi.Output<outputs.cms.AlertRuleV2QueryConfig>;
     /**
+     * RCA configuration. See `rcaConfig` below.
+     */
+    declare public readonly rcaConfig: pulumi.Output<outputs.cms.AlertRuleV2RcaConfig>;
+    /**
      * Unified scheduling configuration. See `scheduleConfig` below.
      */
     declare public readonly scheduleConfig: pulumi.Output<outputs.cms.AlertRuleV2ScheduleConfig>;
     /**
-     * The severity levels covered by this rule, separated by commas (read-only derived).
+     * (String) The severity levels covered by this rule, separated by commas (read-only derived).
      */
     declare public /*out*/ readonly severityLevels: pulumi.Output<string>;
     /**
-     * Alert status (read-only).
+     * (String) Alert status (read-only).
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The update time (read-only), in ISO 8601 format.
+     * (String) The update time (read-only), in ISO 8601 format.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * Workspace.
+     * Workspace. The example creates and references a CloudMonitor workspace.
      */
     declare public readonly workspace: pulumi.Output<string>;
 
@@ -247,10 +284,12 @@ export class AlertRuleV2 extends pulumi.CustomResource {
             resourceInputs["labels"] = state?.labels;
             resourceInputs["notifyConfig"] = state?.notifyConfig;
             resourceInputs["notifyStrategyId"] = state?.notifyStrategyId;
+            resourceInputs["observeResourceConfig"] = state?.observeResourceConfig;
             resourceInputs["observeResourceGlobalScope"] = state?.observeResourceGlobalScope;
             resourceInputs["observeResourceType"] = state?.observeResourceType;
             resourceInputs["partitionKey"] = state?.partitionKey;
             resourceInputs["queryConfig"] = state?.queryConfig;
+            resourceInputs["rcaConfig"] = state?.rcaConfig;
             resourceInputs["scheduleConfig"] = state?.scheduleConfig;
             resourceInputs["severityLevels"] = state?.severityLevels;
             resourceInputs["status"] = state?.status;
@@ -268,7 +307,9 @@ export class AlertRuleV2 extends pulumi.CustomResource {
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["labels"] = args?.labels;
             resourceInputs["notifyConfig"] = args?.notifyConfig;
+            resourceInputs["observeResourceConfig"] = args?.observeResourceConfig;
             resourceInputs["queryConfig"] = args?.queryConfig;
+            resourceInputs["rcaConfig"] = args?.rcaConfig;
             resourceInputs["scheduleConfig"] = args?.scheduleConfig;
             resourceInputs["workspace"] = args?.workspace;
             resourceInputs["alertRuleV2Id"] = undefined /*out*/;
@@ -296,7 +337,7 @@ export interface AlertRuleV2State {
      */
     actionIntegrationConfig?: pulumi.Input<inputs.cms.AlertRuleV2ActionIntegrationConfig | undefined>;
     /**
-     * The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      */
     alertRuleV2Id?: pulumi.Input<string | undefined>;
     /**
@@ -312,11 +353,11 @@ export interface AlertRuleV2State {
      */
     conditionConfig?: pulumi.Input<inputs.cms.AlertRuleV2ConditionConfig | undefined>;
     /**
-     * The alert content template.
+     * The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      */
     contentTemplate?: pulumi.Input<string | undefined>;
     /**
-     * Creation time (read-only), in ISO 8601 format.
+     * (String) Creation time (read-only), in ISO 8601 format.
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
@@ -324,7 +365,7 @@ export interface AlertRuleV2State {
      */
     datasourceConfig?: pulumi.Input<inputs.cms.AlertRuleV2DatasourceConfig | undefined>;
     /**
-     * Data source type (read-only, derived).
+     * (String) Data source type (read-only, derived).
      */
     datasourceType?: pulumi.Input<string | undefined>;
     /**
@@ -344,19 +385,23 @@ export interface AlertRuleV2State {
      */
     notifyConfig?: pulumi.Input<inputs.cms.AlertRuleV2NotifyConfig | undefined>;
     /**
-     * Notification policy ID (read-only, derived).
+     * (String) Notification policy ID (read-only, derived).
      */
     notifyStrategyId?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * Observable resource configuration. See `observeResourceConfig` below.
+     */
+    observeResourceConfig?: pulumi.Input<inputs.cms.AlertRuleV2ObserveResourceConfig | undefined>;
+    /**
+     * (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      */
     observeResourceGlobalScope?: pulumi.Input<boolean | undefined>;
     /**
-     * Observable resource type (read-only, derived).
+     * (String) Observable resource type (read-only, derived).
      */
     observeResourceType?: pulumi.Input<string | undefined>;
     /**
-     * The partition key.
+     * (String) The partition key.
      */
     partitionKey?: pulumi.Input<string | undefined>;
     /**
@@ -364,23 +409,27 @@ export interface AlertRuleV2State {
      */
     queryConfig?: pulumi.Input<inputs.cms.AlertRuleV2QueryConfig | undefined>;
     /**
+     * RCA configuration. See `rcaConfig` below.
+     */
+    rcaConfig?: pulumi.Input<inputs.cms.AlertRuleV2RcaConfig | undefined>;
+    /**
      * Unified scheduling configuration. See `scheduleConfig` below.
      */
     scheduleConfig?: pulumi.Input<inputs.cms.AlertRuleV2ScheduleConfig | undefined>;
     /**
-     * The severity levels covered by this rule, separated by commas (read-only derived).
+     * (String) The severity levels covered by this rule, separated by commas (read-only derived).
      */
     severityLevels?: pulumi.Input<string | undefined>;
     /**
-     * Alert status (read-only).
+     * (String) Alert status (read-only).
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The update time (read-only), in ISO 8601 format.
+     * (String) The update time (read-only), in ISO 8601 format.
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * Workspace.
+     * Workspace. The example creates and references a CloudMonitor workspace.
      */
     workspace?: pulumi.Input<string | undefined>;
 }
@@ -406,7 +455,7 @@ export interface AlertRuleV2Args {
      */
     conditionConfig?: pulumi.Input<inputs.cms.AlertRuleV2ConditionConfig | undefined>;
     /**
-     * The alert content template.
+     * The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      */
     contentTemplate?: pulumi.Input<string | undefined>;
     /**
@@ -430,15 +479,23 @@ export interface AlertRuleV2Args {
      */
     notifyConfig?: pulumi.Input<inputs.cms.AlertRuleV2NotifyConfig | undefined>;
     /**
+     * Observable resource configuration. See `observeResourceConfig` below.
+     */
+    observeResourceConfig?: pulumi.Input<inputs.cms.AlertRuleV2ObserveResourceConfig | undefined>;
+    /**
      * Unified query configuration. See `queryConfig` below.
      */
     queryConfig?: pulumi.Input<inputs.cms.AlertRuleV2QueryConfig | undefined>;
+    /**
+     * RCA configuration. See `rcaConfig` below.
+     */
+    rcaConfig?: pulumi.Input<inputs.cms.AlertRuleV2RcaConfig | undefined>;
     /**
      * Unified scheduling configuration. See `scheduleConfig` below.
      */
     scheduleConfig?: pulumi.Input<inputs.cms.AlertRuleV2ScheduleConfig | undefined>;
     /**
-     * Workspace.
+     * Workspace. The example creates and references a CloudMonitor workspace.
      */
     workspace?: pulumi.Input<string | undefined>;
 }

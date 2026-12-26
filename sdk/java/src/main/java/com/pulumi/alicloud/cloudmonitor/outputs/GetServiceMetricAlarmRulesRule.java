@@ -22,7 +22,7 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression;
     /**
-     * @return Alarm contact groups.
+     * @return (String) Alarm contact groups.
      * 
      */
     private String contactGroups;
@@ -33,12 +33,12 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private String dimensions;
     /**
-     * @return The time range during which the alert rule is effective.
+     * @return (String) The time range during which the alert rule is effective.
      * 
      */
     private String effectiveInterval;
     /**
-     * @return Subject of alert emails.
+     * @return (String) Subject of alert emails.
      * 
      */
     private String emailSubject;
@@ -48,7 +48,7 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private GetServiceMetricAlarmRulesRuleEscalations escalations;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -81,17 +81,17 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private String namespace;
     /**
-     * @return The policy to apply when no monitoring data is available.
+     * @return (String) The policy to apply when no monitoring data is available.
      * 
      */
     private String noDataPolicy;
     /**
-     * @return The time range during which the alarm rule is inactive.
+     * @return (String) The time range during which the alarm rule is inactive.
      * 
      */
     private String noEffectiveInterval;
     /**
-     * @return The statistical period of the metric.
+     * @return (Int) Aggregation period of the metric.
      * 
      */
     private String period;
@@ -101,7 +101,7 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private GetServiceMetricAlarmRulesRulePrometheus prometheus;
     /**
-     * @return Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
+     * @return (String) Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
      * 
      */
     private String resources;
@@ -115,17 +115,17 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private String ruleName;
     /**
-     * @return Specifies whether to send recovery notifications.
+     * @return (Bool) Specifies whether to send recovery notifications.
      * 
      */
     private Boolean sendOk;
     /**
-     * @return Channel silence period.
+     * @return (String) Channel silence period.
      * 
      */
     private String silenceTime;
     /**
-     * @return The type of the alarm rule.
+     * @return (String) The type of the alarm rule.
      * 
      */
     private String sourceType;
@@ -137,7 +137,7 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private Boolean status;
     /**
-     * @return The URL address specified for callback when an alert is triggered.
+     * @return (String) The URL address specified for callback when an alert is triggered.
      * 
      */
     private String webhook;
@@ -151,7 +151,7 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.compositeExpression;
     }
     /**
-     * @return Alarm contact groups.
+     * @return (String) Alarm contact groups.
      * 
      */
     public String contactGroups() {
@@ -166,14 +166,14 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.dimensions;
     }
     /**
-     * @return The time range during which the alert rule is effective.
+     * @return (String) The time range during which the alert rule is effective.
      * 
      */
     public String effectiveInterval() {
         return this.effectiveInterval;
     }
     /**
-     * @return Subject of alert emails.
+     * @return (String) Subject of alert emails.
      * 
      */
     public String emailSubject() {
@@ -187,7 +187,7 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.escalations;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -230,21 +230,21 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.namespace;
     }
     /**
-     * @return The policy to apply when no monitoring data is available.
+     * @return (String) The policy to apply when no monitoring data is available.
      * 
      */
     public String noDataPolicy() {
         return this.noDataPolicy;
     }
     /**
-     * @return The time range during which the alarm rule is inactive.
+     * @return (String) The time range during which the alarm rule is inactive.
      * 
      */
     public String noEffectiveInterval() {
         return this.noEffectiveInterval;
     }
     /**
-     * @return The statistical period of the metric.
+     * @return (Int) Aggregation period of the metric.
      * 
      */
     public String period() {
@@ -258,7 +258,7 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.prometheus;
     }
     /**
-     * @return Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
+     * @return (String) Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
      * 
      */
     public String resources() {
@@ -276,21 +276,21 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.ruleName;
     }
     /**
-     * @return Specifies whether to send recovery notifications.
+     * @return (Bool) Specifies whether to send recovery notifications.
      * 
      */
     public Boolean sendOk() {
         return this.sendOk;
     }
     /**
-     * @return Channel silence period.
+     * @return (String) Channel silence period.
      * 
      */
     public String silenceTime() {
         return this.silenceTime;
     }
     /**
-     * @return The type of the alarm rule.
+     * @return (String) The type of the alarm rule.
      * 
      */
     public String sourceType() {
@@ -306,7 +306,7 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.status;
     }
     /**
-     * @return The URL address specified for callback when an alert is triggered.
+     * @return (String) The URL address specified for callback when an alert is triggered.
      * 
      */
     public String webhook() {

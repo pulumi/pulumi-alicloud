@@ -16,14 +16,14 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
     public static final StageModelState Empty = new StageModelState();
 
     /**
-     * The creation time of the Stage Model.
+     * (String) The creation time of the Stage Model.
      * 
      */
     @Import(name="createdTime")
     private @Nullable Output<String> createdTime;
 
     /**
-     * @return The creation time of the Stage Model.
+     * @return (String) The creation time of the Stage Model.
      * 
      */
     public Optional<Output<String>> createdTime() {
@@ -46,14 +46,14 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The last modified time of the Stage Model.
+     * (String) The last modified time of the Stage Model.
      * 
      */
     @Import(name="modifiedTime")
     private @Nullable Output<String> modifiedTime;
 
     /**
-     * @return The last modified time of the Stage Model.
+     * @return (String) The last modified time of the Stage Model.
      * 
      */
     public Optional<Output<String>> modifiedTime() {
@@ -76,14 +76,14 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the Stage Model.
+     * (String) The ID of the Stage Model.
      * 
      */
     @Import(name="stageModelId")
     private @Nullable Output<String> stageModelId;
 
     /**
-     * @return The ID of the Stage Model.
+     * @return (String) The ID of the Stage Model.
      * 
      */
     public Optional<Output<String>> stageModelId() {
@@ -91,14 +91,14 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      * 
      */
     @Import(name="stageModelName")
     private @Nullable Output<String> stageModelName;
 
     /**
-     * @return The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+     * @return The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
      * 
      */
     public Optional<Output<String>> stageModelName() {
@@ -106,14 +106,14 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+     * (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+     * @return (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -151,7 +151,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdTime The creation time of the Stage Model.
+         * @param createdTime (String) The creation time of the Stage Model.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdTime The creation time of the Stage Model.
+         * @param createdTime (String) The creation time of the Stage Model.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifiedTime The last modified time of the Stage Model.
+         * @param modifiedTime (String) The last modified time of the Stage Model.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifiedTime The last modified time of the Stage Model.
+         * @param modifiedTime (String) The last modified time of the Stage Model.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageModelId The ID of the Stage Model.
+         * @param stageModelId (String) The ID of the Stage Model.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageModelId The ID of the Stage Model.
+         * @param stageModelId (String) The ID of the Stage Model.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+         * @param stageModelName The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+         * @param type (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class StageModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+         * @param type (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
          * 
          * @return builder
          * 

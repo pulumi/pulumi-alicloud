@@ -17,14 +17,14 @@ public final class DhcpOptionsSetAssociateVpcArgs extends com.pulumi.resources.R
     public static final DhcpOptionsSetAssociateVpcArgs Empty = new DhcpOptionsSetAssociateVpcArgs();
 
     /**
-     * The status of the VPC associated with the DHCP option set.
+     * (String) The status of the VPC associated with the DHCP option set.
      * 
      */
     @Import(name="associateStatus")
     private @Nullable Output<String> associateStatus;
 
     /**
-     * @return The status of the VPC associated with the DHCP option set.
+     * @return (String) The status of the VPC associated with the DHCP option set.
      * 
      */
     public Optional<Output<String>> associateStatus() {
@@ -72,7 +72,7 @@ public final class DhcpOptionsSetAssociateVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param associateStatus The status of the VPC associated with the DHCP option set.
+         * @param associateStatus (String) The status of the VPC associated with the DHCP option set.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class DhcpOptionsSetAssociateVpcArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param associateStatus The status of the VPC associated with the DHCP option set.
+         * @param associateStatus (String) The status of the VPC associated with the DHCP option set.
          * 
          * @return builder
          * 

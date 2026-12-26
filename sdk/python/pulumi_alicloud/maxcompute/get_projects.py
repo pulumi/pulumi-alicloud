@@ -59,7 +59,7 @@ class GetProjectsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Project IDs.
+        (List) A list of Project IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetProjectsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Projects.
+        (List) A list of name of Projects.
         """
         return pulumi.get(self, "names")
 

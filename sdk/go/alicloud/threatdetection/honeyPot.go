@@ -83,7 +83,7 @@ import (
 type HoneyPot struct {
 	pulumi.CustomResourceState
 
-	// Honeypot ID.
+	// (String) Honeypot ID.
 	HoneypotId pulumi.StringOutput `pulumi:"honeypotId"`
 	// The image ID of the honeypot.
 	HoneypotImageId pulumi.StringOutput `pulumi:"honeypotImageId"`
@@ -93,11 +93,11 @@ type HoneyPot struct {
 	HoneypotName pulumi.StringOutput `pulumi:"honeypotName"`
 	// The ID of the honeypot management node.
 	NodeId pulumi.StringOutput `pulumi:"nodeId"`
-	// The custom parameter ID of honeypot.
+	// (String) The custom parameter ID of honeypot.
 	PresetId pulumi.StringOutput `pulumi:"presetId"`
-	// Honeypot status.
+	// (List) Honeypot status.
 	States pulumi.StringArrayOutput `pulumi:"states"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -143,7 +143,7 @@ func GetHoneyPot(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HoneyPot resources.
 type honeyPotState struct {
-	// Honeypot ID.
+	// (String) Honeypot ID.
 	HoneypotId *string `pulumi:"honeypotId"`
 	// The image ID of the honeypot.
 	HoneypotImageId *string `pulumi:"honeypotImageId"`
@@ -153,16 +153,16 @@ type honeyPotState struct {
 	HoneypotName *string `pulumi:"honeypotName"`
 	// The ID of the honeypot management node.
 	NodeId *string `pulumi:"nodeId"`
-	// The custom parameter ID of honeypot.
+	// (String) The custom parameter ID of honeypot.
 	PresetId *string `pulumi:"presetId"`
-	// Honeypot status.
+	// (List) Honeypot status.
 	States []string `pulumi:"states"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
 type HoneyPotState struct {
-	// Honeypot ID.
+	// (String) Honeypot ID.
 	HoneypotId pulumi.StringPtrInput
 	// The image ID of the honeypot.
 	HoneypotImageId pulumi.StringPtrInput
@@ -172,11 +172,11 @@ type HoneyPotState struct {
 	HoneypotName pulumi.StringPtrInput
 	// The ID of the honeypot management node.
 	NodeId pulumi.StringPtrInput
-	// The custom parameter ID of honeypot.
+	// (String) The custom parameter ID of honeypot.
 	PresetId pulumi.StringPtrInput
-	// Honeypot status.
+	// (List) Honeypot status.
 	States pulumi.StringArrayInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -300,7 +300,7 @@ func (o HoneyPotOutput) ToHoneyPotOutputWithContext(ctx context.Context) HoneyPo
 	return o
 }
 
-// Honeypot ID.
+// (String) Honeypot ID.
 func (o HoneyPotOutput) HoneypotId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneyPot) pulumi.StringOutput { return v.HoneypotId }).(pulumi.StringOutput)
 }
@@ -325,17 +325,17 @@ func (o HoneyPotOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneyPot) pulumi.StringOutput { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The custom parameter ID of honeypot.
+// (String) The custom parameter ID of honeypot.
 func (o HoneyPotOutput) PresetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneyPot) pulumi.StringOutput { return v.PresetId }).(pulumi.StringOutput)
 }
 
-// Honeypot status.
+// (List) Honeypot status.
 func (o HoneyPotOutput) States() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *HoneyPot) pulumi.StringArrayOutput { return v.States }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o HoneyPotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneyPot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -29,6 +29,8 @@ import javax.annotation.Nullable;
  * 
  * Basic Usage
  * 
+ * This example uses the [contains-tag managed rule](https://help.aliyun.com/en/document_detail/209624.html), whose input parameters are `key` and `value`.
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -36,8 +38,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
- * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
  * import com.pulumi.alicloud.cfg.Rule;
  * import com.pulumi.alicloud.cfg.RuleArgs;
  * import java.util.ArrayList;
@@ -53,26 +53,17 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
- *             .status("OK")
- *             .build());
- * 
- *         var defaultRule = new Rule("defaultRule", RuleArgs.builder()
- *             .description("If the resource matches one of the specified tag key-value pairs, the configuration is considered compliant.")
+ *         var default_ = new Rule("default", RuleArgs.builder()
+ *             .description("Check that ECS instances have the Environment tag set to production.")
  *             .sourceOwner("ALIYUN")
  *             .sourceIdentifier("contains-tag")
  *             .riskLevel(1)
- *             .tagValueScope("example-value")
- *             .tagKeyScope("example-key")
- *             .excludeResourceIdsScope("example-resource_id")
- *             .regionIdsScope("cn-hangzhou")
  *             .configRuleTriggerTypes("ConfigurationItemChangeNotification")
- *             .resourceGroupIdsScope(default_.ids()[0])
- *             .resourceTypesScopes("ACS::RDS::DBInstance")
- *             .ruleName("contains-tag")
+ *             .resourceTypesScopes("ACS::ECS::Instance")
+ *             .ruleName("contains-tag-example")
  *             .inputParameters(Map.ofEntries(
- *                 Map.entry("key1", "value1"),
- *                 Map.entry("key2", "value2")
+ *                 Map.entry("key", "Environment"),
+ *                 Map.entry("value", "production")
  *             ))
  *             .build());
  * 
@@ -95,14 +86,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cfg/rule:Rule")
 public class Rule extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of Alicloud account.
+     * (Int) The ID of Alicloud account.
      * 
      */
     @Export(name="accountId", refs={Integer.class}, tree="[0]")
     private Output<Integer> accountId;
 
     /**
-     * @return The ID of Alicloud account.
+     * @return (Int) The ID of Alicloud account.
      * 
      */
     public Output<Integer> accountId() {
@@ -123,70 +114,70 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.compliance;
     }
     /**
-     * Compliance Package ID.
+     * (String) Compliance Package ID.
      * 
      */
     @Export(name="compliancePackId", refs={String.class}, tree="[0]")
     private Output<String> compliancePackId;
 
     /**
-     * @return Compliance Package ID.
+     * @return (String) Compliance Package ID.
      * 
      */
     public Output<String> compliancePackId() {
         return this.compliancePackId;
     }
     /**
-     * config rule arn.
+     * (String) config rule arn.
      * 
      */
     @Export(name="configRuleArn", refs={String.class}, tree="[0]")
     private Output<String> configRuleArn;
 
     /**
-     * @return config rule arn.
+     * @return (String) config rule arn.
      * 
      */
     public Output<String> configRuleArn() {
         return this.configRuleArn;
     }
     /**
-     * The ID of the rule.
+     * (String) The ID of the rule.
      * 
      */
     @Export(name="configRuleId", refs={String.class}, tree="[0]")
     private Output<String> configRuleId;
 
     /**
-     * @return The ID of the rule.
+     * @return (String) The ID of the rule.
      * 
      */
     public Output<String> configRuleId() {
         return this.configRuleId;
     }
     /**
-     * The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+     * The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
      * 
      */
     @Export(name="configRuleTriggerTypes", refs={String.class}, tree="[0]")
     private Output<String> configRuleTriggerTypes;
 
     /**
-     * @return The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+     * @return The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
      * 
      */
     public Output<String> configRuleTriggerTypes() {
         return this.configRuleTriggerTypes;
     }
     /**
-     * The timestamp when the rule was created.
+     * (Int) The timestamp when the rule was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The timestamp when the rule was created.
+     * @return (Int) The timestamp when the rule was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -207,14 +198,14 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The event source of the rule.
+     * (String) The event source of the rule.
      * 
      */
     @Export(name="eventSource", refs={String.class}, tree="[0]")
     private Output<String> eventSource;
 
     /**
-     * @return The event source of the rule.
+     * @return (String) The event source of the rule.
      * 
      */
     public Output<String> eventSource() {
@@ -249,28 +240,28 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.inputParameters);
     }
     /**
-     * The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+     * The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
      * 
      */
     @Export(name="maximumExecutionFrequency", refs={String.class}, tree="[0]")
     private Output<String> maximumExecutionFrequency;
 
     /**
-     * @return The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+     * @return The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
      * 
      */
     public Output<String> maximumExecutionFrequency() {
         return this.maximumExecutionFrequency;
     }
     /**
-     * The timestamp when the rule was last modified.
+     * (Int) The timestamp when the rule was last modified.
      * 
      */
     @Export(name="modifiedTimestamp", refs={Integer.class}, tree="[0]")
     private Output<Integer> modifiedTimestamp;
 
     /**
-     * @return The timestamp when the rule was last modified.
+     * @return (Int) The timestamp when the rule was last modified.
      * 
      */
     public Output<Integer> modifiedTimestamp() {
@@ -305,14 +296,14 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resourceGroupIdsScope);
     }
     /**
-     * The types of the resources to be evaluated against the rule.
+     * The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
      * 
      */
     @Export(name="resourceTypesScopes", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> resourceTypesScopes;
 
     /**
-     * @return The types of the resources to be evaluated against the rule.
+     * @return The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
      * 
      */
     public Output<List<String>> resourceTypesScopes() {
@@ -347,7 +338,7 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.ruleName;
     }
     /**
-     * Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
+     * Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
      * 
      * @deprecated Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
      * 
@@ -357,14 +348,14 @@ public class Rule extends com.pulumi.resources.CustomResource {
     private Output<String> scopeComplianceResourceTypes;
 
     /**
-     * @return Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
+     * @return Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
      * 
      */
     public Output<String> scopeComplianceResourceTypes() {
         return this.scopeComplianceResourceTypes;
     }
     /**
-     * Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
+     * Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
      * 
      * @deprecated Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
      * 
@@ -374,7 +365,7 @@ public class Rule extends com.pulumi.resources.CustomResource {
     private Output<String> sourceDetailMessageType;
 
     /**
-     * @return Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
+     * @return Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
      * 
      */
     public Output<String> sourceDetailMessageType() {
@@ -395,7 +386,7 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.sourceIdentifier;
     }
     /**
-     * Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
+     * Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
      * 
      * @deprecated Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
      * 
@@ -405,7 +396,7 @@ public class Rule extends com.pulumi.resources.CustomResource {
     private Output<String> sourceMaximumExecutionFrequency;
 
     /**
-     * @return Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
+     * @return Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
      * 
      */
     public Output<String> sourceMaximumExecutionFrequency() {
@@ -426,14 +417,14 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.sourceOwner;
     }
     /**
-     * The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+     * The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+     * @return The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
      * 
      */
     public Output<String> status() {

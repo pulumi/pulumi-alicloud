@@ -66,15 +66,15 @@ export interface GetCertificatesArgs {
  */
 export interface GetCertificatesResult {
     /**
-     * The source of the certificate.
+     * (String) The source of the certificate.
      */
     readonly certificateSource?: string;
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      */
     readonly certificateStatus?: string;
     /**
-     * A list of Instance Certificate Entries. Each element contains the following attributes:
+     * A list of Instance Certificate Entries.
      */
     readonly certificates: outputs.sslcertificatesserviceinstance.GetCertificatesCertificate[];
     /**
@@ -82,11 +82,11 @@ export interface GetCertificatesResult {
      */
     readonly id: string;
     /**
-     * A list of Instance Certificate IDs.
+     * (List) A list of Instance Certificate IDs.
      */
     readonly ids: string[];
     /**
-     * The ID of the certificate instance that issued this certificate.
+     * (String) The ID of the certificate instance that issued this certificate.
      */
     readonly instanceId?: string;
     readonly outputFile?: string;

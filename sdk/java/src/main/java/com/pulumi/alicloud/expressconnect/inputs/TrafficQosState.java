@@ -18,7 +18,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="qosDescription")
@@ -26,7 +26,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> qosDescription() {
@@ -35,7 +35,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="qosName")
@@ -43,7 +43,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> qosName() {
@@ -66,14 +66,14 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the QoS policy.
+     * (String) The status of the QoS policy.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the QoS policy.
+     * @return (String) The status of the QoS policy.
      * 
      */
     public Optional<Output<String>> status() {
@@ -125,7 +125,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosDescription The description of the QoS policy.
-         * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `256` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosDescription The description of the QoS policy.
-         * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `256` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosName The name of the QoS policy.
-         * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `128` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param qosName The name of the QoS policy.
-         * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is `0` to `128` characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the QoS policy.
+         * @param status (String) The status of the QoS policy.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class TrafficQosState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the QoS policy.
+         * @param status (String) The status of the QoS policy.
          * 
          * @return builder
          * 

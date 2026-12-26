@@ -190,7 +190,7 @@ export interface GetVpcCenTrFirewallsArgs {
      */
     regionNo?: string;
     /**
-     * The routing pattern. Value: managed: indicates automatic mode
+     * The routing mode. Supported values:
      */
     routeMode?: string;
     /**
@@ -204,24 +204,24 @@ export interface GetVpcCenTrFirewallsArgs {
  */
 export interface GetVpcCenTrFirewallsResult {
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId?: string;
     readonly currentPage?: number;
     /**
-     * Firewall ID
+     * (String) Firewall ID
      */
     readonly firewallId?: string;
     /**
-     * The name of Cloud Firewall.
+     * (String) The name of Cloud Firewall.
      */
     readonly firewallName?: string;
     /**
-     * The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
+     * (String) The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
      */
     readonly firewallSwitchStatus?: string;
     /**
-     * A list of Vpc Cen Tr Firewall Entries. Each element contains the following attributes:
+     * A list of Vpc Cen Tr Firewall Entries.
      */
     readonly firewalls: outputs.cloudfirewall.GetVpcCenTrFirewallsFirewall[];
     /**
@@ -229,22 +229,22 @@ export interface GetVpcCenTrFirewallsResult {
      */
     readonly id: string;
     /**
-     * A list of Vpc Cen Tr Firewall IDs.
+     * (List) A list of Vpc Cen Tr Firewall IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The region ID of the transit router instance.
+     * (String) The region ID of the transit router instance.
      */
     readonly regionNo?: string;
     /**
-     * The routing pattern. Value: managed: indicates automatic mode
+     * (String) The routing pattern. Value: managed: indicates automatic mode
      */
     readonly routeMode?: string;
     /**
-     * The ID of the transit router instance.
+     * (String) The ID of the transit router instance.
      */
     readonly transitRouterId?: string;
 }
@@ -432,7 +432,7 @@ export interface GetVpcCenTrFirewallsOutputArgs {
      */
     regionNo?: pulumi.Input<string | undefined>;
     /**
-     * The routing pattern. Value: managed: indicates automatic mode
+     * The routing mode. Supported values:
      */
     routeMode?: pulumi.Input<string | undefined>;
     /**

@@ -99,10 +99,10 @@ class _WorkspaceState:
         """
         Input properties used for looking up and filtering Workspace resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the workspace.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the workspace.
         :param pulumi.Input[_builtins.str] description: The description of the workspace.
         :param pulumi.Input[_builtins.str] display_name: The dispalyName of the workspace.
-        :param pulumi.Input[_builtins.str] region_id: The region of the workspace.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region of the workspace.
         :param pulumi.Input[_builtins.str] sls_project: The project bind to workspace.
         :param pulumi.Input[_builtins.str] workspace_name: The name of the workspace.
         """
@@ -123,7 +123,7 @@ class _WorkspaceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the workspace.
+        (String) The creation time of the workspace.
         """
         return pulumi.get(self, "create_time")
 
@@ -159,7 +159,7 @@ class _WorkspaceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region of the workspace.
+        (String) The region of the workspace.
         """
         return pulumi.get(self, "region_id")
 
@@ -349,10 +349,10 @@ class Workspace(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the workspace.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the workspace.
         :param pulumi.Input[_builtins.str] description: The description of the workspace.
         :param pulumi.Input[_builtins.str] display_name: The dispalyName of the workspace.
-        :param pulumi.Input[_builtins.str] region_id: The region of the workspace.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region of the workspace.
         :param pulumi.Input[_builtins.str] sls_project: The project bind to workspace.
         :param pulumi.Input[_builtins.str] workspace_name: The name of the workspace.
         """
@@ -390,7 +390,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the workspace.
+        (String) The creation time of the workspace.
         """
         return pulumi.get(self, "create_time")
 
@@ -414,7 +414,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region of the workspace.
+        (String) The region of the workspace.
         """
         return pulumi.get(self, "region_id")
 

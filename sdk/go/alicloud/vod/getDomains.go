@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vod Domains of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.136.0+.
+// > **NOTE:** Available since v1.136.0.
 //
 // ## Example Usage
 //
@@ -87,7 +87,7 @@ type GetDomainsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the domain name. The value of this parameter is used as a condition to filter domain names.
+	// The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	// * `Key`: It can be up to 64 characters in length. It cannot be a null string.
@@ -97,16 +97,19 @@ type GetDomainsArgs struct {
 
 // A collection of values returned by getDomains.
 type GetDomainsResult struct {
-	DomainSearchType *string            `pulumi:"domainSearchType"`
-	Domains          []GetDomainsDomain `pulumi:"domains"`
+	DomainSearchType *string `pulumi:"domainSearchType"`
+	// A list of Vod Domains.
+	Domains []GetDomainsDomain `pulumi:"domains"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string            `pulumi:"id"`
-	Ids        []string          `pulumi:"ids"`
-	NameRegex  *string           `pulumi:"nameRegex"`
-	Names      []string          `pulumi:"names"`
-	OutputFile *string           `pulumi:"outputFile"`
-	Status     *string           `pulumi:"status"`
-	Tags       map[string]string `pulumi:"tags"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of Domain names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// (String) The status of the resource.
+	Status *string           `pulumi:"status"`
+	Tags   map[string]string `pulumi:"tags"`
 }
 
 func GetDomainsOutput(ctx *pulumi.Context, args GetDomainsOutputArgs, opts ...pulumi.InvokeOption) GetDomainsResultOutput {
@@ -124,7 +127,7 @@ type GetDomainsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the domain name. The value of this parameter is used as a condition to filter domain names.
+	// The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	// * `Key`: It can be up to 64 characters in length. It cannot be a null string.
@@ -155,6 +158,7 @@ func (o GetDomainsResultOutput) DomainSearchType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.DomainSearchType }).(pulumi.StringPtrOutput)
 }
 
+// A list of Vod Domains.
 func (o GetDomainsResultOutput) Domains() GetDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []GetDomainsDomain { return v.Domains }).(GetDomainsDomainArrayOutput)
 }
@@ -172,6 +176,7 @@ func (o GetDomainsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Domain names.
 func (o GetDomainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -180,6 +185,7 @@ func (o GetDomainsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of the resource.
 func (o GetDomainsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

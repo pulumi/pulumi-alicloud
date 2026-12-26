@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VscMountPointInstanceVsc {
     /**
-     * @return VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+     * @return (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
      * 
      */
     private @Nullable String vscId;
     /**
-     * @return VSC Mount status.
+     * @return (String) VSC Mount status.
      * 
      */
     private @Nullable String vscStatus;
     /**
-     * @return The VSC type.
+     * @return (String) The VSC type.
      * 
      */
     private @Nullable String vscType;
 
     private VscMountPointInstanceVsc() {}
     /**
-     * @return VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+     * @return (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
      * 
      */
     public Optional<String> vscId() {
         return Optional.ofNullable(this.vscId);
     }
     /**
-     * @return VSC Mount status.
+     * @return (String) VSC Mount status.
      * 
      */
     public Optional<String> vscStatus() {
         return Optional.ofNullable(this.vscStatus);
     }
     /**
-     * @return The VSC type.
+     * @return (String) The VSC type.
      * 
      */
     public Optional<String> vscType() {

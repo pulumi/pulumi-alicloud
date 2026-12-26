@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
     public sealed class GetVariablesVariableResult
     {
         /// <summary>
-        /// The description of the variable.
+        /// (String) The description of the variable.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Variable.
+        /// (String) The ID of the Variable.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The kind of the variable, currently supports Plain.
+        /// (String) The kind of the variable, currently supports Plain.
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// The name of the variable.
+        /// (String) The name of the variable.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The value of the variable.
+        /// (String) The value of the variable.
         /// </summary>
         public readonly string Value;
         /// <summary>

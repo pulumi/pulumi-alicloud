@@ -73,7 +73,7 @@ import (
 type VpcFirewallControlPolicyOrder struct {
 	pulumi.CustomResourceState
 
-	// The unique identifier ID of the access control policy.\
+	// The unique identifier ID of the access control policy.
 	// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
 	AclUuid pulumi.StringOutput `pulumi:"aclUuid"`
 	// The language type used for requests and responses.
@@ -132,7 +132,7 @@ func GetVpcFirewallControlPolicyOrder(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpcFirewallControlPolicyOrder resources.
 type vpcFirewallControlPolicyOrderState struct {
-	// The unique identifier ID of the access control policy.\
+	// The unique identifier ID of the access control policy.
 	// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
 	AclUuid *string `pulumi:"aclUuid"`
 	// The language type used for requests and responses.
@@ -156,7 +156,7 @@ type vpcFirewallControlPolicyOrderState struct {
 }
 
 type VpcFirewallControlPolicyOrderState struct {
-	// The unique identifier ID of the access control policy.\
+	// The unique identifier ID of the access control policy.
 	// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
 	AclUuid pulumi.StringPtrInput
 	// The language type used for requests and responses.
@@ -190,7 +190,7 @@ func VpcFirewallControlPolicyOrderExists(ctx *pulumi.Context,
 }
 
 type vpcFirewallControlPolicyOrderArgs struct {
-	// The unique identifier ID of the access control policy.\
+	// The unique identifier ID of the access control policy.
 	// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
 	AclUuid *string `pulumi:"aclUuid"`
 	// The language type used for requests and responses.
@@ -215,7 +215,7 @@ type vpcFirewallControlPolicyOrderArgs struct {
 
 // The set of arguments for constructing a VpcFirewallControlPolicyOrder resource.
 type VpcFirewallControlPolicyOrderArgs struct {
-	// The unique identifier ID of the access control policy.\
+	// The unique identifier ID of the access control policy.
 	// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
 	AclUuid pulumi.StringPtrInput
 	// The language type used for requests and responses.
@@ -325,7 +325,7 @@ func (o VpcFirewallControlPolicyOrderOutput) ToVpcFirewallControlPolicyOrderOutp
 	return o
 }
 
-// The unique identifier ID of the access control policy.\
+// The unique identifier ID of the access control policy.
 // When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
 func (o VpcFirewallControlPolicyOrderOutput) AclUuid() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcFirewallControlPolicyOrder) pulumi.StringOutput { return v.AclUuid }).(pulumi.StringOutput)

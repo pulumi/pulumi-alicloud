@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionNasConfigMountPoint {
     /**
-     * @return Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+     * @return (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
      * 
      */
     private Boolean enableTls;
     /**
-     * @return Mount Directory.
+     * @return (String) Mount Directory.
      * 
      */
     private String mountDir;
     /**
-     * @return NAS server address.
+     * @return (String) NAS server address.
      * 
      */
     private String serverAddr;
 
     private GetV3FunctionsFunctionNasConfigMountPoint() {}
     /**
-     * @return Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+     * @return (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
      * 
      */
     public Boolean enableTls() {
         return this.enableTls;
     }
     /**
-     * @return Mount Directory.
+     * @return (String) Mount Directory.
      * 
      */
     public String mountDir() {
         return this.mountDir;
     }
     /**
-     * @return NAS server address.
+     * @return (String) NAS server address.
      * 
      */
     public String serverAddr() {

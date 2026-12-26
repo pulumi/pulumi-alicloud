@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class RouteBackendService
     {
         /// <summary>
-        /// The name of the second-level domain name.
+        /// (String) The name of the second-level domain name.
         /// </summary>
         public readonly string? Name;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// The domain protocol, such as HTTP or HTTPS.
+        /// (String) The domain protocol, such as HTTP or HTTPS.
         /// </summary>
         public readonly string? Protocol;
         /// <summary>

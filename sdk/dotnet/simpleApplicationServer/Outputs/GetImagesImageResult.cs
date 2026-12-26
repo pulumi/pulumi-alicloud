@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.simpleApplicationServer.Outputs
     public sealed class GetImagesImageResult
     {
         /// <summary>
-        /// The description of the image.
+        /// (String) The description of the image.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Instance Image.
+        /// (String) The ID of the Instance Image.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the image.
+        /// (String) The ID of the image.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string ImageName;
         /// <summary>
-        /// The type of the image. Valid values: `App`, `Custom`, `System`.
+        /// The image type. Valid values: `App`, `Custom`, `System`.
         /// </summary>
         public readonly string ImageType;
         /// <summary>
-        /// The platform of Plan supported.
+        /// Available in v1.161.0. The platform of Image supported. Valid values: `Linux`, `Windows`.
         /// </summary>
         public readonly string Platform;
 

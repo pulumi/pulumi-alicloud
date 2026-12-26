@@ -20,19 +20,19 @@ public final class GetOidcProvidersResult {
      */
     private String id;
     /**
-     * @return A list of Oidc Provider IDs.
+     * @return (List) A list of Oidc Provider IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Oidc Providers.
+     * @return (List) A list of name of Oidc Providers.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Oidc Provider Entries. Each element contains the following attributes:
+     * @return A list of Oidc Provider Entries.
      * 
      */
     private List<GetOidcProvidersProvider> providers;
@@ -46,7 +46,7 @@ public final class GetOidcProvidersResult {
         return this.id;
     }
     /**
-     * @return A list of Oidc Provider IDs.
+     * @return (List) A list of Oidc Provider IDs.
      * 
      */
     public List<String> ids() {
@@ -56,7 +56,7 @@ public final class GetOidcProvidersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Oidc Providers.
+     * @return (List) A list of name of Oidc Providers.
      * 
      */
     public List<String> names() {
@@ -66,7 +66,7 @@ public final class GetOidcProvidersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Oidc Provider Entries. Each element contains the following attributes:
+     * @return A list of Oidc Provider Entries.
      * 
      */
     public List<GetOidcProvidersProvider> providers() {

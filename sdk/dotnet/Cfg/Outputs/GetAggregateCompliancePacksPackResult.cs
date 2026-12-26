@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetAggregateCompliancePacksPackResult
     {
         /// <summary>
-        /// The Aliyun User Id.
+        /// (String) The Aliyun User Id.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The Aggregate Compliance Package Name.
+        /// (String) The Aggregate Compliance Package Name.
         /// </summary>
         public readonly string AggregateCompliancePackName;
         /// <summary>
-        /// The Aggregate Compliance Package Id.
+        /// (String) The Aggregate Compliance Package Id.
         /// </summary>
         public readonly string AggregatorCompliancePackId;
         /// <summary>
-        /// The template ID of the Compliance Package.
+        /// (String) The template ID of the Compliance Package.
         /// </summary>
         public readonly string CompliancePackTemplateId;
         /// <summary>
@@ -34,15 +34,15 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAggregateCompliancePacksPackConfigRuleResult> ConfigRules;
         /// <summary>
-        /// The description of aggregate compliance pack.
+        /// (String) The description of aggregate compliance pack.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Aggregate Compliance Pack.
+        /// (String) The ID of the Aggregate Compliance Pack.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Risk Level.
+        /// (Int) The Risk Level.
         /// </summary>
         public readonly int RiskLevel;
         /// <summary>

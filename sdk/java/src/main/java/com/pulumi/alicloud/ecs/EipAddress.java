@@ -183,14 +183,14 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
         return this.bandwidth;
     }
     /**
-     * The time when the EIP was created.
+     * (String) The time when the EIP was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the EIP was created.
+     * @return (String) The time when the EIP was created.
      * 
      */
     public Output<String> createTime() {
@@ -251,7 +251,7 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
         return this.highDefinitionMonitorLogStatus;
     }
     /**
-     * . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.126.0. New field &#39;payment_type&#39; instead.
+     * . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * 
      * @deprecated Field &#39;instance_charge_type&#39; has been deprecated since provider version 1.126.0. New field &#39;payment_type&#39; instead.
      * 
@@ -261,7 +261,7 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
     private Output<String> instanceChargeType;
 
     /**
-     * @return . Field &#39;instance_charge_type&#39; has been deprecated from provider version 1.126.0. New field &#39;payment_type&#39; instead.
+     * @return . Field `instanceChargeType` has been deprecated from provider version 1.126.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * 
      */
     public Output<String> instanceChargeType() {
@@ -308,7 +308,7 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
         return this.ipAddress;
     }
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
      * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
      * 
@@ -329,7 +329,7 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
     private Output<String> isp;
 
     /**
-     * @return The line type. Valid values:
+     * @return The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      * - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
      * - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
      * 
@@ -398,7 +398,7 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
         return this.mode;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.126.0. New field &#39;address_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.126.0. New field &#39;address_name&#39; instead.
      * 
@@ -408,28 +408,28 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.126.0. New field &#39;address_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.126.0. New field `addressName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The network type. By default, this value is set to `public`, which specifies the public network type.
+     * The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     @Export(name="netmode", refs={String.class}, tree="[0]")
     private Output<String> netmode;
 
     /**
-     * @return The network type. By default, this value is set to `public`, which specifies the public network type.
+     * @return The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     public Output<String> netmode() {
         return this.netmode;
     }
     /**
-     * The billing method of the EIP. Valid values:
+     * The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * - `Subscription`: subscription
      * - `PayAsYouGo` (default): pay-as-you-go
      * 
@@ -440,7 +440,7 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
     private Output<String> paymentType;
 
     /**
-     * @return The billing method of the EIP. Valid values:
+     * @return The billing method of the EIP. This parameter conflicts with `instanceChargeType`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
      * - `Subscription`: subscription
      * - `PayAsYouGo` (default): pay-as-you-go
      * 
@@ -537,14 +537,14 @@ public class EipAddress extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityProtectionTypes);
     }
     /**
-     * The state of the EIP.
+     * (String) The state of the EIP.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the EIP.
+     * @return (String) The state of the EIP.
      * 
      */
     public Output<String> status() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source provides the RDS instance engines resource available info of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.46.0+
+        /// &gt; **NOTE:** Available since v1.46.0+
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source provides the RDS instance engines resource available info of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.46.0+
+        /// &gt; **NOTE:** Available since v1.46.0+
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// This data source provides the RDS instance engines resource available info of Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.46.0+
+        /// &gt; **NOTE:** Available since v1.46.0+
         /// 
         /// ## Example Usage
         /// 
@@ -115,19 +115,19 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstanceEnginesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
 
         /// <summary>
-        /// The DB instance storage space required by the user. Valid values: "CloudSsd", "LocalSsd", "CloudEssd", "CloudEssd2", "CloudEssd3".
+        /// The DB instance storage space required by the user. Valid values: `CloudSsd`, `LocalSsd`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public string? DbInstanceStorageType { get; set; }
 
         /// <summary>
-        /// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        /// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         /// </summary>
         [Input("engine")]
         public string? Engine { get; set; }
@@ -171,19 +171,19 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstanceEnginesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm).
+        /// DB Instance category. the value like [`Basic`, `HighAvailability`, `Finance`, `AlwaysOn`], [detail info](https://www.alibabacloud.com/help/doc-detail/69795.htm). Valid values: `Basic`, `HighAvailability`, `AlwaysOn`, `Finance`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The DB instance storage space required by the user. Valid values: "CloudSsd", "LocalSsd", "CloudEssd", "CloudEssd2", "CloudEssd3".
+        /// The DB instance storage space required by the user. Valid values: `CloudSsd`, `LocalSsd`, `CloudEssd`, `CloudEssd2`, `CloudEssd3`.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public Input<string>? DbInstanceStorageType { get; set; }
 
         /// <summary>
-        /// Database type. Valid values: "MySQL", "SQLServer", "PostgreSQL", "MariaDB". If not set, it will match all of engines.
+        /// Database type. Valid values: `MariaDB`, `MySQL`, `PPAS`, `PostgreSQL`, `SQLServer`. If not set, it will match all of engines.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -229,16 +229,16 @@ namespace Pulumi.AliCloud.Rds
     public sealed class GetInstanceEnginesResult
     {
         /// <summary>
-        /// DB Instance category.
+        /// (String) DB Instance category.
         /// </summary>
         public readonly string? Category;
         public readonly string? DbInstanceStorageType;
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         public readonly string? Engine;
         /// <summary>
-        /// DB Instance version.
+        /// (String) DB Instance version.
         /// </summary>
         public readonly string? EngineVersion;
         /// <summary>
@@ -246,12 +246,12 @@ namespace Pulumi.AliCloud.Rds
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of engines.
+        /// (List) A list of engines.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceChargeType;
         /// <summary>
-        /// A list of Rds available resource. Each element contains the following attributes:
+        /// A list of Rds available resource.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceEnginesInstanceEngineResult> InstanceEngines;
         public readonly bool? MultiZone;

@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetCompliancePacksPackConfigRule {
     /**
-     * @return The ID of the rule.
+     * @return (String) The ID of the rule.
      * 
      */
     private String configRuleId;
@@ -23,14 +23,14 @@ public final class GetCompliancePacksPackConfigRule {
      */
     private List<GetCompliancePacksPackConfigRuleConfigRuleParameter> configRuleParameters;
     /**
-     * @return Managed Rule Identifier.
+     * @return (String) Managed Rule Identifier.
      * 
      */
     private String managedRuleIdentifier;
 
     private GetCompliancePacksPackConfigRule() {}
     /**
-     * @return The ID of the rule.
+     * @return (String) The ID of the rule.
      * 
      */
     public String configRuleId() {
@@ -44,7 +44,7 @@ public final class GetCompliancePacksPackConfigRule {
         return this.configRuleParameters;
     }
     /**
-     * @return Managed Rule Identifier.
+     * @return (String) Managed Rule Identifier.
      * 
      */
     public String managedRuleIdentifier() {

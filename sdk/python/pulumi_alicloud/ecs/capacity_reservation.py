@@ -40,10 +40,10 @@ class CapacityReservationArgs:
         :param pulumi.Input[_builtins.str] capacity_reservation_name: Capacity reservation service name.
         :param pulumi.Input[_builtins.str] description: description of the capacity reservation instance.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to pre-check the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] end_time: end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
-        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
-        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
-        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`.
+        :param pulumi.Input[_builtins.str] end_time: The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `end_time_type` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
+        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
+        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
+        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -145,7 +145,7 @@ class CapacityReservationArgs:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `end_time_type` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
         """
         return pulumi.get(self, "end_time")
 
@@ -157,7 +157,7 @@ class CapacityReservationArgs:
     @pulumi.getter(name="endTimeType")
     def end_time_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         """
         return pulumi.get(self, "end_time_type")
 
@@ -169,7 +169,7 @@ class CapacityReservationArgs:
     @pulumi.getter(name="matchCriteria")
     def match_criteria(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
         """
         return pulumi.get(self, "match_criteria")
 
@@ -181,7 +181,7 @@ class CapacityReservationArgs:
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        platform of the capacity reservation, value range `windows`, `linux`.
+        platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
         """
         return pulumi.get(self, "platform")
 
@@ -240,19 +240,19 @@ class _CapacityReservationState:
         :param pulumi.Input[_builtins.str] capacity_reservation_name: Capacity reservation service name.
         :param pulumi.Input[_builtins.str] description: description of the capacity reservation instance.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to pre-check the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] end_time: end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
-        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        :param pulumi.Input[_builtins.str] end_time: The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `end_time_type` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
+        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         :param pulumi.Input[_builtins.int] instance_amount: The total number of instances that need to be reserved within the capacity reservation.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Currently, you can only set the capacity reservation service for one instance type.
-        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`.
+        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
+        :param pulumi.Input[_builtins.str] payment_type: (String) The payment type of the resource
+        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.str] start_time: time of the capacity reservation which become active.
-        :param pulumi.Input[_builtins.str] start_time_type: The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
-        :param pulumi.Input[_builtins.str] status: The status of the capacity reservation.
+        :param pulumi.Input[_builtins.str] start_time: (String) time of the capacity reservation which become active.
+        :param pulumi.Input[_builtins.str] start_time_type: (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the capacity reservation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] time_slot: This parameter is under test and is not yet open for use.
+        :param pulumi.Input[_builtins.str] time_slot: (String) This parameter is under test and is not yet open for use.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zone_ids: The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
         """
         if capacity_reservation_name is not None:
@@ -330,7 +330,7 @@ class _CapacityReservationState:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `end_time_type` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
         """
         return pulumi.get(self, "end_time")
 
@@ -342,7 +342,7 @@ class _CapacityReservationState:
     @pulumi.getter(name="endTimeType")
     def end_time_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         """
         return pulumi.get(self, "end_time_type")
 
@@ -378,7 +378,7 @@ class _CapacityReservationState:
     @pulumi.getter(name="matchCriteria")
     def match_criteria(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
         """
         return pulumi.get(self, "match_criteria")
 
@@ -390,7 +390,7 @@ class _CapacityReservationState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        (String) The payment type of the resource
         """
         return pulumi.get(self, "payment_type")
 
@@ -402,7 +402,7 @@ class _CapacityReservationState:
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        platform of the capacity reservation, value range `windows`, `linux`.
+        platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
         """
         return pulumi.get(self, "platform")
 
@@ -426,7 +426,7 @@ class _CapacityReservationState:
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        time of the capacity reservation which become active.
+        (String) time of the capacity reservation which become active.
         """
         return pulumi.get(self, "start_time")
 
@@ -438,7 +438,7 @@ class _CapacityReservationState:
     @pulumi.getter(name="startTimeType")
     def start_time_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         """
         return pulumi.get(self, "start_time_type")
 
@@ -450,7 +450,7 @@ class _CapacityReservationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the capacity reservation.
+        (String) The status of the capacity reservation.
         """
         return pulumi.get(self, "status")
 
@@ -474,7 +474,7 @@ class _CapacityReservationState:
     @pulumi.getter(name="timeSlot")
     def time_slot(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This parameter is under test and is not yet open for use.
+        (String) This parameter is under test and is not yet open for use.
         """
         return pulumi.get(self, "time_slot")
 
@@ -564,12 +564,12 @@ class CapacityReservation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] capacity_reservation_name: Capacity reservation service name.
         :param pulumi.Input[_builtins.str] description: description of the capacity reservation instance.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to pre-check the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] end_time: end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
-        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        :param pulumi.Input[_builtins.str] end_time: The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `end_time_type` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
+        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         :param pulumi.Input[_builtins.int] instance_amount: The total number of instances that need to be reserved within the capacity reservation.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Currently, you can only set the capacity reservation service for one instance type.
-        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
-        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`.
+        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
+        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zone_ids: The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
@@ -721,19 +721,19 @@ class CapacityReservation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] capacity_reservation_name: Capacity reservation service name.
         :param pulumi.Input[_builtins.str] description: description of the capacity reservation instance.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to pre-check the API request. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] end_time: end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
-        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        :param pulumi.Input[_builtins.str] end_time: The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `end_time_type` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
+        :param pulumi.Input[_builtins.str] end_time_type: Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         :param pulumi.Input[_builtins.int] instance_amount: The total number of instances that need to be reserved within the capacity reservation.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Currently, you can only set the capacity reservation service for one instance type.
-        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`.
+        :param pulumi.Input[_builtins.str] match_criteria: The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
+        :param pulumi.Input[_builtins.str] payment_type: (String) The payment type of the resource
+        :param pulumi.Input[_builtins.str] platform: platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group id.
-        :param pulumi.Input[_builtins.str] start_time: time of the capacity reservation which become active.
-        :param pulumi.Input[_builtins.str] start_time_type: The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
-        :param pulumi.Input[_builtins.str] status: The status of the capacity reservation.
+        :param pulumi.Input[_builtins.str] start_time: (String) time of the capacity reservation which become active.
+        :param pulumi.Input[_builtins.str] start_time_type: (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the capacity reservation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] time_slot: This parameter is under test and is not yet open for use.
+        :param pulumi.Input[_builtins.str] time_slot: (String) This parameter is under test and is not yet open for use.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zone_ids: The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -827,7 +827,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        The expiration time of the capacity reservation service. The time format follows the ISO 8601 standard and must use UTC +0 time, in the format `yyyy-MM-ddTHH:mm:ssZ`. This parameter takes effect only when `end_time_type` is set to `Limited`. Example: `2021-10-30T06:32:00Z`.
         """
         return pulumi.get(self, "end_time")
 
@@ -835,7 +835,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter(name="endTimeType")
     def end_time_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit. Valid values: `Limited`, `Unlimited`.
         """
         return pulumi.get(self, "end_time_type")
 
@@ -859,7 +859,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter(name="matchCriteria")
     def match_criteria(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open` Valid values: `Open`, `Target`.
         """
         return pulumi.get(self, "match_criteria")
 
@@ -867,7 +867,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource
+        (String) The payment type of the resource
         """
         return pulumi.get(self, "payment_type")
 
@@ -875,7 +875,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter
     def platform(self) -> pulumi.Output[_builtins.str]:
         """
-        platform of the capacity reservation, value range `windows`, `linux`.
+        platform of the capacity reservation, value range `windows`, `linux`. Valid values: `linux`, `windows`.
         """
         return pulumi.get(self, "platform")
 
@@ -891,7 +891,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Output[_builtins.str]:
         """
-        time of the capacity reservation which become active.
+        (String) time of the capacity reservation which become active.
         """
         return pulumi.get(self, "start_time")
 
@@ -899,7 +899,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter(name="startTimeType")
     def start_time_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         """
         return pulumi.get(self, "start_time_type")
 
@@ -907,7 +907,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the capacity reservation.
+        (String) The status of the capacity reservation.
         """
         return pulumi.get(self, "status")
 
@@ -923,7 +923,7 @@ class CapacityReservation(pulumi.CustomResource):
     @pulumi.getter(name="timeSlot")
     def time_slot(self) -> pulumi.Output[_builtins.str]:
         """
-        This parameter is under test and is not yet open for use.
+        (String) This parameter is under test and is not yet open for use.
         """
         return pulumi.get(self, "time_slot")
 

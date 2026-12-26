@@ -33,14 +33,14 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
     }
 
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The associating status of the Transit Router.
+     * @return (String) The associating status of the Transit Router.
      * 
      */
     public Optional<Output<String>> status() {
@@ -93,14 +93,14 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
     }
 
     /**
-     * The id of the transit router route table.
+     * (String) The id of the transit router route table.
      * 
      */
     @Import(name="transitRouterRouteTableId")
     private @Nullable Output<String> transitRouterRouteTableId;
 
     /**
-     * @return The id of the transit router route table.
+     * @return (String) The id of the transit router route table.
      * 
      */
     public Optional<Output<String>> transitRouterRouteTableId() {
@@ -123,14 +123,14 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
     }
 
     /**
-     * The type of the transit router route table. Valid values: `Custom`, `System`.
+     * (String) The type of the transit router route table. Valid values: `Custom`, `System`.
      * 
      */
     @Import(name="transitRouterRouteTableType")
     private @Nullable Output<String> transitRouterRouteTableType;
 
     /**
-     * @return The type of the transit router route table. Valid values: `Custom`, `System`.
+     * @return (String) The type of the transit router route table. Valid values: `Custom`, `System`.
      * 
      */
     public Optional<Output<String>> transitRouterRouteTableType() {
@@ -190,7 +190,7 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The associating status of the Transit Router.
+         * @param status (String) The associating status of the Transit Router.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The associating status of the Transit Router.
+         * @param status (String) The associating status of the Transit Router.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param transitRouterRouteTableId The id of the transit router route table.
+         * @param transitRouterRouteTableId (String) The id of the transit router route table.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param transitRouterRouteTableId The id of the transit router route table.
+         * @param transitRouterRouteTableId (String) The id of the transit router route table.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param transitRouterRouteTableType The type of the transit router route table. Valid values: `Custom`, `System`.
+         * @param transitRouterRouteTableType (String) The type of the transit router route table. Valid values: `Custom`, `System`.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class TransitRouterRouteTableState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param transitRouterRouteTableType The type of the transit router route table. Valid values: `Custom`, `System`.
+         * @param transitRouterRouteTableType (String) The type of the transit router route table. Valid values: `Custom`, `System`.
          * 
          * @return builder
          * 

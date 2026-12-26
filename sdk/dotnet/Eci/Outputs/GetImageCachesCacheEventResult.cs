@@ -14,24 +14,27 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetImageCachesCacheEventResult
     {
         /// <summary>
-        /// Number of events.
+        /// (Int) Number of events.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// Start time.
+        /// (String) Start time.
         /// </summary>
         public readonly string FirstTimestamp;
         /// <summary>
-        /// End time.
+        /// (String) End time.
         /// </summary>
         public readonly string LastTimestamp;
+        /// <summary>
+        /// (String) The content of the event.
+        /// </summary>
         public readonly string Message;
         /// <summary>
-        /// The name of event.
+        /// (String) The name of event.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The type of event.
+        /// (String) The type of event.
         /// </summary>
         public readonly string Type;
 

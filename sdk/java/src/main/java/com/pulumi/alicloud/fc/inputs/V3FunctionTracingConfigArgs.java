@@ -17,14 +17,14 @@ public final class V3FunctionTracingConfigArgs extends com.pulumi.resources.Reso
     public static final V3FunctionTracingConfigArgs Empty = new V3FunctionTracingConfigArgs();
 
     /**
-     * Tracing parameters
+     * (Map) Tracing parameters
      * 
      */
     @Import(name="params")
     private @Nullable Output<Map<String,String>> params;
 
     /**
-     * @return Tracing parameters
+     * @return (Map) Tracing parameters
      * 
      */
     public Optional<Output<Map<String,String>>> params() {
@@ -32,14 +32,14 @@ public final class V3FunctionTracingConfigArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The tracing protocol type. Currently, only Jaeger is supported.
+     * (String) The tracing protocol type. Currently, only Jaeger is supported.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The tracing protocol type. Currently, only Jaeger is supported.
+     * @return (String) The tracing protocol type. Currently, only Jaeger is supported.
      * 
      */
     public Optional<Output<String>> type() {
@@ -72,7 +72,7 @@ public final class V3FunctionTracingConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param params Tracing parameters
+         * @param params (Map) Tracing parameters
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class V3FunctionTracingConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param params Tracing parameters
+         * @param params (Map) Tracing parameters
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class V3FunctionTracingConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param type The tracing protocol type. Currently, only Jaeger is supported.
+         * @param type (String) The tracing protocol type. Currently, only Jaeger is supported.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class V3FunctionTracingConfigArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param type The tracing protocol type. Currently, only Jaeger is supported.
+         * @param type (String) The tracing protocol type. Currently, only Jaeger is supported.
          * 
          * @return builder
          * 

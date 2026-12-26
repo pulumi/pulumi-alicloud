@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Drds.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// (Available in 1.196.0+) The connection string of the DRDS instance.
+        /// (String, Available in 1.196.0+) The connection string of the DRDS instance.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// Creation time of the instance.
+        /// (Int) Creation time of the instance.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The DRDS instance description.
+        /// (String) The DRDS instance description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the DRDS instance.
+        /// (String) The ID of the DRDS instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// `Classic` for public classic network or `VPC` for private network.
+        /// (String) `Classic` for public classic network or `VPC` for private network.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// (Available in 1.196.0+) The connection port of the DRDS instance.
+        /// (String, Available in 1.196.0+) The connection port of the DRDS instance.
         /// </summary>
         public readonly string Port;
         /// <summary>
-        /// Status of the instance.
+        /// (String) Status of the instance.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The DRDS Instance type.
+        /// (String) The DRDS Instance type.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The DRDS Instance version.
+        /// (Int) The DRDS Instance version.
         /// </summary>
         public readonly int Version;
         /// <summary>
-        /// Zone ID the instance belongs to.
+        /// (String) Zone ID the instance belongs to.
         /// </summary>
         public readonly string ZoneId;
 

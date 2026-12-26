@@ -30,14 +30,14 @@ public final class TemplateScratchSourceResourceArgs extends com.pulumi.resource
     }
 
     /**
-     * The type of the Source resource.
+     * The type of the Source Resource.
      * 
      */
     @Import(name="resourceType", required=true)
     private Output<String> resourceType;
 
     /**
-     * @return The type of the Source resource.
+     * @return The type of the Source Resource.
      * 
      */
     public Output<String> resourceType() {
@@ -91,7 +91,7 @@ public final class TemplateScratchSourceResourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param resourceType The type of the Source resource.
+         * @param resourceType The type of the Source Resource.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class TemplateScratchSourceResourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param resourceType The type of the Source resource.
+         * @param resourceType The type of the Source Resource.
          * 
          * @return builder
          * 

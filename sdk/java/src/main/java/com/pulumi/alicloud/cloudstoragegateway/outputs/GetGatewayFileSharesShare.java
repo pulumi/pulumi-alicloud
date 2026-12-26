@@ -13,107 +13,107 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayFileSharesShare {
     /**
-     * @return The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.45 above support.
+     * @return (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
      * 
      */
     private Boolean accessBasedEnumeration;
     /**
-     * @return Share the private IP address of the RDS instance.
+     * @return (String) Share the private IP address of the RDS instance.
      * 
      */
     private String address;
     /**
-     * @return The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * @return (Int) The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
      * 
      */
     private Integer backendLimit;
     /**
-     * @return The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
+     * @return (Bool) The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
      * 
      */
     private Boolean browsable;
     /**
-     * @return Multi-Bucket information.
+     * @return (String) Multi-Bucket information.
      * 
      */
     private String bucketInfos;
     /**
-     * @return Whether there are multiple buckets.
+     * @return (Bool) Whether there are multiple buckets.
      * 
      */
     private Boolean bucketsStub;
     /**
-     * @return Direct reading OSS of the gateway file share.
+     * @return (Bool) Direct reading OSS of the gateway file share.
      * 
      */
     private Boolean bypassCacheRead;
     /**
-     * @return The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
+     * @return (String) The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
      * 
      */
     private String cacheMode;
     /**
-     * @return File share is enabled to client-side encryption, the encryption by the use of the KMS key. **NOTE:** note: This KMS key must be the gateway and is in the same Region.
+     * @return (String) File share is enabled to client-side encryption, the encryption by the use of the KMS key.
      * 
      */
     private String clientSideCmk;
     /**
-     * @return Whether to enabled to client-side encryption of the gateway file share. Default value: `false`. **NOTE:** need to contact us open whitelist before you can the settings, and only supports enhanced more than online gateway, at the same time, server-side encryption and to client-side encryption can not simultaneously configuration.
+     * @return (Bool) Whether to enabled to client-side encryption of the gateway file share. Default value: `false`.
      * 
      */
     private Boolean clientSideEncryption;
     /**
-     * @return Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
+     * @return (Bool) Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
      * 
      */
     private Boolean directIo;
     /**
-     * @return The ID of the disk.
+     * @return (String) The ID of the disk.
      * 
      */
     private String diskId;
     /**
-     * @return The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
+     * @return (String) The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
      * 
      */
     private String diskType;
     /**
-     * @return The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+     * @return (Int) The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
      * 
      */
     private Integer downloadLimit;
     /**
-     * @return Shared whether the changes take effect.
+     * @return (Bool) Shared whether the changes take effect.
      * 
      */
     private Boolean enabled;
     /**
-     * @return Speed synchronization group ID.
+     * @return (String) Speed synchronization group ID.
      * 
      */
     private String expressSyncId;
     /**
-     * @return The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+     * @return (Bool) The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`.
      * 
      */
     private Boolean fastReclaim;
     /**
-     * @return The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     * @return (Int) The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
      * 
      */
     private Integer feLimit;
     /**
-     * @return Supported by the file system file number.
+     * @return (String) Supported by the file system file number.
      * 
      */
     private String fileNumLimit;
     /**
-     * @return File system capacity. Unit: `B`.
+     * @return (String) File system capacity. Unit: `B`.
      * 
      */
     private String fsSizeLimit;
     /**
-     * @return The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
+     * @return (String) The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
      * 
      */
     private String gatewayFileShareName;
@@ -123,349 +123,349 @@ public final class GetGatewayFileSharesShare {
      */
     private String gatewayId;
     /**
-     * @return The ID of the Gateway File Share.
+     * @return (String) The ID of the Gateway File Share.
      * 
      */
     private String id;
     /**
-     * @return Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * @return (Bool) Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
      * 
      */
     private Boolean ignoreDelete;
     /**
-     * @return Whether debris optimization of the gateway file share. Default value: `false`.
+     * @return (Bool) Whether debris optimization of the gateway file share. Default value: `false`.
      * 
      */
     private Boolean inPlace;
     /**
-     * @return Cache growth. Unit: `B/s`.
+     * @return (String) Cache growth. Unit: `B/s`.
      * 
      */
     private String inRate;
     /**
-     * @return The ID of the file share.
+     * @return (String) The ID of the file share.
      * 
      */
     private String indexId;
     /**
-     * @return File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
+     * @return (Int) File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
      * 
      */
     private Integer kmsRotatePeriod;
     /**
-     * @return The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * @return (String) The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
      * 
      */
     private String lagPeriod;
     /**
-     * @return The cache disk inside the device name.
+     * @return (String) The cache disk inside the device name.
      * 
      */
     private String localPath;
     /**
-     * @return The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
+     * @return (String) The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
      * 
      */
     private String mnsHealth;
     /**
-     * @return The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** turns on after I will not support NFS v3 mount the filesystem on a. Gateway version &gt;= 1.2.0 above support.
+     * @return (Bool) The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
      * 
      */
     private Boolean nfsV4Optimization;
     /**
-     * @return Multi-Bucket, removing the Bucket.
+     * @return (String) Multi-Bucket, removing the Bucket.
      * 
      */
     private String obsoleteBuckets;
     /**
-     * @return The name of the Bucket.
+     * @return (String) The name of the Bucket.
      * 
      */
     private String ossBucketName;
     /**
-     * @return Whether they are using SSL connect to OSS Bucket.
+     * @return (Bool) Whether they are using SSL connect to OSS Bucket.
      * 
      */
     private Boolean ossBucketSsl;
     /**
-     * @return The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint:oss-cn-hangzhou-internal.aliyuncs.com.
+     * @return (String) The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
      * 
      */
     private String ossEndpoint;
     /**
-     * @return The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
+     * @return (String) The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
      * 
      */
     private String ossHealth;
     /**
-     * @return For a cloud-based data is. Unit: `B`.
+     * @return (String) For a cloud-based data is. Unit: `B`.
      * 
      */
     private String ossUsed;
     /**
-     * @return Upload speed. Unit: `B/s`.
+     * @return (String) Upload speed. Unit: `B/s`.
      * 
      */
     private String outRate;
     /**
-     * @return In part mode, the directory path group JSON format.
+     * @return (String) In part mode, the directory path group JSON format.
      * 
      */
     private String partialSyncPaths;
     /**
-     * @return The prefix of the OSS.
+     * @return (String) The prefix of the OSS.
      * 
      */
     private String pathPrefix;
     /**
-     * @return The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * @return (Int) The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
      * 
      */
     private Integer pollingInterval;
     /**
-     * @return Share types. Valid values: `SMB`, `NFS`.
+     * @return (String) Share types. Valid values: `SMB`, `NFS`.
      * 
      */
     private String protocol;
     /**
-     * @return You can use the metadata space. Unit: `B`.
+     * @return (String) You can use the metadata space. Unit: `B`.
      * 
      */
     private String remainingMetaSpace;
     /**
-     * @return Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
+     * @return (Bool) Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
      * 
      */
     private Boolean remoteSync;
     /**
-     * @return Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the shared opens the reverse synchronization or acceded to by the speed synchronization group, this parameter will not take effect.
+     * @return (Bool) Copy mode, whether to download the file data. Default value: `false`.
      * 
      */
     private Boolean remoteSyncDownload;
     /**
-     * @return The read-only client list. When Protocol NFS is returned when the status is.
+     * @return (String) The read-only client list. When Protocol NFS is returned when the status is.
      * 
      */
     private String roClientList;
     /**
-     * @return The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
+     * @return (String) The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
      * 
      */
     private String roUserList;
     /**
-     * @return Read and write the client list. When Protocol NFS is returned when the status is.
+     * @return (String) Read and write the client list. When Protocol NFS is returned when the status is.
      * 
      */
     private String rwClientList;
     /**
-     * @return Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
+     * @return (String) Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
      * 
      */
     private String rwUserList;
     /**
-     * @return File share is enabled server-side encryption, encryption used by the KMS key.
+     * @return (String) File share is enabled server-side encryption, encryption used by the KMS key.
      * 
      */
     private String serverSideCmk;
     /**
-     * @return If the OSS Bucket side encryption.
+     * @return (Bool) If the OSS Bucket side encryption.
      * 
      */
     private Boolean serverSideEncryption;
     /**
-     * @return The caching capacity. Unit: `B`.
+     * @return (String) The caching capacity. Unit: `B`.
      * 
      */
     private String size;
     /**
-     * @return The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     * @return (String) The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
      * 
      */
     private String squash;
     /**
-     * @return File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
+     * @return (String) File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
      * 
      */
     private String state;
     /**
-     * @return Whether to support the archive transparent read.
+     * @return (Bool) Whether to support the archive transparent read.
      * 
      */
     private Boolean supportArchive;
     /**
-     * @return Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
+     * @return (Int) Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
      * 
      */
     private Integer syncProgress;
     /**
-     * @return The OSS Bucket to the Gateway total downloads. Unit: `B`.
+     * @return (String) The OSS Bucket to the Gateway total downloads. Unit: `B`.
      * 
      */
     private String totalDownload;
     /**
-     * @return The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
+     * @return (String) The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
      * 
      */
     private String totalUpload;
     /**
-     * @return The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+     * @return (Bool) The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
      * 
      */
     private Boolean transferAcceleration;
     /**
-     * @return Used cache. Unit: `B`.
+     * @return (String) Used cache. Unit: `B`.
      * 
      */
     private String used;
     /**
-     * @return The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.45 above support.
+     * @return (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
      * 
      */
     private Boolean windowsAcl;
 
     private GetGatewayFileSharesShare() {}
     /**
-     * @return The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.45 above support.
+     * @return (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
      * 
      */
     public Boolean accessBasedEnumeration() {
         return this.accessBasedEnumeration;
     }
     /**
-     * @return Share the private IP address of the RDS instance.
+     * @return (String) Share the private IP address of the RDS instance.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * @return (Int) The set up gateway file share Max upload speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
      * 
      */
     public Integer backendLimit() {
         return this.backendLimit;
     }
     /**
-     * @return The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
+     * @return (Bool) The set up gateway file share Server Message Block (SMB) protocol whether browsable (that is, in the network neighborhood of whether you can find). The parameters in the NFS protocol not valid under. Default value: `true`.
      * 
      */
     public Boolean browsable() {
         return this.browsable;
     }
     /**
-     * @return Multi-Bucket information.
+     * @return (String) Multi-Bucket information.
      * 
      */
     public String bucketInfos() {
         return this.bucketInfos;
     }
     /**
-     * @return Whether there are multiple buckets.
+     * @return (Bool) Whether there are multiple buckets.
      * 
      */
     public Boolean bucketsStub() {
         return this.bucketsStub;
     }
     /**
-     * @return Direct reading OSS of the gateway file share.
+     * @return (Bool) Direct reading OSS of the gateway file share.
      * 
      */
     public Boolean bypassCacheRead() {
         return this.bypassCacheRead;
     }
     /**
-     * @return The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
+     * @return (String) The cache mode of the gateway file share. Value range: Cache: cached mode. Sync: replication mode are available.
      * 
      */
     public String cacheMode() {
         return this.cacheMode;
     }
     /**
-     * @return File share is enabled to client-side encryption, the encryption by the use of the KMS key. **NOTE:** note: This KMS key must be the gateway and is in the same Region.
+     * @return (String) File share is enabled to client-side encryption, the encryption by the use of the KMS key.
      * 
      */
     public String clientSideCmk() {
         return this.clientSideCmk;
     }
     /**
-     * @return Whether to enabled to client-side encryption of the gateway file share. Default value: `false`. **NOTE:** need to contact us open whitelist before you can the settings, and only supports enhanced more than online gateway, at the same time, server-side encryption and to client-side encryption can not simultaneously configuration.
+     * @return (Bool) Whether to enabled to client-side encryption of the gateway file share. Default value: `false`.
      * 
      */
     public Boolean clientSideEncryption() {
         return this.clientSideEncryption;
     }
     /**
-     * @return Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
+     * @return (Bool) Whether directio (direct I/O data transfer) is enabled for file share. Default: `false`.
      * 
      */
     public Boolean directIo() {
         return this.directIo;
     }
     /**
-     * @return The ID of the disk.
+     * @return (String) The ID of the disk.
      * 
      */
     public String diskId() {
         return this.diskId;
     }
     /**
-     * @return The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
+     * @return (String) The cache disk type. Valid values: `cloudEfficiency`: Ultra cloud disk. `cloudSsd`:SSD cloud disk.
      * 
      */
     public String diskType() {
         return this.diskType;
     }
     /**
-     * @return The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+     * @return (Int) The set up gateway file share maximum download speed. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
      * 
      */
     public Integer downloadLimit() {
         return this.downloadLimit;
     }
     /**
-     * @return Shared whether the changes take effect.
+     * @return (Bool) Shared whether the changes take effect.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return Speed synchronization group ID.
+     * @return (String) Speed synchronization group ID.
      * 
      */
     public String expressSyncId() {
         return this.expressSyncId;
     }
     /**
-     * @return The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+     * @return (Bool) The set up gateway file share whether to enable Upload optimization, which is suitable for data pure backup migration scenarios. Default value: `false`.
      * 
      */
     public Boolean fastReclaim() {
         return this.fastReclaim;
     }
     /**
-     * @return The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     * @return (Int) The set up gateway file share and the maximum write speed. Unit: `MB/s`, `0` means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
      * 
      */
     public Integer feLimit() {
         return this.feLimit;
     }
     /**
-     * @return Supported by the file system file number.
+     * @return (String) Supported by the file system file number.
      * 
      */
     public String fileNumLimit() {
         return this.fileNumLimit;
     }
     /**
-     * @return File system capacity. Unit: `B`.
+     * @return (String) File system capacity. Unit: `B`.
      * 
      */
     public String fsSizeLimit() {
         return this.fsSizeLimit;
     }
     /**
-     * @return The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
+     * @return (String) The name of the file share. Length from `1` to `255` characters can contain lowercase letters, digits, (.), (_) Or (-), at the same time, must start with a lowercase letter.
      * 
      */
     public String gatewayFileShareName() {
@@ -479,280 +479,280 @@ public final class GetGatewayFileSharesShare {
         return this.gatewayId;
     }
     /**
-     * @return The ID of the Gateway File Share.
+     * @return (String) The ID of the Gateway File Share.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * @return (Bool) Whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
      * 
      */
     public Boolean ignoreDelete() {
         return this.ignoreDelete;
     }
     /**
-     * @return Whether debris optimization of the gateway file share. Default value: `false`.
+     * @return (Bool) Whether debris optimization of the gateway file share. Default value: `false`.
      * 
      */
     public Boolean inPlace() {
         return this.inPlace;
     }
     /**
-     * @return Cache growth. Unit: `B/s`.
+     * @return (String) Cache growth. Unit: `B/s`.
      * 
      */
     public String inRate() {
         return this.inRate;
     }
     /**
-     * @return The ID of the file share.
+     * @return (String) The ID of the file share.
      * 
      */
     public String indexId() {
         return this.indexId;
     }
     /**
-     * @return File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
+     * @return (Int) File share is enabled to client-side encryption, key rotation period of time. Seconds. 0 represents no rotation. Rotation of the value range: `3600` ~ `86400`. Default value: `0`.
      * 
      */
     public Integer kmsRotatePeriod() {
         return this.kmsRotatePeriod;
     }
     /**
-     * @return The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * @return (String) The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
      * 
      */
     public String lagPeriod() {
         return this.lagPeriod;
     }
     /**
-     * @return The cache disk inside the device name.
+     * @return (String) The cache disk inside the device name.
      * 
      */
     public String localPath() {
         return this.localPath;
     }
     /**
-     * @return The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
+     * @return (String) The messages from the queue health types. Valid values: `TopicAndQueueFailure`: A Message Queuing message theme can be accessed during the black hole period. `TopicFailure`: a message theme can be accessed during the black hole period. `MNSFullSyncInit`: full synchronization wait. `MNSFullSyncing`: full synchronization in progress. `QueueFailure`: a message queue can be accessed during the black hole period. `MNSNotEnabled`: Top speed synchronization is not enabled. `MNSHealthy`: sync fine.
      * 
      */
     public String mnsHealth() {
         return this.mnsHealth;
     }
     /**
-     * @return The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** turns on after I will not support NFS v3 mount the filesystem on a. Gateway version &gt;= 1.2.0 above support.
+     * @return (Bool) The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
      * 
      */
     public Boolean nfsV4Optimization() {
         return this.nfsV4Optimization;
     }
     /**
-     * @return Multi-Bucket, removing the Bucket.
+     * @return (String) Multi-Bucket, removing the Bucket.
      * 
      */
     public String obsoleteBuckets() {
         return this.obsoleteBuckets;
     }
     /**
-     * @return The name of the Bucket.
+     * @return (String) The name of the Bucket.
      * 
      */
     public String ossBucketName() {
         return this.ossBucketName;
     }
     /**
-     * @return Whether they are using SSL connect to OSS Bucket.
+     * @return (Bool) Whether they are using SSL connect to OSS Bucket.
      * 
      */
     public Boolean ossBucketSsl() {
         return this.ossBucketSsl;
     }
     /**
-     * @return The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint:oss-cn-hangzhou-internal.aliyuncs.com.
+     * @return (String) The set up gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
      * 
      */
     public String ossEndpoint() {
         return this.ossEndpoint;
     }
     /**
-     * @return The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
+     * @return (String) The OSS Bucket of type. Valid values: `BucketHealthy`: OSS connectivity. `BucketAccessDenied`: OBJECT STORAGE Service (OSS) access to an exception. `BucketMiscFailure`: OBJECT STORAGE Service (OSS) access to additional exception. `BucketNetworkFailure`: OBJECT STORAGE Service (OSS) access network an exception. `BucketNotExist`: OSS Bucket does not exist. `Nothing returns`: We may not have ever known existed.
      * 
      */
     public String ossHealth() {
         return this.ossHealth;
     }
     /**
-     * @return For a cloud-based data is. Unit: `B`.
+     * @return (String) For a cloud-based data is. Unit: `B`.
      * 
      */
     public String ossUsed() {
         return this.ossUsed;
     }
     /**
-     * @return Upload speed. Unit: `B/s`.
+     * @return (String) Upload speed. Unit: `B/s`.
      * 
      */
     public String outRate() {
         return this.outRate;
     }
     /**
-     * @return In part mode, the directory path group JSON format.
+     * @return (String) In part mode, the directory path group JSON format.
      * 
      */
     public String partialSyncPaths() {
         return this.partialSyncPaths;
     }
     /**
-     * @return The prefix of the OSS.
+     * @return (String) The prefix of the OSS.
      * 
      */
     public String pathPrefix() {
         return this.pathPrefix;
     }
     /**
-     * @return The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * @return (Int) The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
      * 
      */
     public Integer pollingInterval() {
         return this.pollingInterval;
     }
     /**
-     * @return Share types. Valid values: `SMB`, `NFS`.
+     * @return (String) Share types. Valid values: `SMB`, `NFS`.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return You can use the metadata space. Unit: `B`.
+     * @return (String) You can use the metadata space. Unit: `B`.
      * 
      */
     public String remainingMetaSpace() {
         return this.remainingMetaSpace;
     }
     /**
-     * @return Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
+     * @return (Bool) Whether to enable reverse synchronization of the gateway file share. Default value: `false`.
      * 
      */
     public Boolean remoteSync() {
         return this.remoteSync;
     }
     /**
-     * @return Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the shared opens the reverse synchronization or acceded to by the speed synchronization group, this parameter will not take effect.
+     * @return (Bool) Copy mode, whether to download the file data. Default value: `false`.
      * 
      */
     public Boolean remoteSyncDownload() {
         return this.remoteSyncDownload;
     }
     /**
-     * @return The read-only client list. When Protocol NFS is returned when the status is.
+     * @return (String) The read-only client list. When Protocol NFS is returned when the status is.
      * 
      */
     public String roClientList() {
         return this.roClientList;
     }
     /**
-     * @return The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
+     * @return (String) The read-only client list. When Protocol for Server Message Block (SMB) to go back to.
      * 
      */
     public String roUserList() {
         return this.roUserList;
     }
     /**
-     * @return Read and write the client list. When Protocol NFS is returned when the status is.
+     * @return (String) Read and write the client list. When Protocol NFS is returned when the status is.
      * 
      */
     public String rwClientList() {
         return this.rwClientList;
     }
     /**
-     * @return Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
+     * @return (String) Read-write user list. When Protocol for Server Message Block (SMB) to go back to.
      * 
      */
     public String rwUserList() {
         return this.rwUserList;
     }
     /**
-     * @return File share is enabled server-side encryption, encryption used by the KMS key.
+     * @return (String) File share is enabled server-side encryption, encryption used by the KMS key.
      * 
      */
     public String serverSideCmk() {
         return this.serverSideCmk;
     }
     /**
-     * @return If the OSS Bucket side encryption.
+     * @return (Bool) If the OSS Bucket side encryption.
      * 
      */
     public Boolean serverSideEncryption() {
         return this.serverSideEncryption;
     }
     /**
-     * @return The caching capacity. Unit: `B`.
+     * @return (String) The caching capacity. Unit: `B`.
      * 
      */
     public String size() {
         return this.size;
     }
     /**
-     * @return The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     * @return (String) The set up gateway file share NFS protocol user mapping. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
      * 
      */
     public String squash() {
         return this.squash;
     }
     /**
-     * @return File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
+     * @return (String) File synchronization types. Valid values: `clean`, `dirty`. `clean`: synchronization is complete. `dirty`: synchronization has not been completed.
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return Whether to support the archive transparent read.
+     * @return (Bool) Whether to support the archive transparent read.
      * 
      */
     public Boolean supportArchive() {
         return this.supportArchive;
     }
     /**
-     * @return Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
+     * @return (Int) Full synchronization progress. When the share has been added for a synchronization group, the return parameters are valid, that shared full synchronization progress (0~100). `-2`: indicates that share the Gateway version does not support this feature. `-1`: the share does not occur full synchronization.
      * 
      */
     public Integer syncProgress() {
         return this.syncProgress;
     }
     /**
-     * @return The OSS Bucket to the Gateway total downloads. Unit: `B`.
+     * @return (String) The OSS Bucket to the Gateway total downloads. Unit: `B`.
      * 
      */
     public String totalDownload() {
         return this.totalDownload;
     }
     /**
-     * @return The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
+     * @return (String) The OSS Bucket to the Gateway total Upload amount. Unit: `B`.
      * 
      */
     public String totalUpload() {
         return this.totalUpload;
     }
     /**
-     * @return The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+     * @return (Bool) The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
      * 
      */
     public Boolean transferAcceleration() {
         return this.transferAcceleration;
     }
     /**
-     * @return Used cache. Unit: `B`.
+     * @return (String) Used cache. Unit: `B`.
      * 
      */
     public String used() {
         return this.used;
     }
     /**
-     * @return The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.45 above support.
+     * @return (Bool) The set up gateway file share Server Message Block (SMB) protocol, whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
      * 
      */
     public Boolean windowsAcl() {

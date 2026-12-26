@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
  *
+ * > **NOTE:** Available since v1.2.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -55,7 +57,7 @@ export interface GetGroupsArgs {
  */
 export interface GetGroupsResult {
     /**
-     * A list of groups. Each element contains the following attributes:
+     * A list of groups.
      */
     readonly groups: outputs.dns.GetGroupsGroup[];
     /**
@@ -63,18 +65,20 @@ export interface GetGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of group IDs.
+     * (List) A list of group IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of group names.
+     * (List) A list of group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
 }
 /**
  * This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
+ *
+ * > **NOTE:** Available since v1.2.0+.
  *
  * ## Example Usage
  *

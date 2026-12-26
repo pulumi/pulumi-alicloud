@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> RouterId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the advertised BGP network.
+        /// (String) The state of the advertised BGP network.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouterId { get; set; }
 
         /// <summary>
-        /// The state of the advertised BGP network.
+        /// (String) The state of the advertised BGP network.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

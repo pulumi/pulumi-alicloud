@@ -128,16 +128,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:message/serviceEventRule:ServiceEventRule")
 public class ServiceEventRule extends com.pulumi.resources.CustomResource {
     /**
-     * DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-     * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+     * The delivery mode of the event notification rule. Supported values:
+     * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+     * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
      * 
      */
     @Export(name="deliveryMode", refs={String.class}, tree="[0]")
     private Output<String> deliveryMode;
 
     /**
-     * @return DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
-     * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
+     * @return The delivery mode of the event notification rule. Supported values:
+     * - `DIRECT`: directly delivers to a single queue (1:1) without creating a Topic.
+     * - `BROADCAST`: BROADCAST to all subscription queues (1:N). You need to create a Topic.
      * 
      */
     public Output<String> deliveryMode() {

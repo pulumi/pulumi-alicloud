@@ -47,23 +47,26 @@ class AlarmArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: List contact groups of the alarm rule, which must have been created on the console.
         :param pulumi.Input[_builtins.str] metric: The name of the metric, such as `CPUUtilization` and `networkin_rate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
         :param pulumi.Input[_builtins.str] project: The namespace of the cloud service, such as `acs_ecs_dashboard` and `acs_rds_dashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-               **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
+               
+               > **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
         :param pulumi.Input['AlarmCompositeExpressionArgs'] composite_expression: The trigger conditions for multiple metrics. See `composite_expression` below.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.
-        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead. This parameter conflicts with `metric_dimensions`.
+        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `start_time`, `end_time`.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable alarm rule. Default value: `true`.
-        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
                
                > **NOTE:** Each resource supports the creation of one of the following three levels.
         :param pulumi.Input['AlarmEscalationsCriticalArgs'] escalations_critical: A configuration of critical alarm. See `escalations_critical` below.
         :param pulumi.Input['AlarmEscalationsInfoArgs'] escalations_info: A configuration of critical info. See `escalations_info` below.
         :param pulumi.Input['AlarmEscalationsWarnArgs'] escalations_warn: A configuration of critical warn. See `escalations_warn` below.
-        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
         :param pulumi.Input[_builtins.str] name: The name of the alert rule.
         :param pulumi.Input[_builtins.int] period: The statistical period of the metric. Unit: seconds. Default value: `300`.
-        :param pulumi.Input[Sequence[pulumi.Input['AlarmPrometheusArgs']]] prometheuses: The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+        :param pulumi.Input[Sequence[pulumi.Input['AlarmPrometheusArgs']]] prometheuses: The Prometheus alert rule. See `prometheus` below.
+               
+               > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         :param pulumi.Input[_builtins.int] silence_time: Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
-        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input['AlarmTargetArgs']]] targets: Adds or modifies the push channels of an alert rule. See `targets` below.
         :param pulumi.Input[_builtins.str] webhook: The webhook that should be called when the alarm is triggered. Currently, only http protocol is supported. Default is empty string.
@@ -144,7 +147,8 @@ class AlarmArgs:
     def project(self) -> pulumi.Input[_builtins.str]:
         """
         The namespace of the cloud service, such as `acs_ecs_dashboard` and `acs_rds_dashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
+
+        > **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
         """
         return pulumi.get(self, "project")
 
@@ -169,7 +173,7 @@ class AlarmArgs:
     @_utilities.deprecated("""Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.""")
     def dimensions(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.
+        Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead. This parameter conflicts with `metric_dimensions`.
         """
         return pulumi.get(self, "dimensions")
 
@@ -181,7 +185,7 @@ class AlarmArgs:
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `start_time`, `end_time`.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -206,7 +210,7 @@ class AlarmArgs:
     @_utilities.deprecated("""Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.""")
     def end_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
 
         > **NOTE:** Each resource supports the creation of one of the following three levels.
         """
@@ -256,7 +260,7 @@ class AlarmArgs:
     @pulumi.getter(name="metricDimensions")
     def metric_dimensions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
         """
         return pulumi.get(self, "metric_dimensions")
 
@@ -292,7 +296,9 @@ class AlarmArgs:
     @pulumi.getter
     def prometheuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlarmPrometheusArgs']]]]:
         """
-        The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+        The Prometheus alert rule. See `prometheus` below.
+
+        > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         """
         return pulumi.get(self, "prometheuses")
 
@@ -317,7 +323,7 @@ class AlarmArgs:
     @_utilities.deprecated("""Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.""")
     def start_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
         """
         return pulumi.get(self, "start_time")
 
@@ -391,25 +397,28 @@ class _AlarmState:
 
         :param pulumi.Input['AlarmCompositeExpressionArgs'] composite_expression: The trigger conditions for multiple metrics. See `composite_expression` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: List contact groups of the alarm rule, which must have been created on the console.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.
-        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead. This parameter conflicts with `metric_dimensions`.
+        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `start_time`, `end_time`.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable alarm rule. Default value: `true`.
-        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
                
                > **NOTE:** Each resource supports the creation of one of the following three levels.
         :param pulumi.Input['AlarmEscalationsCriticalArgs'] escalations_critical: A configuration of critical alarm. See `escalations_critical` below.
         :param pulumi.Input['AlarmEscalationsInfoArgs'] escalations_info: A configuration of critical info. See `escalations_info` below.
         :param pulumi.Input['AlarmEscalationsWarnArgs'] escalations_warn: A configuration of critical warn. See `escalations_warn` below.
         :param pulumi.Input[_builtins.str] metric: The name of the metric, such as `CPUUtilization` and `networkin_rate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
         :param pulumi.Input[_builtins.str] name: The name of the alert rule.
         :param pulumi.Input[_builtins.int] period: The statistical period of the metric. Unit: seconds. Default value: `300`.
         :param pulumi.Input[_builtins.str] project: The namespace of the cloud service, such as `acs_ecs_dashboard` and `acs_rds_dashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-               **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
-        :param pulumi.Input[Sequence[pulumi.Input['AlarmPrometheusArgs']]] prometheuses: The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+               
+               > **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
+        :param pulumi.Input[Sequence[pulumi.Input['AlarmPrometheusArgs']]] prometheuses: The Prometheus alert rule. See `prometheus` below.
+               
+               > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         :param pulumi.Input[_builtins.int] silence_time: Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
-        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
-        :param pulumi.Input[_builtins.str] status: The status of the Alarm.
+        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Alarm.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input['AlarmTargetArgs']]] targets: Adds or modifies the push channels of an alert rule. See `targets` below.
         :param pulumi.Input[_builtins.str] webhook: The webhook that should be called when the alarm is triggered. Currently, only http protocol is supported. Default is empty string.
@@ -495,7 +504,7 @@ class _AlarmState:
     @_utilities.deprecated("""Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.""")
     def dimensions(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.
+        Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead. This parameter conflicts with `metric_dimensions`.
         """
         return pulumi.get(self, "dimensions")
 
@@ -507,7 +516,7 @@ class _AlarmState:
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `start_time`, `end_time`.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -532,7 +541,7 @@ class _AlarmState:
     @_utilities.deprecated("""Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.""")
     def end_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
 
         > **NOTE:** Each resource supports the creation of one of the following three levels.
         """
@@ -594,7 +603,7 @@ class _AlarmState:
     @pulumi.getter(name="metricDimensions")
     def metric_dimensions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
         """
         return pulumi.get(self, "metric_dimensions")
 
@@ -631,7 +640,8 @@ class _AlarmState:
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The namespace of the cloud service, such as `acs_ecs_dashboard` and `acs_rds_dashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
+
+        > **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
         """
         return pulumi.get(self, "project")
 
@@ -643,7 +653,9 @@ class _AlarmState:
     @pulumi.getter
     def prometheuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlarmPrometheusArgs']]]]:
         """
-        The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+        The Prometheus alert rule. See `prometheus` below.
+
+        > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         """
         return pulumi.get(self, "prometheuses")
 
@@ -668,7 +680,7 @@ class _AlarmState:
     @_utilities.deprecated("""Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.""")
     def start_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
         """
         return pulumi.get(self, "start_time")
 
@@ -680,7 +692,7 @@ class _AlarmState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Alarm.
+        (String) The status of the Alarm.
         """
         return pulumi.get(self, "status")
 
@@ -833,24 +845,27 @@ class Alarm(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['AlarmCompositeExpressionArgs', 'AlarmCompositeExpressionArgsDict', 'outputs.AlarmCompositeExpression']] composite_expression: The trigger conditions for multiple metrics. See `composite_expression` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: List contact groups of the alarm rule, which must have been created on the console.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.
-        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead. This parameter conflicts with `metric_dimensions`.
+        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `start_time`, `end_time`.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable alarm rule. Default value: `true`.
-        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
                
                > **NOTE:** Each resource supports the creation of one of the following three levels.
         :param pulumi.Input[Union['AlarmEscalationsCriticalArgs', 'AlarmEscalationsCriticalArgsDict', 'outputs.AlarmEscalationsCritical']] escalations_critical: A configuration of critical alarm. See `escalations_critical` below.
         :param pulumi.Input[Union['AlarmEscalationsInfoArgs', 'AlarmEscalationsInfoArgsDict', 'outputs.AlarmEscalationsInfo']] escalations_info: A configuration of critical info. See `escalations_info` below.
         :param pulumi.Input[Union['AlarmEscalationsWarnArgs', 'AlarmEscalationsWarnArgsDict', 'outputs.AlarmEscalationsWarn']] escalations_warn: A configuration of critical warn. See `escalations_warn` below.
         :param pulumi.Input[_builtins.str] metric: The name of the metric, such as `CPUUtilization` and `networkin_rate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
         :param pulumi.Input[_builtins.str] name: The name of the alert rule.
         :param pulumi.Input[_builtins.int] period: The statistical period of the metric. Unit: seconds. Default value: `300`.
         :param pulumi.Input[_builtins.str] project: The namespace of the cloud service, such as `acs_ecs_dashboard` and `acs_rds_dashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-               **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmPrometheusArgs', 'AlarmPrometheusArgsDict', 'outputs.AlarmPrometheus']]]] prometheuses: The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+               
+               > **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmPrometheusArgs', 'AlarmPrometheusArgsDict', 'outputs.AlarmPrometheus']]]] prometheuses: The Prometheus alert rule. See `prometheus` below.
+               
+               > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         :param pulumi.Input[_builtins.int] silence_time: Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
-        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmTargetArgs', 'AlarmTargetArgsDict', 'outputs.AlarmTarget']]]] targets: Adds or modifies the push channels of an alert rule. See `targets` below.
         :param pulumi.Input[_builtins.str] webhook: The webhook that should be called when the alarm is triggered. Currently, only http protocol is supported. Default is empty string.
@@ -1049,25 +1064,28 @@ class Alarm(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['AlarmCompositeExpressionArgs', 'AlarmCompositeExpressionArgsDict', 'outputs.AlarmCompositeExpression']] composite_expression: The trigger conditions for multiple metrics. See `composite_expression` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: List contact groups of the alarm rule, which must have been created on the console.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.
-        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead. This parameter conflicts with `metric_dimensions`.
+        :param pulumi.Input[_builtins.str] effective_interval: The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `start_time`, `end_time`.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable alarm rule. Default value: `true`.
-        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        :param pulumi.Input[_builtins.int] end_time: Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
                
                > **NOTE:** Each resource supports the creation of one of the following three levels.
         :param pulumi.Input[Union['AlarmEscalationsCriticalArgs', 'AlarmEscalationsCriticalArgsDict', 'outputs.AlarmEscalationsCritical']] escalations_critical: A configuration of critical alarm. See `escalations_critical` below.
         :param pulumi.Input[Union['AlarmEscalationsInfoArgs', 'AlarmEscalationsInfoArgsDict', 'outputs.AlarmEscalationsInfo']] escalations_info: A configuration of critical info. See `escalations_info` below.
         :param pulumi.Input[Union['AlarmEscalationsWarnArgs', 'AlarmEscalationsWarnArgsDict', 'outputs.AlarmEscalationsWarn']] escalations_warn: A configuration of critical warn. See `escalations_warn` below.
         :param pulumi.Input[_builtins.str] metric: The name of the metric, such as `CPUUtilization` and `networkin_rate`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        :param pulumi.Input[_builtins.str] metric_dimensions: Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
         :param pulumi.Input[_builtins.str] name: The name of the alert rule.
         :param pulumi.Input[_builtins.int] period: The statistical period of the metric. Unit: seconds. Default value: `300`.
         :param pulumi.Input[_builtins.str] project: The namespace of the cloud service, such as `acs_ecs_dashboard` and `acs_rds_dashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-               **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmPrometheusArgs', 'AlarmPrometheusArgsDict', 'outputs.AlarmPrometheus']]]] prometheuses: The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+               
+               > **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmPrometheusArgs', 'AlarmPrometheusArgsDict', 'outputs.AlarmPrometheus']]]] prometheuses: The Prometheus alert rule. See `prometheus` below.
+               
+               > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         :param pulumi.Input[_builtins.int] silence_time: Notification silence period in the alarm state, in seconds. Default value: `86400`. Valid value range: [300, 86400].
-        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
-        :param pulumi.Input[_builtins.str] status: The status of the Alarm.
+        :param pulumi.Input[_builtins.int] start_time: Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Alarm.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlarmTargetArgs', 'AlarmTargetArgsDict', 'outputs.AlarmTarget']]]] targets: Adds or modifies the push channels of an alert rule. See `targets` below.
         :param pulumi.Input[_builtins.str] webhook: The webhook that should be called when the alarm is triggered. Currently, only http protocol is supported. Default is empty string.
@@ -1168,7 +1186,7 @@ class Alarm(pulumi.CustomResource):
     @_utilities.deprecated("""Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.""")
     def dimensions(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead.
+        Field `dimensions` has been deprecated from provider version 1.173.0. New field `metric_dimensions` instead. This parameter conflicts with `metric_dimensions`.
         """
         return pulumi.get(self, "dimensions")
 
@@ -1176,7 +1194,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `start_time`, `end_time`.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -1193,7 +1211,7 @@ class Alarm(pulumi.CustomResource):
     @_utilities.deprecated("""Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.""")
     def end_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        Field `end_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
 
         > **NOTE:** Each resource supports the creation of one of the following three levels.
         """
@@ -1235,7 +1253,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter(name="metricDimensions")
     def metric_dimensions(self) -> pulumi.Output[_builtins.str]:
         """
-        Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
         """
         return pulumi.get(self, "metric_dimensions")
 
@@ -1260,7 +1278,8 @@ class Alarm(pulumi.CustomResource):
     def project(self) -> pulumi.Output[_builtins.str]:
         """
         The namespace of the cloud service, such as `acs_ecs_dashboard` and `acs_rds_dashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
+
+        > **NOTE:** The `dimensions` and `metric_dimensions` must be empty when `project` is `acs_prometheus`, otherwise, one of them must be set.
         """
         return pulumi.get(self, "project")
 
@@ -1268,7 +1287,9 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter
     def prometheuses(self) -> pulumi.Output[Sequence['outputs.AlarmPrometheus']]:
         """
-        The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+        The Prometheus alert rule. See `prometheus` below.
+
+        > **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         """
         return pulumi.get(self, "prometheuses")
 
@@ -1285,7 +1306,7 @@ class Alarm(pulumi.CustomResource):
     @_utilities.deprecated("""Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.""")
     def start_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead.
+        Field `start_time` has been deprecated from provider version 1.50.0. New field `effective_interval` instead. This parameter conflicts with `effective_interval`.
         """
         return pulumi.get(self, "start_time")
 
@@ -1293,7 +1314,7 @@ class Alarm(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Alarm.
+        (String) The status of the Alarm.
         """
         return pulumi.get(self, "status")
 

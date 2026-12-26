@@ -13,16 +13,278 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type TairAiGatewayInstanceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+}
+
+// TairAiGatewayInstanceTimeoutsInput is an input type that accepts TairAiGatewayInstanceTimeoutsArgs and TairAiGatewayInstanceTimeoutsOutput values.
+// You can construct a concrete instance of `TairAiGatewayInstanceTimeoutsInput` via:
+//
+//	TairAiGatewayInstanceTimeoutsArgs{...}
+type TairAiGatewayInstanceTimeoutsInput interface {
+	pulumi.Input
+
+	ToTairAiGatewayInstanceTimeoutsOutput() TairAiGatewayInstanceTimeoutsOutput
+	ToTairAiGatewayInstanceTimeoutsOutputWithContext(context.Context) TairAiGatewayInstanceTimeoutsOutput
+}
+
+type TairAiGatewayInstanceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (TairAiGatewayInstanceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TairAiGatewayInstanceTimeouts)(nil)).Elem()
+}
+
+func (i TairAiGatewayInstanceTimeoutsArgs) ToTairAiGatewayInstanceTimeoutsOutput() TairAiGatewayInstanceTimeoutsOutput {
+	return i.ToTairAiGatewayInstanceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i TairAiGatewayInstanceTimeoutsArgs) ToTairAiGatewayInstanceTimeoutsOutputWithContext(ctx context.Context) TairAiGatewayInstanceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TairAiGatewayInstanceTimeoutsOutput)
+}
+
+func (i TairAiGatewayInstanceTimeoutsArgs) ToTairAiGatewayInstanceTimeoutsPtrOutput() TairAiGatewayInstanceTimeoutsPtrOutput {
+	return i.ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i TairAiGatewayInstanceTimeoutsArgs) ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(ctx context.Context) TairAiGatewayInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TairAiGatewayInstanceTimeoutsOutput).ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// TairAiGatewayInstanceTimeoutsPtrInput is an input type that accepts TairAiGatewayInstanceTimeoutsArgs, TairAiGatewayInstanceTimeoutsPtr and TairAiGatewayInstanceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `TairAiGatewayInstanceTimeoutsPtrInput` via:
+//
+//	        TairAiGatewayInstanceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type TairAiGatewayInstanceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToTairAiGatewayInstanceTimeoutsPtrOutput() TairAiGatewayInstanceTimeoutsPtrOutput
+	ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(context.Context) TairAiGatewayInstanceTimeoutsPtrOutput
+}
+
+type tairAiGatewayInstanceTimeoutsPtrType TairAiGatewayInstanceTimeoutsArgs
+
+func TairAiGatewayInstanceTimeoutsPtr(v *TairAiGatewayInstanceTimeoutsArgs) TairAiGatewayInstanceTimeoutsPtrInput {
+	return (*tairAiGatewayInstanceTimeoutsPtrType)(v)
+}
+
+func (*tairAiGatewayInstanceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TairAiGatewayInstanceTimeouts)(nil)).Elem()
+}
+
+func (i *tairAiGatewayInstanceTimeoutsPtrType) ToTairAiGatewayInstanceTimeoutsPtrOutput() TairAiGatewayInstanceTimeoutsPtrOutput {
+	return i.ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *tairAiGatewayInstanceTimeoutsPtrType) ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(ctx context.Context) TairAiGatewayInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TairAiGatewayInstanceTimeoutsPtrOutput)
+}
+
+type TairAiGatewayInstanceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (TairAiGatewayInstanceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TairAiGatewayInstanceTimeouts)(nil)).Elem()
+}
+
+func (o TairAiGatewayInstanceTimeoutsOutput) ToTairAiGatewayInstanceTimeoutsOutput() TairAiGatewayInstanceTimeoutsOutput {
+	return o
+}
+
+func (o TairAiGatewayInstanceTimeoutsOutput) ToTairAiGatewayInstanceTimeoutsOutputWithContext(ctx context.Context) TairAiGatewayInstanceTimeoutsOutput {
+	return o
+}
+
+func (o TairAiGatewayInstanceTimeoutsOutput) ToTairAiGatewayInstanceTimeoutsPtrOutput() TairAiGatewayInstanceTimeoutsPtrOutput {
+	return o.ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o TairAiGatewayInstanceTimeoutsOutput) ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(ctx context.Context) TairAiGatewayInstanceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TairAiGatewayInstanceTimeouts) *TairAiGatewayInstanceTimeouts {
+		return &v
+	}).(TairAiGatewayInstanceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o TairAiGatewayInstanceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TairAiGatewayInstanceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o TairAiGatewayInstanceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TairAiGatewayInstanceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type TairAiGatewayInstanceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (TairAiGatewayInstanceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TairAiGatewayInstanceTimeouts)(nil)).Elem()
+}
+
+func (o TairAiGatewayInstanceTimeoutsPtrOutput) ToTairAiGatewayInstanceTimeoutsPtrOutput() TairAiGatewayInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o TairAiGatewayInstanceTimeoutsPtrOutput) ToTairAiGatewayInstanceTimeoutsPtrOutputWithContext(ctx context.Context) TairAiGatewayInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o TairAiGatewayInstanceTimeoutsPtrOutput) Elem() TairAiGatewayInstanceTimeoutsOutput {
+	return o.ApplyT(func(v *TairAiGatewayInstanceTimeouts) TairAiGatewayInstanceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret TairAiGatewayInstanceTimeouts
+		return ret
+	}).(TairAiGatewayInstanceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o TairAiGatewayInstanceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TairAiGatewayInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o TairAiGatewayInstanceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TairAiGatewayInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+type TairInstanceAdditionalBandwidth struct {
+	// The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+	Bandwidth *int `pulumi:"bandwidth"`
+	// The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on cluster and read/write splitting instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+	NodeId *string `pulumi:"nodeId"`
+}
+
+// TairInstanceAdditionalBandwidthInput is an input type that accepts TairInstanceAdditionalBandwidthArgs and TairInstanceAdditionalBandwidthOutput values.
+// You can construct a concrete instance of `TairInstanceAdditionalBandwidthInput` via:
+//
+//	TairInstanceAdditionalBandwidthArgs{...}
+type TairInstanceAdditionalBandwidthInput interface {
+	pulumi.Input
+
+	ToTairInstanceAdditionalBandwidthOutput() TairInstanceAdditionalBandwidthOutput
+	ToTairInstanceAdditionalBandwidthOutputWithContext(context.Context) TairInstanceAdditionalBandwidthOutput
+}
+
+type TairInstanceAdditionalBandwidthArgs struct {
+	// The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+	Bandwidth pulumi.IntPtrInput `pulumi:"bandwidth"`
+	// The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on cluster and read/write splitting instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
+}
+
+func (TairInstanceAdditionalBandwidthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TairInstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (i TairInstanceAdditionalBandwidthArgs) ToTairInstanceAdditionalBandwidthOutput() TairInstanceAdditionalBandwidthOutput {
+	return i.ToTairInstanceAdditionalBandwidthOutputWithContext(context.Background())
+}
+
+func (i TairInstanceAdditionalBandwidthArgs) ToTairInstanceAdditionalBandwidthOutputWithContext(ctx context.Context) TairInstanceAdditionalBandwidthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TairInstanceAdditionalBandwidthOutput)
+}
+
+// TairInstanceAdditionalBandwidthArrayInput is an input type that accepts TairInstanceAdditionalBandwidthArray and TairInstanceAdditionalBandwidthArrayOutput values.
+// You can construct a concrete instance of `TairInstanceAdditionalBandwidthArrayInput` via:
+//
+//	TairInstanceAdditionalBandwidthArray{ TairInstanceAdditionalBandwidthArgs{...} }
+type TairInstanceAdditionalBandwidthArrayInput interface {
+	pulumi.Input
+
+	ToTairInstanceAdditionalBandwidthArrayOutput() TairInstanceAdditionalBandwidthArrayOutput
+	ToTairInstanceAdditionalBandwidthArrayOutputWithContext(context.Context) TairInstanceAdditionalBandwidthArrayOutput
+}
+
+type TairInstanceAdditionalBandwidthArray []TairInstanceAdditionalBandwidthInput
+
+func (TairInstanceAdditionalBandwidthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TairInstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (i TairInstanceAdditionalBandwidthArray) ToTairInstanceAdditionalBandwidthArrayOutput() TairInstanceAdditionalBandwidthArrayOutput {
+	return i.ToTairInstanceAdditionalBandwidthArrayOutputWithContext(context.Background())
+}
+
+func (i TairInstanceAdditionalBandwidthArray) ToTairInstanceAdditionalBandwidthArrayOutputWithContext(ctx context.Context) TairInstanceAdditionalBandwidthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TairInstanceAdditionalBandwidthArrayOutput)
+}
+
+type TairInstanceAdditionalBandwidthOutput struct{ *pulumi.OutputState }
+
+func (TairInstanceAdditionalBandwidthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TairInstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (o TairInstanceAdditionalBandwidthOutput) ToTairInstanceAdditionalBandwidthOutput() TairInstanceAdditionalBandwidthOutput {
+	return o
+}
+
+func (o TairInstanceAdditionalBandwidthOutput) ToTairInstanceAdditionalBandwidthOutputWithContext(ctx context.Context) TairInstanceAdditionalBandwidthOutput {
+	return o
+}
+
+// The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+func (o TairInstanceAdditionalBandwidthOutput) Bandwidth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TairInstanceAdditionalBandwidth) *int { return v.Bandwidth }).(pulumi.IntPtrOutput)
+}
+
+// The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on cluster and read/write splitting instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+func (o TairInstanceAdditionalBandwidthOutput) NodeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TairInstanceAdditionalBandwidth) *string { return v.NodeId }).(pulumi.StringPtrOutput)
+}
+
+type TairInstanceAdditionalBandwidthArrayOutput struct{ *pulumi.OutputState }
+
+func (TairInstanceAdditionalBandwidthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TairInstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (o TairInstanceAdditionalBandwidthArrayOutput) ToTairInstanceAdditionalBandwidthArrayOutput() TairInstanceAdditionalBandwidthArrayOutput {
+	return o
+}
+
+func (o TairInstanceAdditionalBandwidthArrayOutput) ToTairInstanceAdditionalBandwidthArrayOutputWithContext(ctx context.Context) TairInstanceAdditionalBandwidthArrayOutput {
+	return o
+}
+
+func (o TairInstanceAdditionalBandwidthArrayOutput) Index(i pulumi.IntInput) TairInstanceAdditionalBandwidthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TairInstanceAdditionalBandwidth {
+		return vs[0].([]TairInstanceAdditionalBandwidth)[vs[1].(int)]
+	}).(TairInstanceAdditionalBandwidthOutput)
+}
+
 type GetGlobalSecurityIpGroupsGroup struct {
-	// The name of the IP whitelist template.
+	// (String) The name of the IP whitelist template.
 	GlobalIpGroupName string `pulumi:"globalIpGroupName"`
-	// The IP address in the whitelist template.
+	// (String) The IP address in the whitelist template.
 	GlobalIpList string `pulumi:"globalIpList"`
 	// The ID of the IP whitelist template.
 	GlobalSecurityGroupId string `pulumi:"globalSecurityGroupId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId string `pulumi:"regionId"`
 }
 
@@ -38,15 +300,15 @@ type GetGlobalSecurityIpGroupsGroupInput interface {
 }
 
 type GetGlobalSecurityIpGroupsGroupArgs struct {
-	// The name of the IP whitelist template.
+	// (String) The name of the IP whitelist template.
 	GlobalIpGroupName pulumi.StringInput `pulumi:"globalIpGroupName"`
-	// The IP address in the whitelist template.
+	// (String) The IP address in the whitelist template.
 	GlobalIpList pulumi.StringInput `pulumi:"globalIpList"`
 	// The ID of the IP whitelist template.
 	GlobalSecurityGroupId pulumi.StringInput `pulumi:"globalSecurityGroupId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
@@ -101,12 +363,12 @@ func (o GetGlobalSecurityIpGroupsGroupOutput) ToGetGlobalSecurityIpGroupsGroupOu
 	return o
 }
 
-// The name of the IP whitelist template.
+// (String) The name of the IP whitelist template.
 func (o GetGlobalSecurityIpGroupsGroupOutput) GlobalIpGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsGroup) string { return v.GlobalIpGroupName }).(pulumi.StringOutput)
 }
 
-// The IP address in the whitelist template.
+// (String) The IP address in the whitelist template.
 func (o GetGlobalSecurityIpGroupsGroupOutput) GlobalIpList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsGroup) string { return v.GlobalIpList }).(pulumi.StringOutput)
 }
@@ -116,12 +378,12 @@ func (o GetGlobalSecurityIpGroupsGroupOutput) GlobalSecurityGroupId() pulumi.Str
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsGroup) string { return v.GlobalSecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetGlobalSecurityIpGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o GetGlobalSecurityIpGroupsGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGlobalSecurityIpGroupsGroup) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -146,9 +408,208 @@ func (o GetGlobalSecurityIpGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetG
 	}).(GetGlobalSecurityIpGroupsGroupOutput)
 }
 
+type GetTairAiGatewayInstancesInstance struct {
+	// The billing method to filter instances. Valid values: `PrePaid`, `PostPaid`. The value is sent to the server as the `ChargeType` parameter and is also applied on the provider side.
+	ChargeType string `pulumi:"chargeType"`
+	// The creation time of the Tair AI gateway instance.
+	CreateTime string `pulumi:"createTime"`
+	// The ID of the Tair AI gateway instance.
+	InstanceId string `pulumi:"instanceId"`
+	// The name of the Tair AI gateway instance.
+	InstanceName string `pulumi:"instanceName"`
+	// The region ID of the Tair AI gateway instance.
+	RegionId string `pulumi:"regionId"`
+	// The resource group ID to filter instances. The list operation declares no server-side resource group filter, so this filter is applied on the provider side.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// The status to filter instances. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side.
+	Status string `pulumi:"status"`
+	// A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The list operation declares no server-side tag filter, so this filter is applied on the provider side.
+	Tags map[string]string `pulumi:"tags"`
+	// The vSwitch ID to filter instances. The value is sent to the server as the `VSwitchId` parameter and is also applied on the provider side.
+	VSwitchId string `pulumi:"vSwitchId"`
+	// The VPC ID to filter instances. The value is sent to the server as the `VpcId` parameter and is also applied on the provider side.
+	VpcId string `pulumi:"vpcId"`
+	// The zone ID to filter instances. The value is sent to the server as the `ZoneId` parameter and is also applied on the provider side.
+	ZoneId string `pulumi:"zoneId"`
+}
+
+// GetTairAiGatewayInstancesInstanceInput is an input type that accepts GetTairAiGatewayInstancesInstanceArgs and GetTairAiGatewayInstancesInstanceOutput values.
+// You can construct a concrete instance of `GetTairAiGatewayInstancesInstanceInput` via:
+//
+//	GetTairAiGatewayInstancesInstanceArgs{...}
+type GetTairAiGatewayInstancesInstanceInput interface {
+	pulumi.Input
+
+	ToGetTairAiGatewayInstancesInstanceOutput() GetTairAiGatewayInstancesInstanceOutput
+	ToGetTairAiGatewayInstancesInstanceOutputWithContext(context.Context) GetTairAiGatewayInstancesInstanceOutput
+}
+
+type GetTairAiGatewayInstancesInstanceArgs struct {
+	// The billing method to filter instances. Valid values: `PrePaid`, `PostPaid`. The value is sent to the server as the `ChargeType` parameter and is also applied on the provider side.
+	ChargeType pulumi.StringInput `pulumi:"chargeType"`
+	// The creation time of the Tair AI gateway instance.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// The ID of the Tair AI gateway instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// The name of the Tair AI gateway instance.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// The region ID of the Tair AI gateway instance.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// The resource group ID to filter instances. The list operation declares no server-side resource group filter, so this filter is applied on the provider side.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// The status to filter instances. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side.
+	Status pulumi.StringInput `pulumi:"status"`
+	// A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The list operation declares no server-side tag filter, so this filter is applied on the provider side.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// The vSwitch ID to filter instances. The value is sent to the server as the `VSwitchId` parameter and is also applied on the provider side.
+	VSwitchId pulumi.StringInput `pulumi:"vSwitchId"`
+	// The VPC ID to filter instances. The value is sent to the server as the `VpcId` parameter and is also applied on the provider side.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// The zone ID to filter instances. The value is sent to the server as the `ZoneId` parameter and is also applied on the provider side.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+}
+
+func (GetTairAiGatewayInstancesInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTairAiGatewayInstancesInstance)(nil)).Elem()
+}
+
+func (i GetTairAiGatewayInstancesInstanceArgs) ToGetTairAiGatewayInstancesInstanceOutput() GetTairAiGatewayInstancesInstanceOutput {
+	return i.ToGetTairAiGatewayInstancesInstanceOutputWithContext(context.Background())
+}
+
+func (i GetTairAiGatewayInstancesInstanceArgs) ToGetTairAiGatewayInstancesInstanceOutputWithContext(ctx context.Context) GetTairAiGatewayInstancesInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTairAiGatewayInstancesInstanceOutput)
+}
+
+// GetTairAiGatewayInstancesInstanceArrayInput is an input type that accepts GetTairAiGatewayInstancesInstanceArray and GetTairAiGatewayInstancesInstanceArrayOutput values.
+// You can construct a concrete instance of `GetTairAiGatewayInstancesInstanceArrayInput` via:
+//
+//	GetTairAiGatewayInstancesInstanceArray{ GetTairAiGatewayInstancesInstanceArgs{...} }
+type GetTairAiGatewayInstancesInstanceArrayInput interface {
+	pulumi.Input
+
+	ToGetTairAiGatewayInstancesInstanceArrayOutput() GetTairAiGatewayInstancesInstanceArrayOutput
+	ToGetTairAiGatewayInstancesInstanceArrayOutputWithContext(context.Context) GetTairAiGatewayInstancesInstanceArrayOutput
+}
+
+type GetTairAiGatewayInstancesInstanceArray []GetTairAiGatewayInstancesInstanceInput
+
+func (GetTairAiGatewayInstancesInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTairAiGatewayInstancesInstance)(nil)).Elem()
+}
+
+func (i GetTairAiGatewayInstancesInstanceArray) ToGetTairAiGatewayInstancesInstanceArrayOutput() GetTairAiGatewayInstancesInstanceArrayOutput {
+	return i.ToGetTairAiGatewayInstancesInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i GetTairAiGatewayInstancesInstanceArray) ToGetTairAiGatewayInstancesInstanceArrayOutputWithContext(ctx context.Context) GetTairAiGatewayInstancesInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTairAiGatewayInstancesInstanceArrayOutput)
+}
+
+type GetTairAiGatewayInstancesInstanceOutput struct{ *pulumi.OutputState }
+
+func (GetTairAiGatewayInstancesInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTairAiGatewayInstancesInstance)(nil)).Elem()
+}
+
+func (o GetTairAiGatewayInstancesInstanceOutput) ToGetTairAiGatewayInstancesInstanceOutput() GetTairAiGatewayInstancesInstanceOutput {
+	return o
+}
+
+func (o GetTairAiGatewayInstancesInstanceOutput) ToGetTairAiGatewayInstancesInstanceOutputWithContext(ctx context.Context) GetTairAiGatewayInstancesInstanceOutput {
+	return o
+}
+
+// The billing method to filter instances. Valid values: `PrePaid`, `PostPaid`. The value is sent to the server as the `ChargeType` parameter and is also applied on the provider side.
+func (o GetTairAiGatewayInstancesInstanceOutput) ChargeType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.ChargeType }).(pulumi.StringOutput)
+}
+
+// The creation time of the Tair AI gateway instance.
+func (o GetTairAiGatewayInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// The ID of the Tair AI gateway instance.
+func (o GetTairAiGatewayInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// The name of the Tair AI gateway instance.
+func (o GetTairAiGatewayInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
+}
+
+// The region ID of the Tair AI gateway instance.
+func (o GetTairAiGatewayInstancesInstanceOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// The resource group ID to filter instances. The list operation declares no server-side resource group filter, so this filter is applied on the provider side.
+func (o GetTairAiGatewayInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// The status to filter instances. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side.
+func (o GetTairAiGatewayInstancesInstanceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The list operation declares no server-side tag filter, so this filter is applied on the provider side.
+func (o GetTairAiGatewayInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// The vSwitch ID to filter instances. The value is sent to the server as the `VSwitchId` parameter and is also applied on the provider side.
+func (o GetTairAiGatewayInstancesInstanceOutput) VSwitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.VSwitchId }).(pulumi.StringOutput)
+}
+
+// The VPC ID to filter instances. The value is sent to the server as the `VpcId` parameter and is also applied on the provider side.
+func (o GetTairAiGatewayInstancesInstanceOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// The zone ID to filter instances. The value is sent to the server as the `ZoneId` parameter and is also applied on the provider side.
+func (o GetTairAiGatewayInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTairAiGatewayInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+type GetTairAiGatewayInstancesInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTairAiGatewayInstancesInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTairAiGatewayInstancesInstance)(nil)).Elem()
+}
+
+func (o GetTairAiGatewayInstancesInstanceArrayOutput) ToGetTairAiGatewayInstancesInstanceArrayOutput() GetTairAiGatewayInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetTairAiGatewayInstancesInstanceArrayOutput) ToGetTairAiGatewayInstancesInstanceArrayOutputWithContext(ctx context.Context) GetTairAiGatewayInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetTairAiGatewayInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetTairAiGatewayInstancesInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTairAiGatewayInstancesInstance {
+		return vs[0].([]GetTairAiGatewayInstancesInstance)[vs[1].(int)]
+	}).(GetTairAiGatewayInstancesInstanceOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*TairAiGatewayInstanceTimeoutsInput)(nil)).Elem(), TairAiGatewayInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TairAiGatewayInstanceTimeoutsPtrInput)(nil)).Elem(), TairAiGatewayInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TairInstanceAdditionalBandwidthInput)(nil)).Elem(), TairInstanceAdditionalBandwidthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TairInstanceAdditionalBandwidthArrayInput)(nil)).Elem(), TairInstanceAdditionalBandwidthArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGlobalSecurityIpGroupsGroupInput)(nil)).Elem(), GetGlobalSecurityIpGroupsGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGlobalSecurityIpGroupsGroupArrayInput)(nil)).Elem(), GetGlobalSecurityIpGroupsGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTairAiGatewayInstancesInstanceInput)(nil)).Elem(), GetTairAiGatewayInstancesInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTairAiGatewayInstancesInstanceArrayInput)(nil)).Elem(), GetTairAiGatewayInstancesInstanceArray{})
+	pulumi.RegisterOutputType(TairAiGatewayInstanceTimeoutsOutput{})
+	pulumi.RegisterOutputType(TairAiGatewayInstanceTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(TairInstanceAdditionalBandwidthOutput{})
+	pulumi.RegisterOutputType(TairInstanceAdditionalBandwidthArrayOutput{})
 	pulumi.RegisterOutputType(GetGlobalSecurityIpGroupsGroupOutput{})
 	pulumi.RegisterOutputType(GetGlobalSecurityIpGroupsGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetTairAiGatewayInstancesInstanceOutput{})
+	pulumi.RegisterOutputType(GetTairAiGatewayInstancesInstanceArrayOutput{})
 }

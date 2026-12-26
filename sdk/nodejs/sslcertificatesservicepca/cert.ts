@@ -154,7 +154,7 @@ export class Cert extends pulumi.CustomResource {
      */
     declare public readonly commonName: pulumi.Output<string | undefined>;
     /**
-     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      */
     declare public readonly countryCode: pulumi.Output<string | undefined>;
@@ -166,10 +166,12 @@ export class Cert extends pulumi.CustomResource {
      * Validity period of the client certificate, in days.
      *
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     *
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      *
      * > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     *
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      */
     declare public readonly days: pulumi.Output<number>;
@@ -197,7 +199,7 @@ export class Cert extends pulumi.CustomResource {
      */
     declare public readonly organization: pulumi.Output<string | undefined>;
     /**
-     * Department name. Default: Aliyun CDN.
+     * Department name. Default: `Aliyun` CDN.
      */
     declare public readonly organizationUnit: pulumi.Output<string | undefined>;
     /**
@@ -224,8 +226,9 @@ export class Cert extends pulumi.CustomResource {
      */
     declare public readonly state: pulumi.Output<string | undefined>;
     /**
-     * The status of the certificate. Valid values:
+     * The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     *
      * > **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      */
     declare public readonly status: pulumi.Output<string>;
@@ -359,7 +362,7 @@ export interface CertState {
      */
     commonName?: pulumi.Input<string | undefined>;
     /**
-     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      */
     countryCode?: pulumi.Input<string | undefined>;
@@ -371,10 +374,12 @@ export interface CertState {
      * Validity period of the client certificate, in days.
      *
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     *
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      *
      * > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     *
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      */
     days?: pulumi.Input<number | undefined>;
@@ -402,7 +407,7 @@ export interface CertState {
      */
     organization?: pulumi.Input<string | undefined>;
     /**
-     * Department name. Default: Aliyun CDN.
+     * Department name. Default: `Aliyun` CDN.
      */
     organizationUnit?: pulumi.Input<string | undefined>;
     /**
@@ -429,8 +434,9 @@ export interface CertState {
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * The status of the certificate. Valid values:
+     * The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     *
      * > **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      */
     status?: pulumi.Input<string | undefined>;
@@ -492,7 +498,7 @@ export interface CertArgs {
      */
     commonName?: pulumi.Input<string | undefined>;
     /**
-     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      */
     countryCode?: pulumi.Input<string | undefined>;
@@ -504,10 +510,12 @@ export interface CertArgs {
      * Validity period of the client certificate, in days.
      *
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     *
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      *
      * > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     *
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      */
     days?: pulumi.Input<number | undefined>;
@@ -535,7 +543,7 @@ export interface CertArgs {
      */
     organization?: pulumi.Input<string | undefined>;
     /**
-     * Department name. Default: Aliyun CDN.
+     * Department name. Default: `Aliyun` CDN.
      */
     organizationUnit?: pulumi.Input<string | undefined>;
     /**
@@ -562,8 +570,9 @@ export interface CertArgs {
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * The status of the certificate. Valid values:
+     * The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     *
      * > **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      */
     status?: pulumi.Input<string | undefined>;

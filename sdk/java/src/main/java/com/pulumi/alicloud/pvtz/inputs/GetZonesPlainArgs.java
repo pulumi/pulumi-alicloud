@@ -62,14 +62,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+     * The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
      * 
      */
     @Import(name="lang")
     private @Nullable String lang;
 
     /**
-     * @return The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+     * @return The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
      * 
      */
     public Optional<String> lang() {
@@ -247,7 +247,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param lang The language of the response. Default value: `en`. Valid values: `en`, `zh`.
+         * @param lang The language of the response. Default value: `en`. Valid values: `en`, `zh`, `jp`.
          * 
          * @return builder
          * 

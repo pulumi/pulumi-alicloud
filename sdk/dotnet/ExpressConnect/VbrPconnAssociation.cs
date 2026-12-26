@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.ExpressConnect
     public partial class VbrPconnAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+        /// (Computed, String) The circuit code provided by the operator for the physical connection.
         /// </summary>
         [Output("circuitCode")]
         public Output<string> CircuitCode { get; private set; } = null!;
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> PhysicalConnectionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> VbrId { get; private set; } = null!;
 
         /// <summary>
-        /// VLAN ID of the VBR. Valid values: **0 to 2999**.
+        /// VLAN ID of the VBR. Valid values: `0` to `2999`.
         /// 
         /// &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         /// </summary>
@@ -271,7 +271,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string> VbrId { get; set; } = null!;
 
         /// <summary>
-        /// VLAN ID of the VBR. Valid values: **0 to 2999**.
+        /// VLAN ID of the VBR. Valid values: `0` to `2999`.
         /// 
         /// &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         /// </summary>
@@ -287,7 +287,7 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class VbrPconnAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+        /// (Computed, String) The circuit code provided by the operator for the physical connection.
         /// </summary>
         [Input("circuitCode")]
         public Input<string>? CircuitCode { get; set; }
@@ -347,7 +347,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? PhysicalConnectionId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -359,7 +359,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? VbrId { get; set; }
 
         /// <summary>
-        /// VLAN ID of the VBR. Valid values: **0 to 2999**.
+        /// VLAN ID of the VBR. Valid values: `0` to `2999`.
         /// 
         /// &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         /// </summary>

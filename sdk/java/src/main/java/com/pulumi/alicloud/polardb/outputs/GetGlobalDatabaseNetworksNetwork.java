@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetGlobalDatabaseNetworksNetwork {
     /**
-     * @return The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String createTime;
@@ -23,12 +23,12 @@ public final class GetGlobalDatabaseNetworksNetwork {
      */
     private List<GetGlobalDatabaseNetworksNetworkDbCluster> dbClusters;
     /**
-     * @return The type of the database engine. Only MySQL is supported.
+     * @return (String) The type of the database engine. Only MySQL is supported.
      * 
      */
     private String dbType;
     /**
-     * @return The version number of the database engine. Only the 8.0 version is supported.
+     * @return (String) The version number of the database engine. Only the 8.0 version is supported.
      * 
      */
     private String dbVersion;
@@ -43,7 +43,12 @@ public final class GetGlobalDatabaseNetworksNetwork {
      */
     private String gdnId;
     /**
-     * @return The ID of the Global Database Network.
+     * @return (String, Available since v2.8.0) The version of the Global Database Network.
+     * 
+     */
+    private String gdnVersion;
+    /**
+     * @return (String) The ID of the Global Database Network.
      * 
      */
     private String id;
@@ -55,7 +60,7 @@ public final class GetGlobalDatabaseNetworksNetwork {
 
     private GetGlobalDatabaseNetworksNetwork() {}
     /**
-     * @return The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String createTime() {
@@ -69,14 +74,14 @@ public final class GetGlobalDatabaseNetworksNetwork {
         return this.dbClusters;
     }
     /**
-     * @return The type of the database engine. Only MySQL is supported.
+     * @return (String) The type of the database engine. Only MySQL is supported.
      * 
      */
     public String dbType() {
         return this.dbType;
     }
     /**
-     * @return The version number of the database engine. Only the 8.0 version is supported.
+     * @return (String) The version number of the database engine. Only the 8.0 version is supported.
      * 
      */
     public String dbVersion() {
@@ -97,7 +102,14 @@ public final class GetGlobalDatabaseNetworksNetwork {
         return this.gdnId;
     }
     /**
-     * @return The ID of the Global Database Network.
+     * @return (String, Available since v2.8.0) The version of the Global Database Network.
+     * 
+     */
+    public String gdnVersion() {
+        return this.gdnVersion;
+    }
+    /**
+     * @return (String) The ID of the Global Database Network.
      * 
      */
     public String id() {
@@ -126,6 +138,7 @@ public final class GetGlobalDatabaseNetworksNetwork {
         private String dbVersion;
         private String description;
         private String gdnId;
+        private String gdnVersion;
         private String id;
         private String status;
         public Builder() {}
@@ -137,6 +150,7 @@ public final class GetGlobalDatabaseNetworksNetwork {
     	      this.dbVersion = defaults.dbVersion;
     	      this.description = defaults.description;
     	      this.gdnId = defaults.gdnId;
+    	      this.gdnVersion = defaults.gdnVersion;
     	      this.id = defaults.id;
     	      this.status = defaults.status;
         }
@@ -193,6 +207,14 @@ public final class GetGlobalDatabaseNetworksNetwork {
             return this;
         }
         @CustomType.Setter
+        public Builder gdnVersion(String gdnVersion) {
+            if (gdnVersion == null) {
+              throw new MissingRequiredPropertyException("GetGlobalDatabaseNetworksNetwork", "gdnVersion");
+            }
+            this.gdnVersion = gdnVersion;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetGlobalDatabaseNetworksNetwork", "id");
@@ -216,6 +238,7 @@ public final class GetGlobalDatabaseNetworksNetwork {
             _resultValue.dbVersion = dbVersion;
             _resultValue.description = description;
             _resultValue.gdnId = gdnId;
+            _resultValue.gdnVersion = gdnVersion;
             _resultValue.id = id;
             _resultValue.status = status;
             return _resultValue;

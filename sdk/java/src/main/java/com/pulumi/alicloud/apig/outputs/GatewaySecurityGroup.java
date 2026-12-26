@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewaySecurityGroup {
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     private @Nullable String name;
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     private @Nullable String securityGroupId;
 
     private GatewaySecurityGroup() {}
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public Optional<String> securityGroupId() {

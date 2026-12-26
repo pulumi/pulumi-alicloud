@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class GetTemplateApplicationsApplicationAuditStatusVoResult
     {
         /// <summary>
-        /// Approval document quantity.
+        /// (Int) Approval document quantity.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+        /// (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
         /// </summary>
         public readonly string Status;
 

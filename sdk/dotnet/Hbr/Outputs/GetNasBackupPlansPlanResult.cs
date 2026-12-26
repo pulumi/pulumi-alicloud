@@ -14,60 +14,60 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetNasBackupPlansPlanResult
     {
         /// <summary>
-        /// Backup type. Valid values: `COMPLETE`.
+        /// (String) Backup type. Valid values: `COMPLETE`.
         /// </summary>
         public readonly string BackupType;
         /// <summary>
-        /// File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
+        /// (String) File System Creation Time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The creation time of the backup plan. UNIX time in seconds.
+        /// (String) The creation time of the backup plan. UNIX time in seconds.
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// Whether to be suspended. Valid values: `True`, `False`.
+        /// (Bool) Whether to be suspended. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool Disabled;
         /// <summary>
-        /// The File System ID of Nas.
+        /// The Nas fileSystem instance ID of the EcsBackupPlan used.
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The ID of Nas backup plan.
+        /// (String) The ID of Nas backup plan.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of Nas backup plan.
+        /// (String) The ID of Nas backup plan.
         /// </summary>
         public readonly string NasBackupPlanId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string NasBackupPlanName;
         /// <summary>
-        /// Options field of Nas backup plan.
+        /// (String) Options field of Nas backup plan.
         /// </summary>
         public readonly string Options;
         /// <summary>
-        /// List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
+        /// (List) List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
         /// </summary>
         public readonly ImmutableArray<string> Paths;
         /// <summary>
-        /// Backup retention days, the minimum is 1.
+        /// (String) Backup retention days, the minimum is 1.
         /// </summary>
         public readonly string Retention;
         /// <summary>
-        /// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-        /// * `startTime` Backup start time, UNIX time seconds.
+        /// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+        /// - `startTime` Backup start time, UNIX time seconds.
         /// </summary>
         public readonly string Schedule;
         /// <summary>
-        /// The update time of the backup plan. UNIX time in seconds.
+        /// (String) The update time of the backup plan. UNIX time in seconds.
         /// </summary>
         public readonly string UpdatedTime;
         /// <summary>
-        /// The ID of backup vault.
+        /// The backup vault ID of the NasBackupPlan used.
         /// </summary>
         public readonly string VaultId;
 

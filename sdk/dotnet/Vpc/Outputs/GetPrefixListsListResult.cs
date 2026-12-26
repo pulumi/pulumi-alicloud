@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetPrefixListsListResult
     {
         /// <summary>
-        /// The time when the prefix list was created.
+        /// (String) The time when the prefix list was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -22,23 +22,23 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPrefixListsListEntryResult> Entrys;
         /// <summary>
-        /// The ID of the Prefix List.
+        /// (String) The ID of the Prefix List.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IP version of the prefix list.
+        /// (String) The IP version of the prefix list.
         /// </summary>
         public readonly string IpVersion;
         /// <summary>
-        /// The maximum number of entries for CIDR address blocks in the prefix list.
+        /// (Int) The maximum number of entries for CIDR address blocks in the prefix list.
         /// </summary>
         public readonly int MaxEntries;
         /// <summary>
-        /// The description of the prefix list.
+        /// (String) The description of the prefix list.
         /// </summary>
         public readonly string PrefixListDescription;
         /// <summary>
-        /// The ID of the query Prefix List.
+        /// (String) The ID of the query Prefix List.
         /// </summary>
         public readonly string PrefixListId;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string PrefixListName;
         /// <summary>
-        /// The share type of the prefix list.
+        /// (String) The share type of the prefix list.
         /// </summary>
         public readonly string ShareType;
 

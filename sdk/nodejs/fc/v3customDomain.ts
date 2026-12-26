@@ -269,11 +269,11 @@ export class V3CustomDomain extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of your Alibaba Cloud account (primary account).
+     * (String) The ID of your Alibaba Cloud account (primary account).
      */
     declare public /*out*/ readonly accountId: pulumi.Output<string>;
     /**
-     * API version of Function Compute.
+     * (String) API version of Function Compute.
      */
     declare public /*out*/ readonly apiVersion: pulumi.Output<string>;
     /**
@@ -293,7 +293,7 @@ export class V3CustomDomain extends pulumi.CustomResource {
      */
     declare public readonly corsConfig: pulumi.Output<outputs.fc.V3CustomDomainCorsConfig | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -301,11 +301,11 @@ export class V3CustomDomain extends pulumi.CustomResource {
      */
     declare public readonly customDomainName: pulumi.Output<string>;
     /**
-     * The last time the custom domain name was Updated.
+     * (String) The last time the custom domain name was Updated.
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
-     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
      */
     declare public readonly protocol: pulumi.Output<string | undefined>;
     /**
@@ -313,7 +313,7 @@ export class V3CustomDomain extends pulumi.CustomResource {
      */
     declare public readonly routeConfig: pulumi.Output<outputs.fc.V3CustomDomainRouteConfig | undefined>;
     /**
-     * Number of subdomains.
+     * (String) Number of subdomains.
      */
     declare public /*out*/ readonly subdomainCount: pulumi.Output<string>;
     /**
@@ -379,11 +379,11 @@ export class V3CustomDomain extends pulumi.CustomResource {
  */
 export interface V3CustomDomainState {
     /**
-     * The ID of your Alibaba Cloud account (primary account).
+     * (String) The ID of your Alibaba Cloud account (primary account).
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * API version of Function Compute.
+     * (String) API version of Function Compute.
      */
     apiVersion?: pulumi.Input<string | undefined>;
     /**
@@ -403,7 +403,7 @@ export interface V3CustomDomainState {
      */
     corsConfig?: pulumi.Input<inputs.fc.V3CustomDomainCorsConfig | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -411,11 +411,11 @@ export interface V3CustomDomainState {
      */
     customDomainName?: pulumi.Input<string | undefined>;
     /**
-     * The last time the custom domain name was Updated.
+     * (String) The last time the custom domain name was Updated.
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**
-     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -423,7 +423,7 @@ export interface V3CustomDomainState {
      */
     routeConfig?: pulumi.Input<inputs.fc.V3CustomDomainRouteConfig | undefined>;
     /**
-     * Number of subdomains.
+     * (String) Number of subdomains.
      */
     subdomainCount?: pulumi.Input<string | undefined>;
     /**
@@ -461,7 +461,7 @@ export interface V3CustomDomainArgs {
      */
     customDomainName?: pulumi.Input<string | undefined>;
     /**
-     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
      */
     protocol?: pulumi.Input<string | undefined>;
     /**

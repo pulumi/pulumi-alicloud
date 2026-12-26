@@ -11,13 +11,29 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetQuotaAlarmsQuotaDimension {
+    /**
+     * @return The key of `quotaDimensions`.
+     * 
+     */
     private @Nullable String key;
+    /**
+     * @return The value of `quotaDimensions`.
+     * 
+     */
     private @Nullable String value;
 
     private GetQuotaAlarmsQuotaDimension() {}
+    /**
+     * @return The key of `quotaDimensions`.
+     * 
+     */
     public Optional<String> key() {
         return Optional.ofNullable(this.key);
     }
+    /**
+     * @return The value of `quotaDimensions`.
+     * 
+     */
     public Optional<String> value() {
         return Optional.ofNullable(this.value);
     }

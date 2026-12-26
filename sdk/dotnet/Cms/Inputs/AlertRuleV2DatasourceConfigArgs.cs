@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
     public sealed class AlertRuleV2DatasourceConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+        /// The Prometheus instance ID. Required when `Type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
@@ -31,19 +31,37 @@ namespace Pulumi.AliCloud.Cms.Inputs
         public Input<string>? LegacyType { get; set; }
 
         /// <summary>
-        /// The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+        /// The cloud service category. Used by Cloud Monitoring data sources.
         /// </summary>
         [Input("productCategory")]
         public Input<string>? ProductCategory { get; set; }
 
         /// <summary>
-        /// The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+        /// SLS project name. Required when `type = "SLS"`; all stores share this project.
+        /// </summary>
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The region ID. By default, the value is the same as the region where the rule resides.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
+        [Input("stores")]
+        private InputList<Inputs.AlertRuleV2DatasourceConfigStoreArgs>? _stores;
+
         /// <summary>
-        /// The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+        /// Ordered SLS store list. At least one entry is required for SLS, and each entry requires `Store` and `StoreType`. See `Stores` below.
+        /// </summary>
+        public InputList<Inputs.AlertRuleV2DatasourceConfigStoreArgs> Stores
+        {
+            get => _stores ?? (_stores = new InputList<Inputs.AlertRuleV2DatasourceConfigStoreArgs>());
+            set => _stores = value;
+        }
+
+        /// <summary>
+        /// The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

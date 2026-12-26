@@ -90,7 +90,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultSecurityGroup = new SecurityGroup("defaultSecurityGroup", SecurityGroupArgs.builder()
- *             .name(myName)
+ *             .securityGroupName(myName)
  *             .vpcId(defaultNetwork.id())
  *             .build());
  * 
@@ -113,6 +113,7 @@ import javax.annotation.Nullable;
  *             .lifecycleTransition("SCALE_OUT")
  *             .heartbeatTimeout(400)
  *             .notificationMetadata("example")
+ *             .status("Active")
  *             .build());
  * 
  *     }
@@ -139,42 +140,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ess/lifecycleHook:LifecycleHook")
 public class LifecycleHook extends com.pulumi.resources.CustomResource {
     /**
-     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
      * 
      */
     @Export(name="defaultResult", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> defaultResult;
 
     /**
-     * @return Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+     * @return Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
      * 
      */
     public Output<Optional<String>> defaultResult() {
         return Codegen.optional(this.defaultResult);
     }
     /**
-     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
      * 
      */
     @Export(name="heartbeatTimeout", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> heartbeatTimeout;
 
     /**
-     * @return Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+     * @return Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
      * 
      */
     public Output<Optional<Integer>> heartbeatTimeout() {
         return Codegen.optional(this.heartbeatTimeout);
     }
     /**
-     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+     * The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+     * 
+     */
+    @Export(name="lifecycleHookName", refs={String.class}, tree="[0]")
+    private Output<String> lifecycleHookName;
+
+    /**
+     * @return The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+     * 
+     */
+    public Output<String> lifecycleHookName() {
+        return this.lifecycleHookName;
+    }
+    /**
+     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
      * 
      */
     @Export(name="lifecycleTransition", refs={String.class}, tree="[0]")
     private Output<String> lifecycleTransition;
 
     /**
-     * @return Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+     * @return Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
      * 
      */
     public Output<String> lifecycleTransition() {
@@ -235,6 +250,20 @@ public class LifecycleHook extends com.pulumi.resources.CustomResource {
      */
     public Output<String> scalingGroupId() {
         return this.scalingGroupId;
+    }
+    /**
+     * The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+     * 
+     */
+    @Export(name="status", refs={String.class}, tree="[0]")
+    private Output<String> status;
+
+    /**
+     * @return The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+     * 
+     */
+    public Output<String> status() {
+        return this.status;
     }
 
     /**

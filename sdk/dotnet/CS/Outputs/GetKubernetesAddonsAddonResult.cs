@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesAddonsAddonResult
     {
         /// <summary>
-        /// The current custom configuration of the addon. **Note:** Available in v1.166.0+
+        /// (String, Available since v1.166.0) The current custom configuration of the addon.
         /// </summary>
         public readonly string CurrentConfig;
         /// <summary>
-        /// The current version of addon, if this field is an empty string, it means that the addon is not installed.
+        /// (String) The current version of addon, if this field is an empty string, it means that the addon is not installed.
         /// </summary>
         public readonly string CurrentVersion;
         /// <summary>
-        /// The name of addon.
+        /// (String) The name of addon.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The next version of this addon can be upgraded to.
+        /// (String) The next version of this addon can be upgraded to.
         /// </summary>
         public readonly string NextVersion;
         /// <summary>
-        /// Whether the addon is a system addon.
+        /// (Bool) Whether the addon is a system addon.
         /// </summary>
         public readonly bool Required;
         /// <summary>
-        /// (Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
+        /// (Set, Available since v1.274.0) A set of actions supported by the addon, such as `Install`, `Upgrade`, `Modify`, `Uninstall`.
         /// </summary>
         public readonly ImmutableArray<string> SupportedActions;
 

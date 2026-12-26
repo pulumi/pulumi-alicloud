@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Bastionhost Users of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *
@@ -79,7 +79,7 @@ export interface GetUsersArgs {
      */
     outputFile?: string;
     /**
-     * Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
+     * Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
      */
     source?: string;
     /**
@@ -87,7 +87,7 @@ export interface GetUsersArgs {
      */
     sourceUserId?: string;
     /**
-     * The status of the resource. Valid values: `Frozen`, `Normal`.
+     * The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
      */
     status?: string;
     /**
@@ -100,27 +100,54 @@ export interface GetUsersArgs {
  * A collection of values returned by getUsers.
  */
 export interface GetUsersResult {
+    /**
+     * (String) Specify the New Created the User's Display Name. Supports up to 128 Characters.
+     */
     readonly displayName?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) You Want to Query the User the Bastion Host ID of.
+     */
     readonly instanceId: string;
+    /**
+     * (String) Specify the New of the User That Created a Different Mobile Phone Number from Your.
+     */
     readonly mobile?: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of User names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User.
+     */
     readonly source?: string;
+    /**
+     * (String) Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
+     */
     readonly sourceUserId?: string;
+    /**
+     * (String) The status of the resource.
+     */
     readonly status?: string;
+    /**
+     * (String) Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
+     */
     readonly userName?: string;
+    /**
+     * A list of Bastionhost Users.
+     */
     readonly users: outputs.bastionhost.GetUsersUser[];
 }
 /**
  * This data source provides the Bastionhost Users of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *
@@ -190,7 +217,7 @@ export interface GetUsersOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Specify the New of the User That Created the Source. Valid Values: Local: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
+     * Specify the New of the User That Created the Source. Valid Values: `Local`: Local User RAM: Ram User. Valid values: `Local`, `Ram`.
      */
     source?: pulumi.Input<string | undefined>;
     /**
@@ -198,7 +225,7 @@ export interface GetUsersOutputArgs {
      */
     sourceUserId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `Frozen`, `Normal`.
+     * The status of the resource. Valid values: `Expired`, `Frozen`, `Normal`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

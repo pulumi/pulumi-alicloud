@@ -24,7 +24,7 @@ public final class JobRestoreStrategy {
      */
     private @Nullable Integer jobStartTimeInMs;
     /**
-     * @return Restore type
+     * @return Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
      * 
      */
     private @Nullable String kind;
@@ -50,7 +50,7 @@ public final class JobRestoreStrategy {
         return Optional.ofNullable(this.jobStartTimeInMs);
     }
     /**
-     * @return Restore type
+     * @return Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
      * 
      */
     public Optional<String> kind() {

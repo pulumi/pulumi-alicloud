@@ -76,13 +76,13 @@ namespace Pulumi.AliCloud.Nas
         public Output<string?> AutoSnapshotPolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The file system type.
+        /// The file system type. Valid values: `Extreme`.
         /// </summary>
         [Output("fileSystemType")]
         public Output<string> FileSystemType { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<int> RetentionDays { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the automatic snapshot policy.
+        /// (String) The status of the automatic snapshot policy.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? AutoSnapshotPolicyName { get; set; }
 
         /// <summary>
-        /// The file system type.
+        /// The file system type. Valid values: `Extreme`.
         /// </summary>
         [Input("fileSystemType")]
         public Input<string>? FileSystemType { get; set; }
@@ -232,13 +232,13 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? AutoSnapshotPolicyName { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The file system type.
+        /// The file system type. Valid values: `Extreme`.
         /// </summary>
         [Input("fileSystemType")]
         public Input<string>? FileSystemType { get; set; }
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<int>? RetentionDays { get; set; }
 
         /// <summary>
-        /// The status of the automatic snapshot policy.
+        /// (String) The status of the automatic snapshot policy.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

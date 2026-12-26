@@ -66,7 +66,7 @@ class GetGroupsResult:
     @pulumi.getter(name="desktopGroupId")
     def desktop_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the desktop group.
+        (String) The ID of the desktop group.
         """
         return pulumi.get(self, "desktop_group_id")
 
@@ -74,7 +74,7 @@ class GetGroupsResult:
     @pulumi.getter(name="desktopGroupName")
     def desktop_group_name(self) -> Optional[_builtins.str]:
         """
-        The name of the desktop group.
+        (String) The name of the desktop group.
         """
         return pulumi.get(self, "desktop_group_name")
 
@@ -87,7 +87,7 @@ class GetGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetGroupsGroupResult']:
         """
-        A list of Desktop Group Entries. Each element contains the following attributes:
+        A list of Desktop Group Entries.
         """
         return pulumi.get(self, "groups")
 
@@ -103,7 +103,7 @@ class GetGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Desktop Group IDs.
+        (List) A list of Desktop Group IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -116,7 +116,7 @@ class GetGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Desktop Groups.
+        (List) A list of name of Desktop Groups.
         """
         return pulumi.get(self, "names")
 
@@ -124,7 +124,7 @@ class GetGroupsResult:
     @pulumi.getter(name="officeSiteId")
     def office_site_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the office network.
+        (String) The ID of the office network.
         """
         return pulumi.get(self, "office_site_id")
 

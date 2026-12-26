@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCommonBandwidthPackagesResult {
     /**
-     * @return The name of bandwidth package.
+     * @return (String) The name of bandwidth package.
      * 
      */
     private @Nullable String bandwidthPackageName;
@@ -27,37 +27,37 @@ public final class GetCommonBandwidthPackagesResult {
      */
     private String id;
     /**
-     * @return (Optional) A list of Common Bandwidth Packages IDs.
+     * @return (Optional, List) A list of Common Bandwidth Packages IDs.
      * 
      */
     private List<String> ids;
     private @Nullable Boolean includeReservationData;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Common Bandwidth Packages names.
+     * @return (List) A list of Common Bandwidth Packages names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Common Bandwidth Packages. Each element contains the following attributes:
+     * @return A list of Common Bandwidth Packages.
      * 
      */
     private List<GetCommonBandwidthPackagesPackage> packages;
     /**
-     * @return The Id of resource group which the common bandwidth package belongs.
+     * @return (String) The Id of resource group which the common bandwidth package belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return Status of the Common Bandwidth Package.
+     * @return (String) Status of the Common Bandwidth Package.
      * 
      */
     private @Nullable String status;
 
     private GetCommonBandwidthPackagesResult() {}
     /**
-     * @return The name of bandwidth package.
+     * @return (String) The name of bandwidth package.
      * 
      */
     public Optional<String> bandwidthPackageName() {
@@ -74,7 +74,7 @@ public final class GetCommonBandwidthPackagesResult {
         return this.id;
     }
     /**
-     * @return (Optional) A list of Common Bandwidth Packages IDs.
+     * @return (Optional, List) A list of Common Bandwidth Packages IDs.
      * 
      */
     public List<String> ids() {
@@ -87,7 +87,7 @@ public final class GetCommonBandwidthPackagesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Common Bandwidth Packages names.
+     * @return (List) A list of Common Bandwidth Packages names.
      * 
      */
     public List<String> names() {
@@ -97,21 +97,21 @@ public final class GetCommonBandwidthPackagesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Common Bandwidth Packages. Each element contains the following attributes:
+     * @return A list of Common Bandwidth Packages.
      * 
      */
     public List<GetCommonBandwidthPackagesPackage> packages() {
         return this.packages;
     }
     /**
-     * @return The Id of resource group which the common bandwidth package belongs.
+     * @return (String) The Id of resource group which the common bandwidth package belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Status of the Common Bandwidth Package.
+     * @return (String) Status of the Common Bandwidth Package.
      * 
      */
     public Optional<String> status() {

@@ -99,14 +99,14 @@ public class KvNamespace extends com.pulumi.resources.CustomResource {
         return this.kvNamespace;
     }
     /**
-     * The status of the namespace.
+     * (String) The status of the namespace.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the namespace.
+     * @return (String) The status of the namespace.
      * 
      */
     public Output<String> status() {

@@ -107,7 +107,7 @@ class GetImagesResult:
     @pulumi.getter
     def architecture(self) -> Optional[_builtins.str]:
         """
-        The platform type of the image system: i386 or x86_64.
+        (String) The platform type of the image system: i386 or `x86_64`.
         """
         return pulumi.get(self, "architecture")
 
@@ -128,7 +128,7 @@ class GetImagesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of image IDs.
+        (List) A list of image IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -140,6 +140,9 @@ class GetImagesResult:
     @_builtins.property
     @pulumi.getter(name="imageId")
     def image_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the image.
+        """
         return pulumi.get(self, "image_id")
 
     @_builtins.property
@@ -156,7 +159,7 @@ class GetImagesResult:
     @pulumi.getter
     def images(self) -> Sequence['outputs.GetImagesImageResult']:
         """
-        A `disk_device_mappings` block as defined below. A list of images.
+        A list of images.
         """
         return pulumi.get(self, "images")
 
@@ -173,6 +176,9 @@ class GetImagesResult:
     @_builtins.property
     @pulumi.getter(name="isSupportIoOptimized")
     def is_support_io_optimized(self) -> Optional[_builtins.bool]:
+        """
+        (Bool) Whether the image can be used on I/O optimized instances.
+        """
         return pulumi.get(self, "is_support_io_optimized")
 
     @_builtins.property
@@ -188,6 +194,9 @@ class GetImagesResult:
     @_builtins.property
     @pulumi.getter(name="osType")
     def os_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The type of the operating system.
+        """
         return pulumi.get(self, "os_type")
 
     @_builtins.property
@@ -209,7 +218,7 @@ class GetImagesResult:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> Optional[_builtins.str]:
         """
-        The snapshot ID.
+        (String) The snapshot ID.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -217,18 +226,24 @@ class GetImagesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
+        (String) The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        (Optional, Map) A map of tags assigned to the image.
+        """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter
     def usage(self) -> Optional[_builtins.str]:
+        """
+        (String) The usage of the image.
+        """
         return pulumi.get(self, "usage")
 
 
@@ -288,6 +303,8 @@ def get_images(action_type: Optional[_builtins.str] = None,
     This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
     other public images and the ones available on the image market.
 
+    > **NOTE:** Available since v0.1.0
+
     ## Example Usage
 
     ```python
@@ -300,9 +317,10 @@ def get_images(action_type: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str action_type: The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+    :param _builtins.str action_type: The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
            - `CreateEcs`: instance creation.
-           - `ChangeOS`: replacement of the system disk or operating system.
+           
+           > **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `action_type` to filter images for system disk or operating system replacement in the current Provider.
     :param _builtins.str architecture: The image architecture. Valid values: `i386`, `x86_64`, `arm64`.
     :param _builtins.bool dry_run: Specifies whether the image is running on an ECS instance. Default value: `false`. Valid values:
     :param _builtins.str image_family: The name of the image family. You can set this parameter to query images of the specified image family. This parameter is empty by default.
@@ -312,11 +330,11 @@ def get_images(action_type: Optional[_builtins.str] = None,
     :param _builtins.str instance_type: The instance type for which the image can be used.
     :param _builtins.bool is_support_cloud_init: Specifies whether the image supports cloud-init.
     :param _builtins.bool is_support_io_optimized: Specifies whether the image can be used on I/O optimized instances.
-    :param _builtins.bool most_recent: If more than one result are returned, select the most recent one.
-    :param _builtins.str name_regex: A regex string to filter resulting images by name.
+    :param _builtins.bool most_recent: If more than one result are returned, select the most recent one. Default Value: `false`.
+    :param _builtins.str name_regex: A regex string to filter resulting images by name. At least one of `name_regex`, `owners` and `image_owner_id` must be specified.
     :param _builtins.str os_type: The operating system type of the image. Valid values: `windows` and `linux`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str owners: Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+    :param _builtins.str owners: Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
     :param _builtins.str resource_group_id: The ID of the resource group to which the custom image belongs.
     :param _builtins.str snapshot_id: The ID of the snapshot used to create the custom image.
     :param _builtins.str status: The status of the image. The following values are available, Separate multiple parameter values by using commas (,). Default value: `Available`. Valid values:
@@ -402,6 +420,8 @@ def get_images_output(action_type: pulumi.Input[Optional[_builtins.str]] = None,
     This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
     other public images and the ones available on the image market.
 
+    > **NOTE:** Available since v0.1.0
+
     ## Example Usage
 
     ```python
@@ -414,9 +434,10 @@ def get_images_output(action_type: pulumi.Input[Optional[_builtins.str]] = None,
     ```
 
 
-    :param _builtins.str action_type: The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+    :param _builtins.str action_type: The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
            - `CreateEcs`: instance creation.
-           - `ChangeOS`: replacement of the system disk or operating system.
+           
+           > **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `action_type` to filter images for system disk or operating system replacement in the current Provider.
     :param _builtins.str architecture: The image architecture. Valid values: `i386`, `x86_64`, `arm64`.
     :param _builtins.bool dry_run: Specifies whether the image is running on an ECS instance. Default value: `false`. Valid values:
     :param _builtins.str image_family: The name of the image family. You can set this parameter to query images of the specified image family. This parameter is empty by default.
@@ -426,11 +447,11 @@ def get_images_output(action_type: pulumi.Input[Optional[_builtins.str]] = None,
     :param _builtins.str instance_type: The instance type for which the image can be used.
     :param _builtins.bool is_support_cloud_init: Specifies whether the image supports cloud-init.
     :param _builtins.bool is_support_io_optimized: Specifies whether the image can be used on I/O optimized instances.
-    :param _builtins.bool most_recent: If more than one result are returned, select the most recent one.
-    :param _builtins.str name_regex: A regex string to filter resulting images by name.
+    :param _builtins.bool most_recent: If more than one result are returned, select the most recent one. Default Value: `false`.
+    :param _builtins.str name_regex: A regex string to filter resulting images by name. At least one of `name_regex`, `owners` and `image_owner_id` must be specified.
     :param _builtins.str os_type: The operating system type of the image. Valid values: `windows` and `linux`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str owners: Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+    :param _builtins.str owners: Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
     :param _builtins.str resource_group_id: The ID of the resource group to which the custom image belongs.
     :param _builtins.str snapshot_id: The ID of the snapshot used to create the custom image.
     :param _builtins.str status: The status of the image. The following values are available, Separate multiple parameter values by using commas (,). Default value: `Available`. Valid values:

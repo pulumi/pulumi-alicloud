@@ -180,11 +180,11 @@ export class FlowPipeline extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The pipeline definition. For more information, see the sample pipeline definition).
+     * The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      */
     declare public readonly manifest: pulumi.Output<string>;
     /**
@@ -230,11 +230,11 @@ export class FlowPipeline extends pulumi.CustomResource {
  */
 export interface FlowPipelineState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The pipeline definition. For more information, see the sample pipeline definition).
+     * The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      */
     manifest?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +248,7 @@ export interface FlowPipelineState {
  */
 export interface FlowPipelineArgs {
     /**
-     * The pipeline definition. For more information, see the sample pipeline definition).
+     * The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      */
     manifest: pulumi.Input<string>;
     /**

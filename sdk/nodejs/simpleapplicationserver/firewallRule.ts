@@ -89,7 +89,7 @@ export class FirewallRule extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the firewall rule.
+     * (String) The ID of the firewall rule.
      */
     declare public /*out*/ readonly firewallRuleId: pulumi.Output<string>;
     /**
@@ -154,7 +154,7 @@ export class FirewallRule extends pulumi.CustomResource {
  */
 export interface FirewallRuleState {
     /**
-     * The ID of the firewall rule.
+     * (String) The ID of the firewall rule.
      */
     firewallRuleId?: pulumi.Input<string | undefined>;
     /**

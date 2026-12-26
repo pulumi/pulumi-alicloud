@@ -16,62 +16,62 @@ import java.util.Objects;
 @CustomType
 public final class GetAutoSnapshotPoliciesPolicy {
     /**
-     * @return The association type between the automatic snapshot policy and target resources.
+     * @return (String) The association type between the automatic snapshot policy and target resources.
      * 
      */
     private String associationType;
     /**
-     * @return The ID of the Auto Snapshot Policy.
+     * @return (String) The ID of the Auto Snapshot Policy.
      * 
      */
     private String autoSnapshotPolicyId;
     /**
-     * @return The name of the automatic snapshot policy.
+     * @return (String) The name of the automatic snapshot policy.
      * 
      */
     private String autoSnapshotPolicyName;
     /**
-     * @return The retention period of the snapshot copied across regions.
+     * @return (Int) The retention period of the snapshot copied across regions.
      * 
      */
     private Integer copiedSnapshotsRetentionDays;
     /**
-     * @return The time when the automatic snapshot policy was created.
+     * @return (String) The time when the automatic snapshot policy was created.
      * 
      */
     private String createTime;
     /**
-     * @return The number of disks to which the automatic snapshot policy is applied.
+     * @return (Int) The number of disks to which the automatic snapshot policy is applied.
      * 
      */
     private Integer diskNums;
     /**
-     * @return Specifies whether to enable the system to automatically copy snapshots across regions.
+     * @return (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
      * 
      */
     private Boolean enableCrossRegionCopy;
     /**
-     * @return The ID of the Auto Snapshot Policy.
+     * @return (String) The ID of the Auto Snapshot Policy.
      * 
      */
     private String id;
     /**
-     * @return The total number of records.
+     * @return (Int) The total number of records.
      * 
      */
     private Integer recordTotal;
     /**
-     * @return The region ID of the automatic snapshot policy.
+     * @return (String) The region ID of the automatic snapshot policy.
      * 
      */
     private String regionId;
     /**
-     * @return The automatic snapshot repetition dates.
+     * @return (List) The automatic snapshot repetition dates.
      * 
      */
     private List<String> repeatWeekdays;
     /**
-     * @return The snapshot retention time, and the unit of measurement is day.
+     * @return (Int) The snapshot retention time, and the unit of measurement is day.
      * 
      */
     private Integer retentionDays;
@@ -86,106 +86,106 @@ public final class GetAutoSnapshotPoliciesPolicy {
      */
     private Map<String,String> tags;
     /**
-     * @return The destination region to which the snapshot is copied.
+     * @return (List) The destination region to which the snapshot is copied.
      * 
      */
     private List<String> targetCopyRegions;
     /**
-     * @return The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
+     * @return The tags used to associate the automatic snapshot policy with ECS instances.
      * 
      */
     private List<GetAutoSnapshotPoliciesPolicyTargetTag> targetTags;
     /**
-     * @return The automatic snapshot creation schedule, and the unit of measurement is hour.
+     * @return (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
      * 
      */
     private List<String> timePoints;
     /**
-     * @return The number of extended volumes on which this policy is enabled.
+     * @return (Int) The number of extended volumes on which this policy is enabled.
      * 
      */
     private Integer volumeNums;
 
     private GetAutoSnapshotPoliciesPolicy() {}
     /**
-     * @return The association type between the automatic snapshot policy and target resources.
+     * @return (String) The association type between the automatic snapshot policy and target resources.
      * 
      */
     public String associationType() {
         return this.associationType;
     }
     /**
-     * @return The ID of the Auto Snapshot Policy.
+     * @return (String) The ID of the Auto Snapshot Policy.
      * 
      */
     public String autoSnapshotPolicyId() {
         return this.autoSnapshotPolicyId;
     }
     /**
-     * @return The name of the automatic snapshot policy.
+     * @return (String) The name of the automatic snapshot policy.
      * 
      */
     public String autoSnapshotPolicyName() {
         return this.autoSnapshotPolicyName;
     }
     /**
-     * @return The retention period of the snapshot copied across regions.
+     * @return (Int) The retention period of the snapshot copied across regions.
      * 
      */
     public Integer copiedSnapshotsRetentionDays() {
         return this.copiedSnapshotsRetentionDays;
     }
     /**
-     * @return The time when the automatic snapshot policy was created.
+     * @return (String) The time when the automatic snapshot policy was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The number of disks to which the automatic snapshot policy is applied.
+     * @return (Int) The number of disks to which the automatic snapshot policy is applied.
      * 
      */
     public Integer diskNums() {
         return this.diskNums;
     }
     /**
-     * @return Specifies whether to enable the system to automatically copy snapshots across regions.
+     * @return (Bool) Specifies whether to enable the system to automatically copy snapshots across regions.
      * 
      */
     public Boolean enableCrossRegionCopy() {
         return this.enableCrossRegionCopy;
     }
     /**
-     * @return The ID of the Auto Snapshot Policy.
+     * @return (String) The ID of the Auto Snapshot Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The total number of records.
+     * @return (Int) The total number of records.
      * 
      */
     public Integer recordTotal() {
         return this.recordTotal;
     }
     /**
-     * @return The region ID of the automatic snapshot policy.
+     * @return (String) The region ID of the automatic snapshot policy.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The automatic snapshot repetition dates.
+     * @return (List) The automatic snapshot repetition dates.
      * 
      */
     public List<String> repeatWeekdays() {
         return this.repeatWeekdays;
     }
     /**
-     * @return The snapshot retention time, and the unit of measurement is day.
+     * @return (Int) The snapshot retention time, and the unit of measurement is day.
      * 
      */
     public Integer retentionDays() {
@@ -206,28 +206,28 @@ public final class GetAutoSnapshotPoliciesPolicy {
         return this.tags;
     }
     /**
-     * @return The destination region to which the snapshot is copied.
+     * @return (List) The destination region to which the snapshot is copied.
      * 
      */
     public List<String> targetCopyRegions() {
         return this.targetCopyRegions;
     }
     /**
-     * @return The tags used to associate the automatic snapshot policy with ECS instances. Each element contains the following attributes:
+     * @return The tags used to associate the automatic snapshot policy with ECS instances.
      * 
      */
     public List<GetAutoSnapshotPoliciesPolicyTargetTag> targetTags() {
         return this.targetTags;
     }
     /**
-     * @return The automatic snapshot creation schedule, and the unit of measurement is hour.
+     * @return (List) The automatic snapshot creation schedule, and the unit of measurement is hour.
      * 
      */
     public List<String> timePoints() {
         return this.timePoints;
     }
     /**
-     * @return The number of extended volumes on which this policy is enabled.
+     * @return (Int) The number of extended volumes on which this policy is enabled.
      * 
      */
     public Integer volumeNums() {

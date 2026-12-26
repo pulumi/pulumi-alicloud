@@ -17,14 +17,14 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
     public static final GatewayVpnAttachmentIkeConfigArgs Empty = new GatewayVpnAttachmentIkeConfigArgs();
 
     /**
-     * The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+     * The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
      * 
      */
     @Import(name="ikeAuthAlg")
     private @Nullable Output<String> ikeAuthAlg;
 
     /**
-     * @return The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+     * @return The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
      * 
      */
     public Optional<Output<String>> ikeAuthAlg() {
@@ -32,14 +32,14 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
     }
 
     /**
-     * The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+     * The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
      * 
      */
     @Import(name="ikeEncAlg")
     private @Nullable Output<String> ikeEncAlg;
 
     /**
-     * @return The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+     * @return The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
      * 
      */
     public Optional<Output<String>> ikeEncAlg() {
@@ -47,14 +47,14 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
     }
 
     /**
-     * The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+     * The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
      * 
      */
     @Import(name="ikeLifetime")
     private @Nullable Output<Integer> ikeLifetime;
 
     /**
-     * @return The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+     * @return The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
      * 
      */
     public Optional<Output<Integer>> ikeLifetime() {
@@ -62,14 +62,14 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
     }
 
     /**
-     * IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+     * IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
      * 
      */
     @Import(name="ikeMode")
     private @Nullable Output<String> ikeMode;
 
     /**
-     * @return IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+     * @return IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
      * 
      */
     public Optional<Output<String>> ikeMode() {
@@ -77,14 +77,14 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
     }
 
     /**
-     * The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+     * The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
      * 
      */
     @Import(name="ikePfs")
     private @Nullable Output<String> ikePfs;
 
     /**
-     * @return The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+     * @return The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
      * 
      */
     public Optional<Output<String>> ikePfs() {
@@ -92,14 +92,14 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
     }
 
     /**
-     * The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+     * The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
      * 
      */
     @Import(name="ikeVersion")
     private @Nullable Output<String> ikeVersion;
 
     /**
-     * @return The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+     * @return The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
      * 
      */
     public Optional<Output<String>> ikeVersion() {
@@ -188,7 +188,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeAuthAlg The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+         * @param ikeAuthAlg The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeAuthAlg The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+         * @param ikeAuthAlg The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeEncAlg The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+         * @param ikeEncAlg The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeEncAlg The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+         * @param ikeEncAlg The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeLifetime The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+         * @param ikeLifetime The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeLifetime The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+         * @param ikeLifetime The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeMode IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+         * @param ikeMode IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeMode IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+         * @param ikeMode IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikePfs The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+         * @param ikePfs The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikePfs The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+         * @param ikePfs The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeVersion The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+         * @param ikeVersion The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class GatewayVpnAttachmentIkeConfigArgs extends com.pulumi.resource
         }
 
         /**
-         * @param ikeVersion The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+         * @param ikeVersion The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
          * 
          * @return builder
          * 

@@ -74,6 +74,7 @@ public final class MultiAccountDeliveryChannelResourceChangeDeliveryArgs extends
      * The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - SLS
      * 
      */
@@ -84,6 +85,7 @@ public final class MultiAccountDeliveryChannelResourceChangeDeliveryArgs extends
      * @return The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - SLS
      * 
      */
@@ -193,6 +195,7 @@ public final class MultiAccountDeliveryChannelResourceChangeDeliveryArgs extends
          * @param targetType The type of the delivery destination.
          * 
          * Valid values:
+         * 
          * - SLS
          * 
          * @return builder
@@ -207,6 +210,7 @@ public final class MultiAccountDeliveryChannelResourceChangeDeliveryArgs extends
          * @param targetType The type of the delivery destination.
          * 
          * Valid values:
+         * 
          * - SLS
          * 
          * @return builder

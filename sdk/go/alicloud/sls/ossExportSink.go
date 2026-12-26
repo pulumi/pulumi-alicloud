@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.237.0.
 //
+// > **NOTE:** `sls.OssExportSink` and `log.OssExport` provide the same capability of shipping data from a Logstore to OSS. This resource is based on the new SLS OSS export interface (CreateOSSExport of SLS API 2020-12-30), while `log.OssExport` is based on the old interface and is no longer maintained. It is recommended to use this resource for new configurations. For details about the deprecated `log.OssExport`, see alicloud_log_oss_export.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -130,7 +132,7 @@ import (
 //						ContentDetail:   pulumi.String(json0),
 //						BufferInterval:  pulumi.String("300"),
 //						BufferSize:      pulumi.String("256"),
-//						Endpoint:        pulumi.String("https://oss-cn-shanghai-internal.aliyuncs.com"),
+//						Endpoint:        pulumi.String("https://oss-cn-hangzhou-internal.aliyuncs.com"),
 //					},
 //					FromTime: pulumi.Int(1732165733),
 //					ToTime:   pulumi.Int(1732166733),
@@ -161,7 +163,7 @@ type OssExportSink struct {
 
 	// OSSExportConfiguration See `configuration` below.
 	Configuration OssExportSinkConfigurationOutput `pulumi:"configuration"`
-	// Creation time. Example value: 1718787534
+	// (Int) Creation time. Example value: 1718787534
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The description of the job.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -171,7 +173,7 @@ type OssExportSink struct {
 	JobName pulumi.StringOutput `pulumi:"jobName"`
 	// The name of the project.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// The status of the post task. Example value: RUNNING
+	// (String) The status of the post task. Example value: RUNNING
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -219,7 +221,7 @@ func GetOssExportSink(ctx *pulumi.Context,
 type ossExportSinkState struct {
 	// OSSExportConfiguration See `configuration` below.
 	Configuration *OssExportSinkConfiguration `pulumi:"configuration"`
-	// Creation time. Example value: 1718787534
+	// (Int) Creation time. Example value: 1718787534
 	CreateTime *int `pulumi:"createTime"`
 	// The description of the job.
 	Description *string `pulumi:"description"`
@@ -229,14 +231,14 @@ type ossExportSinkState struct {
 	JobName *string `pulumi:"jobName"`
 	// The name of the project.
 	Project *string `pulumi:"project"`
-	// The status of the post task. Example value: RUNNING
+	// (String) The status of the post task. Example value: RUNNING
 	Status *string `pulumi:"status"`
 }
 
 type OssExportSinkState struct {
 	// OSSExportConfiguration See `configuration` below.
 	Configuration OssExportSinkConfigurationPtrInput
-	// Creation time. Example value: 1718787534
+	// (Int) Creation time. Example value: 1718787534
 	CreateTime pulumi.IntPtrInput
 	// The description of the job.
 	Description pulumi.StringPtrInput
@@ -246,7 +248,7 @@ type OssExportSinkState struct {
 	JobName pulumi.StringPtrInput
 	// The name of the project.
 	Project pulumi.StringPtrInput
-	// The status of the post task. Example value: RUNNING
+	// (String) The status of the post task. Example value: RUNNING
 	Status pulumi.StringPtrInput
 }
 
@@ -379,7 +381,7 @@ func (o OssExportSinkOutput) Configuration() OssExportSinkConfigurationOutput {
 	return o.ApplyT(func(v *OssExportSink) OssExportSinkConfigurationOutput { return v.Configuration }).(OssExportSinkConfigurationOutput)
 }
 
-// Creation time. Example value: 1718787534
+// (Int) Creation time. Example value: 1718787534
 func (o OssExportSinkOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *OssExportSink) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -404,7 +406,7 @@ func (o OssExportSinkOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *OssExportSink) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// The status of the post task. Example value: RUNNING
+// (String) The status of the post task. Example value: RUNNING
 func (o OssExportSinkOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *OssExportSink) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

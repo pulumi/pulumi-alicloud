@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in v1.88.0+.
+// > **NOTE:** Available since v1.88.0+.
 //
 // ## Example Usage
 //
@@ -55,7 +55,7 @@ func GetSecretVersions(ctx *pulumi.Context, args *GetSecretVersionsArgs, opts ..
 
 // A collection of arguments for invoking getSecretVersions.
 type GetSecretVersionsArgs struct {
-	// Default to false and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
+	// Default to `false` and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of KMS Secret Version ids.
 	Ids []string `pulumi:"ids"`
@@ -74,14 +74,14 @@ type GetSecretVersionsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Kms Secret Version ids.
+	// (List) A list of Kms Secret Version ids.
 	Ids               []string `pulumi:"ids"`
 	IncludeDeprecated *string  `pulumi:"includeDeprecated"`
 	OutputFile        *string  `pulumi:"outputFile"`
-	// The name of the secret.
+	// (String) The name of the secret.
 	SecretName   string  `pulumi:"secretName"`
 	VersionStage *string `pulumi:"versionStage"`
-	// A list of KMS Secret Versions. Each element contains the following attributes:
+	// A list of KMS Secret Versions.
 	Versions []GetSecretVersionsVersion `pulumi:"versions"`
 }
 
@@ -92,7 +92,7 @@ func GetSecretVersionsOutput(ctx *pulumi.Context, args GetSecretVersionsOutputAr
 
 // A collection of arguments for invoking getSecretVersions.
 type GetSecretVersionsOutputArgs struct {
-	// Default to false and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
+	// Default to `false` and only output `secretName`, `versionId`, `versionStages`. Set it to true can output more details.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of KMS Secret Version ids.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -134,7 +134,7 @@ func (o GetSecretVersionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretVersionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Kms Secret Version ids.
+// (List) A list of Kms Secret Version ids.
 func (o GetSecretVersionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecretVersionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -147,7 +147,7 @@ func (o GetSecretVersionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretVersionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of the secret.
+// (String) The name of the secret.
 func (o GetSecretVersionsResultOutput) SecretName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretVersionsResult) string { return v.SecretName }).(pulumi.StringOutput)
 }
@@ -156,7 +156,7 @@ func (o GetSecretVersionsResultOutput) VersionStage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretVersionsResult) *string { return v.VersionStage }).(pulumi.StringPtrOutput)
 }
 
-// A list of KMS Secret Versions. Each element contains the following attributes:
+// A list of KMS Secret Versions.
 func (o GetSecretVersionsResultOutput) Versions() GetSecretVersionsVersionArrayOutput {
 	return o.ApplyT(func(v GetSecretVersionsResult) []GetSecretVersionsVersion { return v.Versions }).(GetSecretVersionsVersionArrayOutput)
 }

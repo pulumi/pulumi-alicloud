@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetPrometheusAlertRulesRuleLabelResult
     {
         /// <summary>
-        /// The name of the label.
+        /// (String) The name of the label.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The value of the label.
+        /// (String) The value of the label.
         /// </summary>
         public readonly string Value;
 

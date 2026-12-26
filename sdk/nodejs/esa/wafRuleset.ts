@@ -92,7 +92,7 @@ export class WafRuleset extends pulumi.CustomResource {
      */
     declare public readonly phase: pulumi.Output<string>;
     /**
-     * waf rule set id
+     * (Int) waf rule set id
      */
     declare public /*out*/ readonly rulesetId: pulumi.Output<number>;
     /**
@@ -106,7 +106,7 @@ export class WafRuleset extends pulumi.CustomResource {
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
     /**
-     * Rule Set Status
+     * Rule Set Status. Valid values: `On`, `Off`.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -162,7 +162,7 @@ export interface WafRulesetState {
      */
     phase?: pulumi.Input<string | undefined>;
     /**
-     * waf rule set id
+     * (Int) waf rule set id
      */
     rulesetId?: pulumi.Input<number | undefined>;
     /**
@@ -176,7 +176,7 @@ export interface WafRulesetState {
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
-     * Rule Set Status
+     * Rule Set Status. Valid values: `On`, `Off`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -204,7 +204,7 @@ export interface WafRulesetArgs {
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
-     * Rule Set Status
+     * Rule Set Status. Valid values: `On`, `Off`.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayVpc {
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     private @Nullable String name;
@@ -25,7 +25,7 @@ public final class GatewayVpc {
 
     private GatewayVpc() {}
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public Optional<String> name() {

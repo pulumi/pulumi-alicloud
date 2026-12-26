@@ -189,28 +189,28 @@ public class QosCar extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+     * The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
      * 
      */
     @Export(name="percentSourceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> percentSourceType;
 
     /**
-     * @return The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+     * @return The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
      * 
      */
     public Output<Optional<String>> percentSourceType() {
         return Codegen.optional(this.percentSourceType);
     }
     /**
-     * The priority of the specified stream.
+     * The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output<Integer> priority;
 
     /**
-     * @return The priority of the specified stream.
+     * @return The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
      * 
      */
     public Output<Integer> priority() {

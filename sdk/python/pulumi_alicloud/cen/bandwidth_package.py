@@ -21,6 +21,7 @@ class BandwidthPackageArgs:
     def __init__(__self__, *,
                  bandwidth: pulumi.Input[_builtins.int],
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  cen_bandwidth_package_name: pulumi.Input[Optional[_builtins.str]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -29,7 +30,8 @@ class BandwidthPackageArgs:
                  geographic_region_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 period: pulumi.Input[Optional[_builtins.int]] = None):
+                 period: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a BandwidthPackage resource.
 
@@ -37,22 +39,27 @@ class BandwidthPackageArgs:
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the bandwidth package. Only applicable when `payment_type` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The duration of each auto-renewal period, in months. Only applicable when `auto_renew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
                
-               ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
-        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to null.
-        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead.
-        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to null.
+               > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to `null`.
         :param pulumi.Input[_builtins.str] geographic_region_a_id: The area A to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
         :param pulumi.Input[_builtins.str] geographic_region_b_id: The area B to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead. This parameter conflicts with `geographic_region_a_id`, `geographic_region_b_id`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from version 1.97.0. Use `cen_bandwidth_package_name` and instead.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `charge_type`.
         :param pulumi.Input[_builtins.int] period: The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the resource.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
+        if auto_renew_duration is not None:
+            pulumi.set(__self__, "auto_renew_duration", auto_renew_duration)
         if cen_bandwidth_package_name is not None:
             pulumi.set(__self__, "cen_bandwidth_package_name", cen_bandwidth_package_name)
         if charge_type is not None:
@@ -80,6 +87,8 @@ class BandwidthPackageArgs:
             pulumi.set(__self__, "payment_type", payment_type)
         if period is not None:
             pulumi.set(__self__, "period", period)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter
@@ -100,8 +109,6 @@ class BandwidthPackageArgs:
         Whether to enable auto-renewal for the bandwidth package. Only applicable when `payment_type` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-
-        ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -110,10 +117,24 @@ class BandwidthPackageArgs:
         pulumi.set(self, "auto_renew", value)
 
     @_builtins.property
+    @pulumi.getter(name="autoRenewDuration")
+    def auto_renew_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The duration of each auto-renewal period, in months. Only applicable when `auto_renew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+
+        > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+        """
+        return pulumi.get(self, "auto_renew_duration")
+
+    @auto_renew_duration.setter
+    def auto_renew_duration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "auto_renew_duration", value)
+
+    @_builtins.property
     @pulumi.getter(name="cenBandwidthPackageName")
     def cen_bandwidth_package_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the bandwidth package. Defaults to null.
+        The name of the bandwidth package. Defaults to `null`.
         """
         return pulumi.get(self, "cen_bandwidth_package_name")
 
@@ -126,7 +147,7 @@ class BandwidthPackageArgs:
     @_utilities.deprecated("""Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.""")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead.
+        Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "charge_type")
 
@@ -138,7 +159,7 @@ class BandwidthPackageArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the bandwidth package. Default to null.
+        The description of the bandwidth package. Default to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -175,7 +196,7 @@ class BandwidthPackageArgs:
     @_utilities.deprecated("""Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.""")
     def geographic_region_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead.
+        Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead. This parameter conflicts with `geographic_region_a_id`, `geographic_region_b_id`.
         """
         return pulumi.get(self, "geographic_region_ids")
 
@@ -200,7 +221,7 @@ class BandwidthPackageArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -213,6 +234,7 @@ class BandwidthPackageArgs:
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -221,11 +243,24 @@ class BandwidthPackageArgs:
     def period(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "period", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        The tags of the resource.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tags", value)
+
 
 @pulumi.input_type
 class _BandwidthPackageState:
     def __init__(__self__, *,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  cen_bandwidth_package_name: pulumi.Input[Optional[_builtins.str]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -237,31 +272,37 @@ class _BandwidthPackageState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None):
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering BandwidthPackage resources.
 
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the bandwidth package. Only applicable when `payment_type` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The duration of each auto-renewal period, in months. Only applicable when `auto_renew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
                
-               ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
+               > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
-        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to null.
-        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead.
-        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to null.
-        :param pulumi.Input[_builtins.str] expired_time: The time of the bandwidth package to expire.
+        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to `null`.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The time of the bandwidth package to expire.
         :param pulumi.Input[_builtins.str] geographic_region_a_id: The area A to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
         :param pulumi.Input[_builtins.str] geographic_region_b_id: The area B to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead. This parameter conflicts with `geographic_region_a_id`, `geographic_region_b_id`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from version 1.97.0. Use `cen_bandwidth_package_name` and instead.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `charge_type`.
         :param pulumi.Input[_builtins.int] period: The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
-        :param pulumi.Input[_builtins.str] status: The association status of the bandwidth package.
+        :param pulumi.Input[_builtins.str] status: (String) The association status of the bandwidth package.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the resource.
         """
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
+        if auto_renew_duration is not None:
+            pulumi.set(__self__, "auto_renew_duration", auto_renew_duration)
         if bandwidth is not None:
             pulumi.set(__self__, "bandwidth", bandwidth)
         if cen_bandwidth_package_name is not None:
@@ -295,6 +336,8 @@ class _BandwidthPackageState:
             pulumi.set(__self__, "period", period)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="autoRenew")
@@ -303,14 +346,26 @@ class _BandwidthPackageState:
         Whether to enable auto-renewal for the bandwidth package. Only applicable when `payment_type` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-
-        ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
         """
         return pulumi.get(self, "auto_renew")
 
     @auto_renew.setter
     def auto_renew(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "auto_renew", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoRenewDuration")
+    def auto_renew_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The duration of each auto-renewal period, in months. Only applicable when `auto_renew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+
+        > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+        """
+        return pulumi.get(self, "auto_renew_duration")
+
+    @auto_renew_duration.setter
+    def auto_renew_duration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "auto_renew_duration", value)
 
     @_builtins.property
     @pulumi.getter
@@ -328,7 +383,7 @@ class _BandwidthPackageState:
     @pulumi.getter(name="cenBandwidthPackageName")
     def cen_bandwidth_package_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the bandwidth package. Defaults to null.
+        The name of the bandwidth package. Defaults to `null`.
         """
         return pulumi.get(self, "cen_bandwidth_package_name")
 
@@ -341,7 +396,7 @@ class _BandwidthPackageState:
     @_utilities.deprecated("""Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.""")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead.
+        Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "charge_type")
 
@@ -353,7 +408,7 @@ class _BandwidthPackageState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the bandwidth package. Default to null.
+        The description of the bandwidth package. Default to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -365,7 +420,7 @@ class _BandwidthPackageState:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time of the bandwidth package to expire.
+        (String) The time of the bandwidth package to expire.
         """
         return pulumi.get(self, "expired_time")
 
@@ -402,7 +457,7 @@ class _BandwidthPackageState:
     @_utilities.deprecated("""Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.""")
     def geographic_region_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead.
+        Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead. This parameter conflicts with `geographic_region_a_id`, `geographic_region_b_id`.
         """
         return pulumi.get(self, "geographic_region_ids")
 
@@ -427,7 +482,7 @@ class _BandwidthPackageState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -440,6 +495,7 @@ class _BandwidthPackageState:
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -452,13 +508,25 @@ class _BandwidthPackageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The association status of the bandwidth package.
+        (String) The association status of the bandwidth package.
         """
         return pulumi.get(self, "status")
 
     @status.setter
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        The tags of the resource.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tags", value)
 
 
 @pulumi.type_token("alicloud:cen/bandwidthPackage:BandwidthPackage")
@@ -468,6 +536,7 @@ class BandwidthPackage(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  cen_bandwidth_package_name: pulumi.Input[Optional[_builtins.str]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -478,6 +547,7 @@ class BandwidthPackage(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         Provides a CEN bandwidth package resource. The CEN bandwidth package is an abstracted object that includes an interconnection bandwidth and interconnection areas. To buy a bandwidth package, you must specify the areas to connect. An area consists of one or more Alibaba Cloud regions. The areas in CEN include Mainland China, Asia Pacific, North America, and Europe.
@@ -523,19 +593,22 @@ class BandwidthPackage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the bandwidth package. Only applicable when `payment_type` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The duration of each auto-renewal period, in months. Only applicable when `auto_renew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
                
-               ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
+               > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
-        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to null.
-        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead.
-        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to null.
+        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to `null`.
         :param pulumi.Input[_builtins.str] geographic_region_a_id: The area A to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
         :param pulumi.Input[_builtins.str] geographic_region_b_id: The area B to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead. This parameter conflicts with `geographic_region_a_id`, `geographic_region_b_id`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from version 1.97.0. Use `cen_bandwidth_package_name` and instead.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `charge_type`.
         :param pulumi.Input[_builtins.int] period: The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the resource.
         """
         ...
     @overload
@@ -598,6 +671,7 @@ class BandwidthPackage(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
                  cen_bandwidth_package_name: pulumi.Input[Optional[_builtins.str]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -608,6 +682,7 @@ class BandwidthPackage(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -618,6 +693,7 @@ class BandwidthPackage(pulumi.CustomResource):
             __props__ = BandwidthPackageArgs.__new__(BandwidthPackageArgs)
 
             __props__.__dict__["auto_renew"] = auto_renew
+            __props__.__dict__["auto_renew_duration"] = auto_renew_duration
             if bandwidth is None and not opts.urn:
                 raise TypeError("Missing required property 'bandwidth'")
             __props__.__dict__["bandwidth"] = bandwidth
@@ -630,6 +706,7 @@ class BandwidthPackage(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["payment_type"] = payment_type
             __props__.__dict__["period"] = period
+            __props__.__dict__["tags"] = tags
             __props__.__dict__["expired_time"] = None
             __props__.__dict__["status"] = None
         super(BandwidthPackage, __self__).__init__(
@@ -643,6 +720,7 @@ class BandwidthPackage(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
+            auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
             cen_bandwidth_package_name: pulumi.Input[Optional[_builtins.str]] = None,
             charge_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -654,7 +732,8 @@ class BandwidthPackage(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.int]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> 'BandwidthPackage':
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'BandwidthPackage':
         """
         Get an existing BandwidthPackage resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -665,27 +744,31 @@ class BandwidthPackage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the bandwidth package. Only applicable when `payment_type` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        :param pulumi.Input[_builtins.int] auto_renew_duration: The duration of each auto-renewal period, in months. Only applicable when `auto_renew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
                
-               ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
+               > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
-        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to null.
-        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead.
-        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to null.
-        :param pulumi.Input[_builtins.str] expired_time: The time of the bandwidth package to expire.
+        :param pulumi.Input[_builtins.str] cen_bandwidth_package_name: The name of the bandwidth package. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] charge_type: Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] description: The description of the bandwidth package. Default to `null`.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The time of the bandwidth package to expire.
         :param pulumi.Input[_builtins.str] geographic_region_a_id: The area A to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
         :param pulumi.Input[_builtins.str] geographic_region_b_id: The area B to which the network instance belongs. Valid values: `China` | `North-America` | `Asia-Pacific` | `Europe` | `Australia` | `Middle-East` | `South-America`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] geographic_region_ids: Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead. This parameter conflicts with `geographic_region_a_id`, `geographic_region_b_id`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from version 1.97.0. Use `cen_bandwidth_package_name` and instead.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `charge_type`.
         :param pulumi.Input[_builtins.int] period: The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
-        :param pulumi.Input[_builtins.str] status: The association status of the bandwidth package.
+        :param pulumi.Input[_builtins.str] status: (String) The association status of the bandwidth package.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _BandwidthPackageState.__new__(_BandwidthPackageState)
 
         __props__.__dict__["auto_renew"] = auto_renew
+        __props__.__dict__["auto_renew_duration"] = auto_renew_duration
         __props__.__dict__["bandwidth"] = bandwidth
         __props__.__dict__["cen_bandwidth_package_name"] = cen_bandwidth_package_name
         __props__.__dict__["charge_type"] = charge_type
@@ -698,12 +781,14 @@ class BandwidthPackage(pulumi.CustomResource):
         __props__.__dict__["payment_type"] = payment_type
         __props__.__dict__["period"] = period
         __props__.__dict__["status"] = status
+        __props__.__dict__["tags"] = tags
         return BandwidthPackage(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
+            auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
             bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
             cen_bandwidth_package_name: pulumi.Input[Optional[_builtins.str]] = None,
             charge_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -715,9 +800,11 @@ class BandwidthPackage(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             payment_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.int]] = None,
-            status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["autoRenew"] = auto_renew
+        __props__["autoRenewDuration"] = auto_renew_duration
         __props__["bandwidth"] = bandwidth
         __props__["cenBandwidthPackageName"] = cen_bandwidth_package_name
         __props__["chargeType"] = charge_type
@@ -730,6 +817,7 @@ class BandwidthPackage(pulumi.CustomResource):
         __props__["paymentType"] = payment_type
         __props__["period"] = period
         __props__["status"] = status
+        __props__["tags"] = tags
         return pulumi.runtime.exists_resource(None, 'alicloud:cen/bandwidthPackage:BandwidthPackage', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -739,10 +827,18 @@ class BandwidthPackage(pulumi.CustomResource):
         Whether to enable auto-renewal for the bandwidth package. Only applicable when `payment_type` is `PrePaid`. Valid values: `true`, `false`. Default to `false`.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-
-        ->**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
         """
         return pulumi.get(self, "auto_renew")
+
+    @_builtins.property
+    @pulumi.getter(name="autoRenewDuration")
+    def auto_renew_duration(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The duration of each auto-renewal period, in months. Only applicable when `auto_renew` is set to `true`. Valid values: `1` to `12`. Default to `1`.
+
+        > **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+        """
+        return pulumi.get(self, "auto_renew_duration")
 
     @_builtins.property
     @pulumi.getter
@@ -756,7 +852,7 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter(name="cenBandwidthPackageName")
     def cen_bandwidth_package_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the bandwidth package. Defaults to null.
+        The name of the bandwidth package. Defaults to `null`.
         """
         return pulumi.get(self, "cen_bandwidth_package_name")
 
@@ -765,7 +861,7 @@ class BandwidthPackage(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.""")
     def charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead.
+        Field `charge_type` has been deprecated from version 1.97.0. Use `payment_type` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "charge_type")
 
@@ -773,7 +869,7 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the bandwidth package. Default to null.
+        The description of the bandwidth package. Default to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -781,7 +877,7 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time of the bandwidth package to expire.
+        (String) The time of the bandwidth package to expire.
         """
         return pulumi.get(self, "expired_time")
 
@@ -806,7 +902,7 @@ class BandwidthPackage(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.""")
     def geographic_region_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead.
+        Field `geographic_region_ids` has been deprecated from version 1.97.0. Use `geographic_region_a_id` and `geographic_region_b_id` instead. This parameter conflicts with `geographic_region_a_id`, `geographic_region_b_id`.
         """
         return pulumi.get(self, "geographic_region_ids")
 
@@ -823,7 +919,7 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -832,6 +928,7 @@ class BandwidthPackage(pulumi.CustomResource):
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         """
         return pulumi.get(self, "period")
@@ -840,7 +937,15 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The association status of the bandwidth package.
+        (String) The association status of the bandwidth package.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+        """
+        The tags of the resource.
+        """
+        return pulumi.get(self, "tags")
 

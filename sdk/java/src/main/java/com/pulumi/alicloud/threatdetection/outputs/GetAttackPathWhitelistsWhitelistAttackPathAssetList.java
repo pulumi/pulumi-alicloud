@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetAttackPathWhitelistsWhitelistAttackPathAssetList {
     /**
-     * @return The subtype of the cloud product asset.
+     * @return (Int) The subtype of the cloud product asset.
      * 
      */
     private Integer assetSubType;
     /**
-     * @return The type of the cloud product asset.
+     * @return (Int) The type of the cloud product asset.
      * 
      */
     private Integer assetType;
     /**
-     * @return The instance ID of the cloud product asset.
+     * @return (String) The instance ID of the cloud product asset.
      * 
      */
     private String instanceId;
     /**
-     * @return The type of the whitelist node.
+     * @return (String) The type of the whitelist node.
      * 
      */
     private String nodeType;
     /**
-     * @return The region ID of the cloud product asset instance.
+     * @return (String) The region ID of the cloud product asset instance.
      * 
      */
     private String regionId;
     /**
-     * @return The vendor of the cloud product asset.
+     * @return (Int) The vendor of the cloud product asset.
      * 
      */
     private Integer vendor;
 
     private GetAttackPathWhitelistsWhitelistAttackPathAssetList() {}
     /**
-     * @return The subtype of the cloud product asset.
+     * @return (Int) The subtype of the cloud product asset.
      * 
      */
     public Integer assetSubType() {
         return this.assetSubType;
     }
     /**
-     * @return The type of the cloud product asset.
+     * @return (Int) The type of the cloud product asset.
      * 
      */
     public Integer assetType() {
         return this.assetType;
     }
     /**
-     * @return The instance ID of the cloud product asset.
+     * @return (String) The instance ID of the cloud product asset.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The type of the whitelist node.
+     * @return (String) The type of the whitelist node.
      * 
      */
     public String nodeType() {
         return this.nodeType;
     }
     /**
-     * @return The region ID of the cloud product asset instance.
+     * @return (String) The region ID of the cloud product asset instance.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The vendor of the cloud product asset.
+     * @return (Int) The vendor of the cloud product asset.
      * 
      */
     public Integer vendor() {

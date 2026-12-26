@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDomainsResult {
     /**
-     * @return A list of Domains. Each element contains the following attributes:
+     * @return A list of Domains.
      * 
      */
     private List<GetDomainsDomain> domains;
@@ -30,20 +30,20 @@ public final class GetDomainsResult {
     private @Nullable String keyWord;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Domain names.
+     * @return (List) A list of Domain names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the domain name.
+     * @return (String) The status of the domain name.
      * 
      */
     private @Nullable String status;
 
     private GetDomainsResult() {}
     /**
-     * @return A list of Domains. Each element contains the following attributes:
+     * @return A list of Domains.
      * 
      */
     public List<GetDomainsDomain> domains() {
@@ -69,7 +69,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Domain names.
+     * @return (List) A list of Domain names.
      * 
      */
     public List<String> names() {
@@ -79,7 +79,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the domain name.
+     * @return (String) The status of the domain name.
      * 
      */
     public Optional<String> status() {

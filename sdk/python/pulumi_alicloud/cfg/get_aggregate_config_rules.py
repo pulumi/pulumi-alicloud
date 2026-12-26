@@ -66,7 +66,7 @@ class GetAggregateConfigRulesResult:
     @pulumi.getter(name="aggregateConfigRuleName")
     def aggregate_config_rule_name(self) -> Optional[_builtins.str]:
         """
-        The name of the rule.
+        (String) The name of the rule.
         """
         return pulumi.get(self, "aggregate_config_rule_name")
 
@@ -74,7 +74,7 @@ class GetAggregateConfigRulesResult:
     @pulumi.getter(name="aggregatorId")
     def aggregator_id(self) -> _builtins.str:
         """
-        The ID of Aggregator.
+        (String) The ID of Aggregator.
         """
         return pulumi.get(self, "aggregator_id")
 
@@ -105,7 +105,7 @@ class GetAggregateConfigRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Aggregate Config Rule names.
+        (List) A list of Aggregate Config Rule names.
         """
         return pulumi.get(self, "names")
 
@@ -118,7 +118,7 @@ class GetAggregateConfigRulesResult:
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> Optional[_builtins.int]:
         """
-        The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
+        (Int) The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
         """
         return pulumi.get(self, "risk_level")
 
@@ -126,7 +126,7 @@ class GetAggregateConfigRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetAggregateConfigRulesRuleResult']:
         """
-        A list of Config Aggregate Config Rules. Each element contains the following attributes:
+        A list of Config Aggregate Config Rules.
         """
         return pulumi.get(self, "rules")
 
@@ -134,7 +134,7 @@ class GetAggregateConfigRulesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the rule.
+        (String) The status of the rule.
         """
         return pulumi.get(self, "status")
 
@@ -193,7 +193,7 @@ def get_aggregate_config_rules(aggregate_config_rule_name: Optional[_builtins.st
     :param Sequence[_builtins.str] ids: A list of Aggregate Config Rule IDs.
     :param _builtins.str name_regex: A regex string to filter results by Aggregate Config Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.int risk_level: The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+    :param _builtins.int risk_level: The risk level. Supported values:
     :param _builtins.str status: The state of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
     """
     __args__ = dict()
@@ -255,7 +255,7 @@ def get_aggregate_config_rules_output(aggregate_config_rule_name: pulumi.Input[O
     :param Sequence[_builtins.str] ids: A list of Aggregate Config Rule IDs.
     :param _builtins.str name_regex: A regex string to filter results by Aggregate Config Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.int risk_level: The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+    :param _builtins.int risk_level: The risk level. Supported values:
     :param _builtins.str status: The state of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
     """
     __args__ = dict()

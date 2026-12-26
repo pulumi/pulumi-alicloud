@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// This ID of this AccessGroup. It is formatted to ``&lt;access_group_id&gt;:&lt;file_system_type&gt;``. Before version 1.95.0, the value is `AccessGroupName`.
+        /// (String) This ID of this AccessGroup. It is formatted as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`. Before version 1.95.0, the value is `AccessGroupName`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// MountTargetCount block of the AccessGroup
+        /// (Int) MountTargetCount block of the AccessGroup
         /// </summary>
         public readonly int MountTargetCount;
         /// <summary>
-        /// RuleCount of the AccessGroup.
+        /// (Int) RuleCount of the AccessGroup.
         /// </summary>
         public readonly int RuleCount;
         /// <summary>

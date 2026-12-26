@@ -129,7 +129,7 @@ type GetServiceCertificatesArgs struct {
 	Ids []string `pulumi:"ids"`
 	// The domain name that is bound or the ID of the resource. Fuzzy match is supported.
 	Keyword *string `pulumi:"keyword"`
-	// The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+	// The language of the content within the request and response.
 	//
 	// Deprecated: Field `lang` has been deprecated from provider version 1.232.0.
 	Lang *string `pulumi:"lang"`
@@ -141,7 +141,7 @@ type GetServiceCertificatesArgs struct {
 
 // A collection of values returned by getServiceCertificates.
 type GetServiceCertificatesResult struct {
-	// A list of Ssl Certificates Service Certificates. Each element contains the following attributes:
+	// A list of Ssl Certificates Service Certificates.
 	Certificates  []GetServiceCertificatesCertificate `pulumi:"certificates"`
 	EnableDetails *bool                               `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
@@ -151,7 +151,7 @@ type GetServiceCertificatesResult struct {
 	// Deprecated: Field `lang` has been deprecated from provider version 1.232.0.
 	Lang      *string `pulumi:"lang"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of Ssl Certificates names.
+	// (List) A list of Ssl Certificates names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -169,7 +169,7 @@ type GetServiceCertificatesOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The domain name that is bound or the ID of the resource. Fuzzy match is supported.
 	Keyword pulumi.StringPtrInput `pulumi:"keyword"`
-	// The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+	// The language of the content within the request and response.
 	//
 	// Deprecated: Field `lang` has been deprecated from provider version 1.232.0.
 	Lang pulumi.StringPtrInput `pulumi:"lang"`
@@ -198,7 +198,7 @@ func (o GetServiceCertificatesResultOutput) ToGetServiceCertificatesResultOutput
 	return o
 }
 
-// A list of Ssl Certificates Service Certificates. Each element contains the following attributes:
+// A list of Ssl Certificates Service Certificates.
 func (o GetServiceCertificatesResultOutput) Certificates() GetServiceCertificatesCertificateArrayOutput {
 	return o.ApplyT(func(v GetServiceCertificatesResult) []GetServiceCertificatesCertificate { return v.Certificates }).(GetServiceCertificatesCertificateArrayOutput)
 }
@@ -229,7 +229,7 @@ func (o GetServiceCertificatesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceCertificatesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ssl Certificates names.
+// (List) A list of Ssl Certificates names.
 func (o GetServiceCertificatesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceCertificatesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

@@ -39,6 +39,8 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// });
     /// ```
     /// 
+    /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
     /// ## Import
     /// 
     /// Cloud Firewall Fw Switch can be imported using the id, e.g.
@@ -51,19 +53,19 @@ namespace Pulumi.AliCloud.CloudFirewall
     public partial class FwSwitch : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// AliUid.
+        /// (Int) AliUid.
         /// </summary>
         [Output("aliUid")]
         public Output<int> AliUid { get; private set; } = null!;
 
         /// <summary>
-        /// BindInstanceId.
+        /// (String) BindInstanceId.
         /// </summary>
         [Output("bindInstanceId")]
         public Output<string> BindInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// BindInstanceName.
+        /// (String) BindInstanceName.
         /// </summary>
         [Output("bindInstanceName")]
         public Output<string> BindInstanceName { get; private set; } = null!;
@@ -83,7 +85,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> InternetAddress { get; private set; } = null!;
 
         /// <summary>
-        /// IntranetAddress.
+        /// (String) IntranetAddress.
         /// </summary>
         [Output("intranetAddress")]
         public Output<string> IntranetAddress { get; private set; } = null!;
@@ -107,67 +109,67 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<int> MemberUid { get; private set; } = null!;
 
         /// <summary>
-        /// Name.
+        /// (String) Name.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Note.
+        /// (String) Note.
         /// </summary>
         [Output("note")]
         public Output<string> Note { get; private set; } = null!;
 
         /// <summary>
-        /// The protection status of the asset. Valid values: `Open`, `Opening`, `Closed`, `Closing`.
+        /// (String) The protection status of the asset. Valid values: `Open`, `Opening`, `Closed`, `Closing`.
         /// </summary>
         [Output("protectStatus")]
         public Output<string> ProtectStatus { get; private set; } = null!;
 
         /// <summary>
-        /// RegionId.
+        /// (String) RegionId.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// RegionStatus.
+        /// (String) RegionStatus.
         /// </summary>
         [Output("regionStatus")]
         public Output<string> RegionStatus { get; private set; } = null!;
 
         /// <summary>
-        /// ResourceInstanceId.
+        /// (String) ResourceInstanceId.
         /// </summary>
         [Output("resourceInstanceId")]
         public Output<string> ResourceInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+        /// (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
         /// </summary>
         [Output("resourceType")]
         public Output<string> ResourceType { get; private set; } = null!;
 
         /// <summary>
-        /// SgStatus.
+        /// (String) SgStatus.
         /// </summary>
         [Output("sgStatus")]
         public Output<string> SgStatus { get; private set; } = null!;
 
         /// <summary>
-        /// SgStatusTime.
+        /// (Int) SgStatusTime.
         /// </summary>
         [Output("sgStatusTime")]
         public Output<int> SgStatusTime { get; private set; } = null!;
 
         /// <summary>
-        /// SyncStatus.
+        /// (String) SyncStatus.
         /// </summary>
         [Output("syncStatus")]
         public Output<string> SyncStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Type.
+        /// (String) Type.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -259,19 +261,19 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class FwSwitchState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AliUid.
+        /// (Int) AliUid.
         /// </summary>
         [Input("aliUid")]
         public Input<int>? AliUid { get; set; }
 
         /// <summary>
-        /// BindInstanceId.
+        /// (String) BindInstanceId.
         /// </summary>
         [Input("bindInstanceId")]
         public Input<string>? BindInstanceId { get; set; }
 
         /// <summary>
-        /// BindInstanceName.
+        /// (String) BindInstanceName.
         /// </summary>
         [Input("bindInstanceName")]
         public Input<string>? BindInstanceName { get; set; }
@@ -291,7 +293,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? InternetAddress { get; set; }
 
         /// <summary>
-        /// IntranetAddress.
+        /// (String) IntranetAddress.
         /// </summary>
         [Input("intranetAddress")]
         public Input<string>? IntranetAddress { get; set; }
@@ -315,67 +317,67 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<int>? MemberUid { get; set; }
 
         /// <summary>
-        /// Name.
+        /// (String) Name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Note.
+        /// (String) Note.
         /// </summary>
         [Input("note")]
         public Input<string>? Note { get; set; }
 
         /// <summary>
-        /// The protection status of the asset. Valid values: `Open`, `Opening`, `Closed`, `Closing`.
+        /// (String) The protection status of the asset. Valid values: `Open`, `Opening`, `Closed`, `Closing`.
         /// </summary>
         [Input("protectStatus")]
         public Input<string>? ProtectStatus { get; set; }
 
         /// <summary>
-        /// RegionId.
+        /// (String) RegionId.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// RegionStatus.
+        /// (String) RegionStatus.
         /// </summary>
         [Input("regionStatus")]
         public Input<string>? RegionStatus { get; set; }
 
         /// <summary>
-        /// ResourceInstanceId.
+        /// (String) ResourceInstanceId.
         /// </summary>
         [Input("resourceInstanceId")]
         public Input<string>? ResourceInstanceId { get; set; }
 
         /// <summary>
-        /// The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+        /// (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
         /// </summary>
         [Input("resourceType")]
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// SgStatus.
+        /// (String) SgStatus.
         /// </summary>
         [Input("sgStatus")]
         public Input<string>? SgStatus { get; set; }
 
         /// <summary>
-        /// SgStatusTime.
+        /// (Int) SgStatusTime.
         /// </summary>
         [Input("sgStatusTime")]
         public Input<int>? SgStatusTime { get; set; }
 
         /// <summary>
-        /// SyncStatus.
+        /// (String) SyncStatus.
         /// </summary>
         [Input("syncStatus")]
         public Input<string>? SyncStatus { get; set; }
 
         /// <summary>
-        /// Type.
+        /// (String) Type.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

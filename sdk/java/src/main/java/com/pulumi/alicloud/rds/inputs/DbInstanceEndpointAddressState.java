@@ -16,14 +16,14 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
     public static final DbInstanceEndpointAddressState Empty = new DbInstanceEndpointAddressState();
 
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -76,14 +76,14 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
     }
 
     /**
-     * The IP address of the endpoint.
+     * (String) The IP address of the endpoint.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The IP address of the endpoint.
+     * @return (String) The IP address of the endpoint.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -91,14 +91,14 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
     }
 
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      * 
      */
     @Import(name="ipType")
     private @Nullable Output<String> ipType;
 
     /**
-     * @return The type of the IP address.
+     * @return (String) The type of the IP address.
      * 
      */
     public Optional<Output<String>> ipType() {
@@ -151,7 +151,7 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
         }
 
         /**
-         * @param connectionString The endpoint of the instance.
+         * @param connectionString (String) The endpoint of the instance.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
         }
 
         /**
-         * @param connectionString The endpoint of the instance.
+         * @param connectionString (String) The endpoint of the instance.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
         }
 
         /**
-         * @param ipAddress The IP address of the endpoint.
+         * @param ipAddress (String) The IP address of the endpoint.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
         }
 
         /**
-         * @param ipAddress The IP address of the endpoint.
+         * @param ipAddress (String) The IP address of the endpoint.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
         }
 
         /**
-         * @param ipType The type of the IP address.
+         * @param ipType (String) The type of the IP address.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class DbInstanceEndpointAddressState extends com.pulumi.resources.R
         }
 
         /**
-         * @param ipType The type of the IP address.
+         * @param ipType (String) The type of the IP address.
          * 
          * @return builder
          * 

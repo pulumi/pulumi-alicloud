@@ -20,77 +20,77 @@ public final class GetRamDirectoriesDirectory {
      */
     private List<GetRamDirectoriesDirectoryAdConnector> adConnectors;
     /**
-     * @return The CreateTime of resource.
+     * @return (String) The CreateTime of resource.
      * 
      */
     private String createTime;
     /**
-     * @return The id of the custom security group.
+     * @return (String) The id of the custom security group.
      * 
      */
     private String customSecurityGroupId;
     /**
-     * @return The desktop access type.
+     * @return (String) The desktop access type.
      * 
      */
     private String desktopAccessType;
     /**
-     * @return The desktop vpc endpoint.
+     * @return (String) The desktop vpc endpoint.
      * 
      */
     private String desktopVpcEndpoint;
     /**
-     * @return The directory type.
+     * @return (String) The directory type.
      * 
      */
     private String directoryType;
     /**
-     * @return The address of DNSAddress.
+     * @return (List) The address of DNSAddress.
      * 
      */
     private List<String> dnsAddresses;
     /**
-     * @return The username of DNS.
+     * @return (String) The username of DNS.
      * 
      */
     private String dnsUserName;
     /**
-     * @return The name of the domain.
+     * @return (String) The name of the domain.
      * 
      */
     private String domainName;
     /**
-     * @return The domain password.
+     * @return (String) The domain password.
      * 
      */
     private String domainPassword;
     /**
-     * @return The username of the domain.
+     * @return (String) The username of the domain.
      * 
      */
     private String domainUserName;
     /**
-     * @return Whether to enable admin access.
+     * @return (Bool) Whether to enable admin access.
      * 
      */
     private Boolean enableAdminAccess;
     /**
-     * @return Whether to enable cross desktop access.
+     * @return (Bool) Whether to enable cross desktop access.
      * 
      */
     private Boolean enableCrossDesktopAccess;
     /**
-     * @return Whether enable internet access.
+     * @return (Bool) Whether enable internet access.
      * 
      */
     private Boolean enableInternetAccess;
     /**
-     * @return The ids of filesystem.
+     * @return (List) The ids of filesystem.
      * 
      */
     private List<String> fileSystemIds;
     /**
-     * @return The ID of the Ram Directory.
+     * @return (String) The ID of the Ram Directory.
      * 
      */
     private String id;
@@ -100,52 +100,52 @@ public final class GetRamDirectoriesDirectory {
      */
     private List<GetRamDirectoriesDirectoryLog> logs;
     /**
-     * @return Whether to enable MFA.
+     * @return (Bool) Whether to enable MFA.
      * 
      */
     private Boolean mfaEnabled;
     /**
-     * @return The ID of ram directory.
+     * @return (String) The ID of ram directory.
      * 
      */
     private String ramDirectoryId;
     /**
-     * @return The name of directory.
+     * @return (String) The name of directory.
      * 
      */
     private String ramDirectoryName;
     /**
-     * @return Whether to enable SSO.
+     * @return (Bool) Whether to enable SSO.
      * 
      */
     private Boolean ssoEnabled;
     /**
-     * @return The status of directory.
+     * @return The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
      * 
      */
     private String status;
     /**
-     * @return The address of sub DNS.
+     * @return (List) The address of sub DNS.
      * 
      */
     private List<String> subDnsAddresses;
     /**
-     * @return The Name of the sub-domain.
+     * @return (String) The Name of the sub-domain.
      * 
      */
     private String subDomainName;
     /**
-     * @return The trust password.
+     * @return (String) The trust password.
      * 
      */
     private String trustPassword;
     /**
-     * @return The ID of the vpc.
+     * @return (String) The ID of the vpc.
      * 
      */
     private String vpcId;
     /**
-     * @return List of vSwitch IDs in the directory.
+     * @return (List) List of vSwitch IDs in the directory.
      * 
      */
     private List<String> vswitchIds;
@@ -159,105 +159,105 @@ public final class GetRamDirectoriesDirectory {
         return this.adConnectors;
     }
     /**
-     * @return The CreateTime of resource.
+     * @return (String) The CreateTime of resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The id of the custom security group.
+     * @return (String) The id of the custom security group.
      * 
      */
     public String customSecurityGroupId() {
         return this.customSecurityGroupId;
     }
     /**
-     * @return The desktop access type.
+     * @return (String) The desktop access type.
      * 
      */
     public String desktopAccessType() {
         return this.desktopAccessType;
     }
     /**
-     * @return The desktop vpc endpoint.
+     * @return (String) The desktop vpc endpoint.
      * 
      */
     public String desktopVpcEndpoint() {
         return this.desktopVpcEndpoint;
     }
     /**
-     * @return The directory type.
+     * @return (String) The directory type.
      * 
      */
     public String directoryType() {
         return this.directoryType;
     }
     /**
-     * @return The address of DNSAddress.
+     * @return (List) The address of DNSAddress.
      * 
      */
     public List<String> dnsAddresses() {
         return this.dnsAddresses;
     }
     /**
-     * @return The username of DNS.
+     * @return (String) The username of DNS.
      * 
      */
     public String dnsUserName() {
         return this.dnsUserName;
     }
     /**
-     * @return The name of the domain.
+     * @return (String) The name of the domain.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The domain password.
+     * @return (String) The domain password.
      * 
      */
     public String domainPassword() {
         return this.domainPassword;
     }
     /**
-     * @return The username of the domain.
+     * @return (String) The username of the domain.
      * 
      */
     public String domainUserName() {
         return this.domainUserName;
     }
     /**
-     * @return Whether to enable admin access.
+     * @return (Bool) Whether to enable admin access.
      * 
      */
     public Boolean enableAdminAccess() {
         return this.enableAdminAccess;
     }
     /**
-     * @return Whether to enable cross desktop access.
+     * @return (Bool) Whether to enable cross desktop access.
      * 
      */
     public Boolean enableCrossDesktopAccess() {
         return this.enableCrossDesktopAccess;
     }
     /**
-     * @return Whether enable internet access.
+     * @return (Bool) Whether enable internet access.
      * 
      */
     public Boolean enableInternetAccess() {
         return this.enableInternetAccess;
     }
     /**
-     * @return The ids of filesystem.
+     * @return (List) The ids of filesystem.
      * 
      */
     public List<String> fileSystemIds() {
         return this.fileSystemIds;
     }
     /**
-     * @return The ID of the Ram Directory.
+     * @return (String) The ID of the Ram Directory.
      * 
      */
     public String id() {
@@ -271,70 +271,70 @@ public final class GetRamDirectoriesDirectory {
         return this.logs;
     }
     /**
-     * @return Whether to enable MFA.
+     * @return (Bool) Whether to enable MFA.
      * 
      */
     public Boolean mfaEnabled() {
         return this.mfaEnabled;
     }
     /**
-     * @return The ID of ram directory.
+     * @return (String) The ID of ram directory.
      * 
      */
     public String ramDirectoryId() {
         return this.ramDirectoryId;
     }
     /**
-     * @return The name of directory.
+     * @return (String) The name of directory.
      * 
      */
     public String ramDirectoryName() {
         return this.ramDirectoryName;
     }
     /**
-     * @return Whether to enable SSO.
+     * @return (Bool) Whether to enable SSO.
      * 
      */
     public Boolean ssoEnabled() {
         return this.ssoEnabled;
     }
     /**
-     * @return The status of directory.
+     * @return The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The address of sub DNS.
+     * @return (List) The address of sub DNS.
      * 
      */
     public List<String> subDnsAddresses() {
         return this.subDnsAddresses;
     }
     /**
-     * @return The Name of the sub-domain.
+     * @return (String) The Name of the sub-domain.
      * 
      */
     public String subDomainName() {
         return this.subDomainName;
     }
     /**
-     * @return The trust password.
+     * @return (String) The trust password.
      * 
      */
     public String trustPassword() {
         return this.trustPassword;
     }
     /**
-     * @return The ID of the vpc.
+     * @return (String) The ID of the vpc.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return List of vSwitch IDs in the directory.
+     * @return (List) List of vSwitch IDs in the directory.
      * 
      */
     public List<String> vswitchIds() {

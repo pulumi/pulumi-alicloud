@@ -40,29 +40,41 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
         :param pulumi.Input[_builtins.int] account_number: The number of multi account. It will be ignored when `cfw_account = false`.
         :param pulumi.Input[_builtins.str] auto_asset_protection: Internet asset protection switch. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         :param pulumi.Input[_builtins.bool] cfw_account: Whether to use multi-account. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
-        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
+        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
+        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
         :param pulumi.Input[_builtins.int] fw_vpc_number: The number of protected VPCs. It will be ignored when `spec = "premium_version"`. Valid values between 2 and 500.
         :param pulumi.Input[_builtins.int] instance_count: The number of assets.
-        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: 20 to 4000.
+        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: `20` to `4000`.
         :param pulumi.Input[_builtins.str] logistics: The logistics address of this order. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Attribute `renew_period` has been deprecated since 1.209.1. Using `renewal_duration` instead.
-        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-               **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renew_period`.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an instance automatically or not. Default value: `ManualRenewal`.
                - `AutoRenewal`: Auto renewal.
                - `ManualRenewal`: Manual renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-                 **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
-        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `premium_version`, `enterprise_version`,`ultimate_version`.
+               
+               > **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
+        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `enterprise_version`, `payg_version`, `premium_version`, `ultimate_version`.
         """
         pulumi.set(__self__, "payment_type", payment_type)
         if account_number is not None:
@@ -107,7 +119,9 @@ class InstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+
+        > **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -143,7 +157,7 @@ class InstanceArgs:
     @pulumi.getter(name="bandWidth")
     def band_width(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         """
         return pulumi.get(self, "band_width")
 
@@ -167,7 +181,9 @@ class InstanceArgs:
     @pulumi.getter(name="cfwLog")
     def cfw_log(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
+        Whether to use log audit. Valid values: `true`, `false`.
+
+        > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
         """
         return pulumi.get(self, "cfw_log")
 
@@ -179,7 +195,9 @@ class InstanceArgs:
     @pulumi.getter(name="cfwLogStorage")
     def cfw_log_storage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The log storage capacity. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
+        The log storage capacity.
+
+        > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
         """
         return pulumi.get(self, "cfw_log_storage")
 
@@ -215,7 +233,7 @@ class InstanceArgs:
     @pulumi.getter(name="ipNumber")
     def ip_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of public IPs that can be protected. Valid values: 20 to 4000.
+        The number of public IPs that can be protected. Valid values: `20` to `4000`.
         """
         return pulumi.get(self, "ip_number")
 
@@ -239,7 +257,9 @@ class InstanceArgs:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        The type of modification. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute an update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -251,7 +271,9 @@ class InstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+        The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+
+        > **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
         """
         return pulumi.get(self, "period")
 
@@ -276,8 +298,9 @@ class InstanceArgs:
     @pulumi.getter(name="renewalDuration")
     def renewal_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-        **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renew_period`.
+
+        > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         """
         return pulumi.get(self, "renewal_duration")
 
@@ -305,7 +328,8 @@ class InstanceArgs:
         - `AutoRenewal`: Auto renewal.
         - `ManualRenewal`: Manual renewal.
         - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-          **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
+
+        > **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -317,7 +341,7 @@ class InstanceArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Current version. Valid values: `premium_version`, `enterprise_version`,`ultimate_version`.
+        Current version. Valid values: `enterprise_version`, `payg_version`, `premium_version`, `ultimate_version`.
         """
         return pulumi.get(self, "spec")
 
@@ -357,32 +381,44 @@ class _InstanceState:
 
         :param pulumi.Input[_builtins.int] account_number: The number of multi account. It will be ignored when `cfw_account = false`.
         :param pulumi.Input[_builtins.str] auto_asset_protection: Internet asset protection switch. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         :param pulumi.Input[_builtins.bool] cfw_account: Whether to use multi-account. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
-        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
-        :param pulumi.Input[_builtins.str] create_time: The creation time.
-        :param pulumi.Input[_builtins.str] end_time: The end time.
+        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
+        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time.
+        :param pulumi.Input[_builtins.str] end_time: (String) The end time.
         :param pulumi.Input[_builtins.int] fw_vpc_number: The number of protected VPCs. It will be ignored when `spec = "premium_version"`. Valid values between 2 and 500.
         :param pulumi.Input[_builtins.int] instance_count: The number of assets.
-        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: 20 to 4000.
+        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: `20` to `4000`.
         :param pulumi.Input[_builtins.str] logistics: The logistics address of this order. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
-        :param pulumi.Input[_builtins.str] release_time: The release time.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+        :param pulumi.Input[_builtins.str] release_time: (String) The release time.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Attribute `renew_period` has been deprecated since 1.209.1. Using `renewal_duration` instead.
-        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-               **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renew_period`.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an instance automatically or not. Default value: `ManualRenewal`.
                - `AutoRenewal`: Auto renewal.
                - `ManualRenewal`: Manual renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-                 **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
-        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `premium_version`, `enterprise_version`,`ultimate_version`.
-        :param pulumi.Input[_builtins.str] status: The status of Cloud Firewall Instance.
-        :param pulumi.Input[_builtins.bool] user_status: (Available since v1.232.0) The user status of Cloud Firewall Instance.
+               
+               > **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
+        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `enterprise_version`, `payg_version`, `premium_version`, `ultimate_version`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Cloud Firewall Instance.
+        :param pulumi.Input[_builtins.bool] user_status: (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
         """
         if account_number is not None:
             pulumi.set(__self__, "account_number", account_number)
@@ -462,7 +498,7 @@ class _InstanceState:
     @pulumi.getter(name="bandWidth")
     def band_width(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         """
         return pulumi.get(self, "band_width")
 
@@ -486,7 +522,9 @@ class _InstanceState:
     @pulumi.getter(name="cfwLog")
     def cfw_log(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
+        Whether to use log audit. Valid values: `true`, `false`.
+
+        > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
         """
         return pulumi.get(self, "cfw_log")
 
@@ -498,7 +536,9 @@ class _InstanceState:
     @pulumi.getter(name="cfwLogStorage")
     def cfw_log_storage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The log storage capacity. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
+        The log storage capacity.
+
+        > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
         """
         return pulumi.get(self, "cfw_log_storage")
 
@@ -510,7 +550,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -522,7 +562,7 @@ class _InstanceState:
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The end time.
+        (String) The end time.
         """
         return pulumi.get(self, "end_time")
 
@@ -558,7 +598,7 @@ class _InstanceState:
     @pulumi.getter(name="ipNumber")
     def ip_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of public IPs that can be protected. Valid values: 20 to 4000.
+        The number of public IPs that can be protected. Valid values: `20` to `4000`.
         """
         return pulumi.get(self, "ip_number")
 
@@ -582,7 +622,9 @@ class _InstanceState:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        The type of modification. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute an update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -594,7 +636,9 @@ class _InstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+
+        > **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -606,7 +650,9 @@ class _InstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+        The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+
+        > **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
         """
         return pulumi.get(self, "period")
 
@@ -618,7 +664,7 @@ class _InstanceState:
     @pulumi.getter(name="releaseTime")
     def release_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The release time.
+        (String) The release time.
         """
         return pulumi.get(self, "release_time")
 
@@ -643,8 +689,9 @@ class _InstanceState:
     @pulumi.getter(name="renewalDuration")
     def renewal_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-        **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renew_period`.
+
+        > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         """
         return pulumi.get(self, "renewal_duration")
 
@@ -672,7 +719,8 @@ class _InstanceState:
         - `AutoRenewal`: Auto renewal.
         - `ManualRenewal`: Manual renewal.
         - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-          **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
+
+        > **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -684,7 +732,7 @@ class _InstanceState:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Current version. Valid values: `premium_version`, `enterprise_version`,`ultimate_version`.
+        Current version. Valid values: `enterprise_version`, `payg_version`, `premium_version`, `ultimate_version`.
         """
         return pulumi.get(self, "spec")
 
@@ -696,7 +744,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Cloud Firewall Instance.
+        (String) The status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "status")
 
@@ -708,7 +756,7 @@ class _InstanceState:
     @pulumi.getter(name="userStatus")
     def user_status(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Available since v1.232.0) The user status of Cloud Firewall Instance.
+        (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "user_status")
 
@@ -765,6 +813,7 @@ class Instance(pulumi.CustomResource):
         ```
 
         create a subscription instance
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -793,27 +842,39 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] account_number: The number of multi account. It will be ignored when `cfw_account = false`.
         :param pulumi.Input[_builtins.str] auto_asset_protection: Internet asset protection switch. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         :param pulumi.Input[_builtins.bool] cfw_account: Whether to use multi-account. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
-        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
+        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
+        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
         :param pulumi.Input[_builtins.int] fw_vpc_number: The number of protected VPCs. It will be ignored when `spec = "premium_version"`. Valid values between 2 and 500.
         :param pulumi.Input[_builtins.int] instance_count: The number of assets.
-        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: 20 to 4000.
+        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: `20` to `4000`.
         :param pulumi.Input[_builtins.str] logistics: The logistics address of this order. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Attribute `renew_period` has been deprecated since 1.209.1. Using `renewal_duration` instead.
-        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-               **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renew_period`.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an instance automatically or not. Default value: `ManualRenewal`.
                - `AutoRenewal`: Auto renewal.
                - `ManualRenewal`: Manual renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-                 **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
-        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `premium_version`, `enterprise_version`,`ultimate_version`.
+               
+               > **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
+        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `enterprise_version`, `payg_version`, `premium_version`, `ultimate_version`.
         """
         ...
     @overload
@@ -844,6 +905,7 @@ class Instance(pulumi.CustomResource):
         ```
 
         create a subscription instance
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -977,32 +1039,44 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] account_number: The number of multi account. It will be ignored when `cfw_account = false`.
         :param pulumi.Input[_builtins.str] auto_asset_protection: Internet asset protection switch. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        :param pulumi.Input[_builtins.int] band_width: Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         :param pulumi.Input[_builtins.bool] cfw_account: Whether to use multi-account. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
-        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
-        :param pulumi.Input[_builtins.str] create_time: The creation time.
-        :param pulumi.Input[_builtins.str] end_time: The end time.
+        :param pulumi.Input[_builtins.bool] cfw_log: Whether to use log audit. Valid values: `true`, `false`.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
+        :param pulumi.Input[_builtins.int] cfw_log_storage: The log storage capacity.
+               
+               > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time.
+        :param pulumi.Input[_builtins.str] end_time: (String) The end time.
         :param pulumi.Input[_builtins.int] fw_vpc_number: The number of protected VPCs. It will be ignored when `spec = "premium_version"`. Valid values between 2 and 500.
         :param pulumi.Input[_builtins.int] instance_count: The number of assets.
-        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: 20 to 4000.
+        :param pulumi.Input[_builtins.int] ip_number: The number of public IPs that can be protected. Valid values: `20` to `4000`.
         :param pulumi.Input[_builtins.str] logistics: The logistics address of this order. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
-        :param pulumi.Input[_builtins.str] release_time: The release time.
+        :param pulumi.Input[_builtins.str] modify_type: The type of modification. Valid values: `Upgrade`, `Downgrade`.
+               
+               > **NOTE:** The `modify_type` is required when you execute an update operation.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.int] period: The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+               
+               > **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+        :param pulumi.Input[_builtins.str] release_time: (String) The release time.
         :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period. Attribute `renew_period` has been deprecated since 1.209.1. Using `renewal_duration` instead.
-        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-               **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        :param pulumi.Input[_builtins.int] renewal_duration: Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renew_period`.
+               
+               > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an instance automatically or not. Default value: `ManualRenewal`.
                - `AutoRenewal`: Auto renewal.
                - `ManualRenewal`: Manual renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-                 **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
-        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `premium_version`, `enterprise_version`,`ultimate_version`.
-        :param pulumi.Input[_builtins.str] status: The status of Cloud Firewall Instance.
-        :param pulumi.Input[_builtins.bool] user_status: (Available since v1.232.0) The user status of Cloud Firewall Instance.
+               
+               > **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
+        :param pulumi.Input[_builtins.str] spec: Current version. Valid values: `enterprise_version`, `payg_version`, `premium_version`, `ultimate_version`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Cloud Firewall Instance.
+        :param pulumi.Input[_builtins.bool] user_status: (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1105,7 +1179,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="bandWidth")
     def band_width(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Public network processing capability. Valid values: 10 to 15000. Unit: Mbps.
+        Public network processing capability. Valid values: `10` to `15000`. Unit: Mbps.
         """
         return pulumi.get(self, "band_width")
 
@@ -1121,7 +1195,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="cfwLog")
     def cfw_log(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to use log audit. Valid values: `true`, `false`. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
+        Whether to use log audit. Valid values: `true`, `false`.
+
+        > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, `cfw_log` can only be set to `true`, `cfw_log` cannot be modified to `false`.
         """
         return pulumi.get(self, "cfw_log")
 
@@ -1129,7 +1205,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="cfwLogStorage")
     def cfw_log_storage(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The log storage capacity. **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
+        The log storage capacity.
+
+        > **NOTE:** From version 1.232.0, When `payment_type` is set to `PayAsYouGo`, or `cfw_log` is set to `false`, `cfw_log_storage` will be ignored.
         """
         return pulumi.get(self, "cfw_log_storage")
 
@@ -1137,7 +1215,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1145,7 +1223,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="endTime")
     def end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The end time.
+        (String) The end time.
         """
         return pulumi.get(self, "end_time")
 
@@ -1169,7 +1247,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="ipNumber")
     def ip_number(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of public IPs that can be protected. Valid values: 20 to 4000.
+        The number of public IPs that can be protected. Valid values: `20` to `4000`.
         """
         return pulumi.get(self, "ip_number")
 
@@ -1185,7 +1263,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modify_type` is required when you execute an update operation.
+        The type of modification. Valid values: `Upgrade`, `Downgrade`.
+
+        > **NOTE:** The `modify_type` is required when you execute an update operation.
         """
         return pulumi.get(self, "modify_type")
 
@@ -1193,7 +1273,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+
+        > **NOTE:** From version 1.220.0, `payment_type` can be set to `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1201,7 +1283,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`. **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
+        The prepaid period. Valid values: `1`, `3`, `6`, `12`, `24`, `36`.
+
+        > **NOTE:** 1 and 3 available since 1.204.1. If `payment_type` is set to `Subscription`, `period` is required. Otherwise, it will be ignored.
         """
         return pulumi.get(self, "period")
 
@@ -1209,7 +1293,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="releaseTime")
     def release_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The release time.
+        (String) The release time.
         """
         return pulumi.get(self, "release_time")
 
@@ -1226,8 +1310,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="renewalDuration")
     def renewal_duration(self) -> pulumi.Output[_builtins.int]:
         """
-        Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`.
-        **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
+        Auto-Renewal Duration. It is required under the condition that `renewal_status` is `AutoRenewal`. Valid values: `1`, `2`, `3`, `6`, `12`. This parameter conflicts with `renew_period`.
+
+        > **NOTE:** `renewal_duration` takes effect only if `payment_type` is set to `Subscription`, and `renewal_status` is set to `AutoRenewal`.
         """
         return pulumi.get(self, "renewal_duration")
 
@@ -1247,7 +1332,8 @@ class Instance(pulumi.CustomResource):
         - `AutoRenewal`: Auto renewal.
         - `ManualRenewal`: Manual renewal.
         - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-          **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
+
+        > **NOTE:** `renewal_status` takes effect only if `payment_type` is set to `Subscription`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -1255,7 +1341,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[_builtins.str]:
         """
-        Current version. Valid values: `premium_version`, `enterprise_version`,`ultimate_version`.
+        Current version. Valid values: `enterprise_version`, `payg_version`, `premium_version`, `ultimate_version`.
         """
         return pulumi.get(self, "spec")
 
@@ -1263,7 +1349,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Cloud Firewall Instance.
+        (String) The status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "status")
 
@@ -1271,7 +1357,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="userStatus")
     def user_status(self) -> pulumi.Output[_builtins.bool]:
         """
-        (Available since v1.232.0) The user status of Cloud Firewall Instance.
+        (Bool, Available since v1.232.0) The user status of Cloud Firewall Instance.
         """
         return pulumi.get(self, "user_status")
 

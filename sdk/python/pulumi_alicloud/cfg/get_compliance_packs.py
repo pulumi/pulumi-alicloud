@@ -80,7 +80,7 @@ class GetCompliancePacksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Compliance Pack names.
+        (List) A list of Compliance Pack names.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetCompliancePacksResult:
     @pulumi.getter
     def packs(self) -> Sequence['outputs.GetCompliancePacksPackResult']:
         """
-        A list of Config Compliance Packs. Each element contains the following attributes:
+        A list of Config Compliance Packs.
         """
         return pulumi.get(self, "packs")
 
@@ -101,7 +101,7 @@ class GetCompliancePacksResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -151,7 +151,7 @@ def get_compliance_packs(enable_details: Optional[_builtins.bool] = None,
     :param Sequence[_builtins.str] ids: A list of Compliance Pack IDs.
     :param _builtins.str name_regex: A regex string to filter results by Compliance Pack name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid values `ACTIVE`, `CREATING`.
+    :param _builtins.str status: The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -200,7 +200,7 @@ def get_compliance_packs_output(enable_details: pulumi.Input[Optional[_builtins.
     :param Sequence[_builtins.str] ids: A list of Compliance Pack IDs.
     :param _builtins.str name_regex: A regex string to filter results by Compliance Pack name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid values `ACTIVE`, `CREATING`.
+    :param _builtins.str status: The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

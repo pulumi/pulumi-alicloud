@@ -146,7 +146,9 @@ export class ServerGroupServerAttachment extends pulumi.CustomResource {
      */
     declare public readonly serverId: pulumi.Output<string>;
     /**
-     * The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+     * The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+     *
+     * > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -217,7 +219,9 @@ export interface ServerGroupServerAttachmentState {
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
-     * The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+     * The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+     *
+     * > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -247,7 +251,9 @@ export interface ServerGroupServerAttachmentArgs {
      */
     serverId: pulumi.Input<string>;
     /**
-     * The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+     * The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+     *
+     * > **NOTE:** From version 1.246.0, `type` can be set to `eci`.
      */
     type?: pulumi.Input<string | undefined>;
     /**

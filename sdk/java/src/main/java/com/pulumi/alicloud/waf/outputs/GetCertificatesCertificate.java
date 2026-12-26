@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetCertificatesCertificate {
     /**
-     * @return Certificate recording ID.
+     * @return (String) Certificate recording ID.
      * 
      */
     private String certificateId;
     /**
-     * @return Your certificate name.
+     * @return (String) Your certificate name.
      * 
      */
     private String certificateName;
     /**
-     * @return Certificate bound to the domain name.
+     * @return (String) Certificate bound to the domain name.
      * 
      */
     private String commonName;
@@ -33,7 +33,7 @@ public final class GetCertificatesCertificate {
      */
     private String domain;
     /**
-     * @return The ID of the Certificate.
+     * @return (String) The ID of the Certificate.
      * 
      */
     private String id;
@@ -42,26 +42,34 @@ public final class GetCertificatesCertificate {
      * 
      */
     private String instanceId;
+    /**
+     * @return (Bool) Indicates whether the certificate is in use.
+     * 
+     */
     private Boolean isUsing;
+    /**
+     * @return (List) The Subject Alternative Names (SAN) of the certificate.
+     * 
+     */
     private List<String> sans;
 
     private GetCertificatesCertificate() {}
     /**
-     * @return Certificate recording ID.
+     * @return (String) Certificate recording ID.
      * 
      */
     public String certificateId() {
         return this.certificateId;
     }
     /**
-     * @return Your certificate name.
+     * @return (String) Your certificate name.
      * 
      */
     public String certificateName() {
         return this.certificateName;
     }
     /**
-     * @return Certificate bound to the domain name.
+     * @return (String) Certificate bound to the domain name.
      * 
      */
     public String commonName() {
@@ -75,7 +83,7 @@ public final class GetCertificatesCertificate {
         return this.domain;
     }
     /**
-     * @return The ID of the Certificate.
+     * @return (String) The ID of the Certificate.
      * 
      */
     public String id() {
@@ -88,9 +96,17 @@ public final class GetCertificatesCertificate {
     public String instanceId() {
         return this.instanceId;
     }
+    /**
+     * @return (Bool) Indicates whether the certificate is in use.
+     * 
+     */
     public Boolean isUsing() {
         return this.isUsing;
     }
+    /**
+     * @return (List) The Subject Alternative Names (SAN) of the certificate.
+     * 
+     */
     public List<String> sans() {
         return this.sans;
     }

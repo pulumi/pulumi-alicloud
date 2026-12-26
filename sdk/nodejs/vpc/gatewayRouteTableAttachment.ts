@@ -90,7 +90,7 @@ export class GatewayRouteTableAttachment extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -106,7 +106,7 @@ export class GatewayRouteTableAttachment extends pulumi.CustomResource {
      */
     declare public readonly routeTableId: pulumi.Output<string>;
     /**
-     * The status of the IPv4 Gateway instance. Value:
+     * (String) The status of the IPv4 Gateway instance. Value:
      * - **Creating**: The function is being created.
      * - **Created**: Created and available.
      * - **Modifying**: is being modified.
@@ -158,7 +158,7 @@ export class GatewayRouteTableAttachment extends pulumi.CustomResource {
  */
 export interface GatewayRouteTableAttachmentState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -174,7 +174,7 @@ export interface GatewayRouteTableAttachmentState {
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the IPv4 Gateway instance. Value:
+     * (String) The status of the IPv4 Gateway instance. Value:
      * - **Creating**: The function is being created.
      * - **Created**: Created and available.
      * - **Modifying**: is being modified.

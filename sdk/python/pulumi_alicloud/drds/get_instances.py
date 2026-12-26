@@ -59,7 +59,7 @@ class GetInstancesResult:
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
         """
-        A list of DRDS descriptions.
+        (List) A list of DRDS descriptions.
         """
         return pulumi.get(self, "descriptions")
 
@@ -75,7 +75,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of DRDS instance IDs.
+        (List) A list of DRDS instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -120,10 +120,10 @@ def get_instances(description_regex: Optional[_builtins.str] = None,
                   output_file: Optional[_builtins.str] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInstancesResult:
     """
-    The `drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+    The `drds_get_instances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
     Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
 
-    > **NOTE:** Available in 1.35.0+.
+    > **NOTE:** Available since v1.35.0+.
 
     ## Example Usage
 
@@ -132,14 +132,15 @@ def get_instances(description_regex: Optional[_builtins.str] = None,
     import pulumi_alicloud as alicloud
 
     drds_instances_ds = alicloud.drds.get_instances(name_regex="drds-\\\\d+",
-       ids=["drdsabc123456"])
+        ids=["drdsabc123456"])
     pulumi.export("firstDbInstanceId", drds_instances_ds.instances[0].id)
     ```
 
 
     :param _builtins.str description_regex: A regex string to filter results by instance description.
     :param Sequence[_builtins.str] ids: A list of DRDS instance IDs.
-    :param _builtins.str name_regex: A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+    :param _builtins.str name_regex: A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `description_regex` instead.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex
@@ -163,10 +164,10 @@ def get_instances_output(description_regex: pulumi.Input[Optional[_builtins.str]
                          output_file: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
-    The `drds.Instance` data source provides a collection of DRDS instances available in Alibaba Cloud account.
+    The `drds_get_instances` data source provides a collection of DRDS instances available in Alibaba Cloud account.
     Filters support regular expression for the instance name, searches by tags, and other filters which are listed below.
 
-    > **NOTE:** Available in 1.35.0+.
+    > **NOTE:** Available since v1.35.0+.
 
     ## Example Usage
 
@@ -175,14 +176,15 @@ def get_instances_output(description_regex: pulumi.Input[Optional[_builtins.str]
     import pulumi_alicloud as alicloud
 
     drds_instances_ds = alicloud.drds.get_instances(name_regex="drds-\\\\d+",
-       ids=["drdsabc123456"])
+        ids=["drdsabc123456"])
     pulumi.export("firstDbInstanceId", drds_instances_ds.instances[0].id)
     ```
 
 
     :param _builtins.str description_regex: A regex string to filter results by instance description.
     :param Sequence[_builtins.str] ids: A list of DRDS instance IDs.
-    :param _builtins.str name_regex: A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
+    :param _builtins.str name_regex: A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use `description_regex` instead.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex

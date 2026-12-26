@@ -147,7 +147,7 @@ export interface GetNatFirewallsArgs {
      */
     regionNo?: string;
     /**
-     * The status of the resource
+     * The status of the NAT firewall. Supported values:
      */
     status?: string;
     /**
@@ -161,7 +161,7 @@ export interface GetNatFirewallsArgs {
  */
 export interface GetNatFirewallsResult {
     /**
-     * A list of Nat Firewall Entries. Each element contains the following attributes:
+     * A list of Nat Firewall Entries.
      */
     readonly firewalls: outputs.cloudfirewall.GetNatFirewallsFirewall[];
     /**
@@ -169,39 +169,39 @@ export interface GetNatFirewallsResult {
      */
     readonly id: string;
     /**
-     * A list of Nat Firewall IDs.
+     * (List) A list of Nat Firewall IDs.
      */
     readonly ids: string[];
     readonly lang?: string;
     /**
-     * Member Account ID
+     * (Int) Member Account ID
      */
     readonly memberUid?: number;
     /**
-     * NAT gateway ID
+     * (String) NAT gateway ID
      */
     readonly natGatewayId?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * NAT firewall ID
+     * (String) NAT firewall ID
      */
     readonly proxyId?: string;
     /**
-     * NAT firewall name
+     * (String) NAT firewall name
      */
     readonly proxyName?: string;
     /**
-     * The region ID of the NAT firewall.
+     * (String) The region ID of the NAT firewall.
      */
     readonly regionNo?: string;
     /**
-     * The status of the NAT firewall.
+     * (String) The status of the NAT firewall.
      */
     readonly status?: string;
     /**
-     * The ID of the VPC instance.
+     * (String) The ID of the VPC instance.
      */
     readonly vpcId?: string;
 }
@@ -346,7 +346,7 @@ export interface GetNatFirewallsOutputArgs {
      */
     regionNo?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the NAT firewall. Supported values:
      */
     status?: pulumi.Input<string | undefined>;
     /**

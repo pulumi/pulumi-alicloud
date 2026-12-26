@@ -51,7 +51,7 @@ class GetMscSubContactsResult:
     @pulumi.getter
     def contacts(self) -> Sequence['outputs.GetMscSubContactsContactResult']:
         """
-        A list of Msc Sub Contacts. Each element contains the following attributes:
+        A list of Msc Sub Contacts.
         """
         return pulumi.get(self, "contacts")
 
@@ -77,7 +77,7 @@ class GetMscSubContactsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Contact names.
+        (List) A list of Contact names.
         """
         return pulumi.get(self, "names")
 

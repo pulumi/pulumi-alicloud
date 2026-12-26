@@ -11,77 +11,77 @@ import java.util.Objects;
 @CustomType
 public final class GetDBClusterLakeVersionsVersion {
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     private String commodityCode;
     /**
-     * @return The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+     * @return (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
      * 
      */
     private String computeResource;
     /**
-     * @return The endpoint of the cluster.
+     * @return (String) The endpoint of the cluster.
      * 
      */
     private String connectionString;
     /**
-     * @return The CreateTime of the ADB cluster.
+     * @return (String) The CreateTime of the ADB cluster.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The ID of the DBCluster.
      * 
      */
     private String dbClusterId;
     /**
-     * @return The db cluster version.
+     * @return (String) The db cluster version.
      * 
      */
     private String dbClusterVersion;
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     private String engine;
     /**
-     * @return The engine version of the database.
+     * @return (String) The engine version of the database.
      * 
      */
     private String engineVersion;
     /**
-     * @return The time when the cluster expires.
+     * @return (String) The time when the cluster expires.
      * 
      */
     private String expireTime;
     /**
-     * @return Indicates whether the cluster has expired.
+     * @return (String) Indicates whether the cluster has expired.
      * 
      */
     private String expired;
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The ID of the DBCluster.
      * 
      */
     private String id;
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     private String lockMode;
     /**
-     * @return The reason why the cluster is locked.
+     * @return (String) The reason why the cluster is locked.
      * 
      */
     private String lockReason;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The port that is used to access the cluster.
+     * @return (String) The port that is used to access the cluster.
      * 
      */
     private String port;
@@ -96,127 +96,127 @@ public final class GetDBClusterLakeVersionsVersion {
      */
     private String status;
     /**
-     * @return The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+     * @return (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
      * 
      */
     private String storageResource;
     /**
-     * @return The vpc id.
+     * @return (String) The vpc id.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID  of the resource.
+     * @return (String) The zone ID  of the resource.
      * 
      */
     private String zoneId;
 
     private GetDBClusterLakeVersionsVersion() {}
     /**
-     * @return The name of the service.
+     * @return (String) The name of the service.
      * 
      */
     public String commodityCode() {
         return this.commodityCode;
     }
     /**
-     * @return The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
+     * @return (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries.
      * 
      */
     public String computeResource() {
         return this.computeResource;
     }
     /**
-     * @return The endpoint of the cluster.
+     * @return (String) The endpoint of the cluster.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return The CreateTime of the ADB cluster.
+     * @return (String) The CreateTime of the ADB cluster.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The ID of the DBCluster.
      * 
      */
     public String dbClusterId() {
         return this.dbClusterId;
     }
     /**
-     * @return The db cluster version.
+     * @return (String) The db cluster version.
      * 
      */
     public String dbClusterVersion() {
         return this.dbClusterVersion;
     }
     /**
-     * @return The engine of the database.
+     * @return (String) The engine of the database.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The engine version of the database.
+     * @return (String) The engine version of the database.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The time when the cluster expires.
+     * @return (String) The time when the cluster expires.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return Indicates whether the cluster has expired.
+     * @return (String) Indicates whether the cluster has expired.
      * 
      */
     public String expired() {
         return this.expired;
     }
     /**
-     * @return The ID of the DBCluster.
+     * @return (String) The ID of the DBCluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The reason why the cluster is locked.
+     * @return (String) The reason why the cluster is locked.
      * 
      */
     public String lockReason() {
         return this.lockReason;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The port that is used to access the cluster.
+     * @return (String) The port that is used to access the cluster.
      * 
      */
     public String port() {
@@ -237,28 +237,28 @@ public final class GetDBClusterLakeVersionsVersion {
         return this.status;
     }
     /**
-     * @return The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
+     * @return (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations.
      * 
      */
     public String storageResource() {
         return this.storageResource;
     }
     /**
-     * @return The vpc id.
+     * @return (String) The vpc id.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID  of the resource.
+     * @return (String) The zone ID  of the resource.
      * 
      */
     public String zoneId() {

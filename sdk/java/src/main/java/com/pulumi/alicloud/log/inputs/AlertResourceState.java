@@ -46,14 +46,14 @@ public final class AlertResourceState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The type of alert resources, must be user or project, &#39;user&#39; for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; &#39;project&#39; for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard.
+     * The type of alert resources, must be user or project, `user` for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of alert resources, must be user or project, &#39;user&#39; for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; &#39;project&#39; for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard.
+     * @return The type of alert resources, must be user or project, `user` for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -129,7 +129,7 @@ public final class AlertResourceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The type of alert resources, must be user or project, &#39;user&#39; for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; &#39;project&#39; for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard.
+         * @param type The type of alert resources, must be user or project, `user` for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class AlertResourceState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type The type of alert resources, must be user or project, &#39;user&#39; for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; &#39;project&#39; for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard.
+         * @param type The type of alert resources, must be user or project, `user` for init aliyuncloud account&#39;s alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `project` for init project&#39;s alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `user`, `project`.
          * 
          * @return builder
          * 

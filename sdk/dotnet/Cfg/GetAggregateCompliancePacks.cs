@@ -237,16 +237,16 @@ namespace Pulumi.AliCloud.Cfg
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Config Aggregate Compliance Pack names.
+        /// (List) A list of Config Aggregate Compliance Pack names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Config Aggregate Compliance Packs. Each element contains the following attributes:
+        /// A list of Config Aggregate Compliance Packs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAggregateCompliancePacksPackResult> Packs;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
 

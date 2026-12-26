@@ -37,14 +37,22 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * Holds the container that holds the location of the inventory results.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * 
+     * &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
      * 
      */
     @Import(name="destination")
     private @Nullable Output<BucketInventoryDestinationArgs> destination;
 
     /**
-     * @return Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * @return Holds the container that holds the location of the inventory results.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+     * 
+     * &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
      * 
      */
     public Optional<Output<BucketInventoryDestinationArgs>> destination() {
@@ -67,14 +75,14 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+     * Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
      * 
      */
     @Import(name="includedObjectVersions")
     private @Nullable Output<String> includedObjectVersions;
 
     /**
-     * @return Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+     * @return Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
      * 
      */
     public Optional<Output<String>> includedObjectVersions() {
@@ -82,14 +90,18 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+     * Configuration container for incremental inventory.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
      * 
      */
     @Import(name="incrementalInventory")
     private @Nullable Output<BucketInventoryIncrementalInventoryArgs> incrementalInventory;
 
     /**
-     * @return Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+     * @return Configuration container for incremental inventory.
+     * 
+     * &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
      * 
      */
     public Optional<Output<BucketInventoryIncrementalInventoryArgs>> incrementalInventory() {
@@ -112,14 +124,14 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+     * Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
      * 
      */
     @Import(name="isEnabled")
     private @Nullable Output<Boolean> isEnabled;
 
     /**
-     * @return Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+     * @return Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
      * 
      */
     public Optional<Output<Boolean>> isEnabled() {
@@ -210,7 +222,11 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param destination Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+         * @param destination Holds the container that holds the location of the inventory results.
+         * 
+         * &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+         * 
+         * &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
          * 
          * @return builder
          * 
@@ -221,7 +237,11 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param destination Holds the container that holds the location of the inventory results. **Note:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+         * @param destination Holds the container that holds the location of the inventory results.
+         * 
+         * &gt; **NOTE:** The parameter is immutable after resource creation and the exported storage location cannot be modified without recreating the rule. See `destination` below.
+         * 
+         * &gt; **NOTE:** OSS requires the inventory results to have a storage location, so `destination.oss_bucket_destination` must be configured even though the block is optional in the schema. Omitting it makes `PutBucketInventory` fail with `MalformedXML`. The destination bucket must be in the same region as the source bucket.
          * 
          * @return builder
          * 
@@ -252,7 +272,7 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param includedObjectVersions Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+         * @param includedObjectVersions Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
          * 
          * @return builder
          * 
@@ -263,7 +283,7 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param includedObjectVersions Whether the Object version information is included in the list. Valid values: All: export All version information of the Object. Current: exports the Current version of the Object.
+         * @param includedObjectVersions Whether the Object version information is included in the list. Valid values: `All`: export All version information of the Object. Current: exports the Current version of the Object.
          * 
          * @return builder
          * 
@@ -273,7 +293,9 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param incrementalInventory Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+         * @param incrementalInventory Configuration container for incremental inventory.
+         * 
+         * &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
          * 
          * @return builder
          * 
@@ -284,7 +306,9 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param incrementalInventory Configuration container for incremental inventory. **Note:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
+         * @param incrementalInventory Configuration container for incremental inventory.
+         * 
+         * &gt; **NOTE:** The parameter is immutable after resource creation; OSS fixes the incremental export cycle server-side. See `incrementalInventory` below.
          * 
          * @return builder
          * 
@@ -315,7 +339,7 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param isEnabled Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+         * @param isEnabled Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
          * 
          * @return builder
          * 
@@ -326,7 +350,7 @@ public final class BucketInventoryState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param isEnabled Identification of whether the manifest feature is enabled. Valid values: true: Enable the inventory feature. false: Do not enable the manifest feature.
+         * @param isEnabled Identification of whether the manifest feature is enabled. Valid values: `true`: Enable the inventory feature. false: Do not enable the manifest feature.
          * 
          * @return builder
          * 

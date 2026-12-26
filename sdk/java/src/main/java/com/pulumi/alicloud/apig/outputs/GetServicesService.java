@@ -8,6 +8,7 @@ import com.pulumi.alicloud.apig.outputs.GetServicesServiceOutlierDetectionConfig
 import com.pulumi.alicloud.apig.outputs.GetServicesServicePort;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
@@ -17,22 +18,22 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesService {
     /**
-     * @return A list of domain names or fixed addresses.
+     * @return (List) A list of domain names or fixed addresses.
      * 
      */
     private List<String> addresses;
     /**
-     * @return Creation timestamp.
+     * @return (Int) Creation timestamp.
      * 
      */
     private Integer createTimestamp;
     /**
-     * @return DNS servers.
+     * @return (List) DNS servers.
      * 
      */
     private List<String> dnsServers;
     /**
-     * @return Express type.
+     * @return (String) Express type.
      * 
      */
     private String expressType;
@@ -47,22 +48,22 @@ public final class GetServicesService {
      */
     private List<GetServicesServiceHealthCheckConfig> healthCheckConfigs;
     /**
-     * @return Health status.
+     * @return (String) Health status.
      * 
      */
     private String healthStatus;
     /**
-     * @return Healthy panic threshold.
+     * @return (Float) Healthy panic threshold.
      * 
      */
     private Double healthyPanicThreshold;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The namespace of the service.
+     * @return (String) The namespace of the service.
      * 
      */
     private String namespace;
@@ -72,7 +73,7 @@ public final class GetServicesService {
      */
     private List<GetServicesServiceOutlierDetectionConfig> outlierDetectionConfigs;
     /**
-     * @return Outlier endpoints.
+     * @return (List) Outlier endpoints.
      * 
      */
     private List<String> outlierEndpoints;
@@ -82,12 +83,12 @@ public final class GetServicesService {
      */
     private List<GetServicesServicePort> ports;
     /**
-     * @return Service protocol.
+     * @return (String) Protocol TCP|UDP.
      * 
      */
     private String protocol;
     /**
-     * @return The function version or alias.
+     * @return (String) The function version or alias.
      * 
      */
     private String qualifier;
@@ -97,22 +98,22 @@ public final class GetServicesService {
      */
     private String resourceGroupId;
     /**
-     * @return Runtime detail error code.
+     * @return (String) Runtime detail error code.
      * 
      */
     private String runtimeDetailErrorCode;
     /**
-     * @return Runtime detail status.
+     * @return (String) Runtime detail status.
      * 
      */
     private String runtimeDetailStatus;
     /**
-     * @return service id.
+     * @return (String) service id.
      * 
      */
     private String serviceId;
     /**
-     * @return Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+     * @return (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
      * 
      */
     private String serviceName;
@@ -122,40 +123,45 @@ public final class GetServicesService {
      */
     private String sourceType;
     /**
-     * @return Unhealthy endpoints.
+     * @return (List) Unhealthy endpoints.
      * 
      */
     private List<String> unhealthyEndpoints;
     /**
-     * @return Update timestamp.
+     * @return (Int) Update timestamp.
      * 
      */
     private Integer updateTimestamp;
+    /**
+     * @return (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `useSocks5Proxy` is `false`.
+     * 
+     */
+    private Boolean useSocks5Proxy;
 
     private GetServicesService() {}
     /**
-     * @return A list of domain names or fixed addresses.
+     * @return (List) A list of domain names or fixed addresses.
      * 
      */
     public List<String> addresses() {
         return this.addresses;
     }
     /**
-     * @return Creation timestamp.
+     * @return (Int) Creation timestamp.
      * 
      */
     public Integer createTimestamp() {
         return this.createTimestamp;
     }
     /**
-     * @return DNS servers.
+     * @return (List) DNS servers.
      * 
      */
     public List<String> dnsServers() {
         return this.dnsServers;
     }
     /**
-     * @return Express type.
+     * @return (String) Express type.
      * 
      */
     public String expressType() {
@@ -176,28 +182,28 @@ public final class GetServicesService {
         return this.healthCheckConfigs;
     }
     /**
-     * @return Health status.
+     * @return (String) Health status.
      * 
      */
     public String healthStatus() {
         return this.healthStatus;
     }
     /**
-     * @return Healthy panic threshold.
+     * @return (Float) Healthy panic threshold.
      * 
      */
     public Double healthyPanicThreshold() {
         return this.healthyPanicThreshold;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The namespace of the service.
+     * @return (String) The namespace of the service.
      * 
      */
     public String namespace() {
@@ -211,7 +217,7 @@ public final class GetServicesService {
         return this.outlierDetectionConfigs;
     }
     /**
-     * @return Outlier endpoints.
+     * @return (List) Outlier endpoints.
      * 
      */
     public List<String> outlierEndpoints() {
@@ -225,14 +231,14 @@ public final class GetServicesService {
         return this.ports;
     }
     /**
-     * @return Service protocol.
+     * @return (String) Protocol TCP|UDP.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return The function version or alias.
+     * @return (String) The function version or alias.
      * 
      */
     public String qualifier() {
@@ -246,28 +252,28 @@ public final class GetServicesService {
         return this.resourceGroupId;
     }
     /**
-     * @return Runtime detail error code.
+     * @return (String) Runtime detail error code.
      * 
      */
     public String runtimeDetailErrorCode() {
         return this.runtimeDetailErrorCode;
     }
     /**
-     * @return Runtime detail status.
+     * @return (String) Runtime detail status.
      * 
      */
     public String runtimeDetailStatus() {
         return this.runtimeDetailStatus;
     }
     /**
-     * @return service id.
+     * @return (String) service id.
      * 
      */
     public String serviceId() {
         return this.serviceId;
     }
     /**
-     * @return Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+     * @return (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
      * 
      */
     public String serviceName() {
@@ -281,18 +287,25 @@ public final class GetServicesService {
         return this.sourceType;
     }
     /**
-     * @return Unhealthy endpoints.
+     * @return (List) Unhealthy endpoints.
      * 
      */
     public List<String> unhealthyEndpoints() {
         return this.unhealthyEndpoints;
     }
     /**
-     * @return Update timestamp.
+     * @return (Int) Update timestamp.
      * 
      */
     public Integer updateTimestamp() {
         return this.updateTimestamp;
+    }
+    /**
+     * @return (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `useSocks5Proxy` is `false`.
+     * 
+     */
+    public Boolean useSocks5Proxy() {
+        return this.useSocks5Proxy;
     }
 
     public static Builder builder() {
@@ -327,6 +340,7 @@ public final class GetServicesService {
         private String sourceType;
         private List<String> unhealthyEndpoints;
         private Integer updateTimestamp;
+        private Boolean useSocks5Proxy;
         public Builder() {}
         public Builder(GetServicesService defaults) {
     	      Objects.requireNonNull(defaults);
@@ -353,6 +367,7 @@ public final class GetServicesService {
     	      this.sourceType = defaults.sourceType;
     	      this.unhealthyEndpoints = defaults.unhealthyEndpoints;
     	      this.updateTimestamp = defaults.updateTimestamp;
+    	      this.useSocks5Proxy = defaults.useSocks5Proxy;
         }
 
         @CustomType.Setter
@@ -560,6 +575,14 @@ public final class GetServicesService {
             this.updateTimestamp = updateTimestamp;
             return this;
         }
+        @CustomType.Setter
+        public Builder useSocks5Proxy(Boolean useSocks5Proxy) {
+            if (useSocks5Proxy == null) {
+              throw new MissingRequiredPropertyException("GetServicesService", "useSocks5Proxy");
+            }
+            this.useSocks5Proxy = useSocks5Proxy;
+            return this;
+        }
         public GetServicesService build() {
             final var _resultValue = new GetServicesService();
             _resultValue.addresses = addresses;
@@ -585,6 +608,7 @@ public final class GetServicesService {
             _resultValue.sourceType = sourceType;
             _resultValue.unhealthyEndpoints = unhealthyEndpoints;
             _resultValue.updateTimestamp = updateTimestamp;
+            _resultValue.useSocks5Proxy = useSocks5Proxy;
             return _resultValue;
         }
     }

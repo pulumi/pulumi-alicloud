@@ -14,59 +14,59 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetPrometheusPrometheiResult
     {
         /// <summary>
-        /// (Available since v1.214.0) The authorization token. **Note:** `AuthToken` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The authorization token.
         /// </summary>
         public readonly string AuthToken;
         /// <summary>
-        /// The ID of the cluster.
+        /// (String) The ID of the cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The name of the cluster.
+        /// (String) The name of the cluster.
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// The type of the cluster.
+        /// (String) The type of the cluster.
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// The ID of the Grafana workspace.
+        /// (String) The ID of the Grafana workspace.
         /// </summary>
         public readonly string GrafanaInstanceId;
         /// <summary>
-        /// (Available since v1.214.0) The public URL for the HTTP API. **Note:** `HttpApiInterUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The public URL for the HTTP API.
         /// </summary>
         public readonly string HttpApiInterUrl;
         /// <summary>
-        /// (Available since v1.214.0) The internal URL for the HTTP API. **Note:** `HttpApiIntraUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The internal URL for the HTTP API.
         /// </summary>
         public readonly string HttpApiIntraUrl;
         /// <summary>
-        /// The ID of the Prometheus.
+        /// (String) The ID of the Prometheus.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.214.0) The public URL for Pushgateway. **Note:** `PushGateWayInterUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The public URL for Pushgateway.
         /// </summary>
         public readonly string PushGateWayInterUrl;
         /// <summary>
-        /// (Available since v1.214.0) The internal URL for Pushgateway. **Note:** `PushGateWayIntraUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The internal URL for Pushgateway.
         /// </summary>
         public readonly string PushGateWayIntraUrl;
         /// <summary>
-        /// (Available since v1.214.0) The public URL for remote read. **Note:** `RemoteReadInterUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The public URL for remote read.
         /// </summary>
         public readonly string RemoteReadInterUrl;
         /// <summary>
-        /// (Available since v1.214.0) The internal URL for remote read. **Note:** `RemoteReadIntraUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The internal URL for remote read.
         /// </summary>
         public readonly string RemoteReadIntraUrl;
         /// <summary>
-        /// (Available since v1.214.0) The public URL for remote write. **Note:** `RemoteWriteInterUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The public URL for remote write.
         /// </summary>
         public readonly string RemoteWriteInterUrl;
         /// <summary>
-        /// (Available since v1.214.0) The internal URL for remote write. **Note:** `RemoteWriteIntraUrl` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.214.0) The internal URL for remote write.
         /// </summary>
         public readonly string RemoteWriteIntraUrl;
         /// <summary>
@@ -74,11 +74,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The ID of the security group.
+        /// (String) The ID of the security group.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The child instance json string of the globalView instance.
+        /// (String) The child instance json string of the globalView instance.
         /// </summary>
         public readonly string SubClustersJson;
         /// <summary>
@@ -86,11 +86,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the VSwitch.
+        /// (String) The ID of the VSwitch.
         /// </summary>
         public readonly string VswitchId;
 

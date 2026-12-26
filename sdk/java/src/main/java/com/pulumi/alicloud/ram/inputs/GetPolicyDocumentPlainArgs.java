@@ -47,14 +47,14 @@ public final class GetPolicyDocumentPlainArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+     * Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
      * 
      */
     @Import(name="version")
     private @Nullable String version;
 
     /**
-     * @return Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+     * @return Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
      * 
      */
     public Optional<String> version() {
@@ -120,7 +120,7 @@ public final class GetPolicyDocumentPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param version Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+         * @param version Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
          * 
          * @return builder
          * 

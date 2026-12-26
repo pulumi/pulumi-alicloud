@@ -63,7 +63,7 @@ export interface GetAlertRobotsArgs {
      */
     outputFile?: string;
     /**
-     * The robot type.
+     * The robot type. Supported values:
      */
     robotType?: string;
 }
@@ -78,21 +78,21 @@ export interface GetAlertRobotsResult {
      */
     readonly id: string;
     /**
-     * A list of Alert Robot IDs.
+     * (List) A list of Alert Robot IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Alert Robot names.
+     * (List) A list of Alert Robot names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The type of the robot.
+     * (String) The type of the robot.
      */
     readonly robotType?: string;
     /**
-     * A list of Arms Alert Robots. Each element contains the following attributes:
+     * A list of Arms Alert Robots.
      */
     readonly robots: outputs.arms.GetAlertRobotsRobot[];
 }
@@ -153,7 +153,7 @@ export interface GetAlertRobotsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The robot type.
+     * The robot type. Supported values:
      */
     robotType?: pulumi.Input<string | undefined>;
 }

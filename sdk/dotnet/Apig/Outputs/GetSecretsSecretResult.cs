@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetSecretsSecretResult
     {
         /// <summary>
-        /// The creation timestamp of the secret.
+        /// (String) The creation timestamp of the secret.
         /// </summary>
         public readonly string CreateTimestamp;
         /// <summary>
-        /// The secret description.
+        /// (String) The secret description.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string GatewayType;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSecretsSecretKmsConfigResult> KmsConfigs;
         /// <summary>
-        /// The secret name.
+        /// (String) The secret name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The reference count of the secret.
+        /// (Int) The reference count of the secret.
         /// </summary>
         public readonly int ReferenceCount;
         /// <summary>
-        /// The secret ID.
+        /// (String) The secret ID.
         /// </summary>
         public readonly string SecretId;
         /// <summary>
-        /// The secret source.
+        /// (String) The secret source.
         /// </summary>
         public readonly string SecretSource;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The update timestamp of the secret.
+        /// (String) The update timestamp of the secret.
         /// </summary>
         public readonly string UpdateTimestamp;
 

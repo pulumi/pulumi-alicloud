@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsNetworkInterfacePermissionsPermissionResult
     {
         /// <summary>
-        /// Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
+        /// (String) Alibaba Cloud Partner (Certified ISV) account ID or individual user ID.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The ID of the Network Interface Permission.
+        /// (String) The ID of the Network Interface Permission.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string NetworkInterfaceId;
         /// <summary>
-        /// The ID of the Network Interface Permissions.
+        /// (String) The ID of the Network Interface Permissions.
         /// </summary>
         public readonly string NetworkInterfacePermissionId;
         /// <summary>
-        /// The permissions of the Network Interface.
+        /// (String) The permissions of the Network Interface.
         /// </summary>
         public readonly string Permission;
         /// <summary>
-        /// Alibaba Cloud service name.
+        /// (String) Alibaba Cloud service name.
         /// </summary>
         public readonly string ServiceName;
         /// <summary>
-        /// The Status of the Network Interface Permissions.
+        /// The Status of the Network Interface Permissions. Valid values: `Granted`, `Pending`, `Revoked`, `Revoking`.
         /// </summary>
         public readonly string Status;
 

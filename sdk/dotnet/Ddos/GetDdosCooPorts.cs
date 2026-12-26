@@ -214,11 +214,11 @@ namespace Pulumi.AliCloud.Ddos
     public sealed class GetDdosCooPortsResult
     {
         /// <summary>
-        /// The forwarding port.
+        /// (String) The forwarding port.
         /// </summary>
         public readonly string? FrontendPort;
         /// <summary>
-        /// The forwarding protocol.
+        /// (String) The forwarding protocol.
         /// </summary>
         public readonly string? FrontendProtocol;
         /// <summary>
@@ -227,12 +227,12 @@ namespace Pulumi.AliCloud.Ddos
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The Ddoscoo instance ID.
+        /// (String) The Ddoscoo instance ID.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of DdosCoo Ports. Each element contains the following attributes:
+        /// A list of DdosCoo Ports.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDdosCooPortsPortResult> Ports;
 

@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetSnapshotsSnapshotResult
     {
         /// <summary>
-        /// The time when the snapshot was created.
+        /// (String) The time when the snapshot was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the snapshot.
+        /// (String) The description of the snapshot.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the cloud desktop to which the snapshot belongs.
+        /// The ID of the Desktop.
         /// </summary>
         public readonly string DesktopId;
         /// <summary>
-        /// The ID of the Snapshot.
+        /// (String) The ID of the Snapshot.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The progress of creating the snapshot.
+        /// (String) The progress of creating the snapshot.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// The remaining time that is required to create the snapshot. Unit: seconds.
+        /// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
         /// </summary>
         public readonly int RemainTime;
         /// <summary>
-        /// The ID of the snapshot.
+        /// The ID of the Snapshot.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// The name of the snapshot.
+        /// (String) The name of the snapshot.
         /// </summary>
         public readonly string SnapshotName;
         /// <summary>
-        /// The type of the snapshot.
+        /// (String) The type of the snapshot.
         /// </summary>
         public readonly string SnapshotType;
         /// <summary>
-        /// The capacity of the source disk. Unit: GiB.
+        /// (String) The capacity of the source disk. Unit: GiB.
         /// </summary>
         public readonly string SourceDiskSize;
         /// <summary>
-        /// The type of the source disk.
+        /// (String) The type of the source disk.
         /// </summary>
         public readonly string SourceDiskType;
         /// <summary>
-        /// The status of the snapshot.
+        /// (String) The status of the snapshot.
         /// </summary>
         public readonly string Status;
 

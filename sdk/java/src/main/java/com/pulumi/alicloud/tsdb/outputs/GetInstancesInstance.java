@@ -12,218 +12,218 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return Auto renew.
+     * @return (String) Auto renew.
      * 
      */
     private String autoRenew;
     /**
-     * @return The cpu core number of instance.
+     * @return (String) The cpu core number of instance.
      * 
      */
     private String cpuNumber;
     /**
-     * @return The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
+     * @return (String) The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,`cloudEssd` refers to ESSD PL1 disk.
      * 
      */
     private String diskCategory;
     /**
-     * @return The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * @return The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      * 
      */
     private String engineType;
     /**
-     * @return Instance expiration time.
+     * @return (Int) Instance expiration time.
      * 
      */
     private Integer expiredTime;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return The alias of the instance.
+     * @return (String) The alias of the instance.
      * 
      */
     private String instanceAlias;
     /**
-     * @return The specification of the instance.
+     * @return (String) The specification of the instance.
      * 
      */
     private String instanceClass;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+     * @return (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
      * 
      */
     private String instanceStorage;
     /**
-     * @return The memory size of instance.
+     * @return (String) The memory size of instance.
      * 
      */
     private String memorySize;
     /**
-     * @return Instance network type.
+     * @return (String) Instance network type.
      * 
      */
     private String networkType;
     /**
-     * @return The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+     * @return (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
      * 
      */
     private String paymentType;
     /**
-     * @return Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+     * @return Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
      * 
      */
     private String status;
     /**
-     * @return The vpc connection address of instance.
+     * @return (String) The vpc connection address of instance.
      * 
      */
     private String vpcConnectionAddress;
     /**
-     * @return The ID of the virtual private cloud (VPC) that is connected to the instance.
+     * @return (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     private String zoneId;
 
     private GetInstancesInstance() {}
     /**
-     * @return Auto renew.
+     * @return (String) Auto renew.
      * 
      */
     public String autoRenew() {
         return this.autoRenew;
     }
     /**
-     * @return The cpu core number of instance.
+     * @return (String) The cpu core number of instance.
      * 
      */
     public String cpuNumber() {
         return this.cpuNumber;
     }
     /**
-     * @return The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
+     * @return (String) The disk type of instance. `cloudSsd` refers to SSD disk, `cloudEfficiency` refers to efficiency disk,`cloudEssd` refers to ESSD PL1 disk.
      * 
      */
     public String diskCategory() {
         return this.diskCategory;
     }
     /**
-     * @return The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+     * @return The engine type of instance. Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
      * 
      */
     public String engineType() {
         return this.engineType;
     }
     /**
-     * @return Instance expiration time.
+     * @return (Int) Instance expiration time.
      * 
      */
     public Integer expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The alias of the instance.
+     * @return (String) The alias of the instance.
      * 
      */
     public String instanceAlias() {
         return this.instanceAlias;
     }
     /**
-     * @return The specification of the instance.
+     * @return (String) The specification of the instance.
      * 
      */
     public String instanceClass() {
         return this.instanceClass;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+     * @return (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
      * 
      */
     public String instanceStorage() {
         return this.instanceStorage;
     }
     /**
-     * @return The memory size of instance.
+     * @return (String) The memory size of instance.
      * 
      */
     public String memorySize() {
         return this.memorySize;
     }
     /**
-     * @return Instance network type.
+     * @return (String) Instance network type.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+     * @return (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+     * @return Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The vpc connection address of instance.
+     * @return (String) The vpc connection address of instance.
      * 
      */
     public String vpcConnectionAddress() {
         return this.vpcConnectionAddress;
     }
     /**
-     * @return The ID of the virtual private cloud (VPC) that is connected to the instance.
+     * @return (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     public String zoneId() {

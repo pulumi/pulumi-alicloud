@@ -180,28 +180,28 @@ public class VpcEndpointZone extends com.pulumi.resources.CustomResource {
         return this.eniIp;
     }
     /**
-     * (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+     * (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+     * @return (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The state of the zone.
+     * (String) The state of the zone.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the zone.
+     * @return (String) The state of the zone.
      * 
      */
     public Output<String> status() {

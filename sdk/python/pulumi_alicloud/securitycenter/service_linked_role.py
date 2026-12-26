@@ -32,7 +32,7 @@ class _ServiceLinkedRoleState:
         """
         Input properties used for looking up and filtering ServiceLinkedRole resources.
 
-        :param pulumi.Input[_builtins.bool] status: The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        :param pulumi.Input[_builtins.bool] status: (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -41,7 +41,7 @@ class _ServiceLinkedRoleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         return pulumi.get(self, "status")
 
@@ -167,7 +167,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] status: The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        :param pulumi.Input[_builtins.bool] status: (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -188,7 +188,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.bool]:
         """
-        The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+        (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
         """
         return pulumi.get(self, "status")
 

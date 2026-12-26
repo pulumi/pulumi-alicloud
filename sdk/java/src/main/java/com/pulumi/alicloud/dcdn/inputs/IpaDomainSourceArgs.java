@@ -61,14 +61,14 @@ public final class IpaDomainSourceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+     * The type of the origin server. Valid values: `domain`, `ipaddr`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+     * @return The type of the origin server. Valid values: `domain`, `ipaddr`.
      * 
      */
     public Output<String> type() {
@@ -182,7 +182,7 @@ public final class IpaDomainSourceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param type The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+         * @param type The type of the origin server. Valid values: `domain`, `ipaddr`.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class IpaDomainSourceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param type The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+         * @param type The type of the origin server. Valid values: `domain`, `ipaddr`.
          * 
          * @return builder
          * 

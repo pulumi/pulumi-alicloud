@@ -12,12 +12,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ApplyDomainValidationList {
     /**
-     * @return The record value used when the domain is validated through a CNAME record.
+     * @return (String) The record value used when the domain is validated through a CNAME record.
      * 
      */
     private @Nullable String cname;
     /**
-     * @return The host record used when the domain is validated through a CNAME record.
+     * @return (String) The host record used when the domain is validated through a CNAME record.
      * 
      */
     private @Nullable String cnameKey;
@@ -27,36 +27,36 @@ public final class ApplyDomainValidationList {
      */
     private @Nullable String domain;
     /**
-     * @return The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+     * @return (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
      * 
      */
     private @Nullable String rootDomain;
     /**
-     * @return The host record of the validation record.
+     * @return (String) The host record of the validation record.
      * 
      */
     private @Nullable String validationKey;
     /**
-     * @return The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+     * @return (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
      * 
      */
     private @Nullable String validationType;
     /**
-     * @return The value of the validation record.
+     * @return (String) The value of the validation record.
      * 
      */
     private @Nullable String validationValue;
 
     private ApplyDomainValidationList() {}
     /**
-     * @return The record value used when the domain is validated through a CNAME record.
+     * @return (String) The record value used when the domain is validated through a CNAME record.
      * 
      */
     public Optional<String> cname() {
         return Optional.ofNullable(this.cname);
     }
     /**
-     * @return The host record used when the domain is validated through a CNAME record.
+     * @return (String) The host record used when the domain is validated through a CNAME record.
      * 
      */
     public Optional<String> cnameKey() {
@@ -70,28 +70,28 @@ public final class ApplyDomainValidationList {
         return Optional.ofNullable(this.domain);
     }
     /**
-     * @return The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+     * @return (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
      * 
      */
     public Optional<String> rootDomain() {
         return Optional.ofNullable(this.rootDomain);
     }
     /**
-     * @return The host record of the validation record.
+     * @return (String) The host record of the validation record.
      * 
      */
     public Optional<String> validationKey() {
         return Optional.ofNullable(this.validationKey);
     }
     /**
-     * @return The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+     * @return (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
      * 
      */
     public Optional<String> validationType() {
         return Optional.ofNullable(this.validationType);
     }
     /**
-     * @return The value of the validation record.
+     * @return (String) The value of the validation record.
      * 
      */
     public Optional<String> validationValue() {

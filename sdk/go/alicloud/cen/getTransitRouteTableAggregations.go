@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Cen Transit Route Table Aggregations of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.202.0+.
+// > **NOTE:** Available since v1.202.0+.
 //
 // ## Example Usage
 //
@@ -86,16 +86,16 @@ type GetTransitRouteTableAggregationsResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Transit Route Table Aggregation names.
+	// (List) A list of Transit Route Table Aggregation names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the Transit Route Table Aggregation.
+	// (String) The status of the Transit Route Table Aggregation.
 	Status *string `pulumi:"status"`
-	// The destination CIDR block of the aggregate route.
+	// (String) The destination CIDR block of the aggregate route.
 	TransitRouteTableAggregationCidr *string `pulumi:"transitRouteTableAggregationCidr"`
-	// A list of Cen Transit Route Table Aggregations. Each element contains the following attributes:
+	// A list of Cen Transit Route Table Aggregations.
 	TransitRouteTableAggregations []GetTransitRouteTableAggregationsTransitRouteTableAggregation `pulumi:"transitRouteTableAggregations"`
-	// The ID of the route table of the Enterprise Edition transit router.
+	// (String) The ID of the route table of the Enterprise Edition transit router.
 	TransitRouteTableId string `pulumi:"transitRouteTableId"`
 }
 
@@ -152,7 +152,7 @@ func (o GetTransitRouteTableAggregationsResultOutput) NameRegex() pulumi.StringP
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Transit Route Table Aggregation names.
+// (List) A list of Transit Route Table Aggregation names.
 func (o GetTransitRouteTableAggregationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -161,24 +161,24 @@ func (o GetTransitRouteTableAggregationsResultOutput) OutputFile() pulumi.String
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Transit Route Table Aggregation.
+// (String) The status of the Transit Route Table Aggregation.
 func (o GetTransitRouteTableAggregationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The destination CIDR block of the aggregate route.
+// (String) The destination CIDR block of the aggregate route.
 func (o GetTransitRouteTableAggregationsResultOutput) TransitRouteTableAggregationCidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsResult) *string { return v.TransitRouteTableAggregationCidr }).(pulumi.StringPtrOutput)
 }
 
-// A list of Cen Transit Route Table Aggregations. Each element contains the following attributes:
+// A list of Cen Transit Route Table Aggregations.
 func (o GetTransitRouteTableAggregationsResultOutput) TransitRouteTableAggregations() GetTransitRouteTableAggregationsTransitRouteTableAggregationArrayOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsResult) []GetTransitRouteTableAggregationsTransitRouteTableAggregation {
 		return v.TransitRouteTableAggregations
 	}).(GetTransitRouteTableAggregationsTransitRouteTableAggregationArrayOutput)
 }
 
-// The ID of the route table of the Enterprise Edition transit router.
+// (String) The ID of the route table of the Enterprise Edition transit router.
 func (o GetTransitRouteTableAggregationsResultOutput) TransitRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouteTableAggregationsResult) string { return v.TransitRouteTableId }).(pulumi.StringOutput)
 }

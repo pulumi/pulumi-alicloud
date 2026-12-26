@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSqlLogConfigsResult {
     /**
-     * @return A list of Sql Log Config Entries. Each element contains the following attributes:
+     * @return A list of Sql Log Config Entries.
      * 
      */
     private List<GetSqlLogConfigsConfig> configs;
@@ -26,7 +26,7 @@ public final class GetSqlLogConfigsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     private String instanceId;
@@ -34,7 +34,7 @@ public final class GetSqlLogConfigsResult {
 
     private GetSqlLogConfigsResult() {}
     /**
-     * @return A list of Sql Log Config Entries. Each element contains the following attributes:
+     * @return A list of Sql Log Config Entries.
      * 
      */
     public List<GetSqlLogConfigsConfig> configs() {
@@ -51,7 +51,7 @@ public final class GetSqlLogConfigsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     public String instanceId() {

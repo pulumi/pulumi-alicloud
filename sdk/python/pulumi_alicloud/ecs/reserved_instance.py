@@ -40,7 +40,7 @@ class ReservedInstanceArgs:
         The set of arguments for constructing a ReservedInstance resource.
 
         :param pulumi.Input[_builtins.str] instance_type: Instance type of the RI. For more information, see [Instance type families](https://www.alibabacloud.com/help/doc-detail/25378.html).
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
         :param pulumi.Input[_builtins.str] description: Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.int] instance_amount: Number of instances allocated to an RI (An RI is a coupon that includes one or more allocated instances.).
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.194.0. New field `reserved_instance_name` instead.
@@ -48,15 +48,19 @@ class ReservedInstanceArgs:
                - `No Upfront`: No upfront payment.
                - `Partial Upfront`: A portion of upfront payment.
                - `All Upfront`: Full upfront payment.
-        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
+        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`.
+               
+               > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
                - When `period_unit` is `Year`, Valid values: `1`, `3`, `5`.
                - When `period_unit` is `Month`, Valid values: `1`.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
-        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+               
+               > **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
+        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
         :param pulumi.Input[_builtins.str] reserved_instance_name: Name of the RI. The name must be a string of 2 to 128 characters in length and can contain letters, numbers, colons (:), underscores (_), and hyphens. It must start with a letter. It cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID.
-        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: ID of the zone to which the RI belongs. When Scope is set to Zone, this parameter is required. For information about the zone list, see [DescribeZones](https://www.alibabacloud.com/help/doc-detail/25610.html).
         """
@@ -109,7 +113,7 @@ class ReservedInstanceArgs:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
+        The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -173,7 +177,9 @@ class ReservedInstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
+        The validity period of the reserved instance. Default value: `1`.
+
+        > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
         - When `period_unit` is `Year`, Valid values: `1`, `3`, `5`.
         - When `period_unit` is `Month`, Valid values: `1`.
         """
@@ -187,7 +193,9 @@ class ReservedInstanceArgs:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
+        The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+
+        > **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -199,7 +207,7 @@ class ReservedInstanceArgs:
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         """
         return pulumi.get(self, "platform")
 
@@ -247,7 +255,7 @@ class ReservedInstanceArgs:
     @pulumi.getter
     def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         """
         return pulumi.get(self, "scope")
 
@@ -307,11 +315,11 @@ class _ReservedInstanceState:
         """
         Input properties used for looking up and filtering ReservedInstance resources.
 
-        :param pulumi.Input[_builtins.str] allocation_status: Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
-        :param pulumi.Input[_builtins.str] create_time: The time when the reserved instance was created.
+        :param pulumi.Input[_builtins.str] allocation_status: (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the reserved instance was created.
         :param pulumi.Input[_builtins.str] description: Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] expired_time: The time when the reserved instance expires.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The time when the reserved instance expires.
         :param pulumi.Input[_builtins.int] instance_amount: Number of instances allocated to an RI (An RI is a coupon that includes one or more allocated instances.).
         :param pulumi.Input[_builtins.str] instance_type: Instance type of the RI. For more information, see [Instance type families](https://www.alibabacloud.com/help/doc-detail/25378.html).
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.194.0. New field `reserved_instance_name` instead.
@@ -320,17 +328,21 @@ class _ReservedInstanceState:
                - `Partial Upfront`: A portion of upfront payment.
                - `All Upfront`: Full upfront payment.
         :param pulumi.Input[Sequence[pulumi.Input['ReservedInstanceOperationLockArgs']]] operation_locks: Details about the lock status of the reserved instance.
-        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
+        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`.
+               
+               > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
                - When `period_unit` is `Year`, Valid values: `1`, `3`, `5`.
                - When `period_unit` is `Month`, Valid values: `1`.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
-        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+               
+               > **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
+        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
         :param pulumi.Input[_builtins.str] reserved_instance_name: Name of the RI. The name must be a string of 2 to 128 characters in length and can contain letters, numbers, colons (:), underscores (_), and hyphens. It must start with a letter. It cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID.
-        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
-        :param pulumi.Input[_builtins.str] start_time: The time when the reserved instance took effect.
-        :param pulumi.Input[_builtins.str] status: The status of the reserved instance.
+        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
+        :param pulumi.Input[_builtins.str] start_time: (String) The time when the reserved instance took effect.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the reserved instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: ID of the zone to which the RI belongs. When Scope is set to Zone, this parameter is required. For information about the zone list, see [DescribeZones](https://www.alibabacloud.com/help/doc-detail/25610.html).
         """
@@ -384,7 +396,7 @@ class _ReservedInstanceState:
     @pulumi.getter(name="allocationStatus")
     def allocation_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+        (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
         """
         return pulumi.get(self, "allocation_status")
 
@@ -396,7 +408,7 @@ class _ReservedInstanceState:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
+        The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -408,7 +420,7 @@ class _ReservedInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the reserved instance was created.
+        (String) The time when the reserved instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -432,7 +444,7 @@ class _ReservedInstanceState:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the reserved instance expires.
+        (String) The time when the reserved instance expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -508,7 +520,9 @@ class _ReservedInstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
+        The validity period of the reserved instance. Default value: `1`.
+
+        > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
         - When `period_unit` is `Year`, Valid values: `1`, `3`, `5`.
         - When `period_unit` is `Month`, Valid values: `1`.
         """
@@ -522,7 +536,9 @@ class _ReservedInstanceState:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
+        The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+
+        > **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -534,7 +550,7 @@ class _ReservedInstanceState:
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         """
         return pulumi.get(self, "platform")
 
@@ -582,7 +598,7 @@ class _ReservedInstanceState:
     @pulumi.getter
     def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         """
         return pulumi.get(self, "scope")
 
@@ -594,7 +610,7 @@ class _ReservedInstanceState:
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the reserved instance took effect.
+        (String) The time when the reserved instance took effect.
         """
         return pulumi.get(self, "start_time")
 
@@ -606,7 +622,7 @@ class _ReservedInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the reserved instance.
+        (String) The status of the reserved instance.
         """
         return pulumi.get(self, "status")
 
@@ -666,6 +682,8 @@ class ReservedInstance(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.65.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. A reserved instance cannot be released and remains valid until it expires. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         ```python
@@ -686,6 +704,10 @@ class ReservedInstance(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Removing ecs.ReservedInstance from your configuration
+
+        The ecs.ReservedInstance resource allows you to manage your ReservedInstance, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the ReservedInstance.
+
         ## Import
 
         reservedInstance can be imported using id, e.g.
@@ -697,7 +719,7 @@ class ReservedInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
         :param pulumi.Input[_builtins.str] description: Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.int] instance_amount: Number of instances allocated to an RI (An RI is a coupon that includes one or more allocated instances.).
         :param pulumi.Input[_builtins.str] instance_type: Instance type of the RI. For more information, see [Instance type families](https://www.alibabacloud.com/help/doc-detail/25378.html).
@@ -706,15 +728,19 @@ class ReservedInstance(pulumi.CustomResource):
                - `No Upfront`: No upfront payment.
                - `Partial Upfront`: A portion of upfront payment.
                - `All Upfront`: Full upfront payment.
-        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
+        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`.
+               
+               > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
                - When `period_unit` is `Year`, Valid values: `1`, `3`, `5`.
                - When `period_unit` is `Month`, Valid values: `1`.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
-        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+               
+               > **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
+        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
         :param pulumi.Input[_builtins.str] reserved_instance_name: Name of the RI. The name must be a string of 2 to 128 characters in length and can contain letters, numbers, colons (:), underscores (_), and hyphens. It must start with a letter. It cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID.
-        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: ID of the zone to which the RI belongs. When Scope is set to Zone, this parameter is required. For information about the zone list, see [DescribeZones](https://www.alibabacloud.com/help/doc-detail/25610.html).
         """
@@ -729,6 +755,8 @@ class ReservedInstance(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.65.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. A reserved instance cannot be released and remains valid until it expires. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         ```python
@@ -748,6 +776,10 @@ class ReservedInstance(pulumi.CustomResource):
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ## Removing ecs.ReservedInstance from your configuration
+
+        The ecs.ReservedInstance resource allows you to manage your ReservedInstance, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the ReservedInstance.
 
         ## Import
 
@@ -858,11 +890,11 @@ class ReservedInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] allocation_status: Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
-        :param pulumi.Input[_builtins.str] create_time: The time when the reserved instance was created.
+        :param pulumi.Input[_builtins.str] allocation_status: (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the reserved instance was created.
         :param pulumi.Input[_builtins.str] description: Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] expired_time: The time when the reserved instance expires.
+        :param pulumi.Input[_builtins.str] expired_time: (String) The time when the reserved instance expires.
         :param pulumi.Input[_builtins.int] instance_amount: Number of instances allocated to an RI (An RI is a coupon that includes one or more allocated instances.).
         :param pulumi.Input[_builtins.str] instance_type: Instance type of the RI. For more information, see [Instance type families](https://www.alibabacloud.com/help/doc-detail/25378.html).
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.194.0. New field `reserved_instance_name` instead.
@@ -871,17 +903,21 @@ class ReservedInstance(pulumi.CustomResource):
                - `Partial Upfront`: A portion of upfront payment.
                - `All Upfront`: Full upfront payment.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReservedInstanceOperationLockArgs', 'ReservedInstanceOperationLockArgsDict', 'outputs.ReservedInstanceOperationLock']]]] operation_locks: Details about the lock status of the reserved instance.
-        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
+        :param pulumi.Input[_builtins.int] period: The validity period of the reserved instance. Default value: `1`.
+               
+               > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
                - When `period_unit` is `Year`, Valid values: `1`, `3`, `5`.
                - When `period_unit` is `Month`, Valid values: `1`.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
-        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+               
+               > **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
+        :param pulumi.Input[_builtins.str] platform: The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
         :param pulumi.Input[_builtins.str] reserved_instance_name: Name of the RI. The name must be a string of 2 to 128 characters in length and can contain letters, numbers, colons (:), underscores (_), and hyphens. It must start with a letter. It cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID.
-        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
-        :param pulumi.Input[_builtins.str] start_time: The time when the reserved instance took effect.
-        :param pulumi.Input[_builtins.str] status: The status of the reserved instance.
+        :param pulumi.Input[_builtins.str] scope: Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
+        :param pulumi.Input[_builtins.str] start_time: (String) The time when the reserved instance took effect.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the reserved instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] zone_id: ID of the zone to which the RI belongs. When Scope is set to Zone, this parameter is required. For information about the zone list, see [DescribeZones](https://www.alibabacloud.com/help/doc-detail/25610.html).
         """
@@ -964,7 +1000,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter(name="allocationStatus")
     def allocation_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+        (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
         """
         return pulumi.get(self, "allocation_status")
 
@@ -972,7 +1008,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Output[_builtins.int]:
         """
-        The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
+        The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `period_unit` is set to Month: 1 Default value when `period_unit` is set to Year: 12
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -980,7 +1016,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the reserved instance was created.
+        (String) The time when the reserved instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -996,7 +1032,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the reserved instance expires.
+        (String) The time when the reserved instance expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1048,7 +1084,9 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
+        The validity period of the reserved instance. Default value: `1`.
+
+        > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `period_unit` is `Year`.
         - When `period_unit` is `Year`, Valid values: `1`, `3`, `5`.
         - When `period_unit` is `Month`, Valid values: `1`.
         """
@@ -1058,7 +1096,9 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
+        The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+
+        > **NOTE:** From version 1.183.0, `period_unit` can be set to `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -1066,7 +1106,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter
     def platform(self) -> pulumi.Output[_builtins.str]:
         """
-        The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+        The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
         """
         return pulumi.get(self, "platform")
 
@@ -1098,7 +1138,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter
     def scope(self) -> pulumi.Output[_builtins.str]:
         """
-        Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+        Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
         """
         return pulumi.get(self, "scope")
 
@@ -1106,7 +1146,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the reserved instance took effect.
+        (String) The time when the reserved instance took effect.
         """
         return pulumi.get(self, "start_time")
 
@@ -1114,7 +1154,7 @@ class ReservedInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the reserved instance.
+        (String) The status of the reserved instance.
         """
         return pulumi.get(self, "status")
 

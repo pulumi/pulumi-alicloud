@@ -69,9 +69,9 @@ import (
 type Disk struct {
 	pulumi.CustomResourceState
 
-	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
 	Category pulumi.StringOutput `pulumi:"category"`
-	// The time when the disk was created.
+	// (String) The time when the disk was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The name of the disk.
 	DiskName pulumi.StringPtrOutput `pulumi:"diskName"`
@@ -88,10 +88,11 @@ type Disk struct {
 	// The ID of the snapshot used to create the cloud disk.
 	//
 	// The SnapshotId and Size parameters have the following limitations:
+	//
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
 	SnapshotId pulumi.StringPtrOutput `pulumi:"snapshotId"`
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The label to which the instance is bound.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -136,9 +137,9 @@ func GetDisk(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Disk resources.
 type diskState struct {
-	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
 	Category *string `pulumi:"category"`
-	// The time when the disk was created.
+	// (String) The time when the disk was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The name of the disk.
 	DiskName *string `pulumi:"diskName"`
@@ -155,19 +156,20 @@ type diskState struct {
 	// The ID of the snapshot used to create the cloud disk.
 	//
 	// The SnapshotId and Size parameters have the following limitations:
+	//
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status *string `pulumi:"status"`
 	// The label to which the instance is bound.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type DiskState struct {
-	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
 	Category pulumi.StringPtrInput
-	// The time when the disk was created.
+	// (String) The time when the disk was created.
 	CreateTime pulumi.StringPtrInput
 	// The name of the disk.
 	DiskName pulumi.StringPtrInput
@@ -184,10 +186,11 @@ type DiskState struct {
 	// The ID of the snapshot used to create the cloud disk.
 	//
 	// The SnapshotId and Size parameters have the following limitations:
+	//
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
 	SnapshotId pulumi.StringPtrInput
-	// The status of the disk.
+	// (String) The status of the disk.
 	Status pulumi.StringPtrInput
 	// The label to which the instance is bound.
 	Tags pulumi.StringMapInput
@@ -204,7 +207,7 @@ func DiskExists(ctx *pulumi.Context,
 }
 
 type diskArgs struct {
-	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
 	Category string `pulumi:"category"`
 	// The name of the disk.
 	DiskName *string `pulumi:"diskName"`
@@ -221,6 +224,7 @@ type diskArgs struct {
 	// The ID of the snapshot used to create the cloud disk.
 	//
 	// The SnapshotId and Size parameters have the following limitations:
+	//
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
 	SnapshotId *string `pulumi:"snapshotId"`
@@ -230,7 +234,7 @@ type diskArgs struct {
 
 // The set of arguments for constructing a Disk resource.
 type DiskArgs struct {
-	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+	// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
 	Category pulumi.StringInput
 	// The name of the disk.
 	DiskName pulumi.StringPtrInput
@@ -247,6 +251,7 @@ type DiskArgs struct {
 	// The ID of the snapshot used to create the cloud disk.
 	//
 	// The SnapshotId and Size parameters have the following limitations:
+	//
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
 	// - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
 	SnapshotId pulumi.StringPtrInput
@@ -341,12 +346,12 @@ func (o DiskOutput) ToDiskOutputWithContext(ctx context.Context) DiskOutput {
 	return o
 }
 
-// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk), `localHdd` (local HDD), `localSsd` (local ssd).
+// The category of the disk. Valid values: `cloudEfficiency` (high-efficiency cloud disk), `cloudSsd` (full Flash cloud disk).
 func (o DiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// The time when the disk was created.
+// (String) The time when the disk was created.
 func (o DiskOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -384,13 +389,14 @@ func (o DiskOutput) Size() pulumi.IntPtrOutput {
 // The ID of the snapshot used to create the cloud disk.
 //
 // The SnapshotId and Size parameters have the following limitations:
+//
 // - If the snapshot capacity corresponding to the `snapshotId` parameter is greater than the specified `size` parameter, the Size of the cloud disk created is the Size of the specified snapshot.
 // - If the snapshot capacity corresponding to the `snapshotId` parameter is less than the set `size` parameter value, the Size of the cloud disk created is the specified `size` parameter value.
 func (o DiskOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringPtrOutput { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the disk.
+// (String) The status of the disk.
 func (o DiskOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

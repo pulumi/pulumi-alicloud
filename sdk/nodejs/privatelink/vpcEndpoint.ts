@@ -59,6 +59,46 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * Usage with Vpc Endpoint Zone
+ *
+ * The `alicloud.privatelink.VpcEndpoint` and `alicloud.privatelink.VpcEndpointZone` resources are separate. You can use them together to add a zone to a VPC endpoint. The following example creates a VPC endpoint and then adds a zone to it by referencing the endpoint ID, a vSwitch in the same zone, and the zone ID.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const config = new pulumi.Config();
+ * const name = config.get("name") || "terraform-example";
+ * const example = alicloud.getZones({
+ *     availableResourceCreation: "VSwitch",
+ * });
+ * const exampleNetwork = new alicloud.vpc.Network("example", {
+ *     vpcName: name,
+ *     cidrBlock: "10.0.0.0/8",
+ * });
+ * const exampleSwitch = new alicloud.vpc.Switch("example", {
+ *     vswitchName: name,
+ *     cidrBlock: "10.1.0.0/16",
+ *     vpcId: exampleNetwork.id,
+ *     zoneId: example.then(example => example.zones?.[0]?.id),
+ * });
+ * const exampleSecurityGroup = new alicloud.ecs.SecurityGroup("example", {
+ *     name: name,
+ *     vpcId: exampleNetwork.id,
+ * });
+ * const exampleVpcEndpoint = new alicloud.privatelink.VpcEndpoint("example", {
+ *     serviceId: "epsrv-k1apjysze8u1l9t6uyg9",
+ *     securityGroupIds: [exampleSecurityGroup.id],
+ *     vpcId: exampleNetwork.id,
+ *     vpcEndpointName: name,
+ * });
+ * const exampleVpcEndpointZone = new alicloud.privatelink.VpcEndpointZone("example", {
+ *     endpointId: exampleVpcEndpoint.id,
+ *     vswitchId: exampleSwitch.id,
+ *     zoneId: example.then(example => example.zones?.[0]?.id),
+ * });
+ * ```
+ *
  * 📚 Need more examples? VIEW MORE EXAMPLES
  *
  * ## Import
@@ -109,21 +149,21 @@ export class VpcEndpoint extends pulumi.CustomResource {
     }
 
     /**
-     * The IP address version. Valid values:
+     * The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
      * - `IPv4` (default): IPv4.
      * - `DualStack`: dual-stack.
      */
     declare public readonly addressIpVersion: pulumi.Output<string>;
     /**
-     * The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+     * (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
      */
     declare public /*out*/ readonly bandwidth: pulumi.Output<number>;
     /**
-     * The state of the endpoint connection.
+     * (String) The state of the endpoint connection.
      */
     declare public /*out*/ readonly connectionStatus: pulumi.Output<string>;
     /**
-     * The time when the endpoint was created.
+     * (String) The time when the endpoint was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -135,7 +175,7 @@ export class VpcEndpoint extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The service state of the endpoint.
+     * (String) The service state of the endpoint.
      */
     declare public /*out*/ readonly endpointBusinessStatus: pulumi.Output<string>;
     /**
@@ -143,12 +183,13 @@ export class VpcEndpoint extends pulumi.CustomResource {
      */
     declare public readonly endpointDescription: pulumi.Output<string | undefined>;
     /**
-     * The domain name of the endpoint.
+     * (String) The domain name of the endpoint.
      */
     declare public /*out*/ readonly endpointDomain: pulumi.Output<string>;
     /**
      * The type of the endpoint. Valid values:
      * - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+     * - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
      * - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
      */
     declare public readonly endpointType: pulumi.Output<string>;
@@ -161,7 +202,7 @@ export class VpcEndpoint extends pulumi.CustomResource {
      */
     declare public readonly protectedEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since v1.239.0) The region ID of the endpoint.
+     * (String, Available since v1.239.0) The region ID of the endpoint.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -187,7 +228,7 @@ export class VpcEndpoint extends pulumi.CustomResource {
      */
     declare public readonly serviceRegionId: pulumi.Output<string>;
     /**
-     * The state of the endpoint.
+     * (String) The state of the endpoint.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -282,21 +323,21 @@ export class VpcEndpoint extends pulumi.CustomResource {
  */
 export interface VpcEndpointState {
     /**
-     * The IP address version. Valid values:
+     * The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
      * - `IPv4` (default): IPv4.
      * - `DualStack`: dual-stack.
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
-     * The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+     * (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The state of the endpoint connection.
+     * (String) The state of the endpoint connection.
      */
     connectionStatus?: pulumi.Input<string | undefined>;
     /**
-     * The time when the endpoint was created.
+     * (String) The time when the endpoint was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -308,7 +349,7 @@ export interface VpcEndpointState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The service state of the endpoint.
+     * (String) The service state of the endpoint.
      */
     endpointBusinessStatus?: pulumi.Input<string | undefined>;
     /**
@@ -316,12 +357,13 @@ export interface VpcEndpointState {
      */
     endpointDescription?: pulumi.Input<string | undefined>;
     /**
-     * The domain name of the endpoint.
+     * (String) The domain name of the endpoint.
      */
     endpointDomain?: pulumi.Input<string | undefined>;
     /**
      * The type of the endpoint. Valid values:
      * - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+     * - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
      * - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
      */
     endpointType?: pulumi.Input<string | undefined>;
@@ -334,7 +376,7 @@ export interface VpcEndpointState {
      */
     protectedEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.239.0) The region ID of the endpoint.
+     * (String, Available since v1.239.0) The region ID of the endpoint.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -360,7 +402,7 @@ export interface VpcEndpointState {
      */
     serviceRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The state of the endpoint.
+     * (String) The state of the endpoint.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -386,7 +428,7 @@ export interface VpcEndpointState {
  */
 export interface VpcEndpointArgs {
     /**
-     * The IP address version. Valid values:
+     * The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
      * - `IPv4` (default): IPv4.
      * - `DualStack`: dual-stack.
      */
@@ -406,6 +448,7 @@ export interface VpcEndpointArgs {
     /**
      * The type of the endpoint. Valid values:
      * - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+     * - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
      * - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
      */
     endpointType?: pulumi.Input<string | undefined>;

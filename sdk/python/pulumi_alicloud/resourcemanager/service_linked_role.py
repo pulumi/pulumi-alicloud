@@ -26,7 +26,7 @@ class ServiceLinkedRoleArgs:
         The set of arguments for constructing a ServiceLinkedRole resource.
 
         :param pulumi.Input[_builtins.str] service_name: The service name. For more information about the service name, see [Cloud services that support service linked roles](https://www.alibabacloud.com/help/en/doc-detail/160674.htm)
-        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         :param pulumi.Input[_builtins.str] description: The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
         """
         pulumi.set(__self__, "service_name", service_name)
@@ -51,7 +51,7 @@ class ServiceLinkedRoleArgs:
     @pulumi.getter(name="customSuffix")
     def custom_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         """
         return pulumi.get(self, "custom_suffix")
 
@@ -84,11 +84,11 @@ class _ServiceLinkedRoleState:
         """
         Input properties used for looking up and filtering ServiceLinkedRole resources.
 
-        :param pulumi.Input[_builtins.str] arn: The Alibaba Cloud Resource Name (ARN) of the role.
-        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        :param pulumi.Input[_builtins.str] arn: (String) The Alibaba Cloud Resource Name (ARN) of the role.
+        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         :param pulumi.Input[_builtins.str] description: The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the role.
-        :param pulumi.Input[_builtins.str] role_name: The name of the role.
+        :param pulumi.Input[_builtins.str] role_id: (String) The ID of the role.
+        :param pulumi.Input[_builtins.str] role_name: (String) The name of the role.
         :param pulumi.Input[_builtins.str] service_name: The service name. For more information about the service name, see [Cloud services that support service linked roles](https://www.alibabacloud.com/help/en/doc-detail/160674.htm)
         """
         if arn is not None:
@@ -108,7 +108,7 @@ class _ServiceLinkedRoleState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Alibaba Cloud Resource Name (ARN) of the role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the role.
         """
         return pulumi.get(self, "arn")
 
@@ -120,7 +120,7 @@ class _ServiceLinkedRoleState:
     @pulumi.getter(name="customSuffix")
     def custom_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         """
         return pulumi.get(self, "custom_suffix")
 
@@ -144,7 +144,7 @@ class _ServiceLinkedRoleState:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the role.
+        (String) The ID of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -156,7 +156,7 @@ class _ServiceLinkedRoleState:
     @pulumi.getter(name="roleName")
     def role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the role.
+        (String) The name of the role.
         """
         return pulumi.get(self, "role_name")
 
@@ -218,7 +218,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         :param pulumi.Input[_builtins.str] description: The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
         :param pulumi.Input[_builtins.str] service_name: The service name. For more information about the service name, see [Cloud services that support service linked roles](https://www.alibabacloud.com/help/en/doc-detail/160674.htm)
         """
@@ -315,11 +315,11 @@ class ServiceLinkedRole(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The Alibaba Cloud Resource Name (ARN) of the role.
-        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        :param pulumi.Input[_builtins.str] arn: (String) The Alibaba Cloud Resource Name (ARN) of the role.
+        :param pulumi.Input[_builtins.str] custom_suffix: The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         :param pulumi.Input[_builtins.str] description: The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the role.
-        :param pulumi.Input[_builtins.str] role_name: The name of the role.
+        :param pulumi.Input[_builtins.str] role_id: (String) The ID of the role.
+        :param pulumi.Input[_builtins.str] role_name: (String) The name of the role.
         :param pulumi.Input[_builtins.str] service_name: The service name. For more information about the service name, see [Cloud services that support service linked roles](https://www.alibabacloud.com/help/en/doc-detail/160674.htm)
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -356,7 +356,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The Alibaba Cloud Resource Name (ARN) of the role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the role.
         """
         return pulumi.get(self, "arn")
 
@@ -364,7 +364,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter(name="customSuffix")
     def custom_suffix(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         """
         return pulumi.get(self, "custom_suffix")
 
@@ -380,7 +380,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the role.
+        (String) The ID of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -388,7 +388,7 @@ class ServiceLinkedRole(pulumi.CustomResource):
     @pulumi.getter(name="roleName")
     def role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the role.
+        (String) The name of the role.
         """
         return pulumi.get(self, "role_name")
 

@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<string?> ComputeResource { get; private set; } = null!;
 
         /// <summary>
-        /// The connection string of the cluster.
+        /// (String) The connection string of the cluster.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> DbClusterCategory { get; private set; } = null!;
 
         /// <summary>
-        /// It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.
+        /// It duplicates with attribute `DbNodeClass` and is deprecated from 1.121.2.
         /// </summary>
         [Output("dbClusterClass")]
         [Obsolete(@"It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.")]
@@ -193,33 +193,38 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> Mode { get; private set; } = null!;
 
         /// <summary>
-        /// The modify type.
+        /// The modification type. Supported values:
+        /// - `Upgrade`: Upgrade.
+        /// - `Downgrade`: Downgrade.
         /// </summary>
         [Output("modifyType")]
         public Output<string?> ModifyType { get; private set; } = null!;
 
         /// <summary>
-        /// Field `PayType` has been deprecated. New field `PaymentType` instead.
+        /// Field `PayType` has been deprecated. New field `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Output("payType")]
         [Obsolete(@"Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.")]
         public Output<string> PayType { get; private set; } = null!;
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `PaymentType` supports updating from v1.166.0+.
+        /// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `PayType`.
+        /// 
+        /// &gt; **NOTE:** The `PaymentType` supports updating from v1.166.0+.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when `PaymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PaymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the ADB cluster.
+        /// (String, Available since v1.196.0) The connection port of the ADB cluster.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
@@ -243,7 +248,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<ImmutableArray<string>> SecurityIps { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -347,7 +352,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string> DbClusterCategory { get; set; } = null!;
 
         /// <summary>
-        /// It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.
+        /// It duplicates with attribute `DbNodeClass` and is deprecated from 1.121.2.
         /// </summary>
         [Input("dbClusterClass")]
         [Obsolete(@"It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.")]
@@ -441,26 +446,31 @@ namespace Pulumi.AliCloud.Adb
         public Input<string> Mode { get; set; } = null!;
 
         /// <summary>
-        /// The modify type.
+        /// The modification type. Supported values:
+        /// - `Upgrade`: Upgrade.
+        /// - `Downgrade`: Downgrade.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
-        /// Field `PayType` has been deprecated. New field `PaymentType` instead.
+        /// Field `PayType` has been deprecated. New field `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("payType")]
         [Obsolete(@"Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.")]
         public Input<string>? PayType { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `PaymentType` supports updating from v1.166.0+.
+        /// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `PayType`.
+        /// 
+        /// &gt; **NOTE:** The `PaymentType` supports updating from v1.166.0+.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when `PaymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PaymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         /// </summary>
         [Input("period")]
@@ -551,7 +561,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? ComputeResource { get; set; }
 
         /// <summary>
-        /// The connection string of the cluster.
+        /// (String) The connection string of the cluster.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -563,7 +573,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? DbClusterCategory { get; set; }
 
         /// <summary>
-        /// It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.
+        /// It duplicates with attribute `DbNodeClass` and is deprecated from 1.121.2.
         /// </summary>
         [Input("dbClusterClass")]
         [Obsolete(@"It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.")]
@@ -657,33 +667,38 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// The modify type.
+        /// The modification type. Supported values:
+        /// - `Upgrade`: Upgrade.
+        /// - `Downgrade`: Downgrade.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
-        /// Field `PayType` has been deprecated. New field `PaymentType` instead.
+        /// Field `PayType` has been deprecated. New field `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("payType")]
         [Obsolete(@"Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.")]
         public Input<string>? PayType { get; set; }
 
         /// <summary>
-        /// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `PaymentType` supports updating from v1.166.0+.
+        /// The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `PayType`.
+        /// 
+        /// &gt; **NOTE:** The `PaymentType` supports updating from v1.166.0+.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when `PaymentType` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PaymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the ADB cluster.
+        /// (String, Available since v1.196.0) The connection port of the ADB cluster.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
@@ -713,7 +728,7 @@ namespace Pulumi.AliCloud.Adb
         }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

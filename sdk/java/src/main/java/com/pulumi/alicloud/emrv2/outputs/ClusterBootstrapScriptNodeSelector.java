@@ -46,7 +46,7 @@ public final class ClusterBootstrapScriptNodeSelector {
      */
     private @Nullable List<String> nodeNames;
     /**
-     * @return The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+     * @return The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
      * 
      */
     private String nodeSelectType;
@@ -97,7 +97,7 @@ public final class ClusterBootstrapScriptNodeSelector {
         return this.nodeNames == null ? List.of() : this.nodeNames;
     }
     /**
-     * @return The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+     * @return The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
      * 
      */
     public String nodeSelectType() {

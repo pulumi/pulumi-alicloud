@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class GetReposRepoResult
     {
         /// <summary>
-        /// A list of repository domain:
+        /// A list of repository domain.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetReposRepoDomainListResult> DomainLists;
         /// <summary>
-        /// Name of container registry namespace.
+        /// (String) Name of container registry namespace.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.CR.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// `PUBLIC` or `PRIVATE`, repository's visibility.
+        /// (String) `PUBLIC` or `PRIVATE`, repository's visibility.
         /// </summary>
         public readonly string RepoType;
         /// <summary>
-        /// The repository general information.
+        /// (String) The repository general information.
         /// </summary>
         public readonly string Summary;
         /// <summary>
-        /// A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+        /// A list of image tags belong to this repository. Each contains several attributes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetReposRepoTagResult> Tags;
 

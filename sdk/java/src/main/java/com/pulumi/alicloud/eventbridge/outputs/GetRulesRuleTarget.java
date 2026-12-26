@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleTarget {
     /**
-     * @return The endpoint.
+     * @return (String) The endpoint.
      * 
      */
     private String endpoint;
     /**
-     * @return The id of target.
+     * @return (String) The id of target.
      * 
      */
     private String targetId;
     /**
-     * @return The type of target.
+     * @return (String) The type of target.
      * 
      */
     private String type;
 
     private GetRulesRuleTarget() {}
     /**
-     * @return The endpoint.
+     * @return (String) The endpoint.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return The id of target.
+     * @return (String) The id of target.
      * 
      */
     public String targetId() {
         return this.targetId;
     }
     /**
-     * @return The type of target.
+     * @return (String) The type of target.
      * 
      */
     public String type() {

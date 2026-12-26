@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Log.Inputs
         public Input<string>? EncryptType { get; set; }
 
         /// <summary>
-        /// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See UserCmkInfo below. `{ "CmkKeyId": "YourCmkKeyId", "arn": "YourRoleArn", "RegionId": "YouCmkRegionId" }`. See `UserCmkInfo` below.
+        /// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `UserCmkInfo` below. `{ "CmkKeyId": "YourCmkKeyId", "arn": "YourRoleArn", "RegionId": "YouCmkRegionId" }`. See `UserCmkInfo` below.
         /// </summary>
         [Input("userCmkInfo")]
         public Input<Inputs.StoreEncryptConfUserCmkInfoGetArgs>? UserCmkInfo { get; set; }

@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetExchangesExchange {
     /**
-     * @return The attributes.
+     * @return (Map) The attributes.
      * 
      */
     private Map<String,String> attributes;
     /**
-     * @return Indicates whether the Auto Delete attribute is configured.
+     * @return (Bool) Indicates whether the Auto Delete attribute is configured.
      * 
      */
     private Boolean autoDeleteState;
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     private String createTime;
     /**
-     * @return The name of the exchange.
+     * @return (String) The name of the exchange.
      * 
      */
     private String exchangeName;
     /**
-     * @return The type of the exchange.
+     * @return (String) The type of the exchange.
      * 
      */
     private String exchangeType;
     /**
-     * @return The ID of the Exchange. Its value is same as Queue Name.
+     * @return (String) The ID of the Exchange. Its value is same as Queue Name.
      * 
      */
     private String id;
@@ -55,42 +55,42 @@ public final class GetExchangesExchange {
 
     private GetExchangesExchange() {}
     /**
-     * @return The attributes.
+     * @return (Map) The attributes.
      * 
      */
     public Map<String,String> attributes() {
         return this.attributes;
     }
     /**
-     * @return Indicates whether the Auto Delete attribute is configured.
+     * @return (Bool) Indicates whether the Auto Delete attribute is configured.
      * 
      */
     public Boolean autoDeleteState() {
         return this.autoDeleteState;
     }
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The name of the exchange.
+     * @return (String) The name of the exchange.
      * 
      */
     public String exchangeName() {
         return this.exchangeName;
     }
     /**
-     * @return The type of the exchange.
+     * @return (String) The type of the exchange.
      * 
      */
     public String exchangeType() {
         return this.exchangeType;
     }
     /**
-     * @return The ID of the Exchange. Its value is same as Queue Name.
+     * @return (String) The ID of the Exchange. Its value is same as Queue Name.
      * 
      */
     public String id() {

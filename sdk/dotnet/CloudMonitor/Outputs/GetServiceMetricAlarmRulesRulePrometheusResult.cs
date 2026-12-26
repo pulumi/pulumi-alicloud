@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRulePrometheusAnnotationResult> Annotations;
         /// <summary>
-        /// Alert severity level.
+        /// (String) Alert severity level.
         /// </summary>
         public readonly string Level;
         /// <summary>
-        /// The PromQL query statement.
+        /// (String) The PromQL query statement.
         /// </summary>
         public readonly string PromQl;
         /// <summary>
-        /// The number of times the alert condition must be met before an alert notification is sent.
+        /// (Int) The number of times the alert condition must be met before an alert notification is sent.
         /// </summary>
         public readonly int Times;
 

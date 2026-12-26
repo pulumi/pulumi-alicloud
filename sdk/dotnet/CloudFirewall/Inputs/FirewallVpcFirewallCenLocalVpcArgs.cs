@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
     public sealed class FirewallVpcFirewallCenLocalVpcArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection ID of the network instance.
+        /// (String) The connection ID of the network instance.
         /// </summary>
         [Input("attachmentId")]
         public Input<string>? AttachmentId { get; set; }
 
         /// <summary>
-        /// The connection name of the network instance.
+        /// (String) The connection name of the network instance.
         /// </summary>
         [Input("attachmentName")]
         public Input<string>? AttachmentName { get; set; }
@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
         private InputList<string>? _defendCidrLists;
 
         /// <summary>
-        /// The list of network segments protected by the VPC firewall.
+        /// (List) The list of network segments protected by the VPC firewall.
         /// </summary>
         public InputList<string> DefendCidrLists
         {
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
         }
 
         /// <summary>
-        /// The ID of the vSwitch specified when the routing mode is manual mode.
+        /// (String) The ID of the vSwitch specified when the routing mode is manual mode.
         /// </summary>
         [Input("manualVswitchId")]
         public Input<string>? ManualVswitchId { get; set; }
@@ -61,49 +61,49 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
         public Input<string> NetworkInstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The name of the network instance.
+        /// (String) The name of the network instance.
         /// </summary>
         [Input("networkInstanceName")]
         public Input<string>? NetworkInstanceName { get; set; }
 
         /// <summary>
-        /// The type of the network instance. Value: **VPC * *.
+        /// (String) The type of the network instance. Value: **VPC**.
         /// </summary>
         [Input("networkInstanceType")]
         public Input<string>? NetworkInstanceType { get; set; }
 
         /// <summary>
-        /// The UID of the Alibaba Cloud account to which the VPC belongs.
+        /// (String) The UID of the Alibaba Cloud account to which the VPC belongs.
         /// </summary>
         [Input("ownerId")]
         public Input<string>? OwnerId { get; set; }
 
         /// <summary>
-        /// The region ID of the VPC.
+        /// (String) The region ID of the VPC.
         /// </summary>
         [Input("regionNo")]
         public Input<string>? RegionNo { get; set; }
 
         /// <summary>
-        /// Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+        /// (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
         /// </summary>
         [Input("routeMode")]
         public Input<string>? RouteMode { get; set; }
 
         /// <summary>
-        /// Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+        /// (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
         /// </summary>
         [Input("supportManualMode")]
         public Input<string>? SupportManualMode { get; set; }
 
         /// <summary>
-        /// The ID of the CEN-TR instance.
+        /// (String) The ID of the CEN-TR instance.
         /// </summary>
         [Input("transitRouterId")]
         public Input<string>? TransitRouterId { get; set; }
 
         /// <summary>
-        /// The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+        /// (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
         /// </summary>
         [Input("transitRouterType")]
         public Input<string>? TransitRouterType { get; set; }
@@ -121,13 +121,13 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
         }
 
         /// <summary>
-        /// The ID of the VPC instance.
+        /// (String) The ID of the VPC instance.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The instance name of the VPC.
+        /// (String) The instance name of the VPC.
         /// </summary>
         [Input("vpcName")]
         public Input<string>? VpcName { get; set; }

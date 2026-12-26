@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dcdn
         /// <summary>
         /// Provides a collection of DCDN Domains to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available since 1.94.0.
+        /// &gt; **NOTE:** Available since v1.94.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Dcdn
         /// <summary>
         /// Provides a collection of DCDN Domains to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available since 1.94.0.
+        /// &gt; **NOTE:** Available since v1.94.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Dcdn
         /// <summary>
         /// Provides a collection of DCDN Domains to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available since 1.94.0.
+        /// &gt; **NOTE:** Available since v1.94.0.
         /// 
         /// ## Example Usage
         /// 
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Dcdn
         public string? ChangeStartTime { get; set; }
 
         /// <summary>
-        /// Specifies whether to display the domains in the checking, check_failed, or ConfigureFailed status. Valid values: `True` or `False`.
+        /// Specifies whether to display the domains in the checking, `CheckFailed`, or `ConfigureFailed` status. Valid values: `True` or `False`.
         /// </summary>
         [Input("checkDomainShow")]
         public bool? CheckDomainShow { get; set; }
@@ -174,11 +174,14 @@ namespace Pulumi.AliCloud.Dcdn
         [Input("resourceGroupId")]
         public string? ResourceGroupId { get; set; }
 
+        /// <summary>
+        /// The security token.
+        /// </summary>
         [Input("securityToken")]
         public string? SecurityToken { get; set; }
 
         /// <summary>
-        /// The status of DCDN Domain.
+        /// The status of DCDN Domain. Valid values: `CheckFailed`, `Checking`, `ConfigureFailed`, `Configuring`, `Offline`, `Online`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -204,7 +207,7 @@ namespace Pulumi.AliCloud.Dcdn
         public Input<string>? ChangeStartTime { get; set; }
 
         /// <summary>
-        /// Specifies whether to display the domains in the checking, check_failed, or ConfigureFailed status. Valid values: `True` or `False`.
+        /// Specifies whether to display the domains in the checking, `CheckFailed`, or `ConfigureFailed` status. Valid values: `True` or `False`.
         /// </summary>
         [Input("checkDomainShow")]
         public Input<bool>? CheckDomainShow { get; set; }
@@ -251,11 +254,14 @@ namespace Pulumi.AliCloud.Dcdn
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
+        /// <summary>
+        /// The security token.
+        /// </summary>
         [Input("securityToken")]
         public Input<string>? SecurityToken { get; set; }
 
         /// <summary>
-        /// The status of DCDN Domain.
+        /// The status of DCDN Domain. Valid values: `CheckFailed`, `Checking`, `ConfigureFailed`, `Configuring`, `Offline`, `Online`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -275,7 +281,7 @@ namespace Pulumi.AliCloud.Dcdn
         public readonly bool? CheckDomainShow;
         public readonly string? DomainSearchType;
         /// <summary>
-        /// A list of domains. Each element contains the following attributes:
+        /// A list of domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainResult> Domains;
         public readonly bool? EnableDetails;
@@ -284,22 +290,22 @@ namespace Pulumi.AliCloud.Dcdn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list ids of DCDN Domain.
+        /// (List) A list ids of DCDN Domain.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of DCDN Domain names.
+        /// (List) A list of DCDN Domain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SecurityToken;
         /// <summary>
-        /// The status of DCDN Domain. Valid values: `Online`, `Offline`, `CheckFailed`, `Checking`, `ConfigureFailed`, `Configuring`.
+        /// (String) The status of DCDN Domain. Valid values: `Online`, `Offline`, `CheckFailed`, `Checking`, `ConfigureFailed`, `Configuring`.
         /// </summary>
         public readonly string? Status;
 

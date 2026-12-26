@@ -81,6 +81,14 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
+ *
+ * ## Import
+ *
+ * Edas Application Deployment can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import alicloud:edas/applicationDeployment:ApplicationDeployment example <id>
+ * ```
  */
 export class ApplicationDeployment extends pulumi.CustomResource {
     /**
@@ -130,7 +138,7 @@ export class ApplicationDeployment extends pulumi.CustomResource {
      */
     declare public readonly groupId: pulumi.Output<string>;
     /**
-     * Last package version deployed.
+     * (String) Last package version deployed.
      */
     declare public /*out*/ readonly lastPackageVersion: pulumi.Output<string>;
     /**
@@ -195,7 +203,7 @@ export interface ApplicationDeploymentState {
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
-     * Last package version deployed.
+     * (String) Last package version deployed.
      */
     lastPackageVersion?: pulumi.Input<string | undefined>;
     /**

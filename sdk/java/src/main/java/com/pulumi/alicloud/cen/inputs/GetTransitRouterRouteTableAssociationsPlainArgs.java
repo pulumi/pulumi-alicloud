@@ -16,14 +16,14 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
     public static final GetTransitRouterRouteTableAssociationsPlainArgs Empty = new GetTransitRouterRouteTableAssociationsPlainArgs();
 
     /**
-     * A list of CEN Transit Router Route Table Association IDs.
+     * A list of transit router attachment IDs.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of CEN Transit Router Route Table Association IDs.
+     * @return A list of transit router attachment IDs.
      * 
      */
     public Optional<List<String>> ids() {
@@ -46,14 +46,14 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
     }
 
     /**
-     * The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * @return The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      * 
      */
     public Optional<String> status() {
@@ -95,7 +95,7 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
      * * `VPC`: virtual private cloud (VPC)
      * * `VBR`: virtual border router (VBR)
      * * `TR`: transit router
-     * * `VPN`: VPN attachment
+     * * `VPN`: VPN connection
      * 
      */
     @Import(name="transitRouterAttachmentResourceType")
@@ -106,7 +106,7 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
      * * `VPC`: virtual private cloud (VPC)
      * * `VBR`: virtual border router (VBR)
      * * `TR`: transit router
-     * * `VPN`: VPN attachment
+     * * `VPN`: VPN connection
      * 
      */
     public Optional<String> transitRouterAttachmentResourceType() {
@@ -159,7 +159,7 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
         }
 
         /**
-         * @param ids A list of CEN Transit Router Route Table Association IDs.
+         * @param ids A list of transit router attachment IDs.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
         }
 
         /**
-         * @param ids A list of CEN Transit Router Route Table Association IDs.
+         * @param ids A list of transit router attachment IDs.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
         }
 
         /**
-         * @param status The status of the route table, including `Active`, `Associating`, `Dissociating`.
+         * @param status The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class GetTransitRouterRouteTableAssociationsPlainArgs extends com.p
          * * `VPC`: virtual private cloud (VPC)
          * * `VBR`: virtual border router (VBR)
          * * `TR`: transit router
-         * * `VPN`: VPN attachment
+         * * `VPN`: VPN connection
          * 
          * @return builder
          * 

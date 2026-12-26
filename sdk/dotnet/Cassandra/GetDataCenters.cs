@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Cassandra
         /// The `alicloud.cassandra.getDataCenters` data source provides a collection of Cassandra Data Centers available in Alicloud account.
         /// Filters support regular expression for the cluster name or ids.
         /// 
-        /// &gt; **NOTE:**  Available in 1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// &gt; **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Cassandra
         /// The `alicloud.cassandra.getDataCenters` data source provides a collection of Cassandra Data Centers available in Alicloud account.
         /// Filters support regular expression for the cluster name or ids.
         /// 
-        /// &gt; **NOTE:**  Available in 1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// &gt; **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
         /// 
@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.Cassandra
         /// The `alicloud.cassandra.getDataCenters` data source provides a collection of Cassandra Data Centers available in Alicloud account.
         /// Filters support regular expression for the cluster name or ids.
         /// 
-        /// &gt; **NOTE:**  Available in 1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0.
         /// 
         /// &gt; **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
         /// 
@@ -184,11 +184,11 @@ namespace Pulumi.AliCloud.Cassandra
     public sealed class GetDataCentersResult
     {
         /// <summary>
-        /// A list of Cassandra data centers. Its every element contains the following attributes:
+        /// A list of Cassandra data centers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDataCentersCenterResult> Centers;
         /// <summary>
-        /// The ID of the Cassandra cluster.
+        /// (String) The ID of the Cassandra cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -196,12 +196,12 @@ namespace Pulumi.AliCloud.Cassandra
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The list of Cassandra data center ids.
+        /// (List) The list of Cassandra data center ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// The name list of Cassandra data centers.
+        /// (List) The name list of Cassandra data centers.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

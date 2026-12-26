@@ -99,17 +99,17 @@ export interface GetV3TriggersResult {
      */
     readonly id: string;
     /**
-     * A list of Trigger IDs.
+     * (List) A list of Trigger IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Triggers.
+     * (List) A list of name of Triggers.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Trigger Entries. Each element contains the following attributes:
+     * A list of Trigger Entries.
      */
     readonly triggers: outputs.fc.GetV3TriggersTrigger[];
 }

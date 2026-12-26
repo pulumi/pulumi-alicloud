@@ -113,7 +113,7 @@ type Application struct {
 	HealthCheckUrl pulumi.StringPtrOutput `pulumi:"healthCheckUrl"`
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId pulumi.StringPtrOutput `pulumi:"logicalRegionId"`
-	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
 	PackageType pulumi.StringOutput `pulumi:"packageType"`
 	// The version of the application that you want to deploy. It must be unique for every application. The length cannot exceed 64 characters. We recommended you to use a timestamp.
 	PackageVersion pulumi.StringPtrOutput `pulumi:"packageVersion"`
@@ -176,7 +176,7 @@ type applicationState struct {
 	HealthCheckUrl *string `pulumi:"healthCheckUrl"`
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId *string `pulumi:"logicalRegionId"`
-	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
 	PackageType *string `pulumi:"packageType"`
 	// The version of the application that you want to deploy. It must be unique for every application. The length cannot exceed 64 characters. We recommended you to use a timestamp.
 	PackageVersion *string `pulumi:"packageVersion"`
@@ -201,7 +201,7 @@ type ApplicationState struct {
 	HealthCheckUrl pulumi.StringPtrInput
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId pulumi.StringPtrInput
-	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
 	PackageType pulumi.StringPtrInput
 	// The version of the application that you want to deploy. It must be unique for every application. The length cannot exceed 64 characters. We recommended you to use a timestamp.
 	PackageVersion pulumi.StringPtrInput
@@ -236,7 +236,7 @@ type applicationArgs struct {
 	HealthCheckUrl *string `pulumi:"healthCheckUrl"`
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId *string `pulumi:"logicalRegionId"`
-	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
 	PackageType string `pulumi:"packageType"`
 	// The version of the application that you want to deploy. It must be unique for every application. The length cannot exceed 64 characters. We recommended you to use a timestamp.
 	PackageVersion *string `pulumi:"packageVersion"`
@@ -262,7 +262,7 @@ type ApplicationArgs struct {
 	HealthCheckUrl pulumi.StringPtrInput
 	// The ID of the namespace where you want to create the application. You can call the ListUserDefineRegion operation to query the namespace ID.
 	LogicalRegionId pulumi.StringPtrInput
-	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+	// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
 	PackageType pulumi.StringInput
 	// The version of the application that you want to deploy. It must be unique for every application. The length cannot exceed 64 characters. We recommended you to use a timestamp.
 	PackageVersion pulumi.StringPtrInput
@@ -397,7 +397,7 @@ func (o ApplicationOutput) LogicalRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.LogicalRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
 func (o ApplicationOutput) PackageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.PackageType }).(pulumi.StringOutput)
 }

@@ -13,7 +13,7 @@ import (
 
 // This data source provides the CR Vpc Endpoint Linked Vpcs of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.199.0+.
+// > **NOTE:** Available since v1.199.0+.
 //
 // ## Example Usage
 //
@@ -78,14 +78,14 @@ type GetVpcEndpointLinkedVpcsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the module that you want to access.
+	// (String) The name of the module that you want to access.
 	ModuleName string  `pulumi:"moduleName"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the Vpc Endpoint Linked Vpc.
+	// (String) The status of the Vpc Endpoint Linked Vpc.
 	Status *string `pulumi:"status"`
-	// A list of CR Vpc Endpoint Linked Vpcs. Each element contains the following attributes:
+	// A list of CR Vpc Endpoint Linked Vpcs.
 	VpcEndpointLinkedVpcs []GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc `pulumi:"vpcEndpointLinkedVpcs"`
 }
 
@@ -138,12 +138,12 @@ func (o GetVpcEndpointLinkedVpcsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetVpcEndpointLinkedVpcsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the module that you want to access.
+// (String) The name of the module that you want to access.
 func (o GetVpcEndpointLinkedVpcsResultOutput) ModuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsResult) string { return v.ModuleName }).(pulumi.StringOutput)
 }
@@ -152,12 +152,12 @@ func (o GetVpcEndpointLinkedVpcsResultOutput) OutputFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Vpc Endpoint Linked Vpc.
+// (String) The status of the Vpc Endpoint Linked Vpc.
 func (o GetVpcEndpointLinkedVpcsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of CR Vpc Endpoint Linked Vpcs. Each element contains the following attributes:
+// A list of CR Vpc Endpoint Linked Vpcs.
 func (o GetVpcEndpointLinkedVpcsResultOutput) VpcEndpointLinkedVpcs() GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpcArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointLinkedVpcsResult) []GetVpcEndpointLinkedVpcsVpcEndpointLinkedVpc {
 		return v.VpcEndpointLinkedVpcs

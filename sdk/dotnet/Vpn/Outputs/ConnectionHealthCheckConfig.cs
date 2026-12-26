@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string? Dip;
         /// <summary>
-        /// specifies whether to enable health checks. Valid values: true and false. Default value: false.
+        /// specifies whether to enable health checks. Valid values: `True` and `False`. Default value: `False`.
         /// </summary>
         public readonly bool? Enable;
         /// <summary>
-        /// the time interval of health check retries. Unit: seconds. Default value: 3.
+        /// the time interval of health check retries. Unit: seconds. Default value: `3`.
         /// </summary>
         public readonly int? Interval;
         /// <summary>
-        /// the maximum number of health check retries. Default value: 3.
+        /// the maximum number of health check retries. Default value: `3`.
         /// </summary>
         public readonly int? Retry;
         /// <summary>

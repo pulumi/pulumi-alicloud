@@ -167,11 +167,11 @@ import (
 type EcsSnapshot struct {
 	pulumi.CustomResourceState
 
-	// Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+	// (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
 	Available pulumi.BoolOutput `pulumi:"available"`
 	// The category of the snapshot. Valid values:
 	Category pulumi.StringOutput `pulumi:"category"`
-	// (Available since v1.239.0) The time when the snapshot was created.
+	// (String, Available since v1.239.0) The time when the snapshot was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the snapshot.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -191,19 +191,25 @@ type EcsSnapshot struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.120.0. New field `snapshotName` instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// (Available since v1.239.0) The region ID of the snapshot.
+	// (String, Available since v1.239.0) The region ID of the snapshot.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
-	// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+	// The retention period of the snapshot. Valid values: `1` to `65536`.
+	//
+	// > **NOTE:** From version 1.231.0, `retentionDays` can be modified.
 	RetentionDays pulumi.IntPtrOutput `pulumi:"retentionDays"`
 	// The name of the snapshot.
 	SnapshotName pulumi.StringOutput `pulumi:"snapshotName"`
-	// The status of the Snapshot.
+	// (String) The status of the Snapshot.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+	// Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+	//
+	// > **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
 	WaitUntil pulumi.StringPtrOutput `pulumi:"waitUntil"`
 }
 
@@ -240,11 +246,11 @@ func GetEcsSnapshot(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EcsSnapshot resources.
 type ecsSnapshotState struct {
-	// Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+	// (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
 	Available *bool `pulumi:"available"`
 	// The category of the snapshot. Valid values:
 	Category *string `pulumi:"category"`
-	// (Available since v1.239.0) The time when the snapshot was created.
+	// (String, Available since v1.239.0) The time when the snapshot was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the snapshot.
 	Description *string `pulumi:"description"`
@@ -264,28 +270,34 @@ type ecsSnapshotState struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.120.0. New field `snapshotName` instead.
 	Name *string `pulumi:"name"`
-	// (Available since v1.239.0) The region ID of the snapshot.
+	// (String, Available since v1.239.0) The region ID of the snapshot.
 	RegionId *string `pulumi:"regionId"`
-	// The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+	// The retention period of the snapshot. Valid values: `1` to `65536`.
+	//
+	// > **NOTE:** From version 1.231.0, `retentionDays` can be modified.
 	RetentionDays *int `pulumi:"retentionDays"`
 	// The name of the snapshot.
 	SnapshotName *string `pulumi:"snapshotName"`
-	// The status of the Snapshot.
+	// (String) The status of the Snapshot.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+	// Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+	//
+	// > **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
 	WaitUntil *string `pulumi:"waitUntil"`
 }
 
 type EcsSnapshotState struct {
-	// Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+	// (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
 	Available pulumi.BoolPtrInput
 	// The category of the snapshot. Valid values:
 	Category pulumi.StringPtrInput
-	// (Available since v1.239.0) The time when the snapshot was created.
+	// (String, Available since v1.239.0) The time when the snapshot was created.
 	CreateTime pulumi.StringPtrInput
 	// The description of the snapshot.
 	Description pulumi.StringPtrInput
@@ -305,19 +317,25 @@ type EcsSnapshotState struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.120.0. New field `snapshotName` instead.
 	Name pulumi.StringPtrInput
-	// (Available since v1.239.0) The region ID of the snapshot.
+	// (String, Available since v1.239.0) The region ID of the snapshot.
 	RegionId pulumi.StringPtrInput
-	// The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
-	// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+	// The retention period of the snapshot. Valid values: `1` to `65536`.
+	//
+	// > **NOTE:** From version 1.231.0, `retentionDays` can be modified.
 	RetentionDays pulumi.IntPtrInput
 	// The name of the snapshot.
 	SnapshotName pulumi.StringPtrInput
-	// The status of the Snapshot.
+	// (String) The status of the Snapshot.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+	// Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+	//
+	// > **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
 	WaitUntil pulumi.StringPtrInput
 }
 
@@ -352,15 +370,21 @@ type ecsSnapshotArgs struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.120.0. New field `snapshotName` instead.
 	Name *string `pulumi:"name"`
-	// The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+	// The retention period of the snapshot. Valid values: `1` to `65536`.
+	//
+	// > **NOTE:** From version 1.231.0, `retentionDays` can be modified.
 	RetentionDays *int `pulumi:"retentionDays"`
 	// The name of the snapshot.
 	SnapshotName *string `pulumi:"snapshotName"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+	// Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+	//
+	// > **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
 	WaitUntil *string `pulumi:"waitUntil"`
 }
 
@@ -386,15 +410,21 @@ type EcsSnapshotArgs struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.120.0. New field `snapshotName` instead.
 	Name pulumi.StringPtrInput
-	// The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
-	// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+	// The retention period of the snapshot. Valid values: `1` to `65536`.
+	//
+	// > **NOTE:** From version 1.231.0, `retentionDays` can be modified.
 	RetentionDays pulumi.IntPtrInput
 	// The name of the snapshot.
 	SnapshotName pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+	// Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+	//
+	// > **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
 	WaitUntil pulumi.StringPtrInput
 }
 
@@ -485,7 +515,7 @@ func (o EcsSnapshotOutput) ToEcsSnapshotOutputWithContext(ctx context.Context) E
 	return o
 }
 
-// Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
+// (Bool) Whether ECS reports the snapshot as available. This read-only value can be `true` while `status` is still `progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `waitUntil` policy.
 func (o EcsSnapshotOutput) Available() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.BoolOutput { return v.Available }).(pulumi.BoolOutput)
 }
@@ -495,7 +525,7 @@ func (o EcsSnapshotOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// (Available since v1.239.0) The time when the snapshot was created.
+// (String, Available since v1.239.0) The time when the snapshot was created.
 func (o EcsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -536,17 +566,21 @@ func (o EcsSnapshotOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.239.0) The region ID of the snapshot.
+// (String, Available since v1.239.0) The region ID of the snapshot.
 func (o EcsSnapshotOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group. **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
+// The ID of the resource group.
+//
+// > **NOTE:** From version 1.239.0, `resourceGroupId` can be modified.
 func (o EcsSnapshotOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `retentionDays` can be modified.
+// The retention period of the snapshot. Valid values: `1` to `65536`.
+//
+// > **NOTE:** From version 1.231.0, `retentionDays` can be modified.
 func (o EcsSnapshotOutput) RetentionDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.IntPtrOutput { return v.RetentionDays }).(pulumi.IntPtrOutput)
 }
@@ -556,7 +590,7 @@ func (o EcsSnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringOutput { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
-// The status of the Snapshot.
+// (String) The status of the Snapshot.
 func (o EcsSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -566,7 +600,9 @@ func (o EcsSnapshotOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Local waiting policy for creation only. Valid values: `accomplished`, which waits for `Status=accomplished`, and `available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+// Local waiting policy for creation only. Valid values: `accomplished`, `available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `waitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `waitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`snapshotName`, `name`, `description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+//
+// > **NOTE:** Independently of this policy, `retentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
 func (o EcsSnapshotOutput) WaitUntil() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsSnapshot) pulumi.StringPtrOutput { return v.WaitUntil }).(pulumi.StringPtrOutput)
 }

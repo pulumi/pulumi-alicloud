@@ -304,21 +304,21 @@ namespace Pulumi.AliCloud.CS
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the Container Registry instance to which the Repository belongs.
+        /// (String) The ID of the Container Registry instance to which the Repository belongs.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Repository names.
+        /// (List) A list of Repository names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The name of the namespace to which the Repository belongs.
+        /// (String) The name of the namespace to which the Repository belongs.
         /// </summary>
         public readonly string? Namespace;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Repositories. Each element contains the following attributes:
+        /// A list of Repositories.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRegistryEnterpriseReposRepoResult> Repos;
 

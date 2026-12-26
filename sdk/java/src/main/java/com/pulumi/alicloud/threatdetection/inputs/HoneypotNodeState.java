@@ -49,14 +49,14 @@ public final class HoneypotNodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -94,14 +94,14 @@ public final class HoneypotNodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the resource
+     * @return (Int) The status of the resource
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -180,7 +180,7 @@ public final class HoneypotNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class HoneypotNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class HoneypotNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (Int) The status of the resource
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class HoneypotNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (Int) The status of the resource
          * 
          * @return builder
          * 

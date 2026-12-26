@@ -330,6 +330,11 @@ export type TransitRouterRouteTablePropagation = import("./transitRouterRouteTab
 export const TransitRouterRouteTablePropagation: typeof import("./transitRouterRouteTablePropagation").TransitRouterRouteTablePropagation = null as any;
 utilities.lazyLoad(exports, ["TransitRouterRouteTablePropagation"], () => require("./transitRouterRouteTablePropagation"));
 
+export { TransitRouterServiceArgs, TransitRouterServiceState } from "./transitRouterService";
+export type TransitRouterService = import("./transitRouterService").TransitRouterService;
+export const TransitRouterService: typeof import("./transitRouterService").TransitRouterService = null as any;
+utilities.lazyLoad(exports, ["TransitRouterService"], () => require("./transitRouterService"));
+
 export { TransitRouterVbrAttachmentArgs, TransitRouterVbrAttachmentState } from "./transitRouterVbrAttachment";
 export type TransitRouterVbrAttachment = import("./transitRouterVbrAttachment").TransitRouterVbrAttachment;
 export const TransitRouterVbrAttachment: typeof import("./transitRouterVbrAttachment").TransitRouterVbrAttachment = null as any;
@@ -417,6 +422,8 @@ const _module = {
                 return new TransitRouterRouteTableAssociation(name, <any>undefined, { urn })
             case "alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation":
                 return new TransitRouterRouteTablePropagation(name, <any>undefined, { urn })
+            case "alicloud:cen/transitRouterService:TransitRouterService":
+                return new TransitRouterService(name, <any>undefined, { urn })
             case "alicloud:cen/transitRouterVbrAttachment:TransitRouterVbrAttachment":
                 return new TransitRouterVbrAttachment(name, <any>undefined, { urn })
             case "alicloud:cen/transitRouterVpcAttachment:TransitRouterVpcAttachment":
@@ -461,6 +468,7 @@ pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterRouteEntry",
 pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterRouteTable", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterRouteTableAssociation", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterRouteTablePropagation", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterService", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterVbrAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterVpcAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cen/transitRouterVpnAttachment", _module)

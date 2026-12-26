@@ -18,7 +18,9 @@ public final class SchedulerRuleRule {
      */
     private @Nullable Integer priority;
     /**
-     * @return The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+     * @return The region where the interaction resource that is used in the scheduling rule is deployed.
+     * 
+     * &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
      * 
      */
     private @Nullable String regionId;
@@ -58,7 +60,9 @@ public final class SchedulerRuleRule {
         return Optional.ofNullable(this.priority);
     }
     /**
-     * @return The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+     * @return The region where the interaction resource that is used in the scheduling rule is deployed.
+     * 
+     * &gt; **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
      * 
      */
     public Optional<String> regionId() {

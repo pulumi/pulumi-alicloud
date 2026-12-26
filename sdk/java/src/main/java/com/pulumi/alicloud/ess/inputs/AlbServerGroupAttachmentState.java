@@ -34,7 +34,7 @@ public final class AlbServerGroupAttachmentState extends com.pulumi.resources.Re
 
     /**
      * If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      * 
      */
     @Import(name="forceAttach")
@@ -42,7 +42,7 @@ public final class AlbServerGroupAttachmentState extends com.pulumi.resources.Re
 
     /**
      * @return If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> forceAttach() {
@@ -145,7 +145,7 @@ public final class AlbServerGroupAttachmentState extends com.pulumi.resources.Re
 
         /**
          * @param forceAttach If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-         * server group from scaling group. Default to false.
+         * server group from scaling group. Default to `false`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class AlbServerGroupAttachmentState extends com.pulumi.resources.Re
 
         /**
          * @param forceAttach If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-         * server group from scaling group. Default to false.
+         * server group from scaling group. Default to `false`.
          * 
          * @return builder
          * 

@@ -134,6 +134,14 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Key Pair Attachment can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:ecs/keyPairAttachment:KeyPairAttachment example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:ecs/keyPairAttachment:KeyPairAttachment")
 public class KeyPairAttachment extends com.pulumi.resources.CustomResource {
@@ -182,9 +190,17 @@ public class KeyPairAttachment extends com.pulumi.resources.CustomResource {
     public Output<String> keyName() {
         return this.keyName;
     }
+    /**
+     * The name of key pair used to bind.
+     * 
+     */
     @Export(name="keyPairName", refs={String.class}, tree="[0]")
     private Output<String> keyPairName;
 
+    /**
+     * @return The name of key pair used to bind.
+     * 
+     */
     public Output<String> keyPairName() {
         return this.keyPairName;
     }

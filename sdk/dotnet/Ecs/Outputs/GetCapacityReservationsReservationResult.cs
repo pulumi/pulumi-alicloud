@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetCapacityReservationsReservationResult
     {
         /// <summary>
-        /// Capacity Reservation id
+        /// (String) Capacity Reservation id
         /// </summary>
         public readonly string CapacityReservationId;
         /// <summary>
-        /// Capacity reservation service name.
+        /// (String) Capacity reservation service name.
         /// </summary>
         public readonly string CapacityReservationName;
         /// <summary>
-        /// description of the capacity reservation instance
+        /// (String) description of the capacity reservation instance
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+        /// (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+        /// (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
         /// </summary>
         public readonly string EndTimeType;
         /// <summary>
-        /// The ID of the Capacity Reservation.
+        /// (String) The ID of the Capacity Reservation.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The total number of instances that need to be reserved within the capacity reservation
+        /// (String) The total number of instances that need to be reserved within the capacity reservation
         /// </summary>
         public readonly string InstanceAmount;
         /// <summary>
@@ -46,15 +46,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+        /// (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
         /// </summary>
         public readonly string MatchCriteria;
         /// <summary>
-        /// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+        /// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// platform of the capacity reservation , value range `Windows`, `Linux`, `All`.
+        /// platform of the capacity reservation , value range `Windows`, `Linux`, `All`. Valid values: `Windows`, `Linux`, `All`.
         /// </summary>
         public readonly string Platform;
         /// <summary>
@@ -62,15 +62,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// time of the capacity reservation which become active
+        /// (String) time of the capacity reservation which become active
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        /// (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         /// </summary>
         public readonly string StartTimeType;
         /// <summary>
-        /// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+        /// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -78,11 +78,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// This parameter is under test and is not yet open for use.
+        /// (String) This parameter is under test and is not yet open for use.
         /// </summary>
         public readonly string TimeSlot;
         /// <summary>
-        /// The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+        /// (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
         /// </summary>
         public readonly ImmutableArray<string> ZoneIds;
 

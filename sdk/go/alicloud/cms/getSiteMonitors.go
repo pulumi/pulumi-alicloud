@@ -108,7 +108,15 @@ type GetSiteMonitorsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// Task ID.
 	TaskId *string `pulumi:"taskId"`
-	// Task Type.
+	// The site monitoring task probe type. Supported values:
+	// - `HTTP`: HTTP probe.
+	// - `PING`: PING probe.
+	// - `TCP`: TCP probe.
+	// - `UDP`: UDP probe.
+	// - `DNS`: DNS probe.
+	// - `SMTP`: SMTP probe.
+	// - `POP3`: POP3 probe.
+	// - `FTP`: FTP probe.
 	TaskType *string `pulumi:"taskType"`
 }
 
@@ -116,14 +124,14 @@ type GetSiteMonitorsArgs struct {
 type GetSiteMonitorsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Site Monitor IDs.
+	// (List) A list of Site Monitor IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Site Monitor Entries. Each element contains the following attributes:
+	// A list of Site Monitor Entries.
 	Monitors   []GetSiteMonitorsMonitor `pulumi:"monitors"`
 	OutputFile *string                  `pulumi:"outputFile"`
-	// Task Id.
+	// (String) Task Id.
 	TaskId *string `pulumi:"taskId"`
-	// Task Type.
+	// (String) Task Type.
 	TaskType *string `pulumi:"taskType"`
 }
 
@@ -140,7 +148,15 @@ type GetSiteMonitorsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// Task ID.
 	TaskId pulumi.StringPtrInput `pulumi:"taskId"`
-	// Task Type.
+	// The site monitoring task probe type. Supported values:
+	// - `HTTP`: HTTP probe.
+	// - `PING`: PING probe.
+	// - `TCP`: TCP probe.
+	// - `UDP`: UDP probe.
+	// - `DNS`: DNS probe.
+	// - `SMTP`: SMTP probe.
+	// - `POP3`: POP3 probe.
+	// - `FTP`: FTP probe.
 	TaskType pulumi.StringPtrInput `pulumi:"taskType"`
 }
 
@@ -168,12 +184,12 @@ func (o GetSiteMonitorsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSiteMonitorsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Site Monitor IDs.
+// (List) A list of Site Monitor IDs.
 func (o GetSiteMonitorsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSiteMonitorsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Site Monitor Entries. Each element contains the following attributes:
+// A list of Site Monitor Entries.
 func (o GetSiteMonitorsResultOutput) Monitors() GetSiteMonitorsMonitorArrayOutput {
 	return o.ApplyT(func(v GetSiteMonitorsResult) []GetSiteMonitorsMonitor { return v.Monitors }).(GetSiteMonitorsMonitorArrayOutput)
 }
@@ -182,12 +198,12 @@ func (o GetSiteMonitorsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSiteMonitorsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Task Id.
+// (String) Task Id.
 func (o GetSiteMonitorsResultOutput) TaskId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSiteMonitorsResult) *string { return v.TaskId }).(pulumi.StringPtrOutput)
 }
 
-// Task Type.
+// (String) Task Type.
 func (o GetSiteMonitorsResultOutput) TaskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSiteMonitorsResult) *string { return v.TaskType }).(pulumi.StringPtrOutput)
 }

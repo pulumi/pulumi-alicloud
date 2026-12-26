@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
  *
- * > **NOTE:** Available in v1.196.0+
+ * > **NOTE:** Available since v1.196.0+
  *
  * ## Example Usage
  *
@@ -53,12 +53,12 @@ export interface GetInstanceKeywordsResult {
      */
     readonly id: string;
     /**
-     * A list of keywords.
+     * (List) A list of keywords.
      */
     readonly ids: string[];
     readonly key: string;
     /**
-     * An array that consists of reserved keywords.
+     * (List) An array that consists of reserved keywords.
      */
     readonly keywords: string[];
     readonly outputFile?: string;
@@ -66,7 +66,7 @@ export interface GetInstanceKeywordsResult {
 /**
  * Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
  *
- * > **NOTE:** Available in v1.196.0+
+ * > **NOTE:** Available since v1.196.0+
  *
  * ## Example Usage
  *

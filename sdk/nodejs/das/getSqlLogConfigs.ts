@@ -60,7 +60,7 @@ export interface GetSqlLogConfigsArgs {
  */
 export interface GetSqlLogConfigsResult {
     /**
-     * A list of Sql Log Config Entries. Each element contains the following attributes:
+     * A list of Sql Log Config Entries.
      */
     readonly configs: outputs.das.GetSqlLogConfigsConfig[];
     /**
@@ -69,7 +69,7 @@ export interface GetSqlLogConfigsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the database instance.
+     * (String) The ID of the database instance.
      */
     readonly instanceId: string;
     readonly outputFile?: string;

@@ -100,7 +100,7 @@ import (
 type HybridMonitorFcTask struct {
 	pulumi.CustomResourceState
 
-	// The ID of the monitoring task.
+	// (String) The ID of the monitoring task.
 	HybridMonitorFcTaskId pulumi.StringOutput `pulumi:"hybridMonitorFcTaskId"`
 	// The index warehouse where the host belongs.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
@@ -146,7 +146,7 @@ func GetHybridMonitorFcTask(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HybridMonitorFcTask resources.
 type hybridMonitorFcTaskState struct {
-	// The ID of the monitoring task.
+	// (String) The ID of the monitoring task.
 	HybridMonitorFcTaskId *string `pulumi:"hybridMonitorFcTaskId"`
 	// The index warehouse where the host belongs.
 	Namespace *string `pulumi:"namespace"`
@@ -157,7 +157,7 @@ type hybridMonitorFcTaskState struct {
 }
 
 type HybridMonitorFcTaskState struct {
-	// The ID of the monitoring task.
+	// (String) The ID of the monitoring task.
 	HybridMonitorFcTaskId pulumi.StringPtrInput
 	// The index warehouse where the host belongs.
 	Namespace pulumi.StringPtrInput
@@ -283,7 +283,7 @@ func (o HybridMonitorFcTaskOutput) ToHybridMonitorFcTaskOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the monitoring task.
+// (String) The ID of the monitoring task.
 func (o HybridMonitorFcTaskOutput) HybridMonitorFcTaskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HybridMonitorFcTask) pulumi.StringOutput { return v.HybridMonitorFcTaskId }).(pulumi.StringOutput)
 }

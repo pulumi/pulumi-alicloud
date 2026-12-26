@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionNasConfigResult
     {
         /// <summary>
-        /// Group ID.
+        /// (Int) Group ID.
         /// </summary>
         public readonly int GroupId;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionNasConfigMountPointResult> MountPoints;
         /// <summary>
-        /// Account ID.
+        /// (Int) Account ID.
         /// </summary>
         public readonly int UserId;
 

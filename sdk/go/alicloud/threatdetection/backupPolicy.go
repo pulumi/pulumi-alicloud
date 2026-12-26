@@ -77,7 +77,7 @@ type BackupPolicy struct {
 	PolicyRegionId pulumi.StringPtrOutput `pulumi:"policyRegionId"`
 	// Anti-Blackmail Policy Version. Valid values: `1.0.0`, `2.0.0`.
 	PolicyVersion pulumi.StringOutput `pulumi:"policyVersion"`
-	// The status of the Backup Policy instance.
+	// (String) The status of the Backup Policy instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Specify the Protection of Server UUID List.
 	UuidLists pulumi.StringArrayOutput `pulumi:"uuidLists"`
@@ -133,7 +133,7 @@ type backupPolicyState struct {
 	PolicyRegionId *string `pulumi:"policyRegionId"`
 	// Anti-Blackmail Policy Version. Valid values: `1.0.0`, `2.0.0`.
 	PolicyVersion *string `pulumi:"policyVersion"`
-	// The status of the Backup Policy instance.
+	// (String) The status of the Backup Policy instance.
 	Status *string `pulumi:"status"`
 	// Specify the Protection of Server UUID List.
 	UuidLists []string `pulumi:"uuidLists"`
@@ -148,7 +148,7 @@ type BackupPolicyState struct {
 	PolicyRegionId pulumi.StringPtrInput
 	// Anti-Blackmail Policy Version. Valid values: `1.0.0`, `2.0.0`.
 	PolicyVersion pulumi.StringPtrInput
-	// The status of the Backup Policy instance.
+	// (String) The status of the Backup Policy instance.
 	Status pulumi.StringPtrInput
 	// Specify the Protection of Server UUID List.
 	UuidLists pulumi.StringArrayInput
@@ -298,7 +298,7 @@ func (o BackupPolicyOutput) PolicyVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.PolicyVersion }).(pulumi.StringOutput)
 }
 
-// The status of the Backup Policy instance.
+// (String) The status of the Backup Policy instance.
 func (o BackupPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

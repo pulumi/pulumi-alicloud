@@ -107,7 +107,7 @@ export class TransitRouterGrantAttachment extends pulumi.CustomResource {
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
      */
     declare public readonly orderType: pulumi.Output<string>;
 
@@ -179,7 +179,7 @@ export interface TransitRouterGrantAttachmentState {
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
      */
     orderType?: pulumi.Input<string | undefined>;
 }
@@ -209,7 +209,7 @@ export interface TransitRouterGrantAttachmentArgs {
      */
     instanceType: pulumi.Input<string>;
     /**
-     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+     * Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
      */
     orderType?: pulumi.Input<string | undefined>;
 }

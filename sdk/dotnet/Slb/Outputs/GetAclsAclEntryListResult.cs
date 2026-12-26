@@ -13,7 +13,13 @@ namespace Pulumi.AliCloud.Slb.Outputs
     [OutputType]
     public sealed class GetAclsAclEntryListResult
     {
+        /// <summary>
+        /// (String) The comment of the entry.
+        /// </summary>
         public readonly string Comment;
+        /// <summary>
+        /// (String) An IP address or CIDR block.
+        /// </summary>
         public readonly string Entry;
 
         [OutputConstructor]

@@ -172,14 +172,14 @@ public class LoadBalancerInternet extends com.pulumi.resources.CustomResource {
         return this.appId;
     }
     /**
-     * Use designated public network SLBs that have been purchased to support non-shared instances.
+     * (String) Use designated public network SLBs that have been purchased to support non-shared instances.
      * 
      */
     @Export(name="internetIp", refs={String.class}, tree="[0]")
     private Output<String> internetIp;
 
     /**
-     * @return Use designated public network SLBs that have been purchased to support non-shared instances.
+     * @return (String) Use designated public network SLBs that have been purchased to support non-shared instances.
      * 
      */
     public Output<String> internetIp() {

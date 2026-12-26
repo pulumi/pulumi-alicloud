@@ -70,7 +70,9 @@ namespace Pulumi.AliCloud.Ga
         public Output<bool?> AutoUseCoupon { get; private set; } = null!;
 
         /// <summary>
-        /// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `AccessMode` in `IpSetConfig` is set to `Anycast`.
+        /// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only when `AccessMode` in `IpSetConfig` is set to `Anycast`.
         /// </summary>
         [Output("bandwidth")]
         public Output<int> Bandwidth { get; private set; } = null!;
@@ -84,7 +86,9 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> BandwidthBillingType { get; private set; } = null!;
 
         /// <summary>
-        /// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `Private`. **NOTE:** `CrossBorderMode` is valid only when `CrossBorderStatus` is set to `True`.
+        /// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `Private`.
+        /// 
+        /// &gt; **NOTE:** `CrossBorderMode` is valid only when `CrossBorderStatus` is set to `True`.
         /// </summary>
         [Output("crossBorderMode")]
         public Output<string> CrossBorderMode { get; private set; } = null!;
@@ -130,7 +134,9 @@ namespace Pulumi.AliCloud.Ga
         public Output<string?> PricingCycle { get; private set; } = null!;
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Output("promotionOptionNo")]
         public Output<string?> PromotionOptionNo { get; private set; } = null!;
@@ -145,7 +151,9 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> RenewalStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
@@ -157,7 +165,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string?> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the GA instance.
+        /// (String) The status of the GA instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -233,7 +241,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<bool>? AutoUseCoupon { get; set; }
 
         /// <summary>
-        /// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `AccessMode` in `IpSetConfig` is set to `Anycast`.
+        /// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only when `AccessMode` in `IpSetConfig` is set to `Anycast`.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
@@ -247,7 +257,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? BandwidthBillingType { get; set; }
 
         /// <summary>
-        /// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `Private`. **NOTE:** `CrossBorderMode` is valid only when `CrossBorderStatus` is set to `True`.
+        /// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `Private`.
+        /// 
+        /// &gt; **NOTE:** `CrossBorderMode` is valid only when `CrossBorderStatus` is set to `True`.
         /// </summary>
         [Input("crossBorderMode")]
         public Input<string>? CrossBorderMode { get; set; }
@@ -293,7 +305,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Input("promotionOptionNo")]
         public Input<string>? PromotionOptionNo { get; set; }
@@ -308,7 +322,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -358,7 +374,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<bool>? AutoUseCoupon { get; set; }
 
         /// <summary>
-        /// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `AccessMode` in `IpSetConfig` is set to `Anycast`.
+        /// The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only when `AccessMode` in `IpSetConfig` is set to `Anycast`.
         /// </summary>
         [Input("bandwidth")]
         public Input<int>? Bandwidth { get; set; }
@@ -372,7 +390,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? BandwidthBillingType { get; set; }
 
         /// <summary>
-        /// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `Private`. **NOTE:** `CrossBorderMode` is valid only when `CrossBorderStatus` is set to `True`.
+        /// The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `Private`.
+        /// 
+        /// &gt; **NOTE:** `CrossBorderMode` is valid only when `CrossBorderStatus` is set to `True`.
         /// </summary>
         [Input("crossBorderMode")]
         public Input<string>? CrossBorderMode { get; set; }
@@ -418,7 +438,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The code of the coupon. **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+        /// The code of the coupon.
+        /// 
+        /// &gt; **NOTE:** The `PromotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
         /// </summary>
         [Input("promotionOptionNo")]
         public Input<string>? PromotionOptionNo { get; set; }
@@ -433,7 +455,9 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -445,7 +469,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? Spec { get; set; }
 
         /// <summary>
-        /// The status of the GA instance.
+        /// (String) The status of the GA instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

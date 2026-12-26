@@ -18,14 +18,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     public static final FwSwitchState Empty = new FwSwitchState();
 
     /**
-     * AliUid.
+     * (Int) AliUid.
      * 
      */
     @Import(name="aliUid")
     private @Nullable Output<Integer> aliUid;
 
     /**
-     * @return AliUid.
+     * @return (Int) AliUid.
      * 
      */
     public Optional<Output<Integer>> aliUid() {
@@ -33,14 +33,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * BindInstanceId.
+     * (String) BindInstanceId.
      * 
      */
     @Import(name="bindInstanceId")
     private @Nullable Output<String> bindInstanceId;
 
     /**
-     * @return BindInstanceId.
+     * @return (String) BindInstanceId.
      * 
      */
     public Optional<Output<String>> bindInstanceId() {
@@ -48,14 +48,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * BindInstanceName.
+     * (String) BindInstanceName.
      * 
      */
     @Import(name="bindInstanceName")
     private @Nullable Output<String> bindInstanceName;
 
     /**
-     * @return BindInstanceName.
+     * @return (String) BindInstanceName.
      * 
      */
     public Optional<Output<String>> bindInstanceName() {
@@ -97,14 +97,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IntranetAddress.
+     * (String) IntranetAddress.
      * 
      */
     @Import(name="intranetAddress")
     private @Nullable Output<String> intranetAddress;
 
     /**
-     * @return IntranetAddress.
+     * @return (String) IntranetAddress.
      * 
      */
     public Optional<Output<String>> intranetAddress() {
@@ -157,14 +157,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Name.
+     * (String) Name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name.
+     * @return (String) Name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -172,14 +172,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Note.
+     * (String) Note.
      * 
      */
     @Import(name="note")
     private @Nullable Output<String> note;
 
     /**
-     * @return Note.
+     * @return (String) Note.
      * 
      */
     public Optional<Output<String>> note() {
@@ -187,14 +187,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+     * (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
      * 
      */
     @Import(name="protectStatus")
     private @Nullable Output<String> protectStatus;
 
     /**
-     * @return The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+     * @return (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
      * 
      */
     public Optional<Output<String>> protectStatus() {
@@ -202,14 +202,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * RegionId.
+     * (String) RegionId.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return RegionId.
+     * @return (String) RegionId.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -217,14 +217,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * RegionStatus.
+     * (String) RegionStatus.
      * 
      */
     @Import(name="regionStatus")
     private @Nullable Output<String> regionStatus;
 
     /**
-     * @return RegionStatus.
+     * @return (String) RegionStatus.
      * 
      */
     public Optional<Output<String>> regionStatus() {
@@ -232,14 +232,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ResourceInstanceId.
+     * (String) ResourceInstanceId.
      * 
      */
     @Import(name="resourceInstanceId")
     private @Nullable Output<String> resourceInstanceId;
 
     /**
-     * @return ResourceInstanceId.
+     * @return (String) ResourceInstanceId.
      * 
      */
     public Optional<Output<String>> resourceInstanceId() {
@@ -247,14 +247,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+     * (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
      * 
      */
     @Import(name="resourceType")
     private @Nullable Output<String> resourceType;
 
     /**
-     * @return The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+     * @return (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
      * 
      */
     public Optional<Output<String>> resourceType() {
@@ -262,14 +262,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SgStatus.
+     * (String) SgStatus.
      * 
      */
     @Import(name="sgStatus")
     private @Nullable Output<String> sgStatus;
 
     /**
-     * @return SgStatus.
+     * @return (String) SgStatus.
      * 
      */
     public Optional<Output<String>> sgStatus() {
@@ -277,14 +277,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SgStatusTime.
+     * (Int) SgStatusTime.
      * 
      */
     @Import(name="sgStatusTime")
     private @Nullable Output<Integer> sgStatusTime;
 
     /**
-     * @return SgStatusTime.
+     * @return (Int) SgStatusTime.
      * 
      */
     public Optional<Output<Integer>> sgStatusTime() {
@@ -292,14 +292,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SyncStatus.
+     * (String) SyncStatus.
      * 
      */
     @Import(name="syncStatus")
     private @Nullable Output<String> syncStatus;
 
     /**
-     * @return SyncStatus.
+     * @return (String) SyncStatus.
      * 
      */
     public Optional<Output<String>> syncStatus() {
@@ -307,14 +307,14 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type.
+     * (String) Type.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type.
+     * @return (String) Type.
      * 
      */
     public Optional<Output<String>> type() {
@@ -365,7 +365,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aliUid AliUid.
+         * @param aliUid (Int) AliUid.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aliUid AliUid.
+         * @param aliUid (Int) AliUid.
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindInstanceId BindInstanceId.
+         * @param bindInstanceId (String) BindInstanceId.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindInstanceId BindInstanceId.
+         * @param bindInstanceId (String) BindInstanceId.
          * 
          * @return builder
          * 
@@ -407,7 +407,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindInstanceName BindInstanceName.
+         * @param bindInstanceName (String) BindInstanceName.
          * 
          * @return builder
          * 
@@ -418,7 +418,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindInstanceName BindInstanceName.
+         * @param bindInstanceName (String) BindInstanceName.
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param intranetAddress IntranetAddress.
+         * @param intranetAddress (String) IntranetAddress.
          * 
          * @return builder
          * 
@@ -485,7 +485,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param intranetAddress IntranetAddress.
+         * @param intranetAddress (String) IntranetAddress.
          * 
          * @return builder
          * 
@@ -558,7 +558,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name.
+         * @param name (String) Name.
          * 
          * @return builder
          * 
@@ -569,7 +569,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name.
+         * @param name (String) Name.
          * 
          * @return builder
          * 
@@ -579,7 +579,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param note Note.
+         * @param note (String) Note.
          * 
          * @return builder
          * 
@@ -590,7 +590,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param note Note.
+         * @param note (String) Note.
          * 
          * @return builder
          * 
@@ -600,7 +600,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protectStatus The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+         * @param protectStatus (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
          * 
          * @return builder
          * 
@@ -611,7 +611,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protectStatus The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+         * @param protectStatus (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
          * 
          * @return builder
          * 
@@ -621,7 +621,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId RegionId.
+         * @param regionId (String) RegionId.
          * 
          * @return builder
          * 
@@ -632,7 +632,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId RegionId.
+         * @param regionId (String) RegionId.
          * 
          * @return builder
          * 
@@ -642,7 +642,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionStatus RegionStatus.
+         * @param regionStatus (String) RegionStatus.
          * 
          * @return builder
          * 
@@ -653,7 +653,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionStatus RegionStatus.
+         * @param regionStatus (String) RegionStatus.
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceInstanceId ResourceInstanceId.
+         * @param resourceInstanceId (String) ResourceInstanceId.
          * 
          * @return builder
          * 
@@ -674,7 +674,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceInstanceId ResourceInstanceId.
+         * @param resourceInstanceId (String) ResourceInstanceId.
          * 
          * @return builder
          * 
@@ -684,7 +684,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceType The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+         * @param resourceType (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
          * 
          * @return builder
          * 
@@ -695,7 +695,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceType The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+         * @param resourceType (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
          * 
          * @return builder
          * 
@@ -705,7 +705,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sgStatus SgStatus.
+         * @param sgStatus (String) SgStatus.
          * 
          * @return builder
          * 
@@ -716,7 +716,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sgStatus SgStatus.
+         * @param sgStatus (String) SgStatus.
          * 
          * @return builder
          * 
@@ -726,7 +726,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sgStatusTime SgStatusTime.
+         * @param sgStatusTime (Int) SgStatusTime.
          * 
          * @return builder
          * 
@@ -737,7 +737,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sgStatusTime SgStatusTime.
+         * @param sgStatusTime (Int) SgStatusTime.
          * 
          * @return builder
          * 
@@ -747,7 +747,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param syncStatus SyncStatus.
+         * @param syncStatus (String) SyncStatus.
          * 
          * @return builder
          * 
@@ -758,7 +758,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param syncStatus SyncStatus.
+         * @param syncStatus (String) SyncStatus.
          * 
          * @return builder
          * 
@@ -768,7 +768,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type.
+         * @param type (String) Type.
          * 
          * @return builder
          * 
@@ -779,7 +779,7 @@ public final class FwSwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type.
+         * @param type (String) Type.
          * 
          * @return builder
          * 

@@ -35,15 +35,15 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := ros.NewStack(ctx, "example", &ros.StackArgs{
-//				StackName:    pulumi.String("tf-testaccstack"),
-//				TemplateBody: pulumi.String("    {\n    \\t\\\"ROSTemplateFormatVersion\\\": \\\"2015-09-01\\\"\n    }\n"),
+//				StackName:    pulumi.String("tfaccstack"),
+//				TemplateBody: pulumi.String("    {\n      \\\"ROSTemplateFormatVersion\\\": \\\"2015-09-01\\\"\n    }\n"),
 //				StackPolicyBody: pulumi.String(`    {
-//	    \t\"Statement\": [{
-//	    \t\t\"Action\": \"Update:Delete\",
-//	    \t\t\"Resource\": \"*\",
-//	    \t\t\"Effect\": \"Allow\",
-//	    \t\t\"Principal\": \"*\"
-//	    \t}]
+//	      \"Statement\": [{
+//	        \"Action\": \"Update:Delete\",
+//	        \"Resource\": \"*\",
+//	        \"Effect\": \"Allow\",
+//	        \"Principal\": \"*\"
+//	      }]
 //	    }
 //
 // `),
@@ -70,7 +70,7 @@ import (
 type Stack struct {
 	pulumi.CustomResourceState
 
-	// Specifies whether to delete the stack after it is created.
+	// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
 	CreateOption pulumi.StringPtrOutput `pulumi:"createOption"`
 	// Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
 	DeletionProtection pulumi.StringPtrOutput `pulumi:"deletionProtection"`
@@ -78,7 +78,7 @@ type Stack struct {
 	DisableRollback pulumi.BoolPtrOutput `pulumi:"disableRollback"`
 	// The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
 	NotificationUrls pulumi.StringArrayOutput `pulumi:"notificationUrls"`
-	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
 	Parameters StackParameterArrayOutput `pulumi:"parameters"`
 	// The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
 	RamRoleName pulumi.StringPtrOutput `pulumi:"ramRoleName"`
@@ -88,7 +88,7 @@ type Stack struct {
 	RetainAllResources pulumi.BoolPtrOutput `pulumi:"retainAllResources"`
 	// Specifies whether to retain the resources in the stack.
 	RetainResources pulumi.StringArrayOutput `pulumi:"retainResources"`
-	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
 	StackName pulumi.StringOutput `pulumi:"stackName"`
 	// The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
 	StackPolicyBody pulumi.StringPtrOutput `pulumi:"stackPolicyBody"`
@@ -98,7 +98,7 @@ type Stack struct {
 	StackPolicyDuringUpdateUrl pulumi.StringPtrOutput `pulumi:"stackPolicyDuringUpdateUrl"`
 	// The URL of the file that contains the stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
 	StackPolicyUrl pulumi.StringPtrOutput `pulumi:"stackPolicyUrl"`
-	// The status of Stack.
+	// (String) The status of Stack.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -147,7 +147,7 @@ func GetStack(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Stack resources.
 type stackState struct {
-	// Specifies whether to delete the stack after it is created.
+	// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
 	CreateOption *string `pulumi:"createOption"`
 	// Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
 	DeletionProtection *string `pulumi:"deletionProtection"`
@@ -155,7 +155,7 @@ type stackState struct {
 	DisableRollback *bool `pulumi:"disableRollback"`
 	// The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
 	NotificationUrls []string `pulumi:"notificationUrls"`
-	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
 	Parameters []StackParameter `pulumi:"parameters"`
 	// The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
 	RamRoleName *string `pulumi:"ramRoleName"`
@@ -165,7 +165,7 @@ type stackState struct {
 	RetainAllResources *bool `pulumi:"retainAllResources"`
 	// Specifies whether to retain the resources in the stack.
 	RetainResources []string `pulumi:"retainResources"`
-	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
 	StackName *string `pulumi:"stackName"`
 	// The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
 	StackPolicyBody *string `pulumi:"stackPolicyBody"`
@@ -175,7 +175,7 @@ type stackState struct {
 	StackPolicyDuringUpdateUrl *string `pulumi:"stackPolicyDuringUpdateUrl"`
 	// The URL of the file that contains the stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
 	StackPolicyUrl *string `pulumi:"stackPolicyUrl"`
-	// The status of Stack.
+	// (String) The status of Stack.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -192,7 +192,7 @@ type stackState struct {
 }
 
 type StackState struct {
-	// Specifies whether to delete the stack after it is created.
+	// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
 	CreateOption pulumi.StringPtrInput
 	// Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
 	DeletionProtection pulumi.StringPtrInput
@@ -200,7 +200,7 @@ type StackState struct {
 	DisableRollback pulumi.BoolPtrInput
 	// The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
 	NotificationUrls pulumi.StringArrayInput
-	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
 	Parameters StackParameterArrayInput
 	// The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
 	RamRoleName pulumi.StringPtrInput
@@ -210,7 +210,7 @@ type StackState struct {
 	RetainAllResources pulumi.BoolPtrInput
 	// Specifies whether to retain the resources in the stack.
 	RetainResources pulumi.StringArrayInput
-	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
 	StackName pulumi.StringPtrInput
 	// The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
 	StackPolicyBody pulumi.StringPtrInput
@@ -220,7 +220,7 @@ type StackState struct {
 	StackPolicyDuringUpdateUrl pulumi.StringPtrInput
 	// The URL of the file that contains the stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
 	StackPolicyUrl pulumi.StringPtrInput
-	// The status of Stack.
+	// (String) The status of Stack.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -247,7 +247,7 @@ func StackExists(ctx *pulumi.Context,
 }
 
 type stackArgs struct {
-	// Specifies whether to delete the stack after it is created.
+	// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
 	CreateOption *string `pulumi:"createOption"`
 	// Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
 	DeletionProtection *string `pulumi:"deletionProtection"`
@@ -255,7 +255,7 @@ type stackArgs struct {
 	DisableRollback *bool `pulumi:"disableRollback"`
 	// The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
 	NotificationUrls []string `pulumi:"notificationUrls"`
-	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
 	Parameters []StackParameter `pulumi:"parameters"`
 	// The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
 	RamRoleName *string `pulumi:"ramRoleName"`
@@ -265,7 +265,7 @@ type stackArgs struct {
 	RetainAllResources *bool `pulumi:"retainAllResources"`
 	// Specifies whether to retain the resources in the stack.
 	RetainResources []string `pulumi:"retainResources"`
-	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
 	StackName string `pulumi:"stackName"`
 	// The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
 	StackPolicyBody *string `pulumi:"stackPolicyBody"`
@@ -291,7 +291,7 @@ type stackArgs struct {
 
 // The set of arguments for constructing a Stack resource.
 type StackArgs struct {
-	// Specifies whether to delete the stack after it is created.
+	// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
 	CreateOption pulumi.StringPtrInput
 	// Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
 	DeletionProtection pulumi.StringPtrInput
@@ -299,7 +299,7 @@ type StackArgs struct {
 	DisableRollback pulumi.BoolPtrInput
 	// The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
 	NotificationUrls pulumi.StringArrayInput
-	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+	// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
 	Parameters StackParameterArrayInput
 	// The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
 	RamRoleName pulumi.StringPtrInput
@@ -309,7 +309,7 @@ type StackArgs struct {
 	RetainAllResources pulumi.BoolPtrInput
 	// Specifies whether to retain the resources in the stack.
 	RetainResources pulumi.StringArrayInput
-	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+	// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
 	StackName pulumi.StringInput
 	// The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
 	StackPolicyBody pulumi.StringPtrInput
@@ -420,7 +420,7 @@ func (o StackOutput) ToStackOutputWithContext(ctx context.Context) StackOutput {
 	return o
 }
 
-// Specifies whether to delete the stack after it is created.
+// Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
 func (o StackOutput) CreateOption() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringPtrOutput { return v.CreateOption }).(pulumi.StringPtrOutput)
 }
@@ -440,7 +440,7 @@ func (o StackOutput) NotificationUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.NotificationUrls }).(pulumi.StringArrayOutput)
 }
 
-// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+// The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
 func (o StackOutput) Parameters() StackParameterArrayOutput {
 	return o.ApplyT(func(v *Stack) StackParameterArrayOutput { return v.Parameters }).(StackParameterArrayOutput)
 }
@@ -465,7 +465,7 @@ func (o StackOutput) RetainResources() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.RetainResources }).(pulumi.StringArrayOutput)
 }
 
-// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+// The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
 func (o StackOutput) StackName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.StackName }).(pulumi.StringOutput)
 }
@@ -490,7 +490,7 @@ func (o StackOutput) StackPolicyUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringPtrOutput { return v.StackPolicyUrl }).(pulumi.StringPtrOutput)
 }
 
-// The status of Stack.
+// (String) The status of Stack.
 func (o StackOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

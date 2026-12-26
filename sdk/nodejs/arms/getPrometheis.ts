@@ -68,7 +68,7 @@ export function getPrometheis(args?: GetPrometheisArgs, opts?: pulumi.InvokeOpti
  */
 export interface GetPrometheisArgs {
     /**
-     * Whether to query details about the instance.
+     * Whether to query details about the instance. Default Value: `false`.
      */
     enableDetails?: boolean;
     /**
@@ -105,20 +105,20 @@ export interface GetPrometheisResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Prometheus names.
+     * (List) A list of Prometheus names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Prometheus. Each element contains the following attributes:
+     * A list of Prometheus.
      */
     readonly prometheis: outputs.arms.GetPrometheisPromethei[];
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The tag of the Prometheus.
+     * (Map) The tag of the Prometheus.
      */
     readonly tags?: {[key: string]: string};
 }
@@ -184,7 +184,7 @@ export function getPrometheisOutput(args?: GetPrometheisOutputArgs, opts?: pulum
  */
 export interface GetPrometheisOutputArgs {
     /**
-     * Whether to query details about the instance.
+     * Whether to query details about the instance. Default Value: `false`.
      */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**

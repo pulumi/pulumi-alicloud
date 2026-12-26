@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.86.0+
+ * > **NOTE:** Available since v1.86.0+
  *
  * ## Example Usage
  *
@@ -67,20 +67,20 @@ export interface GetRegistryEnterpriseNamespacesResult {
      */
     readonly id: string;
     /**
-     * A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
+     * (List) A list of matched Container Registry Enterprise Edition namespaces. Each item formats as `<instance_id>:<namespace_name>`. Before 1.161.0, its element is a namespace uuid.
      */
     readonly ids: string[];
     /**
-     * ID of Container Registry Enterprise Edition instance.
+     * (String) ID of Container Registry Enterprise Edition instance.
      */
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of namespace names.
+     * (List) A list of namespace names.
      */
     readonly names: string[];
     /**
-     * A list of matched Container Registry Enterprise Edition namespaces. Each element contains the following attributes:
+     * A list of matched Container Registry Enterprise Edition namespaces.
      */
     readonly namespaces: outputs.cs.GetRegistryEnterpriseNamespacesNamespace[];
     readonly outputFile?: string;
@@ -88,7 +88,7 @@ export interface GetRegistryEnterpriseNamespacesResult {
 /**
  * This data source provides a list Container Registry Enterprise Edition namespaces on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.86.0+
+ * > **NOTE:** Available since v1.86.0+
  *
  * ## Example Usage
  *

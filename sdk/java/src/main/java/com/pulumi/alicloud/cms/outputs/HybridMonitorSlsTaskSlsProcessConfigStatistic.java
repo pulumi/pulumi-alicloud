@@ -29,7 +29,9 @@ public final class HybridMonitorSlsTaskSlsProcessConfigStatistic {
      */
     private @Nullable String parameterOne;
     /**
-     * @return The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+     * @return The value of the function that is used to aggregate logs imported from Log Service.
+     * 
+     * &gt; **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
      * 
      */
     private @Nullable String parameterTwo;
@@ -64,7 +66,9 @@ public final class HybridMonitorSlsTaskSlsProcessConfigStatistic {
         return Optional.ofNullable(this.parameterOne);
     }
     /**
-     * @return The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+     * @return The value of the function that is used to aggregate logs imported from Log Service.
+     * 
+     * &gt; **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
      * 
      */
     public Optional<String> parameterTwo() {

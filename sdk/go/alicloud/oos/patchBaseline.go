@@ -43,7 +43,7 @@ import (
 //			_, err := oos.NewPatchBaseline(ctx, "default", &oos.PatchBaselineArgs{
 //				PatchBaselineName: pulumi.String(name),
 //				OperationSystem:   pulumi.String("Windows"),
-//				ApprovalRules:     pulumi.String("{\"PatchRules\":[{\"EnableNonSecurity\":true,\"PatchFilterGroup\":[{\"Values\":[\"*\"],\"Key\":\"Product\"},{\"Values\":[\"Security\",\"Bugfix\"],\"Key\":\"Classification\"},{\"Values\":[\"Critical\",\"Important\"],\"Key\":\"Severity\"}],\"ApproveAfterDays\":7,\"ComplianceLevel\":\"Unspecified\"}]}"),
+//				ApprovalRules:     pulumi.String("{\"PatchRules\":[{\"EnableNonSecurity\":true,\"PatchFilterGroup\":[{\"Values\":[\"OS\"],\"Key\":\"PatchSet\"},{\"Values\":[\"Windows\"],\"Key\":\"ProductFamily\"},{\"Values\":[\"*\"],\"Key\":\"Product\"},{\"Values\":[\"Security\",\"Bugfix\"],\"Key\":\"Classification\"},{\"Values\":[\"Critical\",\"Important\"],\"Key\":\"Severity\"}],\"ApproveAfterDays\":7,\"ComplianceLevel\":\"Unspecified\"}]}"),
 //			})
 //			if err != nil {
 //				return err
@@ -72,22 +72,22 @@ type PatchBaseline struct {
 	ApprovedPatches pulumi.StringArrayOutput `pulumi:"approvedPatches"`
 	// Specifies whether approved patches include updates other than security updates.
 	ApprovedPatchesEnableNonSecurity pulumi.BoolPtrOutput `pulumi:"approvedPatchesEnableNonSecurity"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the patch baseline.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Operating system type. Supported values:
-	// - Windows
-	// - Ubuntu
-	// - CentOS
-	// - Debian
-	// - AliyunLinux
-	// - RedhatEnterpriseLinux
-	// - Anolis
-	// - Fedora
-	// - Suse
-	// - RockyLinux
-	// - AlmaLinux.
+	// - `Windows`
+	// - `Ubuntu`
+	// - `CentOS`
+	// - `Debian`
+	// - `AliyunLinux`
+	// - `RedhatEnterpriseLinux`
+	// - `Anolis`
+	// - `Fedora`
+	// - `Suse`
+	// - `RockyLinux`
+	// - `AlmaLinux`.
 	OperationSystem pulumi.StringOutput `pulumi:"operationSystem"`
 	// Patch baseline name.
 	PatchBaselineName pulumi.StringOutput `pulumi:"patchBaselineName"`
@@ -148,22 +148,22 @@ type patchBaselineState struct {
 	ApprovedPatches []string `pulumi:"approvedPatches"`
 	// Specifies whether approved patches include updates other than security updates.
 	ApprovedPatchesEnableNonSecurity *bool `pulumi:"approvedPatchesEnableNonSecurity"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the patch baseline.
 	Description *string `pulumi:"description"`
 	// Operating system type. Supported values:
-	// - Windows
-	// - Ubuntu
-	// - CentOS
-	// - Debian
-	// - AliyunLinux
-	// - RedhatEnterpriseLinux
-	// - Anolis
-	// - Fedora
-	// - Suse
-	// - RockyLinux
-	// - AlmaLinux.
+	// - `Windows`
+	// - `Ubuntu`
+	// - `CentOS`
+	// - `Debian`
+	// - `AliyunLinux`
+	// - `RedhatEnterpriseLinux`
+	// - `Anolis`
+	// - `Fedora`
+	// - `Suse`
+	// - `RockyLinux`
+	// - `AlmaLinux`.
 	OperationSystem *string `pulumi:"operationSystem"`
 	// Patch baseline name.
 	PatchBaselineName *string `pulumi:"patchBaselineName"`
@@ -186,22 +186,22 @@ type PatchBaselineState struct {
 	ApprovedPatches pulumi.StringArrayInput
 	// Specifies whether approved patches include updates other than security updates.
 	ApprovedPatchesEnableNonSecurity pulumi.BoolPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Description of the patch baseline.
 	Description pulumi.StringPtrInput
 	// Operating system type. Supported values:
-	// - Windows
-	// - Ubuntu
-	// - CentOS
-	// - Debian
-	// - AliyunLinux
-	// - RedhatEnterpriseLinux
-	// - Anolis
-	// - Fedora
-	// - Suse
-	// - RockyLinux
-	// - AlmaLinux.
+	// - `Windows`
+	// - `Ubuntu`
+	// - `CentOS`
+	// - `Debian`
+	// - `AliyunLinux`
+	// - `RedhatEnterpriseLinux`
+	// - `Anolis`
+	// - `Fedora`
+	// - `Suse`
+	// - `RockyLinux`
+	// - `AlmaLinux`.
 	OperationSystem pulumi.StringPtrInput
 	// Patch baseline name.
 	PatchBaselineName pulumi.StringPtrInput
@@ -237,17 +237,17 @@ type patchBaselineArgs struct {
 	// Description of the patch baseline.
 	Description *string `pulumi:"description"`
 	// Operating system type. Supported values:
-	// - Windows
-	// - Ubuntu
-	// - CentOS
-	// - Debian
-	// - AliyunLinux
-	// - RedhatEnterpriseLinux
-	// - Anolis
-	// - Fedora
-	// - Suse
-	// - RockyLinux
-	// - AlmaLinux.
+	// - `Windows`
+	// - `Ubuntu`
+	// - `CentOS`
+	// - `Debian`
+	// - `AliyunLinux`
+	// - `RedhatEnterpriseLinux`
+	// - `Anolis`
+	// - `Fedora`
+	// - `Suse`
+	// - `RockyLinux`
+	// - `AlmaLinux`.
 	OperationSystem string `pulumi:"operationSystem"`
 	// Patch baseline name.
 	PatchBaselineName string `pulumi:"patchBaselineName"`
@@ -274,17 +274,17 @@ type PatchBaselineArgs struct {
 	// Description of the patch baseline.
 	Description pulumi.StringPtrInput
 	// Operating system type. Supported values:
-	// - Windows
-	// - Ubuntu
-	// - CentOS
-	// - Debian
-	// - AliyunLinux
-	// - RedhatEnterpriseLinux
-	// - Anolis
-	// - Fedora
-	// - Suse
-	// - RockyLinux
-	// - AlmaLinux.
+	// - `Windows`
+	// - `Ubuntu`
+	// - `CentOS`
+	// - `Debian`
+	// - `AliyunLinux`
+	// - `RedhatEnterpriseLinux`
+	// - `Anolis`
+	// - `Fedora`
+	// - `Suse`
+	// - `RockyLinux`
+	// - `AlmaLinux`.
 	OperationSystem pulumi.StringInput
 	// Patch baseline name.
 	PatchBaselineName pulumi.StringInput
@@ -402,7 +402,7 @@ func (o PatchBaselineOutput) ApprovedPatchesEnableNonSecurity() pulumi.BoolPtrOu
 	return o.ApplyT(func(v *PatchBaseline) pulumi.BoolPtrOutput { return v.ApprovedPatchesEnableNonSecurity }).(pulumi.BoolPtrOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o PatchBaselineOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *PatchBaseline) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -413,17 +413,17 @@ func (o PatchBaselineOutput) Description() pulumi.StringPtrOutput {
 }
 
 // Operating system type. Supported values:
-// - Windows
-// - Ubuntu
-// - CentOS
-// - Debian
-// - AliyunLinux
-// - RedhatEnterpriseLinux
-// - Anolis
-// - Fedora
-// - Suse
-// - RockyLinux
-// - AlmaLinux.
+// - `Windows`
+// - `Ubuntu`
+// - `CentOS`
+// - `Debian`
+// - `AliyunLinux`
+// - `RedhatEnterpriseLinux`
+// - `Anolis`
+// - `Fedora`
+// - `Suse`
+// - `RockyLinux`
+// - `AlmaLinux`.
 func (o PatchBaselineOutput) OperationSystem() pulumi.StringOutput {
 	return o.ApplyT(func(v *PatchBaseline) pulumi.StringOutput { return v.OperationSystem }).(pulumi.StringOutput)
 }

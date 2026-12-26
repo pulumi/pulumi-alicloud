@@ -14,40 +14,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides the Cms Event Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.182.0+.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// Basic Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ids = AliCloud.Cms.GetEventRules.Invoke(new()
-        ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             "example_id",
-        ///         },
-        ///     });
-        /// 
-        ///     var nameRegex = AliCloud.Cms.GetEventRules.Invoke(new()
-        ///     {
-        ///         NameRegex = "^my-EventRule",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["cmsEventRuleId1"] = ids.Apply(getEventRulesResult =&gt; getEventRulesResult.Rules[0]?.Id),
-        ///         ["cmsEventRuleId2"] = nameRegex.Apply(getEventRulesResult =&gt; getEventRulesResult.Rules[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.182.0+.
         /// </summary>
         public static Task<GetEventRulesResult> InvokeAsync(GetEventRulesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetEventRulesResult>("alicloud:cms/getEventRules:getEventRules", args ?? new GetEventRulesArgs(), options.WithDefaults());
@@ -55,40 +22,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides the Cms Event Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.182.0+.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// Basic Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ids = AliCloud.Cms.GetEventRules.Invoke(new()
-        ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             "example_id",
-        ///         },
-        ///     });
-        /// 
-        ///     var nameRegex = AliCloud.Cms.GetEventRules.Invoke(new()
-        ///     {
-        ///         NameRegex = "^my-EventRule",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["cmsEventRuleId1"] = ids.Apply(getEventRulesResult =&gt; getEventRulesResult.Rules[0]?.Id),
-        ///         ["cmsEventRuleId2"] = nameRegex.Apply(getEventRulesResult =&gt; getEventRulesResult.Rules[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.182.0+.
         /// </summary>
         public static Output<GetEventRulesResult> Invoke(GetEventRulesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetEventRulesResult>("alicloud:cms/getEventRules:getEventRules", args ?? new GetEventRulesInvokeArgs(), options.WithDefaults());
@@ -96,40 +30,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// This data source provides the Cms Event Rules of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.182.0+.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// Basic Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ids = AliCloud.Cms.GetEventRules.Invoke(new()
-        ///     {
-        ///         Ids = new[]
-        ///         {
-        ///             "example_id",
-        ///         },
-        ///     });
-        /// 
-        ///     var nameRegex = AliCloud.Cms.GetEventRules.Invoke(new()
-        ///     {
-        ///         NameRegex = "^my-EventRule",
-        ///     });
-        /// 
-        ///     return new Dictionary&lt;string, object?&gt;
-        ///     {
-        ///         ["cmsEventRuleId1"] = ids.Apply(getEventRulesResult =&gt; getEventRulesResult.Rules[0]?.Id),
-        ///         ["cmsEventRuleId2"] = nameRegex.Apply(getEventRulesResult =&gt; getEventRulesResult.Rules[0]?.Id),
-        ///     };
-        /// });
-        /// ```
+        /// &gt; **NOTE:** Available since v1.182.0+.
         /// </summary>
         public static Output<GetEventRulesResult> Invoke(GetEventRulesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetEventRulesResult>("alicloud:cms/getEventRules:getEventRules", args ?? new GetEventRulesInvokeArgs(), options.WithDefaults());
@@ -247,11 +148,20 @@ namespace Pulumi.AliCloud.Cms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NamePrefix;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Event Rule names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
+        /// <summary>
+        /// A list of Cms Event Rules.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetEventRulesRuleResult> Rules;
+        /// <summary>
+        /// (String) The status of the resource.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

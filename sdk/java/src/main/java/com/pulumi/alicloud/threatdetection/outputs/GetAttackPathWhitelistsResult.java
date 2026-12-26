@@ -22,7 +22,7 @@ public final class GetAttackPathWhitelistsResult {
      */
     private String id;
     /**
-     * @return A list of Attack Path Whitelist IDs.
+     * @return (List) A list of Attack Path Whitelist IDs.
      * 
      */
     private List<String> ids;
@@ -30,17 +30,17 @@ public final class GetAttackPathWhitelistsResult {
     private @Nullable String outputFile;
     private @Nullable String pathNameDesc;
     /**
-     * @return The path type of the whitelist.
+     * @return (String) The path type of the whitelist.
      * 
      */
     private @Nullable String pathType;
     /**
-     * @return The name of the whitelist.
+     * @return (String) The name of the whitelist.
      * 
      */
     private @Nullable String whitelistName;
     /**
-     * @return A list of Attack Path Whitelist Entries. Each element contains the following attributes:
+     * @return A list of Attack Path Whitelist Entries.
      * 
      */
     private List<GetAttackPathWhitelistsWhitelist> whitelists;
@@ -57,7 +57,7 @@ public final class GetAttackPathWhitelistsResult {
         return this.id;
     }
     /**
-     * @return A list of Attack Path Whitelist IDs.
+     * @return (List) A list of Attack Path Whitelist IDs.
      * 
      */
     public List<String> ids() {
@@ -73,21 +73,21 @@ public final class GetAttackPathWhitelistsResult {
         return Optional.ofNullable(this.pathNameDesc);
     }
     /**
-     * @return The path type of the whitelist.
+     * @return (String) The path type of the whitelist.
      * 
      */
     public Optional<String> pathType() {
         return Optional.ofNullable(this.pathType);
     }
     /**
-     * @return The name of the whitelist.
+     * @return (String) The name of the whitelist.
      * 
      */
     public Optional<String> whitelistName() {
         return Optional.ofNullable(this.whitelistName);
     }
     /**
-     * @return A list of Attack Path Whitelist Entries. Each element contains the following attributes:
+     * @return A list of Attack Path Whitelist Entries.
      * 
      */
     public List<GetAttackPathWhitelistsWhitelist> whitelists() {

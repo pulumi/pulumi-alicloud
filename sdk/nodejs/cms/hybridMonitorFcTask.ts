@@ -102,7 +102,7 @@ export class HybridMonitorFcTask extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the monitoring task.
+     * (String) The ID of the monitoring task.
      */
     declare public /*out*/ readonly hybridMonitorFcTaskId: pulumi.Output<string>;
     /**
@@ -158,7 +158,7 @@ export class HybridMonitorFcTask extends pulumi.CustomResource {
  */
 export interface HybridMonitorFcTaskState {
     /**
-     * The ID of the monitoring task.
+     * (String) The ID of the monitoring task.
      */
     hybridMonitorFcTaskId?: pulumi.Input<string | undefined>;
     /**

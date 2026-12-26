@@ -14,83 +14,83 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScalingGroupsGroupResult
     {
         /// <summary>
-        /// Number of active instances in scaling group.
+        /// (Int) Number of active instances in scaling group.
         /// </summary>
         public readonly int ActiveCapacity;
         /// <summary>
-        /// Active scaling configuration for scaling group.
+        /// (String) Active scaling configuration for scaling group.
         /// </summary>
         public readonly string ActiveScalingConfiguration;
         /// <summary>
-        /// (Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
+        /// (String, Available since v1.242.0) The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The allocation policy applies to pay-as-you-go and preemptible instances.
         /// </summary>
         public readonly string AllocationStrategy;
         /// <summary>
-        /// (Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
+        /// (Bool, Available since v1.242.0) Indicates whether instances in the scaling group are evenly distributed across multiple zones.
         /// </summary>
         public readonly bool AzBalance;
         /// <summary>
-        /// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+        /// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool CapacityOptionsCompensateWithOnDemand;
         /// <summary>
-        /// (Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+        /// (Int, Available since v1.249.0) The minimum number of pay-as-you-go instances required in the scaling group. When the actual number of pay-as-you-go instances drops below the minimum threshold, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`.
         /// </summary>
         public readonly int CapacityOptionsOnDemandBaseCapacity;
         /// <summary>
-        /// (Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100.
+        /// (Int, Available since v1.249.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`.
         /// </summary>
         public readonly int CapacityOptionsOnDemandPercentageAboveBaseCapacity;
         /// <summary>
-        /// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+        /// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be replaced with preemptible instances. If you specify CompensateWithOnDemand, it may result in a higher percentage of pay-as-you-go instances compared to the value of OnDemandPercentageAboveBaseCapacity. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify CompensateWithOnDemand, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool CapacityOptionsSpotAutoReplaceOnDemand;
         /// <summary>
-        /// (Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: true, false.
+        /// (Bool, Available since v1.249.0) Indicates whether pay-as-you-go instances can be automatically created to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is available only if you set MultiAZPolicy to COST_OPTIMIZED. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool CompensateWithOnDemand;
         /// <summary>
-        /// Default cooldown time of scaling group.
+        /// (Int) Default cooldown time of scaling group.
         /// </summary>
         public readonly int CooldownTime;
         /// <summary>
-        /// Creation time of scaling group.
+        /// (String) Creation time of scaling group.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Db instances id which the ECS instance attached to.
+        /// (List) Db instances id which the ECS instance attached to.
         /// </summary>
         public readonly ImmutableArray<string> DbInstanceIds;
         /// <summary>
-        /// (Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
+        /// (Int, Available since v1.242.0) The expected number of ECS instances in the scaling group. Auto Scaling automatically maintains the expected number of ECS instances that you specified.
         /// </summary>
         public readonly int DesiredCapacity;
         /// <summary>
-        /// (Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
+        /// (Bool, Available since v1.242.0) Indicates whether the Expected Number of Instances feature is enabled.
         /// </summary>
         public readonly bool EnableDesiredCapacity;
         /// <summary>
-        /// Whether the scaling group deletion protection is enabled.
+        /// (Bool) Whether the scaling group deletion protection is enabled.
         /// </summary>
         public readonly bool GroupDeletionProtection;
         /// <summary>
-        /// (Available since v1.242.0) The type of the instances in the scaling group.
+        /// (String, Available since v1.242.0) The type of the instances in the scaling group.
         /// </summary>
         public readonly string GroupType;
         /// <summary>
-        /// The health check method of the scaling group.
+        /// (String) The health check method of the scaling group.
         /// </summary>
         public readonly string HealthCheckType;
         /// <summary>
-        /// ID of the scaling group.
+        /// (String) ID of the scaling group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
+        /// (Int, Available since v1.242.0) The number of instances that are in the Initialized state and ready to be scaled out in the scaling group.
         /// </summary>
         public readonly int InitCapacity;
         /// <summary>
-        /// Active launch template ID for scaling group.
+        /// (String) Active launch template ID for scaling group.
         /// </summary>
         public readonly string LaunchTemplateId;
         /// <summary>
@@ -98,147 +98,147 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScalingGroupsGroupLaunchTemplateOverrideResult> LaunchTemplateOverrides;
         /// <summary>
-        /// Version of active launch template.
+        /// (String) Version of active launch template.
         /// </summary>
         public readonly string LaunchTemplateVersion;
         /// <summary>
-        /// Lifecycle state of scaling group.
+        /// (String) Lifecycle state of scaling group.
         /// </summary>
         public readonly string LifecycleState;
         /// <summary>
-        /// Slb instances id which the ECS instance attached to.
+        /// (List) Slb instances id which the ECS instance attached to.
         /// </summary>
         public readonly ImmutableArray<string> LoadBalancerIds;
         /// <summary>
-        /// (Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
+        /// (Int, Available since v1.242.0) The maximum life span of each instance in the scaling group. Unit: seconds.
         /// </summary>
         public readonly int MaxInstanceLifetime;
         /// <summary>
-        /// The maximum number of ECS instances.
+        /// (Int) The maximum number of ECS instances.
         /// </summary>
         public readonly int MaxSize;
         /// <summary>
-        /// The minimum number of ECS instances.
+        /// (Int) The minimum number of ECS instances.
         /// </summary>
         public readonly int MinSize;
         /// <summary>
-        /// The modification time.
+        /// (String) The modification time.
         /// </summary>
         public readonly string ModificationTime;
         /// <summary>
-        /// (Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
+        /// (String, Available since v1.242.0) The ID of the CloudMonitor application group that is associated with the scaling group.
         /// </summary>
         public readonly string MonitorGroupId;
         /// <summary>
-        /// (Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
+        /// (String, Available since v1.242.0) The scaling policy of the multi-zone scaling group of the ECS type.
         /// </summary>
         public readonly string MultiAzPolicy;
         /// <summary>
-        /// Name of the scaling group.
+        /// (String) Name of the scaling group.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
+        /// (Int, Available since v1.242.0) The lower limit of the number of pay-as-you-go instances in the scaling group.
         /// </summary>
         public readonly int OnDemandBaseCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
+        /// (Int, Available since v1.242.0) The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. OnDemandBaseCapacity specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group.
         /// </summary>
         public readonly int OnDemandPercentageAboveBaseCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
+        /// (Int, Available since v1.242.0) The number of ECS instances that are being added to the scaling group and still being configured.
         /// </summary>
         public readonly int PendingCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
+        /// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Add state in the scaling group.
         /// </summary>
         public readonly int PendingWaitCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
+        /// (Int, Available since v1.242.0) The number of ECS instances that are in the Protected state in the scaling group.
         /// </summary>
         public readonly int ProtectedCapacity;
         /// <summary>
-        /// Region ID the scaling group belongs to.
+        /// (String) Region ID the scaling group belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// Removal policy used to select the ECS instance to remove from the scaling group.
+        /// (List) Removal policy used to select the ECS instance to remove from the scaling group.
         /// </summary>
         public readonly ImmutableArray<string> RemovalPolicies;
         /// <summary>
-        /// (Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
+        /// (Int, Available since v1.242.0) The number of ECS instances that are being removed from the scaling group.
         /// </summary>
         public readonly int RemovingCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
+        /// (Int, Available since v1.242.0) The number of ECS instances that are in the Pending Remove state in the scaling group.
         /// </summary>
         public readonly int RemovingWaitCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
+        /// (String, Available since v1.242.0) The ID of the resource group to which the scaling group that you want to query belongs.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// (Available since v1.242.0) The reclaim mode of the scaling group.
+        /// (String, Available since v1.242.0) The reclaim mode of the scaling group.
         /// </summary>
         public readonly string ScalingPolicy;
         /// <summary>
-        /// (Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set MultiAzPolicy to COMPOSABLE.
+        /// (String, Available since v1.242.0) The allocation policy of preemptible instances. This parameter indicates the method used by Auto Scaling to select instance types to create the required number of preemptible instances. This parameter takes effect only if you set `MultiAzPolicy` to COMPOSABLE.
         /// </summary>
         public readonly string SpotAllocationStrategy;
         /// <summary>
-        /// (Available since v1.242.0) The number of preemptible instances in the scaling group.
+        /// (Int, Available since v1.242.0) The number of preemptible instances in the scaling group.
         /// </summary>
         public readonly int SpotCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
+        /// (Int, Available since v1.242.0) The number of instance types. Auto Scaling creates preemptible instances of multiple instance types that are provided at the lowest price.
         /// </summary>
         public readonly int SpotInstancePools;
         /// <summary>
-        /// (Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
+        /// (Bool, Available since v1.242.0) Indicates whether supplementation of preemptible instances is enabled. If this parameter is set to true, Auto Scaling creates an instance to replace a preemptible instance when Auto Scaling receives a system message indicating that the preemptible instance is to be reclaimed.
         /// </summary>
         public readonly bool SpotInstanceRemedy;
         /// <summary>
-        /// (Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
+        /// (Int, Available since v1.242.0) The number of instances that are in the Standby state in the scaling group.
         /// </summary>
         public readonly int StandbyCapacity;
         /// <summary>
-        /// (Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
+        /// (Int, Available since v1.242.0) The period of time that is required by an ECS instance to enter the Stopped state during the scale-in process. Unit: seconds.
         /// </summary>
         public readonly int StopInstanceTimeout;
         /// <summary>
-        /// (Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
+        /// (Int, Available since v1.242.0) The number of instances that are in Economical Mode in the scaling group.
         /// </summary>
         public readonly int StoppedCapacity;
         /// <summary>
-        /// The Process in suspension.
+        /// (List) The Process in suspension.
         /// </summary>
         public readonly ImmutableArray<string> SuspendedProcesses;
         /// <summary>
-        /// (Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
+        /// (Bool, Available since v1.242.0) Indicates whether Auto Scaling stops executing the scaling operation in the scaling group.
         /// </summary>
         public readonly bool SystemSuspended;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Number of instances in scaling group.
+        /// (Int) Number of instances in scaling group.
         /// </summary>
         public readonly int TotalCapacity;
         /// <summary>
-        /// The number of all ECS instances in the scaling group.
+        /// (Int) The number of all ECS instances in the scaling group.
         /// </summary>
         public readonly int TotalInstanceCount;
         /// <summary>
-        /// The ID of the VPC to which the scaling group belongs.
+        /// (String) The ID of the VPC to which the scaling group belongs.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the vSwitch to which the scaling group belongs.
+        /// (String) The ID of the vSwitch to which the scaling group belongs.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// Vswitches id in which the ECS instance launched.
+        /// (List) Vswitches id in which the ECS instance launched.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 

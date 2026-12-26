@@ -72,16 +72,16 @@ type GetArtifactSubscriptionRulesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Artifact Subscription Rule IDs.
+	// (List) A list of Artifact Subscription Rule IDs.
 	Ids []string `pulumi:"ids"`
-	// Instance ID.
+	// (String) Instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// Namespace name.
+	// (String) Namespace name.
 	NamespaceName *string `pulumi:"namespaceName"`
 	OutputFile    *string `pulumi:"outputFile"`
-	// Repository name.
+	// (String) Repository name.
 	RepoName *string `pulumi:"repoName"`
-	// A list of Artifact Subscription Rule Entries. Each element contains the following attributes:
+	// A list of Artifact Subscription Rule Entries.
 	Rules []GetArtifactSubscriptionRulesRule `pulumi:"rules"`
 }
 
@@ -134,17 +134,17 @@ func (o GetArtifactSubscriptionRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Artifact Subscription Rule IDs.
+// (List) A list of Artifact Subscription Rule IDs.
 func (o GetArtifactSubscriptionRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Instance ID.
+// (String) Instance ID.
 func (o GetArtifactSubscriptionRulesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Namespace name.
+// (String) Namespace name.
 func (o GetArtifactSubscriptionRulesResultOutput) NamespaceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesResult) *string { return v.NamespaceName }).(pulumi.StringPtrOutput)
 }
@@ -153,12 +153,12 @@ func (o GetArtifactSubscriptionRulesResultOutput) OutputFile() pulumi.StringPtrO
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Repository name.
+// (String) Repository name.
 func (o GetArtifactSubscriptionRulesResultOutput) RepoName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesResult) *string { return v.RepoName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Artifact Subscription Rule Entries. Each element contains the following attributes:
+// A list of Artifact Subscription Rule Entries.
 func (o GetArtifactSubscriptionRulesResultOutput) Rules() GetArtifactSubscriptionRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetArtifactSubscriptionRulesResult) []GetArtifactSubscriptionRulesRule { return v.Rules }).(GetArtifactSubscriptionRulesRuleArrayOutput)
 }

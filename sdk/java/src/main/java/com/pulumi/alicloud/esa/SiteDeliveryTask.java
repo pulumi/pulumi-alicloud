@@ -40,8 +40,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.esa.EsaFunctions;
  * import com.pulumi.alicloud.esa.inputs.GetSitesArgs;
- * import com.pulumi.alicloud.esa.Site;
- * import com.pulumi.alicloud.esa.SiteArgs;
  * import com.pulumi.alicloud.esa.SiteDeliveryTask;
  * import com.pulumi.alicloud.esa.SiteDeliveryTaskArgs;
  * import com.pulumi.alicloud.esa.inputs.SiteDeliveryTaskHttpDeliveryArgs;
@@ -62,20 +60,13 @@ import javax.annotation.Nullable;
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
  *         final var default = EsaFunctions.getSites(GetSitesArgs.builder()
- *             .planSubscribeType("enterpriseplan")
- *             .build());
- * 
- *         var resourceSiteHttpExample = new Site("resourceSiteHttpExample", SiteArgs.builder()
- *             .siteName("chenxin0116.site")
- *             .instanceId(default_.sites()[0].instanceId())
- *             .coverage("overseas")
- *             .accessType("NS")
+ *             .planSubscribeType("advancedplan")
  *             .build());
  * 
  *         var defaultSiteDeliveryTask = new SiteDeliveryTask("defaultSiteDeliveryTask", SiteDeliveryTaskArgs.builder()
  *             .httpDelivery(SiteDeliveryTaskHttpDeliveryArgs.builder()
  *                 .standardAuthParam(SiteDeliveryTaskHttpDeliveryStandardAuthParamArgs.builder()
- *                     .privateKey("***")
+ *                     .privateKey("terraform-example-key")
  *                     .urlPath("v1/log/upload")
  *                     .expiredTime(300)
  *                     .build())
@@ -91,11 +82,11 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .dataCenter("global")
  *             .discardRate(0.0)
- *             .taskName("dcdn-example-task")
+ *             .taskName(String.format("%s-task", name))
  *             .businessType("dcdn_log_access_l1")
  *             .fieldName("ConsoleLog,CPUTime,Duration,ErrorCode,ErrorMessage,ResponseSize,ResponseStatus,RoutineName,ClientRequestID,LogTimestamp,FetchStatus,SubRequestID")
  *             .deliveryType("http")
- *             .siteId(resourceSiteHttpExample.id())
+ *             .siteId(default_.sites()[0].id())
  *             .build());
  * 
  *     }
@@ -113,11 +104,23 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:esa/siteDeliveryTask:SiteDeliveryTask example &lt;site_id&gt;:&lt;task_name&gt;
  * ```
  * 
+ * The API can omit or mask `http_delivery.standard_auth_param.private_key`, `kafka_delivery.password`, `s3_delivery.secret_key`, and `s3_delivery.access_key`. Import therefore cannot recover those credentials. After importing an HTTP, Kafka, or S3 task, run `pulumi preview` and review any credential or delivery-block differences before applying.
+ * 
+ * The API can also omit non-secret values. During a normal refresh, the provider retains existing configured values for omitted response fields. It also treats the observed HTTP `maxRetry = 0` and `standard_auth_param.expired_time = 0` responses, and Kafka `userName = &#34;&#34;` and `machanismType = &#34;&#34;` responses, as placeholders; other present response values remain authoritative. A new import has no prior configuration to retain, so it cannot faithfully reconstruct `http_delivery.max_retry`, `http_delivery.standard_auth_param.url_path`, `http_delivery.standard_auth_param.expired_time`, `oss_delivery.aliuid`, `kafka_delivery.user_name`, `kafka_delivery.machanism_type`, `s3_delivery.prefix_path`, or `s3_delivery.s3_cmpt` when the API omits them or returns these placeholders. Review those differences as well; do not suppress them in configuration.
+ * 
+ * A normal apply rejects delivery-block changes because the update API cannot apply them. To adopt the credentials and delivery configuration from Terraform, deliberately replace the imported task and its interruption window:
+ * 
+ * ```sh
+ * $ pulumi up -replace=alicloud_esa_site_delivery_task.example
+ * ```
+ * 
+ * This destroys and recreates the task with the configured delivery values. You can instead run `terraform destroy` followed by `pulumi up`. Do not suppress these differences: after a successful replacement and refresh, a subsequent plan must be empty.
+ * 
  */
 @ResourceType(type="alicloud:esa/siteDeliveryTask:SiteDeliveryTask")
 public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
-     * Real-time log type. Valid values:
+     * Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
      * - `dcdnLogAccessL1 (default)`: access log.
      * 
      */
@@ -125,7 +128,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     private Output<String> businessType;
 
     /**
-     * @return Real-time log type. Valid values:
+     * @return Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
      * - `dcdnLogAccessL1 (default)`: access log.
      * 
      */
@@ -191,7 +194,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * HTTP delivery configuration parameters. See `httpDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Export(name="httpDelivery", refs={SiteDeliveryTaskHttpDelivery.class}, tree="[0]")
@@ -200,7 +203,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * @return HTTP delivery configuration parameters. See `httpDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Output<Optional<SiteDeliveryTaskHttpDelivery>> httpDelivery() {
@@ -209,7 +212,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * Kafka delivery configuration parameters. See `kafkaDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Export(name="kafkaDelivery", refs={SiteDeliveryTaskKafkaDelivery.class}, tree="[0]")
@@ -218,7 +221,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * @return Kafka delivery configuration parameters. See `kafkaDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Output<Optional<SiteDeliveryTaskKafkaDelivery>> kafkaDelivery() {
@@ -227,7 +230,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * OSS delivery configuration. See `ossDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Export(name="ossDelivery", refs={SiteDeliveryTaskOssDelivery.class}, tree="[0]")
@@ -236,7 +239,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * @return OSS delivery configuration. See `ossDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Output<Optional<SiteDeliveryTaskOssDelivery>> ossDelivery() {
@@ -245,7 +248,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Export(name="s3Delivery", refs={SiteDeliveryTaskS3Delivery.class}, tree="[0]")
@@ -254,7 +257,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * @return S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Output<Optional<SiteDeliveryTaskS3Delivery>> s3Delivery() {
@@ -277,7 +280,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * SLS delivery configuration. See `slsDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     @Export(name="slsDelivery", refs={SiteDeliveryTaskSlsDelivery.class}, tree="[0]")
@@ -286,7 +289,7 @@ public class SiteDeliveryTask extends com.pulumi.resources.CustomResource {
     /**
      * @return SLS delivery configuration. See `slsDelivery` below.
      * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+     * &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
      * 
      */
     public Output<Optional<SiteDeliveryTaskSlsDelivery>> slsDelivery() {

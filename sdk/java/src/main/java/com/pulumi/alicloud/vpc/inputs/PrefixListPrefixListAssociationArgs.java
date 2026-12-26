@@ -16,14 +16,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     public static final PrefixListPrefixListAssociationArgs Empty = new PrefixListPrefixListAssociationArgs();
 
     /**
-     * The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+     * (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
      * 
      */
     @Import(name="ownerId")
     private @Nullable Output<String> ownerId;
 
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
      * 
      */
     public Optional<Output<String>> ownerId() {
@@ -31,14 +31,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     }
 
     /**
-     * The ID of the query Prefix List.
+     * (String) The instance ID of the prefix list.
      * 
      */
     @Import(name="prefixListId")
     private @Nullable Output<String> prefixListId;
 
     /**
-     * @return The ID of the query Prefix List.
+     * @return (String) The instance ID of the prefix list.
      * 
      */
     public Optional<Output<String>> prefixListId() {
@@ -46,14 +46,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     }
 
     /**
-     * Reason when the association fails.
+     * (String) Reason when the association fails.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return Reason when the association fails.
+     * @return (String) Reason when the association fails.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -61,14 +61,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     }
 
     /**
-     * The region ID of the prefix list to be queried.
+     * (String) The region ID of the prefix list to be queried.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the prefix list to be queried.
+     * @return (String) The region ID of the prefix list to be queried.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -76,14 +76,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     }
 
     /**
-     * The ID of the associated resource.
+     * (String) The ID of the associated resource.
      * 
      */
     @Import(name="resourceId")
     private @Nullable Output<String> resourceId;
 
     /**
-     * @return The ID of the associated resource.
+     * @return (String) The ID of the associated resource.
      * 
      */
     public Optional<Output<String>> resourceId() {
@@ -91,14 +91,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     }
 
     /**
-     * The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+     * (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
      * 
      */
     @Import(name="resourceType")
     private @Nullable Output<String> resourceType;
 
     /**
-     * @return The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+     * @return (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
      * 
      */
     public Optional<Output<String>> resourceType() {
@@ -106,14 +106,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     }
 
     /**
-     * The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+     * (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
      * 
      */
     @Import(name="resourceUid")
     private @Nullable Output<String> resourceUid;
 
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
      * 
      */
     public Optional<Output<String>> resourceUid() {
@@ -121,14 +121,14 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
     }
 
     /**
-     * Resource attribute fields that represent the status of the resource.
+     * (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Resource attribute fields that represent the status of the resource.
+     * @return (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -167,7 +167,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param ownerId The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+         * @param ownerId (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param ownerId The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+         * @param ownerId (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param prefixListId The ID of the query Prefix List.
+         * @param prefixListId (String) The instance ID of the prefix list.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param prefixListId The ID of the query Prefix List.
+         * @param prefixListId (String) The instance ID of the prefix list.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param reason Reason when the association fails.
+         * @param reason (String) Reason when the association fails.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param reason Reason when the association fails.
+         * @param reason (String) Reason when the association fails.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param regionId The region ID of the prefix list to be queried.
+         * @param regionId (String) The region ID of the prefix list to be queried.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param regionId The region ID of the prefix list to be queried.
+         * @param regionId (String) The region ID of the prefix list to be queried.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceId The ID of the associated resource.
+         * @param resourceId (String) The ID of the associated resource.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceId The ID of the associated resource.
+         * @param resourceId (String) The ID of the associated resource.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceType The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+         * @param resourceType (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceType The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+         * @param resourceType (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceUid The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+         * @param resourceUid (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceUid The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+         * @param resourceUid (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param status Resource attribute fields that represent the status of the resource.
+         * @param status (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class PrefixListPrefixListAssociationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param status Resource attribute fields that represent the status of the resource.
+         * @param status (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
          * 
          * @return builder
          * 

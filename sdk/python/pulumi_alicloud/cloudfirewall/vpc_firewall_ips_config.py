@@ -41,7 +41,7 @@ class VpcFirewallIpsConfigArgs:
         :param pulumi.Input[_builtins.str] member_uid: MemberUid
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] rule_class: IPS rule Group
+        :param pulumi.Input[_builtins.str] rule_class: The IPS rule group. Supported values:
         """
         pulumi.set(__self__, "basic_rules", basic_rules)
         pulumi.set(__self__, "enable_all_patch", enable_all_patch)
@@ -136,7 +136,7 @@ class VpcFirewallIpsConfigArgs:
     @pulumi.getter(name="ruleClass")
     def rule_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IPS rule Group
+        The IPS rule group. Supported values:
         """
         return pulumi.get(self, "rule_class")
 
@@ -166,7 +166,7 @@ class _VpcFirewallIpsConfigState:
         :param pulumi.Input[_builtins.str] member_uid: MemberUid
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] rule_class: IPS rule Group
+        :param pulumi.Input[_builtins.str] rule_class: The IPS rule group. Supported values:
         :param pulumi.Input[_builtins.int] run_mode: IPS defense mode. Value:
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall instance. Value:
                - When VPC firewall protects the network instances (including VPC, VBR, and CCN) and the specified VPC, the instance ID uses the CEN instance ID. You can call the DescribeVpcFirewallCenList operation to query the instance ID of CEN.
@@ -243,7 +243,7 @@ class _VpcFirewallIpsConfigState:
     @pulumi.getter(name="ruleClass")
     def rule_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IPS rule Group
+        The IPS rule group. Supported values:
         """
         return pulumi.get(self, "rule_class")
 
@@ -348,7 +348,7 @@ class VpcFirewallIpsConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] member_uid: MemberUid
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] rule_class: IPS rule Group
+        :param pulumi.Input[_builtins.str] rule_class: The IPS rule group. Supported values:
         :param pulumi.Input[_builtins.int] run_mode: IPS defense mode. Value:
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall instance. Value:
                - When VPC firewall protects the network instances (including VPC, VBR, and CCN) and the specified VPC, the instance ID uses the CEN instance ID. You can call the DescribeVpcFirewallCenList operation to query the instance ID of CEN.
@@ -484,7 +484,7 @@ class VpcFirewallIpsConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] member_uid: MemberUid
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] rule_class: IPS rule Group
+        :param pulumi.Input[_builtins.str] rule_class: The IPS rule group. Supported values:
         :param pulumi.Input[_builtins.int] run_mode: IPS defense mode. Value:
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall instance. Value:
                - When VPC firewall protects the network instances (including VPC, VBR, and CCN) and the specified VPC, the instance ID uses the CEN instance ID. You can call the DescribeVpcFirewallCenList operation to query the instance ID of CEN.
@@ -563,7 +563,7 @@ class VpcFirewallIpsConfig(pulumi.CustomResource):
     @pulumi.getter(name="ruleClass")
     def rule_class(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        IPS rule Group
+        The IPS rule group. Supported values:
         """
         return pulumi.get(self, "rule_class")
 

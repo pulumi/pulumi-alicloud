@@ -49,6 +49,21 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+     * 
+     */
+    @Import(name="listenerProtocol")
+    private @Nullable Output<String> listenerProtocol;
+
+    /**
+     * @return The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+     * 
+     */
+    public Optional<Output<String>> listenerProtocol() {
+        return Optional.ofNullable(this.listenerProtocol);
+    }
+
+    /**
      * ID of the SLB with listener rules.
      * 
      */
@@ -98,6 +113,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     private GetRulesArgs(GetRulesArgs $) {
         this.frontendPort = $.frontendPort;
         this.ids = $.ids;
+        this.listenerProtocol = $.listenerProtocol;
         this.loadBalancerId = $.loadBalancerId;
         this.nameRegex = $.nameRegex;
         this.outputFile = $.outputFile;
@@ -171,6 +187,27 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder ids(String... ids) {
             return ids(List.of(ids));
+        }
+
+        /**
+         * @param listenerProtocol The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder listenerProtocol(@Nullable Output<String> listenerProtocol) {
+            $.listenerProtocol = listenerProtocol;
+            return this;
+        }
+
+        /**
+         * @param listenerProtocol The protocol of the listener whose rules are queried. Valid values: `tcp`, `udp`, `http`, `https`. This argument is required when the target listener cannot be uniquely selected by `loadBalancerId` and `frontendPort`, which can happen when listeners with different protocols use the same `frontendPort`; otherwise, omitting it preserves the existing behavior. Forwarding rules are supported only on HTTP/HTTPS listeners, so filtering for `tcp` or `udp` returns no rules.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder listenerProtocol(String listenerProtocol) {
+            return listenerProtocol(Output.of(listenerProtocol));
         }
 
         /**

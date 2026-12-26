@@ -18,7 +18,7 @@ public final class GetAclsAcl {
      */
     private List<GetAclsAclAclEntry> aclEntries;
     /**
-     * @return Access Control Policy ID.
+     * @return (String) Access Control Policy ID.
      * 
      */
     private String aclId;
@@ -28,12 +28,12 @@ public final class GetAclsAcl {
      */
     private String aclName;
     /**
-     * @return Address Protocol Version.
+     * @return (String) Address Protocol Version.
      * 
      */
     private String addressIpVersion;
     /**
-     * @return The ID of the Acl.
+     * @return (String) The ID of the Acl.
      * 
      */
     private String id;
@@ -43,7 +43,7 @@ public final class GetAclsAcl {
      */
     private String resourceGroupId;
     /**
-     * @return The state of the ACL. Valid values:`Provisioning` , `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * @return The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     private String status;
@@ -57,7 +57,7 @@ public final class GetAclsAcl {
         return this.aclEntries;
     }
     /**
-     * @return Access Control Policy ID.
+     * @return (String) Access Control Policy ID.
      * 
      */
     public String aclId() {
@@ -71,14 +71,14 @@ public final class GetAclsAcl {
         return this.aclName;
     }
     /**
-     * @return Address Protocol Version.
+     * @return (String) Address Protocol Version.
      * 
      */
     public String addressIpVersion() {
         return this.addressIpVersion;
     }
     /**
-     * @return The ID of the Acl.
+     * @return (String) The ID of the Acl.
      * 
      */
     public String id() {
@@ -92,7 +92,7 @@ public final class GetAclsAcl {
         return this.resourceGroupId;
     }
     /**
-     * @return The state of the ACL. Valid values:`Provisioning` , `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * @return The state of the ACL. Valid values:`Provisioning`,`Available`and`Configuring`.  `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      * 
      */
     public String status() {

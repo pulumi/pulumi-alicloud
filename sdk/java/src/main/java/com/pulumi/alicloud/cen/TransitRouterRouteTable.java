@@ -98,14 +98,14 @@ public class TransitRouterRouteTable extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.dryRun);
     }
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The associating status of the Transit Router.
+     * @return (String) The associating status of the Transit Router.
      * 
      */
     public Output<String> status() {
@@ -154,14 +154,14 @@ public class TransitRouterRouteTable extends com.pulumi.resources.CustomResource
         return this.transitRouterRouteTableDescription;
     }
     /**
-     * The id of the transit router route table.
+     * (String) The id of the transit router route table.
      * 
      */
     @Export(name="transitRouterRouteTableId", refs={String.class}, tree="[0]")
     private Output<String> transitRouterRouteTableId;
 
     /**
-     * @return The id of the transit router route table.
+     * @return (String) The id of the transit router route table.
      * 
      */
     public Output<String> transitRouterRouteTableId() {
@@ -182,14 +182,14 @@ public class TransitRouterRouteTable extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.transitRouterRouteTableName);
     }
     /**
-     * The type of the transit router route table. Valid values: `Custom`, `System`.
+     * (String) The type of the transit router route table. Valid values: `Custom`, `System`.
      * 
      */
     @Export(name="transitRouterRouteTableType", refs={String.class}, tree="[0]")
     private Output<String> transitRouterRouteTableType;
 
     /**
-     * @return The type of the transit router route table. Valid values: `Custom`, `System`.
+     * @return (String) The type of the transit router route table. Valid values: `Custom`, `System`.
      * 
      */
     public Output<String> transitRouterRouteTableType() {

@@ -9,8 +9,10 @@ import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleConditionConfigExpress
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleConditionConfigPrometheus;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleConditionConfigSimpleEscalation;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleConditionConfigThresholdList;
+import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleConditionConfigTrigger;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
@@ -20,10 +22,25 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleConditionConfig {
     /**
-     * @return Aggregation Function.
+     * @return (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+     * 
+     */
+    private Double absDeviation;
+    /**
+     * @return (String, Available since 待发布) UModel metric-set or log-set aggregation function.
      * 
      */
     private String aggregate;
+    /**
+     * @return (Int, Available since 待发布) Consecutive SLS trigger count.
+     * 
+     */
+    private Integer alertCount;
+    /**
+     * @return (String, Available since 待发布) Child dynamic-baseline period.
+     * 
+     */
+    private String baselinePeriod;
     /**
      * @return Comparison condition list (type=APM_COMPOSITE).
      * 
@@ -35,12 +52,27 @@ public final class GetAlertRulesV2RuleConditionConfig {
      */
     private List<GetAlertRulesV2RuleConditionConfigCompositeEscalation> compositeEscalations;
     /**
-     * @return Duration (seconds).
+     * @return (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+     * 
+     */
+    private String countOperator;
+    /**
+     * @return (Int, Available since 待发布) Optional SLS match-count threshold.
+     * 
+     */
+    private Integer countThreshold;
+    /**
+     * @return (Int, Available since 待发布) Trigger duration in seconds.
      * 
      */
     private Integer durationSecs;
     /**
-     * @return The escalation policy type (type=CLOUD_MONITORING).
+     * @return (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+     * 
+     */
+    private Boolean enableSeveritySuppression;
+    /**
+     * @return (String) The escalation policy type for a Cloud Monitoring condition.
      * 
      */
     private String escalationType;
@@ -50,22 +82,67 @@ public final class GetAlertRulesV2RuleConditionConfig {
      */
     private List<GetAlertRulesV2RuleConditionConfigExpressEscalation> expressEscalations;
     /**
-     * @return The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+     * @return (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
      * 
      */
     private String legacyRaw;
     /**
-     * @return Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+     * @return (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
      * 
      */
     private String legacyType;
     /**
-     * @return No-data processing policy (type=CLOUD_MONITORING).
+     * @return (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+     * 
+     */
+    private String matchField;
+    /**
+     * @return (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+     * 
+     */
+    private String matchOperator;
+    /**
+     * @return (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+     * 
+     */
+    private String matchValue;
+    /**
+     * @return (Float, Available since 待发布) Child upper range bound.
+     * 
+     */
+    private Double max;
+    /**
+     * @return (Float, Available since 待发布) Child lower range bound.
+     * 
+     */
+    private Double min;
+    /**
+     * @return (String, Available since 待发布) SLS no-data alert level.
+     * 
+     */
+    private String noDataAlertLevel;
+    /**
+     * @return (String, Available since 待发布) Prometheus no-data alert severity.
+     * 
+     */
+    private String noDataAlertSeverity;
+    /**
+     * @return (Float, Available since 待发布) APM no-data append value.
+     * 
+     */
+    private Double noDataAppendValue;
+    /**
+     * @return (Int, Available since 待发布) Reserved no-data duration.
+     * 
+     */
+    private Integer noDataDurationSecs;
+    /**
+     * @return (String) No-data processing policy.
      * 
      */
     private String noDataPolicy;
     /**
-     * @return Label filter operator.
+     * @return (String, Available since 待发布) Label comparison operator.
      * 
      */
     private String operator;
@@ -75,12 +152,17 @@ public final class GetAlertRulesV2RuleConditionConfig {
      */
     private List<GetAlertRulesV2RuleConditionConfigPrometheus> prometheuses;
     /**
-     * @return The logical relationship between conditions (type=APM_COMPOSITE).
+     * @return (String) The logical relationship between multiple metrics.
      * 
      */
     private String relation;
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Child dynamic-baseline sensitivity.
+     * 
+     */
+    private String sensitivity;
+    /**
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     private String severity;
@@ -90,38 +172,64 @@ public final class GetAlertRulesV2RuleConditionConfig {
      */
     private List<GetAlertRulesV2RuleConditionConfigSimpleEscalation> simpleEscalations;
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     private Double threshold;
     /**
-     * @return Multi-severity threshold list (used when UMODEL_METRICSET is specified).
+     * @return (List) Multi-severity threshold list for an APM simple condition.
      * 
      */
     private List<GetAlertRulesV2RuleConditionConfigThresholdList> thresholdLists;
     /**
-     * @return The scheduling type.
+     * @return (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `triggers` below.
+     * 
+     */
+    private List<GetAlertRulesV2RuleConditionConfigTrigger> triggers;
+    /**
+     * @return (String) The scheduling type.
      * 
      */
     private String type;
     /**
-     * @return Year-over-year time unit.
+     * @return (String) Year-over-year time unit.
      * 
      */
     private String yoyTimeUnit;
     /**
-     * @return Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+     * @return (Int) Year-over-year time value.
      * 
      */
     private Integer yoyTimeValue;
 
     private GetAlertRulesV2RuleConditionConfig() {}
     /**
-     * @return Aggregation Function.
+     * @return (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+     * 
+     */
+    public Double absDeviation() {
+        return this.absDeviation;
+    }
+    /**
+     * @return (String, Available since 待发布) UModel metric-set or log-set aggregation function.
      * 
      */
     public String aggregate() {
         return this.aggregate;
+    }
+    /**
+     * @return (Int, Available since 待发布) Consecutive SLS trigger count.
+     * 
+     */
+    public Integer alertCount() {
+        return this.alertCount;
+    }
+    /**
+     * @return (String, Available since 待发布) Child dynamic-baseline period.
+     * 
+     */
+    public String baselinePeriod() {
+        return this.baselinePeriod;
     }
     /**
      * @return Comparison condition list (type=APM_COMPOSITE).
@@ -138,14 +246,35 @@ public final class GetAlertRulesV2RuleConditionConfig {
         return this.compositeEscalations;
     }
     /**
-     * @return Duration (seconds).
+     * @return (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+     * 
+     */
+    public String countOperator() {
+        return this.countOperator;
+    }
+    /**
+     * @return (Int, Available since 待发布) Optional SLS match-count threshold.
+     * 
+     */
+    public Integer countThreshold() {
+        return this.countThreshold;
+    }
+    /**
+     * @return (Int, Available since 待发布) Trigger duration in seconds.
      * 
      */
     public Integer durationSecs() {
         return this.durationSecs;
     }
     /**
-     * @return The escalation policy type (type=CLOUD_MONITORING).
+     * @return (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+     * 
+     */
+    public Boolean enableSeveritySuppression() {
+        return this.enableSeveritySuppression;
+    }
+    /**
+     * @return (String) The escalation policy type for a Cloud Monitoring condition.
      * 
      */
     public String escalationType() {
@@ -159,28 +288,91 @@ public final class GetAlertRulesV2RuleConditionConfig {
         return this.expressEscalations;
     }
     /**
-     * @return The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+     * @return (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
      * 
      */
     public String legacyRaw() {
         return this.legacyRaw;
     }
     /**
-     * @return Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+     * @return (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
      * 
      */
     public String legacyType() {
         return this.legacyType;
     }
     /**
-     * @return No-data processing policy (type=CLOUD_MONITORING).
+     * @return (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+     * 
+     */
+    public String matchField() {
+        return this.matchField;
+    }
+    /**
+     * @return (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+     * 
+     */
+    public String matchOperator() {
+        return this.matchOperator;
+    }
+    /**
+     * @return (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+     * 
+     */
+    public String matchValue() {
+        return this.matchValue;
+    }
+    /**
+     * @return (Float, Available since 待发布) Child upper range bound.
+     * 
+     */
+    public Double max() {
+        return this.max;
+    }
+    /**
+     * @return (Float, Available since 待发布) Child lower range bound.
+     * 
+     */
+    public Double min() {
+        return this.min;
+    }
+    /**
+     * @return (String, Available since 待发布) SLS no-data alert level.
+     * 
+     */
+    public String noDataAlertLevel() {
+        return this.noDataAlertLevel;
+    }
+    /**
+     * @return (String, Available since 待发布) Prometheus no-data alert severity.
+     * 
+     */
+    public String noDataAlertSeverity() {
+        return this.noDataAlertSeverity;
+    }
+    /**
+     * @return (Float, Available since 待发布) APM no-data append value.
+     * 
+     */
+    public Double noDataAppendValue() {
+        return this.noDataAppendValue;
+    }
+    /**
+     * @return (Int, Available since 待发布) Reserved no-data duration.
+     * 
+     */
+    public Integer noDataDurationSecs() {
+        return this.noDataDurationSecs;
+    }
+    /**
+     * @return (String) No-data processing policy.
      * 
      */
     public String noDataPolicy() {
         return this.noDataPolicy;
     }
     /**
-     * @return Label filter operator.
+     * @return (String, Available since 待发布) Label comparison operator.
      * 
      */
     public String operator() {
@@ -194,14 +386,21 @@ public final class GetAlertRulesV2RuleConditionConfig {
         return this.prometheuses;
     }
     /**
-     * @return The logical relationship between conditions (type=APM_COMPOSITE).
+     * @return (String) The logical relationship between multiple metrics.
      * 
      */
     public String relation() {
         return this.relation;
     }
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Child dynamic-baseline sensitivity.
+     * 
+     */
+    public String sensitivity() {
+        return this.sensitivity;
+    }
+    /**
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     public String severity() {
@@ -215,35 +414,42 @@ public final class GetAlertRulesV2RuleConditionConfig {
         return this.simpleEscalations;
     }
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     public Double threshold() {
         return this.threshold;
     }
     /**
-     * @return Multi-severity threshold list (used when UMODEL_METRICSET is specified).
+     * @return (List) Multi-severity threshold list for an APM simple condition.
      * 
      */
     public List<GetAlertRulesV2RuleConditionConfigThresholdList> thresholdLists() {
         return this.thresholdLists;
     }
     /**
-     * @return The scheduling type.
+     * @return (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `triggers` below.
+     * 
+     */
+    public List<GetAlertRulesV2RuleConditionConfigTrigger> triggers() {
+        return this.triggers;
+    }
+    /**
+     * @return (String) The scheduling type.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return Year-over-year time unit.
+     * @return (String) Year-over-year time unit.
      * 
      */
     public String yoyTimeUnit() {
         return this.yoyTimeUnit;
     }
     /**
-     * @return Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+     * @return (Int) Year-over-year time value.
      * 
      */
     public Integer yoyTimeValue() {
@@ -259,55 +465,113 @@ public final class GetAlertRulesV2RuleConditionConfig {
     }
     @CustomType.Builder
     public static final class Builder {
+        private Double absDeviation;
         private String aggregate;
+        private Integer alertCount;
+        private String baselinePeriod;
         private List<GetAlertRulesV2RuleConditionConfigCompareList> compareLists;
         private List<GetAlertRulesV2RuleConditionConfigCompositeEscalation> compositeEscalations;
+        private String countOperator;
+        private Integer countThreshold;
         private Integer durationSecs;
+        private Boolean enableSeveritySuppression;
         private String escalationType;
         private List<GetAlertRulesV2RuleConditionConfigExpressEscalation> expressEscalations;
         private String legacyRaw;
         private String legacyType;
+        private String matchField;
+        private String matchOperator;
+        private String matchValue;
+        private Double max;
+        private Double min;
+        private String noDataAlertLevel;
+        private String noDataAlertSeverity;
+        private Double noDataAppendValue;
+        private Integer noDataDurationSecs;
         private String noDataPolicy;
         private String operator;
         private List<GetAlertRulesV2RuleConditionConfigPrometheus> prometheuses;
         private String relation;
+        private String sensitivity;
         private String severity;
         private List<GetAlertRulesV2RuleConditionConfigSimpleEscalation> simpleEscalations;
         private Double threshold;
         private List<GetAlertRulesV2RuleConditionConfigThresholdList> thresholdLists;
+        private List<GetAlertRulesV2RuleConditionConfigTrigger> triggers;
         private String type;
         private String yoyTimeUnit;
         private Integer yoyTimeValue;
         public Builder() {}
         public Builder(GetAlertRulesV2RuleConditionConfig defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.absDeviation = defaults.absDeviation;
     	      this.aggregate = defaults.aggregate;
+    	      this.alertCount = defaults.alertCount;
+    	      this.baselinePeriod = defaults.baselinePeriod;
     	      this.compareLists = defaults.compareLists;
     	      this.compositeEscalations = defaults.compositeEscalations;
+    	      this.countOperator = defaults.countOperator;
+    	      this.countThreshold = defaults.countThreshold;
     	      this.durationSecs = defaults.durationSecs;
+    	      this.enableSeveritySuppression = defaults.enableSeveritySuppression;
     	      this.escalationType = defaults.escalationType;
     	      this.expressEscalations = defaults.expressEscalations;
     	      this.legacyRaw = defaults.legacyRaw;
     	      this.legacyType = defaults.legacyType;
+    	      this.matchField = defaults.matchField;
+    	      this.matchOperator = defaults.matchOperator;
+    	      this.matchValue = defaults.matchValue;
+    	      this.max = defaults.max;
+    	      this.min = defaults.min;
+    	      this.noDataAlertLevel = defaults.noDataAlertLevel;
+    	      this.noDataAlertSeverity = defaults.noDataAlertSeverity;
+    	      this.noDataAppendValue = defaults.noDataAppendValue;
+    	      this.noDataDurationSecs = defaults.noDataDurationSecs;
     	      this.noDataPolicy = defaults.noDataPolicy;
     	      this.operator = defaults.operator;
     	      this.prometheuses = defaults.prometheuses;
     	      this.relation = defaults.relation;
+    	      this.sensitivity = defaults.sensitivity;
     	      this.severity = defaults.severity;
     	      this.simpleEscalations = defaults.simpleEscalations;
     	      this.threshold = defaults.threshold;
     	      this.thresholdLists = defaults.thresholdLists;
+    	      this.triggers = defaults.triggers;
     	      this.type = defaults.type;
     	      this.yoyTimeUnit = defaults.yoyTimeUnit;
     	      this.yoyTimeValue = defaults.yoyTimeValue;
         }
 
         @CustomType.Setter
+        public Builder absDeviation(Double absDeviation) {
+            if (absDeviation == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "absDeviation");
+            }
+            this.absDeviation = absDeviation;
+            return this;
+        }
+        @CustomType.Setter
         public Builder aggregate(String aggregate) {
             if (aggregate == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "aggregate");
             }
             this.aggregate = aggregate;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder alertCount(Integer alertCount) {
+            if (alertCount == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "alertCount");
+            }
+            this.alertCount = alertCount;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder baselinePeriod(String baselinePeriod) {
+            if (baselinePeriod == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "baselinePeriod");
+            }
+            this.baselinePeriod = baselinePeriod;
             return this;
         }
         @CustomType.Setter
@@ -333,11 +597,35 @@ public final class GetAlertRulesV2RuleConditionConfig {
             return compositeEscalations(List.of(compositeEscalations));
         }
         @CustomType.Setter
+        public Builder countOperator(String countOperator) {
+            if (countOperator == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "countOperator");
+            }
+            this.countOperator = countOperator;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder countThreshold(Integer countThreshold) {
+            if (countThreshold == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "countThreshold");
+            }
+            this.countThreshold = countThreshold;
+            return this;
+        }
+        @CustomType.Setter
         public Builder durationSecs(Integer durationSecs) {
             if (durationSecs == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "durationSecs");
             }
             this.durationSecs = durationSecs;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder enableSeveritySuppression(Boolean enableSeveritySuppression) {
+            if (enableSeveritySuppression == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "enableSeveritySuppression");
+            }
+            this.enableSeveritySuppression = enableSeveritySuppression;
             return this;
         }
         @CustomType.Setter
@@ -376,6 +664,78 @@ public final class GetAlertRulesV2RuleConditionConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder matchField(String matchField) {
+            if (matchField == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "matchField");
+            }
+            this.matchField = matchField;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder matchOperator(String matchOperator) {
+            if (matchOperator == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "matchOperator");
+            }
+            this.matchOperator = matchOperator;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder matchValue(String matchValue) {
+            if (matchValue == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "matchValue");
+            }
+            this.matchValue = matchValue;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder max(Double max) {
+            if (max == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "max");
+            }
+            this.max = max;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder min(Double min) {
+            if (min == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "min");
+            }
+            this.min = min;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder noDataAlertLevel(String noDataAlertLevel) {
+            if (noDataAlertLevel == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "noDataAlertLevel");
+            }
+            this.noDataAlertLevel = noDataAlertLevel;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder noDataAlertSeverity(String noDataAlertSeverity) {
+            if (noDataAlertSeverity == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "noDataAlertSeverity");
+            }
+            this.noDataAlertSeverity = noDataAlertSeverity;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder noDataAppendValue(Double noDataAppendValue) {
+            if (noDataAppendValue == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "noDataAppendValue");
+            }
+            this.noDataAppendValue = noDataAppendValue;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder noDataDurationSecs(Integer noDataDurationSecs) {
+            if (noDataDurationSecs == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "noDataDurationSecs");
+            }
+            this.noDataDurationSecs = noDataDurationSecs;
+            return this;
+        }
+        @CustomType.Setter
         public Builder noDataPolicy(String noDataPolicy) {
             if (noDataPolicy == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "noDataPolicy");
@@ -408,6 +768,14 @@ public final class GetAlertRulesV2RuleConditionConfig {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "relation");
             }
             this.relation = relation;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder sensitivity(String sensitivity) {
+            if (sensitivity == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "sensitivity");
+            }
+            this.sensitivity = sensitivity;
             return this;
         }
         @CustomType.Setter
@@ -449,6 +817,17 @@ public final class GetAlertRulesV2RuleConditionConfig {
             return thresholdLists(List.of(thresholdLists));
         }
         @CustomType.Setter
+        public Builder triggers(List<GetAlertRulesV2RuleConditionConfigTrigger> triggers) {
+            if (triggers == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "triggers");
+            }
+            this.triggers = triggers;
+            return this;
+        }
+        public Builder triggers(GetAlertRulesV2RuleConditionConfigTrigger... triggers) {
+            return triggers(List.of(triggers));
+        }
+        @CustomType.Setter
         public Builder type(String type) {
             if (type == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleConditionConfig", "type");
@@ -474,22 +853,39 @@ public final class GetAlertRulesV2RuleConditionConfig {
         }
         public GetAlertRulesV2RuleConditionConfig build() {
             final var _resultValue = new GetAlertRulesV2RuleConditionConfig();
+            _resultValue.absDeviation = absDeviation;
             _resultValue.aggregate = aggregate;
+            _resultValue.alertCount = alertCount;
+            _resultValue.baselinePeriod = baselinePeriod;
             _resultValue.compareLists = compareLists;
             _resultValue.compositeEscalations = compositeEscalations;
+            _resultValue.countOperator = countOperator;
+            _resultValue.countThreshold = countThreshold;
             _resultValue.durationSecs = durationSecs;
+            _resultValue.enableSeveritySuppression = enableSeveritySuppression;
             _resultValue.escalationType = escalationType;
             _resultValue.expressEscalations = expressEscalations;
             _resultValue.legacyRaw = legacyRaw;
             _resultValue.legacyType = legacyType;
+            _resultValue.matchField = matchField;
+            _resultValue.matchOperator = matchOperator;
+            _resultValue.matchValue = matchValue;
+            _resultValue.max = max;
+            _resultValue.min = min;
+            _resultValue.noDataAlertLevel = noDataAlertLevel;
+            _resultValue.noDataAlertSeverity = noDataAlertSeverity;
+            _resultValue.noDataAppendValue = noDataAppendValue;
+            _resultValue.noDataDurationSecs = noDataDurationSecs;
             _resultValue.noDataPolicy = noDataPolicy;
             _resultValue.operator = operator;
             _resultValue.prometheuses = prometheuses;
             _resultValue.relation = relation;
+            _resultValue.sensitivity = sensitivity;
             _resultValue.severity = severity;
             _resultValue.simpleEscalations = simpleEscalations;
             _resultValue.threshold = threshold;
             _resultValue.thresholdLists = thresholdLists;
+            _resultValue.triggers = triggers;
             _resultValue.type = type;
             _resultValue.yoyTimeUnit = yoyTimeUnit;
             _resultValue.yoyTimeValue = yoyTimeValue;

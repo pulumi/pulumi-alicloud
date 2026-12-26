@@ -79,7 +79,7 @@ public final class VPCRouteEntryState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The type of the next hop of the custom route entry. Valid values:
+     * The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -99,7 +99,7 @@ public final class VPCRouteEntryState extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> nexthopType;
 
     /**
-     * @return The type of the next hop of the custom route entry. Valid values:
+     * @return The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -165,14 +165,14 @@ public final class VPCRouteEntryState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the route entry.
+     * (String) The status of the route entry.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the route entry.
+     * @return (String) The status of the route entry.
      * 
      */
     public Optional<Output<String>> status() {
@@ -306,7 +306,7 @@ public final class VPCRouteEntryState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nexthopType The type of the next hop of the custom route entry. Valid values:
+         * @param nexthopType The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
          * - `Instance` (default): The ECS Instance.
          * - `HaVip`: a highly available virtual IP address.
          * - `RouterInterface`: indicates the router interface.
@@ -330,7 +330,7 @@ public final class VPCRouteEntryState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nexthopType The type of the next hop of the custom route entry. Valid values:
+         * @param nexthopType The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
          * - `Instance` (default): The ECS Instance.
          * - `HaVip`: a highly available virtual IP address.
          * - `RouterInterface`: indicates the router interface.
@@ -426,7 +426,7 @@ public final class VPCRouteEntryState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the route entry.
+         * @param status (String) The status of the route entry.
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class VPCRouteEntryState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the route entry.
+         * @param status (String) The status of the route entry.
          * 
          * @return builder
          * 

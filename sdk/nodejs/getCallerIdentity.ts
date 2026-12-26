@@ -7,7 +7,7 @@ import * as utilities from "./utilities";
 /**
  * This data source provides the identity of the current user.
  *
- * > **NOTE:** Available in 1.65.0+.
+ * > **NOTE:** Available since v1.65.0.
  *
  * ## Example Usage
  *
@@ -30,11 +30,11 @@ export function getCallerIdentity(opts?: pulumi.InvokeOptions): Promise<GetCalle
  */
 export interface GetCallerIdentityResult {
     /**
-     * Account ID.
+     * (String) Account ID.
      */
     readonly accountId: string;
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the user making the call.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the user making the call.
      */
     readonly arn: string;
     /**
@@ -42,14 +42,14 @@ export interface GetCallerIdentityResult {
      */
     readonly id: string;
     /**
-     * The type of the princiapal. RAMUser for users.
+     * (String) The type of the princiapal. RAMUser for users.
      */
     readonly identityType: string;
 }
 /**
  * This data source provides the identity of the current user.
  *
- * > **NOTE:** Available in 1.65.0+.
+ * > **NOTE:** Available since v1.65.0.
  *
  * ## Example Usage
  *

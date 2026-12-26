@@ -18,7 +18,7 @@ public final class SiteSiteWafSettingsBotManagementLikelyBots {
      */
     private @Nullable String action;
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     private @Nullable Integer id;
@@ -32,7 +32,7 @@ public final class SiteSiteWafSettingsBotManagementLikelyBots {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return Rule ID.
+     * @return (Int) Rule ID.
      * 
      */
     public Optional<Integer> id() {

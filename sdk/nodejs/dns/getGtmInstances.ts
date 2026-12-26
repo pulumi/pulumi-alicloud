@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.151.0+.
+ * > **NOTE:** Available since v1.151.0+.
  *
  * ## Example Usage
  *
@@ -60,15 +60,24 @@ export interface GetGtmInstancesResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * A list of Alidns Gtm Instances.
+     */
     readonly instances: outputs.dns.GetGtmInstancesInstance[];
     readonly lang?: string;
+    /**
+     * (String) File name where to save data source results (after running `pulumi preview`).
+     */
     readonly outputFile: string;
+    /**
+     * (String) The ID of the resource group.
+     */
     readonly resourceGroupId?: string;
 }
 /**
  * This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.151.0+.
+ * > **NOTE:** Available since v1.151.0+.
  *
  * ## Example Usage
  *

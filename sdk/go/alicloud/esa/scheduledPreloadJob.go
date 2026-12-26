@@ -76,15 +76,15 @@ import (
 type ScheduledPreloadJob struct {
 	pulumi.CustomResourceState
 
-	// The time when the task was created.
+	// (String) The time when the task was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The method to submit the URLs to be prefetched.
+	// The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
 	InsertWay pulumi.StringOutput `pulumi:"insertWay"`
 	// Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	OssUrl pulumi.StringPtrOutput `pulumi:"ossUrl"`
-	// The ID of the prefetch task.
+	// (String) The ID of the prefetch task.
 	ScheduledPreloadJobId pulumi.StringOutput `pulumi:"scheduledPreloadJobId"`
 	// The task name.
 	ScheduledPreloadJobName pulumi.StringOutput `pulumi:"scheduledPreloadJobName"`
@@ -135,15 +135,15 @@ func GetScheduledPreloadJob(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ScheduledPreloadJob resources.
 type scheduledPreloadJobState struct {
-	// The time when the task was created.
+	// (String) The time when the task was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The method to submit the URLs to be prefetched.
+	// The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
 	InsertWay *string `pulumi:"insertWay"`
 	// Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	OssUrl *string `pulumi:"ossUrl"`
-	// The ID of the prefetch task.
+	// (String) The ID of the prefetch task.
 	ScheduledPreloadJobId *string `pulumi:"scheduledPreloadJobId"`
 	// The task name.
 	ScheduledPreloadJobName *string `pulumi:"scheduledPreloadJobName"`
@@ -156,15 +156,15 @@ type scheduledPreloadJobState struct {
 }
 
 type ScheduledPreloadJobState struct {
-	// The time when the task was created.
+	// (String) The time when the task was created.
 	CreateTime pulumi.StringPtrInput
-	// The method to submit the URLs to be prefetched.
+	// The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
 	InsertWay pulumi.StringPtrInput
 	// Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	OssUrl pulumi.StringPtrInput
-	// The ID of the prefetch task.
+	// (String) The ID of the prefetch task.
 	ScheduledPreloadJobId pulumi.StringPtrInput
 	// The task name.
 	ScheduledPreloadJobName pulumi.StringPtrInput
@@ -187,7 +187,7 @@ func ScheduledPreloadJobExists(ctx *pulumi.Context,
 }
 
 type scheduledPreloadJobArgs struct {
-	// The method to submit the URLs to be prefetched.
+	// The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
 	InsertWay string `pulumi:"insertWay"`
 	// Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
 	//
@@ -205,7 +205,7 @@ type scheduledPreloadJobArgs struct {
 
 // The set of arguments for constructing a ScheduledPreloadJob resource.
 type ScheduledPreloadJobArgs struct {
-	// The method to submit the URLs to be prefetched.
+	// The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
 	InsertWay pulumi.StringInput
 	// Preheat OSS files regularly and fill in the OSS file address. Note: The OSS file contains the URL that you need to warm up.
 	//
@@ -308,12 +308,12 @@ func (o ScheduledPreloadJobOutput) ToScheduledPreloadJobOutputWithContext(ctx co
 	return o
 }
 
-// The time when the task was created.
+// (String) The time when the task was created.
 func (o ScheduledPreloadJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledPreloadJob) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The method to submit the URLs to be prefetched.
+// The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
 func (o ScheduledPreloadJobOutput) InsertWay() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledPreloadJob) pulumi.StringOutput { return v.InsertWay }).(pulumi.StringOutput)
 }
@@ -325,7 +325,7 @@ func (o ScheduledPreloadJobOutput) OssUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScheduledPreloadJob) pulumi.StringPtrOutput { return v.OssUrl }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the prefetch task.
+// (String) The ID of the prefetch task.
 func (o ScheduledPreloadJobOutput) ScheduledPreloadJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledPreloadJob) pulumi.StringOutput { return v.ScheduledPreloadJobId }).(pulumi.StringOutput)
 }

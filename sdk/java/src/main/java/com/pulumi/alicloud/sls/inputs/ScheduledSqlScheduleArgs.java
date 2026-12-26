@@ -18,14 +18,14 @@ public final class ScheduledSqlScheduleArgs extends com.pulumi.resources.Resourc
     public static final ScheduledSqlScheduleArgs Empty = new ScheduledSqlScheduleArgs();
 
     /**
-     * Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+     * Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
      * 
      */
     @Import(name="cronExpression")
     private @Nullable Output<String> cronExpression;
 
     /**
-     * @return Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+     * @return Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
      * 
      */
     public Optional<Output<String>> cronExpression() {
@@ -147,7 +147,7 @@ public final class ScheduledSqlScheduleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param cronExpression Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+         * @param cronExpression Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ScheduledSqlScheduleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param cronExpression Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+         * @param cronExpression Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
          * 
          * @return builder
          * 

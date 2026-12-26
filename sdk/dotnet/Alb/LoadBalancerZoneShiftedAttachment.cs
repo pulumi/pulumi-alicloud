@@ -144,7 +144,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> LoadBalancerId { get; private set; } = null!;
 
         /// <summary>
-        /// Availability zone status. Value:
+        /// (String) Availability zone status. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// Availability zone status. Value:
+        /// (String) Availability zone status. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

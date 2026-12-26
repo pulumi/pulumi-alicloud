@@ -66,7 +66,7 @@ class GetCommonBandwidthPackagesResult:
     @pulumi.getter(name="bandwidthPackageName")
     def bandwidth_package_name(self) -> Optional[_builtins.str]:
         """
-        The name of bandwidth package.
+        (String) The name of bandwidth package.
         """
         return pulumi.get(self, "bandwidth_package_name")
 
@@ -87,7 +87,7 @@ class GetCommonBandwidthPackagesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        (Optional) A list of Common Bandwidth Packages IDs.
+        (Optional, List) A list of Common Bandwidth Packages IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -105,7 +105,7 @@ class GetCommonBandwidthPackagesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Common Bandwidth Packages names.
+        (List) A list of Common Bandwidth Packages names.
         """
         return pulumi.get(self, "names")
 
@@ -118,7 +118,7 @@ class GetCommonBandwidthPackagesResult:
     @pulumi.getter
     def packages(self) -> Sequence['outputs.GetCommonBandwidthPackagesPackageResult']:
         """
-        A list of Common Bandwidth Packages. Each element contains the following attributes:
+        A list of Common Bandwidth Packages.
         """
         return pulumi.get(self, "packages")
 
@@ -126,7 +126,7 @@ class GetCommonBandwidthPackagesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The Id of resource group which the common bandwidth package belongs.
+        (String) The Id of resource group which the common bandwidth package belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -134,7 +134,7 @@ class GetCommonBandwidthPackagesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the Common Bandwidth Package.
+        (String) Status of the Common Bandwidth Package.
         """
         return pulumi.get(self, "status")
 
@@ -170,7 +170,7 @@ def get_common_bandwidth_packages(bandwidth_package_name: Optional[_builtins.str
     """
     This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available in 1.36.0+.
+    > **NOTE:** Available since v1.36.0+.
 
     ## Example Usage
 
@@ -180,19 +180,11 @@ def get_common_bandwidth_packages(bandwidth_package_name: Optional[_builtins.str
 
     foo_common_bandwith_package = alicloud.vpc.CommonBandwithPackage("foo",
         bandwidth="2",
-        name="tf-testAccCommonBandwidthPackage",
-        description="tf-testAcc-CommonBandwidthPackage")
-    foo = alicloud.vpc.get_common_bandwidth_packages_output(name_regex="^tf-testAcc.*",
+        name="tf-exampleCommonBandwidthPackage",
+        description="tf-exampleCommonBandwidthPackage")
+    foo = alicloud.vpc.get_common_bandwidth_packages_output(name_regex="^tf-example.*",
         ids=[foo_common_bandwith_package.id])
     ```
-
-    ## Public ip addresses Block
-
-      The public ip addresses mapping supports the following:
-
-      * `ip_address`   - The address of the EIP.
-      * `allocation_id` - The ID of the EIP instance.
-      * `bandwidth_package_ip_relation_status` - The IP relation status of bandwidth package.
 
 
     :param _builtins.str bandwidth_package_name: The name of bandwidth package.
@@ -240,7 +232,7 @@ def get_common_bandwidth_packages_output(bandwidth_package_name: pulumi.Input[Op
     """
     This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available in 1.36.0+.
+    > **NOTE:** Available since v1.36.0+.
 
     ## Example Usage
 
@@ -250,19 +242,11 @@ def get_common_bandwidth_packages_output(bandwidth_package_name: pulumi.Input[Op
 
     foo_common_bandwith_package = alicloud.vpc.CommonBandwithPackage("foo",
         bandwidth="2",
-        name="tf-testAccCommonBandwidthPackage",
-        description="tf-testAcc-CommonBandwidthPackage")
-    foo = alicloud.vpc.get_common_bandwidth_packages_output(name_regex="^tf-testAcc.*",
+        name="tf-exampleCommonBandwidthPackage",
+        description="tf-exampleCommonBandwidthPackage")
+    foo = alicloud.vpc.get_common_bandwidth_packages_output(name_regex="^tf-example.*",
         ids=[foo_common_bandwith_package.id])
     ```
-
-    ## Public ip addresses Block
-
-      The public ip addresses mapping supports the following:
-
-      * `ip_address`   - The address of the EIP.
-      * `allocation_id` - The ID of the EIP instance.
-      * `bandwidth_package_ip_relation_status` - The IP relation status of bandwidth package.
 
 
     :param _builtins.str bandwidth_package_name: The name of bandwidth package.

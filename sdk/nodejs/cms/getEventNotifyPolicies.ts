@@ -136,22 +136,22 @@ export interface GetEventNotifyPoliciesResult {
      */
     readonly id: string;
     /**
-     * A list of Event Notify Policy IDs.
+     * (List) A list of Event Notify Policy IDs.
      */
     readonly ids: string[];
     /**
-     * The name of the notification policy.
+     * (String) The name of the notification policy.
      */
     readonly name?: string;
     readonly orderBy?: string;
     readonly orderDesc?: string;
     readonly outputFile?: string;
     /**
-     * A list of Event Notify Policy Entries. Each element contains the following attributes:
+     * A list of Event Notify Policy Entries.
      */
     readonly policies: outputs.cms.GetEventNotifyPoliciesPolicy[];
     /**
-     * The workspace ID, which is used to isolate notification policy resources for different business workspaces.
+     * (String) The workspace ID, which is used to isolate notification policy resources for different business workspaces.
      */
     readonly workspace: string;
 }

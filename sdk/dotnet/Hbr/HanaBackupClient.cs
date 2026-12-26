@@ -135,13 +135,13 @@ namespace Pulumi.AliCloud.Hbr
     public partial class HanaBackupClient : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The alert settings. Valid value: `INHERITED`.
+        /// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         /// </summary>
         [Output("alertSetting")]
         public Output<string> AlertSetting { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the backup client.
+        /// (String) The ID of the backup client.
         /// </summary>
         [Output("clientId")]
         public Output<string> ClientId { get; private set; } = null!;
@@ -153,19 +153,19 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> ClientInfo { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the SAP HANA instance.
+        /// (String) The ID of the SAP HANA instance.
         /// </summary>
         [Output("clusterId")]
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         [Output("instanceId")]
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Hana Backup Client.
+        /// (String) The status of the Hana Backup Client.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class HanaBackupClientArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alert settings. Valid value: `INHERITED`.
+        /// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         /// </summary>
         [Input("alertSetting")]
         public Input<string>? AlertSetting { get; set; }
@@ -261,13 +261,13 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class HanaBackupClientState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alert settings. Valid value: `INHERITED`.
+        /// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         /// </summary>
         [Input("alertSetting")]
         public Input<string>? AlertSetting { get; set; }
 
         /// <summary>
-        /// The ID of the backup client.
+        /// (String) The ID of the backup client.
         /// </summary>
         [Input("clientId")]
         public Input<string>? ClientId { get; set; }
@@ -279,19 +279,19 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? ClientInfo { get; set; }
 
         /// <summary>
-        /// The ID of the SAP HANA instance.
+        /// (String) The ID of the SAP HANA instance.
         /// </summary>
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The status of the Hana Backup Client.
+        /// (String) The status of the Hana Backup Client.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

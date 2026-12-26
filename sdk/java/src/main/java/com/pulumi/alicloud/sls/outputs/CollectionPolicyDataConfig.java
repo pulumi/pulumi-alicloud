@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CollectionPolicyDataConfig {
     /**
-     * @return This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+     * @return (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
      * 
      */
     private @Nullable String dataProject;
@@ -24,7 +24,7 @@ public final class CollectionPolicyDataConfig {
 
     private CollectionPolicyDataConfig() {}
     /**
-     * @return This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+     * @return (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
      * 
      */
     public Optional<String> dataProject() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:**  Available in 1.95.0+.
+        /// &gt; **NOTE:** Available since v1.95.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:**  Available in 1.95.0+.
+        /// &gt; **NOTE:** Available since v1.95.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of Alidns instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:**  Available in 1.95.0+.
+        /// &gt; **NOTE:** Available since v1.95.0.
         /// 
         /// ## Example Usage
         /// 
@@ -115,7 +115,9 @@ namespace Pulumi.AliCloud.Dns
     public sealed class GetAlidnsInstancesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The type of domain.
+        /// The type of the domain. Supported values:
+        /// - `PUBLIC`: Authoritative hosted domain (default).
+        /// - `CACHE`: Authoritative proxy domain.
         /// </summary>
         [Input("domainType")]
         public string? DomainType { get; set; }
@@ -159,7 +161,9 @@ namespace Pulumi.AliCloud.Dns
     public sealed class GetAlidnsInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The type of domain.
+        /// The type of the domain. Supported values:
+        /// - `PUBLIC`: Authoritative hosted domain (default).
+        /// - `CACHE`: Authoritative proxy domain.
         /// </summary>
         [Input("domainType")]
         public Input<string>? DomainType { get; set; }
@@ -210,11 +214,11 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance IDs.
+        /// (List) A list of instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of instances. Each element contains the following attributes:
+        /// A list of instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlidnsInstancesInstanceResult> Instances;
         public readonly string? Lang;

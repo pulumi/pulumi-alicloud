@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.PolarDB
     public partial class Aicluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+        /// (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
         /// </summary>
         [Output("apiKey")]
         public Output<string> ApiKey { get; private set; } = null!;
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<bool?> AutoUseCoupon { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since 1.284.0) The connection string of the AI cluster endpoint.
+        /// (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> DbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The DB node class of the AI cluster.
+        /// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `ModelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         /// </summary>
         [Output("dbNodeClass")]
         public Output<string> DbNodeClass { get; private set; } = null!;
@@ -126,7 +126,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> ModelName { get; private set; } = null!;
 
         /// <summary>
-        /// The model type. Example: `Public`.
+        /// (String) The model type. Example: `Public`.
         /// </summary>
         [Output("modelType")]
         public Output<string> ModelType { get; private set; } = null!;
@@ -138,7 +138,9 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> PayType { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription period.
+        /// The subscription period type. It is required when `PayType` is `Prepaid`. Supported values:
+        /// - `Year`: Yearly subscription; `UsedTime` is the number of years.
+        /// - `Month`: Monthly subscription; `UsedTime` is the number of months.
         /// </summary>
         [Output("period")]
         public Output<string?> Period { get; private set; } = null!;
@@ -162,13 +164,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the AI cluster.
+        /// (String) The status of the AI cluster.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription duration.
+        /// The subscription duration, in units of `Period`. It is required when `PayType` is `Prepaid`. The value must be an integer from `1` to `9` when `Period` is `Month`, or from `1` to `3` when `Period` is `Year`.
         /// </summary>
         [Output("usedTime")]
         public Output<string?> UsedTime { get; private set; } = null!;
@@ -266,7 +268,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbClusterId { get; set; }
 
         /// <summary>
-        /// The DB node class of the AI cluster.
+        /// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `ModelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         /// </summary>
         [Input("dbNodeClass", required: true)]
         public Input<string> DbNodeClass { get; set; } = null!;
@@ -302,7 +304,9 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> PayType { get; set; } = null!;
 
         /// <summary>
-        /// The subscription period.
+        /// The subscription period type. It is required when `PayType` is `Prepaid`. Supported values:
+        /// - `Year`: Yearly subscription; `UsedTime` is the number of years.
+        /// - `Month`: Monthly subscription; `UsedTime` is the number of months.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
@@ -326,7 +330,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The subscription duration.
+        /// The subscription duration, in units of `Period`. It is required when `PayType` is `Prepaid`. The value must be an integer from `1` to `9` when `Period` is `Month`, or from `1` to `3` when `Period` is `Year`.
         /// </summary>
         [Input("usedTime")]
         public Input<string>? UsedTime { get; set; }
@@ -361,7 +365,7 @@ namespace Pulumi.AliCloud.PolarDB
         private Input<string>? _apiKey;
 
         /// <summary>
-        /// (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+        /// (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
         /// </summary>
         public Input<string>? ApiKey
         {
@@ -386,7 +390,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<bool>? AutoUseCoupon { get; set; }
 
         /// <summary>
-        /// (Available since 1.284.0) The connection string of the AI cluster endpoint.
+        /// (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -404,7 +408,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbClusterId { get; set; }
 
         /// <summary>
-        /// The DB node class of the AI cluster.
+        /// The DB node class of the AI cluster. The specification must be available in the target region and compatible with `ModelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
         /// </summary>
         [Input("dbNodeClass")]
         public Input<string>? DbNodeClass { get; set; }
@@ -434,7 +438,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? ModelName { get; set; }
 
         /// <summary>
-        /// The model type. Example: `Public`.
+        /// (String) The model type. Example: `Public`.
         /// </summary>
         [Input("modelType")]
         public Input<string>? ModelType { get; set; }
@@ -446,7 +450,9 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? PayType { get; set; }
 
         /// <summary>
-        /// The subscription period.
+        /// The subscription period type. It is required when `PayType` is `Prepaid`. Supported values:
+        /// - `Year`: Yearly subscription; `UsedTime` is the number of years.
+        /// - `Month`: Monthly subscription; `UsedTime` is the number of months.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
@@ -470,13 +476,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The status of the AI cluster.
+        /// (String) The status of the AI cluster.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The subscription duration.
+        /// The subscription duration, in units of `Period`. It is required when `PayType` is `Prepaid`. The value must be an integer from `1` to `9` when `Period` is `Month`, or from `1` to `3` when `Period` is `Year`.
         /// </summary>
         [Input("usedTime")]
         public Input<string>? UsedTime { get; set; }

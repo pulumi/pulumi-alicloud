@@ -20,14 +20,14 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
     public static final AddressBookState Empty = new AddressBookState();
 
     /**
-     * (Available since v1.286.0) The number of addresses in the Address Book.
+     * (Int, Available since v1.286.0) The number of addresses in the Address Book.
      * 
      */
     @Import(name="addressListCount")
     private @Nullable Output<Integer> addressListCount;
 
     /**
-     * @return (Available since v1.286.0) The number of addresses in the Address Book.
+     * @return (Int, Available since v1.286.0) The number of addresses in the Address Book.
      * 
      */
     public Optional<Output<Integer>> addressListCount() {
@@ -141,7 +141,8 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     * 
+     * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      * 
      */
     @Import(name="groupType")
@@ -149,7 +150,8 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     * 
+     * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      * 
      */
     public Optional<Output<String>> groupType() {
@@ -172,14 +174,14 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      * 
      */
     @Import(name="referenceCount")
     private @Nullable Output<Integer> referenceCount;
 
     /**
-     * @return (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * @return (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      * 
      */
     public Optional<Output<Integer>> referenceCount() {
@@ -237,7 +239,7 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressListCount (Available since v1.286.0) The number of addresses in the Address Book.
+         * @param addressListCount (Int, Available since v1.286.0) The number of addresses in the Address Book.
          * 
          * @return builder
          * 
@@ -248,7 +250,7 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressListCount (Available since v1.286.0) The number of addresses in the Address Book.
+         * @param addressListCount (Int, Available since v1.286.0) The number of addresses in the Address Book.
          * 
          * @return builder
          * 
@@ -446,7 +448,8 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param groupType The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-         * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+         * 
+         * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
          * 
          * @return builder
          * 
@@ -458,7 +461,8 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param groupType The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-         * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+         * 
+         * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
          * 
          * @return builder
          * 
@@ -489,7 +493,7 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param referenceCount (Available since v1.286.0) The number of times that the Address Book is referenced.
+         * @param referenceCount (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
          * 
          * @return builder
          * 
@@ -500,7 +504,7 @@ public final class AddressBookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param referenceCount (Available since v1.286.0) The number of times that the Address Book is referenced.
+         * @param referenceCount (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
          * 
          * @return builder
          * 

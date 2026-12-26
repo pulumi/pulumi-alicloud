@@ -135,7 +135,7 @@ export class DispatchRule extends pulumi.CustomResource {
      */
     declare public readonly dispatchRuleName: pulumi.Output<string>;
     /**
-     * The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+     * The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
      */
     declare public readonly dispatchType: pulumi.Output<string | undefined>;
     /**
@@ -143,7 +143,7 @@ export class DispatchRule extends pulumi.CustomResource {
      */
     declare public readonly groupRules: pulumi.Output<outputs.arms.DispatchRuleGroupRule[]>;
     /**
-     * Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+     * Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
      */
     declare public readonly isRecover: pulumi.Output<boolean | undefined>;
     /**
@@ -159,7 +159,7 @@ export class DispatchRule extends pulumi.CustomResource {
      */
     declare public readonly notifyTemplates: pulumi.Output<outputs.arms.DispatchRuleNotifyTemplate[] | undefined>;
     /**
-     * The resource status of Alert Dispatch Rule.
+     * (String) The resource status of Alert Dispatch Rule.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -221,7 +221,7 @@ export interface DispatchRuleState {
      */
     dispatchRuleName?: pulumi.Input<string | undefined>;
     /**
-     * The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+     * The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
      */
     dispatchType?: pulumi.Input<string | undefined>;
     /**
@@ -229,7 +229,7 @@ export interface DispatchRuleState {
      */
     groupRules?: pulumi.Input<pulumi.Input<inputs.arms.DispatchRuleGroupRule>[] | undefined>;
     /**
-     * Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+     * Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
      */
     isRecover?: pulumi.Input<boolean | undefined>;
     /**
@@ -245,7 +245,7 @@ export interface DispatchRuleState {
      */
     notifyTemplates?: pulumi.Input<pulumi.Input<inputs.arms.DispatchRuleNotifyTemplate>[] | undefined>;
     /**
-     * The resource status of Alert Dispatch Rule.
+     * (String) The resource status of Alert Dispatch Rule.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -259,7 +259,7 @@ export interface DispatchRuleArgs {
      */
     dispatchRuleName: pulumi.Input<string>;
     /**
-     * The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+     * The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
      */
     dispatchType?: pulumi.Input<string | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface DispatchRuleArgs {
      */
     groupRules: pulumi.Input<pulumi.Input<inputs.arms.DispatchRuleGroupRule>[]>;
     /**
-     * Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+     * Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
      */
     isRecover?: pulumi.Input<boolean | undefined>;
     /**

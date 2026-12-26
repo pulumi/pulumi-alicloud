@@ -85,7 +85,7 @@ import (
 type ExperimentPlanTemplate struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Used to indicate the privacy level of the content or information. It can have the following optional parameters:
 	// - private: Indicates that the content is private and restricted to specific users or permission groups. Private content is usually not publicly displayed, and only authorized users can view or edit it.
@@ -93,7 +93,7 @@ type ExperimentPlanTemplate struct {
 	PrivacyLevel pulumi.StringOutput `pulumi:"privacyLevel"`
 	// Describe the purpose of this template.
 	TemplateDescription pulumi.StringPtrOutput `pulumi:"templateDescription"`
-	// The ID of the template.
+	// (String) The ID of the template.
 	TemplateId pulumi.StringOutput `pulumi:"templateId"`
 	// Help users identify and select specific templates.
 	TemplateName pulumi.StringOutput `pulumi:"templateName"`
@@ -140,7 +140,7 @@ func GetExperimentPlanTemplate(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ExperimentPlanTemplate resources.
 type experimentPlanTemplateState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Used to indicate the privacy level of the content or information. It can have the following optional parameters:
 	// - private: Indicates that the content is private and restricted to specific users or permission groups. Private content is usually not publicly displayed, and only authorized users can view or edit it.
@@ -148,7 +148,7 @@ type experimentPlanTemplateState struct {
 	PrivacyLevel *string `pulumi:"privacyLevel"`
 	// Describe the purpose of this template.
 	TemplateDescription *string `pulumi:"templateDescription"`
-	// The ID of the template.
+	// (String) The ID of the template.
 	TemplateId *string `pulumi:"templateId"`
 	// Help users identify and select specific templates.
 	TemplateName *string `pulumi:"templateName"`
@@ -157,7 +157,7 @@ type experimentPlanTemplateState struct {
 }
 
 type ExperimentPlanTemplateState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Used to indicate the privacy level of the content or information. It can have the following optional parameters:
 	// - private: Indicates that the content is private and restricted to specific users or permission groups. Private content is usually not publicly displayed, and only authorized users can view or edit it.
@@ -165,7 +165,7 @@ type ExperimentPlanTemplateState struct {
 	PrivacyLevel pulumi.StringPtrInput
 	// Describe the purpose of this template.
 	TemplateDescription pulumi.StringPtrInput
-	// The ID of the template.
+	// (String) The ID of the template.
 	TemplateId pulumi.StringPtrInput
 	// Help users identify and select specific templates.
 	TemplateName pulumi.StringPtrInput
@@ -297,7 +297,7 @@ func (o ExperimentPlanTemplateOutput) ToExperimentPlanTemplateOutputWithContext(
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o ExperimentPlanTemplateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExperimentPlanTemplate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -314,7 +314,7 @@ func (o ExperimentPlanTemplateOutput) TemplateDescription() pulumi.StringPtrOutp
 	return o.ApplyT(func(v *ExperimentPlanTemplate) pulumi.StringPtrOutput { return v.TemplateDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the template.
+// (String) The ID of the template.
 func (o ExperimentPlanTemplateOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExperimentPlanTemplate) pulumi.StringOutput { return v.TemplateId }).(pulumi.StringOutput)
 }

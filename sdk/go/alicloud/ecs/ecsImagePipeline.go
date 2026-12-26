@@ -16,7 +16,7 @@ import (
 //
 // For information about ECS Image Pipeline and how to use it, see [What is Image Pipeline](https://www.alibabacloud.com/help/en/doc-detail/200427.html).
 //
-// > **NOTE:** Available in v1.163.0+.
+// > **NOTE:** Available since v1.163.0+.
 //
 // ## Example Usage
 //
@@ -141,7 +141,9 @@ type EcsImagePipeline struct {
 	BuildContent pulumi.StringPtrOutput `pulumi:"buildContent"`
 	// Specifies whether to release the intermediate instance if the image cannot be created.
 	DeleteInstanceOnFailure pulumi.BoolOutput `pulumi:"deleteInstanceOnFailure"`
-	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	ImageName pulumi.StringPtrOutput `pulumi:"imageName"`
@@ -211,7 +213,9 @@ type ecsImagePipelineState struct {
 	BuildContent *string `pulumi:"buildContent"`
 	// Specifies whether to release the intermediate instance if the image cannot be created.
 	DeleteInstanceOnFailure *bool `pulumi:"deleteInstanceOnFailure"`
-	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
 	Description *string `pulumi:"description"`
 	// The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	ImageName *string `pulumi:"imageName"`
@@ -246,7 +250,9 @@ type EcsImagePipelineState struct {
 	BuildContent pulumi.StringPtrInput
 	// Specifies whether to release the intermediate instance if the image cannot be created.
 	DeleteInstanceOnFailure pulumi.BoolPtrInput
-	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
 	Description pulumi.StringPtrInput
 	// The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	ImageName pulumi.StringPtrInput
@@ -291,7 +297,9 @@ type ecsImagePipelineArgs struct {
 	BuildContent *string `pulumi:"buildContent"`
 	// Specifies whether to release the intermediate instance if the image cannot be created.
 	DeleteInstanceOnFailure *bool `pulumi:"deleteInstanceOnFailure"`
-	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
 	Description *string `pulumi:"description"`
 	// The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	ImageName *string `pulumi:"imageName"`
@@ -327,7 +335,9 @@ type EcsImagePipelineArgs struct {
 	BuildContent pulumi.StringPtrInput
 	// Specifies whether to release the intermediate instance if the image cannot be created.
 	DeleteInstanceOnFailure pulumi.BoolPtrInput
-	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+	// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
 	Description pulumi.StringPtrInput
 	// The name prefix of the image to be created. The prefix must be `2` to `64` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
 	ImageName pulumi.StringPtrInput
@@ -463,7 +473,9 @@ func (o EcsImagePipelineOutput) DeleteInstanceOnFailure() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EcsImagePipeline) pulumi.BoolOutput { return v.DeleteInstanceOnFailure }).(pulumi.BoolOutput)
 }
 
-// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`. **Note:** If the intermediate instance cannot be started, the instance is released by default.
+// The description of the image template. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
+//
+// > **NOTE:** If the intermediate instance cannot be started, the instance is released by default.
 func (o EcsImagePipelineOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsImagePipeline) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }

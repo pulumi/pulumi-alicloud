@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterHostPoolInfo {
     /**
-     * @return Machine pool ID.
+     * @return (String) Machine pool ID.
      * 
      */
     private String hpBizId;
     /**
-     * @return The name of the machine pool.
+     * @return (String) The name of the machine pool.
      * 
      */
     private String hpName;
 
     private GetClustersClusterHostPoolInfo() {}
     /**
-     * @return Machine pool ID.
+     * @return (String) Machine pool ID.
      * 
      */
     public String hpBizId() {
         return this.hpBizId;
     }
     /**
-     * @return The name of the machine pool.
+     * @return (String) The name of the machine pool.
      * 
      */
     public String hpName() {

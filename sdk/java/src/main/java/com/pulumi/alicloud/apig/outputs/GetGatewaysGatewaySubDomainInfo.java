@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGatewaySubDomainInfo {
     /**
-     * @return The ID of the secondary domain name for the gateway.
+     * @return (String) The ID of the secondary domain name for the gateway.
      * 
      */
     private String domainId;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     private String name;
     /**
-     * @return Network type:.
+     * @return (String) Network type:.
      * 
      */
     private String networkType;
     /**
-     * @return The protocol used by the secondary domain name.
+     * @return (String) The protocol used by the secondary domain name.
      * 
      */
     private String protocol;
 
     private GetGatewaysGatewaySubDomainInfo() {}
     /**
-     * @return The ID of the secondary domain name for the gateway.
+     * @return (String) The ID of the secondary domain name for the gateway.
      * 
      */
     public String domainId() {
         return this.domainId;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Network type:.
+     * @return (String) Network type:.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The protocol used by the secondary domain name.
+     * @return (String) The protocol used by the secondary domain name.
      * 
      */
     public String protocol() {

@@ -166,6 +166,14 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Edas Application Scale can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:edas/applicationScale:ApplicationScale example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:edas/applicationScale:ApplicationScale")
 public class ApplicationScale extends com.pulumi.resources.CustomResource {
@@ -198,14 +206,14 @@ public class ApplicationScale extends com.pulumi.resources.CustomResource {
         return this.deployGroup;
     }
     /**
-     * The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+     * (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
      * 
      */
     @Export(name="eccInfo", refs={String.class}, tree="[0]")
     private Output<String> eccInfo;
 
     /**
-     * @return The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+     * @return (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
      * 
      */
     public Output<String> eccInfo() {

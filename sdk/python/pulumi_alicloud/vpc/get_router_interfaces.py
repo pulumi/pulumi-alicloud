@@ -80,7 +80,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of router interface IDs.
+        (List) A list of router interface IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +88,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter
     def interfaces(self) -> Sequence['outputs.GetRouterInterfacesInterfaceResult']:
         """
-        A list of router interfaces. Each element contains the following attributes:
+        A list of router interfaces.
         """
         return pulumi.get(self, "interfaces")
 
@@ -101,7 +101,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of router interface names.
+        (List) A list of router interface names.
         """
         return pulumi.get(self, "names")
 
@@ -109,7 +109,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter(name="oppositeInterfaceId")
     def opposite_interface_id(self) -> Optional[_builtins.str]:
         """
-        Peer router interface ID.
+        (String) Peer router interface ID.
         """
         return pulumi.get(self, "opposite_interface_id")
 
@@ -117,7 +117,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter(name="oppositeInterfaceOwnerId")
     def opposite_interface_owner_id(self) -> Optional[_builtins.str]:
         """
-        Account ID of the owner of the peer router interface.
+        (String) Account ID of the owner of the peer router interface.
         """
         return pulumi.get(self, "opposite_interface_owner_id")
 
@@ -130,7 +130,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter
     def role(self) -> Optional[_builtins.str]:
         """
-        Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
+        (String) Router interface role. Possible values: `InitiatingSide` and `AcceptingSide`.
         """
         return pulumi.get(self, "role")
 
@@ -138,7 +138,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter(name="routerId")
     def router_id(self) -> Optional[_builtins.str]:
         """
-        ID of the VRouter located in the local region.
+        (String) ID of the VRouter located in the local region.
         """
         return pulumi.get(self, "router_id")
 
@@ -146,7 +146,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter(name="routerType")
     def router_type(self) -> Optional[_builtins.str]:
         """
-        Router type in the local region. Possible values: `VRouter` and `VBR`.
+        (String) Router type in the local region. Possible values: `VRouter` and `VBR`.
         """
         return pulumi.get(self, "router_type")
 
@@ -154,7 +154,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter
     def specification(self) -> Optional[_builtins.str]:
         """
-        Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
+        (String) Router interface specification. Possible values: `Small.1`, `Middle.1`, `Large.2`, ...etc.
         """
         return pulumi.get(self, "specification")
 
@@ -162,7 +162,7 @@ class GetRouterInterfacesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
+        (String) Router interface status. Possible values: `Active`, `Inactive` and `Idle`.
         """
         return pulumi.get(self, "status")
 

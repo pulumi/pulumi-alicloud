@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.132.0+.
+ * > **NOTE:** Available since v1.132.0.
  *
  * ## Example Usage
  *
@@ -62,7 +62,7 @@ export interface GetPhysicalConnectionsArgs {
      */
     outputFile?: string;
     /**
-     * Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Canceled`, `Enabled`, `Terminated`.
+     * Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
      */
     status?: string;
 }
@@ -71,6 +71,9 @@ export interface GetPhysicalConnectionsArgs {
  * A collection of values returned by getPhysicalConnections.
  */
 export interface GetPhysicalConnectionsResult {
+    /**
+     * A list of Express Connect Physical Connections.
+     */
     readonly connections: outputs.expressconnect.GetPhysicalConnectionsConnection[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -79,14 +82,20 @@ export interface GetPhysicalConnectionsResult {
     readonly ids: string[];
     readonly includeReservationData?: boolean;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Physical Connection names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) Resources on Behalf of a State of the Resource Attribute Field.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.132.0+.
+ * > **NOTE:** Available since v1.132.0.
  *
  * ## Example Usage
  *
@@ -139,7 +148,7 @@ export interface GetPhysicalConnectionsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Canceled`, `Enabled`, `Terminated`.
+     * Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
      */
     status?: pulumi.Input<string | undefined>;
 }

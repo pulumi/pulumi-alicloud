@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Log.Outputs
         /// </summary>
         public readonly string? Alias;
         /// <summary>
-        /// Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
+        /// Whether the case sensitive for the field. Default to `False`. It is valid when "type" is "text" or "json".
         /// </summary>
         public readonly bool? CaseSensitive;
         /// <summary>
-        /// Whether to enable field analytics. Default to true.
+        /// Whether to enable field analytics. Default to `True`.
         /// </summary>
         public readonly bool? EnableAnalytics;
         /// <summary>
-        /// Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+        /// Whether includes the chinese for the field. Default to `False`. It is valid when "type" is "text" or "json".
         /// </summary>
         public readonly bool? IncludeChinese;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Log.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.StoreIndexFieldSearchJsonKey> JsonKeys;
         /// <summary>
-        /// When using the JsonKeys field, this field is required.
+        /// When using the `JsonKeys` field, this field is required.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Log.Outputs
         /// </summary>
         public readonly string? Token;
         /// <summary>
-        /// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        /// The type of one field. Valid values: `Long`, `Text`, `Double`. Default to `Long`
         /// </summary>
         public readonly string? Type;
 

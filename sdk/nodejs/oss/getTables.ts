@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the ots tables of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.40.0+.
+ * > **NOTE:** Available since v1.40.0.
  *
  * ## Example Usage
  *
@@ -68,28 +68,28 @@ export interface GetTablesResult {
      */
     readonly id: string;
     /**
-     * A list of table IDs.
+     * (List) A list of table IDs.
      */
     readonly ids: string[];
     /**
-     * The OTS instance name.
+     * (String) The OTS instance name.
      */
     readonly instanceName: string;
     readonly nameRegex?: string;
     /**
-     * A list of table names.
+     * (List) A list of table names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of tables. Each element contains the following attributes:
+     * A list of tables.
      */
     readonly tables: outputs.oss.GetTablesTable[];
 }
 /**
  * This data source provides the ots tables of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.40.0+.
+ * > **NOTE:** Available since v1.40.0.
  *
  * ## Example Usage
  *

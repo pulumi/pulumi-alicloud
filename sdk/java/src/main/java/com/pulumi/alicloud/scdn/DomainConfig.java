@@ -18,9 +18,9 @@ import javax.annotation.Nullable;
 /**
  * Provides a SCDN Accelerated Domain resource.
  * 
- * For information about domain config and how to use it, see [Batch set config](https://help.aliyun.com/document_detail/92912.html)
+ * For information about domain config and how to use it, see [Batch set config](https://www.alibabacloud.com/help/doc-detail/92912.html)
  * 
- * &gt; **NOTE:** Available in v1.131.0+.
+ * &gt; **NOTE:** Available since v1.131.0.
  * 
  * &gt; **NOTE:** Alibaba Cloud SCDN has stopped new customer purchases from January 26, 2023, and you can choose to buy Alibaba Cloud DCDN products with more comprehensive acceleration and protection capabilities. If you are already a SCDN customer, you can submit a work order at any time to apply for a smooth migration to Alibaba Cloud DCDN products. In the future, we will provide better acceleration and security protection services in Alibaba Cloud DCDN, thank you for your understanding and cooperation.
  * 
@@ -97,14 +97,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:scdn/domainConfig:DomainConfig")
 public class DomainConfig extends com.pulumi.resources.CustomResource {
     /**
-     * The SCDN domain config id.
+     * (String) The SCDN domain config id.
      * 
      */
     @Export(name="configId", refs={String.class}, tree="[0]")
     private Output<String> configId;
 
     /**
-     * @return The SCDN domain config id.
+     * @return (String) The SCDN domain config id.
      * 
      */
     public Output<String> configId() {
@@ -125,14 +125,14 @@ public class DomainConfig extends com.pulumi.resources.CustomResource {
         return this.domainName;
     }
     /**
-     * The args of the domain config.
+     * The args of the domain config. See `functionArgs` below for details.
      * 
      */
     @Export(name="functionArgs", refs={List.class,DomainConfigFunctionArg.class}, tree="[0,1]")
     private Output<List<DomainConfigFunctionArg>> functionArgs;
 
     /**
-     * @return The args of the domain config.
+     * @return The args of the domain config. See `functionArgs` below for details.
      * 
      */
     public Output<List<DomainConfigFunctionArg>> functionArgs() {
@@ -153,14 +153,14 @@ public class DomainConfig extends com.pulumi.resources.CustomResource {
         return this.functionName;
     }
     /**
-     * The status of this resource.
+     * (String) The status of this resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of this resource.
+     * @return (String) The status of this resource.
      * 
      */
     public Output<String> status() {

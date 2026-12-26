@@ -25,77 +25,6 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.124.0.
  * 
- * ## Example Usage
- * 
- * Basic Usage
- * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
- * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
- * import com.pulumi.alicloud.cfg.Aggregator;
- * import com.pulumi.alicloud.cfg.AggregatorArgs;
- * import com.pulumi.alicloud.cfg.inputs.AggregatorAggregatorAccountArgs;
- * import com.pulumi.alicloud.cfg.AggregateConfigRule;
- * import com.pulumi.alicloud.cfg.AggregateConfigRuleArgs;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App {
- *     public static void main(String[] args) {
- *         Pulumi.run(App::stack);
- *     }
- * 
- *     public static void stack(Context ctx) {
- *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("tf-example");
- *         final var default = ResourcemanagerFunctions.getAccounts(GetAccountsArgs.builder()
- *             .status("CreateSuccess")
- *             .build());
- * 
- *         final var last = default_.accounts().size() - 1;
- * 
- *         var defaultAggregator = new Aggregator("defaultAggregator", AggregatorArgs.builder()
- *             .aggregatorAccounts(AggregatorAggregatorAccountArgs.builder()
- *                 .accountId(last.applyValue(_last -> default_.accounts()[_last]).applyValue(_obj -> _obj.accountId()))
- *                 .accountName(last.applyValue(_last -> default_.accounts()[_last]).applyValue(_obj -> _obj.displayName()))
- *                 .accountType("ResourceDirectory")
- *                 .build())
- *             .aggregatorName(name)
- *             .description(name)
- *             .aggregatorType("CUSTOM")
- *             .build());
- * 
- *         var defaultAggregateConfigRule = new AggregateConfigRule("defaultAggregateConfigRule", AggregateConfigRuleArgs.builder()
- *             .aggregateConfigRuleName("contains-tag")
- *             .aggregatorId(defaultAggregator.id())
- *             .configRuleTriggerTypes("ConfigurationItemChangeNotification")
- *             .sourceOwner("ALIYUN")
- *             .sourceIdentifier("contains-tag")
- *             .riskLevel(1)
- *             .resourceTypesScopes("ACS::ECS::Instance")
- *             .inputParameters(Map.ofEntries(
- *                 Map.entry("key", "example"),
- *                 Map.entry("value", "example")
- *             ))
- *             .build());
- * 
- *     }
- * }
- * }
- * </pre>
- * 
- * 📚 Need more examples? VIEW MORE EXAMPLES
- * 
  * ## Import
  * 
  * Cloud Config Aggregate Config Rule can be imported using the id, which consists of aggregatorId and config_rule_id, e.g.
@@ -136,14 +65,14 @@ public class AggregateConfigRule extends com.pulumi.resources.CustomResource {
         return this.aggregatorId;
     }
     /**
-     * (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+     * (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
      * 
      */
     @Export(name="configRuleId", refs={String.class}, tree="[0]")
     private Output<String> configRuleId;
 
     /**
-     * @return (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+     * @return (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
      * 
      */
     public Output<String> configRuleId() {
@@ -153,6 +82,7 @@ public class AggregateConfigRule extends com.pulumi.resources.CustomResource {
      * The trigger type of the rule. Valid values:
      * - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
      * - `ScheduledNotification`: The rule is periodically triggered.
+     * 
      * &gt; **NOTE:** Separate multiple trigger types with commas (,).
      * 
      */
@@ -163,6 +93,7 @@ public class AggregateConfigRule extends com.pulumi.resources.CustomResource {
      * @return The trigger type of the rule. Valid values:
      * - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
      * - `ScheduledNotification`: The rule is periodically triggered.
+     * 
      * &gt; **NOTE:** Separate multiple trigger types with commas (,).
      * 
      */
@@ -198,28 +129,28 @@ public class AggregateConfigRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.excludeResourceIdsScope);
     }
     /**
-     * The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+     * Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
      * 
      */
     @Export(name="excludeTagsScopes", refs={List.class,AggregateConfigRuleExcludeTagsScope.class}, tree="[0,1]")
     private Output</* @Nullable */ List<AggregateConfigRuleExcludeTagsScope>> excludeTagsScopes;
 
     /**
-     * @return The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+     * @return Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
      * 
      */
     public Output<Optional<List<AggregateConfigRuleExcludeTagsScope>>> excludeTagsScopes() {
         return Codegen.optional(this.excludeTagsScopes);
     }
     /**
-     * The settings map of the input parameters for the rule.
+     * The input parameter names and values required by the selected rule template.
      * 
      */
     @Export(name="inputParameters", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> inputParameters;
 
     /**
-     * @return The settings map of the input parameters for the rule.
+     * @return The input parameter names and values required by the selected rule template.
      * 
      */
     public Output<Optional<Map<String,String>>> inputParameters() {
@@ -268,14 +199,14 @@ public class AggregateConfigRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resourceGroupIdsScope);
     }
     /**
-     * Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+     * The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
      * 
      */
     @Export(name="resourceTypesScopes", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> resourceTypesScopes;
 
     /**
-     * @return Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+     * @return The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
      * 
      */
     public Output<List<String>> resourceTypesScopes() {
@@ -310,14 +241,14 @@ public class AggregateConfigRule extends com.pulumi.resources.CustomResource {
         return this.sourceIdentifier;
     }
     /**
-     * Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+     * Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
      * 
      */
     @Export(name="sourceOwner", refs={String.class}, tree="[0]")
     private Output<String> sourceOwner;
 
     /**
-     * @return Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+     * @return Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
      * 
      */
     public Output<String> sourceOwner() {

@@ -17,14 +17,14 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
     public static final AlertRuleV2ConditionConfigExpressEscalationArgs Empty = new AlertRuleV2ConditionConfigExpressEscalationArgs();
 
     /**
-     * Raw Expression
+     * Raw expression.
      * 
      */
     @Import(name="rawExpression")
     private @Nullable Output<String> rawExpression;
 
     /**
-     * @return Raw Expression
+     * @return Raw expression.
      * 
      */
     public Optional<Output<String>> rawExpression() {
@@ -32,14 +32,14 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
     }
 
     /**
-     * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -47,14 +47,14 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
     }
 
     /**
-     * Consecutive Trigger Count
+     * Consecutive trigger count.
      * 
      */
     @Import(name="times")
     private @Nullable Output<Integer> times;
 
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Output<Integer>> times() {
@@ -88,7 +88,7 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
         }
 
         /**
-         * @param rawExpression Raw Expression
+         * @param rawExpression Raw expression.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
         }
 
         /**
-         * @param rawExpression Raw Expression
+         * @param rawExpression Raw expression.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class AlertRuleV2ConditionConfigExpressEscalationArgs extends com.p
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 

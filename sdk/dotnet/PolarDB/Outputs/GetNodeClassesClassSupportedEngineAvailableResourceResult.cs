@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetNodeClassesClassSupportedEngineAvailableResourceResult
     {
         /// <summary>
-        /// The PolarDB node class type by the user.
+        /// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `Classes`.
         /// </summary>
         public readonly string DbNodeClass;
 

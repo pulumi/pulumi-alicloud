@@ -19,8 +19,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * Specifies whether to allow anonymous access. Valid values:
-     * true: The file system allows anonymous access.
-     * false: The file system denies anonymous access. Default value: false.
      * 
      */
     @Import(name="enableAnonymousAccess")
@@ -28,8 +26,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return Specifies whether to allow anonymous access. Valid values:
-     * true: The file system allows anonymous access.
-     * false: The file system denies anonymous access. Default value: false.
      * 
      */
     public Optional<Output<Boolean>> enableAnonymousAccess() {
@@ -38,8 +34,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * Specifies whether to enable encryption in transit. Valid values:
-     * true: enables encryption in transit.
-     * false: disables encryption in transit. Default value: false.
      * 
      */
     @Import(name="encryptData")
@@ -47,8 +41,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return Specifies whether to enable encryption in transit. Valid values:
-     * true: enables encryption in transit.
-     * false: disables encryption in transit. Default value: false.
      * 
      */
     public Optional<Output<Boolean>> encryptData() {
@@ -71,24 +63,24 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The home directory of each user. Each user-specific home directory must meet the following requirements:&#92;
-     * Each segment starts with a forward slash (/) or a backslash (&#92;).
-     * Each segment does not contain the following special characters: &lt;&gt;&#34;:?*.
-     * Each segment is 0 to 255 characters in length.
-     * The total length is 0 to 32,767 characters.
-     * For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+     * The home directory of each user. Each user-specific home directory must meet the following requirements:
+     * - Each segment starts with a forward slash (`/`) or a backslash (`&#92;`).
+     * - Each segment does not contain the following special characters: `&lt;&gt;&#34;:?*.`
+     * - Each segment is 0 to 255 characters in length.
+     * - The total length is 0 to 32,767 characters.
+     * - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
      * 
      */
     @Import(name="homeDirPath")
     private @Nullable Output<String> homeDirPath;
 
     /**
-     * @return The home directory of each user. Each user-specific home directory must meet the following requirements:&#92;
-     * Each segment starts with a forward slash (/) or a backslash (&#92;).
-     * Each segment does not contain the following special characters: &lt;&gt;&#34;:?*.
-     * Each segment is 0 to 255 characters in length.
-     * The total length is 0 to 32,767 characters.
-     * For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+     * @return The home directory of each user. Each user-specific home directory must meet the following requirements:
+     * - Each segment starts with a forward slash (`/`) or a backslash (`&#92;`).
+     * - Each segment does not contain the following special characters: `&lt;&gt;&#34;:?*.`
+     * - Each segment is 0 to 255 characters in length.
+     * - The total length is 0 to 32,767 characters.
+     * - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
      * 
      */
     public Optional<Output<String>> homeDirPath() {
@@ -111,14 +103,14 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * RThe string that is generated after the system encodes the keytab file by using MD5.
+     * The string that is generated after the system encodes the keytab file by using MD5.
      * 
      */
     @Import(name="keytabMd5", required=true)
     private Output<String> keytabMd5;
 
     /**
-     * @return RThe string that is generated after the system encodes the keytab file by using MD5.
+     * @return The string that is generated after the system encodes the keytab file by using MD5.
      * 
      */
     public Output<String> keytabMd5() {
@@ -127,8 +119,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * Specifies whether to deny access from non-encrypted clients. Valid values:
-     * true: The file system denies access from non-encrypted clients.
-     * false: The file system allows access from non-encrypted clients. Default value: false.
      * 
      */
     @Import(name="rejectUnencryptedAccess")
@@ -136,8 +126,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return Specifies whether to deny access from non-encrypted clients. Valid values:
-     * true: The file system denies access from non-encrypted clients.
-     * false: The file system allows access from non-encrypted clients. Default value: false.
      * 
      */
     public Optional<Output<Boolean>> rejectUnencryptedAccess() {
@@ -146,9 +134,9 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The ID of a super admin. The ID must meet the following requirements:
-     * The ID starts with S and does not contain letters except S.
-     * The ID contains at least three hyphens (-) as delimiters.
-     * Example: S-1-5-22 and S-1-5-22-23.
+     * - The ID starts with `S` and does not contain letters except `S`.
+     * - The ID contains at least three hyphens (`-`) as delimiters.
+     * - Example: `S-1-5-22` and `S-1-5-22-23`.
      * 
      */
     @Import(name="superAdminSid")
@@ -156,9 +144,9 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The ID of a super admin. The ID must meet the following requirements:
-     * The ID starts with S and does not contain letters except S.
-     * The ID contains at least three hyphens (-) as delimiters.
-     * Example: S-1-5-22 and S-1-5-22-23.
+     * - The ID starts with `S` and does not contain letters except `S`.
+     * - The ID contains at least three hyphens (`-`) as delimiters.
+     * - Example: `S-1-5-22` and `S-1-5-22-23`.
      * 
      */
     public Optional<Output<String>> superAdminSid() {
@@ -198,8 +186,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param enableAnonymousAccess Specifies whether to allow anonymous access. Valid values:
-         * true: The file system allows anonymous access.
-         * false: The file system denies anonymous access. Default value: false.
          * 
          * @return builder
          * 
@@ -211,8 +197,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param enableAnonymousAccess Specifies whether to allow anonymous access. Valid values:
-         * true: The file system allows anonymous access.
-         * false: The file system denies anonymous access. Default value: false.
          * 
          * @return builder
          * 
@@ -223,8 +207,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param encryptData Specifies whether to enable encryption in transit. Valid values:
-         * true: enables encryption in transit.
-         * false: disables encryption in transit. Default value: false.
          * 
          * @return builder
          * 
@@ -236,8 +218,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param encryptData Specifies whether to enable encryption in transit. Valid values:
-         * true: enables encryption in transit.
-         * false: disables encryption in transit. Default value: false.
          * 
          * @return builder
          * 
@@ -268,12 +248,12 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param homeDirPath The home directory of each user. Each user-specific home directory must meet the following requirements:&#92;
-         * Each segment starts with a forward slash (/) or a backslash (&#92;).
-         * Each segment does not contain the following special characters: &lt;&gt;&#34;:?*.
-         * Each segment is 0 to 255 characters in length.
-         * The total length is 0 to 32,767 characters.
-         * For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+         * @param homeDirPath The home directory of each user. Each user-specific home directory must meet the following requirements:
+         * - Each segment starts with a forward slash (`/`) or a backslash (`&#92;`).
+         * - Each segment does not contain the following special characters: `&lt;&gt;&#34;:?*.`
+         * - Each segment is 0 to 255 characters in length.
+         * - The total length is 0 to 32,767 characters.
+         * - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
          * 
          * @return builder
          * 
@@ -284,12 +264,12 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param homeDirPath The home directory of each user. Each user-specific home directory must meet the following requirements:&#92;
-         * Each segment starts with a forward slash (/) or a backslash (&#92;).
-         * Each segment does not contain the following special characters: &lt;&gt;&#34;:?*.
-         * Each segment is 0 to 255 characters in length.
-         * The total length is 0 to 32,767 characters.
-         * For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+         * @param homeDirPath The home directory of each user. Each user-specific home directory must meet the following requirements:
+         * - Each segment starts with a forward slash (`/`) or a backslash (`&#92;`).
+         * - Each segment does not contain the following special characters: `&lt;&gt;&#34;:?*.`
+         * - Each segment is 0 to 255 characters in length.
+         * - The total length is 0 to 32,767 characters.
+         * - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
          * 
          * @return builder
          * 
@@ -320,7 +300,7 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param keytabMd5 RThe string that is generated after the system encodes the keytab file by using MD5.
+         * @param keytabMd5 The string that is generated after the system encodes the keytab file by using MD5.
          * 
          * @return builder
          * 
@@ -331,7 +311,7 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param keytabMd5 RThe string that is generated after the system encodes the keytab file by using MD5.
+         * @param keytabMd5 The string that is generated after the system encodes the keytab file by using MD5.
          * 
          * @return builder
          * 
@@ -342,8 +322,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param rejectUnencryptedAccess Specifies whether to deny access from non-encrypted clients. Valid values:
-         * true: The file system denies access from non-encrypted clients.
-         * false: The file system allows access from non-encrypted clients. Default value: false.
          * 
          * @return builder
          * 
@@ -355,8 +333,6 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param rejectUnencryptedAccess Specifies whether to deny access from non-encrypted clients. Valid values:
-         * true: The file system denies access from non-encrypted clients.
-         * false: The file system allows access from non-encrypted clients. Default value: false.
          * 
          * @return builder
          * 
@@ -367,9 +343,9 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param superAdminSid The ID of a super admin. The ID must meet the following requirements:
-         * The ID starts with S and does not contain letters except S.
-         * The ID contains at least three hyphens (-) as delimiters.
-         * Example: S-1-5-22 and S-1-5-22-23.
+         * - The ID starts with `S` and does not contain letters except `S`.
+         * - The ID contains at least three hyphens (`-`) as delimiters.
+         * - Example: `S-1-5-22` and `S-1-5-22-23`.
          * 
          * @return builder
          * 
@@ -381,9 +357,9 @@ public final class SmbAclAttachmentArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param superAdminSid The ID of a super admin. The ID must meet the following requirements:
-         * The ID starts with S and does not contain letters except S.
-         * The ID contains at least three hyphens (-) as delimiters.
-         * Example: S-1-5-22 and S-1-5-22-23.
+         * - The ID starts with `S` and does not contain letters except `S`.
+         * - The ID contains at least three hyphens (`-`) as delimiters.
+         * - Example: `S-1-5-22` and `S-1-5-22-23`.
          * 
          * @return builder
          * 

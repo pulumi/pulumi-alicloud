@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetWafDomainsResult {
     /**
-     * @return A list of Dcdn Waf Domains. Each element contains the following attributes:
+     * @return A list of Dcdn Waf Domains.
      * 
      */
     private List<GetWafDomainsDomain> domains;
@@ -32,7 +32,7 @@ public final class GetWafDomainsResult {
 
     private GetWafDomainsResult() {}
     /**
-     * @return A list of Dcdn Waf Domains. Each element contains the following attributes:
+     * @return A list of Dcdn Waf Domains.
      * 
      */
     public List<GetWafDomainsDomain> domains() {

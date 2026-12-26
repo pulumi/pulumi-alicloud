@@ -49,14 +49,14 @@ public final class CollectionPolicyPolicyConfigArgs extends com.pulumi.resources
     }
 
     /**
-     * Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+     * Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
      * 
      */
     @Import(name="resourceMode", required=true)
     private Output<String> resourceMode;
 
     /**
-     * @return Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+     * @return Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
      * 
      */
     public Output<String> resourceMode() {
@@ -64,7 +64,7 @@ public final class CollectionPolicyPolicyConfigArgs extends com.pulumi.resources
     }
 
     /**
-     * Resource tags. This parameter is valid only when resourceMode is set to attributeMode.&#92;
+     * Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
      * If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
      * Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
      * 
@@ -73,7 +73,7 @@ public final class CollectionPolicyPolicyConfigArgs extends com.pulumi.resources
     private @Nullable Output<Map<String,String>> resourceTags;
 
     /**
-     * @return Resource tags. This parameter is valid only when resourceMode is set to attributeMode.&#92;
+     * @return Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
      * If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
      * Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
      * 
@@ -172,7 +172,7 @@ public final class CollectionPolicyPolicyConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param resourceMode Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+         * @param resourceMode Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class CollectionPolicyPolicyConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param resourceMode Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+         * @param resourceMode Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class CollectionPolicyPolicyConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param resourceTags Resource tags. This parameter is valid only when resourceMode is set to attributeMode.&#92;
+         * @param resourceTags Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
          * If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
          * Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
          * 
@@ -206,7 +206,7 @@ public final class CollectionPolicyPolicyConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param resourceTags Resource tags. This parameter is valid only when resourceMode is set to attributeMode.&#92;
+         * @param resourceTags Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
          * If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
          * Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
          * 

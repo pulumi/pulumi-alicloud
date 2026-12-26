@@ -6,6 +6,7 @@ package com.pulumi.alicloud.pai;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -18,8 +19,8 @@ public final class WorkspaceCodeSourceArgs extends com.pulumi.resources.Resource
 
     /**
      * Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      * 
      */
     @Import(name="accessibility", required=true)
@@ -27,12 +28,27 @@ public final class WorkspaceCodeSourceArgs extends com.pulumi.resources.Resource
 
     /**
      * @return Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      * 
      */
     public Output<String> accessibility() {
         return this.accessibility;
+    }
+
+    /**
+     * The clone type of the code. Defaults to `0`. Valid values:
+     * 
+     */
+    @Import(name="cloneType")
+    private @Nullable Output<Integer> cloneType;
+
+    /**
+     * @return The clone type of the code. Defaults to `0`. Valid values:
+     * 
+     */
+    public Optional<Output<Integer>> cloneType() {
+        return Optional.ofNullable(this.cloneType);
     }
 
     /**
@@ -174,6 +190,7 @@ public final class WorkspaceCodeSourceArgs extends com.pulumi.resources.Resource
 
     private WorkspaceCodeSourceArgs(WorkspaceCodeSourceArgs $) {
         this.accessibility = $.accessibility;
+        this.cloneType = $.cloneType;
         this.codeBranch = $.codeBranch;
         this.codeCommit = $.codeCommit;
         this.codeRepo = $.codeRepo;
@@ -205,8 +222,8 @@ public final class WorkspaceCodeSourceArgs extends com.pulumi.resources.Resource
 
         /**
          * @param accessibility Visibility of the code configuration, possible values:
-         * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-         * - PUBLIC: In this workspace, it is visible to everyone.
+         * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+         * - `PUBLIC`: In this workspace, it is visible to everyone.
          * 
          * @return builder
          * 
@@ -218,14 +235,35 @@ public final class WorkspaceCodeSourceArgs extends com.pulumi.resources.Resource
 
         /**
          * @param accessibility Visibility of the code configuration, possible values:
-         * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-         * - PUBLIC: In this workspace, it is visible to everyone.
+         * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+         * - `PUBLIC`: In this workspace, it is visible to everyone.
          * 
          * @return builder
          * 
          */
         public Builder accessibility(String accessibility) {
             return accessibility(Output.of(accessibility));
+        }
+
+        /**
+         * @param cloneType The clone type of the code. Defaults to `0`. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cloneType(@Nullable Output<Integer> cloneType) {
+            $.cloneType = cloneType;
+            return this;
+        }
+
+        /**
+         * @param cloneType The clone type of the code. Defaults to `0`. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cloneType(Integer cloneType) {
+            return cloneType(Output.of(cloneType));
         }
 
         /**

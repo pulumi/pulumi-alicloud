@@ -49,14 +49,14 @@ public final class TenantRoleUserAttachmentState extends com.pulumi.resources.Re
     }
 
     /**
-     * Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+     * Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
      * 
      */
     @Import(name="tenantRole")
     private @Nullable Output<String> tenantRole;
 
     /**
-     * @return Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+     * @return Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
      * 
      */
     public Optional<Output<String>> tenantRole() {
@@ -128,7 +128,7 @@ public final class TenantRoleUserAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param tenantRole Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+         * @param tenantRole Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class TenantRoleUserAttachmentState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param tenantRole Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+         * @param tenantRole Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
          * 
          * @return builder
          * 

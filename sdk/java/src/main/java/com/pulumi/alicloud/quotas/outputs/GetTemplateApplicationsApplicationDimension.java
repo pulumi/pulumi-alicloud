@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplateApplicationsApplicationDimension {
     /**
-     * @return Quota dimension Key.
+     * @return (String) Quota dimension Key.
      * 
      */
     private String key;
     /**
-     * @return Quota dimension Value.
+     * @return (String) Quota dimension Value.
      * 
      */
     private String value;
 
     private GetTemplateApplicationsApplicationDimension() {}
     /**
-     * @return Quota dimension Key.
+     * @return (String) Quota dimension Key.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Quota dimension Value.
+     * @return (String) Quota dimension Value.
      * 
      */
     public String value() {

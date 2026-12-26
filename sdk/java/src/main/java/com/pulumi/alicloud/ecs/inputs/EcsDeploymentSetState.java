@@ -5,6 +5,7 @@ package com.pulumi.alicloud.ecs.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,6 +15,21 @@ import javax.annotation.Nullable;
 public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceArgs {
 
     public static final EcsDeploymentSetState Empty = new EcsDeploymentSetState();
+
+    /**
+     * The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    @Import(name="affinity")
+    private @Nullable Output<Integer> affinity;
+
+    /**
+     * @return The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    public Optional<Output<Integer>> affinity() {
+        return Optional.ofNullable(this.affinity);
+    }
 
     /**
      * The name of the deployment set. The name must be `2` to `128` characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
@@ -46,7 +62,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Field `domain` has been deprecated from provider version 1.243.0.
+     * Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
      * 
      * @deprecated Field `domain` has been deprecated from provider version 1.243.0.
      * 
@@ -56,7 +72,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> domain;
 
     /**
-     * @return Field `domain` has been deprecated from provider version 1.243.0.
+     * @return Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
      * 
      * @deprecated Field `domain` has been deprecated from provider version 1.243.0.
      * 
@@ -67,7 +83,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Field `granularity` has been deprecated from provider version 1.243.0.
+     * Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
      * 
      * @deprecated Field `granularity` has been deprecated from provider version 1.243.0.
      * 
@@ -77,7 +93,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> granularity;
 
     /**
-     * @return Field `granularity` has been deprecated from provider version 1.243.0.
+     * @return Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
      * 
      * @deprecated Field `granularity` has been deprecated from provider version 1.243.0.
      * 
@@ -85,6 +101,21 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
     @Deprecated
     public Optional<Output<String>> granularity() {
         return Optional.ofNullable(this.granularity);
+    }
+
+    /**
+     * The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+     * 
+     */
+    @Import(name="groupCount")
+    private @Nullable Output<Integer> groupCount;
+
+    /**
+     * @return The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+     * 
+     */
+    public Optional<Output<Integer>> groupCount() {
+        return Optional.ofNullable(this.groupCount);
     }
 
     /**
@@ -121,15 +152,33 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.strategy);
     }
 
+    /**
+     * The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    @Import(name="type")
+    private @Nullable Output<String> type;
+
+    /**
+     * @return The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+     * 
+     */
+    public Optional<Output<String>> type() {
+        return Optional.ofNullable(this.type);
+    }
+
     private EcsDeploymentSetState() {}
 
     private EcsDeploymentSetState(EcsDeploymentSetState $) {
+        this.affinity = $.affinity;
         this.deploymentSetName = $.deploymentSetName;
         this.description = $.description;
         this.domain = $.domain;
         this.granularity = $.granularity;
+        this.groupCount = $.groupCount;
         this.onUnableToRedeployFailedInstance = $.onUnableToRedeployFailedInstance;
         this.strategy = $.strategy;
+        this.type = $.type;
     }
 
     public static Builder builder() {
@@ -148,6 +197,27 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
 
         public Builder(EcsDeploymentSetState defaults) {
             $ = new EcsDeploymentSetState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param affinity The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder affinity(@Nullable Output<Integer> affinity) {
+            $.affinity = affinity;
+            return this;
+        }
+
+        /**
+         * @param affinity The affinity level of the deployment set. Instances in the deployment set are distributed according to this affinity. Valid values: `1` to `10`. Defaults to `1` when omitted during creation. Removing this argument after creation retains the current remote value instead of resetting it to `1`. **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder affinity(Integer affinity) {
+            return affinity(Output.of(affinity));
         }
 
         /**
@@ -193,7 +263,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param domain Field `domain` has been deprecated from provider version 1.243.0.
+         * @param domain Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
          * 
          * @return builder
          * 
@@ -207,7 +277,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param domain Field `domain` has been deprecated from provider version 1.243.0.
+         * @param domain Field `domain` has been deprecated from provider version 1.243.0. Valid values: `Default`.
          * 
          * @return builder
          * 
@@ -220,7 +290,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param granularity Field `granularity` has been deprecated from provider version 1.243.0.
+         * @param granularity Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
          * 
          * @return builder
          * 
@@ -234,7 +304,7 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param granularity Field `granularity` has been deprecated from provider version 1.243.0.
+         * @param granularity Field `granularity` has been deprecated from provider version 1.243.0. Valid values: `Host`, `Sw`, `Rack`. Values read from the API are normalized to this legacy capitalization.
          * 
          * @return builder
          * 
@@ -244,6 +314,27 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
         @Deprecated
         public Builder granularity(String granularity) {
             return granularity(Output.of(granularity));
+        }
+
+        /**
+         * @param groupCount The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupCount(@Nullable Output<Integer> groupCount) {
+            $.groupCount = groupCount;
+            return this;
+        }
+
+        /**
+         * @param groupCount The number of groups for the deployment set group high availability policy. Valid values: `1` to `7`. Defaults to `3`. **NOTE:** This parameter takes effect only when `strategy` is set to `AvailabilityGroup`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder groupCount(Integer groupCount) {
+            return groupCount(Output.of(groupCount));
         }
 
         /**
@@ -290,6 +381,27 @@ public final class EcsDeploymentSetState extends com.pulumi.resources.ResourceAr
          */
         public Builder strategy(String strategy) {
             return strategy(Output.of(strategy));
+        }
+
+        /**
+         * @param type The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(@Nullable Output<String> type) {
+            $.type = type;
+            return this;
+        }
+
+        /**
+         * @param type The deployment type. Defaults to `host`. Valid values: `host` (physical machine), `sw` (switch), and `rack` (rack). **NOTE:** This parameter can be set only when `strategy` is `Availability`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(String type) {
+            return type(Output.of(type));
         }
 
         public EcsDeploymentSetState build() {

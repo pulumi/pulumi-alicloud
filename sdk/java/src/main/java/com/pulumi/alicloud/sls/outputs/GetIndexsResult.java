@@ -20,12 +20,12 @@ public final class GetIndexsResult {
      */
     private String id;
     /**
-     * @return A list of Index IDs.
+     * @return (List) A list of Index IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Index Entries. Each element contains the following attributes:
+     * @return A list of Index Entries.
      * 
      */
     private List<GetIndexsIndex> indexs;
@@ -42,14 +42,14 @@ public final class GetIndexsResult {
         return this.id;
     }
     /**
-     * @return A list of Index IDs.
+     * @return (List) A list of Index IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Index Entries. Each element contains the following attributes:
+     * @return A list of Index Entries.
      * 
      */
     public List<GetIndexsIndex> indexs() {

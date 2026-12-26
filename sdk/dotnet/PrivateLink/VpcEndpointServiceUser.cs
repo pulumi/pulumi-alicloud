@@ -57,14 +57,44 @@ namespace Pulumi.AliCloud.PrivateLink
     /// });
     /// ```
     /// 
+    /// Whitelist the whole account by ARN only, or every account with `*`:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new AliCloud.PrivateLink.VpcEndpointService("example", new()
+    ///     {
+    ///         ServiceDescription = "tfexampleuser",
+    ///         ConnectBandwidth = 103,
+    ///         AutoAcceptConnection = false,
+    ///     });
+    /// 
+    ///     var exampleVpcEndpointServiceUser = new AliCloud.PrivateLink.VpcEndpointServiceUser("example", new()
+    ///     {
+    ///         ServiceId = example.Id,
+    ///         UserArn = "*",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
     /// ## Import
     /// 
-    /// Private Link Vpc Endpoint Service User can be imported using the id, which consists of ServiceId and user_id, e.g.
+    /// Private Link Vpc Endpoint Service User can be imported using the id, which consists of ServiceId and user_id, or service_id, UserId and user_arn, e.g.
     /// 
     /// ```sh
     /// $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example &lt;service_id&gt;:&lt;user_id&gt;
+    /// ```
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example &lt;service_id&gt;:&lt;user_id&gt;:&lt;user_arn&gt;
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser")]
@@ -83,13 +113,15 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string> ServiceId { get; private set; } = null!;
 
         /// <summary>
-        /// The whitelist in the format of ARN.
+        /// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `UserId` and `UserArn`.
         /// </summary>
         [Output("userArn")]
-        public Output<string?> UserArn { get; private set; } = null!;
+        public Output<string> UserArn { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        /// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `UserId` and `UserArn`.
+        /// 
+        /// &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `UserId` entries: `UserId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `UserId`, which stays empty. Changing `UserArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `UserArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         /// </summary>
         [Output("userId")]
         public Output<string> UserId { get; private set; } = null!;
@@ -153,16 +185,18 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string> ServiceId { get; set; } = null!;
 
         /// <summary>
-        /// The whitelist in the format of ARN.
+        /// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `UserId` and `UserArn`.
         /// </summary>
         [Input("userArn")]
         public Input<string>? UserArn { get; set; }
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        /// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `UserId` and `UserArn`.
+        /// 
+        /// &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `UserId` entries: `UserId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `UserId`, which stays empty. Changing `UserArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `UserArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         /// </summary>
-        [Input("userId", required: true)]
-        public Input<string> UserId { get; set; } = null!;
+        [Input("userId")]
+        public Input<string>? UserId { get; set; }
 
         public VpcEndpointServiceUserArgs()
         {
@@ -185,13 +219,15 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? ServiceId { get; set; }
 
         /// <summary>
-        /// The whitelist in the format of ARN.
+        /// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `UserId` and `UserArn`.
         /// </summary>
         [Input("userArn")]
         public Input<string>? UserArn { get; set; }
 
         /// <summary>
-        /// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        /// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `UserId` and `UserArn`.
+        /// 
+        /// &gt; **NOTE:** Account-level ARNs such as `acs:ram:*:&lt;account_id&gt;:*` are normalized by the service into `UserId` entries: `UserId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `UserId`, which stays empty. Changing `UserArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `UserArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }

@@ -167,14 +167,14 @@ public class EnvCustomJob extends com.pulumi.resources.CustomResource {
         return this.environmentId;
     }
     /**
-     * Status: run, stop.
+     * Status: run, stop. Valid values: `run`, `stop`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status: run, stop.
+     * @return Status: run, stop. Valid values: `run`, `stop`.
      * 
      */
     public Output<String> status() {

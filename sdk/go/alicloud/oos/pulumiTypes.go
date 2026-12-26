@@ -14,25 +14,25 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetApplicationGroupsGroup struct {
-	// The name of the Application group.
+	// (String) The name of the Application group.
 	ApplicationGroupName string `pulumi:"applicationGroupName"`
 	// The name of the Application.
 	ApplicationName string `pulumi:"applicationName"`
-	// The ID of the cloud monitor group.
+	// (String) The ID of the cloud monitor group.
 	CmsGroupId string `pulumi:"cmsGroupId"`
-	// The Creation time of the resource.
+	// (String) The Creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
 	// The region ID of the deployment.
 	DeployRegionId string `pulumi:"deployRegionId"`
-	// Application group description information.
+	// (String) Application group description information.
 	Description string `pulumi:"description"`
-	// The ID of the Application Group. Its value is same as Queue Name.
+	// (String) The ID of the Application Group. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
-	// Label key.
+	// (String) Label key.
 	ImportTagKey string `pulumi:"importTagKey"`
-	// Label value.
+	// (String) Label value.
 	ImportTagValue string `pulumi:"importTagValue"`
-	// The Update time of the resource.
+	// (String) The Update time of the resource.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -48,25 +48,25 @@ type GetApplicationGroupsGroupInput interface {
 }
 
 type GetApplicationGroupsGroupArgs struct {
-	// The name of the Application group.
+	// (String) The name of the Application group.
 	ApplicationGroupName pulumi.StringInput `pulumi:"applicationGroupName"`
 	// The name of the Application.
 	ApplicationName pulumi.StringInput `pulumi:"applicationName"`
-	// The ID of the cloud monitor group.
+	// (String) The ID of the cloud monitor group.
 	CmsGroupId pulumi.StringInput `pulumi:"cmsGroupId"`
-	// The Creation time of the resource.
+	// (String) The Creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The region ID of the deployment.
 	DeployRegionId pulumi.StringInput `pulumi:"deployRegionId"`
-	// Application group description information.
+	// (String) Application group description information.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Application Group. Its value is same as Queue Name.
+	// (String) The ID of the Application Group. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Label key.
+	// (String) Label key.
 	ImportTagKey pulumi.StringInput `pulumi:"importTagKey"`
-	// Label value.
+	// (String) Label value.
 	ImportTagValue pulumi.StringInput `pulumi:"importTagValue"`
-	// The Update time of the resource.
+	// (String) The Update time of the resource.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -121,7 +121,7 @@ func (o GetApplicationGroupsGroupOutput) ToGetApplicationGroupsGroupOutputWithCo
 	return o
 }
 
-// The name of the Application group.
+// (String) The name of the Application group.
 func (o GetApplicationGroupsGroupOutput) ApplicationGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.ApplicationGroupName }).(pulumi.StringOutput)
 }
@@ -131,12 +131,12 @@ func (o GetApplicationGroupsGroupOutput) ApplicationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.ApplicationName }).(pulumi.StringOutput)
 }
 
-// The ID of the cloud monitor group.
+// (String) The ID of the cloud monitor group.
 func (o GetApplicationGroupsGroupOutput) CmsGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.CmsGroupId }).(pulumi.StringOutput)
 }
 
-// The Creation time of the resource.
+// (String) The Creation time of the resource.
 func (o GetApplicationGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -146,27 +146,27 @@ func (o GetApplicationGroupsGroupOutput) DeployRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.DeployRegionId }).(pulumi.StringOutput)
 }
 
-// Application group description information.
+// (String) Application group description information.
 func (o GetApplicationGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Application Group. Its value is same as Queue Name.
+// (String) The ID of the Application Group. Its value is same as Queue Name.
 func (o GetApplicationGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Label key.
+// (String) Label key.
 func (o GetApplicationGroupsGroupOutput) ImportTagKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.ImportTagKey }).(pulumi.StringOutput)
 }
 
-// Label value.
+// (String) Label value.
 func (o GetApplicationGroupsGroupOutput) ImportTagValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.ImportTagValue }).(pulumi.StringOutput)
 }
 
-// The Update time of the resource.
+// (String) The Update time of the resource.
 func (o GetApplicationGroupsGroupOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationGroupsGroup) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -192,19 +192,19 @@ func (o GetApplicationGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetApplic
 }
 
 type GetApplicationsApplication struct {
-	// The name of the application.
+	// (String) The name of the application.
 	ApplicationName string `pulumi:"applicationName"`
-	// The Created time of the application.
+	// (String) The Created time of the application.
 	CreateTime string `pulumi:"createTime"`
-	// Application group description information.
+	// (String) Application group description information.
 	Description string `pulumi:"description"`
-	// The ID of the Application. The value is formate as <application_name>.
+	// (String) The ID of the Application. The value is formate as `<application_name>`.
 	Id string `pulumi:"id"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The Updated time of the application.
+	// (String) The Updated time of the application.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -220,19 +220,19 @@ type GetApplicationsApplicationInput interface {
 }
 
 type GetApplicationsApplicationArgs struct {
-	// The name of the application.
+	// (String) The name of the application.
 	ApplicationName pulumi.StringInput `pulumi:"applicationName"`
-	// The Created time of the application.
+	// (String) The Created time of the application.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Application group description information.
+	// (String) Application group description information.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Application. The value is formate as <application_name>.
+	// (String) The ID of the Application. The value is formate as `<application_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The Updated time of the application.
+	// (String) The Updated time of the application.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -287,37 +287,37 @@ func (o GetApplicationsApplicationOutput) ToGetApplicationsApplicationOutputWith
 	return o
 }
 
-// The name of the application.
+// (String) The name of the application.
 func (o GetApplicationsApplicationOutput) ApplicationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.ApplicationName }).(pulumi.StringOutput)
 }
 
-// The Created time of the application.
+// (String) The Created time of the application.
 func (o GetApplicationsApplicationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Application group description information.
+// (String) Application group description information.
 func (o GetApplicationsApplicationOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Application. The value is formate as <application_name>.
+// (String) The ID of the Application. The value is formate as `<application_name>`.
 func (o GetApplicationsApplicationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetApplicationsApplicationOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// A mapping of tags to assign to the resource.
 func (o GetApplicationsApplicationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The Updated time of the application.
+// (String) The Updated time of the application.
 func (o GetApplicationsApplicationOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApplicationsApplication) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -343,49 +343,49 @@ func (o GetApplicationsApplicationArrayOutput) Index(i pulumi.IntInput) GetAppli
 }
 
 type GetExecutionsExecution struct {
-	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
 	Category string `pulumi:"category"`
-	// The counters of OOS Execution.
+	// (String) The counters of OOS Execution.
 	Counters string `pulumi:"counters"`
-	// The time when the execution was created.
+	// (String) The time when the execution was created.
 	CreateDate string `pulumi:"createDate"`
 	// The time when the execution was ended.
 	EndDate string `pulumi:"endDate"`
 	// The user who execute the template.
 	ExecutedBy string `pulumi:"executedBy"`
-	// ID of the OOS Executions.
+	// (String) ID of the OOS Executions.
 	ExecutionId string `pulumi:"executionId"`
-	// ID of the OOS Executions.
+	// (String) ID of the OOS Executions.
 	Id string `pulumi:"id"`
-	// Whether to include subtasks.
+	// (Bool) Whether to include subtasks.
 	IsParent bool `pulumi:"isParent"`
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode string `pulumi:"mode"`
-	// The outputs of OOS Executions.
+	// (String) The outputs of OOS Executions.
 	Outputs string `pulumi:"outputs"`
-	// The parameters required by the template.
+	// (String) The parameters required by the template.
 	Parameters string `pulumi:"parameters"`
 	// The id of parent OOS Execution.
 	ParentExecutionId string `pulumi:"parentExecutionId"`
 	// The role that executes the current template.
 	RamRole string `pulumi:"ramRole"`
-	// The time when the template was started.
+	// (String) The time when the template was started.
 	StartDate string `pulumi:"startDate"`
-	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
 	Status string `pulumi:"status"`
-	// The message of status.
+	// (String) The message of status.
 	StatusMessage string `pulumi:"statusMessage"`
-	// The reason of status.
+	// (String) The reason of status.
 	StatusReason string `pulumi:"statusReason"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The id of execution template.
+	// (String) The id of execution template.
 	TemplateId string `pulumi:"templateId"`
 	// The name of execution template.
 	TemplateName string `pulumi:"templateName"`
-	// The version of execution template.
+	// (String) The version of execution template.
 	TemplateVersion string `pulumi:"templateVersion"`
-	// The time when the template was updated.
+	// (String) The time when the template was updated.
 	UpdateDate string `pulumi:"updateDate"`
 }
 
@@ -401,49 +401,49 @@ type GetExecutionsExecutionInput interface {
 }
 
 type GetExecutionsExecutionArgs struct {
-	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+	// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The counters of OOS Execution.
+	// (String) The counters of OOS Execution.
 	Counters pulumi.StringInput `pulumi:"counters"`
-	// The time when the execution was created.
+	// (String) The time when the execution was created.
 	CreateDate pulumi.StringInput `pulumi:"createDate"`
 	// The time when the execution was ended.
 	EndDate pulumi.StringInput `pulumi:"endDate"`
 	// The user who execute the template.
 	ExecutedBy pulumi.StringInput `pulumi:"executedBy"`
-	// ID of the OOS Executions.
+	// (String) ID of the OOS Executions.
 	ExecutionId pulumi.StringInput `pulumi:"executionId"`
-	// ID of the OOS Executions.
+	// (String) ID of the OOS Executions.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to include subtasks.
+	// (Bool) Whether to include subtasks.
 	IsParent pulumi.BoolInput `pulumi:"isParent"`
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode pulumi.StringInput `pulumi:"mode"`
-	// The outputs of OOS Executions.
+	// (String) The outputs of OOS Executions.
 	Outputs pulumi.StringInput `pulumi:"outputs"`
-	// The parameters required by the template.
+	// (String) The parameters required by the template.
 	Parameters pulumi.StringInput `pulumi:"parameters"`
 	// The id of parent OOS Execution.
 	ParentExecutionId pulumi.StringInput `pulumi:"parentExecutionId"`
 	// The role that executes the current template.
 	RamRole pulumi.StringInput `pulumi:"ramRole"`
-	// The time when the template was started.
+	// (String) The time when the template was started.
 	StartDate pulumi.StringInput `pulumi:"startDate"`
-	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+	// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The message of status.
+	// (String) The message of status.
 	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
-	// The reason of status.
+	// (String) The reason of status.
 	StatusReason pulumi.StringInput `pulumi:"statusReason"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The id of execution template.
+	// (String) The id of execution template.
 	TemplateId pulumi.StringInput `pulumi:"templateId"`
 	// The name of execution template.
 	TemplateName pulumi.StringInput `pulumi:"templateName"`
-	// The version of execution template.
+	// (String) The version of execution template.
 	TemplateVersion pulumi.StringInput `pulumi:"templateVersion"`
-	// The time when the template was updated.
+	// (String) The time when the template was updated.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
 }
 
@@ -498,17 +498,17 @@ func (o GetExecutionsExecutionOutput) ToGetExecutionsExecutionOutputWithContext(
 	return o
 }
 
-// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
 func (o GetExecutionsExecutionOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The counters of OOS Execution.
+// (String) The counters of OOS Execution.
 func (o GetExecutionsExecutionOutput) Counters() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Counters }).(pulumi.StringOutput)
 }
 
-// The time when the execution was created.
+// (String) The time when the execution was created.
 func (o GetExecutionsExecutionOutput) CreateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.CreateDate }).(pulumi.StringOutput)
 }
@@ -523,32 +523,32 @@ func (o GetExecutionsExecutionOutput) ExecutedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.ExecutedBy }).(pulumi.StringOutput)
 }
 
-// ID of the OOS Executions.
+// (String) ID of the OOS Executions.
 func (o GetExecutionsExecutionOutput) ExecutionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.ExecutionId }).(pulumi.StringOutput)
 }
 
-// ID of the OOS Executions.
+// (String) ID of the OOS Executions.
 func (o GetExecutionsExecutionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to include subtasks.
+// (Bool) Whether to include subtasks.
 func (o GetExecutionsExecutionOutput) IsParent() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) bool { return v.IsParent }).(pulumi.BoolOutput)
 }
 
-// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
 func (o GetExecutionsExecutionOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Mode }).(pulumi.StringOutput)
 }
 
-// The outputs of OOS Executions.
+// (String) The outputs of OOS Executions.
 func (o GetExecutionsExecutionOutput) Outputs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Outputs }).(pulumi.StringOutput)
 }
 
-// The parameters required by the template.
+// (String) The parameters required by the template.
 func (o GetExecutionsExecutionOutput) Parameters() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Parameters }).(pulumi.StringOutput)
 }
@@ -563,22 +563,22 @@ func (o GetExecutionsExecutionOutput) RamRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.RamRole }).(pulumi.StringOutput)
 }
 
-// The time when the template was started.
+// (String) The time when the template was started.
 func (o GetExecutionsExecutionOutput) StartDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.StartDate }).(pulumi.StringOutput)
 }
 
-// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
 func (o GetExecutionsExecutionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The message of status.
+// (String) The message of status.
 func (o GetExecutionsExecutionOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The reason of status.
+// (String) The reason of status.
 func (o GetExecutionsExecutionOutput) StatusReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.StatusReason }).(pulumi.StringOutput)
 }
@@ -588,7 +588,7 @@ func (o GetExecutionsExecutionOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The id of execution template.
+// (String) The id of execution template.
 func (o GetExecutionsExecutionOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.TemplateId }).(pulumi.StringOutput)
 }
@@ -598,12 +598,12 @@ func (o GetExecutionsExecutionOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.TemplateName }).(pulumi.StringOutput)
 }
 
-// The version of execution template.
+// (String) The version of execution template.
 func (o GetExecutionsExecutionOutput) TemplateVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.TemplateVersion }).(pulumi.StringOutput)
 }
 
-// The time when the template was updated.
+// (String) The time when the template was updated.
 func (o GetExecutionsExecutionOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExecutionsExecution) string { return v.UpdateDate }).(pulumi.StringOutput)
 }
@@ -628,36 +628,151 @@ func (o GetExecutionsExecutionArrayOutput) Index(i pulumi.IntInput) GetExecution
 	}).(GetExecutionsExecutionOutput)
 }
 
+type GetInventoriesFilter struct {
+	// The property name of the component, for example `ACS:InstanceInformation.InstanceId`.
+	Name string `pulumi:"name"`
+	// The comparison operator for the component property query value. Valid values: `Equal`, `NotEqual`, `BeginWith`, `LessThan` and `GreaterThan`.
+	Operator string `pulumi:"operator"`
+	// The list of component property query values.
+	Values []string `pulumi:"values"`
+}
+
+// GetInventoriesFilterInput is an input type that accepts GetInventoriesFilterArgs and GetInventoriesFilterOutput values.
+// You can construct a concrete instance of `GetInventoriesFilterInput` via:
+//
+//	GetInventoriesFilterArgs{...}
+type GetInventoriesFilterInput interface {
+	pulumi.Input
+
+	ToGetInventoriesFilterOutput() GetInventoriesFilterOutput
+	ToGetInventoriesFilterOutputWithContext(context.Context) GetInventoriesFilterOutput
+}
+
+type GetInventoriesFilterArgs struct {
+	// The property name of the component, for example `ACS:InstanceInformation.InstanceId`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The comparison operator for the component property query value. Valid values: `Equal`, `NotEqual`, `BeginWith`, `LessThan` and `GreaterThan`.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The list of component property query values.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetInventoriesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInventoriesFilter)(nil)).Elem()
+}
+
+func (i GetInventoriesFilterArgs) ToGetInventoriesFilterOutput() GetInventoriesFilterOutput {
+	return i.ToGetInventoriesFilterOutputWithContext(context.Background())
+}
+
+func (i GetInventoriesFilterArgs) ToGetInventoriesFilterOutputWithContext(ctx context.Context) GetInventoriesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInventoriesFilterOutput)
+}
+
+// GetInventoriesFilterArrayInput is an input type that accepts GetInventoriesFilterArray and GetInventoriesFilterArrayOutput values.
+// You can construct a concrete instance of `GetInventoriesFilterArrayInput` via:
+//
+//	GetInventoriesFilterArray{ GetInventoriesFilterArgs{...} }
+type GetInventoriesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetInventoriesFilterArrayOutput() GetInventoriesFilterArrayOutput
+	ToGetInventoriesFilterArrayOutputWithContext(context.Context) GetInventoriesFilterArrayOutput
+}
+
+type GetInventoriesFilterArray []GetInventoriesFilterInput
+
+func (GetInventoriesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInventoriesFilter)(nil)).Elem()
+}
+
+func (i GetInventoriesFilterArray) ToGetInventoriesFilterArrayOutput() GetInventoriesFilterArrayOutput {
+	return i.ToGetInventoriesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetInventoriesFilterArray) ToGetInventoriesFilterArrayOutputWithContext(ctx context.Context) GetInventoriesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInventoriesFilterArrayOutput)
+}
+
+type GetInventoriesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetInventoriesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInventoriesFilter)(nil)).Elem()
+}
+
+func (o GetInventoriesFilterOutput) ToGetInventoriesFilterOutput() GetInventoriesFilterOutput {
+	return o
+}
+
+func (o GetInventoriesFilterOutput) ToGetInventoriesFilterOutputWithContext(ctx context.Context) GetInventoriesFilterOutput {
+	return o
+}
+
+// The property name of the component, for example `ACS:InstanceInformation.InstanceId`.
+func (o GetInventoriesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInventoriesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The comparison operator for the component property query value. Valid values: `Equal`, `NotEqual`, `BeginWith`, `LessThan` and `GreaterThan`.
+func (o GetInventoriesFilterOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInventoriesFilter) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The list of component property query values.
+func (o GetInventoriesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInventoriesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetInventoriesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInventoriesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInventoriesFilter)(nil)).Elem()
+}
+
+func (o GetInventoriesFilterArrayOutput) ToGetInventoriesFilterArrayOutput() GetInventoriesFilterArrayOutput {
+	return o
+}
+
+func (o GetInventoriesFilterArrayOutput) ToGetInventoriesFilterArrayOutputWithContext(ctx context.Context) GetInventoriesFilterArrayOutput {
+	return o
+}
+
+func (o GetInventoriesFilterArrayOutput) Index(i pulumi.IntInput) GetInventoriesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInventoriesFilter {
+		return vs[0].([]GetInventoriesFilter)[vs[1].(int)]
+	}).(GetInventoriesFilterOutput)
+}
+
 type GetParametersParameter struct {
-	// The constraints of the common parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+	// (String) The constraints of the common parameter.
 	Constraints string `pulumi:"constraints"`
-	// The time when the common parameter was created.
+	// (String) The time when the common parameter was created.
 	CreateTime string `pulumi:"createTime"`
-	// The user who created the common parameter.
+	// (String) The user who created the common parameter.
 	CreatedBy string `pulumi:"createdBy"`
-	// The description of the common parameter.
+	// (String) The description of the common parameter.
 	Description string `pulumi:"description"`
-	// The ID of the Parameter. Its value is same as `parameterName`.
+	// (String) The ID of the Parameter. Its value is same as `parameterName`.
 	Id string `pulumi:"id"`
-	// The ID of the common parameter.
+	// (String) The ID of the common parameter.
 	ParameterId string `pulumi:"parameterId"`
 	// The name of the common parameter. You can enter a keyword to query parameter names in fuzzy match mode.
 	ParameterName string `pulumi:"parameterName"`
-	// The version number of the common parameter.
+	// (Int) The version number of the common parameter.
 	ParameterVersion int `pulumi:"parameterVersion"`
 	// The ID of the Resource Group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The share type of the common parameter.
+	// (String) The share type of the common parameter.
 	ShareType string `pulumi:"shareType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The data type of the common parameter. Valid values: `String`, `StringList`.
 	Type string `pulumi:"type"`
-	// The user who updated the common parameter.
+	// (String) The user who updated the common parameter.
 	UpdatedBy string `pulumi:"updatedBy"`
-	// The time when the common parameter was updated.
+	// (String) The time when the common parameter was updated.
 	UpdatedDate string `pulumi:"updatedDate"`
-	// (Available since v1.231.0) The value of the common parameter. **Note:** `value` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.231.0) The value of the common parameter.
 	Value string `pulumi:"value"`
 }
 
@@ -673,35 +788,35 @@ type GetParametersParameterInput interface {
 }
 
 type GetParametersParameterArgs struct {
-	// The constraints of the common parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+	// (String) The constraints of the common parameter.
 	Constraints pulumi.StringInput `pulumi:"constraints"`
-	// The time when the common parameter was created.
+	// (String) The time when the common parameter was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The user who created the common parameter.
+	// (String) The user who created the common parameter.
 	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
-	// The description of the common parameter.
+	// (String) The description of the common parameter.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Parameter. Its value is same as `parameterName`.
+	// (String) The ID of the Parameter. Its value is same as `parameterName`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the common parameter.
+	// (String) The ID of the common parameter.
 	ParameterId pulumi.StringInput `pulumi:"parameterId"`
 	// The name of the common parameter. You can enter a keyword to query parameter names in fuzzy match mode.
 	ParameterName pulumi.StringInput `pulumi:"parameterName"`
-	// The version number of the common parameter.
+	// (Int) The version number of the common parameter.
 	ParameterVersion pulumi.IntInput `pulumi:"parameterVersion"`
 	// The ID of the Resource Group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The share type of the common parameter.
+	// (String) The share type of the common parameter.
 	ShareType pulumi.StringInput `pulumi:"shareType"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The data type of the common parameter. Valid values: `String`, `StringList`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The user who updated the common parameter.
+	// (String) The user who updated the common parameter.
 	UpdatedBy pulumi.StringInput `pulumi:"updatedBy"`
-	// The time when the common parameter was updated.
+	// (String) The time when the common parameter was updated.
 	UpdatedDate pulumi.StringInput `pulumi:"updatedDate"`
-	// (Available since v1.231.0) The value of the common parameter. **Note:** `value` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.231.0) The value of the common parameter.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -756,32 +871,32 @@ func (o GetParametersParameterOutput) ToGetParametersParameterOutputWithContext(
 	return o
 }
 
-// The constraints of the common parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+// (String) The constraints of the common parameter.
 func (o GetParametersParameterOutput) Constraints() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.Constraints }).(pulumi.StringOutput)
 }
 
-// The time when the common parameter was created.
+// (String) The time when the common parameter was created.
 func (o GetParametersParameterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The user who created the common parameter.
+// (String) The user who created the common parameter.
 func (o GetParametersParameterOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// The description of the common parameter.
+// (String) The description of the common parameter.
 func (o GetParametersParameterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Parameter. Its value is same as `parameterName`.
+// (String) The ID of the Parameter. Its value is same as `parameterName`.
 func (o GetParametersParameterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the common parameter.
+// (String) The ID of the common parameter.
 func (o GetParametersParameterOutput) ParameterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.ParameterId }).(pulumi.StringOutput)
 }
@@ -791,7 +906,7 @@ func (o GetParametersParameterOutput) ParameterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.ParameterName }).(pulumi.StringOutput)
 }
 
-// The version number of the common parameter.
+// (Int) The version number of the common parameter.
 func (o GetParametersParameterOutput) ParameterVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v GetParametersParameter) int { return v.ParameterVersion }).(pulumi.IntOutput)
 }
@@ -801,7 +916,7 @@ func (o GetParametersParameterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The share type of the common parameter.
+// (String) The share type of the common parameter.
 func (o GetParametersParameterOutput) ShareType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.ShareType }).(pulumi.StringOutput)
 }
@@ -816,17 +931,17 @@ func (o GetParametersParameterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The user who updated the common parameter.
+// (String) The user who updated the common parameter.
 func (o GetParametersParameterOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// The time when the common parameter was updated.
+// (String) The time when the common parameter was updated.
 func (o GetParametersParameterOutput) UpdatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.UpdatedDate }).(pulumi.StringOutput)
 }
 
-// (Available since v1.231.0) The value of the common parameter. **Note:** `value` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.231.0) The value of the common parameter.
 func (o GetParametersParameterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetParametersParameter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -852,29 +967,29 @@ func (o GetParametersParameterArrayOutput) Index(i pulumi.IntInput) GetParameter
 }
 
 type GetPatchBaselinesBaseline struct {
-	// Accept the rules.
+	// (String) Accept the rules.
 	ApprovalRules string `pulumi:"approvalRules"`
-	// The create time of patch baselines.
+	// (String) The create time of patch baselines.
 	CreateTime string `pulumi:"createTime"`
-	// The user who created the patch baselines.
+	// (String) The user who created the patch baselines.
 	CreatedBy string `pulumi:"createdBy"`
-	// Patches baseline description information.
+	// (String) Patches baseline description information.
 	Description string `pulumi:"description"`
-	// The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
+	// (String) The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
 	Id string `pulumi:"id"`
-	// Whether it is the default patch baseline.
+	// (Bool) Whether it is the default patch baseline.
 	IsDefault bool `pulumi:"isDefault"`
-	// Operating system type.
+	// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
 	OperationSystem string `pulumi:"operationSystem"`
-	// Patch baseline ID.
+	// (String) Patch baseline ID.
 	PatchBaselineId string `pulumi:"patchBaselineId"`
-	// The name of the patch baseline.
+	// (String) The name of the patch baseline.
 	PatchBaselineName string `pulumi:"patchBaselineName"`
-	// Patch baseline sharing type.
+	// Patch baseline sharing type. Valid values: `Private`, `Public`.
 	ShareType string `pulumi:"shareType"`
-	// The user who updated the patch baselines.
+	// (String) The user who updated the patch baselines.
 	UpdatedBy string `pulumi:"updatedBy"`
-	// The update time of patch baselines.
+	// (String) The update time of patch baselines.
 	UpdatedDate string `pulumi:"updatedDate"`
 }
 
@@ -890,29 +1005,29 @@ type GetPatchBaselinesBaselineInput interface {
 }
 
 type GetPatchBaselinesBaselineArgs struct {
-	// Accept the rules.
+	// (String) Accept the rules.
 	ApprovalRules pulumi.StringInput `pulumi:"approvalRules"`
-	// The create time of patch baselines.
+	// (String) The create time of patch baselines.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The user who created the patch baselines.
+	// (String) The user who created the patch baselines.
 	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
-	// Patches baseline description information.
+	// (String) Patches baseline description information.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
+	// (String) The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether it is the default patch baseline.
+	// (Bool) Whether it is the default patch baseline.
 	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
-	// Operating system type.
+	// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
 	OperationSystem pulumi.StringInput `pulumi:"operationSystem"`
-	// Patch baseline ID.
+	// (String) Patch baseline ID.
 	PatchBaselineId pulumi.StringInput `pulumi:"patchBaselineId"`
-	// The name of the patch baseline.
+	// (String) The name of the patch baseline.
 	PatchBaselineName pulumi.StringInput `pulumi:"patchBaselineName"`
-	// Patch baseline sharing type.
+	// Patch baseline sharing type. Valid values: `Private`, `Public`.
 	ShareType pulumi.StringInput `pulumi:"shareType"`
-	// The user who updated the patch baselines.
+	// (String) The user who updated the patch baselines.
 	UpdatedBy pulumi.StringInput `pulumi:"updatedBy"`
-	// The update time of patch baselines.
+	// (String) The update time of patch baselines.
 	UpdatedDate pulumi.StringInput `pulumi:"updatedDate"`
 }
 
@@ -967,62 +1082,62 @@ func (o GetPatchBaselinesBaselineOutput) ToGetPatchBaselinesBaselineOutputWithCo
 	return o
 }
 
-// Accept the rules.
+// (String) Accept the rules.
 func (o GetPatchBaselinesBaselineOutput) ApprovalRules() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.ApprovalRules }).(pulumi.StringOutput)
 }
 
-// The create time of patch baselines.
+// (String) The create time of patch baselines.
 func (o GetPatchBaselinesBaselineOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The user who created the patch baselines.
+// (String) The user who created the patch baselines.
 func (o GetPatchBaselinesBaselineOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// Patches baseline description information.
+// (String) Patches baseline description information.
 func (o GetPatchBaselinesBaselineOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
+// (String) The ID of the Patch Baseline. Its value is same as `patchBaselineName`.
 func (o GetPatchBaselinesBaselineOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether it is the default patch baseline.
+// (Bool) Whether it is the default patch baseline.
 func (o GetPatchBaselinesBaselineOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
 
-// Operating system type.
+// Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
 func (o GetPatchBaselinesBaselineOutput) OperationSystem() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.OperationSystem }).(pulumi.StringOutput)
 }
 
-// Patch baseline ID.
+// (String) Patch baseline ID.
 func (o GetPatchBaselinesBaselineOutput) PatchBaselineId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.PatchBaselineId }).(pulumi.StringOutput)
 }
 
-// The name of the patch baseline.
+// (String) The name of the patch baseline.
 func (o GetPatchBaselinesBaselineOutput) PatchBaselineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.PatchBaselineName }).(pulumi.StringOutput)
 }
 
-// Patch baseline sharing type.
+// Patch baseline sharing type. Valid values: `Private`, `Public`.
 func (o GetPatchBaselinesBaselineOutput) ShareType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.ShareType }).(pulumi.StringOutput)
 }
 
-// The user who updated the patch baselines.
+// (String) The user who updated the patch baselines.
 func (o GetPatchBaselinesBaselineOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// The update time of patch baselines.
+// (String) The update time of patch baselines.
 func (o GetPatchBaselinesBaselineOutput) UpdatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPatchBaselinesBaseline) string { return v.UpdatedDate }).(pulumi.StringOutput)
 }
@@ -1048,37 +1163,37 @@ func (o GetPatchBaselinesBaselineArrayOutput) Index(i pulumi.IntInput) GetPatchB
 }
 
 type GetSecretParametersParameter struct {
-	// The constraints of the encryption parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+	// (String) The constraints of the encryption parameter.
 	Constraints string `pulumi:"constraints"`
-	// The time when the encryption parameter was created.
+	// (String) The time when the encryption parameter was created.
 	CreateTime string `pulumi:"createTime"`
-	// The user who created the encryption parameter.
+	// (String) The user who created the encryption parameter.
 	CreatedBy string `pulumi:"createdBy"`
-	// The description of the encryption parameter.
+	// (String) The description of the encryption parameter.
 	Description string `pulumi:"description"`
-	// The ID of the Secret Parameter.
+	// (String) The ID of the Secret Parameter.
 	Id string `pulumi:"id"`
-	// The ID of the key of Key Management Service (KMS) that is used for encryption.
+	// (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
 	KeyId string `pulumi:"keyId"`
-	// The version number of the encryption parameter.
+	// (Int) The version number of the encryption parameter.
 	ParameterVersion int `pulumi:"parameterVersion"`
 	// The ID of the Resource Group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The ID of the encryption parameter.
+	// (String) The ID of the encryption parameter.
 	SecretParameterId string `pulumi:"secretParameterId"`
 	// The name of the Secret Parameter.
 	SecretParameterName string `pulumi:"secretParameterName"`
-	// The share type of the encryption parameter.
+	// (String) The share type of the encryption parameter.
 	ShareType string `pulumi:"shareType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of the parameter.
+	// (String) The type of the parameter.
 	Type string `pulumi:"type"`
-	// The user who updated the encryption parameter.
+	// (String) The user who updated the encryption parameter.
 	UpdatedBy string `pulumi:"updatedBy"`
-	// The time when the encryption parameter was updated.
+	// (String) The time when the encryption parameter was updated.
 	UpdatedDate string `pulumi:"updatedDate"`
-	// (Available since v1.231.0) The value of the encryption parameter. **Note:** `value` takes effect only if `withDecryption` is set to `true`.
+	// (String, Available since v1.231.0) The value of the encryption parameter.
 	Value string `pulumi:"value"`
 }
 
@@ -1094,37 +1209,37 @@ type GetSecretParametersParameterInput interface {
 }
 
 type GetSecretParametersParameterArgs struct {
-	// The constraints of the encryption parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+	// (String) The constraints of the encryption parameter.
 	Constraints pulumi.StringInput `pulumi:"constraints"`
-	// The time when the encryption parameter was created.
+	// (String) The time when the encryption parameter was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The user who created the encryption parameter.
+	// (String) The user who created the encryption parameter.
 	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
-	// The description of the encryption parameter.
+	// (String) The description of the encryption parameter.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Secret Parameter.
+	// (String) The ID of the Secret Parameter.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the key of Key Management Service (KMS) that is used for encryption.
+	// (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
 	KeyId pulumi.StringInput `pulumi:"keyId"`
-	// The version number of the encryption parameter.
+	// (Int) The version number of the encryption parameter.
 	ParameterVersion pulumi.IntInput `pulumi:"parameterVersion"`
 	// The ID of the Resource Group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The ID of the encryption parameter.
+	// (String) The ID of the encryption parameter.
 	SecretParameterId pulumi.StringInput `pulumi:"secretParameterId"`
 	// The name of the Secret Parameter.
 	SecretParameterName pulumi.StringInput `pulumi:"secretParameterName"`
-	// The share type of the encryption parameter.
+	// (String) The share type of the encryption parameter.
 	ShareType pulumi.StringInput `pulumi:"shareType"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The type of the parameter.
+	// (String) The type of the parameter.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The user who updated the encryption parameter.
+	// (String) The user who updated the encryption parameter.
 	UpdatedBy pulumi.StringInput `pulumi:"updatedBy"`
-	// The time when the encryption parameter was updated.
+	// (String) The time when the encryption parameter was updated.
 	UpdatedDate pulumi.StringInput `pulumi:"updatedDate"`
-	// (Available since v1.231.0) The value of the encryption parameter. **Note:** `value` takes effect only if `withDecryption` is set to `true`.
+	// (String, Available since v1.231.0) The value of the encryption parameter.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -1179,37 +1294,37 @@ func (o GetSecretParametersParameterOutput) ToGetSecretParametersParameterOutput
 	return o
 }
 
-// The constraints of the encryption parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+// (String) The constraints of the encryption parameter.
 func (o GetSecretParametersParameterOutput) Constraints() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.Constraints }).(pulumi.StringOutput)
 }
 
-// The time when the encryption parameter was created.
+// (String) The time when the encryption parameter was created.
 func (o GetSecretParametersParameterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The user who created the encryption parameter.
+// (String) The user who created the encryption parameter.
 func (o GetSecretParametersParameterOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// The description of the encryption parameter.
+// (String) The description of the encryption parameter.
 func (o GetSecretParametersParameterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Secret Parameter.
+// (String) The ID of the Secret Parameter.
 func (o GetSecretParametersParameterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the key of Key Management Service (KMS) that is used for encryption.
+// (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
 func (o GetSecretParametersParameterOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.KeyId }).(pulumi.StringOutput)
 }
 
-// The version number of the encryption parameter.
+// (Int) The version number of the encryption parameter.
 func (o GetSecretParametersParameterOutput) ParameterVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) int { return v.ParameterVersion }).(pulumi.IntOutput)
 }
@@ -1219,7 +1334,7 @@ func (o GetSecretParametersParameterOutput) ResourceGroupId() pulumi.StringOutpu
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the encryption parameter.
+// (String) The ID of the encryption parameter.
 func (o GetSecretParametersParameterOutput) SecretParameterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.SecretParameterId }).(pulumi.StringOutput)
 }
@@ -1229,7 +1344,7 @@ func (o GetSecretParametersParameterOutput) SecretParameterName() pulumi.StringO
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.SecretParameterName }).(pulumi.StringOutput)
 }
 
-// The share type of the encryption parameter.
+// (String) The share type of the encryption parameter.
 func (o GetSecretParametersParameterOutput) ShareType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.ShareType }).(pulumi.StringOutput)
 }
@@ -1239,22 +1354,22 @@ func (o GetSecretParametersParameterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The type of the parameter.
+// (String) The type of the parameter.
 func (o GetSecretParametersParameterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The user who updated the encryption parameter.
+// (String) The user who updated the encryption parameter.
 func (o GetSecretParametersParameterOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// The time when the encryption parameter was updated.
+// (String) The time when the encryption parameter was updated.
 func (o GetSecretParametersParameterOutput) UpdatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.UpdatedDate }).(pulumi.StringOutput)
 }
 
-// (Available since v1.231.0) The value of the encryption parameter. **Note:** `value` takes effect only if `withDecryption` is set to `true`.
+// (String, Available since v1.231.0) The value of the encryption parameter.
 func (o GetSecretParametersParameterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecretParametersParameter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -1280,35 +1395,35 @@ func (o GetSecretParametersParameterArrayOutput) Index(i pulumi.IntInput) GetSec
 }
 
 type GetStateConfigurationsConfiguration struct {
-	// The configuration mode.
+	// (String) The configuration mode.
 	ConfigureMode string `pulumi:"configureMode"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime string `pulumi:"createTime"`
-	// The description.
+	// (String) The description.
 	Description string `pulumi:"description"`
-	// The ID of the State Configuration.
+	// (String) The ID of the State Configuration.
 	Id string `pulumi:"id"`
-	// The parameters.
+	// (String) The parameters.
 	Parameters string `pulumi:"parameters"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The schedule expression.
+	// (String) The schedule expression.
 	ScheduleExpression string `pulumi:"scheduleExpression"`
-	// The schedule type.
+	// (String) The schedule type.
 	ScheduleType string `pulumi:"scheduleType"`
-	// The ID of the final state configuration.
+	// (String) The ID of the final state configuration.
 	StateConfigurationId string `pulumi:"stateConfigurationId"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The target resource.
+	// (String) The target resource.
 	Targets string `pulumi:"targets"`
-	// The ID of the template.
+	// (String) The ID of the template.
 	TemplateId string `pulumi:"templateId"`
-	// The name of the template.
+	// (String) The name of the template.
 	TemplateName string `pulumi:"templateName"`
-	// The version of the template.
+	// (String) The version of the template.
 	TemplateVersion string `pulumi:"templateVersion"`
-	// The time when the configuration is updated.
+	// (String) The time when the configuration is updated.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -1324,35 +1439,35 @@ type GetStateConfigurationsConfigurationInput interface {
 }
 
 type GetStateConfigurationsConfigurationArgs struct {
-	// The configuration mode.
+	// (String) The configuration mode.
 	ConfigureMode pulumi.StringInput `pulumi:"configureMode"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description.
+	// (String) The description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the State Configuration.
+	// (String) The ID of the State Configuration.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The parameters.
+	// (String) The parameters.
 	Parameters pulumi.StringInput `pulumi:"parameters"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The schedule expression.
+	// (String) The schedule expression.
 	ScheduleExpression pulumi.StringInput `pulumi:"scheduleExpression"`
-	// The schedule type.
+	// (String) The schedule type.
 	ScheduleType pulumi.StringInput `pulumi:"scheduleType"`
-	// The ID of the final state configuration.
+	// (String) The ID of the final state configuration.
 	StateConfigurationId pulumi.StringInput `pulumi:"stateConfigurationId"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The target resource.
+	// (String) The target resource.
 	Targets pulumi.StringInput `pulumi:"targets"`
-	// The ID of the template.
+	// (String) The ID of the template.
 	TemplateId pulumi.StringInput `pulumi:"templateId"`
-	// The name of the template.
+	// (String) The name of the template.
 	TemplateName pulumi.StringInput `pulumi:"templateName"`
-	// The version of the template.
+	// (String) The version of the template.
 	TemplateVersion pulumi.StringInput `pulumi:"templateVersion"`
-	// The time when the configuration is updated.
+	// (String) The time when the configuration is updated.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -1407,27 +1522,27 @@ func (o GetStateConfigurationsConfigurationOutput) ToGetStateConfigurationsConfi
 	return o
 }
 
-// The configuration mode.
+// (String) The configuration mode.
 func (o GetStateConfigurationsConfigurationOutput) ConfigureMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.ConfigureMode }).(pulumi.StringOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o GetStateConfigurationsConfigurationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description.
+// (String) The description.
 func (o GetStateConfigurationsConfigurationOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the State Configuration.
+// (String) The ID of the State Configuration.
 func (o GetStateConfigurationsConfigurationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The parameters.
+// (String) The parameters.
 func (o GetStateConfigurationsConfigurationOutput) Parameters() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.Parameters }).(pulumi.StringOutput)
 }
@@ -1437,17 +1552,17 @@ func (o GetStateConfigurationsConfigurationOutput) ResourceGroupId() pulumi.Stri
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The schedule expression.
+// (String) The schedule expression.
 func (o GetStateConfigurationsConfigurationOutput) ScheduleExpression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.ScheduleExpression }).(pulumi.StringOutput)
 }
 
-// The schedule type.
+// (String) The schedule type.
 func (o GetStateConfigurationsConfigurationOutput) ScheduleType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.ScheduleType }).(pulumi.StringOutput)
 }
 
-// The ID of the final state configuration.
+// (String) The ID of the final state configuration.
 func (o GetStateConfigurationsConfigurationOutput) StateConfigurationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.StateConfigurationId }).(pulumi.StringOutput)
 }
@@ -1457,27 +1572,27 @@ func (o GetStateConfigurationsConfigurationOutput) Tags() pulumi.StringMapOutput
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The target resource.
+// (String) The target resource.
 func (o GetStateConfigurationsConfigurationOutput) Targets() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.Targets }).(pulumi.StringOutput)
 }
 
-// The ID of the template.
+// (String) The ID of the template.
 func (o GetStateConfigurationsConfigurationOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.TemplateId }).(pulumi.StringOutput)
 }
 
-// The name of the template.
+// (String) The name of the template.
 func (o GetStateConfigurationsConfigurationOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.TemplateName }).(pulumi.StringOutput)
 }
 
-// The version of the template.
+// (String) The version of the template.
 func (o GetStateConfigurationsConfigurationOutput) TemplateVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.TemplateVersion }).(pulumi.StringOutput)
 }
 
-// The time when the configuration is updated.
+// (String) The time when the configuration is updated.
 func (o GetStateConfigurationsConfigurationOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStateConfigurationsConfiguration) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -1503,17 +1618,23 @@ func (o GetStateConfigurationsConfigurationArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetTemplatesTemplate struct {
-	// The category of template.
+	// The category of template. Supported values:
+	// - `TimerTrigger`: Timer trigger template.
+	// - `EventTrigger`: Event trigger template.
+	// - `AlarmTrigger`: Alarm trigger template.
+	// - `Other`: Other template.
+	//
+	// > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
 	Category string `pulumi:"category"`
 	// The creator of the template.
 	CreatedBy string `pulumi:"createdBy"`
 	// The template whose creation time is less than or equal to the specified time. The format is: YYYY-MM-DDThh:mm::ssZ.
 	CreatedDate string `pulumi:"createdDate"`
-	// Description of the OOS Template.
+	// (String) Description of the OOS Template.
 	Description string `pulumi:"description"`
 	// Is it triggered successfully.
 	HasTrigger bool `pulumi:"hasTrigger"`
-	// ID of the OOS Template. The value is same as template_name.
+	// (String) ID of the OOS Template. The value is same as `templateName`.
 	Id string `pulumi:"id"`
 	// The sharing type of the template. Valid values: `Private`, `Public`.
 	ShareType string `pulumi:"shareType"`
@@ -1521,17 +1642,20 @@ type GetTemplatesTemplate struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The format of the template. Valid values: `JSON`, `YAML`.
 	TemplateFormat string `pulumi:"templateFormat"`
-	// ID of the OOS Template resource.
+	// (String) ID of the OOS Template resource.
 	TemplateId string `pulumi:"templateId"`
-	// Name of the OOS Template.
+	// (String) Name of the OOS Template.
 	TemplateName string `pulumi:"templateName"`
-	// The type of OOS Template.
+	// The type of OOS template. Supported values:
+	// - `Automation`: Automation template.
+	// - `State`: Configuration list (State) template.
+	// - `Package`: Package template.
 	TemplateType string `pulumi:"templateType"`
-	// Version of the OOS Template.
+	// (String) Version of the OOS Template.
 	TemplateVersion string `pulumi:"templateVersion"`
-	// The user who updated the template.
+	// (String) The user who updated the template.
 	UpdatedBy string `pulumi:"updatedBy"`
-	// The time when the template was updated.
+	// (String) The time when the template was updated.
 	UpdatedDate string `pulumi:"updatedDate"`
 }
 
@@ -1547,17 +1671,23 @@ type GetTemplatesTemplateInput interface {
 }
 
 type GetTemplatesTemplateArgs struct {
-	// The category of template.
+	// The category of template. Supported values:
+	// - `TimerTrigger`: Timer trigger template.
+	// - `EventTrigger`: Event trigger template.
+	// - `AlarmTrigger`: Alarm trigger template.
+	// - `Other`: Other template.
+	//
+	// > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
 	Category pulumi.StringInput `pulumi:"category"`
 	// The creator of the template.
 	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
 	// The template whose creation time is less than or equal to the specified time. The format is: YYYY-MM-DDThh:mm::ssZ.
 	CreatedDate pulumi.StringInput `pulumi:"createdDate"`
-	// Description of the OOS Template.
+	// (String) Description of the OOS Template.
 	Description pulumi.StringInput `pulumi:"description"`
 	// Is it triggered successfully.
 	HasTrigger pulumi.BoolInput `pulumi:"hasTrigger"`
-	// ID of the OOS Template. The value is same as template_name.
+	// (String) ID of the OOS Template. The value is same as `templateName`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The sharing type of the template. Valid values: `Private`, `Public`.
 	ShareType pulumi.StringInput `pulumi:"shareType"`
@@ -1565,17 +1695,20 @@ type GetTemplatesTemplateArgs struct {
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The format of the template. Valid values: `JSON`, `YAML`.
 	TemplateFormat pulumi.StringInput `pulumi:"templateFormat"`
-	// ID of the OOS Template resource.
+	// (String) ID of the OOS Template resource.
 	TemplateId pulumi.StringInput `pulumi:"templateId"`
-	// Name of the OOS Template.
+	// (String) Name of the OOS Template.
 	TemplateName pulumi.StringInput `pulumi:"templateName"`
-	// The type of OOS Template.
+	// The type of OOS template. Supported values:
+	// - `Automation`: Automation template.
+	// - `State`: Configuration list (State) template.
+	// - `Package`: Package template.
 	TemplateType pulumi.StringInput `pulumi:"templateType"`
-	// Version of the OOS Template.
+	// (String) Version of the OOS Template.
 	TemplateVersion pulumi.StringInput `pulumi:"templateVersion"`
-	// The user who updated the template.
+	// (String) The user who updated the template.
 	UpdatedBy pulumi.StringInput `pulumi:"updatedBy"`
-	// The time when the template was updated.
+	// (String) The time when the template was updated.
 	UpdatedDate pulumi.StringInput `pulumi:"updatedDate"`
 }
 
@@ -1630,7 +1763,13 @@ func (o GetTemplatesTemplateOutput) ToGetTemplatesTemplateOutputWithContext(ctx 
 	return o
 }
 
-// The category of template.
+// The category of template. Supported values:
+// - `TimerTrigger`: Timer trigger template.
+// - `EventTrigger`: Event trigger template.
+// - `AlarmTrigger`: Alarm trigger template.
+// - `Other`: Other template.
+//
+// > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
 func (o GetTemplatesTemplateOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.Category }).(pulumi.StringOutput)
 }
@@ -1645,7 +1784,7 @@ func (o GetTemplatesTemplateOutput) CreatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.CreatedDate }).(pulumi.StringOutput)
 }
 
-// Description of the OOS Template.
+// (String) Description of the OOS Template.
 func (o GetTemplatesTemplateOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -1655,7 +1794,7 @@ func (o GetTemplatesTemplateOutput) HasTrigger() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) bool { return v.HasTrigger }).(pulumi.BoolOutput)
 }
 
-// ID of the OOS Template. The value is same as template_name.
+// (String) ID of the OOS Template. The value is same as `templateName`.
 func (o GetTemplatesTemplateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1675,32 +1814,35 @@ func (o GetTemplatesTemplateOutput) TemplateFormat() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateFormat }).(pulumi.StringOutput)
 }
 
-// ID of the OOS Template resource.
+// (String) ID of the OOS Template resource.
 func (o GetTemplatesTemplateOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateId }).(pulumi.StringOutput)
 }
 
-// Name of the OOS Template.
+// (String) Name of the OOS Template.
 func (o GetTemplatesTemplateOutput) TemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateName }).(pulumi.StringOutput)
 }
 
-// The type of OOS Template.
+// The type of OOS template. Supported values:
+// - `Automation`: Automation template.
+// - `State`: Configuration list (State) template.
+// - `Package`: Package template.
 func (o GetTemplatesTemplateOutput) TemplateType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateType }).(pulumi.StringOutput)
 }
 
-// Version of the OOS Template.
+// (String) Version of the OOS Template.
 func (o GetTemplatesTemplateOutput) TemplateVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.TemplateVersion }).(pulumi.StringOutput)
 }
 
-// The user who updated the template.
+// (String) The user who updated the template.
 func (o GetTemplatesTemplateOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// The time when the template was updated.
+// (String) The time when the template was updated.
 func (o GetTemplatesTemplateOutput) UpdatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTemplatesTemplate) string { return v.UpdatedDate }).(pulumi.StringOutput)
 }
@@ -1732,6 +1874,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationsApplicationArrayInput)(nil)).Elem(), GetApplicationsApplicationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExecutionsExecutionInput)(nil)).Elem(), GetExecutionsExecutionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExecutionsExecutionArrayInput)(nil)).Elem(), GetExecutionsExecutionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInventoriesFilterInput)(nil)).Elem(), GetInventoriesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInventoriesFilterArrayInput)(nil)).Elem(), GetInventoriesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetParametersParameterInput)(nil)).Elem(), GetParametersParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetParametersParameterArrayInput)(nil)).Elem(), GetParametersParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPatchBaselinesBaselineInput)(nil)).Elem(), GetPatchBaselinesBaselineArgs{})
@@ -1748,6 +1892,8 @@ func init() {
 	pulumi.RegisterOutputType(GetApplicationsApplicationArrayOutput{})
 	pulumi.RegisterOutputType(GetExecutionsExecutionOutput{})
 	pulumi.RegisterOutputType(GetExecutionsExecutionArrayOutput{})
+	pulumi.RegisterOutputType(GetInventoriesFilterOutput{})
+	pulumi.RegisterOutputType(GetInventoriesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetParametersParameterOutput{})
 	pulumi.RegisterOutputType(GetParametersParameterArrayOutput{})
 	pulumi.RegisterOutputType(GetPatchBaselinesBaselineOutput{})

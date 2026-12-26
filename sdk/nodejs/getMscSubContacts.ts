@@ -60,7 +60,7 @@ export interface GetMscSubContactsArgs {
  */
 export interface GetMscSubContactsResult {
     /**
-     * A list of Msc Sub Contacts. Each element contains the following attributes:
+     * A list of Msc Sub Contacts.
      */
     readonly contacts: outputs.GetMscSubContactsContact[];
     /**
@@ -70,7 +70,7 @@ export interface GetMscSubContactsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Contact names.
+     * (List) A list of Contact names.
      */
     readonly names: string[];
     readonly outputFile?: string;

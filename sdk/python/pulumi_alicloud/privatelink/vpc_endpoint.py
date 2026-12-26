@@ -39,7 +39,7 @@ class VpcEndpointArgs:
         The set of arguments for constructing a VpcEndpoint resource.
 
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the endpoint belongs.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
                - `IPv4` (default): IPv4.
                - `DualStack`: dual-stack.
         :param pulumi.Input[_builtins.int] cross_region_bandwidth: The cross-region bandwidth that is supported by the cross-region endpoint.
@@ -47,6 +47,7 @@ class VpcEndpointArgs:
         :param pulumi.Input[_builtins.str] endpoint_description: The description of the endpoint.
         :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. Valid values:
                - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+               - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
                - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         :param pulumi.Input[_builtins.str] policy_document: RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
         :param pulumi.Input[_builtins.bool] protected_enabled: Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:
@@ -109,7 +110,7 @@ class VpcEndpointArgs:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address version. Valid values:
+        The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
         - `IPv4` (default): IPv4.
         - `DualStack`: dual-stack.
         """
@@ -161,6 +162,7 @@ class VpcEndpointArgs:
         """
         The type of the endpoint. Valid values:
         - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+        - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
         - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         """
         return pulumi.get(self, "endpoint_type")
@@ -321,23 +323,24 @@ class _VpcEndpointState:
         """
         Input properties used for looking up and filtering VpcEndpoint resources.
 
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
                - `IPv4` (default): IPv4.
                - `DualStack`: dual-stack.
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.str] connection_status: The state of the endpoint connection.
-        :param pulumi.Input[_builtins.str] create_time: The time when the endpoint was created.
+        :param pulumi.Input[_builtins.int] bandwidth: (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.str] connection_status: (String) The state of the endpoint connection.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the endpoint was created.
         :param pulumi.Input[_builtins.int] cross_region_bandwidth: The cross-region bandwidth that is supported by the cross-region endpoint.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        :param pulumi.Input[_builtins.str] endpoint_business_status: The service state of the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_business_status: (String) The service state of the endpoint.
         :param pulumi.Input[_builtins.str] endpoint_description: The description of the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_domain: The domain name of the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_domain: (String) The domain name of the endpoint.
         :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. Valid values:
                - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+               - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
                - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         :param pulumi.Input[_builtins.str] policy_document: RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
         :param pulumi.Input[_builtins.bool] protected_enabled: Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.239.0) The region ID of the endpoint.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.239.0) The region ID of the endpoint.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of the security group that is associated with the endpoint ENI. The security group can be used to control data transfer between the VPC and the endpoint ENI.
                
@@ -345,7 +348,7 @@ class _VpcEndpointState:
         :param pulumi.Input[_builtins.str] service_id: The ID of the endpoint service with which the endpoint is associated.
         :param pulumi.Input[_builtins.str] service_name: The name of the endpoint service with which the endpoint is associated.
         :param pulumi.Input[_builtins.str] service_region_id: The region ID of the endpoint service.
-        :param pulumi.Input[_builtins.str] status: The state of the endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
         :param pulumi.Input[_builtins.str] vpc_endpoint_name: The name of the endpoint.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the endpoint belongs.
@@ -402,7 +405,7 @@ class _VpcEndpointState:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address version. Valid values:
+        The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
         - `IPv4` (default): IPv4.
         - `DualStack`: dual-stack.
         """
@@ -416,7 +419,7 @@ class _VpcEndpointState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+        (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -428,7 +431,7 @@ class _VpcEndpointState:
     @pulumi.getter(name="connectionStatus")
     def connection_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the endpoint connection.
+        (String) The state of the endpoint connection.
         """
         return pulumi.get(self, "connection_status")
 
@@ -440,7 +443,7 @@ class _VpcEndpointState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the endpoint was created.
+        (String) The time when the endpoint was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -476,7 +479,7 @@ class _VpcEndpointState:
     @pulumi.getter(name="endpointBusinessStatus")
     def endpoint_business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The service state of the endpoint.
+        (String) The service state of the endpoint.
         """
         return pulumi.get(self, "endpoint_business_status")
 
@@ -500,7 +503,7 @@ class _VpcEndpointState:
     @pulumi.getter(name="endpointDomain")
     def endpoint_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain name of the endpoint.
+        (String) The domain name of the endpoint.
         """
         return pulumi.get(self, "endpoint_domain")
 
@@ -514,6 +517,7 @@ class _VpcEndpointState:
         """
         The type of the endpoint. Valid values:
         - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+        - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
         - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         """
         return pulumi.get(self, "endpoint_type")
@@ -550,7 +554,7 @@ class _VpcEndpointState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.239.0) The region ID of the endpoint.
+        (String, Available since v1.239.0) The region ID of the endpoint.
         """
         return pulumi.get(self, "region_id")
 
@@ -624,7 +628,7 @@ class _VpcEndpointState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the endpoint.
+        (String) The state of the endpoint.
         """
         return pulumi.get(self, "status")
 
@@ -758,6 +762,41 @@ class VpcEndpoint(pulumi.CustomResource):
             protected_enabled=False)
         ```
 
+        Usage with Vpc Endpoint Zone
+
+        The `privatelink.VpcEndpoint` and `privatelink.VpcEndpointZone` resources are separate. You can use them together to add a zone to a VPC endpoint. The following example creates a VPC endpoint and then adds a zone to it by referencing the endpoint ID, a vSwitch in the same zone, and the zone ID.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "terraform-example"
+        example = alicloud.get_zones(available_resource_creation="VSwitch")
+        example_network = alicloud.vpc.Network("example",
+            vpc_name=name,
+            cidr_block="10.0.0.0/8")
+        example_switch = alicloud.vpc.Switch("example",
+            vswitch_name=name,
+            cidr_block="10.1.0.0/16",
+            vpc_id=example_network.id,
+            zone_id=example.zones[0].id)
+        example_security_group = alicloud.ecs.SecurityGroup("example",
+            name=name,
+            vpc_id=example_network.id)
+        example_vpc_endpoint = alicloud.privatelink.VpcEndpoint("example",
+            service_id="epsrv-k1apjysze8u1l9t6uyg9",
+            security_group_ids=[example_security_group.id],
+            vpc_id=example_network.id,
+            vpc_endpoint_name=name)
+        example_vpc_endpoint_zone = alicloud.privatelink.VpcEndpointZone("example",
+            endpoint_id=example_vpc_endpoint.id,
+            vswitch_id=example_switch.id,
+            zone_id=example.zones[0].id)
+        ```
+
         📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
@@ -771,7 +810,7 @@ class VpcEndpoint(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
                - `IPv4` (default): IPv4.
                - `DualStack`: dual-stack.
         :param pulumi.Input[_builtins.int] cross_region_bandwidth: The cross-region bandwidth that is supported by the cross-region endpoint.
@@ -779,6 +818,7 @@ class VpcEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] endpoint_description: The description of the endpoint.
         :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. Valid values:
                - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+               - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
                - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         :param pulumi.Input[_builtins.str] policy_document: RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
         :param pulumi.Input[_builtins.bool] protected_enabled: Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:
@@ -852,6 +892,41 @@ class VpcEndpoint(pulumi.CustomResource):
             security_group_ids=[default1_ft_fr_p.id],
             service_id="epsrv-k1apjysze8u1l9t6uyg9",
             protected_enabled=False)
+        ```
+
+        Usage with Vpc Endpoint Zone
+
+        The `privatelink.VpcEndpoint` and `privatelink.VpcEndpointZone` resources are separate. You can use them together to add a zone to a VPC endpoint. The following example creates a VPC endpoint and then adds a zone to it by referencing the endpoint ID, a vSwitch in the same zone, and the zone ID.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "terraform-example"
+        example = alicloud.get_zones(available_resource_creation="VSwitch")
+        example_network = alicloud.vpc.Network("example",
+            vpc_name=name,
+            cidr_block="10.0.0.0/8")
+        example_switch = alicloud.vpc.Switch("example",
+            vswitch_name=name,
+            cidr_block="10.1.0.0/16",
+            vpc_id=example_network.id,
+            zone_id=example.zones[0].id)
+        example_security_group = alicloud.ecs.SecurityGroup("example",
+            name=name,
+            vpc_id=example_network.id)
+        example_vpc_endpoint = alicloud.privatelink.VpcEndpoint("example",
+            service_id="epsrv-k1apjysze8u1l9t6uyg9",
+            security_group_ids=[example_security_group.id],
+            vpc_id=example_network.id,
+            vpc_endpoint_name=name)
+        example_vpc_endpoint_zone = alicloud.privatelink.VpcEndpointZone("example",
+            endpoint_id=example_vpc_endpoint.id,
+            vswitch_id=example_switch.id,
+            zone_id=example.zones[0].id)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -970,23 +1045,24 @@ class VpcEndpoint(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
                - `IPv4` (default): IPv4.
                - `DualStack`: dual-stack.
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.str] connection_status: The state of the endpoint connection.
-        :param pulumi.Input[_builtins.str] create_time: The time when the endpoint was created.
+        :param pulumi.Input[_builtins.int] bandwidth: (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.str] connection_status: (String) The state of the endpoint connection.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the endpoint was created.
         :param pulumi.Input[_builtins.int] cross_region_bandwidth: The cross-region bandwidth that is supported by the cross-region endpoint.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        :param pulumi.Input[_builtins.str] endpoint_business_status: The service state of the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_business_status: (String) The service state of the endpoint.
         :param pulumi.Input[_builtins.str] endpoint_description: The description of the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_domain: The domain name of the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_domain: (String) The domain name of the endpoint.
         :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. Valid values:
                - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+               - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
                - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         :param pulumi.Input[_builtins.str] policy_document: RAM access policies. For more information about policy definitions, see Alibaba Cloud-access control (RAM) official guidance.
         :param pulumi.Input[_builtins.bool] protected_enabled: Specifies whether to enable user authentication. This parameter is available in Security Token Service (STS) mode. Valid values:
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.239.0) The region ID of the endpoint.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.239.0) The region ID of the endpoint.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of the security group that is associated with the endpoint ENI. The security group can be used to control data transfer between the VPC and the endpoint ENI.
                
@@ -994,7 +1070,7 @@ class VpcEndpoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] service_id: The ID of the endpoint service with which the endpoint is associated.
         :param pulumi.Input[_builtins.str] service_name: The name of the endpoint service with which the endpoint is associated.
         :param pulumi.Input[_builtins.str] service_region_id: The region ID of the endpoint service.
-        :param pulumi.Input[_builtins.str] status: The state of the endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the endpoint.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
         :param pulumi.Input[_builtins.str] vpc_endpoint_name: The name of the endpoint.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the endpoint belongs.
@@ -1085,7 +1161,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP address version. Valid values:
+        The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
         - `IPv4` (default): IPv4.
         - `DualStack`: dual-stack.
         """
@@ -1095,7 +1171,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+        (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1103,7 +1179,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="connectionStatus")
     def connection_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the endpoint connection.
+        (String) The state of the endpoint connection.
         """
         return pulumi.get(self, "connection_status")
 
@@ -1111,7 +1187,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the endpoint was created.
+        (String) The time when the endpoint was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1135,7 +1211,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="endpointBusinessStatus")
     def endpoint_business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The service state of the endpoint.
+        (String) The service state of the endpoint.
         """
         return pulumi.get(self, "endpoint_business_status")
 
@@ -1151,7 +1227,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="endpointDomain")
     def endpoint_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain name of the endpoint.
+        (String) The domain name of the endpoint.
         """
         return pulumi.get(self, "endpoint_domain")
 
@@ -1161,6 +1237,7 @@ class VpcEndpoint(pulumi.CustomResource):
         """
         The type of the endpoint. Valid values:
         - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+        - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
         - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
         """
         return pulumi.get(self, "endpoint_type")
@@ -1185,7 +1262,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.239.0) The region ID of the endpoint.
+        (String, Available since v1.239.0) The region ID of the endpoint.
         """
         return pulumi.get(self, "region_id")
 
@@ -1235,7 +1312,7 @@ class VpcEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the endpoint.
+        (String) The state of the endpoint.
         """
         return pulumi.get(self, "status")
 

@@ -48,7 +48,7 @@ class GetAccountsResult:
     @pulumi.getter
     def accounts(self) -> Sequence['outputs.GetAccountsAccountResult']:
         """
-        A list of PolarDB cluster accounts. Each element contains the following attributes:
+        A list of PolarDB cluster accounts.
         """
         return pulumi.get(self, "accounts")
 
@@ -74,7 +74,7 @@ class GetAccountsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        Account name of the cluster.
+        (List) Account name of the cluster.
         """
         return pulumi.get(self, "names")
 

@@ -105,7 +105,7 @@ export class EndpointAddress extends pulumi.CustomResource {
      */
     declare public readonly connectionPrefix: pulumi.Output<string>;
     /**
-     * Connection cluster or endpoint string.
+     * (String) Connection cluster or endpoint string.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -117,15 +117,15 @@ export class EndpointAddress extends pulumi.CustomResource {
      */
     declare public readonly dbEndpointId: pulumi.Output<string>;
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      */
     declare public /*out*/ readonly ipAddress: pulumi.Output<string>;
     /**
-     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
      */
     declare public readonly netType: pulumi.Output<string | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     declare public readonly port: pulumi.Output<string>;
 
@@ -179,7 +179,7 @@ export interface EndpointAddressState {
      */
     connectionPrefix?: pulumi.Input<string | undefined>;
     /**
-     * Connection cluster or endpoint string.
+     * (String) Connection cluster or endpoint string.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -191,15 +191,15 @@ export interface EndpointAddressState {
      */
     dbEndpointId?: pulumi.Input<string | undefined>;
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
      */
     netType?: pulumi.Input<string | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     port?: pulumi.Input<string | undefined>;
 }
@@ -221,11 +221,11 @@ export interface EndpointAddressArgs {
      */
     dbEndpointId: pulumi.Input<string>;
     /**
-     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+     * Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
      */
     netType?: pulumi.Input<string | undefined>;
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      */
     port?: pulumi.Input<string | undefined>;
 }

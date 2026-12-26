@@ -47,14 +47,14 @@ public final class InstanceClientNodeConfigurationArgs extends com.pulumi.resour
     }
 
     /**
-     * Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+     * Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
      * 
      */
     @Import(name="diskType")
     private @Nullable Output<String> diskType;
 
     /**
-     * @return Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+     * @return Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
      * 
      */
     public Optional<Output<String>> diskType() {
@@ -146,7 +146,7 @@ public final class InstanceClientNodeConfigurationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param diskType Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+         * @param diskType Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class InstanceClientNodeConfigurationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param diskType Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+         * @param diskType Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
          * 
          * @return builder
          * 

@@ -30,7 +30,8 @@ class RouterVbrChildInstanceArgs:
 
         :param pulumi.Input[_builtins.str] child_instance_id: The ID of the leased line gateway subinstance.
         :param pulumi.Input[_builtins.str] child_instance_region_id: Region of the leased line gateway sub-instance
-        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Value: `VBR`: VBR instance.
+        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Supported values:
+               - `VBR`: VBR instance.
         :param pulumi.Input[_builtins.str] ecr_id: ID of the representative leased line gateway instance.
         :param pulumi.Input[_builtins.str] child_instance_owner_id: The ID of the Alibaba Cloud account (primary account) to which the VBR instance belongs.
                
@@ -74,7 +75,8 @@ class RouterVbrChildInstanceArgs:
     @pulumi.getter(name="childInstanceType")
     def child_instance_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the network instance. Value: `VBR`: VBR instance.
+        The type of the network instance. Supported values:
+        - `VBR`: VBR instance.
         """
         return pulumi.get(self, "child_instance_type")
 
@@ -140,11 +142,12 @@ class _RouterVbrChildInstanceState:
                
                > **NOTE:**  This parameter is required if you want to load a cross-account network instance.
         :param pulumi.Input[_builtins.str] child_instance_region_id: Region of the leased line gateway sub-instance
-        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Value: `VBR`: VBR instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Supported values:
+               - `VBR`: VBR instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] description: Resource attribute fields that represent descriptive information
         :param pulumi.Input[_builtins.str] ecr_id: ID of the representative leased line gateway instance.
-        :param pulumi.Input[_builtins.str] status: Binding relationship status of leased line gateway subinstances.
+        :param pulumi.Input[_builtins.str] status: (String) Binding relationship status of leased line gateway subinstances.
         """
         if child_instance_id is not None:
             pulumi.set(__self__, "child_instance_id", child_instance_id)
@@ -205,7 +208,8 @@ class _RouterVbrChildInstanceState:
     @pulumi.getter(name="childInstanceType")
     def child_instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the network instance. Value: `VBR`: VBR instance.
+        The type of the network instance. Supported values:
+        - `VBR`: VBR instance.
         """
         return pulumi.get(self, "child_instance_type")
 
@@ -217,7 +221,7 @@ class _RouterVbrChildInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -253,7 +257,7 @@ class _RouterVbrChildInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Binding relationship status of leased line gateway subinstances.
+        (String) Binding relationship status of leased line gateway subinstances.
         """
         return pulumi.get(self, "status")
 
@@ -329,7 +333,8 @@ class RouterVbrChildInstance(pulumi.CustomResource):
                
                > **NOTE:**  This parameter is required if you want to load a cross-account network instance.
         :param pulumi.Input[_builtins.str] child_instance_region_id: Region of the leased line gateway sub-instance
-        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Value: `VBR`: VBR instance.
+        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Supported values:
+               - `VBR`: VBR instance.
         :param pulumi.Input[_builtins.str] description: Resource attribute fields that represent descriptive information
         :param pulumi.Input[_builtins.str] ecr_id: ID of the representative leased line gateway instance.
         """
@@ -462,11 +467,12 @@ class RouterVbrChildInstance(pulumi.CustomResource):
                
                > **NOTE:**  This parameter is required if you want to load a cross-account network instance.
         :param pulumi.Input[_builtins.str] child_instance_region_id: Region of the leased line gateway sub-instance
-        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Value: `VBR`: VBR instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] child_instance_type: The type of the network instance. Supported values:
+               - `VBR`: VBR instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] description: Resource attribute fields that represent descriptive information
         :param pulumi.Input[_builtins.str] ecr_id: ID of the representative leased line gateway instance.
-        :param pulumi.Input[_builtins.str] status: Binding relationship status of leased line gateway subinstances.
+        :param pulumi.Input[_builtins.str] status: (String) Binding relationship status of leased line gateway subinstances.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -534,7 +540,8 @@ class RouterVbrChildInstance(pulumi.CustomResource):
     @pulumi.getter(name="childInstanceType")
     def child_instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the network instance. Value: `VBR`: VBR instance.
+        The type of the network instance. Supported values:
+        - `VBR`: VBR instance.
         """
         return pulumi.get(self, "child_instance_type")
 
@@ -542,7 +549,7 @@ class RouterVbrChildInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -566,7 +573,7 @@ class RouterVbrChildInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Binding relationship status of leased line gateway subinstances.
+        (String) Binding relationship status of leased line gateway subinstances.
         """
         return pulumi.get(self, "status")
 

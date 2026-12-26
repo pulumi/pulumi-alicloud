@@ -84,7 +84,7 @@ class GetInstancesResult:
     @pulumi.getter(name="connectionMode")
     def connection_mode(self) -> Optional[_builtins.str]:
         """
-        `Standard` for standard access mode and `Safe` for high security access mode.
+        (String) `Standard` for standard access mode and `Safe` for high security access mode.
         """
         return pulumi.get(self, "connection_mode")
 
@@ -92,7 +92,7 @@ class GetInstancesResult:
     @pulumi.getter(name="dbType")
     def db_type(self) -> Optional[_builtins.str]:
         """
-        `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+        (String) `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
         """
         return pulumi.get(self, "db_type")
 
@@ -105,7 +105,7 @@ class GetInstancesResult:
     @pulumi.getter
     def engine(self) -> Optional[_builtins.str]:
         """
-        Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
+        (String) Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
         """
         return pulumi.get(self, "engine")
 
@@ -121,7 +121,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of RDS instance IDs.
+        (List) A list of RDS instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -129,7 +129,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of RDS instances. Each element contains the following attributes:
+        A list of RDS instances.
         """
         return pulumi.get(self, "instances")
 
@@ -142,7 +142,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of RDS instance names.
+        (List) A list of RDS instance names.
         """
         return pulumi.get(self, "names")
 
@@ -165,7 +165,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the instance.
+        (String) Status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -183,7 +183,7 @@ class GetInstancesResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        ID of the VPC the instance belongs to.
+        (String) ID of the VPC the instance belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -191,7 +191,7 @@ class GetInstancesResult:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        ID of the vSwitch the instance belongs to.
+        (String) ID of the vSwitch the instance belongs to.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -257,8 +257,8 @@ def get_instances(connection_mode: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str connection_mode: `Standard` for standard access mode and `Safe` for high security access mode.
-    :param _builtins.str db_type: `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+    :param _builtins.str connection_mode: `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
+    :param _builtins.str db_type: `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output parameter template about resource attributes.
     :param _builtins.str engine: Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
     :param Sequence[_builtins.str] ids: A list of RDS instance IDs.
@@ -341,8 +341,8 @@ def get_instances_output(connection_mode: pulumi.Input[Optional[_builtins.str]] 
     ```
 
 
-    :param _builtins.str connection_mode: `Standard` for standard access mode and `Safe` for high security access mode.
-    :param _builtins.str db_type: `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+    :param _builtins.str connection_mode: `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
+    :param _builtins.str db_type: `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output parameter template about resource attributes.
     :param _builtins.str engine: Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`. If no value is specified, all types are returned.
     :param Sequence[_builtins.str] ids: A list of RDS instance IDs.

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGatewayVswitch {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     private String name;
     /**
-     * @return The ID of the virtual switch in the availability zone.
+     * @return (String) The ID of the virtual switch in the availability zone.
      * 
      */
     private String vswitchId;
 
     private GetGatewaysGatewayVswitch() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of the virtual switch in the availability zone.
+     * @return (String) The ID of the virtual switch in the availability zone.
      * 
      */
     public String vswitchId() {

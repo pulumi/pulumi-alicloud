@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbase
         /// <summary>
         /// This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
-        /// &gt; **NOTE:** Available in v1.73.0+.
+        /// &gt; **NOTE:** Available since v1.73.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Hbase
         /// <summary>
         /// This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
-        /// &gt; **NOTE:** Available in v1.73.0+.
+        /// &gt; **NOTE:** Available since v1.73.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Hbase
         /// <summary>
         /// This data source provides availability zones for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
-        /// &gt; **NOTE:** Available in v1.73.0+.
+        /// &gt; **NOTE:** Available since v1.73.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -134,12 +134,12 @@ namespace Pulumi.AliCloud.Hbase
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of zone IDs.
+        /// (List) A list of zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of availability zones. Each element contains the following attributes:
+        /// A list of availability zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

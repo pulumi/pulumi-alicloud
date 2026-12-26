@@ -69,8 +69,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The account ID to which the CEN instance belongs.
-        /// 
-        /// -&gt;**NOTE:** Ensure that the child instance is not used in Express Connect.
         /// </summary>
         [Output("cenOwnerId")]
         public Output<int?> CenOwnerId { get; private set; } = null!;
@@ -106,7 +104,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The associating status of the network.
+        /// (String) The associating status of the network.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -159,8 +157,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The account ID to which the CEN instance belongs.
-        /// 
-        /// -&gt;**NOTE:** Ensure that the child instance is not used in Express Connect.
         /// </summary>
         [Input("cenOwnerId")]
         public Input<int>? CenOwnerId { get; set; }
@@ -205,8 +201,6 @@ namespace Pulumi.AliCloud.Cen
     {
         /// <summary>
         /// The account ID to which the CEN instance belongs.
-        /// 
-        /// -&gt;**NOTE:** Ensure that the child instance is not used in Express Connect.
         /// </summary>
         [Input("cenOwnerId")]
         public Input<int>? CenOwnerId { get; set; }
@@ -242,7 +236,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The associating status of the network.
+        /// (String) The associating status of the network.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

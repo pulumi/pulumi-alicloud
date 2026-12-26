@@ -98,7 +98,7 @@ class ClusterAdditionalVolume(dict):
         :param _builtins.str volume_id: The ID of the additional file system.
         :param _builtins.str volume_mount_option: The mount options of the file system.
         :param _builtins.str volume_mountpoint: The mount target of the additional file system.
-        :param _builtins.str volume_protocol: The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+        :param _builtins.str volume_protocol: The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
         :param _builtins.str volume_type: The type of the additional shared storage. Only NAS file systems are supported.
         """
         if job_queue is not None:
@@ -190,7 +190,7 @@ class ClusterAdditionalVolume(dict):
     @pulumi.getter(name="volumeProtocol")
     def volume_protocol(self) -> Optional[_builtins.str]:
         """
-        The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+        The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
         """
         return pulumi.get(self, "volume_protocol")
 
@@ -399,7 +399,7 @@ class ClusterV2ClusterCredentials(dict):
                  password: Optional[_builtins.str] = None):
         """
         :param _builtins.str key_pair_name: The SSH key of root of the cluster node.
-        :param _builtins.str password: The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+        :param _builtins.str password: The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
         """
         if key_pair_name is not None:
             pulumi.set(__self__, "key_pair_name", key_pair_name)
@@ -418,7 +418,7 @@ class ClusterV2ClusterCredentials(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+        The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
         """
         return pulumi.get(self, "password")
 
@@ -663,8 +663,8 @@ class ClusterV2ManagerManagerNode(dict):
                  spot_strategy: Optional[_builtins.str] = None,
                  system_disk: Optional['outputs.ClusterV2ManagerManagerNodeSystemDisk'] = None):
         """
-        :param _builtins.str expired_time: The expiration time of the management node.
-        :param _builtins.str instance_id: The instance ID of the management node.
+        :param _builtins.str expired_time: (String) The expiration time of the management node.
+        :param _builtins.str instance_id: (String) The instance ID of the management node.
         """
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
@@ -719,7 +719,7 @@ class ClusterV2ManagerManagerNode(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> Optional[_builtins.str]:
         """
-        The expiration time of the management node.
+        (String) The expiration time of the management node.
         """
         return pulumi.get(self, "expired_time")
 
@@ -737,7 +737,7 @@ class ClusterV2ManagerManagerNode(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The instance ID of the management node.
+        (String) The instance ID of the management node.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1728,43 +1728,43 @@ class GetClustersClusterResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str account_type: The server type of the account.
+        :param _builtins.str account_type: (String) The server type of the account.
         :param Sequence['GetClustersClusterApplicationArgs'] applications: A list of clustered applications.
-        :param _builtins.str client_version: The version number of the client used by the cluster.
-        :param _builtins.str cluster_id: The id of E-HPC Cluster.
-        :param _builtins.str cluster_name: The name of E-HPC cluster.
-        :param _builtins.int compute_count: The number of compute nodes in the cluster.
-        :param _builtins.str compute_instance_type: Cluster compute node specifications.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str deploy_mode: Cluster deployment mode. Possible values:
+        :param _builtins.str client_version: (String) The version number of the client used by the cluster.
+        :param _builtins.str cluster_id: (String) The id of E-HPC Cluster.
+        :param _builtins.str cluster_name: (String) The name of E-HPC cluster.
+        :param _builtins.int compute_count: (Int) The number of compute nodes in the cluster.
+        :param _builtins.str compute_instance_type: (String) Cluster compute node specifications.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str deploy_mode: (String) Cluster deployment mode. Possible values:
                - Standard: separate deployment of account nodes, scheduling nodes, login nodes, and compute nodes.
                - Advanced:HA mode deployment.
                - Simple: the account node and the scheduling node are deployed on one node, and the login node and the compute node are deployed separately.
                - Tiny: account nodes, scheduling nodes, and login nodes are deployed on one node, and compute nodes are deployed separately.
                - OneBox: account node, scheduling node, login node and compute node are deployed on one node.
-        :param _builtins.str description: The description of E-HPC cluster.
-        :param _builtins.bool ha_enable: Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
-        :param _builtins.str id: The ID of the Cluster.
-        :param _builtins.str image_id: The ID of the Image.
-        :param _builtins.str image_owner_alias: The type of the image.
-        :param _builtins.int login_count: The number of cluster login nodes. Only configuration 1 is supported.
-        :param _builtins.str login_instance_type: Cluster login node specifications.
-        :param _builtins.int manager_count: The number of control nodes.
-        :param _builtins.str manager_instance_type: The instance type of manager nodes.
-        :param _builtins.str os_tag: The image tag of the operating system.
+        :param _builtins.str description: (String) The description of E-HPC cluster.
+        :param _builtins.bool ha_enable: (Bool) Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
+        :param _builtins.str id: (String) The ID of the Cluster.
+        :param _builtins.str image_id: (String) The ID of the Image.
+        :param _builtins.str image_owner_alias: (String) The type of the image.
+        :param _builtins.int login_count: (Int) The number of cluster login nodes. Only configuration 1 is supported.
+        :param _builtins.str login_instance_type: (String) Cluster login node specifications.
+        :param _builtins.int manager_count: (Int) The number of control nodes.
+        :param _builtins.str manager_instance_type: (String) The instance type of manager nodes.
+        :param _builtins.str os_tag: (String) The image tag of the operating system.
         :param Sequence['GetClustersClusterPostInstallScriptArgs'] post_install_scripts: List of post-installation scripts.
-        :param _builtins.str remote_directory: Mount the remote directory of the shared storage.
-        :param _builtins.str scc_cluster_id: The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
-        :param _builtins.str scheduler_type: Dispatch server type.
-        :param _builtins.str security_group_id: The ID of the security group.
-        :param _builtins.str status: The status of the resource. Valid values:
-        :param _builtins.str volume_id: The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
-        :param _builtins.str volume_mountpoint: The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
-        :param _builtins.str volume_protocol: The type of the protocol that is used by the file system.
-        :param _builtins.str volume_type: The type of the network shared storage. Valid value: NAS.
-        :param _builtins.str vpc_id: The ID of the VPC network.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The available zone ID.
+        :param _builtins.str remote_directory: (String) Mount the remote directory of the shared storage.
+        :param _builtins.str scc_cluster_id: (String) The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
+        :param _builtins.str scheduler_type: (String) Dispatch server type.
+        :param _builtins.str security_group_id: (String) The ID of the security group.
+        :param _builtins.str status: The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
+        :param _builtins.str volume_id: (String) The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
+        :param _builtins.str volume_mountpoint: (String) The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
+        :param _builtins.str volume_protocol: (String) The type of the protocol that is used by the file system.
+        :param _builtins.str volume_type: (String) The type of the network shared storage. Valid value: `NAS`.
+        :param _builtins.str vpc_id: (String) The ID of the VPC network.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The available zone ID.
         """
         pulumi.set(__self__, "account_type", account_type)
         pulumi.set(__self__, "applications", applications)
@@ -1803,7 +1803,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="accountType")
     def account_type(self) -> _builtins.str:
         """
-        The server type of the account.
+        (String) The server type of the account.
         """
         return pulumi.get(self, "account_type")
 
@@ -1819,7 +1819,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clientVersion")
     def client_version(self) -> _builtins.str:
         """
-        The version number of the client used by the cluster.
+        (String) The version number of the client used by the cluster.
         """
         return pulumi.get(self, "client_version")
 
@@ -1827,7 +1827,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The id of E-HPC Cluster.
+        (String) The id of E-HPC Cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -1835,7 +1835,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        The name of E-HPC cluster.
+        (String) The name of E-HPC cluster.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -1843,7 +1843,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="computeCount")
     def compute_count(self) -> _builtins.int:
         """
-        The number of compute nodes in the cluster.
+        (Int) The number of compute nodes in the cluster.
         """
         return pulumi.get(self, "compute_count")
 
@@ -1851,7 +1851,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="computeInstanceType")
     def compute_instance_type(self) -> _builtins.str:
         """
-        Cluster compute node specifications.
+        (String) Cluster compute node specifications.
         """
         return pulumi.get(self, "compute_instance_type")
 
@@ -1859,7 +1859,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1867,7 +1867,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="deployMode")
     def deploy_mode(self) -> _builtins.str:
         """
-        Cluster deployment mode. Possible values:
+        (String) Cluster deployment mode. Possible values:
         - Standard: separate deployment of account nodes, scheduling nodes, login nodes, and compute nodes.
         - Advanced:HA mode deployment.
         - Simple: the account node and the scheduling node are deployed on one node, and the login node and the compute node are deployed separately.
@@ -1880,7 +1880,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of E-HPC cluster.
+        (String) The description of E-HPC cluster.
         """
         return pulumi.get(self, "description")
 
@@ -1888,7 +1888,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="haEnable")
     def ha_enable(self) -> _builtins.bool:
         """
-        Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
+        (Bool) Whether to turn on high availability. > If high availability is enabled, each control role in the cluster will use two primary and secondary instances.
         """
         return pulumi.get(self, "ha_enable")
 
@@ -1896,7 +1896,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Cluster.
+        (String) The ID of the Cluster.
         """
         return pulumi.get(self, "id")
 
@@ -1904,7 +1904,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The ID of the Image.
+        (String) The ID of the Image.
         """
         return pulumi.get(self, "image_id")
 
@@ -1912,7 +1912,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="imageOwnerAlias")
     def image_owner_alias(self) -> _builtins.str:
         """
-        The type of the image.
+        (String) The type of the image.
         """
         return pulumi.get(self, "image_owner_alias")
 
@@ -1920,7 +1920,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="loginCount")
     def login_count(self) -> _builtins.int:
         """
-        The number of cluster login nodes. Only configuration 1 is supported.
+        (Int) The number of cluster login nodes. Only configuration 1 is supported.
         """
         return pulumi.get(self, "login_count")
 
@@ -1928,7 +1928,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="loginInstanceType")
     def login_instance_type(self) -> _builtins.str:
         """
-        Cluster login node specifications.
+        (String) Cluster login node specifications.
         """
         return pulumi.get(self, "login_instance_type")
 
@@ -1936,7 +1936,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="managerCount")
     def manager_count(self) -> _builtins.int:
         """
-        The number of control nodes.
+        (Int) The number of control nodes.
         """
         return pulumi.get(self, "manager_count")
 
@@ -1944,7 +1944,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="managerInstanceType")
     def manager_instance_type(self) -> _builtins.str:
         """
-        The instance type of manager nodes.
+        (String) The instance type of manager nodes.
         """
         return pulumi.get(self, "manager_instance_type")
 
@@ -1952,7 +1952,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="osTag")
     def os_tag(self) -> _builtins.str:
         """
-        The image tag of the operating system.
+        (String) The image tag of the operating system.
         """
         return pulumi.get(self, "os_tag")
 
@@ -1968,7 +1968,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="remoteDirectory")
     def remote_directory(self) -> _builtins.str:
         """
-        Mount the remote directory of the shared storage.
+        (String) Mount the remote directory of the shared storage.
         """
         return pulumi.get(self, "remote_directory")
 
@@ -1976,7 +1976,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="sccClusterId")
     def scc_cluster_id(self) -> _builtins.str:
         """
-        The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
+        (String) The SccCluster ID used by the cluster. If the cluster is not an SCC model, it is empty.
         """
         return pulumi.get(self, "scc_cluster_id")
 
@@ -1984,7 +1984,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="schedulerType")
     def scheduler_type(self) -> _builtins.str:
         """
-        Dispatch server type.
+        (String) Dispatch server type.
         """
         return pulumi.get(self, "scheduler_type")
 
@@ -1992,7 +1992,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -2000,7 +2000,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid values:
+        The status of the resource. Valid values: `creating`, `exception`, `initing`, `releasing`, `running`, `stopped`, `uninit`.
         """
         return pulumi.get(self, "status")
 
@@ -2008,7 +2008,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="volumeId")
     def volume_id(self) -> _builtins.str:
         """
-        The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
+        (String) The ID of the NAS instance. Currently, you cannot automatically create an Alibaba Cloud NAS instance.
         """
         return pulumi.get(self, "volume_id")
 
@@ -2016,7 +2016,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="volumeMountpoint")
     def volume_mountpoint(self) -> _builtins.str:
         """
-        The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
+        (String) The mount target of the file system. Mount targets cannot be automatically created for NAS file systems.
         """
         return pulumi.get(self, "volume_mountpoint")
 
@@ -2024,7 +2024,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="volumeProtocol")
     def volume_protocol(self) -> _builtins.str:
         """
-        The type of the protocol that is used by the file system.
+        (String) The type of the protocol that is used by the file system.
         """
         return pulumi.get(self, "volume_protocol")
 
@@ -2032,7 +2032,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="volumeType")
     def volume_type(self) -> _builtins.str:
         """
-        The type of the network shared storage. Valid value: NAS.
+        (String) The type of the network shared storage. Valid value: `NAS`.
         """
         return pulumi.get(self, "volume_type")
 
@@ -2040,7 +2040,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC network.
+        (String) The ID of the VPC network.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2048,7 +2048,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2056,7 +2056,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The available zone ID.
+        (String) The available zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -2066,7 +2066,7 @@ class GetClustersClusterApplicationResult(dict):
     def __init__(__self__, *,
                  tag: _builtins.str):
         """
-        :param _builtins.str tag: Application Tags.
+        :param _builtins.str tag: (String) Application Tags.
         """
         pulumi.set(__self__, "tag", tag)
 
@@ -2074,7 +2074,7 @@ class GetClustersClusterApplicationResult(dict):
     @pulumi.getter
     def tag(self) -> _builtins.str:
         """
-        Application Tags.
+        (String) Application Tags.
         """
         return pulumi.get(self, "tag")
 
@@ -2085,8 +2085,8 @@ class GetClustersClusterPostInstallScriptResult(dict):
                  args: _builtins.str,
                  url: _builtins.str):
         """
-        :param _builtins.str args: The parameters of the script.
-        :param _builtins.str url: The download path of the script.
+        :param _builtins.str args: (String) The parameters of the script.
+        :param _builtins.str url: (String) The download path of the script.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "url", url)
@@ -2095,7 +2095,7 @@ class GetClustersClusterPostInstallScriptResult(dict):
     @pulumi.getter
     def args(self) -> _builtins.str:
         """
-        The parameters of the script.
+        (String) The parameters of the script.
         """
         return pulumi.get(self, "args")
 
@@ -2103,7 +2103,7 @@ class GetClustersClusterPostInstallScriptResult(dict):
     @pulumi.getter
     def url(self) -> _builtins.str:
         """
-        The download path of the script.
+        (String) The download path of the script.
         """
         return pulumi.get(self, "url")
 
@@ -2131,25 +2131,25 @@ class GetJobTemplatesTemplateResult(dict):
                  thread: _builtins.int,
                  variables: _builtins.str):
         """
-        :param _builtins.str array_request: Queue Jobs, Is of the Form: 1-10:2.
-        :param _builtins.str clock_time: Job Maximum Run Time.
-        :param _builtins.str command_line: Job Commands.
-        :param _builtins.int gpu: A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
-        :param _builtins.str id: The ID of the Job Template.
-        :param _builtins.str job_template_id: The first ID of the resource.
-        :param _builtins.str job_template_name: A Job Template Name.
-        :param _builtins.str mem: A Single Compute Node Maximum Memory.
-        :param _builtins.int node: Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
-        :param _builtins.str package_path: Job Commands the Directory.
-        :param _builtins.int priority: The Job Priority.Possible Values: 0~9.
-        :param _builtins.str queue: The Job Queue.
-        :param _builtins.bool re_runable: If the Job Is Support for the Re-Run.
-        :param _builtins.str runas_user: The name of the user who performed the job.
-        :param _builtins.str stderr_redirect_path: Error Output Path.
-        :param _builtins.str stdout_redirect_path: Standard Output Path and.
-        :param _builtins.int task: A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
-        :param _builtins.int thread: A Single Task and the Number of Required Threads.Possible Values: 1~20000.
-        :param _builtins.str variables: The Job of the Environment Variable.
+        :param _builtins.str array_request: (String) Queue Jobs, Is of the Form: 1-10:2.
+        :param _builtins.str clock_time: (String) Job Maximum Run Time.
+        :param _builtins.str command_line: (String) Job Commands.
+        :param _builtins.int gpu: (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+        :param _builtins.str id: (String) The ID of the Job Template.
+        :param _builtins.str job_template_id: (String) The first ID of the resource.
+        :param _builtins.str job_template_name: (String) A Job Template Name.
+        :param _builtins.str mem: (String) A Single Compute Node Maximum Memory.
+        :param _builtins.int node: (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+        :param _builtins.str package_path: (String) Job Commands the Directory.
+        :param _builtins.int priority: (Int) The Job Priority.Possible Values: 0~9.
+        :param _builtins.str queue: (String) The Job Queue.
+        :param _builtins.bool re_runable: (Bool) If the Job Is Support for the Re-Run.
+        :param _builtins.str runas_user: (String) The name of the user who performed the job.
+        :param _builtins.str stderr_redirect_path: (String) Error Output Path.
+        :param _builtins.str stdout_redirect_path: (String) Standard Output Path and.
+        :param _builtins.int task: (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+        :param _builtins.int thread: (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+        :param _builtins.str variables: (String) The Job of the Environment Variable.
         """
         pulumi.set(__self__, "array_request", array_request)
         pulumi.set(__self__, "clock_time", clock_time)
@@ -2175,7 +2175,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="arrayRequest")
     def array_request(self) -> _builtins.str:
         """
-        Queue Jobs, Is of the Form: 1-10:2.
+        (String) Queue Jobs, Is of the Form: 1-10:2.
         """
         return pulumi.get(self, "array_request")
 
@@ -2183,7 +2183,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="clockTime")
     def clock_time(self) -> _builtins.str:
         """
-        Job Maximum Run Time.
+        (String) Job Maximum Run Time.
         """
         return pulumi.get(self, "clock_time")
 
@@ -2191,7 +2191,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="commandLine")
     def command_line(self) -> _builtins.str:
         """
-        Job Commands.
+        (String) Job Commands.
         """
         return pulumi.get(self, "command_line")
 
@@ -2199,7 +2199,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def gpu(self) -> _builtins.int:
         """
-        A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+        (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
         """
         return pulumi.get(self, "gpu")
 
@@ -2207,7 +2207,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Job Template.
+        (String) The ID of the Job Template.
         """
         return pulumi.get(self, "id")
 
@@ -2215,7 +2215,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="jobTemplateId")
     def job_template_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "job_template_id")
 
@@ -2223,7 +2223,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="jobTemplateName")
     def job_template_name(self) -> _builtins.str:
         """
-        A Job Template Name.
+        (String) A Job Template Name.
         """
         return pulumi.get(self, "job_template_name")
 
@@ -2231,7 +2231,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def mem(self) -> _builtins.str:
         """
-        A Single Compute Node Maximum Memory.
+        (String) A Single Compute Node Maximum Memory.
         """
         return pulumi.get(self, "mem")
 
@@ -2239,7 +2239,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def node(self) -> _builtins.int:
         """
-        Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+        (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
         """
         return pulumi.get(self, "node")
 
@@ -2247,7 +2247,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="packagePath")
     def package_path(self) -> _builtins.str:
         """
-        Job Commands the Directory.
+        (String) Job Commands the Directory.
         """
         return pulumi.get(self, "package_path")
 
@@ -2255,7 +2255,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The Job Priority.Possible Values: 0~9.
+        (Int) The Job Priority.Possible Values: 0~9.
         """
         return pulumi.get(self, "priority")
 
@@ -2263,7 +2263,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def queue(self) -> _builtins.str:
         """
-        The Job Queue.
+        (String) The Job Queue.
         """
         return pulumi.get(self, "queue")
 
@@ -2271,7 +2271,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="reRunable")
     def re_runable(self) -> _builtins.bool:
         """
-        If the Job Is Support for the Re-Run.
+        (Bool) If the Job Is Support for the Re-Run.
         """
         return pulumi.get(self, "re_runable")
 
@@ -2279,7 +2279,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="runasUser")
     def runas_user(self) -> _builtins.str:
         """
-        The name of the user who performed the job.
+        (String) The name of the user who performed the job.
         """
         return pulumi.get(self, "runas_user")
 
@@ -2287,7 +2287,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="stderrRedirectPath")
     def stderr_redirect_path(self) -> _builtins.str:
         """
-        Error Output Path.
+        (String) Error Output Path.
         """
         return pulumi.get(self, "stderr_redirect_path")
 
@@ -2295,7 +2295,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter(name="stdoutRedirectPath")
     def stdout_redirect_path(self) -> _builtins.str:
         """
-        Standard Output Path and.
+        (String) Standard Output Path and.
         """
         return pulumi.get(self, "stdout_redirect_path")
 
@@ -2303,7 +2303,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def task(self) -> _builtins.int:
         """
-        A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+        (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
         """
         return pulumi.get(self, "task")
 
@@ -2311,7 +2311,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def thread(self) -> _builtins.int:
         """
-        A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+        (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
         """
         return pulumi.get(self, "thread")
 
@@ -2319,7 +2319,7 @@ class GetJobTemplatesTemplateResult(dict):
     @pulumi.getter
     def variables(self) -> _builtins.str:
         """
-        The Job of the Environment Variable.
+        (String) The Job of the Environment Variable.
         """
         return pulumi.get(self, "variables")
 
@@ -2335,11 +2335,11 @@ class GetUsersUserResult(dict):
                  user_name: _builtins.str):
         """
         :param _builtins.str cluster_id: The cluster ID.
-        :param _builtins.str group: The name of the permission group.
-        :param _builtins.str group_id: The permission group ID.
-        :param _builtins.str id: The ID of the User.
-        :param _builtins.str user_id: The user ID.
-        :param _builtins.str user_name: The username.
+        :param _builtins.str group: (String) The name of the permission group.
+        :param _builtins.str group_id: (String) The permission group ID.
+        :param _builtins.str id: (String) The ID of the User.
+        :param _builtins.str user_id: (String) The user ID.
+        :param _builtins.str user_name: (String) The username.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "group", group)
@@ -2360,7 +2360,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def group(self) -> _builtins.str:
         """
-        The name of the permission group.
+        (String) The name of the permission group.
         """
         return pulumi.get(self, "group")
 
@@ -2368,7 +2368,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The permission group ID.
+        (String) The permission group ID.
         """
         return pulumi.get(self, "group_id")
 
@@ -2376,7 +2376,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the User.
+        (String) The ID of the User.
         """
         return pulumi.get(self, "id")
 
@@ -2384,7 +2384,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user ID.
+        (String) The user ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -2392,7 +2392,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        The username.
+        (String) The username.
         """
         return pulumi.get(self, "user_name")
 

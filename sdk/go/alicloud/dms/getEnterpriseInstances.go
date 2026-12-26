@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.88.0+
+// > **NOTE:** Available since v1.88.0.
 //
 // ## Example Usage
 //
@@ -60,21 +60,21 @@ func GetEnterpriseInstances(ctx *pulumi.Context, args *GetEnterpriseInstancesArg
 type GetEnterpriseInstancesArgs struct {
 	// The type of the environment to which the database instance belongs.
 	EnvType *string `pulumi:"envType"`
-	// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+	// A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `nameRegex`.
 	InstanceAliasRegex *string `pulumi:"instanceAliasRegex"`
 	// The source of the database instance.
 	InstanceSource *string `pulumi:"instanceSource"`
-	// The ID of the database instance.
+	// The type of the database instance.
 	InstanceType *string `pulumi:"instanceType"`
-	// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+	// A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `instanceAliasRegex`.
 	NameRegex *string `pulumi:"nameRegex"`
-	// The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+	// The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
 	NetType *string `pulumi:"netType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 	// The keyword used to query database instances.
 	SearchKey *string `pulumi:"searchKey"`
-	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
 	Status *string `pulumi:"status"`
 	// The ID of the tenant in Data Management (DMS) Enterprise.
 	Tid *int `pulumi:"tid"`
@@ -82,26 +82,26 @@ type GetEnterpriseInstancesArgs struct {
 
 // A collection of values returned by getEnterpriseInstances.
 type GetEnterpriseInstancesResult struct {
-	// The type of the environment to which the database instance belongs..
+	// (String) The type of the environment to which the database instance belongs..
 	EnvType *string `pulumi:"envType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of DMS Enterprise IDs (Each of them consists of host:port).
+	// (List) A list of DMS Enterprise IDs (Each of them consists of host:port).
 	Ids                []string `pulumi:"ids"`
 	InstanceAliasRegex *string  `pulumi:"instanceAliasRegex"`
-	// The ID of the database instance.
+	// (String) The ID of the database instance.
 	InstanceSource *string `pulumi:"instanceSource"`
-	// The ID of the database instance.
+	// (String) The ID of the database instance.
 	InstanceType *string `pulumi:"instanceType"`
-	// A list of KMS keys. Each element contains the following attributes:
+	// A list of KMS keys.
 	Instances []GetEnterpriseInstancesInstance `pulumi:"instances"`
 	NameRegex *string                          `pulumi:"nameRegex"`
-	// A list of DMS Enterprise names.
+	// (List) A list of DMS Enterprise names.
 	Names      []string `pulumi:"names"`
 	NetType    *string  `pulumi:"netType"`
 	OutputFile *string  `pulumi:"outputFile"`
 	SearchKey  *string  `pulumi:"searchKey"`
-	// The status of the database instance.
+	// (String) The status of the database instance.
 	Status *string `pulumi:"status"`
 	Tid    *int    `pulumi:"tid"`
 }
@@ -115,21 +115,21 @@ func GetEnterpriseInstancesOutput(ctx *pulumi.Context, args GetEnterpriseInstanc
 type GetEnterpriseInstancesOutputArgs struct {
 	// The type of the environment to which the database instance belongs.
 	EnvType pulumi.StringPtrInput `pulumi:"envType"`
-	// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+	// A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `nameRegex`.
 	InstanceAliasRegex pulumi.StringPtrInput `pulumi:"instanceAliasRegex"`
 	// The source of the database instance.
 	InstanceSource pulumi.StringPtrInput `pulumi:"instanceSource"`
-	// The ID of the database instance.
+	// The type of the database instance.
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
-	// A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+	// A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `instanceAliasRegex`.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
-	// The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+	// The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
 	NetType pulumi.StringPtrInput `pulumi:"netType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The keyword used to query database instances.
 	SearchKey pulumi.StringPtrInput `pulumi:"searchKey"`
-	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+	// Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the tenant in Data Management (DMS) Enterprise.
 	Tid pulumi.IntPtrInput `pulumi:"tid"`
@@ -154,7 +154,7 @@ func (o GetEnterpriseInstancesResultOutput) ToGetEnterpriseInstancesResultOutput
 	return o
 }
 
-// The type of the environment to which the database instance belongs..
+// (String) The type of the environment to which the database instance belongs..
 func (o GetEnterpriseInstancesResultOutput) EnvType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) *string { return v.EnvType }).(pulumi.StringPtrOutput)
 }
@@ -164,7 +164,7 @@ func (o GetEnterpriseInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of DMS Enterprise IDs (Each of them consists of host:port).
+// (List) A list of DMS Enterprise IDs (Each of them consists of host:port).
 func (o GetEnterpriseInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -173,17 +173,17 @@ func (o GetEnterpriseInstancesResultOutput) InstanceAliasRegex() pulumi.StringPt
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) *string { return v.InstanceAliasRegex }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the database instance.
+// (String) The ID of the database instance.
 func (o GetEnterpriseInstancesResultOutput) InstanceSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) *string { return v.InstanceSource }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the database instance.
+// (String) The ID of the database instance.
 func (o GetEnterpriseInstancesResultOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// A list of KMS keys. Each element contains the following attributes:
+// A list of KMS keys.
 func (o GetEnterpriseInstancesResultOutput) Instances() GetEnterpriseInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) []GetEnterpriseInstancesInstance { return v.Instances }).(GetEnterpriseInstancesInstanceArrayOutput)
 }
@@ -192,7 +192,7 @@ func (o GetEnterpriseInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of DMS Enterprise names.
+// (List) A list of DMS Enterprise names.
 func (o GetEnterpriseInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -209,7 +209,7 @@ func (o GetEnterpriseInstancesResultOutput) SearchKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) *string { return v.SearchKey }).(pulumi.StringPtrOutput)
 }
 
-// The status of the database instance.
+// (String) The status of the database instance.
 func (o GetEnterpriseInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnterpriseInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

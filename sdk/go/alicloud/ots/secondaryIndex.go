@@ -137,7 +137,7 @@ type SecondaryIndex struct {
 
 	// A list of defined column for index, referenced from Table's primary keys or predefined columns.
 	DefinedColumns pulumi.StringArrayOutput `pulumi:"definedColumns"`
-	// whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+	// whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
 	IncludeBaseData pulumi.BoolOutput `pulumi:"includeBaseData"`
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName pulumi.StringOutput `pulumi:"indexName"`
@@ -201,7 +201,7 @@ func GetSecondaryIndex(ctx *pulumi.Context,
 type secondaryIndexState struct {
 	// A list of defined column for index, referenced from Table's primary keys or predefined columns.
 	DefinedColumns []string `pulumi:"definedColumns"`
-	// whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+	// whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
 	IncludeBaseData *bool `pulumi:"includeBaseData"`
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName *string `pulumi:"indexName"`
@@ -218,7 +218,7 @@ type secondaryIndexState struct {
 type SecondaryIndexState struct {
 	// A list of defined column for index, referenced from Table's primary keys or predefined columns.
 	DefinedColumns pulumi.StringArrayInput
-	// whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+	// whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
 	IncludeBaseData pulumi.BoolPtrInput
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName pulumi.StringPtrInput
@@ -245,7 +245,7 @@ func SecondaryIndexExists(ctx *pulumi.Context,
 type secondaryIndexArgs struct {
 	// A list of defined column for index, referenced from Table's primary keys or predefined columns.
 	DefinedColumns []string `pulumi:"definedColumns"`
-	// whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+	// whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
 	IncludeBaseData bool `pulumi:"includeBaseData"`
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName string `pulumi:"indexName"`
@@ -263,7 +263,7 @@ type secondaryIndexArgs struct {
 type SecondaryIndexArgs struct {
 	// A list of defined column for index, referenced from Table's primary keys or predefined columns.
 	DefinedColumns pulumi.StringArrayInput
-	// whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+	// whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
 	IncludeBaseData pulumi.BoolInput
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName pulumi.StringInput
@@ -369,7 +369,7 @@ func (o SecondaryIndexOutput) DefinedColumns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SecondaryIndex) pulumi.StringArrayOutput { return v.DefinedColumns }).(pulumi.StringArrayOutput)
 }
 
-// whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+// whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
 func (o SecondaryIndexOutput) IncludeBaseData() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SecondaryIndex) pulumi.BoolOutput { return v.IncludeBaseData }).(pulumi.BoolOutput)
 }

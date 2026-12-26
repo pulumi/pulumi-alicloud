@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
  *
- * > **NOTE:** Available in v1.172.0+.
+ * > **NOTE:** Available since v1.172.0+.
  *
  * ## Example Usage
  *
@@ -74,25 +74,25 @@ export interface GetTunnelsResult {
      */
     readonly id: string;
     /**
-     * A list of tunnel IDs.
+     * (List) A list of tunnel IDs.
      */
     readonly ids: string[];
     /**
-     * The OTS instance name.
+     * (String) The OTS instance name.
      */
     readonly instanceName: string;
     readonly nameRegex?: string;
     /**
-     * A list of tunnel names.
+     * (List) A list of tunnel names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The table name of the OTS which could not be changed.
+     * (String) The table name of the OTS which could not be changed.
      */
     readonly tableName: string;
     /**
-     * A list of tunnels. Each element contains the following attributes:
+     * A list of tunnels.
      */
     readonly tunnels: outputs.ots.GetTunnelsTunnel[];
 }
@@ -101,7 +101,7 @@ export interface GetTunnelsResult {
  *
  * For information about OTS tunnel and how to use it, see [Tunnel overview](https://www.alibabacloud.com/help/en/tablestore/latest/tunnel-service-overview).
  *
- * > **NOTE:** Available in v1.172.0+.
+ * > **NOTE:** Available since v1.172.0+.
  *
  * ## Example Usage
  *

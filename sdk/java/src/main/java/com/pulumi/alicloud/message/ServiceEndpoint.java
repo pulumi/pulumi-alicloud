@@ -90,7 +90,6 @@ public class ServiceEndpoint extends com.pulumi.resources.CustomResource {
     }
     /**
      * Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     @Export(name="endpointType", refs={String.class}, tree="[0]")
@@ -98,7 +97,6 @@ public class ServiceEndpoint extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     public Output<String> endpointType() {

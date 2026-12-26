@@ -17,12 +17,12 @@ public final class GetPublicIpAddressPoolCidrBlocksBlock {
      */
     private String cidrBlock;
     /**
-     * @return The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+     * @return (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Public Ip Address Pool Cidr Block.
+     * @return (String) The ID of the Public Ip Address Pool Cidr Block.
      * 
      */
     private String id;
@@ -37,12 +37,12 @@ public final class GetPublicIpAddressPoolCidrBlocksBlock {
      */
     private String status;
     /**
-     * @return The number of occupied IP addresses in the CIDR block.
+     * @return (Int) The number of occupied IP addresses in the CIDR block.
      * 
      */
     private Integer totalIpNum;
     /**
-     * @return The total number of available IP addresses in the CIDR block.
+     * @return (Int) The total number of available IP addresses in the CIDR block.
      * 
      */
     private Integer usedIpNum;
@@ -56,14 +56,14 @@ public final class GetPublicIpAddressPoolCidrBlocksBlock {
         return this.cidrBlock;
     }
     /**
-     * @return The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+     * @return (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Public Ip Address Pool Cidr Block.
+     * @return (String) The ID of the Public Ip Address Pool Cidr Block.
      * 
      */
     public String id() {
@@ -84,14 +84,14 @@ public final class GetPublicIpAddressPoolCidrBlocksBlock {
         return this.status;
     }
     /**
-     * @return The number of occupied IP addresses in the CIDR block.
+     * @return (Int) The number of occupied IP addresses in the CIDR block.
      * 
      */
     public Integer totalIpNum() {
         return this.totalIpNum;
     }
     /**
-     * @return The total number of available IP addresses in the CIDR block.
+     * @return (Int) The total number of available IP addresses in the CIDR block.
      * 
      */
     public Integer usedIpNum() {

@@ -248,14 +248,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.configuration;
     }
     /**
-     * Alarm rule creation time.
+     * (Int) Alarm rule creation time.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Alarm rule creation time.
+     * @return (Int) Alarm rule creation time.
      * 
      */
     public Output<Integer> createTime() {
@@ -318,14 +318,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.schedule;
     }
     /**
-     * Resource attribute field representing alarm status.
+     * Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Resource attribute field representing alarm status.
+     * @return Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
      * 
      */
     public Output<String> status() {

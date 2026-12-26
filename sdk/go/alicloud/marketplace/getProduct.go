@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Market product item details of Alibaba Cloud.
 //
-// > **NOTE:** Available in 1.69.0+
+// > **NOTE:** Available since v1.69.0+
 //
 // ## Example Usage
 //
@@ -67,7 +67,7 @@ type GetProductResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id          string `pulumi:"id"`
 	ProductCode string `pulumi:"productCode"`
-	// A product. It contains the following attributes:
+	// A product.
 	Products []GetProductProduct `pulumi:"products"`
 }
 
@@ -116,7 +116,7 @@ func (o GetProductResultOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductResult) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// A product. It contains the following attributes:
+// A product.
 func (o GetProductResultOutput) Products() GetProductProductArrayOutput {
 	return o.ApplyT(func(v GetProductResult) []GetProductProduct { return v.Products }).(GetProductProductArrayOutput)
 }

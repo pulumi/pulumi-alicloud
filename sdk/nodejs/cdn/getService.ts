@@ -54,11 +54,11 @@ export interface GetServiceArgs {
  */
 export interface GetServiceResult {
     /**
-     * The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
+     * (String) The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
      */
     readonly changingAffectTime: string;
     /**
-     * The metering method for the next cycle.
+     * (String) The metering method for the next cycle.
      */
     readonly changingChargeType: string;
     readonly enable?: string;
@@ -67,15 +67,15 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current billing method of the opened service, read back from the CDN service.
+     * (String) The current billing method of the opened service, read back from the CDN service.
      */
     readonly internetChargeType?: string;
     /**
-     * The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
+     * (String) The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
      */
     readonly openingTime: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }

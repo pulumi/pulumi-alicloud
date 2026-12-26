@@ -171,14 +171,14 @@ public final class ServiceQueueArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      * 
      */
     @Import(name="sseAlgorithm")
     private @Nullable Output<String> sseAlgorithm;
 
     /**
-     * @return The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * @return The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      * 
      */
     public Optional<Output<String>> sseAlgorithm() {
@@ -490,7 +490,7 @@ public final class ServiceQueueArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class ServiceQueueArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
          * 
          * @return builder
          * 

@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> LogicalRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+        /// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
         /// </summary>
         [Output("packageType")]
         public Output<string> PackageType { get; private set; } = null!;
@@ -245,7 +245,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? LogicalRegionId { get; set; }
 
         /// <summary>
-        /// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+        /// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
         /// </summary>
         [Input("packageType", required: true)]
         public Input<string> PackageType { get; set; } = null!;
@@ -325,7 +325,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? LogicalRegionId { get; set; }
 
         /// <summary>
-        /// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+        /// The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
         /// </summary>
         [Input("packageType")]
         public Input<string>? PackageType { get; set; }

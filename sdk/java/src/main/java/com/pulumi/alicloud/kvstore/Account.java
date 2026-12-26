@@ -177,14 +177,14 @@ public class Account extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.accountPasswordWo);
     }
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      * 
      */
     @Export(name="accountPasswordWoVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> accountPasswordWoVersion;
 
     /**
-     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      * 
      */
     public Output<Optional<Integer>> accountPasswordWoVersion() {
@@ -211,7 +211,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     /**
      * Privilege type of account.
      * - Normal: Common privilege.
-     *   Default to Normal.
+     *   Default to `Normal`.
      * 
      */
     @Export(name="accountType", refs={String.class}, tree="[0]")
@@ -220,7 +220,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     /**
      * @return Privilege type of account.
      * - Normal: Common privilege.
-     *   Default to Normal.
+     *   Default to `Normal`.
      * 
      */
     public Output<String> accountType() {
@@ -283,14 +283,14 @@ public class Account extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsEncryptionContext);
     }
     /**
-     * The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+     * (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+     * @return (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
      * 
      */
     public Output<String> status() {

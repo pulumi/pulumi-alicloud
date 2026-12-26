@@ -101,11 +101,11 @@ class _AiModelProviderState:
 
         :param pulumi.Input[_builtins.str] display_name: Model supplier presentation name. Required, no more than 128 characters in length.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
-        :param pulumi.Input[_builtins.int] model_count: The number of model cards currently associated with the model supplier.
+        :param pulumi.Input[_builtins.int] model_count: (Int) The number of model cards currently associated with the model supplier.
         :param pulumi.Input[_builtins.str] model_provider: Stable model vendor ID, no more than 128 characters in length.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ids: The full collection of AI service IDs to bind to the model vendor. If not passed, existing bindings are retained; if empty array, all bindings are cleared.
-        :param pulumi.Input[_builtins.str] source: Model supplier source.
-        :param pulumi.Input[_builtins.str] update_time: The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+        :param pulumi.Input[_builtins.str] source: (String) Model supplier source.
+        :param pulumi.Input[_builtins.str] update_time: (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
         """
         if display_name is not None:
             pulumi.set(__self__, "display_name", display_name)
@@ -150,7 +150,7 @@ class _AiModelProviderState:
     @pulumi.getter(name="modelCount")
     def model_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of model cards currently associated with the model supplier.
+        (Int) The number of model cards currently associated with the model supplier.
         """
         return pulumi.get(self, "model_count")
 
@@ -186,7 +186,7 @@ class _AiModelProviderState:
     @pulumi.getter
     def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Model supplier source.
+        (String) Model supplier source.
         """
         return pulumi.get(self, "source")
 
@@ -198,7 +198,7 @@ class _AiModelProviderState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+        (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
         """
         return pulumi.get(self, "update_time")
 
@@ -378,11 +378,11 @@ class AiModelProvider(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] display_name: Model supplier presentation name. Required, no more than 128 characters in length.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
-        :param pulumi.Input[_builtins.int] model_count: The number of model cards currently associated with the model supplier.
+        :param pulumi.Input[_builtins.int] model_count: (Int) The number of model cards currently associated with the model supplier.
         :param pulumi.Input[_builtins.str] model_provider: Stable model vendor ID, no more than 128 characters in length.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ids: The full collection of AI service IDs to bind to the model vendor. If not passed, existing bindings are retained; if empty array, all bindings are cleared.
-        :param pulumi.Input[_builtins.str] source: Model supplier source.
-        :param pulumi.Input[_builtins.str] update_time: The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+        :param pulumi.Input[_builtins.str] source: (String) Model supplier source.
+        :param pulumi.Input[_builtins.str] update_time: (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -437,7 +437,7 @@ class AiModelProvider(pulumi.CustomResource):
     @pulumi.getter(name="modelCount")
     def model_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of model cards currently associated with the model supplier.
+        (Int) The number of model cards currently associated with the model supplier.
         """
         return pulumi.get(self, "model_count")
 
@@ -461,7 +461,7 @@ class AiModelProvider(pulumi.CustomResource):
     @pulumi.getter
     def source(self) -> pulumi.Output[_builtins.str]:
         """
-        Model supplier source.
+        (String) Model supplier source.
         """
         return pulumi.get(self, "source")
 
@@ -469,7 +469,7 @@ class AiModelProvider(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+        (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
         """
         return pulumi.get(self, "update_time")
 

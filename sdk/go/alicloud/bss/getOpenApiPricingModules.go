@@ -56,6 +56,7 @@ func GetOpenApiPricingModules(ctx *pulumi.Context, args *GetOpenApiPricingModule
 
 // A collection of arguments for invoking getOpenApiPricingModules.
 type GetOpenApiPricingModulesArgs struct {
+	// A list of Price Module IDs.
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter results by Property name.
 	NameRegex *string `pulumi:"nameRegex"`
@@ -65,9 +66,9 @@ type GetOpenApiPricingModulesArgs struct {
 	ProductCode string `pulumi:"productCode"`
 	// The product type.
 	ProductType *string `pulumi:"productType"`
-	// Subscription type. Value:
-	// * Subscription: Prepaid.
-	// * PayAsYouGo: postpaid.
+	// Subscription type. Supported values:
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Postpaid.
 	SubscriptionType string `pulumi:"subscriptionType"`
 }
 
@@ -76,15 +77,18 @@ type GetOpenApiPricingModulesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Pricing Module Entries. Each element contains the following attributes:
+	// A list of Pricing Module Entries.
 	Modules   []GetOpenApiPricingModulesModule `pulumi:"modules"`
 	NameRegex *string                          `pulumi:"nameRegex"`
-	// A list of name of Pricing Modules.
-	Names            []string `pulumi:"names"`
-	OutputFile       *string  `pulumi:"outputFile"`
-	ProductCode      string   `pulumi:"productCode"`
-	ProductType      *string  `pulumi:"productType"`
-	SubscriptionType string   `pulumi:"subscriptionType"`
+	// (List) A list of name of Pricing Modules.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// (String) The product code.
+	ProductCode string `pulumi:"productCode"`
+	// (String) The product type.
+	ProductType *string `pulumi:"productType"`
+	// (String) The subscription type.
+	SubscriptionType string `pulumi:"subscriptionType"`
 }
 
 func GetOpenApiPricingModulesOutput(ctx *pulumi.Context, args GetOpenApiPricingModulesOutputArgs, opts ...pulumi.InvokeOption) GetOpenApiPricingModulesResultOutput {
@@ -94,6 +98,7 @@ func GetOpenApiPricingModulesOutput(ctx *pulumi.Context, args GetOpenApiPricingM
 
 // A collection of arguments for invoking getOpenApiPricingModules.
 type GetOpenApiPricingModulesOutputArgs struct {
+	// A list of Price Module IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter results by Property name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
@@ -103,9 +108,9 @@ type GetOpenApiPricingModulesOutputArgs struct {
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
 	// The product type.
 	ProductType pulumi.StringPtrInput `pulumi:"productType"`
-	// Subscription type. Value:
-	// * Subscription: Prepaid.
-	// * PayAsYouGo: postpaid.
+	// Subscription type. Supported values:
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Postpaid.
 	SubscriptionType pulumi.StringInput `pulumi:"subscriptionType"`
 }
 
@@ -137,7 +142,7 @@ func (o GetOpenApiPricingModulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Pricing Module Entries. Each element contains the following attributes:
+// A list of Pricing Module Entries.
 func (o GetOpenApiPricingModulesResultOutput) Modules() GetOpenApiPricingModulesModuleArrayOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) []GetOpenApiPricingModulesModule { return v.Modules }).(GetOpenApiPricingModulesModuleArrayOutput)
 }
@@ -146,7 +151,7 @@ func (o GetOpenApiPricingModulesResultOutput) NameRegex() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Pricing Modules.
+// (List) A list of name of Pricing Modules.
 func (o GetOpenApiPricingModulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -155,14 +160,17 @@ func (o GetOpenApiPricingModulesResultOutput) OutputFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The product code.
 func (o GetOpenApiPricingModulesResultOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
+// (String) The product type.
 func (o GetOpenApiPricingModulesResultOutput) ProductType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) *string { return v.ProductType }).(pulumi.StringPtrOutput)
 }
 
+// (String) The subscription type.
 func (o GetOpenApiPricingModulesResultOutput) SubscriptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesResult) string { return v.SubscriptionType }).(pulumi.StringOutput)
 }

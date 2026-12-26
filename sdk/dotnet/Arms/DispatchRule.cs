@@ -149,7 +149,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> DispatchRuleName { get; private set; } = null!;
 
         /// <summary>
-        /// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        /// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         /// </summary>
         [Output("dispatchType")]
         public Output<string?> DispatchType { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<ImmutableArray<Outputs.DispatchRuleGroupRule>> GroupRules { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        /// Specifies whether to send the restored alert. Valid values: `True`: sends the alert. false: does not send the alert.
         /// </summary>
         [Output("isRecover")]
         public Output<bool?> IsRecover { get; private set; } = null!;
@@ -185,7 +185,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<ImmutableArray<Outputs.DispatchRuleNotifyTemplate>> NotifyTemplates { get; private set; } = null!;
 
         /// <summary>
-        /// The resource status of Alert Dispatch Rule.
+        /// (String) The resource status of Alert Dispatch Rule.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string> DispatchRuleName { get; set; } = null!;
 
         /// <summary>
-        /// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        /// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         /// </summary>
         [Input("dispatchType")]
         public Input<string>? DispatchType { get; set; }
@@ -261,7 +261,7 @@ namespace Pulumi.AliCloud.Arms
         }
 
         /// <summary>
-        /// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        /// Specifies whether to send the restored alert. Valid values: `True`: sends the alert. false: does not send the alert.
         /// </summary>
         [Input("isRecover")]
         public Input<bool>? IsRecover { get; set; }
@@ -317,7 +317,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? DispatchRuleName { get; set; }
 
         /// <summary>
-        /// The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        /// The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         /// </summary>
         [Input("dispatchType")]
         public Input<string>? DispatchType { get; set; }
@@ -335,7 +335,7 @@ namespace Pulumi.AliCloud.Arms
         }
 
         /// <summary>
-        /// Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        /// Specifies whether to send the restored alert. Valid values: `True`: sends the alert. false: does not send the alert.
         /// </summary>
         [Input("isRecover")]
         public Input<bool>? IsRecover { get; set; }
@@ -377,7 +377,7 @@ namespace Pulumi.AliCloud.Arms
         }
 
         /// <summary>
-        /// The resource status of Alert Dispatch Rule.
+        /// (String) The resource status of Alert Dispatch Rule.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

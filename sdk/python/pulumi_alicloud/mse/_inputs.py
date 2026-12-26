@@ -22,35 +22,35 @@ __all__ = [
 class GatewaySlbListArgsDict(TypedDict):
     associate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The associate id.
+    (String) The associate id.
     """
     gateway_slb_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Mode of the gateway slb.
+    (String) The Mode of the gateway slb.
     """
     gateway_slb_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Status of the gateway slb.
+    (String) The Status of the gateway slb.
     """
     gmt_create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The creation time of the gateway slb.
+    (String) The creation time of the gateway slb.
     """
     slb_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the gateway slb.
+    (String) The ID of the gateway slb.
     """
     slb_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ip of the gateway slb.
+    (String) The ip of the gateway slb.
     """
     slb_port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The port of the gateway slb.
+    (String) The port of the gateway slb.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the gateway slb.
+    (String) The type of the gateway slb.
     """
 
 @pulumi.input_type
@@ -65,14 +65,14 @@ class GatewaySlbListArgs:
                  slb_port: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] associate_id: The associate id.
-        :param pulumi.Input[_builtins.str] gateway_slb_mode: The Mode of the gateway slb.
-        :param pulumi.Input[_builtins.str] gateway_slb_status: The Status of the gateway slb.
-        :param pulumi.Input[_builtins.str] gmt_create: The creation time of the gateway slb.
-        :param pulumi.Input[_builtins.str] slb_id: The ID of the gateway slb.
-        :param pulumi.Input[_builtins.str] slb_ip: The ip of the gateway slb.
-        :param pulumi.Input[_builtins.str] slb_port: The port of the gateway slb.
-        :param pulumi.Input[_builtins.str] type: The type of the gateway slb.
+        :param pulumi.Input[_builtins.str] associate_id: (String) The associate id.
+        :param pulumi.Input[_builtins.str] gateway_slb_mode: (String) The Mode of the gateway slb.
+        :param pulumi.Input[_builtins.str] gateway_slb_status: (String) The Status of the gateway slb.
+        :param pulumi.Input[_builtins.str] gmt_create: (String) The creation time of the gateway slb.
+        :param pulumi.Input[_builtins.str] slb_id: (String) The ID of the gateway slb.
+        :param pulumi.Input[_builtins.str] slb_ip: (String) The ip of the gateway slb.
+        :param pulumi.Input[_builtins.str] slb_port: (String) The port of the gateway slb.
+        :param pulumi.Input[_builtins.str] type: (String) The type of the gateway slb.
         """
         if associate_id is not None:
             pulumi.set(__self__, "associate_id", associate_id)
@@ -95,7 +95,7 @@ class GatewaySlbListArgs:
     @pulumi.getter(name="associateId")
     def associate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The associate id.
+        (String) The associate id.
         """
         return pulumi.get(self, "associate_id")
 
@@ -107,7 +107,7 @@ class GatewaySlbListArgs:
     @pulumi.getter(name="gatewaySlbMode")
     def gateway_slb_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Mode of the gateway slb.
+        (String) The Mode of the gateway slb.
         """
         return pulumi.get(self, "gateway_slb_mode")
 
@@ -119,7 +119,7 @@ class GatewaySlbListArgs:
     @pulumi.getter(name="gatewaySlbStatus")
     def gateway_slb_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Status of the gateway slb.
+        (String) The Status of the gateway slb.
         """
         return pulumi.get(self, "gateway_slb_status")
 
@@ -131,7 +131,7 @@ class GatewaySlbListArgs:
     @pulumi.getter(name="gmtCreate")
     def gmt_create(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the gateway slb.
+        (String) The creation time of the gateway slb.
         """
         return pulumi.get(self, "gmt_create")
 
@@ -143,7 +143,7 @@ class GatewaySlbListArgs:
     @pulumi.getter(name="slbId")
     def slb_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the gateway slb.
+        (String) The ID of the gateway slb.
         """
         return pulumi.get(self, "slb_id")
 
@@ -155,7 +155,7 @@ class GatewaySlbListArgs:
     @pulumi.getter(name="slbIp")
     def slb_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ip of the gateway slb.
+        (String) The ip of the gateway slb.
         """
         return pulumi.get(self, "slb_ip")
 
@@ -167,7 +167,7 @@ class GatewaySlbListArgs:
     @pulumi.getter(name="slbPort")
     def slb_port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The port of the gateway slb.
+        (String) The port of the gateway slb.
         """
         return pulumi.get(self, "slb_port")
 
@@ -179,7 +179,7 @@ class GatewaySlbListArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the gateway slb.
+        (String) The type of the gateway slb.
         """
         return pulumi.get(self, "type")
 

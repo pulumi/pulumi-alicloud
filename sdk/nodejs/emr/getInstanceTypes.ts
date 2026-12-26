@@ -10,7 +10,7 @@ import * as utilities from "../utilities";
  * The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
  * instance types available in Alibaba Cloud account when create a emr cluster.
  *
- * > **NOTE:** Available in 1.59.0+
+ * > **NOTE:** Available since v1.59.0+.
  *
  * ## Example Usage
  *
@@ -51,11 +51,15 @@ export function getInstanceTypes(args: GetInstanceTypesArgs, opts?: pulumi.Invok
  */
 export interface GetInstanceTypesArgs {
     /**
-     * The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      */
     clusterType: string;
     /**
-     * The destination resource of emr cluster instance
+     * The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      */
     destinationResource: string;
     /**
@@ -71,7 +75,7 @@ export interface GetInstanceTypesArgs {
      */
     outputFile?: string;
     /**
-     * Whether the current storage disk is local or not.
+     * Whether the current storage disk is local or not. Default Value: `false`.
      */
     supportLocalStorage?: boolean;
     /**
@@ -96,7 +100,7 @@ export interface GetInstanceTypesResult {
      */
     readonly id: string;
     /**
-     * A list of emr instance types IDs.
+     * (List) A list of emr instance types IDs.
      */
     readonly ids: string[];
     readonly instanceChargeType: string;
@@ -105,11 +109,11 @@ export interface GetInstanceTypesResult {
     readonly supportLocalStorage?: boolean;
     readonly supportNodeTypes?: string[];
     /**
-     * A list of emr instance types. Each element contains the following attributes:
+     * A list of emr instance types.
      */
     readonly types: outputs.emr.GetInstanceTypesType[];
     /**
-     * The available zone id in Alibaba Cloud account
+     * (String) The available zone id in Alibaba Cloud account
      */
     readonly zoneId?: string;
 }
@@ -117,7 +121,7 @@ export interface GetInstanceTypesResult {
  * The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
  * instance types available in Alibaba Cloud account when create a emr cluster.
  *
- * > **NOTE:** Available in 1.59.0+
+ * > **NOTE:** Available since v1.59.0+.
  *
  * ## Example Usage
  *
@@ -158,11 +162,15 @@ export function getInstanceTypesOutput(args: GetInstanceTypesOutputArgs, opts?: 
  */
 export interface GetInstanceTypesOutputArgs {
     /**
-     * The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      */
     clusterType: pulumi.Input<string>;
     /**
-     * The destination resource of emr cluster instance
+     * The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      */
     destinationResource: pulumi.Input<string>;
     /**
@@ -178,7 +186,7 @@ export interface GetInstanceTypesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Whether the current storage disk is local or not.
+     * Whether the current storage disk is local or not. Default Value: `false`.
      */
     supportLocalStorage?: pulumi.Input<boolean | undefined>;
     /**

@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig {
     /**
-     * @return IPsec Auth algorithm.
+     * @return (String) IPsec Auth algorithm.
      * 
      */
     private String ipsecAuthAlg;
     /**
-     * @return IPsec Encript algorithm.
+     * @return (String) IPsec Encript algorithm.
      * 
      */
     private String ipsecEncAlg;
     /**
-     * @return IPsec lifetime.
+     * @return (Int) IPsec lifetime.
      * 
      */
     private Integer ipsecLifetime;
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     private String ipsecPfs;
 
     private GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig() {}
     /**
-     * @return IPsec Auth algorithm.
+     * @return (String) IPsec Auth algorithm.
      * 
      */
     public String ipsecAuthAlg() {
         return this.ipsecAuthAlg;
     }
     /**
-     * @return IPsec Encript algorithm.
+     * @return (String) IPsec Encript algorithm.
      * 
      */
     public String ipsecEncAlg() {
         return this.ipsecEncAlg;
     }
     /**
-     * @return IPsec lifetime.
+     * @return (Int) IPsec lifetime.
      * 
      */
     public Integer ipsecLifetime() {
         return this.ipsecLifetime;
     }
     /**
-     * @return DH Group.
+     * @return (String) DH Group.
      * 
      */
     public String ipsecPfs() {

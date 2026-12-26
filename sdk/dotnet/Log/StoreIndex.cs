@@ -96,8 +96,6 @@ namespace Pulumi.AliCloud.Log
     {
         /// <summary>
         /// List configurations of field search index. See `FieldSearch` below.
-        /// 
-        /// &gt; **Note:** At least one of the "FullText" and "FieldSearch" should be specified.
         /// </summary>
         [Output("fieldSearches")]
         public Output<ImmutableArray<Outputs.StoreIndexFieldSearch>> FieldSearches { get; private set; } = null!;
@@ -109,7 +107,7 @@ namespace Pulumi.AliCloud.Log
         public Output<Outputs.StoreIndexFullText?> FullText { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable log reduce. Default to false.
+        /// Whether to enable log reduce. Default to `False`.
         /// </summary>
         [Output("logReduce")]
         public Output<bool?> LogReduce { get; private set; } = null!;
@@ -195,8 +193,6 @@ namespace Pulumi.AliCloud.Log
 
         /// <summary>
         /// List configurations of field search index. See `FieldSearch` below.
-        /// 
-        /// &gt; **Note:** At least one of the "FullText" and "FieldSearch" should be specified.
         /// </summary>
         public InputList<Inputs.StoreIndexFieldSearchArgs> FieldSearches
         {
@@ -211,7 +207,7 @@ namespace Pulumi.AliCloud.Log
         public Input<Inputs.StoreIndexFullTextArgs>? FullText { get; set; }
 
         /// <summary>
-        /// Whether to enable log reduce. Default to false.
+        /// Whether to enable log reduce. Default to `False`.
         /// </summary>
         [Input("logReduce")]
         public Input<bool>? LogReduce { get; set; }
@@ -271,8 +267,6 @@ namespace Pulumi.AliCloud.Log
 
         /// <summary>
         /// List configurations of field search index. See `FieldSearch` below.
-        /// 
-        /// &gt; **Note:** At least one of the "FullText" and "FieldSearch" should be specified.
         /// </summary>
         public InputList<Inputs.StoreIndexFieldSearchGetArgs> FieldSearches
         {
@@ -287,7 +281,7 @@ namespace Pulumi.AliCloud.Log
         public Input<Inputs.StoreIndexFullTextGetArgs>? FullText { get; set; }
 
         /// <summary>
-        /// Whether to enable log reduce. Default to false.
+        /// Whether to enable log reduce. Default to `False`.
         /// </summary>
         [Input("logReduce")]
         public Input<bool>? LogReduce { get; set; }

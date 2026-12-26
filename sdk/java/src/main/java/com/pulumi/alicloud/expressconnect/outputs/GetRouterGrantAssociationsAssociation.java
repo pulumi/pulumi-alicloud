@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetRouterGrantAssociationsAssociation {
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     private String createTime;
@@ -21,12 +21,12 @@ public final class GetRouterGrantAssociationsAssociation {
      */
     private String ecrId;
     /**
-     * @return The authorization ID.
+     * @return (String) The authorization ID.
      * 
      */
     private String grantId;
     /**
-     * @return The ID of the Grant Association.
+     * @return (String) The ID of the Grant Association.
      * 
      */
     private String id;
@@ -36,12 +36,12 @@ public final class GetRouterGrantAssociationsAssociation {
      */
     private String instanceId;
     /**
-     * @return The ID of the enterprise account to which the instance belongs.
+     * @return (String) The ID of the enterprise account to which the instance belongs.
      * 
      */
     private String instanceOwnerBid;
     /**
-     * @return The ID of the Alibaba Cloud account to which the instance belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the instance belongs.
      * 
      */
     private String instanceOwnerId;
@@ -58,24 +58,24 @@ public final class GetRouterGrantAssociationsAssociation {
      */
     private String instanceType;
     /**
-     * @return The time when the instance was modified.
+     * @return (String) The time when the instance was modified.
      * 
      */
     private String modifyTime;
     /**
-     * @return The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+     * @return (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
      * 
      */
     private String ownerId;
     /**
-     * @return The status of the authorized network instance.
+     * @return (String) The status of the authorized network instance.
      * 
      */
     private String status;
 
     private GetRouterGrantAssociationsAssociation() {}
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     public String createTime() {
@@ -89,14 +89,14 @@ public final class GetRouterGrantAssociationsAssociation {
         return this.ecrId;
     }
     /**
-     * @return The authorization ID.
+     * @return (String) The authorization ID.
      * 
      */
     public String grantId() {
         return this.grantId;
     }
     /**
-     * @return The ID of the Grant Association.
+     * @return (String) The ID of the Grant Association.
      * 
      */
     public String id() {
@@ -110,14 +110,14 @@ public final class GetRouterGrantAssociationsAssociation {
         return this.instanceId;
     }
     /**
-     * @return The ID of the enterprise account to which the instance belongs.
+     * @return (String) The ID of the enterprise account to which the instance belongs.
      * 
      */
     public String instanceOwnerBid() {
         return this.instanceOwnerBid;
     }
     /**
-     * @return The ID of the Alibaba Cloud account to which the instance belongs.
+     * @return (String) The ID of the Alibaba Cloud account to which the instance belongs.
      * 
      */
     public String instanceOwnerId() {
@@ -140,21 +140,21 @@ public final class GetRouterGrantAssociationsAssociation {
         return this.instanceType;
     }
     /**
-     * @return The time when the instance was modified.
+     * @return (String) The time when the instance was modified.
      * 
      */
     public String modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
+     * @return (String) The ID of the Alibaba Cloud account that owns the Express Connect Router instance.
      * 
      */
     public String ownerId() {
         return this.ownerId;
     }
     /**
-     * @return The status of the authorized network instance.
+     * @return (String) The status of the authorized network instance.
      * 
      */
     public String status() {

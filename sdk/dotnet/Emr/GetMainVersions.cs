@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getMainVersions` data source provides a collection of emr
         /// main versions available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getMainVersions` data source provides a collection of emr
         /// main versions available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -89,7 +89,7 @@ namespace Pulumi.AliCloud.Emr
         /// The `alicloud.emr.getMainVersions` data source provides a collection of emr
         /// main versions available in Alibaba Cloud account when create a emr cluster.
         /// 
-        /// &gt; **NOTE:** Available in 1.59.0+
+        /// &gt; **NOTE:** Available since v1.59.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Emr
     {
         public readonly ImmutableArray<string> ClusterTypes;
         /// <summary>
-        /// The version of the emr cluster instance.
+        /// (String) The version of the emr cluster instance.
         /// </summary>
         public readonly string? EmrVersion;
         /// <summary>
@@ -204,11 +204,11 @@ namespace Pulumi.AliCloud.Emr
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of emr instance types IDs.
+        /// (List) A list of emr instance types IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of versions of the emr cluster instance. Each element contains the following attributes:
+        /// A list of versions of the emr cluster instance.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMainVersionsMainVersionResult> MainVersions;
         public readonly string? OutputFile;

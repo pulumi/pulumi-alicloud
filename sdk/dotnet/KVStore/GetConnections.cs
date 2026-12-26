@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.KVStore
         /// <summary>
         /// This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
         /// 
-        /// &gt; **NOTE:** Available in v1.101.0+.
+        /// &gt; **NOTE:** Available since v1.101.0.
         /// 
         /// ## Example Usage
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.KVStore
         /// <summary>
         /// This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
         /// 
-        /// &gt; **NOTE:** Available in v1.101.0+.
+        /// &gt; **NOTE:** Available since v1.101.0.
         /// 
         /// ## Example Usage
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.KVStore
         /// <summary>
         /// This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
         /// 
-        /// &gt; **NOTE:** Available in v1.101.0+.
+        /// &gt; **NOTE:** Available since v1.101.0.
         /// 
         /// ## Example Usage
         /// 
@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class GetConnectionsResult
     {
         /// <summary>
-        /// Public network details of the specified resource. contains the following attributes:
+        /// Public network details of the specified resource.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionsConnectionResult> Connections;
         /// <summary>
@@ -159,7 +159,7 @@ namespace Pulumi.AliCloud.KVStore
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
+        /// (List) A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
         /// </summary>
         public readonly string Ids;
         public readonly string? OutputFile;

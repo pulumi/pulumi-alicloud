@@ -358,7 +358,7 @@ namespace Pulumi.AliCloud.Sls
     public sealed class GetEtlsResult
     {
         /// <summary>
-        /// A list of Etl Entries. Each element contains the following attributes:
+        /// A list of Etl Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEtlsEtlResult> Etls;
         /// <summary>
@@ -366,17 +366,17 @@ namespace Pulumi.AliCloud.Sls
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Etl IDs.
+        /// (List) A list of Etl IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Destination Logstore Name.
+        /// (String) Destination Logstore Name.
         /// </summary>
         public readonly string Logstore;
         public readonly int? Offset;
         public readonly string? OutputFile;
         /// <summary>
-        /// Target Project name.
+        /// (String) Target Project name.
         /// </summary>
         public readonly string Project;
         public readonly int? Size;

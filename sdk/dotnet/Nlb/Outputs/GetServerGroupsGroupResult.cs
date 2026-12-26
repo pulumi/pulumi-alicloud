@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Nlb.Outputs
     public sealed class GetServerGroupsGroupResult
     {
         /// <summary>
-        /// The protocol version.
+        /// (String) The protocol version.
         /// </summary>
         public readonly string AddressIpVersion;
         /// <summary>
-        /// Indicates whether connection draining is enabled.
+        /// (Bool) Indicates whether connection draining is enabled.
         /// </summary>
         public readonly bool ConnectionDrain;
         /// <summary>
-        /// The timeout period of connection draining. Unit: seconds.
+        /// (Int) The timeout period of connection draining. Unit: seconds.
         /// </summary>
         public readonly int ConnectionDrainTimeout;
         /// <summary>
@@ -30,23 +30,23 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsGroupHealthCheckResult> HealthChecks;
         /// <summary>
-        /// The ID of the Server Group.
+        /// (String) The ID of the Server Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+        /// (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
         /// </summary>
         public readonly string IpVersionAffinityMode;
         /// <summary>
-        /// Indicates whether client address retention is enabled.
+        /// (Bool) Indicates whether client address retention is enabled.
         /// </summary>
         public readonly bool PreserveClientIpEnabled;
         /// <summary>
-        /// The protocol used to forward requests to the backend servers.
+        /// (String) The protocol used to forward requests to the backend servers.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// The NLB instance.
+        /// (List) The NLB instance.
         /// </summary>
         public readonly ImmutableArray<string> RelatedLoadBalancerIds;
         /// <summary>
@@ -54,15 +54,15 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The routing algorithm.
+        /// (String) The routing algorithm.
         /// </summary>
         public readonly string Scheduler;
         /// <summary>
-        /// The number of server groups associated with the NLB instance.
+        /// (Int) The number of server groups associated with the NLB instance.
         /// </summary>
         public readonly int ServerCount;
         /// <summary>
-        /// The name of the server group.
+        /// (String) The name of the server group.
         /// </summary>
         public readonly string ServerGroupName;
         /// <summary>
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The ID of the VPC to which the server group belongs.
+        /// (String) The ID of the VPC to which the server group belongs.
         /// </summary>
         public readonly string VpcId;
 

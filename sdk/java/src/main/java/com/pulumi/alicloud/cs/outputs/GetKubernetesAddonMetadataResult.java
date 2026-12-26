@@ -12,7 +12,7 @@ import java.util.Objects;
 public final class GetKubernetesAddonMetadataResult {
     private String clusterId;
     /**
-     * @return The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
+     * @return (String) The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
      * 
      */
     private String configSchema;
@@ -29,7 +29,7 @@ public final class GetKubernetesAddonMetadataResult {
         return this.clusterId;
     }
     /**
-     * @return The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
+     * @return (String) The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
      * 
      */
     public String configSchema() {

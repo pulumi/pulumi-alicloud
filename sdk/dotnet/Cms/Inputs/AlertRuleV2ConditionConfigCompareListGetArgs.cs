@@ -12,9 +12,6 @@ namespace Pulumi.AliCloud.Cms.Inputs
 
     public sealed class AlertRuleV2ConditionConfigCompareListGetArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// Aggregation Function
-        /// </summary>
         [Input("aggregate")]
         public Input<string>? Aggregate { get; set; }
 
@@ -22,7 +19,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         public Input<string>? Operator { get; set; }
 
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         [Input("threshold")]
         public Input<double>? Threshold { get; set; }

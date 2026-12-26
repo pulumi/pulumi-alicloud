@@ -140,9 +140,9 @@ import (
 type MetricRuleBlackList struct {
 	pulumi.CustomResourceState
 
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category pulumi.StringOutput `pulumi:"category"`
-	// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+	// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The effective time range of the alert blacklist policy.
 	EffectiveTime pulumi.StringPtrOutput `pulumi:"effectiveTime"`
@@ -154,7 +154,7 @@ type MetricRuleBlackList struct {
 	Instances pulumi.StringArrayOutput `pulumi:"instances"`
 	// The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
 	IsEnable pulumi.BoolOutput `pulumi:"isEnable"`
-	// The ID of the blacklist policy.
+	// (String) The ID of the blacklist policy.
 	MetricRuleBlackListId pulumi.StringOutput `pulumi:"metricRuleBlackListId"`
 	// The name of the alert blacklist policy.
 	MetricRuleBlackListName pulumi.StringOutput `pulumi:"metricRuleBlackListName"`
@@ -164,9 +164,9 @@ type MetricRuleBlackList struct {
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
 	// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 	ScopeType pulumi.StringOutput `pulumi:"scopeType"`
-	// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+	// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 	ScopeValues pulumi.StringArrayOutput `pulumi:"scopeValues"`
-	// Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+	// (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
 }
 
@@ -212,9 +212,9 @@ func GetMetricRuleBlackList(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MetricRuleBlackList resources.
 type metricRuleBlackListState struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category *string `pulumi:"category"`
-	// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+	// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
 	CreateTime *string `pulumi:"createTime"`
 	// The effective time range of the alert blacklist policy.
 	EffectiveTime *string `pulumi:"effectiveTime"`
@@ -226,7 +226,7 @@ type metricRuleBlackListState struct {
 	Instances []string `pulumi:"instances"`
 	// The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
 	IsEnable *bool `pulumi:"isEnable"`
-	// The ID of the blacklist policy.
+	// (String) The ID of the blacklist policy.
 	MetricRuleBlackListId *string `pulumi:"metricRuleBlackListId"`
 	// The name of the alert blacklist policy.
 	MetricRuleBlackListName *string `pulumi:"metricRuleBlackListName"`
@@ -236,16 +236,16 @@ type metricRuleBlackListState struct {
 	Namespace *string `pulumi:"namespace"`
 	// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 	ScopeType *string `pulumi:"scopeType"`
-	// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+	// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 	ScopeValues []string `pulumi:"scopeValues"`
-	// Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+	// (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
 	UpdateTime *string `pulumi:"updateTime"`
 }
 
 type MetricRuleBlackListState struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category pulumi.StringPtrInput
-	// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+	// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
 	CreateTime pulumi.StringPtrInput
 	// The effective time range of the alert blacklist policy.
 	EffectiveTime pulumi.StringPtrInput
@@ -257,7 +257,7 @@ type MetricRuleBlackListState struct {
 	Instances pulumi.StringArrayInput
 	// The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
 	IsEnable pulumi.BoolPtrInput
-	// The ID of the blacklist policy.
+	// (String) The ID of the blacklist policy.
 	MetricRuleBlackListId pulumi.StringPtrInput
 	// The name of the alert blacklist policy.
 	MetricRuleBlackListName pulumi.StringPtrInput
@@ -267,9 +267,9 @@ type MetricRuleBlackListState struct {
 	Namespace pulumi.StringPtrInput
 	// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 	ScopeType pulumi.StringPtrInput
-	// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+	// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 	ScopeValues pulumi.StringArrayInput
-	// Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+	// (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
 	UpdateTime pulumi.StringPtrInput
 }
 
@@ -284,7 +284,7 @@ func MetricRuleBlackListExists(ctx *pulumi.Context,
 }
 
 type metricRuleBlackListArgs struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category string `pulumi:"category"`
 	// The effective time range of the alert blacklist policy.
 	EffectiveTime *string `pulumi:"effectiveTime"`
@@ -304,13 +304,13 @@ type metricRuleBlackListArgs struct {
 	Namespace string `pulumi:"namespace"`
 	// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 	ScopeType *string `pulumi:"scopeType"`
-	// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+	// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 	ScopeValues []string `pulumi:"scopeValues"`
 }
 
 // The set of arguments for constructing a MetricRuleBlackList resource.
 type MetricRuleBlackListArgs struct {
-	// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+	// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 	Category pulumi.StringInput
 	// The effective time range of the alert blacklist policy.
 	EffectiveTime pulumi.StringPtrInput
@@ -330,7 +330,7 @@ type MetricRuleBlackListArgs struct {
 	Namespace pulumi.StringInput
 	// The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
 	ScopeType pulumi.StringPtrInput
-	// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+	// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 	ScopeValues pulumi.StringArrayInput
 }
 
@@ -421,12 +421,12 @@ func (o MetricRuleBlackListOutput) ToMetricRuleBlackListOutputWithContext(ctx co
 	return o
 }
 
-// Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+// Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
 func (o MetricRuleBlackListOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *MetricRuleBlackList) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+// (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
 func (o MetricRuleBlackListOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *MetricRuleBlackList) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -456,7 +456,7 @@ func (o MetricRuleBlackListOutput) IsEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MetricRuleBlackList) pulumi.BoolOutput { return v.IsEnable }).(pulumi.BoolOutput)
 }
 
-// The ID of the blacklist policy.
+// (String) The ID of the blacklist policy.
 func (o MetricRuleBlackListOutput) MetricRuleBlackListId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MetricRuleBlackList) pulumi.StringOutput { return v.MetricRuleBlackListId }).(pulumi.StringOutput)
 }
@@ -481,12 +481,12 @@ func (o MetricRuleBlackListOutput) ScopeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *MetricRuleBlackList) pulumi.StringOutput { return v.ScopeType }).(pulumi.StringOutput)
 }
 
-// Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+// Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
 func (o MetricRuleBlackListOutput) ScopeValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MetricRuleBlackList) pulumi.StringArrayOutput { return v.ScopeValues }).(pulumi.StringArrayOutput)
 }
 
-// Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+// (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
 func (o MetricRuleBlackListOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *MetricRuleBlackList) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
 }

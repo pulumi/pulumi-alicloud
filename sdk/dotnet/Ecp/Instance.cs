@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Ecp
     /// 
     /// &gt; **NOTE:** Available since v1.158.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -116,7 +118,9 @@ namespace Pulumi.AliCloud.Ecp
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `EipBandwidth` cannot be modified.
+        /// The bandwidth of the elastic IP address (EIP).
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `EipBandwidth` cannot be modified.
         /// </summary>
         [Output("eipBandwidth")]
         public Output<int?> EipBandwidth { get; private set; } = null!;
@@ -152,7 +156,9 @@ namespace Pulumi.AliCloud.Ecp
         public Output<string?> KeyPairName { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `PaymentType` cannot be modified.
+        /// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `PaymentType` cannot be modified.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -172,7 +178,21 @@ namespace Pulumi.AliCloud.Ecp
         public Output<string?> PeriodUnit { get; private set; } = null!;
 
         /// <summary>
-        /// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `Resolution` can be modified.
+        /// (String, Available since v2.5.0) The private IP address of the instance.
+        /// </summary>
+        [Output("privateIp")]
+        public Output<string> PrivateIp { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        /// </summary>
+        [Output("publicIp")]
+        public Output<string> PublicIp { get; private set; } = null!;
+
+        /// <summary>
+        /// The resolution that you want to select for the ECP instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `Resolution` can be modified.
         /// </summary>
         [Output("resolution")]
         public Output<string> Resolution { get; private set; } = null!;
@@ -270,7 +290,9 @@ namespace Pulumi.AliCloud.Ecp
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `EipBandwidth` cannot be modified.
+        /// The bandwidth of the elastic IP address (EIP).
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `EipBandwidth` cannot be modified.
         /// </summary>
         [Input("eipBandwidth")]
         public Input<int>? EipBandwidth { get; set; }
@@ -306,7 +328,9 @@ namespace Pulumi.AliCloud.Ecp
         public Input<string>? KeyPairName { get; set; }
 
         /// <summary>
-        /// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `PaymentType` cannot be modified.
+        /// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `PaymentType` cannot be modified.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -326,7 +350,9 @@ namespace Pulumi.AliCloud.Ecp
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `Resolution` can be modified.
+        /// The resolution that you want to select for the ECP instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `Resolution` can be modified.
         /// </summary>
         [Input("resolution")]
         public Input<string>? Resolution { get; set; }
@@ -392,7 +418,9 @@ namespace Pulumi.AliCloud.Ecp
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The bandwidth of the elastic IP address (EIP). **NOTE:** From version 1.232.0, `EipBandwidth` cannot be modified.
+        /// The bandwidth of the elastic IP address (EIP).
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `EipBandwidth` cannot be modified.
         /// </summary>
         [Input("eipBandwidth")]
         public Input<int>? EipBandwidth { get; set; }
@@ -428,7 +456,9 @@ namespace Pulumi.AliCloud.Ecp
         public Input<string>? KeyPairName { get; set; }
 
         /// <summary>
-        /// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`. **NOTE:** From version 1.232.0, `PaymentType` cannot be modified.
+        /// The billing method of the ECP instance. Default value: `PayAsYouGo`. Valid values: `PayAsYouGo`,`Subscription`.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `PaymentType` cannot be modified.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -448,7 +478,21 @@ namespace Pulumi.AliCloud.Ecp
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The resolution that you want to select for the ECP instance. **NOTE:** From version 1.232.0, `Resolution` can be modified.
+        /// (String, Available since v2.5.0) The private IP address of the instance.
+        /// </summary>
+        [Input("privateIp")]
+        public Input<string>? PrivateIp { get; set; }
+
+        /// <summary>
+        /// (String, Available since v2.5.0) The elastic public IP address of the instance. It is empty if no EIP is allocated.
+        /// </summary>
+        [Input("publicIp")]
+        public Input<string>? PublicIp { get; set; }
+
+        /// <summary>
+        /// The resolution that you want to select for the ECP instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.232.0, `Resolution` can be modified.
         /// </summary>
         [Input("resolution")]
         public Input<string>? Resolution { get; set; }

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult
     {
         /// <summary>
-        /// The endpoint of the collector.
+        /// (String) The endpoint of the collector.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// Number of samples to be collected per million span.
+        /// (String) Number of samples to be collected per million span.
         /// </summary>
         public readonly string SamplingRatePerMillion;
 

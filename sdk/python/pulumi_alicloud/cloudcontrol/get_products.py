@@ -59,7 +59,7 @@ class GetProductsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Product IDs.
+        (List) A list of Product IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetProductsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Products.
+        (List) A list of name of Products.
         """
         return pulumi.get(self, "names")
 
@@ -85,7 +85,7 @@ class GetProductsResult:
     @pulumi.getter
     def products(self) -> Sequence['outputs.GetProductsProductResult']:
         """
-        A list of Product Entries. Each element contains the following attributes:
+        A list of Product Entries.
         """
         return pulumi.get(self, "products")
 

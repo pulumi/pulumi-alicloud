@@ -24,7 +24,7 @@ public final class GetRoutineCodeVersionsResult {
     private String routineName;
     private @Nullable String searchKeyWord;
     /**
-     * @return A list of Routine Code Versions. Each element contains the following attributes:
+     * @return A list of Routine Code Versions.
      * 
      */
     private List<GetRoutineCodeVersionsVersion> versions;
@@ -50,7 +50,7 @@ public final class GetRoutineCodeVersionsResult {
         return Optional.ofNullable(this.searchKeyWord);
     }
     /**
-     * @return A list of Routine Code Versions. Each element contains the following attributes:
+     * @return A list of Routine Code Versions.
      * 
      */
     public List<GetRoutineCodeVersionsVersion> versions() {

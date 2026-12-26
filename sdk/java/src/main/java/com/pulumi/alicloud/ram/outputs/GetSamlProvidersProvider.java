@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetSamlProvidersProvider {
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the IdP.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
      * 
      */
     private String arn;
     /**
-     * @return The description of SAML Provider.
+     * @return (String) The description of SAML Provider.
      * 
      */
     private String description;
     /**
-     * @return The encodedsaml metadata document.
+     * @return (String) The encodedsaml metadata document.
      * 
      */
     private String encodedsamlMetadataDocument;
     /**
-     * @return The ID of the SAML Provider.
+     * @return (String) The ID of the SAML Provider.
      * 
      */
     private String id;
     /**
-     * @return The saml provider name.
+     * @return (String) The saml provider name.
      * 
      */
     private String samlProviderName;
     /**
-     * @return The update time.
+     * @return (String) The update time.
      * 
      */
     private String updateDate;
 
     private GetSamlProvidersProvider() {}
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the IdP.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the IdP.
      * 
      */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return The description of SAML Provider.
+     * @return (String) The description of SAML Provider.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The encodedsaml metadata document.
+     * @return (String) The encodedsaml metadata document.
      * 
      */
     public String encodedsamlMetadataDocument() {
         return this.encodedsamlMetadataDocument;
     }
     /**
-     * @return The ID of the SAML Provider.
+     * @return (String) The ID of the SAML Provider.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The saml provider name.
+     * @return (String) The saml provider name.
      * 
      */
     public String samlProviderName() {
         return this.samlProviderName;
     }
     /**
-     * @return The update time.
+     * @return (String) The update time.
      * 
      */
     public String updateDate() {

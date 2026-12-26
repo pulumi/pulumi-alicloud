@@ -120,14 +120,14 @@ public class ApiDestination extends com.pulumi.resources.CustomResource {
         return this.connectionName;
     }
     /**
-     * The creation time of the Api Destination.
+     * (Int) The creation time of the Api Destination.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation time of the Api Destination.
+     * @return (Int) The creation time of the Api Destination.
      * 
      */
     public Output<Integer> createTime() {

@@ -13,7 +13,7 @@ import (
 
 // This data source provides Threat Detection Vul Whitelists of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.195.0+.
+// > **NOTE:** Available since v1.195.0+.
 //
 // ## Example Usage
 //
@@ -73,7 +73,7 @@ type GetVulWhitelistsResult struct {
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// A list of Vul Whitelist Entries. Each element contains the following attributes:
+	// A list of Vul Whitelist Entries.
 	Whitelists []GetVulWhitelistsWhitelist `pulumi:"whitelists"`
 }
 
@@ -132,7 +132,7 @@ func (o GetVulWhitelistsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetVulWhitelistsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// A list of Vul Whitelist Entries. Each element contains the following attributes:
+// A list of Vul Whitelist Entries.
 func (o GetVulWhitelistsResultOutput) Whitelists() GetVulWhitelistsWhitelistArrayOutput {
 	return o.ApplyT(func(v GetVulWhitelistsResult) []GetVulWhitelistsWhitelist { return v.Whitelists }).(GetVulWhitelistsWhitelistArrayOutput)
 }

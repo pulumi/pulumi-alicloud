@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.DataWorks
     public partial class DataSourceSharedRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the data source sharing rule.
+        /// (Int) The creation time of the data source sharing rule.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<int> DataSourceId { get; private set; } = null!;
 
         /// <summary>
-        /// The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+        /// (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
         /// </summary>
         [Output("dataSourceSharedRuleId")]
         public Output<string> DataSourceSharedRuleId { get; private set; } = null!;
@@ -241,7 +241,7 @@ namespace Pulumi.AliCloud.DataWorks
     public sealed class DataSourceSharedRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the data source sharing rule.
+        /// (Int) The creation time of the data source sharing rule.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -253,7 +253,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Input<int>? DataSourceId { get; set; }
 
         /// <summary>
-        /// The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+        /// (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
         /// </summary>
         [Input("dataSourceSharedRuleId")]
         public Input<string>? DataSourceSharedRuleId { get; set; }

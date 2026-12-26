@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigAccountIdentifierResult
     {
         /// <summary>
-        /// The authentication mode.
+        /// (String) The authentication mode.
         /// </summary>
         public readonly string DecodeType;
         /// <summary>
-        /// Match field.
+        /// (String) Match field.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The field that stores the decoded account information.
+        /// (String) The field that stores the decoded account information.
         /// </summary>
         public readonly string Position;
         /// <summary>
-        /// The priority of the current extraction configuration.
+        /// (Int) The priority of the current extraction configuration.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// The characteristics of the statistical object.
+        /// (String) The characteristics of the statistical object.
         /// </summary>
         public readonly string SubKey;
 

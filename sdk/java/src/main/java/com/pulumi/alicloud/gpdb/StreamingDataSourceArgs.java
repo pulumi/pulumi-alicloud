@@ -18,14 +18,14 @@ public final class StreamingDataSourceArgs extends com.pulumi.resources.Resource
     public static final StreamingDataSourceArgs Empty = new StreamingDataSourceArgs();
 
     /**
-     * The configurations of the data source.
+     * The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
      * 
      */
     @Import(name="dataSourceConfig", required=true)
     private Output<String> dataSourceConfig;
 
     /**
-     * @return The configurations of the data source.
+     * @return The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
      * 
      */
     public Output<String> dataSourceConfig() {
@@ -63,14 +63,14 @@ public final class StreamingDataSourceArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      * 
      */
     @Import(name="dataSourceType", required=true)
     private Output<String> dataSourceType;
 
     /**
-     * @return Data Source Type
+     * @return The data source type. Supported values:
      * 
      */
     public Output<String> dataSourceType() {
@@ -141,7 +141,7 @@ public final class StreamingDataSourceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dataSourceConfig The configurations of the data source.
+         * @param dataSourceConfig The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class StreamingDataSourceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dataSourceConfig The configurations of the data source.
+         * @param dataSourceConfig The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{&#34;brokers&#34;:&#34;kafka-1:9092,kafka-2:9092&#34;,&#34;delimiter&#34;:&#34;|&#34;,&#34;format&#34;:&#34;delimited&#34;,&#34;topic&#34;:&#34;example-topic&#34;}`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class StreamingDataSourceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class StreamingDataSourceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 

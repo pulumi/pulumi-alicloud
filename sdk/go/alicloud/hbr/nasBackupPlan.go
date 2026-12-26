@@ -18,7 +18,7 @@ import (
 //
 // > **NOTE:** Available since v1.132.0.
 //
-// > **NOTE:** Deprecated since v1.249.0.
+// > **DEPRECATED:** Deprecated since v1.249.0.
 //
 // > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 //
@@ -96,13 +96,13 @@ type NasBackupPlan struct {
 
 	// Backup type. Valid values: `COMPLETE`.
 	BackupType pulumi.StringOutput `pulumi:"backupType"`
-	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	//
 	// Deprecated: Field 'create_time' has been deprecated from provider version 1.153.0.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The role name created in the original account RAM backup by the cross account managed by the current account.
-	//
-	// > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
 	CrossAccountRoleName pulumi.StringPtrOutput `pulumi:"crossAccountRoleName"`
 	// The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
 	CrossAccountType pulumi.StringOutput `pulumi:"crossAccountType"`
@@ -116,7 +116,9 @@ type NasBackupPlan struct {
 	NasBackupPlanName pulumi.StringOutput `pulumi:"nasBackupPlanName"`
 	// This parameter specifies whether to use Windows VSS to define a backup path.
 	Options pulumi.StringPtrOutput `pulumi:"options"`
-	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+	//
+	// > **NOTE:** You should at least specify a backup path, empty array not allowed here.
 	Paths pulumi.StringArrayOutput `pulumi:"paths"`
 	// Backup retention days, the minimum is 1.
 	Retention pulumi.StringOutput `pulumi:"retention"`
@@ -180,13 +182,13 @@ func GetNasBackupPlan(ctx *pulumi.Context,
 type nasBackupPlanState struct {
 	// Backup type. Valid values: `COMPLETE`.
 	BackupType *string `pulumi:"backupType"`
-	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	//
 	// Deprecated: Field 'create_time' has been deprecated from provider version 1.153.0.
 	CreateTime *string `pulumi:"createTime"`
 	// The role name created in the original account RAM backup by the cross account managed by the current account.
-	//
-	// > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
 	CrossAccountRoleName *string `pulumi:"crossAccountRoleName"`
 	// The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
 	CrossAccountType *string `pulumi:"crossAccountType"`
@@ -200,7 +202,9 @@ type nasBackupPlanState struct {
 	NasBackupPlanName *string `pulumi:"nasBackupPlanName"`
 	// This parameter specifies whether to use Windows VSS to define a backup path.
 	Options *string `pulumi:"options"`
-	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+	//
+	// > **NOTE:** You should at least specify a backup path, empty array not allowed here.
 	Paths []string `pulumi:"paths"`
 	// Backup retention days, the minimum is 1.
 	Retention *string `pulumi:"retention"`
@@ -214,13 +218,13 @@ type nasBackupPlanState struct {
 type NasBackupPlanState struct {
 	// Backup type. Valid values: `COMPLETE`.
 	BackupType pulumi.StringPtrInput
-	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	//
 	// Deprecated: Field 'create_time' has been deprecated from provider version 1.153.0.
 	CreateTime pulumi.StringPtrInput
 	// The role name created in the original account RAM backup by the cross account managed by the current account.
-	//
-	// > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
 	CrossAccountRoleName pulumi.StringPtrInput
 	// The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
 	CrossAccountType pulumi.StringPtrInput
@@ -234,7 +238,9 @@ type NasBackupPlanState struct {
 	NasBackupPlanName pulumi.StringPtrInput
 	// This parameter specifies whether to use Windows VSS to define a backup path.
 	Options pulumi.StringPtrInput
-	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+	//
+	// > **NOTE:** You should at least specify a backup path, empty array not allowed here.
 	Paths pulumi.StringArrayInput
 	// Backup retention days, the minimum is 1.
 	Retention pulumi.StringPtrInput
@@ -258,13 +264,13 @@ func NasBackupPlanExists(ctx *pulumi.Context,
 type nasBackupPlanArgs struct {
 	// Backup type. Valid values: `COMPLETE`.
 	BackupType string `pulumi:"backupType"`
-	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	//
 	// Deprecated: Field 'create_time' has been deprecated from provider version 1.153.0.
 	CreateTime *string `pulumi:"createTime"`
 	// The role name created in the original account RAM backup by the cross account managed by the current account.
-	//
-	// > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
 	CrossAccountRoleName *string `pulumi:"crossAccountRoleName"`
 	// The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
 	CrossAccountType *string `pulumi:"crossAccountType"`
@@ -278,7 +284,9 @@ type nasBackupPlanArgs struct {
 	NasBackupPlanName string `pulumi:"nasBackupPlanName"`
 	// This parameter specifies whether to use Windows VSS to define a backup path.
 	Options *string `pulumi:"options"`
-	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+	//
+	// > **NOTE:** You should at least specify a backup path, empty array not allowed here.
 	Paths []string `pulumi:"paths"`
 	// Backup retention days, the minimum is 1.
 	Retention string `pulumi:"retention"`
@@ -293,13 +301,13 @@ type nasBackupPlanArgs struct {
 type NasBackupPlanArgs struct {
 	// Backup type. Valid values: `COMPLETE`.
 	BackupType pulumi.StringInput
-	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+	// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	//
 	// Deprecated: Field 'create_time' has been deprecated from provider version 1.153.0.
 	CreateTime pulumi.StringPtrInput
 	// The role name created in the original account RAM backup by the cross account managed by the current account.
-	//
-	// > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
 	CrossAccountRoleName pulumi.StringPtrInput
 	// The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
 	CrossAccountType pulumi.StringPtrInput
@@ -313,7 +321,9 @@ type NasBackupPlanArgs struct {
 	NasBackupPlanName pulumi.StringInput
 	// This parameter specifies whether to use Windows VSS to define a backup path.
 	Options pulumi.StringPtrInput
-	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+	// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+	//
+	// > **NOTE:** You should at least specify a backup path, empty array not allowed here.
 	Paths pulumi.StringArrayInput
 	// Backup retention days, the minimum is 1.
 	Retention pulumi.StringInput
@@ -416,7 +426,9 @@ func (o NasBackupPlanOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NasBackupPlan) pulumi.StringOutput { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+//
+// > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 //
 // Deprecated: Field 'create_time' has been deprecated from provider version 1.153.0.
 func (o NasBackupPlanOutput) CreateTime() pulumi.StringOutput {
@@ -424,8 +436,6 @@ func (o NasBackupPlanOutput) CreateTime() pulumi.StringOutput {
 }
 
 // The role name created in the original account RAM backup by the cross account managed by the current account.
-//
-// > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
 func (o NasBackupPlanOutput) CrossAccountRoleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NasBackupPlan) pulumi.StringPtrOutput { return v.CrossAccountRoleName }).(pulumi.StringPtrOutput)
 }
@@ -460,7 +470,9 @@ func (o NasBackupPlanOutput) Options() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NasBackupPlan) pulumi.StringPtrOutput { return v.Options }).(pulumi.StringPtrOutput)
 }
 
-// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+// List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+//
+// > **NOTE:** You should at least specify a backup path, empty array not allowed here.
 func (o NasBackupPlanOutput) Paths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NasBackupPlan) pulumi.StringArrayOutput { return v.Paths }).(pulumi.StringArrayOutput)
 }

@@ -30,7 +30,7 @@ class CaCertificateArgs:
         :param pulumi.Input[_builtins.str] ca_certificate: the content of the CA certificate.
         :param pulumi.Input[_builtins.str] ca_certificate_name: Name of the CA Certificate.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `ca_certificate_name` instead
-        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the slb_ca certificate belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the `slb_ca` certificate belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "ca_certificate", ca_certificate)
@@ -87,7 +87,7 @@ class CaCertificateArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Id of resource group which the slb_ca certificate belongs.
+        The Id of resource group which the `slb_ca` certificate belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -122,7 +122,7 @@ class _CaCertificateState:
         :param pulumi.Input[_builtins.str] ca_certificate: the content of the CA certificate.
         :param pulumi.Input[_builtins.str] ca_certificate_name: Name of the CA Certificate.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `ca_certificate_name` instead
-        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the slb_ca certificate belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the `slb_ca` certificate belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if ca_certificate is not None:
@@ -180,7 +180,7 @@ class _CaCertificateState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Id of resource group which the slb_ca certificate belongs.
+        The Id of resource group which the `slb_ca` certificate belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -231,30 +231,65 @@ class CaCertificate(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         foo = alicloud.slb.CaCertificate("foo",
-            ca_certificate_name="tf-testAccSlbCACertificate",
+            ca_certificate_name="tf-exampleSlbCACertificate",
             ca_certificate=\"\"\"-----BEGIN CERTIFICATE-----
-        MIIDRjCCAq+gAwIBAgIJAJn3ox4K13PoMA0GCSqGSIb3DQEBBQUAMHYxCzAJBgNV
-        BAYTAkNOMQswCQYDVQQIEwJCSjELMAkGA1UEBxMCQkoxDDAKBgNVBAoTA0FMSTEP
-        MA0GA1UECxMGQUxJWVVOMQ0wCwYDVQQDEwR0ZXN0MR8wHQYJKoZIhvcNAQkBFhB0
-        ZXN0QGhvdG1haWwuY29tMB4XDTE0MTEyNDA2MDQyNVoXDTI0MTEyMTA2MDQyNVow
-        djELMAkGA1UEBhMCQ04xCzAJBgNVBAgTAkJKMQswCQYDVQQHEwJCSjEMMAoGA1UE
-        ChMDQUxJMQ8wDQYDVQQLEwZBTElZVU4xDTALBgNVBAMTBHRlc3QxHzAdBgkqhkiG
-        9w0BCQEWEHRlc3RAaG90bWFpbC5jb20wgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJ
-        AoGBAM7SS3e9+Nj0HKAsRuIDNSsS3UK6b+62YQb2uuhKrp1HMrOx61WSDR2qkAnB
-        coG00Uz38EE+9DLYNUVQBK7aSgLP5M1Ak4wr4GqGyCgjejzzh3DshUzLCCy2rook
-        KOyRTlPX+Q5l7rE1fcSNzgepcae5i2sE1XXXzLRIDIvQxcspAgMBAAGjgdswgdgw
-        HQYDVR0OBBYEFBdy+OuMsvbkV7R14f0OyoLoh2z4MIGoBgNVHSMEgaAwgZ2AFBdy
-        +OuMsvbkV7R14f0OyoLoh2z4oXqkeDB2MQswCQYDVQQGEwJDTjELMAkGA1UECBMC
-        QkoxCzAJBgNVBAcTAkJKMQwwCgYDVQQKEwNBTEkxDzANBgNVBAsTBkFMSVlVTjEN
-        MAsGA1UEAxMEdGVzdDEfMB0GCSqGSIb3DQEJARYQdGVzdEBob3RtYWlsLmNvbYIJ
-        AJn3ox4K13PoMAwGA1UdEwQFMAMBAf8wDQYJKoZIhvcNAQEFBQADgYEAY7KOsnyT
-        cQzfhiiG7ASjiPakw5wXoycHt5GCvLG5htp2TKVzgv9QTliA3gtfv6oV4zRZx7X1
-        Ofi6hVgErtHaXJheuPVeW6eAW8mHBoEfvDAfU3y9waYrtUevSl07643bzKL6v+Qd
-        DUBTxOAvSYfXTtI90EAxEG/bJJyOm5LqoiA=
+        MIIDqjCCApKgAwIBAgIUVb/BVEMwkWhkXYtaaiBwgbEN0HwwDQYJKoZIhvcNAQEL
+        BQAwdTELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0Jl
+        aWppbmcxEDAOBgNVBAoMB0V4YW1wbGUxEjAQBgNVBAsMCVRlcnJhZm9ybTEcMBoG
+        A1UEAwwTc2xiLWNhLWV4YW1wbGUudGVzdDAeFw0yNjEyMDEwODIzMTRaFw0zNjEx
+        MjgwODIzMTRaMHUxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAwDgYD
+        VQQHDAdCZWlqaW5nMRAwDgYDVQQKDAdFeGFtcGxlMRIwEAYDVQQLDAlUZXJyYWZv
+        cm0xHDAaBgNVBAMME3NsYi1jYS1leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEB
+        AQUAA4IBDwAwggEKAoIBAQCj9ihos8jS1sidCihZO6DZHTPWbwp+vtrwCUA6nQZC
+        SyuWhex1k/eCnpP2Z/LCoMy/+/RNWi7R4WH+sCLPs+bf9v1kLwXRxfCshzHjVzh9
+        0LVfvFnGJ5Jx6eVZVtzojB+ux2NgsoT5CkXqwj+jGs0Le8v+nVk7fAl7VR+yqVaC
+        uPhSJ/DPHX0D67Nt4B5DLk2uFcrRBPoAILZI9qIvRh1OFk8OjBt3lBuEX6abpOmD
+        jJ4+ZJPp6fWl0J239nPwz0jYywQQRSH4FLQItCYRi5kGnVdelhHwk7XBczFBlGAM
+        sHAJbRIjAGsfUwMOsY9OOhG7OuS6Tebceu3Pyafzv4DtAgMBAAGjMjAwMB0GA1Ud
+        DgQWBBQC5OzNL9oZz1H1cZGvyvHwYt6qxjAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
+        SIb3DQEBCwUAA4IBAQADaY9caDA6ya8LfHbQkTwDD4U3n0upxkRYQNNEQQuhHgr+
+        MDJAudHfCCsotIRA8R4MPDqUYH2FDwp+dKH2V80/T1JkuKRAVXGYy1ZPLjaz3YPC
+        skWtkSNMcUmfOfYHDNuczFhlwHSmVRX7EqyFxW7QcXr75MTxiNyxXOxZIhBxjx/y
+        Q1moU5tk+xfxZHJA5p3cL/W00JW7sYSFCyIXes57g45lhiF9/1FoJWwcHdashqSO
+        vRJJG9qwaOp++CKkC2ps0wG5rOh6Am2tfLXczwtxc96m1b3PBWFneJqklugIzkq6
+        2GTBVOwcxJxxDV89MCOKumR650Z3LQNRwZgHYPZQ
         -----END CERTIFICATE-----\"\"\")
         ```
 
-        * using CA certificate file
+        * using CA certificate content with a heredoc
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        foo_heredoc = alicloud.slb.CaCertificate("foo-heredoc",
+            ca_certificate_name="tf-exampleSlbCACertificate",
+            ca_certificate=\"\"\"-----BEGIN CERTIFICATE-----
+        MIIDqjCCApKgAwIBAgIUVb/BVEMwkWhkXYtaaiBwgbEN0HwwDQYJKoZIhvcNAQEL
+        BQAwdTELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0Jl
+        aWppbmcxEDAOBgNVBAoMB0V4YW1wbGUxEjAQBgNVBAsMCVRlcnJhZm9ybTEcMBoG
+        A1UEAwwTc2xiLWNhLWV4YW1wbGUudGVzdDAeFw0yNjEyMDEwODIzMTRaFw0zNjEx
+        MjgwODIzMTRaMHUxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAwDgYD
+        VQQHDAdCZWlqaW5nMRAwDgYDVQQKDAdFeGFtcGxlMRIwEAYDVQQLDAlUZXJyYWZv
+        cm0xHDAaBgNVBAMME3NsYi1jYS1leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEB
+        AQUAA4IBDwAwggEKAoIBAQCj9ihos8jS1sidCihZO6DZHTPWbwp+vtrwCUA6nQZC
+        SyuWhex1k/eCnpP2Z/LCoMy/+/RNWi7R4WH+sCLPs+bf9v1kLwXRxfCshzHjVzh9
+        0LVfvFnGJ5Jx6eVZVtzojB+ux2NgsoT5CkXqwj+jGs0Le8v+nVk7fAl7VR+yqVaC
+        uPhSJ/DPHX0D67Nt4B5DLk2uFcrRBPoAILZI9qIvRh1OFk8OjBt3lBuEX6abpOmD
+        jJ4+ZJPp6fWl0J239nPwz0jYywQQRSH4FLQItCYRi5kGnVdelhHwk7XBczFBlGAM
+        sHAJbRIjAGsfUwMOsY9OOhG7OuS6Tebceu3Pyafzv4DtAgMBAAGjMjAwMB0GA1Ud
+        DgQWBBQC5OzNL9oZz1H1cZGvyvHwYt6qxjAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
+        SIb3DQEBCwUAA4IBAQADaY9caDA6ya8LfHbQkTwDD4U3n0upxkRYQNNEQQuhHgr+
+        MDJAudHfCCsotIRA8R4MPDqUYH2FDwp+dKH2V80/T1JkuKRAVXGYy1ZPLjaz3YPC
+        skWtkSNMcUmfOfYHDNuczFhlwHSmVRX7EqyFxW7QcXr75MTxiNyxXOxZIhBxjx/y
+        Q1moU5tk+xfxZHJA5p3cL/W00JW7sYSFCyIXes57g45lhiF9/1FoJWwcHdashqSO
+        vRJJG9qwaOp++CKkC2ps0wG5rOh6Am2tfLXczwtxc96m1b3PBWFneJqklugIzkq6
+        2GTBVOwcxJxxDV89MCOKumR650Z3LQNRwZgHYPZQ
+        -----END CERTIFICATE-----
+        \"\"\")
+        ```
+
+        📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
 
@@ -270,7 +305,7 @@ class CaCertificate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ca_certificate: the content of the CA certificate.
         :param pulumi.Input[_builtins.str] ca_certificate_name: Name of the CA Certificate.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `ca_certificate_name` instead
-        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the slb_ca certificate belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the `slb_ca` certificate belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         ...
@@ -297,30 +332,65 @@ class CaCertificate(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         foo = alicloud.slb.CaCertificate("foo",
-            ca_certificate_name="tf-testAccSlbCACertificate",
+            ca_certificate_name="tf-exampleSlbCACertificate",
             ca_certificate=\"\"\"-----BEGIN CERTIFICATE-----
-        MIIDRjCCAq+gAwIBAgIJAJn3ox4K13PoMA0GCSqGSIb3DQEBBQUAMHYxCzAJBgNV
-        BAYTAkNOMQswCQYDVQQIEwJCSjELMAkGA1UEBxMCQkoxDDAKBgNVBAoTA0FMSTEP
-        MA0GA1UECxMGQUxJWVVOMQ0wCwYDVQQDEwR0ZXN0MR8wHQYJKoZIhvcNAQkBFhB0
-        ZXN0QGhvdG1haWwuY29tMB4XDTE0MTEyNDA2MDQyNVoXDTI0MTEyMTA2MDQyNVow
-        djELMAkGA1UEBhMCQ04xCzAJBgNVBAgTAkJKMQswCQYDVQQHEwJCSjEMMAoGA1UE
-        ChMDQUxJMQ8wDQYDVQQLEwZBTElZVU4xDTALBgNVBAMTBHRlc3QxHzAdBgkqhkiG
-        9w0BCQEWEHRlc3RAaG90bWFpbC5jb20wgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJ
-        AoGBAM7SS3e9+Nj0HKAsRuIDNSsS3UK6b+62YQb2uuhKrp1HMrOx61WSDR2qkAnB
-        coG00Uz38EE+9DLYNUVQBK7aSgLP5M1Ak4wr4GqGyCgjejzzh3DshUzLCCy2rook
-        KOyRTlPX+Q5l7rE1fcSNzgepcae5i2sE1XXXzLRIDIvQxcspAgMBAAGjgdswgdgw
-        HQYDVR0OBBYEFBdy+OuMsvbkV7R14f0OyoLoh2z4MIGoBgNVHSMEgaAwgZ2AFBdy
-        +OuMsvbkV7R14f0OyoLoh2z4oXqkeDB2MQswCQYDVQQGEwJDTjELMAkGA1UECBMC
-        QkoxCzAJBgNVBAcTAkJKMQwwCgYDVQQKEwNBTEkxDzANBgNVBAsTBkFMSVlVTjEN
-        MAsGA1UEAxMEdGVzdDEfMB0GCSqGSIb3DQEJARYQdGVzdEBob3RtYWlsLmNvbYIJ
-        AJn3ox4K13PoMAwGA1UdEwQFMAMBAf8wDQYJKoZIhvcNAQEFBQADgYEAY7KOsnyT
-        cQzfhiiG7ASjiPakw5wXoycHt5GCvLG5htp2TKVzgv9QTliA3gtfv6oV4zRZx7X1
-        Ofi6hVgErtHaXJheuPVeW6eAW8mHBoEfvDAfU3y9waYrtUevSl07643bzKL6v+Qd
-        DUBTxOAvSYfXTtI90EAxEG/bJJyOm5LqoiA=
+        MIIDqjCCApKgAwIBAgIUVb/BVEMwkWhkXYtaaiBwgbEN0HwwDQYJKoZIhvcNAQEL
+        BQAwdTELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0Jl
+        aWppbmcxEDAOBgNVBAoMB0V4YW1wbGUxEjAQBgNVBAsMCVRlcnJhZm9ybTEcMBoG
+        A1UEAwwTc2xiLWNhLWV4YW1wbGUudGVzdDAeFw0yNjEyMDEwODIzMTRaFw0zNjEx
+        MjgwODIzMTRaMHUxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAwDgYD
+        VQQHDAdCZWlqaW5nMRAwDgYDVQQKDAdFeGFtcGxlMRIwEAYDVQQLDAlUZXJyYWZv
+        cm0xHDAaBgNVBAMME3NsYi1jYS1leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEB
+        AQUAA4IBDwAwggEKAoIBAQCj9ihos8jS1sidCihZO6DZHTPWbwp+vtrwCUA6nQZC
+        SyuWhex1k/eCnpP2Z/LCoMy/+/RNWi7R4WH+sCLPs+bf9v1kLwXRxfCshzHjVzh9
+        0LVfvFnGJ5Jx6eVZVtzojB+ux2NgsoT5CkXqwj+jGs0Le8v+nVk7fAl7VR+yqVaC
+        uPhSJ/DPHX0D67Nt4B5DLk2uFcrRBPoAILZI9qIvRh1OFk8OjBt3lBuEX6abpOmD
+        jJ4+ZJPp6fWl0J239nPwz0jYywQQRSH4FLQItCYRi5kGnVdelhHwk7XBczFBlGAM
+        sHAJbRIjAGsfUwMOsY9OOhG7OuS6Tebceu3Pyafzv4DtAgMBAAGjMjAwMB0GA1Ud
+        DgQWBBQC5OzNL9oZz1H1cZGvyvHwYt6qxjAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
+        SIb3DQEBCwUAA4IBAQADaY9caDA6ya8LfHbQkTwDD4U3n0upxkRYQNNEQQuhHgr+
+        MDJAudHfCCsotIRA8R4MPDqUYH2FDwp+dKH2V80/T1JkuKRAVXGYy1ZPLjaz3YPC
+        skWtkSNMcUmfOfYHDNuczFhlwHSmVRX7EqyFxW7QcXr75MTxiNyxXOxZIhBxjx/y
+        Q1moU5tk+xfxZHJA5p3cL/W00JW7sYSFCyIXes57g45lhiF9/1FoJWwcHdashqSO
+        vRJJG9qwaOp++CKkC2ps0wG5rOh6Am2tfLXczwtxc96m1b3PBWFneJqklugIzkq6
+        2GTBVOwcxJxxDV89MCOKumR650Z3LQNRwZgHYPZQ
         -----END CERTIFICATE-----\"\"\")
         ```
 
-        * using CA certificate file
+        * using CA certificate content with a heredoc
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        foo_heredoc = alicloud.slb.CaCertificate("foo-heredoc",
+            ca_certificate_name="tf-exampleSlbCACertificate",
+            ca_certificate=\"\"\"-----BEGIN CERTIFICATE-----
+        MIIDqjCCApKgAwIBAgIUVb/BVEMwkWhkXYtaaiBwgbEN0HwwDQYJKoZIhvcNAQEL
+        BQAwdTELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0Jl
+        aWppbmcxEDAOBgNVBAoMB0V4YW1wbGUxEjAQBgNVBAsMCVRlcnJhZm9ybTEcMBoG
+        A1UEAwwTc2xiLWNhLWV4YW1wbGUudGVzdDAeFw0yNjEyMDEwODIzMTRaFw0zNjEx
+        MjgwODIzMTRaMHUxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAwDgYD
+        VQQHDAdCZWlqaW5nMRAwDgYDVQQKDAdFeGFtcGxlMRIwEAYDVQQLDAlUZXJyYWZv
+        cm0xHDAaBgNVBAMME3NsYi1jYS1leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEB
+        AQUAA4IBDwAwggEKAoIBAQCj9ihos8jS1sidCihZO6DZHTPWbwp+vtrwCUA6nQZC
+        SyuWhex1k/eCnpP2Z/LCoMy/+/RNWi7R4WH+sCLPs+bf9v1kLwXRxfCshzHjVzh9
+        0LVfvFnGJ5Jx6eVZVtzojB+ux2NgsoT5CkXqwj+jGs0Le8v+nVk7fAl7VR+yqVaC
+        uPhSJ/DPHX0D67Nt4B5DLk2uFcrRBPoAILZI9qIvRh1OFk8OjBt3lBuEX6abpOmD
+        jJ4+ZJPp6fWl0J239nPwz0jYywQQRSH4FLQItCYRi5kGnVdelhHwk7XBczFBlGAM
+        sHAJbRIjAGsfUwMOsY9OOhG7OuS6Tebceu3Pyafzv4DtAgMBAAGjMjAwMB0GA1Ud
+        DgQWBBQC5OzNL9oZz1H1cZGvyvHwYt6qxjAPBgNVHRMBAf8EBTADAQH/MA0GCSqG
+        SIb3DQEBCwUAA4IBAQADaY9caDA6ya8LfHbQkTwDD4U3n0upxkRYQNNEQQuhHgr+
+        MDJAudHfCCsotIRA8R4MPDqUYH2FDwp+dKH2V80/T1JkuKRAVXGYy1ZPLjaz3YPC
+        skWtkSNMcUmfOfYHDNuczFhlwHSmVRX7EqyFxW7QcXr75MTxiNyxXOxZIhBxjx/y
+        Q1moU5tk+xfxZHJA5p3cL/W00JW7sYSFCyIXes57g45lhiF9/1FoJWwcHdashqSO
+        vRJJG9qwaOp++CKkC2ps0wG5rOh6Am2tfLXczwtxc96m1b3PBWFneJqklugIzkq6
+        2GTBVOwcxJxxDV89MCOKumR650Z3LQNRwZgHYPZQ
+        -----END CERTIFICATE-----
+        \"\"\")
+        ```
+
+        📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
 
@@ -392,7 +462,7 @@ class CaCertificate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ca_certificate: the content of the CA certificate.
         :param pulumi.Input[_builtins.str] ca_certificate_name: Name of the CA Certificate.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.123.1. New field `ca_certificate_name` instead
-        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the slb_ca certificate belongs.
+        :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the `slb_ca` certificate belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -451,7 +521,7 @@ class CaCertificate(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Id of resource group which the slb_ca certificate belongs.
+        The Id of resource group which the `slb_ca` certificate belongs.
         """
         return pulumi.get(self, "resource_group_id")
 

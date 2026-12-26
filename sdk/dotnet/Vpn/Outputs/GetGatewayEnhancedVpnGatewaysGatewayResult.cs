@@ -14,39 +14,43 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayEnhancedVpnGatewaysGatewayResult
     {
         /// <summary>
-        /// Specifies whether to automatically propagate BGP routes to the VPC.
+        /// (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
         /// </summary>
         public readonly bool AutoPropagate;
         /// <summary>
-        /// The time when the VPN gateway was created.
+        /// (Int) The time when the VPN gateway was created.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The description of the VPN gateway.
+        /// (String) The description of the VPN gateway.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the backup VSwitch to which the VPN gateway is attached.
+        /// (String) The ID of the backup VSwitch to which the VPN gateway is attached.
         /// </summary>
         public readonly string DisasterRecoveryVswitchId;
         /// <summary>
-        /// VPN gateway type.
+        /// (String) VPN gateway type.
         /// </summary>
         public readonly string GatewayType;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Type of Gateway.
+        /// (String) Type of Gateway.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The status of the resource
+        /// (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+        /// </summary>
+        public readonly string ResourceGroupId;
+        /// <summary>
+        /// The status of the resource. Supported values:
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The Tag of.
+        /// (Map) The Tag of.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
@@ -54,7 +58,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The name of the VPN gateway.
+        /// (String) The name of the VPN gateway.
         /// </summary>
         public readonly string VpnGatewayName;
         /// <summary>
@@ -62,11 +66,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string VpnInstanceId;
         /// <summary>
-        /// The Type of Vpn.
+        /// (String) The Type of Vpn.
         /// </summary>
         public readonly string VpnType;
         /// <summary>
-        /// The ID of the VSwitch to which the VPN gateway is attached.
+        /// (String) The ID of the VSwitch to which the VPN gateway is attached.
         /// </summary>
         public readonly string VswitchId;
 
@@ -85,6 +89,8 @@ namespace Pulumi.AliCloud.Vpn.Outputs
             string id,
 
             string networkType,
+
+            string resourceGroupId,
 
             string status,
 
@@ -107,6 +113,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
             GatewayType = gatewayType;
             Id = id;
             NetworkType = networkType;
+            ResourceGroupId = resourceGroupId;
             Status = status;
             Tags = tags;
             VpcId = vpcId;

@@ -45,18 +45,14 @@ export interface GetClassDetailsArgs {
     classCode: string;
     /**
      * The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      */
     commodityCode: string;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      */
     engine: string;
     /**
@@ -74,7 +70,7 @@ export interface GetClassDetailsArgs {
  */
 export interface GetClassDetailsResult {
     /**
-     * The RDS edition of the instance. Valid values:
+     * (String) The RDS edition of the instance. Valid values:
      * * **Basic**: Basic Edition.
      * * **HighAvailability**: High-availability Edition.
      * * **AlwaysOn**: Cluster Edition.
@@ -83,16 +79,16 @@ export interface GetClassDetailsResult {
     readonly category: string;
     readonly classCode: string;
     /**
-     * The specification family.
+     * (String) The specification family.
      */
     readonly classGroup: string;
     readonly commodityCode: string;
     /**
-     * The number of CPU cores corresponding to the instance specification. Unit: pieces.
+     * (String) The number of CPU cores corresponding to the instance specification. Unit: pieces.
      */
     readonly cpu: string;
     /**
-     * The storage type of the instance. Valid values:
+     * (String) The storage type of the instance. Valid values:
      * * **local_ssd**: specifies to use local SSDs.
      * * **cloud_ssd**: specifies to use standard SSDs.
      * * **cloud_essd**: specifies to use enhanced SSDs (ESSDs).
@@ -107,27 +103,27 @@ export interface GetClassDetailsResult {
      */
     readonly id: string;
     /**
-     * The architecture of the instance type.
+     * (String) The architecture of the instance type.
      */
     readonly instructionSetArch: string;
     /**
-     * The maximum number of connections.
+     * (String) The maximum number of connections.
      */
     readonly maxConnections: string;
     /**
-     * The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
+     * (String) The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
      */
     readonly maxIombps: string;
     /**
-     * The maximum IOPS of the instance.
+     * (String) The maximum IOPS of the instance.
      */
     readonly maxIops: string;
     /**
-     * The memory capacity that is supported by the instance type. Unit: GB.
+     * (String) The memory capacity that is supported by the instance type. Unit: GB.
      */
     readonly memoryClass: string;
     /**
-     * The fee that you must pay for the instance type. Unit: cent (RMB).
+     * (String) The fee that you must pay for the instance type. Unit: cent (RMB).
      */
     readonly referencePrice: string;
 }
@@ -172,18 +168,14 @@ export interface GetClassDetailsOutputArgs {
     classCode: pulumi.Input<string>;
     /**
      * The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      */
     commodityCode: pulumi.Input<string>;
     /**
-     * Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      */
     engine: pulumi.Input<string>;
     /**

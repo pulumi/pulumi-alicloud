@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointsEndpointAddressItemResult> AddressItems;
         /// <summary>
-        /// Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+        /// (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
         /// </summary>
         public readonly string AutoAddNewNodes;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly string DbEndpointId;
         /// <summary>
-        /// The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `Load`.
+        /// (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `Load`.
         /// </summary>
         public readonly string EndpointConfig;
         /// <summary>
-        /// Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+        /// (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
         /// </summary>
         public readonly string EndpointType;
         /// <summary>
-        /// A list of nodes that connect to the address configuration.
+        /// (String) A list of nodes that connect to the address configuration.
         /// </summary>
         public readonly string Nodes;
         /// <summary>
-        /// Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+        /// (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
         /// </summary>
         public readonly string ReadWriteMode;
 

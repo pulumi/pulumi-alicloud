@@ -94,7 +94,7 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const defaultCluster = new alicloud.emr.Cluster("default", {
- *     name: "terraform-create-cluster-test",
+ *     name: "terraform-create-cluster",
  *     emrVer: _default.then(_default => _default.mainVersions?.[0]?.emrVersion),
  *     clusterType: _default.then(_default => _default.mainVersions?.[0]?.clusterTypes?.[0]),
  *     hostGroups: [
@@ -145,6 +145,7 @@ import * as utilities from "../utilities";
  * ```
  *
  * ### 2. Scale Up
+ *
  * The hosts of EMR Cluster are orginized as host group. Scaling up/down is operating host group.
  *
  * In the case of scaling up cluster, we should add the nodeCount of some host group.
@@ -231,7 +232,7 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const defaultCluster = new alicloud.emr.Cluster("default", {
- *     name: "terraform-resize-cluster-test",
+ *     name: "terraform-resize-cluster",
  *     emrVer: _default.then(_default => _default.mainVersions?.[0]?.emrVersion),
  *     clusterType: _default.then(_default => _default.mainVersions?.[0]?.clusterTypes?.[0]),
  *     hostGroups: [
@@ -366,7 +367,7 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const defaultCluster = new alicloud.emr.Cluster("default", {
- *     name: "terraform-resize-cluster-test",
+ *     name: "terraform-resize-cluster",
  *     emrVer: _default.then(_default => _default.mainVersions?.[0]?.emrVersion),
  *     clusterType: _default.then(_default => _default.mainVersions?.[0]?.clusterTypes?.[0]),
  *     hostGroups: [
@@ -491,7 +492,7 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const gateway = new alicloud.emr.Cluster("gateway", {
- *     name: "terraform-gateway-cluster-test",
+ *     name: "terraform-gateway-cluster",
  *     emrVer: _default.then(_default => _default.mainVersions?.[0]?.emrVersion),
  *     clusterType: "GATEWAY",
  *     hostGroups: [{
@@ -568,23 +569,23 @@ export class Cluster extends pulumi.CustomResource {
     }
 
     /**
-     * Boot action parameters.
+     * Boot action parameters. See `bootstrapAction` below.
      */
     declare public readonly bootstrapActions: pulumi.Output<outputs.emr.ClusterBootstrapAction[] | undefined>;
     /**
-     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
      */
     declare public readonly chargeType: pulumi.Output<string | undefined>;
     /**
-     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported 'GATEWAY' available in 1.61.0+.
+     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
      */
     declare public readonly clusterType: pulumi.Output<string>;
     /**
-     * The custom configurations of emr-cluster service.
+     * The custom configurations of emr-cluster service. See `configs` below.
      */
     declare public readonly configs: pulumi.Output<outputs.emr.ClusterConfig[] | undefined>;
     /**
-     * Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+     * Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
      */
     declare public readonly depositType: pulumi.Output<string | undefined>;
     /**
@@ -596,11 +597,11 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly emrVer: pulumi.Output<string>;
     /**
-     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
      */
     declare public readonly highAvailabilityEnable: pulumi.Output<boolean | undefined>;
     /**
-     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
      */
     declare public readonly hostGroups: pulumi.Output<outputs.emr.ClusterHostGroup[] | undefined>;
     /**
@@ -616,15 +617,15 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly masterPwd: pulumi.Output<string | undefined>;
     /**
-     * The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+     * The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
      */
     declare public readonly metaStoreConf: pulumi.Output<outputs.emr.ClusterMetaStoreConf | undefined>;
     /**
-     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
      */
     declare public readonly metaStoreType: pulumi.Output<string>;
     /**
-     * The configurations of emr-cluster service modification after cluster created.
+     * The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
      */
     declare public readonly modifyClusterServiceConfig: pulumi.Output<outputs.emr.ClusterModifyClusterServiceConfig | undefined>;
     /**
@@ -636,7 +637,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly optionSoftwareLists: pulumi.Output<string[] | undefined>;
     /**
-     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
@@ -765,23 +766,23 @@ export class Cluster extends pulumi.CustomResource {
  */
 export interface ClusterState {
     /**
-     * Boot action parameters.
+     * Boot action parameters. See `bootstrapAction` below.
      */
     bootstrapActions?: pulumi.Input<pulumi.Input<inputs.emr.ClusterBootstrapAction>[] | undefined>;
     /**
-     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
-     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported 'GATEWAY' available in 1.61.0+.
+     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
      */
     clusterType?: pulumi.Input<string | undefined>;
     /**
-     * The custom configurations of emr-cluster service.
+     * The custom configurations of emr-cluster service. See `configs` below.
      */
     configs?: pulumi.Input<pulumi.Input<inputs.emr.ClusterConfig>[] | undefined>;
     /**
-     * Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+     * Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
      */
     depositType?: pulumi.Input<string | undefined>;
     /**
@@ -793,11 +794,11 @@ export interface ClusterState {
      */
     emrVer?: pulumi.Input<string | undefined>;
     /**
-     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
      */
     highAvailabilityEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
      */
     hostGroups?: pulumi.Input<pulumi.Input<inputs.emr.ClusterHostGroup>[] | undefined>;
     /**
@@ -813,15 +814,15 @@ export interface ClusterState {
      */
     masterPwd?: pulumi.Input<string | undefined>;
     /**
-     * The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+     * The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
      */
     metaStoreConf?: pulumi.Input<inputs.emr.ClusterMetaStoreConf | undefined>;
     /**
-     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
      */
     metaStoreType?: pulumi.Input<string | undefined>;
     /**
-     * The configurations of emr-cluster service modification after cluster created.
+     * The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
      */
     modifyClusterServiceConfig?: pulumi.Input<inputs.emr.ClusterModifyClusterServiceConfig | undefined>;
     /**
@@ -833,7 +834,7 @@ export interface ClusterState {
      */
     optionSoftwareLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -879,23 +880,23 @@ export interface ClusterState {
  */
 export interface ClusterArgs {
     /**
-     * Boot action parameters.
+     * Boot action parameters. See `bootstrapAction` below.
      */
     bootstrapActions?: pulumi.Input<pulumi.Input<inputs.emr.ClusterBootstrapAction>[] | undefined>;
     /**
-     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
-     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported 'GATEWAY' available in 1.61.0+.
+     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
      */
     clusterType: pulumi.Input<string>;
     /**
-     * The custom configurations of emr-cluster service.
+     * The custom configurations of emr-cluster service. See `configs` below.
      */
     configs?: pulumi.Input<pulumi.Input<inputs.emr.ClusterConfig>[] | undefined>;
     /**
-     * Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+     * Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
      */
     depositType?: pulumi.Input<string | undefined>;
     /**
@@ -907,11 +908,11 @@ export interface ClusterArgs {
      */
     emrVer: pulumi.Input<string>;
     /**
-     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
      */
     highAvailabilityEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
      */
     hostGroups?: pulumi.Input<pulumi.Input<inputs.emr.ClusterHostGroup>[] | undefined>;
     /**
@@ -927,15 +928,15 @@ export interface ClusterArgs {
      */
     masterPwd?: pulumi.Input<string | undefined>;
     /**
-     * The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+     * The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
      */
     metaStoreConf?: pulumi.Input<inputs.emr.ClusterMetaStoreConf | undefined>;
     /**
-     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
      */
     metaStoreType?: pulumi.Input<string | undefined>;
     /**
-     * The configurations of emr-cluster service modification after cluster created.
+     * The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
      */
     modifyClusterServiceConfig?: pulumi.Input<inputs.emr.ClusterModifyClusterServiceConfig | undefined>;
     /**
@@ -947,7 +948,7 @@ export interface ClusterArgs {
      */
     optionSoftwareLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
      */
     period?: pulumi.Input<number | undefined>;
     /**

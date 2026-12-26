@@ -27,7 +27,7 @@ class GetTransitRouterVpcAttachmentsResult:
     """
     A collection of values returned by getTransitRouterVpcAttachments.
     """
-    def __init__(__self__, attachments=None, cen_id=None, id=None, ids=None, name_regex=None, names=None, output_file=None, status=None, transit_router_attachment_id=None, transit_router_id=None, vpc_id=None):
+    def __init__(__self__, attachments=None, cen_id=None, id=None, ids=None, name_regex=None, names=None, order_type=None, output_file=None, status=None, transit_router_attachment_id=None, transit_router_id=None, vpc_id=None):
         if attachments and not isinstance(attachments, list):
             raise TypeError("Expected argument 'attachments' to be a list")
         pulumi.set(__self__, "attachments", attachments)
@@ -46,6 +46,9 @@ class GetTransitRouterVpcAttachmentsResult:
         if names and not isinstance(names, list):
             raise TypeError("Expected argument 'names' to be a list")
         pulumi.set(__self__, "names", names)
+        if order_type and not isinstance(order_type, str):
+            raise TypeError("Expected argument 'order_type' to be a str")
+        pulumi.set(__self__, "order_type", order_type)
         if output_file and not isinstance(output_file, str):
             raise TypeError("Expected argument 'output_file' to be a str")
         pulumi.set(__self__, "output_file", output_file)
@@ -66,7 +69,7 @@ class GetTransitRouterVpcAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetTransitRouterVpcAttachmentsAttachmentResult']:
         """
-        A list of Transit Router VPC Attachments. Each element contains the following attributes:
+        A list of Transit Router VPC Attachments.
         """
         return pulumi.get(self, "attachments")
 
@@ -74,7 +77,7 @@ class GetTransitRouterVpcAttachmentsResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        (Available since v1.224.0) The ID of the CEN instance.
+        (String, Available since v1.224.0) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -100,9 +103,17 @@ class GetTransitRouterVpcAttachmentsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Transit Router VPC Attachment names.
+        (List) A list of Transit Router VPC Attachment names.
         """
         return pulumi.get(self, "names")
+
+    @_builtins.property
+    @pulumi.getter(name="orderType")
+    def order_type(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.7.0) The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+        """
+        return pulumi.get(self, "order_type")
 
     @_builtins.property
     @pulumi.getter(name="outputFile")
@@ -113,7 +124,7 @@ class GetTransitRouterVpcAttachmentsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Transit Router VPC Attachment.
+        (String) The status of the Transit Router VPC Attachment.
         """
         return pulumi.get(self, "status")
 
@@ -121,7 +132,7 @@ class GetTransitRouterVpcAttachmentsResult:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Transit Router VPC Attachment.
+        (String) The ID of the Transit Router VPC Attachment.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -129,7 +140,7 @@ class GetTransitRouterVpcAttachmentsResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.224.0) The ID of the transit router.
+        (String, Available since v1.224.0) The ID of the transit router.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -137,7 +148,7 @@ class GetTransitRouterVpcAttachmentsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -154,6 +165,7 @@ class AwaitableGetTransitRouterVpcAttachmentsResult(GetTransitRouterVpcAttachmen
             ids=self.ids,
             name_regex=self.name_regex,
             names=self.names,
+            order_type=self.order_type,
             output_file=self.output_file,
             status=self.status,
             transit_router_attachment_id=self.transit_router_attachment_id,
@@ -164,6 +176,7 @@ class AwaitableGetTransitRouterVpcAttachmentsResult(GetTransitRouterVpcAttachmen
 def get_transit_router_vpc_attachments(cen_id: Optional[_builtins.str] = None,
                                        ids: Optional[Sequence[_builtins.str]] = None,
                                        name_regex: Optional[_builtins.str] = None,
+                                       order_type: Optional[_builtins.str] = None,
                                        output_file: Optional[_builtins.str] = None,
                                        status: Optional[_builtins.str] = None,
                                        transit_router_attachment_id: Optional[_builtins.str] = None,
@@ -187,30 +200,40 @@ def get_transit_router_vpc_attachments(cen_id: Optional[_builtins.str] = None,
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = alicloud.get_zones()
-    default_get_networks = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
-    default_get_switches = alicloud.vpc.get_switches(vpc_id=default_get_networks.ids[0],
-        zone_id=default.ids[0])
-    default_master = alicloud.vpc.get_switches(vpc_id=default_get_networks.ids[0],
-        zone_id=default.ids[1])
+    default = alicloud.cen.get_transit_router_available_resources()
+    master_zone = default.resources[0].master_zones[0]
+    slave_zone = default.resources[0].slave_zones[1]
+    default_network = alicloud.vpc.Network("default",
+        vpc_name=name,
+        cidr_block="192.168.0.0/16")
+    default_master = alicloud.vpc.Switch("default_master",
+        vswitch_name=name,
+        cidr_block="192.168.1.0/24",
+        vpc_id=default_network.id,
+        zone_id=master_zone)
+    default_switch = alicloud.vpc.Switch("default",
+        vswitch_name=name,
+        cidr_block="192.168.2.0/24",
+        vpc_id=default_network.id,
+        zone_id=slave_zone)
     default_instance = alicloud.cen.Instance("default",
         cen_instance_name=name,
         protection_level="REDUCED")
     default_transit_router = alicloud.cen.TransitRouter("default", cen_id=default_instance.id)
     default_transit_router_vpc_attachment = alicloud.cen.TransitRouterVpcAttachment("default",
         cen_id=default_instance.id,
-        vpc_id=default_get_networks.ids[0],
+        vpc_id=default_network.id,
         transit_router_id=default_transit_router.transit_router_id,
         transit_router_attachment_name=name,
         transit_router_attachment_description=name,
         zone_mappings=[
             {
-                "vswitch_id": default_master.vswitches[0].id,
-                "zone_id": default_master.vswitches[0].zone_id,
+                "vswitch_id": default_master.id,
+                "zone_id": master_zone,
             },
             {
-                "vswitch_id": default_get_switches.vswitches[0].id,
-                "zone_id": default_get_switches.vswitches[0].zone_id,
+                "vswitch_id": default_switch.id,
+                "zone_id": slave_zone,
             },
         ])
     ids = alicloud.cen.get_transit_router_vpc_attachments_output(ids=[default_transit_router_vpc_attachment.id],
@@ -222,6 +245,7 @@ def get_transit_router_vpc_attachments(cen_id: Optional[_builtins.str] = None,
     :param _builtins.str cen_id: The ID of the CEN instance.
     :param Sequence[_builtins.str] ids: A list of Transit Router VPC Attachment IDs.
     :param _builtins.str name_regex: A regex string to filter results by Transit Router VPC Attachment name.
+    :param _builtins.str order_type: The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the Transit Router VPC Attachment. Valid Values: `Attached`, `Attaching`, `Detaching`.
     :param _builtins.str transit_router_attachment_id: The ID of the Transit Router VPC Attachment.
@@ -232,6 +256,7 @@ def get_transit_router_vpc_attachments(cen_id: Optional[_builtins.str] = None,
     __args__['cenId'] = cen_id
     __args__['ids'] = ids
     __args__['nameRegex'] = name_regex
+    __args__['orderType'] = order_type
     __args__['outputFile'] = output_file
     __args__['status'] = status
     __args__['transitRouterAttachmentId'] = transit_router_attachment_id
@@ -247,6 +272,7 @@ def get_transit_router_vpc_attachments(cen_id: Optional[_builtins.str] = None,
         ids=pulumi.get(__ret__, 'ids'),
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
+        order_type=pulumi.get(__ret__, 'order_type'),
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'),
         transit_router_attachment_id=pulumi.get(__ret__, 'transit_router_attachment_id'),
@@ -255,6 +281,7 @@ def get_transit_router_vpc_attachments(cen_id: Optional[_builtins.str] = None,
 def get_transit_router_vpc_attachments_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                               name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                              order_type: pulumi.Input[Optional[_builtins.str]] = None,
                                               output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                               status: pulumi.Input[Optional[_builtins.str]] = None,
                                               transit_router_attachment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -278,30 +305,40 @@ def get_transit_router_vpc_attachments_output(cen_id: pulumi.Input[Optional[_bui
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = alicloud.get_zones()
-    default_get_networks = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
-    default_get_switches = alicloud.vpc.get_switches(vpc_id=default_get_networks.ids[0],
-        zone_id=default.ids[0])
-    default_master = alicloud.vpc.get_switches(vpc_id=default_get_networks.ids[0],
-        zone_id=default.ids[1])
+    default = alicloud.cen.get_transit_router_available_resources()
+    master_zone = default.resources[0].master_zones[0]
+    slave_zone = default.resources[0].slave_zones[1]
+    default_network = alicloud.vpc.Network("default",
+        vpc_name=name,
+        cidr_block="192.168.0.0/16")
+    default_master = alicloud.vpc.Switch("default_master",
+        vswitch_name=name,
+        cidr_block="192.168.1.0/24",
+        vpc_id=default_network.id,
+        zone_id=master_zone)
+    default_switch = alicloud.vpc.Switch("default",
+        vswitch_name=name,
+        cidr_block="192.168.2.0/24",
+        vpc_id=default_network.id,
+        zone_id=slave_zone)
     default_instance = alicloud.cen.Instance("default",
         cen_instance_name=name,
         protection_level="REDUCED")
     default_transit_router = alicloud.cen.TransitRouter("default", cen_id=default_instance.id)
     default_transit_router_vpc_attachment = alicloud.cen.TransitRouterVpcAttachment("default",
         cen_id=default_instance.id,
-        vpc_id=default_get_networks.ids[0],
+        vpc_id=default_network.id,
         transit_router_id=default_transit_router.transit_router_id,
         transit_router_attachment_name=name,
         transit_router_attachment_description=name,
         zone_mappings=[
             {
-                "vswitch_id": default_master.vswitches[0].id,
-                "zone_id": default_master.vswitches[0].zone_id,
+                "vswitch_id": default_master.id,
+                "zone_id": master_zone,
             },
             {
-                "vswitch_id": default_get_switches.vswitches[0].id,
-                "zone_id": default_get_switches.vswitches[0].zone_id,
+                "vswitch_id": default_switch.id,
+                "zone_id": slave_zone,
             },
         ])
     ids = alicloud.cen.get_transit_router_vpc_attachments_output(ids=[default_transit_router_vpc_attachment.id],
@@ -313,6 +350,7 @@ def get_transit_router_vpc_attachments_output(cen_id: pulumi.Input[Optional[_bui
     :param _builtins.str cen_id: The ID of the CEN instance.
     :param Sequence[_builtins.str] ids: A list of Transit Router VPC Attachment IDs.
     :param _builtins.str name_regex: A regex string to filter results by Transit Router VPC Attachment name.
+    :param _builtins.str order_type: The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: The status of the Transit Router VPC Attachment. Valid Values: `Attached`, `Attaching`, `Detaching`.
     :param _builtins.str transit_router_attachment_id: The ID of the Transit Router VPC Attachment.
@@ -323,6 +361,7 @@ def get_transit_router_vpc_attachments_output(cen_id: pulumi.Input[Optional[_bui
     __args__['cenId'] = cen_id
     __args__['ids'] = ids
     __args__['nameRegex'] = name_regex
+    __args__['orderType'] = order_type
     __args__['outputFile'] = output_file
     __args__['status'] = status
     __args__['transitRouterAttachmentId'] = transit_router_attachment_id
@@ -337,6 +376,7 @@ def get_transit_router_vpc_attachments_output(cen_id: pulumi.Input[Optional[_bui
         ids=pulumi.get(__response__, 'ids'),
         name_regex=pulumi.get(__response__, 'name_regex'),
         names=pulumi.get(__response__, 'names'),
+        order_type=pulumi.get(__response__, 'order_type'),
         output_file=pulumi.get(__response__, 'output_file'),
         status=pulumi.get(__response__, 'status'),
         transit_router_attachment_id=pulumi.get(__response__, 'transit_router_attachment_id'),

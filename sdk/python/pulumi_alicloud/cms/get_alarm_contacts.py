@@ -67,7 +67,7 @@ class GetAlarmContactsResult:
     @pulumi.getter
     def contacts(self) -> Sequence['outputs.GetAlarmContactsContactResult']:
         """
-        A list of alarm contacts. Each element contains the following attributes:
+        A list of alarm contacts.
         """
         return pulumi.get(self, "contacts")
 
@@ -83,7 +83,7 @@ class GetAlarmContactsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of alarm contact IDs.
+        (List) A list of alarm contact IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -96,7 +96,7 @@ class GetAlarmContactsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of alarm contact names.
+        (List) A list of alarm contact names.
         """
         return pulumi.get(self, "names")
 
@@ -131,7 +131,7 @@ def get_alarm_contacts(chanel_type: Optional[_builtins.str] = None,
     """
     Provides a list of alarm contact owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available in v1.99.0+.
+    > **NOTE:** Available since v1.99.0+.
 
     ## Example Usage
 
@@ -181,7 +181,7 @@ def get_alarm_contacts_output(chanel_type: pulumi.Input[Optional[_builtins.str]]
     """
     Provides a list of alarm contact owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available in v1.99.0+.
+    > **NOTE:** Available since v1.99.0+.
 
     ## Example Usage
 

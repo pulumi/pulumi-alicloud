@@ -36,14 +36,14 @@ public final class QuotaPlanQuotaParameterArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The value of maxCU in Reserved CUs.
+     * (Int) The value of maxCU in Reserved CUs.
      * 
      */
     @Import(name="maxCu")
     private @Nullable Output<Integer> maxCu;
 
     /**
-     * @return The value of maxCU in Reserved CUs.
+     * @return (Int) The value of maxCU in Reserved CUs.
      * 
      */
     public Optional<Output<Integer>> maxCu() {
@@ -51,14 +51,14 @@ public final class QuotaPlanQuotaParameterArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The value of minCU in Reserved CUs.
+     * (Int) The value of minCU in Reserved CUs.
      * 
      */
     @Import(name="minCu")
     private @Nullable Output<Integer> minCu;
 
     /**
-     * @return The value of minCU in Reserved CUs.
+     * @return (Int) The value of minCU in Reserved CUs.
      * 
      */
     public Optional<Output<Integer>> minCu() {
@@ -117,7 +117,7 @@ public final class QuotaPlanQuotaParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param maxCu The value of maxCU in Reserved CUs.
+         * @param maxCu (Int) The value of maxCU in Reserved CUs.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class QuotaPlanQuotaParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param maxCu The value of maxCU in Reserved CUs.
+         * @param maxCu (Int) The value of maxCU in Reserved CUs.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class QuotaPlanQuotaParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param minCu The value of minCU in Reserved CUs.
+         * @param minCu (Int) The value of minCU in Reserved CUs.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class QuotaPlanQuotaParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param minCu The value of minCU in Reserved CUs.
+         * @param minCu (Int) The value of minCU in Reserved CUs.
          * 
          * @return builder
          * 

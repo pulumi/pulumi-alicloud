@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Log.Outputs
         [Obsolete(@"Deprecated from 1.161.0+, use store")]
         public readonly string? Logstore;
         /// <summary>
-        /// default disable, whether to use power sql. support auto, enable, disable.
+        /// default disable, whether to use power sql. support auto, enable, disable. Valid values: `Auto`, `Enable`, `Disable`.
         /// </summary>
         public readonly string? PowerSqlMode;
         /// <summary>

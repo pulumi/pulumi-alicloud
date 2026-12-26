@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolTaint {
     /**
-     * @return The scheduling policy.
+     * @return (String) The scheduling policy.
      * 
      */
     private String effect;
     /**
-     * @return The key of a taint.
+     * @return (String) The key of a taint.
      * 
      */
     private String key;
     /**
-     * @return The value of a taint.
+     * @return (String) The value of a taint.
      * 
      */
     private String value;
 
     private GetKubernetesNodePoolsNodepoolTaint() {}
     /**
-     * @return The scheduling policy.
+     * @return (String) The scheduling policy.
      * 
      */
     public String effect() {
         return this.effect;
     }
     /**
-     * @return The key of a taint.
+     * @return (String) The key of a taint.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The value of a taint.
+     * @return (String) The value of a taint.
      * 
      */
     public String value() {

@@ -16,18 +16,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetClustersResult {
     /**
-     * @return A list of PolarDB clusters. Each element contains the following attributes:
+     * @return A list of PolarDB clusters.
      * 
      */
     private List<GetClustersCluster> clusters;
     /**
-     * @return Database type. Value options: MySQL, PostgreSQL and Oracle.
+     * @return (String) Database type. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     private @Nullable String dbType;
     private @Nullable String descriptionRegex;
     /**
-     * @return A list of RDS cluster descriptions.
+     * @return (List) A list of RDS cluster descriptions.
      * 
      */
     private List<String> descriptions;
@@ -37,13 +40,13 @@ public final class GetClustersResult {
      */
     private String id;
     /**
-     * @return A list of RDS cluster IDs.
+     * @return (List) A list of RDS cluster IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return Status of the cluster.
+     * @return (String) Status of the cluster.
      * 
      */
     private @Nullable String status;
@@ -51,14 +54,17 @@ public final class GetClustersResult {
 
     private GetClustersResult() {}
     /**
-     * @return A list of PolarDB clusters. Each element contains the following attributes:
+     * @return A list of PolarDB clusters.
      * 
      */
     public List<GetClustersCluster> clusters() {
         return this.clusters;
     }
     /**
-     * @return Database type. Value options: MySQL, PostgreSQL and Oracle.
+     * @return (String) Database type. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     public Optional<String> dbType() {
@@ -68,7 +74,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.descriptionRegex);
     }
     /**
-     * @return A list of RDS cluster descriptions.
+     * @return (List) A list of RDS cluster descriptions.
      * 
      */
     public List<String> descriptions() {
@@ -82,7 +88,7 @@ public final class GetClustersResult {
         return this.id;
     }
     /**
-     * @return A list of RDS cluster IDs.
+     * @return (List) A list of RDS cluster IDs.
      * 
      */
     public List<String> ids() {
@@ -92,7 +98,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Status of the cluster.
+     * @return (String) Status of the cluster.
      * 
      */
     public Optional<String> status() {

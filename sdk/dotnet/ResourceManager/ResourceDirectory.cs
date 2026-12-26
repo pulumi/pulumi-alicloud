@@ -56,47 +56,51 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class ResourceDirectory : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the resource directory was created
+        /// (String) The time when the resource directory was created
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the master account
+        /// (String) The ID of the master account
         /// </summary>
         [Output("masterAccountId")]
         public Output<string> MasterAccountId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the master account
+        /// (String) The name of the master account
         /// </summary>
         [Output("masterAccountName")]
         public Output<string> MasterAccountName { get; private set; } = null!;
 
         /// <summary>
         /// The status of the Member Display Name Synchronization feature. Valid values:
-        /// - Enabled
-        /// - Disabled
+        /// - `Enabled`
+        /// - `Disabled`
         /// </summary>
         [Output("memberAccountDisplayNameSyncStatus")]
         public Output<string> MemberAccountDisplayNameSyncStatus { get; private set; } = null!;
 
         /// <summary>
         /// The status of the member deletion feature. Valid values:
-        /// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-        /// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+        /// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+        /// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
         /// </summary>
         [Output("memberDeletionStatus")]
         public Output<string> MemberDeletionStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the root folder
+        /// (String) The ID of the root folder
         /// </summary>
         [Output("rootFolderId")]
         public Output<string> RootFolderId { get; private set; } = null!;
 
         /// <summary>
-        /// ScpStatus
+        /// The control policy status. Supported values:
+        /// - `Enabled`: Enabled.
+        /// - `PendingEnable`: Enabling.
+        /// - `Disabled`: Disabled.
+        /// - `PendingDisable`: Disabling.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -149,22 +153,26 @@ namespace Pulumi.AliCloud.ResourceManager
     {
         /// <summary>
         /// The status of the Member Display Name Synchronization feature. Valid values:
-        /// - Enabled
-        /// - Disabled
+        /// - `Enabled`
+        /// - `Disabled`
         /// </summary>
         [Input("memberAccountDisplayNameSyncStatus")]
         public Input<string>? MemberAccountDisplayNameSyncStatus { get; set; }
 
         /// <summary>
         /// The status of the member deletion feature. Valid values:
-        /// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-        /// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+        /// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+        /// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
         /// </summary>
         [Input("memberDeletionStatus")]
         public Input<string>? MemberDeletionStatus { get; set; }
 
         /// <summary>
-        /// ScpStatus
+        /// The control policy status. Supported values:
+        /// - `Enabled`: Enabled.
+        /// - `PendingEnable`: Enabling.
+        /// - `Disabled`: Disabled.
+        /// - `PendingDisable`: Disabling.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -178,47 +186,51 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class ResourceDirectoryState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the resource directory was created
+        /// (String) The time when the resource directory was created
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The ID of the master account
+        /// (String) The ID of the master account
         /// </summary>
         [Input("masterAccountId")]
         public Input<string>? MasterAccountId { get; set; }
 
         /// <summary>
-        /// The name of the master account
+        /// (String) The name of the master account
         /// </summary>
         [Input("masterAccountName")]
         public Input<string>? MasterAccountName { get; set; }
 
         /// <summary>
         /// The status of the Member Display Name Synchronization feature. Valid values:
-        /// - Enabled
-        /// - Disabled
+        /// - `Enabled`
+        /// - `Disabled`
         /// </summary>
         [Input("memberAccountDisplayNameSyncStatus")]
         public Input<string>? MemberAccountDisplayNameSyncStatus { get; set; }
 
         /// <summary>
         /// The status of the member deletion feature. Valid values:
-        /// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-        /// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+        /// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+        /// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
         /// </summary>
         [Input("memberDeletionStatus")]
         public Input<string>? MemberDeletionStatus { get; set; }
 
         /// <summary>
-        /// The ID of the root folder
+        /// (String) The ID of the root folder
         /// </summary>
         [Input("rootFolderId")]
         public Input<string>? RootFolderId { get; set; }
 
         /// <summary>
-        /// ScpStatus
+        /// The control policy status. Supported values:
+        /// - `Enabled`: Enabled.
+        /// - `PendingEnable`: Enabling.
+        /// - `Disabled`: Disabled.
+        /// - `PendingDisable`: Disabling.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

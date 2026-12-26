@@ -196,7 +196,7 @@ class _SecretParameterState:
                * `AllowedPattern`: The pattern that is allowed for the encryption parameter. It must be a regular expression.
                * `MinLength`: The minimum length of the encryption parameter.
                * `MaxLength`: The maximum length of the encryption parameter.
-        :param pulumi.Input[_builtins.str] create_time: Parameter creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Parameter creation time
         :param pulumi.Input[_builtins.str] description: The description of the encryption parameter. The description must be `1` to `200` characters in length.
         :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance.
         :param pulumi.Input[_builtins.str] key_id: The Customer Master Key (CMK) of Key Management Service (KMS) that is used to encrypt the parameter.
@@ -247,7 +247,7 @@ class _SecretParameterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Parameter creation time
+        (String) Parameter creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -559,7 +559,7 @@ class SecretParameter(pulumi.CustomResource):
                * `AllowedPattern`: The pattern that is allowed for the encryption parameter. It must be a regular expression.
                * `MinLength`: The minimum length of the encryption parameter.
                * `MaxLength`: The maximum length of the encryption parameter.
-        :param pulumi.Input[_builtins.str] create_time: Parameter creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Parameter creation time
         :param pulumi.Input[_builtins.str] description: The description of the encryption parameter. The description must be `1` to `200` characters in length.
         :param pulumi.Input[_builtins.str] dkms_instance_id: The ID of the KMS instance.
         :param pulumi.Input[_builtins.str] key_id: The Customer Master Key (CMK) of Key Management Service (KMS) that is used to encrypt the parameter.
@@ -627,7 +627,7 @@ class SecretParameter(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Parameter creation time
+        (String) Parameter creation time
         """
         return pulumi.get(self, "create_time")
 

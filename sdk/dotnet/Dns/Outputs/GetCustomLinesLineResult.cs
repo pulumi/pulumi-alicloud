@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetCustomLinesLineResult
     {
         /// <summary>
-        /// The Custom line Code.
+        /// (String) The Custom line Code.
         /// </summary>
         public readonly string Code;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string CustomLineId;
         /// <summary>
-        /// Line name.
+        /// (String) Line name.
         /// </summary>
         public readonly string CustomLineName;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The ID of the Custom Line.
+        /// (String) The ID of the Custom Line.
         /// </summary>
         public readonly string Id;
         /// <summary>

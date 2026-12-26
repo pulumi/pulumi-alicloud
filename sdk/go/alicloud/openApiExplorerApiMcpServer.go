@@ -296,29 +296,25 @@ type OpenApiExplorerApiMcpServer struct {
 	AssumeRoleExtraPolicy pulumi.StringPtrOutput `pulumi:"assumeRoleExtraPolicy"`
 	// The name of the RAM role in the target account to assume when enabling multi-account access for cross-account operations.
 	AssumeRoleName pulumi.StringPtrOutput `pulumi:"assumeRoleName"`
-	// MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+	// (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the API MCP service.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
 	EnableAssumeRole pulumi.BoolPtrOutput `pulumi:"enableAssumeRole"`
 	// Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
 	EnableCustomVpcWhitelist pulumi.BoolPtrOutput `pulumi:"enableCustomVpcWhitelist"`
 	// MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
 	Instructions pulumi.StringPtrOutput `pulumi:"instructions"`
-	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
 	Language pulumi.StringPtrOutput `pulumi:"language"`
 	// Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The custom OAuth Client ID when selecting a custom OAuth configuration.
-	// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+	// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
 	OauthClientId pulumi.StringPtrOutput `pulumi:"oauthClientId"`
 	// List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
 	Prompts OpenApiExplorerApiMcpServerPromptArrayOutput `pulumi:"prompts"`
 	// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-	// - on: enables public network access;
-	// - off: disables public network access;
-	// - follow: inherits the account-level configuration.
 	PublicAccess pulumi.StringPtrOutput `pulumi:"publicAccess"`
 	// Enabled system services.
 	SystemTools pulumi.StringArrayOutput `pulumi:"systemTools"`
@@ -374,29 +370,25 @@ type openApiExplorerApiMcpServerState struct {
 	AssumeRoleExtraPolicy *string `pulumi:"assumeRoleExtraPolicy"`
 	// The name of the RAM role in the target account to assume when enabling multi-account access for cross-account operations.
 	AssumeRoleName *string `pulumi:"assumeRoleName"`
-	// MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+	// (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the API MCP service.
 	Description *string `pulumi:"description"`
-	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
 	EnableAssumeRole *bool `pulumi:"enableAssumeRole"`
 	// Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
 	EnableCustomVpcWhitelist *bool `pulumi:"enableCustomVpcWhitelist"`
 	// MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
 	Instructions *string `pulumi:"instructions"`
-	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
 	Language *string `pulumi:"language"`
 	// Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
 	Name *string `pulumi:"name"`
-	// The custom OAuth Client ID when selecting a custom OAuth configuration.
-	// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+	// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
 	OauthClientId *string `pulumi:"oauthClientId"`
 	// List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
 	Prompts []OpenApiExplorerApiMcpServerPrompt `pulumi:"prompts"`
 	// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-	// - on: enables public network access;
-	// - off: disables public network access;
-	// - follow: inherits the account-level configuration.
 	PublicAccess *string `pulumi:"publicAccess"`
 	// Enabled system services.
 	SystemTools []string `pulumi:"systemTools"`
@@ -420,29 +412,25 @@ type OpenApiExplorerApiMcpServerState struct {
 	AssumeRoleExtraPolicy pulumi.StringPtrInput
 	// The name of the RAM role in the target account to assume when enabling multi-account access for cross-account operations.
 	AssumeRoleName pulumi.StringPtrInput
-	// MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+	// (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
 	CreateTime pulumi.StringPtrInput
 	// Description of the API MCP service.
 	Description pulumi.StringPtrInput
-	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
 	EnableAssumeRole pulumi.BoolPtrInput
 	// Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
 	EnableCustomVpcWhitelist pulumi.BoolPtrInput
 	// MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
 	Instructions pulumi.StringPtrInput
-	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
 	Language pulumi.StringPtrInput
 	// Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
 	Name pulumi.StringPtrInput
-	// The custom OAuth Client ID when selecting a custom OAuth configuration.
-	// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+	// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
 	OauthClientId pulumi.StringPtrInput
 	// List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
 	Prompts OpenApiExplorerApiMcpServerPromptArrayInput
 	// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-	// - on: enables public network access;
-	// - off: disables public network access;
-	// - follow: inherits the account-level configuration.
 	PublicAccess pulumi.StringPtrInput
 	// Enabled system services.
 	SystemTools pulumi.StringArrayInput
@@ -478,25 +466,21 @@ type openApiExplorerApiMcpServerArgs struct {
 	AssumeRoleName *string `pulumi:"assumeRoleName"`
 	// Description of the API MCP service.
 	Description *string `pulumi:"description"`
-	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
 	EnableAssumeRole *bool `pulumi:"enableAssumeRole"`
 	// Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
 	EnableCustomVpcWhitelist *bool `pulumi:"enableCustomVpcWhitelist"`
 	// MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
 	Instructions *string `pulumi:"instructions"`
-	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
 	Language *string `pulumi:"language"`
 	// Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
 	Name *string `pulumi:"name"`
-	// The custom OAuth Client ID when selecting a custom OAuth configuration.
-	// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+	// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
 	OauthClientId *string `pulumi:"oauthClientId"`
 	// List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
 	Prompts []OpenApiExplorerApiMcpServerPrompt `pulumi:"prompts"`
 	// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-	// - on: enables public network access;
-	// - off: disables public network access;
-	// - follow: inherits the account-level configuration.
 	PublicAccess *string `pulumi:"publicAccess"`
 	// Enabled system services.
 	SystemTools []string `pulumi:"systemTools"`
@@ -523,25 +507,21 @@ type OpenApiExplorerApiMcpServerArgs struct {
 	AssumeRoleName pulumi.StringPtrInput
 	// Description of the API MCP service.
 	Description pulumi.StringPtrInput
-	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+	// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
 	EnableAssumeRole pulumi.BoolPtrInput
 	// Whether to enable a custom VPC whitelist. If disabled, the configuration follows the account-level setting.
 	EnableCustomVpcWhitelist pulumi.BoolPtrInput
 	// MCP instructions that guide the large language model on how to use this MCP. The client must support the Instructions field defined in the MCP standard protocol.
 	Instructions pulumi.StringPtrInput
-	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+	// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
 	Language pulumi.StringPtrInput
 	// Name of the MCP Server. It can contain digits, English letters, and hyphens (-).
 	Name pulumi.StringPtrInput
-	// The custom OAuth Client ID when selecting a custom OAuth configuration.
-	// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+	// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
 	OauthClientId pulumi.StringPtrInput
 	// List of prompts supported by the MCP Server. For the MCP protocol, clients retrieve this list through the prompts/list RPC call. See `prompts` below.
 	Prompts OpenApiExplorerApiMcpServerPromptArrayInput
 	// Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-	// - on: enables public network access;
-	// - off: disables public network access;
-	// - follow: inherits the account-level configuration.
 	PublicAccess pulumi.StringPtrInput
 	// Enabled system services.
 	SystemTools pulumi.StringArrayInput
@@ -665,7 +645,7 @@ func (o OpenApiExplorerApiMcpServerOutput) AssumeRoleName() pulumi.StringPtrOutp
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringPtrOutput { return v.AssumeRoleName }).(pulumi.StringPtrOutput)
 }
 
-// MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
+// (String) MCP Server creation time in China Standard Time (CST), for example, 2025-12-04 19:46:52.
 func (o OpenApiExplorerApiMcpServerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -675,7 +655,7 @@ func (o OpenApiExplorerApiMcpServerOutput) Description() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the xAssumeAccountId parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
+// Specifies whether to enable multi-account access. When enabled, the MCP Server exposes the `xAssumeAccountId` parameter by default. When this parameter is provided, the MCP Server switches to the specified account to perform operations.
 func (o OpenApiExplorerApiMcpServerOutput) EnableAssumeRole() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.BoolPtrOutput { return v.EnableAssumeRole }).(pulumi.BoolPtrOutput)
 }
@@ -690,7 +670,7 @@ func (o OpenApiExplorerApiMcpServerOutput) Instructions() pulumi.StringPtrOutput
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringPtrOutput { return v.Instructions }).(pulumi.StringPtrOutput)
 }
 
-// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN.
+// Documentation language for the API MCP service. You can select either Chinese or English API documentation. The choice of language may affect the AI's response quality due to differences in prompt wording. Supported values are EN_US and ZH_CN. Valid values: `EN_US`, `ZH_CN`.
 func (o OpenApiExplorerApiMcpServerOutput) Language() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringPtrOutput { return v.Language }).(pulumi.StringPtrOutput)
 }
@@ -700,8 +680,7 @@ func (o OpenApiExplorerApiMcpServerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The custom OAuth Client ID when selecting a custom OAuth configuration.
-// `Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.`
+// The custom OAuth Client ID when selecting a custom OAuth configuration. Supported only for Web/Native applications, and the OAuth scope must include /acs/mcp-server.
 func (o OpenApiExplorerApiMcpServerOutput) OauthClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringPtrOutput { return v.OauthClientId }).(pulumi.StringPtrOutput)
 }
@@ -712,9 +691,6 @@ func (o OpenApiExplorerApiMcpServerOutput) Prompts() OpenApiExplorerApiMcpServer
 }
 
 // Whether to enable public network access. This setting takes precedence over the account-level configuration and supports the following options:
-// - on: enables public network access;
-// - off: disables public network access;
-// - follow: inherits the account-level configuration.
 func (o OpenApiExplorerApiMcpServerOutput) PublicAccess() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OpenApiExplorerApiMcpServer) pulumi.StringPtrOutput { return v.PublicAccess }).(pulumi.StringPtrOutput)
 }

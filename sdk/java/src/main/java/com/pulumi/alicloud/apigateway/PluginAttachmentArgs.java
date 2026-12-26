@@ -15,14 +15,14 @@ public final class PluginAttachmentArgs extends com.pulumi.resources.ResourceArg
     public static final PluginAttachmentArgs Empty = new PluginAttachmentArgs();
 
     /**
-     * The apiId that plugin attaches to.
+     * The `apiId` that plugin attaches to.
      * 
      */
     @Import(name="apiId", required=true)
     private Output<String> apiId;
 
     /**
-     * @return The apiId that plugin attaches to.
+     * @return The `apiId` that plugin attaches to.
      * 
      */
     public Output<String> apiId() {
@@ -60,14 +60,14 @@ public final class PluginAttachmentArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Stage that the plugin attaches to.
+     * Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     @Import(name="stageName", required=true)
     private Output<String> stageName;
 
     /**
-     * @return Stage that the plugin attaches to.
+     * @return Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     public Output<String> stageName() {
@@ -102,7 +102,7 @@ public final class PluginAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param apiId The apiId that plugin attaches to.
+         * @param apiId The `apiId` that plugin attaches to.
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class PluginAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param apiId The apiId that plugin attaches to.
+         * @param apiId The `apiId` that plugin attaches to.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class PluginAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param stageName Stage that the plugin attaches to.
+         * @param stageName Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class PluginAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param stageName Stage that the plugin attaches to.
+         * @param stageName Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
          * 
          * @return builder
          * 

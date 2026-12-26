@@ -18,14 +18,14 @@ public final class BatchTaskState extends com.pulumi.resources.ResourceArgs {
     public static final BatchTaskState Empty = new BatchTaskState();
 
     /**
-     * The ID of the batch operation returned by the API.
+     * (String) The ID of the batch operation returned by the API.
      * 
      */
     @Import(name="batchId")
     private @Nullable Output<String> batchId;
 
     /**
-     * @return The ID of the batch operation returned by the API.
+     * @return (String) The ID of the batch operation returned by the API.
      * 
      */
     public Optional<Output<String>> batchId() {
@@ -93,14 +93,14 @@ public final class BatchTaskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+     * (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
      * 
      */
     @Import(name="taskStatus")
     private @Nullable Output<String> taskStatus;
 
     /**
-     * @return The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+     * @return (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
      * 
      */
     public Optional<Output<String>> taskStatus() {
@@ -153,7 +153,7 @@ public final class BatchTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param batchId The ID of the batch operation returned by the API.
+         * @param batchId (String) The ID of the batch operation returned by the API.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class BatchTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param batchId The ID of the batch operation returned by the API.
+         * @param batchId (String) The ID of the batch operation returned by the API.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class BatchTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskStatus The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+         * @param taskStatus (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class BatchTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskStatus The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+         * @param taskStatus (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
          * 
          * @return builder
          * 

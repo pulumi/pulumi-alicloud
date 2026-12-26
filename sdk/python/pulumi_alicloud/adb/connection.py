@@ -68,10 +68,10 @@ class _ConnectionState:
         Input properties used for looking up and filtering Connection resources.
 
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the cluster public endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter. Default to `<db_cluster_id> + tf`.
-        :param pulumi.Input[_builtins.str] connection_string: Connection cluster string.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection cluster string.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[_builtins.str] ip_address: The ip address of connection string.
-        :param pulumi.Input[_builtins.str] port: Connection cluster port.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The ip address of connection string.
+        :param pulumi.Input[_builtins.str] port: (String) Connection cluster port.
         """
         if connection_prefix is not None:
             pulumi.set(__self__, "connection_prefix", connection_prefix)
@@ -100,7 +100,7 @@ class _ConnectionState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connection cluster string.
+        (String) Connection cluster string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -124,7 +124,7 @@ class _ConnectionState:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ip address of connection string.
+        (String) The ip address of connection string.
         """
         return pulumi.get(self, "ip_address")
 
@@ -136,7 +136,7 @@ class _ConnectionState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connection cluster port.
+        (String) Connection cluster port.
         """
         return pulumi.get(self, "port")
 
@@ -311,10 +311,10 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] connection_prefix: Prefix of the cluster public endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter. Default to `<db_cluster_id> + tf`.
-        :param pulumi.Input[_builtins.str] connection_string: Connection cluster string.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection cluster string.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[_builtins.str] ip_address: The ip address of connection string.
-        :param pulumi.Input[_builtins.str] port: Connection cluster port.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The ip address of connection string.
+        :param pulumi.Input[_builtins.str] port: (String) Connection cluster port.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -355,7 +355,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        Connection cluster string.
+        (String) Connection cluster string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -371,7 +371,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The ip address of connection string.
+        (String) The ip address of connection string.
         """
         return pulumi.get(self, "ip_address")
 
@@ -379,7 +379,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        Connection cluster port.
+        (String) Connection cluster port.
         """
         return pulumi.get(self, "port")
 

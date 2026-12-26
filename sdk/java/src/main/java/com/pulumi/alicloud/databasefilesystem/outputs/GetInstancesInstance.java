@@ -15,22 +15,22 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return the number of nodes of the Database file system.
+     * @return (Int) the number of nodes of the Database file system.
      * 
      */
     private Integer attachNodeNumber;
     /**
-     * @return The type of the Database file system. Valid values: `standard`.
+     * @return (String) The type of the Database file system. Valid values: `standard`.
      * 
      */
     private String category;
     /**
-     * @return The create time of the Database file system.
+     * @return (String) The create time of the Database file system.
      * 
      */
     private String createTime;
     /**
-     * @return The cluster ID of the Database file system.
+     * @return (String) The cluster ID of the Database file system.
      * 
      */
     private String dbfsClusterId;
@@ -40,90 +40,90 @@ public final class GetInstancesInstance {
      */
     private List<GetInstancesInstanceEcsList> ecsLists;
     /**
-     * @return Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
+     * @return (Bool) Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
      * 
      */
     private Boolean enableRaid;
     /**
-     * @return Whether to encrypt the Database file system. Valid values: `true` and `false`.
+     * @return (Bool) Whether to encrypt the Database file system. Valid values: `true` and `false`.
      * 
      */
     private Boolean encryption;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Database File System
+     * @return (String) The ID of the Database File System
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the Database file system.
+     * @return (String) The name of the Database file system.
      * 
      */
     private String instanceName;
     /**
-     * @return The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
+     * @return (String) The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
      * 
      */
     private String kmsKeyId;
     /**
-     * @return Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+     * @return (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
      * 
      */
     private String paymentType;
     /**
-     * @return The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+     * @return (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
      * 
      */
     private String performanceLevel;
     /**
-     * @return The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
+     * @return (String) The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
      * 
      */
     private String raidStripeUnitNumber;
     /**
-     * @return The size Of the Database file system. Unit: GiB.
+     * @return (Int) The size Of the Database file system. Unit: GiB.
      * 
      */
     private Integer size;
     /**
-     * @return The status of the Database file system.
+     * @return Database file system state. Valid values: `attached`, `attaching`, `creating`, `deleted`, `deleting`, `detaching`, `resizing`, `snapshotting`, `unattached`, `upgrading`.
      * 
      */
     private String status;
     /**
-     * @return The Zone ID of the Database file system.
+     * @return (String) The Zone ID of the Database file system.
      * 
      */
     private String zoneId;
 
     private GetInstancesInstance() {}
     /**
-     * @return the number of nodes of the Database file system.
+     * @return (Int) the number of nodes of the Database file system.
      * 
      */
     public Integer attachNodeNumber() {
         return this.attachNodeNumber;
     }
     /**
-     * @return The type of the Database file system. Valid values: `standard`.
+     * @return (String) The type of the Database file system. Valid values: `standard`.
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return The create time of the Database file system.
+     * @return (String) The create time of the Database file system.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The cluster ID of the Database file system.
+     * @return (String) The cluster ID of the Database file system.
      * 
      */
     public String dbfsClusterId() {
@@ -137,84 +137,84 @@ public final class GetInstancesInstance {
         return this.ecsLists;
     }
     /**
-     * @return Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
+     * @return (Bool) Whether to create the Database file system in RAID way. Valid values : `true` anf `false`.
      * 
      */
     public Boolean enableRaid() {
         return this.enableRaid;
     }
     /**
-     * @return Whether to encrypt the Database file system. Valid values: `true` and `false`.
+     * @return (Bool) Whether to encrypt the Database file system. Valid values: `true` and `false`.
      * 
      */
     public Boolean encryption() {
         return this.encryption;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Database File System
+     * @return (String) The ID of the Database File System
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the Database file system.
+     * @return (String) The name of the Database file system.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
+     * @return (String) The KMS key ID of the Database file system used. This parameter is valid When `encryption` parameter is set to `true`.
      * 
      */
     public String kmsKeyId() {
         return this.kmsKeyId;
     }
     /**
-     * @return Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
+     * @return (String) Thr payment type of the Database file system. Valid value: `PayAsYouGo`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+     * @return (String) The performance level of the Database file system. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
      * 
      */
     public String performanceLevel() {
         return this.performanceLevel;
     }
     /**
-     * @return The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
+     * @return (String) The number of strip . When `enableRaid` parameter is set to `true` will transfer. This parameter is valid When `enableRaid` parameter is set to `true`.
      * 
      */
     public String raidStripeUnitNumber() {
         return this.raidStripeUnitNumber;
     }
     /**
-     * @return The size Of the Database file system. Unit: GiB.
+     * @return (Int) The size Of the Database file system. Unit: GiB.
      * 
      */
     public Integer size() {
         return this.size;
     }
     /**
-     * @return The status of the Database file system.
+     * @return Database file system state. Valid values: `attached`, `attaching`, `creating`, `deleted`, `deleting`, `detaching`, `resizing`, `snapshotting`, `unattached`, `upgrading`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The Zone ID of the Database file system.
+     * @return (String) The Zone ID of the Database file system.
      * 
      */
     public String zoneId() {

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class FirewallVpcFirewallCenLocalVpc
     {
         /// <summary>
-        /// The connection ID of the network instance.
+        /// (String) The connection ID of the network instance.
         /// </summary>
         public readonly string? AttachmentId;
         /// <summary>
-        /// The connection name of the network instance.
+        /// (String) The connection name of the network instance.
         /// </summary>
         public readonly string? AttachmentName;
         /// <summary>
-        /// The list of network segments protected by the VPC firewall.
+        /// (List) The list of network segments protected by the VPC firewall.
         /// </summary>
         public readonly ImmutableArray<string> DefendCidrLists;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.FirewallVpcFirewallCenLocalVpcEniList> EniLists;
         /// <summary>
-        /// The ID of the vSwitch specified when the routing mode is manual mode.
+        /// (String) The ID of the vSwitch specified when the routing mode is manual mode.
         /// </summary>
         public readonly string? ManualVswitchId;
         /// <summary>
@@ -38,35 +38,35 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string NetworkInstanceId;
         /// <summary>
-        /// The name of the network instance.
+        /// (String) The name of the network instance.
         /// </summary>
         public readonly string? NetworkInstanceName;
         /// <summary>
-        /// The type of the network instance. Value: **VPC * *.
+        /// (String) The type of the network instance. Value: **VPC**.
         /// </summary>
         public readonly string? NetworkInstanceType;
         /// <summary>
-        /// The UID of the Alibaba Cloud account to which the VPC belongs.
+        /// (String) The UID of the Alibaba Cloud account to which the VPC belongs.
         /// </summary>
         public readonly string? OwnerId;
         /// <summary>
-        /// The region ID of the VPC.
+        /// (String) The region ID of the VPC.
         /// </summary>
         public readonly string? RegionNo;
         /// <summary>
-        /// Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+        /// (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
         /// </summary>
         public readonly string? RouteMode;
         /// <summary>
-        /// Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+        /// (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
         /// </summary>
         public readonly string? SupportManualMode;
         /// <summary>
-        /// The ID of the CEN-TR instance.
+        /// (String) The ID of the CEN-TR instance.
         /// </summary>
         public readonly string? TransitRouterId;
         /// <summary>
-        /// The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+        /// (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
         /// </summary>
         public readonly string? TransitRouterType;
         /// <summary>
@@ -74,11 +74,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.FirewallVpcFirewallCenLocalVpcVpcCidrTableList> VpcCidrTableLists;
         /// <summary>
-        /// The ID of the VPC instance.
+        /// (String) The ID of the VPC instance.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// The instance name of the VPC.
+        /// (String) The instance name of the VPC.
         /// </summary>
         public readonly string? VpcName;
 

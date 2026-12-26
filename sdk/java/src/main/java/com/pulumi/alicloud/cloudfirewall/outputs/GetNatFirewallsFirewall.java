@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetNatFirewallsFirewall {
     /**
-     * @return Alibaba Cloud account ID
+     * @return (Int) Alibaba Cloud account ID
      * 
      */
     private Integer aliUid;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -34,7 +34,7 @@ public final class GetNatFirewallsFirewall {
      */
     private String natGatewayId;
     /**
-     * @return NAT Gateway name
+     * @return (String) NAT Gateway name
      * 
      */
     private String natGatewayName;
@@ -59,12 +59,12 @@ public final class GetNatFirewallsFirewall {
      */
     private String regionNo;
     /**
-     * @return The status of the resource
+     * @return The status of the NAT firewall. Supported values:
      * 
      */
     private String status;
     /**
-     * @return Whether strict mode is enabled1-Enable strict mode0-Disable strict mode
+     * @return (Int) Whether strict mode is enabled1-Enable strict mode0-Disable strict mode
      * 
      */
     private Integer strictMode;
@@ -76,14 +76,14 @@ public final class GetNatFirewallsFirewall {
 
     private GetNatFirewallsFirewall() {}
     /**
-     * @return Alibaba Cloud account ID
+     * @return (Int) Alibaba Cloud account ID
      * 
      */
     public Integer aliUid() {
         return this.aliUid;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -104,7 +104,7 @@ public final class GetNatFirewallsFirewall {
         return this.natGatewayId;
     }
     /**
-     * @return NAT Gateway name
+     * @return (String) NAT Gateway name
      * 
      */
     public String natGatewayName() {
@@ -139,14 +139,14 @@ public final class GetNatFirewallsFirewall {
         return this.regionNo;
     }
     /**
-     * @return The status of the resource
+     * @return The status of the NAT firewall. Supported values:
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Whether strict mode is enabled1-Enable strict mode0-Disable strict mode
+     * @return (Int) Whether strict mode is enabled1-Enable strict mode0-Disable strict mode
      * 
      */
     public Integer strictMode() {

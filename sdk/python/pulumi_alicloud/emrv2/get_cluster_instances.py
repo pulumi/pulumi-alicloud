@@ -85,7 +85,7 @@ class GetClusterInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Cluster ecs instance IDS.
+        (List) A list of Cluster ecs instance IDS.
         """
         return pulumi.get(self, "ids")
 
@@ -98,7 +98,7 @@ class GetClusterInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetClusterInstancesInstanceResult']:
         """
-        A list of Emr Cluster ecs instances. Each element contains the following attributes:
+        A list of Emr Cluster ecs instances.
         """
         return pulumi.get(self, "instances")
 
@@ -111,7 +111,7 @@ class GetClusterInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Cluster ecs instance names.
+        (List) A list of Cluster ecs instance names.
         """
         return pulumi.get(self, "names")
 

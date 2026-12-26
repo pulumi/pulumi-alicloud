@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Hbase.Outputs
     public sealed class InstanceZkConnAddr
     {
         /// <summary>
-        /// The Phoenix address.
+        /// (Computed, String) The Phoenix address.
         /// </summary>
         public readonly string? ConnAddr;
         /// <summary>
-        /// The number of the port over which Phoenix connects to the instance.
+        /// (Computed, String) The number of the port over which Phoenix connects to the instance.
         /// </summary>
         public readonly string? ConnAddrPort;
         /// <summary>
-        /// The type of the network. Valid values:
+        /// (Computed, String) The type of the network. Valid values:
         /// </summary>
         public readonly string? NetType;
 

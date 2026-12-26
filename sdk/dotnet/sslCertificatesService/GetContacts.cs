@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.sslCertificatesService
     public sealed class GetContactsResult
     {
         /// <summary>
-        /// A list of Contact Entries. Each element contains the following attributes:
+        /// A list of Contact Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetContactsContactResult> Contacts;
         public readonly bool? EnableDetails;
@@ -232,11 +232,11 @@ namespace Pulumi.AliCloud.sslCertificatesService
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Contact IDs.
+        /// (List) A list of Contact IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The name of the contact.
+        /// (String) The name of the contact.
         /// </summary>
         public readonly string? Name;
         public readonly string? OutputFile;

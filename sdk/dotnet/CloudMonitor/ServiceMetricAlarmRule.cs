@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Output<string> ContactGroups { get; private set; } = null!;
 
         /// <summary>
-        /// The monitoring dimensions for the specified resource.
+        /// (String) The monitoring dimensions for the specified resource.
         /// </summary>
         [Output("dimensions")]
         public Output<string> Dimensions { get; private set; } = null!;
@@ -168,10 +168,10 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Output<string> Namespace { get; private set; } = null!;
 
         /// <summary>
-        /// The policy to apply when no monitoring data is available. Valid values:
+        /// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
         /// - KEEP_LAST_STATE (default): No action is taken.
-        /// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-        /// - OK: The alert status is set to "OK."
+        /// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+        /// - `OK`: The alert status is set to "OK."
         /// </summary>
         [Output("noDataPolicy")]
         public Output<string> NoDataPolicy { get; private set; } = null!;
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Output<bool> SendOk { get; private set; } = null!;
 
         /// <summary>
-        /// Channel silence period. Unit: seconds. Default value: 86400.
+        /// Channel silence period. Unit: seconds. Default value: `86400`.
         /// 
         /// &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         /// </summary>
@@ -231,7 +231,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Output<string> SilenceTime { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the alarm rule.
+        /// (String) The type of the alarm rule.
         /// </summary>
         [Output("sourceType")]
         public Output<string> SourceType { get; private set; } = null!;
@@ -389,10 +389,10 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<string> Namespace { get; set; } = null!;
 
         /// <summary>
-        /// The policy to apply when no monitoring data is available. Valid values:
+        /// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
         /// - KEEP_LAST_STATE (default): No action is taken.
-        /// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-        /// - OK: The alert status is set to "OK."
+        /// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+        /// - `OK`: The alert status is set to "OK."
         /// </summary>
         [Input("noDataPolicy")]
         public Input<string>? NoDataPolicy { get; set; }
@@ -444,7 +444,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<bool>? SendOk { get; set; }
 
         /// <summary>
-        /// Channel silence period. Unit: seconds. Default value: 86400.
+        /// Channel silence period. Unit: seconds. Default value: `86400`.
         /// 
         /// &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         /// </summary>
@@ -503,7 +503,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<string>? ContactGroups { get; set; }
 
         /// <summary>
-        /// The monitoring dimensions for the specified resource.
+        /// (String) The monitoring dimensions for the specified resource.
         /// </summary>
         [Input("dimensions")]
         public Input<string>? Dimensions { get; set; }
@@ -578,10 +578,10 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<string>? Namespace { get; set; }
 
         /// <summary>
-        /// The policy to apply when no monitoring data is available. Valid values:
+        /// The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
         /// - KEEP_LAST_STATE (default): No action is taken.
-        /// - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-        /// - OK: The alert status is set to "OK."
+        /// - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+        /// - `OK`: The alert status is set to "OK."
         /// </summary>
         [Input("noDataPolicy")]
         public Input<string>? NoDataPolicy { get; set; }
@@ -633,7 +633,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<bool>? SendOk { get; set; }
 
         /// <summary>
-        /// Channel silence period. Unit: seconds. Default value: 86400.
+        /// Channel silence period. Unit: seconds. Default value: `86400`.
         /// 
         /// &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
         /// </summary>
@@ -641,7 +641,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<string>? SilenceTime { get; set; }
 
         /// <summary>
-        /// The type of the alarm rule.
+        /// (String) The type of the alarm rule.
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }

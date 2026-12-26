@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.Ebs
     public sealed class GetDiskReplicaGroupsResult
     {
         /// <summary>
-        /// A list of Ebs Disk Replica Groups. Each element contains the following attributes:
+        /// A list of Ebs Disk Replica Groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDiskReplicaGroupsGroupResult> Groups;
         /// <summary>

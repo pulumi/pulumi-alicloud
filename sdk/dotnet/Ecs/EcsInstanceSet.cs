@@ -110,7 +110,9 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> AutoReleaseTime { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable auto-renewal for the instance. **Note:** `AutoRenew` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// Whether to enable auto-renewal for the instance.
+        /// 
+        /// &gt; **NOTE:** `AutoRenew` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Output("autoRenew")]
         public Output<bool?> AutoRenew { get; private set; } = null!;
@@ -119,7 +121,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Auto renewal period of an instance, in the unit of month. Valid values:
         /// - When `PeriodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
         /// - When `PeriodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-        ///   **Note:** `AutoRenewPeriod` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** `AutoRenewPeriod` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
@@ -191,19 +194,19 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// A list of ECS Instance ID.
+        /// (List) A list of ECS Instance ID.
         /// </summary>
         [Output("instanceIds")]
         public Output<ImmutableArray<string>> InstanceIds { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the ECS. This InstanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        /// The name of the ECS. This `InstanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
         /// </summary>
         [Output("instanceName")]
         public Output<string?> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of instance to start.
+        /// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
@@ -266,13 +269,16 @@ namespace Pulumi.AliCloud.Ecs
         /// The duration that you will buy the resource, in month. Valid values:
         /// - When `PeriodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
         /// - When `PeriodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-        ///   **Note:** `Period` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** `Period` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `PeriodUnit` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+        /// 
+        /// &gt; **NOTE:** `PeriodUnit` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
@@ -304,7 +310,9 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
 
         /// <summary>
-        /// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `SpotPriceLimit` takes effect only if `SpotStrategy` is set to `SpotWithPriceLimit`.
+        /// The hourly price threshold of a instance. Three decimals is allowed at most.
+        /// 
+        /// &gt; **NOTE:** `SpotPriceLimit` takes effect only if `SpotStrategy` is set to `SpotWithPriceLimit`.
         /// </summary>
         [Output("spotPriceLimit")]
         public Output<double> SpotPriceLimit { get; private set; } = null!;
@@ -314,7 +322,8 @@ namespace Pulumi.AliCloud.Ecs
         /// - `NoSpot`: A regular Pay-As-You-Go instance.
         /// - `SpotWithPriceLimit`: A price threshold for a spot instance.
         /// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-        ///   **Note:** `SpotStrategy` takes effect only if `InstanceChargeType` is set to `PostPaid`.
+        /// 
+        /// &gt; **NOTE:** `SpotStrategy` takes effect only if `InstanceChargeType` is set to `PostPaid`.
         /// </summary>
         [Output("spotStrategy")]
         public Output<string> SpotStrategy { get; private set; } = null!;
@@ -442,7 +451,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? AutoReleaseTime { get; set; }
 
         /// <summary>
-        /// Whether to enable auto-renewal for the instance. **Note:** `AutoRenew` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// Whether to enable auto-renewal for the instance.
+        /// 
+        /// &gt; **NOTE:** `AutoRenew` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
@@ -451,7 +462,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Auto renewal period of an instance, in the unit of month. Valid values:
         /// - When `PeriodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
         /// - When `PeriodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-        ///   **Note:** `AutoRenewPeriod` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** `AutoRenewPeriod` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -529,13 +541,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// The name of the ECS. This InstanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        /// The name of the ECS. This `InstanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
         /// </summary>
         [Input("instanceName")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// The type of instance to start.
+        /// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         /// </summary>
         [Input("instanceType", required: true)]
         public Input<string> InstanceType { get; set; } = null!;
@@ -614,13 +626,16 @@ namespace Pulumi.AliCloud.Ecs
         /// The duration that you will buy the resource, in month. Valid values:
         /// - When `PeriodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
         /// - When `PeriodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-        ///   **Note:** `Period` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** `Period` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `PeriodUnit` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+        /// 
+        /// &gt; **NOTE:** `PeriodUnit` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -658,7 +673,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `SpotPriceLimit` takes effect only if `SpotStrategy` is set to `SpotWithPriceLimit`.
+        /// The hourly price threshold of a instance. Three decimals is allowed at most.
+        /// 
+        /// &gt; **NOTE:** `SpotPriceLimit` takes effect only if `SpotStrategy` is set to `SpotWithPriceLimit`.
         /// </summary>
         [Input("spotPriceLimit")]
         public Input<double>? SpotPriceLimit { get; set; }
@@ -668,7 +685,8 @@ namespace Pulumi.AliCloud.Ecs
         /// - `NoSpot`: A regular Pay-As-You-Go instance.
         /// - `SpotWithPriceLimit`: A price threshold for a spot instance.
         /// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-        ///   **Note:** `SpotStrategy` takes effect only if `InstanceChargeType` is set to `PostPaid`.
+        /// 
+        /// &gt; **NOTE:** `SpotStrategy` takes effect only if `InstanceChargeType` is set to `PostPaid`.
         /// </summary>
         [Input("spotStrategy")]
         public Input<string>? SpotStrategy { get; set; }
@@ -760,7 +778,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? AutoReleaseTime { get; set; }
 
         /// <summary>
-        /// Whether to enable auto-renewal for the instance. **Note:** `AutoRenew` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// Whether to enable auto-renewal for the instance.
+        /// 
+        /// &gt; **NOTE:** `AutoRenew` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
@@ -769,7 +789,8 @@ namespace Pulumi.AliCloud.Ecs
         /// Auto renewal period of an instance, in the unit of month. Valid values:
         /// - When `PeriodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
         /// - When `PeriodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-        ///   **Note:** `AutoRenewPeriod` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** `AutoRenewPeriod` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -850,7 +871,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<string>? _instanceIds;
 
         /// <summary>
-        /// A list of ECS Instance ID.
+        /// (List) A list of ECS Instance ID.
         /// </summary>
         public InputList<string> InstanceIds
         {
@@ -859,13 +880,13 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The name of the ECS. This InstanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        /// The name of the ECS. This `InstanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
         /// </summary>
         [Input("instanceName")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// The type of instance to start.
+        /// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -944,13 +965,16 @@ namespace Pulumi.AliCloud.Ecs
         /// The duration that you will buy the resource, in month. Valid values:
         /// - When `PeriodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
         /// - When `PeriodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-        ///   **Note:** `Period` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** `Period` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `PeriodUnit` is valid only when `InstanceChargeType` is set to `PrePaid`.
+        /// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+        /// 
+        /// &gt; **NOTE:** `PeriodUnit` is valid only when `InstanceChargeType` is set to `PrePaid`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -988,7 +1012,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `SpotPriceLimit` takes effect only if `SpotStrategy` is set to `SpotWithPriceLimit`.
+        /// The hourly price threshold of a instance. Three decimals is allowed at most.
+        /// 
+        /// &gt; **NOTE:** `SpotPriceLimit` takes effect only if `SpotStrategy` is set to `SpotWithPriceLimit`.
         /// </summary>
         [Input("spotPriceLimit")]
         public Input<double>? SpotPriceLimit { get; set; }
@@ -998,7 +1024,8 @@ namespace Pulumi.AliCloud.Ecs
         /// - `NoSpot`: A regular Pay-As-You-Go instance.
         /// - `SpotWithPriceLimit`: A price threshold for a spot instance.
         /// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-        ///   **Note:** `SpotStrategy` takes effect only if `InstanceChargeType` is set to `PostPaid`.
+        /// 
+        /// &gt; **NOTE:** `SpotStrategy` takes effect only if `InstanceChargeType` is set to `PostPaid`.
         /// </summary>
         [Input("spotStrategy")]
         public Input<string>? SpotStrategy { get; set; }

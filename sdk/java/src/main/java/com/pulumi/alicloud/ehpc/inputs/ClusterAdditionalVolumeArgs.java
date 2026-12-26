@@ -138,14 +138,14 @@ public final class ClusterAdditionalVolumeArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+     * The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
      * 
      */
     @Import(name="volumeProtocol")
     private @Nullable Output<String> volumeProtocol;
 
     /**
-     * @return The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+     * @return The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
      * 
      */
     public Optional<Output<String>> volumeProtocol() {
@@ -379,7 +379,7 @@ public final class ClusterAdditionalVolumeArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param volumeProtocol The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+         * @param volumeProtocol The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class ClusterAdditionalVolumeArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param volumeProtocol The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+         * @param volumeProtocol The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
          * 
          * @return builder
          * 

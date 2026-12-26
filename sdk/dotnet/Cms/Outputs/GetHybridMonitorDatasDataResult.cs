@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHybridMonitorDatasDataLabelResult> Labels;
         /// <summary>
-        /// The name of the monitoring indicator.
+        /// (String) The name of the monitoring indicator.
         /// </summary>
         public readonly string MetricName;
         /// <summary>

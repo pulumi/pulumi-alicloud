@@ -80,48 +80,50 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:polardb/parameterGroup:ParameterGroup")
 public class ParameterGroup extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the parameter template was created. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
      * 
      */
     @Export(name="dbType", refs={String.class}, tree="[0]")
     private Output<String> dbType;
 
     /**
-     * @return The type of the database engine. Only `MySQL` is supported.
+     * @return The type of the database engine. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
      * 
      */
     public Output<String> dbType() {
         return this.dbType;
     }
     /**
-     * The version of the database engine. Valid values:
-     * - **5.6**
-     * - **5.7**
-     * - **8.0**
+     * The version of the database engine. Supported values:
+     * - `5.6`: Version 5.6.
+     * - `5.7`: Version 5.7.
+     * - `8.0`: Version 8.0.
      * 
      */
     @Export(name="dbVersion", refs={String.class}, tree="[0]")
     private Output<String> dbVersion;
 
     /**
-     * @return The version of the database engine. Valid values:
-     * - **5.6**
-     * - **5.7**
-     * - **8.0**
+     * @return The version of the database engine. Supported values:
+     * - `5.6`: Version 5.6.
+     * - `5.7`: Version 5.7.
+     * - `8.0`: Version 8.0.
      * 
      */
     public Output<String> dbVersion() {
@@ -142,7 +144,7 @@ public class ParameterGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
      * 
@@ -152,7 +154,7 @@ public class ParameterGroup extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.263.0. New field &#39;parameter_group_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.263.0. New field `parameterGroupName` instead.
      * 
      */
     public Output<String> name() {
@@ -185,8 +187,6 @@ public class ParameterGroup extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
      * 
-     * The following arguments will be discarded. Please use new fields as soon as possible:
-     * 
      */
     @Export(name="parameters", refs={List.class,ParameterGroupParameter.class}, tree="[0,1]")
     private Output<List<ParameterGroupParameter>> parameters;
@@ -196,11 +196,27 @@ public class ParameterGroup extends com.pulumi.resources.CustomResource {
      * 
      * &gt; **NOTE:**  You can view all parameter details for the target database engine version database cluster through the [DescribeParameterTemplates](https://next.api.alibabacloud.com/document/polardb/2017-08-01/DescribeParameterTemplates), including parameter name, value.
      * 
-     * The following arguments will be discarded. Please use new fields as soon as possible:
-     * 
      */
     public Output<List<ParameterGroupParameter>> parameters() {
         return this.parameters;
+    }
+    /**
+     * The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
+    @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group in which to create the parameter template. You can use the ID of an `alicloud.resourcemanager.ResourceGroup` resource, for example, `alicloud_resource_manager_resource_group.example.id`. This argument is only used when creating the parameter template. The PolarDB API does not return it, so it cannot be read back or used to detect drift, and importing an existing parameter template does not restore it. Configuring it for an imported parameter template forces a replacement.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
+     */
+    public Output<Optional<String>> resourceGroupId() {
+        return Codegen.optional(this.resourceGroupId);
     }
 
     /**

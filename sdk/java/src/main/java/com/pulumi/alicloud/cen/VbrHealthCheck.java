@@ -143,14 +143,14 @@ public class VbrHealthCheck extends com.pulumi.resources.CustomResource {
         return this.cenId;
     }
     /**
-     * Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+     * Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
      * 
      */
     @Export(name="healthCheckInterval", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> healthCheckInterval;
 
     /**
-     * @return Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+     * @return Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
      * 
      */
     public Output<Optional<Integer>> healthCheckInterval() {
@@ -185,14 +185,14 @@ public class VbrHealthCheck extends com.pulumi.resources.CustomResource {
         return this.healthCheckTargetIp;
     }
     /**
-     * Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+     * Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
      * 
      */
     @Export(name="healthyThreshold", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> healthyThreshold;
 
     /**
-     * @return Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+     * @return Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
      * 
      */
     public Output<Optional<Integer>> healthyThreshold() {
@@ -229,16 +229,12 @@ public class VbrHealthCheck extends com.pulumi.resources.CustomResource {
     /**
      * The ID of the region to which the VBR belongs.
      * 
-     * -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
-     * 
      */
     @Export(name="vbrInstanceRegionId", refs={String.class}, tree="[0]")
     private Output<String> vbrInstanceRegionId;
 
     /**
      * @return The ID of the region to which the VBR belongs.
-     * 
-     * -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
      * 
      */
     public Output<String> vbrInstanceRegionId() {

@@ -49,9 +49,9 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
     /**
      * Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
      * 
-     * Default value: 3
+     * Default value: `3`
      * 
-     * &gt; **NOTE:**  This parameter takes effect only when &#39;Strategy = AvailabilityGroup.
+     * &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
      * 
      */
     @Import(name="groupCount")
@@ -60,9 +60,9 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
     /**
      * @return Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
      * 
-     * Default value: 3
+     * Default value: `3`
      * 
-     * &gt; **NOTE:**  This parameter takes effect only when &#39;Strategy = AvailabilityGroup.
+     * &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
      * 
      */
     public Optional<Output<Integer>> groupCount() {
@@ -74,7 +74,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
      * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
      * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
      * 
-     * Default value: CancelMembershipAndStart.
+     * Default value: `CancelMembershipAndStart`.
      * 
      */
     @Import(name="onUnableToRedeployFailedInstance")
@@ -85,7 +85,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
      * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
      * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
      * 
-     * Default value: CancelMembershipAndStart.
+     * Default value: `CancelMembershipAndStart`.
      * 
      */
     public Optional<Output<String>> onUnableToRedeployFailedInstance() {
@@ -93,14 +93,14 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -113,7 +113,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
      * - `AvailabilityGroup`: the high availability policy of the deployment set group.
      * - `LowLatency`: Network low latency policy.
      * 
-     * Default value: Availability.
+     * Default value: `Availability`.
      * 
      */
     @Import(name="strategy")
@@ -125,7 +125,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
      * - `AvailabilityGroup`: the high availability policy of the deployment set group.
      * - `LowLatency`: Network low latency policy.
      * 
-     * Default value: Availability.
+     * Default value: `Availability`.
      * 
      */
     public Optional<Output<String>> strategy() {
@@ -206,9 +206,9 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
         /**
          * @param groupCount Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
          * 
-         * Default value: 3
+         * Default value: `3`
          * 
-         * &gt; **NOTE:**  This parameter takes effect only when &#39;Strategy = AvailabilityGroup.
+         * &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
          * 
          * @return builder
          * 
@@ -221,9 +221,9 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
         /**
          * @param groupCount Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
          * 
-         * Default value: 3
+         * Default value: `3`
          * 
-         * &gt; **NOTE:**  This parameter takes effect only when &#39;Strategy = AvailabilityGroup.
+         * &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
          * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
          * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
          * 
-         * Default value: CancelMembershipAndStart.
+         * Default value: `CancelMembershipAndStart`.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
          * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
          * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
          * 
-         * Default value: CancelMembershipAndStart.
+         * Default value: `CancelMembershipAndStart`.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
          * - `AvailabilityGroup`: the high availability policy of the deployment set group.
          * - `LowLatency`: Network low latency policy.
          * 
-         * Default value: Availability.
+         * Default value: `Availability`.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class CustomDeploymentSetState extends com.pulumi.resources.Resourc
          * - `AvailabilityGroup`: the high availability policy of the deployment set group.
          * - `LowLatency`: Network low latency policy.
          * 
-         * Default value: Availability.
+         * Default value: `Availability`.
          * 
          * @return builder
          * 

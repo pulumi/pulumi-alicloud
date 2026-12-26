@@ -13,7 +13,7 @@ import (
 
 // This data source provides Ecs Capacity Reservation available to the user.
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0
 //
 // ## Example Usage
 //
@@ -58,6 +58,7 @@ func GetCapacityReservations(ctx *pulumi.Context, args *GetCapacityReservationsA
 
 // A collection of arguments for invoking getCapacityReservations.
 type GetCapacityReservationsArgs struct {
+	// A list of Capacity Reservation IDs.
 	CapacityReservationIds []string `pulumi:"capacityReservationIds"`
 	// A list of Capacity Reservation IDs.
 	Ids []string `pulumi:"ids"`
@@ -67,13 +68,13 @@ type GetCapacityReservationsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+	// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
 	PaymentType *string `pulumi:"paymentType"`
-	// platform of the capacity reservation , value range `windows`, `linux`, `all`.
+	// platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
 	Platform *string `pulumi:"platform"`
 	// The resource group id.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -84,25 +85,25 @@ type GetCapacityReservationsResult struct {
 	CapacityReservationIds []string `pulumi:"capacityReservationIds"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Capacity Reservation IDs.
+	// (List) A list of Capacity Reservation IDs.
 	Ids []string `pulumi:"ids"`
-	// Instance type. Currently, you can only set the capacity reservation service for one instance type.
+	// (String) Instance type. Currently, you can only set the capacity reservation service for one instance type.
 	InstanceType *string `pulumi:"instanceType"`
 	NameRegex    *string `pulumi:"nameRegex"`
-	// A list of name of Capacity Reservations.
+	// (List) A list of name of Capacity Reservations.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The payment type of the resource
+	// (String) The payment type of the resource
 	PaymentType *string `pulumi:"paymentType"`
-	// platform of the capacity reservation.
+	// (String) platform of the capacity reservation.
 	Platform *string `pulumi:"platform"`
-	// A list of Capacity Reservation Entries. Each element contains the following attributes:
+	// A list of Capacity Reservation Entries.
 	Reservations []GetCapacityReservationsReservation `pulumi:"reservations"`
-	// The resource group id
+	// (String) The resource group id
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the capacity reservation.
+	// (String) The status of the capacity reservation.
 	Status *string `pulumi:"status"`
-	// A mapping of tags to assign to the Capacity Reservation.
+	// (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -113,6 +114,7 @@ func GetCapacityReservationsOutput(ctx *pulumi.Context, args GetCapacityReservat
 
 // A collection of arguments for invoking getCapacityReservations.
 type GetCapacityReservationsOutputArgs struct {
+	// A list of Capacity Reservation IDs.
 	CapacityReservationIds pulumi.StringArrayInput `pulumi:"capacityReservationIds"`
 	// A list of Capacity Reservation IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -122,13 +124,13 @@ type GetCapacityReservationsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The payment type of the resource. value range `PostPaid`, `PrePaid`.
+	// The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
 	PaymentType pulumi.StringPtrInput `pulumi:"paymentType"`
-	// platform of the capacity reservation , value range `windows`, `linux`, `all`.
+	// platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
 	Platform pulumi.StringPtrInput `pulumi:"platform"`
 	// The resource group id.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
-	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+	// The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -162,12 +164,12 @@ func (o GetCapacityReservationsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Capacity Reservation IDs.
+// (List) A list of Capacity Reservation IDs.
 func (o GetCapacityReservationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Instance type. Currently, you can only set the capacity reservation service for one instance type.
+// (String) Instance type. Currently, you can only set the capacity reservation service for one instance type.
 func (o GetCapacityReservationsResultOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
@@ -176,7 +178,7 @@ func (o GetCapacityReservationsResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetCapacityReservationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Capacity Reservations.
+// (List) A list of name of Capacity Reservations.
 func (o GetCapacityReservationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -185,32 +187,32 @@ func (o GetCapacityReservationsResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetCapacityReservationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The payment type of the resource
+// (String) The payment type of the resource
 func (o GetCapacityReservationsResultOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) *string { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// platform of the capacity reservation.
+// (String) platform of the capacity reservation.
 func (o GetCapacityReservationsResultOutput) Platform() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) *string { return v.Platform }).(pulumi.StringPtrOutput)
 }
 
-// A list of Capacity Reservation Entries. Each element contains the following attributes:
+// A list of Capacity Reservation Entries.
 func (o GetCapacityReservationsResultOutput) Reservations() GetCapacityReservationsReservationArrayOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) []GetCapacityReservationsReservation { return v.Reservations }).(GetCapacityReservationsReservationArrayOutput)
 }
 
-// The resource group id
+// (String) The resource group id
 func (o GetCapacityReservationsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the capacity reservation.
+// (String) The status of the capacity reservation.
 func (o GetCapacityReservationsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the Capacity Reservation.
+// (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
 func (o GetCapacityReservationsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetCapacityReservationsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

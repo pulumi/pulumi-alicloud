@@ -122,14 +122,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:realtimecompute/sqlFile:SqlFile")
 public class SqlFile extends com.pulumi.resources.CustomResource {
     /**
-     * Whether the SQL query script runs in batch mode.
+     * Whether the SQL query script runs in batch mode. Supported values:
      * 
      */
     @Export(name="batchMode", refs={String.class}, tree="[0]")
     private Output<String> batchMode;
 
     /**
-     * @return Whether the SQL query script runs in batch mode.
+     * @return Whether the SQL query script runs in batch mode. Supported values:
      * 
      */
     public Output<String> batchMode() {
@@ -206,28 +206,28 @@ public class SqlFile extends com.pulumi.resources.CustomResource {
         return this.sessionClusterName;
     }
     /**
-     * The ID of the SQL file.
+     * (String) The ID of the SQL file.
      * 
      */
     @Export(name="sqlFileId", refs={String.class}, tree="[0]")
     private Output<String> sqlFileId;
 
     /**
-     * @return The ID of the SQL file.
+     * @return (String) The ID of the SQL file.
      * 
      */
     public Output<String> sqlFileId() {
         return this.sqlFileId;
     }
     /**
-     * The SQL script content.
+     * The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      * 
      */
     @Export(name="sqlScript", refs={String.class}, tree="[0]")
     private Output<String> sqlScript;
 
     /**
-     * @return The SQL script content.
+     * @return The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      * 
      */
     public Output<String> sqlScript() {

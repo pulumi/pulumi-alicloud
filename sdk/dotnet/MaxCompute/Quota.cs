@@ -108,14 +108,14 @@ namespace Pulumi.AliCloud.MaxCompute
     public partial class Quota : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        /// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
         /// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
         /// </summary>
         [Output("commodityCode")]
         public Output<string> CommodityCode { get; private set; } = null!;
 
         /// <summary>
-        /// Define quota rules when creating quotas, for example:{"CU":50,"OrdTime":"1:Month","autoRenew":false}.
+        /// Define quota rules when creating quotas, for example:{"CU":50,"`OrdTime`":"1:Month","autoRenew":false}.
         /// CU (minimum quota resource size is 50)
         /// OrdTime 1:Month/Year (1 means quantity: Month/Year is the unit)
         /// autoRenew (whether to enable automatic renewal)
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<string?> PartNickName { get; private set; } = null!;
 
         /// <summary>
-        /// Payment type. Valid values: Subscription/PayAsYouGo
+        /// Payment type. Valid values: `Subscription`/`PayAsYouGo`
         /// 
         /// &gt; **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `PaymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         /// </summary>
@@ -196,14 +196,14 @@ namespace Pulumi.AliCloud.MaxCompute
     public sealed class QuotaArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        /// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
         /// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
         /// </summary>
         [Input("commodityCode", required: true)]
         public Input<string> CommodityCode { get; set; } = null!;
 
         /// <summary>
-        /// Define quota rules when creating quotas, for example:{"CU":50,"OrdTime":"1:Month","autoRenew":false}.
+        /// Define quota rules when creating quotas, for example:{"CU":50,"`OrdTime`":"1:Month","autoRenew":false}.
         /// CU (minimum quota resource size is 50)
         /// OrdTime 1:Month/Year (1 means quantity: Month/Year is the unit)
         /// autoRenew (whether to enable automatic renewal)
@@ -221,7 +221,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? PartNickName { get; set; }
 
         /// <summary>
-        /// Payment type. Valid values: Subscription/PayAsYouGo
+        /// Payment type. Valid values: `Subscription`/`PayAsYouGo`
         /// 
         /// &gt; **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `PaymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         /// </summary>
@@ -252,14 +252,14 @@ namespace Pulumi.AliCloud.MaxCompute
     public sealed class QuotaState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Valid values: odps_intl/odpsplus_intl/odps/odpsplus
+        /// Valid values: `odps_intl/odpsplus_intl/odps/odpsplus`
         /// - *NOTE:** --odps_intl: International Station standard post-payment -- odpsplus_intl: International Station standard pre-payment -- odps: China Station standard post-payment -- odpsplus: China Station standard pre-payment
         /// </summary>
         [Input("commodityCode")]
         public Input<string>? CommodityCode { get; set; }
 
         /// <summary>
-        /// Define quota rules when creating quotas, for example:{"CU":50,"OrdTime":"1:Month","autoRenew":false}.
+        /// Define quota rules when creating quotas, for example:{"CU":50,"`OrdTime`":"1:Month","autoRenew":false}.
         /// CU (minimum quota resource size is 50)
         /// OrdTime 1:Month/Year (1 means quantity: Month/Year is the unit)
         /// autoRenew (whether to enable automatic renewal)
@@ -277,7 +277,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? PartNickName { get; set; }
 
         /// <summary>
-        /// Payment type. Valid values: Subscription/PayAsYouGo
+        /// Payment type. Valid values: `Subscription`/`PayAsYouGo`
         /// 
         /// &gt; **NOTE:** -- PayAsYouGo only needs to be opened once per region. Since the pay-as-you-go quota cannot be deleted, creating this resource with `PaymentType = "PayAsYouGo"` adopts the existing pay-as-you-go quota of the region when it has already been opened
         /// </summary>

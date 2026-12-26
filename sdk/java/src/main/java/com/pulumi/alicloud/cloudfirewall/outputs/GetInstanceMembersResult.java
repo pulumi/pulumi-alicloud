@@ -22,12 +22,12 @@ public final class GetInstanceMembersResult {
      */
     private String id;
     /**
-     * @return A list of Instance Member IDs.
+     * @return (List) A list of Instance Member IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Instance Member Entries. Each element contains the following attributes:
+     * @return A list of Instance Member Entries.
      * 
      */
     private List<GetInstanceMembersMember> members;
@@ -47,14 +47,14 @@ public final class GetInstanceMembersResult {
         return this.id;
     }
     /**
-     * @return A list of Instance Member IDs.
+     * @return (List) A list of Instance Member IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Instance Member Entries. Each element contains the following attributes:
+     * @return A list of Instance Member Entries.
      * 
      */
     public List<GetInstanceMembersMember> members() {

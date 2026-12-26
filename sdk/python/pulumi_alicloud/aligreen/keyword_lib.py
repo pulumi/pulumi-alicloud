@@ -32,14 +32,14 @@ class KeywordLibArgs:
         The set of arguments for constructing a KeywordLib resource.
 
         :param pulumi.Input[_builtins.str] keyword_lib_name: The name of the keyword library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
-        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: The business scenario. Example:["bizTypeA","bizTypeB"]
-        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
         :param pulumi.Input[_builtins.str] lang: Language.
         :param pulumi.Input[_builtins.str] language: Language used by the text Library
-        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
-        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
         """
         pulumi.set(__self__, "keyword_lib_name", keyword_lib_name)
         pulumi.set(__self__, "resource_type", resource_type)
@@ -74,7 +74,7 @@ class KeywordLibArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         """
         return pulumi.get(self, "resource_type")
 
@@ -98,7 +98,7 @@ class KeywordLibArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         """
         return pulumi.get(self, "category")
 
@@ -146,7 +146,7 @@ class KeywordLibArgs:
     @pulumi.getter(name="libType")
     def lib_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
         """
         return pulumi.get(self, "lib_type")
 
@@ -158,7 +158,7 @@ class KeywordLibArgs:
     @pulumi.getter(name="matchMode")
     def match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+        The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
         """
         return pulumi.get(self, "match_mode")
 
@@ -183,14 +183,14 @@ class _KeywordLibState:
         Input properties used for looking up and filtering KeywordLib resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: The business scenario. Example:["bizTypeA","bizTypeB"]
-        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
         :param pulumi.Input[_builtins.str] keyword_lib_name: The name of the keyword library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
         :param pulumi.Input[_builtins.str] lang: Language.
         :param pulumi.Input[_builtins.str] language: Language used by the text Library
-        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
-        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values:fuzzy: fuzzy match precise: exact match
-        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
+        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         """
         if biz_types is not None:
             pulumi.set(__self__, "biz_types", biz_types)
@@ -227,7 +227,7 @@ class _KeywordLibState:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         """
         return pulumi.get(self, "category")
 
@@ -287,7 +287,7 @@ class _KeywordLibState:
     @pulumi.getter(name="libType")
     def lib_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
         """
         return pulumi.get(self, "lib_type")
 
@@ -299,7 +299,7 @@ class _KeywordLibState:
     @pulumi.getter(name="matchMode")
     def match_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+        The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
         """
         return pulumi.get(self, "match_mode")
 
@@ -311,7 +311,7 @@ class _KeywordLibState:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         """
         return pulumi.get(self, "resource_type")
 
@@ -391,14 +391,14 @@ class KeywordLib(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: The business scenario. Example:["bizTypeA","bizTypeB"]
-        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
         :param pulumi.Input[_builtins.str] keyword_lib_name: The name of the keyword library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
         :param pulumi.Input[_builtins.str] lang: Language.
         :param pulumi.Input[_builtins.str] language: Language used by the text Library
-        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
-        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values:fuzzy: fuzzy match precise: exact match
-        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
+        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         """
         ...
     @overload
@@ -531,14 +531,14 @@ class KeywordLib(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] biz_types: The business scenario. Example:["bizTypeA","bizTypeB"]
-        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        :param pulumi.Input[_builtins.str] category: The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
         :param pulumi.Input[_builtins.str] keyword_lib_name: The name of the keyword library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
         :param pulumi.Input[_builtins.str] lang: Language.
         :param pulumi.Input[_builtins.str] language: Language used by the text Library
-        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
-        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values:fuzzy: fuzzy match precise: exact match
-        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        :param pulumi.Input[_builtins.str] lib_type: The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        :param pulumi.Input[_builtins.str] match_mode: The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
+        :param pulumi.Input[_builtins.str] resource_type: The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -591,7 +591,7 @@ class KeywordLib(pulumi.CustomResource):
     @pulumi.getter
     def category(self) -> pulumi.Output[_builtins.str]:
         """
-        The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         """
         return pulumi.get(self, "category")
 
@@ -631,7 +631,7 @@ class KeywordLib(pulumi.CustomResource):
     @pulumi.getter(name="libType")
     def lib_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
         """
         return pulumi.get(self, "lib_type")
 
@@ -639,7 +639,7 @@ class KeywordLib(pulumi.CustomResource):
     @pulumi.getter(name="matchMode")
     def match_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+        The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
         """
         return pulumi.get(self, "match_mode")
 
@@ -647,7 +647,7 @@ class KeywordLib(pulumi.CustomResource):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         """
         return pulumi.get(self, "resource_type")
 

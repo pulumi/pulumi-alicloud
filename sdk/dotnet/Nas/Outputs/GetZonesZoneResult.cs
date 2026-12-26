@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneInstanceTypeResult> InstanceTypes;
         /// <summary>
-        /// String to filter results by zone id.
+        /// (String) String to filter results by zone id.
         /// </summary>
         public readonly string ZoneId;
 

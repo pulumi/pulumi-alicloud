@@ -90,7 +90,7 @@ class GetProvisionedProductsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Provisioned Product IDs.
+        (List) A list of Provisioned Product IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -103,7 +103,7 @@ class GetProvisionedProductsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Provisioned Products.
+        (List) A list of name of Provisioned Products.
         """
         return pulumi.get(self, "names")
 
@@ -127,7 +127,7 @@ class GetProvisionedProductsResult:
     @_utilities.deprecated("""Field 'products' has been deprecated from provider version 1.197.0.""")
     def products(self) -> Sequence['outputs.GetProvisionedProductsProductResult']:
         """
-        (Deprecated since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+        (Deprecated since v1.197.0) A list of Provisioned Product Entries.
         """
         return pulumi.get(self, "products")
 
@@ -135,7 +135,7 @@ class GetProvisionedProductsResult:
     @pulumi.getter(name="provisionedProducts")
     def provisioned_products(self) -> Sequence['outputs.GetProvisionedProductsProvisionedProductResult']:
         """
-        (Available since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+        (Available since v1.197.0) A list of Provisioned Product Entries.
         """
         return pulumi.get(self, "provisioned_products")
 

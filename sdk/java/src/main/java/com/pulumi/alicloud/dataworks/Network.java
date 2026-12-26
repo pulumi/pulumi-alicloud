@@ -127,14 +127,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dataworks/network:Network")
 public class Network extends com.pulumi.resources.CustomResource {
     /**
-     * Time when the network resource was created
+     * (Int) Time when the network resource was created
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Time when the network resource was created
+     * @return (Int) Time when the network resource was created
      * 
      */
     public Output<Integer> createTime() {
@@ -155,14 +155,14 @@ public class Network extends com.pulumi.resources.CustomResource {
         return this.dwResourceGroupId;
     }
     /**
-     * Network Resource Status
+     * (String) Network Resource Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Network Resource Status
+     * @return (String) Network Resource Status
      * 
      */
     public Output<String> status() {

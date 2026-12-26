@@ -21,14 +21,14 @@ public final class VpcEndpointServiceArgs extends com.pulumi.resources.ResourceA
     public static final VpcEndpointServiceArgs Empty = new VpcEndpointServiceArgs();
 
     /**
-     * The IP address version.
+     * The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The IP address version.
+     * @return The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
      * 
      */
     public Optional<Output<String>> addressIpVersion() {
@@ -51,14 +51,14 @@ public final class VpcEndpointServiceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      * 
      */
     @Import(name="connectBandwidth")
     private @Nullable Output<Integer> connectBandwidth;
 
     /**
-     * @return The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+     * @return The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
      * 
      */
     public Optional<Output<Integer>> connectBandwidth() {
@@ -256,7 +256,7 @@ public final class VpcEndpointServiceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param addressIpVersion The IP address version.
+         * @param addressIpVersion The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class VpcEndpointServiceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param addressIpVersion The IP address version.
+         * @param addressIpVersion The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class VpcEndpointServiceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class VpcEndpointServiceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+         * @param connectBandwidth The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `serviceResourceType` is `slb`, this field can be read from the remote API. When `serviceResourceType` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
          * 
          * @return builder
          * 

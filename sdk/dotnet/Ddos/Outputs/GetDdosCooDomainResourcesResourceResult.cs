@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Ddos.Outputs
     public sealed class GetDdosCooDomainResourcesResourceResult
     {
         /// <summary>
-        /// The IP addresses in the blacklist for the domain name.
+        /// (List) The IP addresses in the blacklist for the domain name.
         /// </summary>
         public readonly ImmutableArray<string> BlackLists;
         /// <summary>
-        /// Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+        /// (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
         /// </summary>
         public readonly bool CcEnabled;
         /// <summary>
-        /// Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+        /// (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
         /// </summary>
         public readonly bool CcRuleEnabled;
         /// <summary>
-        /// The mode of the Frequency Control policy.
+        /// (String) The mode of the Frequency Control policy.
         /// </summary>
         public readonly string CcTemplate;
         /// <summary>
-        /// The name of the certificate.
+        /// (String) The name of the certificate.
         /// </summary>
         public readonly string CertName;
         /// <summary>
-        /// The domain name of the website that you want to add to the instance.
+        /// (String) The domain name of the website that you want to add to the instance.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// Whether Http2.0 is enabled.
+        /// (Bool) Whether Http2.0 is enabled.
         /// </summary>
         public readonly bool Http2Enable;
         /// <summary>
-        /// The advanced HTTPS settings.
+        /// (String) The advanced HTTPS settings.
         /// </summary>
         public readonly string HttpsExt;
         /// <summary>
-        /// The ID of the Domain Resource.
+        /// (String) The ID of the Domain Resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -54,11 +54,11 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly ImmutableArray<string> InstanceIds;
         /// <summary>
-        /// The type of backload algorithm.
+        /// (String) The type of backload algorithm.
         /// </summary>
         public readonly string PolicyMode;
         /// <summary>
-        /// Whether the website service forwarding rules have been turned on.
+        /// (Bool) Whether the website service forwarding rules have been turned on.
         /// </summary>
         public readonly bool ProxyEnabled;
         /// <summary>
@@ -66,23 +66,23 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDdosCooDomainResourcesResourceProxyTypeResult> ProxyTypes;
         /// <summary>
-        /// Server address information of the source station.
+        /// (List) Server address information of the source station.
         /// </summary>
         public readonly ImmutableArray<string> RealServers;
         /// <summary>
-        /// Server address type.
+        /// (Int) Server address type.
         /// </summary>
         public readonly int RsType;
         /// <summary>
-        /// The type of the cipher suite.
+        /// (String) The type of the cipher suite.
         /// </summary>
         public readonly string SslCiphers;
         /// <summary>
-        /// The version of the TLS protocol.
+        /// (String) The version of the TLS protocol.
         /// </summary>
         public readonly string SslProtocols;
         /// <summary>
-        /// The IP addresses in the whitelist for the domain name.
+        /// (List) The IP addresses in the whitelist for the domain name.
         /// </summary>
         public readonly ImmutableArray<string> WhiteLists;
 

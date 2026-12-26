@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return (Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - cert
      * - perfer
      * - verify-ca
@@ -25,96 +25,96 @@ public final class GetInstancesInstance {
      */
     private String acl;
     /**
-     * @return Availability zone.
+     * @return (String) Availability zone.
      * 
      */
     private String availabilityZone;
     /**
-     * @return (Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - aliyun: a cloud certificate
      * - custom: a custom certificate
      * 
      */
     private String caType;
     /**
-     * @return Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
+     * @return (String) Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
      * 
      */
     private String chargeType;
     /**
-     * @return (Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String clientCaCert;
     /**
-     * @return (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
+     * @return (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
      * 
      */
     private String clientCaCertExpireTime;
     /**
-     * @return (Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String clientCertRevocationList;
     /**
-     * @return `Standard` for standard access mode and `Safe` for high security access mode.
+     * @return `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
      * 
      */
     private String connectionMode;
     /**
-     * @return (Available in 1.70.3+) RDS database connection string.
+     * @return (String, Available in 1.70.3+) RDS database connection string.
      * 
      */
     private String connectionString;
     /**
-     * @return Creation time of the instance.
+     * @return (String) Creation time of the instance.
      * 
      */
     private String createTime;
     /**
-     * @return (Available in 1.124.3+) The creator of the encryption key.
+     * @return (String, Available in 1.124.3+) The creator of the encryption key.
      * 
      */
     private String creator;
     /**
-     * @return (Available in 1.70.3+) The storage type of the instance.
+     * @return (String, Available in 1.70.3+) The storage type of the instance.
      * 
      */
     private String dbInstanceStorageType;
     /**
-     * @return (Available in 1.197.0+) The type of instance.
+     * @return (String, Available in 1.197.0+) The type of instance.
      * 
      */
     private String dbInstanceType;
     /**
-     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
      * 
      */
     private String dbType;
     /**
-     * @return (Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String deleteDate;
     /**
-     * @return (Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
+     * @return (Bool, Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
      * * **true**: The release protection feature is enabled.
      * * **false**: The release protection feature is disabled.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return (Available in 1.124.3+) The description of the encryption key.
+     * @return (String, Available in 1.124.3+) The description of the encryption key.
      * 
      */
     private String description;
     /**
-     * @return (Available in 1.124.3+) The ID of the encryption key.
+     * @return (String, Available in 1.124.3+) The ID of the encryption key.
      * 
      */
     private String encryptionKey;
     /**
-     * @return (Available in 1.124.3+) The status of the encryption key. Valid values:
+     * @return (String, Available in 1.124.3+) The status of the encryption key. Valid values:
      * - Enabled
      * - Disabled
      * 
@@ -126,22 +126,22 @@ public final class GetInstancesInstance {
      */
     private String engine;
     /**
-     * @return Database version.
+     * @return (String) Database version.
      * 
      */
     private String engineVersion;
     /**
-     * @return Expiration time. Pay-As-You-Go instances never expire.
+     * @return (String) Expiration time. Pay-As-You-Go instances never expire.
      * 
      */
     private String expireTime;
     /**
-     * @return If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
+     * @return (String) If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
      * 
      */
     private String guardInstanceId;
     /**
-     * @return (Available since v1.209.1) The high availability mode of the instance.
+     * @return (String, Available since v1.209.1) The high availability mode of the instance.
      * 
      */
     private String haMode;
@@ -151,27 +151,27 @@ public final class GetInstancesInstance {
      */
     private List<GetInstancesInstanceHostInstanceInfo> hostInstanceInfos;
     /**
-     * @return The ID of the RDS instance.
+     * @return (String) The ID of the RDS instance.
      * 
      */
     private String id;
     /**
-     * @return (Available in 1.70.3+) User-defined DB instance storage space.
+     * @return (Int, Available in 1.70.3+) User-defined DB instance storage space.
      * 
      */
     private Integer instanceStorage;
     /**
-     * @return Sizing of the RDS instance.
+     * @return (String) Sizing of the RDS instance.
      * 
      */
     private String instanceType;
     /**
-     * @return (Available in 1.124.3+) The purpose of the encryption key.
+     * @return (String, Available in 1.124.3+) The purpose of the encryption key.
      * 
      */
     private String keyUsage;
     /**
-     * @return (Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - success
      * - setting
      * - failed
@@ -179,37 +179,37 @@ public final class GetInstancesInstance {
      */
     private String lastModifyStatus;
     /**
-     * @return ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
+     * @return (String) ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
      * 
      */
     private String masterInstanceId;
     /**
-     * @return (Available in 1.101.0+) The master zone of the instance.
+     * @return (String, Available in 1.101.0+) The master zone of the instance.
      * 
      */
     private String masterZone;
     /**
-     * @return (Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String materialExpireTime;
     /**
-     * @return (Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String modifyStatusReason;
     /**
-     * @return The name of the RDS instance.
+     * @return (String) The name of the RDS instance.
      * 
      */
     private String name;
     /**
-     * @return `Internet` for public network or `Intranet` for private network.
+     * @return (String) `Internet` for public network or `Intranet` for private network.
      * 
      */
     private String netType;
     /**
-     * @return (Available in 1.124.3+) The source of the encryption key.
+     * @return (String, Available in 1.124.3+) The source of the encryption key.
      * 
      */
     private String origin;
@@ -219,22 +219,22 @@ public final class GetInstancesInstance {
      */
     private List<GetInstancesInstanceParameter> parameters;
     /**
-     * @return (Available in 1.70.3+) RDS database connection port.
+     * @return (String, Available in 1.70.3+) RDS database connection port.
      * 
      */
     private String port;
     /**
-     * @return A list of IDs of read-only instances attached to the primary instance.
+     * @return (List) A list of IDs of read-only instances attached to the primary instance.
      * 
      */
     private List<String> readonlyInstanceIds;
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     private String regionId;
     /**
-     * @return (Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - cert
      * - perfer
      * - verify-ca
@@ -243,7 +243,7 @@ public final class GetInstancesInstance {
      */
     private String replicationAcl;
     /**
-     * @return (Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
+     * @return (String, Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
      * - Valid values for ApsaraDB RDS for MySQL and ApsaraDB RDS for SQL Server:
      * - No
      * - Yes
@@ -254,44 +254,44 @@ public final class GetInstancesInstance {
      */
     private String requireUpdate;
     /**
-     * @return (Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String requireUpdateItem;
     /**
-     * @return (Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String requireUpdateReason;
     /**
-     * @return (Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String serverCaUrl;
     /**
-     * @return (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String serverCert;
     /**
-     * @return (Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     private String serverKey;
     /**
-     * @return (Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
+     * @return (String, Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
      * 
      */
     private String sslCreateTime;
     /**
-     * @return (Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
+     * @return (String, Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
      * - on: enabled
      * - off: disabled
      * 
      */
     private String sslEnabled;
     /**
-     * @return (Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     private String sslExpireTime;
@@ -301,12 +301,12 @@ public final class GetInstancesInstance {
      */
     private String status;
     /**
-     * @return (Available since v1.209.1) The data replication mode of the instance.
+     * @return (String, Available since v1.209.1) The data replication mode of the instance.
      * 
      */
     private String syncMode;
     /**
-     * @return If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
+     * @return (String) If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
      * 
      */
     private String tempInstanceId;
@@ -321,19 +321,19 @@ public final class GetInstancesInstance {
      */
     private String vswitchId;
     /**
-     * @return (Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+     * @return (String, Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
      * 
      */
     private String zoneIdSlaveA;
     /**
-     * @return (Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+     * @return (String, Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
      * 
      */
     private String zoneIdSlaveB;
 
     private GetInstancesInstance() {}
     /**
-     * @return (Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - cert
      * - perfer
      * - verify-ca
@@ -344,14 +344,14 @@ public final class GetInstancesInstance {
         return this.acl;
     }
     /**
-     * @return Availability zone.
+     * @return (String) Availability zone.
      * 
      */
     public String availabilityZone() {
         return this.availabilityZone;
     }
     /**
-     * @return (Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - aliyun: a cloud certificate
      * - custom: a custom certificate
      * 
@@ -360,91 +360,91 @@ public final class GetInstancesInstance {
         return this.caType;
     }
     /**
-     * @return Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
+     * @return (String) Billing method. Value options: `Postpaid` for Pay-As-You-Go and `Prepaid` for subscription.
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return (Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The public key of the CA that issues client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String clientCaCert() {
         return this.clientCaCert;
     }
     /**
-     * @return (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
+     * @return (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. This parameter is not supported now.
      * 
      */
     public String clientCaCertExpireTime() {
         return this.clientCaCertExpireTime;
     }
     /**
-     * @return (Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The certificate revocation list (CRL) that contains revoked client certificates. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String clientCertRevocationList() {
         return this.clientCertRevocationList;
     }
     /**
-     * @return `Standard` for standard access mode and `Safe` for high security access mode.
+     * @return `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
      * 
      */
     public String connectionMode() {
         return this.connectionMode;
     }
     /**
-     * @return (Available in 1.70.3+) RDS database connection string.
+     * @return (String, Available in 1.70.3+) RDS database connection string.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return Creation time of the instance.
+     * @return (String) Creation time of the instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return (Available in 1.124.3+) The creator of the encryption key.
+     * @return (String, Available in 1.124.3+) The creator of the encryption key.
      * 
      */
     public String creator() {
         return this.creator;
     }
     /**
-     * @return (Available in 1.70.3+) The storage type of the instance.
+     * @return (String, Available in 1.70.3+) The storage type of the instance.
      * 
      */
     public String dbInstanceStorageType() {
         return this.dbInstanceStorageType;
     }
     /**
-     * @return (Available in 1.197.0+) The type of instance.
+     * @return (String, Available in 1.197.0+) The type of instance.
      * 
      */
     public String dbInstanceType() {
         return this.dbInstanceType;
     }
     /**
-     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
      * 
      */
     public String dbType() {
         return this.dbType;
     }
     /**
-     * @return (Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available in 1.124.3+) The estimated time when the encryption key will be deleted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String deleteDate() {
         return this.deleteDate;
     }
     /**
-     * @return (Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
+     * @return (Bool, Available in 1.167.0+) Indicates whether the release protection feature is enabled for the instance. Valid values:
      * * **true**: The release protection feature is enabled.
      * * **false**: The release protection feature is disabled.
      * 
@@ -453,21 +453,21 @@ public final class GetInstancesInstance {
         return this.deletionProtection;
     }
     /**
-     * @return (Available in 1.124.3+) The description of the encryption key.
+     * @return (String, Available in 1.124.3+) The description of the encryption key.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return (Available in 1.124.3+) The ID of the encryption key.
+     * @return (String, Available in 1.124.3+) The ID of the encryption key.
      * 
      */
     public String encryptionKey() {
         return this.encryptionKey;
     }
     /**
-     * @return (Available in 1.124.3+) The status of the encryption key. Valid values:
+     * @return (String, Available in 1.124.3+) The status of the encryption key. Valid values:
      * - Enabled
      * - Disabled
      * 
@@ -483,28 +483,28 @@ public final class GetInstancesInstance {
         return this.engine;
     }
     /**
-     * @return Database version.
+     * @return (String) Database version.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return Expiration time. Pay-As-You-Go instances never expire.
+     * @return (String) Expiration time. Pay-As-You-Go instances never expire.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
+     * @return (String) If a disaster recovery instance is attached to the current instance, the ID of the disaster recovery instance applies.
      * 
      */
     public String guardInstanceId() {
         return this.guardInstanceId;
     }
     /**
-     * @return (Available since v1.209.1) The high availability mode of the instance.
+     * @return (String, Available since v1.209.1) The high availability mode of the instance.
      * 
      */
     public String haMode() {
@@ -518,35 +518,35 @@ public final class GetInstancesInstance {
         return this.hostInstanceInfos;
     }
     /**
-     * @return The ID of the RDS instance.
+     * @return (String) The ID of the RDS instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available in 1.70.3+) User-defined DB instance storage space.
+     * @return (Int, Available in 1.70.3+) User-defined DB instance storage space.
      * 
      */
     public Integer instanceStorage() {
         return this.instanceStorage;
     }
     /**
-     * @return Sizing of the RDS instance.
+     * @return (String) Sizing of the RDS instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return (Available in 1.124.3+) The purpose of the encryption key.
+     * @return (String, Available in 1.124.3+) The purpose of the encryption key.
      * 
      */
     public String keyUsage() {
         return this.keyUsage;
     }
     /**
-     * @return (Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The status of the SSL link. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - success
      * - setting
      * - failed
@@ -556,49 +556,49 @@ public final class GetInstancesInstance {
         return this.lastModifyStatus;
     }
     /**
-     * @return ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
+     * @return (String) ID of the primary instance. If this parameter is not returned, the current instance is a primary instance.
      * 
      */
     public String masterInstanceId() {
         return this.masterInstanceId;
     }
     /**
-     * @return (Available in 1.101.0+) The master zone of the instance.
+     * @return (String, Available in 1.101.0+) The master zone of the instance.
      * 
      */
     public String masterZone() {
         return this.masterZone;
     }
     /**
-     * @return (Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available in 1.124.3+) The time when the encryption key expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String materialExpireTime() {
         return this.materialExpireTime;
     }
     /**
-     * @return (Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The reason why the SSL link stays in the current state. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String modifyStatusReason() {
         return this.modifyStatusReason;
     }
     /**
-     * @return The name of the RDS instance.
+     * @return (String) The name of the RDS instance.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return `Internet` for public network or `Intranet` for private network.
+     * @return (String) `Internet` for public network or `Intranet` for private network.
      * 
      */
     public String netType() {
         return this.netType;
     }
     /**
-     * @return (Available in 1.124.3+) The source of the encryption key.
+     * @return (String, Available in 1.124.3+) The source of the encryption key.
      * 
      */
     public String origin() {
@@ -612,28 +612,28 @@ public final class GetInstancesInstance {
         return this.parameters;
     }
     /**
-     * @return (Available in 1.70.3+) RDS database connection port.
+     * @return (String, Available in 1.70.3+) RDS database connection port.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return A list of IDs of read-only instances attached to the primary instance.
+     * @return (List) A list of IDs of read-only instances attached to the primary instance.
      * 
      */
     public List<String> readonlyInstanceIds() {
         return this.readonlyInstanceIds;
     }
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return (Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
+     * @return (String, Available in 1.124.1+) The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. Valid values:
      * - cert
      * - perfer
      * - verify-ca
@@ -644,7 +644,7 @@ public final class GetInstancesInstance {
         return this.replicationAcl;
     }
     /**
-     * @return (Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
+     * @return (String, Available in 1.124.1+) Indicates whether the server certificate needs to be updated.
      * - Valid values for ApsaraDB RDS for MySQL and ApsaraDB RDS for SQL Server:
      * - No
      * - Yes
@@ -657,49 +657,49 @@ public final class GetInstancesInstance {
         return this.requireUpdate;
     }
     /**
-     * @return (Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The server certificate that needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String requireUpdateItem() {
         return this.requireUpdateItem;
     }
     /**
-     * @return (Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The reason why the server certificate needs to be updated. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String requireUpdateReason() {
         return this.requireUpdateReason;
     }
     /**
-     * @return (Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The URL of the CA that issues the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String serverCaUrl() {
         return this.serverCaUrl;
     }
     /**
-     * @return (Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The content of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String serverCert() {
         return this.serverCert;
     }
     /**
-     * @return (Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
+     * @return (String, Available in 1.124.1+) The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs.
      * 
      */
     public String serverKey() {
         return this.serverKey;
     }
     /**
-     * @return (Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
+     * @return (String, Available in 1.124.1+) The time when the server certificate was created. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is valid only when the CAType parameter is set to aliyun.
      * 
      */
     public String sslCreateTime() {
         return this.sslCreateTime;
     }
     /**
-     * @return (Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
+     * @return (String, Available in 1.124.1+) Indicates whether SSL encryption is enabled. Valid values:
      * - on: enabled
      * - off: disabled
      * 
@@ -708,7 +708,7 @@ public final class GetInstancesInstance {
         return this.sslEnabled;
     }
     /**
-     * @return (Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available in 1.124.1+) The time when the server certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public String sslExpireTime() {
@@ -722,14 +722,14 @@ public final class GetInstancesInstance {
         return this.status;
     }
     /**
-     * @return (Available since v1.209.1) The data replication mode of the instance.
+     * @return (String, Available since v1.209.1) The data replication mode of the instance.
      * 
      */
     public String syncMode() {
         return this.syncMode;
     }
     /**
-     * @return If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
+     * @return (String) If a temporary instance is attached to the current instance, the ID of the temporary instance applies.
      * 
      */
     public String tempInstanceId() {
@@ -750,14 +750,14 @@ public final class GetInstancesInstance {
         return this.vswitchId;
     }
     /**
-     * @return (Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+     * @return (String, Available in 1.101.0+) The region ID of the secondary instance if you create a secondary instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
      * 
      */
     public String zoneIdSlaveA() {
         return this.zoneIdSlaveA;
     }
     /**
-     * @return (Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
+     * @return (String, Available in 1.101.0+) The region ID of the log instance if you create a log instance. If you set this parameter to the same value as the ZoneId parameter, the instance is deployed in a single zone. Otherwise, the instance is deployed in multiple zones.
      * 
      */
     public String zoneIdSlaveB() {

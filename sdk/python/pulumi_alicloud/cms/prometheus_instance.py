@@ -33,8 +33,12 @@ class PrometheusInstanceArgs:
         :param pulumi.Input[_builtins.str] prometheus_instance_name: The name of the instance.
         :param pulumi.Input[_builtins.str] workspace: The workspace to which the instance belongs.
         :param pulumi.Input[_builtins.int] archive_duration: The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access.
-        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
+        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_auth_free_write: Specifies whether to enable password-free write access. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] storage_duration: The storage duration of the instance in days.
@@ -94,7 +98,9 @@ class PrometheusInstanceArgs:
     @pulumi.getter(name="authFreeReadPolicy")
     def auth_free_read_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy for password-free read access.
+        The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         """
         return pulumi.get(self, "auth_free_read_policy")
 
@@ -106,7 +112,9 @@ class PrometheusInstanceArgs:
     @pulumi.getter(name="authFreeWritePolicy")
     def auth_free_write_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy for password-free write access.
+        The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         """
         return pulumi.get(self, "auth_free_write_policy")
 
@@ -169,14 +177,18 @@ class _PrometheusInstanceState:
         Input properties used for looking up and filtering PrometheusInstance resources.
 
         :param pulumi.Input[_builtins.int] archive_duration: The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access.
-        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access.
-        :param pulumi.Input[_builtins.str] create_time: Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
+        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_auth_free_write: Specifies whether to enable password-free write access. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] payment_type: Payment Type.
+        :param pulumi.Input[_builtins.str] payment_type: (String) Payment Type.
         :param pulumi.Input[_builtins.str] prometheus_instance_name: The name of the instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.int] storage_duration: The storage duration of the instance in days.
         :param pulumi.Input[_builtins.str] workspace: The workspace to which the instance belongs.
         """
@@ -219,7 +231,9 @@ class _PrometheusInstanceState:
     @pulumi.getter(name="authFreeReadPolicy")
     def auth_free_read_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy for password-free read access.
+        The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         """
         return pulumi.get(self, "auth_free_read_policy")
 
@@ -231,7 +245,9 @@ class _PrometheusInstanceState:
     @pulumi.getter(name="authFreeWritePolicy")
     def auth_free_write_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The policy for password-free write access.
+        The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         """
         return pulumi.get(self, "auth_free_write_policy")
 
@@ -243,7 +259,7 @@ class _PrometheusInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+        (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -279,7 +295,7 @@ class _PrometheusInstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Payment Type.
+        (String) Payment Type.
         """
         return pulumi.get(self, "payment_type")
 
@@ -303,7 +319,7 @@ class _PrometheusInstanceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -397,8 +413,12 @@ class PrometheusInstance(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] archive_duration: The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access.
-        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
+        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_auth_free_write: Specifies whether to enable password-free write access. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] prometheus_instance_name: The name of the instance.
@@ -530,14 +550,18 @@ class PrometheusInstance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] archive_duration: The number of days that data is automatically archived after the storage duration expires. Valid values: `60` to `3650`.
-        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access.
-        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access.
-        :param pulumi.Input[_builtins.str] create_time: Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+        :param pulumi.Input[_builtins.str] auth_free_read_policy: The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
+        :param pulumi.Input[_builtins.str] auth_free_write_policy: The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+               - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+               - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
         :param pulumi.Input[_builtins.bool] enable_auth_free_read: Specifies whether to enable password-free read access. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_auth_free_write: Specifies whether to enable password-free write access. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] payment_type: Payment Type.
+        :param pulumi.Input[_builtins.str] payment_type: (String) Payment Type.
         :param pulumi.Input[_builtins.str] prometheus_instance_name: The name of the instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.int] storage_duration: The storage duration of the instance in days.
         :param pulumi.Input[_builtins.str] workspace: The workspace to which the instance belongs.
         """
@@ -598,7 +622,9 @@ class PrometheusInstance(pulumi.CustomResource):
     @pulumi.getter(name="authFreeReadPolicy")
     def auth_free_read_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The policy for password-free read access.
+        The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         """
         return pulumi.get(self, "auth_free_read_policy")
 
@@ -606,7 +632,9 @@ class PrometheusInstance(pulumi.CustomResource):
     @pulumi.getter(name="authFreeWritePolicy")
     def auth_free_write_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The policy for password-free write access.
+        The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+        - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         """
         return pulumi.get(self, "auth_free_write_policy")
 
@@ -614,7 +642,7 @@ class PrometheusInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+        (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -638,7 +666,7 @@ class PrometheusInstance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Payment Type.
+        (String) Payment Type.
         """
         return pulumi.get(self, "payment_type")
 
@@ -654,7 +682,7 @@ class PrometheusInstance(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 

@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetBgpNetworksNetwork {
     /**
-     * @return Advertised BGP networks.
+     * @return (String) Advertised BGP networks.
      * 
      */
     private String dstCidrBlock;
     /**
-     * @return The ID of the Bgp Network. The value formats as `&lt;router_id&gt;:&lt;dst_cidr_block&gt;`.
+     * @return (String) The ID of the Bgp Network. The value formats as `&lt;router_id&gt;:&lt;dst_cidr_block&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the vRouter.
+     * @return The ID of the router to which the route table belongs.
      * 
      */
     private String routerId;
     /**
-     * @return The state of the advertised BGP network.
+     * @return The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
      * 
      */
     private String status;
 
     private GetBgpNetworksNetwork() {}
     /**
-     * @return Advertised BGP networks.
+     * @return (String) Advertised BGP networks.
      * 
      */
     public String dstCidrBlock() {
         return this.dstCidrBlock;
     }
     /**
-     * @return The ID of the Bgp Network. The value formats as `&lt;router_id&gt;:&lt;dst_cidr_block&gt;`.
+     * @return (String) The ID of the Bgp Network. The value formats as `&lt;router_id&gt;:&lt;dst_cidr_block&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the vRouter.
+     * @return The ID of the router to which the route table belongs.
      * 
      */
     public String routerId() {
         return this.routerId;
     }
     /**
-     * @return The state of the advertised BGP network.
+     * @return The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
      * 
      */
     public String status() {

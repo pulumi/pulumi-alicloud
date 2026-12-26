@@ -94,7 +94,7 @@ import (
 type TransportLayerApplication struct {
 	pulumi.CustomResourceState
 
-	// Layer 4 application ID.
+	// (Int) Layer 4 application ID.
 	ApplicationId pulumi.IntOutput `pulumi:"applicationId"`
 	// Whether to enable China mainland network access optimization, default is disabled. Value range:
 	CrossBorderOptimization pulumi.StringOutput `pulumi:"crossBorderOptimization"`
@@ -108,7 +108,7 @@ type TransportLayerApplication struct {
 	Rules TransportLayerApplicationRuleArrayOutput `pulumi:"rules"`
 	// Site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// Status of the transport layer application, modification and deletion are not allowed.
+	// (String) Status of the transport layer application, modification and deletion are not allowed.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -151,7 +151,7 @@ func GetTransportLayerApplication(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TransportLayerApplication resources.
 type transportLayerApplicationState struct {
-	// Layer 4 application ID.
+	// (Int) Layer 4 application ID.
 	ApplicationId *int `pulumi:"applicationId"`
 	// Whether to enable China mainland network access optimization, default is disabled. Value range:
 	CrossBorderOptimization *string `pulumi:"crossBorderOptimization"`
@@ -165,12 +165,12 @@ type transportLayerApplicationState struct {
 	Rules []TransportLayerApplicationRule `pulumi:"rules"`
 	// Site ID.
 	SiteId *string `pulumi:"siteId"`
-	// Status of the transport layer application, modification and deletion are not allowed.
+	// (String) Status of the transport layer application, modification and deletion are not allowed.
 	Status *string `pulumi:"status"`
 }
 
 type TransportLayerApplicationState struct {
-	// Layer 4 application ID.
+	// (Int) Layer 4 application ID.
 	ApplicationId pulumi.IntPtrInput
 	// Whether to enable China mainland network access optimization, default is disabled. Value range:
 	CrossBorderOptimization pulumi.StringPtrInput
@@ -184,7 +184,7 @@ type TransportLayerApplicationState struct {
 	Rules TransportLayerApplicationRuleArrayInput
 	// Site ID.
 	SiteId pulumi.StringPtrInput
-	// Status of the transport layer application, modification and deletion are not allowed.
+	// (String) Status of the transport layer application, modification and deletion are not allowed.
 	Status pulumi.StringPtrInput
 }
 
@@ -316,7 +316,7 @@ func (o TransportLayerApplicationOutput) ToTransportLayerApplicationOutputWithCo
 	return o
 }
 
-// Layer 4 application ID.
+// (Int) Layer 4 application ID.
 func (o TransportLayerApplicationOutput) ApplicationId() pulumi.IntOutput {
 	return o.ApplyT(func(v *TransportLayerApplication) pulumi.IntOutput { return v.ApplicationId }).(pulumi.IntOutput)
 }
@@ -351,7 +351,7 @@ func (o TransportLayerApplicationOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransportLayerApplication) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// Status of the transport layer application, modification and deletion are not allowed.
+// (String) Status of the transport layer application, modification and deletion are not allowed.
 func (o TransportLayerApplicationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransportLayerApplication) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

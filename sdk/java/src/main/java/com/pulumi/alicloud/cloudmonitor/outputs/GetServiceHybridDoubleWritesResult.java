@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServiceHybridDoubleWritesResult {
     /**
-     * @return A list of Hybrid Double Writes. Each element contains the following attributes:
+     * @return A list of Hybrid Double Writes.
      * 
      */
     private List<GetServiceHybridDoubleWritesHybridDoubleWrite> hybridDoubleWrites;
@@ -26,30 +26,30 @@ public final class GetServiceHybridDoubleWritesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return Target Namespace.
+     * @return (String) Target Namespace.
      * 
      */
     private @Nullable String namespace;
     private @Nullable String outputFile;
     /**
-     * @return Source Namespace.
+     * @return (String) Source Namespace.
      * 
      */
     private @Nullable String sourceNamespace;
     /**
-     * @return Source UserId.
+     * @return (String) Source UserId.
      * 
      */
     private @Nullable String sourceUserId;
     /**
-     * @return Target UserId.
+     * @return (String) Target UserId.
      * 
      */
     private @Nullable String userId;
 
     private GetServiceHybridDoubleWritesResult() {}
     /**
-     * @return A list of Hybrid Double Writes. Each element contains the following attributes:
+     * @return A list of Hybrid Double Writes.
      * 
      */
     public List<GetServiceHybridDoubleWritesHybridDoubleWrite> hybridDoubleWrites() {
@@ -66,7 +66,7 @@ public final class GetServiceHybridDoubleWritesResult {
         return this.ids;
     }
     /**
-     * @return Target Namespace.
+     * @return (String) Target Namespace.
      * 
      */
     public Optional<String> namespace() {
@@ -76,21 +76,21 @@ public final class GetServiceHybridDoubleWritesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Source Namespace.
+     * @return (String) Source Namespace.
      * 
      */
     public Optional<String> sourceNamespace() {
         return Optional.ofNullable(this.sourceNamespace);
     }
     /**
-     * @return Source UserId.
+     * @return (String) Source UserId.
      * 
      */
     public Optional<String> sourceUserId() {
         return Optional.ofNullable(this.sourceUserId);
     }
     /**
-     * @return Target UserId.
+     * @return (String) Target UserId.
      * 
      */
     public Optional<String> userId() {

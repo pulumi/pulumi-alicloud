@@ -118,7 +118,7 @@ class _ServiceGroupMonitoringAgentProcessState:
 
         :param pulumi.Input[Sequence[pulumi.Input['ServiceGroupMonitoringAgentProcessAlertConfigArgs']]] alert_configs: The alert rule configurations. See `alert_config` below.
         :param pulumi.Input[_builtins.str] group_id: The ID of the application group.
-        :param pulumi.Input[_builtins.str] group_monitoring_agent_process_id: The ID of the Group Monitoring Agent Process.
+        :param pulumi.Input[_builtins.str] group_monitoring_agent_process_id: (String) The ID of the Group Monitoring Agent Process.
         :param pulumi.Input[_builtins.str] match_express_filter_relation: The logical operator used between conditional expressions that are used to match instances. Valid values: `all`, `and`, `or`.
         :param pulumi.Input[Sequence[pulumi.Input['ServiceGroupMonitoringAgentProcessMatchExpressArgs']]] match_expresses: The expressions used to match instances. See `match_express` below.
         :param pulumi.Input[_builtins.str] process_name: The name of the process.
@@ -164,7 +164,7 @@ class _ServiceGroupMonitoringAgentProcessState:
     @pulumi.getter(name="groupMonitoringAgentProcessId")
     def group_monitoring_agent_process_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Group Monitoring Agent Process.
+        (String) The ID of the Group Monitoring Agent Process.
         """
         return pulumi.get(self, "group_monitoring_agent_process_id")
 
@@ -435,7 +435,7 @@ class ServiceGroupMonitoringAgentProcess(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServiceGroupMonitoringAgentProcessAlertConfigArgs', 'ServiceGroupMonitoringAgentProcessAlertConfigArgsDict', 'outputs.ServiceGroupMonitoringAgentProcessAlertConfig']]]] alert_configs: The alert rule configurations. See `alert_config` below.
         :param pulumi.Input[_builtins.str] group_id: The ID of the application group.
-        :param pulumi.Input[_builtins.str] group_monitoring_agent_process_id: The ID of the Group Monitoring Agent Process.
+        :param pulumi.Input[_builtins.str] group_monitoring_agent_process_id: (String) The ID of the Group Monitoring Agent Process.
         :param pulumi.Input[_builtins.str] match_express_filter_relation: The logical operator used between conditional expressions that are used to match instances. Valid values: `all`, `and`, `or`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServiceGroupMonitoringAgentProcessMatchExpressArgs', 'ServiceGroupMonitoringAgentProcessMatchExpressArgsDict', 'outputs.ServiceGroupMonitoringAgentProcessMatchExpress']]]] match_expresses: The expressions used to match instances. See `match_express` below.
         :param pulumi.Input[_builtins.str] process_name: The name of the process.
@@ -490,7 +490,7 @@ class ServiceGroupMonitoringAgentProcess(pulumi.CustomResource):
     @pulumi.getter(name="groupMonitoringAgentProcessId")
     def group_monitoring_agent_process_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Group Monitoring Agent Process.
+        (String) The ID of the Group Monitoring Agent Process.
         """
         return pulumi.get(self, "group_monitoring_agent_process_id")
 

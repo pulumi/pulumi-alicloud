@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetLoadBalancersBalancerDeletionProtectionConfigResult
     {
         /// <summary>
-        /// Remove the Protection Status.
+        /// (Bool) Remove the Protection Status.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
+        /// (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm:SSZ.
         /// </summary>
         public readonly string EnabledTime;
 

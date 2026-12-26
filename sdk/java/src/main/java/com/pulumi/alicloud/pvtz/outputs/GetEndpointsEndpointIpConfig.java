@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetEndpointsEndpointIpConfig {
     /**
-     * @return The Subnet mask.
+     * @return (String) The Subnet mask.
      * 
      */
     private String cidrBlock;
     /**
-     * @return The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
+     * @return (String) The IP address within the parameter range of the subnet mask.
      * 
      */
     private String ip;
     /**
-     * @return The Vswitch id.
+     * @return (String) The Vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The Zone ID.
+     * @return (String) The Zone ID.
      * 
      */
     private String zoneId;
 
     private GetEndpointsEndpointIpConfig() {}
     /**
-     * @return The Subnet mask.
+     * @return (String) The Subnet mask.
      * 
      */
     public String cidrBlock() {
         return this.cidrBlock;
     }
     /**
-     * @return The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
+     * @return (String) The IP address within the parameter range of the subnet mask.
      * 
      */
     public String ip() {
         return this.ip;
     }
     /**
-     * @return The Vswitch id.
+     * @return (String) The Vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The Zone ID.
+     * @return (String) The Zone ID.
      * 
      */
     public String zoneId() {

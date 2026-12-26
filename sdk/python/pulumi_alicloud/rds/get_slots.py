@@ -71,7 +71,7 @@ class GetSlotsResult:
     @pulumi.getter
     def slots(self) -> Sequence['outputs.GetSlotsSlotResult']:
         """
-        A list of Rds Replication Slots. Each element contains the following attributes:
+        A list of Rds Replication Slots.
         """
         return pulumi.get(self, "slots")
 

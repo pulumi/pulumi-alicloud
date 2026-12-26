@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGatewaySecurityGroup {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     private String name;
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     private String securityGroupId;
 
     private GetGatewaysGatewaySecurityGroup() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public String securityGroupId() {

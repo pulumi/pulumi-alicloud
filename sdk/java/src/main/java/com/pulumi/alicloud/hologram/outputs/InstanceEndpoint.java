@@ -13,17 +13,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InstanceEndpoint {
     /**
-     * @return Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+     * @return (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
      * 
      */
     private @Nullable String alternativeEndpoints;
     /**
-     * @return Whether to turn on the network.
+     * @return (Bool) Whether to turn on the network.
      * 
      */
     private @Nullable Boolean enabled;
     /**
-     * @return Domain name.
+     * @return (String) Domain name.
      * 
      */
     private @Nullable String endpoint;
@@ -38,7 +38,7 @@ public final class InstanceEndpoint {
      */
     private @Nullable String vpcId;
     /**
-     * @return The vpc instance ID.
+     * @return (String) The vpc instance ID.
      * 
      */
     private @Nullable String vpcInstanceId;
@@ -50,21 +50,21 @@ public final class InstanceEndpoint {
 
     private InstanceEndpoint() {}
     /**
-     * @return Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+     * @return (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
      * 
      */
     public Optional<String> alternativeEndpoints() {
         return Optional.ofNullable(this.alternativeEndpoints);
     }
     /**
-     * @return Whether to turn on the network.
+     * @return (Bool) Whether to turn on the network.
      * 
      */
     public Optional<Boolean> enabled() {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return Domain name.
+     * @return (String) Domain name.
      * 
      */
     public Optional<String> endpoint() {
@@ -85,7 +85,7 @@ public final class InstanceEndpoint {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return The vpc instance ID.
+     * @return (String) The vpc instance ID.
      * 
      */
     public Optional<String> vpcInstanceId() {

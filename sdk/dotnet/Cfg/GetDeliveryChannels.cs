@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class GetDeliveryChannelsResult
     {
         /// <summary>
-        /// A list of Config Delivery Channels. Each element contains the following attributes:
+        /// A list of Config Delivery Channels.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDeliveryChannelsChannelResult> Channels;
         /// <summary>
@@ -213,17 +213,17 @@ namespace Pulumi.AliCloud.Cfg
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Config Delivery Channel IDs.
+        /// (List) A list of Config Delivery Channel IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Config Delivery Channel names.
+        /// (List) A list of Config Delivery Channel names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the delivery channel.
+        /// (Int) The status of the delivery channel.
         /// </summary>
         public readonly int? Status;
 

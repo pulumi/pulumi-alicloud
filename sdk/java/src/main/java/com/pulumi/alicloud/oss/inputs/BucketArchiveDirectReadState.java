@@ -32,14 +32,14 @@ public final class BucketArchiveDirectReadState extends com.pulumi.resources.Res
     }
 
     /**
-     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+     * @return Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -93,7 +93,7 @@ public final class BucketArchiveDirectReadState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param enabled Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+         * @param enabled Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class BucketArchiveDirectReadState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param enabled Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+         * @param enabled Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
          * 
          * @return builder
          * 

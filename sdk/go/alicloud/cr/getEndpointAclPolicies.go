@@ -74,16 +74,16 @@ type GetEndpointAclPoliciesArgs struct {
 
 // A collection of values returned by getEndpointAclPolicies.
 type GetEndpointAclPoliciesResult struct {
-	// The type of endpoint.
+	// (String) The type of endpoint.
 	EndpointType string `pulumi:"endpointType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the CR Instance.
+	// (String) The ID of the CR Instance.
 	InstanceId string  `pulumi:"instanceId"`
 	ModuleName *string `pulumi:"moduleName"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Cr Endpoint Acl Policies. Each element contains the following attributes:
+	// A list of Cr Endpoint Acl Policies.
 	Policies []GetEndpointAclPoliciesPolicy `pulumi:"policies"`
 }
 
@@ -125,7 +125,7 @@ func (o GetEndpointAclPoliciesResultOutput) ToGetEndpointAclPoliciesResultOutput
 	return o
 }
 
-// The type of endpoint.
+// (String) The type of endpoint.
 func (o GetEndpointAclPoliciesResultOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesResult) string { return v.EndpointType }).(pulumi.StringOutput)
 }
@@ -139,7 +139,7 @@ func (o GetEndpointAclPoliciesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the CR Instance.
+// (String) The ID of the CR Instance.
 func (o GetEndpointAclPoliciesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -152,7 +152,7 @@ func (o GetEndpointAclPoliciesResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetEndpointAclPoliciesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Cr Endpoint Acl Policies. Each element contains the following attributes:
+// A list of Cr Endpoint Acl Policies.
 func (o GetEndpointAclPoliciesResultOutput) Policies() GetEndpointAclPoliciesPolicyArrayOutput {
 	return o.ApplyT(func(v GetEndpointAclPoliciesResult) []GetEndpointAclPoliciesPolicy { return v.Policies }).(GetEndpointAclPoliciesPolicyArrayOutput)
 }

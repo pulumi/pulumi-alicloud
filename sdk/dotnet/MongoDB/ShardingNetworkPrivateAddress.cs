@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The connection string of the instance.
+        /// (String) The connection string of the instance.
         /// </summary>
         [Output("networkAddresses")]
         public Output<ImmutableArray<Outputs.ShardingNetworkPrivateAddressNetworkAddress>> NetworkAddresses { get; private set; } = null!;
@@ -285,7 +285,7 @@ namespace Pulumi.AliCloud.MongoDB
         private InputList<Inputs.ShardingNetworkPrivateAddressNetworkAddressGetArgs>? _networkAddresses;
 
         /// <summary>
-        /// The connection string of the instance.
+        /// (String) The connection string of the instance.
         /// </summary>
         public InputList<Inputs.ShardingNetworkPrivateAddressNetworkAddressGetArgs> NetworkAddresses
         {

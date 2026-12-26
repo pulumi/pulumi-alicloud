@@ -56,7 +56,7 @@ export interface GetKubernetesPermissionResult {
      */
     readonly permissions: outputs.cs.GetKubernetesPermissionPermission[];
     /**
-     * The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
+     * (String) The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
      */
     readonly uid: string;
 }

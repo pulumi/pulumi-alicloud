@@ -81,20 +81,20 @@ export interface GetBandwidthPackagesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Bandwidth Package names.
+     * (List) A list of Bandwidth Package names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Ga Bandwidth Packages. Each element contains the following attributes:
+     * A list of Ga Bandwidth Packages.
      */
     readonly packages: outputs.ga.GetBandwidthPackagesPackage[];
     /**
-     * The status of the bandwidth plan.
+     * (String) The status of the bandwidth plan.
      */
     readonly status?: string;
     /**
-     * The type of the bandwidth packet. China station only supports return to basic.
+     * (String) The type of the bandwidth packet. China station only supports return to basic.
      */
     readonly type?: string;
 }

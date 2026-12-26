@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Hbr
     public sealed class GetUdmSnapshotsResult
     {
         /// <summary>
-        /// Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
+        /// (String) Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
         /// </summary>
         public readonly string? DiskId;
         public readonly int EndTime;
@@ -256,28 +256,28 @@ namespace Pulumi.AliCloud.Hbr
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Udm Snapshot IDs.
+        /// (List) A list of Udm Snapshot IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// ECS instance ID
+        /// (String) ECS instance ID
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The ID of the backup job that creates the snapshot.
+        /// (String) The ID of the backup job that creates the snapshot.
         /// </summary>
         public readonly string? JobId;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Udm Snapshot Entries. Each element contains the following attributes:
+        /// A list of Udm Snapshot Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetUdmSnapshotsSnapshotResult> Snapshots;
         /// <summary>
-        /// Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
+        /// (String) Data source type. Only UDM_ECS and UDM_ECS_DISK are supported.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// Start Time
+        /// (Int) Start Time
         /// </summary>
         public readonly int StartTime;
 

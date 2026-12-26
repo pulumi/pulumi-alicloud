@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServiceCertificatesResult {
     /**
-     * @return A list of Ssl Certificates Service Certificates. Each element contains the following attributes:
+     * @return A list of Ssl Certificates Service Certificates.
      * 
      */
     private List<GetServiceCertificatesCertificate> certificates;
@@ -36,7 +36,7 @@ public final class GetServiceCertificatesResult {
     private @Nullable String lang;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Ssl Certificates names.
+     * @return (List) A list of Ssl Certificates names.
      * 
      */
     private List<String> names;
@@ -44,7 +44,7 @@ public final class GetServiceCertificatesResult {
 
     private GetServiceCertificatesResult() {}
     /**
-     * @return A list of Ssl Certificates Service Certificates. Each element contains the following attributes:
+     * @return A list of Ssl Certificates Service Certificates.
      * 
      */
     public List<GetServiceCertificatesCertificate> certificates() {
@@ -78,7 +78,7 @@ public final class GetServiceCertificatesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Ssl Certificates names.
+     * @return (List) A list of Ssl Certificates names.
      * 
      */
     public List<String> names() {

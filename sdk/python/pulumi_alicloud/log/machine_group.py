@@ -29,7 +29,7 @@ class MachineGroupArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identify_lists: The specific machine identification, which can be an IP address or user-defined identity.
         :param pulumi.Input[_builtins.str] project: The project name to the machine group belongs.
-        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
         :param pulumi.Input[_builtins.str] name: The machine group name, which is unique in the same project.
         :param pulumi.Input[_builtins.str] topic: The topic of a machine group.
         """
@@ -70,7 +70,7 @@ class MachineGroupArgs:
     @pulumi.getter(name="identifyType")
     def identify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+        The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
         """
         return pulumi.get(self, "identify_type")
 
@@ -115,7 +115,7 @@ class _MachineGroupState:
         Input properties used for looking up and filtering MachineGroup resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identify_lists: The specific machine identification, which can be an IP address or user-defined identity.
-        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
         :param pulumi.Input[_builtins.str] name: The machine group name, which is unique in the same project.
         :param pulumi.Input[_builtins.str] project: The project name to the machine group belongs.
         :param pulumi.Input[_builtins.str] topic: The topic of a machine group.
@@ -147,7 +147,7 @@ class _MachineGroupState:
     @pulumi.getter(name="identifyType")
     def identify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+        The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
         """
         return pulumi.get(self, "identify_type")
 
@@ -208,6 +208,8 @@ class MachineGroup(pulumi.CustomResource):
         Log Service manages all the ECS instances whose logs need to be collected by using the Logtail client in the form of machine groups.
          [Refer to details](https://www.alibabacloud.com/help/doc-detail/28966.htm)
 
+        > **NOTE:** Available since v1.9.5.
+
         ## Example Usage
 
         Basic Usage
@@ -253,7 +255,7 @@ class MachineGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identify_lists: The specific machine identification, which can be an IP address or user-defined identity.
-        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
         :param pulumi.Input[_builtins.str] name: The machine group name, which is unique in the same project.
         :param pulumi.Input[_builtins.str] project: The project name to the machine group belongs.
         :param pulumi.Input[_builtins.str] topic: The topic of a machine group.
@@ -267,6 +269,8 @@ class MachineGroup(pulumi.CustomResource):
         """
         Log Service manages all the ECS instances whose logs need to be collected by using the Logtail client in the form of machine groups.
          [Refer to details](https://www.alibabacloud.com/help/doc-detail/28966.htm)
+
+        > **NOTE:** Available since v1.9.5.
 
         ## Example Usage
 
@@ -371,7 +375,7 @@ class MachineGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identify_lists: The specific machine identification, which can be an IP address or user-defined identity.
-        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+        :param pulumi.Input[_builtins.str] identify_type: The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
         :param pulumi.Input[_builtins.str] name: The machine group name, which is unique in the same project.
         :param pulumi.Input[_builtins.str] project: The project name to the machine group belongs.
         :param pulumi.Input[_builtins.str] topic: The topic of a machine group.
@@ -415,7 +419,7 @@ class MachineGroup(pulumi.CustomResource):
     @pulumi.getter(name="identifyType")
     def identify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+        The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
         """
         return pulumi.get(self, "identify_type")
 

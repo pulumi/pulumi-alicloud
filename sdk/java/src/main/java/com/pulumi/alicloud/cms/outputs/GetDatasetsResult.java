@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 public final class GetDatasetsResult {
     private @Nullable String datasetNameRegex;
     /**
-     * @return A list of Cms Datasets. Each element contains the following attributes:
+     * @return A list of Cms Datasets.
      * 
      */
     private List<GetDatasetsDataset> datasets;
@@ -28,7 +28,7 @@ public final class GetDatasetsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The name of the workspace to which the dataset belongs.
+     * @return (String) The name of the workspace to which the dataset belongs.
      * 
      */
     private String workspace;
@@ -38,7 +38,7 @@ public final class GetDatasetsResult {
         return Optional.ofNullable(this.datasetNameRegex);
     }
     /**
-     * @return A list of Cms Datasets. Each element contains the following attributes:
+     * @return A list of Cms Datasets.
      * 
      */
     public List<GetDatasetsDataset> datasets() {
@@ -58,7 +58,7 @@ public final class GetDatasetsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the workspace to which the dataset belongs.
+     * @return (String) The name of the workspace to which the dataset belongs.
      * 
      */
     public String workspace() {

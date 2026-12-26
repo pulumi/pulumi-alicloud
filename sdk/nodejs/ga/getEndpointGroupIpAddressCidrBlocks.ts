@@ -58,11 +58,11 @@ export interface GetEndpointGroupIpAddressCidrBlocksArgs {
 export interface GetEndpointGroupIpAddressCidrBlocksResult {
     readonly acceleratorId?: string;
     /**
-     * A list of Endpoint Group Ip Address Cidr Blocks. Each element contains the following attributes:
+     * A list of Endpoint Group Ip Address Cidr Blocks.
      */
     readonly endpointGroupIpAddressCidrBlocks: outputs.ga.GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlock[];
     /**
-     * The region ID of the endpoint group.
+     * (String) The region ID of the endpoint group.
      */
     readonly endpointGroupRegion: string;
     /**

@@ -37,11 +37,13 @@ class GroupArgs:
         The set of arguments for constructing a Group resource.
 
         :param pulumi.Input[_builtins.str] image_id: The image ID.
-        :param pulumi.Input[_builtins.str] instance_group_spec: Instance group specifications.
+        :param pulumi.Input[_builtins.str] instance_group_spec: The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         :param pulumi.Input[_builtins.int] amount: The number of instance groups. The default value is 1 and the maximum value is 100.
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default is false.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. The default is false.
-        :param pulumi.Input[_builtins.str] charge_type: The billing type.
+        :param pulumi.Input[_builtins.str] charge_type: The billing type. Supported values:
+               - `PostPaid`: Pay-as-you-go.
+               - `PrePaid`: Subscription.
         :param pulumi.Input[_builtins.bool] gpu_acceleration: Whether to enable GPU acceleration. The default value is false.
                - true: On.
                - false: closed.
@@ -55,7 +57,10 @@ class GroupArgs:
                - Create a shared network instance: Network ID is optional. Enter the network ID whose type is **Shared Network** on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a shared network, you can fill it in. A shared network is automatically created when the instance group is created.
                - Create a VPC instance: the network ID is required. Enter the network ID of `VPC` on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a VPC network, you need to create a network first.
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. The unit is specified by PeriodUnit.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
+               - `Hour`: Hour. Only supported when `charge_type` is `PostPaid`.
         :param pulumi.Input[_builtins.str] policy_group_id: The policy ID. You can query the list of policies by calling ListPolicyGroups.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
@@ -102,7 +107,7 @@ class GroupArgs:
     @pulumi.getter(name="instanceGroupSpec")
     def instance_group_spec(self) -> pulumi.Input[_builtins.str]:
         """
-        Instance group specifications.
+        The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         """
         return pulumi.get(self, "instance_group_spec")
 
@@ -150,7 +155,9 @@ class GroupArgs:
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing type.
+        The billing type. Supported values:
+        - `PostPaid`: Pay-as-you-go.
+        - `PrePaid`: Subscription.
         """
         return pulumi.get(self, "charge_type")
 
@@ -230,7 +237,10 @@ class GroupArgs:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of time for purchasing resources.
+        The unit of time for purchasing resources. Supported values:
+        - `Month`: Month.
+        - `Year`: Year.
+        - `Hour`: Hour. Only supported when `charge_type` is `PostPaid`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -287,7 +297,9 @@ class _GroupState:
         :param pulumi.Input[_builtins.int] amount: The number of instance groups. The default value is 1 and the maximum value is 100.
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default is false.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. The default is false.
-        :param pulumi.Input[_builtins.str] charge_type: The billing type.
+        :param pulumi.Input[_builtins.str] charge_type: The billing type. Supported values:
+               - `PostPaid`: Pay-as-you-go.
+               - `PrePaid`: Subscription.
         :param pulumi.Input[_builtins.bool] gpu_acceleration: Whether to enable GPU acceleration. The default value is false.
                - true: On.
                - false: closed.
@@ -297,15 +309,18 @@ class _GroupState:
                > **NOTE:** >
                
                > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
-        :param pulumi.Input[_builtins.str] instance_group_spec: Instance group specifications.
+        :param pulumi.Input[_builtins.str] instance_group_spec: The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         :param pulumi.Input[_builtins.int] number_of_instances: The number of instances in the instance group. The maximum value is 100.
         :param pulumi.Input[_builtins.str] office_site_id: The network ID.
                - Create a shared network instance: Network ID is optional. Enter the network ID whose type is **Shared Network** on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a shared network, you can fill it in. A shared network is automatically created when the instance group is created.
                - Create a VPC instance: the network ID is required. Enter the network ID of `VPC` on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a VPC network, you need to create a network first.
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. The unit is specified by PeriodUnit.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
+               - `Hour`: Hour. Only supported when `charge_type` is `PostPaid`.
         :param pulumi.Input[_builtins.str] policy_group_id: The policy ID. You can query the list of policies by calling ListPolicyGroups.
-        :param pulumi.Input[_builtins.str] status: Instance group status
+        :param pulumi.Input[_builtins.str] status: (String) Instance group status
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
         if amount is not None:
@@ -379,7 +394,9 @@ class _GroupState:
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing type.
+        The billing type. Supported values:
+        - `PostPaid`: Pay-as-you-go.
+        - `PrePaid`: Subscription.
         """
         return pulumi.get(self, "charge_type")
 
@@ -433,7 +450,7 @@ class _GroupState:
     @pulumi.getter(name="instanceGroupSpec")
     def instance_group_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance group specifications.
+        The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         """
         return pulumi.get(self, "instance_group_spec")
 
@@ -483,7 +500,10 @@ class _GroupState:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unit of time for purchasing resources.
+        The unit of time for purchasing resources. Supported values:
+        - `Month`: Month.
+        - `Year`: Year.
+        - `Hour`: Hour. Only supported when `charge_type` is `PostPaid`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -507,7 +527,7 @@ class _GroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance group status
+        (String) Instance group status
         """
         return pulumi.get(self, "status")
 
@@ -617,7 +637,9 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] amount: The number of instance groups. The default value is 1 and the maximum value is 100.
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default is false.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. The default is false.
-        :param pulumi.Input[_builtins.str] charge_type: The billing type.
+        :param pulumi.Input[_builtins.str] charge_type: The billing type. Supported values:
+               - `PostPaid`: Pay-as-you-go.
+               - `PrePaid`: Subscription.
         :param pulumi.Input[_builtins.bool] gpu_acceleration: Whether to enable GPU acceleration. The default value is false.
                - true: On.
                - false: closed.
@@ -627,13 +649,16 @@ class Group(pulumi.CustomResource):
                > **NOTE:** >
                
                > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
-        :param pulumi.Input[_builtins.str] instance_group_spec: Instance group specifications.
+        :param pulumi.Input[_builtins.str] instance_group_spec: The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         :param pulumi.Input[_builtins.int] number_of_instances: The number of instances in the instance group. The maximum value is 100.
         :param pulumi.Input[_builtins.str] office_site_id: The network ID.
                - Create a shared network instance: Network ID is optional. Enter the network ID whose type is **Shared Network** on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a shared network, you can fill it in. A shared network is automatically created when the instance group is created.
                - Create a VPC instance: the network ID is required. Enter the network ID of `VPC` on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a VPC network, you need to create a network first.
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. The unit is specified by PeriodUnit.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
+               - `Hour`: Hour. Only supported when `charge_type` is `PostPaid`.
         :param pulumi.Input[_builtins.str] policy_group_id: The policy ID. You can query the list of policies by calling ListPolicyGroups.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
@@ -798,7 +823,9 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] amount: The number of instance groups. The default value is 1 and the maximum value is 100.
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default is false.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable automatic renewal. The default is false.
-        :param pulumi.Input[_builtins.str] charge_type: The billing type.
+        :param pulumi.Input[_builtins.str] charge_type: The billing type. Supported values:
+               - `PostPaid`: Pay-as-you-go.
+               - `PrePaid`: Subscription.
         :param pulumi.Input[_builtins.bool] gpu_acceleration: Whether to enable GPU acceleration. The default value is false.
                - true: On.
                - false: closed.
@@ -808,15 +835,18 @@ class Group(pulumi.CustomResource):
                > **NOTE:** >
                
                > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
-        :param pulumi.Input[_builtins.str] instance_group_spec: Instance group specifications.
+        :param pulumi.Input[_builtins.str] instance_group_spec: The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         :param pulumi.Input[_builtins.int] number_of_instances: The number of instances in the instance group. The maximum value is 100.
         :param pulumi.Input[_builtins.str] office_site_id: The network ID.
                - Create a shared network instance: Network ID is optional. Enter the network ID whose type is **Shared Network** on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a shared network, you can fill it in. A shared network is automatically created when the instance group is created.
                - Create a VPC instance: the network ID is required. Enter the network ID of `VPC` on the [cloud mobile phone console> Network](https://wya.wuying.aliyun.com/network) page. If the console does not have a VPC network, you need to create a network first.
         :param pulumi.Input[_builtins.int] period: The duration of the resource purchase. The unit is specified by PeriodUnit.
-        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources.
+        :param pulumi.Input[_builtins.str] period_unit: The unit of time for purchasing resources. Supported values:
+               - `Month`: Month.
+               - `Year`: Year.
+               - `Hour`: Hour. Only supported when `charge_type` is `PostPaid`.
         :param pulumi.Input[_builtins.str] policy_group_id: The policy ID. You can query the list of policies by calling ListPolicyGroups.
-        :param pulumi.Input[_builtins.str] status: Instance group status
+        :param pulumi.Input[_builtins.str] status: (String) Instance group status
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -904,7 +934,9 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The billing type.
+        The billing type. Supported values:
+        - `PostPaid`: Pay-as-you-go.
+        - `PrePaid`: Subscription.
         """
         return pulumi.get(self, "charge_type")
 
@@ -942,7 +974,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="instanceGroupSpec")
     def instance_group_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance group specifications.
+        The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         """
         return pulumi.get(self, "instance_group_spec")
 
@@ -976,7 +1008,10 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The unit of time for purchasing resources.
+        The unit of time for purchasing resources. Supported values:
+        - `Month`: Month.
+        - `Year`: Year.
+        - `Hour`: Hour. Only supported when `charge_type` is `PostPaid`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -992,7 +1027,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance group status
+        (String) Instance group status
         """
         return pulumi.get(self, "status")
 

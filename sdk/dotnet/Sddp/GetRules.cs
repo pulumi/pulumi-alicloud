@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Sddp
         public int? Category { get; set; }
 
         /// <summary>
-        /// The Content Classification.
+        /// The content category. Supported values:
         /// </summary>
         [Input("contentCategory")]
         public string? ContentCategory { get; set; }
@@ -165,6 +165,9 @@ namespace Pulumi.AliCloud.Sddp
         [Input("customType")]
         public int? CustomType { get; set; }
 
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -211,13 +214,13 @@ namespace Pulumi.AliCloud.Sddp
         public string? RiskLevelId { get; set; }
 
         /// <summary>
-        /// Rule Type.
+        /// The rule type. Valid values: `1`, `2`, `3`.
         /// </summary>
         [Input("ruleType")]
         public int? RuleType { get; set; }
 
         /// <summary>
-        /// Sensitive Data Identification Rules Detection State of.
+        /// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -243,7 +246,7 @@ namespace Pulumi.AliCloud.Sddp
         public Input<int>? Category { get; set; }
 
         /// <summary>
-        /// The Content Classification.
+        /// The content category. Supported values:
         /// </summary>
         [Input("contentCategory")]
         public Input<string>? ContentCategory { get; set; }
@@ -254,6 +257,9 @@ namespace Pulumi.AliCloud.Sddp
         [Input("customType")]
         public Input<int>? CustomType { get; set; }
 
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -300,13 +306,13 @@ namespace Pulumi.AliCloud.Sddp
         public Input<string>? RiskLevelId { get; set; }
 
         /// <summary>
-        /// Rule Type.
+        /// The rule type. Valid values: `1`, `2`, `3`.
         /// </summary>
         [Input("ruleType")]
         public Input<int>? RuleType { get; set; }
 
         /// <summary>
-        /// Sensitive Data Identification Rules Detection State of.
+        /// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -328,15 +334,15 @@ namespace Pulumi.AliCloud.Sddp
     public sealed class GetRulesResult
     {
         /// <summary>
-        /// Sensitive Data Identification Rules for the Type of.
+        /// (Int) Sensitive Data Identification Rules for the Type of.
         /// </summary>
         public readonly int? Category;
         /// <summary>
-        /// The Content Classification.
+        /// (String) The Content Classification.
         /// </summary>
         public readonly string? ContentCategory;
         /// <summary>
-        /// Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
+        /// (Int) Sensitive Data Identification Rules of Type. 0: the Built-in 1: The User-Defined.
         /// </summary>
         public readonly int? CustomType;
         public readonly bool? EnableDetails;
@@ -345,32 +351,35 @@ namespace Pulumi.AliCloud.Sddp
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The name of rule.
+        /// </summary>
         public readonly string? Name;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Rule names.
+        /// (List) A list of Rule names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// Product ID.
+        /// (String) Product ID.
         /// </summary>
         public readonly string? ProductId;
         /// <summary>
-        /// Sensitive Data Identification Rules of Risk Level ID. Valid values:1:S1, Weak Risk Level. 2:S2, Medium Risk Level. 3:S3 High Risk Level. 4:S4, the Highest Risk Level.
+        /// (String) Sensitive Data Identification Rules of Risk Level ID. Valid values: `1` (S1, weak risk level), `2` (S2, medium risk level), `3` (S3, high risk level) and `4` (S4, the highest risk level).
         /// </summary>
         public readonly string? RiskLevelId;
         public readonly int? RuleType;
         /// <summary>
-        /// A list of Sddp Rules. Each element contains the following attributes:
+        /// A list of Sddp Rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleResult> Rules;
         /// <summary>
-        /// Sensitive Data Identification Rules Detection State of.
+        /// (Int) Sensitive Data Identification Rules Detection State of.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The Level of Risk.
+        /// (Int) The Level of Risk.
         /// </summary>
         public readonly int? WarnLevel;
 

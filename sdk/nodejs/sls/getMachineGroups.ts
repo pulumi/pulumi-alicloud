@@ -79,11 +79,11 @@ export interface GetMachineGroupsArgs {
  */
 export interface GetMachineGroupsResult {
     /**
-     * Machine Group name
+     * (String) Machine Group name
      */
     readonly groupName?: string;
     /**
-     * A list of Machine Group Entries. Each element contains the following attributes:
+     * A list of Machine Group Entries.
      */
     readonly groups: outputs.sls.GetMachineGroupsGroup[];
     /**
@@ -91,7 +91,7 @@ export interface GetMachineGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of Machine Group IDs.
+     * (List) A list of Machine Group IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;

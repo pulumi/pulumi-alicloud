@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// <summary>
         /// This data source provides a list of ActionTrail Trails in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.95.0+
+        /// &gt; **NOTE:** Available since v1.95.0.
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// <summary>
         /// This data source provides a list of ActionTrail Trails in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.95.0+
+        /// &gt; **NOTE:** Available since v1.95.0.
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// <summary>
         /// This data source provides a list of ActionTrail Trails in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.95.0+
+        /// &gt; **NOTE:** Available since v1.95.0.
         /// 
         /// ## Example Usage
         /// 
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.ActionTrail
     public sealed class GetTrailsResult
     {
         /// <summary>
-        /// Field `Actiontrails` has been deprecated from version 1.95.0. Use `Trails` instead."
+        /// (Deprecated since v1.95.0) Field `Actiontrails` has been deprecated from version 1.95.0. Use `Trails` instead. Each element contains the following attributes:
         /// </summary>
         [Obsolete(@"Field 'actiontrails' has been deprecated from version 1.95.0. Use 'trails' instead.")]
         public readonly ImmutableArray<Outputs.GetTrailsActiontrailResult> Actiontrails;
@@ -217,19 +217,19 @@ namespace Pulumi.AliCloud.ActionTrail
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of ActionTrail Trail ids. It is the same as trail name.
+        /// (List) A list of ActionTrail Trail ids. It is the same as trail name.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IncludeOrganizationTrail;
         public readonly bool? IncludeShadowTrails;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of trail names.
+        /// (List) A list of trail names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the ActionTrail Trail.
+        /// (String) The status of the ActionTrail Trail.
         /// </summary>
         public readonly string? Status;
         /// <summary>

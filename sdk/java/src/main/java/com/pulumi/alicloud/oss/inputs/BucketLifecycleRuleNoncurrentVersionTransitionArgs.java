@@ -49,14 +49,16 @@ public final class BucketLifecycleRuleNoncurrentVersionTransitionArgs extends co
     }
 
     /**
-     * Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+     * Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+     * `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
      * 
      */
     @Import(name="returnToStdWhenVisit")
     private @Nullable Output<Boolean> returnToStdWhenVisit;
 
     /**
-     * @return Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+     * @return Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+     * `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
      * 
      */
     public Optional<Output<Boolean>> returnToStdWhenVisit() {
@@ -64,14 +66,14 @@ public final class BucketLifecycleRuleNoncurrentVersionTransitionArgs extends co
     }
 
     /**
-     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to &#34;Standard&#34;. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
+     * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to `Standard`. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
      * 
      */
     @Import(name="storageClass", required=true)
     private Output<String> storageClass;
 
     /**
-     * @return The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to &#34;Standard&#34;. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
+     * @return The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to `Standard`. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
      * 
      */
     public Output<String> storageClass() {
@@ -148,7 +150,8 @@ public final class BucketLifecycleRuleNoncurrentVersionTransitionArgs extends co
         }
 
         /**
-         * @param returnToStdWhenVisit Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+         * @param returnToStdWhenVisit Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+         * `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
          * 
          * @return builder
          * 
@@ -159,7 +162,8 @@ public final class BucketLifecycleRuleNoncurrentVersionTransitionArgs extends co
         }
 
         /**
-         * @param returnToStdWhenVisit Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+         * @param returnToStdWhenVisit Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+         * `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
          * 
          * @return builder
          * 
@@ -169,7 +173,7 @@ public final class BucketLifecycleRuleNoncurrentVersionTransitionArgs extends co
         }
 
         /**
-         * @param storageClass The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to &#34;Standard&#34;. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
+         * @param storageClass The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to `Standard`. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
          * 
          * @return builder
          * 
@@ -180,7 +184,7 @@ public final class BucketLifecycleRuleNoncurrentVersionTransitionArgs extends co
         }
 
         /**
-         * @param storageClass The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to &#34;Standard&#34;. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
+         * @param storageClass The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be &#34;Standard&#34;, &#34;IA&#34;, &#34;Archive&#34;, &#34;ColdArchive&#34; and &#34;DeepColdArchive&#34;. Defaults to `Standard`. &#34;ColdArchive&#34; is available since 1.203.0. &#34;DeepColdArchive&#34; is available since 1.209.0.
          * 
          * @return builder
          * 

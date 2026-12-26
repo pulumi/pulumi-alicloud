@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetPolicyAttachmentsAttachment {
     /**
-     * @return The time when the policy was attached.
+     * @return (String) The time when the policy was attached.
      * 
      */
     private String attachDate;
     /**
-     * @return The description of the policy.
+     * @return (String) The description of the policy.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Resource Manager Policy Attachment.
+     * @return (String) The ID of the Resource Manager Policy Attachment.
      * 
      */
     private String id;
@@ -53,21 +53,21 @@ public final class GetPolicyAttachmentsAttachment {
 
     private GetPolicyAttachmentsAttachment() {}
     /**
-     * @return The time when the policy was attached.
+     * @return (String) The time when the policy was attached.
      * 
      */
     public String attachDate() {
         return this.attachDate;
     }
     /**
-     * @return The description of the policy.
+     * @return (String) The description of the policy.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Resource Manager Policy Attachment.
+     * @return (String) The ID of the Resource Manager Policy Attachment.
      * 
      */
     public String id() {

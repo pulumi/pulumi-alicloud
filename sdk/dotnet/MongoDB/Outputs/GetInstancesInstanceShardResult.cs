@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class GetInstancesInstanceShardResult
     {
         /// <summary>
-        /// The instance type of the shard node.
+        /// (String) The instance type of the shard node.
         /// </summary>
         public readonly string Class;
         /// <summary>
-        /// The description of the shard node.
+        /// (String) The description of the shard node.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the shard node.
+        /// (String) The ID of the shard node.
         /// </summary>
         public readonly string NodeId;
         /// <summary>
-        /// The storage space of the shard node.
+        /// (Int) The storage space of the shard node.
         /// </summary>
         public readonly int Storage;
 

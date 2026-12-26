@@ -87,7 +87,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter(name="aliDomain")
     def ali_domain(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether the domain is an Alibaba Cloud domain.
+        (Bool) Indicates whether the domain is an Alibaba Cloud domain.
         """
         return pulumi.get(self, "ali_domain")
 
@@ -100,7 +100,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetAlidnsDomainsDomainResult']:
         """
-        A list of domains. Each element contains the following attributes:
+        A list of domains.
         """
         return pulumi.get(self, "domains")
 
@@ -113,7 +113,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter(name="groupId")
     def group_id(self) -> Optional[_builtins.str]:
         """
-        Id of group that contains the domain.
+        (String) Id of group that contains the domain.
         """
         return pulumi.get(self, "group_id")
 
@@ -134,7 +134,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of domain IDs.
+        (List) A list of domain IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -142,7 +142,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        Cloud analysis product ID of the domain.
+        (String) Cloud analysis product ID of the domain.
         """
         return pulumi.get(self, "instance_id")
 
@@ -160,7 +160,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of domain names.
+        (List) A list of domain names.
         """
         return pulumi.get(self, "names")
 
@@ -173,7 +173,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The Id of resource group which the dns belongs.
+        (String) The Id of resource group which the dns belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -191,7 +191,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Tags of the domain.
+        (Map) Tags of the domain.
         """
         return pulumi.get(self, "tags")
 
@@ -199,7 +199,7 @@ class GetAlidnsDomainsResult:
     @pulumi.getter(name="versionCode")
     def version_code(self) -> Optional[_builtins.str]:
         """
-        Cloud resolution version ID.
+        (String) Cloud resolution version ID.
         """
         return pulumi.get(self, "version_code")
 
@@ -274,7 +274,9 @@ def get_alidns_domains(ali_domain: Optional[_builtins.bool] = None,
     :param _builtins.str lang: User language.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Id of resource group which the dns belongs.
-    :param _builtins.str search_mode: Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+    :param _builtins.str search_mode: Search mode. Supported values:
+           - `LIKE`: Fuzzy search.
+           - `EXACT`: Exact search.
     :param _builtins.bool starmark: Whether to query the domain name star.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str version_code: Cloud analysis version code.
@@ -361,7 +363,9 @@ def get_alidns_domains_output(ali_domain: pulumi.Input[Optional[_builtins.bool]]
     :param _builtins.str lang: User language.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Id of resource group which the dns belongs.
-    :param _builtins.str search_mode: Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+    :param _builtins.str search_mode: Search mode. Supported values:
+           - `LIKE`: Fuzzy search.
+           - `EXACT`: Exact search.
     :param _builtins.bool starmark: Whether to query the domain name star.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     :param _builtins.str version_code: Cloud analysis version code.

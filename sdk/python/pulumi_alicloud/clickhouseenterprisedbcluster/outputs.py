@@ -143,15 +143,15 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
                  vpc_instance_id: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str computing_group_id: The computing group ID.
-        :param _builtins.str connection_string: The instance connection string.
-        :param _builtins.str endpoint_name: The endpoint name.
-        :param _builtins.str ip_address: The IP address.
-        :param _builtins.str net_type: The network type of the connection string.
+        :param _builtins.str computing_group_id: (String) The computing group ID.
+        :param _builtins.str connection_string: (String) The instance connection string.
+        :param _builtins.str endpoint_name: (String) The endpoint name.
+        :param _builtins.str ip_address: (String) The IP address.
+        :param _builtins.str net_type: (String) The network type of the connection string.
         :param Sequence['ClickHouseEnterpriseDbClusterEndpointPortArgs'] ports: A list of port details.
-        :param _builtins.str status: The instance status.
+        :param _builtins.str status: (String) Status.
         :param _builtins.str vpc_id: The VPC ID.
-        :param _builtins.str vpc_instance_id: The VPC instance ID.
+        :param _builtins.str vpc_instance_id: (String) The VPC instance ID.
         :param _builtins.str vswitch_id: vSwitch ID.
         """
         if computing_group_id is not None:
@@ -179,7 +179,7 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
     @pulumi.getter(name="computingGroupId")
     def computing_group_id(self) -> Optional[_builtins.str]:
         """
-        The computing group ID.
+        (String) The computing group ID.
         """
         return pulumi.get(self, "computing_group_id")
 
@@ -187,7 +187,7 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> Optional[_builtins.str]:
         """
-        The instance connection string.
+        (String) The instance connection string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -195,7 +195,7 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> Optional[_builtins.str]:
         """
-        The endpoint name.
+        (String) The endpoint name.
         """
         return pulumi.get(self, "endpoint_name")
 
@@ -203,7 +203,7 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> Optional[_builtins.str]:
         """
-        The IP address.
+        (String) The IP address.
         """
         return pulumi.get(self, "ip_address")
 
@@ -211,7 +211,7 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> Optional[_builtins.str]:
         """
-        The network type of the connection string.
+        (String) The network type of the connection string.
         """
         return pulumi.get(self, "net_type")
 
@@ -227,7 +227,7 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The instance status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -243,7 +243,7 @@ class ClickHouseEnterpriseDbClusterEndpoint(dict):
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> Optional[_builtins.str]:
         """
-        The VPC instance ID.
+        (String) The VPC instance ID.
         """
         return pulumi.get(self, "vpc_instance_id")
 
@@ -262,8 +262,8 @@ class ClickHouseEnterpriseDbClusterEndpointPort(dict):
                  port: Optional[_builtins.int] = None,
                  protocol: Optional[_builtins.str] = None):
         """
-        :param _builtins.int port: The access port.
-        :param _builtins.str protocol: The protocol type.
+        :param _builtins.int port: (Int) The access port.
+        :param _builtins.str protocol: (String) The protocol type.
         """
         if port is not None:
             pulumi.set(__self__, "port", port)
@@ -274,7 +274,7 @@ class ClickHouseEnterpriseDbClusterEndpointPort(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        The access port.
+        (Int) The access port.
         """
         return pulumi.get(self, "port")
 
@@ -282,7 +282,7 @@ class ClickHouseEnterpriseDbClusterEndpointPort(dict):
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        The protocol type.
+        (String) The protocol type.
         """
         return pulumi.get(self, "protocol")
 

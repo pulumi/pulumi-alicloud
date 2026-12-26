@@ -74,7 +74,7 @@ class GetBucketObjectsResult:
     @pulumi.getter
     def objects(self) -> Sequence['outputs.GetBucketObjectsObjectResult']:
         """
-        A list of bucket objects. Each element contains the following attributes:
+        A list of bucket objects.
         """
         return pulumi.get(self, "objects")
 
@@ -105,6 +105,8 @@ def get_bucket_objects(bucket_name: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetBucketObjectsResult:
     """
     This data source provides the objects of an OSS bucket.
+
+    > **NOTE:** Available since v1.17.0.
 
     ## Example Usage
 
@@ -145,6 +147,8 @@ def get_bucket_objects_output(bucket_name: pulumi.Input[Optional[_builtins.str]]
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketObjectsResult]:
     """
     This data source provides the objects of an OSS bucket.
+
+    > **NOTE:** Available since v1.17.0.
 
     ## Example Usage
 

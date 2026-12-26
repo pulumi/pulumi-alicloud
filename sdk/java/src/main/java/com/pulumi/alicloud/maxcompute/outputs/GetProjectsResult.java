@@ -20,13 +20,13 @@ public final class GetProjectsResult {
      */
     private String id;
     /**
-     * @return A list of Project IDs.
+     * @return (List) A list of Project IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Projects.
+     * @return (List) A list of name of Projects.
      * 
      */
     private List<String> names;
@@ -46,7 +46,7 @@ public final class GetProjectsResult {
         return this.id;
     }
     /**
-     * @return A list of Project IDs.
+     * @return (List) A list of Project IDs.
      * 
      */
     public List<String> ids() {
@@ -56,7 +56,7 @@ public final class GetProjectsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Projects.
+     * @return (List) A list of name of Projects.
      * 
      */
     public List<String> names() {

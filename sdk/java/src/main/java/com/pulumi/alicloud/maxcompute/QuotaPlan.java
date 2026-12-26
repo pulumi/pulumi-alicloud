@@ -102,16 +102,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:maxcompute/quotaPlan:QuotaPlan")
 public class QuotaPlan extends com.pulumi.resources.CustomResource {
     /**
-     * Whether to take effect immediately. “Valid values: true”&#92;
-     * .&gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+     * Whether to take effect immediately. Valid values: `true`.
+     * 
+     * &gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
      * 
      */
     @Export(name="isEffective", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> isEffective;
 
     /**
-     * @return Whether to take effect immediately. “Valid values: true”&#92;
-     * .&gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
+     * @return Whether to take effect immediately. Valid values: `true`.
+     * 
+     * &gt; **NOTE:** when other quota plans in the same quota group take effect, the effective quota group will become invalid. That is, IsEffective will become false. The effective quota plan cannot be deleted.
      * 
      */
     public Output<Optional<Boolean>> isEffective() {

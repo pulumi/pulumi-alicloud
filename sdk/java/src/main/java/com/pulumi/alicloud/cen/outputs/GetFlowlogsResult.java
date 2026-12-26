@@ -16,32 +16,32 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetFlowlogsResult {
     /**
-     * @return The ID of Cen instance.
+     * @return (String) The ID of Cen instance.
      * 
      */
     private @Nullable String cenId;
     /**
-     * @return The description of the flowlog.
+     * @return (String) The description of the flowlog.
      * 
      */
     private @Nullable String description;
     /**
-     * @return The ID of FlowLog.
+     * @return (String) The ID of FlowLog.
      * 
      */
     private @Nullable String flowLogId;
     /**
-     * @return The name of the flowlog.
+     * @return (String) The name of the flowlog.
      * 
      */
     private @Nullable String flowLogName;
     /**
-     * @return (Available since v1.236.0) Flowlog Version.
+     * @return (String, Available since v1.236.0) Flowlog Version.
      * 
      */
     private @Nullable String flowLogVersion;
     /**
-     * @return A list of Flow Log Entries. Each element contains the following attributes:
+     * @return A list of Flow Log Entries.
      * 
      */
     private List<GetFlowlogsFlowlog> flowlogs;
@@ -51,23 +51,23 @@ public final class GetFlowlogsResult {
      */
     private String id;
     /**
-     * @return A list of Flow Log IDs.
+     * @return (List) A list of Flow Log IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return (Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * @return (Int, Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     private @Nullable Integer interval;
     /**
-     * @return The LogStore that stores the flowlog.
+     * @return (String) The LogStore that stores the flowlog.
      * 
      */
     private @Nullable String logStoreName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Flow Logs.
+     * @return (List) A list of name of Flow Logs.
      * 
      */
     private List<String> names;
@@ -75,64 +75,64 @@ public final class GetFlowlogsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The Project that stores the flowlog.
+     * @return (String) The Project that stores the flowlog.
      * 
      */
     private @Nullable String projectName;
     /**
-     * @return (Available since v1.236.0) Region Id.
+     * @return (String, Available since v1.236.0) Region Id.
      * 
      */
     private @Nullable String regionId;
     /**
-     * @return The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * @return (String) The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      * 
      */
     private @Nullable String status;
     /**
-     * @return (Available since v1.236.0) Transit Router ID.
+     * @return (String, Available since v1.236.0) Transit Router ID.
      * 
      */
     private @Nullable String transitRouterId;
 
     private GetFlowlogsResult() {}
     /**
-     * @return The ID of Cen instance.
+     * @return (String) The ID of Cen instance.
      * 
      */
     public Optional<String> cenId() {
         return Optional.ofNullable(this.cenId);
     }
     /**
-     * @return The description of the flowlog.
+     * @return (String) The description of the flowlog.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The ID of FlowLog.
+     * @return (String) The ID of FlowLog.
      * 
      */
     public Optional<String> flowLogId() {
         return Optional.ofNullable(this.flowLogId);
     }
     /**
-     * @return The name of the flowlog.
+     * @return (String) The name of the flowlog.
      * 
      */
     public Optional<String> flowLogName() {
         return Optional.ofNullable(this.flowLogName);
     }
     /**
-     * @return (Available since v1.236.0) Flowlog Version.
+     * @return (String, Available since v1.236.0) Flowlog Version.
      * 
      */
     public Optional<String> flowLogVersion() {
         return Optional.ofNullable(this.flowLogVersion);
     }
     /**
-     * @return A list of Flow Log Entries. Each element contains the following attributes:
+     * @return A list of Flow Log Entries.
      * 
      */
     public List<GetFlowlogsFlowlog> flowlogs() {
@@ -146,21 +146,21 @@ public final class GetFlowlogsResult {
         return this.id;
     }
     /**
-     * @return A list of Flow Log IDs.
+     * @return (List) A list of Flow Log IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return (Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+     * @return (Int, Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     public Optional<Integer> interval() {
         return Optional.ofNullable(this.interval);
     }
     /**
-     * @return The LogStore that stores the flowlog.
+     * @return (String) The LogStore that stores the flowlog.
      * 
      */
     public Optional<String> logStoreName() {
@@ -170,7 +170,7 @@ public final class GetFlowlogsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Flow Logs.
+     * @return (List) A list of name of Flow Logs.
      * 
      */
     public List<String> names() {
@@ -186,28 +186,28 @@ public final class GetFlowlogsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The Project that stores the flowlog.
+     * @return (String) The Project that stores the flowlog.
      * 
      */
     public Optional<String> projectName() {
         return Optional.ofNullable(this.projectName);
     }
     /**
-     * @return (Available since v1.236.0) Region Id.
+     * @return (String, Available since v1.236.0) Region Id.
      * 
      */
     public Optional<String> regionId() {
         return Optional.ofNullable(this.regionId);
     }
     /**
-     * @return The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+     * @return (String) The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return (Available since v1.236.0) Transit Router ID.
+     * @return (String, Available since v1.236.0) Transit Router ID.
      * 
      */
     public Optional<String> transitRouterId() {

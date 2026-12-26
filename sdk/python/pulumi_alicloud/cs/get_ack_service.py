@@ -57,7 +57,7 @@ class GetAckServiceResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The current service enable status.
+        (String) The current service enable status.
         """
         return pulumi.get(self, "status")
 
@@ -87,7 +87,7 @@ def get_ack_service(enable: Optional[_builtins.str] = None,
 
     For information about Container Service (CS) and how to use it, see [What is Container Service (CS)](https://www.alibabacloud.com/help/en/product/85222.htm).
 
-    > **NOTE:** Available in v1.113.0+
+    > **NOTE:** Available since v1.113.0+
 
     ## Example Usage
 
@@ -124,7 +124,7 @@ def get_ack_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
 
     For information about Container Service (CS) and how to use it, see [What is Container Service (CS)](https://www.alibabacloud.com/help/en/product/85222.htm).
 
-    > **NOTE:** Available in v1.113.0+
+    > **NOTE:** Available since v1.113.0+
 
     ## Example Usage
 

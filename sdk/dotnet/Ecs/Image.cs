@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Ecs
     public partial class Image : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `I386`, `x86\_64`, `Arm64`. Default value: `x86\_64`.
+        /// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `Arm64`, `I386`, `X8664`. Default value: `x86\_64`.
         /// </summary>
         [Output("architecture")]
         public Output<string?> Architecture { get; private set; } = null!;
@@ -131,11 +131,11 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The new boot mode of the image. Valid values:
         /// 
-        /// *   BIOS: Basic Input/Output System (BIOS)
+        /// * BIOS: Basic Input/Output System (BIOS)
         /// 
-        /// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+        /// * UEFI: Unified Extensible Firmware Interface (UEFI)
         /// 
-        /// *   UEFI-Preferred: BIOS and UEFI
+        /// * UEFI-Preferred: BIOS and UEFI
         /// 
         /// &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
         /// 
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> BootMode { get; private set; } = null!;
 
         /// <summary>
-        /// The create time
+        /// (String) The create time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.Ecs
         /// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
         /// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
         /// 
-        /// Default value: false
+        /// Default value: `False`
         /// </summary>
         [Output("force")]
         public Output<bool?> Force { get; private set; } = null!;
@@ -225,7 +225,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> LicenseType { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.227.0. New field `ImageName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.")]
@@ -252,7 +252,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> SnapshotId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+        /// (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -266,7 +266,9 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the image is available. Valid values:
+        /// (Bool) Indicates whether the image is available. Valid values:
+        /// * true: The image is available and can be used to create ECS instances.
+        /// * false: The image is unavailable and cannot be used to create ECS instances.
         /// </summary>
         [Output("usable")]
         public Output<bool> Usable { get; private set; } = null!;
@@ -318,7 +320,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class ImageArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `I386`, `x86\_64`, `Arm64`. Default value: `x86\_64`.
+        /// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `Arm64`, `I386`, `X8664`. Default value: `x86\_64`.
         /// </summary>
         [Input("architecture")]
         public Input<string>? Architecture { get; set; }
@@ -326,11 +328,11 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The new boot mode of the image. Valid values:
         /// 
-        /// *   BIOS: Basic Input/Output System (BIOS)
+        /// * BIOS: Basic Input/Output System (BIOS)
         /// 
-        /// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+        /// * UEFI: Unified Extensible Firmware Interface (UEFI)
         /// 
-        /// *   UEFI-Preferred: BIOS and UEFI
+        /// * UEFI-Preferred: BIOS and UEFI
         /// 
         /// &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
         /// 
@@ -382,7 +384,7 @@ namespace Pulumi.AliCloud.Ecs
         /// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
         /// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
         /// 
-        /// Default value: false
+        /// Default value: `False`
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -420,7 +422,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? LicenseType { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.227.0. New field `ImageName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.")]
@@ -469,7 +471,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class ImageState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `I386`, `x86\_64`, `Arm64`. Default value: `x86\_64`.
+        /// The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `Arm64`, `I386`, `X8664`. Default value: `x86\_64`.
         /// </summary>
         [Input("architecture")]
         public Input<string>? Architecture { get; set; }
@@ -477,11 +479,11 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The new boot mode of the image. Valid values:
         /// 
-        /// *   BIOS: Basic Input/Output System (BIOS)
+        /// * BIOS: Basic Input/Output System (BIOS)
         /// 
-        /// *   UEFI: Unified Extensible Firmware Interface (UEFI)
+        /// * UEFI: Unified Extensible Firmware Interface (UEFI)
         /// 
-        /// *   UEFI-Preferred: BIOS and UEFI
+        /// * UEFI-Preferred: BIOS and UEFI
         /// 
         /// &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
         /// 
@@ -491,7 +493,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? BootMode { get; set; }
 
         /// <summary>
-        /// The create time
+        /// (String) The create time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -539,7 +541,7 @@ namespace Pulumi.AliCloud.Ecs
         /// - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
         /// - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
         /// 
-        /// Default value: false
+        /// Default value: `False`
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -577,7 +579,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? LicenseType { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.227.0. New field `ImageName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.")]
@@ -604,7 +606,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+        /// (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -624,7 +626,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// Indicates whether the image is available. Valid values:
+        /// (Bool) Indicates whether the image is available. Valid values:
+        /// * true: The image is available and can be used to create ECS instances.
+        /// * false: The image is unavailable and cannot be used to create ECS instances.
         /// </summary>
         [Input("usable")]
         public Input<bool>? Usable { get; set; }

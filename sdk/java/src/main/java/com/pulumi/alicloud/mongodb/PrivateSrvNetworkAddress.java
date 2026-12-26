@@ -118,14 +118,14 @@ public class PrivateSrvNetworkAddress extends com.pulumi.resources.CustomResourc
         return this.dbInstanceId;
     }
     /**
-     * Private network SRV highly available connection address
+     * (String) Private network SRV highly available connection address
      * 
      */
     @Export(name="privateSrvConnectionStringUri", refs={String.class}, tree="[0]")
     private Output<String> privateSrvConnectionStringUri;
 
     /**
-     * @return Private network SRV highly available connection address
+     * @return (String) Private network SRV highly available connection address
      * 
      */
     public Output<String> privateSrvConnectionStringUri() {

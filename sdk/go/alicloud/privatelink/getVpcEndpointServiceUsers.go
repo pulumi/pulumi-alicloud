@@ -24,6 +24,7 @@ import (
 //
 // import (
 //
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/privatelink"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
@@ -31,13 +32,75 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			example, err := privatelink.GetVpcEndpointServiceUsers(ctx, &privatelink.GetVpcEndpointServiceUsersArgs{
-//				ServiceId: "epsrv-gw81c6vxxxxxx",
-//			}, nil)
+//			current, err := alicloud.GetAccount(ctx, map[string]interface{}{}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			ctx.Export("firstPrivatelinkVpcEndpointServiceUserId", example.Users[0].Id)
+//			exampleVpcEndpointService, err := privatelink.NewVpcEndpointService(ctx, "example", &privatelink.VpcEndpointServiceArgs{
+//				ServiceDescription:   pulumi.String("tf-example-privatelink-users"),
+//				ConnectBandwidth:     pulumi.Int(103),
+//				AutoAcceptConnection: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleVpcEndpointServiceUser, err := privatelink.NewVpcEndpointServiceUser(ctx, "example", &privatelink.VpcEndpointServiceUserArgs{
+//				ServiceId: exampleVpcEndpointService.ID(),
+//				UserArn:   pulumi.Sprintf("acs:ram:*:%v:*", current.Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example := privatelink.GetVpcEndpointServiceUsersOutput(ctx, privatelink.GetVpcEndpointServiceUsersOutputArgs{
+//				ServiceId: exampleVpcEndpointService.ID(),
+//				UserId:    exampleVpcEndpointServiceUser.UserId,
+//			}, nil)
+//			ctx.Export("firstPrivatelinkVpcEndpointServiceUserId", example.ApplyT(func(example privatelink.GetVpcEndpointServiceUsersResult) (*string, error) {
+//				return example.Users[0].Id, nil
+//			}).(pulumi.StringPtrOutput))
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// List only the ARN-form whitelist entries of the endpoint service:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/privatelink"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			exampleVpcEndpointService, err := privatelink.NewVpcEndpointService(ctx, "example", &privatelink.VpcEndpointServiceArgs{
+//				ServiceDescription:   pulumi.String("tf-example-privatelink-user-arns"),
+//				ConnectBandwidth:     pulumi.Int(103),
+//				AutoAcceptConnection: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleVpcEndpointServiceUser, err := privatelink.NewVpcEndpointServiceUser(ctx, "example", &privatelink.VpcEndpointServiceUserArgs{
+//				ServiceId: exampleVpcEndpointService.ID(),
+//				UserArn:   pulumi.String("*"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example := privatelink.GetVpcEndpointServiceUsersOutput(ctx, privatelink.GetVpcEndpointServiceUsersOutputArgs{
+//				ServiceId:    exampleVpcEndpointService.ID(),
+//				UserArn:      exampleVpcEndpointServiceUser.UserArn,
+//				UserListType: pulumi.String("UserARNs"),
+//			}, nil)
+//			ctx.Export("firstPrivatelinkVpcEndpointServiceUserArn", example.ApplyT(func(example privatelink.GetVpcEndpointServiceUsersResult) (*string, error) {
+//				return example.Users[0].UserArn, nil
+//			}).(pulumi.StringPtrOutput))
 //			return nil
 //		})
 //	}
@@ -59,21 +122,28 @@ type GetVpcEndpointServiceUsersArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The Id of Vpc Endpoint Service.
 	ServiceId string `pulumi:"serviceId"`
+	// The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+	UserArn *string `pulumi:"userArn"`
 	// The Id of Ram User.
 	UserId *string `pulumi:"userId"`
+	// The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `userId`.
+	UserListType *string `pulumi:"userListType"`
 }
 
 // A collection of values returned by getVpcEndpointServiceUsers.
 type GetVpcEndpointServiceUsersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpc Endpoint Service User IDs.
+	// (List) A list of Vpc Endpoint Service User IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	ServiceId  string   `pulumi:"serviceId"`
-	// The Id of Ram User.
-	UserId *string `pulumi:"userId"`
-	// A list of Privatelink Vpc Endpoint Service Users. Each element contains the following attributes:
+	// (String) The whitelist entry in the format of ARN. Entries added by `userId` are projected to their account-level ARN `acs:ram:*:<user_id>:*`.
+	UserArn *string `pulumi:"userArn"`
+	// (String) The Id of Ram User. Empty for pure ARN entries such as `*`.
+	UserId       *string `pulumi:"userId"`
+	UserListType *string `pulumi:"userListType"`
+	// A list of Privatelink Vpc Endpoint Service Users.
 	Users []GetVpcEndpointServiceUsersUser `pulumi:"users"`
 }
 
@@ -88,8 +158,12 @@ type GetVpcEndpointServiceUsersOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The Id of Vpc Endpoint Service.
 	ServiceId pulumi.StringInput `pulumi:"serviceId"`
+	// The whitelist in the format of ARN, such as `acs:ram:*:<account_id>:*` or `*`.
+	UserArn pulumi.StringPtrInput `pulumi:"userArn"`
 	// The Id of Ram User.
 	UserId pulumi.StringPtrInput `pulumi:"userId"`
+	// The view of the whitelist to query. Valid values: `Users` and `UserARNs`. When unset, both views are queried and the results are merged by `userId`.
+	UserListType pulumi.StringPtrInput `pulumi:"userListType"`
 }
 
 func (GetVpcEndpointServiceUsersOutputArgs) ElementType() reflect.Type {
@@ -116,7 +190,7 @@ func (o GetVpcEndpointServiceUsersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceUsersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpc Endpoint Service User IDs.
+// (List) A list of Vpc Endpoint Service User IDs.
 func (o GetVpcEndpointServiceUsersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceUsersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -129,12 +203,21 @@ func (o GetVpcEndpointServiceUsersResultOutput) ServiceId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetVpcEndpointServiceUsersResult) string { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// The Id of Ram User.
+// (String) The whitelist entry in the format of ARN. Entries added by `userId` are projected to their account-level ARN `acs:ram:*:<user_id>:*`.
+func (o GetVpcEndpointServiceUsersResultOutput) UserArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVpcEndpointServiceUsersResult) *string { return v.UserArn }).(pulumi.StringPtrOutput)
+}
+
+// (String) The Id of Ram User. Empty for pure ARN entries such as `*`.
 func (o GetVpcEndpointServiceUsersResultOutput) UserId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceUsersResult) *string { return v.UserId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Privatelink Vpc Endpoint Service Users. Each element contains the following attributes:
+func (o GetVpcEndpointServiceUsersResultOutput) UserListType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVpcEndpointServiceUsersResult) *string { return v.UserListType }).(pulumi.StringPtrOutput)
+}
+
+// A list of Privatelink Vpc Endpoint Service Users.
 func (o GetVpcEndpointServiceUsersResultOutput) Users() GetVpcEndpointServiceUsersUserArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointServiceUsersResult) []GetVpcEndpointServiceUsersUser { return v.Users }).(GetVpcEndpointServiceUsersUserArrayOutput)
 }

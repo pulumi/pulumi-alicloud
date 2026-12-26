@@ -114,7 +114,7 @@ export class ServiceMetricAlarmRule extends pulumi.CustomResource {
      */
     declare public readonly contactGroups: pulumi.Output<string>;
     /**
-     * The monitoring dimensions for the specified resource.
+     * (String) The monitoring dimensions for the specified resource.
      */
     declare public /*out*/ readonly dimensions: pulumi.Output<string>;
     /**
@@ -165,10 +165,10 @@ export class ServiceMetricAlarmRule extends pulumi.CustomResource {
      */
     declare public readonly namespace: pulumi.Output<string>;
     /**
-     * The policy to apply when no monitoring data is available. Valid values:
+     * The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-     * - OK: The alert status is set to "OK."
+     * - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+     * - `OK`: The alert status is set to "OK."
      */
     declare public readonly noDataPolicy: pulumi.Output<string>;
     /**
@@ -206,13 +206,13 @@ export class ServiceMetricAlarmRule extends pulumi.CustomResource {
      */
     declare public readonly sendOk: pulumi.Output<boolean>;
     /**
-     * Channel silence period. Unit: seconds. Default value: 86400.
+     * Channel silence period. Unit: seconds. Default value: `86400`.
      *
      * > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      */
     declare public readonly silenceTime: pulumi.Output<string>;
     /**
-     * The type of the alarm rule.
+     * (String) The type of the alarm rule.
      */
     declare public /*out*/ readonly sourceType: pulumi.Output<string>;
     /**
@@ -333,7 +333,7 @@ export interface ServiceMetricAlarmRuleState {
      */
     contactGroups?: pulumi.Input<string | undefined>;
     /**
-     * The monitoring dimensions for the specified resource.
+     * (String) The monitoring dimensions for the specified resource.
      */
     dimensions?: pulumi.Input<string | undefined>;
     /**
@@ -384,10 +384,10 @@ export interface ServiceMetricAlarmRuleState {
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * The policy to apply when no monitoring data is available. Valid values:
+     * The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-     * - OK: The alert status is set to "OK."
+     * - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+     * - `OK`: The alert status is set to "OK."
      */
     noDataPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -425,13 +425,13 @@ export interface ServiceMetricAlarmRuleState {
      */
     sendOk?: pulumi.Input<boolean | undefined>;
     /**
-     * Channel silence period. Unit: seconds. Default value: 86400.
+     * Channel silence period. Unit: seconds. Default value: `86400`.
      *
      * > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      */
     silenceTime?: pulumi.Input<string | undefined>;
     /**
-     * The type of the alarm rule.
+     * (String) The type of the alarm rule.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
@@ -515,10 +515,10 @@ export interface ServiceMetricAlarmRuleArgs {
      */
     namespace: pulumi.Input<string>;
     /**
-     * The policy to apply when no monitoring data is available. Valid values:
+     * The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to "Insufficient Data."
-     * - OK: The alert status is set to "OK."
+     * - `INSUFFICIENT_DATA`: The alert status is set to "Insufficient Data."
+     * - `OK`: The alert status is set to "OK."
      */
     noDataPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -556,7 +556,7 @@ export interface ServiceMetricAlarmRuleArgs {
      */
     sendOk?: pulumi.Input<boolean | undefined>;
     /**
-     * Channel silence period. Unit: seconds. Default value: 86400.
+     * Channel silence period. Unit: seconds. Default value: `86400`.
      *
      * > **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      */

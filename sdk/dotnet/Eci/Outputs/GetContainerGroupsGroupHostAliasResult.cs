@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupHostAliasResult
     {
         /// <summary>
-        /// The name of the host.
+        /// (List) The name of the host.
         /// </summary>
         public readonly ImmutableArray<string> Hostnames;
         /// <summary>
-        /// The IP address of the container.
+        /// (String) The IP address of the container.
         /// </summary>
         public readonly string Ip;
 

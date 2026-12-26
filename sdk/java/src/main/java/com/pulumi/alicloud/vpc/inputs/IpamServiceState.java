@@ -16,14 +16,14 @@ public final class IpamServiceState extends com.pulumi.resources.ResourceArgs {
     public static final IpamServiceState Empty = new IpamServiceState();
 
     /**
-     * Whether the IPAM service has been activated.
+     * (Bool) Whether the IPAM service has been activated.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the IPAM service has been activated.
+     * @return (Bool) Whether the IPAM service has been activated.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -55,7 +55,7 @@ public final class IpamServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enabled Whether the IPAM service has been activated.
+         * @param enabled (Bool) Whether the IPAM service has been activated.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class IpamServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enabled Whether the IPAM service has been activated.
+         * @param enabled (Bool) Whether the IPAM service has been activated.
          * 
          * @return builder
          * 

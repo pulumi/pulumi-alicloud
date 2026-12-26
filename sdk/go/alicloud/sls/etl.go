@@ -107,7 +107,7 @@ type Etl struct {
 
 	// Detailed configuration of the data processing task.   See `configuration` below.
 	Configuration EtlConfigurationOutput `pulumi:"configuration"`
-	// The time when the task was created.
+	// (Int) The time when the task was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Description of the data processing task.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -121,7 +121,7 @@ type Etl struct {
 	JobName pulumi.StringOutput `pulumi:"jobName"`
 	// Project name.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// Task status.
+	// (String) Task status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -169,7 +169,7 @@ func GetEtl(ctx *pulumi.Context,
 type etlState struct {
 	// Detailed configuration of the data processing task.   See `configuration` below.
 	Configuration *EtlConfiguration `pulumi:"configuration"`
-	// The time when the task was created.
+	// (Int) The time when the task was created.
 	CreateTime *int `pulumi:"createTime"`
 	// Description of the data processing task.
 	Description *string `pulumi:"description"`
@@ -183,14 +183,14 @@ type etlState struct {
 	JobName *string `pulumi:"jobName"`
 	// Project name.
 	Project *string `pulumi:"project"`
-	// Task status.
+	// (String) Task status.
 	Status *string `pulumi:"status"`
 }
 
 type EtlState struct {
 	// Detailed configuration of the data processing task.   See `configuration` below.
 	Configuration EtlConfigurationPtrInput
-	// The time when the task was created.
+	// (Int) The time when the task was created.
 	CreateTime pulumi.IntPtrInput
 	// Description of the data processing task.
 	Description pulumi.StringPtrInput
@@ -204,7 +204,7 @@ type EtlState struct {
 	JobName pulumi.StringPtrInput
 	// Project name.
 	Project pulumi.StringPtrInput
-	// Task status.
+	// (String) Task status.
 	Status pulumi.StringPtrInput
 }
 
@@ -345,7 +345,7 @@ func (o EtlOutput) Configuration() EtlConfigurationOutput {
 	return o.ApplyT(func(v *Etl) EtlConfigurationOutput { return v.Configuration }).(EtlConfigurationOutput)
 }
 
-// The time when the task was created.
+// (Int) The time when the task was created.
 func (o EtlOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Etl) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -374,7 +374,7 @@ func (o EtlOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *Etl) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// Task status.
+// (String) Task status.
 func (o EtlOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Etl) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

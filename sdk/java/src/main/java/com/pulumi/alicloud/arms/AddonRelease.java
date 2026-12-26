@@ -242,14 +242,14 @@ public class AddonRelease extends com.pulumi.resources.CustomResource {
         return this.aliyunLang;
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {

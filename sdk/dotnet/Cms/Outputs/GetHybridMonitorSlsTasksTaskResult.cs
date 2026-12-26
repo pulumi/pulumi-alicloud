@@ -18,71 +18,71 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHybridMonitorSlsTasksTaskAttachLabelResult> AttachLabels;
         /// <summary>
-        /// The interval between the cloud monitoring plug-in collecting host monitoring data.
+        /// (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
         /// </summary>
         public readonly int CollectInterval;
         /// <summary>
-        /// The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+        /// (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
         /// </summary>
         public readonly string CollectTargetEndpoint;
         /// <summary>
-        /// When the cloud monitor Agent collects, the relative path of the collection.
+        /// (String) When the cloud monitor Agent collects, the relative path of the collection.
         /// </summary>
         public readonly string CollectTargetPath;
         /// <summary>
-        /// The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
+        /// (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
         /// </summary>
         public readonly string CollectTargetType;
         /// <summary>
-        /// The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+        /// (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
         /// </summary>
         public readonly int CollectTimout;
         /// <summary>
-        /// Create the timestamp of the monitoring task. Unit: milliseconds.
+        /// (String) Create the timestamp of the monitoring task. Unit: milliseconds.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Monitoring task description.
+        /// (String) Monitoring task description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Additional information for the instance.
+        /// (String) Additional information for the instance.
         /// </summary>
         public readonly string ExtraInfo;
         /// <summary>
-        /// The ID of the application Group.
+        /// (String) The ID of the application Group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// The ID of the monitoring task.
+        /// (String) The ID of the monitoring task.
         /// </summary>
         public readonly string HybridMonitorSlsTaskId;
         /// <summary>
-        /// The ID of the Hybrid Monitor Sls Task.
+        /// (String) The ID of the Hybrid Monitor Sls Task.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instances where monitoring data is collected in batches.
+        /// (List) A list of instances where monitoring data is collected in batches.
         /// </summary>
         public readonly ImmutableArray<string> Instances;
         /// <summary>
-        /// The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+        /// (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
         /// </summary>
         public readonly string LogFilePath;
         /// <summary>
-        /// Local Log Monitoring and calculation method.
+        /// (String) Local Log Monitoring and calculation method.
         /// </summary>
         public readonly string LogProcess;
         /// <summary>
-        /// The sample on-premises log.
+        /// (String) The sample on-premises log.
         /// </summary>
         public readonly string LogSample;
         /// <summary>
-        /// The local log data is divided according to different matching patterns.
+        /// (String) The local log data is divided according to different matching patterns.
         /// </summary>
         public readonly string LogSplit;
         /// <summary>
-        /// The filter condition of the instance of the monitoring task.
+        /// (String) The filter condition of the instance of the monitoring task.
         /// </summary>
         public readonly string MatchExpressRelation;
         /// <summary>
@@ -90,15 +90,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHybridMonitorSlsTasksTaskMatchExpressResult> MatchExpresses;
         /// <summary>
-        /// The namespace to which the host belongs.
+        /// The name of the namespace.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The network type of the host.
+        /// (String) The network type of the host.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The configurations of the logs that are imported from Log Service.
+        /// (String) The configurations of the logs that are imported from Log Service.
         /// </summary>
         public readonly string SlsProcess;
         /// <summary>
@@ -106,17 +106,20 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHybridMonitorSlsTasksTaskSlsProcessConfigResult> SlsProcessConfigs;
         /// <summary>
-        /// The name of the metric import task.
+        /// (String) The name of the metric import task.
         /// </summary>
         public readonly string TaskName;
         /// <summary>
-        /// Monitoring Task type.
+        /// (String) Monitoring Task type.
         /// </summary>
         public readonly string TaskType;
         /// <summary>
-        /// The region where the host resides.
+        /// (String) The region where the host resides.
         /// </summary>
         public readonly string UploadRegion;
+        /// <summary>
+        /// (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+        /// </summary>
         public readonly string YarmConfig;
 
         [OutputConstructor]

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.93.0+.
+        /// &gt; **NOTE:** Available since v1.93.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.93.0+.
+        /// &gt; **NOTE:** Available since v1.93.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.93.0+.
+        /// &gt; **NOTE:** Available since v1.93.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class GetPolicyAttachmentsResult
     {
         /// <summary>
-        /// A list of Resource Manager Policy Attachment. Each element contains the following attributes:
+        /// A list of Resource Manager Policy Attachment.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPolicyAttachmentsAttachmentResult> Attachments;
         /// <summary>
@@ -207,29 +207,29 @@ namespace Pulumi.AliCloud.ResourceManager
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Resource Manager Policy Attachment IDs.
+        /// (List) A list of Resource Manager Policy Attachment IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Language;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the policy.
+        /// (String) The name of the policy.
         /// </summary>
         public readonly string? PolicyName;
         /// <summary>
-        /// The type of the policy.
+        /// (String) The type of the policy.
         /// </summary>
         public readonly string? PolicyType;
         /// <summary>
-        /// The name of the object to which the policy is attached.
+        /// (String) The name of the object to which the policy is attached.
         /// </summary>
         public readonly string? PrincipalName;
         /// <summary>
-        /// The type of the object to which the policy is attached.
+        /// (String) The type of the object to which the policy is attached.
         /// </summary>
         public readonly string? PrincipalType;
         /// <summary>
-        /// The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
+        /// (String) The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
 

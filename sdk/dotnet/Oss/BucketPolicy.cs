@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// Json-formatted authorization policies for buckets.
+        /// The bucket authorization policy as a JSON string. Use `Jsonencode` to encode a Terraform object or provide a JSON heredoc.
         /// </summary>
         [Output("policy")]
         public Output<string> Policy { get; private set; } = null!;
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// Json-formatted authorization policies for buckets.
+        /// The bucket authorization policy as a JSON string. Use `Jsonencode` to encode a Terraform object or provide a JSON heredoc.
         /// </summary>
         [Input("policy", required: true)]
         public Input<string> Policy { get; set; } = null!;
@@ -174,7 +174,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Json-formatted authorization policies for buckets.
+        /// The bucket authorization policy as a JSON string. Use `Jsonencode` to encode a Terraform object or provide a JSON heredoc.
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }

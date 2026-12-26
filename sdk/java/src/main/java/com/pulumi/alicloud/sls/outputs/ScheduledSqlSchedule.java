@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ScheduledSqlSchedule {
     /**
-     * @return Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+     * @return Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
      * 
      */
     private @Nullable String cronExpression;
@@ -51,7 +51,7 @@ public final class ScheduledSqlSchedule {
 
     private ScheduledSqlSchedule() {}
     /**
-     * @return Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+     * @return Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
      * 
      */
     public Optional<String> cronExpression() {

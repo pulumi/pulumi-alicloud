@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Ddos.Outputs
     public sealed class GetDdosBgpInstancesInstanceResult
     {
         /// <summary>
-        /// The instance's elastic defend bandwidth.
+        /// (Int) The instance's elastic defend bandwidth.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The instance's base defend bandwidth.
+        /// (Int) The instance's base defend bandwidth.
         /// </summary>
         public readonly int BaseBandwidth;
         /// <summary>
-        /// The instance's id.
+        /// (String) The instance's id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The instance's count of ip config.
+        /// (Int) The instance's count of ip config.
         /// </summary>
         public readonly int IpCount;
         /// <summary>
-        /// The instance's IP version.
+        /// (String) The instance's IP version.
         /// </summary>
         public readonly string IpType;
         /// <summary>
-        /// The instance's remark.
+        /// (String) The instance's remark.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Normal defend bandwidth of the instance. The unit is Gbps.
+        /// (Int) Normal defend bandwidth of the instance. The unit is Gbps.
         /// </summary>
         public readonly int NormalBandwidth;
         /// <summary>
-        /// The instance's region.
+        /// (String) The instance's region.
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// The instance's type.
+        /// (String) The instance's type.
         /// </summary>
         public readonly string Type;
 

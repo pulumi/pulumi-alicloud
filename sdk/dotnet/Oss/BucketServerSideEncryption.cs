@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        /// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         /// </summary>
         [Output("kmsDataEncryption")]
         public Output<string?> KmsDataEncryption { get; private set; } = null!;
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string?> KmsMasterKeyId { get; private set; } = null!;
 
         /// <summary>
-        /// The server-side encryption method. Valid Values: KMS, AES256.
+        /// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         /// </summary>
         [Output("sseAlgorithm")]
         public Output<string> SseAlgorithm { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        /// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         /// </summary>
         [Input("kmsDataEncryption")]
         public Input<string>? KmsDataEncryption { get; set; }
@@ -167,7 +167,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? KmsMasterKeyId { get; set; }
 
         /// <summary>
-        /// The server-side encryption method. Valid Values: KMS, AES256.
+        /// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         /// </summary>
         [Input("sseAlgorithm", required: true)]
         public Input<string> SseAlgorithm { get; set; } = null!;
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+        /// The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
         /// </summary>
         [Input("kmsDataEncryption")]
         public Input<string>? KmsDataEncryption { get; set; }
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? KmsMasterKeyId { get; set; }
 
         /// <summary>
-        /// The server-side encryption method. Valid Values: KMS, AES256.
+        /// The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
         /// </summary>
         [Input("sseAlgorithm")]
         public Input<string>? SseAlgorithm { get; set; }

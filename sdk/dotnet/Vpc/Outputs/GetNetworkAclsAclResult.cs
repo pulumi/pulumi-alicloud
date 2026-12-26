@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetNetworkAclsAclResult
     {
         /// <summary>
-        /// Description of network ACL information.
+        /// (String) Description of the entry direction rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkAclsAclEgressAclEntryResult> EgressAclEntries;
         /// <summary>
-        /// The ID of the Network Acl.
+        /// (String) The ID of the Network Acl.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkAclsAclIngressAclEntryResult> IngressAclEntries;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string NetworkAclId;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkAclsAclResourceResult> Resources;
         /// <summary>
-        /// The state of the network ACL.
+        /// The state of the network ACL. Valid values: `Available` and `Modifying`.
         /// </summary>
         public readonly string Status;
         /// <summary>

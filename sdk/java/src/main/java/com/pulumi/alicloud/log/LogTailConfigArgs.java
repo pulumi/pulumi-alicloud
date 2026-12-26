@@ -32,14 +32,14 @@ public final class LogTailConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The input type. Currently only two types of files and plugin are supported.
+     * The input type. Currently only two types of files and plugin are supported. Valid values: `file`, `plugin`.
      * 
      */
     @Import(name="inputType", required=true)
     private Output<String> inputType;
 
     /**
-     * @return The input type. Currently only two types of files and plugin are supported.
+     * @return The input type. Currently only two types of files and plugin are supported. Valid values: `file`, `plugin`.
      * 
      */
     public Output<String> inputType() {
@@ -92,14 +92,14 @@ public final class LogTailConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The output type. Currently, only LogService is supported.
+     * The output type. Currently, only LogService is supported. Valid values: `LogService`.
      * 
      */
     @Import(name="outputType", required=true)
     private Output<String> outputType;
 
     /**
-     * @return The output type. Currently, only LogService is supported.
+     * @return The output type. Currently, only LogService is supported. Valid values: `LogService`.
      * 
      */
     public Output<String> outputType() {
@@ -173,7 +173,7 @@ public final class LogTailConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param inputType The input type. Currently only two types of files and plugin are supported.
+         * @param inputType The input type. Currently only two types of files and plugin are supported. Valid values: `file`, `plugin`.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class LogTailConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param inputType The input type. Currently only two types of files and plugin are supported.
+         * @param inputType The input type. Currently only two types of files and plugin are supported. Valid values: `file`, `plugin`.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class LogTailConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param outputType The output type. Currently, only LogService is supported.
+         * @param outputType The output type. Currently, only LogService is supported. Valid values: `LogService`.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class LogTailConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param outputType The output type. Currently, only LogService is supported.
+         * @param outputType The output type. Currently, only LogService is supported. Valid values: `LogService`.
          * 
          * @return builder
          * 

@@ -19,14 +19,14 @@ public final class KubernetesPolicyInstanceArgs extends com.pulumi.resources.Res
     public static final KubernetesPolicyInstanceArgs Empty = new KubernetesPolicyInstanceArgs();
 
     /**
-     * Policy Governance Implementation Actions
+     * Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return Policy Governance Implementation Actions
+     * @return Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      * 
      */
     public Optional<Output<String>> action() {
@@ -122,7 +122,7 @@ public final class KubernetesPolicyInstanceArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param action Policy Governance Implementation Actions
+         * @param action Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class KubernetesPolicyInstanceArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param action Policy Governance Implementation Actions
+         * @param action Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
          * 
          * @return builder
          * 

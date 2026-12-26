@@ -15,6 +15,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetEcsInvocationsResult {
+    /**
+     * @return (String) The ID of the command.
+     * 
+     */
     private @Nullable String commandId;
     private @Nullable String contentEncoding;
     /**
@@ -23,13 +27,25 @@ public final class GetEcsInvocationsResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return A list of Ecs Invocations.
+     * 
+     */
     private List<GetEcsInvocationsInvocation> invocations;
+    /**
+     * @return (String) The overall execution state of the command.
+     * 
+     */
     private @Nullable String invokeStatus;
     private @Nullable String outputFile;
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
 
     private GetEcsInvocationsResult() {}
+    /**
+     * @return (String) The ID of the command.
+     * 
+     */
     public Optional<String> commandId() {
         return Optional.ofNullable(this.commandId);
     }
@@ -46,9 +62,17 @@ public final class GetEcsInvocationsResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return A list of Ecs Invocations.
+     * 
+     */
     public List<GetEcsInvocationsInvocation> invocations() {
         return this.invocations;
     }
+    /**
+     * @return (String) The overall execution state of the command.
+     * 
+     */
     public Optional<String> invokeStatus() {
         return Optional.ofNullable(this.invokeStatus);
     }

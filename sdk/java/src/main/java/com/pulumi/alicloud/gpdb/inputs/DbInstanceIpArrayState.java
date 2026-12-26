@@ -36,14 +36,14 @@ public final class DbInstanceIpArrayState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The default is empty. To distinguish between different attribute values, the console does not display groups with the &#39;hidden&#39; attribute.
+     * The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
      * 
      */
     @Import(name="dbInstanceIpArrayAttribute")
     private @Nullable Output<String> dbInstanceIpArrayAttribute;
 
     /**
-     * @return The default is empty. To distinguish between different attribute values, the console does not display groups with the &#39;hidden&#39; attribute.
+     * @return The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
      * 
      */
     public Optional<Output<String>> dbInstanceIpArrayAttribute() {
@@ -167,7 +167,7 @@ public final class DbInstanceIpArrayState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param dbInstanceIpArrayAttribute The default is empty. To distinguish between different attribute values, the console does not display groups with the &#39;hidden&#39; attribute.
+         * @param dbInstanceIpArrayAttribute The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class DbInstanceIpArrayState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param dbInstanceIpArrayAttribute The default is empty. To distinguish between different attribute values, the console does not display groups with the &#39;hidden&#39; attribute.
+         * @param dbInstanceIpArrayAttribute The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
          * 
          * @return builder
          * 

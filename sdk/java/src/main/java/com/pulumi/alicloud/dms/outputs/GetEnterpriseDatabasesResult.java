@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnterpriseDatabasesResult {
     /**
-     * @return A list of Database Entries. Each element contains the following attributes:
+     * @return A list of Database Entries.
      * 
      */
     private List<GetEnterpriseDatabasesDatabase> databases;
@@ -25,12 +25,12 @@ public final class GetEnterpriseDatabasesResult {
      */
     private String id;
     /**
-     * @return A list of Database IDs.
+     * @return (List) A list of Database IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The instance ID of the target database.
+     * @return (String) The instance ID of the target database.
      * 
      */
     private String instanceId;
@@ -39,7 +39,7 @@ public final class GetEnterpriseDatabasesResult {
 
     private GetEnterpriseDatabasesResult() {}
     /**
-     * @return A list of Database Entries. Each element contains the following attributes:
+     * @return A list of Database Entries.
      * 
      */
     public List<GetEnterpriseDatabasesDatabase> databases() {
@@ -53,14 +53,14 @@ public final class GetEnterpriseDatabasesResult {
         return this.id;
     }
     /**
-     * @return A list of Database IDs.
+     * @return (List) A list of Database IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The instance ID of the target database.
+     * @return (String) The instance ID of the target database.
      * 
      */
     public String instanceId() {

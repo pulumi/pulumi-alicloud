@@ -47,14 +47,14 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+     * The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     @Import(name="destCidr")
     private @Nullable Output<String> destCidr;
 
     /**
-     * @return The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+     * @return The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     public Optional<Output<String>> destCidr() {
@@ -62,14 +62,14 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The range of the destination port. Valid value: 80/80.
+     * The range of the destination port. Valid value: `80/80`.
      * 
      */
     @Import(name="destPortRange")
     private @Nullable Output<String> destPortRange;
 
     /**
-     * @return The range of the destination port. Valid value: 80/80.
+     * @return The range of the destination port. Valid value: `80/80`.
      * 
      */
     public Optional<Output<String>> destPortRange() {
@@ -77,14 +77,14 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The direction of the ACL rule. Valid values: in|out.
+     * The direction of the ACL rule. Valid values: `in` or `out`
      * 
      */
     @Import(name="direction")
     private @Nullable Output<String> direction;
 
     /**
-     * @return The direction of the ACL rule. Valid values: in|out.
+     * @return The direction of the ACL rule. Valid values: `in` or `out`
      * 
      */
     public Optional<Output<String>> direction() {
@@ -107,14 +107,14 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The policy used by the ACL rule. Valid values: accept|drop.
+     * The policy used by the ACL rule. Valid values: `accept` or `drop`
      * 
      */
     @Import(name="policy")
     private @Nullable Output<String> policy;
 
     /**
-     * @return The policy used by the ACL rule. Valid values: accept|drop.
+     * @return The policy used by the ACL rule. Valid values: `accept` or `drop`
      * 
      */
     public Optional<Output<String>> policy() {
@@ -137,14 +137,14 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+     * The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     @Import(name="sourceCidr")
     private @Nullable Output<String> sourceCidr;
 
     /**
-     * @return The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+     * @return The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
      * 
      */
     public Optional<Output<String>> sourceCidr() {
@@ -152,14 +152,14 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The range of the source port. Valid value: 80/80.
+     * The range of the source port. Valid value: `80/80`.
      * 
      */
     @Import(name="sourcePortRange")
     private @Nullable Output<String> sourcePortRange;
 
     /**
-     * @return The range of the source port. Valid value: 80/80.
+     * @return The range of the source port. Valid value: `80/80`.
      * 
      */
     public Optional<Output<String>> sourcePortRange() {
@@ -242,7 +242,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destCidr The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+         * @param destCidr The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destCidr The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+         * @param destCidr The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destPortRange The range of the destination port. Valid value: 80/80.
+         * @param destPortRange The range of the destination port. Valid value: `80/80`.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destPortRange The range of the destination port. Valid value: 80/80.
+         * @param destPortRange The range of the destination port. Valid value: `80/80`.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param direction The direction of the ACL rule. Valid values: in|out.
+         * @param direction The direction of the ACL rule. Valid values: `in` or `out`
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param direction The direction of the ACL rule. Valid values: in|out.
+         * @param direction The direction of the ACL rule. Valid values: `in` or `out`
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policy The policy used by the ACL rule. Valid values: accept|drop.
+         * @param policy The policy used by the ACL rule. Valid values: `accept` or `drop`
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policy The policy used by the ACL rule. Valid values: accept|drop.
+         * @param policy The policy used by the ACL rule. Valid values: `accept` or `drop`
          * 
          * @return builder
          * 
@@ -368,7 +368,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceCidr The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+         * @param sourceCidr The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceCidr The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+         * @param sourceCidr The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
          * 
          * @return builder
          * 
@@ -389,7 +389,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourcePortRange The range of the source port. Valid value: 80/80.
+         * @param sourcePortRange The range of the source port. Valid value: `80/80`.
          * 
          * @return builder
          * 
@@ -400,7 +400,7 @@ public final class AclRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourcePortRange The range of the source port. Valid value: 80/80.
+         * @param sourcePortRange The range of the source port. Valid value: `80/80`.
          * 
          * @return builder
          * 

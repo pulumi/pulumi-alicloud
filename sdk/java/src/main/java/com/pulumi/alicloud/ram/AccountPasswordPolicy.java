@@ -92,6 +92,7 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * For not specified values sets defaults.
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
@@ -108,126 +109,126 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ram/accountPasswordPolicy:AccountPasswordPolicy")
 public class AccountPasswordPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * Specifies if a password can expire in a hard way. Default to false.
+     * Specifies if a password can expire in a hard way. Default to `false`.
      * 
      */
     @Export(name="hardExpiry", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> hardExpiry;
 
     /**
-     * @return Specifies if a password can expire in a hard way. Default to false.
+     * @return Specifies if a password can expire in a hard way. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> hardExpiry() {
         return Codegen.optional(this.hardExpiry);
     }
     /**
-     * Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+     * Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
      * 
      */
     @Export(name="maxLoginAttempts", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> maxLoginAttempts;
 
     /**
-     * @return Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+     * @return Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
      * 
      */
     public Output<Optional<Integer>> maxLoginAttempts() {
         return Codegen.optional(this.maxLoginAttempts);
     }
     /**
-     * The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+     * The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
      * 
      */
     @Export(name="maxPasswordAge", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> maxPasswordAge;
 
     /**
-     * @return The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+     * @return The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
      * 
      */
     public Output<Optional<Integer>> maxPasswordAge() {
         return Codegen.optional(this.maxPasswordAge);
     }
     /**
-     * Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+     * Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
      * 
      */
     @Export(name="minimumPasswordLength", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> minimumPasswordLength;
 
     /**
-     * @return Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+     * @return Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
      * 
      */
     public Output<Optional<Integer>> minimumPasswordLength() {
         return Codegen.optional(this.minimumPasswordLength);
     }
     /**
-     * User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+     * User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
      * 
      */
     @Export(name="passwordReusePrevention", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> passwordReusePrevention;
 
     /**
-     * @return User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+     * @return User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
      * 
      */
     public Output<Optional<Integer>> passwordReusePrevention() {
         return Codegen.optional(this.passwordReusePrevention);
     }
     /**
-     * Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+     * Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
      * 
      */
     @Export(name="requireLowercaseCharacters", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> requireLowercaseCharacters;
 
     /**
-     * @return Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
      * 
      */
     public Output<Optional<Boolean>> requireLowercaseCharacters() {
         return Codegen.optional(this.requireLowercaseCharacters);
     }
     /**
-     * Specifies if the occurrence of a number in the password is mandatory. Default to true.
+     * Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
      * 
      */
     @Export(name="requireNumbers", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> requireNumbers;
 
     /**
-     * @return Specifies if the occurrence of a number in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
      * 
      */
     public Output<Optional<Boolean>> requireNumbers() {
         return Codegen.optional(this.requireNumbers);
     }
     /**
-     * Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+     * Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
      * 
      */
     @Export(name="requireSymbols", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> requireSymbols;
 
     /**
-     * @return Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
      * 
      */
     public Output<Optional<Boolean>> requireSymbols() {
         return Codegen.optional(this.requireSymbols);
     }
     /**
-     * Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+     * Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
      * 
      */
     @Export(name="requireUppercaseCharacters", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> requireUppercaseCharacters;
 
     /**
-     * @return Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
      * 
      */
     public Output<Optional<Boolean>> requireUppercaseCharacters() {

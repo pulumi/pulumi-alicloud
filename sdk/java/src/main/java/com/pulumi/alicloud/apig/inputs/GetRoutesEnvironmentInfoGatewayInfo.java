@@ -14,14 +14,14 @@ public final class GetRoutesEnvironmentInfoGatewayInfo extends com.pulumi.resour
     public static final GetRoutesEnvironmentInfoGatewayInfo Empty = new GetRoutesEnvironmentInfoGatewayInfo();
 
     /**
-     * The edition of the gateway instance.
+     * (String) The edition of the gateway instance.
      * 
      */
     @Import(name="gatewayEdition", required=true)
     private String gatewayEdition;
 
     /**
-     * @return The edition of the gateway instance.
+     * @return (String) The edition of the gateway instance.
      * 
      */
     public String gatewayEdition() {
@@ -29,14 +29,14 @@ public final class GetRoutesEnvironmentInfoGatewayInfo extends com.pulumi.resour
     }
 
     /**
-     * The ID of the Cloud-native API Gateway.
+     * (String) The ID of the Cloud-native API Gateway.
      * 
      */
     @Import(name="gatewayId", required=true)
     private String gatewayId;
 
     /**
-     * @return The ID of the Cloud-native API Gateway.
+     * @return (String) The ID of the Cloud-native API Gateway.
      * 
      */
     public String gatewayId() {
@@ -44,14 +44,14 @@ public final class GetRoutesEnvironmentInfoGatewayInfo extends com.pulumi.resour
     }
 
     /**
-     * The parameter name.
+     * (String) The parameter name.
      * 
      */
     @Import(name="name", required=true)
     private String name;
 
     /**
-     * @return The parameter name.
+     * @return (String) The parameter name.
      * 
      */
     public String name() {
@@ -85,7 +85,7 @@ public final class GetRoutesEnvironmentInfoGatewayInfo extends com.pulumi.resour
         }
 
         /**
-         * @param gatewayEdition The edition of the gateway instance.
+         * @param gatewayEdition (String) The edition of the gateway instance.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class GetRoutesEnvironmentInfoGatewayInfo extends com.pulumi.resour
         }
 
         /**
-         * @param gatewayId The ID of the Cloud-native API Gateway.
+         * @param gatewayId (String) The ID of the Cloud-native API Gateway.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class GetRoutesEnvironmentInfoGatewayInfo extends com.pulumi.resour
         }
 
         /**
-         * @param name The parameter name.
+         * @param name (String) The parameter name.
          * 
          * @return builder
          * 

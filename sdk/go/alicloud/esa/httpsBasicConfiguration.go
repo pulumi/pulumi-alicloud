@@ -100,57 +100,36 @@ type HttpsBasicConfiguration struct {
 	// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 	Ciphersuite pulumi.StringPtrOutput `pulumi:"ciphersuite"`
 	// Cipher suite group. Default is all cipher suites. Possible values:
-	// - all: All cipher suites.
-	// - strict: Strong cipher suites.
-	// - custom: Custom cipher suites.
 	CiphersuiteGroup pulumi.StringPtrOutput `pulumi:"ciphersuiteGroup"`
-	// ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+	// (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http2 pulumi.StringPtrOutput `pulumi:"http2"`
 	// Whether to enable HTTP3, which is enabled by default. The value can be:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http3 pulumi.StringPtrOutput `pulumi:"http3"`
 	// Whether to enable HTTPS. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Https pulumi.StringPtrOutput `pulumi:"https"`
 	// Indicates whether OCSP is enabled. Default is off. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	OcspStapling pulumi.StringPtrOutput `pulumi:"ocspStapling"`
 	// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-	// -  Match all incoming requests: value set to true
-	// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+	// - Match all incoming requests: value set to true
+	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrOutput `pulumi:"rule"`
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable pulumi.StringPtrOutput `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrOutput `pulumi:"ruleName"`
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
-	// Site ID, which can be obtained by calling the ListSites interface.
+	// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
 	// Whether to enable TLS1.0. Default is disabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls10 pulumi.StringPtrOutput `pulumi:"tls10"`
 	// Whether to enable TLS1.1. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls11 pulumi.StringPtrOutput `pulumi:"tls11"`
 	// Whether to enable TLS1.2. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls12 pulumi.StringPtrOutput `pulumi:"tls12"`
 	// Whether to enable TLS1.3. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls13 pulumi.StringPtrOutput `pulumi:"tls13"`
 }
 
@@ -190,57 +169,36 @@ type httpsBasicConfigurationState struct {
 	// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 	Ciphersuite *string `pulumi:"ciphersuite"`
 	// Cipher suite group. Default is all cipher suites. Possible values:
-	// - all: All cipher suites.
-	// - strict: Strong cipher suites.
-	// - custom: Custom cipher suites.
 	CiphersuiteGroup *string `pulumi:"ciphersuiteGroup"`
-	// ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+	// (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
 	ConfigId *int `pulumi:"configId"`
 	// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http2 *string `pulumi:"http2"`
 	// Whether to enable HTTP3, which is enabled by default. The value can be:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http3 *string `pulumi:"http3"`
 	// Whether to enable HTTPS. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Https *string `pulumi:"https"`
 	// Indicates whether OCSP is enabled. Default is off. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	OcspStapling *string `pulumi:"ocspStapling"`
 	// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-	// -  Match all incoming requests: value set to true
-	// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+	// - Match all incoming requests: value set to true
+	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule *string `pulumi:"rule"`
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName *string `pulumi:"ruleName"`
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Sequence *int `pulumi:"sequence"`
-	// Site ID, which can be obtained by calling the ListSites interface.
+	// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
 	SiteId *string `pulumi:"siteId"`
 	// Whether to enable TLS1.0. Default is disabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls10 *string `pulumi:"tls10"`
 	// Whether to enable TLS1.1. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls11 *string `pulumi:"tls11"`
 	// Whether to enable TLS1.2. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls12 *string `pulumi:"tls12"`
 	// Whether to enable TLS1.3. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls13 *string `pulumi:"tls13"`
 }
 
@@ -248,57 +206,36 @@ type HttpsBasicConfigurationState struct {
 	// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 	Ciphersuite pulumi.StringPtrInput
 	// Cipher suite group. Default is all cipher suites. Possible values:
-	// - all: All cipher suites.
-	// - strict: Strong cipher suites.
-	// - custom: Custom cipher suites.
 	CiphersuiteGroup pulumi.StringPtrInput
-	// ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+	// (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
 	ConfigId pulumi.IntPtrInput
 	// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http2 pulumi.StringPtrInput
 	// Whether to enable HTTP3, which is enabled by default. The value can be:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http3 pulumi.StringPtrInput
 	// Whether to enable HTTPS. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Https pulumi.StringPtrInput
 	// Indicates whether OCSP is enabled. Default is off. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	OcspStapling pulumi.StringPtrInput
 	// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-	// -  Match all incoming requests: value set to true
-	// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+	// - Match all incoming requests: value set to true
+	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrInput
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable pulumi.StringPtrInput
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrInput
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Sequence pulumi.IntPtrInput
-	// Site ID, which can be obtained by calling the ListSites interface.
+	// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
 	SiteId pulumi.StringPtrInput
 	// Whether to enable TLS1.0. Default is disabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls10 pulumi.StringPtrInput
 	// Whether to enable TLS1.1. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls11 pulumi.StringPtrInput
 	// Whether to enable TLS1.2. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls12 pulumi.StringPtrInput
 	// Whether to enable TLS1.3. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls13 pulumi.StringPtrInput
 }
 
@@ -316,55 +253,34 @@ type httpsBasicConfigurationArgs struct {
 	// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 	Ciphersuite *string `pulumi:"ciphersuite"`
 	// Cipher suite group. Default is all cipher suites. Possible values:
-	// - all: All cipher suites.
-	// - strict: Strong cipher suites.
-	// - custom: Custom cipher suites.
 	CiphersuiteGroup *string `pulumi:"ciphersuiteGroup"`
 	// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http2 *string `pulumi:"http2"`
 	// Whether to enable HTTP3, which is enabled by default. The value can be:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http3 *string `pulumi:"http3"`
 	// Whether to enable HTTPS. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Https *string `pulumi:"https"`
 	// Indicates whether OCSP is enabled. Default is off. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	OcspStapling *string `pulumi:"ocspStapling"`
 	// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-	// -  Match all incoming requests: value set to true
-	// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+	// - Match all incoming requests: value set to true
+	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule *string `pulumi:"rule"`
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName *string `pulumi:"ruleName"`
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Sequence *int `pulumi:"sequence"`
-	// Site ID, which can be obtained by calling the ListSites interface.
+	// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
 	SiteId string `pulumi:"siteId"`
 	// Whether to enable TLS1.0. Default is disabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls10 *string `pulumi:"tls10"`
 	// Whether to enable TLS1.1. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls11 *string `pulumi:"tls11"`
 	// Whether to enable TLS1.2. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls12 *string `pulumi:"tls12"`
 	// Whether to enable TLS1.3. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls13 *string `pulumi:"tls13"`
 }
 
@@ -373,55 +289,34 @@ type HttpsBasicConfigurationArgs struct {
 	// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 	Ciphersuite pulumi.StringPtrInput
 	// Cipher suite group. Default is all cipher suites. Possible values:
-	// - all: All cipher suites.
-	// - strict: Strong cipher suites.
-	// - custom: Custom cipher suites.
 	CiphersuiteGroup pulumi.StringPtrInput
 	// Indicates whether HTTP2 is enabled. Default is on. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http2 pulumi.StringPtrInput
 	// Whether to enable HTTP3, which is enabled by default. The value can be:
-	// - on: Enabled.
-	// - off: Disabled.
 	Http3 pulumi.StringPtrInput
 	// Whether to enable HTTPS. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Https pulumi.StringPtrInput
 	// Indicates whether OCSP is enabled. Default is off. Possible values:
-	// - on: Enabled.
-	// - off: Disabled.
 	OcspStapling pulumi.StringPtrInput
 	// Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-	// -  Match all incoming requests: value set to true
-	// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+	// - Match all incoming requests: value set to true
+	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrInput
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable pulumi.StringPtrInput
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrInput
 	// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
 	Sequence pulumi.IntPtrInput
-	// Site ID, which can be obtained by calling the ListSites interface.
+	// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
 	SiteId pulumi.StringInput
 	// Whether to enable TLS1.0. Default is disabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls10 pulumi.StringPtrInput
 	// Whether to enable TLS1.1. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls11 pulumi.StringPtrInput
 	// Whether to enable TLS1.2. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls12 pulumi.StringPtrInput
 	// Whether to enable TLS1.3. Default is enabled. Possible values:
-	// - on: Enable.
-	// - off: Disable.
 	Tls13 pulumi.StringPtrInput
 }
 
@@ -518,56 +413,43 @@ func (o HttpsBasicConfigurationOutput) Ciphersuite() pulumi.StringPtrOutput {
 }
 
 // Cipher suite group. Default is all cipher suites. Possible values:
-// - all: All cipher suites.
-// - strict: Strong cipher suites.
-// - custom: Custom cipher suites.
 func (o HttpsBasicConfigurationOutput) CiphersuiteGroup() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.CiphersuiteGroup }).(pulumi.StringPtrOutput)
 }
 
-// ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+// (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
 func (o HttpsBasicConfigurationOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
 
 // Indicates whether HTTP2 is enabled. Default is on. Possible values:
-// - on: Enabled.
-// - off: Disabled.
 func (o HttpsBasicConfigurationOutput) Http2() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Http2 }).(pulumi.StringPtrOutput)
 }
 
 // Whether to enable HTTP3, which is enabled by default. The value can be:
-// - on: Enabled.
-// - off: Disabled.
 func (o HttpsBasicConfigurationOutput) Http3() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Http3 }).(pulumi.StringPtrOutput)
 }
 
 // Whether to enable HTTPS. Default is enabled. Possible values:
-// - on: Enable.
-// - off: Disable.
 func (o HttpsBasicConfigurationOutput) Https() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Https }).(pulumi.StringPtrOutput)
 }
 
 // Indicates whether OCSP is enabled. Default is off. Possible values:
-// - on: Enabled.
-// - off: Disabled.
 func (o HttpsBasicConfigurationOutput) OcspStapling() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.OcspStapling }).(pulumi.StringPtrOutput)
 }
 
 // Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-// -  Match all incoming requests: value set to true
-// -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+// - Match all incoming requests: value set to true
+// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 func (o HttpsBasicConfigurationOutput) Rule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Rule }).(pulumi.StringPtrOutput)
 }
 
 // Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-// - on: open.
-// - off: close.
 func (o HttpsBasicConfigurationOutput) RuleEnable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.RuleEnable }).(pulumi.StringPtrOutput)
 }
@@ -582,35 +464,27 @@ func (o HttpsBasicConfigurationOutput) Sequence() pulumi.IntOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.IntOutput { return v.Sequence }).(pulumi.IntOutput)
 }
 
-// Site ID, which can be obtained by calling the ListSites interface.
+// Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
 func (o HttpsBasicConfigurationOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
 // Whether to enable TLS1.0. Default is disabled. Possible values:
-// - on: Enable.
-// - off: Disable.
 func (o HttpsBasicConfigurationOutput) Tls10() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Tls10 }).(pulumi.StringPtrOutput)
 }
 
 // Whether to enable TLS1.1. Default is enabled. Possible values:
-// - on: Enable.
-// - off: Disable.
 func (o HttpsBasicConfigurationOutput) Tls11() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Tls11 }).(pulumi.StringPtrOutput)
 }
 
 // Whether to enable TLS1.2. Default is enabled. Possible values:
-// - on: Enable.
-// - off: Disable.
 func (o HttpsBasicConfigurationOutput) Tls12() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Tls12 }).(pulumi.StringPtrOutput)
 }
 
 // Whether to enable TLS1.3. Default is enabled. Possible values:
-// - on: Enable.
-// - off: Disable.
 func (o HttpsBasicConfigurationOutput) Tls13() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpsBasicConfiguration) pulumi.StringPtrOutput { return v.Tls13 }).(pulumi.StringPtrOutput)
 }

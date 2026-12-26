@@ -18,12 +18,19 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
+ * import * as random from "@pulumi/random";
  *
- * const example = new alicloud.cms.MonitorGroup("example", {monitorGroupName: "tf-example-accmonitorgroup"});
- * const default2 = new alicloud.cms.MonitorGroup("default2", {
- *     contactGroups: ["your_contact_groups"],
- *     resourceGroupId: "your_resource_group_id",
- *     resourceGroupName: "resource_group_name",
+ * const example = new random.index.Id("example", {byteLength: 4});
+ * const exampleMonitorGroup = new alicloud.cms.MonitorGroup("example", {monitorGroupName: `tf-example-monitor-${example.hex}`});
+ * const exampleResourceGroup = new alicloud.resourcemanager.ResourceGroup("example", {
+ *     resourceGroupName: `tf-example-cms-${example.hex}`,
+ *     displayName: `CMS example ${example.hex}`,
+ * });
+ * const exampleAlarmContactGroup = new alicloud.cms.AlarmContactGroup("example", {alarmContactGroupName: `tf-example-cms-${example.hex}`});
+ * const resourceGroup = new alicloud.cms.MonitorGroup("resource_group", {
+ *     contactGroups: [exampleAlarmContactGroup.id],
+ *     resourceGroupId: exampleResourceGroup.id,
+ *     resourceGroupName: exampleResourceGroup.resourceGroupName,
  *     tags: {
  *         Created: "TF",
  *         For: "Acceptance-example",
@@ -81,7 +88,7 @@ export class MonitorGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The alert group to which alert notifications will be sent.
+     * A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
      */
     declare public readonly contactGroups: pulumi.Output<string[] | undefined>;
     /**
@@ -137,7 +144,7 @@ export class MonitorGroup extends pulumi.CustomResource {
  */
 export interface MonitorGroupState {
     /**
-     * The alert group to which alert notifications will be sent.
+     * A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
      */
     contactGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -163,7 +170,7 @@ export interface MonitorGroupState {
  */
 export interface MonitorGroupArgs {
     /**
-     * The alert group to which alert notifications will be sent.
+     * A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
      */
     contactGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

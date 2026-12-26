@@ -97,11 +97,21 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
     /**
      * Commodity code
      * 
+     * Domestic station (China) values:
+     * 
      * ons_rmqsub_public_cn: Package year and month instance
      * 
      * ons_rmqpost_public_cn: Pay-As-You-Go instance
      * 
-     * Next: Serverless instances
+     * ons_rmqsrvlesspost_public_cn: Serverless instance
+     * 
+     * International station values:
+     * 
+     * ons_rmqsub_public_intl: Package year and month instance
+     * 
+     * ons_rmqpost_public_intl: Pay-As-You-Go instance
+     * 
+     * ons_rmqsrvlesspost_public_intl: Serverless instance. Valid values: `onsRmqsubPublicCn`, `onsRmqpostPublicCn`, `onsRmqsrvlesspostPublicCn`, `onsRmqsubPublicIntl`, `onsRmqpostPublicIntl`, `onsRmqsrvlesspostPublicIntl`.
      * 
      */
     @Import(name="commodityCode")
@@ -110,11 +120,21 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
     /**
      * @return Commodity code
      * 
+     * Domestic station (China) values:
+     * 
      * ons_rmqsub_public_cn: Package year and month instance
      * 
      * ons_rmqpost_public_cn: Pay-As-You-Go instance
      * 
-     * Next: Serverless instances
+     * ons_rmqsrvlesspost_public_cn: Serverless instance
+     * 
+     * International station values:
+     * 
+     * ons_rmqsub_public_intl: Package year and month instance
+     * 
+     * ons_rmqpost_public_intl: Pay-As-You-Go instance
+     * 
+     * ons_rmqsrvlesspost_public_intl: Serverless instance. Valid values: `onsRmqsubPublicCn`, `onsRmqpostPublicCn`, `onsRmqsrvlesspostPublicCn`, `onsRmqsubPublicIntl`, `onsRmqpostPublicIntl`, `onsRmqsrvlesspostPublicIntl`.
      * 
      */
     public Optional<Output<String>> commodityCode() {
@@ -170,8 +190,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * The payment type for the instance. Alibaba Cloud Message Queue RocketMQ version supports two types of payment:
      * 
      * The parameter values are as follows:
-     * - PayAsYouGo: Pay-as-you-go, a post-payment model where you pay after usage.
-     * - Subscription: Subscription-based, a pre-payment model where you pay before usage.
+     * - `PayAsYouGo`: Pay-as-you-go, a post-payment model where you pay after usage.
+     * - `Subscription`: Subscription-based, a pre-payment model where you pay before usage.
      * 
      * For more information, please refer to [Billing Methods](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/overview-2).
      * 
@@ -183,8 +203,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * @return The payment type for the instance. Alibaba Cloud Message Queue RocketMQ version supports two types of payment:
      * 
      * The parameter values are as follows:
-     * - PayAsYouGo: Pay-as-you-go, a post-payment model where you pay after usage.
-     * - Subscription: Subscription-based, a pre-payment model where you pay before usage.
+     * - `PayAsYouGo`: Pay-as-you-go, a post-payment model where you pay after usage.
+     * - `Subscription`: Subscription-based, a pre-payment model where you pay before usage.
      * 
      * For more information, please refer to [Billing Methods](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/overview-2).
      * 
@@ -220,8 +240,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * The minimum periodic unit for the duration of purchase.
      * 
      * The parameter values are as follows:
-     * - Month: Purchase on a monthly basis
-     * - Year: Purchase on an annual basis
+     * - `Month`: Purchase on a monthly basis
+     * - `Year`: Purchase on an annual basis
      * 
      */
     @Import(name="periodUnit")
@@ -231,8 +251,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * @return The minimum periodic unit for the duration of purchase.
      * 
      * The parameter values are as follows:
-     * - Month: Purchase on a monthly basis
-     * - Year: Purchase on an annual basis
+     * - `Month`: Purchase on a monthly basis
+     * - `Year`: Purchase on an annual basis
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -288,9 +308,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * The primary series encoding for the instance. For specific differences between the primary series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - standard: Standard Edition
-     * - ultimate: Platinum Edition
-     * - professional: Professional Edition
      * 
      */
     @Import(name="seriesCode", required=true)
@@ -300,9 +317,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * @return The primary series encoding for the instance. For specific differences between the primary series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - standard: Standard Edition
-     * - ultimate: Platinum Edition
-     * - professional: Professional Edition
      * 
      */
     public Output<String> seriesCode() {
@@ -343,11 +357,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * The sub-series encoding for the instance. For specific differences between the sub-series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - cluster_ha: Cluster High Availability Edition
-     * - single_node: Single Node Testing Edition
-     * - serverless：Serverless instance
-     *   **NOTE:** From version 1.245.0, `subSeriesCode` can be set to `serverless`.
-     *   When selecting the primary series as ultimate (Platinum Edition), the sub-series can only be chosen as clusterHa (Cluster High Availability Edition).
      * 
      */
     @Import(name="subSeriesCode", required=true)
@@ -357,11 +366,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
      * @return The sub-series encoding for the instance. For specific differences between the sub-series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
      * 
      * The parameter values are as follows:
-     * - cluster_ha: Cluster High Availability Edition
-     * - single_node: Single Node Testing Edition
-     * - serverless：Serverless instance
-     *   **NOTE:** From version 1.245.0, `subSeriesCode` can be set to `serverless`.
-     *   When selecting the primary series as ultimate (Platinum Edition), the sub-series can only be chosen as clusterHa (Cluster High Availability Edition).
      * 
      */
     public Output<String> subSeriesCode() {
@@ -522,11 +526,21 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
         /**
          * @param commodityCode Commodity code
          * 
+         * Domestic station (China) values:
+         * 
          * ons_rmqsub_public_cn: Package year and month instance
          * 
          * ons_rmqpost_public_cn: Pay-As-You-Go instance
          * 
-         * Next: Serverless instances
+         * ons_rmqsrvlesspost_public_cn: Serverless instance
+         * 
+         * International station values:
+         * 
+         * ons_rmqsub_public_intl: Package year and month instance
+         * 
+         * ons_rmqpost_public_intl: Pay-As-You-Go instance
+         * 
+         * ons_rmqsrvlesspost_public_intl: Serverless instance. Valid values: `onsRmqsubPublicCn`, `onsRmqpostPublicCn`, `onsRmqsrvlesspostPublicCn`, `onsRmqsubPublicIntl`, `onsRmqpostPublicIntl`, `onsRmqsrvlesspostPublicIntl`.
          * 
          * @return builder
          * 
@@ -539,11 +553,21 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
         /**
          * @param commodityCode Commodity code
          * 
+         * Domestic station (China) values:
+         * 
          * ons_rmqsub_public_cn: Package year and month instance
          * 
          * ons_rmqpost_public_cn: Pay-As-You-Go instance
          * 
-         * Next: Serverless instances
+         * ons_rmqsrvlesspost_public_cn: Serverless instance
+         * 
+         * International station values:
+         * 
+         * ons_rmqsub_public_intl: Package year and month instance
+         * 
+         * ons_rmqpost_public_intl: Pay-As-You-Go instance
+         * 
+         * ons_rmqsrvlesspost_public_intl: Serverless instance. Valid values: `onsRmqsubPublicCn`, `onsRmqpostPublicCn`, `onsRmqsrvlesspostPublicCn`, `onsRmqsubPublicIntl`, `onsRmqpostPublicIntl`, `onsRmqsrvlesspostPublicIntl`.
          * 
          * @return builder
          * 
@@ -629,8 +653,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param paymentType The payment type for the instance. Alibaba Cloud Message Queue RocketMQ version supports two types of payment:
          * 
          * The parameter values are as follows:
-         * - PayAsYouGo: Pay-as-you-go, a post-payment model where you pay after usage.
-         * - Subscription: Subscription-based, a pre-payment model where you pay before usage.
+         * - `PayAsYouGo`: Pay-as-you-go, a post-payment model where you pay after usage.
+         * - `Subscription`: Subscription-based, a pre-payment model where you pay before usage.
          * 
          * For more information, please refer to [Billing Methods](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/overview-2).
          * 
@@ -646,8 +670,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param paymentType The payment type for the instance. Alibaba Cloud Message Queue RocketMQ version supports two types of payment:
          * 
          * The parameter values are as follows:
-         * - PayAsYouGo: Pay-as-you-go, a post-payment model where you pay after usage.
-         * - Subscription: Subscription-based, a pre-payment model where you pay before usage.
+         * - `PayAsYouGo`: Pay-as-you-go, a post-payment model where you pay after usage.
+         * - `Subscription`: Subscription-based, a pre-payment model where you pay before usage.
          * 
          * For more information, please refer to [Billing Methods](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/overview-2).
          * 
@@ -691,8 +715,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param periodUnit The minimum periodic unit for the duration of purchase.
          * 
          * The parameter values are as follows:
-         * - Month: Purchase on a monthly basis
-         * - Year: Purchase on an annual basis
+         * - `Month`: Purchase on a monthly basis
+         * - `Year`: Purchase on an annual basis
          * 
          * @return builder
          * 
@@ -706,8 +730,8 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param periodUnit The minimum periodic unit for the duration of purchase.
          * 
          * The parameter values are as follows:
-         * - Month: Purchase on a monthly basis
-         * - Year: Purchase on an annual basis
+         * - `Month`: Purchase on a monthly basis
+         * - `Year`: Purchase on an annual basis
          * 
          * @return builder
          * 
@@ -783,9 +807,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param seriesCode The primary series encoding for the instance. For specific differences between the primary series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
          * 
          * The parameter values are as follows:
-         * - standard: Standard Edition
-         * - ultimate: Platinum Edition
-         * - professional: Professional Edition
          * 
          * @return builder
          * 
@@ -799,9 +820,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param seriesCode The primary series encoding for the instance. For specific differences between the primary series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
          * 
          * The parameter values are as follows:
-         * - standard: Standard Edition
-         * - ultimate: Platinum Edition
-         * - professional: Professional Edition
          * 
          * @return builder
          * 
@@ -856,11 +874,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param subSeriesCode The sub-series encoding for the instance. For specific differences between the sub-series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
          * 
          * The parameter values are as follows:
-         * - cluster_ha: Cluster High Availability Edition
-         * - single_node: Single Node Testing Edition
-         * - serverless：Serverless instance
-         *   **NOTE:** From version 1.245.0, `subSeriesCode` can be set to `serverless`.
-         *   When selecting the primary series as ultimate (Platinum Edition), the sub-series can only be chosen as clusterHa (Cluster High Availability Edition).
          * 
          * @return builder
          * 
@@ -874,11 +887,6 @@ public final class RocketMQInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param subSeriesCode The sub-series encoding for the instance. For specific differences between the sub-series, please refer to [Product Selection](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-selection).
          * 
          * The parameter values are as follows:
-         * - cluster_ha: Cluster High Availability Edition
-         * - single_node: Single Node Testing Edition
-         * - serverless：Serverless instance
-         *   **NOTE:** From version 1.245.0, `subSeriesCode` can be set to `serverless`.
-         *   When selecting the primary series as ultimate (Platinum Edition), the sub-series can only be chosen as clusterHa (Cluster High Availability Edition).
          * 
          * @return builder
          * 

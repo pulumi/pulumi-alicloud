@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly string? AllocationId;
         /// <summary>
-        /// The ID of the elastic network interface (ENI).
+        /// (String) The ID of the elastic network interface (ENI).
         /// </summary>
         public readonly string? EniId;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly string? PrivateIpv4Address;
         /// <summary>
-        /// The public IPv4 address of the NLB instance.
+        /// (String) The public IPv4 address of the NLB instance.
         /// </summary>
         public readonly string? PublicIpv4Address;
         /// <summary>
-        /// Zone Status
+        /// (String) Zone Status
         /// </summary>
         public readonly string? Status;
         /// <summary>

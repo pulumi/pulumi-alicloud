@@ -60,7 +60,7 @@ class GetDefenseRulesResult:
     @pulumi.getter(name="defenseType")
     def defense_type(self) -> Optional[_builtins.str]:
         """
-        The protection rule type.
+        (String) The protection rule type.
         """
         return pulumi.get(self, "defense_type")
 
@@ -81,7 +81,7 @@ class GetDefenseRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Defense Rule IDs.
+        (List) A list of Defense Rule IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -104,7 +104,7 @@ class GetDefenseRulesResult:
     @pulumi.getter(name="ruleType")
     def rule_type(self) -> Optional[_builtins.str]:
         """
-        The type of the rule.
+        (String) The type of the rule.
         """
         return pulumi.get(self, "rule_type")
 
@@ -112,7 +112,7 @@ class GetDefenseRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetDefenseRulesRuleResult']:
         """
-        A list of Defense Rule Entries. Each element contains the following attributes:
+        A list of Defense Rule Entries.
         """
         return pulumi.get(self, "rules")
 

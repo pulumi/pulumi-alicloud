@@ -31,6 +31,8 @@ import * as utilities from "../utilities";
  *
  * For information about acl and how to use it, see [Configure an access control list](https://www.alibabacloud.com/help/doc-detail/70015.htm).
  *
+ * > **NOTE:** Available since v1.20.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -44,13 +46,6 @@ import * as utilities from "../utilities";
  * ```
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
- *
- * ## Entry Block
- *
- * The entry mapping supports the following:
- *
- * * `entry` - (Optional, Computed) The CIDR blocks.
- * * `comment` - (Optional, Computed) The comment of the entry.
  *
  * ## Import
  *
@@ -100,13 +95,15 @@ export class Acl extends pulumi.CustomResource {
     }
 
     /**
-     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** "Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.",
+     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+     *
+     * > **NOTE:** "Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.",
      *
      * @deprecated Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.
      */
     declare public readonly entryLists: pulumi.Output<outputs.slb.AclEntryList[]>;
     /**
-     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default ip_version: "ipv4".
+     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default `ipVersion`: "ipv4". Valid values: `ipv4`, `ipv6`.
      */
     declare public readonly ipVersion: pulumi.Output<string | undefined>;
     /**
@@ -158,13 +155,15 @@ export class Acl extends pulumi.CustomResource {
  */
 export interface AclState {
     /**
-     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** "Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.",
+     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+     *
+     * > **NOTE:** "Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.",
      *
      * @deprecated Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.
      */
     entryLists?: pulumi.Input<pulumi.Input<inputs.slb.AclEntryList>[] | undefined>;
     /**
-     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default ip_version: "ipv4".
+     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default `ipVersion`: "ipv4". Valid values: `ipv4`, `ipv6`.
      */
     ipVersion?: pulumi.Input<string | undefined>;
     /**
@@ -186,13 +185,15 @@ export interface AclState {
  */
 export interface AclArgs {
     /**
-     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** "Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.",
+     * A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. See `entryList` below.
+     *
+     * > **NOTE:** "Field `entryList` has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.AclEntryAttachment`.",
      *
      * @deprecated Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.
      */
     entryLists?: pulumi.Input<pulumi.Input<inputs.slb.AclEntryList>[] | undefined>;
     /**
-     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default ip_version: "ipv4".
+     * The IP Version of access control list is the type of its entry (IP addresses or CIDR blocks). It values ipv4/ipv6. Our plugin provides a default `ipVersion`: "ipv4". Valid values: `ipv4`, `ipv6`.
      */
     ipVersion?: pulumi.Input<string | undefined>;
     /**

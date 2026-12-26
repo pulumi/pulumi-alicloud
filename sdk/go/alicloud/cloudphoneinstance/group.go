@@ -110,7 +110,9 @@ type Group struct {
 	AutoPay pulumi.BoolPtrOutput `pulumi:"autoPay"`
 	// Whether to enable automatic renewal. The default is false.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// The billing type.
+	// The billing type. Supported values:
+	// - `PostPaid`: Pay-as-you-go.
+	// - `PrePaid`: Subscription.
 	ChargeType pulumi.StringPtrOutput `pulumi:"chargeType"`
 	// Whether to enable GPU acceleration. The default value is false.
 	// - true: On.
@@ -124,7 +126,7 @@ type Group struct {
 	//
 	// > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
 	InstanceGroupName pulumi.StringPtrOutput `pulumi:"instanceGroupName"`
-	// Instance group specifications.
+	// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
 	InstanceGroupSpec pulumi.StringOutput `pulumi:"instanceGroupSpec"`
 	// The number of instances in the instance group. The maximum value is 100.
 	NumberOfInstances pulumi.IntPtrOutput `pulumi:"numberOfInstances"`
@@ -134,11 +136,14 @@ type Group struct {
 	OfficeSiteId pulumi.StringPtrOutput `pulumi:"officeSiteId"`
 	// The duration of the resource purchase. The unit is specified by PeriodUnit.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The unit of time for purchasing resources.
+	// The unit of time for purchasing resources. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
+	// - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
 	// The policy ID. You can query the list of policies by calling ListPolicyGroups.
 	PolicyGroupId pulumi.StringPtrOutput `pulumi:"policyGroupId"`
-	// Instance group status
+	// (String) Instance group status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The vSwitch ID.
 	VswitchId pulumi.StringPtrOutput `pulumi:"vswitchId"`
@@ -186,7 +191,9 @@ type groupState struct {
 	AutoPay *bool `pulumi:"autoPay"`
 	// Whether to enable automatic renewal. The default is false.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The billing type.
+	// The billing type. Supported values:
+	// - `PostPaid`: Pay-as-you-go.
+	// - `PrePaid`: Subscription.
 	ChargeType *string `pulumi:"chargeType"`
 	// Whether to enable GPU acceleration. The default value is false.
 	// - true: On.
@@ -200,7 +207,7 @@ type groupState struct {
 	//
 	// > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
 	InstanceGroupName *string `pulumi:"instanceGroupName"`
-	// Instance group specifications.
+	// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
 	InstanceGroupSpec *string `pulumi:"instanceGroupSpec"`
 	// The number of instances in the instance group. The maximum value is 100.
 	NumberOfInstances *int `pulumi:"numberOfInstances"`
@@ -210,11 +217,14 @@ type groupState struct {
 	OfficeSiteId *string `pulumi:"officeSiteId"`
 	// The duration of the resource purchase. The unit is specified by PeriodUnit.
 	Period *int `pulumi:"period"`
-	// The unit of time for purchasing resources.
+	// The unit of time for purchasing resources. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
+	// - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The policy ID. You can query the list of policies by calling ListPolicyGroups.
 	PolicyGroupId *string `pulumi:"policyGroupId"`
-	// Instance group status
+	// (String) Instance group status
 	Status *string `pulumi:"status"`
 	// The vSwitch ID.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -227,7 +237,9 @@ type GroupState struct {
 	AutoPay pulumi.BoolPtrInput
 	// Whether to enable automatic renewal. The default is false.
 	AutoRenew pulumi.BoolPtrInput
-	// The billing type.
+	// The billing type. Supported values:
+	// - `PostPaid`: Pay-as-you-go.
+	// - `PrePaid`: Subscription.
 	ChargeType pulumi.StringPtrInput
 	// Whether to enable GPU acceleration. The default value is false.
 	// - true: On.
@@ -241,7 +253,7 @@ type GroupState struct {
 	//
 	// > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
 	InstanceGroupName pulumi.StringPtrInput
-	// Instance group specifications.
+	// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
 	InstanceGroupSpec pulumi.StringPtrInput
 	// The number of instances in the instance group. The maximum value is 100.
 	NumberOfInstances pulumi.IntPtrInput
@@ -251,11 +263,14 @@ type GroupState struct {
 	OfficeSiteId pulumi.StringPtrInput
 	// The duration of the resource purchase. The unit is specified by PeriodUnit.
 	Period pulumi.IntPtrInput
-	// The unit of time for purchasing resources.
+	// The unit of time for purchasing resources. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
+	// - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
 	PeriodUnit pulumi.StringPtrInput
 	// The policy ID. You can query the list of policies by calling ListPolicyGroups.
 	PolicyGroupId pulumi.StringPtrInput
-	// Instance group status
+	// (String) Instance group status
 	Status pulumi.StringPtrInput
 	// The vSwitch ID.
 	VswitchId pulumi.StringPtrInput
@@ -278,7 +293,9 @@ type groupArgs struct {
 	AutoPay *bool `pulumi:"autoPay"`
 	// Whether to enable automatic renewal. The default is false.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The billing type.
+	// The billing type. Supported values:
+	// - `PostPaid`: Pay-as-you-go.
+	// - `PrePaid`: Subscription.
 	ChargeType *string `pulumi:"chargeType"`
 	// Whether to enable GPU acceleration. The default value is false.
 	// - true: On.
@@ -292,7 +309,7 @@ type groupArgs struct {
 	//
 	// > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
 	InstanceGroupName *string `pulumi:"instanceGroupName"`
-	// Instance group specifications.
+	// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
 	InstanceGroupSpec string `pulumi:"instanceGroupSpec"`
 	// The number of instances in the instance group. The maximum value is 100.
 	NumberOfInstances *int `pulumi:"numberOfInstances"`
@@ -302,7 +319,10 @@ type groupArgs struct {
 	OfficeSiteId *string `pulumi:"officeSiteId"`
 	// The duration of the resource purchase. The unit is specified by PeriodUnit.
 	Period *int `pulumi:"period"`
-	// The unit of time for purchasing resources.
+	// The unit of time for purchasing resources. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
+	// - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The policy ID. You can query the list of policies by calling ListPolicyGroups.
 	PolicyGroupId *string `pulumi:"policyGroupId"`
@@ -318,7 +338,9 @@ type GroupArgs struct {
 	AutoPay pulumi.BoolPtrInput
 	// Whether to enable automatic renewal. The default is false.
 	AutoRenew pulumi.BoolPtrInput
-	// The billing type.
+	// The billing type. Supported values:
+	// - `PostPaid`: Pay-as-you-go.
+	// - `PrePaid`: Subscription.
 	ChargeType pulumi.StringPtrInput
 	// Whether to enable GPU acceleration. The default value is false.
 	// - true: On.
@@ -332,7 +354,7 @@ type GroupArgs struct {
 	//
 	// > **NOTE:** - The instance group name must be no more than 30 characters in length. Start with an uppercase/lowercase letter or Chinese. It cannot start with http:// or https://. Only Chinese, English, numbers, half-width colons (:), underscores (_), periods (.), or hyphens (-) are supported.
 	InstanceGroupName pulumi.StringPtrInput
-	// Instance group specifications.
+	// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
 	InstanceGroupSpec pulumi.StringInput
 	// The number of instances in the instance group. The maximum value is 100.
 	NumberOfInstances pulumi.IntPtrInput
@@ -342,7 +364,10 @@ type GroupArgs struct {
 	OfficeSiteId pulumi.StringPtrInput
 	// The duration of the resource purchase. The unit is specified by PeriodUnit.
 	Period pulumi.IntPtrInput
-	// The unit of time for purchasing resources.
+	// The unit of time for purchasing resources. Supported values:
+	// - `Month`: Month.
+	// - `Year`: Year.
+	// - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
 	PeriodUnit pulumi.StringPtrInput
 	// The policy ID. You can query the list of policies by calling ListPolicyGroups.
 	PolicyGroupId pulumi.StringPtrInput
@@ -452,7 +477,9 @@ func (o GroupOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// The billing type.
+// The billing type. Supported values:
+// - `PostPaid`: Pay-as-you-go.
+// - `PrePaid`: Subscription.
 func (o GroupOutput) ChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.ChargeType }).(pulumi.StringPtrOutput)
 }
@@ -478,7 +505,7 @@ func (o GroupOutput) InstanceGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.InstanceGroupName }).(pulumi.StringPtrOutput)
 }
 
-// Instance group specifications.
+// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
 func (o GroupOutput) InstanceGroupSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.InstanceGroupSpec }).(pulumi.StringOutput)
 }
@@ -500,7 +527,10 @@ func (o GroupOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The unit of time for purchasing resources.
+// The unit of time for purchasing resources. Supported values:
+// - `Month`: Month.
+// - `Year`: Year.
+// - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
 func (o GroupOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
@@ -510,7 +540,7 @@ func (o GroupOutput) PolicyGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.PolicyGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Instance group status
+// (String) Instance group status
 func (o GroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

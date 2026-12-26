@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionCustomDnsDnsOptionResult
     {
         /// <summary>
-        /// Configuration Item Name.
+        /// (String) Configuration Item Name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Configuration Item Value.
+        /// (String) Configuration Item Value.
         /// </summary>
         public readonly string Value;
 

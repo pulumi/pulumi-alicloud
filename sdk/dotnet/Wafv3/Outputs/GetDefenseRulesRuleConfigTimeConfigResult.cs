@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleConfigTimeConfigTimePeriodResult> TimePeriods;
         /// <summary>
-        /// The effective period of the rule.
+        /// (String) The effective period of the rule.
         /// </summary>
         public readonly string TimeScope;
         /// <summary>
-        /// The time zone in which the rule is effective.
+        /// (Int) The time zone in which the rule is effective.
         /// </summary>
         public readonly int TimeZone;
         /// <summary>

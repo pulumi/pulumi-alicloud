@@ -19,6 +19,7 @@ __all__ = [
     'ServiceEventRuleMatchRule',
     'ServiceQueueDlqPolicy',
     'ServiceSubscriptionDlqPolicy',
+    'ServiceSubscriptionDmAttributes',
     'GetServiceQueuesQueueResult',
     'GetServiceSubscriptionsSubscriptionResult',
     'GetServiceTopicsTopicResult',
@@ -98,11 +99,6 @@ class ServiceEventRuleMatchRule(dict):
                  name: Optional[_builtins.str] = None,
                  prefix: Optional[_builtins.str] = None,
                  suffix: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str match_state: Match state. valid values: `true`, `false`.
-        :param _builtins.str prefix: Prefix matching rule.
-        :param _builtins.str suffix: Suffix matching rule.
-        """
         if match_state is not None:
             pulumi.set(__self__, "match_state", match_state)
         if name is not None:
@@ -115,9 +111,6 @@ class ServiceEventRuleMatchRule(dict):
     @_builtins.property
     @pulumi.getter(name="matchState")
     def match_state(self) -> Optional[_builtins.str]:
-        """
-        Match state. valid values: `true`, `false`.
-        """
         return pulumi.get(self, "match_state")
 
     @_builtins.property
@@ -128,17 +121,11 @@ class ServiceEventRuleMatchRule(dict):
     @_builtins.property
     @pulumi.getter
     def prefix(self) -> Optional[_builtins.str]:
-        """
-        Prefix matching rule.
-        """
         return pulumi.get(self, "prefix")
 
     @_builtins.property
     @pulumi.getter
     def suffix(self) -> Optional[_builtins.str]:
-        """
-        Suffix matching rule.
-        """
         return pulumi.get(self, "suffix")
 
 
@@ -253,6 +240,54 @@ class ServiceSubscriptionDlqPolicy(dict):
 
 
 @pulumi.output_type
+class ServiceSubscriptionDmAttributes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accountName":
+            suggest = "account_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ServiceSubscriptionDmAttributes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ServiceSubscriptionDmAttributes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ServiceSubscriptionDmAttributes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 account_name: Optional[_builtins.str] = None,
+                 subject: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str account_name: ) The sender address configured in Direct Mail, for example `notify@example.com`.
+        :param _builtins.str subject: ) The email subject.
+        """
+        if account_name is not None:
+            pulumi.set(__self__, "account_name", account_name)
+        if subject is not None:
+            pulumi.set(__self__, "subject", subject)
+
+    @_builtins.property
+    @pulumi.getter(name="accountName")
+    def account_name(self) -> Optional[_builtins.str]:
+        """
+        ) The sender address configured in Direct Mail, for example `notify@example.com`.
+        """
+        return pulumi.get(self, "account_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def subject(self) -> Optional[_builtins.str]:
+        """
+        ) The email subject.
+        """
+        return pulumi.get(self, "subject")
+
+
+@pulumi.output_type
 class GetServiceQueuesQueueResult(dict):
     def __init__(__self__, *,
                  active_messages: _builtins.int,
@@ -271,21 +306,21 @@ class GetServiceQueuesQueueResult(dict):
                  queue_url: _builtins.str,
                  visibility_timeout: _builtins.int):
         """
-        :param _builtins.int active_messages: The total number of messages that are in the Active state in the queue. The value is an approximate number.
-        :param _builtins.int create_time: The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
-        :param _builtins.int delay_messages: The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
-        :param _builtins.int delay_seconds: The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
-        :param _builtins.str id: The ID of the Queue. Its value is same as Queue Name.
-        :param _builtins.int inactive_messages: The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
-        :param _builtins.int last_modify_time: The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
-        :param _builtins.bool logging_enabled: Indicates whether the log management feature is enabled for the queue.
-        :param _builtins.int maximum_message_size: The maximum size of a message body that can be sent to the queue. Unit: bytes.
-        :param _builtins.int message_retention_period: The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
-        :param _builtins.int polling_wait_seconds: The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
-        :param _builtins.str queue_internal_url: The internal url of the queue.
+        :param _builtins.int active_messages: (Int) The total number of messages that are in the Active state in the queue. The value is an approximate number.
+        :param _builtins.int create_time: (Int) The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        :param _builtins.int delay_messages: (Int) The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
+        :param _builtins.int delay_seconds: (Int) The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
+        :param _builtins.str id: (String) The ID of the Queue. Its value is same as Queue Name.
+        :param _builtins.int inactive_messages: (Int) The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
+        :param _builtins.int last_modify_time: (Int) The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        :param _builtins.bool logging_enabled: (Bool) Indicates whether the log management feature is enabled for the queue.
+        :param _builtins.int maximum_message_size: (Int) The maximum size of a message body that can be sent to the queue. Unit: bytes.
+        :param _builtins.int message_retention_period: (Int) The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
+        :param _builtins.int polling_wait_seconds: (Int) The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
+        :param _builtins.str queue_internal_url: (String) The internal url of the queue.
         :param _builtins.str queue_name: The name of the queue.
-        :param _builtins.str queue_url: The url of the queue.
-        :param _builtins.int visibility_timeout: The invisibility period for which the received message remains the Inactive state. Unit: seconds.
+        :param _builtins.str queue_url: (String) The url of the queue.
+        :param _builtins.int visibility_timeout: (Int) The invisibility period for which the received message remains the Inactive state. Unit: seconds.
         """
         pulumi.set(__self__, "active_messages", active_messages)
         pulumi.set(__self__, "create_time", create_time)
@@ -307,7 +342,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="activeMessages")
     def active_messages(self) -> _builtins.int:
         """
-        The total number of messages that are in the Active state in the queue. The value is an approximate number.
+        (Int) The total number of messages that are in the Active state in the queue. The value is an approximate number.
         """
         return pulumi.get(self, "active_messages")
 
@@ -315,7 +350,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        (Int) The time when the queue was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -323,7 +358,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="delayMessages")
     def delay_messages(self) -> _builtins.int:
         """
-        The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
+        (Int) The total number of the messages that are in the Delayed state in the queue. The value is an approximate number.
         """
         return pulumi.get(self, "delay_messages")
 
@@ -331,7 +366,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="delaySeconds")
     def delay_seconds(self) -> _builtins.int:
         """
-        The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
+        (Int) The delay period after which all messages that are sent to the queue can be consumed. Unit: seconds.
         """
         return pulumi.get(self, "delay_seconds")
 
@@ -339,7 +374,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Queue. Its value is same as Queue Name.
+        (String) The ID of the Queue. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -347,7 +382,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="inactiveMessages")
     def inactive_messages(self) -> _builtins.int:
         """
-        The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
+        (Int) The total number of the messages that are in the Inactive state in the queue. The value is an approximate number.
         """
         return pulumi.get(self, "inactive_messages")
 
@@ -355,7 +390,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> _builtins.int:
         """
-        The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        (Int) The time when the queue was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -363,7 +398,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="loggingEnabled")
     def logging_enabled(self) -> _builtins.bool:
         """
-        Indicates whether the log management feature is enabled for the queue.
+        (Bool) Indicates whether the log management feature is enabled for the queue.
         """
         return pulumi.get(self, "logging_enabled")
 
@@ -371,7 +406,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="maximumMessageSize")
     def maximum_message_size(self) -> _builtins.int:
         """
-        The maximum size of a message body that can be sent to the queue. Unit: bytes.
+        (Int) The maximum size of a message body that can be sent to the queue. Unit: bytes.
         """
         return pulumi.get(self, "maximum_message_size")
 
@@ -379,7 +414,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="messageRetentionPeriod")
     def message_retention_period(self) -> _builtins.int:
         """
-        The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
+        (Int) The maximum period for which a message can be retained in the queue. A message that is sent to the queue can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is consumed. Unit: seconds.
         """
         return pulumi.get(self, "message_retention_period")
 
@@ -387,7 +422,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="pollingWaitSeconds")
     def polling_wait_seconds(self) -> _builtins.int:
         """
-        The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
+        (Int) The maximum period for which a ReceiveMessage request waits if no message is available in the queue. Unit: seconds.
         """
         return pulumi.get(self, "polling_wait_seconds")
 
@@ -395,7 +430,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="queueInternalUrl")
     def queue_internal_url(self) -> _builtins.str:
         """
-        The internal url of the queue.
+        (String) The internal url of the queue.
         """
         return pulumi.get(self, "queue_internal_url")
 
@@ -411,7 +446,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="queueUrl")
     def queue_url(self) -> _builtins.str:
         """
-        The url of the queue.
+        (String) The url of the queue.
         """
         return pulumi.get(self, "queue_url")
 
@@ -419,7 +454,7 @@ class GetServiceQueuesQueueResult(dict):
     @pulumi.getter(name="visibilityTimeout")
     def visibility_timeout(self) -> _builtins.int:
         """
-        The invisibility period for which the received message remains the Inactive state. Unit: seconds.
+        (Int) The invisibility period for which the received message remains the Inactive state. Unit: seconds.
         """
         return pulumi.get(self, "visibility_timeout")
 
@@ -439,17 +474,17 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
                  topic_name: _builtins.str,
                  topic_owner: _builtins.str):
         """
-        :param _builtins.int create_time: The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
-        :param _builtins.str endpoint: The endpoint to which the messages are pushed.
-        :param _builtins.str filter_tag: The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
-        :param _builtins.str id: The id of the Subscription.
-        :param _builtins.int last_modify_time: The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
-        :param _builtins.str notify_content_format: The content format of the messages that are pushed to the endpoint.
-        :param _builtins.str notify_strategy: The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+        :param _builtins.int create_time: (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        :param _builtins.str endpoint: (String) The endpoint to which the messages are pushed.
+        :param _builtins.str filter_tag: (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+        :param _builtins.str id: (String) The id of the Subscription.
+        :param _builtins.int last_modify_time: (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        :param _builtins.str notify_content_format: (String) The content format of the messages that are pushed to the endpoint.
+        :param _builtins.str notify_strategy: (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
         :param _builtins.str subscription_name: The name of the subscription.
-        :param _builtins.str subscription_url: The url of the subscription.
+        :param _builtins.str subscription_url: (String) The url of the subscription.
         :param _builtins.str topic_name: The name of the topic.
-        :param _builtins.str topic_owner: The account ID of the topic owner.
+        :param _builtins.str topic_owner: (String) The account ID of the topic owner.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "endpoint", endpoint)
@@ -467,7 +502,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        (Int) The time when the subscription was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -475,7 +510,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The endpoint to which the messages are pushed.
+        (String) The endpoint to which the messages are pushed.
         """
         return pulumi.get(self, "endpoint")
 
@@ -483,7 +518,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="filterTag")
     def filter_tag(self) -> _builtins.str:
         """
-        The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
+        (String) The tag that is used to filter messages. Only the messages that are attached with the specified tag can be pushed.
         """
         return pulumi.get(self, "filter_tag")
 
@@ -491,7 +526,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Subscription.
+        (String) The id of the Subscription.
         """
         return pulumi.get(self, "id")
 
@@ -499,7 +534,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> _builtins.int:
         """
-        The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        (Int) The time when the subscription was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -507,7 +542,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="notifyContentFormat")
     def notify_content_format(self) -> _builtins.str:
         """
-        The content format of the messages that are pushed to the endpoint.
+        (String) The content format of the messages that are pushed to the endpoint.
         """
         return pulumi.get(self, "notify_content_format")
 
@@ -515,7 +550,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="notifyStrategy")
     def notify_strategy(self) -> _builtins.str:
         """
-        The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
+        (String) The retry policy that is applied if an error occurs when MNS pushes messages to the endpoint.
         """
         return pulumi.get(self, "notify_strategy")
 
@@ -531,7 +566,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="subscriptionUrl")
     def subscription_url(self) -> _builtins.str:
         """
-        The url of the subscription.
+        (String) The url of the subscription.
         """
         return pulumi.get(self, "subscription_url")
 
@@ -547,7 +582,7 @@ class GetServiceSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="topicOwner")
     def topic_owner(self) -> _builtins.str:
         """
-        The account ID of the topic owner.
+        (String) The account ID of the topic owner.
         """
         return pulumi.get(self, "topic_owner")
 
@@ -566,16 +601,16 @@ class GetServiceTopicsTopicResult(dict):
                  topic_name: _builtins.str,
                  topic_url: _builtins.str):
         """
-        :param _builtins.int create_time: The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
-        :param _builtins.str id: The id of the Topic. Its value is same as Topic Name.
-        :param _builtins.int last_modify_time: The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
-        :param _builtins.bool logging_enabled: Indicates whether the log management feature is enabled.
-        :param _builtins.int max_message_size: The maximum size of a message body that can be sent to the topic. Unit: bytes.
-        :param _builtins.int message_count: The number of messages in the topic.
-        :param _builtins.int message_retention_period: The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
-        :param _builtins.str topic_inner_url: The inner url of the topic.
+        :param _builtins.int create_time: (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        :param _builtins.str id: (String) The id of the Topic. Its value is same as Topic Name.
+        :param _builtins.int last_modify_time: (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        :param _builtins.bool logging_enabled: (Bool) Indicates whether the log management feature is enabled.
+        :param _builtins.int max_message_size: (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
+        :param _builtins.int message_count: (Int) The number of messages in the topic.
+        :param _builtins.int message_retention_period: (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+        :param _builtins.str topic_inner_url: (String) The inner url of the topic.
         :param _builtins.str topic_name: The name of the topic.
-        :param _builtins.str topic_url: The url of the topic.
+        :param _builtins.str topic_url: (String) The url of the topic.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -592,7 +627,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -600,7 +635,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Topic. Its value is same as Topic Name.
+        (String) The id of the Topic. Its value is same as Topic Name.
         """
         return pulumi.get(self, "id")
 
@@ -608,7 +643,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> _builtins.int:
         """
-        The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -616,7 +651,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="loggingEnabled")
     def logging_enabled(self) -> _builtins.bool:
         """
-        Indicates whether the log management feature is enabled.
+        (Bool) Indicates whether the log management feature is enabled.
         """
         return pulumi.get(self, "logging_enabled")
 
@@ -624,7 +659,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="maxMessageSize")
     def max_message_size(self) -> _builtins.int:
         """
-        The maximum size of a message body that can be sent to the topic. Unit: bytes.
+        (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
         """
         return pulumi.get(self, "max_message_size")
 
@@ -632,7 +667,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="messageCount")
     def message_count(self) -> _builtins.int:
         """
-        The number of messages in the topic.
+        (Int) The number of messages in the topic.
         """
         return pulumi.get(self, "message_count")
 
@@ -640,7 +675,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="messageRetentionPeriod")
     def message_retention_period(self) -> _builtins.int:
         """
-        The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+        (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
         """
         return pulumi.get(self, "message_retention_period")
 
@@ -648,7 +683,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="topicInnerUrl")
     def topic_inner_url(self) -> _builtins.str:
         """
-        The inner url of the topic.
+        (String) The inner url of the topic.
         """
         return pulumi.get(self, "topic_inner_url")
 
@@ -664,7 +699,7 @@ class GetServiceTopicsTopicResult(dict):
     @pulumi.getter(name="topicUrl")
     def topic_url(self) -> _builtins.str:
         """
-        The url of the topic.
+        (String) The url of the topic.
         """
         return pulumi.get(self, "topic_url")
 

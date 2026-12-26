@@ -38,15 +38,17 @@ class NasBackupPlanArgs:
         :param pulumi.Input[_builtins.str] backup_type: Backup type. Valid values: `COMPLETE`.
         :param pulumi.Input[_builtins.str] file_system_id: The File System ID of Nas.
         :param pulumi.Input[_builtins.str] nas_backup_plan_name: The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+               
+               > **NOTE:** You should at least specify a backup path, empty array not allowed here.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
                * `startTime` Backup start time, UNIX time seconds.
         :param pulumi.Input[_builtins.str] vault_id: The ID of Backup vault.
-        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
+        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
                
-               > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
+               > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the backup task. Valid values: `true`, `false`.
@@ -115,7 +117,9 @@ class NasBackupPlanArgs:
     @pulumi.getter
     def paths(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+
+        > **NOTE:** You should at least specify a backup path, empty array not allowed here.
         """
         return pulumi.get(self, "paths")
 
@@ -165,7 +169,9 @@ class NasBackupPlanArgs:
     @_utilities.deprecated("""Field 'create_time' has been deprecated from provider version 1.153.0.""")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+
+        > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         """
         return pulumi.get(self, "create_time")
 
@@ -178,8 +184,6 @@ class NasBackupPlanArgs:
     def cross_account_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The role name created in the original account RAM backup by the cross account managed by the current account.
-
-        > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
         """
         return pulumi.get(self, "cross_account_role_name")
 
@@ -256,17 +260,19 @@ class _NasBackupPlanState:
         Input properties used for looking up and filtering NasBackupPlan resources.
 
         :param pulumi.Input[_builtins.str] backup_type: Backup type. Valid values: `COMPLETE`.
-        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
+        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
                
-               > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
+               > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the backup task. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] file_system_id: The File System ID of Nas.
         :param pulumi.Input[_builtins.str] nas_backup_plan_name: The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         :param pulumi.Input[_builtins.str] options: This parameter specifies whether to use Windows VSS to define a backup path.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+               
+               > **NOTE:** You should at least specify a backup path, empty array not allowed here.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
                * `startTime` Backup start time, UNIX time seconds.
@@ -319,7 +325,9 @@ class _NasBackupPlanState:
     @_utilities.deprecated("""Field 'create_time' has been deprecated from provider version 1.153.0.""")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+
+        > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         """
         return pulumi.get(self, "create_time")
 
@@ -332,8 +340,6 @@ class _NasBackupPlanState:
     def cross_account_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The role name created in the original account RAM backup by the cross account managed by the current account.
-
-        > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
         """
         return pulumi.get(self, "cross_account_role_name")
 
@@ -417,7 +423,9 @@ class _NasBackupPlanState:
     @pulumi.getter
     def paths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+
+        > **NOTE:** You should at least specify a backup path, empty array not allowed here.
         """
         return pulumi.get(self, "paths")
 
@@ -490,7 +498,7 @@ class NasBackupPlan(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.132.0.
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 
@@ -536,17 +544,19 @@ class NasBackupPlan(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] backup_type: Backup type. Valid values: `COMPLETE`.
-        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
+        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
                
-               > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
+               > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the backup task. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] file_system_id: The File System ID of Nas.
         :param pulumi.Input[_builtins.str] nas_backup_plan_name: The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         :param pulumi.Input[_builtins.str] options: This parameter specifies whether to use Windows VSS to define a backup path.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+               
+               > **NOTE:** You should at least specify a backup path, empty array not allowed here.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
                * `startTime` Backup start time, UNIX time seconds.
@@ -565,7 +575,7 @@ class NasBackupPlan(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.132.0.
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 
@@ -703,17 +713,19 @@ class NasBackupPlan(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] backup_type: Backup type. Valid values: `COMPLETE`.
-        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
+        :param pulumi.Input[_builtins.str] create_time: This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
                
-               > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
+               > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The role name created in the original account RAM backup by the cross account managed by the current account.
         :param pulumi.Input[_builtins.str] cross_account_type: The type of the cross account backup. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The original account ID of the cross account backup managed by the current account.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the backup task. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] file_system_id: The File System ID of Nas.
         :param pulumi.Input[_builtins.str] nas_backup_plan_name: The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
         :param pulumi.Input[_builtins.str] options: This parameter specifies whether to use Windows VSS to define a backup path.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+               
+               > **NOTE:** You should at least specify a backup path, empty array not allowed here.
         :param pulumi.Input[_builtins.str] retention: Backup retention days, the minimum is 1.
         :param pulumi.Input[_builtins.str] schedule: Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
                * `startTime` Backup start time, UNIX time seconds.
@@ -783,7 +795,9 @@ class NasBackupPlan(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'create_time' has been deprecated from provider version 1.153.0.""")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system.
+
+        > **NOTE:** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         """
         return pulumi.get(self, "create_time")
 
@@ -792,8 +806,6 @@ class NasBackupPlan(pulumi.CustomResource):
     def cross_account_role_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The role name created in the original account RAM backup by the cross account managed by the current account.
-
-        > **Note** `hbr.NasBackupPlan` depends on the `nas.FileSystem` and creates a mount point on the file system. If this dependency has not declared, the file system may not be deleted correctly.
         """
         return pulumi.get(self, "cross_account_role_name")
 
@@ -849,7 +861,9 @@ class NasBackupPlan(pulumi.CustomResource):
     @pulumi.getter
     def paths(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`. **Note** You should at least specify a backup path, empty array not allowed here.
+        List of backup path. Up to 65536 characters. e.g.`["/home", "/var"]`.
+
+        > **NOTE:** You should at least specify a backup path, empty array not allowed here.
         """
         return pulumi.get(self, "paths")
 

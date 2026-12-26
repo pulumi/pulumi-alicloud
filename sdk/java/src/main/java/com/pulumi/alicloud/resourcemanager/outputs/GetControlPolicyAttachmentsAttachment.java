@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetControlPolicyAttachmentsAttachment {
     /**
-     * @return The attach date.
+     * @return (String) The attach date.
      * 
      */
     private String attachDate;
     /**
-     * @return The description of policy.
+     * @return (String) The description of policy.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Control Policy Attachment.
+     * @return (String) The ID of the Control Policy Attachment.
      * 
      */
     private String id;
     /**
-     * @return The ID of policy.
+     * @return (String) The ID of policy.
      * 
      */
     private String policyId;
     /**
-     * @return The name of policy.
+     * @return (String) The name of policy.
      * 
      */
     private String policyName;
     /**
-     * @return The type of policy.
+     * @return The policy type of control policy. Valid values: `Custom` and `System`.
      * 
      */
     private String policyType;
 
     private GetControlPolicyAttachmentsAttachment() {}
     /**
-     * @return The attach date.
+     * @return (String) The attach date.
      * 
      */
     public String attachDate() {
         return this.attachDate;
     }
     /**
-     * @return The description of policy.
+     * @return (String) The description of policy.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Control Policy Attachment.
+     * @return (String) The ID of the Control Policy Attachment.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of policy.
+     * @return (String) The ID of policy.
      * 
      */
     public String policyId() {
         return this.policyId;
     }
     /**
-     * @return The name of policy.
+     * @return (String) The name of policy.
      * 
      */
     public String policyName() {
         return this.policyName;
     }
     /**
-     * @return The type of policy.
+     * @return The policy type of control policy. Valid values: `Custom` and `System`.
      * 
      */
     public String policyType() {

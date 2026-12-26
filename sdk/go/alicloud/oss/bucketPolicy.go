@@ -106,7 +106,7 @@ type BucketPolicy struct {
 
 	// The name of the Bucket.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// Json-formatted authorization policies for buckets.
+	// The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
 	Policy pulumi.StringOutput `pulumi:"policy"`
 }
 
@@ -148,14 +148,14 @@ func GetBucketPolicy(ctx *pulumi.Context,
 type bucketPolicyState struct {
 	// The name of the Bucket.
 	Bucket *string `pulumi:"bucket"`
-	// Json-formatted authorization policies for buckets.
+	// The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
 	Policy *string `pulumi:"policy"`
 }
 
 type BucketPolicyState struct {
 	// The name of the Bucket.
 	Bucket pulumi.StringPtrInput
-	// Json-formatted authorization policies for buckets.
+	// The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
 	Policy pulumi.StringPtrInput
 }
 
@@ -172,7 +172,7 @@ func BucketPolicyExists(ctx *pulumi.Context,
 type bucketPolicyArgs struct {
 	// The name of the Bucket.
 	Bucket string `pulumi:"bucket"`
-	// Json-formatted authorization policies for buckets.
+	// The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
 	Policy string `pulumi:"policy"`
 }
 
@@ -180,7 +180,7 @@ type bucketPolicyArgs struct {
 type BucketPolicyArgs struct {
 	// The name of the Bucket.
 	Bucket pulumi.StringInput
-	// Json-formatted authorization policies for buckets.
+	// The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
 	Policy pulumi.StringInput
 }
 
@@ -276,7 +276,7 @@ func (o BucketPolicyOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketPolicy) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Json-formatted authorization policies for buckets.
+// The bucket authorization policy as a JSON string. Use `jsonencode` to encode a Terraform object or provide a JSON heredoc.
 func (o BucketPolicyOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketPolicy) pulumi.StringOutput { return v.Policy }).(pulumi.StringOutput)
 }

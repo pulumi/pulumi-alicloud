@@ -16,14 +16,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetZonesPlainArgs Empty = new GetZonesPlainArgs();
 
     /**
-     * Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`.
+     * Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`.
      * 
      */
     @Import(name="availableDiskCategory")
     private @Nullable String availableDiskCategory;
 
     /**
-     * @return Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`.
+     * @return Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`.
      * 
      */
     public Optional<String> availableDiskCategory() {
@@ -31,14 +31,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Filter the results by a specific instance type.
+     * Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
      * 
      */
     @Import(name="availableInstanceType")
     private @Nullable String availableInstanceType;
 
     /**
-     * @return Filter the results by a specific instance type.
+     * @return Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
      * 
      */
     public Optional<String> availableInstanceType() {
@@ -103,14 +103,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+     * Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
      * 
      */
     @Import(name="enableDetails")
     private @Nullable Boolean enableDetails;
 
     /**
-     * @return Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+     * @return Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
      * 
      */
     public Optional<Boolean> enableDetails() {
@@ -178,14 +178,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+     * Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
      * 
      */
     @Import(name="spotStrategy")
     private @Nullable String spotStrategy;
 
     /**
-     * @return - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+     * @return Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
      * 
      */
     public Optional<String> spotStrategy() {
@@ -227,7 +227,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param availableDiskCategory Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`.
+         * @param availableDiskCategory Filter the results by a specific disk category. Can be either `cloud`, `cloudEfficiency`, `cloudSsd`, `ephemeralSsd`. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param availableInstanceType Filter the results by a specific instance type.
+         * @param availableInstanceType Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param enableDetails Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+         * @param enableDetails Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param spotStrategy - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+         * @param spotStrategy Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
          * 
          * @return builder
          * 

@@ -143,9 +143,11 @@ type AccessManagement struct {
 
 	// The ID of the access configuration.
 	AccessConfigurationId pulumi.StringOutput `pulumi:"accessConfigurationId"`
-	// (Available since v1.254.0) The time when the access permissions were assigned.
+	// (String, Available since v1.254.0) The time when the access permissions were assigned.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+	//
+	// > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
 	DeprovisionStrategy pulumi.StringPtrOutput `pulumi:"deprovisionStrategy"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringOutput `pulumi:"directoryId"`
@@ -209,9 +211,11 @@ func GetAccessManagement(ctx *pulumi.Context,
 type accessManagementState struct {
 	// The ID of the access configuration.
 	AccessConfigurationId *string `pulumi:"accessConfigurationId"`
-	// (Available since v1.254.0) The time when the access permissions were assigned.
+	// (String, Available since v1.254.0) The time when the access permissions were assigned.
 	CreateTime *string `pulumi:"createTime"`
-	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+	//
+	// > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
 	DeprovisionStrategy *string `pulumi:"deprovisionStrategy"`
 	// The ID of the Directory.
 	DirectoryId *string `pulumi:"directoryId"`
@@ -228,9 +232,11 @@ type accessManagementState struct {
 type AccessManagementState struct {
 	// The ID of the access configuration.
 	AccessConfigurationId pulumi.StringPtrInput
-	// (Available since v1.254.0) The time when the access permissions were assigned.
+	// (String, Available since v1.254.0) The time when the access permissions were assigned.
 	CreateTime pulumi.StringPtrInput
-	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+	//
+	// > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
 	DeprovisionStrategy pulumi.StringPtrInput
 	// The ID of the Directory.
 	DirectoryId pulumi.StringPtrInput
@@ -257,7 +263,9 @@ func AccessManagementExists(ctx *pulumi.Context,
 type accessManagementArgs struct {
 	// The ID of the access configuration.
 	AccessConfigurationId string `pulumi:"accessConfigurationId"`
-	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+	//
+	// > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
 	DeprovisionStrategy *string `pulumi:"deprovisionStrategy"`
 	// The ID of the Directory.
 	DirectoryId string `pulumi:"directoryId"`
@@ -275,7 +283,9 @@ type accessManagementArgs struct {
 type AccessManagementArgs struct {
 	// The ID of the access configuration.
 	AccessConfigurationId pulumi.StringInput
-	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+	// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+	//
+	// > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
 	DeprovisionStrategy pulumi.StringPtrInput
 	// The ID of the Directory.
 	DirectoryId pulumi.StringInput
@@ -381,12 +391,14 @@ func (o AccessManagementOutput) AccessConfigurationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessManagement) pulumi.StringOutput { return v.AccessConfigurationId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.254.0) The time when the access permissions were assigned.
+// (String, Available since v1.254.0) The time when the access permissions were assigned.
 func (o AccessManagementOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessManagement) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+// Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+//
+// > **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
 func (o AccessManagementOutput) DeprovisionStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessManagement) pulumi.StringPtrOutput { return v.DeprovisionStrategy }).(pulumi.StringPtrOutput)
 }

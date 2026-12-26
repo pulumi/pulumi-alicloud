@@ -97,7 +97,7 @@ export interface GetClustersArgs {
      */
     requestPars?: string;
     /**
-     * The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+     * The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
      */
     status?: string;
 }
@@ -108,7 +108,7 @@ export interface GetClustersArgs {
 export interface GetClustersResult {
     readonly clusterAliasName?: string;
     /**
-     * A list of MSE Clusters. Each element contains the following attributes:
+     * A list of MSE Clusters.
      */
     readonly clusters: outputs.mse.GetClustersCluster[];
     readonly enableDetails?: boolean;
@@ -117,18 +117,18 @@ export interface GetClustersResult {
      */
     readonly id: string;
     /**
-     * A list of MSE Cluster ids.
+     * (List) A list of MSE Cluster ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of MSE Cluster names.
+     * (List) A list of MSE Cluster names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly requestPars?: string;
     /**
-     * The status of MSE Cluster.
+     * (String) The status of MSE Cluster.
      */
     readonly status?: string;
 }
@@ -223,7 +223,7 @@ export interface GetClustersOutputArgs {
      */
     requestPars?: pulumi.Input<string | undefined>;
     /**
-     * The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+     * The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
      */
     status?: pulumi.Input<string | undefined>;
 }

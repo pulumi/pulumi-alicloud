@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.hbase.inputs;
 
+import com.pulumi.alicloud.hbase.inputs.InstanceIpWhitelistArgs;
 import com.pulumi.alicloud.hbase.inputs.InstanceSlbConnAddrArgs;
 import com.pulumi.alicloud.hbase.inputs.InstanceUiProxyConnAddrArgs;
 import com.pulumi.alicloud.hbase.inputs.InstanceZkConnAddrArgs;
@@ -38,14 +39,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+     * Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
      * 
      */
     @Import(name="autoRenew")
     private @Nullable Output<Boolean> autoRenew;
 
     /**
-     * @return Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+     * @return Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
      * 
      */
     public Optional<Output<Boolean>> autoRenew() {
@@ -53,14 +54,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+     * 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
      * 
      */
     @Import(name="coldStorageSize")
     private @Nullable Output<Integer> coldStorageSize;
 
     /**
-     * @return 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+     * @return 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
      * 
      */
     public Optional<Output<Integer>> coldStorageSize() {
@@ -68,7 +69,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+     * User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
      * - Custom storage space, value range: [20, 64000].
      * - Cluster [400, 64000], step:40-GB increments.
      * - Single [20-500GB], step:1-GB increments.
@@ -78,7 +79,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> coreDiskSize;
 
     /**
-     * @return User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+     * @return User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
      * - Custom storage space, value range: [20, 64000].
      * - Cluster [400, 64000], step:40-GB increments.
      * - Single [20-500GB], step:1-GB increments.
@@ -89,14 +90,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+     * Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
      * 
      */
     @Import(name="coreDiskType")
     private @Nullable Output<String> coreDiskType;
 
     /**
-     * @return Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+     * @return Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
      * 
      */
     public Optional<Output<String>> coreDiskType() {
@@ -104,14 +105,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Default=2, [1-200]. If coreInstanceQuantity &gt; 1, this is cluster&#39;s instance. If coreInstanceQuantity = 1, this is a single instance.
+     * Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` &gt; 1, this is cluster&#39;s instance. If `coreInstanceQuantity` = 1, this is a single instance.
      * 
      */
     @Import(name="coreInstanceQuantity")
     private @Nullable Output<Integer> coreInstanceQuantity;
 
     /**
-     * @return Default=2, [1-200]. If coreInstanceQuantity &gt; 1, this is cluster&#39;s instance. If coreInstanceQuantity = 1, this is a single instance.
+     * @return Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` &gt; 1, this is cluster&#39;s instance. If `coreInstanceQuantity` = 1, this is a single instance.
      * 
      */
     public Optional<Output<Integer>> coreInstanceQuantity() {
@@ -134,14 +135,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+     * @return The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -149,14 +150,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
      * 
      */
     @Import(name="duration")
     private @Nullable Output<Integer> duration;
 
     /**
-     * @return 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+     * @return 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
      * 
      */
     public Optional<Output<Integer>> duration() {
@@ -164,14 +165,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+     * Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+     * @return Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -194,14 +195,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
      * 
      */
     @Import(name="immediateDeleteFlag")
     private @Nullable Output<Boolean> immediateDeleteFlag;
 
     /**
-     * @return The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+     * @return The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> immediateDeleteFlag() {
@@ -221,6 +222,25 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> ipWhite() {
         return Optional.ofNullable(this.ipWhite);
+    }
+
+    /**
+     * The ip whitelist. See `ipWhitelist` below.
+     * 
+     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * 
+     */
+    @Import(name="ipWhitelists")
+    private @Nullable Output<List<InstanceIpWhitelistArgs>> ipWhitelists;
+
+    /**
+     * @return The ip whitelist. See `ipWhitelist` below.
+     * 
+     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * 
+     */
+    public Optional<Output<List<InstanceIpWhitelistArgs>>> ipWhitelists() {
+        return Optional.ofNullable(this.ipWhitelists);
     }
 
     /**
@@ -254,14 +274,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Count nodes of the master node.
+     * (Int) Count nodes of the master node.
      * 
      */
     @Import(name="masterInstanceQuantity")
     private @Nullable Output<Integer> masterInstanceQuantity;
 
     /**
-     * @return Count nodes of the master node.
+     * @return (Int) Count nodes of the master node.
      * 
      */
     public Optional<Output<Integer>> masterInstanceQuantity() {
@@ -344,18 +364,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The slb service addresses of the cluster. See `slbConnAddrs` below.
-     * 
-     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
      * 
      */
     @Import(name="slbConnAddrs")
     private @Nullable Output<List<InstanceSlbConnAddrArgs>> slbConnAddrs;
 
     /**
-     * @return The slb service addresses of the cluster. See `slbConnAddrs` below.
-     * 
-     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * @return (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
      * 
      */
     public Optional<Output<List<InstanceSlbConnAddrArgs>>> slbConnAddrs() {
@@ -378,14 +394,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+     * (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
      * 
      */
     @Import(name="uiProxyConnAddrs")
     private @Nullable Output<List<InstanceUiProxyConnAddrArgs>> uiProxyConnAddrs;
 
     /**
-     * @return The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+     * @return (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
      * 
      */
     public Optional<Output<List<InstanceUiProxyConnAddrArgs>>> uiProxyConnAddrs() {
@@ -393,14 +409,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of the VPC.
+     * The id of the VPC. If not specified, the VPC ID of the vswitch is used.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The id of the VPC.
+     * @return The id of the VPC. If not specified, the VPC ID of the vswitch is used.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -408,14 +424,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+     * If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
      * 
      */
     @Import(name="vswitchId")
     private @Nullable Output<String> vswitchId;
 
     /**
-     * @return If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+     * @return If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
      * 
      */
     public Optional<Output<String>> vswitchId() {
@@ -423,14 +439,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+     * (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
      * 
      */
     @Import(name="zkConnAddrs")
     private @Nullable Output<List<InstanceZkConnAddrArgs>> zkConnAddrs;
 
     /**
-     * @return The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+     * @return (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
      * 
      */
     public Optional<Output<List<InstanceZkConnAddrArgs>>> zkConnAddrs() {
@@ -438,14 +454,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * @return The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -468,6 +484,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.engineVersion = $.engineVersion;
         this.immediateDeleteFlag = $.immediateDeleteFlag;
         this.ipWhite = $.ipWhite;
+        this.ipWhitelists = $.ipWhitelists;
         this.maintainEndTime = $.maintainEndTime;
         this.maintainStartTime = $.maintainStartTime;
         this.masterInstanceQuantity = $.masterInstanceQuantity;
@@ -525,7 +542,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+         * @param autoRenew Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
          * 
          * @return builder
          * 
@@ -536,7 +553,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+         * @param autoRenew Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
          * 
          * @return builder
          * 
@@ -546,7 +563,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coldStorageSize 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+         * @param coldStorageSize 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
          * 
          * @return builder
          * 
@@ -557,7 +574,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coldStorageSize 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+         * @param coldStorageSize 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
          * 
          * @return builder
          * 
@@ -567,7 +584,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coreDiskSize User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+         * @param coreDiskSize User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
          * - Custom storage space, value range: [20, 64000].
          * - Cluster [400, 64000], step:40-GB increments.
          * - Single [20-500GB], step:1-GB increments.
@@ -581,7 +598,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coreDiskSize User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+         * @param coreDiskSize User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
          * - Custom storage space, value range: [20, 64000].
          * - Cluster [400, 64000], step:40-GB increments.
          * - Single [20-500GB], step:1-GB increments.
@@ -594,7 +611,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coreDiskType Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+         * @param coreDiskType Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
          * 
          * @return builder
          * 
@@ -605,7 +622,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coreDiskType Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+         * @param coreDiskType Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
          * 
          * @return builder
          * 
@@ -615,7 +632,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coreInstanceQuantity Default=2, [1-200]. If coreInstanceQuantity &gt; 1, this is cluster&#39;s instance. If coreInstanceQuantity = 1, this is a single instance.
+         * @param coreInstanceQuantity Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` &gt; 1, this is cluster&#39;s instance. If `coreInstanceQuantity` = 1, this is a single instance.
          * 
          * @return builder
          * 
@@ -626,7 +643,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coreInstanceQuantity Default=2, [1-200]. If coreInstanceQuantity &gt; 1, this is cluster&#39;s instance. If coreInstanceQuantity = 1, this is a single instance.
+         * @param coreInstanceQuantity Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` &gt; 1, this is cluster&#39;s instance. If `coreInstanceQuantity` = 1, this is a single instance.
          * 
          * @return builder
          * 
@@ -657,7 +674,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+         * @param deletionProtection The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -668,7 +685,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+         * @param deletionProtection The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -678,7 +695,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param duration 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+         * @param duration 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
          * 
          * @return builder
          * 
@@ -689,7 +706,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param duration 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+         * @param duration 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
          * 
          * @return builder
          * 
@@ -699,7 +716,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engine Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+         * @param engine Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
          * 
          * @return builder
          * 
@@ -710,7 +727,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engine Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+         * @param engine Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
          * 
          * @return builder
          * 
@@ -741,7 +758,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param immediateDeleteFlag The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+         * @param immediateDeleteFlag The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -752,7 +769,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param immediateDeleteFlag The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+         * @param immediateDeleteFlag The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -780,6 +797,43 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder ipWhite(String ipWhite) {
             return ipWhite(Output.of(ipWhite));
+        }
+
+        /**
+         * @param ipWhitelists The ip whitelist. See `ipWhitelist` below.
+         * 
+         * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipWhitelists(@Nullable Output<List<InstanceIpWhitelistArgs>> ipWhitelists) {
+            $.ipWhitelists = ipWhitelists;
+            return this;
+        }
+
+        /**
+         * @param ipWhitelists The ip whitelist. See `ipWhitelist` below.
+         * 
+         * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipWhitelists(List<InstanceIpWhitelistArgs> ipWhitelists) {
+            return ipWhitelists(Output.of(ipWhitelists));
+        }
+
+        /**
+         * @param ipWhitelists The ip whitelist. See `ipWhitelist` below.
+         * 
+         * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipWhitelists(InstanceIpWhitelistArgs... ipWhitelists) {
+            return ipWhitelists(List.of(ipWhitelists));
         }
 
         /**
@@ -825,7 +879,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterInstanceQuantity Count nodes of the master node.
+         * @param masterInstanceQuantity (Int) Count nodes of the master node.
          * 
          * @return builder
          * 
@@ -836,7 +890,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterInstanceQuantity Count nodes of the master node.
+         * @param masterInstanceQuantity (Int) Count nodes of the master node.
          * 
          * @return builder
          * 
@@ -961,9 +1015,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slbConnAddrs The slb service addresses of the cluster. See `slbConnAddrs` below.
-         * 
-         * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+         * @param slbConnAddrs (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
          * 
          * @return builder
          * 
@@ -974,9 +1026,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slbConnAddrs The slb service addresses of the cluster. See `slbConnAddrs` below.
-         * 
-         * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+         * @param slbConnAddrs (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
          * 
          * @return builder
          * 
@@ -986,9 +1036,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slbConnAddrs The slb service addresses of the cluster. See `slbConnAddrs` below.
-         * 
-         * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+         * @param slbConnAddrs (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
          * 
          * @return builder
          * 
@@ -1019,7 +1067,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param uiProxyConnAddrs The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+         * @param uiProxyConnAddrs (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
          * 
          * @return builder
          * 
@@ -1030,7 +1078,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param uiProxyConnAddrs The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+         * @param uiProxyConnAddrs (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
          * 
          * @return builder
          * 
@@ -1040,7 +1088,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param uiProxyConnAddrs The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+         * @param uiProxyConnAddrs (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
          * 
          * @return builder
          * 
@@ -1050,7 +1098,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The id of the VPC.
+         * @param vpcId The id of the VPC. If not specified, the VPC ID of the vswitch is used.
          * 
          * @return builder
          * 
@@ -1061,7 +1109,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The id of the VPC.
+         * @param vpcId The id of the VPC. If not specified, the VPC ID of the vswitch is used.
          * 
          * @return builder
          * 
@@ -1071,7 +1119,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+         * @param vswitchId If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
          * 
          * @return builder
          * 
@@ -1082,7 +1130,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+         * @param vswitchId If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
          * 
          * @return builder
          * 
@@ -1092,7 +1140,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zkConnAddrs The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+         * @param zkConnAddrs (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
          * 
          * @return builder
          * 
@@ -1103,7 +1151,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zkConnAddrs The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+         * @param zkConnAddrs (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
          * 
          * @return builder
          * 
@@ -1113,7 +1161,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zkConnAddrs The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+         * @param zkConnAddrs (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
          * 
          * @return builder
          * 
@@ -1123,7 +1171,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+         * @param zoneId The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
          * 
          * @return builder
          * 
@@ -1134,7 +1182,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+         * @param zoneId The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
          * 
          * @return builder
          * 

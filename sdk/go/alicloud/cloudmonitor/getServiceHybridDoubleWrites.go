@@ -99,19 +99,19 @@ type GetServiceHybridDoubleWritesArgs struct {
 
 // A collection of values returned by getServiceHybridDoubleWrites.
 type GetServiceHybridDoubleWritesResult struct {
-	// A list of Hybrid Double Writes. Each element contains the following attributes:
+	// A list of Hybrid Double Writes.
 	HybridDoubleWrites []GetServiceHybridDoubleWritesHybridDoubleWrite `pulumi:"hybridDoubleWrites"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// Target Namespace.
+	// (String) Target Namespace.
 	Namespace  *string `pulumi:"namespace"`
 	OutputFile *string `pulumi:"outputFile"`
-	// Source Namespace.
+	// (String) Source Namespace.
 	SourceNamespace *string `pulumi:"sourceNamespace"`
-	// Source UserId.
+	// (String) Source UserId.
 	SourceUserId *string `pulumi:"sourceUserId"`
-	// Target UserId.
+	// (String) Target UserId.
 	UserId *string `pulumi:"userId"`
 }
 
@@ -155,7 +155,7 @@ func (o GetServiceHybridDoubleWritesResultOutput) ToGetServiceHybridDoubleWrites
 	return o
 }
 
-// A list of Hybrid Double Writes. Each element contains the following attributes:
+// A list of Hybrid Double Writes.
 func (o GetServiceHybridDoubleWritesResultOutput) HybridDoubleWrites() GetServiceHybridDoubleWritesHybridDoubleWriteArrayOutput {
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesResult) []GetServiceHybridDoubleWritesHybridDoubleWrite {
 		return v.HybridDoubleWrites
@@ -171,7 +171,7 @@ func (o GetServiceHybridDoubleWritesResultOutput) Ids() pulumi.StringArrayOutput
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Target Namespace.
+// (String) Target Namespace.
 func (o GetServiceHybridDoubleWritesResultOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesResult) *string { return v.Namespace }).(pulumi.StringPtrOutput)
 }
@@ -180,17 +180,17 @@ func (o GetServiceHybridDoubleWritesResultOutput) OutputFile() pulumi.StringPtrO
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Source Namespace.
+// (String) Source Namespace.
 func (o GetServiceHybridDoubleWritesResultOutput) SourceNamespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesResult) *string { return v.SourceNamespace }).(pulumi.StringPtrOutput)
 }
 
-// Source UserId.
+// (String) Source UserId.
 func (o GetServiceHybridDoubleWritesResultOutput) SourceUserId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesResult) *string { return v.SourceUserId }).(pulumi.StringPtrOutput)
 }
 
-// Target UserId.
+// (String) Target UserId.
 func (o GetServiceHybridDoubleWritesResultOutput) UserId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceHybridDoubleWritesResult) *string { return v.UserId }).(pulumi.StringPtrOutput)
 }

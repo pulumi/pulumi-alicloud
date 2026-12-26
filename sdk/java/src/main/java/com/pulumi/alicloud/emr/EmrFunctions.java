@@ -12,10 +12,13 @@ import com.pulumi.alicloud.emr.inputs.GetInstanceTypesArgs;
 import com.pulumi.alicloud.emr.inputs.GetInstanceTypesPlainArgs;
 import com.pulumi.alicloud.emr.inputs.GetMainVersionsArgs;
 import com.pulumi.alicloud.emr.inputs.GetMainVersionsPlainArgs;
+import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesPlainArgs;
 import com.pulumi.alicloud.emr.outputs.GetClustersResult;
 import com.pulumi.alicloud.emr.outputs.GetDiskTypesResult;
 import com.pulumi.alicloud.emr.outputs.GetInstanceTypesResult;
 import com.pulumi.alicloud.emr.outputs.GetMainVersionsResult;
+import com.pulumi.alicloud.emr.outputs.GetServerlessSparkWorkspacesResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -29,7 +32,7 @@ public final class EmrFunctions {
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.204.0`. Please use new datasource emrv2_clusters.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -73,7 +76,7 @@ public final class EmrFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccClusters");
+     *         final var name = config.get("name").orElse("tf-acc-clusters");
      *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
      *             .status("OK")
      *             .build());
@@ -221,7 +224,7 @@ public final class EmrFunctions {
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.204.0`. Please use new datasource emrv2_clusters.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -265,7 +268,7 @@ public final class EmrFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccClusters");
+     *         final var name = config.get("name").orElse("tf-acc-clusters");
      *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
      *             .status("OK")
      *             .build());
@@ -413,7 +416,7 @@ public final class EmrFunctions {
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.204.0`. Please use new datasource emrv2_clusters.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -457,7 +460,7 @@ public final class EmrFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccClusters");
+     *         final var name = config.get("name").orElse("tf-acc-clusters");
      *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
      *             .status("OK")
      *             .build());
@@ -605,7 +608,7 @@ public final class EmrFunctions {
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.204.0`. Please use new datasource emrv2_clusters.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -649,7 +652,7 @@ public final class EmrFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccClusters");
+     *         final var name = config.get("name").orElse("tf-acc-clusters");
      *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
      *             .status("OK")
      *             .build());
@@ -797,7 +800,7 @@ public final class EmrFunctions {
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.204.0`. Please use new datasource emrv2_clusters.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -841,7 +844,7 @@ public final class EmrFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccClusters");
+     *         final var name = config.get("name").orElse("tf-acc-clusters");
      *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
      *             .status("OK")
      *             .build());
@@ -989,7 +992,7 @@ public final class EmrFunctions {
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.204.0`. Please use new datasource emrv2_clusters.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -1033,7 +1036,7 @@ public final class EmrFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccClusters");
+     *         final var name = config.get("name").orElse("tf-acc-clusters");
      *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
      *             .status("OK")
      *             .build());
@@ -1181,7 +1184,7 @@ public final class EmrFunctions {
      * 
      * &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.204.0`. Please use new datasource emrv2_clusters.
      * 
-     * &gt; **NOTE:** Available in v1.146.0+.
+     * &gt; **NOTE:** Available since v1.146.0.
      * 
      * ## Example Usage
      * 
@@ -1225,7 +1228,7 @@ public final class EmrFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
-     *         final var name = config.get("name").orElse("tf-testAccClusters");
+     *         final var name = config.get("name").orElse("tf-acc-clusters");
      *         final var default = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
      *             .status("OK")
      *             .build());
@@ -1372,7 +1375,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
      * system disk types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.60.0+
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -1420,7 +1423,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
      * system disk types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.60.0+
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -1468,7 +1471,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
      * system disk types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.60.0+
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -1516,7 +1519,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
      * system disk types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.60.0+
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -1564,7 +1567,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
      * system disk types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.60.0+
+     * &gt; **NOTE:** Available since v1.60.0+.
      * 
      * ## Example Usage
      * 
@@ -1612,7 +1615,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
      * instance types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -1663,7 +1666,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
      * instance types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -1714,7 +1717,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
      * instance types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -1765,7 +1768,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
      * instance types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -1816,7 +1819,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getInstanceTypes` data source provides a collection of ecs
      * instance types available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -1867,7 +1870,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getMainVersions` data source provides a collection of emr
      * main versions available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -1915,7 +1918,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getMainVersions` data source provides a collection of emr
      * main versions available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -1963,7 +1966,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getMainVersions` data source provides a collection of emr
      * main versions available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -2011,7 +2014,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getMainVersions` data source provides a collection of emr
      * main versions available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -2059,7 +2062,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getMainVersions` data source provides a collection of emr
      * main versions available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -2107,7 +2110,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getMainVersions` data source provides a collection of emr
      * main versions available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -2155,7 +2158,7 @@ public final class EmrFunctions {
      * The `alicloud.emr.getMainVersions` data source provides a collection of emr
      * main versions available in Alibaba Cloud account when create a emr cluster.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -2198,5 +2201,992 @@ public final class EmrFunctions {
      */
     public static CompletableFuture<GetMainVersionsResult> getMainVersionsPlain(GetMainVersionsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:emr/getMainVersions:getMainVersions", TypeShape.of(GetMainVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the EMR Serverless Spark Workspaces of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The workspaces are read through the server-side `nextToken` pagination and returned as a single list, so the `maxResults` page size is not exposed.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.oss.Bucket;
+     * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspace;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspaceArgs;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *             .max(99999)
+     *             .min(10000)
+     *             .build());
+     * 
+     *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
+     *             .bucket(String.format("terraform-example-emr-spark-%s", default_.get("result")))
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("terraform-example-spark-role-ds-%s", default_.get("result")))
+     *             .description("Role trusted by EMR Serverless Spark")
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [}&#92;{@code "spark.emr-serverless.aliyuncs.com}&#92;{@code "]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .roleName(defaultRole.roleName())
+     *             .policyName("AliyunOSSFullAccess")
+     *             .policyType("System")
+     *             .build());
+     * 
+     *         var defaultServerlessSparkWorkspace = new ServerlessSparkWorkspace("defaultServerlessSparkWorkspace", ServerlessSparkWorkspaceArgs.builder()
+     *             .workspaceName(String.format("terraform-example-workspace-ds-%s", default_.get("result")))
+     *             .cu(10)
+     *             .paymentType("PayAsYouGo")
+     *             .ossBucket(defaultBucket.bucket().applyValue(_bucket -> String.format("oss://%s/", _bucket)))
+     *             .ramRoleName(defaultRole.roleName())
+     *             .build());
+     * 
+     *         // Both queries reference the workspace created above, so they read it only
+     *         // after it exists and the apply-time and refresh-time results stay the same.
+     *         final var ids = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .ids(defaultServerlessSparkWorkspace.workspaceId())
+     *             .build());
+     * 
+     *         ctx.export("workspaceIds", ids.applyValue(_ids -> _ids.ids()));
+     *         final var nameRegex = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .nameRegex(defaultServerlessSparkWorkspace.workspaceName().applyValue(_workspaceName -> String.format("^%s$", _workspaceName)))
+     *             .build());
+     * 
+     *         ctx.export("workspaceNames", nameRegex.applyValue(_nameRegex -> _nameRegex.names()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     * Filter by status, resource group and tags
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .status("RUNNING")
+     *             .resourceGroupId("rg-acfmxxxxx")
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerlessSparkWorkspacesResult> getServerlessSparkWorkspaces() {
+        return getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the EMR Serverless Spark Workspaces of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The workspaces are read through the server-side `nextToken` pagination and returned as a single list, so the `maxResults` page size is not exposed.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.oss.Bucket;
+     * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspace;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspaceArgs;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *             .max(99999)
+     *             .min(10000)
+     *             .build());
+     * 
+     *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
+     *             .bucket(String.format("terraform-example-emr-spark-%s", default_.get("result")))
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("terraform-example-spark-role-ds-%s", default_.get("result")))
+     *             .description("Role trusted by EMR Serverless Spark")
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [}&#92;{@code "spark.emr-serverless.aliyuncs.com}&#92;{@code "]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .roleName(defaultRole.roleName())
+     *             .policyName("AliyunOSSFullAccess")
+     *             .policyType("System")
+     *             .build());
+     * 
+     *         var defaultServerlessSparkWorkspace = new ServerlessSparkWorkspace("defaultServerlessSparkWorkspace", ServerlessSparkWorkspaceArgs.builder()
+     *             .workspaceName(String.format("terraform-example-workspace-ds-%s", default_.get("result")))
+     *             .cu(10)
+     *             .paymentType("PayAsYouGo")
+     *             .ossBucket(defaultBucket.bucket().applyValue(_bucket -> String.format("oss://%s/", _bucket)))
+     *             .ramRoleName(defaultRole.roleName())
+     *             .build());
+     * 
+     *         // Both queries reference the workspace created above, so they read it only
+     *         // after it exists and the apply-time and refresh-time results stay the same.
+     *         final var ids = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .ids(defaultServerlessSparkWorkspace.workspaceId())
+     *             .build());
+     * 
+     *         ctx.export("workspaceIds", ids.applyValue(_ids -> _ids.ids()));
+     *         final var nameRegex = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .nameRegex(defaultServerlessSparkWorkspace.workspaceName().applyValue(_workspaceName -> String.format("^%s$", _workspaceName)))
+     *             .build());
+     * 
+     *         ctx.export("workspaceNames", nameRegex.applyValue(_nameRegex -> _nameRegex.names()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     * Filter by status, resource group and tags
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .status("RUNNING")
+     *             .resourceGroupId("rg-acfmxxxxx")
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerlessSparkWorkspacesResult> getServerlessSparkWorkspacesPlain() {
+        return getServerlessSparkWorkspacesPlain(GetServerlessSparkWorkspacesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the EMR Serverless Spark Workspaces of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The workspaces are read through the server-side `nextToken` pagination and returned as a single list, so the `maxResults` page size is not exposed.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.oss.Bucket;
+     * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspace;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspaceArgs;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *             .max(99999)
+     *             .min(10000)
+     *             .build());
+     * 
+     *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
+     *             .bucket(String.format("terraform-example-emr-spark-%s", default_.get("result")))
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("terraform-example-spark-role-ds-%s", default_.get("result")))
+     *             .description("Role trusted by EMR Serverless Spark")
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [}&#92;{@code "spark.emr-serverless.aliyuncs.com}&#92;{@code "]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .roleName(defaultRole.roleName())
+     *             .policyName("AliyunOSSFullAccess")
+     *             .policyType("System")
+     *             .build());
+     * 
+     *         var defaultServerlessSparkWorkspace = new ServerlessSparkWorkspace("defaultServerlessSparkWorkspace", ServerlessSparkWorkspaceArgs.builder()
+     *             .workspaceName(String.format("terraform-example-workspace-ds-%s", default_.get("result")))
+     *             .cu(10)
+     *             .paymentType("PayAsYouGo")
+     *             .ossBucket(defaultBucket.bucket().applyValue(_bucket -> String.format("oss://%s/", _bucket)))
+     *             .ramRoleName(defaultRole.roleName())
+     *             .build());
+     * 
+     *         // Both queries reference the workspace created above, so they read it only
+     *         // after it exists and the apply-time and refresh-time results stay the same.
+     *         final var ids = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .ids(defaultServerlessSparkWorkspace.workspaceId())
+     *             .build());
+     * 
+     *         ctx.export("workspaceIds", ids.applyValue(_ids -> _ids.ids()));
+     *         final var nameRegex = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .nameRegex(defaultServerlessSparkWorkspace.workspaceName().applyValue(_workspaceName -> String.format("^%s$", _workspaceName)))
+     *             .build());
+     * 
+     *         ctx.export("workspaceNames", nameRegex.applyValue(_nameRegex -> _nameRegex.names()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     * Filter by status, resource group and tags
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .status("RUNNING")
+     *             .resourceGroupId("rg-acfmxxxxx")
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerlessSparkWorkspacesResult> getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs args) {
+        return getServerlessSparkWorkspaces(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the EMR Serverless Spark Workspaces of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The workspaces are read through the server-side `nextToken` pagination and returned as a single list, so the `maxResults` page size is not exposed.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.oss.Bucket;
+     * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspace;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspaceArgs;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *             .max(99999)
+     *             .min(10000)
+     *             .build());
+     * 
+     *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
+     *             .bucket(String.format("terraform-example-emr-spark-%s", default_.get("result")))
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("terraform-example-spark-role-ds-%s", default_.get("result")))
+     *             .description("Role trusted by EMR Serverless Spark")
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [}&#92;{@code "spark.emr-serverless.aliyuncs.com}&#92;{@code "]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .roleName(defaultRole.roleName())
+     *             .policyName("AliyunOSSFullAccess")
+     *             .policyType("System")
+     *             .build());
+     * 
+     *         var defaultServerlessSparkWorkspace = new ServerlessSparkWorkspace("defaultServerlessSparkWorkspace", ServerlessSparkWorkspaceArgs.builder()
+     *             .workspaceName(String.format("terraform-example-workspace-ds-%s", default_.get("result")))
+     *             .cu(10)
+     *             .paymentType("PayAsYouGo")
+     *             .ossBucket(defaultBucket.bucket().applyValue(_bucket -> String.format("oss://%s/", _bucket)))
+     *             .ramRoleName(defaultRole.roleName())
+     *             .build());
+     * 
+     *         // Both queries reference the workspace created above, so they read it only
+     *         // after it exists and the apply-time and refresh-time results stay the same.
+     *         final var ids = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .ids(defaultServerlessSparkWorkspace.workspaceId())
+     *             .build());
+     * 
+     *         ctx.export("workspaceIds", ids.applyValue(_ids -> _ids.ids()));
+     *         final var nameRegex = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .nameRegex(defaultServerlessSparkWorkspace.workspaceName().applyValue(_workspaceName -> String.format("^%s$", _workspaceName)))
+     *             .build());
+     * 
+     *         ctx.export("workspaceNames", nameRegex.applyValue(_nameRegex -> _nameRegex.names()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     * Filter by status, resource group and tags
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .status("RUNNING")
+     *             .resourceGroupId("rg-acfmxxxxx")
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerlessSparkWorkspacesResult> getServerlessSparkWorkspacesPlain(GetServerlessSparkWorkspacesPlainArgs args) {
+        return getServerlessSparkWorkspacesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the EMR Serverless Spark Workspaces of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The workspaces are read through the server-side `nextToken` pagination and returned as a single list, so the `maxResults` page size is not exposed.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.oss.Bucket;
+     * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspace;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspaceArgs;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *             .max(99999)
+     *             .min(10000)
+     *             .build());
+     * 
+     *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
+     *             .bucket(String.format("terraform-example-emr-spark-%s", default_.get("result")))
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("terraform-example-spark-role-ds-%s", default_.get("result")))
+     *             .description("Role trusted by EMR Serverless Spark")
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [}&#92;{@code "spark.emr-serverless.aliyuncs.com}&#92;{@code "]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .roleName(defaultRole.roleName())
+     *             .policyName("AliyunOSSFullAccess")
+     *             .policyType("System")
+     *             .build());
+     * 
+     *         var defaultServerlessSparkWorkspace = new ServerlessSparkWorkspace("defaultServerlessSparkWorkspace", ServerlessSparkWorkspaceArgs.builder()
+     *             .workspaceName(String.format("terraform-example-workspace-ds-%s", default_.get("result")))
+     *             .cu(10)
+     *             .paymentType("PayAsYouGo")
+     *             .ossBucket(defaultBucket.bucket().applyValue(_bucket -> String.format("oss://%s/", _bucket)))
+     *             .ramRoleName(defaultRole.roleName())
+     *             .build());
+     * 
+     *         // Both queries reference the workspace created above, so they read it only
+     *         // after it exists and the apply-time and refresh-time results stay the same.
+     *         final var ids = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .ids(defaultServerlessSparkWorkspace.workspaceId())
+     *             .build());
+     * 
+     *         ctx.export("workspaceIds", ids.applyValue(_ids -> _ids.ids()));
+     *         final var nameRegex = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .nameRegex(defaultServerlessSparkWorkspace.workspaceName().applyValue(_workspaceName -> String.format("^%s$", _workspaceName)))
+     *             .build());
+     * 
+     *         ctx.export("workspaceNames", nameRegex.applyValue(_nameRegex -> _nameRegex.names()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     * Filter by status, resource group and tags
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .status("RUNNING")
+     *             .resourceGroupId("rg-acfmxxxxx")
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerlessSparkWorkspacesResult> getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:emr/getServerlessSparkWorkspaces:getServerlessSparkWorkspaces", TypeShape.of(GetServerlessSparkWorkspacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the EMR Serverless Spark Workspaces of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The workspaces are read through the server-side `nextToken` pagination and returned as a single list, so the `maxResults` page size is not exposed.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.oss.Bucket;
+     * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspace;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspaceArgs;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *             .max(99999)
+     *             .min(10000)
+     *             .build());
+     * 
+     *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
+     *             .bucket(String.format("terraform-example-emr-spark-%s", default_.get("result")))
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("terraform-example-spark-role-ds-%s", default_.get("result")))
+     *             .description("Role trusted by EMR Serverless Spark")
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [}&#92;{@code "spark.emr-serverless.aliyuncs.com}&#92;{@code "]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .roleName(defaultRole.roleName())
+     *             .policyName("AliyunOSSFullAccess")
+     *             .policyType("System")
+     *             .build());
+     * 
+     *         var defaultServerlessSparkWorkspace = new ServerlessSparkWorkspace("defaultServerlessSparkWorkspace", ServerlessSparkWorkspaceArgs.builder()
+     *             .workspaceName(String.format("terraform-example-workspace-ds-%s", default_.get("result")))
+     *             .cu(10)
+     *             .paymentType("PayAsYouGo")
+     *             .ossBucket(defaultBucket.bucket().applyValue(_bucket -> String.format("oss://%s/", _bucket)))
+     *             .ramRoleName(defaultRole.roleName())
+     *             .build());
+     * 
+     *         // Both queries reference the workspace created above, so they read it only
+     *         // after it exists and the apply-time and refresh-time results stay the same.
+     *         final var ids = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .ids(defaultServerlessSparkWorkspace.workspaceId())
+     *             .build());
+     * 
+     *         ctx.export("workspaceIds", ids.applyValue(_ids -> _ids.ids()));
+     *         final var nameRegex = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .nameRegex(defaultServerlessSparkWorkspace.workspaceName().applyValue(_workspaceName -> String.format("^%s$", _workspaceName)))
+     *             .build());
+     * 
+     *         ctx.export("workspaceNames", nameRegex.applyValue(_nameRegex -> _nameRegex.names()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     * Filter by status, resource group and tags
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .status("RUNNING")
+     *             .resourceGroupId("rg-acfmxxxxx")
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerlessSparkWorkspacesResult> getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:emr/getServerlessSparkWorkspaces:getServerlessSparkWorkspaces", TypeShape.of(GetServerlessSparkWorkspacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the EMR Serverless Spark Workspaces of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** The workspaces are read through the server-side `nextToken` pagination and returned as a single list, so the `maxResults` page size is not exposed.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.random.Integer;
+     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.alicloud.oss.Bucket;
+     * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspace;
+     * import com.pulumi.alicloud.emr.ServerlessSparkWorkspaceArgs;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *             .max(99999)
+     *             .min(10000)
+     *             .build());
+     * 
+     *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
+     *             .bucket(String.format("terraform-example-emr-spark-%s", default_.get("result")))
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("terraform-example-spark-role-ds-%s", default_.get("result")))
+     *             .description("Role trusted by EMR Serverless Spark")
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [}&#92;{@code "spark.emr-serverless.aliyuncs.com}&#92;{@code "]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .roleName(defaultRole.roleName())
+     *             .policyName("AliyunOSSFullAccess")
+     *             .policyType("System")
+     *             .build());
+     * 
+     *         var defaultServerlessSparkWorkspace = new ServerlessSparkWorkspace("defaultServerlessSparkWorkspace", ServerlessSparkWorkspaceArgs.builder()
+     *             .workspaceName(String.format("terraform-example-workspace-ds-%s", default_.get("result")))
+     *             .cu(10)
+     *             .paymentType("PayAsYouGo")
+     *             .ossBucket(defaultBucket.bucket().applyValue(_bucket -> String.format("oss://%s/", _bucket)))
+     *             .ramRoleName(defaultRole.roleName())
+     *             .build());
+     * 
+     *         // Both queries reference the workspace created above, so they read it only
+     *         // after it exists and the apply-time and refresh-time results stay the same.
+     *         final var ids = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .ids(defaultServerlessSparkWorkspace.workspaceId())
+     *             .build());
+     * 
+     *         ctx.export("workspaceIds", ids.applyValue(_ids -> _ids.ids()));
+     *         final var nameRegex = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .nameRegex(defaultServerlessSparkWorkspace.workspaceName().applyValue(_workspaceName -> String.format("^%s$", _workspaceName)))
+     *             .build());
+     * 
+     *         ctx.export("workspaceNames", nameRegex.applyValue(_nameRegex -> _nameRegex.names()));
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
+     * Filter by status, resource group and tags
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.emr.EmrFunctions;
+     * import com.pulumi.alicloud.emr.inputs.GetServerlessSparkWorkspacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = EmrFunctions.getServerlessSparkWorkspaces(GetServerlessSparkWorkspacesArgs.builder()
+     *             .status("RUNNING")
+     *             .resourceGroupId("rg-acfmxxxxx")
+     *             .tags(Map.of("Created", "TF"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerlessSparkWorkspacesResult> getServerlessSparkWorkspacesPlain(GetServerlessSparkWorkspacesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:emr/getServerlessSparkWorkspaces:getServerlessSparkWorkspaces", TypeShape.of(GetServerlessSparkWorkspacesResult.class), args, Utilities.withVersion(options));
     }
 }

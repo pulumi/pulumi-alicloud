@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesServiceVpcConfig {
     /**
-     * @return Associated security group ID.
+     * @return (String) Associated security group ID.
      * 
      */
     private String securityGroupId;
     /**
-     * @return Associated VPC ID.
+     * @return (String) Associated VPC ID.
      * 
      */
     private String vpcId;
     /**
-     * @return Associated vSwitch IDs.
+     * @return (List) Associated vSwitch IDs.
      * 
      */
     private List<String> vswitchIds;
 
     private GetServicesServiceVpcConfig() {}
     /**
-     * @return Associated security group ID.
+     * @return (String) Associated security group ID.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return Associated VPC ID.
+     * @return (String) Associated VPC ID.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return Associated vSwitch IDs.
+     * @return (List) Associated vSwitch IDs.
      * 
      */
     public List<String> vswitchIds() {

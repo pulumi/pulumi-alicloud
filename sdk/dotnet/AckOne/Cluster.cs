@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.AckOne
     public partial class Cluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `Profile` is 'Default'. It has to be false when cluster is deleted.
+        /// (Available since v1.243.0) Whether to enable ArgoCD. Default to `True`. Only valid when `Profile` is `Default`. It has to be false when cluster is deleted.
         /// </summary>
         [Output("argocdEnabled")]
         public Output<bool> ArgocdEnabled { get; private set; } = null!;
@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.AckOne
         public Output<string> ClusterName { get; private set; } = null!;
 
         /// <summary>
-        /// Cluster creation time.
+        /// (String) Cluster creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -103,15 +103,15 @@ namespace Pulumi.AliCloud.AckOne
         public Output<Outputs.ClusterNetwork> Network { get; private set; } = null!;
 
         /// <summary>
-        /// Cluster attributes. Valid values: 'Default', 'XFlow'.
+        /// Cluster attributes. Valid values: `Default`, `XFlow`.
         /// 
-        /// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        /// &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         /// </summary>
         [Output("profile")]
         public Output<string> Profile { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.AckOne
     public sealed class ClusterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `Profile` is 'Default'. It has to be false when cluster is deleted.
+        /// (Available since v1.243.0) Whether to enable ArgoCD. Default to `True`. Only valid when `Profile` is `Default`. It has to be false when cluster is deleted.
         /// </summary>
         [Input("argocdEnabled")]
         public Input<bool>? ArgocdEnabled { get; set; }
@@ -181,9 +181,9 @@ namespace Pulumi.AliCloud.AckOne
         public Input<Inputs.ClusterNetworkArgs> Network { get; set; } = null!;
 
         /// <summary>
-        /// Cluster attributes. Valid values: 'Default', 'XFlow'.
+        /// Cluster attributes. Valid values: `Default`, `XFlow`.
         /// 
-        /// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        /// &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         /// </summary>
         [Input("profile")]
         public Input<string>? Profile { get; set; }
@@ -197,7 +197,7 @@ namespace Pulumi.AliCloud.AckOne
     public sealed class ClusterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `Profile` is 'Default'. It has to be false when cluster is deleted.
+        /// (Available since v1.243.0) Whether to enable ArgoCD. Default to `True`. Only valid when `Profile` is `Default`. It has to be false when cluster is deleted.
         /// </summary>
         [Input("argocdEnabled")]
         public Input<bool>? ArgocdEnabled { get; set; }
@@ -209,7 +209,7 @@ namespace Pulumi.AliCloud.AckOne
         public Input<string>? ClusterName { get; set; }
 
         /// <summary>
-        /// Cluster creation time.
+        /// (String) Cluster creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -221,15 +221,15 @@ namespace Pulumi.AliCloud.AckOne
         public Input<Inputs.ClusterNetworkGetArgs>? Network { get; set; }
 
         /// <summary>
-        /// Cluster attributes. Valid values: 'Default', 'XFlow'.
+        /// Cluster attributes. Valid values: `Default`, `XFlow`.
         /// 
-        /// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+        /// &gt; **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
         /// </summary>
         [Input("profile")]
         public Input<string>? Profile { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

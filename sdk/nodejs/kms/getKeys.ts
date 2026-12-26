@@ -12,26 +12,13 @@ import * as utilities from "../utilities";
  * For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
  *
  * > **NOTE:** Available since v1.85.0.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * // Declare the function
- * const kmsKeysDs = alicloud.kms.getKeys({
- *     descriptionRegex: "Hello KMS",
- *     outputFile: "kms_keys.json",
- * });
- * export const firstKeyId = kmsKeysDs.then(kmsKeysDs => kmsKeysDs.keys?.[0]?.id);
- * ```
  */
 export function getKeys(args?: GetKeysArgs, opts?: pulumi.InvokeOptions): Promise<GetKeysResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("alicloud:kms/getKeys:getKeys", {
         "descriptionRegex": args.descriptionRegex,
+        "dkmsInstanceId": args.dkmsInstanceId,
         "enableDetails": args.enableDetails,
         "filters": args.filters,
         "ids": args.ids,
@@ -49,12 +36,17 @@ export interface GetKeysArgs {
      */
     descriptionRegex?: string;
     /**
+     * Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     */
+    dkmsInstanceId?: string;
+    /**
      * Default to `true`. Set it to `true` can output more details about resource attributes.
      */
     enableDetails?: boolean;
     /**
      * The CMK filter. The filter consists of one or more key-value pairs.
      * You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
      */
     filters?: string;
     /**
@@ -76,6 +68,7 @@ export interface GetKeysArgs {
  */
 export interface GetKeysResult {
     readonly descriptionRegex?: string;
+    readonly dkmsInstanceId?: string;
     readonly enableDetails?: boolean;
     readonly filters?: string;
     /**
@@ -83,16 +76,16 @@ export interface GetKeysResult {
      */
     readonly id: string;
     /**
-     * A list of KMS key IDs.
+     * (List) A list of KMS key IDs.
      */
     readonly ids: string[];
     /**
-     * A list of KMS keys. Each element contains the following attributes:
+     * A list of KMS keys.
      */
     readonly keys: outputs.kms.GetKeysKey[];
     readonly outputFile?: string;
     /**
-     * Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
+     * (String) Status of the key. Possible values: `Enabled`, `Disabled` and `PendingDeletion`.
      */
     readonly status?: string;
 }
@@ -102,26 +95,13 @@ export interface GetKeysResult {
  * For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
  *
  * > **NOTE:** Available since v1.85.0.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * // Declare the function
- * const kmsKeysDs = alicloud.kms.getKeys({
- *     descriptionRegex: "Hello KMS",
- *     outputFile: "kms_keys.json",
- * });
- * export const firstKeyId = kmsKeysDs.then(kmsKeysDs => kmsKeysDs.keys?.[0]?.id);
- * ```
  */
 export function getKeysOutput(args?: GetKeysOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetKeysResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("alicloud:kms/getKeys:getKeys", {
         "descriptionRegex": args.descriptionRegex,
+        "dkmsInstanceId": args.dkmsInstanceId,
         "enableDetails": args.enableDetails,
         "filters": args.filters,
         "ids": args.ids,
@@ -139,12 +119,17 @@ export interface GetKeysOutputArgs {
      */
     descriptionRegex?: pulumi.Input<string | undefined>;
     /**
+     * Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     */
+    dkmsInstanceId?: pulumi.Input<string | undefined>;
+    /**
      * Default to `true`. Set it to `true` can output more details about resource attributes.
      */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
      * The CMK filter. The filter consists of one or more key-value pairs.
      * You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
      */
     filters?: pulumi.Input<string | undefined>;
     /**

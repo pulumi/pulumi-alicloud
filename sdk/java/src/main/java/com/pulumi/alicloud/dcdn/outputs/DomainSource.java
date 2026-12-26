@@ -23,7 +23,7 @@ public final class DomainSource {
      */
     private @Nullable Integer port;
     /**
-     * @return The priority of the origin if multiple origins are specified. Default to `20`.
+     * @return The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
      * 
      */
     private @Nullable String priority;
@@ -54,7 +54,7 @@ public final class DomainSource {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The priority of the origin if multiple origins are specified. Default to `20`.
+     * @return The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
      * 
      */
     public Optional<String> priority() {

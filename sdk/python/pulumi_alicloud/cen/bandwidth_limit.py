@@ -26,8 +26,6 @@ class BandwidthLimitArgs:
         The set of arguments for constructing a BandwidthLimit resource.
 
         :param pulumi.Input[_builtins.int] bandwidth_limit: The bandwidth configured for the interconnected regions communication.
-               
-               ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the CEN.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of the two regions to interconnect. Must be two different regions.
         """
@@ -40,8 +38,6 @@ class BandwidthLimitArgs:
     def bandwidth_limit(self) -> pulumi.Input[_builtins.int]:
         """
         The bandwidth configured for the interconnected regions communication.
-
-        ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
         """
         return pulumi.get(self, "bandwidth_limit")
 
@@ -84,8 +80,6 @@ class _BandwidthLimitState:
         Input properties used for looking up and filtering BandwidthLimit resources.
 
         :param pulumi.Input[_builtins.int] bandwidth_limit: The bandwidth configured for the interconnected regions communication.
-               
-               ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the CEN.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of the two regions to interconnect. Must be two different regions.
         """
@@ -101,8 +95,6 @@ class _BandwidthLimitState:
     def bandwidth_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The bandwidth configured for the interconnected regions communication.
-
-        ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
         """
         return pulumi.get(self, "bandwidth_limit")
 
@@ -215,14 +207,12 @@ class BandwidthLimit(pulumi.CustomResource):
         $ pulumi import alicloud:cen/bandwidthLimit:BandwidthLimit example cen-abc123456:cn-beijing:eu-west-1
         ```
 
-        ->**NOTE:** The sequence of the region_id_1 and region_id_2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
+        > **NOTE:** The sequence of the region_id_1 and region_id_2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] bandwidth_limit: The bandwidth configured for the interconnected regions communication.
-               
-               ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the CEN.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of the two regions to interconnect. Must be two different regions.
         """
@@ -302,7 +292,7 @@ class BandwidthLimit(pulumi.CustomResource):
         $ pulumi import alicloud:cen/bandwidthLimit:BandwidthLimit example cen-abc123456:cn-beijing:eu-west-1
         ```
 
-        ->**NOTE:** The sequence of the region_id_1 and region_id_2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
+        > **NOTE:** The sequence of the region_id_1 and region_id_2 makes no difference when import. But the in the id of the resource, they are sorted lexicographically.
 
 
         :param str resource_name: The name of the resource.
@@ -362,8 +352,6 @@ class BandwidthLimit(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] bandwidth_limit: The bandwidth configured for the interconnected regions communication.
-               
-               ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the CEN.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of the two regions to interconnect. Must be two different regions.
         """
@@ -393,8 +381,6 @@ class BandwidthLimit(pulumi.CustomResource):
     def bandwidth_limit(self) -> pulumi.Output[_builtins.int]:
         """
         The bandwidth configured for the interconnected regions communication.
-
-        ->**NOTE:** The `cen.BandwidthLimit` resource depends on the related "cen.BandwidthPackageAttachment" resource and "cen.InstanceAttachment" resource.
         """
         return pulumi.get(self, "bandwidth_limit")
 

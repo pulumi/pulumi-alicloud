@@ -95,14 +95,14 @@ public class Eip extends com.pulumi.resources.CustomResource {
         return this.bandwidth;
     }
     /**
-     * The creation time of the EIP instance.
+     * (String) The creation time of the EIP instance.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the EIP instance.
+     * @return (String) The creation time of the EIP instance.
      * 
      */
     public Output<String> createTime() {
@@ -151,14 +151,14 @@ public class Eip extends com.pulumi.resources.CustomResource {
         return this.ensRegionId;
     }
     /**
-     * The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      * 
      */
     @Export(name="internetChargeType", refs={String.class}, tree="[0]")
     private Output<String> internetChargeType;
 
     /**
-     * @return The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+     * @return The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
      * 
      */
     public Output<String> internetChargeType() {
@@ -179,28 +179,28 @@ public class Eip extends com.pulumi.resources.CustomResource {
         return this.isp;
     }
     /**
-     * The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The billing method of the EIP. Valid value: `PayAsYouGo`.
+     * @return The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the EIP.
+     * @return (String) The status of the EIP.
      * 
      */
     public Output<String> status() {

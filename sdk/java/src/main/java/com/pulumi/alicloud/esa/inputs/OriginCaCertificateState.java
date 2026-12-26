@@ -31,14 +31,14 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,14 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * OriginCaCertificate Id
+     * (String) OriginCaCertificate Id
      * 
      */
     @Import(name="originCaCertificateId")
     private @Nullable Output<String> originCaCertificateId;
 
     /**
-     * @return OriginCaCertificate Id
+     * @return (String) OriginCaCertificate Id
      * 
      */
     public Optional<Output<String>> originCaCertificateId() {
@@ -91,14 +91,14 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Certificate status.
+     * (String) Certificate status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Certificate status.
+     * @return (String) Certificate status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -156,7 +156,7 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param originCaCertificateId OriginCaCertificate Id
+         * @param originCaCertificateId (String) OriginCaCertificate Id
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param originCaCertificateId OriginCaCertificate Id
+         * @param originCaCertificateId (String) OriginCaCertificate Id
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Certificate status.
+         * @param status (String) Certificate status.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class OriginCaCertificateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Certificate status.
+         * @param status (String) Certificate status.
          * 
          * @return builder
          * 

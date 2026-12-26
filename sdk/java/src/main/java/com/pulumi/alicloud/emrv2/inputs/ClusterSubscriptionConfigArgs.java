@@ -34,14 +34,14 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     @Import(name="autoRenew")
     private @Nullable Output<Boolean> autoRenew;
 
     /**
-     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+     * @return Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> autoRenew() {
@@ -64,14 +64,14 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     @Import(name="autoRenewDurationUnit")
     private @Nullable Output<String> autoRenewDurationUnit;
 
     /**
-     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     public Optional<Output<String>> autoRenewDurationUnit() {
@@ -94,14 +94,14 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     @Import(name="paymentDurationUnit", required=true)
     private Output<String> paymentDurationUnit;
 
     /**
-     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+     * @return If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
      * 
      */
     public Output<String> paymentDurationUnit() {
@@ -159,7 +159,7 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+         * @param autoRenew Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param autoRenewDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * @param autoRenewDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param autoRenewDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * @param autoRenewDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param paymentDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * @param paymentDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ClusterSubscriptionConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param paymentDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * @param paymentDurationUnit If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 

@@ -104,7 +104,7 @@ import (
 type SharedResource struct {
 	pulumi.CustomResourceState
 
-	// The time when the shared resource was associated with the resource share.
+	// (String) The time when the shared resource was associated with the resource share.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The name of a permission. If you do not configure this parameter, the system automatically associates the default permission for the specified resource type with the resource share.
 	//
@@ -114,7 +114,7 @@ type SharedResource struct {
 	PropertiesResourceArn pulumi.StringPtrOutput `pulumi:"propertiesResourceArn"`
 	// Associated resource ARN.
 	//
-	// > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+	// > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
 	ResourceArn pulumi.StringOutput `pulumi:"resourceArn"`
 	// The ID of the shared resource.
 	ResourceId pulumi.StringOutput `pulumi:"resourceId"`
@@ -124,7 +124,7 @@ type SharedResource struct {
 	ResourceShareId pulumi.StringOutput `pulumi:"resourceShareId"`
 	// The type of the shared resource.
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
-	// The association status.
+	// (String) The association status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -161,7 +161,7 @@ func GetSharedResource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SharedResource resources.
 type sharedResourceState struct {
-	// The time when the shared resource was associated with the resource share.
+	// (String) The time when the shared resource was associated with the resource share.
 	CreateTime *string `pulumi:"createTime"`
 	// The name of a permission. If you do not configure this parameter, the system automatically associates the default permission for the specified resource type with the resource share.
 	//
@@ -171,7 +171,7 @@ type sharedResourceState struct {
 	PropertiesResourceArn *string `pulumi:"propertiesResourceArn"`
 	// Associated resource ARN.
 	//
-	// > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+	// > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
 	ResourceArn *string `pulumi:"resourceArn"`
 	// The ID of the shared resource.
 	ResourceId *string `pulumi:"resourceId"`
@@ -181,12 +181,12 @@ type sharedResourceState struct {
 	ResourceShareId *string `pulumi:"resourceShareId"`
 	// The type of the shared resource.
 	ResourceType *string `pulumi:"resourceType"`
-	// The association status.
+	// (String) The association status.
 	Status *string `pulumi:"status"`
 }
 
 type SharedResourceState struct {
-	// The time when the shared resource was associated with the resource share.
+	// (String) The time when the shared resource was associated with the resource share.
 	CreateTime pulumi.StringPtrInput
 	// The name of a permission. If you do not configure this parameter, the system automatically associates the default permission for the specified resource type with the resource share.
 	//
@@ -196,7 +196,7 @@ type SharedResourceState struct {
 	PropertiesResourceArn pulumi.StringPtrInput
 	// Associated resource ARN.
 	//
-	// > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+	// > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
 	ResourceArn pulumi.StringPtrInput
 	// The ID of the shared resource.
 	ResourceId pulumi.StringPtrInput
@@ -206,7 +206,7 @@ type SharedResourceState struct {
 	ResourceShareId pulumi.StringPtrInput
 	// The type of the shared resource.
 	ResourceType pulumi.StringPtrInput
-	// The association status.
+	// (String) The association status.
 	Status pulumi.StringPtrInput
 }
 
@@ -229,7 +229,7 @@ type sharedResourceArgs struct {
 	PropertiesResourceArn *string `pulumi:"propertiesResourceArn"`
 	// Associated resource ARN.
 	//
-	// > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+	// > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
 	ResourceArn *string `pulumi:"resourceArn"`
 	// The ID of the shared resource.
 	ResourceId *string `pulumi:"resourceId"`
@@ -251,7 +251,7 @@ type SharedResourceArgs struct {
 	PropertiesResourceArn pulumi.StringPtrInput
 	// Associated resource ARN.
 	//
-	// > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+	// > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
 	ResourceArn pulumi.StringPtrInput
 	// The ID of the shared resource.
 	ResourceId pulumi.StringPtrInput
@@ -350,7 +350,7 @@ func (o SharedResourceOutput) ToSharedResourceOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The time when the shared resource was associated with the resource share.
+// (String) The time when the shared resource was associated with the resource share.
 func (o SharedResourceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedResource) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -369,7 +369,7 @@ func (o SharedResourceOutput) PropertiesResourceArn() pulumi.StringPtrOutput {
 
 // Associated resource ARN.
 //
-// > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+// > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
 func (o SharedResourceOutput) ResourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedResource) pulumi.StringOutput { return v.ResourceArn }).(pulumi.StringOutput)
 }
@@ -394,7 +394,7 @@ func (o SharedResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedResource) pulumi.StringOutput { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The association status.
+// (String) The association status.
 func (o SharedResourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SharedResource) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

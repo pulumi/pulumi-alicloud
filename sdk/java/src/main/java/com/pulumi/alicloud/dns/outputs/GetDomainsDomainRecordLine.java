@@ -10,21 +10,53 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDomainsDomainRecordLine {
+    /**
+     * @return (String) The code of the parent line.
+     * 
+     */
     private String fatherCode;
+    /**
+     * @return (String) The code of the line.
+     * 
+     */
     private String lineCode;
+    /**
+     * @return (String) The display name of the line.
+     * 
+     */
     private String lineDisplayName;
+    /**
+     * @return (String) The name of the line.
+     * 
+     */
     private String lineName;
 
     private GetDomainsDomainRecordLine() {}
+    /**
+     * @return (String) The code of the parent line.
+     * 
+     */
     public String fatherCode() {
         return this.fatherCode;
     }
+    /**
+     * @return (String) The code of the line.
+     * 
+     */
     public String lineCode() {
         return this.lineCode;
     }
+    /**
+     * @return (String) The display name of the line.
+     * 
+     */
     public String lineDisplayName() {
         return this.lineDisplayName;
     }
+    /**
+     * @return (String) The name of the line.
+     * 
+     */
     public String lineName() {
         return this.lineName;
     }

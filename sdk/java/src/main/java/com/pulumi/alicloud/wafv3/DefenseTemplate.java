@@ -100,14 +100,14 @@ public class DefenseTemplate extends com.pulumi.resources.CustomResource {
         return this.defenseScene;
     }
     /**
-     * Template ID
+     * (Int) Template ID
      * 
      */
     @Export(name="defenseTemplateId", refs={Integer.class}, tree="[0]")
     private Output<Integer> defenseTemplateId;
 
     /**
-     * @return Template ID
+     * @return (Int) Template ID
      * 
      */
     public Output<Integer> defenseTemplateId() {
@@ -231,8 +231,6 @@ public class DefenseTemplate extends com.pulumi.resources.CustomResource {
     }
     /**
      * The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      * 
      */
     @Export(name="templateType", refs={String.class}, tree="[0]")
@@ -240,8 +238,6 @@ public class DefenseTemplate extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The type of the protection rule template. Valid values:
-     * - **user_default:** default template.
-     * - **user_custom:** custom template.
      * 
      */
     public Output<String> templateType() {

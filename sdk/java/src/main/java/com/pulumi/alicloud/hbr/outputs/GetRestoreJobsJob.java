@@ -12,121 +12,137 @@ import java.util.Objects;
 @CustomType
 public final class GetRestoreJobsJob {
     /**
-     * @return The actual size of Snapshot.
+     * @return (String) The actual size of Snapshot.
      * 
      */
     private String actualBytes;
     /**
-     * @return The actual number of files.
+     * @return (String) The actual number of files.
      * 
      */
     private String actualItems;
     /**
-     * @return The size of restore job recovered.
+     * @return (String) The size of restore job recovered.
      * 
      */
     private String bytesDone;
     /**
-     * @return The total size of restore job recovered.
+     * @return (String) The total size of restore job recovered.
      * 
      */
     private String bytesTotal;
     /**
-     * @return The completion time of restore Job.
+     * @return (String) The completion time of restore Job.
      * 
      */
     private String completeTime;
     /**
-     * @return The creation time of restore job.
+     * @return (String) The creation time of restore job.
      * 
      */
     private String createTime;
+    /**
+     * @return (String) The error file of the recovery task.
+     * 
+     */
     private String errorFile;
     /**
-     * @return The error message of recovery task execution.
+     * @return (String) The error message of recovery task execution.
      * 
      */
     private String errorMessage;
     /**
-     * @return The expiration time of restore job. Unix Time in seconds.
+     * @return (String) The expiration time of restore job. Unix Time in seconds.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the restore job.
+     * @return (String) The ID of the restore job.
      * 
      */
     private String id;
     /**
-     * @return The number of items restore job recovered.
+     * @return (String) The number of items restore job recovered.
      * 
      */
     private String itemsDone;
     /**
-     * @return The total number of items restore job recovered.
+     * @return (String) The total number of items restore job recovered.
      * 
      */
     private String itemsTotal;
     /**
-     * @return Recovery Options.
+     * @return (String) Recovery Options.
      * 
      */
     private String options;
+    /**
+     * @return (String) The parent ID of the restore job.
+     * 
+     */
     private String parentId;
     /**
-     * @return The recovery progress.
+     * @return (Int) The recovery progress.
      * 
      */
     private Integer progress;
     /**
-     * @return The ID of restore job.
+     * @return (String) The ID of restore job.
      * 
      */
     private String restoreJobId;
     /**
-     * @return The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
+     * @return The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
      * 
      */
     private String restoreType;
     /**
-     * @return The hashcode of Snapshot.
+     * @return (String) The hashcode of Snapshot.
      * 
      */
     private String snapshotHash;
     /**
-     * @return The ID of Snapshot.
+     * @return (String) The ID of Snapshot.
      * 
      */
     private String snapshotId;
     /**
-     * @return The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+     * @return The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
      * 
      */
     private String sourceType;
     /**
-     * @return The start time of restore job. Unix Time in Seconds.
+     * @return (String) The start time of restore job. Unix Time in Seconds.
      * 
      */
     private String startTime;
     /**
-     * @return The status of restore job.
+     * @return The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
      * 
      */
     private String status;
     /**
-     * @return The name of target ofo OSS bucket.
+     * @return The name of target OSS bucket.
      * 
      */
     private String targetBucket;
+    /**
+     * @return (String) The target client ID.
+     * 
+     */
     private String targetClientId;
     /**
-     * @return The creation time of destination file system.
+     * @return (String) The creation time of destination file system.
      * 
      */
     private String targetCreateTime;
+    /**
+     * @return (String) The target data source ID.
+     * 
+     */
     private String targetDataSourceId;
     /**
-     * @return The ID of destination file system.
+     * @return Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
      * 
      */
     private String targetFileSystemId;
@@ -136,195 +152,211 @@ public final class GetRestoreJobsJob {
      */
     private String targetInstanceId;
     /**
-     * @return The target file path of ECS instance.
+     * @return (String) The target file path of ECS instance.
      * 
      */
     private String targetPath;
     /**
-     * @return The file prefix of target OSS object.
+     * @return (String) The file prefix of target OSS object.
      * 
      */
     private String targetPrefix;
     /**
-     * @return The update Time of restore job. Unix Time in Seconds.
+     * @return (String) The update Time of restore job. Unix Time in Seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of backup vault.
+     * @return The list of backup vault IDs.
      * 
      */
     private String vaultId;
 
     private GetRestoreJobsJob() {}
     /**
-     * @return The actual size of Snapshot.
+     * @return (String) The actual size of Snapshot.
      * 
      */
     public String actualBytes() {
         return this.actualBytes;
     }
     /**
-     * @return The actual number of files.
+     * @return (String) The actual number of files.
      * 
      */
     public String actualItems() {
         return this.actualItems;
     }
     /**
-     * @return The size of restore job recovered.
+     * @return (String) The size of restore job recovered.
      * 
      */
     public String bytesDone() {
         return this.bytesDone;
     }
     /**
-     * @return The total size of restore job recovered.
+     * @return (String) The total size of restore job recovered.
      * 
      */
     public String bytesTotal() {
         return this.bytesTotal;
     }
     /**
-     * @return The completion time of restore Job.
+     * @return (String) The completion time of restore Job.
      * 
      */
     public String completeTime() {
         return this.completeTime;
     }
     /**
-     * @return The creation time of restore job.
+     * @return (String) The creation time of restore job.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
+    /**
+     * @return (String) The error file of the recovery task.
+     * 
+     */
     public String errorFile() {
         return this.errorFile;
     }
     /**
-     * @return The error message of recovery task execution.
+     * @return (String) The error message of recovery task execution.
      * 
      */
     public String errorMessage() {
         return this.errorMessage;
     }
     /**
-     * @return The expiration time of restore job. Unix Time in seconds.
+     * @return (String) The expiration time of restore job. Unix Time in seconds.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the restore job.
+     * @return (String) The ID of the restore job.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The number of items restore job recovered.
+     * @return (String) The number of items restore job recovered.
      * 
      */
     public String itemsDone() {
         return this.itemsDone;
     }
     /**
-     * @return The total number of items restore job recovered.
+     * @return (String) The total number of items restore job recovered.
      * 
      */
     public String itemsTotal() {
         return this.itemsTotal;
     }
     /**
-     * @return Recovery Options.
+     * @return (String) Recovery Options.
      * 
      */
     public String options() {
         return this.options;
     }
+    /**
+     * @return (String) The parent ID of the restore job.
+     * 
+     */
     public String parentId() {
         return this.parentId;
     }
     /**
-     * @return The recovery progress.
+     * @return (Int) The recovery progress.
      * 
      */
     public Integer progress() {
         return this.progress;
     }
     /**
-     * @return The ID of restore job.
+     * @return (String) The ID of restore job.
      * 
      */
     public String restoreJobId() {
         return this.restoreJobId;
     }
     /**
-     * @return The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
+     * @return The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
      * 
      */
     public String restoreType() {
         return this.restoreType;
     }
     /**
-     * @return The hashcode of Snapshot.
+     * @return (String) The hashcode of Snapshot.
      * 
      */
     public String snapshotHash() {
         return this.snapshotHash;
     }
     /**
-     * @return The ID of Snapshot.
+     * @return (String) The ID of Snapshot.
      * 
      */
     public String snapshotId() {
         return this.snapshotId;
     }
     /**
-     * @return The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+     * @return The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return The start time of restore job. Unix Time in Seconds.
+     * @return (String) The start time of restore job. Unix Time in Seconds.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return The status of restore job.
+     * @return The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The name of target ofo OSS bucket.
+     * @return The name of target OSS bucket.
      * 
      */
     public String targetBucket() {
         return this.targetBucket;
     }
+    /**
+     * @return (String) The target client ID.
+     * 
+     */
     public String targetClientId() {
         return this.targetClientId;
     }
     /**
-     * @return The creation time of destination file system.
+     * @return (String) The creation time of destination file system.
      * 
      */
     public String targetCreateTime() {
         return this.targetCreateTime;
     }
+    /**
+     * @return (String) The target data source ID.
+     * 
+     */
     public String targetDataSourceId() {
         return this.targetDataSourceId;
     }
     /**
-     * @return The ID of destination file system.
+     * @return Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
      * 
      */
     public String targetFileSystemId() {
@@ -338,28 +370,28 @@ public final class GetRestoreJobsJob {
         return this.targetInstanceId;
     }
     /**
-     * @return The target file path of ECS instance.
+     * @return (String) The target file path of ECS instance.
      * 
      */
     public String targetPath() {
         return this.targetPath;
     }
     /**
-     * @return The file prefix of target OSS object.
+     * @return (String) The file prefix of target OSS object.
      * 
      */
     public String targetPrefix() {
         return this.targetPrefix;
     }
     /**
-     * @return The update Time of restore job. Unix Time in Seconds.
+     * @return (String) The update Time of restore job. Unix Time in Seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of backup vault.
+     * @return The list of backup vault IDs.
      * 
      */
     public String vaultId() {

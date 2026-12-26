@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCustomerGatewaysResult {
     /**
-     * @return A list of VPN customer gateways. Each element contains the following attributes:
+     * @return A list of VPN customer gateways.
      * 
      */
     private List<GetCustomerGatewaysGateway> gateways;
@@ -25,13 +25,13 @@ public final class GetCustomerGatewaysResult {
      */
     private String id;
     /**
-     * @return IDs of VPN customer gateway.
+     * @return (List) IDs of VPN customer gateway.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return names of VPN customer gateway.
+     * @return (List) names of VPN customer gateway.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetCustomerGatewaysResult {
 
     private GetCustomerGatewaysResult() {}
     /**
-     * @return A list of VPN customer gateways. Each element contains the following attributes:
+     * @return A list of VPN customer gateways.
      * 
      */
     public List<GetCustomerGatewaysGateway> gateways() {
@@ -53,7 +53,7 @@ public final class GetCustomerGatewaysResult {
         return this.id;
     }
     /**
-     * @return IDs of VPN customer gateway.
+     * @return (List) IDs of VPN customer gateway.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetCustomerGatewaysResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return names of VPN customer gateway.
+     * @return (List) names of VPN customer gateway.
      * 
      */
     public List<String> names() {

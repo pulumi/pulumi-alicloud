@@ -91,6 +91,7 @@ import javax.annotation.Nullable;
  *             .instanceChargeType("PostPaid")
  *             .category("Basic")
  *             .dbInstanceStorageType("cloud_essd")
+ *             .dbInstanceClass("mysql.n2.medium.1")
  *             .build());
  * 
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
@@ -106,7 +107,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleSecurityGroup = new SecurityGroup("exampleSecurityGroup", SecurityGroupArgs.builder()
- *             .name(name)
+ *             .securityGroupName(name)
  *             .vpcId(exampleNetwork.id())
  *             .build());
  * 
@@ -114,7 +115,7 @@ import javax.annotation.Nullable;
  *             .engine("MySQL")
  *             .engineVersion("8.0")
  *             .instanceType(exampleGetInstanceClasses.instanceClasses()[0].instanceClass())
- *             .instanceStorage(exampleGetInstanceClasses.instanceClasses()[0].storageRanges().min())
+ *             .instanceStorage(exampleGetInstanceClasses.instanceClasses()[0].storageRanges()[0].min())
  *             .instanceChargeType("Postpaid")
  *             .instanceName(name)
  *             .vswitchId(exampleSwitch.id())
@@ -125,20 +126,20 @@ import javax.annotation.Nullable;
  * 
  *         var exampleRdsAccount = new RdsAccount("exampleRdsAccount", RdsAccountArgs.builder()
  *             .dbInstanceId(exampleInstance.id())
- *             .accountName("test_mysql")
+ *             .accountName("example_mysql")
  *             .accountPassword("N1cetest")
  *             .build());
  * 
  *         var exampleDatabase = new Database("exampleDatabase", DatabaseArgs.builder()
  *             .instanceId(exampleInstance.id())
- *             .name(name)
+ *             .dataBaseName(name)
  *             .build());
  * 
  *         var exampleAccountPrivilege = new AccountPrivilege("exampleAccountPrivilege", AccountPrivilegeArgs.builder()
  *             .instanceId(exampleInstance.id())
  *             .accountName(exampleRdsAccount.accountName())
  *             .privilege("ReadWrite")
- *             .dbNames(exampleDatabase.name())
+ *             .dbNames(exampleDatabase.dataBaseName())
  *             .build());
  * 
  *         var exampleSubscriptionJob = new SubscriptionJob("exampleSubscriptionJob", SubscriptionJobArgs.builder()
@@ -148,13 +149,13 @@ import javax.annotation.Nullable;
  *             .sourceEndpointRegion(example.regions()[0].id())
  *             .sourceEndpointInstanceType("RDS")
  *             .sourceEndpointInstanceId(exampleInstance.id())
- *             .sourceEndpointDatabaseName(exampleDatabase.name())
+ *             .sourceEndpointDatabaseName(exampleDatabase.dataBaseName())
  *             .sourceEndpointUserName(exampleRdsAccount.accountName())
  *             .sourceEndpointPassword(exampleRdsAccount.accountPassword())
- *             .dbList(exampleDatabase.name().applyValue(_name -> serializeJson(
+ *             .dbList(exampleDatabase.dataBaseName().applyValue(_dataBaseName -> serializeJson(
  *                 jsonObject(
- *                     jsonProperty(_name, jsonObject(
- *                         jsonProperty("name", _name),
+ *                     jsonProperty(_dataBaseName, jsonObject(
+ *                         jsonProperty("name", _dataBaseName),
  *                         jsonProperty("all", true)
  *                     ))
  *                 ))))
@@ -173,11 +174,15 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * DTS Subscription Job can be imported using the id, e.g.
+ * DTS Subscription Job can be imported using its canonical `DtsJobId`, e.g.
  * 
  * ```sh
- * $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example &lt;id&gt;
+ * $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example &lt;DtsJobId&gt;
  * ```
+ * 
+ * The import ID must exactly match `DtsJobId` returned by `DescribeDtsJobDetail`. A DTS instance ID (`DtsInstanceID`) is not a job ID, even if the detail API accepts it as a lookup key. Import rejects a different or missing job identity and does not automatically bind to another task.
+ * 
+ * If existing state contains an instance ID, first back up the state and verify the intended job in DTS. Remove only the incorrect local state binding with `terraform state rm`, then explicitly import the verified `DtsJobId`. Do not delete the cloud job to correct its state binding. If the original job has been deleted or rebuilt, verify the replacement separately before importing it.
  * 
  */
 @ResourceType(type="alicloud:dts/subscriptionJob:SubscriptionJob")
@@ -547,14 +552,14 @@ public class SubscriptionJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceEndpointPassword);
     }
     /**
-     * The port of source database.
+     * The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
      * 
      */
     @Export(name="sourceEndpointPort", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sourceEndpointPort;
 
     /**
-     * @return The port of source database.
+     * @return The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
      * 
      */
     public Output<Optional<String>> sourceEndpointPort() {
@@ -589,6 +594,20 @@ public class SubscriptionJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceEndpointRole);
     }
     /**
+     * The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+     * 
+     */
+    @Export(name="sourceEndpointSsl", refs={String.class}, tree="[0]")
+    private Output<String> sourceEndpointSsl;
+
+    /**
+     * @return The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+     * 
+     */
+    public Output<String> sourceEndpointSsl() {
+        return this.sourceEndpointSsl;
+    }
+    /**
      * The username of source database instance account.
      * 
      */
@@ -603,14 +622,14 @@ public class SubscriptionJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceEndpointUserName);
     }
     /**
-     * The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+     * The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+     * @return The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
      * 
      */
     public Output<String> status() {

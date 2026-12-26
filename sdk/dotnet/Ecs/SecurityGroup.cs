@@ -24,23 +24,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// Basic Usage
     /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using AliCloud = Pulumi.AliCloud;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var @default = new AliCloud.Ecs.SecurityGroup("default", new()
-    ///     {
-    ///         SecurityGroupName = "terraform-example",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// Basic Usage for VPC
+    /// Create a basic security group in its own VPC. The group uses the default internal connectivity policy.
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -65,6 +49,32 @@ namespace Pulumi.AliCloud.Ecs
     /// });
     /// ```
     /// 
+    /// Isolate instances within a basic security group
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @default = new AliCloud.Vpc.Network("default", new()
+    ///     {
+    ///         VpcName = "terraform-example",
+    ///         CidrBlock = "172.16.0.0/16",
+    ///     });
+    /// 
+    ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
+    ///     {
+    ///         SecurityGroupName = "terraform-example",
+    ///         VpcId = @default.Id,
+    ///         InnerAccessPolicy = "Drop",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
     /// ## Module Support
@@ -84,7 +94,7 @@ namespace Pulumi.AliCloud.Ecs
     public partial class SecurityGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.239.0) The time when the security group was created.
+        /// (String, Available since v1.239.0) The time when the security group was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -103,9 +113,11 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool> InnerAccess { get; private set; } = null!;
 
         /// <summary>
-        /// The internal access control policy of the security group. Valid values:
+        /// The connectivity policy between instances in the security group. It conflicts with the deprecated `InnerAccess` argument. When creating a basic (`Normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
         /// - `Accept`: The internal interconnectivity policy.
         /// - `Drop`: The internal isolation policy.
+        /// 
+        /// &gt; **NOTE:** This setting can be changed only for a basic (`Normal`) security group. Advanced (`Enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         /// </summary>
         [Output("innerAccessPolicy")]
         public Output<string> InnerAccessPolicy { get; private set; } = null!;
@@ -118,7 +130,9 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group to which the security group belongs.
+        /// 
+        /// &gt; **NOTE:** From version 1.115.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
@@ -134,6 +148,12 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         [Output("securityGroupType")]
         public Output<string> SecurityGroupType { get; private set; } = null!;
+
+        /// <summary>
+        /// (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `True` means the security group is used by a cloud product or a virtual carrier.
+        /// </summary>
+        [Output("serviceManaged")]
+        public Output<bool> ServiceManaged { get; private set; } = null!;
 
         /// <summary>
         /// A mapping of tags to assign to the resource.
@@ -207,9 +227,11 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? InnerAccess { get; set; }
 
         /// <summary>
-        /// The internal access control policy of the security group. Valid values:
+        /// The connectivity policy between instances in the security group. It conflicts with the deprecated `InnerAccess` argument. When creating a basic (`Normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
         /// - `Accept`: The internal interconnectivity policy.
         /// - `Drop`: The internal isolation policy.
+        /// 
+        /// &gt; **NOTE:** This setting can be changed only for a basic (`Normal`) security group. Advanced (`Enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         /// </summary>
         [Input("innerAccessPolicy")]
         public Input<string>? InnerAccessPolicy { get; set; }
@@ -222,7 +244,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group to which the security group belongs.
+        /// 
+        /// &gt; **NOTE:** From version 1.115.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -266,7 +290,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class SecurityGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.239.0) The time when the security group was created.
+        /// (String, Available since v1.239.0) The time when the security group was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -285,9 +309,11 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? InnerAccess { get; set; }
 
         /// <summary>
-        /// The internal access control policy of the security group. Valid values:
+        /// The connectivity policy between instances in the security group. It conflicts with the deprecated `InnerAccess` argument. When creating a basic (`Normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
         /// - `Accept`: The internal interconnectivity policy.
         /// - `Drop`: The internal isolation policy.
+        /// 
+        /// &gt; **NOTE:** This setting can be changed only for a basic (`Normal`) security group. Advanced (`Enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         /// </summary>
         [Input("innerAccessPolicy")]
         public Input<string>? InnerAccessPolicy { get; set; }
@@ -300,7 +326,9 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group to which the security group belongs.
+        /// 
+        /// &gt; **NOTE:** From version 1.115.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -316,6 +344,12 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         [Input("securityGroupType")]
         public Input<string>? SecurityGroupType { get; set; }
+
+        /// <summary>
+        /// (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `True` means the security group is used by a cloud product or a virtual carrier.
+        /// </summary>
+        [Input("serviceManaged")]
+        public Input<bool>? ServiceManaged { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;

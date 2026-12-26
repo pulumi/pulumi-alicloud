@@ -70,7 +70,7 @@ class GetTriggersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of FC triggers ids.
+        (List) A list of FC triggers ids.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetTriggersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of FC triggers names.
+        (List) A list of FC triggers names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetTriggersResult:
     @pulumi.getter
     def triggers(self) -> Sequence['outputs.GetTriggersTriggerResult']:
         """
-        A list of FC triggers. Each element contains the following attributes:
+        A list of FC triggers.
         """
         return pulumi.get(self, "triggers")
 
@@ -130,6 +130,8 @@ def get_triggers(function_name: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTriggersResult:
     """
     This data source provides the Function Compute triggers of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.17.0+.
 
     ## Example Usage
 
@@ -176,6 +178,8 @@ def get_triggers_output(function_name: pulumi.Input[Optional[_builtins.str]] = N
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTriggersResult]:
     """
     This data source provides the Function Compute triggers of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.17.0+.
 
     ## Example Usage
 

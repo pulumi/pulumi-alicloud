@@ -165,7 +165,7 @@ type BasicAccelerateIpEndpointRelation struct {
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
 	// The ID of the Basic Endpoint.
 	EndpointId pulumi.StringOutput `pulumi:"endpointId"`
-	// The status of the Basic Accelerate Ip Endpoint Relation.
+	// (String) The status of the Basic Accelerate Ip Endpoint Relation.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -214,7 +214,7 @@ type basicAccelerateIpEndpointRelationState struct {
 	AcceleratorId *string `pulumi:"acceleratorId"`
 	// The ID of the Basic Endpoint.
 	EndpointId *string `pulumi:"endpointId"`
-	// The status of the Basic Accelerate Ip Endpoint Relation.
+	// (String) The status of the Basic Accelerate Ip Endpoint Relation.
 	Status *string `pulumi:"status"`
 }
 
@@ -225,7 +225,7 @@ type BasicAccelerateIpEndpointRelationState struct {
 	AcceleratorId pulumi.StringPtrInput
 	// The ID of the Basic Endpoint.
 	EndpointId pulumi.StringPtrInput
-	// The status of the Basic Accelerate Ip Endpoint Relation.
+	// (String) The status of the Basic Accelerate Ip Endpoint Relation.
 	Status pulumi.StringPtrInput
 }
 
@@ -360,7 +360,7 @@ func (o BasicAccelerateIpEndpointRelationOutput) EndpointId() pulumi.StringOutpu
 	return o.ApplyT(func(v *BasicAccelerateIpEndpointRelation) pulumi.StringOutput { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The status of the Basic Accelerate Ip Endpoint Relation.
+// (String) The status of the Basic Accelerate Ip Endpoint Relation.
 func (o BasicAccelerateIpEndpointRelationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicAccelerateIpEndpointRelation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

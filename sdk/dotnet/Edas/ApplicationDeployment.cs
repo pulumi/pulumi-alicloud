@@ -125,6 +125,14 @@ namespace Pulumi.AliCloud.Edas
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Edas Application Deployment can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:edas/applicationDeployment:ApplicationDeployment example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:edas/applicationDeployment:ApplicationDeployment")]
     public partial class ApplicationDeployment : global::Pulumi.CustomResource
@@ -142,7 +150,7 @@ namespace Pulumi.AliCloud.Edas
         public Output<string> GroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Last package version deployed.
+        /// (String) Last package version deployed.
         /// </summary>
         [Output("lastPackageVersion")]
         public Output<string> LastPackageVersion { get; private set; } = null!;
@@ -250,7 +258,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
-        /// Last package version deployed.
+        /// (String) Last package version deployed.
         /// </summary>
         [Input("lastPackageVersion")]
         public Input<string>? LastPackageVersion { get; set; }

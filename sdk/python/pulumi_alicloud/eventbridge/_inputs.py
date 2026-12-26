@@ -714,7 +714,9 @@ class ConnectionAuthParametersOauthParametersOauthHttpParametersQueryStringParam
 class ConnectionNetworkParametersArgsDict(TypedDict):
     network_type: pulumi.Input[_builtins.str]
     """
-    The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
+    The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+
+    > **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
     """
     security_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -737,7 +739,9 @@ class ConnectionNetworkParametersArgs:
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitche_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] network_type: The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
+        :param pulumi.Input[_builtins.str] network_type: The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+               
+               > **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitche_id: The ID of the VSwitch.
@@ -754,7 +758,9 @@ class ConnectionNetworkParametersArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
+        The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+
+        > **NOTE:** If you set `network_type` to `PrivateNetwork`, you must configure `vpc_id`, `vswitche_id`, and `security_group_id`.
         """
         return pulumi.get(self, "network_type")
 
@@ -819,7 +825,7 @@ class EventSourceV2SourceHttpEventParametersArgsDict(TypedDict):
     """
     public_web_hook_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The public network request URL.
+    (List) The public network request URL.
     """
     referers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -841,7 +847,7 @@ class EventSourceV2SourceHttpEventParametersArgsDict(TypedDict):
     """
     vpc_web_hook_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The intranet request URL.
+    (List) The intranet request URL.
     """
 
 @pulumi.input_type
@@ -866,7 +872,7 @@ class EventSourceV2SourceHttpEventParametersArgs:
                - OPTIONS
                - TRACE
                - CONNECT
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_web_hook_urls: The public network request URL.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_web_hook_urls: (List) The public network request URL.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] referers: Security domain name configuration. This parameter must be set only when SecurityConfig is set to referer. You can fill in the domain name.
         :param pulumi.Input[_builtins.str] security_config: Select the type of security configuration. The optional range is as follows:
                - none: No configuration is required.
@@ -876,7 +882,7 @@ class EventSourceV2SourceHttpEventParametersArgs:
                - HTTP
                - HTTPS
                - HTTP&HTTPS
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_web_hook_urls: The intranet request URL.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_web_hook_urls: (List) The intranet request URL.
         """
         if ips is not None:
             pulumi.set(__self__, "ips", ips)
@@ -930,7 +936,7 @@ class EventSourceV2SourceHttpEventParametersArgs:
     @pulumi.getter(name="publicWebHookUrls")
     def public_web_hook_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The public network request URL.
+        (List) The public network request URL.
         """
         return pulumi.get(self, "public_web_hook_urls")
 
@@ -984,7 +990,7 @@ class EventSourceV2SourceHttpEventParametersArgs:
     @pulumi.getter(name="vpcWebHookUrls")
     def vpc_web_hook_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The intranet request URL.
+        (List) The intranet request URL.
         """
         return pulumi.get(self, "vpc_web_hook_urls")
 
@@ -1983,7 +1989,8 @@ class RuleTargetArgsDict(TypedDict):
     type: pulumi.Input[_builtins.str]
     """
     The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-    **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+
+    > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
     """
     dead_letter_queue: NotRequired[pulumi.Input[Optional['RuleTargetDeadLetterQueueArgsDict']]]
     """
@@ -2010,7 +2017,8 @@ class RuleTargetArgs:
         :param pulumi.Input[Sequence[pulumi.Input['RuleTargetParamListArgs']]] param_lists: The parameters that are configured for the event target. See `param_list` below.
         :param pulumi.Input[_builtins.str] target_id: The ID of the custom event target.
         :param pulumi.Input[_builtins.str] type: The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-               **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+               
+               > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
         :param pulumi.Input['RuleTargetDeadLetterQueueArgs'] dead_letter_queue: The dead letter queue. Events that are not processed or exceed the number of retries will be written to the dead letter. Support message service MNS and message queue RocketMQ. See `dead_letter_queue` below.
         :param pulumi.Input[_builtins.str] push_retry_strategy: The retry policy that is used to push the event. Valid values:
                - `BACKOFF_RETRY`: Backoff retry. The request can be retried up to three times. The interval between two consecutive retries is a random value between 10 and 20 seconds.
@@ -2066,7 +2074,8 @@ class RuleTargetArgs:
     def type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-        **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+
+        > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
         """
         return pulumi.get(self, "type")
 
@@ -2147,19 +2156,7 @@ class RuleTargetParamListArgsDict(TypedDict):
     """
     The value of the event target parameter.
 
-    > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-
-    ```
-    param_list {
-    resource_key = "IsBase64Encode"
-    form         = "CONSTANT"
-    value        = "false"
-    template     = ""
-    }
-    ```
-
-    In order to fix the diff, from version 1.160.0, this resource has removed the param which `resource_key = "IsBase64Encode"` and `value = "false"`.
-    If you want to set `resource_key = "IsBase64Encode"`, please avoid to set `value = "false"`.
+    > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
     """
 
 @pulumi.input_type
@@ -2175,19 +2172,7 @@ class RuleTargetParamListArgs:
         :param pulumi.Input[_builtins.str] template: The template of the event target parameter.
         :param pulumi.Input[_builtins.str] value: The value of the event target parameter.
                
-               > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-               
-               ```
-               param_list {
-               resource_key = "IsBase64Encode"
-               form         = "CONSTANT"
-               value        = "false"
-               template     = ""
-               }
-               ```
-               
-               In order to fix the diff, from version 1.160.0, this resource has removed the param which `resource_key = "IsBase64Encode"` and `value = "false"`.
-               If you want to set `resource_key = "IsBase64Encode"`, please avoid to set `value = "false"`.
+               > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
         """
         pulumi.set(__self__, "form", form)
         pulumi.set(__self__, "resource_key", resource_key)
@@ -2238,19 +2223,7 @@ class RuleTargetParamListArgs:
         """
         The value of the event target parameter.
 
-        > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-
-        ```
-        param_list {
-        resource_key = "IsBase64Encode"
-        form         = "CONSTANT"
-        value        = "false"
-        template     = ""
-        }
-        ```
-
-        In order to fix the diff, from version 1.160.0, this resource has removed the param which `resource_key = "IsBase64Encode"` and `value = "false"`.
-        If you want to set `resource_key = "IsBase64Encode"`, please avoid to set `value = "false"`.
+        > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
         """
         return pulumi.get(self, "value")
 

@@ -52,10 +52,10 @@ class _LogAnalysisState:
         Input properties used for looking up and filtering LogAnalysis resources.
 
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system for which log delivery is enabled.
-        :param pulumi.Input[_builtins.str] logstore: The name of the Logstore that receives NAS logs.
-        :param pulumi.Input[_builtins.str] project: The name of the project that receives NAS logs.
-        :param pulumi.Input[_builtins.str] region: The Simple Log Service region of the log project.
-        :param pulumi.Input[_builtins.str] role_arn: The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        :param pulumi.Input[_builtins.str] logstore: (String) The name of the Logstore that receives NAS logs.
+        :param pulumi.Input[_builtins.str] project: (String) The name of the project that receives NAS logs.
+        :param pulumi.Input[_builtins.str] region: (String) The Simple Log Service region of the log project.
+        :param pulumi.Input[_builtins.str] role_arn: (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         """
         if file_system_id is not None:
             pulumi.set(__self__, "file_system_id", file_system_id)
@@ -84,7 +84,7 @@ class _LogAnalysisState:
     @pulumi.getter
     def logstore(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Logstore that receives NAS logs.
+        (String) The name of the Logstore that receives NAS logs.
         """
         return pulumi.get(self, "logstore")
 
@@ -96,7 +96,7 @@ class _LogAnalysisState:
     @pulumi.getter
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the project that receives NAS logs.
+        (String) The name of the project that receives NAS logs.
         """
         return pulumi.get(self, "project")
 
@@ -108,7 +108,7 @@ class _LogAnalysisState:
     @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Simple Log Service region of the log project.
+        (String) The Simple Log Service region of the log project.
         """
         return pulumi.get(self, "region")
 
@@ -120,7 +120,7 @@ class _LogAnalysisState:
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         """
         return pulumi.get(self, "role_arn")
 
@@ -270,10 +270,10 @@ class LogAnalysis(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] file_system_id: The ID of the file system for which log delivery is enabled.
-        :param pulumi.Input[_builtins.str] logstore: The name of the Logstore that receives NAS logs.
-        :param pulumi.Input[_builtins.str] project: The name of the project that receives NAS logs.
-        :param pulumi.Input[_builtins.str] region: The Simple Log Service region of the log project.
-        :param pulumi.Input[_builtins.str] role_arn: The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        :param pulumi.Input[_builtins.str] logstore: (String) The name of the Logstore that receives NAS logs.
+        :param pulumi.Input[_builtins.str] project: (String) The name of the project that receives NAS logs.
+        :param pulumi.Input[_builtins.str] region: (String) The Simple Log Service region of the log project.
+        :param pulumi.Input[_builtins.str] role_arn: (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -314,7 +314,7 @@ class LogAnalysis(pulumi.CustomResource):
     @pulumi.getter
     def logstore(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Logstore that receives NAS logs.
+        (String) The name of the Logstore that receives NAS logs.
         """
         return pulumi.get(self, "logstore")
 
@@ -322,7 +322,7 @@ class LogAnalysis(pulumi.CustomResource):
     @pulumi.getter
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the project that receives NAS logs.
+        (String) The name of the project that receives NAS logs.
         """
         return pulumi.get(self, "project")
 
@@ -330,7 +330,7 @@ class LogAnalysis(pulumi.CustomResource):
     @pulumi.getter
     def region(self) -> pulumi.Output[_builtins.str]:
         """
-        The Simple Log Service region of the log project.
+        (String) The Simple Log Service region of the log project.
         """
         return pulumi.get(self, "region")
 
@@ -338,7 +338,7 @@ class LogAnalysis(pulumi.CustomResource):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+        (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
         """
         return pulumi.get(self, "role_arn")
 

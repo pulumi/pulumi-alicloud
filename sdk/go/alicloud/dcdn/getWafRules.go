@@ -74,7 +74,7 @@ type GetWafRulesResult struct {
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
 	QueryArgs  *string  `pulumi:"queryArgs"`
-	// A list of Waf Rule Entries. Each element contains the following attributes:
+	// A list of Waf Rule Entries.
 	WafRules []GetWafRulesWafRule `pulumi:"wafRules"`
 }
 
@@ -139,7 +139,7 @@ func (o GetWafRulesResultOutput) QueryArgs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetWafRulesResult) *string { return v.QueryArgs }).(pulumi.StringPtrOutput)
 }
 
-// A list of Waf Rule Entries. Each element contains the following attributes:
+// A list of Waf Rule Entries.
 func (o GetWafRulesResultOutput) WafRules() GetWafRulesWafRuleArrayOutput {
 	return o.ApplyT(func(v GetWafRulesResult) []GetWafRulesWafRule { return v.WafRules }).(GetWafRulesWafRuleArrayOutput)
 }

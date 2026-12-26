@@ -43,6 +43,7 @@ import * as utilities from "../utilities";
  *     status: "Unused",
  * });
  * ```
+ *
  * Creating a PayAsYouGo eflo node
  *
  * ```typescript
@@ -177,13 +178,13 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string>;
     /**
-     * Node Model
+     * Node Model. This parameter conflicts with `machineType`.
      *
      * @deprecated Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
      */
     declare public readonly computingServer: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -225,7 +226,11 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly nodeGroupId: pulumi.Output<string>;
     /**
-     * node type
+     * The node type. Supported values:
+     * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+     * - `ebs-enhanced`: Enhanced EBS node specification.
+     * - `cpfs-enhanced`: Enhanced CPFS node specification.
+     * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
      */
     declare public readonly nodeType: pulumi.Output<string>;
     /**
@@ -235,7 +240,7 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly paymentRatio: pulumi.Output<string | undefined>;
     /**
-     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
      * The default is Subscription.
      */
     declare public readonly paymentType: pulumi.Output<string>;
@@ -252,19 +257,19 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly productForm: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Automatic renewal period, in months.
+     * Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
      *
      * > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      */
     declare public readonly renewPeriod: pulumi.Output<number | undefined>;
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * The default ManualRenewal.
      */
@@ -286,7 +291,7 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly stageNum: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the resource. Valid values: `Unused`, `Using`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -294,7 +299,7 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Custom Data
+     * The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      */
     declare public readonly userData: pulumi.Output<string>;
     /**
@@ -416,13 +421,13 @@ export interface NodeState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * Node Model
+     * Node Model. This parameter conflicts with `machineType`.
      *
      * @deprecated Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
      */
     computingServer?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -464,7 +469,11 @@ export interface NodeState {
      */
     nodeGroupId?: pulumi.Input<string | undefined>;
     /**
-     * node type
+     * The node type. Supported values:
+     * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+     * - `ebs-enhanced`: Enhanced EBS node specification.
+     * - `cpfs-enhanced`: Enhanced CPFS node specification.
+     * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
      */
     nodeType?: pulumi.Input<string | undefined>;
     /**
@@ -474,7 +483,7 @@ export interface NodeState {
      */
     paymentRatio?: pulumi.Input<string | undefined>;
     /**
-     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
      * The default is Subscription.
      */
     paymentType?: pulumi.Input<string | undefined>;
@@ -491,19 +500,19 @@ export interface NodeState {
      */
     productForm?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Automatic renewal period, in months.
+     * Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
      *
      * > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * The default ManualRenewal.
      */
@@ -525,7 +534,7 @@ export interface NodeState {
      */
     stageNum?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the resource. Valid values: `Unused`, `Using`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -533,7 +542,7 @@ export interface NodeState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Custom Data
+     * The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      */
     userData?: pulumi.Input<string | undefined>;
     /**
@@ -571,7 +580,7 @@ export interface NodeArgs {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * Node Model
+     * Node Model. This parameter conflicts with `machineType`.
      *
      * @deprecated Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
      */
@@ -615,7 +624,11 @@ export interface NodeArgs {
      */
     nodeGroupId?: pulumi.Input<string | undefined>;
     /**
-     * node type
+     * The node type. Supported values:
+     * - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+     * - `ebs-enhanced`: Enhanced EBS node specification.
+     * - `cpfs-enhanced`: Enhanced CPFS node specification.
+     * - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
      */
     nodeType?: pulumi.Input<string | undefined>;
     /**
@@ -625,7 +638,7 @@ export interface NodeArgs {
      */
     paymentRatio?: pulumi.Input<string | undefined>;
     /**
-     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+     * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
      * The default is Subscription.
      */
     paymentType?: pulumi.Input<string | undefined>;
@@ -642,15 +655,15 @@ export interface NodeArgs {
      */
     productForm?: pulumi.Input<string | undefined>;
     /**
-     * Automatic renewal period, in months.
+     * Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
      *
      * > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      */
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * The default ManualRenewal.
      */
@@ -672,7 +685,7 @@ export interface NodeArgs {
      */
     stageNum?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the resource. Valid values: `Unused`, `Using`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -680,7 +693,7 @@ export interface NodeArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Custom Data
+     * The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      */
     userData?: pulumi.Input<string | undefined>;
     /**

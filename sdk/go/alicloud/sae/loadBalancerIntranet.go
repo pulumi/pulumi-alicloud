@@ -157,7 +157,7 @@ type LoadBalancerIntranet struct {
 
 	// The target application ID that needs to be bound to the SLB.
 	AppId pulumi.StringOutput `pulumi:"appId"`
-	// Use designated private network SLBs that have been purchased to support non-shared instances.
+	// (String) Use designated private network SLBs that have been purchased to support non-shared instances.
 	IntranetIp pulumi.StringOutput `pulumi:"intranetIp"`
 	// The intranet SLB ID.
 	IntranetSlbId pulumi.StringPtrOutput `pulumi:"intranetSlbId"`
@@ -203,7 +203,7 @@ func GetLoadBalancerIntranet(ctx *pulumi.Context,
 type loadBalancerIntranetState struct {
 	// The target application ID that needs to be bound to the SLB.
 	AppId *string `pulumi:"appId"`
-	// Use designated private network SLBs that have been purchased to support non-shared instances.
+	// (String) Use designated private network SLBs that have been purchased to support non-shared instances.
 	IntranetIp *string `pulumi:"intranetIp"`
 	// The intranet SLB ID.
 	IntranetSlbId *string `pulumi:"intranetSlbId"`
@@ -214,7 +214,7 @@ type loadBalancerIntranetState struct {
 type LoadBalancerIntranetState struct {
 	// The target application ID that needs to be bound to the SLB.
 	AppId pulumi.StringPtrInput
-	// Use designated private network SLBs that have been purchased to support non-shared instances.
+	// (String) Use designated private network SLBs that have been purchased to support non-shared instances.
 	IntranetIp pulumi.StringPtrInput
 	// The intranet SLB ID.
 	IntranetSlbId pulumi.StringPtrInput
@@ -343,7 +343,7 @@ func (o LoadBalancerIntranetOutput) AppId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerIntranet) pulumi.StringOutput { return v.AppId }).(pulumi.StringOutput)
 }
 
-// Use designated private network SLBs that have been purchased to support non-shared instances.
+// (String) Use designated private network SLBs that have been purchased to support non-shared instances.
 func (o LoadBalancerIntranetOutput) IntranetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerIntranet) pulumi.StringOutput { return v.IntranetIp }).(pulumi.StringOutput)
 }

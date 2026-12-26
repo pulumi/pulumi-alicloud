@@ -120,14 +120,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apigateway/appAttachment:AppAttachment")
 public class AppAttachment extends com.pulumi.resources.CustomResource {
     /**
-     * The apiId that app apply to access.
+     * The `apiId` that app apply to access.
      * 
      */
     @Export(name="apiId", refs={String.class}, tree="[0]")
     private Output<String> apiId;
 
     /**
-     * @return The apiId that app apply to access.
+     * @return The `apiId` that app apply to access.
      * 
      */
     public Output<String> apiId() {
@@ -162,14 +162,14 @@ public class AppAttachment extends com.pulumi.resources.CustomResource {
         return this.groupId;
     }
     /**
-     * Stage that the app apply to access.
+     * Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     @Export(name="stageName", refs={String.class}, tree="[0]")
     private Output<String> stageName;
 
     /**
-     * @return Stage that the app apply to access.
+     * @return Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     public Output<String> stageName() {

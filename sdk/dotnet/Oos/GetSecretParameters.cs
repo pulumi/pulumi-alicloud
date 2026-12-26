@@ -259,7 +259,9 @@ namespace Pulumi.AliCloud.Oos
         }
 
         /// <summary>
-        /// Specifies whether to decrypt the parameter value. Default value: `False`. **Note:** `WithDecryption` takes effect only if `EnableDetails` is set to `True`.
+        /// Specifies whether to decrypt the parameter value. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** `WithDecryption` takes effect only if `EnableDetails` is set to `True`.
         /// </summary>
         [Input("withDecryption")]
         public bool? WithDecryption { get; set; }
@@ -339,7 +341,9 @@ namespace Pulumi.AliCloud.Oos
         }
 
         /// <summary>
-        /// Specifies whether to decrypt the parameter value. Default value: `False`. **Note:** `WithDecryption` takes effect only if `EnableDetails` is set to `True`.
+        /// Specifies whether to decrypt the parameter value. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** `WithDecryption` takes effect only if `EnableDetails` is set to `True`.
         /// </summary>
         [Input("withDecryption")]
         public Input<bool>? WithDecryption { get; set; }
@@ -362,26 +366,26 @@ namespace Pulumi.AliCloud.Oos
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Secret Parameter names.
+        /// (List) A list of Secret Parameter names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Oos Secret Parameters. Each element contains the following attributes:
+        /// A list of Oos Secret Parameters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSecretParametersParameterResult> Parameters;
         /// <summary>
-        /// The ID of the Resource Group.
+        /// (String) The ID of the Resource Group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The name of the encryption parameter.
+        /// (String) The name of the encryption parameter.
         /// </summary>
         public readonly string? SecretParameterName;
         public readonly string? SortField;
         public readonly string? SortOrder;
         /// <summary>
-        /// The tags of the parameter.
+        /// (Map) The tags of the parameter.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly bool? WithDecryption;

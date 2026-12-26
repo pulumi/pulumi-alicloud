@@ -17,14 +17,14 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
     public static final SynchronizationInstanceState Empty = new SynchronizationInstanceState();
 
     /**
-     * Whether to automatically renew when it expires. Valid values: `true`, `false`.
+     * Whether to automatically renew the instance when it expires. Valid values: `true`, `false`. This argument only takes effect when `paymentType` is `Subscription`; for `PayAsYouGo` instances it is ignored and not set by the provider. When `paymentType` is `Subscription`, the provider reads the actual renewal status from BSS on every refresh, including refreshes of instances whose configuration does not set `autoPay`, so the RAM user needs `bss:DescribeInstances`; if that lookup fails, the resource read fails. Setting it to `true` switches the instance to `AutoRenewal` and, when an existing instance is updated, requires `paymentDuration` and `paymentDurationUnit` to define the renewal period. In this case `paymentDuration` must be `1`, `2`, `3`, `6`, or `12`, and `paymentDurationUnit` must be `Month` or `Year`; these values can differ from the purchase duration accepted when the instance is created, where the renewal setting is passed through `AutoPay`. Setting it to `false` switches the instance to `ManualRenewal`, so the instance is retained but is not renewed automatically at expiry. BSS reports three renewal states (`AutoRenewal`, `ManualRenewal` and `NotRenewal`); `autoPay` is read as `false` for both `ManualRenewal` and `NotRenewal`, so the two states are not distinguishable in the state. The renewal setting is sent to BSS only when `autoPay` changes: because an instance in `NotRenewal` is already read as `false`, adding `autoPay = &#34;false&#34;` to its configuration produces no change and does not trigger an update, so the instance is still released at expiry. To retain such an instance, set `autoPay = &#34;true&#34;` first and then back to `false`, or change the renewal setting in the console. The renewal period is applied when `autoPay` is set or changed; changing only `paymentDuration` or `paymentDurationUnit` on an existing instance does not update the renewal setting. Changing `autoPay` on an existing subscription instance updates its auto-renew setting in place. The RAM user must be granted `bss:ModifyPrepaidInstanceAutoRenew` to change the setting and `bss:DescribeInstances` to read it back. For an existing subscription instance whose configuration already sets `autoPay`, the next apply reconciles the instance with the configured value, which can overwrite a renewal setting changed in the console.
      * 
      */
     @Import(name="autoPay")
     private @Nullable Output<String> autoPay;
 
     /**
-     * @return Whether to automatically renew when it expires. Valid values: `true`, `false`.
+     * @return Whether to automatically renew the instance when it expires. Valid values: `true`, `false`. This argument only takes effect when `paymentType` is `Subscription`; for `PayAsYouGo` instances it is ignored and not set by the provider. When `paymentType` is `Subscription`, the provider reads the actual renewal status from BSS on every refresh, including refreshes of instances whose configuration does not set `autoPay`, so the RAM user needs `bss:DescribeInstances`; if that lookup fails, the resource read fails. Setting it to `true` switches the instance to `AutoRenewal` and, when an existing instance is updated, requires `paymentDuration` and `paymentDurationUnit` to define the renewal period. In this case `paymentDuration` must be `1`, `2`, `3`, `6`, or `12`, and `paymentDurationUnit` must be `Month` or `Year`; these values can differ from the purchase duration accepted when the instance is created, where the renewal setting is passed through `AutoPay`. Setting it to `false` switches the instance to `ManualRenewal`, so the instance is retained but is not renewed automatically at expiry. BSS reports three renewal states (`AutoRenewal`, `ManualRenewal` and `NotRenewal`); `autoPay` is read as `false` for both `ManualRenewal` and `NotRenewal`, so the two states are not distinguishable in the state. The renewal setting is sent to BSS only when `autoPay` changes: because an instance in `NotRenewal` is already read as `false`, adding `autoPay = &#34;false&#34;` to its configuration produces no change and does not trigger an update, so the instance is still released at expiry. To retain such an instance, set `autoPay = &#34;true&#34;` first and then back to `false`, or change the renewal setting in the console. The renewal period is applied when `autoPay` is set or changed; changing only `paymentDuration` or `paymentDurationUnit` on an existing instance does not update the renewal setting. Changing `autoPay` on an existing subscription instance updates its auto-renew setting in place. The RAM user must be granted `bss:ModifyPrepaidInstanceAutoRenew` to change the setting and `bss:DescribeInstances` to read it back. For an existing subscription instance whose configuration already sets `autoPay`, the next apply reconciles the instance with the configured value, which can overwrite a renewal setting changed in the console.
      * 
      */
     public Optional<Output<String>> autoPay() {
@@ -77,14 +77,14 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
     }
 
     /**
-     * The type of destination engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+     * The type of destination engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
      * 
      */
     @Import(name="destinationEndpointEngineName")
     private @Nullable Output<String> destinationEndpointEngineName;
 
     /**
-     * @return The type of destination engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+     * @return The type of destination engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
      * 
      */
     public Optional<Output<String>> destinationEndpointEngineName() {
@@ -107,14 +107,14 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
     }
 
     /**
-     * The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+     * The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. **Note: The parameter is immutable after resource creation.** The class is applied only when the instance is created; this resource does not change the class of an existing instance, and an update to this argument is not applied. To upgrade the class of the synchronization instance, change `instanceClass` on the corresponding `alicloud.dts.SynchronizationJob`, and keep this argument consistent with the resulting class.
      * 
      */
     @Import(name="instanceClass")
     private @Nullable Output<String> instanceClass;
 
     /**
-     * @return The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+     * @return The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. **Note: The parameter is immutable after resource creation.** The class is applied only when the instance is created; this resource does not change the class of an existing instance, and an update to this argument is not applied. To upgrade the class of the synchronization instance, change `instanceClass` on the corresponding `alicloud.dts.SynchronizationJob`, and keep this argument consistent with the resulting class.
      * 
      */
     public Optional<Output<String>> instanceClass() {
@@ -182,14 +182,14 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
     }
 
     /**
-     * The type of source endpoint engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+     * The type of source endpoint engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
      * 
      */
     @Import(name="sourceEndpointEngineName")
     private @Nullable Output<String> sourceEndpointEngineName;
 
     /**
-     * @return The type of source endpoint engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+     * @return The type of source endpoint engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
      * 
      */
     public Optional<Output<String>> sourceEndpointEngineName() {
@@ -212,14 +212,14 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
     }
 
     /**
-     * The status.
+     * (String) The status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status.
+     * @return (String) The status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -280,7 +280,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param autoPay Whether to automatically renew when it expires. Valid values: `true`, `false`.
+         * @param autoPay Whether to automatically renew the instance when it expires. Valid values: `true`, `false`. This argument only takes effect when `paymentType` is `Subscription`; for `PayAsYouGo` instances it is ignored and not set by the provider. When `paymentType` is `Subscription`, the provider reads the actual renewal status from BSS on every refresh, including refreshes of instances whose configuration does not set `autoPay`, so the RAM user needs `bss:DescribeInstances`; if that lookup fails, the resource read fails. Setting it to `true` switches the instance to `AutoRenewal` and, when an existing instance is updated, requires `paymentDuration` and `paymentDurationUnit` to define the renewal period. In this case `paymentDuration` must be `1`, `2`, `3`, `6`, or `12`, and `paymentDurationUnit` must be `Month` or `Year`; these values can differ from the purchase duration accepted when the instance is created, where the renewal setting is passed through `AutoPay`. Setting it to `false` switches the instance to `ManualRenewal`, so the instance is retained but is not renewed automatically at expiry. BSS reports three renewal states (`AutoRenewal`, `ManualRenewal` and `NotRenewal`); `autoPay` is read as `false` for both `ManualRenewal` and `NotRenewal`, so the two states are not distinguishable in the state. The renewal setting is sent to BSS only when `autoPay` changes: because an instance in `NotRenewal` is already read as `false`, adding `autoPay = &#34;false&#34;` to its configuration produces no change and does not trigger an update, so the instance is still released at expiry. To retain such an instance, set `autoPay = &#34;true&#34;` first and then back to `false`, or change the renewal setting in the console. The renewal period is applied when `autoPay` is set or changed; changing only `paymentDuration` or `paymentDurationUnit` on an existing instance does not update the renewal setting. Changing `autoPay` on an existing subscription instance updates its auto-renew setting in place. The RAM user must be granted `bss:ModifyPrepaidInstanceAutoRenew` to change the setting and `bss:DescribeInstances` to read it back. For an existing subscription instance whose configuration already sets `autoPay`, the next apply reconciles the instance with the configured value, which can overwrite a renewal setting changed in the console.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param autoPay Whether to automatically renew when it expires. Valid values: `true`, `false`.
+         * @param autoPay Whether to automatically renew the instance when it expires. Valid values: `true`, `false`. This argument only takes effect when `paymentType` is `Subscription`; for `PayAsYouGo` instances it is ignored and not set by the provider. When `paymentType` is `Subscription`, the provider reads the actual renewal status from BSS on every refresh, including refreshes of instances whose configuration does not set `autoPay`, so the RAM user needs `bss:DescribeInstances`; if that lookup fails, the resource read fails. Setting it to `true` switches the instance to `AutoRenewal` and, when an existing instance is updated, requires `paymentDuration` and `paymentDurationUnit` to define the renewal period. In this case `paymentDuration` must be `1`, `2`, `3`, `6`, or `12`, and `paymentDurationUnit` must be `Month` or `Year`; these values can differ from the purchase duration accepted when the instance is created, where the renewal setting is passed through `AutoPay`. Setting it to `false` switches the instance to `ManualRenewal`, so the instance is retained but is not renewed automatically at expiry. BSS reports three renewal states (`AutoRenewal`, `ManualRenewal` and `NotRenewal`); `autoPay` is read as `false` for both `ManualRenewal` and `NotRenewal`, so the two states are not distinguishable in the state. The renewal setting is sent to BSS only when `autoPay` changes: because an instance in `NotRenewal` is already read as `false`, adding `autoPay = &#34;false&#34;` to its configuration produces no change and does not trigger an update, so the instance is still released at expiry. To retain such an instance, set `autoPay = &#34;true&#34;` first and then back to `false`, or change the renewal setting in the console. The renewal period is applied when `autoPay` is set or changed; changing only `paymentDuration` or `paymentDurationUnit` on an existing instance does not update the renewal setting. Changing `autoPay` on an existing subscription instance updates its auto-renew setting in place. The RAM user must be granted `bss:ModifyPrepaidInstanceAutoRenew` to change the setting and `bss:DescribeInstances` to read it back. For an existing subscription instance whose configuration already sets `autoPay`, the next apply reconciles the instance with the configured value, which can overwrite a renewal setting changed in the console.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param destinationEndpointEngineName The type of destination engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+         * @param destinationEndpointEngineName The type of destination engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param destinationEndpointEngineName The type of destination engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+         * @param destinationEndpointEngineName The type of destination engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param instanceClass The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+         * @param instanceClass The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. **Note: The parameter is immutable after resource creation.** The class is applied only when the instance is created; this resource does not change the class of an existing instance, and an update to this argument is not applied. To upgrade the class of the synchronization instance, change `instanceClass` on the corresponding `alicloud.dts.SynchronizationJob`, and keep this argument consistent with the resulting class.
          * 
          * @return builder
          * 
@@ -417,7 +417,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param instanceClass The instance class. Valid values: `large`, `medium`, `micro`, `small`, `xlarge`, `xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+         * @param instanceClass The instance class. Valid values: `xmicro`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. **Note: The parameter is immutable after resource creation.** The class is applied only when the instance is created; this resource does not change the class of an existing instance, and an update to this argument is not applied. To upgrade the class of the synchronization instance, change `instanceClass` on the corresponding `alicloud.dts.SynchronizationJob`, and keep this argument consistent with the resulting class.
          * 
          * @return builder
          * 
@@ -511,7 +511,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param sourceEndpointEngineName The type of source endpoint engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+         * @param sourceEndpointEngineName The type of source endpoint engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param sourceEndpointEngineName The type of source endpoint engine. Valid values: `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
+         * @param sourceEndpointEngineName The type of source endpoint engine. Valid values: `ADB30`, `ADS`, `DB2`, `DRDS`, `DataHub`, `Greenplum`, `MSSQL`, `MySQL`, `PolarDB`, `PostgreSQL`, `Redis`, `Tablestore`, `as400`, `clickhouse`, `kafka`, `mongodb`, `odps`, `oracle`, `polardbO`, `polardbPg`, `tidb`. For the correspondence between the supported source and target libraries, see [Supported Databases, Synchronization Initialization Types and Synchronization Topologies](https://help.aliyun.com/document_detail/130744.html), [Supported Databases and Migration Types](https://help.aliyun.com/document_detail/26618.html).
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status.
+         * @param status (String) The status.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class SynchronizationInstanceState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status.
+         * @param status (String) The status.
          * 
          * @return builder
          * 

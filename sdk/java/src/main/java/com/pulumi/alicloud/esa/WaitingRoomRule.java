@@ -190,14 +190,14 @@ public class WaitingRoomRule extends com.pulumi.resources.CustomResource {
         return this.waitingRoomId;
     }
     /**
-     * The rule ID, which can be used to query a specific rule.
+     * (Int) The rule ID, which can be used to query a specific rule.
      * 
      */
     @Export(name="waitingRoomRuleId", refs={Integer.class}, tree="[0]")
     private Output<Integer> waitingRoomRuleId;
 
     /**
-     * @return The rule ID, which can be used to query a specific rule.
+     * @return (Int) The rule ID, which can be used to query a specific rule.
      * 
      */
     public Output<Integer> waitingRoomRuleId() {

@@ -74,6 +74,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+        /// 
         /// &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `BandwidthPackageBandwidth` to `Cancelled`.
         /// </summary>
         [Output("bandwidthPackageBandwidth")]
@@ -103,13 +104,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        /// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         /// </summary>
         [Output("ipType")]
         public Output<string?> IpType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Internet Shared Bandwidth instance.
+        /// (String) The status of the Internet Shared Bandwidth instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -162,6 +163,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+        /// 
         /// &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `BandwidthPackageBandwidth` to `Cancelled`.
         /// </summary>
         [Input("bandwidthPackageBandwidth")]
@@ -191,7 +193,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        /// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         /// </summary>
         [Input("ipType")]
         public Input<string>? IpType { get; set; }
@@ -206,6 +208,7 @@ namespace Pulumi.AliCloud.Vpc
     {
         /// <summary>
         /// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+        /// 
         /// &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `BandwidthPackageBandwidth` to `Cancelled`.
         /// </summary>
         [Input("bandwidthPackageBandwidth")]
@@ -235,13 +238,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        /// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         /// </summary>
         [Input("ipType")]
         public Input<string>? IpType { get; set; }
 
         /// <summary>
-        /// The status of the Internet Shared Bandwidth instance.
+        /// (String) The status of the Internet Shared Bandwidth instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -26,12 +26,12 @@ public final class WafRuleConfigManagedRuleset {
      */
     private @Nullable List<WafRuleConfigManagedRulesetManagedRule> managedRules;
     /**
-     * @return Number of rules currently enabled.
+     * @return (Int) Number of rules currently enabled.
      * 
      */
     private @Nullable Integer numberEnabled;
     /**
-     * @return Total number of rules in this ruleset.
+     * @return (Int) Total number of rules in this ruleset.
      * 
      */
     private @Nullable Integer numberTotal;
@@ -60,14 +60,14 @@ public final class WafRuleConfigManagedRuleset {
         return this.managedRules == null ? List.of() : this.managedRules;
     }
     /**
-     * @return Number of rules currently enabled.
+     * @return (Int) Number of rules currently enabled.
      * 
      */
     public Optional<Integer> numberEnabled() {
         return Optional.ofNullable(this.numberEnabled);
     }
     /**
-     * @return Total number of rules in this ruleset.
+     * @return (Int) Total number of rules in this ruleset.
      * 
      */
     public Optional<Integer> numberTotal() {

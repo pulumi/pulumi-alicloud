@@ -44,11 +44,15 @@ class AcceleratorArgs:
         :param pulumi.Input[_builtins.str] accelerator_name: The Name of the GA instance.
         :param pulumi.Input[_builtins.int] auto_renew_duration: Auto renewal period of an instance, in the unit of month. The value range is 1-12.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Use coupons to pay bills automatically. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+               
+               > **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
                - `BandwidthPackage`: billed based on bandwidth plans.
                - `CDT`: billed based on data transfer.
-        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
+        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+               
+               > **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] description: Descriptive information of the global acceleration instance.
         :param pulumi.Input[_builtins.int] duration: The subscription duration.
@@ -59,12 +63,16 @@ class AcceleratorArgs:
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the GA instance. Default value: `Month`. Valid values:
                - `Month`: billed on a monthly basis.
                - `Year`: billed on an annual basis.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[_builtins.str] spec: The instance type of the GA instance. Specification of global acceleration instance. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
@@ -143,7 +151,9 @@ class AcceleratorArgs:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
+        The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+
+        > **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -169,7 +179,9 @@ class AcceleratorArgs:
     @pulumi.getter(name="crossBorderMode")
     def cross_border_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
+        The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+
+        > **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
         """
         return pulumi.get(self, "cross_border_mode")
 
@@ -257,7 +269,9 @@ class AcceleratorArgs:
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -284,7 +298,9 @@ class AcceleratorArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -344,11 +360,15 @@ class _AcceleratorState:
         :param pulumi.Input[_builtins.str] accelerator_name: The Name of the GA instance.
         :param pulumi.Input[_builtins.int] auto_renew_duration: Auto renewal period of an instance, in the unit of month. The value range is 1-12.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Use coupons to pay bills automatically. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+               
+               > **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
                - `BandwidthPackage`: billed based on bandwidth plans.
                - `CDT`: billed based on data transfer.
-        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
+        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+               
+               > **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] description: Descriptive information of the global acceleration instance.
         :param pulumi.Input[_builtins.int] duration: The subscription duration.
@@ -359,14 +379,18 @@ class _AcceleratorState:
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the GA instance. Default value: `Month`. Valid values:
                - `Month`: billed on a monthly basis.
                - `Year`: billed on an annual basis.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[_builtins.str] spec: The instance type of the GA instance. Specification of global acceleration instance. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the GA instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the GA instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if accelerator_name is not None:
@@ -446,7 +470,9 @@ class _AcceleratorState:
     @pulumi.getter
     def bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
+        The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+
+        > **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -472,7 +498,9 @@ class _AcceleratorState:
     @pulumi.getter(name="crossBorderMode")
     def cross_border_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
+        The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+
+        > **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
         """
         return pulumi.get(self, "cross_border_mode")
 
@@ -560,7 +588,9 @@ class _AcceleratorState:
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -587,7 +617,9 @@ class _AcceleratorState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -611,7 +643,7 @@ class _AcceleratorState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the GA instance.
+        (String) The status of the GA instance.
         """
         return pulumi.get(self, "status")
 
@@ -693,11 +725,15 @@ class Accelerator(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerator_name: The Name of the GA instance.
         :param pulumi.Input[_builtins.int] auto_renew_duration: Auto renewal period of an instance, in the unit of month. The value range is 1-12.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Use coupons to pay bills automatically. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+               
+               > **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
                - `BandwidthPackage`: billed based on bandwidth plans.
                - `CDT`: billed based on data transfer.
-        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
+        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+               
+               > **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] description: Descriptive information of the global acceleration instance.
         :param pulumi.Input[_builtins.int] duration: The subscription duration.
@@ -708,12 +744,16 @@ class Accelerator(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the GA instance. Default value: `Month`. Valid values:
                - `Month`: billed on a monthly basis.
                - `Year`: billed on an annual basis.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[_builtins.str] spec: The instance type of the GA instance. Specification of global acceleration instance. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
@@ -852,11 +892,15 @@ class Accelerator(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] accelerator_name: The Name of the GA instance.
         :param pulumi.Input[_builtins.int] auto_renew_duration: Auto renewal period of an instance, in the unit of month. The value range is 1-12.
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Use coupons to pay bills automatically. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
+        :param pulumi.Input[_builtins.int] bandwidth: The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+               
+               > **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
         :param pulumi.Input[_builtins.str] bandwidth_billing_type: The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
                - `BandwidthPackage`: billed based on bandwidth plans.
                - `CDT`: billed based on data transfer.
-        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
+        :param pulumi.Input[_builtins.str] cross_border_mode: The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+               
+               > **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
         :param pulumi.Input[_builtins.bool] cross_border_status: Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] description: Descriptive information of the global acceleration instance.
         :param pulumi.Input[_builtins.int] duration: The subscription duration.
@@ -867,14 +911,18 @@ class Accelerator(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the GA instance. Default value: `Month`. Valid values:
                - `Month`: billed on a monthly basis.
                - `Year`: billed on an annual basis.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[_builtins.str] spec: The instance type of the GA instance. Specification of global acceleration instance. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the GA instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the GA instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -971,7 +1019,9 @@ class Accelerator(pulumi.CustomResource):
     @pulumi.getter
     def bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
+        The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+
+        > **NOTE:** This parameter is required only when `access_mode` in `ip_set_config` is set to `Anycast`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -989,7 +1039,9 @@ class Accelerator(pulumi.CustomResource):
     @pulumi.getter(name="crossBorderMode")
     def cross_border_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
+        The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+
+        > **NOTE:** `cross_border_mode` is valid only when `cross_border_status` is set to `true`.
         """
         return pulumi.get(self, "cross_border_mode")
 
@@ -1049,7 +1101,9 @@ class Accelerator(pulumi.CustomResource):
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -1068,7 +1122,9 @@ class Accelerator(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -1084,7 +1140,7 @@ class Accelerator(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the GA instance.
+        (String) The status of the GA instance.
         """
         return pulumi.get(self, "status")
 

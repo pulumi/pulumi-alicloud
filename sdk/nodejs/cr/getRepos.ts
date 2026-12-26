@@ -7,11 +7,11 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+ * > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
  *
  * This data source provides a list Container Registry repositories on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.35.0+
+ * > **NOTE:** Available since v1.35.0.
  *
  * ## Example Usage
  *
@@ -70,30 +70,30 @@ export interface GetReposResult {
      */
     readonly id: string;
     /**
-     * A list of matched Container Registry Repositories. Its element is set to `names`.
+     * (List) A list of matched Container Registry Repositories. Its element is set to `names`.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of repository names.
+     * (List) A list of repository names.
      */
     readonly names: string[];
     /**
-     * Name of container registry namespace where repo is located.
+     * (String) Name of container registry namespace where repo is located.
      */
     readonly namespace?: string;
     readonly outputFile?: string;
     /**
-     * A list of matched Container Registry Namespaces. Each element contains the following attributes:
+     * A list of matched Container Registry Namespaces.
      */
     readonly repos: outputs.cr.GetReposRepo[];
 }
 /**
- * > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+ * > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
  *
  * This data source provides a list Container Registry repositories on Alibaba Cloud.
  *
- * > **NOTE:** Available in v1.35.0+
+ * > **NOTE:** Available since v1.35.0.
  *
  * ## Example Usage
  *

@@ -134,7 +134,7 @@ export class BasicEndpoint extends pulumi.CustomResource {
      */
     declare public readonly endpointGroupId: pulumi.Output<string>;
     /**
-     * The ID of the Basic Endpoint.
+     * (String) The ID of the Basic Endpoint.
      */
     declare public /*out*/ readonly endpointId: pulumi.Output<string>;
     /**
@@ -154,7 +154,7 @@ export class BasicEndpoint extends pulumi.CustomResource {
      */
     declare public readonly endpointZoneId: pulumi.Output<string | undefined>;
     /**
-     * The status of the Basic Endpoint.
+     * (String) The status of the Basic Endpoint.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -232,7 +232,7 @@ export interface BasicEndpointState {
      */
     endpointGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Basic Endpoint.
+     * (String) The ID of the Basic Endpoint.
      */
     endpointId?: pulumi.Input<string | undefined>;
     /**
@@ -252,7 +252,7 @@ export interface BasicEndpointState {
      */
     endpointZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Basic Endpoint.
+     * (String) The status of the Basic Endpoint.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
@@ -14,6 +16,8 @@ import * as utilities from "../utilities";
  * > **NOTE:** Available since v1.206.0.
  *
  * > **NOTE:** Destroying a `Subscription` instance fails with an error since v1.294.0. To destroy it, convert the instance to `PayAsYouGo` by setting `paymentType = "PayAsYouGo"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+ *
+ * > **NOTE:** Refreshing an instance calls the `DescribeRoleZoneInfo` operation to read the additional bandwidth purchased for its data shards, so the RAM policy used by Terraform must allow `kvstore:DescribeRoleZoneInfo` in addition to the instance query permissions.
  *
  * ## Example Usage
  *
@@ -28,26 +32,30 @@ import * as utilities from "../utilities";
  * const _default = alicloud.kvstore.getZones({
  *     productType: "Tair_rdb",
  * });
- * const defaultGetNetworks = alicloud.vpc.getNetworks({
- *     nameRegex: "default-NODELETING",
+ * const defaultNetwork = new alicloud.vpc.Network("default", {
+ *     vpcName: name,
+ *     cidrBlock: "172.16.0.0/16",
  * });
- * const defaultGetSwitches = Promise.all([defaultGetNetworks, _default]).then(([defaultGetNetworks, _default]) => alicloud.vpc.getSwitches({
- *     vpcId: defaultGetNetworks.ids?.[0],
- *     zoneId: _default.zones?.[0]?.id,
- * }));
- * const vswitchId = defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.ids?.[0]);
- * const zoneId = _default.then(_default => _default.zones?.[0]?.id);
- * const defaultGetResourceGroups = alicloud.resourcemanager.getResourceGroups({});
+ * const defaultSwitch = new alicloud.vpc.Switch("default", {
+ *     vpcId: defaultNetwork.id,
+ *     cidrBlock: "172.16.0.0/24",
+ *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
+ *     vswitchName: name,
+ * });
  * const defaultTairInstance = new alicloud.redis.TairInstance("default", {
- *     paymentType: "Subscription",
- *     period: 1,
+ *     paymentType: "PayAsYouGo",
  *     instanceType: "tair_rdb",
- *     zoneId: zoneId,
+ *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
  *     instanceClass: "tair.rdb.2g",
  *     shardCount: 2,
- *     vswitchId: vswitchId,
- *     vpcId: defaultGetNetworks.then(defaultGetNetworks => defaultGetNetworks.ids?.[0]),
+ *     vswitchId: defaultSwitch.id,
+ *     vpcId: defaultNetwork.id,
  *     tairInstanceName: name,
+ *     backupTime: "02:00Z-03:00Z",
+ *     backupPeriods: [
+ *         "Monday",
+ *         "Tuesday",
+ *     ],
  * });
  * ```
  *
@@ -101,15 +109,21 @@ export class TairInstance extends pulumi.CustomResource {
     }
 
     /**
-     * The architecture of the instance.  cluster, standard, rwsplit.
+     * The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+     *
+     * > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+     */
+    declare public readonly additionalBandwidths: pulumi.Output<outputs.redis.TairInstanceAdditionalBandwidth[]>;
+    /**
+     * (String) The architecture of the instance.  cluster, standard, rwsplit.
      */
     declare public /*out*/ readonly architectureType: pulumi.Output<string>;
     /**
-     * Specifies whether to enable auto-renewal for the instance. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal).
      */
     declare public readonly autoRenew: pulumi.Output<string | undefined>;
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: 1, 2, 3, 6, and 12. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1`, `2`, `3`, `6`, and `12`. This parameter is required only if the AutoRenew parameter is set to true.
      */
     declare public readonly autoRenewPeriod: pulumi.Output<string | undefined>;
     /**
@@ -119,6 +133,28 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly backupId: pulumi.Output<string | undefined>;
     /**
+     * Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. This parameter must be specified together with `backupTime`.
+     */
+    declare public readonly backupPeriods: pulumi.Output<string[]>;
+    /**
+     * Backup time. The format is `HH:mmZ-HH:mmZ` (UTC), such as `07:00Z-08:00Z`. The start and end times must be on the hour, and the interval between them must be 1 hour. This parameter must be specified together with `backupPeriod`.
+     */
+    declare public readonly backupTime: pulumi.Output<string>;
+    /**
+     * Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+     *
+     * > **NOTE:** This attribute is write-only and cannot be read back; Terraform keeps the configured value in the state.
+     */
+    declare public readonly bandwidthBurst: pulumi.Output<boolean | undefined>;
+    /**
+     * (String) The common name of the CA certificate.
+     */
+    declare public /*out*/ readonly caCertCommonName: pulumi.Output<string>;
+    /**
+     * (String) The download URL of the CA certificate. This attribute is populated when `sslEnabled` is set to `Enable`.
+     */
+    declare public /*out*/ readonly caCertDownloadUrl: pulumi.Output<string>;
+    /**
      * This parameter is supported for specific new cluster instances. You can query the backup set ID by calling the DescribeClusterBackupList operation. If this parameter is supported, you can specify the backup set ID. In this case, you do not need to specify the BackupId parameter. If this parameter is not supported, set the BackupId parameter to the IDs of backup sets in all shards of the source instance, separated by commas (,).
      */
     declare public readonly clusterBackupId: pulumi.Output<string | undefined>;
@@ -127,7 +163,7 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly config: pulumi.Output<{[key: string]: string}>;
     /**
-     * The internal endpoint of the instance.
+     * (String) The internal endpoint of the instance.
      */
     declare public /*out*/ readonly connectionDomain: pulumi.Output<string>;
     /**
@@ -135,11 +171,11 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly connectionStringPrefix: pulumi.Output<string | undefined>;
     /**
-     * The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The time when to change the configurations. Default value: Immediately. Valid values: Immediately (The configurations are immediately changed), MaintainTime (The configurations are changed within the maintenance window).
+     * The time when to change the configurations. Default value: `Immediately`. Valid values: `Immediately`, `MaintainTime`.
      */
     declare public readonly effectiveTime: pulumi.Output<string | undefined>;
     /**
@@ -168,7 +204,7 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * Specifies whether to forcefully change the configurations of the instance. Default value: true. Valid values: false (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
+     * Specifies whether to forcefully change the configurations of the instance. Default value: `true`. Valid values: `false` (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
      */
     declare public readonly forceUpgrade: pulumi.Output<boolean | undefined>;
     /**
@@ -186,7 +222,7 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly instanceClass: pulumi.Output<string>;
     /**
-     * The storage medium of the instance. Valid values: tair_rdb, tair_scm, tair_essd.
+     * The storage medium of the instance. Valid values: `tairRdb`, `tairScm`, `tairEssd`.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
@@ -202,7 +238,7 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly maintainStartTime: pulumi.Output<string>;
     /**
-     * The maximum number of connections supported by the instance.
+     * (Int) The maximum number of connections supported by the instance.
      */
     declare public /*out*/ readonly maxConnections: pulumi.Output<number>;
     /**
@@ -210,37 +246,37 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly modifyMode: pulumi.Output<string | undefined>;
     /**
-     * The network type of the instance.  CLASSIC(classic network), VPC.
+     * (String) The network type of the instance.  CLASSIC(classic network), VPC.
      */
     declare public /*out*/ readonly networkType: pulumi.Output<string>;
     /**
-     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone).
+     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone). Valid values: `MASTER_SLAVE`, `STAND_ALONE`, `double`, `single`.
      */
     declare public readonly nodeType: pulumi.Output<string>;
     /**
-     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance, valid values: yes, no. The default value is no.
+     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the <https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>, valid values: `yes`, no. The default value is no.
      */
     declare public readonly paramNoLooseSentinelEnabled: pulumi.Output<string>;
     /**
-     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance
+     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see <https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>
      */
     declare public readonly paramNoLooseSentinelPasswordFreeAccess: pulumi.Output<string>;
     /**
-     * After sentinel mode and the# no_loose_sentinel-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See https://help.aliyun.com/zh/redis/user-guide/parameter-support for details
+     * After sentinel mode and the# `noLooseSentinel`-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See <https://help.aliyun.com/zh/redis/user-guide/parameter-support> for details
      */
     declare public readonly paramNoLooseSentinelPasswordFreeCommands: pulumi.Output<string>;
     /**
      * The value is semisync or async. The default value is async.
      *
-     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to <https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance>.
      */
     declare public readonly paramReplMode: pulumi.Output<string>;
     /**
-     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: <https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance>.
      */
     declare public readonly paramSemisyncReplTimeout: pulumi.Output<string>;
     /**
-     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance. The value is 0 or 1. The default value is 0.
+     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see <https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>. The value is 0 or 1. The default value is 0.
      */
     declare public readonly paramSentinelCompatEnable: pulumi.Output<string>;
     /**
@@ -248,19 +284,28 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password`.
+     */
+    declare public readonly passwordWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    declare public readonly passwordWoVersion: pulumi.Output<number | undefined>;
+    /**
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription. Valid values: `PayAsYouGo`, `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The subscription duration. Unit: months. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24,36, and 60. This parameter is required only if you set the PaymentType parameter to Subscription.
+     * The subscription duration. Unit: months. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`,`36`, and `60`. This parameter is required only if you set the PaymentType parameter to Subscription.
      */
     declare public readonly period: pulumi.Output<number | undefined>;
     /**
-     * The Tair service port. The service port of the instance. Valid values: 1024 to 65535. Default value: 6379.
+     * The Tair service port. The service port of the instance. Valid values: `1024` to `65535`. Default value: `6379`.
      */
     declare public readonly port: pulumi.Output<number>;
     /**
-     * Number of read-only nodes in the primary zone. Valid values: 0 to 5. This parameter is only applicable to the following conditions:
+     * Number of read-only nodes in the primary zone. Valid values: `0` to `5`. This parameter is only applicable to the following conditions:
      *
      * If the instance is in the cloud disk version standard architecture, you can set this parameter to a value greater than 0 to enable the read/write splitting architecture.
      *
@@ -272,9 +317,13 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly recoverConfigMode: pulumi.Output<string | undefined>;
     /**
-     * Region Id
+     * (String) Region Id
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    /**
+     * The number of replica nodes in the primary zone. This parameter is available only when you create a cloud-native cluster instance in the multi-replica mode. Valid values: `1` to `4`. If you create a multi-zone instance, you can use this parameter together with the `slaveReplicaCount` parameter to customize the numbers of replica nodes in the primary and secondary zones. The sum of the values of this parameter and the `slaveReplicaCount` parameter cannot exceed `4`. Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes.
+     */
+    declare public readonly replicaCount: pulumi.Output<number>;
     /**
      * The ID of the resource group to which the instance belongs.
      */
@@ -306,7 +355,7 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly securityIps: pulumi.Output<string>;
     /**
-     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to tair_scm. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
+     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to `tairScm`. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
      */
     declare public readonly shardCount: pulumi.Output<number>;
     /**
@@ -316,19 +365,27 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly slaveReadOnlyCount: pulumi.Output<number | undefined>;
     /**
+     * The number of replica nodes in the secondary zone. If you create a multi-zone instance, the sum of the values of this parameter and the `replicaCount` parameter cannot exceed `4`. The value `0` is not supported in this configuration: `CreateTairInstance` rejects it with `InvalidParameter`, and `ModifyInstanceSpec` rejects it with `SlaveReplicaCountCanNotBeZero` (the API suggests `MigrateToOtherZone` instead). Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes in the secondary zone.
+     */
+    declare public readonly slaveReplicaCount: pulumi.Output<number>;
+    /**
      * If you want to create an instance based on the backup set of an existing instance, set this parameter to the ID of the source instance. preceding three parameters. After you specify the SrcDBInstanceId parameter, use the BackupId, ClusterBackupId (recommended for cloud-native cluster instances), or RestoreTime parameter to specify the backup set or the specific point in time that you want to use to create an instance. The SrcDBInstanceId parameter must be used in combination with one of the preceding three parameters.
      */
     declare public readonly srcDbInstanceId: pulumi.Output<string | undefined>;
     /**
-     * Modifies SSL encryption configurations. Valid values: 1. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
+     * Modifies SSL encryption configurations. Valid values: `Disable`, `Enable`, `Update`. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
      */
     declare public readonly sslEnabled: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The expiration time of the SSL certificate.
+     */
+    declare public /*out*/ readonly sslExpiredTime: pulumi.Output<string>;
+    /**
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The storage type. Valid values: PL1, PL2, and PL3. This parameter is available only when the value of InstanceType is tair_essd, that is, when an ESSD disk instance is selected.
+     * The storage type. Valid values: `PL1`, `PL2`, and `PL3`. This parameter is available only when the value of InstanceType is `tairEssd`, that is, when an ESSD disk instance is selected.
      *
      * If the ESSD instance type is 4C, 8C, or 16C, you can specify the storage type as PL1.
      *
@@ -338,7 +395,7 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly storagePerformanceLevel: pulumi.Output<string | undefined>;
     /**
-     * Different specifications have different value ranges. When the instanceType value is tairEssd and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see-https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
+     * Different specifications have different value ranges. When the `instanceType` value is `tairEssd` and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see <https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type>. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
      */
     declare public readonly storageSizeGb: pulumi.Output<number>;
     /**
@@ -346,7 +403,7 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The ID of the resource.
+     * (String) The ID of the resource.
      */
     declare public /*out*/ readonly tairInstanceId: pulumi.Output<string>;
     /**
@@ -354,13 +411,13 @@ export class TairInstance extends pulumi.CustomResource {
      */
     declare public readonly tairInstanceName: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `enabled`.
+     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `disabled`, `enabled`. Valid values: `enabled`, `disabled`.
      *
      * > **NOTE:**  After TDE is enabled, it cannot be disabled. Evaluate the potential impact on your business before enabling this feature. For more information, see [Enable Transparent Data Encryption (TDE)](https://help.aliyun.com/document_detail/265913.html).
      */
     declare public readonly tdeStatus: pulumi.Output<string>;
     /**
-     * The VPC authentication mode. Valid values: Open (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
+     * The VPC authentication mode. Valid values: `Open` (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
      */
     declare public readonly vpcAuthMode: pulumi.Output<string>;
     /**
@@ -389,10 +446,16 @@ export class TairInstance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TairInstanceState | undefined;
+            resourceInputs["additionalBandwidths"] = state?.additionalBandwidths;
             resourceInputs["architectureType"] = state?.architectureType;
             resourceInputs["autoRenew"] = state?.autoRenew;
             resourceInputs["autoRenewPeriod"] = state?.autoRenewPeriod;
             resourceInputs["backupId"] = state?.backupId;
+            resourceInputs["backupPeriods"] = state?.backupPeriods;
+            resourceInputs["backupTime"] = state?.backupTime;
+            resourceInputs["bandwidthBurst"] = state?.bandwidthBurst;
+            resourceInputs["caCertCommonName"] = state?.caCertCommonName;
+            resourceInputs["caCertDownloadUrl"] = state?.caCertDownloadUrl;
             resourceInputs["clusterBackupId"] = state?.clusterBackupId;
             resourceInputs["config"] = state?.config;
             resourceInputs["connectionDomain"] = state?.connectionDomain;
@@ -420,12 +483,15 @@ export class TairInstance extends pulumi.CustomResource {
             resourceInputs["paramSemisyncReplTimeout"] = state?.paramSemisyncReplTimeout;
             resourceInputs["paramSentinelCompatEnable"] = state?.paramSentinelCompatEnable;
             resourceInputs["password"] = state?.password;
+            resourceInputs["passwordWo"] = state?.passwordWo;
+            resourceInputs["passwordWoVersion"] = state?.passwordWoVersion;
             resourceInputs["paymentType"] = state?.paymentType;
             resourceInputs["period"] = state?.period;
             resourceInputs["port"] = state?.port;
             resourceInputs["readOnlyCount"] = state?.readOnlyCount;
             resourceInputs["recoverConfigMode"] = state?.recoverConfigMode;
             resourceInputs["regionId"] = state?.regionId;
+            resourceInputs["replicaCount"] = state?.replicaCount;
             resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["roleArn"] = state?.roleArn;
             resourceInputs["secondaryZoneId"] = state?.secondaryZoneId;
@@ -434,8 +500,10 @@ export class TairInstance extends pulumi.CustomResource {
             resourceInputs["securityIps"] = state?.securityIps;
             resourceInputs["shardCount"] = state?.shardCount;
             resourceInputs["slaveReadOnlyCount"] = state?.slaveReadOnlyCount;
+            resourceInputs["slaveReplicaCount"] = state?.slaveReplicaCount;
             resourceInputs["srcDbInstanceId"] = state?.srcDbInstanceId;
             resourceInputs["sslEnabled"] = state?.sslEnabled;
+            resourceInputs["sslExpiredTime"] = state?.sslExpiredTime;
             resourceInputs["status"] = state?.status;
             resourceInputs["storagePerformanceLevel"] = state?.storagePerformanceLevel;
             resourceInputs["storageSizeGb"] = state?.storageSizeGb;
@@ -464,9 +532,13 @@ export class TairInstance extends pulumi.CustomResource {
             if (args?.zoneId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'zoneId'");
             }
+            resourceInputs["additionalBandwidths"] = args?.additionalBandwidths;
             resourceInputs["autoRenew"] = args?.autoRenew;
             resourceInputs["autoRenewPeriod"] = args?.autoRenewPeriod;
             resourceInputs["backupId"] = args?.backupId;
+            resourceInputs["backupPeriods"] = args?.backupPeriods;
+            resourceInputs["backupTime"] = args?.backupTime;
+            resourceInputs["bandwidthBurst"] = args?.bandwidthBurst;
             resourceInputs["clusterBackupId"] = args?.clusterBackupId;
             resourceInputs["config"] = args?.config;
             resourceInputs["connectionStringPrefix"] = args?.connectionStringPrefix;
@@ -490,11 +562,14 @@ export class TairInstance extends pulumi.CustomResource {
             resourceInputs["paramSemisyncReplTimeout"] = args?.paramSemisyncReplTimeout;
             resourceInputs["paramSentinelCompatEnable"] = args?.paramSentinelCompatEnable;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
+            resourceInputs["passwordWo"] = args?.passwordWo ? pulumi.secret(args.passwordWo) : undefined;
+            resourceInputs["passwordWoVersion"] = args?.passwordWoVersion;
             resourceInputs["paymentType"] = args?.paymentType;
             resourceInputs["period"] = args?.period;
             resourceInputs["port"] = args?.port;
             resourceInputs["readOnlyCount"] = args?.readOnlyCount;
             resourceInputs["recoverConfigMode"] = args?.recoverConfigMode;
+            resourceInputs["replicaCount"] = args?.replicaCount;
             resourceInputs["resourceGroupId"] = args?.resourceGroupId;
             resourceInputs["roleArn"] = args?.roleArn;
             resourceInputs["secondaryZoneId"] = args?.secondaryZoneId;
@@ -503,6 +578,7 @@ export class TairInstance extends pulumi.CustomResource {
             resourceInputs["securityIps"] = args?.securityIps;
             resourceInputs["shardCount"] = args?.shardCount;
             resourceInputs["slaveReadOnlyCount"] = args?.slaveReadOnlyCount;
+            resourceInputs["slaveReplicaCount"] = args?.slaveReplicaCount;
             resourceInputs["srcDbInstanceId"] = args?.srcDbInstanceId;
             resourceInputs["sslEnabled"] = args?.sslEnabled;
             resourceInputs["storagePerformanceLevel"] = args?.storagePerformanceLevel;
@@ -515,16 +591,19 @@ export class TairInstance extends pulumi.CustomResource {
             resourceInputs["vswitchId"] = args?.vswitchId;
             resourceInputs["zoneId"] = args?.zoneId;
             resourceInputs["architectureType"] = undefined /*out*/;
+            resourceInputs["caCertCommonName"] = undefined /*out*/;
+            resourceInputs["caCertDownloadUrl"] = undefined /*out*/;
             resourceInputs["connectionDomain"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["maxConnections"] = undefined /*out*/;
             resourceInputs["networkType"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
+            resourceInputs["sslExpiredTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tairInstanceId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["password"] };
+        const secretOpts = { additionalSecretOutputs: ["password", "passwordWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(TairInstance.__pulumiType, name, resourceInputs, opts);
     }
@@ -535,15 +614,21 @@ export class TairInstance extends pulumi.CustomResource {
  */
 export interface TairInstanceState {
     /**
-     * The architecture of the instance.  cluster, standard, rwsplit.
+     * The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+     *
+     * > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+     */
+    additionalBandwidths?: pulumi.Input<pulumi.Input<inputs.redis.TairInstanceAdditionalBandwidth>[] | undefined>;
+    /**
+     * (String) The architecture of the instance.  cluster, standard, rwsplit.
      */
     architectureType?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable auto-renewal for the instance. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal).
      */
     autoRenew?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: 1, 2, 3, 6, and 12. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1`, `2`, `3`, `6`, and `12`. This parameter is required only if the AutoRenew parameter is set to true.
      */
     autoRenewPeriod?: pulumi.Input<string | undefined>;
     /**
@@ -553,6 +638,28 @@ export interface TairInstanceState {
      */
     backupId?: pulumi.Input<string | undefined>;
     /**
+     * Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. This parameter must be specified together with `backupTime`.
+     */
+    backupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Backup time. The format is `HH:mmZ-HH:mmZ` (UTC), such as `07:00Z-08:00Z`. The start and end times must be on the hour, and the interval between them must be 1 hour. This parameter must be specified together with `backupPeriod`.
+     */
+    backupTime?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+     *
+     * > **NOTE:** This attribute is write-only and cannot be read back; Terraform keeps the configured value in the state.
+     */
+    bandwidthBurst?: pulumi.Input<boolean | undefined>;
+    /**
+     * (String) The common name of the CA certificate.
+     */
+    caCertCommonName?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The download URL of the CA certificate. This attribute is populated when `sslEnabled` is set to `Enable`.
+     */
+    caCertDownloadUrl?: pulumi.Input<string | undefined>;
+    /**
      * This parameter is supported for specific new cluster instances. You can query the backup set ID by calling the DescribeClusterBackupList operation. If this parameter is supported, you can specify the backup set ID. In this case, you do not need to specify the BackupId parameter. If this parameter is not supported, set the BackupId parameter to the IDs of backup sets in all shards of the source instance, separated by commas (,).
      */
     clusterBackupId?: pulumi.Input<string | undefined>;
@@ -561,7 +668,7 @@ export interface TairInstanceState {
      */
     config?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The internal endpoint of the instance.
+     * (String) The internal endpoint of the instance.
      */
     connectionDomain?: pulumi.Input<string | undefined>;
     /**
@@ -569,11 +676,11 @@ export interface TairInstanceState {
      */
     connectionStringPrefix?: pulumi.Input<string | undefined>;
     /**
-     * The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The time when to change the configurations. Default value: Immediately. Valid values: Immediately (The configurations are immediately changed), MaintainTime (The configurations are changed within the maintenance window).
+     * The time when to change the configurations. Default value: `Immediately`. Valid values: `Immediately`, `MaintainTime`.
      */
     effectiveTime?: pulumi.Input<string | undefined>;
     /**
@@ -602,7 +709,7 @@ export interface TairInstanceState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to forcefully change the configurations of the instance. Default value: true. Valid values: false (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
+     * Specifies whether to forcefully change the configurations of the instance. Default value: `true`. Valid values: `false` (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
      */
     forceUpgrade?: pulumi.Input<boolean | undefined>;
     /**
@@ -620,7 +727,7 @@ export interface TairInstanceState {
      */
     instanceClass?: pulumi.Input<string | undefined>;
     /**
-     * The storage medium of the instance. Valid values: tair_rdb, tair_scm, tair_essd.
+     * The storage medium of the instance. Valid values: `tairRdb`, `tairScm`, `tairEssd`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
@@ -636,7 +743,7 @@ export interface TairInstanceState {
      */
     maintainStartTime?: pulumi.Input<string | undefined>;
     /**
-     * The maximum number of connections supported by the instance.
+     * (Int) The maximum number of connections supported by the instance.
      */
     maxConnections?: pulumi.Input<number | undefined>;
     /**
@@ -644,37 +751,37 @@ export interface TairInstanceState {
      */
     modifyMode?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the instance.  CLASSIC(classic network), VPC.
+     * (String) The network type of the instance.  CLASSIC(classic network), VPC.
      */
     networkType?: pulumi.Input<string | undefined>;
     /**
-     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone).
+     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone). Valid values: `MASTER_SLAVE`, `STAND_ALONE`, `double`, `single`.
      */
     nodeType?: pulumi.Input<string | undefined>;
     /**
-     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance, valid values: yes, no. The default value is no.
+     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the <https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>, valid values: `yes`, no. The default value is no.
      */
     paramNoLooseSentinelEnabled?: pulumi.Input<string | undefined>;
     /**
-     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance
+     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see <https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>
      */
     paramNoLooseSentinelPasswordFreeAccess?: pulumi.Input<string | undefined>;
     /**
-     * After sentinel mode and the# no_loose_sentinel-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See https://help.aliyun.com/zh/redis/user-guide/parameter-support for details
+     * After sentinel mode and the# `noLooseSentinel`-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See <https://help.aliyun.com/zh/redis/user-guide/parameter-support> for details
      */
     paramNoLooseSentinelPasswordFreeCommands?: pulumi.Input<string | undefined>;
     /**
      * The value is semisync or async. The default value is async.
      *
-     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to <https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance>.
      */
     paramReplMode?: pulumi.Input<string | undefined>;
     /**
-     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: <https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance>.
      */
     paramSemisyncReplTimeout?: pulumi.Input<string | undefined>;
     /**
-     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance. The value is 0 or 1. The default value is 0.
+     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see <https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>. The value is 0 or 1. The default value is 0.
      */
     paramSentinelCompatEnable?: pulumi.Input<string | undefined>;
     /**
@@ -682,19 +789,28 @@ export interface TairInstanceState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password`.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration. Unit: months. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24,36, and 60. This parameter is required only if you set the PaymentType parameter to Subscription.
+     * The subscription duration. Unit: months. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`,`36`, and `60`. This parameter is required only if you set the PaymentType parameter to Subscription.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The Tair service port. The service port of the instance. Valid values: 1024 to 65535. Default value: 6379.
+     * The Tair service port. The service port of the instance. Valid values: `1024` to `65535`. Default value: `6379`.
      */
     port?: pulumi.Input<number | undefined>;
     /**
-     * Number of read-only nodes in the primary zone. Valid values: 0 to 5. This parameter is only applicable to the following conditions:
+     * Number of read-only nodes in the primary zone. Valid values: `0` to `5`. This parameter is only applicable to the following conditions:
      *
      * If the instance is in the cloud disk version standard architecture, you can set this parameter to a value greater than 0 to enable the read/write splitting architecture.
      *
@@ -706,9 +822,13 @@ export interface TairInstanceState {
      */
     recoverConfigMode?: pulumi.Input<string | undefined>;
     /**
-     * Region Id
+     * (String) Region Id
      */
     regionId?: pulumi.Input<string | undefined>;
+    /**
+     * The number of replica nodes in the primary zone. This parameter is available only when you create a cloud-native cluster instance in the multi-replica mode. Valid values: `1` to `4`. If you create a multi-zone instance, you can use this parameter together with the `slaveReplicaCount` parameter to customize the numbers of replica nodes in the primary and secondary zones. The sum of the values of this parameter and the `slaveReplicaCount` parameter cannot exceed `4`. Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes.
+     */
+    replicaCount?: pulumi.Input<number | undefined>;
     /**
      * The ID of the resource group to which the instance belongs.
      */
@@ -740,7 +860,7 @@ export interface TairInstanceState {
      */
     securityIps?: pulumi.Input<string | undefined>;
     /**
-     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to tair_scm. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
+     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to `tairScm`. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
      */
     shardCount?: pulumi.Input<number | undefined>;
     /**
@@ -750,19 +870,27 @@ export interface TairInstanceState {
      */
     slaveReadOnlyCount?: pulumi.Input<number | undefined>;
     /**
+     * The number of replica nodes in the secondary zone. If you create a multi-zone instance, the sum of the values of this parameter and the `replicaCount` parameter cannot exceed `4`. The value `0` is not supported in this configuration: `CreateTairInstance` rejects it with `InvalidParameter`, and `ModifyInstanceSpec` rejects it with `SlaveReplicaCountCanNotBeZero` (the API suggests `MigrateToOtherZone` instead). Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes in the secondary zone.
+     */
+    slaveReplicaCount?: pulumi.Input<number | undefined>;
+    /**
      * If you want to create an instance based on the backup set of an existing instance, set this parameter to the ID of the source instance. preceding three parameters. After you specify the SrcDBInstanceId parameter, use the BackupId, ClusterBackupId (recommended for cloud-native cluster instances), or RestoreTime parameter to specify the backup set or the specific point in time that you want to use to create an instance. The SrcDBInstanceId parameter must be used in combination with one of the preceding three parameters.
      */
     srcDbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Modifies SSL encryption configurations. Valid values: 1. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
+     * Modifies SSL encryption configurations. Valid values: `Disable`, `Enable`, `Update`. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
      */
     sslEnabled?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The expiration time of the SSL certificate.
+     */
+    sslExpiredTime?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The storage type. Valid values: PL1, PL2, and PL3. This parameter is available only when the value of InstanceType is tair_essd, that is, when an ESSD disk instance is selected.
+     * The storage type. Valid values: `PL1`, `PL2`, and `PL3`. This parameter is available only when the value of InstanceType is `tairEssd`, that is, when an ESSD disk instance is selected.
      *
      * If the ESSD instance type is 4C, 8C, or 16C, you can specify the storage type as PL1.
      *
@@ -772,7 +900,7 @@ export interface TairInstanceState {
      */
     storagePerformanceLevel?: pulumi.Input<string | undefined>;
     /**
-     * Different specifications have different value ranges. When the instanceType value is tairEssd and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see-https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
+     * Different specifications have different value ranges. When the `instanceType` value is `tairEssd` and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see <https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type>. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
      */
     storageSizeGb?: pulumi.Input<number | undefined>;
     /**
@@ -780,7 +908,7 @@ export interface TairInstanceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The ID of the resource.
+     * (String) The ID of the resource.
      */
     tairInstanceId?: pulumi.Input<string | undefined>;
     /**
@@ -788,13 +916,13 @@ export interface TairInstanceState {
      */
     tairInstanceName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `enabled`.
+     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `disabled`, `enabled`. Valid values: `enabled`, `disabled`.
      *
      * > **NOTE:**  After TDE is enabled, it cannot be disabled. Evaluate the potential impact on your business before enabling this feature. For more information, see [Enable Transparent Data Encryption (TDE)](https://help.aliyun.com/document_detail/265913.html).
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * The VPC authentication mode. Valid values: Open (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
+     * The VPC authentication mode. Valid values: `Open` (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
      */
     vpcAuthMode?: pulumi.Input<string | undefined>;
     /**
@@ -816,11 +944,17 @@ export interface TairInstanceState {
  */
 export interface TairInstanceArgs {
     /**
-     * Specifies whether to enable auto-renewal for the instance. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+     *
+     * > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+     */
+    additionalBandwidths?: pulumi.Input<pulumi.Input<inputs.redis.TairInstanceAdditionalBandwidth>[] | undefined>;
+    /**
+     * Specifies whether to enable auto-renewal for the instance. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal).
      */
     autoRenew?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: 1, 2, 3, 6, and 12. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1`, `2`, `3`, `6`, and `12`. This parameter is required only if the AutoRenew parameter is set to true.
      */
     autoRenewPeriod?: pulumi.Input<string | undefined>;
     /**
@@ -829,6 +963,20 @@ export interface TairInstanceArgs {
      * If your instance is a cloud-native cluster instance, we recommend that you use DescribeClusterBackupList to query the backup set ID of the cluster instance. Then, set the ClusterBackupId request parameter to the backup set ID to clone the cluster instance. This eliminates the need to specify the backup set ID of each shard.
      */
     backupId?: pulumi.Input<string | undefined>;
+    /**
+     * Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. This parameter must be specified together with `backupTime`.
+     */
+    backupPeriods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Backup time. The format is `HH:mmZ-HH:mmZ` (UTC), such as `07:00Z-08:00Z`. The start and end times must be on the hour, and the interval between them must be 1 hour. This parameter must be specified together with `backupPeriod`.
+     */
+    backupTime?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+     *
+     * > **NOTE:** This attribute is write-only and cannot be read back; Terraform keeps the configured value in the state.
+     */
+    bandwidthBurst?: pulumi.Input<boolean | undefined>;
     /**
      * This parameter is supported for specific new cluster instances. You can query the backup set ID by calling the DescribeClusterBackupList operation. If this parameter is supported, you can specify the backup set ID. In this case, you do not need to specify the BackupId parameter. If this parameter is not supported, set the BackupId parameter to the IDs of backup sets in all shards of the source instance, separated by commas (,).
      */
@@ -842,7 +990,7 @@ export interface TairInstanceArgs {
      */
     connectionStringPrefix?: pulumi.Input<string | undefined>;
     /**
-     * The time when to change the configurations. Default value: Immediately. Valid values: Immediately (The configurations are immediately changed), MaintainTime (The configurations are changed within the maintenance window).
+     * The time when to change the configurations. Default value: `Immediately`. Valid values: `Immediately`, `MaintainTime`.
      */
     effectiveTime?: pulumi.Input<string | undefined>;
     /**
@@ -871,7 +1019,7 @@ export interface TairInstanceArgs {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to forcefully change the configurations of the instance. Default value: true. Valid values: false (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
+     * Specifies whether to forcefully change the configurations of the instance. Default value: `true`. Valid values: `false` (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
      */
     forceUpgrade?: pulumi.Input<boolean | undefined>;
     /**
@@ -889,7 +1037,7 @@ export interface TairInstanceArgs {
      */
     instanceClass: pulumi.Input<string>;
     /**
-     * The storage medium of the instance. Valid values: tair_rdb, tair_scm, tair_essd.
+     * The storage medium of the instance. Valid values: `tairRdb`, `tairScm`, `tairEssd`.
      */
     instanceType: pulumi.Input<string>;
     /**
@@ -909,33 +1057,33 @@ export interface TairInstanceArgs {
      */
     modifyMode?: pulumi.Input<string | undefined>;
     /**
-     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone).
+     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone). Valid values: `MASTER_SLAVE`, `STAND_ALONE`, `double`, `single`.
      */
     nodeType?: pulumi.Input<string | undefined>;
     /**
-     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance, valid values: yes, no. The default value is no.
+     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the <https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>, valid values: `yes`, no. The default value is no.
      */
     paramNoLooseSentinelEnabled?: pulumi.Input<string | undefined>;
     /**
-     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance
+     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see <https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>
      */
     paramNoLooseSentinelPasswordFreeAccess?: pulumi.Input<string | undefined>;
     /**
-     * After sentinel mode and the# no_loose_sentinel-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See https://help.aliyun.com/zh/redis/user-guide/parameter-support for details
+     * After sentinel mode and the# `noLooseSentinel`-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See <https://help.aliyun.com/zh/redis/user-guide/parameter-support> for details
      */
     paramNoLooseSentinelPasswordFreeCommands?: pulumi.Input<string | undefined>;
     /**
      * The value is semisync or async. The default value is async.
      *
-     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to <https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance>.
      */
     paramReplMode?: pulumi.Input<string | undefined>;
     /**
-     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: <https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance>.
      */
     paramSemisyncReplTimeout?: pulumi.Input<string | undefined>;
     /**
-     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance. The value is 0 or 1. The default value is 0.
+     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see <https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance>. The value is 0 or 1. The default value is 0.
      */
     paramSentinelCompatEnable?: pulumi.Input<string | undefined>;
     /**
@@ -943,19 +1091,28 @@ export interface TairInstanceArgs {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password`.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The subscription duration. Unit: months. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24,36, and 60. This parameter is required only if you set the PaymentType parameter to Subscription.
+     * The subscription duration. Unit: months. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`,`36`, and `60`. This parameter is required only if you set the PaymentType parameter to Subscription.
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The Tair service port. The service port of the instance. Valid values: 1024 to 65535. Default value: 6379.
+     * The Tair service port. The service port of the instance. Valid values: `1024` to `65535`. Default value: `6379`.
      */
     port?: pulumi.Input<number | undefined>;
     /**
-     * Number of read-only nodes in the primary zone. Valid values: 0 to 5. This parameter is only applicable to the following conditions:
+     * Number of read-only nodes in the primary zone. Valid values: `0` to `5`. This parameter is only applicable to the following conditions:
      *
      * If the instance is in the cloud disk version standard architecture, you can set this parameter to a value greater than 0 to enable the read/write splitting architecture.
      *
@@ -966,6 +1123,10 @@ export interface TairInstanceArgs {
      * Whether to restore the account, kernel parameters, and whitelist (config) information from the original backup set when creating an instance using a specified backup set. The default value is empty, indicating that the account, kernel parameters, and whitelist information are not restored from the original backup set. This parameter is only applicable to Cloud Native instances, and the account, kernel parameters, and whitelist information must have been saved in the original backup set.
      */
     recoverConfigMode?: pulumi.Input<string | undefined>;
+    /**
+     * The number of replica nodes in the primary zone. This parameter is available only when you create a cloud-native cluster instance in the multi-replica mode. Valid values: `1` to `4`. If you create a multi-zone instance, you can use this parameter together with the `slaveReplicaCount` parameter to customize the numbers of replica nodes in the primary and secondary zones. The sum of the values of this parameter and the `slaveReplicaCount` parameter cannot exceed `4`. Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes.
+     */
+    replicaCount?: pulumi.Input<number | undefined>;
     /**
      * The ID of the resource group to which the instance belongs.
      */
@@ -997,7 +1158,7 @@ export interface TairInstanceArgs {
      */
     securityIps?: pulumi.Input<string | undefined>;
     /**
-     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to tair_scm. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
+     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to `tairScm`. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
      */
     shardCount?: pulumi.Input<number | undefined>;
     /**
@@ -1007,15 +1168,19 @@ export interface TairInstanceArgs {
      */
     slaveReadOnlyCount?: pulumi.Input<number | undefined>;
     /**
+     * The number of replica nodes in the secondary zone. If you create a multi-zone instance, the sum of the values of this parameter and the `replicaCount` parameter cannot exceed `4`. The value `0` is not supported in this configuration: `CreateTairInstance` rejects it with `InvalidParameter`, and `ModifyInstanceSpec` rejects it with `SlaveReplicaCountCanNotBeZero` (the API suggests `MigrateToOtherZone` instead). Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes in the secondary zone.
+     */
+    slaveReplicaCount?: pulumi.Input<number | undefined>;
+    /**
      * If you want to create an instance based on the backup set of an existing instance, set this parameter to the ID of the source instance. preceding three parameters. After you specify the SrcDBInstanceId parameter, use the BackupId, ClusterBackupId (recommended for cloud-native cluster instances), or RestoreTime parameter to specify the backup set or the specific point in time that you want to use to create an instance. The SrcDBInstanceId parameter must be used in combination with one of the preceding three parameters.
      */
     srcDbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Modifies SSL encryption configurations. Valid values: 1. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
+     * Modifies SSL encryption configurations. Valid values: `Disable`, `Enable`, `Update`. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
      */
     sslEnabled?: pulumi.Input<string | undefined>;
     /**
-     * The storage type. Valid values: PL1, PL2, and PL3. This parameter is available only when the value of InstanceType is tair_essd, that is, when an ESSD disk instance is selected.
+     * The storage type. Valid values: `PL1`, `PL2`, and `PL3`. This parameter is available only when the value of InstanceType is `tairEssd`, that is, when an ESSD disk instance is selected.
      *
      * If the ESSD instance type is 4C, 8C, or 16C, you can specify the storage type as PL1.
      *
@@ -1025,7 +1190,7 @@ export interface TairInstanceArgs {
      */
     storagePerformanceLevel?: pulumi.Input<string | undefined>;
     /**
-     * Different specifications have different value ranges. When the instanceType value is tairEssd and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see-https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
+     * Different specifications have different value ranges. When the `instanceType` value is `tairEssd` and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see <https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type>. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
      */
     storageSizeGb?: pulumi.Input<number | undefined>;
     /**
@@ -1037,13 +1202,13 @@ export interface TairInstanceArgs {
      */
     tairInstanceName?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `enabled`.
+     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `disabled`, `enabled`. Valid values: `enabled`, `disabled`.
      *
      * > **NOTE:**  After TDE is enabled, it cannot be disabled. Evaluate the potential impact on your business before enabling this feature. For more information, see [Enable Transparent Data Encryption (TDE)](https://help.aliyun.com/document_detail/265913.html).
      */
     tdeStatus?: pulumi.Input<string | undefined>;
     /**
-     * The VPC authentication mode. Valid values: Open (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
+     * The VPC authentication mode. Valid values: `Open` (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
      */
     vpcAuthMode?: pulumi.Input<string | undefined>;
     /**

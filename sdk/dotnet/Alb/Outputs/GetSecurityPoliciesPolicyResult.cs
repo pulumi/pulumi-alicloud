@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetSecurityPoliciesPolicyResult
     {
         /// <summary>
-        /// The supported cipher suites, which are determined by the TLS protocol version.
+        /// (List) The supported cipher suites, which are determined by the TLS protocol version.
         /// </summary>
         public readonly ImmutableArray<string> Ciphers;
         /// <summary>
-        /// The ID of the Security Policy.
+        /// (String) The ID of the Security Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string SecurityPolicyId;
         /// <summary>
-        /// The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
+        /// The name of the resource.
         /// </summary>
         public readonly string SecurityPolicyName;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values : `Available`, `Configuring`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        /// (List) The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         /// </summary>
         public readonly ImmutableArray<string> TlsVersions;
 

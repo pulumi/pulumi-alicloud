@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsNetworkInterfacesInterfaceResult
     {
         /// <summary>
-        /// The EIP associated with the secondary private IP address of the ENI.  **NOTE:** Available in v1.163.0+.
+        /// (Available since v1.163.0) The EIP associated with the secondary private IP address of the ENI.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsNetworkInterfacesInterfaceAssociatedPublicIpResult> AssociatedPublicIps;
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// The description of the ENI.
+        /// (String) The description of the ENI.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Network Interface.
+        /// (String) The ID of the Network Interface.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// A list of IPv6 addresses that is assigned to the ENI.  **NOTE:** Available since v1.228.0.
+        /// (List, Available since v1.228.0) A list of IPv6 addresses that is assigned to the ENI.
         /// </summary>
         public readonly ImmutableArray<string> Ipv6Sets;
         /// <summary>
-        /// The MAC address of the ENI.
+        /// (String) The MAC address of the ENI.
         /// </summary>
         public readonly string Mac;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The network interface id.
+        /// (String) The network interface id.
         /// </summary>
         public readonly string NetworkInterfaceId;
         /// <summary>
@@ -54,11 +54,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string NetworkInterfaceName;
         /// <summary>
-        /// The communication mode of the elastic network card.
+        /// (String) The communication mode of the elastic network card.
         /// </summary>
         public readonly string NetworkInterfaceTrafficMode;
         /// <summary>
-        /// The ID of the account to which the ENIC belongs.
+        /// (String) The ID of the account to which the ENIC belongs.
         /// </summary>
         public readonly string OwnerId;
         /// <summary>
@@ -70,15 +70,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string PrivateIp;
         /// <summary>
-        /// A list of secondary private IP address that is assigned to the ENI.
+        /// (List) A list of secondary private IP address that is assigned to the ENI.
         /// </summary>
         public readonly ImmutableArray<string> PrivateIpAddresses;
         /// <summary>
-        /// A list of secondary private IP address that is assigned to the ENI.
+        /// (List) A list of secondary private IP address that is assigned to the ENI.
         /// </summary>
         public readonly ImmutableArray<string> PrivateIps;
         /// <summary>
-        /// Number of network card queues.
+        /// (Int) Number of network card queues.
         /// </summary>
         public readonly int QueueNumber;
         /// <summary>
@@ -86,15 +86,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The security group ids.
+        /// (List) The security group ids.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// The security groups.
+        /// (List) The security groups.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroups;
         /// <summary>
-        /// The service id.
+        /// (Int) The service id.
         /// </summary>
         public readonly int ServiceId;
         /// <summary>
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The zone id.
+        /// (String) The zone id.
         /// </summary>
         public readonly string ZoneId;
 

@@ -136,17 +136,17 @@ namespace Pulumi.AliCloud.ServiceMesh
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Service Mesh Service Meshes. Each element contains the following attributes:
+        /// A list of Service Mesh Service Meshes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshResult> Meshes;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Service Mesh names.
+        /// (List) A list of Service Mesh names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Service Mesh instance.
+        /// (String) The status of the Service Mesh instance.
         /// </summary>
         public readonly string? Status;
 

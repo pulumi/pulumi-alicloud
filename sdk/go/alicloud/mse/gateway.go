@@ -14,7 +14,7 @@ import (
 
 // Provides a Microservice Engine (MSE) Gateway resource.
 //
-// For information about Microservice Engine (MSE) Gateway and how to use it, see [What is Gateway](https://help.aliyun.com/document_detail/347638.html).
+// For information about Microservice Engine (MSE) Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-addgateway).
 //
 // > **NOTE:** Available since v1.157.0.
 //
@@ -122,18 +122,34 @@ type Gateway struct {
 	EnterpriseSecurityGroup pulumi.BoolPtrOutput `pulumi:"enterpriseSecurityGroup"`
 	// The name of the Gateway .
 	GatewayName pulumi.StringPtrOutput `pulumi:"gatewayName"`
-	// Public network SLB specifications.
+	// The public network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	InternetSlbSpec pulumi.StringPtrOutput `pulumi:"internetSlbSpec"`
 	// Number of Gateway Nodes.
 	Replica pulumi.IntOutput `pulumi:"replica"`
+	// The ID of the resource group which the gateway belongs.
+	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// A list of gateway Slb.
 	SlbLists GatewaySlbListArrayOutput `pulumi:"slbLists"`
-	// Private network SLB specifications.
+	// The private network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	SlbSpec pulumi.StringPtrOutput `pulumi:"slbSpec"`
 	// Gateway Node Specifications. Valid values: `MSE_GTW_2_4_200_c`, `MSE_GTW_4_8_200_c`, `MSE_GTW_8_16_200_c`, `MSE_GTW_16_32_200_c`.
 	Spec pulumi.StringOutput `pulumi:"spec"`
-	// The status of the gateway.
+	// (String) The status of the gateway.
 	Status pulumi.StringOutput `pulumi:"status"`
+	// A mapping of tags to assign to the resource.
+	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The ID of the vpc.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The ID of the vswitch.
@@ -190,18 +206,34 @@ type gatewayState struct {
 	EnterpriseSecurityGroup *bool `pulumi:"enterpriseSecurityGroup"`
 	// The name of the Gateway .
 	GatewayName *string `pulumi:"gatewayName"`
-	// Public network SLB specifications.
+	// The public network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	InternetSlbSpec *string `pulumi:"internetSlbSpec"`
 	// Number of Gateway Nodes.
 	Replica *int `pulumi:"replica"`
+	// The ID of the resource group which the gateway belongs.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A list of gateway Slb.
 	SlbLists []GatewaySlbList `pulumi:"slbLists"`
-	// Private network SLB specifications.
+	// The private network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	SlbSpec *string `pulumi:"slbSpec"`
 	// Gateway Node Specifications. Valid values: `MSE_GTW_2_4_200_c`, `MSE_GTW_4_8_200_c`, `MSE_GTW_8_16_200_c`, `MSE_GTW_16_32_200_c`.
 	Spec *string `pulumi:"spec"`
-	// The status of the gateway.
+	// (String) The status of the gateway.
 	Status *string `pulumi:"status"`
+	// A mapping of tags to assign to the resource.
+	Tags map[string]string `pulumi:"tags"`
 	// The ID of the vpc.
 	VpcId *string `pulumi:"vpcId"`
 	// The ID of the vswitch.
@@ -217,18 +249,34 @@ type GatewayState struct {
 	EnterpriseSecurityGroup pulumi.BoolPtrInput
 	// The name of the Gateway .
 	GatewayName pulumi.StringPtrInput
-	// Public network SLB specifications.
+	// The public network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	InternetSlbSpec pulumi.StringPtrInput
 	// Number of Gateway Nodes.
 	Replica pulumi.IntPtrInput
+	// The ID of the resource group which the gateway belongs.
+	ResourceGroupId pulumi.StringPtrInput
 	// A list of gateway Slb.
 	SlbLists GatewaySlbListArrayInput
-	// Private network SLB specifications.
+	// The private network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	SlbSpec pulumi.StringPtrInput
 	// Gateway Node Specifications. Valid values: `MSE_GTW_2_4_200_c`, `MSE_GTW_4_8_200_c`, `MSE_GTW_8_16_200_c`, `MSE_GTW_16_32_200_c`.
 	Spec pulumi.StringPtrInput
-	// The status of the gateway.
+	// (String) The status of the gateway.
 	Status pulumi.StringPtrInput
+	// A mapping of tags to assign to the resource.
+	Tags pulumi.StringMapInput
 	// The ID of the vpc.
 	VpcId pulumi.StringPtrInput
 	// The ID of the vswitch.
@@ -254,14 +302,30 @@ type gatewayArgs struct {
 	EnterpriseSecurityGroup *bool `pulumi:"enterpriseSecurityGroup"`
 	// The name of the Gateway .
 	GatewayName *string `pulumi:"gatewayName"`
-	// Public network SLB specifications.
+	// The public network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	InternetSlbSpec *string `pulumi:"internetSlbSpec"`
 	// Number of Gateway Nodes.
 	Replica int `pulumi:"replica"`
-	// Private network SLB specifications.
+	// The ID of the resource group which the gateway belongs.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// The private network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	SlbSpec *string `pulumi:"slbSpec"`
 	// Gateway Node Specifications. Valid values: `MSE_GTW_2_4_200_c`, `MSE_GTW_4_8_200_c`, `MSE_GTW_8_16_200_c`, `MSE_GTW_16_32_200_c`.
 	Spec string `pulumi:"spec"`
+	// A mapping of tags to assign to the resource.
+	Tags map[string]string `pulumi:"tags"`
 	// The ID of the vpc.
 	VpcId string `pulumi:"vpcId"`
 	// The ID of the vswitch.
@@ -278,14 +342,30 @@ type GatewayArgs struct {
 	EnterpriseSecurityGroup pulumi.BoolPtrInput
 	// The name of the Gateway .
 	GatewayName pulumi.StringPtrInput
-	// Public network SLB specifications.
+	// The public network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	InternetSlbSpec pulumi.StringPtrInput
 	// Number of Gateway Nodes.
 	Replica pulumi.IntInput
-	// Private network SLB specifications.
+	// The ID of the resource group which the gateway belongs.
+	ResourceGroupId pulumi.StringPtrInput
+	// The private network SLB specification, applicable to traditional gateways. Supported values:
+	// - `slb.s1.small`: Simplified.
+	// - `slb.s2.small`: Standard 1.
+	// - `slb.s2.medium`: Standard 2.
+	// - `slb.s3.small`: Advanced 1.
+	// - `slb.s3.medium`: Advanced 2.
+	// - `slb.s3.large`: Ultra-large.
 	SlbSpec pulumi.StringPtrInput
 	// Gateway Node Specifications. Valid values: `MSE_GTW_2_4_200_c`, `MSE_GTW_4_8_200_c`, `MSE_GTW_8_16_200_c`, `MSE_GTW_16_32_200_c`.
 	Spec pulumi.StringInput
+	// A mapping of tags to assign to the resource.
+	Tags pulumi.StringMapInput
 	// The ID of the vpc.
 	VpcId pulumi.StringInput
 	// The ID of the vswitch.
@@ -399,7 +479,13 @@ func (o GatewayOutput) GatewayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.GatewayName }).(pulumi.StringPtrOutput)
 }
 
-// Public network SLB specifications.
+// The public network SLB specification, applicable to traditional gateways. Supported values:
+// - `slb.s1.small`: Simplified.
+// - `slb.s2.small`: Standard 1.
+// - `slb.s2.medium`: Standard 2.
+// - `slb.s3.small`: Advanced 1.
+// - `slb.s3.medium`: Advanced 2.
+// - `slb.s3.large`: Ultra-large.
 func (o GatewayOutput) InternetSlbSpec() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.InternetSlbSpec }).(pulumi.StringPtrOutput)
 }
@@ -409,12 +495,23 @@ func (o GatewayOutput) Replica() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.Replica }).(pulumi.IntOutput)
 }
 
+// The ID of the resource group which the gateway belongs.
+func (o GatewayOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
 // A list of gateway Slb.
 func (o GatewayOutput) SlbLists() GatewaySlbListArrayOutput {
 	return o.ApplyT(func(v *Gateway) GatewaySlbListArrayOutput { return v.SlbLists }).(GatewaySlbListArrayOutput)
 }
 
-// Private network SLB specifications.
+// The private network SLB specification, applicable to traditional gateways. Supported values:
+// - `slb.s1.small`: Simplified.
+// - `slb.s2.small`: Standard 1.
+// - `slb.s2.medium`: Standard 2.
+// - `slb.s3.small`: Advanced 1.
+// - `slb.s3.medium`: Advanced 2.
+// - `slb.s3.large`: Ultra-large.
 func (o GatewayOutput) SlbSpec() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.SlbSpec }).(pulumi.StringPtrOutput)
 }
@@ -424,9 +521,14 @@ func (o GatewayOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The status of the gateway.
+// (String) The status of the gateway.
 func (o GatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+}
+
+// A mapping of tags to assign to the resource.
+func (o GatewayOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Gateway) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
 // The ID of the vpc.

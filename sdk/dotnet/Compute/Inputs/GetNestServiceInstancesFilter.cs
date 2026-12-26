@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Compute.Inputs
     public sealed class GetNestServiceInstancesFilterArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The name of the service.
+        /// The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
         /// </summary>
         [Input("name")]
         public string? Name { get; set; }

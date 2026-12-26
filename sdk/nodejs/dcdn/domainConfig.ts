@@ -121,7 +121,7 @@ export class DomainConfig extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      */
     declare public /*out*/ readonly configId: pulumi.Output<string>;
     /**
@@ -141,7 +141,7 @@ export class DomainConfig extends pulumi.CustomResource {
      */
     declare public readonly parentId: pulumi.Output<string>;
     /**
-     * The status of the Config.
+     * (String) The status of the Config.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -192,7 +192,7 @@ export class DomainConfig extends pulumi.CustomResource {
  */
 export interface DomainConfigState {
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      */
     configId?: pulumi.Input<string | undefined>;
     /**
@@ -212,7 +212,7 @@ export interface DomainConfigState {
      */
     parentId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Config.
+     * (String) The status of the Config.
      */
     status?: pulumi.Input<string | undefined>;
 }

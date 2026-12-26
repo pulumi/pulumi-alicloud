@@ -110,14 +110,14 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      * 
      */
     @Import(name="groupType")
     private @Nullable Output<String> groupType;
 
     /**
-     * @return The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * @return The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      * 
      */
     public Optional<Output<String>> groupType() {
@@ -377,7 +377,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class ResourceGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+         * @param groupType The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
          * 
          * @return builder
          * 

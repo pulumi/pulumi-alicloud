@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetIpSetsSetResult
     {
         /// <summary>
-        /// The ID of an acceleration region.
+        /// (String) The ID of an acceleration region.
         /// </summary>
         public readonly string AccelerateRegionId;
         /// <summary>
-        /// The bandwidth allocated to the acceleration region.
+        /// (Int) The bandwidth allocated to the acceleration region.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The ID of the Ip Set.
+        /// (String) The ID of the Ip Set.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The list of accelerated IP addresses in the acceleration region.
+        /// (List) The list of accelerated IP addresses in the acceleration region.
         /// </summary>
         public readonly ImmutableArray<string> IpAddressLists;
         /// <summary>
-        /// Accelerated area ID.
+        /// (String) Accelerated area ID.
         /// </summary>
         public readonly string IpSetId;
         /// <summary>
-        /// The IP protocol used by the GA instance.
+        /// (String) The IP protocol used by the GA instance.
         /// </summary>
         public readonly string IpVersion;
         /// <summary>

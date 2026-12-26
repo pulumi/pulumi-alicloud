@@ -124,9 +124,9 @@ export class TemplateQuota extends pulumi.CustomResource {
     declare public readonly quotaActionCode: pulumi.Output<string>;
     /**
      * Type of quota. Value:
-     * - CommonQuota : Generic quota.
-     * - WhiteListLabel: Equity quota.
-     * - FlowControl:API rate quota.
+     * - `CommonQuota` : Generic quota.
+     * - `WhiteListLabel`: Equity quota.
+     * - `FlowControl`:API rate quota.
      */
     declare public readonly quotaCategory: pulumi.Output<string | undefined>;
 
@@ -220,9 +220,9 @@ export interface TemplateQuotaState {
     quotaActionCode?: pulumi.Input<string | undefined>;
     /**
      * Type of quota. Value:
-     * - CommonQuota : Generic quota.
-     * - WhiteListLabel: Equity quota.
-     * - FlowControl:API rate quota.
+     * - `CommonQuota` : Generic quota.
+     * - `WhiteListLabel`: Equity quota.
+     * - `FlowControl`:API rate quota.
      */
     quotaCategory?: pulumi.Input<string | undefined>;
 }
@@ -269,9 +269,9 @@ export interface TemplateQuotaArgs {
     quotaActionCode: pulumi.Input<string>;
     /**
      * Type of quota. Value:
-     * - CommonQuota : Generic quota.
-     * - WhiteListLabel: Equity quota.
-     * - FlowControl:API rate quota.
+     * - `CommonQuota` : Generic quota.
+     * - `WhiteListLabel`: Equity quota.
+     * - `FlowControl`:API rate quota.
      */
     quotaCategory?: pulumi.Input<string | undefined>;
 }

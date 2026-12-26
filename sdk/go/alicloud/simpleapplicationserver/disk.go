@@ -85,15 +85,15 @@ import (
 type Disk struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	DiskName pulumi.StringOutput `pulumi:"diskName"`
 	// disk size
 	DiskSize pulumi.IntOutput `pulumi:"diskSize"`
 	// instance id
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Note information.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
@@ -135,30 +135,30 @@ func GetDisk(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Disk resources.
 type diskState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	DiskName *string `pulumi:"diskName"`
 	// disk size
 	DiskSize *int `pulumi:"diskSize"`
 	// instance id
 	InstanceId *string `pulumi:"instanceId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
 	// Note information.
 	Remark *string `pulumi:"remark"`
 }
 
 type DiskState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
-	// The name of the resource.
+	// (String) The name of the resource.
 	DiskName pulumi.StringPtrInput
 	// disk size
 	DiskSize pulumi.IntPtrInput
 	// instance id
 	InstanceId pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
 	// Note information.
 	Remark pulumi.StringPtrInput
@@ -280,12 +280,12 @@ func (o DiskOutput) ToDiskOutputWithContext(ctx context.Context) DiskOutput {
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o DiskOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o DiskOutput) DiskName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringOutput { return v.DiskName }).(pulumi.StringOutput)
 }
@@ -300,7 +300,7 @@ func (o DiskOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o DiskOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Disk) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

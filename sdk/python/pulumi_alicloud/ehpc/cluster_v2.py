@@ -90,8 +90,8 @@ class ClusterV2Args:
                - true: An enterprise security group is automatically created and used.
                - false: A basic security group is automatically created and used.
         :param pulumi.Input['ClusterV2ManagerArgs'] manager: The configurations of the cluster management node. See `manager` below.
-        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
-        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
+        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         :param pulumi.Input['ClusterV2MonitorSpecArgs'] monitor_spec: The monitoring configuration of the cluster. See `monitor_spec` below.
         :param pulumi.Input[Sequence[pulumi.Input['ClusterV2QueueArgs']]] queues: The queue configurations of the cluster. The value range of N is 0 to 8. See `queues` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the cluster belongs.
@@ -405,7 +405,7 @@ class ClusterV2Args:
     @pulumi.getter(name="maxCoreCount")
     def max_core_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+        The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
         """
         return pulumi.get(self, "max_core_count")
 
@@ -417,7 +417,7 @@ class ClusterV2Args:
     @pulumi.getter(name="maxCount")
     def max_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         """
         return pulumi.get(self, "max_count")
 
@@ -552,16 +552,16 @@ class _ClusterV2State:
                - Hybrid
                - Custom
         :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster.
-        :param pulumi.Input[_builtins.str] cluster_status: (Available since v1.288.0) The status of the cluster.
+        :param pulumi.Input[_builtins.str] cluster_status: (String, Available since v1.288.0) The status of the cluster.
         :param pulumi.Input[_builtins.str] cluster_vpc_id: The ID of the virtual private cloud (VPC) in which the cluster resides.
         :param pulumi.Input[_builtins.str] cluster_vswitch_id: The ID of the vSwitch that you want the cluster to use. The vSwitch must reside in the VPC that is specified by the `ClusterVpcId` parameter.
                You can call the [DescribeVpcs](https://www.alibabacloud.com/help/en/doc-detail/448581.html) operation to query information about the created VPCs and vSwitches.
-        :param pulumi.Input[_builtins.str] create_time: The time when the cluster was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the cluster was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable deletion protection for the cluster. Valid values:
                
                - true
                - false
-        :param pulumi.Input[_builtins.str] ehpc_version: (Available since v1.288.0) The version of the E-HPC cluster.
+        :param pulumi.Input[_builtins.str] ehpc_version: (String, Available since v1.288.0) The version of the E-HPC cluster.
         :param pulumi.Input[_builtins.bool] enable_scale_in: Specifies whether to enable auto scale-in for the cluster. Valid values:
                
                - true
@@ -577,9 +577,9 @@ class _ClusterV2State:
                - true: An enterprise security group is automatically created and used.
                - false: A basic security group is automatically created and used.
         :param pulumi.Input['ClusterV2ManagerArgs'] manager: The configurations of the cluster management node. See `manager` below.
-        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
-        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
-        :param pulumi.Input[_builtins.str] modify_time: (Available since v1.288.0) The time when the cluster was modified.
+        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
+        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
+        :param pulumi.Input[_builtins.str] modify_time: (String, Available since v1.288.0) The time when the cluster was modified.
         :param pulumi.Input['ClusterV2MonitorSpecArgs'] monitor_spec: The monitoring configuration of the cluster. See `monitor_spec` below.
         :param pulumi.Input[Sequence[pulumi.Input['ClusterV2QueueArgs']]] queues: The queue configurations of the cluster. The value range of N is 0 to 8. See `queues` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the cluster belongs.
@@ -771,7 +771,7 @@ class _ClusterV2State:
     @pulumi.getter(name="clusterStatus")
     def cluster_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.288.0) The status of the cluster.
+        (String, Available since v1.288.0) The status of the cluster.
         """
         return pulumi.get(self, "cluster_status")
 
@@ -808,7 +808,7 @@ class _ClusterV2State:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the cluster was created.
+        (String) The time when the cluster was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -835,7 +835,7 @@ class _ClusterV2State:
     @pulumi.getter(name="ehpcVersion")
     def ehpc_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.288.0) The version of the E-HPC cluster.
+        (String, Available since v1.288.0) The version of the E-HPC cluster.
         """
         return pulumi.get(self, "ehpc_version")
 
@@ -928,7 +928,7 @@ class _ClusterV2State:
     @pulumi.getter(name="maxCoreCount")
     def max_core_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+        The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
         """
         return pulumi.get(self, "max_core_count")
 
@@ -940,7 +940,7 @@ class _ClusterV2State:
     @pulumi.getter(name="maxCount")
     def max_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         """
         return pulumi.get(self, "max_count")
 
@@ -952,7 +952,7 @@ class _ClusterV2State:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.288.0) The time when the cluster was modified.
+        (String, Available since v1.288.0) The time when the cluster was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -1257,8 +1257,8 @@ class ClusterV2(pulumi.CustomResource):
                - true: An enterprise security group is automatically created and used.
                - false: A basic security group is automatically created and used.
         :param pulumi.Input[Union['ClusterV2ManagerArgs', 'ClusterV2ManagerArgsDict', 'outputs.ClusterV2Manager']] manager: The configurations of the cluster management node. See `manager` below.
-        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
-        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
+        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         :param pulumi.Input[Union['ClusterV2MonitorSpecArgs', 'ClusterV2MonitorSpecArgsDict', 'outputs.ClusterV2MonitorSpec']] monitor_spec: The monitoring configuration of the cluster. See `monitor_spec` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterV2QueueArgs', 'ClusterV2QueueArgsDict', 'outputs.ClusterV2Queue']]]] queues: The queue configurations of the cluster. The value range of N is 0 to 8. See `queues` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the cluster belongs.
@@ -1563,16 +1563,16 @@ class ClusterV2(pulumi.CustomResource):
                - Hybrid
                - Custom
         :param pulumi.Input[_builtins.str] cluster_name: The name of the cluster.
-        :param pulumi.Input[_builtins.str] cluster_status: (Available since v1.288.0) The status of the cluster.
+        :param pulumi.Input[_builtins.str] cluster_status: (String, Available since v1.288.0) The status of the cluster.
         :param pulumi.Input[_builtins.str] cluster_vpc_id: The ID of the virtual private cloud (VPC) in which the cluster resides.
         :param pulumi.Input[_builtins.str] cluster_vswitch_id: The ID of the vSwitch that you want the cluster to use. The vSwitch must reside in the VPC that is specified by the `ClusterVpcId` parameter.
                You can call the [DescribeVpcs](https://www.alibabacloud.com/help/en/doc-detail/448581.html) operation to query information about the created VPCs and vSwitches.
-        :param pulumi.Input[_builtins.str] create_time: The time when the cluster was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the cluster was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable deletion protection for the cluster. Valid values:
                
                - true
                - false
-        :param pulumi.Input[_builtins.str] ehpc_version: (Available since v1.288.0) The version of the E-HPC cluster.
+        :param pulumi.Input[_builtins.str] ehpc_version: (String, Available since v1.288.0) The version of the E-HPC cluster.
         :param pulumi.Input[_builtins.bool] enable_scale_in: Specifies whether to enable auto scale-in for the cluster. Valid values:
                
                - true
@@ -1588,9 +1588,9 @@ class ClusterV2(pulumi.CustomResource):
                - true: An enterprise security group is automatically created and used.
                - false: A basic security group is automatically created and used.
         :param pulumi.Input[Union['ClusterV2ManagerArgs', 'ClusterV2ManagerArgsDict', 'outputs.ClusterV2Manager']] manager: The configurations of the cluster management node. See `manager` below.
-        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
-        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
-        :param pulumi.Input[_builtins.str] modify_time: (Available since v1.288.0) The time when the cluster was modified.
+        :param pulumi.Input[_builtins.int] max_core_count: The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
+        :param pulumi.Input[_builtins.int] max_count: The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
+        :param pulumi.Input[_builtins.str] modify_time: (String, Available since v1.288.0) The time when the cluster was modified.
         :param pulumi.Input[Union['ClusterV2MonitorSpecArgs', 'ClusterV2MonitorSpecArgsDict', 'outputs.ClusterV2MonitorSpec']] monitor_spec: The monitoring configuration of the cluster. See `monitor_spec` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterV2QueueArgs', 'ClusterV2QueueArgsDict', 'outputs.ClusterV2Queue']]]] queues: The queue configurations of the cluster. The value range of N is 0 to 8. See `queues` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the cluster belongs.
@@ -1788,7 +1788,7 @@ class ClusterV2(pulumi.CustomResource):
     @pulumi.getter(name="clusterStatus")
     def cluster_status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.288.0) The status of the cluster.
+        (String, Available since v1.288.0) The status of the cluster.
         """
         return pulumi.get(self, "cluster_status")
 
@@ -1813,7 +1813,7 @@ class ClusterV2(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the cluster was created.
+        (String) The time when the cluster was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1832,7 +1832,7 @@ class ClusterV2(pulumi.CustomResource):
     @pulumi.getter(name="ehpcVersion")
     def ehpc_version(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.288.0) The version of the E-HPC cluster.
+        (String, Available since v1.288.0) The version of the E-HPC cluster.
         """
         return pulumi.get(self, "ehpc_version")
 
@@ -1897,7 +1897,7 @@ class ClusterV2(pulumi.CustomResource):
     @pulumi.getter(name="maxCoreCount")
     def max_core_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+        The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
         """
         return pulumi.get(self, "max_core_count")
 
@@ -1905,7 +1905,7 @@ class ClusterV2(pulumi.CustomResource):
     @pulumi.getter(name="maxCount")
     def max_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         """
         return pulumi.get(self, "max_count")
 
@@ -1913,7 +1913,7 @@ class ClusterV2(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.288.0) The time when the cluster was modified.
+        (String, Available since v1.288.0) The time when the cluster was modified.
         """
         return pulumi.get(self, "modify_time")
 

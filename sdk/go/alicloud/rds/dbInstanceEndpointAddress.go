@@ -155,7 +155,7 @@ import (
 type DbInstanceEndpointAddress struct {
 	pulumi.CustomResourceState
 
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The prefix of the public endpoint.
 	ConnectionStringPrefix pulumi.StringOutput `pulumi:"connectionStringPrefix"`
@@ -163,9 +163,9 @@ type DbInstanceEndpointAddress struct {
 	DbInstanceEndpointId pulumi.StringOutput `pulumi:"dbInstanceEndpointId"`
 	// The ID of the instance.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The IP address of the endpoint.
+	// (String) The IP address of the endpoint.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// The type of the IP address.
+	// (String) The type of the IP address.
 	IpType pulumi.StringOutput `pulumi:"ipType"`
 	// The port number of the public endpoint.
 	Port pulumi.StringOutput `pulumi:"port"`
@@ -213,7 +213,7 @@ func GetDbInstanceEndpointAddress(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DbInstanceEndpointAddress resources.
 type dbInstanceEndpointAddressState struct {
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The prefix of the public endpoint.
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
@@ -221,16 +221,16 @@ type dbInstanceEndpointAddressState struct {
 	DbInstanceEndpointId *string `pulumi:"dbInstanceEndpointId"`
 	// The ID of the instance.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The IP address of the endpoint.
+	// (String) The IP address of the endpoint.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The type of the IP address.
+	// (String) The type of the IP address.
 	IpType *string `pulumi:"ipType"`
 	// The port number of the public endpoint.
 	Port *string `pulumi:"port"`
 }
 
 type DbInstanceEndpointAddressState struct {
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	ConnectionString pulumi.StringPtrInput
 	// The prefix of the public endpoint.
 	ConnectionStringPrefix pulumi.StringPtrInput
@@ -238,9 +238,9 @@ type DbInstanceEndpointAddressState struct {
 	DbInstanceEndpointId pulumi.StringPtrInput
 	// The ID of the instance.
 	DbInstanceId pulumi.StringPtrInput
-	// The IP address of the endpoint.
+	// (String) The IP address of the endpoint.
 	IpAddress pulumi.StringPtrInput
-	// The type of the IP address.
+	// (String) The type of the IP address.
 	IpType pulumi.StringPtrInput
 	// The port number of the public endpoint.
 	Port pulumi.StringPtrInput
@@ -366,7 +366,7 @@ func (o DbInstanceEndpointAddressOutput) ToDbInstanceEndpointAddressOutputWithCo
 	return o
 }
 
-// The endpoint of the instance.
+// (String) The endpoint of the instance.
 func (o DbInstanceEndpointAddressOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpointAddress) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -386,12 +386,12 @@ func (o DbInstanceEndpointAddressOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpointAddress) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The IP address of the endpoint.
+// (String) The IP address of the endpoint.
 func (o DbInstanceEndpointAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpointAddress) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The type of the IP address.
+// (String) The type of the IP address.
 func (o DbInstanceEndpointAddressOutput) IpType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceEndpointAddress) pulumi.StringOutput { return v.IpType }).(pulumi.StringOutput)
 }

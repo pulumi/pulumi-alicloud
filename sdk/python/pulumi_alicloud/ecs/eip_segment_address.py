@@ -54,7 +54,7 @@ class EipSegmentAddressArgs:
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type.
+        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[_builtins.str] zone: The zone of the contiguous EIP group.
         """
@@ -145,7 +145,7 @@ class EipSegmentAddressArgs:
     @pulumi.getter
     def netmode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type. Set the value to `public`, which specifies the public network type.
+        The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
         """
         return pulumi.get(self, "netmode")
 
@@ -200,7 +200,7 @@ class _EipSegmentAddressState:
                - Valid values when `InstanceChargeType` is set to `PrePaid`: `1` to `1000`.****
                
                Default value: `5`. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.str] create_time: The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] eip_mask: The subnet mask of the contiguous EIP group. Valid values:
         :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the contiguous EIP group. Valid values:
                - `PayByBandwidth` (default)
@@ -220,10 +220,10 @@ class _EipSegmentAddressState:
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type.
+        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
-        :param pulumi.Input[_builtins.str] segment_address_name: The name of the contiguous Elastic IP address group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] segment_address_name: (String) The name of the contiguous Elastic IP address group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] zone: The zone of the contiguous EIP group.
         """
         if bandwidth is not None:
@@ -268,7 +268,7 @@ class _EipSegmentAddressState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -332,7 +332,7 @@ class _EipSegmentAddressState:
     @pulumi.getter
     def netmode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type. Set the value to `public`, which specifies the public network type.
+        The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
         """
         return pulumi.get(self, "netmode")
 
@@ -356,7 +356,7 @@ class _EipSegmentAddressState:
     @pulumi.getter(name="segmentAddressName")
     def segment_address_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the contiguous Elastic IP address group.
+        (String) The name of the contiguous Elastic IP address group.
         """
         return pulumi.get(self, "segment_address_name")
 
@@ -368,7 +368,7 @@ class _EipSegmentAddressState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -468,7 +468,7 @@ class EipSegmentAddress(pulumi.CustomResource):
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type.
+        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[_builtins.str] zone: The zone of the contiguous EIP group.
         """
@@ -592,7 +592,7 @@ class EipSegmentAddress(pulumi.CustomResource):
                - Valid values when `InstanceChargeType` is set to `PrePaid`: `1` to `1000`.****
                
                Default value: `5`. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.str] create_time: The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         :param pulumi.Input[_builtins.str] eip_mask: The subnet mask of the contiguous EIP group. Valid values:
         :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the contiguous EIP group. Valid values:
                - `PayByBandwidth` (default)
@@ -612,10 +612,10 @@ class EipSegmentAddress(pulumi.CustomResource):
                - `ChinaMobile_L2`
                
                If your services are deployed in China East 1 Finance, this parameter is required and you must set the parameter to `BGP_FinanceCloud`.
-        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type.
+        :param pulumi.Input[_builtins.str] netmode: The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
-        :param pulumi.Input[_builtins.str] segment_address_name: The name of the contiguous Elastic IP address group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] segment_address_name: (String) The name of the contiguous Elastic IP address group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] zone: The zone of the contiguous EIP group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -677,7 +677,7 @@ class EipSegmentAddress(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the contiguous Elastic IP address group was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -725,7 +725,7 @@ class EipSegmentAddress(pulumi.CustomResource):
     @pulumi.getter
     def netmode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The network type. Set the value to `public`, which specifies the public network type.
+        The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
         """
         return pulumi.get(self, "netmode")
 
@@ -741,7 +741,7 @@ class EipSegmentAddress(pulumi.CustomResource):
     @pulumi.getter(name="segmentAddressName")
     def segment_address_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the contiguous Elastic IP address group.
+        (String) The name of the contiguous Elastic IP address group.
         """
         return pulumi.get(self, "segment_address_name")
 
@@ -749,7 +749,7 @@ class EipSegmentAddress(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

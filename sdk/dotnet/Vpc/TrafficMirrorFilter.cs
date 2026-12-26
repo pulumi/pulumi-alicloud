@@ -30,36 +30,13 @@ namespace Pulumi.AliCloud.Vpc
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var default3iXhoa = new AliCloud.ResourceManager.ResourceGroup("default3iXhoa", new()
-    ///     {
-    ///         DisplayName = "testname03",
-    ///         ResourceGroupName = name,
-    ///     });
+    ///     var @default = AliCloud.ResourceManager.GetResourceGroups.Invoke();
     /// 
-    ///     var defaultdNz2qk = new AliCloud.ResourceManager.ResourceGroup("defaultdNz2qk", new()
+    ///     var defaultTrafficMirrorFilter = new AliCloud.Vpc.TrafficMirrorFilter("default", new()
     ///     {
-    ///         DisplayName = "testname04",
-    ///         ResourceGroupName = $"{name}1",
-    ///     });
-    /// 
-    ///     var @default = new AliCloud.Vpc.TrafficMirrorFilter("default", new()
-    ///     {
-    ///         TrafficMirrorFilterDescription = "test",
     ///         TrafficMirrorFilterName = name,
-    ///         ResourceGroupId = default3iXhoa.Id,
-    ///         EgressRules = new[]
-    ///         {
-    ///             new AliCloud.Vpc.Inputs.TrafficMirrorFilterEgressRuleArgs
-    ///             {
-    ///                 Priority = 1,
-    ///                 Protocol = "TCP",
-    ///                 Action = "accept",
-    ///                 DestinationCidrBlock = "32.0.0.0/4",
-    ///                 DestinationPortRange = "80/80",
-    ///                 SourceCidrBlock = "16.0.0.0/4",
-    ///                 SourcePortRange = "80/80",
-    ///             },
-    ///         },
+    ///         TrafficMirrorFilterDescription = name,
+    ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[1])),
     ///         IngressRules = new[]
     ///         {
     ///             new AliCloud.Vpc.Inputs.TrafficMirrorFilterIngressRuleArgs
@@ -70,6 +47,19 @@ namespace Pulumi.AliCloud.Vpc
     ///                 DestinationCidrBlock = "10.64.0.0/10",
     ///                 DestinationPortRange = "80/80",
     ///                 SourceCidrBlock = "10.0.0.0/8",
+    ///                 SourcePortRange = "80/80",
+    ///             },
+    ///         },
+    ///         EgressRules = new[]
+    ///         {
+    ///             new AliCloud.Vpc.Inputs.TrafficMirrorFilterEgressRuleArgs
+    ///             {
+    ///                 Priority = 1,
+    ///                 Protocol = "TCP",
+    ///                 Action = "accept",
+    ///                 DestinationCidrBlock = "32.0.0.0/4",
+    ///                 DestinationPortRange = "80/80",
+    ///                 SourceCidrBlock = "16.0.0.0/4",
     ///                 SourcePortRange = "80/80",
     ///             },
     ///         },
@@ -92,21 +82,19 @@ namespace Pulumi.AliCloud.Vpc
     public partial class TrafficMirrorFilter : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether to PreCheck only this request. Value:
-        /// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-        /// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+        /// Specifies whether to only perform a dry run for this request. Valid values:
         /// </summary>
         [Output("dryRun")]
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// Information about the outbound rule. See the following `Block EgressRules`.
+        /// The information about the outbound rules. See `EgressRules` below.
         /// </summary>
         [Output("egressRules")]
         public Output<ImmutableArray<Outputs.TrafficMirrorFilterEgressRule>> EgressRules { get; private set; } = null!;
 
         /// <summary>
-        /// Inward direction rule information. See the following `Block IngressRules`.
+        /// The information about the inbound rules. See `IngressRules` below.
         /// </summary>
         [Output("ingressRules")]
         public Output<ImmutableArray<Outputs.TrafficMirrorFilterIngressRule>> IngressRules { get; private set; } = null!;
@@ -118,13 +106,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the Traffic Mirror Filter.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The tags of this resource.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
@@ -188,9 +176,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class TrafficMirrorFilterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to PreCheck only this request. Value:
-        /// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-        /// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+        /// Specifies whether to only perform a dry run for this request. Valid values:
         /// </summary>
         [Input("dryRun")]
         public Input<bool>? DryRun { get; set; }
@@ -199,7 +185,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<Inputs.TrafficMirrorFilterEgressRuleArgs>? _egressRules;
 
         /// <summary>
-        /// Information about the outbound rule. See the following `Block EgressRules`.
+        /// The information about the outbound rules. See `EgressRules` below.
         /// </summary>
         public InputList<Inputs.TrafficMirrorFilterEgressRuleArgs> EgressRules
         {
@@ -211,7 +197,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<Inputs.TrafficMirrorFilterIngressRuleArgs>? _ingressRules;
 
         /// <summary>
-        /// Inward direction rule information. See the following `Block IngressRules`.
+        /// The information about the inbound rules. See `IngressRules` below.
         /// </summary>
         public InputList<Inputs.TrafficMirrorFilterIngressRuleArgs> IngressRules
         {
@@ -229,7 +215,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// The tags of this resource.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -258,9 +244,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class TrafficMirrorFilterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to PreCheck only this request. Value:
-        /// - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-        /// - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+        /// Specifies whether to only perform a dry run for this request. Valid values:
         /// </summary>
         [Input("dryRun")]
         public Input<bool>? DryRun { get; set; }
@@ -269,7 +253,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<Inputs.TrafficMirrorFilterEgressRuleGetArgs>? _egressRules;
 
         /// <summary>
-        /// Information about the outbound rule. See the following `Block EgressRules`.
+        /// The information about the outbound rules. See `EgressRules` below.
         /// </summary>
         public InputList<Inputs.TrafficMirrorFilterEgressRuleGetArgs> EgressRules
         {
@@ -281,7 +265,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<Inputs.TrafficMirrorFilterIngressRuleGetArgs>? _ingressRules;
 
         /// <summary>
-        /// Inward direction rule information. See the following `Block IngressRules`.
+        /// The information about the inbound rules. See `IngressRules` below.
         /// </summary>
         public InputList<Inputs.TrafficMirrorFilterIngressRuleGetArgs> IngressRules
         {
@@ -296,7 +280,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the Traffic Mirror Filter.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -305,7 +289,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// The tags of this resource.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public InputMap<string> Tags
         {

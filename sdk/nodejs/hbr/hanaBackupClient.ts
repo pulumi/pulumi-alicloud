@@ -129,11 +129,11 @@ export class HanaBackupClient extends pulumi.CustomResource {
     }
 
     /**
-     * The alert settings. Valid value: `INHERITED`.
+     * The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      */
     declare public readonly alertSetting: pulumi.Output<string>;
     /**
-     * The ID of the backup client.
+     * (String) The ID of the backup client.
      */
     declare public /*out*/ readonly clientId: pulumi.Output<string>;
     /**
@@ -141,15 +141,15 @@ export class HanaBackupClient extends pulumi.CustomResource {
      */
     declare public readonly clientInfo: pulumi.Output<string | undefined>;
     /**
-     * The ID of the SAP HANA instance.
+     * (String) The ID of the SAP HANA instance.
      */
     declare public /*out*/ readonly clusterId: pulumi.Output<string>;
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      */
     declare public /*out*/ readonly instanceId: pulumi.Output<string>;
     /**
-     * The status of the Hana Backup Client.
+     * (String) The status of the Hana Backup Client.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -206,11 +206,11 @@ export class HanaBackupClient extends pulumi.CustomResource {
  */
 export interface HanaBackupClientState {
     /**
-     * The alert settings. Valid value: `INHERITED`.
+     * The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      */
     alertSetting?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the backup client.
+     * (String) The ID of the backup client.
      */
     clientId?: pulumi.Input<string | undefined>;
     /**
@@ -218,15 +218,15 @@ export interface HanaBackupClientState {
      */
     clientInfo?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the SAP HANA instance.
+     * (String) The ID of the SAP HANA instance.
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Hana Backup Client.
+     * (String) The status of the Hana Backup Client.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -244,7 +244,7 @@ export interface HanaBackupClientState {
  */
 export interface HanaBackupClientArgs {
     /**
-     * The alert settings. Valid value: `INHERITED`.
+     * The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
      */
     alertSetting?: pulumi.Input<string | undefined>;
     /**

@@ -179,7 +179,7 @@ type Node struct {
 	FromApp pulumi.StringPtrOutput `pulumi:"fromApp"`
 	// The specifications of the Shard node or Mongos node. For more information, see Instance Specifications.
 	NodeClass pulumi.StringOutput `pulumi:"nodeClass"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	NodeId pulumi.StringOutput `pulumi:"nodeId"`
 	// The disk space of the Node. Unit: GB.
 	//
@@ -197,13 +197,13 @@ type Node struct {
 	OrderType pulumi.StringPtrOutput `pulumi:"orderType"`
 	// The number of read-only nodes in the Shard.
 	//
-	// Value range: `0` to `5` (integer). Default value: **0 * *.
+	// Value range: `0` to `5` (integer). Default value: `0`.
 	//
 	// > **NOTE:**  This parameter is currently only supported by China Station.
 	ReadonlyReplicas pulumi.IntOutput `pulumi:"readonlyReplicas"`
 	// Whether to apply for the direct connection address of the Shard node. Value description:
 	ShardDirect pulumi.BoolPtrOutput `pulumi:"shardDirect"`
-	// Running status of node in sharded cluster
+	// (String) Running status of node in sharded cluster
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The execution time of the change configuration, in the format of  yyyy-MM-dd T  HH:mm:ss Z(UTC time).
 	//
@@ -289,7 +289,7 @@ type nodeState struct {
 	FromApp *string `pulumi:"fromApp"`
 	// The specifications of the Shard node or Mongos node. For more information, see Instance Specifications.
 	NodeClass *string `pulumi:"nodeClass"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	NodeId *string `pulumi:"nodeId"`
 	// The disk space of the Node. Unit: GB.
 	//
@@ -307,13 +307,13 @@ type nodeState struct {
 	OrderType *string `pulumi:"orderType"`
 	// The number of read-only nodes in the Shard.
 	//
-	// Value range: `0` to `5` (integer). Default value: **0 * *.
+	// Value range: `0` to `5` (integer). Default value: `0`.
 	//
 	// > **NOTE:**  This parameter is currently only supported by China Station.
 	ReadonlyReplicas *int `pulumi:"readonlyReplicas"`
 	// Whether to apply for the direct connection address of the Shard node. Value description:
 	ShardDirect *bool `pulumi:"shardDirect"`
-	// Running status of node in sharded cluster
+	// (String) Running status of node in sharded cluster
 	Status *string `pulumi:"status"`
 	// The execution time of the change configuration, in the format of  yyyy-MM-dd T  HH:mm:ss Z(UTC time).
 	//
@@ -361,7 +361,7 @@ type NodeState struct {
 	FromApp pulumi.StringPtrInput
 	// The specifications of the Shard node or Mongos node. For more information, see Instance Specifications.
 	NodeClass pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	NodeId pulumi.StringPtrInput
 	// The disk space of the Node. Unit: GB.
 	//
@@ -379,13 +379,13 @@ type NodeState struct {
 	OrderType pulumi.StringPtrInput
 	// The number of read-only nodes in the Shard.
 	//
-	// Value range: `0` to `5` (integer). Default value: **0 * *.
+	// Value range: `0` to `5` (integer). Default value: `0`.
 	//
 	// > **NOTE:**  This parameter is currently only supported by China Station.
 	ReadonlyReplicas pulumi.IntPtrInput
 	// Whether to apply for the direct connection address of the Shard node. Value description:
 	ShardDirect pulumi.BoolPtrInput
-	// Running status of node in sharded cluster
+	// (String) Running status of node in sharded cluster
 	Status pulumi.StringPtrInput
 	// The execution time of the change configuration, in the format of  yyyy-MM-dd T  HH:mm:ss Z(UTC time).
 	//
@@ -459,7 +459,7 @@ type nodeArgs struct {
 	OrderType *string `pulumi:"orderType"`
 	// The number of read-only nodes in the Shard.
 	//
-	// Value range: `0` to `5` (integer). Default value: **0 * *.
+	// Value range: `0` to `5` (integer). Default value: `0`.
 	//
 	// > **NOTE:**  This parameter is currently only supported by China Station.
 	ReadonlyReplicas *int `pulumi:"readonlyReplicas"`
@@ -528,7 +528,7 @@ type NodeArgs struct {
 	OrderType pulumi.StringPtrInput
 	// The number of read-only nodes in the Shard.
 	//
-	// Value range: `0` to `5` (integer). Default value: **0 * *.
+	// Value range: `0` to `5` (integer). Default value: `0`.
 	//
 	// > **NOTE:**  This parameter is currently only supported by China Station.
 	ReadonlyReplicas pulumi.IntPtrInput
@@ -690,7 +690,7 @@ func (o NodeOutput) NodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.NodeClass }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o NodeOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.NodeId }).(pulumi.StringOutput)
 }
@@ -720,7 +720,7 @@ func (o NodeOutput) OrderType() pulumi.StringPtrOutput {
 
 // The number of read-only nodes in the Shard.
 //
-// Value range: `0` to `5` (integer). Default value: **0 * *.
+// Value range: `0` to `5` (integer). Default value: `0`.
 //
 // > **NOTE:**  This parameter is currently only supported by China Station.
 func (o NodeOutput) ReadonlyReplicas() pulumi.IntOutput {
@@ -732,7 +732,7 @@ func (o NodeOutput) ShardDirect() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Node) pulumi.BoolPtrOutput { return v.ShardDirect }).(pulumi.BoolPtrOutput)
 }
 
-// Running status of node in sharded cluster
+// (String) Running status of node in sharded cluster
 func (o NodeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

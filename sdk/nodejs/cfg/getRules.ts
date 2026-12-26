@@ -44,7 +44,7 @@ export function getRules(args?: GetRulesArgs, opts?: pulumi.InvokeOptions): Prom
  */
 export interface GetRulesArgs {
     /**
-     * Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+     * Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
      *
      * @deprecated Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.
      */
@@ -84,7 +84,7 @@ export interface GetRulesArgs {
  */
 export interface GetRulesResult {
     /**
-     * The state of the Config Rule.
+     * (String) The state of the Config Rule.
      *
      * @deprecated Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.
      */
@@ -95,29 +95,29 @@ export interface GetRulesResult {
      */
     readonly id: string;
     /**
-     * A list of Config Rule IDs.
+     * (List) A list of Config Rule IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Config Rule names.
+     * (List) A list of Config Rule names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The risk level of the Config Rule.
+     * (Int) The risk level of the Config Rule.
      */
     readonly riskLevel?: number;
     /**
-     * The name of the Config Rule.
+     * (String) The name of the Config Rule.
      */
     readonly ruleName?: string;
     /**
-     * A list of Config Rules. Each element contains the following attributes:
+     * A list of Config Rules.
      */
     readonly rules: outputs.cfg.GetRulesRule[];
     /**
-     * (Available since v1.124.1) The status of config rule.
+     * (String, Available since v1.124.1) The status of config rule.
      */
     readonly status?: string;
 }
@@ -159,7 +159,7 @@ export function getRulesOutput(args?: GetRulesOutputArgs, opts?: pulumi.InvokeOu
  */
 export interface GetRulesOutputArgs {
     /**
-     * Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+     * Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
      *
      * @deprecated Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.
      */

@@ -93,7 +93,7 @@ class AccessControlListAclEntryArgs:
 class ApiConstantParameterArgsDict(TypedDict):
     in_: pulumi.Input[_builtins.str]
     """
-    Constant parameter location; values: 'HEAD' and 'QUERY'.
+    Constant parameter location; values: `HEAD` and `QUERY`.
     """
     name: pulumi.Input[_builtins.str]
     """
@@ -116,7 +116,7 @@ class ApiConstantParameterArgs:
                  value: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] in_: Constant parameter location; values: 'HEAD' and 'QUERY'.
+        :param pulumi.Input[_builtins.str] in_: Constant parameter location; values: `HEAD` and `QUERY`.
         :param pulumi.Input[_builtins.str] name: Constant parameter name.
         :param pulumi.Input[_builtins.str] value: Constant parameter value.
         :param pulumi.Input[_builtins.str] description: The description of Constant parameter.
@@ -131,7 +131,7 @@ class ApiConstantParameterArgs:
     @pulumi.getter(name="in")
     def in_(self) -> pulumi.Input[_builtins.str]:
         """
-        Constant parameter location; values: 'HEAD' and 'QUERY'.
+        Constant parameter location; values: `HEAD` and `QUERY`.
         """
         return pulumi.get(self, "in_")
 
@@ -210,7 +210,7 @@ class ApiFcServiceConfigArgsDict(TypedDict):
     """
     function_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+    The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
     """
     function_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -265,7 +265,7 @@ class ApiFcServiceConfigArgs:
         :param pulumi.Input[_builtins.str] content_type_value: The value of the Content-Type header when `content_type_category` is `DEFAULT` or `CUSTOM`. This field is ignored when `content_type_category` is set to `CLIENT`.
         :param pulumi.Input[_builtins.str] function_base_url: The base url of function compute service. Required if `function_type` is `HttpTrigger`.
         :param pulumi.Input[_builtins.str] function_name: The function name of function compute service. Required if `function_type` is `FCEvent`.
-        :param pulumi.Input[_builtins.str] function_type: The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+        :param pulumi.Input[_builtins.str] function_type: The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
         :param pulumi.Input[_builtins.str] function_version: The function compute version of function compute service. Supports values of `2.0`, `3.0`. Default value: `2.0`.
         :param pulumi.Input[_builtins.str] method: The http method of function compute service. Required if `function_type` is `HttpTrigger`.
         :param pulumi.Input[_builtins.bool] only_business_path: Whether to filter path in `function_base_url`. Optional if `function_type` is `HttpTrigger`.
@@ -390,7 +390,7 @@ class ApiFcServiceConfigArgs:
     @pulumi.getter(name="functionType")
     def function_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+        The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
         """
         return pulumi.get(self, "function_type")
 
@@ -494,7 +494,7 @@ class ApiHttpServiceConfigArgsDict(TypedDict):
     """
     content_type_category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+    The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
     """
     content_type_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -517,7 +517,7 @@ class ApiHttpServiceConfigArgs:
         :param pulumi.Input[_builtins.str] path: The path of backend service.
         :param pulumi.Input[_builtins.int] timeout: Backend service time-out time; unit: millisecond.
         :param pulumi.Input[_builtins.str] aone_name: The name of aone.
-        :param pulumi.Input[_builtins.str] content_type_category: The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        :param pulumi.Input[_builtins.str] content_type_category: The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         :param pulumi.Input[_builtins.str] content_type_value: The content type value of backend service.
         """
         pulumi.set(__self__, "address", address)
@@ -595,7 +595,7 @@ class ApiHttpServiceConfigArgs:
     @pulumi.getter(name="contentTypeCategory")
     def content_type_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         """
         return pulumi.get(self, "content_type_category")
 
@@ -639,7 +639,7 @@ class ApiHttpVpcServiceConfigArgsDict(TypedDict):
     """
     content_type_category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+    The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
     """
     content_type_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -667,7 +667,7 @@ class ApiHttpVpcServiceConfigArgs:
         :param pulumi.Input[_builtins.str] path: The path of backend service.
         :param pulumi.Input[_builtins.int] timeout: Backend service time-out time. Unit: millisecond.
         :param pulumi.Input[_builtins.str] aone_name: The name of aone.
-        :param pulumi.Input[_builtins.str] content_type_category: The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        :param pulumi.Input[_builtins.str] content_type_category: The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         :param pulumi.Input[_builtins.str] content_type_value: The content type value of backend service.
         :param pulumi.Input[_builtins.str] vpc_scheme: The vpc scheme of backend service which supports values of `HTTP` and `HTTPS`.
         """
@@ -748,7 +748,7 @@ class ApiHttpVpcServiceConfigArgs:
     @pulumi.getter(name="contentTypeCategory")
     def content_type_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         """
         return pulumi.get(self, "content_type_category")
 
@@ -832,11 +832,11 @@ class ApiMockServiceConfigArgs:
 class ApiRequestConfigArgsDict(TypedDict):
     method: pulumi.Input[_builtins.str]
     """
-    The method of the api, including 'GET','POST','PUT' etc.
+    The method of the api, including `GET`,`POST`,`PUT` etc.
     """
     mode: pulumi.Input[_builtins.str]
     """
-    The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+    The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
     """
     path: pulumi.Input[_builtins.str]
     """
@@ -844,11 +844,11 @@ class ApiRequestConfigArgsDict(TypedDict):
     """
     protocol: pulumi.Input[_builtins.str]
     """
-    The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+    The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
     """
     body_format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The body format of the api, which support the values of 'STREAM' and 'FORM'.
+    The body format of the api, which support the values of `STREAM` and `FORM`.
     """
 
 @pulumi.input_type
@@ -860,11 +860,11 @@ class ApiRequestConfigArgs:
                  protocol: pulumi.Input[_builtins.str],
                  body_format: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] method: The method of the api, including 'GET','POST','PUT' etc.
-        :param pulumi.Input[_builtins.str] mode: The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+        :param pulumi.Input[_builtins.str] method: The method of the api, including `GET`,`POST`,`PUT` etc.
+        :param pulumi.Input[_builtins.str] mode: The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
         :param pulumi.Input[_builtins.str] path: The request path of the api.
-        :param pulumi.Input[_builtins.str] protocol: The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
-        :param pulumi.Input[_builtins.str] body_format: The body format of the api, which support the values of 'STREAM' and 'FORM'.
+        :param pulumi.Input[_builtins.str] protocol: The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
+        :param pulumi.Input[_builtins.str] body_format: The body format of the api, which support the values of `STREAM` and `FORM`.
         """
         pulumi.set(__self__, "method", method)
         pulumi.set(__self__, "mode", mode)
@@ -877,7 +877,7 @@ class ApiRequestConfigArgs:
     @pulumi.getter
     def method(self) -> pulumi.Input[_builtins.str]:
         """
-        The method of the api, including 'GET','POST','PUT' etc.
+        The method of the api, including `GET`,`POST`,`PUT` etc.
         """
         return pulumi.get(self, "method")
 
@@ -889,7 +889,7 @@ class ApiRequestConfigArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[_builtins.str]:
         """
-        The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+        The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
         """
         return pulumi.get(self, "mode")
 
@@ -913,7 +913,7 @@ class ApiRequestConfigArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+        The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
         """
         return pulumi.get(self, "protocol")
 
@@ -925,7 +925,7 @@ class ApiRequestConfigArgs:
     @pulumi.getter(name="bodyFormat")
     def body_format(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The body format of the api, which support the values of 'STREAM' and 'FORM'.
+        The body format of the api, which support the values of `STREAM` and `FORM`.
         """
         return pulumi.get(self, "body_format")
 
@@ -957,7 +957,7 @@ class ApiRequestParameterArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+    Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
     """
     default_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -985,7 +985,7 @@ class ApiRequestParameterArgs:
         :param pulumi.Input[_builtins.str] name: Request's parameter name.
         :param pulumi.Input[_builtins.str] name_service: Backend service's parameter name.
         :param pulumi.Input[_builtins.str] required: Parameter required or not; values: REQUIRED and OPTIONAL.
-        :param pulumi.Input[_builtins.str] type: Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+        :param pulumi.Input[_builtins.str] type: Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
         :param pulumi.Input[_builtins.str] default_value: The default value of the parameter.
         :param pulumi.Input[_builtins.str] description: The description of parameter.
         """
@@ -1064,7 +1064,7 @@ class ApiRequestParameterArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+        Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
         """
         return pulumi.get(self, "type")
 
@@ -1100,7 +1100,7 @@ class ApiRequestParameterArgs:
 class ApiSystemParameterArgsDict(TypedDict):
     in_: pulumi.Input[_builtins.str]
     """
-    System parameter location; values: 'HEAD' and 'QUERY'.
+    System parameter location; values: `HEAD` and `QUERY`.
     """
     name: pulumi.Input[_builtins.str]
     """
@@ -1118,7 +1118,7 @@ class ApiSystemParameterArgs:
                  name: pulumi.Input[_builtins.str],
                  name_service: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] in_: System parameter location; values: 'HEAD' and 'QUERY'.
+        :param pulumi.Input[_builtins.str] in_: System parameter location; values: `HEAD` and `QUERY`.
         :param pulumi.Input[_builtins.str] name: System parameter name which supports values including in [system parameter list](https://www.alibabacloud.com/help/doc-detail/43677.html).
         :param pulumi.Input[_builtins.str] name_service: Backend service's parameter name.
         """
@@ -1130,7 +1130,7 @@ class ApiSystemParameterArgs:
     @pulumi.getter(name="in")
     def in_(self) -> pulumi.Input[_builtins.str]:
         """
-        System parameter location; values: 'HEAD' and 'QUERY'.
+        System parameter location; values: `HEAD` and `QUERY`.
         """
         return pulumi.get(self, "in_")
 

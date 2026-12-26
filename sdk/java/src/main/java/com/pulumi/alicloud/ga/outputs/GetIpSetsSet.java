@@ -13,32 +13,32 @@ import java.util.Objects;
 @CustomType
 public final class GetIpSetsSet {
     /**
-     * @return The ID of an acceleration region.
+     * @return (String) The ID of an acceleration region.
      * 
      */
     private String accelerateRegionId;
     /**
-     * @return The bandwidth allocated to the acceleration region.
+     * @return (Int) The bandwidth allocated to the acceleration region.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The ID of the Ip Set.
+     * @return (String) The ID of the Ip Set.
      * 
      */
     private String id;
     /**
-     * @return The list of accelerated IP addresses in the acceleration region.
+     * @return (List) The list of accelerated IP addresses in the acceleration region.
      * 
      */
     private List<String> ipAddressLists;
     /**
-     * @return Accelerated area ID.
+     * @return (String) Accelerated area ID.
      * 
      */
     private String ipSetId;
     /**
-     * @return The IP protocol used by the GA instance.
+     * @return (String) The IP protocol used by the GA instance.
      * 
      */
     private String ipVersion;
@@ -50,42 +50,42 @@ public final class GetIpSetsSet {
 
     private GetIpSetsSet() {}
     /**
-     * @return The ID of an acceleration region.
+     * @return (String) The ID of an acceleration region.
      * 
      */
     public String accelerateRegionId() {
         return this.accelerateRegionId;
     }
     /**
-     * @return The bandwidth allocated to the acceleration region.
+     * @return (Int) The bandwidth allocated to the acceleration region.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The ID of the Ip Set.
+     * @return (String) The ID of the Ip Set.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The list of accelerated IP addresses in the acceleration region.
+     * @return (List) The list of accelerated IP addresses in the acceleration region.
      * 
      */
     public List<String> ipAddressLists() {
         return this.ipAddressLists;
     }
     /**
-     * @return Accelerated area ID.
+     * @return (String) Accelerated area ID.
      * 
      */
     public String ipSetId() {
         return this.ipSetId;
     }
     /**
-     * @return The IP protocol used by the GA instance.
+     * @return (String) The IP protocol used by the GA instance.
      * 
      */
     public String ipVersion() {

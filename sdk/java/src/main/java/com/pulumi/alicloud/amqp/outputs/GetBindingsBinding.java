@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetBindingsBinding {
     /**
-     * @return X-match Attributes. Valid Values: All: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
+     * @return (String) X-match Attributes. Valid Values: `All`: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
      * 
      */
     private String argument;
     /**
-     * @return The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). If You Include the Hash (.
+     * @return (String) The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). If You Include the Hash (.
      * 
      */
     private String bindingKey;
     /**
-     * @return The Target Binding Types.
+     * @return (String) The Target Binding Types.
      * 
      */
     private String bindingType;
     /**
-     * @return The Target Queue Or Exchange of the Name.
+     * @return (String) The Target Queue Or Exchange of the Name.
      * 
      */
     private String destinationName;
     /**
-     * @return The ID of the Binding. The value formats as `&lt;instance_id&gt;:&lt;virtual_host_name&gt;:&lt;source_exchange&gt;:&lt;destination_name&gt;`.
+     * @return (String) The ID of the Binding. The value formats as `&lt;instance_id&gt;:&lt;virtual_host_name&gt;:&lt;source_exchange&gt;:&lt;destination_name&gt;`.
      * 
      */
     private String id;
@@ -41,7 +41,7 @@ public final class GetBindingsBinding {
      */
     private String instanceId;
     /**
-     * @return The Source Exchange Name.
+     * @return (String) The Source Exchange Name.
      * 
      */
     private String sourceExchange;
@@ -53,35 +53,35 @@ public final class GetBindingsBinding {
 
     private GetBindingsBinding() {}
     /**
-     * @return X-match Attributes. Valid Values: All: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
+     * @return (String) X-match Attributes. Valid Values: `All`: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
      * 
      */
     public String argument() {
         return this.argument;
     }
     /**
-     * @return The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). If You Include the Hash (.
+     * @return (String) The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign ({@literal @}). If You Include the Hash (.
      * 
      */
     public String bindingKey() {
         return this.bindingKey;
     }
     /**
-     * @return The Target Binding Types.
+     * @return (String) The Target Binding Types.
      * 
      */
     public String bindingType() {
         return this.bindingType;
     }
     /**
-     * @return The Target Queue Or Exchange of the Name.
+     * @return (String) The Target Queue Or Exchange of the Name.
      * 
      */
     public String destinationName() {
         return this.destinationName;
     }
     /**
-     * @return The ID of the Binding. The value formats as `&lt;instance_id&gt;:&lt;virtual_host_name&gt;:&lt;source_exchange&gt;:&lt;destination_name&gt;`.
+     * @return (String) The ID of the Binding. The value formats as `&lt;instance_id&gt;:&lt;virtual_host_name&gt;:&lt;source_exchange&gt;:&lt;destination_name&gt;`.
      * 
      */
     public String id() {
@@ -95,7 +95,7 @@ public final class GetBindingsBinding {
         return this.instanceId;
     }
     /**
-     * @return The Source Exchange Name.
+     * @return (String) The Source Exchange Name.
      * 
      */
     public String sourceExchange() {

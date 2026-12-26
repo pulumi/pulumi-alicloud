@@ -54,6 +54,7 @@ export interface GetInstancesArgs {
     outputFile?: string;
     /**
      * A map of tags assigned to the instance. It must be in the format:
+     *
      * ```typescript
      * import * as pulumi from "@pulumi/pulumi";
      * import * as alicloud from "@pulumi/alicloud";
@@ -78,21 +79,21 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of instance IDs.
+     * (List) A list of instance IDs.
      */
     readonly ids: string[];
     /**
-     * A list of instances. Each element contains the following attributes:
+     * A list of instances.
      */
     readonly instances: outputs.oss.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of instance names.
+     * (List) A list of instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The tags of the instance.
+     * (Map) The tags of the instance.
      */
     readonly tags?: {[key: string]: string};
 }
@@ -144,6 +145,7 @@ export interface GetInstancesOutputArgs {
     outputFile?: pulumi.Input<string | undefined>;
     /**
      * A map of tags assigned to the instance. It must be in the format:
+     *
      * ```typescript
      * import * as pulumi from "@pulumi/pulumi";
      * import * as alicloud from "@pulumi/alicloud";

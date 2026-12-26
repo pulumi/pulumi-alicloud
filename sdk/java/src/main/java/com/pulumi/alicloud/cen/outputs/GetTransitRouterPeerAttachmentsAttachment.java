@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterPeerAttachmentsAttachment {
     /**
-     * @return Auto publish route enabled.
+     * @return (Bool) Auto publish route enabled.
      * 
      */
     private Boolean autoPublishRouteEnabled;
     /**
-     * @return The bandwidth of the bandwidth package.
+     * @return (Int) The bandwidth of the bandwidth package.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return ID of the CEN bandwidth package.
+     * @return (String) ID of the CEN bandwidth package.
      * 
      */
     private String cenBandwidthPackageId;
     /**
-     * @return ID of the geographic.
+     * @return (String) ID of the geographic.
      * 
      */
     private String geographicSpanId;
     /**
-     * @return The ID of CEN Transit Router peer attachments.
+     * @return (String) The ID of CEN Transit Router peer attachments.
      * 
      */
     private String id;
     /**
-     * @return ID of the peer transit router.
+     * @return (String) ID of the peer transit router.
      * 
      */
     private String peerTransitRouterId;
     /**
-     * @return Owner ID of the peer transit router.
+     * @return (String) Owner ID of the peer transit router.
      * 
      */
     private String peerTransitRouterOwnerId;
     /**
-     * @return Region ID of the peer transit router.
+     * @return (String) Region ID of the peer transit router.
      * 
      */
     private String peerTransitRouterRegionId;
     /**
-     * @return Type of the resource.
+     * @return (String) Type of the resource.
      * 
      */
     private String resourceType;
@@ -63,7 +63,7 @@ public final class GetTransitRouterPeerAttachmentsAttachment {
      */
     private String status;
     /**
-     * @return The description of CEN Transit Router peer attachments.
+     * @return (String) The description of CEN Transit Router peer attachments.
      * 
      */
     private String transitRouterAttachmentDescription;
@@ -73,7 +73,7 @@ public final class GetTransitRouterPeerAttachmentsAttachment {
      */
     private String transitRouterAttachmentId;
     /**
-     * @return Name of the transit router attachment.
+     * @return (String) Name of the transit router attachment.
      * 
      */
     private String transitRouterAttachmentName;
@@ -85,63 +85,63 @@ public final class GetTransitRouterPeerAttachmentsAttachment {
 
     private GetTransitRouterPeerAttachmentsAttachment() {}
     /**
-     * @return Auto publish route enabled.
+     * @return (Bool) Auto publish route enabled.
      * 
      */
     public Boolean autoPublishRouteEnabled() {
         return this.autoPublishRouteEnabled;
     }
     /**
-     * @return The bandwidth of the bandwidth package.
+     * @return (Int) The bandwidth of the bandwidth package.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return ID of the CEN bandwidth package.
+     * @return (String) ID of the CEN bandwidth package.
      * 
      */
     public String cenBandwidthPackageId() {
         return this.cenBandwidthPackageId;
     }
     /**
-     * @return ID of the geographic.
+     * @return (String) ID of the geographic.
      * 
      */
     public String geographicSpanId() {
         return this.geographicSpanId;
     }
     /**
-     * @return The ID of CEN Transit Router peer attachments.
+     * @return (String) The ID of CEN Transit Router peer attachments.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return ID of the peer transit router.
+     * @return (String) ID of the peer transit router.
      * 
      */
     public String peerTransitRouterId() {
         return this.peerTransitRouterId;
     }
     /**
-     * @return Owner ID of the peer transit router.
+     * @return (String) Owner ID of the peer transit router.
      * 
      */
     public String peerTransitRouterOwnerId() {
         return this.peerTransitRouterOwnerId;
     }
     /**
-     * @return Region ID of the peer transit router.
+     * @return (String) Region ID of the peer transit router.
      * 
      */
     public String peerTransitRouterRegionId() {
         return this.peerTransitRouterRegionId;
     }
     /**
-     * @return Type of the resource.
+     * @return (String) Type of the resource.
      * 
      */
     public String resourceType() {
@@ -155,7 +155,7 @@ public final class GetTransitRouterPeerAttachmentsAttachment {
         return this.status;
     }
     /**
-     * @return The description of CEN Transit Router peer attachments.
+     * @return (String) The description of CEN Transit Router peer attachments.
      * 
      */
     public String transitRouterAttachmentDescription() {
@@ -169,7 +169,7 @@ public final class GetTransitRouterPeerAttachmentsAttachment {
         return this.transitRouterAttachmentId;
     }
     /**
-     * @return Name of the transit router attachment.
+     * @return (String) Name of the transit router attachment.
      * 
      */
     public String transitRouterAttachmentName() {

@@ -103,7 +103,7 @@ class LoadBalancerDeletionProtectionConfigArgsDict(TypedDict):
     """
     enabled_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Opening time of the configuration read-only mode.
+    (String) Opening time of the configuration read-only mode.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -120,7 +120,7 @@ class LoadBalancerDeletionProtectionConfigArgs:
                  reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable deletion protection. Valid values:
-        :param pulumi.Input[_builtins.str] enabled_time: Opening time of the configuration read-only mode.
+        :param pulumi.Input[_builtins.str] enabled_time: (String) Opening time of the configuration read-only mode.
         :param pulumi.Input[_builtins.str] reason: The reason why deletion protection is enabled. The reason must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The reason must start with a letter.
                
                > **NOTE:**  This parameter takes effect only when `DeletionProtectionEnabled` is set to `true`.
@@ -148,7 +148,7 @@ class LoadBalancerDeletionProtectionConfigArgs:
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Opening time of the configuration read-only mode.
+        (String) Opening time of the configuration read-only mode.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -174,7 +174,7 @@ class LoadBalancerDeletionProtectionConfigArgs:
 class LoadBalancerModificationProtectionConfigArgsDict(TypedDict):
     enabled_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Opening time of the configuration read-only mode.
+    (String) Opening time of the configuration read-only mode.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -198,7 +198,7 @@ class LoadBalancerModificationProtectionConfigArgs:
                  reason: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] enabled_time: Opening time of the configuration read-only mode.
+        :param pulumi.Input[_builtins.str] enabled_time: (String) Opening time of the configuration read-only mode.
         :param pulumi.Input[_builtins.str] reason: The reason why the configuration read-only mode is enabled. The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The value must start with a letter.
                
                > **NOTE:**   This parameter takes effect only if the `status` parameter is set to `ConsoleProtection`.
@@ -219,7 +219,7 @@ class LoadBalancerModificationProtectionConfigArgs:
     @pulumi.getter(name="enabledTime")
     def enabled_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Opening time of the configuration read-only mode.
+        (String) Opening time of the configuration read-only mode.
         """
         return pulumi.get(self, "enabled_time")
 
@@ -274,7 +274,7 @@ class LoadBalancerZoneMappingArgsDict(TypedDict):
     """
     eni_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the elastic network interface (ENI).
+    (String) The ID of the elastic network interface (ENI).
     """
     ipv4_local_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -294,11 +294,11 @@ class LoadBalancerZoneMappingArgsDict(TypedDict):
     """
     public_ipv4_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The public IPv4 address of the NLB instance.
+    (String) The public IPv4 address of the NLB instance.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Zone Status
+    (String) Zone Status
     """
 
 @pulumi.input_type
@@ -319,13 +319,13 @@ class LoadBalancerZoneMappingArgs:
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone of the NLB instance. You must add at least two zones. You can add a maximum of 10 zones.
                You can call the [DescribeZones](https://www.alibabacloud.com/help/en/doc-detail/443890.html) operation to query the most recent zone list.
         :param pulumi.Input[_builtins.str] allocation_id: The ID of the elastic IP address (EIP) that is associated with the Internet-facing NLB instance. You can specify one EIP for each zone. You must add at least two zones. You can add a maximum of 10 zones.
-        :param pulumi.Input[_builtins.str] eni_id: The ID of the elastic network interface (ENI).
+        :param pulumi.Input[_builtins.str] eni_id: (String) The ID of the elastic network interface (ENI).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_local_addresses: IPv4 Local address list. The list of addresses that NLB interacts with backend services.
         :param pulumi.Input[_builtins.str] ipv6_address: The IPv6 address of the NLB instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_local_addresses: IPv6 Local address list. The list of addresses that NLB interacts with backend services.
         :param pulumi.Input[_builtins.str] private_ipv4_address: The private IP address. You must add at least two zones. You can add a maximum of 10 zones.
-        :param pulumi.Input[_builtins.str] public_ipv4_address: The public IPv4 address of the NLB instance.
-        :param pulumi.Input[_builtins.str] status: Zone Status
+        :param pulumi.Input[_builtins.str] public_ipv4_address: (String) The public IPv4 address of the NLB instance.
+        :param pulumi.Input[_builtins.str] status: (String) Zone Status
         """
         pulumi.set(__self__, "vswitch_id", vswitch_id)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -387,7 +387,7 @@ class LoadBalancerZoneMappingArgs:
     @pulumi.getter(name="eniId")
     def eni_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the elastic network interface (ENI).
+        (String) The ID of the elastic network interface (ENI).
         """
         return pulumi.get(self, "eni_id")
 
@@ -447,7 +447,7 @@ class LoadBalancerZoneMappingArgs:
     @pulumi.getter(name="publicIpv4Address")
     def public_ipv4_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The public IPv4 address of the NLB instance.
+        (String) The public IPv4 address of the NLB instance.
         """
         return pulumi.get(self, "public_ipv4_address")
 
@@ -459,7 +459,7 @@ class LoadBalancerZoneMappingArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Zone Status
+        (String) Zone Status
         """
         return pulumi.get(self, "status")
 
@@ -516,7 +516,7 @@ class ServerGroupHealthCheckArgsDict(TypedDict):
     """
     health_check_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+    The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
     """
     health_check_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -581,7 +581,7 @@ class ServerGroupHealthCheckArgs:
                Valid values: `5` to `50`.
                Default value: `10`.
         :param pulumi.Input[_builtins.str] health_check_req: UDP healthy check request string, the value is a character string of 512 characters
-        :param pulumi.Input[_builtins.str] health_check_type: The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+        :param pulumi.Input[_builtins.str] health_check_type: The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
         :param pulumi.Input[_builtins.str] health_check_url: The path to which health check requests are sent.
                
                The path must be 1 to 80 characters in length, and can contain only letters, digits, and the following special characters: `- / . % ? # & =`. It can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The path must start with a forward slash (/).
@@ -747,7 +747,7 @@ class ServerGroupHealthCheckArgs:
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+        The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
         """
         return pulumi.get(self, "health_check_type")
 

@@ -13,16 +13,19 @@ namespace Pulumi.AliCloud.FC.Inputs
     public sealed class V3FunctionGpuConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// GPU memory specification, unit: MB, multiple of 1024MB
+        /// GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
         /// </summary>
         [Input("gpuMemorySize")]
         public Input<int>? GpuMemorySize { get; set; }
 
         /// <summary>
-        /// GPU card architecture.
+        /// GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `G1`.
         /// - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
         /// - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-        /// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+        /// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+        /// - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+        /// - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+        /// - g1 is the same as fc.gpu.tesla.1.
         /// </summary>
         [Input("gpuType")]
         public Input<string>? GpuType { get; set; }

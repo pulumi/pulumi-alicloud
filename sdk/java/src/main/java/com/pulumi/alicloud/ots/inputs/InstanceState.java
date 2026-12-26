@@ -23,7 +23,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * * `Vpc` - Only can the attached VPC allow to access the instance.
      * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
      * 
-     * Default to &#34;Any&#34;.
+     * Default to `Any`.
      * 
      */
     @Import(name="accessedBy")
@@ -35,7 +35,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * * `Vpc` - Only can the attached VPC allow to access the instance.
      * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
      * 
-     * Default to &#34;Any&#34;.
+     * Default to `Any`.
      * 
      */
     public Optional<Output<String>> accessedBy() {
@@ -58,14 +58,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to &#34;HighPerformance&#34;.
+     * The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to `HighPerformance`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to &#34;HighPerformance&#34;.
+     * @return The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to `HighPerformance`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -91,7 +91,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * The set of request sources that are allowed access. Valid optional values:
      * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
      * 
-     * Default to [&#34;TRUST_PROXY&#34;].
+     * Default to `TRUST_PROXY`.
      * 
      */
     @Import(name="networkSourceAcls")
@@ -101,7 +101,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * @return The set of request sources that are allowed access. Valid optional values:
      * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
      * 
-     * Default to [&#34;TRUST_PROXY&#34;].
+     * Default to `TRUST_PROXY`.
      * 
      */
     public Optional<Output<List<String>>> networkSourceAcls() {
@@ -114,7 +114,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * * `VPC` - VPC network.
      * * `INTERNET` - Public internet.
      * 
-     * Default to [&#34;VPC&#34;, &#34;CLASSIC&#34;, &#34;INTERNET&#34;].
+     * Default to `VPC`, `CLASSIC`, `INTERNET`.
      * 
      */
     @Import(name="networkTypeAcls")
@@ -126,7 +126,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * * `VPC` - VPC network.
      * * `INTERNET` - Public internet.
      * 
-     * Default to [&#34;VPC&#34;, &#34;CLASSIC&#34;, &#34;INTERNET&#34;].
+     * Default to `VPC`, `CLASSIC`, `INTERNET`.
      * 
      */
     public Optional<Output<List<String>>> networkTypeAcls() {
@@ -135,7 +135,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The resource group the instance belongs to.
-     * Default to Alibaba Cloud default resource group.
+     * If not set, the Alibaba Cloud default resource group is used.
      * 
      */
     @Import(name="resourceGroupId")
@@ -143,7 +143,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The resource group the instance belongs to.
-     * Default to Alibaba Cloud default resource group.
+     * If not set, the Alibaba Cloud default resource group is used.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -202,7 +202,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * * `Vpc` - Only can the attached VPC allow to access the instance.
          * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
          * 
-         * Default to &#34;Any&#34;.
+         * Default to `Any`.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * * `Vpc` - Only can the attached VPC allow to access the instance.
          * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
          * 
-         * Default to &#34;Any&#34;.
+         * Default to `Any`.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to &#34;HighPerformance&#34;.
+         * @param instanceType The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to `HighPerformance`.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to &#34;HighPerformance&#34;.
+         * @param instanceType The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to `HighPerformance`.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @param networkSourceAcls The set of request sources that are allowed access. Valid optional values:
          * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
          * 
-         * Default to [&#34;TRUST_PROXY&#34;].
+         * Default to `TRUST_PROXY`.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @param networkSourceAcls The set of request sources that are allowed access. Valid optional values:
          * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
          * 
-         * Default to [&#34;TRUST_PROXY&#34;].
+         * Default to `TRUST_PROXY`.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @param networkSourceAcls The set of request sources that are allowed access. Valid optional values:
          * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
          * 
-         * Default to [&#34;TRUST_PROXY&#34;].
+         * Default to `TRUST_PROXY`.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * * `VPC` - VPC network.
          * * `INTERNET` - Public internet.
          * 
-         * Default to [&#34;VPC&#34;, &#34;CLASSIC&#34;, &#34;INTERNET&#34;].
+         * Default to `VPC`, `CLASSIC`, `INTERNET`.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * * `VPC` - VPC network.
          * * `INTERNET` - Public internet.
          * 
-         * Default to [&#34;VPC&#34;, &#34;CLASSIC&#34;, &#34;INTERNET&#34;].
+         * Default to `VPC`, `CLASSIC`, `INTERNET`.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * * `VPC` - VPC network.
          * * `INTERNET` - Public internet.
          * 
-         * Default to [&#34;VPC&#34;, &#34;CLASSIC&#34;, &#34;INTERNET&#34;].
+         * Default to `VPC`, `CLASSIC`, `INTERNET`.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param resourceGroupId The resource group the instance belongs to.
-         * Default to Alibaba Cloud default resource group.
+         * If not set, the Alibaba Cloud default resource group is used.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param resourceGroupId The resource group the instance belongs to.
-         * Default to Alibaba Cloud default resource group.
+         * If not set, the Alibaba Cloud default resource group is used.
          * 
          * @return builder
          * 

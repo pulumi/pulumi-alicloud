@@ -19,32 +19,32 @@ public final class GetDomainsDomain {
      */
     private List<GetDomainsDomainCertInfo> certInfos;
     /**
-     * @return In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+     * @return (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
      * 
      */
     private String cname;
     /**
-     * @return Creation Time.
+     * @return (String) Creation Time.
      * 
      */
     private String createTime;
     /**
-     * @return Review the Reason for the Failure Is Displayed.
+     * @return (String) Review the Reason for the Failure Is Displayed.
      * 
      */
     private String description;
     /**
-     * @return Your Domain Name.
+     * @return (String) Your Domain Name.
      * 
      */
     private String domainName;
     /**
-     * @return Last Modified Date.
+     * @return (String) Last Modified Date.
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the Domain. Its value is same as Queue Name.
+     * @return (String) The ID of the Domain. Its value is same as Queue Name.
      * 
      */
     private String id;
@@ -59,7 +59,7 @@ public final class GetDomainsDomain {
      */
     private List<GetDomainsDomainSource> sources;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     private String status;
@@ -73,42 +73,42 @@ public final class GetDomainsDomain {
         return this.certInfos;
     }
     /**
-     * @return In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+     * @return (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
      * 
      */
     public String cname() {
         return this.cname;
     }
     /**
-     * @return Creation Time.
+     * @return (String) Creation Time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Review the Reason for the Failure Is Displayed.
+     * @return (String) Review the Reason for the Failure Is Displayed.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Your Domain Name.
+     * @return (String) Your Domain Name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return Last Modified Date.
+     * @return (String) Last Modified Date.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the Domain. Its value is same as Queue Name.
+     * @return (String) The ID of the Domain. Its value is same as Queue Name.
      * 
      */
     public String id() {
@@ -129,7 +129,7 @@ public final class GetDomainsDomain {
         return this.sources;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     public String status() {

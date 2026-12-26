@@ -22,7 +22,7 @@ type MilvusInstanceComponent struct {
 	CuType *string `pulumi:"cuType"`
 	// The QueryNode data disk configuration. Only Type=query is supported. See `dataDisk` below.
 	DataDisks []MilvusInstanceComponentDataDisk `pulumi:"dataDisks"`
-	// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+	// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
 	DiskSizeType *string `pulumi:"diskSizeType"`
 	// The default is consistent with the cluster.
 	PayType *string `pulumi:"payType"`
@@ -56,7 +56,7 @@ type MilvusInstanceComponentArgs struct {
 	CuType pulumi.StringPtrInput `pulumi:"cuType"`
 	// The QueryNode data disk configuration. Only Type=query is supported. See `dataDisk` below.
 	DataDisks MilvusInstanceComponentDataDiskArrayInput `pulumi:"dataDisks"`
-	// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+	// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
 	DiskSizeType pulumi.StringPtrInput `pulumi:"diskSizeType"`
 	// The default is consistent with the cluster.
 	PayType pulumi.StringPtrInput `pulumi:"payType"`
@@ -138,7 +138,7 @@ func (o MilvusInstanceComponentOutput) DataDisks() MilvusInstanceComponentDataDi
 	return o.ApplyT(func(v MilvusInstanceComponent) []MilvusInstanceComponentDataDisk { return v.DataDisks }).(MilvusInstanceComponentDataDiskArrayOutput)
 }
 
-// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
 func (o MilvusInstanceComponentOutput) DiskSizeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MilvusInstanceComponent) *string { return v.DiskSizeType }).(pulumi.StringPtrOutput)
 }
@@ -415,13 +415,13 @@ func (o MilvusInstanceVswitchIdArrayOutput) Index(i pulumi.IntInput) MilvusInsta
 type OpenApiExplorerApiMcpServerAdditionalApiDescription struct {
 	// The API name, such as ListApiMcpServers.
 	ApiName *string `pulumi:"apiName"`
-	// API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+	// API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
 	//
 	// > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
 	ApiOverrideJson *string `pulumi:"apiOverrideJson"`
 	// API version information, typically in date format, such as 2014-05-26.
 	ApiVersion *string `pulumi:"apiVersion"`
-	// Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\
+	// Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
 	// Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
 	ConstParameters []OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameter `pulumi:"constParameters"`
 	// By default, this feature is disabled, and the MCP Server returns only the structure definition of input parameters. When enabled, the MCP Server returns the output parameter structure definition via the MCP protocol.
@@ -454,13 +454,13 @@ type OpenApiExplorerApiMcpServerAdditionalApiDescriptionInput interface {
 type OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs struct {
 	// The API name, such as ListApiMcpServers.
 	ApiName pulumi.StringPtrInput `pulumi:"apiName"`
-	// API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+	// API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
 	//
 	// > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
 	ApiOverrideJson pulumi.StringPtrInput `pulumi:"apiOverrideJson"`
 	// API version information, typically in date format, such as 2014-05-26.
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
-	// Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\
+	// Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
 	// Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
 	ConstParameters OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArrayInput `pulumi:"constParameters"`
 	// By default, this feature is disabled, and the MCP Server returns only the structure definition of input parameters. When enabled, the MCP Server returns the output parameter structure definition via the MCP protocol.
@@ -535,7 +535,7 @@ func (o OpenApiExplorerApiMcpServerAdditionalApiDescriptionOutput) ApiName() pul
 	return o.ApplyT(func(v OpenApiExplorerApiMcpServerAdditionalApiDescription) *string { return v.ApiName }).(pulumi.StringPtrOutput)
 }
 
-// API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+// API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
 //
 // > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
 func (o OpenApiExplorerApiMcpServerAdditionalApiDescriptionOutput) ApiOverrideJson() pulumi.StringPtrOutput {
@@ -547,7 +547,7 @@ func (o OpenApiExplorerApiMcpServerAdditionalApiDescriptionOutput) ApiVersion() 
 	return o.ApplyT(func(v OpenApiExplorerApiMcpServerAdditionalApiDescription) *string { return v.ApiVersion }).(pulumi.StringPtrOutput)
 }
 
-// Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\
+// Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
 // Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
 func (o OpenApiExplorerApiMcpServerAdditionalApiDescriptionOutput) ConstParameters() OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArrayOutput {
 	return o.ApplyT(func(v OpenApiExplorerApiMcpServerAdditionalApiDescription) []OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameter {
@@ -602,9 +602,11 @@ type OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameter struct {
 	// Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
 	//
 	// For RPC-style APIs, examples include:
+	//
 	// - Name: sets the Name parameter to a fixed value.
 	//
 	// For ROA-style APIs, examples include:
+	//
 	// - Name: sets a query or path parameter named Name to a fixed value;
 	// - body.Name: sets the Name field within the request body to a fixed value.
 	//
@@ -631,9 +633,11 @@ type OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs struc
 	// Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
 	//
 	// For RPC-style APIs, examples include:
+	//
 	// - Name: sets the Name parameter to a fixed value.
 	//
 	// For ROA-style APIs, examples include:
+	//
 	// - Name: sets a query or path parameter named Name to a fixed value;
 	// - body.Name: sets the Name field within the request body to a fixed value.
 	//
@@ -699,9 +703,11 @@ func (o OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterOutput)
 // Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
 //
 // For RPC-style APIs, examples include:
+//
 // - Name: sets the Name parameter to a fixed value.
 //
 // For ROA-style APIs, examples include:
+//
 // - Name: sets a query or path parameter named Name to a fixed value;
 // - body.Name: sets the Name field within the request body to a fixed value.
 //
@@ -1240,7 +1246,7 @@ type ProviderAssumeRole struct {
 	// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
 	Policy *string `pulumi:"policy"`
 	// The ARN of a RAM role to assume prior to making API calls.
-	RoleArn string `pulumi:"roleArn"`
+	RoleArn *string `pulumi:"roleArn"`
 	// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
 	SessionExpiration *int `pulumi:"sessionExpiration"`
 	// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
@@ -1263,7 +1269,7 @@ type ProviderAssumeRoleArgs struct {
 	// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
 	Policy pulumi.StringPtrInput `pulumi:"policy"`
 	// The ARN of a RAM role to assume prior to making API calls.
-	RoleArn pulumi.StringInput `pulumi:"roleArn"`
+	RoleArn pulumi.StringPtrInput `pulumi:"roleArn"`
 	// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
 	SessionExpiration pulumi.IntPtrInput `pulumi:"sessionExpiration"`
 	// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
@@ -1282,45 +1288,29 @@ func (i ProviderAssumeRoleArgs) ToProviderAssumeRoleOutputWithContext(ctx contex
 	return pulumi.ToOutputWithContext(ctx, i).(ProviderAssumeRoleOutput)
 }
 
-func (i ProviderAssumeRoleArgs) ToProviderAssumeRolePtrOutput() ProviderAssumeRolePtrOutput {
-	return i.ToProviderAssumeRolePtrOutputWithContext(context.Background())
-}
-
-func (i ProviderAssumeRoleArgs) ToProviderAssumeRolePtrOutputWithContext(ctx context.Context) ProviderAssumeRolePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProviderAssumeRoleOutput).ToProviderAssumeRolePtrOutputWithContext(ctx)
-}
-
-// ProviderAssumeRolePtrInput is an input type that accepts ProviderAssumeRoleArgs, ProviderAssumeRolePtr and ProviderAssumeRolePtrOutput values.
-// You can construct a concrete instance of `ProviderAssumeRolePtrInput` via:
+// ProviderAssumeRoleArrayInput is an input type that accepts ProviderAssumeRoleArray and ProviderAssumeRoleArrayOutput values.
+// You can construct a concrete instance of `ProviderAssumeRoleArrayInput` via:
 //
-//	        ProviderAssumeRoleArgs{...}
-//
-//	or:
-//
-//	        nil
-type ProviderAssumeRolePtrInput interface {
+//	ProviderAssumeRoleArray{ ProviderAssumeRoleArgs{...} }
+type ProviderAssumeRoleArrayInput interface {
 	pulumi.Input
 
-	ToProviderAssumeRolePtrOutput() ProviderAssumeRolePtrOutput
-	ToProviderAssumeRolePtrOutputWithContext(context.Context) ProviderAssumeRolePtrOutput
+	ToProviderAssumeRoleArrayOutput() ProviderAssumeRoleArrayOutput
+	ToProviderAssumeRoleArrayOutputWithContext(context.Context) ProviderAssumeRoleArrayOutput
 }
 
-type providerAssumeRolePtrType ProviderAssumeRoleArgs
+type ProviderAssumeRoleArray []ProviderAssumeRoleInput
 
-func ProviderAssumeRolePtr(v *ProviderAssumeRoleArgs) ProviderAssumeRolePtrInput {
-	return (*providerAssumeRolePtrType)(v)
+func (ProviderAssumeRoleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProviderAssumeRole)(nil)).Elem()
 }
 
-func (*providerAssumeRolePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ProviderAssumeRole)(nil)).Elem()
+func (i ProviderAssumeRoleArray) ToProviderAssumeRoleArrayOutput() ProviderAssumeRoleArrayOutput {
+	return i.ToProviderAssumeRoleArrayOutputWithContext(context.Background())
 }
 
-func (i *providerAssumeRolePtrType) ToProviderAssumeRolePtrOutput() ProviderAssumeRolePtrOutput {
-	return i.ToProviderAssumeRolePtrOutputWithContext(context.Background())
-}
-
-func (i *providerAssumeRolePtrType) ToProviderAssumeRolePtrOutputWithContext(ctx context.Context) ProviderAssumeRolePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProviderAssumeRolePtrOutput)
+func (i ProviderAssumeRoleArray) ToProviderAssumeRoleArrayOutputWithContext(ctx context.Context) ProviderAssumeRoleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProviderAssumeRoleArrayOutput)
 }
 
 type ProviderAssumeRoleOutput struct{ *pulumi.OutputState }
@@ -1337,16 +1327,6 @@ func (o ProviderAssumeRoleOutput) ToProviderAssumeRoleOutputWithContext(ctx cont
 	return o
 }
 
-func (o ProviderAssumeRoleOutput) ToProviderAssumeRolePtrOutput() ProviderAssumeRolePtrOutput {
-	return o.ToProviderAssumeRolePtrOutputWithContext(context.Background())
-}
-
-func (o ProviderAssumeRoleOutput) ToProviderAssumeRolePtrOutputWithContext(ctx context.Context) ProviderAssumeRolePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProviderAssumeRole) *ProviderAssumeRole {
-		return &v
-	}).(ProviderAssumeRolePtrOutput)
-}
-
 func (o ProviderAssumeRoleOutput) ExternalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderAssumeRole) *string { return v.ExternalId }).(pulumi.StringPtrOutput)
 }
@@ -1357,8 +1337,8 @@ func (o ProviderAssumeRoleOutput) Policy() pulumi.StringPtrOutput {
 }
 
 // The ARN of a RAM role to assume prior to making API calls.
-func (o ProviderAssumeRoleOutput) RoleArn() pulumi.StringOutput {
-	return o.ApplyT(func(v ProviderAssumeRole) string { return v.RoleArn }).(pulumi.StringOutput)
+func (o ProviderAssumeRoleOutput) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderAssumeRole) *string { return v.RoleArn }).(pulumi.StringPtrOutput)
 }
 
 // The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
@@ -1371,77 +1351,24 @@ func (o ProviderAssumeRoleOutput) SessionName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderAssumeRole) *string { return v.SessionName }).(pulumi.StringPtrOutput)
 }
 
-type ProviderAssumeRolePtrOutput struct{ *pulumi.OutputState }
+type ProviderAssumeRoleArrayOutput struct{ *pulumi.OutputState }
 
-func (ProviderAssumeRolePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ProviderAssumeRole)(nil)).Elem()
+func (ProviderAssumeRoleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProviderAssumeRole)(nil)).Elem()
 }
 
-func (o ProviderAssumeRolePtrOutput) ToProviderAssumeRolePtrOutput() ProviderAssumeRolePtrOutput {
+func (o ProviderAssumeRoleArrayOutput) ToProviderAssumeRoleArrayOutput() ProviderAssumeRoleArrayOutput {
 	return o
 }
 
-func (o ProviderAssumeRolePtrOutput) ToProviderAssumeRolePtrOutputWithContext(ctx context.Context) ProviderAssumeRolePtrOutput {
+func (o ProviderAssumeRoleArrayOutput) ToProviderAssumeRoleArrayOutputWithContext(ctx context.Context) ProviderAssumeRoleArrayOutput {
 	return o
 }
 
-func (o ProviderAssumeRolePtrOutput) Elem() ProviderAssumeRoleOutput {
-	return o.ApplyT(func(v *ProviderAssumeRole) ProviderAssumeRole {
-		if v != nil {
-			return *v
-		}
-		var ret ProviderAssumeRole
-		return ret
+func (o ProviderAssumeRoleArrayOutput) Index(i pulumi.IntInput) ProviderAssumeRoleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProviderAssumeRole {
+		return vs[0].([]ProviderAssumeRole)[vs[1].(int)]
 	}).(ProviderAssumeRoleOutput)
-}
-
-func (o ProviderAssumeRolePtrOutput) ExternalId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ProviderAssumeRole) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ExternalId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
-func (o ProviderAssumeRolePtrOutput) Policy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ProviderAssumeRole) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Policy
-	}).(pulumi.StringPtrOutput)
-}
-
-// The ARN of a RAM role to assume prior to making API calls.
-func (o ProviderAssumeRolePtrOutput) RoleArn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ProviderAssumeRole) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.RoleArn
-	}).(pulumi.StringPtrOutput)
-}
-
-// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
-func (o ProviderAssumeRolePtrOutput) SessionExpiration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ProviderAssumeRole) *int {
-		if v == nil {
-			return nil
-		}
-		return v.SessionExpiration
-	}).(pulumi.IntPtrOutput)
-}
-
-// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
-func (o ProviderAssumeRolePtrOutput) SessionName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ProviderAssumeRole) *string {
-		if v == nil {
-			return nil
-		}
-		return v.SessionName
-	}).(pulumi.StringPtrOutput)
 }
 
 type ProviderAssumeRoleWithOidc struct {
@@ -1456,7 +1383,7 @@ type ProviderAssumeRoleWithOidc struct {
 	RoleArn string `pulumi:"roleArn"`
 	// The custom name of the role session. Set this parameter based on your business requirements. In most cases, this parameter is set to the identity of the user who calls the operation, for example, the username.
 	RoleSessionName *string `pulumi:"roleSessionName"`
-	// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+	// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
 	SessionExpiration *int `pulumi:"sessionExpiration"`
 }
 
@@ -1483,7 +1410,7 @@ type ProviderAssumeRoleWithOidcArgs struct {
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
 	// The custom name of the role session. Set this parameter based on your business requirements. In most cases, this parameter is set to the identity of the user who calls the operation, for example, the username.
 	RoleSessionName pulumi.StringPtrInput `pulumi:"roleSessionName"`
-	// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+	// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
 	SessionExpiration pulumi.IntPtrInput `pulumi:"sessionExpiration"`
 }
 
@@ -1593,7 +1520,7 @@ func (o ProviderAssumeRoleWithOidcOutput) RoleSessionName() pulumi.StringPtrOutp
 	return o.ApplyT(func(v ProviderAssumeRoleWithOidc) *string { return v.RoleSessionName }).(pulumi.StringPtrOutput)
 }
 
-// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
 func (o ProviderAssumeRoleWithOidcOutput) SessionExpiration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ProviderAssumeRoleWithOidc) *int { return v.SessionExpiration }).(pulumi.IntPtrOutput)
 }
@@ -1681,7 +1608,7 @@ func (o ProviderAssumeRoleWithOidcPtrOutput) RoleSessionName() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
 func (o ProviderAssumeRoleWithOidcPtrOutput) SessionExpiration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ProviderAssumeRoleWithOidc) *int {
 		if v == nil {
@@ -1885,7 +1812,9 @@ type ProviderEndpoint struct {
 	Iot *string `pulumi:"iot"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom KMS endpoints.
 	Kms *string `pulumi:"kms"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+	//
+	// Deprecated: Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Kvstore *string `pulumi:"kvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Location Service endpoints.
 	Location *string `pulumi:"location"`
@@ -1923,8 +1852,10 @@ type ProviderEndpoint struct {
 	Opensearch *string `pulumi:"opensearch"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom OSS endpoints.
 	Oss *string `pulumi:"oss"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+	// Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
 	Ots *string `pulumi:"ots"`
+	// Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+	OtsOpenapi *string `pulumi:"otsOpenapi"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
 	Polardb *string `pulumi:"polardb"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom DRDS endpoints.
@@ -1939,13 +1870,15 @@ type ProviderEndpoint struct {
 	QuickbiPublic *string `pulumi:"quickbiPublic"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quotas endpoints.
 	Quotas *string `pulumi:"quotas"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
 	RKvstore *string `pulumi:"rKvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RAM endpoints.
 	Ram *string `pulumi:"ram"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RDS endpoints.
 	Rds *string `pulumi:"rds"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+	//
+	// Deprecated: Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Redisa *string `pulumi:"redisa"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcemanager endpoints.
 	Resourcemanager *string `pulumi:"resourcemanager"`
@@ -2209,7 +2142,9 @@ type ProviderEndpointArgs struct {
 	Iot pulumi.StringPtrInput `pulumi:"iot"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom KMS endpoints.
 	Kms pulumi.StringPtrInput `pulumi:"kms"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+	//
+	// Deprecated: Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Kvstore pulumi.StringPtrInput `pulumi:"kvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Location Service endpoints.
 	Location pulumi.StringPtrInput `pulumi:"location"`
@@ -2247,8 +2182,10 @@ type ProviderEndpointArgs struct {
 	Opensearch pulumi.StringPtrInput `pulumi:"opensearch"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom OSS endpoints.
 	Oss pulumi.StringPtrInput `pulumi:"oss"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+	// Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
 	Ots pulumi.StringPtrInput `pulumi:"ots"`
+	// Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+	OtsOpenapi pulumi.StringPtrInput `pulumi:"otsOpenapi"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
 	Polardb pulumi.StringPtrInput `pulumi:"polardb"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom DRDS endpoints.
@@ -2263,13 +2200,15 @@ type ProviderEndpointArgs struct {
 	QuickbiPublic pulumi.StringPtrInput `pulumi:"quickbiPublic"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quotas endpoints.
 	Quotas pulumi.StringPtrInput `pulumi:"quotas"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
 	RKvstore pulumi.StringPtrInput `pulumi:"rKvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RAM endpoints.
 	Ram pulumi.StringPtrInput `pulumi:"ram"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RDS endpoints.
 	Rds pulumi.StringPtrInput `pulumi:"rds"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+	//
+	// Deprecated: Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Redisa pulumi.StringPtrInput `pulumi:"redisa"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcemanager endpoints.
 	Resourcemanager pulumi.StringPtrInput `pulumi:"resourcemanager"`
@@ -2872,7 +2811,9 @@ func (o ProviderEndpointOutput) Kms() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.Kms }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+//
+// Deprecated: Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 func (o ProviderEndpointOutput) Kvstore() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.Kvstore }).(pulumi.StringPtrOutput)
 }
@@ -2967,9 +2908,14 @@ func (o ProviderEndpointOutput) Oss() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.Oss }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+// Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
 func (o ProviderEndpointOutput) Ots() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.Ots }).(pulumi.StringPtrOutput)
+}
+
+// Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+func (o ProviderEndpointOutput) OtsOpenapi() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderEndpoint) *string { return v.OtsOpenapi }).(pulumi.StringPtrOutput)
 }
 
 // Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
@@ -3007,7 +2953,7 @@ func (o ProviderEndpointOutput) Quotas() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.Quotas }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
 func (o ProviderEndpointOutput) RKvstore() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.RKvstore }).(pulumi.StringPtrOutput)
 }
@@ -3022,7 +2968,9 @@ func (o ProviderEndpointOutput) Rds() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.Rds }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+//
+// Deprecated: Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 func (o ProviderEndpointOutput) Redisa() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderEndpoint) *string { return v.Redisa }).(pulumi.StringPtrOutput)
 }
@@ -3464,8 +3412,21 @@ func (o ProviderFeaturesEcsInstancePtrOutput) ReplaceOnImageUpdate() pulumi.Bool
 }
 
 type ProviderSignVersion struct {
+	// Overrides the default request signature version for CMS calls.
+	Cms *string `pulumi:"cms"`
+	// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+	Default *string `pulumi:"default"`
+	// Overrides the default request signature version for ECS calls.
+	Ecs *string `pulumi:"ecs"`
+	// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+	Mns *string `pulumi:"mns"`
+	// Overrides the default request signature version for NAS calls.
+	Nas *string `pulumi:"nas"`
 	Oss *string `pulumi:"oss"`
+	Ots *string `pulumi:"ots"`
 	Sls *string `pulumi:"sls"`
+	// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+	Vpc *string `pulumi:"vpc"`
 }
 
 // ProviderSignVersionInput is an input type that accepts ProviderSignVersionArgs and ProviderSignVersionOutput values.
@@ -3480,8 +3441,21 @@ type ProviderSignVersionInput interface {
 }
 
 type ProviderSignVersionArgs struct {
+	// Overrides the default request signature version for CMS calls.
+	Cms pulumi.StringPtrInput `pulumi:"cms"`
+	// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+	Default pulumi.StringPtrInput `pulumi:"default"`
+	// Overrides the default request signature version for ECS calls.
+	Ecs pulumi.StringPtrInput `pulumi:"ecs"`
+	// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+	Mns pulumi.StringPtrInput `pulumi:"mns"`
+	// Overrides the default request signature version for NAS calls.
+	Nas pulumi.StringPtrInput `pulumi:"nas"`
 	Oss pulumi.StringPtrInput `pulumi:"oss"`
+	Ots pulumi.StringPtrInput `pulumi:"ots"`
 	Sls pulumi.StringPtrInput `pulumi:"sls"`
+	// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+	Vpc pulumi.StringPtrInput `pulumi:"vpc"`
 }
 
 func (ProviderSignVersionArgs) ElementType() reflect.Type {
@@ -3561,12 +3535,46 @@ func (o ProviderSignVersionOutput) ToProviderSignVersionPtrOutputWithContext(ctx
 	}).(ProviderSignVersionPtrOutput)
 }
 
+// Overrides the default request signature version for CMS calls.
+func (o ProviderSignVersionOutput) Cms() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Cms }).(pulumi.StringPtrOutput)
+}
+
+// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+func (o ProviderSignVersionOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Default }).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for ECS calls.
+func (o ProviderSignVersionOutput) Ecs() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Ecs }).(pulumi.StringPtrOutput)
+}
+
+// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+func (o ProviderSignVersionOutput) Mns() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Mns }).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for NAS calls.
+func (o ProviderSignVersionOutput) Nas() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Nas }).(pulumi.StringPtrOutput)
+}
+
 func (o ProviderSignVersionOutput) Oss() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Oss }).(pulumi.StringPtrOutput)
 }
 
+func (o ProviderSignVersionOutput) Ots() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Ots }).(pulumi.StringPtrOutput)
+}
+
 func (o ProviderSignVersionOutput) Sls() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Sls }).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+func (o ProviderSignVersionOutput) Vpc() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProviderSignVersion) *string { return v.Vpc }).(pulumi.StringPtrOutput)
 }
 
 type ProviderSignVersionPtrOutput struct{ *pulumi.OutputState }
@@ -3593,6 +3601,56 @@ func (o ProviderSignVersionPtrOutput) Elem() ProviderSignVersionOutput {
 	}).(ProviderSignVersionOutput)
 }
 
+// Overrides the default request signature version for CMS calls.
+func (o ProviderSignVersionPtrOutput) Cms() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProviderSignVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cms
+	}).(pulumi.StringPtrOutput)
+}
+
+// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+func (o ProviderSignVersionPtrOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProviderSignVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Default
+	}).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for ECS calls.
+func (o ProviderSignVersionPtrOutput) Ecs() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProviderSignVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ecs
+	}).(pulumi.StringPtrOutput)
+}
+
+// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+func (o ProviderSignVersionPtrOutput) Mns() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProviderSignVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mns
+	}).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for NAS calls.
+func (o ProviderSignVersionPtrOutput) Nas() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProviderSignVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Nas
+	}).(pulumi.StringPtrOutput)
+}
+
 func (o ProviderSignVersionPtrOutput) Oss() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProviderSignVersion) *string {
 		if v == nil {
@@ -3602,12 +3660,31 @@ func (o ProviderSignVersionPtrOutput) Oss() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+func (o ProviderSignVersionPtrOutput) Ots() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProviderSignVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ots
+	}).(pulumi.StringPtrOutput)
+}
+
 func (o ProviderSignVersionPtrOutput) Sls() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProviderSignVersion) *string {
 		if v == nil {
 			return nil
 		}
 		return v.Sls
+	}).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+func (o ProviderSignVersionPtrOutput) Vpc() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProviderSignVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Vpc
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -4257,32 +4334,329 @@ func (o StarRocksInstanceVswitchArrayOutput) Index(i pulumi.IntInput) StarRocksI
 	}).(StarRocksInstanceVswitchOutput)
 }
 
+type GetAppStreamingAppsApp struct {
+	// (String) The URL of the application icon.
+	AppIcon string `pulumi:"appIcon"`
+	// The application ID used to filter results, for example the `appId` returned in `ids`. Substring matching is supported. If not set or set to an empty string, results are not filtered by application ID.
+	AppId string `pulumi:"appId"`
+	// The ID of the delivery group used to filter results, for example the `appInstanceGroupId` returned in `apps`. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group ID.
+	AppInstanceGroupId string `pulumi:"appInstanceGroupId"`
+	// The name of the delivery group used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group name.
+	AppInstanceGroupName string `pulumi:"appInstanceGroupName"`
+	// The application name used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by application name.
+	AppName string `pulumi:"appName"`
+	// (String) The version number of the application.
+	AppVersion string `pulumi:"appVersion"`
+	// (String) The version name that was set when the application version was published.
+	AppVersionName string `pulumi:"appVersionName"`
+	// (Int) The number of users authorized for the application in its delivery group through the per-application authorization. The value is `0` when no user is authorized per application.
+	AuthorizedUserCount int `pulumi:"authorizedUserCount"`
+}
+
+// GetAppStreamingAppsAppInput is an input type that accepts GetAppStreamingAppsAppArgs and GetAppStreamingAppsAppOutput values.
+// You can construct a concrete instance of `GetAppStreamingAppsAppInput` via:
+//
+//	GetAppStreamingAppsAppArgs{...}
+type GetAppStreamingAppsAppInput interface {
+	pulumi.Input
+
+	ToGetAppStreamingAppsAppOutput() GetAppStreamingAppsAppOutput
+	ToGetAppStreamingAppsAppOutputWithContext(context.Context) GetAppStreamingAppsAppOutput
+}
+
+type GetAppStreamingAppsAppArgs struct {
+	// (String) The URL of the application icon.
+	AppIcon pulumi.StringInput `pulumi:"appIcon"`
+	// The application ID used to filter results, for example the `appId` returned in `ids`. Substring matching is supported. If not set or set to an empty string, results are not filtered by application ID.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// The ID of the delivery group used to filter results, for example the `appInstanceGroupId` returned in `apps`. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group ID.
+	AppInstanceGroupId pulumi.StringInput `pulumi:"appInstanceGroupId"`
+	// The name of the delivery group used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group name.
+	AppInstanceGroupName pulumi.StringInput `pulumi:"appInstanceGroupName"`
+	// The application name used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by application name.
+	AppName pulumi.StringInput `pulumi:"appName"`
+	// (String) The version number of the application.
+	AppVersion pulumi.StringInput `pulumi:"appVersion"`
+	// (String) The version name that was set when the application version was published.
+	AppVersionName pulumi.StringInput `pulumi:"appVersionName"`
+	// (Int) The number of users authorized for the application in its delivery group through the per-application authorization. The value is `0` when no user is authorized per application.
+	AuthorizedUserCount pulumi.IntInput `pulumi:"authorizedUserCount"`
+}
+
+func (GetAppStreamingAppsAppArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppStreamingAppsApp)(nil)).Elem()
+}
+
+func (i GetAppStreamingAppsAppArgs) ToGetAppStreamingAppsAppOutput() GetAppStreamingAppsAppOutput {
+	return i.ToGetAppStreamingAppsAppOutputWithContext(context.Background())
+}
+
+func (i GetAppStreamingAppsAppArgs) ToGetAppStreamingAppsAppOutputWithContext(ctx context.Context) GetAppStreamingAppsAppOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppStreamingAppsAppOutput)
+}
+
+// GetAppStreamingAppsAppArrayInput is an input type that accepts GetAppStreamingAppsAppArray and GetAppStreamingAppsAppArrayOutput values.
+// You can construct a concrete instance of `GetAppStreamingAppsAppArrayInput` via:
+//
+//	GetAppStreamingAppsAppArray{ GetAppStreamingAppsAppArgs{...} }
+type GetAppStreamingAppsAppArrayInput interface {
+	pulumi.Input
+
+	ToGetAppStreamingAppsAppArrayOutput() GetAppStreamingAppsAppArrayOutput
+	ToGetAppStreamingAppsAppArrayOutputWithContext(context.Context) GetAppStreamingAppsAppArrayOutput
+}
+
+type GetAppStreamingAppsAppArray []GetAppStreamingAppsAppInput
+
+func (GetAppStreamingAppsAppArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppStreamingAppsApp)(nil)).Elem()
+}
+
+func (i GetAppStreamingAppsAppArray) ToGetAppStreamingAppsAppArrayOutput() GetAppStreamingAppsAppArrayOutput {
+	return i.ToGetAppStreamingAppsAppArrayOutputWithContext(context.Background())
+}
+
+func (i GetAppStreamingAppsAppArray) ToGetAppStreamingAppsAppArrayOutputWithContext(ctx context.Context) GetAppStreamingAppsAppArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppStreamingAppsAppArrayOutput)
+}
+
+type GetAppStreamingAppsAppOutput struct{ *pulumi.OutputState }
+
+func (GetAppStreamingAppsAppOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppStreamingAppsApp)(nil)).Elem()
+}
+
+func (o GetAppStreamingAppsAppOutput) ToGetAppStreamingAppsAppOutput() GetAppStreamingAppsAppOutput {
+	return o
+}
+
+func (o GetAppStreamingAppsAppOutput) ToGetAppStreamingAppsAppOutputWithContext(ctx context.Context) GetAppStreamingAppsAppOutput {
+	return o
+}
+
+// (String) The URL of the application icon.
+func (o GetAppStreamingAppsAppOutput) AppIcon() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) string { return v.AppIcon }).(pulumi.StringOutput)
+}
+
+// The application ID used to filter results, for example the `appId` returned in `ids`. Substring matching is supported. If not set or set to an empty string, results are not filtered by application ID.
+func (o GetAppStreamingAppsAppOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// The ID of the delivery group used to filter results, for example the `appInstanceGroupId` returned in `apps`. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group ID.
+func (o GetAppStreamingAppsAppOutput) AppInstanceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) string { return v.AppInstanceGroupId }).(pulumi.StringOutput)
+}
+
+// The name of the delivery group used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group name.
+func (o GetAppStreamingAppsAppOutput) AppInstanceGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) string { return v.AppInstanceGroupName }).(pulumi.StringOutput)
+}
+
+// The application name used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by application name.
+func (o GetAppStreamingAppsAppOutput) AppName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) string { return v.AppName }).(pulumi.StringOutput)
+}
+
+// (String) The version number of the application.
+func (o GetAppStreamingAppsAppOutput) AppVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) string { return v.AppVersion }).(pulumi.StringOutput)
+}
+
+// (String) The version name that was set when the application version was published.
+func (o GetAppStreamingAppsAppOutput) AppVersionName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) string { return v.AppVersionName }).(pulumi.StringOutput)
+}
+
+// (Int) The number of users authorized for the application in its delivery group through the per-application authorization. The value is `0` when no user is authorized per application.
+func (o GetAppStreamingAppsAppOutput) AuthorizedUserCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsApp) int { return v.AuthorizedUserCount }).(pulumi.IntOutput)
+}
+
+type GetAppStreamingAppsAppArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAppStreamingAppsAppArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppStreamingAppsApp)(nil)).Elem()
+}
+
+func (o GetAppStreamingAppsAppArrayOutput) ToGetAppStreamingAppsAppArrayOutput() GetAppStreamingAppsAppArrayOutput {
+	return o
+}
+
+func (o GetAppStreamingAppsAppArrayOutput) ToGetAppStreamingAppsAppArrayOutputWithContext(ctx context.Context) GetAppStreamingAppsAppArrayOutput {
+	return o
+}
+
+func (o GetAppStreamingAppsAppArrayOutput) Index(i pulumi.IntInput) GetAppStreamingAppsAppOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppStreamingAppsApp {
+		return vs[0].([]GetAppStreamingAppsApp)[vs[1].(int)]
+	}).(GetAppStreamingAppsAppOutput)
+}
+
+type GetAppStreamingAppsTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read *string `pulumi:"read"`
+}
+
+// GetAppStreamingAppsTimeoutsInput is an input type that accepts GetAppStreamingAppsTimeoutsArgs and GetAppStreamingAppsTimeoutsOutput values.
+// You can construct a concrete instance of `GetAppStreamingAppsTimeoutsInput` via:
+//
+//	GetAppStreamingAppsTimeoutsArgs{...}
+type GetAppStreamingAppsTimeoutsInput interface {
+	pulumi.Input
+
+	ToGetAppStreamingAppsTimeoutsOutput() GetAppStreamingAppsTimeoutsOutput
+	ToGetAppStreamingAppsTimeoutsOutputWithContext(context.Context) GetAppStreamingAppsTimeoutsOutput
+}
+
+type GetAppStreamingAppsTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (GetAppStreamingAppsTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppStreamingAppsTimeouts)(nil)).Elem()
+}
+
+func (i GetAppStreamingAppsTimeoutsArgs) ToGetAppStreamingAppsTimeoutsOutput() GetAppStreamingAppsTimeoutsOutput {
+	return i.ToGetAppStreamingAppsTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GetAppStreamingAppsTimeoutsArgs) ToGetAppStreamingAppsTimeoutsOutputWithContext(ctx context.Context) GetAppStreamingAppsTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppStreamingAppsTimeoutsOutput)
+}
+
+func (i GetAppStreamingAppsTimeoutsArgs) ToGetAppStreamingAppsTimeoutsPtrOutput() GetAppStreamingAppsTimeoutsPtrOutput {
+	return i.ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppStreamingAppsTimeoutsArgs) ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(ctx context.Context) GetAppStreamingAppsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppStreamingAppsTimeoutsOutput).ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GetAppStreamingAppsTimeoutsPtrInput is an input type that accepts GetAppStreamingAppsTimeoutsArgs, GetAppStreamingAppsTimeoutsPtr and GetAppStreamingAppsTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GetAppStreamingAppsTimeoutsPtrInput` via:
+//
+//	        GetAppStreamingAppsTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppStreamingAppsTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppStreamingAppsTimeoutsPtrOutput() GetAppStreamingAppsTimeoutsPtrOutput
+	ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(context.Context) GetAppStreamingAppsTimeoutsPtrOutput
+}
+
+type getAppStreamingAppsTimeoutsPtrType GetAppStreamingAppsTimeoutsArgs
+
+func GetAppStreamingAppsTimeoutsPtr(v *GetAppStreamingAppsTimeoutsArgs) GetAppStreamingAppsTimeoutsPtrInput {
+	return (*getAppStreamingAppsTimeoutsPtrType)(v)
+}
+
+func (*getAppStreamingAppsTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppStreamingAppsTimeouts)(nil)).Elem()
+}
+
+func (i *getAppStreamingAppsTimeoutsPtrType) ToGetAppStreamingAppsTimeoutsPtrOutput() GetAppStreamingAppsTimeoutsPtrOutput {
+	return i.ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppStreamingAppsTimeoutsPtrType) ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(ctx context.Context) GetAppStreamingAppsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppStreamingAppsTimeoutsPtrOutput)
+}
+
+type GetAppStreamingAppsTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GetAppStreamingAppsTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppStreamingAppsTimeouts)(nil)).Elem()
+}
+
+func (o GetAppStreamingAppsTimeoutsOutput) ToGetAppStreamingAppsTimeoutsOutput() GetAppStreamingAppsTimeoutsOutput {
+	return o
+}
+
+func (o GetAppStreamingAppsTimeoutsOutput) ToGetAppStreamingAppsTimeoutsOutputWithContext(ctx context.Context) GetAppStreamingAppsTimeoutsOutput {
+	return o
+}
+
+func (o GetAppStreamingAppsTimeoutsOutput) ToGetAppStreamingAppsTimeoutsPtrOutput() GetAppStreamingAppsTimeoutsPtrOutput {
+	return o.ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppStreamingAppsTimeoutsOutput) ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(ctx context.Context) GetAppStreamingAppsTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppStreamingAppsTimeouts) *GetAppStreamingAppsTimeouts {
+		return &v
+	}).(GetAppStreamingAppsTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetAppStreamingAppsTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppStreamingAppsTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type GetAppStreamingAppsTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppStreamingAppsTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppStreamingAppsTimeouts)(nil)).Elem()
+}
+
+func (o GetAppStreamingAppsTimeoutsPtrOutput) ToGetAppStreamingAppsTimeoutsPtrOutput() GetAppStreamingAppsTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetAppStreamingAppsTimeoutsPtrOutput) ToGetAppStreamingAppsTimeoutsPtrOutputWithContext(ctx context.Context) GetAppStreamingAppsTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetAppStreamingAppsTimeoutsPtrOutput) Elem() GetAppStreamingAppsTimeoutsOutput {
+	return o.ApplyT(func(v *GetAppStreamingAppsTimeouts) GetAppStreamingAppsTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppStreamingAppsTimeouts
+		return ret
+	}).(GetAppStreamingAppsTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetAppStreamingAppsTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppStreamingAppsTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetMscSubContactsContact struct {
-	// UID.
+	// (String) UID.
 	AccountUid string `pulumi:"accountUid"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ContactId string `pulumi:"contactId"`
-	// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
+	// (String) The User's Contact Name.
 	ContactName string `pulumi:"contactName"`
-	// The User's Contact Email Address.
+	// (String) The User's Contact Email Address.
 	Email string `pulumi:"email"`
-	// The ID of the Contact.
+	// (String) The ID of the Contact.
 	Id string `pulumi:"id"`
-	// Indicates Whether the BGP Group Is the Account Itself.
+	// (Bool) Indicates Whether the BGP Group Is the Account Itself.
 	IsAccount bool `pulumi:"isAccount"`
-	// Whether They Have Expired Or Not.
+	// (Bool) Whether They Have Expired Or Not.
 	IsObsolete bool `pulumi:"isObsolete"`
-	// Email Validation for.
+	// (Bool) Email Validation for.
 	IsVerifiedEmail bool `pulumi:"isVerifiedEmail"`
-	// If the Phone Verification.
+	// (Bool) If the Phone Verification.
 	IsVerifiedMobile bool `pulumi:"isVerifiedMobile"`
-	// Last Verification Email Transmission Time.
+	// (String) Last Verification Email Transmission Time.
 	LastEmailVerificationTimeStamp string `pulumi:"lastEmailVerificationTimeStamp"`
-	// The Pieces of Authentication SMS Sending Time.
+	// (String) The Pieces of Authentication SMS Sending Time.
 	LastMobileVerificationTimeStamp string `pulumi:"lastMobileVerificationTimeStamp"`
-	// The User's Telephone.
+	// (String) The User's Telephone.
 	Mobile string `pulumi:"mobile"`
-	// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+	// (String) The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
 	Position string `pulumi:"position"`
 }
 
@@ -4298,31 +4672,31 @@ type GetMscSubContactsContactInput interface {
 }
 
 type GetMscSubContactsContactArgs struct {
-	// UID.
+	// (String) UID.
 	AccountUid pulumi.StringInput `pulumi:"accountUid"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ContactId pulumi.StringInput `pulumi:"contactId"`
-	// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
+	// (String) The User's Contact Name.
 	ContactName pulumi.StringInput `pulumi:"contactName"`
-	// The User's Contact Email Address.
+	// (String) The User's Contact Email Address.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The ID of the Contact.
+	// (String) The ID of the Contact.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates Whether the BGP Group Is the Account Itself.
+	// (Bool) Indicates Whether the BGP Group Is the Account Itself.
 	IsAccount pulumi.BoolInput `pulumi:"isAccount"`
-	// Whether They Have Expired Or Not.
+	// (Bool) Whether They Have Expired Or Not.
 	IsObsolete pulumi.BoolInput `pulumi:"isObsolete"`
-	// Email Validation for.
+	// (Bool) Email Validation for.
 	IsVerifiedEmail pulumi.BoolInput `pulumi:"isVerifiedEmail"`
-	// If the Phone Verification.
+	// (Bool) If the Phone Verification.
 	IsVerifiedMobile pulumi.BoolInput `pulumi:"isVerifiedMobile"`
-	// Last Verification Email Transmission Time.
+	// (String) Last Verification Email Transmission Time.
 	LastEmailVerificationTimeStamp pulumi.StringInput `pulumi:"lastEmailVerificationTimeStamp"`
-	// The Pieces of Authentication SMS Sending Time.
+	// (String) The Pieces of Authentication SMS Sending Time.
 	LastMobileVerificationTimeStamp pulumi.StringInput `pulumi:"lastMobileVerificationTimeStamp"`
-	// The User's Telephone.
+	// (String) The User's Telephone.
 	Mobile pulumi.StringInput `pulumi:"mobile"`
-	// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+	// (String) The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
 	Position pulumi.StringInput `pulumi:"position"`
 }
 
@@ -4377,67 +4751,67 @@ func (o GetMscSubContactsContactOutput) ToGetMscSubContactsContactOutputWithCont
 	return o
 }
 
-// UID.
+// (String) UID.
 func (o GetMscSubContactsContactOutput) AccountUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.AccountUid }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetMscSubContactsContactOutput) ContactId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.ContactId }).(pulumi.StringOutput)
 }
 
-// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
+// (String) The User's Contact Name.
 func (o GetMscSubContactsContactOutput) ContactName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.ContactName }).(pulumi.StringOutput)
 }
 
-// The User's Contact Email Address.
+// (String) The User's Contact Email Address.
 func (o GetMscSubContactsContactOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The ID of the Contact.
+// (String) The ID of the Contact.
 func (o GetMscSubContactsContactOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates Whether the BGP Group Is the Account Itself.
+// (Bool) Indicates Whether the BGP Group Is the Account Itself.
 func (o GetMscSubContactsContactOutput) IsAccount() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) bool { return v.IsAccount }).(pulumi.BoolOutput)
 }
 
-// Whether They Have Expired Or Not.
+// (Bool) Whether They Have Expired Or Not.
 func (o GetMscSubContactsContactOutput) IsObsolete() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) bool { return v.IsObsolete }).(pulumi.BoolOutput)
 }
 
-// Email Validation for.
+// (Bool) Email Validation for.
 func (o GetMscSubContactsContactOutput) IsVerifiedEmail() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) bool { return v.IsVerifiedEmail }).(pulumi.BoolOutput)
 }
 
-// If the Phone Verification.
+// (Bool) If the Phone Verification.
 func (o GetMscSubContactsContactOutput) IsVerifiedMobile() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) bool { return v.IsVerifiedMobile }).(pulumi.BoolOutput)
 }
 
-// Last Verification Email Transmission Time.
+// (String) Last Verification Email Transmission Time.
 func (o GetMscSubContactsContactOutput) LastEmailVerificationTimeStamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.LastEmailVerificationTimeStamp }).(pulumi.StringOutput)
 }
 
-// The Pieces of Authentication SMS Sending Time.
+// (String) The Pieces of Authentication SMS Sending Time.
 func (o GetMscSubContactsContactOutput) LastMobileVerificationTimeStamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.LastMobileVerificationTimeStamp }).(pulumi.StringOutput)
 }
 
-// The User's Telephone.
+// (String) The User's Telephone.
 func (o GetMscSubContactsContactOutput) Mobile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.Mobile }).(pulumi.StringOutput)
 }
 
-// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+// (String) The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
 func (o GetMscSubContactsContactOutput) Position() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubContactsContact) string { return v.Position }).(pulumi.StringOutput)
 }
@@ -4463,29 +4837,29 @@ func (o GetMscSubContactsContactArrayOutput) Index(i pulumi.IntInput) GetMscSubC
 }
 
 type GetMscSubSubscriptionsSubscription struct {
-	// The channel the Subscription.
+	// (String) The channel the Subscription.
 	Channel string `pulumi:"channel"`
-	// The ids of subscribed contacts.
+	// (List) The ids of subscribed contacts.
 	ContactIds []int `pulumi:"contactIds"`
-	// The description of the Subscription.
+	// (String) The description of the Subscription.
 	Description string `pulumi:"description"`
-	// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	EmailStatus int `pulumi:"emailStatus"`
-	// The ID of the Subscription.
+	// (String) The ID of the Subscription.
 	Id string `pulumi:"id"`
-	// The ID of the Subscription.
+	// (String) The ID of the Subscription.
 	ItemId string `pulumi:"itemId"`
-	// The name of the Subscription.
+	// (String) The name of the Subscription.
 	ItemName string `pulumi:"itemName"`
-	// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	PmsgStatus int `pulumi:"pmsgStatus"`
-	// The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	SmsStatus int `pulumi:"smsStatus"`
-	// The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	TtsStatus int `pulumi:"ttsStatus"`
-	// The ids of subscribed webhooks.
+	// (List) The ids of subscribed webhooks.
 	WebhookIds []int `pulumi:"webhookIds"`
-	// The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	WebhookStatus int `pulumi:"webhookStatus"`
 }
 
@@ -4501,29 +4875,29 @@ type GetMscSubSubscriptionsSubscriptionInput interface {
 }
 
 type GetMscSubSubscriptionsSubscriptionArgs struct {
-	// The channel the Subscription.
+	// (String) The channel the Subscription.
 	Channel pulumi.StringInput `pulumi:"channel"`
-	// The ids of subscribed contacts.
+	// (List) The ids of subscribed contacts.
 	ContactIds pulumi.IntArrayInput `pulumi:"contactIds"`
-	// The description of the Subscription.
+	// (String) The description of the Subscription.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	EmailStatus pulumi.IntInput `pulumi:"emailStatus"`
-	// The ID of the Subscription.
+	// (String) The ID of the Subscription.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Subscription.
+	// (String) The ID of the Subscription.
 	ItemId pulumi.StringInput `pulumi:"itemId"`
-	// The name of the Subscription.
+	// (String) The name of the Subscription.
 	ItemName pulumi.StringInput `pulumi:"itemName"`
-	// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	PmsgStatus pulumi.IntInput `pulumi:"pmsgStatus"`
-	// The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	SmsStatus pulumi.IntInput `pulumi:"smsStatus"`
-	// The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	TtsStatus pulumi.IntInput `pulumi:"ttsStatus"`
-	// The ids of subscribed webhooks.
+	// (List) The ids of subscribed webhooks.
 	WebhookIds pulumi.IntArrayInput `pulumi:"webhookIds"`
-	// The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+	// (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 	WebhookStatus pulumi.IntInput `pulumi:"webhookStatus"`
 }
 
@@ -4578,62 +4952,62 @@ func (o GetMscSubSubscriptionsSubscriptionOutput) ToGetMscSubSubscriptionsSubscr
 	return o
 }
 
-// The channel the Subscription.
+// (String) The channel the Subscription.
 func (o GetMscSubSubscriptionsSubscriptionOutput) Channel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) string { return v.Channel }).(pulumi.StringOutput)
 }
 
-// The ids of subscribed contacts.
+// (List) The ids of subscribed contacts.
 func (o GetMscSubSubscriptionsSubscriptionOutput) ContactIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) []int { return v.ContactIds }).(pulumi.IntArrayOutput)
 }
 
-// The description of the Subscription.
+// (String) The description of the Subscription.
 func (o GetMscSubSubscriptionsSubscriptionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+// (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 func (o GetMscSubSubscriptionsSubscriptionOutput) EmailStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) int { return v.EmailStatus }).(pulumi.IntOutput)
 }
 
-// The ID of the Subscription.
+// (String) The ID of the Subscription.
 func (o GetMscSubSubscriptionsSubscriptionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Subscription.
+// (String) The ID of the Subscription.
 func (o GetMscSubSubscriptionsSubscriptionOutput) ItemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) string { return v.ItemId }).(pulumi.StringOutput)
 }
 
-// The name of the Subscription.
+// (String) The name of the Subscription.
 func (o GetMscSubSubscriptionsSubscriptionOutput) ItemName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) string { return v.ItemName }).(pulumi.StringOutput)
 }
 
-// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+// (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 func (o GetMscSubSubscriptionsSubscriptionOutput) PmsgStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) int { return v.PmsgStatus }).(pulumi.IntOutput)
 }
 
-// The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+// (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 func (o GetMscSubSubscriptionsSubscriptionOutput) SmsStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) int { return v.SmsStatus }).(pulumi.IntOutput)
 }
 
-// The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+// (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 func (o GetMscSubSubscriptionsSubscriptionOutput) TtsStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) int { return v.TtsStatus }).(pulumi.IntOutput)
 }
 
-// The ids of subscribed webhooks.
+// (List) The ids of subscribed webhooks.
 func (o GetMscSubSubscriptionsSubscriptionOutput) WebhookIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) []int { return v.WebhookIds }).(pulumi.IntArrayOutput)
 }
 
-// The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+// (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
 func (o GetMscSubSubscriptionsSubscriptionOutput) WebhookStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMscSubSubscriptionsSubscription) int { return v.WebhookStatus }).(pulumi.IntOutput)
 }
@@ -4659,13 +5033,13 @@ func (o GetMscSubSubscriptionsSubscriptionArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetMscSubWebhooksWebhook struct {
-	// The ID of the Webhook.
+	// (String) The ID of the Webhook.
 	Id string `pulumi:"id"`
-	// The serverUrl of the Subscription.
+	// (String) The serverUrl of the Subscription.
 	ServerUrl string `pulumi:"serverUrl"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	WebhookId string `pulumi:"webhookId"`
-	// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+	// (String) The name of the Webhook.
 	WebhookName string `pulumi:"webhookName"`
 }
 
@@ -4681,13 +5055,13 @@ type GetMscSubWebhooksWebhookInput interface {
 }
 
 type GetMscSubWebhooksWebhookArgs struct {
-	// The ID of the Webhook.
+	// (String) The ID of the Webhook.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The serverUrl of the Subscription.
+	// (String) The serverUrl of the Subscription.
 	ServerUrl pulumi.StringInput `pulumi:"serverUrl"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	WebhookId pulumi.StringInput `pulumi:"webhookId"`
-	// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+	// (String) The name of the Webhook.
 	WebhookName pulumi.StringInput `pulumi:"webhookName"`
 }
 
@@ -4742,22 +5116,22 @@ func (o GetMscSubWebhooksWebhookOutput) ToGetMscSubWebhooksWebhookOutputWithCont
 	return o
 }
 
-// The ID of the Webhook.
+// (String) The ID of the Webhook.
 func (o GetMscSubWebhooksWebhookOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksWebhook) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The serverUrl of the Subscription.
+// (String) The serverUrl of the Subscription.
 func (o GetMscSubWebhooksWebhookOutput) ServerUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksWebhook) string { return v.ServerUrl }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetMscSubWebhooksWebhookOutput) WebhookId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksWebhook) string { return v.WebhookId }).(pulumi.StringOutput)
 }
 
-// The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+// (String) The name of the Webhook.
 func (o GetMscSubWebhooksWebhookOutput) WebhookName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMscSubWebhooksWebhook) string { return v.WebhookName }).(pulumi.StringOutput)
 }
@@ -4783,11 +5157,12 @@ func (o GetMscSubWebhooksWebhookArrayOutput) Index(i pulumi.IntInput) GetMscSubW
 }
 
 type GetRegionsRegion struct {
-	// ID of the region.
+	// (String) ID of the region.
 	Id string `pulumi:"id"`
-	// Name of the region in the local language.
+	// (String) Name of the region in the local language.
 	LocalName string `pulumi:"localName"`
-	RegionId  string `pulumi:"regionId"`
+	// (String) ID of the region.
+	RegionId string `pulumi:"regionId"`
 }
 
 // GetRegionsRegionInput is an input type that accepts GetRegionsRegionArgs and GetRegionsRegionOutput values.
@@ -4802,11 +5177,12 @@ type GetRegionsRegionInput interface {
 }
 
 type GetRegionsRegionArgs struct {
-	// ID of the region.
+	// (String) ID of the region.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Name of the region in the local language.
+	// (String) Name of the region in the local language.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	RegionId  pulumi.StringInput `pulumi:"regionId"`
+	// (String) ID of the region.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
 func (GetRegionsRegionArgs) ElementType() reflect.Type {
@@ -4860,16 +5236,17 @@ func (o GetRegionsRegionOutput) ToGetRegionsRegionOutputWithContext(ctx context.
 	return o
 }
 
-// ID of the region.
+// (String) ID of the region.
 func (o GetRegionsRegionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the region in the local language.
+// (String) Name of the region in the local language.
 func (o GetRegionsRegionOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
+// (String) ID of the region.
 func (o GetRegionsRegionOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegionsRegion) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -4895,9 +5272,9 @@ func (o GetRegionsRegionArrayOutput) Index(i pulumi.IntInput) GetRegionsRegionOu
 }
 
 type GetZonesZone struct {
-	// Set of supported disk categories.
+	// (List) Set of supported disk categories.
 	AvailableDiskCategories []string `pulumi:"availableDiskCategories"`
-	// Allowed instance types.
+	// (List) Allowed instance types.
 	AvailableInstanceTypes []string `pulumi:"availableInstanceTypes"`
 	// Filter the results by a specific resource type.
 	// Valid values: `Instance`, `Disk`, `VSwitch`, `Rds`, `KVStore`, `FunctionCompute`, `Elasticsearch`, `Slb`.
@@ -4905,13 +5282,13 @@ type GetZonesZone struct {
 	// > **NOTE:** From version 1.134.0, the `availableResourceCreation` value "Rds" has been deprecated.
 	// If you want to fetch the available zones for RDS instance, you can use datasource alicloud_db_zones
 	AvailableResourceCreations []string `pulumi:"availableResourceCreations"`
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// Name of the zone in the local language.
+	// (String) Name of the zone in the local language.
 	LocalName string `pulumi:"localName"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
-	// A list of slb slave zone ids in which the slb master zone.
+	// (List) A list of slb slave zone ids in which the slb master zone.
 	SlbSlaveZoneIds []string `pulumi:"slbSlaveZoneIds"`
 }
 
@@ -4927,9 +5304,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// Set of supported disk categories.
+	// (List) Set of supported disk categories.
 	AvailableDiskCategories pulumi.StringArrayInput `pulumi:"availableDiskCategories"`
-	// Allowed instance types.
+	// (List) Allowed instance types.
 	AvailableInstanceTypes pulumi.StringArrayInput `pulumi:"availableInstanceTypes"`
 	// Filter the results by a specific resource type.
 	// Valid values: `Instance`, `Disk`, `VSwitch`, `Rds`, `KVStore`, `FunctionCompute`, `Elasticsearch`, `Slb`.
@@ -4937,13 +5314,13 @@ type GetZonesZoneArgs struct {
 	// > **NOTE:** From version 1.134.0, the `availableResourceCreation` value "Rds" has been deprecated.
 	// If you want to fetch the available zones for RDS instance, you can use datasource alicloud_db_zones
 	AvailableResourceCreations pulumi.StringArrayInput `pulumi:"availableResourceCreations"`
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Name of the zone in the local language.
+	// (String) Name of the zone in the local language.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
-	// A list of slb slave zone ids in which the slb master zone.
+	// (List) A list of slb slave zone ids in which the slb master zone.
 	SlbSlaveZoneIds pulumi.StringArrayInput `pulumi:"slbSlaveZoneIds"`
 }
 
@@ -4998,12 +5375,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Set of supported disk categories.
+// (List) Set of supported disk categories.
 func (o GetZonesZoneOutput) AvailableDiskCategories() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.AvailableDiskCategories }).(pulumi.StringArrayOutput)
 }
 
-// Allowed instance types.
+// (List) Allowed instance types.
 func (o GetZonesZoneOutput) AvailableInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.AvailableInstanceTypes }).(pulumi.StringArrayOutput)
 }
@@ -5017,22 +5394,22 @@ func (o GetZonesZoneOutput) AvailableResourceCreations() pulumi.StringArrayOutpu
 	return o.ApplyT(func(v GetZonesZone) []string { return v.AvailableResourceCreations }).(pulumi.StringArrayOutput)
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the zone in the local language.
+// (String) Name of the zone in the local language.
 func (o GetZonesZoneOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }
 
-// A list of slb slave zone ids in which the slb master zone.
+// (List) A list of slb slave zone ids in which the slb master zone.
 func (o GetZonesZoneOutput) SlbSlaveZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.SlbSlaveZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -5077,7 +5454,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OpenApiExplorerApiMcpServerTerraformToolInput)(nil)).Elem(), OpenApiExplorerApiMcpServerTerraformToolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OpenApiExplorerApiMcpServerTerraformToolArrayInput)(nil)).Elem(), OpenApiExplorerApiMcpServerTerraformToolArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProviderAssumeRoleInput)(nil)).Elem(), ProviderAssumeRoleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProviderAssumeRolePtrInput)(nil)).Elem(), ProviderAssumeRoleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProviderAssumeRoleArrayInput)(nil)).Elem(), ProviderAssumeRoleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProviderAssumeRoleWithOidcInput)(nil)).Elem(), ProviderAssumeRoleWithOidcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProviderAssumeRoleWithOidcPtrInput)(nil)).Elem(), ProviderAssumeRoleWithOidcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProviderEndpointInput)(nil)).Elem(), ProviderEndpointArgs{})
@@ -5096,6 +5473,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StarRocksInstanceObserverNodeGroupArrayInput)(nil)).Elem(), StarRocksInstanceObserverNodeGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StarRocksInstanceVswitchInput)(nil)).Elem(), StarRocksInstanceVswitchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StarRocksInstanceVswitchArrayInput)(nil)).Elem(), StarRocksInstanceVswitchArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppStreamingAppsAppInput)(nil)).Elem(), GetAppStreamingAppsAppArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppStreamingAppsAppArrayInput)(nil)).Elem(), GetAppStreamingAppsAppArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppStreamingAppsTimeoutsInput)(nil)).Elem(), GetAppStreamingAppsTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppStreamingAppsTimeoutsPtrInput)(nil)).Elem(), GetAppStreamingAppsTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMscSubContactsContactInput)(nil)).Elem(), GetMscSubContactsContactArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMscSubContactsContactArrayInput)(nil)).Elem(), GetMscSubContactsContactArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMscSubSubscriptionsSubscriptionInput)(nil)).Elem(), GetMscSubSubscriptionsSubscriptionArgs{})
@@ -5125,7 +5506,7 @@ func init() {
 	pulumi.RegisterOutputType(OpenApiExplorerApiMcpServerTerraformToolOutput{})
 	pulumi.RegisterOutputType(OpenApiExplorerApiMcpServerTerraformToolArrayOutput{})
 	pulumi.RegisterOutputType(ProviderAssumeRoleOutput{})
-	pulumi.RegisterOutputType(ProviderAssumeRolePtrOutput{})
+	pulumi.RegisterOutputType(ProviderAssumeRoleArrayOutput{})
 	pulumi.RegisterOutputType(ProviderAssumeRoleWithOidcOutput{})
 	pulumi.RegisterOutputType(ProviderAssumeRoleWithOidcPtrOutput{})
 	pulumi.RegisterOutputType(ProviderEndpointOutput{})
@@ -5144,6 +5525,10 @@ func init() {
 	pulumi.RegisterOutputType(StarRocksInstanceObserverNodeGroupArrayOutput{})
 	pulumi.RegisterOutputType(StarRocksInstanceVswitchOutput{})
 	pulumi.RegisterOutputType(StarRocksInstanceVswitchArrayOutput{})
+	pulumi.RegisterOutputType(GetAppStreamingAppsAppOutput{})
+	pulumi.RegisterOutputType(GetAppStreamingAppsAppArrayOutput{})
+	pulumi.RegisterOutputType(GetAppStreamingAppsTimeoutsOutput{})
+	pulumi.RegisterOutputType(GetAppStreamingAppsTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetMscSubContactsContactOutput{})
 	pulumi.RegisterOutputType(GetMscSubContactsContactArrayOutput{})
 	pulumi.RegisterOutputType(GetMscSubSubscriptionsSubscriptionOutput{})

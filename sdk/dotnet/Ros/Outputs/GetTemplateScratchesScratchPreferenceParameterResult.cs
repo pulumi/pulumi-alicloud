@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetTemplateScratchesScratchPreferenceParameterResult
     {
         /// <summary>
-        /// Priority parameter key.
+        /// (String) Priority parameter key.
         /// </summary>
         public readonly string ParameterKey;
         /// <summary>
-        /// Priority parameter value.
+        /// (String) Priority parameter value.
         /// </summary>
         public readonly string ParameterValue;
 

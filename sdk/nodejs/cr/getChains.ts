@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
  *
- * > **NOTE:** Available in v1.161.0+.
+ * > **NOTE:** Available since v1.161.0.
  *
  * ## Example Usage
  *
@@ -53,9 +53,12 @@ export function getChains(args: GetChainsArgs, opts?: pulumi.InvokeOptions): Pro
  * A collection of arguments for invoking getChains.
  */
 export interface GetChainsArgs {
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: boolean;
     /**
-     * A list of Chain IDs.
+     * (Optional, List) A list of Chain IDs.
      */
     ids?: string[];
     /**
@@ -85,7 +88,7 @@ export interface GetChainsArgs {
  */
 export interface GetChainsResult {
     /**
-     * A list of Cr Chains. Each element contains the following attributes:
+     * A list of Cr Chains.
      */
     readonly chains: outputs.cr.GetChainsChain[];
     readonly enableDetails?: boolean;
@@ -94,16 +97,16 @@ export interface GetChainsResult {
      */
     readonly id: string;
     /**
-     * A list of Chain IDs.
+     * (Optional, List) A list of Chain IDs.
      */
     readonly ids: string[];
     /**
-     * The ID of CR Enterprise Edition instance.
+     * (String) The ID of CR Enterprise Edition instance.
      */
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of Chain names.
+     * (List) A list of Chain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -115,7 +118,7 @@ export interface GetChainsResult {
  *
  * For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
  *
- * > **NOTE:** Available in v1.161.0+.
+ * > **NOTE:** Available since v1.161.0.
  *
  * ## Example Usage
  *
@@ -157,9 +160,12 @@ export function getChainsOutput(args: GetChainsOutputArgs, opts?: pulumi.InvokeO
  * A collection of arguments for invoking getChains.
  */
 export interface GetChainsOutputArgs {
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
-     * A list of Chain IDs.
+     * (Optional, List) A list of Chain IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public partial class VpcFirewallControlPolicyOrder : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The unique identifier ID of the access control policy.\
+        /// The unique identifier ID of the access control policy.
         /// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         /// </summary>
         [Output("aclUuid")]
@@ -144,7 +144,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class VpcFirewallControlPolicyOrderArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The unique identifier ID of the access control policy.\
+        /// The unique identifier ID of the access control policy.
         /// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         /// </summary>
         [Input("aclUuid")]
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class VpcFirewallControlPolicyOrderState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The unique identifier ID of the access control policy.\
+        /// The unique identifier ID of the access control policy.
         /// When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
         /// </summary>
         [Input("aclUuid")]

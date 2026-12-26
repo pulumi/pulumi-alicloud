@@ -14,55 +14,55 @@ namespace Pulumi.AliCloud.Outputs
     public sealed class GetMscSubContactsContactResult
     {
         /// <summary>
-        /// UID.
+        /// (String) UID.
         /// </summary>
         public readonly string AccountUid;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string ContactId;
         /// <summary>
-        /// The User's Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
+        /// (String) The User's Contact Name.
         /// </summary>
         public readonly string ContactName;
         /// <summary>
-        /// The User's Contact Email Address.
+        /// (String) The User's Contact Email Address.
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// The ID of the Contact.
+        /// (String) The ID of the Contact.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates Whether the BGP Group Is the Account Itself.
+        /// (Bool) Indicates Whether the BGP Group Is the Account Itself.
         /// </summary>
         public readonly bool IsAccount;
         /// <summary>
-        /// Whether They Have Expired Or Not.
+        /// (Bool) Whether They Have Expired Or Not.
         /// </summary>
         public readonly bool IsObsolete;
         /// <summary>
-        /// Email Validation for.
+        /// (Bool) Email Validation for.
         /// </summary>
         public readonly bool IsVerifiedEmail;
         /// <summary>
-        /// If the Phone Verification.
+        /// (Bool) If the Phone Verification.
         /// </summary>
         public readonly bool IsVerifiedMobile;
         /// <summary>
-        /// Last Verification Email Transmission Time.
+        /// (String) Last Verification Email Transmission Time.
         /// </summary>
         public readonly string LastEmailVerificationTimeStamp;
         /// <summary>
-        /// The Pieces of Authentication SMS Sending Time.
+        /// (String) The Pieces of Authentication SMS Sending Time.
         /// </summary>
         public readonly string LastMobileVerificationTimeStamp;
         /// <summary>
-        /// The User's Telephone.
+        /// (String) The User's Telephone.
         /// </summary>
         public readonly string Mobile;
         /// <summary>
-        /// The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+        /// (String) The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
         /// </summary>
         public readonly string Position;
 

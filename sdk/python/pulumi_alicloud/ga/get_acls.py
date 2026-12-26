@@ -60,7 +60,7 @@ class GetAclsResult:
     @pulumi.getter(name="aclName")
     def acl_name(self) -> Optional[_builtins.str]:
         """
-        The name of the acl.
+        (String) The name of the acl.
         """
         return pulumi.get(self, "acl_name")
 
@@ -68,7 +68,7 @@ class GetAclsResult:
     @pulumi.getter
     def acls(self) -> Sequence['outputs.GetAclsAclResult']:
         """
-        A list of Ga Acls. Each element contains the following attributes:
+        A list of Ga Acls.
         """
         return pulumi.get(self, "acls")
 
@@ -99,7 +99,7 @@ class GetAclsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Acl names.
+        (List) A list of Acl names.
         """
         return pulumi.get(self, "names")
 
@@ -112,7 +112,7 @@ class GetAclsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

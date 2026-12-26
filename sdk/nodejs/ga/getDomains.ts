@@ -61,7 +61,7 @@ export interface GetDomainsArgs {
      */
     acceleratorId?: string;
     /**
-     * The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+     * The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      */
     domain?: string;
     /**
@@ -85,15 +85,15 @@ export interface GetDomainsArgs {
  */
 export interface GetDomainsResult {
     /**
-     * The ID of the global acceleration instance.
+     * (String) The ID of the global acceleration instance.
      */
     readonly acceleratorId?: string;
     /**
-     * The accelerated domain name to be added.
+     * (String) The accelerated domain name to be added.
      */
     readonly domain?: string;
     /**
-     * A list of Domain Entries. Each element contains the following attributes:
+     * A list of Domain Entries.
      */
     readonly domains: outputs.ga.GetDomainsDomain[];
     /**
@@ -105,7 +105,7 @@ export interface GetDomainsResult {
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     readonly status?: string;
 }
@@ -164,7 +164,7 @@ export interface GetDomainsOutputArgs {
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
-     * The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+     * The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      */
     domain?: pulumi.Input<string | undefined>;
     /**

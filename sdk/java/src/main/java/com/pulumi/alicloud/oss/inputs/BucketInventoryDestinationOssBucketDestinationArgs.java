@@ -47,14 +47,14 @@ public final class BucketInventoryDestinationOssBucketDestinationArgs extends co
     }
 
     /**
-     * The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+     * The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
      * 
      */
     @Import(name="encryption")
     private @Nullable Output<BucketInventoryDestinationOssBucketDestinationEncryptionArgs> encryption;
 
     /**
-     * @return The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+     * @return The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
      * 
      */
     public Optional<Output<BucketInventoryDestinationOssBucketDestinationEncryptionArgs>> encryption() {
@@ -170,7 +170,7 @@ public final class BucketInventoryDestinationOssBucketDestinationArgs extends co
         }
 
         /**
-         * @param encryption The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+         * @param encryption The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class BucketInventoryDestinationOssBucketDestinationArgs extends co
         }
 
         /**
-         * @param encryption The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+         * @param encryption The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
          * 
          * @return builder
          * 

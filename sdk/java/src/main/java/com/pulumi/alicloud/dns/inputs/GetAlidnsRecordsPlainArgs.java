@@ -108,14 +108,14 @@ public final class GetAlidnsRecordsPlainArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+     * ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
      * 
      */
     @Import(name="line")
     private @Nullable String line;
 
     /**
-     * @return ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+     * @return ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
      * 
      */
     public Optional<String> line() {
@@ -198,14 +198,14 @@ public final class GetAlidnsRecordsPlainArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * Record status. Valid values: `ENABLE` and `DISABLE`.
+     * Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return Record status. Valid values: `ENABLE` and `DISABLE`.
+     * @return Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
      * 
      */
     public Optional<String> status() {
@@ -213,14 +213,14 @@ public final class GetAlidnsRecordsPlainArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     @Import(name="type")
     private @Nullable String type;
 
     /**
-     * @return Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * @return Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     public Optional<String> type() {
@@ -389,7 +389,7 @@ public final class GetAlidnsRecordsPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param line ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+         * @param line ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class GetAlidnsRecordsPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param status Record status. Valid values: `ENABLE` and `DISABLE`.
+         * @param status Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class GetAlidnsRecordsPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param type Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+         * @param type Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
          * 
          * @return builder
          * 

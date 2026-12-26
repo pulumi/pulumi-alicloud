@@ -61,14 +61,14 @@ public final class Ipv6EgressRuleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The ID of the IPv6 EgressRule.
+     * (String) The ID of the IPv6 EgressRule.
      * 
      */
     @Import(name="ipv6EgressRuleId")
     private @Nullable Output<String> ipv6EgressRuleId;
 
     /**
-     * @return The ID of the IPv6 EgressRule.
+     * @return (String) The ID of the IPv6 EgressRule.
      * 
      */
     public Optional<Output<String>> ipv6EgressRuleId() {
@@ -106,14 +106,14 @@ public final class Ipv6EgressRuleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -214,7 +214,7 @@ public final class Ipv6EgressRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ipv6EgressRuleId The ID of the IPv6 EgressRule.
+         * @param ipv6EgressRuleId (String) The ID of the IPv6 EgressRule.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class Ipv6EgressRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ipv6EgressRuleId The ID of the IPv6 EgressRule.
+         * @param ipv6EgressRuleId (String) The ID of the IPv6 EgressRule.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class Ipv6EgressRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class Ipv6EgressRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBaselineStrategiesResult {
     /**
-     * @return The type of policy. Value:
+     * @return (String) The type of policy. Value:
      * * **common**: standard policy
      * * **custom**: custom policy
      * 
@@ -27,23 +27,27 @@ public final class GetBaselineStrategiesResult {
      */
     private String id;
     /**
-     * @return A list of Baseline Strategy IDs.
+     * @return (List) A list of Baseline Strategy IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Baseline Strategys.
+     * @return (List) A list of name of Baseline Strategies.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Baseline Strategy Entries.
+     * 
+     */
     private List<GetBaselineStrategiesStrategy> strategies;
     private @Nullable String strategyIds;
 
     private GetBaselineStrategiesResult() {}
     /**
-     * @return The type of policy. Value:
+     * @return (String) The type of policy. Value:
      * * **common**: standard policy
      * * **custom**: custom policy
      * 
@@ -59,7 +63,7 @@ public final class GetBaselineStrategiesResult {
         return this.id;
     }
     /**
-     * @return A list of Baseline Strategy IDs.
+     * @return (List) A list of Baseline Strategy IDs.
      * 
      */
     public List<String> ids() {
@@ -69,7 +73,7 @@ public final class GetBaselineStrategiesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Baseline Strategys.
+     * @return (List) A list of name of Baseline Strategies.
      * 
      */
     public List<String> names() {
@@ -78,6 +82,10 @@ public final class GetBaselineStrategiesResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Baseline Strategy Entries.
+     * 
+     */
     public List<GetBaselineStrategiesStrategy> strategies() {
         return this.strategies;
     }

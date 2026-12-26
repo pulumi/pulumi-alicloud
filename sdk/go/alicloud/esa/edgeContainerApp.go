@@ -77,11 +77,11 @@ import (
 type EdgeContainerApp struct {
 	pulumi.CustomResourceState
 
-	// The time when the application was created.
+	// (String) The time when the application was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
 	EdgeContainerAppName pulumi.StringOutput `pulumi:"edgeContainerAppName"`
-	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
 	HealthCheckFailTimes pulumi.IntPtrOutput `pulumi:"healthCheckFailTimes"`
 	// The health check type. By default, this parameter is left empty.
 	//
@@ -98,26 +98,26 @@ type EdgeContainerApp struct {
 	// - **http\_2xx** (default)
 	// - **http\_3xx**
 	HealthCheckMethod pulumi.StringOutput `pulumi:"healthCheckMethod"`
-	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
 	HealthCheckPort pulumi.IntOutput `pulumi:"healthCheckPort"`
 	// The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
 	HealthCheckSuccTimes pulumi.IntOutput `pulumi:"healthCheckSuccTimes"`
-	// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+	// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
 	HealthCheckTimeout pulumi.IntOutput `pulumi:"healthCheckTimeout"`
-	// The remarks. This parameter is empty by default.
+	// The health check type. Supported values:
 	HealthCheckType pulumi.StringOutput `pulumi:"healthCheckType"`
 	// The HTTP request method for health checks. Valid values:
 	//
 	// - `HEAD` (default): requests the headers of the resource.
 	// - `GET`: requests the specified resource and returns both the headers and entity body.
 	HealthCheckUri pulumi.StringOutput `pulumi:"healthCheckUri"`
-	// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+	// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
 	Remarks pulumi.StringPtrOutput `pulumi:"remarks"`
 	// The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
 	ServicePort pulumi.IntOutput `pulumi:"servicePort"`
-	// The status of the application.
+	// (String) The status of the application.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The server port. Valid values: 1 to 65535.
+	// The server port. Valid values: `1` to `65535`.
 	TargetPort pulumi.IntOutput `pulumi:"targetPort"`
 }
 
@@ -160,11 +160,11 @@ func GetEdgeContainerApp(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EdgeContainerApp resources.
 type edgeContainerAppState struct {
-	// The time when the application was created.
+	// (String) The time when the application was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
 	EdgeContainerAppName *string `pulumi:"edgeContainerAppName"`
-	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
 	HealthCheckFailTimes *int `pulumi:"healthCheckFailTimes"`
 	// The health check type. By default, this parameter is left empty.
 	//
@@ -181,35 +181,35 @@ type edgeContainerAppState struct {
 	// - **http\_2xx** (default)
 	// - **http\_3xx**
 	HealthCheckMethod *string `pulumi:"healthCheckMethod"`
-	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
 	HealthCheckPort *int `pulumi:"healthCheckPort"`
 	// The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
 	HealthCheckSuccTimes *int `pulumi:"healthCheckSuccTimes"`
-	// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+	// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
 	HealthCheckTimeout *int `pulumi:"healthCheckTimeout"`
-	// The remarks. This parameter is empty by default.
+	// The health check type. Supported values:
 	HealthCheckType *string `pulumi:"healthCheckType"`
 	// The HTTP request method for health checks. Valid values:
 	//
 	// - `HEAD` (default): requests the headers of the resource.
 	// - `GET`: requests the specified resource and returns both the headers and entity body.
 	HealthCheckUri *string `pulumi:"healthCheckUri"`
-	// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+	// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
 	Remarks *string `pulumi:"remarks"`
 	// The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
 	ServicePort *int `pulumi:"servicePort"`
-	// The status of the application.
+	// (String) The status of the application.
 	Status *string `pulumi:"status"`
-	// The server port. Valid values: 1 to 65535.
+	// The server port. Valid values: `1` to `65535`.
 	TargetPort *int `pulumi:"targetPort"`
 }
 
 type EdgeContainerAppState struct {
-	// The time when the application was created.
+	// (String) The time when the application was created.
 	CreateTime pulumi.StringPtrInput
 	// The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
 	EdgeContainerAppName pulumi.StringPtrInput
-	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
 	HealthCheckFailTimes pulumi.IntPtrInput
 	// The health check type. By default, this parameter is left empty.
 	//
@@ -226,26 +226,26 @@ type EdgeContainerAppState struct {
 	// - **http\_2xx** (default)
 	// - **http\_3xx**
 	HealthCheckMethod pulumi.StringPtrInput
-	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
 	HealthCheckPort pulumi.IntPtrInput
 	// The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
 	HealthCheckSuccTimes pulumi.IntPtrInput
-	// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+	// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
 	HealthCheckTimeout pulumi.IntPtrInput
-	// The remarks. This parameter is empty by default.
+	// The health check type. Supported values:
 	HealthCheckType pulumi.StringPtrInput
 	// The HTTP request method for health checks. Valid values:
 	//
 	// - `HEAD` (default): requests the headers of the resource.
 	// - `GET`: requests the specified resource and returns both the headers and entity body.
 	HealthCheckUri pulumi.StringPtrInput
-	// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+	// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
 	Remarks pulumi.StringPtrInput
 	// The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
 	ServicePort pulumi.IntPtrInput
-	// The status of the application.
+	// (String) The status of the application.
 	Status pulumi.StringPtrInput
-	// The server port. Valid values: 1 to 65535.
+	// The server port. Valid values: `1` to `65535`.
 	TargetPort pulumi.IntPtrInput
 }
 
@@ -262,7 +262,7 @@ func EdgeContainerAppExists(ctx *pulumi.Context,
 type edgeContainerAppArgs struct {
 	// The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
 	EdgeContainerAppName string `pulumi:"edgeContainerAppName"`
-	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
 	HealthCheckFailTimes *int `pulumi:"healthCheckFailTimes"`
 	// The health check type. By default, this parameter is left empty.
 	//
@@ -279,24 +279,24 @@ type edgeContainerAppArgs struct {
 	// - **http\_2xx** (default)
 	// - **http\_3xx**
 	HealthCheckMethod *string `pulumi:"healthCheckMethod"`
-	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
 	HealthCheckPort *int `pulumi:"healthCheckPort"`
 	// The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
 	HealthCheckSuccTimes *int `pulumi:"healthCheckSuccTimes"`
-	// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+	// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
 	HealthCheckTimeout *int `pulumi:"healthCheckTimeout"`
-	// The remarks. This parameter is empty by default.
+	// The health check type. Supported values:
 	HealthCheckType *string `pulumi:"healthCheckType"`
 	// The HTTP request method for health checks. Valid values:
 	//
 	// - `HEAD` (default): requests the headers of the resource.
 	// - `GET`: requests the specified resource and returns both the headers and entity body.
 	HealthCheckUri *string `pulumi:"healthCheckUri"`
-	// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+	// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
 	Remarks *string `pulumi:"remarks"`
 	// The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
 	ServicePort int `pulumi:"servicePort"`
-	// The server port. Valid values: 1 to 65535.
+	// The server port. Valid values: `1` to `65535`.
 	TargetPort int `pulumi:"targetPort"`
 }
 
@@ -304,7 +304,7 @@ type edgeContainerAppArgs struct {
 type EdgeContainerAppArgs struct {
 	// The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
 	EdgeContainerAppName pulumi.StringInput
-	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+	// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
 	HealthCheckFailTimes pulumi.IntPtrInput
 	// The health check type. By default, this parameter is left empty.
 	//
@@ -321,24 +321,24 @@ type EdgeContainerAppArgs struct {
 	// - **http\_2xx** (default)
 	// - **http\_3xx**
 	HealthCheckMethod pulumi.StringPtrInput
-	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+	// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
 	HealthCheckPort pulumi.IntPtrInput
 	// The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
 	HealthCheckSuccTimes pulumi.IntPtrInput
-	// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+	// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
 	HealthCheckTimeout pulumi.IntPtrInput
-	// The remarks. This parameter is empty by default.
+	// The health check type. Supported values:
 	HealthCheckType pulumi.StringPtrInput
 	// The HTTP request method for health checks. Valid values:
 	//
 	// - `HEAD` (default): requests the headers of the resource.
 	// - `GET`: requests the specified resource and returns both the headers and entity body.
 	HealthCheckUri pulumi.StringPtrInput
-	// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+	// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
 	Remarks pulumi.StringPtrInput
 	// The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
 	ServicePort pulumi.IntInput
-	// The server port. Valid values: 1 to 65535.
+	// The server port. Valid values: `1` to `65535`.
 	TargetPort pulumi.IntInput
 }
 
@@ -429,7 +429,7 @@ func (o EdgeContainerAppOutput) ToEdgeContainerAppOutputWithContext(ctx context.
 	return o
 }
 
-// The time when the application was created.
+// (String) The time when the application was created.
 func (o EdgeContainerAppOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -439,7 +439,7 @@ func (o EdgeContainerAppOutput) EdgeContainerAppName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.StringOutput { return v.EdgeContainerAppName }).(pulumi.StringOutput)
 }
 
-// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+// The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
 func (o EdgeContainerAppOutput) HealthCheckFailTimes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.IntPtrOutput { return v.HealthCheckFailTimes }).(pulumi.IntPtrOutput)
 }
@@ -471,7 +471,7 @@ func (o EdgeContainerAppOutput) HealthCheckMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.StringOutput { return v.HealthCheckMethod }).(pulumi.StringOutput)
 }
 
-// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+// The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
 func (o EdgeContainerAppOutput) HealthCheckPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.IntOutput { return v.HealthCheckPort }).(pulumi.IntOutput)
 }
@@ -481,12 +481,12 @@ func (o EdgeContainerAppOutput) HealthCheckSuccTimes() pulumi.IntOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.IntOutput { return v.HealthCheckSuccTimes }).(pulumi.IntOutput)
 }
 
-// The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+// The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
 func (o EdgeContainerAppOutput) HealthCheckTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.IntOutput { return v.HealthCheckTimeout }).(pulumi.IntOutput)
 }
 
-// The remarks. This parameter is empty by default.
+// The health check type. Supported values:
 func (o EdgeContainerAppOutput) HealthCheckType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.StringOutput { return v.HealthCheckType }).(pulumi.StringOutput)
 }
@@ -499,7 +499,7 @@ func (o EdgeContainerAppOutput) HealthCheckUri() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.StringOutput { return v.HealthCheckUri }).(pulumi.StringOutput)
 }
 
-// The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+// The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
 func (o EdgeContainerAppOutput) Remarks() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.StringPtrOutput { return v.Remarks }).(pulumi.StringPtrOutput)
 }
@@ -509,12 +509,12 @@ func (o EdgeContainerAppOutput) ServicePort() pulumi.IntOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.IntOutput { return v.ServicePort }).(pulumi.IntOutput)
 }
 
-// The status of the application.
+// (String) The status of the application.
 func (o EdgeContainerAppOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The server port. Valid values: 1 to 65535.
+// The server port. Valid values: `1` to `65535`.
 func (o EdgeContainerAppOutput) TargetPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *EdgeContainerApp) pulumi.IntOutput { return v.TargetPort }).(pulumi.IntOutput)
 }

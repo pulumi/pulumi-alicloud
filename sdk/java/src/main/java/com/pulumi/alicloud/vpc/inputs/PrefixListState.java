@@ -21,14 +21,14 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
     public static final PrefixListState Empty = new PrefixListState();
 
     /**
-     * The time when the prefix list was created.
+     * (String) The time when the prefix list was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the prefix list was created.
+     * @return (String) The time when the prefix list was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -36,14 +36,14 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * The CIDR address block list of the prefix list. See `entrys` below.
      * 
      */
     @Import(name="entrys")
     private @Nullable Output<List<PrefixListEntryArgs>> entrys;
 
     /**
-     * @return The CIDR address block list of the prefix list.See the following `Block Entrys`.
+     * @return The CIDR address block list of the prefix list. See `entrys` below.
      * 
      */
     public Optional<Output<List<PrefixListEntryArgs>>> entrys() {
@@ -51,14 +51,14 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      * 
      */
     @Import(name="ipVersion")
     private @Nullable Output<String> ipVersion;
 
     /**
-     * @return The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+     * @return The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
      * 
      */
     public Optional<Output<String>> ipVersion() {
@@ -111,14 +111,14 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the query Prefix List.
+     * (String) The instance ID of the prefix list.
      * 
      */
     @Import(name="prefixListId")
     private @Nullable Output<String> prefixListId;
 
     /**
-     * @return The ID of the query Prefix List.
+     * @return (String) The instance ID of the prefix list.
      * 
      */
     public Optional<Output<String>> prefixListId() {
@@ -156,14 +156,14 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+     * (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
      * 
      */
     @Import(name="shareType")
     private @Nullable Output<String> shareType;
 
     /**
-     * @return The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+     * @return (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
      * 
      */
     public Optional<Output<String>> shareType() {
@@ -171,14 +171,14 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource attribute fields that represent the status of the resource.
+     * (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Resource attribute fields that represent the status of the resource.
+     * @return (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -236,7 +236,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the prefix list was created.
+         * @param createTime (String) The time when the prefix list was created.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the prefix list was created.
+         * @param createTime (String) The time when the prefix list was created.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrys The CIDR address block list of the prefix list.See the following `Block Entrys`.
+         * @param entrys The CIDR address block list of the prefix list. See `entrys` below.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrys The CIDR address block list of the prefix list.See the following `Block Entrys`.
+         * @param entrys The CIDR address block list of the prefix list. See `entrys` below.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param entrys The CIDR address block list of the prefix list.See the following `Block Entrys`.
+         * @param entrys The CIDR address block list of the prefix list. See `entrys` below.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+         * @param ipVersion The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param prefixListId The ID of the query Prefix List.
+         * @param prefixListId (String) The instance ID of the prefix list.
          * 
          * @return builder
          * 
@@ -393,7 +393,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param prefixListId The ID of the query Prefix List.
+         * @param prefixListId (String) The instance ID of the prefix list.
          * 
          * @return builder
          * 
@@ -445,7 +445,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareType The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+         * @param shareType (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
          * 
          * @return builder
          * 
@@ -456,7 +456,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareType The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+         * @param shareType (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resource attribute fields that represent the status of the resource.
+         * @param status (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class PrefixListState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Resource attribute fields that represent the status of the resource.
+         * @param status (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
          * 
          * @return builder
          * 

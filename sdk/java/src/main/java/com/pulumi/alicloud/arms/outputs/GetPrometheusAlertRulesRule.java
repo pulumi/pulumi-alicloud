@@ -25,22 +25,22 @@ public final class GetPrometheusAlertRulesRule {
      */
     private String clusterId;
     /**
-     * @return The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
+     * @return (String) The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
      * 
      */
     private String dispatchRuleId;
     /**
-     * @return The duration of the alert.
+     * @return (String) The duration of the alert.
      * 
      */
     private String duration;
     /**
-     * @return The alert rule expression that follows the PromQL syntax..
+     * @return (String) The alert rule expression that follows the PromQL syntax..
      * 
      */
     private String expression;
     /**
-     * @return The ID of the Prometheus Alert Rule.
+     * @return (String) The ID of the Prometheus Alert Rule.
      * 
      */
     private String id;
@@ -50,22 +50,22 @@ public final class GetPrometheusAlertRulesRule {
      */
     private List<GetPrometheusAlertRulesRuleLabel> labels;
     /**
-     * @return The message of the alert notification.
+     * @return (String) The message of the alert notification.
      * 
      */
     private String message;
     /**
-     * @return The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+     * @return (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
      * 
      */
     private String notifyType;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String prometheusAlertRuleId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String prometheusAlertRuleName;
@@ -96,28 +96,28 @@ public final class GetPrometheusAlertRulesRule {
         return this.clusterId;
     }
     /**
-     * @return The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
+     * @return (String) The ID of the notification policy. This parameter is required when the `notifyType` parameter is set to `DISPATCH_RULE`.
      * 
      */
     public String dispatchRuleId() {
         return this.dispatchRuleId;
     }
     /**
-     * @return The duration of the alert.
+     * @return (String) The duration of the alert.
      * 
      */
     public String duration() {
         return this.duration;
     }
     /**
-     * @return The alert rule expression that follows the PromQL syntax..
+     * @return (String) The alert rule expression that follows the PromQL syntax..
      * 
      */
     public String expression() {
         return this.expression;
     }
     /**
-     * @return The ID of the Prometheus Alert Rule.
+     * @return (String) The ID of the Prometheus Alert Rule.
      * 
      */
     public String id() {
@@ -131,28 +131,28 @@ public final class GetPrometheusAlertRulesRule {
         return this.labels;
     }
     /**
-     * @return The message of the alert notification.
+     * @return (String) The message of the alert notification.
      * 
      */
     public String message() {
         return this.message;
     }
     /**
-     * @return The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
+     * @return (String) The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
      * 
      */
     public String notifyType() {
         return this.notifyType;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String prometheusAlertRuleId() {
         return this.prometheusAlertRuleId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String prometheusAlertRuleName() {

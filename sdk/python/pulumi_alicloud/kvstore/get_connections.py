@@ -45,7 +45,7 @@ class GetConnectionsResult:
     @pulumi.getter
     def connections(self) -> Sequence['outputs.GetConnectionsConnectionResult']:
         """
-        Public network details of the specified resource. contains the following attributes:
+        Public network details of the specified resource.
         """
         return pulumi.get(self, "connections")
 
@@ -61,7 +61,7 @@ class GetConnectionsResult:
     @pulumi.getter
     def ids(self) -> _builtins.str:
         """
-        A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
+        (List) A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
         """
         return pulumi.get(self, "ids")
 
@@ -89,7 +89,7 @@ def get_connections(ids: Optional[_builtins.str] = None,
     """
     This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
 
-    > **NOTE:** Available in v1.101.0+.
+    > **NOTE:** Available since v1.101.0.
 
     ## Example Usage
 
@@ -123,7 +123,7 @@ def get_connections_output(ids: pulumi.Input[Optional[_builtins.str]] = None,
     """
     This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
 
-    > **NOTE:** Available in v1.101.0+.
+    > **NOTE:** Available since v1.101.0.
 
     ## Example Usage
 

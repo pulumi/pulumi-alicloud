@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Iot.Outputs
     public sealed class GetDeviceGroupsGroupResult
     {
         /// <summary>
-        /// The Group CreateTime.
+        /// (String) The Group CreateTime.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The Group Number of activated devices.
+        /// (String) The Group Number of activated devices.
         /// </summary>
         public readonly string DeviceActive;
         /// <summary>
-        /// The Group Total number of devices.
+        /// (String) The Group Total number of devices.
         /// </summary>
         public readonly string DeviceCount;
         /// <summary>
-        /// The Group Number of online devices.
+        /// (String) The Group Number of online devices.
         /// </summary>
         public readonly string DeviceOnline;
         /// <summary>
-        /// The Error_Message of the device group.
+        /// (String) The `ErrorMessage` of the device group.
         /// </summary>
         public readonly string ErrorMessage;
         /// <summary>
-        /// The GroupDesc of the device group.
+        /// (String) The GroupDesc of the device group.
         /// </summary>
         public readonly string GroupDesc;
         /// <summary>
-        /// The GroupId of the device group.
+        /// (String) The GroupId of the device group.
         /// </summary>
         public readonly string GroupId;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.Iot.Outputs
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The ID of the device group.
+        /// (String) The ID of the device group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether the call is successful.
+        /// (Bool) Whether the call is successful.
         /// </summary>
         public readonly bool Success;
 

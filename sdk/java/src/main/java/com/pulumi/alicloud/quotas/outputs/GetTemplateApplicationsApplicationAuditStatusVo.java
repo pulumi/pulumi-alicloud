@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplateApplicationsApplicationAuditStatusVo {
     /**
-     * @return Approval document quantity.
+     * @return (Int) Approval document quantity.
      * 
      */
     private Integer count;
     /**
-     * @return The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+     * @return (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
      * 
      */
     private String status;
 
     private GetTemplateApplicationsApplicationAuditStatusVo() {}
     /**
-     * @return Approval document quantity.
+     * @return (Int) Approval document quantity.
      * 
      */
     public Integer count() {
         return this.count;
     }
     /**
-     * @return The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
+     * @return (String) The approval status of the quota promotion application. Value:-Disagree: reject.-Approve: approved.-Process: under review.-Cancel: Closed.
      * 
      */
     public String status() {

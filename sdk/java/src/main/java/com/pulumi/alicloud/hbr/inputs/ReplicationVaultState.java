@@ -31,14 +31,14 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The encryption type of the backup vault.
+     * The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      * 
      */
     @Import(name="encryptType")
     private @Nullable Output<String> encryptType;
 
     /**
-     * @return The encryption type of the backup vault.
+     * @return The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      * 
      */
     public Optional<Output<String>> encryptType() {
@@ -61,14 +61,14 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * RegionId
+     * (String) RegionId
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return RegionId
+     * @return (String) RegionId
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -106,14 +106,14 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the mirror backup vault.
+     * (String) The status of the mirror backup vault.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the mirror backup vault.
+     * @return (String) The status of the mirror backup vault.
      * 
      */
     public Optional<Output<String>> status() {
@@ -136,14 +136,20 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Backup Vault Storage Class
+     * The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     * 
+     * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      * 
      */
     @Import(name="vaultStorageClass")
     private @Nullable Output<String> vaultStorageClass;
 
     /**
-     * @return Backup Vault Storage Class
+     * @return The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     * 
+     * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      * 
      */
     public Optional<Output<String>> vaultStorageClass() {
@@ -204,7 +210,7 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param encryptType The encryption type of the backup vault.
+         * @param encryptType The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
          * 
          * @return builder
          * 
@@ -215,7 +221,7 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param encryptType The encryption type of the backup vault.
+         * @param encryptType The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
          * 
          * @return builder
          * 
@@ -246,7 +252,7 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId RegionId
+         * @param regionId (String) RegionId
          * 
          * @return builder
          * 
@@ -257,7 +263,7 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId RegionId
+         * @param regionId (String) RegionId
          * 
          * @return builder
          * 
@@ -309,7 +315,7 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the mirror backup vault.
+         * @param status (String) The status of the mirror backup vault.
          * 
          * @return builder
          * 
@@ -320,7 +326,7 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the mirror backup vault.
+         * @param status (String) The status of the mirror backup vault.
          * 
          * @return builder
          * 
@@ -351,7 +357,10 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param vaultStorageClass Backup Vault Storage Class
+         * @param vaultStorageClass The storage class of the backup vault. Supported values:
+         * - `STANDARD`: Standard storage.
+         * 
+         * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
          * 
          * @return builder
          * 
@@ -362,7 +371,10 @@ public final class ReplicationVaultState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param vaultStorageClass Backup Vault Storage Class
+         * @param vaultStorageClass The storage class of the backup vault. Supported values:
+         * - `STANDARD`: Standard storage.
+         * 
+         * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
          * 
          * @return builder
          * 

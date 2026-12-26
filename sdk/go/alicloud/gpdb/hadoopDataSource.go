@@ -275,20 +275,20 @@ import (
 type HadoopDataSource struct {
 	pulumi.CustomResourceState
 
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Data Source Description
 	DataSourceDescription pulumi.StringPtrOutput `pulumi:"dataSourceDescription"`
-	// The data source ID.
+	// (Int) The data source ID.
 	DataSourceId pulumi.IntOutput `pulumi:"dataSourceId"`
 	// Data Source Name
 	DataSourceName pulumi.StringPtrOutput `pulumi:"dataSourceName"`
 	// The type of the data source. Valid values:
 	//
-	// *   mysql
+	// * mysql
 	// - postgresql
 	//
-	// *   hdfs
+	// * hdfs
 	// - hive
 	DataSourceType pulumi.StringPtrOutput `pulumi:"dataSourceType"`
 	// The instance ID.
@@ -309,7 +309,7 @@ type HadoopDataSource struct {
 	HiveConf pulumi.StringPtrOutput `pulumi:"hiveConf"`
 	// The content of the Hadoop mapred-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
 	MapReduceConf pulumi.StringPtrOutput `pulumi:"mapReduceConf"`
-	// Data Source Status
+	// (String) Data Source Status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The string that specifies the content of the Hadoop yarn-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
 	YarnConf pulumi.StringPtrOutput `pulumi:"yarnConf"`
@@ -348,20 +348,20 @@ func GetHadoopDataSource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HadoopDataSource resources.
 type hadoopDataSourceState struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime *string `pulumi:"createTime"`
 	// Data Source Description
 	DataSourceDescription *string `pulumi:"dataSourceDescription"`
-	// The data source ID.
+	// (Int) The data source ID.
 	DataSourceId *int `pulumi:"dataSourceId"`
 	// Data Source Name
 	DataSourceName *string `pulumi:"dataSourceName"`
 	// The type of the data source. Valid values:
 	//
-	// *   mysql
+	// * mysql
 	// - postgresql
 	//
-	// *   hdfs
+	// * hdfs
 	// - hive
 	DataSourceType *string `pulumi:"dataSourceType"`
 	// The instance ID.
@@ -382,27 +382,27 @@ type hadoopDataSourceState struct {
 	HiveConf *string `pulumi:"hiveConf"`
 	// The content of the Hadoop mapred-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
 	MapReduceConf *string `pulumi:"mapReduceConf"`
-	// Data Source Status
+	// (String) Data Source Status
 	Status *string `pulumi:"status"`
 	// The string that specifies the content of the Hadoop yarn-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
 	YarnConf *string `pulumi:"yarnConf"`
 }
 
 type HadoopDataSourceState struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringPtrInput
 	// Data Source Description
 	DataSourceDescription pulumi.StringPtrInput
-	// The data source ID.
+	// (Int) The data source ID.
 	DataSourceId pulumi.IntPtrInput
 	// Data Source Name
 	DataSourceName pulumi.StringPtrInput
 	// The type of the data source. Valid values:
 	//
-	// *   mysql
+	// * mysql
 	// - postgresql
 	//
-	// *   hdfs
+	// * hdfs
 	// - hive
 	DataSourceType pulumi.StringPtrInput
 	// The instance ID.
@@ -423,7 +423,7 @@ type HadoopDataSourceState struct {
 	HiveConf pulumi.StringPtrInput
 	// The content of the Hadoop mapred-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
 	MapReduceConf pulumi.StringPtrInput
-	// Data Source Status
+	// (String) Data Source Status
 	Status pulumi.StringPtrInput
 	// The string that specifies the content of the Hadoop yarn-site.xml file. This parameter must be specified when DataSourceType is set to HDFS.
 	YarnConf pulumi.StringPtrInput
@@ -446,10 +446,10 @@ type hadoopDataSourceArgs struct {
 	DataSourceName *string `pulumi:"dataSourceName"`
 	// The type of the data source. Valid values:
 	//
-	// *   mysql
+	// * mysql
 	// - postgresql
 	//
-	// *   hdfs
+	// * hdfs
 	// - hive
 	DataSourceType *string `pulumi:"dataSourceType"`
 	// The instance ID.
@@ -482,10 +482,10 @@ type HadoopDataSourceArgs struct {
 	DataSourceName pulumi.StringPtrInput
 	// The type of the data source. Valid values:
 	//
-	// *   mysql
+	// * mysql
 	// - postgresql
 	//
-	// *   hdfs
+	// * hdfs
 	// - hive
 	DataSourceType pulumi.StringPtrInput
 	// The instance ID.
@@ -597,7 +597,7 @@ func (o HadoopDataSourceOutput) ToHadoopDataSourceOutputWithContext(ctx context.
 	return o
 }
 
-// Creation time
+// (String) Creation time
 func (o HadoopDataSourceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HadoopDataSource) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -607,7 +607,7 @@ func (o HadoopDataSourceOutput) DataSourceDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HadoopDataSource) pulumi.StringPtrOutput { return v.DataSourceDescription }).(pulumi.StringPtrOutput)
 }
 
-// The data source ID.
+// (Int) The data source ID.
 func (o HadoopDataSourceOutput) DataSourceId() pulumi.IntOutput {
 	return o.ApplyT(func(v *HadoopDataSource) pulumi.IntOutput { return v.DataSourceId }).(pulumi.IntOutput)
 }
@@ -619,10 +619,10 @@ func (o HadoopDataSourceOutput) DataSourceName() pulumi.StringPtrOutput {
 
 // The type of the data source. Valid values:
 //
-// *   mysql
+// * mysql
 // - postgresql
 //
-// *   hdfs
+// * hdfs
 // - hive
 func (o HadoopDataSourceOutput) DataSourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HadoopDataSource) pulumi.StringPtrOutput { return v.DataSourceType }).(pulumi.StringPtrOutput)
@@ -670,7 +670,7 @@ func (o HadoopDataSourceOutput) MapReduceConf() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HadoopDataSource) pulumi.StringPtrOutput { return v.MapReduceConf }).(pulumi.StringPtrOutput)
 }
 
-// Data Source Status
+// (String) Data Source Status
 func (o HadoopDataSourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HadoopDataSource) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

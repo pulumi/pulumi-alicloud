@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolManagement {
     /**
-     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
+     * @return (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
      * 
      */
     private Boolean autoRepair;
@@ -25,7 +25,7 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      */
     private GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy autoRepairPolicy;
     /**
-     * @return Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
+     * @return (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
      * 
      */
     private Boolean autoUpgrade;
@@ -35,7 +35,7 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      */
     private GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy autoUpgradePolicy;
     /**
-     * @return Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     private Boolean autoVulFix;
@@ -45,29 +45,29 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      */
     private GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy autoVulFixPolicy;
     /**
-     * @return Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
+     * @return (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
      * 
      */
     private Boolean enable;
     /**
-     * @return Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * @return (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     private Integer maxUnavailable;
     /**
-     * @return Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     private Integer surge;
     /**
-     * @return Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     private Integer surgePercentage;
 
     private GetKubernetesNodePoolsNodepoolManagement() {}
     /**
-     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
+     * @return (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
      * 
      */
     public Boolean autoRepair() {
@@ -81,7 +81,7 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
         return this.autoRepairPolicy;
     }
     /**
-     * @return Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
+     * @return (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
      * 
      */
     public Boolean autoUpgrade() {
@@ -95,7 +95,7 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
         return this.autoUpgradePolicy;
     }
     /**
-     * @return Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     public Boolean autoVulFix() {
@@ -109,28 +109,28 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
         return this.autoVulFixPolicy;
     }
     /**
-     * @return Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
+     * @return (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * @return (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     public Integer maxUnavailable() {
         return this.maxUnavailable;
     }
     /**
-     * @return Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     public Integer surge() {
         return this.surge;
     }
     /**
-     * @return Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     public Integer surgePercentage() {

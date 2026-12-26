@@ -34,11 +34,9 @@ class VbrHealthCheckArgs:
         :param pulumi.Input[_builtins.str] health_check_target_ip: The destination IP address of health checks.
         :param pulumi.Input[_builtins.str] vbr_instance_id: The ID of the VBR.
         :param pulumi.Input[_builtins.str] vbr_instance_region_id: The ID of the region to which the VBR belongs.
-               
-               ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
-        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         :param pulumi.Input[_builtins.str] health_check_source_ip: The source IP address of health checks.
-        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         :param pulumi.Input[_builtins.int] vbr_instance_owner_id: The ID of the account to which the VBR belongs.
         """
         pulumi.set(__self__, "cen_id", cen_id)
@@ -95,8 +93,6 @@ class VbrHealthCheckArgs:
     def vbr_instance_region_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the region to which the VBR belongs.
-
-        ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
         """
         return pulumi.get(self, "vbr_instance_region_id")
 
@@ -108,7 +104,7 @@ class VbrHealthCheckArgs:
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -132,7 +128,7 @@ class VbrHealthCheckArgs:
     @pulumi.getter(name="healthyThreshold")
     def healthy_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         """
         return pulumi.get(self, "healthy_threshold")
 
@@ -168,15 +164,13 @@ class _VbrHealthCheckState:
         Input properties used for looking up and filtering VbrHealthCheck resources.
 
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
-        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         :param pulumi.Input[_builtins.str] health_check_source_ip: The source IP address of health checks.
         :param pulumi.Input[_builtins.str] health_check_target_ip: The destination IP address of health checks.
-        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         :param pulumi.Input[_builtins.str] vbr_instance_id: The ID of the VBR.
         :param pulumi.Input[_builtins.int] vbr_instance_owner_id: The ID of the account to which the VBR belongs.
         :param pulumi.Input[_builtins.str] vbr_instance_region_id: The ID of the region to which the VBR belongs.
-               
-               ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
         """
         if cen_id is not None:
             pulumi.set(__self__, "cen_id", cen_id)
@@ -211,7 +205,7 @@ class _VbrHealthCheckState:
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -247,7 +241,7 @@ class _VbrHealthCheckState:
     @pulumi.getter(name="healthyThreshold")
     def healthy_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         """
         return pulumi.get(self, "healthy_threshold")
 
@@ -284,8 +278,6 @@ class _VbrHealthCheckState:
     def vbr_instance_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the region to which the VBR belongs.
-
-        ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
         """
         return pulumi.get(self, "vbr_instance_region_id")
 
@@ -377,15 +369,13 @@ class VbrHealthCheck(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
-        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         :param pulumi.Input[_builtins.str] health_check_source_ip: The source IP address of health checks.
         :param pulumi.Input[_builtins.str] health_check_target_ip: The destination IP address of health checks.
-        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         :param pulumi.Input[_builtins.str] vbr_instance_id: The ID of the VBR.
         :param pulumi.Input[_builtins.int] vbr_instance_owner_id: The ID of the account to which the VBR belongs.
         :param pulumi.Input[_builtins.str] vbr_instance_region_id: The ID of the region to which the VBR belongs.
-               
-               ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
         """
         ...
     @overload
@@ -532,15 +522,13 @@ class VbrHealthCheck(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the CEN instance.
-        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        :param pulumi.Input[_builtins.int] health_check_interval: Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         :param pulumi.Input[_builtins.str] health_check_source_ip: The source IP address of health checks.
         :param pulumi.Input[_builtins.str] health_check_target_ip: The destination IP address of health checks.
-        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        :param pulumi.Input[_builtins.int] healthy_threshold: Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         :param pulumi.Input[_builtins.str] vbr_instance_id: The ID of the VBR.
         :param pulumi.Input[_builtins.int] vbr_instance_owner_id: The ID of the account to which the VBR belongs.
         :param pulumi.Input[_builtins.str] vbr_instance_region_id: The ID of the region to which the VBR belongs.
-               
-               ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -590,7 +578,7 @@ class VbrHealthCheck(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+        Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -614,7 +602,7 @@ class VbrHealthCheck(pulumi.CustomResource):
     @pulumi.getter(name="healthyThreshold")
     def healthy_threshold(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+        Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
         """
         return pulumi.get(self, "healthy_threshold")
 
@@ -639,8 +627,6 @@ class VbrHealthCheck(pulumi.CustomResource):
     def vbr_instance_region_id(self) -> pulumi.Output[_builtins.str]:
         """
         The ID of the region to which the VBR belongs.
-
-        ->**NOTE:** The `cen.VbrHealthCheck` resource depends on the related `cen.InstanceAttachment` resource.
         """
         return pulumi.get(self, "vbr_instance_region_id")
 

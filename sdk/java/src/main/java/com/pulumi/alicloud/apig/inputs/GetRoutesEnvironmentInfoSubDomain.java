@@ -14,14 +14,14 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
     public static final GetRoutesEnvironmentInfoSubDomain Empty = new GetRoutesEnvironmentInfoSubDomain();
 
     /**
-     * The ID of the second-level domain name.
+     * (String) The ID of the second-level domain name.
      * 
      */
     @Import(name="domainId", required=true)
     private String domainId;
 
     /**
-     * @return The ID of the second-level domain name.
+     * @return (String) The ID of the second-level domain name.
      * 
      */
     public String domainId() {
@@ -29,14 +29,14 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
     }
 
     /**
-     * The parameter name.
+     * (String) The parameter name.
      * 
      */
     @Import(name="name", required=true)
     private String name;
 
     /**
-     * @return The parameter name.
+     * @return (String) The parameter name.
      * 
      */
     public String name() {
@@ -44,14 +44,14 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
     }
 
     /**
-     * The domain access type, such as Intranet or Internet.
+     * (String) The domain access type, such as Intranet or Internet.
      * 
      */
     @Import(name="networkType", required=true)
     private String networkType;
 
     /**
-     * @return The domain access type, such as Intranet or Internet.
+     * @return (String) The domain access type, such as Intranet or Internet.
      * 
      */
     public String networkType() {
@@ -59,14 +59,14 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
     }
 
     /**
-     * The domain protocol, such as HTTP or HTTPS.
+     * (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     @Import(name="protocol", required=true)
     private String protocol;
 
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     public String protocol() {
@@ -101,7 +101,7 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
         }
 
         /**
-         * @param domainId The ID of the second-level domain name.
+         * @param domainId (String) The ID of the second-level domain name.
          * 
          * @return builder
          * 
@@ -112,7 +112,7 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
         }
 
         /**
-         * @param name The parameter name.
+         * @param name (String) The parameter name.
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
         }
 
         /**
-         * @param networkType The domain access type, such as Intranet or Internet.
+         * @param networkType (String) The domain access type, such as Intranet or Internet.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class GetRoutesEnvironmentInfoSubDomain extends com.pulumi.resource
         }
 
         /**
-         * @param protocol The domain protocol, such as HTTP or HTTPS.
+         * @param protocol (String) The domain protocol, such as HTTP or HTTPS.
          * 
          * @return builder
          * 

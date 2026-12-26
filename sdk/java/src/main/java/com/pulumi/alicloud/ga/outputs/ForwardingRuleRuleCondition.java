@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
 public final class ForwardingRuleRuleCondition {
     /**
      * @return The configuration of the domain name. See `hostConfig` below.
+     * 
      * &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
      * 
      */
@@ -27,7 +28,9 @@ public final class ForwardingRuleRuleCondition {
      */
     private @Nullable ForwardingRuleRuleConditionPathConfig pathConfig;
     /**
-     * @return The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * @return The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
      * 
      */
     private String ruleConditionType;
@@ -40,6 +43,7 @@ public final class ForwardingRuleRuleCondition {
     private ForwardingRuleRuleCondition() {}
     /**
      * @return The configuration of the domain name. See `hostConfig` below.
+     * 
      * &gt; **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
      * 
      */
@@ -54,7 +58,9 @@ public final class ForwardingRuleRuleCondition {
         return Optional.ofNullable(this.pathConfig);
     }
     /**
-     * @return The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * @return The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+     * 
+     * &gt; **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
      * 
      */
     public String ruleConditionType() {

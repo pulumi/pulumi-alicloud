@@ -151,14 +151,14 @@ public class AutoSnapshotPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.copyEncryptionConfiguration);
     }
     /**
-     * (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+     * (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
@@ -196,14 +196,14 @@ public class AutoSnapshotPolicy extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * (Available since v1.236.0) The region ID of the automatic snapshot policy.
+     * (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.236.0) The region ID of the automatic snapshot policy.
+     * @return (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
      * 
      */
     public Output<String> regionId() {
@@ -254,14 +254,14 @@ public class AutoSnapshotPolicy extends com.pulumi.resources.CustomResource {
         return this.retentionDays;
     }
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the automatic snapshot policy.
+     * @return (String) The status of the automatic snapshot policy.
      * 
      */
     public Output<String> status() {

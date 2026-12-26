@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetHpcClustersCluster {
     /**
-     * @return The description of ECS Hpc Cluster.
+     * @return (String) The description of ECS Hpc Cluster.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Hpc Cluster.
+     * @return (String) The ID of the Hpc Cluster.
      * 
      */
     private String hpcClusterId;
     /**
-     * @return The ID of the Hpc Cluster.
+     * @return (String) The ID of the Hpc Cluster.
      * 
      */
     private String id;
     /**
-     * @return The name of ECS Hpc Cluster.
+     * @return (String) The name of ECS Hpc Cluster.
      * 
      */
     private String name;
 
     private GetHpcClustersCluster() {}
     /**
-     * @return The description of ECS Hpc Cluster.
+     * @return (String) The description of ECS Hpc Cluster.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Hpc Cluster.
+     * @return (String) The ID of the Hpc Cluster.
      * 
      */
     public String hpcClusterId() {
         return this.hpcClusterId;
     }
     /**
-     * @return The ID of the Hpc Cluster.
+     * @return (String) The ID of the Hpc Cluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of ECS Hpc Cluster.
+     * @return (String) The name of ECS Hpc Cluster.
      * 
      */
     public String name() {

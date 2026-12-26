@@ -25,31 +25,7 @@ import (
 //
 // # Basic Usage
 //
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
-//				SecurityGroupName: pulumi.String("terraform-example"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// # Basic Usage for VPC
+// Create a basic security group in its own VPC. The group uses the default internal connectivity policy.
 //
 // ```go
 // package main
@@ -84,6 +60,42 @@ import (
 //
 // ```
 //
+// # Isolate instances within a basic security group
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_default, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String("terraform-example"),
+//				CidrBlock: pulumi.String("172.16.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
+//				SecurityGroupName: pulumi.String("terraform-example"),
+//				VpcId:             _default.ID(),
+//				InnerAccessPolicy: pulumi.String("Drop"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Module Support
@@ -101,7 +113,7 @@ import (
 type SecurityGroup struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.239.0) The time when the security group was created.
+	// (String, Available since v1.239.0) The time when the security group was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the security group. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -109,20 +121,26 @@ type SecurityGroup struct {
 	//
 	// Deprecated: Field `innerAccess` has been deprecated from provider version 1.55.3. New field `innerAccessPolicy` instead.
 	InnerAccess pulumi.BoolOutput `pulumi:"innerAccess"`
-	// The internal access control policy of the security group. Valid values:
+	// The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
 	// - `Accept`: The internal interconnectivity policy.
 	// - `Drop`: The internal isolation policy.
+	//
+	// > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
 	InnerAccessPolicy pulumi.StringOutput `pulumi:"innerAccessPolicy"`
 	// Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+	// The ID of the resource group to which the security group belongs.
+	//
+	// > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\_), periods (.), and hyphens (-).
 	SecurityGroupName pulumi.StringOutput `pulumi:"securityGroupName"`
 	// The type of the security group. Default value: `normal`. Valid values:
 	SecurityGroupType pulumi.StringOutput `pulumi:"securityGroupType"`
+	// (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+	ServiceManaged pulumi.BoolOutput `pulumi:"serviceManaged"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The ID of the VPC in which you want to create the security group.
@@ -159,7 +177,7 @@ func GetSecurityGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SecurityGroup resources.
 type securityGroupState struct {
-	// (Available since v1.239.0) The time when the security group was created.
+	// (String, Available since v1.239.0) The time when the security group was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the security group. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
@@ -167,20 +185,26 @@ type securityGroupState struct {
 	//
 	// Deprecated: Field `innerAccess` has been deprecated from provider version 1.55.3. New field `innerAccessPolicy` instead.
 	InnerAccess *bool `pulumi:"innerAccess"`
-	// The internal access control policy of the security group. Valid values:
+	// The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
 	// - `Accept`: The internal interconnectivity policy.
 	// - `Drop`: The internal isolation policy.
+	//
+	// > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
 	InnerAccessPolicy *string `pulumi:"innerAccessPolicy"`
 	// Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	Name *string `pulumi:"name"`
-	// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+	// The ID of the resource group to which the security group belongs.
+	//
+	// > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\_), periods (.), and hyphens (-).
 	SecurityGroupName *string `pulumi:"securityGroupName"`
 	// The type of the security group. Default value: `normal`. Valid values:
 	SecurityGroupType *string `pulumi:"securityGroupType"`
+	// (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+	ServiceManaged *bool `pulumi:"serviceManaged"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The ID of the VPC in which you want to create the security group.
@@ -188,7 +212,7 @@ type securityGroupState struct {
 }
 
 type SecurityGroupState struct {
-	// (Available since v1.239.0) The time when the security group was created.
+	// (String, Available since v1.239.0) The time when the security group was created.
 	CreateTime pulumi.StringPtrInput
 	// The description of the security group. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
@@ -196,20 +220,26 @@ type SecurityGroupState struct {
 	//
 	// Deprecated: Field `innerAccess` has been deprecated from provider version 1.55.3. New field `innerAccessPolicy` instead.
 	InnerAccess pulumi.BoolPtrInput
-	// The internal access control policy of the security group. Valid values:
+	// The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
 	// - `Accept`: The internal interconnectivity policy.
 	// - `Drop`: The internal isolation policy.
+	//
+	// > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
 	InnerAccessPolicy pulumi.StringPtrInput
 	// Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	Name pulumi.StringPtrInput
-	// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+	// The ID of the resource group to which the security group belongs.
+	//
+	// > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
 	// The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\_), periods (.), and hyphens (-).
 	SecurityGroupName pulumi.StringPtrInput
 	// The type of the security group. Default value: `normal`. Valid values:
 	SecurityGroupType pulumi.StringPtrInput
+	// (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+	ServiceManaged pulumi.BoolPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The ID of the VPC in which you want to create the security group.
@@ -233,15 +263,19 @@ type securityGroupArgs struct {
 	//
 	// Deprecated: Field `innerAccess` has been deprecated from provider version 1.55.3. New field `innerAccessPolicy` instead.
 	InnerAccess *bool `pulumi:"innerAccess"`
-	// The internal access control policy of the security group. Valid values:
+	// The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
 	// - `Accept`: The internal interconnectivity policy.
 	// - `Drop`: The internal isolation policy.
+	//
+	// > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
 	InnerAccessPolicy *string `pulumi:"innerAccessPolicy"`
 	// Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	Name *string `pulumi:"name"`
-	// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+	// The ID of the resource group to which the security group belongs.
+	//
+	// > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\_), periods (.), and hyphens (-).
 	SecurityGroupName *string `pulumi:"securityGroupName"`
@@ -261,15 +295,19 @@ type SecurityGroupArgs struct {
 	//
 	// Deprecated: Field `innerAccess` has been deprecated from provider version 1.55.3. New field `innerAccessPolicy` instead.
 	InnerAccess pulumi.BoolPtrInput
-	// The internal access control policy of the security group. Valid values:
+	// The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
 	// - `Accept`: The internal interconnectivity policy.
 	// - `Drop`: The internal isolation policy.
+	//
+	// > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
 	InnerAccessPolicy pulumi.StringPtrInput
 	// Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.239.0. New field `securityGroupName` instead.
 	Name pulumi.StringPtrInput
-	// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+	// The ID of the resource group to which the security group belongs.
+	//
+	// > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
 	ResourceGroupId pulumi.StringPtrInput
 	// The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\_), periods (.), and hyphens (-).
 	SecurityGroupName pulumi.StringPtrInput
@@ -368,7 +406,7 @@ func (o SecurityGroupOutput) ToSecurityGroupOutputWithContext(ctx context.Contex
 	return o
 }
 
-// (Available since v1.239.0) The time when the security group was created.
+// (String, Available since v1.239.0) The time when the security group was created.
 func (o SecurityGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -385,9 +423,11 @@ func (o SecurityGroupOutput) InnerAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SecurityGroup) pulumi.BoolOutput { return v.InnerAccess }).(pulumi.BoolOutput)
 }
 
-// The internal access control policy of the security group. Valid values:
+// The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
 // - `Accept`: The internal interconnectivity policy.
 // - `Drop`: The internal isolation policy.
+//
+// > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
 func (o SecurityGroupOutput) InnerAccessPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroup) pulumi.StringOutput { return v.InnerAccessPolicy }).(pulumi.StringOutput)
 }
@@ -399,7 +439,9 @@ func (o SecurityGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+// The ID of the resource group to which the security group belongs.
+//
+// > **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
 func (o SecurityGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroup) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
@@ -412,6 +454,11 @@ func (o SecurityGroupOutput) SecurityGroupName() pulumi.StringOutput {
 // The type of the security group. Default value: `normal`. Valid values:
 func (o SecurityGroupOutput) SecurityGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityGroup) pulumi.StringOutput { return v.SecurityGroupType }).(pulumi.StringOutput)
+}
+
+// (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+func (o SecurityGroupOutput) ServiceManaged() pulumi.BoolOutput {
+	return o.ApplyT(func(v *SecurityGroup) pulumi.BoolOutput { return v.ServiceManaged }).(pulumi.BoolOutput)
 }
 
 // A mapping of tags to assign to the resource.

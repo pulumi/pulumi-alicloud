@@ -36,7 +36,7 @@ class ProvisionedProductArgs:
         :param pulumi.Input[_builtins.str] product_version_id: Product version ID.
         :param pulumi.Input[_builtins.str] provisioned_product_name: The name of the instance.The length is 1~128 characters.
         :param pulumi.Input[_builtins.str] stack_region_id: The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
-        :param pulumi.Input[Sequence[pulumi.Input['ProvisionedProductParameterArgs']]] parameters: Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        :param pulumi.Input[Sequence[pulumi.Input['ProvisionedProductParameterArgs']]] parameters: Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
         :param pulumi.Input[_builtins.str] portfolio_id: Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
         :param pulumi.Input[_builtins.str] provisioned_product_id: The ID of the instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -106,7 +106,7 @@ class ProvisionedProductArgs:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProvisionedProductParameterArgs']]]]:
         """
-        Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -179,27 +179,27 @@ class _ProvisionedProductState:
         """
         Input properties used for looking up and filtering ProvisionedProduct resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the product instance
-        :param pulumi.Input[_builtins.str] last_provisioning_task_id: The ID of the last instance operation task
-        :param pulumi.Input[_builtins.str] last_successful_provisioning_task_id: The ID of the last successful instance operation task
-        :param pulumi.Input[_builtins.str] last_task_id: The ID of the last task
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the product instance
+        :param pulumi.Input[_builtins.str] last_provisioning_task_id: (String) The ID of the last instance operation task
+        :param pulumi.Input[_builtins.str] last_successful_provisioning_task_id: (String) The ID of the last successful instance operation task
+        :param pulumi.Input[_builtins.str] last_task_id: (String) The ID of the last task
         :param pulumi.Input[Sequence[pulumi.Input['ProvisionedProductOutputArgs']]] outputs: The output value of the template.
-        :param pulumi.Input[_builtins.str] owner_principal_id: The RAM entity ID of the owner
-        :param pulumi.Input[_builtins.str] owner_principal_type: The RAM entity type of the owner
-        :param pulumi.Input[Sequence[pulumi.Input['ProvisionedProductParameterArgs']]] parameters: Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        :param pulumi.Input[_builtins.str] owner_principal_id: (String) The RAM entity ID of the owner
+        :param pulumi.Input[_builtins.str] owner_principal_type: (String) The RAM entity type of the owner
+        :param pulumi.Input[Sequence[pulumi.Input['ProvisionedProductParameterArgs']]] parameters: Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
         :param pulumi.Input[_builtins.str] portfolio_id: Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
         :param pulumi.Input[_builtins.str] product_id: Product ID.
-        :param pulumi.Input[_builtins.str] product_name: The name of the product
+        :param pulumi.Input[_builtins.str] product_name: (String) The name of the product
         :param pulumi.Input[_builtins.str] product_version_id: Product version ID.
-        :param pulumi.Input[_builtins.str] product_version_name: The name of the product version
-        :param pulumi.Input[_builtins.str] provisioned_product_arn: The ARN of the product instance
+        :param pulumi.Input[_builtins.str] product_version_name: (String) The name of the product version
+        :param pulumi.Input[_builtins.str] provisioned_product_arn: (String) The ARN of the product instance
         :param pulumi.Input[_builtins.str] provisioned_product_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] provisioned_product_name: The name of the instance.The length is 1~128 characters.
-        :param pulumi.Input[_builtins.str] provisioned_product_type: Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
-        :param pulumi.Input[_builtins.str] stack_id: The ID of the ROS stack
+        :param pulumi.Input[_builtins.str] provisioned_product_type: (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        :param pulumi.Input[_builtins.str] stack_id: (String) The ID of the ROS stack
         :param pulumi.Input[_builtins.str] stack_region_id: The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
-        :param pulumi.Input[_builtins.str] status: Instance status
-        :param pulumi.Input[_builtins.str] status_message: The status message of the product instance
+        :param pulumi.Input[_builtins.str] status: (String) Instance status
+        :param pulumi.Input[_builtins.str] status_message: (String) The status message of the product instance
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if create_time is not None:
@@ -251,7 +251,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the product instance
+        (String) The creation time of the product instance
         """
         return pulumi.get(self, "create_time")
 
@@ -263,7 +263,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="lastProvisioningTaskId")
     def last_provisioning_task_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the last instance operation task
+        (String) The ID of the last instance operation task
         """
         return pulumi.get(self, "last_provisioning_task_id")
 
@@ -275,7 +275,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="lastSuccessfulProvisioningTaskId")
     def last_successful_provisioning_task_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the last successful instance operation task
+        (String) The ID of the last successful instance operation task
         """
         return pulumi.get(self, "last_successful_provisioning_task_id")
 
@@ -287,7 +287,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="lastTaskId")
     def last_task_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the last task
+        (String) The ID of the last task
         """
         return pulumi.get(self, "last_task_id")
 
@@ -311,7 +311,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="ownerPrincipalId")
     def owner_principal_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The RAM entity ID of the owner
+        (String) The RAM entity ID of the owner
         """
         return pulumi.get(self, "owner_principal_id")
 
@@ -323,7 +323,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="ownerPrincipalType")
     def owner_principal_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The RAM entity type of the owner
+        (String) The RAM entity type of the owner
         """
         return pulumi.get(self, "owner_principal_type")
 
@@ -335,7 +335,7 @@ class _ProvisionedProductState:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProvisionedProductParameterArgs']]]]:
         """
-        Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -371,7 +371,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="productName")
     def product_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the product
+        (String) The name of the product
         """
         return pulumi.get(self, "product_name")
 
@@ -395,7 +395,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="productVersionName")
     def product_version_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the product version
+        (String) The name of the product version
         """
         return pulumi.get(self, "product_version_name")
 
@@ -407,7 +407,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="provisionedProductArn")
     def provisioned_product_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the product instance
+        (String) The ARN of the product instance
         """
         return pulumi.get(self, "provisioned_product_arn")
 
@@ -443,7 +443,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="provisionedProductType")
     def provisioned_product_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
         """
         return pulumi.get(self, "provisioned_product_type")
 
@@ -455,7 +455,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="stackId")
     def stack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the ROS stack
+        (String) The ID of the ROS stack
         """
         return pulumi.get(self, "stack_id")
 
@@ -479,7 +479,7 @@ class _ProvisionedProductState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance status
+        (String) Instance status
         """
         return pulumi.get(self, "status")
 
@@ -491,7 +491,7 @@ class _ProvisionedProductState:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status message of the product instance
+        (String) The status message of the product instance
         """
         return pulumi.get(self, "status_message")
 
@@ -545,7 +545,7 @@ class ProvisionedProduct(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-testAccServiceCatalogProvisionedProduct"
+            name = "tf-accServiceCatalogProvisionedProduct"
         default = alicloud.servicecatalog.ProvisionedProduct("default",
             provisioned_product_name=name,
             stack_region_id="cn-hangzhou",
@@ -574,7 +574,7 @@ class ProvisionedProduct(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ProvisionedProductParameterArgs', 'ProvisionedProductParameterArgsDict', 'outputs.ProvisionedProductParameter']]]] parameters: Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ProvisionedProductParameterArgs', 'ProvisionedProductParameterArgsDict', 'outputs.ProvisionedProductParameter']]]] parameters: Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
         :param pulumi.Input[_builtins.str] portfolio_id: Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
         :param pulumi.Input[_builtins.str] product_id: Product ID.
         :param pulumi.Input[_builtins.str] product_version_id: Product version ID.
@@ -607,7 +607,7 @@ class ProvisionedProduct(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-testAccServiceCatalogProvisionedProduct"
+            name = "tf-accServiceCatalogProvisionedProduct"
         default = alicloud.servicecatalog.ProvisionedProduct("default",
             provisioned_product_name=name,
             stack_region_id="cn-hangzhou",
@@ -735,27 +735,27 @@ class ProvisionedProduct(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the product instance
-        :param pulumi.Input[_builtins.str] last_provisioning_task_id: The ID of the last instance operation task
-        :param pulumi.Input[_builtins.str] last_successful_provisioning_task_id: The ID of the last successful instance operation task
-        :param pulumi.Input[_builtins.str] last_task_id: The ID of the last task
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the product instance
+        :param pulumi.Input[_builtins.str] last_provisioning_task_id: (String) The ID of the last instance operation task
+        :param pulumi.Input[_builtins.str] last_successful_provisioning_task_id: (String) The ID of the last successful instance operation task
+        :param pulumi.Input[_builtins.str] last_task_id: (String) The ID of the last task
         :param pulumi.Input[Sequence[pulumi.Input[Union['ProvisionedProductOutputArgs', 'ProvisionedProductOutputArgsDict', 'outputs.ProvisionedProductOutput']]]] outputs: The output value of the template.
-        :param pulumi.Input[_builtins.str] owner_principal_id: The RAM entity ID of the owner
-        :param pulumi.Input[_builtins.str] owner_principal_type: The RAM entity type of the owner
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ProvisionedProductParameterArgs', 'ProvisionedProductParameterArgsDict', 'outputs.ProvisionedProductParameter']]]] parameters: Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        :param pulumi.Input[_builtins.str] owner_principal_id: (String) The RAM entity ID of the owner
+        :param pulumi.Input[_builtins.str] owner_principal_type: (String) The RAM entity type of the owner
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ProvisionedProductParameterArgs', 'ProvisionedProductParameterArgsDict', 'outputs.ProvisionedProductParameter']]]] parameters: Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
         :param pulumi.Input[_builtins.str] portfolio_id: Product mix ID.> When there is a default Startup option, there is no need to fill in the portfolio. When there is no default Startup option, you must fill in the portfolio.
         :param pulumi.Input[_builtins.str] product_id: Product ID.
-        :param pulumi.Input[_builtins.str] product_name: The name of the product
+        :param pulumi.Input[_builtins.str] product_name: (String) The name of the product
         :param pulumi.Input[_builtins.str] product_version_id: Product version ID.
-        :param pulumi.Input[_builtins.str] product_version_name: The name of the product version
-        :param pulumi.Input[_builtins.str] provisioned_product_arn: The ARN of the product instance
+        :param pulumi.Input[_builtins.str] product_version_name: (String) The name of the product version
+        :param pulumi.Input[_builtins.str] provisioned_product_arn: (String) The ARN of the product instance
         :param pulumi.Input[_builtins.str] provisioned_product_id: The ID of the instance.
         :param pulumi.Input[_builtins.str] provisioned_product_name: The name of the instance.The length is 1~128 characters.
-        :param pulumi.Input[_builtins.str] provisioned_product_type: Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
-        :param pulumi.Input[_builtins.str] stack_id: The ID of the ROS stack
+        :param pulumi.Input[_builtins.str] provisioned_product_type: (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        :param pulumi.Input[_builtins.str] stack_id: (String) The ID of the ROS stack
         :param pulumi.Input[_builtins.str] stack_region_id: The ID of the region to which the resource stack of the Alibaba Cloud resource orchestration service (ROS) belongs.
-        :param pulumi.Input[_builtins.str] status: Instance status
-        :param pulumi.Input[_builtins.str] status_message: The status message of the product instance
+        :param pulumi.Input[_builtins.str] status: (String) Instance status
+        :param pulumi.Input[_builtins.str] status_message: (String) The status message of the product instance
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -840,7 +840,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the product instance
+        (String) The creation time of the product instance
         """
         return pulumi.get(self, "create_time")
 
@@ -848,7 +848,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="lastProvisioningTaskId")
     def last_provisioning_task_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the last instance operation task
+        (String) The ID of the last instance operation task
         """
         return pulumi.get(self, "last_provisioning_task_id")
 
@@ -856,7 +856,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="lastSuccessfulProvisioningTaskId")
     def last_successful_provisioning_task_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the last successful instance operation task
+        (String) The ID of the last successful instance operation task
         """
         return pulumi.get(self, "last_successful_provisioning_task_id")
 
@@ -864,7 +864,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="lastTaskId")
     def last_task_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the last task
+        (String) The ID of the last task
         """
         return pulumi.get(self, "last_task_id")
 
@@ -880,7 +880,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="ownerPrincipalId")
     def owner_principal_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The RAM entity ID of the owner
+        (String) The RAM entity ID of the owner
         """
         return pulumi.get(self, "owner_principal_id")
 
@@ -888,7 +888,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="ownerPrincipalType")
     def owner_principal_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The RAM entity type of the owner
+        (String) The RAM entity type of the owner
         """
         return pulumi.get(self, "owner_principal_type")
 
@@ -896,7 +896,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter
     def parameters(self) -> pulumi.Output[Optional[Sequence['outputs.ProvisionedProductParameter']]]:
         """
-        Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+        Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -920,7 +920,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="productName")
     def product_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the product
+        (String) The name of the product
         """
         return pulumi.get(self, "product_name")
 
@@ -936,7 +936,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="productVersionName")
     def product_version_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the product version
+        (String) The name of the product version
         """
         return pulumi.get(self, "product_version_name")
 
@@ -944,7 +944,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="provisionedProductArn")
     def provisioned_product_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the product instance
+        (String) The ARN of the product instance
         """
         return pulumi.get(self, "provisioned_product_arn")
 
@@ -968,7 +968,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="provisionedProductType")
     def provisioned_product_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+        (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
         """
         return pulumi.get(self, "provisioned_product_type")
 
@@ -976,7 +976,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="stackId")
     def stack_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the ROS stack
+        (String) The ID of the ROS stack
         """
         return pulumi.get(self, "stack_id")
 
@@ -992,7 +992,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance status
+        (String) Instance status
         """
         return pulumi.get(self, "status")
 
@@ -1000,7 +1000,7 @@ class ProvisionedProduct(pulumi.CustomResource):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Output[_builtins.str]:
         """
-        The status message of the product instance
+        (String) The status message of the product instance
         """
         return pulumi.get(self, "status_message")
 

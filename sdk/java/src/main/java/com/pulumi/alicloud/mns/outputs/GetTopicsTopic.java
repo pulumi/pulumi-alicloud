@@ -13,50 +13,50 @@ import java.util.Objects;
 @CustomType
 public final class GetTopicsTopic {
     /**
-     * @return The id of the topic. The value is set to `name`.
+     * @return (String) The id of the topic. The value is set to `name`.
      * 
      */
     private String id;
     /**
-     * @return Whether to enable logging.
+     * @return (Bool) Whether to enable logging.
      * 
      */
     private Boolean loggingEnabled;
     /**
-     * @return This indicates the maximum length, in bytes, of any message body sent to the topic.
+     * @return (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
      * 
      */
     private Integer maximumMessageSize;
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     private String name;
 
     private GetTopicsTopic() {}
     /**
-     * @return The id of the topic. The value is set to `name`.
+     * @return (String) The id of the topic. The value is set to `name`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to enable logging.
+     * @return (Bool) Whether to enable logging.
      * 
      */
     public Boolean loggingEnabled() {
         return this.loggingEnabled;
     }
     /**
-     * @return This indicates the maximum length, in bytes, of any message body sent to the topic.
+     * @return (Int) This indicates the maximum length, in bytes, of any message body sent to the topic.
      * 
      */
     public Integer maximumMessageSize() {
         return this.maximumMessageSize;
     }
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     public String name() {

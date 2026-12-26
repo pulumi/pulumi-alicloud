@@ -111,7 +111,7 @@ class ApiConstantParameter(dict):
                  value: _builtins.str,
                  description: Optional[_builtins.str] = None):
         """
-        :param _builtins.str in_: Constant parameter location; values: 'HEAD' and 'QUERY'.
+        :param _builtins.str in_: Constant parameter location; values: `HEAD` and `QUERY`.
         :param _builtins.str name: Constant parameter name.
         :param _builtins.str value: Constant parameter value.
         :param _builtins.str description: The description of Constant parameter.
@@ -126,7 +126,7 @@ class ApiConstantParameter(dict):
     @pulumi.getter(name="in")
     def in_(self) -> _builtins.str:
         """
-        Constant parameter location; values: 'HEAD' and 'QUERY'.
+        Constant parameter location; values: `HEAD` and `QUERY`.
         """
         return pulumi.get(self, "in_")
 
@@ -216,7 +216,7 @@ class ApiFcServiceConfig(dict):
         :param _builtins.str content_type_value: The value of the Content-Type header when `content_type_category` is `DEFAULT` or `CUSTOM`. This field is ignored when `content_type_category` is set to `CLIENT`.
         :param _builtins.str function_base_url: The base url of function compute service. Required if `function_type` is `HttpTrigger`.
         :param _builtins.str function_name: The function name of function compute service. Required if `function_type` is `FCEvent`.
-        :param _builtins.str function_type: The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+        :param _builtins.str function_type: The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
         :param _builtins.str function_version: The function compute version of function compute service. Supports values of `2.0`, `3.0`. Default value: `2.0`.
         :param _builtins.str method: The http method of function compute service. Required if `function_type` is `HttpTrigger`.
         :param _builtins.bool only_business_path: Whether to filter path in `function_base_url`. Optional if `function_type` is `HttpTrigger`.
@@ -313,7 +313,7 @@ class ApiFcServiceConfig(dict):
     @pulumi.getter(name="functionType")
     def function_type(self) -> Optional[_builtins.str]:
         """
-        The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+        The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
         """
         return pulumi.get(self, "function_type")
 
@@ -403,7 +403,7 @@ class ApiHttpServiceConfig(dict):
         :param _builtins.str path: The path of backend service.
         :param _builtins.int timeout: Backend service time-out time; unit: millisecond.
         :param _builtins.str aone_name: The name of aone.
-        :param _builtins.str content_type_category: The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        :param _builtins.str content_type_category: The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         :param _builtins.str content_type_value: The content type value of backend service.
         """
         pulumi.set(__self__, "address", address)
@@ -461,7 +461,7 @@ class ApiHttpServiceConfig(dict):
     @pulumi.getter(name="contentTypeCategory")
     def content_type_category(self) -> Optional[_builtins.str]:
         """
-        The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         """
         return pulumi.get(self, "content_type_category")
 
@@ -514,7 +514,7 @@ class ApiHttpVpcServiceConfig(dict):
         :param _builtins.str path: The path of backend service.
         :param _builtins.int timeout: Backend service time-out time. Unit: millisecond.
         :param _builtins.str aone_name: The name of aone.
-        :param _builtins.str content_type_category: The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        :param _builtins.str content_type_category: The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         :param _builtins.str content_type_value: The content type value of backend service.
         :param _builtins.str vpc_scheme: The vpc scheme of backend service which supports values of `HTTP` and `HTTPS`.
         """
@@ -575,7 +575,7 @@ class ApiHttpVpcServiceConfig(dict):
     @pulumi.getter(name="contentTypeCategory")
     def content_type_category(self) -> Optional[_builtins.str]:
         """
-        The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         """
         return pulumi.get(self, "content_type_category")
 
@@ -669,11 +669,11 @@ class ApiRequestConfig(dict):
                  protocol: _builtins.str,
                  body_format: Optional[_builtins.str] = None):
         """
-        :param _builtins.str method: The method of the api, including 'GET','POST','PUT' etc.
-        :param _builtins.str mode: The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+        :param _builtins.str method: The method of the api, including `GET`,`POST`,`PUT` etc.
+        :param _builtins.str mode: The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
         :param _builtins.str path: The request path of the api.
-        :param _builtins.str protocol: The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
-        :param _builtins.str body_format: The body format of the api, which support the values of 'STREAM' and 'FORM'.
+        :param _builtins.str protocol: The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
+        :param _builtins.str body_format: The body format of the api, which support the values of `STREAM` and `FORM`.
         """
         pulumi.set(__self__, "method", method)
         pulumi.set(__self__, "mode", mode)
@@ -686,7 +686,7 @@ class ApiRequestConfig(dict):
     @pulumi.getter
     def method(self) -> _builtins.str:
         """
-        The method of the api, including 'GET','POST','PUT' etc.
+        The method of the api, including `GET`,`POST`,`PUT` etc.
         """
         return pulumi.get(self, "method")
 
@@ -694,7 +694,7 @@ class ApiRequestConfig(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+        The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
         """
         return pulumi.get(self, "mode")
 
@@ -710,7 +710,7 @@ class ApiRequestConfig(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+        The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
         """
         return pulumi.get(self, "protocol")
 
@@ -718,7 +718,7 @@ class ApiRequestConfig(dict):
     @pulumi.getter(name="bodyFormat")
     def body_format(self) -> Optional[_builtins.str]:
         """
-        The body format of the api, which support the values of 'STREAM' and 'FORM'.
+        The body format of the api, which support the values of `STREAM` and `FORM`.
         """
         return pulumi.get(self, "body_format")
 
@@ -763,7 +763,7 @@ class ApiRequestParameter(dict):
         :param _builtins.str name: Request's parameter name.
         :param _builtins.str name_service: Backend service's parameter name.
         :param _builtins.str required: Parameter required or not; values: REQUIRED and OPTIONAL.
-        :param _builtins.str type: Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+        :param _builtins.str type: Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
         :param _builtins.str default_value: The default value of the parameter.
         :param _builtins.str description: The description of parameter.
         """
@@ -822,7 +822,7 @@ class ApiRequestParameter(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+        Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
         """
         return pulumi.get(self, "type")
 
@@ -869,7 +869,7 @@ class ApiSystemParameter(dict):
                  name: _builtins.str,
                  name_service: _builtins.str):
         """
-        :param _builtins.str in_: System parameter location; values: 'HEAD' and 'QUERY'.
+        :param _builtins.str in_: System parameter location; values: `HEAD` and `QUERY`.
         :param _builtins.str name: System parameter name which supports values including in [system parameter list](https://www.alibabacloud.com/help/doc-detail/43677.html).
         :param _builtins.str name_service: Backend service's parameter name.
         """
@@ -881,7 +881,7 @@ class ApiSystemParameter(dict):
     @pulumi.getter(name="in")
     def in_(self) -> _builtins.str:
         """
-        System parameter location; values: 'HEAD' and 'QUERY'.
+        System parameter location; values: `HEAD` and `QUERY`.
         """
         return pulumi.get(self, "in_")
 
@@ -1169,12 +1169,12 @@ class GetApisApiResult(dict):
                  region_id: _builtins.str):
         """
         :param _builtins.str api_id: The ID of the API.
-        :param _builtins.str description: The description of the API.
+        :param _builtins.str description: (String) The description of the API.
         :param _builtins.str group_id: The ID of the API group.
-        :param _builtins.str group_name: The name of the API group.
-        :param _builtins.str id: The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
-        :param _builtins.str name: The name of the API.
-        :param _builtins.str region_id: The region ID of the API.
+        :param _builtins.str group_name: (String) The name of the API group.
+        :param _builtins.str id: (String) The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
+        :param _builtins.str name: (String) The name of the API.
+        :param _builtins.str region_id: (String) The region ID of the API.
         """
         pulumi.set(__self__, "api_id", api_id)
         pulumi.set(__self__, "description", description)
@@ -1196,7 +1196,7 @@ class GetApisApiResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the API.
+        (String) The description of the API.
         """
         return pulumi.get(self, "description")
 
@@ -1212,7 +1212,7 @@ class GetApisApiResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The name of the API group.
+        (String) The name of the API group.
         """
         return pulumi.get(self, "group_name")
 
@@ -1220,7 +1220,7 @@ class GetApisApiResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
+        (String) The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1228,7 +1228,7 @@ class GetApisApiResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the API.
+        (String) The name of the API.
         """
         return pulumi.get(self, "name")
 
@@ -1236,7 +1236,7 @@ class GetApisApiResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the API.
+        (String) The region ID of the API.
         """
         return pulumi.get(self, "region_id")
 
@@ -1251,12 +1251,12 @@ class GetAppsAppResult(dict):
                  modified_time: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str app_code: App code.
-        :param _builtins.str created_time: Creation time (Greenwich mean time).
-        :param _builtins.str description: App description.
-        :param _builtins.int id: App ID, which is generated by the system and globally unique.
-        :param _builtins.str modified_time: Last modification time (Greenwich mean time).
-        :param _builtins.str name: App name.
+        :param _builtins.str app_code: (String) App code.
+        :param _builtins.str created_time: (String) Creation time (Greenwich mean time).
+        :param _builtins.str description: (String) App description.
+        :param _builtins.int id: (Int) App ID, which is generated by the system and globally unique.
+        :param _builtins.str modified_time: (String) Last modification time (Greenwich mean time).
+        :param _builtins.str name: (String) App name.
         """
         pulumi.set(__self__, "app_code", app_code)
         pulumi.set(__self__, "created_time", created_time)
@@ -1269,7 +1269,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="appCode")
     def app_code(self) -> _builtins.str:
         """
-        App code.
+        (String) App code.
         """
         return pulumi.get(self, "app_code")
 
@@ -1277,7 +1277,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        Creation time (Greenwich mean time).
+        (String) Creation time (Greenwich mean time).
         """
         return pulumi.get(self, "created_time")
 
@@ -1285,7 +1285,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        App description.
+        (String) App description.
         """
         return pulumi.get(self, "description")
 
@@ -1293,7 +1293,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.int:
         """
-        App ID, which is generated by the system and globally unique.
+        (Int) App ID, which is generated by the system and globally unique.
         """
         return pulumi.get(self, "id")
 
@@ -1301,7 +1301,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        Last modification time (Greenwich mean time).
+        (String) Last modification time (Greenwich mean time).
         """
         return pulumi.get(self, "modified_time")
 
@@ -1309,7 +1309,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        App name.
+        (String) App name.
         """
         return pulumi.get(self, "name")
 
@@ -1325,13 +1325,13 @@ class GetBackendsBackendResult(dict):
                  id: _builtins.str,
                  modified_time: _builtins.str):
         """
-        :param _builtins.str backend_id: The id of the Backend.
-        :param _builtins.str backend_name: The name of the Backend.
-        :param _builtins.str backend_type: The type of the Backend.
-        :param _builtins.str create_time: The created time of the Backend.
-        :param _builtins.str description: The description of the Backend.
-        :param _builtins.str id: The resource ID in terraform of Backend.
-        :param _builtins.str modified_time: The modified time of the Backend.
+        :param _builtins.str backend_id: (String) The id of the Backend.
+        :param _builtins.str backend_name: (String) The name of the Backend.
+        :param _builtins.str backend_type: (String) The type of the Backend.
+        :param _builtins.str create_time: (String) The created time of the Backend.
+        :param _builtins.str description: (String) The description of the Backend.
+        :param _builtins.str id: (String) The resource ID in terraform of Backend.
+        :param _builtins.str modified_time: (String) The modified time of the Backend.
         """
         pulumi.set(__self__, "backend_id", backend_id)
         pulumi.set(__self__, "backend_name", backend_name)
@@ -1345,7 +1345,7 @@ class GetBackendsBackendResult(dict):
     @pulumi.getter(name="backendId")
     def backend_id(self) -> _builtins.str:
         """
-        The id of the Backend.
+        (String) The id of the Backend.
         """
         return pulumi.get(self, "backend_id")
 
@@ -1353,7 +1353,7 @@ class GetBackendsBackendResult(dict):
     @pulumi.getter(name="backendName")
     def backend_name(self) -> _builtins.str:
         """
-        The name of the Backend.
+        (String) The name of the Backend.
         """
         return pulumi.get(self, "backend_name")
 
@@ -1361,7 +1361,7 @@ class GetBackendsBackendResult(dict):
     @pulumi.getter(name="backendType")
     def backend_type(self) -> _builtins.str:
         """
-        The type of the Backend.
+        (String) The type of the Backend.
         """
         return pulumi.get(self, "backend_type")
 
@@ -1369,7 +1369,7 @@ class GetBackendsBackendResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The created time of the Backend.
+        (String) The created time of the Backend.
         """
         return pulumi.get(self, "create_time")
 
@@ -1377,7 +1377,7 @@ class GetBackendsBackendResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Backend.
+        (String) The description of the Backend.
         """
         return pulumi.get(self, "description")
 
@@ -1385,7 +1385,7 @@ class GetBackendsBackendResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of Backend.
+        (String) The resource ID in terraform of Backend.
         """
         return pulumi.get(self, "id")
 
@@ -1393,7 +1393,7 @@ class GetBackendsBackendResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        The modified time of the Backend.
+        (String) The modified time of the Backend.
         """
         return pulumi.get(self, "modified_time")
 
@@ -1412,20 +1412,20 @@ class GetGroupsGroupResult(dict):
                  sub_domain: _builtins.str,
                  traffic_limit: _builtins.int):
         """
-        :param _builtins.str billing_status: Billing status.
+        :param _builtins.str billing_status: (String) Billing status.
                - NORMAL: The API group is normal.
                - LOCKED: Locked due to outstanding payment.
-        :param _builtins.str created_time: Creation time (Greenwich mean time).
-        :param _builtins.str description: API group description.
-        :param _builtins.str id: API group ID, which is generated by the system and globally unique.
-        :param _builtins.str illegal_status: Locking in invalid state.
+        :param _builtins.str created_time: (String) Creation time (Greenwich mean time).
+        :param _builtins.str description: (String) API group description.
+        :param _builtins.str id: (String) API group ID, which is generated by the system and globally unique.
+        :param _builtins.str illegal_status: (String) Locking in invalid state.
                - NORMAL: The API group is normal.
                - LOCKED: Locked due to illegality.
-        :param _builtins.str modified_time: Last modification time (Greenwich mean time).
-        :param _builtins.str name: API group name.
-        :param _builtins.str region_id: The ID of the region where the API group is located.
-        :param _builtins.str sub_domain: Second-level domain name automatically assigned to the API group.
-        :param _builtins.int traffic_limit: Upper QPS limit of the API group; default value: 500, which can be increased by submitting an application.
+        :param _builtins.str modified_time: (String) Last modification time (Greenwich mean time).
+        :param _builtins.str name: (String) API group name.
+        :param _builtins.str region_id: (String) The ID of the region where the API group is located.
+        :param _builtins.str sub_domain: (String) Second-level domain name automatically assigned to the API group.
+        :param _builtins.int traffic_limit: (Int) Upper QPS limit of the API group; default value: `500`, which can be increased by submitting an application.
         """
         pulumi.set(__self__, "billing_status", billing_status)
         pulumi.set(__self__, "created_time", created_time)
@@ -1442,7 +1442,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="billingStatus")
     def billing_status(self) -> _builtins.str:
         """
-        Billing status.
+        (String) Billing status.
         - NORMAL: The API group is normal.
         - LOCKED: Locked due to outstanding payment.
         """
@@ -1452,7 +1452,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        Creation time (Greenwich mean time).
+        (String) Creation time (Greenwich mean time).
         """
         return pulumi.get(self, "created_time")
 
@@ -1460,7 +1460,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        API group description.
+        (String) API group description.
         """
         return pulumi.get(self, "description")
 
@@ -1468,7 +1468,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        API group ID, which is generated by the system and globally unique.
+        (String) API group ID, which is generated by the system and globally unique.
         """
         return pulumi.get(self, "id")
 
@@ -1476,7 +1476,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="illegalStatus")
     def illegal_status(self) -> _builtins.str:
         """
-        Locking in invalid state.
+        (String) Locking in invalid state.
         - NORMAL: The API group is normal.
         - LOCKED: Locked due to illegality.
         """
@@ -1486,7 +1486,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        Last modification time (Greenwich mean time).
+        (String) Last modification time (Greenwich mean time).
         """
         return pulumi.get(self, "modified_time")
 
@@ -1494,7 +1494,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        API group name.
+        (String) API group name.
         """
         return pulumi.get(self, "name")
 
@@ -1502,7 +1502,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The ID of the region where the API group is located.
+        (String) The ID of the region where the API group is located.
         """
         return pulumi.get(self, "region_id")
 
@@ -1510,7 +1510,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="subDomain")
     def sub_domain(self) -> _builtins.str:
         """
-        Second-level domain name automatically assigned to the API group.
+        (String) Second-level domain name automatically assigned to the API group.
         """
         return pulumi.get(self, "sub_domain")
 
@@ -1518,7 +1518,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="trafficLimit")
     def traffic_limit(self) -> _builtins.int:
         """
-        Upper QPS limit of the API group; default value: 500, which can be increased by submitting an application.
+        (Int) Upper QPS limit of the API group; default value: `500`, which can be increased by submitting an application.
         """
         return pulumi.get(self, "traffic_limit")
 
@@ -1532,11 +1532,11 @@ class GetLogConfigsConfigResult(dict):
                  sls_log_store: _builtins.str,
                  sls_project: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Log Config.
-        :param _builtins.str log_type: The type the of log.
-        :param _builtins.str region_id: The region ID of the Log Config.
-        :param _builtins.str sls_log_store: The name of the Log Store.
-        :param _builtins.str sls_project: The name of the Project.
+        :param _builtins.str id: (String) The ID of the Log Config.
+        :param _builtins.str log_type: The type the of log. Valid values: `PROVIDER`.
+        :param _builtins.str region_id: (String) The region ID of the Log Config.
+        :param _builtins.str sls_log_store: (String) The name of the Log Store.
+        :param _builtins.str sls_project: (String) The name of the Project.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "log_type", log_type)
@@ -1548,7 +1548,7 @@ class GetLogConfigsConfigResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Log Config.
+        (String) The ID of the Log Config.
         """
         return pulumi.get(self, "id")
 
@@ -1556,7 +1556,7 @@ class GetLogConfigsConfigResult(dict):
     @pulumi.getter(name="logType")
     def log_type(self) -> _builtins.str:
         """
-        The type the of log.
+        The type the of log. Valid values: `PROVIDER`.
         """
         return pulumi.get(self, "log_type")
 
@@ -1564,7 +1564,7 @@ class GetLogConfigsConfigResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the Log Config.
+        (String) The region ID of the Log Config.
         """
         return pulumi.get(self, "region_id")
 
@@ -1572,7 +1572,7 @@ class GetLogConfigsConfigResult(dict):
     @pulumi.getter(name="slsLogStore")
     def sls_log_store(self) -> _builtins.str:
         """
-        The name of the Log Store.
+        (String) The name of the Log Store.
         """
         return pulumi.get(self, "sls_log_store")
 
@@ -1580,7 +1580,7 @@ class GetLogConfigsConfigResult(dict):
     @pulumi.getter(name="slsProject")
     def sls_project(self) -> _builtins.str:
         """
-        The name of the Project.
+        (String) The name of the Project.
         """
         return pulumi.get(self, "sls_project")
 
@@ -1598,15 +1598,15 @@ class GetModelsModelResult(dict):
                  modified_time: _builtins.str,
                  schema: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the model.
-        :param _builtins.str description: The description of the model.
+        :param _builtins.str create_time: (String) The creation time of the model.
+        :param _builtins.str description: (String) The description of the model.
         :param _builtins.str group_id: The ID of the api group.
-        :param _builtins.str id: The ID of the Api Gateway Model.
-        :param _builtins.str model_id: The id of the model.
+        :param _builtins.str id: (String) The ID of the Api Gateway Model.
+        :param _builtins.str model_id: (String) The id of the model.
         :param _builtins.str model_name: The name of the Model.
-        :param _builtins.str model_ref: The reference of the model.
-        :param _builtins.str modified_time: The modified time of the model.
-        :param _builtins.str schema: The schema of the model.
+        :param _builtins.str model_ref: (String) The reference of the model.
+        :param _builtins.str modified_time: (String) The modified time of the model.
+        :param _builtins.str schema: (String) The schema of the model.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1622,7 +1622,7 @@ class GetModelsModelResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the model.
+        (String) The creation time of the model.
         """
         return pulumi.get(self, "create_time")
 
@@ -1630,7 +1630,7 @@ class GetModelsModelResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the model.
+        (String) The description of the model.
         """
         return pulumi.get(self, "description")
 
@@ -1646,7 +1646,7 @@ class GetModelsModelResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Api Gateway Model.
+        (String) The ID of the Api Gateway Model.
         """
         return pulumi.get(self, "id")
 
@@ -1654,7 +1654,7 @@ class GetModelsModelResult(dict):
     @pulumi.getter(name="modelId")
     def model_id(self) -> _builtins.str:
         """
-        The id of the model.
+        (String) The id of the model.
         """
         return pulumi.get(self, "model_id")
 
@@ -1670,7 +1670,7 @@ class GetModelsModelResult(dict):
     @pulumi.getter(name="modelRef")
     def model_ref(self) -> _builtins.str:
         """
-        The reference of the model.
+        (String) The reference of the model.
         """
         return pulumi.get(self, "model_ref")
 
@@ -1678,7 +1678,7 @@ class GetModelsModelResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        The modified time of the model.
+        (String) The modified time of the model.
         """
         return pulumi.get(self, "modified_time")
 
@@ -1686,7 +1686,7 @@ class GetModelsModelResult(dict):
     @pulumi.getter
     def schema(self) -> _builtins.str:
         """
-        The schema of the model.
+        (String) The schema of the model.
         """
         return pulumi.get(self, "schema")
 
@@ -1704,15 +1704,15 @@ class GetPluginsPluginResult(dict):
                  plugin_type: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str create_time: The CreateTime of the resource.
-        :param _builtins.str description: The description of the plug-in, which cannot exceed 200 characters.
-        :param _builtins.str id: The ID of the Plugin.
-        :param _builtins.str modified_time: The ModifiedTime of the resource.
-        :param _builtins.str plugin_data: The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
-        :param _builtins.str plugin_id: The first ID of the resource.
-        :param _builtins.str plugin_name: The name of the plug-in that you want to create.
-        :param _builtins.str plugin_type: The type of the plug-in.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource.
+        :param _builtins.str create_time: (String) The CreateTime of the resource.
+        :param _builtins.str description: (String) The description of the plug-in, which cannot exceed 200 characters.
+        :param _builtins.str id: (String) The ID of the Plugin.
+        :param _builtins.str modified_time: (String) The ModifiedTime of the resource.
+        :param _builtins.str plugin_data: (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        :param _builtins.str plugin_id: (String) The first ID of the resource.
+        :param _builtins.str plugin_name: The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
+        :param _builtins.str plugin_type: The type of the plug-in. Valid values: `backendSignature`, `caching`, `cors`, `ipControl`, `jwtAuth`, `trafficControl`.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -1728,7 +1728,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the resource.
+        (String) The CreateTime of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1736,7 +1736,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the plug-in, which cannot exceed 200 characters.
+        (String) The description of the plug-in, which cannot exceed 200 characters.
         """
         return pulumi.get(self, "description")
 
@@ -1744,7 +1744,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Plugin.
+        (String) The ID of the Plugin.
         """
         return pulumi.get(self, "id")
 
@@ -1752,7 +1752,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="modifiedTime")
     def modified_time(self) -> _builtins.str:
         """
-        The ModifiedTime of the resource.
+        (String) The ModifiedTime of the resource.
         """
         return pulumi.get(self, "modified_time")
 
@@ -1760,7 +1760,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="pluginData")
     def plugin_data(self) -> _builtins.str:
         """
-        The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
         """
         return pulumi.get(self, "plugin_data")
 
@@ -1768,7 +1768,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="pluginId")
     def plugin_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "plugin_id")
 
@@ -1776,7 +1776,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="pluginName")
     def plugin_name(self) -> _builtins.str:
         """
-        The name of the plug-in that you want to create.
+        The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
         """
         return pulumi.get(self, "plugin_name")
 
@@ -1784,7 +1784,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="pluginType")
     def plugin_type(self) -> _builtins.str:
         """
-        The type of the plug-in.
+        The type of the plug-in. Valid values: `backendSignature`, `caching`, `cors`, `ipControl`, `jwtAuth`, `trafficControl`.
         """
         return pulumi.get(self, "plugin_type")
 
@@ -1792,7 +1792,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tag of the resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 

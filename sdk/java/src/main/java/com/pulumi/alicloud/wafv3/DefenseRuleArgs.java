@@ -55,7 +55,7 @@ public final class DefenseRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The WAF protection scenario to be created.
+     * The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      * 
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      * 
@@ -64,7 +64,7 @@ public final class DefenseRuleArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> defenseScene;
 
     /**
-     * @return The WAF protection scenario to be created.
+     * @return The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      * 
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      * 
@@ -248,7 +248,7 @@ public final class DefenseRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defenseScene The WAF protection scenario to be created.
+         * @param defenseScene The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
          * 
          * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
          * 
@@ -261,7 +261,7 @@ public final class DefenseRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defenseScene The WAF protection scenario to be created.
+         * @param defenseScene The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
          * 
          * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
          * 

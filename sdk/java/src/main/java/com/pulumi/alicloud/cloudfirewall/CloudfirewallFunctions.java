@@ -8,6 +8,8 @@ import com.pulumi.alicloud.cloudfirewall.inputs.GetAddressBooksArgs;
 import com.pulumi.alicloud.cloudfirewall.inputs.GetAddressBooksPlainArgs;
 import com.pulumi.alicloud.cloudfirewall.inputs.GetControlPoliciesArgs;
 import com.pulumi.alicloud.cloudfirewall.inputs.GetControlPoliciesPlainArgs;
+import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsPlainArgs;
 import com.pulumi.alicloud.cloudfirewall.inputs.GetInstanceMembersArgs;
 import com.pulumi.alicloud.cloudfirewall.inputs.GetInstanceMembersPlainArgs;
 import com.pulumi.alicloud.cloudfirewall.inputs.GetInstancesArgs;
@@ -26,6 +28,7 @@ import com.pulumi.alicloud.cloudfirewall.inputs.GetVpcFirewallsArgs;
 import com.pulumi.alicloud.cloudfirewall.inputs.GetVpcFirewallsPlainArgs;
 import com.pulumi.alicloud.cloudfirewall.outputs.GetAddressBooksResult;
 import com.pulumi.alicloud.cloudfirewall.outputs.GetControlPoliciesResult;
+import com.pulumi.alicloud.cloudfirewall.outputs.GetExplicitProxyConfigsResult;
 import com.pulumi.alicloud.cloudfirewall.outputs.GetInstanceMembersResult;
 import com.pulumi.alicloud.cloudfirewall.outputs.GetInstancesResult;
 import com.pulumi.alicloud.cloudfirewall.outputs.GetNatFirewallsResult;
@@ -676,7 +679,644 @@ public final class CloudfirewallFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cloudfirewall/getControlPolicies:getControlPolicies", TypeShape.of(GetControlPoliciesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://help.aliyun.com/document_detail/261237.html)
+     * This data source provides the Cloud Firewall Explicit Proxy Configs of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The header rewrite settings (`headerRewriteEnabled` and `headerRewriteRules`) are only returned by GetExplicitProxyConfig and are not part of the `configs` output of this data source.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfig;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfigArgs;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var default_ = new ExplicitProxyConfig("default", ExplicitProxyConfigArgs.builder()
+     *             .configName(name)
+     *             .defaultAction("DENY")
+     *             .description(name)
+     *             .build());
+     * 
+     *         final var ids = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigId1", ids.applyValue(_ids -> _ids.configs().get(0).configId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var nameRegex = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .nameRegex("^terraform-example")
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigNames", nameRegex.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetExplicitProxyConfigsResult> getExplicitProxyConfigs() {
+        return getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Cloud Firewall Explicit Proxy Configs of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The header rewrite settings (`headerRewriteEnabled` and `headerRewriteRules`) are only returned by GetExplicitProxyConfig and are not part of the `configs` output of this data source.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfig;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfigArgs;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var default_ = new ExplicitProxyConfig("default", ExplicitProxyConfigArgs.builder()
+     *             .configName(name)
+     *             .defaultAction("DENY")
+     *             .description(name)
+     *             .build());
+     * 
+     *         final var ids = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigId1", ids.applyValue(_ids -> _ids.configs().get(0).configId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var nameRegex = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .nameRegex("^terraform-example")
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigNames", nameRegex.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetExplicitProxyConfigsResult> getExplicitProxyConfigsPlain() {
+        return getExplicitProxyConfigsPlain(GetExplicitProxyConfigsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Cloud Firewall Explicit Proxy Configs of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The header rewrite settings (`headerRewriteEnabled` and `headerRewriteRules`) are only returned by GetExplicitProxyConfig and are not part of the `configs` output of this data source.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfig;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfigArgs;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var default_ = new ExplicitProxyConfig("default", ExplicitProxyConfigArgs.builder()
+     *             .configName(name)
+     *             .defaultAction("DENY")
+     *             .description(name)
+     *             .build());
+     * 
+     *         final var ids = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigId1", ids.applyValue(_ids -> _ids.configs().get(0).configId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var nameRegex = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .nameRegex("^terraform-example")
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigNames", nameRegex.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetExplicitProxyConfigsResult> getExplicitProxyConfigs(GetExplicitProxyConfigsArgs args) {
+        return getExplicitProxyConfigs(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Cloud Firewall Explicit Proxy Configs of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The header rewrite settings (`headerRewriteEnabled` and `headerRewriteRules`) are only returned by GetExplicitProxyConfig and are not part of the `configs` output of this data source.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfig;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfigArgs;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var default_ = new ExplicitProxyConfig("default", ExplicitProxyConfigArgs.builder()
+     *             .configName(name)
+     *             .defaultAction("DENY")
+     *             .description(name)
+     *             .build());
+     * 
+     *         final var ids = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigId1", ids.applyValue(_ids -> _ids.configs().get(0).configId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var nameRegex = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .nameRegex("^terraform-example")
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigNames", nameRegex.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetExplicitProxyConfigsResult> getExplicitProxyConfigsPlain(GetExplicitProxyConfigsPlainArgs args) {
+        return getExplicitProxyConfigsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Cloud Firewall Explicit Proxy Configs of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The header rewrite settings (`headerRewriteEnabled` and `headerRewriteRules`) are only returned by GetExplicitProxyConfig and are not part of the `configs` output of this data source.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfig;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfigArgs;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var default_ = new ExplicitProxyConfig("default", ExplicitProxyConfigArgs.builder()
+     *             .configName(name)
+     *             .defaultAction("DENY")
+     *             .description(name)
+     *             .build());
+     * 
+     *         final var ids = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigId1", ids.applyValue(_ids -> _ids.configs().get(0).configId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var nameRegex = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .nameRegex("^terraform-example")
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigNames", nameRegex.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetExplicitProxyConfigsResult> getExplicitProxyConfigs(GetExplicitProxyConfigsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cloudfirewall/getExplicitProxyConfigs:getExplicitProxyConfigs", TypeShape.of(GetExplicitProxyConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Cloud Firewall Explicit Proxy Configs of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The header rewrite settings (`headerRewriteEnabled` and `headerRewriteRules`) are only returned by GetExplicitProxyConfig and are not part of the `configs` output of this data source.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfig;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfigArgs;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var default_ = new ExplicitProxyConfig("default", ExplicitProxyConfigArgs.builder()
+     *             .configName(name)
+     *             .defaultAction("DENY")
+     *             .description(name)
+     *             .build());
+     * 
+     *         final var ids = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigId1", ids.applyValue(_ids -> _ids.configs().get(0).configId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var nameRegex = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .nameRegex("^terraform-example")
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigNames", nameRegex.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetExplicitProxyConfigsResult> getExplicitProxyConfigs(GetExplicitProxyConfigsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:cloudfirewall/getExplicitProxyConfigs:getExplicitProxyConfigs", TypeShape.of(GetExplicitProxyConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Cloud Firewall Explicit Proxy Configs of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.6.0.
+     * 
+     * &gt; **NOTE:** The header rewrite settings (`headerRewriteEnabled` and `headerRewriteRules`) are only returned by GetExplicitProxyConfig and are not part of the `configs` output of this data source.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfig;
+     * import com.pulumi.alicloud.cloudfirewall.ExplicitProxyConfigArgs;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var name = config.get("name").orElse("terraform-example");
+     *         var default_ = new ExplicitProxyConfig("default", ExplicitProxyConfigArgs.builder()
+     *             .configName(name)
+     *             .defaultAction("DENY")
+     *             .description(name)
+     *             .build());
+     * 
+     *         final var ids = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .ids(default_.id())
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigId1", ids.applyValue(_ids -> _ids.configs().get(0).configId()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by name regex
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.cloudfirewall.CloudfirewallFunctions;
+     * import com.pulumi.alicloud.cloudfirewall.inputs.GetExplicitProxyConfigsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var nameRegex = CloudfirewallFunctions.getExplicitProxyConfigs(GetExplicitProxyConfigsArgs.builder()
+     *             .nameRegex("^terraform-example")
+     *             .build());
+     * 
+     *         ctx.export("cloudFirewallExplicitProxyConfigNames", nameRegex.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetExplicitProxyConfigsResult> getExplicitProxyConfigsPlain(GetExplicitProxyConfigsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:cloudfirewall/getExplicitProxyConfigs:getExplicitProxyConfigs", TypeShape.of(GetExplicitProxyConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://www.alibabacloud.com/help/doc-detail/261237.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -719,7 +1359,7 @@ public final class CloudfirewallFunctions {
         return getInstanceMembers(GetInstanceMembersArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://help.aliyun.com/document_detail/261237.html)
+     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://www.alibabacloud.com/help/doc-detail/261237.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -762,7 +1402,7 @@ public final class CloudfirewallFunctions {
         return getInstanceMembersPlain(GetInstanceMembersPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://help.aliyun.com/document_detail/261237.html)
+     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://www.alibabacloud.com/help/doc-detail/261237.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -805,7 +1445,7 @@ public final class CloudfirewallFunctions {
         return getInstanceMembers(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://help.aliyun.com/document_detail/261237.html)
+     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://www.alibabacloud.com/help/doc-detail/261237.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -848,7 +1488,7 @@ public final class CloudfirewallFunctions {
         return getInstanceMembersPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://help.aliyun.com/document_detail/261237.html)
+     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://www.alibabacloud.com/help/doc-detail/261237.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -891,7 +1531,7 @@ public final class CloudfirewallFunctions {
         return Deployment.getInstance().invoke("alicloud:cloudfirewall/getInstanceMembers:getInstanceMembers", TypeShape.of(GetInstanceMembersResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://help.aliyun.com/document_detail/261237.html)
+     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://www.alibabacloud.com/help/doc-detail/261237.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -934,7 +1574,7 @@ public final class CloudfirewallFunctions {
         return Deployment.getInstance().invoke("alicloud:cloudfirewall/getInstanceMembers:getInstanceMembers", TypeShape.of(GetInstanceMembersResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://help.aliyun.com/document_detail/261237.html)
+     * This data source provides Cloud Firewall Instance Member available to the user.[What is Instance Member](https://www.alibabacloud.com/help/doc-detail/261237.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -3698,7 +4338,7 @@ public final class CloudfirewallFunctions {
      *             .cenId("cen-cjok7uyb5w2b27573v")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCloudFirewallVpcFirewallCenExampleId", default_.cens()[0].id());
@@ -3745,7 +4385,7 @@ public final class CloudfirewallFunctions {
      *             .cenId("cen-cjok7uyb5w2b27573v")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCloudFirewallVpcFirewallCenExampleId", default_.cens()[0].id());
@@ -3792,7 +4432,7 @@ public final class CloudfirewallFunctions {
      *             .cenId("cen-cjok7uyb5w2b27573v")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCloudFirewallVpcFirewallCenExampleId", default_.cens()[0].id());
@@ -3839,7 +4479,7 @@ public final class CloudfirewallFunctions {
      *             .cenId("cen-cjok7uyb5w2b27573v")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCloudFirewallVpcFirewallCenExampleId", default_.cens()[0].id());
@@ -3886,7 +4526,7 @@ public final class CloudfirewallFunctions {
      *             .cenId("cen-cjok7uyb5w2b27573v")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCloudFirewallVpcFirewallCenExampleId", default_.cens()[0].id());
@@ -3933,7 +4573,7 @@ public final class CloudfirewallFunctions {
      *             .cenId("cen-cjok7uyb5w2b27573v")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCloudFirewallVpcFirewallCenExampleId", default_.cens()[0].id());
@@ -3980,7 +4620,7 @@ public final class CloudfirewallFunctions {
      *             .cenId("cen-cjok7uyb5w2b27573v")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCloudFirewallVpcFirewallCenExampleId", default_.cens()[0].id());
@@ -4234,7 +4874,7 @@ public final class CloudfirewallFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:cloudfirewall/getVpcFirewallControlPolicies:getVpcFirewallControlPolicies", TypeShape.of(GetVpcFirewallControlPoliciesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -4266,7 +4906,7 @@ public final class CloudfirewallFunctions {
      *             .ids("id-example")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCfwVpcFirewallExampleId", default_.firewalls()[0].id());
@@ -4280,7 +4920,7 @@ public final class CloudfirewallFunctions {
         return getVpcFirewalls(GetVpcFirewallsArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -4312,7 +4952,7 @@ public final class CloudfirewallFunctions {
      *             .ids("id-example")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCfwVpcFirewallExampleId", default_.firewalls()[0].id());
@@ -4326,7 +4966,7 @@ public final class CloudfirewallFunctions {
         return getVpcFirewallsPlain(GetVpcFirewallsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -4358,7 +4998,7 @@ public final class CloudfirewallFunctions {
      *             .ids("id-example")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCfwVpcFirewallExampleId", default_.firewalls()[0].id());
@@ -4372,7 +5012,7 @@ public final class CloudfirewallFunctions {
         return getVpcFirewalls(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -4404,7 +5044,7 @@ public final class CloudfirewallFunctions {
      *             .ids("id-example")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCfwVpcFirewallExampleId", default_.firewalls()[0].id());
@@ -4418,7 +5058,7 @@ public final class CloudfirewallFunctions {
         return getVpcFirewallsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -4450,7 +5090,7 @@ public final class CloudfirewallFunctions {
      *             .ids("id-example")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCfwVpcFirewallExampleId", default_.firewalls()[0].id());
@@ -4464,7 +5104,7 @@ public final class CloudfirewallFunctions {
         return Deployment.getInstance().invoke("alicloud:cloudfirewall/getVpcFirewalls:getVpcFirewalls", TypeShape.of(GetVpcFirewallsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -4496,7 +5136,7 @@ public final class CloudfirewallFunctions {
      *             .ids("id-example")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCfwVpcFirewallExampleId", default_.firewalls()[0].id());
@@ -4510,7 +5150,7 @@ public final class CloudfirewallFunctions {
         return Deployment.getInstance().invoke("alicloud:cloudfirewall/getVpcFirewalls:getVpcFirewalls", TypeShape.of(GetVpcFirewallsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://help.aliyun.com/document_detail/342932.html)
+     * This data source provides Cloud Firewall Vpc Firewall available to the user.[What is Vpc Firewall](https://www.alibabacloud.com/help/doc-detail/342932.htm)
      * 
      * &gt; **NOTE:** Available since v1.194.0.
      * 
@@ -4542,7 +5182,7 @@ public final class CloudfirewallFunctions {
      *             .ids("id-example")
      *             .memberUid("1415189284827022")
      *             .status("closed")
-     *             .vpcFirewallName("tf-test")
+     *             .vpcFirewallName("tf-example")
      *             .build());
      * 
      *         ctx.export("alicloudCfwVpcFirewallExampleId", default_.firewalls()[0].id());

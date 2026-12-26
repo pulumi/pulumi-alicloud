@@ -18,7 +18,7 @@ public final class GetListenersListenerDefaultAction {
      */
     private List<GetListenersListenerDefaultActionForwardGroupConfig> forwardGroupConfigs;
     /**
-     * @return Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
+     * @return (String) Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
      * 
      */
     private String type;
@@ -32,7 +32,7 @@ public final class GetListenersListenerDefaultAction {
         return this.forwardGroupConfigs;
     }
     /**
-     * @return Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
+     * @return (String) Action Type. The value is set to ForwardGroup. It indicates that requests are forwarded to multiple vServer groups.
      * 
      */
     public String type() {

@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Gpdb
     public partial class StreamingDataService : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Create time
+        /// (String) Create time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> ServiceDescription { get; private set; } = null!;
 
         /// <summary>
-        /// Service ID
+        /// (String) Service ID
         /// </summary>
         [Output("serviceId")]
         public Output<string> ServiceId { get; private set; } = null!;
@@ -122,13 +122,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> ServiceName { get; private set; } = null!;
 
         /// <summary>
-        /// Resource Specifications
+        /// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         /// </summary>
         [Output("serviceSpec")]
         public Output<string> ServiceSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string> ServiceName { get; set; } = null!;
 
         /// <summary>
-        /// Resource Specifications
+        /// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         /// </summary>
         [Input("serviceSpec", required: true)]
         public Input<string> ServiceSpec { get; set; } = null!;
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class StreamingDataServiceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Create time
+        /// (String) Create time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? ServiceDescription { get; set; }
 
         /// <summary>
-        /// Service ID
+        /// (String) Service ID
         /// </summary>
         [Input("serviceId")]
         public Input<string>? ServiceId { get; set; }
@@ -242,13 +242,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? ServiceName { get; set; }
 
         /// <summary>
-        /// Resource Specifications
+        /// The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
         /// </summary>
         [Input("serviceSpec")]
         public Input<string>? ServiceSpec { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

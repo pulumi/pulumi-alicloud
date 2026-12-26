@@ -18,14 +18,14 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
     public static final ArtifactLifecycleRuleState Empty = new ArtifactLifecycleRuleState();
 
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Import(name="artifactLifecycleRuleId")
     private @Nullable Output<String> artifactLifecycleRuleId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<Output<String>> artifactLifecycleRuleId() {
@@ -48,14 +48,14 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Creation time.
+     * (Int) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return Creation time.
+     * @return (Int) Creation time.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -78,14 +78,14 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Change time.
+     * (Int) Change time.
      * 
      */
     @Import(name="modifiedTime")
     private @Nullable Output<Integer> modifiedTime;
 
     /**
-     * @return Change time.
+     * @return (Int) Change time.
      * 
      */
     public Optional<Output<Integer>> modifiedTime() {
@@ -217,7 +217,7 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param artifactLifecycleRuleId The first ID of the resource.
+         * @param artifactLifecycleRuleId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param artifactLifecycleRuleId The first ID of the resource.
+         * @param artifactLifecycleRuleId (String) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (Int) Creation time.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (Int) Creation time.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param modifiedTime Change time.
+         * @param modifiedTime (Int) Change time.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class ArtifactLifecycleRuleState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param modifiedTime Change time.
+         * @param modifiedTime (Int) Change time.
          * 
          * @return builder
          * 

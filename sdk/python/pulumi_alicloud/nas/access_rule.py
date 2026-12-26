@@ -30,12 +30,12 @@ class AccessRuleArgs:
         The set of arguments for constructing a AccessRule resource.
 
         :param pulumi.Input[_builtins.str] access_group_name: AccessGroupName.
-        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme.
+        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
         :param pulumi.Input[_builtins.str] ipv6_source_cidr_ip: Ipv6SourceCidrIp.
-        :param pulumi.Input[_builtins.int] priority: Priority.
-        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess.
+        :param pulumi.Input[_builtins.int] priority: Priority. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess. Valid values: `RDWR`, `RDONLY`.
         :param pulumi.Input[_builtins.str] source_cidr_ip: SourceCidrIp.
-        :param pulumi.Input[_builtins.str] user_access_type: UserAccess.
+        :param pulumi.Input[_builtins.str] user_access_type: UserAccess. Valid values: `no_squash`, `root_squash`, `all_squash`.
         """
         pulumi.set(__self__, "access_group_name", access_group_name)
         if file_system_type is not None:
@@ -67,7 +67,7 @@ class AccessRuleArgs:
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        filesystem type. include standard, extreme.
+        filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
         """
         return pulumi.get(self, "file_system_type")
 
@@ -91,7 +91,7 @@ class AccessRuleArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Priority.
+        Priority. Default Value: `1`.
         """
         return pulumi.get(self, "priority")
 
@@ -103,7 +103,7 @@ class AccessRuleArgs:
     @pulumi.getter(name="rwAccessType")
     def rw_access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RWAccess.
+        RWAccess. Valid values: `RDWR`, `RDONLY`.
         """
         return pulumi.get(self, "rw_access_type")
 
@@ -127,7 +127,7 @@ class AccessRuleArgs:
     @pulumi.getter(name="userAccessType")
     def user_access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        UserAccess.
+        UserAccess. Valid values: `no_squash`, `root_squash`, `all_squash`.
         """
         return pulumi.get(self, "user_access_type")
 
@@ -152,14 +152,14 @@ class _AccessRuleState:
         Input properties used for looking up and filtering AccessRule resources.
 
         :param pulumi.Input[_builtins.str] access_group_name: AccessGroupName.
-        :param pulumi.Input[_builtins.str] access_rule_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme.
+        :param pulumi.Input[_builtins.str] access_rule_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
         :param pulumi.Input[_builtins.str] ipv6_source_cidr_ip: Ipv6SourceCidrIp.
-        :param pulumi.Input[_builtins.int] priority: Priority.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.256.0) The region ID.
-        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess.
+        :param pulumi.Input[_builtins.int] priority: Priority. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.256.0) The region ID.
+        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess. Valid values: `RDWR`, `RDONLY`.
         :param pulumi.Input[_builtins.str] source_cidr_ip: SourceCidrIp.
-        :param pulumi.Input[_builtins.str] user_access_type: UserAccess.
+        :param pulumi.Input[_builtins.str] user_access_type: UserAccess. Valid values: `no_squash`, `root_squash`, `all_squash`.
         """
         if access_group_name is not None:
             pulumi.set(__self__, "access_group_name", access_group_name)
@@ -196,7 +196,7 @@ class _AccessRuleState:
     @pulumi.getter(name="accessRuleId")
     def access_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "access_rule_id")
 
@@ -208,7 +208,7 @@ class _AccessRuleState:
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        filesystem type. include standard, extreme.
+        filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
         """
         return pulumi.get(self, "file_system_type")
 
@@ -232,7 +232,7 @@ class _AccessRuleState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Priority.
+        Priority. Default Value: `1`.
         """
         return pulumi.get(self, "priority")
 
@@ -244,7 +244,7 @@ class _AccessRuleState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.256.0) The region ID.
+        (String, Available since v1.256.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -256,7 +256,7 @@ class _AccessRuleState:
     @pulumi.getter(name="rwAccessType")
     def rw_access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RWAccess.
+        RWAccess. Valid values: `RDWR`, `RDONLY`.
         """
         return pulumi.get(self, "rw_access_type")
 
@@ -280,7 +280,7 @@ class _AccessRuleState:
     @pulumi.getter(name="userAccessType")
     def user_access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        UserAccess.
+        UserAccess. Valid values: `no_squash`, `root_squash`, `all_squash`.
         """
         return pulumi.get(self, "user_access_type")
 
@@ -354,12 +354,12 @@ class AccessRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_name: AccessGroupName.
-        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme.
+        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
         :param pulumi.Input[_builtins.str] ipv6_source_cidr_ip: Ipv6SourceCidrIp.
-        :param pulumi.Input[_builtins.int] priority: Priority.
-        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess.
+        :param pulumi.Input[_builtins.int] priority: Priority. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess. Valid values: `RDWR`, `RDONLY`.
         :param pulumi.Input[_builtins.str] source_cidr_ip: SourceCidrIp.
-        :param pulumi.Input[_builtins.str] user_access_type: UserAccess.
+        :param pulumi.Input[_builtins.str] user_access_type: UserAccess. Valid values: `no_squash`, `root_squash`, `all_squash`.
         """
         ...
     @overload
@@ -484,14 +484,14 @@ class AccessRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_group_name: AccessGroupName.
-        :param pulumi.Input[_builtins.str] access_rule_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme.
+        :param pulumi.Input[_builtins.str] access_rule_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] file_system_type: filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
         :param pulumi.Input[_builtins.str] ipv6_source_cidr_ip: Ipv6SourceCidrIp.
-        :param pulumi.Input[_builtins.int] priority: Priority.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.256.0) The region ID.
-        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess.
+        :param pulumi.Input[_builtins.int] priority: Priority. Default Value: `1`.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.256.0) The region ID.
+        :param pulumi.Input[_builtins.str] rw_access_type: RWAccess. Valid values: `RDWR`, `RDONLY`.
         :param pulumi.Input[_builtins.str] source_cidr_ip: SourceCidrIp.
-        :param pulumi.Input[_builtins.str] user_access_type: UserAccess.
+        :param pulumi.Input[_builtins.str] user_access_type: UserAccess. Valid values: `no_squash`, `root_squash`, `all_squash`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -544,7 +544,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="accessRuleId")
     def access_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "access_rule_id")
 
@@ -552,7 +552,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="fileSystemType")
     def file_system_type(self) -> pulumi.Output[_builtins.str]:
         """
-        filesystem type. include standard, extreme.
+        filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
         """
         return pulumi.get(self, "file_system_type")
 
@@ -568,7 +568,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Priority.
+        Priority. Default Value: `1`.
         """
         return pulumi.get(self, "priority")
 
@@ -576,7 +576,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.256.0) The region ID.
+        (String, Available since v1.256.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -584,7 +584,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="rwAccessType")
     def rw_access_type(self) -> pulumi.Output[_builtins.str]:
         """
-        RWAccess.
+        RWAccess. Valid values: `RDWR`, `RDONLY`.
         """
         return pulumi.get(self, "rw_access_type")
 
@@ -600,7 +600,7 @@ class AccessRule(pulumi.CustomResource):
     @pulumi.getter(name="userAccessType")
     def user_access_type(self) -> pulumi.Output[_builtins.str]:
         """
-        UserAccess.
+        UserAccess. Valid values: `no_squash`, `root_squash`, `all_squash`.
         """
         return pulumi.get(self, "user_access_type")
 

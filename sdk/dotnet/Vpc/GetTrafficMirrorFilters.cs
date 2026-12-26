@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetTrafficMirrorFiltersResult
     {
         /// <summary>
-        /// A list of Vpc Traffic Mirror Filters. Each element contains the following attributes:
+        /// A list of Vpc Traffic Mirror Filters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTrafficMirrorFiltersFilterResult> Filters;
         /// <summary>
@@ -275,16 +275,16 @@ namespace Pulumi.AliCloud.Vpc
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Traffic Mirror Filter names.
+        /// (List) A list of Traffic Mirror Filter names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
+        /// (String) The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The name of the filter.
+        /// (String) The name of the filter.
         /// </summary>
         public readonly string? TrafficMirrorFilterName;
 

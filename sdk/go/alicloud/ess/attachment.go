@@ -190,9 +190,9 @@ import (
 type Attachment struct {
 	pulumi.CustomResourceState
 
-	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
 	Entrusted pulumi.BoolPtrOutput `pulumi:"entrusted"`
-	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
 	InstanceIds pulumi.StringArrayOutput `pulumi:"instanceIds"`
@@ -250,9 +250,9 @@ func GetAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Attachment resources.
 type attachmentState struct {
-	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
 	Entrusted *bool `pulumi:"entrusted"`
-	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
 	Force *bool `pulumi:"force"`
 	// ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
 	InstanceIds []string `pulumi:"instanceIds"`
@@ -275,9 +275,9 @@ type attachmentState struct {
 }
 
 type AttachmentState struct {
-	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
 	Entrusted pulumi.BoolPtrInput
-	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
 	Force pulumi.BoolPtrInput
 	// ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
 	InstanceIds pulumi.StringArrayInput
@@ -310,9 +310,9 @@ func AttachmentExists(ctx *pulumi.Context,
 }
 
 type attachmentArgs struct {
-	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
 	Entrusted *bool `pulumi:"entrusted"`
-	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
 	Force *bool `pulumi:"force"`
 	// ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
 	InstanceIds []string `pulumi:"instanceIds"`
@@ -336,9 +336,9 @@ type attachmentArgs struct {
 
 // The set of arguments for constructing a Attachment resource.
 type AttachmentArgs struct {
-	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+	// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
 	Entrusted pulumi.BoolPtrInput
-	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+	// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
 	Force pulumi.BoolPtrInput
 	// ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
 	InstanceIds pulumi.StringArrayInput
@@ -447,12 +447,12 @@ func (o AttachmentOutput) ToAttachmentOutputWithContext(ctx context.Context) Att
 	return o
 }
 
-// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+// Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
 func (o AttachmentOutput) Entrusted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Attachment) pulumi.BoolPtrOutput { return v.Entrusted }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+// Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
 func (o AttachmentOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Attachment) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }

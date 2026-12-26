@@ -23,7 +23,7 @@ public final class BucketInventoryDestinationOssBucketDestination {
      */
     private @Nullable String bucket;
     /**
-     * @return The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+     * @return The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
      * 
      */
     private @Nullable BucketInventoryDestinationOssBucketDestinationEncryption encryption;
@@ -55,7 +55,7 @@ public final class BucketInventoryDestinationOssBucketDestination {
         return Optional.ofNullable(this.bucket);
     }
     /**
-     * @return The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+     * @return The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
      * 
      */
     public Optional<BucketInventoryDestinationOssBucketDestinationEncryption> encryption() {

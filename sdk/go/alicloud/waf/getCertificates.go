@@ -73,17 +73,17 @@ type GetCertificatesArgs struct {
 
 // A collection of values returned by getCertificates.
 type GetCertificatesResult struct {
-	// A list of Waf Certificates. Each element contains the following attributes:
+	// A list of Waf Certificates.
 	Certificates []GetCertificatesCertificate `pulumi:"certificates"`
-	// The domain that you want to add to WAF.
+	// (String) The domain that you want to add to WAF.
 	Domain *string `pulumi:"domain"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// WAF instance ID.
+	// (String) WAF instance ID.
 	InstanceId string  `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of Certificate names.
+	// (List) A list of Certificate names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -126,12 +126,12 @@ func (o GetCertificatesResultOutput) ToGetCertificatesResultOutputWithContext(ct
 	return o
 }
 
-// A list of Waf Certificates. Each element contains the following attributes:
+// A list of Waf Certificates.
 func (o GetCertificatesResultOutput) Certificates() GetCertificatesCertificateArrayOutput {
 	return o.ApplyT(func(v GetCertificatesResult) []GetCertificatesCertificate { return v.Certificates }).(GetCertificatesCertificateArrayOutput)
 }
 
-// The domain that you want to add to WAF.
+// (String) The domain that you want to add to WAF.
 func (o GetCertificatesResultOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCertificatesResult) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
@@ -145,7 +145,7 @@ func (o GetCertificatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCertificatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// WAF instance ID.
+// (String) WAF instance ID.
 func (o GetCertificatesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -154,7 +154,7 @@ func (o GetCertificatesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCertificatesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Certificate names.
+// (List) A list of Certificate names.
 func (o GetCertificatesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCertificatesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

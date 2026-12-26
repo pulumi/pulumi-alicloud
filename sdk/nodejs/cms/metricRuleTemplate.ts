@@ -96,9 +96,13 @@ export class MetricRuleTemplate extends pulumi.CustomResource {
      */
     declare public readonly alertTemplates: pulumi.Output<outputs.cms.MetricRuleTemplateAlertTemplate[] | undefined>;
     /**
+     * The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     */
+    declare public readonly appendMode: pulumi.Output<string | undefined>;
+    /**
      * The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      */
     declare public readonly applyMode: pulumi.Output<string | undefined>;
     /**
@@ -126,7 +130,7 @@ export class MetricRuleTemplate extends pulumi.CustomResource {
      */
     declare public readonly notifyLevel: pulumi.Output<string | undefined>;
     /**
-     * The version of the alert template.
+     * (String) The version of the alert template.
      */
     declare public /*out*/ readonly restVersion: pulumi.Output<string>;
     /**
@@ -152,6 +156,7 @@ export class MetricRuleTemplate extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as MetricRuleTemplateState | undefined;
             resourceInputs["alertTemplates"] = state?.alertTemplates;
+            resourceInputs["appendMode"] = state?.appendMode;
             resourceInputs["applyMode"] = state?.applyMode;
             resourceInputs["description"] = state?.description;
             resourceInputs["enableEndTime"] = state?.enableEndTime;
@@ -168,6 +173,7 @@ export class MetricRuleTemplate extends pulumi.CustomResource {
                 throw new Error("Missing required property 'metricRuleTemplateName'");
             }
             resourceInputs["alertTemplates"] = args?.alertTemplates;
+            resourceInputs["appendMode"] = args?.appendMode;
             resourceInputs["applyMode"] = args?.applyMode;
             resourceInputs["description"] = args?.description;
             resourceInputs["enableEndTime"] = args?.enableEndTime;
@@ -193,9 +199,13 @@ export interface MetricRuleTemplateState {
      */
     alertTemplates?: pulumi.Input<pulumi.Input<inputs.cms.MetricRuleTemplateAlertTemplate>[] | undefined>;
     /**
+     * The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     */
+    appendMode?: pulumi.Input<string | undefined>;
+    /**
      * The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      */
     applyMode?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +233,7 @@ export interface MetricRuleTemplateState {
      */
     notifyLevel?: pulumi.Input<string | undefined>;
     /**
-     * The version of the alert template.
+     * (String) The version of the alert template.
      */
     restVersion?: pulumi.Input<string | undefined>;
     /**
@@ -245,9 +255,13 @@ export interface MetricRuleTemplateArgs {
      */
     alertTemplates?: pulumi.Input<pulumi.Input<inputs.cms.MetricRuleTemplateAlertTemplate>[] | undefined>;
     /**
+     * The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     */
+    appendMode?: pulumi.Input<string | undefined>;
+    /**
      * The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      */
     applyMode?: pulumi.Input<string | undefined>;
     /**

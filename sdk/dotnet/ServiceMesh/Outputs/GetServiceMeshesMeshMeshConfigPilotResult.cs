@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigPilotResult
     {
         /// <summary>
-        /// Whether to support the HTTP1.0.
+        /// (Bool) Whether to support the HTTP1.0.
         /// </summary>
         public readonly bool Http10Enabled;
         /// <summary>
-        /// The  percentage of the Link trace sampling.
+        /// (Float) The  percentage of the Link trace sampling.
         /// </summary>
         public readonly double TraceSampling;
 

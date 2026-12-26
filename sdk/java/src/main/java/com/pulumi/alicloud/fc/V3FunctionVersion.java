@@ -97,14 +97,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/v3FunctionVersion:V3FunctionVersion")
 public class V3FunctionVersion extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -139,28 +139,28 @@ public class V3FunctionVersion extends com.pulumi.resources.CustomResource {
         return this.functionName;
     }
     /**
-     * (Available since v1.234.0) Update time
+     * (String, Available since v1.234.0) Update time
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return (Available since v1.234.0) Update time
+     * @return (String, Available since v1.234.0) Update time
      * 
      */
     public Output<String> lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * Function Version
+     * (String) Function Version
      * 
      */
     @Export(name="versionId", refs={String.class}, tree="[0]")
     private Output<String> versionId;
 
     /**
-     * @return Function Version
+     * @return (String) Function Version
      * 
      */
     public Output<String> versionId() {

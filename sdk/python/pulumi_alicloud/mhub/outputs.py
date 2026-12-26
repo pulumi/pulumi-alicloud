@@ -33,16 +33,16 @@ class GetAppsAppResult(dict):
                  product_id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str app_key: Application AppKey, which uniquely identifies an application when requested by the interface
-        :param _builtins.str app_name: The Name of the App.
-        :param _builtins.str bundle_id: iOS application ID. Required when creating an iOS app. **NOTE:** Either `bundle_id` or `package_name` must be set.
-        :param _builtins.str create_time: The CreateTime of the App.
-        :param _builtins.str encoded_icon: Base64 string of picture.
-        :param _builtins.str id: The ID of the App.
-        :param _builtins.str industry_id: The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
-        :param _builtins.str package_name: Android App package name.  **NOTE:** Either `bundle_id` or `package_name` must be set.
+        :param _builtins.str app_key: (String) Application AppKey, which uniquely identifies an application when requested by the interface
+        :param _builtins.str app_name: (String) The Name of the App.
+        :param _builtins.str bundle_id: (String) iOS application ID. Required when creating an iOS app.
+        :param _builtins.str create_time: (String) The CreateTime of the App.
+        :param _builtins.str encoded_icon: (String) Base64 string of picture.
+        :param _builtins.str id: (String) The ID of the App.
+        :param _builtins.str industry_id: (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+        :param _builtins.str package_name: (String) Android App package name.
         :param _builtins.str product_id: The ID of the Product.
-        :param _builtins.str type: The type of the App. Valid values: `Android` and `iOS`.
+        :param _builtins.str type: (String) The type of the App. Valid values: `Android` and `iOS`.
         """
         pulumi.set(__self__, "app_key", app_key)
         pulumi.set(__self__, "app_name", app_name)
@@ -59,7 +59,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="appKey")
     def app_key(self) -> _builtins.str:
         """
-        Application AppKey, which uniquely identifies an application when requested by the interface
+        (String) Application AppKey, which uniquely identifies an application when requested by the interface
         """
         return pulumi.get(self, "app_key")
 
@@ -67,7 +67,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="appName")
     def app_name(self) -> _builtins.str:
         """
-        The Name of the App.
+        (String) The Name of the App.
         """
         return pulumi.get(self, "app_name")
 
@@ -75,7 +75,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> _builtins.str:
         """
-        iOS application ID. Required when creating an iOS app. **NOTE:** Either `bundle_id` or `package_name` must be set.
+        (String) iOS application ID. Required when creating an iOS app.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -83,7 +83,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The CreateTime of the App.
+        (String) The CreateTime of the App.
         """
         return pulumi.get(self, "create_time")
 
@@ -91,7 +91,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="encodedIcon")
     def encoded_icon(self) -> _builtins.str:
         """
-        Base64 string of picture.
+        (String) Base64 string of picture.
         """
         return pulumi.get(self, "encoded_icon")
 
@@ -99,7 +99,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the App.
+        (String) The ID of the App.
         """
         return pulumi.get(self, "id")
 
@@ -107,7 +107,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="industryId")
     def industry_id(self) -> _builtins.str:
         """
-        The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+        (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
         """
         return pulumi.get(self, "industry_id")
 
@@ -115,7 +115,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter(name="packageName")
     def package_name(self) -> _builtins.str:
         """
-        Android App package name.  **NOTE:** Either `bundle_id` or `package_name` must be set.
+        (String) Android App package name.
         """
         return pulumi.get(self, "package_name")
 
@@ -131,7 +131,7 @@ class GetAppsAppResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the App. Valid values: `Android` and `iOS`.
+        (String) The type of the App. Valid values: `Android` and `iOS`.
         """
         return pulumi.get(self, "type")
 
@@ -143,9 +143,9 @@ class GetProductsProductResult(dict):
                  product_id: _builtins.str,
                  product_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Product.
-        :param _builtins.str product_id: The ID of the Product.
-        :param _builtins.str product_name: The name of the Product.
+        :param _builtins.str id: (String) The ID of the Product.
+        :param _builtins.str product_id: (String) The ID of the Product.
+        :param _builtins.str product_name: (String) The name of the Product.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "product_id", product_id)
@@ -155,7 +155,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Product.
+        (String) The ID of the Product.
         """
         return pulumi.get(self, "id")
 
@@ -163,7 +163,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="productId")
     def product_id(self) -> _builtins.str:
         """
-        The ID of the Product.
+        (String) The ID of the Product.
         """
         return pulumi.get(self, "product_id")
 
@@ -171,7 +171,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="productName")
     def product_name(self) -> _builtins.str:
         """
-        The name of the Product.
+        (String) The name of the Product.
         """
         return pulumi.get(self, "product_name")
 

@@ -79,7 +79,8 @@ export class Acl extends pulumi.CustomResource {
 
     /**
      * The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-     * **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+     *
+     * > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.",
      *
      * @deprecated Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
      */
@@ -97,7 +98,7 @@ export class Acl extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -144,7 +145,8 @@ export class Acl extends pulumi.CustomResource {
 export interface AclState {
     /**
      * The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-     * **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+     *
+     * > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.",
      *
      * @deprecated Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
      */
@@ -162,7 +164,7 @@ export interface AclState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+     * (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -177,7 +179,8 @@ export interface AclState {
 export interface AclArgs {
     /**
      * The list of the ACL entries. You can add up to `20` entries in each call.  See `aclEntries` below for details.
-     * **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+     *
+     * > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alicloud.alb.AclEntryAttachment`.",
      *
      * @deprecated Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.
      */

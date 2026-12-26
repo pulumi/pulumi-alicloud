@@ -18,14 +18,14 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
     public static final FlowLogState Empty = new FlowLogState();
 
     /**
-     * The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      * 
      */
     @Import(name="aggregationInterval")
     private @Nullable Output<String> aggregationInterval;
 
     /**
-     * @return The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+     * @return The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
      * 
      */
     public Optional<Output<String>> aggregationInterval() {
@@ -33,14 +33,14 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Business status
+     * (String) Business status
      * 
      */
     @Import(name="businessStatus")
     private @Nullable Output<String> businessStatus;
 
     /**
-     * @return Business status
+     * @return (String) Business status
      * 
      */
     public Optional<Output<String>> businessStatus() {
@@ -48,14 +48,14 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation time
+     * (String) Creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -78,14 +78,14 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The flow log ID.
+     * (String) The flow log ID.
      * 
      */
     @Import(name="flowLogId")
     private @Nullable Output<String> flowLogId;
 
     /**
-     * @return The flow log ID.
+     * @return (String) The flow log ID.
      * 
      */
     public Optional<Output<String>> flowLogId() {
@@ -153,14 +153,14 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -268,7 +268,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of traffic collected. Valid values:
+     * The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.
@@ -278,7 +278,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> trafficType;
 
     /**
-     * @return The type of traffic collected. Valid values:
+     * @return The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
      * - *All**: All traffic.
      * - *Allow**: Access control allowedtraffic.
      * - *Drop**: Access control denied traffic.
@@ -329,7 +329,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+         * @param aggregationInterval The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
          * 
          * @return builder
          * 
@@ -350,7 +350,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param businessStatus Business status
+         * @param businessStatus (String) Business status
          * 
          * @return builder
          * 
@@ -361,7 +361,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param businessStatus Business status
+         * @param businessStatus (String) Business status
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -413,7 +413,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param flowLogId The flow log ID.
+         * @param flowLogId (String) The flow log ID.
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param flowLogId The flow log ID.
+         * @param flowLogId (String) The flow log ID.
          * 
          * @return builder
          * 
@@ -518,7 +518,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -529,7 +529,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -687,7 +687,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param trafficType The type of traffic collected. Valid values:
+         * @param trafficType The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
          * - *All**: All traffic.
          * - *Allow**: Access control allowedtraffic.
          * - *Drop**: Access control denied traffic.
@@ -701,7 +701,7 @@ public final class FlowLogState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param trafficType The type of traffic collected. Valid values:
+         * @param trafficType The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
          * - *All**: All traffic.
          * - *Allow**: Access control allowedtraffic.
          * - *Drop**: Access control denied traffic.

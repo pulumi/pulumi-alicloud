@@ -19,7 +19,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableList {
      */
     private @Nullable List<FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryList> routeEntryLists;
     /**
-     * @return The ID of the route table of the VPC.
+     * @return (String) The ID of the route table of the VPC.
      * 
      */
     private @Nullable String routeTableId;
@@ -33,7 +33,7 @@ public final class FirewallVpcFirewallCenLocalVpcVpcCidrTableList {
         return this.routeEntryLists == null ? List.of() : this.routeEntryLists;
     }
     /**
-     * @return The ID of the route table of the VPC.
+     * @return (String) The ID of the route table of the VPC.
      * 
      */
     public Optional<String> routeTableId() {

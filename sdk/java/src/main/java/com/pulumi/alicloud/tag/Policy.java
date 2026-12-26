@@ -21,6 +21,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.203.0.
  * 
+ * &gt; **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -48,13 +50,13 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("terraform-example");
+ *         final var name = config.get("name").orElse("terraform_example");
  *         var example = new Policy("example", PolicyArgs.builder()
  *             .policyName(name)
  *             .policyDesc(name)
  *             .userType("USER")
  *             .policyContent("""
- * }&#92;{@code t}&#92;{@code t}{&#92;{@code "tags}&#92;{@code ":}{&#92;{@code "CostCenter}&#92;{@code ":}{&#92;{@code "tag_value}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":[}&#92;{@code "Beijing}&#92;{@code ",}&#92;{@code "Shanghai}&#92;{@code "]}}{@code ,}&#92;{@code "tag_key}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":}&#92;{@code "CostCenter}&#92;{@code "}}}}}{@code
+ * }{&#92;{@code "tags}&#92;{@code ":}{&#92;{@code "costcenter}&#92;{@code ":}{&#92;{@code "tag_value}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":[}&#92;{@code "Beijing}&#92;{@code ",}&#92;{@code "Shanghai}&#92;{@code "]}}{@code ,}&#92;{@code "tag_key}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":}&#92;{@code "CostCenter}&#92;{@code "}}}}}{@code
  *             """)
  *             .build());
  * 
@@ -77,56 +79,64 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:tag/policy:Policy")
 public class Policy extends com.pulumi.resources.CustomResource {
     /**
-     * The document of the tag policy.
+     * The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
      * 
      */
     @Export(name="policyContent", refs={String.class}, tree="[0]")
     private Output<String> policyContent;
 
     /**
-     * @return The document of the tag policy.
+     * @return The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
      * 
      */
     public Output<String> policyContent() {
         return this.policyContent;
     }
     /**
-     * The description of the policy. The description must be 1 to 512 characters in length.
+     * The description of the tag policy. The description must be 0 to 512 characters in length.
      * 
      */
     @Export(name="policyDesc", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> policyDesc;
 
     /**
-     * @return The description of the policy. The description must be 1 to 512 characters in length.
+     * @return The description of the tag policy. The description must be 0 to 512 characters in length.
      * 
      */
     public Output<Optional<String>> policyDesc() {
         return Codegen.optional(this.policyDesc);
     }
     /**
-     * The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+     * The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (&#92;_).
      * 
      */
     @Export(name="policyName", refs={String.class}, tree="[0]")
     private Output<String> policyName;
 
     /**
-     * @return The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+     * @return The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (&#92;_).
      * 
      */
     public Output<String> policyName() {
         return this.policyName;
     }
     /**
-     * The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+     * The mode of the Tag Policy feature. Valid values:
+     * - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+     * - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+     * 
+     * Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
      * 
      */
     @Export(name="userType", refs={String.class}, tree="[0]")
     private Output<String> userType;
 
     /**
-     * @return The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+     * @return The mode of the Tag Policy feature. Valid values:
+     * - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+     * - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+     * 
+     * Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
      * 
      */
     public Output<String> userType() {

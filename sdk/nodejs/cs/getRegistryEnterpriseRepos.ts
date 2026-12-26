@@ -97,21 +97,21 @@ export interface GetRegistryEnterpriseReposResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the Container Registry instance to which the Repository belongs.
+     * (String) The ID of the Container Registry instance to which the Repository belongs.
      */
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of Repository names.
+     * (List) A list of Repository names.
      */
     readonly names: string[];
     /**
-     * The name of the namespace to which the Repository belongs.
+     * (String) The name of the namespace to which the Repository belongs.
      */
     readonly namespace?: string;
     readonly outputFile?: string;
     /**
-     * A list of Repositories. Each element contains the following attributes:
+     * A list of Repositories.
      */
     readonly repos: outputs.cs.GetRegistryEnterpriseReposRepo[];
 }

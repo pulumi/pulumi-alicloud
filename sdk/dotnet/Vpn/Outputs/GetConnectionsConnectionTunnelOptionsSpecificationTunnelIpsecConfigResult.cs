@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult
     {
         /// <summary>
-        /// IPsec Auth algorithm.
+        /// (String) IPsec Auth algorithm.
         /// </summary>
         public readonly string IpsecAuthAlg;
         /// <summary>
-        /// IPsec Encript algorithm.
+        /// (String) IPsec Encript algorithm.
         /// </summary>
         public readonly string IpsecEncAlg;
         /// <summary>
-        /// IPsec lifetime.
+        /// (Int) IPsec lifetime.
         /// </summary>
         public readonly int IpsecLifetime;
         /// <summary>
-        /// DH Group.
+        /// (String) DH Group.
         /// </summary>
         public readonly string IpsecPfs;
 

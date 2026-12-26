@@ -149,9 +149,9 @@ type ChildInstanceRouteEntryToAttachment struct {
 	DestinationCidrBlock pulumi.StringOutput `pulumi:"destinationCidrBlock"`
 	// Whether to perform pre-check on this request, including permission and instance status verification.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// ServiceType
+	// (String) ServiceType
 	ServiceType pulumi.StringOutput `pulumi:"serviceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId pulumi.StringOutput `pulumi:"transitRouterAttachmentId"`
@@ -207,9 +207,9 @@ type childInstanceRouteEntryToAttachmentState struct {
 	DestinationCidrBlock *string `pulumi:"destinationCidrBlock"`
 	// Whether to perform pre-check on this request, including permission and instance status verification.
 	DryRun *bool `pulumi:"dryRun"`
-	// ServiceType
+	// (String) ServiceType
 	ServiceType *string `pulumi:"serviceType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
@@ -224,9 +224,9 @@ type ChildInstanceRouteEntryToAttachmentState struct {
 	DestinationCidrBlock pulumi.StringPtrInput
 	// Whether to perform pre-check on this request, including permission and instance status verification.
 	DryRun pulumi.BoolPtrInput
-	// ServiceType
+	// (String) ServiceType
 	ServiceType pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId pulumi.StringPtrInput
@@ -376,12 +376,12 @@ func (o ChildInstanceRouteEntryToAttachmentOutput) DryRun() pulumi.BoolPtrOutput
 	return o.ApplyT(func(v *ChildInstanceRouteEntryToAttachment) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// ServiceType
+// (String) ServiceType
 func (o ChildInstanceRouteEntryToAttachmentOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ChildInstanceRouteEntryToAttachment) pulumi.StringOutput { return v.ServiceType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o ChildInstanceRouteEntryToAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ChildInstanceRouteEntryToAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

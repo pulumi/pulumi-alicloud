@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySetting {
     /**
-     * @return The incident state at which repeated notifications stop. For example: `RECOVERED`.
+     * @return (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
      * 
      */
     private String endIncidentState;
     /**
-     * @return The interval between repeated notifications, in seconds.
+     * @return (Int) The interval between repeated notifications, in seconds.
      * 
      */
     private Integer repeatInterval;
 
     private GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySetting() {}
     /**
-     * @return The incident state at which repeated notifications stop. For example: `RECOVERED`.
+     * @return (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
      * 
      */
     public String endIncidentState() {
         return this.endIncidentState;
     }
     /**
-     * @return The interval between repeated notifications, in seconds.
+     * @return (Int) The interval between repeated notifications, in seconds.
      * 
      */
     public Integer repeatInterval() {

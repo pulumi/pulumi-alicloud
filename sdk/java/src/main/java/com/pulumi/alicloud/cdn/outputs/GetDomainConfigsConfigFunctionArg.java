@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainConfigsConfigFunctionArg {
     /**
-     * @return The name of arg.
+     * @return (String) The name of arg.
      * 
      */
     private String argName;
     /**
-     * @return The value of arg.
+     * @return (String) The value of arg.
      * 
      */
     private String argValue;
 
     private GetDomainConfigsConfigFunctionArg() {}
     /**
-     * @return The name of arg.
+     * @return (String) The name of arg.
      * 
      */
     public String argName() {
         return this.argName;
     }
     /**
-     * @return The value of arg.
+     * @return (String) The value of arg.
      * 
      */
     public String argValue() {

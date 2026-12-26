@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// Origin ID.
+        /// (String) Origin ID.
         /// </summary>
         public readonly string? OriginId;
         /// <summary>

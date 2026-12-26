@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetVirtualNodesNodeEvent {
     /**
-     * @return The number of occurrences.
+     * @return (Int) The number of occurrences.
      * 
      */
     private Integer count;
     /**
-     * @return The first presentation time stamp.
+     * @return (String) The first presentation time stamp.
      * 
      */
     private String firstTimestamp;
     /**
-     * @return The most recent time stamp.
+     * @return (String) The most recent time stamp.
      * 
      */
     private String lastTimestamp;
     /**
-     * @return The event of the message body.
+     * @return (String) The event of the message body.
      * 
      */
     private String message;
     /**
-     * @return The name of the event.
+     * @return (String) The name of the event.
      * 
      */
     private String name;
     /**
-     * @return The causes of the incident.
+     * @return (String) The causes of the incident.
      * 
      */
     private String reason;
     /**
-     * @return The Event type.
+     * @return (String) The Event type.
      * 
      */
     private String type;
 
     private GetVirtualNodesNodeEvent() {}
     /**
-     * @return The number of occurrences.
+     * @return (Int) The number of occurrences.
      * 
      */
     public Integer count() {
         return this.count;
     }
     /**
-     * @return The first presentation time stamp.
+     * @return (String) The first presentation time stamp.
      * 
      */
     public String firstTimestamp() {
         return this.firstTimestamp;
     }
     /**
-     * @return The most recent time stamp.
+     * @return (String) The most recent time stamp.
      * 
      */
     public String lastTimestamp() {
         return this.lastTimestamp;
     }
     /**
-     * @return The event of the message body.
+     * @return (String) The event of the message body.
      * 
      */
     public String message() {
         return this.message;
     }
     /**
-     * @return The name of the event.
+     * @return (String) The name of the event.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The causes of the incident.
+     * @return (String) The causes of the incident.
      * 
      */
     public String reason() {
         return this.reason;
     }
     /**
-     * @return The Event type.
+     * @return (String) The Event type.
      * 
      */
     public String type() {

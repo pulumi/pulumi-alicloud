@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** The domain name which you want to add must be already registered and had not added by another account. Every domain name can only exist in a unique group.
  * 
- * &gt; **NOTE:** Available in v1.81.0+.
+ * &gt; **NOTE:** Available since v1.81.0+.
  * 
  * ## Example Usage
  * 
@@ -77,21 +77,29 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="alicloud:dns/dnsDomain:DnsDomain")
 public class DnsDomain extends com.pulumi.resources.CustomResource {
+    /**
+     * (Set) A list of the dns servers.
+     * 
+     */
     @Export(name="dnsServers", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> dnsServers;
 
+    /**
+     * @return (Set) A list of the dns servers.
+     * 
+     */
     public Output<List<String>> dnsServers() {
         return this.dnsServers;
     }
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Export(name="domainId", refs={String.class}, tree="[0]")
     private Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Output<String> domainId() {
@@ -125,9 +133,17 @@ public class DnsDomain extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> groupId() {
         return Codegen.optional(this.groupId);
     }
+    /**
+     * (String) The group name of the domain.
+     * 
+     */
     @Export(name="groupName", refs={String.class}, tree="[0]")
     private Output<String> groupName;
 
+    /**
+     * @return (String) The group name of the domain.
+     * 
+     */
     public Output<String> groupName() {
         return this.groupName;
     }
@@ -145,9 +161,17 @@ public class DnsDomain extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> lang() {
         return Codegen.optional(this.lang);
     }
+    /**
+     * (String) The punycode of the domain.
+     * 
+     */
     @Export(name="punyCode", refs={String.class}, tree="[0]")
     private Output<String> punyCode;
 
+    /**
+     * @return (String) The punycode of the domain.
+     * 
+     */
     public Output<String> punyCode() {
         return this.punyCode;
     }

@@ -72,7 +72,7 @@ export class ServiceLinkedRole extends pulumi.CustomResource {
     }
 
     /**
-     * The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      */
     declare public /*out*/ readonly status: pulumi.Output<boolean>;
 
@@ -104,7 +104,7 @@ export class ServiceLinkedRole extends pulumi.CustomResource {
  */
 export interface ServiceLinkedRoleState {
     /**
-     * The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      */
     status?: pulumi.Input<boolean | undefined>;
 }

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Market product item details of Alibaba Cloud.
  *
- * > **NOTE:** Available in 1.69.0+
+ * > **NOTE:** Available since v1.69.0+
  *
  * ## Example Usage
  *
@@ -58,14 +58,14 @@ export interface GetProductResult {
     readonly id: string;
     readonly productCode: string;
     /**
-     * A product. It contains the following attributes:
+     * A product.
      */
     readonly products: outputs.marketplace.GetProductProduct[];
 }
 /**
  * This data source provides the Market product item details of Alibaba Cloud.
  *
- * > **NOTE:** Available in 1.69.0+
+ * > **NOTE:** Available since v1.69.0+
  *
  * ## Example Usage
  *

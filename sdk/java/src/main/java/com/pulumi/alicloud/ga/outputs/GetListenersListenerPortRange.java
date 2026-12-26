@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetListenersListenerPortRange {
     /**
-     * @return The initial listening port used to receive requests and forward them to terminal nodes.
+     * @return (Int) The initial listening port used to receive requests and forward them to terminal nodes.
      * 
      */
     private Integer fromPort;
     /**
-     * @return The end listening port used to receive requests and forward them to terminal nodes.
+     * @return (Int) The end listening port used to receive requests and forward them to terminal nodes.
      * 
      */
     private Integer toPort;
 
     private GetListenersListenerPortRange() {}
     /**
-     * @return The initial listening port used to receive requests and forward them to terminal nodes.
+     * @return (Int) The initial listening port used to receive requests and forward them to terminal nodes.
      * 
      */
     public Integer fromPort() {
         return this.fromPort;
     }
     /**
-     * @return The end listening port used to receive requests and forward them to terminal nodes.
+     * @return (Int) The end listening port used to receive requests and forward them to terminal nodes.
      * 
      */
     public Integer toPort() {

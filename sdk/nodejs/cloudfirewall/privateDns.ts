@@ -107,7 +107,7 @@ export class PrivateDns extends pulumi.CustomResource {
     }
 
     /**
-     * The id of Private DNS instance
+     * (String) The id of Private DNS instance
      */
     declare public /*out*/ readonly accessInstanceId: pulumi.Output<string>;
     /**
@@ -123,7 +123,9 @@ export class PrivateDns extends pulumi.CustomResource {
      */
     declare public readonly firewallTypes: pulumi.Output<string[]>;
     /**
-     * IP protocol
+     * The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      */
     declare public readonly ipProtocol: pulumi.Output<string | undefined>;
     /**
@@ -147,7 +149,9 @@ export class PrivateDns extends pulumi.CustomResource {
      */
     declare public readonly primaryVswitchIp: pulumi.Output<string | undefined>;
     /**
-     * The type of Private DNS instance
+     * The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      */
     declare public readonly privateDnsType: pulumi.Output<string>;
     /**
@@ -167,7 +171,7 @@ export class PrivateDns extends pulumi.CustomResource {
      */
     declare public readonly standbyVswitchIp: pulumi.Output<string | undefined>;
     /**
-     * status
+     * (String) status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -250,7 +254,7 @@ export class PrivateDns extends pulumi.CustomResource {
  */
 export interface PrivateDnsState {
     /**
-     * The id of Private DNS instance
+     * (String) The id of Private DNS instance
      */
     accessInstanceId?: pulumi.Input<string | undefined>;
     /**
@@ -266,7 +270,9 @@ export interface PrivateDnsState {
      */
     firewallTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * IP protocol
+     * The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      */
     ipProtocol?: pulumi.Input<string | undefined>;
     /**
@@ -290,7 +296,9 @@ export interface PrivateDnsState {
      */
     primaryVswitchIp?: pulumi.Input<string | undefined>;
     /**
-     * The type of Private DNS instance
+     * The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      */
     privateDnsType?: pulumi.Input<string | undefined>;
     /**
@@ -310,7 +318,7 @@ export interface PrivateDnsState {
      */
     standbyVswitchIp?: pulumi.Input<string | undefined>;
     /**
-     * status
+     * (String) status
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -336,7 +344,9 @@ export interface PrivateDnsArgs {
      */
     firewallTypes: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * IP protocol
+     * The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      */
     ipProtocol?: pulumi.Input<string | undefined>;
     /**
@@ -360,7 +370,9 @@ export interface PrivateDnsArgs {
      */
     primaryVswitchIp?: pulumi.Input<string | undefined>;
     /**
-     * The type of Private DNS instance
+     * The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      */
     privateDnsType: pulumi.Input<string>;
     /**

@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServerBackupPlansPlan {
     /**
-     * @return The creation time of backup plan.
+     * @return (String) The creation time of backup plan.
      * 
      */
     private String createTime;
@@ -24,44 +24,44 @@ public final class GetServerBackupPlansPlan {
      */
     private List<GetServerBackupPlansPlanDetail> details;
     /**
-     * @return Whether to disable the backup task. Valid values: `true`, `false`.
+     * @return (Bool) Whether to disable the backup task. Valid values: `true`, `false`.
      * 
      */
     private Boolean disabled;
     /**
-     * @return The ID of the server backup plan.
+     * @return (String) The ID of the server backup plan.
      * 
      */
     private String ecsServerBackupPlanId;
     /**
-     * @return The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+     * @return (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
      * 
      */
     private String ecsServerBackupPlanName;
     /**
-     * @return The ID of the server backup plan.
+     * @return (String) The ID of the server backup plan.
      * 
      */
     private String id;
     /**
-     * @return The ID of ECS Instance.
+     * @return (String) The ID of ECS Instance.
      * 
      */
     private String instanceId;
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     private String retention;
     /**
-     * @return Backup strategy.
+     * @return (String) Backup strategy.
      * 
      */
     private String schedule;
 
     private GetServerBackupPlansPlan() {}
     /**
-     * @return The creation time of backup plan.
+     * @return (String) The creation time of backup plan.
      * 
      */
     public String createTime() {
@@ -75,49 +75,49 @@ public final class GetServerBackupPlansPlan {
         return this.details;
     }
     /**
-     * @return Whether to disable the backup task. Valid values: `true`, `false`.
+     * @return (Bool) Whether to disable the backup task. Valid values: `true`, `false`.
      * 
      */
     public Boolean disabled() {
         return this.disabled;
     }
     /**
-     * @return The ID of the server backup plan.
+     * @return (String) The ID of the server backup plan.
      * 
      */
     public String ecsServerBackupPlanId() {
         return this.ecsServerBackupPlanId;
     }
     /**
-     * @return The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+     * @return (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
      * 
      */
     public String ecsServerBackupPlanName() {
         return this.ecsServerBackupPlanName;
     }
     /**
-     * @return The ID of the server backup plan.
+     * @return (String) The ID of the server backup plan.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of ECS Instance.
+     * @return (String) The ID of ECS Instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return Backup strategy.
+     * @return (String) Backup strategy.
      * 
      */
     public String schedule() {

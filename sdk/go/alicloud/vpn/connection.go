@@ -210,7 +210,7 @@ type Connection struct {
 	AutoConfigRoute pulumi.BoolPtrOutput `pulumi:"autoConfigRoute"`
 	// vpnBgp configuration. See `bgpConfig` below.
 	BgpConfig ConnectionBgpConfigOutput `pulumi:"bgpConfig"`
-	// The time when the IPsec-VPN connection was created.
+	// (Int) The time when the IPsec-VPN connection was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The ID of the customer gateway.
 	CustomerGatewayId pulumi.StringPtrOutput `pulumi:"customerGatewayId"`
@@ -230,19 +230,17 @@ type Connection struct {
 	IpsecConfig ConnectionIpsecConfigOutput `pulumi:"ipsecConfig"`
 	// The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
 	LocalSubnets pulumi.StringArrayOutput `pulumi:"localSubnets"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The network type of the IPsec connection. Value:
-	// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-	// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+	// The network type of the IPsec connection. Supported values:
 	NetworkType pulumi.StringPtrOutput `pulumi:"networkType"`
 	// The CIDR block of the local data center. This parameter is used for phase-two negotiation.
 	RemoteSubnets pulumi.StringArrayOutput `pulumi:"remoteSubnets"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -299,7 +297,7 @@ type connectionState struct {
 	AutoConfigRoute *bool `pulumi:"autoConfigRoute"`
 	// vpnBgp configuration. See `bgpConfig` below.
 	BgpConfig *ConnectionBgpConfig `pulumi:"bgpConfig"`
-	// The time when the IPsec-VPN connection was created.
+	// (Int) The time when the IPsec-VPN connection was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The ID of the customer gateway.
 	CustomerGatewayId *string `pulumi:"customerGatewayId"`
@@ -319,19 +317,17 @@ type connectionState struct {
 	IpsecConfig *ConnectionIpsecConfig `pulumi:"ipsecConfig"`
 	// The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
 	LocalSubnets []string `pulumi:"localSubnets"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
 	Name *string `pulumi:"name"`
-	// The network type of the IPsec connection. Value:
-	// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-	// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+	// The network type of the IPsec connection. Supported values:
 	NetworkType *string `pulumi:"networkType"`
 	// The CIDR block of the local data center. This parameter is used for phase-two negotiation.
 	RemoteSubnets []string `pulumi:"remoteSubnets"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status *string `pulumi:"status"`
 	// Tags.
 	Tags map[string]string `pulumi:"tags"`
@@ -350,7 +346,7 @@ type ConnectionState struct {
 	AutoConfigRoute pulumi.BoolPtrInput
 	// vpnBgp configuration. See `bgpConfig` below.
 	BgpConfig ConnectionBgpConfigPtrInput
-	// The time when the IPsec-VPN connection was created.
+	// (Int) The time when the IPsec-VPN connection was created.
 	CreateTime pulumi.IntPtrInput
 	// The ID of the customer gateway.
 	CustomerGatewayId pulumi.StringPtrInput
@@ -370,19 +366,17 @@ type ConnectionState struct {
 	IpsecConfig ConnectionIpsecConfigPtrInput
 	// The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
 	LocalSubnets pulumi.StringArrayInput
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
 	Name pulumi.StringPtrInput
-	// The network type of the IPsec connection. Value:
-	// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-	// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+	// The network type of the IPsec connection. Supported values:
 	NetworkType pulumi.StringPtrInput
 	// The CIDR block of the local data center. This parameter is used for phase-two negotiation.
 	RemoteSubnets pulumi.StringArrayInput
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The negotiation status of Tunnel.
+	// (String) The negotiation status of Tunnel.
 	Status pulumi.StringPtrInput
 	// Tags.
 	Tags pulumi.StringMapInput
@@ -429,13 +423,11 @@ type connectionArgs struct {
 	IpsecConfig *ConnectionIpsecConfig `pulumi:"ipsecConfig"`
 	// The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
 	LocalSubnets []string `pulumi:"localSubnets"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
 	Name *string `pulumi:"name"`
-	// The network type of the IPsec connection. Value:
-	// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-	// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+	// The network type of the IPsec connection. Supported values:
 	NetworkType *string `pulumi:"networkType"`
 	// The CIDR block of the local data center. This parameter is used for phase-two negotiation.
 	RemoteSubnets []string `pulumi:"remoteSubnets"`
@@ -475,13 +467,11 @@ type ConnectionArgs struct {
 	IpsecConfig ConnectionIpsecConfigPtrInput
 	// The CIDR block of the VPC to be connected with the local data center. This parameter is used for phase-two negotiation.
 	LocalSubnets pulumi.StringArrayInput
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
 	Name pulumi.StringPtrInput
-	// The network type of the IPsec connection. Value:
-	// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-	// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+	// The network type of the IPsec connection. Supported values:
 	NetworkType pulumi.StringPtrInput
 	// The CIDR block of the local data center. This parameter is used for phase-two negotiation.
 	RemoteSubnets pulumi.StringArrayInput
@@ -594,7 +584,7 @@ func (o ConnectionOutput) BgpConfig() ConnectionBgpConfigOutput {
 	return o.ApplyT(func(v *Connection) ConnectionBgpConfigOutput { return v.BgpConfig }).(ConnectionBgpConfigOutput)
 }
 
-// The time when the IPsec-VPN connection was created.
+// (Int) The time when the IPsec-VPN connection was created.
 func (o ConnectionOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Connection) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -644,16 +634,14 @@ func (o ConnectionOutput) LocalSubnets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringArrayOutput { return v.LocalSubnets }).(pulumi.StringArrayOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_connection_name' instead.
+// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.216.0. New field 'vpn_connection_name' instead.
 func (o ConnectionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The network type of the IPsec connection. Value:
-// - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-// - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+// The network type of the IPsec connection. Supported values:
 func (o ConnectionOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringPtrOutput { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
@@ -663,12 +651,12 @@ func (o ConnectionOutput) RemoteSubnets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringArrayOutput { return v.RemoteSubnets }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o ConnectionOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The negotiation status of Tunnel.
+// (String) The negotiation status of Tunnel.
 func (o ConnectionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -33,7 +33,7 @@ public final class MilvusInstanceComponent {
      */
     private @Nullable List<MilvusInstanceComponentDataDisk> dataDisks;
     /**
-     * @return Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+     * @return Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
      * 
      */
     private @Nullable String diskSizeType;
@@ -82,7 +82,7 @@ public final class MilvusInstanceComponent {
         return this.dataDisks == null ? List.of() : this.dataDisks;
     }
     /**
-     * @return Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+     * @return Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
      * 
      */
     public Optional<String> diskSizeType() {

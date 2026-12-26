@@ -13,9 +13,21 @@ namespace Pulumi.AliCloud.Dns.Outputs
     [OutputType]
     public sealed class GetDomainsDomainRecordLineResult
     {
+        /// <summary>
+        /// (String) The code of the parent line.
+        /// </summary>
         public readonly string FatherCode;
+        /// <summary>
+        /// (String) The code of the line.
+        /// </summary>
         public readonly string LineCode;
+        /// <summary>
+        /// (String) The display name of the line.
+        /// </summary>
         public readonly string LineDisplayName;
+        /// <summary>
+        /// (String) The name of the line.
+        /// </summary>
         public readonly string LineName;
 
         [OutputConstructor]

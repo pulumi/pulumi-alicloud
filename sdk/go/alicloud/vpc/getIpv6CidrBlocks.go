@@ -110,11 +110,11 @@ type GetIpv6CidrBlocksArgs struct {
 
 // A collection of values returned by getIpv6CidrBlocks.
 type GetIpv6CidrBlocksResult struct {
-	// A list of Ipv6 Cidr Block Entries. Each element contains the following attributes:
+	// A list of Ipv6 Cidr Block Entries.
 	Blocks []GetIpv6CidrBlocksBlock `pulumi:"blocks"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Ipv6 Cidr Block IDs.
+	// (List) A list of Ipv6 Cidr Block IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	VpcId      string   `pulumi:"vpcId"`
@@ -155,7 +155,7 @@ func (o GetIpv6CidrBlocksResultOutput) ToGetIpv6CidrBlocksResultOutputWithContex
 	return o
 }
 
-// A list of Ipv6 Cidr Block Entries. Each element contains the following attributes:
+// A list of Ipv6 Cidr Block Entries.
 func (o GetIpv6CidrBlocksResultOutput) Blocks() GetIpv6CidrBlocksBlockArrayOutput {
 	return o.ApplyT(func(v GetIpv6CidrBlocksResult) []GetIpv6CidrBlocksBlock { return v.Blocks }).(GetIpv6CidrBlocksBlockArrayOutput)
 }
@@ -165,7 +165,7 @@ func (o GetIpv6CidrBlocksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6CidrBlocksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Ipv6 Cidr Block IDs.
+// (List) A list of Ipv6 Cidr Block IDs.
 func (o GetIpv6CidrBlocksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6CidrBlocksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

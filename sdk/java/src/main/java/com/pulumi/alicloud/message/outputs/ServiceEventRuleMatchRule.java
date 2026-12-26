@@ -11,45 +11,21 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class ServiceEventRuleMatchRule {
-    /**
-     * @return Match state. valid values: `true`, `false`.
-     * 
-     */
     private @Nullable String matchState;
     private @Nullable String name;
-    /**
-     * @return Prefix matching rule.
-     * 
-     */
     private @Nullable String prefix;
-    /**
-     * @return Suffix matching rule.
-     * 
-     */
     private @Nullable String suffix;
 
     private ServiceEventRuleMatchRule() {}
-    /**
-     * @return Match state. valid values: `true`, `false`.
-     * 
-     */
     public Optional<String> matchState() {
         return Optional.ofNullable(this.matchState);
     }
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
-    /**
-     * @return Prefix matching rule.
-     * 
-     */
     public Optional<String> prefix() {
         return Optional.ofNullable(this.prefix);
     }
-    /**
-     * @return Suffix matching rule.
-     * 
-     */
     public Optional<String> suffix() {
         return Optional.ofNullable(this.suffix);
     }

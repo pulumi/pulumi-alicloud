@@ -108,28 +108,28 @@ public class AccessRule extends com.pulumi.resources.CustomResource {
         return this.accessGroupName;
     }
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      * 
      */
     @Export(name="accessRuleId", refs={String.class}, tree="[0]")
     private Output<String> accessRuleId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Output<String> accessRuleId() {
         return this.accessRuleId;
     }
     /**
-     * filesystem type. include standard, extreme.
+     * filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
      * 
      */
     @Export(name="fileSystemType", refs={String.class}, tree="[0]")
     private Output<String> fileSystemType;
 
     /**
-     * @return filesystem type. include standard, extreme.
+     * @return filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
      * 
      */
     public Output<String> fileSystemType() {
@@ -150,42 +150,42 @@ public class AccessRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ipv6SourceCidrIp);
     }
     /**
-     * Priority.
+     * Priority. Default Value: `1`.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> priority;
 
     /**
-     * @return Priority.
+     * @return Priority. Default Value: `1`.
      * 
      */
     public Output<Optional<Integer>> priority() {
         return Codegen.optional(this.priority);
     }
     /**
-     * (Available since v1.256.0) The region ID.
+     * (String, Available since v1.256.0) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.256.0) The region ID.
+     * @return (String, Available since v1.256.0) The region ID.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * RWAccess.
+     * RWAccess. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     @Export(name="rwAccessType", refs={String.class}, tree="[0]")
     private Output<String> rwAccessType;
 
     /**
-     * @return RWAccess.
+     * @return RWAccess. Valid values: `RDWR`, `RDONLY`.
      * 
      */
     public Output<String> rwAccessType() {
@@ -206,14 +206,14 @@ public class AccessRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceCidrIp);
     }
     /**
-     * UserAccess.
+     * UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
      * 
      */
     @Export(name="userAccessType", refs={String.class}, tree="[0]")
     private Output<String> userAccessType;
 
     /**
-     * @return UserAccess.
+     * @return UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
      * 
      */
     public Output<String> userAccessType() {

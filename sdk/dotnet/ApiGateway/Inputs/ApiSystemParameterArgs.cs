@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.ApiGateway.Inputs
     public sealed class ApiSystemParameterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// System parameter location; values: 'HEAD' and 'QUERY'.
+        /// System parameter location; values: `HEAD` and `QUERY`.
         /// </summary>
         [Input("in", required: true)]
         public Input<string> In { get; set; } = null!;

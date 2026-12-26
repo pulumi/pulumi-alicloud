@@ -73,7 +73,7 @@ class GetEventNotifyPoliciesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Event Notify Policy IDs.
+        (List) A list of Event Notify Policy IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -81,7 +81,7 @@ class GetEventNotifyPoliciesResult:
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the notification policy.
+        (String) The name of the notification policy.
         """
         return pulumi.get(self, "name")
 
@@ -104,7 +104,7 @@ class GetEventNotifyPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetEventNotifyPoliciesPolicyResult']:
         """
-        A list of Event Notify Policy Entries. Each element contains the following attributes:
+        A list of Event Notify Policy Entries.
         """
         return pulumi.get(self, "policies")
 
@@ -112,7 +112,7 @@ class GetEventNotifyPoliciesResult:
     @pulumi.getter
     def workspace(self) -> _builtins.str:
         """
-        The workspace ID, which is used to isolate notification policy resources for different business workspaces.
+        (String) The workspace ID, which is used to isolate notification policy resources for different business workspaces.
         """
         return pulumi.get(self, "workspace")
 

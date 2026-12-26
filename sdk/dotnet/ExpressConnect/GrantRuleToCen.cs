@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> CenOwnerId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.263.0) The time when the instance was created.
+        /// (String, Available since v1.263.0) The time when the instance was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? CenOwnerId { get; set; }
 
         /// <summary>
-        /// (Available since v1.263.0) The time when the instance was created.
+        /// (String, Available since v1.263.0) The time when the instance was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

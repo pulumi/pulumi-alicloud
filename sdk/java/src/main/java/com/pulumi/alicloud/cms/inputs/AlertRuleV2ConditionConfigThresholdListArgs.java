@@ -17,14 +17,14 @@ public final class AlertRuleV2ConditionConfigThresholdListArgs extends com.pulum
     public static final AlertRuleV2ConditionConfigThresholdListArgs Empty = new AlertRuleV2ConditionConfigThresholdListArgs();
 
     /**
-     * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -32,14 +32,14 @@ public final class AlertRuleV2ConditionConfigThresholdListArgs extends com.pulum
     }
 
     /**
-     * Threshold
+     * Threshold.
      * 
      */
     @Import(name="threshold")
     private @Nullable Output<Double> threshold;
 
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<Output<Double>> threshold() {
@@ -72,7 +72,7 @@ public final class AlertRuleV2ConditionConfigThresholdListArgs extends com.pulum
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class AlertRuleV2ConditionConfigThresholdListArgs extends com.pulum
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class AlertRuleV2ConditionConfigThresholdListArgs extends com.pulum
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class AlertRuleV2ConditionConfigThresholdListArgs extends com.pulum
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 

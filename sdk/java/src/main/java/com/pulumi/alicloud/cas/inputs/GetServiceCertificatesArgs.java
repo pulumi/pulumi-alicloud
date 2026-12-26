@@ -63,7 +63,7 @@ public final class GetServiceCertificatesArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+     * The language of the content within the request and response.
      * 
      * @deprecated Field `lang` has been deprecated from provider version 1.232.0.
      * 
@@ -73,7 +73,7 @@ public final class GetServiceCertificatesArgs extends com.pulumi.resources.Invok
     private @Nullable Output<String> lang;
 
     /**
-     * @return The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+     * @return The language of the content within the request and response.
      * 
      * @deprecated Field `lang` has been deprecated from provider version 1.232.0.
      * 
@@ -216,7 +216,7 @@ public final class GetServiceCertificatesArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param lang The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+         * @param lang The language of the content within the request and response.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class GetServiceCertificatesArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param lang The language of the content within the request and response. **Note:** Field `lang` has been deprecated from provider version 1.232.0.
+         * @param lang The language of the content within the request and response.
          * 
          * @return builder
          * 

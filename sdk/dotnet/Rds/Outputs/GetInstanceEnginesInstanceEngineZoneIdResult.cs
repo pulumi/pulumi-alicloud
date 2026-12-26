@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetInstanceEnginesInstanceEngineZoneIdResult
     {
         /// <summary>
-        /// The Zone to launch the DB instance
+        /// (String) The Zone to launch the DB instance
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of sub zone ids which in the id - e.g If `Id` is `cn-beijing-MAZ5(a,b)`, `SubZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
+        /// (List) A list of sub zone ids which in the id - e.g If `Id` is `cn-beijing-MAZ5(a,b)`, `SubZoneIds` will be `["cn-beijing-a", "cn-beijing-b"]`.
         /// </summary>
         public readonly ImmutableArray<string> SubZoneIds;
 

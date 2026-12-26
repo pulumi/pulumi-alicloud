@@ -106,15 +106,22 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly cacheSize: pulumi.Output<number>;
     /**
-     * The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      */
     declare public /*out*/ readonly cpu: pulumi.Output<number>;
     /**
-     * The time when DBCluster is created.
+     * (String) The time when DBCluster is created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      */
     declare public readonly dbClusterClass: pulumi.Output<string>;
     /**
@@ -122,7 +129,7 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly dbClusterDescription: pulumi.Output<string>;
     /**
-     * The id of the cluster.
+     * (String) The id of the cluster.
      */
     declare public /*out*/ readonly dbClusterId: pulumi.Output<string>;
     /**
@@ -134,19 +141,19 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly desiredParams: pulumi.Output<outputs.selectdb.DbClusterDesiredParam[] | undefined>;
     /**
-     * The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      */
     declare public readonly desiredStatus: pulumi.Output<string | undefined>;
     /**
-     * The engine of DBCluster. Always `selectdb`.
+     * (String) The engine of DBCluster. Always `selectdb`.
      */
     declare public /*out*/ readonly engine: pulumi.Output<string>;
     /**
-     * The version of DBCluster.
+     * (String) The version of DBCluster.
      */
     declare public /*out*/ readonly engineVersion: pulumi.Output<string>;
     /**
-     * The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      */
     declare public /*out*/ readonly memory: pulumi.Output<number>;
     /**
@@ -158,19 +165,19 @@ export class DbCluster extends pulumi.CustomResource {
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The ID of region for the cluster.
+     * (String) The ID of region for the cluster.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The current status of the resource.
+     * (String) The current status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The ID of the VPC for the cluster.
+     * (String) The ID of the VPC for the cluster.
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
     /**
-     * The ID of zone for the cluster.
+     * (String) The ID of zone for the cluster.
      */
     declare public /*out*/ readonly zoneId: pulumi.Output<string>;
 
@@ -255,15 +262,22 @@ export interface DbClusterState {
      */
     cacheSize?: pulumi.Input<number | undefined>;
     /**
-     * The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * The time when DBCluster is created.
+     * (String) The time when DBCluster is created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      */
     dbClusterClass?: pulumi.Input<string | undefined>;
     /**
@@ -271,7 +285,7 @@ export interface DbClusterState {
      */
     dbClusterDescription?: pulumi.Input<string | undefined>;
     /**
-     * The id of the cluster.
+     * (String) The id of the cluster.
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
@@ -283,19 +297,19 @@ export interface DbClusterState {
      */
     desiredParams?: pulumi.Input<pulumi.Input<inputs.selectdb.DbClusterDesiredParam>[] | undefined>;
     /**
-     * The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      */
     desiredStatus?: pulumi.Input<string | undefined>;
     /**
-     * The engine of DBCluster. Always `selectdb`.
+     * (String) The engine of DBCluster. Always `selectdb`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
-     * The version of DBCluster.
+     * (String) The version of DBCluster.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+     * (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
      */
     memory?: pulumi.Input<number | undefined>;
     /**
@@ -307,19 +321,19 @@ export interface DbClusterState {
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of region for the cluster.
+     * (String) The ID of region for the cluster.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The current status of the resource.
+     * (String) The current status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC for the cluster.
+     * (String) The ID of the VPC for the cluster.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of zone for the cluster.
+     * (String) The ID of zone for the cluster.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }
@@ -333,7 +347,14 @@ export interface DbClusterArgs {
      */
     cacheSize: pulumi.Input<number>;
     /**
-     * The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The DBCluster class. Supported values:
+     * - `selectdb.xlarge`: 4 vCPU and 32 GB.
+     * - `selectdb.2xlarge`: 8 vCPU and 64 GB.
+     * - `selectdb.4xlarge`: 16 vCPU and 128 GB.
+     * - `selectdb.8xlarge`: 32 vCPU and 256 GB.
+     * - `selectdb.16xlarge`: 64 vCPU and 512 GB.
+     * - `selectdb.24xlarge`: 96 vCPU and 768 GB.
+     * - `selectdb.32xlarge`: 128 vCPU and 1024 GB.
      */
     dbClusterClass: pulumi.Input<string>;
     /**
@@ -349,7 +370,7 @@ export interface DbClusterArgs {
      */
     desiredParams?: pulumi.Input<pulumi.Input<inputs.selectdb.DbClusterDesiredParam>[] | undefined>;
     /**
-     * The desired status for the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * The desired status for the resource. Valid values: `STOPPING`, `STARTING`, `RESTART`.
      */
     desiredStatus?: pulumi.Input<string | undefined>;
     /**

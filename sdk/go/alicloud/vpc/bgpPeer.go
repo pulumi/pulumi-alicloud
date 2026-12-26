@@ -108,11 +108,13 @@ import (
 type BgpPeer struct {
 	pulumi.CustomResourceState
 
-	// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+	// The BFD hop count. Valid values: `1` to `255`.
+	//
+	// > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
 	BfdMultiHop pulumi.IntPtrOutput `pulumi:"bfdMultiHop"`
 	// The ID of the BGP group.
 	BgpGroupId pulumi.StringOutput `pulumi:"bgpGroupId"`
-	// The name of the BGP neighbor.
+	// (String) The name of the BGP neighbor.
 	BgpPeerName pulumi.StringOutput `pulumi:"bgpPeerName"`
 	// Specifies whether to enable the Bidirectional Forwarding Detection (BFD) feature.
 	EnableBfd pulumi.BoolPtrOutput `pulumi:"enableBfd"`
@@ -120,7 +122,7 @@ type BgpPeer struct {
 	IpVersion pulumi.StringOutput `pulumi:"ipVersion"`
 	// The IP address of the BGP peer.
 	PeerIpAddress pulumi.StringOutput `pulumi:"peerIpAddress"`
-	// Status of BGP neighbors.
+	// (String) Status of BGP neighbors.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -157,11 +159,13 @@ func GetBgpPeer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BgpPeer resources.
 type bgpPeerState struct {
-	// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+	// The BFD hop count. Valid values: `1` to `255`.
+	//
+	// > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
 	BfdMultiHop *int `pulumi:"bfdMultiHop"`
 	// The ID of the BGP group.
 	BgpGroupId *string `pulumi:"bgpGroupId"`
-	// The name of the BGP neighbor.
+	// (String) The name of the BGP neighbor.
 	BgpPeerName *string `pulumi:"bgpPeerName"`
 	// Specifies whether to enable the Bidirectional Forwarding Detection (BFD) feature.
 	EnableBfd *bool `pulumi:"enableBfd"`
@@ -169,16 +173,18 @@ type bgpPeerState struct {
 	IpVersion *string `pulumi:"ipVersion"`
 	// The IP address of the BGP peer.
 	PeerIpAddress *string `pulumi:"peerIpAddress"`
-	// Status of BGP neighbors.
+	// (String) Status of BGP neighbors.
 	Status *string `pulumi:"status"`
 }
 
 type BgpPeerState struct {
-	// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+	// The BFD hop count. Valid values: `1` to `255`.
+	//
+	// > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
 	BfdMultiHop pulumi.IntPtrInput
 	// The ID of the BGP group.
 	BgpGroupId pulumi.StringPtrInput
-	// The name of the BGP neighbor.
+	// (String) The name of the BGP neighbor.
 	BgpPeerName pulumi.StringPtrInput
 	// Specifies whether to enable the Bidirectional Forwarding Detection (BFD) feature.
 	EnableBfd pulumi.BoolPtrInput
@@ -186,7 +192,7 @@ type BgpPeerState struct {
 	IpVersion pulumi.StringPtrInput
 	// The IP address of the BGP peer.
 	PeerIpAddress pulumi.StringPtrInput
-	// Status of BGP neighbors.
+	// (String) Status of BGP neighbors.
 	Status pulumi.StringPtrInput
 }
 
@@ -201,7 +207,9 @@ func BgpPeerExists(ctx *pulumi.Context,
 }
 
 type bgpPeerArgs struct {
-	// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+	// The BFD hop count. Valid values: `1` to `255`.
+	//
+	// > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
 	BfdMultiHop *int `pulumi:"bfdMultiHop"`
 	// The ID of the BGP group.
 	BgpGroupId string `pulumi:"bgpGroupId"`
@@ -215,7 +223,9 @@ type bgpPeerArgs struct {
 
 // The set of arguments for constructing a BgpPeer resource.
 type BgpPeerArgs struct {
-	// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+	// The BFD hop count. Valid values: `1` to `255`.
+	//
+	// > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
 	BfdMultiHop pulumi.IntPtrInput
 	// The ID of the BGP group.
 	BgpGroupId pulumi.StringInput
@@ -314,7 +324,9 @@ func (o BgpPeerOutput) ToBgpPeerOutputWithContext(ctx context.Context) BgpPeerOu
 	return o
 }
 
-// The BFD hop count. Valid values: `1` to `255`. **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
+// The BFD hop count. Valid values: `1` to `255`.
+//
+// > **NOTE:** The attribute is valid when the attribute `enableBfd` is `true`. The parameter specifies the maximum number of network devices that a packet can traverse from the source to the destination. You can set a proper value based on the factors that affect the physical connection.
 func (o BgpPeerOutput) BfdMultiHop() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BgpPeer) pulumi.IntPtrOutput { return v.BfdMultiHop }).(pulumi.IntPtrOutput)
 }
@@ -324,7 +336,7 @@ func (o BgpPeerOutput) BgpGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpPeer) pulumi.StringOutput { return v.BgpGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the BGP neighbor.
+// (String) The name of the BGP neighbor.
 func (o BgpPeerOutput) BgpPeerName() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpPeer) pulumi.StringOutput { return v.BgpPeerName }).(pulumi.StringOutput)
 }
@@ -344,7 +356,7 @@ func (o BgpPeerOutput) PeerIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpPeer) pulumi.StringOutput { return v.PeerIpAddress }).(pulumi.StringOutput)
 }
 
-// Status of BGP neighbors.
+// (String) Status of BGP neighbors.
 func (o BgpPeerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpPeer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

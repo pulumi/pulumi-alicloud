@@ -18,7 +18,7 @@ type ConsumerGroupConsumeRetryPolicy struct {
 	DeadLetterTargetTopic *string `pulumi:"deadLetterTargetTopic"`
 	// Maximum number of retries.
 	MaxRetryTimes *int `pulumi:"maxRetryTimes"`
-	// Consume retry policy.
+	// Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
 	RetryPolicy *string `pulumi:"retryPolicy"`
 }
 
@@ -38,7 +38,7 @@ type ConsumerGroupConsumeRetryPolicyArgs struct {
 	DeadLetterTargetTopic pulumi.StringPtrInput `pulumi:"deadLetterTargetTopic"`
 	// Maximum number of retries.
 	MaxRetryTimes pulumi.IntPtrInput `pulumi:"maxRetryTimes"`
-	// Consume retry policy.
+	// Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
 	RetryPolicy pulumi.StringPtrInput `pulumi:"retryPolicy"`
 }
 
@@ -129,7 +129,7 @@ func (o ConsumerGroupConsumeRetryPolicyOutput) MaxRetryTimes() pulumi.IntPtrOutp
 	return o.ApplyT(func(v ConsumerGroupConsumeRetryPolicy) *int { return v.MaxRetryTimes }).(pulumi.IntPtrOutput)
 }
 
-// Consume retry policy.
+// Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
 func (o ConsumerGroupConsumeRetryPolicyOutput) RetryPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConsumerGroupConsumeRetryPolicy) *string { return v.RetryPolicy }).(pulumi.StringPtrOutput)
 }
@@ -178,7 +178,7 @@ func (o ConsumerGroupConsumeRetryPolicyPtrOutput) MaxRetryTimes() pulumi.IntPtrO
 	}).(pulumi.IntPtrOutput)
 }
 
-// Consume retry policy.
+// Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
 func (o ConsumerGroupConsumeRetryPolicyPtrOutput) RetryPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConsumerGroupConsumeRetryPolicy) *string {
 		if v == nil {
@@ -520,11 +520,11 @@ func (o RocketMQInstanceNetworkInfoPtrOutput) VpcInfo() RocketMQInstanceNetworkI
 }
 
 type RocketMQInstanceNetworkInfoEndpoint struct {
-	// Access point type.
+	// (String) Access point type.
 	EndpointType *string `pulumi:"endpointType"`
-	// Access point address.
+	// (String) Access point address.
 	EndpointUrl *string `pulumi:"endpointUrl"`
-	// White list of access addresses.
+	// (List) White list of access addresses.
 	IpWhiteLists []string `pulumi:"ipWhiteLists"`
 }
 
@@ -540,11 +540,11 @@ type RocketMQInstanceNetworkInfoEndpointInput interface {
 }
 
 type RocketMQInstanceNetworkInfoEndpointArgs struct {
-	// Access point type.
+	// (String) Access point type.
 	EndpointType pulumi.StringPtrInput `pulumi:"endpointType"`
-	// Access point address.
+	// (String) Access point address.
 	EndpointUrl pulumi.StringPtrInput `pulumi:"endpointUrl"`
-	// White list of access addresses.
+	// (List) White list of access addresses.
 	IpWhiteLists pulumi.StringArrayInput `pulumi:"ipWhiteLists"`
 }
 
@@ -599,17 +599,17 @@ func (o RocketMQInstanceNetworkInfoEndpointOutput) ToRocketMQInstanceNetworkInfo
 	return o
 }
 
-// Access point type.
+// (String) Access point type.
 func (o RocketMQInstanceNetworkInfoEndpointOutput) EndpointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RocketMQInstanceNetworkInfoEndpoint) *string { return v.EndpointType }).(pulumi.StringPtrOutput)
 }
 
-// Access point address.
+// (String) Access point address.
 func (o RocketMQInstanceNetworkInfoEndpointOutput) EndpointUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RocketMQInstanceNetworkInfoEndpoint) *string { return v.EndpointUrl }).(pulumi.StringPtrOutput)
 }
 
-// White list of access addresses.
+// (List) White list of access addresses.
 func (o RocketMQInstanceNetworkInfoEndpointOutput) IpWhiteLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v RocketMQInstanceNetworkInfoEndpoint) []string { return v.IpWhiteLists }).(pulumi.StringArrayOutput)
 }
@@ -861,7 +861,7 @@ type RocketMQInstanceNetworkInfoVpcInfo struct {
 	//
 	// Deprecated: Field 'vswitch_id' has been deprecated from provider version 1.231.0. New field 'vswitches' instead.
 	VswitchId *string `pulumi:"vswitchId"`
-	// Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+	// Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
 	Vswitches []RocketMQInstanceNetworkInfoVpcInfoVswitch `pulumi:"vswitches"`
 }
 
@@ -885,7 +885,7 @@ type RocketMQInstanceNetworkInfoVpcInfoArgs struct {
 	//
 	// Deprecated: Field 'vswitch_id' has been deprecated from provider version 1.231.0. New field 'vswitches' instead.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
-	// Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+	// Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
 	Vswitches RocketMQInstanceNetworkInfoVpcInfoVswitchArrayInput `pulumi:"vswitches"`
 }
 
@@ -983,7 +983,7 @@ func (o RocketMQInstanceNetworkInfoVpcInfoOutput) VswitchId() pulumi.StringPtrOu
 	return o.ApplyT(func(v RocketMQInstanceNetworkInfoVpcInfo) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }
 
-// Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+// Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
 func (o RocketMQInstanceNetworkInfoVpcInfoOutput) Vswitches() RocketMQInstanceNetworkInfoVpcInfoVswitchArrayOutput {
 	return o.ApplyT(func(v RocketMQInstanceNetworkInfoVpcInfo) []RocketMQInstanceNetworkInfoVpcInfoVswitch {
 		return v.Vswitches
@@ -1046,7 +1046,7 @@ func (o RocketMQInstanceNetworkInfoVpcInfoPtrOutput) VswitchId() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+// Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
 func (o RocketMQInstanceNetworkInfoVpcInfoPtrOutput) Vswitches() RocketMQInstanceNetworkInfoVpcInfoVswitchArrayOutput {
 	return o.ApplyT(func(v *RocketMQInstanceNetworkInfoVpcInfo) []RocketMQInstanceNetworkInfoVpcInfoVswitch {
 		if v == nil {
@@ -1154,7 +1154,7 @@ func (o RocketMQInstanceNetworkInfoVpcInfoVswitchArrayOutput) Index(i pulumi.Int
 }
 
 type RocketMQInstanceProductInfo struct {
-	// is open auto scaling.
+	// is open auto scaling. If not specified, the value on the server side is retained.
 	AutoScaling *bool `pulumi:"autoScaling"`
 	// Duration of message retention. Unit: hours.  For the range of values, please refer to [Usage Limits](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/usage-limits)>Resource Quotas>Limitations on Message Retention.  The message storage in AlibabaCloud RocketMQ is fully implemented in a serverless and elastic manner, with charges based on the actual storage space. You can control the storage capacity of messages by adjusting the duration of message retention. For more information, please see [Storage Fees](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/storage-fees).
 	MessageRetentionTime *int `pulumi:"messageRetentionTime"`
@@ -1166,7 +1166,7 @@ type RocketMQInstanceProductInfo struct {
 	StorageEncryption *bool `pulumi:"storageEncryption"`
 	// The key for encryption at rest.
 	StorageSecretKey *string `pulumi:"storageSecretKey"`
-	// is support auto scaling.
+	// (Bool) is support auto scaling.
 	SupportAutoScaling *bool `pulumi:"supportAutoScaling"`
 	// Whether to enable the message trace function. Valid values: `true`, `false`.
 	TraceOn *bool `pulumi:"traceOn"`
@@ -1184,7 +1184,7 @@ type RocketMQInstanceProductInfoInput interface {
 }
 
 type RocketMQInstanceProductInfoArgs struct {
-	// is open auto scaling.
+	// is open auto scaling. If not specified, the value on the server side is retained.
 	AutoScaling pulumi.BoolPtrInput `pulumi:"autoScaling"`
 	// Duration of message retention. Unit: hours.  For the range of values, please refer to [Usage Limits](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/usage-limits)>Resource Quotas>Limitations on Message Retention.  The message storage in AlibabaCloud RocketMQ is fully implemented in a serverless and elastic manner, with charges based on the actual storage space. You can control the storage capacity of messages by adjusting the duration of message retention. For more information, please see [Storage Fees](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/storage-fees).
 	MessageRetentionTime pulumi.IntPtrInput `pulumi:"messageRetentionTime"`
@@ -1196,7 +1196,7 @@ type RocketMQInstanceProductInfoArgs struct {
 	StorageEncryption pulumi.BoolPtrInput `pulumi:"storageEncryption"`
 	// The key for encryption at rest.
 	StorageSecretKey pulumi.StringPtrInput `pulumi:"storageSecretKey"`
-	// is support auto scaling.
+	// (Bool) is support auto scaling.
 	SupportAutoScaling pulumi.BoolPtrInput `pulumi:"supportAutoScaling"`
 	// Whether to enable the message trace function. Valid values: `true`, `false`.
 	TraceOn pulumi.BoolPtrInput `pulumi:"traceOn"`
@@ -1279,7 +1279,7 @@ func (o RocketMQInstanceProductInfoOutput) ToRocketMQInstanceProductInfoPtrOutpu
 	}).(RocketMQInstanceProductInfoPtrOutput)
 }
 
-// is open auto scaling.
+// is open auto scaling. If not specified, the value on the server side is retained.
 func (o RocketMQInstanceProductInfoOutput) AutoScaling() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RocketMQInstanceProductInfo) *bool { return v.AutoScaling }).(pulumi.BoolPtrOutput)
 }
@@ -1309,7 +1309,7 @@ func (o RocketMQInstanceProductInfoOutput) StorageSecretKey() pulumi.StringPtrOu
 	return o.ApplyT(func(v RocketMQInstanceProductInfo) *string { return v.StorageSecretKey }).(pulumi.StringPtrOutput)
 }
 
-// is support auto scaling.
+// (Bool) is support auto scaling.
 func (o RocketMQInstanceProductInfoOutput) SupportAutoScaling() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RocketMQInstanceProductInfo) *bool { return v.SupportAutoScaling }).(pulumi.BoolPtrOutput)
 }
@@ -1343,7 +1343,7 @@ func (o RocketMQInstanceProductInfoPtrOutput) Elem() RocketMQInstanceProductInfo
 	}).(RocketMQInstanceProductInfoOutput)
 }
 
-// is open auto scaling.
+// is open auto scaling. If not specified, the value on the server side is retained.
 func (o RocketMQInstanceProductInfoPtrOutput) AutoScaling() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RocketMQInstanceProductInfo) *bool {
 		if v == nil {
@@ -1403,7 +1403,7 @@ func (o RocketMQInstanceProductInfoPtrOutput) StorageSecretKey() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// is support auto scaling.
+// (Bool) is support auto scaling.
 func (o RocketMQInstanceProductInfoPtrOutput) SupportAutoScaling() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RocketMQInstanceProductInfo) *bool {
 		if v == nil {
@@ -1424,11 +1424,13 @@ func (o RocketMQInstanceProductInfoPtrOutput) TraceOn() pulumi.BoolPtrOutput {
 }
 
 type RocketMQInstanceSoftware struct {
-	// Upgrade time period.
+	// The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
+	//
+	// Deprecated: The RocketMQ API has deprecated maintainTime. Remove maintainTime from configuration; existing state remains readable.
 	MaintainTime *string `pulumi:"maintainTime"`
-	// Software version.
+	// (String) Software version.
 	SoftwareVersion *string `pulumi:"softwareVersion"`
-	// Upgrade method.
+	// (String) Upgrade method.
 	UpgradeMethod *string `pulumi:"upgradeMethod"`
 }
 
@@ -1444,11 +1446,13 @@ type RocketMQInstanceSoftwareInput interface {
 }
 
 type RocketMQInstanceSoftwareArgs struct {
-	// Upgrade time period.
+	// The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
+	//
+	// Deprecated: The RocketMQ API has deprecated maintainTime. Remove maintainTime from configuration; existing state remains readable.
 	MaintainTime pulumi.StringPtrInput `pulumi:"maintainTime"`
-	// Software version.
+	// (String) Software version.
 	SoftwareVersion pulumi.StringPtrInput `pulumi:"softwareVersion"`
-	// Upgrade method.
+	// (String) Upgrade method.
 	UpgradeMethod pulumi.StringPtrInput `pulumi:"upgradeMethod"`
 }
 
@@ -1529,17 +1533,19 @@ func (o RocketMQInstanceSoftwareOutput) ToRocketMQInstanceSoftwarePtrOutputWithC
 	}).(RocketMQInstanceSoftwarePtrOutput)
 }
 
-// Upgrade time period.
+// The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
+//
+// Deprecated: The RocketMQ API has deprecated maintainTime. Remove maintainTime from configuration; existing state remains readable.
 func (o RocketMQInstanceSoftwareOutput) MaintainTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RocketMQInstanceSoftware) *string { return v.MaintainTime }).(pulumi.StringPtrOutput)
 }
 
-// Software version.
+// (String) Software version.
 func (o RocketMQInstanceSoftwareOutput) SoftwareVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RocketMQInstanceSoftware) *string { return v.SoftwareVersion }).(pulumi.StringPtrOutput)
 }
 
-// Upgrade method.
+// (String) Upgrade method.
 func (o RocketMQInstanceSoftwareOutput) UpgradeMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RocketMQInstanceSoftware) *string { return v.UpgradeMethod }).(pulumi.StringPtrOutput)
 }
@@ -1568,7 +1574,9 @@ func (o RocketMQInstanceSoftwarePtrOutput) Elem() RocketMQInstanceSoftwareOutput
 	}).(RocketMQInstanceSoftwareOutput)
 }
 
-// Upgrade time period.
+// The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
+//
+// Deprecated: The RocketMQ API has deprecated maintainTime. Remove maintainTime from configuration; existing state remains readable.
 func (o RocketMQInstanceSoftwarePtrOutput) MaintainTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RocketMQInstanceSoftware) *string {
 		if v == nil {
@@ -1578,7 +1586,7 @@ func (o RocketMQInstanceSoftwarePtrOutput) MaintainTime() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// Software version.
+// (String) Software version.
 func (o RocketMQInstanceSoftwarePtrOutput) SoftwareVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RocketMQInstanceSoftware) *string {
 		if v == nil {
@@ -1588,7 +1596,7 @@ func (o RocketMQInstanceSoftwarePtrOutput) SoftwareVersion() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// Upgrade method.
+// (String) Upgrade method.
 func (o RocketMQInstanceSoftwarePtrOutput) UpgradeMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RocketMQInstanceSoftware) *string {
 		if v == nil {
@@ -1598,20 +1606,198 @@ func (o RocketMQInstanceSoftwarePtrOutput) UpgradeMethod() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
+type GetConsumerGroupsGroup struct {
+	// (String) The ID of the consumer group.
+	ConsumerGroupId string `pulumi:"consumerGroupId"`
+	// (String) The time when the consumer group was created.
+	CreateTime string `pulumi:"createTime"`
+	// The ID of the RocketMQ 5.0 instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (Int) The maximum receive TPS of the consumer group.
+	MaxReceiveTps int `pulumi:"maxReceiveTps"`
+	// (String) The consumption model of the consumer group, for example `LITE_SELECTIVE`. The value is empty for consumer groups that are not lite consumer groups.
+	MessageModel string `pulumi:"messageModel"`
+	// (String) The region ID of the consumer group.
+	RegionId string `pulumi:"regionId"`
+	// (String) The remark of the consumer group.
+	Remark string `pulumi:"remark"`
+	// (String) The status of the consumer group. Valid values: `CREATING` and `RUNNING`.
+	Status string `pulumi:"status"`
+	// (String) The name of the lite topic associated with the consumer group. The value is empty for consumer groups that are not bound to a lite topic.
+	TopicName string `pulumi:"topicName"`
+	// (String) The time when the consumer group was last updated.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetConsumerGroupsGroupInput is an input type that accepts GetConsumerGroupsGroupArgs and GetConsumerGroupsGroupOutput values.
+// You can construct a concrete instance of `GetConsumerGroupsGroupInput` via:
+//
+//	GetConsumerGroupsGroupArgs{...}
+type GetConsumerGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetConsumerGroupsGroupOutput() GetConsumerGroupsGroupOutput
+	ToGetConsumerGroupsGroupOutputWithContext(context.Context) GetConsumerGroupsGroupOutput
+}
+
+type GetConsumerGroupsGroupArgs struct {
+	// (String) The ID of the consumer group.
+	ConsumerGroupId pulumi.StringInput `pulumi:"consumerGroupId"`
+	// (String) The time when the consumer group was created.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// The ID of the RocketMQ 5.0 instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (Int) The maximum receive TPS of the consumer group.
+	MaxReceiveTps pulumi.IntInput `pulumi:"maxReceiveTps"`
+	// (String) The consumption model of the consumer group, for example `LITE_SELECTIVE`. The value is empty for consumer groups that are not lite consumer groups.
+	MessageModel pulumi.StringInput `pulumi:"messageModel"`
+	// (String) The region ID of the consumer group.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// (String) The remark of the consumer group.
+	Remark pulumi.StringInput `pulumi:"remark"`
+	// (String) The status of the consumer group. Valid values: `CREATING` and `RUNNING`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The name of the lite topic associated with the consumer group. The value is empty for consumer groups that are not bound to a lite topic.
+	TopicName pulumi.StringInput `pulumi:"topicName"`
+	// (String) The time when the consumer group was last updated.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetConsumerGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (i GetConsumerGroupsGroupArgs) ToGetConsumerGroupsGroupOutput() GetConsumerGroupsGroupOutput {
+	return i.ToGetConsumerGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetConsumerGroupsGroupArgs) ToGetConsumerGroupsGroupOutputWithContext(ctx context.Context) GetConsumerGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConsumerGroupsGroupOutput)
+}
+
+// GetConsumerGroupsGroupArrayInput is an input type that accepts GetConsumerGroupsGroupArray and GetConsumerGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetConsumerGroupsGroupArrayInput` via:
+//
+//	GetConsumerGroupsGroupArray{ GetConsumerGroupsGroupArgs{...} }
+type GetConsumerGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetConsumerGroupsGroupArrayOutput() GetConsumerGroupsGroupArrayOutput
+	ToGetConsumerGroupsGroupArrayOutputWithContext(context.Context) GetConsumerGroupsGroupArrayOutput
+}
+
+type GetConsumerGroupsGroupArray []GetConsumerGroupsGroupInput
+
+func (GetConsumerGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (i GetConsumerGroupsGroupArray) ToGetConsumerGroupsGroupArrayOutput() GetConsumerGroupsGroupArrayOutput {
+	return i.ToGetConsumerGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetConsumerGroupsGroupArray) ToGetConsumerGroupsGroupArrayOutputWithContext(ctx context.Context) GetConsumerGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConsumerGroupsGroupArrayOutput)
+}
+
+type GetConsumerGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetConsumerGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (o GetConsumerGroupsGroupOutput) ToGetConsumerGroupsGroupOutput() GetConsumerGroupsGroupOutput {
+	return o
+}
+
+func (o GetConsumerGroupsGroupOutput) ToGetConsumerGroupsGroupOutputWithContext(ctx context.Context) GetConsumerGroupsGroupOutput {
+	return o
+}
+
+// (String) The ID of the consumer group.
+func (o GetConsumerGroupsGroupOutput) ConsumerGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.ConsumerGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The time when the consumer group was created.
+func (o GetConsumerGroupsGroupOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// The ID of the RocketMQ 5.0 instance.
+func (o GetConsumerGroupsGroupOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (Int) The maximum receive TPS of the consumer group.
+func (o GetConsumerGroupsGroupOutput) MaxReceiveTps() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) int { return v.MaxReceiveTps }).(pulumi.IntOutput)
+}
+
+// (String) The consumption model of the consumer group, for example `LITE_SELECTIVE`. The value is empty for consumer groups that are not lite consumer groups.
+func (o GetConsumerGroupsGroupOutput) MessageModel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.MessageModel }).(pulumi.StringOutput)
+}
+
+// (String) The region ID of the consumer group.
+func (o GetConsumerGroupsGroupOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// (String) The remark of the consumer group.
+func (o GetConsumerGroupsGroupOutput) Remark() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.Remark }).(pulumi.StringOutput)
+}
+
+// (String) The status of the consumer group. Valid values: `CREATING` and `RUNNING`.
+func (o GetConsumerGroupsGroupOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The name of the lite topic associated with the consumer group. The value is empty for consumer groups that are not bound to a lite topic.
+func (o GetConsumerGroupsGroupOutput) TopicName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.TopicName }).(pulumi.StringOutput)
+}
+
+// (String) The time when the consumer group was last updated.
+func (o GetConsumerGroupsGroupOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConsumerGroupsGroup) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetConsumerGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConsumerGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConsumerGroupsGroup)(nil)).Elem()
+}
+
+func (o GetConsumerGroupsGroupArrayOutput) ToGetConsumerGroupsGroupArrayOutput() GetConsumerGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetConsumerGroupsGroupArrayOutput) ToGetConsumerGroupsGroupArrayOutputWithContext(ctx context.Context) GetConsumerGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetConsumerGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetConsumerGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConsumerGroupsGroup {
+		return vs[0].([]GetConsumerGroupsGroup)[vs[1].(int)]
+	}).(GetConsumerGroupsGroupOutput)
+}
+
 type GetGroupsGroup struct {
-	// The name of the group.
+	// (String) The name of the group.
 	GroupName string `pulumi:"groupName"`
 	// Specify the protocol applicable to the created Group ID. Valid values: `tcp`, `http`. Default to `tcp`.
 	GroupType string `pulumi:"groupType"`
-	// The name of the group.
+	// (String) The name of the group.
 	Id string `pulumi:"id"`
-	// Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+	// (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
 	IndependentNaming bool `pulumi:"independentNaming"`
 	// ID of the ONS Instance that owns the groups.
 	InstanceId string `pulumi:"instanceId"`
-	// The ID of the group owner, which is the Alibaba Cloud UID.
+	// (String) The ID of the group owner, which is the Alibaba Cloud UID.
 	Owner string `pulumi:"owner"`
-	// Remark of the group.
+	// (String) Remark of the group.
 	Remark string `pulumi:"remark"`
 	// A map of tags assigned to the Ons instance.
 	Tags map[string]string `pulumi:"tags"`
@@ -1629,19 +1815,19 @@ type GetGroupsGroupInput interface {
 }
 
 type GetGroupsGroupArgs struct {
-	// The name of the group.
+	// (String) The name of the group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
 	// Specify the protocol applicable to the created Group ID. Valid values: `tcp`, `http`. Default to `tcp`.
 	GroupType pulumi.StringInput `pulumi:"groupType"`
-	// The name of the group.
+	// (String) The name of the group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+	// (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
 	IndependentNaming pulumi.BoolInput `pulumi:"independentNaming"`
 	// ID of the ONS Instance that owns the groups.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The ID of the group owner, which is the Alibaba Cloud UID.
+	// (String) The ID of the group owner, which is the Alibaba Cloud UID.
 	Owner pulumi.StringInput `pulumi:"owner"`
-	// Remark of the group.
+	// (String) Remark of the group.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// A map of tags assigned to the Ons instance.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -1698,7 +1884,7 @@ func (o GetGroupsGroupOutput) ToGetGroupsGroupOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The name of the group.
+// (String) The name of the group.
 func (o GetGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
@@ -1708,12 +1894,12 @@ func (o GetGroupsGroupOutput) GroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupType }).(pulumi.StringOutput)
 }
 
-// The name of the group.
+// (String) The name of the group.
 func (o GetGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+// (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
 func (o GetGroupsGroupOutput) IndependentNaming() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGroupsGroup) bool { return v.IndependentNaming }).(pulumi.BoolOutput)
 }
@@ -1723,12 +1909,12 @@ func (o GetGroupsGroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the group owner, which is the Alibaba Cloud UID.
+// (String) The ID of the group owner, which is the Alibaba Cloud UID.
 func (o GetGroupsGroupOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Owner }).(pulumi.StringOutput)
 }
 
-// Remark of the group.
+// (String) Remark of the group.
 func (o GetGroupsGroupOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -1759,33 +1945,33 @@ func (o GetGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetGroupsGroupOutput
 }
 
 type GetInstancesInstance struct {
-	// The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
 	HttpInternalEndpoint string `pulumi:"httpInternalEndpoint"`
-	// The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
 	HttpInternetEndpoint string `pulumi:"httpInternetEndpoint"`
-	// The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
 	HttpInternetSecureEndpoint string `pulumi:"httpInternetSecureEndpoint"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id string `pulumi:"id"`
-	// Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+	// (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
 	IndependentNaming bool `pulumi:"independentNaming"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// Name of the instance.
+	// (String) Name of the instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+	// (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 	InstanceStatus int `pulumi:"instanceStatus"`
-	// The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+	// (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 	InstanceType int `pulumi:"instanceType"`
-	// The automatic release time of an Enterprise Platinum Edition instance.
+	// (String) The automatic release time of an Enterprise Platinum Edition instance.
 	ReleaseTime string `pulumi:"releaseTime"`
-	// This attribute is a concise description of instance.
+	// (String) This attribute is a concise description of instance.
 	Remark string `pulumi:"remark"`
 	// The status of Ons instance. Valid values: `0` deploying, `2` arrears, `5` running, `7` upgrading.
 	Status int `pulumi:"status"`
 	// A map of tags assigned to the Ons instance.
 	Tags map[string]string `pulumi:"tags"`
-	// The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
 	TcpEndpoint string `pulumi:"tcpEndpoint"`
 }
 
@@ -1801,33 +1987,33 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
 	HttpInternalEndpoint pulumi.StringInput `pulumi:"httpInternalEndpoint"`
-	// The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
 	HttpInternetEndpoint pulumi.StringInput `pulumi:"httpInternetEndpoint"`
-	// The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
 	HttpInternetSecureEndpoint pulumi.StringInput `pulumi:"httpInternetSecureEndpoint"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+	// (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
 	IndependentNaming pulumi.BoolInput `pulumi:"independentNaming"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Name of the instance.
+	// (String) Name of the instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+	// (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 	InstanceStatus pulumi.IntInput `pulumi:"instanceStatus"`
-	// The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+	// (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 	InstanceType pulumi.IntInput `pulumi:"instanceType"`
-	// The automatic release time of an Enterprise Platinum Edition instance.
+	// (String) The automatic release time of an Enterprise Platinum Edition instance.
 	ReleaseTime pulumi.StringInput `pulumi:"releaseTime"`
-	// This attribute is a concise description of instance.
+	// (String) This attribute is a concise description of instance.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// The status of Ons instance. Valid values: `0` deploying, `2` arrears, `5` running, `7` upgrading.
 	Status pulumi.IntInput `pulumi:"status"`
 	// A map of tags assigned to the Ons instance.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+	// (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
 	TcpEndpoint pulumi.StringInput `pulumi:"tcpEndpoint"`
 }
 
@@ -1882,57 +2068,57 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+// (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
 func (o GetInstancesInstanceOutput) HttpInternalEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.HttpInternalEndpoint }).(pulumi.StringOutput)
 }
 
-// The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+// (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
 func (o GetInstancesInstanceOutput) HttpInternetEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.HttpInternetEndpoint }).(pulumi.StringOutput)
 }
 
-// The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+// (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
 func (o GetInstancesInstanceOutput) HttpInternetSecureEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.HttpInternetSecureEndpoint }).(pulumi.StringOutput)
 }
 
-// ID of the instance.
+// (String) ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+// (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
 func (o GetInstancesInstanceOutput) IndependentNaming() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.IndependentNaming }).(pulumi.BoolOutput)
 }
 
-// ID of the instance.
+// (String) ID of the instance.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Name of the instance.
+// (String) Name of the instance.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+// (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 func (o GetInstancesInstanceOutput) InstanceStatus() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.InstanceStatus }).(pulumi.IntOutput)
 }
 
-// The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+// (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
 func (o GetInstancesInstanceOutput) InstanceType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.InstanceType }).(pulumi.IntOutput)
 }
 
-// The automatic release time of an Enterprise Platinum Edition instance.
+// (String) The automatic release time of an Enterprise Platinum Edition instance.
 func (o GetInstancesInstanceOutput) ReleaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ReleaseTime }).(pulumi.StringOutput)
 }
 
-// This attribute is a concise description of instance.
+// (String) This attribute is a concise description of instance.
 func (o GetInstancesInstanceOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -1947,7 +2133,7 @@ func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+// (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
 func (o GetInstancesInstanceOutput) TcpEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.TcpEndpoint }).(pulumi.StringOutput)
 }
@@ -1972,30 +2158,697 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 	}).(GetInstancesInstanceOutput)
 }
 
+type GetRocketMQInstancesInstance struct {
+	// (String) The commodity code of the instance.
+	CommodityCode string `pulumi:"commodityCode"`
+	// (String) The time when the instance was created.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The time when the instance expires.
+	ExpireTime string `pulumi:"expireTime"`
+	// (Int) The number of consumer groups in the instance.
+	GroupCount int `pulumi:"groupCount"`
+	// (String) The ID of the instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName string `pulumi:"instanceName"`
+	// (String) The payment type of the instance. Valid values: `Subscription` and `PayAsYouGo`.
+	PaymentType string `pulumi:"paymentType"`
+	// (List) A list with one element that contains the product information of the instance.
+	ProductInfos []GetRocketMQInstancesInstanceProductInfo `pulumi:"productInfos"`
+	// (String) The region ID of the instance.
+	RegionId string `pulumi:"regionId"`
+	// (String) The time when the instance was released.
+	ReleaseTime string `pulumi:"releaseTime"`
+	// (String) The remark of the instance.
+	Remark string `pulumi:"remark"`
+	// The ID of the resource group that the instances belong to. The value is sent to the server as `resourceGroupId` and is also applied on the provider side.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (String) The series code of the instance.
+	SeriesCode string `pulumi:"seriesCode"`
+	// (String) The service code of the instance.
+	ServiceCode string `pulumi:"serviceCode"`
+	// (String) The time when the instance was started.
+	StartTime string `pulumi:"startTime"`
+	// (String) The status of the instance. Valid values: `CREATING`, `CHANGING`, `RUNNING`, `STOPPED` and `RELEASED`.
+	Status string `pulumi:"status"`
+	// (String) The sub-series code of the instance. Valid values: `clusterHa` (cluster high-availability), `singleNode` (single node) and `serverless` (serverless).
+	SubSeriesCode string `pulumi:"subSeriesCode"`
+	// A map of tags assigned to the instances. An instance must carry every configured tag to be returned.
+	Tags []GetRocketMQInstancesInstanceTag `pulumi:"tags"`
+	// (Int) The number of topics in the instance.
+	TopicCount int `pulumi:"topicCount"`
+	// (String) The time when the instance was last updated.
+	UpdateTime string `pulumi:"updateTime"`
+	// (String) The ID of the user that owns the instance.
+	UserId string `pulumi:"userId"`
+}
+
+// GetRocketMQInstancesInstanceInput is an input type that accepts GetRocketMQInstancesInstanceArgs and GetRocketMQInstancesInstanceOutput values.
+// You can construct a concrete instance of `GetRocketMQInstancesInstanceInput` via:
+//
+//	GetRocketMQInstancesInstanceArgs{...}
+type GetRocketMQInstancesInstanceInput interface {
+	pulumi.Input
+
+	ToGetRocketMQInstancesInstanceOutput() GetRocketMQInstancesInstanceOutput
+	ToGetRocketMQInstancesInstanceOutputWithContext(context.Context) GetRocketMQInstancesInstanceOutput
+}
+
+type GetRocketMQInstancesInstanceArgs struct {
+	// (String) The commodity code of the instance.
+	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
+	// (String) The time when the instance was created.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The time when the instance expires.
+	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
+	// (Int) The number of consumer groups in the instance.
+	GroupCount pulumi.IntInput `pulumi:"groupCount"`
+	// (String) The ID of the instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (String) The payment type of the instance. Valid values: `Subscription` and `PayAsYouGo`.
+	PaymentType pulumi.StringInput `pulumi:"paymentType"`
+	// (List) A list with one element that contains the product information of the instance.
+	ProductInfos GetRocketMQInstancesInstanceProductInfoArrayInput `pulumi:"productInfos"`
+	// (String) The region ID of the instance.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// (String) The time when the instance was released.
+	ReleaseTime pulumi.StringInput `pulumi:"releaseTime"`
+	// (String) The remark of the instance.
+	Remark pulumi.StringInput `pulumi:"remark"`
+	// The ID of the resource group that the instances belong to. The value is sent to the server as `resourceGroupId` and is also applied on the provider side.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (String) The series code of the instance.
+	SeriesCode pulumi.StringInput `pulumi:"seriesCode"`
+	// (String) The service code of the instance.
+	ServiceCode pulumi.StringInput `pulumi:"serviceCode"`
+	// (String) The time when the instance was started.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+	// (String) The status of the instance. Valid values: `CREATING`, `CHANGING`, `RUNNING`, `STOPPED` and `RELEASED`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The sub-series code of the instance. Valid values: `clusterHa` (cluster high-availability), `singleNode` (single node) and `serverless` (serverless).
+	SubSeriesCode pulumi.StringInput `pulumi:"subSeriesCode"`
+	// A map of tags assigned to the instances. An instance must carry every configured tag to be returned.
+	Tags GetRocketMQInstancesInstanceTagArrayInput `pulumi:"tags"`
+	// (Int) The number of topics in the instance.
+	TopicCount pulumi.IntInput `pulumi:"topicCount"`
+	// (String) The time when the instance was last updated.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+	// (String) The ID of the user that owns the instance.
+	UserId pulumi.StringInput `pulumi:"userId"`
+}
+
+func (GetRocketMQInstancesInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQInstancesInstance)(nil)).Elem()
+}
+
+func (i GetRocketMQInstancesInstanceArgs) ToGetRocketMQInstancesInstanceOutput() GetRocketMQInstancesInstanceOutput {
+	return i.ToGetRocketMQInstancesInstanceOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQInstancesInstanceArgs) ToGetRocketMQInstancesInstanceOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQInstancesInstanceOutput)
+}
+
+// GetRocketMQInstancesInstanceArrayInput is an input type that accepts GetRocketMQInstancesInstanceArray and GetRocketMQInstancesInstanceArrayOutput values.
+// You can construct a concrete instance of `GetRocketMQInstancesInstanceArrayInput` via:
+//
+//	GetRocketMQInstancesInstanceArray{ GetRocketMQInstancesInstanceArgs{...} }
+type GetRocketMQInstancesInstanceArrayInput interface {
+	pulumi.Input
+
+	ToGetRocketMQInstancesInstanceArrayOutput() GetRocketMQInstancesInstanceArrayOutput
+	ToGetRocketMQInstancesInstanceArrayOutputWithContext(context.Context) GetRocketMQInstancesInstanceArrayOutput
+}
+
+type GetRocketMQInstancesInstanceArray []GetRocketMQInstancesInstanceInput
+
+func (GetRocketMQInstancesInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQInstancesInstance)(nil)).Elem()
+}
+
+func (i GetRocketMQInstancesInstanceArray) ToGetRocketMQInstancesInstanceArrayOutput() GetRocketMQInstancesInstanceArrayOutput {
+	return i.ToGetRocketMQInstancesInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQInstancesInstanceArray) ToGetRocketMQInstancesInstanceArrayOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQInstancesInstanceArrayOutput)
+}
+
+type GetRocketMQInstancesInstanceOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQInstancesInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQInstancesInstance)(nil)).Elem()
+}
+
+func (o GetRocketMQInstancesInstanceOutput) ToGetRocketMQInstancesInstanceOutput() GetRocketMQInstancesInstanceOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceOutput) ToGetRocketMQInstancesInstanceOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceOutput {
+	return o
+}
+
+// (String) The commodity code of the instance.
+func (o GetRocketMQInstancesInstanceOutput) CommodityCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.CommodityCode }).(pulumi.StringOutput)
+}
+
+// (String) The time when the instance was created.
+func (o GetRocketMQInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The time when the instance expires.
+func (o GetRocketMQInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
+}
+
+// (Int) The number of consumer groups in the instance.
+func (o GetRocketMQInstancesInstanceOutput) GroupCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) int { return v.GroupCount }).(pulumi.IntOutput)
+}
+
+// (String) The ID of the instance.
+func (o GetRocketMQInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the instance.
+func (o GetRocketMQInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
+}
+
+// (String) The payment type of the instance. Valid values: `Subscription` and `PayAsYouGo`.
+func (o GetRocketMQInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
+}
+
+// (List) A list with one element that contains the product information of the instance.
+func (o GetRocketMQInstancesInstanceOutput) ProductInfos() GetRocketMQInstancesInstanceProductInfoArrayOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) []GetRocketMQInstancesInstanceProductInfo { return v.ProductInfos }).(GetRocketMQInstancesInstanceProductInfoArrayOutput)
+}
+
+// (String) The region ID of the instance.
+func (o GetRocketMQInstancesInstanceOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// (String) The time when the instance was released.
+func (o GetRocketMQInstancesInstanceOutput) ReleaseTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.ReleaseTime }).(pulumi.StringOutput)
+}
+
+// (String) The remark of the instance.
+func (o GetRocketMQInstancesInstanceOutput) Remark() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.Remark }).(pulumi.StringOutput)
+}
+
+// The ID of the resource group that the instances belong to. The value is sent to the server as `resourceGroupId` and is also applied on the provider side.
+func (o GetRocketMQInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The series code of the instance.
+func (o GetRocketMQInstancesInstanceOutput) SeriesCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.SeriesCode }).(pulumi.StringOutput)
+}
+
+// (String) The service code of the instance.
+func (o GetRocketMQInstancesInstanceOutput) ServiceCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.ServiceCode }).(pulumi.StringOutput)
+}
+
+// (String) The time when the instance was started.
+func (o GetRocketMQInstancesInstanceOutput) StartTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.StartTime }).(pulumi.StringOutput)
+}
+
+// (String) The status of the instance. Valid values: `CREATING`, `CHANGING`, `RUNNING`, `STOPPED` and `RELEASED`.
+func (o GetRocketMQInstancesInstanceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The sub-series code of the instance. Valid values: `clusterHa` (cluster high-availability), `singleNode` (single node) and `serverless` (serverless).
+func (o GetRocketMQInstancesInstanceOutput) SubSeriesCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.SubSeriesCode }).(pulumi.StringOutput)
+}
+
+// A map of tags assigned to the instances. An instance must carry every configured tag to be returned.
+func (o GetRocketMQInstancesInstanceOutput) Tags() GetRocketMQInstancesInstanceTagArrayOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) []GetRocketMQInstancesInstanceTag { return v.Tags }).(GetRocketMQInstancesInstanceTagArrayOutput)
+}
+
+// (Int) The number of topics in the instance.
+func (o GetRocketMQInstancesInstanceOutput) TopicCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) int { return v.TopicCount }).(pulumi.IntOutput)
+}
+
+// (String) The time when the instance was last updated.
+func (o GetRocketMQInstancesInstanceOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the user that owns the instance.
+func (o GetRocketMQInstancesInstanceOutput) UserId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstance) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+type GetRocketMQInstancesInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQInstancesInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQInstancesInstance)(nil)).Elem()
+}
+
+func (o GetRocketMQInstancesInstanceArrayOutput) ToGetRocketMQInstancesInstanceArrayOutput() GetRocketMQInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceArrayOutput) ToGetRocketMQInstancesInstanceArrayOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceArrayOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetRocketMQInstancesInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRocketMQInstancesInstance {
+		return vs[0].([]GetRocketMQInstancesInstance)[vs[1].(int)]
+	}).(GetRocketMQInstancesInstanceOutput)
+}
+
+type GetRocketMQInstancesInstanceProductInfo struct {
+	// (String) The capacity mode of the instance. Valid values: `provisioned` (reserved capacity plus elastic capacity) and `ondemand` (pay-as-you-go).
+	CapacityType string `pulumi:"capacityType"`
+	// (Bool) Whether the message trace feature is enabled.
+	TraceOn bool `pulumi:"traceOn"`
+}
+
+// GetRocketMQInstancesInstanceProductInfoInput is an input type that accepts GetRocketMQInstancesInstanceProductInfoArgs and GetRocketMQInstancesInstanceProductInfoOutput values.
+// You can construct a concrete instance of `GetRocketMQInstancesInstanceProductInfoInput` via:
+//
+//	GetRocketMQInstancesInstanceProductInfoArgs{...}
+type GetRocketMQInstancesInstanceProductInfoInput interface {
+	pulumi.Input
+
+	ToGetRocketMQInstancesInstanceProductInfoOutput() GetRocketMQInstancesInstanceProductInfoOutput
+	ToGetRocketMQInstancesInstanceProductInfoOutputWithContext(context.Context) GetRocketMQInstancesInstanceProductInfoOutput
+}
+
+type GetRocketMQInstancesInstanceProductInfoArgs struct {
+	// (String) The capacity mode of the instance. Valid values: `provisioned` (reserved capacity plus elastic capacity) and `ondemand` (pay-as-you-go).
+	CapacityType pulumi.StringInput `pulumi:"capacityType"`
+	// (Bool) Whether the message trace feature is enabled.
+	TraceOn pulumi.BoolInput `pulumi:"traceOn"`
+}
+
+func (GetRocketMQInstancesInstanceProductInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQInstancesInstanceProductInfo)(nil)).Elem()
+}
+
+func (i GetRocketMQInstancesInstanceProductInfoArgs) ToGetRocketMQInstancesInstanceProductInfoOutput() GetRocketMQInstancesInstanceProductInfoOutput {
+	return i.ToGetRocketMQInstancesInstanceProductInfoOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQInstancesInstanceProductInfoArgs) ToGetRocketMQInstancesInstanceProductInfoOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceProductInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQInstancesInstanceProductInfoOutput)
+}
+
+// GetRocketMQInstancesInstanceProductInfoArrayInput is an input type that accepts GetRocketMQInstancesInstanceProductInfoArray and GetRocketMQInstancesInstanceProductInfoArrayOutput values.
+// You can construct a concrete instance of `GetRocketMQInstancesInstanceProductInfoArrayInput` via:
+//
+//	GetRocketMQInstancesInstanceProductInfoArray{ GetRocketMQInstancesInstanceProductInfoArgs{...} }
+type GetRocketMQInstancesInstanceProductInfoArrayInput interface {
+	pulumi.Input
+
+	ToGetRocketMQInstancesInstanceProductInfoArrayOutput() GetRocketMQInstancesInstanceProductInfoArrayOutput
+	ToGetRocketMQInstancesInstanceProductInfoArrayOutputWithContext(context.Context) GetRocketMQInstancesInstanceProductInfoArrayOutput
+}
+
+type GetRocketMQInstancesInstanceProductInfoArray []GetRocketMQInstancesInstanceProductInfoInput
+
+func (GetRocketMQInstancesInstanceProductInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQInstancesInstanceProductInfo)(nil)).Elem()
+}
+
+func (i GetRocketMQInstancesInstanceProductInfoArray) ToGetRocketMQInstancesInstanceProductInfoArrayOutput() GetRocketMQInstancesInstanceProductInfoArrayOutput {
+	return i.ToGetRocketMQInstancesInstanceProductInfoArrayOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQInstancesInstanceProductInfoArray) ToGetRocketMQInstancesInstanceProductInfoArrayOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceProductInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQInstancesInstanceProductInfoArrayOutput)
+}
+
+type GetRocketMQInstancesInstanceProductInfoOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQInstancesInstanceProductInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQInstancesInstanceProductInfo)(nil)).Elem()
+}
+
+func (o GetRocketMQInstancesInstanceProductInfoOutput) ToGetRocketMQInstancesInstanceProductInfoOutput() GetRocketMQInstancesInstanceProductInfoOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceProductInfoOutput) ToGetRocketMQInstancesInstanceProductInfoOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceProductInfoOutput {
+	return o
+}
+
+// (String) The capacity mode of the instance. Valid values: `provisioned` (reserved capacity plus elastic capacity) and `ondemand` (pay-as-you-go).
+func (o GetRocketMQInstancesInstanceProductInfoOutput) CapacityType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstanceProductInfo) string { return v.CapacityType }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether the message trace feature is enabled.
+func (o GetRocketMQInstancesInstanceProductInfoOutput) TraceOn() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstanceProductInfo) bool { return v.TraceOn }).(pulumi.BoolOutput)
+}
+
+type GetRocketMQInstancesInstanceProductInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQInstancesInstanceProductInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQInstancesInstanceProductInfo)(nil)).Elem()
+}
+
+func (o GetRocketMQInstancesInstanceProductInfoArrayOutput) ToGetRocketMQInstancesInstanceProductInfoArrayOutput() GetRocketMQInstancesInstanceProductInfoArrayOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceProductInfoArrayOutput) ToGetRocketMQInstancesInstanceProductInfoArrayOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceProductInfoArrayOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceProductInfoArrayOutput) Index(i pulumi.IntInput) GetRocketMQInstancesInstanceProductInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRocketMQInstancesInstanceProductInfo {
+		return vs[0].([]GetRocketMQInstancesInstanceProductInfo)[vs[1].(int)]
+	}).(GetRocketMQInstancesInstanceProductInfoOutput)
+}
+
+type GetRocketMQInstancesInstanceTag struct {
+	// (String) The key of the tag.
+	Key string `pulumi:"key"`
+	// (String) The value of the tag.
+	Value string `pulumi:"value"`
+}
+
+// GetRocketMQInstancesInstanceTagInput is an input type that accepts GetRocketMQInstancesInstanceTagArgs and GetRocketMQInstancesInstanceTagOutput values.
+// You can construct a concrete instance of `GetRocketMQInstancesInstanceTagInput` via:
+//
+//	GetRocketMQInstancesInstanceTagArgs{...}
+type GetRocketMQInstancesInstanceTagInput interface {
+	pulumi.Input
+
+	ToGetRocketMQInstancesInstanceTagOutput() GetRocketMQInstancesInstanceTagOutput
+	ToGetRocketMQInstancesInstanceTagOutputWithContext(context.Context) GetRocketMQInstancesInstanceTagOutput
+}
+
+type GetRocketMQInstancesInstanceTagArgs struct {
+	// (String) The key of the tag.
+	Key pulumi.StringInput `pulumi:"key"`
+	// (String) The value of the tag.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetRocketMQInstancesInstanceTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQInstancesInstanceTag)(nil)).Elem()
+}
+
+func (i GetRocketMQInstancesInstanceTagArgs) ToGetRocketMQInstancesInstanceTagOutput() GetRocketMQInstancesInstanceTagOutput {
+	return i.ToGetRocketMQInstancesInstanceTagOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQInstancesInstanceTagArgs) ToGetRocketMQInstancesInstanceTagOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQInstancesInstanceTagOutput)
+}
+
+// GetRocketMQInstancesInstanceTagArrayInput is an input type that accepts GetRocketMQInstancesInstanceTagArray and GetRocketMQInstancesInstanceTagArrayOutput values.
+// You can construct a concrete instance of `GetRocketMQInstancesInstanceTagArrayInput` via:
+//
+//	GetRocketMQInstancesInstanceTagArray{ GetRocketMQInstancesInstanceTagArgs{...} }
+type GetRocketMQInstancesInstanceTagArrayInput interface {
+	pulumi.Input
+
+	ToGetRocketMQInstancesInstanceTagArrayOutput() GetRocketMQInstancesInstanceTagArrayOutput
+	ToGetRocketMQInstancesInstanceTagArrayOutputWithContext(context.Context) GetRocketMQInstancesInstanceTagArrayOutput
+}
+
+type GetRocketMQInstancesInstanceTagArray []GetRocketMQInstancesInstanceTagInput
+
+func (GetRocketMQInstancesInstanceTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQInstancesInstanceTag)(nil)).Elem()
+}
+
+func (i GetRocketMQInstancesInstanceTagArray) ToGetRocketMQInstancesInstanceTagArrayOutput() GetRocketMQInstancesInstanceTagArrayOutput {
+	return i.ToGetRocketMQInstancesInstanceTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQInstancesInstanceTagArray) ToGetRocketMQInstancesInstanceTagArrayOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQInstancesInstanceTagArrayOutput)
+}
+
+type GetRocketMQInstancesInstanceTagOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQInstancesInstanceTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQInstancesInstanceTag)(nil)).Elem()
+}
+
+func (o GetRocketMQInstancesInstanceTagOutput) ToGetRocketMQInstancesInstanceTagOutput() GetRocketMQInstancesInstanceTagOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceTagOutput) ToGetRocketMQInstancesInstanceTagOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceTagOutput {
+	return o
+}
+
+// (String) The key of the tag.
+func (o GetRocketMQInstancesInstanceTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstanceTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// (String) The value of the tag.
+func (o GetRocketMQInstancesInstanceTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQInstancesInstanceTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetRocketMQInstancesInstanceTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQInstancesInstanceTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQInstancesInstanceTag)(nil)).Elem()
+}
+
+func (o GetRocketMQInstancesInstanceTagArrayOutput) ToGetRocketMQInstancesInstanceTagArrayOutput() GetRocketMQInstancesInstanceTagArrayOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceTagArrayOutput) ToGetRocketMQInstancesInstanceTagArrayOutputWithContext(ctx context.Context) GetRocketMQInstancesInstanceTagArrayOutput {
+	return o
+}
+
+func (o GetRocketMQInstancesInstanceTagArrayOutput) Index(i pulumi.IntInput) GetRocketMQInstancesInstanceTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRocketMQInstancesInstanceTag {
+		return vs[0].([]GetRocketMQInstancesInstanceTag)[vs[1].(int)]
+	}).(GetRocketMQInstancesInstanceTagOutput)
+}
+
+type GetRocketMQTopicsTopic struct {
+	// (String) The time when the topic was created.
+	CreateTime string `pulumi:"createTime"`
+	// The ID of the RocketMQ 5.0 instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (Int) The expiration time of the lite topic. Unit: minutes.
+	LiteTopicExpiration int `pulumi:"liteTopicExpiration"`
+	// (Int) The maximum send TPS of the topic.
+	MaxSendTps int `pulumi:"maxSendTps"`
+	// (String) The message type of the topic. Valid values: `NORMAL`, `FIFO`, `DELAY` and `TRANSACTION`.
+	MessageType string `pulumi:"messageType"`
+	// (String) The region ID of the topic.
+	RegionId string `pulumi:"regionId"`
+	// (String) The remark of the topic.
+	Remark string `pulumi:"remark"`
+	// (String) The status of the topic. Valid values: `CREATING` and `RUNNING`.
+	Status string `pulumi:"status"`
+	// (String) The name of the topic.
+	TopicName string `pulumi:"topicName"`
+	// (String) The time when the topic was last updated.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetRocketMQTopicsTopicInput is an input type that accepts GetRocketMQTopicsTopicArgs and GetRocketMQTopicsTopicOutput values.
+// You can construct a concrete instance of `GetRocketMQTopicsTopicInput` via:
+//
+//	GetRocketMQTopicsTopicArgs{...}
+type GetRocketMQTopicsTopicInput interface {
+	pulumi.Input
+
+	ToGetRocketMQTopicsTopicOutput() GetRocketMQTopicsTopicOutput
+	ToGetRocketMQTopicsTopicOutputWithContext(context.Context) GetRocketMQTopicsTopicOutput
+}
+
+type GetRocketMQTopicsTopicArgs struct {
+	// (String) The time when the topic was created.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// The ID of the RocketMQ 5.0 instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (Int) The expiration time of the lite topic. Unit: minutes.
+	LiteTopicExpiration pulumi.IntInput `pulumi:"liteTopicExpiration"`
+	// (Int) The maximum send TPS of the topic.
+	MaxSendTps pulumi.IntInput `pulumi:"maxSendTps"`
+	// (String) The message type of the topic. Valid values: `NORMAL`, `FIFO`, `DELAY` and `TRANSACTION`.
+	MessageType pulumi.StringInput `pulumi:"messageType"`
+	// (String) The region ID of the topic.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// (String) The remark of the topic.
+	Remark pulumi.StringInput `pulumi:"remark"`
+	// (String) The status of the topic. Valid values: `CREATING` and `RUNNING`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The name of the topic.
+	TopicName pulumi.StringInput `pulumi:"topicName"`
+	// (String) The time when the topic was last updated.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetRocketMQTopicsTopicArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQTopicsTopic)(nil)).Elem()
+}
+
+func (i GetRocketMQTopicsTopicArgs) ToGetRocketMQTopicsTopicOutput() GetRocketMQTopicsTopicOutput {
+	return i.ToGetRocketMQTopicsTopicOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQTopicsTopicArgs) ToGetRocketMQTopicsTopicOutputWithContext(ctx context.Context) GetRocketMQTopicsTopicOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQTopicsTopicOutput)
+}
+
+// GetRocketMQTopicsTopicArrayInput is an input type that accepts GetRocketMQTopicsTopicArray and GetRocketMQTopicsTopicArrayOutput values.
+// You can construct a concrete instance of `GetRocketMQTopicsTopicArrayInput` via:
+//
+//	GetRocketMQTopicsTopicArray{ GetRocketMQTopicsTopicArgs{...} }
+type GetRocketMQTopicsTopicArrayInput interface {
+	pulumi.Input
+
+	ToGetRocketMQTopicsTopicArrayOutput() GetRocketMQTopicsTopicArrayOutput
+	ToGetRocketMQTopicsTopicArrayOutputWithContext(context.Context) GetRocketMQTopicsTopicArrayOutput
+}
+
+type GetRocketMQTopicsTopicArray []GetRocketMQTopicsTopicInput
+
+func (GetRocketMQTopicsTopicArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQTopicsTopic)(nil)).Elem()
+}
+
+func (i GetRocketMQTopicsTopicArray) ToGetRocketMQTopicsTopicArrayOutput() GetRocketMQTopicsTopicArrayOutput {
+	return i.ToGetRocketMQTopicsTopicArrayOutputWithContext(context.Background())
+}
+
+func (i GetRocketMQTopicsTopicArray) ToGetRocketMQTopicsTopicArrayOutputWithContext(ctx context.Context) GetRocketMQTopicsTopicArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRocketMQTopicsTopicArrayOutput)
+}
+
+type GetRocketMQTopicsTopicOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQTopicsTopicOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRocketMQTopicsTopic)(nil)).Elem()
+}
+
+func (o GetRocketMQTopicsTopicOutput) ToGetRocketMQTopicsTopicOutput() GetRocketMQTopicsTopicOutput {
+	return o
+}
+
+func (o GetRocketMQTopicsTopicOutput) ToGetRocketMQTopicsTopicOutputWithContext(ctx context.Context) GetRocketMQTopicsTopicOutput {
+	return o
+}
+
+// (String) The time when the topic was created.
+func (o GetRocketMQTopicsTopicOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// The ID of the RocketMQ 5.0 instance.
+func (o GetRocketMQTopicsTopicOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (Int) The expiration time of the lite topic. Unit: minutes.
+func (o GetRocketMQTopicsTopicOutput) LiteTopicExpiration() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) int { return v.LiteTopicExpiration }).(pulumi.IntOutput)
+}
+
+// (Int) The maximum send TPS of the topic.
+func (o GetRocketMQTopicsTopicOutput) MaxSendTps() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) int { return v.MaxSendTps }).(pulumi.IntOutput)
+}
+
+// (String) The message type of the topic. Valid values: `NORMAL`, `FIFO`, `DELAY` and `TRANSACTION`.
+func (o GetRocketMQTopicsTopicOutput) MessageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.MessageType }).(pulumi.StringOutput)
+}
+
+// (String) The region ID of the topic.
+func (o GetRocketMQTopicsTopicOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// (String) The remark of the topic.
+func (o GetRocketMQTopicsTopicOutput) Remark() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.Remark }).(pulumi.StringOutput)
+}
+
+// (String) The status of the topic. Valid values: `CREATING` and `RUNNING`.
+func (o GetRocketMQTopicsTopicOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The name of the topic.
+func (o GetRocketMQTopicsTopicOutput) TopicName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.TopicName }).(pulumi.StringOutput)
+}
+
+// (String) The time when the topic was last updated.
+func (o GetRocketMQTopicsTopicOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRocketMQTopicsTopic) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetRocketMQTopicsTopicArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRocketMQTopicsTopicArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRocketMQTopicsTopic)(nil)).Elem()
+}
+
+func (o GetRocketMQTopicsTopicArrayOutput) ToGetRocketMQTopicsTopicArrayOutput() GetRocketMQTopicsTopicArrayOutput {
+	return o
+}
+
+func (o GetRocketMQTopicsTopicArrayOutput) ToGetRocketMQTopicsTopicArrayOutputWithContext(ctx context.Context) GetRocketMQTopicsTopicArrayOutput {
+	return o
+}
+
+func (o GetRocketMQTopicsTopicArrayOutput) Index(i pulumi.IntInput) GetRocketMQTopicsTopicOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRocketMQTopicsTopic {
+		return vs[0].([]GetRocketMQTopicsTopic)[vs[1].(int)]
+	}).(GetRocketMQTopicsTopicOutput)
+}
+
 type GetTopicsTopic struct {
-	// The id of the topic.
+	// (String) The id of the topic.
 	Id string `pulumi:"id"`
-	// Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+	// (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 	IndependentNaming bool `pulumi:"independentNaming"`
 	// ID of the ONS Instance that owns the topics.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+	// (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 	MessageType int `pulumi:"messageType"`
-	// The ID of the topic owner, which is the Alibaba Cloud UID.
+	// (String) The ID of the topic owner, which is the Alibaba Cloud UID.
 	Owner string `pulumi:"owner"`
-	// This attribute is used to set the read-write mode for the topic.
+	// (Int) This attribute is used to set the read-write mode for the topic.
 	Perm int `pulumi:"perm"`
-	// The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+	// (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 	Relation int `pulumi:"relation"`
-	// The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+	// (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
 	RelationName string `pulumi:"relationName"`
-	// Remark of the topic.
+	// (String) Remark of the topic.
 	Remark string `pulumi:"remark"`
 	// A map of tags assigned to the Ons instance.
 	Tags map[string]string `pulumi:"tags"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	Topic string `pulumi:"topic"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	TopicName string `pulumi:"topicName"`
 }
 
@@ -2011,29 +2864,29 @@ type GetTopicsTopicInput interface {
 }
 
 type GetTopicsTopicArgs struct {
-	// The id of the topic.
+	// (String) The id of the topic.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+	// (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 	IndependentNaming pulumi.BoolInput `pulumi:"independentNaming"`
 	// ID of the ONS Instance that owns the topics.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+	// (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 	MessageType pulumi.IntInput `pulumi:"messageType"`
-	// The ID of the topic owner, which is the Alibaba Cloud UID.
+	// (String) The ID of the topic owner, which is the Alibaba Cloud UID.
 	Owner pulumi.StringInput `pulumi:"owner"`
-	// This attribute is used to set the read-write mode for the topic.
+	// (Int) This attribute is used to set the read-write mode for the topic.
 	Perm pulumi.IntInput `pulumi:"perm"`
-	// The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+	// (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 	Relation pulumi.IntInput `pulumi:"relation"`
-	// The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+	// (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
 	RelationName pulumi.StringInput `pulumi:"relationName"`
-	// Remark of the topic.
+	// (String) Remark of the topic.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// A map of tags assigned to the Ons instance.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	Topic pulumi.StringInput `pulumi:"topic"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	TopicName pulumi.StringInput `pulumi:"topicName"`
 }
 
@@ -2088,12 +2941,12 @@ func (o GetTopicsTopicOutput) ToGetTopicsTopicOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The id of the topic.
+// (String) The id of the topic.
 func (o GetTopicsTopicOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+// (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 func (o GetTopicsTopicOutput) IndependentNaming() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTopicsTopic) bool { return v.IndependentNaming }).(pulumi.BoolOutput)
 }
@@ -2103,32 +2956,32 @@ func (o GetTopicsTopicOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+// (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 func (o GetTopicsTopicOutput) MessageType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTopicsTopic) int { return v.MessageType }).(pulumi.IntOutput)
 }
 
-// The ID of the topic owner, which is the Alibaba Cloud UID.
+// (String) The ID of the topic owner, which is the Alibaba Cloud UID.
 func (o GetTopicsTopicOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Owner }).(pulumi.StringOutput)
 }
 
-// This attribute is used to set the read-write mode for the topic.
+// (Int) This attribute is used to set the read-write mode for the topic.
 func (o GetTopicsTopicOutput) Perm() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTopicsTopic) int { return v.Perm }).(pulumi.IntOutput)
 }
 
-// The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+// (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
 func (o GetTopicsTopicOutput) Relation() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTopicsTopic) int { return v.Relation }).(pulumi.IntOutput)
 }
 
-// The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+// (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
 func (o GetTopicsTopicOutput) RelationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.RelationName }).(pulumi.StringOutput)
 }
 
-// Remark of the topic.
+// (String) Remark of the topic.
 func (o GetTopicsTopicOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -2138,12 +2991,12 @@ func (o GetTopicsTopicOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetTopicsTopic) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The name of the topic.
+// (String) The name of the topic.
 func (o GetTopicsTopicOutput) Topic() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.Topic }).(pulumi.StringOutput)
 }
 
-// The name of the topic.
+// (String) The name of the topic.
 func (o GetTopicsTopicOutput) TopicName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicsTopic) string { return v.TopicName }).(pulumi.StringOutput)
 }
@@ -2187,10 +3040,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RocketMQInstanceProductInfoPtrInput)(nil)).Elem(), RocketMQInstanceProductInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RocketMQInstanceSoftwareInput)(nil)).Elem(), RocketMQInstanceSoftwareArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RocketMQInstanceSoftwarePtrInput)(nil)).Elem(), RocketMQInstanceSoftwareArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsGroupInput)(nil)).Elem(), GetConsumerGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsGroupArrayInput)(nil)).Elem(), GetConsumerGroupsGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGroupsGroupInput)(nil)).Elem(), GetGroupsGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGroupsGroupArrayInput)(nil)).Elem(), GetGroupsGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceArrayInput)(nil)).Elem(), GetInstancesInstanceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQInstancesInstanceInput)(nil)).Elem(), GetRocketMQInstancesInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQInstancesInstanceArrayInput)(nil)).Elem(), GetRocketMQInstancesInstanceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQInstancesInstanceProductInfoInput)(nil)).Elem(), GetRocketMQInstancesInstanceProductInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQInstancesInstanceProductInfoArrayInput)(nil)).Elem(), GetRocketMQInstancesInstanceProductInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQInstancesInstanceTagInput)(nil)).Elem(), GetRocketMQInstancesInstanceTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQInstancesInstanceTagArrayInput)(nil)).Elem(), GetRocketMQInstancesInstanceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQTopicsTopicInput)(nil)).Elem(), GetRocketMQTopicsTopicArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRocketMQTopicsTopicArrayInput)(nil)).Elem(), GetRocketMQTopicsTopicArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTopicsTopicInput)(nil)).Elem(), GetTopicsTopicArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTopicsTopicArrayInput)(nil)).Elem(), GetTopicsTopicArray{})
 	pulumi.RegisterOutputType(ConsumerGroupConsumeRetryPolicyOutput{})
@@ -2211,10 +3074,20 @@ func init() {
 	pulumi.RegisterOutputType(RocketMQInstanceProductInfoPtrOutput{})
 	pulumi.RegisterOutputType(RocketMQInstanceSoftwareOutput{})
 	pulumi.RegisterOutputType(RocketMQInstanceSoftwarePtrOutput{})
+	pulumi.RegisterOutputType(GetConsumerGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetConsumerGroupsGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetGroupsGroupOutput{})
 	pulumi.RegisterOutputType(GetGroupsGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetInstancesInstanceOutput{})
 	pulumi.RegisterOutputType(GetInstancesInstanceArrayOutput{})
+	pulumi.RegisterOutputType(GetRocketMQInstancesInstanceOutput{})
+	pulumi.RegisterOutputType(GetRocketMQInstancesInstanceArrayOutput{})
+	pulumi.RegisterOutputType(GetRocketMQInstancesInstanceProductInfoOutput{})
+	pulumi.RegisterOutputType(GetRocketMQInstancesInstanceProductInfoArrayOutput{})
+	pulumi.RegisterOutputType(GetRocketMQInstancesInstanceTagOutput{})
+	pulumi.RegisterOutputType(GetRocketMQInstancesInstanceTagArrayOutput{})
+	pulumi.RegisterOutputType(GetRocketMQTopicsTopicOutput{})
+	pulumi.RegisterOutputType(GetRocketMQTopicsTopicArrayOutput{})
 	pulumi.RegisterOutputType(GetTopicsTopicOutput{})
 	pulumi.RegisterOutputType(GetTopicsTopicArrayOutput{})
 }

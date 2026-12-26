@@ -42,7 +42,9 @@ export function getAssets(args?: GetAssetsArgs, opts?: pulumi.InvokeOptions): Pr
  */
 export interface GetAssetsArgs {
     /**
-     * Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+     * Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+     *
+     * > **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
      */
     criteria?: string;
     /**
@@ -58,18 +60,16 @@ export interface GetAssetsArgs {
     importance?: number;
     /**
      * Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-     * - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-     * - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+     * - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+     * - `AND`: indicates that the relationship between multiple search conditions is **AND**.
      */
     logicalExp?: string;
     /**
      * The type of asset to query. Value:
-     * - **ecs**: server.
-     * - **cloud_product**: Cloud product.
      */
     machineTypes?: string;
     /**
-     * Specifies whether to internationalize the name of the default group. Default value: false
+     * Specifies whether to internationalize the name of the default group. Default value: `false`
      */
     noGroupTrace?: boolean;
     /**
@@ -85,7 +85,7 @@ export interface GetAssetsArgs {
  */
 export interface GetAssetsResult {
     /**
-     * A list of Asset Entries. Each element contains the following attributes:
+     * A list of Asset Entries.
      */
     readonly assets: outputs.threatdetection.GetAssetsAsset[];
     readonly criteria?: string;
@@ -94,7 +94,7 @@ export interface GetAssetsResult {
      */
     readonly id: string;
     /**
-     * A list of Asset IDs.
+     * (List) A list of Asset IDs.
      */
     readonly ids: string[];
     readonly importance?: number;
@@ -141,7 +141,9 @@ export function getAssetsOutput(args?: GetAssetsOutputArgs, opts?: pulumi.Invoke
  */
 export interface GetAssetsOutputArgs {
     /**
-     * Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+     * Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+     *
+     * > **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
      */
     criteria?: pulumi.Input<string | undefined>;
     /**
@@ -157,18 +159,16 @@ export interface GetAssetsOutputArgs {
     importance?: pulumi.Input<number | undefined>;
     /**
      * Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-     * - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-     * - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+     * - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+     * - `AND`: indicates that the relationship between multiple search conditions is **AND**.
      */
     logicalExp?: pulumi.Input<string | undefined>;
     /**
      * The type of asset to query. Value:
-     * - **ecs**: server.
-     * - **cloud_product**: Cloud product.
      */
     machineTypes?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to internationalize the name of the default group. Default value: false
+     * Specifies whether to internationalize the name of the default group. Default value: `false`
      */
     noGroupTrace?: pulumi.Input<boolean | undefined>;
     /**

@@ -161,14 +161,14 @@ class _DomainState:
                share: CNAME record mode. This is the default value.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] cname: The CNAME assigned by WAF to the domain name.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME assigned by WAF to the domain name.
         :param pulumi.Input[_builtins.str] domain: The name of the domain name to query.
-        :param pulumi.Input[_builtins.str] domain_id: The domain ID.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The domain ID.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Web Application Firewall (WAF) instance.
         :param pulumi.Input['DomainListenArgs'] listen: Configure listening information. See `listen` below.
         :param pulumi.Input['DomainRedirectArgs'] redirect: Configure forwarding information. See `redirect` below.
         :param pulumi.Input[_builtins.str] resource_manager_resource_group_id: The ID of the Alibaba Cloud resource group.
-        :param pulumi.Input[_builtins.int] status: The status of the domain name.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the domain name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags. You can specify up to 20 tags.
         """
         if access_type is not None:
@@ -211,7 +211,7 @@ class _DomainState:
     @pulumi.getter
     def cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The CNAME assigned by WAF to the domain name.
+        (String) The CNAME assigned by WAF to the domain name.
         """
         return pulumi.get(self, "cname")
 
@@ -235,7 +235,7 @@ class _DomainState:
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain ID.
+        (String) The domain ID.
         """
         return pulumi.get(self, "domain_id")
 
@@ -295,7 +295,7 @@ class _DomainState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of the domain name.
+        (Int) The status of the domain name.
         """
         return pulumi.get(self, "status")
 
@@ -461,14 +461,14 @@ class Domain(pulumi.CustomResource):
                share: CNAME record mode. This is the default value.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] cname: The CNAME assigned by WAF to the domain name.
+        :param pulumi.Input[_builtins.str] cname: (String) The CNAME assigned by WAF to the domain name.
         :param pulumi.Input[_builtins.str] domain: The name of the domain name to query.
-        :param pulumi.Input[_builtins.str] domain_id: The domain ID.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The domain ID.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Web Application Firewall (WAF) instance.
         :param pulumi.Input[Union['DomainListenArgs', 'DomainListenArgsDict', 'outputs.DomainListen']] listen: Configure listening information. See `listen` below.
         :param pulumi.Input[Union['DomainRedirectArgs', 'DomainRedirectArgsDict', 'outputs.DomainRedirect']] redirect: Configure forwarding information. See `redirect` below.
         :param pulumi.Input[_builtins.str] resource_manager_resource_group_id: The ID of the Alibaba Cloud resource group.
-        :param pulumi.Input[_builtins.int] status: The status of the domain name.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the domain name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags. You can specify up to 20 tags.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -528,7 +528,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter
     def cname(self) -> pulumi.Output[_builtins.str]:
         """
-        The CNAME assigned by WAF to the domain name.
+        (String) The CNAME assigned by WAF to the domain name.
         """
         return pulumi.get(self, "cname")
 
@@ -544,7 +544,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain ID.
+        (String) The domain ID.
         """
         return pulumi.get(self, "domain_id")
 
@@ -584,7 +584,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of the domain name.
+        (Int) The status of the domain name.
         """
         return pulumi.get(self, "status")
 

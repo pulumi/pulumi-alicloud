@@ -33,14 +33,14 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the activation code was created.
+     * (String) The time when the activation code was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the activation code was created.
+     * @return (String) The time when the activation code was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -48,14 +48,14 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the O&amp;M task was modified.
+     * (String) The time when the O&amp;M task was modified.
      * 
      */
     @Import(name="gmtModified")
     private @Nullable Output<String> gmtModified;
 
     /**
-     * @return The time when the O&amp;M task was modified.
+     * @return (String) The time when the O&amp;M task was modified.
      * 
      */
     public Optional<Output<String>> gmtModified() {
@@ -63,14 +63,14 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.263.0) The region ID.
+     * (String, Available since v1.263.0) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.263.0) The region ID.
+     * @return (String, Available since v1.263.0) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -78,14 +78,18 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * The Resource group ID.
+     * 
+     * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * @return The Resource group ID.
+     * 
+     * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -108,14 +112,14 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The current state of the instance.
+     * (String) The current state of the instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The current state of the instance.
+     * @return (String) The current state of the instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -206,7 +210,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the activation code was created.
+         * @param createTime (String) The time when the activation code was created.
          * 
          * @return builder
          * 
@@ -217,7 +221,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the activation code was created.
+         * @param createTime (String) The time when the activation code was created.
          * 
          * @return builder
          * 
@@ -227,7 +231,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified The time when the O&amp;M task was modified.
+         * @param gmtModified (String) The time when the O&amp;M task was modified.
          * 
          * @return builder
          * 
@@ -238,7 +242,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified The time when the O&amp;M task was modified.
+         * @param gmtModified (String) The time when the O&amp;M task was modified.
          * 
          * @return builder
          * 
@@ -248,7 +252,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.263.0) The region ID.
+         * @param regionId (String, Available since v1.263.0) The region ID.
          * 
          * @return builder
          * 
@@ -259,7 +263,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.263.0) The region ID.
+         * @param regionId (String, Available since v1.263.0) The region ID.
          * 
          * @return builder
          * 
@@ -269,7 +273,9 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The Resource group ID.
+         * 
+         * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -280,7 +286,9 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The Resource group ID.
+         * 
+         * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -321,7 +329,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The current state of the instance.
+         * @param status (String) The current state of the instance.
          * 
          * @return builder
          * 
@@ -332,7 +340,7 @@ public final class VpdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The current state of the instance.
+         * @param status (String) The current state of the instance.
          * 
          * @return builder
          * 

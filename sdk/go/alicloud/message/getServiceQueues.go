@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.188.0+.
+// > **NOTE:** Available since v1.188.0+.
 //
 // ## Example Usage
 //
@@ -80,14 +80,14 @@ type GetServiceQueuesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Queue names.
+	// (List) A list of Queue names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The name of the queue.
+	// (String) The name of the queue.
 	QueueName *string `pulumi:"queueName"`
-	// A list of Queues. Each element contains the following attributes:
+	// A list of Queues.
 	Queues []GetServiceQueuesQueue `pulumi:"queues"`
 }
 
@@ -142,7 +142,7 @@ func (o GetServiceQueuesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceQueuesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Queue names.
+// (List) A list of Queue names.
 func (o GetServiceQueuesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceQueuesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -159,12 +159,12 @@ func (o GetServiceQueuesResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetServiceQueuesResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The name of the queue.
+// (String) The name of the queue.
 func (o GetServiceQueuesResultOutput) QueueName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceQueuesResult) *string { return v.QueueName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Queues. Each element contains the following attributes:
+// A list of Queues.
 func (o GetServiceQueuesResultOutput) Queues() GetServiceQueuesQueueArrayOutput {
 	return o.ApplyT(func(v GetServiceQueuesResult) []GetServiceQueuesQueue { return v.Queues }).(GetServiceQueuesQueueArrayOutput)
 }

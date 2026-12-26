@@ -11,37 +11,37 @@ import java.util.Objects;
 @CustomType
 public final class GetIpv6GatewaysGateway {
     /**
-     * @return The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+     * @return (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
      * 
      */
     private String businessStatus;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the IPv6 gateway.
+     * @return (String) The description of the IPv6 gateway.
      * 
      */
     private String description;
     /**
-     * @return The time when the IPv6 gateway expires.
+     * @return (String) The time when the IPv6 gateway expires.
      * 
      */
     private String expiredTime;
     /**
-     * @return The ID of the Ipv6 Gateway.
+     * @return (String) The ID of the Ipv6 Gateway.
      * 
      */
     private String id;
     /**
-     * @return The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+     * @return (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
      * 
      */
     private String instanceChargeType;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String ipv6GatewayId;
@@ -51,12 +51,12 @@ public final class GetIpv6GatewaysGateway {
      */
     private String ipv6GatewayName;
     /**
-     * @return The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+     * @return (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
      * 
      */
     private String spec;
     /**
-     * @return The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+     * @return The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
      * 
      */
     private String status;
@@ -68,49 +68,49 @@ public final class GetIpv6GatewaysGateway {
 
     private GetIpv6GatewaysGateway() {}
     /**
-     * @return The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+     * @return (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the IPv6 gateway.
+     * @return (String) The description of the IPv6 gateway.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The time when the IPv6 gateway expires.
+     * @return (String) The time when the IPv6 gateway expires.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the Ipv6 Gateway.
+     * @return (String) The ID of the Ipv6 Gateway.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+     * @return (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
      * 
      */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String ipv6GatewayId() {
@@ -124,14 +124,14 @@ public final class GetIpv6GatewaysGateway {
         return this.ipv6GatewayName;
     }
     /**
-     * @return The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+     * @return (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
      * 
      */
     public String spec() {
         return this.spec;
     }
     /**
-     * @return The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+     * @return The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
      * 
      */
     public String status() {

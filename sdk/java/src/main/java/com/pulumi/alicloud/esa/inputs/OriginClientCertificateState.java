@@ -32,14 +32,14 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
     }
 
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the certificate was created.
+     * @return (String) The time when the certificate was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -62,14 +62,14 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
     }
 
     /**
-     * The certificate ID.
+     * (String) The certificate ID.
      * 
      */
     @Import(name="originClientCertificateId")
     private @Nullable Output<String> originClientCertificateId;
 
     /**
-     * @return The certificate ID.
+     * @return (String) The certificate ID.
      * 
      */
     public Optional<Output<String>> originClientCertificateId() {
@@ -122,14 +122,14 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
     }
 
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the certificate.
+     * @return (String) The status of the certificate.
      * 
      */
     public Optional<Output<String>> status() {
@@ -189,7 +189,7 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param createTime The time when the certificate was created.
+         * @param createTime (String) The time when the certificate was created.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param createTime The time when the certificate was created.
+         * @param createTime (String) The time when the certificate was created.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param originClientCertificateId The certificate ID.
+         * @param originClientCertificateId (String) The certificate ID.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param originClientCertificateId The certificate ID.
+         * @param originClientCertificateId (String) The certificate ID.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the certificate.
+         * @param status (String) The status of the certificate.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class OriginClientCertificateState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The status of the certificate.
+         * @param status (String) The status of the certificate.
          * 
          * @return builder
          * 

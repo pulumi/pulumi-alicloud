@@ -100,13 +100,13 @@ namespace Pulumi.AliCloud.CR
         public Output<bool?> Accelerate { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("artifactSubscriptionRuleId")]
         public Output<string> ArtifactSubscriptionRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Modification time.
+        /// (String) Modification time.
         /// </summary>
         [Output("modifiedTime")]
         public Output<string> ModifiedTime { get; private set; } = null!;
@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> RepoName { get; private set; } = null!;
 
         /// <summary>
-        /// Source domain.
+        /// (String) Source domain.
         /// </summary>
         [Output("sourceDomain")]
         public Output<string> SourceDomain { get; private set; } = null!;
@@ -316,13 +316,13 @@ namespace Pulumi.AliCloud.CR
         public Input<bool>? Accelerate { get; set; }
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("artifactSubscriptionRuleId")]
         public Input<string>? ArtifactSubscriptionRuleId { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -334,7 +334,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Modification time.
+        /// (String) Modification time.
         /// </summary>
         [Input("modifiedTime")]
         public Input<string>? ModifiedTime { get; set; }
@@ -370,7 +370,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? RepoName { get; set; }
 
         /// <summary>
-        /// Source domain.
+        /// (String) Source domain.
         /// </summary>
         [Input("sourceDomain")]
         public Input<string>? SourceDomain { get; set; }

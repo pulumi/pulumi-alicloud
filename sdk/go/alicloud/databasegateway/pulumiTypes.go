@@ -14,24 +14,25 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetGatewaysGateway struct {
-	// The creation time of Gateway.
+	// (String) The creation time of Gateway.
 	CreateTime string `pulumi:"createTime"`
-	// The description of Gateway.
-	GatewayDesc      string                              `pulumi:"gatewayDesc"`
+	// (String) The description of Gateway.
+	GatewayDesc string `pulumi:"gatewayDesc"`
+	// Gateway instance List.
 	GatewayInstances []GetGatewaysGatewayGatewayInstance `pulumi:"gatewayInstances"`
-	// The name of the Gateway.
+	// (String) The name of the Gateway.
 	GatewayName string `pulumi:"gatewayName"`
-	// A host of information.
+	// (String) A host of information.
 	Hosts string `pulumi:"hosts"`
-	// The ID of Gateway.
+	// (String) The ID of Gateway.
 	Id string `pulumi:"id"`
-	// The Modify time of Gateway.
+	// (String) The Modify time of Gateway.
 	ModifiedTime string `pulumi:"modifiedTime"`
-	// The parent node Id of Gateway.
+	// (String) The parent node Id of Gateway.
 	ParentId string `pulumi:"parentId"`
 	// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 	Status string `pulumi:"status"`
-	// The user's id.
+	// (String) The user's id.
 	UserId string `pulumi:"userId"`
 }
 
@@ -47,24 +48,25 @@ type GetGatewaysGatewayInput interface {
 }
 
 type GetGatewaysGatewayArgs struct {
-	// The creation time of Gateway.
+	// (String) The creation time of Gateway.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of Gateway.
-	GatewayDesc      pulumi.StringInput                          `pulumi:"gatewayDesc"`
+	// (String) The description of Gateway.
+	GatewayDesc pulumi.StringInput `pulumi:"gatewayDesc"`
+	// Gateway instance List.
 	GatewayInstances GetGatewaysGatewayGatewayInstanceArrayInput `pulumi:"gatewayInstances"`
-	// The name of the Gateway.
+	// (String) The name of the Gateway.
 	GatewayName pulumi.StringInput `pulumi:"gatewayName"`
-	// A host of information.
+	// (String) A host of information.
 	Hosts pulumi.StringInput `pulumi:"hosts"`
-	// The ID of Gateway.
+	// (String) The ID of Gateway.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Modify time of Gateway.
+	// (String) The Modify time of Gateway.
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
-	// The parent node Id of Gateway.
+	// (String) The parent node Id of Gateway.
 	ParentId pulumi.StringInput `pulumi:"parentId"`
 	// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The user's id.
+	// (String) The user's id.
 	UserId pulumi.StringInput `pulumi:"userId"`
 }
 
@@ -119,41 +121,42 @@ func (o GetGatewaysGatewayOutput) ToGetGatewaysGatewayOutputWithContext(ctx cont
 	return o
 }
 
-// The creation time of Gateway.
+// (String) The creation time of Gateway.
 func (o GetGatewaysGatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of Gateway.
+// (String) The description of Gateway.
 func (o GetGatewaysGatewayOutput) GatewayDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayDesc }).(pulumi.StringOutput)
 }
 
+// Gateway instance List.
 func (o GetGatewaysGatewayOutput) GatewayInstances() GetGatewaysGatewayGatewayInstanceArrayOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) []GetGatewaysGatewayGatewayInstance { return v.GatewayInstances }).(GetGatewaysGatewayGatewayInstanceArrayOutput)
 }
 
-// The name of the Gateway.
+// (String) The name of the Gateway.
 func (o GetGatewaysGatewayOutput) GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.GatewayName }).(pulumi.StringOutput)
 }
 
-// A host of information.
+// (String) A host of information.
 func (o GetGatewaysGatewayOutput) Hosts() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Hosts }).(pulumi.StringOutput)
 }
 
-// The ID of Gateway.
+// (String) The ID of Gateway.
 func (o GetGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Modify time of Gateway.
+// (String) The Modify time of Gateway.
 func (o GetGatewaysGatewayOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
 
-// The parent node Id of Gateway.
+// (String) The parent node Id of Gateway.
 func (o GetGatewaysGatewayOutput) ParentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.ParentId }).(pulumi.StringOutput)
 }
@@ -163,7 +166,7 @@ func (o GetGatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The user's id.
+// (String) The user's id.
 func (o GetGatewaysGatewayOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGateway) string { return v.UserId }).(pulumi.StringOutput)
 }
@@ -189,25 +192,25 @@ func (o GetGatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetGatewaysGatew
 }
 
 type GetGatewaysGatewayGatewayInstance struct {
-	// The connection type of Gateway instance.
+	// (String) The connection type of Gateway instance.
 	ConnectEndpointType string `pulumi:"connectEndpointType"`
-	// The process of version number of Gateway instance.
+	// (String) The process of version number of Gateway instance.
 	CurrentDaemonVersion string `pulumi:"currentDaemonVersion"`
-	// The version of Gateway instance.
+	// (String) The version of Gateway instance.
 	CurrentVersion string `pulumi:"currentVersion"`
-	// The endpoint address of Gateway instance.
+	// (String) The endpoint address of Gateway instance.
 	EndPoint string `pulumi:"endPoint"`
-	// The id of Gateway instance.
+	// (String) The id of Gateway instance.
 	GatewayInstanceId string `pulumi:"gatewayInstanceId"`
-	// The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+	// (String) The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 	GatewayInstanceStatus string `pulumi:"gatewayInstanceStatus"`
-	// The last Updated time stamp of Gateway instance.
+	// (String) The last Updated time stamp of Gateway instance.
 	LastUpdateTime string `pulumi:"lastUpdateTime"`
-	// The Local IP ADDRESS of Gateway instance.
+	// (String) The Local IP ADDRESS of Gateway instance.
 	LocalIp string `pulumi:"localIp"`
-	// The prompt information of Gateway instance.
+	// (String) The prompt information of Gateway instance.
 	Message string `pulumi:"message"`
-	// The host of Gateway instance.
+	// (String) The host of Gateway instance.
 	OutputIp string `pulumi:"outputIp"`
 }
 
@@ -223,25 +226,25 @@ type GetGatewaysGatewayGatewayInstanceInput interface {
 }
 
 type GetGatewaysGatewayGatewayInstanceArgs struct {
-	// The connection type of Gateway instance.
+	// (String) The connection type of Gateway instance.
 	ConnectEndpointType pulumi.StringInput `pulumi:"connectEndpointType"`
-	// The process of version number of Gateway instance.
+	// (String) The process of version number of Gateway instance.
 	CurrentDaemonVersion pulumi.StringInput `pulumi:"currentDaemonVersion"`
-	// The version of Gateway instance.
+	// (String) The version of Gateway instance.
 	CurrentVersion pulumi.StringInput `pulumi:"currentVersion"`
-	// The endpoint address of Gateway instance.
+	// (String) The endpoint address of Gateway instance.
 	EndPoint pulumi.StringInput `pulumi:"endPoint"`
-	// The id of Gateway instance.
+	// (String) The id of Gateway instance.
 	GatewayInstanceId pulumi.StringInput `pulumi:"gatewayInstanceId"`
-	// The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+	// (String) The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 	GatewayInstanceStatus pulumi.StringInput `pulumi:"gatewayInstanceStatus"`
-	// The last Updated time stamp of Gateway instance.
+	// (String) The last Updated time stamp of Gateway instance.
 	LastUpdateTime pulumi.StringInput `pulumi:"lastUpdateTime"`
-	// The Local IP ADDRESS of Gateway instance.
+	// (String) The Local IP ADDRESS of Gateway instance.
 	LocalIp pulumi.StringInput `pulumi:"localIp"`
-	// The prompt information of Gateway instance.
+	// (String) The prompt information of Gateway instance.
 	Message pulumi.StringInput `pulumi:"message"`
-	// The host of Gateway instance.
+	// (String) The host of Gateway instance.
 	OutputIp pulumi.StringInput `pulumi:"outputIp"`
 }
 
@@ -296,52 +299,52 @@ func (o GetGatewaysGatewayGatewayInstanceOutput) ToGetGatewaysGatewayGatewayInst
 	return o
 }
 
-// The connection type of Gateway instance.
+// (String) The connection type of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) ConnectEndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.ConnectEndpointType }).(pulumi.StringOutput)
 }
 
-// The process of version number of Gateway instance.
+// (String) The process of version number of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) CurrentDaemonVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.CurrentDaemonVersion }).(pulumi.StringOutput)
 }
 
-// The version of Gateway instance.
+// (String) The version of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) CurrentVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.CurrentVersion }).(pulumi.StringOutput)
 }
 
-// The endpoint address of Gateway instance.
+// (String) The endpoint address of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) EndPoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.EndPoint }).(pulumi.StringOutput)
 }
 
-// The id of Gateway instance.
+// (String) The id of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) GatewayInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.GatewayInstanceId }).(pulumi.StringOutput)
 }
 
-// The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+// (String) The status of Gateway instance. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 func (o GetGatewaysGatewayGatewayInstanceOutput) GatewayInstanceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.GatewayInstanceStatus }).(pulumi.StringOutput)
 }
 
-// The last Updated time stamp of Gateway instance.
+// (String) The last Updated time stamp of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) LastUpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.LastUpdateTime }).(pulumi.StringOutput)
 }
 
-// The Local IP ADDRESS of Gateway instance.
+// (String) The Local IP ADDRESS of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) LocalIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.LocalIp }).(pulumi.StringOutput)
 }
 
-// The prompt information of Gateway instance.
+// (String) The prompt information of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.Message }).(pulumi.StringOutput)
 }
 
-// The host of Gateway instance.
+// (String) The host of Gateway instance.
 func (o GetGatewaysGatewayGatewayInstanceOutput) OutputIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysGatewayGatewayInstance) string { return v.OutputIp }).(pulumi.StringOutput)
 }

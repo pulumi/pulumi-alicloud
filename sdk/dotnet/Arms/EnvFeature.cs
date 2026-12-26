@@ -177,13 +177,13 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> FeatureVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Namespace.
+        /// (String) Namespace.
         /// </summary>
         [Output("namespace")]
         public Output<string> Namespace { get; private set; } = null!;
 
         /// <summary>
-        /// Status.
+        /// (String) Status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -279,13 +279,13 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? FeatureVersion { get; set; }
 
         /// <summary>
-        /// Namespace.
+        /// (String) Namespace.
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
 
         /// <summary>
-        /// Status.
+        /// (String) Status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

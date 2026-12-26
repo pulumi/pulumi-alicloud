@@ -71,7 +71,7 @@ func GetParameterGroups(ctx *pulumi.Context, args *GetParameterGroupsArgs, opts 
 
 // A collection of arguments for invoking getParameterGroups.
 type GetParameterGroupsArgs struct {
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
 	DbType *string `pulumi:"dbType"`
 	// The version number of the database engine. Valid values: `5.6`, `5.7`, `8.0`.
 	DbVersion *string `pulumi:"dbVersion"`
@@ -85,17 +85,17 @@ type GetParameterGroupsArgs struct {
 
 // A collection of values returned by getParameterGroups.
 type GetParameterGroupsResult struct {
-	// The type of the database engine.
+	// (String) The type of the database engine.
 	DbType *string `pulumi:"dbType"`
-	// The version number of the database engine.
+	// (String) The version number of the database engine.
 	DbVersion *string `pulumi:"dbVersion"`
-	// A list of PolarDB Parameter Groups. Each element contains the following attributes:
+	// A list of PolarDB Parameter Groups.
 	Groups []GetParameterGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Parameter Group names.
+	// (List) A list of Parameter Group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -107,7 +107,7 @@ func GetParameterGroupsOutput(ctx *pulumi.Context, args GetParameterGroupsOutput
 
 // A collection of arguments for invoking getParameterGroups.
 type GetParameterGroupsOutputArgs struct {
-	// The type of the database engine. Only `MySQL` is supported.
+	// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
 	DbType pulumi.StringPtrInput `pulumi:"dbType"`
 	// The version number of the database engine. Valid values: `5.6`, `5.7`, `8.0`.
 	DbVersion pulumi.StringPtrInput `pulumi:"dbVersion"`
@@ -138,17 +138,17 @@ func (o GetParameterGroupsResultOutput) ToGetParameterGroupsResultOutputWithCont
 	return o
 }
 
-// The type of the database engine.
+// (String) The type of the database engine.
 func (o GetParameterGroupsResultOutput) DbType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParameterGroupsResult) *string { return v.DbType }).(pulumi.StringPtrOutput)
 }
 
-// The version number of the database engine.
+// (String) The version number of the database engine.
 func (o GetParameterGroupsResultOutput) DbVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParameterGroupsResult) *string { return v.DbVersion }).(pulumi.StringPtrOutput)
 }
 
-// A list of PolarDB Parameter Groups. Each element contains the following attributes:
+// A list of PolarDB Parameter Groups.
 func (o GetParameterGroupsResultOutput) Groups() GetParameterGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetParameterGroupsResult) []GetParameterGroupsGroup { return v.Groups }).(GetParameterGroupsGroupArrayOutput)
 }
@@ -166,7 +166,7 @@ func (o GetParameterGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetParameterGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Parameter Group names.
+// (List) A list of Parameter Group names.
 func (o GetParameterGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetParameterGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

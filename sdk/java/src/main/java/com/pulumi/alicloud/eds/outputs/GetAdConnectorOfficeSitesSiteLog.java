@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAdConnectorOfficeSitesSiteLog {
     /**
-     * @return Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+     * @return (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
      * 
      */
     private String level;
     /**
-     * @return The Log Details.
+     * @return (String) The Log Details.
      * 
      */
     private String message;
     /**
-     * @return Log Information Corresponding to the Step.
+     * @return (String) Log Information Corresponding to the Step.
      * 
      */
     private String step;
     /**
-     * @return Log Print Time.
+     * @return (String) Log Print Time.
      * 
      */
     private String timeStamp;
 
     private GetAdConnectorOfficeSitesSiteLog() {}
     /**
-     * @return Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
+     * @return (String) Log Level. Possible Values: Info: Information Error: Error Warn: Warning.
      * 
      */
     public String level() {
         return this.level;
     }
     /**
-     * @return The Log Details.
+     * @return (String) The Log Details.
      * 
      */
     public String message() {
         return this.message;
     }
     /**
-     * @return Log Information Corresponding to the Step.
+     * @return (String) Log Information Corresponding to the Step.
      * 
      */
     public String step() {
         return this.step;
     }
     /**
-     * @return Log Print Time.
+     * @return (String) Log Print Time.
      * 
      */
     public String timeStamp() {

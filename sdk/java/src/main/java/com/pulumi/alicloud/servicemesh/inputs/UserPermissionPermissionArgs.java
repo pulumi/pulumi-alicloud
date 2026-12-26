@@ -68,14 +68,14 @@ public final class UserPermissionPermissionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The role type. Valid Value: `custom`.
+     * The role type. Valid Value: `custom`. Valid values: `custom`.
      * 
      */
     @Import(name="roleType")
     private @Nullable Output<String> roleType;
 
     /**
-     * @return The role type. Valid Value: `custom`.
+     * @return The role type. Valid Value: `custom`. Valid values: `custom`.
      * 
      */
     public Optional<Output<String>> roleType() {
@@ -195,7 +195,7 @@ public final class UserPermissionPermissionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param roleType The role type. Valid Value: `custom`.
+         * @param roleType The role type. Valid Value: `custom`. Valid values: `custom`.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class UserPermissionPermissionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param roleType The role type. Valid Value: `custom`.
+         * @param roleType The role type. Valid Value: `custom`. Valid values: `custom`.
          * 
          * @return builder
          * 

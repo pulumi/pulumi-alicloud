@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcFirewallsFirewallLocalVpcLocalVpcCidrTableListLocalRouteEntryList {
     /**
-     * @return The target network segment of the local VPC.
+     * @return (String) The target network segment of the local VPC.
      * 
      */
     private String localDestinationCidr;
     /**
-     * @return The ID of the next-hop instance in the local VPC.
+     * @return (String) The ID of the next-hop instance in the local VPC.
      * 
      */
     private String localNextHopInstanceId;
 
     private GetVpcFirewallsFirewallLocalVpcLocalVpcCidrTableListLocalRouteEntryList() {}
     /**
-     * @return The target network segment of the local VPC.
+     * @return (String) The target network segment of the local VPC.
      * 
      */
     public String localDestinationCidr() {
         return this.localDestinationCidr;
     }
     /**
-     * @return The ID of the next-hop instance in the local VPC.
+     * @return (String) The ID of the next-hop instance in the local VPC.
      * 
      */
     public String localNextHopInstanceId() {

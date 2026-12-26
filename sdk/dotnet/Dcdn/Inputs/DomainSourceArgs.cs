@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Dcdn.Inputs
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The priority of the origin if multiple origins are specified. Default to `20`.
+        /// The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
         /// </summary>
         [Input("priority")]
         public Input<string>? Priority { get; set; }

@@ -33,14 +33,14 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
     }
 
     /**
-     * The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+     * The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
      * 
      */
     @Import(name="bufferInterval", required=true)
     private Output<String> bufferInterval;
 
     /**
-     * @return The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+     * @return The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
      * 
      */
     public Output<String> bufferInterval() {
@@ -48,14 +48,14 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
     }
 
     /**
-     * The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+     * The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
      * 
      */
     @Import(name="bufferSize", required=true)
     private Output<String> bufferSize;
 
     /**
-     * @return The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+     * @return The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
      * 
      */
     public Output<String> bufferSize() {
@@ -98,7 +98,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
      * 
      * The invalid field content parameter is null to specify the delivery content when the field name does not exist.
      * 
-     * The escape character parameter &#34;quote&#34;. Optional values are &#34;&#34; &#34;,&#34; &#39;&#34;, or&#34; &#34;.
+     * The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
      * 
      * Example:{&#34;null&#34;: &#34;-&#34;, &#34;header&#34;: false, &#34;lineFeed&#34;: &#34;&#92;n&#34;, &#34;quote&#34;: &#34;&#34;, &#34;delimiter&#34;: &#34;,&#34;, &#34;columns&#34;: [&#34;a&#34;, &#34;B&#34;, &#34;c&#34;, &#34;d&#34;]}
      * 
@@ -135,7 +135,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
      * 
      * The invalid field content parameter is null to specify the delivery content when the field name does not exist.
      * 
-     * The escape character parameter &#34;quote&#34;. Optional values are &#34;&#34; &#34;,&#34; &#39;&#34;, or&#34; &#34;.
+     * The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
      * 
      * Example:{&#34;null&#34;: &#34;-&#34;, &#34;header&#34;: false, &#34;lineFeed&#34;: &#34;&#92;n&#34;, &#34;quote&#34;: &#34;&#34;, &#34;delimiter&#34;: &#34;,&#34;, &#34;columns&#34;: [&#34;a&#34;, &#34;B&#34;, &#34;c&#34;, &#34;d&#34;]}
      * 
@@ -153,14 +153,14 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
     }
 
     /**
-     * The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+     * The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
      * 
      */
     @Import(name="contentType", required=true)
     private Output<String> contentType;
 
     /**
-     * @return The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+     * @return The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
      * 
      */
     public Output<String> contentType() {
@@ -183,14 +183,14 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
     }
 
     /**
-     * The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+     * The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
      * 
      */
     @Import(name="endpoint", required=true)
     private Output<String> endpoint;
 
     /**
-     * @return The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+     * @return The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
      * 
      */
     public Output<String> endpoint() {
@@ -213,14 +213,14 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
     }
 
     /**
-     * The partition format type. only support time
+     * The partition format type. only support time. Valid values: `time`.
      * 
      */
     @Import(name="pathFormatType")
     private @Nullable Output<String> pathFormatType;
 
     /**
-     * @return The partition format type. only support time
+     * @return The partition format type. only support time. Valid values: `time`.
      * 
      */
     public Optional<Output<String>> pathFormatType() {
@@ -346,7 +346,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param bufferInterval The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+         * @param bufferInterval The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
          * 
          * @return builder
          * 
@@ -357,7 +357,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param bufferInterval The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+         * @param bufferInterval The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param bufferSize The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+         * @param bufferSize The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param bufferSize The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+         * @param bufferSize The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
          * 
          * @return builder
          * 
@@ -429,7 +429,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
          * 
          * The invalid field content parameter is null to specify the delivery content when the field name does not exist.
          * 
-         * The escape character parameter &#34;quote&#34;. Optional values are &#34;&#34; &#34;,&#34; &#39;&#34;, or&#34; &#34;.
+         * The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
          * 
          * Example:{&#34;null&#34;: &#34;-&#34;, &#34;header&#34;: false, &#34;lineFeed&#34;: &#34;&#92;n&#34;, &#34;quote&#34;: &#34;&#34;, &#34;delimiter&#34;: &#34;,&#34;, &#34;columns&#34;: [&#34;a&#34;, &#34;B&#34;, &#34;c&#34;, &#34;d&#34;]}
          * 
@@ -470,7 +470,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
          * 
          * The invalid field content parameter is null to specify the delivery content when the field name does not exist.
          * 
-         * The escape character parameter &#34;quote&#34;. Optional values are &#34;&#34; &#34;,&#34; &#39;&#34;, or&#34; &#34;.
+         * The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
          * 
          * Example:{&#34;null&#34;: &#34;-&#34;, &#34;header&#34;: false, &#34;lineFeed&#34;: &#34;&#92;n&#34;, &#34;quote&#34;: &#34;&#34;, &#34;delimiter&#34;: &#34;,&#34;, &#34;columns&#34;: [&#34;a&#34;, &#34;B&#34;, &#34;c&#34;, &#34;d&#34;]}
          * 
@@ -490,7 +490,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param contentType The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+         * @param contentType The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param contentType The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+         * @param contentType The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param endpoint The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+         * @param endpoint The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param endpoint The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+         * @param endpoint The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param pathFormatType The partition format type. only support time
+         * @param pathFormatType The partition format type. only support time. Valid values: `time`.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class OssExportSinkConfigurationSinkArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param pathFormatType The partition format type. only support time
+         * @param pathFormatType The partition format type. only support time. Valid values: `time`.
          * 
          * @return builder
          * 

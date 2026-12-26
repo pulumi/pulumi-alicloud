@@ -80,11 +80,13 @@ namespace Pulumi.AliCloud.CS
         ///             defaultManagedKubernetes.Id,
         ///         },
         ///         NameRegex = defaultManagedKubernetes.Name,
+        ///         EnableDetails = true,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["alicloudCsManagedKubernetesExampleId"] = @default.Apply(@default =&gt; @default.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Id)),
+        ///         ["alicloudCsManagedKubernetesExampleApiServerInternet"] = @default.Apply(@default =&gt; @default.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Connections[0]?.ApiServerInternet)),
         ///     };
         /// });
         /// ```
@@ -161,11 +163,13 @@ namespace Pulumi.AliCloud.CS
         ///             defaultManagedKubernetes.Id,
         ///         },
         ///         NameRegex = defaultManagedKubernetes.Name,
+        ///         EnableDetails = true,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["alicloudCsManagedKubernetesExampleId"] = @default.Apply(@default =&gt; @default.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Id)),
+        ///         ["alicloudCsManagedKubernetesExampleApiServerInternet"] = @default.Apply(@default =&gt; @default.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Connections[0]?.ApiServerInternet)),
         ///     };
         /// });
         /// ```
@@ -242,11 +246,13 @@ namespace Pulumi.AliCloud.CS
         ///             defaultManagedKubernetes.Id,
         ///         },
         ///         NameRegex = defaultManagedKubernetes.Name,
+        ///         EnableDetails = true,
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["alicloudCsManagedKubernetesExampleId"] = @default.Apply(@default =&gt; @default.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Id)),
+        ///         ["alicloudCsManagedKubernetesExampleApiServerInternet"] = @default.Apply(@default =&gt; @default.Apply(getClustersResult =&gt; getClustersResult.Clusters[0]?.Connections[0]?.ApiServerInternet)),
         ///     };
         /// });
         /// ```
@@ -425,23 +431,23 @@ namespace Pulumi.AliCloud.CS
     public sealed class GetClustersResult
     {
         /// <summary>
-        /// The cluster ID.
+        /// (String) The cluster ID.
         /// </summary>
         public readonly string? ClusterId;
         /// <summary>
-        /// Custom cluster name.
+        /// (String) Custom cluster name.
         /// </summary>
         public readonly string? ClusterName;
         /// <summary>
-        /// The cluster specification.
+        /// (String) The cluster specification.
         /// </summary>
         public readonly string? ClusterSpec;
         /// <summary>
-        /// The cluster type.
+        /// (String) The cluster type.
         /// </summary>
         public readonly string? ClusterType;
         /// <summary>
-        /// A list of Cluster Entries. Each element contains the following attributes:
+        /// A list of Cluster Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClustersClusterResult> Clusters;
         public readonly bool? EnableDetails;
@@ -450,17 +456,17 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Cluster IDs.
+        /// (List) A list of Cluster IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Clusters.
+        /// (List) A list of name of Clusters.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// ACK managed cluster profile.
+        /// (String) ACK managed cluster profile.
         /// </summary>
         public readonly string? Profile;
 

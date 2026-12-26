@@ -42,18 +42,18 @@ class ChangeSetArgs:
         """
         The set of arguments for constructing a ChangeSet resource.
 
-        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
+        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         :param pulumi.Input[_builtins.str] description: The description of the change set. The description can be up to 1,024 bytes in length.
-        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The notification urls.
-        :param pulumi.Input[Sequence[pulumi.Input['ChangeSetParameterArgs']]] parameters: Parameters.
+        :param pulumi.Input[Sequence[pulumi.Input['ChangeSetParameterArgs']]] parameters: Parameters. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The ram role name.
-        :param pulumi.Input[_builtins.str] replacement_option: The replacement option.
+        :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         :param pulumi.Input[_builtins.str] stack_id: The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
-        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
-        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body.
-        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The stack policy during update body.
+        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
+        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stack_policy_body`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_url: The stack policy during update url.
         :param pulumi.Input[_builtins.str] stack_policy_url: The stack policy url.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
@@ -101,7 +101,7 @@ class ChangeSetArgs:
     @pulumi.getter(name="changeSetName")
     def change_set_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         """
         return pulumi.get(self, "change_set_name")
 
@@ -113,7 +113,7 @@ class ChangeSetArgs:
     @pulumi.getter(name="changeSetType")
     def change_set_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         """
         return pulumi.get(self, "change_set_type")
 
@@ -137,7 +137,7 @@ class ChangeSetArgs:
     @pulumi.getter(name="disableRollback")
     def disable_rollback(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "disable_rollback")
 
@@ -161,7 +161,7 @@ class ChangeSetArgs:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ChangeSetParameterArgs']]]]:
         """
-        Parameters.
+        Parameters. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -185,7 +185,7 @@ class ChangeSetArgs:
     @pulumi.getter(name="replacementOption")
     def replacement_option(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The replacement option.
+        Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         """
         return pulumi.get(self, "replacement_option")
 
@@ -209,7 +209,7 @@ class ChangeSetArgs:
     @pulumi.getter(name="stackName")
     def stack_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "stack_name")
 
@@ -221,7 +221,7 @@ class ChangeSetArgs:
     @pulumi.getter(name="stackPolicyBody")
     def stack_policy_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stack policy body.
+        The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         """
         return pulumi.get(self, "stack_policy_body")
 
@@ -233,7 +233,7 @@ class ChangeSetArgs:
     @pulumi.getter(name="stackPolicyDuringUpdateBody")
     def stack_policy_during_update_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stack policy during update body.
+        The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stack_policy_body`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         """
         return pulumi.get(self, "stack_policy_during_update_body")
 
@@ -339,21 +339,21 @@ class _ChangeSetState:
         """
         Input properties used for looking up and filtering ChangeSet resources.
 
-        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
+        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         :param pulumi.Input[_builtins.str] description: The description of the change set. The description can be up to 1,024 bytes in length.
-        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The notification urls.
-        :param pulumi.Input[Sequence[pulumi.Input['ChangeSetParameterArgs']]] parameters: Parameters.
+        :param pulumi.Input[Sequence[pulumi.Input['ChangeSetParameterArgs']]] parameters: Parameters. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The ram role name.
-        :param pulumi.Input[_builtins.str] replacement_option: The replacement option.
+        :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         :param pulumi.Input[_builtins.str] stack_id: The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
-        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
-        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body.
-        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The stack policy during update body.
+        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
+        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stack_policy_body`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_url: The stack policy during update url.
         :param pulumi.Input[_builtins.str] stack_policy_url: The stack policy url.
-        :param pulumi.Input[_builtins.str] status: The status of the change set.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the change set.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
         :param pulumi.Input[_builtins.str] template_url: The template url.
         :param pulumi.Input[_builtins.int] timeout_in_minutes: Timeout In Minutes.
@@ -402,7 +402,7 @@ class _ChangeSetState:
     @pulumi.getter(name="changeSetName")
     def change_set_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         """
         return pulumi.get(self, "change_set_name")
 
@@ -414,7 +414,7 @@ class _ChangeSetState:
     @pulumi.getter(name="changeSetType")
     def change_set_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         """
         return pulumi.get(self, "change_set_type")
 
@@ -438,7 +438,7 @@ class _ChangeSetState:
     @pulumi.getter(name="disableRollback")
     def disable_rollback(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "disable_rollback")
 
@@ -462,7 +462,7 @@ class _ChangeSetState:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ChangeSetParameterArgs']]]]:
         """
-        Parameters.
+        Parameters. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -486,7 +486,7 @@ class _ChangeSetState:
     @pulumi.getter(name="replacementOption")
     def replacement_option(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The replacement option.
+        Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         """
         return pulumi.get(self, "replacement_option")
 
@@ -510,7 +510,7 @@ class _ChangeSetState:
     @pulumi.getter(name="stackName")
     def stack_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "stack_name")
 
@@ -522,7 +522,7 @@ class _ChangeSetState:
     @pulumi.getter(name="stackPolicyBody")
     def stack_policy_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stack policy body.
+        The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         """
         return pulumi.get(self, "stack_policy_body")
 
@@ -534,7 +534,7 @@ class _ChangeSetState:
     @pulumi.getter(name="stackPolicyDuringUpdateBody")
     def stack_policy_during_update_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stack policy during update body.
+        The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stack_policy_body`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         """
         return pulumi.get(self, "stack_policy_during_update_body")
 
@@ -570,7 +570,7 @@ class _ChangeSetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the change set.
+        (String) The status of the change set.
         """
         return pulumi.get(self, "status")
 
@@ -659,6 +659,8 @@ class ChangeSet(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.105.0.
 
+        > **NOTE:** One of the input parameters `template_body`, `template_url` should be specified.
+
         ## Example Usage
 
         Basic Usage
@@ -692,18 +694,18 @@ class ChangeSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
+        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         :param pulumi.Input[_builtins.str] description: The description of the change set. The description can be up to 1,024 bytes in length.
-        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The notification urls.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ChangeSetParameterArgs', 'ChangeSetParameterArgsDict', 'outputs.ChangeSetParameter']]]] parameters: Parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ChangeSetParameterArgs', 'ChangeSetParameterArgsDict', 'outputs.ChangeSetParameter']]]] parameters: Parameters. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The ram role name.
-        :param pulumi.Input[_builtins.str] replacement_option: The replacement option.
+        :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         :param pulumi.Input[_builtins.str] stack_id: The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
-        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
-        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body.
-        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The stack policy during update body.
+        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
+        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stack_policy_body`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_url: The stack policy during update url.
         :param pulumi.Input[_builtins.str] stack_policy_url: The stack policy url.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
@@ -723,6 +725,8 @@ class ChangeSet(pulumi.CustomResource):
         For information about ROS Change Set and how to use it, see [What is Change Set](https://www.alibabacloud.com/help/doc-detail/131051.htm).
 
         > **NOTE:** Available since v1.105.0.
+
+        > **NOTE:** One of the input parameters `template_body`, `template_url` should be specified.
 
         ## Example Usage
 
@@ -854,21 +858,21 @@ class ChangeSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        :param pulumi.Input[_builtins.str] change_set_name: The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
+        :param pulumi.Input[_builtins.str] change_set_type: The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         :param pulumi.Input[_builtins.str] description: The description of the change set. The description can be up to 1,024 bytes in length.
-        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The notification urls.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ChangeSetParameterArgs', 'ChangeSetParameterArgsDict', 'outputs.ChangeSetParameter']]]] parameters: Parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ChangeSetParameterArgs', 'ChangeSetParameterArgsDict', 'outputs.ChangeSetParameter']]]] parameters: Parameters. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The ram role name.
-        :param pulumi.Input[_builtins.str] replacement_option: The replacement option.
+        :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         :param pulumi.Input[_builtins.str] stack_id: The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
-        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
-        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body.
-        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The stack policy during update body.
+        :param pulumi.Input[_builtins.str] stack_name: The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        :param pulumi.Input[_builtins.str] stack_policy_body: The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
+        :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stack_policy_body`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_url: The stack policy during update url.
         :param pulumi.Input[_builtins.str] stack_policy_url: The stack policy url.
-        :param pulumi.Input[_builtins.str] status: The status of the change set.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the change set.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You can specify one of TemplateBody or TemplateURL parameters, but you cannot specify both of them.
         :param pulumi.Input[_builtins.str] template_url: The template url.
         :param pulumi.Input[_builtins.int] timeout_in_minutes: Timeout In Minutes.
@@ -947,7 +951,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter(name="changeSetName")
     def change_set_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         """
         return pulumi.get(self, "change_set_name")
 
@@ -955,7 +959,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter(name="changeSetType")
     def change_set_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of the change set. Valid values:  CREATE: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack.
+        The type of the change set. Valid values:  `CREATE`: creates a change set for a new stack. UPDATE: creates a change set for an existing stack. IMPORT: creates a change set for a new stack or an existing stack to import non-ROS-managed resources. If you create a change set for a new stack, ROS creates a stack that has a unique stack ID. The stack is in the REVIEW_IN_PROGRESS state until you execute the change set.  You cannot use the UPDATE type to create a change set for a new stack or the CREATE type to create a change set for an existing stack. Default Value: `UPDATE`.
         """
         return pulumi.get(self, "change_set_type")
 
@@ -971,7 +975,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter(name="disableRollback")
     def disable_rollback(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to disable rollback on stack creation failure. Default value: false.  Valid values:  true: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        Specifies whether to disable rollback on stack creation failure. Default value: `false`.  Valid values:  `true`: disables rollback on stack creation failure. false: enables rollback on stack creation failure. Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "disable_rollback")
 
@@ -987,7 +991,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter
     def parameters(self) -> pulumi.Output[Sequence['outputs.ChangeSetParameter']]:
         """
-        Parameters.
+        Parameters. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -1003,7 +1007,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter(name="replacementOption")
     def replacement_option(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The replacement option.
+        Specifies whether to allow replacement updates. Valid values: `Enabled`: allows replacement updates. `Disabled`: disallows replacement updates. Default value: `Disabled`. Note Modification updates take precedence over replacement updates. This parameter takes effect only when ChangeSetType is set to UPDATE.
         """
         return pulumi.get(self, "replacement_option")
 
@@ -1019,7 +1023,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter(name="stackName")
     def stack_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
+        The name of the stack for which you want to create the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.  Note This parameter takes effect only when ChangeSetType is set to CREATE or IMPORT.
         """
         return pulumi.get(self, "stack_name")
 
@@ -1027,7 +1031,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter(name="stackPolicyBody")
     def stack_policy_body(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The stack policy body.
+        The stack policy body, as a JSON string of 1 to 16,384 bytes. The policy contains a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `Update:*`), `Resource` (logical resource IDs or `*`) and `Principal` (for example `*`). For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         """
         return pulumi.get(self, "stack_policy_body")
 
@@ -1035,7 +1039,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter(name="stackPolicyDuringUpdateBody")
     def stack_policy_during_update_body(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The stack policy during update body.
+        The temporary stack policy that overrides the current stack policy during a stack update, as a JSON string of 1 to 16,384 bytes. It uses the same `Statement` structure as `stack_policy_body`, with `Effect`, `Action`, `Resource` and `Principal` fields. This parameter takes effect only when the change set type is `UPDATE`. For example: `{"Statement":[{"Effect":"Allow","Action":"Update:*","Principal":"*","Resource":"*"}]}`.
         """
         return pulumi.get(self, "stack_policy_during_update_body")
 
@@ -1059,7 +1063,7 @@ class ChangeSet(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the change set.
+        (String) The status of the change set.
         """
         return pulumi.get(self, "status")
 

@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.187.0.
 //
+// > **NOTE:** If you call an API through the public second-level domain name of API Gateway, the `cors` plugin is supported only in the online environment. If the API is published to the test environment, bind a test domain name to support cross-origin requests.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -97,7 +99,65 @@ import (
 //
 // ```
 //
+// ### CORS Plugin
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/apigateway"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"allowOrigins":     "api.foo.com,api2.foo.com",
+//				"allowMethods":     "GET,POST,OPTIONS",
+//				"allowHeaders":     "X-Ca-RequestId",
+//				"exposeHeaders":    "X-RC1,X-RC2",
+//				"allowCredentials": true,
+//				"maxAge":           172800,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = apigateway.NewPlugin(ctx, "cors", &apigateway.PluginArgs{
+//				Description: pulumi.String("tf_example_cors"),
+//				PluginName:  pulumi.String("tf_example_cors"),
+//				PluginType:  pulumi.String("cors"),
+//				PluginData:  pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## CORS Plugin Configuration
+//
+// When `pluginType` is `cors`, `pluginData` is a JSON or YAML object with the following fields. The configuration is passed as a string, so use `jsonencode` in HCL to encode strings, booleans, and numbers with the correct JSON types.
+//
+// | Field | Type | Description |
+// | --- | --- | --- |
+// | `allowOrigins` | String | The allowed origins, separated by commas (`,`). Defaults to `*`. Example: `api.foo.com,api2.foo.com,*.foo.com`. |
+// | `allowMethods` | String | The allowed HTTP methods, separated by commas (`,`). Example: `GET,POST,PUT`. |
+// | `allowHeaders` | String | The allowed request headers, separated by commas (`,`). Example: `X-Ca-RequestId`. |
+// | `exposeHeaders` | String | The response headers exposed to the `XMLHttpRequest` object, separated by commas (`,`). Example: `X-RC1,X-RC2`. |
+// | `allowCredentials` | Boolean | Controls whether cookies are allowed. Example: `true`. |
+// | `maxAge` | Number | The cache duration of the preflight response in seconds, corresponding to `Access-Control-Max-Age`. Example: `172800`. |
+//
+// The `allowOrigins`, `allowMethods`, `allowHeaders`, and `exposeHeaders` fields must be comma-separated strings, not JSON arrays. For a minimal cross-origin whitelist configuration, see the CORS plugin example in Example Usage.
 //
 // ## Import
 //
@@ -109,11 +169,11 @@ import (
 type Plugin struct {
 	pulumi.CustomResourceState
 
-	// Create time.
+	// (String) Create time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the plug-in, which cannot exceed 200 characters.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
 	PluginData pulumi.StringOutput `pulumi:"pluginData"`
 	// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 	PluginName pulumi.StringOutput `pulumi:"pluginName"`
@@ -176,11 +236,11 @@ func GetPlugin(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Plugin resources.
 type pluginState struct {
-	// Create time.
+	// (String) Create time.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the plug-in, which cannot exceed 200 characters.
 	Description *string `pulumi:"description"`
-	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
 	PluginData *string `pulumi:"pluginData"`
 	// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 	PluginName *string `pulumi:"pluginName"`
@@ -205,11 +265,11 @@ type pluginState struct {
 }
 
 type PluginState struct {
-	// Create time.
+	// (String) Create time.
 	CreateTime pulumi.StringPtrInput
 	// The description of the plug-in, which cannot exceed 200 characters.
 	Description pulumi.StringPtrInput
-	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
 	PluginData pulumi.StringPtrInput
 	// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 	PluginName pulumi.StringPtrInput
@@ -246,7 +306,7 @@ func PluginExists(ctx *pulumi.Context,
 type pluginArgs struct {
 	// The description of the plug-in, which cannot exceed 200 characters.
 	Description *string `pulumi:"description"`
-	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
 	PluginData string `pulumi:"pluginData"`
 	// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 	PluginName string `pulumi:"pluginName"`
@@ -274,7 +334,7 @@ type pluginArgs struct {
 type PluginArgs struct {
 	// The description of the plug-in, which cannot exceed 200 characters.
 	Description pulumi.StringPtrInput
-	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
 	PluginData pulumi.StringInput
 	// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 	PluginName pulumi.StringInput
@@ -385,7 +445,7 @@ func (o PluginOutput) ToPluginOutputWithContext(ctx context.Context) PluginOutpu
 	return o
 }
 
-// Create time.
+// (String) Create time.
 func (o PluginOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Plugin) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -395,7 +455,7 @@ func (o PluginOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Plugin) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
 func (o PluginOutput) PluginData() pulumi.StringOutput {
 	return o.ApplyT(func(v *Plugin) pulumi.StringOutput { return v.PluginData }).(pulumi.StringOutput)
 }

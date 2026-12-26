@@ -205,11 +205,11 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetAcceleratorSpareIpAttachmentsResult
     {
         /// <summary>
-        /// The ID of the global acceleration instance.
+        /// (String) The ID of the global acceleration instance.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// A list of Ga Accelerator Spare Ip Attachments. Each element contains the following attributes:
+        /// A list of Ga Accelerator Spare Ip Attachments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAcceleratorSpareIpAttachmentsAttachmentResult> Attachments;
         /// <summary>
@@ -219,7 +219,7 @@ namespace Pulumi.AliCloud.Ga
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the standby CNAME IP address. Valid values: `Active`, `Inuse`.
+        /// (String) The status of the standby CNAME IP address. Valid values: `Active`, `Inuse`.
         /// </summary>
         public readonly string? Status;
 

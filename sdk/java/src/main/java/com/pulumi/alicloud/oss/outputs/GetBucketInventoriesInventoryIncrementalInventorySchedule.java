@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketInventoriesInventoryIncrementalInventorySchedule {
     /**
-     * @return Period for manifest file export.
+     * @return (String) Period for manifest file export.
      * 
      */
     private Integer frequency;
 
     private GetBucketInventoriesInventoryIncrementalInventorySchedule() {}
     /**
-     * @return Period for manifest file export.
+     * @return (String) Period for manifest file export.
      * 
      */
     public Integer frequency() {

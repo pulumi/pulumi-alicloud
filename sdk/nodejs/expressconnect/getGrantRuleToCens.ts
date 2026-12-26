@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.196.0+.
+ * > **NOTE:** Available since v1.196.0+.
  *
  * ## Example Usage
  *
@@ -62,7 +62,7 @@ export interface GetGrantRuleToCensArgs {
  */
 export interface GetGrantRuleToCensResult {
     /**
-     * A list of Express Connect Grant Rule To Cens. Each element contains the following attributes:
+     * A list of Express Connect Grant Rule To Cens.
      */
     readonly cens: outputs.expressconnect.GetGrantRuleToCensCen[];
     /**
@@ -78,7 +78,7 @@ export interface GetGrantRuleToCensResult {
 /**
  * This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.196.0+.
+ * > **NOTE:** Available since v1.196.0+.
  *
  * ## Example Usage
  *

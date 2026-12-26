@@ -40,6 +40,11 @@ export const getExecutions: typeof import("./getExecutions").getExecutions = nul
 export const getExecutionsOutput: typeof import("./getExecutions").getExecutionsOutput = null as any;
 utilities.lazyLoad(exports, ["getExecutions","getExecutionsOutput"], () => require("./getExecutions"));
 
+export { GetInventoriesArgs, GetInventoriesResult, GetInventoriesOutputArgs } from "./getInventories";
+export const getInventories: typeof import("./getInventories").getInventories = null as any;
+export const getInventoriesOutput: typeof import("./getInventories").getInventoriesOutput = null as any;
+utilities.lazyLoad(exports, ["getInventories","getInventoriesOutput"], () => require("./getInventories"));
+
 export { GetParametersArgs, GetParametersResult, GetParametersOutputArgs } from "./getParameters";
 export const getParameters: typeof import("./getParameters").getParameters = null as any;
 export const getParametersOutput: typeof import("./getParameters").getParametersOutput = null as any;

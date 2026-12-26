@@ -46,14 +46,14 @@ public final class KvNamespaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the namespace.
+     * (String) The status of the namespace.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the namespace.
+     * @return (String) The status of the namespace.
      * 
      */
     public Optional<Output<String>> status() {
@@ -129,7 +129,7 @@ public final class KvNamespaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the namespace.
+         * @param status (String) The status of the namespace.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class KvNamespaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the namespace.
+         * @param status (String) The status of the namespace.
          * 
          * @return builder
          * 

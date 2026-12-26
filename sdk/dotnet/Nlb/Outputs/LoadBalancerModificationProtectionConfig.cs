@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nlb.Outputs
     public sealed class LoadBalancerModificationProtectionConfig
     {
         /// <summary>
-        /// Opening time of the configuration read-only mode.
+        /// (String) Opening time of the configuration read-only mode.
         /// </summary>
         public readonly string? EnabledTime;
         /// <summary>

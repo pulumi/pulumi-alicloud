@@ -114,14 +114,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudfirewall/privateDns:PrivateDns")
 public class PrivateDns extends com.pulumi.resources.CustomResource {
     /**
-     * The id of Private DNS instance
+     * (String) The id of Private DNS instance
      * 
      */
     @Export(name="accessInstanceId", refs={String.class}, tree="[0]")
     private Output<String> accessInstanceId;
 
     /**
-     * @return The id of Private DNS instance
+     * @return (String) The id of Private DNS instance
      * 
      */
     public Output<String> accessInstanceId() {
@@ -170,14 +170,18 @@ public class PrivateDns extends com.pulumi.resources.CustomResource {
         return this.firewallTypes;
     }
     /**
-     * IP protocol
+     * The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      * 
      */
     @Export(name="ipProtocol", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ipProtocol;
 
     /**
-     * @return IP protocol
+     * @return The IP protocol. Supported values:
+     * - `TCP`: TCP protocol.
+     * - `UDP`: UDP protocol.
      * 
      */
     public Output<Optional<String>> ipProtocol() {
@@ -254,14 +258,18 @@ public class PrivateDns extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.primaryVswitchIp);
     }
     /**
-     * The type of Private DNS instance
+     * The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      * 
      */
     @Export(name="privateDnsType", refs={String.class}, tree="[0]")
     private Output<String> privateDnsType;
 
     /**
-     * @return The type of Private DNS instance
+     * @return The type of the private DNS instance. Supported values:
+     * - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+     * - `Custom`: Uses a custom private DNS service. The `port` and `ipProtocol` arguments are required.
      * 
      */
     public Output<String> privateDnsType() {
@@ -324,14 +332,14 @@ public class PrivateDns extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.standbyVswitchIp);
     }
     /**
-     * status
+     * (String) status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return status
+     * @return (String) status
      * 
      */
     public Output<String> status() {

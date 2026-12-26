@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.ElasticSearch.Inputs
         public Input<int>? Disk { get; set; }
 
         /// <summary>
-        /// Node storage type. Only CloudSsd (SSD cloud disk) is supported.
+        /// Node storage type. Only `CloudSsd` (SSD cloud disk) is supported.
         /// </summary>
         [Input("diskType")]
         public Input<string>? DiskType { get; set; }

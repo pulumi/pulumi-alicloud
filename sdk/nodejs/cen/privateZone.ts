@@ -105,8 +105,6 @@ export class PrivateZone extends pulumi.CustomResource {
     declare public readonly cenId: pulumi.Output<string>;
     /**
      * The ID of the region where PrivateZone is deployed.
-     *
-     * ->**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
      */
     declare public readonly hostRegionId: pulumi.Output<string>;
     /**
@@ -114,7 +112,7 @@ export class PrivateZone extends pulumi.CustomResource {
      */
     declare public readonly hostVpcId: pulumi.Output<string>;
     /**
-     * The status of the Private Zone.
+     * (String) The status of the Private Zone.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -175,8 +173,6 @@ export interface PrivateZoneState {
     cenId?: pulumi.Input<string | undefined>;
     /**
      * The ID of the region where PrivateZone is deployed.
-     *
-     * ->**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
      */
     hostRegionId?: pulumi.Input<string | undefined>;
     /**
@@ -184,7 +180,7 @@ export interface PrivateZoneState {
      */
     hostVpcId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Private Zone.
+     * (String) The status of the Private Zone.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -203,8 +199,6 @@ export interface PrivateZoneArgs {
     cenId: pulumi.Input<string>;
     /**
      * The ID of the region where PrivateZone is deployed.
-     *
-     * ->**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
      */
     hostRegionId: pulumi.Input<string>;
     /**

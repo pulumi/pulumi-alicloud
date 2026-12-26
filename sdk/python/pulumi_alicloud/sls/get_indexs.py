@@ -59,7 +59,7 @@ class GetIndexsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Index IDs.
+        (List) A list of Index IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -67,7 +67,7 @@ class GetIndexsResult:
     @pulumi.getter
     def indexs(self) -> Sequence['outputs.GetIndexsIndexResult']:
         """
-        A list of Index Entries. Each element contains the following attributes:
+        A list of Index Entries.
         """
         return pulumi.get(self, "indexs")
 

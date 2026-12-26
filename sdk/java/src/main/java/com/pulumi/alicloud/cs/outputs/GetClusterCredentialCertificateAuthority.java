@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetClusterCredentialCertificateAuthority {
     /**
-     * @return The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
+     * @return (Sensitive, String) The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
      * 
      */
     private String clientCert;
     /**
-     * @return The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
+     * @return (Sensitive, String) The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
      * 
      */
     private String clientKey;
     /**
-     * @return The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
+     * @return (Sensitive, String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
      * 
      */
     private String clusterCert;
 
     private GetClusterCredentialCertificateAuthority() {}
     /**
-     * @return The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
+     * @return (Sensitive, String) The base64 encoded client certificate data required to communicate with your cluster. Add this to the client-certificate-data section of the kube config file for your cluster.
      * 
      */
     public String clientCert() {
         return this.clientCert;
     }
     /**
-     * @return The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
+     * @return (Sensitive, String) The base64 encoded client key data required to communicate with your cluster. Add this to the client-key-data section of the kube config file for your cluster.
      * 
      */
     public String clientKey() {
         return this.clientKey;
     }
     /**
-     * @return The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
+     * @return (Sensitive, String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kube config file for your cluster.
      * 
      */
     public String clusterCert() {

@@ -62,21 +62,21 @@ import javax.annotation.Nullable;
  * Threat Detection Sas Trail can be imported using the id, e.g.
  * 
  * ```sh
- * $ terraform import alicloud_threat_detection_sas_trail.example 
+ * $ terraform import alicloud_threat_detection_sas_trail.example
  * ```
  * 
  */
 @ResourceType(type="alicloud:threatdetection/sasTrail:SasTrail")
 public class SasTrail extends com.pulumi.resources.CustomResource {
     /**
-     * The service trace creation timestamp, in milliseconds.
+     * (Int) The service trace creation timestamp, in milliseconds.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The service trace creation timestamp, in milliseconds.
+     * @return (Int) The service trace creation timestamp, in milliseconds.
      * 
      */
     public Output<Integer> createTime() {
@@ -84,6 +84,8 @@ public class SasTrail extends com.pulumi.resources.CustomResource {
     }
     /**
      * Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      * 
      */
     @Export(name="serviceTrail", refs={SasTrailServiceTrail.class}, tree="[0]")
@@ -91,6 +93,8 @@ public class SasTrail extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      * 
      */
     public Output<SasTrailServiceTrail> serviceTrail() {

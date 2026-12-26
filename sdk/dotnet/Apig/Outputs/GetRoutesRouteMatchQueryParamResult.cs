@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetRoutesRouteMatchQueryParamResult
     {
         /// <summary>
-        /// The parameter name.
+        /// (String) The parameter name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The matching rule for the query parameter.
+        /// (String) The matching rule for the query parameter.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The parameter value.
+        /// (String) The parameter value.
         /// </summary>
         public readonly string Value;
 

@@ -38,14 +38,14 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cluster specification
+     * Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      * 
      */
     @Import(name="clusterSpec")
     private @Nullable Output<String> clusterSpec;
 
     /**
-     * @return Cluster specification
+     * @return Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
      * 
      */
     public Optional<Output<String>> clusterSpec() {
@@ -53,14 +53,14 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Service grid creation time
+     * (String) Service grid creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Service grid creation time
+     * @return (String) Service grid creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -69,10 +69,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Whether to customize Prometheus. Value:
-     * -&#39;true&#39;: custom Prometheus.
-     * -&#39;false&#39;: Do not customize Prometheus.
-     * 
-     * Default value: &#39;false &#39;.
      * 
      */
     @Import(name="customizedPrometheus")
@@ -80,10 +76,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Whether to customize Prometheus. Value:
-     * -&#39;true&#39;: custom Prometheus.
-     * -&#39;false&#39;: Do not customize Prometheus.
-     * 
-     * Default value: &#39;false &#39;.
      * 
      */
     public Optional<Output<Boolean>> customizedPrometheus() {
@@ -91,14 +83,14 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Grid instance version type (for example: the standard, the Pro version, etc.)
+     * Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      * 
      */
     @Import(name="edition")
     private @Nullable Output<String> edition;
 
     /**
-     * @return Grid instance version type (for example: the standard, the Pro version, etc.)
+     * @return Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
      * 
      */
     public Optional<Output<String>> edition() {
@@ -122,10 +114,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Whether to forcibly delete the ASM instance. Value:
-     * -&#39;true&#39;: force deletion of ASM instance
-     * -&#39;false&#39;: no forced deletion of ASM instance
-     * 
-     * Default value: false
      * 
      */
     @Import(name="force")
@@ -133,10 +121,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Whether to forcibly delete the ASM instance. Value:
-     * -&#39;true&#39;: force deletion of ASM instance
-     * -&#39;false&#39;: no forced deletion of ASM instance
-     * 
-     * Default value: false
      * 
      */
     public Optional<Output<Boolean>> force() {
@@ -144,14 +128,14 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Kubeconfig configuration content
+     * (String) Kubeconfig configuration content
      * 
      */
     @Import(name="kubeconfig")
     private @Nullable Output<String> kubeconfig;
 
     /**
-     * @return Kubeconfig configuration content
+     * @return (String) Kubeconfig configuration content
      * 
      */
     public Optional<Output<String>> kubeconfig() {
@@ -234,14 +218,14 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -349,7 +333,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterSpec Cluster specification
+         * @param clusterSpec Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
          * 
          * @return builder
          * 
@@ -360,7 +344,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterSpec Cluster specification
+         * @param clusterSpec Cluster specification. Valid values: `standard`, `enterprise`, `ultimate`.
          * 
          * @return builder
          * 
@@ -370,7 +354,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Service grid creation time
+         * @param createTime (String) Service grid creation time
          * 
          * @return builder
          * 
@@ -381,7 +365,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Service grid creation time
+         * @param createTime (String) Service grid creation time
          * 
          * @return builder
          * 
@@ -392,10 +376,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param customizedPrometheus Whether to customize Prometheus. Value:
-         * -&#39;true&#39;: custom Prometheus.
-         * -&#39;false&#39;: Do not customize Prometheus.
-         * 
-         * Default value: &#39;false &#39;.
          * 
          * @return builder
          * 
@@ -407,10 +387,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param customizedPrometheus Whether to customize Prometheus. Value:
-         * -&#39;true&#39;: custom Prometheus.
-         * -&#39;false&#39;: Do not customize Prometheus.
-         * 
-         * Default value: &#39;false &#39;.
          * 
          * @return builder
          * 
@@ -420,7 +396,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.)
+         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
          * 
          * @return builder
          * 
@@ -431,7 +407,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.)
+         * @param edition Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
          * 
          * @return builder
          * 
@@ -463,10 +439,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param force Whether to forcibly delete the ASM instance. Value:
-         * -&#39;true&#39;: force deletion of ASM instance
-         * -&#39;false&#39;: no forced deletion of ASM instance
-         * 
-         * Default value: false
          * 
          * @return builder
          * 
@@ -478,10 +450,6 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param force Whether to forcibly delete the ASM instance. Value:
-         * -&#39;true&#39;: force deletion of ASM instance
-         * -&#39;false&#39;: no forced deletion of ASM instance
-         * 
-         * Default value: false
          * 
          * @return builder
          * 
@@ -491,7 +459,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kubeconfig Kubeconfig configuration content
+         * @param kubeconfig (String) Kubeconfig configuration content
          * 
          * @return builder
          * 
@@ -502,7 +470,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kubeconfig Kubeconfig configuration content
+         * @param kubeconfig (String) Kubeconfig configuration content
          * 
          * @return builder
          * 
@@ -617,7 +585,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -628,7 +596,7 @@ public final class ServiceMeshState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

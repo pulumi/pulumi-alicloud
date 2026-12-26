@@ -116,10 +116,10 @@ namespace Pulumi.AliCloud.Arms
         /// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
         /// </summary>
         [Output("notifyType")]
-        public Output<string?> NotifyType { get; private set; } = null!;
+        public Output<string> NotifyType { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (Int) The first ID of the resource.
         /// </summary>
         [Output("prometheusAlertRuleId")]
         public Output<int> PrometheusAlertRuleId { get; private set; } = null!;
@@ -131,13 +131,13 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> PrometheusAlertRuleName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `0`, `1`.
+        /// (Int) The status of the resource. Valid values: `0`, `1`.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the alert rule.
+        /// The type of the alert rule. Supported values:
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -255,7 +255,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string> PrometheusAlertRuleName { get; set; } = null!;
 
         /// <summary>
-        /// The type of the alert rule.
+        /// The type of the alert rule. Supported values:
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -329,7 +329,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? NotifyType { get; set; }
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (Int) The first ID of the resource.
         /// </summary>
         [Input("prometheusAlertRuleId")]
         public Input<int>? PrometheusAlertRuleId { get; set; }
@@ -341,13 +341,13 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? PrometheusAlertRuleName { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `0`, `1`.
+        /// (Int) The status of the resource. Valid values: `0`, `1`.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }
 
         /// <summary>
-        /// The type of the alert rule.
+        /// The type of the alert rule. Supported values:
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

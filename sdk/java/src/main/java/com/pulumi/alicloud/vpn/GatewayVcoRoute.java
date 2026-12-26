@@ -219,14 +219,14 @@ public class GatewayVcoRoute extends com.pulumi.resources.CustomResource {
         return this.routeDest;
     }
     /**
-     * The status of the vpn route entry.
+     * (String) The status of the vpn route entry.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the vpn route entry.
+     * @return (String) The status of the vpn route entry.
      * 
      */
     public Output<String> status() {

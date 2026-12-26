@@ -65,11 +65,11 @@ import (
 type Portfolio struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the portfolio
+	// (String) The creation time of the portfolio
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the portfolio
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ARN of the portfolio
+	// (String) The ARN of the portfolio
 	PortfolioArn pulumi.StringOutput `pulumi:"portfolioArn"`
 	// The name of the portfolio
 	PortfolioName pulumi.StringOutput `pulumi:"portfolioName"`
@@ -113,11 +113,11 @@ func GetPortfolio(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Portfolio resources.
 type portfolioState struct {
-	// The creation time of the portfolio
+	// (String) The creation time of the portfolio
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the portfolio
 	Description *string `pulumi:"description"`
-	// The ARN of the portfolio
+	// (String) The ARN of the portfolio
 	PortfolioArn *string `pulumi:"portfolioArn"`
 	// The name of the portfolio
 	PortfolioName *string `pulumi:"portfolioName"`
@@ -126,11 +126,11 @@ type portfolioState struct {
 }
 
 type PortfolioState struct {
-	// The creation time of the portfolio
+	// (String) The creation time of the portfolio
 	CreateTime pulumi.StringPtrInput
 	// The description of the portfolio
 	Description pulumi.StringPtrInput
-	// The ARN of the portfolio
+	// (String) The ARN of the portfolio
 	PortfolioArn pulumi.StringPtrInput
 	// The name of the portfolio
 	PortfolioName pulumi.StringPtrInput
@@ -254,7 +254,7 @@ func (o PortfolioOutput) ToPortfolioOutputWithContext(ctx context.Context) Portf
 	return o
 }
 
-// The creation time of the portfolio
+// (String) The creation time of the portfolio
 func (o PortfolioOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Portfolio) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -264,7 +264,7 @@ func (o PortfolioOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Portfolio) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ARN of the portfolio
+// (String) The ARN of the portfolio
 func (o PortfolioOutput) PortfolioArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Portfolio) pulumi.StringOutput { return v.PortfolioArn }).(pulumi.StringOutput)
 }

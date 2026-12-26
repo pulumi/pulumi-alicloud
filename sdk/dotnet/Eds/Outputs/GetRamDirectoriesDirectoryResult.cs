@@ -18,63 +18,63 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRamDirectoriesDirectoryAdConnectorResult> AdConnectors;
         /// <summary>
-        /// The CreateTime of resource.
+        /// (String) The CreateTime of resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The id of the custom security group.
+        /// (String) The id of the custom security group.
         /// </summary>
         public readonly string CustomSecurityGroupId;
         /// <summary>
-        /// The desktop access type.
+        /// (String) The desktop access type.
         /// </summary>
         public readonly string DesktopAccessType;
         /// <summary>
-        /// The desktop vpc endpoint.
+        /// (String) The desktop vpc endpoint.
         /// </summary>
         public readonly string DesktopVpcEndpoint;
         /// <summary>
-        /// The directory type.
+        /// (String) The directory type.
         /// </summary>
         public readonly string DirectoryType;
         /// <summary>
-        /// The address of DNSAddress.
+        /// (List) The address of DNSAddress.
         /// </summary>
         public readonly ImmutableArray<string> DnsAddresses;
         /// <summary>
-        /// The username of DNS.
+        /// (String) The username of DNS.
         /// </summary>
         public readonly string DnsUserName;
         /// <summary>
-        /// The name of the domain.
+        /// (String) The name of the domain.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The domain password.
+        /// (String) The domain password.
         /// </summary>
         public readonly string DomainPassword;
         /// <summary>
-        /// The username of the domain.
+        /// (String) The username of the domain.
         /// </summary>
         public readonly string DomainUserName;
         /// <summary>
-        /// Whether to enable admin access.
+        /// (Bool) Whether to enable admin access.
         /// </summary>
         public readonly bool EnableAdminAccess;
         /// <summary>
-        /// Whether to enable cross desktop access.
+        /// (Bool) Whether to enable cross desktop access.
         /// </summary>
         public readonly bool EnableCrossDesktopAccess;
         /// <summary>
-        /// Whether enable internet access.
+        /// (Bool) Whether enable internet access.
         /// </summary>
         public readonly bool EnableInternetAccess;
         /// <summary>
-        /// The ids of filesystem.
+        /// (List) The ids of filesystem.
         /// </summary>
         public readonly ImmutableArray<string> FileSystemIds;
         /// <summary>
-        /// The ID of the Ram Directory.
+        /// (String) The ID of the Ram Directory.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -82,43 +82,43 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRamDirectoriesDirectoryLogResult> Logs;
         /// <summary>
-        /// Whether to enable MFA.
+        /// (Bool) Whether to enable MFA.
         /// </summary>
         public readonly bool MfaEnabled;
         /// <summary>
-        /// The ID of ram directory.
+        /// (String) The ID of ram directory.
         /// </summary>
         public readonly string RamDirectoryId;
         /// <summary>
-        /// The name of directory.
+        /// (String) The name of directory.
         /// </summary>
         public readonly string RamDirectoryName;
         /// <summary>
-        /// Whether to enable SSO.
+        /// (Bool) Whether to enable SSO.
         /// </summary>
         public readonly bool SsoEnabled;
         /// <summary>
-        /// The status of directory.
+        /// The status of directory. Valid values: `REGISTERING`, `REGISTERED`, `DEREGISTERING`, `NEEDCONFIGTRUST`, `CONFIGTRUSTFAILED`, `DEREGISTERED`, `ERROR`, `CONFIGTRUSTING`, `NEEDCONFIGUSER`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The address of sub DNS.
+        /// (List) The address of sub DNS.
         /// </summary>
         public readonly ImmutableArray<string> SubDnsAddresses;
         /// <summary>
-        /// The Name of the sub-domain.
+        /// (String) The Name of the sub-domain.
         /// </summary>
         public readonly string SubDomainName;
         /// <summary>
-        /// The trust password.
+        /// (String) The trust password.
         /// </summary>
         public readonly string TrustPassword;
         /// <summary>
-        /// The ID of the vpc.
+        /// (String) The ID of the vpc.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// List of vSwitch IDs in the directory.
+        /// (List) List of vSwitch IDs in the directory.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 

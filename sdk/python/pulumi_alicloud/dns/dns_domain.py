@@ -140,10 +140,13 @@ class _DnsDomainState:
         """
         Input properties used for looking up and filtering DnsDomain resources.
 
-        :param pulumi.Input[_builtins.str] domain_id: The domain ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: (Set) A list of the dns servers.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The domain ID.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[_builtins.str] group_id: Id of the group in which the domain will add. If not supplied, then use default group.
+        :param pulumi.Input[_builtins.str] group_name: (String) The group name of the domain.
         :param pulumi.Input[_builtins.str] lang: User language.
+        :param pulumi.Input[_builtins.str] puny_code: (String) The punycode of the domain.
         :param pulumi.Input[_builtins.str] remark: Remarks information for your domain name.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the dns domain belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -174,6 +177,9 @@ class _DnsDomainState:
     @_builtins.property
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Set) A list of the dns servers.
+        """
         return pulumi.get(self, "dns_servers")
 
     @dns_servers.setter
@@ -184,7 +190,7 @@ class _DnsDomainState:
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain ID.
+        (String) The domain ID.
         """
         return pulumi.get(self, "domain_id")
 
@@ -219,6 +225,9 @@ class _DnsDomainState:
     @_builtins.property
     @pulumi.getter(name="groupName")
     def group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The group name of the domain.
+        """
         return pulumi.get(self, "group_name")
 
     @group_name.setter
@@ -240,6 +249,9 @@ class _DnsDomainState:
     @_builtins.property
     @pulumi.getter(name="punyCode")
     def puny_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The punycode of the domain.
+        """
         return pulumi.get(self, "puny_code")
 
     @puny_code.setter
@@ -305,7 +317,7 @@ class DnsDomain(pulumi.CustomResource):
 
         > **NOTE:** The domain name which you want to add must be already registered and had not added by another account. Every domain name can only exist in a unique group.
 
-        > **NOTE:** Available in v1.81.0+.
+        > **NOTE:** Available since v1.81.0+.
 
         ## Example Usage
 
@@ -358,7 +370,7 @@ class DnsDomain(pulumi.CustomResource):
 
         > **NOTE:** The domain name which you want to add must be already registered and had not added by another account. Every domain name can only exist in a unique group.
 
-        > **NOTE:** Available in v1.81.0+.
+        > **NOTE:** Available since v1.81.0+.
 
         ## Example Usage
 
@@ -456,10 +468,13 @@ class DnsDomain(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] domain_id: The domain ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: (Set) A list of the dns servers.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The domain ID.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain. This name without suffix can have a string of 1 to 63 characters(domain name subject, excluding suffix), must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         :param pulumi.Input[_builtins.str] group_id: Id of the group in which the domain will add. If not supplied, then use default group.
+        :param pulumi.Input[_builtins.str] group_name: (String) The group name of the domain.
         :param pulumi.Input[_builtins.str] lang: User language.
+        :param pulumi.Input[_builtins.str] puny_code: (String) The punycode of the domain.
         :param pulumi.Input[_builtins.str] remark: Remarks information for your domain name.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the dns domain belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -511,13 +526,16 @@ class DnsDomain(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        (Set) A list of the dns servers.
+        """
         return pulumi.get(self, "dns_servers")
 
     @_builtins.property
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain ID.
+        (String) The domain ID.
         """
         return pulumi.get(self, "domain_id")
 
@@ -540,6 +558,9 @@ class DnsDomain(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="groupName")
     def group_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String) The group name of the domain.
+        """
         return pulumi.get(self, "group_name")
 
     @_builtins.property
@@ -553,6 +574,9 @@ class DnsDomain(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="punyCode")
     def puny_code(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String) The punycode of the domain.
+        """
         return pulumi.get(self, "puny_code")
 
     @_builtins.property

@@ -199,11 +199,11 @@ type AScript struct {
 	ExtAttributes AScriptExtAttributeArrayOutput `pulumi:"extAttributes"`
 	// Listener ID of script attribution
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// Script execution location.
+	// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
 	Position pulumi.StringOutput `pulumi:"position"`
-	// AScript script content.
+	// The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
 	ScriptContent pulumi.StringOutput `pulumi:"scriptContent"`
-	// Script status
+	// (String) Script status
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -261,11 +261,11 @@ type ascriptState struct {
 	ExtAttributes []AScriptExtAttribute `pulumi:"extAttributes"`
 	// Listener ID of script attribution
 	ListenerId *string `pulumi:"listenerId"`
-	// Script execution location.
+	// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
 	Position *string `pulumi:"position"`
-	// AScript script content.
+	// The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
 	ScriptContent *string `pulumi:"scriptContent"`
-	// Script status
+	// (String) Script status
 	Status *string `pulumi:"status"`
 }
 
@@ -282,11 +282,11 @@ type AScriptState struct {
 	ExtAttributes AScriptExtAttributeArrayInput
 	// Listener ID of script attribution
 	ListenerId pulumi.StringPtrInput
-	// Script execution location.
+	// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
 	Position pulumi.StringPtrInput
-	// AScript script content.
+	// The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
 	ScriptContent pulumi.StringPtrInput
-	// Script status
+	// (String) Script status
 	Status pulumi.StringPtrInput
 }
 
@@ -313,9 +313,9 @@ type ascriptArgs struct {
 	ExtAttributes []AScriptExtAttribute `pulumi:"extAttributes"`
 	// Listener ID of script attribution
 	ListenerId string `pulumi:"listenerId"`
-	// Script execution location.
+	// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
 	Position string `pulumi:"position"`
-	// AScript script content.
+	// The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
 	ScriptContent string `pulumi:"scriptContent"`
 }
 
@@ -333,9 +333,9 @@ type AScriptArgs struct {
 	ExtAttributes AScriptExtAttributeArrayInput
 	// Listener ID of script attribution
 	ListenerId pulumi.StringInput
-	// Script execution location.
+	// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
 	Position pulumi.StringInput
-	// AScript script content.
+	// The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
 	ScriptContent pulumi.StringInput
 }
 
@@ -456,17 +456,17 @@ func (o AScriptOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AScript) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// Script execution location.
+// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
 func (o AScriptOutput) Position() pulumi.StringOutput {
 	return o.ApplyT(func(v *AScript) pulumi.StringOutput { return v.Position }).(pulumi.StringOutput)
 }
 
-// AScript script content.
+// The content of the AScript script to run at the specified `position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
 func (o AScriptOutput) ScriptContent() pulumi.StringOutput {
 	return o.ApplyT(func(v *AScript) pulumi.StringOutput { return v.ScriptContent }).(pulumi.StringOutput)
 }
 
-// Script status
+// (String) Script status
 func (o AScriptOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AScript) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

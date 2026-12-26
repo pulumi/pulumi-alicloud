@@ -7,9 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+ * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
  *
- * > **NOTE:** Available in 1.126.0+
+ * > **NOTE:** Available since v1.126.0+
  */
 export function getTransitRouterRouteEntries(args: GetTransitRouterRouteEntriesArgs, opts?: pulumi.InvokeOptions): Promise<GetTransitRouterRouteEntriesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -17,10 +17,20 @@ export function getTransitRouterRouteEntries(args: GetTransitRouterRouteEntriesA
         "ids": args.ids,
         "nameRegex": args.nameRegex,
         "outputFile": args.outputFile,
+        "prefixListId": args.prefixListId,
+        "routeFilters": args.routeFilters,
         "status": args.status,
+        "transitRouterRouteEntryDestinationCidrBlock": args.transitRouterRouteEntryDestinationCidrBlock,
         "transitRouterRouteEntryIds": args.transitRouterRouteEntryIds,
         "transitRouterRouteEntryNames": args.transitRouterRouteEntryNames,
+        "transitRouterRouteEntryNextHopId": args.transitRouterRouteEntryNextHopId,
+        "transitRouterRouteEntryNextHopResourceId": args.transitRouterRouteEntryNextHopResourceId,
+        "transitRouterRouteEntryNextHopResourceType": args.transitRouterRouteEntryNextHopResourceType,
+        "transitRouterRouteEntryNextHopType": args.transitRouterRouteEntryNextHopType,
+        "transitRouterRouteEntryOriginResourceId": args.transitRouterRouteEntryOriginResourceId,
+        "transitRouterRouteEntryOriginResourceType": args.transitRouterRouteEntryOriginResourceType,
         "transitRouterRouteEntryStatus": args.transitRouterRouteEntryStatus,
+        "transitRouterRouteEntryType": args.transitRouterRouteEntryType,
         "transitRouterRouteTableId": args.transitRouterRouteTableId,
     }, opts);
 }
@@ -33,12 +43,32 @@ export interface GetTransitRouterRouteEntriesArgs {
      * A list of CEN Transit Router Route Entry IDs.
      */
     ids?: string[];
+    /**
+     * A regex string to filter results by transit router route entry name.
+     */
     nameRegex?: string;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: string;
+    /**
+     * The ID of the prefix list.
+     */
+    prefixListId?: string;
+    /**
+     * A list of route filters, up to 10 items. See `routeFilter` below.
+     */
+    routeFilters?: inputs.cen.GetTransitRouterRouteEntriesRouteFilter[];
+    /**
+     * The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+     */
     status?: string;
+    /**
+     * The destination CIDR block of the route entry.
+     *
+     * > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
+     */
+    transitRouterRouteEntryDestinationCidrBlock?: string;
     /**
      * A list of ID of the cen transit router route entry.
      */
@@ -48,9 +78,37 @@ export interface GetTransitRouterRouteEntriesArgs {
      */
     transitRouterRouteEntryNames?: string[];
     /**
-     * The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+     * The ID of the next hop.
+     */
+    transitRouterRouteEntryNextHopId?: string;
+    /**
+     * The resource ID of the next hop.
+     */
+    transitRouterRouteEntryNextHopResourceId?: string;
+    /**
+     * The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     */
+    transitRouterRouteEntryNextHopResourceType?: string;
+    /**
+     * The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+     */
+    transitRouterRouteEntryNextHopType?: string;
+    /**
+     * The origin resource ID of the route entry.
+     */
+    transitRouterRouteEntryOriginResourceId?: string;
+    /**
+     * The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     */
+    transitRouterRouteEntryOriginResourceType?: string;
+    /**
+     * The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
      */
     transitRouterRouteEntryStatus?: string;
+    /**
+     * The type of the route entry. Valid values: `Static`, `Propagated`.
+     */
+    transitRouterRouteEntryType?: string;
     /**
      * ID of the CEN Transit Router Route Table.
      */
@@ -62,7 +120,7 @@ export interface GetTransitRouterRouteEntriesArgs {
  */
 export interface GetTransitRouterRouteEntriesResult {
     /**
-     * A list of CEN Route Entries. Each element contains the following attributes:
+     * A list of CEN Route Entries.
      */
     readonly entries: outputs.cen.GetTransitRouterRouteEntriesEntry[];
     /**
@@ -70,28 +128,62 @@ export interface GetTransitRouterRouteEntriesResult {
      */
     readonly id: string;
     /**
-     * A list of CEN Transit Router Route Entry IDs.
+     * (List) A list of CEN Transit Router Route Entry IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of CEN Transit Router Route Entry Names.
+     * (List) A list of CEN Transit Router Route Entry Names.
      */
     readonly names: string[];
     readonly outputFile?: string;
+    readonly prefixListId?: string;
+    readonly routeFilters?: outputs.cen.GetTransitRouterRouteEntriesRouteFilter[];
+    /**
+     * (String) The status of the route entry in CEN.
+     */
     readonly status?: string;
+    /**
+     * (String) The destination CIDR block of the route entry.
+     */
+    readonly transitRouterRouteEntryDestinationCidrBlock?: string;
     readonly transitRouterRouteEntryIds?: string[];
     readonly transitRouterRouteEntryNames?: string[];
     /**
-     * The status of the route entry in CEN.
+     * (String) ID of the next hop.
      */
+    readonly transitRouterRouteEntryNextHopId?: string;
+    /**
+     * (String) The resource ID of the next hop.
+     */
+    readonly transitRouterRouteEntryNextHopResourceId?: string;
+    /**
+     * (String) The resource type of the next hop.
+     */
+    readonly transitRouterRouteEntryNextHopResourceType?: string;
+    /**
+     * (String) Type of the next hop.
+     */
+    readonly transitRouterRouteEntryNextHopType?: string;
+    /**
+     * (String) The origin resource ID of the route entry.
+     */
+    readonly transitRouterRouteEntryOriginResourceId?: string;
+    /**
+     * (String) The origin resource type of the route entry.
+     */
+    readonly transitRouterRouteEntryOriginResourceType?: string;
     readonly transitRouterRouteEntryStatus?: string;
+    /**
+     * (String) Type of the route entry.
+     */
+    readonly transitRouterRouteEntryType?: string;
     readonly transitRouterRouteTableId: string;
 }
 /**
- * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://help.aliyun.com/document_detail/260941.html)
+ * This data source provides CEN Transit Router Route Entries available to the user.[What is Cen Transit Router Route Entries](https://www.alibabacloud.com/help/doc-detail/260941.html)
  *
- * > **NOTE:** Available in 1.126.0+
+ * > **NOTE:** Available since v1.126.0+
  */
 export function getTransitRouterRouteEntriesOutput(args: GetTransitRouterRouteEntriesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTransitRouterRouteEntriesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -99,10 +191,20 @@ export function getTransitRouterRouteEntriesOutput(args: GetTransitRouterRouteEn
         "ids": args.ids,
         "nameRegex": args.nameRegex,
         "outputFile": args.outputFile,
+        "prefixListId": args.prefixListId,
+        "routeFilters": args.routeFilters,
         "status": args.status,
+        "transitRouterRouteEntryDestinationCidrBlock": args.transitRouterRouteEntryDestinationCidrBlock,
         "transitRouterRouteEntryIds": args.transitRouterRouteEntryIds,
         "transitRouterRouteEntryNames": args.transitRouterRouteEntryNames,
+        "transitRouterRouteEntryNextHopId": args.transitRouterRouteEntryNextHopId,
+        "transitRouterRouteEntryNextHopResourceId": args.transitRouterRouteEntryNextHopResourceId,
+        "transitRouterRouteEntryNextHopResourceType": args.transitRouterRouteEntryNextHopResourceType,
+        "transitRouterRouteEntryNextHopType": args.transitRouterRouteEntryNextHopType,
+        "transitRouterRouteEntryOriginResourceId": args.transitRouterRouteEntryOriginResourceId,
+        "transitRouterRouteEntryOriginResourceType": args.transitRouterRouteEntryOriginResourceType,
         "transitRouterRouteEntryStatus": args.transitRouterRouteEntryStatus,
+        "transitRouterRouteEntryType": args.transitRouterRouteEntryType,
         "transitRouterRouteTableId": args.transitRouterRouteTableId,
     }, opts);
 }
@@ -115,12 +217,32 @@ export interface GetTransitRouterRouteEntriesOutputArgs {
      * A list of CEN Transit Router Route Entry IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * A regex string to filter results by transit router route entry name.
+     */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the prefix list.
+     */
+    prefixListId?: pulumi.Input<string | undefined>;
+    /**
+     * A list of route filters, up to 10 items. See `routeFilter` below.
+     */
+    routeFilters?: pulumi.Input<pulumi.Input<inputs.cen.GetTransitRouterRouteEntriesRouteFilterArgs>[] | undefined>;
+    /**
+     * The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+     */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * The destination CIDR block of the route entry.
+     *
+     * > **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
+     */
+    transitRouterRouteEntryDestinationCidrBlock?: pulumi.Input<string | undefined>;
     /**
      * A list of ID of the cen transit router route entry.
      */
@@ -130,9 +252,37 @@ export interface GetTransitRouterRouteEntriesOutputArgs {
      */
     transitRouterRouteEntryNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+     * The ID of the next hop.
+     */
+    transitRouterRouteEntryNextHopId?: pulumi.Input<string | undefined>;
+    /**
+     * The resource ID of the next hop.
+     */
+    transitRouterRouteEntryNextHopResourceId?: pulumi.Input<string | undefined>;
+    /**
+     * The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     */
+    transitRouterRouteEntryNextHopResourceType?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+     */
+    transitRouterRouteEntryNextHopType?: pulumi.Input<string | undefined>;
+    /**
+     * The origin resource ID of the route entry.
+     */
+    transitRouterRouteEntryOriginResourceId?: pulumi.Input<string | undefined>;
+    /**
+     * The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     */
+    transitRouterRouteEntryOriginResourceType?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
      */
     transitRouterRouteEntryStatus?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the route entry. Valid values: `Static`, `Propagated`.
+     */
+    transitRouterRouteEntryType?: pulumi.Input<string | undefined>;
     /**
      * ID of the CEN Transit Router Route Table.
      */

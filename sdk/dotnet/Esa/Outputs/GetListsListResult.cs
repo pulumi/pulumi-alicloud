@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Esa.Outputs
     public sealed class GetListsListResult
     {
         /// <summary>
-        /// The description of the List.
+        /// (String) The description of the List.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the List.
+        /// (String) The ID of the List.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type of the List.
+        /// (String) The type of the List.
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// The number of items contained in the List.
+        /// (Int) The number of items contained in the List.
         /// </summary>
         public readonly int Length;
         /// <summary>
-        /// The ID of the List.
+        /// (String) The ID of the List.
         /// </summary>
         public readonly string ListId;
         /// <summary>
-        /// The name of the List.
+        /// (String) The name of the List.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The last modification time of the List.
+        /// (String) The last modification time of the List.
         /// </summary>
         public readonly string UpdateTime;
 

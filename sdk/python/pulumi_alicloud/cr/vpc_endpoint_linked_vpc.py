@@ -122,7 +122,7 @@ class _VpcEndpointLinkedVpcState:
         :param pulumi.Input[_builtins.str] module_name: The name of the module that you want to access. Valid Values:
                - `Registry`: the image repository.
                - `Chart`: a Helm chart.
-        :param pulumi.Input[_builtins.str] status: The status of the Vpc Endpoint Linked Vpc.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Vpc Endpoint Linked Vpc.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
         """
@@ -181,7 +181,7 @@ class _VpcEndpointLinkedVpcState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Vpc Endpoint Linked Vpc.
+        (String) The status of the Vpc Endpoint Linked Vpc.
         """
         return pulumi.get(self, "status")
 
@@ -429,7 +429,7 @@ class VpcEndpointLinkedVpc(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] module_name: The name of the module that you want to access. Valid Values:
                - `Registry`: the image repository.
                - `Chart`: a Helm chart.
-        :param pulumi.Input[_builtins.str] status: The status of the Vpc Endpoint Linked Vpc.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Vpc Endpoint Linked Vpc.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch.
         """
@@ -493,7 +493,7 @@ class VpcEndpointLinkedVpc(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Vpc Endpoint Linked Vpc.
+        (String) The status of the Vpc Endpoint Linked Vpc.
         """
         return pulumi.get(self, "status")
 

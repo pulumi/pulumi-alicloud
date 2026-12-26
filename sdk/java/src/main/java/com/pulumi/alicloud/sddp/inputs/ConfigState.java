@@ -46,14 +46,14 @@ public final class ConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The language of the request and response. Valid values: `zh`,`en`.
+     * The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
      * 
      */
     @Import(name="lang")
     private @Nullable Output<String> lang;
 
     /**
-     * @return The language of the request and response. Valid values: `zh`,`en`.
+     * @return The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
      * 
      */
     public Optional<Output<String>> lang() {
@@ -145,7 +145,7 @@ public final class ConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lang The language of the request and response. Valid values: `zh`,`en`.
+         * @param lang The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lang The language of the request and response. Valid values: `zh`,`en`.
+         * @param lang The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
          * 
          * @return builder
          * 

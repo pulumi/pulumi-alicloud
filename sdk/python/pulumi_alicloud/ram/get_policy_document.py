@@ -49,7 +49,7 @@ class GetPolicyDocumentResult:
     @pulumi.getter
     def document(self) -> _builtins.str:
         """
-        Standard policy document rendered based on the arguments above.
+        (String) Standard policy document rendered based on the arguments above.
         """
         return pulumi.get(self, "document")
 
@@ -122,8 +122,6 @@ def get_policy_document(output_file: Optional[_builtins.str] = None,
         force=True)
     ```
 
-    `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-
     ### Example Multiple Condition Keys and Values
 
     ```python
@@ -179,8 +177,6 @@ def get_policy_document(output_file: Optional[_builtins.str] = None,
         force=True)
     ```
 
-    `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-
     ### Example Assume-Role Policy with RAM Principal
 
     ```python
@@ -201,8 +197,6 @@ def get_policy_document(output_file: Optional[_builtins.str] = None,
         force=True)
     ```
 
-    `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-
     ### Example Assume-Role Policy with Service Principal
 
     ```python
@@ -222,8 +216,6 @@ def get_policy_document(output_file: Optional[_builtins.str] = None,
         document=service_example.document,
         force=True)
     ```
-
-    `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
 
     ### Example Assume-Role Policy with Federated Principal
 
@@ -250,12 +242,32 @@ def get_policy_document(output_file: Optional[_builtins.str] = None,
         force=True)
     ```
 
+    ## Example Output
+
+    ### Basic Example
+
+    `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+
+    ### Example Multiple Condition Keys and Values
+
+    `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+
+    ### Example Assume-Role Policy with RAM Principal
+
+    `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+
+    ### Example Assume-Role Policy with Service Principal
+
+    `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+
+    ### Example Assume-Role Policy with Federated Principal
+
     `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
 
 
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param Sequence[Union['GetPolicyDocumentStatementArgs', 'GetPolicyDocumentStatementArgsDict', 'outputs.GetPolicyDocumentStatementResult']] statements: Statement of the RAM policy document. See the following `Block statement`. See `statement` below.
-    :param _builtins.str version: Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+    :param _builtins.str version: Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
     """
     __args__ = dict()
     __args__['outputFile'] = output_file
@@ -302,8 +314,6 @@ def get_policy_document_output(output_file: pulumi.Input[Optional[_builtins.str]
         force=True)
     ```
 
-    `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-
     ### Example Multiple Condition Keys and Values
 
     ```python
@@ -359,8 +369,6 @@ def get_policy_document_output(output_file: pulumi.Input[Optional[_builtins.str]
         force=True)
     ```
 
-    `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-
     ### Example Assume-Role Policy with RAM Principal
 
     ```python
@@ -381,8 +389,6 @@ def get_policy_document_output(output_file: pulumi.Input[Optional[_builtins.str]
         force=True)
     ```
 
-    `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-
     ### Example Assume-Role Policy with Service Principal
 
     ```python
@@ -402,8 +408,6 @@ def get_policy_document_output(output_file: pulumi.Input[Optional[_builtins.str]
         document=service_example.document,
         force=True)
     ```
-
-    `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
 
     ### Example Assume-Role Policy with Federated Principal
 
@@ -430,12 +434,32 @@ def get_policy_document_output(output_file: pulumi.Input[Optional[_builtins.str]
         force=True)
     ```
 
+    ## Example Output
+
+    ### Basic Example
+
+    `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+
+    ### Example Multiple Condition Keys and Values
+
+    `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+
+    ### Example Assume-Role Policy with RAM Principal
+
+    `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+
+    ### Example Assume-Role Policy with Service Principal
+
+    `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+
+    ### Example Assume-Role Policy with Federated Principal
+
     `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
 
 
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param Sequence[Union['GetPolicyDocumentStatementArgs', 'GetPolicyDocumentStatementArgsDict', 'outputs.GetPolicyDocumentStatementResult']] statements: Statement of the RAM policy document. See the following `Block statement`. See `statement` below.
-    :param _builtins.str version: Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+    :param _builtins.str version: Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
     """
     __args__ = dict()
     __args__['outputFile'] = output_file

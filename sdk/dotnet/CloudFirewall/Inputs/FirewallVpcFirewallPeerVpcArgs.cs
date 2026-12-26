@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
     public sealed class FirewallVpcFirewallPeerVpcArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the instance of the ENI in the peer VPC.
+        /// (String) The ID of the instance of the ENI in the peer VPC.
         /// </summary>
         [Input("eniId")]
         public Input<string>? EniId { get; set; }
 
         /// <summary>
-        /// The private IP address of the elastic network card in the peer VPC.
+        /// (String) The private IP address of the elastic network card in the peer VPC.
         /// </summary>
         [Input("eniPrivateIpAddress")]
         public Input<string>? EniPrivateIpAddress { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
         public Input<string> RegionNo { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the router interface in the peer VPC.
+        /// (String) The ID of the router interface in the peer VPC.
         /// </summary>
         [Input("routerInterfaceId")]
         public Input<string>? RouterInterfaceId { get; set; }
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
         public Input<string> VpcId { get; set; } = null!;
 
         /// <summary>
-        /// The instance name of the peer VPC.
+        /// (String) The instance name of the peer VPC.
         /// </summary>
         [Input("vpcName")]
         public Input<string>? VpcName { get; set; }

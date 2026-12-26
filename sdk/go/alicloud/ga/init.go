@@ -69,6 +69,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IpSet{}
 	case "alicloud:ga/listener:Listener":
 		r = &Listener{}
+	case "alicloud:ga/resourceAttachment:ResourceAttachment":
+		r = &ResourceAttachment{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -200,6 +202,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"ga/listener",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"ga/resourceAttachment",
 		&module{version},
 	)
 }

@@ -14,35 +14,6 @@ import (
 // This data source provides FileSystems available to the user.
 //
 // > **NOTE:** Available since v1.35.0+
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/nas"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			fs, err := nas.GetFileSystems(ctx, &nas.GetFileSystemsArgs{
-//				ProtocolType:     pulumi.StringRef("NFS"),
-//				FileSystemType:   pulumi.StringRef("standard"),
-//				DescriptionRegex: pulumi.StringRef(foo.Description),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("alicloudNasFileSystemsId", fs.Systems[0].Id)
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetFileSystems(ctx *pulumi.Context, args *GetFileSystemsArgs, opts ...pulumi.InvokeOption) (*GetFileSystemsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetFileSystemsResult
@@ -83,9 +54,9 @@ type GetFileSystemsArgs struct {
 // A collection of values returned by getFileSystems.
 type GetFileSystemsResult struct {
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
-	// A list of FileSystem descriptions.
+	// (List) A list of FileSystem descriptions.
 	Descriptions []string `pulumi:"descriptions"`
-	// (Optional, Available in v1.140.0+) The type of the file system.
+	// (Computed, String, Available in v1.140.0+) The type of the file system.
 	// Valid values:
 	// `standard`,
 	// `extreme`,
@@ -94,14 +65,14 @@ type GetFileSystemsResult struct {
 	FileSystemType *string `pulumi:"fileSystemType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of FileSystem Id.
+	// (List) A list of FileSystem Id.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ProtocolType block of the FileSystem
+	// (String) ProtocolType block of the FileSystem
 	ProtocolType *string `pulumi:"protocolType"`
-	// StorageType block of the FileSystem.
+	// (String) StorageType block of the FileSystem.
 	StorageType *string `pulumi:"storageType"`
-	// A list of VPCs. Each element contains the following attributes:
+	// A list of VPCs.
 	Systems []GetFileSystemsSystem `pulumi:"systems"`
 }
 
@@ -160,12 +131,12 @@ func (o GetFileSystemsResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of FileSystem descriptions.
+// (List) A list of FileSystem descriptions.
 func (o GetFileSystemsResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
 
-// (Optional, Available in v1.140.0+) The type of the file system.
+// (Computed, String, Available in v1.140.0+) The type of the file system.
 // Valid values:
 // `standard`,
 // `extreme`,
@@ -180,7 +151,7 @@ func (o GetFileSystemsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of FileSystem Id.
+// (List) A list of FileSystem Id.
 func (o GetFileSystemsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -189,17 +160,17 @@ func (o GetFileSystemsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ProtocolType block of the FileSystem
+// (String) ProtocolType block of the FileSystem
 func (o GetFileSystemsResultOutput) ProtocolType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) *string { return v.ProtocolType }).(pulumi.StringPtrOutput)
 }
 
-// StorageType block of the FileSystem.
+// (String) StorageType block of the FileSystem.
 func (o GetFileSystemsResultOutput) StorageType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) *string { return v.StorageType }).(pulumi.StringPtrOutput)
 }
 
-// A list of VPCs. Each element contains the following attributes:
+// A list of VPCs.
 func (o GetFileSystemsResultOutput) Systems() GetFileSystemsSystemArrayOutput {
 	return o.ApplyT(func(v GetFileSystemsResult) []GetFileSystemsSystem { return v.Systems }).(GetFileSystemsSystemArrayOutput)
 }

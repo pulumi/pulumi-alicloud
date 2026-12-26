@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetRulesRuleBindVpcResult
     {
         /// <summary>
-        /// The region ID of the vpc.
+        /// (String) The region ID of the vpc.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The Region Name of the vpc.
+        /// (String) The Region Name of the vpc.
         /// </summary>
         public readonly string RegionName;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The Name of the VPC.
+        /// (String) The Name of the VPC.
         /// </summary>
         public readonly string VpcName;
 

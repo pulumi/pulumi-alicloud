@@ -39,7 +39,7 @@ class RdsAccountArgs:
         """
         The set of arguments for constructing a RdsAccount resource.
 
-        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
                
                > **NOTE:** The name cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] account_name: The name of the database account.
@@ -61,11 +61,11 @@ class RdsAccountArgs:
                * Special characters include ! @ # $ % ^ & * ( ) _ + - =
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password`, `password` and `kms_encrypted_password`, and one of the four password sources must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Valid values:
-               * Normal: standard account (default).
-               * Super: privileged account.
-               * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
+        :param pulumi.Input[_builtins.str] account_type: The account type. This parameter conflicts with `type`. Valid values:
+               * `Normal`: standard account (default).
+               * `Super`: privileged account.
+               * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
                
                > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         :param pulumi.Input[_builtins.bool] check_policy: Whether to apply password policy
@@ -78,9 +78,9 @@ class RdsAccountArgs:
         :param pulumi.Input[_builtins.str] password: The attribute has been deprecated from 1.120.0 and using `account_password` instead. It conflicts with `account_password`, `kms_encrypted_password` and `account_password_wo`, and one of the four password sources must be set.
         :param pulumi.Input[_builtins.bool] reset_permission_flag: Resets permissions flag of the privileged account. Default to `false`. Set it to `true` can resets permissions of the privileged account.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Available`, `Unavailable`.
-        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead.
+        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `account_type`.
                
-               > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+               > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         """
         if account_description is not None:
             pulumi.set(__self__, "account_description", account_description)
@@ -136,7 +136,7 @@ class RdsAccountArgs:
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 
         > **NOTE:** The name cannot start with http:// or https://.
         """
@@ -202,7 +202,7 @@ class RdsAccountArgs:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -214,10 +214,10 @@ class RdsAccountArgs:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account type. Valid values:
-        * Normal: standard account (default).
-        * Super: privileged account.
-        * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        The account type. This parameter conflicts with `type`. Valid values:
+        * `Normal`: standard account (default).
+        * `Super`: privileged account.
+        * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 
         > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         """
@@ -356,9 +356,9 @@ class RdsAccountArgs:
     @_utilities.deprecated("""Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.""")
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The attribute has been deprecated from 1.120.0 and using `account_type` instead.
+        The attribute has been deprecated from 1.120.0 and using `account_type` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `account_type`.
 
-        > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+        > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         """
         return pulumi.get(self, "type")
 
@@ -390,7 +390,7 @@ class _RdsAccountState:
         """
         Input properties used for looking up and filtering RdsAccount resources.
 
-        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
                
                > **NOTE:** The name cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] account_name: The name of the database account.
@@ -412,11 +412,11 @@ class _RdsAccountState:
                * Special characters include ! @ # $ % ^ & * ( ) _ + - =
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password`, `password` and `kms_encrypted_password`, and one of the four password sources must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Valid values:
-               * Normal: standard account (default).
-               * Super: privileged account.
-               * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
+        :param pulumi.Input[_builtins.str] account_type: The account type. This parameter conflicts with `type`. Valid values:
+               * `Normal`: standard account (default).
+               * `Super`: privileged account.
+               * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
                
                > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         :param pulumi.Input[_builtins.bool] check_policy: Whether to apply password policy
@@ -429,9 +429,9 @@ class _RdsAccountState:
         :param pulumi.Input[_builtins.str] password: The attribute has been deprecated from 1.120.0 and using `account_password` instead. It conflicts with `account_password`, `kms_encrypted_password` and `account_password_wo`, and one of the four password sources must be set.
         :param pulumi.Input[_builtins.bool] reset_permission_flag: Resets permissions flag of the privileged account. Default to `false`. Set it to `true` can resets permissions of the privileged account.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Available`, `Unavailable`.
-        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead.
+        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `account_type`.
                
-               > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+               > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         """
         if account_description is not None:
             pulumi.set(__self__, "account_description", account_description)
@@ -487,7 +487,7 @@ class _RdsAccountState:
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 
         > **NOTE:** The name cannot start with http:// or https://.
         """
@@ -553,7 +553,7 @@ class _RdsAccountState:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -565,10 +565,10 @@ class _RdsAccountState:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account type. Valid values:
-        * Normal: standard account (default).
-        * Super: privileged account.
-        * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        The account type. This parameter conflicts with `type`. Valid values:
+        * `Normal`: standard account (default).
+        * `Super`: privileged account.
+        * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 
         > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         """
@@ -707,9 +707,9 @@ class _RdsAccountState:
     @_utilities.deprecated("""Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.""")
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The attribute has been deprecated from 1.120.0 and using `account_type` instead.
+        The attribute has been deprecated from 1.120.0 and using `account_type` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `account_type`.
 
-        > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+        > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         """
         return pulumi.get(self, "type")
 
@@ -812,7 +812,7 @@ class RdsAccount(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
                
                > **NOTE:** The name cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] account_name: The name of the database account.
@@ -834,11 +834,11 @@ class RdsAccount(pulumi.CustomResource):
                * Special characters include ! @ # $ % ^ & * ( ) _ + - =
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password`, `password` and `kms_encrypted_password`, and one of the four password sources must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Valid values:
-               * Normal: standard account (default).
-               * Super: privileged account.
-               * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
+        :param pulumi.Input[_builtins.str] account_type: The account type. This parameter conflicts with `type`. Valid values:
+               * `Normal`: standard account (default).
+               * `Super`: privileged account.
+               * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
                
                > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         :param pulumi.Input[_builtins.bool] check_policy: Whether to apply password policy
@@ -851,9 +851,9 @@ class RdsAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] password: The attribute has been deprecated from 1.120.0 and using `account_password` instead. It conflicts with `account_password`, `kms_encrypted_password` and `account_password_wo`, and one of the four password sources must be set.
         :param pulumi.Input[_builtins.bool] reset_permission_flag: Resets permissions flag of the privileged account. Default to `false`. Set it to `true` can resets permissions of the privileged account.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Available`, `Unavailable`.
-        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead.
+        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `account_type`.
                
-               > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+               > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         """
         ...
     @overload
@@ -1023,7 +1023,7 @@ class RdsAccount(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        :param pulumi.Input[_builtins.str] account_description: The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
                
                > **NOTE:** The name cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] account_name: The name of the database account.
@@ -1045,11 +1045,11 @@ class RdsAccount(pulumi.CustomResource):
                * Special characters include ! @ # $ % ^ & * ( ) _ + - =
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. It conflicts with `account_password`, `password` and `kms_encrypted_password`, and one of the four password sources must be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
-        :param pulumi.Input[_builtins.str] account_type: The account type. Valid values:
-               * Normal: standard account (default).
-               * Super: privileged account.
-               * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
+        :param pulumi.Input[_builtins.str] account_type: The account type. This parameter conflicts with `type`. Valid values:
+               * `Normal`: standard account (default).
+               * `Super`: privileged account.
+               * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
                
                > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         :param pulumi.Input[_builtins.bool] check_policy: Whether to apply password policy
@@ -1062,9 +1062,9 @@ class RdsAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] password: The attribute has been deprecated from 1.120.0 and using `account_password` instead. It conflicts with `account_password`, `kms_encrypted_password` and `account_password_wo`, and one of the four password sources must be set.
         :param pulumi.Input[_builtins.bool] reset_permission_flag: Resets permissions flag of the privileged account. Default to `false`. Set it to `true` can resets permissions of the privileged account.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Available`, `Unavailable`.
-        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead.
+        :param pulumi.Input[_builtins.str] type: The attribute has been deprecated from 1.120.0 and using `account_type` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `account_type`.
                
-               > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+               > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1133,7 +1133,7 @@ class RdsAccount(pulumi.CustomResource):
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> pulumi.Output[_builtins.str]:
         """
-        The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter.
+        The description of the account. The value must be 2 to 256 characters in length. The value can contain letters, digits, underscores (_), and hyphens (-), and must start with a letter. This parameter conflicts with `description`.
 
         > **NOTE:** The name cannot start with http:// or https://.
         """
@@ -1183,7 +1183,7 @@ class RdsAccount(pulumi.CustomResource):
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -1191,10 +1191,10 @@ class RdsAccount(pulumi.CustomResource):
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The account type. Valid values:
-        * Normal: standard account (default).
-        * Super: privileged account.
-        * Sysadmin: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
+        The account type. This parameter conflicts with `type`. Valid values:
+        * `Normal`: standard account (default).
+        * `Super`: privileged account.
+        * `Sysadmin`: system admin account. The account type is available only for ApsaraDB RDS for SQL Server instances.
 
         > **NOTE:** Before you create a system admin account, check whether the RDS instance meets all prerequisites. For more information, See [Create a system admin account](https://help.aliyun.com/zh/rds/apsaradb-rds-for-sql-server/create-a-system-admin-account-for-an-apsaradb-rds-for-sql-server-instance?spm=api-workbench.API%20Document.0.0.529e2defHKoZ3o).
         """
@@ -1289,9 +1289,9 @@ class RdsAccount(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.""")
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The attribute has been deprecated from 1.120.0 and using `account_type` instead.
+        The attribute has been deprecated from 1.120.0 and using `account_type` instead. Valid values: `Normal`, `Super`. This parameter conflicts with `account_type`.
 
-        > **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
+        > **NOTE:** Only MySQL engine is supported resets permissions of the privileged account.
         """
         return pulumi.get(self, "type")
 

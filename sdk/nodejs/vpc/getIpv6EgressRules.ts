@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.142.0+.
+ * > **NOTE:** Available since v1.142.0+.
  *
  * ## Example Usage
  *
@@ -100,19 +100,37 @@ export interface GetIpv6EgressRulesResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The ID of the instance to which the egress-only rule is applied.
+     */
     readonly instanceId?: string;
+    /**
+     * (String) The name of the resource.
+     */
     readonly ipv6EgressRuleName?: string;
+    /**
+     * (String) The ID of the IPv6 gateway.
+     */
     readonly ipv6GatewayId: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Ipv6 Egress Rule names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Vpc Ipv6 Egress Rules.
+     */
     readonly rules: outputs.vpc.GetIpv6EgressRulesRule[];
+    /**
+     * (String) The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Vpc Ipv6 Egress Rules of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.142.0+.
+ * > **NOTE:** Available since v1.142.0+.
  *
  * ## Example Usage
  *

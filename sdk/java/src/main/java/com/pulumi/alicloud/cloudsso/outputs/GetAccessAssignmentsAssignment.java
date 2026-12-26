@@ -16,7 +16,7 @@ public final class GetAccessAssignmentsAssignment {
      */
     private String accessConfigurationId;
     /**
-     * @return The name of the access configuration.
+     * @return (String) The name of the access configuration.
      * 
      */
     private String accessConfigurationName;
@@ -26,22 +26,22 @@ public final class GetAccessAssignmentsAssignment {
      */
     private String directoryId;
     /**
-     * @return The ID of the Access Assignment.
+     * @return (String) The ID of the Access Assignment.
      * 
      */
     private String id;
     /**
-     * @return The ID of the access assignment.
+     * @return (String) The ID of the access assignment.
      * 
      */
     private String principalId;
     /**
-     * @return Cloud SSO identity name.
+     * @return (String) Cloud SSO identity name.
      * 
      */
     private String principalName;
     /**
-     * @return Create the identity type of the access assignment, which can be a user or a user group.
+     * @return Create the identity type of the access assignment, which can be a user or a user group. Valid values: `Group`, `User`.
      * 
      */
     private String principalType;
@@ -51,17 +51,17 @@ public final class GetAccessAssignmentsAssignment {
      */
     private String targetId;
     /**
-     * @return Task target name.
+     * @return (String) Task target name.
      * 
      */
     private String targetName;
     /**
-     * @return The path name of the task target in the resource directory.
+     * @return (String) The path name of the task target in the resource directory.
      * 
      */
     private String targetPathName;
     /**
-     * @return The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase.
+     * @return The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase. Valid values: `RD-Account`.
      * 
      */
     private String targetType;
@@ -75,7 +75,7 @@ public final class GetAccessAssignmentsAssignment {
         return this.accessConfigurationId;
     }
     /**
-     * @return The name of the access configuration.
+     * @return (String) The name of the access configuration.
      * 
      */
     public String accessConfigurationName() {
@@ -89,28 +89,28 @@ public final class GetAccessAssignmentsAssignment {
         return this.directoryId;
     }
     /**
-     * @return The ID of the Access Assignment.
+     * @return (String) The ID of the Access Assignment.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the access assignment.
+     * @return (String) The ID of the access assignment.
      * 
      */
     public String principalId() {
         return this.principalId;
     }
     /**
-     * @return Cloud SSO identity name.
+     * @return (String) Cloud SSO identity name.
      * 
      */
     public String principalName() {
         return this.principalName;
     }
     /**
-     * @return Create the identity type of the access assignment, which can be a user or a user group.
+     * @return Create the identity type of the access assignment, which can be a user or a user group. Valid values: `Group`, `User`.
      * 
      */
     public String principalType() {
@@ -124,21 +124,21 @@ public final class GetAccessAssignmentsAssignment {
         return this.targetId;
     }
     /**
-     * @return Task target name.
+     * @return (String) Task target name.
      * 
      */
     public String targetName() {
         return this.targetName;
     }
     /**
-     * @return The path name of the task target in the resource directory.
+     * @return (String) The path name of the task target in the resource directory.
      * 
      */
     public String targetPathName() {
         return this.targetPathName;
     }
     /**
-     * @return The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase.
+     * @return The type of the resource range target to be accessed. Only a single RD primary account or member account can be specified in the first phase. Valid values: `RD-Account`.
      * 
      */
     public String targetType() {

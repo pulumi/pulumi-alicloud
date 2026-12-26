@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.Sag
         public Output<string?> SlsRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        /// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? SlsRegionId { get; set; }
 
         /// <summary>
-        /// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        /// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -317,7 +317,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? SlsRegionId { get; set; }
 
         /// <summary>
-        /// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+        /// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

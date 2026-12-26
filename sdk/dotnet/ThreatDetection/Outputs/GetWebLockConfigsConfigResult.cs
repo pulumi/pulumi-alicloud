@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetWebLockConfigsConfigResult
     {
         /// <summary>
-        /// The prevention mode.
+        /// (String) The prevention mode.
         /// </summary>
         public readonly string DefenceMode;
         /// <summary>
-        /// The directory that has web tamper proofing enabled.
+        /// (String) The directory that has web tamper proofing enabled.
         /// </summary>
         public readonly string Dir;
         /// <summary>
-        /// The directory that has web tamper proofing disabled.
+        /// (String) The directory that has web tamper proofing disabled.
         /// </summary>
         public readonly string ExclusiveDir;
         /// <summary>
-        /// The file that has web tamper proofing disabled. **Note:** If the value of `Mode` is `Blacklist`, this parameter is returned.
+        /// (String) The file that has web tamper proofing disabled.
         /// </summary>
         public readonly string ExclusiveFile;
         /// <summary>
-        /// The type of the file that has web tamper proofing disabled. **Note:** If the value of `Mode` is `Blacklist`, this parameter is returned.
+        /// (String) The type of the file that has web tamper proofing disabled.
         /// </summary>
         public readonly string ExclusiveFileType;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type of the file that has web tamper proofing enabled. **Note:** If the value of `Mode` is `Whitelist`, this parameter is returned.
+        /// (String) The type of the file that has web tamper proofing enabled.
         /// </summary>
         public readonly string InclusiveFileType;
         /// <summary>
-        /// The local path to the backup files of the protected directory.
+        /// (String) The local path to the backup files of the protected directory.
         /// </summary>
         public readonly string LocalBackupDir;
         /// <summary>
-        /// The protection mode of web tamper proofing.
+        /// (String) The protection mode of web tamper proofing.
         /// </summary>
         public readonly string Mode;
         /// <summary>
-        /// The UUID of the server that has web tamper proofing enabled.
+        /// (String) The UUID of the server that has web tamper proofing enabled.
         /// </summary>
         public readonly string Uuid;
 

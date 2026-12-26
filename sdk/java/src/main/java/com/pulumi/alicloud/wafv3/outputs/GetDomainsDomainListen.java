@@ -14,170 +14,170 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomainListen {
     /**
-     * @return The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (String) The ID of the certificate to be added. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     private String certId;
     /**
-     * @return The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Int) The type of encryption suite to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     private Integer cipherSuite;
     /**
-     * @return The specific custom encryption suite to add.
+     * @return (List) The specific custom encryption suite to add.
      * 
      */
     private List<String> customCiphers;
     /**
-     * @return Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     private Boolean enableTlsv3;
     /**
-     * @return Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
+     * @return (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `ipv6Enabled` is **false** (indicating that IPv6 is not enabled) and the value of `protectionResource` is **share** (indicating that a shared cluster is used).
      * 
      */
     private Boolean exclusiveIp;
     /**
-     * @return Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+     * @return (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
      * 
      */
     private Boolean focusHttps;
     /**
-     * @return Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether to turn on http2. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     private Boolean http2Enabled;
     /**
-     * @return The listening port of the HTTP protocol.
+     * @return (List) The listening port of the HTTP protocol.
      * 
      */
     private List<Integer> httpPorts;
     /**
-     * @return The listening port of the HTTPS protocol.
+     * @return (List) The listening port of the HTTPS protocol.
      * 
      */
     private List<Integer> httpsPorts;
     /**
-     * @return Whether IPv6 is turned on.
+     * @return (Bool) Whether IPv6 is turned on.
      * 
      */
     private Boolean ipv6Enabled;
     /**
-     * @return The type of protection resource to use.
+     * @return (String) The type of protection resource to use.
      * 
      */
     private String protectionResource;
     /**
-     * @return The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (String) The version of TLS to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     private String tlsVersion;
     /**
-     * @return WAF obtains the real IP address of the client.
+     * @return (Int) WAF obtains the real IP address of the client.
      * 
      */
     private Integer xffHeaderMode;
     /**
-     * @return Set the list of custom fields used to obtain the client IP address.
+     * @return (List) Set the list of custom fields used to obtain the client IP address.
      * 
      */
     private List<String> xffHeaders;
 
     private GetDomainsDomainListen() {}
     /**
-     * @return The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (String) The ID of the certificate to be added. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     public String certId() {
         return this.certId;
     }
     /**
-     * @return The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Int) The type of encryption suite to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     public Integer cipherSuite() {
         return this.cipherSuite;
     }
     /**
-     * @return The specific custom encryption suite to add.
+     * @return (List) The specific custom encryption suite to add.
      * 
      */
     public List<String> customCiphers() {
         return this.customCiphers;
     }
     /**
-     * @return Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     public Boolean enableTlsv3() {
         return this.enableTlsv3;
     }
     /**
-     * @return Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
+     * @return (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `ipv6Enabled` is **false** (indicating that IPv6 is not enabled) and the value of `protectionResource` is **share** (indicating that a shared cluster is used).
      * 
      */
     public Boolean exclusiveIp() {
         return this.exclusiveIp;
     }
     /**
-     * @return Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+     * @return (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `httpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
      * 
      */
     public Boolean focusHttps() {
         return this.focusHttps;
     }
     /**
-     * @return Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (Bool) Whether to turn on http2. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     public Boolean http2Enabled() {
         return this.http2Enabled;
     }
     /**
-     * @return The listening port of the HTTP protocol.
+     * @return (List) The listening port of the HTTP protocol.
      * 
      */
     public List<Integer> httpPorts() {
         return this.httpPorts;
     }
     /**
-     * @return The listening port of the HTTPS protocol.
+     * @return (List) The listening port of the HTTPS protocol.
      * 
      */
     public List<Integer> httpsPorts() {
         return this.httpsPorts;
     }
     /**
-     * @return Whether IPv6 is turned on.
+     * @return (Bool) Whether IPv6 is turned on.
      * 
      */
     public Boolean ipv6Enabled() {
         return this.ipv6Enabled;
     }
     /**
-     * @return The type of protection resource to use.
+     * @return (String) The type of protection resource to use.
      * 
      */
     public String protectionResource() {
         return this.protectionResource;
     }
     /**
-     * @return The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+     * @return (String) The version of TLS to add. This parameter is used only if the value of `httpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
      * 
      */
     public String tlsVersion() {
         return this.tlsVersion;
     }
     /**
-     * @return WAF obtains the real IP address of the client.
+     * @return (Int) WAF obtains the real IP address of the client.
      * 
      */
     public Integer xffHeaderMode() {
         return this.xffHeaderMode;
     }
     /**
-     * @return Set the list of custom fields used to obtain the client IP address.
+     * @return (List) Set the list of custom fields used to obtain the client IP address.
      * 
      */
     public List<String> xffHeaders() {

@@ -153,7 +153,7 @@ export class Api extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the api of api gateway.
+     * (String) The ID of the api of api gateway.
      */
     declare public /*out*/ readonly apiId: pulumi.Output<string>;
     /**
@@ -161,7 +161,7 @@ export class Api extends pulumi.CustomResource {
      */
     declare public readonly appCodeAuthType: pulumi.Output<string>;
     /**
-     * The authorization Type including APP and ANONYMOUS. Defaults to null.
+     * The authorization Type including APP and ANONYMOUS. Defaults to `null`.
      */
     declare public readonly authType: pulumi.Output<string>;
     /**
@@ -173,15 +173,19 @@ export class Api extends pulumi.CustomResource {
      */
     declare public readonly backendId: pulumi.Output<string | undefined>;
     /**
-     * constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+     * `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
      */
     declare public readonly constantParameters: pulumi.Output<outputs.apigateway.ApiConstantParameter[] | undefined>;
     /**
-     * The description of the api. Defaults to null.
+     * The description of the api. Defaults to `null`.
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+     * Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+     */
+    declare public readonly disableInternet: pulumi.Output<boolean | undefined>;
+    /**
+     * `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
      */
     declare public readonly fcServiceConfig: pulumi.Output<outputs.apigateway.ApiFcServiceConfig | undefined>;
     /**
@@ -189,35 +193,35 @@ export class Api extends pulumi.CustomResource {
      */
     declare public readonly forceNonceCheck: pulumi.Output<boolean>;
     /**
-     * The api gateway that the api belongs to. Defaults to null.
+     * The api gateway that the api belongs to. Defaults to `null`.
      */
     declare public readonly groupId: pulumi.Output<string>;
     /**
-     * http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
      */
     declare public readonly httpServiceConfig: pulumi.Output<outputs.apigateway.ApiHttpServiceConfig | undefined>;
     /**
-     * http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+     * `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
      */
     declare public readonly httpVpcServiceConfig: pulumi.Output<outputs.apigateway.ApiHttpVpcServiceConfig | undefined>;
     /**
-     * http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
      */
     declare public readonly mockServiceConfig: pulumi.Output<outputs.apigateway.ApiMockServiceConfig | undefined>;
     /**
-     * The name of the api gateway api. Defaults to null.
+     * The name of the api gateway api. Defaults to `null`.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Request_config defines how users can send requests to your API. See `requestConfig` below.
+     * The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
      */
     declare public readonly requestConfig: pulumi.Output<outputs.apigateway.ApiRequestConfig>;
     /**
-     * request_parameters defines the request parameters of the api. See `requestParameters` below.
+     * `requestParameters` defines the request parameters of the api. See `requestParameters` below.
      */
     declare public readonly requestParameters: pulumi.Output<outputs.apigateway.ApiRequestParameter[] | undefined>;
     /**
-     * The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+     * The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
      */
     declare public readonly serviceType: pulumi.Output<string>;
     /**
@@ -225,7 +229,7 @@ export class Api extends pulumi.CustomResource {
      */
     declare public readonly stageNames: pulumi.Output<string[] | undefined>;
     /**
-     * system_parameters defines the system parameters of the api. See `systemParameters` below.
+     * `systemParameters` defines the system parameters of the api. See `systemParameters` below.
      */
     declare public readonly systemParameters: pulumi.Output<outputs.apigateway.ApiSystemParameter[] | undefined>;
 
@@ -249,6 +253,7 @@ export class Api extends pulumi.CustomResource {
             resourceInputs["backendId"] = state?.backendId;
             resourceInputs["constantParameters"] = state?.constantParameters;
             resourceInputs["description"] = state?.description;
+            resourceInputs["disableInternet"] = state?.disableInternet;
             resourceInputs["fcServiceConfig"] = state?.fcServiceConfig;
             resourceInputs["forceNonceCheck"] = state?.forceNonceCheck;
             resourceInputs["groupId"] = state?.groupId;
@@ -284,6 +289,7 @@ export class Api extends pulumi.CustomResource {
             resourceInputs["backendId"] = args?.backendId;
             resourceInputs["constantParameters"] = args?.constantParameters;
             resourceInputs["description"] = args?.description;
+            resourceInputs["disableInternet"] = args?.disableInternet;
             resourceInputs["fcServiceConfig"] = args?.fcServiceConfig;
             resourceInputs["forceNonceCheck"] = args?.forceNonceCheck;
             resourceInputs["groupId"] = args?.groupId;
@@ -308,7 +314,7 @@ export class Api extends pulumi.CustomResource {
  */
 export interface ApiState {
     /**
-     * The ID of the api of api gateway.
+     * (String) The ID of the api of api gateway.
      */
     apiId?: pulumi.Input<string | undefined>;
     /**
@@ -316,7 +322,7 @@ export interface ApiState {
      */
     appCodeAuthType?: pulumi.Input<string | undefined>;
     /**
-     * The authorization Type including APP and ANONYMOUS. Defaults to null.
+     * The authorization Type including APP and ANONYMOUS. Defaults to `null`.
      */
     authType?: pulumi.Input<string | undefined>;
     /**
@@ -328,15 +334,19 @@ export interface ApiState {
      */
     backendId?: pulumi.Input<string | undefined>;
     /**
-     * constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+     * `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
      */
     constantParameters?: pulumi.Input<pulumi.Input<inputs.apigateway.ApiConstantParameter>[] | undefined>;
     /**
-     * The description of the api. Defaults to null.
+     * The description of the api. Defaults to `null`.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+     * Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+     */
+    disableInternet?: pulumi.Input<boolean | undefined>;
+    /**
+     * `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
      */
     fcServiceConfig?: pulumi.Input<inputs.apigateway.ApiFcServiceConfig | undefined>;
     /**
@@ -344,35 +354,35 @@ export interface ApiState {
      */
     forceNonceCheck?: pulumi.Input<boolean | undefined>;
     /**
-     * The api gateway that the api belongs to. Defaults to null.
+     * The api gateway that the api belongs to. Defaults to `null`.
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
-     * http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
      */
     httpServiceConfig?: pulumi.Input<inputs.apigateway.ApiHttpServiceConfig | undefined>;
     /**
-     * http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+     * `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
      */
     httpVpcServiceConfig?: pulumi.Input<inputs.apigateway.ApiHttpVpcServiceConfig | undefined>;
     /**
-     * http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
      */
     mockServiceConfig?: pulumi.Input<inputs.apigateway.ApiMockServiceConfig | undefined>;
     /**
-     * The name of the api gateway api. Defaults to null.
+     * The name of the api gateway api. Defaults to `null`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Request_config defines how users can send requests to your API. See `requestConfig` below.
+     * The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
      */
     requestConfig?: pulumi.Input<inputs.apigateway.ApiRequestConfig | undefined>;
     /**
-     * request_parameters defines the request parameters of the api. See `requestParameters` below.
+     * `requestParameters` defines the request parameters of the api. See `requestParameters` below.
      */
     requestParameters?: pulumi.Input<pulumi.Input<inputs.apigateway.ApiRequestParameter>[] | undefined>;
     /**
-     * The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+     * The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
      */
     serviceType?: pulumi.Input<string | undefined>;
     /**
@@ -380,7 +390,7 @@ export interface ApiState {
      */
     stageNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * system_parameters defines the system parameters of the api. See `systemParameters` below.
+     * `systemParameters` defines the system parameters of the api. See `systemParameters` below.
      */
     systemParameters?: pulumi.Input<pulumi.Input<inputs.apigateway.ApiSystemParameter>[] | undefined>;
 }
@@ -394,7 +404,7 @@ export interface ApiArgs {
      */
     appCodeAuthType?: pulumi.Input<string | undefined>;
     /**
-     * The authorization Type including APP and ANONYMOUS. Defaults to null.
+     * The authorization Type including APP and ANONYMOUS. Defaults to `null`.
      */
     authType: pulumi.Input<string>;
     /**
@@ -406,15 +416,19 @@ export interface ApiArgs {
      */
     backendId?: pulumi.Input<string | undefined>;
     /**
-     * constant_parameters defines the constant parameters of the api. See `constantParameters` below.
+     * `constantParameters` defines the constant parameters of the api. See `constantParameters` below.
      */
     constantParameters?: pulumi.Input<pulumi.Input<inputs.apigateway.ApiConstantParameter>[] | undefined>;
     /**
-     * The description of the api. Defaults to null.
+     * The description of the api. Defaults to `null`.
      */
     description: pulumi.Input<string>;
     /**
-     * fc_service_config defines the config when serviceType selected 'FunctionCompute'. See `fcServiceConfig` below.
+     * Specifies whether to disable internet access to the API. If set to `true`, the API can only be called through the internal network. If set to `false`, the API can be called from both the internet and the internal network.
+     */
+    disableInternet?: pulumi.Input<boolean | undefined>;
+    /**
+     * `fcServiceConfig` defines the config when `serviceType` selected `FunctionCompute`. See `fcServiceConfig` below.
      */
     fcServiceConfig?: pulumi.Input<inputs.apigateway.ApiFcServiceConfig | undefined>;
     /**
@@ -422,35 +436,35 @@ export interface ApiArgs {
      */
     forceNonceCheck?: pulumi.Input<boolean | undefined>;
     /**
-     * The api gateway that the api belongs to. Defaults to null.
+     * The api gateway that the api belongs to. Defaults to `null`.
      */
     groupId: pulumi.Input<string>;
     /**
-     * http_service_config defines the config when serviceType selected 'HTTP'. See `httpServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `HTTP`. See `httpServiceConfig` below.
      */
     httpServiceConfig?: pulumi.Input<inputs.apigateway.ApiHttpServiceConfig | undefined>;
     /**
-     * http_vpc_service_config defines the config when serviceType selected 'HTTP-VPC'. See `httpVpcServiceConfig` below.
+     * `httpVpcServiceConfig` defines the config when `serviceType` selected `HTTP-VPC`. See `httpVpcServiceConfig` below.
      */
     httpVpcServiceConfig?: pulumi.Input<inputs.apigateway.ApiHttpVpcServiceConfig | undefined>;
     /**
-     * http_service_config defines the config when serviceType selected 'MOCK'. See `mockServiceConfig` below.
+     * `httpServiceConfig` defines the config when `serviceType` selected `MOCK`. See `mockServiceConfig` below.
      */
     mockServiceConfig?: pulumi.Input<inputs.apigateway.ApiMockServiceConfig | undefined>;
     /**
-     * The name of the api gateway api. Defaults to null.
+     * The name of the api gateway api. Defaults to `null`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Request_config defines how users can send requests to your API. See `requestConfig` below.
+     * The `requestConfig` block defines how users can send requests to your API. See `requestConfig` below.
      */
     requestConfig: pulumi.Input<inputs.apigateway.ApiRequestConfig>;
     /**
-     * request_parameters defines the request parameters of the api. See `requestParameters` below.
+     * `requestParameters` defines the request parameters of the api. See `requestParameters` below.
      */
     requestParameters?: pulumi.Input<pulumi.Input<inputs.apigateway.ApiRequestParameter>[] | undefined>;
     /**
-     * The type of backend service. Type including HTTP, VPC, FunctionCompute and MOCK. Defaults to null.
+     * The type of backend service. Valid values: `MOCK`, `HTTP-VPC`, `FunctionCompute`, `HTTP`.
      */
     serviceType: pulumi.Input<string>;
     /**
@@ -458,7 +472,7 @@ export interface ApiArgs {
      */
     stageNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * system_parameters defines the system parameters of the api. See `systemParameters` below.
+     * `systemParameters` defines the system parameters of the api. See `systemParameters` below.
      */
     systemParameters?: pulumi.Input<pulumi.Input<inputs.apigateway.ApiSystemParameter>[] | undefined>;
 }

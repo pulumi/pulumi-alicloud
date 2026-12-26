@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAscriptsAscript {
     /**
-     * @return Script identification.
+     * @return (String) Script identification.
      * 
      */
     private String ascriptId;
@@ -24,12 +24,12 @@ public final class GetAscriptsAscript {
      */
     private String ascriptName;
     /**
-     * @return Whether scripts are enabled.
+     * @return (Bool) Whether scripts are enabled.
      * 
      */
     private Boolean enabled;
     /**
-     * @return Whether extension parameters are enabled.
+     * @return (Bool) Whether extension parameters are enabled.
      * 
      */
     private Boolean extAttributeEnabled;
@@ -38,32 +38,40 @@ public final class GetAscriptsAscript {
      * 
      */
     private List<GetAscriptsAscriptExtAttribute> extAttributes;
+    /**
+     * @return (String) The ID of the AScript.
+     * 
+     */
     private String id;
     /**
      * @return Listener ID of script attribution
      * 
      */
     private String listenerId;
+    /**
+     * @return (String) The ID of the load balancer to which the listener belongs.
+     * 
+     */
     private String loadBalancerId;
     /**
-     * @return Script execution location.
+     * @return (String) Script execution location.
      * 
      */
     private String position;
     /**
-     * @return Script content.
+     * @return (String) Script content.
      * 
      */
     private String scriptContent;
     /**
-     * @return Script status.
+     * @return (String) Script status.
      * 
      */
     private String status;
 
     private GetAscriptsAscript() {}
     /**
-     * @return Script identification.
+     * @return (String) Script identification.
      * 
      */
     public String ascriptId() {
@@ -77,14 +85,14 @@ public final class GetAscriptsAscript {
         return this.ascriptName;
     }
     /**
-     * @return Whether scripts are enabled.
+     * @return (Bool) Whether scripts are enabled.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return Whether extension parameters are enabled.
+     * @return (Bool) Whether extension parameters are enabled.
      * 
      */
     public Boolean extAttributeEnabled() {
@@ -97,6 +105,10 @@ public final class GetAscriptsAscript {
     public List<GetAscriptsAscriptExtAttribute> extAttributes() {
         return this.extAttributes;
     }
+    /**
+     * @return (String) The ID of the AScript.
+     * 
+     */
     public String id() {
         return this.id;
     }
@@ -107,25 +119,29 @@ public final class GetAscriptsAscript {
     public String listenerId() {
         return this.listenerId;
     }
+    /**
+     * @return (String) The ID of the load balancer to which the listener belongs.
+     * 
+     */
     public String loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * @return Script execution location.
+     * @return (String) Script execution location.
      * 
      */
     public String position() {
         return this.position;
     }
     /**
-     * @return Script content.
+     * @return (String) Script content.
      * 
      */
     public String scriptContent() {
         return this.scriptContent;
     }
     /**
-     * @return Script status.
+     * @return (String) Script status.
      * 
      */
     public String status() {

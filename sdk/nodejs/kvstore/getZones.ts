@@ -40,8 +40,7 @@ export function getZones(args?: GetZonesArgs, opts?: pulumi.InvokeOptions): Prom
  */
 export interface GetZonesArgs {
     /**
-     * Database type. Options are `Redis`, `Memcache`. Default to `Redis`.
-     * * productType - (Optional, Available since v1.130.0+) The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     * Database type. Options are `Redis`, `Memcache`. Default to `Redis`. Valid values: `redis`, `memcache`.
      */
     engine?: string;
     /**
@@ -56,6 +55,9 @@ export interface GetZonesArgs {
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: string;
+    /**
+     * The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     */
     productType?: string;
 }
 
@@ -69,7 +71,7 @@ export interface GetZonesResult {
      */
     readonly id: string;
     /**
-     * A list of zone IDs.
+     * (List) A list of zone IDs.
      */
     readonly ids: string[];
     readonly instanceChargeType?: string;
@@ -77,7 +79,7 @@ export interface GetZonesResult {
     readonly outputFile?: string;
     readonly productType?: string;
     /**
-     * A list of availability zones. Each element contains the following attributes:
+     * A list of availability zones.
      */
     readonly zones: outputs.kvstore.GetZonesZone[];
 }
@@ -115,8 +117,7 @@ export function getZonesOutput(args?: GetZonesOutputArgs, opts?: pulumi.InvokeOu
  */
 export interface GetZonesOutputArgs {
     /**
-     * Database type. Options are `Redis`, `Memcache`. Default to `Redis`.
-     * * productType - (Optional, Available since v1.130.0+) The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     * Database type. Options are `Redis`, `Memcache`. Default to `Redis`. Valid values: `redis`, `memcache`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -131,5 +132,8 @@ export interface GetZonesOutputArgs {
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+     */
     productType?: pulumi.Input<string | undefined>;
 }

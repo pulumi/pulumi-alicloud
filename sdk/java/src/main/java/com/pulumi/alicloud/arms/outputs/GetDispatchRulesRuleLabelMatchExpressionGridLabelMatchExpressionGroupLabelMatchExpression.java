@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpression {
     /**
-     * @return The key of the tag of the dispatch rule.
+     * @return (String) The key of the tag of the dispatch rule.
      * 
      */
     private String key;
     /**
-     * @return The operator used in the dispatch rule.
+     * @return (String) The operator used in the dispatch rule.
      * 
      */
     private String operator;
     /**
-     * @return The value of the tag.
+     * @return (String) The value of the tag.
      * 
      */
     private String value;
 
     private GetDispatchRulesRuleLabelMatchExpressionGridLabelMatchExpressionGroupLabelMatchExpression() {}
     /**
-     * @return The key of the tag of the dispatch rule.
+     * @return (String) The key of the tag of the dispatch rule.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return The operator used in the dispatch rule.
+     * @return (String) The operator used in the dispatch rule.
      * 
      */
     public String operator() {
         return this.operator;
     }
     /**
-     * @return The value of the tag.
+     * @return (String) The value of the tag.
      * 
      */
     public String value() {

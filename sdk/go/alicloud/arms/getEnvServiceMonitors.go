@@ -224,15 +224,15 @@ type GetEnvServiceMonitorsArgs struct {
 
 // A collection of values returned by getEnvServiceMonitors.
 type GetEnvServiceMonitorsResult struct {
-	// The environment ID.
+	// (String) The environment ID.
 	EnvironmentId string `pulumi:"environmentId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of ARMS Env Service Monitors. Each element contains the following attributes:
+	// A list of ARMS Env Service Monitors.
 	Monitors  []GetEnvServiceMonitorsMonitor `pulumi:"monitors"`
 	NameRegex *string                        `pulumi:"nameRegex"`
-	// A list of ARMS Env Service Monitor names.
+	// (List) A list of ARMS Env Service Monitor names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -273,7 +273,7 @@ func (o GetEnvServiceMonitorsResultOutput) ToGetEnvServiceMonitorsResultOutputWi
 	return o
 }
 
-// The environment ID.
+// (String) The environment ID.
 func (o GetEnvServiceMonitorsResultOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsResult) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
@@ -287,7 +287,7 @@ func (o GetEnvServiceMonitorsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of ARMS Env Service Monitors. Each element contains the following attributes:
+// A list of ARMS Env Service Monitors.
 func (o GetEnvServiceMonitorsResultOutput) Monitors() GetEnvServiceMonitorsMonitorArrayOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsResult) []GetEnvServiceMonitorsMonitor { return v.Monitors }).(GetEnvServiceMonitorsMonitorArrayOutput)
 }
@@ -296,7 +296,7 @@ func (o GetEnvServiceMonitorsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Env Service Monitor names.
+// (List) A list of ARMS Env Service Monitor names.
 func (o GetEnvServiceMonitorsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvServiceMonitorsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

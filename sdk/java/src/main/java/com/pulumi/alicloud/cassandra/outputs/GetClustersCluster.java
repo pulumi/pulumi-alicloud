@@ -14,53 +14,57 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetClustersCluster {
     /**
-     * @return The ID of the Cassandra cluster.
+     * @return (String) The ID of the Cassandra cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return The name of the Cassandra cluster.
+     * @return (String) The name of the Cassandra cluster.
      * 
      */
     private String clusterName;
+    /**
+     * @return (String) The created time of the cluster.
+     * 
+     */
     private String createdTime;
     /**
-     * @return The count of data centers
+     * @return (Int) The count of data centers
      * 
      */
     private Integer dataCenterCount;
     /**
-     * @return The expire time of the cluster.
+     * @return (String) The expire time of the cluster.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the Cassandra cluster.
+     * @return (String) The ID of the Cassandra cluster.
      * 
      */
     private String id;
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     private String lockMode;
     /**
-     * @return The major version of the cluster.
+     * @return (String) The major version of the cluster.
      * 
      */
     private String majorVersion;
     /**
-     * @return The minor version of the cluster.
+     * @return (String) The minor version of the cluster.
      * 
      */
     private String minorVersion;
     /**
-     * @return Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+     * @return (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
      * 
      */
     private String payType;
     /**
-     * @return Status of the cluster.
+     * @return (String) Status of the cluster.
      * 
      */
     private String status;
@@ -72,73 +76,77 @@ public final class GetClustersCluster {
 
     private GetClustersCluster() {}
     /**
-     * @return The ID of the Cassandra cluster.
+     * @return (String) The ID of the Cassandra cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The name of the Cassandra cluster.
+     * @return (String) The name of the Cassandra cluster.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
+    /**
+     * @return (String) The created time of the cluster.
+     * 
+     */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return The count of data centers
+     * @return (Int) The count of data centers
      * 
      */
     public Integer dataCenterCount() {
         return this.dataCenterCount;
     }
     /**
-     * @return The expire time of the cluster.
+     * @return (String) The expire time of the cluster.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the Cassandra cluster.
+     * @return (String) The ID of the Cassandra cluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The lock mode of the cluster.
+     * @return (String) The lock mode of the cluster.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return The major version of the cluster.
+     * @return (String) The major version of the cluster.
      * 
      */
     public String majorVersion() {
         return this.majorVersion;
     }
     /**
-     * @return The minor version of the cluster.
+     * @return (String) The minor version of the cluster.
      * 
      */
     public String minorVersion() {
         return this.minorVersion;
     }
     /**
-     * @return Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
+     * @return (String) Billing method. Value options are `Subscription` for Pay-As-You-Go and `PayAsYouGo` for yearly or monthly subscription.
      * 
      */
     public String payType() {
         return this.payType;
     }
     /**
-     * @return Status of the cluster.
+     * @return (String) Status of the cluster.
      * 
      */
     public String status() {

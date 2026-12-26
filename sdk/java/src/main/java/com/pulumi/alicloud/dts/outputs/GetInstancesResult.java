@@ -21,18 +21,18 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of Instance IDs.
+     * @return (List) A list of Instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Instance Entries. Each element contains the following attributes:
+     * @return A list of Instance Entries.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Instance names.
+     * @return (List) A list of Instance names.
      * 
      */
     private List<String> names;
@@ -40,7 +40,7 @@ public final class GetInstancesResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return Resource Group ID.
+     * @return (String) Resource Group ID.
      * 
      */
     private @Nullable String resourceGroupId;
@@ -54,14 +54,14 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of Instance IDs.
+     * @return (List) A list of Instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Instance Entries. Each element contains the following attributes:
+     * @return A list of Instance Entries.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -71,7 +71,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Instance names.
+     * @return (List) A list of Instance names.
      * 
      */
     public List<String> names() {
@@ -87,7 +87,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return Resource Group ID.
+     * @return (String) Resource Group ID.
      * 
      */
     public Optional<String> resourceGroupId() {

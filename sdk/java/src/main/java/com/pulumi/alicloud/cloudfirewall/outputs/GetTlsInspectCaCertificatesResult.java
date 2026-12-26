@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTlsInspectCaCertificatesResult {
     /**
-     * @return CA certificate ID
+     * @return (String) CA certificate ID
      * 
      */
     private @Nullable String caCertId;
     /**
-     * @return A list of Tls Inspect Ca Certificate Entries. Each element contains the following attributes:
+     * @return A list of Tls Inspect Ca Certificate Entries.
      * 
      */
     private List<GetTlsInspectCaCertificatesCertificate> certificates;
@@ -31,7 +31,7 @@ public final class GetTlsInspectCaCertificatesResult {
      */
     private String id;
     /**
-     * @return A list of Tls Inspect Ca Certificate IDs.
+     * @return (List) A list of Tls Inspect Ca Certificate IDs.
      * 
      */
     private List<String> ids;
@@ -41,14 +41,14 @@ public final class GetTlsInspectCaCertificatesResult {
 
     private GetTlsInspectCaCertificatesResult() {}
     /**
-     * @return CA certificate ID
+     * @return (String) CA certificate ID
      * 
      */
     public Optional<String> caCertId() {
         return Optional.ofNullable(this.caCertId);
     }
     /**
-     * @return A list of Tls Inspect Ca Certificate Entries. Each element contains the following attributes:
+     * @return A list of Tls Inspect Ca Certificate Entries.
      * 
      */
     public List<GetTlsInspectCaCertificatesCertificate> certificates() {
@@ -62,7 +62,7 @@ public final class GetTlsInspectCaCertificatesResult {
         return this.id;
     }
     /**
-     * @return A list of Tls Inspect Ca Certificate IDs.
+     * @return (List) A list of Tls Inspect Ca Certificate IDs.
      * 
      */
     public List<String> ids() {

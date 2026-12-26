@@ -105,16 +105,19 @@ type ServerGroup struct {
 	pulumi.CustomResourceState
 
 	// The protocol version. Valid values:
+	//
+	// - `Ipv4` (default): IPv4
+	// - `DualStack`: dual stack
 	AddressIpVersion pulumi.StringOutput `pulumi:"addressIpVersion"`
 	// Specifies whether to enable all-port forwarding. Valid values:
 	AnyPortEnabled pulumi.BoolOutput `pulumi:"anyPortEnabled"`
-	// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+	// . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
 	//
 	// Deprecated: Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
 	ConnectionDrain pulumi.BoolOutput `pulumi:"connectionDrain"`
-	// Specifies whether to enable connection draining. Valid values:
+	// Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
 	ConnectionDrainEnabled pulumi.BoolOutput `pulumi:"connectionDrainEnabled"`
-	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
 	ConnectionDrainTimeout pulumi.IntOutput `pulumi:"connectionDrainTimeout"`
 	// Health check configuration information. See `healthCheck` below.
 	HealthCheck ServerGroupHealthCheckOutput `pulumi:"healthCheck"`
@@ -127,23 +130,23 @@ type ServerGroup struct {
 	IpVersionAffinityMode pulumi.StringOutput `pulumi:"ipVersionAffinityMode"`
 	// Specifies whether to enable client IP preservation. Valid values:
 	PreserveClientIpEnabled pulumi.BoolOutput `pulumi:"preserveClientIpEnabled"`
-	// The protocol used to forward requests to the backend servers. Valid values:
+	// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 	//
 	// - `TCP` (default)
 	// - `UDP`
-	// - `TCPSSL`
+	// - `TCP_UDP`
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
-	// The ID of the region where the NLB instance is deployed.
+	// (String) The ID of the region where the NLB instance is deployed.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 	//
-	// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-	// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-	// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-	// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+	// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+	// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+	// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+	// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
 	// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
 	Scheduler pulumi.StringOutput `pulumi:"scheduler"`
 	// The new name of the server group.
@@ -154,7 +157,7 @@ type ServerGroup struct {
 	// - `Instance`: allows you to add servers of the `Ecs`, `Eni`, or `Eci` type. This is the default value.
 	// - `Ip`: allows you to add servers by specifying IP addresses.
 	ServerGroupType pulumi.StringOutput `pulumi:"serverGroupType"`
-	// Server group status. Value:
+	// (String) Server group status. Value:
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Label.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -203,16 +206,19 @@ func GetServerGroup(ctx *pulumi.Context,
 // Input properties used for looking up and filtering ServerGroup resources.
 type serverGroupState struct {
 	// The protocol version. Valid values:
+	//
+	// - `Ipv4` (default): IPv4
+	// - `DualStack`: dual stack
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
 	// Specifies whether to enable all-port forwarding. Valid values:
 	AnyPortEnabled *bool `pulumi:"anyPortEnabled"`
-	// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+	// . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
 	//
 	// Deprecated: Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
 	ConnectionDrain *bool `pulumi:"connectionDrain"`
-	// Specifies whether to enable connection draining. Valid values:
+	// Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
 	ConnectionDrainEnabled *bool `pulumi:"connectionDrainEnabled"`
-	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
 	ConnectionDrainTimeout *int `pulumi:"connectionDrainTimeout"`
 	// Health check configuration information. See `healthCheck` below.
 	HealthCheck *ServerGroupHealthCheck `pulumi:"healthCheck"`
@@ -225,23 +231,23 @@ type serverGroupState struct {
 	IpVersionAffinityMode *string `pulumi:"ipVersionAffinityMode"`
 	// Specifies whether to enable client IP preservation. Valid values:
 	PreserveClientIpEnabled *bool `pulumi:"preserveClientIpEnabled"`
-	// The protocol used to forward requests to the backend servers. Valid values:
+	// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 	//
 	// - `TCP` (default)
 	// - `UDP`
-	// - `TCPSSL`
+	// - `TCP_UDP`
 	Protocol *string `pulumi:"protocol"`
-	// The ID of the region where the NLB instance is deployed.
+	// (String) The ID of the region where the NLB instance is deployed.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 	//
-	// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-	// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-	// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-	// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+	// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+	// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+	// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+	// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
 	// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
 	Scheduler *string `pulumi:"scheduler"`
 	// The new name of the server group.
@@ -252,7 +258,7 @@ type serverGroupState struct {
 	// - `Instance`: allows you to add servers of the `Ecs`, `Eni`, or `Eci` type. This is the default value.
 	// - `Ip`: allows you to add servers by specifying IP addresses.
 	ServerGroupType *string `pulumi:"serverGroupType"`
-	// Server group status. Value:
+	// (String) Server group status. Value:
 	Status *string `pulumi:"status"`
 	// Label.
 	Tags map[string]string `pulumi:"tags"`
@@ -266,16 +272,19 @@ type serverGroupState struct {
 
 type ServerGroupState struct {
 	// The protocol version. Valid values:
+	//
+	// - `Ipv4` (default): IPv4
+	// - `DualStack`: dual stack
 	AddressIpVersion pulumi.StringPtrInput
 	// Specifies whether to enable all-port forwarding. Valid values:
 	AnyPortEnabled pulumi.BoolPtrInput
-	// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+	// . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
 	//
 	// Deprecated: Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
 	ConnectionDrain pulumi.BoolPtrInput
-	// Specifies whether to enable connection draining. Valid values:
+	// Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
 	ConnectionDrainEnabled pulumi.BoolPtrInput
-	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
 	ConnectionDrainTimeout pulumi.IntPtrInput
 	// Health check configuration information. See `healthCheck` below.
 	HealthCheck ServerGroupHealthCheckPtrInput
@@ -288,23 +297,23 @@ type ServerGroupState struct {
 	IpVersionAffinityMode pulumi.StringPtrInput
 	// Specifies whether to enable client IP preservation. Valid values:
 	PreserveClientIpEnabled pulumi.BoolPtrInput
-	// The protocol used to forward requests to the backend servers. Valid values:
+	// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 	//
 	// - `TCP` (default)
 	// - `UDP`
-	// - `TCPSSL`
+	// - `TCP_UDP`
 	Protocol pulumi.StringPtrInput
-	// The ID of the region where the NLB instance is deployed.
+	// (String) The ID of the region where the NLB instance is deployed.
 	RegionId pulumi.StringPtrInput
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 	//
-	// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-	// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-	// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-	// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+	// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+	// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+	// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+	// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
 	// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
 	Scheduler pulumi.StringPtrInput
 	// The new name of the server group.
@@ -315,7 +324,7 @@ type ServerGroupState struct {
 	// - `Instance`: allows you to add servers of the `Ecs`, `Eni`, or `Eci` type. This is the default value.
 	// - `Ip`: allows you to add servers by specifying IP addresses.
 	ServerGroupType pulumi.StringPtrInput
-	// Server group status. Value:
+	// (String) Server group status. Value:
 	Status pulumi.StringPtrInput
 	// Label.
 	Tags pulumi.StringMapInput
@@ -339,16 +348,19 @@ func ServerGroupExists(ctx *pulumi.Context,
 
 type serverGroupArgs struct {
 	// The protocol version. Valid values:
+	//
+	// - `Ipv4` (default): IPv4
+	// - `DualStack`: dual stack
 	AddressIpVersion *string `pulumi:"addressIpVersion"`
 	// Specifies whether to enable all-port forwarding. Valid values:
 	AnyPortEnabled *bool `pulumi:"anyPortEnabled"`
-	// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+	// . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
 	//
 	// Deprecated: Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
 	ConnectionDrain *bool `pulumi:"connectionDrain"`
-	// Specifies whether to enable connection draining. Valid values:
+	// Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
 	ConnectionDrainEnabled *bool `pulumi:"connectionDrainEnabled"`
-	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
 	ConnectionDrainTimeout *int `pulumi:"connectionDrainTimeout"`
 	// Health check configuration information. See `healthCheck` below.
 	HealthCheck *ServerGroupHealthCheck `pulumi:"healthCheck"`
@@ -361,21 +373,21 @@ type serverGroupArgs struct {
 	IpVersionAffinityMode *string `pulumi:"ipVersionAffinityMode"`
 	// Specifies whether to enable client IP preservation. Valid values:
 	PreserveClientIpEnabled *bool `pulumi:"preserveClientIpEnabled"`
-	// The protocol used to forward requests to the backend servers. Valid values:
+	// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 	//
 	// - `TCP` (default)
 	// - `UDP`
-	// - `TCPSSL`
+	// - `TCP_UDP`
 	Protocol *string `pulumi:"protocol"`
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 	//
-	// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-	// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-	// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-	// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+	// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+	// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+	// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+	// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
 	// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
 	Scheduler *string `pulumi:"scheduler"`
 	// The new name of the server group.
@@ -399,16 +411,19 @@ type serverGroupArgs struct {
 // The set of arguments for constructing a ServerGroup resource.
 type ServerGroupArgs struct {
 	// The protocol version. Valid values:
+	//
+	// - `Ipv4` (default): IPv4
+	// - `DualStack`: dual stack
 	AddressIpVersion pulumi.StringPtrInput
 	// Specifies whether to enable all-port forwarding. Valid values:
 	AnyPortEnabled pulumi.BoolPtrInput
-	// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+	// . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
 	//
 	// Deprecated: Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
 	ConnectionDrain pulumi.BoolPtrInput
-	// Specifies whether to enable connection draining. Valid values:
+	// Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
 	ConnectionDrainEnabled pulumi.BoolPtrInput
-	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+	// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
 	ConnectionDrainTimeout pulumi.IntPtrInput
 	// Health check configuration information. See `healthCheck` below.
 	HealthCheck ServerGroupHealthCheckPtrInput
@@ -421,21 +436,21 @@ type ServerGroupArgs struct {
 	IpVersionAffinityMode pulumi.StringPtrInput
 	// Specifies whether to enable client IP preservation. Valid values:
 	PreserveClientIpEnabled pulumi.BoolPtrInput
-	// The protocol used to forward requests to the backend servers. Valid values:
+	// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 	//
 	// - `TCP` (default)
 	// - `UDP`
-	// - `TCPSSL`
+	// - `TCP_UDP`
 	Protocol pulumi.StringPtrInput
 	// The ID of the new resource group.
 	// You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The scheduling algorithm. Valid values:
+	// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 	//
-	// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-	// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-	// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-	// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+	// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+	// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+	// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+	// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
 	// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
 	Scheduler pulumi.StringPtrInput
 	// The new name of the server group.
@@ -544,6 +559,9 @@ func (o ServerGroupOutput) ToServerGroupOutputWithContext(ctx context.Context) S
 }
 
 // The protocol version. Valid values:
+//
+// - `Ipv4` (default): IPv4
+// - `DualStack`: dual stack
 func (o ServerGroupOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
@@ -553,19 +571,19 @@ func (o ServerGroupOutput) AnyPortEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.BoolOutput { return v.AnyPortEnabled }).(pulumi.BoolOutput)
 }
 
-// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+// . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
 //
 // Deprecated: Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
 func (o ServerGroupOutput) ConnectionDrain() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.BoolOutput { return v.ConnectionDrain }).(pulumi.BoolOutput)
 }
 
-// Specifies whether to enable connection draining. Valid values:
+// Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
 func (o ServerGroupOutput) ConnectionDrainEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.BoolOutput { return v.ConnectionDrainEnabled }).(pulumi.BoolOutput)
 }
 
-// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
 func (o ServerGroupOutput) ConnectionDrainTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.IntOutput { return v.ConnectionDrainTimeout }).(pulumi.IntOutput)
 }
@@ -590,16 +608,16 @@ func (o ServerGroupOutput) PreserveClientIpEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.BoolOutput { return v.PreserveClientIpEnabled }).(pulumi.BoolOutput)
 }
 
-// The protocol used to forward requests to the backend servers. Valid values:
+// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
 //
 // - `TCP` (default)
 // - `UDP`
-// - `TCPSSL`
+// - `TCP_UDP`
 func (o ServerGroupOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The ID of the region where the NLB instance is deployed.
+// (String) The ID of the region where the NLB instance is deployed.
 func (o ServerGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -610,12 +628,12 @@ func (o ServerGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The scheduling algorithm. Valid values:
+// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
 //
-// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
 // - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
 func (o ServerGroupOutput) Scheduler() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.Scheduler }).(pulumi.StringOutput)
@@ -635,7 +653,7 @@ func (o ServerGroupOutput) ServerGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.ServerGroupType }).(pulumi.StringOutput)
 }
 
-// Server group status. Value:
+// (String) Server group status. Value:
 func (o ServerGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

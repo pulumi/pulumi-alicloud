@@ -13,62 +13,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TunnelChannel {
     /**
-     * @return The id of the channel.
+     * @return (String) The id of the channel.
      * 
      */
     private @Nullable String channelId;
     /**
-     * @return The latest consumption time of the channel, unix time in nanosecond.
+     * @return (Int) The latest consumption time of the channel, unix time in nanosecond.
      * 
      */
     private @Nullable Integer channelRpo;
     /**
-     * @return The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+     * @return (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
      * 
      */
     private @Nullable String channelStatus;
     /**
-     * @return The type of the channel, valid values: `BaseData`, `Stream`.
+     * @return (String) The type of the channel, valid values: `BaseData`, `Stream`.
      * 
      */
     private @Nullable String channelType;
     /**
-     * @return The client id of the channel.
+     * @return (String) The client id of the channel.
      * 
      */
     private @Nullable String clientId;
 
     private TunnelChannel() {}
     /**
-     * @return The id of the channel.
+     * @return (String) The id of the channel.
      * 
      */
     public Optional<String> channelId() {
         return Optional.ofNullable(this.channelId);
     }
     /**
-     * @return The latest consumption time of the channel, unix time in nanosecond.
+     * @return (Int) The latest consumption time of the channel, unix time in nanosecond.
      * 
      */
     public Optional<Integer> channelRpo() {
         return Optional.ofNullable(this.channelRpo);
     }
     /**
-     * @return The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+     * @return (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
      * 
      */
     public Optional<String> channelStatus() {
         return Optional.ofNullable(this.channelStatus);
     }
     /**
-     * @return The type of the channel, valid values: `BaseData`, `Stream`.
+     * @return (String) The type of the channel, valid values: `BaseData`, `Stream`.
      * 
      */
     public Optional<String> channelType() {
         return Optional.ofNullable(this.channelType);
     }
     /**
-     * @return The client id of the channel.
+     * @return (String) The client id of the channel.
      * 
      */
     public Optional<String> clientId() {

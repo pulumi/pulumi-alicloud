@@ -88,28 +88,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/scheduledPreloadJob:ScheduledPreloadJob")
 public class ScheduledPreloadJob extends com.pulumi.resources.CustomResource {
     /**
-     * The time when the task was created.
+     * (String) The time when the task was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the task was created.
+     * @return (String) The time when the task was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The method to submit the URLs to be prefetched.
+     * The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      * 
      */
     @Export(name="insertWay", refs={String.class}, tree="[0]")
     private Output<String> insertWay;
 
     /**
-     * @return The method to submit the URLs to be prefetched.
+     * @return The method to submit the URLs to be prefetched. Valid values: `textBox`, `oss`.
      * 
      */
     public Output<String> insertWay() {
@@ -134,14 +134,14 @@ public class ScheduledPreloadJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ossUrl);
     }
     /**
-     * The ID of the prefetch task.
+     * (String) The ID of the prefetch task.
      * 
      */
     @Export(name="scheduledPreloadJobId", refs={String.class}, tree="[0]")
     private Output<String> scheduledPreloadJobId;
 
     /**
-     * @return The ID of the prefetch task.
+     * @return (String) The ID of the prefetch task.
      * 
      */
     public Output<String> scheduledPreloadJobId() {

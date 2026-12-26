@@ -148,9 +148,9 @@ type EcsSnapshotGroup struct {
 
 	// The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
 	DiskIds pulumi.StringArrayOutput `pulumi:"diskIds"`
-	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
 	ExcludeDiskIds pulumi.StringArrayOutput `pulumi:"excludeDiskIds"`
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrOutput `pulumi:"instanceId"`
@@ -162,7 +162,7 @@ type EcsSnapshotGroup struct {
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The name of the snapshot-consistent group. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and colons (:). It must start with a letter or a digit and cannot start with `http://` or `https://`.
 	SnapshotGroupName pulumi.StringPtrOutput `pulumi:"snapshotGroupName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the snapshot group.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -200,9 +200,9 @@ func GetEcsSnapshotGroup(ctx *pulumi.Context,
 type ecsSnapshotGroupState struct {
 	// The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	Description *string `pulumi:"description"`
-	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
 	DiskIds []string `pulumi:"diskIds"`
-	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
 	ExcludeDiskIds []string `pulumi:"excludeDiskIds"`
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -214,7 +214,7 @@ type ecsSnapshotGroupState struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The name of the snapshot-consistent group. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and colons (:). It must start with a letter or a digit and cannot start with `http://` or `https://`.
 	SnapshotGroupName *string `pulumi:"snapshotGroupName"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the snapshot group.
 	Tags map[string]string `pulumi:"tags"`
@@ -223,9 +223,9 @@ type ecsSnapshotGroupState struct {
 type EcsSnapshotGroupState struct {
 	// The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	Description pulumi.StringPtrInput
-	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
 	DiskIds pulumi.StringArrayInput
-	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
 	ExcludeDiskIds pulumi.StringArrayInput
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
@@ -237,7 +237,7 @@ type EcsSnapshotGroupState struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The name of the snapshot-consistent group. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and colons (:). It must start with a letter or a digit and cannot start with `http://` or `https://`.
 	SnapshotGroupName pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the snapshot group.
 	Tags pulumi.StringMapInput
@@ -256,9 +256,9 @@ func EcsSnapshotGroupExists(ctx *pulumi.Context,
 type ecsSnapshotGroupArgs struct {
 	// The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	Description *string `pulumi:"description"`
-	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
 	DiskIds []string `pulumi:"diskIds"`
-	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
 	ExcludeDiskIds []string `pulumi:"excludeDiskIds"`
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
@@ -278,9 +278,9 @@ type ecsSnapshotGroupArgs struct {
 type EcsSnapshotGroupArgs struct {
 	// The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	Description pulumi.StringPtrInput
-	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+	// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
 	DiskIds pulumi.StringArrayInput
-	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+	// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
 	ExcludeDiskIds pulumi.StringArrayInput
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
@@ -388,12 +388,12 @@ func (o EcsSnapshotGroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsSnapshotGroup) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+// The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
 func (o EcsSnapshotGroupOutput) DiskIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EcsSnapshotGroup) pulumi.StringArrayOutput { return v.DiskIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+// The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
 func (o EcsSnapshotGroupOutput) ExcludeDiskIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EcsSnapshotGroup) pulumi.StringArrayOutput { return v.ExcludeDiskIds }).(pulumi.StringArrayOutput)
 }
@@ -423,7 +423,7 @@ func (o EcsSnapshotGroupOutput) SnapshotGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsSnapshotGroup) pulumi.StringPtrOutput { return v.SnapshotGroupName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o EcsSnapshotGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsSnapshotGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

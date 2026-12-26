@@ -99,7 +99,7 @@ export class BucketObject extends pulumi.CustomResource {
     }
 
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
      */
     declare public readonly acl: pulumi.Output<string | undefined>;
     /**
@@ -111,7 +111,7 @@ export class BucketObject extends pulumi.CustomResource {
      */
     declare public readonly cacheControl: pulumi.Output<string | undefined>;
     /**
-     * The literal content being uploaded to the bucket.
+     * The literal content being uploaded to the bucket. It conflicts with `source`.
      */
     declare public readonly content: pulumi.Output<string | undefined>;
     /**
@@ -123,7 +123,7 @@ export class BucketObject extends pulumi.CustomResource {
      */
     declare public readonly contentEncoding: pulumi.Output<string | undefined>;
     /**
-     * the content length of request.
+     * (String) the content length of request.
      */
     declare public /*out*/ readonly contentLength: pulumi.Output<string>;
     /**
@@ -135,7 +135,7 @@ export class BucketObject extends pulumi.CustomResource {
      */
     declare public readonly contentType: pulumi.Output<string>;
     /**
-     * the ETag generated for the object (an MD5 sum of the object content).
+     * (String) the ETag generated for the object (an MD5 sum of the object content).
      */
     declare public /*out*/ readonly etag: pulumi.Output<string>;
     /**
@@ -151,13 +151,11 @@ export class BucketObject extends pulumi.CustomResource {
      */
     declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
     /**
-     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
      */
     declare public readonly objectWormMode: pulumi.Output<string>;
     /**
-     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-     *
-     * > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
      */
     declare public readonly objectWormRetainUntilDate: pulumi.Output<string>;
     /**
@@ -165,11 +163,11 @@ export class BucketObject extends pulumi.CustomResource {
      */
     declare public readonly serverSideEncryption: pulumi.Output<string | undefined>;
     /**
-     * The path to the source file being uploaded to the bucket.
+     * The path to the source file being uploaded to the bucket. It conflicts with `content`.
      */
     declare public readonly source: pulumi.Output<string | undefined>;
     /**
-     * A unique version ID value for the object, if bucket versioning is enabled.
+     * (String) A unique version ID value for the object, if bucket versioning is enabled.
      */
     declare public /*out*/ readonly versionId: pulumi.Output<string>;
 
@@ -241,7 +239,7 @@ export class BucketObject extends pulumi.CustomResource {
  */
 export interface BucketObjectState {
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
      */
     acl?: pulumi.Input<string | undefined>;
     /**
@@ -253,7 +251,7 @@ export interface BucketObjectState {
      */
     cacheControl?: pulumi.Input<string | undefined>;
     /**
-     * The literal content being uploaded to the bucket.
+     * The literal content being uploaded to the bucket. It conflicts with `source`.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -265,7 +263,7 @@ export interface BucketObjectState {
      */
     contentEncoding?: pulumi.Input<string | undefined>;
     /**
-     * the content length of request.
+     * (String) the content length of request.
      */
     contentLength?: pulumi.Input<string | undefined>;
     /**
@@ -277,7 +275,7 @@ export interface BucketObjectState {
      */
     contentType?: pulumi.Input<string | undefined>;
     /**
-     * the ETag generated for the object (an MD5 sum of the object content).
+     * (String) the ETag generated for the object (an MD5 sum of the object content).
      */
     etag?: pulumi.Input<string | undefined>;
     /**
@@ -293,13 +291,11 @@ export interface BucketObjectState {
      */
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
      */
     objectWormMode?: pulumi.Input<string | undefined>;
     /**
-     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-     *
-     * > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
      */
     objectWormRetainUntilDate?: pulumi.Input<string | undefined>;
     /**
@@ -307,11 +303,11 @@ export interface BucketObjectState {
      */
     serverSideEncryption?: pulumi.Input<string | undefined>;
     /**
-     * The path to the source file being uploaded to the bucket.
+     * The path to the source file being uploaded to the bucket. It conflicts with `content`.
      */
     source?: pulumi.Input<string | undefined>;
     /**
-     * A unique version ID value for the object, if bucket versioning is enabled.
+     * (String) A unique version ID value for the object, if bucket versioning is enabled.
      */
     versionId?: pulumi.Input<string | undefined>;
 }
@@ -321,7 +317,7 @@ export interface BucketObjectState {
  */
 export interface BucketObjectArgs {
     /**
-     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+     * The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
      */
     acl?: pulumi.Input<string | undefined>;
     /**
@@ -333,7 +329,7 @@ export interface BucketObjectArgs {
      */
     cacheControl?: pulumi.Input<string | undefined>;
     /**
-     * The literal content being uploaded to the bucket.
+     * The literal content being uploaded to the bucket. It conflicts with `source`.
      */
     content?: pulumi.Input<string | undefined>;
     /**
@@ -365,13 +361,11 @@ export interface BucketObjectArgs {
      */
     kmsKeyId?: pulumi.Input<string | undefined>;
     /**
-     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object.
+     * The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `objectWormRetainUntilDate`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `objectWormRetainUntilDate` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `objectWormRetainUntilDate`.
      */
     objectWormMode?: pulumi.Input<string | undefined>;
     /**
-     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`.
-     *
-     * > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+     * The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `objectWormMode`. This parameter must be specified together with `objectWormMode`.
      */
     objectWormRetainUntilDate?: pulumi.Input<string | undefined>;
     /**
@@ -379,7 +373,7 @@ export interface BucketObjectArgs {
      */
     serverSideEncryption?: pulumi.Input<string | undefined>;
     /**
-     * The path to the source file being uploaded to the bucket.
+     * The path to the source file being uploaded to the bucket. It conflicts with `content`.
      */
     source?: pulumi.Input<string | undefined>;
 }

@@ -62,14 +62,14 @@ public final class PrometheusMonitoringArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * @return Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      * 
      */
     public Output<String> type() {
@@ -167,7 +167,7 @@ public final class PrometheusMonitoringArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class PrometheusMonitoringArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
          * 
          * @return builder
          * 

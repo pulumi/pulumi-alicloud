@@ -57,7 +57,7 @@ class GetVbrHealthChecksResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Cloud Enterprise Network (CEN) instance.
+        (String) The ID of the Cloud Enterprise Network (CEN) instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -65,7 +65,7 @@ class GetVbrHealthChecksResult:
     @pulumi.getter
     def checks(self) -> Sequence['outputs.GetVbrHealthChecksCheckResult']:
         """
-        A list of CEN VBR Heath Checks. Each element contains the following attributes:
+        A list of CEN VBR Heath Checks.
         """
         return pulumi.get(self, "checks")
 
@@ -81,7 +81,7 @@ class GetVbrHealthChecksResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of the CEN VBR Heath Check IDs.
+        (List) A list of the CEN VBR Heath Check IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -94,7 +94,7 @@ class GetVbrHealthChecksResult:
     @pulumi.getter(name="vbrInstanceId")
     def vbr_instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VBR instance.
+        (String) The ID of the VBR instance.
         """
         return pulumi.get(self, "vbr_instance_id")
 
@@ -107,7 +107,7 @@ class GetVbrHealthChecksResult:
     @pulumi.getter(name="vbrInstanceRegionId")
     def vbr_instance_region_id(self) -> _builtins.str:
         """
-        The ID of the region where the VBR instance is deployed.
+        (String) The ID of the region where the VBR instance is deployed.
         """
         return pulumi.get(self, "vbr_instance_region_id")
 
@@ -137,7 +137,7 @@ def get_vbr_health_checks(cen_id: Optional[_builtins.str] = None,
     """
     This data source provides CEN VBR Health Checks available to the user.
 
-    > **NOTE:** Available in 1.98.0+
+    > **NOTE:** Available since v1.98.0.
 
 
     :param _builtins.str cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
@@ -173,7 +173,7 @@ def get_vbr_health_checks_output(cen_id: pulumi.Input[Optional[_builtins.str]] =
     """
     This data source provides CEN VBR Health Checks available to the user.
 
-    > **NOTE:** Available in 1.98.0+
+    > **NOTE:** Available since v1.98.0.
 
 
     :param _builtins.str cen_id: The ID of the Cloud Enterprise Network (CEN) instance.

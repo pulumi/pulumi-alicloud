@@ -125,7 +125,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> ListenerId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Acl Attachment.
+        /// (String) The status of the Acl Attachment.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -233,7 +233,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? ListenerId { get; set; }
 
         /// <summary>
-        /// The status of the Acl Attachment.
+        /// (String) The status of the Acl Attachment.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

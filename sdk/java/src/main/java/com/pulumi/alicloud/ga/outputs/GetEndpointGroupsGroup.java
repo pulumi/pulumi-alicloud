@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetEndpointGroupsGroup {
     /**
-     * @return The description of the endpoint group.
+     * @return (String) The description of the endpoint group.
      * 
      */
     private String description;
@@ -25,42 +25,42 @@ public final class GetEndpointGroupsGroup {
      */
     private List<GetEndpointGroupsGroupEndpointConfiguration> endpointConfigurations;
     /**
-     * @return The endpointGroupId of the Endpoint Group.
+     * @return (String) The `endpointGroupId` of the Endpoint Group.
      * 
      */
     private String endpointGroupId;
     /**
-     * @return (Available since v1.213.1) The list of endpoint group IP addresses.
+     * @return (List, Available since v1.213.1) The list of endpoint group IP addresses.
      * 
      */
     private List<String> endpointGroupIpLists;
     /**
-     * @return The ID of the region where the endpoint group is deployed.
+     * @return (String) The ID of the region where the endpoint group is deployed.
      * 
      */
     private String endpointGroupRegion;
     /**
-     * @return The interval between two consecutive health checks. Unit: seconds.
+     * @return (Int) The interval between two consecutive health checks. Unit: seconds.
      * 
      */
     private Integer healthCheckIntervalSeconds;
     /**
-     * @return The path specified as the destination of the targets for health checks.
+     * @return (String) The path specified as the destination of the targets for health checks.
      * 
      */
     private String healthCheckPath;
     /**
-     * @return The port that is used for health checks.
+     * @return (Int) The port that is used for health checks.
      * 
      */
     private Integer healthCheckPort;
     /**
-     * @return The protocol that is used to connect to the targets for health checks.
+     * @return (String) The protocol that is used to connect to the targets for health checks.
      * 
      */
     private String healthCheckProtocol;
     /**
-     * @return The ID of the Endpoint Group.
+     * @return (String) The ID of the Endpoint Group.
      * 
      */
     private String id;
@@ -70,7 +70,7 @@ public final class GetEndpointGroupsGroup {
      */
     private String listenerId;
     /**
-     * @return The name of the endpoint group.
+     * @return (String) The name of the endpoint group.
      * 
      */
     private String name;
@@ -85,19 +85,19 @@ public final class GetEndpointGroupsGroup {
      */
     private String status;
     /**
-     * @return The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+     * @return (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
      * 
      */
     private Integer thresholdCount;
     /**
-     * @return The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+     * @return (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
      * 
      */
     private Integer trafficPercentage;
 
     private GetEndpointGroupsGroup() {}
     /**
-     * @return The description of the endpoint group.
+     * @return (String) The description of the endpoint group.
      * 
      */
     public String description() {
@@ -111,56 +111,56 @@ public final class GetEndpointGroupsGroup {
         return this.endpointConfigurations;
     }
     /**
-     * @return The endpointGroupId of the Endpoint Group.
+     * @return (String) The `endpointGroupId` of the Endpoint Group.
      * 
      */
     public String endpointGroupId() {
         return this.endpointGroupId;
     }
     /**
-     * @return (Available since v1.213.1) The list of endpoint group IP addresses.
+     * @return (List, Available since v1.213.1) The list of endpoint group IP addresses.
      * 
      */
     public List<String> endpointGroupIpLists() {
         return this.endpointGroupIpLists;
     }
     /**
-     * @return The ID of the region where the endpoint group is deployed.
+     * @return (String) The ID of the region where the endpoint group is deployed.
      * 
      */
     public String endpointGroupRegion() {
         return this.endpointGroupRegion;
     }
     /**
-     * @return The interval between two consecutive health checks. Unit: seconds.
+     * @return (Int) The interval between two consecutive health checks. Unit: seconds.
      * 
      */
     public Integer healthCheckIntervalSeconds() {
         return this.healthCheckIntervalSeconds;
     }
     /**
-     * @return The path specified as the destination of the targets for health checks.
+     * @return (String) The path specified as the destination of the targets for health checks.
      * 
      */
     public String healthCheckPath() {
         return this.healthCheckPath;
     }
     /**
-     * @return The port that is used for health checks.
+     * @return (Int) The port that is used for health checks.
      * 
      */
     public Integer healthCheckPort() {
         return this.healthCheckPort;
     }
     /**
-     * @return The protocol that is used to connect to the targets for health checks.
+     * @return (String) The protocol that is used to connect to the targets for health checks.
      * 
      */
     public String healthCheckProtocol() {
         return this.healthCheckProtocol;
     }
     /**
-     * @return The ID of the Endpoint Group.
+     * @return (String) The ID of the Endpoint Group.
      * 
      */
     public String id() {
@@ -174,7 +174,7 @@ public final class GetEndpointGroupsGroup {
         return this.listenerId;
     }
     /**
-     * @return The name of the endpoint group.
+     * @return (String) The name of the endpoint group.
      * 
      */
     public String name() {
@@ -195,14 +195,14 @@ public final class GetEndpointGroupsGroup {
         return this.status;
     }
     /**
-     * @return The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+     * @return (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
      * 
      */
     public Integer thresholdCount() {
         return this.thresholdCount;
     }
     /**
-     * @return The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+     * @return (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
      * 
      */
     public Integer trafficPercentage() {

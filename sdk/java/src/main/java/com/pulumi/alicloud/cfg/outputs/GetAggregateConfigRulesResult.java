@@ -17,12 +17,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAggregateConfigRulesResult {
     /**
-     * @return The name of the rule.
+     * @return (String) The name of the rule.
      * 
      */
     private @Nullable String aggregateConfigRuleName;
     /**
-     * @return The ID of Aggregator.
+     * @return (String) The ID of Aggregator.
      * 
      */
     private String aggregatorId;
@@ -35,37 +35,37 @@ public final class GetAggregateConfigRulesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Aggregate Config Rule names.
+     * @return (List) A list of Aggregate Config Rule names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
+     * @return (Int) The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
      * 
      */
     private @Nullable Integer riskLevel;
     /**
-     * @return A list of Config Aggregate Config Rules. Each element contains the following attributes:
+     * @return A list of Config Aggregate Config Rules.
      * 
      */
     private List<GetAggregateConfigRulesRule> rules;
     /**
-     * @return The status of the rule.
+     * @return (String) The status of the rule.
      * 
      */
     private @Nullable String status;
 
     private GetAggregateConfigRulesResult() {}
     /**
-     * @return The name of the rule.
+     * @return (String) The name of the rule.
      * 
      */
     public Optional<String> aggregateConfigRuleName() {
         return Optional.ofNullable(this.aggregateConfigRuleName);
     }
     /**
-     * @return The ID of Aggregator.
+     * @return (String) The ID of Aggregator.
      * 
      */
     public String aggregatorId() {
@@ -88,7 +88,7 @@ public final class GetAggregateConfigRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Aggregate Config Rule names.
+     * @return (List) A list of Aggregate Config Rule names.
      * 
      */
     public List<String> names() {
@@ -98,21 +98,21 @@ public final class GetAggregateConfigRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
+     * @return (Int) The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
      * 
      */
     public Optional<Integer> riskLevel() {
         return Optional.ofNullable(this.riskLevel);
     }
     /**
-     * @return A list of Config Aggregate Config Rules. Each element contains the following attributes:
+     * @return A list of Config Aggregate Config Rules.
      * 
      */
     public List<GetAggregateConfigRulesRule> rules() {
         return this.rules;
     }
     /**
-     * @return The status of the rule.
+     * @return (String) The status of the rule.
      * 
      */
     public Optional<String> status() {

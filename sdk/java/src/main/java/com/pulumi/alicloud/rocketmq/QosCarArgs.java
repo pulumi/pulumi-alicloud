@@ -123,14 +123,14 @@ public final class QosCarArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+     * The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
      * 
      */
     @Import(name="percentSourceType")
     private @Nullable Output<String> percentSourceType;
 
     /**
-     * @return The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+     * @return The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
      * 
      */
     public Optional<Output<String>> percentSourceType() {
@@ -138,14 +138,14 @@ public final class QosCarArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The priority of the specified stream.
+     * The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
      * 
      */
     @Import(name="priority", required=true)
     private Output<Integer> priority;
 
     /**
-     * @return The priority of the specified stream.
+     * @return The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
      * 
      */
     public Output<Integer> priority() {
@@ -348,7 +348,7 @@ public final class QosCarArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param percentSourceType The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+         * @param percentSourceType The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class QosCarArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param percentSourceType The bandwidth type when the speed is limited based on percentage. Valid values: CcnBandwidth, InternetUpBandwidth.The default value is InternetUpBandwidth.
+         * @param percentSourceType The bandwidth type when the speed is limited based on percentage. Valid values: `CcnBandwidth`, `InternetUpBandwidth`.The default value is InternetUpBandwidth.
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class QosCarArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority of the specified stream.
+         * @param priority The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class QosCarArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority of the specified stream.
+         * @param priority The priority of the specified stream. Valid values: `1` to `3`. A smaller value indicates a higher priority; when priorities are equal, the rule delivered earlier takes precedence.
          * 
          * @return builder
          * 

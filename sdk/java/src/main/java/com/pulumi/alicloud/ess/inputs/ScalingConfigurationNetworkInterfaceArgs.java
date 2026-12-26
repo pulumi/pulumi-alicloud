@@ -18,14 +18,14 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
     public static final ScalingConfigurationNetworkInterfaceArgs Empty = new ScalingConfigurationNetworkInterfaceArgs();
 
     /**
-     * The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+     * The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+     * @return The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -33,14 +33,14 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
     }
 
     /**
-     * The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+     * The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
      * 
      */
     @Import(name="ipv6AddressCount")
     private @Nullable Output<Integer> ipv6AddressCount;
 
     /**
-     * @return The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+     * @return The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
      * 
      */
     public Optional<Output<Integer>> ipv6AddressCount() {
@@ -48,14 +48,14 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
     }
 
     /**
-     * The communication mode of the ENI. Valid values: Standard, HighPerformance.
+     * The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
      * 
      */
     @Import(name="networkInterfaceTrafficMode")
     private @Nullable Output<String> networkInterfaceTrafficMode;
 
     /**
-     * @return The communication mode of the ENI. Valid values: Standard, HighPerformance.
+     * @return The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
      * 
      */
     public Optional<Output<String>> networkInterfaceTrafficMode() {
@@ -105,7 +105,7 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
         }
 
         /**
-         * @param instanceType The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+         * @param instanceType The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
         }
 
         /**
-         * @param instanceType The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+         * @param instanceType The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
         }
 
         /**
-         * @param ipv6AddressCount The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+         * @param ipv6AddressCount The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
         }
 
         /**
-         * @param ipv6AddressCount The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+         * @param ipv6AddressCount The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
         }
 
         /**
-         * @param networkInterfaceTrafficMode The communication mode of the ENI. Valid values: Standard, HighPerformance.
+         * @param networkInterfaceTrafficMode The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ScalingConfigurationNetworkInterfaceArgs extends com.pulumi.r
         }
 
         /**
-         * @param networkInterfaceTrafficMode The communication mode of the ENI. Valid values: Standard, HighPerformance.
+         * @param networkInterfaceTrafficMode The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
          * 
          * @return builder
          * 

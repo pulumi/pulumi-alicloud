@@ -41,24 +41,26 @@ class ZonalDbClusterArgs:
         The set of arguments for constructing a ZonalDbCluster resource.
 
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_configs: Map of node needs to be created after DB cluster was launched.
-        :param pulumi.Input[_builtins.str] db_node_class: The db_node_class of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        :param pulumi.Input[_builtins.str] db_node_class: The `db_node_class` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
         :param pulumi.Input[_builtins.str] ens_region_id: The Zone to launch the DB cluster.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the ENS VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ENS virtual switch ID to launch DB instances in one VPC.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when pay_type is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         :param pulumi.Input[_builtins.str] cluster_version: current DB Cluster revision Version.
         :param pulumi.Input[_builtins.str] creation_category: The edition of the PolarDB service. Valid values are `SENormal`.
-        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0.
-        :param pulumi.Input[_builtins.str] db_type: Database type. Value options: MySQL, Oracle, PostgreSQL.
-        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
+        :param pulumi.Input[_builtins.str] db_type: Database type. Default Value: `MySQL`. Valid values: `MySQL`.
+        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         :param pulumi.Input[_builtins.str] description: The description of cluster.
-        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
-        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB.
+        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+               
                > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when pay_type are `PrePaid` ,`PostPaid`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         :param pulumi.Input[_builtins.str] target_minor_version: The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
-        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when pay_type is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when `pay_type` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         """
         pulumi.set(__self__, "db_cluster_nodes_configs", db_cluster_nodes_configs)
@@ -109,7 +111,7 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The db_node_class of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        The `db_node_class` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -157,7 +159,7 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto-renewal period of an cluster, in the unit of the month. It is valid when pay_type is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        Auto-renewal period of an cluster, in the unit of the month. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -193,7 +195,7 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="dbMinorVersion")
     def db_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0.
+        Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
         """
         return pulumi.get(self, "db_minor_version")
 
@@ -205,7 +207,7 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="dbType")
     def db_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database type. Value options: MySQL, Oracle, PostgreSQL.
+        Database type. Default Value: `MySQL`. Valid values: `MySQL`.
         """
         return pulumi.get(self, "db_type")
 
@@ -217,7 +219,7 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         """
         return pulumi.get(self, "db_version")
 
@@ -241,7 +243,7 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="payType")
     def pay_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         """
         return pulumi.get(self, "pay_type")
 
@@ -265,7 +267,8 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="storageSpace")
     def storage_space(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Storage space charged by space (monthly package). Unit: GB.
+        Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+
         > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when pay_type are `PrePaid` ,`PostPaid`.
         """
         return pulumi.get(self, "storage_space")
@@ -278,7 +281,7 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -302,7 +305,8 @@ class ZonalDbClusterArgs:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB cluster (in month). It is valid when pay_type is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB cluster (in month). It is valid when `pay_type` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         """
         return pulumi.get(self, "used_time")
@@ -342,29 +346,31 @@ class _ZonalDbClusterState:
         """
         Input properties used for looking up and filtering ZonalDbCluster resources.
 
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when pay_type is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
-        :param pulumi.Input[_builtins.str] cluster_latest_version: PolarDB zonal cluster latest version.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
+        :param pulumi.Input[_builtins.str] cluster_latest_version: (String) PolarDB zonal cluster latest version.
         :param pulumi.Input[_builtins.str] cluster_version: current DB Cluster revision Version.
-        :param pulumi.Input[_builtins.str] create_time: PolarDB zonal cluster creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) PolarDB zonal cluster creation time.
         :param pulumi.Input[_builtins.str] creation_category: The edition of the PolarDB service. Valid values are `SENormal`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_attributes: Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_attributes: (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_configs: Map of node needs to be created after DB cluster was launched.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: Cache of node ID for PolarDB zonal Cluster
-        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0.
-        :param pulumi.Input[_builtins.str] db_node_class: The db_node_class of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
-        :param pulumi.Input[_builtins.str] db_type: Database type. Value options: MySQL, Oracle, PostgreSQL.
-        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: (Map) Cache of node ID for PolarDB zonal Cluster
+        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
+        :param pulumi.Input[_builtins.str] db_node_class: The `db_node_class` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        :param pulumi.Input[_builtins.str] db_type: Database type. Default Value: `MySQL`. Valid values: `MySQL`.
+        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         :param pulumi.Input[_builtins.str] description: The description of cluster.
         :param pulumi.Input[_builtins.str] ens_region_id: The Zone to launch the DB cluster.
-        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
-        :param pulumi.Input[_builtins.str] region_id: PolarDB zonal cluster region
+        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
+        :param pulumi.Input[_builtins.str] region_id: (String) PolarDB zonal cluster region
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
-        :param pulumi.Input[_builtins.str] storage_pay_type: The billing method of the storage. Valid values `Prepaid`.
-        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB.
+        :param pulumi.Input[_builtins.str] storage_pay_type: (String) The billing method of the storage. Valid values `Prepaid`.
+        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+               
                > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when pay_type are `PrePaid` ,`PostPaid`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         :param pulumi.Input[_builtins.str] target_minor_version: The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
-        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when pay_type is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when `pay_type` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the ENS VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ENS virtual switch ID to launch DB instances in one VPC.
@@ -422,7 +428,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto-renewal period of an cluster, in the unit of the month. It is valid when pay_type is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        Auto-renewal period of an cluster, in the unit of the month. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -434,7 +440,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="clusterLatestVersion")
     def cluster_latest_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PolarDB zonal cluster latest version.
+        (String) PolarDB zonal cluster latest version.
         """
         return pulumi.get(self, "cluster_latest_version")
 
@@ -458,7 +464,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PolarDB zonal cluster creation time.
+        (String) PolarDB zonal cluster creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -482,7 +488,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="dbClusterNodesAttributes")
     def db_cluster_nodes_attributes(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+        (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
         """
         return pulumi.get(self, "db_cluster_nodes_attributes")
 
@@ -506,7 +512,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="dbClusterNodesIds")
     def db_cluster_nodes_ids(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Cache of node ID for PolarDB zonal Cluster
+        (Map) Cache of node ID for PolarDB zonal Cluster
         """
         return pulumi.get(self, "db_cluster_nodes_ids")
 
@@ -518,7 +524,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="dbMinorVersion")
     def db_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0.
+        Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
         """
         return pulumi.get(self, "db_minor_version")
 
@@ -530,7 +536,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The db_node_class of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        The `db_node_class` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -542,7 +548,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="dbType")
     def db_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database type. Value options: MySQL, Oracle, PostgreSQL.
+        Database type. Default Value: `MySQL`. Valid values: `MySQL`.
         """
         return pulumi.get(self, "db_type")
 
@@ -554,7 +560,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         """
         return pulumi.get(self, "db_version")
 
@@ -590,7 +596,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="payType")
     def pay_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         """
         return pulumi.get(self, "pay_type")
 
@@ -602,7 +608,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PolarDB zonal cluster region
+        (String) PolarDB zonal cluster region
         """
         return pulumi.get(self, "region_id")
 
@@ -626,7 +632,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="storagePayType")
     def storage_pay_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the storage. Valid values `Prepaid`.
+        (String) The billing method of the storage. Valid values `Prepaid`.
         """
         return pulumi.get(self, "storage_pay_type")
 
@@ -638,7 +644,8 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="storageSpace")
     def storage_space(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Storage space charged by space (monthly package). Unit: GB.
+        Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+
         > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when pay_type are `PrePaid` ,`PostPaid`.
         """
         return pulumi.get(self, "storage_space")
@@ -651,7 +658,7 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -675,7 +682,8 @@ class _ZonalDbClusterState:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB cluster (in month). It is valid when pay_type is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB cluster (in month). It is valid when `pay_type` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         """
         return pulumi.get(self, "used_time")
@@ -801,23 +809,25 @@ class ZonalDbCluster(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when pay_type is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         :param pulumi.Input[_builtins.str] cluster_version: current DB Cluster revision Version.
         :param pulumi.Input[_builtins.str] creation_category: The edition of the PolarDB service. Valid values are `SENormal`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_configs: Map of node needs to be created after DB cluster was launched.
-        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0.
-        :param pulumi.Input[_builtins.str] db_node_class: The db_node_class of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
-        :param pulumi.Input[_builtins.str] db_type: Database type. Value options: MySQL, Oracle, PostgreSQL.
-        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
+        :param pulumi.Input[_builtins.str] db_node_class: The `db_node_class` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        :param pulumi.Input[_builtins.str] db_type: Database type. Default Value: `MySQL`. Valid values: `MySQL`.
+        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         :param pulumi.Input[_builtins.str] description: The description of cluster.
         :param pulumi.Input[_builtins.str] ens_region_id: The Zone to launch the DB cluster.
-        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
-        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB.
+        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+               
                > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when pay_type are `PrePaid` ,`PostPaid`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         :param pulumi.Input[_builtins.str] target_minor_version: The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
-        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when pay_type is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when `pay_type` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the ENS VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ENS virtual switch ID to launch DB instances in one VPC.
@@ -1010,29 +1020,31 @@ class ZonalDbCluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when pay_type is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
-        :param pulumi.Input[_builtins.str] cluster_latest_version: PolarDB zonal cluster latest version.
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
+        :param pulumi.Input[_builtins.str] cluster_latest_version: (String) PolarDB zonal cluster latest version.
         :param pulumi.Input[_builtins.str] cluster_version: current DB Cluster revision Version.
-        :param pulumi.Input[_builtins.str] create_time: PolarDB zonal cluster creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) PolarDB zonal cluster creation time.
         :param pulumi.Input[_builtins.str] creation_category: The edition of the PolarDB service. Valid values are `SENormal`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_attributes: Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_attributes: (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_configs: Map of node needs to be created after DB cluster was launched.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: Cache of node ID for PolarDB zonal Cluster
-        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0.
-        :param pulumi.Input[_builtins.str] db_node_class: The db_node_class of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
-        :param pulumi.Input[_builtins.str] db_type: Database type. Value options: MySQL, Oracle, PostgreSQL.
-        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] db_cluster_nodes_ids: (Map) Cache of node ID for PolarDB zonal Cluster
+        :param pulumi.Input[_builtins.str] db_minor_version: Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
+        :param pulumi.Input[_builtins.str] db_node_class: The `db_node_class` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        :param pulumi.Input[_builtins.str] db_type: Database type. Default Value: `MySQL`. Valid values: `MySQL`.
+        :param pulumi.Input[_builtins.str] db_version: Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         :param pulumi.Input[_builtins.str] description: The description of cluster.
         :param pulumi.Input[_builtins.str] ens_region_id: The Zone to launch the DB cluster.
-        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
-        :param pulumi.Input[_builtins.str] region_id: PolarDB zonal cluster region
+        :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
+        :param pulumi.Input[_builtins.str] region_id: (String) PolarDB zonal cluster region
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
-        :param pulumi.Input[_builtins.str] storage_pay_type: The billing method of the storage. Valid values `Prepaid`.
-        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB.
+        :param pulumi.Input[_builtins.str] storage_pay_type: (String) The billing method of the storage. Valid values `Prepaid`.
+        :param pulumi.Input[_builtins.int] storage_space: Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+               
                > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when pay_type are `PrePaid` ,`PostPaid`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         :param pulumi.Input[_builtins.str] target_minor_version: The Version Code of the target version, whose parameter values can be obtained from the [DescribeDBClusterVersionZonal](https://www.alibabacloud.com/help/en/polardb/api-polardb-2017-08-01-describedbclusterversionzonal) interface.
-        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when pay_type is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] used_time: The duration that you will buy DB cluster (in month). It is valid when `pay_type` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The id of the ENS VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ENS virtual switch ID to launch DB instances in one VPC.
@@ -1125,7 +1137,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Auto-renewal period of an cluster, in the unit of the month. It is valid when pay_type is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        Auto-renewal period of an cluster, in the unit of the month. It is valid when `pay_type` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -1133,7 +1145,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterLatestVersion")
     def cluster_latest_version(self) -> pulumi.Output[_builtins.str]:
         """
-        PolarDB zonal cluster latest version.
+        (String) PolarDB zonal cluster latest version.
         """
         return pulumi.get(self, "cluster_latest_version")
 
@@ -1149,7 +1161,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        PolarDB zonal cluster creation time.
+        (String) PolarDB zonal cluster creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1165,7 +1177,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterNodesAttributes")
     def db_cluster_nodes_attributes(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+        (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
         """
         return pulumi.get(self, "db_cluster_nodes_attributes")
 
@@ -1181,7 +1193,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterNodesIds")
     def db_cluster_nodes_ids(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Cache of node ID for PolarDB zonal Cluster
+        (Map) Cache of node ID for PolarDB zonal Cluster
         """
         return pulumi.get(self, "db_cluster_nodes_ids")
 
@@ -1189,7 +1201,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbMinorVersion")
     def db_minor_version(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0.
+        Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `db_type` is MySQL and `db_version` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
         """
         return pulumi.get(self, "db_minor_version")
 
@@ -1197,7 +1209,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The db_node_class of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        The `db_node_class` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -1205,7 +1217,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbType")
     def db_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Database type. Value options: MySQL, Oracle, PostgreSQL.
+        Database type. Default Value: `MySQL`. Valid values: `MySQL`.
         """
         return pulumi.get(self, "db_type")
 
@@ -1213,7 +1225,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         """
         return pulumi.get(self, "db_version")
 
@@ -1237,7 +1249,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="payType")
     def pay_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         """
         return pulumi.get(self, "pay_type")
 
@@ -1245,7 +1257,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        PolarDB zonal cluster region
+        (String) PolarDB zonal cluster region
         """
         return pulumi.get(self, "region_id")
 
@@ -1261,7 +1273,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="storagePayType")
     def storage_pay_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the storage. Valid values `Prepaid`.
+        (String) The billing method of the storage. Valid values `Prepaid`.
         """
         return pulumi.get(self, "storage_pay_type")
 
@@ -1269,7 +1281,8 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="storageSpace")
     def storage_space(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Storage space charged by space (monthly package). Unit: GB.
+        Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+
         > **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when pay_type are `PrePaid` ,`PostPaid`.
         """
         return pulumi.get(self, "storage_space")
@@ -1278,7 +1291,7 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -1294,7 +1307,8 @@ class ZonalDbCluster(pulumi.CustomResource):
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB cluster (in month). It is valid when pay_type is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB cluster (in month). It is valid when `pay_type` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         """
         return pulumi.get(self, "used_time")

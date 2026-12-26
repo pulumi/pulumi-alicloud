@@ -13,14 +13,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class AlertRuleV2ConditionConfigCompareList {
-    /**
-     * @return Aggregation Function
-     * 
-     */
     private @Nullable String aggregate;
     private @Nullable String operator;
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     private @Nullable Double threshold;
@@ -36,10 +32,6 @@ public final class AlertRuleV2ConditionConfigCompareList {
     private @Nullable Integer yoyTimeValue;
 
     private AlertRuleV2ConditionConfigCompareList() {}
-    /**
-     * @return Aggregation Function
-     * 
-     */
     public Optional<String> aggregate() {
         return Optional.ofNullable(this.aggregate);
     }
@@ -47,7 +39,7 @@ public final class AlertRuleV2ConditionConfigCompareList {
         return Optional.ofNullable(this.operator);
     }
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<Double> threshold() {

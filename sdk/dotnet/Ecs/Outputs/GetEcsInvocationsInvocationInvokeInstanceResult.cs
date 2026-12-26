@@ -14,59 +14,63 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsInvocationsInvocationInvokeInstanceResult
     {
         /// <summary>
-        /// The start time of the execution.
+        /// (String) The start time of the execution.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
+        /// (Int) The size of truncated and discarded text when the value of the Output response parameter exceeds 24 KB in size.
         /// </summary>
         public readonly int Dropped;
+        /// <summary>
+        /// (String) The code that indicates why the command failed to be sent or run.
+        /// </summary>
         public readonly string ErrorCode;
         /// <summary>
-        /// Details about the reason why the command failed to be sent or run.
+        /// (String) Details about the reason why the command failed to be sent or run.
         /// </summary>
         public readonly string ErrorInfo;
         /// <summary>
-        /// The exit code of the execution.
+        /// (Int) The exit code of the execution.
         /// </summary>
         public readonly int ExitCode;
         /// <summary>
-        /// The end time of the execution.
+        /// (String) The end time of the execution.
         /// </summary>
         public readonly string FinishTime;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string InstanceId;
+        /// <summary>
+        /// (String) The execution state on a single instance.
+        /// </summary>
         public readonly string InstanceInvokeStatus;
         /// <summary>
-        /// The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
+        /// (String) The execution state on a single instance. Valid values: `Pending`, `Scheduled`, `Running`, `Success`, `Failed`, `Stopping`, `Stopped`, `PartialFailed`.
         /// </summary>
         public readonly string InvocationStatus;
         /// <summary>
-        /// The output of the command.
+        /// (String) The output of the command.
         /// </summary>
         public readonly string Output;
         /// <summary>
-        /// The number of times that the command is run on the instance.
+        /// (Int) The number of times that the command is run on the instance.
         /// </summary>
         public readonly int Repeats;
         /// <summary>
-        /// The time when the command started to be run on the instance.
+        /// (String) The time when the command started to be run on the instance.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
+        /// (String) The time when the command stopped being run on the instance. If you call the StopInvocation operation to manually stop the execution, the value is the time when you call the operation.
         /// </summary>
         public readonly string StopTime;
         /// <summary>
-        /// Indicates whether the commands are to be automatically run.
-        /// * `ErrorCode	` - The code that indicates why the command failed to be sent or run.
-        /// * `InstanceInvokeStatus	` - **Note:** We recommend that you ignore this parameter and check the value of the `InvocationStatus` response parameter for the overall execution state.
+        /// (Bool) Indicates whether the commands are to be automatically run.
         /// </summary>
         public readonly bool Timed;
         /// <summary>
-        /// The time when the execution state was updated.
+        /// (String) The time when the execution state was updated.
         /// </summary>
         public readonly string UpdateTime;
 

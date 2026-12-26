@@ -7,6 +7,7 @@ import com.pulumi.alicloud.apig.inputs.ServiceHealthCheckConfigArgs;
 import com.pulumi.alicloud.apig.inputs.ServiceOutlierDetectionConfigArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.String;
 import java.util.List;
@@ -224,6 +225,21 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.sourceType);
     }
 
+    /**
+     * Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     * 
+     */
+    @Import(name="useSocks5Proxy")
+    private @Nullable Output<Boolean> useSocks5Proxy;
+
+    /**
+     * @return Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     * 
+     */
+    public Optional<Output<Boolean>> useSocks5Proxy() {
+        return Optional.ofNullable(this.useSocks5Proxy);
+    }
+
     private ServiceArgs() {}
 
     private ServiceArgs(ServiceArgs $) {
@@ -240,6 +256,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         this.resourceGroupId = $.resourceGroupId;
         this.serviceName = $.serviceName;
         this.sourceType = $.sourceType;
+        this.useSocks5Proxy = $.useSocks5Proxy;
     }
 
     public static Builder builder() {
@@ -561,6 +578,27 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder sourceType(String sourceType) {
             return sourceType(Output.of(sourceType));
+        }
+
+        /**
+         * @param useSocks5Proxy Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useSocks5Proxy(@Nullable Output<Boolean> useSocks5Proxy) {
+            $.useSocks5Proxy = useSocks5Proxy;
+            return this;
+        }
+
+        /**
+         * @param useSocks5Proxy Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useSocks5Proxy(Boolean useSocks5Proxy) {
+            return useSocks5Proxy(Output.of(useSocks5Proxy));
         }
 
         public ServiceArgs build() {

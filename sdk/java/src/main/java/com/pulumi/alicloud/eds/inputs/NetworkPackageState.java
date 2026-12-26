@@ -17,14 +17,14 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
     public static final NetworkPackageState Empty = new NetworkPackageState();
 
     /**
-     * The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * @return The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      * 
      */
     public Optional<Output<Integer>> bandwidth() {
@@ -32,14 +32,14 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The internet charge type  of  package.
+     * (Computed, String) The internet charge type  of  package.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return The internet charge type  of  package.
+     * @return (Computed, String) The internet charge type  of  package.
      * 
      */
     public Optional<Output<String>> internetChargeType() {
@@ -62,14 +62,14 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+     * (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+     * @return (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -104,7 +104,7 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+         * @param bandwidth The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param internetChargeType The internet charge type  of  package.
+         * @param internetChargeType (Computed, String) The internet charge type  of  package.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param internetChargeType The internet charge type  of  package.
+         * @param internetChargeType (Computed, String) The internet charge type  of  package.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+         * @param status (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class NetworkPackageState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+         * @param status (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
          * 
          * @return builder
          * 

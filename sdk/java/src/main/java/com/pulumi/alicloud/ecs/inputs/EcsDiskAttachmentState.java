@@ -47,14 +47,14 @@ public final class EcsDiskAttachmentState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The name of the cloud disk device.
+     * (String) The name of the cloud disk device.
      * 
      */
     @Import(name="device")
     private @Nullable Output<String> device;
 
     /**
-     * @return The name of the cloud disk device.
+     * @return (String) The name of the cloud disk device.
      * 
      */
     public Optional<Output<String>> device() {
@@ -194,7 +194,7 @@ public final class EcsDiskAttachmentState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param device The name of the cloud disk device.
+         * @param device (String) The name of the cloud disk device.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class EcsDiskAttachmentState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param device The name of the cloud disk device.
+         * @param device (String) The name of the cloud disk device.
          * 
          * @return builder
          * 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Slb
     /// 
     /// For information about SLB Tls Cipher Policy and how to use it, see [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.135.0+.
+    /// &gt; **NOTE:** Available since v1.135.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.Slb
         public Output<ImmutableArray<string>> Ciphers { get; private set; } = null!;
 
         /// <summary>
-        /// TLS policy instance state.
+        /// (String) TLS policy instance state.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Slb
         }
 
         /// <summary>
-        /// TLS policy instance state.
+        /// (String) TLS policy instance state.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

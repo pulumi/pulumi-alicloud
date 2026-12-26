@@ -32,14 +32,14 @@ public final class VpcFirewallAclEngineModeState extends com.pulumi.resources.Re
     }
 
     /**
-     * The mode of the ACL engine. Possible values are `0`, `1`.
+     * The mode of the ACL engine. Supported values:
      * 
      */
     @Import(name="strictMode")
     private @Nullable Output<Integer> strictMode;
 
     /**
-     * @return The mode of the ACL engine. Possible values are `0`, `1`.
+     * @return The mode of the ACL engine. Supported values:
      * 
      */
     public Optional<Output<Integer>> strictMode() {
@@ -109,7 +109,7 @@ public final class VpcFirewallAclEngineModeState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param strictMode The mode of the ACL engine. Possible values are `0`, `1`.
+         * @param strictMode The mode of the ACL engine. Supported values:
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class VpcFirewallAclEngineModeState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param strictMode The mode of the ACL engine. Possible values are `0`, `1`.
+         * @param strictMode The mode of the ACL engine. Supported values:
          * 
          * @return builder
          * 

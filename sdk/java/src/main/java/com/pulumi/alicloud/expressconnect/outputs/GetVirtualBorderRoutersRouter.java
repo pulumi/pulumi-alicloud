@@ -14,127 +14,127 @@ import java.util.Objects;
 @CustomType
 public final class GetVirtualBorderRoutersRouter {
     /**
-     * @return The physical leased line access point ID.
+     * @return (String) The physical leased line access point ID.
      * 
      */
     private String accessPointId;
     /**
-     * @return The first activation time of VBR.
+     * @return (String) The first activation time of VBR.
      * 
      */
     private String activationTime;
     /**
-     * @return Operators for physical connection circuit provided coding.
+     * @return (String) Operators for physical connection circuit provided coding.
      * 
      */
     private String circuitCode;
     /**
-     * @return Box Instance Id.
+     * @return (String) Box Instance Id.
      * 
      */
     private String cloudBoxInstanceId;
     /**
-     * @return The representative of the creation time resources attribute field.
+     * @return (String) The representative of the creation time resources attribute field.
      * 
      */
     private String createTime;
     /**
-     * @return The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
+     * @return (String) The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
      * 
      */
     private String description;
     /**
-     * @return Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
+     * @return (Int) Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
      * 
      */
     private Integer detectMultiplier;
     /**
-     * @return High Speed Migration Service Instance Id.
+     * @return (String) High Speed Migration Service Instance Id.
      * 
      */
     private String eccId;
     /**
-     * @return Whether to Enable IPv6.
+     * @return (Bool) Whether to Enable IPv6.
      * 
      */
     private Boolean enableIpv6;
     /**
-     * @return The ID of the Virtual Border Router.
+     * @return (String) The ID of the Virtual Border Router.
      * 
      */
     private String id;
     /**
-     * @return Alibaba Cloud-Connected IPv4 address.
+     * @return (String) Alibaba Cloud-Connected IPv4 address.
      * 
      */
     private String localGatewayIp;
     /**
-     * @return Alibaba Cloud-Connected IPv6 Address.
+     * @return (String) Alibaba Cloud-Connected IPv6 Address.
      * 
      */
     private String localIpv6GatewayIp;
     /**
-     * @return Configure BFD packet reception interval of values include: 200~1000, unit: ms.
+     * @return (Int) Configure BFD packet reception interval of values include: 200~1000, unit: ms.
      * 
      */
     private Integer minRxInterval;
     /**
-     * @return Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
+     * @return (Int) Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
      * 
      */
     private Integer minTxInterval;
     /**
-     * @return The Billing of the Extended Time.
+     * @return (String) The Billing of the Extended Time.
      * 
      */
     private String paymentVbrExpireTime;
     /**
-     * @return The Client-Side Interconnection IPv4 Address.
+     * @return (String) The Client-Side Interconnection IPv4 Address.
      * 
      */
     private String peerGatewayIp;
     /**
-     * @return The Client-Side Interconnection IPv6 Address.
+     * @return (String) The Client-Side Interconnection IPv6 Address.
      * 
      */
     private String peerIpv6GatewayIp;
     /**
-     * @return Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
+     * @return (String) Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
      * 
      */
     private String peeringIpv6SubnetMask;
     /**
-     * @return Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
+     * @return (String) Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
      * 
      */
     private String peeringSubnetMask;
     /**
-     * @return Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
+     * @return (String) Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
      * 
      */
     private String physicalConnectionBusinessStatus;
     /**
-     * @return The ID of the Physical Connection to Which the ID.
+     * @return (String) The ID of the Physical Connection to Which the ID.
      * 
      */
     private String physicalConnectionId;
     /**
-     * @return Physical Private Line Where the Account ID.
+     * @return (String) Physical Private Line Where the Account ID.
      * 
      */
     private String physicalConnectionOwnerUid;
     /**
-     * @return Physical Private Line State.
+     * @return (String) Physical Private Line State.
      * 
      */
     private String physicalConnectionStatus;
     /**
-     * @return The Last from a Terminated State to the Active State of the Time.
+     * @return (String) The Last from a Terminated State to the Active State of the Time.
      * 
      */
     private String recoveryTime;
     /**
-     * @return Route Table ID.
+     * @return (String) Route Table ID.
      * 
      */
     private String routeTableId;
@@ -149,207 +149,207 @@ public final class GetVirtualBorderRoutersRouter {
      */
     private Map<String,String> tags;
     /**
-     * @return The Most Recent Was Aborted by the Time.
+     * @return (String) The Most Recent Was Aborted by the Time.
      * 
      */
     private String terminationTime;
     /**
-     * @return VBR Type.
+     * @return (String) VBR Type.
      * 
      */
     private String type;
     /**
-     * @return The VBR ID.
+     * @return (String) The VBR ID.
      * 
      */
     private String virtualBorderRouterId;
     /**
-     * @return The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
+     * @return (String) The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
      * 
      */
     private String virtualBorderRouterName;
     /**
-     * @return The VLAN ID of the VBR. Value range: 0~2999.
+     * @return (Int) The VLAN ID of the VBR. Value range: 0~2999.
      * 
      */
     private Integer vlanId;
     /**
-     * @return The ID of the Router Interface.
+     * @return (String) The ID of the Router Interface.
      * 
      */
     private String vlanInterfaceId;
 
     private GetVirtualBorderRoutersRouter() {}
     /**
-     * @return The physical leased line access point ID.
+     * @return (String) The physical leased line access point ID.
      * 
      */
     public String accessPointId() {
         return this.accessPointId;
     }
     /**
-     * @return The first activation time of VBR.
+     * @return (String) The first activation time of VBR.
      * 
      */
     public String activationTime() {
         return this.activationTime;
     }
     /**
-     * @return Operators for physical connection circuit provided coding.
+     * @return (String) Operators for physical connection circuit provided coding.
      * 
      */
     public String circuitCode() {
         return this.circuitCode;
     }
     /**
-     * @return Box Instance Id.
+     * @return (String) Box Instance Id.
      * 
      */
     public String cloudBoxInstanceId() {
         return this.cloudBoxInstanceId;
     }
     /**
-     * @return The representative of the creation time resources attribute field.
+     * @return (String) The representative of the creation time resources attribute field.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
+     * @return (String) The description of VBR. Length is from 2 to 256 characters, must start with a letter or the Chinese at the beginning, but not at the http:// Or https:// at the beginning.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
+     * @return (Int) Detection time multiplier that recipient allows the sender to send a message of the maximum allowable connections for the number of packets, used to detect whether the link normal. Value: 3~10.
      * 
      */
     public Integer detectMultiplier() {
         return this.detectMultiplier;
     }
     /**
-     * @return High Speed Migration Service Instance Id.
+     * @return (String) High Speed Migration Service Instance Id.
      * 
      */
     public String eccId() {
         return this.eccId;
     }
     /**
-     * @return Whether to Enable IPv6.
+     * @return (Bool) Whether to Enable IPv6.
      * 
      */
     public Boolean enableIpv6() {
         return this.enableIpv6;
     }
     /**
-     * @return The ID of the Virtual Border Router.
+     * @return (String) The ID of the Virtual Border Router.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Alibaba Cloud-Connected IPv4 address.
+     * @return (String) Alibaba Cloud-Connected IPv4 address.
      * 
      */
     public String localGatewayIp() {
         return this.localGatewayIp;
     }
     /**
-     * @return Alibaba Cloud-Connected IPv6 Address.
+     * @return (String) Alibaba Cloud-Connected IPv6 Address.
      * 
      */
     public String localIpv6GatewayIp() {
         return this.localIpv6GatewayIp;
     }
     /**
-     * @return Configure BFD packet reception interval of values include: 200~1000, unit: ms.
+     * @return (Int) Configure BFD packet reception interval of values include: 200~1000, unit: ms.
      * 
      */
     public Integer minRxInterval() {
         return this.minRxInterval;
     }
     /**
-     * @return Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
+     * @return (Int) Configure BFD packet transmission interval maximum value: 200~1000, unit: ms.
      * 
      */
     public Integer minTxInterval() {
         return this.minTxInterval;
     }
     /**
-     * @return The Billing of the Extended Time.
+     * @return (String) The Billing of the Extended Time.
      * 
      */
     public String paymentVbrExpireTime() {
         return this.paymentVbrExpireTime;
     }
     /**
-     * @return The Client-Side Interconnection IPv4 Address.
+     * @return (String) The Client-Side Interconnection IPv4 Address.
      * 
      */
     public String peerGatewayIp() {
         return this.peerGatewayIp;
     }
     /**
-     * @return The Client-Side Interconnection IPv6 Address.
+     * @return (String) The Client-Side Interconnection IPv6 Address.
      * 
      */
     public String peerIpv6GatewayIp() {
         return this.peerIpv6GatewayIp;
     }
     /**
-     * @return Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
+     * @return (String) Alibaba Cloud-Connected IPv6 with Client-Side Interconnection IPv6 of Subnet Mask.
      * 
      */
     public String peeringIpv6SubnetMask() {
         return this.peeringIpv6SubnetMask;
     }
     /**
-     * @return Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
+     * @return (String) Alibaba Cloud-Connected IPv4 and Client-Side Interconnection IPv4 of Subnet Mask.
      * 
      */
     public String peeringSubnetMask() {
         return this.peeringSubnetMask;
     }
     /**
-     * @return Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
+     * @return (String) Physical Private Line Service Status Value Normal: Normal, financiallocked: If You Lock.
      * 
      */
     public String physicalConnectionBusinessStatus() {
         return this.physicalConnectionBusinessStatus;
     }
     /**
-     * @return The ID of the Physical Connection to Which the ID.
+     * @return (String) The ID of the Physical Connection to Which the ID.
      * 
      */
     public String physicalConnectionId() {
         return this.physicalConnectionId;
     }
     /**
-     * @return Physical Private Line Where the Account ID.
+     * @return (String) Physical Private Line Where the Account ID.
      * 
      */
     public String physicalConnectionOwnerUid() {
         return this.physicalConnectionOwnerUid;
     }
     /**
-     * @return Physical Private Line State.
+     * @return (String) Physical Private Line State.
      * 
      */
     public String physicalConnectionStatus() {
         return this.physicalConnectionStatus;
     }
     /**
-     * @return The Last from a Terminated State to the Active State of the Time.
+     * @return (String) The Last from a Terminated State to the Active State of the Time.
      * 
      */
     public String recoveryTime() {
         return this.recoveryTime;
     }
     /**
-     * @return Route Table ID.
+     * @return (String) Route Table ID.
      * 
      */
     public String routeTableId() {
@@ -370,42 +370,42 @@ public final class GetVirtualBorderRoutersRouter {
         return this.tags;
     }
     /**
-     * @return The Most Recent Was Aborted by the Time.
+     * @return (String) The Most Recent Was Aborted by the Time.
      * 
      */
     public String terminationTime() {
         return this.terminationTime;
     }
     /**
-     * @return VBR Type.
+     * @return (String) VBR Type.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The VBR ID.
+     * @return (String) The VBR ID.
      * 
      */
     public String virtualBorderRouterId() {
         return this.virtualBorderRouterId;
     }
     /**
-     * @return The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
+     * @return (String) The name of VBR. Length is from 2 to 128 characters, must start with a letter or the Chinese at the beginning can contain numbers, the underscore character (_) and dash (-). But do not start with http:// or https:// at the beginning.
      * 
      */
     public String virtualBorderRouterName() {
         return this.virtualBorderRouterName;
     }
     /**
-     * @return The VLAN ID of the VBR. Value range: 0~2999.
+     * @return (Int) The VLAN ID of the VBR. Value range: 0~2999.
      * 
      */
     public Integer vlanId() {
         return this.vlanId;
     }
     /**
-     * @return The ID of the Router Interface.
+     * @return (String) The ID of the Router Interface.
      * 
      */
     public String vlanInterfaceId() {

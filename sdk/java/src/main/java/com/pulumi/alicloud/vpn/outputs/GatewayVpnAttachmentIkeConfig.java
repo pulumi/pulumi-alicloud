@@ -13,32 +13,32 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayVpnAttachmentIkeConfig {
     /**
-     * @return The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+     * @return The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
      * 
      */
     private @Nullable String ikeAuthAlg;
     /**
-     * @return The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+     * @return The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
      * 
      */
     private @Nullable String ikeEncAlg;
     /**
-     * @return The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+     * @return The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
      * 
      */
     private @Nullable Integer ikeLifetime;
     /**
-     * @return IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+     * @return IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
      * 
      */
     private @Nullable String ikeMode;
     /**
-     * @return The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+     * @return The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
      * 
      */
     private @Nullable String ikePfs;
     /**
-     * @return The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+     * @return The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
      * 
      */
     private @Nullable String ikeVersion;
@@ -62,42 +62,42 @@ public final class GatewayVpnAttachmentIkeConfig {
 
     private GatewayVpnAttachmentIkeConfig() {}
     /**
-     * @return The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+     * @return The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
      * 
      */
     public Optional<String> ikeAuthAlg() {
         return Optional.ofNullable(this.ikeAuthAlg);
     }
     /**
-     * @return The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+     * @return The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
      * 
      */
     public Optional<String> ikeEncAlg() {
         return Optional.ofNullable(this.ikeEncAlg);
     }
     /**
-     * @return The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+     * @return The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
      * 
      */
     public Optional<Integer> ikeLifetime() {
         return Optional.ofNullable(this.ikeLifetime);
     }
     /**
-     * @return IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+     * @return IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
      * 
      */
     public Optional<String> ikeMode() {
         return Optional.ofNullable(this.ikeMode);
     }
     /**
-     * @return The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+     * @return The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
      * 
      */
     public Optional<String> ikePfs() {
         return Optional.ofNullable(this.ikePfs);
     }
     /**
-     * @return The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+     * @return The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
      * 
      */
     public Optional<String> ikeVersion() {

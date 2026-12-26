@@ -22,7 +22,15 @@ public final class GetRegionsResult {
      */
     private String id;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The Region ID.
+     * 
+     */
     private @Nullable String regionId;
+    /**
+     * @return A list of Click House Regions.
+     * 
+     */
     private List<GetRegionsRegion> regions;
 
     private GetRegionsResult() {}
@@ -39,9 +47,17 @@ public final class GetRegionsResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The Region ID.
+     * 
+     */
     public Optional<String> regionId() {
         return Optional.ofNullable(this.regionId);
     }
+    /**
+     * @return A list of Click House Regions.
+     * 
+     */
     public List<GetRegionsRegion> regions() {
         return this.regions;
     }

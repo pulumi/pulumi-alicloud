@@ -31,14 +31,14 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * Another side router interface ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account.
+     * Another side router interface ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account.
      * 
      */
     @Import(name="oppositeInterfaceId")
     private @Nullable Output<String> oppositeInterfaceId;
 
     /**
-     * @return Another side router interface ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account.
+     * @return Another side router interface ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account.
      * 
      */
     public Optional<Output<String>> oppositeInterfaceId() {
@@ -46,14 +46,14 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. Default to Provider account_id.
+     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. When omitted, the Provider `accountId` is used.
      * 
      */
     @Import(name="oppositeInterfaceOwnerId")
     private @Nullable Output<String> oppositeInterfaceOwnerId;
 
     /**
-     * @return Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. Default to Provider account_id.
+     * @return Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. When omitted, the Provider `accountId` is used.
      * 
      */
     public Optional<Output<String>> oppositeInterfaceOwnerId() {
@@ -61,14 +61,14 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * Another side router ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * Another side router ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified.
      * 
      */
     @Import(name="oppositeRouterId")
     private @Nullable Output<String> oppositeRouterId;
 
     /**
-     * @return Another side router ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * @return Another side router ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified.
      * 
      */
     public Optional<Output<String>> oppositeRouterId() {
@@ -76,7 +76,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified. Default Value: `VRouter`.
      * 
      * &gt; **NOTE:** The value of &#34;oppositeInterfaceOwnerId&#34; or &#34;accountId&#34; must be main account and not be sub account.
      * 
@@ -85,7 +85,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
     private @Nullable Output<String> oppositeRouterType;
 
     /**
-     * @return Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+     * @return Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified. Default Value: `VRouter`.
      * 
      * &gt; **NOTE:** The value of &#34;oppositeInterfaceOwnerId&#34; or &#34;accountId&#34; must be main account and not be sub account.
      * 
@@ -144,7 +144,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeInterfaceId Another side router interface ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account.
+         * @param oppositeInterfaceId Another side router interface ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeInterfaceId Another side router interface ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account.
+         * @param oppositeInterfaceId Another side router interface ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeInterfaceOwnerId Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. Default to Provider account_id.
+         * @param oppositeInterfaceOwnerId Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. When omitted, the Provider `accountId` is used.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeInterfaceOwnerId Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. Default to Provider account_id.
+         * @param oppositeInterfaceOwnerId Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info &gt; Account Management to check the account ID. When omitted, the Provider `accountId` is used.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeRouterId Another side router ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+         * @param oppositeRouterId Another side router ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeRouterId Another side router ID. It must belong the specified &#34;oppositeInterfaceOwnerId&#34; account. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+         * @param oppositeRouterId Another side router ID. It must belong the specified &#34;`oppositeInterfaceOwnerId`&#34; account. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeRouterType Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+         * @param oppositeRouterType Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified. Default Value: `VRouter`.
          * 
          * &gt; **NOTE:** The value of &#34;oppositeInterfaceOwnerId&#34; or &#34;accountId&#34; must be main account and not be sub account.
          * 
@@ -220,7 +220,7 @@ public final class RouterInterfaceConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param oppositeRouterType Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;oppositeInterfaceOwnerId&#34; is specified.
+         * @param oppositeRouterType Another side router Type. Optional value: VRouter, VBR. It is valid when field &#34;`oppositeInterfaceOwnerId`&#34; is specified. Default Value: `VRouter`.
          * 
          * &gt; **NOTE:** The value of &#34;oppositeInterfaceOwnerId&#34; or &#34;accountId&#34; must be main account and not be sub account.
          * 

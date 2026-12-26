@@ -117,11 +117,11 @@ type OriginClientCertificate struct {
 
 	// The certificate content.
 	Certificate pulumi.StringOutput `pulumi:"certificate"`
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The domain names to associate.
 	Hostnames pulumi.StringArrayOutput `pulumi:"hostnames"`
-	// The certificate ID.
+	// (String) The certificate ID.
 	OriginClientCertificateId pulumi.StringOutput `pulumi:"originClientCertificateId"`
 	// The certificate name.
 	OriginClientCertificateName pulumi.StringPtrOutput `pulumi:"originClientCertificateName"`
@@ -129,7 +129,7 @@ type OriginClientCertificate struct {
 	PrivateKey pulumi.StringOutput `pulumi:"privateKey"`
 	// Site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -181,11 +181,11 @@ func GetOriginClientCertificate(ctx *pulumi.Context,
 type originClientCertificateState struct {
 	// The certificate content.
 	Certificate *string `pulumi:"certificate"`
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The domain names to associate.
 	Hostnames []string `pulumi:"hostnames"`
-	// The certificate ID.
+	// (String) The certificate ID.
 	OriginClientCertificateId *string `pulumi:"originClientCertificateId"`
 	// The certificate name.
 	OriginClientCertificateName *string `pulumi:"originClientCertificateName"`
@@ -193,18 +193,18 @@ type originClientCertificateState struct {
 	PrivateKey *string `pulumi:"privateKey"`
 	// Site ID.
 	SiteId *string `pulumi:"siteId"`
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status *string `pulumi:"status"`
 }
 
 type OriginClientCertificateState struct {
 	// The certificate content.
 	Certificate pulumi.StringPtrInput
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime pulumi.StringPtrInput
 	// The domain names to associate.
 	Hostnames pulumi.StringArrayInput
-	// The certificate ID.
+	// (String) The certificate ID.
 	OriginClientCertificateId pulumi.StringPtrInput
 	// The certificate name.
 	OriginClientCertificateName pulumi.StringPtrInput
@@ -212,7 +212,7 @@ type OriginClientCertificateState struct {
 	PrivateKey pulumi.StringPtrInput
 	// Site ID.
 	SiteId pulumi.StringPtrInput
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	Status pulumi.StringPtrInput
 }
 
@@ -345,7 +345,7 @@ func (o OriginClientCertificateOutput) Certificate() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginClientCertificate) pulumi.StringOutput { return v.Certificate }).(pulumi.StringOutput)
 }
 
-// The time when the certificate was created.
+// (String) The time when the certificate was created.
 func (o OriginClientCertificateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginClientCertificate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -355,7 +355,7 @@ func (o OriginClientCertificateOutput) Hostnames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OriginClientCertificate) pulumi.StringArrayOutput { return v.Hostnames }).(pulumi.StringArrayOutput)
 }
 
-// The certificate ID.
+// (String) The certificate ID.
 func (o OriginClientCertificateOutput) OriginClientCertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginClientCertificate) pulumi.StringOutput { return v.OriginClientCertificateId }).(pulumi.StringOutput)
 }
@@ -375,7 +375,7 @@ func (o OriginClientCertificateOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginClientCertificate) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The status of the certificate.
+// (String) The status of the certificate.
 func (o OriginClientCertificateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginClientCertificate) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

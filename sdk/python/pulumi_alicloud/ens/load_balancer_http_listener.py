@@ -61,7 +61,7 @@ class LoadBalancerHttpListenerArgs:
         :param pulumi.Input[_builtins.str] listener_forward: Specifies whether to enable HTTP-to-HTTPS forwarding. Valid values: `on`, `off` (default).
         :param pulumi.Input[_builtins.int] request_timeout: The request timeout period in seconds. A 504 error is returned if the backend server does not respond within this period. Valid values: `1` to `180`. Default: `60`.
         :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
-        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
         :param pulumi.Input[_builtins.int] unhealthy_threshold: The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
         :param pulumi.Input[_builtins.str] x_forwarded_for: Specifies whether to use the X-Forwarded-For header to retrieve the real IP address of the client. Valid values: `on`, `off` (default).
         """
@@ -326,7 +326,7 @@ class LoadBalancerHttpListenerArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+        The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
         """
         return pulumi.get(self, "status")
 
@@ -404,7 +404,7 @@ class _LoadBalancerHttpListenerState:
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer instance.
         :param pulumi.Input[_builtins.int] request_timeout: The request timeout period in seconds. A 504 error is returned if the backend server does not respond within this period. Valid values: `1` to `180`. Default: `60`.
         :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
-        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
         :param pulumi.Input[_builtins.int] unhealthy_threshold: The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
         :param pulumi.Input[_builtins.str] x_forwarded_for: Specifies whether to use the X-Forwarded-For header to retrieve the real IP address of the client. Valid values: `on`, `off` (default).
         """
@@ -671,7 +671,7 @@ class _LoadBalancerHttpListenerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+        The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
         """
         return pulumi.get(self, "status")
 
@@ -809,7 +809,7 @@ class LoadBalancerHttpListener(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer instance.
         :param pulumi.Input[_builtins.int] request_timeout: The request timeout period in seconds. A 504 error is returned if the backend server does not respond within this period. Valid values: `1` to `180`. Default: `60`.
         :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
-        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
         :param pulumi.Input[_builtins.int] unhealthy_threshold: The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
         :param pulumi.Input[_builtins.str] x_forwarded_for: Specifies whether to use the X-Forwarded-For header to retrieve the real IP address of the client. Valid values: `on`, `off` (default).
         """
@@ -1002,7 +1002,7 @@ class LoadBalancerHttpListener(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer instance.
         :param pulumi.Input[_builtins.int] request_timeout: The request timeout period in seconds. A 504 error is returned if the backend server does not respond within this period. Valid values: `1` to `180`. Default: `60`.
         :param pulumi.Input[_builtins.str] scheduler: The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
-        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+        :param pulumi.Input[_builtins.str] status: The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
         :param pulumi.Input[_builtins.int] unhealthy_threshold: The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
         :param pulumi.Input[_builtins.str] x_forwarded_for: Specifies whether to use the X-Forwarded-For header to retrieve the real IP address of the client. Valid values: `on`, `off` (default).
         """
@@ -1229,7 +1229,7 @@ class LoadBalancerHttpListener(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+        The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
         """
         return pulumi.get(self, "status")
 

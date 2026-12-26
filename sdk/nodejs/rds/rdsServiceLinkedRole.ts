@@ -72,15 +72,15 @@ export class RdsServiceLinkedRole extends pulumi.CustomResource {
     }
 
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the role.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the role.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The ID of the role.
+     * (String) The ID of the role.
      */
     declare public /*out*/ readonly roleId: pulumi.Output<string>;
     /**
-     * The name of the role.
+     * (String) The name of the role.
      */
     declare public /*out*/ readonly roleName: pulumi.Output<string>;
     /**
@@ -125,15 +125,15 @@ export class RdsServiceLinkedRole extends pulumi.CustomResource {
  */
 export interface RdsServiceLinkedRoleState {
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the role.
+     * (String) The Alibaba Cloud Resource Name (ARN) of the role.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the role.
+     * (String) The ID of the role.
      */
     roleId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the role.
+     * (String) The name of the role.
      */
     roleName?: pulumi.Input<string | undefined>;
     /**

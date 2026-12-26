@@ -34,7 +34,6 @@ namespace Pulumi.AliCloud.Ebs
     ///         ZoneId = "cn-heyuan-b",
     ///         DedicatedBlockStorageClusterName = "dedicated_block_storage_cluster_name",
     ///         TotalCapacity = "61440",
-    ///         RegionId = "cn-heyuan",
     ///     });
     /// 
     /// });
@@ -54,25 +53,25 @@ namespace Pulumi.AliCloud.Ebs
     public partial class DedicatedBlockStorageCluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The available capacity of the dedicated block storage cluster. Unit: GiB.
+        /// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
         /// </summary>
         [Output("availableCapacity")]
         public Output<string> AvailableCapacity { get; private set; } = null!;
 
         /// <summary>
-        /// The type of cloud disk that can be created by a dedicated block storage cluster.
+        /// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("dedicatedBlockStorageClusterId")]
         public Output<string> DedicatedBlockStorageClusterId { get; private set; } = null!;
@@ -84,7 +83,7 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> DedicatedBlockStorageClusterName { get; private set; } = null!;
 
         /// <summary>
-        /// Capacity to be delivered in GB.
+        /// (String) Capacity to be delivered in GB.
         /// </summary>
         [Output("deliveryCapacity")]
         public Output<string> DeliveryCapacity { get; private set; } = null!;
@@ -96,31 +95,31 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        /// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
         /// </summary>
         [Output("expiredTime")]
         public Output<string> ExpiredTime { get; private set; } = null!;
 
         /// <summary>
-        /// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+        /// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `CloudEssd`.
         /// </summary>
         [Output("performanceLevel")]
         public Output<string> PerformanceLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group
+        /// (String) The ID of the resource group
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// This parameter is not supported.
+        /// (String) This parameter is not supported.
         /// </summary>
         [Output("supportedCategory")]
         public Output<string> SupportedCategory { get; private set; } = null!;
@@ -138,7 +137,7 @@ namespace Pulumi.AliCloud.Ebs
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// The used (created disk) capacity of the current cluster, in GB
+        /// (String) The used (created disk) capacity of the current cluster, in GB
         /// </summary>
         [Output("usedCapacity")]
         public Output<string> UsedCapacity { get; private set; } = null!;
@@ -234,25 +233,25 @@ namespace Pulumi.AliCloud.Ebs
     public sealed class DedicatedBlockStorageClusterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The available capacity of the dedicated block storage cluster. Unit: GiB.
+        /// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
         /// </summary>
         [Input("availableCapacity")]
         public Input<string>? AvailableCapacity { get; set; }
 
         /// <summary>
-        /// The type of cloud disk that can be created by a dedicated block storage cluster.
+        /// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("dedicatedBlockStorageClusterId")]
         public Input<string>? DedicatedBlockStorageClusterId { get; set; }
@@ -264,7 +263,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? DedicatedBlockStorageClusterName { get; set; }
 
         /// <summary>
-        /// Capacity to be delivered in GB.
+        /// (String) Capacity to be delivered in GB.
         /// </summary>
         [Input("deliveryCapacity")]
         public Input<string>? DeliveryCapacity { get; set; }
@@ -276,31 +275,31 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+        /// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
         /// </summary>
         [Input("expiredTime")]
         public Input<string>? ExpiredTime { get; set; }
 
         /// <summary>
-        /// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+        /// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `CloudEssd`.
         /// </summary>
         [Input("performanceLevel")]
         public Input<string>? PerformanceLevel { get; set; }
 
         /// <summary>
-        /// The ID of the resource group
+        /// (String) The ID of the resource group
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// This parameter is not supported.
+        /// (String) This parameter is not supported.
         /// </summary>
         [Input("supportedCategory")]
         public Input<string>? SupportedCategory { get; set; }
@@ -318,7 +317,7 @@ namespace Pulumi.AliCloud.Ebs
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// The used (created disk) capacity of the current cluster, in GB
+        /// (String) The used (created disk) capacity of the current cluster, in GB
         /// </summary>
         [Input("usedCapacity")]
         public Input<string>? UsedCapacity { get; set; }

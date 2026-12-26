@@ -65,16 +65,16 @@ type GetAccountsArgs struct {
 
 // A collection of values returned by getAccounts.
 type GetAccountsResult struct {
-	// A list of accounts. Each element contains the following attributes:
+	// A list of accounts.
 	Accounts      []GetAccountsAccount `pulumi:"accounts"`
 	EnableDetails *bool                `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the member.
+	// (String) The status of the member.
 	Status *string `pulumi:"status"`
-	// (Available since v1.259.0) The tags that are added to the member.
+	// (Map, Available since v1.259.0) The tags that are added to the member.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -116,7 +116,7 @@ func (o GetAccountsResultOutput) ToGetAccountsResultOutputWithContext(ctx contex
 	return o
 }
 
-// A list of accounts. Each element contains the following attributes:
+// A list of accounts.
 func (o GetAccountsResultOutput) Accounts() GetAccountsAccountArrayOutput {
 	return o.ApplyT(func(v GetAccountsResult) []GetAccountsAccount { return v.Accounts }).(GetAccountsAccountArrayOutput)
 }
@@ -138,12 +138,12 @@ func (o GetAccountsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccountsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the member.
+// (String) The status of the member.
 func (o GetAccountsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccountsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.259.0) The tags that are added to the member.
+// (Map, Available since v1.259.0) The tags that are added to the member.
 func (o GetAccountsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAccountsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

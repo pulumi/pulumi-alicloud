@@ -32,14 +32,14 @@ public final class RoutineRelatedRecordState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The record ID.
+     * (Int) The record ID.
      * 
      */
     @Import(name="recordId")
     private @Nullable Output<Integer> recordId;
 
     /**
-     * @return The record ID.
+     * @return (Int) The record ID.
      * 
      */
     public Optional<Output<Integer>> recordId() {
@@ -77,14 +77,14 @@ public final class RoutineRelatedRecordState extends com.pulumi.resources.Resour
     }
 
     /**
-     * (Available since v1.282.0) site name.
+     * (String, Available since v1.282.0) site name.
      * 
      */
     @Import(name="siteName")
     private @Nullable Output<String> siteName;
 
     /**
-     * @return (Available since v1.282.0) site name.
+     * @return (String, Available since v1.282.0) site name.
      * 
      */
     public Optional<Output<String>> siteName() {
@@ -141,7 +141,7 @@ public final class RoutineRelatedRecordState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param recordId The record ID.
+         * @param recordId (Int) The record ID.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class RoutineRelatedRecordState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param recordId The record ID.
+         * @param recordId (Int) The record ID.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class RoutineRelatedRecordState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param siteName (Available since v1.282.0) site name.
+         * @param siteName (String, Available since v1.282.0) site name.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class RoutineRelatedRecordState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param siteName (Available since v1.282.0) site name.
+         * @param siteName (String, Available since v1.282.0) site name.
          * 
          * @return builder
          * 

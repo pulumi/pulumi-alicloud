@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetLogAnalysesAnalysis {
     /**
-     * @return The ID of the file system for which log delivery is enabled.
+     * @return (String) The ID of the file system for which log delivery is enabled.
      * 
      */
     private String fileSystemId;
     /**
-     * @return The ID of the Log Analysis. It is the same as the file system ID.
+     * @return (String) The ID of the Log Analysis. It is the same as the file system ID.
      * 
      */
     private String id;
     /**
-     * @return The name of the Logstore that receives NAS logs.
+     * @return (String) The name of the Logstore that receives NAS logs.
      * 
      */
     private String logstore;
     /**
-     * @return The name of the project that receives NAS logs.
+     * @return (String) The name of the project that receives NAS logs.
      * 
      */
     private String project;
     /**
-     * @return The Simple Log Service region of the log project.
+     * @return (String) The Simple Log Service region of the log project.
      * 
      */
     private String region;
     /**
-     * @return The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * @return (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      * 
      */
     private String roleArn;
 
     private GetLogAnalysesAnalysis() {}
     /**
-     * @return The ID of the file system for which log delivery is enabled.
+     * @return (String) The ID of the file system for which log delivery is enabled.
      * 
      */
     public String fileSystemId() {
         return this.fileSystemId;
     }
     /**
-     * @return The ID of the Log Analysis. It is the same as the file system ID.
+     * @return (String) The ID of the Log Analysis. It is the same as the file system ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the Logstore that receives NAS logs.
+     * @return (String) The name of the Logstore that receives NAS logs.
      * 
      */
     public String logstore() {
         return this.logstore;
     }
     /**
-     * @return The name of the project that receives NAS logs.
+     * @return (String) The name of the project that receives NAS logs.
      * 
      */
     public String project() {
         return this.project;
     }
     /**
-     * @return The Simple Log Service region of the log project.
+     * @return (String) The Simple Log Service region of the log project.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * @return (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      * 
      */
     public String roleArn() {

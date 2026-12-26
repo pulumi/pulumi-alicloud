@@ -138,17 +138,17 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly dmlAuthority: pulumi.Output<string>;
     /**
-     * The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+     * The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
      *
      * @deprecated Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
      */
     declare public readonly totalDatabases: pulumi.Output<string>;
     /**
-     * The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+     * The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
      *
      * @deprecated Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
      */
@@ -249,17 +249,17 @@ export interface AccountState {
      */
     dmlAuthority?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * (String) The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+     * The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
      *
      * @deprecated Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
      */
     totalDatabases?: pulumi.Input<string | undefined>;
     /**
-     * The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+     * The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
      *
      * @deprecated Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
      */
@@ -307,13 +307,13 @@ export interface AccountArgs {
      */
     dmlAuthority?: pulumi.Input<string | undefined>;
     /**
-     * The list of all databases. Separate databases with commas (,). Field 'total_databases' has been deprecated from provider version 1.223.1.
+     * The list of all databases. Separate databases with commas (,). Field `totalDatabases` has been deprecated from provider version 1.223.1.
      *
      * @deprecated Field 'total_databases' has been deprecated from version 1.223.1 and it will be removed in the future version.
      */
     totalDatabases?: pulumi.Input<string | undefined>;
     /**
-     * The list of all dictionaries. Separate dictionaries with commas (,). Field 'total_dictionaries' has been deprecated from provider version 1.223.1.
+     * The list of all dictionaries. Separate dictionaries with commas (,). Field `totalDictionaries` has been deprecated from provider version 1.223.1.
      *
      * @deprecated Field 'total_dictionaries' has been deprecated from version 1.223.1 and it will be removed in the future version.
      */

@@ -100,14 +100,14 @@ public class TrafficQosAssociation extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The type of the associated instance. Value: **physical connection** physical connection.
+     * The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return The type of the associated instance. Value: **physical connection** physical connection.
+     * @return The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
      * 
      */
     public Output<String> instanceType() {
@@ -128,14 +128,14 @@ public class TrafficQosAssociation extends com.pulumi.resources.CustomResource {
         return this.qosId;
     }
     /**
-     * The status of the associated instance. Value:
+     * (String) The status of the associated instance. Value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the associated instance. Value:
+     * @return (String) The status of the associated instance. Value:
      * 
      */
     public Output<String> status() {

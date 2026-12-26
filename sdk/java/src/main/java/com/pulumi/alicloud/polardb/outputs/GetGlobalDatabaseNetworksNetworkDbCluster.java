@@ -16,12 +16,12 @@ public final class GetGlobalDatabaseNetworksNetworkDbCluster {
      */
     private String dbClusterId;
     /**
-     * @return The region ID of the cluster.
+     * @return (String) The region ID of the cluster.
      * 
      */
     private String regionId;
     /**
-     * @return The role of the cluster.
+     * @return (String) The role of the cluster.
      * 
      */
     private String role;
@@ -35,14 +35,14 @@ public final class GetGlobalDatabaseNetworksNetworkDbCluster {
         return this.dbClusterId;
     }
     /**
-     * @return The region ID of the cluster.
+     * @return (String) The region ID of the cluster.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The role of the cluster.
+     * @return (String) The role of the cluster.
      * 
      */
     public String role() {

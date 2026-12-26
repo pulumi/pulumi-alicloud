@@ -144,19 +144,19 @@ type ConsumerGroup struct {
 	ConsumeRetryPolicy ConsumerGroupConsumeRetryPolicyOutput `pulumi:"consumeRetryPolicy"`
 	// The first ID of the resource.
 	ConsumerGroupId pulumi.StringOutput `pulumi:"consumerGroupId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Delivery order.
+	// Delivery order. Valid values: `Concurrently`, `Orderly`.
 	DeliveryOrderType pulumi.StringPtrOutput `pulumi:"deliveryOrderType"`
 	// Instance ID.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// Maximum received message tps.
 	MaxReceiveTps pulumi.IntPtrOutput `pulumi:"maxReceiveTps"`
-	// (Available since v1.247.0) The ID of the region in which the instance resides.
+	// (String, Available since v1.247.0) The ID of the region in which the instance resides.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// Custom remarks.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -203,19 +203,19 @@ type consumerGroupState struct {
 	ConsumeRetryPolicy *ConsumerGroupConsumeRetryPolicy `pulumi:"consumeRetryPolicy"`
 	// The first ID of the resource.
 	ConsumerGroupId *string `pulumi:"consumerGroupId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
-	// Delivery order.
+	// Delivery order. Valid values: `Concurrently`, `Orderly`.
 	DeliveryOrderType *string `pulumi:"deliveryOrderType"`
 	// Instance ID.
 	InstanceId *string `pulumi:"instanceId"`
 	// Maximum received message tps.
 	MaxReceiveTps *int `pulumi:"maxReceiveTps"`
-	// (Available since v1.247.0) The ID of the region in which the instance resides.
+	// (String, Available since v1.247.0) The ID of the region in which the instance resides.
 	RegionId *string `pulumi:"regionId"`
 	// Custom remarks.
 	Remark *string `pulumi:"remark"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -224,19 +224,19 @@ type ConsumerGroupState struct {
 	ConsumeRetryPolicy ConsumerGroupConsumeRetryPolicyPtrInput
 	// The first ID of the resource.
 	ConsumerGroupId pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
-	// Delivery order.
+	// Delivery order. Valid values: `Concurrently`, `Orderly`.
 	DeliveryOrderType pulumi.StringPtrInput
 	// Instance ID.
 	InstanceId pulumi.StringPtrInput
 	// Maximum received message tps.
 	MaxReceiveTps pulumi.IntPtrInput
-	// (Available since v1.247.0) The ID of the region in which the instance resides.
+	// (String, Available since v1.247.0) The ID of the region in which the instance resides.
 	RegionId pulumi.StringPtrInput
 	// Custom remarks.
 	Remark pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -255,7 +255,7 @@ type consumerGroupArgs struct {
 	ConsumeRetryPolicy ConsumerGroupConsumeRetryPolicy `pulumi:"consumeRetryPolicy"`
 	// The first ID of the resource.
 	ConsumerGroupId string `pulumi:"consumerGroupId"`
-	// Delivery order.
+	// Delivery order. Valid values: `Concurrently`, `Orderly`.
 	DeliveryOrderType *string `pulumi:"deliveryOrderType"`
 	// Instance ID.
 	InstanceId string `pulumi:"instanceId"`
@@ -271,7 +271,7 @@ type ConsumerGroupArgs struct {
 	ConsumeRetryPolicy ConsumerGroupConsumeRetryPolicyInput
 	// The first ID of the resource.
 	ConsumerGroupId pulumi.StringInput
-	// Delivery order.
+	// Delivery order. Valid values: `Concurrently`, `Orderly`.
 	DeliveryOrderType pulumi.StringPtrInput
 	// Instance ID.
 	InstanceId pulumi.StringInput
@@ -378,12 +378,12 @@ func (o ConsumerGroupOutput) ConsumerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringOutput { return v.ConsumerGroupId }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o ConsumerGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Delivery order.
+// Delivery order. Valid values: `Concurrently`, `Orderly`.
 func (o ConsumerGroupOutput) DeliveryOrderType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringPtrOutput { return v.DeliveryOrderType }).(pulumi.StringPtrOutput)
 }
@@ -398,7 +398,7 @@ func (o ConsumerGroupOutput) MaxReceiveTps() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.IntPtrOutput { return v.MaxReceiveTps }).(pulumi.IntPtrOutput)
 }
 
-// (Available since v1.247.0) The ID of the region in which the instance resides.
+// (String, Available since v1.247.0) The ID of the region in which the instance resides.
 func (o ConsumerGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -408,7 +408,7 @@ func (o ConsumerGroupOutput) Remark() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringPtrOutput { return v.Remark }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o ConsumerGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConsumerGroup) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

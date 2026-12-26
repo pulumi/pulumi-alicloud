@@ -74,14 +74,53 @@ import (
 //
 // ```
 //
+// Whitelist the whole account by ARN only, or every account with `*`:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/privatelink"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := privatelink.NewVpcEndpointService(ctx, "example", &privatelink.VpcEndpointServiceArgs{
+//				ServiceDescription:   pulumi.String("tfexampleuser"),
+//				ConnectBandwidth:     pulumi.Int(103),
+//				AutoAcceptConnection: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = privatelink.NewVpcEndpointServiceUser(ctx, "example", &privatelink.VpcEndpointServiceUserArgs{
+//				ServiceId: example.ID(),
+//				UserArn:   pulumi.String("*"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
 //
-// Private Link Vpc Endpoint Service User can be imported using the id, which consists of serviceId and user_id, e.g.
+// Private Link Vpc Endpoint Service User can be imported using the id, which consists of serviceId and user_id, or service_id, userId and user_arn, e.g.
 //
 // ```sh
 // $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example <service_id>:<user_id>
+// ```
+//
+// ```sh
+// $ pulumi import alicloud:privatelink/vpcEndpointServiceUser:VpcEndpointServiceUser example <service_id>:<user_id>:<user_arn>
 // ```
 type VpcEndpointServiceUser struct {
 	pulumi.CustomResourceState
@@ -90,9 +129,11 @@ type VpcEndpointServiceUser struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The endpoint service ID.
 	ServiceId pulumi.StringOutput `pulumi:"serviceId"`
-	// The whitelist in the format of ARN.
-	UserArn pulumi.StringPtrOutput `pulumi:"userArn"`
-	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+	// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
+	UserArn pulumi.StringOutput `pulumi:"userArn"`
+	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+	//
+	// > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
 	UserId pulumi.StringOutput `pulumi:"userId"`
 }
 
@@ -105,9 +146,6 @@ func NewVpcEndpointServiceUser(ctx *pulumi.Context,
 
 	if args.ServiceId == nil {
 		return nil, errors.New("invalid value for required argument 'ServiceId'")
-	}
-	if args.UserId == nil {
-		return nil, errors.New("invalid value for required argument 'UserId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource VpcEndpointServiceUser
@@ -136,9 +174,11 @@ type vpcEndpointServiceUserState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The endpoint service ID.
 	ServiceId *string `pulumi:"serviceId"`
-	// The whitelist in the format of ARN.
+	// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
 	UserArn *string `pulumi:"userArn"`
-	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+	//
+	// > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
 	UserId *string `pulumi:"userId"`
 }
 
@@ -147,9 +187,11 @@ type VpcEndpointServiceUserState struct {
 	DryRun pulumi.BoolPtrInput
 	// The endpoint service ID.
 	ServiceId pulumi.StringPtrInput
-	// The whitelist in the format of ARN.
+	// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
 	UserArn pulumi.StringPtrInput
-	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+	//
+	// > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
 	UserId pulumi.StringPtrInput
 }
 
@@ -168,10 +210,12 @@ type vpcEndpointServiceUserArgs struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The endpoint service ID.
 	ServiceId string `pulumi:"serviceId"`
-	// The whitelist in the format of ARN.
+	// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
 	UserArn *string `pulumi:"userArn"`
-	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
-	UserId string `pulumi:"userId"`
+	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+	//
+	// > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
+	UserId *string `pulumi:"userId"`
 }
 
 // The set of arguments for constructing a VpcEndpointServiceUser resource.
@@ -180,10 +224,12 @@ type VpcEndpointServiceUserArgs struct {
 	DryRun pulumi.BoolPtrInput
 	// The endpoint service ID.
 	ServiceId pulumi.StringInput
-	// The whitelist in the format of ARN.
+	// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
 	UserArn pulumi.StringPtrInput
-	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
-	UserId pulumi.StringInput
+	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+	//
+	// > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
+	UserId pulumi.StringPtrInput
 }
 
 func (VpcEndpointServiceUserArgs) ElementType() reflect.Type {
@@ -283,12 +329,14 @@ func (o VpcEndpointServiceUserOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceUser) pulumi.StringOutput { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// The whitelist in the format of ARN.
-func (o VpcEndpointServiceUserOutput) UserArn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *VpcEndpointServiceUser) pulumi.StringPtrOutput { return v.UserArn }).(pulumi.StringPtrOutput)
+// The whitelist in the format of ARN. Use `*` to add every Alibaba Cloud account. You must specify one of `userId` and `userArn`.
+func (o VpcEndpointServiceUserOutput) UserArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceUser) pulumi.StringOutput { return v.UserArn }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+// The ID of the Alibaba Cloud account in the whitelist of the endpoint service. You must specify one of `userId` and `userArn`.
+//
+// > **NOTE:** Account-level ARNs such as `acs:ram:*:<account_id>:*` are normalized by the service into `userId` entries: `userId` is backfilled after creation and the two forms whitelist the same account. Pure ARN entries such as `*` have no `userId`, which stays empty. Changing `userArn` replaces the whitelist entry: the old entry is removed and the new one is added in the same update. Removing `userArn` from the configuration does not remove the member: the attribute is Optional + Computed, so clearing it produces no diff and the entry is kept as-is.
 func (o VpcEndpointServiceUserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceUser) pulumi.StringOutput { return v.UserId }).(pulumi.StringOutput)
 }

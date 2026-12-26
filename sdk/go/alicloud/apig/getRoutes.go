@@ -154,7 +154,16 @@ type GetRoutesArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The name of the route.
 	RouteName *string `pulumi:"routeName"`
-	// The deployment status of the route.
+	// The deployment status of the route. Supported values:
+	// - `Deploying`: Deploying.
+	// - `DeployedWithChanges`: Deployed with changes.
+	// - `Undeploying`: Undeploying.
+	// - `NotDeployed`: Not deployed.
+	// - `Deployed`: Deployed.
+	// - `UndeployFailed`: Undeploy failed.
+	// - `DeployFailed`: Deploy failed.
+	//
+	// > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
 	Status *string `pulumi:"status"`
 }
 
@@ -165,17 +174,17 @@ type GetRoutesResult struct {
 	HttpApiId       string                    `pulumi:"httpApiId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Route IDs.
+	// (List) A list of Route IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Routes.
+	// (List) A list of name of Routes.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of the route.
+	// (String) The name of the route.
 	RouteName *string `pulumi:"routeName"`
-	// A list of Route Entries. Each element contains the following attributes:
+	// A list of Route Entries.
 	Routes []GetRoutesRoute `pulumi:"routes"`
-	// The deployment status of the route.
+	// (String) The deployment status of the route.
 	Status *string `pulumi:"status"`
 }
 
@@ -198,7 +207,16 @@ type GetRoutesOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The name of the route.
 	RouteName pulumi.StringPtrInput `pulumi:"routeName"`
-	// The deployment status of the route.
+	// The deployment status of the route. Supported values:
+	// - `Deploying`: Deploying.
+	// - `DeployedWithChanges`: Deployed with changes.
+	// - `Undeploying`: Undeploying.
+	// - `NotDeployed`: Not deployed.
+	// - `Deployed`: Deployed.
+	// - `UndeployFailed`: Undeploy failed.
+	// - `DeployFailed`: Deploy failed.
+	//
+	// > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -235,7 +253,7 @@ func (o GetRoutesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Route IDs.
+// (List) A list of Route IDs.
 func (o GetRoutesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRoutesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -244,7 +262,7 @@ func (o GetRoutesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRoutesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Routes.
+// (List) A list of name of Routes.
 func (o GetRoutesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRoutesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -253,17 +271,17 @@ func (o GetRoutesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRoutesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of the route.
+// (String) The name of the route.
 func (o GetRoutesResultOutput) RouteName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRoutesResult) *string { return v.RouteName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Route Entries. Each element contains the following attributes:
+// A list of Route Entries.
 func (o GetRoutesResultOutput) Routes() GetRoutesRouteArrayOutput {
 	return o.ApplyT(func(v GetRoutesResult) []GetRoutesRoute { return v.Routes }).(GetRoutesRouteArrayOutput)
 }
 
-// The deployment status of the route.
+// (String) The deployment status of the route.
 func (o GetRoutesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRoutesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

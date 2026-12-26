@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+        /// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+        /// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         [Input("transitRouterRouteTableStatus")]
         public string? TransitRouterRouteTableStatus { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+        /// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+        /// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         [Input("transitRouterRouteTableStatus")]
         public Input<string>? TransitRouterRouteTableStatus { get; set; }
@@ -355,16 +355,16 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Transit Router Route Table names.
+        /// (List) A list of Transit Router Route Table names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the route table.
+        /// (String) The status of the route table.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of Transit Router Route Tables. Each element contains the following attributes:
+        /// A list of Transit Router Route Tables.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterRouteTablesTableResult> Tables;
         public readonly string TransitRouterId;
@@ -372,7 +372,7 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> TransitRouterRouteTableNames;
         public readonly string? TransitRouterRouteTableStatus;
         /// <summary>
-        /// The type of the route table.
+        /// (String) The type of the route table.
         /// </summary>
         public readonly string? TransitRouterRouteTableType;
 

@@ -16,6 +16,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetSecretsResult {
+    private @Nullable String dkmsInstanceId;
     private @Nullable Boolean enableDetails;
     private @Nullable Boolean fetchTags;
     private @Nullable String filters;
@@ -25,29 +26,37 @@ public final class GetSecretsResult {
      */
     private String id;
     /**
-     * @return A list of Kms Secret ids. The value is same as KMS secret_name.
+     * @return (List) A list of Kms Secret ids. The value is same as KMS `secretName`.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of KMS Secret names.
+     * @return (List) A list of KMS Secret names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of KMS Secrets. Each element contains the following attributes:
+     * @return (String, Available since v1.124.0)  The type of the secret.
+     * 
+     */
+    private @Nullable String secretType;
+    /**
+     * @return A list of KMS Secrets.
      * 
      */
     private List<GetSecretsSecret> secrets;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetSecretsResult() {}
+    public Optional<String> dkmsInstanceId() {
+        return Optional.ofNullable(this.dkmsInstanceId);
+    }
     public Optional<Boolean> enableDetails() {
         return Optional.ofNullable(this.enableDetails);
     }
@@ -65,7 +74,7 @@ public final class GetSecretsResult {
         return this.id;
     }
     /**
-     * @return A list of Kms Secret ids. The value is same as KMS secret_name.
+     * @return (List) A list of Kms Secret ids. The value is same as KMS `secretName`.
      * 
      */
     public List<String> ids() {
@@ -75,7 +84,7 @@ public final class GetSecretsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of KMS Secret names.
+     * @return (List) A list of KMS Secret names.
      * 
      */
     public List<String> names() {
@@ -85,14 +94,21 @@ public final class GetSecretsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of KMS Secrets. Each element contains the following attributes:
+     * @return (String, Available since v1.124.0)  The type of the secret.
+     * 
+     */
+    public Optional<String> secretType() {
+        return Optional.ofNullable(this.secretType);
+    }
+    /**
+     * @return A list of KMS Secrets.
      * 
      */
     public List<GetSecretsSecret> secrets() {
         return this.secrets;
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
@@ -108,6 +124,7 @@ public final class GetSecretsResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String dkmsInstanceId;
         private @Nullable Boolean enableDetails;
         private @Nullable Boolean fetchTags;
         private @Nullable String filters;
@@ -116,11 +133,13 @@ public final class GetSecretsResult {
         private @Nullable String nameRegex;
         private List<String> names;
         private @Nullable String outputFile;
+        private @Nullable String secretType;
         private List<GetSecretsSecret> secrets;
         private @Nullable Map<String,String> tags;
         public Builder() {}
         public Builder(GetSecretsResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.dkmsInstanceId = defaults.dkmsInstanceId;
     	      this.enableDetails = defaults.enableDetails;
     	      this.fetchTags = defaults.fetchTags;
     	      this.filters = defaults.filters;
@@ -129,10 +148,17 @@ public final class GetSecretsResult {
     	      this.nameRegex = defaults.nameRegex;
     	      this.names = defaults.names;
     	      this.outputFile = defaults.outputFile;
+    	      this.secretType = defaults.secretType;
     	      this.secrets = defaults.secrets;
     	      this.tags = defaults.tags;
         }
 
+        @CustomType.Setter
+        public Builder dkmsInstanceId(@Nullable String dkmsInstanceId) {
+
+            this.dkmsInstanceId = dkmsInstanceId;
+            return this;
+        }
         @CustomType.Setter
         public Builder enableDetails(@Nullable Boolean enableDetails) {
 
@@ -194,6 +220,12 @@ public final class GetSecretsResult {
             return this;
         }
         @CustomType.Setter
+        public Builder secretType(@Nullable String secretType) {
+
+            this.secretType = secretType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder secrets(List<GetSecretsSecret> secrets) {
             if (secrets == null) {
               throw new MissingRequiredPropertyException("GetSecretsResult", "secrets");
@@ -212,6 +244,7 @@ public final class GetSecretsResult {
         }
         public GetSecretsResult build() {
             final var _resultValue = new GetSecretsResult();
+            _resultValue.dkmsInstanceId = dkmsInstanceId;
             _resultValue.enableDetails = enableDetails;
             _resultValue.fetchTags = fetchTags;
             _resultValue.filters = filters;
@@ -220,6 +253,7 @@ public final class GetSecretsResult {
             _resultValue.nameRegex = nameRegex;
             _resultValue.names = names;
             _resultValue.outputFile = outputFile;
+            _resultValue.secretType = secretType;
             _resultValue.secrets = secrets;
             _resultValue.tags = tags;
             return _resultValue;

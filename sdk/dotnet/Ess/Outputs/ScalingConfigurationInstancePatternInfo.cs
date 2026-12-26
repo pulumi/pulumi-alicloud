@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class ScalingConfigurationInstancePatternInfo
     {
         /// <summary>
-        /// Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+        /// Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
         /// </summary>
         public readonly ImmutableArray<string> Architectures;
         /// <summary>
-        /// Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+        /// Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
         /// </summary>
         public readonly string? BurstablePerformance;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? Cores;
         /// <summary>
-        /// CPU architecture N of the instance types. Valid values: x86,Arm.
+        /// CPU architecture N of the instance types. Valid values: `X86`,`Arm`.
         /// </summary>
         public readonly ImmutableArray<string> CpuArchitectures;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<string> GpuSpecs;
         /// <summary>
-        /// Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+        /// Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
         /// </summary>
         public readonly ImmutableArray<string> InstanceCategories;
         /// <summary>
-        /// The instance family level in instancePatternInfo.
+        /// The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
         /// </summary>
         public readonly string? InstanceFamilyLevel;
         /// <summary>

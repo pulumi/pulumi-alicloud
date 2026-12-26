@@ -67,15 +67,17 @@ import (
 type ClientCertificate struct {
 	pulumi.CustomResourceState
 
-	// ClientCertificate Id
+	// (String) ClientCertificate Id
 	ClientCertId pulumi.StringOutput `pulumi:"clientCertId"`
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Certificate signing request content.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Csr pulumi.StringPtrOutput `pulumi:"csr"`
-	// The private key algorithm type.
+	// The private key algorithm type. Required when `csr` is not provided. Supported values:
+	// - `RSA`: RSA algorithm.
+	// - `ECC`: ECC algorithm.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PkeyType pulumi.StringPtrOutput `pulumi:"pkeyType"`
@@ -125,15 +127,17 @@ func GetClientCertificate(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ClientCertificate resources.
 type clientCertificateState struct {
-	// ClientCertificate Id
+	// (String) ClientCertificate Id
 	ClientCertId *string `pulumi:"clientCertId"`
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime *string `pulumi:"createTime"`
 	// Certificate signing request content.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Csr *string `pulumi:"csr"`
-	// The private key algorithm type.
+	// The private key algorithm type. Required when `csr` is not provided. Supported values:
+	// - `RSA`: RSA algorithm.
+	// - `ECC`: ECC algorithm.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PkeyType *string `pulumi:"pkeyType"`
@@ -148,15 +152,17 @@ type clientCertificateState struct {
 }
 
 type ClientCertificateState struct {
-	// ClientCertificate Id
+	// (String) ClientCertificate Id
 	ClientCertId pulumi.StringPtrInput
-	// The time when the certificate was created.
+	// (String) The time when the certificate was created.
 	CreateTime pulumi.StringPtrInput
 	// Certificate signing request content.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Csr pulumi.StringPtrInput
-	// The private key algorithm type.
+	// The private key algorithm type. Required when `csr` is not provided. Supported values:
+	// - `RSA`: RSA algorithm.
+	// - `ECC`: ECC algorithm.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PkeyType pulumi.StringPtrInput
@@ -185,7 +191,9 @@ type clientCertificateArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Csr *string `pulumi:"csr"`
-	// The private key algorithm type.
+	// The private key algorithm type. Required when `csr` is not provided. Supported values:
+	// - `RSA`: RSA algorithm.
+	// - `ECC`: ECC algorithm.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PkeyType *string `pulumi:"pkeyType"`
@@ -205,7 +213,9 @@ type ClientCertificateArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	Csr pulumi.StringPtrInput
-	// The private key algorithm type.
+	// The private key algorithm type. Required when `csr` is not provided. Supported values:
+	// - `RSA`: RSA algorithm.
+	// - `ECC`: ECC algorithm.
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PkeyType pulumi.StringPtrInput
@@ -306,12 +316,12 @@ func (o ClientCertificateOutput) ToClientCertificateOutputWithContext(ctx contex
 	return o
 }
 
-// ClientCertificate Id
+// (String) ClientCertificate Id
 func (o ClientCertificateOutput) ClientCertId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientCertificate) pulumi.StringOutput { return v.ClientCertId }).(pulumi.StringOutput)
 }
 
-// The time when the certificate was created.
+// (String) The time when the certificate was created.
 func (o ClientCertificateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientCertificate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -323,7 +333,9 @@ func (o ClientCertificateOutput) Csr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClientCertificate) pulumi.StringPtrOutput { return v.Csr }).(pulumi.StringPtrOutput)
 }
 
-// The private key algorithm type.
+// The private key algorithm type. Required when `csr` is not provided. Supported values:
+// - `RSA`: RSA algorithm.
+// - `ECC`: ECC algorithm.
 //
 // > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 func (o ClientCertificateOutput) PkeyType() pulumi.StringPtrOutput {

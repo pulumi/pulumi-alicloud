@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a HBase instance resource supports replica set instances only. The HBase provides stable, reliable, and automatic scalable database services.
  * It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
- * You can see detail product introduction [here](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
+ * You can see detail product introduction in [ApsaraDB for HBase documentation](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
  *
  * > **NOTE:** Available since v1.67.0.
  *
@@ -111,26 +111,26 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly account: pulumi.Output<string | undefined>;
     /**
-     * Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+     * Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
      */
     declare public readonly autoRenew: pulumi.Output<boolean>;
     /**
-     * 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+     * 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
      */
     declare public readonly coldStorageSize: pulumi.Output<number | undefined>;
     /**
-     * User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+     * User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
      * - Custom storage space, value range: [20, 64000].
      * - Cluster [400, 64000], step:40-GB increments.
      * - Single [20-500GB], step:1-GB increments.
      */
     declare public readonly coreDiskSize: pulumi.Output<number | undefined>;
     /**
-     * Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+     * Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
      */
     declare public readonly coreDiskType: pulumi.Output<string | undefined>;
     /**
-     * Default=2, [1-200]. If coreInstanceQuantity > 1, this is cluster's instance. If coreInstanceQuantity = 1, this is a single instance.
+     * Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` > 1, this is cluster's instance. If `coreInstanceQuantity` = 1, this is a single instance.
      */
     declare public readonly coreInstanceQuantity: pulumi.Output<number | undefined>;
     /**
@@ -138,15 +138,15 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly coreInstanceType: pulumi.Output<string>;
     /**
-     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
-     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
      */
     declare public readonly duration: pulumi.Output<number>;
     /**
-     * Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+     * Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
      */
     declare public readonly engine: pulumi.Output<string | undefined>;
     /**
@@ -154,13 +154,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
      */
     declare public readonly immediateDeleteFlag: pulumi.Output<boolean | undefined>;
     /**
      * The white ip list of the cluster.
      */
     declare public readonly ipWhite: pulumi.Output<string>;
+    /**
+     * The ip whitelist. See `ipWhitelist` below.
+     *
+     * > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     */
+    declare public readonly ipWhitelists: pulumi.Output<outputs.hbase.InstanceIpWhitelist[] | undefined>;
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
      */
@@ -170,7 +176,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly maintainStartTime: pulumi.Output<string>;
     /**
-     * Count nodes of the master node.
+     * (Int) Count nodes of the master node.
      */
     declare public /*out*/ readonly masterInstanceQuantity: pulumi.Output<number>;
     /**
@@ -194,9 +200,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly securityGroups: pulumi.Output<string[]>;
     /**
-     * The slb service addresses of the cluster. See `slbConnAddrs` below.
-     *
-     * > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
      */
     declare public /*out*/ readonly slbConnAddrs: pulumi.Output<outputs.hbase.InstanceSlbConnAddr[]>;
     /**
@@ -204,23 +208,23 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+     * (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
      */
     declare public /*out*/ readonly uiProxyConnAddrs: pulumi.Output<outputs.hbase.InstanceUiProxyConnAddr[]>;
     /**
-     * The id of the VPC.
+     * The id of the VPC. If not specified, the VPC ID of the vswitch is used.
      */
-    declare public readonly vpcId: pulumi.Output<string | undefined>;
+    declare public readonly vpcId: pulumi.Output<string>;
     /**
-     * If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+     * If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
      */
     declare public readonly vswitchId: pulumi.Output<string | undefined>;
     /**
-     * The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+     * (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
      */
     declare public /*out*/ readonly zkConnAddrs: pulumi.Output<outputs.hbase.InstanceZkConnAddr[]>;
     /**
-     * The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be "" or consistent.
+     * The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
      */
     declare public readonly zoneId: pulumi.Output<string>;
 
@@ -250,6 +254,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["engineVersion"] = state?.engineVersion;
             resourceInputs["immediateDeleteFlag"] = state?.immediateDeleteFlag;
             resourceInputs["ipWhite"] = state?.ipWhite;
+            resourceInputs["ipWhitelists"] = state?.ipWhitelists;
             resourceInputs["maintainEndTime"] = state?.maintainEndTime;
             resourceInputs["maintainStartTime"] = state?.maintainStartTime;
             resourceInputs["masterInstanceQuantity"] = state?.masterInstanceQuantity;
@@ -289,6 +294,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["engineVersion"] = args?.engineVersion;
             resourceInputs["immediateDeleteFlag"] = args?.immediateDeleteFlag;
             resourceInputs["ipWhite"] = args?.ipWhite;
+            resourceInputs["ipWhitelists"] = args?.ipWhitelists;
             resourceInputs["maintainEndTime"] = args?.maintainEndTime;
             resourceInputs["maintainStartTime"] = args?.maintainStartTime;
             resourceInputs["masterInstanceType"] = args?.masterInstanceType;
@@ -321,26 +327,26 @@ export interface InstanceState {
      */
     account?: pulumi.Input<string | undefined>;
     /**
-     * Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+     * Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+     * 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
      */
     coldStorageSize?: pulumi.Input<number | undefined>;
     /**
-     * User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+     * User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
      * - Custom storage space, value range: [20, 64000].
      * - Cluster [400, 64000], step:40-GB increments.
      * - Single [20-500GB], step:1-GB increments.
      */
     coreDiskSize?: pulumi.Input<number | undefined>;
     /**
-     * Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+     * Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
      */
     coreDiskType?: pulumi.Input<string | undefined>;
     /**
-     * Default=2, [1-200]. If coreInstanceQuantity > 1, this is cluster's instance. If coreInstanceQuantity = 1, this is a single instance.
+     * Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` > 1, this is cluster's instance. If `coreInstanceQuantity` = 1, this is a single instance.
      */
     coreInstanceQuantity?: pulumi.Input<number | undefined>;
     /**
@@ -348,15 +354,15 @@ export interface InstanceState {
      */
     coreInstanceType?: pulumi.Input<string | undefined>;
     /**
-     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
      */
     duration?: pulumi.Input<number | undefined>;
     /**
-     * Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+     * Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -364,13 +370,19 @@ export interface InstanceState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
      */
     immediateDeleteFlag?: pulumi.Input<boolean | undefined>;
     /**
      * The white ip list of the cluster.
      */
     ipWhite?: pulumi.Input<string | undefined>;
+    /**
+     * The ip whitelist. See `ipWhitelist` below.
+     *
+     * > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     */
+    ipWhitelists?: pulumi.Input<pulumi.Input<inputs.hbase.InstanceIpWhitelist>[] | undefined>;
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
      */
@@ -380,7 +392,7 @@ export interface InstanceState {
      */
     maintainStartTime?: pulumi.Input<string | undefined>;
     /**
-     * Count nodes of the master node.
+     * (Int) Count nodes of the master node.
      */
     masterInstanceQuantity?: pulumi.Input<number | undefined>;
     /**
@@ -404,9 +416,7 @@ export interface InstanceState {
      */
     securityGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The slb service addresses of the cluster. See `slbConnAddrs` below.
-     *
-     * > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
      */
     slbConnAddrs?: pulumi.Input<pulumi.Input<inputs.hbase.InstanceSlbConnAddr>[] | undefined>;
     /**
@@ -414,23 +424,23 @@ export interface InstanceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+     * (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
      */
     uiProxyConnAddrs?: pulumi.Input<pulumi.Input<inputs.hbase.InstanceUiProxyConnAddr>[] | undefined>;
     /**
-     * The id of the VPC.
+     * The id of the VPC. If not specified, the VPC ID of the vswitch is used.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+     * If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**
-     * The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+     * (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
      */
     zkConnAddrs?: pulumi.Input<pulumi.Input<inputs.hbase.InstanceZkConnAddr>[] | undefined>;
     /**
-     * The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be "" or consistent.
+     * The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }
@@ -444,26 +454,26 @@ export interface InstanceArgs {
      */
     account?: pulumi.Input<string | undefined>;
     /**
-     * Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+     * Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+     * 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
      */
     coldStorageSize?: pulumi.Input<number | undefined>;
     /**
-     * User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+     * User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
      * - Custom storage space, value range: [20, 64000].
      * - Cluster [400, 64000], step:40-GB increments.
      * - Single [20-500GB], step:1-GB increments.
      */
     coreDiskSize?: pulumi.Input<number | undefined>;
     /**
-     * Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+     * Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
      */
     coreDiskType?: pulumi.Input<string | undefined>;
     /**
-     * Default=2, [1-200]. If coreInstanceQuantity > 1, this is cluster's instance. If coreInstanceQuantity = 1, this is a single instance.
+     * Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` > 1, this is cluster's instance. If `coreInstanceQuantity` = 1, this is a single instance.
      */
     coreInstanceQuantity?: pulumi.Input<number | undefined>;
     /**
@@ -471,15 +481,15 @@ export interface InstanceArgs {
      */
     coreInstanceType: pulumi.Input<string>;
     /**
-     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
      */
     duration?: pulumi.Input<number | undefined>;
     /**
-     * Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+     * Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -487,13 +497,19 @@ export interface InstanceArgs {
      */
     engineVersion: pulumi.Input<string>;
     /**
-     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
      */
     immediateDeleteFlag?: pulumi.Input<boolean | undefined>;
     /**
      * The white ip list of the cluster.
      */
     ipWhite?: pulumi.Input<string | undefined>;
+    /**
+     * The ip whitelist. See `ipWhitelist` below.
+     *
+     * > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     */
+    ipWhitelists?: pulumi.Input<pulumi.Input<inputs.hbase.InstanceIpWhitelist>[] | undefined>;
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
      */
@@ -527,15 +543,15 @@ export interface InstanceArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The id of the VPC.
+     * The id of the VPC. If not specified, the VPC ID of the vswitch is used.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+     * If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**
-     * The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be "" or consistent.
+     * The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }

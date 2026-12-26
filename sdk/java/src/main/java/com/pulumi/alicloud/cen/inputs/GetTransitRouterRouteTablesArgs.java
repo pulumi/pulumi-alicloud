@@ -63,14 +63,14 @@ public final class GetTransitRouterRouteTablesArgs extends com.pulumi.resources.
     }
 
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * @return The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -123,14 +123,14 @@ public final class GetTransitRouterRouteTablesArgs extends com.pulumi.resources.
     }
 
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     @Import(name="transitRouterRouteTableStatus")
     private @Nullable Output<String> transitRouterRouteTableStatus;
 
     /**
-     * @return The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * @return The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     public Optional<Output<String>> transitRouterRouteTableStatus() {
@@ -258,7 +258,7 @@ public final class GetTransitRouterRouteTablesArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+         * @param status The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class GetTransitRouterRouteTablesArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+         * @param status The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class GetTransitRouterRouteTablesArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param transitRouterRouteTableStatus The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+         * @param transitRouterRouteTableStatus The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class GetTransitRouterRouteTablesArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param transitRouterRouteTableStatus The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+         * @param transitRouterRouteTableStatus The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
          * 
          * @return builder
          * 

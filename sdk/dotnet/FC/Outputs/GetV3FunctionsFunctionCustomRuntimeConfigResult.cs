@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionCustomRuntimeConfigResult
     {
         /// <summary>
-        /// Instance startup parameters.
+        /// (List) Instance startup parameters.
         /// </summary>
         public readonly ImmutableArray<string> Args;
         /// <summary>
-        /// Lifecycle Initialization Phase Callback Instructions.
+        /// (List) Lifecycle Initialization Phase Callback Instructions.
         /// </summary>
         public readonly ImmutableArray<string> Commands;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult HealthCheckConfig;
         /// <summary>
-        /// The listening port of the HTTP Server.
+        /// (Int) The listening port of the HTTP Server.
         /// </summary>
         public readonly int Port;
 

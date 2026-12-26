@@ -18,14 +18,14 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
     public static final NetworkArgs Empty = new NetworkArgs();
 
     /**
-     * The CidrBlock of the CCN instance. Defaults to null.
+     * The CidrBlock of the CCN instance. Defaults to `null`.
      * 
      */
     @Import(name="cidrBlock")
     private @Nullable Output<String> cidrBlock;
 
     /**
-     * @return The CidrBlock of the CCN instance. Defaults to null.
+     * @return The CidrBlock of the CCN instance. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> cidrBlock() {
@@ -48,14 +48,14 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
      * 
      */
     @Import(name="isDefault", required=true)
     private Output<Boolean> isDefault;
 
     /**
-     * @return Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+     * @return Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
      * 
      */
     public Output<Boolean> isDefault() {
@@ -77,6 +77,21 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
+    }
+
     private NetworkArgs() {}
 
     private NetworkArgs(NetworkArgs $) {
@@ -84,6 +99,7 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
         this.description = $.description;
         this.isDefault = $.isDefault;
         this.name = $.name;
+        this.resourceGroupId = $.resourceGroupId;
     }
 
     public static Builder builder() {
@@ -105,7 +121,7 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cidrBlock The CidrBlock of the CCN instance. Defaults to null.
+         * @param cidrBlock The CidrBlock of the CCN instance. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -116,7 +132,7 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cidrBlock The CidrBlock of the CCN instance. Defaults to null.
+         * @param cidrBlock The CidrBlock of the CCN instance. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -147,7 +163,7 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isDefault Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+         * @param isDefault Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
          * 
          * @return builder
          * 
@@ -158,7 +174,7 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isDefault Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+         * @param isDefault Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
          * 
          * @return builder
          * 
@@ -186,6 +202,27 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
         }
 
         public NetworkArgs build() {

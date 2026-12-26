@@ -11,10 +11,15 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcEndpointServiceUsersUser {
     /**
-     * @return The ID of the Vpc Endpoint Service User.
+     * @return (String) The ID of the Vpc Endpoint Service User. The value is formulated as `&lt;service_id&gt;:&lt;user_id&gt;` for entries with a `userId`, or `&lt;service_id&gt;::&lt;user_arn&gt;` for pure ARN entries such as `*`.
      * 
      */
     private String id;
+    /**
+     * @return The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+     * 
+     */
+    private String userArn;
     /**
      * @return The Id of Ram User.
      * 
@@ -23,11 +28,18 @@ public final class GetVpcEndpointServiceUsersUser {
 
     private GetVpcEndpointServiceUsersUser() {}
     /**
-     * @return The ID of the Vpc Endpoint Service User.
+     * @return (String) The ID of the Vpc Endpoint Service User. The value is formulated as `&lt;service_id&gt;:&lt;user_id&gt;` for entries with a `userId`, or `&lt;service_id&gt;::&lt;user_arn&gt;` for pure ARN entries such as `*`.
      * 
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return The whitelist in the format of ARN, such as `acs:ram:*:&lt;account_id&gt;:*` or `*`.
+     * 
+     */
+    public String userArn() {
+        return this.userArn;
     }
     /**
      * @return The Id of Ram User.
@@ -47,11 +59,13 @@ public final class GetVpcEndpointServiceUsersUser {
     @CustomType.Builder
     public static final class Builder {
         private String id;
+        private String userArn;
         private String userId;
         public Builder() {}
         public Builder(GetVpcEndpointServiceUsersUser defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.id = defaults.id;
+    	      this.userArn = defaults.userArn;
     	      this.userId = defaults.userId;
         }
 
@@ -61,6 +75,14 @@ public final class GetVpcEndpointServiceUsersUser {
               throw new MissingRequiredPropertyException("GetVpcEndpointServiceUsersUser", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder userArn(String userArn) {
+            if (userArn == null) {
+              throw new MissingRequiredPropertyException("GetVpcEndpointServiceUsersUser", "userArn");
+            }
+            this.userArn = userArn;
             return this;
         }
         @CustomType.Setter
@@ -74,6 +96,7 @@ public final class GetVpcEndpointServiceUsersUser {
         public GetVpcEndpointServiceUsersUser build() {
             final var _resultValue = new GetVpcEndpointServiceUsersUser();
             _resultValue.id = id;
+            _resultValue.userArn = userArn;
             _resultValue.userId = userId;
             return _resultValue;
         }

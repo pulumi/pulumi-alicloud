@@ -33,14 +33,14 @@ public final class PluginArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
      * 
      */
     @Import(name="pluginData", required=true)
     private Output<String> pluginData;
 
     /**
-     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
      * 
      */
     public Output<String> pluginData() {
@@ -170,7 +170,7 @@ public final class PluginArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class PluginArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+         * @param pluginData The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `cors` plugin type, see CORS Plugin Configuration.
          * 
          * @return builder
          * 

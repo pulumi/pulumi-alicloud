@@ -23,14 +23,14 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
     public static final DedicatedHostArgs Empty = new DedicatedHostArgs();
 
     /**
-     * The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+     * The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
      * 
      */
     @Import(name="actionOnMaintenance")
     private @Nullable Output<String> actionOnMaintenance;
 
     /**
-     * @return The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+     * @return The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
      * 
      */
     public Optional<Output<String>> actionOnMaintenance() {
@@ -233,14 +233,14 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * dedicated host network parameters. contains the following attributes:
+     * Dedicated host network parameters. See `networkAttributes` below.
      * 
      */
     @Import(name="networkAttributes")
     private @Nullable Output<List<DedicatedHostNetworkAttributeArgs>> networkAttributes;
 
     /**
-     * @return dedicated host network parameters. contains the following attributes:
+     * @return Dedicated host network parameters. See `networkAttributes` below.
      * 
      */
     public Optional<Output<List<DedicatedHostNetworkAttributeArgs>>> networkAttributes() {
@@ -366,7 +366,7 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param actionOnMaintenance The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+         * @param actionOnMaintenance The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
          * 
          * @return builder
          * 
@@ -377,7 +377,7 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param actionOnMaintenance The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+         * @param actionOnMaintenance The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
          * 
          * @return builder
          * 
@@ -660,7 +660,7 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkAttributes dedicated host network parameters. contains the following attributes:
+         * @param networkAttributes Dedicated host network parameters. See `networkAttributes` below.
          * 
          * @return builder
          * 
@@ -671,7 +671,7 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkAttributes dedicated host network parameters. contains the following attributes:
+         * @param networkAttributes Dedicated host network parameters. See `networkAttributes` below.
          * 
          * @return builder
          * 
@@ -681,7 +681,7 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkAttributes dedicated host network parameters. contains the following attributes:
+         * @param networkAttributes Dedicated host network parameters. See `networkAttributes` below.
          * 
          * @return builder
          * 

@@ -54,7 +54,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The WAF protection scenario to be created.
+     * The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      * 
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      * 
@@ -63,7 +63,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> defenseScene;
 
     /**
-     * @return The WAF protection scenario to be created.
+     * @return The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      * 
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      * 
@@ -88,14 +88,14 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The modification time of the protection rule.
+     * (String) The modification time of the protection rule.
      * 
      */
     @Import(name="gmtModified")
     private @Nullable Output<String> gmtModified;
 
     /**
-     * @return The modification time of the protection rule.
+     * @return (String) The modification time of the protection rule.
      * 
      */
     public Optional<Output<String>> gmtModified() {
@@ -137,14 +137,14 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protection rule ID.
+     * (Int) The protection rule ID.
      * 
      */
     @Import(name="ruleId")
     private @Nullable Output<Integer> ruleId;
 
     /**
-     * @return The protection rule ID.
+     * @return (Int) The protection rule ID.
      * 
      */
     public Optional<Output<Integer>> ruleId() {
@@ -279,7 +279,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defenseScene The WAF protection scenario to be created.
+         * @param defenseScene The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
          * 
          * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
          * 
@@ -292,7 +292,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defenseScene The WAF protection scenario to be created.
+         * @param defenseScene The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
          * 
          * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
          * 
@@ -325,7 +325,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified The modification time of the protection rule.
+         * @param gmtModified (String) The modification time of the protection rule.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified The modification time of the protection rule.
+         * @param gmtModified (String) The modification time of the protection rule.
          * 
          * @return builder
          * 
@@ -392,7 +392,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleId The protection rule ID.
+         * @param ruleId (Int) The protection rule ID.
          * 
          * @return builder
          * 
@@ -403,7 +403,7 @@ public final class DefenseRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleId The protection rule ID.
+         * @param ruleId (Int) The protection rule ID.
          * 
          * @return builder
          * 

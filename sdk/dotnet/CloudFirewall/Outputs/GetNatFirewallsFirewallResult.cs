@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetNatFirewallsFirewallResult
     {
         /// <summary>
-        /// Alibaba Cloud account ID
+        /// (Int) Alibaba Cloud account ID
         /// </summary>
         public readonly int AliUid;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string NatGatewayId;
         /// <summary>
-        /// NAT Gateway name
+        /// (String) NAT Gateway name
         /// </summary>
         public readonly string NatGatewayName;
         /// <summary>
@@ -50,11 +50,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// </summary>
         public readonly string RegionNo;
         /// <summary>
-        /// The status of the resource
+        /// The status of the NAT firewall. Supported values:
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Whether strict mode is enabled1-Enable strict mode0-Disable strict mode
+        /// (Int) Whether strict mode is enabled1-Enable strict mode0-Disable strict mode
         /// </summary>
         public readonly int StrictMode;
         /// <summary>

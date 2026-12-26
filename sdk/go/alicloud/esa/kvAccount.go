@@ -59,7 +59,7 @@ import (
 type KvAccount struct {
 	pulumi.CustomResourceState
 
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -93,12 +93,12 @@ func GetKvAccount(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KvAccount resources.
 type kvAccountState struct {
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
 type KvAccountState struct {
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -206,7 +206,7 @@ func (o KvAccountOutput) ToKvAccountOutputWithContext(ctx context.Context) KvAcc
 	return o
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o KvAccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *KvAccount) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

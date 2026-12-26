@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.DBS
         public Output<string?> BackupRateLimit { get; private set; } = null!;
 
         /// <summary>
-        /// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        /// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         /// </summary>
         [Output("backupRetentionPeriod")]
         public Output<int> BackupRetentionPeriod { get; private set; } = null!;
@@ -470,7 +470,7 @@ namespace Pulumi.AliCloud.DBS
         public Input<string>? BackupRateLimit { get; set; }
 
         /// <summary>
-        /// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        /// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         /// </summary>
         [Input("backupRetentionPeriod")]
         public Input<int>? BackupRetentionPeriod { get; set; }
@@ -716,7 +716,7 @@ namespace Pulumi.AliCloud.DBS
         public Input<string>? BackupRateLimit { get; set; }
 
         /// <summary>
-        /// The retention time of backup data. Valid values: 0 to 1825. Default value: 730 days.
+        /// The retention time of backup data. Valid values: `0` to `1825`. Default value: `730` days.
         /// </summary>
         [Input("backupRetentionPeriod")]
         public Input<int>? BackupRetentionPeriod { get; set; }

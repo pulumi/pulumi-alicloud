@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetDiskTypesTypeResult
     {
         /// <summary>
-        /// The maximum value of the data disk to supported the specific instance type
+        /// (Int) The maximum value of the data disk to supported the specific instance type
         /// </summary>
         public readonly int Max;
         /// <summary>
-        /// The mininum value of the data disk to supported the specific instance type
+        /// (Int) The mininum value of the data disk to supported the specific instance type
         /// </summary>
         public readonly int Min;
         /// <summary>
-        /// The value of the data disk or system disk
+        /// (String) The value of the data disk or system disk
         /// </summary>
         public readonly string Value;
 

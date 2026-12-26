@@ -65,7 +65,7 @@ class GetFoldersResult:
     @pulumi.getter
     def folders(self) -> Sequence['outputs.GetFoldersFolderResult']:
         """
-        A list of Folder. Each element contains the following attributes:
+        A list of Folder.
         """
         return pulumi.get(self, "folders")
 
@@ -91,7 +91,7 @@ class GetFoldersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Folder names.
+        (List) A list of Folder names.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetFoldersResult:
     @pulumi.getter(name="parentFolderId")
     def parent_folder_id(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.114.0) The ID of the parent folder. **Note:** `parent_folder_id` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.114.0) The ID of the parent folder.
         """
         return pulumi.get(self, "parent_folder_id")
 
@@ -165,7 +165,9 @@ def get_folders(enable_details: Optional[_builtins.bool] = None,
     :param Sequence[_builtins.str] ids: A list of Folders IDs.
     :param _builtins.str name_regex: A regex string to filter results by Folder name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str parent_folder_id: The ID of the parent folder. **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
+    :param _builtins.str parent_folder_id: The ID of the parent folder.
+           
+           > **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
     :param _builtins.str query_keyword: The keyword used for the query, such as a folder name. Fuzzy match is supported.
     """
     __args__ = dict()
@@ -222,7 +224,9 @@ def get_folders_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = 
     :param Sequence[_builtins.str] ids: A list of Folders IDs.
     :param _builtins.str name_regex: A regex string to filter results by Folder name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str parent_folder_id: The ID of the parent folder. **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
+    :param _builtins.str parent_folder_id: The ID of the parent folder.
+           
+           > **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
     :param _builtins.str query_keyword: The keyword used for the query, such as a folder name. Fuzzy match is supported.
     """
     __args__ = dict()

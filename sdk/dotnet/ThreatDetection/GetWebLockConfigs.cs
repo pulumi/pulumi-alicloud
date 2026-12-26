@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetWebLockConfigsResult
     {
         /// <summary>
-        /// A list of Web Lock Config Entries. Each element contains the following attributes:
+        /// A list of Web Lock Config Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWebLockConfigsConfigResult> Configs;
         /// <summary>
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Web Lock Config IDs.
+        /// (List) A list of Web Lock Config IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;

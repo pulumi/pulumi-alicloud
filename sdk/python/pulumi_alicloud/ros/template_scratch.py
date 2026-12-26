@@ -33,13 +33,13 @@ class TemplateScratchArgs:
         The set of arguments for constructing a TemplateScratch resource.
 
         :param pulumi.Input[_builtins.str] template_scratch_type: The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
-        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch.
+        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch. The description can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] execution_mode: The execution mode. Valid Values: `Async` or `Sync`.
         :param pulumi.Input[_builtins.str] logical_id_strategy: Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
-        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchPreferenceParameterArgs']]] preference_parameters: Priority parameter. See the following `Block preference_parameters`.
-        :param pulumi.Input['TemplateScratchSourceResourceGroupArgs'] source_resource_group: Source resource grouping. See the following `Block source_resource_group`.
-        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchSourceResourceArgs']]] source_resources: Source resource. See the following `Block source_resources`.
-        :param pulumi.Input['TemplateScratchSourceTagArgs'] source_tag: Source tag. See the following `Block source_tag`.
+        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchPreferenceParameterArgs']]] preference_parameters: Priority parameter. See `preference_parameters` below.
+        :param pulumi.Input['TemplateScratchSourceResourceGroupArgs'] source_resource_group: Source Resource grouping. See `source_resource_group` below.
+        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchSourceResourceArgs']]] source_resources: Source Resource. See `source_resources` below.
+        :param pulumi.Input['TemplateScratchSourceTagArgs'] source_tag: Source tag. See `source_tag` below. Exactly one of `source_resource_group`, `source_tag` and `source_resources` must be specified.
         """
         pulumi.set(__self__, "template_scratch_type", template_scratch_type)
         if description is not None:
@@ -73,7 +73,7 @@ class TemplateScratchArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Description of the Template Scratch.
+        The Description of the Template Scratch. The description can be up to 256 characters in length.
         """
         return pulumi.get(self, "description")
 
@@ -109,7 +109,7 @@ class TemplateScratchArgs:
     @pulumi.getter(name="preferenceParameters")
     def preference_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TemplateScratchPreferenceParameterArgs']]]]:
         """
-        Priority parameter. See the following `Block preference_parameters`.
+        Priority parameter. See `preference_parameters` below.
         """
         return pulumi.get(self, "preference_parameters")
 
@@ -121,7 +121,7 @@ class TemplateScratchArgs:
     @pulumi.getter(name="sourceResourceGroup")
     def source_resource_group(self) -> pulumi.Input[Optional['TemplateScratchSourceResourceGroupArgs']]:
         """
-        Source resource grouping. See the following `Block source_resource_group`.
+        Source Resource grouping. See `source_resource_group` below.
         """
         return pulumi.get(self, "source_resource_group")
 
@@ -133,7 +133,7 @@ class TemplateScratchArgs:
     @pulumi.getter(name="sourceResources")
     def source_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TemplateScratchSourceResourceArgs']]]]:
         """
-        Source resource. See the following `Block source_resources`.
+        Source Resource. See `source_resources` below.
         """
         return pulumi.get(self, "source_resources")
 
@@ -145,7 +145,7 @@ class TemplateScratchArgs:
     @pulumi.getter(name="sourceTag")
     def source_tag(self) -> pulumi.Input[Optional['TemplateScratchSourceTagArgs']]:
         """
-        Source tag. See the following `Block source_tag`.
+        Source tag. See `source_tag` below. Exactly one of `source_resource_group`, `source_tag` and `source_resources` must be specified.
         """
         return pulumi.get(self, "source_tag")
 
@@ -169,14 +169,14 @@ class _TemplateScratchState:
         """
         Input properties used for looking up and filtering TemplateScratch resources.
 
-        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch.
+        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch. The description can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] execution_mode: The execution mode. Valid Values: `Async` or `Sync`.
         :param pulumi.Input[_builtins.str] logical_id_strategy: Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
-        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchPreferenceParameterArgs']]] preference_parameters: Priority parameter. See the following `Block preference_parameters`.
-        :param pulumi.Input['TemplateScratchSourceResourceGroupArgs'] source_resource_group: Source resource grouping. See the following `Block source_resource_group`.
-        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchSourceResourceArgs']]] source_resources: Source resource. See the following `Block source_resources`.
-        :param pulumi.Input['TemplateScratchSourceTagArgs'] source_tag: Source tag. See the following `Block source_tag`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchPreferenceParameterArgs']]] preference_parameters: Priority parameter. See `preference_parameters` below.
+        :param pulumi.Input['TemplateScratchSourceResourceGroupArgs'] source_resource_group: Source Resource grouping. See `source_resource_group` below.
+        :param pulumi.Input[Sequence[pulumi.Input['TemplateScratchSourceResourceArgs']]] source_resources: Source Resource. See `source_resources` below.
+        :param pulumi.Input['TemplateScratchSourceTagArgs'] source_tag: Source tag. See `source_tag` below. Exactly one of `source_resource_group`, `source_tag` and `source_resources` must be specified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] template_scratch_type: The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
         """
         if description is not None:
@@ -202,7 +202,7 @@ class _TemplateScratchState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Description of the Template Scratch.
+        The Description of the Template Scratch. The description can be up to 256 characters in length.
         """
         return pulumi.get(self, "description")
 
@@ -238,7 +238,7 @@ class _TemplateScratchState:
     @pulumi.getter(name="preferenceParameters")
     def preference_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TemplateScratchPreferenceParameterArgs']]]]:
         """
-        Priority parameter. See the following `Block preference_parameters`.
+        Priority parameter. See `preference_parameters` below.
         """
         return pulumi.get(self, "preference_parameters")
 
@@ -250,7 +250,7 @@ class _TemplateScratchState:
     @pulumi.getter(name="sourceResourceGroup")
     def source_resource_group(self) -> pulumi.Input[Optional['TemplateScratchSourceResourceGroupArgs']]:
         """
-        Source resource grouping. See the following `Block source_resource_group`.
+        Source Resource grouping. See `source_resource_group` below.
         """
         return pulumi.get(self, "source_resource_group")
 
@@ -262,7 +262,7 @@ class _TemplateScratchState:
     @pulumi.getter(name="sourceResources")
     def source_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TemplateScratchSourceResourceArgs']]]]:
         """
-        Source resource. See the following `Block source_resources`.
+        Source Resource. See `source_resources` below.
         """
         return pulumi.get(self, "source_resources")
 
@@ -274,7 +274,7 @@ class _TemplateScratchState:
     @pulumi.getter(name="sourceTag")
     def source_tag(self) -> pulumi.Input[Optional['TemplateScratchSourceTagArgs']]:
         """
-        Source tag. See the following `Block source_tag`.
+        Source tag. See `source_tag` below. Exactly one of `source_resource_group`, `source_tag` and `source_resources` must be specified.
         """
         return pulumi.get(self, "source_tag")
 
@@ -286,7 +286,7 @@ class _TemplateScratchState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -364,13 +364,13 @@ class TemplateScratch(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch.
+        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch. The description can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] execution_mode: The execution mode. Valid Values: `Async` or `Sync`.
         :param pulumi.Input[_builtins.str] logical_id_strategy: Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchPreferenceParameterArgs', 'TemplateScratchPreferenceParameterArgsDict', 'outputs.TemplateScratchPreferenceParameter']]]] preference_parameters: Priority parameter. See the following `Block preference_parameters`.
-        :param pulumi.Input[Union['TemplateScratchSourceResourceGroupArgs', 'TemplateScratchSourceResourceGroupArgsDict', 'outputs.TemplateScratchSourceResourceGroup']] source_resource_group: Source resource grouping. See the following `Block source_resource_group`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchSourceResourceArgs', 'TemplateScratchSourceResourceArgsDict', 'outputs.TemplateScratchSourceResource']]]] source_resources: Source resource. See the following `Block source_resources`.
-        :param pulumi.Input[Union['TemplateScratchSourceTagArgs', 'TemplateScratchSourceTagArgsDict', 'outputs.TemplateScratchSourceTag']] source_tag: Source tag. See the following `Block source_tag`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchPreferenceParameterArgs', 'TemplateScratchPreferenceParameterArgsDict', 'outputs.TemplateScratchPreferenceParameter']]]] preference_parameters: Priority parameter. See `preference_parameters` below.
+        :param pulumi.Input[Union['TemplateScratchSourceResourceGroupArgs', 'TemplateScratchSourceResourceGroupArgsDict', 'outputs.TemplateScratchSourceResourceGroup']] source_resource_group: Source Resource grouping. See `source_resource_group` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchSourceResourceArgs', 'TemplateScratchSourceResourceArgsDict', 'outputs.TemplateScratchSourceResource']]]] source_resources: Source Resource. See `source_resources` below.
+        :param pulumi.Input[Union['TemplateScratchSourceTagArgs', 'TemplateScratchSourceTagArgsDict', 'outputs.TemplateScratchSourceTag']] source_tag: Source tag. See `source_tag` below. Exactly one of `source_resource_group`, `source_tag` and `source_resources` must be specified.
         :param pulumi.Input[_builtins.str] template_scratch_type: The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
         """
         ...
@@ -488,14 +488,14 @@ class TemplateScratch(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch.
+        :param pulumi.Input[_builtins.str] description: The Description of the Template Scratch. The description can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] execution_mode: The execution mode. Valid Values: `Async` or `Sync`.
         :param pulumi.Input[_builtins.str] logical_id_strategy: Logical ID generation strategy. Valid Values: `LongTypePrefixAndIndexSuffix`, `LongTypePrefixAndHashSuffix` and `ShortTypePrefixAndHashSuffix`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchPreferenceParameterArgs', 'TemplateScratchPreferenceParameterArgsDict', 'outputs.TemplateScratchPreferenceParameter']]]] preference_parameters: Priority parameter. See the following `Block preference_parameters`.
-        :param pulumi.Input[Union['TemplateScratchSourceResourceGroupArgs', 'TemplateScratchSourceResourceGroupArgsDict', 'outputs.TemplateScratchSourceResourceGroup']] source_resource_group: Source resource grouping. See the following `Block source_resource_group`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchSourceResourceArgs', 'TemplateScratchSourceResourceArgsDict', 'outputs.TemplateScratchSourceResource']]]] source_resources: Source resource. See the following `Block source_resources`.
-        :param pulumi.Input[Union['TemplateScratchSourceTagArgs', 'TemplateScratchSourceTagArgsDict', 'outputs.TemplateScratchSourceTag']] source_tag: Source tag. See the following `Block source_tag`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchPreferenceParameterArgs', 'TemplateScratchPreferenceParameterArgsDict', 'outputs.TemplateScratchPreferenceParameter']]]] preference_parameters: Priority parameter. See `preference_parameters` below.
+        :param pulumi.Input[Union['TemplateScratchSourceResourceGroupArgs', 'TemplateScratchSourceResourceGroupArgsDict', 'outputs.TemplateScratchSourceResourceGroup']] source_resource_group: Source Resource grouping. See `source_resource_group` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TemplateScratchSourceResourceArgs', 'TemplateScratchSourceResourceArgsDict', 'outputs.TemplateScratchSourceResource']]]] source_resources: Source Resource. See `source_resources` below.
+        :param pulumi.Input[Union['TemplateScratchSourceTagArgs', 'TemplateScratchSourceTagArgsDict', 'outputs.TemplateScratchSourceTag']] source_tag: Source tag. See `source_tag` below. Exactly one of `source_resource_group`, `source_tag` and `source_resources` must be specified.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] template_scratch_type: The type of the Template scan. Valid Values: `ResourceImport` or `ArchitectureReplication`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -541,7 +541,7 @@ class TemplateScratch(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Description of the Template Scratch.
+        The Description of the Template Scratch. The description can be up to 256 characters in length.
         """
         return pulumi.get(self, "description")
 
@@ -565,7 +565,7 @@ class TemplateScratch(pulumi.CustomResource):
     @pulumi.getter(name="preferenceParameters")
     def preference_parameters(self) -> pulumi.Output[Sequence['outputs.TemplateScratchPreferenceParameter']]:
         """
-        Priority parameter. See the following `Block preference_parameters`.
+        Priority parameter. See `preference_parameters` below.
         """
         return pulumi.get(self, "preference_parameters")
 
@@ -573,7 +573,7 @@ class TemplateScratch(pulumi.CustomResource):
     @pulumi.getter(name="sourceResourceGroup")
     def source_resource_group(self) -> pulumi.Output[Optional['outputs.TemplateScratchSourceResourceGroup']]:
         """
-        Source resource grouping. See the following `Block source_resource_group`.
+        Source Resource grouping. See `source_resource_group` below.
         """
         return pulumi.get(self, "source_resource_group")
 
@@ -581,7 +581,7 @@ class TemplateScratch(pulumi.CustomResource):
     @pulumi.getter(name="sourceResources")
     def source_resources(self) -> pulumi.Output[Optional[Sequence['outputs.TemplateScratchSourceResource']]]:
         """
-        Source resource. See the following `Block source_resources`.
+        Source Resource. See `source_resources` below.
         """
         return pulumi.get(self, "source_resources")
 
@@ -589,7 +589,7 @@ class TemplateScratch(pulumi.CustomResource):
     @pulumi.getter(name="sourceTag")
     def source_tag(self) -> pulumi.Output[Optional['outputs.TemplateScratchSourceTag']]:
         """
-        Source tag. See the following `Block source_tag`.
+        Source tag. See `source_tag` below. Exactly one of `source_resource_group`, `source_tag` and `source_resources` must be specified.
         """
         return pulumi.get(self, "source_tag")
 
@@ -597,7 +597,7 @@ class TemplateScratch(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

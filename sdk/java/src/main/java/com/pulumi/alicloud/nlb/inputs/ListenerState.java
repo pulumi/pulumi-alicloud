@@ -282,7 +282,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+     * (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
      * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
      * 
      */
@@ -290,7 +290,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+     * @return (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
      * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
      * 
      */
@@ -821,7 +821,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+         * @param regionId (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
          * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
          * 
          * @return builder
@@ -833,7 +833,7 @@ public final class ListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+         * @param regionId (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
          * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
          * 
          * @return builder

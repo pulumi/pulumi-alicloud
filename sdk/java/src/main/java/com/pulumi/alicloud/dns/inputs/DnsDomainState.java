@@ -17,22 +17,30 @@ public final class DnsDomainState extends com.pulumi.resources.ResourceArgs {
 
     public static final DnsDomainState Empty = new DnsDomainState();
 
+    /**
+     * (Set) A list of the dns servers.
+     * 
+     */
     @Import(name="dnsServers")
     private @Nullable Output<List<String>> dnsServers;
 
+    /**
+     * @return (Set) A list of the dns servers.
+     * 
+     */
     public Optional<Output<List<String>>> dnsServers() {
         return Optional.ofNullable(this.dnsServers);
     }
 
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Import(name="domainId")
     private @Nullable Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Optional<Output<String>> domainId() {
@@ -69,9 +77,17 @@ public final class DnsDomainState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.groupId);
     }
 
+    /**
+     * (String) The group name of the domain.
+     * 
+     */
     @Import(name="groupName")
     private @Nullable Output<String> groupName;
 
+    /**
+     * @return (String) The group name of the domain.
+     * 
+     */
     public Optional<Output<String>> groupName() {
         return Optional.ofNullable(this.groupName);
     }
@@ -91,9 +107,17 @@ public final class DnsDomainState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.lang);
     }
 
+    /**
+     * (String) The punycode of the domain.
+     * 
+     */
     @Import(name="punyCode")
     private @Nullable Output<String> punyCode;
 
+    /**
+     * @return (String) The punycode of the domain.
+     * 
+     */
     public Optional<Output<String>> punyCode() {
         return Optional.ofNullable(this.punyCode);
     }
@@ -180,21 +204,39 @@ public final class DnsDomainState extends com.pulumi.resources.ResourceArgs {
             $ = new DnsDomainState(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param dnsServers (Set) A list of the dns servers.
+         * 
+         * @return builder
+         * 
+         */
         public Builder dnsServers(@Nullable Output<List<String>> dnsServers) {
             $.dnsServers = dnsServers;
             return this;
         }
 
+        /**
+         * @param dnsServers (Set) A list of the dns servers.
+         * 
+         * @return builder
+         * 
+         */
         public Builder dnsServers(List<String> dnsServers) {
             return dnsServers(Output.of(dnsServers));
         }
 
+        /**
+         * @param dnsServers (Set) A list of the dns servers.
+         * 
+         * @return builder
+         * 
+         */
         public Builder dnsServers(String... dnsServers) {
             return dnsServers(List.of(dnsServers));
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 
@@ -205,7 +247,7 @@ public final class DnsDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainId The domain ID.
+         * @param domainId (String) The domain ID.
          * 
          * @return builder
          * 
@@ -256,11 +298,23 @@ public final class DnsDomainState extends com.pulumi.resources.ResourceArgs {
             return groupId(Output.of(groupId));
         }
 
+        /**
+         * @param groupName (String) The group name of the domain.
+         * 
+         * @return builder
+         * 
+         */
         public Builder groupName(@Nullable Output<String> groupName) {
             $.groupName = groupName;
             return this;
         }
 
+        /**
+         * @param groupName (String) The group name of the domain.
+         * 
+         * @return builder
+         * 
+         */
         public Builder groupName(String groupName) {
             return groupName(Output.of(groupName));
         }
@@ -286,11 +340,23 @@ public final class DnsDomainState extends com.pulumi.resources.ResourceArgs {
             return lang(Output.of(lang));
         }
 
+        /**
+         * @param punyCode (String) The punycode of the domain.
+         * 
+         * @return builder
+         * 
+         */
         public Builder punyCode(@Nullable Output<String> punyCode) {
             $.punyCode = punyCode;
             return this;
         }
 
+        /**
+         * @param punyCode (String) The punycode of the domain.
+         * 
+         * @return builder
+         * 
+         */
         public Builder punyCode(String punyCode) {
             return punyCode(Output.of(punyCode));
         }

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceMeshLoadBalancer {
     /**
-     * @return The Instance ID of APIServer Load Balancer
+     * @return (String) The Instance ID of APIServer Load Balancer
      * 
      */
     private @Nullable String apiServerLoadbalancerId;
@@ -23,7 +23,9 @@ public final class ServiceMeshLoadBalancer {
      */
     private @Nullable Boolean apiServerPublicEip;
     /**
-     * @return Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+     * @return Indicates whether to use the IP address of a public network exposure Istio Pilot.
+     * 
+     * &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
      * 
      */
     private @Nullable Boolean pilotPublicEip;
@@ -33,14 +35,14 @@ public final class ServiceMeshLoadBalancer {
      */
     private @Nullable String pilotPublicEipId;
     /**
-     * @return The Instance ID of Pilot Load Balancer
+     * @return (String) The Instance ID of Pilot Load Balancer
      * 
      */
     private @Nullable String pilotPublicLoadbalancerId;
 
     private ServiceMeshLoadBalancer() {}
     /**
-     * @return The Instance ID of APIServer Load Balancer
+     * @return (String) The Instance ID of APIServer Load Balancer
      * 
      */
     public Optional<String> apiServerLoadbalancerId() {
@@ -54,7 +56,9 @@ public final class ServiceMeshLoadBalancer {
         return Optional.ofNullable(this.apiServerPublicEip);
     }
     /**
-     * @return Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+     * @return Indicates whether to use the IP address of a public network exposure Istio Pilot.
+     * 
+     * &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
      * 
      */
     public Optional<Boolean> pilotPublicEip() {
@@ -68,7 +72,7 @@ public final class ServiceMeshLoadBalancer {
         return Optional.ofNullable(this.pilotPublicEipId);
     }
     /**
-     * @return The Instance ID of Pilot Load Balancer
+     * @return (String) The Instance ID of Pilot Load Balancer
      * 
      */
     public Optional<String> pilotPublicLoadbalancerId() {

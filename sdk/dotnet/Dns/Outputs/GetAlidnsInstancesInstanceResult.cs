@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Dns.Outputs
     public sealed class GetAlidnsInstancesInstanceResult
     {
         /// <summary>
-        /// DNS security level.
+        /// (String) DNS security level.
         /// </summary>
         public readonly string DnsSecurity;
         /// <summary>
-        /// (Available in 1.124.1+) The domain name.
+        /// (String, Available in 1.124.1+) The domain name.
         /// </summary>
         public readonly string Domain;
         /// <summary>
-        /// Number of domain names bound.
+        /// (String) Number of domain names bound.
         /// </summary>
         public readonly string DomainNumbers;
         /// <summary>
-        /// Id of the instance.
+        /// (String) Id of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Id of the instance resource.
+        /// (String) Id of the instance resource.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// (Available in 1.124.1+) The payment type of alidns instance.
+        /// (String, Available in 1.124.1+) The payment type of alidns instance.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Paid package version.
+        /// (String) Paid package version.
         /// </summary>
         public readonly string VersionCode;
         /// <summary>
-        /// Paid package version name.
+        /// (String) Paid package version name.
         /// </summary>
         public readonly string VersionName;
 

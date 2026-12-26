@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetGroupMetricRulesRule {
     /**
-     * @return Alarm contact group.
+     * @return (String) Alarm contact group.
      * 
      */
     private String contactGroups;
@@ -25,17 +25,17 @@ public final class GetGroupMetricRulesRule {
      */
     private String dimensions;
     /**
-     * @return The time period during which the alert rule is effective.
+     * @return (String) The time period during which the alert rule is effective.
      * 
      */
     private String effectiveInterval;
     /**
-     * @return The subject of the alert notification email.
+     * @return (String) The subject of the alert notification email.
      * 
      */
     private String emailSubject;
     /**
-     * @return Indicates whether the alert rule is enabled.
+     * @return EnableState.
      * 
      */
     private Boolean enableState;
@@ -55,7 +55,7 @@ public final class GetGroupMetricRulesRule {
      */
     private String groupMetricRuleName;
     /**
-     * @return The ID of the Group Metric Rule.
+     * @return (String) The ID of the Group Metric Rule.
      * 
      */
     private String id;
@@ -70,49 +70,49 @@ public final class GetGroupMetricRulesRule {
      */
     private String namespace;
     /**
-     * @return The time period during which the alert rule is ineffective.
+     * @return (String) The time period during which the alert rule is ineffective.
      * 
      */
     private String noEffectiveInterval;
     /**
-     * @return The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * @return (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
      * 
      */
     private Integer period;
     /**
-     * @return The resources that are associated with the alert rule.
+     * @return (String) The resources that are associated with the alert rule.
      * 
      */
     private String resources;
     /**
-     * @return The ID of the alert rule.
+     * @return (String) The ID of the alert rule.
      * 
      */
     private String ruleId;
     /**
-     * @return The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+     * @return (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
      * 
      */
     private Integer silenceTime;
     /**
-     * @return The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+     * @return (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
      * 
      */
     private String sourceType;
     /**
-     * @return The status of Group Metric Rule..
+     * @return The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
      * 
      */
     private String status;
     /**
-     * @return The callback URL.
+     * @return (String) The callback URL.
      * 
      */
     private String webhook;
 
     private GetGroupMetricRulesRule() {}
     /**
-     * @return Alarm contact group.
+     * @return (String) Alarm contact group.
      * 
      */
     public String contactGroups() {
@@ -126,21 +126,21 @@ public final class GetGroupMetricRulesRule {
         return this.dimensions;
     }
     /**
-     * @return The time period during which the alert rule is effective.
+     * @return (String) The time period during which the alert rule is effective.
      * 
      */
     public String effectiveInterval() {
         return this.effectiveInterval;
     }
     /**
-     * @return The subject of the alert notification email.
+     * @return (String) The subject of the alert notification email.
      * 
      */
     public String emailSubject() {
         return this.emailSubject;
     }
     /**
-     * @return Indicates whether the alert rule is enabled.
+     * @return EnableState.
      * 
      */
     public Boolean enableState() {
@@ -168,7 +168,7 @@ public final class GetGroupMetricRulesRule {
         return this.groupMetricRuleName;
     }
     /**
-     * @return The ID of the Group Metric Rule.
+     * @return (String) The ID of the Group Metric Rule.
      * 
      */
     public String id() {
@@ -189,56 +189,56 @@ public final class GetGroupMetricRulesRule {
         return this.namespace;
     }
     /**
-     * @return The time period during which the alert rule is ineffective.
+     * @return (String) The time period during which the alert rule is ineffective.
      * 
      */
     public String noEffectiveInterval() {
         return this.noEffectiveInterval;
     }
     /**
-     * @return The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * @return (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
      * 
      */
     public Integer period() {
         return this.period;
     }
     /**
-     * @return The resources that are associated with the alert rule.
+     * @return (String) The resources that are associated with the alert rule.
      * 
      */
     public String resources() {
         return this.resources;
     }
     /**
-     * @return The ID of the alert rule.
+     * @return (String) The ID of the alert rule.
      * 
      */
     public String ruleId() {
         return this.ruleId;
     }
     /**
-     * @return The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+     * @return (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
      * 
      */
     public Integer silenceTime() {
         return this.silenceTime;
     }
     /**
-     * @return The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+     * @return (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return The status of Group Metric Rule..
+     * @return The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The callback URL.
+     * @return (String) The callback URL.
      * 
      */
     public String webhook() {

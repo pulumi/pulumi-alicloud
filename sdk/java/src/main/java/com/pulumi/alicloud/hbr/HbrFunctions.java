@@ -24,6 +24,10 @@ import com.pulumi.alicloud.hbr.inputs.GetOtsBackupPlansArgs;
 import com.pulumi.alicloud.hbr.inputs.GetOtsBackupPlansPlainArgs;
 import com.pulumi.alicloud.hbr.inputs.GetOtsSnapshotsArgs;
 import com.pulumi.alicloud.hbr.inputs.GetOtsSnapshotsPlainArgs;
+import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsPlainArgs;
+import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesPlainArgs;
 import com.pulumi.alicloud.hbr.inputs.GetReplicationVaultRegionsArgs;
 import com.pulumi.alicloud.hbr.inputs.GetReplicationVaultRegionsPlainArgs;
 import com.pulumi.alicloud.hbr.inputs.GetRestoreJobsArgs;
@@ -48,6 +52,8 @@ import com.pulumi.alicloud.hbr.outputs.GetNasBackupPlansResult;
 import com.pulumi.alicloud.hbr.outputs.GetOssBackupPlansResult;
 import com.pulumi.alicloud.hbr.outputs.GetOtsBackupPlansResult;
 import com.pulumi.alicloud.hbr.outputs.GetOtsSnapshotsResult;
+import com.pulumi.alicloud.hbr.outputs.GetProtectedResourceSnapshotsResult;
+import com.pulumi.alicloud.hbr.outputs.GetProtectedResourcesResult;
 import com.pulumi.alicloud.hbr.outputs.GetReplicationVaultRegionsResult;
 import com.pulumi.alicloud.hbr.outputs.GetRestoreJobsResult;
 import com.pulumi.alicloud.hbr.outputs.GetServerBackupPlansResult;
@@ -66,7 +72,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Backup Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.138.0+.
+     * &gt; **NOTE:** Available since v1.138.0.
      * 
      * ## Example Usage
      * 
@@ -157,7 +163,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Backup Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.138.0+.
+     * &gt; **NOTE:** Available since v1.138.0.
      * 
      * ## Example Usage
      * 
@@ -248,7 +254,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Backup Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.138.0+.
+     * &gt; **NOTE:** Available since v1.138.0.
      * 
      * ## Example Usage
      * 
@@ -339,7 +345,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Backup Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.138.0+.
+     * &gt; **NOTE:** Available since v1.138.0.
      * 
      * ## Example Usage
      * 
@@ -430,7 +436,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Backup Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.138.0+.
+     * &gt; **NOTE:** Available since v1.138.0.
      * 
      * ## Example Usage
      * 
@@ -521,7 +527,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ecs File Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -574,7 +580,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ecs File Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -627,7 +633,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ecs File Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -680,7 +686,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ecs File Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -733,7 +739,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ecs File Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -786,7 +792,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ecs File Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -839,7 +845,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ecs File Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -892,7 +898,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr EcsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -937,7 +943,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr EcsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -982,7 +988,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr EcsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1027,7 +1033,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr EcsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1072,7 +1078,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr EcsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1117,7 +1123,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr EcsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1162,7 +1168,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr EcsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -1207,7 +1213,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.198.0+
+     * &gt; **NOTE:** Available since v1.198.0.
      * 
      * ## Example Usage
      * 
@@ -1253,7 +1259,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.198.0+
+     * &gt; **NOTE:** Available since v1.198.0.
      * 
      * ## Example Usage
      * 
@@ -1299,7 +1305,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.198.0+
+     * &gt; **NOTE:** Available since v1.198.0.
      * 
      * ## Example Usage
      * 
@@ -1345,7 +1351,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.198.0+
+     * &gt; **NOTE:** Available since v1.198.0.
      * 
      * ## Example Usage
      * 
@@ -1391,7 +1397,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in 1.198.0+
+     * &gt; **NOTE:** Available since v1.198.0.
      * 
      * ## Example Usage
      * 
@@ -1437,7 +1443,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0.
      * 
      * ## Example Usage
      * 
@@ -1485,7 +1491,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0.
      * 
      * ## Example Usage
      * 
@@ -1533,7 +1539,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0.
      * 
      * ## Example Usage
      * 
@@ -1581,7 +1587,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0.
      * 
      * ## Example Usage
      * 
@@ -1629,7 +1635,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.179.0+.
+     * &gt; **NOTE:** Available since v1.179.0.
      * 
      * ## Example Usage
      * 
@@ -1677,7 +1683,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.178.0+.
+     * &gt; **NOTE:** Available since v1.178.0.
      * 
      * ## Example Usage
      * 
@@ -1722,7 +1728,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.178.0+.
+     * &gt; **NOTE:** Available since v1.178.0.
      * 
      * ## Example Usage
      * 
@@ -1767,7 +1773,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.178.0+.
+     * &gt; **NOTE:** Available since v1.178.0.
      * 
      * ## Example Usage
      * 
@@ -1812,7 +1818,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.178.0+.
+     * &gt; **NOTE:** Available since v1.178.0.
      * 
      * ## Example Usage
      * 
@@ -1857,7 +1863,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.178.0+.
+     * &gt; **NOTE:** Available since v1.178.0.
      * 
      * ## Example Usage
      * 
@@ -1902,7 +1908,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.178.0+.
+     * &gt; **NOTE:** Available since v1.178.0.
      * 
      * ## Example Usage
      * 
@@ -1947,7 +1953,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Hana Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.178.0+.
+     * &gt; **NOTE:** Available since v1.178.0.
      * 
      * ## Example Usage
      * 
@@ -1992,7 +1998,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr NasBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -2037,7 +2043,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr NasBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -2082,7 +2088,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr NasBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -2127,7 +2133,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr NasBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -2172,7 +2178,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr NasBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -2217,7 +2223,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr NasBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -2262,7 +2268,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr NasBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.132.0+.
+     * &gt; **NOTE:** Available since v1.132.0.
      * 
      * ## Example Usage
      * 
@@ -2307,7 +2313,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OssBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -2352,7 +2358,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OssBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -2397,7 +2403,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OssBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -2442,7 +2448,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OssBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -2487,7 +2493,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OssBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -2532,7 +2538,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OssBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -2577,7 +2583,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OssBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -2622,7 +2628,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OtsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -2667,7 +2673,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OtsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -2712,7 +2718,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OtsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -2757,7 +2763,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OtsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -2802,7 +2808,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OtsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -2847,7 +2853,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OtsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -2892,7 +2898,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr OtsBackupPlans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.163.0+.
+     * &gt; **NOTE:** Available since v1.163.0.
      * 
      * ## Example Usage
      * 
@@ -2937,7 +2943,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ots Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.164.0+.
+     * &gt; **NOTE:** Available since v1.164.0.
      * 
      * ## Example Usage
      * 
@@ -2980,7 +2986,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ots Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.164.0+.
+     * &gt; **NOTE:** Available since v1.164.0.
      * 
      * ## Example Usage
      * 
@@ -3023,7 +3029,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ots Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.164.0+.
+     * &gt; **NOTE:** Available since v1.164.0.
      * 
      * ## Example Usage
      * 
@@ -3066,7 +3072,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ots Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.164.0+.
+     * &gt; **NOTE:** Available since v1.164.0.
      * 
      * ## Example Usage
      * 
@@ -3109,7 +3115,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ots Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.164.0+.
+     * &gt; **NOTE:** Available since v1.164.0.
      * 
      * ## Example Usage
      * 
@@ -3152,7 +3158,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ots Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.164.0+.
+     * &gt; **NOTE:** Available since v1.164.0.
      * 
      * ## Example Usage
      * 
@@ -3195,7 +3201,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Ots Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.164.0+.
+     * &gt; **NOTE:** Available since v1.164.0.
      * 
      * ## Example Usage
      * 
@@ -3236,9 +3242,1004 @@ public final class HbrFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:hbr/getOtsSnapshots:getOtsSnapshots", TypeShape.of(GetOtsSnapshotsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides the backup snapshots of an HBR protected resource.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The `protectedResourceId` can be obtained from the `alicloud.hbr.getProtectedResources` data source.
+     * 
+     * Filter by Snapshot IDs
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var snapshotIds = config.requireObject("snapshotIds", com.pulumi.core.TypeShape.list(String.class));
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .ids(snapshotIds)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProtectedResourceSnapshotsResult> getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs args) {
+        return getProtectedResourceSnapshots(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the backup snapshots of an HBR protected resource.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The `protectedResourceId` can be obtained from the `alicloud.hbr.getProtectedResources` data source.
+     * 
+     * Filter by Snapshot IDs
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var snapshotIds = config.requireObject("snapshotIds", com.pulumi.core.TypeShape.list(String.class));
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .ids(snapshotIds)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetProtectedResourceSnapshotsResult> getProtectedResourceSnapshotsPlain(GetProtectedResourceSnapshotsPlainArgs args) {
+        return getProtectedResourceSnapshotsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the backup snapshots of an HBR protected resource.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The `protectedResourceId` can be obtained from the `alicloud.hbr.getProtectedResources` data source.
+     * 
+     * Filter by Snapshot IDs
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var snapshotIds = config.requireObject("snapshotIds", com.pulumi.core.TypeShape.list(String.class));
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .ids(snapshotIds)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProtectedResourceSnapshotsResult> getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:hbr/getProtectedResourceSnapshots:getProtectedResourceSnapshots", TypeShape.of(GetProtectedResourceSnapshotsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the backup snapshots of an HBR protected resource.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The `protectedResourceId` can be obtained from the `alicloud.hbr.getProtectedResources` data source.
+     * 
+     * Filter by Snapshot IDs
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var snapshotIds = config.requireObject("snapshotIds", com.pulumi.core.TypeShape.list(String.class));
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .ids(snapshotIds)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProtectedResourceSnapshotsResult> getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:hbr/getProtectedResourceSnapshots:getProtectedResourceSnapshots", TypeShape.of(GetProtectedResourceSnapshotsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the backup snapshots of an HBR protected resource.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The `protectedResourceId` can be obtained from the `alicloud.hbr.getProtectedResources` data source.
+     * 
+     * Filter by Snapshot IDs
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourceSnapshotsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var protectedResourceId = config.require("protectedResourceId");
+     *         final var snapshotIds = config.requireObject("snapshotIds", com.pulumi.core.TypeShape.list(String.class));
+     *         final var default = HbrFunctions.getProtectedResourceSnapshots(GetProtectedResourceSnapshotsArgs.builder()
+     *             .sourceType("CPFS")
+     *             .protectedResourceId(protectedResourceId)
+     *             .ids(snapshotIds)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetProtectedResourceSnapshotsResult> getProtectedResourceSnapshotsPlain(GetProtectedResourceSnapshotsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:hbr/getProtectedResourceSnapshots:getProtectedResourceSnapshots", TypeShape.of(GetProtectedResourceSnapshotsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the HBR protected resources of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by Snapshot Presence
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .hasSnapshot(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To filter by a specific file system, set `resourceId` to the CPFS file system ID.
+     * 
+     */
+    public static Output<GetProtectedResourcesResult> getProtectedResources() {
+        return getProtectedResources(GetProtectedResourcesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the HBR protected resources of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by Snapshot Presence
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .hasSnapshot(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To filter by a specific file system, set `resourceId` to the CPFS file system ID.
+     * 
+     */
+    public static CompletableFuture<GetProtectedResourcesResult> getProtectedResourcesPlain() {
+        return getProtectedResourcesPlain(GetProtectedResourcesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the HBR protected resources of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by Snapshot Presence
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .hasSnapshot(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To filter by a specific file system, set `resourceId` to the CPFS file system ID.
+     * 
+     */
+    public static Output<GetProtectedResourcesResult> getProtectedResources(GetProtectedResourcesArgs args) {
+        return getProtectedResources(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the HBR protected resources of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by Snapshot Presence
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .hasSnapshot(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To filter by a specific file system, set `resourceId` to the CPFS file system ID.
+     * 
+     */
+    public static CompletableFuture<GetProtectedResourcesResult> getProtectedResourcesPlain(GetProtectedResourcesPlainArgs args) {
+        return getProtectedResourcesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the HBR protected resources of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by Snapshot Presence
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .hasSnapshot(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To filter by a specific file system, set `resourceId` to the CPFS file system ID.
+     * 
+     */
+    public static Output<GetProtectedResourcesResult> getProtectedResources(GetProtectedResourcesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:hbr/getProtectedResources:getProtectedResources", TypeShape.of(GetProtectedResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the HBR protected resources of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by Snapshot Presence
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .hasSnapshot(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To filter by a specific file system, set `resourceId` to the CPFS file system ID.
+     * 
+     */
+    public static Output<GetProtectedResourcesResult> getProtectedResources(GetProtectedResourcesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:hbr/getProtectedResources:getProtectedResources", TypeShape.of(GetProtectedResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the HBR protected resources of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by Snapshot Presence
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.hbr.HbrFunctions;
+     * import com.pulumi.alicloud.hbr.inputs.GetProtectedResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = HbrFunctions.getProtectedResources(GetProtectedResourcesArgs.builder()
+     *             .sourceType("CPFS")
+     *             .hasSnapshot(true)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * To filter by a specific file system, set `resourceId` to the CPFS file system ID.
+     * 
+     */
+    public static CompletableFuture<GetProtectedResourcesResult> getProtectedResourcesPlain(GetProtectedResourcesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:hbr/getProtectedResources:getProtectedResources", TypeShape.of(GetProtectedResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the HBR Replication Vault Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -3282,7 +4283,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the HBR Replication Vault Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -3326,7 +4327,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the HBR Replication Vault Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -3370,7 +4371,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the HBR Replication Vault Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -3414,7 +4415,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the HBR Replication Vault Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -3458,7 +4459,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the HBR Replication Vault Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -3502,7 +4503,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the HBR Replication Vault Regions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.152.0+.
+     * &gt; **NOTE:** Available since v1.152.0.
      * 
      * ## Example Usage
      * 
@@ -3546,7 +4547,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -3597,7 +4598,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -3648,7 +4649,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -3699,7 +4700,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -3750,7 +4751,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -3801,7 +4802,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Server Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -3857,7 +4858,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Server Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -3913,7 +4914,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Server Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -3969,7 +4970,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Server Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -4025,7 +5026,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Server Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -4081,7 +5082,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Server Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -4137,7 +5138,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Server Backup Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.142.0+.
+     * &gt; **NOTE:** Available since v1.142.0.
      * 
      * ## Example Usage
      * 
@@ -4515,7 +5516,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -4594,7 +5595,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -4673,7 +5674,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -4752,7 +5753,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -4831,7 +5832,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.133.0+.
+     * &gt; **NOTE:** Available since v1.133.0.
      * 
      * ## Example Usage
      * 
@@ -5150,7 +6151,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Vaults of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -5195,7 +6196,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Vaults of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -5240,7 +6241,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Vaults of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -5285,7 +6286,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Vaults of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -5330,7 +6331,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Vaults of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -5375,7 +6376,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Vaults of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 
@@ -5420,7 +6421,7 @@ public final class HbrFunctions {
     /**
      * This data source provides the Hbr Vaults of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.129.0+.
+     * &gt; **NOTE:** Available since v1.129.0.
      * 
      * ## Example Usage
      * 

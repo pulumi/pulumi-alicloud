@@ -53,11 +53,7 @@ class DedicatedPropreHostArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DedicatedPropreHostEcsClassListArgs']]] ecs_class_lists: ECS specifications. See `ecs_class_list` below.
         :param pulumi.Input[_builtins.str] ecs_zone_id: The ID of the zone.
         :param pulumi.Input[_builtins.str] engine: Database type, value:
-               - **alisql**
-               - **tair**
-               - **mssql**
-                 Must be consistent with the parent resource cluster engine attributes.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[_builtins.str] vpc_id: VPCID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the virtual switch.
@@ -74,21 +70,24 @@ class DedicatedPropreHostArgs:
                - **false** (default): Do not add.
                  When the HostName or InstanceName is set according to the specified sorting format, and the naming suffix name_suffix is not set, that is, when the naming format is name_prefix[begin_number,bits], the UniqueSuffix does not take effect, and the names are only sorted according to the specified order.
         :param pulumi.Input[_builtins.str] image_id: The ID of the custom image.
+               
                > **NOTE:**  If you need to use the default image, you do not need to fill it in.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
         :param pulumi.Input[_builtins.str] os_password: Host login password, which can be set later. The password must meet the following requirements:
                - Length is 8~30 characters.
                - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
                - Special symbol '()\\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+               
                > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         :param pulumi.Input[_builtins.str] password_inherit: Whether to use the default password of the image.
                - **false**: (default)Do not use
                - **true**: Use
+               
                > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
-        :param pulumi.Input[_builtins.str] period: Duration of purchase.
-        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported.
+        :param pulumi.Input[_builtins.str] period: Duration of purchase. Default value: `1`.
+        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Host tag information.
         :param pulumi.Input[_builtins.str] user_data: User-defined script data. The maximum size of the original data is 16kB.
@@ -169,10 +168,6 @@ class DedicatedPropreHostArgs:
     def engine(self) -> pulumi.Input[_builtins.str]:
         """
         Database type, value:
-        - **alisql**
-        - **tair**
-        - **mssql**
-          Must be consistent with the parent resource cluster engine attributes.
         """
         return pulumi.get(self, "engine")
 
@@ -184,7 +179,7 @@ class DedicatedPropreHostArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The Payment type. Currently, only **Subscription** is supported.
+        The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -322,6 +317,7 @@ class DedicatedPropreHostArgs:
     def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the custom image.
+
         > **NOTE:**  If you need to use the default image, you do not need to fill it in.
         """
         return pulumi.get(self, "image_id")
@@ -334,7 +330,7 @@ class DedicatedPropreHostArgs:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+        Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -346,7 +342,7 @@ class DedicatedPropreHostArgs:
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -374,6 +370,7 @@ class DedicatedPropreHostArgs:
         - Length is 8~30 characters.
         - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
         - Special symbol '()\\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+
         > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         """
         return pulumi.get(self, "os_password")
@@ -389,6 +386,7 @@ class DedicatedPropreHostArgs:
         Whether to use the default password of the image.
         - **false**: (default)Do not use
         - **true**: Use
+
         > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
         """
         return pulumi.get(self, "password_inherit")
@@ -401,7 +399,7 @@ class DedicatedPropreHostArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Duration of purchase.
+        Duration of purchase. Default value: `1`.
         """
         return pulumi.get(self, "period")
 
@@ -413,7 +411,7 @@ class DedicatedPropreHostArgs:
     @pulumi.getter(name="periodType")
     def period_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription type. Currently, only **Monthly** (subscription) is supported.
+        The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         """
         return pulumi.get(self, "period_type")
 
@@ -511,7 +509,7 @@ class _DedicatedPropreHostState:
         :param pulumi.Input[Sequence[pulumi.Input['DedicatedPropreHostEcsClassListArgs']]] ecs_class_lists: ECS specifications. See `ecs_class_list` below.
         :param pulumi.Input[_builtins.str] ecs_deployment_set_id: The ID of the cloud server deployment set.
         :param pulumi.Input[_builtins.str] ecs_host_name: Windows system: length of 2 to 15 characters, allowing the use of upper and lower case letters, numbers. You cannot use only numbers. Other operating systems (such as Linux): the length of 2 to 64 characters, allowing the use of dot (.) to separate characters into multiple segments, each segment allows the use of upper and lower case letters, numbers, but can not use continuous dot (.). Cannot start or end with a dot (.).
-        :param pulumi.Input[_builtins.str] ecs_instance_id: ECS instance ID.
+        :param pulumi.Input[_builtins.str] ecs_instance_id: (String) ECS instance ID.
         :param pulumi.Input[_builtins.str] ecs_instance_name: The instance name. It must be 2 to 128 characters in length and must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of the instance.
         :param pulumi.Input[_builtins.str] ecs_unique_suffix: Whether to automatically add an ordered suffix for HostName and InstanceName when creating multiple instances. The ordered suffix starts from 001 and cannot exceed 999. Value Description:
                - **true**: added.
@@ -519,27 +517,26 @@ class _DedicatedPropreHostState:
                  When the HostName or InstanceName is set according to the specified sorting format, and the naming suffix name_suffix is not set, that is, when the naming format is name_prefix[begin_number,bits], the UniqueSuffix does not take effect, and the names are only sorted according to the specified order.
         :param pulumi.Input[_builtins.str] ecs_zone_id: The ID of the zone.
         :param pulumi.Input[_builtins.str] engine: Database type, value:
-               - **alisql**
-               - **tair**
-               - **mssql**
-                 Must be consistent with the parent resource cluster engine attributes.
         :param pulumi.Input[_builtins.str] image_id: The ID of the custom image.
+               
                > **NOTE:**  If you need to use the default image, you do not need to fill it in.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
         :param pulumi.Input[_builtins.str] os_password: Host login password, which can be set later. The password must meet the following requirements:
                - Length is 8~30 characters.
                - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
                - Special symbol '()\\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+               
                > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         :param pulumi.Input[_builtins.str] password_inherit: Whether to use the default password of the image.
                - **false**: (default)Do not use
                - **true**: Use
+               
                > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported.
-        :param pulumi.Input[_builtins.str] period: Duration of purchase.
-        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.str] period: Duration of purchase. Default value: `1`.
+        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Host tag information.
@@ -681,7 +678,7 @@ class _DedicatedPropreHostState:
     @pulumi.getter(name="ecsInstanceId")
     def ecs_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ECS instance ID.
+        (String) ECS instance ID.
         """
         return pulumi.get(self, "ecs_instance_id")
 
@@ -733,10 +730,6 @@ class _DedicatedPropreHostState:
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Database type, value:
-        - **alisql**
-        - **tair**
-        - **mssql**
-          Must be consistent with the parent resource cluster engine attributes.
         """
         return pulumi.get(self, "engine")
 
@@ -749,6 +742,7 @@ class _DedicatedPropreHostState:
     def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the custom image.
+
         > **NOTE:**  If you need to use the default image, you do not need to fill it in.
         """
         return pulumi.get(self, "image_id")
@@ -761,7 +755,7 @@ class _DedicatedPropreHostState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+        Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -773,7 +767,7 @@ class _DedicatedPropreHostState:
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -801,6 +795,7 @@ class _DedicatedPropreHostState:
         - Length is 8~30 characters.
         - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
         - Special symbol '()\\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+
         > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         """
         return pulumi.get(self, "os_password")
@@ -816,6 +811,7 @@ class _DedicatedPropreHostState:
         Whether to use the default password of the image.
         - **false**: (default)Do not use
         - **true**: Use
+
         > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
         """
         return pulumi.get(self, "password_inherit")
@@ -828,7 +824,7 @@ class _DedicatedPropreHostState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Payment type. Currently, only **Subscription** is supported.
+        The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -840,7 +836,7 @@ class _DedicatedPropreHostState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Duration of purchase.
+        Duration of purchase. Default value: `1`.
         """
         return pulumi.get(self, "period")
 
@@ -852,7 +848,7 @@ class _DedicatedPropreHostState:
     @pulumi.getter(name="periodType")
     def period_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription type. Currently, only **Monthly** (subscription) is supported.
+        The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         """
         return pulumi.get(self, "period_type")
 
@@ -1134,27 +1130,26 @@ class DedicatedPropreHost(pulumi.CustomResource):
                  When the HostName or InstanceName is set according to the specified sorting format, and the naming suffix name_suffix is not set, that is, when the naming format is name_prefix[begin_number,bits], the UniqueSuffix does not take effect, and the names are only sorted according to the specified order.
         :param pulumi.Input[_builtins.str] ecs_zone_id: The ID of the zone.
         :param pulumi.Input[_builtins.str] engine: Database type, value:
-               - **alisql**
-               - **tair**
-               - **mssql**
-                 Must be consistent with the parent resource cluster engine attributes.
         :param pulumi.Input[_builtins.str] image_id: The ID of the custom image.
+               
                > **NOTE:**  If you need to use the default image, you do not need to fill it in.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
         :param pulumi.Input[_builtins.str] os_password: Host login password, which can be set later. The password must meet the following requirements:
                - Length is 8~30 characters.
                - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
                - Special symbol '()\\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+               
                > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         :param pulumi.Input[_builtins.str] password_inherit: Whether to use the default password of the image.
                - **false**: (default)Do not use
                - **true**: Use
+               
                > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported.
-        :param pulumi.Input[_builtins.str] period: Duration of purchase.
-        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.str] period: Duration of purchase. Default value: `1`.
+        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Host tag information.
@@ -1451,7 +1446,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['DedicatedPropreHostEcsClassListArgs', 'DedicatedPropreHostEcsClassListArgsDict', 'outputs.DedicatedPropreHostEcsClassList']]]] ecs_class_lists: ECS specifications. See `ecs_class_list` below.
         :param pulumi.Input[_builtins.str] ecs_deployment_set_id: The ID of the cloud server deployment set.
         :param pulumi.Input[_builtins.str] ecs_host_name: Windows system: length of 2 to 15 characters, allowing the use of upper and lower case letters, numbers. You cannot use only numbers. Other operating systems (such as Linux): the length of 2 to 64 characters, allowing the use of dot (.) to separate characters into multiple segments, each segment allows the use of upper and lower case letters, numbers, but can not use continuous dot (.). Cannot start or end with a dot (.).
-        :param pulumi.Input[_builtins.str] ecs_instance_id: ECS instance ID.
+        :param pulumi.Input[_builtins.str] ecs_instance_id: (String) ECS instance ID.
         :param pulumi.Input[_builtins.str] ecs_instance_name: The instance name. It must be 2 to 128 characters in length and must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of the instance.
         :param pulumi.Input[_builtins.str] ecs_unique_suffix: Whether to automatically add an ordered suffix for HostName and InstanceName when creating multiple instances. The ordered suffix starts from 001 and cannot exceed 999. Value Description:
                - **true**: added.
@@ -1459,27 +1454,26 @@ class DedicatedPropreHost(pulumi.CustomResource):
                  When the HostName or InstanceName is set according to the specified sorting format, and the naming suffix name_suffix is not set, that is, when the naming format is name_prefix[begin_number,bits], the UniqueSuffix does not take effect, and the names are only sorted according to the specified order.
         :param pulumi.Input[_builtins.str] ecs_zone_id: The ID of the zone.
         :param pulumi.Input[_builtins.str] engine: Database type, value:
-               - **alisql**
-               - **tair**
-               - **mssql**
-                 Must be consistent with the parent resource cluster engine attributes.
         :param pulumi.Input[_builtins.str] image_id: The ID of the custom image.
+               
                > **NOTE:**  If you need to use the default image, you do not need to fill it in.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         :param pulumi.Input[_builtins.str] key_pair_name: The key pair name.
         :param pulumi.Input[_builtins.str] os_password: Host login password, which can be set later. The password must meet the following requirements:
                - Length is 8~30 characters.
                - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
                - Special symbol '()\\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+               
                > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         :param pulumi.Input[_builtins.str] password_inherit: Whether to use the default password of the image.
                - **false**: (default)Do not use
                - **true**: Use
+               
                > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
-        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported.
-        :param pulumi.Input[_builtins.str] period: Duration of purchase.
-        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported.
+        :param pulumi.Input[_builtins.str] payment_type: The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.str] period: Duration of purchase. Default value: `1`.
+        :param pulumi.Input[_builtins.str] period_type: The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Host tag information.
@@ -1635,7 +1629,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
     @pulumi.getter(name="ecsInstanceId")
     def ecs_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ECS instance ID.
+        (String) ECS instance ID.
         """
         return pulumi.get(self, "ecs_instance_id")
 
@@ -1671,10 +1665,6 @@ class DedicatedPropreHost(pulumi.CustomResource):
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
         Database type, value:
-        - **alisql**
-        - **tair**
-        - **mssql**
-          Must be consistent with the parent resource cluster engine attributes.
         """
         return pulumi.get(self, "engine")
 
@@ -1683,6 +1673,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
     def image_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The ID of the custom image.
+
         > **NOTE:**  If you need to use the default image, you do not need to fill it in.
         """
         return pulumi.get(self, "image_id")
@@ -1691,7 +1682,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+        Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -1699,7 +1690,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -1719,6 +1710,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
         - Length is 8~30 characters.
         - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
         - Special symbol '()\\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+
         > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         """
         return pulumi.get(self, "os_password")
@@ -1730,6 +1722,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
         Whether to use the default password of the image.
         - **false**: (default)Do not use
         - **true**: Use
+
         > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
         """
         return pulumi.get(self, "password_inherit")
@@ -1738,7 +1731,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The Payment type. Currently, only **Subscription** is supported.
+        The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1746,7 +1739,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Duration of purchase.
+        Duration of purchase. Default value: `1`.
         """
         return pulumi.get(self, "period")
 
@@ -1754,7 +1747,7 @@ class DedicatedPropreHost(pulumi.CustomResource):
     @pulumi.getter(name="periodType")
     def period_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The subscription type. Currently, only **Monthly** (subscription) is supported.
+        The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         """
         return pulumi.get(self, "period_type")
 

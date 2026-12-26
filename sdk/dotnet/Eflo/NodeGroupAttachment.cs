@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> NodeId { get; private set; } = null!;
 
         /// <summary>
-        /// User-defined data
+        /// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Output("userData")]
         public Output<string?> UserData { get; private set; } = null!;
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? NodeId { get; set; }
 
         /// <summary>
-        /// User-defined data
+        /// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? NodeId { get; set; }
 
         /// <summary>
-        /// User-defined data
+        /// The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }

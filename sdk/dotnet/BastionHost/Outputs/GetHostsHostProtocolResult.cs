@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetHostsHostProtocolResult
     {
         /// <summary>
-        /// Host fingerprint information, it is possible to uniquely identify a host.
+        /// (String) Host fingerprint information, it is possible to uniquely identify a host.
         /// </summary>
         public readonly string HostFingerPrint;
         /// <summary>
-        /// Host the service port of the RDS.
+        /// (Int) Host the service port of the RDS.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The host uses the protocol name.
+        /// (String) The host uses the protocol name.
         /// </summary>
         public readonly string ProtocolName;
 

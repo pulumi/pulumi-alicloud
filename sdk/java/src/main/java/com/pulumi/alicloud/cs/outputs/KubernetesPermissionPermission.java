@@ -29,7 +29,7 @@ public final class KubernetesPermissionPermission {
      */
     private @Nullable Boolean isRamRole;
     /**
-     * @return The namespace to which the permissions are scoped. This parameter is required only if you set roleType to namespace.
+     * @return The namespace to which the permissions are scoped. This parameter is required only if you set `roleType` to namespace.
      * 
      */
     private @Nullable String namespace;
@@ -67,7 +67,7 @@ public final class KubernetesPermissionPermission {
         return Optional.ofNullable(this.isRamRole);
     }
     /**
-     * @return The namespace to which the permissions are scoped. This parameter is required only if you set roleType to namespace.
+     * @return The namespace to which the permissions are scoped. This parameter is required only if you set `roleType` to namespace.
      * 
      */
     public Optional<String> namespace() {

@@ -90,11 +90,11 @@ export class AclEntryAttachment extends pulumi.CustomResource {
      */
     declare public readonly entry: pulumi.Output<string>;
     /**
-     * The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+     * The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      */
     declare public readonly entryDescription: pulumi.Output<string | undefined>;
     /**
-     * The status of the Acl Entry Attachment.
+     * (String) The status of the Acl Entry Attachment.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -146,11 +146,11 @@ export interface AclEntryAttachmentState {
      */
     entry?: pulumi.Input<string | undefined>;
     /**
-     * The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+     * The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      */
     entryDescription?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Acl Entry Attachment.
+     * (String) The status of the Acl Entry Attachment.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -168,7 +168,7 @@ export interface AclEntryAttachmentArgs {
      */
     entry: pulumi.Input<string>;
     /**
-     * The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+     * The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      */
     entryDescription?: pulumi.Input<string | undefined>;
 }

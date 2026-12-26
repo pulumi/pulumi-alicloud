@@ -16,14 +16,14 @@ public final class DedicatedHostNetworkAttributeArgs extends com.pulumi.resource
     public static final DedicatedHostNetworkAttributeArgs Empty = new DedicatedHostNetworkAttributeArgs();
 
     /**
-     * The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     @Import(name="slbUdpTimeout")
     private @Nullable Output<Integer> slbUdpTimeout;
 
     /**
-     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     public Optional<Output<Integer>> slbUdpTimeout() {
@@ -31,14 +31,14 @@ public final class DedicatedHostNetworkAttributeArgs extends com.pulumi.resource
     }
 
     /**
-     * The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     @Import(name="udpTimeout")
     private @Nullable Output<Integer> udpTimeout;
 
     /**
-     * @return The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * @return The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     public Optional<Output<Integer>> udpTimeout() {
@@ -71,7 +71,7 @@ public final class DedicatedHostNetworkAttributeArgs extends com.pulumi.resource
         }
 
         /**
-         * @param slbUdpTimeout The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+         * @param slbUdpTimeout The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class DedicatedHostNetworkAttributeArgs extends com.pulumi.resource
         }
 
         /**
-         * @param slbUdpTimeout The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+         * @param slbUdpTimeout The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class DedicatedHostNetworkAttributeArgs extends com.pulumi.resource
         }
 
         /**
-         * @param udpTimeout The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+         * @param udpTimeout The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class DedicatedHostNetworkAttributeArgs extends com.pulumi.resource
         }
 
         /**
-         * @param udpTimeout The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+         * @param udpTimeout The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
          * 
          * @return builder
          * 

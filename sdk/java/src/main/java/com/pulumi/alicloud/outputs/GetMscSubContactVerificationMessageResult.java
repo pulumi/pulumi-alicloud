@@ -18,7 +18,7 @@ public final class GetMscSubContactVerificationMessageResult {
      */
     private String id;
     /**
-     * @return The sending status of the message. Valid values : `Success`, `Failed`.
+     * @return (String) The sending status of the message. Valid values : `Success`, `Failed`.
      * 
      */
     private String status;
@@ -36,7 +36,7 @@ public final class GetMscSubContactVerificationMessageResult {
         return this.id;
     }
     /**
-     * @return The sending status of the message. Valid values : `Success`, `Failed`.
+     * @return (String) The sending status of the message. Valid values : `Success`, `Failed`.
      * 
      */
     public String status() {

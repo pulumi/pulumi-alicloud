@@ -28,7 +28,7 @@ class CacheReserveInstanceArgs:
         """
         The set of arguments for constructing a CacheReserveInstance resource.
 
-        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment.
+        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.bool] auto_pay: Automatic payment.
         :param pulumi.Input[_builtins.bool] auto_renew: Whether to auto-renew:
         :param pulumi.Input[_builtins.str] cr_region: Cache holding area
@@ -53,7 +53,7 @@ class CacheReserveInstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether to enable auto payment.
+        Specifies whether to enable auto payment. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -143,11 +143,11 @@ class _CacheReserveInstanceState:
         :param pulumi.Input[_builtins.str] cr_region: Cache holding area
                - `HK`: Hong Kong, China
                - `CN`: Mainland China
-        :param pulumi.Input[_builtins.str] create_time: Instance purchase time.
-        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance purchase time.
+        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.int] period: Purchase period (unit: month).
         :param pulumi.Input[_builtins.int] quota_gb: Cache retention specification (unit: GB).
-        :param pulumi.Input[_builtins.str] status: The status of the cache reserve instance. , it is unavailable.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the cache reserve instance. , it is unavailable.
         """
         if auto_pay is not None:
             pulumi.set(__self__, "auto_pay", auto_pay)
@@ -208,7 +208,7 @@ class _CacheReserveInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance purchase time.
+        (String) Instance purchase time.
         """
         return pulumi.get(self, "create_time")
 
@@ -220,7 +220,7 @@ class _CacheReserveInstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to enable auto payment.
+        Specifies whether to enable auto payment. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -256,7 +256,7 @@ class _CacheReserveInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the cache reserve instance. , it is unavailable.
+        (String) The status of the cache reserve instance. , it is unavailable.
         """
         return pulumi.get(self, "status")
 
@@ -323,7 +323,7 @@ class CacheReserveInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cr_region: Cache holding area
                - `HK`: Hong Kong, China
                - `CN`: Mainland China
-        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment.
+        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.int] period: Purchase period (unit: month).
         :param pulumi.Input[_builtins.int] quota_gb: Cache retention specification (unit: GB).
         """
@@ -441,11 +441,11 @@ class CacheReserveInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cr_region: Cache holding area
                - `HK`: Hong Kong, China
                - `CN`: Mainland China
-        :param pulumi.Input[_builtins.str] create_time: Instance purchase time.
-        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance purchase time.
+        :param pulumi.Input[_builtins.str] payment_type: Specifies whether to enable auto payment. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.int] period: Purchase period (unit: month).
         :param pulumi.Input[_builtins.int] quota_gb: Cache retention specification (unit: GB).
-        :param pulumi.Input[_builtins.str] status: The status of the cache reserve instance. , it is unavailable.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the cache reserve instance. , it is unavailable.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -513,7 +513,7 @@ class CacheReserveInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance purchase time.
+        (String) Instance purchase time.
         """
         return pulumi.get(self, "create_time")
 
@@ -521,7 +521,7 @@ class CacheReserveInstance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether to enable auto payment.
+        Specifies whether to enable auto payment. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -545,7 +545,7 @@ class CacheReserveInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the cache reserve instance. , it is unavailable.
+        (String) The status of the cache reserve instance. , it is unavailable.
         """
         return pulumi.get(self, "status")
 

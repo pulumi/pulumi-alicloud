@@ -18,14 +18,14 @@ public final class GetMetricRuleBlackListsArgs extends com.pulumi.resources.Invo
     public static final GetMetricRuleBlackListsArgs Empty = new GetMetricRuleBlackListsArgs();
 
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     public Optional<Output<String>> category() {
@@ -92,9 +92,17 @@ public final class GetMetricRuleBlackListsArgs extends com.pulumi.resources.Invo
         return Optional.ofNullable(this.namespace);
     }
 
+    /**
+     * The order of the Metric Rule Black List.
+     * 
+     */
     @Import(name="order")
     private @Nullable Output<Integer> order;
 
+    /**
+     * @return The order of the Metric Rule Black List.
+     * 
+     */
     public Optional<Output<Integer>> order() {
         return Optional.ofNullable(this.order);
     }
@@ -161,7 +169,7 @@ public final class GetMetricRuleBlackListsArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param category Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+         * @param category Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
          * 
          * @return builder
          * 
@@ -172,7 +180,7 @@ public final class GetMetricRuleBlackListsArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param category Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+         * @param category Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
          * 
          * @return builder
          * 
@@ -275,11 +283,23 @@ public final class GetMetricRuleBlackListsArgs extends com.pulumi.resources.Invo
             return namespace(Output.of(namespace));
         }
 
+        /**
+         * @param order The order of the Metric Rule Black List.
+         * 
+         * @return builder
+         * 
+         */
         public Builder order(@Nullable Output<Integer> order) {
             $.order = order;
             return this;
         }
 
+        /**
+         * @param order The order of the Metric Rule Black List.
+         * 
+         * @return builder
+         * 
+         */
         public Builder order(Integer order) {
             return order(Output.of(order));
         }

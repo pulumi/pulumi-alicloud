@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetProjectsProject {
     /**
-     * @return The billing type. **Note:** This parameter is deprecated from 2021-04-01.
+     * @return (String) The billing type.
      * 
      */
     private String billingType;
     /**
-     * @return The maximum number of requests that can be processed per second. **Note:** This parameter is deprecated from 2021-04-01.
+     * @return (Int) The maximum number of requests that can be processed per second.
      * 
      */
     private Integer computeUnit;
     /**
-     * @return The creation time of project.
+     * @return (String) The creation time of project.
      * 
      */
     private String createTime;
     /**
-     * @return The service address of project.
+     * @return (String) The service address of project.
      * 
      */
     private String endpoint;
     /**
-     * @return The ID of project.
+     * @return (String) The ID of project.
      * 
      */
     private String id;
     /**
-     * @return The modification time of project.
+     * @return (String) The modification time of project.
      * 
      */
     private String modifyTime;
     /**
-     * @return The name of project.
+     * @return (String) The name of project.
      * 
      */
     private String project;
     /**
-     * @return The service role authorized to the Intelligent Media Management service to access other cloud resources.
+     * @return (String) The service role authorized to the Intelligent Media Management service to access other cloud resources.
      * 
      */
     private String serviceRole;
     /**
-     * @return The type of project.
+     * @return (String) The type of project.
      * 
      */
     private String type;
 
     private GetProjectsProject() {}
     /**
-     * @return The billing type. **Note:** This parameter is deprecated from 2021-04-01.
+     * @return (String) The billing type.
      * 
      */
     public String billingType() {
         return this.billingType;
     }
     /**
-     * @return The maximum number of requests that can be processed per second. **Note:** This parameter is deprecated from 2021-04-01.
+     * @return (Int) The maximum number of requests that can be processed per second.
      * 
      */
     public Integer computeUnit() {
         return this.computeUnit;
     }
     /**
-     * @return The creation time of project.
+     * @return (String) The creation time of project.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The service address of project.
+     * @return (String) The service address of project.
      * 
      */
     public String endpoint() {
         return this.endpoint;
     }
     /**
-     * @return The ID of project.
+     * @return (String) The ID of project.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The modification time of project.
+     * @return (String) The modification time of project.
      * 
      */
     public String modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return The name of project.
+     * @return (String) The name of project.
      * 
      */
     public String project() {
         return this.project;
     }
     /**
-     * @return The service role authorized to the Intelligent Media Management service to access other cloud resources.
+     * @return (String) The service role authorized to the Intelligent Media Management service to access other cloud resources.
      * 
      */
     public String serviceRole() {
         return this.serviceRole;
     }
     /**
-     * @return The type of project.
+     * @return (String) The type of project.
      * 
      */
     public String type() {

@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Ens.Inputs
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+        /// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
         /// </summary>
         [Input("serverId", required: true)]
         public Input<string> ServerId { get; set; } = null!;
 
         /// <summary>
-        /// Backend server type  Example value: ens.
+        /// Backend server type  Example value: ens. Valid values: `Ens`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

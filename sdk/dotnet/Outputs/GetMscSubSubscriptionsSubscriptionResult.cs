@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Outputs
     public sealed class GetMscSubSubscriptionsSubscriptionResult
     {
         /// <summary>
-        /// The channel the Subscription.
+        /// (String) The channel the Subscription.
         /// </summary>
         public readonly string Channel;
         /// <summary>
-        /// The ids of subscribed contacts.
+        /// (List) The ids of subscribed contacts.
         /// </summary>
         public readonly ImmutableArray<int> ContactIds;
         /// <summary>
-        /// The description of the Subscription.
+        /// (String) The description of the Subscription.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        /// (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         /// </summary>
         public readonly int EmailStatus;
         /// <summary>
-        /// The ID of the Subscription.
+        /// (String) The ID of the Subscription.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Subscription.
+        /// (String) The ID of the Subscription.
         /// </summary>
         public readonly string ItemId;
         /// <summary>
-        /// The name of the Subscription.
+        /// (String) The name of the Subscription.
         /// </summary>
         public readonly string ItemName;
         /// <summary>
-        /// The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        /// (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         /// </summary>
         public readonly int PmsgStatus;
         /// <summary>
-        /// The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        /// (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         /// </summary>
         public readonly int SmsStatus;
         /// <summary>
-        /// The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        /// (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         /// </summary>
         public readonly int TtsStatus;
         /// <summary>
-        /// The ids of subscribed webhooks.
+        /// (List) The ids of subscribed webhooks.
         /// </summary>
         public readonly ImmutableArray<int> WebhookIds;
         /// <summary>
-        /// The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        /// (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         /// </summary>
         public readonly int WebhookStatus;
 

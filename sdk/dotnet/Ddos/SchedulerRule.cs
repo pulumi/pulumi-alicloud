@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Ddos
     public partial class SchedulerRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The cname is the traffic scheduler corresponding to rules.
+        /// (String) The cname is the traffic scheduler corresponding to rules.
         /// </summary>
         [Output("cname")]
         public Output<string> Cname { get; private set; } = null!;
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.Ddos
     public sealed class SchedulerRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The cname is the traffic scheduler corresponding to rules.
+        /// (String) The cname is the traffic scheduler corresponding to rules.
         /// </summary>
         [Input("cname")]
         public Input<string>? Cname { get; set; }

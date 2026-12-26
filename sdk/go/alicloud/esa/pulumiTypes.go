@@ -13,6 +13,287 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ErrorPagesRedirectRuleErrorPagesRedirect struct {
+	// The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+	StatusCode string `pulumi:"statusCode"`
+	// The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+	TargetUrl string `pulumi:"targetUrl"`
+}
+
+// ErrorPagesRedirectRuleErrorPagesRedirectInput is an input type that accepts ErrorPagesRedirectRuleErrorPagesRedirectArgs and ErrorPagesRedirectRuleErrorPagesRedirectOutput values.
+// You can construct a concrete instance of `ErrorPagesRedirectRuleErrorPagesRedirectInput` via:
+//
+//	ErrorPagesRedirectRuleErrorPagesRedirectArgs{...}
+type ErrorPagesRedirectRuleErrorPagesRedirectInput interface {
+	pulumi.Input
+
+	ToErrorPagesRedirectRuleErrorPagesRedirectOutput() ErrorPagesRedirectRuleErrorPagesRedirectOutput
+	ToErrorPagesRedirectRuleErrorPagesRedirectOutputWithContext(context.Context) ErrorPagesRedirectRuleErrorPagesRedirectOutput
+}
+
+type ErrorPagesRedirectRuleErrorPagesRedirectArgs struct {
+	// The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+	StatusCode pulumi.StringInput `pulumi:"statusCode"`
+	// The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+	TargetUrl pulumi.StringInput `pulumi:"targetUrl"`
+}
+
+func (ErrorPagesRedirectRuleErrorPagesRedirectArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ErrorPagesRedirectRuleErrorPagesRedirect)(nil)).Elem()
+}
+
+func (i ErrorPagesRedirectRuleErrorPagesRedirectArgs) ToErrorPagesRedirectRuleErrorPagesRedirectOutput() ErrorPagesRedirectRuleErrorPagesRedirectOutput {
+	return i.ToErrorPagesRedirectRuleErrorPagesRedirectOutputWithContext(context.Background())
+}
+
+func (i ErrorPagesRedirectRuleErrorPagesRedirectArgs) ToErrorPagesRedirectRuleErrorPagesRedirectOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleErrorPagesRedirectOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ErrorPagesRedirectRuleErrorPagesRedirectOutput)
+}
+
+// ErrorPagesRedirectRuleErrorPagesRedirectArrayInput is an input type that accepts ErrorPagesRedirectRuleErrorPagesRedirectArray and ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput values.
+// You can construct a concrete instance of `ErrorPagesRedirectRuleErrorPagesRedirectArrayInput` via:
+//
+//	ErrorPagesRedirectRuleErrorPagesRedirectArray{ ErrorPagesRedirectRuleErrorPagesRedirectArgs{...} }
+type ErrorPagesRedirectRuleErrorPagesRedirectArrayInput interface {
+	pulumi.Input
+
+	ToErrorPagesRedirectRuleErrorPagesRedirectArrayOutput() ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput
+	ToErrorPagesRedirectRuleErrorPagesRedirectArrayOutputWithContext(context.Context) ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput
+}
+
+type ErrorPagesRedirectRuleErrorPagesRedirectArray []ErrorPagesRedirectRuleErrorPagesRedirectInput
+
+func (ErrorPagesRedirectRuleErrorPagesRedirectArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ErrorPagesRedirectRuleErrorPagesRedirect)(nil)).Elem()
+}
+
+func (i ErrorPagesRedirectRuleErrorPagesRedirectArray) ToErrorPagesRedirectRuleErrorPagesRedirectArrayOutput() ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput {
+	return i.ToErrorPagesRedirectRuleErrorPagesRedirectArrayOutputWithContext(context.Background())
+}
+
+func (i ErrorPagesRedirectRuleErrorPagesRedirectArray) ToErrorPagesRedirectRuleErrorPagesRedirectArrayOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput)
+}
+
+type ErrorPagesRedirectRuleErrorPagesRedirectOutput struct{ *pulumi.OutputState }
+
+func (ErrorPagesRedirectRuleErrorPagesRedirectOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ErrorPagesRedirectRuleErrorPagesRedirect)(nil)).Elem()
+}
+
+func (o ErrorPagesRedirectRuleErrorPagesRedirectOutput) ToErrorPagesRedirectRuleErrorPagesRedirectOutput() ErrorPagesRedirectRuleErrorPagesRedirectOutput {
+	return o
+}
+
+func (o ErrorPagesRedirectRuleErrorPagesRedirectOutput) ToErrorPagesRedirectRuleErrorPagesRedirectOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleErrorPagesRedirectOutput {
+	return o
+}
+
+// The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+func (o ErrorPagesRedirectRuleErrorPagesRedirectOutput) StatusCode() pulumi.StringOutput {
+	return o.ApplyT(func(v ErrorPagesRedirectRuleErrorPagesRedirect) string { return v.StatusCode }).(pulumi.StringOutput)
+}
+
+// The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+func (o ErrorPagesRedirectRuleErrorPagesRedirectOutput) TargetUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v ErrorPagesRedirectRuleErrorPagesRedirect) string { return v.TargetUrl }).(pulumi.StringOutput)
+}
+
+type ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput struct{ *pulumi.OutputState }
+
+func (ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ErrorPagesRedirectRuleErrorPagesRedirect)(nil)).Elem()
+}
+
+func (o ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput) ToErrorPagesRedirectRuleErrorPagesRedirectArrayOutput() ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput {
+	return o
+}
+
+func (o ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput) ToErrorPagesRedirectRuleErrorPagesRedirectArrayOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput {
+	return o
+}
+
+func (o ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput) Index(i pulumi.IntInput) ErrorPagesRedirectRuleErrorPagesRedirectOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ErrorPagesRedirectRuleErrorPagesRedirect {
+		return vs[0].([]ErrorPagesRedirectRuleErrorPagesRedirect)[vs[1].(int)]
+	}).(ErrorPagesRedirectRuleErrorPagesRedirectOutput)
+}
+
+type ErrorPagesRedirectRuleTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// ErrorPagesRedirectRuleTimeoutsInput is an input type that accepts ErrorPagesRedirectRuleTimeoutsArgs and ErrorPagesRedirectRuleTimeoutsOutput values.
+// You can construct a concrete instance of `ErrorPagesRedirectRuleTimeoutsInput` via:
+//
+//	ErrorPagesRedirectRuleTimeoutsArgs{...}
+type ErrorPagesRedirectRuleTimeoutsInput interface {
+	pulumi.Input
+
+	ToErrorPagesRedirectRuleTimeoutsOutput() ErrorPagesRedirectRuleTimeoutsOutput
+	ToErrorPagesRedirectRuleTimeoutsOutputWithContext(context.Context) ErrorPagesRedirectRuleTimeoutsOutput
+}
+
+type ErrorPagesRedirectRuleTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ErrorPagesRedirectRuleTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ErrorPagesRedirectRuleTimeouts)(nil)).Elem()
+}
+
+func (i ErrorPagesRedirectRuleTimeoutsArgs) ToErrorPagesRedirectRuleTimeoutsOutput() ErrorPagesRedirectRuleTimeoutsOutput {
+	return i.ToErrorPagesRedirectRuleTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ErrorPagesRedirectRuleTimeoutsArgs) ToErrorPagesRedirectRuleTimeoutsOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ErrorPagesRedirectRuleTimeoutsOutput)
+}
+
+func (i ErrorPagesRedirectRuleTimeoutsArgs) ToErrorPagesRedirectRuleTimeoutsPtrOutput() ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return i.ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ErrorPagesRedirectRuleTimeoutsArgs) ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ErrorPagesRedirectRuleTimeoutsOutput).ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ErrorPagesRedirectRuleTimeoutsPtrInput is an input type that accepts ErrorPagesRedirectRuleTimeoutsArgs, ErrorPagesRedirectRuleTimeoutsPtr and ErrorPagesRedirectRuleTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ErrorPagesRedirectRuleTimeoutsPtrInput` via:
+//
+//	        ErrorPagesRedirectRuleTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ErrorPagesRedirectRuleTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToErrorPagesRedirectRuleTimeoutsPtrOutput() ErrorPagesRedirectRuleTimeoutsPtrOutput
+	ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(context.Context) ErrorPagesRedirectRuleTimeoutsPtrOutput
+}
+
+type errorPagesRedirectRuleTimeoutsPtrType ErrorPagesRedirectRuleTimeoutsArgs
+
+func ErrorPagesRedirectRuleTimeoutsPtr(v *ErrorPagesRedirectRuleTimeoutsArgs) ErrorPagesRedirectRuleTimeoutsPtrInput {
+	return (*errorPagesRedirectRuleTimeoutsPtrType)(v)
+}
+
+func (*errorPagesRedirectRuleTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ErrorPagesRedirectRuleTimeouts)(nil)).Elem()
+}
+
+func (i *errorPagesRedirectRuleTimeoutsPtrType) ToErrorPagesRedirectRuleTimeoutsPtrOutput() ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return i.ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *errorPagesRedirectRuleTimeoutsPtrType) ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ErrorPagesRedirectRuleTimeoutsPtrOutput)
+}
+
+type ErrorPagesRedirectRuleTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ErrorPagesRedirectRuleTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ErrorPagesRedirectRuleTimeouts)(nil)).Elem()
+}
+
+func (o ErrorPagesRedirectRuleTimeoutsOutput) ToErrorPagesRedirectRuleTimeoutsOutput() ErrorPagesRedirectRuleTimeoutsOutput {
+	return o
+}
+
+func (o ErrorPagesRedirectRuleTimeoutsOutput) ToErrorPagesRedirectRuleTimeoutsOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleTimeoutsOutput {
+	return o
+}
+
+func (o ErrorPagesRedirectRuleTimeoutsOutput) ToErrorPagesRedirectRuleTimeoutsPtrOutput() ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return o.ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ErrorPagesRedirectRuleTimeoutsOutput) ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ErrorPagesRedirectRuleTimeouts) *ErrorPagesRedirectRuleTimeouts {
+		return &v
+	}).(ErrorPagesRedirectRuleTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ErrorPagesRedirectRuleTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ErrorPagesRedirectRuleTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ErrorPagesRedirectRuleTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ErrorPagesRedirectRuleTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ErrorPagesRedirectRuleTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ErrorPagesRedirectRuleTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ErrorPagesRedirectRuleTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ErrorPagesRedirectRuleTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ErrorPagesRedirectRuleTimeouts)(nil)).Elem()
+}
+
+func (o ErrorPagesRedirectRuleTimeoutsPtrOutput) ToErrorPagesRedirectRuleTimeoutsPtrOutput() ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o ErrorPagesRedirectRuleTimeoutsPtrOutput) ToErrorPagesRedirectRuleTimeoutsPtrOutputWithContext(ctx context.Context) ErrorPagesRedirectRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o ErrorPagesRedirectRuleTimeoutsPtrOutput) Elem() ErrorPagesRedirectRuleTimeoutsOutput {
+	return o.ApplyT(func(v *ErrorPagesRedirectRuleTimeouts) ErrorPagesRedirectRuleTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ErrorPagesRedirectRuleTimeouts
+		return ret
+	}).(ErrorPagesRedirectRuleTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ErrorPagesRedirectRuleTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ErrorPagesRedirectRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ErrorPagesRedirectRuleTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ErrorPagesRedirectRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ErrorPagesRedirectRuleTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ErrorPagesRedirectRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type HttpIncomingRequestHeaderModificationRuleRequestHeaderModification struct {
 	// Request Header Name.
 	Name string `pulumi:"name"`
@@ -663,7 +944,7 @@ type LoadBalancerMonitor struct {
 	Interval *int `pulumi:"interval"`
 	// Monitor request methods, such as GET, methods in the HTTP protocol.
 	Method *string `pulumi:"method"`
-	// Probe Point Region, default to Global
+	// Probe Point Region, default to `Global`
 	// - `Global`: Global.
 	// - `ChineseMainland`: Chinese mainland.
 	// - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -704,7 +985,7 @@ type LoadBalancerMonitorArgs struct {
 	Interval pulumi.IntPtrInput `pulumi:"interval"`
 	// Monitor request methods, such as GET, methods in the HTTP protocol.
 	Method pulumi.StringPtrInput `pulumi:"method"`
-	// Probe Point Region, default to Global
+	// Probe Point Region, default to `Global`
 	// - `Global`: Global.
 	// - `ChineseMainland`: Chinese mainland.
 	// - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -831,7 +1112,7 @@ func (o LoadBalancerMonitorOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerMonitor) *string { return v.Method }).(pulumi.StringPtrOutput)
 }
 
-// Probe Point Region, default to Global
+// Probe Point Region, default to `Global`
 // - `Global`: Global.
 // - `ChineseMainland`: Chinese mainland.
 // - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -953,7 +1234,7 @@ func (o LoadBalancerMonitorPtrOutput) Method() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Probe Point Region, default to Global
+// Probe Point Region, default to `Global`
 // - `Global`: Global.
 // - `ChineseMainland`: Chinese mainland.
 // - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -1532,7 +1813,7 @@ type OriginPoolOrigin struct {
 	IpVersionPolicy *string `pulumi:"ipVersionPolicy"`
 	// Origin Name.
 	Name *string `pulumi:"name"`
-	// Origin ID.
+	// (String) Origin ID.
 	OriginId *string `pulumi:"originId"`
 	// The type of the origin. Valid values:
 	Type *string `pulumi:"type"`
@@ -1564,7 +1845,7 @@ type OriginPoolOriginArgs struct {
 	IpVersionPolicy pulumi.StringPtrInput `pulumi:"ipVersionPolicy"`
 	// Origin Name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Origin ID.
+	// (String) Origin ID.
 	OriginId pulumi.StringPtrInput `pulumi:"originId"`
 	// The type of the origin. Valid values:
 	Type pulumi.StringPtrInput `pulumi:"type"`
@@ -1653,7 +1934,7 @@ func (o OriginPoolOriginOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OriginPoolOrigin) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Origin ID.
+// (String) Origin ID.
 func (o OriginPoolOriginOutput) OriginId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OriginPoolOrigin) *string { return v.OriginId }).(pulumi.StringPtrOutput)
 }
@@ -1689,13 +1970,13 @@ func (o OriginPoolOriginArrayOutput) Index(i pulumi.IntInput) OriginPoolOriginOu
 }
 
 type OriginPoolOriginAuthConf struct {
-	// The AccessKey to be passed when AuthType is set to privateCrossAccount or private.
+	// The AccessKey to be passed when AuthType is set to `privateCrossAccount` or private.
 	AccessKey *string `pulumi:"accessKey"`
 	// Authentication type.
 	AuthType *string `pulumi:"authType"`
 	// The Region of the source station to be transmitted when the source station is AWS S3.
 	Region *string `pulumi:"region"`
-	// The SecretKey to be passed when AuthType is set to privateCrossAccount or private.
+	// The SecretKey to be passed when AuthType is set to `privateCrossAccount` or private.
 	SecretKey *string `pulumi:"secretKey"`
 	// The signature version to be transmitted when the source station is AWS S3.
 	Version *string `pulumi:"version"`
@@ -1713,13 +1994,13 @@ type OriginPoolOriginAuthConfInput interface {
 }
 
 type OriginPoolOriginAuthConfArgs struct {
-	// The AccessKey to be passed when AuthType is set to privateCrossAccount or private.
+	// The AccessKey to be passed when AuthType is set to `privateCrossAccount` or private.
 	AccessKey pulumi.StringPtrInput `pulumi:"accessKey"`
 	// Authentication type.
 	AuthType pulumi.StringPtrInput `pulumi:"authType"`
 	// The Region of the source station to be transmitted when the source station is AWS S3.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// The SecretKey to be passed when AuthType is set to privateCrossAccount or private.
+	// The SecretKey to be passed when AuthType is set to `privateCrossAccount` or private.
 	SecretKey pulumi.StringPtrInput `pulumi:"secretKey"`
 	// The signature version to be transmitted when the source station is AWS S3.
 	Version pulumi.StringPtrInput `pulumi:"version"`
@@ -1802,7 +2083,7 @@ func (o OriginPoolOriginAuthConfOutput) ToOriginPoolOriginAuthConfPtrOutputWithC
 	}).(OriginPoolOriginAuthConfPtrOutput)
 }
 
-// The AccessKey to be passed when AuthType is set to privateCrossAccount or private.
+// The AccessKey to be passed when AuthType is set to `privateCrossAccount` or private.
 func (o OriginPoolOriginAuthConfOutput) AccessKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OriginPoolOriginAuthConf) *string { return v.AccessKey }).(pulumi.StringPtrOutput)
 }
@@ -1817,7 +2098,7 @@ func (o OriginPoolOriginAuthConfOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OriginPoolOriginAuthConf) *string { return v.Region }).(pulumi.StringPtrOutput)
 }
 
-// The SecretKey to be passed when AuthType is set to privateCrossAccount or private.
+// The SecretKey to be passed when AuthType is set to `privateCrossAccount` or private.
 func (o OriginPoolOriginAuthConfOutput) SecretKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OriginPoolOriginAuthConf) *string { return v.SecretKey }).(pulumi.StringPtrOutput)
 }
@@ -1851,7 +2132,7 @@ func (o OriginPoolOriginAuthConfPtrOutput) Elem() OriginPoolOriginAuthConfOutput
 	}).(OriginPoolOriginAuthConfOutput)
 }
 
-// The AccessKey to be passed when AuthType is set to privateCrossAccount or private.
+// The AccessKey to be passed when AuthType is set to `privateCrossAccount` or private.
 func (o OriginPoolOriginAuthConfPtrOutput) AccessKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OriginPoolOriginAuthConf) *string {
 		if v == nil {
@@ -1881,7 +2162,7 @@ func (o OriginPoolOriginAuthConfPtrOutput) Region() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The SecretKey to be passed when AuthType is set to privateCrossAccount or private.
+// The SecretKey to be passed when AuthType is set to `privateCrossAccount` or private.
 func (o OriginPoolOriginAuthConfPtrOutput) SecretKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OriginPoolOriginAuthConf) *string {
 		if v == nil {
@@ -1902,13 +2183,13 @@ func (o OriginPoolOriginAuthConfPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type RecordAuthConf struct {
-	// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+	// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
 	AccessKey *string `pulumi:"accessKey"`
 	// The authentication type of the origin server. Different origins support different authentication types. The type of origin refers to the SourceType parameter in this operation. If the type of origin is OSS or S3, you must specify the authentication type of the origin. Valid values:
 	AuthType *string `pulumi:"authType"`
 	// The region of the origin. If the origin type is S3, you must specify this value. You can get the region information from the official website of S3.
 	Region *string `pulumi:"region"`
-	// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+	// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
 	SecretKey *string `pulumi:"secretKey"`
 	// The version of the signature algorithm. This parameter is required when the origin type is S3 and AuthType is private. The following two types are supported:
 	Version *string `pulumi:"version"`
@@ -1926,13 +2207,13 @@ type RecordAuthConfInput interface {
 }
 
 type RecordAuthConfArgs struct {
-	// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+	// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
 	AccessKey pulumi.StringPtrInput `pulumi:"accessKey"`
 	// The authentication type of the origin server. Different origins support different authentication types. The type of origin refers to the SourceType parameter in this operation. If the type of origin is OSS or S3, you must specify the authentication type of the origin. Valid values:
 	AuthType pulumi.StringPtrInput `pulumi:"authType"`
 	// The region of the origin. If the origin type is S3, you must specify this value. You can get the region information from the official website of S3.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+	// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
 	SecretKey pulumi.StringPtrInput `pulumi:"secretKey"`
 	// The version of the signature algorithm. This parameter is required when the origin type is S3 and AuthType is private. The following two types are supported:
 	Version pulumi.StringPtrInput `pulumi:"version"`
@@ -2015,7 +2296,7 @@ func (o RecordAuthConfOutput) ToRecordAuthConfPtrOutputWithContext(ctx context.C
 	}).(RecordAuthConfPtrOutput)
 }
 
-// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
 func (o RecordAuthConfOutput) AccessKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RecordAuthConf) *string { return v.AccessKey }).(pulumi.StringPtrOutput)
 }
@@ -2030,7 +2311,7 @@ func (o RecordAuthConfOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RecordAuthConf) *string { return v.Region }).(pulumi.StringPtrOutput)
 }
 
-// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
 func (o RecordAuthConfOutput) SecretKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RecordAuthConf) *string { return v.SecretKey }).(pulumi.StringPtrOutput)
 }
@@ -2064,7 +2345,7 @@ func (o RecordAuthConfPtrOutput) Elem() RecordAuthConfOutput {
 	}).(RecordAuthConfOutput)
 }
 
-// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+// The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
 func (o RecordAuthConfPtrOutput) AccessKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RecordAuthConf) *string {
 		if v == nil {
@@ -2094,7 +2375,7 @@ func (o RecordAuthConfPtrOutput) Region() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+// The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
 func (o RecordAuthConfPtrOutput) SecretKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RecordAuthConf) *string {
 		if v == nil {
@@ -2533,7 +2814,7 @@ func (o RecordDataPtrOutput) Weight() pulumi.IntPtrOutput {
 type RoutineCodeDeploymentCodeVersion struct {
 	// The committed code version to deploy.
 	CodeVersion string `pulumi:"codeVersion"`
-	// The traffic percentage of this code version. Valid values: 1 to 100.
+	// The traffic percentage of this code version. Valid values: `1` to `100`.
 	Percentage int `pulumi:"percentage"`
 }
 
@@ -2551,7 +2832,7 @@ type RoutineCodeDeploymentCodeVersionInput interface {
 type RoutineCodeDeploymentCodeVersionArgs struct {
 	// The committed code version to deploy.
 	CodeVersion pulumi.StringInput `pulumi:"codeVersion"`
-	// The traffic percentage of this code version. Valid values: 1 to 100.
+	// The traffic percentage of this code version. Valid values: `1` to `100`.
 	Percentage pulumi.IntInput `pulumi:"percentage"`
 }
 
@@ -2611,7 +2892,7 @@ func (o RoutineCodeDeploymentCodeVersionOutput) CodeVersion() pulumi.StringOutpu
 	return o.ApplyT(func(v RoutineCodeDeploymentCodeVersion) string { return v.CodeVersion }).(pulumi.StringOutput)
 }
 
-// The traffic percentage of this code version. Valid values: 1 to 100.
+// The traffic percentage of this code version. Valid values: `1` to `100`.
 func (o RoutineCodeDeploymentCodeVersionOutput) Percentage() pulumi.IntOutput {
 	return o.ApplyT(func(v RoutineCodeDeploymentCodeVersion) int { return v.Percentage }).(pulumi.IntOutput)
 }
@@ -4464,9 +4745,9 @@ func (o SiteSiteWafSettingsAddSecurityHeadersPtrOutput) Enable() pulumi.BoolPtrO
 type SiteSiteWafSettingsBandwidthAbuseProtection struct {
 	// Action.Valid values:
 	Action *string `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id *int `pulumi:"id"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
@@ -4484,9 +4765,9 @@ type SiteSiteWafSettingsBandwidthAbuseProtectionInput interface {
 type SiteSiteWafSettingsBandwidthAbuseProtectionArgs struct {
 	// Action.Valid values:
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id pulumi.IntPtrInput `pulumi:"id"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -4572,12 +4853,12 @@ func (o SiteSiteWafSettingsBandwidthAbuseProtectionOutput) Action() pulumi.Strin
 	return o.ApplyT(func(v SiteSiteWafSettingsBandwidthAbuseProtection) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBandwidthAbuseProtectionOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SiteSiteWafSettingsBandwidthAbuseProtection) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o SiteSiteWafSettingsBandwidthAbuseProtectionOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SiteSiteWafSettingsBandwidthAbuseProtection) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -4616,7 +4897,7 @@ func (o SiteSiteWafSettingsBandwidthAbuseProtectionPtrOutput) Action() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBandwidthAbuseProtectionPtrOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SiteSiteWafSettingsBandwidthAbuseProtection) *int {
 		if v == nil {
@@ -4626,7 +4907,7 @@ func (o SiteSiteWafSettingsBandwidthAbuseProtectionPtrOutput) Id() pulumi.IntPtr
 	}).(pulumi.IntPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o SiteSiteWafSettingsBandwidthAbuseProtectionPtrOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SiteSiteWafSettingsBandwidthAbuseProtection) *string {
 		if v == nil {
@@ -4862,7 +5143,7 @@ func (o SiteSiteWafSettingsBotManagementPtrOutput) VerifiedBots() SiteSiteWafSet
 type SiteSiteWafSettingsBotManagementDefiniteBots struct {
 	// Action.Valid values:
 	Action *string `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id *int `pulumi:"id"`
 }
 
@@ -4880,7 +5161,7 @@ type SiteSiteWafSettingsBotManagementDefiniteBotsInput interface {
 type SiteSiteWafSettingsBotManagementDefiniteBotsArgs struct {
 	// Action.Valid values:
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id pulumi.IntPtrInput `pulumi:"id"`
 }
 
@@ -4966,7 +5247,7 @@ func (o SiteSiteWafSettingsBotManagementDefiniteBotsOutput) Action() pulumi.Stri
 	return o.ApplyT(func(v SiteSiteWafSettingsBotManagementDefiniteBots) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBotManagementDefiniteBotsOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SiteSiteWafSettingsBotManagementDefiniteBots) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
@@ -5005,7 +5286,7 @@ func (o SiteSiteWafSettingsBotManagementDefiniteBotsPtrOutput) Action() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBotManagementDefiniteBotsPtrOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SiteSiteWafSettingsBotManagementDefiniteBots) *int {
 		if v == nil {
@@ -5292,7 +5573,7 @@ func (o SiteSiteWafSettingsBotManagementJsDetectionPtrOutput) Enable() pulumi.Bo
 type SiteSiteWafSettingsBotManagementLikelyBots struct {
 	// Action.Valid values:
 	Action *string `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id *int `pulumi:"id"`
 }
 
@@ -5310,7 +5591,7 @@ type SiteSiteWafSettingsBotManagementLikelyBotsInput interface {
 type SiteSiteWafSettingsBotManagementLikelyBotsArgs struct {
 	// Action.Valid values:
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id pulumi.IntPtrInput `pulumi:"id"`
 }
 
@@ -5396,7 +5677,7 @@ func (o SiteSiteWafSettingsBotManagementLikelyBotsOutput) Action() pulumi.String
 	return o.ApplyT(func(v SiteSiteWafSettingsBotManagementLikelyBots) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBotManagementLikelyBotsOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SiteSiteWafSettingsBotManagementLikelyBots) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
@@ -5435,7 +5716,7 @@ func (o SiteSiteWafSettingsBotManagementLikelyBotsPtrOutput) Action() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBotManagementLikelyBotsPtrOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SiteSiteWafSettingsBotManagementLikelyBots) *int {
 		if v == nil {
@@ -5448,7 +5729,7 @@ func (o SiteSiteWafSettingsBotManagementLikelyBotsPtrOutput) Id() pulumi.IntPtrO
 type SiteSiteWafSettingsBotManagementVerifiedBots struct {
 	// Action.Valid values:
 	Action *string `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id *int `pulumi:"id"`
 }
 
@@ -5466,7 +5747,7 @@ type SiteSiteWafSettingsBotManagementVerifiedBotsInput interface {
 type SiteSiteWafSettingsBotManagementVerifiedBotsArgs struct {
 	// Action.Valid values:
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// Rule ID.
+	// (Int) Rule ID.
 	Id pulumi.IntPtrInput `pulumi:"id"`
 }
 
@@ -5552,7 +5833,7 @@ func (o SiteSiteWafSettingsBotManagementVerifiedBotsOutput) Action() pulumi.Stri
 	return o.ApplyT(func(v SiteSiteWafSettingsBotManagementVerifiedBots) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBotManagementVerifiedBotsOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SiteSiteWafSettingsBotManagementVerifiedBots) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
@@ -5591,7 +5872,7 @@ func (o SiteSiteWafSettingsBotManagementVerifiedBotsPtrOutput) Action() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o SiteSiteWafSettingsBotManagementVerifiedBotsPtrOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SiteSiteWafSettingsBotManagementVerifiedBots) *int {
 		if v == nil {
@@ -5906,7 +6187,7 @@ type TransportLayerApplicationRule struct {
 	// - `TCP`: TCP protocol.
 	// - `UDP`: UDP protocol.
 	Protocol string `pulumi:"protocol"`
-	// Rule ID.
+	// (Int) Rule ID.
 	RuleId *int `pulumi:"ruleId"`
 	// Specific value of the origin, which needs to match the origin type.
 	Source string `pulumi:"source"`
@@ -5943,7 +6224,7 @@ type TransportLayerApplicationRuleArgs struct {
 	// - `TCP`: TCP protocol.
 	// - `UDP`: UDP protocol.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// Rule ID.
+	// (Int) Rule ID.
 	RuleId pulumi.IntPtrInput `pulumi:"ruleId"`
 	// Specific value of the origin, which needs to match the origin type.
 	Source pulumi.StringInput `pulumi:"source"`
@@ -6031,7 +6312,7 @@ func (o TransportLayerApplicationRuleOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v TransportLayerApplicationRule) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// Rule ID.
+// (Int) Rule ID.
 func (o TransportLayerApplicationRuleOutput) RuleId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v TransportLayerApplicationRule) *int { return v.RuleId }).(pulumi.IntPtrOutput)
 }
@@ -6084,7 +6365,7 @@ type WafRuleConfig struct {
 	Expression *string `pulumi:"expression"`
 	// The ID of the custom error page, which can be obtained by calling the ListPages operation.
 	Id *int `pulumi:"id"`
-	// The ID of the managed rule group (deprecated).
+	// (Int) The ID of the managed rule group (deprecated).
 	ManagedGroupId *int `pulumi:"managedGroupId"`
 	// The name of the managed list applied to this rule.
 	ManagedList *string `pulumi:"managedList"`
@@ -6141,7 +6422,7 @@ type WafRuleConfigArgs struct {
 	Expression pulumi.StringPtrInput `pulumi:"expression"`
 	// The ID of the custom error page, which can be obtained by calling the ListPages operation.
 	Id pulumi.IntPtrInput `pulumi:"id"`
-	// The ID of the managed rule group (deprecated).
+	// (Int) The ID of the managed rule group (deprecated).
 	ManagedGroupId pulumi.IntPtrInput `pulumi:"managedGroupId"`
 	// The name of the managed list applied to this rule.
 	ManagedList pulumi.StringPtrInput `pulumi:"managedList"`
@@ -6281,7 +6562,7 @@ func (o WafRuleConfigOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleConfig) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
 
-// The ID of the managed rule group (deprecated).
+// (Int) The ID of the managed rule group (deprecated).
 func (o WafRuleConfigOutput) ManagedGroupId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleConfig) *int { return v.ManagedGroupId }).(pulumi.IntPtrOutput)
 }
@@ -6432,7 +6713,7 @@ func (o WafRuleConfigPtrOutput) Id() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The ID of the managed rule group (deprecated).
+// (Int) The ID of the managed rule group (deprecated).
 func (o WafRuleConfigPtrOutput) ManagedGroupId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleConfig) *int {
 		if v == nil {
@@ -6926,7 +7207,7 @@ func (o WafRuleConfigActionsBypassPtrOutput) Tags() pulumi.StringArrayOutput {
 
 type WafRuleConfigActionsResponse struct {
 	Code *int `pulumi:"code"`
-	// The internal unique ID of the WAF rule.
+	// (Int) The internal unique ID of the WAF rule.
 	Id *int `pulumi:"id"`
 }
 
@@ -6943,7 +7224,7 @@ type WafRuleConfigActionsResponseInput interface {
 
 type WafRuleConfigActionsResponseArgs struct {
 	Code pulumi.IntPtrInput `pulumi:"code"`
-	// The internal unique ID of the WAF rule.
+	// (Int) The internal unique ID of the WAF rule.
 	Id pulumi.IntPtrInput `pulumi:"id"`
 }
 
@@ -7028,7 +7309,7 @@ func (o WafRuleConfigActionsResponseOutput) Code() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleConfigActionsResponse) *int { return v.Code }).(pulumi.IntPtrOutput)
 }
 
-// The internal unique ID of the WAF rule.
+// (Int) The internal unique ID of the WAF rule.
 func (o WafRuleConfigActionsResponseOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleConfigActionsResponse) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
@@ -7066,7 +7347,7 @@ func (o WafRuleConfigActionsResponsePtrOutput) Code() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The internal unique ID of the WAF rule.
+// (Int) The internal unique ID of the WAF rule.
 func (o WafRuleConfigActionsResponsePtrOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleConfigActionsResponse) *int {
 		if v == nil {
@@ -7653,9 +7934,9 @@ type WafRuleConfigManagedRuleset struct {
 	AttackType *int `pulumi:"attackType"`
 	// The individual managed rules included in this ruleset. See `managedRules` below.
 	ManagedRules []WafRuleConfigManagedRulesetManagedRule `pulumi:"managedRules"`
-	// Number of rules currently enabled.
+	// (Int) Number of rules currently enabled.
 	NumberEnabled *int `pulumi:"numberEnabled"`
-	// Total number of rules in this ruleset.
+	// (Int) Total number of rules in this ruleset.
 	NumberTotal *int `pulumi:"numberTotal"`
 	// The protection strength level assigned to this ruleset.
 	ProtectionLevel *int `pulumi:"protectionLevel"`
@@ -7678,9 +7959,9 @@ type WafRuleConfigManagedRulesetArgs struct {
 	AttackType pulumi.IntPtrInput `pulumi:"attackType"`
 	// The individual managed rules included in this ruleset. See `managedRules` below.
 	ManagedRules WafRuleConfigManagedRulesetManagedRuleArrayInput `pulumi:"managedRules"`
-	// Number of rules currently enabled.
+	// (Int) Number of rules currently enabled.
 	NumberEnabled pulumi.IntPtrInput `pulumi:"numberEnabled"`
-	// Total number of rules in this ruleset.
+	// (Int) Total number of rules in this ruleset.
 	NumberTotal pulumi.IntPtrInput `pulumi:"numberTotal"`
 	// The protection strength level assigned to this ruleset.
 	ProtectionLevel pulumi.IntPtrInput `pulumi:"protectionLevel"`
@@ -7751,12 +8032,12 @@ func (o WafRuleConfigManagedRulesetOutput) ManagedRules() WafRuleConfigManagedRu
 	return o.ApplyT(func(v WafRuleConfigManagedRuleset) []WafRuleConfigManagedRulesetManagedRule { return v.ManagedRules }).(WafRuleConfigManagedRulesetManagedRuleArrayOutput)
 }
 
-// Number of rules currently enabled.
+// (Int) Number of rules currently enabled.
 func (o WafRuleConfigManagedRulesetOutput) NumberEnabled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleConfigManagedRuleset) *int { return v.NumberEnabled }).(pulumi.IntPtrOutput)
 }
 
-// Total number of rules in this ruleset.
+// (Int) Total number of rules in this ruleset.
 func (o WafRuleConfigManagedRulesetOutput) NumberTotal() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleConfigManagedRuleset) *int { return v.NumberTotal }).(pulumi.IntPtrOutput)
 }
@@ -7788,7 +8069,7 @@ func (o WafRuleConfigManagedRulesetArrayOutput) Index(i pulumi.IntInput) WafRule
 
 type WafRuleConfigManagedRulesetManagedRule struct {
 	Action *string `pulumi:"action"`
-	// The internal unique ID of the WAF rule.
+	// (Int) The internal unique ID of the WAF rule.
 	Id *int `pulumi:"id"`
 	// The status of the managed rule: whether it is enabled or disabled.
 	Status *string `pulumi:"status"`
@@ -7807,7 +8088,7 @@ type WafRuleConfigManagedRulesetManagedRuleInput interface {
 
 type WafRuleConfigManagedRulesetManagedRuleArgs struct {
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// The internal unique ID of the WAF rule.
+	// (Int) The internal unique ID of the WAF rule.
 	Id pulumi.IntPtrInput `pulumi:"id"`
 	// The status of the managed rule: whether it is enabled or disabled.
 	Status pulumi.StringPtrInput `pulumi:"status"`
@@ -7868,7 +8149,7 @@ func (o WafRuleConfigManagedRulesetManagedRuleOutput) Action() pulumi.StringPtrO
 	return o.ApplyT(func(v WafRuleConfigManagedRulesetManagedRule) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// The internal unique ID of the WAF rule.
+// (Int) The internal unique ID of the WAF rule.
 func (o WafRuleConfigManagedRulesetManagedRuleOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleConfigManagedRulesetManagedRule) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
@@ -10009,7 +10290,7 @@ func (o WafRuleSharedActionsPtrOutput) Response() WafRuleSharedActionsResponsePt
 
 type WafRuleSharedActionsResponse struct {
 	Code *int `pulumi:"code"`
-	// The internal unique ID of the WAF rule.
+	// (Int) The internal unique ID of the WAF rule.
 	Id *int `pulumi:"id"`
 }
 
@@ -10026,7 +10307,7 @@ type WafRuleSharedActionsResponseInput interface {
 
 type WafRuleSharedActionsResponseArgs struct {
 	Code pulumi.IntPtrInput `pulumi:"code"`
-	// The internal unique ID of the WAF rule.
+	// (Int) The internal unique ID of the WAF rule.
 	Id pulumi.IntPtrInput `pulumi:"id"`
 }
 
@@ -10111,7 +10392,7 @@ func (o WafRuleSharedActionsResponseOutput) Code() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleSharedActionsResponse) *int { return v.Code }).(pulumi.IntPtrOutput)
 }
 
-// The internal unique ID of the WAF rule.
+// (Int) The internal unique ID of the WAF rule.
 func (o WafRuleSharedActionsResponseOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WafRuleSharedActionsResponse) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
@@ -10149,7 +10430,7 @@ func (o WafRuleSharedActionsResponsePtrOutput) Code() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The internal unique ID of the WAF rule.
+// (Int) The internal unique ID of the WAF rule.
 func (o WafRuleSharedActionsResponsePtrOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleSharedActionsResponse) *int {
 		if v == nil {
@@ -10748,19 +11029,19 @@ func (o WaitingRoomHostNameAndPathArrayOutput) Index(i pulumi.IntInput) WaitingR
 type GetCacheReserveInstancesInstance struct {
 	// The ID of the Cache Reserve Instance.
 	CacheReserveInstanceId string `pulumi:"cacheReserveInstanceId"`
-	// The region where the cache reserve instance is used.
+	// (String) The region where the cache reserve instance is used.
 	CrRegion string `pulumi:"crRegion"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime string `pulumi:"createTime"`
-	// The expiration time of the instance.
+	// (String) The expiration time of the instance.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the Cache Reserve Instance.
+	// (String) The ID of the Cache Reserve Instance.
 	Id string `pulumi:"id"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The purchase duration of the instance, in months.
+	// (Int) The purchase duration of the instance, in months.
 	Period int `pulumi:"period"`
-	// The cache reserve capacity, in GB.
+	// (Int) The cache reserve capacity, in GB.
 	QuotaGb int `pulumi:"quotaGb"`
 	// The status of the cache reserve instance. Valid values: `online`, `offline`, `disable`, `overdue`.
 	Status string `pulumi:"status"`
@@ -10780,19 +11061,19 @@ type GetCacheReserveInstancesInstanceInput interface {
 type GetCacheReserveInstancesInstanceArgs struct {
 	// The ID of the Cache Reserve Instance.
 	CacheReserveInstanceId pulumi.StringInput `pulumi:"cacheReserveInstanceId"`
-	// The region where the cache reserve instance is used.
+	// (String) The region where the cache reserve instance is used.
 	CrRegion pulumi.StringInput `pulumi:"crRegion"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The expiration time of the instance.
+	// (String) The expiration time of the instance.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the Cache Reserve Instance.
+	// (String) The ID of the Cache Reserve Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The purchase duration of the instance, in months.
+	// (Int) The purchase duration of the instance, in months.
 	Period pulumi.IntInput `pulumi:"period"`
-	// The cache reserve capacity, in GB.
+	// (Int) The cache reserve capacity, in GB.
 	QuotaGb pulumi.IntInput `pulumi:"quotaGb"`
 	// The status of the cache reserve instance. Valid values: `online`, `offline`, `disable`, `overdue`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -10854,37 +11135,37 @@ func (o GetCacheReserveInstancesInstanceOutput) CacheReserveInstanceId() pulumi.
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) string { return v.CacheReserveInstanceId }).(pulumi.StringOutput)
 }
 
-// The region where the cache reserve instance is used.
+// (String) The region where the cache reserve instance is used.
 func (o GetCacheReserveInstancesInstanceOutput) CrRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) string { return v.CrRegion }).(pulumi.StringOutput)
 }
 
-// The time when the instance was created.
+// (String) The time when the instance was created.
 func (o GetCacheReserveInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The expiration time of the instance.
+// (String) The expiration time of the instance.
 func (o GetCacheReserveInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Cache Reserve Instance.
+// (String) The ID of the Cache Reserve Instance.
 func (o GetCacheReserveInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetCacheReserveInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The purchase duration of the instance, in months.
+// (Int) The purchase duration of the instance, in months.
 func (o GetCacheReserveInstancesInstanceOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) int { return v.Period }).(pulumi.IntOutput)
 }
 
-// The cache reserve capacity, in GB.
+// (Int) The cache reserve capacity, in GB.
 func (o GetCacheReserveInstancesInstanceOutput) QuotaGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesInstance) int { return v.QuotaGb }).(pulumi.IntOutput)
 }
@@ -10915,39 +11196,39 @@ func (o GetCacheReserveInstancesInstanceArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetHttpsBasicConfigurationsConfiguration struct {
-	// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+	// (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 	Ciphersuite string `pulumi:"ciphersuite"`
-	// Cipher suite group.
+	// (String) Cipher suite group.
 	CiphersuiteGroup string `pulumi:"ciphersuiteGroup"`
 	// The ID of the Configuration.
 	ConfigId string `pulumi:"configId"`
 	// The type of the Configuration. Valid values: `global`, `rule`.
 	ConfigType string `pulumi:"configType"`
-	// Whether to enable HTTP2.
+	// (String) Whether to enable HTTP2.
 	Http2 string `pulumi:"http2"`
-	// Whether to enable HTTP3.
+	// (String) Whether to enable HTTP3.
 	Http3 string `pulumi:"http3"`
-	// Whether to enable HTTPS.
+	// (String) Whether to enable HTTPS.
 	Https string `pulumi:"https"`
-	// The ID of the Https Basic Configuration.
+	// (String) The ID of the Https Basic Configuration.
 	Id string `pulumi:"id"`
-	// Whether to enable OCSP.
+	// (String) Whether to enable OCSP.
 	OcspStapling string `pulumi:"ocspStapling"`
-	// Rule content.
+	// (String) Rule content.
 	Rule string `pulumi:"rule"`
-	// Rule switch.
+	// (String) Rule switch.
 	RuleEnable string `pulumi:"ruleEnable"`
 	// The name of the rule.
 	RuleName string `pulumi:"ruleName"`
-	// The rule execution order prioritizes lower numerical values.
+	// (Int) The rule execution order prioritizes lower numerical values.
 	Sequence int `pulumi:"sequence"`
-	// Whether to enable TLS1.0.
+	// (String) Whether to enable TLS1.0.
 	Tls10 string `pulumi:"tls10"`
-	// Whether to enable TLS1.1.
+	// (String) Whether to enable TLS1.1.
 	Tls11 string `pulumi:"tls11"`
-	// Whether to enable TLS1.2.
+	// (String) Whether to enable TLS1.2.
 	Tls12 string `pulumi:"tls12"`
-	// Whether to enable TLS1.3.
+	// (String) Whether to enable TLS1.3.
 	Tls13 string `pulumi:"tls13"`
 }
 
@@ -10963,39 +11244,39 @@ type GetHttpsBasicConfigurationsConfigurationInput interface {
 }
 
 type GetHttpsBasicConfigurationsConfigurationArgs struct {
-	// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+	// (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 	Ciphersuite pulumi.StringInput `pulumi:"ciphersuite"`
-	// Cipher suite group.
+	// (String) Cipher suite group.
 	CiphersuiteGroup pulumi.StringInput `pulumi:"ciphersuiteGroup"`
 	// The ID of the Configuration.
 	ConfigId pulumi.StringInput `pulumi:"configId"`
 	// The type of the Configuration. Valid values: `global`, `rule`.
 	ConfigType pulumi.StringInput `pulumi:"configType"`
-	// Whether to enable HTTP2.
+	// (String) Whether to enable HTTP2.
 	Http2 pulumi.StringInput `pulumi:"http2"`
-	// Whether to enable HTTP3.
+	// (String) Whether to enable HTTP3.
 	Http3 pulumi.StringInput `pulumi:"http3"`
-	// Whether to enable HTTPS.
+	// (String) Whether to enable HTTPS.
 	Https pulumi.StringInput `pulumi:"https"`
-	// The ID of the Https Basic Configuration.
+	// (String) The ID of the Https Basic Configuration.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether to enable OCSP.
+	// (String) Whether to enable OCSP.
 	OcspStapling pulumi.StringInput `pulumi:"ocspStapling"`
-	// Rule content.
+	// (String) Rule content.
 	Rule pulumi.StringInput `pulumi:"rule"`
-	// Rule switch.
+	// (String) Rule switch.
 	RuleEnable pulumi.StringInput `pulumi:"ruleEnable"`
 	// The name of the rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// The rule execution order prioritizes lower numerical values.
+	// (Int) The rule execution order prioritizes lower numerical values.
 	Sequence pulumi.IntInput `pulumi:"sequence"`
-	// Whether to enable TLS1.0.
+	// (String) Whether to enable TLS1.0.
 	Tls10 pulumi.StringInput `pulumi:"tls10"`
-	// Whether to enable TLS1.1.
+	// (String) Whether to enable TLS1.1.
 	Tls11 pulumi.StringInput `pulumi:"tls11"`
-	// Whether to enable TLS1.2.
+	// (String) Whether to enable TLS1.2.
 	Tls12 pulumi.StringInput `pulumi:"tls12"`
-	// Whether to enable TLS1.3.
+	// (String) Whether to enable TLS1.3.
 	Tls13 pulumi.StringInput `pulumi:"tls13"`
 }
 
@@ -11050,12 +11331,12 @@ func (o GetHttpsBasicConfigurationsConfigurationOutput) ToGetHttpsBasicConfigura
 	return o
 }
 
-// Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
+// (String) Custom cipher suite, indicating the specific encryption algorithm selected when CiphersuiteGroup is set to custom.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Ciphersuite() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Ciphersuite }).(pulumi.StringOutput)
 }
 
-// Cipher suite group.
+// (String) Cipher suite group.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) CiphersuiteGroup() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.CiphersuiteGroup }).(pulumi.StringOutput)
 }
@@ -11070,37 +11351,37 @@ func (o GetHttpsBasicConfigurationsConfigurationOutput) ConfigType() pulumi.Stri
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.ConfigType }).(pulumi.StringOutput)
 }
 
-// Whether to enable HTTP2.
+// (String) Whether to enable HTTP2.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Http2() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Http2 }).(pulumi.StringOutput)
 }
 
-// Whether to enable HTTP3.
+// (String) Whether to enable HTTP3.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Http3() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Http3 }).(pulumi.StringOutput)
 }
 
-// Whether to enable HTTPS.
+// (String) Whether to enable HTTPS.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Https() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Https }).(pulumi.StringOutput)
 }
 
-// The ID of the Https Basic Configuration.
+// (String) The ID of the Https Basic Configuration.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether to enable OCSP.
+// (String) Whether to enable OCSP.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) OcspStapling() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.OcspStapling }).(pulumi.StringOutput)
 }
 
-// Rule content.
+// (String) Rule content.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Rule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Rule }).(pulumi.StringOutput)
 }
 
-// Rule switch.
+// (String) Rule switch.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) RuleEnable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.RuleEnable }).(pulumi.StringOutput)
 }
@@ -11110,27 +11391,27 @@ func (o GetHttpsBasicConfigurationsConfigurationOutput) RuleName() pulumi.String
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// The rule execution order prioritizes lower numerical values.
+// (Int) The rule execution order prioritizes lower numerical values.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Sequence() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) int { return v.Sequence }).(pulumi.IntOutput)
 }
 
-// Whether to enable TLS1.0.
+// (String) Whether to enable TLS1.0.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Tls10() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Tls10 }).(pulumi.StringOutput)
 }
 
-// Whether to enable TLS1.1.
+// (String) Whether to enable TLS1.1.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Tls11() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Tls11 }).(pulumi.StringOutput)
 }
 
-// Whether to enable TLS1.2.
+// (String) Whether to enable TLS1.2.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Tls12() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Tls12 }).(pulumi.StringOutput)
 }
 
-// Whether to enable TLS1.3.
+// (String) Whether to enable TLS1.3.
 func (o GetHttpsBasicConfigurationsConfigurationOutput) Tls13() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHttpsBasicConfigurationsConfiguration) string { return v.Tls13 }).(pulumi.StringOutput)
 }
@@ -11156,19 +11437,19 @@ func (o GetHttpsBasicConfigurationsConfigurationArrayOutput) Index(i pulumi.IntI
 }
 
 type GetListsList struct {
-	// The description of the List.
+	// (String) The description of the List.
 	Description string `pulumi:"description"`
-	// The ID of the List.
+	// (String) The ID of the List.
 	Id string `pulumi:"id"`
-	// The type of the List.
+	// (String) The type of the List.
 	Kind string `pulumi:"kind"`
-	// The number of items contained in the List.
+	// (Int) The number of items contained in the List.
 	Length int `pulumi:"length"`
-	// The ID of the List.
+	// (String) The ID of the List.
 	ListId string `pulumi:"listId"`
-	// The name of the List.
+	// (String) The name of the List.
 	Name string `pulumi:"name"`
-	// The last modification time of the List.
+	// (String) The last modification time of the List.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -11184,19 +11465,19 @@ type GetListsListInput interface {
 }
 
 type GetListsListArgs struct {
-	// The description of the List.
+	// (String) The description of the List.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the List.
+	// (String) The ID of the List.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type of the List.
+	// (String) The type of the List.
 	Kind pulumi.StringInput `pulumi:"kind"`
-	// The number of items contained in the List.
+	// (Int) The number of items contained in the List.
 	Length pulumi.IntInput `pulumi:"length"`
-	// The ID of the List.
+	// (String) The ID of the List.
 	ListId pulumi.StringInput `pulumi:"listId"`
-	// The name of the List.
+	// (String) The name of the List.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The last modification time of the List.
+	// (String) The last modification time of the List.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -11251,37 +11532,37 @@ func (o GetListsListOutput) ToGetListsListOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The description of the List.
+// (String) The description of the List.
 func (o GetListsListOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListsList) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the List.
+// (String) The ID of the List.
 func (o GetListsListOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListsList) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of the List.
+// (String) The type of the List.
 func (o GetListsListOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListsList) string { return v.Kind }).(pulumi.StringOutput)
 }
 
-// The number of items contained in the List.
+// (Int) The number of items contained in the List.
 func (o GetListsListOutput) Length() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListsList) int { return v.Length }).(pulumi.IntOutput)
 }
 
-// The ID of the List.
+// (String) The ID of the List.
 func (o GetListsListOutput) ListId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListsList) string { return v.ListId }).(pulumi.StringOutput)
 }
 
-// The name of the List.
+// (String) The name of the List.
 func (o GetListsListOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListsList) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The last modification time of the List.
+// (String) The last modification time of the List.
 func (o GetListsListOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListsList) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -11589,27 +11870,27 @@ type GetNetworkOptimizationsOptimization struct {
 	ConfigId string `pulumi:"configId"`
 	// The type of the Configuration. Valid values: `global`, `rule`.
 	ConfigType string `pulumi:"configType"`
-	// Whether to enable GRPC.
+	// (String) Whether to enable GRPC.
 	Grpc string `pulumi:"grpc"`
-	// Whether to enable HTTP2 origin.
+	// (String) Whether to enable HTTP2 origin.
 	Http2Origin string `pulumi:"http2Origin"`
-	// The ID of the Network Optimization.
+	// (String) The ID of the Network Optimization.
 	Id string `pulumi:"id"`
-	// Rule content.
+	// (String) Rule content.
 	Rule string `pulumi:"rule"`
-	// Rule switch.
+	// (String) Rule switch.
 	RuleEnable string `pulumi:"ruleEnable"`
 	// The name of the rule.
 	RuleName string `pulumi:"ruleName"`
-	// The rule execution order prioritizes lower numerical values.
+	// (Int) The rule execution order prioritizes lower numerical values.
 	Sequence int `pulumi:"sequence"`
 	// The version of the site.
 	SiteVersion int `pulumi:"siteVersion"`
-	// Whether to enable smart routing service.
+	// (String) Whether to enable smart routing service.
 	SmartRouting string `pulumi:"smartRouting"`
-	// Maximum upload file size.
+	// (String) Maximum upload file size.
 	UploadMaxFilesize string `pulumi:"uploadMaxFilesize"`
-	// Whether to enable Websocket.
+	// (String) Whether to enable Websocket.
 	Websocket string `pulumi:"websocket"`
 }
 
@@ -11629,27 +11910,27 @@ type GetNetworkOptimizationsOptimizationArgs struct {
 	ConfigId pulumi.StringInput `pulumi:"configId"`
 	// The type of the Configuration. Valid values: `global`, `rule`.
 	ConfigType pulumi.StringInput `pulumi:"configType"`
-	// Whether to enable GRPC.
+	// (String) Whether to enable GRPC.
 	Grpc pulumi.StringInput `pulumi:"grpc"`
-	// Whether to enable HTTP2 origin.
+	// (String) Whether to enable HTTP2 origin.
 	Http2Origin pulumi.StringInput `pulumi:"http2Origin"`
-	// The ID of the Network Optimization.
+	// (String) The ID of the Network Optimization.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Rule content.
+	// (String) Rule content.
 	Rule pulumi.StringInput `pulumi:"rule"`
-	// Rule switch.
+	// (String) Rule switch.
 	RuleEnable pulumi.StringInput `pulumi:"ruleEnable"`
 	// The name of the rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// The rule execution order prioritizes lower numerical values.
+	// (Int) The rule execution order prioritizes lower numerical values.
 	Sequence pulumi.IntInput `pulumi:"sequence"`
 	// The version of the site.
 	SiteVersion pulumi.IntInput `pulumi:"siteVersion"`
-	// Whether to enable smart routing service.
+	// (String) Whether to enable smart routing service.
 	SmartRouting pulumi.StringInput `pulumi:"smartRouting"`
-	// Maximum upload file size.
+	// (String) Maximum upload file size.
 	UploadMaxFilesize pulumi.StringInput `pulumi:"uploadMaxFilesize"`
-	// Whether to enable Websocket.
+	// (String) Whether to enable Websocket.
 	Websocket pulumi.StringInput `pulumi:"websocket"`
 }
 
@@ -11714,27 +11995,27 @@ func (o GetNetworkOptimizationsOptimizationOutput) ConfigType() pulumi.StringOut
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.ConfigType }).(pulumi.StringOutput)
 }
 
-// Whether to enable GRPC.
+// (String) Whether to enable GRPC.
 func (o GetNetworkOptimizationsOptimizationOutput) Grpc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.Grpc }).(pulumi.StringOutput)
 }
 
-// Whether to enable HTTP2 origin.
+// (String) Whether to enable HTTP2 origin.
 func (o GetNetworkOptimizationsOptimizationOutput) Http2Origin() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.Http2Origin }).(pulumi.StringOutput)
 }
 
-// The ID of the Network Optimization.
+// (String) The ID of the Network Optimization.
 func (o GetNetworkOptimizationsOptimizationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Rule content.
+// (String) Rule content.
 func (o GetNetworkOptimizationsOptimizationOutput) Rule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.Rule }).(pulumi.StringOutput)
 }
 
-// Rule switch.
+// (String) Rule switch.
 func (o GetNetworkOptimizationsOptimizationOutput) RuleEnable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.RuleEnable }).(pulumi.StringOutput)
 }
@@ -11744,7 +12025,7 @@ func (o GetNetworkOptimizationsOptimizationOutput) RuleName() pulumi.StringOutpu
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// The rule execution order prioritizes lower numerical values.
+// (Int) The rule execution order prioritizes lower numerical values.
 func (o GetNetworkOptimizationsOptimizationOutput) Sequence() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) int { return v.Sequence }).(pulumi.IntOutput)
 }
@@ -11754,17 +12035,17 @@ func (o GetNetworkOptimizationsOptimizationOutput) SiteVersion() pulumi.IntOutpu
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) int { return v.SiteVersion }).(pulumi.IntOutput)
 }
 
-// Whether to enable smart routing service.
+// (String) Whether to enable smart routing service.
 func (o GetNetworkOptimizationsOptimizationOutput) SmartRouting() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.SmartRouting }).(pulumi.StringOutput)
 }
 
-// Maximum upload file size.
+// (String) Maximum upload file size.
 func (o GetNetworkOptimizationsOptimizationOutput) UploadMaxFilesize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.UploadMaxFilesize }).(pulumi.StringOutput)
 }
 
-// Whether to enable Websocket.
+// (String) Whether to enable Websocket.
 func (o GetNetworkOptimizationsOptimizationOutput) Websocket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsOptimization) string { return v.Websocket }).(pulumi.StringOutput)
 }
@@ -11794,47 +12075,47 @@ type GetOriginRulesRule struct {
 	ConfigId string `pulumi:"configId"`
 	// The type of the Configuration. Valid values: `global`, `rule`.
 	ConfigType string `pulumi:"configType"`
-	// Overrides the DNS record for the origin request.
+	// (String) Overrides the DNS record for the origin request.
 	DnsRecord string `pulumi:"dnsRecord"`
-	// Specifies whether to follow 302 redirects from the origin.
+	// (String) Specifies whether to follow 302 redirects from the origin.
 	Follow302Enable string `pulumi:"follow302Enable"`
-	// The maximum number of 302 redirects to follow.
+	// (String) The maximum number of 302 redirects to follow.
 	Follow302MaxTries string `pulumi:"follow302MaxTries"`
-	// Specifies whether to retain the original request parameters when following a redirect.
+	// (String) Specifies whether to retain the original request parameters when following a redirect.
 	Follow302RetainArgs string `pulumi:"follow302RetainArgs"`
-	// Specifies whether to retain the original request header when following a redirect.
+	// (String) Specifies whether to retain the original request header when following a redirect.
 	Follow302RetainHeader string `pulumi:"follow302RetainHeader"`
-	// The host to use for the origin request after following a 302 redirect.
+	// (String) The host to use for the origin request after following a 302 redirect.
 	Follow302TargetHost string `pulumi:"follow302TargetHost"`
-	// The ID of the Origin Rule.
+	// (String) The ID of the Origin Rule.
 	Id string `pulumi:"id"`
-	// The Host header carried in the origin request.
+	// (String) The Host header carried in the origin request.
 	OriginHost string `pulumi:"originHost"`
-	// The origin server port used for origin requests over HTTP.
+	// (String) The origin server port used for origin requests over HTTP.
 	OriginHttpPort string `pulumi:"originHttpPort"`
-	// The origin server port used for origin requests over HTTPS.
+	// (String) The origin server port used for origin requests over HTTPS.
 	OriginHttpsPort string `pulumi:"originHttpsPort"`
-	// Specifies whether mTLS is enabled.
+	// (String) Specifies whether mTLS is enabled.
 	OriginMtls string `pulumi:"originMtls"`
-	// The read timeout, in seconds, for the origin server.
+	// (String) The read timeout, in seconds, for the origin server.
 	OriginReadTimeout string `pulumi:"originReadTimeout"`
-	// The protocol used for origin requests.
+	// (String) The protocol used for origin requests.
 	OriginScheme string `pulumi:"originScheme"`
-	// The SNI carried in the origin request.
+	// (String) The SNI carried in the origin request.
 	OriginSni string `pulumi:"originSni"`
-	// Specifies whether to verify the origin server certificate.
+	// (String) Specifies whether to verify the origin server certificate.
 	OriginVerify string `pulumi:"originVerify"`
-	// Specifies whether to use range-based requests to retrieve files from the origin.
+	// (String) Specifies whether to use range-based requests to retrieve files from the origin.
 	Range string `pulumi:"range"`
-	// The size of each chunk for range requests.
+	// (String) The size of each chunk for range requests.
 	RangeChunkSize string `pulumi:"rangeChunkSize"`
-	// Rule content.
+	// (String) Rule content.
 	Rule string `pulumi:"rule"`
-	// Rule switch.
+	// (String) Rule switch.
 	RuleEnable string `pulumi:"ruleEnable"`
 	// The name of the rule.
 	RuleName string `pulumi:"ruleName"`
-	// The rule execution order prioritizes lower numerical values.
+	// (Int) The rule execution order prioritizes lower numerical values.
 	Sequence int `pulumi:"sequence"`
 	// The version of the site.
 	SiteVersion int `pulumi:"siteVersion"`
@@ -11856,47 +12137,47 @@ type GetOriginRulesRuleArgs struct {
 	ConfigId pulumi.StringInput `pulumi:"configId"`
 	// The type of the Configuration. Valid values: `global`, `rule`.
 	ConfigType pulumi.StringInput `pulumi:"configType"`
-	// Overrides the DNS record for the origin request.
+	// (String) Overrides the DNS record for the origin request.
 	DnsRecord pulumi.StringInput `pulumi:"dnsRecord"`
-	// Specifies whether to follow 302 redirects from the origin.
+	// (String) Specifies whether to follow 302 redirects from the origin.
 	Follow302Enable pulumi.StringInput `pulumi:"follow302Enable"`
-	// The maximum number of 302 redirects to follow.
+	// (String) The maximum number of 302 redirects to follow.
 	Follow302MaxTries pulumi.StringInput `pulumi:"follow302MaxTries"`
-	// Specifies whether to retain the original request parameters when following a redirect.
+	// (String) Specifies whether to retain the original request parameters when following a redirect.
 	Follow302RetainArgs pulumi.StringInput `pulumi:"follow302RetainArgs"`
-	// Specifies whether to retain the original request header when following a redirect.
+	// (String) Specifies whether to retain the original request header when following a redirect.
 	Follow302RetainHeader pulumi.StringInput `pulumi:"follow302RetainHeader"`
-	// The host to use for the origin request after following a 302 redirect.
+	// (String) The host to use for the origin request after following a 302 redirect.
 	Follow302TargetHost pulumi.StringInput `pulumi:"follow302TargetHost"`
-	// The ID of the Origin Rule.
+	// (String) The ID of the Origin Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Host header carried in the origin request.
+	// (String) The Host header carried in the origin request.
 	OriginHost pulumi.StringInput `pulumi:"originHost"`
-	// The origin server port used for origin requests over HTTP.
+	// (String) The origin server port used for origin requests over HTTP.
 	OriginHttpPort pulumi.StringInput `pulumi:"originHttpPort"`
-	// The origin server port used for origin requests over HTTPS.
+	// (String) The origin server port used for origin requests over HTTPS.
 	OriginHttpsPort pulumi.StringInput `pulumi:"originHttpsPort"`
-	// Specifies whether mTLS is enabled.
+	// (String) Specifies whether mTLS is enabled.
 	OriginMtls pulumi.StringInput `pulumi:"originMtls"`
-	// The read timeout, in seconds, for the origin server.
+	// (String) The read timeout, in seconds, for the origin server.
 	OriginReadTimeout pulumi.StringInput `pulumi:"originReadTimeout"`
-	// The protocol used for origin requests.
+	// (String) The protocol used for origin requests.
 	OriginScheme pulumi.StringInput `pulumi:"originScheme"`
-	// The SNI carried in the origin request.
+	// (String) The SNI carried in the origin request.
 	OriginSni pulumi.StringInput `pulumi:"originSni"`
-	// Specifies whether to verify the origin server certificate.
+	// (String) Specifies whether to verify the origin server certificate.
 	OriginVerify pulumi.StringInput `pulumi:"originVerify"`
-	// Specifies whether to use range-based requests to retrieve files from the origin.
+	// (String) Specifies whether to use range-based requests to retrieve files from the origin.
 	Range pulumi.StringInput `pulumi:"range"`
-	// The size of each chunk for range requests.
+	// (String) The size of each chunk for range requests.
 	RangeChunkSize pulumi.StringInput `pulumi:"rangeChunkSize"`
-	// Rule content.
+	// (String) Rule content.
 	Rule pulumi.StringInput `pulumi:"rule"`
-	// Rule switch.
+	// (String) Rule switch.
 	RuleEnable pulumi.StringInput `pulumi:"ruleEnable"`
 	// The name of the rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// The rule execution order prioritizes lower numerical values.
+	// (Int) The rule execution order prioritizes lower numerical values.
 	Sequence pulumi.IntInput `pulumi:"sequence"`
 	// The version of the site.
 	SiteVersion pulumi.IntInput `pulumi:"siteVersion"`
@@ -11963,97 +12244,97 @@ func (o GetOriginRulesRuleOutput) ConfigType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.ConfigType }).(pulumi.StringOutput)
 }
 
-// Overrides the DNS record for the origin request.
+// (String) Overrides the DNS record for the origin request.
 func (o GetOriginRulesRuleOutput) DnsRecord() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.DnsRecord }).(pulumi.StringOutput)
 }
 
-// Specifies whether to follow 302 redirects from the origin.
+// (String) Specifies whether to follow 302 redirects from the origin.
 func (o GetOriginRulesRuleOutput) Follow302Enable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Follow302Enable }).(pulumi.StringOutput)
 }
 
-// The maximum number of 302 redirects to follow.
+// (String) The maximum number of 302 redirects to follow.
 func (o GetOriginRulesRuleOutput) Follow302MaxTries() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Follow302MaxTries }).(pulumi.StringOutput)
 }
 
-// Specifies whether to retain the original request parameters when following a redirect.
+// (String) Specifies whether to retain the original request parameters when following a redirect.
 func (o GetOriginRulesRuleOutput) Follow302RetainArgs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Follow302RetainArgs }).(pulumi.StringOutput)
 }
 
-// Specifies whether to retain the original request header when following a redirect.
+// (String) Specifies whether to retain the original request header when following a redirect.
 func (o GetOriginRulesRuleOutput) Follow302RetainHeader() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Follow302RetainHeader }).(pulumi.StringOutput)
 }
 
-// The host to use for the origin request after following a 302 redirect.
+// (String) The host to use for the origin request after following a 302 redirect.
 func (o GetOriginRulesRuleOutput) Follow302TargetHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Follow302TargetHost }).(pulumi.StringOutput)
 }
 
-// The ID of the Origin Rule.
+// (String) The ID of the Origin Rule.
 func (o GetOriginRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Host header carried in the origin request.
+// (String) The Host header carried in the origin request.
 func (o GetOriginRulesRuleOutput) OriginHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginHost }).(pulumi.StringOutput)
 }
 
-// The origin server port used for origin requests over HTTP.
+// (String) The origin server port used for origin requests over HTTP.
 func (o GetOriginRulesRuleOutput) OriginHttpPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginHttpPort }).(pulumi.StringOutput)
 }
 
-// The origin server port used for origin requests over HTTPS.
+// (String) The origin server port used for origin requests over HTTPS.
 func (o GetOriginRulesRuleOutput) OriginHttpsPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginHttpsPort }).(pulumi.StringOutput)
 }
 
-// Specifies whether mTLS is enabled.
+// (String) Specifies whether mTLS is enabled.
 func (o GetOriginRulesRuleOutput) OriginMtls() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginMtls }).(pulumi.StringOutput)
 }
 
-// The read timeout, in seconds, for the origin server.
+// (String) The read timeout, in seconds, for the origin server.
 func (o GetOriginRulesRuleOutput) OriginReadTimeout() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginReadTimeout }).(pulumi.StringOutput)
 }
 
-// The protocol used for origin requests.
+// (String) The protocol used for origin requests.
 func (o GetOriginRulesRuleOutput) OriginScheme() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginScheme }).(pulumi.StringOutput)
 }
 
-// The SNI carried in the origin request.
+// (String) The SNI carried in the origin request.
 func (o GetOriginRulesRuleOutput) OriginSni() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginSni }).(pulumi.StringOutput)
 }
 
-// Specifies whether to verify the origin server certificate.
+// (String) Specifies whether to verify the origin server certificate.
 func (o GetOriginRulesRuleOutput) OriginVerify() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.OriginVerify }).(pulumi.StringOutput)
 }
 
-// Specifies whether to use range-based requests to retrieve files from the origin.
+// (String) Specifies whether to use range-based requests to retrieve files from the origin.
 func (o GetOriginRulesRuleOutput) Range() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Range }).(pulumi.StringOutput)
 }
 
-// The size of each chunk for range requests.
+// (String) The size of each chunk for range requests.
 func (o GetOriginRulesRuleOutput) RangeChunkSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.RangeChunkSize }).(pulumi.StringOutput)
 }
 
-// Rule content.
+// (String) Rule content.
 func (o GetOriginRulesRuleOutput) Rule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.Rule }).(pulumi.StringOutput)
 }
 
-// Rule switch.
+// (String) Rule switch.
 func (o GetOriginRulesRuleOutput) RuleEnable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.RuleEnable }).(pulumi.StringOutput)
 }
@@ -12063,7 +12344,7 @@ func (o GetOriginRulesRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// The rule execution order prioritizes lower numerical values.
+// (Int) The rule execution order prioritizes lower numerical values.
 func (o GetOriginRulesRuleOutput) Sequence() pulumi.IntOutput {
 	return o.ApplyT(func(v GetOriginRulesRule) int { return v.Sequence }).(pulumi.IntOutput)
 }
@@ -12094,21 +12375,21 @@ func (o GetOriginRulesRuleArrayOutput) Index(i pulumi.IntInput) GetOriginRulesRu
 }
 
 type GetRoutineCodeVersionsVersion struct {
-	// The build ID of the code version.
+	// (Int) The build ID of the code version.
 	BuildId int `pulumi:"buildId"`
-	// The description of the code version.
+	// (String) The description of the code version.
 	CodeDescription string `pulumi:"codeDescription"`
-	// The code version number.
+	// (String) The code version number.
 	CodeVersion string `pulumi:"codeVersion"`
-	// The time when the code version was created, in RFC 3339 (UTC) format.
+	// (String) The time when the code version was created, in RFC 3339 (UTC) format.
 	CreateTime string `pulumi:"createTime"`
-	// The environment bundled with the code version. Valid values: `staging`, `production`.
+	// (String) The environment bundled with the code version. Valid values: `staging`, `production`.
 	DeployEnv string `pulumi:"deployEnv"`
-	// Whether the code version bundles environment variables.
+	// (Bool) Whether the code version bundles environment variables.
 	HasEnvVars bool `pulumi:"hasEnvVars"`
-	// The ID of the code version. Same as `codeVersion`.
+	// (String) The ID of the code version. Same as `codeVersion`.
 	Id string `pulumi:"id"`
-	// The status of the code version.
+	// (String) The status of the code version.
 	Status string `pulumi:"status"`
 }
 
@@ -12124,21 +12405,21 @@ type GetRoutineCodeVersionsVersionInput interface {
 }
 
 type GetRoutineCodeVersionsVersionArgs struct {
-	// The build ID of the code version.
+	// (Int) The build ID of the code version.
 	BuildId pulumi.IntInput `pulumi:"buildId"`
-	// The description of the code version.
+	// (String) The description of the code version.
 	CodeDescription pulumi.StringInput `pulumi:"codeDescription"`
-	// The code version number.
+	// (String) The code version number.
 	CodeVersion pulumi.StringInput `pulumi:"codeVersion"`
-	// The time when the code version was created, in RFC 3339 (UTC) format.
+	// (String) The time when the code version was created, in RFC 3339 (UTC) format.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The environment bundled with the code version. Valid values: `staging`, `production`.
+	// (String) The environment bundled with the code version. Valid values: `staging`, `production`.
 	DeployEnv pulumi.StringInput `pulumi:"deployEnv"`
-	// Whether the code version bundles environment variables.
+	// (Bool) Whether the code version bundles environment variables.
 	HasEnvVars pulumi.BoolInput `pulumi:"hasEnvVars"`
-	// The ID of the code version. Same as `codeVersion`.
+	// (String) The ID of the code version. Same as `codeVersion`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the code version.
+	// (String) The status of the code version.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -12193,42 +12474,42 @@ func (o GetRoutineCodeVersionsVersionOutput) ToGetRoutineCodeVersionsVersionOutp
 	return o
 }
 
-// The build ID of the code version.
+// (Int) The build ID of the code version.
 func (o GetRoutineCodeVersionsVersionOutput) BuildId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) int { return v.BuildId }).(pulumi.IntOutput)
 }
 
-// The description of the code version.
+// (String) The description of the code version.
 func (o GetRoutineCodeVersionsVersionOutput) CodeDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) string { return v.CodeDescription }).(pulumi.StringOutput)
 }
 
-// The code version number.
+// (String) The code version number.
 func (o GetRoutineCodeVersionsVersionOutput) CodeVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) string { return v.CodeVersion }).(pulumi.StringOutput)
 }
 
-// The time when the code version was created, in RFC 3339 (UTC) format.
+// (String) The time when the code version was created, in RFC 3339 (UTC) format.
 func (o GetRoutineCodeVersionsVersionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The environment bundled with the code version. Valid values: `staging`, `production`.
+// (String) The environment bundled with the code version. Valid values: `staging`, `production`.
 func (o GetRoutineCodeVersionsVersionOutput) DeployEnv() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) string { return v.DeployEnv }).(pulumi.StringOutput)
 }
 
-// Whether the code version bundles environment variables.
+// (Bool) Whether the code version bundles environment variables.
 func (o GetRoutineCodeVersionsVersionOutput) HasEnvVars() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) bool { return v.HasEnvVars }).(pulumi.BoolOutput)
 }
 
-// The ID of the code version. Same as `codeVersion`.
+// (String) The ID of the code version. Same as `codeVersion`.
 func (o GetRoutineCodeVersionsVersionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the code version.
+// (String) The status of the code version.
 func (o GetRoutineCodeVersionsVersionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsVersion) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -12253,28 +12534,206 @@ func (o GetRoutineCodeVersionsVersionArrayOutput) Index(i pulumi.IntInput) GetRo
 	}).(GetRoutineCodeVersionsVersionOutput)
 }
 
+type GetSiteEnvironmentsEnvironment struct {
+	// (String) The time when the environment was created.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The name of the environment.
+	EnvironmentName string `pulumi:"environmentName"`
+	// (String) The ID of the Site Environment.
+	Id string `pulumi:"id"`
+	// (Bool) Indicates whether the environment is the default environment.
+	IsDefault bool `pulumi:"isDefault"`
+	// (Int) The previous version number.
+	PreSiteVersion int `pulumi:"preSiteVersion"`
+	// (Int) The priority.
+	Priority int `pulumi:"priority"`
+	// (Bool) Indicates whether the environment is read-only.
+	ReadOnly bool `pulumi:"readOnly"`
+	// (String) The environment rule.
+	Rule string `pulumi:"rule"`
+	// (Int) The version number of the site.
+	SiteVersion int `pulumi:"siteVersion"`
+	// (String) The time when the environment was updated.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetSiteEnvironmentsEnvironmentInput is an input type that accepts GetSiteEnvironmentsEnvironmentArgs and GetSiteEnvironmentsEnvironmentOutput values.
+// You can construct a concrete instance of `GetSiteEnvironmentsEnvironmentInput` via:
+//
+//	GetSiteEnvironmentsEnvironmentArgs{...}
+type GetSiteEnvironmentsEnvironmentInput interface {
+	pulumi.Input
+
+	ToGetSiteEnvironmentsEnvironmentOutput() GetSiteEnvironmentsEnvironmentOutput
+	ToGetSiteEnvironmentsEnvironmentOutputWithContext(context.Context) GetSiteEnvironmentsEnvironmentOutput
+}
+
+type GetSiteEnvironmentsEnvironmentArgs struct {
+	// (String) The time when the environment was created.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The name of the environment.
+	EnvironmentName pulumi.StringInput `pulumi:"environmentName"`
+	// (String) The ID of the Site Environment.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Bool) Indicates whether the environment is the default environment.
+	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
+	// (Int) The previous version number.
+	PreSiteVersion pulumi.IntInput `pulumi:"preSiteVersion"`
+	// (Int) The priority.
+	Priority pulumi.IntInput `pulumi:"priority"`
+	// (Bool) Indicates whether the environment is read-only.
+	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
+	// (String) The environment rule.
+	Rule pulumi.StringInput `pulumi:"rule"`
+	// (Int) The version number of the site.
+	SiteVersion pulumi.IntInput `pulumi:"siteVersion"`
+	// (String) The time when the environment was updated.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetSiteEnvironmentsEnvironmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSiteEnvironmentsEnvironment)(nil)).Elem()
+}
+
+func (i GetSiteEnvironmentsEnvironmentArgs) ToGetSiteEnvironmentsEnvironmentOutput() GetSiteEnvironmentsEnvironmentOutput {
+	return i.ToGetSiteEnvironmentsEnvironmentOutputWithContext(context.Background())
+}
+
+func (i GetSiteEnvironmentsEnvironmentArgs) ToGetSiteEnvironmentsEnvironmentOutputWithContext(ctx context.Context) GetSiteEnvironmentsEnvironmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSiteEnvironmentsEnvironmentOutput)
+}
+
+// GetSiteEnvironmentsEnvironmentArrayInput is an input type that accepts GetSiteEnvironmentsEnvironmentArray and GetSiteEnvironmentsEnvironmentArrayOutput values.
+// You can construct a concrete instance of `GetSiteEnvironmentsEnvironmentArrayInput` via:
+//
+//	GetSiteEnvironmentsEnvironmentArray{ GetSiteEnvironmentsEnvironmentArgs{...} }
+type GetSiteEnvironmentsEnvironmentArrayInput interface {
+	pulumi.Input
+
+	ToGetSiteEnvironmentsEnvironmentArrayOutput() GetSiteEnvironmentsEnvironmentArrayOutput
+	ToGetSiteEnvironmentsEnvironmentArrayOutputWithContext(context.Context) GetSiteEnvironmentsEnvironmentArrayOutput
+}
+
+type GetSiteEnvironmentsEnvironmentArray []GetSiteEnvironmentsEnvironmentInput
+
+func (GetSiteEnvironmentsEnvironmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSiteEnvironmentsEnvironment)(nil)).Elem()
+}
+
+func (i GetSiteEnvironmentsEnvironmentArray) ToGetSiteEnvironmentsEnvironmentArrayOutput() GetSiteEnvironmentsEnvironmentArrayOutput {
+	return i.ToGetSiteEnvironmentsEnvironmentArrayOutputWithContext(context.Background())
+}
+
+func (i GetSiteEnvironmentsEnvironmentArray) ToGetSiteEnvironmentsEnvironmentArrayOutputWithContext(ctx context.Context) GetSiteEnvironmentsEnvironmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSiteEnvironmentsEnvironmentArrayOutput)
+}
+
+type GetSiteEnvironmentsEnvironmentOutput struct{ *pulumi.OutputState }
+
+func (GetSiteEnvironmentsEnvironmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSiteEnvironmentsEnvironment)(nil)).Elem()
+}
+
+func (o GetSiteEnvironmentsEnvironmentOutput) ToGetSiteEnvironmentsEnvironmentOutput() GetSiteEnvironmentsEnvironmentOutput {
+	return o
+}
+
+func (o GetSiteEnvironmentsEnvironmentOutput) ToGetSiteEnvironmentsEnvironmentOutputWithContext(ctx context.Context) GetSiteEnvironmentsEnvironmentOutput {
+	return o
+}
+
+// (String) The time when the environment was created.
+func (o GetSiteEnvironmentsEnvironmentOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) The name of the environment.
+func (o GetSiteEnvironmentsEnvironmentOutput) EnvironmentName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) string { return v.EnvironmentName }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Site Environment.
+func (o GetSiteEnvironmentsEnvironmentOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (Bool) Indicates whether the environment is the default environment.
+func (o GetSiteEnvironmentsEnvironmentOutput) IsDefault() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) bool { return v.IsDefault }).(pulumi.BoolOutput)
+}
+
+// (Int) The previous version number.
+func (o GetSiteEnvironmentsEnvironmentOutput) PreSiteVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) int { return v.PreSiteVersion }).(pulumi.IntOutput)
+}
+
+// (Int) The priority.
+func (o GetSiteEnvironmentsEnvironmentOutput) Priority() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) int { return v.Priority }).(pulumi.IntOutput)
+}
+
+// (Bool) Indicates whether the environment is read-only.
+func (o GetSiteEnvironmentsEnvironmentOutput) ReadOnly() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) bool { return v.ReadOnly }).(pulumi.BoolOutput)
+}
+
+// (String) The environment rule.
+func (o GetSiteEnvironmentsEnvironmentOutput) Rule() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) string { return v.Rule }).(pulumi.StringOutput)
+}
+
+// (Int) The version number of the site.
+func (o GetSiteEnvironmentsEnvironmentOutput) SiteVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) int { return v.SiteVersion }).(pulumi.IntOutput)
+}
+
+// (String) The time when the environment was updated.
+func (o GetSiteEnvironmentsEnvironmentOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSiteEnvironmentsEnvironment) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetSiteEnvironmentsEnvironmentArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSiteEnvironmentsEnvironmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSiteEnvironmentsEnvironment)(nil)).Elem()
+}
+
+func (o GetSiteEnvironmentsEnvironmentArrayOutput) ToGetSiteEnvironmentsEnvironmentArrayOutput() GetSiteEnvironmentsEnvironmentArrayOutput {
+	return o
+}
+
+func (o GetSiteEnvironmentsEnvironmentArrayOutput) ToGetSiteEnvironmentsEnvironmentArrayOutputWithContext(ctx context.Context) GetSiteEnvironmentsEnvironmentArrayOutput {
+	return o
+}
+
+func (o GetSiteEnvironmentsEnvironmentArrayOutput) Index(i pulumi.IntInput) GetSiteEnvironmentsEnvironmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSiteEnvironmentsEnvironment {
+		return vs[0].([]GetSiteEnvironmentsEnvironment)[vs[1].(int)]
+	}).(GetSiteEnvironmentsEnvironmentOutput)
+}
+
 type GetSitesSite struct {
 	// Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
 	AccessType string `pulumi:"accessType"`
 	// Acceleration area
 	Coverage string `pulumi:"coverage"`
-	// Creation time
+	// (String) Creation time
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (Int) The ID of the resource supplied above.
 	Id int `pulumi:"id"`
-	// The ID of the associated package instance.
+	// (String) The ID of the associated package instance.
 	InstanceId string `pulumi:"instanceId"`
-	// Modification time
+	// (String) Modification time
 	ModifyTime string `pulumi:"modifyTime"`
-	// Site Resolution Name Server List
+	// (String) Site Resolution Name Server List
 	NameServerList string `pulumi:"nameServerList"`
 	// The ID of the resource group
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Site ID
+	// (Int) Site ID
 	SiteId int `pulumi:"siteId"`
 	// Site Name
 	SiteName string `pulumi:"siteName"`
-	// The status of the resource
+	// The status of the site. Supported values:
 	Status string `pulumi:"status"`
 }
 
@@ -12294,23 +12753,23 @@ type GetSitesSiteArgs struct {
 	AccessType pulumi.StringInput `pulumi:"accessType"`
 	// Acceleration area
 	Coverage pulumi.StringInput `pulumi:"coverage"`
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (Int) The ID of the resource supplied above.
 	Id pulumi.IntInput `pulumi:"id"`
-	// The ID of the associated package instance.
+	// (String) The ID of the associated package instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Modification time
+	// (String) Modification time
 	ModifyTime pulumi.StringInput `pulumi:"modifyTime"`
-	// Site Resolution Name Server List
+	// (String) Site Resolution Name Server List
 	NameServerList pulumi.StringInput `pulumi:"nameServerList"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Site ID
+	// (Int) Site ID
 	SiteId pulumi.IntInput `pulumi:"siteId"`
 	// Site Name
 	SiteName pulumi.StringInput `pulumi:"siteName"`
-	// The status of the resource
+	// The status of the site. Supported values:
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -12375,27 +12834,27 @@ func (o GetSitesSiteOutput) Coverage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.Coverage }).(pulumi.StringOutput)
 }
 
-// Creation time
+// (String) Creation time
 func (o GetSitesSiteOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (Int) The ID of the resource supplied above.
 func (o GetSitesSiteOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSitesSite) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The ID of the associated package instance.
+// (String) The ID of the associated package instance.
 func (o GetSitesSiteOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Modification time
+// (String) Modification time
 func (o GetSitesSiteOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.ModifyTime }).(pulumi.StringOutput)
 }
 
-// Site Resolution Name Server List
+// (String) Site Resolution Name Server List
 func (o GetSitesSiteOutput) NameServerList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.NameServerList }).(pulumi.StringOutput)
 }
@@ -12405,7 +12864,7 @@ func (o GetSitesSiteOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Site ID
+// (Int) Site ID
 func (o GetSitesSiteOutput) SiteId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSitesSite) int { return v.SiteId }).(pulumi.IntOutput)
 }
@@ -12415,7 +12874,7 @@ func (o GetSitesSiteOutput) SiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.SiteName }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// The status of the site. Supported values:
 func (o GetSitesSiteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSitesSite) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -12635,23 +13094,23 @@ func (o GetWafRulesetsQueryArgsPtrOutput) OrderBy() pulumi.StringPtrOutput {
 }
 
 type GetWafRulesetsSet struct {
-	// The list of match objects.
+	// (List) The list of match objects.
 	Fields []string `pulumi:"fields"`
-	// The ID of the WAF Rule Set.
+	// (String) The ID of the WAF Rule Set.
 	Id string `pulumi:"id"`
-	// The name of the rule set.
+	// (String) The name of the rule set.
 	Name string `pulumi:"name"`
 	// The WAF operation phase.
 	Phase string `pulumi:"phase"`
-	// The ID of the WAF rule set.
+	// (String) The ID of the WAF rule set.
 	RulesetId string `pulumi:"rulesetId"`
 	// The status of the rule set. Valid values: `on`, `off`.
 	Status string `pulumi:"status"`
-	// Protection target type in http_bot.
+	// (String) Protection target type in `httpBot`.
 	Target string `pulumi:"target"`
-	// The list of rule types.
+	// (List) The list of rule types.
 	Types []string `pulumi:"types"`
-	// The last modification time of the rule set.
+	// (String) The last modification time of the rule set.
 	UpdateTime string `pulumi:"updateTime"`
 }
 
@@ -12667,23 +13126,23 @@ type GetWafRulesetsSetInput interface {
 }
 
 type GetWafRulesetsSetArgs struct {
-	// The list of match objects.
+	// (List) The list of match objects.
 	Fields pulumi.StringArrayInput `pulumi:"fields"`
-	// The ID of the WAF Rule Set.
+	// (String) The ID of the WAF Rule Set.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the rule set.
+	// (String) The name of the rule set.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The WAF operation phase.
 	Phase pulumi.StringInput `pulumi:"phase"`
-	// The ID of the WAF rule set.
+	// (String) The ID of the WAF rule set.
 	RulesetId pulumi.StringInput `pulumi:"rulesetId"`
 	// The status of the rule set. Valid values: `on`, `off`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Protection target type in http_bot.
+	// (String) Protection target type in `httpBot`.
 	Target pulumi.StringInput `pulumi:"target"`
-	// The list of rule types.
+	// (List) The list of rule types.
 	Types pulumi.StringArrayInput `pulumi:"types"`
-	// The last modification time of the rule set.
+	// (String) The last modification time of the rule set.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
 }
 
@@ -12738,17 +13197,17 @@ func (o GetWafRulesetsSetOutput) ToGetWafRulesetsSetOutputWithContext(ctx contex
 	return o
 }
 
-// The list of match objects.
+// (List) The list of match objects.
 func (o GetWafRulesetsSetOutput) Fields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) []string { return v.Fields }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the WAF Rule Set.
+// (String) The ID of the WAF Rule Set.
 func (o GetWafRulesetsSetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the rule set.
+// (String) The name of the rule set.
 func (o GetWafRulesetsSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -12758,7 +13217,7 @@ func (o GetWafRulesetsSetOutput) Phase() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) string { return v.Phase }).(pulumi.StringOutput)
 }
 
-// The ID of the WAF rule set.
+// (String) The ID of the WAF rule set.
 func (o GetWafRulesetsSetOutput) RulesetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) string { return v.RulesetId }).(pulumi.StringOutput)
 }
@@ -12768,17 +13227,17 @@ func (o GetWafRulesetsSetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Protection target type in http_bot.
+// (String) Protection target type in `httpBot`.
 func (o GetWafRulesetsSetOutput) Target() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) string { return v.Target }).(pulumi.StringOutput)
 }
 
-// The list of rule types.
+// (List) The list of rule types.
 func (o GetWafRulesetsSetOutput) Types() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) []string { return v.Types }).(pulumi.StringArrayOutput)
 }
 
-// The last modification time of the rule set.
+// (String) The last modification time of the rule set.
 func (o GetWafRulesetsSetOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsSet) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -12804,6 +13263,10 @@ func (o GetWafRulesetsSetArrayOutput) Index(i pulumi.IntInput) GetWafRulesetsSet
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ErrorPagesRedirectRuleErrorPagesRedirectInput)(nil)).Elem(), ErrorPagesRedirectRuleErrorPagesRedirectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ErrorPagesRedirectRuleErrorPagesRedirectArrayInput)(nil)).Elem(), ErrorPagesRedirectRuleErrorPagesRedirectArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ErrorPagesRedirectRuleTimeoutsInput)(nil)).Elem(), ErrorPagesRedirectRuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ErrorPagesRedirectRuleTimeoutsPtrInput)(nil)).Elem(), ErrorPagesRedirectRuleTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationInput)(nil)).Elem(), HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArrayInput)(nil)).Elem(), HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HttpIncomingResponseHeaderModificationRuleResponseHeaderModificationInput)(nil)).Elem(), HttpIncomingResponseHeaderModificationRuleResponseHeaderModificationArgs{})
@@ -12944,12 +13407,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginRulesRuleArrayInput)(nil)).Elem(), GetOriginRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRoutineCodeVersionsVersionInput)(nil)).Elem(), GetRoutineCodeVersionsVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRoutineCodeVersionsVersionArrayInput)(nil)).Elem(), GetRoutineCodeVersionsVersionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSiteEnvironmentsEnvironmentInput)(nil)).Elem(), GetSiteEnvironmentsEnvironmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSiteEnvironmentsEnvironmentArrayInput)(nil)).Elem(), GetSiteEnvironmentsEnvironmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSitesSiteInput)(nil)).Elem(), GetSitesSiteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSitesSiteArrayInput)(nil)).Elem(), GetSitesSiteArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWafRulesetsQueryArgsInput)(nil)).Elem(), GetWafRulesetsQueryArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWafRulesetsQueryArgsPtrInput)(nil)).Elem(), GetWafRulesetsQueryArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWafRulesetsSetInput)(nil)).Elem(), GetWafRulesetsSetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWafRulesetsSetArrayInput)(nil)).Elem(), GetWafRulesetsSetArray{})
+	pulumi.RegisterOutputType(ErrorPagesRedirectRuleErrorPagesRedirectOutput{})
+	pulumi.RegisterOutputType(ErrorPagesRedirectRuleErrorPagesRedirectArrayOutput{})
+	pulumi.RegisterOutputType(ErrorPagesRedirectRuleTimeoutsOutput{})
+	pulumi.RegisterOutputType(ErrorPagesRedirectRuleTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationOutput{})
 	pulumi.RegisterOutputType(HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArrayOutput{})
 	pulumi.RegisterOutputType(HttpIncomingResponseHeaderModificationRuleResponseHeaderModificationOutput{})
@@ -13090,6 +13559,8 @@ func init() {
 	pulumi.RegisterOutputType(GetOriginRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetRoutineCodeVersionsVersionOutput{})
 	pulumi.RegisterOutputType(GetRoutineCodeVersionsVersionArrayOutput{})
+	pulumi.RegisterOutputType(GetSiteEnvironmentsEnvironmentOutput{})
+	pulumi.RegisterOutputType(GetSiteEnvironmentsEnvironmentArrayOutput{})
 	pulumi.RegisterOutputType(GetSitesSiteOutput{})
 	pulumi.RegisterOutputType(GetSitesSiteArrayOutput{})
 	pulumi.RegisterOutputType(GetWafRulesetsQueryArgsOutput{})

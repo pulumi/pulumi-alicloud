@@ -41,7 +41,9 @@ class SiteMonitorArgs:
         :param pulumi.Input[_builtins.str] agent_group: The type of the detection point. Default value: `PC`. Valid values: `PC`, `MOBILE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_ids: Field `alert_ids` has been deprecated from provider version 1.262.0.
         :param pulumi.Input['SiteMonitorCustomScheduleArgs'] custom_schedule: Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `custom_schedule` below.
-        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+               
+               > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
         :param pulumi.Input[Sequence[pulumi.Input['SiteMonitorIspCityArgs']]] isp_cities: The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `isp_cities` below.
         :param pulumi.Input['SiteMonitorOptionJsonArgs'] option_json: The extended options of the protocol that is used by the site monitoring task. See `option_json` below.
         :param pulumi.Input[_builtins.str] options_json: Field `options_json` has been deprecated from provider version 1.262.0. New field `option_json` instead.
@@ -150,7 +152,9 @@ class SiteMonitorArgs:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+        The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+
+        > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
         """
         return pulumi.get(self, "interval")
 
@@ -231,17 +235,19 @@ class _SiteMonitorState:
         :param pulumi.Input[_builtins.str] address: The URL or IP address monitored by the site monitoring task.
         :param pulumi.Input[_builtins.str] agent_group: The type of the detection point. Default value: `PC`. Valid values: `PC`, `MOBILE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_ids: Field `alert_ids` has been deprecated from provider version 1.262.0.
-        :param pulumi.Input[_builtins.str] create_time: (Deprecated since v1.262.0) Field `create_time` has been deprecated from provider version 1.262.0.
+        :param pulumi.Input[_builtins.str] create_time: (Deprecated since v1.262.0, String) Field `create_time` has been deprecated from provider version 1.262.0.
         :param pulumi.Input['SiteMonitorCustomScheduleArgs'] custom_schedule: Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `custom_schedule` below.
-        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+               
+               > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
         :param pulumi.Input[Sequence[pulumi.Input['SiteMonitorIspCityArgs']]] isp_cities: The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `isp_cities` below.
         :param pulumi.Input['SiteMonitorOptionJsonArgs'] option_json: The extended options of the protocol that is used by the site monitoring task. See `option_json` below.
         :param pulumi.Input[_builtins.str] options_json: Field `options_json` has been deprecated from provider version 1.262.0. New field `option_json` instead.
         :param pulumi.Input[_builtins.str] status: The status of the site monitoring task. Valid values:
         :param pulumi.Input[_builtins.str] task_name: The name of the site monitoring task. The name must be 4 to 100 characters in length. The name can contain the following types of characters: letters, digits, and underscores.
-        :param pulumi.Input[_builtins.str] task_state: (Deprecated since v1.262.0) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
+        :param pulumi.Input[_builtins.str] task_state: (Deprecated since v1.262.0, String) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
         :param pulumi.Input[_builtins.str] task_type: The protocol of the site monitoring task. Currently, site monitoring supports the following protocols: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, and FTP.
-        :param pulumi.Input[_builtins.str] update_time: (Deprecated since v1.262.0) Field `update_time` has been deprecated from provider version 1.262.0.
+        :param pulumi.Input[_builtins.str] update_time: (Deprecated since v1.262.0, String) Field `update_time` has been deprecated from provider version 1.262.0.
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -329,7 +335,7 @@ class _SiteMonitorState:
     @_utilities.deprecated("""Field `create_time` has been deprecated from provider version 1.262.0.""")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Deprecated since v1.262.0) Field `create_time` has been deprecated from provider version 1.262.0.
+        (Deprecated since v1.262.0, String) Field `create_time` has been deprecated from provider version 1.262.0.
         """
         return pulumi.get(self, "create_time")
 
@@ -353,7 +359,9 @@ class _SiteMonitorState:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+        The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+
+        > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
         """
         return pulumi.get(self, "interval")
 
@@ -427,7 +435,7 @@ class _SiteMonitorState:
     @_utilities.deprecated("""Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.""")
     def task_state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Deprecated since v1.262.0) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
+        (Deprecated since v1.262.0, String) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
         """
         return pulumi.get(self, "task_state")
 
@@ -452,7 +460,7 @@ class _SiteMonitorState:
     @_utilities.deprecated("""Field `update_time` has been deprecated from provider version 1.262.0.""")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Deprecated since v1.262.0) Field `update_time` has been deprecated from provider version 1.262.0.
+        (Deprecated since v1.262.0, String) Field `update_time` has been deprecated from provider version 1.262.0.
         """
         return pulumi.get(self, "update_time")
 
@@ -562,7 +570,9 @@ class SiteMonitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] agent_group: The type of the detection point. Default value: `PC`. Valid values: `PC`, `MOBILE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_ids: Field `alert_ids` has been deprecated from provider version 1.262.0.
         :param pulumi.Input[Union['SiteMonitorCustomScheduleArgs', 'SiteMonitorCustomScheduleArgsDict', 'outputs.SiteMonitorCustomSchedule']] custom_schedule: Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `custom_schedule` below.
-        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+               
+               > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SiteMonitorIspCityArgs', 'SiteMonitorIspCityArgsDict', 'outputs.SiteMonitorIspCity']]]] isp_cities: The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `isp_cities` below.
         :param pulumi.Input[Union['SiteMonitorOptionJsonArgs', 'SiteMonitorOptionJsonArgsDict', 'outputs.SiteMonitorOptionJson']] option_json: The extended options of the protocol that is used by the site monitoring task. See `option_json` below.
         :param pulumi.Input[_builtins.str] options_json: Field `options_json` has been deprecated from provider version 1.262.0. New field `option_json` instead.
@@ -742,17 +752,19 @@ class SiteMonitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] address: The URL or IP address monitored by the site monitoring task.
         :param pulumi.Input[_builtins.str] agent_group: The type of the detection point. Default value: `PC`. Valid values: `PC`, `MOBILE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_ids: Field `alert_ids` has been deprecated from provider version 1.262.0.
-        :param pulumi.Input[_builtins.str] create_time: (Deprecated since v1.262.0) Field `create_time` has been deprecated from provider version 1.262.0.
+        :param pulumi.Input[_builtins.str] create_time: (Deprecated since v1.262.0, String) Field `create_time` has been deprecated from provider version 1.262.0.
         :param pulumi.Input[Union['SiteMonitorCustomScheduleArgs', 'SiteMonitorCustomScheduleArgsDict', 'outputs.SiteMonitorCustomSchedule']] custom_schedule: Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `custom_schedule` below.
-        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+        :param pulumi.Input[_builtins.str] interval: The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+               
+               > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SiteMonitorIspCityArgs', 'SiteMonitorIspCityArgsDict', 'outputs.SiteMonitorIspCity']]]] isp_cities: The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `isp_cities` below.
         :param pulumi.Input[Union['SiteMonitorOptionJsonArgs', 'SiteMonitorOptionJsonArgsDict', 'outputs.SiteMonitorOptionJson']] option_json: The extended options of the protocol that is used by the site monitoring task. See `option_json` below.
         :param pulumi.Input[_builtins.str] options_json: Field `options_json` has been deprecated from provider version 1.262.0. New field `option_json` instead.
         :param pulumi.Input[_builtins.str] status: The status of the site monitoring task. Valid values:
         :param pulumi.Input[_builtins.str] task_name: The name of the site monitoring task. The name must be 4 to 100 characters in length. The name can contain the following types of characters: letters, digits, and underscores.
-        :param pulumi.Input[_builtins.str] task_state: (Deprecated since v1.262.0) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
+        :param pulumi.Input[_builtins.str] task_state: (Deprecated since v1.262.0, String) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
         :param pulumi.Input[_builtins.str] task_type: The protocol of the site monitoring task. Currently, site monitoring supports the following protocols: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, and FTP.
-        :param pulumi.Input[_builtins.str] update_time: (Deprecated since v1.262.0) Field `update_time` has been deprecated from provider version 1.262.0.
+        :param pulumi.Input[_builtins.str] update_time: (Deprecated since v1.262.0, String) Field `update_time` has been deprecated from provider version 1.262.0.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -838,7 +850,7 @@ class SiteMonitor(pulumi.CustomResource):
     @_utilities.deprecated("""Field `create_time` has been deprecated from provider version 1.262.0.""")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Deprecated since v1.262.0) Field `create_time` has been deprecated from provider version 1.262.0.
+        (Deprecated since v1.262.0, String) Field `create_time` has been deprecated from provider version 1.262.0.
         """
         return pulumi.get(self, "create_time")
 
@@ -854,7 +866,9 @@ class SiteMonitor(pulumi.CustomResource):
     @pulumi.getter
     def interval(self) -> pulumi.Output[_builtins.str]:
         """
-        The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+        The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+
+        > **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
         """
         return pulumi.get(self, "interval")
 
@@ -904,7 +918,7 @@ class SiteMonitor(pulumi.CustomResource):
     @_utilities.deprecated("""Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.""")
     def task_state(self) -> pulumi.Output[_builtins.str]:
         """
-        (Deprecated since v1.262.0) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
+        (Deprecated since v1.262.0, String) Field `task_state` has been deprecated from provider version 1.262.0. New field `status` instead.
         """
         return pulumi.get(self, "task_state")
 
@@ -921,7 +935,7 @@ class SiteMonitor(pulumi.CustomResource):
     @_utilities.deprecated("""Field `update_time` has been deprecated from provider version 1.262.0.""")
     def update_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Deprecated since v1.262.0) Field `update_time` has been deprecated from provider version 1.262.0.
+        (Deprecated since v1.262.0, String) Field `update_time` has been deprecated from provider version 1.262.0.
         """
         return pulumi.get(self, "update_time")
 

@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetSqlLogConfigsConfig {
     /**
-     * @return The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * @return (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      * 
      */
     private Integer coldRetention;
     /**
-     * @return Specifies whether SQL Explorer is enabled.
+     * @return (Bool) Specifies whether SQL Explorer is enabled.
      * 
      */
     private Boolean enable;
     /**
-     * @return The retention period of hot SQL audit logs. Unit: days.
+     * @return (Int) The retention period of hot SQL audit logs. Unit: days.
      * 
      */
     private Integer hotRetention;
@@ -33,48 +33,48 @@ public final class GetSqlLogConfigsConfig {
      */
     private String instanceId;
     /**
-     * @return The configuration of log filters.
+     * @return (String) The configuration of log filters.
      * 
      */
     private String logFilter;
     /**
-     * @return The requested state of SQL Explorer.
+     * @return (Bool) The requested state of SQL Explorer.
      * 
      */
     private Boolean requestEnable;
     /**
-     * @return The retention period of SQL audit logs. Unit: days.
+     * @return (Int) The retention period of SQL audit logs. Unit: days.
      * 
      */
     private Integer retention;
     /**
-     * @return The visible start time of SQL audit logs.
+     * @return (Int) The visible start time of SQL audit logs.
      * 
      */
     private Integer sqlLogVisibleTime;
     /**
-     * @return The current version of SQL audit logs.
+     * @return (String) The current version of SQL audit logs.
      * 
      */
     private String version;
 
     private GetSqlLogConfigsConfig() {}
     /**
-     * @return The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+     * @return (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
      * 
      */
     public Integer coldRetention() {
         return this.coldRetention;
     }
     /**
-     * @return Specifies whether SQL Explorer is enabled.
+     * @return (Bool) Specifies whether SQL Explorer is enabled.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return The retention period of hot SQL audit logs. Unit: days.
+     * @return (Int) The retention period of hot SQL audit logs. Unit: days.
      * 
      */
     public Integer hotRetention() {
@@ -88,35 +88,35 @@ public final class GetSqlLogConfigsConfig {
         return this.instanceId;
     }
     /**
-     * @return The configuration of log filters.
+     * @return (String) The configuration of log filters.
      * 
      */
     public String logFilter() {
         return this.logFilter;
     }
     /**
-     * @return The requested state of SQL Explorer.
+     * @return (Bool) The requested state of SQL Explorer.
      * 
      */
     public Boolean requestEnable() {
         return this.requestEnable;
     }
     /**
-     * @return The retention period of SQL audit logs. Unit: days.
+     * @return (Int) The retention period of SQL audit logs. Unit: days.
      * 
      */
     public Integer retention() {
         return this.retention;
     }
     /**
-     * @return The visible start time of SQL audit logs.
+     * @return (Int) The visible start time of SQL audit logs.
      * 
      */
     public Integer sqlLogVisibleTime() {
         return this.sqlLogVisibleTime;
     }
     /**
-     * @return The current version of SQL audit logs.
+     * @return (String) The current version of SQL audit logs.
      * 
      */
     public String version() {

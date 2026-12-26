@@ -31,14 +31,14 @@ public final class LoadBalancerZoneShiftedAttachmentState extends com.pulumi.res
     }
 
     /**
-     * Availability zone status. Value:
+     * (String) Availability zone status. Value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Availability zone status. Value:
+     * @return (String) Availability zone status. Value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -124,7 +124,7 @@ public final class LoadBalancerZoneShiftedAttachmentState extends com.pulumi.res
         }
 
         /**
-         * @param status Availability zone status. Value:
+         * @param status (String) Availability zone status. Value:
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class LoadBalancerZoneShiftedAttachmentState extends com.pulumi.res
         }
 
         /**
-         * @param status Availability zone status. Value:
+         * @param status (String) Availability zone status. Value:
          * 
          * @return builder
          * 

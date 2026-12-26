@@ -181,14 +181,14 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.code);
     }
     /**
-     * The code package size of the function returned by the system, in byte Example : 1024
+     * (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     @Export(name="codeSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> codeSize;
 
     /**
-     * @return The code package size of the function returned by the system, in byte Example : 1024
+     * @return (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     public Output<Integer> codeSize() {
@@ -209,14 +209,14 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return this.cpu;
     }
     /**
-     * The creation time of the function.
+     * (String) The creation time of the function.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the function.
+     * @return (String) The creation time of the function.
      * 
      */
     public Output<String> createTime() {
@@ -307,28 +307,28 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.environmentVariables);
     }
     /**
-     * ARN of function
+     * (String) ARN of function
      * 
      */
     @Export(name="functionArn", refs={String.class}, tree="[0]")
     private Output<String> functionArn;
 
     /**
-     * @return ARN of function
+     * @return (String) ARN of function
      * 
      */
     public Output<String> functionArn() {
         return this.functionArn;
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="functionId", refs={String.class}, tree="[0]")
     private Output<String> functionId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> functionId() {
@@ -405,14 +405,20 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return this.instanceConcurrency;
     }
     /**
-     * Instance isolation mode
+     * The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      * 
      */
     @Export(name="instanceIsolationMode", refs={String.class}, tree="[0]")
     private Output<String> instanceIsolationMode;
 
     /**
-     * @return Instance isolation mode
+     * @return The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      * 
      */
     public Output<String> instanceIsolationMode() {
@@ -461,56 +467,56 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.invocationRestriction);
     }
     /**
-     * Last time the function was Updated
+     * (String) Last modified time of invocation restriction
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction
      * 
      */
     public Output<String> lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     @Export(name="lastUpdateStatus", refs={String.class}, tree="[0]")
     private Output<String> lastUpdateStatus;
 
     /**
-     * @return The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * @return (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     public Output<String> lastUpdateStatus() {
         return this.lastUpdateStatus;
     }
     /**
-     * The reason that caused the last function to update the Operation State to the current value
+     * (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     @Export(name="lastUpdateStatusReason", refs={String.class}, tree="[0]")
     private Output<String> lastUpdateStatusReason;
 
     /**
-     * @return The reason that caused the last function to update the Operation State to the current value
+     * @return (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     public Output<String> lastUpdateStatusReason() {
         return this.lastUpdateStatusReason;
     }
     /**
-     * Status code of the reason that caused the last function update operation status to the current value
+     * (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     @Export(name="lastUpdateStatusReasonCode", refs={String.class}, tree="[0]")
     private Output<String> lastUpdateStatusReasonCode;
 
     /**
-     * @return Status code of the reason that caused the last function update operation status to the current value
+     * @return (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     public Output<String> lastUpdateStatusReasonCode() {
@@ -545,14 +551,14 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.logConfig);
     }
     /**
-     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      * 
      */
     @Export(name="memorySize", refs={Integer.class}, tree="[0]")
     private Output<Integer> memorySize;
 
     /**
-     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      * 
      */
     public Output<Integer> memorySize() {
@@ -615,14 +621,14 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.role);
     }
     /**
-     * Function runtime type
+     * Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      * 
      */
     @Export(name="runtime", refs={String.class}, tree="[0]")
     private Output<String> runtime;
 
     /**
-     * @return Function runtime type
+     * @return Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      * 
      */
     public Output<String> runtime() {
@@ -657,42 +663,42 @@ public class V3Function extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sessionAffinityConfig);
     }
     /**
-     * Function Status
+     * (String) Function Status
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return Function Status
+     * @return (String) Function Status
      * 
      */
     public Output<String> state() {
         return this.state;
     }
     /**
-     * The reason why the function is in the current state
+     * (String) The reason why the function is in the current state
      * 
      */
     @Export(name="stateReason", refs={String.class}, tree="[0]")
     private Output<String> stateReason;
 
     /**
-     * @return The reason why the function is in the current state
+     * @return (String) The reason why the function is in the current state
      * 
      */
     public Output<String> stateReason() {
         return this.stateReason;
     }
     /**
-     * The status code of the reason the function is in the current state.
+     * (String) The status code of the reason the function is in the current state.
      * 
      */
     @Export(name="stateReasonCode", refs={String.class}, tree="[0]")
     private Output<String> stateReasonCode;
 
     /**
-     * @return The status code of the reason the function is in the current state.
+     * @return (String) The status code of the reason the function is in the current state.
      * 
      */
     public Output<String> stateReasonCode() {

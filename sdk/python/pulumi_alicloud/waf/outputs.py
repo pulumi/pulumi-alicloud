@@ -28,6 +28,10 @@ class DomainLogHeader(dict):
     def __init__(__self__, *,
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: The key of label.
+        :param _builtins.str value: The value of label.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -36,11 +40,17 @@ class DomainLogHeader(dict):
     @_builtins.property
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
+        """
+        The key of label.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
+        """
+        The value of label.
+        """
         return pulumi.get(self, "value")
 
 
@@ -56,12 +66,14 @@ class GetCertificatesCertificateResult(dict):
                  is_using: _builtins.bool,
                  sans: Sequence[_builtins.str]):
         """
-        :param _builtins.str certificate_id: Certificate recording ID.
-        :param _builtins.str certificate_name: Your certificate name.
-        :param _builtins.str common_name: Certificate bound to the domain name.
+        :param _builtins.str certificate_id: (String) Certificate recording ID.
+        :param _builtins.str certificate_name: (String) Your certificate name.
+        :param _builtins.str common_name: (String) Certificate bound to the domain name.
         :param _builtins.str domain: WAF domain name.
-        :param _builtins.str id: The ID of the Certificate.
+        :param _builtins.str id: (String) The ID of the Certificate.
         :param _builtins.str instance_id: WAF instance ID.
+        :param _builtins.bool is_using: (Bool) Indicates whether the certificate is in use.
+        :param Sequence[_builtins.str] sans: (List) The Subject Alternative Names (SAN) of the certificate.
         """
         pulumi.set(__self__, "certificate_id", certificate_id)
         pulumi.set(__self__, "certificate_name", certificate_name)
@@ -76,7 +88,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> _builtins.str:
         """
-        Certificate recording ID.
+        (String) Certificate recording ID.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -84,7 +96,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter(name="certificateName")
     def certificate_name(self) -> _builtins.str:
         """
-        Your certificate name.
+        (String) Your certificate name.
         """
         return pulumi.get(self, "certificate_name")
 
@@ -92,7 +104,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter(name="commonName")
     def common_name(self) -> _builtins.str:
         """
-        Certificate bound to the domain name.
+        (String) Certificate bound to the domain name.
         """
         return pulumi.get(self, "common_name")
 
@@ -108,7 +120,7 @@ class GetCertificatesCertificateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Certificate.
+        (String) The ID of the Certificate.
         """
         return pulumi.get(self, "id")
 
@@ -123,11 +135,17 @@ class GetCertificatesCertificateResult(dict):
     @_builtins.property
     @pulumi.getter(name="isUsing")
     def is_using(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the certificate is in use.
+        """
         return pulumi.get(self, "is_using")
 
     @_builtins.property
     @pulumi.getter
     def sans(self) -> Sequence[_builtins.str]:
+        """
+        (List) The Subject Alternative Names (SAN) of the certificate.
+        """
         return pulumi.get(self, "sans")
 
 
@@ -154,25 +172,25 @@ class GetDomainsDomainResult(dict):
                  version: _builtins.int,
                  write_time: _builtins.int):
         """
-        :param _builtins.str cluster_type: The type of the WAF cluster.
-        :param _builtins.str cname: The CNAME record assigned by the WAF instance to the specified domain.
-        :param _builtins.int connection_time: The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
-        :param _builtins.str domain: Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
-        :param _builtins.str domain_name: Name of the domain.
-        :param Sequence[_builtins.str] http2_ports: List of the HTTP 2.0 ports.
-        :param Sequence[_builtins.str] http_ports: List of the HTTP ports.
-        :param _builtins.str http_to_user_ip: Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
-        :param Sequence[_builtins.str] https_ports: List of the HTTPS ports.
-        :param _builtins.str https_redirect: Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
-        :param _builtins.str id: The ID of domain self ID, value as `domain_name`.
-        :param _builtins.str is_access_product: Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
-        :param _builtins.str load_balancing: The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
-        :param Sequence['GetDomainsDomainLogHeaderArgs'] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-        :param _builtins.int read_time: The read timeout of a WAF exclusive cluster. Unit: seconds.
+        :param _builtins.str cluster_type: (String) The type of the WAF cluster.
+        :param _builtins.str cname: (String) The CNAME record assigned by the WAF instance to the specified domain.
+        :param _builtins.int connection_time: (Int) The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
+        :param _builtins.str domain: (String) Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        :param _builtins.str domain_name: (String) Name of the domain.
+        :param Sequence[_builtins.str] http2_ports: (List) List of the HTTP 2.0 ports.
+        :param Sequence[_builtins.str] http_ports: (List) List of the HTTP ports.
+        :param _builtins.str http_to_user_ip: (String) Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        :param Sequence[_builtins.str] https_ports: (List) List of the HTTPS ports.
+        :param _builtins.str https_redirect: (String) Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
+        :param _builtins.str id: (String) The ID of domain self ID, value as `domain_name`.
+        :param _builtins.str is_access_product: (String) Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
+        :param _builtins.str load_balancing: (String) The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
+        :param Sequence['GetDomainsDomainLogHeaderArgs'] log_headers: The key-value pair that is used to mark the traffic that flows through WAF to the domain.
+        :param _builtins.int read_time: (Int) The read timeout of a WAF exclusive cluster. Unit: seconds.
         :param _builtins.str resource_group_id: The ID of the resource group to which the queried domain belongs in Resource Management.
-        :param Sequence[_builtins.str] source_ips: List of the IP address or domain of the origin server to which the specified domain points.
-        :param _builtins.int version: The system data identifier that is used to control optimistic locking.
-        :param _builtins.int write_time: The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        :param Sequence[_builtins.str] source_ips: (List) List of the IP address or domain of the origin server to which the specified domain points.
+        :param _builtins.int version: (Int) The system data identifier that is used to control optimistic locking.
+        :param _builtins.int write_time: (Int) The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
         """
         pulumi.set(__self__, "cluster_type", cluster_type)
         pulumi.set(__self__, "cname", cname)
@@ -198,7 +216,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The type of the WAF cluster.
+        (String) The type of the WAF cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -206,7 +224,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def cname(self) -> _builtins.str:
         """
-        The CNAME record assigned by the WAF instance to the specified domain.
+        (String) The CNAME record assigned by the WAF instance to the specified domain.
         """
         return pulumi.get(self, "cname")
 
@@ -214,7 +232,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="connectionTime")
     def connection_time(self) -> _builtins.int:
         """
-        The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
+        (Int) The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
         """
         return pulumi.get(self, "connection_time")
 
@@ -222,7 +240,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
+        (String) Field `domain` has been deprecated from version 1.94.0. Use `domain_name` instead.
         """
         return pulumi.get(self, "domain")
 
@@ -230,7 +248,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Name of the domain.
+        (String) Name of the domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -238,7 +256,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="http2Ports")
     def http2_ports(self) -> Sequence[_builtins.str]:
         """
-        List of the HTTP 2.0 ports.
+        (List) List of the HTTP 2.0 ports.
         """
         return pulumi.get(self, "http2_ports")
 
@@ -246,7 +264,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="httpPorts")
     def http_ports(self) -> Sequence[_builtins.str]:
         """
-        List of the HTTP ports.
+        (List) List of the HTTP ports.
         """
         return pulumi.get(self, "http_ports")
 
@@ -254,7 +272,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="httpToUserIp")
     def http_to_user_ip(self) -> _builtins.str:
         """
-        Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        (String) Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
         """
         return pulumi.get(self, "http_to_user_ip")
 
@@ -262,7 +280,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="httpsPorts")
     def https_ports(self) -> Sequence[_builtins.str]:
         """
-        List of the HTTPS ports.
+        (List) List of the HTTPS ports.
         """
         return pulumi.get(self, "https_ports")
 
@@ -270,7 +288,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="httpsRedirect")
     def https_redirect(self) -> _builtins.str:
         """
-        Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
+        (String) Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         """
         return pulumi.get(self, "https_redirect")
 
@@ -278,7 +296,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of domain self ID, value as `domain_name`.
+        (String) The ID of domain self ID, value as `domain_name`.
         """
         return pulumi.get(self, "id")
 
@@ -286,7 +304,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="isAccessProduct")
     def is_access_product(self) -> _builtins.str:
         """
-        Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
+        (String) Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and "Off". Default to `Off`.
         """
         return pulumi.get(self, "is_access_product")
 
@@ -294,7 +312,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="loadBalancing")
     def load_balancing(self) -> _builtins.str:
         """
-        The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
+        (String) The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
         """
         return pulumi.get(self, "load_balancing")
 
@@ -302,7 +320,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="logHeaders")
     def log_headers(self) -> Sequence['outputs.GetDomainsDomainLogHeaderResult']:
         """
-        The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
+        The key-value pair that is used to mark the traffic that flows through WAF to the domain.
         """
         return pulumi.get(self, "log_headers")
 
@@ -310,7 +328,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="readTime")
     def read_time(self) -> _builtins.int:
         """
-        The read timeout of a WAF exclusive cluster. Unit: seconds.
+        (Int) The read timeout of a WAF exclusive cluster. Unit: seconds.
         """
         return pulumi.get(self, "read_time")
 
@@ -326,7 +344,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="sourceIps")
     def source_ips(self) -> Sequence[_builtins.str]:
         """
-        List of the IP address or domain of the origin server to which the specified domain points.
+        (List) List of the IP address or domain of the origin server to which the specified domain points.
         """
         return pulumi.get(self, "source_ips")
 
@@ -334,7 +352,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.int:
         """
-        The system data identifier that is used to control optimistic locking.
+        (Int) The system data identifier that is used to control optimistic locking.
         """
         return pulumi.get(self, "version")
 
@@ -342,7 +360,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="writeTime")
     def write_time(self) -> _builtins.int:
         """
-        The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        (Int) The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
         """
         return pulumi.get(self, "write_time")
 
@@ -353,8 +371,8 @@ class GetDomainsDomainLogHeaderResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The key of label.
-        :param _builtins.str value: The value of label.
+        :param _builtins.str key: (String) The key of label.
+        :param _builtins.str value: (String) The value of label.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -363,7 +381,7 @@ class GetDomainsDomainLogHeaderResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The key of label.
+        (String) The key of label.
         """
         return pulumi.get(self, "key")
 
@@ -371,7 +389,7 @@ class GetDomainsDomainLogHeaderResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of label.
+        (String) The value of label.
         """
         return pulumi.get(self, "value")
 
@@ -388,13 +406,14 @@ class GetInstancesInstanceResult(dict):
                  subscription_type: _builtins.str,
                  trial: _builtins.int):
         """
-        :param _builtins.int end_date: The timestamp (in seconds) indicating when the WAF instance expires.
-        :param _builtins.str id: The ID of the WAF instance.
-        :param _builtins.int in_debt: Indicates whether the WAF instance has overdue payments.
-        :param _builtins.str instance_id: The ID of WAF the instance.
-        :param _builtins.int remain_day: The number of days before the trial period of the WAF instance expires.
+        :param _builtins.int end_date: (Int) The timestamp (in seconds) indicating when the WAF instance expires.
+        :param _builtins.str id: (String) The ID of the WAF instance.
+        :param _builtins.int in_debt: (Int) Indicates whether the WAF instance has overdue payments.
+        :param _builtins.str instance_id: (String) The ID of WAF the instance.
+        :param _builtins.int remain_day: (Int) The number of days before the trial period of the WAF instance expires.
         :param _builtins.int status: The status of WAF instance to filter results. Optional value: `0`: The instance has expired, `1` : The instance has not expired and is working properly.
-        :param _builtins.int trial: Indicates whether this is a trial instance.
+        :param _builtins.str subscription_type: (String) The billing method of the WAF instance.
+        :param _builtins.int trial: (Int) Indicates whether this is a trial instance.
         """
         pulumi.set(__self__, "end_date", end_date)
         pulumi.set(__self__, "id", id)
@@ -409,7 +428,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="endDate")
     def end_date(self) -> _builtins.int:
         """
-        The timestamp (in seconds) indicating when the WAF instance expires.
+        (Int) The timestamp (in seconds) indicating when the WAF instance expires.
         """
         return pulumi.get(self, "end_date")
 
@@ -417,7 +436,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the WAF instance.
+        (String) The ID of the WAF instance.
         """
         return pulumi.get(self, "id")
 
@@ -425,7 +444,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="inDebt")
     def in_debt(self) -> _builtins.int:
         """
-        Indicates whether the WAF instance has overdue payments.
+        (Int) Indicates whether the WAF instance has overdue payments.
         """
         return pulumi.get(self, "in_debt")
 
@@ -433,7 +452,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of WAF the instance.
+        (String) The ID of WAF the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -441,7 +460,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="remainDay")
     def remain_day(self) -> _builtins.int:
         """
-        The number of days before the trial period of the WAF instance expires.
+        (Int) The number of days before the trial period of the WAF instance expires.
         """
         return pulumi.get(self, "remain_day")
 
@@ -456,13 +475,16 @@ class GetInstancesInstanceResult(dict):
     @_builtins.property
     @pulumi.getter(name="subscriptionType")
     def subscription_type(self) -> _builtins.str:
+        """
+        (String) The billing method of the WAF instance.
+        """
         return pulumi.get(self, "subscription_type")
 
     @_builtins.property
     @pulumi.getter
     def trial(self) -> _builtins.int:
         """
-        Indicates whether this is a trial instance.
+        (Int) Indicates whether this is a trial instance.
         """
         return pulumi.get(self, "trial")
 

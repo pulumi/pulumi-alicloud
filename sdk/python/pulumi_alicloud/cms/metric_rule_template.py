@@ -23,6 +23,7 @@ class MetricRuleTemplateArgs:
     def __init__(__self__, *,
                  metric_rule_template_name: pulumi.Input[_builtins.str],
                  alert_templates: pulumi.Input[Optional[Sequence[pulumi.Input['MetricRuleTemplateAlertTemplateArgs']]]] = None,
+                 append_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  apply_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_end_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -36,9 +37,10 @@ class MetricRuleTemplateArgs:
 
         :param pulumi.Input[_builtins.str] metric_rule_template_name: The name of the alert template.
         :param pulumi.Input[Sequence[pulumi.Input['MetricRuleTemplateAlertTemplateArgs']]] alert_templates: The details of alert rules that are generated based on the alert template. See `alert_templates` below.
+        :param pulumi.Input[_builtins.str] append_mode: The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
         :param pulumi.Input[_builtins.str] apply_mode: The mode in which the alert template is applied. Valid values:
                - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-               - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+               - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         :param pulumi.Input[_builtins.str] description: The description of the alert template.
         :param pulumi.Input[_builtins.str] enable_end_time: The end of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:59 and the value `23` indicates 23:59.
         :param pulumi.Input[_builtins.str] enable_start_time: The beginning of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:00 and the value `23` indicates 23:00.
@@ -50,6 +52,8 @@ class MetricRuleTemplateArgs:
         pulumi.set(__self__, "metric_rule_template_name", metric_rule_template_name)
         if alert_templates is not None:
             pulumi.set(__self__, "alert_templates", alert_templates)
+        if append_mode is not None:
+            pulumi.set(__self__, "append_mode", append_mode)
         if apply_mode is not None:
             pulumi.set(__self__, "apply_mode", apply_mode)
         if description is not None:
@@ -92,12 +96,24 @@ class MetricRuleTemplateArgs:
         pulumi.set(self, "alert_templates", value)
 
     @_builtins.property
+    @pulumi.getter(name="appendMode")
+    def append_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+        """
+        return pulumi.get(self, "append_mode")
+
+    @append_mode.setter
+    def append_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "append_mode", value)
+
+    @_builtins.property
     @pulumi.getter(name="applyMode")
     def apply_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The mode in which the alert template is applied. Valid values:
         - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-        - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+        - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         """
         return pulumi.get(self, "apply_mode")
 
@@ -194,6 +210,7 @@ class MetricRuleTemplateArgs:
 class _MetricRuleTemplateState:
     def __init__(__self__, *,
                  alert_templates: pulumi.Input[Optional[Sequence[pulumi.Input['MetricRuleTemplateAlertTemplateArgs']]]] = None,
+                 append_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  apply_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_end_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -208,21 +225,24 @@ class _MetricRuleTemplateState:
         Input properties used for looking up and filtering MetricRuleTemplate resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['MetricRuleTemplateAlertTemplateArgs']]] alert_templates: The details of alert rules that are generated based on the alert template. See `alert_templates` below.
+        :param pulumi.Input[_builtins.str] append_mode: The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
         :param pulumi.Input[_builtins.str] apply_mode: The mode in which the alert template is applied. Valid values:
                - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-               - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+               - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         :param pulumi.Input[_builtins.str] description: The description of the alert template.
         :param pulumi.Input[_builtins.str] enable_end_time: The end of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:59 and the value `23` indicates 23:59.
         :param pulumi.Input[_builtins.str] enable_start_time: The beginning of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:00 and the value `23` indicates 23:00.
         :param pulumi.Input[_builtins.str] group_id: The ID of the application group.
         :param pulumi.Input[_builtins.str] metric_rule_template_name: The name of the alert template.
         :param pulumi.Input[_builtins.str] notify_level: The alert notification method. Valid values:
-        :param pulumi.Input[_builtins.str] rest_version: The version of the alert template.
+        :param pulumi.Input[_builtins.str] rest_version: (String) The version of the alert template.
         :param pulumi.Input[_builtins.int] silence_time: The mute period during which notifications are not repeatedly sent for an alert. Unit: seconds. Default value: `86400`. Valid values: `0` to `86400`.
         :param pulumi.Input[_builtins.str] webhook: The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
         """
         if alert_templates is not None:
             pulumi.set(__self__, "alert_templates", alert_templates)
+        if append_mode is not None:
+            pulumi.set(__self__, "append_mode", append_mode)
         if apply_mode is not None:
             pulumi.set(__self__, "apply_mode", apply_mode)
         if description is not None:
@@ -257,12 +277,24 @@ class _MetricRuleTemplateState:
         pulumi.set(self, "alert_templates", value)
 
     @_builtins.property
+    @pulumi.getter(name="appendMode")
+    def append_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+        """
+        return pulumi.get(self, "append_mode")
+
+    @append_mode.setter
+    def append_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "append_mode", value)
+
+    @_builtins.property
     @pulumi.getter(name="applyMode")
     def apply_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The mode in which the alert template is applied. Valid values:
         - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-        - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+        - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         """
         return pulumi.get(self, "apply_mode")
 
@@ -346,7 +378,7 @@ class _MetricRuleTemplateState:
     @pulumi.getter(name="restVersion")
     def rest_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the alert template.
+        (String) The version of the alert template.
         """
         return pulumi.get(self, "rest_version")
 
@@ -386,6 +418,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alert_templates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MetricRuleTemplateAlertTemplateArgs', 'MetricRuleTemplateAlertTemplateArgsDict', 'outputs.MetricRuleTemplateAlertTemplate']]]]] = None,
+                 append_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  apply_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_end_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -447,9 +480,10 @@ class MetricRuleTemplate(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MetricRuleTemplateAlertTemplateArgs', 'MetricRuleTemplateAlertTemplateArgsDict', 'outputs.MetricRuleTemplateAlertTemplate']]]] alert_templates: The details of alert rules that are generated based on the alert template. See `alert_templates` below.
+        :param pulumi.Input[_builtins.str] append_mode: The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
         :param pulumi.Input[_builtins.str] apply_mode: The mode in which the alert template is applied. Valid values:
                - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-               - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+               - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         :param pulumi.Input[_builtins.str] description: The description of the alert template.
         :param pulumi.Input[_builtins.str] enable_end_time: The end of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:59 and the value `23` indicates 23:59.
         :param pulumi.Input[_builtins.str] enable_start_time: The beginning of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:00 and the value `23` indicates 23:00.
@@ -529,6 +563,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alert_templates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MetricRuleTemplateAlertTemplateArgs', 'MetricRuleTemplateAlertTemplateArgsDict', 'outputs.MetricRuleTemplateAlertTemplate']]]]] = None,
+                 append_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  apply_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_end_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -548,6 +583,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
             __props__ = MetricRuleTemplateArgs.__new__(MetricRuleTemplateArgs)
 
             __props__.__dict__["alert_templates"] = alert_templates
+            __props__.__dict__["append_mode"] = append_mode
             __props__.__dict__["apply_mode"] = apply_mode
             __props__.__dict__["description"] = description
             __props__.__dict__["enable_end_time"] = enable_end_time
@@ -571,6 +607,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             alert_templates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MetricRuleTemplateAlertTemplateArgs', 'MetricRuleTemplateAlertTemplateArgsDict', 'outputs.MetricRuleTemplateAlertTemplate']]]]] = None,
+            append_mode: pulumi.Input[Optional[_builtins.str]] = None,
             apply_mode: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             enable_end_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -589,16 +626,17 @@ class MetricRuleTemplate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MetricRuleTemplateAlertTemplateArgs', 'MetricRuleTemplateAlertTemplateArgsDict', 'outputs.MetricRuleTemplateAlertTemplate']]]] alert_templates: The details of alert rules that are generated based on the alert template. See `alert_templates` below.
+        :param pulumi.Input[_builtins.str] append_mode: The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
         :param pulumi.Input[_builtins.str] apply_mode: The mode in which the alert template is applied. Valid values:
                - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-               - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+               - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         :param pulumi.Input[_builtins.str] description: The description of the alert template.
         :param pulumi.Input[_builtins.str] enable_end_time: The end of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:59 and the value `23` indicates 23:59.
         :param pulumi.Input[_builtins.str] enable_start_time: The beginning of the time period during which the alert rule is effective. Valid values: `00` to `23`. The value `00` indicates 00:00 and the value `23` indicates 23:00.
         :param pulumi.Input[_builtins.str] group_id: The ID of the application group.
         :param pulumi.Input[_builtins.str] metric_rule_template_name: The name of the alert template.
         :param pulumi.Input[_builtins.str] notify_level: The alert notification method. Valid values:
-        :param pulumi.Input[_builtins.str] rest_version: The version of the alert template.
+        :param pulumi.Input[_builtins.str] rest_version: (String) The version of the alert template.
         :param pulumi.Input[_builtins.int] silence_time: The mute period during which notifications are not repeatedly sent for an alert. Unit: seconds. Default value: `86400`. Valid values: `0` to `86400`.
         :param pulumi.Input[_builtins.str] webhook: The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
         """
@@ -607,6 +645,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
         __props__ = _MetricRuleTemplateState.__new__(_MetricRuleTemplateState)
 
         __props__.__dict__["alert_templates"] = alert_templates
+        __props__.__dict__["append_mode"] = append_mode
         __props__.__dict__["apply_mode"] = apply_mode
         __props__.__dict__["description"] = description
         __props__.__dict__["enable_end_time"] = enable_end_time
@@ -623,6 +662,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             alert_templates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MetricRuleTemplateAlertTemplateArgs', 'MetricRuleTemplateAlertTemplateArgsDict', 'outputs.MetricRuleTemplateAlertTemplate']]]]] = None,
+            append_mode: pulumi.Input[Optional[_builtins.str]] = None,
             apply_mode: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             enable_end_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -635,6 +675,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
             webhook: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["alertTemplates"] = alert_templates
+        __props__["appendMode"] = append_mode
         __props__["applyMode"] = apply_mode
         __props__["description"] = description
         __props__["enableEndTime"] = enable_end_time
@@ -656,12 +697,20 @@ class MetricRuleTemplate(pulumi.CustomResource):
         return pulumi.get(self, "alert_templates")
 
     @_builtins.property
+    @pulumi.getter(name="appendMode")
+    def append_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+        """
+        return pulumi.get(self, "append_mode")
+
+    @_builtins.property
     @pulumi.getter(name="applyMode")
     def apply_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The mode in which the alert template is applied. Valid values:
         - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-        - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+        - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
         """
         return pulumi.get(self, "apply_mode")
 
@@ -717,7 +766,7 @@ class MetricRuleTemplate(pulumi.CustomResource):
     @pulumi.getter(name="restVersion")
     def rest_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of the alert template.
+        (String) The version of the alert template.
         """
         return pulumi.get(self, "rest_version")
 

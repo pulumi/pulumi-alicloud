@@ -14,13 +14,21 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class BucketReplicationSourceSelectionCriteria
     {
         /// <summary>
+        /// Specifies whether to replicate delete markers generated in the source bucket. See `IncrementalDeleteMarker` below.
+        /// </summary>
+        public readonly Outputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker? IncrementalDeleteMarker;
+        /// <summary>
         /// Filter source objects encrypted by using SSE-KMS. See `SseKmsEncryptedObjects` below.
         /// </summary>
         public readonly Outputs.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects? SseKmsEncryptedObjects;
 
         [OutputConstructor]
-        private BucketReplicationSourceSelectionCriteria(Outputs.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects? sseKmsEncryptedObjects)
+        private BucketReplicationSourceSelectionCriteria(
+            Outputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker? incrementalDeleteMarker,
+
+            Outputs.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects? sseKmsEncryptedObjects)
         {
+            IncrementalDeleteMarker = incrementalDeleteMarker;
             SseKmsEncryptedObjects = sseKmsEncryptedObjects;
         }
     }

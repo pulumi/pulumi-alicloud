@@ -96,7 +96,7 @@ class _ConsumerChannelState:
         """
         Input properties used for looking up and filtering ConsumerChannel resources.
 
-        :param pulumi.Input[_builtins.str] consumer_group_id: The ID of the consumer group.
+        :param pulumi.Input[_builtins.str] consumer_group_id: (String) The ID of the consumer group.
         :param pulumi.Input[_builtins.str] consumer_group_name: The name of the consumer group.
         :param pulumi.Input[_builtins.str] consumer_group_password: The password of the consumer group account. The length of the `consumer_group_password` is limited to `8` to `32` characters. It can contain two or more of the following characters: uppercase letters, lowercase letters, digits, and special characters.
         :param pulumi.Input[_builtins.str] consumer_group_user_name: The username of the consumer group. The length of the `consumer_group_user_name` is limited to `1` to `16` characters. It can contain one or more of the following characters: uppercase letters, lowercase letters, digits, and underscores (_).
@@ -117,7 +117,7 @@ class _ConsumerChannelState:
     @pulumi.getter(name="consumerGroupId")
     def consumer_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the consumer group.
+        (String) The ID of the consumer group.
         """
         return pulumi.get(self, "consumer_group_id")
 
@@ -457,7 +457,7 @@ class ConsumerChannel(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] consumer_group_id: The ID of the consumer group.
+        :param pulumi.Input[_builtins.str] consumer_group_id: (String) The ID of the consumer group.
         :param pulumi.Input[_builtins.str] consumer_group_name: The name of the consumer group.
         :param pulumi.Input[_builtins.str] consumer_group_password: The password of the consumer group account. The length of the `consumer_group_password` is limited to `8` to `32` characters. It can contain two or more of the following characters: uppercase letters, lowercase letters, digits, and special characters.
         :param pulumi.Input[_builtins.str] consumer_group_user_name: The username of the consumer group. The length of the `consumer_group_user_name` is limited to `1` to `16` characters. It can contain one or more of the following characters: uppercase letters, lowercase letters, digits, and underscores (_).
@@ -494,7 +494,7 @@ class ConsumerChannel(pulumi.CustomResource):
     @pulumi.getter(name="consumerGroupId")
     def consumer_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the consumer group.
+        (String) The ID of the consumer group.
         """
         return pulumi.get(self, "consumer_group_id")
 

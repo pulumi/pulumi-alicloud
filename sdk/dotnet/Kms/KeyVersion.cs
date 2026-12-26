@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.Kms
     /// <summary>
     /// Provides a Alikms Key Version resource. For information about Alikms Key Version and how to use it, see [What is Resource Alikms Key Version](https://www.alibabacloud.com/help/doc-detail/133838.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.85.0+.
+    /// &gt; **NOTE:** Available since v1.85.0.
     /// 
     /// ## Example Usage
     /// 
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<string> KeyId { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the Alikms key version.
+        /// (String) The id of the Alikms key version.
         /// </summary>
         [Output("keyVersionId")]
         public Output<string> KeyVersionId { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? KeyId { get; set; }
 
         /// <summary>
-        /// The id of the Alikms key version.
+        /// (String) The id of the Alikms key version.
         /// </summary>
         [Input("keyVersionId")]
         public Input<string>? KeyVersionId { get; set; }

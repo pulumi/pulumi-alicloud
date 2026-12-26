@@ -142,6 +142,14 @@ namespace Pulumi.AliCloud.Edas
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// Edas Application Scale can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:edas/applicationScale:ApplicationScale example &lt;id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:edas/applicationScale:ApplicationScale")]
     public partial class ApplicationScale : global::Pulumi.CustomResource
@@ -159,7 +167,7 @@ namespace Pulumi.AliCloud.Edas
         public Output<string> DeployGroup { get; private set; } = null!;
 
         /// <summary>
-        /// The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+        /// (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
         /// </summary>
         [Output("eccInfo")]
         public Output<string> EccInfo { get; private set; } = null!;
@@ -273,7 +281,7 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? DeployGroup { get; set; }
 
         /// <summary>
-        /// The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
+        /// (String) The ecc information of the resource supplied above. The value is formulated as `&lt;ecc1,ecc2&gt;`.
         /// </summary>
         [Input("eccInfo")]
         public Input<string>? EccInfo { get; set; }

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0+.
  *
  * ## Example Usage
  *
@@ -60,7 +60,7 @@ export interface GetHandshakesArgs {
 export interface GetHandshakesResult {
     readonly enableDetails?: boolean;
     /**
-     * A list of Resource Manager Handshakes. Each element contains the following attributes:
+     * A list of Resource Manager Handshakes.
      */
     readonly handshakes: outputs.resourcemanager.GetHandshakesHandshake[];
     /**
@@ -68,19 +68,19 @@ export interface GetHandshakesResult {
      */
     readonly id: string;
     /**
-     * A list of Resource Manager Handshake IDs.
+     * (List) A list of Resource Manager Handshake IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the invitation.
+     * (String) The status of the invitation.
      */
     readonly status?: string;
 }
 /**
  * This data source provides the Resource Manager Handshakes of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0+.
  *
  * ## Example Usage
  *

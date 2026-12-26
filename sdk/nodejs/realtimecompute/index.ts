@@ -5,15 +5,30 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { CustomRoleArgs, CustomRoleState } from "./customRole";
+export type CustomRole = import("./customRole").CustomRole;
+export const CustomRole: typeof import("./customRole").CustomRole = null as any;
+utilities.lazyLoad(exports, ["CustomRole"], () => require("./customRole"));
+
 export { DeploymentArgs, DeploymentState } from "./deployment";
 export type Deployment = import("./deployment").Deployment;
 export const Deployment: typeof import("./deployment").Deployment = null as any;
 utilities.lazyLoad(exports, ["Deployment"], () => require("./deployment"));
 
+export { GetCustomRolesArgs, GetCustomRolesResult, GetCustomRolesOutputArgs } from "./getCustomRoles";
+export const getCustomRoles: typeof import("./getCustomRoles").getCustomRoles = null as any;
+export const getCustomRolesOutput: typeof import("./getCustomRoles").getCustomRolesOutput = null as any;
+utilities.lazyLoad(exports, ["getCustomRoles","getCustomRolesOutput"], () => require("./getCustomRoles"));
+
 export { GetMembersArgs, GetMembersResult, GetMembersOutputArgs } from "./getMembers";
 export const getMembers: typeof import("./getMembers").getMembers = null as any;
 export const getMembersOutput: typeof import("./getMembers").getMembersOutput = null as any;
 utilities.lazyLoad(exports, ["getMembers","getMembersOutput"], () => require("./getMembers"));
+
+export { GetPoliciesArgs, GetPoliciesResult, GetPoliciesOutputArgs } from "./getPolicies";
+export const getPolicies: typeof import("./getPolicies").getPolicies = null as any;
+export const getPoliciesOutput: typeof import("./getPolicies").getPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getPolicies","getPoliciesOutput"], () => require("./getPolicies"));
 
 export { GetSqlFilesArgs, GetSqlFilesResult, GetSqlFilesOutputArgs } from "./getSqlFiles";
 export const getSqlFiles: typeof import("./getSqlFiles").getSqlFiles = null as any;
@@ -24,6 +39,11 @@ export { GetVariablesArgs, GetVariablesResult, GetVariablesOutputArgs } from "./
 export const getVariables: typeof import("./getVariables").getVariables = null as any;
 export const getVariablesOutput: typeof import("./getVariables").getVariablesOutput = null as any;
 utilities.lazyLoad(exports, ["getVariables","getVariablesOutput"], () => require("./getVariables"));
+
+export { GetVvpNamespacesArgs, GetVvpNamespacesResult, GetVvpNamespacesOutputArgs } from "./getVvpNamespaces";
+export const getVvpNamespaces: typeof import("./getVvpNamespaces").getVvpNamespaces = null as any;
+export const getVvpNamespacesOutput: typeof import("./getVvpNamespaces").getVvpNamespacesOutput = null as any;
+utilities.lazyLoad(exports, ["getVvpNamespaces","getVvpNamespacesOutput"], () => require("./getVvpNamespaces"));
 
 export { JobArgs, JobState } from "./job";
 export type Job = import("./job").Job;
@@ -50,11 +70,18 @@ export type VvpInstance = import("./vvpInstance").VvpInstance;
 export const VvpInstance: typeof import("./vvpInstance").VvpInstance = null as any;
 utilities.lazyLoad(exports, ["VvpInstance"], () => require("./vvpInstance"));
 
+export { VvpNamespaceArgs, VvpNamespaceState } from "./vvpNamespace";
+export type VvpNamespace = import("./vvpNamespace").VvpNamespace;
+export const VvpNamespace: typeof import("./vvpNamespace").VvpNamespace = null as any;
+utilities.lazyLoad(exports, ["VvpNamespace"], () => require("./vvpNamespace"));
+
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "alicloud:realtimecompute/customRole:CustomRole":
+                return new CustomRole(name, <any>undefined, { urn })
             case "alicloud:realtimecompute/deployment:Deployment":
                 return new Deployment(name, <any>undefined, { urn })
             case "alicloud:realtimecompute/job:Job":
@@ -67,14 +94,18 @@ const _module = {
                 return new Variable(name, <any>undefined, { urn })
             case "alicloud:realtimecompute/vvpInstance:VvpInstance":
                 return new VvpInstance(name, <any>undefined, { urn })
+            case "alicloud:realtimecompute/vvpNamespace:VvpNamespace":
+                return new VvpNamespace(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
+pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/customRole", _module)
 pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/deployment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/job", _module)
 pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/member", _module)
 pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/sqlFile", _module)
 pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/variable", _module)
 pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/vvpInstance", _module)
+pulumi.runtime.registerResourceModule("alicloud", "realtimecompute/vvpNamespace", _module)

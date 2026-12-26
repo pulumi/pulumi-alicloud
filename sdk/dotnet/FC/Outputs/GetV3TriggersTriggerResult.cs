@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3TriggersTriggerResult
     {
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Description of the trigger
+        /// (String) Description of the trigger
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,47 +26,47 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.GetV3TriggersTriggerHttpTriggerResult HttpTrigger;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The role required by the event source (such as OSS) to call the function.
+        /// (String) The role required by the event source (such as OSS) to call the function.
         /// </summary>
         public readonly string InvocationRole;
         /// <summary>
-        /// The last modified time of the trigger
+        /// (String) The last modified time of the trigger
         /// </summary>
         public readonly string LastModifiedTime;
         /// <summary>
-        /// The version or alias of the function
+        /// (String) The version or alias of the function
         /// </summary>
         public readonly string Qualifier;
         /// <summary>
-        /// Trigger Event source ARN
+        /// (String) Trigger Event source ARN
         /// </summary>
         public readonly string SourceArn;
         /// <summary>
-        /// The state of the trigger
+        /// (String) The state of the trigger
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Resource identity of the function
+        /// (String) Resource identity of the function
         /// </summary>
         public readonly string TargetArn;
         /// <summary>
-        /// Trigger configuration. The configuration varies for different types of triggers.
+        /// (String) Trigger configuration. The configuration varies for different types of triggers.
         /// </summary>
         public readonly string TriggerConfig;
         /// <summary>
-        /// Trigger ID
+        /// (String) Trigger ID
         /// </summary>
         public readonly string TriggerId;
         /// <summary>
-        /// Trigger Name
+        /// (String) Trigger Name
         /// </summary>
         public readonly string TriggerName;
         /// <summary>
-        /// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, MnsTopic and eventbridge.
+        /// (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `CdnEvents`, `MnsTopic` and eventbridge.
         /// </summary>
         public readonly string TriggerType;
 

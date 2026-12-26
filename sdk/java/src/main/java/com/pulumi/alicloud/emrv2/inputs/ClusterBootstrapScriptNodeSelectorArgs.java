@@ -112,14 +112,14 @@ public final class ClusterBootstrapScriptNodeSelectorArgs extends com.pulumi.res
     }
 
     /**
-     * The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+     * The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
      * 
      */
     @Import(name="nodeSelectType", required=true)
     private Output<String> nodeSelectType;
 
     /**
-     * @return The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+     * @return The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
      * 
      */
     public Output<String> nodeSelectType() {
@@ -327,7 +327,7 @@ public final class ClusterBootstrapScriptNodeSelectorArgs extends com.pulumi.res
         }
 
         /**
-         * @param nodeSelectType The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+         * @param nodeSelectType The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class ClusterBootstrapScriptNodeSelectorArgs extends com.pulumi.res
         }
 
         /**
-         * @param nodeSelectType The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+         * @param nodeSelectType The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
          * 
          * @return builder
          * 

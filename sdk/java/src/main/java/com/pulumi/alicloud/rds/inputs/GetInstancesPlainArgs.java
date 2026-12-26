@@ -19,14 +19,14 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     public static final GetInstancesPlainArgs Empty = new GetInstancesPlainArgs();
 
     /**
-     * `Standard` for standard access mode and `Safe` for high security access mode.
+     * `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
      * 
      */
     @Import(name="connectionMode")
     private @Nullable String connectionMode;
 
     /**
-     * @return `Standard` for standard access mode and `Safe` for high security access mode.
+     * @return `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
      * 
      */
     public Optional<String> connectionMode() {
@@ -34,14 +34,14 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
      * 
      */
     @Import(name="dbType")
     private @Nullable String dbType;
 
     /**
-     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+     * @return `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
      * 
      */
     public Optional<String> dbType() {
@@ -236,7 +236,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param connectionMode `Standard` for standard access mode and `Safe` for high security access mode.
+         * @param connectionMode `Standard` for standard access mode and `Safe` for high security access mode. Valid values: `Standard`, `Safe`.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class GetInstancesPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param dbType `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance.
+         * @param dbType `Primary` for primary instance, `Readonly` for read-only instance, `Guard` for disaster recovery instance, and `Temp` for temporary instance. Valid values: `Primary`, `Readonly`, `Guard`, `Temp`.
          * 
          * @return builder
          * 

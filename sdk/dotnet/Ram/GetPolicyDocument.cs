@@ -59,24 +59,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "oss:*",
-        ///       "Resource": [
-        ///         "acs:oss:*:*:myphotos",
-        ///         "acs:oss:*:*:myphotos/*"
-        ///       ]
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Multiple Condition Keys and Values
         /// 
         /// ```csharp
@@ -169,50 +151,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": [
-        ///         "oss:ListBuckets",
-        ///         "oss:GetBucketStat",
-        ///         "oss:GetBucketInfo",
-        ///         "oss:GetBucketTagging",
-        ///         "oss:GetBucketAcl"
-        ///       ],
-        ///       "Resource": "acs:oss:*:*:*"
-        ///     },
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": [
-        ///         "oss:GetObject",
-        ///         "oss:GetObjectAcl"
-        ///       ],
-        ///       "Resource": "acs:oss:*:*:myphotos/hangzhou/2015/*"
-        ///     },
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "oss:ListObjects",
-        ///       "Resource": "acs:oss:*:*:myphotos",
-        ///       "Condition": {
-        ///         "StringLike": {
-        ///           "oss:Delimiter": "/",
-        ///           "oss:Prefix": [
-        ///             "",
-        ///             "hangzhou/",
-        ///             "hangzhou/2015/*"
-        ///           ]
-        ///         }
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Assume-Role Policy with RAM Principal
         /// 
         /// ```csharp
@@ -259,25 +197,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "sts:AssumeRole",
-        ///       "Principal": {
-        ///         "RAM": [
-        ///           "acs:ram::123456789012****:root"
-        ///         ]
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Assume-Role Policy with Service Principal
         /// 
         /// ```csharp
@@ -322,25 +241,6 @@ namespace Pulumi.AliCloud.Ram
         ///     });
         /// 
         /// });
-        /// ```
-        /// 
-        /// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "sts:AssumeRole",
-        ///       "Principal": {
-        ///         "Service": [
-        ///           "ecs.aliyuncs.com"
-        ///         ]
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
         /// ```
         /// 
         /// ### Example Assume-Role Policy with Federated Principal
@@ -400,6 +300,118 @@ namespace Pulumi.AliCloud.Ram
         /// 
         /// });
         /// ```
+        /// 
+        /// ## Example Output
+        /// 
+        /// ### Basic Example
+        /// 
+        /// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "oss:*",
+        ///       "Resource": [
+        ///         "acs:oss:*:*:myphotos",
+        ///         "acs:oss:*:*:myphotos/*"
+        ///       ]
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Multiple Condition Keys and Values
+        /// 
+        /// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": [
+        ///         "oss:ListBuckets",
+        ///         "oss:GetBucketStat",
+        ///         "oss:GetBucketInfo",
+        ///         "oss:GetBucketTagging",
+        ///         "oss:GetBucketAcl"
+        ///       ],
+        ///       "Resource": "acs:oss:*:*:*"
+        ///     },
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": [
+        ///         "oss:GetObject",
+        ///         "oss:GetObjectAcl"
+        ///       ],
+        ///       "Resource": "acs:oss:*:*:myphotos/hangzhou/2015/*"
+        ///     },
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "oss:ListObjects",
+        ///       "Resource": "acs:oss:*:*:myphotos",
+        ///       "Condition": {
+        ///         "StringLike": {
+        ///           "oss:Delimiter": "/",
+        ///           "oss:Prefix": [
+        ///             "",
+        ///             "hangzhou/",
+        ///             "hangzhou/2015/*"
+        ///           ]
+        ///         }
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with RAM Principal
+        /// 
+        /// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "sts:AssumeRole",
+        ///       "Principal": {
+        ///         "RAM": [
+        ///           "acs:ram::123456789012****:root"
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with Service Principal
+        /// 
+        /// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "sts:AssumeRole",
+        ///       "Principal": {
+        ///         "Service": [
+        ///           "ecs.aliyuncs.com"
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with Federated Principal
         /// 
         /// `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
         /// 
@@ -476,24 +488,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "oss:*",
-        ///       "Resource": [
-        ///         "acs:oss:*:*:myphotos",
-        ///         "acs:oss:*:*:myphotos/*"
-        ///       ]
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Multiple Condition Keys and Values
         /// 
         /// ```csharp
@@ -586,50 +580,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": [
-        ///         "oss:ListBuckets",
-        ///         "oss:GetBucketStat",
-        ///         "oss:GetBucketInfo",
-        ///         "oss:GetBucketTagging",
-        ///         "oss:GetBucketAcl"
-        ///       ],
-        ///       "Resource": "acs:oss:*:*:*"
-        ///     },
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": [
-        ///         "oss:GetObject",
-        ///         "oss:GetObjectAcl"
-        ///       ],
-        ///       "Resource": "acs:oss:*:*:myphotos/hangzhou/2015/*"
-        ///     },
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "oss:ListObjects",
-        ///       "Resource": "acs:oss:*:*:myphotos",
-        ///       "Condition": {
-        ///         "StringLike": {
-        ///           "oss:Delimiter": "/",
-        ///           "oss:Prefix": [
-        ///             "",
-        ///             "hangzhou/",
-        ///             "hangzhou/2015/*"
-        ///           ]
-        ///         }
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Assume-Role Policy with RAM Principal
         /// 
         /// ```csharp
@@ -676,25 +626,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "sts:AssumeRole",
-        ///       "Principal": {
-        ///         "RAM": [
-        ///           "acs:ram::123456789012****:root"
-        ///         ]
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Assume-Role Policy with Service Principal
         /// 
         /// ```csharp
@@ -739,25 +670,6 @@ namespace Pulumi.AliCloud.Ram
         ///     });
         /// 
         /// });
-        /// ```
-        /// 
-        /// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "sts:AssumeRole",
-        ///       "Principal": {
-        ///         "Service": [
-        ///           "ecs.aliyuncs.com"
-        ///         ]
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
         /// ```
         /// 
         /// ### Example Assume-Role Policy with Federated Principal
@@ -817,6 +729,118 @@ namespace Pulumi.AliCloud.Ram
         /// 
         /// });
         /// ```
+        /// 
+        /// ## Example Output
+        /// 
+        /// ### Basic Example
+        /// 
+        /// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "oss:*",
+        ///       "Resource": [
+        ///         "acs:oss:*:*:myphotos",
+        ///         "acs:oss:*:*:myphotos/*"
+        ///       ]
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Multiple Condition Keys and Values
+        /// 
+        /// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": [
+        ///         "oss:ListBuckets",
+        ///         "oss:GetBucketStat",
+        ///         "oss:GetBucketInfo",
+        ///         "oss:GetBucketTagging",
+        ///         "oss:GetBucketAcl"
+        ///       ],
+        ///       "Resource": "acs:oss:*:*:*"
+        ///     },
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": [
+        ///         "oss:GetObject",
+        ///         "oss:GetObjectAcl"
+        ///       ],
+        ///       "Resource": "acs:oss:*:*:myphotos/hangzhou/2015/*"
+        ///     },
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "oss:ListObjects",
+        ///       "Resource": "acs:oss:*:*:myphotos",
+        ///       "Condition": {
+        ///         "StringLike": {
+        ///           "oss:Delimiter": "/",
+        ///           "oss:Prefix": [
+        ///             "",
+        ///             "hangzhou/",
+        ///             "hangzhou/2015/*"
+        ///           ]
+        ///         }
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with RAM Principal
+        /// 
+        /// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "sts:AssumeRole",
+        ///       "Principal": {
+        ///         "RAM": [
+        ///           "acs:ram::123456789012****:root"
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with Service Principal
+        /// 
+        /// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "sts:AssumeRole",
+        ///       "Principal": {
+        ///         "Service": [
+        ///           "ecs.aliyuncs.com"
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with Federated Principal
         /// 
         /// `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
         /// 
@@ -893,24 +917,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "oss:*",
-        ///       "Resource": [
-        ///         "acs:oss:*:*:myphotos",
-        ///         "acs:oss:*:*:myphotos/*"
-        ///       ]
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Multiple Condition Keys and Values
         /// 
         /// ```csharp
@@ -1003,50 +1009,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": [
-        ///         "oss:ListBuckets",
-        ///         "oss:GetBucketStat",
-        ///         "oss:GetBucketInfo",
-        ///         "oss:GetBucketTagging",
-        ///         "oss:GetBucketAcl"
-        ///       ],
-        ///       "Resource": "acs:oss:*:*:*"
-        ///     },
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": [
-        ///         "oss:GetObject",
-        ///         "oss:GetObjectAcl"
-        ///       ],
-        ///       "Resource": "acs:oss:*:*:myphotos/hangzhou/2015/*"
-        ///     },
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "oss:ListObjects",
-        ///       "Resource": "acs:oss:*:*:myphotos",
-        ///       "Condition": {
-        ///         "StringLike": {
-        ///           "oss:Delimiter": "/",
-        ///           "oss:Prefix": [
-        ///             "",
-        ///             "hangzhou/",
-        ///             "hangzhou/2015/*"
-        ///           ]
-        ///         }
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Assume-Role Policy with RAM Principal
         /// 
         /// ```csharp
@@ -1093,25 +1055,6 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
-        /// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "sts:AssumeRole",
-        ///       "Principal": {
-        ///         "RAM": [
-        ///           "acs:ram::123456789012****:root"
-        ///         ]
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
-        /// ```
-        /// 
         /// ### Example Assume-Role Policy with Service Principal
         /// 
         /// ```csharp
@@ -1156,25 +1099,6 @@ namespace Pulumi.AliCloud.Ram
         ///     });
         /// 
         /// });
-        /// ```
-        /// 
-        /// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
-        /// 
-        /// ```json
-        /// {
-        ///   "Statement": [
-        ///     {
-        ///       "Effect": "Allow",
-        ///       "Action": "sts:AssumeRole",
-        ///       "Principal": {
-        ///         "Service": [
-        ///           "ecs.aliyuncs.com"
-        ///         ]
-        ///       }
-        ///     }
-        ///   ],
-        ///   "Version": "1"
-        /// }
         /// ```
         /// 
         /// ### Example Assume-Role Policy with Federated Principal
@@ -1235,6 +1159,118 @@ namespace Pulumi.AliCloud.Ram
         /// });
         /// ```
         /// 
+        /// ## Example Output
+        /// 
+        /// ### Basic Example
+        /// 
+        /// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "oss:*",
+        ///       "Resource": [
+        ///         "acs:oss:*:*:myphotos",
+        ///         "acs:oss:*:*:myphotos/*"
+        ///       ]
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Multiple Condition Keys and Values
+        /// 
+        /// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": [
+        ///         "oss:ListBuckets",
+        ///         "oss:GetBucketStat",
+        ///         "oss:GetBucketInfo",
+        ///         "oss:GetBucketTagging",
+        ///         "oss:GetBucketAcl"
+        ///       ],
+        ///       "Resource": "acs:oss:*:*:*"
+        ///     },
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": [
+        ///         "oss:GetObject",
+        ///         "oss:GetObjectAcl"
+        ///       ],
+        ///       "Resource": "acs:oss:*:*:myphotos/hangzhou/2015/*"
+        ///     },
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "oss:ListObjects",
+        ///       "Resource": "acs:oss:*:*:myphotos",
+        ///       "Condition": {
+        ///         "StringLike": {
+        ///           "oss:Delimiter": "/",
+        ///           "oss:Prefix": [
+        ///             "",
+        ///             "hangzhou/",
+        ///             "hangzhou/2015/*"
+        ///           ]
+        ///         }
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with RAM Principal
+        /// 
+        /// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "sts:AssumeRole",
+        ///       "Principal": {
+        ///         "RAM": [
+        ///           "acs:ram::123456789012****:root"
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with Service Principal
+        /// 
+        /// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+        /// 
+        /// ```json
+        /// {
+        ///   "Statement": [
+        ///     {
+        ///       "Effect": "Allow",
+        ///       "Action": "sts:AssumeRole",
+        ///       "Principal": {
+        ///         "Service": [
+        ///           "ecs.aliyuncs.com"
+        ///         ]
+        ///       }
+        ///     }
+        ///   ],
+        ///   "Version": "1"
+        /// }
+        /// ```
+        /// 
+        /// ### Example Assume-Role Policy with Federated Principal
+        /// 
         /// `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
         /// 
         /// ```json
@@ -1285,7 +1321,7 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+        /// Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
         /// </summary>
         [Input("version")]
         public string? Version { get; set; }
@@ -1317,7 +1353,7 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+        /// Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
@@ -1333,7 +1369,7 @@ namespace Pulumi.AliCloud.Ram
     public sealed class GetPolicyDocumentResult
     {
         /// <summary>
-        /// Standard policy document rendered based on the arguments above.
+        /// (String) Standard policy document rendered based on the arguments above.
         /// </summary>
         public readonly string Document;
         /// <summary>

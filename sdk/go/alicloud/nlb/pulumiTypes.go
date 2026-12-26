@@ -191,7 +191,7 @@ func (o ListenerProxyProtocolConfigPtrOutput) ProxyProtocolConfigVpcIdEnabled() 
 type LoadBalancerDeletionProtectionConfig struct {
 	// Specifies whether to enable deletion protection. Valid values:
 	Enabled *bool `pulumi:"enabled"`
-	// Opening time of the configuration read-only mode.
+	// (String) Opening time of the configuration read-only mode.
 	EnabledTime *string `pulumi:"enabledTime"`
 	// The reason why deletion protection is enabled. The reason must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The reason must start with a letter.
 	//
@@ -213,7 +213,7 @@ type LoadBalancerDeletionProtectionConfigInput interface {
 type LoadBalancerDeletionProtectionConfigArgs struct {
 	// Specifies whether to enable deletion protection. Valid values:
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
-	// Opening time of the configuration read-only mode.
+	// (String) Opening time of the configuration read-only mode.
 	EnabledTime pulumi.StringPtrInput `pulumi:"enabledTime"`
 	// The reason why deletion protection is enabled. The reason must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The reason must start with a letter.
 	//
@@ -303,7 +303,7 @@ func (o LoadBalancerDeletionProtectionConfigOutput) Enabled() pulumi.BoolPtrOutp
 	return o.ApplyT(func(v LoadBalancerDeletionProtectionConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
-// Opening time of the configuration read-only mode.
+// (String) Opening time of the configuration read-only mode.
 func (o LoadBalancerDeletionProtectionConfigOutput) EnabledTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerDeletionProtectionConfig) *string { return v.EnabledTime }).(pulumi.StringPtrOutput)
 }
@@ -349,7 +349,7 @@ func (o LoadBalancerDeletionProtectionConfigPtrOutput) Enabled() pulumi.BoolPtrO
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Opening time of the configuration read-only mode.
+// (String) Opening time of the configuration read-only mode.
 func (o LoadBalancerDeletionProtectionConfigPtrOutput) EnabledTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerDeletionProtectionConfig) *string {
 		if v == nil {
@@ -372,7 +372,7 @@ func (o LoadBalancerDeletionProtectionConfigPtrOutput) Reason() pulumi.StringPtr
 }
 
 type LoadBalancerModificationProtectionConfig struct {
-	// Opening time of the configuration read-only mode.
+	// (String) Opening time of the configuration read-only mode.
 	EnabledTime *string `pulumi:"enabledTime"`
 	// The reason why the configuration read-only mode is enabled. The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The value must start with a letter.
 	//
@@ -398,7 +398,7 @@ type LoadBalancerModificationProtectionConfigInput interface {
 }
 
 type LoadBalancerModificationProtectionConfigArgs struct {
-	// Opening time of the configuration read-only mode.
+	// (String) Opening time of the configuration read-only mode.
 	EnabledTime pulumi.StringPtrInput `pulumi:"enabledTime"`
 	// The reason why the configuration read-only mode is enabled. The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The value must start with a letter.
 	//
@@ -489,7 +489,7 @@ func (o LoadBalancerModificationProtectionConfigOutput) ToLoadBalancerModificati
 	}).(LoadBalancerModificationProtectionConfigPtrOutput)
 }
 
-// Opening time of the configuration read-only mode.
+// (String) Opening time of the configuration read-only mode.
 func (o LoadBalancerModificationProtectionConfigOutput) EnabledTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerModificationProtectionConfig) *string { return v.EnabledTime }).(pulumi.StringPtrOutput)
 }
@@ -534,7 +534,7 @@ func (o LoadBalancerModificationProtectionConfigPtrOutput) Elem() LoadBalancerMo
 	}).(LoadBalancerModificationProtectionConfigOutput)
 }
 
-// Opening time of the configuration read-only mode.
+// (String) Opening time of the configuration read-only mode.
 func (o LoadBalancerModificationProtectionConfigPtrOutput) EnabledTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerModificationProtectionConfig) *string {
 		if v == nil {
@@ -573,7 +573,7 @@ func (o LoadBalancerModificationProtectionConfigPtrOutput) Status() pulumi.Strin
 type LoadBalancerZoneMapping struct {
 	// The ID of the elastic IP address (EIP) that is associated with the Internet-facing NLB instance. You can specify one EIP for each zone. You must add at least two zones. You can add a maximum of 10 zones.
 	AllocationId *string `pulumi:"allocationId"`
-	// The ID of the elastic network interface (ENI).
+	// (String) The ID of the elastic network interface (ENI).
 	EniId *string `pulumi:"eniId"`
 	// IPv4 Local address list. The list of addresses that NLB interacts with backend services.
 	Ipv4LocalAddresses []string `pulumi:"ipv4LocalAddresses"`
@@ -583,9 +583,9 @@ type LoadBalancerZoneMapping struct {
 	Ipv6LocalAddresses []string `pulumi:"ipv6LocalAddresses"`
 	// The private IP address. You must add at least two zones. You can add a maximum of 10 zones.
 	PrivateIpv4Address *string `pulumi:"privateIpv4Address"`
-	// The public IPv4 address of the NLB instance.
+	// (String) The public IPv4 address of the NLB instance.
 	PublicIpv4Address *string `pulumi:"publicIpv4Address"`
-	// Zone Status
+	// (String) Zone Status
 	Status *string `pulumi:"status"`
 	// The vSwitch in the zone. You can specify only one vSwitch (subnet) in each zone of an NLB instance. You must add at least two zones. You can add a maximum of 10 zones.
 	VswitchId string `pulumi:"vswitchId"`
@@ -608,7 +608,7 @@ type LoadBalancerZoneMappingInput interface {
 type LoadBalancerZoneMappingArgs struct {
 	// The ID of the elastic IP address (EIP) that is associated with the Internet-facing NLB instance. You can specify one EIP for each zone. You must add at least two zones. You can add a maximum of 10 zones.
 	AllocationId pulumi.StringPtrInput `pulumi:"allocationId"`
-	// The ID of the elastic network interface (ENI).
+	// (String) The ID of the elastic network interface (ENI).
 	EniId pulumi.StringPtrInput `pulumi:"eniId"`
 	// IPv4 Local address list. The list of addresses that NLB interacts with backend services.
 	Ipv4LocalAddresses pulumi.StringArrayInput `pulumi:"ipv4LocalAddresses"`
@@ -618,9 +618,9 @@ type LoadBalancerZoneMappingArgs struct {
 	Ipv6LocalAddresses pulumi.StringArrayInput `pulumi:"ipv6LocalAddresses"`
 	// The private IP address. You must add at least two zones. You can add a maximum of 10 zones.
 	PrivateIpv4Address pulumi.StringPtrInput `pulumi:"privateIpv4Address"`
-	// The public IPv4 address of the NLB instance.
+	// (String) The public IPv4 address of the NLB instance.
 	PublicIpv4Address pulumi.StringPtrInput `pulumi:"publicIpv4Address"`
-	// Zone Status
+	// (String) Zone Status
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The vSwitch in the zone. You can specify only one vSwitch (subnet) in each zone of an NLB instance. You must add at least two zones. You can add a maximum of 10 zones.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
@@ -685,7 +685,7 @@ func (o LoadBalancerZoneMappingOutput) AllocationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.AllocationId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the elastic network interface (ENI).
+// (String) The ID of the elastic network interface (ENI).
 func (o LoadBalancerZoneMappingOutput) EniId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.EniId }).(pulumi.StringPtrOutput)
 }
@@ -710,12 +710,12 @@ func (o LoadBalancerZoneMappingOutput) PrivateIpv4Address() pulumi.StringPtrOutp
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.PrivateIpv4Address }).(pulumi.StringPtrOutput)
 }
 
-// The public IPv4 address of the NLB instance.
+// (String) The public IPv4 address of the NLB instance.
 func (o LoadBalancerZoneMappingOutput) PublicIpv4Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.PublicIpv4Address }).(pulumi.StringPtrOutput)
 }
 
-// Zone Status
+// (String) Zone Status
 func (o LoadBalancerZoneMappingOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerZoneMapping) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -779,7 +779,7 @@ type ServerGroupHealthCheck struct {
 	HealthCheckInterval *int `pulumi:"healthCheckInterval"`
 	// UDP healthy check request string, the value is a character string of 512 characters
 	HealthCheckReq *string `pulumi:"healthCheckReq"`
-	// The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+	// The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
 	HealthCheckType *string `pulumi:"healthCheckType"`
 	// The path to which health check requests are sent.
 	//
@@ -840,7 +840,7 @@ type ServerGroupHealthCheckArgs struct {
 	HealthCheckInterval pulumi.IntPtrInput `pulumi:"healthCheckInterval"`
 	// UDP healthy check request string, the value is a character string of 512 characters
 	HealthCheckReq pulumi.StringPtrInput `pulumi:"healthCheckReq"`
-	// The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+	// The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
 	HealthCheckType pulumi.StringPtrInput `pulumi:"healthCheckType"`
 	// The path to which health check requests are sent.
 	//
@@ -993,7 +993,7 @@ func (o ServerGroupHealthCheckOutput) HealthCheckReq() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupHealthCheck) *string { return v.HealthCheckReq }).(pulumi.StringPtrOutput)
 }
 
-// The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+// The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
 func (o ServerGroupHealthCheckOutput) HealthCheckType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerGroupHealthCheck) *string { return v.HealthCheckType }).(pulumi.StringPtrOutput)
 }
@@ -1151,7 +1151,7 @@ func (o ServerGroupHealthCheckPtrOutput) HealthCheckReq() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+// The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
 func (o ServerGroupHealthCheckPtrOutput) HealthCheckType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServerGroupHealthCheck) *string {
 		if v == nil {
@@ -1212,47 +1212,47 @@ func (o ServerGroupHealthCheckPtrOutput) UnhealthyThreshold() pulumi.IntPtrOutpu
 }
 
 type GetListenersListener struct {
-	// ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
+	// (Bool) ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
 	AlpnEnabled bool `pulumi:"alpnEnabled"`
-	// The ALPN policy.
+	// (String) The ALPN policy.
 	AlpnPolicy string `pulumi:"alpnPolicy"`
-	// CA certificate list information. Currently, only one CA certificate can be added. **NOTE:** This parameter only takes effect for `TCPSSL` listeners.
+	// (List) CA certificate list information. Currently, only one CA certificate can be added.
 	CaCertificateIds []string `pulumi:"caCertificateIds"`
-	// Whether to start two-way authentication.
+	// (Bool) Whether to start two-way authentication.
 	CaEnabled bool `pulumi:"caEnabled"`
-	// Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
+	// (List) Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
 	CertificateIds []string `pulumi:"certificateIds"`
-	// The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
+	// (Int) The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
 	Cps int `pulumi:"cps"`
-	// Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
+	// (String) Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
 	EndPort string `pulumi:"endPort"`
-	// The ID of the Nlb Listener.
+	// (String) The ID of the Nlb Listener.
 	Id string `pulumi:"id"`
-	// Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
+	// (Int) Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
 	IdleTimeout int `pulumi:"idleTimeout"`
-	// Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
+	// (String) Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
 	ListenerDescription string `pulumi:"listenerDescription"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId string `pulumi:"listenerId"`
-	// Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
+	// (Int) Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
 	ListenerPort int `pulumi:"listenerPort"`
 	// The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
 	ListenerProtocol string `pulumi:"listenerProtocol"`
-	// The ID of the network-based server load balancer instance.
+	// (String) The ID of the network-based server load balancer instance.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
+	// (Int) The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
 	Mss int `pulumi:"mss"`
-	// Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
+	// (Bool) Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
 	ProxyProtocolEnabled bool `pulumi:"proxyProtocolEnabled"`
-	// Indicates whether fine-grained monitoring is enabled.
+	// (Bool) Indicates whether fine-grained monitoring is enabled.
 	SecSensorEnabled bool `pulumi:"secSensorEnabled"`
-	// Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`. **Note:** This parameter only takes effect for `TCPSSL` listeners.
+	// (String) Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`.
 	SecurityPolicyId string `pulumi:"securityPolicyId"`
-	// The ID of the server group.
+	// (String) The ID of the server group.
 	ServerGroupId string `pulumi:"serverGroupId"`
-	// Full Port listens to the starting port. Valid values: `0` ~ `65535`.
+	// (String) Full Port listens to the starting port. Valid values: `0` ~ `65535`.
 	StartPort string `pulumi:"startPort"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -1268,47 +1268,47 @@ type GetListenersListenerInput interface {
 }
 
 type GetListenersListenerArgs struct {
-	// ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
+	// (Bool) ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
 	AlpnEnabled pulumi.BoolInput `pulumi:"alpnEnabled"`
-	// The ALPN policy.
+	// (String) The ALPN policy.
 	AlpnPolicy pulumi.StringInput `pulumi:"alpnPolicy"`
-	// CA certificate list information. Currently, only one CA certificate can be added. **NOTE:** This parameter only takes effect for `TCPSSL` listeners.
+	// (List) CA certificate list information. Currently, only one CA certificate can be added.
 	CaCertificateIds pulumi.StringArrayInput `pulumi:"caCertificateIds"`
-	// Whether to start two-way authentication.
+	// (Bool) Whether to start two-way authentication.
 	CaEnabled pulumi.BoolInput `pulumi:"caEnabled"`
-	// Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
+	// (List) Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
 	CertificateIds pulumi.StringArrayInput `pulumi:"certificateIds"`
-	// The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
+	// (Int) The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
 	Cps pulumi.IntInput `pulumi:"cps"`
-	// Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
+	// (String) Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
 	EndPort pulumi.StringInput `pulumi:"endPort"`
-	// The ID of the Nlb Listener.
+	// (String) The ID of the Nlb Listener.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
+	// (Int) Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
 	IdleTimeout pulumi.IntInput `pulumi:"idleTimeout"`
-	// Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
+	// (String) Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
 	ListenerDescription pulumi.StringInput `pulumi:"listenerDescription"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId pulumi.StringInput `pulumi:"listenerId"`
-	// Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
+	// (Int) Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
 	ListenerPort pulumi.IntInput `pulumi:"listenerPort"`
 	// The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
 	ListenerProtocol pulumi.StringInput `pulumi:"listenerProtocol"`
-	// The ID of the network-based server load balancer instance.
+	// (String) The ID of the network-based server load balancer instance.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
-	// The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
+	// (Int) The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
 	Mss pulumi.IntInput `pulumi:"mss"`
-	// Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
+	// (Bool) Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
 	ProxyProtocolEnabled pulumi.BoolInput `pulumi:"proxyProtocolEnabled"`
-	// Indicates whether fine-grained monitoring is enabled.
+	// (Bool) Indicates whether fine-grained monitoring is enabled.
 	SecSensorEnabled pulumi.BoolInput `pulumi:"secSensorEnabled"`
-	// Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`. **Note:** This parameter only takes effect for `TCPSSL` listeners.
+	// (String) Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`.
 	SecurityPolicyId pulumi.StringInput `pulumi:"securityPolicyId"`
-	// The ID of the server group.
+	// (String) The ID of the server group.
 	ServerGroupId pulumi.StringInput `pulumi:"serverGroupId"`
-	// Full Port listens to the starting port. Valid values: `0` ~ `65535`.
+	// (String) Full Port listens to the starting port. Valid values: `0` ~ `65535`.
 	StartPort pulumi.StringInput `pulumi:"startPort"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -1363,62 +1363,62 @@ func (o GetListenersListenerOutput) ToGetListenersListenerOutputWithContext(ctx 
 	return o
 }
 
-// ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
+// (Bool) ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
 func (o GetListenersListenerOutput) AlpnEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListener) bool { return v.AlpnEnabled }).(pulumi.BoolOutput)
 }
 
-// The ALPN policy.
+// (String) The ALPN policy.
 func (o GetListenersListenerOutput) AlpnPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.AlpnPolicy }).(pulumi.StringOutput)
 }
 
-// CA certificate list information. Currently, only one CA certificate can be added. **NOTE:** This parameter only takes effect for `TCPSSL` listeners.
+// (List) CA certificate list information. Currently, only one CA certificate can be added.
 func (o GetListenersListenerOutput) CaCertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetListenersListener) []string { return v.CaCertificateIds }).(pulumi.StringArrayOutput)
 }
 
-// Whether to start two-way authentication.
+// (Bool) Whether to start two-way authentication.
 func (o GetListenersListenerOutput) CaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListener) bool { return v.CaEnabled }).(pulumi.BoolOutput)
 }
 
-// Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
+// (List) Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
 func (o GetListenersListenerOutput) CertificateIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetListenersListener) []string { return v.CertificateIds }).(pulumi.StringArrayOutput)
 }
 
-// The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
+// (Int) The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
 func (o GetListenersListenerOutput) Cps() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListener) int { return v.Cps }).(pulumi.IntOutput)
 }
 
-// Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
+// (String) Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
 func (o GetListenersListenerOutput) EndPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.EndPort }).(pulumi.StringOutput)
 }
 
-// The ID of the Nlb Listener.
+// (String) The ID of the Nlb Listener.
 func (o GetListenersListenerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
+// (Int) Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
 func (o GetListenersListenerOutput) IdleTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListener) int { return v.IdleTimeout }).(pulumi.IntOutput)
 }
 
-// Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
+// (String) Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at(@), underscores (_), and dashes (-).
 func (o GetListenersListenerOutput) ListenerDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ListenerDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the listener.
+// (String) The ID of the listener.
 func (o GetListenersListenerOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
+// (Int) Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
 func (o GetListenersListenerOutput) ListenerPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListener) int { return v.ListenerPort }).(pulumi.IntOutput)
 }
@@ -1428,42 +1428,42 @@ func (o GetListenersListenerOutput) ListenerProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ListenerProtocol }).(pulumi.StringOutput)
 }
 
-// The ID of the network-based server load balancer instance.
+// (String) The ID of the network-based server load balancer instance.
 func (o GetListenersListenerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
+// (Int) The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
 func (o GetListenersListenerOutput) Mss() pulumi.IntOutput {
 	return o.ApplyT(func(v GetListenersListener) int { return v.Mss }).(pulumi.IntOutput)
 }
 
-// Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
+// (Bool) Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
 func (o GetListenersListenerOutput) ProxyProtocolEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListener) bool { return v.ProxyProtocolEnabled }).(pulumi.BoolOutput)
 }
 
-// Indicates whether fine-grained monitoring is enabled.
+// (Bool) Indicates whether fine-grained monitoring is enabled.
 func (o GetListenersListenerOutput) SecSensorEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetListenersListener) bool { return v.SecSensorEnabled }).(pulumi.BoolOutput)
 }
 
-// Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`. **Note:** This parameter only takes effect for `TCPSSL` listeners.
+// (String) Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`.
 func (o GetListenersListenerOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// The ID of the server group.
+// (String) The ID of the server group.
 func (o GetListenersListenerOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// Full Port listens to the starting port. Valid values: `0` ~ `65535`.
+// (String) Full Port listens to the starting port. Valid values: `0` ~ `65535`.
 func (o GetListenersListenerOutput) StartPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.StartPort }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetListenersListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListenersListener) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1489,41 +1489,41 @@ func (o GetListenersListenerArrayOutput) Index(i pulumi.IntInput) GetListenersLi
 }
 
 type GetLoadBalancersBalancer struct {
-	// The IP version.
+	// The IP version. Valid values: `Ipv4`, `DualStack`.
 	AddressIpVersion string `pulumi:"addressIpVersion"`
-	// The type of IPv4 address used by the NLB instance.
+	// The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
 	AddressType string `pulumi:"addressType"`
-	// The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+	// (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
 	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
-	// The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+	// (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
 	CreateTime string `pulumi:"createTime"`
-	// Indicates whether cross-zone load balancing is enabled for the NLB instance.
+	// (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
 	CrossZoneEnabled bool `pulumi:"crossZoneEnabled"`
 	// The domain name of the NLB instance.
 	DnsName string `pulumi:"dnsName"`
-	// The ID of the NLB instance.
+	// (String) The ID of the NLB instance.
 	Id string `pulumi:"id"`
-	// The type of IPv6 address used by the NLB instance.
+	// The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
 	Ipv6AddressType string `pulumi:"ipv6AddressType"`
-	// The business status of the NLB instance.
+	// The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
 	LoadBalancerBusinessStatus string `pulumi:"loadBalancerBusinessStatus"`
-	// The ID of the NLB instance.
+	// (String) The ID of the NLB instance.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// The name of the NLB instance.
+	// (String) The name of the NLB instance.
 	LoadBalancerName string `pulumi:"loadBalancerName"`
-	// The type of the SLB instance. Only Network is supported, which indicates NLB.
+	// (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
 	LoadBalancerType string `pulumi:"loadBalancerType"`
 	// The configuration of the operation lock. This parameter takes effect if LoadBalancerBussinessStatus is Abnormal.
 	OperationLocks []GetLoadBalancersBalancerOperationLock `pulumi:"operationLocks"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The security group to which the NLB instance belongs.
+	// (List) The security group to which the NLB instance belongs.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The status of the NLB instance.
+	// The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
 	Status string `pulumi:"status"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC where the NLB instance is deployed.
+	// (String) The ID of the VPC where the NLB instance is deployed.
 	VpcId string `pulumi:"vpcId"`
 	// The zones and the vSwitches in the zones. An NLB instance can be deployed across 2 to 10 zones.
 	ZoneMappings []GetLoadBalancersBalancerZoneMapping `pulumi:"zoneMappings"`
@@ -1541,41 +1541,41 @@ type GetLoadBalancersBalancerInput interface {
 }
 
 type GetLoadBalancersBalancerArgs struct {
-	// The IP version.
+	// The IP version. Valid values: `Ipv4`, `DualStack`.
 	AddressIpVersion pulumi.StringInput `pulumi:"addressIpVersion"`
-	// The type of IPv4 address used by the NLB instance.
+	// The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
 	AddressType pulumi.StringInput `pulumi:"addressType"`
-	// The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+	// (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
 	BandwidthPackageId pulumi.StringInput `pulumi:"bandwidthPackageId"`
-	// The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+	// (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Indicates whether cross-zone load balancing is enabled for the NLB instance.
+	// (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
 	CrossZoneEnabled pulumi.BoolInput `pulumi:"crossZoneEnabled"`
 	// The domain name of the NLB instance.
 	DnsName pulumi.StringInput `pulumi:"dnsName"`
-	// The ID of the NLB instance.
+	// (String) The ID of the NLB instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type of IPv6 address used by the NLB instance.
+	// The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
 	Ipv6AddressType pulumi.StringInput `pulumi:"ipv6AddressType"`
-	// The business status of the NLB instance.
+	// The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
 	LoadBalancerBusinessStatus pulumi.StringInput `pulumi:"loadBalancerBusinessStatus"`
-	// The ID of the NLB instance.
+	// (String) The ID of the NLB instance.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
-	// The name of the NLB instance.
+	// (String) The name of the NLB instance.
 	LoadBalancerName pulumi.StringInput `pulumi:"loadBalancerName"`
-	// The type of the SLB instance. Only Network is supported, which indicates NLB.
+	// (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
 	LoadBalancerType pulumi.StringInput `pulumi:"loadBalancerType"`
 	// The configuration of the operation lock. This parameter takes effect if LoadBalancerBussinessStatus is Abnormal.
 	OperationLocks GetLoadBalancersBalancerOperationLockArrayInput `pulumi:"operationLocks"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The security group to which the NLB instance belongs.
+	// (List) The security group to which the NLB instance belongs.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
-	// The status of the NLB instance.
+	// The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The ID of the VPC where the NLB instance is deployed.
+	// (String) The ID of the VPC where the NLB instance is deployed.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 	// The zones and the vSwitches in the zones. An NLB instance can be deployed across 2 to 10 zones.
 	ZoneMappings GetLoadBalancersBalancerZoneMappingArrayInput `pulumi:"zoneMappings"`
@@ -1632,27 +1632,27 @@ func (o GetLoadBalancersBalancerOutput) ToGetLoadBalancersBalancerOutputWithCont
 	return o
 }
 
-// The IP version.
+// The IP version. Valid values: `Ipv4`, `DualStack`.
 func (o GetLoadBalancersBalancerOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// The type of IPv4 address used by the NLB instance.
+// The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
 func (o GetLoadBalancersBalancerOutput) AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.AddressType }).(pulumi.StringOutput)
 }
 
-// The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+// (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
 func (o GetLoadBalancersBalancerOutput) BandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
 
-// The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+// (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
 func (o GetLoadBalancersBalancerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether cross-zone load balancing is enabled for the NLB instance.
+// (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
 func (o GetLoadBalancersBalancerOutput) CrossZoneEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) bool { return v.CrossZoneEnabled }).(pulumi.BoolOutput)
 }
@@ -1662,32 +1662,32 @@ func (o GetLoadBalancersBalancerOutput) DnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.DnsName }).(pulumi.StringOutput)
 }
 
-// The ID of the NLB instance.
+// (String) The ID of the NLB instance.
 func (o GetLoadBalancersBalancerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of IPv6 address used by the NLB instance.
+// The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
 func (o GetLoadBalancersBalancerOutput) Ipv6AddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.Ipv6AddressType }).(pulumi.StringOutput)
 }
 
-// The business status of the NLB instance.
+// The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
 func (o GetLoadBalancersBalancerOutput) LoadBalancerBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerBusinessStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the NLB instance.
+// (String) The ID of the NLB instance.
 func (o GetLoadBalancersBalancerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// The name of the NLB instance.
+// (String) The name of the NLB instance.
 func (o GetLoadBalancersBalancerOutput) LoadBalancerName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerName }).(pulumi.StringOutput)
 }
 
-// The type of the SLB instance. Only Network is supported, which indicates NLB.
+// (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
 func (o GetLoadBalancersBalancerOutput) LoadBalancerType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.LoadBalancerType }).(pulumi.StringOutput)
 }
@@ -1702,22 +1702,22 @@ func (o GetLoadBalancersBalancerOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The security group to which the NLB instance belongs.
+// (List) The security group to which the NLB instance belongs.
 func (o GetLoadBalancersBalancerOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The status of the NLB instance.
+// The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
 func (o GetLoadBalancersBalancerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// A mapping of tags to assign to the resource.
 func (o GetLoadBalancersBalancerOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC where the NLB instance is deployed.
+// (String) The ID of the VPC where the NLB instance is deployed.
 func (o GetLoadBalancersBalancerOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancer) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -1748,9 +1748,9 @@ func (o GetLoadBalancersBalancerArrayOutput) Index(i pulumi.IntInput) GetLoadBal
 }
 
 type GetLoadBalancersBalancerOperationLock struct {
-	// The reason why the NLB instance is locked.
+	// (String) The reason why the NLB instance is locked.
 	LockReason string `pulumi:"lockReason"`
-	// The type of lock.
+	// (String) The type of lock.
 	LockType string `pulumi:"lockType"`
 }
 
@@ -1766,9 +1766,9 @@ type GetLoadBalancersBalancerOperationLockInput interface {
 }
 
 type GetLoadBalancersBalancerOperationLockArgs struct {
-	// The reason why the NLB instance is locked.
+	// (String) The reason why the NLB instance is locked.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
-	// The type of lock.
+	// (String) The type of lock.
 	LockType pulumi.StringInput `pulumi:"lockType"`
 }
 
@@ -1823,12 +1823,12 @@ func (o GetLoadBalancersBalancerOperationLockOutput) ToGetLoadBalancersBalancerO
 	return o
 }
 
-// The reason why the NLB instance is locked.
+// (String) The reason why the NLB instance is locked.
 func (o GetLoadBalancersBalancerOperationLockOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerOperationLock) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// The type of lock.
+// (String) The type of lock.
 func (o GetLoadBalancersBalancerOperationLockOutput) LockType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerOperationLock) string { return v.LockType }).(pulumi.StringOutput)
 }
@@ -1854,17 +1854,17 @@ func (o GetLoadBalancersBalancerOperationLockArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetLoadBalancersBalancerZoneMapping struct {
-	// The ID of the elastic IP address (EIP).
+	// (String) The ID of the elastic IP address (EIP).
 	AllocationId string `pulumi:"allocationId"`
-	// The ID of the elastic network interface (ENI) attached to the NLB instance.
+	// (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
 	EniId string `pulumi:"eniId"`
-	// The IPv6 address of the NLB instance.
+	// (String) The IPv6 address of the NLB instance.
 	Ipv6Address string `pulumi:"ipv6Address"`
-	// The private IPv4 address used by the NLB instance.
+	// (String) The private IPv4 address used by the NLB instance.
 	PrivateIpv4Address string `pulumi:"privateIpv4Address"`
-	// The public IPv4 address used by the NLB instance.
+	// (String) The public IPv4 address used by the NLB instance.
 	PublicIpv4Address string `pulumi:"publicIpv4Address"`
-	// The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+	// (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
 	VswitchId string `pulumi:"vswitchId"`
 	// The name of the zone.
 	ZoneId string `pulumi:"zoneId"`
@@ -1882,17 +1882,17 @@ type GetLoadBalancersBalancerZoneMappingInput interface {
 }
 
 type GetLoadBalancersBalancerZoneMappingArgs struct {
-	// The ID of the elastic IP address (EIP).
+	// (String) The ID of the elastic IP address (EIP).
 	AllocationId pulumi.StringInput `pulumi:"allocationId"`
-	// The ID of the elastic network interface (ENI) attached to the NLB instance.
+	// (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
 	EniId pulumi.StringInput `pulumi:"eniId"`
-	// The IPv6 address of the NLB instance.
+	// (String) The IPv6 address of the NLB instance.
 	Ipv6Address pulumi.StringInput `pulumi:"ipv6Address"`
-	// The private IPv4 address used by the NLB instance.
+	// (String) The private IPv4 address used by the NLB instance.
 	PrivateIpv4Address pulumi.StringInput `pulumi:"privateIpv4Address"`
-	// The public IPv4 address used by the NLB instance.
+	// (String) The public IPv4 address used by the NLB instance.
 	PublicIpv4Address pulumi.StringInput `pulumi:"publicIpv4Address"`
-	// The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+	// (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 	// The name of the zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
@@ -1949,32 +1949,32 @@ func (o GetLoadBalancersBalancerZoneMappingOutput) ToGetLoadBalancersBalancerZon
 	return o
 }
 
-// The ID of the elastic IP address (EIP).
+// (String) The ID of the elastic IP address (EIP).
 func (o GetLoadBalancersBalancerZoneMappingOutput) AllocationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.AllocationId }).(pulumi.StringOutput)
 }
 
-// The ID of the elastic network interface (ENI) attached to the NLB instance.
+// (String) The ID of the elastic network interface (ENI) attached to the NLB instance.
 func (o GetLoadBalancersBalancerZoneMappingOutput) EniId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.EniId }).(pulumi.StringOutput)
 }
 
-// The IPv6 address of the NLB instance.
+// (String) The IPv6 address of the NLB instance.
 func (o GetLoadBalancersBalancerZoneMappingOutput) Ipv6Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.Ipv6Address }).(pulumi.StringOutput)
 }
 
-// The private IPv4 address used by the NLB instance.
+// (String) The private IPv4 address used by the NLB instance.
 func (o GetLoadBalancersBalancerZoneMappingOutput) PrivateIpv4Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.PrivateIpv4Address }).(pulumi.StringOutput)
 }
 
-// The public IPv4 address used by the NLB instance.
+// (String) The public IPv4 address used by the NLB instance.
 func (o GetLoadBalancersBalancerZoneMappingOutput) PublicIpv4Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.PublicIpv4Address }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
+// (String) The ID of the vSwitch. By default, you can specify one vSwitch (subnet) in each zone of the NLB instance.
 func (o GetLoadBalancersBalancerZoneMappingOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersBalancerZoneMapping) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -2005,19 +2005,19 @@ func (o GetLoadBalancersBalancerZoneMappingArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetSecurityPoliciesPolicy struct {
-	// The supported cipher suites, which are determined by the TLS protocol version.
+	// (List) The supported cipher suites, which are determined by the TLS protocol version.
 	Ciphers []string `pulumi:"ciphers"`
-	// The id of the TLS security policy.
+	// (String) The id of the TLS security policy.
 	Id string `pulumi:"id"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The name of the TLS security policy.
+	// (String) The name of the TLS security policy.
 	SecurityPolicyName string `pulumi:"securityPolicyName"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Configuring`.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The TLS protocol versions that are supported.
+	// (List) The TLS protocol versions that are supported.
 	TlsVersions []string `pulumi:"tlsVersions"`
 }
 
@@ -2033,19 +2033,19 @@ type GetSecurityPoliciesPolicyInput interface {
 }
 
 type GetSecurityPoliciesPolicyArgs struct {
-	// The supported cipher suites, which are determined by the TLS protocol version.
+	// (List) The supported cipher suites, which are determined by the TLS protocol version.
 	Ciphers pulumi.StringArrayInput `pulumi:"ciphers"`
-	// The id of the TLS security policy.
+	// (String) The id of the TLS security policy.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The name of the TLS security policy.
+	// (String) The name of the TLS security policy.
 	SecurityPolicyName pulumi.StringInput `pulumi:"securityPolicyName"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Configuring`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The TLS protocol versions that are supported.
+	// (List) The TLS protocol versions that are supported.
 	TlsVersions pulumi.StringArrayInput `pulumi:"tlsVersions"`
 }
 
@@ -2100,12 +2100,12 @@ func (o GetSecurityPoliciesPolicyOutput) ToGetSecurityPoliciesPolicyOutputWithCo
 	return o
 }
 
-// The supported cipher suites, which are determined by the TLS protocol version.
+// (List) The supported cipher suites, which are determined by the TLS protocol version.
 func (o GetSecurityPoliciesPolicyOutput) Ciphers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) []string { return v.Ciphers }).(pulumi.StringArrayOutput)
 }
 
-// The id of the TLS security policy.
+// (String) The id of the TLS security policy.
 func (o GetSecurityPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2115,12 +2115,12 @@ func (o GetSecurityPoliciesPolicyOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the TLS security policy.
+// (String) The name of the TLS security policy.
 func (o GetSecurityPoliciesPolicyOutput) SecurityPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.SecurityPolicyName }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Available`, `Configuring`.
 func (o GetSecurityPoliciesPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2130,7 +2130,7 @@ func (o GetSecurityPoliciesPolicyOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The TLS protocol versions that are supported.
+// (List) The TLS protocol versions that are supported.
 func (o GetSecurityPoliciesPolicyOutput) TlsVersions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityPoliciesPolicy) []string { return v.TlsVersions }).(pulumi.StringArrayOutput)
 }
@@ -2156,25 +2156,25 @@ func (o GetSecurityPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetSecuri
 }
 
 type GetServerGroupServerAttachmentsAttachment struct {
-	// The description of the backend server.
+	// (String) The description of the backend server.
 	Description string `pulumi:"description"`
-	// The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
+	// (String) The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
 	Id string `pulumi:"id"`
-	// The port used by the backend server.
+	// (Int) The port used by the backend server.
 	Port int `pulumi:"port"`
 	// The ID of the server group.
 	ServerGroupId string `pulumi:"serverGroupId"`
-	// The ID of the server.
+	// (String) The ID of the server.
 	ServerId string `pulumi:"serverId"`
-	// The IP address of the backend server.
+	// (String) The IP address of the backend server.
 	ServerIp string `pulumi:"serverIp"`
-	// The type of the backend server.
+	// (String) The type of the backend server.
 	ServerType string `pulumi:"serverType"`
-	// Indicates the status of the backend server.
+	// (String) Indicates the status of the backend server.
 	Status string `pulumi:"status"`
-	// The weight of the backend server.
+	// (Int) The weight of the backend server.
 	Weight int `pulumi:"weight"`
-	// The zone ID of the server.
+	// (String) The zone ID of the server.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -2190,25 +2190,25 @@ type GetServerGroupServerAttachmentsAttachmentInput interface {
 }
 
 type GetServerGroupServerAttachmentsAttachmentArgs struct {
-	// The description of the backend server.
+	// (String) The description of the backend server.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
+	// (String) The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The port used by the backend server.
+	// (Int) The port used by the backend server.
 	Port pulumi.IntInput `pulumi:"port"`
 	// The ID of the server group.
 	ServerGroupId pulumi.StringInput `pulumi:"serverGroupId"`
-	// The ID of the server.
+	// (String) The ID of the server.
 	ServerId pulumi.StringInput `pulumi:"serverId"`
-	// The IP address of the backend server.
+	// (String) The IP address of the backend server.
 	ServerIp pulumi.StringInput `pulumi:"serverIp"`
-	// The type of the backend server.
+	// (String) The type of the backend server.
 	ServerType pulumi.StringInput `pulumi:"serverType"`
-	// Indicates the status of the backend server.
+	// (String) Indicates the status of the backend server.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The weight of the backend server.
+	// (Int) The weight of the backend server.
 	Weight pulumi.IntInput `pulumi:"weight"`
-	// The zone ID of the server.
+	// (String) The zone ID of the server.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -2263,17 +2263,17 @@ func (o GetServerGroupServerAttachmentsAttachmentOutput) ToGetServerGroupServerA
 	return o
 }
 
-// The description of the backend server.
+// (String) The description of the backend server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
+// (String) The ID of the server group. The value is formulated as `<server_group_id>:<server_id>:<server_type>:<port>`.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The port used by the backend server.
+// (Int) The port used by the backend server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) int { return v.Port }).(pulumi.IntOutput)
 }
@@ -2283,32 +2283,32 @@ func (o GetServerGroupServerAttachmentsAttachmentOutput) ServerGroupId() pulumi.
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the server.
+// (String) The ID of the server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.ServerId }).(pulumi.StringOutput)
 }
 
-// The IP address of the backend server.
+// (String) The IP address of the backend server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) ServerIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.ServerIp }).(pulumi.StringOutput)
 }
 
-// The type of the backend server.
+// (String) The type of the backend server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) ServerType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.ServerType }).(pulumi.StringOutput)
 }
 
-// Indicates the status of the backend server.
+// (String) Indicates the status of the backend server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The weight of the backend server.
+// (Int) The weight of the backend server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) int { return v.Weight }).(pulumi.IntOutput)
 }
 
-// The zone ID of the server.
+// (String) The zone ID of the server.
 func (o GetServerGroupServerAttachmentsAttachmentOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupServerAttachmentsAttachment) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2334,31 +2334,31 @@ func (o GetServerGroupServerAttachmentsAttachmentArrayOutput) Index(i pulumi.Int
 }
 
 type GetServerGroupsGroup struct {
-	// The protocol version.
+	// (String) The protocol version.
 	AddressIpVersion string `pulumi:"addressIpVersion"`
-	// Indicates whether connection draining is enabled.
+	// (Bool) Indicates whether connection draining is enabled.
 	ConnectionDrain bool `pulumi:"connectionDrain"`
-	// The timeout period of connection draining. Unit: seconds.
+	// (Int) The timeout period of connection draining. Unit: seconds.
 	ConnectionDrainTimeout int `pulumi:"connectionDrainTimeout"`
 	// The configurations of health checks.
 	HealthChecks []GetServerGroupsGroupHealthCheck `pulumi:"healthChecks"`
-	// The ID of the Server Group.
+	// (String) The ID of the Server Group.
 	Id string `pulumi:"id"`
-	// (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+	// (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
 	IpVersionAffinityMode string `pulumi:"ipVersionAffinityMode"`
-	// Indicates whether client address retention is enabled.
+	// (Bool) Indicates whether client address retention is enabled.
 	PreserveClientIpEnabled bool `pulumi:"preserveClientIpEnabled"`
-	// The protocol used to forward requests to the backend servers.
+	// (String) The protocol used to forward requests to the backend servers.
 	Protocol string `pulumi:"protocol"`
-	// The NLB instance.
+	// (List) The NLB instance.
 	RelatedLoadBalancerIds []string `pulumi:"relatedLoadBalancerIds"`
 	// The ID of the resource group to which the security group belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The routing algorithm.
+	// (String) The routing algorithm.
 	Scheduler string `pulumi:"scheduler"`
-	// The number of server groups associated with the NLB instance.
+	// (Int) The number of server groups associated with the NLB instance.
 	ServerCount int `pulumi:"serverCount"`
-	// The name of the server group.
+	// (String) The name of the server group.
 	ServerGroupName string `pulumi:"serverGroupName"`
 	// The type of the server group. Valid values: `Instance`, `Ip`.
 	ServerGroupType string `pulumi:"serverGroupType"`
@@ -2366,7 +2366,7 @@ type GetServerGroupsGroup struct {
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC to which the server group belongs.
+	// (String) The ID of the VPC to which the server group belongs.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -2382,31 +2382,31 @@ type GetServerGroupsGroupInput interface {
 }
 
 type GetServerGroupsGroupArgs struct {
-	// The protocol version.
+	// (String) The protocol version.
 	AddressIpVersion pulumi.StringInput `pulumi:"addressIpVersion"`
-	// Indicates whether connection draining is enabled.
+	// (Bool) Indicates whether connection draining is enabled.
 	ConnectionDrain pulumi.BoolInput `pulumi:"connectionDrain"`
-	// The timeout period of connection draining. Unit: seconds.
+	// (Int) The timeout period of connection draining. Unit: seconds.
 	ConnectionDrainTimeout pulumi.IntInput `pulumi:"connectionDrainTimeout"`
 	// The configurations of health checks.
 	HealthChecks GetServerGroupsGroupHealthCheckArrayInput `pulumi:"healthChecks"`
-	// The ID of the Server Group.
+	// (String) The ID of the Server Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+	// (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
 	IpVersionAffinityMode pulumi.StringInput `pulumi:"ipVersionAffinityMode"`
-	// Indicates whether client address retention is enabled.
+	// (Bool) Indicates whether client address retention is enabled.
 	PreserveClientIpEnabled pulumi.BoolInput `pulumi:"preserveClientIpEnabled"`
-	// The protocol used to forward requests to the backend servers.
+	// (String) The protocol used to forward requests to the backend servers.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The NLB instance.
+	// (List) The NLB instance.
 	RelatedLoadBalancerIds pulumi.StringArrayInput `pulumi:"relatedLoadBalancerIds"`
 	// The ID of the resource group to which the security group belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The routing algorithm.
+	// (String) The routing algorithm.
 	Scheduler pulumi.StringInput `pulumi:"scheduler"`
-	// The number of server groups associated with the NLB instance.
+	// (Int) The number of server groups associated with the NLB instance.
 	ServerCount pulumi.IntInput `pulumi:"serverCount"`
-	// The name of the server group.
+	// (String) The name of the server group.
 	ServerGroupName pulumi.StringInput `pulumi:"serverGroupName"`
 	// The type of the server group. Valid values: `Instance`, `Ip`.
 	ServerGroupType pulumi.StringInput `pulumi:"serverGroupType"`
@@ -2414,7 +2414,7 @@ type GetServerGroupsGroupArgs struct {
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The ID of the VPC to which the server group belongs.
+	// (String) The ID of the VPC to which the server group belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -2469,17 +2469,17 @@ func (o GetServerGroupsGroupOutput) ToGetServerGroupsGroupOutputWithContext(ctx 
 	return o
 }
 
-// The protocol version.
+// (String) The protocol version.
 func (o GetServerGroupsGroupOutput) AddressIpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.AddressIpVersion }).(pulumi.StringOutput)
 }
 
-// Indicates whether connection draining is enabled.
+// (Bool) Indicates whether connection draining is enabled.
 func (o GetServerGroupsGroupOutput) ConnectionDrain() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) bool { return v.ConnectionDrain }).(pulumi.BoolOutput)
 }
 
-// The timeout period of connection draining. Unit: seconds.
+// (Int) The timeout period of connection draining. Unit: seconds.
 func (o GetServerGroupsGroupOutput) ConnectionDrainTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) int { return v.ConnectionDrainTimeout }).(pulumi.IntOutput)
 }
@@ -2489,27 +2489,27 @@ func (o GetServerGroupsGroupOutput) HealthChecks() GetServerGroupsGroupHealthChe
 	return o.ApplyT(func(v GetServerGroupsGroup) []GetServerGroupsGroupHealthCheck { return v.HealthChecks }).(GetServerGroupsGroupHealthCheckArrayOutput)
 }
 
-// The ID of the Server Group.
+// (String) The ID of the Server Group.
 func (o GetServerGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
+// (String, Available since v1.295.0) The traffic scheduling policy for dual-stack server groups.
 func (o GetServerGroupsGroupOutput) IpVersionAffinityMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.IpVersionAffinityMode }).(pulumi.StringOutput)
 }
 
-// Indicates whether client address retention is enabled.
+// (Bool) Indicates whether client address retention is enabled.
 func (o GetServerGroupsGroupOutput) PreserveClientIpEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) bool { return v.PreserveClientIpEnabled }).(pulumi.BoolOutput)
 }
 
-// The protocol used to forward requests to the backend servers.
+// (String) The protocol used to forward requests to the backend servers.
 func (o GetServerGroupsGroupOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The NLB instance.
+// (List) The NLB instance.
 func (o GetServerGroupsGroupOutput) RelatedLoadBalancerIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) []string { return v.RelatedLoadBalancerIds }).(pulumi.StringArrayOutput)
 }
@@ -2519,17 +2519,17 @@ func (o GetServerGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The routing algorithm.
+// (String) The routing algorithm.
 func (o GetServerGroupsGroupOutput) Scheduler() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.Scheduler }).(pulumi.StringOutput)
 }
 
-// The number of server groups associated with the NLB instance.
+// (Int) The number of server groups associated with the NLB instance.
 func (o GetServerGroupsGroupOutput) ServerCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) int { return v.ServerCount }).(pulumi.IntOutput)
 }
 
-// The name of the server group.
+// (String) The name of the server group.
 func (o GetServerGroupsGroupOutput) ServerGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.ServerGroupName }).(pulumi.StringOutput)
 }
@@ -2549,7 +2549,7 @@ func (o GetServerGroupsGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC to which the server group belongs.
+// (String) The ID of the VPC to which the server group belongs.
 func (o GetServerGroupsGroupOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroup) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -2575,29 +2575,29 @@ func (o GetServerGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetServerGroup
 }
 
 type GetServerGroupsGroupHealthCheck struct {
-	// The backend port that is used for health checks.
+	// (Int) The backend port that is used for health checks.
 	HealthCheckConnectPort int `pulumi:"healthCheckConnectPort"`
-	// The maximum timeout period of a health check response.
+	// (Int) The maximum timeout period of a health check response.
 	HealthCheckConnectTimeout int `pulumi:"healthCheckConnectTimeout"`
-	// The domain name that is used for health checks.
+	// (String) The domain name that is used for health checks.
 	HealthCheckDomain string `pulumi:"healthCheckDomain"`
-	// Specifies whether to enable health checks.
+	// (Bool) Specifies whether to enable health checks.
 	HealthCheckEnabled bool `pulumi:"healthCheckEnabled"`
-	// The HTTP status codes returned for health checks.
+	// (List) The HTTP status codes returned for health checks.
 	HealthCheckHttpCodes []string `pulumi:"healthCheckHttpCodes"`
-	// (Available since v1.274.0) The HTTP protocol version for health checks.
+	// (String, Available since v1.274.0) The HTTP protocol version for health checks.
 	HealthCheckHttpVersion string `pulumi:"healthCheckHttpVersion"`
-	// The interval between two consecutive health checks.
+	// (Int) The interval between two consecutive health checks.
 	HealthCheckInterval int `pulumi:"healthCheckInterval"`
-	// The protocol that is used for health checks.
+	// (String) The protocol that is used for health checks.
 	HealthCheckType string `pulumi:"healthCheckType"`
-	// The path to which health check requests are sent.
+	// (String) The path to which health check requests are sent.
 	HealthCheckUrl string `pulumi:"healthCheckUrl"`
-	// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
+	// (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
 	HealthyThreshold int `pulumi:"healthyThreshold"`
-	// The HTTP method that is used for health checks.
+	// (String) The HTTP method that is used for health checks.
 	HttpCheckMethod string `pulumi:"httpCheckMethod"`
-	// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
+	// (Int) The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
 	UnhealthyThreshold int `pulumi:"unhealthyThreshold"`
 }
 
@@ -2613,29 +2613,29 @@ type GetServerGroupsGroupHealthCheckInput interface {
 }
 
 type GetServerGroupsGroupHealthCheckArgs struct {
-	// The backend port that is used for health checks.
+	// (Int) The backend port that is used for health checks.
 	HealthCheckConnectPort pulumi.IntInput `pulumi:"healthCheckConnectPort"`
-	// The maximum timeout period of a health check response.
+	// (Int) The maximum timeout period of a health check response.
 	HealthCheckConnectTimeout pulumi.IntInput `pulumi:"healthCheckConnectTimeout"`
-	// The domain name that is used for health checks.
+	// (String) The domain name that is used for health checks.
 	HealthCheckDomain pulumi.StringInput `pulumi:"healthCheckDomain"`
-	// Specifies whether to enable health checks.
+	// (Bool) Specifies whether to enable health checks.
 	HealthCheckEnabled pulumi.BoolInput `pulumi:"healthCheckEnabled"`
-	// The HTTP status codes returned for health checks.
+	// (List) The HTTP status codes returned for health checks.
 	HealthCheckHttpCodes pulumi.StringArrayInput `pulumi:"healthCheckHttpCodes"`
-	// (Available since v1.274.0) The HTTP protocol version for health checks.
+	// (String, Available since v1.274.0) The HTTP protocol version for health checks.
 	HealthCheckHttpVersion pulumi.StringInput `pulumi:"healthCheckHttpVersion"`
-	// The interval between two consecutive health checks.
+	// (Int) The interval between two consecutive health checks.
 	HealthCheckInterval pulumi.IntInput `pulumi:"healthCheckInterval"`
-	// The protocol that is used for health checks.
+	// (String) The protocol that is used for health checks.
 	HealthCheckType pulumi.StringInput `pulumi:"healthCheckType"`
-	// The path to which health check requests are sent.
+	// (String) The path to which health check requests are sent.
 	HealthCheckUrl pulumi.StringInput `pulumi:"healthCheckUrl"`
-	// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
+	// (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
 	HealthyThreshold pulumi.IntInput `pulumi:"healthyThreshold"`
-	// The HTTP method that is used for health checks.
+	// (String) The HTTP method that is used for health checks.
 	HttpCheckMethod pulumi.StringInput `pulumi:"httpCheckMethod"`
-	// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
+	// (Int) The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
 	UnhealthyThreshold pulumi.IntInput `pulumi:"unhealthyThreshold"`
 }
 
@@ -2690,62 +2690,62 @@ func (o GetServerGroupsGroupHealthCheckOutput) ToGetServerGroupsGroupHealthCheck
 	return o
 }
 
-// The backend port that is used for health checks.
+// (Int) The backend port that is used for health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckConnectPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) int { return v.HealthCheckConnectPort }).(pulumi.IntOutput)
 }
 
-// The maximum timeout period of a health check response.
+// (Int) The maximum timeout period of a health check response.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckConnectTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) int { return v.HealthCheckConnectTimeout }).(pulumi.IntOutput)
 }
 
-// The domain name that is used for health checks.
+// (String) The domain name that is used for health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) string { return v.HealthCheckDomain }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable health checks.
+// (Bool) Specifies whether to enable health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) bool { return v.HealthCheckEnabled }).(pulumi.BoolOutput)
 }
 
-// The HTTP status codes returned for health checks.
+// (List) The HTTP status codes returned for health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckHttpCodes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) []string { return v.HealthCheckHttpCodes }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.274.0) The HTTP protocol version for health checks.
+// (String, Available since v1.274.0) The HTTP protocol version for health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckHttpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) string { return v.HealthCheckHttpVersion }).(pulumi.StringOutput)
 }
 
-// The interval between two consecutive health checks.
+// (Int) The interval between two consecutive health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) int { return v.HealthCheckInterval }).(pulumi.IntOutput)
 }
 
-// The protocol that is used for health checks.
+// (String) The protocol that is used for health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) string { return v.HealthCheckType }).(pulumi.StringOutput)
 }
 
-// The path to which health check requests are sent.
+// (String) The path to which health check requests are sent.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthCheckUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) string { return v.HealthCheckUrl }).(pulumi.StringOutput)
 }
 
-// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
+// (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
 func (o GetServerGroupsGroupHealthCheckOutput) HealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) int { return v.HealthyThreshold }).(pulumi.IntOutput)
 }
 
-// The HTTP method that is used for health checks.
+// (String) The HTTP method that is used for health checks.
 func (o GetServerGroupsGroupHealthCheckOutput) HttpCheckMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) string { return v.HttpCheckMethod }).(pulumi.StringOutput)
 }
 
-// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
+// (Int) The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
 func (o GetServerGroupsGroupHealthCheckOutput) UnhealthyThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerGroupsGroupHealthCheck) int { return v.UnhealthyThreshold }).(pulumi.IntOutput)
 }
@@ -2771,11 +2771,11 @@ func (o GetServerGroupsGroupHealthCheckArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetZonesZone struct {
-	// The ID of zone.
+	// (String) The ID of zone.
 	Id string `pulumi:"id"`
-	// The local name.
+	// (String) The local name.
 	LocalName string `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -2791,11 +2791,11 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// The ID of zone.
+	// (String) The ID of zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The local name.
+	// (String) The local name.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -2850,17 +2850,17 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of zone.
+// (String) The ID of zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The local name.
+// (String) The local name.
 func (o GetZonesZoneOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }

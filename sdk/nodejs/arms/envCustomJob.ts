@@ -122,7 +122,7 @@ export class EnvCustomJob extends pulumi.CustomResource {
      */
     declare public readonly environmentId: pulumi.Output<string>;
     /**
-     * Status: run, stop.
+     * Status: run, stop. Valid values: `run`, `stop`.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -187,7 +187,7 @@ export interface EnvCustomJobState {
      */
     environmentId?: pulumi.Input<string | undefined>;
     /**
-     * Status: run, stop.
+     * Status: run, stop. Valid values: `run`, `stop`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -213,7 +213,7 @@ export interface EnvCustomJobArgs {
      */
     environmentId: pulumi.Input<string>;
     /**
-     * Status: run, stop.
+     * Status: run, stop. Valid values: `run`, `stop`.
      */
     status?: pulumi.Input<string | undefined>;
 }

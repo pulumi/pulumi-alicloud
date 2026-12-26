@@ -14,48 +14,51 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetHoneypotProbesProbeResult
     {
         /// <summary>
-        /// ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `EnableDetails` is on.
+        /// (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `EnableDetails` is on.
         /// </summary>
         public readonly bool Arp;
         /// <summary>
-        /// The ID of the management node.
+        /// (String) The ID of the management node.
         /// </summary>
         public readonly string ControlNodeId;
         /// <summary>
         /// Probe name
         /// </summary>
         public readonly string DisplayName;
+        /// <summary>
+        /// A list of honeypot bind. Available when `EnableDetails` is on.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetHoneypotProbesProbeHoneypotBindListResult> HoneypotBindLists;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string HoneypotProbeId;
         /// <summary>
-        /// The ID of the honeypot probe. Its value is the same as `HoneypotProbeId`.
+        /// (String) The ID of the honeypot probe. Its value is the same as `HoneypotProbeId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `EnableDetails` is on.
+        /// (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `EnableDetails` is on.
         /// </summary>
         public readonly bool Ping;
         /// <summary>
-        /// Probe type
+        /// The probe type. Supported values:
         /// </summary>
         public readonly string ProbeType;
         /// <summary>
-        /// Listen to the IP address list. Available when `EnableDetails` is on.
+        /// (List) Listen to the IP address list. Available when `EnableDetails` is on.
         /// </summary>
         public readonly ImmutableArray<string> ServiceIpLists;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Machine uuid. Has a value when the type is `HostProbe`.
+        /// (String) Machine uuid. Has a value when the type is `HostProbe`.
         /// </summary>
         public readonly string Uuid;
         /// <summary>
-        /// The ID of the VPC. Has a value when the type is `VpcBlackHoleProbe`.
+        /// (String) The ID of the VPC. Has a value when the type is `VpcBlackHoleProbe`.
         /// </summary>
         public readonly string VpcId;
 

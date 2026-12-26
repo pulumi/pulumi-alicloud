@@ -13,9 +13,12 @@ namespace Pulumi.AliCloud.Oss.Outputs
     [OutputType]
     public sealed class GetTablesTableResult
     {
+        /// <summary>
+        /// The property of `TableMeta` which indicates the structure information of a table.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetTablesTableDefinedColumnResult> DefinedColumns;
         /// <summary>
-        /// ID of the table. The value is `&lt;instance_name&gt;:&lt;table_name&gt;`.
+        /// (String) ID of the table. The value is `&lt;instance_name&gt;:&lt;table_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -23,7 +26,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The maximum number of versions stored in this table.
+        /// (Int) The maximum number of versions stored in this table.
         /// </summary>
         public readonly int MaxVersion;
         /// <summary>
@@ -31,11 +34,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTablesTablePrimaryKeyResult> PrimaryKeys;
         /// <summary>
-        /// The table name of the OTS which could not be changed.
+        /// (String) The table name of the OTS which could not be changed.
         /// </summary>
         public readonly string TableName;
         /// <summary>
-        /// The retention time of data stored in this table.
+        /// (Int) The retention time of data stored in this table.
         /// </summary>
         public readonly int TimeToLive;
 

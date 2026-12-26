@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetApplicationLoadBalancersBalancerListenerPortsAndProtocolResult
     {
         /// <summary>
-        /// The description of protocol.
+        /// (String) The description of protocol.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The forward port.
+        /// (Int) The forward port.
         /// </summary>
         public readonly int ForwardPort;
         /// <summary>
-        /// The listener forward.
+        /// (String) The listener forward.
         /// </summary>
         public readonly string ListenerForward;
         /// <summary>
-        /// The listener port.
+        /// (Int) The listener port.
         /// </summary>
         public readonly int ListenerPort;
         /// <summary>
-        /// The listener protocol.
+        /// (String) The listener protocol.
         /// </summary>
         public readonly string ListenerProtocol;
 

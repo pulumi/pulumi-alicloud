@@ -157,17 +157,17 @@ import (
 type HanaBackupClient struct {
 	pulumi.CustomResourceState
 
-	// The alert settings. Valid value: `INHERITED`.
+	// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
 	AlertSetting pulumi.StringOutput `pulumi:"alertSetting"`
-	// The ID of the backup client.
+	// (String) The ID of the backup client.
 	ClientId pulumi.StringOutput `pulumi:"clientId"`
 	// The installation information of the HBR clients.
 	ClientInfo pulumi.StringPtrOutput `pulumi:"clientInfo"`
-	// The ID of the SAP HANA instance.
+	// (String) The ID of the SAP HANA instance.
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The status of the Hana Backup Client.
+	// (String) The status of the Hana Backup Client.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Specifies whether to transmit data over HTTPS. Valid values: `true`, `false`.
 	UseHttps pulumi.BoolPtrOutput `pulumi:"useHttps"`
@@ -208,17 +208,17 @@ func GetHanaBackupClient(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HanaBackupClient resources.
 type hanaBackupClientState struct {
-	// The alert settings. Valid value: `INHERITED`.
+	// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
 	AlertSetting *string `pulumi:"alertSetting"`
-	// The ID of the backup client.
+	// (String) The ID of the backup client.
 	ClientId *string `pulumi:"clientId"`
 	// The installation information of the HBR clients.
 	ClientInfo *string `pulumi:"clientInfo"`
-	// The ID of the SAP HANA instance.
+	// (String) The ID of the SAP HANA instance.
 	ClusterId *string `pulumi:"clusterId"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The status of the Hana Backup Client.
+	// (String) The status of the Hana Backup Client.
 	Status *string `pulumi:"status"`
 	// Specifies whether to transmit data over HTTPS. Valid values: `true`, `false`.
 	UseHttps *bool `pulumi:"useHttps"`
@@ -227,17 +227,17 @@ type hanaBackupClientState struct {
 }
 
 type HanaBackupClientState struct {
-	// The alert settings. Valid value: `INHERITED`.
+	// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
 	AlertSetting pulumi.StringPtrInput
-	// The ID of the backup client.
+	// (String) The ID of the backup client.
 	ClientId pulumi.StringPtrInput
 	// The installation information of the HBR clients.
 	ClientInfo pulumi.StringPtrInput
-	// The ID of the SAP HANA instance.
+	// (String) The ID of the SAP HANA instance.
 	ClusterId pulumi.StringPtrInput
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The status of the Hana Backup Client.
+	// (String) The status of the Hana Backup Client.
 	Status pulumi.StringPtrInput
 	// Specifies whether to transmit data over HTTPS. Valid values: `true`, `false`.
 	UseHttps pulumi.BoolPtrInput
@@ -256,7 +256,7 @@ func HanaBackupClientExists(ctx *pulumi.Context,
 }
 
 type hanaBackupClientArgs struct {
-	// The alert settings. Valid value: `INHERITED`.
+	// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
 	AlertSetting *string `pulumi:"alertSetting"`
 	// The installation information of the HBR clients.
 	ClientInfo *string `pulumi:"clientInfo"`
@@ -268,7 +268,7 @@ type hanaBackupClientArgs struct {
 
 // The set of arguments for constructing a HanaBackupClient resource.
 type HanaBackupClientArgs struct {
-	// The alert settings. Valid value: `INHERITED`.
+	// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
 	AlertSetting pulumi.StringPtrInput
 	// The installation information of the HBR clients.
 	ClientInfo pulumi.StringPtrInput
@@ -365,12 +365,12 @@ func (o HanaBackupClientOutput) ToHanaBackupClientOutputWithContext(ctx context.
 	return o
 }
 
-// The alert settings. Valid value: `INHERITED`.
+// The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
 func (o HanaBackupClientOutput) AlertSetting() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaBackupClient) pulumi.StringOutput { return v.AlertSetting }).(pulumi.StringOutput)
 }
 
-// The ID of the backup client.
+// (String) The ID of the backup client.
 func (o HanaBackupClientOutput) ClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaBackupClient) pulumi.StringOutput { return v.ClientId }).(pulumi.StringOutput)
 }
@@ -380,17 +380,17 @@ func (o HanaBackupClientOutput) ClientInfo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HanaBackupClient) pulumi.StringPtrOutput { return v.ClientInfo }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the SAP HANA instance.
+// (String) The ID of the SAP HANA instance.
 func (o HanaBackupClientOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaBackupClient) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o HanaBackupClientOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaBackupClient) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the Hana Backup Client.
+// (String) The status of the Hana Backup Client.
 func (o HanaBackupClientOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HanaBackupClient) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

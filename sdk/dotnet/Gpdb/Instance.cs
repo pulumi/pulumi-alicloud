@@ -89,7 +89,7 @@ namespace Pulumi.AliCloud.Gpdb
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead.
+        /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead. This parameter conflicts with `ZoneId`.
         /// </summary>
         [Output("availabilityZone")]
         [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.")]
@@ -102,13 +102,15 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> BackupId { get; private set; } = null!;
 
         /// <summary>
-        /// The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `CacheStorageSize` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        /// The cache storage size, in GB. Valid values: `800` to `102400`.
+        /// 
+        /// &gt; **NOTE:** `CacheStorageSize` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         /// </summary>
         [Output("cacheStorageSize")]
         public Output<int> CacheStorageSize { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.196.0) The connection string of the instance.
+        /// (String, Available since v1.196.0) The connection string of the instance.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -156,6 +158,16 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
+        /// The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`MinorVersion`, `SegNodeNum`, `MasterNodeNum`, `InstanceSpec`, `StorageSize`, `ServerlessResource`, `CacheStorageSize`, `SegDiskPerformanceLevel`) is changed. Valid values:
+        /// - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+        /// - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `MaintainStartTime` and `MaintainEndTime`) and takes effect within it.
+        /// 
+        /// &gt; **NOTE:** `EffectiveTime` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+        /// </summary>
+        [Output("effectiveTime")]
+        public Output<string?> EffectiveTime { get; private set; } = null!;
+
+        /// <summary>
         /// The ID of the encryption key.
         /// 
         /// &gt; **NOTE:** If `EncryptionType` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -184,7 +196,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead.
+        /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Output("instanceChargeType")]
         [Obsolete(@"Field `InstanceChargeType` has been deprecated from version 1.187.0. Use `PaymentType` instead.")]
@@ -209,14 +221,15 @@ namespace Pulumi.AliCloud.Gpdb
         /// - If `DbInstanceMode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
         /// 
         /// &gt; **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-        /// **NOTE:** For `ServerlessPro` instances, `InstanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `ServerlessResource` and `CacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
+        /// 
+        /// &gt; **NOTE:** For `ServerlessPro` instances, `InstanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `ServerlessResource` and `CacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
         /// </summary>
         [Output("instanceSpec")]
         public Output<string> InstanceSpec { get; private set; } = null!;
 
         /// <summary>
         /// The ip whitelist. See `IpWhitelist` below.
-        /// Default to creating a whitelist group with the group name "default" and SecurityIpList "127.0.0.1".
+        /// If not set, a whitelist group named `Default` is created with `SecurityIpList` set to `127.0.0.1`. This parameter conflicts with `SecurityIpList`.
         /// </summary>
         [Output("ipWhitelists")]
         public Output<ImmutableArray<Outputs.InstanceIpWhitelist>> IpWhitelists { get; private set; } = null!;
@@ -240,7 +253,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<int> MasterCu { get; private set; } = null!;
 
         /// <summary>
-        /// The number of Master nodes. **NOTE:** Field `MasterNodeNum` has been deprecated from provider version 1.213.0.
+        /// The number of Master nodes.
         /// </summary>
         [Output("masterNodeNum")]
         [Obsolete(@"Field `MasterNodeNum` has been deprecated from provider version 1.213.0.")]
@@ -261,7 +274,9 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<ImmutableArray<Outputs.InstanceParameter>> Parameters { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `PaymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `Period` and `UsedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `Period` and `UsedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        /// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** From provider version 1.287.0, `PaymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `Period` and `UsedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `Period` and `UsedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -273,13 +288,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the instance.
+        /// (String, Available since v1.196.0) The connection port of the instance.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
 
         /// <summary>
-        /// The private ip address. **NOTE:** Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.
+        /// The private ip address.
         /// </summary>
         [Output("privateIpAddress")]
         [Obsolete(@"Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.")]
@@ -304,7 +319,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> ResourceManagementMode { get; private set; } = null!;
 
         /// <summary>
-        /// Field `SecurityIpList` has been deprecated from provider version 1.187.0. New field `IpWhitelist` instead.
+        /// Field `SecurityIpList` has been deprecated from provider version 1.187.0. New field `IpWhitelist` instead. This parameter conflicts with `IpWhitelist`.
         /// </summary>
         [Output("securityIpLists")]
         [Obsolete(@"Field 'security_ip_list' has been deprecated from version 1.187.0. Use 'ip_whitelist' instead.")]
@@ -325,22 +340,40 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<int> SegNodeNum { get; private set; } = null!;
 
         /// <summary>
-        /// The seg storage type. Valid values: `CloudEssd`. **NOTE:** If `DbInstanceMode` is set to `StorageElastic`, `SegStorageType` is required. From version 1.233.1, `SegStorageType` cannot be modified, or set to `CloudEfficiency`. `SegStorageType` can only be set to `CloudEssd`.
+        /// The seg storage type. Valid values: `CloudEssd`.
+        /// 
+        /// &gt; **NOTE:** If `DbInstanceMode` is set to `StorageElastic`, `SegStorageType` is required. From version 1.233.1, `SegStorageType` cannot be modified, or set to `CloudEfficiency`. `SegStorageType` can only be set to `CloudEssd`.
         /// </summary>
         [Output("segStorageType")]
         public Output<string> SegStorageType { get; private set; } = null!;
 
         /// <summary>
-        /// The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `ServerlessMode` is valid only when `DbInstanceMode` is set to `Serverless`.
+        /// The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+        /// 
+        /// &gt; **NOTE:** `ServerlessMode` is valid only when `DbInstanceMode` is set to `Serverless`.
         /// </summary>
         [Output("serverlessMode")]
         public Output<string> ServerlessMode { get; private set; } = null!;
 
         /// <summary>
-        /// The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `ServerlessResource` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        /// The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+        /// 
+        /// &gt; **NOTE:** `ServerlessResource` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         /// </summary>
         [Output("serverlessResource")]
         public Output<int> ServerlessResource { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+        /// - `Enabled`: Enables SQL collector.
+        /// - `Disabled`: Disables SQL collector.
+        /// 
+        /// &gt; **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+        /// 
+        /// &gt; **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `SqlCollectorStatus = "Disabled"` explicitly to disable it.
+        /// </summary>
+        [Output("sqlCollectorStatus")]
+        public Output<string?> SqlCollectorStatus { get; private set; } = null!;
 
         /// <summary>
         /// The source instance ID for creating an instance from a backup set. Must be set together with `BackupId`; the GPDB CreateDBInstance API requires `SrcDbInstanceName` and `BackupId` to be null or not null at the same time. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
@@ -385,7 +418,9 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The used time. When the parameter `Period` is `Year`, the `UsedTime` value is `1` to `3`. When the parameter `Period` is `Month`, the `UsedTime` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `UsedTime` is required (together with `Period`) when `PaymentType` is modified to `Subscription`.
+        /// The used time. When the parameter `Period` is `Year`, the `UsedTime` value is `1` to `3`. When the parameter `Period` is `Month`, the `UsedTime` value is `1` to `9`.
+        /// 
+        /// &gt; **NOTE:** From provider version 1.287.0, `UsedTime` is required (together with `Period`) when `PaymentType` is modified to `Subscription`.
         /// </summary>
         [Output("usedTime")]
         public Output<string?> UsedTime { get; private set; } = null!;
@@ -461,7 +496,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class InstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead.
+        /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead. This parameter conflicts with `ZoneId`.
         /// </summary>
         [Input("availabilityZone")]
         [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.")]
@@ -474,7 +509,9 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? BackupId { get; set; }
 
         /// <summary>
-        /// The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `CacheStorageSize` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        /// The cache storage size, in GB. Valid values: `800` to `102400`.
+        /// 
+        /// &gt; **NOTE:** `CacheStorageSize` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         /// </summary>
         [Input("cacheStorageSize")]
         public Input<int>? CacheStorageSize { get; set; }
@@ -522,6 +559,16 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? Description { get; set; }
 
         /// <summary>
+        /// The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`MinorVersion`, `SegNodeNum`, `MasterNodeNum`, `InstanceSpec`, `StorageSize`, `ServerlessResource`, `CacheStorageSize`, `SegDiskPerformanceLevel`) is changed. Valid values:
+        /// - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+        /// - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `MaintainStartTime` and `MaintainEndTime`) and takes effect within it.
+        /// 
+        /// &gt; **NOTE:** `EffectiveTime` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+        /// </summary>
+        [Input("effectiveTime")]
+        public Input<string>? EffectiveTime { get; set; }
+
+        /// <summary>
         /// The ID of the encryption key.
         /// 
         /// &gt; **NOTE:** If `EncryptionType` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -550,7 +597,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string> EngineVersion { get; set; } = null!;
 
         /// <summary>
-        /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead.
+        /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field `InstanceChargeType` has been deprecated from version 1.187.0. Use `PaymentType` instead.")]
@@ -575,7 +622,8 @@ namespace Pulumi.AliCloud.Gpdb
         /// - If `DbInstanceMode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
         /// 
         /// &gt; **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-        /// **NOTE:** For `ServerlessPro` instances, `InstanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `ServerlessResource` and `CacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
+        /// 
+        /// &gt; **NOTE:** For `ServerlessPro` instances, `InstanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `ServerlessResource` and `CacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
         /// </summary>
         [Input("instanceSpec")]
         public Input<string>? InstanceSpec { get; set; }
@@ -585,7 +633,7 @@ namespace Pulumi.AliCloud.Gpdb
 
         /// <summary>
         /// The ip whitelist. See `IpWhitelist` below.
-        /// Default to creating a whitelist group with the group name "default" and SecurityIpList "127.0.0.1".
+        /// If not set, a whitelist group named `Default` is created with `SecurityIpList` set to `127.0.0.1`. This parameter conflicts with `SecurityIpList`.
         /// </summary>
         public InputList<Inputs.InstanceIpWhitelistArgs> IpWhitelists
         {
@@ -612,7 +660,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<int>? MasterCu { get; set; }
 
         /// <summary>
-        /// The number of Master nodes. **NOTE:** Field `MasterNodeNum` has been deprecated from provider version 1.213.0.
+        /// The number of Master nodes.
         /// </summary>
         [Input("masterNodeNum")]
         [Obsolete(@"Field `MasterNodeNum` has been deprecated from provider version 1.213.0.")]
@@ -639,7 +687,9 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `PaymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `Period` and `UsedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `Period` and `UsedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        /// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** From provider version 1.287.0, `PaymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `Period` and `UsedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `Period` and `UsedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -651,7 +701,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// The private ip address. **NOTE:** Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.
+        /// The private ip address.
         /// </summary>
         [Input("privateIpAddress")]
         [Obsolete(@"Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.")]
@@ -679,7 +729,7 @@ namespace Pulumi.AliCloud.Gpdb
         private InputList<string>? _securityIpLists;
 
         /// <summary>
-        /// Field `SecurityIpList` has been deprecated from provider version 1.187.0. New field `IpWhitelist` instead.
+        /// Field `SecurityIpList` has been deprecated from provider version 1.187.0. New field `IpWhitelist` instead. This parameter conflicts with `IpWhitelist`.
         /// </summary>
         [Obsolete(@"Field 'security_ip_list' has been deprecated from version 1.187.0. Use 'ip_whitelist' instead.")]
         public InputList<string> SecurityIpLists
@@ -703,22 +753,40 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<int>? SegNodeNum { get; set; }
 
         /// <summary>
-        /// The seg storage type. Valid values: `CloudEssd`. **NOTE:** If `DbInstanceMode` is set to `StorageElastic`, `SegStorageType` is required. From version 1.233.1, `SegStorageType` cannot be modified, or set to `CloudEfficiency`. `SegStorageType` can only be set to `CloudEssd`.
+        /// The seg storage type. Valid values: `CloudEssd`.
+        /// 
+        /// &gt; **NOTE:** If `DbInstanceMode` is set to `StorageElastic`, `SegStorageType` is required. From version 1.233.1, `SegStorageType` cannot be modified, or set to `CloudEfficiency`. `SegStorageType` can only be set to `CloudEssd`.
         /// </summary>
         [Input("segStorageType")]
         public Input<string>? SegStorageType { get; set; }
 
         /// <summary>
-        /// The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `ServerlessMode` is valid only when `DbInstanceMode` is set to `Serverless`.
+        /// The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+        /// 
+        /// &gt; **NOTE:** `ServerlessMode` is valid only when `DbInstanceMode` is set to `Serverless`.
         /// </summary>
         [Input("serverlessMode")]
         public Input<string>? ServerlessMode { get; set; }
 
         /// <summary>
-        /// The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `ServerlessResource` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        /// The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+        /// 
+        /// &gt; **NOTE:** `ServerlessResource` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         /// </summary>
         [Input("serverlessResource")]
         public Input<int>? ServerlessResource { get; set; }
+
+        /// <summary>
+        /// Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+        /// - `Enabled`: Enables SQL collector.
+        /// - `Disabled`: Disables SQL collector.
+        /// 
+        /// &gt; **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+        /// 
+        /// &gt; **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `SqlCollectorStatus = "Disabled"` explicitly to disable it.
+        /// </summary>
+        [Input("sqlCollectorStatus")]
+        public Input<string>? SqlCollectorStatus { get; set; }
 
         /// <summary>
         /// The source instance ID for creating an instance from a backup set. Must be set together with `BackupId`; the GPDB CreateDBInstance API requires `SrcDbInstanceName` and `BackupId` to be null or not null at the same time. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
@@ -769,7 +837,9 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The used time. When the parameter `Period` is `Year`, the `UsedTime` value is `1` to `3`. When the parameter `Period` is `Month`, the `UsedTime` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `UsedTime` is required (together with `Period`) when `PaymentType` is modified to `Subscription`.
+        /// The used time. When the parameter `Period` is `Year`, the `UsedTime` value is `1` to `3`. When the parameter `Period` is `Month`, the `UsedTime` value is `1` to `9`.
+        /// 
+        /// &gt; **NOTE:** From provider version 1.287.0, `UsedTime` is required (together with `Period`) when `PaymentType` is modified to `Subscription`.
         /// </summary>
         [Input("usedTime")]
         public Input<string>? UsedTime { get; set; }
@@ -807,7 +877,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead.
+        /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead. This parameter conflicts with `ZoneId`.
         /// </summary>
         [Input("availabilityZone")]
         [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.")]
@@ -820,13 +890,15 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? BackupId { get; set; }
 
         /// <summary>
-        /// The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `CacheStorageSize` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        /// The cache storage size, in GB. Valid values: `800` to `102400`.
+        /// 
+        /// &gt; **NOTE:** `CacheStorageSize` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         /// </summary>
         [Input("cacheStorageSize")]
         public Input<int>? CacheStorageSize { get; set; }
 
         /// <summary>
-        /// (Available since v1.196.0) The connection string of the instance.
+        /// (String, Available since v1.196.0) The connection string of the instance.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -874,6 +946,16 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? Description { get; set; }
 
         /// <summary>
+        /// The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`MinorVersion`, `SegNodeNum`, `MasterNodeNum`, `InstanceSpec`, `StorageSize`, `ServerlessResource`, `CacheStorageSize`, `SegDiskPerformanceLevel`) is changed. Valid values:
+        /// - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+        /// - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `MaintainStartTime` and `MaintainEndTime`) and takes effect within it.
+        /// 
+        /// &gt; **NOTE:** `EffectiveTime` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+        /// </summary>
+        [Input("effectiveTime")]
+        public Input<string>? EffectiveTime { get; set; }
+
+        /// <summary>
         /// The ID of the encryption key.
         /// 
         /// &gt; **NOTE:** If `EncryptionType` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -902,7 +984,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead.
+        /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("instanceChargeType")]
         [Obsolete(@"Field `InstanceChargeType` has been deprecated from version 1.187.0. Use `PaymentType` instead.")]
@@ -927,7 +1009,8 @@ namespace Pulumi.AliCloud.Gpdb
         /// - If `DbInstanceMode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
         /// 
         /// &gt; **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-        /// **NOTE:** For `ServerlessPro` instances, `InstanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `ServerlessResource` and `CacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
+        /// 
+        /// &gt; **NOTE:** For `ServerlessPro` instances, `InstanceSpec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `ServerlessResource` and `CacheStorageSize`. The placeholder is read into state but should not be set in the configuration.
         /// </summary>
         [Input("instanceSpec")]
         public Input<string>? InstanceSpec { get; set; }
@@ -937,7 +1020,7 @@ namespace Pulumi.AliCloud.Gpdb
 
         /// <summary>
         /// The ip whitelist. See `IpWhitelist` below.
-        /// Default to creating a whitelist group with the group name "default" and SecurityIpList "127.0.0.1".
+        /// If not set, a whitelist group named `Default` is created with `SecurityIpList` set to `127.0.0.1`. This parameter conflicts with `SecurityIpList`.
         /// </summary>
         public InputList<Inputs.InstanceIpWhitelistGetArgs> IpWhitelists
         {
@@ -964,7 +1047,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<int>? MasterCu { get; set; }
 
         /// <summary>
-        /// The number of Master nodes. **NOTE:** Field `MasterNodeNum` has been deprecated from provider version 1.213.0.
+        /// The number of Master nodes.
         /// </summary>
         [Input("masterNodeNum")]
         [Obsolete(@"Field `MasterNodeNum` has been deprecated from provider version 1.213.0.")]
@@ -991,7 +1074,9 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `PaymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `Period` and `UsedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `Period` and `UsedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        /// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+        /// 
+        /// &gt; **NOTE:** From provider version 1.287.0, `PaymentType` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `Period` and `UsedTime` are required; when modifying the billing method of an instance to `PayAsYouGo`, `Period` and `UsedTime` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -1003,13 +1088,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the instance.
+        /// (String, Available since v1.196.0) The connection port of the instance.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// The private ip address. **NOTE:** Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.
+        /// The private ip address.
         /// </summary>
         [Input("privateIpAddress")]
         [Obsolete(@"Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.")]
@@ -1037,7 +1122,7 @@ namespace Pulumi.AliCloud.Gpdb
         private InputList<string>? _securityIpLists;
 
         /// <summary>
-        /// Field `SecurityIpList` has been deprecated from provider version 1.187.0. New field `IpWhitelist` instead.
+        /// Field `SecurityIpList` has been deprecated from provider version 1.187.0. New field `IpWhitelist` instead. This parameter conflicts with `IpWhitelist`.
         /// </summary>
         [Obsolete(@"Field 'security_ip_list' has been deprecated from version 1.187.0. Use 'ip_whitelist' instead.")]
         public InputList<string> SecurityIpLists
@@ -1061,22 +1146,40 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<int>? SegNodeNum { get; set; }
 
         /// <summary>
-        /// The seg storage type. Valid values: `CloudEssd`. **NOTE:** If `DbInstanceMode` is set to `StorageElastic`, `SegStorageType` is required. From version 1.233.1, `SegStorageType` cannot be modified, or set to `CloudEfficiency`. `SegStorageType` can only be set to `CloudEssd`.
+        /// The seg storage type. Valid values: `CloudEssd`.
+        /// 
+        /// &gt; **NOTE:** If `DbInstanceMode` is set to `StorageElastic`, `SegStorageType` is required. From version 1.233.1, `SegStorageType` cannot be modified, or set to `CloudEfficiency`. `SegStorageType` can only be set to `CloudEssd`.
         /// </summary>
         [Input("segStorageType")]
         public Input<string>? SegStorageType { get; set; }
 
         /// <summary>
-        /// The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `ServerlessMode` is valid only when `DbInstanceMode` is set to `Serverless`.
+        /// The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+        /// 
+        /// &gt; **NOTE:** `ServerlessMode` is valid only when `DbInstanceMode` is set to `Serverless`.
         /// </summary>
         [Input("serverlessMode")]
         public Input<string>? ServerlessMode { get; set; }
 
         /// <summary>
-        /// The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `ServerlessResource` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        /// The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+        /// 
+        /// &gt; **NOTE:** `ServerlessResource` is valid only when `DbInstanceMode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         /// </summary>
         [Input("serverlessResource")]
         public Input<int>? ServerlessResource { get; set; }
+
+        /// <summary>
+        /// Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+        /// - `Enabled`: Enables SQL collector.
+        /// - `Disabled`: Disables SQL collector.
+        /// 
+        /// &gt; **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+        /// 
+        /// &gt; **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `SqlCollectorStatus = "Disabled"` explicitly to disable it.
+        /// </summary>
+        [Input("sqlCollectorStatus")]
+        public Input<string>? SqlCollectorStatus { get; set; }
 
         /// <summary>
         /// The source instance ID for creating an instance from a backup set. Must be set together with `BackupId`; the GPDB CreateDBInstance API requires `SrcDbInstanceName` and `BackupId` to be null or not null at the same time. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
@@ -1127,7 +1230,9 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The used time. When the parameter `Period` is `Year`, the `UsedTime` value is `1` to `3`. When the parameter `Period` is `Month`, the `UsedTime` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `UsedTime` is required (together with `Period`) when `PaymentType` is modified to `Subscription`.
+        /// The used time. When the parameter `Period` is `Year`, the `UsedTime` value is `1` to `3`. When the parameter `Period` is `Month`, the `UsedTime` value is `1` to `9`.
+        /// 
+        /// &gt; **NOTE:** From provider version 1.287.0, `UsedTime` is required (together with `Period`) when `PaymentType` is modified to `Subscription`.
         /// </summary>
         [Input("usedTime")]
         public Input<string>? UsedTime { get; set; }

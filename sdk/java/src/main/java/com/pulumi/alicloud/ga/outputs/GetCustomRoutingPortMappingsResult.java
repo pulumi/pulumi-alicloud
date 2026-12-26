@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCustomRoutingPortMappingsResult {
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     private String acceleratorId;
     /**
-     * @return A list of Custom Routing Port Mappings. Each element contains the following attributes:
+     * @return A list of Custom Routing Port Mappings.
      * 
      */
     private List<GetCustomRoutingPortMappingsCustomRoutingPortMapping> customRoutingPortMappings;
     /**
-     * @return The ID of the endpoint group.
+     * @return (String) The ID of the endpoint group.
      * 
      */
     private @Nullable String endpointGroupId;
@@ -36,7 +36,7 @@ public final class GetCustomRoutingPortMappingsResult {
      */
     private String id;
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     private @Nullable String listenerId;
@@ -44,28 +44,28 @@ public final class GetCustomRoutingPortMappingsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The access policy of traffic for the backend instance.
+     * @return (String) The access policy of traffic for the backend instance.
      * 
      */
     private @Nullable String status;
 
     private GetCustomRoutingPortMappingsResult() {}
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return A list of Custom Routing Port Mappings. Each element contains the following attributes:
+     * @return A list of Custom Routing Port Mappings.
      * 
      */
     public List<GetCustomRoutingPortMappingsCustomRoutingPortMapping> customRoutingPortMappings() {
         return this.customRoutingPortMappings;
     }
     /**
-     * @return The ID of the endpoint group.
+     * @return (String) The ID of the endpoint group.
      * 
      */
     public Optional<String> endpointGroupId() {
@@ -79,7 +79,7 @@ public final class GetCustomRoutingPortMappingsResult {
         return this.id;
     }
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public Optional<String> listenerId() {
@@ -95,7 +95,7 @@ public final class GetCustomRoutingPortMappingsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The access policy of traffic for the backend instance.
+     * @return (String) The access policy of traffic for the backend instance.
      * 
      */
     public Optional<String> status() {

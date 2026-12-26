@@ -10,13 +10,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDomainGroupsGroup {
+    /**
+     * @return (String) The ID of the group.
+     * 
+     */
     private String groupId;
+    /**
+     * @return (String) The name of the group.
+     * 
+     */
     private String groupName;
 
     private GetDomainGroupsGroup() {}
+    /**
+     * @return (String) The ID of the group.
+     * 
+     */
     public String groupId() {
         return this.groupId;
     }
+    /**
+     * @return (String) The name of the group.
+     * 
+     */
     public String groupName() {
         return this.groupName;
     }

@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.Das
     public partial class SqlLogConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The retention period of cold SQL audit logs. Calculated as `retention - HotRetention`.
+        /// (Int) The retention period of cold SQL audit logs. Calculated as `retention - HotRetention`.
         /// </summary>
         [Output("coldRetention")]
         public Output<int> ColdRetention { get; private set; } = null!;
@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.Das
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The configuration of log filters.
+        /// (String) The configuration of log filters.
         /// </summary>
         [Output("logFilter")]
         public Output<string> LogFilter { get; private set; } = null!;
@@ -109,13 +109,13 @@ namespace Pulumi.AliCloud.Das
         public Output<int> Retention { get; private set; } = null!;
 
         /// <summary>
-        /// The visible start time of SQL audit logs.
+        /// (Int) The visible start time of SQL audit logs.
         /// </summary>
         [Output("sqlLogVisibleTime")]
         public Output<int> SqlLogVisibleTime { get; private set; } = null!;
 
         /// <summary>
-        /// The current version of SQL audit logs.
+        /// (String) The current version of SQL audit logs.
         /// </summary>
         [Output("version")]
         public Output<string> Version { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Das
     public sealed class SqlLogConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The retention period of cold SQL audit logs. Calculated as `retention - HotRetention`.
+        /// (Int) The retention period of cold SQL audit logs. Calculated as `retention - HotRetention`.
         /// </summary>
         [Input("coldRetention")]
         public Input<int>? ColdRetention { get; set; }
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.Das
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The configuration of log filters.
+        /// (String) The configuration of log filters.
         /// </summary>
         [Input("logFilter")]
         public Input<string>? LogFilter { get; set; }
@@ -247,13 +247,13 @@ namespace Pulumi.AliCloud.Das
         public Input<int>? Retention { get; set; }
 
         /// <summary>
-        /// The visible start time of SQL audit logs.
+        /// (Int) The visible start time of SQL audit logs.
         /// </summary>
         [Input("sqlLogVisibleTime")]
         public Input<int>? SqlLogVisibleTime { get; set; }
 
         /// <summary>
-        /// The current version of SQL audit logs.
+        /// (String) The current version of SQL audit logs.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }

@@ -19,14 +19,14 @@ public final class AlarmCompositeExpressionArgs extends com.pulumi.resources.Res
     public static final AlarmCompositeExpressionArgs Empty = new AlarmCompositeExpressionArgs();
 
     /**
-     * The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+     * The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
      * 
      */
     @Import(name="expressionListJoin")
     private @Nullable Output<String> expressionListJoin;
 
     /**
-     * @return The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+     * @return The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
      * 
      */
     public Optional<Output<String>> expressionListJoin() {
@@ -122,7 +122,7 @@ public final class AlarmCompositeExpressionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param expressionListJoin The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+         * @param expressionListJoin The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class AlarmCompositeExpressionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param expressionListJoin The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+         * @param expressionListJoin The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
          * 
          * @return builder
          * 

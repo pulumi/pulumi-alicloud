@@ -131,6 +131,7 @@ public class IpSet extends com.pulumi.resources.CustomResource {
     }
     /**
      * The bandwidth allocated to the acceleration region.
+     * 
      * &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
      * 
      */
@@ -139,6 +140,7 @@ public class IpSet extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The bandwidth allocated to the acceleration region.
+     * 
      * &gt; **NOTE:** The minimum bandwidth of each accelerated region is 2Mbps. The total bandwidth of the acceleration region should be less than or equal to the bandwidth of the basic bandwidth package you purchased.
      * 
      */
@@ -146,28 +148,32 @@ public class IpSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.bandwidth);
     }
     /**
-     * The list of accelerated IP addresses in the acceleration region.
+     * (List) The list of accelerated IP addresses in the acceleration region.
      * 
      */
     @Export(name="ipAddressLists", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> ipAddressLists;
 
     /**
-     * @return The list of accelerated IP addresses in the acceleration region.
+     * @return (List) The list of accelerated IP addresses in the acceleration region.
      * 
      */
     public Output<List<String>> ipAddressLists() {
         return this.ipAddressLists;
     }
     /**
-     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+     * The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
      * 
      */
     @Export(name="ipVersion", refs={String.class}, tree="[0]")
     private Output<String> ipVersion;
 
     /**
-     * @return The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`. **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
+     * @return The IP protocol used by the GA instance. Default value: `IPv4`. Valid values: `IPv4`, `IPv6`, `DUAL_STACK`.
+     * 
+     * &gt; **NOTE:** From version 1.220.0, `ipVersion` can be set to `DUAL_STACK`.
      * 
      */
     public Output<String> ipVersion() {
@@ -188,14 +194,14 @@ public class IpSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ispType);
     }
     /**
-     * The status of the acceleration region.
+     * (String) The status of the acceleration region.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the acceleration region.
+     * @return (String) The status of the acceleration region.
      * 
      */
     public Output<String> status() {

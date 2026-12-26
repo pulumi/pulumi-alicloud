@@ -148,6 +148,7 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * Multiple accounts Usage
  * 
  * <pre>
@@ -193,6 +194,7 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * Resource Directory Usage
  * 
  * <pre>
@@ -338,14 +340,14 @@ public class Audit extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.multiAccounts);
     }
     /**
-     * Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+     * Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
      * 
      */
     @Export(name="resourceDirectoryType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> resourceDirectoryType;
 
     /**
-     * @return Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+     * @return Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
      * 
      */
     public Output<Optional<String>> resourceDirectoryType() {

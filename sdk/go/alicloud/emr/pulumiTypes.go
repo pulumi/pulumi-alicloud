@@ -16,13 +16,13 @@ var _ = internal.GetEnvOrDefault
 type ClusterBootstrapAction struct {
 	// bootstrap action args, e.g. "--a=b".
 	Arg *string `pulumi:"arg"`
-	// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+	// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
 	ExecutionFailStrategy *string `pulumi:"executionFailStrategy"`
-	// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+	// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
 	ExecutionMoment *string `pulumi:"executionMoment"`
-	// bootstrap action execution target, you can specify the host group name, e.g. "coreGroup". If this is not specified, the bootstrap action execution target is whole cluster.
+	// bootstrap action execution target, you can specify the host group name, e.g. "`coreGroup`". If this is not specified, the bootstrap action execution target is whole cluster.
 	ExecutionTarget *string `pulumi:"executionTarget"`
-	// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+	// bootstrap action name.
 	Name *string `pulumi:"name"`
 	// bootstrap action path, e.g. "oss://bucket/path".
 	Path *string `pulumi:"path"`
@@ -42,13 +42,13 @@ type ClusterBootstrapActionInput interface {
 type ClusterBootstrapActionArgs struct {
 	// bootstrap action args, e.g. "--a=b".
 	Arg pulumi.StringPtrInput `pulumi:"arg"`
-	// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+	// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
 	ExecutionFailStrategy pulumi.StringPtrInput `pulumi:"executionFailStrategy"`
-	// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+	// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
 	ExecutionMoment pulumi.StringPtrInput `pulumi:"executionMoment"`
-	// bootstrap action execution target, you can specify the host group name, e.g. "coreGroup". If this is not specified, the bootstrap action execution target is whole cluster.
+	// bootstrap action execution target, you can specify the host group name, e.g. "`coreGroup`". If this is not specified, the bootstrap action execution target is whole cluster.
 	ExecutionTarget pulumi.StringPtrInput `pulumi:"executionTarget"`
-	// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+	// bootstrap action name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// bootstrap action path, e.g. "oss://bucket/path".
 	Path pulumi.StringPtrInput `pulumi:"path"`
@@ -110,22 +110,22 @@ func (o ClusterBootstrapActionOutput) Arg() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterBootstrapAction) *string { return v.Arg }).(pulumi.StringPtrOutput)
 }
 
-// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+// bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
 func (o ClusterBootstrapActionOutput) ExecutionFailStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterBootstrapAction) *string { return v.ExecutionFailStrategy }).(pulumi.StringPtrOutput)
 }
 
-// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+// bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
 func (o ClusterBootstrapActionOutput) ExecutionMoment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterBootstrapAction) *string { return v.ExecutionMoment }).(pulumi.StringPtrOutput)
 }
 
-// bootstrap action execution target, you can specify the host group name, e.g. "coreGroup". If this is not specified, the bootstrap action execution target is whole cluster.
+// bootstrap action execution target, you can specify the host group name, e.g. "`coreGroup`". If this is not specified, the bootstrap action execution target is whole cluster.
 func (o ClusterBootstrapActionOutput) ExecutionTarget() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterBootstrapAction) *string { return v.ExecutionTarget }).(pulumi.StringPtrOutput)
 }
 
-// The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+// bootstrap action name.
 func (o ClusterBootstrapActionOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterBootstrapAction) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -161,7 +161,8 @@ type ClusterConfig struct {
 	// Custom configuration service config value, e.g. ’3’.
 	ConfigValue string `pulumi:"configValue"`
 	// Custom configuration service file name, e.g. ’hdfs-site’.
-	FileName    string `pulumi:"fileName"`
+	FileName string `pulumi:"fileName"`
+	// Custom configuration service name, e.g. ’HDFS’.
 	ServiceName string `pulumi:"serviceName"`
 }
 
@@ -182,7 +183,8 @@ type ClusterConfigArgs struct {
 	// Custom configuration service config value, e.g. ’3’.
 	ConfigValue pulumi.StringInput `pulumi:"configValue"`
 	// Custom configuration service file name, e.g. ’hdfs-site’.
-	FileName    pulumi.StringInput `pulumi:"fileName"`
+	FileName pulumi.StringInput `pulumi:"fileName"`
+	// Custom configuration service name, e.g. ’HDFS’.
 	ServiceName pulumi.StringInput `pulumi:"serviceName"`
 }
 
@@ -252,6 +254,7 @@ func (o ClusterConfigOutput) FileName() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterConfig) string { return v.FileName }).(pulumi.StringOutput)
 }
 
+// Custom configuration service name, e.g. ’HDFS’.
 func (o ClusterConfigOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterConfig) string { return v.ServiceName }).(pulumi.StringOutput)
 }
@@ -277,9 +280,9 @@ func (o ClusterConfigArrayOutput) Index(i pulumi.IntInput) ClusterConfigOutput {
 }
 
 type ClusterHostGroup struct {
-	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+	// Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
 	ChargeType *string `pulumi:"chargeType"`
 	// Graceful decommission timeout, unit: seconds.
 	DecommissionTimeout *int `pulumi:"decommissionTimeout"`
@@ -287,16 +290,17 @@ type ClusterHostGroup struct {
 	DiskCapacity *string `pulumi:"diskCapacity"`
 	// Data disk count.
 	DiskCount *string `pulumi:"diskCount"`
-	// Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+	// Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
 	DiskType *string `pulumi:"diskType"`
-	// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
-	EnableGracefulDecommission *bool   `pulumi:"enableGracefulDecommission"`
-	GpuDriver                  *string `pulumi:"gpuDriver"`
+	// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
+	EnableGracefulDecommission *bool `pulumi:"enableGracefulDecommission"`
+	// GPU driver.
+	GpuDriver *string `pulumi:"gpuDriver"`
 	// host group name.
 	HostGroupName *string `pulumi:"hostGroupName"`
-	// host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+	// host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
 	HostGroupType *string `pulumi:"hostGroupType"`
-	// Instance list for cluster scale down. This value follows the json format, e.g. ["instanceId1","instanceId2"]. escape character for " is \".
+	// Instance list for cluster scale down. This value follows the json format, e.g. ["`instanceId1`","`instanceId2`"]. escape character for " is \".
 	InstanceList *string `pulumi:"instanceList"`
 	// Host Ecs instance type.
 	InstanceType *string `pulumi:"instanceType"`
@@ -306,7 +310,7 @@ type ClusterHostGroup struct {
 	Period *int `pulumi:"period"`
 	// System disk capacity.
 	SysDiskCapacity *string `pulumi:"sysDiskCapacity"`
-	// System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+	// System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
 	SysDiskType *string `pulumi:"sysDiskType"`
 }
 
@@ -322,9 +326,9 @@ type ClusterHostGroupInput interface {
 }
 
 type ClusterHostGroupArgs struct {
-	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput `pulumi:"autoRenew"`
-	// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+	// Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
 	ChargeType pulumi.StringPtrInput `pulumi:"chargeType"`
 	// Graceful decommission timeout, unit: seconds.
 	DecommissionTimeout pulumi.IntPtrInput `pulumi:"decommissionTimeout"`
@@ -332,16 +336,17 @@ type ClusterHostGroupArgs struct {
 	DiskCapacity pulumi.StringPtrInput `pulumi:"diskCapacity"`
 	// Data disk count.
 	DiskCount pulumi.StringPtrInput `pulumi:"diskCount"`
-	// Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+	// Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
 	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
-	// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
-	EnableGracefulDecommission pulumi.BoolPtrInput   `pulumi:"enableGracefulDecommission"`
-	GpuDriver                  pulumi.StringPtrInput `pulumi:"gpuDriver"`
+	// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
+	EnableGracefulDecommission pulumi.BoolPtrInput `pulumi:"enableGracefulDecommission"`
+	// GPU driver.
+	GpuDriver pulumi.StringPtrInput `pulumi:"gpuDriver"`
 	// host group name.
 	HostGroupName pulumi.StringPtrInput `pulumi:"hostGroupName"`
-	// host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+	// host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
 	HostGroupType pulumi.StringPtrInput `pulumi:"hostGroupType"`
-	// Instance list for cluster scale down. This value follows the json format, e.g. ["instanceId1","instanceId2"]. escape character for " is \".
+	// Instance list for cluster scale down. This value follows the json format, e.g. ["`instanceId1`","`instanceId2`"]. escape character for " is \".
 	InstanceList pulumi.StringPtrInput `pulumi:"instanceList"`
 	// Host Ecs instance type.
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
@@ -351,7 +356,7 @@ type ClusterHostGroupArgs struct {
 	Period pulumi.IntPtrInput `pulumi:"period"`
 	// System disk capacity.
 	SysDiskCapacity pulumi.StringPtrInput `pulumi:"sysDiskCapacity"`
-	// System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+	// System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
 	SysDiskType pulumi.StringPtrInput `pulumi:"sysDiskType"`
 }
 
@@ -406,12 +411,12 @@ func (o ClusterHostGroupOutput) ToClusterHostGroupOutputWithContext(ctx context.
 	return o
 }
 
-// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 func (o ClusterHostGroupOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *bool { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+// Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
 func (o ClusterHostGroupOutput) ChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.ChargeType }).(pulumi.StringPtrOutput)
 }
@@ -431,16 +436,17 @@ func (o ClusterHostGroupOutput) DiskCount() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.DiskCount }).(pulumi.StringPtrOutput)
 }
 
-// Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+// Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
 func (o ClusterHostGroupOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.DiskType }).(pulumi.StringPtrOutput)
 }
 
-// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+// Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
 func (o ClusterHostGroupOutput) EnableGracefulDecommission() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *bool { return v.EnableGracefulDecommission }).(pulumi.BoolPtrOutput)
 }
 
+// GPU driver.
 func (o ClusterHostGroupOutput) GpuDriver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.GpuDriver }).(pulumi.StringPtrOutput)
 }
@@ -450,12 +456,12 @@ func (o ClusterHostGroupOutput) HostGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.HostGroupName }).(pulumi.StringPtrOutput)
 }
 
-// host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+// host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
 func (o ClusterHostGroupOutput) HostGroupType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.HostGroupType }).(pulumi.StringPtrOutput)
 }
 
-// Instance list for cluster scale down. This value follows the json format, e.g. ["instanceId1","instanceId2"]. escape character for " is \".
+// Instance list for cluster scale down. This value follows the json format, e.g. ["`instanceId1`","`instanceId2`"]. escape character for " is \".
 func (o ClusterHostGroupOutput) InstanceList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.InstanceList }).(pulumi.StringPtrOutput)
 }
@@ -480,7 +486,7 @@ func (o ClusterHostGroupOutput) SysDiskCapacity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.SysDiskCapacity }).(pulumi.StringPtrOutput)
 }
 
-// System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+// System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
 func (o ClusterHostGroupOutput) SysDiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterHostGroup) *string { return v.SysDiskType }).(pulumi.StringPtrOutput)
 }
@@ -696,8 +702,9 @@ type ClusterModifyClusterServiceConfig struct {
 	// Cluster service configuration modification host instance id, e.g. ’i-bp146tnrkq4tcxxxxx’.
 	HostInstanceId *string `pulumi:"hostInstanceId"`
 	// Cluster service configuration modification refresh host config, ’true’ or ’false’.
-	RefreshHostConfig *bool  `pulumi:"refreshHostConfig"`
-	ServiceName       string `pulumi:"serviceName"`
+	RefreshHostConfig *bool `pulumi:"refreshHostConfig"`
+	// Cluster service configuration modification name, e.g. ’HDFS’.
+	ServiceName string `pulumi:"serviceName"`
 }
 
 // ClusterModifyClusterServiceConfigInput is an input type that accepts ClusterModifyClusterServiceConfigArgs and ClusterModifyClusterServiceConfigOutput values.
@@ -728,7 +735,8 @@ type ClusterModifyClusterServiceConfigArgs struct {
 	HostInstanceId pulumi.StringPtrInput `pulumi:"hostInstanceId"`
 	// Cluster service configuration modification refresh host config, ’true’ or ’false’.
 	RefreshHostConfig pulumi.BoolPtrInput `pulumi:"refreshHostConfig"`
-	ServiceName       pulumi.StringInput  `pulumi:"serviceName"`
+	// Cluster service configuration modification name, e.g. ’HDFS’.
+	ServiceName pulumi.StringInput `pulumi:"serviceName"`
 }
 
 func (ClusterModifyClusterServiceConfigArgs) ElementType() reflect.Type {
@@ -848,6 +856,7 @@ func (o ClusterModifyClusterServiceConfigOutput) RefreshHostConfig() pulumi.Bool
 	return o.ApplyT(func(v ClusterModifyClusterServiceConfig) *bool { return v.RefreshHostConfig }).(pulumi.BoolPtrOutput)
 }
 
+// Cluster service configuration modification name, e.g. ’HDFS’.
 func (o ClusterModifyClusterServiceConfigOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterModifyClusterServiceConfig) string { return v.ServiceName }).(pulumi.StringOutput)
 }
@@ -956,6 +965,7 @@ func (o ClusterModifyClusterServiceConfigPtrOutput) RefreshHostConfig() pulumi.B
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Cluster service configuration modification name, e.g. ’HDFS’.
 func (o ClusterModifyClusterServiceConfigPtrOutput) ServiceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterModifyClusterServiceConfig) *string {
 		if v == nil {
@@ -965,92 +975,269 @@ func (o ClusterModifyClusterServiceConfigPtrOutput) ServiceName() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
+type ServerlessSparkWorkspaceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// ServerlessSparkWorkspaceTimeoutsInput is an input type that accepts ServerlessSparkWorkspaceTimeoutsArgs and ServerlessSparkWorkspaceTimeoutsOutput values.
+// You can construct a concrete instance of `ServerlessSparkWorkspaceTimeoutsInput` via:
+//
+//	ServerlessSparkWorkspaceTimeoutsArgs{...}
+type ServerlessSparkWorkspaceTimeoutsInput interface {
+	pulumi.Input
+
+	ToServerlessSparkWorkspaceTimeoutsOutput() ServerlessSparkWorkspaceTimeoutsOutput
+	ToServerlessSparkWorkspaceTimeoutsOutputWithContext(context.Context) ServerlessSparkWorkspaceTimeoutsOutput
+}
+
+type ServerlessSparkWorkspaceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ServerlessSparkWorkspaceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerlessSparkWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (i ServerlessSparkWorkspaceTimeoutsArgs) ToServerlessSparkWorkspaceTimeoutsOutput() ServerlessSparkWorkspaceTimeoutsOutput {
+	return i.ToServerlessSparkWorkspaceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ServerlessSparkWorkspaceTimeoutsArgs) ToServerlessSparkWorkspaceTimeoutsOutputWithContext(ctx context.Context) ServerlessSparkWorkspaceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerlessSparkWorkspaceTimeoutsOutput)
+}
+
+func (i ServerlessSparkWorkspaceTimeoutsArgs) ToServerlessSparkWorkspaceTimeoutsPtrOutput() ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return i.ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ServerlessSparkWorkspaceTimeoutsArgs) ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerlessSparkWorkspaceTimeoutsOutput).ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ServerlessSparkWorkspaceTimeoutsPtrInput is an input type that accepts ServerlessSparkWorkspaceTimeoutsArgs, ServerlessSparkWorkspaceTimeoutsPtr and ServerlessSparkWorkspaceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ServerlessSparkWorkspaceTimeoutsPtrInput` via:
+//
+//	        ServerlessSparkWorkspaceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServerlessSparkWorkspaceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToServerlessSparkWorkspaceTimeoutsPtrOutput() ServerlessSparkWorkspaceTimeoutsPtrOutput
+	ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(context.Context) ServerlessSparkWorkspaceTimeoutsPtrOutput
+}
+
+type serverlessSparkWorkspaceTimeoutsPtrType ServerlessSparkWorkspaceTimeoutsArgs
+
+func ServerlessSparkWorkspaceTimeoutsPtr(v *ServerlessSparkWorkspaceTimeoutsArgs) ServerlessSparkWorkspaceTimeoutsPtrInput {
+	return (*serverlessSparkWorkspaceTimeoutsPtrType)(v)
+}
+
+func (*serverlessSparkWorkspaceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerlessSparkWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (i *serverlessSparkWorkspaceTimeoutsPtrType) ToServerlessSparkWorkspaceTimeoutsPtrOutput() ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return i.ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *serverlessSparkWorkspaceTimeoutsPtrType) ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerlessSparkWorkspaceTimeoutsPtrOutput)
+}
+
+type ServerlessSparkWorkspaceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ServerlessSparkWorkspaceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerlessSparkWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (o ServerlessSparkWorkspaceTimeoutsOutput) ToServerlessSparkWorkspaceTimeoutsOutput() ServerlessSparkWorkspaceTimeoutsOutput {
+	return o
+}
+
+func (o ServerlessSparkWorkspaceTimeoutsOutput) ToServerlessSparkWorkspaceTimeoutsOutputWithContext(ctx context.Context) ServerlessSparkWorkspaceTimeoutsOutput {
+	return o
+}
+
+func (o ServerlessSparkWorkspaceTimeoutsOutput) ToServerlessSparkWorkspaceTimeoutsPtrOutput() ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return o.ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ServerlessSparkWorkspaceTimeoutsOutput) ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServerlessSparkWorkspaceTimeouts) *ServerlessSparkWorkspaceTimeouts {
+		return &v
+	}).(ServerlessSparkWorkspaceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerlessSparkWorkspaceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerlessSparkWorkspaceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ServerlessSparkWorkspaceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerlessSparkWorkspaceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerlessSparkWorkspaceTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerlessSparkWorkspaceTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ServerlessSparkWorkspaceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ServerlessSparkWorkspaceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerlessSparkWorkspaceTimeouts)(nil)).Elem()
+}
+
+func (o ServerlessSparkWorkspaceTimeoutsPtrOutput) ToServerlessSparkWorkspaceTimeoutsPtrOutput() ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServerlessSparkWorkspaceTimeoutsPtrOutput) ToServerlessSparkWorkspaceTimeoutsPtrOutputWithContext(ctx context.Context) ServerlessSparkWorkspaceTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServerlessSparkWorkspaceTimeoutsPtrOutput) Elem() ServerlessSparkWorkspaceTimeoutsOutput {
+	return o.ApplyT(func(v *ServerlessSparkWorkspaceTimeouts) ServerlessSparkWorkspaceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ServerlessSparkWorkspaceTimeouts
+		return ret
+	}).(ServerlessSparkWorkspaceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerlessSparkWorkspaceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerlessSparkWorkspaceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ServerlessSparkWorkspaceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerlessSparkWorkspaceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServerlessSparkWorkspaceTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerlessSparkWorkspaceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetClustersCluster struct {
 	// Cluster connection information.
 	AccessInfos []GetClustersClusterAccessInfo `pulumi:"accessInfos"`
-	// Whether flexible expansion is allowed.
+	// (Bool) Whether flexible expansion is allowed.
 	AutoScalingAllowed bool `pulumi:"autoScalingAllowed"`
-	// Whether to allow expansion by load.
+	// (Bool) Whether to allow expansion by load.
 	AutoScalingByLoadAllowed bool `pulumi:"autoScalingByLoadAllowed"`
-	// Whether to enable elastic expansion.
+	// (Bool) Whether to enable elastic expansion.
 	AutoScalingEnable bool `pulumi:"autoScalingEnable"`
-	// Whether to allow the use of elastic scaling bidding instances.
+	// (Bool) Whether to allow the use of elastic scaling bidding instances.
 	AutoScalingSpotWithLimitAllowed bool `pulumi:"autoScalingSpotWithLimitAllowed"`
 	// List of boot actions.
 	BootstrapActionLists []GetClustersClusterBootstrapActionList `pulumi:"bootstrapActionLists"`
-	// The result of the boot operation.
+	// (Bool) The result of the boot operation.
 	BootstrapFailed bool `pulumi:"bootstrapFailed"`
-	// The first ID of the resource.
+	// (String) The ID of the associated cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The ClusterName.
+	// The cluster name.
 	ClusterName string `pulumi:"clusterName"`
-	// Cluster tag, no need to pay attention.
+	// (String) Cluster tag, no need to pay attention.
 	CreateResource string `pulumi:"createResource"`
-	// The creation time of the resource.
+	// (String) Creation time.
 	CreateTime string `pulumi:"createTime"`
-	// How to create a cluster.
+	// How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
 	CreateType string `pulumi:"createType"`
-	// The hosting type of the cluster.
+	// The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
 	DepositType string `pulumi:"depositType"`
-	// High security cluster.
+	// (Bool) High security cluster.
 	EasEnable bool `pulumi:"easEnable"`
-	// The expiration time of the cluster.
+	// (String) Timeout time.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// Additional information for Stack.
-	ExtraInfo           string `pulumi:"extraInfo"`
-	HasUncompletedOrder bool   `pulumi:"hasUncompletedOrder"`
-	// High availability cluster.
+	// (String) Additional information for Stack.
+	ExtraInfo string `pulumi:"extraInfo"`
+	// (Bool) Whether the cluster has an uncompleted order.
+	HasUncompletedOrder bool `pulumi:"hasUncompletedOrder"`
+	// (Bool) High availability cluster.
 	HighAvailabilityEnable bool `pulumi:"highAvailabilityEnable"`
 	// List of cluster machine groups.
 	HostGroupLists []GetClustersClusterHostGroupList `pulumi:"hostGroupLists"`
 	// Machine pool information.
 	HostPoolInfos []GetClustersClusterHostPoolInfo `pulumi:"hostPoolInfos"`
-	Id            string                           `pulumi:"id"`
-	// The ID of the image used to create the cluster.
+	// (String) The ID of the Cluster.
+	Id string `pulumi:"id"`
+	// (String) The ID of the image used to create the cluster.
 	ImageId string `pulumi:"imageId"`
-	// Whether to use Hive local Metabase.
+	// (Bool) Whether to use Hive local Metabase.
 	LocalMetaDb bool `pulumi:"localMetaDb"`
-	// The host type of the cluster. The default is ECS.
+	// The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
 	MachineType string `pulumi:"machineType"`
-	// Metadata type:
+	// (String) Metadata type.
 	MetaStoreType string `pulumi:"metaStoreType"`
-	// Cluster network type.
+	// (String) Cluster network type.
 	NetType string `pulumi:"netType"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	// (String) Package year and month time (days).
 	Period int `pulumi:"period"`
 	// The information of the primary cluster associated with the Gateway.
 	RelateClusterInfos []GetClustersClusterRelateClusterInfo `pulumi:"relateClusterInfos"`
-	// Whether to allow disk expansion:
+	// (Bool) Whether to allow disk expansion.
 	ResizeDiskEnable bool `pulumi:"resizeDiskEnable"`
-	// The time (in seconds) that has been running.
+	// (Int) The time (in seconds) that has been running.
 	RunningTime int `pulumi:"runningTime"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The name of the security group.
+	// (String) The name of the security group.
 	SecurityGroupName string `pulumi:"securityGroupName"`
 	// Service list.
 	SoftwareInfos []GetClustersClusterSoftwareInfo `pulumi:"softwareInfos"`
-	// Cluster startup time.
+	// (String) Cluster startup time.
 	StartTime string `pulumi:"startTime"`
-	// The cluster status.
+	// (String) The status of the associated cluster.
 	Status string `pulumi:"status"`
-	// Cluster stop time.
+	// (String) Cluster stop time.
 	StopTime string `pulumi:"stopTime"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Disk type.
+	// (String) Disk type.
 	Type string `pulumi:"type"`
-	// The EMR permission name used.
+	// (String) The EMR permission name used.
 	UserDefinedEmrEcsRole string `pulumi:"userDefinedEmrEcsRole"`
-	// The user ID.
+	// (String) The user ID.
 	UserId string `pulumi:"userId"`
 	// The VPC ID.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1068,89 +1255,91 @@ type GetClustersClusterInput interface {
 type GetClustersClusterArgs struct {
 	// Cluster connection information.
 	AccessInfos GetClustersClusterAccessInfoArrayInput `pulumi:"accessInfos"`
-	// Whether flexible expansion is allowed.
+	// (Bool) Whether flexible expansion is allowed.
 	AutoScalingAllowed pulumi.BoolInput `pulumi:"autoScalingAllowed"`
-	// Whether to allow expansion by load.
+	// (Bool) Whether to allow expansion by load.
 	AutoScalingByLoadAllowed pulumi.BoolInput `pulumi:"autoScalingByLoadAllowed"`
-	// Whether to enable elastic expansion.
+	// (Bool) Whether to enable elastic expansion.
 	AutoScalingEnable pulumi.BoolInput `pulumi:"autoScalingEnable"`
-	// Whether to allow the use of elastic scaling bidding instances.
+	// (Bool) Whether to allow the use of elastic scaling bidding instances.
 	AutoScalingSpotWithLimitAllowed pulumi.BoolInput `pulumi:"autoScalingSpotWithLimitAllowed"`
 	// List of boot actions.
 	BootstrapActionLists GetClustersClusterBootstrapActionListArrayInput `pulumi:"bootstrapActionLists"`
-	// The result of the boot operation.
+	// (Bool) The result of the boot operation.
 	BootstrapFailed pulumi.BoolInput `pulumi:"bootstrapFailed"`
-	// The first ID of the resource.
+	// (String) The ID of the associated cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The ClusterName.
+	// The cluster name.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// Cluster tag, no need to pay attention.
+	// (String) Cluster tag, no need to pay attention.
 	CreateResource pulumi.StringInput `pulumi:"createResource"`
-	// The creation time of the resource.
+	// (String) Creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// How to create a cluster.
+	// How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
 	CreateType pulumi.StringInput `pulumi:"createType"`
-	// The hosting type of the cluster.
+	// The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
 	DepositType pulumi.StringInput `pulumi:"depositType"`
-	// High security cluster.
+	// (Bool) High security cluster.
 	EasEnable pulumi.BoolInput `pulumi:"easEnable"`
-	// The expiration time of the cluster.
+	// (String) Timeout time.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// Additional information for Stack.
-	ExtraInfo           pulumi.StringInput `pulumi:"extraInfo"`
-	HasUncompletedOrder pulumi.BoolInput   `pulumi:"hasUncompletedOrder"`
-	// High availability cluster.
+	// (String) Additional information for Stack.
+	ExtraInfo pulumi.StringInput `pulumi:"extraInfo"`
+	// (Bool) Whether the cluster has an uncompleted order.
+	HasUncompletedOrder pulumi.BoolInput `pulumi:"hasUncompletedOrder"`
+	// (Bool) High availability cluster.
 	HighAvailabilityEnable pulumi.BoolInput `pulumi:"highAvailabilityEnable"`
 	// List of cluster machine groups.
 	HostGroupLists GetClustersClusterHostGroupListArrayInput `pulumi:"hostGroupLists"`
 	// Machine pool information.
 	HostPoolInfos GetClustersClusterHostPoolInfoArrayInput `pulumi:"hostPoolInfos"`
-	Id            pulumi.StringInput                       `pulumi:"id"`
-	// The ID of the image used to create the cluster.
+	// (String) The ID of the Cluster.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the image used to create the cluster.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// Whether to use Hive local Metabase.
+	// (Bool) Whether to use Hive local Metabase.
 	LocalMetaDb pulumi.BoolInput `pulumi:"localMetaDb"`
-	// The host type of the cluster. The default is ECS.
+	// The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
 	MachineType pulumi.StringInput `pulumi:"machineType"`
-	// Metadata type:
+	// (String) Metadata type.
 	MetaStoreType pulumi.StringInput `pulumi:"metaStoreType"`
-	// Cluster network type.
+	// (String) Cluster network type.
 	NetType pulumi.StringInput `pulumi:"netType"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	// (String) Package year and month time (days).
 	Period pulumi.IntInput `pulumi:"period"`
 	// The information of the primary cluster associated with the Gateway.
 	RelateClusterInfos GetClustersClusterRelateClusterInfoArrayInput `pulumi:"relateClusterInfos"`
-	// Whether to allow disk expansion:
+	// (Bool) Whether to allow disk expansion.
 	ResizeDiskEnable pulumi.BoolInput `pulumi:"resizeDiskEnable"`
-	// The time (in seconds) that has been running.
+	// (Int) The time (in seconds) that has been running.
 	RunningTime pulumi.IntInput `pulumi:"runningTime"`
-	// The ID of the security group.
+	// (String) The ID of the security group.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The name of the security group.
+	// (String) The name of the security group.
 	SecurityGroupName pulumi.StringInput `pulumi:"securityGroupName"`
 	// Service list.
 	SoftwareInfos GetClustersClusterSoftwareInfoArrayInput `pulumi:"softwareInfos"`
-	// Cluster startup time.
+	// (String) Cluster startup time.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The cluster status.
+	// (String) The status of the associated cluster.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Cluster stop time.
+	// (String) Cluster stop time.
 	StopTime pulumi.StringInput `pulumi:"stopTime"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Disk type.
+	// (String) Disk type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The EMR permission name used.
+	// (String) The EMR permission name used.
 	UserDefinedEmrEcsRole pulumi.StringInput `pulumi:"userDefinedEmrEcsRole"`
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
 	// The VPC ID.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1210,22 +1399,22 @@ func (o GetClustersClusterOutput) AccessInfos() GetClustersClusterAccessInfoArra
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterAccessInfo { return v.AccessInfos }).(GetClustersClusterAccessInfoArrayOutput)
 }
 
-// Whether flexible expansion is allowed.
+// (Bool) Whether flexible expansion is allowed.
 func (o GetClustersClusterOutput) AutoScalingAllowed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.AutoScalingAllowed }).(pulumi.BoolOutput)
 }
 
-// Whether to allow expansion by load.
+// (Bool) Whether to allow expansion by load.
 func (o GetClustersClusterOutput) AutoScalingByLoadAllowed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.AutoScalingByLoadAllowed }).(pulumi.BoolOutput)
 }
 
-// Whether to enable elastic expansion.
+// (Bool) Whether to enable elastic expansion.
 func (o GetClustersClusterOutput) AutoScalingEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.AutoScalingEnable }).(pulumi.BoolOutput)
 }
 
-// Whether to allow the use of elastic scaling bidding instances.
+// (Bool) Whether to allow the use of elastic scaling bidding instances.
 func (o GetClustersClusterOutput) AutoScalingSpotWithLimitAllowed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.AutoScalingSpotWithLimitAllowed }).(pulumi.BoolOutput)
 }
@@ -1235,61 +1424,62 @@ func (o GetClustersClusterOutput) BootstrapActionLists() GetClustersClusterBoots
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterBootstrapActionList { return v.BootstrapActionLists }).(GetClustersClusterBootstrapActionListArrayOutput)
 }
 
-// The result of the boot operation.
+// (Bool) The result of the boot operation.
 func (o GetClustersClusterOutput) BootstrapFailed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.BootstrapFailed }).(pulumi.BoolOutput)
 }
 
-// The first ID of the resource.
+// (String) The ID of the associated cluster.
 func (o GetClustersClusterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The ClusterName.
+// The cluster name.
 func (o GetClustersClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// Cluster tag, no need to pay attention.
+// (String) Cluster tag, no need to pay attention.
 func (o GetClustersClusterOutput) CreateResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreateResource }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) Creation time.
 func (o GetClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// How to create a cluster.
+// How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
 func (o GetClustersClusterOutput) CreateType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreateType }).(pulumi.StringOutput)
 }
 
-// The hosting type of the cluster.
+// The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
 func (o GetClustersClusterOutput) DepositType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.DepositType }).(pulumi.StringOutput)
 }
 
-// High security cluster.
+// (Bool) High security cluster.
 func (o GetClustersClusterOutput) EasEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.EasEnable }).(pulumi.BoolOutput)
 }
 
-// The expiration time of the cluster.
+// (String) Timeout time.
 func (o GetClustersClusterOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// Additional information for Stack.
+// (String) Additional information for Stack.
 func (o GetClustersClusterOutput) ExtraInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ExtraInfo }).(pulumi.StringOutput)
 }
 
+// (Bool) Whether the cluster has an uncompleted order.
 func (o GetClustersClusterOutput) HasUncompletedOrder() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.HasUncompletedOrder }).(pulumi.BoolOutput)
 }
 
-// High availability cluster.
+// (Bool) High availability cluster.
 func (o GetClustersClusterOutput) HighAvailabilityEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.HighAvailabilityEnable }).(pulumi.BoolOutput)
 }
@@ -1304,41 +1494,42 @@ func (o GetClustersClusterOutput) HostPoolInfos() GetClustersClusterHostPoolInfo
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterHostPoolInfo { return v.HostPoolInfos }).(GetClustersClusterHostPoolInfoArrayOutput)
 }
 
+// (String) The ID of the Cluster.
 func (o GetClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the image used to create the cluster.
+// (String) The ID of the image used to create the cluster.
 func (o GetClustersClusterOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// Whether to use Hive local Metabase.
+// (Bool) Whether to use Hive local Metabase.
 func (o GetClustersClusterOutput) LocalMetaDb() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.LocalMetaDb }).(pulumi.BoolOutput)
 }
 
-// The host type of the cluster. The default is ECS.
+// The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
 func (o GetClustersClusterOutput) MachineType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.MachineType }).(pulumi.StringOutput)
 }
 
-// Metadata type:
+// (String) Metadata type.
 func (o GetClustersClusterOutput) MetaStoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.MetaStoreType }).(pulumi.StringOutput)
 }
 
-// Cluster network type.
+// (String) Cluster network type.
 func (o GetClustersClusterOutput) NetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.NetType }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetClustersClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+// (String) Package year and month time (days).
 func (o GetClustersClusterOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.Period }).(pulumi.IntOutput)
 }
@@ -1348,22 +1539,22 @@ func (o GetClustersClusterOutput) RelateClusterInfos() GetClustersClusterRelateC
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterRelateClusterInfo { return v.RelateClusterInfos }).(GetClustersClusterRelateClusterInfoArrayOutput)
 }
 
-// Whether to allow disk expansion:
+// (Bool) Whether to allow disk expansion.
 func (o GetClustersClusterOutput) ResizeDiskEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersCluster) bool { return v.ResizeDiskEnable }).(pulumi.BoolOutput)
 }
 
-// The time (in seconds) that has been running.
+// (Int) The time (in seconds) that has been running.
 func (o GetClustersClusterOutput) RunningTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersCluster) int { return v.RunningTime }).(pulumi.IntOutput)
 }
 
-// The ID of the security group.
+// (String) The ID of the security group.
 func (o GetClustersClusterOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the security group.
+// (String) The name of the security group.
 func (o GetClustersClusterOutput) SecurityGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.SecurityGroupName }).(pulumi.StringOutput)
 }
@@ -1373,37 +1564,37 @@ func (o GetClustersClusterOutput) SoftwareInfos() GetClustersClusterSoftwareInfo
 	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterSoftwareInfo { return v.SoftwareInfos }).(GetClustersClusterSoftwareInfoArrayOutput)
 }
 
-// Cluster startup time.
+// (String) Cluster startup time.
 func (o GetClustersClusterOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The cluster status.
+// (String) The status of the associated cluster.
 func (o GetClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Cluster stop time.
+// (String) Cluster stop time.
 func (o GetClustersClusterOutput) StopTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.StopTime }).(pulumi.StringOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetClustersClusterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetClustersCluster) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Disk type.
+// (String) Disk type.
 func (o GetClustersClusterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The EMR permission name used.
+// (String) The EMR permission name used.
 func (o GetClustersClusterOutput) UserDefinedEmrEcsRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.UserDefinedEmrEcsRole }).(pulumi.StringOutput)
 }
 
-// The user ID.
+// (String) The user ID.
 func (o GetClustersClusterOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.UserId }).(pulumi.StringOutput)
 }
@@ -1413,12 +1604,12 @@ func (o GetClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetClustersClusterOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1541,9 +1732,9 @@ func (o GetClustersClusterAccessInfoArrayOutput) Index(i pulumi.IntInput) GetClu
 }
 
 type GetClustersClusterAccessInfoZkLink struct {
-	// The access link address of ZooKeeper.
+	// (String) The access link address of ZooKeeper.
 	Link string `pulumi:"link"`
-	// The port of ZooKeeper.
+	// (String) The port of ZooKeeper.
 	Port string `pulumi:"port"`
 }
 
@@ -1559,9 +1750,9 @@ type GetClustersClusterAccessInfoZkLinkInput interface {
 }
 
 type GetClustersClusterAccessInfoZkLinkArgs struct {
-	// The access link address of ZooKeeper.
+	// (String) The access link address of ZooKeeper.
 	Link pulumi.StringInput `pulumi:"link"`
-	// The port of ZooKeeper.
+	// (String) The port of ZooKeeper.
 	Port pulumi.StringInput `pulumi:"port"`
 }
 
@@ -1616,12 +1807,12 @@ func (o GetClustersClusterAccessInfoZkLinkOutput) ToGetClustersClusterAccessInfo
 	return o
 }
 
-// The access link address of ZooKeeper.
+// (String) The access link address of ZooKeeper.
 func (o GetClustersClusterAccessInfoZkLinkOutput) Link() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterAccessInfoZkLink) string { return v.Link }).(pulumi.StringOutput)
 }
 
-// The port of ZooKeeper.
+// (String) The port of ZooKeeper.
 func (o GetClustersClusterAccessInfoZkLinkOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterAccessInfoZkLink) string { return v.Port }).(pulumi.StringOutput)
 }
@@ -1647,11 +1838,11 @@ func (o GetClustersClusterAccessInfoZkLinkArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetClustersClusterBootstrapActionList struct {
-	// Parameters of the boot operation.
+	// (String) Parameters of the boot operation.
 	Arg string `pulumi:"arg"`
-	// The name of the boot operation.
+	// (String) The internal name of the service.
 	Name string `pulumi:"name"`
-	// Boot operation script path.
+	// (String) Boot operation script path.
 	Path string `pulumi:"path"`
 }
 
@@ -1667,11 +1858,11 @@ type GetClustersClusterBootstrapActionListInput interface {
 }
 
 type GetClustersClusterBootstrapActionListArgs struct {
-	// Parameters of the boot operation.
+	// (String) Parameters of the boot operation.
 	Arg pulumi.StringInput `pulumi:"arg"`
-	// The name of the boot operation.
+	// (String) The internal name of the service.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Boot operation script path.
+	// (String) Boot operation script path.
 	Path pulumi.StringInput `pulumi:"path"`
 }
 
@@ -1726,17 +1917,17 @@ func (o GetClustersClusterBootstrapActionListOutput) ToGetClustersClusterBootstr
 	return o
 }
 
-// Parameters of the boot operation.
+// (String) Parameters of the boot operation.
 func (o GetClustersClusterBootstrapActionListOutput) Arg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterBootstrapActionList) string { return v.Arg }).(pulumi.StringOutput)
 }
 
-// The name of the boot operation.
+// (String) The internal name of the service.
 func (o GetClustersClusterBootstrapActionListOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterBootstrapActionList) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Boot operation script path.
+// (String) Boot operation script path.
 func (o GetClustersClusterBootstrapActionListOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterBootstrapActionList) string { return v.Path }).(pulumi.StringOutput)
 }
@@ -1762,35 +1953,35 @@ func (o GetClustersClusterBootstrapActionListArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetClustersClusterHostGroupList struct {
-	// Bandwidth.
+	// (String) Bandwidth.
 	BandWidth string `pulumi:"bandWidth"`
-	// Payment Type.
+	// (String) Payment Type.
 	ChargeType string `pulumi:"chargeType"`
-	// The number of CPU cores.
+	// (Int) The number of CPU cores.
 	CpuCore int `pulumi:"cpuCore"`
-	// Data disk capacity.
+	// (Int) Data disk capacity.
 	DiskCapacity int `pulumi:"diskCapacity"`
-	// The number of data disks.
+	// (Int) The number of data disks.
 	DiskCount int `pulumi:"diskCount"`
-	// System disk type:
+	// (String) System disk type.
 	DiskType string `pulumi:"diskType"`
-	// The current operation type of the machine Group:
+	// (String) The current operation type of the machine Group.
 	HostGroupChangeType string `pulumi:"hostGroupChangeType"`
-	// The ID of the machine group.
+	// (String) The ID of the machine group.
 	HostGroupId string `pulumi:"hostGroupId"`
-	// The name of the machine group.
+	// (String) The name of the machine group.
 	HostGroupName string `pulumi:"hostGroupName"`
-	// Role of host in cluster:
+	// (String) Role of host in cluster.
 	HostGroupType string `pulumi:"hostGroupType"`
-	// Machine Group instance.
+	// (String) Machine Group instance.
 	InstanceType string `pulumi:"instanceType"`
-	// Memory size.
+	// (Int) Memory size.
 	MemoryCapacity int `pulumi:"memoryCapacity"`
-	// The number of machine group nodes.
+	// (Int) The number of machine group nodes.
 	NodeCount int `pulumi:"nodeCount"`
 	// Machine node.
 	Nodes []GetClustersClusterHostGroupListNode `pulumi:"nodes"`
-	// Package year and month time (days).
+	// (String) Package year and month time (days).
 	Period string `pulumi:"period"`
 }
 
@@ -1806,35 +1997,35 @@ type GetClustersClusterHostGroupListInput interface {
 }
 
 type GetClustersClusterHostGroupListArgs struct {
-	// Bandwidth.
+	// (String) Bandwidth.
 	BandWidth pulumi.StringInput `pulumi:"bandWidth"`
-	// Payment Type.
+	// (String) Payment Type.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// The number of CPU cores.
+	// (Int) The number of CPU cores.
 	CpuCore pulumi.IntInput `pulumi:"cpuCore"`
-	// Data disk capacity.
+	// (Int) Data disk capacity.
 	DiskCapacity pulumi.IntInput `pulumi:"diskCapacity"`
-	// The number of data disks.
+	// (Int) The number of data disks.
 	DiskCount pulumi.IntInput `pulumi:"diskCount"`
-	// System disk type:
+	// (String) System disk type.
 	DiskType pulumi.StringInput `pulumi:"diskType"`
-	// The current operation type of the machine Group:
+	// (String) The current operation type of the machine Group.
 	HostGroupChangeType pulumi.StringInput `pulumi:"hostGroupChangeType"`
-	// The ID of the machine group.
+	// (String) The ID of the machine group.
 	HostGroupId pulumi.StringInput `pulumi:"hostGroupId"`
-	// The name of the machine group.
+	// (String) The name of the machine group.
 	HostGroupName pulumi.StringInput `pulumi:"hostGroupName"`
-	// Role of host in cluster:
+	// (String) Role of host in cluster.
 	HostGroupType pulumi.StringInput `pulumi:"hostGroupType"`
-	// Machine Group instance.
+	// (String) Machine Group instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Memory size.
+	// (Int) Memory size.
 	MemoryCapacity pulumi.IntInput `pulumi:"memoryCapacity"`
-	// The number of machine group nodes.
+	// (Int) The number of machine group nodes.
 	NodeCount pulumi.IntInput `pulumi:"nodeCount"`
 	// Machine node.
 	Nodes GetClustersClusterHostGroupListNodeArrayInput `pulumi:"nodes"`
-	// Package year and month time (days).
+	// (String) Package year and month time (days).
 	Period pulumi.StringInput `pulumi:"period"`
 }
 
@@ -1889,67 +2080,67 @@ func (o GetClustersClusterHostGroupListOutput) ToGetClustersClusterHostGroupList
 	return o
 }
 
-// Bandwidth.
+// (String) Bandwidth.
 func (o GetClustersClusterHostGroupListOutput) BandWidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.BandWidth }).(pulumi.StringOutput)
 }
 
-// Payment Type.
+// (String) Payment Type.
 func (o GetClustersClusterHostGroupListOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// The number of CPU cores.
+// (Int) The number of CPU cores.
 func (o GetClustersClusterHostGroupListOutput) CpuCore() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) int { return v.CpuCore }).(pulumi.IntOutput)
 }
 
-// Data disk capacity.
+// (Int) Data disk capacity.
 func (o GetClustersClusterHostGroupListOutput) DiskCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) int { return v.DiskCapacity }).(pulumi.IntOutput)
 }
 
-// The number of data disks.
+// (Int) The number of data disks.
 func (o GetClustersClusterHostGroupListOutput) DiskCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) int { return v.DiskCount }).(pulumi.IntOutput)
 }
 
-// System disk type:
+// (String) System disk type.
 func (o GetClustersClusterHostGroupListOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
-// The current operation type of the machine Group:
+// (String) The current operation type of the machine Group.
 func (o GetClustersClusterHostGroupListOutput) HostGroupChangeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.HostGroupChangeType }).(pulumi.StringOutput)
 }
 
-// The ID of the machine group.
+// (String) The ID of the machine group.
 func (o GetClustersClusterHostGroupListOutput) HostGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.HostGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the machine group.
+// (String) The name of the machine group.
 func (o GetClustersClusterHostGroupListOutput) HostGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.HostGroupName }).(pulumi.StringOutput)
 }
 
-// Role of host in cluster:
+// (String) Role of host in cluster.
 func (o GetClustersClusterHostGroupListOutput) HostGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.HostGroupType }).(pulumi.StringOutput)
 }
 
-// Machine Group instance.
+// (String) Machine Group instance.
 func (o GetClustersClusterHostGroupListOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Memory size.
+// (Int) Memory size.
 func (o GetClustersClusterHostGroupListOutput) MemoryCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) int { return v.MemoryCapacity }).(pulumi.IntOutput)
 }
 
-// The number of machine group nodes.
+// (Int) The number of machine group nodes.
 func (o GetClustersClusterHostGroupListOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) int { return v.NodeCount }).(pulumi.IntOutput)
 }
@@ -1959,7 +2150,7 @@ func (o GetClustersClusterHostGroupListOutput) Nodes() GetClustersClusterHostGro
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) []GetClustersClusterHostGroupListNode { return v.Nodes }).(GetClustersClusterHostGroupListNodeArrayOutput)
 }
 
-// Package year and month time (days).
+// (String) Package year and month time (days).
 func (o GetClustersClusterHostGroupListOutput) Period() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupList) string { return v.Period }).(pulumi.StringOutput)
 }
@@ -1985,25 +2176,25 @@ func (o GetClustersClusterHostGroupListArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetClustersClusterHostGroupListNode struct {
-	// Creation time.
+	// (String) Creation time.
 	CreateTime string `pulumi:"createTime"`
 	// Disk information.
 	DiskInfos []GetClustersClusterHostGroupListNodeDiskInfo `pulumi:"diskInfos"`
-	// The timeout of the EMR.
+	// (String) The timeout of the EMR.
 	EmrExpiredTime string `pulumi:"emrExpiredTime"`
-	// Timeout time.
+	// (String) Timeout time.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The Intranet IP of the EMR.
+	// (String) The Intranet IP of the EMR.
 	InnerIp string `pulumi:"innerIp"`
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId string `pulumi:"instanceId"`
-	// Public IP address.
+	// (String) Public IP address.
 	PubIp string `pulumi:"pubIp"`
-	// Status.
+	// (String) The status of the associated cluster.
 	Status string `pulumi:"status"`
-	// Whether IPV6 is supported.
+	// (Bool) Whether IPV6 is supported.
 	SupportIpv6 bool `pulumi:"supportIpv6"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -2019,25 +2210,25 @@ type GetClustersClusterHostGroupListNodeInput interface {
 }
 
 type GetClustersClusterHostGroupListNodeArgs struct {
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// Disk information.
 	DiskInfos GetClustersClusterHostGroupListNodeDiskInfoArrayInput `pulumi:"diskInfos"`
-	// The timeout of the EMR.
+	// (String) The timeout of the EMR.
 	EmrExpiredTime pulumi.StringInput `pulumi:"emrExpiredTime"`
-	// Timeout time.
+	// (String) Timeout time.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The Intranet IP of the EMR.
+	// (String) The Intranet IP of the EMR.
 	InnerIp pulumi.StringInput `pulumi:"innerIp"`
-	// The ID of the ECS instance.
+	// (String) The ID of the ECS instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Public IP address.
+	// (String) Public IP address.
 	PubIp pulumi.StringInput `pulumi:"pubIp"`
-	// Status.
+	// (String) The status of the associated cluster.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Whether IPV6 is supported.
+	// (Bool) Whether IPV6 is supported.
 	SupportIpv6 pulumi.BoolInput `pulumi:"supportIpv6"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -2092,7 +2283,7 @@ func (o GetClustersClusterHostGroupListNodeOutput) ToGetClustersClusterHostGroup
 	return o
 }
 
-// Creation time.
+// (String) Creation time.
 func (o GetClustersClusterHostGroupListNodeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -2104,42 +2295,42 @@ func (o GetClustersClusterHostGroupListNodeOutput) DiskInfos() GetClustersCluste
 	}).(GetClustersClusterHostGroupListNodeDiskInfoArrayOutput)
 }
 
-// The timeout of the EMR.
+// (String) The timeout of the EMR.
 func (o GetClustersClusterHostGroupListNodeOutput) EmrExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.EmrExpiredTime }).(pulumi.StringOutput)
 }
 
-// Timeout time.
+// (String) Timeout time.
 func (o GetClustersClusterHostGroupListNodeOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The Intranet IP of the EMR.
+// (String) The Intranet IP of the EMR.
 func (o GetClustersClusterHostGroupListNodeOutput) InnerIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.InnerIp }).(pulumi.StringOutput)
 }
 
-// The ID of the ECS instance.
+// (String) The ID of the ECS instance.
 func (o GetClustersClusterHostGroupListNodeOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Public IP address.
+// (String) Public IP address.
 func (o GetClustersClusterHostGroupListNodeOutput) PubIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.PubIp }).(pulumi.StringOutput)
 }
 
-// Status.
+// (String) The status of the associated cluster.
 func (o GetClustersClusterHostGroupListNodeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Whether IPV6 is supported.
+// (Bool) Whether IPV6 is supported.
 func (o GetClustersClusterHostGroupListNodeOutput) SupportIpv6() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) bool { return v.SupportIpv6 }).(pulumi.BoolOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetClustersClusterHostGroupListNodeOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNode) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2165,15 +2356,15 @@ func (o GetClustersClusterHostGroupListNodeArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetClustersClusterHostGroupListNodeDiskInfo struct {
-	// The disk name.
+	// (String) The disk name.
 	Device string `pulumi:"device"`
-	// The ID of the disk.
+	// (String) The ID of the disk.
 	DiskId string `pulumi:"diskId"`
-	// The disk name.
+	// (String) The disk name.
 	DiskName string `pulumi:"diskName"`
-	// Disk capacity.
+	// (Int) Disk capacity.
 	Size int `pulumi:"size"`
-	// Disk type.
+	// (String) Disk type.
 	Type string `pulumi:"type"`
 }
 
@@ -2189,15 +2380,15 @@ type GetClustersClusterHostGroupListNodeDiskInfoInput interface {
 }
 
 type GetClustersClusterHostGroupListNodeDiskInfoArgs struct {
-	// The disk name.
+	// (String) The disk name.
 	Device pulumi.StringInput `pulumi:"device"`
-	// The ID of the disk.
+	// (String) The ID of the disk.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	// The disk name.
+	// (String) The disk name.
 	DiskName pulumi.StringInput `pulumi:"diskName"`
-	// Disk capacity.
+	// (Int) Disk capacity.
 	Size pulumi.IntInput `pulumi:"size"`
-	// Disk type.
+	// (String) Disk type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2252,27 +2443,27 @@ func (o GetClustersClusterHostGroupListNodeDiskInfoOutput) ToGetClustersClusterH
 	return o
 }
 
-// The disk name.
+// (String) The disk name.
 func (o GetClustersClusterHostGroupListNodeDiskInfoOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNodeDiskInfo) string { return v.Device }).(pulumi.StringOutput)
 }
 
-// The ID of the disk.
+// (String) The ID of the disk.
 func (o GetClustersClusterHostGroupListNodeDiskInfoOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNodeDiskInfo) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The disk name.
+// (String) The disk name.
 func (o GetClustersClusterHostGroupListNodeDiskInfoOutput) DiskName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNodeDiskInfo) string { return v.DiskName }).(pulumi.StringOutput)
 }
 
-// Disk capacity.
+// (Int) Disk capacity.
 func (o GetClustersClusterHostGroupListNodeDiskInfoOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNodeDiskInfo) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// Disk type.
+// (String) Disk type.
 func (o GetClustersClusterHostGroupListNodeDiskInfoOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostGroupListNodeDiskInfo) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2298,9 +2489,9 @@ func (o GetClustersClusterHostGroupListNodeDiskInfoArrayOutput) Index(i pulumi.I
 }
 
 type GetClustersClusterHostPoolInfo struct {
-	// Machine pool ID.
+	// (String) Machine pool ID.
 	HpBizId string `pulumi:"hpBizId"`
-	// The name of the machine pool.
+	// (String) The name of the machine pool.
 	HpName string `pulumi:"hpName"`
 }
 
@@ -2316,9 +2507,9 @@ type GetClustersClusterHostPoolInfoInput interface {
 }
 
 type GetClustersClusterHostPoolInfoArgs struct {
-	// Machine pool ID.
+	// (String) Machine pool ID.
 	HpBizId pulumi.StringInput `pulumi:"hpBizId"`
-	// The name of the machine pool.
+	// (String) The name of the machine pool.
 	HpName pulumi.StringInput `pulumi:"hpName"`
 }
 
@@ -2373,12 +2564,12 @@ func (o GetClustersClusterHostPoolInfoOutput) ToGetClustersClusterHostPoolInfoOu
 	return o
 }
 
-// Machine pool ID.
+// (String) Machine pool ID.
 func (o GetClustersClusterHostPoolInfoOutput) HpBizId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostPoolInfo) string { return v.HpBizId }).(pulumi.StringOutput)
 }
 
-// The name of the machine pool.
+// (String) The name of the machine pool.
 func (o GetClustersClusterHostPoolInfoOutput) HpName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterHostPoolInfo) string { return v.HpName }).(pulumi.StringOutput)
 }
@@ -2404,13 +2595,13 @@ func (o GetClustersClusterHostPoolInfoArrayOutput) Index(i pulumi.IntInput) GetC
 }
 
 type GetClustersClusterRelateClusterInfo struct {
-	// The ID of the associated cluster.
+	// (String) The ID of the associated cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of the associated cluster.
+	// The cluster name.
 	ClusterName string `pulumi:"clusterName"`
-	// The cluster type of the associated cluster.
+	// (String) Cluster type.
 	ClusterType string `pulumi:"clusterType"`
-	// The status  of the associated cluster.
+	// (String) The status of the associated cluster.
 	Status string `pulumi:"status"`
 }
 
@@ -2426,13 +2617,13 @@ type GetClustersClusterRelateClusterInfoInput interface {
 }
 
 type GetClustersClusterRelateClusterInfoArgs struct {
-	// The ID of the associated cluster.
+	// (String) The ID of the associated cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of the associated cluster.
+	// The cluster name.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The cluster type of the associated cluster.
+	// (String) Cluster type.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The status  of the associated cluster.
+	// (String) The status of the associated cluster.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2487,22 +2678,22 @@ func (o GetClustersClusterRelateClusterInfoOutput) ToGetClustersClusterRelateClu
 	return o
 }
 
-// The ID of the associated cluster.
+// (String) The ID of the associated cluster.
 func (o GetClustersClusterRelateClusterInfoOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterRelateClusterInfo) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the associated cluster.
+// The cluster name.
 func (o GetClustersClusterRelateClusterInfoOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterRelateClusterInfo) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The cluster type of the associated cluster.
+// (String) Cluster type.
 func (o GetClustersClusterRelateClusterInfoOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterRelateClusterInfo) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The status  of the associated cluster.
+// (String) The status of the associated cluster.
 func (o GetClustersClusterRelateClusterInfoOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterRelateClusterInfo) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2528,9 +2719,9 @@ func (o GetClustersClusterRelateClusterInfoArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetClustersClusterSoftwareInfo struct {
-	// Cluster type:
+	// (String) Cluster type.
 	ClusterType string `pulumi:"clusterType"`
-	// E-MapReduce version number.
+	// (String) E-MapReduce version number.
 	EmrVer string `pulumi:"emrVer"`
 	// Service list.
 	Softwares []GetClustersClusterSoftwareInfoSoftware `pulumi:"softwares"`
@@ -2548,9 +2739,9 @@ type GetClustersClusterSoftwareInfoInput interface {
 }
 
 type GetClustersClusterSoftwareInfoArgs struct {
-	// Cluster type:
+	// (String) Cluster type.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// E-MapReduce version number.
+	// (String) E-MapReduce version number.
 	EmrVer pulumi.StringInput `pulumi:"emrVer"`
 	// Service list.
 	Softwares GetClustersClusterSoftwareInfoSoftwareArrayInput `pulumi:"softwares"`
@@ -2607,12 +2798,12 @@ func (o GetClustersClusterSoftwareInfoOutput) ToGetClustersClusterSoftwareInfoOu
 	return o
 }
 
-// Cluster type:
+// (String) Cluster type.
 func (o GetClustersClusterSoftwareInfoOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterSoftwareInfo) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// E-MapReduce version number.
+// (String) E-MapReduce version number.
 func (o GetClustersClusterSoftwareInfoOutput) EmrVer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterSoftwareInfo) string { return v.EmrVer }).(pulumi.StringOutput)
 }
@@ -2643,15 +2834,15 @@ func (o GetClustersClusterSoftwareInfoArrayOutput) Index(i pulumi.IntInput) GetC
 }
 
 type GetClustersClusterSoftwareInfoSoftware struct {
-	// The name of the service.
+	// (String) The name of the service.
 	DisplayName string `pulumi:"displayName"`
-	// The internal name of the service.
+	// (String) The internal name of the service.
 	Name string `pulumi:"name"`
-	// Whether it shows.
+	// (Bool) Whether it shows.
 	OnlyDisplay bool `pulumi:"onlyDisplay"`
-	// Startup type.
+	// (Int) Startup type.
 	StartTpe int `pulumi:"startTpe"`
-	// Service version.
+	// (String) Service version.
 	Version string `pulumi:"version"`
 }
 
@@ -2667,15 +2858,15 @@ type GetClustersClusterSoftwareInfoSoftwareInput interface {
 }
 
 type GetClustersClusterSoftwareInfoSoftwareArgs struct {
-	// The name of the service.
+	// (String) The name of the service.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// The internal name of the service.
+	// (String) The internal name of the service.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Whether it shows.
+	// (Bool) Whether it shows.
 	OnlyDisplay pulumi.BoolInput `pulumi:"onlyDisplay"`
-	// Startup type.
+	// (Int) Startup type.
 	StartTpe pulumi.IntInput `pulumi:"startTpe"`
-	// Service version.
+	// (String) Service version.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -2730,27 +2921,27 @@ func (o GetClustersClusterSoftwareInfoSoftwareOutput) ToGetClustersClusterSoftwa
 	return o
 }
 
-// The name of the service.
+// (String) The name of the service.
 func (o GetClustersClusterSoftwareInfoSoftwareOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterSoftwareInfoSoftware) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// The internal name of the service.
+// (String) The internal name of the service.
 func (o GetClustersClusterSoftwareInfoSoftwareOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterSoftwareInfoSoftware) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether it shows.
+// (Bool) Whether it shows.
 func (o GetClustersClusterSoftwareInfoSoftwareOutput) OnlyDisplay() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersClusterSoftwareInfoSoftware) bool { return v.OnlyDisplay }).(pulumi.BoolOutput)
 }
 
-// Startup type.
+// (Int) Startup type.
 func (o GetClustersClusterSoftwareInfoSoftwareOutput) StartTpe() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClustersClusterSoftwareInfoSoftware) int { return v.StartTpe }).(pulumi.IntOutput)
 }
 
-// Service version.
+// (String) Service version.
 func (o GetClustersClusterSoftwareInfoSoftwareOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterSoftwareInfoSoftware) string { return v.Version }).(pulumi.StringOutput)
 }
@@ -2776,11 +2967,11 @@ func (o GetClustersClusterSoftwareInfoSoftwareArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetDiskTypesType struct {
-	// The maximum value of the data disk to supported the specific instance type
+	// (Int) The maximum value of the data disk to supported the specific instance type
 	Max int `pulumi:"max"`
-	// The mininum value of the data disk to supported the specific instance type
+	// (Int) The mininum value of the data disk to supported the specific instance type
 	Min int `pulumi:"min"`
-	// The value of the data disk or system disk
+	// (String) The value of the data disk or system disk
 	Value string `pulumi:"value"`
 }
 
@@ -2796,11 +2987,11 @@ type GetDiskTypesTypeInput interface {
 }
 
 type GetDiskTypesTypeArgs struct {
-	// The maximum value of the data disk to supported the specific instance type
+	// (Int) The maximum value of the data disk to supported the specific instance type
 	Max pulumi.IntInput `pulumi:"max"`
-	// The mininum value of the data disk to supported the specific instance type
+	// (Int) The mininum value of the data disk to supported the specific instance type
 	Min pulumi.IntInput `pulumi:"min"`
-	// The value of the data disk or system disk
+	// (String) The value of the data disk or system disk
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2855,17 +3046,17 @@ func (o GetDiskTypesTypeOutput) ToGetDiskTypesTypeOutputWithContext(ctx context.
 	return o
 }
 
-// The maximum value of the data disk to supported the specific instance type
+// (Int) The maximum value of the data disk to supported the specific instance type
 func (o GetDiskTypesTypeOutput) Max() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDiskTypesType) int { return v.Max }).(pulumi.IntOutput)
 }
 
-// The mininum value of the data disk to supported the specific instance type
+// (Int) The mininum value of the data disk to supported the specific instance type
 func (o GetDiskTypesTypeOutput) Min() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDiskTypesType) int { return v.Min }).(pulumi.IntOutput)
 }
 
-// The value of the data disk or system disk
+// (String) The value of the data disk or system disk
 func (o GetDiskTypesTypeOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskTypesType) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -2891,9 +3082,9 @@ func (o GetDiskTypesTypeArrayOutput) Index(i pulumi.IntInput) GetDiskTypesTypeOu
 }
 
 type GetInstanceTypesType struct {
-	// The ID of the instance type.
+	// (String) The ID of the instance type.
 	Id string `pulumi:"id"`
-	// Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+	// (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
 	LocalStorageCapacity int `pulumi:"localStorageCapacity"`
 	// The supported resources of specific zoneId.
 	ZoneId string `pulumi:"zoneId"`
@@ -2911,9 +3102,9 @@ type GetInstanceTypesTypeInput interface {
 }
 
 type GetInstanceTypesTypeArgs struct {
-	// The ID of the instance type.
+	// (String) The ID of the instance type.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+	// (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
 	LocalStorageCapacity pulumi.IntInput `pulumi:"localStorageCapacity"`
 	// The supported resources of specific zoneId.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
@@ -2970,12 +3161,12 @@ func (o GetInstanceTypesTypeOutput) ToGetInstanceTypesTypeOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the instance type.
+// (String) The ID of the instance type.
 func (o GetInstanceTypesTypeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesType) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Local capacity of the applied ecs instance for emr cluster. Unit: GB.
+// (Int) Local capacity of the applied ecs instance for emr cluster. Unit: GB.
 func (o GetInstanceTypesTypeOutput) LocalStorageCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesType) int { return v.LocalStorageCapacity }).(pulumi.IntOutput)
 }
@@ -3006,11 +3197,11 @@ func (o GetInstanceTypesTypeArrayOutput) Index(i pulumi.IntInput) GetInstanceTyp
 }
 
 type GetMainVersionsMainVersion struct {
-	// A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+	// (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
 	ClusterTypes []string `pulumi:"clusterTypes"`
 	// The version of the emr cluster instance. Possible values: `EMR-4.0.0`, `EMR-3.23.0`, `EMR-3.22.0`.
 	EmrVersion string `pulumi:"emrVersion"`
-	// The image id of the emr cluster instance.
+	// (String) The image id of the emr cluster instance.
 	ImageId string `pulumi:"imageId"`
 }
 
@@ -3026,11 +3217,11 @@ type GetMainVersionsMainVersionInput interface {
 }
 
 type GetMainVersionsMainVersionArgs struct {
-	// A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+	// (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
 	ClusterTypes pulumi.StringArrayInput `pulumi:"clusterTypes"`
 	// The version of the emr cluster instance. Possible values: `EMR-4.0.0`, `EMR-3.23.0`, `EMR-3.22.0`.
 	EmrVersion pulumi.StringInput `pulumi:"emrVersion"`
-	// The image id of the emr cluster instance.
+	// (String) The image id of the emr cluster instance.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
 }
 
@@ -3085,7 +3276,7 @@ func (o GetMainVersionsMainVersionOutput) ToGetMainVersionsMainVersionOutputWith
 	return o
 }
 
-// A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
+// (List) A list of cluster types the emr cluster supported. Possible values: `HADOOP`, `ZOOKEEPER`, `KAFKA`, `DRUID`.
 func (o GetMainVersionsMainVersionOutput) ClusterTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMainVersionsMainVersion) []string { return v.ClusterTypes }).(pulumi.StringArrayOutput)
 }
@@ -3095,7 +3286,7 @@ func (o GetMainVersionsMainVersionOutput) EmrVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMainVersionsMainVersion) string { return v.EmrVersion }).(pulumi.StringOutput)
 }
 
-// The image id of the emr cluster instance.
+// (String) The image id of the emr cluster instance.
 func (o GetMainVersionsMainVersionOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMainVersionsMainVersion) string { return v.ImageId }).(pulumi.StringOutput)
 }
@@ -3120,6 +3311,304 @@ func (o GetMainVersionsMainVersionArrayOutput) Index(i pulumi.IntInput) GetMainV
 	}).(GetMainVersionsMainVersionOutput)
 }
 
+type GetServerlessSparkWorkspacesWorkspace struct {
+	// The creation time of the workspace, in epoch milliseconds.
+	CreateTime string `pulumi:"createTime"`
+	// The number of compute units (CUs) that are reserved for the workspace.
+	Cu int `pulumi:"cu"`
+	// The ID of the Data Lake Formation (DLF) catalog used by the workspace.
+	DlfCatalogId string `pulumi:"dlfCatalogId"`
+	// The metadata service type of the workspace.
+	DlfType string `pulumi:"dlfType"`
+	// The Object Storage Service (OSS) bucket used to store the data and logs of the workspace.
+	OssBucket string `pulumi:"ossBucket"`
+	// The payment type of the workspace.
+	PaymentType string `pulumi:"paymentType"`
+	// The region ID of the workspace.
+	RegionId string `pulumi:"regionId"`
+	// The ID of the resource group that the workspaces belong to. The value is sent to the server as the `resourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// The workspace status that the server uses to filter workspaces, e.g. `STARTING`, `RUNNING`. The value is sent to the server as the `state` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Status string `pulumi:"status"`
+	// A map of tags assigned to the workspaces. A workspace must carry every configured tag to be returned. The values are sent to the server as the `tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Tags []GetServerlessSparkWorkspacesWorkspaceTag `pulumi:"tags"`
+	// The ID of the workspace, e.g. `w-01xxxxxx`.
+	WorkspaceId string `pulumi:"workspaceId"`
+	// The name of the workspace.
+	WorkspaceName string `pulumi:"workspaceName"`
+}
+
+// GetServerlessSparkWorkspacesWorkspaceInput is an input type that accepts GetServerlessSparkWorkspacesWorkspaceArgs and GetServerlessSparkWorkspacesWorkspaceOutput values.
+// You can construct a concrete instance of `GetServerlessSparkWorkspacesWorkspaceInput` via:
+//
+//	GetServerlessSparkWorkspacesWorkspaceArgs{...}
+type GetServerlessSparkWorkspacesWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetServerlessSparkWorkspacesWorkspaceOutput() GetServerlessSparkWorkspacesWorkspaceOutput
+	ToGetServerlessSparkWorkspacesWorkspaceOutputWithContext(context.Context) GetServerlessSparkWorkspacesWorkspaceOutput
+}
+
+type GetServerlessSparkWorkspacesWorkspaceArgs struct {
+	// The creation time of the workspace, in epoch milliseconds.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// The number of compute units (CUs) that are reserved for the workspace.
+	Cu pulumi.IntInput `pulumi:"cu"`
+	// The ID of the Data Lake Formation (DLF) catalog used by the workspace.
+	DlfCatalogId pulumi.StringInput `pulumi:"dlfCatalogId"`
+	// The metadata service type of the workspace.
+	DlfType pulumi.StringInput `pulumi:"dlfType"`
+	// The Object Storage Service (OSS) bucket used to store the data and logs of the workspace.
+	OssBucket pulumi.StringInput `pulumi:"ossBucket"`
+	// The payment type of the workspace.
+	PaymentType pulumi.StringInput `pulumi:"paymentType"`
+	// The region ID of the workspace.
+	RegionId pulumi.StringInput `pulumi:"regionId"`
+	// The ID of the resource group that the workspaces belong to. The value is sent to the server as the `resourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// The workspace status that the server uses to filter workspaces, e.g. `STARTING`, `RUNNING`. The value is sent to the server as the `state` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Status pulumi.StringInput `pulumi:"status"`
+	// A map of tags assigned to the workspaces. A workspace must carry every configured tag to be returned. The values are sent to the server as the `tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+	Tags GetServerlessSparkWorkspacesWorkspaceTagArrayInput `pulumi:"tags"`
+	// The ID of the workspace, e.g. `w-01xxxxxx`.
+	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
+	// The name of the workspace.
+	WorkspaceName pulumi.StringInput `pulumi:"workspaceName"`
+}
+
+func (GetServerlessSparkWorkspacesWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceArgs) ToGetServerlessSparkWorkspacesWorkspaceOutput() GetServerlessSparkWorkspacesWorkspaceOutput {
+	return i.ToGetServerlessSparkWorkspacesWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceArgs) ToGetServerlessSparkWorkspacesWorkspaceOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerlessSparkWorkspacesWorkspaceOutput)
+}
+
+// GetServerlessSparkWorkspacesWorkspaceArrayInput is an input type that accepts GetServerlessSparkWorkspacesWorkspaceArray and GetServerlessSparkWorkspacesWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetServerlessSparkWorkspacesWorkspaceArrayInput` via:
+//
+//	GetServerlessSparkWorkspacesWorkspaceArray{ GetServerlessSparkWorkspacesWorkspaceArgs{...} }
+type GetServerlessSparkWorkspacesWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetServerlessSparkWorkspacesWorkspaceArrayOutput() GetServerlessSparkWorkspacesWorkspaceArrayOutput
+	ToGetServerlessSparkWorkspacesWorkspaceArrayOutputWithContext(context.Context) GetServerlessSparkWorkspacesWorkspaceArrayOutput
+}
+
+type GetServerlessSparkWorkspacesWorkspaceArray []GetServerlessSparkWorkspacesWorkspaceInput
+
+func (GetServerlessSparkWorkspacesWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerlessSparkWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceArray) ToGetServerlessSparkWorkspacesWorkspaceArrayOutput() GetServerlessSparkWorkspacesWorkspaceArrayOutput {
+	return i.ToGetServerlessSparkWorkspacesWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceArray) ToGetServerlessSparkWorkspacesWorkspaceArrayOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerlessSparkWorkspacesWorkspaceArrayOutput)
+}
+
+type GetServerlessSparkWorkspacesWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetServerlessSparkWorkspacesWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) ToGetServerlessSparkWorkspacesWorkspaceOutput() GetServerlessSparkWorkspacesWorkspaceOutput {
+	return o
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) ToGetServerlessSparkWorkspacesWorkspaceOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceOutput {
+	return o
+}
+
+// The creation time of the workspace, in epoch milliseconds.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// The number of compute units (CUs) that are reserved for the workspace.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) Cu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) int { return v.Cu }).(pulumi.IntOutput)
+}
+
+// The ID of the Data Lake Formation (DLF) catalog used by the workspace.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) DlfCatalogId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.DlfCatalogId }).(pulumi.StringOutput)
+}
+
+// The metadata service type of the workspace.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) DlfType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.DlfType }).(pulumi.StringOutput)
+}
+
+// The Object Storage Service (OSS) bucket used to store the data and logs of the workspace.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) OssBucket() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.OssBucket }).(pulumi.StringOutput)
+}
+
+// The payment type of the workspace.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) PaymentType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.PaymentType }).(pulumi.StringOutput)
+}
+
+// The region ID of the workspace.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) RegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// The ID of the resource group that the workspaces belong to. The value is sent to the server as the `resourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// The workspace status that the server uses to filter workspaces, e.g. `STARTING`, `RUNNING`. The value is sent to the server as the `state` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// A map of tags assigned to the workspaces. A workspace must carry every configured tag to be returned. The values are sent to the server as the `tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) Tags() GetServerlessSparkWorkspacesWorkspaceTagArrayOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) []GetServerlessSparkWorkspacesWorkspaceTag {
+		return v.Tags
+	}).(GetServerlessSparkWorkspacesWorkspaceTagArrayOutput)
+}
+
+// The ID of the workspace, e.g. `w-01xxxxxx`.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+// The name of the workspace.
+func (o GetServerlessSparkWorkspacesWorkspaceOutput) WorkspaceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspace) string { return v.WorkspaceName }).(pulumi.StringOutput)
+}
+
+type GetServerlessSparkWorkspacesWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServerlessSparkWorkspacesWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerlessSparkWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceArrayOutput) ToGetServerlessSparkWorkspacesWorkspaceArrayOutput() GetServerlessSparkWorkspacesWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceArrayOutput) ToGetServerlessSparkWorkspacesWorkspaceArrayOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceArrayOutput) Index(i pulumi.IntInput) GetServerlessSparkWorkspacesWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServerlessSparkWorkspacesWorkspace {
+		return vs[0].([]GetServerlessSparkWorkspacesWorkspace)[vs[1].(int)]
+	}).(GetServerlessSparkWorkspacesWorkspaceOutput)
+}
+
+type GetServerlessSparkWorkspacesWorkspaceTag struct {
+	Key   string `pulumi:"key"`
+	Value string `pulumi:"value"`
+}
+
+// GetServerlessSparkWorkspacesWorkspaceTagInput is an input type that accepts GetServerlessSparkWorkspacesWorkspaceTagArgs and GetServerlessSparkWorkspacesWorkspaceTagOutput values.
+// You can construct a concrete instance of `GetServerlessSparkWorkspacesWorkspaceTagInput` via:
+//
+//	GetServerlessSparkWorkspacesWorkspaceTagArgs{...}
+type GetServerlessSparkWorkspacesWorkspaceTagInput interface {
+	pulumi.Input
+
+	ToGetServerlessSparkWorkspacesWorkspaceTagOutput() GetServerlessSparkWorkspacesWorkspaceTagOutput
+	ToGetServerlessSparkWorkspacesWorkspaceTagOutputWithContext(context.Context) GetServerlessSparkWorkspacesWorkspaceTagOutput
+}
+
+type GetServerlessSparkWorkspacesWorkspaceTagArgs struct {
+	Key   pulumi.StringInput `pulumi:"key"`
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetServerlessSparkWorkspacesWorkspaceTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspaceTag)(nil)).Elem()
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceTagArgs) ToGetServerlessSparkWorkspacesWorkspaceTagOutput() GetServerlessSparkWorkspacesWorkspaceTagOutput {
+	return i.ToGetServerlessSparkWorkspacesWorkspaceTagOutputWithContext(context.Background())
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceTagArgs) ToGetServerlessSparkWorkspacesWorkspaceTagOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerlessSparkWorkspacesWorkspaceTagOutput)
+}
+
+// GetServerlessSparkWorkspacesWorkspaceTagArrayInput is an input type that accepts GetServerlessSparkWorkspacesWorkspaceTagArray and GetServerlessSparkWorkspacesWorkspaceTagArrayOutput values.
+// You can construct a concrete instance of `GetServerlessSparkWorkspacesWorkspaceTagArrayInput` via:
+//
+//	GetServerlessSparkWorkspacesWorkspaceTagArray{ GetServerlessSparkWorkspacesWorkspaceTagArgs{...} }
+type GetServerlessSparkWorkspacesWorkspaceTagArrayInput interface {
+	pulumi.Input
+
+	ToGetServerlessSparkWorkspacesWorkspaceTagArrayOutput() GetServerlessSparkWorkspacesWorkspaceTagArrayOutput
+	ToGetServerlessSparkWorkspacesWorkspaceTagArrayOutputWithContext(context.Context) GetServerlessSparkWorkspacesWorkspaceTagArrayOutput
+}
+
+type GetServerlessSparkWorkspacesWorkspaceTagArray []GetServerlessSparkWorkspacesWorkspaceTagInput
+
+func (GetServerlessSparkWorkspacesWorkspaceTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerlessSparkWorkspacesWorkspaceTag)(nil)).Elem()
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceTagArray) ToGetServerlessSparkWorkspacesWorkspaceTagArrayOutput() GetServerlessSparkWorkspacesWorkspaceTagArrayOutput {
+	return i.ToGetServerlessSparkWorkspacesWorkspaceTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetServerlessSparkWorkspacesWorkspaceTagArray) ToGetServerlessSparkWorkspacesWorkspaceTagArrayOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerlessSparkWorkspacesWorkspaceTagArrayOutput)
+}
+
+type GetServerlessSparkWorkspacesWorkspaceTagOutput struct{ *pulumi.OutputState }
+
+func (GetServerlessSparkWorkspacesWorkspaceTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspaceTag)(nil)).Elem()
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceTagOutput) ToGetServerlessSparkWorkspacesWorkspaceTagOutput() GetServerlessSparkWorkspacesWorkspaceTagOutput {
+	return o
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceTagOutput) ToGetServerlessSparkWorkspacesWorkspaceTagOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceTagOutput {
+	return o
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspaceTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerlessSparkWorkspacesWorkspaceTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetServerlessSparkWorkspacesWorkspaceTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServerlessSparkWorkspacesWorkspaceTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerlessSparkWorkspacesWorkspaceTag)(nil)).Elem()
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceTagArrayOutput) ToGetServerlessSparkWorkspacesWorkspaceTagArrayOutput() GetServerlessSparkWorkspacesWorkspaceTagArrayOutput {
+	return o
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceTagArrayOutput) ToGetServerlessSparkWorkspacesWorkspaceTagArrayOutputWithContext(ctx context.Context) GetServerlessSparkWorkspacesWorkspaceTagArrayOutput {
+	return o
+}
+
+func (o GetServerlessSparkWorkspacesWorkspaceTagArrayOutput) Index(i pulumi.IntInput) GetServerlessSparkWorkspacesWorkspaceTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServerlessSparkWorkspacesWorkspaceTag {
+		return vs[0].([]GetServerlessSparkWorkspacesWorkspaceTag)[vs[1].(int)]
+	}).(GetServerlessSparkWorkspacesWorkspaceTagOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterBootstrapActionInput)(nil)).Elem(), ClusterBootstrapActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterBootstrapActionArrayInput)(nil)).Elem(), ClusterBootstrapActionArray{})
@@ -3131,6 +3620,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMetaStoreConfPtrInput)(nil)).Elem(), ClusterMetaStoreConfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterModifyClusterServiceConfigInput)(nil)).Elem(), ClusterModifyClusterServiceConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterModifyClusterServiceConfigPtrInput)(nil)).Elem(), ClusterModifyClusterServiceConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessSparkWorkspaceTimeoutsInput)(nil)).Elem(), ServerlessSparkWorkspaceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessSparkWorkspaceTimeoutsPtrInput)(nil)).Elem(), ServerlessSparkWorkspaceTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterInput)(nil)).Elem(), GetClustersClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterArrayInput)(nil)).Elem(), GetClustersClusterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterAccessInfoInput)(nil)).Elem(), GetClustersClusterAccessInfoArgs{})
@@ -3159,6 +3650,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceTypesTypeArrayInput)(nil)).Elem(), GetInstanceTypesTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMainVersionsMainVersionInput)(nil)).Elem(), GetMainVersionsMainVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMainVersionsMainVersionArrayInput)(nil)).Elem(), GetMainVersionsMainVersionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspaceInput)(nil)).Elem(), GetServerlessSparkWorkspacesWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspaceArrayInput)(nil)).Elem(), GetServerlessSparkWorkspacesWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspaceTagInput)(nil)).Elem(), GetServerlessSparkWorkspacesWorkspaceTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerlessSparkWorkspacesWorkspaceTagArrayInput)(nil)).Elem(), GetServerlessSparkWorkspacesWorkspaceTagArray{})
 	pulumi.RegisterOutputType(ClusterBootstrapActionOutput{})
 	pulumi.RegisterOutputType(ClusterBootstrapActionArrayOutput{})
 	pulumi.RegisterOutputType(ClusterConfigOutput{})
@@ -3169,6 +3664,8 @@ func init() {
 	pulumi.RegisterOutputType(ClusterMetaStoreConfPtrOutput{})
 	pulumi.RegisterOutputType(ClusterModifyClusterServiceConfigOutput{})
 	pulumi.RegisterOutputType(ClusterModifyClusterServiceConfigPtrOutput{})
+	pulumi.RegisterOutputType(ServerlessSparkWorkspaceTimeoutsOutput{})
+	pulumi.RegisterOutputType(ServerlessSparkWorkspaceTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterAccessInfoOutput{})
@@ -3197,4 +3694,8 @@ func init() {
 	pulumi.RegisterOutputType(GetInstanceTypesTypeArrayOutput{})
 	pulumi.RegisterOutputType(GetMainVersionsMainVersionOutput{})
 	pulumi.RegisterOutputType(GetMainVersionsMainVersionArrayOutput{})
+	pulumi.RegisterOutputType(GetServerlessSparkWorkspacesWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetServerlessSparkWorkspacesWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetServerlessSparkWorkspacesWorkspaceTagOutput{})
+	pulumi.RegisterOutputType(GetServerlessSparkWorkspacesWorkspaceTagArrayOutput{})
 }

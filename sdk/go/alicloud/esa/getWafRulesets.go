@@ -104,17 +104,17 @@ type GetWafRulesetsResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Waf Ruleset names.
+	// (List) A list of Waf Ruleset names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The WAF operation phase.
+	// (String) The WAF operation phase.
 	Phase     string                   `pulumi:"phase"`
 	QueryArgs *GetWafRulesetsQueryArgs `pulumi:"queryArgs"`
-	// A list of Waf Rulesets. Each element contains the following attributes:
+	// A list of Waf Rulesets.
 	Sets        []GetWafRulesetsSet `pulumi:"sets"`
 	SiteId      string              `pulumi:"siteId"`
 	SiteVersion int                 `pulumi:"siteVersion"`
-	// The status of the rule set.
+	// (String) The status of the rule set.
 	Status *string `pulumi:"status"`
 }
 
@@ -175,7 +175,7 @@ func (o GetWafRulesetsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetWafRulesetsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Waf Ruleset names.
+// (List) A list of Waf Ruleset names.
 func (o GetWafRulesetsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetWafRulesetsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -184,7 +184,7 @@ func (o GetWafRulesetsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetWafRulesetsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The WAF operation phase.
+// (String) The WAF operation phase.
 func (o GetWafRulesetsResultOutput) Phase() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWafRulesetsResult) string { return v.Phase }).(pulumi.StringOutput)
 }
@@ -193,7 +193,7 @@ func (o GetWafRulesetsResultOutput) QueryArgs() GetWafRulesetsQueryArgsPtrOutput
 	return o.ApplyT(func(v GetWafRulesetsResult) *GetWafRulesetsQueryArgs { return v.QueryArgs }).(GetWafRulesetsQueryArgsPtrOutput)
 }
 
-// A list of Waf Rulesets. Each element contains the following attributes:
+// A list of Waf Rulesets.
 func (o GetWafRulesetsResultOutput) Sets() GetWafRulesetsSetArrayOutput {
 	return o.ApplyT(func(v GetWafRulesetsResult) []GetWafRulesetsSet { return v.Sets }).(GetWafRulesetsSetArrayOutput)
 }
@@ -206,7 +206,7 @@ func (o GetWafRulesetsResultOutput) SiteVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v GetWafRulesetsResult) int { return v.SiteVersion }).(pulumi.IntOutput)
 }
 
-// The status of the rule set.
+// (String) The status of the rule set.
 func (o GetWafRulesetsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetWafRulesetsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

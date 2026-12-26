@@ -14,72 +14,72 @@ import java.util.Objects;
 @CustomType
 public final class GetSystemGroupsGroup {
     /**
-     * @return The App Name of Group.
+     * @return (String) The App Name of Group.
      * 
      */
     private String app;
     /**
-     * @return The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+     * @return (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
      * 
      */
     private String callback;
     /**
-     * @return The creation time of the Group.
+     * @return (String) The creation time of the Group.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the Group.
+     * @return (String) The description of the Group.
      * 
      */
     private String description;
     /**
-     * @return Whether to open Group.
+     * @return (Bool) Whether to open Group.
      * 
      */
     private Boolean enabled;
     /**
-     * @return Space of national standard ID. **NOTE:** Available only in the national standard access space.
+     * @return (String) Space of national standard ID.
      * 
      */
     private String gbId;
     /**
-     * @return Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
+     * @return (String) Space of national standard signaling server address.
      * 
      */
     private String gbIp;
     /**
-     * @return The ID of Group.
+     * @return (String) The ID of Group.
      * 
      */
     private String groupId;
     /**
-     * @return The name of Group.
+     * @return (String) The name of Group.
      * 
      */
     private String groupName;
     /**
-     * @return The ID of the Group.
+     * @return (String) The ID of the Group.
      * 
      */
     private String id;
     /**
-     * @return The use of the access protocol support `gb28181`,`rtmp`(Real Time Messaging Protocol).
+     * @return The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
      * 
      */
     private String inProtocol;
     /**
-     * @return The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
+     * @return (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
      * 
      */
     private String outProtocol;
     /**
-     * @return The domain name of plan streaming used by the group.
+     * @return (String) The domain name of plan streaming used by the group.
      * 
      */
     private String playDomain;
     /**
-     * @return The domain name of push streaming used by the group.
+     * @return (String) The domain name of push streaming used by the group.
      * 
      */
     private String pushDomain;
@@ -91,98 +91,98 @@ public final class GetSystemGroupsGroup {
 
     private GetSystemGroupsGroup() {}
     /**
-     * @return The App Name of Group.
+     * @return (String) The App Name of Group.
      * 
      */
     public String app() {
         return this.app;
     }
     /**
-     * @return The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
+     * @return (String) The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
      * 
      */
     public String callback() {
         return this.callback;
     }
     /**
-     * @return The creation time of the Group.
+     * @return (String) The creation time of the Group.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the Group.
+     * @return (String) The description of the Group.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Whether to open Group.
+     * @return (Bool) Whether to open Group.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return Space of national standard ID. **NOTE:** Available only in the national standard access space.
+     * @return (String) Space of national standard ID.
      * 
      */
     public String gbId() {
         return this.gbId;
     }
     /**
-     * @return Space of national standard signaling server address. **NOTE:** Available only in the national standard access space.
+     * @return (String) Space of national standard signaling server address.
      * 
      */
     public String gbIp() {
         return this.gbIp;
     }
     /**
-     * @return The ID of Group.
+     * @return (String) The ID of Group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The name of Group.
+     * @return (String) The name of Group.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The ID of the Group.
+     * @return (String) The ID of the Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The use of the access protocol support `gb28181`,`rtmp`(Real Time Messaging Protocol).
+     * @return The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
      * 
      */
     public String inProtocol() {
         return this.inProtocol;
     }
     /**
-     * @return The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
+     * @return (String) The use of space play Protocol multi-valued separate them with commas (,). Valid values: `flv`,`hls`, `rtmp`(Real Time Messaging Protocol).
      * 
      */
     public String outProtocol() {
         return this.outProtocol;
     }
     /**
-     * @return The domain name of plan streaming used by the group.
+     * @return (String) The domain name of plan streaming used by the group.
      * 
      */
     public String playDomain() {
         return this.playDomain;
     }
     /**
-     * @return The domain name of push streaming used by the group.
+     * @return (String) The domain name of push streaming used by the group.
      * 
      */
     public String pushDomain() {

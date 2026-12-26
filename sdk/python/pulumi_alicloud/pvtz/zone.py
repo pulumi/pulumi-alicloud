@@ -36,19 +36,21 @@ class ZoneArgs:
         The set of arguments for constructing a Zone resource.
 
         :param pulumi.Input[_builtins.str] dns_group: The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
-        :param pulumi.Input[_builtins.str] lang: The language. Valid values: "zh", "en", "jp".
-        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        :param pulumi.Input[_builtins.str] lang: The language. Valid values: `zh`, `en`, `jp`.
+        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zone_name` instead.
         :param pulumi.Input[_builtins.str] proxy_pattern: The recursive DNS proxy. Valid values:
                - ZONE: indicates that the recursive DNS proxy is disabled.
-               - RECORD: indicates that the recursive DNS proxy is enabled.
-                 Default to "ZONE".
+               - `RECORD`: indicates that the recursive DNS proxy is enabled.
+                 Default to `ZONE`.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the Private Zone belongs.
-        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
+        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+               
+               > **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the Private Zone.
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
         :param pulumi.Input[Sequence[pulumi.Input['ZoneUserInfoArgs']]] user_infos: The user information of the host synchronization task. See `user_info` below.
-        :param pulumi.Input[_builtins.str] zone_name: The zone_name of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
+        :param pulumi.Input[_builtins.str] zone_name: The `zone_name` of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
         """
         if dns_group is not None:
             pulumi.set(__self__, "dns_group", dns_group)
@@ -92,7 +94,7 @@ class ZoneArgs:
     @pulumi.getter
     def lang(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The language. Valid values: "zh", "en", "jp".
+        The language. Valid values: `zh`, `en`, `jp`.
         """
         return pulumi.get(self, "lang")
 
@@ -105,7 +107,7 @@ class ZoneArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zone_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -119,8 +121,8 @@ class ZoneArgs:
         """
         The recursive DNS proxy. Valid values:
         - ZONE: indicates that the recursive DNS proxy is disabled.
-        - RECORD: indicates that the recursive DNS proxy is enabled.
-          Default to "ZONE".
+        - `RECORD`: indicates that the recursive DNS proxy is enabled.
+          Default to `ZONE`.
         """
         return pulumi.get(self, "proxy_pattern")
 
@@ -156,7 +158,9 @@ class ZoneArgs:
     @pulumi.getter(name="syncStatus")
     def sync_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
+        The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+
+        > **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
         """
         return pulumi.get(self, "sync_status")
 
@@ -204,7 +208,7 @@ class ZoneArgs:
     @pulumi.getter(name="zoneName")
     def zone_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone_name of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
+        The `zone_name` of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
         """
         return pulumi.get(self, "zone_name")
 
@@ -233,21 +237,23 @@ class _ZoneState:
         Input properties used for looking up and filtering Zone resources.
 
         :param pulumi.Input[_builtins.str] dns_group: The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
-        :param pulumi.Input[_builtins.bool] is_ptr: Whether the Private Zone is ptr.
-        :param pulumi.Input[_builtins.str] lang: The language. Valid values: "zh", "en", "jp".
-        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        :param pulumi.Input[_builtins.bool] is_ptr: (Bool) Whether the Private Zone is ptr.
+        :param pulumi.Input[_builtins.str] lang: The language. Valid values: `zh`, `en`, `jp`.
+        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zone_name` instead.
         :param pulumi.Input[_builtins.str] proxy_pattern: The recursive DNS proxy. Valid values:
                - ZONE: indicates that the recursive DNS proxy is disabled.
-               - RECORD: indicates that the recursive DNS proxy is enabled.
-                 Default to "ZONE".
-        :param pulumi.Input[_builtins.int] record_count: The count of the Private Zone Record.
+               - `RECORD`: indicates that the recursive DNS proxy is enabled.
+                 Default to `ZONE`.
+        :param pulumi.Input[_builtins.int] record_count: (Int) The count of the Private Zone Record.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the Private Zone belongs.
-        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
+        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+               
+               > **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the Private Zone.
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
         :param pulumi.Input[Sequence[pulumi.Input['ZoneUserInfoArgs']]] user_infos: The user information of the host synchronization task. See `user_info` below.
-        :param pulumi.Input[_builtins.str] zone_name: The zone_name of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
+        :param pulumi.Input[_builtins.str] zone_name: The `zone_name` of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
         """
         if dns_group is not None:
             pulumi.set(__self__, "dns_group", dns_group)
@@ -295,7 +301,7 @@ class _ZoneState:
     @pulumi.getter(name="isPtr")
     def is_ptr(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the Private Zone is ptr.
+        (Bool) Whether the Private Zone is ptr.
         """
         return pulumi.get(self, "is_ptr")
 
@@ -307,7 +313,7 @@ class _ZoneState:
     @pulumi.getter
     def lang(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The language. Valid values: "zh", "en", "jp".
+        The language. Valid values: `zh`, `en`, `jp`.
         """
         return pulumi.get(self, "lang")
 
@@ -320,7 +326,7 @@ class _ZoneState:
     @_utilities.deprecated("""Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zone_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -334,8 +340,8 @@ class _ZoneState:
         """
         The recursive DNS proxy. Valid values:
         - ZONE: indicates that the recursive DNS proxy is disabled.
-        - RECORD: indicates that the recursive DNS proxy is enabled.
-          Default to "ZONE".
+        - `RECORD`: indicates that the recursive DNS proxy is enabled.
+          Default to `ZONE`.
         """
         return pulumi.get(self, "proxy_pattern")
 
@@ -347,7 +353,7 @@ class _ZoneState:
     @pulumi.getter(name="recordCount")
     def record_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The count of the Private Zone Record.
+        (Int) The count of the Private Zone Record.
         """
         return pulumi.get(self, "record_count")
 
@@ -383,7 +389,9 @@ class _ZoneState:
     @pulumi.getter(name="syncStatus")
     def sync_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
+        The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+
+        > **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
         """
         return pulumi.get(self, "sync_status")
 
@@ -431,7 +439,7 @@ class _ZoneState:
     @pulumi.getter(name="zoneName")
     def zone_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone_name of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
+        The `zone_name` of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
         """
         return pulumi.get(self, "zone_name")
 
@@ -490,19 +498,21 @@ class Zone(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dns_group: The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
-        :param pulumi.Input[_builtins.str] lang: The language. Valid values: "zh", "en", "jp".
-        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        :param pulumi.Input[_builtins.str] lang: The language. Valid values: `zh`, `en`, `jp`.
+        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zone_name` instead.
         :param pulumi.Input[_builtins.str] proxy_pattern: The recursive DNS proxy. Valid values:
                - ZONE: indicates that the recursive DNS proxy is disabled.
-               - RECORD: indicates that the recursive DNS proxy is enabled.
-                 Default to "ZONE".
+               - `RECORD`: indicates that the recursive DNS proxy is enabled.
+                 Default to `ZONE`.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the Private Zone belongs.
-        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
+        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+               
+               > **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the Private Zone.
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZoneUserInfoArgs', 'ZoneUserInfoArgsDict', 'outputs.ZoneUserInfo']]]] user_infos: The user information of the host synchronization task. See `user_info` below.
-        :param pulumi.Input[_builtins.str] zone_name: The zone_name of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
+        :param pulumi.Input[_builtins.str] zone_name: The `zone_name` of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
         """
         ...
     @overload
@@ -618,21 +628,23 @@ class Zone(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dns_group: The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
-        :param pulumi.Input[_builtins.bool] is_ptr: Whether the Private Zone is ptr.
-        :param pulumi.Input[_builtins.str] lang: The language. Valid values: "zh", "en", "jp".
-        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        :param pulumi.Input[_builtins.bool] is_ptr: (Bool) Whether the Private Zone is ptr.
+        :param pulumi.Input[_builtins.str] lang: The language. Valid values: `zh`, `en`, `jp`.
+        :param pulumi.Input[_builtins.str] name: The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zone_name` instead.
         :param pulumi.Input[_builtins.str] proxy_pattern: The recursive DNS proxy. Valid values:
                - ZONE: indicates that the recursive DNS proxy is disabled.
-               - RECORD: indicates that the recursive DNS proxy is enabled.
-                 Default to "ZONE".
-        :param pulumi.Input[_builtins.int] record_count: The count of the Private Zone Record.
+               - `RECORD`: indicates that the recursive DNS proxy is enabled.
+                 Default to `ZONE`.
+        :param pulumi.Input[_builtins.int] record_count: (Int) The count of the Private Zone Record.
         :param pulumi.Input[_builtins.str] remark: The remark of the Private Zone.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the Private Zone belongs.
-        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
+        :param pulumi.Input[_builtins.str] sync_status: The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+               
+               > **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the Private Zone.
         :param pulumi.Input[_builtins.str] user_client_ip: The IP address of the client.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZoneUserInfoArgs', 'ZoneUserInfoArgsDict', 'outputs.ZoneUserInfo']]]] user_infos: The user information of the host synchronization task. See `user_info` below.
-        :param pulumi.Input[_builtins.str] zone_name: The zone_name of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
+        :param pulumi.Input[_builtins.str] zone_name: The `zone_name` of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -697,7 +709,7 @@ class Zone(pulumi.CustomResource):
     @pulumi.getter(name="isPtr")
     def is_ptr(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the Private Zone is ptr.
+        (Bool) Whether the Private Zone is ptr.
         """
         return pulumi.get(self, "is_ptr")
 
@@ -705,7 +717,7 @@ class Zone(pulumi.CustomResource):
     @pulumi.getter
     def lang(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The language. Valid values: "zh", "en", "jp".
+        The language. Valid values: `zh`, `en`, `jp`.
         """
         return pulumi.get(self, "lang")
 
@@ -714,7 +726,7 @@ class Zone(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+        The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zone_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -724,8 +736,8 @@ class Zone(pulumi.CustomResource):
         """
         The recursive DNS proxy. Valid values:
         - ZONE: indicates that the recursive DNS proxy is disabled.
-        - RECORD: indicates that the recursive DNS proxy is enabled.
-          Default to "ZONE".
+        - `RECORD`: indicates that the recursive DNS proxy is enabled.
+          Default to `ZONE`.
         """
         return pulumi.get(self, "proxy_pattern")
 
@@ -733,7 +745,7 @@ class Zone(pulumi.CustomResource):
     @pulumi.getter(name="recordCount")
     def record_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The count of the Private Zone Record.
+        (Int) The count of the Private Zone Record.
         """
         return pulumi.get(self, "record_count")
 
@@ -757,7 +769,9 @@ class Zone(pulumi.CustomResource):
     @pulumi.getter(name="syncStatus")
     def sync_status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
+        The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+
+        > **NOTE:** You can update the `sync_status` to enable/disable the host synchronization task.
         """
         return pulumi.get(self, "sync_status")
 
@@ -789,7 +803,7 @@ class Zone(pulumi.CustomResource):
     @pulumi.getter(name="zoneName")
     def zone_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The zone_name of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
+        The `zone_name` of the Private Zone. The `zone_name` is required when the value of the `name`  is Empty.
         """
         return pulumi.get(self, "zone_name")
 

@@ -39,18 +39,18 @@ Object.defineProperty(exports, "accountType", {
     enumerable: true,
 });
 
-export declare const assumeRole: outputs.config.AssumeRole | undefined;
-Object.defineProperty(exports, "assumeRole", {
-    get() {
-        return __config.getObject<outputs.config.AssumeRole>("assumeRole");
-    },
-    enumerable: true,
-});
-
 export declare const assumeRoleWithOidc: outputs.config.AssumeRoleWithOidc | undefined;
 Object.defineProperty(exports, "assumeRoleWithOidc", {
     get() {
         return __config.getObject<outputs.config.AssumeRoleWithOidc>("assumeRoleWithOidc");
+    },
+    enumerable: true,
+});
+
+export declare const assumeRoles: outputs.config.AssumeRoles[] | undefined;
+Object.defineProperty(exports, "assumeRoles", {
+    get() {
+        return __config.getObject<outputs.config.AssumeRoles[]>("assumeRoles");
     },
     enumerable: true,
 });

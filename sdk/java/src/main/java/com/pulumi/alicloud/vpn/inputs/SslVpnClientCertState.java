@@ -16,14 +16,14 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
     public static final SslVpnClientCertState Empty = new SslVpnClientCertState();
 
     /**
-     * The client ca cert.
+     * (Computed, Sensitive, String) The client ca cert.
      * 
      */
     @Import(name="caCert")
     private @Nullable Output<String> caCert;
 
     /**
-     * @return The client ca cert.
+     * @return (Computed, Sensitive, String) The client ca cert.
      * 
      */
     public Optional<Output<String>> caCert() {
@@ -31,14 +31,14 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The client cert.
+     * (Computed, Sensitive, String) The client cert.
      * 
      */
     @Import(name="clientCert")
     private @Nullable Output<String> clientCert;
 
     /**
-     * @return The client cert.
+     * @return (Computed, Sensitive, String) The client cert.
      * 
      */
     public Optional<Output<String>> clientCert() {
@@ -46,14 +46,14 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The vpn client config.
+     * (Computed, Sensitive, String) The vpn client config.
      * 
      */
     @Import(name="clientConfig")
     private @Nullable Output<String> clientConfig;
 
     /**
-     * @return The vpn client config.
+     * @return (Computed, Sensitive, String) The vpn client config.
      * 
      */
     public Optional<Output<String>> clientConfig() {
@@ -61,14 +61,14 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The client key.
+     * (Computed, Sensitive, String) The client key.
      * 
      */
     @Import(name="clientKey")
     private @Nullable Output<String> clientKey;
 
     /**
-     * @return The client key.
+     * @return (Computed, Sensitive, String) The client key.
      * 
      */
     public Optional<Output<String>> clientKey() {
@@ -106,14 +106,14 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the client certificate.
+     * (Computed, String) The status of the client certificate.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the client certificate.
+     * @return (Computed, String) The status of the client certificate.
      * 
      */
     public Optional<Output<String>> status() {
@@ -151,7 +151,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param caCert The client ca cert.
+         * @param caCert (Computed, Sensitive, String) The client ca cert.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param caCert The client ca cert.
+         * @param caCert (Computed, Sensitive, String) The client ca cert.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientCert The client cert.
+         * @param clientCert (Computed, Sensitive, String) The client cert.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientCert The client cert.
+         * @param clientCert (Computed, Sensitive, String) The client cert.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientConfig The vpn client config.
+         * @param clientConfig (Computed, Sensitive, String) The vpn client config.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientConfig The vpn client config.
+         * @param clientConfig (Computed, Sensitive, String) The vpn client config.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientKey The client key.
+         * @param clientKey (Computed, Sensitive, String) The client key.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param clientKey The client key.
+         * @param clientKey (Computed, Sensitive, String) The client key.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the client certificate.
+         * @param status (Computed, String) The status of the client certificate.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class SslVpnClientCertState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the client certificate.
+         * @param status (Computed, String) The status of the client certificate.
          * 
          * @return builder
          * 

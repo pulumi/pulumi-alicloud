@@ -50,7 +50,7 @@ class JobArgs:
         :param pulumi.Input[_builtins.str] execute_mode: Task execution mode, the possible results are as follows:
         :param pulumi.Input[_builtins.str] group_id: The application ID, which is obtained from the **application management** page of the console.
         :param pulumi.Input[_builtins.str] job_name: JobName
-        :param pulumi.Input[_builtins.str] job_type: Job Type
+        :param pulumi.Input[_builtins.str] job_type: The job type. Supported values:
         :param pulumi.Input[_builtins.str] namespace: Namespace, which is obtained on the `Namespace` page of the console.
         :param pulumi.Input['JobTimeConfigArgs'] time_config: Time configuration information See `time_config` below.
         :param pulumi.Input[_builtins.int] attempt_interval: Error retry interval, unit s, default value 30.
@@ -65,11 +65,27 @@ class JobArgs:
         :param pulumi.Input[_builtins.int] max_attempt: The maximum number of error retries, which is set based on business requirements. The default value is 0.
         :param pulumi.Input[_builtins.str] max_concurrency: The maximum number of instances running at the same time. The default value is 1, that is, the last trigger is not completed, and the next trigger will not be performed even at the running time.
         :param pulumi.Input[_builtins.str] namespace_source: Special third parties are required.
-        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime.
+        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
         :param pulumi.Input[_builtins.str] status: Task status. The values are as follows:
+               - `Enable`: Enabled and can be triggered normally.
+               - `Disable`: Disabled and will not be triggered.
         :param pulumi.Input[_builtins.bool] success_notice_enable: Success Notification Switch
         :param pulumi.Input[_builtins.str] task_dispatch_mode: Advanced configuration of parallel grid tasks, push model or pull model
-        :param pulumi.Input[_builtins.str] template: K8s task type custom task template
+        :param pulumi.Input[_builtins.str] template: {{% examples %}}
+               The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+               
+               ```yaml
+               apiVersion: v1
+               kind: Pod
+               metadata:
+               name: example-{JOB_ID}
+               namespace: {NAMESPACE}
+               spec:
+               containers:
+               - name: example
+               image: python
+               ```
+               {{% /examples %}}
         :param pulumi.Input[_builtins.str] timezone: Time Zone
         :param pulumi.Input[_builtins.str] x_attrs: Task Extension Field
         """
@@ -154,7 +170,7 @@ class JobArgs:
     @pulumi.getter(name="jobType")
     def job_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Job Type
+        The job type. Supported values:
         """
         return pulumi.get(self, "job_type")
 
@@ -312,7 +328,7 @@ class JobArgs:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-defined parameters, which can be obtained at runtime.
+        User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
         """
         return pulumi.get(self, "parameters")
 
@@ -325,6 +341,8 @@ class JobArgs:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Task status. The values are as follows:
+        - `Enable`: Enabled and can be triggered normally.
+        - `Disable`: Disabled and will not be triggered.
         """
         return pulumi.get(self, "status")
 
@@ -360,7 +378,21 @@ class JobArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        K8s task type custom task template
+        {{% examples %}}
+        The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+
+        ```yaml
+        apiVersion: v1
+        kind: Pod
+        metadata:
+        name: example-{JOB_ID}
+        namespace: {NAMESPACE}
+        spec:
+        containers:
+        - name: example
+        image: python
+        ```
+        {{% /examples %}}
         """
         return pulumi.get(self, "template")
 
@@ -432,20 +464,36 @@ class _JobState:
         :param pulumi.Input[_builtins.str] execute_mode: Task execution mode, the possible results are as follows:
         :param pulumi.Input[_builtins.int] fail_times: Number of consecutive failed alarms
         :param pulumi.Input[_builtins.str] group_id: The application ID, which is obtained from the **application management** page of the console.
-        :param pulumi.Input[_builtins.int] job_id: JobId
+        :param pulumi.Input[_builtins.int] job_id: (Int) JobId
         :param pulumi.Input['JobJobMonitorInfoArgs'] job_monitor_info: Task monitoring information See `job_monitor_info` below.
         :param pulumi.Input[_builtins.str] job_name: JobName
-        :param pulumi.Input[_builtins.str] job_type: Job Type
+        :param pulumi.Input[_builtins.str] job_type: The job type. Supported values:
         :param pulumi.Input['JobMapTaskXattrsArgs'] map_task_xattrs: Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `map_task_xattrs` below.
         :param pulumi.Input[_builtins.int] max_attempt: The maximum number of error retries, which is set based on business requirements. The default value is 0.
         :param pulumi.Input[_builtins.str] max_concurrency: The maximum number of instances running at the same time. The default value is 1, that is, the last trigger is not completed, and the next trigger will not be performed even at the running time.
         :param pulumi.Input[_builtins.str] namespace: Namespace, which is obtained on the `Namespace` page of the console.
         :param pulumi.Input[_builtins.str] namespace_source: Special third parties are required.
-        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime.
+        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
         :param pulumi.Input[_builtins.str] status: Task status. The values are as follows:
+               - `Enable`: Enabled and can be triggered normally.
+               - `Disable`: Disabled and will not be triggered.
         :param pulumi.Input[_builtins.bool] success_notice_enable: Success Notification Switch
         :param pulumi.Input[_builtins.str] task_dispatch_mode: Advanced configuration of parallel grid tasks, push model or pull model
-        :param pulumi.Input[_builtins.str] template: K8s task type custom task template
+        :param pulumi.Input[_builtins.str] template: {{% examples %}}
+               The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+               
+               ```yaml
+               apiVersion: v1
+               kind: Pod
+               metadata:
+               name: example-{JOB_ID}
+               namespace: {NAMESPACE}
+               spec:
+               containers:
+               - name: example
+               image: python
+               ```
+               {{% /examples %}}
         :param pulumi.Input['JobTimeConfigArgs'] time_config: Time configuration information See `time_config` below.
         :param pulumi.Input[_builtins.str] timezone: Time Zone
         :param pulumi.Input[_builtins.str] x_attrs: Task Extension Field
@@ -589,7 +637,7 @@ class _JobState:
     @pulumi.getter(name="jobId")
     def job_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        JobId
+        (Int) JobId
         """
         return pulumi.get(self, "job_id")
 
@@ -625,7 +673,7 @@ class _JobState:
     @pulumi.getter(name="jobType")
     def job_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Job Type
+        The job type. Supported values:
         """
         return pulumi.get(self, "job_type")
 
@@ -697,7 +745,7 @@ class _JobState:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-defined parameters, which can be obtained at runtime.
+        User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
         """
         return pulumi.get(self, "parameters")
 
@@ -710,6 +758,8 @@ class _JobState:
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Task status. The values are as follows:
+        - `Enable`: Enabled and can be triggered normally.
+        - `Disable`: Disabled and will not be triggered.
         """
         return pulumi.get(self, "status")
 
@@ -745,7 +795,21 @@ class _JobState:
     @pulumi.getter
     def template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        K8s task type custom task template
+        {{% examples %}}
+        The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+
+        ```yaml
+        apiVersion: v1
+        kind: Pod
+        metadata:
+        name: example-{JOB_ID}
+        namespace: {NAMESPACE}
+        spec:
+        containers:
+        - name: example
+        image: python
+        ```
+        {{% /examples %}}
         """
         return pulumi.get(self, "template")
 
@@ -949,17 +1013,33 @@ class Job(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] group_id: The application ID, which is obtained from the **application management** page of the console.
         :param pulumi.Input[Union['JobJobMonitorInfoArgs', 'JobJobMonitorInfoArgsDict', 'outputs.JobJobMonitorInfo']] job_monitor_info: Task monitoring information See `job_monitor_info` below.
         :param pulumi.Input[_builtins.str] job_name: JobName
-        :param pulumi.Input[_builtins.str] job_type: Job Type
+        :param pulumi.Input[_builtins.str] job_type: The job type. Supported values:
         :param pulumi.Input[Union['JobMapTaskXattrsArgs', 'JobMapTaskXattrsArgsDict', 'outputs.JobMapTaskXattrs']] map_task_xattrs: Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `map_task_xattrs` below.
         :param pulumi.Input[_builtins.int] max_attempt: The maximum number of error retries, which is set based on business requirements. The default value is 0.
         :param pulumi.Input[_builtins.str] max_concurrency: The maximum number of instances running at the same time. The default value is 1, that is, the last trigger is not completed, and the next trigger will not be performed even at the running time.
         :param pulumi.Input[_builtins.str] namespace: Namespace, which is obtained on the `Namespace` page of the console.
         :param pulumi.Input[_builtins.str] namespace_source: Special third parties are required.
-        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime.
+        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
         :param pulumi.Input[_builtins.str] status: Task status. The values are as follows:
+               - `Enable`: Enabled and can be triggered normally.
+               - `Disable`: Disabled and will not be triggered.
         :param pulumi.Input[_builtins.bool] success_notice_enable: Success Notification Switch
         :param pulumi.Input[_builtins.str] task_dispatch_mode: Advanced configuration of parallel grid tasks, push model or pull model
-        :param pulumi.Input[_builtins.str] template: K8s task type custom task template
+        :param pulumi.Input[_builtins.str] template: {{% examples %}}
+               The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+               
+               ```yaml
+               apiVersion: v1
+               kind: Pod
+               metadata:
+               name: example-{JOB_ID}
+               namespace: {NAMESPACE}
+               spec:
+               containers:
+               - name: example
+               image: python
+               ```
+               {{% /examples %}}
         :param pulumi.Input[Union['JobTimeConfigArgs', 'JobTimeConfigArgsDict', 'outputs.JobTimeConfig']] time_config: Time configuration information See `time_config` below.
         :param pulumi.Input[_builtins.str] timezone: Time Zone
         :param pulumi.Input[_builtins.str] x_attrs: Task Extension Field
@@ -1219,20 +1299,36 @@ class Job(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] execute_mode: Task execution mode, the possible results are as follows:
         :param pulumi.Input[_builtins.int] fail_times: Number of consecutive failed alarms
         :param pulumi.Input[_builtins.str] group_id: The application ID, which is obtained from the **application management** page of the console.
-        :param pulumi.Input[_builtins.int] job_id: JobId
+        :param pulumi.Input[_builtins.int] job_id: (Int) JobId
         :param pulumi.Input[Union['JobJobMonitorInfoArgs', 'JobJobMonitorInfoArgsDict', 'outputs.JobJobMonitorInfo']] job_monitor_info: Task monitoring information See `job_monitor_info` below.
         :param pulumi.Input[_builtins.str] job_name: JobName
-        :param pulumi.Input[_builtins.str] job_type: Job Type
+        :param pulumi.Input[_builtins.str] job_type: The job type. Supported values:
         :param pulumi.Input[Union['JobMapTaskXattrsArgs', 'JobMapTaskXattrsArgsDict', 'outputs.JobMapTaskXattrs']] map_task_xattrs: Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `map_task_xattrs` below.
         :param pulumi.Input[_builtins.int] max_attempt: The maximum number of error retries, which is set based on business requirements. The default value is 0.
         :param pulumi.Input[_builtins.str] max_concurrency: The maximum number of instances running at the same time. The default value is 1, that is, the last trigger is not completed, and the next trigger will not be performed even at the running time.
         :param pulumi.Input[_builtins.str] namespace: Namespace, which is obtained on the `Namespace` page of the console.
         :param pulumi.Input[_builtins.str] namespace_source: Special third parties are required.
-        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime.
+        :param pulumi.Input[_builtins.str] parameters: User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
         :param pulumi.Input[_builtins.str] status: Task status. The values are as follows:
+               - `Enable`: Enabled and can be triggered normally.
+               - `Disable`: Disabled and will not be triggered.
         :param pulumi.Input[_builtins.bool] success_notice_enable: Success Notification Switch
         :param pulumi.Input[_builtins.str] task_dispatch_mode: Advanced configuration of parallel grid tasks, push model or pull model
-        :param pulumi.Input[_builtins.str] template: K8s task type custom task template
+        :param pulumi.Input[_builtins.str] template: {{% examples %}}
+               The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+               
+               ```yaml
+               apiVersion: v1
+               kind: Pod
+               metadata:
+               name: example-{JOB_ID}
+               namespace: {NAMESPACE}
+               spec:
+               containers:
+               - name: example
+               image: python
+               ```
+               {{% /examples %}}
         :param pulumi.Input[Union['JobTimeConfigArgs', 'JobTimeConfigArgsDict', 'outputs.JobTimeConfig']] time_config: Time configuration information See `time_config` below.
         :param pulumi.Input[_builtins.str] timezone: Time Zone
         :param pulumi.Input[_builtins.str] x_attrs: Task Extension Field
@@ -1383,7 +1479,7 @@ class Job(pulumi.CustomResource):
     @pulumi.getter(name="jobId")
     def job_id(self) -> pulumi.Output[_builtins.int]:
         """
-        JobId
+        (Int) JobId
         """
         return pulumi.get(self, "job_id")
 
@@ -1407,7 +1503,7 @@ class Job(pulumi.CustomResource):
     @pulumi.getter(name="jobType")
     def job_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Job Type
+        The job type. Supported values:
         """
         return pulumi.get(self, "job_type")
 
@@ -1455,7 +1551,7 @@ class Job(pulumi.CustomResource):
     @pulumi.getter
     def parameters(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        User-defined parameters, which can be obtained at runtime.
+        User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
         """
         return pulumi.get(self, "parameters")
 
@@ -1464,6 +1560,8 @@ class Job(pulumi.CustomResource):
     def status(self) -> pulumi.Output[_builtins.str]:
         """
         Task status. The values are as follows:
+        - `Enable`: Enabled and can be triggered normally.
+        - `Disable`: Disabled and will not be triggered.
         """
         return pulumi.get(self, "status")
 
@@ -1487,7 +1585,21 @@ class Job(pulumi.CustomResource):
     @pulumi.getter
     def template(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        K8s task type custom task template
+        {{% examples %}}
+        The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+
+        ```yaml
+        apiVersion: v1
+        kind: Pod
+        metadata:
+        name: example-{JOB_ID}
+        namespace: {NAMESPACE}
+        spec:
+        containers:
+        - name: example
+        image: python
+        ```
+        {{% /examples %}}
         """
         return pulumi.get(self, "template")
 

@@ -54,18 +54,22 @@ public final class SecurityGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The internal access control policy of the security group. Valid values:
+     * The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
      * - `Accept`: The internal interconnectivity policy.
      * - `Drop`: The internal isolation policy.
+     * 
+     * &gt; **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
      * 
      */
     @Import(name="innerAccessPolicy")
     private @Nullable Output<String> innerAccessPolicy;
 
     /**
-     * @return The internal access control policy of the security group. Valid values:
+     * @return The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
      * - `Accept`: The internal interconnectivity policy.
      * - `Drop`: The internal isolation policy.
+     * 
+     * &gt; **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
      * 
      */
     public Optional<Output<String>> innerAccessPolicy() {
@@ -94,14 +98,18 @@ public final class SecurityGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+     * The ID of the resource group to which the security group belongs.
+     * 
+     * &gt; **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+     * @return The ID of the resource group to which the security group belongs.
+     * 
+     * &gt; **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -249,9 +257,11 @@ public final class SecurityGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param innerAccessPolicy The internal access control policy of the security group. Valid values:
+         * @param innerAccessPolicy The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
          * - `Accept`: The internal interconnectivity policy.
          * - `Drop`: The internal isolation policy.
+         * 
+         * &gt; **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
          * 
          * @return builder
          * 
@@ -262,9 +272,11 @@ public final class SecurityGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param innerAccessPolicy The internal access control policy of the security group. Valid values:
+         * @param innerAccessPolicy The connectivity policy between instances in the security group. It conflicts with the deprecated `innerAccess` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
          * - `Accept`: The internal interconnectivity policy.
          * - `Drop`: The internal isolation policy.
+         * 
+         * &gt; **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
          * 
          * @return builder
          * 
@@ -301,7 +313,9 @@ public final class SecurityGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The ID of the resource group to which the security group belongs.
+         * 
+         * &gt; **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -312,7 +326,9 @@ public final class SecurityGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The ID of the resource group to which the security group belongs.
+         * 
+         * &gt; **NOTE:** From version 1.115.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 

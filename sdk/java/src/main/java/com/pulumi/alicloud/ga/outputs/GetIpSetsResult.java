@@ -23,12 +23,12 @@ public final class GetIpSetsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Ga Ip Sets. Each element contains the following attributes:
+     * @return A list of Ga Ip Sets.
      * 
      */
     private List<GetIpSetsSet> sets;
     /**
-     * @return The status of the acceleration region.
+     * @return (String) The status of the acceleration region.
      * 
      */
     private @Nullable String status;
@@ -51,14 +51,14 @@ public final class GetIpSetsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Ga Ip Sets. Each element contains the following attributes:
+     * @return A list of Ga Ip Sets.
      * 
      */
     public List<GetIpSetsSet> sets() {
         return this.sets;
     }
     /**
-     * @return The status of the acceleration region.
+     * @return (String) The status of the acceleration region.
      * 
      */
     public Optional<String> status() {

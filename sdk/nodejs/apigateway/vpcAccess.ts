@@ -135,7 +135,7 @@ export class VpcAccess extends pulumi.CustomResource {
      */
     declare public readonly port: pulumi.Output<number>;
     /**
-     * The ID of the Vpc Access.
+     * (String) The ID of the Vpc Access.
      */
     declare public /*out*/ readonly vpcAccessId: pulumi.Output<string>;
     /**
@@ -206,7 +206,7 @@ export interface VpcAccessState {
      */
     port?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the Vpc Access.
+     * (String) The ID of the Vpc Access.
      */
     vpcAccessId?: pulumi.Input<string | undefined>;
     /**

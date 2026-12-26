@@ -29,7 +29,7 @@ class ScalingGroupVServerGroupsArgs:
 
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingGroupVServerGroupsVserverGroupArgs']]] vserver_groups: A list of vserver groups attached on scaling group. See `vserver_groups` below.
-        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
         """
         pulumi.set(__self__, "scaling_group_id", scaling_group_id)
         pulumi.set(__self__, "vserver_groups", vserver_groups)
@@ -64,7 +64,7 @@ class ScalingGroupVServerGroupsArgs:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
         """
         return pulumi.get(self, "force")
 
@@ -82,7 +82,7 @@ class _ScalingGroupVServerGroupsState:
         """
         Input properties used for looking up and filtering ScalingGroupVServerGroups resources.
 
-        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[Sequence[pulumi.Input['ScalingGroupVServerGroupsVserverGroupArgs']]] vserver_groups: A list of vserver groups attached on scaling group. See `vserver_groups` below.
         """
@@ -97,7 +97,7 @@ class _ScalingGroupVServerGroupsState:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
         """
         return pulumi.get(self, "force")
 
@@ -172,7 +172,7 @@ class ScalingGroupVServerGroups(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingGroupVServerGroupsVserverGroupArgs', 'ScalingGroupVServerGroupsVserverGroupArgsDict', 'outputs.ScalingGroupVServerGroupsVserverGroup']]]] vserver_groups: A list of vserver groups attached on scaling group. See `vserver_groups` below.
         """
@@ -266,7 +266,7 @@ class ScalingGroupVServerGroups(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        :param pulumi.Input[_builtins.bool] force: If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScalingGroupVServerGroupsVserverGroupArgs', 'ScalingGroupVServerGroupsVserverGroupArgsDict', 'outputs.ScalingGroupVServerGroupsVserverGroup']]]] vserver_groups: A list of vserver groups attached on scaling group. See `vserver_groups` below.
         """
@@ -295,7 +295,7 @@ class ScalingGroupVServerGroups(pulumi.CustomResource):
     @pulumi.getter
     def force(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+        If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
         """
         return pulumi.get(self, "force")
 

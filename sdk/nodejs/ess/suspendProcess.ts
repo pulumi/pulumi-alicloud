@@ -126,7 +126,7 @@ export class SuspendProcess extends pulumi.CustomResource {
     }
 
     /**
-     * Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+     * Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
      */
     declare public readonly process: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export class SuspendProcess extends pulumi.CustomResource {
  */
 export interface SuspendProcessState {
     /**
-     * Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+     * Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
      */
     process?: pulumi.Input<string | undefined>;
     /**
@@ -184,7 +184,7 @@ export interface SuspendProcessState {
  */
 export interface SuspendProcessArgs {
     /**
-     * Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+     * Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
      */
     process: pulumi.Input<string>;
     /**

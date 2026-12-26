@@ -10,6 +10,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -90,8 +91,8 @@ import javax.annotation.Nullable;
 public class WorkspaceCodeSource extends com.pulumi.resources.CustomResource {
     /**
      * Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      * 
      */
     @Export(name="accessibility", refs={String.class}, tree="[0]")
@@ -99,12 +100,26 @@ public class WorkspaceCodeSource extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Visibility of the code configuration, possible values:
-     * - PRIVATE: In this workspace, it is only visible to you and the administrator.
-     * - PUBLIC: In this workspace, it is visible to everyone.
+     * - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+     * - `PUBLIC`: In this workspace, it is visible to everyone.
      * 
      */
     public Output<String> accessibility() {
         return this.accessibility;
+    }
+    /**
+     * The clone type of the code. Defaults to `0`. Valid values:
+     * 
+     */
+    @Export(name="cloneType", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> cloneType;
+
+    /**
+     * @return The clone type of the code. Defaults to `0`. Valid values:
+     * 
+     */
+    public Output<Optional<Integer>> cloneType() {
+        return Codegen.optional(this.cloneType);
     }
     /**
      * Code repository branch.
@@ -177,14 +192,14 @@ public class WorkspaceCodeSource extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.codeRepoUserName);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {

@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2ConditionConfigExpressEscalation {
     /**
-     * @return Raw Expression
+     * @return Raw expression.
      * 
      */
     private @Nullable String rawExpression;
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     private @Nullable String severity;
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     private @Nullable Integer times;
 
     private AlertRuleV2ConditionConfigExpressEscalation() {}
     /**
-     * @return Raw Expression
+     * @return Raw expression.
      * 
      */
     public Optional<String> rawExpression() {
         return Optional.ofNullable(this.rawExpression);
     }
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<String> severity() {
         return Optional.ofNullable(this.severity);
     }
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Integer> times() {

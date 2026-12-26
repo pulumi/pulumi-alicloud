@@ -110,7 +110,7 @@ export interface GetOpenSourceAccountsArgs {
  */
 export interface GetOpenSourceAccountsResult {
     /**
-     * A list of Open Source Account Entries. Each element contains the following attributes:
+     * A list of Open Source Account Entries.
      */
     readonly accounts: outputs.amqp.GetOpenSourceAccountsAccount[];
     /**
@@ -118,11 +118,11 @@ export interface GetOpenSourceAccountsResult {
      */
     readonly id: string;
     /**
-     * A list of Open Source Account IDs.
+     * (List) A list of Open Source Account IDs.
      */
     readonly ids: string[];
     /**
-     * Instance ID.
+     * (String) Instance ID.
      */
     readonly instanceId: string;
     readonly outputFile?: string;

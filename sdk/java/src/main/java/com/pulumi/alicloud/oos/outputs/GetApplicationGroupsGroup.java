@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationGroupsGroup {
     /**
-     * @return The name of the Application group.
+     * @return (String) The name of the Application group.
      * 
      */
     private String applicationGroupName;
@@ -21,12 +21,12 @@ public final class GetApplicationGroupsGroup {
      */
     private String applicationName;
     /**
-     * @return The ID of the cloud monitor group.
+     * @return (String) The ID of the cloud monitor group.
      * 
      */
     private String cmsGroupId;
     /**
-     * @return The Creation time of the resource.
+     * @return (String) The Creation time of the resource.
      * 
      */
     private String createTime;
@@ -36,34 +36,34 @@ public final class GetApplicationGroupsGroup {
      */
     private String deployRegionId;
     /**
-     * @return Application group description information.
+     * @return (String) Application group description information.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Application Group. Its value is same as Queue Name.
+     * @return (String) The ID of the Application Group. Its value is same as Queue Name.
      * 
      */
     private String id;
     /**
-     * @return Label key.
+     * @return (String) Label key.
      * 
      */
     private String importTagKey;
     /**
-     * @return Label value.
+     * @return (String) Label value.
      * 
      */
     private String importTagValue;
     /**
-     * @return The Update time of the resource.
+     * @return (String) The Update time of the resource.
      * 
      */
     private String updateTime;
 
     private GetApplicationGroupsGroup() {}
     /**
-     * @return The name of the Application group.
+     * @return (String) The name of the Application group.
      * 
      */
     public String applicationGroupName() {
@@ -77,14 +77,14 @@ public final class GetApplicationGroupsGroup {
         return this.applicationName;
     }
     /**
-     * @return The ID of the cloud monitor group.
+     * @return (String) The ID of the cloud monitor group.
      * 
      */
     public String cmsGroupId() {
         return this.cmsGroupId;
     }
     /**
-     * @return The Creation time of the resource.
+     * @return (String) The Creation time of the resource.
      * 
      */
     public String createTime() {
@@ -98,35 +98,35 @@ public final class GetApplicationGroupsGroup {
         return this.deployRegionId;
     }
     /**
-     * @return Application group description information.
+     * @return (String) Application group description information.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Application Group. Its value is same as Queue Name.
+     * @return (String) The ID of the Application Group. Its value is same as Queue Name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Label key.
+     * @return (String) Label key.
      * 
      */
     public String importTagKey() {
         return this.importTagKey;
     }
     /**
-     * @return Label value.
+     * @return (String) Label value.
      * 
      */
     public String importTagValue() {
         return this.importTagValue;
     }
     /**
-     * @return The Update time of the resource.
+     * @return (String) The Update time of the resource.
      * 
      */
     public String updateTime() {

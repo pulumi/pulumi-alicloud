@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketInventoriesInventoryDestinationOssBucketDestinationResult
     {
         /// <summary>
-        /// The account ID granted by the Bucket owner.
+        /// (String) The account ID granted by the Bucket owner.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionResult> Encryptions;
         /// <summary>
-        /// The file format of the manifest file.
+        /// (String) The file format of the manifest file.
         /// </summary>
         public readonly string Format;
         /// <summary>
-        /// The match prefix of the filter rule.
+        /// (String) The match prefix of the filter rule.
         /// </summary>
         public readonly string Prefix;
         /// <summary>
-        /// The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+        /// (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
         /// </summary>
         public readonly string RoleArn;
 

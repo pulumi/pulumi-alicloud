@@ -100,14 +100,14 @@ public final class ApiFcServiceConfigArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+     * The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
      * 
      */
     @Import(name="functionType")
     private @Nullable Output<String> functionType;
 
     /**
-     * @return The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+     * @return The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
      * 
      */
     public Optional<Output<String>> functionType() {
@@ -383,7 +383,7 @@ public final class ApiFcServiceConfigArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param functionType The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+         * @param functionType The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class ApiFcServiceConfigArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param functionType The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+         * @param functionType The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
          * 
          * @return builder
          * 

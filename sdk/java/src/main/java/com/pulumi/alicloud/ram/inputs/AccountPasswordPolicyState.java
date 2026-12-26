@@ -17,14 +17,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     public static final AccountPasswordPolicyState Empty = new AccountPasswordPolicyState();
 
     /**
-     * Specifies if a password can expire in a hard way. Default to false.
+     * Specifies if a password can expire in a hard way. Default to `false`.
      * 
      */
     @Import(name="hardExpiry")
     private @Nullable Output<Boolean> hardExpiry;
 
     /**
-     * @return Specifies if a password can expire in a hard way. Default to false.
+     * @return Specifies if a password can expire in a hard way. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> hardExpiry() {
@@ -32,14 +32,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+     * Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
      * 
      */
     @Import(name="maxLoginAttempts")
     private @Nullable Output<Integer> maxLoginAttempts;
 
     /**
-     * @return Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+     * @return Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
      * 
      */
     public Optional<Output<Integer>> maxLoginAttempts() {
@@ -47,14 +47,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+     * The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
      * 
      */
     @Import(name="maxPasswordAge")
     private @Nullable Output<Integer> maxPasswordAge;
 
     /**
-     * @return The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+     * @return The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
      * 
      */
     public Optional<Output<Integer>> maxPasswordAge() {
@@ -62,14 +62,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+     * Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
      * 
      */
     @Import(name="minimumPasswordLength")
     private @Nullable Output<Integer> minimumPasswordLength;
 
     /**
-     * @return Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+     * @return Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
      * 
      */
     public Optional<Output<Integer>> minimumPasswordLength() {
@@ -77,14 +77,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+     * User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
      * 
      */
     @Import(name="passwordReusePrevention")
     private @Nullable Output<Integer> passwordReusePrevention;
 
     /**
-     * @return User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+     * @return User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
      * 
      */
     public Optional<Output<Integer>> passwordReusePrevention() {
@@ -92,14 +92,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+     * Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
      * 
      */
     @Import(name="requireLowercaseCharacters")
     private @Nullable Output<Boolean> requireLowercaseCharacters;
 
     /**
-     * @return Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> requireLowercaseCharacters() {
@@ -107,14 +107,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Specifies if the occurrence of a number in the password is mandatory. Default to true.
+     * Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
      * 
      */
     @Import(name="requireNumbers")
     private @Nullable Output<Boolean> requireNumbers;
 
     /**
-     * @return Specifies if the occurrence of a number in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> requireNumbers() {
@@ -122,14 +122,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+     * Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
      * 
      */
     @Import(name="requireSymbols")
     private @Nullable Output<Boolean> requireSymbols;
 
     /**
-     * @return Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> requireSymbols() {
@@ -137,14 +137,14 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+     * Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
      * 
      */
     @Import(name="requireUppercaseCharacters")
     private @Nullable Output<Boolean> requireUppercaseCharacters;
 
     /**
-     * @return Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+     * @return Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
      * 
      */
     public Optional<Output<Boolean>> requireUppercaseCharacters() {
@@ -184,7 +184,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param hardExpiry Specifies if a password can expire in a hard way. Default to false.
+         * @param hardExpiry Specifies if a password can expire in a hard way. Default to `false`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param hardExpiry Specifies if a password can expire in a hard way. Default to false.
+         * @param hardExpiry Specifies if a password can expire in a hard way. Default to `false`.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxLoginAttempts Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+         * @param maxLoginAttempts Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxLoginAttempts Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+         * @param maxLoginAttempts Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxPasswordAge The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+         * @param maxPasswordAge The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxPasswordAge The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+         * @param maxPasswordAge The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param minimumPasswordLength Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+         * @param minimumPasswordLength Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param minimumPasswordLength Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+         * @param minimumPasswordLength Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param passwordReusePrevention User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+         * @param passwordReusePrevention User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param passwordReusePrevention User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+         * @param passwordReusePrevention User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireLowercaseCharacters Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+         * @param requireLowercaseCharacters Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireLowercaseCharacters Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+         * @param requireLowercaseCharacters Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireNumbers Specifies if the occurrence of a number in the password is mandatory. Default to true.
+         * @param requireNumbers Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireNumbers Specifies if the occurrence of a number in the password is mandatory. Default to true.
+         * @param requireNumbers Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireSymbols Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+         * @param requireSymbols Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireSymbols Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+         * @param requireSymbols Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireUppercaseCharacters Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+         * @param requireUppercaseCharacters Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class AccountPasswordPolicyState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param requireUppercaseCharacters Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+         * @param requireUppercaseCharacters Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
          * 
          * @return builder
          * 

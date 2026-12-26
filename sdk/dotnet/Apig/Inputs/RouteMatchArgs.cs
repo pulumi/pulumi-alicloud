@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Apig.Inputs
         private InputList<string>? _methods;
 
         /// <summary>
-        /// The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+        /// The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
         /// </summary>
         public InputList<string> Methods
         {

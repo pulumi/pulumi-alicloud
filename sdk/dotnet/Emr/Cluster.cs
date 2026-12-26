@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Emr
     /// 
     ///     var defaultCluster = new AliCloud.Emr.Cluster("default", new()
     ///     {
-    ///         Name = "terraform-create-cluster-test",
+    ///         Name = "terraform-create-cluster",
     ///         EmrVer = @default.Apply(@default =&gt; @default.Apply(getMainVersionsResult =&gt; getMainVersionsResult.MainVersions[0]?.EmrVersion)),
     ///         ClusterType = @default.Apply(@default =&gt; @default.Apply(getMainVersionsResult =&gt; getMainVersionsResult.MainVersions[0]?.ClusterTypes[0])),
     ///         HostGroups = new[]
@@ -178,6 +178,7 @@ namespace Pulumi.AliCloud.Emr
     /// ```
     /// 
     /// ### 2. Scale Up
+    /// 
     /// The hosts of EMR Cluster are orginized as host group. Scaling up/down is operating host group.
     /// 
     /// In the case of scaling up cluster, we should add the NodeCount of some host group.
@@ -288,7 +289,7 @@ namespace Pulumi.AliCloud.Emr
     /// 
     ///     var defaultCluster = new AliCloud.Emr.Cluster("default", new()
     ///     {
-    ///         Name = "terraform-resize-cluster-test",
+    ///         Name = "terraform-resize-cluster",
     ///         EmrVer = @default.Apply(@default =&gt; @default.Apply(getMainVersionsResult =&gt; getMainVersionsResult.MainVersions[0]?.EmrVersion)),
     ///         ClusterType = @default.Apply(@default =&gt; @default.Apply(getMainVersionsResult =&gt; getMainVersionsResult.MainVersions[0]?.ClusterTypes[0])),
     ///         HostGroups = new[]
@@ -453,7 +454,7 @@ namespace Pulumi.AliCloud.Emr
     /// 
     ///     var defaultCluster = new AliCloud.Emr.Cluster("default", new()
     ///     {
-    ///         Name = "terraform-resize-cluster-test",
+    ///         Name = "terraform-resize-cluster",
     ///         EmrVer = @default.Apply(@default =&gt; @default.Apply(getMainVersionsResult =&gt; getMainVersionsResult.MainVersions[0]?.EmrVersion)),
     ///         ClusterType = @default.Apply(@default =&gt; @default.Apply(getMainVersionsResult =&gt; getMainVersionsResult.MainVersions[0]?.ClusterTypes[0])),
     ///         HostGroups = new[]
@@ -610,7 +611,7 @@ namespace Pulumi.AliCloud.Emr
     /// 
     ///     var gateway = new AliCloud.Emr.Cluster("gateway", new()
     ///     {
-    ///         Name = "terraform-gateway-cluster-test",
+    ///         Name = "terraform-gateway-cluster",
     ///         EmrVer = @default.Apply(@default =&gt; @default.Apply(getMainVersionsResult =&gt; getMainVersionsResult.MainVersions[0]?.EmrVersion)),
     ///         ClusterType = "GATEWAY",
     ///         HostGroups = new[]
@@ -657,31 +658,31 @@ namespace Pulumi.AliCloud.Emr
     public partial class Cluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Boot action parameters.
+        /// Boot action parameters. See `BootstrapAction` below.
         /// </summary>
         [Output("bootstrapActions")]
         public Output<ImmutableArray<Outputs.ClusterBootstrapAction>> BootstrapActions { get; private set; } = null!;
 
         /// <summary>
-        /// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        /// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
         /// </summary>
         [Output("chargeType")]
         public Output<string?> ChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported 'GATEWAY' available in 1.61.0+.
+        /// EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
         /// </summary>
         [Output("clusterType")]
         public Output<string> ClusterType { get; private set; } = null!;
 
         /// <summary>
-        /// The custom configurations of emr-cluster service.
+        /// The custom configurations of emr-cluster service. See `Configs` below.
         /// </summary>
         [Output("configs")]
         public Output<ImmutableArray<Outputs.ClusterConfig>> Configs { get; private set; } = null!;
 
         /// <summary>
-        /// Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+        /// Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
         /// </summary>
         [Output("depositType")]
         public Output<string?> DepositType { get; private set; } = null!;
@@ -699,13 +700,13 @@ namespace Pulumi.AliCloud.Emr
         public Output<string> EmrVer { get; private set; } = null!;
 
         /// <summary>
-        /// High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+        /// High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `False`.
         /// </summary>
         [Output("highAvailabilityEnable")]
         public Output<bool?> HighAvailabilityEnable { get; private set; } = null!;
 
         /// <summary>
-        /// Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+        /// Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `HostGroup` below.
         /// </summary>
         [Output("hostGroups")]
         public Output<ImmutableArray<Outputs.ClusterHostGroup>> HostGroups { get; private set; } = null!;
@@ -729,19 +730,19 @@ namespace Pulumi.AliCloud.Emr
         public Output<string?> MasterPwd { get; private set; } = null!;
 
         /// <summary>
-        /// The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+        /// The configuration of emr-cluster service component metadata storage. If meta store type is ’`UserRds`’, this should be specified. See `MetaStoreConf` below.
         /// </summary>
         [Output("metaStoreConf")]
         public Output<Outputs.ClusterMetaStoreConf?> MetaStoreConf { get; private set; } = null!;
 
         /// <summary>
-        /// The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+        /// The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`UserRds`’ . Valid values: `Local`, `UserRds`, `Dlf`.
         /// </summary>
         [Output("metaStoreType")]
         public Output<string> MetaStoreType { get; private set; } = null!;
 
         /// <summary>
-        /// The configurations of emr-cluster service modification after cluster created.
+        /// The configurations of emr-cluster service modification after cluster created. See `ModifyClusterServiceConfig` below.
         /// </summary>
         [Output("modifyClusterServiceConfig")]
         public Output<Outputs.ClusterModifyClusterServiceConfig?> ModifyClusterServiceConfig { get; private set; } = null!;
@@ -759,7 +760,7 @@ namespace Pulumi.AliCloud.Emr
         public Output<ImmutableArray<string>> OptionSoftwareLists { get; private set; } = null!;
 
         /// <summary>
-        /// If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+        /// If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
@@ -868,7 +869,7 @@ namespace Pulumi.AliCloud.Emr
         private InputList<Inputs.ClusterBootstrapActionArgs>? _bootstrapActions;
 
         /// <summary>
-        /// Boot action parameters.
+        /// Boot action parameters. See `BootstrapAction` below.
         /// </summary>
         public InputList<Inputs.ClusterBootstrapActionArgs> BootstrapActions
         {
@@ -877,13 +878,13 @@ namespace Pulumi.AliCloud.Emr
         }
 
         /// <summary>
-        /// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        /// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
-        /// EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported 'GATEWAY' available in 1.61.0+.
+        /// EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
         /// </summary>
         [Input("clusterType", required: true)]
         public Input<string> ClusterType { get; set; } = null!;
@@ -892,7 +893,7 @@ namespace Pulumi.AliCloud.Emr
         private InputList<Inputs.ClusterConfigArgs>? _configs;
 
         /// <summary>
-        /// The custom configurations of emr-cluster service.
+        /// The custom configurations of emr-cluster service. See `Configs` below.
         /// </summary>
         public InputList<Inputs.ClusterConfigArgs> Configs
         {
@@ -901,7 +902,7 @@ namespace Pulumi.AliCloud.Emr
         }
 
         /// <summary>
-        /// Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+        /// Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
         /// </summary>
         [Input("depositType")]
         public Input<string>? DepositType { get; set; }
@@ -919,7 +920,7 @@ namespace Pulumi.AliCloud.Emr
         public Input<string> EmrVer { get; set; } = null!;
 
         /// <summary>
-        /// High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+        /// High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `False`.
         /// </summary>
         [Input("highAvailabilityEnable")]
         public Input<bool>? HighAvailabilityEnable { get; set; }
@@ -928,7 +929,7 @@ namespace Pulumi.AliCloud.Emr
         private InputList<Inputs.ClusterHostGroupArgs>? _hostGroups;
 
         /// <summary>
-        /// Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+        /// Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `HostGroup` below.
         /// </summary>
         public InputList<Inputs.ClusterHostGroupArgs> HostGroups
         {
@@ -955,19 +956,19 @@ namespace Pulumi.AliCloud.Emr
         public Input<string>? MasterPwd { get; set; }
 
         /// <summary>
-        /// The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+        /// The configuration of emr-cluster service component metadata storage. If meta store type is ’`UserRds`’, this should be specified. See `MetaStoreConf` below.
         /// </summary>
         [Input("metaStoreConf")]
         public Input<Inputs.ClusterMetaStoreConfArgs>? MetaStoreConf { get; set; }
 
         /// <summary>
-        /// The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+        /// The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`UserRds`’ . Valid values: `Local`, `UserRds`, `Dlf`.
         /// </summary>
         [Input("metaStoreType")]
         public Input<string>? MetaStoreType { get; set; }
 
         /// <summary>
-        /// The configurations of emr-cluster service modification after cluster created.
+        /// The configurations of emr-cluster service modification after cluster created. See `ModifyClusterServiceConfig` below.
         /// </summary>
         [Input("modifyClusterServiceConfig")]
         public Input<Inputs.ClusterModifyClusterServiceConfigArgs>? ModifyClusterServiceConfig { get; set; }
@@ -991,7 +992,7 @@ namespace Pulumi.AliCloud.Emr
         }
 
         /// <summary>
-        /// If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+        /// If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -1068,7 +1069,7 @@ namespace Pulumi.AliCloud.Emr
         private InputList<Inputs.ClusterBootstrapActionGetArgs>? _bootstrapActions;
 
         /// <summary>
-        /// Boot action parameters.
+        /// Boot action parameters. See `BootstrapAction` below.
         /// </summary>
         public InputList<Inputs.ClusterBootstrapActionGetArgs> BootstrapActions
         {
@@ -1077,13 +1078,13 @@ namespace Pulumi.AliCloud.Emr
         }
 
         /// <summary>
-        /// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+        /// Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
-        /// EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported 'GATEWAY' available in 1.61.0+.
+        /// EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
         /// </summary>
         [Input("clusterType")]
         public Input<string>? ClusterType { get; set; }
@@ -1092,7 +1093,7 @@ namespace Pulumi.AliCloud.Emr
         private InputList<Inputs.ClusterConfigGetArgs>? _configs;
 
         /// <summary>
-        /// The custom configurations of emr-cluster service.
+        /// The custom configurations of emr-cluster service. See `Configs` below.
         /// </summary>
         public InputList<Inputs.ClusterConfigGetArgs> Configs
         {
@@ -1101,7 +1102,7 @@ namespace Pulumi.AliCloud.Emr
         }
 
         /// <summary>
-        /// Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+        /// Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
         /// </summary>
         [Input("depositType")]
         public Input<string>? DepositType { get; set; }
@@ -1119,7 +1120,7 @@ namespace Pulumi.AliCloud.Emr
         public Input<string>? EmrVer { get; set; }
 
         /// <summary>
-        /// High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+        /// High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `False`.
         /// </summary>
         [Input("highAvailabilityEnable")]
         public Input<bool>? HighAvailabilityEnable { get; set; }
@@ -1128,7 +1129,7 @@ namespace Pulumi.AliCloud.Emr
         private InputList<Inputs.ClusterHostGroupGetArgs>? _hostGroups;
 
         /// <summary>
-        /// Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+        /// Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `HostGroup` below.
         /// </summary>
         public InputList<Inputs.ClusterHostGroupGetArgs> HostGroups
         {
@@ -1155,19 +1156,19 @@ namespace Pulumi.AliCloud.Emr
         public Input<string>? MasterPwd { get; set; }
 
         /// <summary>
-        /// The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+        /// The configuration of emr-cluster service component metadata storage. If meta store type is ’`UserRds`’, this should be specified. See `MetaStoreConf` below.
         /// </summary>
         [Input("metaStoreConf")]
         public Input<Inputs.ClusterMetaStoreConfGetArgs>? MetaStoreConf { get; set; }
 
         /// <summary>
-        /// The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+        /// The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`UserRds`’ . Valid values: `Local`, `UserRds`, `Dlf`.
         /// </summary>
         [Input("metaStoreType")]
         public Input<string>? MetaStoreType { get; set; }
 
         /// <summary>
-        /// The configurations of emr-cluster service modification after cluster created.
+        /// The configurations of emr-cluster service modification after cluster created. See `ModifyClusterServiceConfig` below.
         /// </summary>
         [Input("modifyClusterServiceConfig")]
         public Input<Inputs.ClusterModifyClusterServiceConfigGetArgs>? ModifyClusterServiceConfig { get; set; }
@@ -1191,7 +1192,7 @@ namespace Pulumi.AliCloud.Emr
         }
 
         /// <summary>
-        /// If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+        /// If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }

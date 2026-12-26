@@ -112,7 +112,7 @@ export class Etl extends pulumi.CustomResource {
      */
     declare public readonly configuration: pulumi.Output<outputs.sls.EtlConfiguration>;
     /**
-     * The time when the task was created.
+     * (Int) The time when the task was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -136,7 +136,7 @@ export class Etl extends pulumi.CustomResource {
      */
     declare public readonly project: pulumi.Output<string>;
     /**
-     * Task status.
+     * (String) Task status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -196,7 +196,7 @@ export interface EtlState {
      */
     configuration?: pulumi.Input<inputs.sls.EtlConfiguration | undefined>;
     /**
-     * The time when the task was created.
+     * (Int) The time when the task was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -220,7 +220,7 @@ export interface EtlState {
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * Task status.
+     * (String) Task status.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -42,7 +42,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of ClassicLink function. Field &#39;classic_link_enabled&#39; has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+     * The status of ClassicLink function. Field `classicLinkEnabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
      * 
      * @deprecated Field &#39;classic_link_enabled&#39; has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.
      * 
@@ -52,7 +52,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Boolean> classicLinkEnabled;
 
     /**
-     * @return The status of ClassicLink function. Field &#39;classic_link_enabled&#39; has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+     * @return The status of ClassicLink function. Field `classicLinkEnabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
      * 
      * @deprecated Field &#39;classic_link_enabled&#39; has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.
      * 
@@ -63,14 +63,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the VPC.
+     * (String) The creation time of the VPC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the VPC.
+     * @return (String) The creation time of the VPC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -277,7 +277,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.119.0. New field &#39;vpc_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.119.0. New field `vpcName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.119.0. New field &#39;vpc_name&#39; instead.
      * 
@@ -287,7 +287,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.119.0. New field &#39;vpc_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.119.0. New field `vpcName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.119.0. New field &#39;vpc_name&#39; instead.
      * 
@@ -298,14 +298,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the region where the VPC is located.
+     * (String) The ID of the region where the VPC is located.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region where the VPC is located.
+     * @return (String) The ID of the region where the VPC is located.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -332,14 +332,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the system route table.
+     * (String) The ID of the system route table.
      * 
      */
     @Import(name="routeTableId")
     private @Nullable Output<String> routeTableId;
 
     /**
-     * @return The ID of the system route table.
+     * @return (String) The ID of the system route table.
      * 
      */
     public Optional<Output<String>> routeTableId() {
@@ -347,14 +347,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the VRouter.
+     * (String) The ID of the VRouter.
      * 
      */
     @Import(name="routerId")
     private @Nullable Output<String> routerId;
 
     /**
-     * @return The ID of the VRouter.
+     * @return (String) The ID of the VRouter.
      * 
      */
     public Optional<Output<String>> routerId() {
@@ -362,7 +362,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;router_table_id&#39; has been deprecated from provider version 1.227.1. New field &#39;route_table_id&#39; instead.
+     * . Field `routerTableId` has been deprecated from provider version 1.227.1. New field `routeTableId` instead.
      * 
      * @deprecated Field &#39;router_table_id&#39; has been deprecated since provider version 1.221.0. New field &#39;route_table_id&#39; instead.
      * 
@@ -372,7 +372,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> routerTableId;
 
     /**
-     * @return . Field &#39;router_table_id&#39; has been deprecated from provider version 1.227.1. New field &#39;route_table_id&#39; instead.
+     * @return . Field `routerTableId` has been deprecated from provider version 1.227.1. New field `routeTableId` instead.
      * 
      * @deprecated Field &#39;router_table_id&#39; has been deprecated since provider version 1.221.0. New field &#39;route_table_id&#39; instead.
      * 
@@ -383,7 +383,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+     * Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      * 
      * @deprecated Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0. Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      * 
@@ -393,7 +393,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> secondaryCidrBlocks;
 
     /**
-     * @return Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+     * @return Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      * 
      * @deprecated Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0. Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      * 
@@ -404,7 +404,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field &#39;secondary_cidr_mask&#39; has been deprecated from provider version 1.248.0. New resource &#39;alicloud_vpc_ipv4_cidr_block&#39; instead.
+     * Field `secondaryCidrMask` has been deprecated from provider version 1.248.0. New resource `alicloud.vpc.Ipv4CidrBlock` instead.
      * 
      * @deprecated Field &#39;secondary_cidr_mask&#39; has been deprecated from provider version 1.248.0. Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      * 
@@ -414,7 +414,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> secondaryCidrMask;
 
     /**
-     * @return Field &#39;secondary_cidr_mask&#39; has been deprecated from provider version 1.248.0. New resource &#39;alicloud_vpc_ipv4_cidr_block&#39; instead.
+     * @return Field `secondaryCidrMask` has been deprecated from provider version 1.248.0. New resource `alicloud.vpc.Ipv4CidrBlock` instead.
      * 
      * @deprecated Field &#39;secondary_cidr_mask&#39; has been deprecated from provider version 1.248.0. Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
      * 
@@ -425,14 +425,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+     * (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+     * @return (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
      * 
      */
     public Optional<Output<String>> status() {
@@ -460,6 +460,8 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
      * The name of the route table.
      * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
      * 
+     * &gt; **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
+     * 
      */
     @Import(name="systemRouteTableName")
     private @Nullable Output<String> systemRouteTableName;
@@ -467,6 +469,8 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The name of the route table.
      * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+     * 
+     * &gt; **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
      * 
      */
     public Optional<Output<String>> systemRouteTableName() {
@@ -619,7 +623,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param classicLinkEnabled The status of ClassicLink function. Field &#39;classic_link_enabled&#39; has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+         * @param classicLinkEnabled The status of ClassicLink function. Field `classicLinkEnabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
          * 
          * @return builder
          * 
@@ -633,7 +637,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param classicLinkEnabled The status of ClassicLink function. Field &#39;classic_link_enabled&#39; has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
+         * @param classicLinkEnabled The status of ClassicLink function. Field `classicLinkEnabled` has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
          * 
          * @return builder
          * 
@@ -646,7 +650,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the VPC.
+         * @param createTime (String) The creation time of the VPC.
          * 
          * @return builder
          * 
@@ -657,7 +661,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the VPC.
+         * @param createTime (String) The creation time of the VPC.
          * 
          * @return builder
          * 
@@ -942,7 +946,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.119.0. New field &#39;vpc_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.119.0. New field `vpcName` instead.
          * 
          * @return builder
          * 
@@ -956,7 +960,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.119.0. New field &#39;vpc_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.119.0. New field `vpcName` instead.
          * 
          * @return builder
          * 
@@ -969,7 +973,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region where the VPC is located.
+         * @param regionId (String) The ID of the region where the VPC is located.
          * 
          * @return builder
          * 
@@ -980,7 +984,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The ID of the region where the VPC is located.
+         * @param regionId (String) The ID of the region where the VPC is located.
          * 
          * @return builder
          * 
@@ -1015,7 +1019,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeTableId The ID of the system route table.
+         * @param routeTableId (String) The ID of the system route table.
          * 
          * @return builder
          * 
@@ -1026,7 +1030,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeTableId The ID of the system route table.
+         * @param routeTableId (String) The ID of the system route table.
          * 
          * @return builder
          * 
@@ -1036,7 +1040,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routerId The ID of the VRouter.
+         * @param routerId (String) The ID of the VRouter.
          * 
          * @return builder
          * 
@@ -1047,7 +1051,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routerId The ID of the VRouter.
+         * @param routerId (String) The ID of the VRouter.
          * 
          * @return builder
          * 
@@ -1057,7 +1061,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routerTableId . Field &#39;router_table_id&#39; has been deprecated from provider version 1.227.1. New field &#39;route_table_id&#39; instead.
+         * @param routerTableId . Field `routerTableId` has been deprecated from provider version 1.227.1. New field `routeTableId` instead.
          * 
          * @return builder
          * 
@@ -1071,7 +1075,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routerTableId . Field &#39;router_table_id&#39; has been deprecated from provider version 1.227.1. New field &#39;route_table_id&#39; instead.
+         * @param routerTableId . Field `routerTableId` has been deprecated from provider version 1.227.1. New field `routeTableId` instead.
          * 
          * @return builder
          * 
@@ -1084,7 +1088,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryCidrBlocks Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+         * @param secondaryCidrBlocks Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
          * 
          * @return builder
          * 
@@ -1098,7 +1102,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryCidrBlocks Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+         * @param secondaryCidrBlocks Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
          * 
          * @return builder
          * 
@@ -1111,7 +1115,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryCidrBlocks Field &#39;secondary_cidr_blocks&#39; has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_vpc_ipv4_cidr_block&#39;. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
+         * @param secondaryCidrBlocks Field `secondaryCidrBlocks` has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource `alicloud.vpc.Ipv4CidrBlock`. `secondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
          * 
          * @return builder
          * 
@@ -1124,7 +1128,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryCidrMask Field &#39;secondary_cidr_mask&#39; has been deprecated from provider version 1.248.0. New resource &#39;alicloud_vpc_ipv4_cidr_block&#39; instead.
+         * @param secondaryCidrMask Field `secondaryCidrMask` has been deprecated from provider version 1.248.0. New resource `alicloud.vpc.Ipv4CidrBlock` instead.
          * 
          * @return builder
          * 
@@ -1138,7 +1142,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryCidrMask Field &#39;secondary_cidr_mask&#39; has been deprecated from provider version 1.248.0. New resource &#39;alicloud_vpc_ipv4_cidr_block&#39; instead.
+         * @param secondaryCidrMask Field `secondaryCidrMask` has been deprecated from provider version 1.248.0. New resource `alicloud.vpc.Ipv4CidrBlock` instead.
          * 
          * @return builder
          * 
@@ -1151,7 +1155,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+         * @param status (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
          * 
          * @return builder
          * 
@@ -1162,7 +1166,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
+         * @param status (String) The status of the VPC.   `Pending`: The VPC is being configured. `Available`: The VPC is available.
          * 
          * @return builder
          * 
@@ -1198,6 +1202,8 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
          * @param systemRouteTableName The name of the route table.
          * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
          * 
+         * &gt; **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
+         * 
          * @return builder
          * 
          */
@@ -1209,6 +1215,8 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param systemRouteTableName The name of the route table.
          * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
+         * 
+         * &gt; **NOTE:** Because these fields are `Computed`, removing them from your configuration does not clear the remote route table description or name. Terraform simply accepts the existing service value, preventing a persistent diff when the attribute is omitted from HCL.
          * 
          * @return builder
          * 

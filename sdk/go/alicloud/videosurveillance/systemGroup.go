@@ -14,9 +14,9 @@ import (
 
 // Provides a Video Surveillance System Group resource.
 //
-// For information about Video Surveillance System Group and how to use it, see [What is Group](https://help.aliyun.com/product/108765.html).
+// For information about Video Surveillance System Group and how to use it, see [What is Group](https://www.alibabacloud.com/help/product/108765.html).
 //
-// > **NOTE:** Available in v1.135.0+.
+// > **NOTE:** Available since v1.135.0.
 //
 // ## Example Usage
 //
@@ -64,15 +64,15 @@ type SystemGroup struct {
 
 	// The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
 	Callback pulumi.StringPtrOutput `pulumi:"callback"`
-	// The capture image.
+	// (Int) The capture image.
 	CaptureImage pulumi.IntOutput `pulumi:"captureImage"`
-	// The capture interval.
+	// (Int) The capture interval.
 	CaptureInterval pulumi.IntOutput `pulumi:"captureInterval"`
-	// The capture oss bucket.
+	// (String) The capture oss bucket.
 	CaptureOssBucket pulumi.StringOutput `pulumi:"captureOssBucket"`
-	// The capture oss path.
+	// (String) The capture oss path.
 	CaptureOssPath pulumi.StringOutput `pulumi:"captureOssPath"`
-	// The capture video.
+	// (Int) The capture video.
 	CaptureVideo pulumi.IntOutput `pulumi:"captureVideo"`
 	// The description of Group.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -82,7 +82,7 @@ type SystemGroup struct {
 	GroupName pulumi.StringOutput `pulumi:"groupName"`
 	// The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
 	InProtocol pulumi.StringOutput `pulumi:"inProtocol"`
-	// Whether to enable on-demand streaming. Default value:`false`.
+	// (Bool) Whether to enable on-demand streaming. Default value: `false`.
 	LazyPull pulumi.BoolOutput `pulumi:"lazyPull"`
 	// The playback protocol used by the space, multiple values are separated by commas (,). Valid values: `flv`,`hls`, `rtmp`.
 	OutProtocol pulumi.StringOutput `pulumi:"outProtocol"`
@@ -90,7 +90,7 @@ type SystemGroup struct {
 	PlayDomain pulumi.StringOutput `pulumi:"playDomain"`
 	// The domain name of push streaming used by the group.
 	PushDomain pulumi.StringOutput `pulumi:"pushDomain"`
-	// Whether to open Group. Valid values: `on`,`off`.
+	// (Bool) Whether to open Group. Valid values: `on`,`off`.
 	Status pulumi.BoolOutput `pulumi:"status"`
 }
 
@@ -141,15 +141,15 @@ func GetSystemGroup(ctx *pulumi.Context,
 type systemGroupState struct {
 	// The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
 	Callback *string `pulumi:"callback"`
-	// The capture image.
+	// (Int) The capture image.
 	CaptureImage *int `pulumi:"captureImage"`
-	// The capture interval.
+	// (Int) The capture interval.
 	CaptureInterval *int `pulumi:"captureInterval"`
-	// The capture oss bucket.
+	// (String) The capture oss bucket.
 	CaptureOssBucket *string `pulumi:"captureOssBucket"`
-	// The capture oss path.
+	// (String) The capture oss path.
 	CaptureOssPath *string `pulumi:"captureOssPath"`
-	// The capture video.
+	// (Int) The capture video.
 	CaptureVideo *int `pulumi:"captureVideo"`
 	// The description of Group.
 	Description *string `pulumi:"description"`
@@ -159,7 +159,7 @@ type systemGroupState struct {
 	GroupName *string `pulumi:"groupName"`
 	// The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
 	InProtocol *string `pulumi:"inProtocol"`
-	// Whether to enable on-demand streaming. Default value:`false`.
+	// (Bool) Whether to enable on-demand streaming. Default value: `false`.
 	LazyPull *bool `pulumi:"lazyPull"`
 	// The playback protocol used by the space, multiple values are separated by commas (,). Valid values: `flv`,`hls`, `rtmp`.
 	OutProtocol *string `pulumi:"outProtocol"`
@@ -167,22 +167,22 @@ type systemGroupState struct {
 	PlayDomain *string `pulumi:"playDomain"`
 	// The domain name of push streaming used by the group.
 	PushDomain *string `pulumi:"pushDomain"`
-	// Whether to open Group. Valid values: `on`,`off`.
+	// (Bool) Whether to open Group. Valid values: `on`,`off`.
 	Status *bool `pulumi:"status"`
 }
 
 type SystemGroupState struct {
 	// The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
 	Callback pulumi.StringPtrInput
-	// The capture image.
+	// (Int) The capture image.
 	CaptureImage pulumi.IntPtrInput
-	// The capture interval.
+	// (Int) The capture interval.
 	CaptureInterval pulumi.IntPtrInput
-	// The capture oss bucket.
+	// (String) The capture oss bucket.
 	CaptureOssBucket pulumi.StringPtrInput
-	// The capture oss path.
+	// (String) The capture oss path.
 	CaptureOssPath pulumi.StringPtrInput
-	// The capture video.
+	// (Int) The capture video.
 	CaptureVideo pulumi.IntPtrInput
 	// The description of Group.
 	Description pulumi.StringPtrInput
@@ -192,7 +192,7 @@ type SystemGroupState struct {
 	GroupName pulumi.StringPtrInput
 	// The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
 	InProtocol pulumi.StringPtrInput
-	// Whether to enable on-demand streaming. Default value:`false`.
+	// (Bool) Whether to enable on-demand streaming. Default value: `false`.
 	LazyPull pulumi.BoolPtrInput
 	// The playback protocol used by the space, multiple values are separated by commas (,). Valid values: `flv`,`hls`, `rtmp`.
 	OutProtocol pulumi.StringPtrInput
@@ -200,7 +200,7 @@ type SystemGroupState struct {
 	PlayDomain pulumi.StringPtrInput
 	// The domain name of push streaming used by the group.
 	PushDomain pulumi.StringPtrInput
-	// Whether to open Group. Valid values: `on`,`off`.
+	// (Bool) Whether to open Group. Valid values: `on`,`off`.
 	Status pulumi.BoolPtrInput
 }
 
@@ -345,27 +345,27 @@ func (o SystemGroupOutput) Callback() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.StringPtrOutput { return v.Callback }).(pulumi.StringPtrOutput)
 }
 
-// The capture image.
+// (Int) The capture image.
 func (o SystemGroupOutput) CaptureImage() pulumi.IntOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.IntOutput { return v.CaptureImage }).(pulumi.IntOutput)
 }
 
-// The capture interval.
+// (Int) The capture interval.
 func (o SystemGroupOutput) CaptureInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.IntOutput { return v.CaptureInterval }).(pulumi.IntOutput)
 }
 
-// The capture oss bucket.
+// (String) The capture oss bucket.
 func (o SystemGroupOutput) CaptureOssBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.StringOutput { return v.CaptureOssBucket }).(pulumi.StringOutput)
 }
 
-// The capture oss path.
+// (String) The capture oss path.
 func (o SystemGroupOutput) CaptureOssPath() pulumi.StringOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.StringOutput { return v.CaptureOssPath }).(pulumi.StringOutput)
 }
 
-// The capture video.
+// (Int) The capture video.
 func (o SystemGroupOutput) CaptureVideo() pulumi.IntOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.IntOutput { return v.CaptureVideo }).(pulumi.IntOutput)
 }
@@ -390,7 +390,7 @@ func (o SystemGroupOutput) InProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.StringOutput { return v.InProtocol }).(pulumi.StringOutput)
 }
 
-// Whether to enable on-demand streaming. Default value:`false`.
+// (Bool) Whether to enable on-demand streaming. Default value: `false`.
 func (o SystemGroupOutput) LazyPull() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.BoolOutput { return v.LazyPull }).(pulumi.BoolOutput)
 }
@@ -410,7 +410,7 @@ func (o SystemGroupOutput) PushDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.StringOutput { return v.PushDomain }).(pulumi.StringOutput)
 }
 
-// Whether to open Group. Valid values: `on`,`off`.
+// (Bool) Whether to open Group. Valid values: `on`,`off`.
 func (o SystemGroupOutput) Status() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SystemGroup) pulumi.BoolOutput { return v.Status }).(pulumi.BoolOutput)
 }

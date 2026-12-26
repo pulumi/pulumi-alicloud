@@ -6,7 +6,10 @@ import builtins as _builtins
 from . import _utilities
 import typing
 # Export this package's modules as members:
+from .arn_build import *
+from .arn_parse import *
 from .get_account import *
+from .get_app_streaming_apps import *
 from .get_caller_identity import *
 from .get_file_crc64_checksum import *
 from .get_msc_sub_contact_verification_message import *
@@ -34,6 +37,12 @@ if typing.TYPE_CHECKING:
     actiontrail = __actiontrail
     import pulumi_alicloud.adb as __adb
     adb = __adb
+    import pulumi_alicloud.agentloop as __agentloop
+    agentloop = __agentloop
+    import pulumi_alicloud.agentloopcontextstore as __agentloopcontextstore
+    agentloopcontextstore = __agentloopcontextstore
+    import pulumi_alicloud.agentloopevaluator as __agentloopevaluator
+    agentloopevaluator = __agentloopevaluator
     import pulumi_alicloud.alb as __alb
     alb = __alb
     import pulumi_alicloud.alidnscloudgtm as __alidnscloudgtm
@@ -52,6 +61,10 @@ if typing.TYPE_CHECKING:
     apigateway = __apigateway
     import pulumi_alicloud.arms as __arms
     arms = __arms
+    import pulumi_alicloud.bailian as __bailian
+    bailian = __bailian
+    import pulumi_alicloud.bailianworkspace as __bailianworkspace
+    bailianworkspace = __bailianworkspace
     import pulumi_alicloud.bastionhost as __bastionhost
     bastionhost = __bastionhost
     import pulumi_alicloud.bp as __bp
@@ -130,6 +143,10 @@ if typing.TYPE_CHECKING:
     dfs = __dfs
     import pulumi_alicloud.directmail as __directmail
     directmail = __directmail
+    import pulumi_alicloud.dlfnext as __dlfnext
+    dlfnext = __dlfnext
+    import pulumi_alicloud.dlfnextvpc as __dlfnextvpc
+    dlfnextvpc = __dlfnextvpc
     import pulumi_alicloud.dms as __dms
     dms = __dms
     import pulumi_alicloud.dns as __dns
@@ -196,6 +213,8 @@ if typing.TYPE_CHECKING:
     hbr = __hbr
     import pulumi_alicloud.hologram as __hologram
     hologram = __hologram
+    import pulumi_alicloud.hsm as __hsm
+    hsm = __hsm
     import pulumi_alicloud.imm as __imm
     imm = __imm
     import pulumi_alicloud.imp as __imp
@@ -266,6 +285,8 @@ if typing.TYPE_CHECKING:
     realtimecompute = __realtimecompute
     import pulumi_alicloud.redis as __redis
     redis = __redis
+    import pulumi_alicloud.reserved as __reserved
+    reserved = __reserved
     import pulumi_alicloud.resourcemanager as __resourcemanager
     resourcemanager = __resourcemanager
     import pulumi_alicloud.rocketmq as __rocketmq
@@ -276,6 +297,8 @@ if typing.TYPE_CHECKING:
     sae = __sae
     import pulumi_alicloud.sag as __sag
     sag = __sag
+    import pulumi_alicloud.sandbox as __sandbox
+    sandbox = __sandbox
     import pulumi_alicloud.scdn as __scdn
     scdn = __scdn
     import pulumi_alicloud.schedulerx as __schedulerx
@@ -308,6 +331,8 @@ if typing.TYPE_CHECKING:
     sslcertificatesservicepca = __sslcertificatesservicepca
     import pulumi_alicloud.sslcertificatesservicepcacert as __sslcertificatesservicepcacert
     sslcertificatesservicepcacert = __sslcertificatesservicepcacert
+    import pulumi_alicloud.sslcertificatesservicepcacertificate as __sslcertificatesservicepcacertificate
+    sslcertificatesservicepcacertificate = __sslcertificatesservicepcacertificate
     import pulumi_alicloud.starrocks as __starrocks
     starrocks = __starrocks
     import pulumi_alicloud.tag as __tag
@@ -334,6 +359,9 @@ else:
     ackone = _utilities.lazy_import('pulumi_alicloud.ackone')
     actiontrail = _utilities.lazy_import('pulumi_alicloud.actiontrail')
     adb = _utilities.lazy_import('pulumi_alicloud.adb')
+    agentloop = _utilities.lazy_import('pulumi_alicloud.agentloop')
+    agentloopcontextstore = _utilities.lazy_import('pulumi_alicloud.agentloopcontextstore')
+    agentloopevaluator = _utilities.lazy_import('pulumi_alicloud.agentloopevaluator')
     alb = _utilities.lazy_import('pulumi_alicloud.alb')
     alidnscloudgtm = _utilities.lazy_import('pulumi_alicloud.alidnscloudgtm')
     alidnscloudgtmaddress = _utilities.lazy_import('pulumi_alicloud.alidnscloudgtmaddress')
@@ -343,6 +371,8 @@ else:
     apig = _utilities.lazy_import('pulumi_alicloud.apig')
     apigateway = _utilities.lazy_import('pulumi_alicloud.apigateway')
     arms = _utilities.lazy_import('pulumi_alicloud.arms')
+    bailian = _utilities.lazy_import('pulumi_alicloud.bailian')
+    bailianworkspace = _utilities.lazy_import('pulumi_alicloud.bailianworkspace')
     bastionhost = _utilities.lazy_import('pulumi_alicloud.bastionhost')
     bp = _utilities.lazy_import('pulumi_alicloud.bp')
     brain = _utilities.lazy_import('pulumi_alicloud.brain')
@@ -382,6 +412,8 @@ else:
     dds = _utilities.lazy_import('pulumi_alicloud.dds')
     dfs = _utilities.lazy_import('pulumi_alicloud.dfs')
     directmail = _utilities.lazy_import('pulumi_alicloud.directmail')
+    dlfnext = _utilities.lazy_import('pulumi_alicloud.dlfnext')
+    dlfnextvpc = _utilities.lazy_import('pulumi_alicloud.dlfnextvpc')
     dms = _utilities.lazy_import('pulumi_alicloud.dms')
     dns = _utilities.lazy_import('pulumi_alicloud.dns')
     drds = _utilities.lazy_import('pulumi_alicloud.drds')
@@ -415,6 +447,7 @@ else:
     hbase = _utilities.lazy_import('pulumi_alicloud.hbase')
     hbr = _utilities.lazy_import('pulumi_alicloud.hbr')
     hologram = _utilities.lazy_import('pulumi_alicloud.hologram')
+    hsm = _utilities.lazy_import('pulumi_alicloud.hsm')
     imm = _utilities.lazy_import('pulumi_alicloud.imm')
     imp = _utilities.lazy_import('pulumi_alicloud.imp')
     ims = _utilities.lazy_import('pulumi_alicloud.ims')
@@ -450,11 +483,13 @@ else:
     rds = _utilities.lazy_import('pulumi_alicloud.rds')
     realtimecompute = _utilities.lazy_import('pulumi_alicloud.realtimecompute')
     redis = _utilities.lazy_import('pulumi_alicloud.redis')
+    reserved = _utilities.lazy_import('pulumi_alicloud.reserved')
     resourcemanager = _utilities.lazy_import('pulumi_alicloud.resourcemanager')
     rocketmq = _utilities.lazy_import('pulumi_alicloud.rocketmq')
     ros = _utilities.lazy_import('pulumi_alicloud.ros')
     sae = _utilities.lazy_import('pulumi_alicloud.sae')
     sag = _utilities.lazy_import('pulumi_alicloud.sag')
+    sandbox = _utilities.lazy_import('pulumi_alicloud.sandbox')
     scdn = _utilities.lazy_import('pulumi_alicloud.scdn')
     schedulerx = _utilities.lazy_import('pulumi_alicloud.schedulerx')
     sddp = _utilities.lazy_import('pulumi_alicloud.sddp')
@@ -471,6 +506,7 @@ else:
     sslcertificatesserviceinstance = _utilities.lazy_import('pulumi_alicloud.sslcertificatesserviceinstance')
     sslcertificatesservicepca = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservicepca')
     sslcertificatesservicepcacert = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservicepcacert')
+    sslcertificatesservicepcacertificate = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservicepcacertificate')
     starrocks = _utilities.lazy_import('pulumi_alicloud.starrocks')
     tag = _utilities.lazy_import('pulumi_alicloud.tag')
     threatdetection = _utilities.lazy_import('pulumi_alicloud.threatdetection')
@@ -608,6 +644,86 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "agentloop/agentSpace",
+  "fqn": "pulumi_alicloud.agentloop",
+  "classes": {
+   "alicloud:agentloop/agentSpace:AgentSpace": "AgentSpace"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloop/dataset",
+  "fqn": "pulumi_alicloud.agentloop",
+  "classes": {
+   "alicloud:agentloop/dataset:Dataset": "Dataset"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloop/endpointConnector",
+  "fqn": "pulumi_alicloud.agentloop",
+  "classes": {
+   "alicloud:agentloop/endpointConnector:EndpointConnector": "EndpointConnector"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloop/evaluationTask",
+  "fqn": "pulumi_alicloud.agentloop",
+  "classes": {
+   "alicloud:agentloop/evaluationTask:EvaluationTask": "EvaluationTask"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloop/optimizeTask",
+  "fqn": "pulumi_alicloud.agentloop",
+  "classes": {
+   "alicloud:agentloop/optimizeTask:OptimizeTask": "OptimizeTask"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloop/pipeline",
+  "fqn": "pulumi_alicloud.agentloop",
+  "classes": {
+   "alicloud:agentloop/pipeline:Pipeline": "Pipeline"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloopcontextstore/agentloopContextStore",
+  "fqn": "pulumi_alicloud.agentloopcontextstore",
+  "classes": {
+   "alicloud:agentloopcontextstore/agentloopContextStore:AgentloopContextStore": "AgentloopContextStore"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloopcontextstore/apiKey",
+  "fqn": "pulumi_alicloud.agentloopcontextstore",
+  "classes": {
+   "alicloud:agentloopcontextstore/apiKey:ApiKey": "ApiKey"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloopevaluator/agentloopEvaluator",
+  "fqn": "pulumi_alicloud.agentloopevaluator",
+  "classes": {
+   "alicloud:agentloopevaluator/agentloopEvaluator:AgentloopEvaluator": "AgentloopEvaluator"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "agentloopevaluator/skill",
+  "fqn": "pulumi_alicloud.agentloopevaluator",
+  "classes": {
+   "alicloud:agentloopevaluator/skill:Skill": "Skill"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "alb/aScript",
   "fqn": "pulumi_alicloud.alb",
   "classes": {
@@ -724,6 +840,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.alb",
   "classes": {
    "alicloud:alb/serverGroup:ServerGroup": "ServerGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "alb/serverGroupAttachment",
+  "fqn": "pulumi_alicloud.alb",
+  "classes": {
+   "alicloud:alb/serverGroupAttachment:ServerGroupAttachment": "ServerGroupAttachment"
   }
  },
  {
@@ -936,6 +1060,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "apig/consumerGroup",
+  "fqn": "pulumi_alicloud.apig",
+  "classes": {
+   "alicloud:apig/consumerGroup:ConsumerGroup": "ConsumerGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "apig/domain",
   "fqn": "pulumi_alicloud.apig",
   "classes": {
@@ -968,10 +1100,26 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "apig/operation",
+  "fqn": "pulumi_alicloud.apig",
+  "classes": {
+   "alicloud:apig/operation:Operation": "Operation"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "apig/plugin",
   "fqn": "pulumi_alicloud.apig",
   "classes": {
    "alicloud:apig/plugin:Plugin": "Plugin"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "apig/pluginAttachment",
+  "fqn": "pulumi_alicloud.apig",
+  "classes": {
+   "alicloud:apig/pluginAttachment:PluginAttachment": "PluginAttachment"
   }
  },
  {
@@ -988,6 +1136,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.apig",
   "classes": {
    "alicloud:apig/policy:Policy": "Policy"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "apig/policyAttachment",
+  "fqn": "pulumi_alicloud.apig",
+  "classes": {
+   "alicloud:apig/policyAttachment:PolicyAttachment": "PolicyAttachment"
   }
  },
  {
@@ -1256,6 +1412,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "arms/notificationPolicy",
+  "fqn": "pulumi_alicloud.arms",
+  "classes": {
+   "alicloud:arms/notificationPolicy:NotificationPolicy": "NotificationPolicy"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "arms/prometheus",
   "fqn": "pulumi_alicloud.arms",
   "classes": {
@@ -1292,6 +1456,46 @@ _utilities.register(
   "fqn": "pulumi_alicloud.arms",
   "classes": {
    "alicloud:arms/syntheticTask:SyntheticTask": "SyntheticTask"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "arms/webhookContact",
+  "fqn": "pulumi_alicloud.arms",
+  "classes": {
+   "alicloud:arms/webhookContact:WebhookContact": "WebhookContact"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "bailian/apiKey",
+  "fqn": "pulumi_alicloud.bailian",
+  "classes": {
+   "alicloud:bailian/apiKey:ApiKey": "ApiKey"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "bailian/modelPermission",
+  "fqn": "pulumi_alicloud.bailian",
+  "classes": {
+   "alicloud:bailian/modelPermission:ModelPermission": "ModelPermission"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "bailianworkspace/bailianWorkspace",
+  "fqn": "pulumi_alicloud.bailianworkspace",
+  "classes": {
+   "alicloud:bailianworkspace/bailianWorkspace:BailianWorkspace": "BailianWorkspace"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "bailianworkspace/member",
+  "fqn": "pulumi_alicloud.bailianworkspace",
+  "classes": {
+   "alicloud:bailianworkspace/member:Member": "Member"
   }
  },
  {
@@ -1436,6 +1640,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.brain",
   "classes": {
    "alicloud:brain/industrialPidProject:IndustrialPidProject": "IndustrialPidProject"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "bss/openApiReportDefinition",
+  "fqn": "pulumi_alicloud.bss",
+  "classes": {
+   "alicloud:bss/openApiReportDefinition:OpenApiReportDefinition": "OpenApiReportDefinition"
   }
  },
  {
@@ -1800,6 +2012,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "cen/transitRouterService",
+  "fqn": "pulumi_alicloud.cen",
+  "classes": {
+   "alicloud:cen/transitRouterService:TransitRouterService": "TransitRouterService"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "cen/transitRouterVbrAttachment",
   "fqn": "pulumi_alicloud.cen",
   "classes": {
@@ -2064,6 +2284,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "cloudfirewall/asset",
+  "fqn": "pulumi_alicloud.cloudfirewall",
+  "classes": {
+   "alicloud:cloudfirewall/asset:Asset": "Asset"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "cloudfirewall/controlPolicy",
   "fqn": "pulumi_alicloud.cloudfirewall",
   "classes": {
@@ -2076,6 +2304,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.cloudfirewall",
   "classes": {
    "alicloud:cloudfirewall/controlPolicyOrder:ControlPolicyOrder": "ControlPolicyOrder"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cloudfirewall/explicitProxyConfig",
+  "fqn": "pulumi_alicloud.cloudfirewall",
+  "classes": {
+   "alicloud:cloudfirewall/explicitProxyConfig:ExplicitProxyConfig": "ExplicitProxyConfig"
   }
  },
  {
@@ -2528,6 +2764,38 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "cms/alertWebhook",
+  "fqn": "pulumi_alicloud.cms",
+  "classes": {
+   "alicloud:cms/alertWebhook:AlertWebhook": "AlertWebhook"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cms/cloudResource",
+  "fqn": "pulumi_alicloud.cms",
+  "classes": {
+   "alicloud:cms/cloudResource:CloudResource": "CloudResource"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cms/contact",
+  "fqn": "pulumi_alicloud.cms",
+  "classes": {
+   "alicloud:cms/contact:Contact": "Contact"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cms/contactGroup",
+  "fqn": "pulumi_alicloud.cms",
+  "classes": {
+   "alicloud:cms/contactGroup:ContactGroup": "ContactGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "cms/dataset",
   "fqn": "pulumi_alicloud.cms",
   "classes": {
@@ -2540,6 +2808,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.cms",
   "classes": {
    "alicloud:cms/dynamicTagGroup:DynamicTagGroup": "DynamicTagGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cms/entityStore",
+  "fqn": "pulumi_alicloud.cms",
+  "classes": {
+   "alicloud:cms/entityStore:EntityStore": "EntityStore"
   }
  },
  {
@@ -2588,6 +2864,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.cms",
   "classes": {
    "alicloud:cms/integrationPolicy:IntegrationPolicy": "IntegrationPolicy"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cms/maintainWindow",
+  "fqn": "pulumi_alicloud.cms",
+  "classes": {
+   "alicloud:cms/maintainWindow:MaintainWindow": "MaintainWindow"
   }
  },
  {
@@ -2660,6 +2944,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.cms",
   "classes": {
    "alicloud:cms/slsGroup:SlsGroup": "SlsGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cms/subscription",
+  "fqn": "pulumi_alicloud.cms",
+  "classes": {
+   "alicloud:cms/subscription:Subscription": "Subscription"
   }
  },
  {
@@ -2804,6 +3096,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.cr",
   "classes": {
    "alicloud:cr/vpcEndpointLinkedVpc:VpcEndpointLinkedVpc": "VpcEndpointLinkedVpc"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "cs/autoRepairPolicy",
+  "fqn": "pulumi_alicloud.cs",
+  "classes": {
+   "alicloud:cs/autoRepairPolicy:AutoRepairPolicy": "AutoRepairPolicy"
   }
  },
  {
@@ -3288,6 +3588,22 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "directmail/configSet",
+  "fqn": "pulumi_alicloud.directmail",
+  "classes": {
+   "alicloud:directmail/configSet:ConfigSet": "ConfigSet"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "directmail/dedicatedIpPool",
+  "fqn": "pulumi_alicloud.directmail",
+  "classes": {
+   "alicloud:directmail/dedicatedIpPool:DedicatedIpPool": "DedicatedIpPool"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "directmail/domain",
   "fqn": "pulumi_alicloud.directmail",
   "classes": {
@@ -3316,6 +3632,30 @@ _utilities.register(
   "fqn": "pulumi_alicloud.directmail",
   "classes": {
    "alicloud:directmail/tag:Tag": "Tag"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "dlfnext/catalog",
+  "fqn": "pulumi_alicloud.dlfnext",
+  "classes": {
+   "alicloud:dlfnext/catalog:Catalog": "Catalog"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "dlfnext/permission",
+  "fqn": "pulumi_alicloud.dlfnext",
+  "classes": {
+   "alicloud:dlfnext/permission:Permission": "Permission"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "dlfnextvpc/config",
+  "fqn": "pulumi_alicloud.dlfnextvpc",
+  "classes": {
+   "alicloud:dlfnextvpc/config:Config": "Config"
   }
  },
  {
@@ -3544,10 +3884,26 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "dts/checkJob",
+  "fqn": "pulumi_alicloud.dts",
+  "classes": {
+   "alicloud:dts/checkJob:CheckJob": "CheckJob"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "dts/consumerChannel",
   "fqn": "pulumi_alicloud.dts",
   "classes": {
    "alicloud:dts/consumerChannel:ConsumerChannel": "ConsumerChannel"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "dts/gadInstance",
+  "fqn": "pulumi_alicloud.dts",
+  "classes": {
+   "alicloud:dts/gadInstance:GadInstance": "GadInstance"
   }
  },
  {
@@ -3628,6 +3984,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.ebs",
   "classes": {
    "alicloud:ebs/dedicatedBlockStorageCluster:DedicatedBlockStorageCluster": "DedicatedBlockStorageCluster"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "ebs/diskPool",
+  "fqn": "pulumi_alicloud.ebs",
+  "classes": {
+   "alicloud:ebs/diskPool:DiskPool": "DiskPool"
   }
  },
  {
@@ -3796,6 +4160,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.ecs",
   "classes": {
    "alicloud:ecs/dedicatedHost:DedicatedHost": "DedicatedHost"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "ecs/diagnosticReport",
+  "fqn": "pulumi_alicloud.ecs",
+  "classes": {
+   "alicloud:ecs/diagnosticReport:DiagnosticReport": "DiagnosticReport"
   }
  },
  {
@@ -4112,6 +4484,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "ecs/planMaintenanceWindow",
+  "fqn": "pulumi_alicloud.ecs",
+  "classes": {
+   "alicloud:ecs/planMaintenanceWindow:PlanMaintenanceWindow": "PlanMaintenanceWindow"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "ecs/ramRoleAttachment",
   "fqn": "pulumi_alicloud.ecs",
   "classes": {
@@ -4148,6 +4528,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.ecs",
   "classes": {
    "alicloud:ecs/snapshot:Snapshot": "Snapshot"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "ecs/snapshotLock",
+  "fqn": "pulumi_alicloud.ecs",
+  "classes": {
+   "alicloud:ecs/snapshotLock:SnapshotLock": "SnapshotLock"
   }
  },
  {
@@ -4552,6 +4940,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "emr/serverlessSparkWorkspace",
+  "fqn": "pulumi_alicloud.emr",
+  "classes": {
+   "alicloud:emr/serverlessSparkWorkspace:ServerlessSparkWorkspace": "ServerlessSparkWorkspace"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "emrv2/cluster",
   "fqn": "pulumi_alicloud.emrv2",
   "classes": {
@@ -4780,6 +5176,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.esa",
   "classes": {
    "alicloud:esa/edgeContainerAppRecord:EdgeContainerAppRecord": "EdgeContainerAppRecord"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "esa/errorPagesRedirectRule",
+  "fqn": "pulumi_alicloud.esa",
+  "classes": {
+   "alicloud:esa/errorPagesRedirectRule:ErrorPagesRedirectRule": "ErrorPagesRedirectRule"
   }
  },
  {
@@ -5028,6 +5432,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.esa",
   "classes": {
    "alicloud:esa/siteDeliveryTask:SiteDeliveryTask": "SiteDeliveryTask"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "esa/siteEnvironment",
+  "fqn": "pulumi_alicloud.esa",
+  "classes": {
+   "alicloud:esa/siteEnvironment:SiteEnvironment": "SiteEnvironment"
   }
  },
  {
@@ -5348,6 +5760,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.expressconnect",
   "classes": {
    "alicloud:expressconnect/routerInterface:RouterInterface": "RouterInterface"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "expressconnect/routerRouteMapAssociation",
+  "fqn": "pulumi_alicloud.expressconnect",
+  "classes": {
+   "alicloud:expressconnect/routerRouteMapAssociation:RouterRouteMapAssociation": "RouterRouteMapAssociation"
   }
  },
  {
@@ -5792,6 +6212,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "ga/resourceAttachment",
+  "fqn": "pulumi_alicloud.ga",
+  "classes": {
+   "alicloud:ga/resourceAttachment:ResourceAttachment": "ResourceAttachment"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "governance/account",
   "fqn": "pulumi_alicloud.governance",
   "classes": {
@@ -5804,6 +6232,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.governance",
   "classes": {
    "alicloud:governance/baseline:Baseline": "Baseline"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "governance/serviceActivation",
+  "fqn": "pulumi_alicloud.governance",
+  "classes": {
+   "alicloud:governance/serviceActivation:ServiceActivation": "ServiceActivation"
   }
  },
  {
@@ -6128,6 +6564,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "hsm/cluster",
+  "fqn": "pulumi_alicloud.hsm",
+  "classes": {
+   "alicloud:hsm/cluster:Cluster": "Cluster"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "imm/project",
   "fqn": "pulumi_alicloud.imm",
   "classes": {
@@ -6144,10 +6588,26 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "ims/externalApplication",
+  "fqn": "pulumi_alicloud.ims",
+  "classes": {
+   "alicloud:ims/externalApplication:ExternalApplication": "ExternalApplication"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "ims/oidcProvider",
   "fqn": "pulumi_alicloud.ims",
   "classes": {
    "alicloud:ims/oidcProvider:OidcProvider": "OidcProvider"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "ims/user",
+  "fqn": "pulumi_alicloud.ims",
+  "classes": {
+   "alicloud:ims/user:User": "User"
   }
  },
  {
@@ -6392,6 +6852,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "live/privateLine",
+  "fqn": "pulumi_alicloud.live",
+  "classes": {
+   "alicloud:live/privateLine:PrivateLine": "PrivateLine"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "log/alert",
   "fqn": "pulumi_alicloud.log",
   "classes": {
@@ -6500,6 +6968,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.log",
   "classes": {
    "alicloud:log/resourceRecord:ResourceRecord": "ResourceRecord"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "log/savedSearch",
+  "fqn": "pulumi_alicloud.log",
+  "classes": {
+   "alicloud:log/savedSearch:SavedSearch": "SavedSearch"
   }
  },
  {
@@ -7152,6 +7628,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "oss/accessPointPolicy",
+  "fqn": "pulumi_alicloud.oss",
+  "classes": {
+   "alicloud:oss/accessPointPolicy:AccessPointPolicy": "AccessPointPolicy"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "oss/accountPublicAccessBlock",
   "fqn": "pulumi_alicloud.oss",
   "classes": {
@@ -7456,6 +7940,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "pai/workspaceConfig",
+  "fqn": "pulumi_alicloud.pai",
+  "classes": {
+   "alicloud:pai/workspaceConfig:WorkspaceConfig": "WorkspaceConfig"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "pai/workspaceDataset",
   "fqn": "pulumi_alicloud.pai",
   "classes": {
@@ -7468,6 +7960,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.pai",
   "classes": {
    "alicloud:pai/workspaceDatasetversion:WorkspaceDatasetversion": "WorkspaceDatasetversion"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "pai/workspaceDefaultWorkspace",
+  "fqn": "pulumi_alicloud.pai",
+  "classes": {
+   "alicloud:pai/workspaceDefaultWorkspace:WorkspaceDefaultWorkspace": "WorkspaceDefaultWorkspace"
   }
  },
  {
@@ -7500,6 +8000,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.pai",
   "classes": {
    "alicloud:pai/workspaceModelVersion:WorkspaceModelVersion": "WorkspaceModelVersion"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "pai/workspaceProduct",
+  "fqn": "pulumi_alicloud.pai",
+  "classes": {
+   "alicloud:pai/workspaceProduct:WorkspaceProduct": "WorkspaceProduct"
   }
  },
  {
@@ -7600,6 +8108,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "polardb/crossCloud",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/crossCloud:CrossCloud": "CrossCloud"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "polardb/database",
   "fqn": "pulumi_alicloud.polardb",
   "classes": {
@@ -7648,6 +8164,62 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "polardb/gatewayBudgetPolicy",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/gatewayBudgetPolicy:GatewayBudgetPolicy": "GatewayBudgetPolicy"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/gatewayConsumer",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/gatewayConsumer:GatewayConsumer": "GatewayConsumer"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/gatewayConsumerGroup",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/gatewayConsumerGroup:GatewayConsumerGroup": "GatewayConsumerGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/gatewayCostRule",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/gatewayCostRule:GatewayCostRule": "GatewayCostRule"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/gatewayModelApi",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/gatewayModelApi:GatewayModelApi": "GatewayModelApi"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/gatewayModelService",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/gatewayModelService:GatewayModelService": "GatewayModelService"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/gatewayRateLimitPolicy",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/gatewayRateLimitPolicy:GatewayRateLimitPolicy": "GatewayRateLimitPolicy"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "polardb/globalDatabaseNetwork",
   "fqn": "pulumi_alicloud.polardb",
   "classes": {
@@ -7664,6 +8236,22 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "polardb/knowledgeBase",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/knowledgeBase:KnowledgeBase": "KnowledgeBase"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/networkChannel",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/networkChannel:NetworkChannel": "NetworkChannel"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "polardb/parameterGroup",
   "fqn": "pulumi_alicloud.polardb",
   "classes": {
@@ -7672,10 +8260,34 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "polardb/polarFs",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/polarFs:PolarFs": "PolarFs"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/polarFsEndpoint",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/polarFsEndpoint:PolarFsEndpoint": "PolarFsEndpoint"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "polardb/primaryEndpoint",
   "fqn": "pulumi_alicloud.polardb",
   "classes": {
    "alicloud:polardb/primaryEndpoint:PrimaryEndpoint": "PrimaryEndpoint"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "polardb/search",
+  "fqn": "pulumi_alicloud.polardb",
+  "classes": {
+   "alicloud:polardb/search:Search": "Search"
   }
  },
  {
@@ -7756,6 +8368,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.pvtz",
   "classes": {
    "alicloud:pvtz/endpoint:Endpoint": "Endpoint"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "pvtz/inboundEndpoint",
+  "fqn": "pulumi_alicloud.pvtz",
+  "classes": {
+   "alicloud:pvtz/inboundEndpoint:InboundEndpoint": "InboundEndpoint"
   }
  },
  {
@@ -7880,6 +8500,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "ram/accountAccessKeyPolicy",
+  "fqn": "pulumi_alicloud.ram",
+  "classes": {
+   "alicloud:ram/accountAccessKeyPolicy:AccountAccessKeyPolicy": "AccountAccessKeyPolicy"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "ram/accountAlias",
   "fqn": "pulumi_alicloud.ram",
   "classes": {
@@ -7932,6 +8560,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.ram",
   "classes": {
    "alicloud:ram/loginProfile:LoginProfile": "LoginProfile"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "ram/mfaDevice",
+  "fqn": "pulumi_alicloud.ram",
+  "classes": {
+   "alicloud:ram/mfaDevice:MfaDevice": "MfaDevice"
   }
  },
  {
@@ -8120,6 +8756,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "rds/dbInstanceSecurityGroupRule",
+  "fqn": "pulumi_alicloud.rds",
+  "classes": {
+   "alicloud:rds/dbInstanceSecurityGroupRule:DbInstanceSecurityGroupRule": "DbInstanceSecurityGroupRule"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "rds/dbNode",
   "fqn": "pulumi_alicloud.rds",
   "classes": {
@@ -8148,6 +8792,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.rds",
   "classes": {
    "alicloud:rds/instance:Instance": "Instance"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "rds/postgresExtensions",
+  "fqn": "pulumi_alicloud.rds",
+  "classes": {
+   "alicloud:rds/postgresExtensions:PostgresExtensions": "PostgresExtensions"
   }
  },
  {
@@ -8240,6 +8892,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "realtimecompute/customRole",
+  "fqn": "pulumi_alicloud.realtimecompute",
+  "classes": {
+   "alicloud:realtimecompute/customRole:CustomRole": "CustomRole"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "realtimecompute/deployment",
   "fqn": "pulumi_alicloud.realtimecompute",
   "classes": {
@@ -8288,6 +8948,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "realtimecompute/vvpNamespace",
+  "fqn": "pulumi_alicloud.realtimecompute",
+  "classes": {
+   "alicloud:realtimecompute/vvpNamespace:VvpNamespace": "VvpNamespace"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "redis/backup",
   "fqn": "pulumi_alicloud.redis",
   "classes": {
@@ -8300,6 +8968,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.redis",
   "classes": {
    "alicloud:redis/globalSecurityIpGroup:GlobalSecurityIpGroup": "GlobalSecurityIpGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "redis/tairAiGatewayInstance",
+  "fqn": "pulumi_alicloud.redis",
+  "classes": {
+   "alicloud:redis/tairAiGatewayInstance:TairAiGatewayInstance": "TairAiGatewayInstance"
   }
  },
  {
@@ -8460,6 +9136,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.resourcemanager",
   "classes": {
    "alicloud:resourcemanager/resourceShare:ResourceShare": "ResourceShare"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "resourcemanager/resourceShareAccepter",
+  "fqn": "pulumi_alicloud.resourcemanager",
+  "classes": {
+   "alicloud:resourcemanager/resourceShareAccepter:ResourceShareAccepter": "ResourceShareAccepter"
   }
  },
  {
@@ -8728,6 +9412,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "sae/loadBalancerNlb",
+  "fqn": "pulumi_alicloud.sae",
+  "classes": {
+   "alicloud:sae/loadBalancerNlb:LoadBalancerNlb": "LoadBalancerNlb"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "sae/namespace",
   "fqn": "pulumi_alicloud.sae",
   "classes": {
@@ -8804,6 +9496,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.sag",
   "classes": {
    "alicloud:sag/snatEntry:SnatEntry": "SnatEntry"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "sandbox/team",
+  "fqn": "pulumi_alicloud.sandbox",
+  "classes": {
+   "alicloud:sandbox/team:Team": "Team"
   }
  },
  {
@@ -9088,6 +9788,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "slb/listenerAclAttachment",
+  "fqn": "pulumi_alicloud.slb",
+  "classes": {
+   "alicloud:slb/listenerAclAttachment:ListenerAclAttachment": "ListenerAclAttachment"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "slb/loadBalancer",
   "fqn": "pulumi_alicloud.slb",
   "classes": {
@@ -9160,6 +9868,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "sls/dashboard",
+  "fqn": "pulumi_alicloud.sls",
+  "classes": {
+   "alicloud:sls/dashboard:Dashboard": "Dashboard"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "sls/etl",
   "fqn": "pulumi_alicloud.sls",
   "classes": {
@@ -9172,6 +9888,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.sls",
   "classes": {
    "alicloud:sls/index:Index": "Index"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "sls/ingestProcessor",
+  "fqn": "pulumi_alicloud.sls",
+  "classes": {
+   "alicloud:sls/ingestProcessor:IngestProcessor": "IngestProcessor"
   }
  },
  {
@@ -9220,6 +9944,22 @@ _utilities.register(
   "fqn": "pulumi_alicloud.sls",
   "classes": {
    "alicloud:sls/scheduledSql:ScheduledSql": "ScheduledSql"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "sls/service",
+  "fqn": "pulumi_alicloud.sls",
+  "classes": {
+   "alicloud:sls/service:Service": "Service"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "sls/storeView",
+  "fqn": "pulumi_alicloud.sls",
+  "classes": {
+   "alicloud:sls/storeView:StoreView": "StoreView"
   }
  },
  {
@@ -9344,6 +10084,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "tag/createdBy",
+  "fqn": "pulumi_alicloud.tag",
+  "classes": {
+   "alicloud:tag/createdBy:CreatedBy": "CreatedBy"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "tag/metaTag",
   "fqn": "pulumi_alicloud.tag",
   "classes": {
@@ -9448,10 +10196,50 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "threatdetection/customCheckItem",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/customCheckItem:CustomCheckItem": "CustomCheckItem"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "threatdetection/cycleTask",
   "fqn": "pulumi_alicloud.threatdetection",
   "classes": {
    "alicloud:threatdetection/cycleTask:CycleTask": "CycleTask"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "threatdetection/dataSet",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/dataSet:DataSet": "DataSet"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "threatdetection/dataSetRecord",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/dataSetRecord:DataSetRecord": "DataSetRecord"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "threatdetection/dataStorage",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/dataStorage:DataStorage": "DataStorage"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "threatdetection/detectionRule",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/detectionRule:DetectionRule": "DetectionRule"
   }
  },
  {
@@ -9536,6 +10324,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "threatdetection/normalizationRule",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/normalizationRule:NormalizationRule": "NormalizationRule"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "threatdetection/ossScanConfig",
   "fqn": "pulumi_alicloud.threatdetection",
   "classes": {
@@ -9544,10 +10340,26 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "threatdetection/playbook",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/playbook:Playbook": "Playbook"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "threatdetection/rdDefaultSyncList",
   "fqn": "pulumi_alicloud.threatdetection",
   "classes": {
    "alicloud:threatdetection/rdDefaultSyncList:RdDefaultSyncList": "RdDefaultSyncList"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "threatdetection/responseRule",
+  "fqn": "pulumi_alicloud.threatdetection",
+  "classes": {
+   "alicloud:threatdetection/responseRule:ResponseRule": "ResponseRule"
   }
  },
  {
@@ -9944,6 +10756,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "vpc/prefixListEntry",
+  "fqn": "pulumi_alicloud.vpc",
+  "classes": {
+   "alicloud:vpc/prefixListEntry:PrefixListEntry": "PrefixListEntry"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "vpc/publicIpAddressPool",
   "fqn": "pulumi_alicloud.vpc",
   "classes": {
@@ -10228,6 +11048,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.wafv3",
   "classes": {
    "alicloud:wafv3/defenseResourceGroup:DefenseResourceGroup": "DefenseResourceGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "wafv3/defenseResourceLogStatus",
+  "fqn": "pulumi_alicloud.wafv3",
+  "classes": {
+   "alicloud:wafv3/defenseResourceLogStatus:DefenseResourceLogStatus": "DefenseResourceLogStatus"
   }
  },
  {

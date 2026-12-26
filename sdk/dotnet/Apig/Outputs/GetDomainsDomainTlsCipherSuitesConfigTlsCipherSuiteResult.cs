@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteResult
     {
         /// <summary>
-        /// cipher suite name.
+        /// (String) cipher suite name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// support versions.
+        /// (List) support versions.
         /// </summary>
         public readonly ImmutableArray<string> SupportVersions;
 

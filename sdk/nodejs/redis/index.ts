@@ -15,10 +15,20 @@ export const getGlobalSecurityIpGroups: typeof import("./getGlobalSecurityIpGrou
 export const getGlobalSecurityIpGroupsOutput: typeof import("./getGlobalSecurityIpGroups").getGlobalSecurityIpGroupsOutput = null as any;
 utilities.lazyLoad(exports, ["getGlobalSecurityIpGroups","getGlobalSecurityIpGroupsOutput"], () => require("./getGlobalSecurityIpGroups"));
 
+export { GetTairAiGatewayInstancesArgs, GetTairAiGatewayInstancesResult, GetTairAiGatewayInstancesOutputArgs } from "./getTairAiGatewayInstances";
+export const getTairAiGatewayInstances: typeof import("./getTairAiGatewayInstances").getTairAiGatewayInstances = null as any;
+export const getTairAiGatewayInstancesOutput: typeof import("./getTairAiGatewayInstances").getTairAiGatewayInstancesOutput = null as any;
+utilities.lazyLoad(exports, ["getTairAiGatewayInstances","getTairAiGatewayInstancesOutput"], () => require("./getTairAiGatewayInstances"));
+
 export { GlobalSecurityIpGroupArgs, GlobalSecurityIpGroupState } from "./globalSecurityIpGroup";
 export type GlobalSecurityIpGroup = import("./globalSecurityIpGroup").GlobalSecurityIpGroup;
 export const GlobalSecurityIpGroup: typeof import("./globalSecurityIpGroup").GlobalSecurityIpGroup = null as any;
 utilities.lazyLoad(exports, ["GlobalSecurityIpGroup"], () => require("./globalSecurityIpGroup"));
+
+export { TairAiGatewayInstanceArgs, TairAiGatewayInstanceState } from "./tairAiGatewayInstance";
+export type TairAiGatewayInstance = import("./tairAiGatewayInstance").TairAiGatewayInstance;
+export const TairAiGatewayInstance: typeof import("./tairAiGatewayInstance").TairAiGatewayInstance = null as any;
+utilities.lazyLoad(exports, ["TairAiGatewayInstance"], () => require("./tairAiGatewayInstance"));
 
 export { TairInstanceArgs, TairInstanceState } from "./tairInstance";
 export type TairInstance = import("./tairInstance").TairInstance;
@@ -34,6 +44,8 @@ const _module = {
                 return new Backup(name, <any>undefined, { urn })
             case "alicloud:redis/globalSecurityIpGroup:GlobalSecurityIpGroup":
                 return new GlobalSecurityIpGroup(name, <any>undefined, { urn })
+            case "alicloud:redis/tairAiGatewayInstance:TairAiGatewayInstance":
+                return new TairAiGatewayInstance(name, <any>undefined, { urn })
             case "alicloud:redis/tairInstance:TairInstance":
                 return new TairInstance(name, <any>undefined, { urn })
             default:
@@ -43,4 +55,5 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "redis/backup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "redis/globalSecurityIpGroup", _module)
+pulumi.runtime.registerResourceModule("alicloud", "redis/tairAiGatewayInstance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "redis/tairInstance", _module)

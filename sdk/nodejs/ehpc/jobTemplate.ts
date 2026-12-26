@@ -107,7 +107,7 @@ export class JobTemplate extends pulumi.CustomResource {
      */
     declare public readonly packagePath: pulumi.Output<string | undefined>;
     /**
-     * The Job Priority.
+     * The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
      */
     declare public readonly priority: pulumi.Output<number | undefined>;
     /**
@@ -139,7 +139,7 @@ export class JobTemplate extends pulumi.CustomResource {
      */
     declare public readonly thread: pulumi.Output<number | undefined>;
     /**
-     * The Job of the Environment Variable.
+     * The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
      */
     declare public readonly variables: pulumi.Output<string | undefined>;
 
@@ -241,7 +241,7 @@ export interface JobTemplateState {
      */
     packagePath?: pulumi.Input<string | undefined>;
     /**
-     * The Job Priority.
+     * The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
@@ -273,7 +273,7 @@ export interface JobTemplateState {
      */
     thread?: pulumi.Input<number | undefined>;
     /**
-     * The Job of the Environment Variable.
+     * The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
      */
     variables?: pulumi.Input<string | undefined>;
 }
@@ -315,7 +315,7 @@ export interface JobTemplateArgs {
      */
     packagePath?: pulumi.Input<string | undefined>;
     /**
-     * The Job Priority.
+     * The job priority. Valid values: `0` to `9`. A larger value indicates a higher priority. Default value: `0`.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
@@ -347,7 +347,7 @@ export interface JobTemplateArgs {
      */
     thread?: pulumi.Input<number | undefined>;
     /**
-     * The Job of the Environment Variable.
+     * The environment variables of the job, in JSON array format. The variables can be accessed in the job execution file. Each element is an object with the keys `Name` and `Value`. For example, `[{"Name":"ENV_NAME","Value":"ENV_VALUE"}]`.
      */
     variables?: pulumi.Input<string | undefined>;
 }

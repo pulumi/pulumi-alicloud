@@ -51,7 +51,7 @@ class GetGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetGroupsGroupResult']:
         """
-        A list of api groups. Each element contains the following attributes:
+        A list of api groups.
         """
         return pulumi.get(self, "groups")
 
@@ -67,7 +67,7 @@ class GetGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of api group IDs.
+        (List) A list of api group IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of api group names.
+        (List) A list of api group names.
         """
         return pulumi.get(self, "names")
 
@@ -110,6 +110,8 @@ def get_groups(ids: Optional[Sequence[_builtins.str]] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetGroupsResult:
     """
     This data source provides the api groups of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.19.0+.
 
     ## Example Usage
 
@@ -146,6 +148,8 @@ def get_groups_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGroupsResult]:
     """
     This data source provides the api groups of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.19.0+.
 
     ## Example Usage
 

@@ -17,6 +17,21 @@ public final class SamlProviderArgs extends com.pulumi.resources.ResourceArgs {
     public static final SamlProviderArgs Empty = new SamlProviderArgs();
 
     /**
+     * The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+     * 
+     */
+    @Import(name="authnSignAlgo")
+    private @Nullable Output<String> authnSignAlgo;
+
+    /**
+     * @return The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+     * 
+     */
+    public Optional<Output<String>> authnSignAlgo() {
+        return Optional.ofNullable(this.authnSignAlgo);
+    }
+
+    /**
      * The description.
      * 
      */
@@ -66,6 +81,7 @@ public final class SamlProviderArgs extends com.pulumi.resources.ResourceArgs {
     private SamlProviderArgs() {}
 
     private SamlProviderArgs(SamlProviderArgs $) {
+        this.authnSignAlgo = $.authnSignAlgo;
         this.description = $.description;
         this.encodedsamlMetadataDocument = $.encodedsamlMetadataDocument;
         this.samlProviderName = $.samlProviderName;
@@ -87,6 +103,27 @@ public final class SamlProviderArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder(SamlProviderArgs defaults) {
             $ = new SamlProviderArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param authnSignAlgo The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authnSignAlgo(@Nullable Output<String> authnSignAlgo) {
+            $.authnSignAlgo = authnSignAlgo;
+            return this;
+        }
+
+        /**
+         * @param authnSignAlgo The signature algorithm used by the Alibaba Cloud SP. Valid values: `rsa-sha256`, `rsa-sha1`. Defaults to `rsa-sha1`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authnSignAlgo(String authnSignAlgo) {
+            return authnSignAlgo(Output.of(authnSignAlgo));
         }
 
         /**

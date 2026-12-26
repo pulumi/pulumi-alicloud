@@ -3,7 +3,9 @@
 
 package com.pulumi.alicloud.cr.inputs;
 
+import com.pulumi.alicloud.cr.inputs.RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs;
 import com.pulumi.alicloud.cr.inputs.RegistryEnterpriseInstanceInstanceEndpointDomainArgs;
+import com.pulumi.alicloud.cr.inputs.RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
@@ -17,6 +19,36 @@ import javax.annotation.Nullable;
 public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final RegistryEnterpriseInstanceInstanceEndpointArgs Empty = new RegistryEnterpriseInstanceInstanceEndpointArgs();
+
+    /**
+     * (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+     * 
+     */
+    @Import(name="aclEnable")
+    private @Nullable Output<Boolean> aclEnable;
+
+    /**
+     * @return (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+     * 
+     */
+    public Optional<Output<Boolean>> aclEnable() {
+        return Optional.ofNullable(this.aclEnable);
+    }
+
+    /**
+     * (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+     * 
+     */
+    @Import(name="aclEntries")
+    private @Nullable Output<List<RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs>> aclEntries;
+
+    /**
+     * @return (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+     * 
+     */
+    public Optional<Output<List<RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs>>> aclEntries() {
+        return Optional.ofNullable(this.aclEntries);
+    }
 
     /**
      * Domain List
@@ -34,14 +66,14 @@ public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pu
     }
 
     /**
-     * enable
+     * (Bool) enable
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return enable
+     * @return (Bool) enable
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -49,26 +81,60 @@ public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pu
     }
 
     /**
-     * Network Access Endpoint Type
+     * (String) Network Access Endpoint Type
      * 
      */
     @Import(name="endpointType")
     private @Nullable Output<String> endpointType;
 
     /**
-     * @return Network Access Endpoint Type
+     * @return (String) Network Access Endpoint Type
      * 
      */
     public Optional<Output<String>> endpointType() {
         return Optional.ofNullable(this.endpointType);
     }
 
+    /**
+     * (List, Available since v2.3.0) The VPCs linked to the endpoint.
+     * 
+     */
+    @Import(name="linkedVpcs")
+    private @Nullable Output<List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs>> linkedVpcs;
+
+    /**
+     * @return (List, Available since v2.3.0) The VPCs linked to the endpoint.
+     * 
+     */
+    public Optional<Output<List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs>>> linkedVpcs() {
+        return Optional.ofNullable(this.linkedVpcs);
+    }
+
+    /**
+     * (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+     * 
+     */
+    @Import(name="status")
+    private @Nullable Output<String> status;
+
+    /**
+     * @return (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+     * 
+     */
+    public Optional<Output<String>> status() {
+        return Optional.ofNullable(this.status);
+    }
+
     private RegistryEnterpriseInstanceInstanceEndpointArgs() {}
 
     private RegistryEnterpriseInstanceInstanceEndpointArgs(RegistryEnterpriseInstanceInstanceEndpointArgs $) {
+        this.aclEnable = $.aclEnable;
+        this.aclEntries = $.aclEntries;
         this.domains = $.domains;
         this.enable = $.enable;
         this.endpointType = $.endpointType;
+        this.linkedVpcs = $.linkedVpcs;
+        this.status = $.status;
     }
 
     public static Builder builder() {
@@ -87,6 +153,58 @@ public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pu
 
         public Builder(RegistryEnterpriseInstanceInstanceEndpointArgs defaults) {
             $ = new RegistryEnterpriseInstanceInstanceEndpointArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param aclEnable (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aclEnable(@Nullable Output<Boolean> aclEnable) {
+            $.aclEnable = aclEnable;
+            return this;
+        }
+
+        /**
+         * @param aclEnable (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aclEnable(Boolean aclEnable) {
+            return aclEnable(Output.of(aclEnable));
+        }
+
+        /**
+         * @param aclEntries (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aclEntries(@Nullable Output<List<RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs>> aclEntries) {
+            $.aclEntries = aclEntries;
+            return this;
+        }
+
+        /**
+         * @param aclEntries (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aclEntries(List<RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs> aclEntries) {
+            return aclEntries(Output.of(aclEntries));
+        }
+
+        /**
+         * @param aclEntries (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aclEntries(RegistryEnterpriseInstanceInstanceEndpointAclEntryArgs... aclEntries) {
+            return aclEntries(List.of(aclEntries));
         }
 
         /**
@@ -121,7 +239,7 @@ public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pu
         }
 
         /**
-         * @param enable enable
+         * @param enable (Bool) enable
          * 
          * @return builder
          * 
@@ -132,7 +250,7 @@ public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pu
         }
 
         /**
-         * @param enable enable
+         * @param enable (Bool) enable
          * 
          * @return builder
          * 
@@ -142,7 +260,7 @@ public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pu
         }
 
         /**
-         * @param endpointType Network Access Endpoint Type
+         * @param endpointType (String) Network Access Endpoint Type
          * 
          * @return builder
          * 
@@ -153,13 +271,65 @@ public final class RegistryEnterpriseInstanceInstanceEndpointArgs extends com.pu
         }
 
         /**
-         * @param endpointType Network Access Endpoint Type
+         * @param endpointType (String) Network Access Endpoint Type
          * 
          * @return builder
          * 
          */
         public Builder endpointType(String endpointType) {
             return endpointType(Output.of(endpointType));
+        }
+
+        /**
+         * @param linkedVpcs (List, Available since v2.3.0) The VPCs linked to the endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder linkedVpcs(@Nullable Output<List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs>> linkedVpcs) {
+            $.linkedVpcs = linkedVpcs;
+            return this;
+        }
+
+        /**
+         * @param linkedVpcs (List, Available since v2.3.0) The VPCs linked to the endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder linkedVpcs(List<RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs> linkedVpcs) {
+            return linkedVpcs(Output.of(linkedVpcs));
+        }
+
+        /**
+         * @param linkedVpcs (List, Available since v2.3.0) The VPCs linked to the endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder linkedVpcs(RegistryEnterpriseInstanceInstanceEndpointLinkedVpcArgs... linkedVpcs) {
+            return linkedVpcs(List.of(linkedVpcs));
+        }
+
+        /**
+         * @param status (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder status(@Nullable Output<String> status) {
+            $.status = status;
+            return this;
+        }
+
+        /**
+         * @param status (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder status(String status) {
+            return status(Output.of(status));
         }
 
         public RegistryEnterpriseInstanceInstanceEndpointArgs build() {

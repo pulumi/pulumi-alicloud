@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetBackupPoliciesPolicy {
     /**
-     * @return Data backup days. Valid values: `7` to `730`.
+     * @return (Int) Data backup days. Valid values: `7` to `730`.
      * 
      */
     private Integer backupRetentionPeriod;
@@ -23,29 +23,29 @@ public final class GetBackupPoliciesPolicy {
      */
     private String dbClusterId;
     /**
-     * @return The ID of the Backup Policy.
+     * @return (String) The ID of the Backup Policy.
      * 
      */
     private String id;
     /**
-     * @return DBCluster Backup period.
+     * @return (Set) DBCluster Backup period.
      * 
      */
     private List<String> preferredBackupPeriods;
     /**
-     * @return Backup Time, UTC time.
+     * @return (String) Backup Time, UTC time.
      * 
      */
     private String preferredBackupTime;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
 
     private GetBackupPoliciesPolicy() {}
     /**
-     * @return Data backup days. Valid values: `7` to `730`.
+     * @return (Int) Data backup days. Valid values: `7` to `730`.
      * 
      */
     public Integer backupRetentionPeriod() {
@@ -59,28 +59,28 @@ public final class GetBackupPoliciesPolicy {
         return this.dbClusterId;
     }
     /**
-     * @return The ID of the Backup Policy.
+     * @return (String) The ID of the Backup Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return DBCluster Backup period.
+     * @return (Set) DBCluster Backup period.
      * 
      */
     public List<String> preferredBackupPeriods() {
         return this.preferredBackupPeriods;
     }
     /**
-     * @return Backup Time, UTC time.
+     * @return (String) Backup Time, UTC time.
      * 
      */
     public String preferredBackupTime() {
         return this.preferredBackupTime;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// <summary>
         /// This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.52.0+
+        /// &gt; **NOTE:** Available since v1.52.0.
         /// 
         /// ## Example Usage
         /// 
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// <summary>
         /// This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.52.0+
+        /// &gt; **NOTE:** Available since v1.52.0.
         /// 
         /// ## Example Usage
         /// 
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// <summary>
         /// This data source provides a list of ONS Instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.52.0+
+        /// &gt; **NOTE:** Available since v1.52.0.
         /// 
         /// ## Example Usage
         /// 
@@ -264,25 +264,25 @@ namespace Pulumi.AliCloud.RocketMQ
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance IDs.
+        /// (List) A list of instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of instances. Each element contains the following attributes:
+        /// A list of instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of instance names.
+        /// (List) A list of instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        /// (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
         /// </summary>
         public readonly int? Status;
         /// <summary>
-        /// A map of tags assigned to the Ons instance.
+        /// (Map) A map of tags assigned to the Ons instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

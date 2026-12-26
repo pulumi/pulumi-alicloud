@@ -195,15 +195,15 @@ type GetEnvFeaturesArgs struct {
 
 // A collection of values returned by getEnvFeatures.
 type GetEnvFeaturesResult struct {
-	// The ID of the environment instance.
+	// (String) The ID of the environment instance.
 	EnvironmentId string `pulumi:"environmentId"`
-	// A list of ARMS Env Features. Each element contains the following attributes:
+	// A list of ARMS Env Features.
 	Features []GetEnvFeaturesFeature `pulumi:"features"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of ARMS Env Feature names.
+	// (List) A list of ARMS Env Feature names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -244,12 +244,12 @@ func (o GetEnvFeaturesResultOutput) ToGetEnvFeaturesResultOutputWithContext(ctx 
 	return o
 }
 
-// The ID of the environment instance.
+// (String) The ID of the environment instance.
 func (o GetEnvFeaturesResultOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvFeaturesResult) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// A list of ARMS Env Features. Each element contains the following attributes:
+// A list of ARMS Env Features.
 func (o GetEnvFeaturesResultOutput) Features() GetEnvFeaturesFeatureArrayOutput {
 	return o.ApplyT(func(v GetEnvFeaturesResult) []GetEnvFeaturesFeature { return v.Features }).(GetEnvFeaturesFeatureArrayOutput)
 }
@@ -267,7 +267,7 @@ func (o GetEnvFeaturesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvFeaturesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Env Feature names.
+// (List) A list of ARMS Env Feature names.
 func (o GetEnvFeaturesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvFeaturesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

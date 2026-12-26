@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.235.0.
  *
+ * > **NOTE:** `CreateExpressConnectRouterAssociation` is required before creating this attachment. Keep the association-to-attachment reference shown below so Terraform creates them in that order and destroys this independently managed attachment before the association. Only an association configured with `createAttachment = true` may delete its owned TR-side attachment together with the association; independently managed or unknown-ownership attachments are not automatically deleted.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -103,7 +105,7 @@ export class TransitRouterEcrAttachment extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -115,7 +117,7 @@ export class TransitRouterEcrAttachment extends pulumi.CustomResource {
      */
     declare public readonly ecrOwnerId: pulumi.Output<number | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -186,7 +188,7 @@ export interface TransitRouterEcrAttachmentState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -198,7 +200,7 @@ export interface TransitRouterEcrAttachmentState {
      */
     ecrOwnerId?: pulumi.Input<number | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**

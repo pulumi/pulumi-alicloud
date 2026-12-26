@@ -53,19 +53,19 @@ namespace Pulumi.AliCloud.Cfg
     public partial class ConfigurationRecorder : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether to use the enterprise version configuration audit. Valid values: `True` and `False`. Default value `False`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        /// Whether to use the enterprise version configuration audit. Valid values: `True` and `False`. Default value `False`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
         /// </summary>
         [Output("enterpriseEdition")]
         public Output<bool> EnterpriseEdition { get; private set; } = null!;
 
         /// <summary>
-        /// Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+        /// (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
         /// </summary>
         [Output("organizationEnableStatus")]
         public Output<string> OrganizationEnableStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Enterprise management account.
+        /// (Int) The ID of the Enterprise management account.
         /// </summary>
         [Output("organizationMasterId")]
         public Output<int> OrganizationMasterId { get; private set; } = null!;
@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<ImmutableArray<string>> ResourceTypes { get; private set; } = null!;
 
         /// <summary>
-        /// Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+        /// (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class ConfigurationRecorderArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to use the enterprise version configuration audit. Valid values: `True` and `False`. Default value `False`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        /// Whether to use the enterprise version configuration audit. Valid values: `True` and `False`. Default value `False`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
         /// </summary>
         [Input("enterpriseEdition")]
         public Input<bool>? EnterpriseEdition { get; set; }
@@ -159,19 +159,19 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class ConfigurationRecorderState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to use the enterprise version configuration audit. Valid values: `True` and `False`. Default value `False`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        /// Whether to use the enterprise version configuration audit. Valid values: `True` and `False`. Default value `False`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
         /// </summary>
         [Input("enterpriseEdition")]
         public Input<bool>? EnterpriseEdition { get; set; }
 
         /// <summary>
-        /// Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+        /// (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
         /// </summary>
         [Input("organizationEnableStatus")]
         public Input<string>? OrganizationEnableStatus { get; set; }
 
         /// <summary>
-        /// The ID of the Enterprise management account.
+        /// (Int) The ID of the Enterprise management account.
         /// </summary>
         [Input("organizationMasterId")]
         public Input<int>? OrganizationMasterId { get; set; }
@@ -191,7 +191,7 @@ namespace Pulumi.AliCloud.Cfg
         }
 
         /// <summary>
-        /// Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+        /// (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

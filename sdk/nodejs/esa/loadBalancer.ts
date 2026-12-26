@@ -138,7 +138,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly fallbackPool: pulumi.Output<string>;
     /**
-     * The unique identifier ID of the load balancer.
+     * (String) The unique identifier ID of the load balancer.
      */
     declare public /*out*/ readonly loadBalancerId: pulumi.Output<string>;
     /**
@@ -170,11 +170,11 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The status of the load balancer.
+     * (String) The status of the load balancer.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Load balancing policy.
+     * The load balancing policy. Supported values:
      */
     declare public readonly steeringPolicy: pulumi.Output<string>;
     /**
@@ -284,7 +284,7 @@ export interface LoadBalancerState {
      */
     fallbackPool?: pulumi.Input<string | undefined>;
     /**
-     * The unique identifier ID of the load balancer.
+     * (String) The unique identifier ID of the load balancer.
      */
     loadBalancerId?: pulumi.Input<string | undefined>;
     /**
@@ -316,11 +316,11 @@ export interface LoadBalancerState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the load balancer.
+     * (String) The status of the load balancer.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Load balancing policy.
+     * The load balancing policy. Supported values:
      */
     steeringPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -386,7 +386,7 @@ export interface LoadBalancerArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * Load balancing policy.
+     * The load balancing policy. Supported values:
      */
     steeringPolicy: pulumi.Input<string>;
     /**

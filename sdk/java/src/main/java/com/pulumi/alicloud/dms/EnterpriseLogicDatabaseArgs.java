@@ -48,14 +48,14 @@ public final class EnterpriseLogicDatabaseArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID of the logical Library.
+     * (Optional, String) The ID of the logical Library.
      * 
      */
     @Import(name="logicDatabaseId")
     private @Nullable Output<String> logicDatabaseId;
 
     /**
-     * @return The ID of the logical Library.
+     * @return (Optional, String) The ID of the logical Library.
      * 
      */
     public Optional<Output<String>> logicDatabaseId() {
@@ -141,7 +141,7 @@ public final class EnterpriseLogicDatabaseArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param logicDatabaseId The ID of the logical Library.
+         * @param logicDatabaseId (Optional, String) The ID of the logical Library.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class EnterpriseLogicDatabaseArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param logicDatabaseId The ID of the logical Library.
+         * @param logicDatabaseId (Optional, String) The ID of the logical Library.
          * 
          * @return builder
          * 

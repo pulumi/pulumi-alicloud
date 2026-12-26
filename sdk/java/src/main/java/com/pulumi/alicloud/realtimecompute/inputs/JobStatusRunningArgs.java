@@ -17,14 +17,14 @@ public final class JobStatusRunningArgs extends com.pulumi.resources.ResourceArg
     public static final JobStatusRunningArgs Empty = new JobStatusRunningArgs();
 
     /**
-     * Number of job restarts
+     * (Int) Number of job restarts
      * 
      */
     @Import(name="observedFlinkJobRestarts")
     private @Nullable Output<Integer> observedFlinkJobRestarts;
 
     /**
-     * @return Number of job restarts
+     * @return (Int) Number of job restarts
      * 
      */
     public Optional<Output<Integer>> observedFlinkJobRestarts() {
@@ -32,14 +32,14 @@ public final class JobStatusRunningArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Flink job status
+     * (String) Flink job status
      * 
      */
     @Import(name="observedFlinkJobStatus")
     private @Nullable Output<String> observedFlinkJobStatus;
 
     /**
-     * @return Flink job status
+     * @return (String) Flink job status
      * 
      */
     public Optional<Output<String>> observedFlinkJobStatus() {
@@ -72,7 +72,7 @@ public final class JobStatusRunningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedFlinkJobRestarts Number of job restarts
+         * @param observedFlinkJobRestarts (Int) Number of job restarts
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class JobStatusRunningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedFlinkJobRestarts Number of job restarts
+         * @param observedFlinkJobRestarts (Int) Number of job restarts
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class JobStatusRunningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedFlinkJobStatus Flink job status
+         * @param observedFlinkJobStatus (String) Flink job status
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class JobStatusRunningArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedFlinkJobStatus Flink job status
+         * @param observedFlinkJobStatus (String) Flink job status
          * 
          * @return builder
          * 

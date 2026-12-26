@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Aligreen
         public Output<ImmutableArray<string>> BizTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        /// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
@@ -115,19 +115,19 @@ namespace Pulumi.AliCloud.Aligreen
         public Output<string> Language { get; private set; } = null!;
 
         /// <summary>
-        /// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        /// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
         /// </summary>
         [Output("libType")]
         public Output<string> LibType { get; private set; } = null!;
 
         /// <summary>
-        /// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+        /// The matching method. Valid values: `Fuzzy` (fuzzy match) and `Precise` (exact match).
         /// </summary>
         [Output("matchMode")]
         public Output<string> MatchMode { get; private set; } = null!;
 
         /// <summary>
-        /// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        /// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         /// </summary>
         [Output("resourceType")]
         public Output<string> ResourceType { get; private set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.AliCloud.Aligreen
         }
 
         /// <summary>
-        /// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        /// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -221,19 +221,19 @@ namespace Pulumi.AliCloud.Aligreen
         public Input<string>? Language { get; set; }
 
         /// <summary>
-        /// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        /// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
         /// </summary>
         [Input("libType")]
         public Input<string>? LibType { get; set; }
 
         /// <summary>
-        /// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+        /// The matching method. Valid values: `Fuzzy` (fuzzy match) and `Precise` (exact match).
         /// </summary>
         [Input("matchMode")]
         public Input<string>? MatchMode { get; set; }
 
         /// <summary>
-        /// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        /// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         /// </summary>
         [Input("resourceType", required: true)]
         public Input<string> ResourceType { get; set; } = null!;
@@ -259,7 +259,7 @@ namespace Pulumi.AliCloud.Aligreen
         }
 
         /// <summary>
-        /// The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+        /// The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -289,19 +289,19 @@ namespace Pulumi.AliCloud.Aligreen
         public Input<string>? Language { get; set; }
 
         /// <summary>
-        /// The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+        /// The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
         /// </summary>
         [Input("libType")]
         public Input<string>? LibType { get; set; }
 
         /// <summary>
-        /// The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+        /// The matching method. Valid values: `Fuzzy` (fuzzy match) and `Precise` (exact match).
         /// </summary>
         [Input("matchMode")]
         public Input<string>? MatchMode { get; set; }
 
         /// <summary>
-        /// The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+        /// The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
         /// </summary>
         [Input("resourceType")]
         public Input<string>? ResourceType { get; set; }

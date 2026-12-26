@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Mse
         /// <summary>
         /// This data source provides the Mse Znodes of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.162.0+.
+        /// &gt; **NOTE:** Available since v1.162.0.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Mse
         /// <summary>
         /// This data source provides the Mse Znodes of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.162.0+.
+        /// &gt; **NOTE:** Available since v1.162.0.
         /// 
         /// ## Example Usage
         /// 
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Mse
         /// <summary>
         /// This data source provides the Mse Znodes of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.162.0+.
+        /// &gt; **NOTE:** Available since v1.162.0.
         /// 
         /// ## Example Usage
         /// 
@@ -256,6 +256,9 @@ namespace Pulumi.AliCloud.Mse
     public sealed class GetZnodesResult
     {
         public readonly string? AcceptLanguage;
+        /// <summary>
+        /// (String) The ID of the Cluster.
+        /// </summary>
         public readonly string ClusterId;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -263,9 +266,18 @@ namespace Pulumi.AliCloud.Mse
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Znode names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The Node path.
+        /// </summary>
         public readonly string Path;
+        /// <summary>
+        /// A list of Mse Znodes.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetZnodesZnodeResult> Znodes;
 
         [OutputConstructor]

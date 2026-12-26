@@ -184,14 +184,18 @@ public final class GetAlidnsDomainsArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+     * Search mode. Supported values:
+     * - `LIKE`: Fuzzy search.
+     * - `EXACT`: Exact search.
      * 
      */
     @Import(name="searchMode")
     private @Nullable Output<String> searchMode;
 
     /**
-     * @return Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+     * @return Search mode. Supported values:
+     * - `LIKE`: Fuzzy search.
+     * - `EXACT`: Exact search.
      * 
      */
     public Optional<Output<String>> searchMode() {
@@ -523,7 +527,9 @@ public final class GetAlidnsDomainsArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param searchMode Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+         * @param searchMode Search mode. Supported values:
+         * - `LIKE`: Fuzzy search.
+         * - `EXACT`: Exact search.
          * 
          * @return builder
          * 
@@ -534,7 +540,9 @@ public final class GetAlidnsDomainsArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param searchMode Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+         * @param searchMode Search mode. Supported values:
+         * - `LIKE`: Fuzzy search.
+         * - `EXACT`: Exact search.
          * 
          * @return builder
          * 

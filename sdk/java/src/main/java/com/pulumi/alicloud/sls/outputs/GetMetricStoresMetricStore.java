@@ -13,134 +13,134 @@ import java.util.Objects;
 @CustomType
 public final class GetMetricStoresMetricStore {
     /**
-     * @return Whether to record the IP address of the requester.
+     * @return (Bool) Whether to record the IP address of the requester.
      * 
      */
     private Boolean appendMeta;
     /**
-     * @return Whether automatic shard splitting is enabled.
+     * @return (Bool) Whether automatic shard splitting is enabled.
      * 
      */
     private Boolean autoSplit;
     /**
-     * @return The time when the MetricStore was created.
+     * @return (Int) The time when the MetricStore was created.
      * 
      */
     private Integer createTime;
     /**
-     * @return The data retention period in the hot storage tier, in days.
+     * @return (Int) The data retention period in the hot storage tier, in days.
      * 
      */
     private Integer hotTtl;
     /**
-     * @return The ID of the MetricStore. The value is formatted as `&lt;project_name&gt;:&lt;metric_store_name&gt;`.
+     * @return (String) The ID of the MetricStore. The value is formatted as `&lt;project_name&gt;:&lt;metric_store_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The time when the MetricStore was last modified.
+     * @return (Int) The time when the MetricStore was last modified.
      * 
      */
     private Integer lastModifyTime;
     /**
-     * @return The maximum number of shards to split.
+     * @return (Int) The maximum number of shards to split.
      * 
      */
     private Integer maxSplitShardCount;
     /**
-     * @return The name of the MetricStore.
+     * @return (String) The name of the MetricStore.
      * 
      */
     private String metricStoreName;
     /**
-     * @return The type of the MetricStore.
+     * @return (String) The type of the MetricStore.
      * 
      */
     private String mode;
     /**
-     * @return The number of shards.
+     * @return (Int) The number of shards.
      * 
      */
     private Integer shardCount;
     /**
-     * @return The data retention period in days.
+     * @return (Int) The data retention period in days.
      * 
      */
     private Integer ttl;
 
     private GetMetricStoresMetricStore() {}
     /**
-     * @return Whether to record the IP address of the requester.
+     * @return (Bool) Whether to record the IP address of the requester.
      * 
      */
     public Boolean appendMeta() {
         return this.appendMeta;
     }
     /**
-     * @return Whether automatic shard splitting is enabled.
+     * @return (Bool) Whether automatic shard splitting is enabled.
      * 
      */
     public Boolean autoSplit() {
         return this.autoSplit;
     }
     /**
-     * @return The time when the MetricStore was created.
+     * @return (Int) The time when the MetricStore was created.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The data retention period in the hot storage tier, in days.
+     * @return (Int) The data retention period in the hot storage tier, in days.
      * 
      */
     public Integer hotTtl() {
         return this.hotTtl;
     }
     /**
-     * @return The ID of the MetricStore. The value is formatted as `&lt;project_name&gt;:&lt;metric_store_name&gt;`.
+     * @return (String) The ID of the MetricStore. The value is formatted as `&lt;project_name&gt;:&lt;metric_store_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the MetricStore was last modified.
+     * @return (Int) The time when the MetricStore was last modified.
      * 
      */
     public Integer lastModifyTime() {
         return this.lastModifyTime;
     }
     /**
-     * @return The maximum number of shards to split.
+     * @return (Int) The maximum number of shards to split.
      * 
      */
     public Integer maxSplitShardCount() {
         return this.maxSplitShardCount;
     }
     /**
-     * @return The name of the MetricStore.
+     * @return (String) The name of the MetricStore.
      * 
      */
     public String metricStoreName() {
         return this.metricStoreName;
     }
     /**
-     * @return The type of the MetricStore.
+     * @return (String) The type of the MetricStore.
      * 
      */
     public String mode() {
         return this.mode;
     }
     /**
-     * @return The number of shards.
+     * @return (Int) The number of shards.
      * 
      */
     public Integer shardCount() {
         return this.shardCount;
     }
     /**
-     * @return The data retention period in days.
+     * @return (Int) The data retention period in days.
      * 
      */
     public Integer ttl() {

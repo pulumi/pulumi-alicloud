@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetPeerConnectionsResult
     {
         /// <summary>
-        /// A list of Vpc Peer Connections. Each element contains the following attributes:
+        /// A list of Vpc Peer Connections.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPeerConnectionsConnectionResult> Connections;
         /// <summary>
@@ -233,20 +233,20 @@ namespace Pulumi.AliCloud.Vpc
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of PeerConnection names.
+        /// (List) A list of PeerConnection names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string? PeerConnectionName;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the requester VPC.
+        /// (String) The ID of the requester VPC.
         /// </summary>
         public readonly string? VpcId;
 

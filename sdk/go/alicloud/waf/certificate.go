@@ -16,7 +16,7 @@ import (
 //
 // For information about WAF Certificate and how to use it, see [What is Certificate](https://www.alibabacloud.com/help/doc-detail/28517.htm).
 //
-// > **NOTE:** Available in v1.135.0+.
+// > **NOTE:** Available since v1.135.0+.
 //
 // ## Example Usage
 //
@@ -72,7 +72,9 @@ type Certificate struct {
 
 	// Certificate file content.
 	Certificate pulumi.StringPtrOutput `pulumi:"certificate"`
-	// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+	// The certificate id is automatically generated when you upload your certificate content.
+	//
+	// > **NOTE:** you can also use Certificate ID saved in SSL.
 	CertificateId pulumi.StringOutput `pulumi:"certificateId"`
 	// Certificate file name.
 	CertificateName pulumi.StringOutput `pulumi:"certificateName"`
@@ -122,7 +124,9 @@ func GetCertificate(ctx *pulumi.Context,
 type certificateState struct {
 	// Certificate file content.
 	Certificate *string `pulumi:"certificate"`
-	// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+	// The certificate id is automatically generated when you upload your certificate content.
+	//
+	// > **NOTE:** you can also use Certificate ID saved in SSL.
 	CertificateId *string `pulumi:"certificateId"`
 	// Certificate file name.
 	CertificateName *string `pulumi:"certificateName"`
@@ -137,7 +141,9 @@ type certificateState struct {
 type CertificateState struct {
 	// Certificate file content.
 	Certificate pulumi.StringPtrInput
-	// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+	// The certificate id is automatically generated when you upload your certificate content.
+	//
+	// > **NOTE:** you can also use Certificate ID saved in SSL.
 	CertificateId pulumi.StringPtrInput
 	// Certificate file name.
 	CertificateName pulumi.StringPtrInput
@@ -162,7 +168,9 @@ func CertificateExists(ctx *pulumi.Context,
 type certificateArgs struct {
 	// Certificate file content.
 	Certificate *string `pulumi:"certificate"`
-	// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+	// The certificate id is automatically generated when you upload your certificate content.
+	//
+	// > **NOTE:** you can also use Certificate ID saved in SSL.
 	CertificateId *string `pulumi:"certificateId"`
 	// Certificate file name.
 	CertificateName *string `pulumi:"certificateName"`
@@ -178,7 +186,9 @@ type certificateArgs struct {
 type CertificateArgs struct {
 	// Certificate file content.
 	Certificate pulumi.StringPtrInput
-	// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+	// The certificate id is automatically generated when you upload your certificate content.
+	//
+	// > **NOTE:** you can also use Certificate ID saved in SSL.
 	CertificateId pulumi.StringPtrInput
 	// Certificate file name.
 	CertificateName pulumi.StringPtrInput
@@ -282,7 +292,9 @@ func (o CertificateOutput) Certificate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringPtrOutput { return v.Certificate }).(pulumi.StringPtrOutput)
 }
 
-// The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
+// The certificate id is automatically generated when you upload your certificate content.
+//
+// > **NOTE:** you can also use Certificate ID saved in SSL.
 func (o CertificateOutput) CertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.CertificateId }).(pulumi.StringOutput)
 }

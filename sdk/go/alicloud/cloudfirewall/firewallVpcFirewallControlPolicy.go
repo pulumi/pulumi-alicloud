@@ -20,7 +20,7 @@ import (
 //
 // > **NOTE:** Available since v1.194.0.
 //
-// > **NOTE** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
+// > **NOTE:** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
 //
 //	If you want manged the policy order in parallel **do not** set the `newOrder`, instead use `cloudfirewall.VpcFirewallControlPolicyOrder` manage the policy order.
 //
@@ -103,9 +103,9 @@ type FirewallVpcFirewallControlPolicy struct {
 
 	// The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
 	AclAction pulumi.StringOutput `pulumi:"aclAction"`
-	// Access control over VPC firewalls strategy unique identifier.
+	// (String) Access control over VPC firewalls strategy unique identifier.
 	AclUuid pulumi.StringOutput `pulumi:"aclUuid"`
-	// Policy specifies the application ID.
+	// (String) Policy specifies the application ID.
 	ApplicationId pulumi.StringOutput `pulumi:"applicationId"`
 	// The type of the applications that the access control policy supports. Valid values: `FTP`, `HTTP`, `HTTPS`, `MySQL`, `SMTP`, `SMTPS`, `RDP`, `VNC`, `SSH`, `Redis`, `MQTT`, `MongoDB`, `Memcache`, `SSL`, `ANY`.
 	ApplicationName pulumi.StringPtrOutput `pulumi:"applicationName"`
@@ -113,19 +113,19 @@ type FirewallVpcFirewallControlPolicy struct {
 	//
 	// > **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `["ANY"]`. From version 1.267.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
 	ApplicationNameLists pulumi.StringArrayOutput `pulumi:"applicationNameLists"`
-	// (Available since v1.267.0) The time when the policy was created.
+	// (Int, Available since v1.267.0) The time when the policy was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Access control over VPC firewalls description of the strategy information.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// The destination port in the access control policy.
 	//
-	// ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
 	DestPort pulumi.StringOutput `pulumi:"destPort"`
 	// Access control policy in the access traffic of the destination port address book name.
 	//
-	// ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
 	DestPortGroup pulumi.StringPtrOutput `pulumi:"destPortGroup"`
-	// Port Address Book port list.
+	// (List) Port Address Book port list.
 	DestPortGroupPorts pulumi.StringArrayOutput `pulumi:"destPortGroupPorts"`
 	// The type of the destination port in the access control policy. Valid values: `port`, `group`.
 	DestPortType pulumi.StringOutput `pulumi:"destPortType"`
@@ -134,9 +134,9 @@ type FirewallVpcFirewallControlPolicy struct {
 	// - If `destinationType` is set to `group`, the value of `destination` must be an address book.
 	// - If `destinationType` is set to `domain`, the value of `destination` must be a domain name.
 	Destination pulumi.StringOutput `pulumi:"destination"`
-	// Destination address book defined in the address list.
+	// (List) Destination address book defined in the address list.
 	DestinationGroupCidrs pulumi.StringArrayOutput `pulumi:"destinationGroupCidrs"`
-	// The destination address book type in the access control policy.
+	// (String) The destination address book type in the access control policy.
 	DestinationGroupType pulumi.StringOutput `pulumi:"destinationGroupType"`
 	// The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`.
 	DestinationType pulumi.StringOutput `pulumi:"destinationType"`
@@ -144,7 +144,7 @@ type FirewallVpcFirewallControlPolicy struct {
 	DomainResolveType pulumi.StringOutput `pulumi:"domainResolveType"`
 	// The end time of the policy validity period.
 	EndTime pulumi.IntPtrOutput `pulumi:"endTime"`
-	// Control strategy of hits per second.
+	// (Int) Control strategy of hits per second.
 	HitTimes pulumi.IntOutput `pulumi:"hitTimes"`
 	// The language of the content within the request and response. Valid values: `zh`, `en`.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
@@ -168,9 +168,9 @@ type FirewallVpcFirewallControlPolicy struct {
 	RepeatType pulumi.StringOutput `pulumi:"repeatType"`
 	// Access control over VPC firewalls strategy in the source address.
 	Source pulumi.StringOutput `pulumi:"source"`
-	// SOURCE address of the address list.
+	// (List) SOURCE address of the address list.
 	SourceGroupCidrs pulumi.StringArrayOutput `pulumi:"sourceGroupCidrs"`
-	// The source address type in the access control policy.
+	// (String) The source address type in the access control policy.
 	SourceGroupType pulumi.StringOutput `pulumi:"sourceGroupType"`
 	// The type of the source address in the access control policy. Valid values: `net`, `group`.
 	SourceType pulumi.StringOutput `pulumi:"sourceType"`
@@ -238,9 +238,9 @@ func GetFirewallVpcFirewallControlPolicy(ctx *pulumi.Context,
 type firewallVpcFirewallControlPolicyState struct {
 	// The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
 	AclAction *string `pulumi:"aclAction"`
-	// Access control over VPC firewalls strategy unique identifier.
+	// (String) Access control over VPC firewalls strategy unique identifier.
 	AclUuid *string `pulumi:"aclUuid"`
-	// Policy specifies the application ID.
+	// (String) Policy specifies the application ID.
 	ApplicationId *string `pulumi:"applicationId"`
 	// The type of the applications that the access control policy supports. Valid values: `FTP`, `HTTP`, `HTTPS`, `MySQL`, `SMTP`, `SMTPS`, `RDP`, `VNC`, `SSH`, `Redis`, `MQTT`, `MongoDB`, `Memcache`, `SSL`, `ANY`.
 	ApplicationName *string `pulumi:"applicationName"`
@@ -248,19 +248,19 @@ type firewallVpcFirewallControlPolicyState struct {
 	//
 	// > **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `["ANY"]`. From version 1.267.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
 	ApplicationNameLists []string `pulumi:"applicationNameLists"`
-	// (Available since v1.267.0) The time when the policy was created.
+	// (Int, Available since v1.267.0) The time when the policy was created.
 	CreateTime *int `pulumi:"createTime"`
 	// Access control over VPC firewalls description of the strategy information.
 	Description *string `pulumi:"description"`
 	// The destination port in the access control policy.
 	//
-	// ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
 	DestPort *string `pulumi:"destPort"`
 	// Access control policy in the access traffic of the destination port address book name.
 	//
-	// ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
 	DestPortGroup *string `pulumi:"destPortGroup"`
-	// Port Address Book port list.
+	// (List) Port Address Book port list.
 	DestPortGroupPorts []string `pulumi:"destPortGroupPorts"`
 	// The type of the destination port in the access control policy. Valid values: `port`, `group`.
 	DestPortType *string `pulumi:"destPortType"`
@@ -269,9 +269,9 @@ type firewallVpcFirewallControlPolicyState struct {
 	// - If `destinationType` is set to `group`, the value of `destination` must be an address book.
 	// - If `destinationType` is set to `domain`, the value of `destination` must be a domain name.
 	Destination *string `pulumi:"destination"`
-	// Destination address book defined in the address list.
+	// (List) Destination address book defined in the address list.
 	DestinationGroupCidrs []string `pulumi:"destinationGroupCidrs"`
-	// The destination address book type in the access control policy.
+	// (String) The destination address book type in the access control policy.
 	DestinationGroupType *string `pulumi:"destinationGroupType"`
 	// The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`.
 	DestinationType *string `pulumi:"destinationType"`
@@ -279,7 +279,7 @@ type firewallVpcFirewallControlPolicyState struct {
 	DomainResolveType *string `pulumi:"domainResolveType"`
 	// The end time of the policy validity period.
 	EndTime *int `pulumi:"endTime"`
-	// Control strategy of hits per second.
+	// (Int) Control strategy of hits per second.
 	HitTimes *int `pulumi:"hitTimes"`
 	// The language of the content within the request and response. Valid values: `zh`, `en`.
 	Lang *string `pulumi:"lang"`
@@ -303,9 +303,9 @@ type firewallVpcFirewallControlPolicyState struct {
 	RepeatType *string `pulumi:"repeatType"`
 	// Access control over VPC firewalls strategy in the source address.
 	Source *string `pulumi:"source"`
-	// SOURCE address of the address list.
+	// (List) SOURCE address of the address list.
 	SourceGroupCidrs []string `pulumi:"sourceGroupCidrs"`
-	// The source address type in the access control policy.
+	// (String) The source address type in the access control policy.
 	SourceGroupType *string `pulumi:"sourceGroupType"`
 	// The type of the source address in the access control policy. Valid values: `net`, `group`.
 	SourceType *string `pulumi:"sourceType"`
@@ -320,9 +320,9 @@ type firewallVpcFirewallControlPolicyState struct {
 type FirewallVpcFirewallControlPolicyState struct {
 	// The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
 	AclAction pulumi.StringPtrInput
-	// Access control over VPC firewalls strategy unique identifier.
+	// (String) Access control over VPC firewalls strategy unique identifier.
 	AclUuid pulumi.StringPtrInput
-	// Policy specifies the application ID.
+	// (String) Policy specifies the application ID.
 	ApplicationId pulumi.StringPtrInput
 	// The type of the applications that the access control policy supports. Valid values: `FTP`, `HTTP`, `HTTPS`, `MySQL`, `SMTP`, `SMTPS`, `RDP`, `VNC`, `SSH`, `Redis`, `MQTT`, `MongoDB`, `Memcache`, `SSL`, `ANY`.
 	ApplicationName pulumi.StringPtrInput
@@ -330,19 +330,19 @@ type FirewallVpcFirewallControlPolicyState struct {
 	//
 	// > **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `["ANY"]`. From version 1.267.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
 	ApplicationNameLists pulumi.StringArrayInput
-	// (Available since v1.267.0) The time when the policy was created.
+	// (Int, Available since v1.267.0) The time when the policy was created.
 	CreateTime pulumi.IntPtrInput
 	// Access control over VPC firewalls description of the strategy information.
 	Description pulumi.StringPtrInput
 	// The destination port in the access control policy.
 	//
-	// ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
 	DestPort pulumi.StringPtrInput
 	// Access control policy in the access traffic of the destination port address book name.
 	//
-	// ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
 	DestPortGroup pulumi.StringPtrInput
-	// Port Address Book port list.
+	// (List) Port Address Book port list.
 	DestPortGroupPorts pulumi.StringArrayInput
 	// The type of the destination port in the access control policy. Valid values: `port`, `group`.
 	DestPortType pulumi.StringPtrInput
@@ -351,9 +351,9 @@ type FirewallVpcFirewallControlPolicyState struct {
 	// - If `destinationType` is set to `group`, the value of `destination` must be an address book.
 	// - If `destinationType` is set to `domain`, the value of `destination` must be a domain name.
 	Destination pulumi.StringPtrInput
-	// Destination address book defined in the address list.
+	// (List) Destination address book defined in the address list.
 	DestinationGroupCidrs pulumi.StringArrayInput
-	// The destination address book type in the access control policy.
+	// (String) The destination address book type in the access control policy.
 	DestinationGroupType pulumi.StringPtrInput
 	// The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`.
 	DestinationType pulumi.StringPtrInput
@@ -361,7 +361,7 @@ type FirewallVpcFirewallControlPolicyState struct {
 	DomainResolveType pulumi.StringPtrInput
 	// The end time of the policy validity period.
 	EndTime pulumi.IntPtrInput
-	// Control strategy of hits per second.
+	// (Int) Control strategy of hits per second.
 	HitTimes pulumi.IntPtrInput
 	// The language of the content within the request and response. Valid values: `zh`, `en`.
 	Lang pulumi.StringPtrInput
@@ -385,9 +385,9 @@ type FirewallVpcFirewallControlPolicyState struct {
 	RepeatType pulumi.StringPtrInput
 	// Access control over VPC firewalls strategy in the source address.
 	Source pulumi.StringPtrInput
-	// SOURCE address of the address list.
+	// (List) SOURCE address of the address list.
 	SourceGroupCidrs pulumi.StringArrayInput
-	// The source address type in the access control policy.
+	// (String) The source address type in the access control policy.
 	SourceGroupType pulumi.StringPtrInput
 	// The type of the source address in the access control policy. Valid values: `net`, `group`.
 	SourceType pulumi.StringPtrInput
@@ -422,11 +422,11 @@ type firewallVpcFirewallControlPolicyArgs struct {
 	Description string `pulumi:"description"`
 	// The destination port in the access control policy.
 	//
-	// ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
 	DestPort *string `pulumi:"destPort"`
 	// Access control policy in the access traffic of the destination port address book name.
 	//
-	// ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
 	DestPortGroup *string `pulumi:"destPortGroup"`
 	// The type of the destination port in the access control policy. Valid values: `port`, `group`.
 	DestPortType *string `pulumi:"destPortType"`
@@ -487,11 +487,11 @@ type FirewallVpcFirewallControlPolicyArgs struct {
 	Description pulumi.StringInput
 	// The destination port in the access control policy.
 	//
-	// ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
 	DestPort pulumi.StringPtrInput
 	// Access control policy in the access traffic of the destination port address book name.
 	//
-	// ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+	// > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
 	DestPortGroup pulumi.StringPtrInput
 	// The type of the destination port in the access control policy. Valid values: `port`, `group`.
 	DestPortType pulumi.StringPtrInput
@@ -630,12 +630,12 @@ func (o FirewallVpcFirewallControlPolicyOutput) AclAction() pulumi.StringOutput 
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.AclAction }).(pulumi.StringOutput)
 }
 
-// Access control over VPC firewalls strategy unique identifier.
+// (String) Access control over VPC firewalls strategy unique identifier.
 func (o FirewallVpcFirewallControlPolicyOutput) AclUuid() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.AclUuid }).(pulumi.StringOutput)
 }
 
-// Policy specifies the application ID.
+// (String) Policy specifies the application ID.
 func (o FirewallVpcFirewallControlPolicyOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.ApplicationId }).(pulumi.StringOutput)
 }
@@ -652,7 +652,7 @@ func (o FirewallVpcFirewallControlPolicyOutput) ApplicationNameLists() pulumi.St
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringArrayOutput { return v.ApplicationNameLists }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.267.0) The time when the policy was created.
+// (Int, Available since v1.267.0) The time when the policy was created.
 func (o FirewallVpcFirewallControlPolicyOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -664,19 +664,19 @@ func (o FirewallVpcFirewallControlPolicyOutput) Description() pulumi.StringOutpu
 
 // The destination port in the access control policy.
 //
-// ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+// > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
 func (o FirewallVpcFirewallControlPolicyOutput) DestPort() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.DestPort }).(pulumi.StringOutput)
 }
 
 // Access control policy in the access traffic of the destination port address book name.
 //
-// ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+// > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
 func (o FirewallVpcFirewallControlPolicyOutput) DestPortGroup() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringPtrOutput { return v.DestPortGroup }).(pulumi.StringPtrOutput)
 }
 
-// Port Address Book port list.
+// (List) Port Address Book port list.
 func (o FirewallVpcFirewallControlPolicyOutput) DestPortGroupPorts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringArrayOutput { return v.DestPortGroupPorts }).(pulumi.StringArrayOutput)
 }
@@ -694,12 +694,12 @@ func (o FirewallVpcFirewallControlPolicyOutput) Destination() pulumi.StringOutpu
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.Destination }).(pulumi.StringOutput)
 }
 
-// Destination address book defined in the address list.
+// (List) Destination address book defined in the address list.
 func (o FirewallVpcFirewallControlPolicyOutput) DestinationGroupCidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringArrayOutput { return v.DestinationGroupCidrs }).(pulumi.StringArrayOutput)
 }
 
-// The destination address book type in the access control policy.
+// (String) The destination address book type in the access control policy.
 func (o FirewallVpcFirewallControlPolicyOutput) DestinationGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.DestinationGroupType }).(pulumi.StringOutput)
 }
@@ -719,7 +719,7 @@ func (o FirewallVpcFirewallControlPolicyOutput) EndTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.IntPtrOutput { return v.EndTime }).(pulumi.IntPtrOutput)
 }
 
-// Control strategy of hits per second.
+// (Int) Control strategy of hits per second.
 func (o FirewallVpcFirewallControlPolicyOutput) HitTimes() pulumi.IntOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.IntOutput { return v.HitTimes }).(pulumi.IntOutput)
 }
@@ -776,12 +776,12 @@ func (o FirewallVpcFirewallControlPolicyOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.Source }).(pulumi.StringOutput)
 }
 
-// SOURCE address of the address list.
+// (List) SOURCE address of the address list.
 func (o FirewallVpcFirewallControlPolicyOutput) SourceGroupCidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringArrayOutput { return v.SourceGroupCidrs }).(pulumi.StringArrayOutput)
 }
 
-// The source address type in the access control policy.
+// (String) The source address type in the access control policy.
 func (o FirewallVpcFirewallControlPolicyOutput) SourceGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallVpcFirewallControlPolicy) pulumi.StringOutput { return v.SourceGroupType }).(pulumi.StringOutput)
 }

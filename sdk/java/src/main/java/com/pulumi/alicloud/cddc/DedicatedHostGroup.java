@@ -104,14 +104,14 @@ public class DedicatedHostGroup extends com.pulumi.resources.CustomResource {
         return this.allocationPolicy;
     }
     /**
-     * The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     @Export(name="cpuAllocationRatio", refs={Integer.class}, tree="[0]")
     private Output<Integer> cpuAllocationRatio;
 
     /**
-     * @return The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * @return The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      * 
      */
     public Output<Integer> cpuAllocationRatio() {
@@ -132,28 +132,36 @@ public class DedicatedHostGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dedicatedHostGroupDesc);
     }
     /**
-     * The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+     * The Disk Allocation Ratio of the Dedicated Host Group.
+     * 
+     * &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
      * 
      */
     @Export(name="diskAllocationRatio", refs={Integer.class}, tree="[0]")
     private Output<Integer> diskAllocationRatio;
 
     /**
-     * @return The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+     * @return The Disk Allocation Ratio of the Dedicated Host Group.
+     * 
+     * &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
      * 
      */
     public Output<Integer> diskAllocationRatio() {
         return this.diskAllocationRatio;
     }
     /**
-     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+     * 
+     * &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output<String> engine;
 
     /**
-     * @return Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+     * @return Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+     * 
+     * &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
      * 
      */
     public Output<String> engine() {
@@ -189,7 +197,8 @@ public class DedicatedHostGroup extends com.pulumi.resources.CustomResource {
     }
     /**
      * Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-     * **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
+     * 
+     * &gt; **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
      * 
      */
     @Export(name="openPermission", refs={Boolean.class}, tree="[0]")
@@ -197,7 +206,8 @@ public class DedicatedHostGroup extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-     * **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
+     * 
+     * &gt; **NOTE:** The `openPermission` should be `true` when `engine = &#34;SQLServer&#34;`
      * 
      */
     public Output<Boolean> openPermission() {

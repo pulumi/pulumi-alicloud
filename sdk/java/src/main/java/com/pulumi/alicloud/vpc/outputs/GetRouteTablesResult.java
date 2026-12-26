@@ -22,13 +22,13 @@ public final class GetRouteTablesResult {
      */
     private String id;
     /**
-     * @return (Optional) A list of Route Tables IDs.
+     * @return (Optional, List) A list of Route Tables IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Route Tables names.
+     * @return (List) A list of Route Tables names.
      * 
      */
     private List<String> names;
@@ -36,48 +36,48 @@ public final class GetRouteTablesResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The Id of resource group which route tables belongs.
+     * @return (String) The Id of resource group which route tables belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The route table name.
+     * @return (String) The route table name.
      * 
      */
     private @Nullable String routeTableName;
     /**
-     * @return The type of route table.
+     * @return (String) The type of route table.
      * 
      */
     private @Nullable String routeTableType;
     /**
-     * @return Router Id of the route table.
+     * @return (String) Router Id of the route table.
      * 
      */
     private @Nullable String routerId;
     /**
-     * @return The route type.
+     * @return (String) The route type.
      * 
      */
     private @Nullable String routerType;
     /**
-     * @return The status of route table.
+     * @return (String) The status of route table.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of Route Tables. Each element contains the following attributes:
+     * @return A list of Route Tables.
      * 
      */
     private List<GetRouteTablesTable> tables;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return The VPC ID.
+     * @return (String) The VPC ID.
      * 
      */
     private @Nullable String vpcId;
@@ -91,7 +91,7 @@ public final class GetRouteTablesResult {
         return this.id;
     }
     /**
-     * @return (Optional) A list of Route Tables IDs.
+     * @return (Optional, List) A list of Route Tables IDs.
      * 
      */
     public List<String> ids() {
@@ -101,7 +101,7 @@ public final class GetRouteTablesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Route Tables names.
+     * @return (List) A list of Route Tables names.
      * 
      */
     public List<String> names() {
@@ -117,56 +117,56 @@ public final class GetRouteTablesResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The Id of resource group which route tables belongs.
+     * @return (String) The Id of resource group which route tables belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The route table name.
+     * @return (String) The route table name.
      * 
      */
     public Optional<String> routeTableName() {
         return Optional.ofNullable(this.routeTableName);
     }
     /**
-     * @return The type of route table.
+     * @return (String) The type of route table.
      * 
      */
     public Optional<String> routeTableType() {
         return Optional.ofNullable(this.routeTableType);
     }
     /**
-     * @return Router Id of the route table.
+     * @return (String) Router Id of the route table.
      * 
      */
     public Optional<String> routerId() {
         return Optional.ofNullable(this.routerId);
     }
     /**
-     * @return The route type.
+     * @return (String) The route type.
      * 
      */
     public Optional<String> routerType() {
         return Optional.ofNullable(this.routerType);
     }
     /**
-     * @return The status of route table.
+     * @return (String) The status of route table.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of Route Tables. Each element contains the following attributes:
+     * @return A list of Route Tables.
      * 
      */
     public List<GetRouteTablesTable> tables() {
         return this.tables;
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
@@ -176,7 +176,7 @@ public final class GetRouteTablesResult {
         return this.totalCount;
     }
     /**
-     * @return The VPC ID.
+     * @return (String) The VPC ID.
      * 
      */
     public Optional<String> vpcId() {

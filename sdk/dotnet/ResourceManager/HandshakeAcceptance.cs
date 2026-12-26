@@ -70,13 +70,13 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class HandshakeAcceptance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the invitation was created. The time is displayed in UTC.
+        /// (String) The time when the invitation was created. The time is displayed in UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the invitation expires. The time is displayed in UTC.
+        /// (String) The time when the invitation expires. The time is displayed in UTC.
         /// </summary>
         [Output("expireTime")]
         public Output<string> ExpireTime { get; private set; } = null!;
@@ -88,61 +88,61 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string> HandshakeId { get; private set; } = null!;
 
         /// <summary>
-        /// The real-name verification information of the invited account.
+        /// (String) The real-name verification information of the invited account.
         /// </summary>
         [Output("invitedAccountRealName")]
         public Output<string> InvitedAccountRealName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the management account of the resource directory.
+        /// (String) The ID of the management account of the resource directory.
         /// </summary>
         [Output("masterAccountId")]
         public Output<string> MasterAccountId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the management account of the resource directory.
+        /// (String) The name of the management account of the resource directory.
         /// </summary>
         [Output("masterAccountName")]
         public Output<string> MasterAccountName { get; private set; } = null!;
 
         /// <summary>
-        /// The real-name verification information of the management account.
+        /// (String) The real-name verification information of the management account.
         /// </summary>
         [Output("masterAccountRealName")]
         public Output<string> MasterAccountRealName { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the invitation was modified. The time is displayed in UTC.
+        /// (String) The time when the invitation was modified. The time is displayed in UTC.
         /// </summary>
         [Output("modifyTime")]
         public Output<string> ModifyTime { get; private set; } = null!;
 
         /// <summary>
-        /// The note of the invitation.
+        /// (String) The note of the invitation.
         /// </summary>
         [Output("note")]
         public Output<string> Note { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource directory.
+        /// (String) The ID of the resource directory.
         /// </summary>
         [Output("resourceDirectoryId")]
         public Output<string> ResourceDirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+        /// (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The invited account. The value is an account ID when `TargetType` is `Account`, or a logon email address when `TargetType` is `Email`.
+        /// (String) The invited account. The value is an account ID when `TargetType` is `Account`, or a logon email address when `TargetType` is `Email`.
         /// </summary>
         [Output("targetEntity")]
         public Output<string> TargetEntity { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the invited account. Valid values: `Account` and `Email`.
+        /// (String) The type of the invited account. Valid values: `Account` and `Email`.
         /// </summary>
         [Output("targetType")]
         public Output<string> TargetType { get; private set; } = null!;
@@ -208,13 +208,13 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class HandshakeAcceptanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the invitation was created. The time is displayed in UTC.
+        /// (String) The time when the invitation was created. The time is displayed in UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The time when the invitation expires. The time is displayed in UTC.
+        /// (String) The time when the invitation expires. The time is displayed in UTC.
         /// </summary>
         [Input("expireTime")]
         public Input<string>? ExpireTime { get; set; }
@@ -226,61 +226,61 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? HandshakeId { get; set; }
 
         /// <summary>
-        /// The real-name verification information of the invited account.
+        /// (String) The real-name verification information of the invited account.
         /// </summary>
         [Input("invitedAccountRealName")]
         public Input<string>? InvitedAccountRealName { get; set; }
 
         /// <summary>
-        /// The ID of the management account of the resource directory.
+        /// (String) The ID of the management account of the resource directory.
         /// </summary>
         [Input("masterAccountId")]
         public Input<string>? MasterAccountId { get; set; }
 
         /// <summary>
-        /// The name of the management account of the resource directory.
+        /// (String) The name of the management account of the resource directory.
         /// </summary>
         [Input("masterAccountName")]
         public Input<string>? MasterAccountName { get; set; }
 
         /// <summary>
-        /// The real-name verification information of the management account.
+        /// (String) The real-name verification information of the management account.
         /// </summary>
         [Input("masterAccountRealName")]
         public Input<string>? MasterAccountRealName { get; set; }
 
         /// <summary>
-        /// The time when the invitation was modified. The time is displayed in UTC.
+        /// (String) The time when the invitation was modified. The time is displayed in UTC.
         /// </summary>
         [Input("modifyTime")]
         public Input<string>? ModifyTime { get; set; }
 
         /// <summary>
-        /// The note of the invitation.
+        /// (String) The note of the invitation.
         /// </summary>
         [Input("note")]
         public Input<string>? Note { get; set; }
 
         /// <summary>
-        /// The ID of the resource directory.
+        /// (String) The ID of the resource directory.
         /// </summary>
         [Input("resourceDirectoryId")]
         public Input<string>? ResourceDirectoryId { get; set; }
 
         /// <summary>
-        /// The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
+        /// (String) The status of the invitation. The acceptance resource exists only when the status is `Accepted`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The invited account. The value is an account ID when `TargetType` is `Account`, or a logon email address when `TargetType` is `Email`.
+        /// (String) The invited account. The value is an account ID when `TargetType` is `Account`, or a logon email address when `TargetType` is `Email`.
         /// </summary>
         [Input("targetEntity")]
         public Input<string>? TargetEntity { get; set; }
 
         /// <summary>
-        /// The type of the invited account. Valid values: `Account` and `Email`.
+        /// (String) The type of the invited account. Valid values: `Account` and `Email`.
         /// </summary>
         [Input("targetType")]
         public Input<string>? TargetType { get; set; }

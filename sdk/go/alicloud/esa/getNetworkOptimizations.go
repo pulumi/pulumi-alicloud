@@ -105,23 +105,23 @@ type GetNetworkOptimizationsArgs struct {
 
 // A collection of values returned by getNetworkOptimizations.
 type GetNetworkOptimizationsResult struct {
-	// The ID of the Configuration.
+	// (String) The ID of the Configuration.
 	ConfigId *string `pulumi:"configId"`
-	// The type of the Configuration.
+	// (String) The type of the Configuration.
 	ConfigType *string `pulumi:"configType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Network Optimization names.
+	// (List) A list of Network Optimization names.
 	Names []string `pulumi:"names"`
-	// A list of Network Optimizations. Each element contains the following attributes:
+	// A list of Network Optimizations.
 	Optimizations []GetNetworkOptimizationsOptimization `pulumi:"optimizations"`
 	OutputFile    *string                               `pulumi:"outputFile"`
-	// Rule name.
+	// (String) Rule name.
 	RuleName *string `pulumi:"ruleName"`
 	SiteId   string  `pulumi:"siteId"`
-	// The version of the site.
+	// (Int) The version of the site.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
@@ -169,12 +169,12 @@ func (o GetNetworkOptimizationsResultOutput) ToGetNetworkOptimizationsResultOutp
 	return o
 }
 
-// The ID of the Configuration.
+// (String) The ID of the Configuration.
 func (o GetNetworkOptimizationsResultOutput) ConfigId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) *string { return v.ConfigId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the Configuration.
+// (String) The type of the Configuration.
 func (o GetNetworkOptimizationsResultOutput) ConfigType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) *string { return v.ConfigType }).(pulumi.StringPtrOutput)
 }
@@ -192,12 +192,12 @@ func (o GetNetworkOptimizationsResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Network Optimization names.
+// (List) A list of Network Optimization names.
 func (o GetNetworkOptimizationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// A list of Network Optimizations. Each element contains the following attributes:
+// A list of Network Optimizations.
 func (o GetNetworkOptimizationsResultOutput) Optimizations() GetNetworkOptimizationsOptimizationArrayOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) []GetNetworkOptimizationsOptimization { return v.Optimizations }).(GetNetworkOptimizationsOptimizationArrayOutput)
 }
@@ -206,7 +206,7 @@ func (o GetNetworkOptimizationsResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Rule name.
+// (String) Rule name.
 func (o GetNetworkOptimizationsResultOutput) RuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) *string { return v.RuleName }).(pulumi.StringPtrOutput)
 }
@@ -215,7 +215,7 @@ func (o GetNetworkOptimizationsResultOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) string { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version of the site.
+// (Int) The version of the site.
 func (o GetNetworkOptimizationsResultOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetNetworkOptimizationsResult) *int { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

@@ -115,14 +115,14 @@ public final class SslVpnServerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * @return The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -308,7 +308,7 @@ public final class SslVpnServerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+         * @param protocol The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class SslVpnServerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+         * @param protocol The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
          * 
          * @return builder
          * 

@@ -18,14 +18,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     public static final PolicyState Empty = new PolicyState();
 
     /**
-     * Policy creation time
+     * (String) Policy creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Policy creation time
+     * @return (String) Policy creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -121,7 +121,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Policy creation time
+         * @param createTime (String) Policy creation time
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Policy creation time
+         * @param createTime (String) Policy creation time
          * 
          * @return builder
          * 

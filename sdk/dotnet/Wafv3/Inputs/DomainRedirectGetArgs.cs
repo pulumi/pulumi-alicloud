@@ -12,6 +12,18 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
 
     public sealed class DomainRedirectGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("backendPorts")]
+        private InputList<Inputs.DomainRedirectBackendPortGetArgs>? _backendPorts;
+
+        /// <summary>
+        /// The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `Listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `BackendPorts` below.
+        /// </summary>
+        public InputList<Inputs.DomainRedirectBackendPortGetArgs> BackendPorts
+        {
+            get => _backendPorts ?? (_backendPorts = new InputList<Inputs.DomainRedirectBackendPortGetArgs>());
+            set => _backendPorts = value;
+        }
+
         [Input("backends")]
         private InputList<string>? _backends;
 
@@ -41,7 +53,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
 
         /// <summary>
         /// Connection timeout duration. Unit: seconds.
-        /// Value range: 1~3600. Default value: 5.
+        /// Value range: 1~3600. Default value: `5`.
         /// </summary>
         [Input("connectTimeout")]
         public Input<int>? ConnectTimeout { get; set; }
@@ -71,7 +83,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         public Input<bool>? Keepalive { get; set; }
 
         /// <summary>
-        /// The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+        /// The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
         /// 
         /// &gt; **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
         /// </summary>
@@ -94,13 +106,14 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
 
         /// <summary>
         /// The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+        /// 
         /// &gt; **NOTE:** This parameter is supported only by the Ultimate edition.
         /// </summary>
         [Input("maxBodySize")]
         public Input<int>? MaxBodySize { get; set; }
 
         /// <summary>
-        /// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        /// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         /// </summary>
         [Input("readTimeout")]
         public Input<int>? ReadTimeout { get; set; }
@@ -139,7 +152,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         public Input<string>? SniHost { get; set; }
 
         /// <summary>
-        /// The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+        /// The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
         /// </summary>
         [Input("writeTimeout")]
         public Input<int>? WriteTimeout { get; set; }

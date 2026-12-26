@@ -52,7 +52,7 @@ class DomainArgs:
         :param pulumi.Input[_builtins.str] protocol: The protocol types supported by the domain. Required for a `Dedicated` domain; must be omitted for a `Serverless` domain.
                - HTTP: Supports HTTP only.
                - HTTPS: Supports HTTPS only.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         :param pulumi.Input['DomainTlsCipherSuitesConfigArgs'] tls_cipher_suites_config: TLS cipher suites configuration. See `tls_cipher_suites_config` below.
         :param pulumi.Input[_builtins.str] tls_max: The maximum version of the TLS protocol supported, up to TLS 1.3.
         :param pulumi.Input[_builtins.str] tls_min: Minimum TLS protocol version. TLS 1.0 is the minimum supported version.
@@ -213,7 +213,7 @@ class DomainArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -292,7 +292,7 @@ class _DomainState:
         :param pulumi.Input[_builtins.str] protocol: The protocol types supported by the domain. Required for a `Dedicated` domain; must be omitted for a `Serverless` domain.
                - HTTP: Supports HTTP only.
                - HTTPS: Supports HTTPS only.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         :param pulumi.Input['DomainTlsCipherSuitesConfigArgs'] tls_cipher_suites_config: TLS cipher suites configuration. See `tls_cipher_suites_config` below.
         :param pulumi.Input[_builtins.str] tls_max: The maximum version of the TLS protocol supported, up to TLS 1.3.
         :param pulumi.Input[_builtins.str] tls_min: Minimum TLS protocol version. TLS 1.0 is the minimum supported version.
@@ -454,7 +454,7 @@ class _DomainState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -572,7 +572,7 @@ class Domain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] protocol: The protocol types supported by the domain. Required for a `Dedicated` domain; must be omitted for a `Serverless` domain.
                - HTTP: Supports HTTP only.
                - HTTPS: Supports HTTPS only.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         :param pulumi.Input[Union['DomainTlsCipherSuitesConfigArgs', 'DomainTlsCipherSuitesConfigArgsDict', 'outputs.DomainTlsCipherSuitesConfig']] tls_cipher_suites_config: TLS cipher suites configuration. See `tls_cipher_suites_config` below.
         :param pulumi.Input[_builtins.str] tls_max: The maximum version of the TLS protocol supported, up to TLS 1.3.
         :param pulumi.Input[_builtins.str] tls_min: Minimum TLS protocol version. TLS 1.0 is the minimum supported version.
@@ -718,7 +718,7 @@ class Domain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] protocol: The protocol types supported by the domain. Required for a `Dedicated` domain; must be omitted for a `Serverless` domain.
                - HTTP: Supports HTTP only.
                - HTTPS: Supports HTTPS only.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         :param pulumi.Input[Union['DomainTlsCipherSuitesConfigArgs', 'DomainTlsCipherSuitesConfigArgsDict', 'outputs.DomainTlsCipherSuitesConfig']] tls_cipher_suites_config: TLS cipher suites configuration. See `tls_cipher_suites_config` below.
         :param pulumi.Input[_builtins.str] tls_max: The maximum version of the TLS protocol supported, up to TLS 1.3.
         :param pulumi.Input[_builtins.str] tls_min: Minimum TLS protocol version. TLS 1.0 is the minimum supported version.
@@ -865,7 +865,7 @@ class Domain(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         """
         return pulumi.get(self, "resource_group_id")
 

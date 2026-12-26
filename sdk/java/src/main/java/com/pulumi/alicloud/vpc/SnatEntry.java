@@ -116,7 +116,7 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:vpc/snatEntry:SnatEntry example &lt;snat_table_id&gt;:&lt;snat_entry_id&gt;
  * ```
  * 
- * **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
+ * &gt; **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
  * 
  * ```sh
  * $ pulumi import alicloud:vpc/snatEntry:SnatEntry example &lt;snat_entry_id&gt;
@@ -140,14 +140,14 @@ public class SnatEntry extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.eipAffinity);
     }
     /**
-     * The id of the snat entry on the server.
+     * (String) The id of the snat entry on the server.
      * 
      */
     @Export(name="snatEntryId", refs={String.class}, tree="[0]")
     private Output<String> snatEntryId;
 
     /**
-     * @return The id of the snat entry on the server.
+     * @return (String) The id of the snat entry on the server.
      * 
      */
     public Output<String> snatEntryId() {
@@ -168,14 +168,18 @@ public class SnatEntry extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.snatEntryName);
     }
     /**
-     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+     * The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `snatIp` can be modified.
      * 
      */
     @Export(name="snatIp", refs={String.class}, tree="[0]")
     private Output<String> snatIp;
 
     /**
-     * @return The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+     * @return The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `snatIp` can be modified.
      * 
      */
     public Output<String> snatIp() {
@@ -196,42 +200,42 @@ public class SnatEntry extends com.pulumi.resources.CustomResource {
         return this.snatTableId;
     }
     /**
-     * The source CIDR block specified in the SNAT entry.
+     * The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
      * 
      */
     @Export(name="sourceCidr", refs={String.class}, tree="[0]")
     private Output<String> sourceCidr;
 
     /**
-     * @return The source CIDR block specified in the SNAT entry.
+     * @return The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
      * 
      */
     public Output<String> sourceCidr() {
         return this.sourceCidr;
     }
     /**
-     * The ID of the vSwitch.
+     * The ID of the vSwitch. It conflicts with `sourceCidr`.
      * 
      */
     @Export(name="sourceVswitchId", refs={String.class}, tree="[0]")
     private Output<String> sourceVswitchId;
 
     /**
-     * @return The ID of the vSwitch.
+     * @return The ID of the vSwitch. It conflicts with `sourceCidr`.
      * 
      */
     public Output<String> sourceVswitchId() {
         return this.sourceVswitchId;
     }
     /**
-     * (Available since v1.119.1) The ID of the SNAT entry.
+     * (String, Available since v1.119.1) The ID of the SNAT entry.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.119.1) The ID of the SNAT entry.
+     * @return (String, Available since v1.119.1) The ID of the SNAT entry.
      * 
      */
     public Output<String> status() {

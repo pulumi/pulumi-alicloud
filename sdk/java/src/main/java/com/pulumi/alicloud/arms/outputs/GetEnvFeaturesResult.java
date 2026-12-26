@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEnvFeaturesResult {
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     private String environmentId;
     /**
-     * @return A list of ARMS Env Features. Each element contains the following attributes:
+     * @return A list of ARMS Env Features.
      * 
      */
     private List<GetEnvFeaturesFeature> features;
@@ -32,7 +32,7 @@ public final class GetEnvFeaturesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ARMS Env Feature names.
+     * @return (List) A list of ARMS Env Feature names.
      * 
      */
     private List<String> names;
@@ -40,14 +40,14 @@ public final class GetEnvFeaturesResult {
 
     private GetEnvFeaturesResult() {}
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     public String environmentId() {
         return this.environmentId;
     }
     /**
-     * @return A list of ARMS Env Features. Each element contains the following attributes:
+     * @return A list of ARMS Env Features.
      * 
      */
     public List<GetEnvFeaturesFeature> features() {
@@ -67,7 +67,7 @@ public final class GetEnvFeaturesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ARMS Env Feature names.
+     * @return (List) A list of ARMS Env Feature names.
      * 
      */
     public List<String> names() {

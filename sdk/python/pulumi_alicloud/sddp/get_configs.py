@@ -48,7 +48,7 @@ class GetConfigsResult:
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetConfigsConfigResult']:
         """
-        A list of Sddp Configs. Each element contains the following attributes:
+        A list of Sddp Configs.
         """
         return pulumi.get(self, "configs")
 
@@ -116,6 +116,7 @@ def get_configs(ids: Optional[Sequence[_builtins.str]] = None,
 
 
     :param Sequence[_builtins.str] ids: A list of Config IDs.
+    :param _builtins.str lang: The Request and Receive the Language of the Message Type. Valid values: `zh`, `en`. Default Value: `zh`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
@@ -158,6 +159,7 @@ def get_configs_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtin
 
 
     :param Sequence[_builtins.str] ids: A list of Config IDs.
+    :param _builtins.str lang: The Request and Receive the Language of the Message Type. Valid values: `zh`, `en`. Default Value: `zh`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()

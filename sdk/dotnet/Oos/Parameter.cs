@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Oos
     /// 
     /// &gt; **NOTE:** The `ValueWo` and `ValueWoVersion` arguments require Terraform v1.11.0 or later. When `ValueWo` is in use, `Value` reads back empty because it is not stored in the state or plan.
     /// 
+    /// &gt; **NOTE:** The `Value` and `Constraints` arguments use different encodings. `Value` is a plain string; when `Type` is `StringList`, separate the elements with commas (for example, `cn-hangzhou,cn-beijing` contains two elements) instead of encoding them as a JSON array string. `Constraints` is a JSON-encoded string object, which can be built with `jsonencode({...})` in HCL.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -49,6 +51,40 @@ namespace Pulumi.AliCloud.Oos
     /// });
     /// ```
     /// 
+    /// ### StringList Usage With Constraints
+    /// 
+    /// The following example creates a `StringList` parameter whose value contains two regions and sets `Constraints` as a JSON-encoded string object.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var stringList = new AliCloud.Oos.Parameter("string_list", new()
+    ///     {
+    ///         ParameterName = "my-RegionList",
+    ///         Type = "StringList",
+    ///         Value = "cn-hangzhou,cn-beijing",
+    ///         Constraints = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["AllowedValues"] = new[]
+    ///             {
+    ///                 "cn-hangzhou",
+    ///                 "cn-beijing",
+    ///             },
+    ///             ["AllowedPattern"] = "^cn-[a-z-]+(,cn-[a-z-]+)*$",
+    ///         }),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// In this example, `Value` is the comma-separated string `cn-hangzhou,cn-beijing` (two elements), and `Constraints` is a JSON string object validated by the OOS service. An invalid value is `value = "cn-hangzhou,invalid-region"`, which does not satisfy the configured `Constraints`. Do not use `value = jsonencode(["cn-hangzhou", "cn-beijing"])`: `Jsonencode` produces a JSON array string such as `["cn-hangzhou","cn-beijing"]`, which is not the comma-separated `StringList` encoding.
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
     /// ## Import
@@ -63,7 +99,7 @@ namespace Pulumi.AliCloud.Oos
     public partial class Parameter : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        /// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
         /// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
         /// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
         /// * `MinLength`: The minimum length of the common parameter.
@@ -103,7 +139,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `Value` and `ValueWo` can be set.
+        /// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `Value` and `ValueWo` can be set.
         /// </summary>
         [Output("value")]
         public Output<string> Value { get; private set; } = null!;
@@ -116,7 +152,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<string?> ValueWo { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `ValueWo` changes.
+        /// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `ValueWo` changes. This parameter must be specified together with `ValueWo`.
         /// </summary>
         [Output("valueWoVersion")]
         public Output<int?> ValueWoVersion { get; private set; } = null!;
@@ -172,7 +208,7 @@ namespace Pulumi.AliCloud.Oos
     public sealed class ParameterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        /// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
         /// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
         /// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
         /// * `MinLength`: The minimum length of the common parameter.
@@ -218,7 +254,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `Value` and `ValueWo` can be set.
+        /// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `Value` and `ValueWo` can be set.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }
@@ -241,7 +277,7 @@ namespace Pulumi.AliCloud.Oos
         }
 
         /// <summary>
-        /// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `ValueWo` changes.
+        /// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `ValueWo` changes. This parameter must be specified together with `ValueWo`.
         /// </summary>
         [Input("valueWoVersion")]
         public Input<int>? ValueWoVersion { get; set; }
@@ -255,7 +291,7 @@ namespace Pulumi.AliCloud.Oos
     public sealed class ParameterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        /// The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
         /// * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
         /// * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
         /// * `MinLength`: The minimum length of the common parameter.
@@ -301,7 +337,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `Value` and `ValueWo` can be set.
+        /// The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `Value` and `ValueWo` can be set.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }
@@ -324,7 +360,7 @@ namespace Pulumi.AliCloud.Oos
         }
 
         /// <summary>
-        /// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `ValueWo` changes.
+        /// The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `ValueWo` changes. This parameter must be specified together with `ValueWo`.
         /// </summary>
         [Input("valueWoVersion")]
         public Input<int>? ValueWoVersion { get; set; }

@@ -69,7 +69,7 @@ import (
 type MaliciousFileWhitelistConfig struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The name of the security alert associated with the representative rule.
 	EventName pulumi.StringPtrOutput `pulumi:"eventName"`
@@ -118,7 +118,7 @@ func GetMaliciousFileWhitelistConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MaliciousFileWhitelistConfig resources.
 type maliciousFileWhitelistConfigState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The name of the security alert associated with the representative rule.
 	EventName *string `pulumi:"eventName"`
@@ -138,7 +138,7 @@ type maliciousFileWhitelistConfigState struct {
 }
 
 type MaliciousFileWhitelistConfigState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The name of the security alert associated with the representative rule.
 	EventName pulumi.StringPtrInput
@@ -291,7 +291,7 @@ func (o MaliciousFileWhitelistConfigOutput) ToMaliciousFileWhitelistConfigOutput
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o MaliciousFileWhitelistConfigOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *MaliciousFileWhitelistConfig) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

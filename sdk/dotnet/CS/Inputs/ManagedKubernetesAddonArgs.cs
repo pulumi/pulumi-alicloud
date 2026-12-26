@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class ManagedKubernetesAddonArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+        /// If this parameter is left empty, no configurations are required. For more config information, see `CsKubernetesAddonMetadata`.
         /// </summary>
         [Input("config")]
         public Input<string>? Config { get; set; }
@@ -29,207 +29,81 @@ namespace Pulumi.AliCloud.CS.Inputs
         /// 
         /// `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
         /// 
-        /// The `main.tf`:
+        /// Add the following `Dynamic` block to the `alicloud.cs.ManagedKubernetes` resource in your `main.tf`:
         /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using AliCloud = Pulumi.AliCloud;
-        /// using Std = Pulumi.Std;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var k8s = new AliCloud.CS.ManagedKubernetes("k8s", new()
-        ///     {
-        ///         Addons = .Select(entry =&gt; {
-        ///             return new AliCloud.CS.Inputs.ManagedKubernetesAddonArgs
-        ///             {
-        ///                 Name = Output.Create(Std.Lookup.Invoke(new()
-        ///                 {
-        ///                     Map = entry.Value,
-        ///                     Key = "name",
-        ///                     Default = clusterAddons,
-        ///                 }).Apply(invoke =&gt; invoke.Result)).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
-        ///                 Config = Output.Create(Std.Lookup.Invoke(new()
-        ///                 {
-        ///                     Map = entry.Value,
-        ///                     Key = "config",
-        ///                     Default = clusterAddons,
-        ///                 }).Apply(invoke =&gt; invoke.Result)).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
-        ///                 Version = Output.Create(Std.Lookup.Invoke(new()
-        ///                 {
-        ///                     Map = entry.Value,
-        ///                     Key = "version",
-        ///                     Default = clusterAddons,
-        ///                 }).Apply(invoke =&gt; invoke.Result)).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
-        ///                 Disabled = Output.Create(Std.Lookup.Invoke(new()
-        ///                 {
-        ///                     Map = entry.Value,
-        ///                     Key = "disabled",
-        ///                     Default = clusterAddons,
-        ///                 }).Apply(invoke =&gt; invoke.Result)).Apply(x =&gt; x == "true"),
-        ///             };
-        ///         }).ToList(),
-        ///     });
-        /// 
-        /// });
+        /// ```text
+        /// dynamic "addons" {
+        /// for_each = var.cluster_addons
+        /// content {
+        /// name     = lookup(addons.value, "name", var.cluster_addons)
+        /// config   = lookup(addons.value, "config", var.cluster_addons)
+        /// version  = lookup(addons.value, "version", var.cluster_addons)
+        /// disabled = lookup(addons.value, "disabled", var.cluster_addons)
+        /// }
+        /// }
         /// ```
         /// 
-        /// The `varibales.tf`:
+        /// The `ClusterAddons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
         /// 
-        /// ```
-        /// # Network-flannel is required, Conflicts With Network-terway
-        /// variable "cluster_addons" {
-        /// description = "Addon components in kubernetes cluster"
-        /// 
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// 
-        /// default = [
+        /// ```text
+        /// cluster_addons = [
         /// {
-        /// "name"     = "flannel",
-        /// "config"   = "",
-        /// }
-        /// ]
-        /// }
-        /// 
-        /// # Network-terway is required, Conflicts With Network-flannel
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// 
-        /// default = [
-        /// {
-        /// "name"     = "terway-eniip",
-        /// "config"   = "",
-        /// }
-        /// ]
-        /// }
-        /// 
-        /// # Storage-csi is required, Conflicts With Storage-flexvolume
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// 
-        /// default = [
-        /// {
-        /// "name"     = "csi-plugin",
-        /// "config"   = "",
+        /// name   = "flannel"
+        /// config = ""
         /// },
         /// {
-        /// "name"     = "csi-provisioner",
-        /// "config"   = "",
-        /// }
-        /// ]
-        /// }
-        /// 
-        /// # Storage-flexvolume is required, Conflicts With Storage-csi
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// default = [
+        /// name   = "csi-plugin"
+        /// config = ""
+        /// },
         /// {
-        /// "name"     = "flexvolume",
-        /// "config"   = "",
-        /// }
+        /// name   = "csi-provisioner"
+        /// config = ""
+        /// },
         /// ]
-        /// }
+        /// ```
         /// 
-        /// # Log, Optional
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// default = [
+        /// `Flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `Flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+        /// 
+        /// Append the optional components to the same list:
+        /// 
+        /// ```text
+        /// # Logs.
         /// {
-        /// "name"     = "logtail-ds",
-        /// "config"   = "{\"IngressDashboardEnabled\":\"true\",\"sls_project_name\":\"your-sls-project-name\"}",
-        /// }
-        /// ]
-        /// }
-        /// 
-        /// # Ingress,Optional
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// 
-        /// default = [
+        /// name   = "logtail-ds"
+        /// config = "{\"IngressDashboardEnabled\":\"true\",\"sls_project_name\":\"your-sls-project-name\"}"
+        /// },
+        /// # Ingress. IngressSlbNetworkType is internet or intranet.
         /// {
-        /// "name"     = "nginx-ingress-controller",
-        /// "config"   = "{\"IngressSlbNetworkType\":\"internet\"}",
-        /// }
-        /// ]
-        /// }
-        /// 
-        /// # Ingress-Disable, Optional
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// disabled  = bool
-        /// }))
-        /// 
-        /// default = [
+        /// name   = "nginx-ingress-controller"
+        /// config = "{\"IngressSlbNetworkType\":\"internet\"}"
+        /// },
+        /// # Prometheus monitoring.
         /// {
-        /// "name"     = "nginx-ingress-controller",
-        /// "config"   = "",
-        /// "disabled": true,
-        /// }
-        /// ]
-        /// 
-        /// # Prometheus, Optional.
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// 
-        /// default = [
+        /// name   = "arms-prometheus"
+        /// config = ""
+        /// },
+        /// # Event center.
         /// {
-        /// "name"     = "arms-prometheus",
-        /// "config"   = "",
-        /// }
-        /// ]
-        /// }
+        /// name   = "ack-node-problem-detector"
+        /// config = "{\"sls_project_name\":\"\"}"
+        /// },
+        /// # ACK default alert.
+        /// {
+        /// name   = "alicloud-monitor-controller"
+        /// config = "{\"group_contact_ids\":\"[159]\"}"
+        /// },
+        /// ```
         /// 
-        /// # Event Center, Optional.
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// default = [
+        /// To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
+        /// 
+        /// ```text
+        /// cluster_addons = [
         /// {
-        /// "name"     = "ack-node-problem-detector",
-        /// "config"   = "{\"sls_project_name\":\"\"}",
-        /// }
+        /// name     = "nginx-ingress-controller"
+        /// config   = ""
+        /// disabled = true
+        /// },
         /// ]
-        /// }
-        /// # ACK default alert, Optional.
-        /// variable "cluster_addons" {
-        /// type = list(object({
-        /// name      = string
-        /// config    = string
-        /// }))
-        /// default = [
-        /// {
-        /// "name"     = "alicloud-monitor-controller",
-        /// "config"   = "{\"group_contact_ids\":\"[159]\"}",
-        /// }
-        /// ]
-        /// }
         /// ```
         /// </summary>
         [Input("disabled")]

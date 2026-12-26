@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the Eip Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.126.0+.
+        /// &gt; **NOTE:** Available since v1.126.0.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the Eip Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.126.0+.
+        /// &gt; **NOTE:** Available since v1.126.0.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides the Eip Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.126.0+.
+        /// &gt; **NOTE:** Available since v1.126.0.
         /// 
         /// ## Example Usage
         /// 
@@ -136,7 +136,13 @@ namespace Pulumi.AliCloud.Ecs
         public string? AssociatedInstanceId { get; set; }
 
         /// <summary>
-        /// The associated instance type.
+        /// The type of the associated cloud resource. Supported values:
+        /// - `EcsInstance`: VPC-type ECS instance (default).
+        /// - `SlbInstance`: VPC-type CLB instance.
+        /// - `Nat`: NAT gateway.
+        /// - `HaVip`: High-availability virtual IP address.
+        /// - `NetworkInterface`: Secondary elastic network interface.
+        /// - `IpAddress`: IP address.
         /// </summary>
         [Input("associatedInstanceType")]
         public string? AssociatedInstanceType { get; set; }
@@ -166,7 +172,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+        /// The include reservation data.
         /// </summary>
         [Input("includeReservationData")]
         public bool? IncludeReservationData { get; set; }
@@ -179,6 +185,10 @@ namespace Pulumi.AliCloud.Ecs
 
         [Input("ipAddresses")]
         private List<string>? _ipAddresses;
+
+        /// <summary>
+        /// Field `IpAddresses` has been deprecated. Please use `IpAddress` instead.
+        /// </summary>
         [Obsolete(@"Field 'ip_addresses' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'ip_address' instead.")]
         public List<string> IpAddresses
         {
@@ -229,7 +239,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? SegmentInstanceId { get; set; }
 
         /// <summary>
-        /// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+        /// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -239,6 +249,8 @@ namespace Pulumi.AliCloud.Ecs
 
         /// <summary>
         /// A mapping of tags to assign to the resource.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
         public Dictionary<string, string> Tags
         {
@@ -267,7 +279,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? AssociatedInstanceId { get; set; }
 
         /// <summary>
-        /// The associated instance type.
+        /// The type of the associated cloud resource. Supported values:
+        /// - `EcsInstance`: VPC-type ECS instance (default).
+        /// - `SlbInstance`: VPC-type CLB instance.
+        /// - `Nat`: NAT gateway.
+        /// - `HaVip`: High-availability virtual IP address.
+        /// - `NetworkInterface`: Secondary elastic network interface.
+        /// - `IpAddress`: IP address.
         /// </summary>
         [Input("associatedInstanceType")]
         public Input<string>? AssociatedInstanceType { get; set; }
@@ -297,7 +315,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+        /// The include reservation data.
         /// </summary>
         [Input("includeReservationData")]
         public Input<bool>? IncludeReservationData { get; set; }
@@ -310,6 +328,10 @@ namespace Pulumi.AliCloud.Ecs
 
         [Input("ipAddresses")]
         private InputList<string>? _ipAddresses;
+
+        /// <summary>
+        /// Field `IpAddresses` has been deprecated. Please use `IpAddress` instead.
+        /// </summary>
         [Obsolete(@"Field 'ip_addresses' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'ip_address' instead.")]
         public InputList<string> IpAddresses
         {
@@ -360,7 +382,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SegmentInstanceId { get; set; }
 
         /// <summary>
-        /// The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+        /// The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -370,6 +392,8 @@ namespace Pulumi.AliCloud.Ecs
 
         /// <summary>
         /// A mapping of tags to assign to the resource.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
         public InputMap<string> Tags
         {
@@ -387,11 +411,20 @@ namespace Pulumi.AliCloud.Ecs
     [OutputType]
     public sealed class GetEipAddressesResult
     {
+        /// <summary>
+        /// (String) The name of the EIP.
+        /// </summary>
         public readonly string? AddressName;
+        /// <summary>
+        /// A list of Eip Addresses.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetEipAddressesAddressResult> Addresses;
         public readonly string? AssociatedInstanceId;
         public readonly string? AssociatedInstanceType;
         public readonly bool? DryRun;
+        /// <summary>
+        /// (Deprecated since v1.126.0) A list of EIPs. This field has been deprecated. Please use `Addresses` instead.
+        /// </summary>
         [Obsolete(@"Field 'eips' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'addresses' instead.")]
         public readonly ImmutableArray<Outputs.GetEipAddressesEipResult> Eips;
         public readonly bool? EnableDetails;
@@ -401,18 +434,42 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IncludeReservationData;
+        /// <summary>
+        /// (String) The IP address of the EIP.
+        /// </summary>
         public readonly string? IpAddress;
         [Obsolete(@"Field 'ip_addresses' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'ip_address' instead.")]
         public readonly ImmutableArray<string> IpAddresses;
+        /// <summary>
+        /// (String) The Internet service provider (ISP).
+        /// </summary>
         public readonly string? Isp;
         public readonly string? LockReason;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Address names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The billing method of the EIP.
+        /// </summary>
         public readonly string? PaymentType;
+        /// <summary>
+        /// (String) The ID of the resource group.
+        /// </summary>
         public readonly string? ResourceGroupId;
+        /// <summary>
+        /// (String) The IDs of the contiguous EIPs.
+        /// </summary>
         public readonly string? SegmentInstanceId;
+        /// <summary>
+        /// (String) The status of the EIP.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (Map) A mapping of tags to assign to the resource.
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 
         [OutputConstructor]

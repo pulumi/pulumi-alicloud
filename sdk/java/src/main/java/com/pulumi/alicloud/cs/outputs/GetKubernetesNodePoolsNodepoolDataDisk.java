@@ -13,170 +13,170 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolDataDisk {
     /**
-     * @return Whether to automatically mount the data disk. Valid values: true and false.
+     * @return (String) Whether to automatically mount the data disk. Valid values: `true` and `false`.
      * 
      */
     private String autoFormat;
     /**
-     * @return The ID of the automatic snapshot policy that you want to apply to the system disk.
+     * @return (String) The ID of the automatic snapshot policy that you want to apply to the system disk.
      * 
      */
     private String autoSnapshotPolicyId;
     /**
-     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+     * @return (Bool) Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
      * 
      */
     private Boolean burstingEnabled;
     /**
-     * @return The type of data disk. Default value: `cloudEfficiency`. Valid values:- `cloud`: basic disk.- `cloudEfficiency`: ultra disk.- `cloudSsd`: standard SSD.- `cloudEssd`: Enterprise SSD (ESSD).- `cloudAuto`: ESSD AutoPL disk.- `cloudEssdEntry`: ESSD Entry disk.- `elasticEphemeralDiskPremium`: premium elastic ephemeral disk.- `elasticEphemeralDiskStandard`: standard elastic ephemeral disk.
+     * @return (String) The type of data disk. Default value: `cloudEfficiency`. Valid values: `cloud` (basic disk), `cloudEfficiency` (ultra disk), `cloudSsd` (standard SSD), `cloudEssd` (Enterprise SSD), `cloudAuto` (ESSD AutoPL disk), `cloudEssdEntry` (ESSD Entry disk), `elasticEphemeralDiskPremium` (premium elastic ephemeral disk) and `elasticEphemeralDiskStandard` (standard elastic ephemeral disk).
      * 
      */
     private String category;
     /**
-     * @return The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
+     * @return (String) The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
      * 
      */
     private String device;
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+     * @return (String) Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
      * 
      */
     private String encrypted;
     /**
-     * @return The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+     * @return (String) The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
      * 
      */
     private String fileSystem;
     /**
-     * @return The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
+     * @return (String) The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
      * 
      */
     private String kmsKeyId;
     /**
-     * @return The Mount path. Works when autoFormat is true.
+     * @return (String) The Mount path. Works when `autoFormat` is true.
      * 
      */
     private String mountTarget;
     /**
-     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+     * @return (String) The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
      * 
      */
     private String name;
     /**
-     * @return Worker node data disk performance level, when `category` values `cloudEssd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
+     * @return (String) Worker node data disk performance level, when `category` values `cloudEssd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
      * 
      */
     private String performanceLevel;
     /**
-     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+     * @return (Int) The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
      * 
      */
     private Integer provisionedIops;
     /**
-     * @return The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
+     * @return (Int) The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
      * 
      */
     private Integer size;
     /**
-     * @return The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
+     * @return (String) The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
      * 
      */
     private String snapshotId;
 
     private GetKubernetesNodePoolsNodepoolDataDisk() {}
     /**
-     * @return Whether to automatically mount the data disk. Valid values: true and false.
+     * @return (String) Whether to automatically mount the data disk. Valid values: `true` and `false`.
      * 
      */
     public String autoFormat() {
         return this.autoFormat;
     }
     /**
-     * @return The ID of the automatic snapshot policy that you want to apply to the system disk.
+     * @return (String) The ID of the automatic snapshot policy that you want to apply to the system disk.
      * 
      */
     public String autoSnapshotPolicyId() {
         return this.autoSnapshotPolicyId;
     }
     /**
-     * @return Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+     * @return (Bool) Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
      * 
      */
     public Boolean burstingEnabled() {
         return this.burstingEnabled;
     }
     /**
-     * @return The type of data disk. Default value: `cloudEfficiency`. Valid values:- `cloud`: basic disk.- `cloudEfficiency`: ultra disk.- `cloudSsd`: standard SSD.- `cloudEssd`: Enterprise SSD (ESSD).- `cloudAuto`: ESSD AutoPL disk.- `cloudEssdEntry`: ESSD Entry disk.- `elasticEphemeralDiskPremium`: premium elastic ephemeral disk.- `elasticEphemeralDiskStandard`: standard elastic ephemeral disk.
+     * @return (String) The type of data disk. Default value: `cloudEfficiency`. Valid values: `cloud` (basic disk), `cloudEfficiency` (ultra disk), `cloudSsd` (standard SSD), `cloudEssd` (Enterprise SSD), `cloudAuto` (ESSD AutoPL disk), `cloudEssdEntry` (ESSD Entry disk), `elasticEphemeralDiskPremium` (premium elastic ephemeral disk) and `elasticEphemeralDiskStandard` (standard elastic ephemeral disk).
      * 
      */
     public String category() {
         return this.category;
     }
     /**
-     * @return The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
+     * @return (String) The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
      * 
      */
     public String device() {
         return this.device;
     }
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+     * @return (String) Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
      * 
      */
     public String encrypted() {
         return this.encrypted;
     }
     /**
-     * @return The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+     * @return (String) The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
      * 
      */
     public String fileSystem() {
         return this.fileSystem;
     }
     /**
-     * @return The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
+     * @return (String) The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
      * 
      */
     public String kmsKeyId() {
         return this.kmsKeyId;
     }
     /**
-     * @return The Mount path. Works when autoFormat is true.
+     * @return (String) The Mount path. Works when `autoFormat` is true.
      * 
      */
     public String mountTarget() {
         return this.mountTarget;
     }
     /**
-     * @return The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+     * @return (String) The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Worker node data disk performance level, when `category` values `cloudEssd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
+     * @return (String) Worker node data disk performance level, when `category` values `cloudEssd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
      * 
      */
     public String performanceLevel() {
         return this.performanceLevel;
     }
     /**
-     * @return The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+     * @return (Int) The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
      * 
      */
     public Integer provisionedIops() {
         return this.provisionedIops;
     }
     /**
-     * @return The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
+     * @return (Int) The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
      * 
      */
     public Integer size() {
         return this.size;
     }
     /**
-     * @return The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
+     * @return (String) The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
      * 
      */
     public String snapshotId() {

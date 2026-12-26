@@ -76,7 +76,9 @@ type GetFoldersArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The ID of the parent folder. **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+	// The ID of the parent folder.
+	//
+	// > **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
 	ParentFolderId *string `pulumi:"parentFolderId"`
 	// The keyword used for the query, such as a folder name. Fuzzy match is supported.
 	QueryKeyword *string `pulumi:"queryKeyword"`
@@ -85,16 +87,16 @@ type GetFoldersArgs struct {
 // A collection of values returned by getFolders.
 type GetFoldersResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of Folder. Each element contains the following attributes:
+	// A list of Folder.
 	Folders []GetFoldersFolder `pulumi:"folders"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Folder names.
+	// (List) A list of Folder names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// (Available since v1.114.0) The ID of the parent folder. **Note:** `parentFolderId` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.114.0) The ID of the parent folder.
 	ParentFolderId *string `pulumi:"parentFolderId"`
 	QueryKeyword   *string `pulumi:"queryKeyword"`
 }
@@ -114,7 +116,9 @@ type GetFoldersOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The ID of the parent folder. **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
+	// The ID of the parent folder.
+	//
+	// > **NOTE:** If `parentFolderId` is not set, the information of the first-level subfolders of the Root folder is queried.
 	ParentFolderId pulumi.StringPtrInput `pulumi:"parentFolderId"`
 	// The keyword used for the query, such as a folder name. Fuzzy match is supported.
 	QueryKeyword pulumi.StringPtrInput `pulumi:"queryKeyword"`
@@ -143,7 +147,7 @@ func (o GetFoldersResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetFoldersResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Folder. Each element contains the following attributes:
+// A list of Folder.
 func (o GetFoldersResultOutput) Folders() GetFoldersFolderArrayOutput {
 	return o.ApplyT(func(v GetFoldersResult) []GetFoldersFolder { return v.Folders }).(GetFoldersFolderArrayOutput)
 }
@@ -161,7 +165,7 @@ func (o GetFoldersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFoldersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Folder names.
+// (List) A list of Folder names.
 func (o GetFoldersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFoldersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -170,7 +174,7 @@ func (o GetFoldersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFoldersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.114.0) The ID of the parent folder. **Note:** `parentFolderId` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.114.0) The ID of the parent folder.
 func (o GetFoldersResultOutput) ParentFolderId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFoldersResult) *string { return v.ParentFolderId }).(pulumi.StringPtrOutput)
 }

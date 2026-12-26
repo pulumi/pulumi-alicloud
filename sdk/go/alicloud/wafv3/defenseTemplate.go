@@ -77,7 +77,7 @@ type DefenseTemplate struct {
 
 	// The WAF protection scenario to be created. Valid values:
 	DefenseScene pulumi.StringOutput `pulumi:"defenseScene"`
-	// Template ID
+	// (Int) Template ID
 	DefenseTemplateId pulumi.IntOutput `pulumi:"defenseTemplateId"`
 	// The name of the protection rule template.
 	DefenseTemplateName pulumi.StringOutput `pulumi:"defenseTemplateName"`
@@ -98,8 +98,6 @@ type DefenseTemplate struct {
 	// The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
 	TemplateOrigin pulumi.StringOutput `pulumi:"templateOrigin"`
 	// The type of the protection rule template. Valid values:
-	// - **user_default:** default template.
-	// - **user_custom:** custom template.
 	TemplateType pulumi.StringOutput `pulumi:"templateType"`
 }
 
@@ -153,7 +151,7 @@ func GetDefenseTemplate(ctx *pulumi.Context,
 type defenseTemplateState struct {
 	// The WAF protection scenario to be created. Valid values:
 	DefenseScene *string `pulumi:"defenseScene"`
-	// Template ID
+	// (Int) Template ID
 	DefenseTemplateId *int `pulumi:"defenseTemplateId"`
 	// The name of the protection rule template.
 	DefenseTemplateName *string `pulumi:"defenseTemplateName"`
@@ -174,15 +172,13 @@ type defenseTemplateState struct {
 	// The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
 	TemplateOrigin *string `pulumi:"templateOrigin"`
 	// The type of the protection rule template. Valid values:
-	// - **user_default:** default template.
-	// - **user_custom:** custom template.
 	TemplateType *string `pulumi:"templateType"`
 }
 
 type DefenseTemplateState struct {
 	// The WAF protection scenario to be created. Valid values:
 	DefenseScene pulumi.StringPtrInput
-	// Template ID
+	// (Int) Template ID
 	DefenseTemplateId pulumi.IntPtrInput
 	// The name of the protection rule template.
 	DefenseTemplateName pulumi.StringPtrInput
@@ -203,8 +199,6 @@ type DefenseTemplateState struct {
 	// The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
 	TemplateOrigin pulumi.StringPtrInput
 	// The type of the protection rule template. Valid values:
-	// - **user_default:** default template.
-	// - **user_custom:** custom template.
 	TemplateType pulumi.StringPtrInput
 }
 
@@ -240,8 +234,6 @@ type defenseTemplateArgs struct {
 	// The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
 	TemplateOrigin string `pulumi:"templateOrigin"`
 	// The type of the protection rule template. Valid values:
-	// - **user_default:** default template.
-	// - **user_custom:** custom template.
 	TemplateType string `pulumi:"templateType"`
 }
 
@@ -268,8 +260,6 @@ type DefenseTemplateArgs struct {
 	// The origin of the protection rule template that you want to create. Set the value to `custom`. The value specifies that the protection rule template is a custom template.
 	TemplateOrigin pulumi.StringInput
 	// The type of the protection rule template. Valid values:
-	// - **user_default:** default template.
-	// - **user_custom:** custom template.
 	TemplateType pulumi.StringInput
 }
 
@@ -365,7 +355,7 @@ func (o DefenseTemplateOutput) DefenseScene() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefenseTemplate) pulumi.StringOutput { return v.DefenseScene }).(pulumi.StringOutput)
 }
 
-// Template ID
+// (Int) Template ID
 func (o DefenseTemplateOutput) DefenseTemplateId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DefenseTemplate) pulumi.IntOutput { return v.DefenseTemplateId }).(pulumi.IntOutput)
 }
@@ -413,8 +403,6 @@ func (o DefenseTemplateOutput) TemplateOrigin() pulumi.StringOutput {
 }
 
 // The type of the protection rule template. Valid values:
-// - **user_default:** default template.
-// - **user_custom:** custom template.
 func (o DefenseTemplateOutput) TemplateType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefenseTemplate) pulumi.StringOutput { return v.TemplateType }).(pulumi.StringOutput)
 }

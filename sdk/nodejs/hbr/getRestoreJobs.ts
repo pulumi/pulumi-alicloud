@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *
@@ -57,11 +57,11 @@ export interface GetRestoreJobsArgs {
      */
     restoreIds?: string[];
     /**
-     * The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+     * The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
      */
     restoreType: string;
     /**
-     * The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+     * The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
      */
     sourceTypes?: string[];
     /**
@@ -73,7 +73,7 @@ export interface GetRestoreJobsArgs {
      */
     targetBuckets?: string[];
     /**
-     * Valid while sourceType equals `NAS`. The list of destination File System IDs.
+     * Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
      */
     targetFileSystemIds?: string[];
     /**
@@ -94,22 +94,49 @@ export interface GetRestoreJobsResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of restore job IDs.
+     */
     readonly ids: string[];
+    /**
+     * A list of Hbr restore jobs.
+     */
     readonly jobs: outputs.hbr.GetRestoreJobsJob[];
     readonly outputFile?: string;
     readonly restoreIds?: string[];
+    /**
+     * (String) The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
+     */
     readonly restoreType: string;
+    /**
+     * (String) The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
+     */
     readonly sourceTypes?: string[];
+    /**
+     * (String) The status of restore job.
+     */
     readonly status?: string;
+    /**
+     * (String) The name of target ofo OSS bucket.
+     */
     readonly targetBuckets?: string[];
+    /**
+     * (String) The ID of destination file system.
+     */
     readonly targetFileSystemIds?: string[];
+    /**
+     * (String) The ID of target ECS instance.
+     */
     readonly targetInstanceIds?: string[];
+    /**
+     * (String) The ID of backup vault.
+     */
     readonly vaultIds?: string[];
 }
 /**
  * This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.133.0+.
+ * > **NOTE:** Available since v1.133.0.
  *
  * ## Example Usage
  *
@@ -157,11 +184,11 @@ export interface GetRestoreJobsOutputArgs {
      */
     restoreIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+     * The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
      */
     restoreType: pulumi.Input<string>;
     /**
-     * The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+     * The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
      */
     sourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -173,7 +200,7 @@ export interface GetRestoreJobsOutputArgs {
      */
     targetBuckets?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Valid while sourceType equals `NAS`. The list of destination File System IDs.
+     * Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
      */
     targetFileSystemIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

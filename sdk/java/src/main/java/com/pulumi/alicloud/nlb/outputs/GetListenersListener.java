@@ -14,62 +14,62 @@ import java.util.Objects;
 @CustomType
 public final class GetListenersListener {
     /**
-     * @return ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
+     * @return (Bool) ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
      * 
      */
     private Boolean alpnEnabled;
     /**
-     * @return The ALPN policy.
+     * @return (String) The ALPN policy.
      * 
      */
     private String alpnPolicy;
     /**
-     * @return CA certificate list information. Currently, only one CA certificate can be added. **NOTE:** This parameter only takes effect for `TCPSSL` listeners.
+     * @return (List) CA certificate list information. Currently, only one CA certificate can be added.
      * 
      */
     private List<String> caCertificateIds;
     /**
-     * @return Whether to start two-way authentication.
+     * @return (Bool) Whether to start two-way authentication.
      * 
      */
     private Boolean caEnabled;
     /**
-     * @return Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
+     * @return (List) Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
      * 
      */
     private List<String> certificateIds;
     /**
-     * @return The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
+     * @return (Int) The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
      * 
      */
     private Integer cps;
     /**
-     * @return Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
+     * @return (String) Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
      * 
      */
     private String endPort;
     /**
-     * @return The ID of the Nlb Listener.
+     * @return (String) The ID of the Nlb Listener.
      * 
      */
     private String id;
     /**
-     * @return Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
+     * @return (Int) Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
      * 
      */
     private Integer idleTimeout;
     /**
-     * @return Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at({@literal @}), underscores (_), and dashes (-).
+     * @return (String) Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at({@literal @}), underscores (_), and dashes (-).
      * 
      */
     private String listenerDescription;
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     private String listenerId;
     /**
-     * @return Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
+     * @return (Int) Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
      * 
      */
     private Integer listenerPort;
@@ -79,126 +79,126 @@ public final class GetListenersListener {
      */
     private String listenerProtocol;
     /**
-     * @return The ID of the network-based server load balancer instance.
+     * @return (String) The ID of the network-based server load balancer instance.
      * 
      */
     private String loadBalancerId;
     /**
-     * @return The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
+     * @return (Int) The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
      * 
      */
     private Integer mss;
     /**
-     * @return Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
+     * @return (Bool) Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
      * 
      */
     private Boolean proxyProtocolEnabled;
     /**
-     * @return Indicates whether fine-grained monitoring is enabled.
+     * @return (Bool) Indicates whether fine-grained monitoring is enabled.
      * 
      */
     private Boolean secSensorEnabled;
     /**
-     * @return Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`. **Note:** This parameter only takes effect for `TCPSSL` listeners.
+     * @return (String) Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`.
      * 
      */
     private String securityPolicyId;
     /**
-     * @return The ID of the server group.
+     * @return (String) The ID of the server group.
      * 
      */
     private String serverGroupId;
     /**
-     * @return Full Port listens to the starting port. Valid values: `0` ~ `65535`.
+     * @return (String) Full Port listens to the starting port. Valid values: `0` ~ `65535`.
      * 
      */
     private String startPort;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
 
     private GetListenersListener() {}
     /**
-     * @return ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
+     * @return (Bool) ndicates whether Application-Layer Protocol Negotiation (ALPN) is enabled.
      * 
      */
     public Boolean alpnEnabled() {
         return this.alpnEnabled;
     }
     /**
-     * @return The ALPN policy.
+     * @return (String) The ALPN policy.
      * 
      */
     public String alpnPolicy() {
         return this.alpnPolicy;
     }
     /**
-     * @return CA certificate list information. Currently, only one CA certificate can be added. **NOTE:** This parameter only takes effect for `TCPSSL` listeners.
+     * @return (List) CA certificate list information. Currently, only one CA certificate can be added.
      * 
      */
     public List<String> caCertificateIds() {
         return this.caCertificateIds;
     }
     /**
-     * @return Whether to start two-way authentication.
+     * @return (Bool) Whether to start two-way authentication.
      * 
      */
     public Boolean caEnabled() {
         return this.caEnabled;
     }
     /**
-     * @return Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
+     * @return (List) Server certificate list information. Currently, only one server certificate can be added. This parameter only takes effect for `TCPSSL` listeners.
      * 
      */
     public List<String> certificateIds() {
         return this.certificateIds;
     }
     /**
-     * @return The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
+     * @return (Int) The new connection speed limit for a network-based load balancing instance per second. Valid values: `0` ~ `1000000`. `0` indicates unlimited speed.
      * 
      */
     public Integer cps() {
         return this.cps;
     }
     /**
-     * @return Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
+     * @return (String) Full port listening end port. Valid values: `0` ~ `65535`. The value of the end port is less than the start port.
      * 
      */
     public String endPort() {
         return this.endPort;
     }
     /**
-     * @return The ID of the Nlb Listener.
+     * @return (String) The ID of the Nlb Listener.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
+     * @return (Int) Connection idle timeout time. Unit: seconds. Valid values: `1` ~ `900`.
      * 
      */
     public Integer idleTimeout() {
         return this.idleTimeout;
     }
     /**
-     * @return Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at({@literal @}), underscores (_), and dashes (-).
+     * @return (String) Custom listener name. The length is limited to 2 to 256 characters, supports Chinese and English letters, and can include numbers, commas (,), half-width periods (.), half-width semicolons (;), forward slashes (/), at({@literal @}), underscores (_), and dashes (-).
      * 
      */
     public String listenerDescription() {
         return this.listenerDescription;
     }
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public String listenerId() {
         return this.listenerId;
     }
     /**
-     * @return Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
+     * @return (Int) Listening port. Valid values: `0` ~ `65535`. `0`: indicates that full port listening is used. When set to 0, you must configure `StartPort` and `EndPort`.
      * 
      */
     public Integer listenerPort() {
@@ -212,56 +212,56 @@ public final class GetListenersListener {
         return this.listenerProtocol;
     }
     /**
-     * @return The ID of the network-based server load balancer instance.
+     * @return (String) The ID of the network-based server load balancer instance.
      * 
      */
     public String loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * @return The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
+     * @return (Int) The maximum segment size of the TCP message. Unit: Bytes. Valid values: `0` ~ `1500`. `0` indicates that the MSS value of the TCP message is not modified. only `TCP` and `TCPSSL` listeners support this field value.
      * 
      */
     public Integer mss() {
         return this.mss;
     }
     /**
-     * @return Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
+     * @return (Bool) Whether to enable the Proxy Protocol to carry the source address of the client to the backend server.
      * 
      */
     public Boolean proxyProtocolEnabled() {
         return this.proxyProtocolEnabled;
     }
     /**
-     * @return Indicates whether fine-grained monitoring is enabled.
+     * @return (Bool) Indicates whether fine-grained monitoring is enabled.
      * 
      */
     public Boolean secSensorEnabled() {
         return this.secSensorEnabled;
     }
     /**
-     * @return Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`. **Note:** This parameter only takes effect for `TCPSSL` listeners.
+     * @return (String) Security policy ID. Support system security policies and custom security policies. Valid values: `tlsCipherPolicy10`, `tlsCipherPolicy11`, `tlsCipherPolicy12`, `tlsCipherPolicy12Strict`, or `tlsCipherPolicy12StrictWith13`.
      * 
      */
     public String securityPolicyId() {
         return this.securityPolicyId;
     }
     /**
-     * @return The ID of the server group.
+     * @return (String) The ID of the server group.
      * 
      */
     public String serverGroupId() {
         return this.serverGroupId;
     }
     /**
-     * @return Full Port listens to the starting port. Valid values: `0` ~ `65535`.
+     * @return (String) Full Port listens to the starting port. Valid values: `0` ~ `65535`.
      * 
      */
     public String startPort() {
         return this.startPort;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

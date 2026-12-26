@@ -51,7 +51,7 @@ class GetRouteEntriesResult:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> Optional[_builtins.str]:
         """
-        The destination CIDR block of the conflicted route entry.
+        (String) The destination CIDR block of the conflicted route entry.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -59,7 +59,7 @@ class GetRouteEntriesResult:
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetRouteEntriesEntryResult']:
         """
-        A list of CEN Route Entries. Each element contains the following attributes:
+        A list of CEN Route Entries.
         """
         return pulumi.get(self, "entries")
 
@@ -75,7 +75,7 @@ class GetRouteEntriesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of the CEN child instance.
+        (String) ID of the CEN child instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -88,7 +88,7 @@ class GetRouteEntriesResult:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> _builtins.str:
         """
-        ID of the route table.
+        (String) ID of the route table.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -114,6 +114,8 @@ def get_route_entries(cidr_block: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRouteEntriesResult:
     """
     This data source provides CEN Route Entries available to the user.
+
+    > **NOTE:** Available since v1.20.0+
 
     ## Example Usage
 
@@ -154,6 +156,8 @@ def get_route_entries_output(cidr_block: pulumi.Input[Optional[_builtins.str]] =
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouteEntriesResult]:
     """
     This data source provides CEN Route Entries available to the user.
+
+    > **NOTE:** Available since v1.20.0+
 
     ## Example Usage
 

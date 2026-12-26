@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolTaintResult
     {
         /// <summary>
-        /// The scheduling policy.
+        /// (String) The scheduling policy.
         /// </summary>
         public readonly string Effect;
         /// <summary>
-        /// The key of a taint.
+        /// (String) The key of a taint.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The value of a taint.
+        /// (String) The value of a taint.
         /// </summary>
         public readonly string Value;
 

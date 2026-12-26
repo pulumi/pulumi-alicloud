@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
 //
-// > **NOTE:**  Available in 1.93.0+.
+// > **NOTE:** Available since v1.93.0+.
 //
 // ## Example Usage
 //
@@ -69,23 +69,23 @@ type GetPolicyAttachmentsArgs struct {
 
 // A collection of values returned by getPolicyAttachments.
 type GetPolicyAttachmentsResult struct {
-	// A list of Resource Manager Policy Attachment. Each element contains the following attributes:
+	// A list of Resource Manager Policy Attachment.
 	Attachments []GetPolicyAttachmentsAttachment `pulumi:"attachments"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Resource Manager Policy Attachment IDs.
+	// (List) A list of Resource Manager Policy Attachment IDs.
 	Ids        []string `pulumi:"ids"`
 	Language   *string  `pulumi:"language"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The name of the policy.
+	// (String) The name of the policy.
 	PolicyName *string `pulumi:"policyName"`
-	// The type of the policy.
+	// (String) The type of the policy.
 	PolicyType *string `pulumi:"policyType"`
-	// The name of the object to which the policy is attached.
+	// (String) The name of the object to which the policy is attached.
 	PrincipalName *string `pulumi:"principalName"`
-	// The type of the object to which the policy is attached.
+	// (String) The type of the object to which the policy is attached.
 	PrincipalType *string `pulumi:"principalType"`
-	// The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
+	// (String) The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
@@ -131,7 +131,7 @@ func (o GetPolicyAttachmentsResultOutput) ToGetPolicyAttachmentsResultOutputWith
 	return o
 }
 
-// A list of Resource Manager Policy Attachment. Each element contains the following attributes:
+// A list of Resource Manager Policy Attachment.
 func (o GetPolicyAttachmentsResultOutput) Attachments() GetPolicyAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) []GetPolicyAttachmentsAttachment { return v.Attachments }).(GetPolicyAttachmentsAttachmentArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetPolicyAttachmentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Resource Manager Policy Attachment IDs.
+// (List) A list of Resource Manager Policy Attachment IDs.
 func (o GetPolicyAttachmentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -154,27 +154,27 @@ func (o GetPolicyAttachmentsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The name of the policy.
+// (String) The name of the policy.
 func (o GetPolicyAttachmentsResultOutput) PolicyName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) *string { return v.PolicyName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the policy.
+// (String) The type of the policy.
 func (o GetPolicyAttachmentsResultOutput) PolicyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) *string { return v.PolicyType }).(pulumi.StringPtrOutput)
 }
 
-// The name of the object to which the policy is attached.
+// (String) The name of the object to which the policy is attached.
 func (o GetPolicyAttachmentsResultOutput) PrincipalName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) *string { return v.PrincipalName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the object to which the policy is attached.
+// (String) The type of the object to which the policy is attached.
 func (o GetPolicyAttachmentsResultOutput) PrincipalType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) *string { return v.PrincipalType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
+// (String) The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
 func (o GetPolicyAttachmentsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPolicyAttachmentsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }

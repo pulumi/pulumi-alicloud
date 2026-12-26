@@ -107,11 +107,11 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+     * The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`&#92;(AUTO_INCREMENT&#92;)[`beginNumber`,bits]`nameSuffix`.
      * name_prefix: the prefix of the hostname.
      * (AUTO_INCREMENT): the sort method. This is a static field.
-     * begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-     * bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+     * begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+     * bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
      * name_suffix: the suffix of the hostname. This field is optional.
      * 
      */
@@ -119,11 +119,11 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
     private @Nullable Output<String> containerGroupName;
 
     /**
-     * @return The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+     * @return The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`&#92;(AUTO_INCREMENT&#92;)[`beginNumber`,bits]`nameSuffix`.
      * name_prefix: the prefix of the hostname.
      * (AUTO_INCREMENT): the sort method. This is a static field.
-     * begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-     * bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+     * begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+     * bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
      * name_suffix: the suffix of the hostname. This field is optional.
      * 
      */
@@ -147,14 +147,14 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+     * Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
      * 
      */
     @Import(name="costOptimization")
     private @Nullable Output<Boolean> costOptimization;
 
     /**
-     * @return Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+     * @return Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
      * 
      */
     public Optional<Output<Boolean>> costOptimization() {
@@ -241,14 +241,18 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * dns policy of contain group.
+     * The DNS policy of the container group. Valid values:
+     * - `Default`: Inherit the DNS settings of the runtime environment.
+     * - `None`: Use the DNS settings specified by the DNS configuration parameters.
      * 
      */
     @Import(name="dnsPolicy")
     private @Nullable Output<String> dnsPolicy;
 
     /**
-     * @return dns policy of contain group.
+     * @return The DNS policy of the container group. Valid values:
+     * - `Default`: Inherit the DNS settings of the runtime environment.
+     * - `None`: Use the DNS settings specified by the DNS configuration parameters.
      * 
      */
     public Optional<Output<String>> dnsPolicy() {
@@ -317,7 +321,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-     * Default to false.
+     * Default to `false`.
      * 
      */
     @Import(name="forceDelete")
@@ -325,7 +329,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-     * Default to false.
+     * Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> forceDelete() {
@@ -425,14 +429,14 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+     * The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      * 
      */
     @Import(name="instanceFamilyLevel")
     private @Nullable Output<String> instanceFamilyLevel;
 
     /**
-     * @return The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+     * @return The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      * 
      */
     public Optional<Output<String>> instanceFamilyLevel() {
@@ -500,14 +504,14 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Specifies whether to overwrite the data. Valid values: true, false.
+     * Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
      * 
      */
     @Import(name="override")
     private @Nullable Output<Boolean> override;
 
     /**
-     * @return Specifies whether to overwrite the data. Valid values: true, false.
+     * @return Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> override() {
@@ -898,11 +902,11 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param containerGroupName The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+         * @param containerGroupName The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`&#92;(AUTO_INCREMENT&#92;)[`beginNumber`,bits]`nameSuffix`.
          * name_prefix: the prefix of the hostname.
          * (AUTO_INCREMENT): the sort method. This is a static field.
-         * begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-         * bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+         * begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+         * bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
          * name_suffix: the suffix of the hostname. This field is optional.
          * 
          * @return builder
@@ -914,11 +918,11 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param containerGroupName The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+         * @param containerGroupName The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`&#92;(AUTO_INCREMENT&#92;)[`beginNumber`,bits]`nameSuffix`.
          * name_prefix: the prefix of the hostname.
          * (AUTO_INCREMENT): the sort method. This is a static field.
-         * begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-         * bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+         * begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+         * bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
          * name_suffix: the suffix of the hostname. This field is optional.
          * 
          * @return builder
@@ -960,7 +964,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param costOptimization Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+         * @param costOptimization Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
          * 
          * @return builder
          * 
@@ -971,7 +975,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param costOptimization Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+         * @param costOptimization Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
          * 
          * @return builder
          * 
@@ -1101,7 +1105,9 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param dnsPolicy dns policy of contain group.
+         * @param dnsPolicy The DNS policy of the container group. Valid values:
+         * - `Default`: Inherit the DNS settings of the runtime environment.
+         * - `None`: Use the DNS settings specified by the DNS configuration parameters.
          * 
          * @return builder
          * 
@@ -1112,7 +1118,9 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param dnsPolicy dns policy of contain group.
+         * @param dnsPolicy The DNS policy of the container group. Valid values:
+         * - `Default`: Inherit the DNS settings of the runtime environment.
+         * - `None`: Use the DNS settings specified by the DNS configuration parameters.
          * 
          * @return builder
          * 
@@ -1207,7 +1215,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param forceDelete The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-         * Default to false.
+         * Default to `false`.
          * 
          * @return builder
          * 
@@ -1219,7 +1227,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param forceDelete The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-         * Default to false.
+         * Default to `false`.
          * 
          * @return builder
          * 
@@ -1388,7 +1396,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param instanceFamilyLevel The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+         * @param instanceFamilyLevel The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
          * 
          * @return builder
          * 
@@ -1399,7 +1407,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param instanceFamilyLevel The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+         * @param instanceFamilyLevel The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
          * 
          * @return builder
          * 
@@ -1503,7 +1511,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param override Specifies whether to overwrite the data. Valid values: true, false.
+         * @param override Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -1514,7 +1522,7 @@ public final class EciScalingConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param override Specifies whether to overwrite the data. Valid values: true, false.
+         * @param override Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
          * 
          * @return builder
          * 

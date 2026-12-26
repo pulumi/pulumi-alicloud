@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.DataWorks.Outputs
     public sealed class DiAlarmRuleNotificationSettingsNotificationReceiver
     {
         /// <summary>
-        /// The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+        /// The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
         /// </summary>
         public readonly string? ReceiverType;
         /// <summary>

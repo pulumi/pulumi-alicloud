@@ -16,14 +16,14 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
     public static final PublicNetworkAddressReplicaSetArgs Empty = new PublicNetworkAddressReplicaSetArgs();
 
     /**
-     * The connection address of the node.
+     * (String) The connection address of the node.
      * 
      */
     @Import(name="connectionDomain")
     private @Nullable Output<String> connectionDomain;
 
     /**
-     * @return The connection address of the node.
+     * @return (String) The connection address of the node.
      * 
      */
     public Optional<Output<String>> connectionDomain() {
@@ -31,14 +31,14 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
     }
 
     /**
-     * The connection port of the node.
+     * (String) The connection port of the node.
      * 
      */
     @Import(name="connectionPort")
     private @Nullable Output<String> connectionPort;
 
     /**
-     * @return The connection port of the node.
+     * @return (String) The connection port of the node.
      * 
      */
     public Optional<Output<String>> connectionPort() {
@@ -46,14 +46,14 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
     }
 
     /**
-     * The connection type.
+     * (String) The connection type.
      * 
      */
     @Import(name="connectionType")
     private @Nullable Output<String> connectionType;
 
     /**
-     * @return The connection type.
+     * @return (String) The connection type.
      * 
      */
     public Optional<Output<String>> connectionType() {
@@ -61,14 +61,14 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
     }
 
     /**
-     * The network type, should be always &#34;Public&#34;.
+     * (String) The network type, should be always &#34;Public&#34;.
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The network type, should be always &#34;Public&#34;.
+     * @return (String) The network type, should be always &#34;Public&#34;.
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -76,14 +76,14 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
     }
 
     /**
-     * The role of the node.
+     * (String) The role of the node.
      * 
      */
     @Import(name="replicaSetRole")
     private @Nullable Output<String> replicaSetRole;
 
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<Output<String>> replicaSetRole() {
@@ -91,14 +91,14 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
     }
 
     /**
-     * The id of the role.
+     * (String) The id of the role.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The id of the role.
+     * @return (String) The id of the role.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -135,7 +135,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param connectionDomain The connection address of the node.
+         * @param connectionDomain (String) The connection address of the node.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param connectionDomain The connection address of the node.
+         * @param connectionDomain (String) The connection address of the node.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param connectionPort The connection port of the node.
+         * @param connectionPort (String) The connection port of the node.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param connectionPort The connection port of the node.
+         * @param connectionPort (String) The connection port of the node.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param connectionType The connection type.
+         * @param connectionType (String) The connection type.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param connectionType The connection type.
+         * @param connectionType (String) The connection type.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param networkType The network type, should be always &#34;Public&#34;.
+         * @param networkType (String) The network type, should be always &#34;Public&#34;.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param networkType The network type, should be always &#34;Public&#34;.
+         * @param networkType (String) The network type, should be always &#34;Public&#34;.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param replicaSetRole The role of the node.
+         * @param replicaSetRole (String) The role of the node.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param replicaSetRole The role of the node.
+         * @param replicaSetRole (String) The role of the node.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param roleId The id of the role.
+         * @param roleId (String) The id of the role.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class PublicNetworkAddressReplicaSetArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param roleId The id of the role.
+         * @param roleId (String) The id of the role.
          * 
          * @return builder
          * 

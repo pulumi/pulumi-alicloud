@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Ecs Elasticity Assurance available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0
  *
  * ## Example Usage
  *
@@ -71,7 +71,7 @@ export interface GetElasticityAssurancesArgs {
  */
 export interface GetElasticityAssurancesResult {
     /**
-     * A list of Elasticity Assurance Entries. Each element contains the following attributes:
+     * A list of Elasticity Assurance Entries.
      */
     readonly assurances: outputs.ecs.GetElasticityAssurancesAssurance[];
     /**
@@ -79,28 +79,28 @@ export interface GetElasticityAssurancesResult {
      */
     readonly id: string;
     /**
-     * A list of Elasticity Assurance IDs.
+     * (List) A list of Elasticity Assurance IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     readonly privatePoolOptionsIds?: string[];
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+     * (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
      */
     readonly status?: string;
     /**
-     * A mapping of tags to assign to the Capacity Reservation.
+     * (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
      */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides Ecs Elasticity Assurance available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0
  *
  * ## Example Usage
  *

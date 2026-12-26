@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ocean
         /// <summary>
         /// This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Ocean
         /// <summary>
         /// This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Ocean
         /// <summary>
         /// This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.203.0+.
+        /// &gt; **NOTE:** Available since v1.203.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -120,6 +120,9 @@ namespace Pulumi.AliCloud.Ocean
 
     public sealed class GetBaseInstancesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -178,7 +181,7 @@ namespace Pulumi.AliCloud.Ocean
         public string? SearchKey { get; set; }
 
         /// <summary>
-        /// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+        /// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -191,6 +194,9 @@ namespace Pulumi.AliCloud.Ocean
 
     public sealed class GetBaseInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -249,7 +255,7 @@ namespace Pulumi.AliCloud.Ocean
         public Input<string>? SearchKey { get; set; }
 
         /// <summary>
-        /// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+        /// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -270,16 +276,34 @@ namespace Pulumi.AliCloud.Ocean
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) OceanBase cluster ID.
+        /// </summary>
         public readonly string? InstanceId;
+        /// <summary>
+        /// (String) OceanBase cluster name.
+        /// </summary>
         public readonly string? InstanceName;
+        /// <summary>
+        /// A list of Ocean Base Instances.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetBaseInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Instance names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
+        /// <summary>
+        /// (String) The ID of the enterprise resource group to which the instance resides.
+        /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SearchKey;
+        /// <summary>
+        /// (String) The status of the resource.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

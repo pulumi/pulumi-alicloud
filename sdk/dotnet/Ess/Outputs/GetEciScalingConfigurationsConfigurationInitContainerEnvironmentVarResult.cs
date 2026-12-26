@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationInitContainerEnvironmentVarResult
     {
         /// <summary>
-        /// Field reference path.
+        /// (String) Field reference path.
         /// </summary>
         public readonly string FieldRefFieldPath;
         /// <summary>
-        /// Name of the environment variable.
+        /// (String) Name of the environment variable.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Value of the environment variable.
+        /// (String) Value of the environment variable.
         /// </summary>
         public readonly string Value;
 

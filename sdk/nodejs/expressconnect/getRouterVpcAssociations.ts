@@ -97,16 +97,16 @@ export interface GetRouterVpcAssociationsArgs {
  */
 export interface GetRouterVpcAssociationsResult {
     /**
-     * The ID of the association between the Express Connect Router and the VPC.
+     * (String) The ID of the association between the Express Connect Router and the VPC.
      */
     readonly associationId?: string;
     readonly associationRegionId?: string;
     /**
-     * A list of Vpc Associations. Each element contains the following attributes:
+     * A list of Vpc Associations.
      */
     readonly associations: outputs.expressconnect.GetRouterVpcAssociationsAssociation[];
     /**
-     * The ID of the Express Connect Router instance.
+     * (String) The ID of the Express Connect Router instance.
      */
     readonly ecrId: string;
     /**
@@ -116,11 +116,11 @@ export interface GetRouterVpcAssociationsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the association.
+     * (String) The status of the association.
      */
     readonly status?: string;
     /**
-     * The ID of the VPC instance.
+     * (String) The ID of the VPC instance.
      */
     readonly vpcId?: string;
 }

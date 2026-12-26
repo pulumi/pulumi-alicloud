@@ -130,7 +130,7 @@ type ShardingNetworkPrivateAddress struct {
 	AccountPassword pulumi.StringPtrOutput `pulumi:"accountPassword"`
 	// The ID of the sharded cluster instance.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	NetworkAddresses ShardingNetworkPrivateAddressNetworkAddressArrayOutput `pulumi:"networkAddresses"`
 	// The ID of the Shard node or ConfigServer node.
 	NodeId pulumi.StringOutput `pulumi:"nodeId"`
@@ -195,7 +195,7 @@ type shardingNetworkPrivateAddressState struct {
 	AccountPassword *string `pulumi:"accountPassword"`
 	// The ID of the sharded cluster instance.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	NetworkAddresses []ShardingNetworkPrivateAddressNetworkAddress `pulumi:"networkAddresses"`
 	// The ID of the Shard node or ConfigServer node.
 	NodeId *string `pulumi:"nodeId"`
@@ -215,7 +215,7 @@ type ShardingNetworkPrivateAddressState struct {
 	AccountPassword pulumi.StringPtrInput
 	// The ID of the sharded cluster instance.
 	DbInstanceId pulumi.StringPtrInput
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	NetworkAddresses ShardingNetworkPrivateAddressNetworkAddressArrayInput
 	// The ID of the Shard node or ConfigServer node.
 	NodeId pulumi.StringPtrInput
@@ -377,7 +377,7 @@ func (o ShardingNetworkPrivateAddressOutput) DbInstanceId() pulumi.StringOutput 
 	return o.ApplyT(func(v *ShardingNetworkPrivateAddress) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The connection string of the instance.
+// (String) The connection string of the instance.
 func (o ShardingNetworkPrivateAddressOutput) NetworkAddresses() ShardingNetworkPrivateAddressNetworkAddressArrayOutput {
 	return o.ApplyT(func(v *ShardingNetworkPrivateAddress) ShardingNetworkPrivateAddressNetworkAddressArrayOutput {
 		return v.NetworkAddresses

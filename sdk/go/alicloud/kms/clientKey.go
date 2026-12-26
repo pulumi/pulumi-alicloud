@@ -82,7 +82,7 @@ type ClientKey struct {
 
 	// ClientKey's parent Application Access Point name.
 	AapName pulumi.StringOutput `pulumi:"aapName"`
-	// Create timestamp, e.g. "2022-08-10T08:03:30Z".
+	// (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ClientKey expiration time. Example: "2027-08-10 T08:03:30Z".
 	NotAfter pulumi.StringPtrOutput `pulumi:"notAfter"`
@@ -139,7 +139,7 @@ func GetClientKey(ctx *pulumi.Context,
 type clientKeyState struct {
 	// ClientKey's parent Application Access Point name.
 	AapName *string `pulumi:"aapName"`
-	// Create timestamp, e.g. "2022-08-10T08:03:30Z".
+	// (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
 	CreateTime *string `pulumi:"createTime"`
 	// The ClientKey expiration time. Example: "2027-08-10 T08:03:30Z".
 	NotAfter *string `pulumi:"notAfter"`
@@ -154,7 +154,7 @@ type clientKeyState struct {
 type ClientKeyState struct {
 	// ClientKey's parent Application Access Point name.
 	AapName pulumi.StringPtrInput
-	// Create timestamp, e.g. "2022-08-10T08:03:30Z".
+	// (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
 	CreateTime pulumi.StringPtrInput
 	// The ClientKey expiration time. Example: "2027-08-10 T08:03:30Z".
 	NotAfter pulumi.StringPtrInput
@@ -295,7 +295,7 @@ func (o ClientKeyOutput) AapName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientKey) pulumi.StringOutput { return v.AapName }).(pulumi.StringOutput)
 }
 
-// Create timestamp, e.g. "2022-08-10T08:03:30Z".
+// (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
 func (o ClientKeyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientKey) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

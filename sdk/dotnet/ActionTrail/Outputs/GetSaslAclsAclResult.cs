@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetSaslAclsAclResult
     {
         /// <summary>
-        /// The operation type of the sasl acl.
+        /// (String) The operation type of the sasl acl.
         /// </summary>
         public readonly string AclOperationType;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly string AclResourceName;
         /// <summary>
-        /// The resource pattern type of the sasl acl.
+        /// (String) The resource pattern type of the sasl acl.
         /// </summary>
         public readonly string AclResourcePatternType;
         /// <summary>
-        /// Get results for the specified resource type.
+        /// Get results for the specified resource type. Valid values: `Group`, `Topic`.
         /// </summary>
         public readonly string AclResourceType;
         /// <summary>
-        /// The host of the sasl acl.
+        /// (String) The host of the sasl acl.
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// (Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `&lt;instance_id&gt;:&lt;username&gt;:&lt;acl_resource_type&gt;:&lt;acl_resource_name&gt;:&lt;acl_resource_pattern_type&gt;:&lt;acl_operation_type&gt;`.
+        /// (String, Available since v1.285.0) The resource ID in terraform of Sasl Acl. It formats as `&lt;instance_id&gt;:&lt;username&gt;:&lt;acl_resource_type&gt;:&lt;acl_resource_name&gt;:&lt;acl_resource_pattern_type&gt;:&lt;acl_operation_type&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>

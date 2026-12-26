@@ -16,22 +16,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCustomRoutingEndpointGroupDestinationsResult {
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     private String acceleratorId;
     /**
-     * @return A list of Custom Routing Endpoint Group Destinations. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoint Group Destinations.
      * 
      */
     private List<GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination> customRoutingEndpointGroupDestinations;
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     private @Nullable String endpointGroupId;
     /**
-     * @return The start port of the backend service port range of the endpoint group.
+     * @return (Int) The start port of the backend service port range of the endpoint group.
      * 
      */
     private @Nullable Integer fromPort;
@@ -42,7 +42,7 @@ public final class GetCustomRoutingEndpointGroupDestinationsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     private @Nullable String listenerId;
@@ -50,40 +50,40 @@ public final class GetCustomRoutingEndpointGroupDestinationsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The backend service protocol of the endpoint group.
+     * @return (List) The backend service protocol of the endpoint group.
      * 
      */
     private @Nullable List<String> protocols;
     /**
-     * @return The end port of the backend service port range of the endpoint group.
+     * @return (Int) The end port of the backend service port range of the endpoint group.
      * 
      */
     private @Nullable Integer toPort;
 
     private GetCustomRoutingEndpointGroupDestinationsResult() {}
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     public String acceleratorId() {
         return this.acceleratorId;
     }
     /**
-     * @return A list of Custom Routing Endpoint Group Destinations. Each element contains the following attributes:
+     * @return A list of Custom Routing Endpoint Group Destinations.
      * 
      */
     public List<GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestination> customRoutingEndpointGroupDestinations() {
         return this.customRoutingEndpointGroupDestinations;
     }
     /**
-     * @return The ID of the Custom Routing Endpoint Group.
+     * @return (String) The ID of the Custom Routing Endpoint Group.
      * 
      */
     public Optional<String> endpointGroupId() {
         return Optional.ofNullable(this.endpointGroupId);
     }
     /**
-     * @return The start port of the backend service port range of the endpoint group.
+     * @return (Int) The start port of the backend service port range of the endpoint group.
      * 
      */
     public Optional<Integer> fromPort() {
@@ -100,7 +100,7 @@ public final class GetCustomRoutingEndpointGroupDestinationsResult {
         return this.ids;
     }
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public Optional<String> listenerId() {
@@ -116,14 +116,14 @@ public final class GetCustomRoutingEndpointGroupDestinationsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The backend service protocol of the endpoint group.
+     * @return (List) The backend service protocol of the endpoint group.
      * 
      */
     public List<String> protocols() {
         return this.protocols == null ? List.of() : this.protocols;
     }
     /**
-     * @return The end port of the backend service port range of the endpoint group.
+     * @return (Int) The end port of the backend service port range of the endpoint group.
      * 
      */
     public Optional<Integer> toPort() {

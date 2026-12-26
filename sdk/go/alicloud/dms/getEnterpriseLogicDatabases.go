@@ -31,7 +31,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			dmsEnterpriseInstancesDs, err := dms.GetEnterpriseInstances(ctx, &dms.GetEnterpriseInstancesArgs{
+//			_, err := dms.GetEnterpriseInstances(ctx, &dms.GetEnterpriseInstancesArgs{
 //				InstanceType: pulumi.StringRef("mysql"),
 //				SearchKey:    pulumi.StringRef("tf-test-no-deleting"),
 //			}, nil)
@@ -39,7 +39,7 @@ import (
 //				return err
 //			}
 //			_default, err := dms.GetEnterpriseLogicDatabases(ctx, &dms.GetEnterpriseLogicDatabasesArgs{
-//				InstanceId: dmsEnterpriseInstancesDs.Instances[0].InstanceId,
+//				OutputFile: pulumi.StringRef("logic_databases.json"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -70,11 +70,11 @@ type GetEnterpriseLogicDatabasesArgs struct {
 
 // A collection of values returned by getEnterpriseLogicDatabases.
 type GetEnterpriseLogicDatabasesResult struct {
-	// A list of Logic Database Entries. Each element contains the following attributes:
+	// A list of Logic Database Entries.
 	Databases []GetEnterpriseLogicDatabasesDatabase `pulumi:"databases"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Logic Database IDs.
+	// (List) A list of Logic Database IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -111,7 +111,7 @@ func (o GetEnterpriseLogicDatabasesResultOutput) ToGetEnterpriseLogicDatabasesRe
 	return o
 }
 
-// A list of Logic Database Entries. Each element contains the following attributes:
+// A list of Logic Database Entries.
 func (o GetEnterpriseLogicDatabasesResultOutput) Databases() GetEnterpriseLogicDatabasesDatabaseArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesResult) []GetEnterpriseLogicDatabasesDatabase { return v.Databases }).(GetEnterpriseLogicDatabasesDatabaseArrayOutput)
 }
@@ -121,7 +121,7 @@ func (o GetEnterpriseLogicDatabasesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Logic Database IDs.
+// (List) A list of Logic Database IDs.
 func (o GetEnterpriseLogicDatabasesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnterpriseLogicDatabasesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

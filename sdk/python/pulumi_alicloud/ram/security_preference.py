@@ -24,6 +24,7 @@ class SecurityPreferenceArgs:
                  allow_user_to_manage_access_keys: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_mfa_devices: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_personal_ding_talk: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_to_manage_service_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_save_mfa_ticket: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_mfa_for_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  login_network_masks: pulumi.Input[Optional[_builtins.str]] = None,
@@ -51,6 +52,7 @@ class SecurityPreferenceArgs:
         :param pulumi.Input[_builtins.bool] allow_user_to_manage_personal_ding_talk: Whether to allow RAM users to independently manage the binding and unbinding of personal DingTalk. Value:
                - true (default): Allowed.
                - false: not allowed.
+        :param pulumi.Input[_builtins.bool] allow_user_to_manage_service_credentials: Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
         :param pulumi.Input[_builtins.bool] enable_save_mfa_ticket: Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
                - true: Allow.
                - false (default): Not allowed.
@@ -64,8 +66,8 @@ class SecurityPreferenceArgs:
                
                Configure a maximum of 40 logon masks, with a total length of 512 characters.
         :param pulumi.Input[_builtins.int] login_session_duration: The validity period of the logon session of RAM users.
-               Valid values: 1 to 24. Unit: hours.
-               Default value: 6.
+               Valid values: `1` to `24`. Unit: hours.
+               Default value: `6`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_access_keys: The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_users: The maximum idle time (days) of the RAM user. If the RAM user has the console logon enabled, the console logon will be automatically disabled on the next day after the continuous logon time (excluding SSO logon time) reaches this time. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.str] mfa_operation_for_login: MFA must be used during logon (replace the original EnforceMFAForLogin parameter, the original parameter is still valid, we recommend that you update it to a new parameter). Value:
@@ -91,6 +93,8 @@ class SecurityPreferenceArgs:
             pulumi.set(__self__, "allow_user_to_manage_mfa_devices", allow_user_to_manage_mfa_devices)
         if allow_user_to_manage_personal_ding_talk is not None:
             pulumi.set(__self__, "allow_user_to_manage_personal_ding_talk", allow_user_to_manage_personal_ding_talk)
+        if allow_user_to_manage_service_credentials is not None:
+            pulumi.set(__self__, "allow_user_to_manage_service_credentials", allow_user_to_manage_service_credentials)
         if enable_save_mfa_ticket is not None:
             pulumi.set(__self__, "enable_save_mfa_ticket", enable_save_mfa_ticket)
         if enforce_mfa_for_login is not None:
@@ -184,6 +188,18 @@ class SecurityPreferenceArgs:
         pulumi.set(self, "allow_user_to_manage_personal_ding_talk", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowUserToManageServiceCredentials")
+    def allow_user_to_manage_service_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+        """
+        return pulumi.get(self, "allow_user_to_manage_service_credentials")
+
+    @allow_user_to_manage_service_credentials.setter
+    def allow_user_to_manage_service_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_user_to_manage_service_credentials", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableSaveMfaTicket")
     def enable_save_mfa_ticket(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -234,8 +250,8 @@ class SecurityPreferenceArgs:
     def login_session_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The validity period of the logon session of RAM users.
-        Valid values: 1 to 24. Unit: hours.
-        Default value: 6.
+        Valid values: `1` to `24`. Unit: hours.
+        Default value: `6`.
         """
         return pulumi.get(self, "login_session_duration")
 
@@ -321,6 +337,7 @@ class _SecurityPreferenceState:
                  allow_user_to_manage_access_keys: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_mfa_devices: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_personal_ding_talk: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_to_manage_service_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_save_mfa_ticket: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_mfa_for_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  login_network_masks: pulumi.Input[Optional[_builtins.str]] = None,
@@ -348,6 +365,7 @@ class _SecurityPreferenceState:
         :param pulumi.Input[_builtins.bool] allow_user_to_manage_personal_ding_talk: Whether to allow RAM users to independently manage the binding and unbinding of personal DingTalk. Value:
                - true (default): Allowed.
                - false: not allowed.
+        :param pulumi.Input[_builtins.bool] allow_user_to_manage_service_credentials: Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
         :param pulumi.Input[_builtins.bool] enable_save_mfa_ticket: Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
                - true: Allow.
                - false (default): Not allowed.
@@ -361,8 +379,8 @@ class _SecurityPreferenceState:
                
                Configure a maximum of 40 logon masks, with a total length of 512 characters.
         :param pulumi.Input[_builtins.int] login_session_duration: The validity period of the logon session of RAM users.
-               Valid values: 1 to 24. Unit: hours.
-               Default value: 6.
+               Valid values: `1` to `24`. Unit: hours.
+               Default value: `6`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_access_keys: The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_users: The maximum idle time (days) of the RAM user. If the RAM user has the console logon enabled, the console logon will be automatically disabled on the next day after the continuous logon time (excluding SSO logon time) reaches this time. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.str] mfa_operation_for_login: MFA must be used during logon (replace the original EnforceMFAForLogin parameter, the original parameter is still valid, we recommend that you update it to a new parameter). Value:
@@ -388,6 +406,8 @@ class _SecurityPreferenceState:
             pulumi.set(__self__, "allow_user_to_manage_mfa_devices", allow_user_to_manage_mfa_devices)
         if allow_user_to_manage_personal_ding_talk is not None:
             pulumi.set(__self__, "allow_user_to_manage_personal_ding_talk", allow_user_to_manage_personal_ding_talk)
+        if allow_user_to_manage_service_credentials is not None:
+            pulumi.set(__self__, "allow_user_to_manage_service_credentials", allow_user_to_manage_service_credentials)
         if enable_save_mfa_ticket is not None:
             pulumi.set(__self__, "enable_save_mfa_ticket", enable_save_mfa_ticket)
         if enforce_mfa_for_login is not None:
@@ -481,6 +501,18 @@ class _SecurityPreferenceState:
         pulumi.set(self, "allow_user_to_manage_personal_ding_talk", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowUserToManageServiceCredentials")
+    def allow_user_to_manage_service_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+        """
+        return pulumi.get(self, "allow_user_to_manage_service_credentials")
+
+    @allow_user_to_manage_service_credentials.setter
+    def allow_user_to_manage_service_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_user_to_manage_service_credentials", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableSaveMfaTicket")
     def enable_save_mfa_ticket(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -531,8 +563,8 @@ class _SecurityPreferenceState:
     def login_session_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The validity period of the logon session of RAM users.
-        Valid values: 1 to 24. Unit: hours.
-        Default value: 6.
+        Valid values: `1` to `24`. Unit: hours.
+        Default value: `6`.
         """
         return pulumi.get(self, "login_session_duration")
 
@@ -621,6 +653,7 @@ class SecurityPreference(pulumi.CustomResource):
                  allow_user_to_manage_access_keys: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_mfa_devices: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_personal_ding_talk: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_to_manage_service_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_save_mfa_ticket: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_mfa_for_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  login_network_masks: pulumi.Input[Optional[_builtins.str]] = None,
@@ -662,7 +695,7 @@ class SecurityPreference(pulumi.CustomResource):
         RAM Security Preference can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_ram_security_preference.example 
+        $ terraform import alicloud_ram_security_preference.example
         ```
 
 
@@ -683,6 +716,7 @@ class SecurityPreference(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_user_to_manage_personal_ding_talk: Whether to allow RAM users to independently manage the binding and unbinding of personal DingTalk. Value:
                - true (default): Allowed.
                - false: not allowed.
+        :param pulumi.Input[_builtins.bool] allow_user_to_manage_service_credentials: Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
         :param pulumi.Input[_builtins.bool] enable_save_mfa_ticket: Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
                - true: Allow.
                - false (default): Not allowed.
@@ -696,8 +730,8 @@ class SecurityPreference(pulumi.CustomResource):
                
                Configure a maximum of 40 logon masks, with a total length of 512 characters.
         :param pulumi.Input[_builtins.int] login_session_duration: The validity period of the logon session of RAM users.
-               Valid values: 1 to 24. Unit: hours.
-               Default value: 6.
+               Valid values: `1` to `24`. Unit: hours.
+               Default value: `6`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_access_keys: The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_users: The maximum idle time (days) of the RAM user. If the RAM user has the console logon enabled, the console logon will be automatically disabled on the next day after the continuous logon time (excluding SSO logon time) reaches this time. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.str] mfa_operation_for_login: MFA must be used during logon (replace the original EnforceMFAForLogin parameter, the original parameter is still valid, we recommend that you update it to a new parameter). Value:
@@ -750,7 +784,7 @@ class SecurityPreference(pulumi.CustomResource):
         RAM Security Preference can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_ram_security_preference.example 
+        $ terraform import alicloud_ram_security_preference.example
         ```
 
 
@@ -774,6 +808,7 @@ class SecurityPreference(pulumi.CustomResource):
                  allow_user_to_manage_access_keys: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_mfa_devices: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_to_manage_personal_ding_talk: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_to_manage_service_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_save_mfa_ticket: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_mfa_for_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  login_network_masks: pulumi.Input[Optional[_builtins.str]] = None,
@@ -797,6 +832,7 @@ class SecurityPreference(pulumi.CustomResource):
             __props__.__dict__["allow_user_to_manage_access_keys"] = allow_user_to_manage_access_keys
             __props__.__dict__["allow_user_to_manage_mfa_devices"] = allow_user_to_manage_mfa_devices
             __props__.__dict__["allow_user_to_manage_personal_ding_talk"] = allow_user_to_manage_personal_ding_talk
+            __props__.__dict__["allow_user_to_manage_service_credentials"] = allow_user_to_manage_service_credentials
             __props__.__dict__["enable_save_mfa_ticket"] = enable_save_mfa_ticket
             __props__.__dict__["enforce_mfa_for_login"] = enforce_mfa_for_login
             __props__.__dict__["login_network_masks"] = login_network_masks
@@ -821,6 +857,7 @@ class SecurityPreference(pulumi.CustomResource):
             allow_user_to_manage_access_keys: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_to_manage_mfa_devices: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_to_manage_personal_ding_talk: pulumi.Input[Optional[_builtins.bool]] = None,
+            allow_user_to_manage_service_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_save_mfa_ticket: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_mfa_for_login: pulumi.Input[Optional[_builtins.bool]] = None,
             login_network_masks: pulumi.Input[Optional[_builtins.str]] = None,
@@ -852,6 +889,7 @@ class SecurityPreference(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_user_to_manage_personal_ding_talk: Whether to allow RAM users to independently manage the binding and unbinding of personal DingTalk. Value:
                - true (default): Allowed.
                - false: not allowed.
+        :param pulumi.Input[_builtins.bool] allow_user_to_manage_service_credentials: Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
         :param pulumi.Input[_builtins.bool] enable_save_mfa_ticket: Whether to save the verification status of a RAM user after logging in using multi-factor authentication. The validity period is 7 days. Value:
                - true: Allow.
                - false (default): Not allowed.
@@ -865,8 +903,8 @@ class SecurityPreference(pulumi.CustomResource):
                
                Configure a maximum of 40 logon masks, with a total length of 512 characters.
         :param pulumi.Input[_builtins.int] login_session_duration: The validity period of the logon session of RAM users.
-               Valid values: 1 to 24. Unit: hours.
-               Default value: 6.
+               Valid values: `1` to `24`. Unit: hours.
+               Default value: `6`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_access_keys: The maximum idle time (in days) of an access key for a RAM user. After the access key is not used for this period, it is automatically disabled on the next day. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.int] max_idle_days_for_users: The maximum idle time (days) of the RAM user. If the RAM user has the console logon enabled, the console logon will be automatically disabled on the next day after the continuous logon time (excluding SSO logon time) reaches this time. Possible values are `90`, `180`, `365`, `730`. Defaults to `730`.
         :param pulumi.Input[_builtins.str] mfa_operation_for_login: MFA must be used during logon (replace the original EnforceMFAForLogin parameter, the original parameter is still valid, we recommend that you update it to a new parameter). Value:
@@ -891,6 +929,7 @@ class SecurityPreference(pulumi.CustomResource):
         __props__.__dict__["allow_user_to_manage_access_keys"] = allow_user_to_manage_access_keys
         __props__.__dict__["allow_user_to_manage_mfa_devices"] = allow_user_to_manage_mfa_devices
         __props__.__dict__["allow_user_to_manage_personal_ding_talk"] = allow_user_to_manage_personal_ding_talk
+        __props__.__dict__["allow_user_to_manage_service_credentials"] = allow_user_to_manage_service_credentials
         __props__.__dict__["enable_save_mfa_ticket"] = enable_save_mfa_ticket
         __props__.__dict__["enforce_mfa_for_login"] = enforce_mfa_for_login
         __props__.__dict__["login_network_masks"] = login_network_masks
@@ -910,6 +949,7 @@ class SecurityPreference(pulumi.CustomResource):
             allow_user_to_manage_access_keys: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_to_manage_mfa_devices: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_to_manage_personal_ding_talk: pulumi.Input[Optional[_builtins.bool]] = None,
+            allow_user_to_manage_service_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_save_mfa_ticket: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_mfa_for_login: pulumi.Input[Optional[_builtins.bool]] = None,
             login_network_masks: pulumi.Input[Optional[_builtins.str]] = None,
@@ -925,6 +965,7 @@ class SecurityPreference(pulumi.CustomResource):
         __props__["allowUserToManageAccessKeys"] = allow_user_to_manage_access_keys
         __props__["allowUserToManageMfaDevices"] = allow_user_to_manage_mfa_devices
         __props__["allowUserToManagePersonalDingTalk"] = allow_user_to_manage_personal_ding_talk
+        __props__["allowUserToManageServiceCredentials"] = allow_user_to_manage_service_credentials
         __props__["enableSaveMfaTicket"] = enable_save_mfa_ticket
         __props__["enforceMfaForLogin"] = enforce_mfa_for_login
         __props__["loginNetworkMasks"] = login_network_masks
@@ -987,6 +1028,14 @@ class SecurityPreference(pulumi.CustomResource):
         return pulumi.get(self, "allow_user_to_manage_personal_ding_talk")
 
     @_builtins.property
+    @pulumi.getter(name="allowUserToManageServiceCredentials")
+    def allow_user_to_manage_service_credentials(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether to allow RAM users to manage their own service credentials (API keys). Valid values:
+        """
+        return pulumi.get(self, "allow_user_to_manage_service_credentials")
+
+    @_builtins.property
     @pulumi.getter(name="enableSaveMfaTicket")
     def enable_save_mfa_ticket(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -1025,8 +1074,8 @@ class SecurityPreference(pulumi.CustomResource):
     def login_session_duration(self) -> pulumi.Output[_builtins.int]:
         """
         The validity period of the logon session of RAM users.
-        Valid values: 1 to 24. Unit: hours.
-        Default value: 6.
+        Valid values: `1` to `24`. Unit: hours.
+        Default value: `6`.
         """
         return pulumi.get(self, "login_session_duration")
 

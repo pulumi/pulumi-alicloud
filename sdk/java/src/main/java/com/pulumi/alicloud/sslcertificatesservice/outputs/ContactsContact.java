@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class ContactsContact {
     /**
-     * @return The first ID of the resource.
+     * @return (Int) The first ID of the resource.
      * 
      */
     private Integer contactId;
     /**
-     * @return The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The email address of the contact.
      * 
      */
     private String email;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (Int) The ID of the resource supplied above.
      * 
      */
     private Integer id;
     /**
-     * @return The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The mobile phone number of the contact.
      * 
      */
     private String mobile;
@@ -37,35 +37,35 @@ public final class ContactsContact {
      */
     private String name;
     /**
-     * @return The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The Webhook address used to receive notifications.
      * 
      */
     private String webhooks;
 
     private ContactsContact() {}
     /**
-     * @return The first ID of the resource.
+     * @return (Int) The first ID of the resource.
      * 
      */
     public Integer contactId() {
         return this.contactId;
     }
     /**
-     * @return The email address of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The email address of the contact.
      * 
      */
     public String email() {
         return this.email;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (Int) The ID of the resource supplied above.
      * 
      */
     public Integer id() {
         return this.id;
     }
     /**
-     * @return The mobile phone number of the contact. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The mobile phone number of the contact.
      * 
      */
     public String mobile() {
@@ -79,7 +79,7 @@ public final class ContactsContact {
         return this.name;
     }
     /**
-     * @return The Webhook address used to receive notifications. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The Webhook address used to receive notifications.
      * 
      */
     public String webhooks() {

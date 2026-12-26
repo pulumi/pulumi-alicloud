@@ -64,14 +64,14 @@ public final class PatchBaselineState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -95,17 +95,17 @@ public final class PatchBaselineState extends com.pulumi.resources.ResourceArgs 
 
     /**
      * Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      * 
      */
     @Import(name="operationSystem")
@@ -113,17 +113,17 @@ public final class PatchBaselineState extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return Operating system type. Supported values:
-     * - Windows
-     * - Ubuntu
-     * - CentOS
-     * - Debian
-     * - AliyunLinux
-     * - RedhatEnterpriseLinux
-     * - Anolis
-     * - Fedora
-     * - Suse
-     * - RockyLinux
-     * - AlmaLinux.
+     * - `Windows`
+     * - `Ubuntu`
+     * - `CentOS`
+     * - `Debian`
+     * - `AliyunLinux`
+     * - `RedhatEnterpriseLinux`
+     * - `Anolis`
+     * - `Fedora`
+     * - `Suse`
+     * - `RockyLinux`
+     * - `AlmaLinux`.
      * 
      */
     public Optional<Output<String>> operationSystem() {
@@ -329,7 +329,7 @@ public final class PatchBaselineState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class PatchBaselineState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime Creation time.
+         * @param createTime (String) Creation time.
          * 
          * @return builder
          * 
@@ -372,17 +372,17 @@ public final class PatchBaselineState extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param operationSystem Operating system type. Supported values:
-         * - Windows
-         * - Ubuntu
-         * - CentOS
-         * - Debian
-         * - AliyunLinux
-         * - RedhatEnterpriseLinux
-         * - Anolis
-         * - Fedora
-         * - Suse
-         * - RockyLinux
-         * - AlmaLinux.
+         * - `Windows`
+         * - `Ubuntu`
+         * - `CentOS`
+         * - `Debian`
+         * - `AliyunLinux`
+         * - `RedhatEnterpriseLinux`
+         * - `Anolis`
+         * - `Fedora`
+         * - `Suse`
+         * - `RockyLinux`
+         * - `AlmaLinux`.
          * 
          * @return builder
          * 
@@ -394,17 +394,17 @@ public final class PatchBaselineState extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param operationSystem Operating system type. Supported values:
-         * - Windows
-         * - Ubuntu
-         * - CentOS
-         * - Debian
-         * - AliyunLinux
-         * - RedhatEnterpriseLinux
-         * - Anolis
-         * - Fedora
-         * - Suse
-         * - RockyLinux
-         * - AlmaLinux.
+         * - `Windows`
+         * - `Ubuntu`
+         * - `CentOS`
+         * - `Debian`
+         * - `AliyunLinux`
+         * - `RedhatEnterpriseLinux`
+         * - `Anolis`
+         * - `Fedora`
+         * - `Suse`
+         * - `RockyLinux`
+         * - `AlmaLinux`.
          * 
          * @return builder
          * 

@@ -87,15 +87,15 @@ export class BucketDataRedundancyTransition extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * Stores the creation time of the redundant transformation task.
+     * (String) Stores the creation time of the redundant transformation task.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+     * (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Unique identification of the storage redundancy conversion task.
+     * (String) Unique identification of the storage redundancy conversion task.
      */
     declare public /*out*/ readonly taskId: pulumi.Output<string>;
 
@@ -140,15 +140,15 @@ export interface BucketDataRedundancyTransitionState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * Stores the creation time of the redundant transformation task.
+     * (String) Stores the creation time of the redundant transformation task.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+     * (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Unique identification of the storage redundancy conversion task.
+     * (String) Unique identification of the storage redundancy conversion task.
      */
     taskId?: pulumi.Input<string | undefined>;
 }

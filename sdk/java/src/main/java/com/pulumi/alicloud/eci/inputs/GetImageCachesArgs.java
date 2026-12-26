@@ -107,14 +107,14 @@ public final class GetImageCachesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of ECI Image Cache.
+     * The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of ECI Image Cache.
+     * @return The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -288,7 +288,7 @@ public final class GetImageCachesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of ECI Image Cache.
+         * @param status The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class GetImageCachesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of ECI Image Cache.
+         * @param status The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
          * 
          * @return builder
          * 

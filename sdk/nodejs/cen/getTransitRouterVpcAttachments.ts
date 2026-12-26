@@ -21,18 +21,25 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = alicloud.getZones({});
- * const defaultGetNetworks = alicloud.vpc.getNetworks({
- *     nameRegex: "^default-NODELETING$",
+ * const _default = alicloud.cen.getTransitRouterAvailableResources({});
+ * const masterZone = _default.then(_default => _default.resources?.[0]?.masterZones?.[0]);
+ * const slaveZone = _default.then(_default => _default.resources?.[0]?.slaveZones?.[1]);
+ * const defaultNetwork = new alicloud.vpc.Network("default", {
+ *     vpcName: name,
+ *     cidrBlock: "192.168.0.0/16",
  * });
- * const defaultGetSwitches = Promise.all([defaultGetNetworks, _default]).then(([defaultGetNetworks, _default]) => alicloud.vpc.getSwitches({
- *     vpcId: defaultGetNetworks.ids?.[0],
- *     zoneId: _default.ids?.[0],
- * }));
- * const defaultMaster = Promise.all([defaultGetNetworks, _default]).then(([defaultGetNetworks, _default]) => alicloud.vpc.getSwitches({
- *     vpcId: defaultGetNetworks.ids?.[0],
- *     zoneId: _default.ids?.[1],
- * }));
+ * const defaultMaster = new alicloud.vpc.Switch("default_master", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.1.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: masterZone,
+ * });
+ * const defaultSwitch = new alicloud.vpc.Switch("default", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.2.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: slaveZone,
+ * });
  * const defaultInstance = new alicloud.cen.Instance("default", {
  *     cenInstanceName: name,
  *     protectionLevel: "REDUCED",
@@ -40,18 +47,18 @@ import * as utilities from "../utilities";
  * const defaultTransitRouter = new alicloud.cen.TransitRouter("default", {cenId: defaultInstance.id});
  * const defaultTransitRouterVpcAttachment = new alicloud.cen.TransitRouterVpcAttachment("default", {
  *     cenId: defaultInstance.id,
- *     vpcId: defaultGetNetworks.then(defaultGetNetworks => defaultGetNetworks.ids?.[0]),
+ *     vpcId: defaultNetwork.id,
  *     transitRouterId: defaultTransitRouter.transitRouterId,
  *     transitRouterAttachmentName: name,
  *     transitRouterAttachmentDescription: name,
  *     zoneMappings: [
  *         {
- *             vswitchId: defaultMaster.then(defaultMaster => defaultMaster.vswitches?.[0]?.id),
- *             zoneId: defaultMaster.then(defaultMaster => defaultMaster.vswitches?.[0]?.zoneId),
+ *             vswitchId: defaultMaster.id,
+ *             zoneId: masterZone,
  *         },
  *         {
- *             vswitchId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.vswitches?.[0]?.id),
- *             zoneId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.vswitches?.[0]?.zoneId),
+ *             vswitchId: defaultSwitch.id,
+ *             zoneId: slaveZone,
  *         },
  *     ],
  * });
@@ -68,6 +75,7 @@ export function getTransitRouterVpcAttachments(args: GetTransitRouterVpcAttachme
         "cenId": args.cenId,
         "ids": args.ids,
         "nameRegex": args.nameRegex,
+        "orderType": args.orderType,
         "outputFile": args.outputFile,
         "status": args.status,
         "transitRouterAttachmentId": args.transitRouterAttachmentId,
@@ -92,6 +100,10 @@ export interface GetTransitRouterVpcAttachmentsArgs {
      * A regex string to filter results by Transit Router VPC Attachment name.
      */
     nameRegex?: string;
+    /**
+     * The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     */
+    orderType?: string;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */
@@ -119,11 +131,11 @@ export interface GetTransitRouterVpcAttachmentsArgs {
  */
 export interface GetTransitRouterVpcAttachmentsResult {
     /**
-     * A list of Transit Router VPC Attachments. Each element contains the following attributes:
+     * A list of Transit Router VPC Attachments.
      */
     readonly attachments: outputs.cen.GetTransitRouterVpcAttachmentsAttachment[];
     /**
-     * (Available since v1.224.0) The ID of the CEN instance.
+     * (String, Available since v1.224.0) The ID of the CEN instance.
      */
     readonly cenId: string;
     /**
@@ -133,24 +145,28 @@ export interface GetTransitRouterVpcAttachmentsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Transit Router VPC Attachment names.
+     * (List) A list of Transit Router VPC Attachment names.
      */
     readonly names: string[];
+    /**
+     * (String, Available since v2.7.0) The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     */
+    readonly orderType?: string;
     readonly outputFile?: string;
     /**
-     * The status of the Transit Router VPC Attachment.
+     * (String) The status of the Transit Router VPC Attachment.
      */
     readonly status?: string;
     /**
-     * The ID of the Transit Router VPC Attachment.
+     * (String) The ID of the Transit Router VPC Attachment.
      */
     readonly transitRouterAttachmentId?: string;
     /**
-     * (Available since v1.224.0) The ID of the transit router.
+     * (String, Available since v1.224.0) The ID of the transit router.
      */
     readonly transitRouterId?: string;
     /**
-     * The ID of the VPC.
+     * (String) The ID of the VPC.
      */
     readonly vpcId?: string;
 }
@@ -169,18 +185,25 @@ export interface GetTransitRouterVpcAttachmentsResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = alicloud.getZones({});
- * const defaultGetNetworks = alicloud.vpc.getNetworks({
- *     nameRegex: "^default-NODELETING$",
+ * const _default = alicloud.cen.getTransitRouterAvailableResources({});
+ * const masterZone = _default.then(_default => _default.resources?.[0]?.masterZones?.[0]);
+ * const slaveZone = _default.then(_default => _default.resources?.[0]?.slaveZones?.[1]);
+ * const defaultNetwork = new alicloud.vpc.Network("default", {
+ *     vpcName: name,
+ *     cidrBlock: "192.168.0.0/16",
  * });
- * const defaultGetSwitches = Promise.all([defaultGetNetworks, _default]).then(([defaultGetNetworks, _default]) => alicloud.vpc.getSwitches({
- *     vpcId: defaultGetNetworks.ids?.[0],
- *     zoneId: _default.ids?.[0],
- * }));
- * const defaultMaster = Promise.all([defaultGetNetworks, _default]).then(([defaultGetNetworks, _default]) => alicloud.vpc.getSwitches({
- *     vpcId: defaultGetNetworks.ids?.[0],
- *     zoneId: _default.ids?.[1],
- * }));
+ * const defaultMaster = new alicloud.vpc.Switch("default_master", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.1.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: masterZone,
+ * });
+ * const defaultSwitch = new alicloud.vpc.Switch("default", {
+ *     vswitchName: name,
+ *     cidrBlock: "192.168.2.0/24",
+ *     vpcId: defaultNetwork.id,
+ *     zoneId: slaveZone,
+ * });
  * const defaultInstance = new alicloud.cen.Instance("default", {
  *     cenInstanceName: name,
  *     protectionLevel: "REDUCED",
@@ -188,18 +211,18 @@ export interface GetTransitRouterVpcAttachmentsResult {
  * const defaultTransitRouter = new alicloud.cen.TransitRouter("default", {cenId: defaultInstance.id});
  * const defaultTransitRouterVpcAttachment = new alicloud.cen.TransitRouterVpcAttachment("default", {
  *     cenId: defaultInstance.id,
- *     vpcId: defaultGetNetworks.then(defaultGetNetworks => defaultGetNetworks.ids?.[0]),
+ *     vpcId: defaultNetwork.id,
  *     transitRouterId: defaultTransitRouter.transitRouterId,
  *     transitRouterAttachmentName: name,
  *     transitRouterAttachmentDescription: name,
  *     zoneMappings: [
  *         {
- *             vswitchId: defaultMaster.then(defaultMaster => defaultMaster.vswitches?.[0]?.id),
- *             zoneId: defaultMaster.then(defaultMaster => defaultMaster.vswitches?.[0]?.zoneId),
+ *             vswitchId: defaultMaster.id,
+ *             zoneId: masterZone,
  *         },
  *         {
- *             vswitchId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.vswitches?.[0]?.id),
- *             zoneId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.vswitches?.[0]?.zoneId),
+ *             vswitchId: defaultSwitch.id,
+ *             zoneId: slaveZone,
  *         },
  *     ],
  * });
@@ -216,6 +239,7 @@ export function getTransitRouterVpcAttachmentsOutput(args: GetTransitRouterVpcAt
         "cenId": args.cenId,
         "ids": args.ids,
         "nameRegex": args.nameRegex,
+        "orderType": args.orderType,
         "outputFile": args.outputFile,
         "status": args.status,
         "transitRouterAttachmentId": args.transitRouterAttachmentId,
@@ -240,6 +264,10 @@ export interface GetTransitRouterVpcAttachmentsOutputArgs {
      * A regex string to filter results by Transit Router VPC Attachment name.
      */
     nameRegex?: pulumi.Input<string | undefined>;
+    /**
+     * The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     */
+    orderType?: pulumi.Input<string | undefined>;
     /**
      * File name where to save data source results (after running `pulumi preview`).
      */

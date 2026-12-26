@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class TrafficMirrorFilterEgressRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic.
+        /// The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic. Exactly one of `Action`, `RuleAction` must be specified.
         /// </summary>
         [Output("action")]
         public Output<string> Action { get; private set; } = null!;
@@ -72,14 +72,16 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> DestinationCidrBlock { get; private set; } = null!;
 
         /// <summary>
-        /// The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
+        /// The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+        /// 
+        /// &gt; **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
         /// </summary>
         [Output("destinationPortRange")]
         public Output<string> DestinationPortRange { get; private set; } = null!;
 
         /// <summary>
         /// Whether to PreCheck this request only. Value:
-        /// - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        /// - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         /// - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         /// </summary>
         [Output("dryRun")]
@@ -98,7 +100,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> Protocol { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        /// . Field `RuleAction` has been deprecated from provider version 1.211.0. New field `Action` instead. Valid values: `Accept`, `Drop`.
         /// </summary>
         [Output("ruleAction")]
         [Obsolete(@"Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.")]
@@ -111,19 +113,21 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> SourceCidrBlock { get; private set; } = null!;
 
         /// <summary>
-        /// The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
+        /// The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+        /// 
+        /// &gt; **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
         /// </summary>
         [Output("sourcePortRange")]
         public Output<string> SourcePortRange { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+        /// (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the outbound rule.
+        /// (String) The ID of the outbound rule.
         /// </summary>
         [Output("trafficMirrorFilterEgressRuleId")]
         public Output<string> TrafficMirrorFilterEgressRuleId { get; private set; } = null!;
@@ -183,7 +187,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class TrafficMirrorFilterEgressRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic.
+        /// The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic. Exactly one of `Action`, `RuleAction` must be specified.
         /// </summary>
         [Input("action")]
         public Input<string>? Action { get; set; }
@@ -195,14 +199,16 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> DestinationCidrBlock { get; set; } = null!;
 
         /// <summary>
-        /// The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
+        /// The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+        /// 
+        /// &gt; **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
         /// </summary>
         [Input("destinationPortRange")]
         public Input<string>? DestinationPortRange { get; set; }
 
         /// <summary>
         /// Whether to PreCheck this request only. Value:
-        /// - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        /// - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         /// - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         /// </summary>
         [Input("dryRun")]
@@ -221,7 +227,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> Protocol { get; set; } = null!;
 
         /// <summary>
-        /// . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        /// . Field `RuleAction` has been deprecated from provider version 1.211.0. New field `Action` instead. Valid values: `Accept`, `Drop`.
         /// </summary>
         [Input("ruleAction")]
         [Obsolete(@"Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.")]
@@ -234,7 +240,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> SourceCidrBlock { get; set; } = null!;
 
         /// <summary>
-        /// The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
+        /// The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+        /// 
+        /// &gt; **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
         /// </summary>
         [Input("sourcePortRange")]
         public Input<string>? SourcePortRange { get; set; }
@@ -256,7 +264,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class TrafficMirrorFilterEgressRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic.
+        /// The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic. Exactly one of `Action`, `RuleAction` must be specified.
         /// </summary>
         [Input("action")]
         public Input<string>? Action { get; set; }
@@ -268,14 +276,16 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? DestinationCidrBlock { get; set; }
 
         /// <summary>
-        /// The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
+        /// The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+        /// 
+        /// &gt; **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
         /// </summary>
         [Input("destinationPortRange")]
         public Input<string>? DestinationPortRange { get; set; }
 
         /// <summary>
         /// Whether to PreCheck this request only. Value:
-        /// - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        /// - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         /// - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         /// </summary>
         [Input("dryRun")]
@@ -294,7 +304,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        /// . Field `RuleAction` has been deprecated from provider version 1.211.0. New field `Action` instead. Valid values: `Accept`, `Drop`.
         /// </summary>
         [Input("ruleAction")]
         [Obsolete(@"Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.")]
@@ -307,19 +317,21 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? SourceCidrBlock { get; set; }
 
         /// <summary>
-        /// The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
+        /// The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+        /// 
+        /// &gt; **NOTE:** When `Protocol` is `ICMP`, this parameter is invalid.
         /// </summary>
         [Input("sourcePortRange")]
         public Input<string>? SourcePortRange { get; set; }
 
         /// <summary>
-        /// The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+        /// (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the outbound rule.
+        /// (String) The ID of the outbound rule.
         /// </summary>
         [Input("trafficMirrorFilterEgressRuleId")]
         public Input<string>? TrafficMirrorFilterEgressRuleId { get; set; }

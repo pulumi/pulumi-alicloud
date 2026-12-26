@@ -60,7 +60,7 @@ class GetRouterVpcAssociationsResult:
     @pulumi.getter(name="associationId")
     def association_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the association between the Express Connect Router and the VPC.
+        (String) The ID of the association between the Express Connect Router and the VPC.
         """
         return pulumi.get(self, "association_id")
 
@@ -73,7 +73,7 @@ class GetRouterVpcAssociationsResult:
     @pulumi.getter
     def associations(self) -> Sequence['outputs.GetRouterVpcAssociationsAssociationResult']:
         """
-        A list of Vpc Associations. Each element contains the following attributes:
+        A list of Vpc Associations.
         """
         return pulumi.get(self, "associations")
 
@@ -81,7 +81,7 @@ class GetRouterVpcAssociationsResult:
     @pulumi.getter(name="ecrId")
     def ecr_id(self) -> _builtins.str:
         """
-        The ID of the Express Connect Router instance.
+        (String) The ID of the Express Connect Router instance.
         """
         return pulumi.get(self, "ecr_id")
 
@@ -107,7 +107,7 @@ class GetRouterVpcAssociationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the association.
+        (String) The status of the association.
         """
         return pulumi.get(self, "status")
 
@@ -115,7 +115,7 @@ class GetRouterVpcAssociationsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC instance.
+        (String) The ID of the VPC instance.
         """
         return pulumi.get(self, "vpc_id")
 

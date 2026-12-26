@@ -19,13 +19,13 @@ namespace Pulumi.AliCloud.Oss.Inputs
         public Input<int>? Days { get; set; }
 
         /// <summary>
-        /// Compliance retention mode.
+        /// Compliance retention mode. Valid values: `COMPLIANCE`.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+        /// Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
         /// </summary>
         [Input("years")]
         public Input<int>? Years { get; set; }

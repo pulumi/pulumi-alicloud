@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetDomainsDomainTlsCipherSuitesConfigResult
     {
         /// <summary>
-        /// config type, Default or Custom.
+        /// (String) config type, Default or Custom.
         /// </summary>
         public readonly string ConfigType;
         /// <summary>

@@ -71,7 +71,7 @@ namespace Pulumi.AliCloud.Cen
     public partial class TransitRouteTableAggregation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class TransitRouteTableAggregationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -14,42 +14,43 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSecurityGroupsGroup {
     /**
-     * @return Creation time of the security group.
+     * @return (String) Creation time of the security group.
      * 
      */
     private String creationTime;
     /**
-     * @return The description of the security group.
+     * @return (String) The description of the security group.
      * 
      */
     private String description;
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     private String id;
     /**
-     * @return Whether to allow inner network access.
+     * @return (Bool) Whether to allow inner network access.
      * 
      */
     private Boolean innerAccess;
     /**
-     * @return The name of the security group.
+     * @return (String) The name of the security group.
      * 
      */
     private String name;
     /**
-     * @return The Id of resource group which the securityGroup belongs.
+     * @return The Id of resource group which the `securityGroup` belongs.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The type of the security group.
+     * @return (String) The type of the security group.
      * 
      */
     private String securityGroupType;
     /**
      * @return A map of tags assigned to the ECS instances. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -94,49 +95,49 @@ public final class GetSecurityGroupsGroup {
 
     private GetSecurityGroupsGroup() {}
     /**
-     * @return Creation time of the security group.
+     * @return (String) Creation time of the security group.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return The description of the security group.
+     * @return (String) The description of the security group.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to allow inner network access.
+     * @return (Bool) Whether to allow inner network access.
      * 
      */
     public Boolean innerAccess() {
         return this.innerAccess;
     }
     /**
-     * @return The name of the security group.
+     * @return (String) The name of the security group.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The Id of resource group which the securityGroup belongs.
+     * @return The Id of resource group which the `securityGroup` belongs.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The type of the security group.
+     * @return (String) The type of the security group.
      * 
      */
     public String securityGroupType() {
@@ -144,6 +145,7 @@ public final class GetSecurityGroupsGroup {
     }
     /**
      * @return A map of tags assigned to the ECS instances. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;

@@ -45,9 +45,17 @@ public final class GetAccountsPlainArgs extends com.pulumi.resources.InvokeArgs 
         return this.instanceId;
     }
 
+    /**
+     * A regex string to apply to the account name.
+     * 
+     */
     @Import(name="nameRegex")
     private @Nullable String nameRegex;
 
+    /**
+     * @return A regex string to apply to the account name.
+     * 
+     */
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
@@ -68,14 +76,14 @@ public final class GetAccountsPlainArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `&#34;Available` `Unavailable`
+     * The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `&#34;Available` `Unavailable`
+     * @return The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
      * 
      */
     public Optional<String> status() {
@@ -132,6 +140,12 @@ public final class GetAccountsPlainArgs extends com.pulumi.resources.InvokeArgs 
             return this;
         }
 
+        /**
+         * @param nameRegex A regex string to apply to the account name.
+         * 
+         * @return builder
+         * 
+         */
         public Builder nameRegex(@Nullable String nameRegex) {
             $.nameRegex = nameRegex;
             return this;
@@ -149,7 +163,7 @@ public final class GetAccountsPlainArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param status The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `&#34;Available` `Unavailable`
+         * @param status The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
          * 
          * @return builder
          * 

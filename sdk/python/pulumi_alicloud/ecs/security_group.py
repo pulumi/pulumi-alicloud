@@ -33,11 +33,15 @@ class SecurityGroupArgs:
 
         :param pulumi.Input[_builtins.str] description: The description of the security group. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] inner_access: Field `inner_access` has been deprecated from provider version 1.55.3. New field `inner_access_policy` instead.
-        :param pulumi.Input[_builtins.str] inner_access_policy: The internal access control policy of the security group. Valid values:
+        :param pulumi.Input[_builtins.str] inner_access_policy: The connectivity policy between instances in the security group. It conflicts with the deprecated `inner_access` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
                - `Accept`: The internal interconnectivity policy.
                - `Drop`: The internal isolation policy.
+               
+               > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.239.0. New field `security_group_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs.
+               
+               > **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] security_group_name: The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\\_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] security_group_type: The type of the security group. Default value: `normal`. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -97,9 +101,11 @@ class SecurityGroupArgs:
     @pulumi.getter(name="innerAccessPolicy")
     def inner_access_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internal access control policy of the security group. Valid values:
+        The connectivity policy between instances in the security group. It conflicts with the deprecated `inner_access` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
         - `Accept`: The internal interconnectivity policy.
         - `Drop`: The internal isolation policy.
+
+        > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         """
         return pulumi.get(self, "inner_access_policy")
 
@@ -124,7 +130,9 @@ class SecurityGroupArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
+        The ID of the resource group to which the security group belongs.
+
+        > **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -192,21 +200,27 @@ class _SecurityGroupState:
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_managed: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering SecurityGroup resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.239.0) The time when the security group was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.239.0) The time when the security group was created.
         :param pulumi.Input[_builtins.str] description: The description of the security group. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] inner_access: Field `inner_access` has been deprecated from provider version 1.55.3. New field `inner_access_policy` instead.
-        :param pulumi.Input[_builtins.str] inner_access_policy: The internal access control policy of the security group. Valid values:
+        :param pulumi.Input[_builtins.str] inner_access_policy: The connectivity policy between instances in the security group. It conflicts with the deprecated `inner_access` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
                - `Accept`: The internal interconnectivity policy.
                - `Drop`: The internal isolation policy.
+               
+               > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.239.0. New field `security_group_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs.
+               
+               > **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] security_group_name: The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\\_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] security_group_type: The type of the security group. Default value: `normal`. Valid values:
+        :param pulumi.Input[_builtins.bool] service_managed: (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC in which you want to create the security group.
         """
@@ -232,6 +246,8 @@ class _SecurityGroupState:
             pulumi.set(__self__, "security_group_name", security_group_name)
         if security_group_type is not None:
             pulumi.set(__self__, "security_group_type", security_group_type)
+        if service_managed is not None:
+            pulumi.set(__self__, "service_managed", service_managed)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if vpc_id is not None:
@@ -241,7 +257,7 @@ class _SecurityGroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.239.0) The time when the security group was created.
+        (String, Available since v1.239.0) The time when the security group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -278,9 +294,11 @@ class _SecurityGroupState:
     @pulumi.getter(name="innerAccessPolicy")
     def inner_access_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internal access control policy of the security group. Valid values:
+        The connectivity policy between instances in the security group. It conflicts with the deprecated `inner_access` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
         - `Accept`: The internal interconnectivity policy.
         - `Drop`: The internal isolation policy.
+
+        > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         """
         return pulumi.get(self, "inner_access_policy")
 
@@ -305,7 +323,9 @@ class _SecurityGroupState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
+        The ID of the resource group to which the security group belongs.
+
+        > **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -336,6 +356,18 @@ class _SecurityGroupState:
     @security_group_type.setter
     def security_group_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "security_group_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceManaged")
+    def service_managed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+        """
+        return pulumi.get(self, "service_managed")
+
+    @service_managed.setter
+    def service_managed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "service_managed", value)
 
     @_builtins.property
     @pulumi.getter
@@ -393,14 +425,7 @@ class SecurityGroup(pulumi.CustomResource):
 
         Basic Usage
 
-        ```python
-        import pulumi
-        import pulumi_alicloud as alicloud
-
-        default = alicloud.ecs.SecurityGroup("default", security_group_name="terraform-example")
-        ```
-
-        Basic Usage for VPC
+        Create a basic security group in its own VPC. The group uses the default internal connectivity policy.
 
         ```python
         import pulumi
@@ -412,6 +437,21 @@ class SecurityGroup(pulumi.CustomResource):
         default_security_group = alicloud.ecs.SecurityGroup("default",
             security_group_name="terraform-example",
             vpc_id=default.id)
+        ```
+
+        Isolate instances within a basic security group
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.vpc.Network("default",
+            vpc_name="terraform-example",
+            cidr_block="172.16.0.0/16")
+        default_security_group = alicloud.ecs.SecurityGroup("default",
+            security_group_name="terraform-example",
+            vpc_id=default.id,
+            inner_access_policy="Drop")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -434,11 +474,15 @@ class SecurityGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the security group. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] inner_access: Field `inner_access` has been deprecated from provider version 1.55.3. New field `inner_access_policy` instead.
-        :param pulumi.Input[_builtins.str] inner_access_policy: The internal access control policy of the security group. Valid values:
+        :param pulumi.Input[_builtins.str] inner_access_policy: The connectivity policy between instances in the security group. It conflicts with the deprecated `inner_access` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
                - `Accept`: The internal interconnectivity policy.
                - `Drop`: The internal isolation policy.
+               
+               > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.239.0. New field `security_group_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs.
+               
+               > **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] security_group_name: The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\\_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] security_group_type: The type of the security group. Default value: `normal`. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -465,14 +509,7 @@ class SecurityGroup(pulumi.CustomResource):
 
         Basic Usage
 
-        ```python
-        import pulumi
-        import pulumi_alicloud as alicloud
-
-        default = alicloud.ecs.SecurityGroup("default", security_group_name="terraform-example")
-        ```
-
-        Basic Usage for VPC
+        Create a basic security group in its own VPC. The group uses the default internal connectivity policy.
 
         ```python
         import pulumi
@@ -484,6 +521,21 @@ class SecurityGroup(pulumi.CustomResource):
         default_security_group = alicloud.ecs.SecurityGroup("default",
             security_group_name="terraform-example",
             vpc_id=default.id)
+        ```
+
+        Isolate instances within a basic security group
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.vpc.Network("default",
+            vpc_name="terraform-example",
+            cidr_block="172.16.0.0/16")
+        default_security_group = alicloud.ecs.SecurityGroup("default",
+            security_group_name="terraform-example",
+            vpc_id=default.id,
+            inner_access_policy="Drop")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -545,6 +597,7 @@ class SecurityGroup(pulumi.CustomResource):
             __props__.__dict__["tags"] = tags
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["create_time"] = None
+            __props__.__dict__["service_managed"] = None
         super(SecurityGroup, __self__).__init__(
             'alicloud:ecs/securityGroup:SecurityGroup',
             resource_name,
@@ -563,6 +616,7 @@ class SecurityGroup(pulumi.CustomResource):
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_type: pulumi.Input[Optional[_builtins.str]] = None,
+            service_managed: pulumi.Input[Optional[_builtins.bool]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'SecurityGroup':
         """
@@ -572,16 +626,21 @@ class SecurityGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.239.0) The time when the security group was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.239.0) The time when the security group was created.
         :param pulumi.Input[_builtins.str] description: The description of the security group. The description must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] inner_access: Field `inner_access` has been deprecated from provider version 1.55.3. New field `inner_access_policy` instead.
-        :param pulumi.Input[_builtins.str] inner_access_policy: The internal access control policy of the security group. Valid values:
+        :param pulumi.Input[_builtins.str] inner_access_policy: The connectivity policy between instances in the security group. It conflicts with the deprecated `inner_access` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
                - `Accept`: The internal interconnectivity policy.
                - `Drop`: The internal isolation policy.
+               
+               > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.239.0. New field `security_group_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the security group belongs.
+               
+               > **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] security_group_name: The name of the security group. The name must be `2` to `128` characters in length. The name must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The name can contain Unicode characters under the Decimal Number category and the categories whose names contain Letter. The name can also contain colons (:), underscores (\\_), periods (.), and hyphens (-).
         :param pulumi.Input[_builtins.str] security_group_type: The type of the security group. Default value: `normal`. Valid values:
+        :param pulumi.Input[_builtins.bool] service_managed: (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC in which you want to create the security group.
         """
@@ -597,6 +656,7 @@ class SecurityGroup(pulumi.CustomResource):
         __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["security_group_name"] = security_group_name
         __props__.__dict__["security_group_type"] = security_group_type
+        __props__.__dict__["service_managed"] = service_managed
         __props__.__dict__["tags"] = tags
         __props__.__dict__["vpc_id"] = vpc_id
         return SecurityGroup(resource_name, opts=opts, __props__=__props__)
@@ -612,6 +672,7 @@ class SecurityGroup(pulumi.CustomResource):
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_type: pulumi.Input[Optional[_builtins.str]] = None,
+            service_managed: pulumi.Input[Optional[_builtins.bool]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -623,6 +684,7 @@ class SecurityGroup(pulumi.CustomResource):
         __props__["resourceGroupId"] = resource_group_id
         __props__["securityGroupName"] = security_group_name
         __props__["securityGroupType"] = security_group_type
+        __props__["serviceManaged"] = service_managed
         __props__["tags"] = tags
         __props__["vpcId"] = vpc_id
         return pulumi.runtime.exists_resource(None, 'alicloud:ecs/securityGroup:SecurityGroup', id, __props__, opts or pulumi.ResourceOptions())
@@ -631,7 +693,7 @@ class SecurityGroup(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.239.0) The time when the security group was created.
+        (String, Available since v1.239.0) The time when the security group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -656,9 +718,11 @@ class SecurityGroup(pulumi.CustomResource):
     @pulumi.getter(name="innerAccessPolicy")
     def inner_access_policy(self) -> pulumi.Output[_builtins.str]:
         """
-        The internal access control policy of the security group. Valid values:
+        The connectivity policy between instances in the security group. It conflicts with the deprecated `inner_access` argument. When creating a basic (`normal`) security group with neither argument set, the service uses `Accept`. If omitted for an existing group, the current value is read from the service. Valid values:
         - `Accept`: The internal interconnectivity policy.
         - `Drop`: The internal isolation policy.
+
+        > **NOTE:** This setting can be changed only for a basic (`normal`) security group. Advanced (`enterprise`) security groups use internal isolation and do not allow this policy to be changed.
         """
         return pulumi.get(self, "inner_access_policy")
 
@@ -675,7 +739,9 @@ class SecurityGroup(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group to which the security group belongs. **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
+        The ID of the resource group to which the security group belongs.
+
+        > **NOTE:** From version 1.115.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -694,6 +760,14 @@ class SecurityGroup(pulumi.CustomResource):
         The type of the security group. Default value: `normal`. Valid values:
         """
         return pulumi.get(self, "security_group_type")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceManaged")
+    def service_managed(self) -> pulumi.Output[_builtins.bool]:
+        """
+        (Bool, Available since 待发布) Indicates whether the security group is a system-managed security group. A value of `true` means the security group is used by a cloud product or a virtual carrier.
+        """
+        return pulumi.get(self, "service_managed")
 
     @_builtins.property
     @pulumi.getter

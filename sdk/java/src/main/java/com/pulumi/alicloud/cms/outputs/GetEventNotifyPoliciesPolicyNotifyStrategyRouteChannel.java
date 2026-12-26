@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel {
     /**
-     * @return The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+     * @return (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
      * 
      */
     private String channelType;
     /**
-     * @return The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+     * @return (List) The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
      * 
      */
     private List<String> enabledSubChannels;
     /**
-     * @return The list of recipients for the channel.
+     * @return (List) The list of recipients for the channel.
      * 
      */
     private List<String> receivers;
 
     private GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannel() {}
     /**
-     * @return The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+     * @return (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
      * 
      */
     public String channelType() {
         return this.channelType;
     }
     /**
-     * @return The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+     * @return (List) The enabled notification methods. Applies only when `channelType` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
      * 
      */
     public List<String> enabledSubChannels() {
         return this.enabledSubChannels;
     }
     /**
-     * @return The list of recipients for the channel.
+     * @return (List) The list of recipients for the channel.
      * 
      */
     public List<String> receivers() {

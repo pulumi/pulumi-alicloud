@@ -57,7 +57,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetInstanceAttachmentsAttachmentResult']:
         """
-        A list of CEN Instance Attachments. Each element contains the following attributes:
+        A list of CEN Instance Attachments.
         """
         return pulumi.get(self, "attachments")
 
@@ -65,7 +65,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter(name="childInstanceRegionId")
     def child_instance_region_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the region to which the network belongs.
+        (String) The ID of the region to which the network belongs.
         """
         return pulumi.get(self, "child_instance_region_id")
 
@@ -73,7 +73,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter(name="childInstanceType")
     def child_instance_type(self) -> Optional[_builtins.str]:
         """
-        The type of the associated network.
+        (String) The type of the associated network.
         """
         return pulumi.get(self, "child_instance_type")
 
@@ -89,7 +89,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Instance Attachment IDs.
+        (List) A list of CEN Instance Attachment IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -97,7 +97,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -110,7 +110,7 @@ class GetInstanceAttachmentsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the network.
+        (String) The status of the network.
         """
         return pulumi.get(self, "status")
 
@@ -140,7 +140,7 @@ def get_instance_attachments(child_instance_region_id: Optional[_builtins.str] =
     """
     This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
 
-    > **NOTE:** Available in v1.97.0+.
+    > **NOTE:** Available since v1.97.0+.
 
     ## Example Usage
 
@@ -157,7 +157,7 @@ def get_instance_attachments(child_instance_region_id: Optional[_builtins.str] =
     :param _builtins.str child_instance_type: The type of the associated network. Valid values: `VPC`, `VBR` and `CCN`.
     :param _builtins.str instance_id: The ID of the CEN instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+    :param _builtins.str status: The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
     """
     __args__ = dict()
     __args__['childInstanceRegionId'] = child_instance_region_id
@@ -186,7 +186,7 @@ def get_instance_attachments_output(child_instance_region_id: pulumi.Input[Optio
     """
     This data source provides Cen Instance Attachments of the current Alibaba Cloud User.
 
-    > **NOTE:** Available in v1.97.0+.
+    > **NOTE:** Available since v1.97.0+.
 
     ## Example Usage
 
@@ -203,7 +203,7 @@ def get_instance_attachments_output(child_instance_region_id: pulumi.Input[Optio
     :param _builtins.str child_instance_type: The type of the associated network. Valid values: `VPC`, `VBR` and `CCN`.
     :param _builtins.str instance_id: The ID of the CEN instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+    :param _builtins.str status: The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
     """
     __args__ = dict()
     __args__['childInstanceRegionId'] = child_instance_region_id

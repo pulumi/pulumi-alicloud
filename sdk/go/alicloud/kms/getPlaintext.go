@@ -15,6 +15,8 @@ import (
 //
 // > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 //
+// > **NOTE:** Available since v1.63.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -68,7 +70,7 @@ func GetPlaintext(ctx *pulumi.Context, args *GetPlaintextArgs, opts ...pulumi.In
 type GetPlaintextArgs struct {
 	// The ciphertext to be decrypted.
 	CiphertextBlob string `pulumi:"ciphertextBlob"`
-	// (Optional) The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
+	// The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
 	EncryptionContext map[string]string `pulumi:"encryptionContext"`
 }
 
@@ -78,9 +80,9 @@ type GetPlaintextResult struct {
 	EncryptionContext map[string]string `pulumi:"encryptionContext"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
+	// (String) The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
 	KeyId string `pulumi:"keyId"`
-	// The decrypted plaintext.
+	// (String) The decrypted plaintext.
 	Plaintext string `pulumi:"plaintext"`
 }
 
@@ -93,7 +95,7 @@ func GetPlaintextOutput(ctx *pulumi.Context, args GetPlaintextOutputArgs, opts .
 type GetPlaintextOutputArgs struct {
 	// The ciphertext to be decrypted.
 	CiphertextBlob pulumi.StringInput `pulumi:"ciphertextBlob"`
-	// (Optional) The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
+	// The Encryption context. If you specify this parameter in the Encrypt or GenerateDataKey API operation, it is also required when you call the Decrypt API operation. For more information, see [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm).
 	EncryptionContext pulumi.StringMapInput `pulumi:"encryptionContext"`
 }
 
@@ -129,12 +131,12 @@ func (o GetPlaintextResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPlaintextResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
+// (String) The globally unique ID of the CMK. It is the ID of the CMK used to decrypt ciphertext.
 func (o GetPlaintextResultOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPlaintextResult) string { return v.KeyId }).(pulumi.StringOutput)
 }
 
-// The decrypted plaintext.
+// (String) The decrypted plaintext.
 func (o GetPlaintextResultOutput) Plaintext() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPlaintextResult) string { return v.Plaintext }).(pulumi.StringOutput)
 }

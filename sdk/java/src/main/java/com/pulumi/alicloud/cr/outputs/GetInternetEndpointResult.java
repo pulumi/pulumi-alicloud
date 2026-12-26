@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInternetEndpointResult {
     /**
-     * @return The ACL entries of the Internet endpoint. Each element contains:
+     * @return The ACL entries of the Internet endpoint.
      * 
      */
     private List<GetInternetEndpointEntry> entries;
@@ -24,14 +24,14 @@ public final class GetInternetEndpointResult {
     private String id;
     private String instanceId;
     /**
-     * @return The status of the Internet endpoint.
+     * @return (String) The status of the Internet endpoint.
      * 
      */
     private String status;
 
     private GetInternetEndpointResult() {}
     /**
-     * @return The ACL entries of the Internet endpoint. Each element contains:
+     * @return The ACL entries of the Internet endpoint.
      * 
      */
     public List<GetInternetEndpointEntry> entries() {
@@ -48,7 +48,7 @@ public final class GetInternetEndpointResult {
         return this.instanceId;
     }
     /**
-     * @return The status of the Internet endpoint.
+     * @return (String) The status of the Internet endpoint.
      * 
      */
     public String status() {
